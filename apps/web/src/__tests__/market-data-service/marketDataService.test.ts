@@ -249,7 +249,9 @@ describe('MDS-READ-1 · 5.688: one degraded read for both accessors', () => {
     await vi.advanceTimersByTimeAsync(MARKET_DATA_FETCH_TIMEOUT_MS + 1);
     const stale = await pending;
     expect(stale.metadata.stale).toBe(true);
-    expect(service.retryAvailableAt()).not.toBeNull();
+    // The provider is blocked for the window; the stale snapshot lacks the series, so the
+    // accessor reports the series' own window, which a provider failure does not open.
+    expect(service.retryAvailableAt()).toBeNull();
   });
 
   it('should clear the shared refresh even when the failure path itself throws', async () => {
@@ -314,6 +316,17 @@ describe('MDS-READ-1 · concurrent writes and provider swaps', () => {
     const fresh = await service.get();
     expect(next.calls.n).toBe(1);
     expect(mark(fresh)).toBe(5);
+  });
+
+  it('should let a series load run while the provider is blocked (separate windows)', async () => {
+    vi.useFakeTimers({ now: T0 });
+    quietWarn();
+    const { provider, calls } = scripted('fail');
+    const service = new MarketDataServiceImpl(provider);
+    service.primeCache(toClientSnapshot(staleOf(live(0.5)))); // a stale server snapshot
+    const data = await service.get();
+    expect(calls.n).toBe(0); // the provider waits out its window
+    expect(data.monthlySeries?.fx).toBe(SYNTHETIC.fx); // the static series still load
   });
 
   it('should not shorten an open retry window when a fresh snapshot is primed', async () => {

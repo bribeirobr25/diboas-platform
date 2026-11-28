@@ -87,10 +87,16 @@ class MarketDataServiceImpl {
   private cache: MarketDataSnapshot | null = null;
   private cacheExpiry: number = 0;
   /**
-   * No load (provider or series) runs before this epoch ms: set after a failed load (5.688) and
-   * by a primed stale snapshot. A later fresh prime never shortens it (C2-S G4 audit).
+   * No provider refresh runs before this epoch ms: set after a failed refresh (5.688) and by a
+   * primed stale snapshot. A later fresh prime never shortens it (C2-S G4 audit).
    */
   private retryAt = 0;
+  /**
+   * No series load runs before this epoch ms: set only by a failed series load. Separate from
+   * `retryAt`, because the series are static bundled data that a provider failure says nothing
+   * about (C2-S G5 audit).
+   */
+  private seriesRetryAt = 0;
   /** One refresh shared by concurrent `get()` calls (Principle 11). */
   private inFlight: Promise<MarketDataSnapshot> | null = null;
   /** One series load shared by concurrent `get()` calls. */
@@ -146,7 +152,10 @@ class MarketDataServiceImpl {
    * `null` when a load may run now. The asset-history tool's retry message reads it (G5).
    */
   retryAvailableAt(): number | null {
-    return this.retryAt > Date.now() ? this.retryAt : null;
+    // The window that blocks the load the current snapshot needs: the series' own when the
+    // cache lacks them (the asset-history case), the provider's otherwise.
+    const until = this.cache && !this.cache.monthlySeries ? this.seriesRetryAt : this.retryAt;
+    return until > Date.now() ? until : null;
   }
 
   private async refresh(startVersion: number): Promise<MarketDataSnapshot> {
@@ -177,7 +186,7 @@ class MarketDataServiceImpl {
 
   /** Loads the monthly series into the cached snapshot, once, unless a retry window is open. */
   private ensureSeries(): Promise<void> {
-    if (Date.now() < this.retryAt) return Promise.resolve();
+    if (Date.now() < this.seriesRetryAt) return Promise.resolve();
     if (!this.seriesInFlight) {
       const load: Promise<void> = withTimeout(loadMonthlySeries(), MARKET_DATA_FETCH_TIMEOUT_MS)
         .then((series) => {
@@ -190,7 +199,7 @@ class MarketDataServiceImpl {
           Logger.warn('[MarketData] monthly series failed to load', {
             error: error instanceof Error ? error.message : String(error),
           });
-          this.retryAt = Math.max(this.retryAt, Date.now() + MARKET_DATA_STALE_RETRY_MS);
+          this.seriesRetryAt = Date.now() + MARKET_DATA_STALE_RETRY_MS;
         })
         .finally(() => {
           if (this.seriesInFlight === load) this.seriesInFlight = null;
@@ -222,6 +231,7 @@ class MarketDataServiceImpl {
     this.cache = null;
     this.cacheExpiry = 0;
     this.retryAt = 0;
+    this.seriesRetryAt = 0;
     this.inFlight = null;
     this.lastPrimed = null;
     this.version += 1;
