@@ -74,8 +74,16 @@ describe('the email preferences page: unsubscribe', () => {
         body: JSON.stringify({ id: 'hash', token: 'tok', action: 'unsubscribe' }),
       })
     );
+    // 5.1039: flush the effect that schedules the redirect BEFORE moving the clock. act() flushes
+    // pending effects at the end of its callback, so under load the 3-second timer could be set
+    // after the clock had already moved, and never fire.
+    await act(async () => {});
     await act(async () => {
-      vi.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(1500);
+    });
+    expect(assigned).toEqual([]); // not before 3 s (1.5 s margin: the fake clock also follows real time)
+    await act(async () => {
+      vi.advanceTimersByTime(1500);
     });
     expect(assigned.at(-1)).toMatch(/^\/en\/\?utm_source=email.*unsubscribed_redirect$/);
     expect(track).toHaveBeenCalledWith(
