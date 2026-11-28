@@ -136,11 +136,13 @@ jobs:
       # count regressions. Fails CI if peak asset, total, or count exceed
       # baseline + headroom recorded in scripts/check-bundle-budget.mjs.
       - run: pnpm check:budget
-      # Phase 3B (audit/2026-05-18): build-storybook gate. Storybook stories
-      # are EXCLUDED from `tsc --noEmit` per `apps/web/tsconfig.json:40-41`
-      # (L13 audit lock), so story-file TypeScript errors are only caught by
-      # `build-storybook`. Run after build:budget so we don't double-pay for
-      # an early failure when the production build itself broke.
+      # Phase 3B (audit/2026-05-18): build-storybook gate — it proves the stories BUILD. It does
+      # not type-check them (`.storybook/main.ts` runs with `typescript.check: false`): story types
+      # are checked by `pnpm type-check` through `apps/web/tsconfig.stories.json` (STORY-TC-1,
+      # 5.909, 2026-11-28; the "L13 audit lock" that kept stories out of type-checking is
+      # superseded, and `apps/web/tsconfig.json:32` still excludes them from the app config).
+      # Run after build:budget so we don't double-pay for an early failure when the production
+      # build itself broke.
       - run: pnpm --filter web build-storybook
       # 5.919 (2026-11-12): the Practice app's Storybook too. A lockfile that resolved two webpack
       # copies broke BOTH Storybook builds while CI built only the web one, so a split that

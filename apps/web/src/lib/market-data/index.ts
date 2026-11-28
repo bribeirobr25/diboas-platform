@@ -67,7 +67,6 @@ export {
   derivePoupancaRate,
   BRAZIL_POUPANCA_SELIC_THRESHOLD,
   monthsToInflationAdjustedTarget,
-  monthsToStaticTarget,
   purchasingPower,
 } from './formulas';
 export type {

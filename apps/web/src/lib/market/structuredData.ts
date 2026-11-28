@@ -6,9 +6,9 @@
  * `lib/tools/structuredData.ts` and `lib/learn/structuredData.ts` (M7
  * round-2 — feature-specific structured-data lives with its feature).
  *
- * Iteration 5 swap: when `@analytics-platform/client` ships, this file can
- * stay as-is — the helper consumes `AnalyticsInitialData` (the SDK contract
- * shape) which the real SDK returns. Only the upstream import path changes.
+ * The helper consumes `AnalyticsInitialData`, the shape the /market data layer's fetchers
+ * return (no analytics SDK will replace them: C2-S G1, `DR-2026-11-11-market-cleanup-decisions`
+ * item 13).
  *
  * `datePublished` / `dateModified` MVP decision (M4 round-1): set both equal
  * to `regime.last_updated_at`. Adelaide Market is a weekly editorial product

@@ -30,7 +30,7 @@
         "tailwind.config.*",
         "sentry.*.config.*"
       ],
-      "ignore": ["src/lib/analytics-sdk/theme.ts", "src/lib/waitingList/domain/**"],
+      "ignore": ["src/lib/waitingList/domain/**"],
       "ignoreDependencies": [
         "@storybook/*",
         "@eslint/js",

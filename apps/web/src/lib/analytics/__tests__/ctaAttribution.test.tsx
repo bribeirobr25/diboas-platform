@@ -130,6 +130,67 @@ describe('ATTR-1: the signup-source label', () => {
     expect(writes).toEqual([]);
   });
 
+  // 5.186 (C2-S G1): both share events say the share came from the market band. W-C renamed the
+  // source from the retired `adelaide_daily`; nothing pinned it, so a rename could regress unseen.
+  it.each([
+    ['the native share sheet', 'native'],
+    ['the clipboard fallback', 'copy'],
+  ] as const)(
+    'should send both share events with source "adelaide_market" through %s',
+    async (_path, platform) => {
+      const { analyticsService } = await import('@/lib/analytics');
+      const track = vi.mocked(analyticsService.track);
+      track.mockClear();
+      const nav = navigator as Navigator & { share?: unknown };
+      const savedShare = nav.share;
+      const savedClipboard = navigator.clipboard;
+      if (platform === 'native') {
+        Object.defineProperty(nav, 'share', {
+          value: vi.fn().mockResolvedValue(undefined),
+          configurable: true,
+        });
+      } else {
+        Object.defineProperty(nav, 'share', { value: undefined, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText: vi.fn().mockResolvedValue(undefined) },
+          configurable: true,
+        });
+      }
+      try {
+        const { container } = render(
+          <MarketCtaBand
+            locale="en"
+            cadence="c"
+            headline="h"
+            body="b"
+            waitlistLabel="Join the waitlist"
+            shareLabel="Share"
+            shareCopied="Copied"
+            shareUrl="https://example.test"
+            shareText="t"
+            shareTitle="tt"
+          />
+        );
+        const button = [...container.querySelectorAll('button')].find((el) =>
+          el.textContent?.includes('Share')
+        )!;
+        fireEvent.click(button);
+        await vi.waitFor(() => expect(track).toHaveBeenCalledTimes(2));
+        const events = track.mock.calls.map(
+          ([e]) => e as { name: string; parameters: Record<string, unknown> }
+        );
+        expect(events.map((e) => e.parameters.platform)).toEqual([platform, platform]);
+        for (const e of events) expect(e.parameters.source).toBe('adelaide_market');
+      } finally {
+        Object.defineProperty(nav, 'share', { value: savedShare, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', {
+          value: savedClipboard,
+          configurable: true,
+        });
+      }
+    }
+  );
+
   it('should hold the tool label when a result CTA is clicked', () => {
     const { container } = render(
       <ResultMoment

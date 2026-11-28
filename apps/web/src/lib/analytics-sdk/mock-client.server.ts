@@ -1,5 +1,5 @@
 /**
- * Mock SDK — server-only fetchers. Used by the /market RSC to read editorial
+ * The /market data layer's server-only fetchers. Used by the /market RSC to read editorial
  * JSON, flatten locale-keyed text, and produce `AnalyticsInitialData` for the
  * client Provider per NF5.
  *
@@ -17,15 +17,8 @@
  * fetcher takes an optional `view` slug defaulting to the root view
  * ('bitcoin'), so pre-M2 call sites and tests are unchanged.
  *
- * Iteration 5 swap: this module IS the swap seam (audit 2026-08-13) — the six
- * fetchers map 1:1 to the doc-07 `/v1` endpoints (current-regime, historical-
- * regimes, signals, data-status, methodology, + the v1.3-draft product-
- * disclaimer). NOTE the doc-09 SDK names its RSC fetchers `get*`
- * (getRegimeData, options `{apiBaseUrl, apiKey, locale}`) — at swap these
- * `fetch*` wrappers delegate to them (thin adapter + `{success,data,meta}`
- * envelope unwrap); an earlier version of this comment wrongly claimed the
- * names already matched. Per-view/product mapping = the doc-18 Market Macro
- * extension (drafted 2026-08-13, awaiting ratification).
+ * Nothing replaces these fetchers: no diBoaS Analytics product, SDK or serving layer will be built (`DR-2026-11-11-market-cleanup-decisions` item 13). They read the
+ * committed weekly files; the names `mock-client` and `analytics-sdk` are historical (C2-S G1).
  */
 
 import type { SupportedLocale } from '@diboas/i18n/server';
@@ -171,10 +164,8 @@ export async function fetchSignals(
 /**
  * 5.173: the ONLY fetcher that is not a pass-through, and deliberately so.
  * The generated panel is a snapshot of freshness at `computed_at`; this
- * endpoint's job is to answer "how fresh is this **now**". The real `/data-status`
- * computes exactly that per request (doc-07 §23.1 gives it a 15-minute TTL),
- * so evaluating the clock here makes the mock MORE faithful to the contract,
- * not less. Downgrade-only — see `applyReadTimeFreshness`.
+ * endpoint's job is to answer "how fresh is this **now**", so the clock is
+ * evaluated here, on every read. Downgrade-only — see `applyReadTimeFreshness`.
  */
 export async function fetchDataStatus(
   view: string = DEFAULT_VIEW,
@@ -198,7 +189,7 @@ export async function fetchProductDisclaimer(
   return data.productDisclaimer as unknown as ProductDisclaimerData;
 }
 
-/** The six doc-07 endpoints this seam maps to — used as the report tag. */
+/** The six reads — used as the report tag. */
 type AnalyticsEndpoint =
   | 'current-regime'
   | 'historical-regimes'
@@ -267,9 +258,8 @@ export interface AnalyticsFetchOptions {
  * individual fetcher failures so a single source going dark does not blank
  * the page, and REPORTS each one (5.299).
  *
- * The options bag is deliberate: doc-09's real SDK takes `{apiBaseUrl, apiKey,
- * locale}`, so an options parameter moves this signature toward the swap
- * rather than away from it.
+ * The options bag carries per-request context (the correlation id) without changing the
+ * positional arguments.
  */
 export async function fetchInitialAnalyticsData(
   locale: SupportedLocale,

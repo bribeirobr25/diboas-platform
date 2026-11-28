@@ -3,7 +3,7 @@
  *
  * Interfaces for all market-driven financial data consumed by the platform.
  * These types define the contract between the MarketDataService and all consumers
- * (comparison tables, goal cards, calculators, PreDream, PreDemo, fee tables).
+ * (comparison tables, calculators, fee tables).
  */
 
 // Phase 8 carry-forward #5 (2026-05-20): single source of truth.

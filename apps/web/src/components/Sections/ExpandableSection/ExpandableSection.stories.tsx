@@ -50,8 +50,8 @@ const DEFAULT_CONFIG: ExpandableSectionConfig = {
     ariaLabel: 'Security details',
   },
   analytics: {
-    trackingPrefix: 'expandable_security',
-    enabled: false,
+    sectionId: 'expandable-security-story',
+    category: 'story',
   },
 };
 

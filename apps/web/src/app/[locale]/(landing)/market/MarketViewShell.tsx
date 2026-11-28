@@ -92,7 +92,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
   const path = viewPath(view);
 
   // i18n keys read directly from the namespace dictionary so server components
-  // can pass strings down to the SDK primitives without going through the
+  // can pass strings down to the market components without going through the
   // client-only `useTranslation` hook.
   // M3a FALLBACK CHAIN (plan v3 D-M3-4, the critical audit finding): view
   // namespace → shared 'market' namespace → literal. Without the middle step,
@@ -239,11 +239,10 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
         data={[breadcrumbData, articleData].filter(Boolean) as Record<string, unknown>[]}
       />
 
-      {/* 2026-10-21: no client data provider. The mock SDK's provider received
-          the whole page's data as a client prop (~27 KB per page in the RSC
-          payload) and no component read it: every section renders on the
-          server from `initialData`. The SDK seam is the server fetchers in
-          `mock-client.server.ts`. */}
+      {/* 2026-10-21: no client data provider. The old provider received the whole page's data
+          as a client prop (~27 KB per page in the RSC payload) and no component read it:
+          every section renders on the server from `initialData`, read by the server
+          fetchers in `mock-client.server.ts`. */}
       <div className={`main-page-wrapper ${styles.editorial}`}>
         {/* Editorial masthead hero (replicates 02-editorial-motion). A
               decorative teal particle canvas + grain sit behind the real,
@@ -407,11 +406,8 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                     {t('dashboard.signalsSectionTitle', 'Signal groups')}
                   </h2>
                 </div>
-                {/* Cleanup 2026-08-18: the expand/collapse/points label props
-                      died with the M3.5 native-details conversion — the grid
-                      component still ACCEPTS them (doc-09 SDK API compat) but
-                      renders its own disclosure semantics; passing dead t()
-                      lookups here kept 3 zombie i18n keys alive ×4 locales. */}
+                {/* The rows render their own disclosure (M3.5); the grid takes no label props
+                      (the unused ones were removed in C2-S G1). */}
                 <SignalCardsGrid
                   groups={signals.signal_groups}
                   unavailableLabel={freshnessLabels.UNAVAILABLE}

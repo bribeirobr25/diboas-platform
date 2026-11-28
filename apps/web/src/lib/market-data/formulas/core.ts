@@ -189,29 +189,3 @@ export function purchasingPower(amount: number, years: number, annualInflation: 
   if (years < 0) throw new Error('years must be >= 0');
   return amount / Math.pow(1 + annualInflation, years);
 }
-
-/**
- * Legacy helper for cases that intentionally use a static target.
- * Do not use for emergency-fund cards.
- */
-export function monthsToStaticTarget(
-  target: number,
-  monthlyPayment: number,
-  annualRate: number,
-  timing: DepositTiming = 'end'
-): number {
-  if (monthlyPayment <= 0) {
-    throw new Error('monthlyPayment must be greater than 0');
-  }
-
-  const i = annualToMonthlyRate(annualRate);
-
-  if (Math.abs(i) < 1e-12) {
-    return Math.ceil(target / monthlyPayment);
-  }
-
-  const adjustedTarget = timing === 'beginning' ? target / (1 + i) : target;
-  const n = Math.log(1 + (adjustedTarget * i) / monthlyPayment) / Math.log(1 + i);
-
-  return Math.ceil(n);
-}

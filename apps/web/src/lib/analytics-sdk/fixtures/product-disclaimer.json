@@ -1,5 +1,5 @@
 {
-  "_comment": "Product-side disclaimer text from diboas-analytics per NF4. Host adds its own regulatory disclaimer separately via components/Legal/HostRegulatoryDisclaimer. Text mirrors the language on diboas-analytics.com /methodology — DO NOT edit to host-specific regulatory framing.",
+  "_comment": "Storybook fixture: the product disclaimer the /market views show. The host's regulatory disclaimer is separate (components/Legal/HostRegulatoryDisclaimer).",
   "version": "1.0.0",
   "text": {
     "en": "diBoaS Analytics is a publisher of educational market commentary. The framework summarizes the macro and structural environment for Bitcoin but does not constitute financial, investment, legal, or tax advice. Past observations are not predictive of future returns. Always make decisions based on your own circumstances.",
