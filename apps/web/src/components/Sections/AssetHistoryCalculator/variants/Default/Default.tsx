@@ -335,7 +335,10 @@ export function AssetHistoryCalculatorDefault() {
               ? retryAt !== null // the plan's map: paused whenever the window is open (G5 audit)
                 ? { kind: 'retryPaused' }
                 : { kind: 'notLoaded' }
-              : dataError?.reason === 'no-year' && dataError.firstYear !== null
+              : dataError?.reason === 'no-year' &&
+                  dataError.firstYear !== null &&
+                  // Only a year the picker offers: "Start in {firstYear}" must be able to move it.
+                  startYearOptions.includes(dataError.firstYear as AssetHistoryStartYear)
                 ? { kind: 'uncoveredYear', firstYear: dataError.firstYear }
                 : dataError
                   ? { kind: 'noYear' }

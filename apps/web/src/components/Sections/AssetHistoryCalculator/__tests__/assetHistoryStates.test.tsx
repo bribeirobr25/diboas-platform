@@ -209,10 +209,13 @@ describe('ASSET-STATES-1: every reason renders its state', () => {
     expect(screen.queryByRole('button', { name: `${S}notLoadedAction` })).toBeNull();
     expect(screen.queryAllByRole('status')).toHaveLength(0); // one live region, not two
     expect(liveRegion().textContent).toBe(`${S}retryPaused`);
+    // 5.1039's shape: flush the effect that schedules the window timer before moving the clock.
+    await act(async () => {});
     await act(async () => {
       vi.advanceTimersByTime(61_000);
     });
-    expect(button(`${S}notLoadedAction`)).toBeTruthy();
+    const back = await screen.findByRole('button', { name: `${S}notLoadedAction` });
+    expect(back.tagName).toBe('BUTTON');
     expect(liveRegion().textContent).toBe(`${S}notLoadedTitle`); // announced again
   });
 
@@ -224,6 +227,8 @@ describe('ASSET-STATES-1: every reason renders its state', () => {
     svc.retryAvailableAt.mockReturnValue(T0 + 60_000);
     const { unmount } = render(<AssetHistoryCalculatorDefault />);
     await screen.findByText(`${S}retryPaused`, visible);
+    // 5.1039's shape: flush the effect that schedules the window timer before moving the clock.
+    await act(async () => {});
     const before = vi.getTimerCount();
     unmount();
     expect(vi.getTimerCount()).toBeLessThan(before);
@@ -276,6 +281,16 @@ describe('ASSET-STATES-1: every reason renders its state', () => {
     expect(await screen.findByTestId('result')).toBeTruthy();
     expect(engine.dca.mock.calls.at(-1)?.[0].startYear).toBe(2019);
     expect(document.activeElement).toBe(resultRegion());
+  });
+
+  it('should not offer a first year the picker does not list (it could not move the picker)', async () => {
+    engine.years.mockImplementation((_a: string, c: number[]) => c.filter((y) => y >= 2014));
+    engine.dca.mockImplementation(() => {
+      throw new AssetHistoryDataError('no-year', 'test', 2009);
+    });
+    render(<AssetHistoryCalculatorDefault />);
+    await screen.findByTestId('asset-history-no-year');
+    expect(screen.queryByTestId('asset-history-uncovered-year')).toBeNull();
   });
 
   it.each([
@@ -331,10 +346,12 @@ describe('ASSET-STATES-1: with the REAL service class', () => {
     await screen.findByText(`${S}retryPaused`, visible);
     expect(screen.queryByRole('button', { name: `${S}notLoadedAction` })).toBeNull();
     seriesChunk.fail = false; // the network recovers
+    // 5.1039's shape: flush the effect that schedules the window timer before moving the clock.
+    await act(async () => {});
     await act(async () => {
       vi.advanceTimersByTime(61_000);
     });
-    fireEvent.click(button(`${S}notLoadedAction`));
+    fireEvent.click(await screen.findByRole('button', { name: `${S}notLoadedAction` }));
     expect(await screen.findByTestId('result')).toBeTruthy(); // one click, a real reload
   });
 });
