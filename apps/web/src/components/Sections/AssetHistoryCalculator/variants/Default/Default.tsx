@@ -147,11 +147,14 @@ export function AssetHistoryCalculatorDefault() {
     };
   }, [reloadKey]);
 
-  // 5.855 state machinery: whether the visitor has already retried in this retry window, the
-  // error our own report has gone out for, a re-render when the window passes, and where focus
-  // goes after an action's button unmounts.
+  // 5.855 state machinery: whether the visitor has retried (only then is the reload announced),
+  // our own errors' reports, a re-render when the retry window passes, and where focus goes after
+  // an action's button unmounts.
   const [retried, setRetried] = useState(false);
-  const [reportedError, setReportedError] = useState<Error | null>(null);
+  // Our own errors are reported once per signature (the error plus the inputs that matter, not
+  // the amount), so editing the amount neither re-reports one bug nor flickers its message.
+  const [reportedSignature, setReportedSignature] = useState<string | null>(null);
+  const reportedSignatureRef = useRef<string | null>(null);
   const [, setRetryTick] = useState(0);
   const pendingFocusRef = useRef<'result' | null>(null);
   const assetRef = useRef<HTMLSelectElement>(null);
@@ -243,8 +246,21 @@ export function AssetHistoryCalculatorDefault() {
     result ? JSON.stringify({ ...form, startYear }) : null
   );
 
+  const errorSignature = computed.unexpectedError
+    ? [
+        computed.unexpectedError.name,
+        computed.unexpectedError.message,
+        form.asset,
+        startYear,
+        form.mode,
+        form.returnsBasis,
+        displayCurrency,
+      ].join('|')
+    : null;
+
   useEffect(() => {
-    if (!computed.unexpectedError) return;
+    if (!computed.unexpectedError || errorSignature === reportedSignatureRef.current) return;
+    reportedSignatureRef.current = errorSignature;
     // C21 close (TOOLS_41_DEFECTS_FIX_PLAN.md §1.2): emit BOTH (a) the
     // structured tool-specific event AND (b) Sentry capture via the
     // errorReportingService abstraction. Two channels: applicationEventBus
@@ -274,10 +290,11 @@ export function AssetHistoryCalculatorDefault() {
     });
     // 5.855: the "we have been notified" text shows only once the report has gone out. This
     // runs after paint, so the text follows the capture by one render (the achievable order,
-    // plan §6.5); a re-render after the capture is the point, hence the state set here.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the text must follow the capture
-    setReportedError(computed.unexpectedError);
+    // plan §6.5); a re-render after the capture is the point, hence the state set here, once per
+    // signature (the ref).
+    setReportedSignature(errorSignature);
   }, [
+    errorSignature,
     computed.unexpectedError,
     form.asset,
     startYear,
@@ -311,11 +328,11 @@ export function AssetHistoryCalculatorDefault() {
         : result
           ? { kind: 'result' }
           : computed.unexpectedError
-            ? reportedError === computed.unexpectedError
+            ? errorSignature === reportedSignature
               ? { kind: 'ownError' }
               : { kind: 'none' }
             : dataError?.reason === 'not-loaded'
-              ? retried && retryAt !== null
+              ? retryAt !== null // the plan's map: paused whenever the window is open (G5 audit)
                 ? { kind: 'retryPaused' }
                 : { kind: 'notLoaded' }
               : dataError?.reason === 'no-year' && dataError.firstYear !== null
@@ -520,7 +537,13 @@ export function AssetHistoryCalculatorDefault() {
                       : ''}
       </p>
 
-      <div ref={resultRegionRef} tabIndex={-1} className={styles.resultRegion}>
+      <div
+        ref={resultRegionRef}
+        tabIndex={-1}
+        role="region"
+        aria-label={t('resultMoment.eyebrow')}
+        className={styles.resultRegion}
+      >
         {view.kind === 'empty' ? (
           <p id={`${baseId}-empty`} className={styles.stateBody}>
             {t('states.emptyAmount')}
@@ -537,9 +560,8 @@ export function AssetHistoryCalculatorDefault() {
               })}
             </p>
             {view.kind === 'retryPaused' ? (
-              <p className={styles.stateBody} role="status">
-                {t('states.retryPaused')}
-              </p>
+              // announced by the persistent live region above, not a second one
+              <p className={styles.stateBody}>{t('states.retryPaused')}</p>
             ) : (
               <button type="button" className={styles.stateAction} onClick={handleRetry}>
                 {t('states.notLoadedAction')}

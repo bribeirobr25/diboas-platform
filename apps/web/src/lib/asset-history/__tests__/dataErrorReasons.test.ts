@@ -72,6 +72,35 @@ describe('the engine names the reason', () => {
     });
   });
 
+  it.each([
+    ['DCA', calculateAssetHistoryDcaReplay],
+    ['lump sum', calculateAssetHistoryLumpSum],
+  ] as const)(
+    '%s: an FX series that starts inside the window is an FX gap, an empty asset series no series',
+    (_m, fn) => {
+      const fxFrom2017 = bars(2017, 2020).map((b) => ({
+        ym: b.ym,
+        closeLocalPerUsd: 5,
+        closeUsdPerLocal: 0.2,
+      }));
+      series.value = {
+        assets: { SP500: { basis: 'price', source: 's', note: 'x', months: bars(2014, 2020) } },
+        fx: { BRL: { source: 's', basis: 'x', note: 'x', months: fxFrom2017 } },
+        inflation: {},
+      };
+      expect(reasonOf(() => fn(args({ displayCurrency: 'BRL' })))).toEqual({
+        reason: 'fx-gap',
+        firstYear: null,
+      });
+      series.value = {
+        assets: { SP500: { basis: 'price', source: 's', note: 'x', months: [] } },
+        fx: {},
+        inflation: {},
+      };
+      expect(reasonOf(() => fn(args()))).toEqual({ reason: 'no-series', firstYear: null });
+    }
+  );
+
   it('should find the first covered year as pure code', () => {
     expect(firstYearOfMonths(bars(2012, 2013))).toBe(2012);
     expect(firstYearOfMonths([])).toBeNull();

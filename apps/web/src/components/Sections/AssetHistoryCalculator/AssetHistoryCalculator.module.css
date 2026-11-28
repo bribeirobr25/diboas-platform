@@ -82,6 +82,12 @@
   outline: none;
 }
 
+/* Focus lands here after "Try again" or "Start in {firstYear}" (5.855): visible to keyboard users. */
+.resultRegion:focus-visible {
+  outline: var(--focus-ring-width) solid var(--text-brand-accessible);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .stateCard {
   display: flex;
   flex-direction: column;
@@ -120,6 +126,6 @@
 }
 
 .stateAction:focus-visible {
-  outline: 2px solid var(--text-brand-accessible);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--text-brand-accessible);
+  outline-offset: var(--focus-ring-offset);
 }
