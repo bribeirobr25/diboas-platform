@@ -75,6 +75,21 @@
     "pastPerformance": "Past performance, not a forecast. This is what actually happened.",
     "shareText": "Based on real history, this would be worth {value} today. Past performance, not a forecast. See yours on diBoaS Money Tools."
   },
+  "states": {
+    "emptyAmount": "Enter an amount to see how it would have turned out.",
+    "loading": "Loading the price history…",
+    "notLoadedTitle": "The price history didn't load",
+    "notLoadedBody": "Try again to see how {asset} would have turned out since {startYear}.",
+    "notLoadedAction": "Try again",
+    "retryPaused": "Try again in a minute",
+    "ownErrorBody": "Something went wrong on our side while calculating this, and we have been notified. Try another start year or asset.",
+    "ownErrorAction": "Choose another start year",
+    "uncoveredYearTitle": "We can't show this start year",
+    "uncoveredYearBody": "Prices for {asset} begin in {firstYear}. Start in {firstYear} to see how the same amount would have turned out.",
+    "uncoveredYearAction": "Start in {firstYear}",
+    "noYearBody": "We don't have complete prices for {asset} in your currency right now. Another asset may have them.",
+    "noYearAction": "Choose another asset"
+  },
   "vignette": {
     "subtitle": "Past is what already happened. Future is what you decide next."
   },

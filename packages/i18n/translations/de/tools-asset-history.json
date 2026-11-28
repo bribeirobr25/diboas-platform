@@ -75,6 +75,21 @@
     "pastPerformance": "Vergangene Wertentwicklung, keine Prognose. So ist es tatsächlich passiert.",
     "shareText": "Basierend auf echter Historie wäre dies heute {value} wert. Vergangene Wertentwicklung, keine Prognose. Sieh deins in den diBoaS Money Tools."
   },
+  "states": {
+    "emptyAmount": "Gib einen Betrag ein, um zu sehen, wie er sich entwickelt hätte.",
+    "loading": "Preisverlauf wird geladen…",
+    "notLoadedTitle": "Der Preisverlauf wurde nicht geladen",
+    "notLoadedBody": "Versuche es erneut, um zu sehen, wie sich {asset} seit {startYear} entwickelt hätte.",
+    "notLoadedAction": "Erneut versuchen",
+    "retryPaused": "In einer Minute erneut versuchen",
+    "ownErrorBody": "Bei der Berechnung ist auf unserer Seite etwas schiefgelaufen, und wir wurden benachrichtigt. Versuche ein anderes Startjahr oder einen anderen Vermögenswert.",
+    "ownErrorAction": "Anderes Startjahr wählen",
+    "uncoveredYearTitle": "Dieses Startjahr können wir noch nicht zeigen",
+    "uncoveredYearBody": "Die Preise für {asset} beginnen im Jahr {firstYear}. Starte im Jahr {firstYear}, um zu sehen, wie sich derselbe Betrag entwickelt hätte.",
+    "uncoveredYearAction": "Ab {firstYear} starten",
+    "noYearBody": "Uns fehlen derzeit vollständige Preise für {asset} in deiner Währung. Ein anderer Vermögenswert hat sie vielleicht.",
+    "noYearAction": "Anderen Vermögenswert wählen"
+  },
   "vignette": {
     "subtitle": "Die Vergangenheit ist passiert. Die Zukunft entscheidest du jetzt."
   },
