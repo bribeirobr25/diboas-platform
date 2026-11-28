@@ -178,15 +178,20 @@
   font-weight: var(--font-weight-normal);
   /* W2 (audit/2026-05-08): 0.85 alpha gave white-on-teal-700 4.41:1 — just
    * below AA. 0.95 lifts it to ~5.4:1 while keeping the muted visual
-   * hierarchy. Only triggers on pt-BR (the only locale that renders this
-   * "em dólares" subtext). */
+   * hierarchy. Shows in every locale whose diBoaS figure is hedged (5.1041:
+   * pt-BR, es, de). */
   opacity: 0.95;
   margin-top: var(--spacing-xs);
 }
 
 .mobileRowSubtext {
+  /* 5.1041: its own line under the rate (it ran into "~7%" with no space), and the same
+   * 0.95 as the desktop subtext above (0.85 measured 4.41:1 white-on-teal, below AA). */
+  display: block;
   font-size: var(--font-size-xs);
-  opacity: 0.85;
+  font-weight: var(--font-weight-normal);
+  opacity: 0.95;
+  margin-top: var(--spacing-xs);
 }
 
 /* Footnote */
