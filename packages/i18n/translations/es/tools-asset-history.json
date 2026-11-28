@@ -75,6 +75,21 @@
     "pastPerformance": "Rendimiento pasado, no una previsión. Esto es lo que realmente pasó.",
     "shareText": "Según la historia real, esto valdría {value} hoy. Rendimiento pasado, no una previsión. Mira el tuyo en las Herramientas diBoaS."
   },
+  "states": {
+    "emptyAmount": "Escribe una cantidad para ver cómo le habría ido.",
+    "loading": "Cargando el historial de precios…",
+    "notLoadedTitle": "El historial de precios no se cargó",
+    "notLoadedBody": "Inténtalo de nuevo para ver cómo le habría ido a {asset} desde {startYear}.",
+    "notLoadedAction": "Intentar de nuevo",
+    "retryPaused": "Inténtalo de nuevo en un minuto",
+    "ownErrorBody": "Algo falló de nuestro lado al calcular esto y ya nos han avisado. Prueba otro año de inicio u otro activo.",
+    "ownErrorAction": "Elegir otro año de inicio",
+    "uncoveredYearTitle": "Aún no podemos mostrar este año de inicio",
+    "uncoveredYearBody": "Los precios de {asset} empiezan en {firstYear}. Empieza en {firstYear} para ver cómo le habría ido a la misma cantidad.",
+    "uncoveredYearAction": "Empezar en {firstYear}",
+    "noYearBody": "Ahora mismo no tenemos precios completos de {asset} en tu moneda. Otro activo puede tenerlos.",
+    "noYearAction": "Elegir otro activo"
+  },
   "vignette": {
     "subtitle": "El pasado es lo que ya pasó. El futuro es lo que decides ahora."
   },
