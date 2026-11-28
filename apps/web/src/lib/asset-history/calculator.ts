@@ -126,11 +126,34 @@ export function assetHistoryFirstPartialMonth(asset: AssetCode): string | null {
   return first;
 }
 
+/**
+ * Why a result cannot be computed (C2-S G5, `5.855`), so the tool can say which:
+ * - `not-loaded`: the monthly series have not loaded (yet, or the load failed);
+ * - `no-series`: the asset has no series;
+ * - `no-year`: the series does not cover the start year (`firstYear` names where it begins);
+ * - `fx-gap`: the currency conversion has no rate for part of the window.
+ */
+export type AssetHistoryDataReason = 'not-loaded' | 'no-series' | 'no-year' | 'fx-gap';
+
 export class AssetHistoryDataError extends Error {
-  constructor(reason: string) {
-    super(`Asset history data unavailable: ${reason}`);
+  readonly reason: AssetHistoryDataReason;
+  /** For `no-year`: the first year the asset's series covers, when it has one. */
+  readonly firstYear: number | null;
+  constructor(reason: AssetHistoryDataReason, detail: string, firstYear: number | null = null) {
+    super(`Asset history data unavailable (${reason}): ${detail}`);
     this.name = 'AssetHistoryDataError';
+    this.reason = reason;
+    this.firstYear = firstYear;
   }
+}
+
+/** The first year a list of monthly bars covers; null when there are none. Pure (`5.855`). */
+export function firstYearOfMonths(
+  months: ReadonlyArray<{ ym: string }> | undefined
+): number | null {
+  if (!months || months.length === 0) return null;
+  const year = parseInt(months[0].ym.slice(0, 4), 10);
+  return Number.isFinite(year) ? year : null;
 }
 
 /**
@@ -144,12 +167,13 @@ export function calculateAssetHistoryDcaReplay(
   const monthlySeries = marketDataService.getMonthlySeries();
   if (!monthlySeries) {
     throw new AssetHistoryDataError(
+      'not-loaded',
       'monthlySeries not loaded — call marketDataService.get() first'
     );
   }
   const series = monthlySeries.assets?.[args.asset];
   if (!series || !series.months.length) {
-    throw new AssetHistoryDataError(`no monthly series for ${args.asset}`);
+    throw new AssetHistoryDataError('no-series', `no monthly series for ${args.asset}`);
   }
 
   // A2 fix (2026-05-23): data-driven first month for the requested startYear.
@@ -161,7 +185,11 @@ export function calculateAssetHistoryDcaReplay(
     (m) => parseInt(m.ym.slice(0, 4), 10) === args.startYear
   );
   if (startIdx === -1) {
-    throw new AssetHistoryDataError(`no data for ${args.asset} in ${args.startYear}`);
+    throw new AssetHistoryDataError(
+      'no-year',
+      `no data for ${args.asset} in ${args.startYear}`,
+      firstYearOfMonths(series.months)
+    );
   }
 
   const window = series.months.slice(startIdx);
@@ -276,6 +304,7 @@ function buildFxLookup(
   const series = fx?.[seriesCcy];
   if (!series || !series.months.length) {
     throw new AssetHistoryDataError(
+      'fx-gap',
       `monthlyFx[${seriesCcy}] required for ${assetForError} cross-currency calc`
     );
   }
@@ -311,6 +340,7 @@ function buildFxLookup(
     const v = lookupWithForwardFill(ym);
     if (v === undefined || v <= 0) {
       throw new AssetHistoryDataError(
+        'fx-gap',
         `monthlyFx[${seriesCcy}] has no usable rate for ${ym} or earlier (asset ${assetForError})`
       );
     }
@@ -334,10 +364,14 @@ export function calculateAssetHistoryLumpSum(args: AssetHistoryDcaReplayArgs): O
   // field. Previous behavior: called `calculateAssetHistoryDcaReplay({...args,
   // amount: 1})` and discarded everything except `replay.confidence`. Now: skip
   // the replay; call the helper directly. Same output, much less work.
-  const monthlySeries = marketDataService.getMonthlySeries()!;
-  const series = monthlySeries.assets[args.asset];
-  if (!series) {
-    throw new AssetHistoryDataError(`Asset history data unavailable for ${args.asset}`);
+  // 5.855: a typed throw, not a `!` (it used to surface as a TypeError in lump-sum mode).
+  const monthlySeries = marketDataService.getMonthlySeries();
+  if (!monthlySeries) {
+    throw new AssetHistoryDataError('not-loaded', 'monthlySeries not loaded');
+  }
+  const series = monthlySeries.assets?.[args.asset];
+  if (!series || !series.months.length) {
+    throw new AssetHistoryDataError('no-series', `no monthly series for ${args.asset}`);
   }
   // A2 fix (2026-05-23): mirror of calculateAssetHistoryDcaReplay's data-driven
   // first-month lookup.
@@ -346,7 +380,9 @@ export function calculateAssetHistoryLumpSum(args: AssetHistoryDcaReplayArgs): O
   );
   if (startIdx === -1) {
     throw new AssetHistoryDataError(
-      `Asset history data unavailable for ${args.asset} ${args.startYear}`
+      'no-year',
+      `no data for ${args.asset} in ${args.startYear}`,
+      firstYearOfMonths(series.months)
     );
   }
   const basis: ReturnsBasis = args.returnsBasis ?? 'total_return';
