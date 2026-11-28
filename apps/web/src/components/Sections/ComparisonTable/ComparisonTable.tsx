@@ -36,7 +36,6 @@ interface ComparisonTableProps {
 
 const COLUMN_KEYS = ['bank', 'neobanks', 'treasuries', 'diboas'] as const;
 
-/** Compute rates and returns from market data at render time */
 /**
  * The diBoaS column's one-year return and 12-month path (C2-S G3, `5.933`): hedged exactly when
  * the depreciation is not zero, through the same clamped hedge as the tools. Pure, so HEDGE-PRED-1
@@ -66,6 +65,7 @@ export function comparisonDiboasFigures(
   };
 }
 
+/** Compute rates and returns from market data at render time */
 function useComparisonData(locale: SupportedLocale) {
   const { data: marketData } = useMarketData();
 
