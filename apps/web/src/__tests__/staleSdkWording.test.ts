@@ -20,8 +20,8 @@
  *     `packages/` or `apps/sandbox`: there "swap seam" names the Practice app's own provider
  *     interfaces, a different and true concept.
  *
- * KNOWN_LEFTOVERS are claims G1 may not edit: three in GATE-BOUND test folders (beyond G1's two
- * declared exceptions). The fourth, in the live `product-disclaimer.json`, was fixed by G6a
+ * KNOWN_LEFTOVERS are claims G1 may not edit: four in two GATE-BOUND test files (beyond G1's two
+ * declared exceptions). The fifth, in the live `product-disclaimer.json`, was fixed by G6a
  * (`5.178`). The list can only shrink: an entry whose phrase is
  * gone fails until the entry is removed.
  */
