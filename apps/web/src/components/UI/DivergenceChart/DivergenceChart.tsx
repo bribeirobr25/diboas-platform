@@ -26,8 +26,14 @@
  * `--dc-unscale` (VIEW_W/renderedWidth), which keeps the narrow drawing's markers
  * a constant size in CSS pixels.
  *
- * Lines are told apart without colour: the primary series ends in a circle, the
- * muted ones in a square, a triangle, then a diamond, repeated in the legend.
+ * Lines are told apart without colour on the narrow drawing: the primary series ends in a
+ * circle, the muted ones in a square, a triangle, then a diamond (a fourth muted line; no
+ * caller draws one today), repeated in the legend. The wide drawing keeps its round end dots
+ * (decision E: wide charts unchanged); its lines are named in text beside them.
+ *
+ * Layout: the wrapper is a size container (`container-type: inline-size`), so it takes its
+ * width from its parent, never from its content: it needs a definite width (a block, or a
+ * stretching flex/grid item). In a shrink-to-fit parent it would collapse to 0.
  *
  * All values are caller-supplied (market-data-bound at the call site — never
  * hardcoded here). Teal (`--accent-action`) marks the "primary" series only.
@@ -64,13 +70,11 @@ interface DivergenceChartProps {
   className?: string;
 }
 
-export type MarkerShape = 'circle' | 'square' | 'triangle' | 'diamond';
+type MarkerShape = 'circle' | 'square' | 'triangle' | 'diamond';
 const MUTED_SHAPES: readonly MarkerShape[] = ['square', 'triangle', 'diamond'];
 
 /** The marker each series ends in: the primary a circle, the muted ones in order. */
-export function markerShapes(
-  series: ReadonlyArray<Pick<DivergenceSeries, 'variant'>>
-): MarkerShape[] {
+function markerShapes(series: ReadonlyArray<Pick<DivergenceSeries, 'variant'>>): MarkerShape[] {
   let muted = 0;
   return series.map((s) =>
     s.variant === 'primary' ? 'circle' : MUTED_SHAPES[muted++ % MUTED_SHAPES.length]!
@@ -78,19 +82,21 @@ export function markerShapes(
 }
 
 /**
- * A long end value takes a smaller font on the wide drawing, chosen at render from the string
- * (server-safe), so it stays inside the card. Measured on the widest chart (798 px, G8 Part E;
- * the card's padding is fixed in pixels while the text scales, so the widest is the worst case):
- * "R$ 108.833" (10 characters) ran 6 px over at the 24 px size and fits at 20 px; a seven-figure
- * "R$ 1.109.850" (12) still ran 6 px over at 20 px and fits at 18 px; 13 characters need 16 px.
+ * Long end values take a smaller font on the wide drawing, chosen at render from the strings
+ * (server-safe), ONE step for the whole chart (from its longest figure), so the primary
+ * figure is never smaller than the others (G8 rendering audit). Measured on the widest chart
+ * (798 px, G8 Part E): "R$ 108.833" (10 characters) ran 6 px past the card at 24 px and fits
+ * at 20; a seven-figure "R$ 1.109.850" (12) still ran 6 px over at 20 and fits at 18; 13
+ * characters need 16. Counted in characters, not UTF-16 units ("1.109.850 €").
  */
-export const FIGURE_STEPS: ReadonlyArray<readonly [minLength: number, step: 1 | 2 | 3]> = [
+const FIGURE_STEPS: ReadonlyArray<readonly [minLength: number, step: 1 | 2 | 3]> = [
   [13, 3],
   [12, 2],
   [10, 1],
 ];
 export function figureStep(text: string): 0 | 1 | 2 | 3 {
-  return FIGURE_STEPS.find(([min]) => text.length >= min)?.[1] ?? 0;
+  const length = [...text].length;
+  return FIGURE_STEPS.find(([min]) => length >= min)?.[1] ?? 0;
 }
 
 const FIGURE_CLASS = [
@@ -226,6 +232,12 @@ export function DivergenceChart({
 
   const narrow = useMemo(() => geometry(series, NARROW_PAD), [series]);
 
+  /** One size step for every end value: the longest figure's. */
+  const endValueClass = useMemo(() => {
+    const steps = series.map((s) => figureStep(formatValue(s.values[s.values.length - 1] ?? 0)));
+    return [styles.endValue, FIGURE_CLASS[Math.max(0, ...steps)]].filter(Boolean).join(' ');
+  }, [series, formatValue]);
+
   /** Legend rows in the lines' top-to-bottom end order (the highest end first). */
   const legendRows = useMemo(
     () =>
@@ -261,15 +273,10 @@ export function DivergenceChart({
           {/* shared start dot */}
           <circle cx={wide.startPt.x} cy={wide.startPt.y} r={4} className={styles.startDot} />
 
-          {wide.lines.map((l, i) => {
+          {wide.lines.map((l) => {
             const isPrimary = l.variant === 'primary';
-            const value = formatValue(l.endValue);
             return (
-              <g
-                key={l.id}
-                className={isPrimary ? styles.primary : styles.muted}
-                data-shape={shapes[i]}
-              >
+              <g key={l.id} className={isPrimary ? styles.primary : styles.muted}>
                 <polyline
                   points={l.points}
                   pathLength={1}
@@ -277,13 +284,7 @@ export function DivergenceChart({
                   fill="none"
                   vectorEffect="non-scaling-stroke"
                 />
-                <Marker
-                  shape={shapes[i]!}
-                  x={l.endX}
-                  y={l.endY}
-                  r={isPrimary ? 5 : 4.5}
-                  className={styles.endDot}
-                />
+                <circle cx={l.endX} cy={l.endY} r={isPrimary ? 5 : 3.5} className={styles.endDot} />
                 {Math.abs(l.labelY - l.endY) > 6 ? (
                   <line
                     x1={l.endX}
@@ -293,12 +294,8 @@ export function DivergenceChart({
                     className={styles.labelLeader}
                   />
                 ) : null}
-                <text
-                  x={l.endX + 12}
-                  y={l.labelY - 7}
-                  className={`${styles.endValue} ${FIGURE_CLASS[figureStep(value)]}`}
-                >
-                  {value}
+                <text x={l.endX + 12} y={l.labelY - 7} className={endValueClass}>
+                  {formatValue(l.endValue)}
                 </text>
                 <text x={l.endX + 12} y={l.labelY + 11} className={styles.endLabel}>
                   {l.label}
@@ -404,6 +401,7 @@ export function DivergenceChart({
       {xCaptions ? (
         <p className={styles.captions}>
           <span>{xCaptions[0]}</span>
+          <span className="sr-only"> – </span>
           <span>{xCaptions[1]}</span>
         </p>
       ) : null}

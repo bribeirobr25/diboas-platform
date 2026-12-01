@@ -22,7 +22,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 import { DivergenceChart } from '../DivergenceChart';
 import { figureStep } from '../DivergenceChart/DivergenceChart';
 import { CompoundChart } from '../CompoundChart/CompoundChart';
@@ -31,8 +31,12 @@ import { formatCurrency, SCENARIO_RATES, type ScenarioSeries } from '@/lib/compo
 
 afterEach(cleanup);
 
+/** A component's stylesheet with its comments removed: a commented-out rule pins nothing. */
 const css = (name: string) =>
-  readFileSync(join(__dirname, `../${name}/${name}.module.css`), 'utf8');
+  readFileSync(join(__dirname, `../${name}/${name}.module.css`), 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    ''
+  );
 /** The body of an `@container dc (…)` block, found by its exact query. */
 const containerBlock = (source: string, query: string) => {
   const at = source.indexOf(`@container dc (${query})`);
@@ -138,12 +142,17 @@ describe('DivergenceChart draw length', () => {
     expect(source).toMatch(/\.isDrawn \.line\s*\{[^}]*transition:\s*stroke-dashoffset/);
   });
 
-  it('should enlarge the end labels and captions with no tracking when the CHART is under 640 px', () => {
+  it('should enlarge the wide labels in two gentle steps under 640 px of CHART width, each name moved down', () => {
     const source = css('DivergenceChart');
-    const block = containerBlock(source, 'width <= 640px');
-    expect(block).toMatch(/\.endLabel,\s*\.caption\s*\{[^}]*font-size:\s*var\(--font-size-xl\)/);
-    expect(block).toMatch(/letter-spacing:\s*0;/);
-    // A container query, not the viewport: a 540 px desktop chart is not a phone.
+    const step1 = containerBlock(source, 'width <= 640px');
+    expect(step1).toMatch(/\.endLabel,\s*\.caption\s*\{[^}]*font-size:\s*var\(--font-size-md\)/);
+    expect(step1).toMatch(/letter-spacing:\s*0;/);
+    expect(step1).toMatch(/\.endLabel\s*\{\s*transform:\s*translateY\(3px\);/);
+    const step2 = containerBlock(source, 'width < 520px');
+    expect(step2).toMatch(/\.endLabel,\s*\.caption\s*\{[^}]*font-size:\s*var\(--font-size-lg\)/);
+    expect(step2).toMatch(/\.endLabel\s*\{\s*transform:\s*translateY\(5px\);/);
+    for (const block of [step1, step2]) expect(block).not.toMatch(/display/);
+    // A container query, not the viewport: the chart's own width decides (plan C2 §10.3).
     expect(source).not.toMatch(/@media \(max-width: 640px\)/);
   });
 });
@@ -180,7 +189,17 @@ describe('DivergenceChart — two drawings, one shown', () => {
     expect(block).toMatch(/\.wide\s*\{\s*display:\s*none;\s*\}/);
     expect(block).toMatch(/\.narrow\s*\{\s*display:\s*block;\s*\}/);
     expect(block).toMatch(/\.legend,\s*\.captions\s*\{\s*display:\s*flex;\s*\}/);
-    expect(source).toMatch(/\.marker\s*\{[^}]*transform:\s*scale\(var\(--dc-unscale,\s*[\d.]+\)\)/);
+    expect(source).toMatch(
+      /\.marker\s*\{[^}]*transform:\s*scale\(var\(--dc-unscale,\s*var\(--dc-unscale-guess,\s*[\d.]+\)\)\);[^}]*transform-box:\s*fill-box;[^}]*transform-origin:\s*center;/
+    );
+    // Outside the 400 px block, nothing gives the narrow set a display (a stray `display:
+    // flex` would show the legend or captions on a wide chart, G8 tests audit).
+    const outside = source.replace(/@container dc \(width < 400px\)\s*\{[\s\S]*?\n\}\n/, '');
+    for (const m of outside.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      const [selector, body] = [m[1]!, m[2]!];
+      if (/\.(narrow|legend|captions)\b/.test(selector) && /display\s*:/.test(body))
+        expect(body.trim(), selector.trim()).toMatch(/^display:\s*none;$/);
+    }
   });
 
   it('should render both drawings hidden from assistive technology inside one role="img" with the sentence', () => {
@@ -189,6 +208,8 @@ describe('DivergenceChart — two drawings, one shown', () => {
     expect(img.getAttribute('aria-label')).toBe('Cash ends at 90, diBoaS at 140, bank at 101.');
     const svgs = img.querySelectorAll(':scope > svg');
     expect(svgs).toHaveLength(2);
+    expect(svgs[0]!.getAttribute('class')).toMatch(/_wide_/);
+    expect(svgs[1]!.getAttribute('class')).toMatch(/_narrow_/);
     for (const svg of svgs) expect(svg.getAttribute('aria-hidden')).toBe('true');
     expect(c.querySelectorAll('[role="img"]')).toHaveLength(1);
   });
@@ -202,20 +223,27 @@ describe('DivergenceChart — two drawings, one shown', () => {
     );
   });
 
-  it('should end the primary line in a circle and the muted ones in a square, then a triangle, in both drawings and the legend', () => {
+  it('should end the narrow lines in a circle, a square, then a triangle, repeated in the legend; the wide drawing keeps its round dots', () => {
     const c = renderChart();
     const [wide, narrow] = c.querySelectorAll('[role="img"] > svg');
-    for (const drawing of [wide!, narrow!]) {
-      const groups = [...drawing.querySelectorAll(':scope > g[data-shape]')];
-      expect(groups.map((g) => g.getAttribute('data-shape'))).toEqual([
-        'square',
-        'circle',
-        'triangle',
-      ]);
-      expect(groups[1]!.querySelector('circle')).not.toBeNull();
-      expect(groups[0]!.querySelector('rect')).not.toBeNull();
-      expect(groups[2]!.querySelector('polygon')).not.toBeNull();
-    }
+    const groups = [...narrow!.querySelectorAll(':scope > g[data-shape]')];
+    expect(groups.map((g) => g.getAttribute('data-shape'))).toEqual([
+      'square',
+      'circle',
+      'triangle',
+    ]);
+    expect(groups[1]!.querySelector('circle')).not.toBeNull();
+    expect(groups[0]!.querySelector('rect')).not.toBeNull();
+    expect(groups[2]!.querySelector('polygon')).not.toBeNull();
+    // Every narrow end marker scales to a constant pixel size.
+    for (const g of groups)
+      expect(g.querySelector('circle, rect, polygon')!.getAttribute('class')).toMatch(/_marker_/);
+    // Decision E: the wide drawing is unchanged — round end dots, r 5 (primary) and 3.5.
+    const wideDots = [...wide!.querySelectorAll(':scope > g > circle')].map((d) =>
+      d.getAttribute('r')
+    );
+    expect(wideDots).toEqual(['3.5', '5', '3.5']);
+    expect(wide!.querySelectorAll('rect, polygon, [data-shape]')).toHaveLength(0);
     const legend = [...c.querySelectorAll('ul li')].map((li) => [
       li.textContent,
       li.querySelector('svg')!.getAttribute('data-shape'),
@@ -225,6 +253,34 @@ describe('DivergenceChart — two drawings, one shown', () => {
       ['Bank', 'triangle'],
       ['Cash', 'square'],
     ]);
+  });
+
+  it('should give a fourth muted line a diamond, a fifth a square again, and a series with no variant a muted shape', () => {
+    const c = renderChart({
+      series: [
+        { id: 'a', label: 'A', values: [1, 5], variant: 'muted' },
+        { id: 'b', label: 'B', values: [1, 4] },
+        { id: 'p', label: 'P', values: [1, 9], variant: 'primary' },
+        { id: 'c', label: 'C', values: [1, 3], variant: 'muted' },
+        { id: 'd', label: 'D', values: [1, 2], variant: 'muted' },
+      ],
+    });
+    const narrow = c.querySelectorAll('[role="img"] > svg')[1]!;
+    expect(
+      [...narrow.querySelectorAll(':scope > g[data-shape]')].map((g) =>
+        g.getAttribute('data-shape')
+      )
+    ).toEqual(['square', 'triangle', 'circle', 'diamond', 'square']);
+  });
+
+  it('should keep series order between equal end values, in the legend as in the drawing', () => {
+    const c = renderChart({
+      series: [
+        { id: 'x', label: 'X', values: [1, 3], variant: 'muted' },
+        { id: 'y', label: 'Y', values: [1, 3], variant: 'primary' },
+      ],
+    });
+    expect([...c.querySelectorAll('ul li')].map((li) => li.textContent)).toEqual(['X', 'Y']);
   });
 
   it("should list the legend in the lines' top-to-bottom end order (the highest end first)", () => {
@@ -256,47 +312,117 @@ describe('DivergenceChart — two drawings, one shown', () => {
     expect(renderChart().querySelector('p')).toBeNull();
     cleanup();
     const p = renderChart({ xCaptions: ['Today', '1 year'] }).querySelector('p')!;
-    expect([...p.querySelectorAll('span')].map((s) => s.textContent)).toEqual(['Today', '1 year']);
+    expect([...p.querySelectorAll('span')].map((s) => s.textContent)).toEqual([
+      'Today',
+      ' – ',
+      '1 year',
+    ]);
+    // The separator is read and copied, not seen ("Today – 1 year", never "Today1 year").
+    expect(p.querySelectorAll('span')[1]!.getAttribute('class')).toBe('sr-only');
   });
 
-  it("should copy each line's stroke width onto its legend swatch", () => {
+  it("should share each line's stroke width and opacity with its legend swatch", () => {
     const source = css('DivergenceChart');
-    const width = (sel: string) =>
-      source.match(new RegExp(`\\${sel}\\s*\\{[^}]*stroke-width:\\s*(\\d+)`))?.[1];
-    expect(width('.primary .swatchLine')).toBe(width('.primary .line'));
-    expect(width('.muted .swatchLine')).toBe(width('.muted .line'));
-    expect(source).toMatch(/\.muted \.swatchLine\s*\{[^}]*opacity:\s*0\.7/);
+    expect(source).toMatch(
+      /\.line,\s*\.swatchLine\s*\{\s*stroke-width:\s*var\(--dc-stroke-width\);\s*opacity:\s*var\(--dc-line-opacity\);/
+    );
+    expect(source).toMatch(/\.primary\s*\{\s*--dc-stroke-width:\s*3;\s*--dc-line-opacity:\s*1;/);
+    expect(source).toMatch(/\.muted\s*\{\s*--dc-stroke-width:\s*2;\s*--dc-line-opacity:\s*0\.7;/);
+    // No rule sets a width or opacity of its own on a line or a swatch (the forced-colours
+    // block, which makes every line opaque in high contrast, is the one exception).
+    const normal = source.replace(/@media \(forced-colors: active\)\s*\{[\s\S]*?\n\}\n?/, '');
+    expect(normal).not.toBe(source);
+    for (const m of normal.matchAll(/([^{}]*)\{([^{}]*)\}/g))
+      if (/\.(line|swatchLine)\b/.test(m[1]!) && !/^\s*\.line,\s*\.swatchLine\s*$/.test(m[1]!))
+        expect(m[2], m[1]!.trim()).not.toMatch(/stroke-width|(^|;)\s*opacity/);
   });
 
-  it('should step a long end figure down one font size per measured threshold on the wide drawing', () => {
-    // Part E (798 px, the widest chart): 10 characters ran over at 24 px, 12 at 20 px; 13 need 16 px.
+  it('should stay visible in forced colours and in one piece when printed (G8 accessibility and rendering audits)', () => {
+    const source = css('DivergenceChart');
+    const forced = source.slice(source.indexOf('@media (forced-colors: active)'));
+    expect(forced).toMatch(
+      /\.line,\s*\.swatchLine,\s*\.baseline,\s*\.labelLeader\s*\{\s*stroke:\s*CanvasText;\s*opacity:\s*1;/
+    );
+    expect(forced).toMatch(
+      /\.primary \.line,\s*\.primary \.swatchLine\s*\{\s*stroke:\s*Highlight;/
+    );
+    expect(forced).toMatch(/\.endValue,\s*\.endLabel,\s*\.caption\s*\{\s*fill:\s*CanvasText;/);
+    expect(source).toMatch(/\.root\s*\{[^}]*break-inside:\s*avoid;/);
+  });
+
+  it("should step every end figure down together, by the chart's longest figure, on the wide drawing", () => {
+    // Part E (798 px): 10 characters ran over at 24 px, 12 at 20 px; 13 need 16 px. One step per
+    // chart: the primary figure is never the smallest (G8 rendering audit).
     const figures: Record<number, string> = {
       90: 'R$ 69.572',
-      101: 'R$ 108.833',
+      101: 'R$ 65.000',
       140: 'R$ 1.109.850',
     };
     const c = renderChart({ formatValue: (n) => figures[n] ?? String(n) });
-    const cls = (text: string) =>
-      [...c.querySelectorAll('[role="img"] > svg:first-child text')]
-        .find((t) => t.textContent === text)!
-        .getAttribute('class')!;
-    expect(cls('R$ 69.572')).not.toMatch(/endValueLong/);
-    expect(cls('R$ 108.833')).toMatch(/endValueLong_/);
-    expect(cls('R$ 1.109.850')).toMatch(/endValueLonger_/);
+    const classes = [...c.querySelectorAll('[role="img"] > svg:first-child text')]
+      .filter((t) => t.textContent?.startsWith('R$'))
+      .map((t) => t.getAttribute('class'));
+    expect(classes).toHaveLength(3);
+    expect(new Set(classes).size).toBe(1);
+    expect(classes[0]).toMatch(/endValueLonger_/);
+    cleanup();
+    const short = renderChart({ formatValue: (n) => `€${n}` });
+    for (const t of short.querySelectorAll('[role="img"] > svg:first-child text'))
+      expect(t.getAttribute('class')).not.toMatch(/endValueLong/);
+    expect(figureStep('R$ 69.572')).toBe(0);
+    expect(figureStep('R$ 108.833')).toBe(1);
+    expect(figureStep('R$ 1.109.85')).toBe(1); // 11 characters
+    expect(figureStep('1.109.850 €')).toBe(1); // de/es: 11 characters
+    expect(figureStep('R$ 1.109.850')).toBe(2);
     expect(figureStep('R$ 12.345.678')).toBe(3);
-    expect(figureStep('R$ 999.999')).toBe(1);
-    expect(figureStep('$122,504')).toBe(0);
+    expect(figureStep('₹ 1,23,45,678')).toBe(3);
     const source = css('DivergenceChart');
     expect(source).toMatch(/\.endValueLong\s*\{\s*font-size:\s*var\(--font-size-xl\);/);
     expect(source).toMatch(/\.endValueLonger\s*\{\s*font-size:\s*var\(--font-size-lg\);/);
     expect(source).toMatch(/\.endValueLongest\s*\{\s*font-size:\s*var\(--font-size-md\);/);
   });
 
-  it('should carry the in-view state on the wrapper, which both drawings sit inside', () => {
-    const c = renderChart();
-    const root = c.querySelector('[data-chart="divergence"]')!;
-    expect(root.querySelectorAll('svg[viewBox="0 0 640 320"]')).toHaveLength(2);
-    expect(css('DivergenceChart')).toMatch(/\.isDrawn \.line\s*\{/);
+  it('should observe the WRAPPER for both the draw-on and the size, and mark the wrapper drawn', async () => {
+    const seen: { io?: Element; ro?: Element; fire?: () => void } = {};
+    const [IO, RO] = [globalThis.IntersectionObserver, globalThis.ResizeObserver];
+    globalThis.IntersectionObserver = class {
+      constructor(private cb: IntersectionObserverCallback) {}
+      observe(el: Element) {
+        seen.io = el;
+        seen.fire = () =>
+          this.cb(
+            [{ isIntersecting: true, target: el } as IntersectionObserverEntry],
+            this as never
+          );
+      }
+      disconnect() {}
+      unobserve() {}
+      takeRecords() {
+        return [];
+      }
+    } as unknown as typeof IntersectionObserver;
+    globalThis.ResizeObserver = class {
+      observe(el: Element) {
+        seen.ro = el;
+      }
+      disconnect() {}
+      unobserve() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      const c = renderChart();
+      const root = c.querySelector('[data-chart="divergence"]')!;
+      expect(seen.io, 'the draw-on observer watches the wrapper').toBe(root);
+      expect(seen.ro, 'the size observer watches the wrapper').toBe(root);
+      expect(root.getAttribute('class')).not.toMatch(/isDrawn/);
+      await act(async () => seen.fire!());
+      expect(root.getAttribute('class')).toMatch(/_isDrawn_/);
+      for (const svg of root.querySelectorAll('svg'))
+        expect(svg.getAttribute('class') ?? '').not.toMatch(/isDrawn/);
+      expect(css('DivergenceChart')).toMatch(/\.isDrawn \.line\s*\{/);
+    } finally {
+      globalThis.IntersectionObserver = IO;
+      globalThis.ResizeObserver = RO;
+    }
   });
 });
 
