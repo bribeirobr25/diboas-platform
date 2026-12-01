@@ -70,7 +70,7 @@
 
 **It does NOT cover:**
 
-- Adding new fields, new endpoints, or new signal types. Those are engineering changes (the SDK contract). Request them via the standard product channel; iteration 5 may also reshape this via the real SDK from `@analytics-platform/client`.
+- Adding new fields, new endpoints, or new signal types. Those are engineering changes (the SDK contract). Request them via the standard product channel.
 - Anything inside `apps/web/src/` (engineering-owned code).
 - The other `docs/integrations/diboas-analytics.md` file (deleted local-only 2026-10-29) — that one covers the analytics-platform integration itself, not the editorial workflow on this host.
 

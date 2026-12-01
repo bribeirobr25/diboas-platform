@@ -84,8 +84,8 @@ apps/web/src/app/
         [view]/      #   /market = umbrella; /market/bitcoin (scored view); /market/backdrop
                      #   (state view over the same weekly run). Weekly refresh via the
                      #   apps/web/scripts/market-refresh/ pipeline; the six fetchers in
-                     #   lib/analytics-sdk/mock-client.server.ts (per-view loaders) read the
-                     #   committed weekly files (no separate analytics product will be built)
+                     #   lib/analytics-sdk/mock-client.server.ts dispatch to per-view loaders
+                     #   that read the committed data/market files (no analytics product is planned)
       delete-confirm/      # GDPR account deletion confirmation
       email-preferences/   # Email unsubscribe preferences
       help/                # Help center — FAQ by topic (6 topics)

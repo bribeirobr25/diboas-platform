@@ -1,11 +1,11 @@
 /**
  * The /market data layer's server-only fetchers. Used by the /market RSC to read editorial
- * JSON, flatten locale-keyed text, and produce `AnalyticsInitialData` for the
- * client Provider per NF5.
+ * JSON, flatten locale-keyed text, and produce `AnalyticsInitialData`, which the views render on
+ * the server (there has been no client provider since 2026-10-21, NO-CLIENT-PROVIDER-1).
  *
  * Iteration 3: editorial data lives at `apps/web/data/market/` so a
  * non-engineering content owner can update the regime score and signals via
- * PR without touching engineering-owned SDK code. The iter-2 fixtures at
+ * PR without touching engineering-owned code. The iter-2 fixtures at
  * `./fixtures/` remain in place for Storybook stories + the iter-2 fixture
  * drift test; they are NOT consumed by this server fetcher anymore.
  *
@@ -17,8 +17,9 @@
  * fetcher takes an optional `view` slug defaulting to the root view
  * ('bitcoin'), so pre-M2 call sites and tests are unchanged.
  *
- * Nothing replaces these fetchers: no diBoaS Analytics product, SDK or serving layer will be built (`DR-2026-11-11-market-cleanup-decisions` item 13). They read the
- * committed weekly files; the names `mock-client` and `analytics-sdk` are historical (C2-S G1).
+ * Nothing is planned to replace these fetchers: no diBoaS Analytics product, SDK or serving layer
+ * is planned (the founder: none "for now", `DR-2026-11-11-market-cleanup-decisions` item 13). Through the per-view loaders they read
+ * the committed `data/market/` files; the names `mock-client` and `analytics-sdk` are historical (C2-S G1).
  */
 
 import type { SupportedLocale } from '@diboas/i18n/server';
@@ -258,8 +259,8 @@ export interface AnalyticsFetchOptions {
  * individual fetcher failures so a single source going dark does not blank
  * the page, and REPORTS each one (5.299).
  *
- * The options bag carries per-request context (the correlation id) without changing the
- * positional arguments.
+ * The options bag carries per-request context (the correlation id, and the clock `now`
+ * that tests inject) without changing the positional arguments.
  */
 export async function fetchInitialAnalyticsData(
   locale: SupportedLocale,

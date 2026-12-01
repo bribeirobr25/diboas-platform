@@ -212,7 +212,7 @@ export interface MarketDataMetadata {
 
 /**
  * Monthly asset price OHLC series — Phase B (TOOLS_IMPROVEMENT.md).
- * Stored as Hardcoded research data per iter5-sdk-migration-map.md taxonomy.
+ * Committed data, published from the market data store (`publish.mjs`).
  * `basis` distinguishes total-return (ETF adjusted close) from price-only
  * series (BTC, gold) and natively-total-return indices (DAX, Ibovespa).
  */
@@ -282,8 +282,8 @@ export interface MonthlyInflationSeries {
 
 /**
  * Monthly time-series slice — Phase B addition.
- * Per iter5-sdk-migration-map.md: this is Hardcoded research data ("The SDK
- * does not populate them"). Updated by the K.3 weekly manual runbook.
+ * Committed data, published from the market data store (`publish.mjs`); no SDK populates
+ * it (none is planned, `DR-2026-11-11-market-cleanup-decisions` item 13).
  * Asset keys reuse the canonical `AssetCode` type (not the live-price
  * `assetPrices.*` codes); FX/inflation keys are ISO 4217 currency codes
  * (with locale codes en/pt-BR/de/es for inflation where a locale exists).

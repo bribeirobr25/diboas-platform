@@ -1,7 +1,7 @@
 /**
  * The /market data layer's types: the shapes the weekly pipeline's computed files and the
- * editorial files are read into, and the views render. No diBoaS Analytics product, SDK or serving layer will be built (`DR-2026-11-11-market-cleanup-decisions` item 13),
- * so nothing replaces this file; the folder name `analytics-sdk` is historical (C2-S G1).
+ * editorial files are read into, and the views render. No diBoaS Analytics product, SDK or serving layer is planned (the founder: none "for now",
+ * `DR-2026-11-11-market-cleanup-decisions` item 13), so nothing is planned to replace this file; the folder name `analytics-sdk` is historical (C2-S G1).
  *
  * Distinct from `apps/web/src/lib/analytics/types.ts` (host PostHog/GA4
  * event-tracking service). No type-name collisions: this file carries
@@ -36,7 +36,7 @@ export type EnvironmentBias =
 export type Timeframe = 'DAILY' | 'WEEKLY' | 'MONTHLY';
 
 // ---------------------------------------------------------------------------
-// Shared objects (per doc 07 §10)
+// Shared objects (shape first drafted from doc 07 §10, a deleted spec; this file is the contract)
 // ---------------------------------------------------------------------------
 
 export interface Freshness {
@@ -139,7 +139,7 @@ export interface DataStatus {
 }
 
 // ---------------------------------------------------------------------------
-// Endpoint payloads (per doc 07 §12-18)
+// Read payloads (shape first drafted from doc 07 §12-18; this file is the contract)
 // ---------------------------------------------------------------------------
 
 /**
@@ -178,9 +178,9 @@ export interface HistoricalRegimes {
   snapshots: HistoricalRegimeSnapshot[];
   /**
    * When true, the snapshots are illustrative seed data (pre-canonical-engine),
-   * not real engine outputs. `mock-client.server.ts#getHistoricalRegimes()`
-   * returns null when this flag is set, which suppresses the entire
-   * `<HistoricalRegimeChart>` section via the existing page.tsx conditional.
+   * not real engine outputs. `MarketViewShell` renders no `<HistoricalRegimeChart>` section
+   * when this flag is set (its `!historical.synthetic_seed` condition); the fetcher
+   * `fetchHistoricalRegimes` passes the data through unchanged.
    * Added 2026-05-29 per D1 enactment to avoid card-vs-chart contradiction
    * between the real DEFENSIVE regime result and the synthetic CONSTRUCTIVE
    * tail. Removed when (a) enough real snapshots accumulate, OR (b) the chart
@@ -218,7 +218,7 @@ export interface ProductDisclaimerData {
 }
 
 // ---------------------------------------------------------------------------
-// Page data and host copy (per doc 09 §3.1). The mock client provider and its
+// Page data and host copy (shape first drafted from doc 09 §3.1; this file is the contract). The mock client provider and its
 // hooks were removed 2026-10-21: nothing read them, and the page renders on the
 // server from `AnalyticsInitialData`.
 // ---------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 {
-  "_comment": "Generated 2026-05-14 against docs/mvp/platform/07_api_contract_response_schema.md §26. Default fixture for /market page placeholder phase. Iteration 3 replaces with versioned data/market/current.json; iteration 5 deletes when real API ships. Score 10/14 = CONSTRUCTIVE band. All localized text keyed by locale code; mock-client.server.ts flattens to per-request locale.",
+  "_comment": "Default Storybook and test fixture (shape from doc 07 §26, 2026-05-14). The live page reads the weekly computed files instead. Score 10/14 = CONSTRUCTIVE band. All localized text keyed by locale code; mock-client.server.ts flattens to per-request locale.",
   "score": 10,
   "max_score": 14,
   "regime_code": "CONSTRUCTIVE",

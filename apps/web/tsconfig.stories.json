@@ -8,7 +8,8 @@
     "src/**/*.stories.ts",
     "src/**/*.stories.tsx",
     ".storybook/**/*.ts",
-    "src/types/**/*.d.ts"
+    ".storybook/**/*.tsx",
+    "src/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

@@ -122,7 +122,7 @@ export const WithBackground: Story = {
       ...DEFAULT_CONFIG,
       section: {
         ...DEFAULT_CONFIG.section,
-        backgroundColor: 'neutral',
+        backgroundColor: 'enterprise',
       },
     },
   },

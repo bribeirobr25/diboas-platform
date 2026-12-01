@@ -132,30 +132,31 @@ describe('ATTR-1: the signup-source label', () => {
 
   // 5.186 (C2-S G1): both share events say the share came from the market band. W-C renamed the
   // source from the retired `adelaide_daily`; nothing pinned it, so a rename could regress unseen.
+  // Three paths: the native sheet, the clipboard fallback, and a native sheet that fails with a
+  // non-Abort error and falls back to copy. `navigator` is restored by descriptor, not by value.
   it.each([
-    ['the native share sheet', 'native'],
-    ['the clipboard fallback', 'copy'],
+    ['the native share sheet', 'native', ['native', 'native']],
+    ['the clipboard fallback', 'copy', ['copy', 'copy']],
+    ['a failed native sheet falling back to copy', 'native-fails', ['native', 'copy']],
   ] as const)(
-    'should send both share events with source "adelaide_market" through %s',
-    async (_path, platform) => {
+    'should send share_initiated then share_completed with source "adelaide_market" through %s',
+    async (_path, mode, platforms) => {
       const { analyticsService } = await import('@/lib/analytics');
       const track = vi.mocked(analyticsService.track);
       track.mockClear();
-      const nav = navigator as Navigator & { share?: unknown };
-      const savedShare = nav.share;
-      const savedClipboard = navigator.clipboard;
-      if (platform === 'native') {
-        Object.defineProperty(nav, 'share', {
-          value: vi.fn().mockResolvedValue(undefined),
-          configurable: true,
-        });
-      } else {
-        Object.defineProperty(nav, 'share', { value: undefined, configurable: true });
-        Object.defineProperty(navigator, 'clipboard', {
-          value: { writeText: vi.fn().mockResolvedValue(undefined) },
-          configurable: true,
-        });
-      }
+      const saved = {
+        share: Object.getOwnPropertyDescriptor(navigator, 'share'),
+        clipboard: Object.getOwnPropertyDescriptor(navigator, 'clipboard'),
+      };
+      const clipboard = { writeText: vi.fn().mockResolvedValue(undefined) };
+      const share =
+        mode === 'native'
+          ? vi.fn().mockResolvedValue(undefined)
+          : mode === 'native-fails'
+            ? vi.fn().mockRejectedValue(new Error('sheet unavailable'))
+            : undefined;
+      Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+      Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true });
       try {
         const { container } = render(
           <MarketCtaBand
@@ -179,17 +180,22 @@ describe('ATTR-1: the signup-source label', () => {
         const events = track.mock.calls.map(
           ([e]) => e as { name: string; parameters: Record<string, unknown> }
         );
-        expect(events.map((e) => e.parameters.platform)).toEqual([platform, platform]);
+        expect(events.map((e) => e.name)).toEqual(['share_initiated', 'share_completed']);
+        expect(events.map((e) => e.parameters.platform)).toEqual(platforms);
         for (const e of events) expect(e.parameters.source).toBe('adelaide_market');
       } finally {
-        Object.defineProperty(nav, 'share', { value: savedShare, configurable: true });
-        Object.defineProperty(navigator, 'clipboard', {
-          value: savedClipboard,
-          configurable: true,
-        });
+        for (const key of ['share', 'clipboard'] as const) {
+          const d = saved[key];
+          if (d) Object.defineProperty(navigator, key, d);
+          else delete (navigator as unknown as Record<string, unknown>)[key];
+        }
       }
     }
   );
+
+  it('should leave navigator as it found it after the share cases', () => {
+    expect(Object.getOwnPropertyDescriptor(navigator, 'share')).toBeUndefined();
+  });
 
   it('should hold the tool label when a result CTA is clicked', () => {
     const { container } = render(

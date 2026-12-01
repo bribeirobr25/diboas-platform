@@ -239,7 +239,7 @@ what the user is told when it is used**. Governed by `DATA_VINTAGE_POLICY.md`; i
 by `INSTRUMENTATION_CONTRACT.md`. Then the three horizons explicitly:
 
 1. **Today** — the current cadence, as a single owned constant rather than a value per provider.
-2. **Swap-ready** — the interface that lets the analytics product replace a source with no change to
+2. **Swap-ready** — the interface that lets a provider replace a source with no change to
    consumers. The property that makes it true: consumers receive data as arguments and never fetch.
    Verify it; do not assume it.
 3. **Real-time at launch** — what changes for the real app, and whether that is a constant or an

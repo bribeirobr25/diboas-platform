@@ -7,14 +7,14 @@
  * round-2 — feature-specific structured-data lives with its feature).
  *
  * The helper consumes `AnalyticsInitialData`, the shape the /market data layer's fetchers
- * return (no analytics SDK will replace them: C2-S G1, `DR-2026-11-11-market-cleanup-decisions`
+ * return (no analytics SDK is planned to replace them: C2-S G1, `DR-2026-11-11-market-cleanup-decisions`
  * item 13).
  *
  * `datePublished` / `dateModified` MVP decision (M4 round-1): set both equal
  * to `regime.last_updated_at`. Adelaide Market is a weekly editorial product
  * where each cycle's regime data IS a new publication, not an update to a
- * prior article (the cadence was daily in the iter-4 plan; it ships weekly). Re-evaluate if iter-5+ introduces archived/permalinked
- * historical regime views.
+ * prior article (the cadence was daily in the iter-4 plan; it ships weekly). Re-evaluate if archived or
+ * permalinked historical regime views are ever added.
  */
 
 import type { SupportedLocale } from '@diboas/i18n/server';
