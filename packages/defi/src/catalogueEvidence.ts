@@ -26,7 +26,7 @@
  *            requirement type · an exit / network-cost requirement type
  * ```
  *
- * Replay is already typed and live (`journey.ts` branches on the return model and
+ * Replay is already typed and live (`decide/advanceTime.ts` branches on the return model and
  * gives market legs price history). Exit is already gated independently by
  * network cost. Current valuation has no consumer — the goal surface values a
  * position from the replay ledger, never from a current price. Building

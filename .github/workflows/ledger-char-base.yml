@@ -23,7 +23,7 @@ name: ledger-char-base
 # code review is the control for that. GitHub runs the PR's own copy of THIS file. The PR's
 # dependencies are under test by design, except the judge's runtime (vitest, vite, happy-dom,
 # @vitejs/plugin-react) and decimal.js, which this job names in a notice: such a bump is reviewed as a
-# judge change (plan P12b B10; until plan D14 ends, after 3b's post-merge probe, it waits);
+# judge change (plan P12b B10);
 # `@diboas/test-support`, `apps/sandbox/tsconfig.json`, `.npmrc`, `pnpm-workspace.yaml`, `patches/`
 # and the root `package.json` and `turbo.json` still reach the PR's recording, so a change to them
 # is printed as a notice and must be named in the PR record.
@@ -118,7 +118,7 @@ jobs:
           fi
           RUNTIME=$(git diff --text "$BASE_SHA" HEAD -- pnpm-lock.yaml | grep -E "^[+-] +'?(vitest|vite|happy-dom|@vitejs/plugin-react|decimal\.js)@" || true)
           if [ -n "$RUNTIME" ]; then
-            echo "::notice::This PR moves the judge's runtime or decimal.js: it is reviewed as a judge change (plan P12b B10; until plan D14 ends, after 3b's post-merge probe, it waits); the PR record must say so:"
+            echo "::notice::This PR moves the judge's runtime or decimal.js: it is reviewed as a judge change (plan P12b B10); the PR record must say so:"
             echo "$RUNTIME"
           fi
           # The PR's own manifest, as data: which cases it says it changed on purpose (P12b B7). Read from
