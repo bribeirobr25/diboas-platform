@@ -10,6 +10,12 @@
       "exact": "04fa3ee06af8139872b0aa85cff3dbc2046bc1780c9386eabb282f5130b57b88",
       "canonical": "ebd04569292c59b94c80cbac4da65cf202b69face3bb78cd79f6aafc2c10da8c"
     },
+    "advance-all-invalid-prices": {
+      "row": 9,
+      "exact": "5a0d39e7b1dcdb9cb7e95c4b61d54b4746622179ba6f312925ba2dd2a76e798c",
+      "canonical": "2bc45f3fc7c596789c49e765d435f1244933818d230b8f719cba14913cfd8c83",
+      "pinnedDefect": "5.1063"
+    },
     "advance-default-source-and-prices": {
       "row": 9,
       "exact": "23df6ee619508e042625c95b223101143f4377a392b4ca7807a15000d497a93e",
@@ -20,10 +26,30 @@
       "exact": "6d70102a494464c7a422f2c117f5239bad10a9de9708f6760cdfb80955b565e3",
       "canonical": "f953741afd05e40ecc5c2f180affbd6c925adaf1b31f3f77c414ece4acc14dfd"
     },
+    "advance-dst-spring-prior-days": {
+      "row": 9,
+      "exact": "9ab13c25e4409c69b774516d3e573d79f0af792236d8943e859dfeff411957aa",
+      "canonical": "d8121337fbde169ca0a9433a0f50c45943186324921882b564e42d4819a42df4"
+    },
+    "advance-empty-points-lending": {
+      "row": 9,
+      "exact": "6d52bd9cd1dbf00312263fd58e1eec80304489cec274b811d4ec172da501e8b1",
+      "canonical": "70c7f49be922bab66b845a76b600af99c8357cca746ecfd45da5ed54600cb31f"
+    },
+    "advance-empty-points-market": {
+      "row": 9,
+      "exact": "fb4aec35330895e06034c257f29fc9232ec5f7fc2bc9c3708e2490f4d2d1b568",
+      "canonical": "19730d9e1128ad4b31dc149447315eb2390e5fb7c1fc30254156c7a4b5f179ef"
+    },
     "advance-epoch-pinned": {
       "row": 9,
       "exact": "50f342ec1e1668ca479a5f2a0d1509ca19e0b426d70d03272294b957c4b301b2",
       "canonical": "6b91c69f946c7241b222e4bc646893757accb3c7e1281723c40118fb1c3b6fc0"
+    },
+    "advance-gapped-series": {
+      "row": 9,
+      "exact": "95288aa9bd7a08a6b8ec1577e86562d5580415d4c97e7dca8e69d239860ab3ba",
+      "canonical": "06f5773557d69f5b89d477c62a7fb124ada28536c7a5be73b2f26837b10ca34f"
     },
     "advance-histories-not-array": {
       "row": 9,
@@ -115,6 +141,11 @@
       "exact": "eddb49ac54e8b29015176919d3d1147d5e9559917b015f2a95d70f1532ae32a9",
       "canonical": "7b980913d547692693b6481021b3edd528eede6917e7637e264e0aa0a236d3b9"
     },
+    "advance-positions-reverse-order": {
+      "row": 9,
+      "exact": "1edfff9886eed55503aaebab02f186690e650b6cd73f1612c48a7a1d435f662c",
+      "canonical": "d290afc92340d2994776d6d788d11fc1283498efb3e1c8e7a7a471e32a551f6f"
+    },
     "advance-price-history-without-stamp": {
       "row": 9,
       "exact": "efa8b2995022eacd0e6db71e43ab918014b3185c104cbf22a2957f9cf107023f",
@@ -155,6 +186,11 @@
       "exact": "98d09ae102775ed7b70255e49243085c70c1c15726d88938f032d8edcf2b3c63",
       "canonical": "0b2f125aa797b5e1609aa284ec60f9f9a64db5217279a3514bd5ab1545acc7d1"
     },
+    "advance-subcent-schedule": {
+      "row": 9,
+      "exact": "df9401cc099f2d9cb4954ea461c704588c531e6ac20200694a68d9d28b826331",
+      "canonical": "2291b2b1b9db668717b7b5f16d3d3b7b4574ec2bf0a15a7a7d9d672aeda8b221"
+    },
     "advance-two-schedules-same-day": {
       "row": 9,
       "exact": "22cb2083a0e71814f81c1fffc44a180cae7b8f62f2e9a7e525d08ee484a4d310",
@@ -189,6 +225,11 @@
       "row": 9,
       "exact": "13c901532fc167c2d1129fc2373a9691ce7e7d7d793cb232c59dd5131e07f592",
       "canonical": "31d813164bc08cd25c415f398ec7399918e223b7a86051371d71fd15e6041a49"
+    },
+    "advance-unreplayable-recurring": {
+      "row": 9,
+      "exact": "fa49014b9584abf517a91bac436341ff152fcaa141044d4429e6c47969a93e2c",
+      "canonical": "3557183bd25f6898272301f26567d83f6ab0e5ad43702a296921a7cb974621cd"
     },
     "advance-unresolved-strategy-schedule": {
       "row": 9,

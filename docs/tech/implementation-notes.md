@@ -450,7 +450,9 @@ Plan P12 (register `5.1008`), ADR-003. Gates: `LEDGER-CHAR-1`, `LEDGER-DECIDE-1`
   and the comparison) and `apps/web/src/lib/__tests__/ledgerCharBaseWorkflow.test.ts` (the workflow, read as
   YAML). _Limit:_ it catches ACCIDENTAL behaviour change, not a PR written to defeat it — the PR's ledger code
   runs in the recorder's process and its install and build run on the runner before the restore — so review is
-  the control for intent. _Do not:_ edit a golden or `frozen.json` by hand; put a judge change in its own PR and
+  the control for intent. A NEW case is recorded on the code before the change it guards, named and unmarked (`CHAR_INITIAL=1
+CHAR_CASES=<new ids only>`: it would rewrite an existing id unmarked, so check that only the new ids changed), and the golden file is then formatted with Prettier (`--ignore-path /dev/null`) so the diff is additions
+  only. _Do not:_ edit a golden or `frozen.json` by hand; put a judge change in its own PR and
   say in its record that it is not judged by its own run; start the recorder through `package.json` in CI.
 
 ## Sandbox browser harness (Q0, 2026-10-17 — do not regress)

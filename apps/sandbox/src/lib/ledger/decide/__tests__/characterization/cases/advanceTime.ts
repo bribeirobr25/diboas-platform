@@ -72,6 +72,8 @@ const undated = <T extends { points: { date: string }[] }>(hs: T[]): T[] =>
 
 const START = '2026-01-01';
 const LONG = 420;
+/** Enough days for the cases added in S1a PR-3·0 (their longest window ends on day 96). */
+const SHORT = 110;
 const lending = (start = START, days = LONG) => [
   apy('skySsr', start, days),
   apy('aaveV3', start, days, 4),
@@ -430,5 +432,114 @@ export const advanceTimeCases: CaseDef[] = [
       })
       .get(),
     run: ({ ledger }) => ledger.advanceTime(HISTORY_SETTLE_DAYS_MAX, lending(), 'real', market()),
+  },
+
+  /* ── Added by S1a PR-3·0 (plan P12b B2), recorded on the code before `advanceTime` moves. ── */
+
+  /* A schedule on a position that resolves in the catalogue but cannot be replayed: its deposits
+     still fire. Passing the replayable positions as the catalogue ones drops them (sabotage ee). */
+  advance(
+    'advance-unreplayable-recurring',
+    withRecurring().add('RecurringSet', {
+      goalId: 'g1',
+      positionId: 'p2',
+      monthlyAmount: '75.00',
+      startSimDay: 0,
+    }),
+    95,
+    'machine',
+    lending(START, SHORT),
+    []
+  ),
+  /* A history that is there but empty is no history: no accrual, and no refused span either. */
+  advance('advance-empty-points-market', invested(), 30, 'machine', lending(START, SHORT), [
+    price('sanctumInf', START, 0),
+    price('jupiterJlp', START, SHORT, 4),
+  ]),
+  advance(
+    'advance-empty-points-lending',
+    invested(),
+    30,
+    'machine',
+    [apy('skySsr', START, SHORT), apy('aaveV3', START, 0), apy('compoundV3', START, SHORT, 3)],
+    market(START, SHORT)
+  ),
+  /* The window opens after Berlin's March change, seventy machine days past the epoch: local-date
+     arithmetic lands on the day before (sabotage dd; an October change cannot move a UTC date). */
+  advance(
+    'advance-dst-spring-prior-days',
+    invested().add('TimeAdvanced', {
+      days: 70,
+      source: 'machine',
+      replayEpoch: '2026-01-20',
+    } as never),
+    5,
+    'machine',
+    lending(START, SHORT),
+    market(START, SHORT)
+  ),
+  /* A day is missing from every series inside the window: no calendar evidence. */
+  advance(
+    'advance-gapped-series',
+    invested(),
+    30,
+    'machine',
+    lending(START, SHORT).map((h) => ({ ...h, points: h.points.filter((_, i) => i !== 12) })),
+    market(START, SHORT).map((h) => ({ ...h, points: h.points.filter((_, i) => i !== 12) }))
+  ),
+  /* The later-named position is held first: due deposits of one day are ordered by position id. */
+  advance(
+    'advance-positions-reverse-order',
+    history()
+      .grant()
+      .goal('g1')
+      .fund('g1', '2100.00')
+      .enterV2('g1', 'p2', '1000.00', 'stableGrowth')
+      .enterV2('g1', 'p1', '1000.00', 'safeHarbor')
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'p2',
+        monthlyAmount: '80.00',
+        startSimDay: 0,
+      })
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'p1',
+        monthlyAmount: '80.00',
+        startSimDay: 0,
+      }),
+    65,
+    'machine',
+    lending(START, SHORT),
+    market(START, SHORT)
+  ),
+  /* A schedule below one cent: what the pool grants and what is booked. */
+  advance(
+    'advance-subcent-schedule',
+    invested().add('RecurringSet', {
+      goalId: 'g1',
+      positionId: 'p1',
+      monthlyAmount: '0.004',
+      startSimDay: 0,
+    }),
+    65,
+    'machine',
+    lending(START, SHORT),
+    market(START, SHORT)
+  ),
+  /* Dated prices that are all zero are booked as flat today (`5.1063`, pinned; S1b changes it). */
+  {
+    ...advance(
+      'advance-all-invalid-prices',
+      invested(),
+      30,
+      'machine',
+      lending(START, SHORT),
+      market(START, SHORT).map((h) => ({
+        ...h,
+        points: h.points.map((p) => ({ ...p, priceUsd: 0 })),
+      }))
+    ),
+    pinnedDefect: '5.1063',
   },
 ];
