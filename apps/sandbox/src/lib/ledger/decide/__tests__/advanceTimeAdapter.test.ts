@@ -4,7 +4,7 @@
  * Planted in PR-3·0's trial move and passed by everything else: copies of the caller's arrays,
  * `applyDecision` bypassed, state read by the adapter first.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ProtocolApyHistory, ProtocolPriceHistory } from '@diboas/defi';
 import { advanceTime } from '../../journey';
 import { NOTHING } from '../types';
@@ -38,10 +38,22 @@ vi.mock('../../core', () => {
 const histories: ProtocolApyHistory[] = [];
 const prices: ProtocolPriceHistory[] = [];
 
+const storage = (name: string) => ({
+  setItem: () => spies.log.push(`${name}.setItem`),
+  getItem: () => null,
+  removeItem: () => spies.log.push(`${name}.removeItem`),
+});
+
 beforeEach(() => {
   spies.log.length = 0;
+  vi.stubGlobal('sessionStorage', storage('sessionStorage'));
+  vi.stubGlobal('localStorage', storage('localStorage'));
+  // A value of its own, so returning it would show: the command returns nothing.
+  spies.applyDecision.mockReturnValue('what applyDecision returned');
   spies.decideAdvanceTime.mockReturnValue(spies.decision);
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 /** The one decision call's arguments, after checking the decision went to `applyDecision` once. */
 function decidedWith() {
@@ -53,6 +65,8 @@ function decidedWith() {
   const [intent, env, ctx] = spies.decideAdvanceTime.mock.calls[0]!;
   expect(ctx).toBe(spies.context);
   expect(env.histories, "the caller's own array").toBe(histories);
+  expect(Object.isFrozen(histories), "the caller's array, left as it was").toBe(false);
+  expect(Object.isFrozen(prices)).toBe(false);
   return { intent, env };
 }
 
@@ -60,8 +74,8 @@ describe('S1a PR-3a · the advanceTime adapter', () => {
   it('should take the days as intent when the machine is advanced', () => {
     expect(advanceTime(30, histories, 'machine', prices)).toBeUndefined();
     const { intent, env } = decidedWith();
-    expect(intent).toEqual({ days: 30 });
-    expect(env).toEqual({ source: 'machine', histories, priceHistories: prices });
+    expect(intent).toStrictEqual({ days: 30 });
+    expect(env).toStrictEqual({ source: 'machine', histories, priceHistories: prices });
     expect(env.priceHistories).toBe(prices);
   });
 
@@ -69,14 +83,27 @@ describe('S1a PR-3a · the advanceTime adapter', () => {
     advanceTime(3, histories, 'real', prices);
     const { intent, env } = decidedWith();
     expect(intent).toBe(NOTHING);
-    expect(env).toEqual({ source: 'real', days: 3, histories, priceHistories: prices });
+    expect(env).toStrictEqual({ source: 'real', days: 3, histories, priceHistories: prices });
     expect(env.priceHistories).toBe(prices);
   });
 
-  it('should default to the machine with no price histories', () => {
+  it('should advance the machine with no price histories when only the days are given', () => {
     advanceTime(30, histories);
     const { intent, env } = decidedWith();
-    expect(intent).toEqual({ days: 30 });
-    expect(env).toEqual({ source: 'machine', histories, priceHistories: [] });
+    expect(intent).toStrictEqual({ days: 30 });
+    expect(env).toStrictEqual({ source: 'machine', histories, priceHistories: [] });
+  });
+
+  it('should pass null price histories on as they are when a caller gives them', () => {
+    advanceTime(30, histories, 'machine', null as never);
+    const { env } = decidedWith();
+    expect(env.priceHistories).toBeNull();
+  });
+
+  it('should keep an unknown source as it is when a caller gives one', () => {
+    advanceTime(30, histories, 'other' as never, prices);
+    const { intent, env } = decidedWith();
+    expect(intent).toStrictEqual({ days: 30 });
+    expect(env.source).toBe('other');
   });
 });
