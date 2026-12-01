@@ -3,7 +3,7 @@
  *
  * Every history is LITERAL-dated (never the defi fixture calendar, which reads the real clock:
  * `fixtures.ts:153`), and one crosses Berlin's daylight-saving change on 2026-10-25, since the
- * epoch arithmetic at `journey.ts:478-480` runs on the history's dates.
+ * epoch arithmetic in `decide/advanceTime.ts` runs on the history's dates.
  */
 import type { DataStamp, ProtocolApyHistory, ProtocolId, ProtocolPriceHistory } from '@diboas/defi';
 import { HISTORY_SETTLE_DAYS_MAX } from '@/lib/market/historyWindow';
@@ -236,7 +236,7 @@ export const advanceTimeCases: CaseDef[] = [
     30,
     'machine'
   ),
-  /* A schedule whose goal is gone (`journey.ts:498`, the `false` branch): inert, like a paused one. */
+  /* A schedule whose goal is gone (the schedule filter's `false` branch): inert, like a paused one. */
   advance(
     'advance-orphan-schedule',
     invested().add('RecurringSet', {

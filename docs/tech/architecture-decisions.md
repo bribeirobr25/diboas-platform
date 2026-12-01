@@ -210,7 +210,7 @@ Each Practice ledger command (`apps/sandbox/src/lib/ledger/{journey,rules,credit
 ### Consequences
 
 - The browser today and the server later apply one rule set; S1b (stricter rules) and S1c (the command contract) edit one place.
-- The behaviour lock (`LEDGER-CHAR-1`) is heavy by design: about 340 recorded cases, and a few MB of expected-output files. While S1a is in flight nothing else may change the ledger or its pure dependencies (plan P12 D14).
+- The behaviour lock (`LEDGER-CHAR-1`) is heavy by design: about 385 recorded cases, and tens of MB of expected-output files. A case changes only by name (a register id, plan P12b).
 
 ### Triggers to reconsider
 
@@ -220,4 +220,4 @@ Each Practice ledger command (`apps/sandbox/src/lib/ledger/{journey,rules,credit
 
 ### References
 
-- Plan P12 (`audit/WEBAPP_PLANS_2026-11-04/P12_S1A_COMMAND_SPLIT.md`, private docs); gate `LEDGER-CHAR-1` in `docs/tech/engineering-gates.md` (`LEDGER-DECIDE-1` joins it with PR-2).
+- Plan P12 (`audit/WEBAPP_PLANS_2026-11-04/P12_S1A_COMMAND_SPLIT.md`, private docs); gate `LEDGER-CHAR-1` in `docs/tech/engineering-gates.md` and `LEDGER-DECIDE-1`.

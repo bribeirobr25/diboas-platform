@@ -281,7 +281,7 @@ export async function runCase(def: CaseDef): Promise<Observation> {
       args: [...calls.map((c) => JSON.parse(c.before) as unknown), JSON.parse(extraBefore)],
       timeline,
       result,
-      // The projected state without its `events` echo: the log itself is compared byte for byte
+      // The projected state without its `events` echo: the log itself is compared
       // in `storage`, so repeating it here would only double every golden.
       stateAfter: def.rawStorage
         ? null
