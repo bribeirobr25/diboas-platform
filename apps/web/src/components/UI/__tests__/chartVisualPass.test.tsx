@@ -267,12 +267,13 @@ describe('DivergenceChart — two drawings, one shown', () => {
     expect(source).toMatch(/\.muted \.swatchLine\s*\{[^}]*opacity:\s*0\.7/);
   });
 
-  it('should set a long end figure (more than 10 characters) one font step smaller on the wide drawing', () => {
-    const c = renderChart({ formatValue: (n) => (n > 120 ? 'R$ 1.234.567,89' : `R$ ${n}`) });
+  it('should set a long end figure (more than 9 characters) one font step smaller on the wide drawing', () => {
+    // "R$ 108.833" (10 characters) overflowed the card at 798 px (G8 Part E); "R$ 90" did not.
+    const c = renderChart({ formatValue: (n) => (n > 120 ? 'R$ 108.833' : `R$ ${n}`) });
     const values = [...c.querySelectorAll('[role="img"] > svg:first-child text')].filter((t) =>
       t.textContent?.startsWith('R$')
     );
-    const long = values.find((t) => t.textContent === 'R$ 1.234.567,89')!;
+    const long = values.find((t) => t.textContent === 'R$ 108.833')!;
     const short = values.find((t) => t.textContent === 'R$ 90')!;
     expect(long.getAttribute('class')).toMatch(/endValueLong/);
     expect(short.getAttribute('class')).not.toMatch(/endValueLong/);

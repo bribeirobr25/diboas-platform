@@ -77,8 +77,11 @@ export function markerShapes(
   );
 }
 
-/** An end value longer than this uses the next smaller font on the wide drawing. */
-export const LONG_FIGURE = 10;
+/**
+ * An end value longer than this uses the next smaller font on the wide drawing. Measured (G8 Part E):
+ * "R$ 108.833" (10 characters) at the 24 px size ran 6 px past the card at 798 px; at 20 px it fits.
+ */
+export const LONG_FIGURE = 9;
 
 const VIEW_W = 640;
 const VIEW_H = 320;

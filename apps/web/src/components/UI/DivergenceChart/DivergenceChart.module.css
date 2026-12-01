@@ -140,7 +140,7 @@
   font-weight: var(--font-weight-bold, 700);
 }
 
-/* A long figure (more than 10 characters, e.g. a seven-figure BRL value) takes the
+/* A long figure (more than 9 characters, e.g. "R$ 108.833" or a seven-figure BRL value) takes the
    next smaller size, chosen at render from the string, so it stays inside the card. */
 .endValueLong {
   font-size: var(--font-size-xl);
