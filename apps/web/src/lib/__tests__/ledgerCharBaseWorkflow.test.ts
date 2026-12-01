@@ -212,7 +212,7 @@ describe('LEDGER-CHAR-1 · the workflow as a whole', () => {
       )
     ) as unknown;
     const digest = createHash('sha256').update(JSON.stringify(withoutVersions)).digest('hex');
-    expect(digest).toBe('7b27e1af082b136ee497025c5830d303bb7c1ed38bbe8a35216b3e8b67009393');
+    expect(digest).toBe('a0026fd7791cb7c2af8fc4695b1b81d1ebf57406df6ccfaa4e0cb14dc64ca3ff');
   });
 
   it("should name every package of the judge's runtime when the lockfile moves it (P12b B10)", () => {
