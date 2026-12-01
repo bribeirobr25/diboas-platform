@@ -388,6 +388,8 @@ describe('5.921(c) — every ICU branch is read as the reader sees it', { timeou
           const id = `${locale}::${ns}::${path}`;
           const { readings: variants, error } = icuBranches(leaf);
           if (error) return void unread.push(`${id} — ${error}`);
+          // A block the expander saw but produced no reading for is unread too (G7 audit).
+          if (variants.length === 0) return void unread.push(`${id} — no reading`);
           if (ALLOW.get(id) === fingerprint(leaf)) return;
           for (const v of variants)
             if (anyReadingPairs(v) || anyReadingPairs(served(v, locale)))
