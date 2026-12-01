@@ -366,7 +366,7 @@ describe('publish.mjs as a command: write, --check, --verify-manifest', () => {
         f
       ).toBe(true);
     }
-  });
+  }, 30_000); // 5.1064: three prettier checks after a full publish (1.3 s alone, ~4 s of the 5 s default on main's run; timed out under load)
 
   it('should pass --check on its own output and fail it after a hand edit of either file', () => {
     const { out, store } = setup();
