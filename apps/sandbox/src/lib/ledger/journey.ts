@@ -2,7 +2,7 @@
  * Core-journey actions (P2BD-4 extraction): grant, goals, strategy entry/exit,
  * the time machine, recurring. Composed over the `ledger/core` seam; consumed
  * via the `ledgerClient` barrel. Since S1a (plan P12) each command is an ADAPTER:
- * its rule is a pure decision in `decide/journey.ts`, and this file keeps the
+ * its rule is a pure decision in `decide/journey.ts` (row 9: `decide/advanceTime.ts`), and this file keeps the
  * command's name and signature and does the writing.
  */
 

@@ -97,7 +97,7 @@ describe('S1a PR-2 · decisions agree with the hand-written labels', () => {
     async (_id, def) => agrees(def)
   );
 
-  /* Row 9 replays hundreds of days per case (8.8 s and 10.8 s measured under load): its own budget. */
+  /* Some row 9 cases replay a year or more (8.8 s and 10.8 s measured under load): their own budget. */
   it.each(named(all.filter(row9)))(
     'should decide what the label says when the time machine case %s runs',
     async (_id, def) => agrees(def),

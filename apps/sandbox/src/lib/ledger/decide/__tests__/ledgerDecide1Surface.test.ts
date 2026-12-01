@@ -58,12 +58,13 @@ const GLOBALS: Record<string, readonly Use[]> = {
  * How a value imported from a package may be used (re-attack 2026-11-24: `Decimal.random()` is
  * randomness and `Decimal.set()` changes every money calculation's precision). `Decimal` may be
  * constructed with one argument and compared with `min`/`max`; every other imported value may only
- * be called or passed — never have a member read.
+ * be called or passed — never have a member read — but for the two from @diboas/defi below.
  */
 const PACKAGE_VALUE_USES: Record<string, readonly string[]> = {
   'decimal.js:default': ['new1', '.min', '.max'],
-  // P12b B4: the catalogue is called, and the return model is read by key and nothing else, so no
-  // decision can change it (a write anywhere along `MODEL[k].x`, or the whole map passed on).
+  // P12b B4: the catalogue is called, and the return model is read by key and nothing else. A direct
+  // write (anywhere along `MODEL[k].x`) or the whole map passed on fails. A write through a local alias
+  // of an entry, or into what `getStrategy` returns, is NOT seen here; the decision test freezes both.
   '@diboas/defi:getStrategy': ['call'],
   '@diboas/defi:PROTOCOL_RETURN_MODEL': ['key-read'],
 };
@@ -115,6 +116,24 @@ function howUsed(node: ts.Identifier): Use | 'key-read' | 'key-write' | 'new-oth
   return 'bare';
 }
 
+const LOGICAL = new Set([
+  ts.SyntaxKind.BarBarToken,
+  ts.SyntaxKind.AmpersandAmpersandToken,
+  ts.SyntaxKind.QuestionQuestionToken,
+]);
+/** Does `p` have the value of its part `node`: wrappers, a choice's side, the last of a comma? */
+const passesOn = (p: ts.Node, node: ts.Node): boolean =>
+  ts.isParenthesizedExpression(p) ||
+  ts.isNonNullExpression(p) ||
+  ts.isAsExpression(p) ||
+  ts.isSatisfiesExpression(p) ||
+  ts.isTypeAssertionExpression(p) ||
+  ts.isAwaitExpression(p) ||
+  (ts.isConditionalExpression(p) && p.condition !== node) ||
+  (ts.isBinaryExpression(p) &&
+    (LOGICAL.has(p.operatorToken.kind) ||
+      (p.operatorToken.kind === ts.SyntaxKind.CommaToken && p.right === node)));
+
 /** Is this access, or anything read through it, assigned, deleted, incremented or called? */
 function isChanged(access: ts.Expression): boolean {
   let node: ts.Node = access;
@@ -122,23 +141,20 @@ function isChanged(access: ts.Expression): boolean {
   while (
     ((ts.isPropertyAccessExpression(p) || ts.isElementAccessExpression(p)) &&
       p.expression === node) ||
-    ts.isParenthesizedExpression(p) ||
-    ts.isNonNullExpression(p) ||
-    ts.isAsExpression(p) ||
-    ts.isSatisfiesExpression(p) ||
-    ts.isTypeAssertionExpression(p)
+    passesOn(p, node)
   ) {
     node = p;
     p = node.parent;
   }
   if (ts.isCallExpression(p) && p.expression === node) return true;
+  if (ts.isTaggedTemplateExpression(p) && p.tag === node) return true;
   if (ts.isDeleteExpression(p)) return true;
   if (ts.isPrefixUnaryExpression(p) || ts.isPostfixUnaryExpression(p))
     return (
       p.operator === ts.SyntaxKind.PlusPlusToken || p.operator === ts.SyntaxKind.MinusMinusToken
     );
-  if (ts.isForInStatement(p) || ts.isForOfStatement(p)) return p.initializer === node;
-  // `=`, `+=` …, and a target inside a destructuring pattern: `[MODEL[k].x] = …`, `({ a: MODEL[k].x } = …)`.
+  // A target of `=`, `+=` … or of a loop, alone or inside a destructuring pattern: `[MODEL[k].x] = …`,
+  // `({ a: MODEL[k].x } = …)`, `for ([MODEL[k].x] of …)`.
   while (
     ts.isArrayLiteralExpression(p) ||
     ts.isObjectLiteralExpression(p) ||
@@ -150,6 +166,7 @@ function isChanged(access: ts.Expression): boolean {
     node = p;
     p = node.parent;
   }
+  if (ts.isForInStatement(p) || ts.isForOfStatement(p)) return p.initializer === node;
   return (
     ts.isBinaryExpression(p) &&
     p.left === node &&
@@ -229,6 +246,21 @@ function surfaceFindings(
       if (ts.isImportEqualsDeclaration(stmt)) at(stmt, 'import = require(...)');
       if (ts.isExportDeclaration(stmt) && stmt.moduleSpecifier && !stmt.isTypeOnly)
         at(stmt, 're-export from another module');
+      // `export { getStrategy }` of an imported name: the importer would read it as this module's own.
+      if (
+        ts.isExportDeclaration(stmt) &&
+        !stmt.moduleSpecifier &&
+        !stmt.isTypeOnly &&
+        stmt.exportClause &&
+        ts.isNamedExports(stmt.exportClause)
+      )
+        for (const el of stmt.exportClause.elements) {
+          const target = checker.getExportSpecifierLocalTargetSymbol(el);
+          const imported = target?.declarations?.some(
+            (d) => ts.isImportSpecifier(d) || ts.isImportClause(d) || ts.isNamespaceImport(d)
+          );
+          if (!el.isTypeOnly && imported) at(el, 'an import exported again');
+        }
       if (ts.isImportDeclaration(stmt) && ts.isStringLiteral(stmt.moduleSpecifier)) {
         const spec = stmt.moduleSpecifier.text;
         if (spec.startsWith('.') || spec.startsWith('@/')) continue; // part 3 walks these
@@ -271,13 +303,18 @@ function surfaceFindings(
         return;
       }
       // `({}).constructor.constructor('…')()` reaches Function without naming a global.
+      // Destructured, it is the same reach; `__proto__` reaches the prototype every object shares.
+      const reaches = (name: string) => name === 'constructor' || name === '__proto__';
       if (
-        (ts.isPropertyAccessExpression(node) && node.name.text === 'constructor') ||
+        (ts.isPropertyAccessExpression(node) && reaches(node.name.text)) ||
         (ts.isElementAccessExpression(node) &&
           ts.isStringLiteralLike(node.argumentExpression) &&
-          node.argumentExpression.text === 'constructor')
+          reaches(node.argumentExpression.text)) ||
+        (ts.isBindingElement(node) &&
+          ts.isIdentifier(node.propertyName ?? node.name) &&
+          reaches(((node.propertyName ?? node.name) as ts.Identifier).text))
       )
-        at(node, '.constructor access');
+        at(node, '.constructor or __proto__ access');
       if (
         ts.isImportDeclaration(node) ||
         ts.isExportDeclaration(node) ||
@@ -299,7 +336,8 @@ function surfaceFindings(
         const global =
           decls.length === 0 ||
           decls.every((d) => program.isSourceFileDefaultLibrary(d.getSourceFile()) || ambient(d));
-        const packageImport = decls.length > 0 ? importedFromPackage(decls[0]!) : null;
+        // Every declaration: a local `type X` merged with `import { X }` comes first in the list.
+        const packageImport = decls.map(importedFromPackage).find((name) => name !== null) ?? null;
         if (packageImport) {
           const use = howUsed(node);
           const permitted = PACKAGE_VALUE_USES[packageImport] ?? NAMED_PACKAGE_VALUE_USES;
@@ -440,6 +478,15 @@ describe(
         "export const f = (s: { goals: unknown[] }) => s.goals['constructor'];",
         'computed constructor access',
       ],
+      ['const { constructor: F } = {};\nexport const f = F;', 'a destructured constructor'],
+      [
+        'const { constructor } = {};\nexport const f = constructor;',
+        'a destructured constructor, short form',
+      ],
+      [
+        'export const f = (o: object) => { (o as { __proto__: { x: number } }).__proto__.x = 1; };',
+        'the shared prototype',
+      ],
       [
         "import Decimal from 'decimal.js';\nexport const f = () => Decimal.random();",
         'Decimal.random',
@@ -477,6 +524,46 @@ describe(
           ],
           ["for (MODEL['a' as never].kind of ['lending' as const]);", 'a loop target'],
           ["(MODEL['a' as never] as unknown as { n: number }).n += 1;", 'adding to one'],
+          ["(MODEL['a' as never] as unknown as { n: number }).n **= 2;", 'raising one'],
+          ["MODEL['a' as never] ??= null as never;", 'a logical assignment'],
+          [
+            "(MODEL['a' as never] satisfies object).kind = 'lending';",
+            'assigning through satisfies',
+          ],
+          ["(<{ kind: string }>MODEL['a' as never]).kind = 'x';", 'assigning through an old cast'],
+          [
+            "(1 > 0 ? MODEL['a' as never] : MODEL['b' as never]).kind = 'lending';",
+            'assigning through a choice',
+          ],
+          ["(null ?? MODEL['a' as never]).kind = 'lending';", 'assigning through ??'],
+          [
+            "(MODEL['a' as never] || MODEL['b' as never]).kind = 'lending';",
+            'assigning through ||',
+          ],
+          [
+            "(MODEL['a' as never] && MODEL['b' as never]).kind = 'lending';",
+            'assigning through &&',
+          ],
+          ["(0, MODEL['a' as never]).kind = 'lending';", 'assigning through a comma'],
+          [
+            "(MODEL['a' as never] as unknown as (s: TemplateStringsArray) => void)`x`;",
+            'a tagged template',
+          ],
+          ["for ([MODEL['a' as never].kind] of [['lending' as const]]);", 'a loop array pattern'],
+          [
+            "for ({ a: MODEL['a' as never].kind } of [{ a: 'lending' as const }]);",
+            'a loop object pattern',
+          ],
+          ["for ((MODEL['a' as never] as unknown as { k: string }).k in {});", 'a for-in target'],
+          [
+            "[...(MODEL['a' as never] as unknown as { l: string[] }).l] = ['x'];",
+            'a rest array target',
+          ],
+          [
+            "({ ...(MODEL['a' as never] as unknown as { o: object }).o } = {});",
+            'a rest object target',
+          ],
+          ["[(MODEL['a' as never].kind)] = ['lending'];", 'a wrapped pattern target'],
           ['const m = MODEL; return m;', 'the whole map as a value'],
           ['return MODEL.skySsr;', 'a named member'],
         ] as const
@@ -491,6 +578,19 @@ describe(
       [
         "import { STRATEGY_CATALOG } from '@diboas/defi';\nexport const f = STRATEGY_CATALOG;",
         'the catalogue itself',
+      ],
+      [
+        "import { PROTOCOL_RETURN_MODEL } from '@diboas/defi';\nexport { PROTOCOL_RETURN_MODEL as MODEL };",
+        'the map exported again',
+      ],
+      [
+        "import { getStrategy } from '@diboas/defi';\nexport { getStrategy };",
+        'the catalogue reader exported again',
+      ],
+      ["import Decimal from 'decimal.js';\nexport { Decimal };", 'a default import exported again'],
+      [
+        "type PROTOCOL_RETURN_MODEL = unknown;\nimport { PROTOCOL_RETURN_MODEL } from '@diboas/defi';\nexport const f = PROTOCOL_RETURN_MODEL;",
+        'an import hidden behind a type of its name',
       ],
     ])('should find %s (%s) in a decision', (code) => {
       expect(plant(code)).not.toEqual([]);
@@ -507,6 +607,9 @@ describe(
         "import type { Proposal } from '@diboas/investing';\nexport const f = (p: Proposal) => p.weekSet;",
       ],
       ['export const f = (iso: string) => new Date(iso).getTime();'],
+      [
+        "import { getStrategy, PROTOCOL_RETURN_MODEL as M } from '@diboas/defi';\nexport const f = (k: 'skySsr', up: boolean) => { const s = getStrategy('safeHarbor'); let kinds = ['x']; kinds = [M[k].kind]; for (const kind of [M[k].kind]) kinds.push(kind); const one = up ? M[k].kind : (M[k].kind ?? 'x'); return [s, kinds, one, M[k].kind === 'market', { a: M[k].kind }]; };",
+      ],
       ['export const f = (s: string) => Date.parse(s);'],
       ['export const f = (a: number[]) => new Set(a).size + new Map<string, number>().size;'],
       ['export const f = (x: number) => Number.isFinite(x) && Math.max(x, 0) === Math.round(x);'],
