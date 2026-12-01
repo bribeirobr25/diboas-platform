@@ -552,8 +552,9 @@
     },
     "create-goal-accepted-today-empty-name": {
       "row": 2,
-      "exact": "e0e8d7ff054edcf9a06e856b5a2c9b105a551fe12c426a3c18dad726bfefde7d",
-      "canonical": "c804c944e7976620ca5da09a95ca75f4ccf11b8ef9815aeac473e0474c5636be"
+      "exact": "76c5fbfef7355e668e8f63a81b1ed29e2e2403b92c1c764b286ad76b1e1a0543",
+      "canonical": "d69f4baa4042fd55219ebfe70ca1f1f128a94109ec28ee9d48da20d89860e019",
+      "regenerationRegisterId": "5.1008"
     },
     "create-goal-accepted-today-horizon-fraction": {
       "row": 2,

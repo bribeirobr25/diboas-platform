@@ -1104,7 +1104,7 @@
               "correlationId": "char-id-2",
               "type": "GoalCreated",
               "goalId": "char-id-1",
-              "name": "",
+              "name": "   ",
               "icon": "x",
               "targetAmount": "10.00",
               "horizonMonths": 1
@@ -1113,7 +1113,7 @@
         ],
         ["project"],
         ["notify"],
-        ["storage.set", "diboas-ledger-v2:sandbox", "<386 chars>"]
+        ["storage.set", "diboas-ledger-v2:sandbox", "<389 chars>"]
       ],
       "result": {
         "return": "char-id-1"
@@ -1135,7 +1135,7 @@
         "goals": [
           {
             "goalId": "char-id-1",
-            "name": "",
+            "name": "   ",
             "icon": "x",
             "targetAmount": "10.00",
             "horizonMonths": 1,
@@ -1170,7 +1170,7 @@
         ]
       },
       "storage": {
-        "diboas-ledger-v2:sandbox": "[{\"eventId\":\"seed-1\",\"simDay\":0,\"recordedAt\":\"2026-07-24T00:00:00.000Z\",\"correlationId\":\"seed-corr-1\",\"type\":\"PlayMoneyGranted\",\"amount\":\"10000.00\",\"currency\":\"USD\",\"mode\":\"b2c\"},{\"eventId\":\"char-id-3\",\"simDay\":0,\"recordedAt\":\"2026-10-31T23:59:59.998Z\",\"correlationId\":\"char-id-2\",\"type\":\"GoalCreated\",\"goalId\":\"char-id-1\",\"name\":\"\",\"icon\":\"x\",\"targetAmount\":\"10.00\",\"horizonMonths\":1}]"
+        "diboas-ledger-v2:sandbox": "[{\"eventId\":\"seed-1\",\"simDay\":0,\"recordedAt\":\"2026-07-24T00:00:00.000Z\",\"correlationId\":\"seed-corr-1\",\"type\":\"PlayMoneyGranted\",\"amount\":\"10000.00\",\"currency\":\"USD\",\"mode\":\"b2c\"},{\"eventId\":\"char-id-3\",\"simDay\":0,\"recordedAt\":\"2026-10-31T23:59:59.998Z\",\"correlationId\":\"char-id-2\",\"type\":\"GoalCreated\",\"goalId\":\"char-id-1\",\"name\":\"   \",\"icon\":\"x\",\"targetAmount\":\"10.00\",\"horizonMonths\":1}]"
       },
       "ids": 3,
       "clockReads": 1,
@@ -1206,7 +1206,7 @@
               "correlationId": "char-id-2",
               "type": "GoalCreated",
               "goalId": "char-id-1",
-              "name": "",
+              "name": "   ",
               "icon": "x",
               "targetAmount": "10.00",
               "horizonMonths": 1
@@ -1215,7 +1215,7 @@
         ],
         ["project"],
         ["notify"],
-        ["storage.set", "diboas-ledger-v2:sandbox", "<386 chars>"]
+        ["storage.set", "diboas-ledger-v2:sandbox", "<389 chars>"]
       ],
       "result": {
         "return": "char-id-1"
@@ -1237,7 +1237,7 @@
         "goals": [
           {
             "goalId": "char-id-1",
-            "name": "",
+            "name": "   ",
             "icon": "x",
             "targetAmount": "10.00",
             "horizonMonths": 1,
@@ -1272,7 +1272,7 @@
         ]
       },
       "storage": {
-        "diboas-ledger-v2:sandbox": "[{\"eventId\":\"seed-1\",\"simDay\":0,\"recordedAt\":\"2026-07-24T00:00:00.000Z\",\"correlationId\":\"seed-corr-1\",\"type\":\"PlayMoneyGranted\",\"amount\":\"10000.00\",\"currency\":\"USD\",\"mode\":\"b2c\"},{\"eventId\":\"char-id-3\",\"simDay\":0,\"recordedAt\":\"2026-10-31T23:59:59.998Z\",\"correlationId\":\"char-id-2\",\"type\":\"GoalCreated\",\"goalId\":\"char-id-1\",\"name\":\"\",\"icon\":\"x\",\"targetAmount\":\"10.00\",\"horizonMonths\":1}]"
+        "diboas-ledger-v2:sandbox": "[{\"eventId\":\"seed-1\",\"simDay\":0,\"recordedAt\":\"2026-07-24T00:00:00.000Z\",\"correlationId\":\"seed-corr-1\",\"type\":\"PlayMoneyGranted\",\"amount\":\"10000.00\",\"currency\":\"USD\",\"mode\":\"b2c\"},{\"eventId\":\"char-id-3\",\"simDay\":0,\"recordedAt\":\"2026-10-31T23:59:59.998Z\",\"correlationId\":\"char-id-2\",\"type\":\"GoalCreated\",\"goalId\":\"char-id-1\",\"name\":\"   \",\"icon\":\"x\",\"targetAmount\":\"10.00\",\"horizonMonths\":1}]"
       },
       "ids": 3,
       "clockReads": 1,

@@ -229,7 +229,7 @@ export function decideCreateGoal(
       ...stamp(correlationId, ctx),
       type: 'GoalCreated',
       goalId,
-      name: intent.name.trim(),
+      name: intent.name.trim() || intent.name,
       icon: intent.icon,
       targetAmount: new Decimal(intent.targetAmount).toFixed(2),
       horizonMonths: intent.horizonMonths,
