@@ -25,6 +25,7 @@
       "apy": "Taxa anual",
       "return": "Rendimento em 1 ano"
     },
+    "diboasCurrencyMarker": "em dólares",
     "footnote": "Taxas comparativas baseadas em dados públicos brasileiros com média dos últimos 5 anos. As taxas podem mudar. Os retornos do diBoaS vêm de uma estratégia e envolvem riscos, incluindo possível perda do capital.",
     "disclosureToggle": "Ver custo completo"
   },
