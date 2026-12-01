@@ -456,7 +456,7 @@ char:update` (Node 24 unless `CHAR_ALLOW_NODE`), only for named cases (`CHAR_CAS
   names it by register id and its hash is the recording just made; the job prints each one (plan P12b B7). It
   runs on PR pushes and on every push to `main` (not on a description edit, whose skip would post a passing
   check). Guards: `charBaseJudge.test.ts` (the recording config, the comparison, the three rules in
-  `scripts/characterization/regenerations.mjs`, the command line) and
+  `apps/sandbox/scripts/characterization/regenerations.mjs`, the command line) and
   `apps/web/src/lib/__tests__/ledgerCharBaseWorkflow.test.ts` (the workflow, read as YAML). _Limit:_ it catches
   ACCIDENTAL behaviour change, not a PR written to defeat it — the PR's ledger code runs in the recorder's
   process and its install and build run on the runner before the restore — so review is the control for intent.
