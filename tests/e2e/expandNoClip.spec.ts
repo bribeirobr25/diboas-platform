@@ -17,6 +17,12 @@ const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
  * let it settle, and report each panel that shows less than its content.
  */
 async function clippedPanels(page: Page, controls: string): Promise<string[]> {
+  // The cards render in the browser (a client section that loads its translations there), so
+  // a query made at `load` on a slow runner found no toggle at all (#993's e2e, three in-run
+  // retries, 2026-12-01). Wait for the page to settle and for a toggle to be visible: the
+  // toggles exist only once the section has rendered, so their clicks have a handler.
+  await page.waitForLoadState('networkidle');
+  await page.locator(`button[aria-controls^="${controls}"]`).first().waitFor({ state: 'visible' });
   // Through the DOM: with 25+ cards, Playwright's wait for a "stable" element can outlast the test
   // budget. Each toggle is a real button; its own click handler runs.
   const result = await page.evaluate(async (prefix) => {
