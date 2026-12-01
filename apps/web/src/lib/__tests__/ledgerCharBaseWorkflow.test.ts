@@ -76,9 +76,11 @@ describe('LEDGER-CHAR-1 · the workflow restores and verifies the base judge', (
     for (const [id, job] of Object.entries(wf.jobs)) {
       expect(job.env?.JUDGE, `${id} redefines JUDGE`).toBeUndefined();
       expect(job.env?.NOTICE_PATHS, `${id} redefines NOTICE_PATHS`).toBeUndefined();
+      expect(job.env?.MANIFEST, `${id} redefines MANIFEST`).toBeUndefined();
       for (const step of job.steps) {
         expect(step.env?.JUDGE, `${id} · ${step.name} redefines JUDGE`).toBeUndefined();
         expect(step.env?.NOTICE_PATHS, `${id} · ${step.name}`).toBeUndefined();
+        expect(step.env?.MANIFEST, `${id} · ${step.name}`).toBeUndefined();
       }
     }
   });
@@ -143,8 +145,35 @@ describe('LEDGER-CHAR-1 · the workflow compares honestly', () => {
     expect(checkout.with?.['sparse-checkout-cone-mode']).toBe(false);
     const run = compare.steps.at(-1)!.run!;
     expect(run.replace(/\\\n\s*/g, '')).toBe(
-      'node apps/sandbox/scripts/characterization/compareOutputs.mjs "$RUNNER_TEMP/out-base" "$RUNNER_TEMP/out-head" apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json\n'
+      'node apps/sandbox/scripts/characterization/compareOutputs.mjs "$RUNNER_TEMP/out-base" "$RUNNER_TEMP/out-head" apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json "$MANIFEST" "$RUNNER_TEMP/head-manifest/manifest.json"\n'
     );
+  });
+
+  it("should hand over the PR's manifest as data when there is something to compare (P12b B7)", () => {
+    expect(wf.env.MANIFEST).toBe(`${JUDGE[0]}/goldens/manifest.json`);
+    const plan = wf.jobs.plan!.steps;
+    const read = plan.findIndex((s) =>
+      s.run?.includes('git show "HEAD:$MANIFEST" > "$RUNNER_TEMP/head-manifest/manifest.json"')
+    );
+    const upload = plan.findIndex((s) => s.with?.name === 'char-head-manifest');
+    expect(read).toBeGreaterThanOrEqual(0);
+    expect(upload).toBeGreaterThan(read);
+    // Unreadable fails the step: it is parsed there, and the step stops on the first error.
+    expect(plan[read]!.run).toMatch(/JSON\.parse/);
+    expect(plan[read]!.run).toMatch(/^set -euo pipefail/);
+    expect(plan[upload]!.if).toBe("steps.plan.outputs.skip == 'false'");
+    expect(plan[upload]!.with?.['if-no-files-found']).toBe('error');
+    // The plan job runs no PR code: it installs and builds nothing.
+    for (const step of plan)
+      expect(step.run ?? '').not.toMatch(/\bpnpm\s+\S|\bnpm\s+\S|\bnpx\s|node_modules/);
+    const down = compare.steps.find((s) => s.with?.name === 'char-head-manifest')!;
+    expect(down.with?.path).toBe('${{ runner.temp }}/head-manifest');
+    const checkout = compare.steps.find((s) => s.uses?.startsWith('actions/checkout@'))!;
+    expect(words(checkout.with?.['sparse-checkout'] as string)).toEqual([
+      `/${JUDGE[1]}/`,
+      `/${JUDGE[0]}/frozen.json`,
+      `/${JUDGE[0]}/goldens/manifest.json`,
+    ]);
   });
 
   it('should let no failure be swallowed anywhere in the workflow', () => {

@@ -158,7 +158,7 @@ export function normalizeLog(args: unknown[]): unknown {
   );
 }
 
-/* ── canonical form (D11; compared from PR-3's commit B) ─────────────────────────── */
+/* ── canonical form (D11; compared since S1a PR-3b) ─────────────────────────── */
 
 const ISO = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g;
 
