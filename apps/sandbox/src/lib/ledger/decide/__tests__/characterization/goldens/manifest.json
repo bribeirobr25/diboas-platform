@@ -553,8 +553,7 @@
     "create-goal-accepted-today-empty-name": {
       "row": 2,
       "exact": "76c5fbfef7355e668e8f63a81b1ed29e2e2403b92c1c764b286ad76b1e1a0543",
-      "canonical": "d69f4baa4042fd55219ebfe70ca1f1f128a94109ec28ee9d48da20d89860e019",
-      "regenerationRegisterId": "5.1008"
+      "canonical": "d69f4baa4042fd55219ebfe70ca1f1f128a94109ec28ee9d48da20d89860e019"
     },
     "create-goal-accepted-today-horizon-fraction": {
       "row": 2,
