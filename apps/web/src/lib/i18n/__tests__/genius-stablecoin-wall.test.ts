@@ -22,6 +22,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { findRenderedText, stripComments } from '@diboas/test-support';
 import { OG_TRANSLATIONS } from '../../../app/api/og/share/ogTranslations';
 
 const TRANSLATIONS_DIR = join(__dirname, '../../../../../../packages/i18n/translations');
@@ -189,6 +190,37 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
       }
     }
     expect(found, 'a code literal pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  /**
+   * JSX text (`5.921`(a), C2-S G7). Text between tags is not a string literal, so the scan above
+   * never saw `<p>Your digital dollar earns…</p>` (a planted one passed, W-B audit). It is read
+   * through the Practice app's COPY-3 reader (`findRenderedText`, moved to `@diboas/test-support`
+   * so both apps share one implementation), on comment-stripped source (`5.623`), and tested with
+   * this wall's own `pairs`. The reader also returns aria-label, title, placeholder and alt
+   * values, which the literal scan already reads; reading them twice only widens.
+   * Scope limit (the reader's, stated in it): JSX prose wrapped across several lines is not read.
+   */
+  const ANY_TEXT = /[\s\S]/;
+  const renderedPairings = (source: string, file: string): string[] =>
+    findRenderedText(stripComments(source, file), ANY_TEXT)
+      .filter((m) => pairs(m.text))
+      .map((m) => `${file}:${m.line} (${m.context}) — "${m.text.slice(0, 120)}"`);
+
+  it('should not pair earn/yield with a stablecoin token in any rendered JSX text under apps/web/src', () => {
+    const files = (readdirSync(WEB_SRC, { recursive: true }) as string[])
+      .map((f) => f.replace(/\\/g, '/'))
+      .filter((f) => f.endsWith('.tsx') && !/(__tests__|\.test\.)/.test(f));
+    expect(files.length).toBeGreaterThan(200);
+    const found = files.flatMap((f) => renderedPairings(readFileSync(join(WEB_SRC, f), 'utf8'), f));
+    expect(found, 'rendered JSX text pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  it('should catch a pairing written as JSX text, not a literal (positive control)', () => {
+    const planted =
+      'export const P = () => (\n  <p className="x">Your digital dollar earns 5% a year</p>\n);\n';
+    expect([...planted.matchAll(LITERAL)].some((m) => pairs(m[0].slice(1, -1)))).toBe(false);
+    expect(renderedPairings(planted, 'planted.tsx')).toHaveLength(1);
   });
 
   it('allow-list has no stale entries (every entry still matches the pairing)', () => {

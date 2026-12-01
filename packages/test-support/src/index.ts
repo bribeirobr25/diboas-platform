@@ -5,3 +5,4 @@
  */
 export { stripComments } from './stripComments';
 export { parseSource } from './parseSource';
+export { findRenderedText, type RenderedTextMatch } from './renderedText';

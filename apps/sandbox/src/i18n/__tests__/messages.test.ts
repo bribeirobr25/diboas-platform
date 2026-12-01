@@ -16,7 +16,7 @@ import { STRATEGY_CATALOG } from '@diboas/defi';
 import { GOAL_ICONS } from '@diboas/investing';
 import { SANDBOX_LOCALES } from '../config';
 import { flattenMessages, getMessages, getRawMessages } from '../loadMessages';
-import { findRenderedText } from '../renderedText';
+import { findRenderedText } from '@diboas/test-support';
 
 /** The component/app source tree, walked as CID-1 walks it. */
 const SRC = join(__dirname, '..', '..');
