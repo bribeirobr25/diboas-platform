@@ -8,11 +8,13 @@
  *   `effect`  → nothing appended, at least one effect (the decline);
  *   `noop:<reason>` → nothing appended, that reason.
  * `throw` labels are not checked here: a throw may come from the decision or from the adapter
- * after it, and the characterization suite already pins the throw itself. Row 9 (`advanceTime`)
- * has no decision until PR-3; previews, the core seams and the walk are not commands.
+ * after it, and the characterization suite already pins the throw itself. Previews, the core seams
+ * and the walk are not commands. Row 9 (`advanceTime`) replays months, so its cases get their own
+ * budget (S1a PR-3a).
  */
 import { describe, expect, it, vi } from 'vitest';
 import { runCase, type CaseDef } from './characterization/harness';
+import { advanceTimeCases } from './characterization/cases/advanceTime';
 import { journeyCases } from './characterization/cases/journey';
 import { rulesCreditsSimCases } from './characterization/cases/rulesCreditsSim';
 import { lazyReadCases } from './characterization/cases/lazyRead';
@@ -47,45 +49,58 @@ async function recording<T extends Record<string, unknown>>(importOriginal: () =
   return wrapped as T;
 }
 vi.mock('@/lib/ledger/decide/journey', (orig) => recording(orig as never));
+vi.mock('@/lib/ledger/decide/advanceTime', (orig) => recording(orig as never));
 vi.mock('@/lib/ledger/decide/rules', (orig) => recording(orig as never));
 vi.mock('@/lib/ledger/decide/credits', (orig) => recording(orig as never));
 vi.mock('@/lib/ledger/decide/simEvents', (orig) => recording(orig as never));
 
 const checked = (cases: readonly CaseDef[]) =>
-  cases.filter((c) => typeof c.row === 'number' && c.row !== 9 && c.label.expected !== 'throw');
+  cases.filter((c) => typeof c.row === 'number' && c.label.expected !== 'throw');
 
 describe('S1a PR-2 · decisions agree with the hand-written labels', () => {
   const all = [
     ...checked(journeyCases),
     ...checked(rulesCreditsSimCases),
     ...checked(lazyReadCases),
+    ...checked(advanceTimeCases),
   ];
 
   it('should check a case for every split row (non-vacuity)', () => {
     const rows = new Set(all.map((c) => c.row));
-    for (const row of [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19])
+    for (const row of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19])
       expect(rows.has(row), `row ${row}`).toBe(true);
   });
 
-  it.each(all.map((c) => [c.id, c] as const))(
-    'should decide what the label says when case %s runs',
-    async (_id, def) => {
-      (globalThis as Record<string, unknown>)[KEY] = [];
-      await runCase(def);
-      const first = calls()[0];
-      expect(first, `a decision was made in ${def.id}`).toBeDefined();
-      const [kind, reason] = def.label.expected.split(':');
-      if (kind === 'emitted') {
-        expect(first!.outcome.kind).toBe('emitted');
-        expect(first!.append).not.toBeNull();
-        expect([...(first!.outcome.notes ?? [])]).toEqual([...(def.label.notes ?? [])]);
-      } else if (kind === 'effect') {
-        expect(first!.outcome.kind).toBe('emitted');
-        expect(first!.append).toBeNull();
-        expect(first!.effects.length).toBeGreaterThan(0);
-      } else {
-        expect(first!.outcome).toEqual({ kind: 'noop', reason });
-      }
+  async function agrees(def: CaseDef) {
+    (globalThis as Record<string, unknown>)[KEY] = [];
+    await runCase(def);
+    const first = calls()[0];
+    expect(first, `a decision was made in ${def.id}`).toBeDefined();
+    const [kind, reason] = def.label.expected.split(':');
+    if (kind === 'emitted') {
+      expect(first!.outcome.kind).toBe('emitted');
+      expect(first!.append).not.toBeNull();
+      expect([...(first!.outcome.notes ?? [])]).toEqual([...(def.label.notes ?? [])]);
+    } else if (kind === 'effect') {
+      expect(first!.outcome.kind).toBe('emitted');
+      expect(first!.append).toBeNull();
+      expect(first!.effects.length).toBeGreaterThan(0);
+    } else {
+      expect(first!.outcome).toEqual({ kind: 'noop', reason });
     }
+  }
+  const row9 = (c: CaseDef) => c.row === 9;
+  const named = (cases: readonly CaseDef[]) => cases.map((c) => [c.id, c] as const);
+
+  it.each(named(all.filter((c) => !row9(c))))(
+    'should decide what the label says when case %s runs',
+    async (_id, def) => agrees(def)
+  );
+
+  /* Row 9 replays hundreds of days per case (8.8 s and 10.8 s measured under load): its own budget. */
+  it.each(named(all.filter(row9)))(
+    'should decide what the label says when the time machine case %s runs',
+    async (_id, def) => agrees(def),
+    30_000
   );
 });

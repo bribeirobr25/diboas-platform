@@ -62,6 +62,10 @@ const GLOBALS: Record<string, readonly Use[]> = {
  */
 const PACKAGE_VALUE_USES: Record<string, readonly string[]> = {
   'decimal.js:default': ['new1', '.min', '.max'],
+  // P12b B4: the catalogue is called, and the return model is read by key and nothing else, so no
+  // decision can change it (a write anywhere along `MODEL[k].x`, or the whole map passed on).
+  '@diboas/defi:getStrategy': ['call'],
+  '@diboas/defi:PROTOCOL_RETURN_MODEL': ['key-read'],
 };
 const NAMED_PACKAGE_VALUE_USES: readonly string[] = ['call', 'bare'];
 
@@ -70,7 +74,7 @@ const DECIDE_PACKAGES: Record<string, readonly string[]> = {
   'decimal.js': ['default'],
   '@diboas/banking': ['computeExitFee'],
   '@diboas/investing': ['isValidRuleSplit'],
-  '@diboas/defi': [],
+  '@diboas/defi': ['getStrategy', 'PROTOCOL_RETURN_MODEL'],
 };
 const HELPER_PACKAGES: Record<string, readonly string[]> = {
   'decimal.js': ['default'],
@@ -97,10 +101,11 @@ const HELPER_PACKAGES: Record<string, readonly string[]> = {
 };
 
 /** How `node` (an identifier) is used by its parent. */
-function howUsed(node: ts.Identifier): Use | 'computed' | 'new-other' {
+function howUsed(node: ts.Identifier): Use | 'key-read' | 'key-write' | 'new-other' {
   const p = node.parent;
   if (ts.isPropertyAccessExpression(p) && p.expression === node) return `.${p.name.text}`;
-  if (ts.isElementAccessExpression(p) && p.expression === node) return 'computed';
+  if (ts.isElementAccessExpression(p) && p.expression === node)
+    return isChanged(p) ? 'key-write' : 'key-read';
   if (ts.isNewExpression(p) && p.expression === node) {
     const args = p.arguments ?? [];
     if (args.length === 0) return 'new0';
@@ -108,6 +113,49 @@ function howUsed(node: ts.Identifier): Use | 'computed' | 'new-other' {
   }
   if (ts.isCallExpression(p) && p.expression === node) return 'call';
   return 'bare';
+}
+
+/** Is this access, or anything read through it, assigned, deleted, incremented or called? */
+function isChanged(access: ts.Expression): boolean {
+  let node: ts.Node = access;
+  let p = node.parent;
+  while (
+    ((ts.isPropertyAccessExpression(p) || ts.isElementAccessExpression(p)) &&
+      p.expression === node) ||
+    ts.isParenthesizedExpression(p) ||
+    ts.isNonNullExpression(p) ||
+    ts.isAsExpression(p) ||
+    ts.isSatisfiesExpression(p) ||
+    ts.isTypeAssertionExpression(p)
+  ) {
+    node = p;
+    p = node.parent;
+  }
+  if (ts.isCallExpression(p) && p.expression === node) return true;
+  if (ts.isDeleteExpression(p)) return true;
+  if (ts.isPrefixUnaryExpression(p) || ts.isPostfixUnaryExpression(p))
+    return (
+      p.operator === ts.SyntaxKind.PlusPlusToken || p.operator === ts.SyntaxKind.MinusMinusToken
+    );
+  if (ts.isForInStatement(p) || ts.isForOfStatement(p)) return p.initializer === node;
+  // `=`, `+=` …, and a target inside a destructuring pattern: `[MODEL[k].x] = …`, `({ a: MODEL[k].x } = …)`.
+  while (
+    ts.isArrayLiteralExpression(p) ||
+    ts.isObjectLiteralExpression(p) ||
+    ts.isPropertyAssignment(p) ||
+    ts.isSpreadElement(p) ||
+    ts.isSpreadAssignment(p) ||
+    ts.isParenthesizedExpression(p)
+  ) {
+    node = p;
+    p = node.parent;
+  }
+  return (
+    ts.isBinaryExpression(p) &&
+    p.left === node &&
+    p.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+    p.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+  );
 }
 
 /** Identifiers that NAME a property rather than reference a value. */
@@ -411,6 +459,38 @@ describe(
       [
         '// eslint-disable-next-line no-restricted-syntax\nexport const f = 1;',
         'an inline ESLint directive',
+      ],
+      ...(
+        [
+          ["MODEL['a' as never] = null as never;", 'assigning a return model'],
+          ["MODEL['a' as never].kind = 'lending';", 'assigning inside a return model'],
+          ["(MODEL['a' as never]!).kind = 'lending';", 'assigning through wrappers'],
+          ["delete MODEL['a' as never];", 'deleting a return model'],
+          ["delete (MODEL['a' as never] as { kind?: string }).kind;", 'deleting inside one'],
+          ["(MODEL['a' as never] as unknown as { n: number }).n++;", 'incrementing inside one'],
+          ["--(MODEL['a' as never] as unknown as { n: number }).n;", 'decrementing inside one'],
+          ["(MODEL['a' as never] as unknown as string[]).push('x');", 'calling a member'],
+          ["[MODEL['a' as never].kind] = ['lending'];", 'an array destructuring target'],
+          [
+            "({ a: MODEL['a' as never].kind } = { a: 'lending' });",
+            'an object destructuring target',
+          ],
+          ["for (MODEL['a' as never].kind of ['lending' as const]);", 'a loop target'],
+          ["(MODEL['a' as never] as unknown as { n: number }).n += 1;", 'adding to one'],
+          ['const m = MODEL; return m;', 'the whole map as a value'],
+          ['return MODEL.skySsr;', 'a named member'],
+        ] as const
+      ).map(([body, what]): [string, string] => [
+        `import { PROTOCOL_RETURN_MODEL as MODEL } from '@diboas/defi';\nexport const f = () => { ${body} };`,
+        what,
+      ]),
+      [
+        "import { getStrategy } from '@diboas/defi';\nexport const f = getStrategy;",
+        'the catalogue reader passed on',
+      ],
+      [
+        "import { STRATEGY_CATALOG } from '@diboas/defi';\nexport const f = STRATEGY_CATALOG;",
+        'the catalogue itself',
       ],
     ])('should find %s (%s) in a decision', (code) => {
       expect(plant(code)).not.toEqual([]);

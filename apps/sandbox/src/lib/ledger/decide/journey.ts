@@ -1,6 +1,6 @@
 /**
  * S1a (plan P12): the core-journey decisions — grant (row 1), goals (2–7), entry (8), recurring
- * (10), exit (11) and stop-all (12). `advanceTime` (row 9) moves alone in PR-3. A mechanical
+ * (10), exit (11) and stop-all (12). Row 9 is `advanceTime.ts`. A mechanical
  * rewrite of `ledger/journey.ts` (D9): state, ids and the clock come through `ctx`, at the same
  * points and in the same order; object literals keep today's field order (it is the stored order).
  */

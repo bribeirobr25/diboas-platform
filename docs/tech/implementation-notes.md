@@ -301,7 +301,7 @@ it creates Product authority. Register: `5.105` (open), `5.360`, `5.359`.
   `TimeAdvanced.source` is what discriminates the two modes. A uniform sequential context would make
   three real days replay days 91-93 of a historical window.
 - **A leg with no history is UNAVAILABLE, never flat and never zero.** _Current code:_
-  `apps/sandbox/src/lib/ledger/journey.ts` returns `null` for a leg whose price or APY series is
+  `apps/sandbox/src/lib/ledger/decide/advanceTime.ts` returns `null` for a leg whose price or APY series is
   absent, and the position is then omitted from `legsByPosition`. It previously substituted
   `points: [1]` (price) or `[0]` (APY), which silently held a leg's value — invented data wearing a
   `fixture` stamp, and worst exactly where it mattered, because a growth position whose price feed was
@@ -339,11 +339,11 @@ it creates Product authority. Register: `5.105` (open), `5.360`, `5.359`.
   `covered` ⟺ the real function returns non-null. Do not let the classifier become a second source
   of truth about the same fact — that is the `5.381`/`5.384` shape.
 - **An evidence claim is an INPUT to the planner, never an inference.** `planAdvance` takes
-  `calendarEvidence: 'none' | 'present'`; only `journey.ts` knows whether every date was filtered out
+  `calendarEvidence: 'none' | 'present'`; only `decide/advanceTime.ts` knows whether every date was filtered out
   of `oldestDate`. Inferring it from an absent `windowStartDate` refused six unit tests' spans,
   because a direct caller omitting the window is a harness choice, not an evidence statement.
 - **The replay EPOCH is the oldest day the corpus can replay FROM, not the oldest date it mentions.**
-  _Current code:_ `journey.ts#oldestDate` takes each APY series' first dated day and each PRICE
+  _Current code:_ `decide/advanceTime.ts#oldestDate` takes each APY series' first dated day and each PRICE
   series' **second**, then the LATEST of those. _Why:_ a price factor is `price[d] / price[d-1]`, so a
   price series cannot be replayed from its own first date; and §2 needs a window every economically
   material leg can cover, so the latest — never the earliest — is the only safe anchor. Anchoring to
@@ -428,7 +428,7 @@ Plan P12 (register `5.1008`), ADR-003. Gates: `LEDGER-CHAR-1`, `LEDGER-DECIDE-1`
 - **Where a ledger rule lives.** _Current code:_ each command's rule is a pure `decideX(intent, env, ctx)` in
   `apps/sandbox/src/lib/ledger/decide/` (preconditions and composition; computation rules stay in
   `packages/*`, and `decide/fees.ts` is the one provisional exception). The file under the command's old name
-  (`lib/ledger/{journey,rules,credits,simEvents}.ts`; all but `advanceTime`, which moves in S1a PR-3) is an
+  (`lib/ledger/{journey,rules,credits,simEvents}.ts`) is an
   adapter: it splits the caller's arguments into intent and environment (plan P12 Appendix A), builds
   the decision with `browserContext`, and hands it to `applyDecision`, which appends and then runs
   every effect. _Why:_ the browser today and a server later
