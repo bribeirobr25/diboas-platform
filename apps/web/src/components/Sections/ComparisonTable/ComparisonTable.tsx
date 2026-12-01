@@ -196,6 +196,7 @@ export const ComparisonTable = memo(function ComparisonTable({
         <DivergenceChart
           series={chartSeries}
           formatValue={(n) => formatCurrency(n, locale)}
+          legend="values"
           ariaLabel={`${t('columns.bank')}: ${formatCurrency(chartPaths.bank[12] ?? 0, locale)}. diBoaS: ${formatCurrency(chartPaths.diboas[12] ?? 0, locale)}.`}
         />
       </div>

@@ -37,3 +37,33 @@ export const Default: Story = {
     </div>
   ),
 };
+
+/** Below 400 px of chart width: the narrow drawing, markers and the legend (C2-S G8). */
+export const Narrow: Story = {
+  ...Default,
+  render: (args) => (
+    <div style={{ width: 340, background: 'var(--surface-paper)', padding: 16 }}>
+      <DivergenceChart {...args} />
+    </div>
+  ),
+};
+
+/** Three lines told apart without colour; the legend keeps the values (the fee table's mode). */
+export const ThreeLinesWithValues: Story = {
+  args: {
+    ariaLabel:
+      'What $1,000 becomes in a year: cash about $970, your bank about $1,004, diBoaS about $1,070.',
+    formatValue: usd,
+    legend: 'values',
+    series: [
+      { id: 'cash', label: 'Cash', values: monthly(-3), variant: 'muted' },
+      { id: 'bank', label: 'Your bank', values: monthly(0.38), variant: 'muted' },
+      { id: 'diboas', label: 'diBoaS', values: monthly(7), variant: 'primary' },
+    ],
+  },
+  render: (args) => (
+    <div style={{ width: 360, background: 'var(--surface-paper)', padding: 16 }}>
+      <DivergenceChart {...args} />
+    </div>
+  ),
+};
