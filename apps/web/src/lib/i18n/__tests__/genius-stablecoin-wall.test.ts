@@ -489,7 +489,7 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
 
   it('(a) should find no pairing in any apps/web/src literal read by the parser', () => {
     const files = sourceFiles('apps/web/src', /\.tsx?$/);
-    expect(literalsOf(files).length, 'literals read (14,853 on 2026-12-01)').toBeGreaterThan(8000);
+    expect(literalsOf(files).length, 'literals read (14,870 on 2026-12-01)').toBeGreaterThan(8000);
     expect(files.flatMap(literalPairings)).toEqual([]);
   });
 

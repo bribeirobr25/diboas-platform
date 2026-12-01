@@ -1,4 +1,4 @@
-import { runInNewContext } from 'node:vm';
+import { createContext, runInNewContext, Script } from 'node:vm';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { decodeEntities, jsxTexts, sourceLiterals } from '@diboas/test-support';
@@ -23,22 +23,30 @@ const tidy = (s: string) => s.replace(/\s+/g, ' ').trim();
 /** The tags a browser shows inline; every other element stands on its own. */
 const INLINE = new Set(['a', 'b', 'i', 'u', 'em', 'strong', 'span', 'sup', 'fragment']);
 
-/** Compile and run one JSX expression; what it shows, with a space around every block. */
-function rendered(jsx: string, env: Record<string, unknown> = {}): string {
+const show = (v: unknown): string =>
+  Array.isArray(v) ? v.map(show).join('') : v == null || typeof v === 'boolean' ? '' : String(v);
+const React = {
+  Fragment: 'fragment',
+  createElement: (type: unknown, _props: unknown, ...children: unknown[]) =>
+    INLINE.has(String(type)) ? show(children) : ` ${show(children)} `,
+};
+
+/** One JSX expression, compiled; run with an environment it gives what is shown. */
+function compiled(jsx: string): (env?: Record<string, unknown>) => string {
   const { outputText } = ts.transpileModule(`result = (${jsx});`, {
     compilerOptions: { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022 },
   });
-  const show = (v: unknown): string =>
-    Array.isArray(v) ? v.map(show).join('') : v == null || typeof v === 'boolean' ? '' : String(v);
-  const React = {
-    Fragment: 'fragment',
-    createElement: (type: unknown, _props: unknown, ...children: unknown[]) =>
-      INLINE.has(String(type)) ? show(children) : ` ${show(children)} `,
+  const script = new Script(outputText);
+  const context: Record<string, unknown> = createContext({ React });
+  return (env = {}) => {
+    Object.assign(context, env);
+    script.runInContext(context);
+    return tidy(show(context.result));
   };
-  const context: Record<string, unknown> = { React, ...env };
-  runInNewContext(outputText, context);
-  return tidy(show(context.result));
 }
+
+/** What one JSX expression shows, with a space around every block. */
+const rendered = (jsx: string, env: Record<string, unknown> = {}): string => compiled(jsx)(env);
 
 /* The 253 names JSX knows. Values come from the compiler, never from a second table. */
 const JSX_ENTITY_NAMES = `
@@ -70,7 +78,6 @@ describe('5.1056 · decodeEntities', () => {
     });
     const context: { result?: string } = {};
     runInNewContext(outputText, {
-      ...context,
       React: { createElement: (_t: unknown, _p: unknown, c: string) => (context.result = c) },
     });
     const byCompiler = [...(context.result ?? '').matchAll(/\[(.+?)\](?=\[|$)/gsu)].map(
@@ -87,6 +94,8 @@ describe('5.1056 · decodeEntities', () => {
     ['upper-case hexadecimal', '&#X2011;', '‑'],
     ['beyond the basic plane', '&#128512;', '\u{1F600}'],
     ['the last code point', '&#x10FFFF;', '\u{10FFFF}'],
+    ['the last code point in decimal', '&#1114111;', '\u{10FFFF}'],
+    ['the first code point', '&#0;', '\u0000'],
     ['a name in the wrong case', '&NBSP;', ' '],
     ['two names that differ only by case', '&Auml;&auml;', 'Ää'],
     ['a name ending in a digit', '&frac12;', '½'],
@@ -120,6 +129,22 @@ describe('5.1056 · jsxTexts reads what the compiler renders', () => {
     ['one line', '<p>Your USDC earns 5%</p>'],
     ['text on its own lines', '<p>\n  Your USDC\n  earns 5%\n</p>'],
     ['Windows line ends', '<p>\r\n  Your USDC\r\n  earns\r\n</p>'],
+    ['two literals around a lone carriage return', "<p>Your {'US'}\r  {'DC'} earns</p>"],
+    ['a keyed fragment', '<p>Your US<React.Fragment key="a">DC</React.Fragment> earns</p>'],
+    [
+      'a named fragment',
+      '<p>Your US<Fragment key="a">DC</Fragment> earns</p>',
+      { Fragment: 'fragment' },
+    ],
+    ['a membership test shown as nothing', "<p>Your US{'a' in o}DC earns</p>", { o: {} }],
+    [
+      'an instance test shown as nothing',
+      '<p>Your US{o instanceof F}DC earns</p>',
+      { o: {}, F: class {} },
+    ],
+    ['a deletion shown as nothing', '<p>Your US{delete o.a}DC earns</p>', { o: { a: 1 } }],
+    ['an array spread into a joined one', "<p>{['Your USDC', ...['earns', 'more']].join(' ')}</p>"],
+    ['a lone carriage return', '<p>Your USDC\r  earns</p>'],
     ['blank lines between', '<p>\n  Your USDC\n\n\n  earns\n</p>'],
     ["Prettier's {' '} wrap", "<p>\n  Your USDC{' '}\n  <b>earns</b>\n</p>"],
     ['an inline tag', '<p>Your USDC <b>earns</b> 5%</p>'],
@@ -283,15 +308,39 @@ describe('5.1056 · jsxTexts reads what the compiler renders', () => {
   });
 
   it('should keep all the text between two choices that pair', () => {
-    const jsx = `<p>{a ? 'USDC' : 'money'} one {b ? 'two' : 'three'} four {c ? 'earns' : 'rests'} ${choicesOf(3)}</p>`;
-    expect(texts(`const x = ${jsx};`).some((t) => t.includes('USDC one two four earns'))).toBe(
-      true
-    );
+    const jsx = `<p>{a ? 'digital dollar' : 'cash'} one {b ? 'two' : 'three'} four {c ? 'rests' : 'earns'} ${choicesOf(3)}</p>`;
+    expect(
+      texts(`const x = ${jsx};`).some((t) => t.includes('digital dollar one two four earns'))
+    ).toBe(true);
   });
 
   it('should read inline neighbours with a space too (a style may set one between them)', () => {
     expect(texts('const x = <p><b>USDC</b><i>earns</i></p>;')).toContain('USDC earns');
     expect(texts('const x = <p><b>USDC</b>{up && <i>earns</i>}</p>;')).toContain('USDC earns');
+    expect(texts('const x = <p><b>USDC</b>{up && <i>which earns five percent</i>}</p>;')).toContain(
+      'USDC which earns five percent'
+    );
+    const long = (c: string) => c.repeat(60);
+    expect(
+      texts(`const x = <p><b>USDC</b> {up ? '${long('x')}' : '${long('y')}'} <i>earns</i></p>;`)
+    ).toContain('USDC {x} earns');
+  });
+
+  it('should read the third sides of three-way choices together', () => {
+    const three = Array.from(
+      { length: 3 },
+      (_, i) => `{a${i} ? 'p${i}' : b${i} ? 'q${i}' : 'r${i}'}`
+    );
+    expect(texts(`const a = <p>${three.join(' ')}</p>;`)).toContain('r0 r1 r2');
+  });
+
+  it('should skip a long choice between a choice and a child element', () => {
+    const long = (c: string) => c.repeat(60);
+    expect(
+      texts(
+        `const x = <p>{a ? 'USDC' : 'money'} {b ? '${long('x')}' : '${long('y')}'} <i>earns</i></p>;`
+      )
+    ).toContain('USDC {x} earns');
   });
 
   it('should read every two nearby choices together when there are more', () => {
@@ -325,6 +374,28 @@ describe('5.1056 · jsxTexts reads what the compiler renders', () => {
     ).toBe(true);
   });
 
+  it('should keep the words before and after choices past the cap', () => {
+    const between = 'm'.repeat(34);
+    const long = 'x'.repeat(60);
+    const tail = "{c && '1'}{d && '2'}{e && '3'}";
+    const choice = `{z && '${long}'}{b ? 'earns' : 'rests'}`;
+    expect(
+      texts(`const x = <p>Your digital dollar ${between} ${choice} ${tail}</p>;`).some((t) =>
+        t.includes(`digital dollar ${between} earns`)
+      )
+    ).toBe(true);
+    expect(
+      texts(`const x = <p>Your USDC <span>${choice}${tail}</span></p>;`).some((t) =>
+        t.includes('USDC earns')
+      )
+    ).toBe(true);
+    expect(
+      texts(`const x = <p><span>${choice}${tail}</span> on USDC</p>;`).some((t) =>
+        t.includes('earns on USDC')
+      )
+    ).toBe(true);
+  });
+
   it('should find a pairing past the cap when the choices sit in different elements', () => {
     const inner = `<b>{a ? 'USDC' : 'money'}</b> <i>{b ? 'rests' : 'earns'}</i>`;
     expect(
@@ -332,13 +403,14 @@ describe('5.1056 · jsxTexts reads what the compiler renders', () => {
     ).toBe(true);
   });
 
-  it('should not read two choices together when a page of text stands between', () => {
-    const far = 'word '.repeat(40);
-    const read = texts(
-      `const x = <p>{a ? 'USDC' : 'money'} ${far} {b ? 'rests' : 'earns'} ${choicesOf(4)}</p>;`,
-      'jsx'
-    );
-    expect(read.some((t) => t.includes('USDC') && t.includes('earns'))).toBe(false);
+  it('should pair every two sides of near choices, and not of choices a page apart', () => {
+    const sides = (between: string) =>
+      texts(
+        `const x = <p>{a ? 'USDC' : b ? 'money' : 'silver'} ${between} {c ? 'rests' : d ? 'earns' : 'yields'} ${choicesOf(4)}</p>;`,
+        'jsx'
+      ).some((t) => t.includes('money') && t.includes('yields'));
+    expect(sides('that')).toBe(true);
+    expect(sides('word '.repeat(40))).toBe(false);
   });
 
   it('should skip a long choice that stands between two words of other choices', () => {
@@ -418,6 +490,203 @@ describe('5.1056 · jsxTexts reads what the compiler renders', () => {
     expect(jsxTexts('\n\nconst a = (\n  <p>\n    Words\n  </p>\n);', 'x.tsx')).toEqual([
       { text: 'Words', line: 4, kind: 'jsx' },
     ]);
+  });
+});
+
+/**
+ * Every combination of random JSX, rendered by the compiler's output, must be among the readings.
+ * Hand-written cases share their author's habits (the review: `earns` was nearly always the first
+ * alternative, so a reader that dropped the second passed); a generator has none.
+ */
+describe('5.1056 · jsxTexts against random JSX (seeded)', () => {
+  function generator(seed: number) {
+    let state = seed;
+    const next = () => {
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const pick = <T>(items: readonly T[]): T => items[Math.floor(next() * items.length)];
+    let words = 0;
+    let choices = 0;
+    const word = () => `w${(words += 1)}`;
+    /** At most four choices (`||` and `??` are choices too), so every combination is read in full. */
+    const choice = () => (choices < 4 ? `c${(choices += 1) - 1}` : undefined);
+    const text = (depth: number): string => {
+      const kind =
+        depth <= 0
+          ? 'word'
+          : pick(['word', 'template', 'plus', 'cond', 'or', 'nullish', 'cast', 'join']);
+      if (kind === 'template') return `\`${word()} \${${text(depth - 1)}}${word()}\``;
+      if (kind === 'plus') return `(${text(depth - 1)} + ${text(depth - 1)})`;
+      if (kind === 'or' && choice()) return `(empty || ${text(depth - 1)})`;
+      if (kind === 'nullish' && choice()) return `(nothing ?? ${text(depth - 1)})`;
+      if (kind === 'cast') return `(${text(depth - 1)} as string)`;
+      if (kind === 'join') return `[${text(depth - 1)}, ${text(depth - 1)}].join(' ')`;
+      const c = kind === 'cond' ? choice() : undefined;
+      return c
+        ? `(${c} ? ${text(depth - 1)} : ${text(depth - 1)})`
+        : `'${word()}${pick(['', ' '])}'`;
+    };
+    const child = (depth: number): string => {
+      const kind = pick([
+        'words',
+        'lines',
+        'text',
+        'cond',
+        'and',
+        'array',
+        'element',
+        'element',
+        'void',
+        'space',
+      ]);
+      if (kind === 'lines') return `\n  ${word()}\n  ${word()}${pick(['', '\n'])}`;
+      if (kind === 'text') return `{${text(2)}}`;
+      if (kind === 'space') return "{' '}";
+      if (kind === 'void') return pick(['{null}', '<br />', '{/* note */}', '{!empty}']);
+      if (kind === 'array') return `{[${text(1)}, ${depth > 0 ? element(depth - 1) : text(1)}]}`;
+      if (kind === 'element' && depth > 0) return element(depth - 1);
+      const c = kind === 'cond' || kind === 'and' ? choice() : undefined;
+      if (c && kind === 'and') return `{${c} && ${depth > 0 ? element(depth - 1) : text(1)}}`;
+      if (c) return `{${c} ? ${text(1)} : ${depth > 0 ? element(depth - 1) : text(1)}}`;
+      return pick([word(), ` ${word()} `, `${word()} `, ` ${word()}`]);
+    };
+    const element = (depth: number): string => {
+      const tag = pick(['b', 'p', 'span', 'div', '', 'i']);
+      const inner = Array.from({ length: 1 + Math.floor(next() * 3) }, () => child(depth)).join('');
+      return `<${tag}>${inner}</${tag}>`;
+    };
+    return () => {
+      words = 0;
+      choices = 0;
+      return { jsx: element(3), choices: () => choices };
+    };
+  }
+
+  it('should read what every combination renders, in 400 random elements', () => {
+    const next = generator(5_1056);
+    const missed: string[] = [];
+    let combinations = 0;
+    let withChoices = 0;
+    for (let n = 0; n < 400; n += 1) {
+      const { jsx, choices } = next();
+      const read = new Set(texts(`const a = ${jsx};`, 'jsx'));
+      const render = compiled(jsx);
+      if (choices() > 1) withChoices += 1;
+      for (let bits = 0; bits < 2 ** choices(); bits += 1) {
+        const env: Record<string, unknown> = { empty: '', nothing: null };
+        for (let c = 0; c < choices(); c += 1) env[`c${c}`] = Boolean(bits & (1 << c));
+        const shown = render(env);
+        if (!/\p{L}/u.test(shown)) continue;
+        combinations += 1;
+        if (!read.has(shown)) missed.push(`${jsx} with ${bits.toString(2)} shows "${shown}"`);
+      }
+    }
+    expect(missed.slice(0, 3)).toEqual([]);
+    expect(combinations, 'combinations rendered and compared').toBeGreaterThan(1_000);
+    expect(withChoices, 'elements with two choices or more').toBeGreaterThan(50);
+  }, 60_000);
+});
+
+describe('5.1056 · text is found wherever it is written', () => {
+  const E = '<li>USDC earns</li>';
+  it.each([
+    ['a map callback', `const a = <ul>{xs.map((x) => ${E})}</ul>;`],
+    ['a call argument', `const a = f(${E});`],
+    ['a call argument inside JSX', `const a = <p>{f(${E})}</p>;`],
+    ['an object', `const a = { row: ${E} };`],
+    ['an array', `const a = [${E}];`],
+    ['a conditional', `const a = up ? null : ${E};`],
+    ['the right of &&', `const a = up && ${E};`],
+    ['a component', `function A() { return ${E}; }`],
+    ['a class method', `class A { render() { return ${E}; } }`],
+    ['an attribute', `const a = <Foo row={${E}} />;`],
+    ['an attribute callback', `const a = <Foo row={() => ${E}} />;`],
+    ['a spread of attributes', `const a = <Foo {...{ row: ${E} }} />;`],
+    ['an attribute of an element with children', `const a = <Foo row={${E}}>x</Foo>;`],
+  ])('should read an element in %s', (_name, source) => {
+    expect(texts(source, 'jsx')).toContain('USDC earns');
+  });
+
+  it.each([
+    ['a dashed name', '<i aria-label="USDC earns" />'],
+    ['an element with children', '<i title="USDC earns">x</i>'],
+    ['the right of &&', "<i title={up && 'USDC earns'} />"],
+    ['the right of ||', "<i title={up || 'USDC earns'} />"],
+    ['the right of ??', "<i title={up ?? 'USDC earns'} />"],
+    ['the second side of a choice', "<i title={up ? 'x' : 'USDC earns'} />"],
+    ['an array joined', "<i title={['USDC', 'earns'].join(' ')} />"],
+  ])('should read an attribute with %s', (_name, jsx) => {
+    expect(texts(`const a = ${jsx};`, 'attribute')).toContain('USDC earns');
+  });
+
+  it('should read every line of an attribute, and words in capitals or with accents only', () => {
+    expect(texts('const a = <i title="USDC\nearns" />;')[0]).toMatch(/USDC\s+earns/);
+    expect(texts('const a = <p>USDC APY</p>;')).toEqual(['USDC APY']);
+    expect(texts('const a = <p>é</p>;')).toEqual(['é']);
+  });
+
+  it('should keep the gap reading of an attribute', () => {
+    const long = 'x'.repeat(60);
+    const jsx = `const a = <i title={\`USDC \${up ? '${long}' : '${long}y'} earns\`} />;`;
+    expect(texts(jsx, 'attribute')).toContain('USDC {x} earns');
+  });
+
+  const PLUS = "'USDC ' + 'earns'";
+  it.each([
+    ['a call argument', `f(${PLUS});`],
+    ['an assignment', `s = ${PLUS};`],
+    ['an added assignment', `s += ${PLUS};`],
+    ['a property', `const o = { a: ${PLUS} };`],
+    ['an array', `const o = [${PLUS}];`],
+    ['a choice', `const o = up ? 'x' : ${PLUS};`],
+    ['the right of &&', `const o = up && ${PLUS};`],
+    ['a template', `const o = \`\${f(${PLUS})}\`;`],
+    ['a class field', `class A { a = ${PLUS}; }`],
+    ['a method', `class A { m() { return ${PLUS}; } }`],
+    ['a function', `function f() { return ${PLUS}; }`],
+    ['a default parameter', `function f(a = ${PLUS}) {}`],
+    ['an arrow', `const f = () => ${PLUS};`],
+  ])('should read an addition in %s', (_name, source) => {
+    expect(literals(source)).toContain('USDC earns');
+  });
+
+  it.each([
+    ['a JSX attribute', '<i title="USDC earns" />'],
+    ['a JSX expression', "<p>{'USDC earns'}</p>"],
+    ['a JSX attribute expression', "<i title={f('USDC earns')} />"],
+    ['a spread of attributes', "<i {...{ title: 'USDC earns' }} />"],
+    ['a map callback', "<p>{xs.map(() => 'USDC earns')}</p>"],
+  ])('should read a literal in %s', (_name, jsx) => {
+    expect(sourceLiterals(`const a = ${jsx};`, 'x.tsx').map((t) => t.text)).toContain('USDC earns');
+  });
+
+  it('should read an enum value, a literal type and an import path', () => {
+    expect(literals("enum E { A = 'USDC earns' }")).toContain('USDC earns');
+    expect(literals("type T = 'USDC earns';")).toContain('USDC earns');
+    expect(literals("import x from 'usdc-earns';")).toContain('usdc-earns');
+  });
+
+  it('should read escapes in a template with a value in it', () => {
+    expect(literals('const s = `USDC\\u0020earns ${n} more\\u0020now`;')).toContain(
+      'USDC earns {x} more now'
+    );
+  });
+
+  it('should read every reading of a template and an addition, the last side included', () => {
+    expect(literals("const s = `USDC ${a ? 'x' : b ? 'y' : 'earns'}`;")).toContain('USDC earns');
+    expect(literals("const s = 'USDC ' + (a ? 'x' : b ? 'y' : 'earns');")).toContain('USDC earns');
+  });
+
+  it('should read the third side of choices too far apart to pair', () => {
+    const far = 'word '.repeat(40);
+    const jsx = Array.from(
+      { length: 3 },
+      (_, i) => `{a${i} ? 'p${i}' : b${i} ? 'q${i}' : 'r${i}'}`
+    );
+    expect(texts(`const a = <p>${jsx.join(` ${far} `)}</p>;`, 'jsx').join()).toContain('r2');
   });
 });
 

@@ -15,9 +15,9 @@ export const EXPRESSION_GAP = '{x}';
 const FULL_COMBINATIONS = 16;
 /** Two choices further apart than this are not read as a pair (a guard's window is shorter). */
 const PAIR_REACH = 100;
-/** How much of the text on either side of a pair is kept with it. */
+/** How much of the text on either side of a pair is kept with it (a name split by a choice). */
 const PAIR_CONTEXT = 40;
-/** An alternative longer than this also reads as a gap: it may stand between two other words. */
+/** In the short mode an alternative longer than this is a gap: it may stand between two other words. */
 const LONG_ALTERNATIVE = 20;
 
 /** Tags a browser shows with no space of their own: `US<b>DC</b>` reads `USDC`. */
@@ -26,6 +26,9 @@ const INLINE_TAGS = new Set(
     ' '
   )
 );
+
+/** Fragments written with a name (they can carry a key) put no space either. */
+const FRAGMENTS = new Set(['Fragment', 'React.Fragment']);
 
 export interface PairReading {
   node: ts.Node;
@@ -36,8 +39,8 @@ export interface PairReading {
 export interface Mode {
   /** A space around every child element, or only around those that are not inline. */
   space: 'every' | 'blocks';
-  /** Read every alternative; without it anything but plain text is one gap. */
-  choices: boolean;
+  /** Read every alternative; `short`, the long ones as a gap; `none`, anything but plain text as one gap. */
+  choices: 'every' | 'short' | 'none';
   /** Read child elements; without it each is one gap (a tooltip's text between two words). */
   children: boolean;
   pairs: PairReading[];
@@ -47,10 +50,11 @@ export interface Mode {
 /** The ways every text is read. Each can find what the others push apart; none replaces another. */
 export const readingModes = (): Mode[] =>
   [
-    { space: 'every', choices: false, children: true } as const,
-    { space: 'every', choices: true, children: true } as const,
-    { space: 'blocks', choices: true, children: true } as const,
-    { space: 'every', choices: true, children: false } as const,
+    { space: 'every', choices: 'none', children: true } as const,
+    { space: 'every', choices: 'every', children: true } as const,
+    { space: 'blocks', choices: 'every', children: true } as const,
+    { space: 'every', choices: 'short', children: true } as const,
+    { space: 'every', choices: 'short', children: false } as const,
   ].map((mode) => ({ ...mode, pairs: [], memo: new Map() }));
 
 export const distinct = (texts: string[]): string[] => [...new Set(texts)];
@@ -74,21 +78,32 @@ function jsxTextValue(raw: string): string {
     .join(' ');
 }
 
-/** Every reading of `parts` shown one after another, each part given as its own readings. */
+/**
+ * Every reading of `parts` shown one after another, each part given as its own readings. Past the
+ * cap: the k-th alternatives of all of them together, and each alternative with every other part at
+ * its shortest, so whatever stands around these parts meets every one of their alternatives.
+ */
 function combine(parts: string[][], node: ts.Node, mode: Mode): string[] {
   const total = parts.reduce((n, p) => n * p.length, 1);
   if (total <= FULL_COMBINATIONS)
     return distinct(parts.reduce((acc, p) => acc.flatMap((a) => p.map((b) => a + b)), ['']));
-  readPairs(parts, node, mode);
+  const short = parts.map(shortest);
+  readPairs(parts, short, node, mode);
   const most = parts.reduce((n, p) => Math.max(n, p.length), 0);
-  return distinct(
-    Array.from({ length: most }, (_, k) => parts.map((p) => p[Math.min(k, p.length - 1)]).join(''))
+  // Only while few: each level of nesting would otherwise double the readings.
+  const together = Array.from({ length: most <= FULL_COMBINATIONS ? most : 0 }, (_, k) =>
+    parts.map((p) => p[Math.min(k, p.length - 1)]).join('')
   );
+  const alone = parts.flatMap((p, i) =>
+    p.length < 2
+      ? []
+      : p.map((text) => short.slice(0, i).join('') + text + short.slice(i + 1).join(''))
+  );
+  return distinct([...together, ...alone]);
 }
 
 /** Past the cap: every alternative of every two nearby choices, with the text around them. */
-function readPairs(parts: string[][], node: ts.Node, mode: Mode): void {
-  const short = parts.map(shortest);
+function readPairs(parts: string[][], short: string[], node: ts.Node, mode: Mode): void {
   for (let i = 0; i < parts.length; i += 1) {
     if (parts[i].length < 2) continue;
     const before = short.slice(0, i).join('').slice(-PAIR_CONTEXT);
@@ -136,6 +151,8 @@ const COMPARISONS = new Set([
   ts.SyntaxKind.LessThanEqualsToken,
   ts.SyntaxKind.GreaterThanToken,
   ts.SyntaxKind.GreaterThanEqualsToken,
+  ts.SyntaxKind.InKeyword,
+  ts.SyntaxKind.InstanceOfKeyword,
 ]);
 
 /**
@@ -147,6 +164,7 @@ const isNothing = (node: ts.Expression): boolean =>
   node.kind === ts.SyntaxKind.FalseKeyword ||
   node.kind === ts.SyntaxKind.TrueKeyword ||
   ts.isVoidExpression(node) ||
+  ts.isDeleteExpression(node) ||
   (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.ExclamationToken) ||
   (ts.isBinaryExpression(node) && COMPARISONS.has(node.operatorToken.kind)) ||
   (ts.isIdentifier(node) && node.text === 'undefined');
@@ -160,7 +178,8 @@ function spaceAround(node: JsxNode, mode: Mode): string {
   if (mode.space === 'every') return ' ';
   if (ts.isJsxFragment(node)) return '';
   const tag = ts.isJsxElement(node) ? node.openingElement.tagName : node.tagName;
-  return ts.isIdentifier(tag) && INLINE_TAGS.has(tag.text) ? '' : ' ';
+  const name = tag.getText();
+  return INLINE_TAGS.has(name) || FRAGMENTS.has(name) ? '' : ' ';
 }
 
 /** A child element's readings, with the space around it. */
@@ -181,15 +200,25 @@ function plusOperands(node: ts.BinaryExpression): ts.Expression[] {
   return [left, ...right.reverse()];
 }
 
-/** The alternatives of a choice; a long one may also stand, unread, between two other words. */
-const alternatives = (texts: string[]): string[] =>
-  distinct(texts.some((t) => t.length > LONG_ALTERNATIVE) ? [...texts, EXPRESSION_GAP] : texts);
+/** The alternatives of a choice; in the short mode a long one is a gap. */
+const alternatives = (texts: string[], mode: Mode): string[] =>
+  distinct(
+    mode.choices === 'short'
+      ? texts.map((t) => (t.length > LONG_ALTERNATIVE ? EXPRESSION_GAP : t))
+      : texts
+  );
+
+/** An array's items, those of an array spread into it included. */
+const items = (node: ts.ArrayLiteralExpression): ts.Expression[] =>
+  node.elements.flatMap((item) => {
+    if (!ts.isSpreadElement(item)) return [item];
+    const spread = unwrap(item.expression);
+    return ts.isArrayLiteralExpression(spread) ? items(spread) : [item.expression];
+  });
 
 /** An array's items: React shows them one after another; `.join` puts text between them. */
 function arrayReadings(node: ts.ArrayLiteralExpression, joint: string, mode: Mode): string[] {
-  const parts = node.elements.map((item) =>
-    expressionReadings(ts.isSpreadElement(item) ? item.expression : item, mode)
-  );
+  const parts = items(node).map((item) => expressionReadings(item, mode));
   return combine(
     parts.flatMap((p, i) => (i > 0 && joint ? [[joint], p] : [p])),
     node,
@@ -201,11 +230,11 @@ function arrayReadings(node: ts.ArrayLiteralExpression, joint: string, mode: Mod
 function joinedReadings(node: ts.Expression, mode: Mode): string[] | undefined {
   if (!ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression))
     return undefined;
-  const items = unwrap(node.expression.expression);
+  const list = unwrap(node.expression.expression);
   const joint = node.arguments[0];
-  if (node.expression.name.text !== 'join' || !ts.isArrayLiteralExpression(items)) return undefined;
+  if (node.expression.name.text !== 'join' || !ts.isArrayLiteralExpression(list)) return undefined;
   if (joint && !ts.isStringLiteralLike(joint)) return undefined;
-  return arrayReadings(items, joint ? decodeEntities(joint.text) : ',', mode);
+  return arrayReadings(list, joint ? decodeEntities(joint.text) : ',', mode);
 }
 
 function operatorReadings(node: ts.BinaryExpression, mode: Mode): string[] | undefined {
@@ -217,13 +246,13 @@ function operatorReadings(node: ts.BinaryExpression, mode: Mode): string[] | und
         mode
       );
     case ts.SyntaxKind.AmpersandAmpersandToken:
-      return alternatives([...expressionReadings(node.right, mode), '']);
+      return alternatives([...expressionReadings(node.right, mode), ''], mode);
     case ts.SyntaxKind.BarBarToken:
     case ts.SyntaxKind.QuestionQuestionToken:
-      return alternatives([
-        ...expressionReadings(node.left, mode),
-        ...expressionReadings(node.right, mode),
-      ]);
+      return alternatives(
+        [...expressionReadings(node.left, mode), ...expressionReadings(node.right, mode)],
+        mode
+      );
     case ts.SyntaxKind.CommaToken:
       return expressionReadings(node.right, mode);
     default:
@@ -234,7 +263,7 @@ function operatorReadings(node: ts.BinaryExpression, mode: Mode): string[] | und
 /** Every reading of an expression's shown text. */
 export function expressionReadings(expression: ts.Expression | undefined, mode: Mode): string[] {
   if (!expression) return [''];
-  const node = mode.choices ? unwrap(expression) : unwrapParentheses(expression);
+  const node = mode.choices !== 'none' ? unwrap(expression) : unwrapParentheses(expression);
   if (ts.isStringLiteralLike(node)) return [decodeEntities(node.text)];
   if (ts.isNumericLiteral(node)) return [node.text];
   if (ts.isTemplateExpression(node))
@@ -242,7 +271,7 @@ export function expressionReadings(expression: ts.Expression | undefined, mode: 
       [
         [decodeEntities(node.head.text)],
         ...node.templateSpans.flatMap((s) => [
-          mode.choices ? expressionReadings(s.expression, mode) : [EXPRESSION_GAP],
+          mode.choices !== 'none' ? expressionReadings(s.expression, mode) : [EXPRESSION_GAP],
           [decodeEntities(s.literal.text)],
         ]),
       ],
@@ -250,15 +279,15 @@ export function expressionReadings(expression: ts.Expression | undefined, mode: 
       mode
     );
   if (isNothing(node)) return [''];
-  if (!mode.choices) return [EXPRESSION_GAP];
+  if (mode.choices === 'none') return [EXPRESSION_GAP];
   if (isJsx(node)) return childReadings(node, mode);
   if (ts.isTaggedTemplateExpression(node)) return expressionReadings(node.template, mode);
   if (ts.isArrayLiteralExpression(node)) return arrayReadings(node, '', mode);
   if (ts.isConditionalExpression(node))
-    return alternatives([
-      ...expressionReadings(node.whenTrue, mode),
-      ...expressionReadings(node.whenFalse, mode),
-    ]);
+    return alternatives(
+      [...expressionReadings(node.whenTrue, mode), ...expressionReadings(node.whenFalse, mode)],
+      mode
+    );
   return (
     (ts.isBinaryExpression(node) ? operatorReadings(node, mode) : joinedReadings(node, mode)) ?? [
       EXPRESSION_GAP,
