@@ -246,6 +246,84 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
 });
 
 /**
+ * Text outside the catalogue and apps/web/src (`5.921`(b), C2-S G7). Each source is read in full;
+ * each has a floor, so a moved folder or an empty read fails instead of passing on nothing.
+ *   - The /market template library (`scripts/market-refresh/templates`): the weekly copy is these
+ *     templates with their slots filled, so each template is tested raw AND with every `{slot}`
+ *     filled with a rate ("5%"), the way `served` fills a scenario slot: a slot must never hide a
+ *     pairing. The per-week output itself is NOT read (it changes every week; it is the templates
+ *     filled with numbers and the signal labels, which are read here).
+ *   - The two static editorial files under `data/market/shared` (methodology, product
+ *     disclaimer): written by hand, never by the pipeline.
+ *   - `packages/email/src` and `packages/defi/src` string literals (tests excluded), and
+ *     `apps/web/public/llms.txt` as a whole (the pattern spans line breaks).
+ */
+const REPO_ROOT = join(__dirname, '../../../../../..');
+const fillSlots = (s: string): string => s.replace(/\{[^{}]+\}/g, '5%');
+const jsonPairings = (file: string, fill: boolean): string[] => {
+  const found: string[] = [];
+  walkStrings(JSON.parse(readFileSync(join(REPO_ROOT, file), 'utf8')), '', (leaf, path) => {
+    if (pairs(leaf) || (fill && pairs(fillSlots(leaf))))
+      found.push(`${file} :: ${path} — "${leaf.slice(0, 120)}"`);
+  });
+  return found;
+};
+const sourceFiles = (dir: string, ext: RegExp): string[] =>
+  (readdirSync(join(REPO_ROOT, dir), { recursive: true }) as string[])
+    .map((f) => f.replace(/\\/g, '/'))
+    .filter((f) => ext.test(f) && !/(__tests__|\.test\.)/.test(f))
+    .map((f) => `${dir}/${f}`);
+const SOURCE_LITERAL = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
+const literalPairings = (file: string): string[] =>
+  [...readFileSync(join(REPO_ROOT, file), 'utf8').matchAll(SOURCE_LITERAL)]
+    .map((m) => m[0].slice(1, -1))
+    .filter((text) => pairs(text))
+    .map((text) => `${file} — "${text.slice(0, 120)}"`);
+
+describe('5.921(b) — the wall reads the files outside the catalogue', { timeout: 30_000 }, () => {
+  const TEMPLATES = sourceFiles('apps/web/scripts/market-refresh/templates', /\.json$/);
+  const EDITORIAL = [
+    'apps/web/data/market/shared/methodology.json',
+    'apps/web/data/market/shared/product-disclaimer.json',
+  ];
+
+  it('should find no pairing in the /market template library, raw or with its slots filled', () => {
+    expect(TEMPLATES.length).toBeGreaterThanOrEqual(7);
+    expect(TEMPLATES.flatMap((f) => jsonPairings(f, true))).toEqual([]);
+  });
+
+  it('should find no pairing in the static editorial files under data/market/shared', () => {
+    expect(EDITORIAL.flatMap((f) => jsonPairings(f, false))).toEqual([]);
+  });
+
+  it('should find no pairing in the email templates or the defi package (string literals)', () => {
+    const email = sourceFiles('packages/email/src', /\.tsx?$/);
+    const defi = sourceFiles('packages/defi/src', /\.tsx?$/);
+    expect(email.length).toBeGreaterThanOrEqual(8);
+    expect(defi.length).toBeGreaterThanOrEqual(25);
+    expect([...email, ...defi].flatMap(literalPairings)).toEqual([]);
+  });
+
+  it('should find no pairing in llms.txt', () => {
+    const text = readFileSync(join(REPO_ROOT, 'apps/web/public/llms.txt'), 'utf8');
+    expect(text.length).toBeGreaterThan(500);
+    expect(pairs(text)).toBe(false);
+  });
+
+  it('should catch a pairing a template slot would complete (positive control)', () => {
+    const planted = 'USDC supply {mom} a year';
+    expect(pairs(planted)).toBe(false);
+    expect(pairs(fillSlots(planted))).toBe(true);
+  });
+
+  it('should read the protocol name "Compound V<n>" as a name and the verb as a claim (P9 note)', () => {
+    expect(pairs('Compound V3 lends USDC to borrowers at a variable rate')).toBe(false);
+    expect(pairs('Compound.finance lists USDC markets')).toBe(false);
+    expect(pairs('your USDC compounds every block')).toBe(true);
+  });
+});
+
+/**
  * POSITIVE CONTROLS (audits 2026-11-05): the patterns live in `config/genius-wall-patterns.json`,
  * and a narrowed pattern used to pass every test above (nothing pairs today, so a weaker regex
  * still finds nothing). `config/genius-wall-controls.json` lists every concrete form the patterns
