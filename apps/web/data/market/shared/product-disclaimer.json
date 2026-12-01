@@ -1,5 +1,5 @@
 {
-  "_comment": "The product disclaimer the /market views show, beside the host's regulatory disclaimer (components/Legal/HostRegulatoryDisclaimer). Spanish in tú like the rest of the site (5.178, founder M1, DR-2026-11-19); edited by PR inside the data-path window.",
+  "_comment": "The product disclaimer the /market views show, beside the host's regulatory disclaimer (components/Legal/HostRegulatoryDisclaimer). Host-specific regulatory framing belongs there, never here. Spanish in tú like the rest of the site (5.178, founder M1, DR-2026-11-19); edited only by PR inside the data-path window.",
   "version": "1.1.1",
   "text": {
     "en": "diBoaS Analytics is a publisher of educational market commentary. The framework summarizes the macro and structural environment for the markets it covers, starting with Bitcoin but does not constitute financial, investment, legal, or tax advice. Past observations are not predictive of future returns. Always make decisions based on your own circumstances.",
