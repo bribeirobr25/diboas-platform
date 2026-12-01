@@ -24,6 +24,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { DivergenceChart } from '../DivergenceChart';
+import { figureStep } from '../DivergenceChart/DivergenceChart';
 import { CompoundChart } from '../CompoundChart/CompoundChart';
 import { compoundXTicks, compoundYTicks } from '@/lib/compound-interest/chartAxis';
 import { formatCurrency, SCENARIO_RATES, type ScenarioSeries } from '@/lib/compound-interest';
@@ -267,19 +268,28 @@ describe('DivergenceChart — two drawings, one shown', () => {
     expect(source).toMatch(/\.muted \.swatchLine\s*\{[^}]*opacity:\s*0\.7/);
   });
 
-  it('should set a long end figure (more than 9 characters) one font step smaller on the wide drawing', () => {
-    // "R$ 108.833" (10 characters) overflowed the card at 798 px (G8 Part E); "R$ 90" did not.
-    const c = renderChart({ formatValue: (n) => (n > 120 ? 'R$ 108.833' : `R$ ${n}`) });
-    const values = [...c.querySelectorAll('[role="img"] > svg:first-child text')].filter((t) =>
-      t.textContent?.startsWith('R$')
-    );
-    const long = values.find((t) => t.textContent === 'R$ 108.833')!;
-    const short = values.find((t) => t.textContent === 'R$ 90')!;
-    expect(long.getAttribute('class')).toMatch(/endValueLong/);
-    expect(short.getAttribute('class')).not.toMatch(/endValueLong/);
-    expect(css('DivergenceChart')).toMatch(
-      /\.endValueLong\s*\{\s*font-size:\s*var\(--font-size-xl\);/
-    );
+  it('should step a long end figure down one font size per measured threshold on the wide drawing', () => {
+    // Part E (798 px, the widest chart): 10 characters ran over at 24 px, 12 at 20 px; 13 need 16 px.
+    const figures: Record<number, string> = {
+      90: 'R$ 69.572',
+      101: 'R$ 108.833',
+      140: 'R$ 1.109.850',
+    };
+    const c = renderChart({ formatValue: (n) => figures[n] ?? String(n) });
+    const cls = (text: string) =>
+      [...c.querySelectorAll('[role="img"] > svg:first-child text')]
+        .find((t) => t.textContent === text)!
+        .getAttribute('class')!;
+    expect(cls('R$ 69.572')).not.toMatch(/endValueLong/);
+    expect(cls('R$ 108.833')).toMatch(/endValueLong_/);
+    expect(cls('R$ 1.109.850')).toMatch(/endValueLonger_/);
+    expect(figureStep('R$ 12.345.678')).toBe(3);
+    expect(figureStep('R$ 999.999')).toBe(1);
+    expect(figureStep('$122,504')).toBe(0);
+    const source = css('DivergenceChart');
+    expect(source).toMatch(/\.endValueLong\s*\{\s*font-size:\s*var\(--font-size-xl\);/);
+    expect(source).toMatch(/\.endValueLonger\s*\{\s*font-size:\s*var\(--font-size-lg\);/);
+    expect(source).toMatch(/\.endValueLongest\s*\{\s*font-size:\s*var\(--font-size-md\);/);
   });
 
   it('should carry the in-view state on the wrapper, which both drawings sit inside', () => {

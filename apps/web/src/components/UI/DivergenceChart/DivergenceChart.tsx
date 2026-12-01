@@ -78,10 +78,27 @@ export function markerShapes(
 }
 
 /**
- * An end value longer than this uses the next smaller font on the wide drawing. Measured (G8 Part E):
- * "R$ 108.833" (10 characters) at the 24 px size ran 6 px past the card at 798 px; at 20 px it fits.
+ * A long end value takes a smaller font on the wide drawing, chosen at render from the string
+ * (server-safe), so it stays inside the card. Measured on the widest chart (798 px, G8 Part E;
+ * the card's padding is fixed in pixels while the text scales, so the widest is the worst case):
+ * "R$ 108.833" (10 characters) ran 6 px over at the 24 px size and fits at 20 px; a seven-figure
+ * "R$ 1.109.850" (12) still ran 6 px over at 20 px and fits at 18 px; 13 characters need 16 px.
  */
-export const LONG_FIGURE = 9;
+export const FIGURE_STEPS: ReadonlyArray<readonly [minLength: number, step: 1 | 2 | 3]> = [
+  [13, 3],
+  [12, 2],
+  [10, 1],
+];
+export function figureStep(text: string): 0 | 1 | 2 | 3 {
+  return FIGURE_STEPS.find(([min]) => text.length >= min)?.[1] ?? 0;
+}
+
+const FIGURE_CLASS = [
+  '',
+  styles.endValueLong,
+  styles.endValueLonger,
+  styles.endValueLongest,
+] as const;
 
 const VIEW_W = 640;
 const VIEW_H = 320;
@@ -279,7 +296,7 @@ export function DivergenceChart({
                 <text
                   x={l.endX + 12}
                   y={l.labelY - 7}
-                  className={`${styles.endValue} ${value.length > LONG_FIGURE ? styles.endValueLong : ''}`}
+                  className={`${styles.endValue} ${FIGURE_CLASS[figureStep(value)]}`}
                 >
                   {value}
                 </text>
