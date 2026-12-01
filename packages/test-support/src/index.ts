@@ -5,3 +5,10 @@
  */
 export { stripComments } from './stripComments';
 export { parseSource } from './parseSource';
+export {
+  decodeEntities,
+  EXPRESSION_GAP,
+  jsxTexts,
+  sourceLiterals,
+  type SourceText,
+} from './sourceText';
