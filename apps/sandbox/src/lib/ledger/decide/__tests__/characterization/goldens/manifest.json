@@ -1,9 +1,24 @@
 {
   "advanceTime": {
+    "advance-accepted-today-fractional-days": {
+      "row": 9,
+      "exact": "a9d90da5d2f0a425e2b6892acfbec7c6faa73dbff70b523f14fb0421a6e23ecf",
+      "canonical": "0dff53753175f64bd95300070faaacdd1083994b6b352c7949a44f75b964199b"
+    },
+    "advance-accepted-today-negative-days": {
+      "row": 9,
+      "exact": "690c528221e0b4edb1fd6af013ffc03273c2f41f7b67391db1d71eb1d6896732",
+      "canonical": "d98a8f9d46cef54b0985f5da9674b4c81cecc61e8fc222bfb146ffd15dc6b2c5"
+    },
     "advance-accepted-today-real-zero-days": {
       "row": 9,
       "exact": "69f6c9a6eb87e0c21d2d0bace16fcea23c7e67a0772448333bc742cab9da0727",
       "canonical": "78889c6f5b40a037c7f84b0aed379f0e04a93eb7eb12dd9b1cb8556a349bcd86"
+    },
+    "advance-accomplished-goal-schedule-inert": {
+      "row": 9,
+      "exact": "b10c76363a8a9098e3c18a8c3d50d0be636bb4924c6c1b63449a9670be187b72",
+      "canonical": "df98cb502e472a503b2bb94ed70b409bc9e1d0f11b1db1d449e38b5f31f42c8f"
     },
     "advance-after-real-settle": {
       "row": 9,
@@ -15,6 +30,17 @@
       "exact": "5a0d39e7b1dcdb9cb7e95c4b61d54b4746622179ba6f312925ba2dd2a76e798c",
       "canonical": "2bc45f3fc7c596789c49e765d435f1244933818d230b8f719cba14913cfd8c83",
       "pinnedDefect": "5.1063"
+    },
+    "advance-all-invalid-prices-real": {
+      "row": 9,
+      "exact": "ffb2ebb51851ed1f558fa8c8c5f115f1a71d789e8c4c1d10a95d6a05d29eea73",
+      "canonical": "688c4b03f9592dd4877d89eb28d4f3719ad13a3114b327a7ea932aaacf8395c5",
+      "pinnedDefect": "5.1063"
+    },
+    "advance-closed-position": {
+      "row": 9,
+      "exact": "8aef6011b74a008e7ed191f077b67aeca94f5c4385c5a482187649973b7e7e3a",
+      "canonical": "4185dfe58a1c509fb52abbcf78e6179d06f57d3e4eee817d8020d445847b2f79"
     },
     "advance-default-source-and-prices": {
       "row": 9,
@@ -31,6 +57,16 @@
       "exact": "9ab13c25e4409c69b774516d3e573d79f0af792236d8943e859dfeff411957aa",
       "canonical": "d8121337fbde169ca0a9433a0f50c45943186324921882b564e42d4819a42df4"
     },
+    "advance-duplicate-lending-series-later-start": {
+      "row": 9,
+      "exact": "e94fa4af110a8b29ef64ff3b7f58c9f933bf9292ed60c2a6d14c733793fbeef9",
+      "canonical": "96e961fa29ae2b898acf745786db4393e316415968f061c3ca05a945c4601325"
+    },
+    "advance-duplicate-series": {
+      "row": 9,
+      "exact": "464419864e7e8ab7f3c224547dc9b2e29f1569022928acc4c712d5ed8afb1705",
+      "canonical": "5869fbefc4918914b0fb0844cc332cdaf6cd485caf3138353a00eaaab2b91ddc"
+    },
     "advance-empty-points-lending": {
       "row": 9,
       "exact": "6d52bd9cd1dbf00312263fd58e1eec80304489cec274b811d4ec172da501e8b1",
@@ -41,10 +77,20 @@
       "exact": "fb4aec35330895e06034c257f29fc9232ec5f7fc2bc9c3708e2490f4d2d1b568",
       "canonical": "19730d9e1128ad4b31dc149447315eb2390e5fb7c1fc30254156c7a4b5f179ef"
     },
+    "advance-ends-on-deposit-day": {
+      "row": 9,
+      "exact": "26f9232923eb8b0b2082838c8aef7b444e68d221ee320dee1544b5db4bd6e1f2",
+      "canonical": "c1d6cd86980419266a4d199d84f6ca0c740d8bbf2716847b1cdab2fb236eb922"
+    },
     "advance-epoch-pinned": {
       "row": 9,
       "exact": "50f342ec1e1668ca479a5f2a0d1509ca19e0b426d70d03272294b957c4b301b2",
       "canonical": "6b91c69f946c7241b222e4bc646893757accb3c7e1281723c40118fb1c3b6fc0"
+    },
+    "advance-gapped-market-short-lending": {
+      "row": 9,
+      "exact": "bd76df9957d3e9524090997d29b38808efcd98b91fc452d28777f915a101be52",
+      "canonical": "0a1fe962a0e7974614b9c485aad6ec3c0c593c67dad23ace1c26bab2d77694b6"
     },
     "advance-gapped-series": {
       "row": 9,
@@ -60,6 +106,22 @@
       "row": 9,
       "exact": "fb2e4d0457036e1e3675b22066bae53198b63ce5b6f242660f78bcd1a4abc4a2",
       "canonical": "9db79885f96dadc0a5b30a6f5f0a65a710746cd11e2574a17a956056b477dc81"
+    },
+    "advance-invalid-leg-beside-moving-leg": {
+      "row": 9,
+      "exact": "c9c02fc45d9e990b14d067bcb4fc60422ceb9d6ef9be8952abbf5c5780d2c51a",
+      "canonical": "776b7d142f9d0208b3aa0a6dc2d130937a55948bb525837efb27d2be03d9cfaf",
+      "pinnedDefect": "5.1063"
+    },
+    "advance-later-starting-series": {
+      "row": 9,
+      "exact": "6cef490ad399317969495150157244f1fce1800739cfdeeec2e6e72dde3f3986",
+      "canonical": "23daa833288bd7ff06a814dc46f6c2fe180fc653714c154a3e0656bcecdbb620"
+    },
+    "advance-live-lending-fixture-market": {
+      "row": 9,
+      "exact": "62f4d77a09acd34dea9046ef41af5c8f48f04cfb4cb7144ea787fcf75d433928",
+      "canonical": "955774ec1ec63d08e59e3cf800b380b4590a9e3579b97727289c30f68d678e86"
     },
     "advance-live-lending-only": {
       "row": 9,
@@ -131,25 +193,50 @@
       "exact": "86c8b0466ff76ca1ab1d353d7ff85a638e40315c588ed2befe566c2d3ed2280e",
       "canonical": "9cef7ef84fb538a0c7e574af47fae70fa7d26d2d10d3d259716935bf44f10c86"
     },
+    "advance-one-zero-price": {
+      "row": 9,
+      "exact": "292815d8f84fa48e79dbcfa6269cc4b7e01054301af3627d0117f3fc5663ccff",
+      "canonical": "51c28a13dbe5875f9c5ad582046baae7e2b5c424c6c17c921096c9d7f420328a"
+    },
     "advance-orphan-schedule": {
       "row": 9,
       "exact": "49e164be64f43ab0352fdd13b440a503fdcb0d3ef01de5536055ac4a7e3f327f",
       "canonical": "95d71e4d8d9ed0beab39af128d7efc775d4b77cee42ffe7d1ba49f30f3d60bf6"
+    },
+    "advance-other-provider": {
+      "row": 9,
+      "exact": "aba3d3e34fb2fe1f628333e3dbe6e43149f598264848b89df9239ab8f02329fe",
+      "canonical": "cd61b839f3197af69d7b29fd83681bd4efe5783ba581ae281a09924b40bfa3f4"
     },
     "advance-paused-goal-schedule-inert": {
       "row": 9,
       "exact": "eddb49ac54e8b29015176919d3d1147d5e9559917b015f2a95d70f1532ae32a9",
       "canonical": "7b980913d547692693b6481021b3edd528eede6917e7637e264e0aa0a236d3b9"
     },
+    "advance-pinned-epoch-undated-corpus": {
+      "row": 9,
+      "exact": "3c311c78364884bb1f0ebc7e35f50e6770460b80d194571ac01894d01046d471",
+      "canonical": "8fc6babdb94a90a990961d5767837507df88d54b1bb4fb856d2a36a0b00e405c"
+    },
+    "advance-points-newest-first": {
+      "row": 9,
+      "exact": "e2c87763f117e36c782819c7af9c2b9c20a96f3269a3a6240349aaa05e5fc5f1",
+      "canonical": "a40ba24db24d3edda0ecc120e3292fc856490d230e97bdbc4f1784d7b687a05e"
+    },
     "advance-positions-reverse-order": {
       "row": 9,
-      "exact": "1edfff9886eed55503aaebab02f186690e650b6cd73f1612c48a7a1d435f662c",
-      "canonical": "d290afc92340d2994776d6d788d11fc1283498efb3e1c8e7a7a471e32a551f6f"
+      "exact": "8dec6508285bded849243c98945494484cdaaf6221eac1423923368dc1797390",
+      "canonical": "a2cce5b16f388f2aa304d0d6e7c9d66ee6fa649f5004595d921ce6971f04ef81"
     },
     "advance-price-history-without-stamp": {
       "row": 9,
       "exact": "efa8b2995022eacd0e6db71e43ab918014b3185c104cbf22a2957f9cf107023f",
       "canonical": "fcc0524b70008a1a4e94271cfe4b7366efac4a5a2fb9b5e67b82da8d11bc221a"
+    },
+    "advance-prior-accrual": {
+      "row": 9,
+      "exact": "7a1c806a5f1f23a4f251a83cd98ba4742e20e0c614de999c0496af46360afa18",
+      "canonical": "d2fb7e82405dafbf4204570380e11cb24f8b42a0f675c852f2c8c394bd6f0ce0"
     },
     "advance-real-3": {
       "row": 9,
@@ -171,15 +258,45 @@
       "exact": "926195ee97dfbc2376e3a60509d7f943df7394bb0862a91d55bcfb5b6009cb9b",
       "canonical": "938613d6af3d45c431ab8ad1437963e436d01f693e5d550ea7f61b08a2057c54"
     },
+    "advance-recurring-split-pool": {
+      "row": 9,
+      "exact": "b7d3645e89dde8a7dcfc08d3d887b77152b1a146112a75eaa6056fc6aa5812a6",
+      "canonical": "1044640a958ce5a031c049f4eb953592eed8907bed8c4d32ae946095a3aa2903"
+    },
     "advance-recurring-working-short": {
       "row": 9,
       "exact": "615bfdff9935d7125451aa48c70bd9127d6678db025e61be9e033630d45f7d40",
       "canonical": "f66549b5baa7a2ab7d0a52d2f153cb324ccd90402d251fa38253c3caa9ad252d"
     },
+    "advance-refused-span-deposit": {
+      "row": 9,
+      "exact": "a4fd87604b282b75e20503ca33a847d52d5b1a02c21be91aa4f0de987308704c",
+      "canonical": "0018c2d29b75c497a02a5ce63ba980521364c54cda7c4974781120dff8744917"
+    },
+    "advance-schedule-starts-later": {
+      "row": 9,
+      "exact": "13de432426f160b842d475afc5a935aa4e90f2bbf5ccbd9645f7beacd34742b8",
+      "canonical": "5659baff8b4a724946f1a4ad6a03a213bde6101b91f38a48f7ebf8bab2b33640"
+    },
+    "advance-schedule-under-other-goal": {
+      "row": 9,
+      "exact": "96f5492fe8dc1525929f3ba715a58260c1a44b42e3d328da3de6e6603744f3e4",
+      "canonical": "b2fd92160fff605b1fff2f27dfbcd7c27a95ac233ae510aacd7c6e89d1e0c212"
+    },
+    "advance-second-unreplayable": {
+      "row": 9,
+      "exact": "74f0f82fa00ff9030ae4349af5b5fbdb5792e611bcc3522b94658d970ce187a1",
+      "canonical": "af359d3d1c07654cce7c5c56854ceb39a9afab4bfff58329add897e28bc1bc8d"
+    },
     "advance-short-window": {
       "row": 9,
       "exact": "91d6c2507839602928b4342606a57878935d4c2a1570d97fc55fd41c64203c36",
       "canonical": "8ad12ab8781b4a473f105c66a66ab975e4a8ad334eb1758218a1cb43ca9e9f64"
+    },
+    "advance-single-later-price-point": {
+      "row": 9,
+      "exact": "d425fd08a52084611fd35377d4bfc214133923fa96dc90bbea9e8864d35b1cf4",
+      "canonical": "5943152091cc3ef9b8cd84440c71c62e8cbff6632f06d37b1181fe30eed339be"
     },
     "advance-single-price-point": {
       "row": 9,
@@ -190,6 +307,11 @@
       "row": 9,
       "exact": "df9401cc099f2d9cb4954ea461c704588c531e6ac20200694a68d9d28b826331",
       "canonical": "2291b2b1b9db668717b7b5f16d3d3b7b4574ec2bf0a15a7a7d9d672aeda8b221"
+    },
+    "advance-two-live-lending-sources": {
+      "row": 9,
+      "exact": "7fc8d076343329956c64566d8f91ba36166ccff9c719aa0f6d7e33ada57eeccb",
+      "canonical": "bcbcd408fad64d092a4cae5db4d426db9665f492853abe90374f47e8dbb2323f"
     },
     "advance-two-schedules-same-day": {
       "row": 9,
@@ -221,10 +343,20 @@
       "exact": "62d1fa3235b6031d4570faf9ebdd69b54a98a0967797644d6a0e28865ac1f75e",
       "canonical": "a235f6bc2ef3b41146a250f2a05ffefd94152d04801e682e47c6c8776ed9922d"
     },
+    "advance-unknown-strategy-first": {
+      "row": 9,
+      "exact": "e84d9c1d3c5b57e96bce9977d2ad44b29c1b63c645a7fa925348cc921372a4e2",
+      "canonical": "aeb5cd6b242dd9ed004cb20e3f19490e7fe5a58052178f2ceccb84b88eb9971e"
+    },
     "advance-unknown-strategy-position": {
       "row": 9,
       "exact": "13c901532fc167c2d1129fc2373a9691ce7e7d7d793cb232c59dd5131e07f592",
       "canonical": "31d813164bc08cd25c415f398ec7399918e223b7a86051371d71fd15e6041a49"
+    },
+    "advance-unknown-strategy-shared-pool": {
+      "row": 9,
+      "exact": "a027411572386f39b38975606ac8b317ddff9a5bdbc65d9fecbcdac74f01ac18",
+      "canonical": "c5639a93c892b379f2a5588edde6127c432bcc8c729162005ad281d777dc8406"
     },
     "advance-unreplayable-recurring": {
       "row": 9,
@@ -240,6 +372,22 @@
       "row": 9,
       "exact": "969f6844d306a31ccc9a9c28aaa32ceef61e8cbd0dae066b1f8d10ef81df29fa",
       "canonical": "a45c90fba302de3b594984260eff82e06f2a8a75718090d3f8c835808e90ff66"
+    },
+    "advance-window-invalid-prices": {
+      "row": 9,
+      "exact": "a4afa1c9c21123c90833b85a8403cacc698fe7dd3ffa34bb30699508c756fe2c",
+      "canonical": "533f4829db3b7274e18a4c785cd056d7d6b9a3b6fbe32d60d67e839c82dafd2f",
+      "pinnedDefect": "5.1063"
+    },
+    "advance-window-opens-on-first-price": {
+      "row": 9,
+      "exact": "faa1573289d3f3ed2eab382a7cb16d3389fb6eec01e003b93bf627613c90853e",
+      "canonical": "4f44f754cce8fc30a04535ea9b3b3ec9f6df64105d8df236e80ca7d9267b7502"
+    },
+    "advance-window-opens-on-first-price-short-lending": {
+      "row": 9,
+      "exact": "886c293c8dcecbfc539ca75f04007e32fce0ef7900088f4ed0c940be8d6fcdc8",
+      "canonical": "b54a69bca09da41d04dc78fd5aec483dbf4f35e44764b327683335a7de9103c4"
     },
     "advance-window-past-history": {
       "row": 9,

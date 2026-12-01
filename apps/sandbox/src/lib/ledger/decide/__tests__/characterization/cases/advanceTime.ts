@@ -70,9 +70,16 @@ const live = <T extends { stamp: unknown; protocolId: unknown }>(hs: T[]): T[] =
 const undated = <T extends { points: { date: string }[] }>(hs: T[]): T[] =>
   hs.map((h) => ({ ...h, points: h.points.map((p) => ({ ...p, date: '' })) }));
 
+/** Prices that are dated but not prices, from the first day or for the first `days` days. */
+const zeroPrices = (hs: ProtocolPriceHistory[], days = Number.POSITIVE_INFINITY) =>
+  hs.map((h) => ({
+    ...h,
+    points: h.points.map((p, i) => (i < days ? { ...p, priceUsd: 0 } : p)),
+  }));
+
 const START = '2026-01-01';
 const LONG = 420;
-/** Enough days for the cases added in S1a PR-3·0 (their longest window ends on day 96). */
+/** Enough days for the cases added in S1a PR-3·0 (their longest window ends on day 95). */
 const SHORT = 110;
 const lending = (start = START, days = LONG) => [
   apy('skySsr', start, days),
@@ -118,6 +125,19 @@ const advance = (
   seed: seed.get(),
   run: ({ ledger }) => ledger.advanceTime(days, apyH, source, priceH),
 });
+
+/** A machine advance over the short series. */
+const short = (id: string, seed: ReturnType<typeof history>, days: number) =>
+  advance(id, seed, days, 'machine', lending(START, SHORT), market(START, SHORT));
+/** The same positions with a replay epoch already pinned. */
+const pinned = (replayEpoch: string) =>
+  invested().add('TimeAdvanced', { days: 0, source: 'machine', replayEpoch } as never);
+/** Live series that name `source` as their provider. */
+const sourced = <T extends { stamp: DataStamp }>(hs: T[], source: DataStamp['source']): T[] =>
+  hs.map((h) => ({
+    ...h,
+    stamp: { ...h.stamp, source, origin: 'OBSERVED', fixtureVersion: null },
+  }));
 
 export const advanceTimeCases: CaseDef[] = [
   advance('advance-machine-30', invested(), 30, 'machine'),
@@ -487,11 +507,12 @@ export const advanceTimeCases: CaseDef[] = [
     lending(START, SHORT).map((h) => ({ ...h, points: h.points.filter((_, i) => i !== 12) })),
     market(START, SHORT).map((h) => ({ ...h, points: h.points.filter((_, i) => i !== 12) }))
   ),
-  /* The later-named position is held first: due deposits of one day are ordered by position id. */
+  /* The later-named position is held first and the pool holds 120.00 for two 80.00 schedules: one
+     day's deposits are granted in position-id order (p1 80, p2 40). */
   advance(
     'advance-positions-reverse-order',
     history()
-      .grant()
+      .grant('2220.00')
       .goal('g1')
       .fund('g1', '2100.00')
       .enterV2('g1', 'p2', '1000.00', 'stableGrowth')
@@ -513,7 +534,7 @@ export const advanceTimeCases: CaseDef[] = [
     lending(START, SHORT),
     market(START, SHORT)
   ),
-  /* A schedule below one cent: what the pool grants and what is booked. */
+  /* A schedule below one cent: the projection stores it as 0.00, so nothing is granted or booked. */
   advance(
     'advance-subcent-schedule',
     invested().add('RecurringSet', {
@@ -527,19 +548,303 @@ export const advanceTimeCases: CaseDef[] = [
     lending(START, SHORT),
     market(START, SHORT)
   ),
-  /* Dated prices that are all zero are booked as flat today (`5.1063`, pinned; S1b changes it). */
+  /* `5.1063`, pinned (S1b changes it): prices that are dated but unusable are booked as flat, and one
+     such leg makes the whole position lose its window, so its other legs replay the newest days. */
+  ...(
+    [
+      ['advance-all-invalid-prices', 'machine', zeroPrices(market(START, SHORT))],
+      ['advance-all-invalid-prices-real', 'real', zeroPrices(market(START, SHORT))],
+      /* Only the days the window needs are unusable: carried forward, the span reads as covered. */
+      ['advance-window-invalid-prices', 'machine', zeroPrices(market(START, SHORT), 40)],
+    ] as const
+  ).map(([id, source, prices]) => ({
+    ...advance(id, invested(), 30, source, lending(START, SHORT), prices),
+    pinnedDefect: '5.1063',
+  })),
+  /* The unusable leg beside one that moves: the lending leg's newest days differ from the window's. */
   {
     ...advance(
-      'advance-all-invalid-prices',
+      'advance-invalid-leg-beside-moving-leg',
       invested(),
       30,
       'machine',
-      lending(START, SHORT),
-      market(START, SHORT).map((h) => ({
+      lending(START, SHORT).map((h) => ({
         ...h,
-        points: h.points.map((p) => ({ ...p, priceUsd: 0 })),
-      }))
+        points: h.points.map((p, i) => ({ ...p, apyPercent: i < SHORT / 2 ? 2 : 12 })),
+      })),
+      zeroPrices(market(START, SHORT))
     ),
     pinnedDefect: '5.1063',
   },
+
+  /* ── One case per mistake the PR-3·0 mutation review made that every family let through. ── */
+
+  /* What a position earned before is part of the value it earns on. */
+  short(
+    'advance-prior-accrual',
+    invested().add('AccrualApplied', {
+      positionId: 'p1',
+      fromSimDay: 0,
+      toSimDay: 0,
+      earnings: '250.00',
+      apySource: 'fixture',
+    }),
+    30
+  ),
+  /* The epoch is the LATEST of the series' first replayable days, whatever their order. */
+  advance(
+    'advance-later-starting-series',
+    invested(),
+    15,
+    'machine',
+    [apy('skySsr', START, 45), apy('aaveV3', '2026-01-20', 26, 4), apy('compoundV3', START, 45, 3)],
+    market(START, 45)
+  ),
+  advance(
+    'advance-points-newest-first',
+    invested(),
+    15,
+    'machine',
+    lending(START, 45).map((h) => ({ ...h, points: [...h.points].reverse() })),
+    market(START, 45)
+  ),
+  /* One price point yields no factor, so it never moves the epoch. */
+  advance('advance-single-later-price-point', invested(), 15, 'machine', lending(START, 60), [
+    price('sanctumInf', '2026-02-15', 1),
+    price('jupiterJlp', '2026-02-15', 1),
+  ]),
+  /* A pinned epoch is evidence of a calendar even when today's corpus is undated. */
+  advance(
+    'advance-pinned-epoch-undated-corpus',
+    pinned('2026-01-02'),
+    15,
+    'machine',
+    undated(lending(START, 45)),
+    undated(market(START, 45))
+  ),
+  short(
+    'advance-accomplished-goal-schedule-inert',
+    withRecurring().add('GoalAccomplished', {
+      goalId: 'g1',
+      disposition: 'kept-working',
+      expectedVersion: 0,
+    }),
+    35
+  ),
+  /* Deposits come from Working alone, never from Floor or Cushion. */
+  short(
+    'advance-recurring-split-pool',
+    history()
+      .grant('5000.00')
+      .add('JobsSplitSet', { floorPercent: 40, cushionPercent: 10, workingPercent: 50 })
+      .goal('g1')
+      .fund('g1', '2000.00')
+      .enterV2('g1', 'p1', '1000.00', 'safeHarbor')
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'p1',
+        monthlyAmount: '300.00',
+        startSimDay: 0,
+      }),
+    65
+  ),
+  /* The source is recorded as it is, whichever provider it names (`5.440`). */
+  advance(
+    'advance-other-provider',
+    invested(),
+    15,
+    'machine',
+    sourced(lending(START, 45), 'coingecko'),
+    sourced(market(START, 45), 'defillama')
+  ),
+  /* Two series for one protocol: the later one is used. */
+  advance(
+    'advance-duplicate-series',
+    invested(),
+    15,
+    'machine',
+    [...lending(START, 45), apy('skySsr', START, 45, 11)],
+    [
+      ...market(START, 45),
+      {
+        ...price('sanctumInf', START, 45),
+        points: Array.from({ length: 45 }, (_, i) => ({
+          date: day(START, i),
+          priceUsd: 1 + i * 0.02,
+        })),
+      },
+    ]
+  ),
+  /* A refused span still books the deposit due inside it. */
+  advance(
+    'advance-refused-span-deposit',
+    withRecurring(),
+    95,
+    'machine',
+    lending(START, 50),
+    market(START, 50)
+  ),
+  /* A position the catalogue does not know reserves nothing from the shared pool. */
+  short(
+    'advance-unknown-strategy-shared-pool',
+    history()
+      .grant('2200.00')
+      .goal('g1')
+      .fund('g1', '2100.00')
+      .enterV2('g1', 'a0', '100.00', 'nope')
+      .enterV2('g1', 'p1', '1000.00', 'safeHarbor')
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'a0',
+        monthlyAmount: '80.00',
+        startSimDay: 0,
+      })
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'p1',
+        monthlyAmount: '80.00',
+        startSimDay: 0,
+      }),
+    35
+  ),
+  /* A second advance books only its own days' deposits for a position that could not be replayed: the
+     pool holds 100.00, so days walked twice would leave 20.00 of the 40.00 due. */
+  advance(
+    'advance-second-unreplayable',
+    history()
+      .grant('2200.00')
+      .goal('g1')
+      .fund('g1', '2100.00')
+      .enterV2('g1', 'p2', '1000.00', 'stableGrowth')
+      .add('RecurringSet', {
+        goalId: 'g1',
+        positionId: 'p2',
+        monthlyAmount: '40.00',
+        startSimDay: 0,
+      })
+      .advance(60),
+    35,
+    'machine',
+    lending(START, SHORT),
+    []
+  ),
+  short(
+    'advance-schedule-starts-later',
+    invested().add('RecurringSet', {
+      goalId: 'g1',
+      positionId: 'p1',
+      monthlyAmount: '60.00',
+      startSimDay: 10,
+    }),
+    65
+  ),
+  short('advance-ends-on-deposit-day', withRecurring(), 30),
+  /* Provenance is the weakest leg's: a fixture market leg makes an all-live lending span fixture. */
+  advance(
+    'advance-live-lending-fixture-market',
+    invested(),
+    15,
+    'machine',
+    live(lending(START, 45)),
+    market(START, 45)
+  ),
+  advance(
+    'advance-two-live-lending-sources',
+    invested(),
+    15,
+    'machine',
+    [
+      ...sourced(lending(START, 45).slice(0, 2), 'defillama'),
+      ...sourced(lending(START, 45).slice(2), 'coingecko'),
+    ],
+    sourced(market(START, 45), 'coingecko')
+  ),
+  /* A schedule's deposit is booked under the schedule's goal. */
+  short(
+    'advance-schedule-under-other-goal',
+    invested().goal('g2').add('RecurringSet', {
+      goalId: 'g2',
+      positionId: 'p1',
+      monthlyAmount: '60.00',
+      startSimDay: 0,
+    }),
+    35
+  ),
+  /* No leg covers: a missing calendar outranks a window outside the series. */
+  advance(
+    'advance-gapped-market-short-lending',
+    invested(),
+    30,
+    'machine',
+    lending(START, 10),
+    market(START, 60).map((h) => ({ ...h, points: h.points.filter((_, i) => i !== 12) }))
+  ),
+  /* A price factor needs the day before the window opens. */
+  advance(
+    'advance-window-opens-on-first-price',
+    pinned(START),
+    15,
+    'machine',
+    lending(START, 45),
+    market(START, 45)
+  ),
+  advance(
+    'advance-window-opens-on-first-price-short-lending',
+    pinned(START),
+    30,
+    'machine',
+    lending(START, 20),
+    market(START, 45)
+  ),
+  /* One unusable price among good ones is carried forward (`5.209`), never a factor of zero. */
+  advance(
+    'advance-one-zero-price',
+    invested(),
+    15,
+    'machine',
+    lending(START, 45),
+    market(START, 45).map((h) => ({
+      ...h,
+      points: h.points.map((p, i) => (i === 8 ? { ...p, priceUsd: 0 } : p)),
+    }))
+  ),
+
+  /* ── From the trial move (PR-3·0 review): realistic slips while moving the function. ── */
+
+  /* An unknown strategy held first does not stop the positions after it. */
+  short(
+    'advance-unknown-strategy-first',
+    history()
+      .grant()
+      .goal('g1')
+      .fund('g1', '1500.00')
+      .enterV2('g1', 'p0', '100.00', 'nope')
+      .enterV2('g1', 'p1', '1000.00', 'safeHarbor'),
+    15
+  ),
+  /* The epoch reads every series given, also one a later series for the same protocol replaces. */
+  advance(
+    'advance-duplicate-lending-series-later-start',
+    invested(),
+    15,
+    'machine',
+    [apy('skySsr', '2026-01-20', 26), ...lending(START, 45)],
+    market(START, 45)
+  ),
+  /* A position closed before the advance neither earns nor deposits. */
+  short(
+    'advance-closed-position',
+    withRecurring().add('StrategyExited', {
+      positionId: 'p2',
+      goalId: 'g1',
+      grossAmount: '1000.00',
+      schemaVersion: 2,
+      modeledExitFee: '3.90',
+      modeledNetworkFee: '0.50',
+    }),
+    35
+  ),
+  /* S1b, accepted today: days that are not whole, or run backwards. */
+  short('advance-accepted-today-fractional-days', invested(), 2.5),
+  short('advance-accepted-today-negative-days', invested().advance(10), -3),
 ];

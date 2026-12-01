@@ -15,9 +15,10 @@ import type { CaseDef, Observation } from './harness';
 import { runCase } from './harness';
 import { canonicalize, encode } from './recorder';
 /**
- * The exact hash of every case as PR-1 recorded it. Written once, by hand from PR-1's first
- * recording, and never by tooling (the update setup writes only `goldens/`), so re-recording a
- * golden and its manifest together cannot pass exact mode. Changed only at PR-3's commit B.
+ * The exact hash of every case as PR-1 recorded it, and of the 37 row-9 cases PR-3·0 added before
+ * `advanceTime` moves (plan P12b B2). Written by hand from each first recording, and never by tooling
+ * (the update setup writes only `goldens/`), so re-recording a golden and its manifest together
+ * cannot pass exact mode. Changed otherwise only at PR-3b.
  */
 import frozen from './frozen.json';
 
