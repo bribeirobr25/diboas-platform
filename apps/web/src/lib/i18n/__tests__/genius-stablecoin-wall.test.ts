@@ -59,7 +59,9 @@ function normalise(s: string): string {
       // Invisible format characters (zero-width space/joiners, word joiner, soft hyphen, BOM) split
       // a word for the regex but not for the reader (C2-S G7 audit).
       .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
-      .replace(/[\u00A0\u202F\u2007]/g, ' ')
+      // Any run of white space is one space: `digital <b>dollar</b>` with its tags stripped, a template
+      // wrapped across lines, a thin space (5.1060; three no-break spaces only until 2026-12-01).
+      .replace(/\s+/g, ' ')
       .replace(/[\u2010\u2011\u2012\u2013]/g, '-')
   );
 }
@@ -227,10 +229,11 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
  * here is IN ADDITION to the checks above, never instead: the covenant only widens.
  *
  * Shared readers (`@diboas/test-support`, `sourceText.ts`): `jsxTexts` (each JSX element's whole
- * rendered text by the TypeScript parser: own-line text, inline tags, `{'…'}` and `{' '}`,
- * entities decoded, any other expression read as a short `{x}`, plus string attributes) and
- * `sourceLiterals` (every literal and template by the parser, so a stray backtick in a comment
- * cannot shift it; `${…}` read as `{x}`; entities decoded). The parser sees no comments, so no
+ * rendered text by the TypeScript parser: own-line text, inline tags, `{'…'}` and `{' '}`, each way
+ * a `? :`, `&&`, `||`, `??` or `+` can come out, entities decoded, any other expression read as a
+ * short `{x}`, plus string attributes) and `sourceLiterals` (every literal, template and `+` chain
+ * by the parser, so a stray backtick in a comment cannot shift it; an unknown `${…}` read as `{x}`;
+ * entities decoded). Both are tested directly (`5.1056`, `apps/sandbox/src/test/__tests__/sourceText.test.ts`). The parser sees no comments, so no
  * comment stripping is needed (the intent of `5.623`).
  *
  * NOT READ (stated, registered): the weekly memo and the editorial override that CC writes by
@@ -246,11 +249,14 @@ const fillArguments = (s: string): string =>
     .replace(/\{[^{},]+,\s*(?:number|date|time)(?:\s*,[^{}]*)?\}/g, '5')
     .replace(/\{\s*[^\s{},#'<>]+\s*\}/g, '5');
 const stripTags = (s: string): string => s.replace(/<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>/g, ' ');
+/** Inline tags put no space of their own: `US<b>DC</b>` in an HTML string is a word (5.1060). */
+const stripInlineTags = (s: string): string =>
+  s.replace(/<\/?(?:a|abbr|b|em|i|mark|s|small|span|strong|sub|sup|u|wbr)(?:\s[^<>]*)?\/?>/gi, '');
 /** Every reading of one text: raw, tags stripped, arguments filled, entities decoded. */
 const readings = (s: string): string[] => {
   const decoded = decodeEntities(s);
   const bare = stripTags(decoded);
-  return [s, decoded, bare, fillArguments(bare)];
+  return [s, decoded, bare, fillArguments(bare), stripTags(stripInlineTags(decoded))];
 };
 const anyReadingPairs = (s: string): boolean => readings(s).some(pairs);
 
@@ -469,19 +475,21 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
   it('(a) should find no pairing in any rendered JSX text or string attribute under apps/web/src', () => {
     const files = sourceFiles('apps/web/src', /\.tsx$/);
     expect(files.length).toBeGreaterThan(200);
-    let runs = 0;
+    const runs = { jsx: 0, attribute: 0, literal: 0 };
     const found = files.flatMap((f) => {
       const src = read(f);
-      runs += jsxTexts(src, f).length;
+      for (const t of jsxTexts(src, f)) runs[t.kind] += 1;
       return jsxPairings(src, f);
     });
-    expect(runs, 'JSX runs read (never zero)').toBeGreaterThan(1000);
+    // Per kind: attributes alone outnumber element texts, so one total hid a reader that lost them.
+    expect(runs.jsx, 'element texts read (164 on 2026-12-01)').toBeGreaterThan(100);
+    expect(runs.attribute, 'attributes read (1,246 on 2026-12-01)').toBeGreaterThan(900);
     expect(found, 'rendered JSX text pairs earn/yield with a stablecoin token').toEqual([]);
   });
 
   it('(a) should find no pairing in any apps/web/src literal read by the parser', () => {
     const files = sourceFiles('apps/web/src', /\.tsx?$/);
-    expect(literalsOf(files).length, 'literals read (15,016 on 2026-12-01)').toBeGreaterThan(8000);
+    expect(literalsOf(files).length, 'literals read (14,870 on 2026-12-01)').toBeGreaterThan(8000);
     expect(files.flatMap(literalPairings)).toEqual([]);
   });
 
@@ -496,6 +504,21 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
     ['a semicolon', '<p>Your USDC earns more; read the terms</p>'],
     ['sibling elements', '<dl><dt>USDC balance</dt><dd>earns 5% a year</dd></dl>'],
     ['an attribute with an entity', '<abbr title="Your digital&nbsp;dollar earns more">x</abbr>'],
+    ['a choice', "<p>Your USDC {up ? 'earns' : 'rests'} today</p>"],
+    ['the other side of a choice', "<p>Your USDC {up ? 'rests' : 'earns'} today</p>"],
+    ['a condition', "<p>Your USDC {up && 'earns'} today</p>"],
+    ['a choice of elements', '<p>Your USDC {up ? <b>earns</b> : <i>rests</i>} today</p>'],
+    ['an addition', "<p>{'Your USDC ' + 'earns more'}</p>"],
+    ['a literal before a line break', "<p>{'Your USDC'} earns\n  more a year</p>"],
+    ['a word split by a tag', '<p>Your US<b>DC</b> earns more</p>'],
+    ['an array of texts', "<p>{['Your USDC ', 'earns more']}</p>"],
+    [
+      'a long child between',
+      '<p>Your USDC <sup>as of the last update we could read here</sup> earns</p>',
+    ],
+    ['a name split, then a block', '<p>Seu US<b>DC</b><br />ganha mais</p>'],
+    ['a thin space', '<abbr title="Your digital&thinsp;dollar earns more">x</abbr>'],
+    ['an accented entity', '<p>Seu d&oacute;lar digital rende mais</p>'],
   ])('(a) should catch a JSX pairing written as %s (positive control)', (_name, jsx) => {
     expect(jsxPairings(`export const P = () => (${jsx});\n`, 'planted.tsx')).not.toEqual([]);
   });
@@ -554,10 +577,10 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
   it('(b) should find no pairing in the email templates or the defi package (parser-read literals)', () => {
     const email = sourceFiles('packages/email/src', /\.tsx?$/);
     const defi = sourceFiles('packages/defi/src', /\.tsx?$/);
-    expect(literalsOf(email).length, 'email literals (362 on 2026-12-01)').toBeGreaterThanOrEqual(
+    expect(literalsOf(email).length, 'email literals (359 on 2026-12-01)').toBeGreaterThanOrEqual(
       200
     );
-    expect(literalsOf(defi).length, 'defi literals (933 on 2026-12-01)').toBeGreaterThanOrEqual(
+    expect(literalsOf(defi).length, 'defi literals (926 on 2026-12-01)').toBeGreaterThanOrEqual(
       500
     );
     expect([...email, ...defi].flatMap(literalPairings)).toEqual([]);
@@ -588,6 +611,20 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
         ),
     ],
     [
+      'a choice in a template (5.1060)',
+      () =>
+        sourceLiterals("const h = `Your USDC ${up ? 'earns' : 'rests'} today`;", 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
+      'an addition (5.1060)',
+      () =>
+        sourceLiterals("const h = 'Your USDC ' + 'earns more';", 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
       'a stray backtick in a comment',
       () =>
         sourceLiterals("// a ` here\nconst s = 'Your USDC earns 5%';", 'x.ts').some((t) =>
@@ -603,6 +640,15 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
           ).replace(/\]\([^)]*\)/g, ']')
         ),
     ],
+    [
+      'a name split by tags in a catalogue string (5.1060)',
+      () => anyReadingPairs('Your digital <b>dollar</b> earns 5% a year'),
+    ],
+    [
+      'a word split by a tag in an HTML string',
+      () => anyReadingPairs('Seu US<b>DC</b> ganha mais'),
+    ],
+    ['a name wrapped across lines', () => anyReadingPairs('Your digital\n      dollar earns more')],
     ['an invisible character', () => anyReadingPairs('Your US​DC earns more')],
     ['a soft hyphen', () => anyReadingPairs('digi­tal dollar earns')],
   ])('(b) should catch %s (positive control)', (_name, caught) => {
@@ -675,7 +721,7 @@ describe('B2-5 — the wall still catches every known breach (positive controls)
     expect(CONTROLS.rateForms.length).toBeGreaterThanOrEqual(37);
     expect(CONTROLS.earnNearForms.length).toBeGreaterThanOrEqual(14);
     expect(CONTROLS.nonEarnForms.length).toBeGreaterThanOrEqual(11);
-    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(107);
+    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(110);
     expect(CONTROLS.windowChars).toBeGreaterThanOrEqual(40);
   });
 
