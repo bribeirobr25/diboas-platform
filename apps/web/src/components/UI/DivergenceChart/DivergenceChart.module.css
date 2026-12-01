@@ -1,14 +1,55 @@
 /**
- * DivergenceChart — bespoke SVG. Lines draw on scroll-in (`.isDrawn`);
- * numeric labels are always visible (SSR/a11y). Reduced-motion forces drawn.
- * Teal (`--accent-action`) marks the primary series only; warmth/ink for muted.
+ * DivergenceChart — bespoke SVG. Lines draw on scroll-in (`.isDrawn`, on the
+ * wrapper); numeric labels are always present in the markup (SSR/a11y).
+ * Reduced-motion forces drawn. Teal (`--accent-action`) marks the primary series
+ * only; warmth/ink for muted.
+ *
+ * Two drawings, one shown (C2-S G8, `5.907`): the wrapper is a size container
+ * (`dc`), and below 400 px of its width the narrow drawing, the legend and the
+ * captions replace the wide drawing. The codebase's first `@container`; targets
+ * Chrome/Edge/Firefox 111+ and Safari 16.4+ (Next 16's default browsers).
  */
+
+.root {
+  display: block;
+  width: 100%;
+  /* No padding or border: the container's width IS the drawings' width, which the
+     dash and marker formulas assume. */
+  padding: 0;
+  border: 0;
+  container-type: inline-size;
+  container-name: dc;
+}
+
+.figure {
+  display: block;
+}
 
 .chart {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible; /* end labels extend past the plot into the right padding */
+}
+
+/* ---- which set is shown: the wide drawing, or the narrow drawing + legend + captions ---- */
+.narrow,
+.legend,
+.captions {
+  display: none;
+}
+
+@container dc (width < 400px) {
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
+  .legend,
+  .captions {
+    display: flex;
+  }
 }
 
 .baseline {
@@ -21,9 +62,10 @@
 }
 
 /* ---- lines: pathLength=1 so the draw-on is length-independent ---- */
-/* --dc-dash is set by DivergenceChart.tsx (max(1, renderedWidth / 640)); the
-   fallback 4 covers any line up to 4x the viewBox width before it is measured,
-   so an undrawn line never shows a sliver and a drawn one is never cut short. */
+/* --dc-dash is set on the wrapper by DivergenceChart.tsx (max(1, renderedWidth / 640))
+   and inherited by both drawings; the fallback 4 covers any line up to 4x the viewBox
+   width before it is measured, so an undrawn line never shows a sliver and a drawn
+   one is never cut short. */
 .line {
   stroke-dasharray: var(--dc-dash, 4);
   stroke-dashoffset: var(--dc-dash, 4);
@@ -69,7 +111,16 @@
   fill: var(--text-on-paper-muted);
 }
 
-/* Leader line: drawn only when a label was nudged off its dot to avoid overlap. */
+/* The narrow drawing's markers keep a constant CSS-pixel size: --dc-unscale is
+   640 / renderedWidth (set with --dc-dash); the fallback fits a ~340 px chart. */
+.marker {
+  transform: scale(var(--dc-unscale, 1.9));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Leader line: drawn only when a label was nudged off its dot to avoid overlap
+   (the wide drawing only). */
 .labelLeader {
   stroke: var(--rule-hairline);
   stroke-width: 1;
@@ -87,6 +138,12 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold, 700);
+}
+
+/* A long figure (more than 10 characters, e.g. a seven-figure BRL value) takes the
+   next smaller size, chosen at render from the string, so it stays inside the card. */
+.endValueLong {
+  font-size: var(--font-size-xl);
 }
 
 .primary .endValue {
@@ -113,16 +170,91 @@
   fill: var(--text-on-paper-muted);
 }
 
-/* Phones: the 640-unit viewBox renders at ~0.45x, which took the 12-13px
-   labels to ~5.5px (visual pass 2026-11-11). 20 units render near 9px at
-   375px; with no tracking the longest end label ("INVESTIERT", 10 characters
-   at ~0.6em) is ~120 units, the space right of the end dot. */
-@media (max-width: 640px) {
+/* A wide drawing under 640 px of chart width (a phone in landscape, a narrow card):
+   the 640-unit viewBox renders below 1x, so the 12-13 px labels shrink. 20 units
+   render near 12 px at 400 px; with no tracking the longest end label
+   ("INVESTIERT", 10 characters at ~0.6em) is ~120 units, the space right of the end
+   dot. A container query, not the viewport: a 540 px desktop chart is not a phone. */
+@container dc (width <= 640px) {
   .endLabel,
   .caption {
     font-size: var(--font-size-xl);
     letter-spacing: 0;
   }
+}
+
+/* ---- the narrow legend and captions (HTML, below the drawing) ---- */
+.legend {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+  color: var(--text-on-paper-muted);
+}
+
+.legendItem.primary {
+  color: var(--text-on-paper);
+}
+
+.swatch {
+  flex: none;
+  overflow: visible;
+}
+
+/* Each swatch copies its line: the same stroke width, colour and opacity. */
+.swatchLine {
+  stroke-linecap: round;
+}
+
+.primary .swatchLine {
+  stroke: var(--accent-action);
+  stroke-width: 3;
+}
+
+.muted .swatchLine {
+  stroke: var(--text-on-paper-muted);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.primary .swatchMarker {
+  fill: var(--accent-action);
+}
+
+.muted .swatchMarker {
+  fill: var(--text-on-paper-muted);
+}
+
+.legendValue {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.legendItem.primary .legendValue {
+  color: var(--accent-action-text);
+}
+
+.captions {
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-xs) 0 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs-plus);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-on-paper-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
