@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /**
- * S1a PR-2 · every decision's outcome agrees with the label PR-1 wrote by hand from reading the
+ * S1a PR-2 · every decision's outcome expectLabelAgreement with the label PR-1 wrote by hand from reading the
  * old code (plan P12 §4.1, §4.4, D4). The characterization cases run again through the harness;
  * each decision a case calls is recorded; the FIRST one (a case that calls twice labels its first
  * call) must say what the label says:
@@ -71,7 +71,7 @@ describe('S1a PR-2 · decisions agree with the hand-written labels', () => {
       expect(rows.has(row), `row ${row}`).toBe(true);
   });
 
-  async function agrees(def: CaseDef) {
+  async function expectLabelAgreement(def: CaseDef) {
     (globalThis as Record<string, unknown>)[KEY] = [];
     await runCase(def);
     const first = calls()[0];
@@ -94,13 +94,13 @@ describe('S1a PR-2 · decisions agree with the hand-written labels', () => {
 
   it.each(named(all.filter((c) => !row9(c))))(
     'should decide what the label says when case %s runs',
-    async (_id, def) => agrees(def)
+    async (_id, def) => expectLabelAgreement(def)
   );
 
   /* Some row 9 cases replay a year or more (8.8 s and 10.8 s measured under load): their own budget. */
   it.each(named(all.filter(row9)))(
     'should decide what the label says when the time machine case %s runs',
-    async (_id, def) => agrees(def),
+    async (_id, def) => expectLabelAgreement(def),
     30_000
   );
 });
