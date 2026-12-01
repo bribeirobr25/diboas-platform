@@ -118,7 +118,7 @@ Re-open this ADR when any of these fires — each names the _specific_ layer, no
 - **T4 — money-correctness incident.** If a production defect is traced to language dynamism in the ledger/
   money path (a decimal/rounding/exhaustiveness class the guards didn't catch): evaluate a stricter core
   (native-decimal language or a typed money kernel) for the ledger _only_.
-- **T5 — the analytics contract shape.** The **Node/TS-vs-Python** boundary for analytics is _stack-verified_
+- **T5 — the analytics contract shape.** _Dormant since 2026-11-11: no diBoaS Analytics product is planned (the founder: none "for now", `DR-2026-11-11-market-cleanup-decisions` item 13); reopen only if one is._ The **Node/TS-vs-Python** boundary for analytics is _stack-verified_
   (Python engines behind a TS API) but the **contract shape is not** — `diboas-analytics/LEDGER.md` (that
   repo's source-of-truth, flagging a 2026-08-12 docs-vs-code disagreement) and doc-07 are unread. Settle this
   at the R1.1 seam; start there, not at the recommendation.
@@ -135,7 +135,7 @@ architecture map). None of that is improved by a language switch; all of it must
 - Provider stack + FC rulings (Turnkey/ramp/Jupiter/CCTP, Solana-hub + Arbitrum): `docs/sandbox-app/SANDBOX_ARCHITECTURE_AND_FLOWS.md` _(⚠ NOT REACHABLE — see `5.458`)_.
 - Current deployed stack (as-built): `docs/tech/infrastructure.md`.
 - Money-math model + guards: `docs/tech/financial-calculations.md`; the event-sourced ledger in `packages/banking`.
-- Analytics boundary (open contract-shape item, T5): `diboas-analytics/LEDGER.md` + doc-07; the Phase-2 sequence's analytics note.
+- Analytics boundary (contract-shape item T5, dormant since 2026-11-11): `diboas-analytics/LEDGER.md` + doc-07; the Phase-2 sequence's analytics note.
 
 ---
 

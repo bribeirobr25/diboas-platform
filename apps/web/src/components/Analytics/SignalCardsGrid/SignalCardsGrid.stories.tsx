@@ -15,9 +15,6 @@ const meta = {
   parameters: { layout: 'padded' },
   args: {
     groups: flatGroups as never,
-    expandLabel: 'Show signals',
-    collapseLabel: 'Hide signals',
-    pointsLabel: 'pts',
     unavailableLabel: 'Unavailable',
   },
 } satisfies Meta<typeof SignalCardsGrid>;
@@ -25,6 +22,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const TwoColumn: Story = { args: { columns: 2 } };
-export const FourColumn: Story = { args: { columns: 4 } };
-export const SingleColumn: Story = { args: { columns: 1 } };
+// The editorial layout is always a single-column table (C2-S G1 removed the column
+// variants: the grid never honoured them).
+export const Default: Story = {};

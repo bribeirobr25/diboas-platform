@@ -27,9 +27,8 @@
  * pipeline knows things (a missing candle, a warm-up count) that a clock does
  * not, and time never makes a stale source fresh.
  *
- * Swap note: at iteration 5 the real `/data-status` computes freshness
- * server-side per request (doc-07 §23.1 gives it a 15-minute TTL), so this
- * module is deleted with the rest of the mock rather than ported.
+ * This module stays: no analytics API that would compute freshness server-side is planned (no
+ * diBoaS Analytics product "for now", `DR-2026-11-11-market-cleanup-decisions` item 13; C2-S G1).
  */
 
 import type { DataStatus, ConfidenceLevel, FreshnessStatus } from './types';

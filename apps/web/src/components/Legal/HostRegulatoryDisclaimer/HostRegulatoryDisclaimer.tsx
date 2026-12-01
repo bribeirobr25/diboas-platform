@@ -6,12 +6,10 @@ interface HostRegulatoryDisclaimerProps {
 }
 
 /**
- * Host-owned regulatory disclaimer rendered on `/market`. Sits beside the
- * SDK's <ProductDisclaimer /> per docs/mvp §11 of the host-integration guide:
- * the product publisher (diBoaS Analytics) ships educational framing; the
- * platform host (diBoaS) attaches its own MiCA / CVM / FTC text relevant to
- * the audience for THIS host's locales. Lives in `components/Legal/` so it
- * survives the iteration-5 swap that deletes the mock SDK (rev-3 NF6).
+ * The regulatory disclaimer rendered on `/market`, beside the product disclaimer: one text,
+ * translated into each locale, addressing EU (MiCA), US, UK and Brazil (CVM) readers together. Lives in `components/Legal/` with the
+ * other legal texts. (Its earlier header described a separate analytics product's
+ * disclaimer beside it; no such product is planned, C2-S G1.)
  */
 export function HostRegulatoryDisclaimer({ text, className }: HostRegulatoryDisclaimerProps) {
   return (

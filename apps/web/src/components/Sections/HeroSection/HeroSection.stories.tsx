@@ -8,7 +8,7 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import { HeroSectionFactory } from './HeroSectionFactory';
+import HeroSectionFactory from './HeroSectionFactory';
 import { HERO_CONFIGS, type HeroVariantConfig } from '@/config/hero';
 
 const meta: Meta<typeof HeroSectionFactory> = {

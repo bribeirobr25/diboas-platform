@@ -13,7 +13,7 @@
 
 **P-4 — Never post-date unverified data.** A figure keeps its old date until it is re-verified on the confirmed methodology. Freshness is never simulated by re-stamping.
 
-**P-5 — `/market` is exempt.** The BTC Macro Regime Dashboard runs on the diboas-analytics live pipeline with its own cadence, staleness gates, and data-status honesty rules.
+**P-5 — `/market` is exempt.** The BTC Macro Regime Dashboard runs on this repository's weekly `market-refresh` pipeline (reading the market data store) with its own cadence, staleness gates, and data-status honesty rules.
 
 **P-6 — Every constant knows its provenance.** Market constants carry `lastVerified` metadata (source + date + window/methodology). A figure without provenance is a bug. This extends the `constants.ts` metadata convention to all data-fed surfaces, including `protocols.json`.
 

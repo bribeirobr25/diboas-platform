@@ -1,7 +1,8 @@
 /**
  * Market Data Fallback Constants
  *
- * Canonical fallback values used when diboas-analytics API is unavailable.
+ * Canonical values the market-data service serves (its only provider is the fallback one;
+ * no analytics API is planned, `DR-2026-11-11-market-cleanup-decisions` item 13).
  *
  * Brazil bank rates are NET (after 22.5% IR tax). FDIC/FRED/BCB/B3/ECB/Tesoro
  * bank rates are 5-year averages (2021-2025) per Strategy Board decision.

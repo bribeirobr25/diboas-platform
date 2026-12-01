@@ -83,9 +83,9 @@ apps/web/src/app/
       market/        # Adelaide Market — Market Macro multi-view family (M3, 2026-08-13):
         [view]/      #   /market = umbrella; /market/bitcoin (scored view); /market/backdrop
                      #   (state view over the same weekly run). Weekly refresh via the
-                     #   apps/web/scripts/market-refresh/ pipeline; host surface for the separate
-                     #   diboas-analytics product spec'd in docs/mvp/ — the swap seam is the six
-                     #   fetchers in lib/analytics-sdk/mock-client.server.ts (per-view loaders)
+                     #   apps/web/scripts/market-refresh/ pipeline; the six fetchers in
+                     #   lib/analytics-sdk/mock-client.server.ts dispatch to per-view loaders
+                     #   that read the committed data/market files (no analytics product is planned)
       delete-confirm/      # GDPR account deletion confirmation
       email-preferences/   # Email unsubscribe preferences
       help/                # Help center — FAQ by topic (6 topics)

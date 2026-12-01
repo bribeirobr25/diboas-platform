@@ -8,11 +8,11 @@
  * — NOT a direct import from `lib/market-data/constants.ts` or
  * `lib/market-data/historical.ts`.
  *
- * Why: when the iter-5 SDK lands, only `marketDataService`'s provider gets
- * swapped. Code that imports `FALLBACK_MARKET_DATA` directly will keep
- * reading the stale hardcoded constants even after the SDK is live —
- * silently breaking provider-driven fields (bank rates, FX, inflation,
- * asset prices, network gas, TVL).
+ * Why: one read path. `marketDataService` is the single place that decides what a
+ * figure is (today its only provider serves the constants plus the published monthly
+ * series; no analytics SDK is planned, `DR-2026-11-11-market-cleanup-decisions` item 13). Code that imports
+ * `FALLBACK_MARKET_DATA` directly bypasses that decision, so any change to the service
+ * (a provider, the monthly-series load, a correction) silently misses it.
  *
  * Allowlist: `lib/market-data/` itself + tests (which fixture snapshots).
  */
@@ -68,8 +68,8 @@ for (const symbol of FORBIDDEN_IMPORTS) {
     }
     // Escape hatch: a `// SDK_INVARIANT_OK:` comment on the import line OR
     // line preceding it documents a justified exception (e.g. re-exporting
-    // a Hardcoded field that the SDK does NOT populate per the iter5
-    // migration map).
+    // a field the field map, docs/tech/iter5-sdk-migration-map.md, lists as
+    // Hardcoded).
     if (/SDK_INVARIANT_OK/.test(content)) continue;
     // Check up to 5 preceding lines for the marker (allows the comment to
     // be a short paragraph, not just a single line).

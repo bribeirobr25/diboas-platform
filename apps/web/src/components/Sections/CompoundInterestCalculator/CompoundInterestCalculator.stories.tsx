@@ -72,7 +72,6 @@ function lessonInput(locale: SupportedLocale): CalculatorInput {
     amount: COMPOUND_TOOL_DEFAULTS['compound-interest'].amount[locale],
     cadence: COMPOUND_TOOL_DEFAULTS['compound-interest'].cadence,
     years: COMPOUND_TOOL_DEFAULTS['compound-interest'].years,
-    initialAmount: COMPOUND_TOOL_DEFAULTS['compound-interest'].initialAmount,
     locale,
   };
 }
@@ -82,7 +81,6 @@ function retirementInput(locale: SupportedLocale): CalculatorInput {
     amount: COMPOUND_TOOL_DEFAULTS.retirement.amount[locale],
     cadence: COMPOUND_TOOL_DEFAULTS.retirement.cadence,
     years: COMPOUND_TOOL_DEFAULTS.retirement.years,
-    initialAmount: COMPOUND_TOOL_DEFAULTS.retirement.initialAmount,
     locale,
   };
 }
@@ -92,7 +90,6 @@ function goalSavingsInput(locale: SupportedLocale): CalculatorInput {
     amount: COMPOUND_TOOL_DEFAULTS['goal-savings'].amount[locale],
     cadence: COMPOUND_TOOL_DEFAULTS['goal-savings'].cadence,
     years: COMPOUND_TOOL_DEFAULTS['goal-savings'].years,
-    initialAmount: COMPOUND_TOOL_DEFAULTS['goal-savings'].initialAmount,
     locale,
   };
 }
@@ -168,7 +165,7 @@ export const LumpSumMode: Story = {
     return (
       <CompoundInterestCalculator
         {...args}
-        initialInput={{ amount: 10000, cadence: 'oneTime', years: 20, initialAmount: 0, locale }}
+        initialInput={{ amount: 10000, cadence: 'oneTime', years: 20, locale }}
       />
     );
   },
@@ -190,7 +187,6 @@ export const MaxContribution: Story = {
           amount: 1_000_000,
           cadence: 'monthly',
           years: 30,
-          initialAmount: 0,
           locale,
         }}
       />

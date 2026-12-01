@@ -259,6 +259,13 @@ describe('tests OUTSIDE the weekly step that read pipeline-written data are decl
 
   it('should not count a test that MOCKS the data service (it reads no live data)', () => {
     expect(pipelineReaders()).not.toContain('hooks/__tests__/useMarketData.test.tsx');
-    expect(pipelineReaders()).not.toContain('lib/pre-demo/__tests__/feeRateDisplay.test.ts');
+    // A control on a reader that exists (C2-S G1: the earlier second line named a retired file,
+    // so it could never fail): the G4 service test calls the service, so the reads pattern
+    // matches it, and it is excluded only because it mocks the data modules.
+    const control = 'src/__tests__/market-data-service/marketDataService.test.ts';
+    const src = readFileSync(join(SRC, control.slice('src/'.length)), 'utf8');
+    expect(READS_PIPELINE_DATA.test(src)).toBe(true);
+    expect(MOCKS_THE_SERVICE.test(src)).toBe(true);
+    expect(pipelineReaders()).not.toContain(control.slice('src/'.length));
   });
 });

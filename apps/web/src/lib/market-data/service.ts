@@ -2,7 +2,8 @@
  * MarketDataService
  *
  * Single source of truth for all market-driven financial data.
- * Fetches from diboas-analytics when available, falls back to constants.
+ * Serves the constants plus the committed monthly series through one provider
+ * (`FallbackProvider`); no analytics API is planned to replace it (`DR-2026-11-11-market-cleanup-decisions` item 13).
  *
  * Principles applied:
  * - P3 Service Agnostic: IMarketDataProvider swappable

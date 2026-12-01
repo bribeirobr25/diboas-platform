@@ -21,7 +21,6 @@ import {
   buildMonthlyValuePath,
   buildHedgedMonthlyValuePath,
   monthsToInflationAdjustedTarget,
-  monthsToStaticTarget,
   purchasingPower,
 } from '../formulas';
 import type { FxBucket } from '../types';
@@ -178,28 +177,13 @@ describe('monthsToInflationAdjustedTarget', () => {
     expect(() => monthsToInflationAdjustedTarget(12000, 0, 0.07, 0.026)).toThrow();
   });
 
-  it('should take longer than static target', () => {
-    const staticMonths = monthsToStaticTarget(17400, 300, 0.07);
+  // 5.687 (C2-S G1): the static-target helper is gone; a static target is this function at 0%
+  // inflation, so the comparison is re-based on it.
+  it('should take longer than a static target (0% inflation)', () => {
+    const staticMonths = monthsToInflationAdjustedTarget(17400, 300, 0.07, 0);
     const inflationMonths = monthsToInflationAdjustedTarget(17400, 300, 0.07, 0.045);
-    expect(inflationMonths).toBeGreaterThan(staticMonths);
-  });
-});
-
-// ─── monthsToStaticTarget ──────────────────────────────────────────────
-
-describe('monthsToStaticTarget', () => {
-  it('should handle zero rate', () => {
-    expect(monthsToStaticTarget(12000, 200, 0)).toBe(60);
-  });
-
-  it('should handle very low rate', () => {
-    const months = monthsToStaticTarget(100000, 500, 0.001);
-    expect(months).toBeGreaterThanOrEqual(199);
-    expect(months).toBeLessThanOrEqual(200);
-  });
-
-  it('should throw for zero payment', () => {
-    expect(() => monthsToStaticTarget(12000, 0, 0.07)).toThrow();
+    expect(staticMonths).toBe(51);
+    expect(inflationMonths).toBe(61);
   });
 });
 

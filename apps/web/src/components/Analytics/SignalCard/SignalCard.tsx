@@ -8,12 +8,6 @@ import styles from './SignalCard.module.css';
 
 interface SignalCardProps {
   data: SignalGroup;
-  /** Accepted for API compatibility with the SDK grid; the editorial rows are
-   *  always expandable since the view-voice wave (2026-08-14). */
-  expandable?: boolean;
-  expandLabel?: string;
-  collapseLabel?: string;
-  pointsLabel?: string;
   /** The approved "Unavailable" word in the page locale (catalogue
    *  `dashboard.freshness.UNAVAILABLE`), shown on a group with nothing evaluated. */
   unavailableLabel: string;

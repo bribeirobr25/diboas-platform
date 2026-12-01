@@ -20,7 +20,6 @@ export {
   calculateLumpSum,
   calculateMonthlyContributions,
   monthsToInflationAdjustedTarget,
-  monthsToStaticTarget,
   purchasingPower,
   type LumpSumResult,
   type MonthlyContributionResult,

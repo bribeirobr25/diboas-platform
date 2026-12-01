@@ -22,9 +22,8 @@ const config: StorybookConfig = {
     name: '@storybook/nextjs',
     options: {},
   },
-  docs: {
-    autodocs: 'tag',
-  },
+  // Storybook 10 removed `docs.autodocs`; autodocs comes from the `autodocs` tag (5.909).
+  docs: {},
   typescript: {
     check: false,
     reactDocgen: 'react-docgen-typescript',

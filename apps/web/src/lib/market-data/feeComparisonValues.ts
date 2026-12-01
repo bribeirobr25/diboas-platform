@@ -17,8 +17,7 @@
  *     `Intl.NumberFormatOptions`). DO NOT consolidate to `@/lib/market-data` —
  *     that barrel re-exports a 2-arg formatCurrency that hardcodes 0 decimals
  *     and applies Math.round(), which would render $0.25 as "$0" and break the
- *     minFee precision contract. Stage B PR-1 (lib/pre-demo/feeRateDisplay.ts:21)
- *     uses this same split.
+ *     minFee precision contract.
  *
  * Audit trail: Phase 7 Followup PR-2 (M3 + M18 + M20 + CC5).
  */

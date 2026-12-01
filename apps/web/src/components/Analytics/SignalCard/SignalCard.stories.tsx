@@ -9,10 +9,6 @@ const meta = {
   component: SignalCard,
   parameters: { layout: 'padded' },
   args: {
-    expandable: true,
-    expandLabel: 'Show signals',
-    collapseLabel: 'Hide signals',
-    pointsLabel: 'pts',
     unavailableLabel: 'Unavailable',
   },
 } satisfies Meta<typeof SignalCard>;

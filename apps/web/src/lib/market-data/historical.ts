@@ -11,8 +11,8 @@
  * Refresh cadence: annual (each January, append prior year anchors).
  *
  * SCOPE: single-point anchors at named dates. NOT a full monthly time-series.
- * For monthly granularity, future ingestion via CoinGecko / FRED / Yahoo
- * Finance is a post-MVP item gated on the iter-5 SDK swap.
+ * Monthly granularity lives in the monthly series (`data/monthlyPrices.json`), published
+ * from the market data store; these anchors are separate.
  *
  * RESEARCH CONFIDENCE LEVELS (carry forward to UI uncertainty bars):
  *  - Inflation, FX history: HIGH (official BLS/IBGE/Eurostat/Destatis/INE)

@@ -18,10 +18,9 @@
  * locale's `average5y` inflation; time-to-target passes `0`. Never collapse
  * these two behind an `inflationAdjusted: boolean` flag.
  *
- * SDK readiness (iter5-sdk-migration-map.md §6.10): consumes a
- * `MarketDataSnapshot` argument — no direct `FALLBACK_MARKET_DATA` reads. The
- * eventual SDK swap is mechanical: the caller passes a provider-driven
- * snapshot instead of the fallback.
+ * One read path (`scripts/validate-sdk-invariant.mjs`): consumes a `MarketDataSnapshot`
+ * argument — no direct `FALLBACK_MARKET_DATA` reads — so whatever the market-data service
+ * serves is what this calculator uses.
  */
 
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
