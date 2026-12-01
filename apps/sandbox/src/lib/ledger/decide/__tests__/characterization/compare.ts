@@ -16,10 +16,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import type { CaseDef, Observation } from './harness';
 import { runCase } from './harness';
 import { canonicalize, encode } from './recorder';
-import {
-  frozenProblem,
-  REGISTER_ID,
-} from '../../../../../../scripts/characterization/regenerations.mjs';
+import { frozenProblem } from '../../../../../../scripts/characterization/regenerations.mjs';
 /**
  * The exact hash of every case as PR-1 recorded it, and of the 37 row-9 cases PR-3·0 added before
  * `advanceTime` moves (plan P12b B2). Written by hand from each first recording, and never by tooling
@@ -82,13 +79,31 @@ export function labelOf(o: Observation): string {
 /** `noop:<reason>` is a noop; the reason is checked against PR-2's decisions, not here. */
 const labelKind = (expected: string) => expected.split(':')[0];
 
-async function observe(def: CaseDef, mode: (typeof MODES)[number]): Promise<Observation> {
+/**
+ * Only `compareJudge.test.ts` replaces these, to hand `characterize` one defect at a time and watch it
+ * fail (it also checks no other file passes them). The families run with the real ones.
+ */
+interface Seams {
+  run: (def: CaseDef) => Promise<Observation>;
+  api: {
+    describe: (name: string, body: () => void) => void;
+    it: (name: string, body: () => unknown, timeoutMs?: number) => void;
+    afterAll: (body: () => void) => void;
+  };
+  frozen: Record<string, Record<string, string>>;
+}
+
+async function observe(
+  def: CaseDef,
+  mode: (typeof MODES)[number],
+  run: Seams['run']
+): Promise<Observation> {
   const original = process.env.TZ;
   try {
     let first: Observation | null = null;
     for (const zone of ZONES) {
       process.env.TZ = zone;
-      const observation = await runCase({ ...def, clockMode: mode });
+      const observation = await run({ ...def, clockMode: mode });
       if (!first) first = observation;
       // No command may depend on the machine's time zone.
       else expect(encode(observation), `${def.id} ${mode} in ${zone}`).toBe(encode(first));
@@ -106,47 +121,54 @@ export function characterize(
   cases: readonly CaseDef[],
   golden: Golden,
   manifest: Manifest,
-  options: { timeoutMs?: number } = {}
+  options: { timeoutMs?: number; seams?: Partial<Seams> } = {}
 ): void {
+  const run = options.seams?.run ?? runCase;
+  const api = options.seams?.api ?? { describe, it, afterAll };
+  const anchors = options.seams?.frozen ?? FROZEN;
   const sink = (globalThis as Record<string, unknown>).__charSink as Sink | undefined;
   const entries = manifest[family] ?? {};
 
-  describe(`LEDGER-CHAR-1 · ${family}`, () => {
-    if (sink) afterAll(() => sink.done(family));
+  api.describe(`LEDGER-CHAR-1 · ${family}`, () => {
+    if (sink) api.afterAll(() => sink.done(family));
 
-    it(`should hold exactly one golden and one manifest entry per case when ${family} is read`, () => {
-      if (sink) return;
-      const ids = cases.map((c) => c.id);
-      expect(new Set(ids).size, 'case ids are unique').toBe(ids.length);
-      expect(Object.keys(golden).sort()).toEqual([...ids].sort());
-      expect(Object.keys(entries).sort()).toEqual([...ids].sort());
-    });
+    api.it(
+      `should hold exactly one golden and one manifest entry per case when ${family} is read`,
+      () => {
+        if (sink) return;
+        const ids = cases.map((c) => c.id);
+        expect(new Set(ids).size, 'case ids are unique').toBe(ids.length);
+        expect(Object.keys(golden).sort()).toEqual([...ids].sort());
+        expect(Object.keys(entries).sort()).toEqual([...ids].sort());
+      }
+    );
 
-    it(`should keep every case recorded at PR-1 when ${family} is compared`, () => {
+    api.it(`should keep every frozen case when ${family} is compared`, () => {
       if (sink) return;
       const ids = new Set(cases.map((c) => c.id));
-      const lost = Object.keys(FROZEN[family] ?? {}).filter((id) => !ids.has(id));
-      expect(lost, 'cases recorded at PR-1 may not be removed').toEqual([]);
+      const lost = Object.keys(anchors[family] ?? {}).filter((id) => !ids.has(id));
+      expect(lost, 'frozen cases may not be removed').toEqual([]);
     });
 
-    it(`should name a register id for every case that is not the frozen one in ${family}`, () => {
-      if (sink) return;
-      const ids = new Set([...Object.keys(entries), ...Object.keys(FROZEN[family] ?? {})]);
-      const wrong = [...ids].flatMap((id) => {
-        const problem = frozenProblem(FROZEN[family]?.[id], entries[id]);
-        return problem ? [`${id}: ${problem}`] : [];
-      });
-      expect(wrong).toEqual([]);
-      // The rule itself is live: a malformed marker would be refused.
-      expect(REGISTER_ID.test('later')).toBe(false);
-    });
+    api.it(
+      `should name a register id for every case that is not the frozen one in ${family}`,
+      () => {
+        if (sink) return;
+        const ids = new Set([...Object.keys(entries), ...Object.keys(anchors[family] ?? {})]);
+        const wrong = [...ids].flatMap((id) => {
+          const problem = frozenProblem(anchors[family]?.[id], entries[id]);
+          return problem ? [`${id}: ${problem}`] : [];
+        });
+        expect(wrong).toEqual([]);
+      }
+    );
 
     for (const def of cases) {
-      it(
+      api.it(
         `should behave as recorded when ${family} case ${def.id} runs`,
         async () => {
-          const fixed = await observe(def, 'fixed');
-          const advancing = await observe(def, 'advancing');
+          const fixed = await observe(def, 'fixed', run);
+          const advancing = await observe(def, 'advancing', run);
           if (sink) {
             sink.collect(family, def, fixed, advancing);
             return;

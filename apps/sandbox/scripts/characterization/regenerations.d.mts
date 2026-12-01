@@ -1,35 +1,36 @@
 /** Types for `regenerations.mjs` (plan P12b B7, B8). */
-export const REGISTER_ID: RegExp;
+export declare const REGISTER_ID: RegExp;
 interface Entry {
   exact: string;
+  row?: number | string;
   regenerationRegisterId?: string;
 }
 type Recordings = Record<string, Record<string, unknown>>;
 type Entries = Record<string, Record<string, Entry>>;
-export function frozenProblem(
+export declare function frozenProblem(
   frozenHash: string | undefined,
   entry: Entry | undefined
 ): string | null;
 export interface Permitted {
   family: string;
   id: string;
+  kind: 'named' | 'restored' | 'inputs' | 'marker';
   from: string | null;
-  to: string;
-  reused: boolean;
-  recordingChanged: boolean;
+  to: string | null;
+  doubt: string | null;
+  walk: boolean;
 }
-export function permitRegenerations(
+export declare function permitRegenerations(
   base: Recordings,
   head: Recordings,
   baseManifest: Entries,
   headManifest: Entries
 ): { compared: Recordings; permitted: Permitted[]; problems: string[] };
-export function updateProblem(run: {
+export declare function updateProblem(run: {
   committed: boolean;
   recorded: boolean;
   initial: boolean;
   names: string[];
   existing: string[];
-  known: string[];
   registerId?: string;
 }): string | null;

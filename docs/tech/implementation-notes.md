@@ -443,7 +443,8 @@ Plan P12 (register `5.1008`), ADR-003. Gates: `LEDGER-CHAR-1`, `LEDGER-DECIDE-1`
   by distinct value; every other field exactly). Goldens are written only by `pnpm --filter sandbox
 char:update` (Node 24 unless `CHAR_ALLOW_NODE`), only for named cases (`CHAR_CASES=…`), and what a run may not
   do is refused before a byte is written. A case that EXISTS also needs `CHAR_REGISTER_ID=5.x`, which marks it
-  in the manifest; a NEW case carries no marker. The script formats the files as they are committed; prove
+  in the manifest; a NEW case carries no marker. The run records into a staging copy, and copies it over only
+  when every named case was really recorded. The script formats the files as they are committed; prove
   that the other cases did not change by comparing the parsed JSON (Git's default diff of a golden is
   misleading; `git diff --patience` is readable). A case whose hash is not the one in `frozen.json`, which no
   tooling writes, must be marked.
@@ -461,13 +462,22 @@ char:update` (Node 24 unless `CHAR_ALLOW_NODE`), only for named cases (`CHAR_CAS
   process and its install and build run on the runner before the restore — so review is the control for intent.
 - **Changing behaviour on purpose (S1b, S1c).** A case that needs a "before" lands first, in a test-only PR on
   the unchanged code; the behaviour PR then re-records it by name. That PR may touch goldens, the manifest, and
-  a case's `label` and `pinnedDefect`; harness, recorder, mock and case-input edits never share a PR with a
-  re-recording (the base's judge could not reproduce it). A `git revert` of a re-recording is followed by
-  another under the revert's register id (a plain revert moves the hash and drops the marker, so it is
-  refused). The PR record names every case the job printed, and explains a marker used again. Re-recording a
-  new case before its PR merges restores its golden and manifest entry from the base first. _Do not:_ edit a
-  golden or `frozen.json` by hand (adding a new case's hash to `frozen.json` is the one hand edit); put a judge
-  change in a PR that changes behaviour; start the recorder through `package.json` in CI.
+  a case's `label` and `pinnedDefect`. Harness, recorder, mock and case-input edits are a PR of their own, with
+  no behaviour change: the cases they move are re-recorded by name there, and the job lists them as "recording
+  inputs changed" (the base's judge cannot reproduce them; the suite checks them). A `git revert` of a
+  re-recording is followed by another under the revert's register id: a plain revert of a first one is refused,
+  and of a later one is flagged as an older id. A PR that brings back what the manifest already names (main had
+  drifted) needs no marker. The PR record names every case the job printed and explains each flag. ⚑ The random
+  walk keeps only a hash per step, so a PR that re-records it cannot show an accidental change only the walk
+  covers: add a direct case first, or say in the record why none is needed (`5.1066`). Re-recording a new case
+  before its PR merges restores its golden and manifest entry from the base first, and removes its line in
+  `frozen.json` (the new hash goes back in after recording; a new case gets such a line in the PR that adds it).
+  Edit a case's `label` and `pinnedDefect` BEFORE recording; keep its id even when its name stops being true. The
+  command: `CHAR_CASES=a,b CHAR_REGISTER_ID=5.x pnpm --filter sandbox char:update [file]`. On a merge conflict in
+  a golden, take main's `goldens/` and re-record by name. A plain revert passes locally and fails only in CI. Reverting the judge itself
+  (this mechanism) takes two steps: the workflow's command first, then the comparator. _Do not:_ edit a golden or
+  `frozen.json` by hand (adding a new case's hash to `frozen.json` is the one hand edit); put a judge change in a
+  PR that changes behaviour; start the recorder through `package.json` in CI.
 
 ## Sandbox browser harness (Q0, 2026-10-17 — do not regress)
 

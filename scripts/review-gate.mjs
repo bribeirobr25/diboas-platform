@@ -2941,7 +2941,8 @@ const CI_REHEARSAL = {
   // `CHAR_OUT=<dir-a> node node_modules/vitest/vitest.mjs run --config vitest.char-update.config.mts`;
   // `record-head` = in the PR's tree merged onto that tip, `git restore --source=<main> --staged
   // --worktree -- <JUDGE>`, then the same command with `CHAR_OUT=<dir-b>`; `ledger-char-base` =
-  // `node apps/sandbox/scripts/characterization/compareOutputs.mjs <dir-a> <dir-b> <main's frozen.json>`.
+  // `node apps/sandbox/scripts/characterization/compareOutputs.mjs <dir-a> <dir-b> <main's frozen.json>
+  // <main's goldens/manifest.json> <the PR's, from git show HEAD:…>`, run from main's worktree (P12b B7).
   'ledger-char-base.yml#plan': 'local',
   'ledger-char-base.yml#record-base': 'local',
   'ledger-char-base.yml#record-head': 'local',

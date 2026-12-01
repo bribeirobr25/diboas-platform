@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /**
- * S1a PR-2 · every decision's outcome expectLabelAgreement with the label PR-1 wrote by hand from reading the
+ * S1a PR-2 · every decision's outcome agrees with the label PR-1 wrote by hand from reading the
  * old code (plan P12 §4.1, §4.4, D4). The characterization cases run again through the harness;
  * each decision a case calls is recorded; the FIRST one (a case that calls twice labels its first
  * call) must say what the label says:

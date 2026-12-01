@@ -13,6 +13,8 @@
  *   description edit, whose "nothing to compare" would post a passing check over a failed one.
  * Lives with the other workflow guards because the website's tests can load `js-yaml`.
  */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -192,5 +194,38 @@ describe('LEDGER-CHAR-1 · the workflow compares honestly', () => {
     // No `edited`: a description edit would post a passing "nothing to compare" over a failed run.
     expect(wf.on.pull_request.types).toBeUndefined();
     expect(wf.on.push.branches).toEqual(['main']);
+  });
+});
+
+describe('LEDGER-CHAR-1 · the workflow as a whole', () => {
+  /**
+   * Everything the workflow does, comments and action versions apart (so Dependabot's action bumps do
+   * not touch it). The checks above say WHY; this one leaves no room between them: a step made
+   * conditional, a path swapped, `HEAD^1` turned into `HEAD`, a `paths:` filter, a widened permission
+   * or a shell that swallows failures passed all of them (S1a PR-3b review: 30 of 44 plants). A
+   * deliberate change updates the hash in the same PR, where its reviewer sees the workflow's diff.
+   */
+  it('should do exactly what was reviewed when the workflow is read', () => {
+    const withoutVersions = JSON.parse(
+      JSON.stringify(wf, (key, value: unknown) =>
+        key === 'uses' && typeof value === 'string' ? value.replace(/@.*$/, '') : value
+      )
+    ) as unknown;
+    const digest = createHash('sha256').update(JSON.stringify(withoutVersions)).digest('hex');
+    expect(digest).toBe('7b27e1af082b136ee497025c5830d303bb7c1ed38bbe8a35216b3e8b67009393');
+  });
+
+  it("should name every package of the judge's runtime when the lockfile moves it (P12b B10)", () => {
+    const plan = wf.jobs.plan!.steps.find((s) => s.run?.includes('RUNTIME='))!.run!;
+    const pattern = /grep -E "([^"]+)"/.exec(plan)![1]!;
+    const lock = readFileSync(resolve(__dirname, '../../../../../pnpm-lock.yaml'), 'utf8');
+    const added = lock
+      .split('\n')
+      .map((line) => `+${line}`)
+      .join('\n');
+    const found = execFileSync('grep', ['-E', pattern], { input: added, encoding: 'utf8' });
+    for (const name of ['vitest', 'vite', 'happy-dom', '@vitejs/plugin-react', 'decimal.js'])
+      expect(found, name).toMatch(new RegExp(`^\\+ +'?${name.replace('.', '\\.')}@`, 'm'));
+    expect(plan).toContain('git diff --text "$BASE_SHA" HEAD -- pnpm-lock.yaml');
   });
 });

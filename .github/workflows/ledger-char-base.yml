@@ -23,7 +23,7 @@ name: ledger-char-base
 # code review is the control for that. GitHub runs the PR's own copy of THIS file. The PR's
 # dependencies are under test by design, except the judge's runtime (vitest, vite, happy-dom,
 # @vitejs/plugin-react) and decimal.js, which this job names in a notice: such a bump is reviewed as a
-# judge change (plan P12b B10);
+# judge change (plan P12b B10; until plan D14 ends, after 3b's post-merge probe, it waits);
 # `@diboas/test-support`, `apps/sandbox/tsconfig.json`, `.npmrc`, `pnpm-workspace.yaml`, `patches/`
 # and the root `package.json` and `turbo.json` still reach the PR's recording, so a change to them
 # is printed as a notice and must be named in the PR record.
@@ -57,6 +57,11 @@ env:
     package.json
     turbo.json
     packages/test-support
+  # The part of the judge an ordinary ledger PR may touch: recordings, their anchors and cases.
+  RECORDINGS: >-
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/cases
   MANIFEST: apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens/manifest.json
 
 jobs:
@@ -94,9 +99,15 @@ jobs:
             exit 0
           fi
           # shellcheck disable=SC2086
-          JUDGED=$(git diff --name-only "$BASE_SHA" HEAD -- $JUDGE)
+          RECORDED=$(git diff --name-only "$BASE_SHA" HEAD -- $RECORDINGS)
+          if [ -n "$RECORDED" ]; then
+            echo "::notice::This PR changes recordings or cases. A case that exists is compared, and passes only by name (plan P12b B7); a new one is first compared by the next PR. The PR record must name them:"
+            echo "$RECORDED"
+          fi
+          # shellcheck disable=SC2086
+          JUDGED=$(git diff --name-only "$BASE_SHA" HEAD -- $JUDGE | grep -vxF -f <(echo "$RECORDED") || true)
           if [ -n "$JUDGED" ]; then
-            echo "::notice::This PR changes the characterization judge. It is recorded with the base's judge; the change takes effect for the PRs after it merges (plan P12a J2). The PR record must say so:"
+            echo "::notice::This PR changes the characterization judge. It is recorded with the base's judge; the change takes effect for the PRs after it merges (plan P12a J2), and such a PR changes no behaviour. The PR record must say so:"
             echo "$JUDGED"
           fi
           # shellcheck disable=SC2086
@@ -105,9 +116,9 @@ jobs:
             echo "::notice::This PR changes build settings that reach its recording (plan P12a §3). The PR record must name them:"
             echo "$SETTINGS"
           fi
-          RUNTIME=$(git diff "$BASE_SHA" HEAD -- pnpm-lock.yaml | grep -E '^[+-] +(/?)(vitest|vite|happy-dom|@vitejs/plugin-react|decimal\.js)@' || true)
+          RUNTIME=$(git diff --text "$BASE_SHA" HEAD -- pnpm-lock.yaml | grep -E "^[+-] +'?(vitest|vite|happy-dom|@vitejs/plugin-react|decimal\.js)@" || true)
           if [ -n "$RUNTIME" ]; then
-            echo "::notice::This PR moves the judge's runtime or decimal.js: it is reviewed as a judge change (plan P12b B10); the PR record must say so:"
+            echo "::notice::This PR moves the judge's runtime or decimal.js: it is reviewed as a judge change (plan P12b B10; until plan D14 ends, after 3b's post-merge probe, it waits); the PR record must say so:"
             echo "$RUNTIME"
           fi
           # The PR's own manifest, as data: which cases it says it changed on purpose (P12b B7). Read from

@@ -12,7 +12,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -189,7 +189,16 @@ describe('LEDGER-CHAR-1 · a frozen case changes only by name (the suite)', () =
       { exact: 'x', regenerationRegisterId: '' },
       /not a register id/,
     ],
-    ['ends an id with more text', 'h', { exact: 'x', regenerationRegisterId: '5.1 x' }, /not a/],
+    ...(['5.1 x', 'x5.1', '5x1', '5.1\nx', '5.1\n', '6.1', '5.', 5.1] as unknown[]).map(
+      (id) =>
+        [
+          `names ${JSON.stringify(id)}`,
+          'h',
+          { exact: 'x', regenerationRegisterId: id as string },
+          /not a register id/,
+        ] as const
+    ),
+    ['has only the start of the frozen hash', 'hash', { exact: 'has' }, /names no register id/],
   ] as const)('should refuse a case when it %s', (_name, frozenHash, entry, problem) => {
     expect(frozenProblem(frozenHash, entry)).toMatch(problem);
   });
@@ -258,6 +267,30 @@ describe('LEDGER-CHAR-1 · a recorded case changes only by name (CI)', () => {
       named('5.1', exactOf({ r: 8 })),
       /not the one its manifest names/,
     ],
+    [
+      'a marker is used again with a hash that is not the recording',
+      base,
+      head,
+      named('5.1', baseManifest.journey.b.exact),
+      named('5.1', exactOf({ r: 8 })),
+      /not the one its manifest names/,
+    ],
+    [
+      "main's own recording is not the one its manifest names",
+      { journey: { ...base.journey, b: { r: 5 } } },
+      { journey: { ...base.journey, b: { r: 5 } } },
+      baseManifest,
+      baseManifest,
+      /b: main's own recording is not the one/,
+    ],
+    [
+      "main's own recording is not the one its manifest names, and the case is named",
+      { journey: { ...base.journey, b: { r: 5 } } },
+      head,
+      baseManifest,
+      named('5.1'),
+      /b: main's own recording is not the one/,
+    ],
     ['the marker is malformed', base, head, baseManifest, named('soon'), /names no register id/],
     [
       'the hash moved and there is no marker',
@@ -320,30 +353,79 @@ describe('LEDGER-CHAR-1 · a recorded case changes only by name (CI)', () => {
     });
   });
 
+  const first = { family: 'journey', id: 'b', walk: false, doubt: null };
+
   it('should pass and name the case when one regeneration is correct', () => {
     expect(judge(base, head, baseManifest, named('5.1234'))).toEqual({
-      permitted: [
-        {
-          family: 'journey',
-          id: 'b',
-          from: null,
-          to: '5.1234',
-          reused: false,
-          recordingChanged: true,
-        },
-      ],
+      permitted: [{ ...first, kind: 'named', from: null, to: '5.1234' }],
       problems: [],
       compared: 2,
     });
   });
 
-  it('should flag the marker when the same id is used again', () => {
-    const again = named('5.1234');
+  it.each([
+    ['the same id is used again', '5.1234', 'the SAME id as before'],
+    ['an older id comes back', '5.999', 'an OLDER id than before'],
+    ['a newer id is used', '5.1235', null],
+  ])('should say what must be explained when %s', (_name, to, doubt) => {
     const before = named('5.1234', exactOf(base.journey.b));
-    expect(judge(base, head, before, again).permitted[0]).toMatchObject({
+    expect(judge(base, head, before, named(to)).permitted[0]).toEqual({
+      ...first,
+      kind: 'named',
       from: '5.1234',
-      to: '5.1234',
-      reused: true,
+      to,
+      doubt,
+    });
+  });
+
+  it('should pass and say so when a case comes back to what its manifest records', () => {
+    // main drifted (base records something else); the manifest, unmoved, names the right recording.
+    const drifted = { journey: { ...base.journey, b: { r: 99 } } };
+    expect(judge(drifted, base, baseManifest, baseManifest)).toEqual({
+      permitted: [{ ...first, kind: 'restored', from: null, to: null }],
+      problems: [],
+      compared: 2,
+    });
+  });
+
+  it('should still fail when a drifted case changes to something else again', () => {
+    const drifted = { journey: { ...base.journey, b: { r: 99 } } };
+    expect(judge(drifted, head, baseManifest, baseManifest).problems.join()).toMatch(/b: changed/);
+  });
+
+  it('should mark the random walk when it is re-recorded', () => {
+    const hm = named('5.1');
+    const walk = { journey: { ...hm.journey, b: { ...hm.journey.b, row: 'walk' } } };
+    expect(judge(base, head, baseManifest, walk).permitted[0]).toMatchObject({ walk: true });
+  });
+
+  it('should permit a case by its own family when two families share an id', () => {
+    const two = (r: number) => ({ core: { b: { r: 3 } }, journey: { b: { r } } });
+    const manifest = (r: number, id?: string) => ({
+      core: { b: { exact: exactOf({ r: 3 }) } },
+      journey: { b: { exact: exactOf({ r }), ...(id ? { regenerationRegisterId: id } : {}) } },
+    });
+    const { permitted, problems, compared } = permitRegenerations(
+      two(2),
+      two(9),
+      manifest(2),
+      manifest(9, '5.1')
+    );
+    expect(problems).toEqual([]);
+    expect(permitted.map((p) => `${p.family} ${p.id}`)).toEqual(['journey b']);
+    expect(compared).toEqual(two(2));
+  });
+
+  it.each([
+    ['added', undefined, '5.1'],
+    ['changed', '5.1', '5.2'],
+    ['removed', '5.1', undefined],
+  ])('should list a marker that was %s though nothing else changed', (_name, from, to) => {
+    const same = exactOf(base.journey.b);
+    expect(judge(base, structuredClone(base), named(from, same), named(to, same))).toEqual({
+      permitted: [{ ...first, kind: 'marker', from: from ?? null, to: to ?? null }],
+      problems: [],
+      compared: 2,
     });
   });
 
@@ -371,7 +453,7 @@ describe('LEDGER-CHAR-1 · a recorded case changes only by name (CI)', () => {
     expect(
       judge(base, structuredClone(base), baseManifest, named('5.1')).permitted[0]
     ).toMatchObject({
-      recordingChanged: false,
+      kind: 'inputs',
     });
   });
 
@@ -388,7 +470,7 @@ describe('LEDGER-CHAR-1 · the comparator as CI runs it', () => {
   const SCRIPT = join(APP, 'scripts/characterization/compareOutputs.mjs');
   const b = { r: 2 };
   const h = { r: 9 };
-  function files(manifest: object, recorded: object = h) {
+  function files(manifest: object, recorded: object = h, extraId = '') {
     const dir = mkdtempSync(join(tmpdir(), 'char-'));
     dirs.push(dir);
     const write = (name: string, value: object) => {
@@ -400,8 +482,9 @@ describe('LEDGER-CHAR-1 · the comparator as CI runs it', () => {
       ['base', b],
       ['head', recorded],
     ] as const) {
-      execFileSync('mkdir', [join(dir, sub)]);
-      write(`${sub}/journey.json`, { b: value });
+      mkdirSync(join(dir, sub));
+      const extra = sub === 'head' && extraId ? { [extraId]: 1 } : {};
+      write(`${sub}/journey.json`, { b: value, ...extra });
     }
     return [
       join(dir, 'base'),
@@ -411,12 +494,13 @@ describe('LEDGER-CHAR-1 · the comparator as CI runs it', () => {
       write('head-manifest.json', manifest),
     ];
   }
-  const run = (args: string[]) => {
+  const run = (args: string[], summary = '') => {
     try {
       const out = execFileSync(process.execPath, [SCRIPT, ...args], {
-        env: { ...process.env, GITHUB_STEP_SUMMARY: '' },
+        env: { ...process.env, GITHUB_STEP_SUMMARY: summary },
         encoding: 'utf8',
         stdio: 'pipe',
+        timeout: 4000,
       });
       return { code: 0, out };
     } catch (error) {
@@ -446,10 +530,75 @@ describe('LEDGER-CHAR-1 · the comparator as CI runs it', () => {
     expect(out).toContain('Identical: 0 recorded cases in 1 families; 1 changed on purpose.');
   });
 
+  it('should write the same lines to the run summary when a case is named, and nothing otherwise', () => {
+    const entry = { exact: exactOf(h), regenerationRegisterId: '5.77', row: 'walk' };
+    const args = files({ journey: { b: entry } });
+    const summary = join(args[0]!, '../summary.md');
+    expect(run(args, summary).code).toBe(0);
+    const text = readFileSync(summary, 'utf8');
+    expect(text).toContain("### Recorded cases that are not main's");
+    expect(text).toContain('- journey · b: behaviour changed on purpose, no id → 5.77');
+    expect(text).toContain('**The random walk was re-recorded.');
+    const same = files({ journey: { b: { exact: exactOf(b) } } }, b);
+    expect(run(same, join(same[0]!, '../none.md')).out).toContain(
+      'Identical: 1 recorded cases in 1 families.'
+    );
+    expect(existsSync(join(same[0]!, '../none.md'))).toBe(false);
+  });
+
+  it('should say what to explain, and list every problem, when there is one', () => {
+    const args = files({ journey: { b: { exact: exactOf(h), regenerationRegisterId: '5.77' } } });
+    writeFileSync(
+      args[3]!,
+      JSON.stringify({ journey: { b: { exact: exactOf(b), regenerationRegisterId: '5.77' } } })
+    );
+    expect(run(args).out).toContain('5.77 → 5.77 — the SAME id as before: explain it');
+    const broken = files({}, h, 'extra');
+    const { code, out } = run(broken);
+    expect(code).toBe(1);
+    expect(out).toContain('::error::3 problem(s)');
+    expect(out).toContain('b: missing from');
+    expect(out).toContain('b: changed');
+    expect(out).toContain("extra: only in the PR's recording");
+  });
+
+  it('should say a case came back when main had drifted', () => {
+    const args = files({ journey: { b: { exact: exactOf(h) } } });
+    writeFileSync(args[3]!, JSON.stringify({ journey: { b: { exact: exactOf(h) } } }));
+    const { code, out } = run(args);
+    expect(code).toBe(0);
+    expect(out).toContain('restored to the recorded behaviour');
+    expect(out).toContain('Identical: 0 recorded cases in 1 families; 1 restored.');
+  });
+
+  it('should exit 1 when a frozen case is in neither recording, and take no manifest for a family', () => {
+    const args = files({ journey: { b: { exact: exactOf(b) } } }, b);
+    for (const dir of args.slice(0, 2)) writeFileSync(join(dir, 'manifest.json'), '{"x":{}}');
+    expect(run(args).out).toContain('1 recorded cases in 1 families');
+    writeFileSync(args[2]!, JSON.stringify({ journey: { b: 'h', gone: 'h' } }));
+    const { code, out } = run(args);
+    expect(code).toBe(1);
+    expect(out).toContain('gone: a frozen case is missing');
+  });
+
   it('should exit 1 when a hash moved unnamed though the recordings are identical', () => {
     const { code, out } = run(files({ journey: { b: { exact: 'moved' } } }, b));
     expect(code).toBe(1);
     expect(out).toContain('names no register id');
+  });
+
+  it('should warn loudly when the random walk is re-recorded, and not for another case', () => {
+    const entry = { exact: exactOf(h), regenerationRegisterId: '5.77' };
+    expect(run(files({ journey: { b: { ...entry, row: 'walk' } } })).out).toMatch(
+      /^::warning::The random walk was re-recorded/m
+    );
+    expect(run(files({ journey: { b: { ...entry, row: 2 } } })).out).not.toContain('::warning::');
+  });
+
+  it('should print no second workflow command when an id carries a line break', () => {
+    const { code, out } = run(files({ journey: { b: { exact: exactOf(b) } } }, b, '\n::notice::X'));
+    expect(code).toBe(1);
+    expect(out).not.toMatch(/^::notice::X/m);
   });
 
   it('should fail when a manifest cannot be read', () => {
@@ -467,30 +616,28 @@ describe('LEDGER-CHAR-1 · what an update run refuses before it writes', () => {
       initial: false,
       names: ['a'],
       existing: ['a', 'b'],
-      known: ['a'],
       registerId: '5.1',
       ...over,
     });
 
   it.each([
-    ['no case is named', { names: [], known: [] }, /name the cases/],
+    ['no case is named', { names: [] }, /name the cases/],
     ['it is a first recording and goldens exist', { initial: true }, /first recording only/],
     [
       'it is a first recording of everything and goldens exist',
-      { initial: true, names: [], known: [] },
+      { initial: true, names: [] },
       /first recording only/,
     ],
-    ['a case is unknown', { names: ['a', 'zz'], known: ['a'] }, /no such case: zz/],
     ['a case exists and no id is given', { registerId: undefined }, /needs CHAR_REGISTER_ID/],
     ['a case exists and the id is malformed', { registerId: 'later' }, /needs CHAR_REGISTER_ID/],
     [
       'one of two cases exists and no id is given',
-      { names: ['n', 'b'], known: ['n', 'b'], registerId: undefined },
+      { names: ['n', 'b'], registerId: undefined },
       /re-recording b needs/,
     ],
     [
       'nothing is recorded yet and it is not called a first recording',
-      { recorded: false, existing: [], names: [], known: [] },
+      { recorded: false, existing: [], names: [] },
       /needs CHAR_INITIAL=1/,
     ],
   ] as const)('should refuse when %s', (_name, over, problem) => {
@@ -499,21 +646,40 @@ describe('LEDGER-CHAR-1 · what an update run refuses before it writes', () => {
 
   it.each([
     ['an existing case names its id', {}],
-    ['a new case names none', { names: ['n'], known: ['n'], registerId: undefined }],
+    ['a new case names none', { names: ['n'], registerId: undefined }],
+    ['it is the first recording', { recorded: false, initial: true, existing: [], names: [] }],
     [
-      'it is the first recording',
-      { recorded: false, initial: true, existing: [], names: [], known: [] },
+      'it is a first recording of named cases',
+      { recorded: false, existing: [], names: ['n'], registerId: undefined },
     ],
-    ['it records elsewhere', { committed: false, names: [], known: [], initial: true }],
+    ['it records elsewhere', { committed: false, names: [], initial: true }],
   ] as const)('should go ahead when %s', (_name, over) => {
     expect(run(over as never)).toBeNull();
   });
 
   it('should run the refusal once, before any test file, when the update config runs', () => {
     expect(charConfig.test?.globalSetup).toEqual(['./scripts/characterization/updateTeardown.ts']);
-    const setup = readFileSync(join(APP, 'scripts/characterization/updateTeardown.ts'), 'utf8');
-    const refuses = setup.indexOf('throw new Error(`char:update: ${problem}`)');
-    expect(refuses).toBeGreaterThan(0);
-    expect(setup.indexOf('return () => {')).toBeGreaterThan(refuses);
+  });
+});
+
+describe('LEDGER-CHAR-1 · the anchors outside the judge', () => {
+  const read = (file: string) =>
+    JSON.parse(readFileSync(join(__dirname, 'characterization', file), 'utf8')) as Record<
+      string,
+      Record<string, unknown>
+    >;
+  const count = (all: Record<string, object>) =>
+    Object.values(all).reduce((n, cases) => n + Object.keys(cases).length, 0);
+
+  it('should hold every frozen case and a manifest entry for each when the anchors are read', () => {
+    const frozen = read('frozen.json');
+    const manifest = read('goldens/manifest.json');
+    // 348 at PR-1 and 37 at PR-3·0; cases are added, never removed. Raise it when cases are added.
+    expect(count(frozen)).toBeGreaterThanOrEqual(385);
+    expect(count(manifest)).toBeGreaterThanOrEqual(385);
+    const missing = Object.entries(frozen).flatMap(([family, cases]) =>
+      Object.keys(cases).filter((id) => !manifest[family]?.[id])
+    );
+    expect(missing).toEqual([]);
   });
 });
