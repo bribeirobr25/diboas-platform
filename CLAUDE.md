@@ -50,7 +50,9 @@ diboas-platform/
   packages/format/     # @diboas/format - formatPercent ("7%", no space, every locale) for both apps
   packages/test-support/
                        # @diboas/test-support - TEST-ONLY: stripComments/parseSource (a devDependency;
-                       #   every source-scanning test strips comments through it, 5.623)
+                       #   every source-scanning test strips comments through it, 5.623), and the
+                       #   parser-based text readers jsxTexts/sourceLiterals/decodeEntities (the
+                       #   GENIUS wall's JSX and literal reads, C2-S G7, 5.921)
   config/              # Design tokens JSON + schema
   scripts/             # Build/validation scripts
   docs/                # Documentation: only docs/tech/, docs/integrations/, docs/testing/ live here (tracked).

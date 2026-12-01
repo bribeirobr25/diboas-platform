@@ -1,8 +1,4 @@
 /**
- * Rendered text in a component source file (moved here from `apps/sandbox/src/i18n/` by C2-S G7,
- * `5.921`(a), so the web GENIUS wall reads JSX text through the same implementation as the
- * Practice app's COPY-3; behaviour unchanged).
- *
  * COPY-3 scope extension (`5.371` blind spot 3).
  *
  * COPY-3 asserts the message CATALOGUE, so a user-facing string hardcoded into a

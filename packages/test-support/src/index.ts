@@ -5,4 +5,10 @@
  */
 export { stripComments } from './stripComments';
 export { parseSource } from './parseSource';
-export { findRenderedText, type RenderedTextMatch } from './renderedText';
+export {
+  decodeEntities,
+  EXPRESSION_GAP,
+  jsxTexts,
+  sourceLiterals,
+  type SourceText,
+} from './sourceText';
