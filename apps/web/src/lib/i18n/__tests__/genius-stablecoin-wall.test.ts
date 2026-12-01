@@ -246,6 +246,124 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
 });
 
 /**
+ * ICU plural/select branches (`5.921`(c), C2-S G7). The catalogue holds 62 strings with
+ * `{x, plural|select|selectordinal, …}` blocks, and the other branches between two words can
+ * push a pairing past the 40-character window: "Your USDC {n, plural, one {…a long branch…}
+ * other {earns}}" never pairs as one string, yet a reader shown the `other` branch reads "Your USDC
+ * earns". Each branch is therefore checked as prefix + branch + suffix (`#` read as a number),
+ * IN ADDITION to the whole string, never instead of it: the covenant only widens.
+ * A small brace-matching expander, not the ICU parser: the web app does not declare
+ * `@formatjs/icu-messageformat-parser`, and adding it re-resolved 250 lockfile lines. If a string
+ * cannot be parsed, it yields no variants and the whole-string check still stands.
+ */
+const ICU_COMPLEX = /^\s*[\w.]+\s*,\s*(plural|select|selectordinal)\s*,([\s\S]*)$/;
+const ICU_CAP = 512;
+function matchBrace(s: string, open: number): number {
+  let depth = 0;
+  for (let i = open; i < s.length; i++) {
+    if (s[i] === '{') depth++;
+    else if (s[i] === '}' && --depth === 0) return i;
+  }
+  return -1;
+}
+function icuOptions(body: string): string[] | null {
+  const out: string[] = [];
+  let i = body.replace(/^\s*offset:\s*\d+/, (m) => ' '.repeat(m.length)).search(/\S/);
+  while (i >= 0 && i < body.length) {
+    const open = body.indexOf('{', i);
+    if (open < 0) return body.slice(i).trim() ? null : out;
+    const close = matchBrace(body, open);
+    if (close < 0) return null;
+    out.push(body.slice(open + 1, close));
+    const next = body.slice(close + 1).search(/\S/);
+    i = next < 0 ? -1 : close + 1 + next;
+  }
+  return out;
+}
+/** Every reading of a string with one branch chosen per block; [] when it has no block. */
+function icuBranches(s: string, budget = { left: ICU_CAP }): string[] {
+  for (let i = s.indexOf('{'); i >= 0; i = s.indexOf('{', i + 1)) {
+    const close = matchBrace(s, i);
+    if (close < 0) return [];
+    const m = ICU_COMPLEX.exec(s.slice(i + 1, close));
+    if (!m) {
+      i = close;
+      continue;
+    }
+    const options = icuOptions(m[2]);
+    if (!options || options.length === 0) return [];
+    const prefix = s.slice(0, i);
+    const rest = s.slice(close + 1);
+    const tails = icuBranches(rest, budget);
+    const out: string[] = [];
+    for (const option of options) {
+      const filled = m[1] === 'select' ? option : option.replace(/#/g, '5');
+      const inner = icuBranches(filled, budget);
+      for (const body of inner.length ? inner : [filled])
+        for (const tail of tails.length ? tails : [rest]) {
+          if (budget.left-- <= 0) return out;
+          out.push(prefix + body + tail);
+        }
+    }
+    return out;
+  }
+  return [];
+}
+
+describe('5.921(c) — every ICU branch is read as the reader sees it', { timeout: 30_000 }, () => {
+  it('should find no pairing inside any plural/select branch, in any locale', () => {
+    let withBranches = 0;
+    const found: string[] = [];
+    for (const locale of LOCALES) {
+      const dir = join(TRANSLATIONS_DIR, locale);
+      for (const file of translationFiles(dir)) {
+        const ns = file.replace(/\.json$/, '');
+        walkStrings(JSON.parse(readFileSync(join(dir, file), 'utf8')), '', (leaf, path) => {
+          const variants = icuBranches(leaf);
+          if (variants.length === 0) return;
+          withBranches++;
+          const id = `${locale}::${ns}::${path}`;
+          if (ALLOW.get(id) === fingerprint(leaf)) return;
+          for (const v of variants)
+            if (pairs(v) || pairs(served(v, locale))) found.push(`${id} — "${v.slice(0, 140)}"`);
+        });
+      }
+    }
+    expect(
+      withBranches,
+      'the corpus of strings with branches (a floor: never read zero)'
+    ).toBeGreaterThanOrEqual(40);
+    expect(found, 'an ICU branch pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  it('should expand branches, nesting and # the way a reader is shown them', () => {
+    expect(icuBranches('{mode, select, lumpSum {Valor único} other {Aporte mensal}}')).toEqual([
+      'Valor único',
+      'Aporte mensal',
+    ]);
+    expect(icuBranches('a {n, plural, =0 {none} one {# item} other {# items}} b')).toEqual([
+      'a none b',
+      'a 5 item b',
+      'a 5 items b',
+    ]);
+    expect(icuBranches('{a, select, x {X{n, plural, one {1} other {N}}} other {O}}!')).toEqual([
+      'X1!',
+      'XN!',
+      'O!',
+    ]);
+    expect(icuBranches('plain {name} text')).toEqual([]);
+    expect(icuBranches('{n, plural, offset:1 one {a} other {b}}')).toEqual(['a', 'b']);
+  });
+
+  it('should catch a pairing only one branch carries (positive control)', () => {
+    const planted =
+      'Your USDC {n, plural, one {stays exactly as it is on any given day, nothing more} other {earns}}';
+    expect(pairs(planted)).toBe(false);
+    expect(icuBranches(planted).some(pairs)).toBe(true);
+  });
+});
+
+/**
  * Text outside the catalogue and apps/web/src (`5.921`(b), C2-S G7). Each source is read in full;
  * each has a floor, so a moved folder or an empty read fails instead of passing on nothing.
  *   - The /market template library (`scripts/market-refresh/templates`): the weekly copy is these
