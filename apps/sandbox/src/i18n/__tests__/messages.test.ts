@@ -452,7 +452,8 @@ describe('B2-5 — GENIUS-Act stablecoin/yield wall (sandbox side)', () => {
   const normalise = (s: string): string =>
     s
       .normalize('NFC')
-      .replace(/[\u00A0\u202F\u2007]/g, ' ')
+      // Any run of white space is one space, as in the web wall (5.1060).
+      .replace(/\s+/g, ' ')
       .replace(/[\u2010\u2011\u2012\u2013]/g, '-');
 
   // POSITIVE CONTROLS — the SAME fixture the web wall reads (`config/genius-wall-controls.json`):
@@ -491,7 +492,7 @@ describe('B2-5 — GENIUS-Act stablecoin/yield wall (sandbox side)', () => {
     expect(CONTROLS.rateForms.length).toBeGreaterThanOrEqual(37);
     expect(CONTROLS.earnNearForms.length).toBeGreaterThanOrEqual(14);
     expect(CONTROLS.nonEarnForms.length).toBeGreaterThanOrEqual(11);
-    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(107);
+    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(110);
     expect(CONTROLS.windowChars).toBeGreaterThanOrEqual(40);
   });
 
