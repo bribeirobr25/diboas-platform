@@ -40,7 +40,7 @@
     "@diboas/i18n": "workspace:*",
     "@diboas/ui": "workspace:*",
     "@neondatabase/serverless": "^1.2.2",
-    "@sentry/nextjs": "^10.76.2",
+    "@sentry/nextjs": "^10.78.0",
     "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.41.1",
     "botid": "^1.5.13",
