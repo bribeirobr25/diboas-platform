@@ -1198,7 +1198,8 @@ a:focus-visible {
 
 .error-page-title {
   @apply text-8xl font-bold mb-4;
-  color: var(--theme-status-info);
+  /* The brand's accessible teal, not a status colour (P15 B1a, STATUS-TEXT-1). */
+  color: var(--text-brand-accessible);
 }
 
 .error-page-subtitle {

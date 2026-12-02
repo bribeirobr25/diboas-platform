@@ -32,7 +32,9 @@
 .headline {
   font-size: var(--font-size-subtitle-mobile);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  /* The heading token, which a dark section turns white (P15 B1a): the confirmation replaces the
+     form inside the dark waitlist section, where slate-900 text was invisible. */
+  color: var(--color-text-heading);
   margin: 0;
   line-height: var(--line-height-title);
 }

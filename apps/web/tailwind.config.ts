@@ -80,6 +80,8 @@ const diBoasColors = {
 } as const;
 
 export default {
+  // A `dark:` class must never follow the OS (P15 D2, 5.1073): the website has no dark theme.
+  darkMode: 'selector',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',

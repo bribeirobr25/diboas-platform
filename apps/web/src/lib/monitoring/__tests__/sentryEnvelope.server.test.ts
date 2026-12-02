@@ -197,15 +197,26 @@ describe('what the dismissals above rely on', () => {
     resolve(WEB_SRC, '../sentry.edge.config.ts'),
   ];
 
+  /**
+   * Files whose code (comments stripped) matches. Stripping turns comments into spaces, so a call
+   * can match only after stripping (a comment between the name and its parenthesis): the cheap
+   * pre-filter is therefore the bare name, which stripping cannot create; only those files are
+   * parsed. Parsing every file in every test timed out at 12-17 s under coverage (P15 B1a).
+   */
+  const matching = (name: RegExp, pattern: RegExp) =>
+    files.filter((file) => {
+      const raw = readFileSync(file, 'utf8');
+      return name.test(raw) && pattern.test(stripComments(raw, file));
+    });
+
   it('should find the website sources (the scan is not blind)', () => {
     expect(files.length).toBeGreaterThan(300);
   });
 
   it('should start no span of its own and never name a transaction', () => {
-    const offenders = files.filter((file) =>
-      /\b(startSpan|startInactiveSpan|startSpanManual|setTransactionName|updateSpanName)\s*\(/.test(
-        stripComments(readFileSync(file, 'utf8'), file)
-      )
+    const offenders = matching(
+      /startSpan|startInactiveSpan|startSpanManual|setTransactionName|updateSpanName/,
+      /\b(startSpan|startInactiveSpan|startSpanManual|setTransactionName|updateSpanName)\s*\(/
     );
     expect(offenders).toEqual([]);
   });
@@ -227,9 +238,7 @@ describe('what the dismissals above rely on', () => {
   });
 
   it('should never set a Sentry user (session envelopes skip beforeSend)', () => {
-    const offenders = files.filter((file) =>
-      SENTRY_SET_USER.test(stripComments(readFileSync(file, 'utf8'), file))
-    );
+    const offenders = matching(/setUser/, SENTRY_SET_USER);
     expect(offenders).toEqual([]);
   });
 });

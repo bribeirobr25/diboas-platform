@@ -64,10 +64,10 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
-  ],
+  // Light only (P15 D2, 5.1073): the website has no dark theme, so the browser chrome and
+  // the page's colour scheme stay light whatever the OS setting. Guard: DARK-1.
+  themeColor: '#ffffff',
+  colorScheme: 'only light',
 };
 
 export const metadata: Metadata = {
