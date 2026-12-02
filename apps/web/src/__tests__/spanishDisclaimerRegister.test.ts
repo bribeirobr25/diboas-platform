@@ -46,8 +46,8 @@ const USTED = [/\busted(es)?\b/i, /\btome\b/i, /\bsus propias\b/i, /\bsu capital
 const normalise = (s: string) =>
   s
     .normalize('NFC')
-    .replace(/[­​-‍⁠﻿]/g, '')
-    .replace(/[   ]/g, ' ');
+    .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+    .replace(/[\u00A0\u202F\u2007]/g, ' ');
 
 describe('5.178: both Spanish disclaimers speak in tú', () => {
   const views = Object.values(MARKET_VIEWS).filter((v) => v.status !== 'announced');
