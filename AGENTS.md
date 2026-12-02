@@ -24,6 +24,9 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
   tests and merges when safe (`DR-2026-11-11-dependabot-merge-delegated`, private docs). Agents may
   branch, commit, push and open pull requests; nothing else merges without the founder. A fix that
   goes beyond Dependabot's own change, or a Dependabot PR that carries another author's commit, is
-  no longer Dependabot's: it needs a PR record and the founder merges it.
+  no longer Dependabot's: it needs a PR record and the founder merges it. Two lane delegations, each
+  until that lane's pending backlog is done, let Claude Code merge its own lane's pull requests after
+  the founder's process and fresh green checks: webapp (`DR-2026-11-20-lane-1-9-merge-delegation`) and
+  market (`DR-2026-11-25-market-lane-merge-delegation`), both private docs.
 - Agent-to-agent notes go in the private `diboas-docs` repository (`cc-sync/`, `gpt-sync/`), never
   in this one.

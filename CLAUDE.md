@@ -533,7 +533,10 @@ PR. **The merge is always the founder's, with one exception: Dependabot's PRs** 
 which Claude reviews, impact-analyses and tests, then merges itself when safe, or fixes or closes
 (checklist: `docs/decisions/DR-2026-11-11-dependabot-merge-delegated.md`). A fix that goes beyond
 Dependabot's own change is Claude's PR, and the founder merges it; so is a Dependabot PR carrying
-any non-Dependabot commit (PR-RECORD then requires the record). After verifying a merge, Claude may delete and
+any non-Dependabot commit (PR-RECORD then requires the record). **Two lane delegations**, each until that
+lane's pending backlog is done and each after the founder's process and fresh green checks: the webapp lane
+merges its own PRs (`docs/decisions/DR-2026-11-20-lane-1-9-merge-delegation.md`), and so does the market lane
+(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`); then merges return to the founder. After verifying a merge, Claude may delete and
 clean up what that merge made obsolete. Sabotage restores still use a saved file copy verified by
 `sha256`, never `git checkout`.
 
