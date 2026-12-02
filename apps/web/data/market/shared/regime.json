@@ -5,7 +5,7 @@
   "regime_code": "DEFENSIVE",
   "regime_label": "Defensive",
   "environment_bias": "DEFENSIVE",
-  "last_updated_at": "2026-11-24T17:56:18.418Z",
+  "last_updated_at": "2026-12-02T02:52:03.363Z",
   "summary": {
     "en": {
       "short": "The composite reads 4 of 14, Defensive, unchanged from a week ago, and no signal changed state. The macro readings moved on to November 20: the dollar rose further above its 20-week trend, now 2.26% above, while the US 10-year fell back to 4.92%, only just above its 4.88% trend; both signals stay off. Bitcoin fell further behind gold: the BTC/gold ratio now sits 5.9% below its 20-week trend, a wider gap than a week ago. The Nasdaq readings did not update this week and still read November 13. The monthly structure is next re-evaluated at the November 30 close.",
@@ -25,7 +25,7 @@
         "The US 10-year at 4.92% fell back to only just above its 4.88% trend, but it is still above it, so that macro read stays off",
         "The Nasdaq still sits 2.7% below its own 20-week trend (25,136 against 25,846, its November 13 value), so the wider risk-market signal stays off"
       ],
-      "plain": "A steady week — still 4 of 14. It's a cautious, defensive month for Bitcoin: more of what we track leans against the price than for it. What we're watching: whether the price can climb back above its long middle line, and whether the dollar loosens its grip."
+      "plain": "A steady week — still 4 of 14. The monthly read stays defensive — the balance of what we track is tilted against the price, and that's worth naming plainly. What we're watching: whether the price can climb back above its long middle line, and whether the dollar loosens its grip."
     },
     "pt-BR": {
       "short": "O composto marca 4 de 14, Defensivo, sem mudança em relação a uma semana atrás, e nenhum sinal mudou de estado. As leituras macro passaram a 20 de novembro: o dólar subiu ainda mais acima da sua tendência de 20 semanas, agora 2,26% acima, enquanto a taxa de 10 anos dos EUA recuou para 4,92%, só um pouco acima da tendência de 4,88%; os dois sinais seguem desligados. O Bitcoin ficou ainda mais atrás do ouro: a razão BTC/ouro está agora 5,9% abaixo da sua tendência de 20 semanas, uma distância maior do que há uma semana. As leituras do Nasdaq não foram atualizadas nesta semana e ainda são de 13 de novembro. A estrutura mensal só é reavaliada no fechamento de 30 de novembro.",
@@ -45,7 +45,7 @@
         "A taxa de 10 anos dos EUA recuou para 4,92%, só um pouco acima da tendência de 4,88%, mas ainda acima dela, então essa leitura macro segue desligada",
         "O Nasdaq segue 2,7% abaixo da sua própria tendência de 20 semanas (25.136 contra 25.846, valor de 13 de novembro), então o sinal do mercado de risco mais amplo segue desligado"
       ],
-      "plain": "Uma semana estável — ainda 4 de 14. É um mês cauteloso e defensivo para o Bitcoin: mais coisas que acompanhamos pesam contra o preço do que a favor. O que estamos observando: se o preço consegue voltar acima da sua linha média longa, e se o dólar afrouxa o aperto."
+      "plain": "Uma semana estável — ainda 4 de 14. A leitura do mês segue defensiva — a balança do que acompanhamos está inclinada contra o preço, e vale dizer isso com clareza. O que estamos observando: se o preço consegue voltar acima da sua linha média longa, e se o dólar afrouxa o aperto."
     },
     "es": {
       "short": "El compuesto marca 4 de 14, Defensivo, sin cambios respecto a hace una semana, y ninguna señal cambió de estado. Las lecturas macro pasaron al 20 de noviembre: el dólar subió aún más por encima de su tendencia de 20 semanas, ahora un 2,26% por encima, mientras que el bono estadounidense a 10 años bajó al 4,92%, apenas por encima de su tendencia del 4,88%; ambas señales siguen apagadas. Bitcoin quedó todavía más por detrás del oro: el ratio BTC/oro está ahora un 5,9% por debajo de su tendencia de 20 semanas, una distancia mayor que hace una semana. Las lecturas del Nasdaq no se actualizaron esta semana y siguen siendo del 13 de noviembre. La estructura mensual solo se reevalúa en el cierre del 30 de noviembre.",
@@ -65,7 +65,7 @@
         "El bono estadounidense a 10 años bajó al 4,92%, apenas por encima de su tendencia del 4,88%, pero sigue por encima de ella, así que esa lectura macro sigue apagada",
         "El Nasdaq sigue un 2,7% por debajo de su propia tendencia de 20 semanas (25.136 frente a 25.846, su valor del 13 de noviembre), así que la señal del mercado de riesgo más amplio sigue apagada"
       ],
-      "plain": "Una semana estable — todavía 4 de 14. Es un mes cauto y defensivo para Bitcoin: la balanza de lo que seguimos se inclina en contra del precio. Lo que observamos: si el precio logra volver por encima de su línea media larga, y si el dólar afloja su presión."
+      "plain": "Una semana estable — todavía 4 de 14. La lectura del mes sigue defensiva: la balanza de lo que seguimos está inclinada en contra del precio, y conviene decirlo con claridad. Lo que observamos: si el precio logra volver por encima de su línea media larga, y si el dólar afloja su presión."
     },
     "de": {
       "short": "Der Gesamtwert steht bei 4 von 14, Defensiv, unverändert gegenüber vor einer Woche, und kein Signal hat seinen Zustand geändert. Die Makrowerte sind auf den 20. November weitergerückt: Der Dollar ist noch weiter über seinen 20-Wochen-Trend gestiegen, jetzt 2,26% darüber, während die US-Rendite auf zehn Jahre auf 4,92% zurückging und nur noch knapp über ihrem Trend von 4,88% liegt; beide Signale bleiben inaktiv. Bitcoin ist noch weiter hinter Gold zurückgefallen: Das Verhältnis BTC/Gold liegt jetzt 5,9% unter seinem 20-Wochen-Trend, ein größerer Abstand als vor einer Woche. Die Nasdaq-Werte wurden diese Woche nicht aktualisiert und stammen weiterhin vom 13. November. Die monatliche Struktur wird erst mit dem Schluss vom 30. November neu bewertet.",
@@ -85,7 +85,7 @@
         "Die US-Rendite auf zehn Jahre ging auf 4,92% zurück und liegt nur noch knapp über ihrem Trend von 4,88%, aber weiterhin darüber, damit bleibt dieser Makrowert inaktiv",
         "Der Nasdaq liegt weiterhin 2,7% unter seinem eigenen 20-Wochen-Trend (25.136 gegenüber 25.846, sein Wert vom 13. November), damit bleibt das Signal zum breiteren Risikomarkt inaktiv"
       ],
-      "plain": "Eine ruhige Woche — weiterhin 4 von 14. Es ist ein vorsichtiger, defensiver Monat für Bitcoin: Die Waage dessen, was wir verfolgen, neigt sich gegen den Preis. Worauf wir achten: ob der Preis wieder über seine lange Mittellinie klettern kann und ob der Dollar seinen Griff lockert."
+      "plain": "Eine ruhige Woche — weiterhin 4 von 14. Die Lage im Monat bleibt defensiv — die Waage dessen, was wir verfolgen, ist gegen den Preis geneigt, und das sagen wir klar. Worauf wir achten: ob der Preis wieder über seine lange Mittellinie klettern kann und ob der Dollar seinen Griff lockert."
     }
   },
   "signal_groups": [
@@ -168,7 +168,7 @@
   ],
   "data_status": {
     "overall_confidence": "MODERATE",
-    "last_successful_update_at": "2026-11-24T17:56:18.418Z",
+    "last_successful_update_at": "2026-12-02T02:52:03.363Z",
     "sources": [
       {
         "source": "in-repo:monthlyPrices.json (BTC)",
@@ -182,47 +182,47 @@
       {
         "source": "FRED:DGS10",
         "status": "FRESH",
-        "last_updated_at": "2026-11-20T00:00:00Z",
-        "expected_next_update_at": "2026-11-27T20:00:00Z",
-        "stale_after": "2026-12-04T20:00:00Z",
-        "delayed_after": "2026-12-04T00:00:00Z",
-        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-11-20)."
+        "last_updated_at": "2026-11-27T00:00:00Z",
+        "expected_next_update_at": "2026-12-04T20:00:00Z",
+        "stale_after": "2026-12-11T20:00:00Z",
+        "delayed_after": "2026-12-11T00:00:00Z",
+        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
       },
       {
         "source": "FRED:DTWEXBGS",
         "status": "FRESH",
-        "last_updated_at": "2026-11-20T00:00:00Z",
-        "expected_next_update_at": "2026-11-27T20:00:00Z",
-        "stale_after": "2026-12-04T20:00:00Z",
-        "delayed_after": "2026-12-04T00:00:00Z",
-        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-11-20)."
+        "last_updated_at": "2026-11-27T00:00:00Z",
+        "expected_next_update_at": "2026-12-04T20:00:00Z",
+        "stale_after": "2026-12-11T20:00:00Z",
+        "delayed_after": "2026-12-11T00:00:00Z",
+        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
       },
       {
         "source": "FRED:M2SL",
         "status": "FRESH",
-        "last_updated_at": "2026-09-01T00:00:00Z",
-        "expected_next_update_at": "2026-11-25T20:00:00Z",
-        "stale_after": "2026-12-31T00:00:00Z",
-        "delayed_after": "2026-11-25T20:00:00Z",
-        "message": "US M2 money stock, monthly. September 2026 print landed (anchor 2026-09-01); the October print is due ~late November."
+        "last_updated_at": "2026-10-01T00:00:00Z",
+        "expected_next_update_at": "2026-12-25T20:00:00Z",
+        "stale_after": "2027-01-31T00:00:00Z",
+        "delayed_after": "2026-12-25T20:00:00Z",
+        "message": "US M2 money stock, monthly. October 2026 print landed (anchor 2026-10-01); the November print is due ~late December."
       },
       {
         "source": "FRED:NASDAQCOM",
         "status": "FRESH",
-        "last_updated_at": "2026-11-13T00:00:00Z",
-        "expected_next_update_at": "2026-11-27T20:00:00Z",
-        "stale_after": "2026-12-04T20:00:00Z",
-        "delayed_after": "2026-11-27T00:00:00Z",
-        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-11-13)."
+        "last_updated_at": "2026-11-27T00:00:00Z",
+        "expected_next_update_at": "2026-12-04T20:00:00Z",
+        "stale_after": "2026-12-11T20:00:00Z",
+        "delayed_after": "2026-12-11T00:00:00Z",
+        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
       },
       {
         "source": "Yahoo:GC=F",
         "status": "FRESH",
-        "last_updated_at": "2026-11-20T00:00:00Z",
-        "expected_next_update_at": "2026-11-27T20:00:00Z",
-        "stale_after": "2026-12-04T20:00:00Z",
-        "delayed_after": "2026-12-04T00:00:00Z",
-        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-11-20."
+        "last_updated_at": "2026-11-27T00:00:00Z",
+        "expected_next_update_at": "2026-12-04T20:00:00Z",
+        "stale_after": "2026-12-11T20:00:00Z",
+        "delayed_after": "2026-12-11T00:00:00Z",
+        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-11-27."
       },
       {
         "source": "Polygon:ETF (shares-outstanding)",
@@ -231,7 +231,7 @@
         "expected_next_update_at": "2026-11-20T00:00:00Z",
         "stale_after": "2026-12-04T00:00:00Z",
         "delayed_after": null,
-        "message": "Spot-ETF net flows derived from the Polygon shares-outstanding weekly ledger (P4 route, 2026-07-11 — replaces the dead CoinGlass/Farside feeds). ETF-01 is suspended from the 2026-10-19 cycle: the share-count route cannot support a weekly evaluation, so the signal is scored UNAVAILABLE (0 points), not weak. Collection is still attempted weekly. Ledger: 18 records, 17 complete (a share count and a price for every fund); completeness does not show that the share counts are current, and their observation dates are not provided. The latest complete record is anchored 2026-11-13. The latest collection attempt (anchor 2026-11-20, 2026-11-24) returned incomplete data and was not added to the ledger; it is kept as evidence. A successful collection does not reactivate the signal."
+        "message": "Spot-ETF net flows derived from the Polygon shares-outstanding weekly ledger (P4 route, 2026-07-11 — replaces the dead CoinGlass/Farside feeds). ETF-01 is suspended from the 2026-10-19 cycle: the share-count route cannot support a weekly evaluation, so the signal is scored UNAVAILABLE (0 points), not weak. Collection is still attempted weekly. Ledger: 18 records, 17 complete (a share count and a price for every fund); completeness does not show that the share counts are current, and their observation dates are not provided. The latest complete record is anchored 2026-11-13. The latest collection attempt (anchor 2026-11-27, 2026-12-02) returned incomplete data and was not added to the ledger; it is kept as evidence. A successful collection does not reactivate the signal."
       }
     ],
     "delayed_sources": [],
