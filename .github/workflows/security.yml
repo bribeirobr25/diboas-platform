@@ -59,10 +59,15 @@ jobs:
           #     clear CVE-2026-16221 backslash-host SSRF; build-time via @sentry webpack plugin)
           #   - postcss <8.5.18 — overridden to 8.5.18 (F24→2026-07-27: raised from 8.5.16 to
           #     clear SNYK-JS-POSTCSS-18313038 loadMap traversal; build-time, our own CSS)
-          #   - dompurify — overridden to 3.4.18 (2026-11-24: 3.4.18's security fixes; 2026-10-27 3.4.17 for CRITICAL GHSA-cg2g-xh64-v4q7,
+          #   - dompurify — overridden to 3.5.0 (2026-12-01: 3.5.0's security fixes; 2026-11-24 3.4.18; 2026-10-27 3.4.17 for CRITICAL GHSA-cg2g-xh64-v4q7,
           #     SAFE_FOR_TEMPLATES unused; earlier 3.4.12 for CVE-2026-66010 low)
           #   - brace-expansion 5.x <5.0.8 — overridden to 5.0.8 (2026-07-27: DoS, build-time
           #     via @sentry webpack>glob>minimatch; pnpm audit misreports it as still-high)
+          #   - cross-spawn 7.0.x — overridden to 7.1.2 (2026-12-01, register 5.1053: CRITICAL
+          #     GHSA-ghv9-86vm-4v8m + high GHSA-w3gc-668g-rf8f, Windows batch files only; build-time
+          #     via @sentry/nextjs>@sentry/bundler-plugins>glob>foreground-child). Installed inside
+          #     the 3-day minimumReleaseAge window by the founder's override for this run
+          #     (DR-2026-12-01-release-age-override); same publisher, code diff reviewed.
           # Batch note (2026-07-27, Snyk app report): next 16.2.6→16.2.11 cleared the
           # CVE-2026-6464x set of 8; sharp stays 0.34.5 via next's pin — RISK-ACCEPTED
           # (our code never imports sharp; build-time/repo-owned assets only; re-check on

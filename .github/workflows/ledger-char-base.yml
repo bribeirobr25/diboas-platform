@@ -6,7 +6,8 @@ name: ledger-char-base
 # to make a failing PR pass, so this job trusts none of them: it records the PR's BASE (main's tip,
 # the merge commit's first parent) and the PR's MERGE COMMIT with the SAME JUDGE — the base's — and
 # compares them case by case: every case the base recorded must exist with the same bytes, and the
-# PR's recording may hold no other case.
+# PR's recording may hold no other case. One exception (P12b B7): a case the PR's manifest names by
+# register id, whose new hash is the one just recorded, changed on purpose; the job prints each.
 #
 # The judge (the whole characterization folder, its scripts, the recording config and the test
 # setup) is RESTORED FROM THE BASE into the PR's tree before the PR is recorded and verified before
@@ -21,7 +22,8 @@ name: ledger-char-base
 # the same runner before the judge is restored, so code built to do it can forge its own recording;
 # code review is the control for that. GitHub runs the PR's own copy of THIS file. The PR's
 # dependencies are under test by design, except the judge's runtime (vitest, vite, happy-dom,
-# @vitejs/plugin-react), which plan D14 freezes until S1a PR-3 and which this job names in a notice;
+# @vitejs/plugin-react) and decimal.js, which this job names in a notice: such a bump is reviewed as a
+# judge change (plan P12b B10);
 # `@diboas/test-support`, `apps/sandbox/tsconfig.json`, `.npmrc`, `pnpm-workspace.yaml`, `patches/`
 # and the root `package.json` and `turbo.json` still reach the PR's recording, so a change to them
 # is printed as a notice and must be named in the PR record.
@@ -55,6 +57,12 @@ env:
     package.json
     turbo.json
     packages/test-support
+  # The part of the judge an ordinary ledger PR may touch: recordings, their anchors and cases.
+  RECORDINGS: >-
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json
+    apps/sandbox/src/lib/ledger/decide/__tests__/characterization/cases
+  MANIFEST: apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens/manifest.json
 
 jobs:
   plan:
@@ -91,9 +99,15 @@ jobs:
             exit 0
           fi
           # shellcheck disable=SC2086
-          JUDGED=$(git diff --name-only "$BASE_SHA" HEAD -- $JUDGE)
+          RECORDED=$(git diff --name-only "$BASE_SHA" HEAD -- $RECORDINGS)
+          if [ -n "$RECORDED" ]; then
+            echo "::notice::This PR changes recordings or cases. A case that exists is compared, and passes only by name (plan P12b B7); a new one is first compared by the next PR. The PR record must name them:"
+            echo "$RECORDED"
+          fi
+          # shellcheck disable=SC2086
+          JUDGED=$(git diff --name-only "$BASE_SHA" HEAD -- $JUDGE | grep -vxF -f <(echo "$RECORDED") || true)
           if [ -n "$JUDGED" ]; then
-            echo "::notice::This PR changes the characterization judge. It is recorded with the base's judge; the change takes effect for the PRs after it merges (plan P12a J2). The PR record must say so:"
+            echo "::notice::This PR changes the characterization judge. It is recorded with the base's judge; the change takes effect for the PRs after it merges (plan P12a J2), and such a PR changes no behaviour. The PR record must say so:"
             echo "$JUDGED"
           fi
           # shellcheck disable=SC2086
@@ -102,12 +116,25 @@ jobs:
             echo "::notice::This PR changes build settings that reach its recording (plan P12a §3). The PR record must name them:"
             echo "$SETTINGS"
           fi
-          RUNTIME=$(git diff "$BASE_SHA" HEAD -- pnpm-lock.yaml | grep -E '^[+-] +(/?)(vitest|vite|happy-dom|@vitejs/plugin-react)@' || true)
+          RUNTIME=$(git diff --text "$BASE_SHA" HEAD -- pnpm-lock.yaml | grep -E "^[+-] +'?(vitest|vite|happy-dom|@vitejs/plugin-react|decimal\.js)@" || true)
           if [ -n "$RUNTIME" ]; then
-            echo "::notice::This PR moves the judge's runtime, which plan D14 freezes until S1a PR-3; the PR record must say why:"
+            echo "::notice::This PR moves the judge's runtime or decimal.js: it is reviewed as a judge change (plan P12b B10); the PR record must say so:"
             echo "$RUNTIME"
           fi
+          # The PR's own manifest, as data: which cases it says it changed on purpose (P12b B7). Read from
+          # git, so no PR code runs; a missing or unreadable one fails here.
+          mkdir -p "$RUNNER_TEMP/head-manifest"
+          git show "HEAD:$MANIFEST" > "$RUNNER_TEMP/head-manifest/manifest.json"
+          node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/head-manifest/manifest.json"
           echo "skip=false" >> "$GITHUB_OUTPUT"
+      - name: Hand the PR's manifest to the comparison
+        if: steps.plan.outputs.skip == 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: char-head-manifest
+          path: ${{ runner.temp }}/head-manifest
+          if-no-files-found: error
+          retention-days: 7
 
   record-base:
     needs: plan
@@ -235,6 +262,7 @@ jobs:
           sparse-checkout: |
             /apps/sandbox/scripts/characterization/
             /apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json
+            /apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens/manifest.json
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.gate.outputs.compare == 'true'
         with:
@@ -245,10 +273,16 @@ jobs:
         with:
           name: char-out-head
           path: ${{ runner.temp }}/out-head
-      - name: Compare case by case, with the base's comparator and frozen ids
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.gate.outputs.compare == 'true'
+        with:
+          name: char-head-manifest
+          path: ${{ runner.temp }}/head-manifest
+      - name: Compare case by case, with the base's comparator, frozen ids and manifest
         if: steps.gate.outputs.compare == 'true'
         shell: bash
         run: |
           node apps/sandbox/scripts/characterization/compareOutputs.mjs \
             "$RUNNER_TEMP/out-base" "$RUNNER_TEMP/out-head" \
-            apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json
+            apps/sandbox/src/lib/ledger/decide/__tests__/characterization/frozen.json \
+            "$MANIFEST" "$RUNNER_TEMP/head-manifest/manifest.json"

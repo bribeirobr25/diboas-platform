@@ -107,7 +107,7 @@ export const PROTOCOL_DOMAIN_IDENTITY: Record<ProtocolId, ProtocolDomainIdentity
     assetForm: 'NATIVE',
     chain: 'Arbitrum',
     because:
-      'The catalogue position is a USDS savings deposit represented by sUSDS. SDAI is the predecessor instrument and USDS is the underlying, not the yield-bearing receipt — accepting either would quote a different economic thing.',
+      'The catalogue position is a USDS savings deposit represented by sUSDS. SDAI is the predecessor instrument and USDS is the underlying, not the receipt this position holds — accepting either would quote a different economic thing.',
   },
   aaveV3: {
     kind: 'lending',

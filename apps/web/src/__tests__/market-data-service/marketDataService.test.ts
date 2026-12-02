@@ -420,6 +420,9 @@ describe('TOOLS-PAYLOAD-1 · finding 13: the tools pages send no monthly series 
   });
 
   // The browser computes every figure without the series; only these files may read them.
+  // It parses every source file under apps/web/src (stripComments), ~2 s alone and 5–9 s under
+  // a loaded run, where it failed the 5 s default on main (G6a/G7 regressions audit, 2026-12-01).
+  // A source scan must not fail for want of time on a busy runner (the 5.904 rule).
   it('should read the monthly series only in the service, the FX resolver and asset history', () => {
     const allowed = new Set([
       'lib/market-data/service.ts',
@@ -444,7 +447,7 @@ describe('TOOLS-PAYLOAD-1 · finding 13: the tools pages send no monthly series 
       .map((f) => path.relative(src, f))
       .filter((f) => !allowed.has(f));
     expect(readers).toEqual([]);
-  });
+  }, 30_000);
 
   // H7: the browser computes every offered figure from these constants, so each must exist.
   it('should hold a calibrated depreciation for every currency a tool offers', () => {

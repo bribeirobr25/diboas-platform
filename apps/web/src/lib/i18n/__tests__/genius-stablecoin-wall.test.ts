@@ -22,6 +22,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { decodeEntities, jsxTexts, sourceLiterals } from '@diboas/test-support';
 import { OG_TRANSLATIONS } from '../../../app/api/og/share/ogTranslations';
 
 const TRANSLATIONS_DIR = join(__dirname, '../../../../../../packages/i18n/translations');
@@ -52,10 +53,17 @@ const PAIRING = new RegExp(
 // Look-alike spaces and hyphens (a no-break space inside "dólar digital", U+2011 inside
 // "Digital-Dollar") are normalised before every test, in both walls (2026-11-12 audit).
 function normalise(s: string): string {
-  return s
-    .normalize('NFC')
-    .replace(/[\u00A0\u202F\u2007]/g, ' ')
-    .replace(/[\u2010\u2011\u2012\u2013]/g, '-');
+  return (
+    s
+      .normalize('NFC')
+      // Invisible format characters (zero-width space/joiners, word joiner, soft hyphen, BOM) split
+      // a word for the regex but not for the reader (C2-S G7 audit).
+      .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+      // Any run of white space is one space: `digital <b>dollar</b>` with its tags stripped, a template
+      // wrapped across lines, a thin space (5.1060; three no-break spaces only until 2026-12-01).
+      .replace(/\s+/g, ' ')
+      .replace(/[\u2010\u2011\u2012\u2013]/g, '-')
+  );
 }
 const pairs = (s: string): boolean => PAIRING.test(normalise(s));
 
@@ -150,7 +158,8 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
         const ns = file.replace(/\.json$/, '');
         const json = JSON.parse(readFileSync(join(dir, file), 'utf8'));
         walkStrings(json, '', (leaf, path) => {
-          const pairing = pairs(leaf) || pairs(served(leaf, locale));
+          const pairing =
+            pairs(leaf) || pairs(served(leaf, locale)) || anyReadingPairs(served(leaf, locale));
           const id = `${locale}::${ns}::${path}`;
           if (pairing && ALLOW.get(id) !== fingerprint(leaf)) {
             unlisted.push(`${locale}::${ns}::${path} — "${leaf}"`);
@@ -214,6 +223,446 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
 });
 
 /**
+ * C2-S G7 (`5.921`): what the wall reads beyond the catalogue and the apps/web/src literal scan.
+ * Rebuilt after its five-auditor round (a regex reader missed 44 of 86 JSX text nodes, template
+ * composition and entities passed, the ICU expander dropped readings silently). Every reading
+ * here is IN ADDITION to the checks above, never instead: the covenant only widens.
+ *
+ * Shared readers (`@diboas/test-support`, `sourceText.ts`): `jsxTexts` (each JSX element's whole
+ * rendered text by the TypeScript parser: own-line text, inline tags, `{'…'}` and `{' '}`, each way
+ * a `? :`, `&&`, `||`, `??` or `+` can come out, entities decoded, any other expression read as a
+ * short `{x}`, plus string attributes) and `sourceLiterals` (every literal, template and `+` chain
+ * by the parser, so a stray backtick in a comment cannot shift it; an unknown `${…}` read as `{x}`;
+ * entities decoded). Both are tested directly (`5.1056`, `apps/sandbox/src/test/__tests__/sourceText.test.ts`). The parser sees no comments, so no
+ * comment stripping is needed (the intent of `5.623`).
+ *
+ * NOT READ (stated, registered): the weekly memo and the editorial override that CC writes by
+ * hand into `data/market` (`regime.json` summaries, `editorial-override.json`) — they change every
+ * week and go through the refresh PR; walling them belongs in the refresh pre-flight (plan
+ * §6.7). The Practice app's wall reads neither JSX text nor ICU branches (the sandbox lane's half).
+ */
+const REPO_ROOT = join(__dirname, '../../../../../..');
+const fillSlots = (s: string): string => s.replace(/\{[^{}]+\}/g, '5%');
+/** A rendered argument is at least one character; a digit satisfies the digit-anchored rules. */
+const fillArguments = (s: string): string =>
+  s
+    .replace(/\{[^{},]+,\s*(?:number|date|time)(?:\s*,[^{}]*)?\}/g, '5')
+    .replace(/\{\s*[^\s{},#'<>]+\s*\}/g, '5');
+const stripTags = (s: string): string => s.replace(/<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>/g, ' ');
+/** Inline tags put no space of their own: `US<b>DC</b>` in an HTML string is a word (5.1060). */
+const stripInlineTags = (s: string): string =>
+  s.replace(/<\/?(?:a|abbr|b|em|i|mark|s|small|span|strong|sub|sup|u|wbr)(?:\s[^<>]*)?\/?>/gi, '');
+/** Every reading of one text: raw, tags stripped, arguments filled, entities decoded. */
+const readings = (s: string): string[] => {
+  const decoded = decodeEntities(s);
+  const bare = stripTags(decoded);
+  return [s, decoded, bare, fillArguments(bare), stripTags(stripInlineTags(decoded))];
+};
+const anyReadingPairs = (s: string): boolean => readings(s).some(pairs);
+
+const sourceFiles = (dir: string, ext: RegExp): string[] =>
+  (readdirSync(join(REPO_ROOT, dir), { recursive: true }) as string[])
+    .map((f) => f.replace(/\\/g, '/'))
+    .filter((f) => ext.test(f) && !/(__tests__|\.test\.)/.test(f))
+    .map((f) => `${dir}/${f}`);
+const read = (file: string) => readFileSync(join(REPO_ROOT, file), 'utf8');
+
+/* ---------------------------------------------------------------- (c) ICU branches */
+/**
+ * Each branch is checked as prefix + branch + suffix (`#` read as a number), with the ICU quoting
+ * rule honoured: an apostrophe before `{`, `}` or `#` opens quoted text to the next single
+ * apostrophe, and `''` is one apostrophe. Argument names may be any non-syntax characters
+ * (`año`). A string the expander cannot parse, or one with more readings than the cap, FAILS the
+ * test instead of being skipped (the audit's silent drops).
+ */
+const ICU_COMPLEX = /^\s*[^\s,{}#'<>]+\s*,\s*(plural|select|selectordinal)\s*,([\s\S]*)$/;
+const ICU_CAP = 4096;
+type IcuResult = { readings: string[]; error?: string };
+/** Unquote ICU text: `'{'` → `{`, `''` → `'`; returns the text and a mask of quoted chars. */
+function unquote(s: string): { text: string; quoted: boolean[] } {
+  let text = '';
+  const quoted: boolean[] = [];
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "'" && s[i + 1] === "'") {
+      text += "'";
+      quoted.push(true);
+      i++;
+    } else if (s[i] === "'" && /[{}#|]/.test(s[i + 1] ?? '')) {
+      let j = i + 1;
+      while (j < s.length && !(s[j] === "'" && s[j + 1] !== "'")) {
+        if (s[j] === "'" && s[j + 1] === "'") j++;
+        text += s[j];
+        quoted.push(true);
+        j++;
+      }
+      i = j;
+    } else {
+      text += s[i];
+      quoted.push(false);
+    }
+  }
+  return { text, quoted };
+}
+function matchBrace(t: string, q: boolean[], open: number): number {
+  let depth = 0;
+  for (let i = open; i < t.length; i++) {
+    if (q[i]) continue;
+    if (t[i] === '{') depth++;
+    else if (t[i] === '}' && --depth === 0) return i;
+  }
+  return -1;
+}
+function options(
+  t: string,
+  q: boolean[],
+  from: number,
+  to: number
+): Array<[number, number]> | null {
+  const out: Array<[number, number]> = [];
+  let i = from;
+  const offset = /^\s*offset:\s*\d+/.exec(t.slice(i, to));
+  if (offset) i += offset[0].length;
+  for (;;) {
+    while (i < to && /\s/.test(t[i])) i++;
+    if (i >= to) return out;
+    let open = i;
+    while (open < to && !(t[open] === '{' && !q[open])) open++;
+    if (open >= to) return null;
+    const close = matchBrace(t, q, open);
+    if (close < 0 || close > to) return null;
+    out.push([open + 1, close]);
+    i = close + 1;
+  }
+}
+function expand(t: string, q: boolean[], budget: { left: number }): IcuResult {
+  for (let i = 0; i < t.length; i++) {
+    if (q[i] || t[i] !== '{') continue;
+    const close = matchBrace(t, q, i);
+    if (close < 0) return { readings: [], error: 'unbalanced braces' };
+    const m = ICU_COMPLEX.exec(t.slice(i + 1, close));
+    if (!m) {
+      i = close;
+      continue;
+    }
+    const start = i + 1 + t.slice(i + 1, close).length - m[2].length;
+    const opts = options(t, q, start, close);
+    if (!opts || opts.length === 0) return { readings: [], error: 'unreadable options' };
+    const rest = expand(t.slice(close + 1), q.slice(close + 1), budget);
+    if (rest.error) return rest;
+    const tails = rest.readings.length ? rest.readings : [t.slice(close + 1)];
+    const out: string[] = [];
+    for (const [a, b] of opts) {
+      let body = t.slice(a, b);
+      const bq = q.slice(a, b);
+      if (m[1] !== 'select') {
+        // UTF-16 units, like the quote mask (never code points: an emoji would misalign them).
+        body = body
+          .split('')
+          .map((ch, k) => (ch === '#' && !bq[k] ? '5' : ch))
+          .join('');
+      }
+      const inner = expand(body, bq, budget);
+      if (inner.error) return inner;
+      for (const r of inner.readings.length ? inner.readings : [body])
+        for (const tail of tails) {
+          if (--budget.left < 0) return { readings: [], error: `more than ${ICU_CAP} readings` };
+          out.push(t.slice(0, i) + r + tail);
+        }
+    }
+    return { readings: out };
+  }
+  return { readings: [] };
+}
+function icuBranches(s: string): IcuResult {
+  const { text, quoted } = unquote(s);
+  return expand(text, quoted, { left: ICU_CAP });
+}
+const HAS_ICU_BLOCK = /\{\s*[^\s,{}#'<>]+\s*,\s*(?:plural|select|selectordinal)\s*,/;
+
+describe('5.921(c) — every ICU branch is read as the reader sees it', { timeout: 30_000 }, () => {
+  it('should find no pairing inside any plural/select branch, and parse every block, in any locale', () => {
+    let withBranches = 0;
+    const found: string[] = [];
+    const unread: string[] = [];
+    for (const locale of LOCALES) {
+      const dir = join(TRANSLATIONS_DIR, locale);
+      for (const file of translationFiles(dir)) {
+        const ns = file.replace(/\.json$/, '');
+        walkStrings(JSON.parse(readFileSync(join(dir, file), 'utf8')), '', (leaf, path) => {
+          if (!HAS_ICU_BLOCK.test(leaf)) return;
+          withBranches++;
+          const id = `${locale}::${ns}::${path}`;
+          const { readings: variants, error } = icuBranches(leaf);
+          if (error) return void unread.push(`${id} — ${error}`);
+          // A block the expander saw but produced no reading for is unread too (G7 audit).
+          if (variants.length === 0) return void unread.push(`${id} — no reading`);
+          if (ALLOW.get(id) === fingerprint(leaf)) return;
+          for (const v of variants)
+            if (anyReadingPairs(v) || anyReadingPairs(served(v, locale)))
+              found.push(`${id} — "${v.slice(0, 140)}"`);
+        });
+      }
+    }
+    expect(
+      withBranches,
+      'the corpus of strings with branches (never read zero)'
+    ).toBeGreaterThanOrEqual(40);
+    expect(unread, 'a string with an ICU block the expander could not read').toEqual([]);
+    expect(found, 'an ICU branch pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  it.each([
+    [
+      'select',
+      '{mode, select, lumpSum {Valor único} other {Aporte mensal}}',
+      ['Valor único', 'Aporte mensal'],
+    ],
+    [
+      'plural with =0 and #',
+      'a {n, plural, =0 {none} one {# item} other {# items}} b',
+      ['a none b', 'a 5 item b', 'a 5 items b'],
+    ],
+    [
+      'nesting',
+      '{a, select, x {X{n, plural, one {1} other {N}}} other {O}}!',
+      ['X1!', 'XN!', 'O!'],
+    ],
+    ['offset', '{n, plural, offset:1 one {a} other {b}}', ['a', 'b']],
+    ['a non-ASCII name', '{año, plural, one {uno} other {varios}}', ['uno', 'varios']],
+    [
+      'a quoted brace before the block',
+      "Type '{' now {n, plural, one {a} other {b}}",
+      ['Type { now a', 'Type { now b'],
+    ],
+    ['a quoted brace inside an option', "{n, plural, one {x'}'y} other {z}}", ['x}y', 'z']],
+    ['a doubled apostrophe', "it''s {n, select, a {A} other {B}}", ["it's A", "it's B"]],
+    ['a quoted # in a plural', "{n, plural, other {'#' #}}", ['# 5']],
+    ['a plain argument only', 'plain {name} text', []],
+  ] as const)('should expand %s the way a reader is shown it', (_name, input, expected) => {
+    expect(icuBranches(input)).toEqual({ readings: expected });
+  });
+
+  it('should refuse, not skip, a string it cannot read or one past the cap', () => {
+    expect(icuBranches('{n, plural, one {a} other {b}').error).toBe('unbalanced braces');
+    const wide = Array.from({ length: 13 }, (_, k) => `{s${k}, select, a {A} other {B}}`).join(' ');
+    expect(icuBranches(wide).error).toMatch(/more than/);
+  });
+
+  it('should catch a pairing only one branch carries, and one an argument completes (positive controls)', () => {
+    const branch =
+      'Your USDC {n, plural, one {stays exactly as it is on any given day, nothing more} other {earns}}';
+    expect(pairs(branch)).toBe(false);
+    expect(icuBranches(branch).readings.some(anyReadingPairs)).toBe(true);
+    const argument = 'USDC {n, select, a {pays} other {at {rate}% a year}}';
+    expect(icuBranches(argument).readings.some(pairs)).toBe(false);
+    expect(icuBranches(argument).readings.some(anyReadingPairs)).toBe(true);
+  });
+});
+
+/* ---------------------------------------------------- (a) JSX text, (b) files outside */
+describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { timeout: 30_000 }, () => {
+  const jsxPairings = (source: string, file: string): string[] =>
+    jsxTexts(source, file)
+      .filter((t) => anyReadingPairs(t.text))
+      .map((t) => `${file}:${t.line} (${t.kind}) — "${t.text.slice(0, 120)}"`);
+  /** Floors count STRINGS read, not files: a reader that returns nothing fails (G7 audit). */
+  const literalsOf = (files: string[]) => files.flatMap((f) => sourceLiterals(read(f), f));
+  const literalPairings = (file: string): string[] =>
+    sourceLiterals(read(file), file)
+      .filter((t) => anyReadingPairs(t.text))
+      .map((t) => `${file}:${t.line} — "${t.text.slice(0, 120)}"`);
+
+  it('(a) should find no pairing in any rendered JSX text or string attribute under apps/web/src', () => {
+    const files = sourceFiles('apps/web/src', /\.tsx$/);
+    expect(files.length).toBeGreaterThan(200);
+    const runs = { jsx: 0, attribute: 0, literal: 0 };
+    const found = files.flatMap((f) => {
+      const src = read(f);
+      for (const t of jsxTexts(src, f)) runs[t.kind] += 1;
+      return jsxPairings(src, f);
+    });
+    // Per kind: attributes alone outnumber element texts, so one total hid a reader that lost them.
+    expect(runs.jsx, 'element texts read (164 on 2026-12-01)').toBeGreaterThan(100);
+    expect(runs.attribute, 'attributes read (1,246 on 2026-12-01)').toBeGreaterThan(900);
+    expect(found, 'rendered JSX text pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  it('(a) should find no pairing in any apps/web/src literal read by the parser', () => {
+    const files = sourceFiles('apps/web/src', /\.tsx?$/);
+    expect(literalsOf(files).length, 'literals read (14,870 on 2026-12-01)').toBeGreaterThan(8000);
+    expect(files.flatMap(literalPairings)).toEqual([]);
+  });
+
+  it.each([
+    ['text on its own line', '<p>\n  Your USDC earns 5% a year\n</p>'],
+    ['an inline tag', '<p>Your USDC <strong>earns 5% more</strong></p>'],
+    ["Prettier's {' '} wrap", "<p>\n  Your USDC{' '}\n  <strong>earns</strong>\n</p>"],
+    ['an expression between', '<p>Your USDC {x} earns more</p>'],
+    ['a literal expression', "<p>{'Your USDC'} earns 5% more</p>"],
+    ['an entity', '<p>Your digital&nbsp;dollar earns more</p>'],
+    ['a numeric entity', '<p>Your digital&#8209;dollar earns more</p>'],
+    ['a semicolon', '<p>Your USDC earns more; read the terms</p>'],
+    ['sibling elements', '<dl><dt>USDC balance</dt><dd>earns 5% a year</dd></dl>'],
+    ['an attribute with an entity', '<abbr title="Your digital&nbsp;dollar earns more">x</abbr>'],
+    ['a choice', "<p>Your USDC {up ? 'earns' : 'rests'} today</p>"],
+    ['the other side of a choice', "<p>Your USDC {up ? 'rests' : 'earns'} today</p>"],
+    ['a condition', "<p>Your USDC {up && 'earns'} today</p>"],
+    ['a choice of elements', '<p>Your USDC {up ? <b>earns</b> : <i>rests</i>} today</p>'],
+    ['an addition', "<p>{'Your USDC ' + 'earns more'}</p>"],
+    ['a literal before a line break', "<p>{'Your USDC'} earns\n  more a year</p>"],
+    ['a word split by a tag', '<p>Your US<b>DC</b> earns more</p>'],
+    ['an array of texts', "<p>{['Your USDC ', 'earns more']}</p>"],
+    [
+      'a long child between',
+      '<p>Your USDC <sup>as of the last update we could read here</sup> earns</p>',
+    ],
+    ['a name split, then a block', '<p>Seu US<b>DC</b><br />ganha mais</p>'],
+    ['a thin space', '<abbr title="Your digital&thinsp;dollar earns more">x</abbr>'],
+    ['an accented entity', '<p>Seu d&oacute;lar digital rende mais</p>'],
+  ])('(a) should catch a JSX pairing written as %s (positive control)', (_name, jsx) => {
+    expect(jsxPairings(`export const P = () => (${jsx});\n`, 'planted.tsx')).not.toEqual([]);
+  });
+
+  it('(b) should find no pairing in the /market template library, raw or with its slots filled', () => {
+    const templates = sourceFiles('apps/web/scripts/market-refresh/templates', /\.json$/);
+    expect(templates.length).toBeGreaterThanOrEqual(7);
+    const found: string[] = [];
+    let strings = 0;
+    for (const f of templates)
+      walkStrings(JSON.parse(read(f)), '', (leaf, path) => {
+        strings++;
+        if (anyReadingPairs(leaf) || anyReadingPairs(fillSlots(leaf)))
+          found.push(`${f} :: ${path}`);
+      });
+    expect(strings, 'template strings read (550 on 2026-12-01)').toBeGreaterThanOrEqual(400);
+    expect(found).toEqual([]);
+  });
+
+  /**
+   * Composition (`5.63`, the unbuilt stablecoin-supply signal): the generator joins templates and
+   * labels into sentences, so two clean pieces can make a breach no single template shows. Today
+   * no template, label or generator source names a stablecoin, so no composed sentence can. The
+   * day one does, this fails: the generated sentences themselves must then be walled (through the
+   * refresh pre-flight, plan §6.7) before the word ships.
+   */
+  it('(b) should find no stablecoin word in any template or in the generator code (5.63)', () => {
+    const stable = new RegExp(STABLE, 'i');
+    const files = [
+      ...sourceFiles('apps/web/scripts/market-refresh/templates', /\.json$/),
+      ...sourceFiles('apps/web/scripts/market-refresh', /\.mjs$/),
+    ];
+    expect(files.length).toBeGreaterThanOrEqual(30);
+    const named = files.filter((f) => stable.test(normalise(read(f))));
+    expect(
+      named,
+      'a stablecoin word reached the /market generator: wall its output first (5.63)'
+    ).toEqual([]);
+  });
+
+  it('(b) should find no pairing in the hand-written files under data/market/shared', () => {
+    const found: string[] = [];
+    let strings = 0;
+    for (const f of [
+      'apps/web/data/market/shared/methodology.json',
+      'apps/web/data/market/shared/product-disclaimer.json',
+    ])
+      walkStrings(JSON.parse(read(f)), '', (leaf, path) => {
+        strings++;
+        if (anyReadingPairs(leaf)) found.push(`${f} :: ${path}`);
+      });
+    expect(strings, 'editorial strings read (32 on 2026-12-01)').toBeGreaterThanOrEqual(16);
+    expect(found).toEqual([]);
+  });
+
+  it('(b) should find no pairing in the email templates or the defi package (parser-read literals)', () => {
+    const email = sourceFiles('packages/email/src', /\.tsx?$/);
+    const defi = sourceFiles('packages/defi/src', /\.tsx?$/);
+    expect(literalsOf(email).length, 'email literals (359 on 2026-12-01)').toBeGreaterThanOrEqual(
+      200
+    );
+    expect(literalsOf(defi).length, 'defi literals (926 on 2026-12-01)').toBeGreaterThanOrEqual(
+      500
+    );
+    expect([...email, ...defi].flatMap(literalPairings)).toEqual([]);
+  });
+
+  it('(b) should find no pairing in llms.txt (link targets dropped, entities decoded)', () => {
+    const text = read('apps/web/public/llms.txt');
+    expect(text.length).toBeGreaterThan(500);
+    const prose = decodeEntities(text).replace(/\]\([^)]*\)/g, ']');
+    expect(anyReadingPairs(prose)).toBe(false);
+  });
+
+  it.each([
+    ['a template slot', () => anyReadingPairs(fillSlots('USDC supply {mom} a year'))],
+    [
+      'a nested template in an email',
+      () =>
+        sourceLiterals(
+          'const h = `Your USDC ${c ? `<b>now</b>` : ""} earns 5% a year`;',
+          'x.ts'
+        ).some((t) => anyReadingPairs(t.text)),
+    ],
+    [
+      'an HTML entity in an email',
+      () =>
+        sourceLiterals('const h = "<p>digital&nbsp;dollar earns</p>";', 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
+      'a choice in a template (5.1060)',
+      () =>
+        sourceLiterals("const h = `Your USDC ${up ? 'earns' : 'rests'} today`;", 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
+      'an addition (5.1060)',
+      () =>
+        sourceLiterals("const h = 'Your USDC ' + 'earns more';", 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
+      'a stray backtick in a comment',
+      () =>
+        sourceLiterals("// a ` here\nconst s = 'Your USDC earns 5%';", 'x.ts').some((t) =>
+          anyReadingPairs(t.text)
+        ),
+    ],
+    [
+      'a long link in llms.txt',
+      () =>
+        anyReadingPairs(
+          decodeEntities(
+            '[USDC](https://example.com/a/very/long/path/that/pushes/words/apart) earns'
+          ).replace(/\]\([^)]*\)/g, ']')
+        ),
+    ],
+    [
+      'a name split by tags in a catalogue string (5.1060)',
+      () => anyReadingPairs('Your digital <b>dollar</b> earns 5% a year'),
+    ],
+    [
+      'a word split by a tag in an HTML string',
+      () => anyReadingPairs('Seu US<b>DC</b> ganha mais'),
+    ],
+    ['a name wrapped across lines', () => anyReadingPairs('Your digital\n      dollar earns more')],
+    ['an invisible character', () => anyReadingPairs('Your US​DC earns more')],
+    ['a soft hyphen', () => anyReadingPairs('digi­tal dollar earns')],
+  ])('(b) should catch %s (positive control)', (_name, caught) => {
+    expect(caught()).toBe(true);
+  });
+
+  it('should keep "Compound V<n>" and "Compound.finance" names and "compounds" a claim (P9 note)', () => {
+    expect(pairs('Compound V3 lends USDC to borrowers at a variable rate')).toBe(false);
+    expect(pairs('Compound.finance lists USDC markets')).toBe(false);
+    expect(pairs('your USDC compounds every block')).toBe(true);
+  });
+});
+
+/**
  * POSITIVE CONTROLS (audits 2026-11-05): the patterns live in `config/genius-wall-patterns.json`,
  * and a narrowed pattern used to pass every test above (nothing pairs today, so a weaker regex
  * still finds nothing). `config/genius-wall-controls.json` lists every concrete form the patterns
@@ -272,7 +721,7 @@ describe('B2-5 — the wall still catches every known breach (positive controls)
     expect(CONTROLS.rateForms.length).toBeGreaterThanOrEqual(37);
     expect(CONTROLS.earnNearForms.length).toBeGreaterThanOrEqual(14);
     expect(CONTROLS.nonEarnForms.length).toBeGreaterThanOrEqual(11);
-    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(107);
+    expect(CONTROLS.breaches.length).toBeGreaterThanOrEqual(110);
     expect(CONTROLS.windowChars).toBeGreaterThanOrEqual(40);
   });
 

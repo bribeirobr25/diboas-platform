@@ -2,11 +2,10 @@
  * ⛑ LEDGER-CHAR-1 · the controls on the harness itself (plan P12 §4.1, §4.2, D11).
  *
  * 1. No write: nothing in the harness or the comparison writes a file; only the update setup
- *    (`scripts/characterization/updateSetup.ts`), loaded by its own config, may (sabotage (v)).
+ *    (`scripts/characterization/updateRun.ts`), loaded by its own config, may (sabotage (v)).
  * 2. Positive controls: every kind of observation appears in at least one golden, so a
  *    recorder that silently stopped recording one would fail here, not pass everywhere.
- * 3. The update setup refuses a Node major other than CI's (unless `CHAR_ALLOW_NODE` names the
- *    running one) and never writes the frozen PR-1 hashes.
+ * 3. The update run never writes the frozen hashes (what else it refuses: `../updateRun.test.ts`).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -83,15 +82,13 @@ describe('LEDGER-CHAR-1 · harness controls', () => {
     expect(goldens).toContain('"throw"');
   });
 
-  it('should refuse other Node majors and never write the frozen hashes when the update setup is read', () => {
-    const file = join(HERE, '../../../../../../scripts/characterization/updateSetup.ts');
-    const setup = stripComments(readFileSync(file, 'utf8'), file);
-    expect(setup).toMatch(/REQUIRED_NODE_MAJOR = 24;/);
-    // CHAR_ALLOW_NODE may name the running major (goldens were byte-identical on 22 and 24).
-    expect(setup).toMatch(
-      /major !== REQUIRED_NODE_MAJOR && process\.env\.CHAR_ALLOW_NODE !== String\(major\)/
-    );
+  it('should never write the frozen hashes when the update run is read', () => {
+    const source = (name: string) => {
+      const file = join(HERE, '../../../../../../scripts/characterization', name);
+      return stripComments(readFileSync(file, 'utf8'), file);
+    };
     // The frozen PR-1 hashes are never written by tooling (the comparison's anchor).
-    expect(setup).not.toMatch(/frozen/);
+    for (const name of ['updateSetup.ts', 'updateTeardown.ts', 'updateRun.ts'])
+      expect(source(name), name).not.toMatch(/frozen/);
   });
 });

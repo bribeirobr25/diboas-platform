@@ -8,7 +8,8 @@
  * mutates any of them throws here (sabotage (s); the lint cannot see a derived object).
  */
 import { project, type LedgerEvent, type LedgerState } from '@diboas/banking';
-import { describe, expect, it } from 'vitest';
+import { PROTOCOL_RETURN_MODEL, STRATEGY_CATALOG } from '@diboas/defi';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { decideCollectWeeklyCredits, decideGrantComparisonCredit } from '../credits';
 import {
   decideAccomplishGoal,
@@ -94,6 +95,11 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 const frozen = <T>(value: T): T => deepFreeze(structuredClone(value));
+/* Any decision may import these two (P12b B4); one that changed them would throw here. */
+beforeAll(() => {
+  deepFreeze(PROTOCOL_RETURN_MODEL);
+  deepFreeze(STRATEGY_CATALOG);
+});
 
 function recordingContext(history: LedgerEvent[]) {
   const state: LedgerState = frozen(project(history));

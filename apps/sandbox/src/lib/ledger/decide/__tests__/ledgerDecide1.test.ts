@@ -54,7 +54,7 @@ describe('LEDGER-DECIDE-1 · the lint block', { timeout: 60_000 }, () => {
     ["import { x } from '@/lib/market/fetchSeries';", 'market I/O, alias'],
     ["import { x } from '@/lib/database/client';", 'the database, alias'],
     ["import { LocalStorageLedgerStore } from '@diboas/banking';", 'the banking store'],
-    ["import { getStrategy } from '@diboas/defi';", 'a defi export not on the list'],
+    ["import { STRATEGY_CATALOG } from '@diboas/defi';", 'a defi export not on the list'],
     ["import React from 'react';", 'React'],
     ["import { headers } from 'next/headers';", 'Next'],
     ["import { readFileSync } from 'node:fs';", 'node built-ins'],
@@ -154,6 +154,9 @@ describe('LEDGER-DECIDE-1 · the lint block', { timeout: 60_000 }, () => {
       "import { computeExitFee, type LedgerEvent } from '@diboas/banking';\nexport const f = computeExitFee; export type E = LedgerEvent;",
     ],
     ["import { isValidRuleSplit } from '@diboas/investing';\nexport const v = isValidRuleSplit;"],
+    [
+      "import { getStrategy, PROTOCOL_RETURN_MODEL } from '@diboas/defi';\nexport const g = getStrategy('x'); export const m = PROTOCOL_RETURN_MODEL['skySsr'];",
+    ],
     ["import { stamp } from './stamp';\nexport const s = stamp;"],
     ["import { getCollectView } from '../../weeklyCycle';\nexport const g = getCollectView;"],
     [

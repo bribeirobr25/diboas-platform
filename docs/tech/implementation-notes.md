@@ -57,7 +57,7 @@
 - **i18n package must be rebuilt after `packages/i18n/src` changes** (`pnpm --filter @diboas/i18n build`) or `namespaces.test.ts` fails against the stale dist — the test imports the BUILT config.
 - **Percentages are written "7%" — the sign right after the number, no space, in every locale, both apps (founder 2026-10-31, `DR-2026-10-31-practice-projection-live-rates-and-percent-format` P8; register `5.729`; gate `PCT-1`).** _Why:_ `Intl.NumberFormat(locale, { style: 'percent' })` — and react-intl's `formatNumber`/`<FormattedNumber>` with `style: 'percent'` — insert a no-break space before `%` in de and es (`7 %`), and eight call sites shipped that way. _Rule:_ format every percentage through `formatPercent` from `@diboas/format` (in the Practice app, through `useFormatters().percent`); never `style: 'percent'` anywhere else; in copy, write `{x}%` or `N%`, never `N %` and never a digit followed by the word (`7 percent`, `7 Prozent`, `7 por ciento`, `7 por cento`). Spelled-out prose with no digit stays prose ("Ten percent isn't possible…", "zwanzig Prozent"). This supersedes the 2026-07-14 ES "7 %" typography (`domains/learn/REAL_TALK.md:123`). _Guard:_ `PCT-1` (`docs/tech/engineering-gates.md`). Do NOT "fix" a de/es percentage back to the locale's CLDR spacing.
 
-- **Chart rendering rules (visual pass 2026-11-11, PR #897; gates `CHART-DRAW-1`, `CHART-AXIS-1`, `CHART-PHONE-1`, `MKT-AXIS-1`):** (1) `DivergenceChart` lines keep `vector-effect: non-scaling-stroke` + `pathLength={1}`, so the browser applies the dash in SCREEN space: the dash must stay `--dc-dash` = max(1, content width ÷ 640) × 1.02 from a ResizeObserver content box (fallback `4`), with the transition only on `.isDrawn .line`. A plain `stroke-dasharray: 1` drew the line ~20% short on every desktop. Removing the observer or the `vector-effect` brings the bug back. (2) `CompoundChart` value ticks come from `compoundYTicks` (a 1-2-5 step; the axis top is the first tick at or above the maximum). Never return to maxValue/4 ticks with compact labels: they printed wrong and repeated values ("$2K | $2K"). (3) SVG charts render at viewBox scale, so text in viewBox units shrinks on phones; the `@media (max-width: 640px)` blocks are what keep labels ~9-11px at 375px. CompoundChart's in-plot value labels need their card-colour halo (`paint-order: stroke`), because a one-time amount's curves start high. (4) The /market history chart is date-scaled: snapshots sorted, month labels formatted on the server in UTC (`historicalMonthLabels`, with a year once the window spans 12 months), and ticks from `lib/market/historyAxis.ts`. Never format them in the browser, and never go back to an index axis (5.176). (5) A "Join the waitlist" link always targets `#waitlist` (`CTA-WAITLIST-1`).
+- **Chart rendering rules (visual pass 2026-11-11, PR #897; gates `CHART-DRAW-1`, `CHART-AXIS-1`, `CHART-PHONE-1`, `MKT-AXIS-1`):** (1) `DivergenceChart` lines keep `vector-effect: non-scaling-stroke` + `pathLength={1}`, so the browser applies the dash in SCREEN space: the dash must stay `--dc-dash` = max(1, content width ÷ 640) × 1.02 from a ResizeObserver content box (fallback `4`), with the transition only on `.isDrawn .line`. Since C2-S G8 (`5.907`) the observer, the in-view ref and `.isDrawn` sit on the chart's WRAPPER, which both drawings inherit from; the same observer sets `--dc-unscale` (640 ÷ width) for the narrow markers. A plain `stroke-dasharray: 1` drew the line ~20% short on every desktop. Removing the observer or the `vector-effect` brings the bug back. (2) `CompoundChart` value ticks come from `compoundYTicks` (a 1-2-5 step; the axis top is the first tick at or above the maximum). Never return to maxValue/4 ticks with compact labels: they printed wrong and repeated values ("$2K | $2K"). (3) SVG charts render at viewBox scale, so text in viewBox units shrinks on phones. `CompoundChart` and the history chart keep their `@media (max-width: 640px)` blocks (~9-11px at 375px). `DivergenceChart` decides by its OWN width (C2-S G8, container `dc`): below 400 px a narrow drawing (no text; circle/square/triangle end markers) with an HTML legend and captions; from 400 px the wide drawing, whose labels step to 16 units under 640 px and 18 under 520 px (names moved down to keep their gap), and whose end figures all take one size step by the longest (10/12/13 characters). The wrapper needs a definite width (a size container never takes its width from its content). CompoundChart's in-plot value labels need their card-colour halo (`paint-order: stroke`), because a one-time amount's curves start high. (4) The /market history chart is date-scaled: snapshots sorted, month labels formatted on the server in UTC (`historicalMonthLabels`, with a year once the window spans 12 months), and ticks from `lib/market/historyAxis.ts`. Never format them in the browser, and never go back to an index axis (5.176). (5) A "Join the waitlist" link always targets `#waitlist` (`CTA-WAITLIST-1`).
 
 ## Financial-calc & currency-hedge (already in place — do not regress)
 
@@ -301,7 +301,7 @@ it creates Product authority. Register: `5.105` (open), `5.360`, `5.359`.
   `TimeAdvanced.source` is what discriminates the two modes. A uniform sequential context would make
   three real days replay days 91-93 of a historical window.
 - **A leg with no history is UNAVAILABLE, never flat and never zero.** _Current code:_
-  `apps/sandbox/src/lib/ledger/journey.ts` returns `null` for a leg whose price or APY series is
+  `apps/sandbox/src/lib/ledger/decide/advanceTime.ts` returns `null` for a leg whose price or APY series is
   absent, and the position is then omitted from `legsByPosition`. It previously substituted
   `points: [1]` (price) or `[0]` (APY), which silently held a leg's value — invented data wearing a
   `fixture` stamp, and worst exactly where it mattered, because a growth position whose price feed was
@@ -339,11 +339,11 @@ it creates Product authority. Register: `5.105` (open), `5.360`, `5.359`.
   `covered` ⟺ the real function returns non-null. Do not let the classifier become a second source
   of truth about the same fact — that is the `5.381`/`5.384` shape.
 - **An evidence claim is an INPUT to the planner, never an inference.** `planAdvance` takes
-  `calendarEvidence: 'none' | 'present'`; only `journey.ts` knows whether every date was filtered out
+  `calendarEvidence: 'none' | 'present'`; only `decide/advanceTime.ts` knows whether every date was filtered out
   of `oldestDate`. Inferring it from an absent `windowStartDate` refused six unit tests' spans,
   because a direct caller omitting the window is a harness choice, not an evidence statement.
 - **The replay EPOCH is the oldest day the corpus can replay FROM, not the oldest date it mentions.**
-  _Current code:_ `journey.ts#oldestDate` takes each APY series' first dated day and each PRICE
+  _Current code:_ `decide/advanceTime.ts#oldestDate` takes each APY series' first dated day and each PRICE
   series' **second**, then the LATEST of those. _Why:_ a price factor is `price[d] / price[d-1]`, so a
   price series cannot be replayed from its own first date; and §2 needs a window every economically
   material leg can cover, so the latest — never the earliest — is the only safe anchor. Anchoring to
@@ -428,7 +428,7 @@ Plan P12 (register `5.1008`), ADR-003. Gates: `LEDGER-CHAR-1`, `LEDGER-DECIDE-1`
 - **Where a ledger rule lives.** _Current code:_ each command's rule is a pure `decideX(intent, env, ctx)` in
   `apps/sandbox/src/lib/ledger/decide/` (preconditions and composition; computation rules stay in
   `packages/*`, and `decide/fees.ts` is the one provisional exception). The file under the command's old name
-  (`lib/ledger/{journey,rules,credits,simEvents}.ts`; all but `advanceTime`, which moves in S1a PR-3) is an
+  (`lib/ledger/{journey,rules,credits,simEvents}.ts`) is an
   adapter: it splits the caller's arguments into intent and environment (plan P12 Appendix A), builds
   the decision with `browserContext`, and hands it to `applyDecision`, which appends and then runs
   every effect. _Why:_ the browser today and a server later
@@ -439,19 +439,45 @@ Plan P12 (register `5.1008`), ADR-003. Gates: `LEDGER-CHAR-1`, `LEDGER-DECIDE-1`
   every object literal kept its field order (it is the stored order). _Do not:_ restructure a body while moving
   it; behaviour changes belong to S1b, contract changes to S1c.
 - **The behaviour lock.** _Current code:_ `apps/sandbox/src/lib/ledger/decide/__tests__/characterization/`
-  records every command exactly; goldens are written only by `pnpm --filter sandbox char:update` (Node 24 unless
-  `CHAR_ALLOW_NODE`), only for named cases with a register id (`CHAR_CASES=… CHAR_REGISTER_ID=…`), and each
-  case recorded at PR-1 must still hash to `frozen.json`, which no tooling writes. CI `ledger-char-base` (plan
-  P12a, `5.1029`) records the base and the PR's merge with the BASE's judge — the whole characterization folder,
-  its scripts, the recording config and the test setup are restored from `main` into the PR's tree before the
-  PR is recorded — and compares them case by case, so a new case or a judge change first takes effect for the
-  PR after it. A case only the PR's recording has fails (both runs use the base's case files). It runs on PR pushes
-  and on every push to `main` (not on a description edit, whose skip would post a passing check). Guards: `charBaseJudge.test.ts` (the recording config
-  and the comparison) and `apps/web/src/lib/__tests__/ledgerCharBaseWorkflow.test.ts` (the workflow, read as
-  YAML). _Limit:_ it catches ACCIDENTAL behaviour change, not a PR written to defeat it — the PR's ledger code
-  runs in the recorder's process and its install and build run on the runner before the restore — so review is
-  the control for intent. _Do not:_ edit a golden or `frozen.json` by hand; put a judge change in its own PR and
-  say in its record that it is not judged by its own run; start the recorder through `package.json` in CI.
+  records every command; what runs must equal the recording in canonical form (ids by draw order, instants
+  by distinct value; every other field exactly). Goldens are written only by `pnpm --filter sandbox
+char:update` (Node 24 unless `CHAR_ALLOW_NODE`), only for named cases (`CHAR_CASES=…`), and what a run may not
+  do is refused before a byte is written. A case that EXISTS also needs `CHAR_REGISTER_ID=5.x`, which marks it
+  in the manifest; a NEW case carries no marker. The run records into a staging copy, and copies it over only
+  when every named case was really recorded. The script formats the files as they are committed; prove
+  that the other cases did not change by comparing the parsed JSON (Git's default diff of a golden is
+  misleading; `git diff --patience` is readable). A case whose hash is not the one in `frozen.json`, which no
+  tooling writes, must be marked.
+- **The CI comparison.** _Current code:_ `ledger-char-base` (plan P12a, `5.1029`) records the base and the PR's
+  merge with the BASE's judge — the whole characterization folder, its scripts, the recording config and the
+  test setup are restored from `main` into the PR's tree before the PR is recorded — and compares them case by
+  case, so a new case or a judge change first takes effect for the PR after it. A case only the PR's recording
+  has fails. A changed case passes only when the PR's own manifest (read from git as data; no PR code runs)
+  names it by register id and its hash is the recording just made; the job prints each one (plan P12b B7). It
+  runs on PR pushes and on every push to `main` (not on a description edit, whose skip would post a passing
+  check). Guards: `charBaseJudge.test.ts` (the recording config, the comparison, the three rules in
+  `apps/sandbox/scripts/characterization/regenerations.mjs`, the command line) and
+  `apps/web/src/lib/__tests__/ledgerCharBaseWorkflow.test.ts` (the workflow, read as YAML). _Limit:_ it catches
+  ACCIDENTAL behaviour change, not a PR written to defeat it — the PR's ledger code runs in the recorder's
+  process and its install and build run on the runner before the restore — so review is the control for intent.
+- **Changing behaviour on purpose (S1b, S1c).** A case that needs a "before" lands first, in a test-only PR on
+  the unchanged code; the behaviour PR then re-records it by name. That PR may touch goldens, the manifest, and
+  a case's `label` and `pinnedDefect`. Harness, recorder, mock and case-input edits are a PR of their own, with
+  no behaviour change: the cases they move are re-recorded by name there, and the job lists them as "recording
+  inputs changed" (the base's judge cannot reproduce them; the suite checks them). A `git revert` of a
+  re-recording is followed by another under the revert's register id: a plain revert of a first one is refused,
+  and of a later one is flagged as an older id. A PR that brings back what the manifest already names (main had
+  drifted) needs no marker. The PR record names every case the job printed and explains each flag. ⚑ The random
+  walk keeps only a hash per step, so a PR that re-records it cannot show an accidental change only the walk
+  covers: add a direct case first, or say in the record why none is needed (`5.1066`). Re-recording a new case
+  before its PR merges restores its golden and manifest entry from the base first, and removes its line in
+  `frozen.json` (the new hash goes back in after recording; a new case gets such a line in the PR that adds it).
+  Edit a case's `label` and `pinnedDefect` BEFORE recording; keep its id even when its name stops being true. The
+  command: `CHAR_CASES=a,b CHAR_REGISTER_ID=5.x pnpm --filter sandbox char:update [file]`. On a merge conflict in
+  a golden, take main's `goldens/` and re-record by name. A plain revert passes locally and fails only in CI. Reverting the judge itself
+  (this mechanism) takes two steps: the workflow's command first, then the comparator. _Do not:_ edit a golden or
+  `frozen.json` by hand (adding a new case's hash to `frozen.json` is the one hand edit); put a judge change in a
+  PR that changes behaviour; start the recorder through `package.json` in CI.
 
 ## Sandbox browser harness (Q0, 2026-10-17 — do not regress)
 

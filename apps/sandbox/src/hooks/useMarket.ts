@@ -108,7 +108,7 @@ export async function fetchHistories(days: number): Promise<ProtocolApyHistory[]
  * market legs. `priceHistories` is optional in the response shape so a stale
  * cached response from before §4.8 parses rather than throwing; a market leg with
  * no price series is then REFUSED by the replay (an honest unavailable span,
- * `lib/ledger/journey.ts`), never held flat — corrected 2026-10-18 (lane audit):
+ * `lib/ledger/decide/advanceTime.ts`), never held flat — corrected 2026-10-18 (lane audit):
  * this comment still described the removed hold-its-value fallback.
  */
 export async function fetchSeries(

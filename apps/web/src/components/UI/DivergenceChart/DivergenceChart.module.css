@@ -1,14 +1,58 @@
 /**
- * DivergenceChart — bespoke SVG. Lines draw on scroll-in (`.isDrawn`);
- * numeric labels are always visible (SSR/a11y). Reduced-motion forces drawn.
- * Teal (`--accent-action`) marks the primary series only; warmth/ink for muted.
+ * DivergenceChart — bespoke SVG. Lines draw on scroll-in (`.isDrawn`, on the
+ * wrapper); numeric labels are always present in the server markup, and the chart's
+ * sentence (role="img") carries them for assistive technology (the drawings are aria-hidden).
+ * Reduced-motion forces drawn. Teal (`--accent-action`) marks the primary series
+ * only; warmth/ink for muted.
+ *
+ * Two drawings, one shown (C2-S G8, `5.907`): the wrapper is a size container
+ * (`dc`), and below 400 px of its width the narrow drawing, the legend and the
+ * captions replace the wide drawing. The codebase's first `@container`; targets
+ * Chrome/Edge/Firefox 111+ and Safari 16.4+ (Next 16's default browsers).
  */
+
+.root {
+  display: block;
+  /* Printing: never split a chart across pages (G8 rendering audit). */
+  break-inside: avoid;
+  width: 100%;
+  /* No padding or border: the container's width IS the drawings' width, which the
+     dash and marker formulas assume. */
+  padding: 0;
+  border: 0;
+  container-type: inline-size;
+  container-name: dc;
+}
+
+.figure {
+  display: block;
+}
 
 .chart {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible; /* end labels extend past the plot into the right padding */
+}
+
+/* ---- which set is shown: the wide drawing, or the narrow drawing + legend + captions ---- */
+.narrow,
+.legend,
+.captions {
+  display: none;
+}
+
+@container dc (width < 400px) {
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
+  .legend,
+  .captions {
+    display: flex;
+  }
 }
 
 .baseline {
@@ -21,9 +65,10 @@
 }
 
 /* ---- lines: pathLength=1 so the draw-on is length-independent ---- */
-/* --dc-dash is set by DivergenceChart.tsx (max(1, renderedWidth / 640)); the
-   fallback 4 covers any line up to 4x the viewBox width before it is measured,
-   so an undrawn line never shows a sliver and a drawn one is never cut short. */
+/* --dc-dash is set on the wrapper by DivergenceChart.tsx (max(1, renderedWidth / 640))
+   and inherited by both drawings; the fallback 4 covers any line up to 4x the viewBox
+   width before it is measured, so an undrawn line never shows a sliver and a drawn
+   one is never cut short. */
 .line {
   stroke-dasharray: var(--dc-dash, 4);
   stroke-dashoffset: var(--dc-dash, 4);
@@ -40,16 +85,30 @@
     var(--animation-easing-easeout, ease-out);
 }
 
+/* One stroke width and opacity per variant, shared by each line and its legend swatch. */
+.primary {
+  --dc-stroke-width: 3;
+  --dc-line-opacity: 1;
+}
+
+.muted {
+  --dc-stroke-width: 2;
+  --dc-line-opacity: 0.7;
+}
+
+.line,
+.swatchLine {
+  stroke-width: var(--dc-stroke-width);
+  opacity: var(--dc-line-opacity);
+}
+
 .primary .line {
   stroke: var(--accent-action);
-  stroke-width: 3;
   transition-delay: 0.12s; /* the winner draws a beat after the rest */
 }
 
 .muted .line {
   stroke: var(--text-on-paper-muted);
-  stroke-width: 2;
-  opacity: 0.7;
 }
 
 .endDot {
@@ -69,7 +128,36 @@
   fill: var(--text-on-paper-muted);
 }
 
-/* Leader line: drawn only when a label was nudged off its dot to avoid overlap. */
+/* The narrow drawing's markers keep a constant CSS-pixel size: --dc-unscale is
+   640 / renderedWidth (set with --dc-dash on the wrapper). Until it is measured, a guess
+   by the container's width keeps the first paint within ~10% of the measured size, so the
+   markers do not visibly grow when the script runs (shown at once under reduced motion). */
+.marker {
+  transform: scale(var(--dc-unscale, var(--dc-unscale-guess, 1.9)));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@container dc (width < 340px) {
+  .narrow {
+    --dc-unscale-guess: 2.05;
+  }
+}
+
+@container dc (width < 300px) {
+  .narrow {
+    --dc-unscale-guess: 2.3;
+  }
+}
+
+@container dc (width < 260px) {
+  .narrow {
+    --dc-unscale-guess: 2.6;
+  }
+}
+
+/* Leader line: drawn only when a label was nudged off its dot to avoid overlap
+   (the wide drawing only). */
 .labelLeader {
   stroke: var(--rule-hairline);
   stroke-width: 1;
@@ -87,6 +175,20 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold, 700);
+}
+
+/* Long figures take smaller sizes, chosen at render from the string (see figureStep), so a
+   six- or seven-figure BRL value stays inside the card on the widest chart. */
+.endValueLong {
+  font-size: var(--font-size-xl);
+}
+
+.endValueLonger {
+  font-size: var(--font-size-lg);
+}
+
+.endValueLongest {
+  font-size: var(--font-size-md);
 }
 
 .primary .endValue {
@@ -113,16 +215,102 @@
   fill: var(--text-on-paper-muted);
 }
 
-/* Phones: the 640-unit viewBox renders at ~0.45x, which took the 12-13px
-   labels to ~5.5px (visual pass 2026-11-11). 20 units render near 9px at
-   375px; with no tracking the longest end label ("INVESTIERT", 10 characters
-   at ~0.6em) is ~120 units, the space right of the end dot. */
-@media (max-width: 640px) {
+/* A wide drawing under 640 px of chart width: the 640-unit viewBox renders below 1x, so the
+   12-13 px labels shrink (a 540 px chart, the fee table's on a desktop, rendered ~10 px
+   labels). Plan C2 §10.3: a container query, so the chart's own width decides. Two gentle
+   steps (G8 rendering audit: one 20-unit step made a visible jump at 640 px and let the
+   names touch the figures above them): 16 units up to 640 px, 18 below 520 px, each name
+   moved down by the extra height so it keeps its gap under its figure. */
+@container dc (width <= 640px) {
   .endLabel,
   .caption {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-md);
     letter-spacing: 0;
   }
+  .endLabel {
+    transform: translateY(3px);
+  }
+}
+
+@container dc (width < 520px) {
+  .endLabel,
+  .caption {
+    font-size: var(--font-size-lg);
+  }
+  .endLabel {
+    transform: translateY(5px);
+  }
+}
+
+/* ---- the narrow legend and captions (HTML, below the drawing) ---- */
+.legend {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+  color: var(--text-on-paper-muted);
+}
+
+.legendItem.primary {
+  color: var(--text-on-paper);
+}
+
+.swatch {
+  flex: none;
+  overflow: visible;
+}
+
+/* Each swatch copies its line: the same stroke width, colour and opacity. */
+.swatchLine {
+  stroke-linecap: round;
+}
+
+.primary .swatchLine {
+  stroke: var(--accent-action);
+}
+
+.muted .swatchLine {
+  stroke: var(--text-on-paper-muted);
+}
+
+.primary .swatchMarker {
+  fill: var(--accent-action);
+}
+
+.muted .swatchMarker {
+  fill: var(--text-on-paper-muted);
+}
+
+.legendValue {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.legendItem.primary .legendValue {
+  color: var(--accent-action-text);
+}
+
+.captions {
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-xs) 0 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs-plus);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-on-paper-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,5 +327,35 @@
   .labelLeader {
     opacity: 1;
     transition: none;
+  }
+}
+
+/* Windows high contrast and other forced-colour modes: SVG strokes and fills keep their own
+   colours there, which fell to 2.23:1 on a forced dark canvas (G8 accessibility audit). */
+@media (forced-colors: active) {
+  .line,
+  .swatchLine,
+  .baseline,
+  .labelLeader {
+    stroke: CanvasText;
+    opacity: 1;
+  }
+  .primary .line,
+  .primary .swatchLine {
+    stroke: Highlight;
+  }
+  .endDot,
+  .startDot,
+  .swatchMarker {
+    fill: CanvasText;
+  }
+  .primary .endDot,
+  .primary .swatchMarker {
+    fill: Highlight;
+  }
+  .endValue,
+  .endLabel,
+  .caption {
+    fill: CanvasText;
   }
 }

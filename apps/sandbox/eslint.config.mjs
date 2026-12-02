@@ -296,7 +296,13 @@ export default [
             },
             {
               name: '@diboas/defi',
-              allowImportNames: ['StrategyId'],
+              allowImportNames: [
+                'StrategyId',
+                'getStrategy',
+                'PROTOCOL_RETURN_MODEL',
+                'ProtocolApyHistory',
+                'ProtocolPriceHistory',
+              ],
               message:
                 'LEDGER-DECIDE-1: from @diboas/defi a decision imports only the named pure exports.',
             },

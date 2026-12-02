@@ -2,7 +2,7 @@
   "name": "@diboas/test-support",
   "version": "0.1.0",
   "private": true,
-  "description": "Test-only helpers for source-scanning guards (comment stripping by the TypeScript parser). Never imported by runtime code.",
+  "description": "Test-only helpers for source-scanning guards: comment stripping and rendered-text/literal reading by the TypeScript parser. Never imported by runtime code.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",

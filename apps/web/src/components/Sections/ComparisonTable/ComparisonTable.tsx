@@ -114,10 +114,10 @@ function useComparisonData(locale: SupportedLocale) {
       diboas: diboas.path12m,
     };
 
-    // diBoaS subtext \u2014 show "em d\u00F3lares" for PT-BR, empty for others
-    const diboasSubtext = locale === 'pt-BR' ? 'em d\u00F3lares' : '';
-
-    return { rates, returnsRaw, diboasSubtext, chartPaths };
+    // 5.1041: the diBoaS figure carries its currency marker exactly when it is hedged (the
+    // same flag that computed it), in every locale — it used to be a pt-BR-only literal, so es
+    // and de showed a hedged euro figure unmarked.
+    return { rates, returnsRaw, diboasHedged: diboas.hedged, chartPaths };
   }, [marketData, locale]);
 }
 
@@ -137,7 +137,10 @@ export const ComparisonTable = memo(function ComparisonTable({
   const tSection = (key: string) =>
     intl.formatMessage({ id: `landing-b2c.sections.comparison.${key}` });
 
-  const { rates, returnsRaw, diboasSubtext, chartPaths } = useComparisonData(locale);
+  const { rates, returnsRaw, diboasHedged, chartPaths } = useComparisonData(locale);
+  // The marker's words are the founder's (5.1041, 2026-11-28): "em dólares", "en dólares",
+  // "in US-Dollar"; en's figure is in dollars and is never hedged, so its text never shows.
+  const diboasSubtext = diboasHedged ? t('diboasCurrencyMarker') : '';
 
   // Two clearest lines for the "data as hero" divergence chart (bank vs diBoaS).
   const chartSeries: DivergenceSeries[] = [
@@ -193,6 +196,7 @@ export const ComparisonTable = memo(function ComparisonTable({
         <DivergenceChart
           series={chartSeries}
           formatValue={(n) => formatCurrency(n, locale)}
+          legend="values"
           ariaLabel={`${t('columns.bank')}: ${formatCurrency(chartPaths.bank[12] ?? 0, locale)}. diBoaS: ${formatCurrency(chartPaths.diboas[12] ?? 0, locale)}.`}
         />
       </div>

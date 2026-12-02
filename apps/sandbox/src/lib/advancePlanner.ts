@@ -103,7 +103,7 @@ export function planAdvance(input: {
   windowStartDate?: string;
   /**
    * `'none'` when the caller established that NO dated history exists for this
-   * advance at all (`journey.ts` filters empty dates out of `oldestDate`, so an
+   * advance at all (`decide/advanceTime.ts` filters empty dates out of `oldestDate`, so an
    * undated corpus yields no epoch and therefore no window).
    *
    * Explicit rather than inferred from an absent `windowStartDate`: the two mean
@@ -205,7 +205,7 @@ export function planAdvance(input: {
    * consume the last three real days, and the historic anchoring is correct
    * there. So a real settle can never refuse, and `windowStartDate === undefined`
    * on a MACHINE advance is not "no window needed", it is *no dated evidence
-   * exists at all* (`journey.ts` filters empty dates out of `oldestDate`), which
+   * exists at all* (`decide/advanceTime.ts` filters empty dates out of `oldestDate`), which
    * is a refusal.
    *
    * ## The no-legs case belongs to batch E, not here
@@ -225,7 +225,7 @@ export function planAdvance(input: {
     /* The caller states whether ANY dated evidence exists — this function must
        not infer it from a missing window. `advancePlanner.test.ts` drives the
        planner directly with `source: 'machine'` and no window at all, which is
-       a harness omission, not an evidence claim; only `journey.ts` knows that
+       a harness omission, not an evidence claim; only `decide/advanceTime.ts` knows that
        every date was filtered out of `oldestDate`. Inferring it here refused six
        unit tests' spans and would have refused any future caller that omits the
        window for its own reasons. */
