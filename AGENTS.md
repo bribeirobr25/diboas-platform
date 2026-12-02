@@ -20,13 +20,16 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
 - **Only Claude Code changes code**, including tests, fixtures, scripts and audit tools, even in
   a disposable copy. Other agents analyse, verify and report; they describe the change they need
   and its acceptance criteria, and Claude Code builds it.
-- **The founder merges**, with one exception: Dependabot's pull requests, which Claude Code reviews,
-  tests and merges when safe (`DR-2026-11-11-dependabot-merge-delegated`, private docs). Agents may
-  branch, commit, push and open pull requests; nothing else merges without the founder. A fix that
-  goes beyond Dependabot's own change, or a Dependabot PR that carries another author's commit, is
-  no longer Dependabot's: it needs a PR record and the founder merges it. Two lane delegations, each
-  until that lane's pending backlog is done, let Claude Code merge its own lane's pull requests after
-  the founder's process and fresh green checks: webapp (`DR-2026-11-20-lane-1-9-merge-delegation`) and
-  market (`DR-2026-11-25-market-lane-merge-delegation`), both private docs.
+- **The founder merges**, with these exceptions, all recorded in private docs. (1) Dependabot's pull
+  requests, which Claude Code reviews, tests and merges when safe
+  (`DR-2026-11-11-dependabot-merge-delegated`); a fix that goes beyond Dependabot's own change, or a
+  Dependabot PR that carries another author's commit, is no longer Dependabot's and needs a PR record.
+  (2) Two lane delegations, each limited to the work its record lists and ending when that work is
+  done: webapp (`DR-2026-11-20-lane-1-9-merge-delegation`) and market
+  (`DR-2026-11-25-market-lane-merge-delegation`); Claude Code merges such a PR only after the founder's
+  process, the record's pre-merge checks and fresh green CI. Agents may branch, commit, push and open
+  pull requests; nothing outside these exceptions merges without the founder, and production data,
+  settings, new vendors or keys, unruled Legal/Brand/Product questions and I-2, I-8/Real stay the
+  founder's in every case.
 - Agent-to-agent notes go in the private `diboas-docs` repository (`cc-sync/`, `gpt-sync/`), never
   in this one.

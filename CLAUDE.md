@@ -529,14 +529,17 @@ I-2 · I-8 / Real                                      NOT AUTHORIZED
 ```
 
 **Git (founder ruling 2026-10-28):** standing go for every task to branch, commit, push and open a
-PR. **The merge is always the founder's, with one exception: Dependabot's PRs** (founder 2026-11-11),
+PR. **The merge is the founder's, with these exceptions.** (1) **Dependabot's PRs** (founder 2026-11-11),
 which Claude reviews, impact-analyses and tests, then merges itself when safe, or fixes or closes
-(checklist: `docs/decisions/DR-2026-11-11-dependabot-merge-delegated.md`). A fix that goes beyond
-Dependabot's own change is Claude's PR, and the founder merges it; so is a Dependabot PR carrying
-any non-Dependabot commit (PR-RECORD then requires the record). **Two lane delegations**, each until that
-lane's pending backlog is done and each after the founder's process and fresh green checks: the webapp lane
-merges its own PRs (`docs/decisions/DR-2026-11-20-lane-1-9-merge-delegation.md`), and so does the market lane
-(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`); then merges return to the founder. After verifying a merge, Claude may delete and
+(checklist: `docs/decisions/DR-2026-11-11-dependabot-merge-delegated.md`); a fix that goes beyond
+Dependabot's own change is Claude's PR, and so is a Dependabot PR carrying any non-Dependabot commit
+(PR-RECORD then requires the record). (2) **Two lane delegations**, each limited to the work its record
+lists and ending when that work is done: the webapp lane's queue
+(`docs/decisions/DR-2026-11-20-lane-1-9-merge-delegation.md`) and the market lane's pending work
+(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`). Claude merges such a PR only after the
+founder's process and that record's pre-merge checks, with fresh green CI. Production data writes,
+account or dashboard settings, new vendors or keys, Legal, Brand or Product questions with no ruling, and
+I-2 and I-8/Real stay the founder's in every case. After verifying a merge, Claude may delete and
 clean up what that merge made obsolete. Sabotage restores still use a saved file copy verified by
 `sha256`, never `git checkout`.
 
@@ -605,4 +608,4 @@ NO DURABLE RULE MAY EXIST ONLY IN A DISPOSABLE AUDIT ARTIFACT
 NO HISTORICAL AUDIT ARTIFACT BECOMES CURRENT AUTHORITY BY EXISTENCE
 ```
 
-**Deleting or cleaning up a document is delegated to Claude and is carried out only after Claude has verified the merge of the change that made it obsolete — the founder's merge, or a Dependabot merge Claude made under `DR-2026-11-11-dependabot-merge-delegated` (founder rulings 2026-10-28 and 2026-11-11).**
+**Deleting or cleaning up a document is delegated to Claude and is carried out only after Claude has verified the merge of the change that made it obsolete — the founder's merge, or a merge Claude made under `DR-2026-11-11-dependabot-merge-delegated` or a lane delegation (founder rulings 2026-10-28, 2026-11-11, 2026-11-20 and 2026-11-25).**
