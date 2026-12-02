@@ -1,6 +1,6 @@
 {
   "_comment": "Machine-readable regime computation (P2 Stage 3 output). Written ONLY by scripts/market-refresh/run.mjs after the quality gate passes. The reconciliation vitest asserts regime.json agrees with this file — hand-edit regime.json scores and CI goes red (F-M4). Regenerate by running the pipeline, never by hand.",
-  "computed_at": "2026-11-24T17:56:18.418Z",
+  "computed_at": "2026-12-02T02:52:03.363Z",
   "score": 4,
   "max_score": 14,
   "regime_code": "DEFENSIVE",
@@ -10,8 +10,8 @@
     "institutional_demand": 0,
     "relative_strength": 0
   },
-  "anchor_spread_days": 7,
-  "anchor_warning": null,
+  "anchor_spread_days": 14,
+  "anchor_warning": "weekly anchor spread 14d > 7d — mark the laggards DELAYED in data-status.json instead of silently mixing anchors: ETF-01@2026-11-13",
   "btc_append": null,
   "signals": [
     {
@@ -74,14 +74,14 @@
       "state": "INACTIVE",
       "weight": 1,
       "points": 0,
-      "detail": "Broad dollar (DTWEXBGS) 123.5978 vs EMA20W 120.8672 (Δ 2.259%); RSI 70.58",
+      "detail": "Broad dollar (DTWEXBGS) 123.9881 vs EMA20W 121.1645 (Δ 2.330%); RSI 72.08",
       "values": {
-        "close": 123.5978,
-        "ema20": 120.86724971106679,
-        "gapPct": 2.2591316468775435,
-        "rsi": 70.5782339592178
+        "close": 123.9881,
+        "ema20": 121.16447354810805,
+        "gapPct": 2.3304078903712977,
+        "rsi": 72.07971100080812
       },
-      "anchor": "2026-11-20",
+      "anchor": "2026-11-27",
       "anchorKind": "weekly"
     },
     {
@@ -89,12 +89,12 @@
       "state": "INACTIVE",
       "weight": 1,
       "points": 0,
-      "detail": "US10Y 4.92% vs EMA20W 4.88%",
+      "detail": "US10Y 4.94% vs EMA20W 4.89%",
       "values": {
-        "close": 4.92,
-        "ema20": 4.88455804003895
+        "close": 4.94,
+        "ema20": 4.889838226701908
       },
-      "anchor": "2026-11-20",
+      "anchor": "2026-11-27",
       "anchorKind": "weekly"
     },
     {
@@ -102,12 +102,12 @@
       "state": "ACTIVE",
       "weight": 1,
       "points": 1,
-      "detail": "M2 12M ROC 5.71%, MoM +113.0B",
+      "detail": "M2 12M ROC 5.89%, MoM +118.5B",
       "values": {
-        "roc12m": 5.709912773373316,
-        "mom": 113
+        "roc12m": 5.893417210020213,
+        "mom": 118.5
       },
-      "anchor": "2026-09-01",
+      "anchor": "2026-10-01",
       "anchorKind": "monthly"
     },
     {
@@ -131,13 +131,13 @@
       "state": "INACTIVE",
       "weight": 1,
       "points": 0,
-      "detail": "BTC/Gold ratio 16.726 vs EMA20W 17.772 (Yahoo GC=F substitute)",
+      "detail": "BTC/Gold ratio 16.449 vs EMA20W 17.497 (Yahoo GC=F substitute)",
       "values": {
-        "ratio": 16.72611426926085,
-        "ema20": 17.772456841102994,
-        "gapPct": -5.887439092957755
+        "ratio": 16.448612344059843,
+        "ema20": 17.49676285127511,
+        "gapPct": -5.990539599380137
       },
-      "anchor": "2026-11-20",
+      "anchor": "2026-11-27",
       "anchorKind": "weekly"
     },
     {
@@ -145,13 +145,13 @@
       "state": "INACTIVE",
       "weight": 1,
       "points": 0,
-      "detail": "BTC/Nasdaq ratio 2.715 vs EMA20W 2.881",
+      "detail": "BTC/Nasdaq ratio 2.481 vs EMA20W 2.793",
       "values": {
-        "ratio": 2.715171082960996,
-        "ema20": 2.880822910602277,
-        "gapPct": -5.750156562266751
+        "ratio": 2.4810448245405,
+        "ema20": 2.792540143056079,
+        "gapPct": -11.154551145491745
       },
-      "anchor": "2026-11-13",
+      "anchor": "2026-11-27",
       "anchorKind": "weekly"
     },
     {
@@ -159,13 +159,13 @@
       "state": "INACTIVE",
       "weight": 1,
       "points": 0,
-      "detail": "Nasdaq 25136.27 vs EMA20W 25845.88",
+      "detail": "Nasdaq 24129.50 vs EMA20W 25404.25",
       "values": {
-        "close": 25136.27,
-        "ema20": 25845.88135153603,
-        "gapPct": -2.745549056286517
+        "close": 24129.5,
+        "ema20": 25404.25375942065,
+        "gapPct": -5.017875240472021
       },
-      "anchor": "2026-11-13",
+      "anchor": "2026-11-27",
       "anchorKind": "weekly"
     }
   ],
@@ -173,37 +173,37 @@
     {
       "source": "FRED:DTWEXBGS",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2023-01-01",
-      "fetchedAt": "2026-11-24T17:56:18.826Z",
+      "fetchedAt": "2026-12-02T02:52:03.728Z",
       "licence": "unverified"
     },
     {
       "source": "FRED:DGS10",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2023-01-01",
-      "fetchedAt": "2026-11-24T17:56:18.823Z",
+      "fetchedAt": "2026-12-02T02:52:03.694Z",
       "licence": "unverified"
     },
     {
       "source": "FRED:M2SL",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=2023-01-01",
-      "fetchedAt": "2026-11-24T17:56:18.670Z",
+      "fetchedAt": "2026-12-02T02:52:03.705Z",
       "licence": "unverified"
     },
     {
       "source": "FRED:NASDAQCOM",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2023-01-01",
-      "fetchedAt": "2026-11-24T17:56:18.878Z",
+      "fetchedAt": "2026-12-02T02:52:03.720Z",
       "licence": "unverified"
     },
     {
       "source": "Yahoo:BTC-USD",
       "url": "chart/BTC-USD?interval=1d",
-      "fetchedAt": "2026-11-24T17:56:18.721Z",
+      "fetchedAt": "2026-12-02T02:52:03.528Z",
       "licence": "recorded-privately"
     },
     {
       "source": "Yahoo:GC=F",
       "url": "chart/GC=F?interval=1d",
-      "fetchedAt": "2026-11-24T17:56:18.721Z",
+      "fetchedAt": "2026-12-02T02:52:03.529Z",
       "licence": "recorded-privately"
     }
   ]

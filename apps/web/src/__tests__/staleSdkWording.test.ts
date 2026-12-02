@@ -21,8 +21,8 @@
  *     interfaces, a different and true concept.
  *
  * KNOWN_LEFTOVERS are claims G1 may not edit: four in two GATE-BOUND test files (beyond G1's two
- * declared exceptions) and one in the live data path (`data/market`, which merges only inside
- * the data-path window; owner G6a, `5.178`). The list can only shrink: an entry whose phrase is
+ * declared exceptions). The fifth, in the live `product-disclaimer.json`, was fixed by G6a
+ * (`5.178`). The list can only shrink: an entry whose phrase is
  * gone fails until the entry is removed.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -79,10 +79,6 @@ const KNOWN_LEFTOVERS: ReadonlyArray<readonly [file: string, phrase: string]> = 
     'the swap seam promises',
   ],
   ['apps/web/src/lib/analytics-sdk/__tests__/fixtures.test.ts', 'Iteration 5 deletes this file'],
-  [
-    'apps/web/data/market/shared/product-disclaimer.json',
-    'mirrors the language on diboas-analytics',
-  ],
 ];
 
 const files = (root: string): string[] => {
