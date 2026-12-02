@@ -11,25 +11,20 @@
 }
 
 .inputGroup {
+  /* Input and button stacked at every width (P15 B1a, 5.1075): in a form at most 480 px wide a
+     row fits only some languages, and a row that wraps reflows the moment the loading spinner
+     widens the button. Stacked, no label can push the button out and nothing jumps.
+     Guard: FORM-FIT-1 (tests/e2e/formFit.spec.ts). */
   display: flex;
-  gap: var(--spacing-md);
-  flex-wrap: wrap;
   flex-direction: column;
-  align-items: center;
-}
-
-/* Tablet (480px+) - Design system standard breakpoint */
-@media (min-width: 480px) {
-  .inputGroup {
-    flex-wrap: nowrap;
-    flex-direction: row;
-    align-items: stretch;
-    gap: var(--spacing-lg);
-  }
+  align-items: stretch;
+  gap: var(--spacing-md);
+  /* A fieldset never shrinks below its widest child by default (min-inline-size: min-content). */
+  min-width: 0;
 }
 
 .input {
-  flex: 2;
+  min-width: 0;
   width: var(--percent-100);
   min-height: var(--cta-min-height-mobile); /* WCAG 2.2 minimum touch target */
   padding: var(--spacing-md-minus, var(--spacing-md-minus)) var(--spacing-lg);
@@ -41,12 +36,6 @@
   transition:
     border-color var(--animation-duration-fast) ease,
     box-shadow var(--animation-duration-fast) ease;
-}
-
-@media (min-width: 480px) {
-  .input {
-    min-width: var(--dimension-280);
-  }
 }
 
 .input::placeholder {
@@ -87,8 +76,13 @@
     transform var(--animation-duration-fast) ease,
     box-shadow var(--animation-duration-fast) ease;
   overflow-wrap: break-word;
-  width: var(--percent-80);
-  min-width: 200px;
+  /* The label may wrap (the shared button class is nowrap): es "Unirse a la lista de espera"
+     is wider than a 320 px screen's form. */
+  white-space: normal;
+  text-wrap: balance;
+  width: var(--percent-100);
+  /* The shared .btn-sm fixes the height; a wrapped label needs the box to grow. */
+  height: auto;
   min-height: var(--cta-min-height-mobile);
   display: flex;
   align-items: center;
@@ -98,9 +92,6 @@
 
 @media (min-width: 480px) {
   .submitButton {
-    width: auto;
-    max-width: none;
-    flex: 0 0 auto;
     min-width: var(--dimension-140);
     min-height: var(--cta-min-height-desktop);
     padding: var(--cta-padding-desktop);
@@ -152,7 +143,9 @@
 .error {
   padding: var(--spacing-sm) var(--spacing-lg);
   font-size: var(--font-size-sm);
-  color: var(--theme-status-error);
+  /* Status text uses the accessible token (P15 B1a, 5.1072(c)); the form sits in dark sections,
+     where design-tokens.css redefines it to the light tint. Guard: STATUS-TEXT-1. */
+  color: var(--text-error-accessible);
   background: var(--error-overlay-subtle);
   border-radius: var(--radius-md);
 }

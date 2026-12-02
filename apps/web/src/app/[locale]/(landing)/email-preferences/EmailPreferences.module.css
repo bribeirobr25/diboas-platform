@@ -22,7 +22,7 @@
 
 .titleError {
   composes: title;
-  color: var(--theme-status-error);
+  color: var(--text-error-accessible);
 }
 
 .bodyText {

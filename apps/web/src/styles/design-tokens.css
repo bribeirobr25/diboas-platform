@@ -329,6 +329,9 @@
   --hero-overlay-dark: rgba(6, 18, 16, 0.58);
   --hero-overlay-light: rgba(247, 245, 240, 0.32);
   --hero-overlay-lighter: rgba(255, 255, 255, 0.42);
+  /* Scrim behind hero text on a photograph (P15 B1a, 5.1074, D1): the dark overlay colour at the
+     darkness HERO-CONTRAST-1 measured as the least that makes every word legible. */
+  --hero-scrim-text: rgba(6, 18, 16, 0.7);
   --hero-fg-dark: #f4f0e8; /* heading/text on dark hero */
   --hero-fg-dark-muted: rgba(244, 240, 232, 0.82);
   --hero-fg-light: var(--color-text-heading); /* heading on light hero */
@@ -2442,9 +2445,31 @@
   /* Brand-accent text (u-eyebrow kicker) on dark surfaces — #5eead4 = 12.1:1
      on #0f172a (AA), keeps the editorial eyebrow legible on the dark Catch. */
   --text-brand-accessible: #5eead4;
+  /* Status text on dark sections (P15 B1a, 5.1072(c)): the accessible light-surface reds, greens
+     and ambers fall below 4.5:1 on #0f172a, so these sections use the light tints. */
+  --text-error-accessible: #f87171;
+  --text-success-accessible: #34d399;
+  --text-warning-accessible: #fbbf24;
   --cta-bg-primary: #5eead4;
   --cta-color-primary: #0f172a;
   --color-slate-200: #e2e8f0;
+}
+
+/* A light surface inside a dark section (a white card) takes the light text tokens back
+   (P15 B1a): the waitlist confirmation's white cards read the dark section's light teal and grey
+   at about 1.5:1. Mark such a card `data-surface="light"`. Values are the :root light ones. */
+[data-theme='dark'] [data-surface='light'] {
+  --color-text-heading: #0f172a;
+  --color-text-body: #334155;
+  --color-text-secondary: var(--color-slate-600);
+  --color-section-title: var(--color-slate-900);
+  --text-primary-accessible: #0f766e;
+  --text-brand-accessible: #0f766e;
+  --text-error-accessible: #dc2626;
+  --text-success-accessible: #047857;
+  --text-warning-accessible: #92400e;
+  --cta-bg-primary: #0f766e;
+  --cta-color-primary: #ffffff;
 }
 
 /* ================================
@@ -2566,46 +2591,13 @@
    ACCESSIBILITY OVERRIDES
    ================================ */
 
-/* System preference dark mode */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    /* Apply dark theme when no explicit theme is set */
-    --theme-bg-primary: var(--color-gray-900);
-    --theme-bg-secondary: var(--color-gray-800);
-    --theme-bg-tertiary: var(--color-gray-700);
-    --theme-bg-accent: var(--color-gray-600);
+/* No OS-driven dark mode (plan P15 D2, register 5.1073): the website has no dark theme, and the
+   OS-dark token flips recoloured parts of pages that stay white (legal text at 1.42:1). A dark
+   mode, if ever wanted, is designed whole (Brand canon 10 §5: "Functional mode"). Guard: DARK-1. */
 
-    --theme-text-primary: var(--color-gray-100);
-    --theme-text-secondary: var(--color-gray-300);
-    --theme-text-tertiary: var(--color-gray-400);
-    --theme-text-muted: var(--color-gray-500);
-    --theme-text-inverse: var(--color-gray-900);
-
-    --theme-border-primary: var(--color-gray-700);
-    --theme-border-secondary: var(--color-gray-600);
-    --theme-border-accent: var(--color-gray-500);
-
-    --theme-surface-elevated: var(--color-gray-800);
-    --theme-surface-overlay: rgba(0, 0, 0, 0.8);
-    --theme-surface-disabled: var(--color-gray-800);
-
-    --theme-interactive-primary: #4fd1c7;
-    --theme-interactive-primary-hover: #38b2ac;
-    --theme-interactive-primary-active: #319795;
-    --theme-interactive-secondary: var(--color-gray-400);
-    --theme-interactive-secondary-hover: var(--color-gray-300);
-
-    --theme-status-success: #34d399;
-    --theme-status-warning: #fbbf24;
-    --theme-status-error: #f87171;
-    --theme-status-info: #60a5fa;
-
-    --theme-focus-ring: var(--theme-interactive-primary);
-    --theme-selection-bg: rgba(79, 209, 199, 0.2);
-    --theme-selection-text: var(--theme-text-primary);
-  }
-}
-
+/* The "prefers-contrast: high" block below never matches (the spec value is "more"); it is
+   dead code, left untouched and registered with P15 B1a's records (renaming it would switch on
+   unmeasured styles). */
 /* System preference high contrast */
 @media (prefers-contrast: high) {
   :root:not([data-theme]) {
@@ -2622,46 +2614,6 @@
     --theme-interactive-primary-active: var(--color-black);
 
     --theme-focus-ring: var(--color-black);
-  }
-}
-
-/* Combined dark + high contrast system preference */
-@media (prefers-color-scheme: dark) and (prefers-contrast: high) {
-  :root:not([data-theme]) {
-    /* Apply dark high contrast theme */
-    --theme-bg-primary: var(--color-black);
-    --theme-bg-secondary: var(--color-black);
-    --theme-bg-tertiary: var(--color-black);
-    --theme-bg-accent: var(--color-black);
-
-    --theme-text-primary: var(--color-white);
-    --theme-text-secondary: var(--color-white);
-    --theme-text-tertiary: var(--color-white);
-    --theme-text-muted: var(--color-white);
-    --theme-text-inverse: var(--color-black);
-
-    --theme-border-primary: var(--color-white);
-    --theme-border-secondary: var(--color-white);
-    --theme-border-accent: var(--color-white);
-
-    --theme-surface-elevated: var(--color-black);
-    --theme-surface-overlay: rgba(255, 255, 255, 0.9);
-    --theme-surface-disabled: var(--color-gray-700);
-
-    --theme-interactive-primary: var(--color-white);
-    --theme-interactive-primary-hover: var(--color-white);
-    --theme-interactive-primary-active: var(--color-white);
-    --theme-interactive-secondary: var(--color-white);
-    --theme-interactive-secondary-hover: var(--color-white);
-
-    --theme-status-success: var(--color-white);
-    --theme-status-warning: var(--color-white);
-    --theme-status-error: var(--color-white);
-    --theme-status-info: var(--color-white);
-
-    --theme-focus-ring: var(--color-white);
-    --theme-selection-bg: var(--color-gray-700);
-    --theme-selection-text: var(--color-white);
   }
 }
 

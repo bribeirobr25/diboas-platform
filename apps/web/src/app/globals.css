@@ -15,13 +15,9 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 9%;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: 0 0% 4%;
-      --foreground: 0 0% 93%;
-    }
+    /* Light only (P15 D2, 5.1073): "only" also stops Chrome's Auto Dark Theme and Safari's
+       Adaptive Dark Mode, which ignore a plain "light". Guard: DARK-1. */
+    color-scheme: only light;
   }
 
   html {

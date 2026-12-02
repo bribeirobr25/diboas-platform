@@ -12,6 +12,7 @@
 
   /* Theme-derived locals (default = dark) */
   --_overlay: var(--hero-overlay-dark);
+  --_scrim: var(--hero-scrim-text);
   --_fg: var(--hero-fg-dark);
   --_fg-muted: var(--hero-fg-dark-muted);
   --_grad: var(--hero-fallback-dark);
@@ -21,6 +22,7 @@
 .hero[data-theme='light'],
 .hero[data-theme='lighter'] {
   --_overlay: var(--hero-overlay-light);
+  --_scrim: var(--_overlay);
   --_fg: var(--hero-fg-light);
   --_fg-muted: var(--hero-fg-light-muted);
   --_grad: var(--hero-fallback-light);
@@ -93,10 +95,57 @@
 .hero[data-align='left'] .scrim {
   background: linear-gradient(90deg, var(--_overlay) 0%, transparent 72%);
 }
+@media (max-width: 1023.98px) {
+  /* The text block's scrim (P15 B1a, 5.1074, D1). Here the words fill the width, and the side
+     fade above left the right-hand ones on the bright sky (1.01–1.27:1). The scrim runs at full
+     strength from the first line to the last (the content box), fades out over 4rem above and
+     below, and spans edge to edge (the hero clips it), so the sky and the lake keep the photo's
+     own light (Brand 11 "natural colour"). Guard: HERO-CONTRAST-1 (tests/e2e/heroContrast.spec.ts). */
+  .hero[data-align='left'] .content {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero[data-align='left'] .content::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4rem -100vw;
+    padding-block: 4rem;
+    background:
+      linear-gradient(transparent, var(--_scrim)) top / auto 4rem no-repeat border-box,
+      linear-gradient(var(--_scrim), var(--_scrim)) content-box,
+      linear-gradient(var(--_scrim), transparent) bottom / auto 4rem no-repeat border-box;
+    pointer-events: none;
+  }
+}
+@media (min-width: 1024px) {
+  /* From 1024 px the fade starts at the content's right edge (container max 75rem, padding
+     1.5rem, content max 44rem), not at a share of the width, which drifted off the text. It fades
+     over 40rem so no visible band crosses the sky (Brand 14 §22: no generic gradient panel). The
+     hero is full-bleed, so the viewport width stands in for its own (a scrollbar moves the stop by
+     half its width, inside the fade). */
+  .hero[data-align='left'] .scrim {
+    background: linear-gradient(
+      90deg,
+      var(--_scrim) 0,
+      var(--_scrim) calc(max(0px, (100vw - 75rem) / 2) + 1.5rem + 44rem),
+      transparent calc(max(0px, (100vw - 75rem) / 2) + 1.5rem + 84rem)
+    );
+  }
+}
 .hero[data-align='center'] .scrim {
   background:
     linear-gradient(180deg, transparent 30%, var(--_overlay) 100%),
     radial-gradient(120% 80% at 50% 60%, var(--_overlay) 0%, transparent 70%);
+}
+/* On a short (landscape phone) screen a light centred hero's title sits above the radial wash
+   (P15 B1a: /de/learn at 667×375 read 2.97:1), so there the wash is even. The dark centred heroes
+   pass at every size and keep their gradient. Guard: HERO-CONTRAST-1. */
+@media (max-height: 30rem) {
+  .hero[data-align='center'][data-theme='light'] .scrim,
+  .hero[data-align='center'][data-theme='lighter'] .scrim {
+    background: var(--_scrim);
+  }
 }
 
 /* ---- Content ---- */

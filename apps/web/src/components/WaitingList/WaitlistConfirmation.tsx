@@ -122,7 +122,7 @@ export function WaitlistConfirmation({
         const config = tier ? TIER_CONFIG[tier] : undefined;
         return (
           <>
-            <div className={styles.positionCard}>
+            <div className={styles.positionCard} data-surface="light">
               <span className={styles.positionLabel}>
                 {config?.badge ? t(config.badge) : t('confirmation.positionIntro')}
               </span>
@@ -162,7 +162,7 @@ export function WaitlistConfirmation({
       ) : null}
 
       {/* Referral section */}
-      <div className={styles.referralSection}>
+      <div className={styles.referralSection} data-surface="light">
         <h3 className={styles.referralHeadline}>{t('confirmation.shareIntro')}</h3>
         <p className={styles.referralBenefit}>{t('confirmation.shareBenefit')}</p>
 

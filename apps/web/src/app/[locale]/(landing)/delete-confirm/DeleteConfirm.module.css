@@ -17,17 +17,17 @@
 
 .titleSuccess {
   composes: title;
-  color: var(--theme-status-success);
+  color: var(--text-success-accessible);
 }
 
 .titleExpired {
   composes: title;
-  color: var(--theme-status-warning);
+  color: var(--text-warning-accessible);
 }
 
 .titleError {
   composes: title;
-  color: var(--theme-status-error);
+  color: var(--text-error-accessible);
 }
 
 .bodyText {
@@ -41,8 +41,9 @@
 
 .confirmButton {
   padding: 14px 32px;
-  background-color: var(--theme-status-error);
-  color: var(--color-white, #fff);
+  /* A fill, not text: the accessible red (4.83:1 with white), never the dark-section tint. */
+  background-color: var(--color-error);
+  color: var(--color-white);
   border: none;
   border-radius: var(--radius-lg);
   font-size: var(--font-size-md);
