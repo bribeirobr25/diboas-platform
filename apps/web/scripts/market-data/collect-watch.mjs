@@ -9,8 +9,9 @@
  * 00:00 UTC of the current weekend. A run that started counts (blocked series fail that run
  * visibly on their own); none at all is the failure this catches.
  *
- *   RUNS_FILE=<gh run list JSON> node apps/web/scripts/market-data/collect-watch.mjs
- * Exits 0 when a collection ran, 1 (with a remedy) when none did.
+ *   RUNS_FILE=<gh run list JSON> node apps/web/scripts/market-data/collect-watch.mjs [--etf]
+ * Exits 0 when a collection ran, 1 (with a remedy) when none did. `--etf` watches the ETF
+ * collection instead (plan MP-5, Wednesday night).
  */
 import fs from 'node:fs';
 import { isDirectInvocation } from '../market-refresh/lib/invocation.mjs';
@@ -49,9 +50,54 @@ export function collectWatch({ runs, now }) {
   };
 }
 
+/** The ETF collection's final and fallback slots, as its run name shows them (plan MP-5 §3.5). */
+const ETF_SUMMARY_SLOTS = ['47 6 * * 2', '47 6 * * 3'];
+
+/**
+ * Did this week's ETF collection run? (plan MP-5 §3.5, COLLECT-WATCH-1's ETF job, Wednesday
+ * night.) It catches what the collection's own health check cannot see: the runs themselves
+ * dropped, or cancelled in the concurrency queue. A run that started counts, as for the store
+ * collection: its own failure is visible on its own run.
+ *
+ * @param {{ runs: { createdAt: string, event?: string, displayTitle?: string,
+ *   status?: string, conclusion?: string|null }[], now: Date }} io
+ * @returns {{ ok: boolean, reason: string }}
+ */
+export function etfCollectWatch({ runs, now }) {
+  const saturday = saturdayStartUtc(now).getTime();
+  const tuesday = saturday + 3 * 86_400_000;
+  const nothing = new Set(['cancelled', 'skipped', 'startup_failure']);
+  const started = runs.filter(
+    (r) =>
+      Date.parse(r.createdAt) >= saturday &&
+      (r.event == null || r.event === 'schedule') &&
+      !nothing.has(r.conclusion ?? '')
+  );
+  const summaryRun = started.find(
+    (r) =>
+      Date.parse(r.createdAt) >= tuesday &&
+      ETF_SUMMARY_SLOTS.some((slot) => (r.displayTitle ?? '').includes(`(${slot})`))
+  );
+  if (!started.length)
+    return {
+      ok: false,
+      reason: `no ETF collection ran since ${new Date(saturday).toISOString()}: GitHub most likely dropped this weekend's runs. CC reports it to the founder; nothing is dispatched (decision A-5), and this week's ETF reading is whatever a summary says, or absent.`,
+    };
+  if (!summaryRun)
+    return {
+      ok: false,
+      reason: `ETF collection: ${started.length} run(s) since Saturday, but no final or fallback run since ${new Date(tuesday).toISOString()}, so this week has no summary. CC reports it to the founder; nothing is dispatched (decision A-5).`,
+    };
+  return {
+    ok: true,
+    reason: `ETF collection: ${started.length} run(s) since Saturday, a summary run created ${summaryRun.createdAt} (${summaryRun.status ?? 'unknown'}/${summaryRun.conclusion ?? 'pending'})`,
+  };
+}
+
 if (isDirectInvocation(import.meta.url)) {
   const runs = JSON.parse(fs.readFileSync(process.env.RUNS_FILE ?? '', 'utf8'));
-  const { ok, reason } = collectWatch({ runs, now: new Date() });
+  const watch = process.argv.includes('--etf') ? etfCollectWatch : collectWatch;
+  const { ok, reason } = watch({ runs, now: new Date() });
   console.log(ok ? reason : `::error::${reason}`);
   process.exitCode = ok ? 0 : 1;
 }

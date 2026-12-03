@@ -79,7 +79,7 @@ jobs:
       # computed, the backstop enforces.
       - name: /market staleness backstop (blocks market changes only)
         env:
-          MARKET_PATHS: '^(apps/web/data/market/|apps/web/scripts/market-refresh/|apps/web/scripts/data-fetchers/|apps/web/src/lib/(market-data|analytics-sdk|market)/|apps/web/src/app/\[locale\]/\(landing\)/market/|apps/web/src/components/(Analytics|Market)/|apps/web/scripts/market-data/|\.github/workflows/market-(refresh|data|publish))'
+          MARKET_PATHS: '^(apps/web/data/market/|apps/web/scripts/market-refresh/|apps/web/scripts/data-fetchers/|apps/web/src/lib/(market-data|analytics-sdk|market)/|apps/web/src/app/\[locale\]/\(landing\)/market/|apps/web/src/components/(Analytics|Market)/|apps/web/scripts/market-data/|\.github/workflows/market-(refresh|data|publish|etf))'
         run: |
           set -uo pipefail
           if changed=$(git diff --no-renames --name-only HEAD^1 HEAD); then

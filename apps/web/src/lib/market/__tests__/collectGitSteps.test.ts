@@ -126,7 +126,8 @@ case "\${GIT_CONFIG_VALUE_0:-}" in "AUTHORIZATION: basic "*) exit 0 ;; *) exit 1
       for (const re of [
         /^git fetch .*AUTH:yes$/m,
         /^git rebase .*AUTH:yes$/m,
-        /^node .*commit-guard\.mjs --range .*AUTH:yes$/m,
+        // scoped away from the ETF collection's folder (plan MP-5), then the rebased range
+        /^node .*commit-guard\.mjs --except market\/etf\/ --range .*AUTH:yes$/m,
       ])
         expect(calls).toMatch(re);
       expect(calls.match(/^git push .*AUTH:yes$/gm)).toHaveLength(2);

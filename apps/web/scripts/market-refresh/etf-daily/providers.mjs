@@ -180,10 +180,19 @@ export function normalizeSosoValue(ticker, payload) {
  * @param {'cryptoetf' | 'sosovalue'} providerId
  * @param {{env: Record<string, string | undefined>,
  *   evidence: ReturnType<typeof import('./request.mjs').createEvidenceStore>,
- *   tickers: string[], fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>}} options
- * @returns {Promise<{rows: object[], problems: object[], evidence: object[]}>}
+ *   tickers: string[], fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>,
+ *   now?: () => Date}} options — `now` stamps each attempt's retrieval time (tests inject it)
+ * @returns {Promise<{rows: object[], problems: object[], evidence: object[],
+ *   groups: {evidence: object, rows: object[]}[]}>}
+ *   `groups` pairs each response's manifest row with the rows normalised from
+ *   THAT response, so a ledger row can carry its own response's attempt id,
+ *   hash and retrieval time (MP-5, 2026-12-03). `rows` and `evidence` are the
+ *   same data flattened.
  */
-export async function collectProvider(providerId, { env, evidence, tickers, fetchImpl, sleep }) {
+export async function collectProvider(
+  providerId,
+  { env, evidence, tickers, fetchImpl, sleep, now }
+) {
   const p = ETF_PROVIDERS[providerId];
   const key = env[p.keyEnv];
   if (!key) throw new Error(`${p.id}: ${p.keyEnv} is not set`);
@@ -197,15 +206,18 @@ export async function collectProvider(providerId, { env, evidence, tickers, fetc
       secrets: [key],
       fetchImpl,
       sleep,
+      ...(now ? { now } : {}),
     });
   const pace = sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   if (p.id === 'cryptoetf') {
     const { json, evidence: ev } = await request('/flows/btc/funds');
-    return { ...normalizeCryptoEtf(json), evidence: [ev] };
+    const n = normalizeCryptoEtf(json);
+    return { ...n, evidence: [ev], groups: [{ evidence: ev, rows: n.rows }] };
   }
   const rows = [];
   const problems = [];
   const ev = [];
+  const groups = [];
   for (const [i, t] of tickers.entries()) {
     if (i > 0) await pace(p.paceMs);
     let res;
@@ -223,6 +235,7 @@ export async function collectProvider(providerId, { env, evidence, tickers, fetc
     rows.push(...n.rows);
     problems.push(...n.problems);
     ev.push(res.evidence);
+    groups.push({ evidence: res.evidence, rows: n.rows });
   }
-  return { rows, problems, evidence: ev };
+  return { rows, problems, evidence: ev, groups };
 }

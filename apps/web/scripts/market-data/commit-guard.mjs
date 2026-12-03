@@ -17,11 +17,24 @@
  *     (M2; Eurostat's HICP) may also change lines (the publisher revises; the
  *     collector logs each change in revisions.jsonl);
  *   - M on `derived/**` (rebuilt in full from the stored days every run).
+ *   - the ETF collection's growing files (MP-5): `etf/ledger/<YYYY-MM>.jsonl`,
+ *     `etf/raw/manifest.jsonl` and `etf/runs.jsonl`, with ZERO deleted lines.
+ *     Everything else under `etf/` (response bodies, weekly summaries) may only
+ *     be added: a summary is never changed once written.
  * Refused: anything outside `market/`, any deletion, rename, copy or type
  * change, any other modification.
  *
- *   node commit-guard.mjs              (the index; run from the analytics checkout)
- *   node commit-guard.mjs --range A..B (a commit range)       exit 1 = refused
+ * SCOPES (MP-5): two collections write the same store and never the same files.
+ * `--only market/etf/` (the ETF collection) refuses anything outside that
+ * prefix; `--except market/etf/` (the store collection and its top-up) refuses
+ * anything under it.
+ *
+ *   node commit-guard.mjs [--only P | --except P]              (the index)
+ *   node commit-guard.mjs [--only P | --except P] --range A..B (each commit in the range)
+ *   exit 1 = refused, 2 = bad arguments
+ *
+ * A range is checked COMMIT BY COMMIT (MP-5): the combined change of two commits
+ * can hide one that removed lines and one that put them back.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -33,6 +46,11 @@ const GROWS = [
   /^market\/events\/[a-z0-9_]+\.distributions\.csv$/,
   /^market\/raw\/manifest\.jsonl$/,
   /^market\/revisions\.jsonl$/,
+  // the ETF collection (MP-5): the ledger split by month of retrieval, the evidence manifest
+  // and the run log
+  /^market\/etf\/ledger\/\d{4}-\d{2}\.jsonl$/,
+  /^market\/etf\/raw\/manifest\.jsonl$/,
+  /^market\/etf\/runs\.jsonl$/,
 ];
 // The series whose publisher revises past values (M2, Eurostat's HICP): the
 // catalogue is the one list; the collector logs each change in revisions.jsonl.
@@ -44,16 +62,25 @@ const REBUILT = /^market\/derived\//;
 // file and the reviewed records (the range-pass report and its reviews, 5.776).
 const HUMAN_ONLY = /^market\/checks\/(?:accepted-exceptions\.json|reviews\/)/;
 
+/** The one prefix a scope may name: a folder under `market/`, ending in `/`. */
+export const SCOPE_PREFIX = /^market\/[a-z0-9_-]+\/$/;
+
 /**
  * @param {{status:string, path:string}[]} changes from `git diff --cached --name-status`
  * @param {Map<string, {added:number, deleted:number}>} numstat by path
+ * @param {{only?: string, except?: string}} [scope] — a prefix this writer must stay inside
+ *   (`only`) or must never touch (`except`)
  * @returns {string[]} reasons the commit is refused (empty = allowed)
  */
-export function evaluateStaged(changes, numstat) {
+export function evaluateStaged(changes, numstat, scope = {}) {
   const refused = [];
   for (const { status, path } of changes) {
     const kind = status[0];
-    if (!path.startsWith('market/')) refused.push(`${path}: outside market/`);
+    if (scope.only && !path.startsWith(scope.only))
+      refused.push(`${path}: outside ${scope.only}, which is all this collection writes`);
+    else if (scope.except && path.startsWith(scope.except))
+      refused.push(`${path}: under ${scope.except}, which another collection writes`);
+    else if (!path.startsWith('market/')) refused.push(`${path}: outside market/`);
     else if (HUMAN_ONLY.test(path))
       refused.push(`${path}: only a reviewed PR changes the exceptions or the review records`);
     else if (kind === 'A') continue;
@@ -98,22 +125,60 @@ export function parseNumstat(z) {
   return m;
 }
 
+/**
+ * Read the command line. Returns the scope and the range, or an error.
+ *
+ * @param {string[]} argv
+ * @returns {{scope: {only?: string, except?: string}, range: string | null} | {error: string}}
+ */
+export function parseArgs(argv) {
+  const scope = {};
+  let range = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const flag = argv[i];
+    const value = argv[i + 1];
+    if (flag === '--range') {
+      if (!/^[\w./-]+\.\.[\w./-]+$/.test(value ?? '')) return { error: '--range must be A..B' };
+      range = value;
+    } else if (flag === '--only' || flag === '--except') {
+      if (!SCOPE_PREFIX.test(value ?? '')) return { error: `${flag} must name a market/ folder` };
+      scope[flag.slice(2)] = value;
+    } else return { error: `unknown argument ${flag}` };
+    i += 1;
+  }
+  if (scope.only && scope.except) return { error: 'use --only or --except, not both' };
+  return { scope, range };
+}
+
 if (isDirectInvocation(import.meta.url)) {
   const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
-  // Default: the index. `--range A..B`: a commit range (after a rebase, the
-  // rebased data commit is re-checked against the branch it now sits on).
-  const i = process.argv.indexOf('--range');
-  const what = i > 0 ? [process.argv[i + 1]] : ['--cached'];
-  if (i > 0 && !/^[\w./-]+\.\.[\w./-]+$/.test(what[0] ?? '')) {
-    console.error('--range must be A..B');
+  const args = parseArgs(process.argv.slice(2));
+  if ('error' in args) {
+    console.error(args.error);
     process.exit(2);
   }
-  const changes = parseNameStatus(git('diff', ...what, '--name-status', '--no-renames', '-z'));
-  const numstat = parseNumstat(git('diff', ...what, '--numstat', '--no-renames', '-z'));
-  const refused = evaluateStaged(changes, numstat);
+  // Default: the index. `--range A..B`: each commit of the range on its own (after a rebase,
+  // the rebased data commits are re-checked against the branch they now sit on).
+  const targets = args.range
+    ? git('rev-list', '--reverse', args.range)
+        .split('\n')
+        .filter(Boolean)
+        .map((c) => [`${c}^`, c])
+    : [['--cached']];
+  const refused = [];
+  let paths = 0;
+  for (const what of targets) {
+    const changes = parseNameStatus(git('diff', ...what, '--name-status', '--no-renames', '-z'));
+    const numstat = parseNumstat(git('diff', ...what, '--numstat', '--no-renames', '-z'));
+    paths += changes.length;
+    refused.push(...evaluateStaged(changes, numstat, args.scope));
+  }
   if (refused.length) {
     console.error(`REFUSED (${refused.length}):\n  ${refused.slice(0, 40).join('\n  ')}`);
     process.exit(1);
   }
-  console.log(`commit guard: ${changes.length} staged path(s), all append-only under market/`);
+  const where = args.scope.only ?? 'market/';
+  console.log(
+    `commit guard: ${paths} path(s) in ${args.range ? `${targets.length} commit(s)` : 'the index'}, all append-only under ${where}`
+  );
 }

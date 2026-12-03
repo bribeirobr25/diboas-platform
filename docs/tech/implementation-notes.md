@@ -1307,6 +1307,16 @@ pinned by a test that was watched failing.
   is the catalogue's `revisable` flag, not a second list. Only a run from `main` writes the store's
   `main`.
 
+- **The weekly ETF collection (plan MP-5, gate `ETF-COLLECT-1`) owns `market/etf/` in the store, and the store collection never writes it.** `market-etf-collect.yml` pulls both providers four times each weekend, then on Tuesday pulls once more and writes the week's summary; Wednesday's fallback only writes a summary when the week has none, or the newest one waited on fund-days still settling. Keep:
+  - **Commit A before the summary.** The pull is committed and pushed first, and the summary records that pushed commit (`ledger_commit`) and its ledger tree. A rebase may rewrite only the summary's own commit. Never compute the summary from an unpushed tree.
+  - **The cutoff is the summary's own instant, capped at 23:59:59.999 UTC on the Tuesday after the reference Friday;** a summary asked for earlier is refused. GitHub starts these schedules hours late, so a Wednesday run gets the cap and its own late pull does not count.
+  - **One folder per writer.** `etf-commit.sh` stages `market/etf` only and guards with `--only market/etf/`; the store collection guards with `--except market/etf/`. Both re-guard a rebased range commit by commit.
+  - **The summary is an allow-list of aggregates** (`etf-summary.mjs` `buildSummary`): the weekly refresh will read it from MP-12, and that run's log is public. Fund-level flags and problems are reduced to counts; never copy a fund, ticker or per-fund value into it.
+  - **The public log.** Steps print counts, statuses and fixed kinds; the collector's top-level handler prints only the error class (a JSON parse error quotes its input). No artifact, no step summary, no `set -x`. The provider keys live only in the pull step, the store token only in the clone and commit steps, and the collector never runs git.
+  - **No manual trigger** (decision A-5). A missed weekend shows on Wednesday night (`COLLECT-WATCH-1`'s ETF job, which matches the final and fallback slots by the run name); CC reports it and dispatches nothing.
+  - **Use `git rev-parse --verify --quiet` to read a path at a commit:** without it a missing path is printed back on stdout, which broke the week with no ledger yet in testing.
+  - The exchange calendar's runway check runs last and fails the run with under 120 days of coverage left: extend `etf-daily/calendar.mjs` before September 2028.
+
 ## Website rate limiter (`apps/web/src/lib/security/rateLimiter.ts`, P15 B1b, 2026-12-03 — do not regress)
 
 - **A timed-out answer is not an answer.** `@upstash/ratelimit` answers `{ success: true, limit: 0, reason: 'timeout' }` when Redis is slow. Every website limiter sets `timeout: RATE_LIMIT_TIMEOUT_MS` (1000), detects a timeout by `reason` (never by `limit === 0`, which a real policy can carry), and then falls back: the general limiter to its in-memory window, the email and Sentry-tunnel limiters to a refusal in production (`reason: 'unavailable'`, reset 10 s ahead from the current whole second).

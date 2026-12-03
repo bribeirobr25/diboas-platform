@@ -281,6 +281,10 @@ describe('the 14-day staleness backstop is scoped to market (5.468)', () => {
       'apps/web/scripts/market-data/catalogue.mjs',
       '.github/workflows/market-data-collect.yml',
       '.github/workflows/market-publish-drift.yml',
+      // plan MP-5: the ETF collection and the rules it writes the store with
+      '.github/workflows/market-etf-collect.yml',
+      'apps/web/scripts/market-data/etf-collect.mjs',
+      'apps/web/scripts/market-refresh/etf-daily/window.mjs',
     ])
       expect(re.test(p), p).toBe(true);
     // a here-string: a pipe with pipefail turned the backstop off on a long list
