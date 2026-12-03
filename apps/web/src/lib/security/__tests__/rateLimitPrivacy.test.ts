@@ -106,11 +106,15 @@ describe('every website limiter has the timeout and every Redis client the abort
   const LIMITER_FILE = join(WEB, 'src/lib/security/rateLimiter.ts');
 
   it('should import the Upstash packages only in rateLimiter.ts when scanning all of apps/web', () => {
-    const importers = everyWebFile.filter((file) =>
-      /(from\s*|import\(\s*|require\(\s*)['"]@upstash\/(ratelimit|redis)/.test(
-        stripComments(readFileSync(file, 'utf8'))
-      )
-    );
+    // Only files whose raw text names the scope are parsed: an import needs the literal
+    // `@upstash`, and parsing every file of apps/web timed out under coverage (as 5.1103).
+    const importers = everyWebFile.filter((file) => {
+      const raw = readFileSync(file, 'utf8');
+      return (
+        raw.includes('@upstash') &&
+        /(from\s*|import\(\s*|require\(\s*)['"]@upstash\/(ratelimit|redis)/.test(stripComments(raw))
+      );
+    });
     expect(importers).toEqual([LIMITER_FILE]);
   });
 
