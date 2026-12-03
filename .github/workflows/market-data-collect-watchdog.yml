@@ -9,7 +9,10 @@ name: Market data collection watchdog (COLLECT-WATCH-1)
 
 on:
   schedule:
-    - cron: '0 23 * * 0'
+    - cron: '0 23 * * 0' # the store's Saturday collection
+    # Wednesday 23:00 UTC: the ETF collection (plan MP-5 §3.5). Its final run is due Tuesday
+    # 06:47 and its fallback Wednesday 06:47; both have started up to a day late here.
+    - cron: '0 23 * * 3'
   workflow_dispatch: {}
 
 permissions:
@@ -18,6 +21,7 @@ permissions:
 
 jobs:
   assert-collection-ran:
+    if: github.event.schedule != '0 23 * * 3'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -35,3 +39,26 @@ jobs:
           gh run list --repo "$GITHUB_REPOSITORY" --workflow market-data-collect.yml --branch main \
             --limit 10 --json createdAt,event,status,conclusion > "$RUNNER_TEMP/collect-runs.json"
           RUNS_FILE="$RUNNER_TEMP/collect-runs.json" node apps/web/scripts/market-data/collect-watch.mjs
+
+  # The ETF collection (plan MP-5): a run since Saturday, and a final or fallback run since
+  # Tuesday 00:00 UTC. A failure is reported to the founder; nothing is dispatched (A-5).
+  assert-etf-collection-ran:
+    # its own schedule only: run by hand before Tuesday it would fail for a week not yet due
+    if: github.event.schedule == '0 23 * * 3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Assert this week's ETF collection ran
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow market-etf-collect.yml --branch main \
+            --limit 20 --json createdAt,event,displayTitle,status,conclusion > "$RUNNER_TEMP/etf-runs.json"
+          RUNS_FILE="$RUNNER_TEMP/etf-runs.json" node apps/web/scripts/market-data/collect-watch.mjs --etf

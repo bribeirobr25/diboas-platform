@@ -1,0 +1,269 @@
+# Market ETF collection (plan MP-5, ETF E2; gate ETF-COLLECT-1).
+#
+# Pulls the two providers' daily per-fund flows of the US spot-Bitcoin ETFs a few times each
+# weekend into the PRIVATE store bribeirobr25/diboas-analytics under `market/etf/` only, and
+# once a week writes an aggregate-only summary that the weekly refresh will read from MP-12.
+# Plan: diboas-docs `lanes/market/plans/MARKET_MP5_ETF_WEEKLY_COLLECTION_PLAN_2026-12-03.md`.
+#
+# PUBLIC LOG: this repository's Actions logs are public. Steps print counts, statuses and fixed
+# kinds only; there is no artifact, no step summary and no `set -x`.
+# SECRETS: the provider keys are repository secrets (founder 2026-12-03) and appear in the pull
+# step's env only; the store's writer token (environment `market-data`, main only) appears in
+# the clone and commit steps only. The collector never runs git.
+# NO MANUAL TRIGGER: CC never dispatches a collection (decision A-5); store writes happen only
+# on schedule from main, or from the weekly refresh's call once MP-12 adds it.
+
+name: Market ETF collection
+# A called run carries its CALLER's github context (its schedule too), so the input decides first.
+run-name: Market ETF collection (${{ inputs.mode && format('call {0}', inputs.mode) || github.event.schedule }})
+
+on:
+  schedule:
+    # Starting slots (UTC); GitHub starts them hours late here. Reset after two weekends.
+    - cron: '41 22 * * 6' # P1 pull, Saturday night
+    - cron: '41 5 * * 1' # P2 pull, Monday early
+    - cron: '41 11 * * 1' # P3 pull, Monday midday
+    - cron: '41 23 * * 1' # P4 pull, Monday night
+    - cron: '47 6 * * 2' # F final: a pull, then the summary
+    - cron: '47 6 * * 3' # F' fallback: the summary only, when the week still needs one
+  workflow_call:
+    inputs:
+      mode:
+        description: 'final (a pull, then the summary) or fallback (the summary only)'
+        type: string
+        required: true
+    # A called workflow receives only the secrets its caller passes by name (register 5.1030):
+    # each is required, so a caller that forgets one fails at the call. Never `inherit`.
+    secrets:
+      MARKET_DATA_TOKEN:
+        required: true
+      CRYPTOETF_API_KEY:
+        required: true
+      SOSOVALUE_API_KEY:
+        required: true
+    outputs:
+      status:
+        description: 'complete | partial | failed'
+        value: ${{ jobs.collect.outputs.status }}
+      summary_path:
+        description: 'The summary this run wrote (empty: none)'
+        value: ${{ jobs.collect.outputs.summary_path }}
+      ledger_commit:
+        description: 'The store commit the summary read'
+        value: ${{ jobs.collect.outputs.ledger_commit }}
+      eligible:
+        description: 'true when a provider window was eligible'
+        value: ${{ jobs.collect.outputs.eligible }}
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    # The pull is bounded at about 11 min (its 9-min budget, step limit 13); the rest is git.
+    timeout-minutes: 30
+    # One ETF run at a time; the store collection has its own group and never writes market/etf/.
+    # queue: max keeps every waiting run: by default GitHub cancels an older PENDING run when a
+    # newer one arrives, and late-starting schedules can arrive together (audit 3, 2026-12-03).
+    concurrency:
+      group: market-etf-collect
+      cancel-in-progress: false
+      queue: max
+    # The writer token lives in `market-data`, which only main may use (STORE-ENV-1).
+    environment: market-data
+    outputs:
+      status: ${{ steps.report.outputs.status }}
+      summary_path: ${{ steps.report.outputs.summary_path }}
+      ledger_commit: ${{ steps.report.outputs.ledger_commit }}
+      eligible: ${{ steps.report.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Decide the mode
+        id: mode
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          IN_MODE: ${{ inputs.mode }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          # A call first: a called run sees its CALLER's schedule (GitHub's github context belongs
+          # to the caller), so the schedule decides only when no input was given.
+          if [ -n "${IN_MODE:-}" ]; then
+            mode="$IN_MODE"; slot=call
+          else
+            case "${SCHEDULE:-}" in
+              '41 22 * * 6' | '41 5 * * 1' | '41 11 * * 1' | '41 23 * * 1') mode=pull; slot="$SCHEDULE" ;;
+              '47 6 * * 2') mode=final; slot="$SCHEDULE" ;;
+              '47 6 * * 3') mode=fallback; slot="$SCHEDULE" ;;
+              *) echo "refusing: no input and an unknown schedule"; exit 1 ;;
+            esac
+          fi
+          [[ "$mode" =~ ^(pull|final|fallback)$ ]] || { echo "refusing mode"; exit 1; }
+          [[ "$slot" != call || "$mode" != pull ]] || { echo "refusing: a call runs final or fallback"; exit 1; }
+          # Only reviewed code writes the store's main.
+          [[ "$REF" == "refs/heads/main" ]] || { echo "refusing: only a run from main writes the store"; exit 1; }
+          { echo "mode=$mode"; echo "slot=$slot"; } >> "$GITHUB_OUTPUT"
+          echo "mode: $mode (slot: $slot)"
+
+      - name: Check out diboas-analytics
+        id: analytics
+        env:
+          TOKEN: ${{ secrets.MARKET_DATA_TOKEN }}
+        run: |
+          set -euo pipefail
+          source apps/web/scripts/market-data/git-auth.sh
+          git clone --quiet --filter=blob:none "https://github.com/bribeirobr25/diboas-analytics.git" analytics
+          [ -d analytics/market ] || { echo "refusing: the store has no market/ folder"; exit 1; }
+
+      - name: Record the start
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+          SLOT: ${{ steps.mode.outputs.slot }}
+        run: |
+          set -euo pipefail
+          node apps/web/scripts/market-data/etf-collect.mjs --start --store analytics/market \
+            --mode "$MODE" --slot "$SLOT" --run-id "$GITHUB_RUN_ID"
+
+      - name: Pull both providers
+        id: pull
+        if: steps.mode.outputs.mode != 'fallback'
+        timeout-minutes: 13
+        env:
+          CRYPTOETF_API_KEY: ${{ secrets.CRYPTOETF_API_KEY }}
+          SOSOVALUE_API_KEY: ${{ secrets.SOSOVALUE_API_KEY }}
+        run: |
+          # 0 both recorded the whole universe, 1 short but some rows, 3 no rows or storage
+          # failed: what was written is committed in all three (each provider's rows are written
+          # as it finishes). 2 is bad arguments.
+          set +e -u -o pipefail
+          node apps/web/scripts/market-data/etf-collect.mjs --pull --store analytics/market \
+            --run-id "$GITHUB_RUN_ID"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -ne 2 ] || exit 2
+          exit 0
+
+      # Commit A: pushed BEFORE the summary is computed, so the summary pins a commit on main.
+      # Runs even when the pull failed or timed out, so the evidence written so far is kept.
+      - name: Commit the pull
+        id: ledger
+        if: always() && steps.analytics.outcome == 'success'
+        env:
+          TOKEN: ${{ secrets.MARKET_DATA_TOKEN }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -euo pipefail
+          source apps/web/scripts/market-data/git-auth.sh
+          cd analytics
+          out="$(bash ../apps/web/scripts/market-data/etf-commit.sh "data(etf): ${MODE} $(date -u +%F)")" \
+            || { echo "$out"; exit 1; }
+          echo "$out" | sed '/^pushed=/d'
+          sha="$(echo "$out" | sed -n 's/^pushed=//p')"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "refusing: no pushed commit"; exit 1; }
+          git checkout --quiet "$sha"
+          # --verify --quiet: without it, a missing path is echoed back on stdout before the error.
+          # No ledger yet (both providers failed, or a fallback in week one): the empty tree.
+          tree="$(git rev-parse --verify --quiet "$sha:market/etf/ledger" || git hash-object -t tree /dev/null)"
+          [[ "$tree" =~ ^[0-9a-f]{40}$ ]] || { echo "refusing: no ledger tree"; exit 1; }
+          { echo "commit=$sha"; echo "tree=$tree"; } >> "$GITHUB_OUTPUT"
+
+      - name: Compute the weekly summary
+        id: summary
+        if: always() && steps.ledger.outcome == 'success' && steps.mode.outputs.mode != 'pull'
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+          LEDGER_COMMIT: ${{ steps.ledger.outputs.commit }}
+          LEDGER_TREE: ${{ steps.ledger.outputs.tree }}
+        run: |
+          set -euo pipefail
+          args=(--summary --store analytics/market --run-id "$GITHUB_RUN_ID" --ledger-commit "$LEDGER_COMMIT" --ledger-tree "$LEDGER_TREE")
+          [ "$MODE" = "fallback" ] && args+=(--fallback)
+          out="$(node apps/web/scripts/market-data/etf-collect.mjs "${args[@]}")" || { echo "$out"; exit 1; }
+          echo "$out" | sed -E '/^(summary_path|eligible)=/d'
+          path="$(echo "$out" | sed -n 's/^summary_path=//p')"
+          eligible="$(echo "$out" | sed -n 's/^eligible=//p')"
+          [[ -z "$path" || "$path" =~ ^market/etf/summary/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9T.Z-]+\.json$ ]] || { echo "refusing summary path"; exit 1; }
+          [[ -z "$eligible" || "$eligible" =~ ^(true|false)$ ]] || { echo "refusing eligible value"; exit 1; }
+          { echo "path=$path"; echo "eligible=$eligible"; } >> "$GITHUB_OUTPUT"
+
+      # Commit B: the summary (and, for the fallback, its run row). A rebase can rewrite this
+      # commit, never commit A, which is already on main.
+      - name: Commit the summary
+        id: publish
+        if: always() && steps.summary.outcome == 'success'
+        env:
+          TOKEN: ${{ secrets.MARKET_DATA_TOKEN }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -euo pipefail
+          source apps/web/scripts/market-data/git-auth.sh
+          cd analytics
+          git checkout --quiet -B etf-summary
+          bash ../apps/web/scripts/market-data/etf-commit.sh "data(etf): summary $(date -u +%F) (${MODE})" | sed '/^pushed=/d'
+
+      # The summary and the pull are reported apart: a final run whose own pull failed can still
+      # have published a summary from the weekend's pulls, and the caller must get its path.
+      - name: Report
+        id: report
+        if: always()
+        env:
+          PULL: ${{ steps.pull.outputs.code }}
+          MODE: ${{ steps.mode.outputs.mode }}
+          LEDGER: ${{ steps.ledger.outcome }}
+          SUMMARY: ${{ steps.summary.outcome }}
+          PUBLISH: ${{ steps.publish.outcome }}
+          SUMMARY_PATH: ${{ steps.summary.outputs.path }}
+          ELIGIBLE: ${{ steps.summary.outputs.eligible }}
+          LEDGER_COMMIT: ${{ steps.ledger.outputs.commit }}
+        run: |
+          set -uo pipefail
+          # the summary: published, or none
+          [ "$PUBLISH" = "success" ] || SUMMARY_PATH=''
+          [[ "$SUMMARY_PATH" =~ ^(market/etf/summary/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9T.Z-]+\.json)?$ ]] || SUMMARY_PATH=''
+          [[ -n "$SUMMARY_PATH" && "$ELIGIBLE" =~ ^(true|false)$ ]] || ELIGIBLE=''
+          [[ "$LEDGER_COMMIT" =~ ^([0-9a-f]{40})?$ ]] || LEDGER_COMMIT=''
+          # the run: its commits, its summary step and its pull
+          if [ "$LEDGER" != "success" ]; then status=failed
+          elif [ "$MODE" != "pull" ] && { [ "$SUMMARY" != "success" ] || [ "$PUBLISH" != "success" ]; }; then status=failed
+          elif [ "$MODE" = "fallback" ] || [ "${PULL:-}" = "0" ]; then status=complete
+          elif [ "${PULL:-}" = "1" ]; then status=partial
+          else status=failed; fi
+          { echo "status=$status"; echo "summary_path=$SUMMARY_PATH"; echo "eligible=$ELIGIBLE"; echo "ledger_commit=$LEDGER_COMMIT"; } >> "$GITHUB_OUTPUT"
+          echo "ETF collection: $status (mode $MODE, summary ${SUMMARY_PATH:-none})"
+
+      - name: Health of the week's collection
+        if: always() && steps.publish.outcome == 'success' && steps.summary.outputs.path != ''
+        env:
+          SUMMARY_PATH: ${{ steps.summary.outputs.path }}
+        run: |
+          set -euo pipefail
+          node apps/web/scripts/market-data/etf-collect.mjs --health --summary-file "analytics/${SUMMARY_PATH}" \
+            || { echo "::error::ETF collection: too few pulls before the cutoff this week (see the counts above)."; exit 1; }
+
+      - name: Fail unless both providers recorded
+        if: always() && steps.mode.outputs.mode != 'fallback'
+        env:
+          CODE: ${{ steps.pull.outputs.code }}
+          OUTCOME: ${{ steps.pull.outcome }}
+        run: |
+          if [ "$OUTCOME" = "success" ] && [ "$CODE" = "0" ]; then exit 0; fi
+          echo "::error::ETF collection: pull outcome ${OUTCOME}, exit code ${CODE:-none}. What was collected is committed."
+          exit 1
+
+      # Last, after everything is stored: from September 2028 data is still collected and the run
+      # turns red until the exchange calendar is extended.
+      - name: Exchange calendar runway
+        if: always()
+        run: node apps/web/scripts/market-data/etf-collect.mjs --runway
+
+      - name: Delete the store clone
+        if: always()
+        run: rm -rf analytics
