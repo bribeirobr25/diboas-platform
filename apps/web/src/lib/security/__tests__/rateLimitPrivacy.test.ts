@@ -25,8 +25,13 @@ function sourceFiles(dir: string): string[] {
 
 /** Every `new Ratelimit({ … })` with the text of its options object. */
 export function limiterOptions(code: string): string[] {
+  return constructorOptions(code, 'Ratelimit');
+}
+
+/** Every `new <ctor>({ … })` with the text of its options object. */
+export function constructorOptions(code: string, ctor: string): string[] {
   const out: string[] = [];
-  for (const m of code.matchAll(/new\s+Ratelimit\s*\(\s*\{/g)) {
+  for (const m of code.matchAll(new RegExp(`new\\s+${ctor}\\s*\\(\\s*\\{`, 'g'))) {
     let depth = 0;
     let i = m.index! + m[0].length - 1;
     const start = i;
@@ -62,6 +67,105 @@ describe('rate limiting stores no visitor IPs for analytics (5.937)', () => {
     ['analytics: false', '{ redis, limiter: x, analytics: false, prefix: p }', false],
   ])('should judge %s', (_label, options, isUnsafe) => {
     expect(unsafe(limiterOptions(`new Ratelimit(${options})`)[0])).toBe(isUnsafe);
+  });
+});
+
+/**
+ * RL-TIMEOUT-1, source half (P15 B1b, 5.1085): every website limiter waits
+ * `RATE_LIMIT_TIMEOUT_MS`, not the library's 5000 ms fail-open, and every website Redis client
+ * aborts each request with the FUNCTION form of the signal (a fixed signal aborts once and then
+ * fails every later request). The sandbox's market limiter sets the timeout and no abort
+ * (registered as a similar case), so this scan reads apps/web.
+ */
+describe('every website limiter has the timeout and every Redis client the abort (RL-TIMEOUT-1)', () => {
+  const web = sourceFiles(join(REPO, 'apps/web/src')).map((file) => ({
+    file,
+    code: stripComments(readFileSync(file, 'utf8')),
+  }));
+  const limiters = web.flatMap(({ file, code }) =>
+    constructorOptions(code, 'Ratelimit').map((o) => ({ file, o }))
+  );
+  const clients = web.flatMap(({ file, code }) =>
+    constructorOptions(code, 'Redis').map((o) => ({ file, o }))
+  );
+  const timed = (o: string) =>
+    /\btimeout\s*:\s*RATE_LIMIT_TIMEOUT_MS\s*[,}]/.test(o) && !/\.\.\./.test(o);
+  const aborted = (o: string) =>
+    /\bsignal\s*:\s*\(\s*\)\s*=>\s*AbortSignal\.timeout\(\s*REDIS_REQUEST_ABORT_MS\s*\)\s*[,}]/.test(
+      o
+    ) && !/\.\.\./.test(o);
+
+  // Every file of the website, not only src: middleware, config and scripts too.
+  const WEB = join(REPO, 'apps/web');
+  const everyWebFile = [
+    ...readdirSync(WEB)
+      .filter((f) => /\.(ts|tsx|mjs|js)$/.test(f))
+      .map((f) => join(WEB, f)),
+    ...['src', 'scripts'].flatMap((d) => sourceFiles(join(WEB, d))),
+  ];
+  const LIMITER_FILE = join(WEB, 'src/lib/security/rateLimiter.ts');
+
+  it('should import the Upstash packages only in rateLimiter.ts when scanning all of apps/web', () => {
+    // Only files whose raw text names the scope are parsed: an import needs the literal
+    // `@upstash`, and parsing every file of apps/web timed out under coverage (as 5.1103).
+    const importers = everyWebFile.filter((file) => {
+      const raw = readFileSync(file, 'utf8');
+      return (
+        raw.includes('@upstash') &&
+        /(from\s*|import\(\s*|require\(\s*)['"]@upstash\/(ratelimit|redis)/.test(stripComments(raw))
+      );
+    });
+    expect(importers).toEqual([LIMITER_FILE]);
+  });
+
+  it('should see every construction (inline options, no fromEnv, exact counts) when reading rateLimiter.ts', () => {
+    const code = stripComments(readFileSync(LIMITER_FILE, 'utf8'));
+    expect(code.match(/new\s+Ratelimit\s*\(/g)?.length).toBe(
+      constructorOptions(code, 'Ratelimit').length
+    );
+    expect(code.match(/new\s+Redis\s*\(/g)?.length).toBe(constructorOptions(code, 'Redis').length);
+    expect(code).not.toMatch(/\bfromEnv\b/);
+    expect(code).toMatch(/import\s*\{\s*Ratelimit\s*\}\s*from\s*'@upstash\/ratelimit'/);
+    expect(code).toMatch(/import\s*\{\s*Redis\s*\}\s*from\s*'@upstash\/redis'/);
+    expect(constructorOptions(code, 'Ratelimit')).toHaveLength(3);
+    expect(constructorOptions(code, 'Redis')).toHaveLength(2);
+  });
+
+  it('should find the three limiters and the two Redis clients (the scan is not vacuous)', () => {
+    expect(limiters.length).toBeGreaterThanOrEqual(3);
+    expect(clients.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('should give every limiter timeout: RATE_LIMIT_TIMEOUT_MS', () => {
+    expect(limiters.filter(({ o }) => !timed(o)).map(({ file }) => file)).toEqual([]);
+  });
+
+  it('should give every Redis client the function-form abort signal', () => {
+    expect(clients.filter(({ o }) => !aborted(o)).map(({ file }) => file)).toEqual([]);
+  });
+
+  it.each([
+    ['the timeout', '{ redis, analytics: false, timeout: RATE_LIMIT_TIMEOUT_MS }', true],
+    ['no timeout (the library default)', '{ redis, analytics: false }', false],
+    ['a literal timeout', '{ redis, timeout: 5000 }', false],
+  ])('should judge a limiter with %s', (_label, options, ok) => {
+    expect(timed(constructorOptions(`new Ratelimit(${options})`, 'Ratelimit')[0])).toBe(ok);
+  });
+
+  it.each([
+    [
+      'the function form',
+      '{ url, token, signal: () => AbortSignal.timeout(REDIS_REQUEST_ABORT_MS) }',
+      true,
+    ],
+    [
+      'a fixed signal',
+      '{ url, token, signal: AbortSignal.timeout(REDIS_REQUEST_ABORT_MS) }',
+      false,
+    ],
+    ['no signal', '{ url, token }', false],
+  ])('should judge a Redis client with %s', (_label, options, ok) => {
+    expect(aborted(constructorOptions(`new Redis(${options})`, 'Redis')[0])).toBe(ok);
   });
 });
 

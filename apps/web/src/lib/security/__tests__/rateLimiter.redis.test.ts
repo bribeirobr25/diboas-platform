@@ -288,7 +288,7 @@ describe('rateLimiter — Redis and production paths', () => {
       expect(result).toEqual(expect.objectContaining({ success: true, remaining: 4, limit: 5 }));
       expect(Logger.error).toHaveBeenCalledWith(
         '[RateLimiter] Redis rate limit failed, using in-memory fallback',
-        { error: 'socket closed' }
+        { reason: 'unreachable', error: 'socket closed' }
       );
       expect(state.emit).toHaveBeenCalledWith(
         'application:error',
@@ -335,17 +335,21 @@ describe('rateLimiter — Redis and production paths', () => {
       state.isProduction = true;
       const { checkOutboundEmailRateLimit, checkMonitoringTunnelRateLimit } = await importFresh();
 
+      // Unavailable, not over the limit: a short reset (P15 B1b), so a refused Sentry tunnel
+      // blinds the browser SDK for seconds, not a whole window.
       expect(await checkOutboundEmailRateLimit('hash-1')).toEqual({
         success: false,
         limit: 2,
         remaining: 0,
-        reset: Math.ceil((FIXED_NOW.getTime() + 5 * 60 * 1000) / 1000),
+        reset: Math.ceil(FIXED_NOW.getTime() / 1000) + 10,
+        reason: 'unavailable',
       });
       expect(await checkMonitoringTunnelRateLimit('198.51.100.1')).toEqual({
         success: false,
         limit: 1000,
         remaining: 0,
-        reset: Math.ceil((FIXED_NOW.getTime() + 60 * 1000) / 1000),
+        reset: Math.ceil(FIXED_NOW.getTime() / 1000) + 10,
+        reason: 'unavailable',
       });
     });
 
@@ -375,9 +379,10 @@ describe('rateLimiter — Redis and production paths', () => {
 
       expect(result.success).toBe(false);
       expect(result.limit).toBe(1000);
+      expect(result.reason).toBe('unavailable');
       expect(Logger.error).toHaveBeenCalledWith(
         "[RateLimiter] Dedicated limiter 'monitoring:tunnel:' failed",
-        { error: 'ETIMEDOUT' }
+        { reason: 'unreachable', error: 'ETIMEDOUT' }
       );
     });
 
@@ -413,6 +418,7 @@ describe('rateLimiter — Redis and production paths', () => {
         redis: expect.anything(),
         limiter: 'sliding:2:300000ms',
         analytics: false,
+        timeout: 1000,
         prefix: 'signup:email:',
       });
     });
@@ -429,7 +435,7 @@ describe('rateLimiter — Redis and production paths', () => {
       expect([first.success, second.success, third.success]).toEqual([true, true, false]);
       expect(Logger.error).toHaveBeenCalledWith(
         "[RateLimiter] Dedicated limiter 'signup:email:' failed",
-        { error: 'raw redis failure' }
+        { reason: 'unreachable', error: 'raw redis failure' }
       );
     });
 

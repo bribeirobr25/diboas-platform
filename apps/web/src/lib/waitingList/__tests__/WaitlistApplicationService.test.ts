@@ -313,6 +313,33 @@ describe('WaitlistApplicationService.confirmDeletion', () => {
     );
   });
 
+  // P15 B1b (5.1085): the skip log names the real cause, so a slow Redis is not read as abuse.
+  it.each([
+    [
+      'the limiter is unavailable',
+      { success: false, limit: 2, remaining: 0, reset: 1, reason: 'unavailable' as const },
+      '[Email] Rate limiter unavailable — skipping send',
+    ],
+    [
+      'the address reached its limit',
+      { success: false, limit: 2, remaining: 0, reset: 1 },
+      '[Email] Per-address rate limit hit — skipping send',
+    ],
+  ])('should skip the email and log the cause when %s', async (_label, refusal, message) => {
+    (rateLimiter.checkOutboundEmailRateLimit as Mock).mockResolvedValueOnce(refusal);
+    const { Logger } = await import('@/lib/monitoring/Logger');
+
+    expect(await service.confirmDeletion({ token: 'valid-token' })).toEqual({
+      ok: true,
+      deleted: true,
+    });
+    expect(emailModule.sendEmailAsync).not.toHaveBeenCalled();
+    expect(Logger.warn).toHaveBeenCalledWith(
+      message,
+      expect.objectContaining({ template: 'deletion-complete' })
+    );
+  });
+
   it('should answer deleted=false with no completion effects when the person had no entry', async () => {
     erasure.consumeAndErase.mockResolvedValue({ ...ERASED, entryId: null });
     (store.getByEmail as Mock).mockResolvedValue(undefined);

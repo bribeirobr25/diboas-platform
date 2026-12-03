@@ -25,8 +25,12 @@
  *   - **Permissive per-IP rate limit (F9, 2026-06-02): 1000/min** via
  *     `checkMonitoringTunnelRateLimit` — high enough never to block legitimate
  *     Sentry bursts (~40× the SDK's ~25/min/session rate), low enough to cap a
- *     single-source billing-amplification flood. Returns 429 + `Retry-After`
- *     so the SDK's offline buffer re-delivers later.
+ *     single-source billing-amplification flood. Returns 429 + `Retry-After`.
+ *     The browser SDK does not buffer (no offline transport is configured): it
+ *     drops every envelope until `Retry-After`. A limiter that cannot ask Redis
+ *     (Upstash absent, or slower than 1 s) refuses with `Retry-After: 10` (P15 B1b).
+ *     Session Replay stops recording for the rest of the page session on any
+ *     non-2xx answer, a 429 included.
  *   - **Deliberately skips `applyCsrf`**: the Sentry SDK posts on every
  *     error/replay-segment without a CSRF token. Defense in depth is the
  *     body-size cap + DSN host validation + the per-IP rate limit above.
@@ -53,8 +57,9 @@ export async function POST(req: Request): Promise<Response> {
 
   // F9 (Bar R2 exception, 2026-06-02): permissive per-IP rate limit, checked
   // before the envelope parse for the cheapest exit on an amplification flood.
-  // Fail-closed in production (handled inside the limiter); 429 + Retry-After
-  // lets the Sentry SDK's offline buffer re-deliver rather than drop telemetry.
+  // Fail-closed in production (handled inside the limiter): 429 + Retry-After. The
+  // Sentry SDK drops envelopes until then (it does not buffer), so an unavailable
+  // limiter answers with a 10 s Retry-After, not a whole window (P15 B1b, 5.1085).
   const monitoringRateLimit = await checkMonitoringTunnelRateLimit(getClientIP(req));
   if (!monitoringRateLimit.success) {
     const headers = createRateLimitHeaders(monitoringRateLimit);

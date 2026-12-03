@@ -27,6 +27,74 @@ export interface IRateLimiter {
 // In-memory fallback store
 const inMemoryStore = new Map<string, { count: number; resetAt: number }>();
 
+/**
+ * Timeouts (P15 B1b, 5.1085). `@upstash/ratelimit` waits 5000 ms by default and then answers
+ * `{ success: true, limit: 0, reason: 'timeout' }`: a slow Redis let every request through, and
+ * added 5 s to each. A timed-out answer is not an answer here: the general limiter takes the
+ * in-memory window and the dedicated limiters block in production, as the sandbox's market
+ * limiter does (`apps/sandbox/src/lib/security/rateLimiter.ts`). Why 1000 ms: a sliding-window
+ * check is one or two round trips, the Redis client's first three retries take about 555 ms,
+ * and production's ready check (database included) answers in about 260 ms.
+ */
+export const RATE_LIMIT_TIMEOUT_MS = 1000;
+/**
+ * Each Redis request is aborted after this long, so a request the limiter stopped waiting for
+ * does not keep retrying in the background; it also bounds `pingRedis`. It is set after the
+ * library timeout, so the library always decides a slow answer. The signal must be the FUNCTION
+ * form: a fixed `AbortSignal` aborts once and stays aborted, failing every later request on the
+ * client until the next cold start.
+ */
+export const REDIS_REQUEST_ABORT_MS = 1500;
+/**
+ * A dedicated limiter that cannot ask Redis refuses with a reset this many seconds ahead, not a
+ * whole window: the browser Sentry SDK drops every envelope until `Retry-After` (it does not
+ * buffer), so a short reset bounds the telemetry gap one slow call causes.
+ */
+export const UNAVAILABLE_RETRY_S = 10;
+/** One log line (and one fallback event) per reason per this window, per instance. */
+const FALLBACK_NOTICE_WINDOW_MS = 60_000;
+/** The in-memory store keeps at most this many keys, evicting the oldest (as the sandbox). */
+export const MEMORY_MAX_KEYS = 10_000;
+
+/**
+ * Why the limiter fell back. `timeout`: Redis gave no usable answer in time. That includes a
+ * hang, a refused connection or a name that does not resolve, because the client's retries
+ * outlast the 1 s limit. `unreachable`: Redis answered, but with an error (an HTTP error, an
+ * unreadable body, a malformed result).
+ */
+type FallbackReason = 'timeout' | 'unreachable';
+
+/**
+ * An abort or timeout error is a slow Redis; anything else is an unreachable one. With the abort
+ * after the library timeout, an abort reaches this only if the library timer is ever changed.
+ */
+function failureReason(error: unknown): FallbackReason {
+  const name = (error as { name?: unknown } | null)?.name;
+  return name === 'AbortError' || name === 'TimeoutError' ? 'timeout' : 'unreachable';
+}
+
+const lastNotice = new Map<string, number>();
+/** True at most once per key per window. Synchronous, so concurrent failures notify once. */
+function shouldNotify(key: string, now: number = Date.now()): boolean {
+  const last = lastNotice.get(key);
+  if (last !== undefined && now - last < FALLBACK_NOTICE_WINDOW_MS) return false;
+  lastNotice.set(key, now);
+  return true;
+}
+
+const errorMessage = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error);
+
+/**
+ * A verdict needs numbers. A malformed Redis result (`[]`, `[3]`) makes the library return an
+ * undefined limit or a NaN remainder, which would reach the rate-limit headers and throw.
+ */
+function assertVerdict(r: { limit: unknown; remaining: unknown; reset: unknown }): void {
+  if (![r.limit, r.remaining, r.reset].every((v) => typeof v === 'number' && Number.isFinite(v))) {
+    throw new Error('Upstash answered without a usable verdict');
+  }
+}
+
 // Configuration from environment
 const DEFAULT_LIMIT = RATE_LIMIT_CONFIG.strict.limit;
 const DEFAULT_WINDOW_MS = RATE_LIMIT_CONFIG.strict.windowMs;
@@ -58,6 +126,7 @@ function limiterFor(limit: number, windowMs: number): Ratelimit {
       redis: redis as Redis,
       limiter: Ratelimit.slidingWindow(limit, `${windowMs}ms`),
       analytics: false,
+      timeout: RATE_LIMIT_TIMEOUT_MS,
       prefix: `${RATE_LIMIT_CONFIG.prefix}${key}:`,
     });
     policyLimiters.set(key, limiter);
@@ -86,11 +155,12 @@ function initializeRedis(): boolean {
   }
 
   try {
-    redis = new Redis({ url, token });
+    redis = new Redis({ url, token, signal: () => AbortSignal.timeout(REDIS_REQUEST_ABORT_MS) });
     ratelimit = new Ratelimit({
       redis,
       limiter: Ratelimit.slidingWindow(DEFAULT_LIMIT, `${DEFAULT_WINDOW_MS}ms`),
       analytics: false,
+      timeout: RATE_LIMIT_TIMEOUT_MS,
       prefix: RATE_LIMIT_CONFIG.prefix,
     });
     // The default policy keeps its original prefix, so its counters carry over.
@@ -113,21 +183,25 @@ export function isRedisEnabled(): boolean {
 }
 
 /**
- * Ping Redis to check connectivity (for health checks)
+ * Ping Redis to check connectivity (for health checks). The request abort bounds it (about
+ * `REDIS_REQUEST_ABORT_MS`); the 5000 ms race is the outer bound, its timer always cleared.
  */
 export async function pingRedis(): Promise<boolean> {
   initializeRedis();
   if (!redis) return false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const result = await Promise.race([
       redis.ping(),
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Redis ping timeout')), 5000)
-      ),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Redis ping timeout')), 5000);
+      }),
     ]);
     return result === 'PONG';
   } catch {
     return false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -139,6 +213,8 @@ export interface RateLimitResult {
   limit: number;
   remaining: number;
   reset: number; // Unix timestamp in seconds
+  /** Set only when a dedicated limiter refused because it could not ask Redis. */
+  reason?: 'unavailable';
 }
 
 /**
@@ -157,19 +233,32 @@ export async function checkRateLimit(
   const hasRedis = initializeRedis();
 
   if (hasRedis && ratelimit) {
+    let reason: FallbackReason;
+    let error: unknown;
     try {
       const result = await limiterFor(limit, windowMs).limit(identifier);
-      return {
-        success: result.success,
-        limit: result.limit,
-        remaining: result.remaining,
-        reset: Math.ceil(result.reset / 1000),
-      };
-    } catch (error) {
-      Logger.error('[RateLimiter] Redis rate limit failed, using in-memory fallback', {
-        error: error instanceof Error ? error.message : String(error),
-      });
+      // A timed-out answer is the library's fail-open default, not a verdict (5.1085).
+      if (result.reason !== 'timeout') {
+        assertVerdict(result);
+        return {
+          success: result.success,
+          limit: result.limit,
+          remaining: result.remaining,
+          reset: Math.ceil(result.reset / 1000),
+        };
+      }
+      reason = 'timeout';
+      error = new Error(`Upstash did not answer within ${RATE_LIMIT_TIMEOUT_MS} ms`);
+    } catch (thrown) {
+      reason = failureReason(thrown);
+      error = thrown;
+    }
 
+    if (shouldNotify(`general:${reason}`)) {
+      Logger.error('[RateLimiter] Redis rate limit failed, using in-memory fallback', {
+        reason,
+        error: errorMessage(error),
+      });
       // Alert: Redis fallback means rate limiting is per-instance only
       try {
         const { applicationEventBus, ApplicationEventType } =
@@ -209,7 +298,15 @@ function checkInMemoryRateLimit(
   }
 
   if (!entry || entry.resetAt <= now) {
-    // New window
+    // New window. A new key at the cap evicts the oldest (Map keeps insertion order), and a
+    // renewed key moves to the end, so the store stays bounded while timeouts reach it.
+    if (!entry && inMemoryStore.size >= MEMORY_MAX_KEYS) {
+      cleanupInMemoryStore(); // expired keys go first, as in the sandbox
+      if (inMemoryStore.size >= MEMORY_MAX_KEYS) {
+        inMemoryStore.delete(inMemoryStore.keys().next().value as string);
+      }
+    }
+    inMemoryStore.delete(identifier);
     inMemoryStore.set(identifier, {
       count: 1,
       resetAt: now + windowMs,
@@ -297,9 +394,10 @@ export function createRateLimitHeaders(result: RateLimitResult): Headers {
 // construction (per-call args are ignored), so each distinct policy needs its
 // own instance, separate from the IP-keyed `ratelimit` above.
 //
-// Fail-closed in production: a missing Upstash env or a Redis error blocks
-// (success:false). In dev/test we fall back to the in-memory limiter with the
-// same params so local DX isn't blocked.
+// Fail-closed in production: a missing Upstash env, a Redis error or a Redis
+// slower than RATE_LIMIT_TIMEOUT_MS blocks (success:false, reason 'unavailable',
+// a reset UNAVAILABLE_RETRY_S ahead). In dev/test we fall back to the in-memory
+// limiter with the same params so local DX isn't blocked.
 // ---------------------------------------------------------------------------
 
 function createDedicatedLimiter(limit: number, windowMs: number, prefix: string) {
@@ -314,9 +412,10 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
     if (!url || !token) return false;
     try {
       instance = new Ratelimit({
-        redis: new Redis({ url, token }),
+        redis: new Redis({ url, token, signal: () => AbortSignal.timeout(REDIS_REQUEST_ABORT_MS) }),
         limiter: Ratelimit.slidingWindow(limit, `${windowMs}ms`),
         analytics: false,
+        timeout: RATE_LIMIT_TIMEOUT_MS,
         prefix,
       });
       return true;
@@ -328,30 +427,48 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
     }
   }
 
+  /** The limiter could not ask Redis: refuse, and say so, with a short reset. */
   const blocked = (): RateLimitResult => ({
     success: false,
     limit,
     remaining: 0,
-    reset: Math.ceil((Date.now() + windowMs) / 1000),
+    // From the current whole second, so Retry-After (reset − floor(now)) is exactly 10.
+    reset: Math.floor(Date.now() / 1000) + UNAVAILABLE_RETRY_S,
+    reason: 'unavailable',
   });
 
   return async function check(identifier: string): Promise<RateLimitResult> {
     const hasRedis = ensure();
     if (hasRedis && instance) {
+      let reason: FallbackReason;
+      let detail: string;
       try {
         const r = await instance.limit(identifier);
-        return {
-          success: r.success,
-          limit: r.limit,
-          remaining: r.remaining,
-          reset: Math.ceil(r.reset / 1000),
-        };
+        // A timed-out answer is the library's fail-open default, not a verdict (5.1085).
+        if (r.reason !== 'timeout') {
+          assertVerdict(r);
+          return {
+            success: r.success,
+            limit: r.limit,
+            remaining: r.remaining,
+            reset: Math.ceil(r.reset / 1000),
+          };
+        }
+        reason = 'timeout';
+        detail = `Upstash did not answer within ${RATE_LIMIT_TIMEOUT_MS} ms`;
       } catch (error) {
-        Logger.error(`[RateLimiter] Dedicated limiter '${prefix}' failed`, {
-          error: error instanceof Error ? error.message : String(error),
-        });
-        if (IS_PRODUCTION) return blocked(); // fail closed
+        reason = failureReason(error);
+        detail = errorMessage(error);
       }
+      // Throttled: the tunnel limiter runs on every Sentry envelope, and each server
+      // Logger.error is itself a Sentry event.
+      if (shouldNotify(`${prefix}${reason}`)) {
+        Logger.error(`[RateLimiter] Dedicated limiter '${prefix}' failed`, {
+          reason,
+          error: detail,
+        });
+      }
+      if (IS_PRODUCTION) return blocked(); // fail closed
     } else if (IS_PRODUCTION) {
       return blocked(); // missing Upstash env in production → fail closed
     }

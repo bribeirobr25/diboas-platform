@@ -473,11 +473,18 @@ export class WaitlistApplicationService {
     if (!emailHash) return false;
     const result = await checkOutboundEmailRateLimit(emailHash);
     if (!result.success) {
-      Logger.warn('[Email] Per-address rate limit hit — skipping send', {
-        template,
-        emailHash: `${emailHash.slice(0, 12)}…`,
-        reset: result.reset,
-      });
+      // The real cause: the limiter could not ask Redis (it fails closed in production), or
+      // this address reached its limit.
+      Logger.warn(
+        result.reason === 'unavailable'
+          ? '[Email] Rate limiter unavailable — skipping send'
+          : '[Email] Per-address rate limit hit — skipping send',
+        {
+          template,
+          emailHash: `${emailHash.slice(0, 12)}…`,
+          reset: result.reset,
+        }
+      );
     }
     return result.success;
   }
