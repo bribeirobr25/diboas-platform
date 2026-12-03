@@ -181,7 +181,9 @@ export function normalizeSosoValue(ticker, payload) {
  * @param {{env: Record<string, string | undefined>,
  *   evidence: ReturnType<typeof import('./request.mjs').createEvidenceStore>,
  *   tickers: string[], fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>,
- *   now?: () => Date}} options — `now` stamps each attempt's retrieval time (tests inject it)
+ *   now?: () => Date, deadlineMs?: number}} options — `now` stamps each attempt's retrieval
+ *   time (tests inject it); past `deadlineMs` no new SoSoValue request starts. The result's
+ *   `incomplete` is true when a fund got no response (SoSoValue answers one per fund).
  * @returns {Promise<{rows: object[], problems: object[], evidence: object[],
  *   groups: {evidence: object, rows: object[]}[]}>}
  *   `groups` pairs each response's manifest row with the rows normalised from
@@ -191,7 +193,7 @@ export function normalizeSosoValue(ticker, payload) {
  */
 export async function collectProvider(
   providerId,
-  { env, evidence, tickers, fetchImpl, sleep, now }
+  { env, evidence, tickers, fetchImpl, sleep, now, deadlineMs }
 ) {
   const p = ETF_PROVIDERS[providerId];
   const key = env[p.keyEnv];
@@ -218,7 +220,14 @@ export async function collectProvider(
   const problems = [];
   const ev = [];
   const groups = [];
+  const clock = () => (now ? now() : new Date()).getTime();
   for (const [i, t] of tickers.entries()) {
+    // A time budget (MP-5): past it, no new request starts, so the step's timeout never kills a
+    // run half-written. The funds not asked are listed; the window stays ineligible.
+    if (deadlineMs !== undefined && clock() >= deadlineMs) {
+      for (const rest of tickers.slice(i)) problems.push({ kind: 'deadline', ticker: rest });
+      return { rows, problems, evidence: ev, groups, incomplete: true };
+    }
     if (i > 0) await pace(p.paceMs);
     let res;
     try {
@@ -237,5 +246,5 @@ export async function collectProvider(
     ev.push(res.evidence);
     groups.push({ evidence: res.evidence, rows: n.rows });
   }
-  return { rows, problems, evidence: ev, groups };
+  return { rows, problems, evidence: ev, groups, incomplete: groups.length < tickers.length };
 }

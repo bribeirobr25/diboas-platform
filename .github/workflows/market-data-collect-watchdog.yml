@@ -43,7 +43,8 @@ jobs:
   # The ETF collection (plan MP-5): a run since Saturday, and a final or fallback run since
   # Tuesday 00:00 UTC. A failure is reported to the founder; nothing is dispatched (A-5).
   assert-etf-collection-ran:
-    if: github.event.schedule == '0 23 * * 3' || github.event_name == 'workflow_dispatch'
+    # its own schedule only: run by hand before Tuesday it would fail for a week not yet due
+    if: github.event.schedule == '0 23 * * 3'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

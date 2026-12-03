@@ -132,17 +132,22 @@ export function pullsThisWeek(ledgerText, reference, cutoffMs) {
   return Object.fromEntries(Object.entries(out).map(([p, m]) => [p, summarise(m)]));
 }
 
-/** The first pull that recorded anything, from the run log's `ended` rows (null if none). */
-export function firstCollectionAt(runRows) {
+/**
+ * The first pull that wrote ledger rows, from the run log's `ended` rows, at or before the cutoff
+ * (null if none). A run after the cutoff is not part of what the summary read.
+ */
+export function firstCollectionAt(runRows, cutoffMs = Infinity) {
   const times = runRows
     .filter(
       (r) =>
         r?.event === 'ended' &&
         typeof r.started_at === 'string' &&
-        Object.values(r.providers ?? {}).some((p) => p?.status === 'recorded')
+        Object.values(r.providers ?? {}).some(
+          (p) => p?.status === 'recorded' || p?.status === 'incomplete'
+        )
     )
     .map((r) => Date.parse(r.started_at))
-    .filter(Number.isFinite);
+    .filter((t) => Number.isFinite(t) && t <= cutoffMs);
   return times.length ? new Date(Math.min(...times)).toISOString() : null;
 }
 
@@ -163,7 +168,7 @@ export function weeksOfCollection(firstAt, reference) {
  *   ledgerCommit: string, ledgerTree: string, ledgerText: string, runRows: object[]}} meta
  */
 export function buildSummary(decision, meta) {
-  const firstAt = firstCollectionAt(meta.runRows);
+  const firstAt = firstCollectionAt(meta.runRows, meta.cutoffMs);
   const weeks = Array.isArray(decision.weeks) ? decision.weeks : null;
   const lastWeek = weeks ? weeks[weeks.length - 1] : null;
   const comparison = decision.comparison ?? null;
@@ -241,7 +246,13 @@ export function fallbackNeeded(existing, cutoffMs) {
     (n, counts) => n + STABILITY_SHORTFALL.reduce((m, k) => m + (counts?.[k] ?? 0), 0),
     0
   );
-  if (d.state === 'UNAVAILABLE' && d.reason === 'insufficient-history' && shortfall > 0)
+  // Either reason can hide a provider that later pulls make eligible: an invalid observation in
+  // one provider must not stop the retry of the other (audit 1, 2026-12-03).
+  if (
+    d.state === 'UNAVAILABLE' &&
+    ['insufficient-history', 'invalid-observation'].includes(d.reason) &&
+    shortfall > 0
+  )
     return { needed: true, why: 'the newest summary waited on fund-days still settling' };
   return { needed: false, why: 'the newest summary stands' };
 }
@@ -260,7 +271,13 @@ export function healthCheck(summary) {
     const w = summary?.collection?.this_week?.[provider];
     const pulls = w?.pulls ?? 0;
     const span = w?.span_hours ?? 0;
-    const good = pulls >= HEALTH.minPulls && span >= HEALTH.minSpanHours;
+    // compared exactly, from the timestamps: span_hours is rounded for reading, and the ledger's
+    // stability rule needs a full 12 h (audit 1, 2026-12-03)
+    const spanMs = Date.parse(w?.last_retrieval ?? '') - Date.parse(w?.first_retrieval ?? '');
+    const good =
+      pulls >= HEALTH.minPulls &&
+      Number.isFinite(spanMs) &&
+      spanMs >= HEALTH.minSpanHours * HOUR_MS;
     if (!good) ok = false;
     lines.push(`${provider}: ${pulls} pull(s) over ${span} h ${good ? 'ok' : 'TOO FEW'}`);
   }

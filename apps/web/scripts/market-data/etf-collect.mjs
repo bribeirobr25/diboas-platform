@@ -19,12 +19,13 @@
  * error quotes the input it failed on.
  *
  *   --start   --store D --mode pull|final|fallback --slot S --run-id N
- *   --pull    --store D --run-id N                    exit 0 both recorded · 1 one did not · 3 failed
- *   --summary --store D --run-id N --ledger-commit SHA --ledger-tree SHA [--fallback]
+ *   --pull    --store D --run-id N                    exit 0 both recorded the whole universe ·
+ *             1 one or both short (empty, incomplete, stopped) but some rows · 3 no rows, or storage failed
+ *   --summary --store D --run-id N --ledger-commit SHA --ledger-tree SHA [--fallback] [--now I]
  *             prints `summary_path=…` and `eligible=…` for the workflow (validated there)
  *   --health  --summary-file F                        exit 1 when a provider pulled too little
  *   --runway                                          exit 1 when the calendar has < 120 days left
- *   exit 2 = bad arguments
+ *   exit 2 = bad arguments · 4 = a summary asked for before the Tuesday after its week
  */
 
 import fs from 'node:fs';
@@ -51,11 +52,18 @@ import {
   summaryFileName,
 } from './etf-summary.mjs';
 
-export const EXIT = Object.freeze({ ok: 0, partial: 1, args: 2, failed: 3 });
+export const EXIT = Object.freeze({ ok: 0, partial: 1, args: 2, failed: 3, refused: 4 });
 export const RUN_SCHEMA = 1;
 /** The calendar must cover at least this many more days (plan §3.2; checked last, in this workflow). */
 export const RUNWAY_DAYS = 120;
+/**
+ * The pull's time budget: past it no new provider request starts (plan MP-5; audits 1 and 2,
+ * 2026-12-03). One request can still take 2 × 20 s plus a 5 s retry and the 3.5 s pace, and
+ * CryptoETF up to 45 s, so a pull ends within about 11 min: the step allows 13.
+ */
+export const PULL_BUDGET_MS = 9 * 60_000;
 const SHA = /^[0-9a-f]{40}$/;
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 
 /** The ETF folder's paths under a store (`<clone>/market`). */
 export function etfPaths(store) {
@@ -117,7 +125,8 @@ export async function pull({
   const secrets = Object.values(ETF_PROVIDERS).map((pr) => env[pr.keyEnv]);
   const store_ = createEvidenceStore(p.raw, secrets.filter(Boolean));
   const providers = {};
-  const byFile = new Map(); // ledger file -> rows
+  const written = new Set(); // ledger files this run appended to
+  const deadlineMs = Date.parse(startedAt) + PULL_BUDGET_MS;
   let storageFailed = false;
   for (const provider of Object.keys(ETF_PROVIDERS)) {
     let attempts = 0;
@@ -144,8 +153,10 @@ export async function pull({
         fetchImpl,
         sleep,
         now,
+        deadlineMs,
       });
       const rows = [];
+      const byFile = new Map(); // ledger file -> this provider's rows
       for (const g of res.groups) {
         const ledgerRows = toLedgerRows(provider, g.rows, {
           retrievedAt: g.evidence.retrieved_at,
@@ -154,12 +165,21 @@ export async function pull({
           kind: 'pull',
           universeVersion: universe.version,
         });
+        if (!ledgerRows.length) continue;
         rows.push(...ledgerRows);
         const file = path.join(p.ledger, `${g.evidence.retrieved_at.slice(0, 7)}.jsonl`);
         byFile.set(file, [...(byFile.get(file) ?? []), ...ledgerRows]);
       }
+      // Written as soon as this provider finishes, one append per file: a later provider that
+      // hangs until the step's timeout cannot take these rows with it (audit 2026-12-03).
+      for (const [file, fileRows] of byFile) {
+        appendRows(file, fileRows);
+        written.add(file);
+      }
+      // Recorded = rows for the whole universe: SoSoValue answers per fund, so a fund without a
+      // response (a failed request, the time budget) leaves the provider incomplete.
       providers[provider] = {
-        status: 'recorded',
+        status: rows.length === 0 ? 'empty' : res.incomplete ? 'incomplete' : 'recorded',
         attempts,
         responses: res.groups.length,
         rows: countBy(rows, 'observation'),
@@ -179,16 +199,16 @@ export async function pull({
       };
     }
   }
-  for (const [file, rows] of byFile) appendRows(file, rows);
-  const recorded = Object.values(providers).filter((v) => v.status === 'recorded').length;
+  const statuses = Object.values(providers).map((v) => v.status);
+  const wroteRows = statuses.some((st) => st === 'recorded' || st === 'incomplete');
   const code = storageFailed
     ? EXIT.failed
-    : recorded === Object.keys(ETF_PROVIDERS).length
+    : statuses.every((st) => st === 'recorded')
       ? EXIT.ok
-      : recorded > 0
+      : wroteRows
         ? EXIT.partial
         : EXIT.failed;
-  const files = [...byFile.keys()].map((f) => path.relative(store, f)).sort();
+  const files = [...written].map((f) => path.relative(store, f)).sort();
   appendRows(p.runs, [
     {
       schema: RUN_SCHEMA,
@@ -260,7 +280,7 @@ export function summarise({
   const cut = summaryCutoff(at.getTime());
   if (!cut.ok) {
     log(`etf-collect summary: refused, ${cut.reason} (reference week ${cut.reference})`);
-    return { code: EXIT.args };
+    return { code: EXIT.refused };
   }
   const dir = path.join(p.summary, cut.reference);
   const existing = fs.existsSync(dir)
@@ -336,7 +356,15 @@ export function runway(nowMs) {
 /** Read `--flag value` pairs and bare flags. */
 function parseArgv(argv) {
   const out = { flags: new Set(), values: {} };
-  const VALUED = ['--store', '--mode', '--slot', '--run-id', '--ledger-commit', '--ledger-tree'];
+  const VALUED = [
+    '--store',
+    '--mode',
+    '--slot',
+    '--run-id',
+    '--ledger-commit',
+    '--ledger-tree',
+    '--now',
+  ];
   for (let i = 0; i < argv.length; i += 1) {
     if (VALUED.includes(argv[i]) || argv[i] === '--summary-file') {
       out.values[argv[i]] = argv[i + 1];
@@ -364,6 +392,7 @@ export async function main(argv, io = {}) {
   const modes = MODES.filter((m) => a.flags.has(m));
   const unknown = [...a.flags].filter((f) => !MODES.includes(f) && f !== '--fallback');
   if (modes.length !== 1 || unknown.length) return EXIT.args;
+  if (v['--now'] !== undefined && !a.flags.has('--summary')) return EXIT.args;
   if (a.flags.has('--start')) {
     const mode = v['--mode'];
     const slot = v['--slot'];
@@ -380,13 +409,17 @@ export async function main(argv, io = {}) {
     const ledgerTree = v['--ledger-tree'];
     if (!okStore || !okRun || !SHA.test(ledgerCommit ?? '') || !SHA.test(ledgerTree ?? ''))
       return EXIT.args;
+    // --now <instant>: the summary's clock for a rehearsal or a test (plan MP-5 §3.2); the
+    // workflow never passes it, so a scheduled run reads the real clock
+    const fixed = v['--now'];
+    if (fixed !== undefined && !ISO_INSTANT.test(fixed)) return EXIT.args;
     const r = summarise({
       store,
       runId,
       ledgerCommit,
       ledgerTree,
       fallback: a.flags.has('--fallback'),
-      now,
+      now: fixed === undefined ? now : () => new Date(fixed),
       log,
     });
     if (r.summaryPath) {

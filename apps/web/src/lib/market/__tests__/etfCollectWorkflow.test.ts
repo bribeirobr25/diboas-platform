@@ -35,13 +35,15 @@ type Step = {
   uses?: string;
   run?: string;
   env?: Record<string, string>;
+  with?: Record<string, unknown>;
   if?: string;
   id?: string;
+  'timeout-minutes'?: number;
 };
 type Job = {
   steps: Step[];
   environment?: string;
-  concurrency?: { group: string; 'cancel-in-progress': boolean };
+  concurrency?: { group: string; 'cancel-in-progress': boolean; queue?: string };
   'timeout-minutes'?: number;
   if?: string;
 };
@@ -101,8 +103,43 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
   it('should read the main-only environment, one run at a time, with read-only repository access', () => {
     expect(WF.permissions).toEqual({ contents: 'read' });
     expect(JOB.environment).toBe('market-data');
-    expect(JOB.concurrency).toEqual({ group: 'market-etf-collect', 'cancel-in-progress': false });
-    expect(JOB['timeout-minutes']).toBe(15);
+    // queue: max keeps every waiting run (by default GitHub cancels an older pending one)
+    expect(JOB.concurrency).toEqual({
+      group: 'market-etf-collect',
+      'cancel-in-progress': false,
+      queue: 'max',
+    });
+    // the pull's own budget is 9 min (PULL_BUDGET_MS), its step 13, the job 30
+    expect(step('Pull both providers')['timeout-minutes']).toBe(13);
+    expect(JOB['timeout-minutes']).toBe(30);
+  });
+
+  it('should authenticate every step that runs git before its first git command', () => {
+    const gitSteps = JOB.steps.filter((s) => /\bgit\b|etf-commit\.sh/.test(s.run ?? ''));
+    expect(gitSteps.map((s) => s.name)).toEqual([
+      'Check out diboas-analytics',
+      'Commit the pull',
+      'Commit the summary',
+    ]);
+    for (const s of gitSteps) {
+      const lines = s.run!.split('\n').filter((l) => !/^\s*#/.test(l));
+      const auth = lines.findIndex((l) =>
+        /^\s*source apps\/web\/scripts\/market-data\/git-auth\.sh\s*$/.test(l)
+      );
+      const firstGit = lines.findIndex((l) => /\bgit\s|etf-commit\.sh/.test(l));
+      expect(auth, s.name).toBeGreaterThanOrEqual(0);
+      expect(auth, s.name).toBeLessThan(firstGit);
+    }
+  });
+
+  it('should never force a push: one refspec, HEAD to main', () => {
+    const sh = fs.readFileSync(
+      path.join(REPO, 'apps/web/scripts/market-data/etf-commit.sh'),
+      'utf8'
+    );
+    const pushes = sh.split('\n').filter((l) => /\bgit push\b/.test(l));
+    expect(pushes).toEqual(['  if git push --quiet origin HEAD:main; then']);
+    expect(sh).not.toMatch(/--force|\+HEAD|--mirror|--delete/);
   });
 
   it('should put the provider keys in the pull step only, and the token in the clone and commits only', () => {
@@ -121,7 +158,9 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
   it('should print nothing to an artifact, the step summary or a shell trace', () => {
     const steps = JSON.stringify(JOB.steps);
     expect(steps).not.toMatch(/upload-artifact|GITHUB_STEP_SUMMARY|set -x|set -o xtrace/);
-    expect(steps).not.toMatch(/persist-credentials: true/);
+    // the checkout keeps no credential, and no step turns that back on
+    expect(JOB.steps[0].with?.['persist-credentials']).toBe(false);
+    for (const s of JOB.steps) expect(s.with?.['persist-credentials'], s.name).not.toBe(true);
   });
 
   it('should push the pull (commit A) before computing the summary, and delete the clone last', () => {
@@ -134,18 +173,25 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
       LEDGER_COMMIT: '${{ steps.ledger.outputs.commit }}',
     });
     expect(step('Delete the store clone').if).toBe('always()');
+    // the runway check runs last, after everything is stored, and whatever happened before
+    expect(names.at(-2)).toBe('Exchange calendar runway');
+    expect(step('Exchange calendar runway').if).toBe('always()');
+  });
+
+  it('should never pull in a fallback run, and commit what was pulled even after a failure', () => {
+    expect(step('Pull both providers').if).toBe("steps.mode.outputs.mode != 'fallback'");
+    expect(step('Commit the pull').if).toBe("always() && steps.analytics.outcome == 'success'");
   });
 });
 
 describe('ETF-COLLECT-1: each store writer keeps to its own folder (plan MP-5 §3.3)', () => {
-  /** Every commit-guard call in a file, comment lines removed. */
+  /** Every commit-guard call in a file, comments (whole lines and trailing) removed. */
   const guardCalls = (rel: string) =>
     fs
       .readFileSync(path.join(REPO, rel), 'utf8')
       .split('\n')
-      .filter(
-        (l) => !/^\s*#/.test(l) && /commit-guard\.mjs|"\$GUARD"/.test(l) && !/^\s*GUARD=/.test(l)
-      );
+      .map((l) => l.replace(/(^|\s)#.*$/, ''))
+      .filter((l) => /commit-guard\.mjs|"\$GUARD"/.test(l) && !/^\s*GUARD=/.test(l));
 
   it('should scope every guard call of the ETF commit to market/etf/', () => {
     const calls = guardCalls('apps/web/scripts/market-data/etf-commit.sh');
@@ -196,8 +242,16 @@ describe('ETF-COLLECT-1: the mode step', () => {
   it("should take a call's mode, and refuse a pull by call, a bad mode, an unknown schedule and a branch", () => {
     expect(runMode({ IN_MODE: 'final' }).out).toBe('mode=final\nslot=call\n');
     expect(runMode({ IN_MODE: 'fallback' }).status).toBe(0);
+    // a called run sees its CALLER's schedule (the weekly refresh's): the input decides
+    expect(runMode({ SCHEDULE: '17 6 * * 2', IN_MODE: 'final' }).out).toBe(
+      'mode=final\nslot=call\n'
+    );
+    expect(runMode({ SCHEDULE: '47 6 * * 2', IN_MODE: 'fallback' }).out).toBe(
+      'mode=fallback\nslot=call\n'
+    );
     const refused: Record<string, string>[] = [
       { IN_MODE: 'pull' },
+      { IN_MODE: 'pull', SCHEDULE: '41 22 * * 6' },
       { IN_MODE: 'final;x' },
       { IN_MODE: '' },
       { SCHEDULE: '0 0 * * *' },
@@ -211,13 +265,105 @@ describe('ETF-COLLECT-1: the mode step', () => {
   });
 });
 
+describe('ETF-COLLECT-1: what the run reports to a caller (audits 1 and 3, 2026-12-03)', () => {
+  const PATH_OK = 'market/etf/summary/2026-12-11/2026-12-15T23-59-59.999Z.json';
+  const SHA = 'a'.repeat(40);
+  const report = (env: Record<string, string>) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etf-report-'));
+    roots.push(dir);
+    const out = path.join(dir, 'out');
+    fs.writeFileSync(out, '');
+    const r = spawnSync('bash', ['-c', step('Report').run!], {
+      encoding: 'utf8',
+      env: {
+        NODE_ENV: 'test',
+        PATH: process.env.PATH,
+        GITHUB_OUTPUT: out,
+        PULL: '',
+        MODE: 'final',
+        LEDGER: 'success',
+        SUMMARY: 'skipped',
+        PUBLISH: 'skipped',
+        SUMMARY_PATH: '',
+        ELIGIBLE: '',
+        LEDGER_COMMIT: SHA,
+        ...env,
+      } as NodeJS.ProcessEnv,
+    });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    return Object.fromEntries(
+      fs
+        .readFileSync(out, 'utf8')
+        .trim()
+        .split('\n')
+        .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])
+    );
+  };
+  const published = { SUMMARY: 'success', PUBLISH: 'success', SUMMARY_PATH: PATH_OK };
+
+  it('should report a pull run by its exit code, with no summary', () => {
+    expect(report({ MODE: 'pull', PULL: '0' })).toMatchObject({
+      status: 'complete',
+      summary_path: '',
+    });
+    expect(report({ MODE: 'pull', PULL: '1' }).status).toBe('partial');
+    expect(report({ MODE: 'pull', PULL: '3' }).status).toBe('failed');
+    // a pull killed by its timeout writes no code
+    expect(report({ MODE: 'pull', PULL: '' }).status).toBe('failed');
+    expect(report({ MODE: 'pull', PULL: '0', LEDGER: 'failure' }).status).toBe('failed');
+  });
+
+  it("should keep the path of a published summary when the final run's own pull failed", () => {
+    const r = report({ PULL: '3', ...published, ELIGIBLE: 'true' });
+    expect(r).toEqual({
+      status: 'failed',
+      summary_path: PATH_OK,
+      eligible: 'true',
+      ledger_commit: SHA,
+    });
+    expect(report({ PULL: '0', ...published, ELIGIBLE: 'false' })).toMatchObject({
+      status: 'complete',
+      summary_path: PATH_OK,
+      eligible: 'false',
+    });
+  });
+
+  it('should fail a final or fallback run whose summary step or summary commit failed', () => {
+    for (const mode of ['final', 'fallback'])
+      for (const env of <Record<string, string>[]>[
+        { SUMMARY: 'failure' },
+        { SUMMARY: 'skipped' },
+        { SUMMARY: 'success', PUBLISH: 'failure', SUMMARY_PATH: PATH_OK, ELIGIBLE: 'true' },
+      ]) {
+        const r = report({ MODE: mode, PULL: '0', ...env });
+        expect(r.status, `${mode} ${JSON.stringify(env)}`).toBe('failed');
+        expect(r.summary_path).toBe('');
+        expect(r.eligible).toBe('');
+      }
+  });
+
+  it('should call a fallback that found nothing to do complete, and blank a malformed value', () => {
+    expect(
+      report({ MODE: 'fallback', SUMMARY: 'success', PUBLISH: 'success', SUMMARY_PATH: '' })
+    ).toMatchObject({ status: 'complete', summary_path: '', eligible: '' });
+    const bad = report({
+      PULL: '0',
+      ...published,
+      SUMMARY_PATH: 'market/etf/summary/../../x.json',
+      ELIGIBLE: 'maybe',
+      LEDGER_COMMIT: 'HEAD',
+    });
+    expect(bad).toMatchObject({ summary_path: '', eligible: '', ledger_commit: '' });
+  });
+});
+
 describe('ETF-COLLECT-1: the commits (real git, local bare repository)', () => {
   const git = (cwd: string, ...a: string[]) =>
     execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: 'pipe' }).trim();
   const id = ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid'];
 
   /** A store with a market/ folder, a clone where the workflow runs, and a second writer. */
-  function setup() {
+  function setup({ etf = true } = {}) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'etf-git-'));
     roots.push(root);
     fs.mkdirSync(path.join(root, 'apps/web'), { recursive: true });
@@ -226,9 +372,11 @@ describe('ETF-COLLECT-1: the commits (real git, local bare repository)', () => {
     execFileSync('git', ['init', '-q', '--bare', '-b', 'main', bare]);
     const seed = path.join(root, 'seed');
     execFileSync('git', ['clone', '-q', bare, seed], { stdio: 'pipe' });
-    fs.mkdirSync(path.join(seed, 'market/etf/summary/2026-12-04'), { recursive: true });
-    fs.writeFileSync(path.join(seed, 'market/etf/runs.jsonl'), '{"event":"started"}\n');
-    fs.writeFileSync(path.join(seed, 'market/etf/summary/2026-12-04/a.json'), '{}\n');
+    if (etf) {
+      fs.mkdirSync(path.join(seed, 'market/etf/summary/2026-12-04'), { recursive: true });
+      fs.writeFileSync(path.join(seed, 'market/etf/runs.jsonl'), '{"event":"started"}\n');
+      fs.writeFileSync(path.join(seed, 'market/etf/summary/2026-12-04/a.json'), '{}\n');
+    }
     fs.mkdirSync(path.join(seed, 'market/daily'), { recursive: true });
     fs.writeFileSync(path.join(seed, 'market/daily/btc.csv'), 'date,close\n');
     git(seed, 'add', '-A');
@@ -302,6 +450,51 @@ describe('ETF-COLLECT-1: the commits (real git, local bare repository)', () => {
         '2026-12-12'
       );
       expect(fs.readFileSync(path.join(check, 'market/etf/runs.jsonl'), 'utf8')).toContain('ended');
+      // the pinned commit is the rebased one, now main, and the clone stands on it
+      const main = git(bare, 'rev-parse', 'main');
+      expect(r.out).toContain(`commit=${main}\n`);
+      expect(git(analytics, 'rev-parse', 'HEAD')).toBe(main);
+    },
+    TIMEOUT
+  );
+
+  it(
+    'should check each commit of the push on its own: a line removed, then put back, is refused',
+    () => {
+      const { root, bare, analytics } = setup();
+      const before = git(bare, 'rev-parse', 'main');
+      const runs = path.join(analytics, 'market/etf/runs.jsonl');
+      const seeded = fs.readFileSync(runs, 'utf8');
+      // two stray local commits: the first removes the line, the second restores it, so the
+      // combined change is empty and only a commit-by-commit check sees the removal
+      fs.writeFileSync(runs, '');
+      git(analytics, ...id, 'commit', '-q', '-am', 'remove');
+      fs.writeFileSync(runs, seeded);
+      git(analytics, ...id, 'commit', '-q', '-am', 'restore');
+      fs.appendFileSync(runs, '{"event":"ended"}\n');
+      const r = runStep(root, 'Commit the pull');
+      expect(r.status).not.toBe(0);
+      expect(r.log).toMatch(/runs\.jsonl: not an append/);
+      expect(r.out).toBe('');
+      expect(git(bare, 'rev-parse', 'main')).toBe(before);
+    },
+    TIMEOUT
+  );
+
+  it(
+    'should allow an append after a torn last line (the newline appendJsonlLine adds first)',
+    () => {
+      const { root, bare, seed, analytics } = setup();
+      // a run killed mid-write left a line without its newline, and that was committed
+      fs.appendFileSync(path.join(seed, 'market/etf/runs.jsonl'), '{"event":"ended","at":');
+      git(seed, 'add', '-A');
+      git(seed, ...id, 'commit', '-q', '-m', 'torn');
+      git(seed, 'push', '-q', 'origin', 'HEAD:main');
+      git(analytics, 'pull', '-q', 'origin', 'main');
+      fs.appendFileSync(path.join(analytics, 'market/etf/runs.jsonl'), '\n{"event":"started"}\n');
+      const r = runStep(root, 'Commit the pull');
+      expect(r.status, r.log).toBe(0);
+      expect(r.out).toContain(`commit=${git(bare, 'rev-parse', 'main')}\n`);
     },
     TIMEOUT
   );
@@ -327,6 +520,40 @@ describe('ETF-COLLECT-1: the commits (real git, local bare repository)', () => {
       const r = runStep(root, 'Commit the pull', { MODE: 'fallback' });
       expect(r.status, r.log).toBe(0);
       expect(r.out).toContain(`commit=${git(bare, 'rev-parse', 'main')}\n`);
+    },
+    TIMEOUT
+  );
+
+  it(
+    'should pin the current main when the store has no market/etf yet (its first run wrote nothing)',
+    () => {
+      const { root, bare } = setup({ etf: false });
+      const r = runStep(root, 'Commit the pull', { MODE: 'fallback' });
+      expect(r.status, r.log).toBe(0);
+      expect(r.out).toContain(`commit=${git(bare, 'rev-parse', 'main')}\n`);
+    },
+    TIMEOUT
+  );
+
+  it(
+    'should pin and stand on the main of the moment when another writer pushed after the clone',
+    () => {
+      const { root, bare, seed, analytics } = setup();
+      const cloned = git(analytics, 'rev-parse', 'HEAD');
+      fs.appendFileSync(path.join(seed, 'market/daily/btc.csv'), '2026-12-12,1\n');
+      git(seed, 'add', '-A');
+      git(seed, ...id, 'commit', '-q', '-m', 'store collection');
+      git(seed, 'push', '-q', 'origin', 'HEAD:main');
+      const main = git(bare, 'rev-parse', 'main');
+      expect(main).not.toBe(cloned);
+      const r = runStep(root, 'Commit the pull', { MODE: 'fallback' });
+      expect(r.status, r.log).toBe(0);
+      expect(r.out).toContain(`commit=${main}\n`);
+      // the summary then reads that commit's files, not the clone's older ones
+      expect(git(analytics, 'rev-parse', 'HEAD')).toBe(main);
+      expect(fs.readFileSync(path.join(analytics, 'market/daily/btc.csv'), 'utf8')).toContain(
+        '2026-12-12'
+      );
     },
     TIMEOUT
   );
@@ -392,6 +619,13 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
         now: WEDNESDAY_NIGHT,
       }).ok
     ).toBe(false);
+    // a late pull is not a summary run: P4 (Monday night) often starts on Tuesday
+    expect(
+      etfCollectWatch({
+        runs: [base, run('2026-12-15T03:00:00Z', '41 23 * * 1')],
+        now: WEDNESDAY_NIGHT,
+      }).ok
+    ).toBe(false);
     // a run the weekly refresh called counts only from MP-12: today every ETF run is scheduled
     expect(
       etfCollectWatch({
@@ -408,15 +642,14 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
     };
     expect(wd.on.schedule.map((s) => s.cron)).toEqual(['0 23 * * 0', '0 23 * * 3']);
     expect(wd.jobs['assert-collection-ran'].if).toBe("github.event.schedule != '0 23 * * 3'");
-    expect(wd.jobs['assert-etf-collection-ran'].if).toMatch(
-      /github\.event\.schedule == '0 23 \* \* 3'/
-    );
+    // its own schedule only: run by hand before Tuesday it would fail for a week not yet due
+    expect(wd.jobs['assert-etf-collection-ran'].if).toBe("github.event.schedule == '0 23 * * 3'");
     const runStep = wd.jobs['assert-etf-collection-ran'].steps.at(-1)!.run!;
     expect(runStep).toContain('--workflow market-etf-collect.yml --branch main');
     expect(runStep).toContain('collect-watch.mjs --etf');
-    // the run name carries the slot the watch matches on
+    // the run name carries the slot the watch matches on; a call names its mode instead
     expect(WF_TEXT).toContain(
-      "run-name: Market ETF collection (${{ github.event.schedule || 'call' }})"
+      "run-name: Market ETF collection (${{ inputs.mode && format('call {0}', inputs.mode) || github.event.schedule }})"
     );
   });
 });

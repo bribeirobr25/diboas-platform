@@ -18,7 +18,8 @@
  *     collector logs each change in revisions.jsonl);
  *   - M on `derived/**` (rebuilt in full from the stored days every run).
  *   - the ETF collection's growing files (MP-5): `etf/ledger/<YYYY-MM>.jsonl`,
- *     `etf/raw/manifest.jsonl` and `etf/runs.jsonl`, with ZERO deleted lines.
+ *     `etf/raw/manifest.jsonl` and `etf/runs.jsonl`, when the old file is a byte prefix of
+ *     the new one (an append after a torn last line is one).
  *     Everything else under `etf/` (response bodies, weekly summaries) may only
  *     be added: a summary is never changed once written.
  * Refused: anything outside `market/`, any deletion, rename, copy or type
@@ -46,12 +47,28 @@ const GROWS = [
   /^market\/events\/[a-z0-9_]+\.distributions\.csv$/,
   /^market\/raw\/manifest\.jsonl$/,
   /^market\/revisions\.jsonl$/,
-  // the ETF collection (MP-5): the ledger split by month of retrieval, the evidence manifest
-  // and the run log
+];
+// The ETF collection's growing files (MP-5): the ledger split by month of retrieval, the
+// evidence manifest and the run log. Checked BYTE BY BYTE: the old file must be a prefix of the
+// new one, so a row inserted mid-file is refused (counting lines cannot see that), and the
+// newline `appendJsonlLine` writes after a torn last line is an append (counting lines read it
+// as a removed line and refused every later commit; audits 2 and 3, 2026-12-03).
+const ETF_GROWS = [
   /^market\/etf\/ledger\/\d{4}-\d{2}\.jsonl$/,
   /^market\/etf\/raw\/manifest\.jsonl$/,
   /^market\/etf\/runs\.jsonl$/,
 ];
+
+/**
+ * True when `after` only adds bytes to `before`: `before` is its prefix. A torn last line (no
+ * newline) followed by `appendJsonlLine`'s newline and a whole row is such an append.
+ *
+ * @param {Buffer} before
+ * @param {Buffer} after
+ */
+export function onlyAppends(before, after) {
+  return after.length >= before.length && after.subarray(0, before.length).equals(before);
+}
 // The series whose publisher revises past values (M2, Eurostat's HICP): the
 // catalogue is the one list; the collector logs each change in revisions.jsonl.
 const REVISABLE = SERIES.filter((s) => s.revisable).map(
@@ -70,9 +87,11 @@ export const SCOPE_PREFIX = /^market\/[a-z0-9_-]+\/$/;
  * @param {Map<string, {added:number, deleted:number}>} numstat by path
  * @param {{only?: string, except?: string}} [scope] — a prefix this writer must stay inside
  *   (`only`) or must never touch (`except`)
+ * @param {Map<string, boolean>} [appends] — for the ETF growing files, whether the change only
+ *   appends bytes (`onlyAppends`); a path missing here is refused
  * @returns {string[]} reasons the commit is refused (empty = allowed)
  */
-export function evaluateStaged(changes, numstat, scope = {}) {
+export function evaluateStaged(changes, numstat, scope = {}, appends = new Map()) {
   const refused = [];
   for (const { status, path } of changes) {
     const kind = status[0];
@@ -86,6 +105,11 @@ export function evaluateStaged(changes, numstat, scope = {}) {
     else if (kind === 'A') continue;
     else if (kind === 'M') {
       if (REBUILT.test(path) || REVISABLE.some((r) => r.test(path))) continue;
+      if (ETF_GROWS.some((r) => r.test(path))) {
+        if (appends.get(path) !== true)
+          refused.push(`${path}: not an append to an append-only file`);
+        continue;
+      }
       if (!GROWS.some((r) => r.test(path)))
         refused.push(`${path}: modified, and it is not an append-only file`);
       else if ((numstat.get(path)?.deleted ?? 1) > 0)
@@ -165,13 +189,22 @@ if (isDirectInvocation(import.meta.url)) {
         .filter(Boolean)
         .map((c) => [`${c}^`, c])
     : [['--cached']];
+  const blob = (spec) => execFileSync('git', ['show', spec], { maxBuffer: 256 * 1024 * 1024 });
   const refused = [];
   let paths = 0;
   for (const what of targets) {
     const changes = parseNameStatus(git('diff', ...what, '--name-status', '--no-renames', '-z'));
     const numstat = parseNumstat(git('diff', ...what, '--numstat', '--no-renames', '-z'));
+    // the index against HEAD, or a range commit against its parent
+    const [before, after] =
+      what[0] === '--cached' ? ['HEAD:', ':'] : [`${what[0]}:`, `${what[1]}:`];
+    const appends = new Map(
+      changes
+        .filter((c) => c.status[0] === 'M' && ETF_GROWS.some((r) => r.test(c.path)))
+        .map((c) => [c.path, onlyAppends(blob(before + c.path), blob(after + c.path))])
+    );
     paths += changes.length;
-    refused.push(...evaluateStaged(changes, numstat, args.scope));
+    refused.push(...evaluateStaged(changes, numstat, args.scope, appends));
   }
   if (refused.length) {
     console.error(`REFUSED (${refused.length}):\n  ${refused.slice(0, 40).join('\n  ')}`);

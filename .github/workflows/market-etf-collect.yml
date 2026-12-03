@@ -14,7 +14,8 @@
 # on schedule from main, or from the weekly refresh's call once MP-12 adds it.
 
 name: Market ETF collection
-run-name: Market ETF collection (${{ github.event.schedule || 'call' }})
+# A called run carries its CALLER's github context (its schedule too), so the input decides first.
+run-name: Market ETF collection (${{ inputs.mode && format('call {0}', inputs.mode) || github.event.schedule }})
 
 on:
   schedule:
@@ -60,11 +61,15 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The pull is bounded at about 11 min (its 9-min budget, step limit 13); the rest is git.
+    timeout-minutes: 30
     # One ETF run at a time; the store collection has its own group and never writes market/etf/.
+    # queue: max keeps every waiting run: by default GitHub cancels an older PENDING run when a
+    # newer one arrives, and late-starting schedules can arrive together (audit 3, 2026-12-03).
     concurrency:
       group: market-etf-collect
       cancel-in-progress: false
+      queue: max
     # The writer token lives in `market-data`, which only main may use (STORE-ENV-1).
     environment: market-data
     outputs:
@@ -89,13 +94,18 @@ jobs:
           REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          case "${SCHEDULE:-}" in
-            '41 22 * * 6' | '41 5 * * 1' | '41 11 * * 1' | '41 23 * * 1') mode=pull; slot="$SCHEDULE" ;;
-            '47 6 * * 2') mode=final; slot="$SCHEDULE" ;;
-            '47 6 * * 3') mode=fallback; slot="$SCHEDULE" ;;
-            '') mode="${IN_MODE:-}"; slot=call ;;
-            *) echo "refusing: unknown schedule"; exit 1 ;;
-          esac
+          # A call first: a called run sees its CALLER's schedule (GitHub's github context belongs
+          # to the caller), so the schedule decides only when no input was given.
+          if [ -n "${IN_MODE:-}" ]; then
+            mode="$IN_MODE"; slot=call
+          else
+            case "${SCHEDULE:-}" in
+              '41 22 * * 6' | '41 5 * * 1' | '41 11 * * 1' | '41 23 * * 1') mode=pull; slot="$SCHEDULE" ;;
+              '47 6 * * 2') mode=final; slot="$SCHEDULE" ;;
+              '47 6 * * 3') mode=fallback; slot="$SCHEDULE" ;;
+              *) echo "refusing: no input and an unknown schedule"; exit 1 ;;
+            esac
+          fi
           [[ "$mode" =~ ^(pull|final|fallback)$ ]] || { echo "refusing mode"; exit 1; }
           [[ "$slot" != call || "$mode" != pull ]] || { echo "refusing: a call runs final or fallback"; exit 1; }
           # Only reviewed code writes the store's main.
@@ -125,13 +135,14 @@ jobs:
       - name: Pull both providers
         id: pull
         if: steps.mode.outputs.mode != 'fallback'
-        timeout-minutes: 8
+        timeout-minutes: 13
         env:
           CRYPTOETF_API_KEY: ${{ secrets.CRYPTOETF_API_KEY }}
           SOSOVALUE_API_KEY: ${{ secrets.SOSOVALUE_API_KEY }}
         run: |
-          # 0 both recorded, 1 one did not, 3 the run failed: what was collected is committed in
-          # all three. 2 is bad arguments.
+          # 0 both recorded the whole universe, 1 short but some rows, 3 no rows or storage
+          # failed: what was written is committed in all three (each provider's rows are written
+          # as it finishes). 2 is bad arguments.
           set +e -u -o pipefail
           node apps/web/scripts/market-data/etf-collect.mjs --pull --store analytics/market \
             --run-id "$GITHUB_RUN_ID"
@@ -198,6 +209,8 @@ jobs:
           git checkout --quiet -B etf-summary
           bash ../apps/web/scripts/market-data/etf-commit.sh "data(etf): summary $(date -u +%F) (${MODE})" | sed '/^pushed=/d'
 
+      # The summary and the pull are reported apart: a final run whose own pull failed can still
+      # have published a summary from the weekend's pulls, and the caller must get its path.
       - name: Report
         id: report
         if: always()
@@ -205,21 +218,24 @@ jobs:
           PULL: ${{ steps.pull.outputs.code }}
           MODE: ${{ steps.mode.outputs.mode }}
           LEDGER: ${{ steps.ledger.outcome }}
+          SUMMARY: ${{ steps.summary.outcome }}
           PUBLISH: ${{ steps.publish.outcome }}
           SUMMARY_PATH: ${{ steps.summary.outputs.path }}
           ELIGIBLE: ${{ steps.summary.outputs.eligible }}
           LEDGER_COMMIT: ${{ steps.ledger.outputs.commit }}
         run: |
           set -uo pipefail
+          # the summary: published, or none
+          [ "$PUBLISH" = "success" ] || SUMMARY_PATH=''
+          [[ "$SUMMARY_PATH" =~ ^(market/etf/summary/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9T.Z-]+\.json)?$ ]] || SUMMARY_PATH=''
+          [[ -n "$SUMMARY_PATH" && "$ELIGIBLE" =~ ^(true|false)$ ]] || ELIGIBLE=''
+          [[ "$LEDGER_COMMIT" =~ ^([0-9a-f]{40})?$ ]] || LEDGER_COMMIT=''
+          # the run: its commits, its summary step and its pull
           if [ "$LEDGER" != "success" ]; then status=failed
-          elif [ "$MODE" != "pull" ] && [ -n "$SUMMARY_PATH" ] && [ "$PUBLISH" != "success" ]; then status=failed
+          elif [ "$MODE" != "pull" ] && { [ "$SUMMARY" != "success" ] || [ "$PUBLISH" != "success" ]; }; then status=failed
           elif [ "$MODE" = "fallback" ] || [ "${PULL:-}" = "0" ]; then status=complete
           elif [ "${PULL:-}" = "1" ]; then status=partial
           else status=failed; fi
-          [ "$status" = "failed" ] && SUMMARY_PATH=''
-          [[ "$SUMMARY_PATH" =~ ^(market/etf/summary/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9T.Z-]+\.json)?$ ]] || SUMMARY_PATH=''
-          [[ "$ELIGIBLE" =~ ^(true|false)?$ ]] || ELIGIBLE=''
-          [[ "$LEDGER_COMMIT" =~ ^([0-9a-f]{40})?$ ]] || LEDGER_COMMIT=''
           { echo "status=$status"; echo "summary_path=$SUMMARY_PATH"; echo "eligible=$ELIGIBLE"; echo "ledger_commit=$LEDGER_COMMIT"; } >> "$GITHUB_OUTPUT"
           echo "ETF collection: $status (mode $MODE, summary ${SUMMARY_PATH:-none})"
 

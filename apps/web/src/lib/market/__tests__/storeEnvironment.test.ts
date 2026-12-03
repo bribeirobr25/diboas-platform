@@ -88,8 +88,11 @@ describe('STORE-ENV-1: the store writer token is bound to the main-only environm
       expect(job.match(/\$\{\{ secrets\.[A-Z0-9_]+ \}\}/g)).toEqual(
         WRITERS[callee].map((n) => `\${{ secrets.${n} }}`)
       );
-      for (const n of WRITERS[callee])
-        expect(job).toMatch(new RegExp(`\\n {6}${n}: \\$\\{\\{ secrets\\.${n} \\}\\}\\n`));
+      // the whole `secrets:` block, in order, under the job (not under `with:`)
+      const block = WRITERS[callee]
+        .map((n) => ` {6}${n}: \\$\\{\\{ secrets\\.${n} \\}\\}\\n`)
+        .join('');
+      expect(job).toMatch(new RegExp(`\\n {4}secrets:\\n${block}`));
     }
   });
 
