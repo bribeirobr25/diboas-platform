@@ -6,7 +6,7 @@
  * routinely exceeds 90% on a healthy warm instance — and the resulting 503s
  * would page any uptime monitor as DOWN. These tests pin the fixed semantics:
  *   database down  → unhealthy + 503
- *   redis down     → degraded + 200 (rate limiting fails open; site serves)
+ *   redis down     → degraded + 200 (rate limits fall back to memory; site serves)
  *   both up        → healthy + 200, regardless of heap ratio
  * Memory remains telemetry-only in the authorized payload.
  */

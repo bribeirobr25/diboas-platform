@@ -74,7 +74,7 @@ Client IP is extracted from `x-forwarded-for` or `x-real-ip` headers.
 In addition to the IP-keyed presets, two dedicated sliding-window limiters guard specific abuse vectors (added 2026-06-02):
 
 - **Per-email-address outbound limiter (F8):** `checkOutboundEmailRateLimit(emailHash)` — max 2 emails per address per 5 minutes, keyed by the email's HMAC hash (key prefix `signup:email:`). Gates all four outbound sends in `WaitlistApplicationService` (welcome, deletion-confirmation, deletion-complete, referral-success) via `allowOutboundEmail()` to prevent email-bombing. Only the HMAC hash reaches Upstash (never the raw email). Fail-closed in production; in-memory fallback in dev/test.
-- **Monitoring-tunnel limiter (F9):** `checkMonitoringTunnelRateLimit(ip)` — permissive per-IP 1000/60s on `/api/monitoring`, high enough not to break the Sentry SDK (~40× its normal rate) but enough to cap a billing-amplification flood. Returns 429 + `Retry-After` so the SDK's offline buffer re-delivers. CSRF stays intentionally skipped (the SDK can't send a token).
+- **Monitoring-tunnel limiter (F9):** `checkMonitoringTunnelRateLimit(ip)` — permissive per-IP 1000/60s on `/api/monitoring`, high enough not to break the Sentry SDK (~40× its normal rate) but enough to cap a billing-amplification flood. Returns 429 + `Retry-After`; the browser SDK drops envelopes until then (it does not buffer), and a limiter that cannot ask Redis (absent, or slower than 1 s) answers with `Retry-After: 10` (P15 B1b). CSRF stays intentionally skipped (the SDK can't send a token).
 
 ## 5. CSRF Protection
 

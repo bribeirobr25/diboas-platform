@@ -60,7 +60,8 @@ export async function GET(
     // warm lambda, and the old threshold returned 503s that any uptime monitor
     // would page as DOWN. Memory stays in the authorized payload as telemetry.
     //   unhealthy (503) = database unreachable — the site genuinely cannot serve
-    //   degraded  (200) = redis unreachable — rate limiting fails open, site works
+    //   degraded  (200) = redis unreachable — rate limits fall back to per-instance memory
+    //                     (the email and tunnel limiters refuse in production), site works
     let status: 'healthy' | 'degraded' | 'unhealthy' = 'healthy';
     if (!dbHealthy) {
       status = 'unhealthy';
