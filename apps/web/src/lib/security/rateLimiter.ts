@@ -56,9 +56,18 @@ const FALLBACK_NOTICE_WINDOW_MS = 60_000;
 /** The in-memory store keeps at most this many keys, evicting the oldest (as the sandbox). */
 export const MEMORY_MAX_KEYS = 10_000;
 
+/**
+ * Why the limiter fell back. `timeout`: Redis gave no usable answer in time. That includes a
+ * hang, a refused connection or a name that does not resolve, because the client's retries
+ * outlast the 1 s limit. `unreachable`: Redis answered, but with an error (an HTTP error, an
+ * unreadable body, a malformed result).
+ */
 type FallbackReason = 'timeout' | 'unreachable';
 
-/** An abort or timeout error is a slow Redis; anything else is an unreachable one. */
+/**
+ * An abort or timeout error is a slow Redis; anything else is an unreachable one. With the abort
+ * after the library timeout, an abort reaches this only if the library timer is ever changed.
+ */
 function failureReason(error: unknown): FallbackReason {
   const name = (error as { name?: unknown } | null)?.name;
   return name === 'AbortError' || name === 'TimeoutError' ? 'timeout' : 'unreachable';
@@ -75,6 +84,16 @@ function shouldNotify(key: string, now: number = Date.now()): boolean {
 
 const errorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
+
+/**
+ * A verdict needs numbers. A malformed Redis result (`[]`, `[3]`) makes the library return an
+ * undefined limit or a NaN remainder, which would reach the rate-limit headers and throw.
+ */
+function assertVerdict(r: { limit: unknown; remaining: unknown; reset: unknown }): void {
+  if (![r.limit, r.remaining, r.reset].every((v) => typeof v === 'number' && Number.isFinite(v))) {
+    throw new Error('Upstash answered without a usable verdict');
+  }
+}
 
 // Configuration from environment
 const DEFAULT_LIMIT = RATE_LIMIT_CONFIG.strict.limit;
@@ -220,6 +239,7 @@ export async function checkRateLimit(
       const result = await limiterFor(limit, windowMs).limit(identifier);
       // A timed-out answer is the library's fail-open default, not a verdict (5.1085).
       if (result.reason !== 'timeout') {
+        assertVerdict(result);
         return {
           success: result.success,
           limit: result.limit,
@@ -281,7 +301,10 @@ function checkInMemoryRateLimit(
     // New window. A new key at the cap evicts the oldest (Map keeps insertion order), and a
     // renewed key moves to the end, so the store stays bounded while timeouts reach it.
     if (!entry && inMemoryStore.size >= MEMORY_MAX_KEYS) {
-      inMemoryStore.delete(inMemoryStore.keys().next().value as string);
+      cleanupInMemoryStore(); // expired keys go first, as in the sandbox
+      if (inMemoryStore.size >= MEMORY_MAX_KEYS) {
+        inMemoryStore.delete(inMemoryStore.keys().next().value as string);
+      }
     }
     inMemoryStore.delete(identifier);
     inMemoryStore.set(identifier, {
@@ -409,7 +432,8 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
     success: false,
     limit,
     remaining: 0,
-    reset: Math.ceil(Date.now() / 1000) + UNAVAILABLE_RETRY_S,
+    // From the current whole second, so Retry-After (reset − floor(now)) is exactly 10.
+    reset: Math.floor(Date.now() / 1000) + UNAVAILABLE_RETRY_S,
     reason: 'unavailable',
   });
 
@@ -422,6 +446,7 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
         const r = await instance.limit(identifier);
         // A timed-out answer is the library's fail-open default, not a verdict (5.1085).
         if (r.reason !== 'timeout') {
+          assertVerdict(r);
           return {
             success: r.success,
             limit: r.limit,

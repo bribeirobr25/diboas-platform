@@ -88,9 +88,44 @@ describe('every website limiter has the timeout and every Redis client the abort
   const clients = web.flatMap(({ file, code }) =>
     constructorOptions(code, 'Redis').map((o) => ({ file, o }))
   );
-  const timed = (o: string) => /\btimeout\s*:\s*RATE_LIMIT_TIMEOUT_MS\b/.test(o);
+  const timed = (o: string) =>
+    /\btimeout\s*:\s*RATE_LIMIT_TIMEOUT_MS\s*[,}]/.test(o) && !/\.\.\./.test(o);
   const aborted = (o: string) =>
-    /\bsignal\s*:\s*\(\s*\)\s*=>\s*AbortSignal\.timeout\(\s*REDIS_REQUEST_ABORT_MS\s*\)/.test(o);
+    /\bsignal\s*:\s*\(\s*\)\s*=>\s*AbortSignal\.timeout\(\s*REDIS_REQUEST_ABORT_MS\s*\)\s*[,}]/.test(
+      o
+    ) && !/\.\.\./.test(o);
+
+  // Every file of the website, not only src: middleware, config and scripts too.
+  const WEB = join(REPO, 'apps/web');
+  const everyWebFile = [
+    ...readdirSync(WEB)
+      .filter((f) => /\.(ts|tsx|mjs|js)$/.test(f))
+      .map((f) => join(WEB, f)),
+    ...['src', 'scripts'].flatMap((d) => sourceFiles(join(WEB, d))),
+  ];
+  const LIMITER_FILE = join(WEB, 'src/lib/security/rateLimiter.ts');
+
+  it('should import the Upstash packages only in rateLimiter.ts when scanning all of apps/web', () => {
+    const importers = everyWebFile.filter((file) =>
+      /(from\s*|import\(\s*|require\(\s*)['"]@upstash\/(ratelimit|redis)/.test(
+        stripComments(readFileSync(file, 'utf8'))
+      )
+    );
+    expect(importers).toEqual([LIMITER_FILE]);
+  });
+
+  it('should see every construction (inline options, no fromEnv, exact counts) when reading rateLimiter.ts', () => {
+    const code = stripComments(readFileSync(LIMITER_FILE, 'utf8'));
+    expect(code.match(/new\s+Ratelimit\s*\(/g)?.length).toBe(
+      constructorOptions(code, 'Ratelimit').length
+    );
+    expect(code.match(/new\s+Redis\s*\(/g)?.length).toBe(constructorOptions(code, 'Redis').length);
+    expect(code).not.toMatch(/\bfromEnv\b/);
+    expect(code).toMatch(/import\s*\{\s*Ratelimit\s*\}\s*from\s*'@upstash\/ratelimit'/);
+    expect(code).toMatch(/import\s*\{\s*Redis\s*\}\s*from\s*'@upstash\/redis'/);
+    expect(constructorOptions(code, 'Ratelimit')).toHaveLength(3);
+    expect(constructorOptions(code, 'Redis')).toHaveLength(2);
+  });
 
   it('should find the three limiters and the two Redis clients (the scan is not vacuous)', () => {
     expect(limiters.length).toBeGreaterThanOrEqual(3);

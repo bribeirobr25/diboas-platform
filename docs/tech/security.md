@@ -59,7 +59,7 @@ API routes sanitize text inputs via `sanitizeText()` and validate/normalize emai
 
 **File:** `apps/web/src/lib/security/rateLimiter.ts`
 
-Uses `@upstash/ratelimit` with Upstash Redis for distributed sliding-window rate limiting. Falls back to an in-memory `Map`-based limiter when Redis credentials are not configured.
+Uses `@upstash/ratelimit` with Upstash Redis for distributed sliding-window rate limiting. Falls back to an in-memory `Map`-based limiter (at most 10,000 keys) when Redis credentials are not configured, when Redis errors, or when it gives no answer within 1 s; the email and Sentry-tunnel limiters refuse instead in production (P15 B1b, gate RL-TIMEOUT-1).
 
 Three presets (configured via environment variables):
 

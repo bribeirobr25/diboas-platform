@@ -1306,3 +1306,13 @@ pinned by a test that was watched failing.
   whose only source starts after 2016 states its `historyLimit`. The commit guard's revisable list
   is the catalogue's `revisable` flag, not a second list. Only a run from `main` writes the store's
   `main`.
+
+## Website rate limiter (`apps/web/src/lib/security/rateLimiter.ts`, P15 B1b, 2026-12-03 — do not regress)
+
+- **A timed-out answer is not an answer.** `@upstash/ratelimit` answers `{ success: true, limit: 0, reason: 'timeout' }` when Redis is slow. Every website limiter sets `timeout: RATE_LIMIT_TIMEOUT_MS` (1000), detects a timeout by `reason` (never by `limit === 0`, which a real policy can carry), and then falls back: the general limiter to its in-memory window, the email and Sentry-tunnel limiters to a refusal in production (`reason: 'unavailable'`, reset 10 s ahead from the current whole second).
+- **Every Redis client aborts each request** with the function-form signal `() => AbortSignal.timeout(REDIS_REQUEST_ABORT_MS)` (1500, after the library timeout). A fixed `AbortSignal` aborts once and then fails every later request until a cold start.
+- **A verdict needs numbers;** a malformed result falls back like an error.
+- **Fallback reports are throttled** to one per reason per minute per instance (the dedicated limiters' log per limiter and reason): each server `Logger.error` is a Sentry event.
+- **The in-memory store** holds at most 10,000 keys: expired keys first, then the oldest.
+- **Only `rateLimiter.ts` imports the Upstash packages,** with inline options at every construction. Guard: RL-TIMEOUT-1 (`rateLimiterTimeout.test.ts`, `rateLimitPrivacy.test.ts`, `WaitlistApplicationService.test.ts`).
+- **The browser Sentry SDK does not buffer:** a tunnel 429 drops envelopes until `Retry-After`, and stops a Session Replay for the page session.

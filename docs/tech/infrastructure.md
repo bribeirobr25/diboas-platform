@@ -69,7 +69,7 @@ Single web application (`apps/web`). No backend services, no microservices, no m
 ## 6. Rate Limiting — Upstash Redis
 
 - **Packages:** `@upstash/ratelimit` + `@upstash/redis`.
-- **Fallback:** In-memory rate limiting when Upstash credentials are not configured.
+- **Fallback:** In-memory rate limiting when Upstash credentials are not configured, when Redis errors, or when it gives no answer within 1 s (the email and Sentry-tunnel limiters refuse in production instead).
 - **Three tiers configured via env vars:**
   - **Strict** (sensitive endpoints like signup): 5 req / 60s
   - **Standard** (general API): 30 req / 60s

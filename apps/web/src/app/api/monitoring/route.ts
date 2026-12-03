@@ -29,6 +29,8 @@
  *     The browser SDK does not buffer (no offline transport is configured): it
  *     drops every envelope until `Retry-After`. A limiter that cannot ask Redis
  *     (Upstash absent, or slower than 1 s) refuses with `Retry-After: 10` (P15 B1b).
+ *     Session Replay stops recording for the rest of the page session on any
+ *     non-2xx answer, a 429 included.
  *   - **Deliberately skips `applyCsrf`**: the Sentry SDK posts on every
  *     error/replay-segment without a CSRF token. Defense in depth is the
  *     body-size cap + DSN host validation + the per-IP rate limit above.

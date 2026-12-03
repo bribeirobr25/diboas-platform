@@ -121,7 +121,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     vi.restoreAllMocks();
   });
 
-  it('should pin the timeouts, the unavailable reset and the memory cap', async () => {
+  it('should keep the timeouts, the unavailable reset and the memory cap when read as constants', async () => {
     const m = await load();
     expect(m.RATE_LIMIT_TIMEOUT_MS).toBe(1000);
     expect(m.REDIS_REQUEST_ABORT_MS).toBe(1500);
@@ -134,7 +134,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       ['the default policy', 5, 60000],
       ['another policy', 100, 60000],
     ])(
-      'should answer from memory at the timeout, not before, with %s',
+      'should answer from memory at the timeout, not before, when Redis hangs under %s',
       async (_label, limit, windowMs) => {
         vi.stubGlobal('fetch', hangingFetch());
         const m = await load();
@@ -181,7 +181,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       ['checkOutboundEmailRateLimit', 'hash-1', 2],
       ['checkMonitoringTunnelRateLimit', '198.51.100.1', 1000],
     ] as const)(
-      'should refuse with reason unavailable and a 10 s reset at the timeout in production (%s)',
+      'should refuse with reason unavailable and a 10 s reset when Redis hangs in production (%s)',
       async (fn, key, limit) => {
         state.isProduction = true;
         vi.stubGlobal('fetch', hangingFetch());
@@ -208,7 +208,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       ['checkOutboundEmailRateLimit', 'hash-2', 2],
       ['checkMonitoringTunnelRateLimit', '198.51.100.2', 1000],
     ] as const)(
-      'should use the in-memory window at the timeout outside production (%s)',
+      'should use the in-memory window when Redis hangs outside production (%s)',
       async (fn, key, limit) => {
         vi.stubGlobal('fetch', hangingFetch());
         const m = await load();
@@ -221,7 +221,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       }
     );
 
-    it('should log a failing dedicated limiter once per limiter and reason per minute', async () => {
+    it('should log once per limiter and reason per minute when a dedicated limiter keeps failing', async () => {
       state.isProduction = true;
       vi.stubGlobal('fetch', failingFetch());
       const m = await load();
@@ -246,7 +246,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
   });
 
   describe('every Redis request carries its own abort signal', () => {
-    it('should give each request a fresh signal of REDIS_REQUEST_ABORT_MS and settle an aborted one on the error path', async () => {
+    it("should settle on the error path when the request's own REDIS_REQUEST_ABORT_MS signal aborts", async () => {
       const fetch = hangingFetch();
       vi.stubGlobal('fetch', fetch);
       const m = await load();
@@ -267,7 +267,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       expect(fallbackLogs(m.Logger)[0][1]).toMatchObject({ reason: 'timeout' });
     });
 
-    it('should let the next request through after one was aborted (the signal is not fixed)', async () => {
+    it('should let the next request through when an earlier one was aborted (the signal is not fixed)', async () => {
       let hang = true;
       const hung = hangingFetch();
       const ok = answering((cmd) => (String(cmd[0]).toLowerCase() === 'ping' ? 'PONG' : null));
@@ -302,7 +302,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
   });
 
   describe('the fallback is reported once per reason per minute', () => {
-    it('should log and emit once for many failures, then again after a minute', async () => {
+    it('should log and emit once, then again after a minute, when failures repeat', async () => {
       vi.stubGlobal('fetch', failingFetch());
       const m = await load();
 
@@ -311,7 +311,11 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       expect(fallbackLogs(m.Logger)[0][1]).toMatchObject({ reason: 'unreachable' });
       expect(state.emit).toHaveBeenCalledTimes(1);
 
-      await vi.advanceTimersByTimeAsync(60_000);
+      await vi.advanceTimersByTimeAsync(59_999);
+      await m.checkRateLimit('203.0.113.19', 5, 60000);
+      expect(fallbackLogs(m.Logger)).toHaveLength(1);
+      expect(state.emit).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
       await m.checkRateLimit('203.0.113.20', 5, 60000);
       expect(fallbackLogs(m.Logger)).toHaveLength(2);
       expect(state.emit).toHaveBeenCalledTimes(2);
@@ -324,7 +328,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
       expect(state.emit).toHaveBeenCalledTimes(1);
     });
 
-    it('should report a timeout and an unreachable Redis separately', async () => {
+    it('should report each reason separately when a timeout follows an unreachable Redis', async () => {
       vi.stubGlobal('fetch', failingFetch());
       const m = await load();
       await m.checkRateLimit('203.0.113.40', 5, 60000);
@@ -340,7 +344,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     });
   });
 
-  it('should leave no timer behind after a health ping answers', async () => {
+  it('should leave no timer behind when a health ping answers', async () => {
     vi.stubGlobal(
       'fetch',
       answering(() => 'PONG')
@@ -350,7 +354,53 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('should keep at most MEMORY_MAX_KEYS keys, evicting the oldest', async () => {
+  it('should leave no timer behind when a health ping fails', async () => {
+    vi.stubGlobal('fetch', failingFetch());
+    const m = await load();
+    await expect(m.pingRedis()).resolves.toBe(false);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it.each(['TimeoutError', 'AbortError'])(
+    'should label the fallback timeout when the request aborts with %s',
+    async (name) => {
+      vi.stubGlobal('fetch', hangingFetch());
+      const m = await load();
+      const call = track(m.checkRateLimit('203.0.113.50', 5, 60000));
+      await vi.advanceTimersByTimeAsync(0);
+      signals[0].controller.abort(new DOMException('aborted', name));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(call.settled).toBe(true);
+      expect(fallbackLogs(m.Logger)[0][1]).toMatchObject({ reason: 'timeout' });
+    }
+  );
+
+  it('should take a real Redis answer with limit 0 as an answer when the policy allows none', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answering((cmd) => (String(cmd[0]).toLowerCase() === 'evalsha' ? [-1, 0] : null))
+    );
+    const m = await load();
+    const result = await m.checkRateLimit('203.0.113.60', 0, 60000);
+    expect(result).toMatchObject({ success: false, limit: 0 });
+    expect(fallbackLogs(m.Logger)).toEqual([]);
+  });
+
+  it('should keep a renewed key when the store fills after its renewal', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    const m = await load();
+    await m.checkRateLimit('renewed', 1, 1000);
+    await m.checkRateLimit('other', 1, 60000);
+    vi.setSystemTime(NOW.getTime() + 2000); // 'renewed' expired, renewed below
+    expect((await m.checkRateLimit('renewed', 1, 60000)).success).toBe(true);
+    for (let i = 0; i < m.MEMORY_MAX_KEYS - 2; i += 1) await m.checkRateLimit(`f${i}`, 1, 60000);
+    await m.checkRateLimit('one-more', 1, 60000); // evicts the oldest: 'other', not 'renewed'
+    expect((await m.checkRateLimit('renewed', 1, 60000)).success).toBe(false);
+  });
+
+  it('should evict the oldest key when the store reaches MEMORY_MAX_KEYS', async () => {
     vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
     vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
     vi.spyOn(Math, 'random').mockReturnValue(0.5); // no periodic clean-up in between
@@ -360,8 +410,46 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     expect((await m.checkRateLimit('oldest', 1, 60000)).success).toBe(false);
     for (let i = 0; i < m.MEMORY_MAX_KEYS; i += 1) await m.checkRateLimit(`k${i}`, 1, 60000);
 
-    // 'oldest' was evicted to make room, so it starts a fresh window; 'k1' is still counted.
+    // 'oldest' was evicted to make room, so it starts a fresh window; the newest key is still counted.
     expect((await m.checkRateLimit('oldest', 1, 60000)).success).toBe(true);
     expect((await m.checkRateLimit(`k${m.MEMORY_MAX_KEYS - 1}`, 1, 60000)).success).toBe(false);
+  });
+
+  it('should send Retry-After 10 when the refusal falls between two seconds', async () => {
+    vi.setSystemTime(NOW.getTime() + 437);
+    state.isProduction = true;
+    vi.stubGlobal('fetch', failingFetch());
+    const m = await load();
+    const refusal = await m.checkMonitoringTunnelRateLimit('198.51.100.70');
+    expect(refusal.reason).toBe('unavailable');
+    expect(m.createRateLimitHeaders(refusal).get('Retry-After')).toBe('10');
+  });
+
+  it.each([
+    ['an empty result', []],
+    ['a result without a limit', [3]],
+  ])('should fall back instead of answering when Redis returns %s', async (_label, answer) => {
+    vi.stubGlobal(
+      'fetch',
+      answering((cmd) => (String(cmd[0]).toLowerCase() === 'evalsha' ? answer : null))
+    );
+    const m = await load();
+    const result = await m.checkRateLimit('203.0.113.80', 5, 60000);
+    expect(result).toEqual(expect.objectContaining({ success: true, limit: 5, remaining: 4 }));
+    expect(() => m.createRateLimitHeaders(result)).not.toThrow();
+    expect(fallbackLogs(m.Logger)[0][1]).toMatchObject({ reason: 'unreachable' });
+  });
+
+  it('should drop expired keys before evicting a live one when the store is full', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    const m = await load();
+    expect((await m.checkRateLimit('live', 1, 60000)).success).toBe(true);
+    for (let i = 0; i < m.MEMORY_MAX_KEYS - 1; i += 1) await m.checkRateLimit(`short${i}`, 1, 1000);
+    vi.setSystemTime(NOW.getTime() + 2000); // every short window has expired
+    await m.checkRateLimit('new', 1, 60000);
+    // 'live' is the oldest key, but the expired ones went first, so it is still counted.
+    expect((await m.checkRateLimit('live', 1, 60000)).success).toBe(false);
   });
 });
