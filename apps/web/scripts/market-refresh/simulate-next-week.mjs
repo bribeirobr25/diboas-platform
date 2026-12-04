@@ -18,8 +18,9 @@
  *     restore can never be ambiguous;
  *   * it snapshots every file first and restores in a `finally`, so a failing
  *     gate still leaves the tree clean;
- *   * everything it touches is git-tracked, so `git checkout -- <dir>` is the
- *     backstop if the process is killed outright.
+ *   * a per-worktree lock (lib/sim-lock.mjs, 5.1094) is taken before any change:
+ *     a run killed outright leaves it behind, the next start refuses (exit 4) and
+ *     names the files left changed, and only `--recover` rewrites them from HEAD.
  *
  * It does NOT fetch. The point is the shape of next week's data, not its values.
  *
@@ -30,9 +31,9 @@
  * a failure mode that HAPPENED or is PREDICTED, and each must PASS the blocking
  * gate, because each is a legitimate state of the world the pipeline must be able
  * to publish honestly:
- *   A  normal week        — +7d; monthly sources are NOT rolled, so they may go
+ *   A  the next real week — +7d; monthly sources are NOT rolled, so they may go
  *                           DELAYED (the 2026-10-26 M2 case, 5.462)
- *   B  skip week          — +14d, one ETF Friday missing (2026-09-28, 5.463);
+ *   B  skip week          — +14d, one ETF Friday or more missing (2026-09-28, 5.463);
  *                           ETF-01 must publish UNAVAILABLE with the gapped wording
  *   C  ETF leg failed     — +7d, no new ETF snapshot (5.465)
  *   E  ETF collection incomplete (2026-10-19) — +7d, the pull returns prices but
@@ -53,15 +54,18 @@
  *                           incomplete-record week not collected again (the
  *                           library outcome; run.mjs's exit 21 for the latter
  *                           is tested in etfWorkflowMessages.test.ts).
+ * The ETF week a collecting scenario writes is the run's own: the most recent
+ * Friday on or before its moved clock (etfSnapshotAnchor, 5.1094); a week the
+ * ledger already holds is not collected again, as in a real run.
  * A successful collection (A, B) copies the latest COMPLETE record's funds onto
- * the next anchor (synthetic, test-only): copying the latest record would copy
+ * that anchor (synthetic, test-only): copying the latest record would copy
  * an incomplete one once the ledger holds it (the 2026-10-16 record does).
  * ETF-01 is re-scored with the REAL engine and archive functions after the
  * ledger moves, and the score / band follow through `scoreSignals` — so the
  * generated copy is what a real run would produce, not a stale ACTIVE record
  * sitting beside a gapped ledger.
  *
- *   node apps/web/scripts/market-refresh/simulate-next-week.mjs
+ *   node apps/web/scripts/market-refresh/simulate-next-week.mjs [--help]
  */
 
 import { execFileSync } from 'node:child_process';
@@ -70,7 +74,20 @@ import os from 'node:os';
 import path from 'node:path';
 import { REPO_ROOT, SHARED_DIR, MONTHLY_PRICES_PATH } from './lib/paths.mjs';
 import { isDirectInvocation } from './lib/invocation.mjs';
-import { resolveEtfSignals, readSnapshots, recordEtfSnapshot } from './lib/etf-flows.mjs';
+import {
+  resolveEtfSignals,
+  readSnapshots,
+  readAttempts,
+  recordEtfSnapshot,
+  etfSnapshotAnchor,
+} from './lib/etf-flows.mjs';
+import {
+  createLock,
+  lockState,
+  manifestOf,
+  recoverFromLock,
+  releaseLock,
+} from './lib/sim-lock.mjs';
 import { isCompleteSnapshot, ledgerCoverage } from './lib/etf-coverage.mjs';
 import { ETF01_SUSPENSION, isSuspendedEtf } from './lib/etf-suspension.mjs';
 import { archiveSignals } from './lib/archive.mjs';
@@ -87,7 +104,7 @@ import {
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
 import { readStoreInputs } from './lib/store-inputs.mjs';
-import { FETCHED_SOURCES } from './lib/source-registry.mjs';
+import { FETCHED_SOURCES, SCORE_SOURCES } from './lib/source-registry.mjs';
 import { assertMarketSourcesQuality } from './lib/market-sources.mjs';
 import {
   FX_SERIES,
@@ -98,6 +115,8 @@ import {
 } from '../market-data/publish.mjs';
 
 const SHARED = SHARED_DIR;
+/** The ETF ledger's panel row, named as the registry names it (a renamed label follows here). */
+const ETF_SOURCE = SCORE_SOURCES.find((s) => s.signals.includes('ETF-01')).label;
 // Scenario D (5.478) also writes the monthly series the pipeline and the store
 // publisher write (plan 5.760 increment 2), so they are covered by the same
 // dirty-tree refusal, snapshot and restore.
@@ -141,6 +160,168 @@ export const PIPELINE_READER_DIRS = [
 const DAY_MS = 86400000;
 const shiftIso = (iso, d) => new Date(Date.parse(iso) + d * DAY_MS).toISOString();
 const shiftDay = (day, d) => shiftIso(`${day}T00:00:00Z`, d).slice(0, 10);
+
+/** Exit codes (5.1094): a setup error is NOT RUN, never a pipeline failure. */
+export const SIM_EXIT = Object.freeze({
+  ok: 0,
+  failed: 1,
+  args: 2,
+  notRun: 3,
+  locked: 4,
+  restoreIncomplete: 5,
+  refused: 6,
+  interrupted: 130,
+});
+
+/**
+ * Child output a step may print before it fails. A child over `execFileSync`'s 1 MiB default is
+ * killed with SIGTERM (ENOBUFS), which read as an interruption: a failing gate with a long diff
+ * was reported as exit 130 and hid the failure (5.1094 audit).
+ */
+const CHILD_MAX_BUFFER = 256 * 1024 * 1024;
+
+/**
+ * Only a Ctrl-C stops the run. Any other way a child ends (a non-zero exit, ENOBUFS, a worker
+ * killed for memory) is that scenario's failure, reported as one.
+ */
+export function isInterrupt(err) {
+  return err?.signal === 'SIGINT' && err?.code !== 'ENOBUFS';
+}
+
+/**
+ * The end of every run that took the lock: restore, check, and drop the lock only when the data is
+ * clean again. A restore that throws, or leaves anything changed, keeps the lock (exit 5), so the
+ * next start names the files and `--recover` can undo them (5.1094).
+ * @param {{ restore: () => void, status: () => string, release: () => void, lockFile: string,
+ *   log?: (m: string) => void, error?: (m: string) => void }} run
+ * @returns {boolean} true when the restore is incomplete
+ */
+export function finishRun({
+  restore,
+  status,
+  release,
+  lockFile,
+  log = console.log,
+  error = console.error,
+}) {
+  let dirty;
+  try {
+    restore();
+    dirty = status();
+  } catch (err) {
+    dirty = `the restore itself failed: ${err.message}`;
+  }
+  if (dirty) {
+    error(`  ⚠ RESTORE INCOMPLETE (the lock is kept: ${lockFile}):\n${dirty}`);
+    return true;
+  }
+  release();
+  log('  data restored — tree clean');
+  return false;
+}
+
+/**
+ * The run's exit code, from what happened (5.1094). The order is the order of precedence.
+ * @param {{ restoreIncomplete: boolean, interrupted: object | null, failures: string[],
+ *   notRun: string[] }} outcome
+ */
+export function finalExitCode({ restoreIncomplete, interrupted, failures, notRun }) {
+  if (restoreIncomplete) return SIM_EXIT.restoreIncomplete;
+  if (interrupted) return SIM_EXIT.interrupted;
+  if (failures.length) return SIM_EXIT.failed;
+  if (notRun.length) return SIM_EXIT.notRun;
+  return SIM_EXIT.ok;
+}
+
+/** The scenario's state cannot be a real week's: reported as NOT RUN (exit 3), never as red. */
+export class SimSetupError extends Error {}
+
+/** What the ETF leg does on a simulated run (5.1094: a required mode, not an anchor offset). */
+export const ETF_MODES = Object.freeze(['collect', 'incomplete', 'failed', 'already-recorded']);
+
+export function assertEtfMode(mode) {
+  if (!ETF_MODES.includes(mode))
+    throw new Error(`advance(): etf must be one of ${ETF_MODES.join(', ')}; got ${mode}`);
+  return mode;
+}
+
+/**
+ * Where a collecting run puts next week's ETF data (5.1094). The anchor is the run's own rule
+ * at the moved clock (`etfSnapshotAnchor`, the rule run.mjs uses), never the ledger's last
+ * anchor plus a week: that re-played a week the real run had already attempted.
+ *   * the anchor already in the ledger with a complete record: `already-recorded`, as the real
+ *     run finds it (a manual, reviewed append after a failed core run leaves that state); the run
+ *     collects nothing and its core run goes on;
+ *   * the anchor holding an INCOMPLETE ledger record (one written before the completeness rule):
+ *     `incomplete-record`; the real run refuses that week (`run.mjs` incompleteRecord, exit 21,
+ *     fail-open for the score) and collects nothing;
+ *   * an anchor below the latest ledger or attempts anchor: no real run can produce that, so it
+ *     is a setup error (NOT RUN), never a red scenario.
+ * @param {{ computedAt: string, ledger: { anchor: string }[], attempts: { anchor?: string }[] }} io
+ * @returns {{ anchor: string, outcome: 'collect' | 'already-recorded' | 'incomplete-record' }}
+ */
+export function nextScenarioAnchor({ computedAt, ledger, attempts }) {
+  const anchor = etfSnapshotAnchor(new Date(computedAt));
+  const existing = ledger.find((r) => r.anchor === anchor);
+  if (existing)
+    return {
+      anchor,
+      outcome: isCompleteSnapshot(existing) ? 'already-recorded' : 'incomplete-record',
+    };
+  const latest = [...ledger, ...attempts]
+    .map((r) => r?.anchor)
+    .filter((a) => typeof a === 'string')
+    .sort()
+    .at(-1);
+  if (latest && latest > anchor)
+    throw new SimSetupError(
+      `scenario setup: the simulated week (${anchor}, clock ${computedAt}) is before the last real one (${latest})`
+    );
+  return { anchor, outcome: 'collect' };
+}
+
+/**
+ * Scenario E's own expected week, worked out apart from `etfSnapshotAnchor` (its own weekday
+ * arithmetic), so a wrong shared rule cannot make E's check pass with it.
+ */
+export function expectedEtfWeek(computedAtIso) {
+  const d = new Date(computedAtIso);
+  const daysBack = [2, 3, 4, 5, 6, 0, 1][d.getUTCDay()];
+  const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - daysBack));
+  return day.toISOString().slice(0, 10);
+}
+
+const USAGE = `usage: node apps/web/scripts/market-refresh/simulate-next-week.mjs [--scenario=<key>] [--store=<dir>] [--recover] [--help]
+  --scenario=<key>  run one scenario (--help lists the keys)
+  --store=<dir>     scenario G reads the real store moved a week
+  --recover         undo the data an interrupted run left changed (the lock names it)
+  --help            this text
+exit codes: 0 every scenario passed · 1 a scenario failed · 2 bad arguments ·
+  3 NOT RUN (scenario setup) · 4 locked (a run in progress, or an interrupted run to recover) ·
+  5 the data could not be restored · 6 refused to start (the market data is not clean;
+  nothing was touched) · 130 interrupted (Ctrl-C while a step ran)`;
+
+/**
+ * The arguments, parsed before anything else is touched (5.1094): an unknown argument used to
+ * run every scenario. A lone `--` (pnpm forwards it) is ignored.
+ * @returns {{ help?: true, recover?: true, scenario?: string, store?: string, error?: string }}
+ */
+export function parseArgs(argv, keys) {
+  const out = {};
+  for (const a of argv) {
+    if (a === '--') continue;
+    if (a === '--help') out.help = true;
+    else if (a === '--recover') out.recover = true;
+    else if (a.startsWith('--scenario=')) {
+      if (out.scenario !== undefined) return { error: 'repeated --scenario' };
+      out.scenario = a.slice('--scenario='.length);
+      if (!keys.includes(out.scenario))
+        return { error: `unknown scenario ${out.scenario}; keys: ${keys.join(' ')}` };
+    } else if (a.startsWith('--store=') && a.length > '--store='.length) out.store = a.slice(8);
+    else return { error: `unknown argument ${a}` };
+  }
+  return out;
+}
 
 function assertClean() {
   const out = execFileSync('git', ['status', '--porcelain', ...WATCHED], {
@@ -274,19 +455,13 @@ function rollMonths(n, factor) {
 
 /**
  * Move the world on by one cycle, the way a real run leaves it.
- * @param {{ days: number, etfDays: number | null, etfIncomplete?: boolean }} opts
- *   etfDays = how far the new ETF anchor moves past the latest record (null =
- *   the ETF leg failed: nothing collected); etfIncomplete = the pull came back
- *   without share counts and goes through the real refusal (scenario E)
+ * @param {{ days: number, etf: 'collect' | 'incomplete' | 'failed' | 'already-recorded' }} opts
+ *   etf = what the ETF leg does: a complete pull, a pull without share counts (the real refusal,
+ *   scenario E), nothing (the leg failed), or nothing because the week is already in the ledger
+ *   (a same-day re-run). The week itself comes from the clock (`nextScenarioAnchor`, 5.1094).
  */
-function advance({
-  days,
-  etfDays,
-  etfIncomplete = false,
-  btcRoll = false,
-  correction = false,
-  m2Stale = false,
-}) {
+function advance({ days, etf: etfMode, btcRoll = false, correction = false, m2Stale = false }) {
+  assertEtfMode(etfMode);
   const p = (f) => path.join(SHARED, f);
   const computed = JSON.parse(fs.readFileSync(p('computed.json'), 'utf8'));
   computed.computed_at = shiftIso(computed.computed_at, days);
@@ -351,12 +526,27 @@ function advance({
   const etfPath = p('etf-shares-weekly.jsonl');
   let etf = 0;
   let refusal = null;
+  /** Where this call placed next week's ETF data, and what a real run would do there. */
+  let etfPlaced = null;
   if (fs.existsSync(etfPath)) {
     const rows = readSnapshots(etfPath);
-    if (etfDays !== null) {
-      const nextAnchor = shiftDay(rows[rows.length - 1].anchor, etfDays);
+    if (etfMode === 'collect' || etfMode === 'incomplete') {
+      const placed = nextScenarioAnchor({
+        computedAt: computed.computed_at,
+        ledger: rows,
+        attempts: readAttempts(p('etf-snapshot-attempts.jsonl')),
+      });
+      etfPlaced = placed;
+      if (placed.outcome !== 'collect' && etfMode === 'incomplete')
+        throw new SimSetupError(
+          `scenario setup: the week ${placed.anchor} already holds a ${placed.outcome === 'already-recorded' ? 'complete' : 'incomplete'} ledger record, so a refused pull cannot be rehearsed`
+        );
+      const nextAnchor = placed.anchor;
       const base = [...rows].reverse().find(isCompleteSnapshot);
-      if (etfIncomplete) {
+      if (placed.outcome !== 'collect') {
+        // As the real run: that week is not collected again (already recorded: "nothing to do";
+        // an incomplete record: refused, exit 21), and the core run goes on.
+      } else if (etfMode === 'incomplete') {
         const before = fs.readFileSync(etfPath);
         const funds = Object.fromEntries(
           Object.entries(base.funds).map(([t, f]) => [t, { ...f, shares: null }])
@@ -407,7 +597,7 @@ function advance({
   // Scenario J (5.875): the M2 print stops arriving. MAC-03's anchor is aged by whole months,
   // the fewest that put its row past `stale_after` by the panel's own rule (deriveDataStatus),
   // while the ETF ledger keeps pace, so the LOW week comes from M2 alone, through the blocking
-  // step. (Scenario H reaches LOW only through the ETF row, already UNAVAILABLE.)
+  // step.
   if (m2Stale) {
     const m2 = computed.signals.find((s) => s.id === 'MAC-03');
     if (!m2?.anchor) throw new Error('no MAC-03 anchor to age');
@@ -443,6 +633,7 @@ function advance({
 
   return {
     refusal,
+    etfPlaced,
     weekly,
     archive: archive.length + 1,
     etf,
@@ -466,17 +657,17 @@ const etfExpectation = (fallback) =>
 const SCENARIOS = [
   {
     key: 'A',
-    name: 'normal week (monthly sources not rolled)',
+    name: 'the next real week (monthly sources not rolled)',
     days: 7,
-    etfDays: 7,
+    etf: 'collect',
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
   },
   {
     key: 'B',
-    name: 'skip week — previous refresh PR never merged',
+    name: 'skip week — previous refresh PR never merged (at least one Friday missing)',
     days: 14,
-    etfDays: 14,
+    etf: 'collect',
     expectEtf: etfExpectation({ state: 'UNAVAILABLE', variant: ETF_VARIANT.GAPPED }),
     // What the READER sees (5.476): the variant sentence in every locale, never the
     // warm-up one ("…of 5 weekly share-count snapshots recorded").
@@ -486,7 +677,7 @@ const SCENARIOS = [
     key: 'C',
     name: 'ETF leg failed — no new snapshot',
     days: 7,
-    etfDays: null,
+    etf: 'failed',
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
   },
@@ -494,8 +685,7 @@ const SCENARIOS = [
     key: 'E',
     name: 'ETF collection incomplete — refused, kept as evidence, then retried',
     days: 7,
-    etfDays: 7,
-    etfIncomplete: true,
+    etf: 'incomplete',
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
   },
@@ -503,7 +693,7 @@ const SCENARIOS = [
     key: 'F',
     name: 'two unmerged weeks carried into one run (C1a)',
     days: 7,
-    etfDays: 7,
+    etf: 'collect',
     weeks: 2,
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
@@ -512,10 +702,10 @@ const SCENARIOS = [
     key: 'H',
     name: 'Bitcoin month-roll through the blocking step (5.860)',
     // the first weekly step whose clock needs the next Bitcoin month (computed in main). The ETF
-    // ledger moves one week while the clock moves several, so its row goes past its stale date:
-    // this also rehearses a LOW week, where the panel must equal its read-time rule (PIPE-5).
+    // leg collects the clock's week, as a real run would (5.1094); scenario J rehearses the LOW
+    // week (H's "lagging ledger" LOW held only in some weeks, and H never asserted it).
     btcRoll: true,
-    etfDays: 7,
+    etf: 'collect',
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
   },
@@ -523,7 +713,7 @@ const SCENARIOS = [
     key: 'I',
     name: 'same-day re-run through the blocking step (5.860)',
     days: 7,
-    etfDays: 7,
+    etf: 'collect',
     rerunSameDay: true,
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
@@ -532,7 +722,7 @@ const SCENARIOS = [
     key: 'J',
     name: 'M2 print overdue past its stale date, ETF ledger keeping pace (5.875)',
     days: 7,
-    etfDays: 7,
+    etf: 'collect',
     m2Stale: true,
     expectEtf: etfExpectation(undefined),
     expectEtfSentence: SUSPENDED || undefined,
@@ -566,7 +756,7 @@ const SCENARIOS = [
 function assertM2Stale() {
   const status = JSON.parse(fs.readFileSync(path.join(SHARED, 'data-status.json'), 'utf8'));
   const m2 = status.sources.find((s) => s.source.includes('M2SL'));
-  const etf = status.sources.find((s) => s.source.startsWith('Polygon:ETF'));
+  const etf = status.sources.find((s) => s.source === ETF_SOURCE);
   const fail = (msg) => {
     throw Object.assign(new Error(msg), { stdout: '' });
   };
@@ -575,7 +765,12 @@ function assertM2Stale() {
     fail(`confidence ${status.overall_confidence}, expected LOW`);
   if (!status.low_confidence_causes?.past_stale?.some((s) => s.includes('M2SL')))
     fail('the LOW week does not name M2 as past its stale date');
-  if (etf?.status === 'STALE') fail('the ETF row went STALE: the ledger did not keep pace');
+  if (!etf) fail(`no ${ETF_SOURCE} row in data-status.json: the checks below would read nothing`);
+  if (etf.status === 'STALE') fail('the ETF row went STALE: the ledger did not keep pace');
+  // While ETF-01 is suspended the row is UNAVAILABLE, never STALE, so the line above cannot
+  // fail; the LOW causes still name a ledger that stopped (5.1094).
+  if (status.low_confidence_causes?.past_stale?.some((s) => s === ETF_SOURCE))
+    fail('the ETF row is past its stale date: the ledger did not keep pace');
   console.log('  ✓ M2 STALE, the week LOW for M2 alone, the ETF row not stale (scenario J)');
 }
 
@@ -609,7 +804,7 @@ function assertEtfSentence() {
   // The panel is the seam's SECOND consumer (data-status.mjs branches on the same
   // `variant`): the ETF row must be UNAVAILABLE and say why, not "warming up".
   const panel = JSON.parse(fs.readFileSync(path.join(SHARED, 'data-status.json'), 'utf8'));
-  const row = panel.sources.find((x) => x.source.startsWith('Polygon:ETF'));
+  const row = panel.sources.find((x) => x.source === ETF_SOURCE);
   const reason =
     variant === ETF_VARIANT.GAPPED ? `${record.values.gapDays}-day gap` : 'is suspended';
   if (row?.status !== 'UNAVAILABLE' || !String(row?.message).includes(reason))
@@ -662,14 +857,25 @@ function assertEtfSentence() {
  * and a complete pull for the same week is then accepted with the evidence
  * file left byte-identical.
  */
-function assertRefusalAndRetry({ anchor, complete }) {
+function assertRefusalAndRetry(refusal) {
   const fail = (msg) => {
     throw Object.assign(new Error(msg), { stdout: '' });
   };
+  // The expected week is worked out here, from the clock the run wrote, never taken from
+  // advance() (5.1094): the scenario must not grade itself.
+  const { computed_at: ranAt } = JSON.parse(
+    fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8')
+  );
+  const anchor = expectedEtfWeek(ranAt);
+  if (refusal.anchor !== anchor)
+    fail(
+      `the simulated refusal is for ${refusal.anchor}; the run's clock (${ranAt}) says ${anchor}`
+    );
+  const complete = { ...refusal.complete, anchor };
   const ledgerPath = path.join(SHARED, 'etf-shares-weekly.jsonl');
   const attemptsPath = path.join(SHARED, 'etf-snapshot-attempts.jsonl');
   const panel = JSON.parse(fs.readFileSync(path.join(SHARED, 'data-status.json'), 'utf8'));
-  const row = panel.sources.find((x) => x.source.startsWith('Polygon:ETF'));
+  const row = panel.sources.find((x) => x.source === ETF_SOURCE);
   if (!String(row?.message).includes(`latest collection attempt (anchor ${anchor}`))
     fail(`ETF panel row does not name the refused attempt: ${row?.message}`);
   if (String(row?.last_updated_at).startsWith(anchor))
@@ -690,14 +896,19 @@ function assertRefusalAndRetry({ anchor, complete }) {
 }
 
 const sh = (cmd, args) =>
-  execFileSync(cmd, args, { cwd: REPO_ROOT, encoding: 'utf8', stdio: 'pipe' });
+  execFileSync(cmd, args, {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    stdio: 'pipe',
+    maxBuffer: CHILD_MAX_BUFFER,
+  });
 
 /**
  * Scenario F (C1a): what a carried run must still guarantee, after the gate.
  * Every input is the scenario's own: the baseline is git HEAD, and the
  * incomplete week is appended here rather than looked for in the ledger.
  */
-function assertCarry({ baseline, generated }) {
+function assertCarry({ baseline, generated, carried }) {
   const fail = (msg) => {
     throw Object.assign(new Error(msg), { stdout: '' });
   };
@@ -709,8 +920,10 @@ function assertCarry({ baseline, generated }) {
   const ledger = readSnapshots(ledgerPath);
   if (archive.length !== baseline.archive + 2)
     fail(`expected 2 archive lines beyond main, got ${archive.length - baseline.archive}`);
-  if (ledger.length !== baseline.etf + 2)
-    fail(`expected 2 ETF snapshots beyond main, got ${ledger.length - baseline.etf}`);
+  const weeks = carried.filter((c) => c.collected).map((c) => c.expected);
+  const added = ledger.slice(baseline.etf).map((r) => r.anchor);
+  if (added.join() !== weeks.join())
+    fail(`expected the carried ETF weeks ${weeks.join(', ')} beyond main, got ${added.join(', ')}`);
   const computed = JSON.parse(fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8'));
   const etf01 = computed.signals.find((x) => x.id === 'ETF-01');
   if (SUSPENDED && (etf01.state !== 'UNAVAILABLE' || etf01.points !== 0))
@@ -739,6 +952,8 @@ function assertCarry({ baseline, generated }) {
     fail(`a complete duplicate of ${latest.anchor} was not refused cleanly: ${dup.outcome}`);
   // A week holding an incomplete record (written before the completeness rule)
   // is kept as written: the run maps this to exit 21 (run.mjs incompleteRecord).
+  // Latest + 7 on purpose, not the run's clock rule (5.1094): this checks the library's handling
+  // of a week that holds an incomplete record, and needs only a week no record holds yet.
   const nextAnchor = shiftDay(latest.anchor, 7);
   const incomplete = {
     ...latest,
@@ -788,7 +1003,7 @@ function daysToBtcRoll() {
  *     clock because the real store holds no top-up days: read there, its Bitcoin (Friday's) is
  *     past the score's 3-day limit, which is why the top-up collects Bitcoin (TOPUP-1).
  */
-function storeBackedWeek() {
+function storeBackedWeek(storeArg) {
   const computed = JSON.parse(fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8'));
   const ranAt = new Date(computed.computed_at);
   // the next Tuesday 6 to 8 days on: from a Monday run (the switch week) it is 8 days, from a
@@ -903,8 +1118,7 @@ function storeBackedWeek() {
     console.log(
       `  ✓ without the top-up the score stops on Bitcoin's recency (decision B-2), as ruled`
     );
-    const real =
-      process.argv.find((a) => a.startsWith('--store='))?.slice(8) ?? process.env.SIM_STORE;
+    const real = storeArg ?? process.env.SIM_STORE;
     if (real) {
       // the real store, every daily row moved seven days on (M2 keeps its months)
       const moved = path.join(tmp, 'real', 'daily');
@@ -945,18 +1159,225 @@ function storeBackedWeek() {
   }
 }
 
-function main() {
-  assertClean();
-  const snap = snapshot();
-  const only = process.argv.find((a) => /^--scenario=/.test(a))?.split('=')[1];
+const git = (args) => execFileSync('git', args, { cwd: REPO_ROOT, encoding: 'utf8' }).trim();
+
+/** The lock lives in this worktree's own git folder: per worktree, not world-writable. */
+function lockFilePath() {
+  return path.resolve(REPO_ROOT, git(['rev-parse', '--git-path', 'simulate-next-week.lock']));
+}
+
+/** Every path the run may change, as `snapshot()` holds them, absolute. */
+const snapshotPaths = (snap) =>
+  Object.keys(snap).map((k) => (k.startsWith('\u0000') ? k.slice(1) : path.join(SHARED, k)));
+
+const SHARED_REL = path.relative(REPO_ROOT, SHARED);
+const PUBLISHED_REL = new Set(PUBLISHED.map((f) => path.relative(REPO_ROOT, f)));
+export const writableRel = (rel) =>
+  PUBLISHED_REL.has(rel) || (path.dirname(rel) === SHARED_REL && !rel.endsWith('/'));
+
+const watchedStatus = () =>
+  execFileSync('git', ['status', '--porcelain', ...WATCHED], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  }).trimEnd();
+
+/**
+ * What handleLock asks of the repository; tests pass their own.
+ * @typedef {object} LockIo
+ * @property {(pid: number) => boolean} [alive] whether the lock's run is still going (default: simulatorAlive)
+ * @property {() => string} head
+ * @property {() => string} changed  `git status --porcelain` of the market data, '' when clean
+ * @property {(a: string, b: string) => boolean} marketDiffers
+ * @property {(lockFile: string, lock: any, head: string) =>
+ *   { ok: boolean, reason?: string, rewritten?: string[], removed?: string[] }} recover
+ * @property {(m: string) => void} log
+ * @property {(m: string) => void} error
+ */
+
+/** @type {LockIo} the real repository */
+const LOCK_IO = {
+  head: () => git(['rev-parse', 'HEAD']),
+  changed: watchedStatus,
+  marketDiffers: (a, b) => {
+    try {
+      git(['diff', '--quiet', a, b, '--', ...WATCHED]);
+      return false;
+    } catch {
+      return true;
+    }
+  },
+  recover: (lockFile, lock, head) =>
+    recoverFromLock({
+      lockFile,
+      lock,
+      head,
+      repoRoot: REPO_ROOT,
+      sharedRel: SHARED_REL,
+      allowed: writableRel,
+      showHead: (rel) =>
+        execFileSync('git', ['show', `HEAD:${rel}`], { cwd: REPO_ROOT, maxBuffer: 1 << 28 }),
+    }),
+  log: (m) => console.log(m),
+  error: (m) => console.error(m),
+};
+
+/**
+ * A lock left by another run: refuse while it runs; after an interruption, name what it left
+ * changed and undo it only on `--recover` (5.1094, plan v2 §2.6). Every refusal names the lock
+ * and the files changed now, so a person can always see the state and clear it by hand.
+ * @returns {number | null} an exit code, or null to go on with a run
+ */
+/**
+ * @param {string} lockFile
+ * @param {boolean | undefined} recover
+ * @param {LockIo} [io]
+ */
+export function handleLock(lockFile, recover, io = LOCK_IO) {
+  const st = lockState(lockFile, io.alive);
+  if (st.state === 'none') {
+    if (recover) {
+      io.log('  nothing to recover: no interrupted run left a lock');
+      return SIM_EXIT.ok;
+    }
+    return null;
+  }
+  const changed = io.changed();
+  const now = changed
+    ? `The market data is changed now:\n${changed}`
+    : 'The market data is clean now.';
+  if (st.state === 'corrupt') {
+    io.error(
+      `  ✖ the simulator's lock is unreadable (${st.reason}): ${lockFile}\n    ${now}\n    Restore the data by hand if needed (git restore), then remove the lock.`
+    );
+    return SIM_EXIT.locked;
+  }
+  if (st.state === 'running') {
+    io.error(
+      `  ✖ another simulator run is in progress in this worktree (pid ${st.lock.pid}, since ${st.lock.startedAt}); nothing was touched.\n` +
+        `    ${now}\n` +
+        `    If no simulator is running, the lock is stale: remove ${lockFile}, then restore the data by hand if needed.`
+    );
+    return SIM_EXIT.locked;
+  }
+  const head = io.head();
+  if (!recover) {
+    io.error(
+      `  ✖ a simulator run was interrupted (pid ${st.lock.pid}, started ${st.lock.startedAt} at ${st.lock.head}).\n` +
+        `    It may have left market data changed. ${now}\n` +
+        `    Check that no simulator child (generate.mjs, publish.mjs) is still running, then undo it with:\n` +
+        `      node apps/web/scripts/market-refresh/simulate-next-week.mjs --recover\n` +
+        `    --recover rewrites every file the run could change from HEAD, including edits made since,\n` +
+        `    and removes only files a run creates; it stops on any other new file and names it.`
+    );
+    return SIM_EXIT.locked;
+  }
+  if (st.lock.head !== head) {
+    const note = io.marketDiffers(st.lock.head, head)
+      ? 'the market data DIFFERS between them: a commit made since may hold simulated data'
+      : 'the market data is the same in both commits';
+    io.error(
+      `  ✖ the interrupted run started at ${st.lock.head}; HEAD is now ${head} (${note}).\n` +
+        `    --recover restores only at the same HEAD. Check the commits, restore the data by hand, then remove ${lockFile}.`
+    );
+    return SIM_EXIT.locked;
+  }
+  const res = io.recover(lockFile, st.lock, head);
+  if (!res.ok) {
+    io.error(`  ✖ recovery stopped: ${res.reason}; the lock is kept: ${lockFile}`);
+    return SIM_EXIT.locked;
+  }
+  io.log(
+    `  ✓ recovered the interrupted run: ${res.rewritten.length} file(s) rewritten from HEAD${res.rewritten.length ? ' (' + res.rewritten.join(', ') + ')' : ''}, ` +
+      `${res.removed.length} created file(s) removed${res.removed.length ? ' (' + res.removed.join(', ') + ')' : ''}; the lock is removed. Run the simulator again.`
+  );
+  return SIM_EXIT.ok;
+}
+
+/** HEAD cannot restore an ignored file, and `git status` does not show one: refuse to start. */
+function assertNoIgnored() {
+  const ignored = git([
+    'ls-files',
+    '--others',
+    '--ignored',
+    '--exclude-standard',
+    '--',
+    ...WATCHED,
+  ]);
+  if (ignored)
+    throw new Error(
+      `ignored files under the market data the run could change; remove them first:\n${ignored}`
+    );
+}
+
+function main(argv = process.argv.slice(2)) {
+  const args = parseArgs(
+    argv,
+    SCENARIOS.map((x) => x.key)
+  );
+  if (args.error) {
+    console.error(`  ✖ ${args.error}\n${USAGE}`);
+    process.exitCode = SIM_EXIT.args;
+    return;
+  }
+  if (args.help) {
+    console.log(
+      `${USAGE}\n\nscenarios:\n${SCENARIOS.map((x) => `  ${x.key}  ${x.name}`).join('\n')}`
+    );
+    return;
+  }
+  const lockFile = lockFilePath();
+  const handled = handleLock(lockFile, args.recover);
+  if (handled !== null) {
+    process.exitCode = handled;
+    return;
+  }
+  // A refusal to start touches nothing, and says so (exit 6), apart from a failed scenario (1).
+  // The race between two starts is benign: the loser has only read, and createLock refuses it.
+  let snap;
+  let taken;
+  try {
+    assertClean();
+    assertNoIgnored();
+    snap = snapshot();
+    taken = createLock(lockFile, {
+      pid: process.pid,
+      head: git(['rev-parse', 'HEAD']),
+      startedAt: new Date().toISOString(),
+      manifest: manifestOf(snapshotPaths(snap), REPO_ROOT),
+    });
+  } catch (err) {
+    console.error(`  ✖ refused to start, nothing was touched: ${err.message}`);
+    process.exitCode = SIM_EXIT.refused;
+    return;
+  }
+  if (!taken) {
+    console.error('  ✖ another simulator run took the lock first; nothing was touched.');
+    process.exitCode = SIM_EXIT.locked;
+    return;
+  }
+  // Ctrl-C reaches the whole process group: the child dies, its error carries `signal`, the
+  // loop stops, and the `finally` below restores at once (5.1094). Inside main() only: this
+  // module is imported by tests, which must keep their default SIGINT. LIMIT: main() is
+  // synchronous, so Node runs this listener only when main() returns; a Ctrl-C while no child
+  // step is running is swallowed and the run goes on to its normal end (data restored); so is a
+  // SIGINT sent to this process alone (only its children see a terminal's Ctrl-C). The lock covers
+  // every way the parent dies outright (kill -9, SIGTERM, SIGHUP, a closed terminal). The listener
+  // stays until the restore is done, so a second Ctrl-C cannot cut the restore short.
+  const onSigint = () => {};
+  process.on('SIGINT', onSigint);
+  const only = args.scenario;
   const failures = [];
+  const notRun = [];
+  let interrupted = null;
+  /** @type {boolean} set by the finally, which every run reaches */
+  let restoreIncomplete;
   try {
     for (const sc of SCENARIOS.filter((x) => !only || x.key === only)) {
       restore(snap);
       try {
         if (sc.storeBacked) {
           console.log(`\n=== scenario ${sc.key}: ${sc.name} ===`);
-          storeBackedWeek();
+          storeBackedWeek(args.store);
           continue;
         }
         if (sc.btcRoll) sc.days = daysToBtcRoll();
@@ -972,14 +1393,10 @@ function main() {
           execFileSync(
             'pnpm',
             ['--filter', 'web', 'exec', 'vitest', 'run', ...PIPELINE_READER_DIRS],
-            { cwd: REPO_ROOT, encoding: 'utf8', stdio: 'pipe' }
+            { cwd: REPO_ROOT, encoding: 'utf8', stdio: 'pipe', maxBuffer: CHILD_MAX_BUFFER }
           );
           // PUBLISH-1's secret-free half, as every PR runs it
-          execFileSync('node', ['apps/web/scripts/market-data/publish.mjs', '--verify-manifest'], {
-            cwd: REPO_ROOT,
-            encoding: 'utf8',
-            stdio: 'pipe',
-          });
+          sh('node', ['apps/web/scripts/market-data/publish.mjs', '--verify-manifest']);
           console.log(`  ✓ the tests reading pipeline-written monthly data pass (scenario D)`);
           continue;
         }
@@ -994,11 +1411,24 @@ function main() {
         // F: the previous week sits unmerged on the PR branch and is carried in,
         // with the editorial files its own run generated (the opener compares
         // against them, as the real carried PR's files are).
+        // Each carried week's ETF date, worked out here from that week's clock (not taken from
+        // advance()), so F checks the dates as well as the count.
+        const carried = [];
+        const carry = (res) => {
+          const ranAt = JSON.parse(
+            fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8')
+          ).computed_at;
+          carried.push({
+            expected: expectedEtfWeek(ranAt),
+            collected: res.etfPlaced?.outcome === 'collect',
+          });
+          return res;
+        };
         for (let w = 1; w < (sc.weeks ?? 1); w += 1) {
-          advance(sc);
+          carry(advance(sc));
           sh('node', ['apps/web/scripts/market-refresh/generate.mjs']);
         }
-        let moved = advance(sc);
+        let moved = sc.weeks ? carry(advance(sc)) : advance(sc);
         if (sc.rerunSameDay) {
           // 5.860 (scenario I): a second run on the same UTC day (a manual dispatch after the
           // schedule) that corrects the first: one signal's state differs, so the score does.
@@ -1011,7 +1441,7 @@ function main() {
           );
           const endOfDay = Math.ceil((ranAt + 1) / DAY_MS) * DAY_MS;
           const later = Math.min(3 * 3_600_000, Math.floor((endOfDay - ranAt) / 2)) / DAY_MS;
-          moved = advance({ days: later, etfDays: null, correction: true });
+          moved = advance({ days: later, etf: 'already-recorded', correction: true });
           if (moved.score === first)
             throw Object.assign(new Error('the same-day correction did not change the score'), {
               stdout: '',
@@ -1045,13 +1475,24 @@ function main() {
           cwd: REPO_ROOT,
           encoding: 'utf8',
           stdio: 'pipe',
+          maxBuffer: CHILD_MAX_BUFFER,
           env: { ...process.env, MARKET_STALENESS_ENFORCE: '1' },
         });
         console.log(`  ✓ the weekly blocking gate passes (scenario ${sc.key})`);
         // After the gate: a retry is a LATER run, which regenerates first.
         if (moved.refusal) assertRefusalAndRetry(moved.refusal);
-        if (sc.weeks) assertCarry({ baseline, generated });
+        if (sc.weeks) assertCarry({ baseline, generated, carried });
       } catch (err) {
+        if (isInterrupt(err)) {
+          // Ctrl-C reached the child: stop here, and let the finally restore at once.
+          interrupted = { signal: err.signal, scenario: sc.key };
+          break;
+        }
+        if (err instanceof SimSetupError) {
+          notRun.push(sc.key);
+          console.error(`\n  ⚠ scenario ${sc.key} NOT RUN: ${err.message}\n`);
+          continue;
+        }
         failures.push(sc.key);
         console.error(
           sc.monthRolls
@@ -1066,24 +1507,36 @@ function main() {
         );
       }
     }
-    if (failures.length) {
+    if (interrupted)
+      console.error(
+        `\n  ✖ interrupted (${interrupted.signal}) during scenario ${interrupted.scenario}; ` +
+          'no later scenario ran, and this run proves nothing\n'
+      );
+    else if (notRun.length)
+      console.error(
+        `\n  ⚠ NOT RUN (scenario setup, not a pipeline result): ${notRun.join(', ')}\n`
+      );
+    if (interrupted) {
+      // the summary below would read as a result
+    } else if (failures.length) {
       console.error(
         `\n  ✖ failing scenario(s): ${failures.join(', ')} — read the output above.\n` +
           "  The usual cause is a test asserting something true only of THIS week's\n" +
           '  artefacts: make it own its input or derive its expectation.\n'
       );
-    } else {
+    } else if (!notRun.length) {
       console.log('\n  ✓ every scenario passes the weekly blocking gate\n');
     }
   } finally {
-    restore(snap);
-    const dirty = execFileSync('git', ['status', '--porcelain', ...WATCHED], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-    }).trim();
-    console.log(dirty ? `  ⚠ RESTORE INCOMPLETE:\n${dirty}` : '  data restored — tree clean');
+    restoreIncomplete = finishRun({
+      restore: () => restore(snap),
+      status: watchedStatus,
+      release: () => releaseLock(lockFile),
+      lockFile,
+    });
+    process.off('SIGINT', onSigint);
   }
-  process.exit(failures.length ? 1 : 0);
+  process.exitCode = finalExitCode({ restoreIncomplete, interrupted, failures, notRun });
 }
 
 if (isDirectInvocation(import.meta.url)) main();

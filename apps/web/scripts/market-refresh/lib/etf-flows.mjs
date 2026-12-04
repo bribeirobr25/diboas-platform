@@ -60,6 +60,25 @@ export const ETF_SNAPSHOT_EXIT = Object.freeze({
   recordedThenFailed: 22,
 });
 
+/**
+ * The ETF snapshot's week: the most recent Friday on or before `now`, in UTC, as `YYYY-MM-DD`
+ * (the snapshot describes the week that closed on that Friday). One rule for the weekly run
+ * (`run.mjs`) and the next-week simulator, so the simulator rehearses the run's own rule
+ * (register 5.1094). Arithmetic, not a loop: an invalid date throws instead of never ending.
+ * Not `etf-daily/calendar.mjs#latestFridayBefore`, which is strictly before, for E1's window.
+ * @param {Date} now
+ * @returns {string}
+ */
+export function etfSnapshotAnchor(now) {
+  // Any realm's Date (a check on `instanceof` refuses one from a vm context or a worker).
+  const t = Object.prototype.toString.call(now) === '[object Date]' ? now.getTime() : NaN;
+  if (!Number.isFinite(t)) throw new TypeError(`etfSnapshotAnchor: not a valid date: ${now}`);
+  const day = new Date(t).getUTCDay();
+  const back = (day - 5 + 7) % 7;
+  const midnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return new Date(midnight - back * 86_400_000).toISOString().slice(0, 10);
+}
+
 export const STALE_FUND_DAYS = 10;
 // A "weekly aggregate" must actually span a week (PENDING_ALL 5.301). Anchors
 // are confirmed Friday closes, so a clean cadence is exactly 7 days; ±1 admits
