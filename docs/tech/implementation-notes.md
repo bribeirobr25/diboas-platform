@@ -799,14 +799,23 @@ pinned by a test that was watched failing.
   ledger's last week plus seven days: with real refused weeks above the ledger that re-played a week the
   run had already attempted, and scenario E went red on a correct pipeline. Do not regress: (1) one
   Friday rule for the run and the simulator, no copy of it in either; (2) scenario E works out its
-  expected week itself (`expectedEtfWeek`), so a wrong shared rule cannot pass its own check; (3) a state
-  no real run produces is a setup error (exit 3, NOT RUN), never a red scenario; (4) the arguments are
-  checked before anything is touched (exit 2); (5) the lock, in this worktree's git folder
-  (`git rev-parse --git-path simulate-next-week.lock`), is taken before any change and removed only
-  when the tree is clean again; a dead run's lock blocks the next start until `--recover` rewrites the listed files from HEAD, so an edit
-  made after a crash is never overwritten unasked; (6) the SIGINT listener lives inside `main()` only,
-  and a child killed by a signal stops the loop so the `finally` restores at once (exit 130); `main()`
-  is synchronous, so a Ctrl-C while no child step runs is only seen when the run ends; (7) a test that runs
+  expected week itself (`expectedEtfWeek`), so a wrong shared rule cannot pass its own check; (3) a week
+  the ledger already holds is not collected again and the scenario goes on, as the real run does (a
+  complete record: nothing to do; an incomplete one: refused, exit 21); only a state a scenario cannot
+  rehearse (a week before the last real one, or E's refused pull on a week already held) is a setup
+  error (exit 3, NOT RUN), never a red scenario; (4) the arguments are checked before anything is
+  touched (exit 2), and a start on market data that is not clean touches nothing (exit 6); (5) the
+  lock, in this worktree's git folder (`git rev-parse --git-path simulate-next-week.lock`), is taken
+  before any change and removed only when the tree is clean again; a run counts as in progress only
+  while its pid is alive AND its command is the simulator (the lock outlives a reboot, and a pid is
+  reused); a dead run's lock blocks the next start until `--recover` rewrites the listed files from
+  HEAD, so an edit made after a crash is never overwritten unasked, and recovery removes only the files
+  a run creates (`isRunCreated`), stopping on any other new file; (6) the SIGINT listener lives inside
+  `main()` only and stays until the restore is done; only a child killed by SIGINT stops the loop so
+  the `finally` restores at once (exit 130), while a child killed any other way, such as its output
+  over the buffer, is a failed scenario (a long failing diff once read as an interruption); `main()`
+  is synchronous, so a Ctrl-C while no child step runs, or a SIGINT to the parent alone, is never seen
+  and the run goes on to its normal end; (7) a test that runs
   the simulator as a child gives it a `GIT_DIR` that names no repository, so a regression that lets it
   past the arguments stops at its first git call: without that, a broken argument check ran every
   scenario under the test's time limit and left the data changed. Guard:

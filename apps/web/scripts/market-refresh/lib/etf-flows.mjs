@@ -60,12 +60,6 @@ export const ETF_SNAPSHOT_EXIT = Object.freeze({
   recordedThenFailed: 22,
 });
 
-export const STALE_FUND_DAYS = 10;
-// A "weekly aggregate" must actually span a week (PENDING_ALL 5.301). Anchors
-// are confirmed Friday closes, so a clean cadence is exactly 7 days; ±1 admits
-// a holiday-shifted Friday without admitting a missed run. The committed ledger
-// already contains 2026-07-10 -> 2026-07-24 — a FORTNIGHT that was published as
-// one of "the last 4 weekly aggregates", because the 07-17 snapshot was missed.
 /**
  * The ETF snapshot's week: the most recent Friday on or before `now`, in UTC, as `YYYY-MM-DD`
  * (the snapshot describes the week that closed on that Friday). One rule for the weekly run
@@ -76,7 +70,8 @@ export const STALE_FUND_DAYS = 10;
  * @returns {string}
  */
 export function etfSnapshotAnchor(now) {
-  const t = now instanceof Date ? now.getTime() : NaN;
+  // Any realm's Date (a check on `instanceof` refuses one from a vm context or a worker).
+  const t = Object.prototype.toString.call(now) === '[object Date]' ? now.getTime() : NaN;
   if (!Number.isFinite(t)) throw new TypeError(`etfSnapshotAnchor: not a valid date: ${now}`);
   const day = new Date(t).getUTCDay();
   const back = (day - 5 + 7) % 7;
@@ -84,6 +79,12 @@ export function etfSnapshotAnchor(now) {
   return new Date(midnight - back * 86_400_000).toISOString().slice(0, 10);
 }
 
+export const STALE_FUND_DAYS = 10;
+// A "weekly aggregate" must actually span a week (PENDING_ALL 5.301). Anchors
+// are confirmed Friday closes, so a clean cadence is exactly 7 days; ±1 admits
+// a holiday-shifted Friday without admitting a missed run. The committed ledger
+// already contains 2026-07-10 -> 2026-07-24 — a FORTNIGHT that was published as
+// one of "the last 4 weekly aggregates", because the 07-17 snapshot was missed.
 export const WEEK_SPAN_DAYS = 7;
 export const WEEK_SPAN_TOLERANCE_DAYS = 1;
 export const MAX_WEEKLY_SHARE_CHANGE = 0.5; // ±50%/week = corruption, not commerce
