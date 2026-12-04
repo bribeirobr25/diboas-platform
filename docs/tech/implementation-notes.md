@@ -793,6 +793,24 @@ pinned by a test that was watched failing.
   (`5.363`/`GATE-BOUND-1`).
 - **Run `pnpm market:simulate-next-week` AFTER committing**, not before: its dirty-tree guard refuses
   an ambiguous rollback while `data/market/` is modified.
+- **The simulator places next week on the run's own clock, and a killed run is undone only on
+  `--recover`** (`5.1094`, 2026-12-04). A collecting scenario puts next week's ETF data at
+  `etfSnapshotAnchor(clock)` (`lib/etf-flows.mjs`, the one rule `run.mjs` also calls), never the
+  ledger's last week plus seven days: with real refused weeks above the ledger that re-played a week the
+  run had already attempted, and scenario E went red on a correct pipeline. Do not regress: (1) one
+  Friday rule for the run and the simulator, no copy of it in either; (2) scenario E works out its
+  expected week itself (`expectedEtfWeek`), so a wrong shared rule cannot pass its own check; (3) a state
+  no real run produces is a setup error (exit 3, NOT RUN), never a red scenario; (4) the arguments are
+  checked before anything is touched (exit 2); (5) the lock, in this worktree's git folder
+  (`git rev-parse --git-path simulate-next-week.lock`), is taken before any change and removed only
+  when the tree is clean again; a dead run's lock blocks the next start until `--recover` rewrites the listed files from HEAD, so an edit
+  made after a crash is never overwritten unasked; (6) the SIGINT listener lives inside `main()` only,
+  and a child killed by a signal stops the loop so the `finally` restores at once (exit 130); `main()`
+  is synchronous, so a Ctrl-C while no child step runs is only seen when the run ends; (7) a test that runs
+  the simulator as a child gives it a `GIT_DIR` that names no repository, so a regression that lets it
+  past the arguments stops at its first git call: without that, a broken argument check ran every
+  scenario under the test's time limit and left the data changed. Guard:
+  `src/lib/market/__tests__/simulateNextWeek.test.ts`; gate `SIM-PARITY-1`.
 - **An evidence ORIGIN is looked up, never typed** (Block A, 2026-09-24). `originOf(SOURCE, subject)`
   reads an exhaustive `Record<EvidenceSourceId, Record<EvidenceSubject, …>>` where every entry states
   its BASIS. **Do not reintroduce an origin literal in an adapter** and do not add a default — a

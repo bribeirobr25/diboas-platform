@@ -46,6 +46,7 @@ import {
   recordEtfSnapshot,
   WARMUP_SNAPSHOTS,
   ETF_SNAPSHOT_EXIT,
+  etfSnapshotAnchor,
 } from './lib/etf-flows.mjs';
 import { archiveSignals, archiveLine, publishRun } from './lib/archive.mjs';
 import { isCompleteSnapshot, ledgerCoverage } from './lib/etf-coverage.mjs';
@@ -106,11 +107,9 @@ let etfWeekRecorded = false;
 const written = [];
 
 async function maybeSnapshotEtfShares() {
-  // Anchor = the most recent past Friday (strict-Friday spirit; the snapshot
-  // describes the week that closed on that Friday).
-  const anchorDate = new Date(TODAY);
-  while (anchorDate.getUTCDay() !== 5) anchorDate.setUTCDate(anchorDate.getUTCDate() - 1);
-  const anchor = anchorDate.toISOString().slice(0, 10);
+  // Anchor = the most recent Friday on or before today (strict-Friday spirit; the snapshot
+  // describes the week that closed on that Friday). One rule with the simulator (5.1094).
+  const anchor = etfSnapshotAnchor(TODAY);
   const existing = readSnapshots().find((snap) => snap.anchor === anchor);
   if (existing && isCompleteSnapshot(existing)) {
     console.log(`[etf-snapshot] ${anchor} already recorded — nothing to do.`);
