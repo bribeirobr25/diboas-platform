@@ -43,7 +43,7 @@
     "@sentry/nextjs": "^10.78.0",
     "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.41.1",
-    "botid": "^1.5.13",
+    "botid": "^1.5.14",
     "dompurify": "^3.5.0",
     "gsap": "^3.15.1",
     "lucide-react": "^1.77.0",
