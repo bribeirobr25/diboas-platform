@@ -1,7 +1,7 @@
 {
   "_comment": "Written by apps/web/scripts/market-data/publish.mjs. One sha256 per series; PUBLISH-1 rebuilds them from the store at this commit.",
-  "store_commit": "113c4b9091c3d318c5bc6183027e39e12730249b",
-  "published_at": "2026-12-02T02:52:03.822Z",
+  "store_commit": "93b2c6a198ec4ea383d41f1965f38e8c2fa2fab2",
+  "published_at": "2026-12-08T18:42:50.078Z",
   "methodology_version": "1.1.0",
   "through": "2026-10",
   "not_covered": "prices.BTC (appended by run.mjs --append-btc until increment 3)",
