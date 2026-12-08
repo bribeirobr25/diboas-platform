@@ -1,16 +1,16 @@
 {
   "_comment": "Weekly refresh generated 2026-08-10 by apps/web/scripts/market-refresh/run.mjs (P2 fetch + fail-closed quality gate + shared engine) with editorial copy from generate.mjs (P3 template library; overrides in editorial-override.json). Cycle 2026-08-10: score 7 → 6, staying NEUTRAL_MIXED — REL-01 (BTC/Gold) flipped INACTIVE (ratio 14.947 vs 20-week trend 15.297). Structural signals anchor the confirmed July 31 monthly close per doc 02 §5.1 (BTC-02 + BTC-03 active; BTC-01 + BTC-04 inactive); weekly signals anchor the most recent confirmed Friday per source — NASDAQCOM/GC=F at 2026-08-07, DGS10/DTWEXBGS at 2026-07-31 (publication lag at the Monday 07:55 UTC run), M2SL at the June print (July due ~late August). ETF-01 evaluated UNAVAILABLE per doc 02 §10.1 while the Polygon shares-outstanding ledger warms up (4 of 5 weekly snapshots; first scorable evaluation expected ~2026-08-17). data_status carries the same source list as apps/web/data/market/data-status.json (byte-parity audit gate, F-M6). _translation_status sibling block tracks non-EN content review state per market-editorial.md §5.",
-  "score": 4,
+  "score": 2,
   "max_score": 14,
-  "regime_code": "DEFENSIVE",
-  "regime_label": "Defensive",
-  "environment_bias": "DEFENSIVE",
-  "last_updated_at": "2026-12-02T02:52:03.363Z",
+  "regime_code": "HOSTILE",
+  "regime_label": "Hostile",
+  "environment_bias": "HOSTILE",
+  "last_updated_at": "2026-12-08T18:42:48.232Z",
   "summary": {
     "en": {
       "short": "The composite reads 4 of 14, Defensive, unchanged from a week ago, and no signal changed state. The monthly structure still reads the October 31 close: the November 30 close is not yet part of this update and is due with the next weekly update. The macro readings moved on to November 27: the dollar rose further above its 20-week trend, now 2.33% above, and the US 10-year rose to 4.94%, a little further above its 4.89% trend; both signals stay off. Liquidity now reads the October print and stays on. The Nasdaq readings updated to November 27 after a week without new data: the BTC/Nasdaq ratio now sits about 11.2% below its 20-week trend. The BTC/gold ratio sits 6.0% below its own, a little further than a week ago.",
       "detailed": "The monthly structure did not change this week: the November 30 close is not yet part of this update, so the structural block still reads the October 31 close; the November close is due with the next weekly update. Bitcoin's October close of $77,435 sits about 1.5% below the 20-month line ($78,602) and about 22% above the 50-month line ($63,411). Monthly RSI reads 50.3 against 53.3 a month earlier, and the monthly Stoch-RSI %K reads 36.7 against a floor of 10. Three of six structural points, as a week ago.\n\nThe macro block kept one of three points. The dollar and the US 10-year moved on to their November 27 readings. The dollar stands at 123.99 against a 121.16 trend (2.33% above, momentum 72): it again rose faster than its trend, so it sits a little further above it than a week ago. The 10-year stands at 4.94% against a 4.89% trend: the yield rose more than its trend did, so the gap widened slightly, and the signal stays off. Both still work against the price. Liquidity now reads the October print: about 5.9% annual expansion, with $118.5bn added on the month, a little faster than the September print, and the signal stays on.\n\nRelative strength still holds none of its three points. Bitcoin slipped a little further behind gold: the ratio stands at 16.45 against a 17.50 trend, 6.0% below, so the gold signal stays off. The Nasdaq series updated this week after a week without new data, so the BTC/Nasdaq ratio and the Nasdaq index now read November 27, compared with their November 13 values: the ratio fell to 2.48 against a 2.79 trend, about 11.2% below, roughly twice the gap of November 13, and the index fell to 24,130, 5.0% below its own 20-week trend (25,404); both signals stay off. Institutional demand is not assessed while the ETF flow indicator is suspended; it adds no points, and that reflects missing data, not weak demand. Four of fourteen, Defensive, as a week ago: the structural block is still split in half, the macro backdrop still leans against the price, and Bitcoin now trails the Nasdaq by a wider margin while the Nasdaq itself fell further below its trend.",
-      "confidence_level": "MODERATE",
+      "confidence_level": "LOW",
       "mixed_signals": true,
       "key_supportive_factors": [
         "The long-term trend holds: Bitcoin's October close sits about 22% above the 50-month line ($77,435 against $63,411)",
@@ -25,12 +25,12 @@
         "The US 10-year rose to 4.94%, a little further above its 4.89% trend, so that macro read stays off",
         "The Nasdaq fell to 5.0% below its own 20-week trend (24,130 against 25,404), so the wider risk-market signal stays off"
       ],
-      "plain": "A steady week — still 4 of 14. The monthly read stays defensive — the balance of what we track is tilted against the price, and that's worth naming plainly. What we're watching: whether the price can climb back above its long middle line, and whether the dollar loosens its grip."
+      "plain": "This week the read stepped down a level, from 4 to 2 of 14. Over the month, the read stays hostile: almost nothing we track is supporting the price. What we're watching: whether the dollar loosens its grip, and whether the stock market itself steadies."
     },
     "pt-BR": {
       "short": "O composto marca 4 de 14, Defensivo, sem mudança em relação a uma semana atrás, e nenhum sinal mudou de estado. A estrutura mensal segue no fechamento de 31 de outubro: o fechamento de 30 de novembro ainda não faz parte desta atualização e está previsto para a próxima atualização semanal. As leituras macro passaram a 27 de novembro: o dólar subiu ainda mais acima da sua tendência de 20 semanas, agora 2,33% acima, e a taxa de 10 anos dos EUA subiu para 4,94%, um pouco mais acima da tendência de 4,89%; os dois sinais seguem desligados. A liquidez agora lê o dado de outubro e segue ligada. As leituras do Nasdaq foram atualizadas para 27 de novembro, depois de uma semana sem dados novos: a razão BTC/Nasdaq está agora cerca de 11,2% abaixo da tendência de 20 semanas. A razão BTC/ouro está 6,0% abaixo da sua, um pouco mais longe do que há uma semana.",
       "detailed": "A estrutura mensal não mudou nesta semana: o fechamento de 30 de novembro ainda não faz parte desta atualização, então o bloco estrutural ainda lê o fechamento de 31 de outubro; o fechamento de novembro está previsto para a próxima atualização semanal. O fechamento de outubro do Bitcoin, US$ 77.435, segue cerca de 1,5% abaixo da linha de 20 meses (US$ 78.602) e cerca de 22% acima da linha de 50 meses (US$ 63.411). O RSI mensal marca 50,3 contra 53,3 um mês antes, e o Stoch-RSI %K mensal marca 36,7 contra um piso de 10. Três de seis pontos estruturais, como há uma semana.\n\nO bloco macro manteve um de três pontos. O dólar e a taxa de 10 anos dos EUA passaram às leituras de 27 de novembro. O dólar está em 123,99 contra uma tendência de 121,16 (2,33% acima, momentum em 72): subiu de novo mais rápido do que a tendência, então ficou um pouco mais acima dela do que há uma semana. A taxa de 10 anos está em 4,94% contra uma tendência de 4,89%: o rendimento subiu mais do que a tendência, então a distância aumentou um pouco, e o sinal segue desligado. Os dois seguem trabalhando contra o preço. A liquidez agora lê o dado de outubro: expansão anual de cerca de 5,9%, com US$ 118,5 bi adicionados no mês, um ritmo um pouco mais rápido do que no dado de setembro, e o sinal segue ligado.\n\nA força relativa segue sem nenhum dos seus três pontos. O Bitcoin ficou um pouco mais atrás do ouro: a razão está em 16,45 contra uma tendência de 17,50, 6,0% abaixo, então o sinal do ouro segue desligado. A série do Nasdaq foi atualizada nesta semana, depois de uma semana sem dados novos, então a razão BTC/Nasdaq e o índice Nasdaq agora leem 27 de novembro, comparados com os valores de 13 de novembro: a razão caiu para 2,48 contra uma tendência de 2,79, cerca de 11,2% abaixo, mais ou menos o dobro da distância de 13 de novembro, e o índice caiu para 24.130, 5,0% abaixo da sua própria tendência de 20 semanas (25.404); os dois sinais seguem desligados. A demanda institucional não é avaliada enquanto o indicador de fluxos de ETF estiver suspenso; ele não soma pontos, e isso reflete a falta de dados, não uma demanda fraca. Quatro de quatorze, Defensivo, como há uma semana: o bloco estrutural segue dividido ao meio, o pano de fundo macro segue pesando contra o preço, e o Bitcoin agora fica mais atrás do Nasdaq, enquanto o próprio Nasdaq ficou ainda mais abaixo da sua tendência.",
-      "confidence_level": "MODERATE",
+      "confidence_level": "LOW",
       "mixed_signals": true,
       "key_supportive_factors": [
         "A tendência de longo prazo se mantém: o fechamento de outubro do Bitcoin segue cerca de 22% acima da linha de 50 meses (US$ 77.435 contra US$ 63.411)",
@@ -45,12 +45,12 @@
         "A taxa de 10 anos dos EUA subiu para 4,94%, um pouco mais acima da tendência de 4,89%, então essa leitura macro segue desligada",
         "O Nasdaq caiu e está agora 5,0% abaixo da sua própria tendência de 20 semanas (24.130 contra 25.404), então o sinal do mercado de risco mais amplo segue desligado"
       ],
-      "plain": "Uma semana estável — ainda 4 de 14. A leitura do mês segue defensiva — a balança do que acompanhamos está inclinada contra o preço, e vale dizer isso com clareza. O que estamos observando: se o preço consegue voltar acima da sua linha média longa, e se o dólar afrouxa o aperto."
+      "plain": "Nesta semana a leitura desceu um nível, de 4 para 2 de 14. No mês, a leitura segue hostil: quase nada do que acompanhamos sustenta o preço. O que estamos observando: se o dólar afrouxa o aperto, e se a própria bolsa se firma."
     },
     "es": {
       "short": "El compuesto marca 4 de 14, Defensivo, sin cambios respecto a hace una semana, y ninguna señal cambió de estado. La estructura mensual sigue leyendo el cierre del 31 de octubre: el cierre del 30 de noviembre aún no forma parte de esta actualización y está previsto para la próxima actualización semanal. Las lecturas macro pasaron al 27 de noviembre: el dólar subió aún más por encima de su tendencia de 20 semanas, ahora un 2,33% por encima, y la rentabilidad del bono estadounidense a 10 años subió al 4,94%, un poco más por encima de su tendencia del 4,89%; ambas señales siguen apagadas. La liquidez ahora lee el dato de octubre y sigue encendida. Las lecturas del Nasdaq se actualizaron al 27 de noviembre tras una semana sin datos nuevos: el ratio BTC/Nasdaq está ahora alrededor de un 11,2% por debajo de su tendencia de 20 semanas. El ratio BTC/oro está un 6,0% por debajo de la suya, un poco más lejos que hace una semana.",
       "detailed": "La estructura mensual no cambió esta semana: el cierre del 30 de noviembre aún no forma parte de esta actualización, así que el bloque estructural sigue leyendo el cierre del 31 de octubre; el cierre de noviembre está previsto para la próxima actualización semanal. El cierre de octubre de Bitcoin, 77.435 $, sigue alrededor de un 1,5% por debajo de la línea de 20 meses (78.602 $) y alrededor de un 22% por encima de la línea de 50 meses (63.411 $). El RSI mensual marca 50,3 frente a 53,3 un mes antes, y el Stoch-RSI %K mensual marca 36,7 frente a un suelo de 10. Tres de seis puntos estructurales, como hace una semana.\n\nEl bloque macro conservó uno de tres puntos. El dólar y el bono estadounidense a 10 años pasaron a sus lecturas del 27 de noviembre. El dólar está en 123,99 frente a una tendencia de 121,16 (un 2,33% por encima, impulso en 72): volvió a subir más rápido que su tendencia, así que quedó un poco más por encima de ella que hace una semana. El bono a 10 años está en el 4,94% frente a una tendencia del 4,89%: la rentabilidad subió más que su tendencia, así que la distancia aumentó un poco, y la señal sigue apagada. Ambos siguen trabajando en contra del precio. La liquidez ahora lee el dato de octubre: una expansión anual cercana al 5,9%, con 118,5 mil millones de $ añadidos en el mes, un ritmo algo más rápido que el del dato de septiembre, y la señal sigue encendida.\n\nLa fuerza relativa sigue sin ninguno de sus tres puntos. Bitcoin quedó un poco más por detrás del oro: el ratio está en 16,45 frente a una tendencia de 17,50, un 6,0% por debajo, así que la señal del oro sigue apagada. La serie del Nasdaq se actualizó esta semana tras una semana sin datos nuevos, así que el ratio BTC/Nasdaq y el índice Nasdaq ahora leen el 27 de noviembre, comparados con sus valores del 13 de noviembre: el ratio bajó a 2,48 frente a una tendencia de 2,79, alrededor de un 11,2% por debajo, más o menos el doble de la distancia del 13 de noviembre, y el índice bajó a 24.130, un 5,0% por debajo de su propia tendencia de 20 semanas (25.404); ambas señales siguen apagadas. La demanda institucional no se evalúa mientras el indicador de flujos de ETF esté suspendido; no suma puntos, y eso refleja la falta de datos, no una demanda débil. Cuatro de catorce, Defensivo, como hace una semana: el bloque estructural sigue dividido a la mitad, el fondo macro sigue pesando en contra del precio, y Bitcoin ahora queda más por detrás del Nasdaq, mientras el propio Nasdaq cayó aún más por debajo de su tendencia.",
-      "confidence_level": "MODERATE",
+      "confidence_level": "LOW",
       "mixed_signals": true,
       "key_supportive_factors": [
         "La tendencia a largo plazo se mantiene: el cierre de octubre de Bitcoin sigue alrededor de un 22% por encima de la línea de 50 meses (77.435 $ frente a 63.411 $)",
@@ -65,12 +65,12 @@
         "La rentabilidad del bono estadounidense a 10 años subió al 4,94%, un poco más por encima de su tendencia del 4,89%, así que esa lectura macro sigue apagada",
         "El Nasdaq bajó y quedó un 5,0% por debajo de su propia tendencia de 20 semanas (24.130 frente a 25.404), así que la señal del mercado de riesgo más amplio sigue apagada"
       ],
-      "plain": "Una semana estable — todavía 4 de 14. La lectura del mes sigue defensiva: la balanza de lo que seguimos está inclinada en contra del precio, y conviene decirlo con claridad. Lo que observamos: si el precio logra volver por encima de su línea media larga, y si el dólar afloja su presión."
+      "plain": "Esta semana la lectura bajó un nivel, de 4 a 2 de 14. En el mes, la lectura sigue hostil: casi nada de lo que seguimos sostiene el precio. Lo que observamos: si el dólar afloja su presión, y si la propia bolsa se afirma."
     },
     "de": {
       "short": "Der Gesamtwert steht bei 4 von 14, Defensiv, unverändert gegenüber vor einer Woche, und kein Signal hat seinen Zustand geändert. Die monatliche Struktur liest weiterhin den Schluss vom 31. Oktober: Der Schluss vom 30. November ist noch nicht Teil dieses Updates und für die nächste wöchentliche Aktualisierung vorgesehen. Die Makrowerte sind auf den 27. November weitergerückt: Der Dollar ist noch weiter über seinen 20-Wochen-Trend gestiegen, jetzt 2,33% darüber, und die US-Rendite auf zehn Jahre ist auf 4,94% gestiegen und liegt damit etwas weiter über ihrem Trend von 4,89%; beide Signale bleiben inaktiv. Die Liquidität liest jetzt den Oktober-Wert und bleibt aktiv. Die Nasdaq-Werte wurden nach einer Woche ohne neue Daten auf den 27. November aktualisiert: Das Verhältnis BTC/Nasdaq liegt jetzt rund 11,2% unter seinem 20-Wochen-Trend. Das Verhältnis BTC/Gold liegt 6,0% unter seinem, etwas weiter darunter als vor einer Woche.",
       "detailed": "Die monatliche Struktur hat sich diese Woche nicht verändert: Der Schluss vom 30. November ist noch nicht Teil dieses Updates, daher liest der strukturelle Block weiterhin den Schluss vom 31. Oktober; der November-Schluss ist für die nächste wöchentliche Aktualisierung vorgesehen. Der Oktober-Schluss von Bitcoin, 77.435 $, liegt weiterhin rund 1,5% unter der 20-Monats-Linie (78.602 $) und rund 22% über der 50-Monats-Linie (63.411 $). Der Monats-RSI steht bei 50,3 gegenüber 53,3 einen Monat zuvor, und der monatliche Stoch-RSI %K steht bei 36,7 gegenüber einer Schwelle von 10. Drei von sechs strukturellen Punkten, wie vor einer Woche.\n\nDer Makro-Block hielt einen von drei Punkten. Der Dollar und die US-Rendite auf zehn Jahre sind auf ihre Werte vom 27. November weitergerückt. Der Dollar steht bei 123,99 gegenüber einem Trend von 121,16 (2,33% darüber, Momentum 72): Er stieg erneut schneller als sein Trend und liegt damit etwas weiter darüber als vor einer Woche. Die Rendite steht bei 4,94% gegenüber einem Trend von 4,89%: Sie stieg stärker als ihr Trend, der Abstand ist also etwas größer geworden, und das Signal bleibt inaktiv. Beide arbeiten weiterhin gegen den Preis. Die Liquidität liest jetzt den Oktober-Wert: rund 5,9% Jahresausweitung mit einem Zuwachs von 118,5 Mrd. $ im Monat, etwas stärker als beim September-Wert, und das Signal bleibt aktiv.\n\nDie relative Stärke hält weiterhin keinen ihrer drei Punkte. Bitcoin ist etwas weiter hinter Gold zurückgefallen: Das Verhältnis steht bei 16,45 gegenüber einem Trend von 17,50, 6,0% darunter, damit bleibt das Gold-Signal inaktiv. Die Nasdaq-Reihe wurde diese Woche nach einer Woche ohne neue Daten aktualisiert, daher lesen das Verhältnis BTC/Nasdaq und der Nasdaq-Index jetzt den 27. November, verglichen mit ihren Werten vom 13. November: Das Verhältnis fiel auf 2,48 gegenüber einem Trend von 2,79, rund 11,2% darunter, ein Abstand etwa doppelt so groß wie am 13. November, und der Index fiel auf 24.130, 5,0% unter seinem eigenen 20-Wochen-Trend (25.404); beide Signale bleiben inaktiv. Die institutionelle Nachfrage wird nicht bewertet, solange der ETF-Fluss-Indikator ausgesetzt ist; er bringt keine Punkte, und das spiegelt fehlende Daten wider, keine schwache Nachfrage. Vier von vierzehn, Defensiv, wie vor einer Woche: Der strukturelle Block ist weiterhin in zwei Hälften geteilt, das Makro-Umfeld wirkt weiterhin gegen den Preis, und Bitcoin liegt jetzt weiter hinter dem Nasdaq, während der Nasdaq selbst weiter unter seinen Trend gefallen ist.",
-      "confidence_level": "MODERATE",
+      "confidence_level": "LOW",
       "mixed_signals": true,
       "key_supportive_factors": [
         "Der langfristige Trend hält: Der Oktober-Schluss von Bitcoin liegt weiterhin rund 22% über der 50-Monats-Linie (77.435 $ gegenüber 63.411 $)",
@@ -85,7 +85,7 @@
         "Die US-Rendite auf zehn Jahre stieg auf 4,94% und liegt etwas weiter über ihrem Trend von 4,89%, damit bleibt dieser Makrowert inaktiv",
         "Der Nasdaq fiel und liegt jetzt 5,0% unter seinem eigenen 20-Wochen-Trend (24.130 gegenüber 25.404), damit bleibt das Signal zum breiteren Risikomarkt inaktiv"
       ],
-      "plain": "Eine ruhige Woche — weiterhin 4 von 14. Die Lage im Monat bleibt defensiv — die Waage dessen, was wir verfolgen, ist gegen den Preis geneigt, und das sagen wir klar. Worauf wir achten: ob der Preis wieder über seine lange Mittellinie klettern kann und ob der Dollar seinen Griff lockert."
+      "plain": "Diese Woche rückte die Bewertung eine Stufe tiefer, von 4 auf 2 von 14. Im Monat bleibt die Lage ungünstig: Fast nichts, was wir verfolgen, stützt den Preis. Worauf wir achten: ob der Dollar seinen Griff lockert und ob der Aktienmarkt selbst zur Ruhe kommt."
     }
   },
   "signal_groups": [
@@ -98,14 +98,14 @@
         "es": "Estructura del BTC",
         "de": "BTC-Struktur"
       },
-      "status": "MIXED",
-      "points_awarded": 3,
+      "status": "WEAK",
+      "points_awarded": 1,
       "max_points": 6,
       "summary": {
-        "en": "Bitcoin's structure is split: the long-term trend and short-term momentum still holding, the mid-term trend and monthly momentum faltering (3 of 6 points).",
-        "pt-BR": "A estrutura do Bitcoin está dividida: a tendência de longo prazo e o momentum de curto prazo ainda se sustentando, a tendência de médio prazo e o momentum mensal enfraquecendo (3 de 6 pontos).",
-        "es": "La estructura de Bitcoin está dividida: la tendencia a largo plazo y el impulso a corto plazo aún aguantando, la tendencia a medio plazo y el impulso mensual flaqueando (3 de 6 puntos).",
-        "de": "Bitcoins Struktur ist gespalten: der langfristige Trend und das kurzfristige Momentum auf der stabilen Seite, der mittelfristige Trend und das monatliche Momentum auf der schwachen Seite (3 von 6 Punkten)."
+        "en": "Bitcoin's own structure is damaged: the monthly trend lines are broken and momentum offers little support (1 of 6 points).",
+        "pt-BR": "A própria estrutura do Bitcoin está comprometida: as linhas de tendência mensais estão rompidas e o momentum dá pouco suporte (1 de 6 pontos).",
+        "es": "La estructura de Bitcoin está deteriorada: las líneas de tendencia mensuales están rotas y el impulso ofrece poco apoyo (1 de 6 puntos).",
+        "de": "Bitcoins Struktur ist angeschlagen: Die monatlichen Trendlinien sind gebrochen und das Momentum bietet wenig Halt (1 von 6 Punkten)."
       }
     },
     {
@@ -167,35 +167,39 @@
     }
   ],
   "data_status": {
-    "overall_confidence": "MODERATE",
-    "last_successful_update_at": "2026-12-02T02:52:03.363Z",
+    "overall_confidence": "LOW",
+    "low_confidence_causes": {
+      "past_stale": ["Polygon:ETF (shares-outstanding)"],
+      "unavailable": ["Polygon:ETF (shares-outstanding)"]
+    },
+    "last_successful_update_at": "2026-12-08T18:42:48.232Z",
     "sources": [
       {
         "source": "in-repo:monthlyPrices.json (BTC)",
         "status": "FRESH",
-        "last_updated_at": "2026-10-31T00:00:00Z",
-        "expected_next_update_at": "2026-11-30T23:59:59Z",
-        "stale_after": "2027-01-01T00:00:00Z",
-        "delayed_after": "2026-12-03T23:59:59.999Z",
-        "message": "BTC monthly price series spliced (CoinMetrics 2010-07 → 2014-08; Yahoo 2014-09 onwards). Authoritative for BTC structural signals (BTC-01..04). Last confirmed monthly close October 31, 2026. Next update due at the November 30 monthly close."
+        "last_updated_at": "2026-11-30T00:00:00Z",
+        "expected_next_update_at": "2026-12-31T23:59:59Z",
+        "stale_after": "2027-02-01T00:00:00Z",
+        "delayed_after": "2027-01-03T23:59:59.999Z",
+        "message": "BTC monthly price series spliced (CoinMetrics 2010-07 → 2014-08; Yahoo 2014-09 onwards). Authoritative for BTC structural signals (BTC-01..04). Last confirmed monthly close November 30, 2026. Next update due at the December 31 monthly close."
       },
       {
         "source": "FRED:DGS10",
         "status": "FRESH",
-        "last_updated_at": "2026-11-27T00:00:00Z",
-        "expected_next_update_at": "2026-12-04T20:00:00Z",
-        "stale_after": "2026-12-11T20:00:00Z",
-        "delayed_after": "2026-12-11T00:00:00Z",
-        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
+        "last_updated_at": "2026-12-04T00:00:00Z",
+        "expected_next_update_at": "2026-12-11T20:00:00Z",
+        "stale_after": "2026-12-18T20:00:00Z",
+        "delayed_after": "2026-12-18T00:00:00Z",
+        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-04)."
       },
       {
         "source": "FRED:DTWEXBGS",
         "status": "FRESH",
-        "last_updated_at": "2026-11-27T00:00:00Z",
-        "expected_next_update_at": "2026-12-04T20:00:00Z",
-        "stale_after": "2026-12-11T20:00:00Z",
-        "delayed_after": "2026-12-11T00:00:00Z",
-        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
+        "last_updated_at": "2026-12-04T00:00:00Z",
+        "expected_next_update_at": "2026-12-11T20:00:00Z",
+        "stale_after": "2026-12-18T20:00:00Z",
+        "delayed_after": "2026-12-18T00:00:00Z",
+        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-04)."
       },
       {
         "source": "FRED:M2SL",
@@ -209,20 +213,20 @@
       {
         "source": "FRED:NASDAQCOM",
         "status": "FRESH",
-        "last_updated_at": "2026-11-27T00:00:00Z",
-        "expected_next_update_at": "2026-12-04T20:00:00Z",
-        "stale_after": "2026-12-11T20:00:00Z",
-        "delayed_after": "2026-12-11T00:00:00Z",
-        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-11-27)."
+        "last_updated_at": "2026-12-04T00:00:00Z",
+        "expected_next_update_at": "2026-12-11T20:00:00Z",
+        "stale_after": "2026-12-18T20:00:00Z",
+        "delayed_after": "2026-12-18T00:00:00Z",
+        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-04)."
       },
       {
         "source": "Yahoo:GC=F",
         "status": "FRESH",
-        "last_updated_at": "2026-11-27T00:00:00Z",
-        "expected_next_update_at": "2026-12-04T20:00:00Z",
-        "stale_after": "2026-12-11T20:00:00Z",
-        "delayed_after": "2026-12-11T00:00:00Z",
-        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-11-27."
+        "last_updated_at": "2026-12-04T00:00:00Z",
+        "expected_next_update_at": "2026-12-11T20:00:00Z",
+        "stale_after": "2026-12-18T20:00:00Z",
+        "delayed_after": "2026-12-18T00:00:00Z",
+        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-04."
       },
       {
         "source": "Polygon:ETF (shares-outstanding)",
@@ -231,7 +235,7 @@
         "expected_next_update_at": "2026-11-20T00:00:00Z",
         "stale_after": "2026-12-04T00:00:00Z",
         "delayed_after": null,
-        "message": "Spot-ETF net flows derived from the Polygon shares-outstanding weekly ledger (P4 route, 2026-07-11 — replaces the dead CoinGlass/Farside feeds). ETF-01 is suspended from the 2026-10-19 cycle: the share-count route cannot support a weekly evaluation, so the signal is scored UNAVAILABLE (0 points), not weak. Collection is still attempted weekly. Ledger: 18 records, 17 complete (a share count and a price for every fund); completeness does not show that the share counts are current, and their observation dates are not provided. The latest complete record is anchored 2026-11-13. The latest collection attempt (anchor 2026-11-27, 2026-12-02) returned incomplete data and was not added to the ledger; it is kept as evidence. A successful collection does not reactivate the signal."
+        "message": "Spot-ETF net flows derived from the Polygon shares-outstanding weekly ledger (P4 route, 2026-07-11 — replaces the dead CoinGlass/Farside feeds). ETF-01 is suspended from the 2026-10-19 cycle: the share-count route cannot support a weekly evaluation, so the signal is scored UNAVAILABLE (0 points), not weak. Collection is still attempted weekly. Ledger: 18 records, 17 complete (a share count and a price for every fund); completeness does not show that the share counts are current, and their observation dates are not provided. The latest complete record is anchored 2026-11-13. The latest collection attempt (anchor 2026-12-04, 2026-12-08) returned incomplete data and was not added to the ledger; it is kept as evidence. A successful collection does not reactivate the signal."
       }
     ],
     "delayed_sources": [],

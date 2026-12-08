@@ -112,6 +112,11 @@
       "date": "2026-12-02T00:00:00Z",
       "score": 4,
       "regime_code": "DEFENSIVE"
+    },
+    {
+      "date": "2026-12-08T00:00:00Z",
+      "score": 2,
+      "regime_code": "HOSTILE"
     }
   ]
 }

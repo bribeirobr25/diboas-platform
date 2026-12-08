@@ -10,14 +10,14 @@
         "es": "Estructura del BTC",
         "de": "BTC-Struktur"
       },
-      "status": "MIXED",
-      "points_awarded": 3,
+      "status": "WEAK",
+      "points_awarded": 1,
       "max_points": 6,
       "summary": {
-        "en": "Bitcoin's structure is split: the long-term trend and short-term momentum still holding, the mid-term trend and monthly momentum faltering (3 of 6 points).",
-        "pt-BR": "A estrutura do Bitcoin está dividida: a tendência de longo prazo e o momentum de curto prazo ainda se sustentando, a tendência de médio prazo e o momentum mensal enfraquecendo (3 de 6 pontos).",
-        "es": "La estructura de Bitcoin está dividida: la tendencia a largo plazo y el impulso a corto plazo aún aguantando, la tendencia a medio plazo y el impulso mensual flaqueando (3 de 6 puntos).",
-        "de": "Bitcoins Struktur ist gespalten: der langfristige Trend und das kurzfristige Momentum auf der stabilen Seite, der mittelfristige Trend und das monatliche Momentum auf der schwachen Seite (3 von 6 Punkten)."
+        "en": "Bitcoin's own structure is damaged: the monthly trend lines are broken and momentum offers little support (1 of 6 points).",
+        "pt-BR": "A própria estrutura do Bitcoin está comprometida: as linhas de tendência mensais estão rompidas e o momentum dá pouco suporte (1 de 6 pontos).",
+        "es": "La estructura de Bitcoin está deteriorada: las líneas de tendencia mensuales están rotas y el impulso ofrece poco apoyo (1 de 6 puntos).",
+        "de": "Bitcoins Struktur ist angeschlagen: Die monatlichen Trendlinien sind gebrochen und das Momentum bietet wenig Halt (1 von 6 Punkten)."
       },
       "signals": [
         {
@@ -32,12 +32,12 @@
           "points_awarded": 0,
           "max_points": 2,
           "summary": {
-            "en": "October close $77,435 is about 1.5% below the 20-month EMA ($78,602), so the close is below the intermediate-term average.",
-            "pt-BR": "O fechamento de outubro em US$ 77.435 está cerca de 1,5% abaixo da EMA de 20 meses (US$ 78.602), então o fechamento está abaixo da média de médio prazo.",
-            "es": "El cierre de octubre en 77.435 $ está alrededor de un 1,5% por debajo de la EMA de 20 meses (78.602 $), así que el cierre está por debajo de la media de medio plazo.",
-            "de": "Der Oktober-Schluss bei 77.435 $ liegt rund 1,5% unter dem 20-Monats-EMA (78.602 $), der Schluss liegt also unter dem mittelfristigen Durchschnitt."
+            "en": "November close $59,536 is about 22% below the 20-month EMA ($76,786), so the close is below the intermediate-term average.",
+            "pt-BR": "O fechamento de novembro em US$ 59.536 está cerca de 22% abaixo da EMA de 20 meses (US$ 76.786), então o fechamento está abaixo da média de médio prazo.",
+            "es": "El cierre de noviembre en 59.536 $ está alrededor de un 22% por debajo de la EMA de 20 meses (76.786 $), así que el cierre está por debajo de la media de medio plazo.",
+            "de": "Der November-Schluss bei 59.536 $ liegt rund 22% unter dem 20-Monats-EMA (76.786 $), der Schluss liegt also unter dem mittelfristigen Durchschnitt."
           },
-          "last_updated_at": "2026-10-31T00:00:00Z"
+          "last_updated_at": "2026-11-30T00:00:00Z"
         },
         {
           "id": "BTC-02",
@@ -47,16 +47,16 @@
             "es": "BTC por encima de la SMA de 50 meses",
             "de": "BTC über der 50-Monats-SMA"
           },
-          "state": "ACTIVE",
-          "points_awarded": 2,
+          "state": "INACTIVE",
+          "points_awarded": 0,
           "max_points": 2,
           "summary": {
-            "en": "October close $77,435 holds about 22% above the 50-month SMA ($63,411) — the long-term structural trend is intact.",
-            "pt-BR": "O fechamento de outubro em US$ 77.435 segue cerca de 22% acima da SMA de 50 meses (US$ 63.411) — a tendência estrutural de longo prazo está intacta.",
-            "es": "El cierre de octubre en 77.435 $ se mantiene alrededor de un 22% por encima de la SMA de 50 meses (63.411 $); la tendencia estructural de largo plazo sigue intacta.",
-            "de": "Der Oktober-Schluss bei 77.435 $ hält sich rund 22% über dem 50-Monats-SMA (63.411 $) — der langfristige Strukturtrend ist intakt."
+            "en": "November close $59,536 slipped about 7.3% below the 50-month SMA ($64,213) — the long-term structural trend line is broken.",
+            "pt-BR": "O fechamento de novembro em US$ 59.536 caiu cerca de 7,3% abaixo da SMA de 50 meses (US$ 64.213) — a linha estrutural de longo prazo está rompida.",
+            "es": "El cierre de noviembre en 59.536 $ cayó alrededor de un 7,3% por debajo de la SMA de 50 meses (64.213 $); la línea estructural de largo plazo está rota.",
+            "de": "Der November-Schluss bei 59.536 $ rutschte rund 7,3% unter den 50-Monats-SMA (64.213 $) — die langfristige Strukturlinie ist gebrochen."
           },
-          "last_updated_at": "2026-10-31T00:00:00Z"
+          "last_updated_at": "2026-11-30T00:00:00Z"
         },
         {
           "id": "BTC-03",
@@ -70,12 +70,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "Monthly RSI eased to 50 from 53 — momentum turned down this month.",
-            "pt-BR": "O RSI mensal recuou para 50, vindo de 53 — o momentum virou para baixo neste mês.",
-            "es": "El RSI mensual retrocedió a 50 desde 53; el impulso giró a la baja este mes.",
-            "de": "Der Monats-RSI gab auf 50 von 53 nach — das Momentum drehte in diesem Monat nach unten."
+            "en": "Monthly RSI eased to 43 from 50 — momentum turned down this month.",
+            "pt-BR": "O RSI mensal recuou para 43, vindo de 50 — o momentum virou para baixo neste mês.",
+            "es": "El RSI mensual retrocedió a 43 desde 50; el impulso giró a la baja este mes.",
+            "de": "Der Monats-RSI gab auf 43 von 50 nach — das Momentum drehte in diesem Monat nach unten."
           },
-          "last_updated_at": "2026-10-31T00:00:00Z"
+          "last_updated_at": "2026-11-30T00:00:00Z"
         },
         {
           "id": "BTC-04",
@@ -89,12 +89,12 @@
           "points_awarded": 1,
           "max_points": 1,
           "summary": {
-            "en": "Monthly Stoch-RSI %K at 37 holds above the 10 floor — short-term momentum has not capitulated.",
-            "pt-BR": "O Stoch-RSI mensal (%K) em 37 segue acima do piso de 10 — o momentum de curto prazo não capitulou.",
-            "es": "El Stoch-RSI mensual (%K) en 37 se mantiene sobre el suelo de 10; el impulso de corto plazo no ha capitulado.",
-            "de": "Der monatliche Stoch-RSI (%K) bei 37 hält sich über der 10er-Marke — das kurzfristige Momentum hat nicht kapituliert."
+            "en": "Monthly Stoch-RSI %K at 28 holds above the 10 floor — short-term momentum has not capitulated.",
+            "pt-BR": "O Stoch-RSI mensal (%K) em 28 segue acima do piso de 10 — o momentum de curto prazo não capitulou.",
+            "es": "El Stoch-RSI mensual (%K) en 28 se mantiene sobre el suelo de 10; el impulso de corto plazo no ha capitulado.",
+            "de": "Der monatliche Stoch-RSI (%K) bei 28 hält sich über der 10er-Marke — das kurzfristige Momentum hat nicht kapituliert."
           },
-          "last_updated_at": "2026-10-31T00:00:00Z"
+          "last_updated_at": "2026-11-30T00:00:00Z"
         }
       ]
     },
@@ -129,12 +129,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The broad dollar index at 124 holds above its 20-week EMA (121) with RSI 72 — a firm dollar keeps the macro backdrop restrictive.",
-            "pt-BR": "O índice amplo do dólar em 124 segue acima da EMA de 20 semanas (121), com RSI 72 — um dólar firme mantém o cenário macro restritivo.",
-            "es": "El índice amplio del dólar en 124 sigue por encima de su EMA de 20 semanas (121), con RSI 72; un dólar firme mantiene restrictivo el entorno macro.",
-            "de": "Der breite Dollar-Index bei 124 hält sich über seinem 20-Wochen-EMA (121), RSI 72 — ein fester Dollar hält das Makro-Umfeld restriktiv."
+            "en": "The broad dollar index at 125 holds above its 20-week EMA (121) with RSI 74 — a firm dollar keeps the macro backdrop restrictive.",
+            "pt-BR": "O índice amplo do dólar em 125 segue acima da EMA de 20 semanas (121), com RSI 74 — um dólar firme mantém o cenário macro restritivo.",
+            "es": "El índice amplio del dólar en 125 sigue por encima de su EMA de 20 semanas (121), con RSI 74; un dólar firme mantiene restrictivo el entorno macro.",
+            "de": "Der breite Dollar-Index bei 125 hält sich über seinem 20-Wochen-EMA (121), RSI 74 — ein fester Dollar hält das Makro-Umfeld restriktiv."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         },
         {
           "id": "MAC-02",
@@ -148,12 +148,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The US 10-year yield at 4.94% holds above its 20-week trend (4.89%) — yields have not eased yet.",
-            "pt-BR": "O juro americano de 10 anos em 4,94% segue acima da tendência de 20 semanas (4,89%) — os juros ainda não cederam.",
-            "es": "El rendimiento estadounidense a 10 años en 4,94% sigue por encima de su tendencia de 20 semanas (4,89%); los rendimientos aún no ceden.",
-            "de": "Die 10-jährige US-Rendite bei 4,94% hält sich über ihrem 20-Wochen-Trend (4,89%) — die Renditen haben noch nicht nachgegeben."
+            "en": "The US 10-year yield at 5.01% holds above its 20-week trend (4.90%) — yields have not eased yet.",
+            "pt-BR": "O juro americano de 10 anos em 5,01% segue acima da tendência de 20 semanas (4,90%) — os juros ainda não cederam.",
+            "es": "El rendimiento estadounidense a 10 años en 5,01% sigue por encima de su tendencia de 20 semanas (4,90%); los rendimientos aún no ceden.",
+            "de": "Die 10-jährige US-Rendite bei 5,01% hält sich über ihrem 20-Wochen-Trend (4,90%) — die Renditen haben noch nicht nachgegeben."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         },
         {
           "id": "MAC-03",
@@ -183,10 +183,10 @@
           "de": "Die Makro-Bedingungen sind gemischt: die Liquidität auf der unterstützenden Seite, der Dollar und die Renditen auf der restriktiven Seite. Der Dollar hält sich weiter über seinem 20-Wochen-Trend. Geld ist nicht günstiger geworden. Die Liquidität wächst weiter."
         },
         "depth": {
-          "en": "The dollar closed at 123.99 against a 121.16 trend, 2.33% above, with a momentum reading of 72. The US 10 year at 4.94% holds above its own 4.89% trend. M2 is up 5.9% over the year and added roughly $119bn on the month.",
-          "pt-BR": "O índice amplo do dólar fechou em 123,99 contra uma tendência de 121,16, 2,33% acima, com uma leitura de momentum de 72. O juro americano de 10 anos, a 4,94%, segue acima da tendência de 20 semanas (4,89%). A oferta monetária M2 dos EUA cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
-          "es": "El índice amplio del dólar cerró en 123,99 frente a una tendencia de 121,16, un 2,33% por encima, con una lectura de momentum de 72. El rendimiento estadounidense a 10 años, en 4,94%, sigue por encima de su tendencia de 20 semanas (4,89%). La masa monetaria M2 de EE. UU. crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
-          "de": "Der breite Dollar-Index schloss bei 123,99 gegenüber einem Trend von 121,16, 2,33% darüber, bei einem Momentum-Wert von 72. Die 10-jährige US-Rendite hält sich mit 4,94% über ihrem 20-Wochen-Trend (4,89%). Die US-Geldmenge M2 wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
+          "en": "The dollar closed at 124.59 against a 121.49 trend, 2.55% above, with a momentum reading of 74. The US 10 year at 5.01% holds above its own 4.90% trend. M2 is up 5.9% over the year and added roughly $119bn on the month.",
+          "pt-BR": "O índice amplo do dólar fechou em 124,59 contra uma tendência de 121,49, 2,55% acima, com uma leitura de momentum de 74. O juro americano de 10 anos, a 5,01%, segue acima da tendência de 20 semanas (4,90%). A oferta monetária M2 dos EUA cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
+          "es": "El índice amplio del dólar cerró en 124,59 frente a una tendencia de 121,49, un 2,55% por encima, con una lectura de momentum de 74. El rendimiento estadounidense a 10 años, en 5,01%, sigue por encima de su tendencia de 20 semanas (4,90%). La masa monetaria M2 de EE. UU. crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
+          "de": "Der breite Dollar-Index schloss bei 124,59 gegenüber einem Trend von 121,49, 2,55% darüber, bei einem Momentum-Wert von 74. Die 10-jährige US-Rendite hält sich mit 5,01% über ihrem 20-Wochen-Trend (4,90%). Die US-Geldmenge M2 wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
         }
       }
     },
@@ -226,7 +226,7 @@
             "es": "Por ahora, los flujos de ETF no se puntúan: los datos de participaciones disponibles no pueden verificarse semana a semana, así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de salidas ni de menor demanda.",
             "de": "ETF-Flüsse werden vorerst nicht bewertet: Die verfügbaren Anteilsdaten lassen sich nicht Woche für Woche prüfen, deshalb bringt dieser Indikator keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen für Abflüsse oder schwächere Nachfrage."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         }
       ]
     },
@@ -261,12 +261,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The BTC/Gold ratio at 16.449 sits below its 20-week trend (17.497) — the defensive asset is winning this stretch.",
-            "pt-BR": "A razão BTC/Ouro em 16,449 está abaixo da tendência de 20 semanas (17,497) — o ativo defensivo vence este trecho.",
-            "es": "La ratio BTC/Oro en 16,449 está por debajo de su tendencia de 20 semanas (17,497); el activo defensivo gana este tramo.",
-            "de": "Das BTC/Gold-Verhältnis bei 16,449 liegt unter seinem 20-Wochen-Trend (17,497) — das defensive Anlagegut gewinnt diese Phase."
+            "en": "The BTC/Gold ratio at 11.989 sits below its 20-week trend (17.049) — the defensive asset is winning this stretch.",
+            "pt-BR": "A razão BTC/Ouro em 11,989 está abaixo da tendência de 20 semanas (17,049) — o ativo defensivo vence este trecho.",
+            "es": "La ratio BTC/Oro en 11,989 está por debajo de su tendencia de 20 semanas (17,049); el activo defensivo gana este tramo.",
+            "de": "Das BTC/Gold-Verhältnis bei 11,989 liegt unter seinem 20-Wochen-Trend (17,049) — das defensive Anlagegut gewinnt diese Phase."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         },
         {
           "id": "REL-02",
@@ -280,12 +280,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The BTC/Nasdaq ratio at 2.481 sits below its 20-week trend (2.793) — Bitcoin lags the broader risk complex.",
-            "pt-BR": "A razão BTC/Nasdaq em 2,481 está abaixo da tendência de 20 semanas (2,793) — o Bitcoin fica atrás do complexo de risco.",
-            "es": "La ratio BTC/Nasdaq en 2,481 está por debajo de su tendencia de 20 semanas (2,793); Bitcoin va rezagado frente al complejo de riesgo.",
-            "de": "Das BTC/Nasdaq-Verhältnis bei 2,481 liegt unter seinem 20-Wochen-Trend (2,793) — Bitcoin hinkt dem breiteren Risikokomplex hinterher."
+            "en": "The BTC/Nasdaq ratio at 1.875 sits below its 20-week trend (2.711) — Bitcoin lags the broader risk complex.",
+            "pt-BR": "A razão BTC/Nasdaq em 1,875 está abaixo da tendência de 20 semanas (2,711) — o Bitcoin fica atrás do complexo de risco.",
+            "es": "La ratio BTC/Nasdaq en 1,875 está por debajo de su tendencia de 20 semanas (2,711); Bitcoin va rezagado frente al complejo de riesgo.",
+            "de": "Das BTC/Nasdaq-Verhältnis bei 1,875 liegt unter seinem 20-Wochen-Trend (2,711) — Bitcoin hinkt dem breiteren Risikokomplex hinterher."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         },
         {
           "id": "REL-03",
@@ -299,12 +299,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The Nasdaq at 24,130 sits below its 20-week trend (25,404) — the wider risk market has lost its structural footing.",
-            "pt-BR": "O Nasdaq em 24.130 está abaixo da tendência de 20 semanas (25.404) — o mercado de risco mais amplo perdeu a base estrutural.",
-            "es": "El Nasdaq en 24.130 está por debajo de su tendencia de 20 semanas (25.404); el mercado de riesgo más amplio perdió su base estructural.",
-            "de": "Der Nasdaq bei 24.130 liegt unter seinem 20-Wochen-Trend (25.404) — der breitere Risikomarkt hat seinen strukturellen Halt verloren."
+            "en": "The Nasdaq at 24,187 sits below its 20-week trend (25,288) — the wider risk market has lost its structural footing.",
+            "pt-BR": "O Nasdaq em 24.187 está abaixo da tendência de 20 semanas (25.288) — o mercado de risco mais amplo perdeu a base estrutural.",
+            "es": "El Nasdaq en 24.187 está por debajo de su tendencia de 20 semanas (25.288); el mercado de riesgo más amplio perdió su base estructural.",
+            "de": "Der Nasdaq bei 24.187 liegt unter seinem 20-Wochen-Trend (25.288) — der breitere Risikomarkt hat seinen strukturellen Halt verloren."
           },
-          "last_updated_at": "2026-12-02T02:52:03.363Z"
+          "last_updated_at": "2026-12-08T18:42:48.232Z"
         }
       ]
     }
