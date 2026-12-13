@@ -20,7 +20,8 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
 - **Only Claude Code changes code unless an expressly effective, scoped Founder exception
   applies.** This includes tests, fixtures, scripts and audit tools, even in disposable copies.
   Verify the applicable decision and effective activation record via the private Brain before
-  using any exception. A proposal, a partial integration, a role title or repository access is
+  using a standing exception; a narrow direct Founder exception requires its own recorded,
+  explicit campaign authorization instead. A proposal, a partial integration, a role title or repository access is
   not authority. If effective authority is missing, unverified or conflicting, keep the restrictive
   default. Other agents analyse, verify and report.
   - A named additional Practice developer may change operative code only within an explicitly
