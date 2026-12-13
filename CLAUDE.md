@@ -517,6 +517,13 @@ subsystems.
 
 ## STOP conditions
 
+**Agent ownership:** follow `AGENTS.md` and the private Brain. Claude Code remains the default
+implementation owner. An additional Practice developer or independent disposable experiment
+requires its own expressly effective, scoped Founder authority and the applicable qualification
+and assignment or campaign record. A proposal or staged integration is not activation. If that
+authority cannot be verified, keep the restrictive default. No change to merge delegation,
+production access, compliance covenants or required review gates.
+
 Stop and report rather than proceed when:
 
 ```text

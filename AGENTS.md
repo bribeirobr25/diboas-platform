@@ -17,9 +17,24 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
 
 ## Who changes what
 
-- **Only Claude Code changes code**, including tests, fixtures, scripts and audit tools, even in
-  a disposable copy. Other agents analyse, verify and report; they describe the change they need
-  and its acceptance criteria, and Claude Code builds it.
+- **Only Claude Code changes code unless an expressly effective, scoped Founder exception
+  applies.** This includes tests, fixtures, scripts and audit tools, even in disposable copies.
+  Verify the applicable decision and effective activation record via the private Brain before
+  using a standing exception; a narrow direct Founder exception requires its own recorded,
+  explicit campaign authorization instead. A proposal, a partial integration, a role title or repository access is
+  not authority. If effective authority is missing, unverified or conflicting, keep the restrictive
+  default. Other agents analyse, verify and report.
+  - A named additional Practice developer may change operative code only within an explicitly
+    authorized assignment after effective eligibility and accepted knowledge, operational and
+    assignment qualification. One implementation owner per batch; existing Claude Code
+    assignments and other lanes remain unchanged. The Founder merges that developer's PRs.
+  - Separately effective independent Practice experiment authority requires a named, approved
+    campaign, disposable synthetic instruments outside operative repositories and CI, and
+    documented non-author design/instrument acceptance before execution. Actual application
+    mutation additionally requires specifically authorized isolation, qualified runtime and owner
+    acknowledgement. No operative writes, production access, credential exposure, spend,
+    self-review or delivery permission. A narrow direct Founder exception covers only its
+    expressly authorized campaign. Findings are evidence, not implementation instructions.
 - **The founder merges**, with these exceptions, all recorded in private docs. (1) Dependabot's pull
   requests, which Claude Code reviews, tests and merges when safe
   (`DR-2026-11-11-dependabot-merge-delegated`); a fix that goes beyond Dependabot's own change, or a
