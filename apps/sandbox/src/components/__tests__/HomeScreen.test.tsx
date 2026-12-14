@@ -133,8 +133,8 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
       name: (name) => name.startsWith(messages['home.playBalance']),
     });
     expect(heading.textContent).toBe(`${messages['home.playBalance']} ${formattedBalance}`);
-    const goalsHeading = screen.getByRole('heading', { level: 2, name: messages['home.goalsTitle'] });
-    expect(goalsHeading).toBeTruthy();
+    const goalsTitle = messages['home.goalsTitle'];
+    expect(screen.getByRole('heading', { level: 2, name: goalsTitle })).toBeTruthy();
     for (const id of [
       'home.available',
       'home.working',
