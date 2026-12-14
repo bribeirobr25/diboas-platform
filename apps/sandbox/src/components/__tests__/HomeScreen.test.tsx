@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { project } from '@diboas/banking';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -263,5 +263,61 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
       ['/goals/new', ...continuityRoutes].map((route) => `/en${route}`)
     );
     expect(screen.queryByText(M['home.eventTitle'])).toBeNull();
+  });
+});
+
+describe('HomeScreen — H1 semantic grouping', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-08-03T09:00:00Z'));
+    resetSandbox();
+    grantPlayMoney(10_000, 'USD', 'b2c');
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  it.each(SANDBOX_LOCALES)('should group the Goal task and continuity links in %s', (locale) => {
+    const messages = getMessages(locale);
+    renderHome(locale, messages);
+
+    const goals = screen.getByRole('region', { name: messages['home.goalsTitle'] });
+    expect(within(goals).getByText(messages['home.noGoalsTitle'])).toBeTruthy();
+    expect(within(goals).getByText(messages['home.noGoalsBody'])).toBeTruthy();
+    expect(within(goals).getByRole('link').getAttribute('href')).toBe(`/${locale}/goals/new`);
+
+    const continuity = screen.getByRole('list');
+    expect(goals.contains(continuity)).toBe(false);
+    expect(within(continuity).getAllByRole('listitem')).toHaveLength(4);
+    expect(
+      within(continuity)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href'))
+    ).toEqual(continuityRoutes.map((route) => `/${locale}${route}`));
+  });
+
+  it('should retain a due event inside the continuity list when a Goal exists', () => {
+    const goalId = createGoal({
+      name: 'Trip',
+      icon: 'plane',
+      targetAmount: 5000,
+      horizonMonths: 12,
+      fundAmount: 1000,
+    });
+    vi.setSystemTime(new Date('2026-08-17T09:00:00Z'));
+    const messages = getMessages('en');
+    renderHome('en', messages);
+
+    const goals = screen.getByRole('region', { name: messages['home.goalsTitle'] });
+    const goalList = within(goals).getByRole('list');
+    expect(within(goalList).getByRole('link').getAttribute('href')).toBe(`/en/goals/${goalId}`);
+    const continuity = screen.getAllByRole('list').find((list) => !goals.contains(list));
+    expect(continuity).toBeDefined();
+    if (!continuity) throw new Error('Missing continuity list');
+    expect(within(continuity).getAllByRole('listitem')).toHaveLength(5);
+    expect(
+      within(continuity)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href'))
+    ).toEqual(['/practice-event', ...continuityRoutes].map((route) => `/en${route}`));
   });
 });
