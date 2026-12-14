@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { project } from '@diboas/banking';
 import { render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +14,7 @@ import {
 } from '@/lib/ledgerClient';
 import { SANDBOX_LOCALES, type SandboxLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n/loadMessages';
+import { oneOfEachLog } from '@/test/ledgerFixture';
 import { HomeScreen } from '../HomeScreen';
 
 /**
@@ -42,10 +44,14 @@ const M = {
   'home.eventNote': 'No rush.',
 };
 
-const renderHome = (locale: SandboxLocale = 'en', messages: Record<string, string> = M) =>
+const renderHome = (
+  locale: SandboxLocale = 'en',
+  messages: Record<string, string> = M,
+  state = getLedgerState()
+) =>
   render(
     <IntlProvider locale={locale} messages={messages} onError={() => {}}>
-      <HomeScreen locale={locale} state={getLedgerState()} />
+      <HomeScreen locale={locale} state={state} />
     </IntlProvider>
   );
 
@@ -117,15 +123,17 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
     const messages = getMessages(locale);
     const before = structuredClone(getLedgerState());
     renderHome(locale, messages);
-    const formattedBalance = new Intl.NumberFormat(locale, {
+    const formatter = new Intl.NumberFormat(locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(10_000);
-    const heading = screen.getByRole('heading', { level: 1 });
+    });
+    const formattedBalance = formatter.format(10_000);
+    const heading = screen.getByRole('heading', {
+      level: 1,
+      name: (name) => name.startsWith(messages['home.playBalance']),
+    });
     expect(heading.textContent).toBe(`${messages['home.playBalance']} ${formattedBalance}`);
-    expect(
-      screen.getByRole('heading', { level: 2, name: messages['home.goalsTitle'] })
-    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: messages['home.goalsTitle'] })).toBeTruthy();
     for (const id of [
       'home.available',
       'home.working',
@@ -143,9 +151,10 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
       expect(screen.getByText(messages[id])).toBeTruthy();
     }
     expect(screen.getByText(formattedBalance)).toBeTruthy();
-    expect(screen.getByRole('link', { name: messages['home.createGoal'] }).getAttribute('href')).toBe(
-      `/${locale}/goals/new`
-    );
+    expect(screen.getByText(formatter.format(0))).toBeTruthy();
+    expect(screen.getByText(messages['home.simDay'].replace('{day}', '0'))).toBeTruthy();
+    const createLink = screen.getByRole('link', { name: messages['home.createGoal'] });
+    expect(createLink.getAttribute('href')).toBe(`/${locale}/goals/new`);
     expect(renderedRoutes()).toEqual(
       ['/goals/new', ...continuityRoutes].map((route) => `/${locale}${route}`)
     );
@@ -154,6 +163,16 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
     expect(screen.queryByText(messages['home.emergencyReserve'])).toBeNull();
     // CI-N3: orientation is a read of committed state, not a financial action.
     expect(getLedgerState()).toEqual(before);
+  });
+
+  // Board §6a and the surviving legacy split: hide an absent reserve, not actual money.
+  it('should retain a nonzero legacy emergency reserve', () => {
+    const state = project(oneOfEachLog().slice(0, 2));
+    expect(state.buckets.cushion).toBe('2000.00');
+    renderHome('en', getMessages('en'), state);
+    expect(screen.getByText('Emergency reserve')).toBeTruthy();
+    expect(screen.getByText('2,000.00')).toBeTruthy();
+    expect(screen.getByText('8,000.00')).toBeTruthy();
   });
 
   // W-17d and D-e: retain inactive and completed goals; do not hide their money.
@@ -218,9 +237,8 @@ describe('HomeScreen — surviving orientation and continuity duties', () => {
 
     vi.setSystemTime(new Date('2026-08-17T09:00:00Z'));
     const due = renderHome();
-    const expected = ['/goals/new', '/practice-event', ...continuityRoutes].map(
-      (route) => `/en${route}`
-    );
+    const routes = ['/goals/new', '/practice-event', ...continuityRoutes];
+    const expected = routes.map((route) => `/en${route}`);
     expect(renderedRoutes()).toEqual(expected);
     expect(screen.getByText(M['home.eventNote'])).toBeTruthy();
     due.unmount();
