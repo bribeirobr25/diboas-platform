@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getMessages } from '@/i18n/loadMessages';
@@ -14,7 +14,7 @@ vi.mock('@/lib/ledgerClient', async (importOriginal) => ({
 }));
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push, replace: vi.fn(), back: vi.fn() }),
+  useRouter: () => ({ push, replace: push, back: vi.fn() }),
 }));
 
 /**
@@ -36,9 +36,24 @@ describe('GoalNewScreen — errors are tied to their fields', () => {
     grantPlayMoney(100, 'USD', 'b2c');
   });
 
+  function targetStep() {
+    const view = renderNew();
+    fireEvent.change(screen.getByLabelText('Goal name'), { target: { value: 'Trip' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    return view;
+  }
+  function review() {
+    fireEvent.change(document.querySelector('#goal-target')!, { target: { value: '500' } });
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('Year'), {
+      target: { value: String(new Date().getFullYear() + 1) },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  }
   it('associates the full currency area with its amount field', () => {
-    const { container } = renderNew();
-    for (const id of ['goal-target', 'goal-fund']) {
+    const { container } = targetStep();
+    for (const id of ['goal-target', 'goal-fund', 'goal-monthly']) {
+      if (id === 'goal-fund') review();
       const field = container.querySelector<HTMLInputElement>('#' + id)!;
       const area = field.closest('label');
       expect(area?.control).toBe(field);
@@ -46,21 +61,21 @@ describe('GoalNewScreen — errors are tied to their fields', () => {
   });
 
   it('should mark nothing invalid before a field is touched', () => {
-    const { container } = renderNew();
+    const { container } = targetStep();
     expect(container.querySelectorAll('[aria-invalid]')).toHaveLength(0);
   });
 
   it('should tie the target and starting-amount errors to their own fields', () => {
-    const { container } = renderNew();
+    const { container } = targetStep();
     const target = container.querySelector<HTMLInputElement>('#goal-target')!;
-    const fund = container.querySelector<HTMLInputElement>('#goal-fund')!;
-    fireEvent.change(target, { target: { value: '0' } });
-    fireEvent.change(fund, { target: { value: '5000' } });
-
-    for (const [field, text] of [
-      [target, 'The target needs to be a positive amount.'],
-      [fund, 'That is more than your working money right now.'],
+    for (const [id, value, text] of [
+      ['goal-target', '0', 'The target needs to be a positive amount.'],
+      ['goal-fund', '5000', 'That is more than your working money right now.'],
     ] as const) {
+      if (id === 'goal-fund') review();
+      const field =
+        id === 'goal-target' ? target : container.querySelector<HTMLInputElement>('#goal-fund')!;
+      fireEvent.change(field, { target: { value } });
       expect(field.getAttribute('aria-invalid')).toBe('true');
       const described = document.getElementById(field.getAttribute('aria-describedby') ?? '');
       expect(described?.textContent).toBe(text);
@@ -69,7 +84,7 @@ describe('GoalNewScreen — errors are tied to their fields', () => {
   });
 
   it('should clear the tie once the value is valid again', () => {
-    const { container } = renderNew();
+    const { container } = targetStep();
     const target = container.querySelector<HTMLInputElement>('#goal-target')!;
     fireEvent.change(target, { target: { value: '0' } });
     fireEvent.change(target, { target: { value: '500' } });
@@ -85,6 +100,13 @@ describe('Goal creation guidance and submission', () => {
     grantPlayMoney(100, 'USD', 'b2c');
   });
 
+  let actualCreate: typeof import('@/lib/ledgerClient').createGoal;
+  beforeEach(async () => {
+    actualCreate = (
+      await vi.importActual<typeof import('@/lib/ledgerClient')>('@/lib/ledgerClient')
+    ).createGoal;
+    create.mockImplementation(actualCreate);
+  });
   function setup(locale: 'en' | 'pt-BR' | 'de' | 'es' = 'en') {
     const messages = getMessages(locale);
     render(
@@ -96,18 +118,53 @@ describe('Goal creation guidance and submission', () => {
     const set = (label: string, value: string) =>
       fireEvent.change(field(label), { target: { value } });
     const submit = screen.getByRole('button', {
-      name: messages['goalNew.createCta'],
+      name: messages['goalNew.next'],
     }) as HTMLButtonElement;
     const year = String(new Date().getFullYear() + 1);
     const complete = () => {
       set('nameLabel', 'Trip');
+      fireEvent.click(submit);
       set('targetLabel', '250');
       set('monthLabel', '0');
       set('yearLabel', year);
+      fireEvent.click(submit);
     };
-    return { set, submit, complete, year, messages, fund: screen.getAllByRole('spinbutton')[1] };
+    return {
+      set,
+      submit,
+      complete,
+      year,
+      messages,
+      fund: () => document.querySelector<HTMLInputElement>('#goal-fund')!,
+    };
   }
 
+  it('keeps the scenario editable across Back and applies the suggestion without a ledger write', () => {
+    const { set, submit, year } = setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Education' }));
+    set('nameLabel', 'Course');
+    fireEvent.click(submit);
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '5000' } });
+    expect((screen.getByLabelText('Target amount') as HTMLInputElement).value).toBe('5000');
+    set('monthLabel', String(new Date().getMonth()));
+    set('yearLabel', year);
+    fireEvent.click(submit);
+    const monthly = () =>
+      screen.getByLabelText('Monthly contribution (optional)') as HTMLInputElement;
+    fireEvent.change(monthly(), { target: { value: '-' } });
+    expect(submit.disabled).toBe(true);
+    fireEvent.change(monthly(), { target: { value: '300' } });
+    expect(screen.getByText(/72%/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    fireEvent.click(submit);
+    expect(monthly().value).toBe('300');
+    fireEvent.click(screen.getByRole('button', { name: /Use .* per month/ }));
+    expect(monthly().value).toBe('416.67');
+    expect(screen.getByText(/100%/)).toBeTruthy();
+    expect(create).not.toHaveBeenCalled();
+    fireEvent.change(monthly(), { target: { value: '500' } });
+    expect(screen.getByText(/You could reach your goal by/)).toBeTruthy();
+  });
   it('guides missing fields in order without flagging untouched inputs', () => {
     const { set, submit, year } = setup();
     const hint = (text: string) => {
@@ -118,6 +175,7 @@ describe('Goal creation guidance and submission', () => {
     set('nameLabel', '  ');
     hint('Give the goal a name. It is the reason the money moves.');
     set('nameLabel', 'Trip');
+    fireEvent.click(submit);
     hint('Enter your target amount.');
     set('targetLabel', '250');
     hint('Choose a month and year.');
@@ -137,19 +195,34 @@ describe('Goal creation guidance and submission', () => {
     hint('Enter your target amount.');
   });
 
+  function targetStep() {
+    const view = renderNew();
+    fireEvent.change(screen.getByLabelText('Goal name'), { target: { value: 'Trip' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    return view;
+  }
+  function review() {
+    fireEvent.change(document.querySelector('#goal-target')!, { target: { value: '500' } });
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('Year'), {
+      target: { value: String(new Date().getFullYear() + 1) },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  }
   it('associates concurrent errors and restores guidance when they clear', () => {
-    const { set, submit, fund, messages } = setup();
+    const { set, submit, messages } = setup();
     set('nameLabel', 'Trip');
+    fireEvent.click(submit);
     set('targetLabel', '0');
     set('monthLabel', '0');
     set('yearLabel', String(new Date().getFullYear()));
-    fireEvent.change(fund, { target: { value: '-5' } });
+
     expect(screen.getByRole('alert').textContent).toContain(messages['goalNew.errorHorizon']);
-    expect(document.querySelectorAll('[aria-invalid="true"]')).toHaveLength(4);
+    expect(document.querySelectorAll('[aria-invalid="true"]')).toHaveLength(3);
     expect(screen.getByRole('status').textContent).toBe('');
     set('targetLabel', '250');
     set('yearLabel', '');
-    fireEvent.change(fund, { target: { value: '' } });
+
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByRole('status').textContent).toBe('Choose a year.');
     expect(submit.getAttribute('aria-describedby')).toBe(screen.getByRole('status').id);
@@ -157,13 +230,14 @@ describe('Goal creation guidance and submission', () => {
 
   it.each(['en', 'pt-BR', 'de', 'es'] as const)(
     'rejects negative funding and recovers in %s',
-    (locale) => {
-      const { complete, submit, fund, messages } = setup(locale);
+    async (locale) => {
+      const { complete, submit, fund: getFund, messages } = setup(locale);
       expect(screen.getByRole('status').textContent).toBe(messages['goalNew.errorName']);
       complete();
+      const fund = getFund();
       expect(screen.getByRole('status').textContent).toBe('');
       expect(submit.disabled).toBe(false);
-      for (const value of ['101', '-50', '101', '-0.01']) {
+      for (const value of ['101', '-50', '101', locale === 'en' ? '-0.01' : '-0,01']) {
         fireEvent.change(fund, { target: { value } });
         expect(submit.disabled).toBe(true);
         expect(fund.getAttribute('aria-invalid')).toBe('true');
@@ -186,14 +260,32 @@ describe('Goal creation guidance and submission', () => {
       fireEvent.click(submit);
       expect(create).toHaveBeenCalledTimes(1);
       expect(create).toHaveBeenCalledWith(expect.objectContaining({ fundAmount: 100 }));
-      expect(push).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(push).toHaveBeenCalledTimes(1));
       expect(push).toHaveBeenCalledWith('/' + locale);
     }
   );
 
-  it.each(['', '0', '50'])('preserves a valid starting amount "%s"', (value) => {
-    const { complete, submit, fund } = setup();
+  it('preserves the draft on rejection and prevents an uncertain retry', async () => {
+    const { complete, submit } = setup();
     complete();
+    create.mockImplementationOnce(() => {
+      throw new Error('Rejected');
+    });
+    fireEvent.click(submit);
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect((document.querySelector('#goal-fund') as HTMLInputElement).value).toBe('');
+    create.mockReturnValueOnce('unknown');
+    fireEvent.click(submit);
+    await screen.findByText(/Creation unconfirmed/);
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Goals' }));
+    expect(push).toHaveBeenCalledWith('/en');
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+  it.each(['', '0', '50'])('preserves a valid starting amount "%s"', (value) => {
+    const { complete, submit, fund: getFund } = setup();
+    complete();
+    const fund = getFund();
     fireEvent.change(fund, { target: { value } });
     fireEvent.click(submit);
     expect(create).toHaveBeenCalledWith(expect.objectContaining({ fundAmount: Number(value) }));

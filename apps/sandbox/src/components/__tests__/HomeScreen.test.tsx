@@ -321,3 +321,26 @@ describe('HomeScreen — H1 semantic grouping', () => {
     ).toEqual(['/practice-event', ...continuityRoutes].map((route) => `/en${route}`));
   });
 });
+
+it('attaches a session projection to the created goal without starting a strategy', async () => {
+  resetSandbox();
+  grantPlayMoney(100, 'USD', 'b2c');
+  const goalId = createGoal({
+    name: 'Lisbon',
+    icon: 'plane',
+    targetAmount: 500,
+    horizonMonths: 12,
+    fundAmount: 50,
+  });
+  const state = getLedgerState();
+  const { announceGoal } = await import('@/lib/goalCreationNotice');
+  announceGoal(state, { goalId, ratio: 0.82, projected: '410.00', partial: false });
+  render(
+    <IntlProvider locale="en" messages={getMessages('en')}>
+      <HomeScreen locale="en" state={state} />
+    </IntlProvider>
+  );
+  expect(await screen.findByText(/Lisbon created in this session/)).toBeTruthy();
+  expect(screen.getByText(/82%/)).toBeTruthy();
+  expect(getLedgerState().positions).toHaveLength(0);
+});

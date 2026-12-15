@@ -1,0 +1,26 @@
+.plan {
+  display: grid;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--sb-radius-card);
+  background: var(--sb-surface-accent);
+  border: 1px solid var(--sb-border-strong);
+  overflow-wrap: anywhere;
+}
+.plan strong {
+  font-size: var(--font-size-xl);
+}
+.plan svg {
+  width: 100%;
+  color: var(--sb-action-primary);
+}
+.plan button {
+  min-height: var(--sb-tap);
+  color: var(--sb-text-primary);
+  background: var(--sb-surface-primary);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--sb-border-strong);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}

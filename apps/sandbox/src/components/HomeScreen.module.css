@@ -219,3 +219,36 @@
   font-size: var(--font-size-xs);
   color: var(--sb-text-muted);
 }
+.fresh {
+  outline: 2px solid var(--sb-action-primary);
+  border-radius: var(--sb-radius-card);
+}
+.notice,
+.success {
+  padding: var(--spacing-md);
+  overflow-wrap: anywhere;
+}
+.notice summary,
+.success {
+  font-weight: var(--font-weight-semibold);
+  color: var(--sb-text-primary);
+}
+.notice summary {
+  min-height: var(--sb-tap);
+  cursor: pointer;
+}
+.notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fresh {
+    animation: arrival 0.3s ease-out;
+  }
+  @keyframes arrival {
+    from {
+      transform: translateY(var(--spacing-sm));
+      opacity: 0.6;
+    }
+  }
+}
