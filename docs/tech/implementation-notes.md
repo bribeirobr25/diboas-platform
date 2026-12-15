@@ -1316,3 +1316,30 @@ pinned by a test that was watched failing.
 - **The in-memory store** holds at most 10,000 keys: expired keys first, then the oldest.
 - **Only `rateLimiter.ts` imports the Upstash packages,** with inline options at every construction. Guard: RL-TIMEOUT-1 (`rateLimiterTimeout.test.ts`, `rateLimitPrivacy.test.ts`, `WaitlistApplicationService.test.ts`).
 - **The browser Sentry SDK does not buffer:** a tunnel 429 drops envelopes until `Retry-After`, and stops a Session Replay for the page session.
+
+## btc-history on diBoaS (`/learn/bitcoin-history`, plan P18, 2026-12-15 — do not regress)
+
+"Bitcoin: The Human Story" is btc-history's interactive timeline, ported into the web app. btc-history stays the
+author of its content; diBoaS owns the code (founder decisions `DR-2026-11-25-btc-history-port-founder-decisions`,
+architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
+
+- **Content arrives only through `apps/web/scripts/btc-history/sync.mjs`** from a btc-history checkout whose
+  `npm run check` passes: the 12 catalogues (`btc-history-{ui,stories,images}` ×4), `lib/btc-history/data/`, and
+  the WebP files under `public/assets/btc-history/`, each hashed into `data/SOURCE.json`. Never edit them here; the
+  sync commit names `btc-history@<sha>` (gate BTC-SYNC-1). The five interface keys only btc-history's standalone site
+  reads (`STANDALONE_ONLY_UI_KEYS`) are left out of the copy so the reachability ratchet stays exact. The data folder
+  is in `.prettierignore`: formatting it would break the recorded hashes.
+- **The styles are one scoped CSS Module,** generated once by `scripts/btc-history/scope-css.mjs` (BTC-SCOPE-1):
+  every selector starts with `.root`; btc-history's colours and type scale stay literals (founder decision 7, a
+  page-only exception to the token rule); fonts are diBoaS's; the stage height and scroll targets take
+  `--nav-height` for the fixed header. The archive row's title is a `<span class="archive-row-title">`, not an `<h3>`
+  (a heading inside a `<button>` is invalid); the generator restyles it with no visual change.
+- **History writes never pass Next's state back** (`lib/btc-history/history.ts`): a write without a URL keeps the
+  address and skips Next's router update. A shared `#story-` link opens without adding an entry and closes in place;
+  a story the page opened closes with Back. The first render has nothing open; the fragment applies after hydration.
+- **Image `sizes` are measured, not guessed:** after any change to the files in `scripts/btc-history/fingerprint.mjs`
+  rebuild, `next start`, and run `node apps/web/scripts/btc-history/measure-image-sizes.mjs`; `images.test.ts` fails
+  on a stale fingerprint.
+- **Bundle budget:** the page's catalogues are lazy client chunks (the i18n loader's template import), which raised
+  `check:budget`'s total to 5250 KB; the first-load cost is guarded by BTC-JOURNEY-1's per-language document budget.
+- Gates: BTC-SYNC-1, BTC-SCOPE-1, BTC-INVARIANTS-1, BTC-JOURNEY-1 (`engineering-gates.md`).

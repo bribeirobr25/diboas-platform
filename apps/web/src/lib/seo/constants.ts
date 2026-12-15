@@ -178,6 +178,14 @@ export const PAGE_SEO_CONFIG = {
       "Honest talks about how money works, written for people the system wasn't built for.",
     keywords: ['compound interest', 'financial literacy', 'how money grows', 'learn investing'],
   },
+  // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
+  // description are the btc-history-ui catalogue's page.* (btcHistorySeo.test.ts keeps these literals equal to them).
+  'learn/bitcoin-history': {
+    title: 'Bitcoin: The Human Story',
+    description:
+      'An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.',
+    keywords: ['bitcoin history', 'bitcoin timeline', 'history of bitcoin', 'learn bitcoin'],
+  },
   'learn/compound-interest': {
     title: 'How Money Really Grows: Compound Interest Explained',
     description:

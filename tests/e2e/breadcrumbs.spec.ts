@@ -24,6 +24,11 @@ function expected(locale: string): Record<string, string[]> {
     '/legal/privacy': [home, read(locale, 'legal/privacy').seo.title],
     '/legal/cookies': [home, read(locale, 'legal/cookies').seo.title],
     '/learn': [learn.home, learn.label],
+    '/learn/bitcoin-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'btc-history-ui').page.title as string,
+    ],
   };
 }
 

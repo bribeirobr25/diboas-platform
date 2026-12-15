@@ -33,6 +33,19 @@ const resolveDefault = <T>(m: T | { default: T }): T => (m as { default?: T }).d
  */
 const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
   en: {
+    // btc-history (plan P18): synced by apps/web/scripts/btc-history/sync.mjs, guarded by BTC-SYNC-1.
+    'btc-history-ui': () =>
+      import(
+        /* webpackChunkName: "i18n-en-btc-history-ui" */ '../translations/en/btc-history-ui.json'
+      ).then(resolveDefault),
+    'btc-history-stories': () =>
+      import(
+        /* webpackChunkName: "i18n-en-btc-history-stories" */ '../translations/en/btc-history-stories.json'
+      ).then(resolveDefault),
+    'btc-history-images': () =>
+      import(
+        /* webpackChunkName: "i18n-en-btc-history-images" */ '../translations/en/btc-history-images.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-en-common" */ '../translations/en/common.json').then(
         resolveDefault
@@ -151,6 +164,19 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       ).then(resolveDefault),
   },
   de: {
+    // btc-history (plan P18): synced by apps/web/scripts/btc-history/sync.mjs, guarded by BTC-SYNC-1.
+    'btc-history-ui': () =>
+      import(
+        /* webpackChunkName: "i18n-de-btc-history-ui" */ '../translations/de/btc-history-ui.json'
+      ).then(resolveDefault),
+    'btc-history-stories': () =>
+      import(
+        /* webpackChunkName: "i18n-de-btc-history-stories" */ '../translations/de/btc-history-stories.json'
+      ).then(resolveDefault),
+    'btc-history-images': () =>
+      import(
+        /* webpackChunkName: "i18n-de-btc-history-images" */ '../translations/de/btc-history-images.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-de-common" */ '../translations/de/common.json').then(
         resolveDefault
@@ -269,6 +295,19 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       ).then(resolveDefault),
   },
   es: {
+    // btc-history (plan P18): synced by apps/web/scripts/btc-history/sync.mjs, guarded by BTC-SYNC-1.
+    'btc-history-ui': () =>
+      import(
+        /* webpackChunkName: "i18n-es-btc-history-ui" */ '../translations/es/btc-history-ui.json'
+      ).then(resolveDefault),
+    'btc-history-stories': () =>
+      import(
+        /* webpackChunkName: "i18n-es-btc-history-stories" */ '../translations/es/btc-history-stories.json'
+      ).then(resolveDefault),
+    'btc-history-images': () =>
+      import(
+        /* webpackChunkName: "i18n-es-btc-history-images" */ '../translations/es/btc-history-images.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-es-common" */ '../translations/es/common.json').then(
         resolveDefault
@@ -387,6 +426,19 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       ).then(resolveDefault),
   },
   'pt-BR': {
+    // btc-history (plan P18): synced by apps/web/scripts/btc-history/sync.mjs, guarded by BTC-SYNC-1.
+    'btc-history-ui': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-btc-history-ui" */ '../translations/pt-BR/btc-history-ui.json'
+      ).then(resolveDefault),
+    'btc-history-stories': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-btc-history-stories" */ '../translations/pt-BR/btc-history-stories.json'
+      ).then(resolveDefault),
+    'btc-history-images': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-btc-history-images" */ '../translations/pt-BR/btc-history-images.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-pt-BR-common" */ '../translations/pt-BR/common.json').then(
         resolveDefault

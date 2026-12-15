@@ -22,6 +22,7 @@ const ROUTES = [
   '/help',
   '/learn',
   '/learn/compound-interest',
+  '/learn/bitcoin-history',
   '/tools',
   '/tools/money-jobs',
   '/tools/idle-cash',

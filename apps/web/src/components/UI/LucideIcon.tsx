@@ -44,6 +44,9 @@ import {
   CreditCard,
   PiggyBank,
   Wallet,
+  Search,
+  BookOpen,
+  Link,
   type LucideIcon as LucideIconType,
 } from 'lucide-react';
 
@@ -95,6 +98,10 @@ export {
   CreditCard,
   PiggyBank,
   Wallet,
+  // btc-history page (plan P18, D-A9): the archive search, its empty state and the copy-link button.
+  Search,
+  BookOpen,
+  Link,
 };
 
 export type { LucideIconType };

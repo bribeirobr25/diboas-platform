@@ -22,6 +22,11 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
  */
 export const SUPPORTED_NAMESPACES = [
   'about',
+  // btc-history (plan P18, /learn/bitcoin-history): synced from btc-history by apps/web/scripts/btc-history/sync.mjs
+  // (BTC-SYNC-1); never edited here.
+  'btc-history-images',
+  'btc-history-stories',
+  'btc-history-ui',
   'common',
   'faq',
   'landing-b2b',
