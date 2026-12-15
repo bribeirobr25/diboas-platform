@@ -6,7 +6,7 @@
  * that commit, it is skipped (and says so); it runs in full locally and wherever the history is present.
  */
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -43,8 +43,9 @@ describe('BTC-SYNC-1 · btc-history content arrives only through the sync', () =
     const last = git('log', '-1', '--format=%H', '--', SOURCE_FILE);
     if (!last) return; // not yet committed (a working tree before the first sync commit)
     const shallow = git('rev-parse', '--is-shallow-repository') === 'true';
-    const boundary = shallow && git('rev-parse', '--git-path', 'shallow');
-    if (boundary && execFileSync('cat', [boundary], { encoding: 'utf8' }).includes(last)) {
+    // Absolute: `--git-path` alone is relative to the repository root, not to this test's directory.
+    const boundary = shallow && git('rev-parse', '--path-format=absolute', '--git-path', 'shallow');
+    if (boundary && readFileSync(boundary, 'utf8').includes(last)) {
       console.warn(
         `BTC-SYNC-1: ${last.slice(0, 12)} is the shallow boundary; commit-message check skipped`
       );
