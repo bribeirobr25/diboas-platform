@@ -15,6 +15,10 @@ describe('Goal contribution scenario', () => {
     expect(goalPlan(5000, 5000, 0, 1)?.completion).toBe(0);
     expect(goalPlan(5000, 0, 0, 1)?.completion).toBeNull();
     for (const n of [0, 481, 1.2]) expect(goalPlan(1, 0, 1, n)).toBeNull();
+    expect(goalPlan(100, 0, 999999999999, 480)).toBeNull();
+    expect(goalPlan(0, 0, 0, 12)).toBeNull();
+    expect(draftAmount('', 'de')).toBe(0);
+    expect(draftAmount('999999999999999', 'en')).toBeNaN();
     expect(goalPlan(5000, 0, -1, 12)).toBeNull();
   });
   it('rejects ambiguous grouping, incomplete signs and extra decimals', () => {

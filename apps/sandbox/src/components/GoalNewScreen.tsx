@@ -124,6 +124,11 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
       return;
     }
     if (!canSubmit || !plan) return;
+    const checkDate = new Date();
+    if (checkDate.getFullYear() !== nowYear || checkDate.getMonth() !== nowMonth) {
+      move(2);
+      return;
+    }
     const before = getLedgerState();
     if (!new Decimal(before.buckets.working).gte(fundValue)) {
       setFailure('goalNew.errorFund');
@@ -213,7 +218,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
             <strong>{name}</strong>
           </div>
           <div className={styles.choices}>
-            {categories.map((choice) => (
+            {categories.map((choice, index) => (
               <button
                 type="button"
                 key={choice}
@@ -221,7 +226,9 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
                 onClick={() => setIcon(choice)}
               >
                 <LucideIcon name={choice} size={20} />
-                <FormattedMessage id={'goalNew.icon.' + choice} />
+                <FormattedMessage
+                  id={['goalNew.travel', 'goalNew.house', 'goalNew.study'][index]}
+                />
               </button>
             ))}
           </div>
@@ -255,7 +262,6 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
                 className={styles.amountField}
                 type="text"
                 inputMode="decimal"
-
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 {...invalid(targetError ? 'goalNew.errorTarget' : null)}
@@ -351,9 +357,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
                 className={styles.amountField}
                 type="text"
                 inputMode="decimal"
-
                 value={fund}
-
                 onChange={(e) => setFund(e.currentTarget.value)}
                 {...invalid(fundError)}
                 placeholder={zeroPlaceholder}

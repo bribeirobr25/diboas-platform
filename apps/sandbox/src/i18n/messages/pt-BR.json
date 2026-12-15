@@ -48,6 +48,10 @@
     "monthNote": "Para onde foi seu saldo de treino neste mês, até o último centavo."
   },
   "goalNew": {
+    "travel": "Viagem",
+    "house": "Casa",
+    "study": "Estudos",
+    "current": "Hoje: {amount} ({percent})",
     "next": "Continuar",
     "previous": "Voltar",
     "when": "Quanto e até quando?",

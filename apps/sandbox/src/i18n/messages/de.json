@@ -48,6 +48,10 @@
     "monthNote": "Wohin dein Übungsguthaben diesen Monat gegangen ist, bis auf den Cent."
   },
   "goalNew": {
+    "travel": "Reise",
+    "house": "Wohnen",
+    "study": "Bildung",
+    "current": "Heute: {amount} ({percent})",
     "next": "Weiter",
     "previous": "Zurück",
     "when": "Wie viel und bis wann?",

@@ -48,6 +48,10 @@
     "monthNote": "Adónde fue tu saldo de práctica este mes, hasta el último céntimo."
   },
   "goalNew": {
+    "travel": "Viaje",
+    "house": "Casa",
+    "study": "Estudios",
+    "current": "Hoy: {amount} ({percent})",
     "next": "Continuar",
     "previous": "Volver",
     "when": "¿Cuánto y para cuándo?",

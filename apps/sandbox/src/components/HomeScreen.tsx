@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { FormattedMessage, useIntl } from 'react-intl';
 import type { LedgerState } from '@diboas/banking';
 import type { SandboxLocale } from '@/i18n/config';
-import { selectHomeTriad } from '@/view/home';
+import { selectHomeTriad, selectGoalRowView } from '@/view/home';
 import { dueSimulatedEvent } from '@/lib/simulatedEvents';
 import { GoalRow } from './GoalRow';
 import { LucideIcon } from './LucideIcon';
@@ -63,6 +63,10 @@ function BalanceAmount({ value }: { value: string }) {
  */
 export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: LedgerState }) {
   const [notice] = useState(() => readGoalNotice(state));
+  const current =
+    notice && state.goals.some((g) => g.goalId === notice.goalId)
+      ? selectGoalRowView(state, notice.goalId)
+      : null;
   const [fresh, setFresh] = useState(true);
   const focus = useRef<HTMLDivElement>(null);
   const { money } = useFormatters(state.currency);
@@ -182,6 +186,19 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
                 />
                 {notice?.goalId === goal.goalId && (
                   <div className={styles.notice}>
+                    {current && (
+                      <strong>
+                        <FormattedMessage
+                          id="goalNew.current"
+                          values={{
+                            amount: money(current.current),
+                            percent: intl.formatNumber(current.percentShown / 100, {
+                              style: 'percent',
+                            }),
+                          }}
+                        />
+                      </strong>
+                    )}
                     {notice.partial ? (
                       <p role="alert">
                         <FormattedMessage id="goalNew.partial" />

@@ -48,6 +48,10 @@
     "monthNote": "Where your play balance went this month, every dollar of it."
   },
   "goalNew": {
+    "travel": "Travel",
+    "house": "Home",
+    "study": "Education",
+    "current": "Today: {amount} ({percent})",
     "next": "Continue",
     "previous": "Back",
     "when": "How much and by when?",

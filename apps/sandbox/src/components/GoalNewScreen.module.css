@@ -224,3 +224,16 @@ input.progress {
 .subtitle {
   overflow-wrap: anywhere;
 }
+.hero strong:empty {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero[role='status'] svg {
+    animation: drift 1s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      transform: translateY(calc(-1 * var(--spacing-xs)));
+    }
+  }
+}
