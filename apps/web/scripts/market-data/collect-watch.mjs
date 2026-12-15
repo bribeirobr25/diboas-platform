@@ -50,8 +50,12 @@ export function collectWatch({ runs, now }) {
   };
 }
 
-/** The ETF collection's final and fallback slots, as its run name shows them (plan MP-5 §3.5). */
-const ETF_SUMMARY_SLOTS = ['47 6 * * 2', '47 6 * * 3'];
+/**
+ * The ETF collection's final and fallback slots, as its run name shows them (plan MP-5 §3.5;
+ * times plan 5.1122 §2.2). They must equal the crons the workflow maps to `final` and
+ * `fallback`: a test reads both and compares them.
+ */
+export const ETF_SUMMARY_SLOTS = ['17 1 * * 2', '17 1 * * 3'];
 
 /**
  * Did this week's ETF collection run? (plan MP-5 §3.5, COLLECT-WATCH-1's ETF job, Wednesday
