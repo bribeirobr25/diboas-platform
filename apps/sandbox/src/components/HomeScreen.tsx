@@ -69,8 +69,7 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
       : null;
   const [fresh, setFresh] = useState(true);
   const focus = useRef<HTMLDivElement>(null);
-  const { money } = useFormatters(state.currency);
-  const intl = useIntl();
+  const { money, percent } = useFormatters(state.currency);
   useEffect(() => {
     clearGoalNotice();
   }, []);
@@ -192,9 +191,7 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
                           id="goalNew.current"
                           values={{
                             amount: money(current.current),
-                            percent: intl.formatNumber(current.percentShown / 100, {
-                              style: 'percent',
-                            }),
+                            percent: percent(current.percentShown / 100),
                           }}
                         />
                       </strong>
@@ -209,10 +206,7 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
                           id="goalNew.forecast"
                           values={{
                             amount: money(notice.projected),
-                            percent: intl.formatNumber(notice.ratio, {
-                              style: 'percent',
-                              maximumFractionDigits: 2,
-                            }),
+                            percent: percent(notice.ratio, { maximumFractionDigits: 2 }),
                           }}
                         />
                       </p>

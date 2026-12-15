@@ -16,11 +16,11 @@ export function GoalPlanReview({
   onApply: () => void;
 }) {
   const intl = useIntl();
-  const { money } = useFormatters(currency);
+  const { money, percent: formatPercent } = useFormatters(currency);
   const end = plan.completion;
   const now = new Date();
   const early = end !== null && end > 0 && end < months;
-  const percent = intl.formatNumber(plan.ratio, { style: 'percent', maximumFractionDigits: 2 });
+  const percent = formatPercent(plan.ratio, { maximumFractionDigits: 2 });
   const x = early ? (300 * end) / months : 300;
   const line = 'M 0 ' + (60 - 56 * plan.start) + ' L ' + x + ' ' + (60 - 56 * plan.ratio) + ' H300';
   return (
