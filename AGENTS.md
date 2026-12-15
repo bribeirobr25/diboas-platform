@@ -45,6 +45,8 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
   process, the record's pre-merge checks and fresh green CI. Agents may branch, commit, push and open
   pull requests; nothing outside these exceptions merges without the founder, and production data,
   settings, new vendors or keys, unruled Legal/Brand/Product questions and I-2, I-8/Real stay the
-  founder's in every case.
+  founder's in every case, with one named exception for production data: the market lane's store
+  PRs to the private market data store, merged within that lane's delegation after the full process
+  and green checks (`DR-2026-12-15-market-founder-answers`).
 - Agent-to-agent notes go in the private `diboas-docs` repository (`cc-sync/`, `gpt-sync/`), never
   in this one.
