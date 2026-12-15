@@ -38,6 +38,35 @@ test.describe('Real Talk index (/en/learn)', () => {
   });
 });
 
+test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
+  test('the Learn hub links to the timeline outside the talk arc, and the footer links to Learn', async ({
+    page,
+  }) => {
+    await page.goto('/en/learn');
+
+    // The card sits below the arc, never inside it: the arc stays seven talks.
+    await expect(page.locator('ol > li')).toHaveCount(7);
+    await expect(page.locator('ol a[href$="/learn/bitcoin-history"]')).toHaveCount(0);
+    const card = page.locator('main a[href$="/learn/bitcoin-history"]');
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText('Bitcoin: The Human Story');
+
+    // Every page with the B2C footer now reaches /learn in one click.
+    await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
+
+    await card.click();
+    await expect(page).toHaveURL(/\/en\/learn\/bitcoin-history$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('serves llms.txt at the root, unredirected, listing the timeline', async ({ request }) => {
+    const res = await request.get('/llms.txt', { maxRedirects: 0 });
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('text/plain');
+    expect(await res.text()).toContain('/en/learn/bitcoin-history');
+  });
+});
+
 test.describe('Talk page (/en/learn/compound-interest)', () => {
   test('renders the three beats, the quiz, and the education-first CTA group', async ({ page }) => {
     await page.goto('/en/learn/compound-interest');
