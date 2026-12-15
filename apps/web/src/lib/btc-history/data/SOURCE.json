@@ -983,19 +983,19 @@
     "apps/web/public/assets/btc-history/wallet-720.webp": "b2b99a62a0bec285a8d302fc7e20048bc5deddf429682b863f38f4b7156114db",
     "apps/web/public/assets/btc-history/wallet-960.webp": "9cdfa70546b3b5ebde61bdee9bdcf83c75d61ecd9884e12af7ef67d1b652e8e5",
     "apps/web/src/lib/btc-history/data/contentShape.json": "fd2cec77bb544cd6324886dd848e266dbc759fe0b9a6e2b57247574a56f43a5a",
-    "apps/web/src/lib/btc-history/data/images.json": "32a6a3b48a56cf52a28c7649c032d8ac2786f200491c4bb9174c07d6ac1395c0",
+    "apps/web/src/lib/btc-history/data/images.json": "dcecc76b96d2cd37962b0f67a678dfe04896faaebe5b24a91726a9e59e1cdf31",
     "apps/web/src/lib/btc-history/data/timeline.json": "82d3651ecc12fff3f6dbbf892a836f17ed9348856ed4fabf04d38875a09d29da",
     "packages/i18n/translations/de/btc-history-images.json": "8adb6d63c19460a88a0e1fd8fbc28aa233bd27ad07f7d540a7bd41551d122c8c",
     "packages/i18n/translations/de/btc-history-stories.json": "aa26fb3ae1aa4cb9569fc1517b562fe8e6c3c5ec55c611d27d8db548a5837f08",
-    "packages/i18n/translations/de/btc-history-ui.json": "815ce221fd06edd2dbe42aa62315d7728eeda3dda54531038640865002255c0d",
+    "packages/i18n/translations/de/btc-history-ui.json": "492c5ef09b55ad1137f4115101549893f9e14e96c7c2e06cb501ee8e72309afe",
     "packages/i18n/translations/en/btc-history-images.json": "ab1ea00fca57c5904a34312005aa4e7afc5fc18be0c331e2aa41c16a83ab7cb6",
     "packages/i18n/translations/en/btc-history-stories.json": "fd97627fdcbf6ac9df89da8605b48ba5e1c51fd94ca6ebd2cb6d0ebaffabc7c9",
-    "packages/i18n/translations/en/btc-history-ui.json": "c890edb373568d8e74490de8a3644da02b68782d7d126bd71f9021134746f3f8",
+    "packages/i18n/translations/en/btc-history-ui.json": "c71380303e4c882ca9bd20a4c6b671302f07ef29140561f01316c8315c8d3d72",
     "packages/i18n/translations/es/btc-history-images.json": "27014f8832d5bccf4407eba5ebe4e1d167ac077c3bb2ae4ce82fa39fa3ad17c2",
     "packages/i18n/translations/es/btc-history-stories.json": "603f26e7c6f5c84bd024d0b6342ef2da2c73c501655b2ec65d7603ad62becc74",
-    "packages/i18n/translations/es/btc-history-ui.json": "b217ad120ce6b3d5c9e37d74a3c17a8c4922d274a050c63f0a84069dcc979d8a",
+    "packages/i18n/translations/es/btc-history-ui.json": "1d8fb0232eef259fc9ae5b3816786f5ec9fb90682454db6ffb6a25d5de773337",
     "packages/i18n/translations/pt-BR/btc-history-images.json": "b31d118ebc2db76c02e50962a8167b7f2c4293e95ff46ebd232c6fa5f829d816",
     "packages/i18n/translations/pt-BR/btc-history-stories.json": "67b2f49c08187290bf3cdbbd70e7c2bcd3eab73f5d14f6339c9013172237895a",
-    "packages/i18n/translations/pt-BR/btc-history-ui.json": "241a170c31d53cf7fb76a356e7a861f550d71e2078b686e931640d73f70e4698"
+    "packages/i18n/translations/pt-BR/btc-history-ui.json": "7bc72d858e315318c8374a073070b05253cda342d51c8cd10ef484c11bc66c07"
   }
 }

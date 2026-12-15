@@ -26,7 +26,10 @@ export function onBackdrop(ev: MouseEvent<HTMLDialogElement>): boolean {
   return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
 }
 
-/** Whether the reader asked for reduced motion, or paused the page's motion. Safe where matchMedia is absent (R-9). */
+/**
+ * Whether the reader asked for reduced motion, or the page's motion is paused while it boots. Safe where matchMedia is
+ * absent (R-9).
+ */
 export function prefersReducedMotion(): boolean {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;

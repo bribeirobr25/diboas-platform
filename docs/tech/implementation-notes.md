@@ -1326,8 +1326,12 @@ architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
 - **Content arrives only through `apps/web/scripts/btc-history/sync.mjs`** from a btc-history checkout whose
   `npm run check` passes: the 12 catalogues (`btc-history-{ui,stories,images}` ×4), `lib/btc-history/data/`, and
   the WebP files under `public/assets/btc-history/`, each hashed into `data/SOURCE.json`. Never edit them here; the
-  sync commit names `btc-history@<sha>` (gate BTC-SYNC-1). The five interface keys only btc-history's standalone site
-  reads (`STANDALONE_ONLY_UI_KEYS`) are left out of the copy so the reachability ratchet stays exact. The data folder
+  sync commit names `btc-history@<sha>` (gate BTC-SYNC-1). The interface texts diBoaS does not show (`LEFT_OUT_UI_KEYS`) are left out of
+  the copy so the reachability ratchet stays exact: five only btc-history's standalone site reads, and what the founder
+  removed from the diBoaS page on 2026-12-15 (plan P18 §14: the record-boundary bar, the caption bar, the bar under the
+  ruler with its pause and browse buttons, the dialog's image-type label and date-precision line), listed as whole
+  groups where a group went. The founder ruled the dialog's "AI generated" credit line sufficient AI disclosure; none
+  of these comes back without the founder. The data folder
   is in `.prettierignore`: formatting it would break the recorded hashes (and `prettier --write` run from `apps/web`
   does not read the root ignore file: format named files only). The sync drops every WebP's EXIF and XMP chunks
   (`apps/web/scripts/btc-history/webp.mjs`): the agencies' photos carry names, contacts and camera serials.

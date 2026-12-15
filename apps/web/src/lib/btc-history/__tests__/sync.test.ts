@@ -21,7 +21,8 @@ import {
   REPO_ROOT,
   sync,
   SOURCE_FILE,
-  STANDALONE_ONLY_UI_KEYS,
+  LEFT_OUT_UI_KEYS,
+  checkLeftOut,
 } from '../../../../scripts/btc-history/sync.mjs';
 import source from '../data/SOURCE.json';
 
@@ -56,20 +57,48 @@ describe('BTC-SYNC-1 · btc-history content arrives only through the sync', () =
     );
   });
 
-  it('should leave the standalone-only interface keys out, and stop when btc-history drops one', () => {
+  it('should leave out the listed keys and whole groups, and stop when btc-history drops one', () => {
     const ui = {
       page: { title: 'T', titleWithStory: 'x', noscript: 'x' },
-      carousel: { historicalPhoto: 'x', dateAndCreditShown: 'x', keep: 'k' },
-      dialog: { historicalPhotoCredit: 'x' },
+      carousel: {
+        historicalPhoto: 'x',
+        dateAndCreditShown: 'x',
+        aiIllustration: 'x',
+        plainEnglish: 'x',
+        evidenceIncluded: 'x',
+        keep: 'k',
+      },
+      dialog: { historicalPhotoCredit: 'x', aiIllustration: 'x', precision: 'x', reviewed: 'r' },
+      boundary: { history: 'x' },
+      meta: { spacing: 'x' },
+      imageLabels: { photograph: 'x' },
+      toolbar: { brand: 'b' },
     };
     const copy = JSON.parse(catalogueCopy('btc-history-ui', JSON.stringify(ui), 'test').toString());
-    expect(copy).toEqual({ page: { title: 'T' }, carousel: { keep: 'k' }, dialog: {} });
-    expect(STANDALONE_ONLY_UI_KEYS).toHaveLength(5);
-    const missing = { ...ui, page: { title: 'T', titleWithStory: 'x' } };
-    expect(() => catalogueCopy('btc-history-ui', JSON.stringify(missing), 'test')).toThrow(
+    // The founder's removals of 2026-12-15 (plan P18 §14) leave whole groups out, not empty ones.
+    expect(copy).toEqual({
+      page: { title: 'T' },
+      carousel: { keep: 'k' },
+      dialog: { reviewed: 'r' },
+      toolbar: { brand: 'b' },
+    });
+    expect(LEFT_OUT_UI_KEYS).toEqual(expect.arrayContaining(['boundary', 'meta', 'imageLabels']));
+    const missingKey = { ...ui, page: { title: 'T', titleWithStory: 'x' } };
+    expect(() => catalogueCopy('btc-history-ui', JSON.stringify(missingKey), 'test')).toThrow(
       /page.noscript is gone/
     );
+    const { imageLabels: _gone, ...missingGroup } = ui;
+    expect(() => catalogueCopy('btc-history-ui', JSON.stringify(missingGroup), 'test')).toThrow(
+      /imageLabels is gone/
+    );
     expect(catalogueCopy('btc-history-stories', '{"a":1}\n', 'test').toString()).toBe('{"a":1}\n');
+  });
+
+  it('should refuse a malformed leave-out list with its own message', () => {
+    expect(() => checkLeftOut(['a.b.c'])).toThrow(/nested deeper/);
+    expect(() => checkLeftOut(['meta', 'meta'])).toThrow(/listed twice/);
+    expect(() => checkLeftOut(['meta', 'meta.browse'])).toThrow(/listed whole/);
+    expect(() => checkLeftOut(LEFT_OUT_UI_KEYS)).not.toThrow();
   });
 
   it('should record only repo-relative paths inside the three synced places, and leave nothing unrecorded there', () => {

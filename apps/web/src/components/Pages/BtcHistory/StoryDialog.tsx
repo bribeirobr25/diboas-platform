@@ -2,7 +2,7 @@
 /** The story dialog ("evidence room"): the full story, its sources, its image credit and a link to the next one. */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Link, X } from '@/components/UI/LucideIcon';
-import { imageFor, sourceById } from '@/lib/btc-history/data';
+import { sourceById } from '@/lib/btc-history/data';
 import { fragmentFor } from '@/lib/btc-history/navigation';
 import { ImageCredit } from './ImageCredit';
 import { ISSUANCE_STORIES, IssuanceExplorer } from './IssuanceExplorer';
@@ -98,13 +98,8 @@ export function StoryDialog({
           <div className="room-art cinema-room-art">
             <TimelineImage art={e.art} context="dialog" text={text.image(e.art)} />
           </div>
-          <p>{text.imageLabel(imageFor(e.art), 'dialog.aiIllustration')}</p>
           <span className="event-topic">{e.topic}</span>
-          <p>
-            {t('dialog.reviewed', { date: reviewed })}
-            <br />
-            {t('dialog.precision')}
-          </p>
+          <p>{t('dialog.reviewed', { date: reviewed })}</p>
         </aside>
         <article className="room-text">
           <span className="event-date">

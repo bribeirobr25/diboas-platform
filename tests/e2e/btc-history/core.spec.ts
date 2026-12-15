@@ -177,6 +177,16 @@ test.describe('btc-history · core journeys (English)', () => {
     await expect(page.locator('.site.timeline-only')).toHaveClass(/\bpaused\b/);
   });
 
+  test('should let motion run once the page has booted for readers with no motion preference', async ({
+    page,
+  }) => {
+    // With the pause button gone (plan P18 §14), a boot state that never ended would silently stop all motion.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(`/en${PATH}`);
+    await settled(page);
+    await expect(page.locator('.site.timeline-only')).not.toHaveClass(/\bpaused\b/);
+  });
+
   test('should close a story with Back after stepping inside it, keeping the newer story', async ({
     page,
   }) => {
@@ -298,10 +308,12 @@ test.describe('btc-history · core journeys (English)', () => {
       expect(box.header).toBeGreaterThan(0);
       expect(box.toolbar).toBeGreaterThanOrEqual(box.header);
       expect(box.stage).toBeLessThanOrEqual(viewport.height);
-      // btc-history's own preview at the same width and the height left under the header (measured 2026-12-15):
-      // everything on screen on desktop; on a phone the arrows and ruler follow the stage, as there (±8 px).
+      // diBoaS's own layout (measured on the production build 2026-12-15, after the founder's removals of plan P18
+      // §14; btc-history's preview, which still shows those bars, no longer applies): everything on screen on
+      // desktop; on a phone the arrows and ruler follow the stage (±8 px). English only: German, Spanish and Portuguese
+      // wrap the "Next: …" line and sit about 20 px lower.
       if (name === 'desktop') expect(box.ruler).toBeLessThanOrEqual(viewport.height);
-      else expect(Math.abs(box.ruler - box.header - 850.6)).toBeLessThanOrEqual(8);
+      else expect(Math.abs(box.ruler - box.header - 786.1)).toBeLessThanOrEqual(8);
       expect(imageBytes).toBeLessThanOrEqual(images);
       await page.close();
     });
