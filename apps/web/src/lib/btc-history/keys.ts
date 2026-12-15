@@ -29,7 +29,6 @@ export const imageKey = (art: number, field: ImageField) =>
   `btc-history-images.images.${art}.${field}`;
 export const topicKey = (key: string) => `btc-history-ui.topics.${key}`;
 export const headingKey = (key: string) => `btc-history-ui.headings.${key}`;
-export const imageLabelKey = (key: string) => `btc-history-ui.imageLabels.${key}`;
 export const pathNameKey = (id: string) => `btc-history-ui.paths.${id}.name`;
 export const pathQuestionKey = (id: string) => `btc-history-ui.paths.${id}.question`;
 

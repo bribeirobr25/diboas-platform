@@ -49,7 +49,6 @@ interface ImageBase {
 export interface CompleteImage extends ImageBase {
   registry: 'complete';
   type: string;
-  labelKey: string;
   fit?: 'cover' | 'contain';
   position?: string;
   width?: number;
@@ -60,7 +59,6 @@ export interface CompleteImage extends ImageBase {
 export interface DocumentaryImage extends ImageBase {
   registry: 'documentary';
   kind: string;
-  labelKey: string;
   page: string;
   licenseUrl?: string;
 }

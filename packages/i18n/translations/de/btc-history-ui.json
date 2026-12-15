@@ -13,13 +13,6 @@
     "future": "Zukunft",
     "findStory": "Geschichte finden"
   },
-  "boundary": {
-    "history": "DIE HISTORISCHE ÜBERLIEFERUNG",
-    "beyond": "JENSEITS DER HISTORISCHEN ÜBERLIEFERUNG",
-    "reviewed": "Geprüft am {date}",
-    "milestone": "Aktuelle Regeln. Geschätzte Kalenderdaten.",
-    "proposal": "In Diskussion. Kein Aktivierungsdatum."
-  },
   "status": {
     "historical": "HISTORISCH BELEGT",
     "developing": "HISTORISCH · NOCH IN ENTWICKLUNG",
@@ -32,9 +25,6 @@
     "readStoryCaptionName": "{caption}. Geschichte lesen",
     "readStoryCaptionTitleName": "{caption}. Geschichte lesen: {title}",
     "goTo": "Zu {year} wechseln: {title}",
-    "aiIllustration": "KI-GENERIERTE REDAKTIONELLE ILLUSTRATION",
-    "plainEnglish": "IN KLARER SPRACHE",
-    "evidenceIncluded": "MIT BELEGEN UND KONTEXT",
     "previous": "Vorherige Geschichte",
     "next": "Nächste Geschichte",
     "counter": "GESCHICHTE {current} / {total}",
@@ -46,18 +36,10 @@
     "proposal": "Vorschlag",
     "futureJump": "Ausblick"
   },
-  "meta": {
-    "spacing": "Gleiche Abstände stehen für Einträge, nicht für verstrichene Zeit. Künftige Jahre sind Schätzungen. Geprüft am {date}.",
-    "motionPaused": "Bewegung angehalten",
-    "pauseMotion": "Bewegung anhalten",
-    "browse": "Nach Jahr oder Thema stöbern"
-  },
   "dialog": {
     "close": "Geschichte schließen",
     "bar": "{year} / DIE GESCHICHTE UND DIE BELEGE",
-    "aiIllustration": "KI-GENERIERTE REDAKTIONELLE ILLUSTRATION",
     "reviewed": "Geprüft am {date}",
-    "precision": "Die Datumsangaben sind so genau wie die Belege.",
     "developing": "NOCH IN ENTWICKLUNG · Erkenntnisse und Angaben der Unternehmen können sich ändern.",
     "followEvidence": "Den Belegen folgen",
     "sourcesNote": "Die Zusammenfassung stützt sich auf diese Quellen, deren Titel auf Englisch angegeben sind. Erklärungen zur Bedeutung des Ereignisses sind redaktioneller Kontext. Die Aussage eines Unternehmens oder die Erinnerung eines Beteiligten ist als solche gekennzeichnet; keine von beiden ist eine unabhängige Prüfung.",
@@ -170,24 +152,5 @@
       "name": "Märkte und Folgen",
       "question": "Wie können ein funktionierendes Netzwerk und finanzielle Verluste nebeneinander bestehen?"
     }
-  },
-  "imageLabels": {
-    "originalDocumentEnlargedDetail": "ORIGINALDOKUMENT · VERGRÖSSERTER AUSSCHNITT",
-    "contextPhotographAthenaBitcoinAtm": "KONTEXTFOTO · BITCOIN-AUTOMAT VON ATHENA BITCOIN",
-    "historicalEquipmentPhotograph": "HISTORISCHES FOTO EINES GERÄTS",
-    "historicalProductPhotograph": "HISTORISCHES PRODUKTFOTO",
-    "laterArtworkNotA2011Photograph": "SPÄTERE GRAFIK · KEIN FOTO VON 2011",
-    "historicalObjectPhotographedIn2020": "HISTORISCHES OBJEKT · FOTOGRAFIERT 2020",
-    "originalSeizureNotice2013": "ORIGINALER BESCHLAGNAHMEHINWEIS · 2013",
-    "originalApprovalOrderEnlargedDetail": "ORIGINALE GENEHMIGUNGSVERFÜGUNG · VERGRÖSSERTER AUSSCHNITT",
-    "aiGeneratedEditorialIllustration": "KI-GENERIERTE REDAKTIONELLE ILLUSTRATION",
-    "photograph": "FOTO",
-    "documentaryImageContextAndDateBelow": "DOKUMENTARBILD · KONTEXT UND DATUM UNTEN",
-    "documentaryImage": "DOKUMENTARBILD",
-    "archivalImage": "ARCHIVBILD",
-    "photographVisualMetaphor": "FOTO · BILDLICHE METAPHER",
-    "laterApplicationIllustrativeImage": "SPÄTERE ANWENDUNG · SYMBOLBILD",
-    "hardwarePhotographContextAndDateBelow": "HARDWAREFOTO · KONTEXT UND DATUM UNTEN",
-    "historicalPhotographInstitutionalContext": "HISTORISCHES FOTO · INSTITUTIONELLER KONTEXT"
   }
 }

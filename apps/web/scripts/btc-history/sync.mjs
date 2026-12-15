@@ -8,8 +8,8 @@
  *
  * Normal mode refuses a checkout with uncommitted changes, a commit that is not btc-history's `origin/main`, or a commit whose
  * `npm run check` fails (it runs it; that also builds the WebP files this script copies). It writes:
- *   - the 12 catalogues into packages/i18n/translations/<locale>/, byte for byte except the interface keys only
- *     btc-history's standalone site reads (STANDALONE_ONLY_UI_KEYS), which the copy leaves out;
+ *   - the 12 catalogues into packages/i18n/translations/<locale>/, byte for byte except the interface texts diBoaS
+ *     does not show (LEFT_OUT_UI_KEYS), which the copy leaves out;
  *   - apps/web/src/lib/btc-history/data/timeline.json and images.json: only the fields the page reads (an allow-list),
  *     plus the catalogue keys derived with btc-history's own slug();
  *   - the WebP files into apps/web/public/assets/btc-history/ without their EXIF/XMP metadata (webp.mjs), only the
@@ -37,30 +37,58 @@ export const SOURCE_FILE = `${DATA_DIR}/SOURCE.json`;
 const REWRITE_LIMIT = 0.1;
 
 /**
- * Interface keys btc-history's own standalone site reads and diBoaS does not (plan P18, D-A16 as amended): its tab
- * title with a story, its no-JavaScript message, and a photo-credit fallback no story reaches. The diBoaS copy leaves
- * them out, so the reachability ratchet stays exact; a key listed here that btc-history no longer has stops the sync,
- * so the list shrinks with btc-history.
+ * Interface texts the diBoaS copy leaves out, so the reachability ratchet stays exact: a `group.key`, or a whole `group`.
+ * A listed key or group that btc-history no longer has stops the sync, so the list shrinks with btc-history.
  */
-export const STANDALONE_ONLY_UI_KEYS = [
+export const LEFT_OUT_UI_KEYS = [
+  // Read only by btc-history's own standalone site (plan P18, D-A16 as amended): its tab title with a story, its
+  // no-JavaScript message, and a photo-credit fallback no story reaches.
   'page.titleWithStory',
   'page.noscript',
   'carousel.historicalPhoto',
   'carousel.dateAndCreditShown',
   'dialog.historicalPhotoCredit',
+  // Removed from the diBoaS page by the founder on 2026-12-15 (plan P18 §14; DR-2026-11-25 amendment): the record
+  // boundary bar, the bar under the ruler, the caption bar's label and tags, the dialog's image label and its
+  // date-precision line. Never re-added without the founder.
+  'boundary',
+  'meta',
+  'imageLabels',
+  'carousel.aiIllustration',
+  'carousel.plainEnglish',
+  'carousel.evidenceIncluded',
+  'dialog.aiIllustration',
+  'dialog.precision',
 ];
 
-/** The diBoaS copy of one catalogue: btc-history's file, without the standalone-only interface keys. */
+/** A malformed list stops the sync with its own message, not as "gone from btc-history". */
+export function checkLeftOut(keys) {
+  const seen = new Set();
+  for (const key of keys) {
+    if (key.split('.').length > 2)
+      throw new Error(`LEFT_OUT_UI_KEYS: ${key} is nested deeper than group.key`);
+    if (seen.has(key)) throw new Error(`LEFT_OUT_UI_KEYS: ${key} is listed twice`);
+    seen.add(key);
+  }
+  for (const key of keys) {
+    const [group, leaf] = key.split('.');
+    if (leaf !== undefined && seen.has(group))
+      throw new Error(`LEFT_OUT_UI_KEYS: ${key} is inside ${group}, which is listed whole`);
+  }
+}
+checkLeftOut(LEFT_OUT_UI_KEYS);
+
+/** The diBoaS copy of one catalogue: btc-history's file, without the interface texts diBoaS leaves out. */
 export function catalogueCopy(name, text, where) {
   if (name !== 'btc-history-ui') return Buffer.from(text);
   const catalogue = JSON.parse(text);
-  for (const key of STANDALONE_ONLY_UI_KEYS) {
+  for (const key of LEFT_OUT_UI_KEYS) {
     const [group, leaf] = key.split('.');
-    if (!catalogue[group] || !(leaf in catalogue[group]))
-      throw new Error(
-        `${where}: ${key} is gone from btc-history; remove it from STANDALONE_ONLY_UI_KEYS`
-      );
-    delete catalogue[group][leaf];
+    const owner = leaf === undefined ? catalogue : catalogue[group];
+    const field = leaf === undefined ? group : leaf;
+    if (!owner || typeof owner !== 'object' || !Object.hasOwn(owner, field))
+      throw new Error(`${where}: ${key} is gone from btc-history; remove it from LEFT_OUT_UI_KEYS`);
+    delete owner[field];
   }
   return Buffer.from(JSON.stringify(catalogue, null, 2) + '\n');
 }
@@ -124,7 +152,6 @@ function stripImages(complete, documentary, pilot) {
       id: d.id,
       src: localSrc(d.src),
       type: d.type,
-      labelKey: slug(d.label),
       ...(d.fit ? { fit: d.fit } : {}),
       ...(d.position ? { position: d.position } : {}),
       ...(d.width ? { width: d.width, height: d.height } : {}),
@@ -138,7 +165,6 @@ function stripImages(complete, documentary, pilot) {
       id: d.id,
       src: localSrc(d.src),
       kind: d.kind,
-      labelKey: slug(d.label),
       page: d.page,
       ...(d.licenseUrl ? { licenseUrl: d.licenseUrl } : {}),
     };

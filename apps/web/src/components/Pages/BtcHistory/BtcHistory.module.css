@@ -742,22 +742,6 @@
 .root :global(.cinema-object):not(:global(.is-current)) :global(.cinema-object-label) {
   opacity: 0.75;
 }
-.root :global(.cinema-caption) {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  position: relative;
-  z-index: 15;
-}
-.root :global(.cinema-caption) > span {
-  font:
-    8px/1.7 var(--font-ibm-plex-mono),
-    monospace;
-  letter-spacing: 0.6px;
-  max-width: 210px;
-  color: var(--muted);
-}
 .root :global(.cinema-navigation) {
   display: flex;
   align-items: center;
@@ -908,17 +892,6 @@
     font-size: 130px;
     top: 30px;
   }
-  .root :global(.cinema-caption) {
-    flex-direction: column;
-    gap: 10px;
-  }
-  .root :global(.cinema-caption) > span:first-child {
-    max-width: none;
-    font-size: 7px;
-  }
-  .root :global(.cinema-caption) > span:last-child {
-    display: none;
-  }
   .root :global(.cinema-navigation) {
     gap: 14px;
     margin: 20px auto;
@@ -993,9 +966,6 @@
   .root :global(.cinema-object-art) {
     height: 240px;
   }
-  .root :global(.cinema-caption) {
-    margin-top: 5px;
-  }
   .root :global(.cinema-navigation) {
     margin: 14px auto 10px;
   }
@@ -1069,15 +1039,6 @@
   letter-spacing: 0.3px;
   margin-top: 15px;
 }
-.root :global(.cinema-caption) {
-  gap: 24px;
-  margin: 8px auto 0;
-}
-.root :global(.cinema-caption) > span {
-  font: 11px/1.5 var(--sans);
-  letter-spacing: 0;
-  max-width: 235px;
-}
 .root :global(.cinema-navigation) {
   margin: 16px auto;
   gap: 24px;
@@ -1146,9 +1107,6 @@
   .root :global(.cinema-object-label) {
     margin-top: 10px;
   }
-  .root :global(.cinema-caption) {
-    margin-top: 4px;
-  }
   .root :global(.cinema-navigation) {
     margin: 10px auto;
   }
@@ -1197,15 +1155,6 @@
   }
   .root :global(.cinema-object):not(:global(.is-current)) :global(.cinema-object-label) {
     visibility: hidden;
-  }
-  .root :global(.cinema-caption) {
-    gap: 10px;
-    margin: 8px 0 0;
-  }
-  .root :global(.cinema-caption) > span:first-child {
-    font-size: 10px;
-    max-width: 300px;
-    text-align: center;
   }
   .root :global(.cinema-navigation) {
     gap: 12px;
@@ -1338,24 +1287,6 @@
   gap: 9px;
   font: 12px/1.5 var(--sans);
   min-height: 24px;
-}
-.root :global(.timeline-meta) {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  font: 10px/1.5 var(--sans);
-  color: var(--muted);
-  margin-top: 8px;
-}
-.root :global(.timeline-meta) button {
-  color: var(--ink);
-  border: 0;
-  background: none;
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-  min-height: 30px;
 }
 .root :global(.event-topic) {
   border: 1px solid currentColor;
@@ -1566,9 +1497,6 @@
   .root :global(.journey-ruler) button {
     min-height: 54px;
   }
-  .root :global(.timeline-meta) {
-    margin-top: 3px;
-  }
 }
 @media (max-width: 1000px) {
   .root :global(.history-cinema) :global(.cinema-heading) {
@@ -1582,12 +1510,6 @@
   }
   .root :global(.history-cinema) :global(.cinema-heading) p {
     max-width: 630px;
-  }
-  .root :global(.timeline-meta) {
-    align-items: flex-start;
-  }
-  .root :global(.timeline-meta) > span {
-    max-width: 65%;
   }
   .root :global(.future-jump) {
     flex-basis: 105px;
@@ -1647,9 +1569,6 @@
   }
   .root :global(.archive-dialog) :global(.overview-heading) h2 {
     font-size: 27px;
-  }
-  .root :global(.timeline-meta) {
-    font-size: 10px;
   }
   .root :global(.history-cinema) :global(.room-layout) {
     display: flex;
@@ -1743,23 +1662,6 @@
   .root :global(.history-cinema) :global(.cinema-heading) {
     min-height: 240px;
   }
-}
-.root :global(.era-boundary) {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 4%;
-  font:
-    10px var(--font-ibm-plex-mono),
-    monospace;
-  letter-spacing: 0.07em;
-  opacity: 0.8;
-  border-bottom: 1px solid #89948233;
-}
-.root :global(.era-boundary):global(.is-future) {
-  background: #c4b6e51c;
-  border-top: 1px dashed #ad9bc4;
-  opacity: 1;
 }
 .root :global(.era-future) {
   background: #242333 !important;
@@ -1909,12 +1811,6 @@
   white-space: nowrap;
 }
 @media (max-width: 600px) {
-  .root :global(.era-boundary) {
-    font-size: 9px;
-    flex-direction: column;
-    gap: 5px;
-    padding: 9px 18px;
-  }
   .root :global(.cinema-heading) {
     min-height: 250px;
   }
@@ -1938,7 +1834,7 @@
   }
   .root :global(.history-cinema) :global(.mode-read) :global(.room-art):global(.cinema-room-art) {
     grid-column: 1;
-    grid-row: 1/4;
+    grid-row: 1/3;
     height: 110px;
     padding: 0;
     margin: 0;
@@ -2205,25 +2101,6 @@
 .root:global(.timeline-only) :global(.history-cinema) {
   min-height: calc(100svh - var(--nav-height));
 }
-.root :global(.timeline-tools) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.root :global(.timeline-tools) button {
-  font: inherit;
-  min-height: 32px;
-  text-align: left;
-  text-decoration: underline;
-}
-.root :global(.timeline-tools) :global(.motion-control) {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-}
 .root:global(.timeline-only) :global(.future-jump) {
   text-align: left;
   padding-top: 0;
@@ -2233,14 +2110,6 @@
   .root:global(.timeline-only) :global(.cinema-toolbar) > span:first-child {
     max-width: 44%;
     line-height: 1.5;
-  }
-  .root :global(.timeline-tools) {
-    gap: 4px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .root :global(.timeline-meta) > span {
-    max-width: 58%;
   }
 }
 .root {
@@ -2506,15 +2375,12 @@
   hyphens: auto;
 }
 .root:lang(de) :global(.cinema-toolbar) > span,
-.root:lang(de) :global(.cinema-caption),
 .root:lang(de) :global(.room-object) > p,
 .root:lang(de) :global(.eyebrow),
 .root:lang(de) :global(.room-bar) > span,
 .root:lang(de) :global(.event-date),
 .root:lang(de) :global(.cinema-heading) > span,
 .root:lang(de) :global(.event-topic),
-.root:lang(de) :global(.era-boundary) span,
-.root:lang(de) :global(.timeline-tools) button,
 .root:lang(de) :global(.archive-row) span:not(:global(.archive-row-title)) {
   -webkit-hyphens: manual;
   hyphens: manual;

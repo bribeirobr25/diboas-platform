@@ -13,13 +13,6 @@
     "future": "Futuro",
     "findStory": "Buscar una historia"
   },
-  "boundary": {
-    "history": "EL REGISTRO HISTÓRICO",
-    "beyond": "MÁS ALLÁ DEL REGISTRO HISTÓRICO",
-    "reviewed": "Revisado el {date}",
-    "milestone": "Reglas actuales. Fechas de calendario estimadas.",
-    "proposal": "En debate. Sin fecha de activación."
-  },
   "status": {
     "historical": "REGISTRO HISTÓRICO",
     "developing": "HISTORIA · EN CURSO",
@@ -32,9 +25,6 @@
     "readStoryCaptionName": "{caption}. Leer la historia",
     "readStoryCaptionTitleName": "{caption}. Leer la historia: {title}",
     "goTo": "Ir a la historia ({year}): {title}",
-    "aiIllustration": "ILUSTRACIÓN EDITORIAL GENERADA CON IA",
-    "plainEnglish": "LENGUAJE CLARO",
-    "evidenceIncluded": "PRUEBAS Y CONTEXTO INCLUIDOS",
     "previous": "Historia anterior",
     "next": "Historia siguiente",
     "counter": "HISTORIA {current} / {total}",
@@ -46,18 +36,10 @@
     "proposal": "Propuesta",
     "futureJump": "Lo que viene"
   },
-  "meta": {
-    "spacing": "El espaciado uniforme marca registros, no el tiempo transcurrido. Los años futuros son estimaciones. Revisado el {date}.",
-    "motionPaused": "Movimiento en pausa",
-    "pauseMotion": "Pausar el movimiento",
-    "browse": "Explorar por año o tema"
-  },
   "dialog": {
     "close": "Cerrar la historia",
     "bar": "{year} / LA HISTORIA Y LAS PRUEBAS",
-    "aiIllustration": "ILUSTRACIÓN EDITORIAL GENERADA CON IA",
     "reviewed": "Revisado el {date}",
-    "precision": "Las fechas conservan la precisión de las pruebas.",
     "developing": "HISTORIA EN CURSO · Las conclusiones y las declaraciones de las empresas pueden cambiar.",
     "followEvidence": "Sigue las pruebas",
     "sourcesNote": "El resumen del acontecimiento se basa en estas fuentes, cuyos títulos se citan en inglés. Las explicaciones sobre su importancia son contexto editorial. La declaración de una empresa o el recuerdo de un participante se identifican como tales; ninguno de los dos es una auditoría independiente.",
@@ -170,24 +152,5 @@
       "name": "Mercados y consecuencias",
       "question": "¿Cómo puede convivir una red que funciona con pérdidas financieras?"
     }
-  },
-  "imageLabels": {
-    "originalDocumentEnlargedDetail": "DOCUMENTO ORIGINAL · DETALLE AMPLIADO",
-    "contextPhotographAthenaBitcoinAtm": "FOTOGRAFÍA DE CONTEXTO · CAJERO DE ATHENA BITCOIN",
-    "historicalEquipmentPhotograph": "FOTOGRAFÍA HISTÓRICA DE HARDWARE",
-    "historicalProductPhotograph": "FOTOGRAFÍA HISTÓRICA DE UN PRODUCTO",
-    "laterArtworkNotA2011Photograph": "OBRA POSTERIOR · NO ES UNA FOTOGRAFÍA DE 2011",
-    "historicalObjectPhotographedIn2020": "OBJETO HISTÓRICO · FOTOGRAFIADO EN 2020",
-    "originalSeizureNotice2013": "AVISO DE INCAUTACIÓN ORIGINAL · 2013",
-    "originalApprovalOrderEnlargedDetail": "ORDEN DE APROBACIÓN ORIGINAL · DETALLE AMPLIADO",
-    "aiGeneratedEditorialIllustration": "ILUSTRACIÓN EDITORIAL GENERADA CON IA",
-    "photograph": "FOTOGRAFÍA",
-    "documentaryImageContextAndDateBelow": "IMAGEN DOCUMENTAL · CONTEXTO Y FECHA ABAJO",
-    "documentaryImage": "IMAGEN DOCUMENTAL",
-    "archivalImage": "IMAGEN DE ARCHIVO",
-    "photographVisualMetaphor": "FOTOGRAFÍA · METÁFORA VISUAL",
-    "laterApplicationIllustrativeImage": "APLICACIÓN POSTERIOR · IMAGEN ILUSTRATIVA",
-    "hardwarePhotographContextAndDateBelow": "FOTOGRAFÍA DE HARDWARE · CONTEXTO Y FECHA ABAJO",
-    "historicalPhotographInstitutionalContext": "FOTOGRAFÍA HISTÓRICA · CONTEXTO INSTITUCIONAL"
   }
 }

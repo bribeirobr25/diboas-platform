@@ -1,8 +1,8 @@
 'use client';
-/** The timeline: toolbar, record boundary, heading, carousel, navigation, ruler and the two dialogs. */
+/** The timeline: toolbar, heading, carousel, navigation, ruler and the two dialogs. */
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Pause, Play, Plus } from '@/components/UI/LucideIcon';
-import { eventIds, events, imageFor, milestones, timeline } from '@/lib/btc-history/data';
+import { ArrowLeft, ArrowRight, Plus } from '@/components/UI/LucideIcon';
+import { eventIds, events, milestones, timeline } from '@/lib/btc-history/data';
 import { createSearch, numberMarks, type SearchText } from '@/lib/btc-history/search';
 import { ArchiveDialog } from './ArchiveDialog';
 import { Carousel } from './Carousel';
@@ -18,11 +18,9 @@ const FUTURE_INDEX = events.indexOf(milestones[0]);
 
 interface TimelineProps {
   text: BtcText;
-  paused: boolean;
-  onToggleMotion: () => void;
 }
 
-export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
+export function Timeline({ text }: TimelineProps) {
   const { t } = text;
   // Built once per language (lazy initial state); the page remounts on a language switch.
   const [stories] = useState(() => events.map(text.story));
@@ -44,7 +42,6 @@ export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
   const index = Math.max(0, eventIds.indexOf(selected));
   const e = stories[index];
   const reviewed = text.formatDate(timeline.metadata.reviewedAt);
-  const image = imageFor(e.art);
 
   // While a story is open the tab shows its title (D-A12). The title in place when it opened comes back on close or
   // unmount, and only while the tab still shows the story's title: after a client navigation the next page owns it.
@@ -86,16 +83,6 @@ export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
           {t('toolbar.findStory')} <Plus size={14} />
         </button>
       </header>
-      <div className={`era-boundary ${e.kind !== 'history' ? 'is-future' : ''}`}>
-        <span>{e.kind === 'history' ? t('boundary.history') : t('boundary.beyond')}</span>
-        <span>
-          {e.kind === 'history'
-            ? t('boundary.reviewed', { date: reviewed })
-            : e.kind === 'milestone'
-              ? t('boundary.milestone')
-              : t('boundary.proposal')}
-        </span>
-      </div>
       <div
         className="cinema-heading"
         id="chapter-panel"
@@ -115,14 +102,6 @@ export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
         onStep={(to) => move(to, 'step')}
         onOpen={() => openOverlay('story')}
       />
-      <div className="cinema-caption">
-        <span>{text.imageLabel(image, 'carousel.aiIllustration')}</span>
-        <span>
-          {t('carousel.plainEnglish')}
-          <br />
-          {t('carousel.evidenceIncluded')}
-        </span>
-      </div>
       <div className="cinema-navigation">
         <button
           aria-label={t('carousel.previous')}
@@ -153,16 +132,6 @@ export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
         </button>
       </div>
       <Ruler stories={stories} index={index} futureIndex={FUTURE_INDEX} text={text} onMove={move} />
-      <div className="timeline-meta">
-        <span>{t('meta.spacing', { date: reviewed })}</span>
-        <div className="timeline-tools">
-          <button className="motion-control" onClick={onToggleMotion}>
-            {paused ? <Play size={13} /> : <Pause size={13} />}{' '}
-            {paused ? t('meta.motionPaused') : t('meta.pauseMotion')}
-          </button>
-          <button onClick={() => openOverlay('archive')}>{t('meta.browse')}</button>
-        </div>
-      </div>
       {overlay === 'story' ? (
         <StoryDialog
           key={selected}

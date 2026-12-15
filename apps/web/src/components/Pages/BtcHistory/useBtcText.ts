@@ -10,7 +10,6 @@ import {
   IMAGE_FIELDS,
   headingKey,
   imageKey,
-  imageLabelKey,
   pathNameKey,
   pathQuestionKey,
   sectionKey,
@@ -20,7 +19,7 @@ import {
   type ImageField,
 } from '@/lib/btc-history/keys';
 import { UNDATED_KEY, isUndated, statusKey } from '@/lib/btc-history/status';
-import type { ImageRecord, RecordKind, TimelineEvent } from '@/lib/btc-history/types';
+import type { RecordKind, TimelineEvent } from '@/lib/btc-history/types';
 
 type Values = Record<string, string | number>;
 
@@ -77,9 +76,6 @@ export function useBtcText() {
             ([, v]) => v !== undefined
           )
         ),
-      /** The label under an image: its registry label, or "AI illustration" for the two pilot images. */
-      imageLabel: (image: ImageRecord, fallbackKey: string) =>
-        image.registry === 'pilot' ? t(fallbackKey) : msg(imageLabelKey(image.labelKey)),
       path: (id: string) => ({ name: msg(pathNameKey(id)), question: msg(pathQuestionKey(id)) }),
       story: (e: TimelineEvent): StoryView => ({
         id: e.id,

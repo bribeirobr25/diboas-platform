@@ -13,13 +13,6 @@
     "future": "Future",
     "findStory": "Find a story"
   },
-  "boundary": {
-    "history": "THE HISTORICAL RECORD",
-    "beyond": "BEYOND THE HISTORICAL RECORD",
-    "reviewed": "Reviewed {date}",
-    "milestone": "Current rules. Estimated calendar dates.",
-    "proposal": "Under discussion. No activation date."
-  },
   "status": {
     "historical": "HISTORICAL RECORD",
     "developing": "HISTORY · DEVELOPING",
@@ -32,9 +25,6 @@
     "readStoryCaptionName": "{caption}. Read the story",
     "readStoryCaptionTitleName": "{caption}. Read the story: {title}",
     "goTo": "Go to {year}: {title}",
-    "aiIllustration": "AI-GENERATED EDITORIAL ILLUSTRATION",
-    "plainEnglish": "PLAIN ENGLISH",
-    "evidenceIncluded": "EVIDENCE & CONTEXT INCLUDED",
     "previous": "Previous story",
     "next": "Next story",
     "counter": "STORY {current} / {total}",
@@ -46,18 +36,10 @@
     "proposal": "Proposal",
     "futureJump": "What comes next"
   },
-  "meta": {
-    "spacing": "Equal spacing marks records, not elapsed time. Future years are estimates. Reviewed {date}.",
-    "motionPaused": "Motion paused",
-    "pauseMotion": "Pause motion",
-    "browse": "Browse by year or theme"
-  },
   "dialog": {
     "close": "Close story",
     "bar": "{year} / THE STORY & THE EVIDENCE",
-    "aiIllustration": "AI-GENERATED EDITORIAL ILLUSTRATION",
     "reviewed": "Reviewed {date}",
-    "precision": "Dates retain the precision of the evidence.",
     "developing": "DEVELOPING STORY · Findings and company statements may change.",
     "followEvidence": "Follow the evidence",
     "sourcesNote": "The event summary draws on these sources. Explanations of significance are editorial context. A company's statement or a participant's recollection is identified as such; neither is an independent audit.",
@@ -170,24 +152,5 @@
       "name": "Markets & consequences",
       "question": "How can a working network coexist with financial loss?"
     }
-  },
-  "imageLabels": {
-    "originalDocumentEnlargedDetail": "ORIGINAL DOCUMENT · ENLARGED DETAIL",
-    "contextPhotographAthenaBitcoinAtm": "CONTEXT PHOTOGRAPH · ATHENA BITCOIN ATM",
-    "historicalEquipmentPhotograph": "HISTORICAL EQUIPMENT PHOTOGRAPH",
-    "historicalProductPhotograph": "HISTORICAL PRODUCT PHOTOGRAPH",
-    "laterArtworkNotA2011Photograph": "LATER ARTWORK · NOT A 2011 PHOTOGRAPH",
-    "historicalObjectPhotographedIn2020": "HISTORICAL OBJECT · PHOTOGRAPHED IN 2020",
-    "originalSeizureNotice2013": "ORIGINAL SEIZURE NOTICE · 2013",
-    "originalApprovalOrderEnlargedDetail": "ORIGINAL APPROVAL ORDER · ENLARGED DETAIL",
-    "aiGeneratedEditorialIllustration": "AI-GENERATED EDITORIAL ILLUSTRATION",
-    "photograph": "PHOTOGRAPH",
-    "documentaryImageContextAndDateBelow": "DOCUMENTARY IMAGE · CONTEXT AND DATE BELOW",
-    "documentaryImage": "DOCUMENTARY IMAGE",
-    "archivalImage": "ARCHIVAL IMAGE",
-    "photographVisualMetaphor": "PHOTOGRAPH · VISUAL METAPHOR",
-    "laterApplicationIllustrativeImage": "LATER APPLICATION · ILLUSTRATIVE IMAGE",
-    "hardwarePhotographContextAndDateBelow": "HARDWARE PHOTOGRAPH · CONTEXT AND DATE BELOW",
-    "historicalPhotographInstitutionalContext": "HISTORICAL PHOTOGRAPH · INSTITUTIONAL CONTEXT"
   }
 }

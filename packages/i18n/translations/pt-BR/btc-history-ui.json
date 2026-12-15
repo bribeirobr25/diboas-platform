@@ -13,13 +13,6 @@
     "future": "Futuro",
     "findStory": "Buscar histórias"
   },
-  "boundary": {
-    "history": "O REGISTRO HISTÓRICO",
-    "beyond": "ALÉM DO REGISTRO HISTÓRICO",
-    "reviewed": "Revisado em {date}",
-    "milestone": "Regras atuais. Datas de calendário estimadas.",
-    "proposal": "Em discussão. Sem data de ativação."
-  },
   "status": {
     "historical": "REGISTRO HISTÓRICO",
     "developing": "HISTÓRIA · EM ANDAMENTO",
@@ -32,9 +25,6 @@
     "readStoryCaptionName": "{caption}. Ler a história",
     "readStoryCaptionTitleName": "{caption}. Ler a história: {title}",
     "goTo": "Ir para {year}: {title}",
-    "aiIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
-    "plainEnglish": "LINGUAGEM SIMPLES",
-    "evidenceIncluded": "EVIDÊNCIAS E CONTEXTO INCLUÍDOS",
     "previous": "História anterior",
     "next": "Próxima história",
     "counter": "HISTÓRIA {current} / {total}",
@@ -46,18 +36,10 @@
     "proposal": "Proposta",
     "futureJump": "O que vem a seguir"
   },
-  "meta": {
-    "spacing": "O espaçamento igual marca registros, não o tempo decorrido. Os anos futuros são estimativas. Revisado em {date}.",
-    "motionPaused": "Animação pausada",
-    "pauseMotion": "Pausar animação",
-    "browse": "Navegar por ano ou tema"
-  },
   "dialog": {
     "close": "Fechar história",
     "bar": "{year} / A HISTÓRIA E AS EVIDÊNCIAS",
-    "aiIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
     "reviewed": "Revisado em {date}",
-    "precision": "As datas mantêm a precisão das evidências.",
     "developing": "HISTÓRIA EM ANDAMENTO · Conclusões e declarações das empresas podem mudar.",
     "followEvidence": "Siga as evidências",
     "sourcesNote": "O resumo do evento se baseia nestas fontes, cujos títulos aparecem em inglês. As explicações sobre a importância do evento são contexto editorial. Uma declaração de empresa ou a lembrança de um participante aparece identificada como tal; nenhuma das duas é uma auditoria independente.",
@@ -170,24 +152,5 @@
       "name": "Mercados e consequências",
       "question": "Como uma rede que funciona pode conviver com perdas financeiras?"
     }
-  },
-  "imageLabels": {
-    "originalDocumentEnlargedDetail": "DOCUMENTO ORIGINAL · DETALHE AMPLIADO",
-    "contextPhotographAthenaBitcoinAtm": "FOTOGRAFIA DE CONTEXTO · CAIXA ELETRÔNICO DA ATHENA BITCOIN",
-    "historicalEquipmentPhotograph": "FOTOGRAFIA HISTÓRICA DE EQUIPAMENTO",
-    "historicalProductPhotograph": "FOTOGRAFIA HISTÓRICA DE PRODUTO",
-    "laterArtworkNotA2011Photograph": "ARTE POSTERIOR · NÃO É UMA FOTOGRAFIA DE 2011",
-    "historicalObjectPhotographedIn2020": "OBJETO HISTÓRICO · FOTOGRAFADO EM 2020",
-    "originalSeizureNotice2013": "AVISO DE APREENSÃO ORIGINAL · 2013",
-    "originalApprovalOrderEnlargedDetail": "DECISÃO DE APROVAÇÃO ORIGINAL · DETALHE AMPLIADO",
-    "aiGeneratedEditorialIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
-    "photograph": "FOTOGRAFIA",
-    "documentaryImageContextAndDateBelow": "IMAGEM DOCUMENTAL · CONTEXTO E DATA ABAIXO",
-    "documentaryImage": "IMAGEM DOCUMENTAL",
-    "archivalImage": "IMAGEM DE ARQUIVO",
-    "photographVisualMetaphor": "FOTOGRAFIA · METÁFORA VISUAL",
-    "laterApplicationIllustrativeImage": "APLICAÇÃO POSTERIOR · IMAGEM ILUSTRATIVA",
-    "hardwarePhotographContextAndDateBelow": "FOTOGRAFIA DE HARDWARE · CONTEXTO E DATA ABAIXO",
-    "historicalPhotographInstitutionalContext": "FOTOGRAFIA HISTÓRICA · CONTEXTO INSTITUCIONAL"
   }
 }
