@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import { readGoalNotice, clearGoalNotice } from '@/lib/goalCreationNotice';
+import { useFormatters } from '@/hooks/useFormatters';
 import Link from 'next/link';
 import { FormattedMessage, useIntl } from 'react-intl';
 import type { LedgerState } from '@diboas/banking';
@@ -59,6 +62,20 @@ function BalanceAmount({ value }: { value: string }) {
  * stays because the RULE still matters; only its home changed.
  */
 export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: LedgerState }) {
+  const [notice] = useState(() => readGoalNotice(state));
+  const [fresh, setFresh] = useState(true);
+  const focus = useRef<HTMLDivElement>(null);
+  const { money } = useFormatters(state.currency);
+  const intl = useIntl();
+  useEffect(() => {
+    clearGoalNotice();
+  }, []);
+  useEffect(() => {
+    if (!notice) return;
+    focus.current?.focus();
+    const timeout = setTimeout(() => setFresh(false), 6000);
+    return () => clearTimeout(timeout);
+  }, [notice]);
   // I-1f: the triad is DERIVED, not computed here. This component composed it
   // from `LedgerState` in six lines of Decimal arithmetic, which is the shape
   // every P0 honesty defect on a money surface took. `selectHomeTriad` is a
@@ -148,13 +165,52 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
         ) : (
           <ul className={styles.goals}>
             {state.goals.map((goal) => (
-              <li key={goal.goalId}>
+              <li
+                key={goal.goalId}
+                className={notice?.goalId === goal.goalId && fresh ? styles.fresh : undefined}
+              >
+                {notice?.goalId === goal.goalId && fresh && (
+                  <div ref={focus} tabIndex={-1} role="status" className={styles.success}>
+                    <FormattedMessage id="goalNew.created" values={{ name: goal.name }} />
+                  </div>
+                )}
                 <GoalRow
                   locale={locale}
                   goal={goal}
                   state={state}
                   hasOpenPositions={state.positions.some((p) => p.goalId === goal.goalId && p.open)}
                 />
+                {notice?.goalId === goal.goalId && (
+                  <div className={styles.notice}>
+                    {notice.partial ? (
+                      <p role="alert">
+                        <FormattedMessage id="goalNew.partial" />
+                      </p>
+                    ) : (
+                      <p>
+                        <FormattedMessage
+                          id="goalNew.forecast"
+                          values={{
+                            amount: money(notice.projected),
+                            percent: intl.formatNumber(notice.ratio, {
+                              style: 'percent',
+                              maximumFractionDigits: 2,
+                            }),
+                          }}
+                        />
+                      </p>
+                    )}
+                    <details>
+                      <summary>
+                        <FormattedMessage id="goalNew.explore" />
+                      </summary>
+                      <p>
+                        <FormattedMessage id="goalNew.jobInfo" />
+                      </p>
+                      <Link href={`/${locale}/goals/${goal.goalId}`}>{goal.name}</Link>
+                    </details>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

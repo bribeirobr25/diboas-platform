@@ -195,6 +195,7 @@ test('PROJECTION: under fixture data the goal block says the pool rates cannot b
   await onboard(page);
   await page.goto('/en/goals/new');
   await page.getByLabel('Goal name').fill('Trip');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByLabel('Target amount').fill('10000');
   const [month, year] = await page.evaluate(() => [
     new Date().getMonth(),
@@ -202,6 +203,7 @@ test('PROJECTION: under fixture data the goal block says the pool rates cannot b
   ]);
   await page.getByLabel('Month').selectOption(String(month));
   await page.getByLabel('Year').selectOption(String(year));
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Create goal' }).click();
   await page.waitForURL(/\/en$/);
   const goalId = await page.evaluate((key) => {
@@ -275,6 +277,7 @@ async function fundedGoalPage(page: Page): Promise<void> {
   await onboard(page);
   await page.goto('/en/goals/new');
   await page.getByLabel('Goal name').fill('Trip');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByLabel('Target amount').fill('10000');
   const [month, year] = await page.evaluate(() => [
     new Date().getMonth(),
@@ -282,6 +285,7 @@ async function fundedGoalPage(page: Page): Promise<void> {
   ]);
   await page.getByLabel('Month').selectOption(String(month));
   await page.getByLabel('Year').selectOption(String(year));
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.locator('#goal-fund').fill('1000');
   await page.getByRole('button', { name: 'Create goal' }).click();
   await page.waitForURL(/\/en$/);

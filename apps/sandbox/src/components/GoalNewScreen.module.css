@@ -169,3 +169,58 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.hero {
+  display: grid;
+  place-items: center;
+  gap: var(--spacing-md);
+  min-height: 9rem;
+  background: var(--sb-surface-primary) url('/hero-welcome.png') center 70% / cover;
+  border-radius: var(--sb-radius-card);
+  padding: var(--spacing-lg);
+  overflow-wrap: anywhere;
+}
+.hero > * {
+  background: var(--sb-surface-primary);
+  border-radius: var(--sb-radius-card);
+  padding: var(--spacing-xs);
+}
+.progress {
+  width: 100%;
+  accent-color: var(--sb-action-primary);
+}
+input.progress {
+  min-height: var(--sb-tap);
+}
+.choices,
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+.choices button,
+.actions button:not(.createBtn) {
+  min-height: var(--sb-tap);
+  display: grid;
+  place-items: center;
+  gap: var(--spacing-xs);
+  border-radius: var(--sb-radius-card);
+  background: var(--sb-surface-primary);
+  border: 1px solid var(--sb-border-strong);
+  color: var(--sb-text-primary);
+  padding: var(--spacing-sm);
+  cursor: pointer;
+}
+.choices button,
+.createBtn {
+  flex: 1;
+}
+.choices button[aria-pressed='true'] {
+  background: var(--sb-action-primary);
+  color: var(--sb-action-primary-text);
+}
+.actions button {
+  margin: 0;
+}
+.subtitle {
+  overflow-wrap: anywhere;
+}
