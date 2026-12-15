@@ -121,152 +121,166 @@ export function HomeScreen({ locale, state }: { locale: SandboxLocale; state: Le
         ) : null}
       </div>
 
-      <div className={styles.goalsHead}>
-        <h2 className={styles.goalsTitle}>
-          <FormattedMessage id="home.goalsTitle" />
-        </h2>
-        {state.goals.length > 0 ? (
-          <Link href={`/${locale}/goals`} className={styles.viewAll}>
-            <FormattedMessage id="home.viewAll" />
-          </Link>
-        ) : null}
-      </div>
-
-      {state.goals.length === 0 ? (
-        <div className={styles.empty}>
-          <span className={styles.emptyIcon}>
-            <LucideIcon name="sprout" size={26} />
-          </span>
-          <p className={styles.emptyTitle}>
-            <FormattedMessage id="home.noGoalsTitle" />
-          </p>
-          <p className={styles.emptyBody}>
-            <FormattedMessage id="home.noGoalsBody" />
-          </p>
+      <section className={styles.goalSection} aria-labelledby="home-goals-title">
+        <div className={styles.goalsHead}>
+          <h2 id="home-goals-title" className={styles.goalsTitle}>
+            <FormattedMessage id="home.goalsTitle" />
+          </h2>
+          {state.goals.length > 0 ? (
+            <Link href={`/${locale}/goals`} className={styles.viewAll}>
+              <FormattedMessage id="home.viewAll" />
+            </Link>
+          ) : null}
         </div>
-      ) : (
-        <ul className={styles.goals}>
-          {state.goals.map((goal) => (
-            <li key={goal.goalId}>
-              <GoalRow
-                locale={locale}
-                goal={goal}
-                state={state}
-                hasOpenPositions={state.positions.some((p) => p.goalId === goal.goalId && p.open)}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
 
-      <Link href={`/${locale}/goals/new`} className={styles.createGoal}>
-        <LucideIcon name="plus" size={18} />
-        <FormattedMessage id="home.createGoal" />
-      </Link>
-
-      {/* G11 entry (§4.11) — and the POSTPONED state itself (mockup 45 is not
-          a usable reference: it is a different product, a meditation app, so
-          this is built from the Home grammar instead).
-
-          Conditional, unlike the tiles below it, because it describes
-          something that is actually waiting — and it is the only honest way
-          to render "postponed-forever" (RD-9): a postponement is the ABSENCE
-          of a resolution, so the card simply keeps being here. It must never
-          gain a countdown, a badge, a count, or a second reminder — the moment
-          it nags, it stops being a scenario the user can ignore. */}
-      {dueSimulatedEvent(state, new Date().toISOString()) ? (
-        <Link href={`/${locale}/practice-event`} className={styles.timeMachine}>
-          <span className={styles.timeMachineIcon}>
-            <LucideIcon name="receipt" size={20} />
-          </span>
-          <span className={styles.timeMachineBody}>
-            <span className={styles.timeMachineTitle}>
-              <FormattedMessage id="home.eventTitle" />
+        {state.goals.length === 0 ? (
+          <div className={styles.empty}>
+            <span className={styles.emptyIcon}>
+              <LucideIcon name="sprout" size={26} />
             </span>
-            <span className={styles.timeMachineNote}>
-              <FormattedMessage id="home.eventNote" />
-            </span>
-          </span>
-          <LucideIcon name="chevron-right" size={18} />
+            <p className={styles.emptyTitle}>
+              <FormattedMessage id="home.noGoalsTitle" />
+            </p>
+            <p className={styles.emptyBody}>
+              <FormattedMessage id="home.noGoalsBody" />
+            </p>
+          </div>
+        ) : (
+          <ul className={styles.goals}>
+            {state.goals.map((goal) => (
+              <li key={goal.goalId}>
+                <GoalRow
+                  locale={locale}
+                  goal={goal}
+                  state={state}
+                  hasOpenPositions={state.positions.some((p) => p.goalId === goal.goalId && p.open)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <Link href={`/${locale}/goals/new`} className={styles.createGoal}>
+          <LucideIcon name="plus" size={18} />
+          <FormattedMessage id="home.createGoal" />
         </Link>
-      ) : null}
+      </section>
 
-      {/* G10 entry (§4.10). Learned from G9: a route with no entry point is a
-          dead surface, so the tile lands with the screen, not after an audit. */}
-      <Link href={`/${locale}/weekly`} className={styles.timeMachine}>
-        <span className={styles.timeMachineIcon}>
-          <LucideIcon name="coins" size={20} />
-        </span>
-        <span className={styles.timeMachineBody}>
-          <span className={styles.timeMachineTitle}>
-            <FormattedMessage id="home.weeklyTitle" />
-          </span>
-          <span className={styles.timeMachineNote}>
-            <FormattedMessage id="home.weeklyNote" />
-          </span>
-        </span>
-        <LucideIcon name="chevron-right" size={18} />
-      </Link>
+      <ul className={styles.continuityList} role="list">
+        {/* G11 entry (§4.11) — and the POSTPONED state itself (mockup 45 is not
+            a usable reference: it is a different product, a meditation app, so
+            this is built from the Home grammar instead).
 
-      {/* G9 entry (§4.9). The builder had NO entry point when it shipped —
-          reachable by URL only, which makes a surface dead no matter how well
-          it works. G10's weekly ceremony may add its own contextual link to
-          editing the system; creating one has to be reachable before then. */}
-      <Link href={`/${locale}/rules`} className={styles.timeMachine}>
-        <span className={styles.timeMachineIcon}>
-          <LucideIcon name="sliders" size={20} />
-        </span>
-        <span className={styles.timeMachineBody}>
-          <span className={styles.timeMachineTitle}>
-            <FormattedMessage id="home.systemTitle" />
-          </span>
-          <span className={styles.timeMachineNote}>
-            <FormattedMessage id="home.systemNote" />
-          </span>
-        </span>
-        <LucideIcon name="chevron-right" size={18} />
-      </Link>
+            Conditional, unlike the tiles below it, because it describes
+            something that is actually waiting — and it is the only honest way
+            to render "postponed-forever" (RD-9): a postponement is the ABSENCE
+            of a resolution, so the card simply keeps being here. It must never
+            gain a countdown, a badge, a count, or a second reminder — the moment
+            it nags, it stops being a scenario the user can ignore. */}
+        {dueSimulatedEvent(state, new Date().toISOString()) ? (
+          <li>
+            <Link href={`/${locale}/practice-event`} className={styles.timeMachine}>
+              <span className={styles.timeMachineIcon}>
+                <LucideIcon name="receipt" size={20} />
+              </span>
+              <span className={styles.timeMachineBody}>
+                <span className={styles.timeMachineTitle}>
+                  <FormattedMessage id="home.eventTitle" />
+                </span>
+                <span className={styles.timeMachineNote}>
+                  <FormattedMessage id="home.eventNote" />
+                </span>
+              </span>
+              <LucideIcon name="chevron-right" size={18} />
+            </Link>
+          </li>
+        ) : null}
 
-      {/* G12 entry (§4.12). Always present: the report has an honest empty
-          state, and the month is worth seeing while it is still running. */}
-      <Link href={`/${locale}/month`} className={styles.timeMachine}>
-        <span className={styles.timeMachineIcon}>
-          <LucideIcon name="bar-chart" size={20} />
-        </span>
-        <span className={styles.timeMachineBody}>
-          <span className={styles.timeMachineTitle}>
-            <FormattedMessage id="home.monthTitle" />
-          </span>
-          <span className={styles.timeMachineNote}>
-            <FormattedMessage id="home.monthNote" />
-          </span>
-        </span>
-        <LucideIcon name="chevron-right" size={18} />
-      </Link>
+        {/* G10 entry (§4.10). Learned from G9: a route with no entry point is a
+            dead surface, so the tile lands with the screen, not after an audit. */}
+        <li>
+          <Link href={`/${locale}/weekly`} className={styles.timeMachine}>
+            <span className={styles.timeMachineIcon}>
+              <LucideIcon name="coins" size={20} />
+            </span>
+            <span className={styles.timeMachineBody}>
+              <span className={styles.timeMachineTitle}>
+                <FormattedMessage id="home.weeklyTitle" />
+              </span>
+              <span className={styles.timeMachineNote}>
+                <FormattedMessage id="home.weeklyNote" />
+              </span>
+            </span>
+            <LucideIcon name="chevron-right" size={18} />
+          </Link>
+        </li>
 
-      {/* G8 entry (§4.8). Always present, never conditional on holding a
-          position: the screen has an honest empty state that explains itself,
-          and hiding the concept until money is at work would teach the lesson
-          in the wrong order. `timeMachineNote` says the replay shows "what the
-          market actually did" — a claim that only became TRUE with the price
-          overlay; before it, the replay was yield-only and could never fall. */}
-      <Link href={`/${locale}/time-machine`} className={styles.timeMachine}>
-        <span className={styles.timeMachineIcon}>
-          <LucideIcon name="history" size={20} />
-        </span>
-        <span className={styles.timeMachineBody}>
-          <span className={styles.timeMachineTitle}>
-            <FormattedMessage id="home.timeMachineTitle" />
-          </span>
-          <span className={styles.timeMachineNote}>
-            <FormattedMessage id="home.timeMachineNote" />
-          </span>
-          <span className={styles.timeMachineDay}>
-            <FormattedMessage id="home.simDay" values={{ day: state.simDay }} />
-          </span>
-        </span>
-        <LucideIcon name="chevron-right" size={18} />
-      </Link>
+        {/* G9 entry (§4.9). The builder had NO entry point when it shipped —
+            reachable by URL only, which makes a surface dead no matter how well
+            it works. G10's weekly ceremony may add its own contextual link to
+            editing the system; creating one has to be reachable before then. */}
+        <li>
+          <Link href={`/${locale}/rules`} className={styles.timeMachine}>
+            <span className={styles.timeMachineIcon}>
+              <LucideIcon name="sliders" size={20} />
+            </span>
+            <span className={styles.timeMachineBody}>
+              <span className={styles.timeMachineTitle}>
+                <FormattedMessage id="home.systemTitle" />
+              </span>
+              <span className={styles.timeMachineNote}>
+                <FormattedMessage id="home.systemNote" />
+              </span>
+            </span>
+            <LucideIcon name="chevron-right" size={18} />
+          </Link>
+        </li>
+
+        {/* G12 entry (§4.12). Always present: the report has an honest empty
+            state, and the month is worth seeing while it is still running. */}
+        <li>
+          <Link href={`/${locale}/month`} className={styles.timeMachine}>
+            <span className={styles.timeMachineIcon}>
+              <LucideIcon name="bar-chart" size={20} />
+            </span>
+            <span className={styles.timeMachineBody}>
+              <span className={styles.timeMachineTitle}>
+                <FormattedMessage id="home.monthTitle" />
+              </span>
+              <span className={styles.timeMachineNote}>
+                <FormattedMessage id="home.monthNote" />
+              </span>
+            </span>
+            <LucideIcon name="chevron-right" size={18} />
+          </Link>
+        </li>
+
+        {/* G8 entry (§4.8). Always present, never conditional on holding a
+            position: the screen has an honest empty state that explains itself,
+            and hiding the concept until money is at work would teach the lesson
+            in the wrong order. `timeMachineNote` says the replay shows "what the
+            market actually did" — a claim that only became TRUE with the price
+            overlay; before it, the replay was yield-only and could never fall. */}
+        <li>
+          <Link href={`/${locale}/time-machine`} className={styles.timeMachine}>
+            <span className={styles.timeMachineIcon}>
+              <LucideIcon name="history" size={20} />
+            </span>
+            <span className={styles.timeMachineBody}>
+              <span className={styles.timeMachineTitle}>
+                <FormattedMessage id="home.timeMachineTitle" />
+              </span>
+              <span className={styles.timeMachineNote}>
+                <FormattedMessage id="home.timeMachineNote" />
+              </span>
+              <span className={styles.timeMachineDay}>
+                <FormattedMessage id="home.simDay" values={{ day: state.simDay }} />
+              </span>
+            </span>
+            <LucideIcon name="chevron-right" size={18} />
+          </Link>
+        </li>
+      </ul>
     </section>
   );
 }

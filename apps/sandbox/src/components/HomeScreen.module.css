@@ -74,6 +74,11 @@
 }
 
 /* --- Goals --- */
+.goalSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
 .goalsHead {
   display: flex;
   align-items: baseline;
@@ -136,7 +141,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-2xs);
-  padding: var(--spacing-xl) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
   text-align: center;
 }
 .emptyIcon {
@@ -159,6 +164,16 @@
   margin: 0;
   color: var(--sb-text-muted);
   font-size: var(--font-size-sm);
+}
+
+/* Secondary continuity tools: retain each card and its full tap target. */
+.continuityList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
 }
 
 /* G8 time-machine entry (§4.8). */
