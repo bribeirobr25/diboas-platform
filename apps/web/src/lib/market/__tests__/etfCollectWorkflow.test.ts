@@ -20,6 +20,7 @@ import {
   ETF_SUMMARY_SLOTS,
   etfCollectWatch,
 } from '../../../../scripts/market-data/collect-watch.mjs';
+import { EXIT, main as etfCollectMain } from '../../../../scripts/market-data/etf-collect.mjs';
 
 // js-yaml ships no types: required as in geniusControlsGrow.test.ts
 const yaml = require('js-yaml') as { load: (text: string) => unknown };
@@ -62,6 +63,13 @@ const step = (name: string) => {
   return s!;
 };
 const CRONS = WF.on.schedule.map((s) => s.cron);
+// the weekly refresh's own schedule (it calls this workflow from MP-12)
+const REFRESH_CRONS = (
+  yaml.load(
+    fs.readFileSync(path.join(REPO, '.github/workflows/market-refresh-weekly.yml'), 'utf8')
+  ) as { on: { schedule: { cron: string }[] } }
+).on.schedule.map((s) => s.cron);
+const REFRESH_TUESDAY = REFRESH_CRONS.find((c) => c.endsWith(' 2'));
 const TIMEOUT = 30_000;
 const roots: string[] = [];
 afterEach(() => {
@@ -81,23 +89,31 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
     ]);
   });
 
-  it('should run the final pull before the weekly refresh, and give the watchdog the same slots', () => {
+  it('should schedule the final pull before the weekly refresh, and give the watchdog the same slots', () => {
     // F and F' are the crons the workflow maps to final and fallback (the mode test below
     // proves the mapping); the watchdog matches run names against exactly these strings.
     expect(ETF_SUMMARY_SLOTS).toEqual([CRONS[4], CRONS[5]]);
-    const refresh = (
-      yaml.load(
-        fs.readFileSync(path.join(REPO, '.github/workflows/market-refresh-weekly.yml'), 'utf8')
-      ) as { on: { schedule: { cron: string }[] } }
-    ).on.schedule.map((s) => s.cron);
     const minuteOfWeek = (cron: string) => {
       const [m, h, , , d] = cron.split(' ').map(Number);
       return d * 1440 + h * 60 + m;
     };
-    // the same weekday, F earlier in the day than the refresh slot on main
-    const tuesdayRefresh = refresh.find((c) => c.endsWith(' 2'));
-    expect(tuesdayRefresh).toBeDefined();
-    expect(minuteOfWeek(CRONS[4])).toBeLessThan(minuteOfWeek(tuesdayRefresh as string));
+    // cron times only: GitHub starts both hours late, so the runs' order is not guaranteed
+    expect(REFRESH_CRONS.filter((c) => c.endsWith(' 2'))).toHaveLength(1);
+    expect(minuteOfWeek(CRONS[4])).toBeLessThan(minuteOfWeek(REFRESH_TUESDAY as string));
+  });
+
+  it('should start the collector with every slot the workflow passes (its --slot check)', async () => {
+    const modes = ['pull', 'pull', 'pull', 'pull', 'final', 'fallback'];
+    for (const [i, cron] of CRONS.entries()) {
+      const store = fs.mkdtempSync(path.join(os.tmpdir(), 'etf-slot-'));
+      roots.push(store);
+      const quiet = () => {};
+      const code = await etfCollectMain(
+        ['--start', '--store', store, '--run-id', '1', '--mode', modes[i], '--slot', cron],
+        { env: {}, log: quiet, out: quiet }
+      );
+      expect(code, cron).not.toBe(EXIT.args);
+    }
   });
 
   it('should require every secret it reads from a caller, and declare a validated mode input', () => {
@@ -265,7 +281,7 @@ describe('ETF-COLLECT-1: the mode step', () => {
     expect(runMode({ IN_MODE: 'final' }).out).toBe('mode=final\nslot=call\n');
     expect(runMode({ IN_MODE: 'fallback' }).status).toBe(0);
     // a called run sees its CALLER's schedule (the weekly refresh's): the input decides
-    expect(runMode({ SCHEDULE: '17 6 * * 2', IN_MODE: 'final' }).out).toBe(
+    expect(runMode({ SCHEDULE: REFRESH_TUESDAY as string, IN_MODE: 'final' }).out).toBe(
       'mode=final\nslot=call\n'
     );
     expect(runMode({ SCHEDULE: CRONS[4], IN_MODE: 'fallback' }).out).toBe(
@@ -279,6 +295,10 @@ describe('ETF-COLLECT-1: the mode step', () => {
       { SCHEDULE: '0 0 * * *' },
       // a real final slot from a branch: refused by the main-only check, not the schedule
       { SCHEDULE: CRONS[4], REF: 'refs/heads/feature' },
+      // a call from a branch, and refs that only look like main
+      { IN_MODE: 'final', REF: 'refs/heads/feature' },
+      { SCHEDULE: CRONS[4], REF: 'refs/tags/main' },
+      { SCHEDULE: CRONS[4], REF: 'refs/heads/x-main' },
     ];
     for (const env of refused) {
       const r = runMode(env);
@@ -604,10 +624,32 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
     ])
       expect(
         etfCollectWatch({
-          runs: [run('2026-12-13T06:00:00Z', '41 22 * * 6'), s],
+          runs: [run('2026-12-13T06:00:00Z', CRONS[0]), s],
           now: WEDNESDAY_NIGHT,
         }).ok
       ).toBe(true);
+  });
+
+  it('should pass with a final or fallback run created on time at its own slot this week', () => {
+    // the week of WEDNESDAY_NIGHT: Sunday 2026-12-13 is day 0, so Tuesday 12-15 is day 2
+    const onTime = (cron: string) => {
+      const [m, h, , , d] = cron.split(' ').map(Number);
+      return run(new Date(Date.UTC(2026, 11, 13 + d, h, m)).toISOString(), cron);
+    };
+    for (const slot of ETF_SUMMARY_SLOTS) {
+      const created = onTime(slot);
+      expect(Date.parse(created.createdAt), slot).toBeLessThan(WEDNESDAY_NIGHT.getTime());
+      const runs = [run('2026-12-13T06:00:00Z', CRONS[0]), created];
+      expect(etfCollectWatch({ runs, now: WEDNESDAY_NIGHT }).ok, slot).toBe(true);
+    }
+    // the fallback is scheduled before the watchdog's Wednesday-night ETF job
+    const wd = yaml.load(WATCHDOG_TEXT) as { on: { schedule: { cron: string }[] } };
+    const etfJob = wd.on.schedule.map((s) => s.cron).find((c) => c.endsWith(' 3')) as string;
+    const minuteOfWeek = (cron: string) => {
+      const [m, h, , , d] = cron.split(' ').map(Number);
+      return d * 1440 + h * 60 + m;
+    };
+    expect(minuteOfWeek(CRONS[5])).toBeLessThan(minuteOfWeek(etfJob));
   });
 
   it('should fail with nothing since Saturday, or no summary run since Tuesday', () => {
@@ -620,7 +662,7 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
     expect(lastWeekend.ok).toBe(false);
     expect(lastWeekend.reason).toMatch(/no ETF collection ran since 2026-12-12T00:00:00/);
     const weekendOnly = [
-      run('2026-12-13T06:00:00Z', '41 22 * * 6'),
+      run('2026-12-13T06:00:00Z', CRONS[0]),
       run('2026-12-14T20:00:00Z', CRONS[2]),
     ];
     const r = etfCollectWatch({ runs: weekendOnly, now: WEDNESDAY_NIGHT });
@@ -630,7 +672,7 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
   });
 
   it('should not count a cancelled, skipped or never-started run, nor a final run before Tuesday', () => {
-    const base = run('2026-12-13T06:00:00Z', '41 22 * * 6');
+    const base = run('2026-12-13T06:00:00Z', CRONS[0]);
     for (const c of ['cancelled', 'skipped', 'startup_failure'])
       expect(
         etfCollectWatch({

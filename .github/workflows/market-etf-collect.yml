@@ -19,9 +19,10 @@ run-name: Market ETF collection (${{ inputs.mode && format('call {0}', inputs.mo
 
 on:
   schedule:
-    # Slots (UTC), plan 5.1122 §2.2: F runs before the weekly refresh (Tuesday 02:07). GitHub
-    # starts them hours late here. MP-12 re-sets them from the first weekends' ledger.
-    # These strings must match the mode `case` below and ETF_SUMMARY_SLOTS (collect-watch.mjs).
+    # Slots (UTC), plan 5.1122 §2.2: F is scheduled before the weekly refresh (Tuesday 02:07);
+    # GitHub starts both hours late. Re-set from the first two weekends' ledger in a follow-up
+    # PR (MP-5 §2.3); MP-12 replaces F and F'. These strings must match the mode `case` below
+    # and ETF_SUMMARY_SLOTS (collect-watch.mjs); etfCollectWorkflow.test.ts checks all three.
     - cron: '41 22 * * 6' # P1 pull, Saturday night (after the providers' Saturday evening calculation)
     - cron: '11 0 * * 1' # P2 pull, Monday 00:11
     - cron: '11 6 * * 1' # P3 pull, Monday 06:11
