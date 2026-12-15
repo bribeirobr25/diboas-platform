@@ -546,8 +546,10 @@ lists and ending when that work is done: the webapp lane's queue
 (`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`). Claude merges such a PR only after the
 founder's process and that record's pre-merge checks, with fresh green CI. Production data writes,
 account or dashboard settings, new vendors or keys, Legal, Brand or Product questions with no ruling, and
-I-2 and I-8/Real stay the founder's in every case. After verifying a merge, Claude may delete and
-clean up what that merge made obsolete. Sabotage restores still use a saved file copy verified by
+I-2 and I-8/Real stay the founder's in every case, with one named exception for production data: the
+market lane's store PRs to the private market data store, merged within that lane's delegation after
+the full process and green checks (`docs/decisions/DR-2026-12-15-market-founder-answers.md`). After
+verifying a merge, Claude may delete and clean up what that merge made obsolete. Sabotage restores still use a saved file copy verified by
 `sha256`, never `git checkout`.
 
 ## Visual Development — human-first design workflow
