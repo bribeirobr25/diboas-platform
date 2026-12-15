@@ -44,7 +44,28 @@ const story = (page: Page) => page.locator('dialog.evidence-room[open]');
  * After arriving from another page the site briefly renders the page body twice (seen on /en/tools and /en/about too,
  * ~200 ms, a site-wide behaviour registered separately); journeys start once one copy remains.
  */
-const settled = (page: Page) => expect(page.locator('#history-title')).toHaveCount(1);
+/**
+ * Waits out the site-wide transient double render after arriving from another page (register 5.1124):
+ * one page copy and one current story, held across six samples ~80 ms apart. A single count can be
+ * read before the second copy appears, which made the Back journeys flaky under parallel load.
+ */
+const settled = (page: Page) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          for (let i = 0; i < 6; i += 1) {
+            const one =
+              document.querySelectorAll('#history-title').length === 1 &&
+              document.querySelectorAll('.cinema-object.is-current').length === 1;
+            if (!one) return false;
+            await new Promise((resolve) => setTimeout(resolve, 80));
+          }
+          return true;
+        }),
+      { timeout: 15_000 }
+    )
+    .toBe(true);
 const archiveButton = (page: Page) =>
   page.locator('.cinema-toolbar button[aria-haspopup="dialog"]').first();
 
@@ -73,6 +94,7 @@ function collectErrors(page: Page) {
 test.describe('btc-history · core journeys (English)', () => {
   test('should open a shared story link and close it in place', async ({ page }) => {
     await page.goto(`/en${PATH}#story-${LATER}`);
+    await settled(page);
     const dialog = page.locator('dialog.evidence-room[open]');
     await expect(dialog).toBeVisible();
     await expect(page).toHaveTitle(/\| diBoaS$/);
@@ -86,6 +108,7 @@ test.describe('btc-history · core journeys (English)', () => {
     page,
   }) => {
     await page.goto(`/en${PATH}`, { waitUntil: 'networkidle' });
+    await settled(page);
     await page.evaluate(() => ((window as unknown as { __kept: number }).__kept = 1));
     // Only a fetch of this page's own route would mean Next navigated on Back. Next also prefetches the links it sees
     // (header, cookie banner) whenever the router state changes; those are not this journey's concern.
@@ -109,6 +132,7 @@ test.describe('btc-history · core journeys (English)', () => {
 
   test('should step through stories and open and close the current one', async ({ page }) => {
     await page.goto(`/en${PATH}`);
+    await settled(page);
     const first = await title(page).textContent();
     await page.getByRole('button', { name: ui('en').carousel.next }).click();
     await expect(title(page)).not.toHaveText(first ?? '');
@@ -123,6 +147,7 @@ test.describe('btc-history · core journeys (English)', () => {
 
   test('should find a story in the archive and open it', async ({ page }) => {
     await page.goto(`/en${PATH}`);
+    await settled(page);
     await page.locator('.cinema-toolbar button[aria-haspopup="dialog"]').first().click();
     const archive = page.locator('dialog.archive-dialog[open]');
     await expect(archive).toBeVisible();
@@ -139,6 +164,7 @@ test.describe('btc-history · core journeys (English)', () => {
 
   test('should jump to a period', async ({ page }) => {
     await page.goto(`/en${PATH}`);
+    await settled(page);
     const before = await title(page).textContent();
     await page.locator('.period-navigation button').last().click();
     await expect(title(page)).not.toHaveText(before ?? '');
@@ -147,6 +173,7 @@ test.describe('btc-history · core journeys (English)', () => {
   test('should pause motion for readers who prefer reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/en${PATH}`);
+    await settled(page);
     await expect(page.locator('.site.timeline-only')).toHaveClass(/\bpaused\b/);
   });
 
@@ -154,6 +181,7 @@ test.describe('btc-history · core journeys (English)', () => {
     page,
   }) => {
     await page.goto(`/en${PATH}`);
+    await settled(page);
     await markWindow(page);
     await page.locator('.cinema-object.is-current').click();
     await expect(story(page)).toBeVisible();
@@ -199,6 +227,7 @@ test.describe('btc-history · core journeys (English)', () => {
   }) => {
     // The skip link leaves an entry Next has not marked; closing an overlay there must not make Next reload (D-A10b).
     await page.goto(`/en${PATH}`);
+    await settled(page);
     await markWindow(page);
     await page.locator('a[href="#main-content"]').first().focus();
     await page.keyboard.press('Enter');
@@ -222,6 +251,7 @@ test.describe('btc-history · core journeys (English)', () => {
   }) => {
     const errors = collectErrors(page);
     await page.goto(`/en${PATH}`);
+    await settled(page);
     await page.locator('.cinema-object.is-current').click();
     await expect(story(page)).toBeVisible();
     await page.keyboard.press('Escape');
@@ -250,6 +280,7 @@ test.describe('btc-history · core journeys (English)', () => {
         if (r.resourceType() === 'image') imageBytes += (await r.sizes()).responseBodySize;
       });
       await page.goto(`/en${PATH}`, { waitUntil: 'networkidle' });
+      await settled(page);
       const box = await page.evaluate(() => {
         const rect = (s: string) => document.querySelector(s)!.getBoundingClientRect();
         const header = [...document.querySelectorAll('header, nav')].find(
@@ -281,6 +312,7 @@ for (const locale of LOCALES) {
   test(`should serve /${locale}${PATH} in its language, light and accessible`, async ({ page }) => {
     const errors = collectErrors(page);
     const res = await page.goto(`/${locale}${PATH}`);
+    await settled(page);
     expect(res?.status()).toBe(200);
     expect(res?.headers()['content-encoding']).toBeTruthy();
     expect((await res!.request().sizes()).responseBodySize).toBeLessThanOrEqual(
