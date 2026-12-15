@@ -92,6 +92,44 @@ const INJECTED: ReadonlyArray<{ file: string; namespaces: readonly string[] }> =
     file: 'apps/web/src/components/WaitingList/hooks/useWaitlistForm.ts',
     namespaces: ['waitlist'],
   },
+  // btc-history (plan P18): the page's components read interface keys through `text.t`, which
+  // useBtcText scopes to btc-history-ui; story and image keys are full ids built in lib/btc-history/keys.ts.
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/ArchiveDialog.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Carousel.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/ImageCredit.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/IssuanceExplorer.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/PeriodNavigation.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Ruler.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/StoryDialog.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Timeline.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/useBtcText.ts',
+    namespaces: ['btc-history-ui'],
+  },
 ];
 
 interface Key {

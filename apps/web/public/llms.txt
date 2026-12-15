@@ -19,6 +19,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, and the ones its strategies use
 - [Money Tools](https://diboas.com/en/tools): Free calculators
 - [Learn](https://diboas.com/en/learn): The Real Talk series
+- [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
 - [Help](https://diboas.com/en/help): FAQ and support
 - [Security](https://diboas.com/en/security): Security information
 

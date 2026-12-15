@@ -1,0 +1,193 @@
+{
+  "formats": {
+    "dateLocale": "pt-BR",
+    "numberLocale": "pt-BR"
+  },
+  "page": {
+    "title": "Bitcoin: a história humana",
+    "description": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido."
+  },
+  "toolbar": {
+    "brand": "BITCOIN / A HISTÓRIA HUMANA",
+    "periods": "Períodos da linha do tempo",
+    "future": "Futuro",
+    "findStory": "Buscar histórias"
+  },
+  "boundary": {
+    "history": "O REGISTRO HISTÓRICO",
+    "beyond": "ALÉM DO REGISTRO HISTÓRICO",
+    "reviewed": "Revisado em {date}",
+    "milestone": "Regras atuais. Datas de calendário estimadas.",
+    "proposal": "Em discussão. Sem data de ativação."
+  },
+  "status": {
+    "historical": "REGISTRO HISTÓRICO",
+    "developing": "HISTÓRIA · EM ANDAMENTO",
+    "milestone": "ESTIMATIVA · REGRAS ATUAIS",
+    "proposal": "PROPOSTA · SEM DATA DE ATIVAÇÃO"
+  },
+  "carousel": {
+    "readStory": "LER A HISTÓRIA",
+    "readStoryName": "Ler a história: {title}",
+    "readStoryCaptionName": "{caption}. Ler a história",
+    "readStoryCaptionTitleName": "{caption}. Ler a história: {title}",
+    "goTo": "Ir para {year}: {title}",
+    "aiIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
+    "plainEnglish": "LINGUAGEM SIMPLES",
+    "evidenceIncluded": "EVIDÊNCIAS E CONTEXTO INCLUÍDOS",
+    "previous": "História anterior",
+    "next": "Próxima história",
+    "counter": "HISTÓRIA {current} / {total}",
+    "nextTitle": "A seguir: {title}",
+    "end": "As possibilidades continuam em aberto."
+  },
+  "ruler": {
+    "label": "Histórias da linha do tempo",
+    "proposal": "Proposta",
+    "futureJump": "O que vem a seguir"
+  },
+  "meta": {
+    "spacing": "O espaçamento igual marca registros, não o tempo decorrido. Os anos futuros são estimativas. Revisado em {date}.",
+    "motionPaused": "Animação pausada",
+    "pauseMotion": "Pausar animação",
+    "browse": "Navegar por ano ou tema"
+  },
+  "dialog": {
+    "close": "Fechar história",
+    "bar": "{year} / A HISTÓRIA E AS EVIDÊNCIAS",
+    "aiIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
+    "reviewed": "Revisado em {date}",
+    "precision": "As datas mantêm a precisão das evidências.",
+    "developing": "HISTÓRIA EM ANDAMENTO · Conclusões e declarações das empresas podem mudar.",
+    "followEvidence": "Siga as evidências",
+    "sourcesNote": "O resumo do evento se baseia nestas fontes, cujos títulos aparecem em inglês. As explicações sobre a importância do evento são contexto editorial. Uma declaração de empresa ou a lembrança de um participante aparece identificada como tal; nenhuma das duas é uma auditoria independente.",
+    "copyLink": "Copiar link da história",
+    "linkCopied": "Link copiado",
+    "copyError": "Copie o endereço no seu navegador para compartilhar esta história.",
+    "next": "A seguir",
+    "nextName": "A seguir: "
+  },
+  "credit": {
+    "aiGenerated": "Gerado por IA",
+    "originalSource": "Fonte original"
+  },
+  "archive": {
+    "eyebrow": "O ACERVO COMPLETO",
+    "title": "Cada ano tem mais a contar.",
+    "close": "Fechar acervo",
+    "intro": "{historical} histórias do passado · {milestones} marcos futuros · {proposals} propostas sem data. Siga um tema, volte a um ano ou encontre a história por trás de uma manchete.",
+    "paths": "{count} CAMINHOS PARA A HISTÓRIA",
+    "recordType": "Tipo de registro",
+    "allRecords": "Todos os registros",
+    "history": "História",
+    "milestones": "Marcos futuros",
+    "proposals": "Propostas sem data",
+    "searchLabel": "Buscar histórias, pessoas, ideias",
+    "searchPlaceholder": "Buscar histórias, pessoas, ideias…",
+    "year": "Ano",
+    "yearLabel": "Filtrar por ano",
+    "allYears": "Todos os anos",
+    "theme": "Tema",
+    "themeLabel": "Filtrar por tema",
+    "allThemes": "Todos os temas",
+    "count": "{count, plural, =0 {nenhuma história} one {# história} other {# histórias}}",
+    "reset": "Limpar filtros",
+    "emptyTitle": "Nenhuma história encontrada.",
+    "emptyHint": "Tente uma palavra mais ampla ou limpe os filtros de ano e tema.",
+    "end": "Relato histórico revisado em {date}. As datas parciais são intencionais; a ordem dentro de um ano não indica um dia exato. Esta é uma história com curadoria, não um registro exaustivo de todos os acontecimentos."
+  },
+  "years": {
+    "undated": "Sem data"
+  },
+  "issuance": {
+    "eyebrow": "EXPLORE AS REGRAS ATUAIS",
+    "title": "Menos emissão nova. Mais oferta já emitida.",
+    "halvings": "Halvings já ocorridos: {count}",
+    "blockHeight": "ALTURA DO BLOCO",
+    "subsidy": "SUBSÍDIO POR BLOCO",
+    "share": "{percent}% da emissão teórica aproximada de 21 milhões",
+    "cumulative": "{amount} BTC em subsídios previstos, acumulados até este bloco.",
+    "note": "Calculado a partir da regra de subsídio atual, não de dados em tempo real. Inclui subsídios potenciais, não a oferta disponível para gastar. Moedas perdidas e recompensas não reivindicadas não são medidas. Não há previsão de preço."
+  },
+  "headings": {
+    "whyItMatters": "Por que isso importa",
+    "whatTheEvidenceDoesNotProve": "O que as evidências não provam",
+    "whatThisChanged": "O que isso mudou",
+    "howItWorks": "Como funciona",
+    "aCloserHistoricalDetail": "Um detalhe histórico em foco",
+    "aboutThisDate": "Sobre esta data",
+    "whatItMeantForPeople": "O que significou para as pessoas",
+    "rolloutAndLimits": "Implantação e limites",
+    "whatHappenedNext": "O que aconteceu depois",
+    "fromIssuanceToApplication": "Da edição à aplicação",
+    "whyAgreementMatters": "Por que o consenso importa",
+    "howTheIdeaWorks": "Como a ideia funciona",
+    "whyCheckingAMessageIsDifferent": "Por que verificar uma mensagem é diferente",
+    "aSmallToolWithAWiderDebate": "Uma ferramenta pequena num debate maior",
+    "whatThisCouldChangeForPayments": "O que isso poderia mudar nos pagamentos",
+    "whyMaintenanceIsASocialQuestionToo": "Por que a manutenção também é uma questão social",
+    "protectionHasMoreThanOneLayer": "A proteção tem mais de uma camada"
+  },
+  "topics": {
+    "origins": "Origens",
+    "technology": "Tecnologia",
+    "payments": "Pagamentos",
+    "finance": "Finanças",
+    "security": "Segurança",
+    "mining": "Mineração",
+    "culture": "Cultura",
+    "society": "Sociedade",
+    "governance": "Governança",
+    "wallets": "Carteiras",
+    "policy": "Leis e regulação",
+    "custody": "Custódia",
+    "privacy": "Privacidade",
+    "issuance": "Emissão",
+    "proposals": "Propostas"
+  },
+  "paths": {
+    "wallets": {
+      "name": "Carteiras e recuperação",
+      "question": "Quem controla as chaves e o que acontece quando elas se perdem?"
+    },
+    "mining": {
+      "name": "Mineração e energia",
+      "question": "Como um experimento em computadores domésticos virou infraestrutura física?"
+    },
+    "privacy": {
+      "name": "Privacidade e visibilidade",
+      "question": "O que um registro público de pagamentos pode revelar sobre uma pessoa?"
+    },
+    "governance": {
+      "name": "Quem define as regras?",
+      "question": "Como as pessoas podem discordar quando ninguém está no comando?"
+    },
+    "payments": {
+      "name": "Pagamentos na vida real",
+      "question": "O que transforma o acesso técnico em algo que as pessoas escolhem usar?"
+    },
+    "markets": {
+      "name": "Mercados e consequências",
+      "question": "Como uma rede que funciona pode conviver com perdas financeiras?"
+    }
+  },
+  "imageLabels": {
+    "originalDocumentEnlargedDetail": "DOCUMENTO ORIGINAL · DETALHE AMPLIADO",
+    "contextPhotographAthenaBitcoinAtm": "FOTOGRAFIA DE CONTEXTO · CAIXA ELETRÔNICO DA ATHENA BITCOIN",
+    "historicalEquipmentPhotograph": "FOTOGRAFIA HISTÓRICA DE EQUIPAMENTO",
+    "historicalProductPhotograph": "FOTOGRAFIA HISTÓRICA DE PRODUTO",
+    "laterArtworkNotA2011Photograph": "ARTE POSTERIOR · NÃO É UMA FOTOGRAFIA DE 2011",
+    "historicalObjectPhotographedIn2020": "OBJETO HISTÓRICO · FOTOGRAFADO EM 2020",
+    "originalSeizureNotice2013": "AVISO DE APREENSÃO ORIGINAL · 2013",
+    "originalApprovalOrderEnlargedDetail": "DECISÃO DE APROVAÇÃO ORIGINAL · DETALHE AMPLIADO",
+    "aiGeneratedEditorialIllustration": "ILUSTRAÇÃO EDITORIAL GERADA POR IA",
+    "photograph": "FOTOGRAFIA",
+    "documentaryImageContextAndDateBelow": "IMAGEM DOCUMENTAL · CONTEXTO E DATA ABAIXO",
+    "documentaryImage": "IMAGEM DOCUMENTAL",
+    "archivalImage": "IMAGEM DE ARQUIVO",
+    "photographVisualMetaphor": "FOTOGRAFIA · METÁFORA VISUAL",
+    "laterApplicationIllustrativeImage": "APLICAÇÃO POSTERIOR · IMAGEM ILUSTRATIVA",
+    "hardwarePhotographContextAndDateBelow": "FOTOGRAFIA DE HARDWARE · CONTEXTO E DATA ABAIXO",
+    "historicalPhotographInstitutionalContext": "FOTOGRAFIA HISTÓRICA · CONTEXTO INSTITUCIONAL"
+  }
+}

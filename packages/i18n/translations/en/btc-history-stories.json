@@ -1,0 +1,1488 @@
+{
+  "events": {
+    "bitcoin-domain": {
+      "title": "An idea gets an address.",
+      "summary": "The bitcoin.org domain was registered before the whitepaper appeared. A shared web address gave an emerging project a place to publish software and explanations.",
+      "lead": "The bitcoin.org domain was registered before the whitepaper appeared. A shared web address gave an emerging project a place to publish software and explanations.",
+      "date": "2008-08-18",
+      "keywords": "bitcoin domain",
+      "sections": {
+        "whyItMatters": "Open networks still need ordinary infrastructure: websites, maintainers and ways for newcomers to find reliable information. A domain can help people discover a project without controlling its consensus rules.",
+        "whatTheEvidenceDoesNotProve": "A registration date is not proof of a working network, nor does control of a website confer ownership of Bitcoin."
+      }
+    },
+    "a-proposal-not-a-promise": {
+      "title": "A proposal, not a promise.",
+      "summary": "Satoshi Nakamoto shared a paper describing payments without a central payment operator. Its contribution was a way for participants to agree on a transaction history. The paper proposed a system; it could not establish how society would later use it.",
+      "lead": "Satoshi Nakamoto shared a paper describing payments without a central payment operator. Its contribution was a way for participants to agree on a transaction history.",
+      "date": "2008-10-31",
+      "keywords": "a proposal not a promise",
+      "sections": {
+        "whatThisChanged": "A bank normally keeps the account ledger and decides whether a payment can go through. This proposal asked computers to check a shared history instead. It combined cryptographic signatures with proof of work, so changing the accepted history would require substantial computing work.",
+        "howItWorks": "The double-spending problem is about agreeing which spend came first. The proposed chain lets nodes compare competing histories by accumulated proof of work, under explicit assumptions about honest computing power.",
+        "whatTheEvidenceDoesNotProve": "Removing a central bookkeeper did not remove trust from daily life. People would still rely on software, compatible rules and secure keys. The paper is evidence of a proposal, not proof of its later social benefits."
+      }
+    },
+    "the-shared-record-begins": {
+      "title": "The shared record begins.",
+      "summary": "The genesis block marked the beginning of Bitcoin's record. A proposal was becoming software that people could run. Its early history is an opportunity to explain what a block records, who checks it, and why agreement still depends on people using compatible rules.",
+      "lead": "The genesis block marked the beginning of Bitcoin's record. A proposal was becoming software that people could run.",
+      "date": "2009-01-03",
+      "keywords": "the shared record begins",
+      "sections": {
+        "whatThisChanged": "A block groups transactions into a record linked to an earlier block. The first block has no predecessor. Later participants could start from this shared beginning and check the history themselves.",
+        "howItWorks": "Later blocks commit to earlier ones. The genesis coinbase output is exceptional: the original implementation does not make its 50 BTC spendable. A recorded subsidy is therefore not always equivalent to spendable coins.",
+        "aCloserHistoricalDetail": "The first block includes a Times headline about a second bank bailout. The recorded text connects the artifact to its historical moment; it does not establish all of Satoshi's motives. The block timestamp is a field in the record, not an independently measured wall-clock observation.",
+        "whatTheEvidenceDoesNotProve": "Nodes check whether blocks follow the rules. Miners compete to propose blocks using proof of work. Those roles are different: computing power does not make an invalid payment acceptable to a node that rejects it."
+      }
+    },
+    "cpu": {
+      "title": "An ordinary computer could join.",
+      "summary": "The first release announcement invites people to run experimental software, connect to peers and generate coins on a typical PC. Network participation and mining initially live in the same small software distribution. The author warns that the software is alpha and experimental.",
+      "lead": "The first release announcement invites people to run experimental software, connect to peers and generate coins on a typical PC. Network participation and mining initially live in the same small software distribution.",
+      "date": "8 January 2009",
+      "keywords": "cpu",
+      "sections": {
+        "howItWorks": "A CPU can perform the required hashes, but a successful block must still meet the network target. Difficulty adjusts as competition changes; the announcement's claim describes the early network, not present-day mining.",
+        "whatTheEvidenceDoesNotProve": "The early announcement described a small experimental network. It was not a lasting promise that a normal computer would remain competitive. Specialised equipment later changed the practical costs of participating as a miner."
+      }
+    },
+    "a-payment-between-two-people": {
+      "title": "A payment between two people.",
+      "summary": "Hal Finney later recalled receiving ten bitcoin from Satoshi as a test. This was an early demonstration of a transfer between participants, not a purchase or evidence of a functioning mass market. Testing and bug reports were part of the network's beginning.",
+      "lead": "Hal Finney later recalled receiving ten bitcoin from Satoshi as a test. This was an early demonstration of a transfer between participants, not a purchase or evidence of a functioning mass market.",
+      "date": "12 January 2009",
+      "keywords": "a payment between two people",
+      "sections": {
+        "whatThisChanged": "For a payment to matter, someone other than its creator must be able to receive and check it. Finney's recollection makes that early experiment personal: a second participant ran the software and helped test it.",
+        "howItWorks": "A payment spends earlier outputs and creates new ones. The record is not an account balance moving between named bank accounts; names are historical attribution supplied by testimony, not fields in the blockchain.",
+        "whatTheEvidenceDoesNotProve": "Block 170 records the transfer on 12 January 2009. Finney's later recollection supplies the personal attribution: names are not recorded in the transaction. A successful test was not evidence of a mass market."
+      }
+    },
+    "new-liberty-standard": {
+      "title": "Someone has to name a price.",
+      "summary": "New Liberty Standard published early exchange quotations and described a method based on electricity costs and coins generated. Pricing was a human arrangement before there was a deep market.",
+      "lead": "New Liberty Standard published early exchange quotations and described a method based on electricity costs and coins generated. Pricing was a human arrangement before there was a deep market.",
+      "date": "5 October 2009 · first published quotation",
+      "keywords": "new liberty standard",
+      "sections": {
+        "whyItMatters": "A quotation creates a possible meeting point for a buyer and seller. It does not create liquidity: someone still has to agree to trade at that rate.",
+        "whatTheEvidenceDoesNotProve": "Archived records do not justify treating one quotation as a universal market price. The date is that of the first published rate, not of a verified first trade.",
+        "aboutThisDate": "An archived copy of the service's 2009 exchange-rate page lists daily quotations beginning on 5 October 2009, at $1.00 = 1,309.03 BTC. This entry uses that first listed quotation; it does not claim that anyone traded at that rate on that day."
+      }
+    },
+    "bitcoin-market": {
+      "title": "A market needs a counterparty.",
+      "summary": "Bitcoin Market brings buyers and sellers together in a dedicated trading venue. A network that records payments does not itself set a dollar price. People need a separate place or arrangement to agree on an exchange rate.",
+      "lead": "Bitcoin Market brings buyers and sellers together in a dedicated trading venue. A network that records payments does not itself set a dollar price.",
+      "date": "17 March 2010",
+      "keywords": "bitcoin market",
+      "sections": {
+        "howItWorks": "Lists of offers to buy and sell help participants discover a price. But paying with ordinary money, storing customers' funds and resolving disputes remain tasks for people and businesses. Those responsibilities are not automatically handled by Bitcoin's transaction rules.",
+        "whatTheEvidenceDoesNotProve": "March identifies documented operation, not the January proposal. Earlier informal exchange services existed; this is not a claim that Bitcoin previously had no economic value.",
+        "aboutThisDate": "On 17 March, operator dwdollar reported the first trade on Bitcoin Market in the original forum thread. This is a first trade on that service, not the first exchange of bitcoin anywhere."
+      }
+    },
+    "two-pizzas-one-agreement": {
+      "title": "Two pizzas, one agreement.",
+      "summary": "Laszlo Hanyecz reported exchanging 10,000 bitcoin for two pizzas arranged by another forum participant. The important step was social: two people agreed to exchange something digital for something useful. The restaurant itself did not need to accept bitcoin.",
+      "lead": "Laszlo Hanyecz reported exchanging 10,000 bitcoin for two pizzas arranged by another forum participant. The important step was social: two people agreed to exchange something digital for something useful.",
+      "date": "2010-05-22",
+      "keywords": "two pizzas one agreement",
+      "sections": {
+        "whatThisChanged": "The memorable part is the agreement, not a calculation of what those coins might be worth today. Someone wanted food; someone else was willing to arrange it in exchange for a new kind of digital asset.",
+        "howItWorks": "Bitcoin supplies payment settlement, not delivery or consumer protection. The arrangement still depends on people coordinating the order and trusting that the promised goods will arrive.",
+        "aCloserHistoricalDetail": "Laszlo Hanyecz posted his offer on 18 May and reported the completed arrangement on 22 May 2010. Another participant arranged the pizzas. This does not mean the pizza company accepted bitcoin, and it was not the first transfer on the Bitcoin network.",
+        "whatTheEvidenceDoesNotProve": "The forum thread is a participant's record of the exchange. It does not show that the pizza restaurant accepted bitcoin directly. Everyday acceptance would require many more people to find the arrangement convenient and repeat it."
+      }
+    },
+    "the-rules-needed-a-repair": {
+      "title": "The rules needed a repair.",
+      "summary": "An arithmetic bug allowed an invalid transaction with an enormous output total to enter the early chain. Developers released a fix and participants coordinated an upgrade. The episode shows why a monetary rule also depends on software implementing it correctly.",
+      "lead": "An arithmetic bug allowed an invalid transaction with an enormous output total to enter the early chain. Developers released a fix and participants coordinated an upgrade.",
+      "date": "2010-08-15",
+      "keywords": "the rules needed a repair",
+      "sections": {
+        "whatThisChanged": "Software must turn a rule such as limited issuance into checks that actually work. An arithmetic error can defeat that intention. Repairing this incident required people to distribute a fix and adopt it.",
+        "howItWorks": "Implementation errors can violate intended monetary rules. Recovery depends on software changes and people agreeing which history to extend.",
+        "whatTheEvidenceDoesNotProve": "This was a problem in early transaction validation, not a theft from an exchange account. Keeping those categories separate helps readers understand which safeguards failed and who was in a position to respond."
+      }
+    },
+    "cuda": {
+      "title": "Graphics processors join the work.",
+      "summary": "puddinpop announces the release of CUDA-client code after a contribution from jgarzik. The thread documents an open-source route into GPU mining, with discussions about licensing, performance and access to the implementation.",
+      "lead": "puddinpop announces the release of CUDA-client code after a contribution from jgarzik. The thread documents an open-source route into GPU mining, with discussions about licensing, performance and access to the implementation.",
+      "date": "18 September 2010",
+      "keywords": "cuda",
+      "sections": {
+        "howItWorks": "GPUs can run many similar computations in parallel. Bitcoin hashing fits that style of work, allowing graphics hardware to compete with general-purpose CPUs. This story does not claim this post was the first private use of a GPU.",
+        "whatTheEvidenceDoesNotProve": "The transition was both technical and economic. Faster hardware changed who could compete, while open code spread access to the method. Public release dates are easier to document than private experiments."
+      }
+    },
+    "logo": {
+      "title": "An open symbol travels.",
+      "summary": "A forum contributor publishes a new Bitcoin graphic: a tilted B inside an orange circle. A recognizable visual identity develops through community reuse rather than a central brand authority.",
+      "lead": "A forum contributor publishes a new Bitcoin graphic: a tilted B inside an orange circle. A recognizable visual identity develops through community reuse rather than a central brand authority.",
+      "date": "1 November 2010",
+      "keywords": "logo",
+      "sections": {
+        "howItWorks": "A shared symbol helps a technical project move across websites, software and physical objects.",
+        "whatTheEvidenceDoesNotProve": "The mark is one influential design, not the beginning of all Bitcoin imagery or evidence that one designer owns the network."
+      }
+    },
+    "mining-becomes-teamwork": {
+      "title": "Mining becomes teamwork.",
+      "summary": "Early mining-pool discussions explored sharing computing work and rewards. Cooperation could make payouts less unpredictable for small miners. It also introduced pool operators as important coordinators, opening a lasting question about where influence sits in a supposedly decentralised network.",
+      "lead": "Early mining-pool discussions explored sharing computing work and rewards. Cooperation could make payouts less unpredictable for small miners.",
+      "date": "27 November 2010",
+      "keywords": "mining becomes teamwork",
+      "sections": {
+        "whatThisChanged": "Mining alone can mean long waits between rewards. A pool combines work and distributes proceeds according to its arrangements, reducing the unpredictability for participating miners.",
+        "howItWorks": "A pool measures contributed work using easier partial proofs, often called shares. Finding shares is not the same as finding network-valid blocks; it is a way to account for participation.",
+        "whatTheEvidenceDoesNotProve": "Pooling also creates a coordination point. The operator's role, individual miners' equipment and the ability to change pools are different kinds of influence. A count of pools is not a count of independent machine owners.",
+        "aboutThisDate": "This date marks the original pooled-mining discussion. Development and operation continued through December; the date does not compress that process into one day."
+      }
+    },
+    "an-open-network-meets-an-illegal-market": {
+      "title": "An open network meets an illegal market.",
+      "summary": "Silk Road began operating in 2011 and used bitcoin for transactions. The case made unlawful use an unavoidable part of Bitcoin's public story. It also creates a question that applies beyond this marketplace: what can an open network prevent, and what must institutions investigate?",
+      "lead": "Silk Road began operating in 2011 and used bitcoin for transactions. The case made unlawful use an unavoidable part of Bitcoin's public story.",
+      "date": "Around January 2011",
+      "keywords": "an open network meets an illegal market",
+      "sections": {
+        "whatThisChanged": "An open payment network does not ask each sender to prove that a purchase is lawful. That can widen access, but it also means the network itself does not serve as a marketplace police force.",
+        "howItWorks": "Public-ledger payments and pseudonymous accounts are not the same as untraceable transactions. Investigations connect digital records to people and services.",
+        "whatTheEvidenceDoesNotProve": "Silk Road made this tension highly visible. Its use of bitcoin cannot establish what all other users were doing. The later shutdown and tracing cases show why payment records and ordinary investigations belong in the same story.",
+        "aboutThisDate": "The indictment places the creation of Silk Road approximately in January 2011. The month-end sorting key is only a display convention, not a claimed opening day."
+      }
+    },
+    "dollar-parity": {
+      "title": "One dollar becomes a headline.",
+      "summary": "A brief exchange parity with the US dollar becomes news in the early technical community. The discussion captures enthusiasm, skepticism and arguments about whether a nominal price says anything about monetary usefulness.",
+      "lead": "A brief exchange parity with the US dollar becomes news in the early technical community. The discussion captures enthusiasm, skepticism and arguments about whether a nominal price says anything about monetary usefulness.",
+      "date": "February 2011",
+      "keywords": "dollar parity",
+      "sections": {
+        "howItWorks": "Markets give Bitcoin an increasingly public reference price, while liquidity remains limited.",
+        "whatTheEvidenceDoesNotProve": "A Bitcoin forum thread celebrates parity on 9 February; Slashdot discusses it on 10 February. These reports support February dating but do not independently establish the first executed trade at exactly one US dollar. Parity was a nominal market milestone, not economic equivalence to the dollar."
+      }
+    },
+    "satoshi-stepback": {
+      "title": "The creator steps back.",
+      "summary": "Asked about returning to the community, Satoshi tells Mike Hearn that other interests now occupy their time and that the project is in good hands with Gavin and everyone. Maintenance continues without its creator's regular public participation.",
+      "lead": "Asked about returning to the community, Satoshi tells Mike Hearn that other interests now occupy their time and that the project is in good hands with Gavin and everyone. Maintenance continues without its creator's regular public participation.",
+      "date": "23 April 2011",
+      "keywords": "satoshi stepback",
+      "sections": {
+        "howItWorks": "A project can outlive a founder because software, discussion and validation do not require that person's permission.",
+        "whatItMeantForPeople": "For contributors, the work could no longer depend on waiting for the creator to settle every question. The source email is a useful human moment in a longer handover of work. It does not mean one successor became the owner of Bitcoin: maintaining software and controlling the network are different roles.",
+        "whatTheEvidenceDoesNotProve": "This is documented withdrawal, not a transfer of ownership of Bitcoin. The December 2010 forum post was technical, not a retirement announcement; this email is not claimed as the last communication to anyone."
+      }
+    },
+    "fpga": {
+      "title": "Reconfigure the silicon.",
+      "summary": "Developers announce mining software for programmable chips called FPGAs. These devices could be configured for specialised calculations, occupying a middle ground between graphics cards and chips permanently designed for mining. The public thread records an engineering community adapting different boards.",
+      "lead": "Developers announce mining software for programmable chips called FPGAs. These devices could be configured for specialised calculations, occupying a middle ground between graphics cards and chips permanently designed for mining.",
+      "date": "20 May 2011",
+      "keywords": "fpga",
+      "sections": {
+        "howItWorks": "A configurable chip still needs a circuit board, power and cooling. Engineers balance speed, electricity use and the amount of circuitry available. The historical photograph below shows those physical requirements; it cannot establish performance or operating costs by itself.",
+        "whatTheEvidenceDoesNotProve": "The thread's signed release note says May 19 while the forum post is dated May 20. This story uses the forum announcement date. Later edits and benchmark numbers should not be mistaken for launch specifications."
+      }
+    },
+    "wikileaks": {
+      "title": "Donations find another route.",
+      "summary": "After major payment firms restrict donations, WikiLeaks begins accepting Bitcoin. The episode makes financial access, political pressure and payment censorship concrete questions for the young network.",
+      "lead": "After major payment firms restrict donations, WikiLeaks begins accepting Bitcoin. The episode makes financial access, political pressure and payment censorship concrete questions for the young network.",
+      "date": "14 June 2011",
+      "keywords": "wikileaks",
+      "sections": {
+        "howItWorks": "A Bitcoin address can receive transfers without an account at the payment companies imposing the blockade. Turning funds into local money can still require intermediaries.",
+        "whatTheEvidenceDoesNotProve": "The original WikiLeaks announcement dates this acceptance notice to 14 June. Bitcoin donations are not inherently anonymous, and the announcement does not establish immunity from law or every form of censorship."
+      }
+    },
+    "bip-process": {
+      "title": "A proposal gets a public record.",
+      "summary": "BIP 1 described a process for documenting Bitcoin improvement proposals. Its current record gives an assignment date of 19 September 2011.",
+      "lead": "BIP 1 described a process for documenting Bitcoin improvement proposals. Its current record gives an assignment date of 19 September 2011.",
+      "date": "2011-09-19",
+      "keywords": "bip process",
+      "sections": {
+        "whyItMatters": "Written proposals let people inspect a design, discuss objections and follow revisions. This helps an open project coordinate without giving a single editor the power to change everyone's rules.",
+        "whatTheEvidenceDoesNotProve": "A BIP number is not approval. Publication, implementation and adoption are distinct steps. The process itself has also been revised; BIP 1 was superseded."
+      }
+    },
+    "electrum": {
+      "title": "A wallet without the whole chain.",
+      "summary": "Thomas Voegtlin announces Electrum, an alternative Bitcoin client. Lightweight wallets make participation more accessible while changing how users obtain and verify information about transactions.",
+      "lead": "Thomas Voegtlin announces Electrum, an alternative Bitcoin client. Lightweight wallets make participation more accessible while changing how users obtain and verify information about transactions.",
+      "date": "5 November 2011",
+      "keywords": "electrum",
+      "sections": {
+        "howItWorks": "Keys can remain on the user's device while remote servers supply blockchain information. Convenience brings privacy and verification trade-offs.",
+        "whatTheEvidenceDoesNotProve": "The original thread was edited in 2012 and 2013. Its later feature list must not be presented as a complete specification of the November 2011 release."
+      }
+    },
+    "bip32": {
+      "title": "A tree of keys from one seed.",
+      "summary": "BIP 32 describes how a wallet can derive a whole family of keys from one starting secret, called a seed. Instead of separately backing up every new key, a compatible wallet can recreate the family from that starting point.",
+      "lead": "BIP 32 describes how a wallet can derive a whole family of keys from one starting secret, called a seed. Instead of separately backing up every new key, a compatible wallet can recreate the family from that starting point.",
+      "date": "11 February 2012",
+      "keywords": "bip32",
+      "sections": {
+        "howItWorks": "Some information can be shared to watch incoming payments or generate receiving addresses without giving permission to spend. Sharing it can still reveal connections between transactions. A backup that controls spending and a tool that only watches a wallet are different things.",
+        "whatTheEvidenceDoesNotProve": "This date identifies the proposal's assignment, not universal wallet adoption. A leaked seed remains dangerous, and an extended public key can expose sensitive transaction relationships."
+      }
+    },
+    "p2sh": {
+      "title": "An address can commit to a script.",
+      "summary": "Pay to Script Hash makes it easier to pay someone whose wallet has special spending conditions. The sender can use a short address instead of handling the full set of conditions, such as requiring more than one person to approve a later payment.",
+      "lead": "Pay to Script Hash makes it easier to pay someone whose wallet has special spending conditions. The sender can use a short address instead of handling the full set of conditions, such as requiring more than one person to approve a later payment.",
+      "date": "1 April 2012",
+      "keywords": "p2sh",
+      "sections": {
+        "howItWorks": "When the recipient later spends the funds, the wallet reveals the conditions and proves that they match the earlier commitment. It must also satisfy them. This separates the simple act of paying an address from the more complex arrangements for spending what it receives.",
+        "whatTheEvidenceDoesNotProve": "The specification discusses controversy over the design and deployment. Technical changes have trade-offs and adoption processes; they are not simply features switched on by a company."
+      }
+    },
+    "bitcoin-foundation": {
+      "title": "An organisation cannot own the rules.",
+      "summary": "Gavin Andresen announced the Bitcoin Foundation on 27 September 2012. It aimed to support and promote the open-source project.",
+      "lead": "Gavin Andresen announced the Bitcoin Foundation on 27 September 2012. It aimed to support and promote the open-source project.",
+      "date": "2012-09-27",
+      "keywords": "bitcoin foundation",
+      "sections": {
+        "whyItMatters": "Funding, public communication and developer support require coordination. An organisation can help with those tasks while raising questions about who represents users and whose priorities receive resources.",
+        "whatTheEvidenceDoesNotProve": "The Foundation was not Bitcoin's government. Its announcement did not give it authority to compel independent users or nodes to adopt software."
+      }
+    },
+    "another-way-to-pay-for-publishing": {
+      "title": "Another way to pay for publishing.",
+      "summary": "WordPress.com announced bitcoin payments for upgrades, citing barriers in traditional payment networks. It was a concrete attempt to widen access to an online service. The announcement established availability at that time, not how many people used it or whether it remained available.",
+      "lead": "WordPress.com announced bitcoin payments for upgrades, citing barriers in traditional payment networks. It was a concrete attempt to widen access to an online service.",
+      "date": "2012-11-15",
+      "keywords": "another way to pay for publishing",
+      "sections": {
+        "whatThisChanged": "For a publishing platform, accepting another payment method can be a way to reach customers who cannot use its usual options. The human question is whether someone previously excluded can complete a useful purchase.",
+        "whatTheEvidenceDoesNotProve": "WordPress's announcement explains its decision at that moment. Availability alone does not tell us how often customers used the method, whether it reduced total costs, or whether the company continued offering it."
+      }
+    },
+    "new-issuance-is-cut-in-half": {
+      "title": "New issuance is cut in half.",
+      "summary": "At block 210,000, the subsidy fell from 50 to 25 bitcoin per block. The first halving demonstrated a scheduled change in new issuance. It did not cut existing balances, and it did not guarantee a price increase.",
+      "lead": "At block 210,000, the subsidy fell from 50 to 25 bitcoin per block. The first halving demonstrated a scheduled change in new issuance.",
+      "date": "2012-11-28",
+      "keywords": "new issuance is cut in half",
+      "sections": {
+        "whatThisChanged": "Miners can receive two different kinds of income: a subsidy created with a block and fees attached to included transactions. A halving reduces the subsidy under the existing schedule; it does not halve someone's wallet balance.",
+        "howItWorks": "The subsidy is only one part of a miner's block revenue: transaction fees are additional. Halvings are determined by block height, not an exact four-year calendar or a price trigger.",
+        "whatTheEvidenceDoesNotProve": "Predictable issuance is a rule about supply. Purchasing power also depends on demand and the wider economy. The schedule cannot promise that a household will preserve its savings or that a miner will remain profitable."
+      }
+    },
+    "specialised-machines-enter-the-story": {
+      "title": "Specialised machines enter the story.",
+      "summary": "Avalon's founder described shipping dedicated mining hardware in January 2013. Machines built for this one task changed the practical conditions for competing as a miner. The history of mining is also a history of equipment, capital, electricity and access.",
+      "lead": "Avalon's founder described shipping dedicated mining hardware in January 2013. Machines built for this one task changed the practical conditions for competing as a miner.",
+      "date": "2013-01",
+      "keywords": "specialised machines enter the story",
+      "sections": {
+        "whatThisChanged": "An ASIC is a chip designed for a particular job. In mining, specialised equipment changed the practical competition from running general-purpose computers toward obtaining suitable machines and electricity.",
+        "howItWorks": "An application-specific integrated circuit fixes the relevant computation into silicon. Efficiency gains can be substantial, but this story deliberately avoids mixing specifications from different Avalon batches or later models.",
+        "whatTheEvidenceDoesNotProve": "Open participation in software does not mean equal access to capital or infrastructure. The source here is a news report built on a manufacturer's account of shipments, not a census of how every miner operated.",
+        "aboutThisDate": "January identifies the early Avalon shipment period. A 23 January 2013 article that includes a founder interview reports dispatch on 19 January; dispatch and delivery to a customer are different events. An exact delivery day is not asserted."
+      }
+    },
+    "two-versions-disagree": {
+      "title": "Two versions disagree.",
+      "summary": "A software compatibility problem split the network's transaction history temporarily. Developers, mining pools and services coordinated a response, including rolling miners back to an older version. Agreement was restored through both code and human decisions.",
+      "lead": "A software compatibility problem split the network's transaction history temporarily. Developers, mining pools and services coordinated a response, including rolling miners back to an older version.",
+      "date": "2013-03-11/12",
+      "keywords": "two versions disagree",
+      "sections": {
+        "whatThisChanged": "Computers running different versions temporarily disagreed about which history they could accept. A shared ledger is useful only when participants can converge on the same valid record.",
+        "howItWorks": "Consensus compatibility involves implementation behavior as well as written rules. Emergency coordination has visible social and economic participants.",
+        "whatTheEvidenceDoesNotProve": "The post-mortem describes coordination, a rollback and a double spend during the incident. That record is more informative than a claim that the system has always worked without interruption. Compatibility and emergency response are part of its history."
+      }
+    },
+    "rules-reach-the-gateways": {
+      "title": "Rules reach the gateways.",
+      "summary": "US FinCEN guidance distinguished people using virtual currency from businesses exchanging or transmitting it. An open payment network did not remove obligations from the companies connecting it to ordinary money. The boundary between a protocol and a service became important.",
+      "lead": "US FinCEN guidance distinguished people using virtual currency from businesses exchanging or transmitting it. An open payment network did not remove obligations from the companies connecting it to ordinary money.",
+      "date": "2013-03-18",
+      "keywords": "rules reach the gateways",
+      "sections": {
+        "whatThisChanged": "Someone paying for an item and a business exchanging money for customers have different roles. FinCEN's guidance made those distinctions central to the US treatment of virtual-currency activity.",
+        "howItWorks": "The classification turns on activities, not whether a system has a central server. Transmitting value for others can create obligations even when the underlying currency is decentralized.",
+        "whatTheEvidenceDoesNotProve": "A protocol can remain open while its gateways face legal duties. This was US guidance for particular activities, not a worldwide rule and not a statement that every person using bitcoin became a money transmitter."
+      }
+    },
+    "bitcoin-savings-trust": {
+      "title": "A Bitcoin balance can hide an old fraud.",
+      "summary": "The SEC brings a case against Bitcoin Savings and Trust, alleging that promised returns were funded with later investors' deposits rather than genuine trading profits.",
+      "lead": "The SEC brings a case against Bitcoin Savings and Trust, alleging that promised returns were funded with later investors' deposits rather than genuine trading profits.",
+      "date": "23 July 2013",
+      "keywords": "bitcoin savings trust",
+      "sections": {
+        "howItWorks": "A scheme denominated in bitcoin can reproduce familiar investment fraud. Network settlement does not verify a promoter's business model or liabilities.",
+        "whatTheEvidenceDoesNotProve": "The object is the 2013 charging document: allegations are identified as such, not silently treated as findings on that date. The story does not repeat promotional return promises as opportunities."
+      }
+    },
+    "coinjoin": {
+      "title": "Privacy becomes a coordination problem.",
+      "summary": "A public proposal describes people combining their payments into one transaction. This makes it harder for an outside observer to assume that every input belongs to the same person. It changes how a transaction is assembled, without changing Bitcoin's shared validation rules.",
+      "lead": "A public proposal describes people combining their payments into one transaction. This makes it harder for an outside observer to assume that every input belongs to the same person.",
+      "date": "22 August 2013",
+      "keywords": "coinjoin",
+      "sections": {
+        "howItWorks": "Imagine several people paying together, rather than each leaving a separate, easily matched receipt. The visible record becomes harder to interpret, but amounts, coordination and later spending may still reveal connections. Privacy depends on how the tool is used, not simply on its name.",
+        "whatItMeantForPeople": "People can have ordinary reasons to avoid publishing their financial relationships: a salary, a donation, a business supplier or a personal purchase. A public ledger makes that question difficult. The proposal offers one way to make certain inferences less reliable, while leaving a visible transaction history and other possible sources of identification.",
+        "whatTheEvidenceDoesNotProve": "CoinJoin does not guarantee anonymity or erase public transaction history. Different implementations introduce different coordinator and operational risks."
+      }
+    },
+    "bip39": {
+      "title": "A backup becomes a set of words.",
+      "summary": "A wallet backup becomes a list of words. BIP 39 describes how software turns randomly generated information into a recovery phrase and uses it to recreate a wallet's secret keys. That makes backup less dependent on keeping one particular device working.",
+      "lead": "A wallet backup becomes a list of words. BIP 39 describes how software turns randomly generated information into a recovery phrase and uses it to recreate a wallet's secret keys.",
+      "date": "10 September 2013",
+      "keywords": "bip39",
+      "sections": {
+        "howItWorks": "Someone who loses a device may be able to restore access with the recovery information. Someone else who obtains that information may also be able to spend the funds. The readable words make the process easier to handle, but do not make the secret less powerful.",
+        "whatItMeantForPeople": "A family can face a practical problem after a device breaks or its owner dies: where is the recovery information, and who understands what it does? The design makes a backup portable, while making its protection and careful handling central to self-custody. A familiar-looking list of words carries unfamiliar responsibility.",
+        "whatTheEvidenceDoesNotProve": "A mnemonic is not a safe invitation to invent a memorable sentence. BIP 39 is an application convention, not a consensus rule or a format used by every wallet."
+      }
+    },
+    "a-marketplace-is-shut-down": {
+      "title": "A marketplace is shut down.",
+      "summary": "US authorities closed Silk Road and arrested its operator. The episode showed that using bitcoin did not place a business outside investigation or law enforcement. The later conviction belongs to 2015, rather than being folded into the date of the shutdown.",
+      "lead": "US authorities closed Silk Road and arrested its operator. The episode showed that using bitcoin did not place a business outside investigation or law enforcement.",
+      "date": "2013-10",
+      "keywords": "a marketplace is shut down",
+      "sections": {
+        "whatThisChanged": "An online marketplace still has operators, infrastructure and connections to the wider world. Using a digital payment network did not remove those points of investigation.",
+        "whatTheEvidenceDoesNotProve": "The shutdown and arrest belong to 2013; the later conviction belongs to a different date. This timeline does not turn an allegation into a conviction or use an old case summary to describe anyone's present legal status."
+      }
+    },
+    "china-2013": {
+      "title": "Banks face a new boundary.",
+      "summary": "Chinese authorities restrict financial institutions' involvement with Bitcoin while allowing individuals to trade at their own risk. The announcement begins a longer, changing relationship between Bitcoin and Chinese state policy.",
+      "lead": "Chinese authorities restrict financial institutions' involvement with Bitcoin while allowing individuals to trade at their own risk. The announcement begins a longer, changing relationship between Bitcoin and Chinese state policy.",
+      "date": "5 December 2013",
+      "keywords": "china 2013",
+      "sections": {
+        "howItWorks": "Restrictions on banking access can reshape exchange markets without changing the peer-to-peer protocol.",
+        "whatTheEvidenceDoesNotProve": "This was not a December 2013 ban on every private holding or transaction. Later exchange, mining and trading restrictions belong to separate episodes.",
+        "aboutThisDate": "5 December is the public announcement. The joint instrument was dated 3 December 2013."
+      }
+    },
+    "hodl": {
+      "title": "A typo becomes a shared language.",
+      "summary": "A volatile market day produces a rambling forum post whose misspelling becomes a durable community expression. HODL travels from a personal admission into slogans, jokes and identity.",
+      "lead": "A volatile market day produces a rambling forum post whose misspelling becomes a durable community expression. HODL travels from a personal admission into slogans, jokes and identity.",
+      "date": "18 December 2013",
+      "keywords": "hodl",
+      "sections": {
+        "howItWorks": "Bitcoin's culture develops through ordinary participants, not only papers, exchanges and code releases.",
+        "whatTheEvidenceDoesNotProve": "The story records language and belonging. It does not endorse holding an asset regardless of circumstances or treat a meme as an investment strategy."
+      }
+    },
+    "merchant-adoption": {
+      "title": "Bitcoin reaches the checkout.",
+      "summary": "Overstock announces that customers can pay with Bitcoin, with Coinbase processing and converting payments into dollars. Later that year, Microsoft documents a more limited digital-account funding option through BitPay.",
+      "lead": "Overstock announces that customers can pay with Bitcoin, with Coinbase processing and converting payments into dollars. Later that year, Microsoft documents a more limited digital-account funding option through BitPay.",
+      "date": "9 January 2014",
+      "keywords": "merchant adoption",
+      "sections": {
+        "howItWorks": "Commercial acceptance can spread through payment processors without merchants retaining bitcoin or operating their own nodes.",
+        "whatItMeantForPeople": "At checkout, a customer could choose bitcoin while the merchant received ordinary money through a processor. That arrangement could widen payment choice without making the retailer a long-term bitcoin holder. To assess adoption, we need to distinguish a button becoming available from customers repeatedly choosing to use it.",
+        "whatTheEvidenceDoesNotProve": "The announcements do not establish that either company was the first retailer to accept bitcoin. Microsoft's December documentation concerned selected digital purchases, initially in the US. Neither launch establishes present-day availability or how often customers used it.",
+        "aboutThisDate": "Overstock's announcement was on 9 January. Microsoft's separate, limited digital-account funding announcement through BitPay followed on 11 December 2014."
+      }
+    },
+    "when-an-exchange-fails-users-wait": {
+      "title": "When an exchange fails, users wait.",
+      "summary": "Mt. Gox's collapse became a defining custody crisis. Users depended on a company to safeguard assets and provide withdrawals. Years of investigation and rehabilitation followed. A functioning Bitcoin network could not automatically return assets missing from an exchange.",
+      "lead": "Mt. Gox's collapse became a defining custody crisis. Users depended on a company to safeguard assets and provide withdrawals.",
+      "date": "28 February 2014",
+      "keywords": "when an exchange fails users wait",
+      "sections": {
+        "whatThisChanged": "A customer may see a balance on a screen without controlling the keys to the underlying assets. If the business fails, withdrawing can become a matter for administrators, courts and a lengthy recovery process.",
+        "howItWorks": "An exchange's internal balances are promises recorded in its own systems, not necessarily individually controlled on-chain outputs. Bitcoin consensus cannot compel a custodian to honor its liabilities or keep correct accounts.",
+        "whatTheEvidenceDoesNotProve": "Mt. Gox makes the distinction tangible: the network could continue running while customers could not access what they believed they owned. Repayments began years later; that later step deserves its own place in the record."
+      }
+    },
+    "spending-can-create-paperwork": {
+      "title": "Spending can create paperwork.",
+      "summary": "US tax guidance treated convertible virtual currency as property for federal tax purposes. Paying with it could therefore involve records and tax consequences. The practical experience of digital money depends on local institutions as well as software.",
+      "lead": "US tax guidance treated convertible virtual currency as property for federal tax purposes. Paying with it could therefore involve records and tax consequences.",
+      "date": "25 March 2014",
+      "keywords": "spending can create paperwork",
+      "sections": {
+        "whatThisChanged": "Treating an asset as property changes the experience of spending it. A purchase may require records of acquisition and disposal, even if the payment itself takes only a few steps in a wallet.",
+        "howItWorks": "Legal classification affects records, wages, gains and losses without altering the transaction format.",
+        "whatTheEvidenceDoesNotProve": "This entry describes historical US federal guidance. It is not a universal tax rule. The broader lesson is practical: a convenient payment interface cannot remove the legal recordkeeping that may surround a transaction."
+      }
+    },
+    "ghash": {
+      "title": "Can an open network concentrate power?",
+      "summary": "Contemporary observers reported GHash.IO briefly accounting for more than half of observed block production. The episode turned concerns about mining concentration into a public controversy.",
+      "lead": "Contemporary observers reported GHash.IO briefly accounting for more than half of observed block production. The episode turned concerns about mining concentration into a public controversy.",
+      "date": "June 2014",
+      "keywords": "ghash",
+      "sections": {
+        "howItWorks": "A pool coordinates many miners; concentrated block production can enable censorship or competing spends even when participants can move their equipment elsewhere.",
+        "whatItMeantForPeople": "Small miners may join a pool to receive less unpredictable payouts. That individually useful choice can produce concentrated coordination at the network level. The episode makes an important tension visible: a service that helps individual participants can also become a point of influence. Moving equipment between pools and independently checking blocks are different safeguards.",
+        "whatTheEvidenceDoesNotProve": "Contemporary reporting and the pool's response establish the controversy, not an independently reconstructed hash-rate measurement here. A share of blocks over a short window is not permanent ownership of mining power. No attack is established by these sources, and majority hashing does not provide other people's private keys."
+      }
+    },
+    "keys-get-a-separate-device": {
+      "title": "Keys get a separate device.",
+      "summary": "Trezor launched its Model One hardware wallet. Dedicated signing devices offered another way to protect private keys. They changed the tools available for self-custody, while leaving users responsible for backups, recovery information and careful transaction approval.",
+      "lead": "Trezor launched its Model One hardware wallet. Dedicated signing devices offered another way to protect private keys.",
+      "date": "2014-07-29",
+      "keywords": "keys get a separate device",
+      "sections": {
+        "whatThisChanged": "A hardware wallet is a signing tool, not a box containing digital coins. Its purpose is to keep secret keys separate from a general-purpose computer while allowing the user to approve a transaction.",
+        "howItWorks": "Keeping keys apart from a networked computer reduces some attack paths; users still need to verify destinations and protect recovery material.",
+        "whatTheEvidenceDoesNotProve": "A device does not remove the need for recovery information or careful checking. Losing a backup, approving a deceptive payment or trusting a fake device are different risks. The historical product photograph is included for context, not as a product recommendation."
+      }
+    },
+    "lightning-proposal": {
+      "title": "Payments need not all settle separately.",
+      "summary": "Joseph Poon and Thaddeus Dryja present a network of payment channels. Participants would exchange enforceable commitments and use Bitcoin's chain to open channels or resolve disputes.",
+      "lead": "Joseph Poon and Thaddeus Dryja present a network of payment channels. Participants would exchange enforceable commitments and use Bitcoin's chain to open channels or resolve disputes.",
+      "date": "23 February 2015",
+      "keywords": "lightning proposal",
+      "sections": {
+        "howItWorks": "The proposal shifts routine updates away from individual on-chain settlement while preserving an on-chain exit mechanism under its assumptions.",
+        "whatTheEvidenceDoesNotProve": "These are February 2015 presentation slides, not evidence of a deployed global network. The familiar paper available today is a later revision; liquidity, monitoring and routing remain real constraints."
+      }
+    },
+    "a-licence-for-the-businesses-around-it": {
+      "title": "Rules reach the businesses.",
+      "summary": "New York's BitLicense rules took effect. Custody and exchange businesses faced a specialised regulatory framework. The social question is not only whether regulation protects users, but also how its costs affect which services can operate.",
+      "lead": "New York's BitLicense rules took effect. Custody and exchange businesses faced a specialised regulatory framework.",
+      "date": "2015-06-24",
+      "keywords": "a licence for the businesses around it",
+      "sections": {
+        "whatThisChanged": "A business licence creates requirements for operating a service. It does not change the network's transaction rules, and it does not make every service using that network identical.",
+        "howItWorks": "Regulators can govern service providers even when the underlying payment network has no central operator.",
+        "whatTheEvidenceDoesNotProve": "For customers, oversight and accountability matter. For providers, compliance has costs. Assessing the balance needs evidence about actual outcomes; the existence of a rule alone does not prove either better protection or reduced access."
+      }
+    },
+    "bip66-fork": {
+      "title": "A signal is not a validation check.",
+      "summary": "After stricter signature rules are introduced, some miners build on blocks they have not fully validated. An alert warns that apparent confirmations can be misleading for affected software.",
+      "lead": "After stricter signature rules are introduced, some miners build on blocks they have not fully validated. An alert warns that apparent confirmations can be misleading for affected software.",
+      "date": "4 July 2015",
+      "keywords": "bip66 fork",
+      "sections": {
+        "howItWorks": "Mining on top of a block header is not equivalent to verifying that block's transactions and rules.",
+        "aCloserHistoricalDetail": "Strict DER encoding gives signatures a consistent format. A central purpose was to stop consensus from depending on differences in how OpenSSL versions interpreted signatures. Miner signalling was not the same thing as actually validating blocks under the new rules.",
+        "whatTheEvidenceDoesNotProve": "The alert was updated as the incident unfolded. This is a lesson about implementation and validation, not a claim that all lightweight wallets or every miner behaved identically."
+      }
+    },
+    "cftc-commodity": {
+      "title": "A new asset meets an existing law.",
+      "summary": "In an action over an unregistered options platform, the CFTC finds that Bitcoin and other virtual currencies fall within the Commodity Exchange Act's commodity definition.",
+      "lead": "In an action over an unregistered options platform, the CFTC finds that Bitcoin and other virtual currencies fall within the Commodity Exchange Act's commodity definition.",
+      "date": "17 September 2015",
+      "keywords": "cftc commodity",
+      "sections": {
+        "howItWorks": "Derivatives oversight develops around Bitcoin's markets, distinct from the rules that nodes apply to blocks.",
+        "whatTheEvidenceDoesNotProve": "A commodity finding is not approval of every exchange, a guarantee of safety, or a universal legal classification across countries and statutes."
+      }
+    },
+    "europe-draws-a-tax-distinction": {
+      "title": "Europe draws a tax distinction.",
+      "summary": "The EU Court of Justice ruled that exchanging traditional currencies for bitcoin was exempt from VAT under the relevant financial-services provision. This was a ruling about a particular service and tax. It did not make every bitcoin transaction tax-free.",
+      "lead": "The EU Court of Justice ruled that exchanging traditional currencies for bitcoin was exempt from VAT under the relevant financial-services provision. This was a ruling about a particular service and tax.",
+      "date": "2015-10-22",
+      "keywords": "europe draws a tax distinction",
+      "sections": {
+        "whatThisChanged": "Tax categories can separate exchanging money from buying goods or realising an investment gain. The court's ruling addressed the VAT treatment of the exchange service before it.",
+        "whatTheEvidenceDoesNotProve": "It is easy for a narrow legal decision to become an overbroad headline. Exemption for that service did not mean every bitcoin-related activity was tax-free, nor did it create a common rule for every other tax."
+      }
+    },
+    "cltv": {
+      "title": "A script can require patience.",
+      "summary": "Bitcoin Core 0.11.2 includes support for CHECKLOCKTIMEVERIFY, allowing scripts to enforce a minimum date or block height before a spending path becomes usable.",
+      "lead": "Bitcoin Core 0.11.2 includes support for CHECKLOCKTIMEVERIFY, allowing scripts to enforce a minimum date or block height before a spending path becomes usable.",
+      "date": "13 November 2015",
+      "keywords": "cltv",
+      "sections": {
+        "howItWorks": "Absolute timelocks strengthen refund and contract constructions that later support payment-channel systems.",
+        "whatTheEvidenceDoesNotProve": "This story dates the software release, not the proposal or the later network enforcement threshold. A timelock does not schedule an automatic payment or guarantee that funds will move.",
+        "aboutThisDate": "13 November identifies the release of Bitcoin Core 0.11.2 with CLTV support, not the separate activation of the consensus rule."
+      }
+    },
+    "hongkong": {
+      "title": "An agreement is not a protocol change.",
+      "summary": "Industry representatives and some development-community members publish a roadmap pairing SegWit with work toward a larger-block hard fork. The statement makes broad support a condition. It records one coalition's proposed path through the scaling dispute.",
+      "lead": "Industry representatives and some development-community members publish a roadmap pairing SegWit with work toward a larger-block hard fork. The statement makes broad support a condition.",
+      "date": "21 February 2016 · meeting date",
+      "keywords": "hongkong",
+      "sections": {
+        "howItWorks": "A soft fork tightens validity rules; a hard fork can make previously invalid blocks valid. Publishing an agreement does not update independently operated nodes or guarantee that users will adopt the proposal.",
+        "whatTheEvidenceDoesNotProve": "Larger-block advocates emphasized transaction capacity and fees; critics emphasized validation costs, decentralization and consent. Neither signatories nor this project speak for a single unified Bitcoin community."
+      }
+    },
+    "optin-rbf": {
+      "title": "An unconfirmed payment can compete again.",
+      "summary": "Core 0.12 introduces an opt-in replacement policy for unconfirmed transactions. A sender can signal that a higher-fee alternative may replace the earlier transaction in participating mempools.",
+      "lead": "Core 0.12 introduces an opt-in replacement policy for unconfirmed transactions. A sender can signal that a higher-fee alternative may replace the earlier transaction in participating mempools.",
+      "date": "23 February 2016",
+      "keywords": "optin rbf",
+      "sections": {
+        "howItWorks": "Fee management becomes more flexible, while merchants must distinguish unconfirmed acceptance from confirmed settlement.",
+        "whatTheEvidenceDoesNotProve": "This is relay policy, not a consensus activation or a way to undo confirmed payments. The release did not yet provide wallet creation of BIP 125 replaceable transactions."
+      }
+    },
+    "csv": {
+      "title": "A coin can carry its own waiting period.",
+      "summary": "The deployment of relative-locktime rules gives Bitcoin scripts a way to require an output to age before a spending path is available.",
+      "lead": "The deployment of relative-locktime rules gives Bitcoin scripts a way to require an output to age before a spending path is available.",
+      "date": "4 July 2016 · UTC",
+      "keywords": "csv",
+      "sections": {
+        "howItWorks": "BIPs 68, 112 and 113 provide building blocks for channel safety and time-dependent contracts. Relative age differs from an absolute calendar deadline.",
+        "aCloserHistoricalDetail": "These changes help make waiting periods enforceable. A relative lock measures age from a previous output; other locks refer to a block height or a time threshold. Payment-channel designs can use these delays to give participants time to respond. They do not make every payment instant or remove the need to monitor a channel.",
+        "whatTheEvidenceDoesNotProve": "Activation is separate from the earlier proposal dates and software support. These tools do not by themselves create a complete Lightning implementation.",
+        "aboutThisDate": "Block 419,328 has a timestamp of 4 July 2016 at 23:16:01 UTC. That same instant was 5 July in Berlin. This timeline uses UTC for this activation."
+      }
+    },
+    "the-second-halving": {
+      "title": "The second halving.",
+      "summary": "At block 420,000, the subsidy fell from 25 to 12.5 bitcoin. The schedule continued as the network grew. This is a useful checkpoint for explaining how miners receive newly issued coins and transaction fees.",
+      "lead": "At block 420,000, the subsidy fell from 25 to 12.5 bitcoin. The schedule continued as the network grew.",
+      "date": "2016-07-09",
+      "keywords": "the second halving",
+      "sections": {
+        "whatThisChanged": "The second halving applied the same scheduled mechanism to a larger network. The unit that changed was newly issued bitcoin per block, from 25 to 12.5.",
+        "howItWorks": "Subsidy changes alter the new issuance available to miners; transaction fees remain a separate component of revenue.",
+        "whatTheEvidenceDoesNotProve": "Miners still faced equipment and electricity costs and could earn transaction fees. The rule did not determine their profit margins or the asset's price. Those depend on conditions beyond the issuance schedule."
+      }
+    },
+    "a-large-theft-exposes-custody-risk": {
+      "title": "A large theft exposes custody risk.",
+      "summary": "An attacker stole roughly 120,000 bitcoin from Bitfinex. The incident concerned exchange systems and control over funds. It became a long-running case about security, tracing and recovery, with a major seizure reported years later.",
+      "lead": "An attacker stole roughly 120,000 bitcoin from Bitfinex. The incident concerned exchange systems and control over funds.",
+      "date": "2 August 2016",
+      "keywords": "a large theft exposes custody risk",
+      "sections": {
+        "whatThisChanged": "An exchange brings together trading, account systems and arrangements for signing withdrawals. A weakness in that service can expose customers even when the underlying network continues to enforce its transaction rules.",
+        "howItWorks": "Operational controls, access permissions and recovery processes matter alongside cryptographic design.",
+        "whatTheEvidenceDoesNotProve": "The later recovery case shows the value of keeping records and investigating access to keys. It also shows a limit: identifying or seizing funds is not the same as promptly compensating every affected customer."
+      }
+    },
+    "japan-regime": {
+      "title": "Recognition comes with registration.",
+      "summary": "Japan brings virtual-currency exchange services into a registration and supervision regime. The change follows the collapse of Mt. Gox and places consumer protection and anti-money-laundering controls around trading businesses.",
+      "lead": "Japan brings virtual-currency exchange services into a registration and supervision regime. The change follows the collapse of Mt. Gox and places consumer protection and anti-money-laundering controls around trading businesses.",
+      "date": "1 April 2017",
+      "keywords": "japan regime",
+      "sections": {
+        "howItWorks": "A national framework can recognize a payment instrument and regulate intermediaries without changing Bitcoin itself.",
+        "whatTheEvidenceDoesNotProve": "Recognition as a means of payment is not designation as Japanese legal tender. The FSA notice was published on 3 April and identifies 1 April as the effective date."
+      }
+    },
+    "one-history-two-paths": {
+      "title": "One history, two paths.",
+      "summary": "Bitcoin Cash emerged through a hard fork with different rules. A shared past did not force all participants to choose the same future. The split helps explain why software, users, miners and markets all matter when a network disagrees.",
+      "lead": "Bitcoin Cash emerged through a hard fork with different rules. A shared past did not force all participants to choose the same future.",
+      "date": "2017-08-01",
+      "keywords": "one history two paths",
+      "sections": {
+        "whatThisChanged": "A hard fork creates rules that older software may not accept. In this case, people could continue on separate networks with a shared earlier history and different futures.",
+        "howItWorks": "A hard fork can create incompatible validation rules and competing assets. Neither a company statement nor a shared ticker settles which rules a user accepts.",
+        "whatTheEvidenceDoesNotProve": "Bitcoin Cash and Bitcoin are separate assets and networks. Calling the split an automatic upgrade of BTC hides the disagreement. A common origin does not mean that later balances, market values or software are interchangeable.",
+        "aboutThisDate": "The IRS memorandum identifies 1 August and the last common block, 478,558. The historical Bitcoin ABC release documents the fork rules. A rule's median-time threshold is not the timestamp of the first separate block."
+      }
+    },
+    "an-upgrade-creates-more-room": {
+      "title": "An upgrade creates more room.",
+      "summary": "SegWit changed how transaction data is accounted for and addressed transaction malleability. It helped support later payment-layer development. An upgrade could improve efficiency without removing every limit on transaction capacity or cost.",
+      "lead": "SegWit changed how transaction data is accounted for and addressed transaction malleability. It helped support later payment-layer development.",
+      "date": "24 August 2017",
+      "keywords": "an upgrade creates more room",
+      "sections": {
+        "whatThisChanged": "A transaction's identifier used to be vulnerable to certain changes that did not alter who was paid. SegWit addressed this malleability problem and changed how some transaction data counted toward block limits.",
+        "howItWorks": "SegWit addresses involuntary transaction malleability for applicable transactions and changes capacity accounting to block weight. It supports more robust constructions for off-chain payment protocols.",
+        "whatTheEvidenceDoesNotProve": "That provided useful building blocks for later systems, including payment channels. It did not make block space unlimited or guarantee low fees. Implementation details matter because an upgrade solves specific problems, not every problem at once."
+      }
+    },
+    "btcpay": {
+      "title": "A merchant can run the payment processor.",
+      "summary": "Nicolas Dorier starts BTCPay Server as an open-source alternative for merchants who want more control over Bitcoin acceptance. The project grows amid disagreement over payment intermediaries and the 2017 scaling dispute.",
+      "lead": "Nicolas Dorier starts BTCPay Server as an open-source alternative for merchants who want more control over Bitcoin acceptance. The project grows amid disagreement over payment intermediaries and the 2017 scaling dispute.",
+      "date": "August 2017",
+      "keywords": "btcpay",
+      "sections": {
+        "howItWorks": "Self-hosted invoicing can connect commerce directly to a merchant's wallet rather than requiring a processor to hold funds.",
+        "whatTheEvidenceDoesNotProve": "The month follows the creator's retrospective account, not a universal production launch. Self-hosting introduces maintenance and security responsibilities and is not frictionless fiat conversion.",
+        "aboutThisDate": "The creator's account supports August, without an exact start day. This month-level record follows precisely dated August events; its position does not establish their order within the month."
+      }
+    },
+    "2x": {
+      "title": "The second step is suspended.",
+      "summary": "Leading SegWit2x organizers announce that they are suspending the planned larger-block upgrade, saying that sufficient consensus has not been built. The decision separates the completed SegWit change from a proposed hard fork that did not follow the organizers' plan.",
+      "lead": "Leading SegWit2x organizers announce that they are suspending the planned larger-block upgrade, saying that sufficient consensus has not been built. The decision separates the completed SegWit change from a proposed hard fork that did not follow the organizers' plan.",
+      "date": "8 November 2017",
+      "keywords": "2x",
+      "sections": {
+        "howItWorks": "An upgrade proposal can have code and powerful backers without becoming the shared rule set. Compatibility, economic acceptance and independently chosen software all matter.",
+        "whatTheEvidenceDoesNotProve": "The email presents its authors' interpretation of the earlier events. Their claim to have broken the deadlock is not treated here as a neutral historical verdict; the debate had multiple participants and causes."
+      }
+    },
+    "bitcoin-enters-a-derivatives-market": {
+      "title": "Price exposure finds another route.",
+      "summary": "CME introduced bitcoin futures for the December 18 trading date, a week after the Cboe Futures Exchange began trading its own contract. Financial institutions gained regulated routes to trade price exposure. A futures contract was a different product from holding bitcoin or using it to make a payment.",
+      "lead": "CME introduced bitcoin futures for the December 18 trading date, a week after the Cboe Futures Exchange began trading its own contract. Financial institutions gained regulated routes to trade price exposure.",
+      "date": "2017-12-18",
+      "keywords": "bitcoin enters a derivatives market",
+      "sections": {
+        "whatThisChanged": "A futures contract creates an agreement tied to a price. A trader can use it to manage or take price exposure without using bitcoin as a day-to-day payment method.",
+        "howItWorks": "A futures contract provides contractual price exposure; it is not the same object as a bitcoin controlled with a private key.",
+        "whatTheEvidenceDoesNotProve": "This was one step in financial integration, not evidence of everyday adoption. It also introduced another set of intermediaries and product rules. The December 18 date is the trading date, not a claim that all activity began at midnight."
+      }
+    },
+    "who-gets-to-change-the-rules": {
+      "title": "Who gets to change the rules?",
+      "summary": "The scaling dispute exposed different priorities: transaction capacity, verification costs and control over upgrades. SegWit activation and competing proposals made governance visible. Bitcoin had no single executive who could settle the disagreement for everyone.",
+      "lead": "The scaling dispute exposed different priorities: transaction capacity, verification costs and control over upgrades. SegWit activation and competing proposals made governance visible.",
+      "date": "2017 · governance retrospective",
+      "keywords": "who gets to change the rules",
+      "sections": {
+        "whatThisChanged": "More room for transactions can sound like a simple improvement. But larger or more demanding blocks can also affect the resources needed to check the system independently. Participants disagreed about those trade-offs and the way to implement changes.",
+        "howItWorks": "BIP 148 proposed enforcing a block-version signalling requirement from August. That proposal was distinct from SegWit's activation on 24 August and the Bitcoin Cash split on 1 August. The SegWit2x plan was suspended on 8 November.",
+        "whatTheEvidenceDoesNotProve": "No single chief executive could order everyone to adopt one answer. Software choices, miners, services and users all mattered. The dispute is best understood as competing priorities, rather than a story with one side owning all the reasonable arguments.",
+        "aboutThisDate": "This is a retrospective of the 2017 dispute. It appears at the end of that year; 31 December is an ordering convention, not the date of a single governance decision."
+      }
+    },
+    "bech32": {
+      "title": "A protocol upgrade reaches the wallet.",
+      "summary": "Bitcoin Core 0.16.0 adds full SegWit wallet and user-interface support, including native Bech32 addresses. Activation of consensus rules and adoption by everyday software are separate moments; this release makes that distinction visible.",
+      "lead": "Bitcoin Core 0.16.0 adds full SegWit wallet and user-interface support, including native Bech32 addresses. Activation of consensus rules and adoption by everyday software are separate moments; this release makes that distinction visible.",
+      "date": "26 February 2018",
+      "keywords": "bech32",
+      "sections": {
+        "howItWorks": "Address encoding conveys a destination and includes error detection; it is not itself a new currency. Supporting a format in software helps people use transaction types already permitted by consensus.",
+        "aCloserHistoricalDetail": "The address specification and its arrival in wallet software are separate milestones. BIP 173 defines a native SegWit address format with error detection; the 2018 software release made that format available in Bitcoin Core's wallet. Error detection is not protection against sending to the wrong valid recipient.",
+        "whatTheEvidenceDoesNotProve": "These are historical release notes, not a download recommendation. The linked historical page warns that this obsolete version is no longer available there for security reasons."
+      }
+    },
+    "payments-try-another-layer": {
+      "title": "Payments try another layer.",
+      "summary": "Lightning Labs released the first mainnet beta of lnd. Payment channels offered a way to make repeated payments without placing each one directly on the base chain. Liquidity, routing and wallet design introduced their own practical challenges.",
+      "lead": "Lightning Labs released the first mainnet beta of lnd. Payment channels offered a way to make repeated payments without placing each one directly on the base chain.",
+      "date": "2018-03-15",
+      "keywords": "payments try another layer",
+      "sections": {
+        "whatThisChanged": "A payment channel lets participants update their arrangement without recording every update directly on Bitcoin's base chain. Opening and settling channels still connect the system to the underlying network.",
+        "howItWorks": "Payment channels use Bitcoin transactions for opening and settlement while allowing off-chain state updates. Routing extends payments across channels, introducing liquidity, availability and operational constraints.",
+        "whatTheEvidenceDoesNotProve": "A payment also needs a workable route and enough available liquidity. Wallet design and service providers can hide some complexity, while creating new dependencies. A beta release demonstrated software progress, not universal readiness for every user."
+      }
+    },
+    "a-serious-bug-is-disclosed": {
+      "title": "A serious bug is disclosed.",
+      "summary": "Bitcoin Core developers patched and disclosed a vulnerability that could crash affected software and potentially inflate supply. They reported no known exploitation at the time. Security depended on review, coordinated disclosure and users upgrading.",
+      "lead": "Bitcoin Core developers patched and disclosed a vulnerability that could crash affected software and potentially inflate supply. They reported no known exploitation at the time.",
+      "date": "20 September 2018",
+      "keywords": "a serious bug is disclosed",
+      "sections": {
+        "whatThisChanged": "A disclosed vulnerability is a warning about what could happen, not necessarily a record of what did happen. Developers reported no known exploitation when they explained this flaw.",
+        "howItWorks": "Duplicate-input handling and validation behavior can threaten intended issuance rules. Responsible disclosure must balance operator coordination against giving attackers a ready-made exploit.",
+        "whatTheEvidenceDoesNotProve": "Security work includes reviewing code, coordinating fixes and encouraging upgrades before an attacker can take advantage. This less visible maintenance is as important to the story as launches, market headlines and public promises.",
+        "aboutThisDate": "The vulnerability was reported privately on 17 September, patched on 18 September and fully disclosed on 20 September. This entry is anchored to the full disclosure."
+      }
+    },
+    "psbt": {
+      "title": "A transaction can travel before it is signed.",
+      "summary": "Bitcoin Core 0.17 adds support for a common way to pass an unfinished transaction between wallets and signing devices. Called PSBT, the format packages the payment details and supporting information so different tools can cooperate.",
+      "lead": "Bitcoin Core 0.17 adds support for a common way to pass an unfinished transaction between wallets and signing devices. Called PSBT, the format packages the payment details and supporting information so different tools can cooperate.",
+      "date": "3 October 2018",
+      "keywords": "psbt",
+      "sections": {
+        "howItWorks": "A company might require more than one person to approve spending. A person might keep signing keys on a separate device. A shared format helps these tools exchange the information they need without requiring every wallet maker to invent a different arrangement.",
+        "whatTheEvidenceDoesNotProve": "The 2018 date marks support in Bitcoin Core, not the earlier proposal. A standard format helps tools communicate; it does not itself guarantee secure devices or sound approval policies. This is software coordination, not a change to Bitcoin's monetary rules.",
+        "aboutThisDate": "The Bitcoin Core announcement is dated 2 October; bitcoin.org and binary availability identify 3 October. This entry uses availability, not a claim that every announcement had the same date."
+      }
+    },
+    "lightning-torch": {
+      "title": "A small payment becomes a relay.",
+      "summary": "Hodlonaut starts a social experiment in which participants pass a Lightning payment onward, adding a little before handing it to someone they trust. The relay makes a young payment system visible through people rather than throughput claims.",
+      "lead": "Hodlonaut starts a social experiment in which participants pass a Lightning payment onward, adding a little before handing it to someone they trust. The relay makes a young payment system visible through people rather than throughput claims.",
+      "date": "19 January 2019",
+      "keywords": "lightning torch",
+      "sections": {
+        "howItWorks": "A community demonstration tests usability and coordination across borders while relying on participants to keep passing the payment.",
+        "whatTheEvidenceDoesNotProve": "A successful relay is not a representative measure of reliability, decentralization or mass adoption. Custody choices and Lightning's technical constraints still matter.",
+        "aboutThisDate": "The original post proposed starting with 100,000 satoshis and adding 10,000 at each hand-off. It establishes the proposal and date, not proof that every later relay followed those terms."
+      }
+    },
+    "identity-checks-cross-borders": {
+      "title": "Identity checks cross borders.",
+      "summary": "FATF clarified international standards for virtual assets and their service providers. The development belongs in a story about money crossing borders: network access, regulated intermediaries and information-sharing requirements do not follow the same boundaries.",
+      "lead": "FATF clarified international standards for virtual assets and their service providers. The development belongs in a story about money crossing borders: network access, regulated intermediaries and information-sharing requirements do not follow the same boundaries.",
+      "date": "2019-06-21",
+      "keywords": "identity checks cross borders",
+      "sections": {
+        "whatThisChanged": "International standards try to prevent gaps between jurisdictions from becoming opportunities for money laundering. Implementing those standards depends on national rules and the activities of service providers.",
+        "howItWorks": "The travel-rule approach concerns information shared by covered providers, not extra identity fields inserted into Bitcoin's base transaction format.",
+        "whatTheEvidenceDoesNotProve": "A technical network can cross borders while identity and reporting requirements remain uneven. The standards did not instantly create identical laws everywhere. For a user, the exchange or payment service can be a decisive part of the experience."
+      }
+    },
+    "miniscript": {
+      "title": "A spending policy becomes easier to inspect.",
+      "summary": "Developers invite review of Miniscript, a structured way to represent and analyze Bitcoin scripts. Wallets can reason about signatures, timelocks and alternative spending paths instead of handling each design as a separate special case.",
+      "lead": "Developers invite review of Miniscript, a structured way to represent and analyze Bitcoin scripts. Wallets can reason about signatures, timelocks and alternative spending paths instead of handling each design as a separate special case.",
+      "date": "28 August 2019",
+      "keywords": "miniscript",
+      "sections": {
+        "howItWorks": "Machine analysis helps estimate satisfaction requirements and combine policies, including workflows using PSBT.",
+        "whatTheEvidenceDoesNotProve": "This dates the public request-for-comments period, not the earliest presentation or a consensus activation. Better tooling does not make an unsafe policy safe automatically."
+      }
+    },
+    "pandemic-market-shock": {
+      "title": "An open network meets a global shock.",
+      "summary": "Bitcoin markets fell sharply during the March 2020 financial turmoil. Trading continued, but leveraged positions and forced liquidations exposed users to risks beyond the protocol.",
+      "lead": "Bitcoin markets fell sharply during the March 2020 financial turmoil. Trading continued, but leveraged positions and forced liquidations exposed users to risks beyond the protocol.",
+      "date": "12–13 March 2020",
+      "keywords": "pandemic market shock",
+      "sections": {
+        "whyItMatters": "A system can keep producing blocks while people lose money through market exposure. Borrowing magnifies losses and can force sales when liquidity is already strained.",
+        "whatTheEvidenceDoesNotProve": "A market episode does not establish a permanent relationship between Bitcoin and stocks. Exact prices depend on venue and time; network availability is not price stability.",
+        "aboutThisDate": "This is a two-day market shock, not a single universal price quote. The cited presentation is hosted by the CFTC; hosting does not turn its analysis into an official agency finding."
+      }
+    },
+    "the-third-halving": {
+      "title": "The third halving.",
+      "summary": "At block 630,000, the subsidy fell to 6.25 bitcoin. The change affected new issuance and miners' subsidy income. It did not establish that bitcoin would protect a household from inflation or market stress.",
+      "lead": "At block 630,000, the subsidy fell to 6.25 bitcoin. The change affected new issuance and miners' subsidy income.",
+      "date": "2020-05-11",
+      "keywords": "the third halving",
+      "sections": {
+        "whatThisChanged": "The third halving reduced the subsidy from 12.5 to 6.25 bitcoin per block. It changed the flow of new coins under the existing rules, not the amount already held by users.",
+        "howItWorks": "Bitcoin's issuance schedule is enforced through block validation rather than a discretionary response to the economic cycle.",
+        "whatTheEvidenceDoesNotProve": "A scheduled supply change is sometimes used to tell a broader story about inflation protection. That conclusion does not follow automatically. Households face spending needs and price swings that a protocol schedule cannot settle."
+      }
+    },
+    "bitcoin-joins-a-corporate-treasury": {
+      "title": "Bitcoin joins a corporate treasury.",
+      "summary": "MicroStrategy made bitcoin its primary treasury reserve asset and reported substantial purchases during the third quarter. Shareholders became exposed to a corporate decision about holding bitcoin. That is different from a company using it mainly for customer payments.",
+      "lead": "MicroStrategy made bitcoin its primary treasury reserve asset and reported substantial purchases during the third quarter. Shareholders became exposed to a corporate decision about holding bitcoin.",
+      "date": "2020-08-11",
+      "keywords": "bitcoin joins a corporate treasury",
+      "sections": {
+        "whatThisChanged": "A treasury decision places an asset on a company's balance sheet. Shareholders can then be affected by that exposure even if they never open a bitcoin wallet themselves.",
+        "howItWorks": "Corporate exposure is governed through company management, securities disclosures and shareholder risk, not the same arrangement as personal self-custody.",
+        "aCloserHistoricalDetail": "On 11 August 2020, MicroStrategy announced that it had acquired 21,454 bitcoin for $250 million including fees and expenses. This is the initial purchase announcement; later quarterly figures describe a different reporting period.",
+        "whatTheEvidenceDoesNotProve": "The company's report establishes its purchases and stated policy. Its reasons for favouring the asset remain management's judgment. A corporate holding is not proof that employees, customers or the wider public are using bitcoin as money."
+      }
+    },
+    "paypal": {
+      "title": "A familiar account gains a Bitcoin balance.",
+      "summary": "PayPal announces the ability to buy, hold and sell selected cryptocurrencies, including Bitcoin, through its account system. Distribution expands through a familiar consumer interface and regulated partners.",
+      "lead": "PayPal announces the ability to buy, hold and sell selected cryptocurrencies, including Bitcoin, through its account system. Distribution expands through a familiar consumer interface and regulated partners.",
+      "date": "21 October 2020",
+      "keywords": "paypal",
+      "sections": {
+        "howItWorks": "A custodial account offers a different set of rights and capabilities from holding private keys. The announcement also outlines later merchant-payment plans involving conversion to fiat.",
+        "whatTheEvidenceDoesNotProve": "Do not treat future merchant plans as already available worldwide in October 2020. The initial service was US-focused and did not mean users had unrestricted on-chain withdrawal capabilities."
+      }
+    },
+    "a-public-record-leaves-a-trail": {
+      "title": "A public record leaves a trail.",
+      "summary": "US authorities announced a seizure linked to funds associated with Silk Road. Transaction records can support an investigation when combined with other evidence. An address is not a person's name, but using addresses does not guarantee anonymity.",
+      "lead": "US authorities announced a seizure linked to funds associated with Silk Road. Transaction records can support an investigation when combined with other evidence.",
+      "date": "2020-11-05",
+      "keywords": "a public record leaves a trail",
+      "sections": {
+        "whatThisChanged": "Bitcoin transactions can leave durable public connections between addresses. Investigators may combine those connections with records, searches or other evidence to identify who controlled funds.",
+        "whatTheEvidenceDoesNotProve": "An address is not a verified identity. Tracing a path alone does not establish ownership or intent. The seizure illustrates how a public record can assist an investigation, not that every payment can always be attributed to a person."
+      }
+    },
+    "funding-when-banking-access-is-blocked": {
+      "title": "Funding when banking access is blocked.",
+      "summary": "Human Rights Foundation reported bitcoin fundraising by civil-society groups in several countries facing financial restrictions. These cases suggest a role where ordinary payment channels are difficult to use. They do not establish that bitcoin is safe, accessible or effective for everyone.",
+      "lead": "Human Rights Foundation reported bitcoin fundraising by civil-society groups in several countries facing financial restrictions. These cases suggest a role where ordinary payment channels are difficult to use.",
+      "date": "2020 · reported cases",
+      "keywords": "funding when banking access is blocked",
+      "sections": {
+        "whatThisChanged": "When ordinary payment routes are blocked, another route may help a group receive support. But receiving a digital asset is only one step; converting it, securing it and protecting the people involved can remain difficult.",
+        "whatTheEvidenceDoesNotProve": "The evidence here comes from Human Rights Foundation, which supports Bitcoin. Its accounts are useful examples, not an independent measure of success everywhere. A public ledger can also create privacy risks for vulnerable users.",
+        "aboutThisDate": "HRF's 2020 annual report describes cases in Belarus, Nigeria, Russia and Hong Kong. These are attributed organisational reports, not independently audited outcomes. Placement at year-end groups the annual account; the URL's directory date is not a verified publication date."
+      }
+    },
+    "purpose-etf": {
+      "title": "The spot-fund story is not only American.",
+      "summary": "The Toronto Stock Exchange lists Purpose Bitcoin ETF, providing brokerage-account exposure through a fund holding bitcoin. This precedes the US spot-product approvals of 2024.",
+      "lead": "The Toronto Stock Exchange lists Purpose Bitcoin ETF, providing brokerage-account exposure through a fund holding bitcoin. This precedes the US spot-product approvals of 2024.",
+      "date": "18 February 2021",
+      "keywords": "purpose etf",
+      "sections": {
+        "howItWorks": "A fund share packages custody and administration inside securities-market infrastructure. Share ownership differs from control of the underlying keys.",
+        "whatItMeantForPeople": "For a brokerage customer, the practical change was access through an existing account rather than learning to manage keys. The trade-off was continued reliance on fund administrators and custodians. Canada's example also prevents a misleading story in which financial access began only with the later US approvals.",
+        "whatTheEvidenceDoesNotProve": "The venue describes the product as a direct-custody Bitcoin ETF. The project avoids an unqualified global first claim across every exchange-traded product structure."
+      }
+    },
+    "a-company-tries-payments-then-stops": {
+      "title": "A company tries payments, then stops.",
+      "summary": "Tesla reported buying bitcoin, accepting it for some products and suspending payment acceptance in May. Holding an asset and using it as money are separate decisions. A launch announcement is not the same as a lasting payment habit.",
+      "lead": "Tesla reported buying bitcoin, accepting it for some products and suspending payment acceptance in May. Holding an asset and using it as money are separate decisions.",
+      "date": "January–May 2021",
+      "keywords": "a company tries payments then stops",
+      "sections": {
+        "whatThisChanged": "A company can hold bitcoin as an asset while deciding not to accept it at checkout. Those choices involve different practical questions: treasury risk, payment processing, customer demand and corporate policy.",
+        "howItWorks": "Corporate adoption can involve separate decisions about treasury assets and customer payments; one does not imply the permanence of the other.",
+        "whatTheEvidenceDoesNotProve": "Tesla's filing documents decisions during 2021. It does not establish a permanent payment policy. The episode is a reminder to follow what happens after an adoption announcement, rather than treating a launch as an irreversible trend.",
+        "aboutThisDate": "Tesla reported its purchase in the first quarter, began accepting bitcoin for certain products in March and suspended acceptance in May. This multi-step account is placed at the end of its stated period; it does not imply payments were accepted in January."
+      }
+    },
+    "mining-moves-across-borders": {
+      "title": "Mining moves across borders.",
+      "summary": "China's crackdown disrupted mining and changed where computing power was located. Cambridge later documented relocation and evidence of continuing activity inside China. Geography matters for electricity, regulation and local communities; a ban did not make the global network disappear.",
+      "lead": "China's crackdown disrupted mining and changed where computing power was located. Cambridge later documented relocation and evidence of continuing activity inside China.",
+      "date": "2021-06",
+      "keywords": "mining moves across borders",
+      "sections": {
+        "whatThisChanged": "Mining depends on physical sites and access to electricity. Regulation can disrupt those sites and encourage operators to move, even though the software can continue running elsewhere.",
+        "howItWorks": "Hashrate can move geographically while the network continues adjusting difficulty. Access to energy, infrastructure and legal permission shapes this supposedly placeless system.",
+        "whatTheEvidenceDoesNotProve": "Location data is estimated from samples and can be obscured. Cambridge's later findings complicate a simple story that mining inside China vanished forever. Relocation also changes which communities experience the infrastructure and its costs."
+      }
+    },
+    "a-national-experiment-begins": {
+      "title": "A national experiment begins.",
+      "summary": "El Salvador launched its bitcoin legal-tender policy and the Chivo wallet. The policy brought questions about payment choice, public spending and trust into everyday settings. Its later use and revisions must be shown alongside the initial announcement.",
+      "lead": "El Salvador launched its bitcoin legal-tender policy and the Chivo wallet. The policy brought questions about payment choice, public spending and trust into everyday settings.",
+      "date": "2021-09-07",
+      "keywords": "a national experiment begins",
+      "sections": {
+        "whatThisChanged": "A national policy puts an experimental technology into contact with merchants, taxpayers and public institutions. The questions become concrete: what must a shop accept, who pays for infrastructure and what do residents actually choose?",
+        "howItWorks": "Legal recognition does not change Bitcoin's consensus rules. Government-backed payment infrastructure and custodial applications introduce institutions and implementation choices on top of the network.",
+        "aCloserHistoricalDetail": "The law took effect on 7 September 2021. Chivo supported both dollars and bitcoin. A legal requirement, a subsidised wallet download and repeated voluntary use are different measures of adoption.",
+        "whatTheEvidenceDoesNotProve": "The launch is only the beginning of the evidence. Research on usage, later legal reforms and changes to Chivo ownership provide different parts of the story. None should be hidden behind the original announcement."
+      }
+    },
+    "bito-futures-etf": {
+      "title": "A fund can follow contracts, not coins.",
+      "summary": "ProShares BITO began trading in the United States on 19 October 2021. It provided exposure through bitcoin futures rather than directly holding bitcoin.",
+      "lead": "ProShares BITO began trading in the United States on 19 October 2021. It provided exposure through bitcoin futures rather than directly holding bitcoin.",
+      "date": "2021-10-19",
+      "keywords": "bito futures etf",
+      "sections": {
+        "whyItMatters": "A familiar brokerage account made a new kind of exposure easier to access. The product's contract structure matters: its results need not match the spot price, and fees still apply.",
+        "whatTheEvidenceDoesNotProve": "Owning a share did not give the investor bitcoin keys. Launch and regulatory filing dates should not be confused.",
+        "aboutThisDate": "The fund's inception date was 18 October. First trading was 19 October, confirmed by the exchange's launch post and a Cboe trading circular. Fund formation and first trading are different milestones."
+      }
+    },
+    "taproot-changes-what-transactions-can-do": {
+      "title": "Taproot changes what transactions can do.",
+      "summary": "Taproot activated new transaction capabilities, including Schnorr signatures and more flexible ways to spend coins. Some transactions could become more efficient or reveal less information. The upgrade did not make all bitcoin activity private.",
+      "lead": "Taproot activated new transaction capabilities, including Schnorr signatures and more flexible ways to spend coins. Some transactions could become more efficient or reveal less information.",
+      "date": "14 November 2021",
+      "keywords": "taproot changes what transactions can do",
+      "sections": {
+        "whatThisChanged": "Some spending arrangements can be represented more efficiently, and some details need not be revealed when they are not used. Taproot expanded that technical toolkit, including the use of Schnorr signatures.",
+        "howItWorks": "For a script-path spend, only the used script path and its proof need be revealed. Privacy and efficiency depend on the spending construction; the upgrade does not make all Bitcoin transactions anonymous.",
+        "whatTheEvidenceDoesNotProve": "Privacy improvements are conditional on the transaction and how the tools are used. They do not turn a public transaction history into an anonymous system. An upgrade's capabilities and their real-world uptake are separate questions."
+      }
+    },
+    "stolen-funds-can-sometimes-be-recovered": {
+      "title": "Stolen funds can sometimes be recovered.",
+      "summary": "US authorities reported recovering more than 94,000 bitcoin linked to the Bitfinex theft. Investigators obtained access to private keys through legally authorised searches. Recovery depended on the circumstances of this case, not a general undo button for payments.",
+      "lead": "US authorities reported recovering more than 94,000 bitcoin linked to the Bitfinex theft. Investigators obtained access to private keys through legally authorised searches.",
+      "date": "2022-02-08",
+      "keywords": "stolen funds can sometimes be recovered",
+      "sections": {
+        "whatThisChanged": "Investigators combined the transaction trail with a search that yielded access to private keys. That access made a seizure possible in this particular case.",
+        "whatTheEvidenceDoesNotProve": "There is no general customer-service button that reverses a Bitcoin payment. Seizing assets, proving a claim and returning money to victims are separate steps. The recovery should not be treated as a promise that all thefts can be undone."
+      }
+    },
+    "donations-cross-borders-during-war": {
+      "title": "Donations cross borders during war.",
+      "summary": "Ukraine's government reported receiving cryptocurrency donations after Russia's invasion and listed bitcoin among accepted assets. Funds supported military and other purposes. This illustrates rapid cross-border fundraising, but mixed-asset totals must not be presented as bitcoin alone or as entirely humanitarian aid.",
+      "lead": "Ukraine's government reported receiving cryptocurrency donations after Russia's invasion and listed bitcoin among accepted assets. Funds supported military and other purposes.",
+      "date": "2022-03-04",
+      "keywords": "donations cross borders during war",
+      "sections": {
+        "whatThisChanged": "A publicly shared address can allow supporters in many places to send an asset directly. During war, that can create a fundraising route alongside banks and other donation channels.",
+        "whatTheEvidenceDoesNotProve": "A donation total across several crypto assets is not a bitcoin total. The government's reported uses also included military support. Evaluating this episode requires clarity about the assets, recipients and purposes rather than a single uplifting headline."
+      }
+    },
+    "does-an-incentive-become-a-habit": {
+      "title": "Does an incentive become a habit?",
+      "summary": "Research on El Salvador found limited and uneven sustained use of bitcoin and the Chivo wallet. Downloads and introductory incentives did not establish widespread everyday use. Understanding adoption requires asking what people keep doing after the launch campaign.",
+      "lead": "Research on El Salvador found limited and uneven sustained use of bitcoin and the Chivo wallet. Downloads and introductory incentives did not establish widespread everyday use.",
+      "date": "25 April 2022",
+      "keywords": "does an incentive become a habit",
+      "sections": {
+        "whatThisChanged": "A download count measures installations, not an enduring payment habit. Introductory rewards can encourage people to try a wallet without persuading them to keep using it after the reward is gone.",
+        "whatTheEvidenceDoesNotProve": "The study examined El Salvador's experience rather than every country or every type of wallet. Chivo could also hold dollars, so using Chivo did not necessarily mean using bitcoin. Survey findings need their period and method attached.",
+        "aboutThisDate": "This date is the BFI working-paper publication. The household survey was conducted in February 2022; a later version appeared in 2023. Publication, observation period and revision are separate dates."
+      }
+    },
+    "terra-reserves": {
+      "title": "A stablecoin defense consumes Bitcoin reserves.",
+      "summary": "After TerraUSD loses its peg, Luna Foundation Guard reports deploying most of its Bitcoin reserves in an unsuccessful defense. The direct connection brings a non-Bitcoin project's failure into Bitcoin's market history.",
+      "lead": "After TerraUSD loses its peg, Luna Foundation Guard reports deploying most of its Bitcoin reserves in an unsuccessful defense. The direct connection brings a non-Bitcoin project's failure into Bitcoin's market history.",
+      "date": "16 May 2022",
+      "keywords": "terra reserves",
+      "sections": {
+        "howItWorks": "Bitcoin held by a reserve organization can be mobilized through trading counterparties. A reserve asset does not make another token's stability mechanism reliable.",
+        "whatTheEvidenceDoesNotProve": "16 May dates LFG's disclosure about earlier reserve activity. The later JS Held report, prepared for counsel and paid for by Terraform Labs, describes limits to the records available, including counterparties' trading information. Neither source is an independent reconstruction of every trade or proof that reserve sales alone caused Bitcoin's price movements."
+      }
+    },
+    "celsius": {
+      "title": "Yield accounts become bankruptcy claims.",
+      "summary": "Celsius files for bankruptcy after freezing withdrawals in June. Customers who supplied bitcoin and other assets confront the difference between a platform balance and funds they can spend directly.",
+      "lead": "Celsius files for bankruptcy after freezing withdrawals in June. Customers who supplied bitcoin and other assets confront the difference between a platform balance and funds they can spend directly.",
+      "date": "13 July 2022",
+      "keywords": "celsius",
+      "sections": {
+        "howItWorks": "Lending, collateral, liquidity and contractual ownership can transform a deposit into a claim against an institution.",
+        "whatTheEvidenceDoesNotProve": "Celsius was a multi-asset lender, not Bitcoin's consensus system. The episode belongs here because Bitcoin depositors and market liquidity were directly affected; the filing date is not a final recovery outcome."
+      }
+    },
+    "an-account-balance-is-a-promise": {
+      "title": "An account balance is a promise.",
+      "summary": "FTX's failure exposed misuse of customer funds and dependence on an intermediary. Sam Bankman-Fried was convicted on 2 November 2023 and sentenced on 28 March 2024. Convenience can shift responsibility to a company without eliminating the need for trust.",
+      "lead": "FTX's failure exposed misuse of customer funds and dependence on an intermediary. Sam Bankman-Fried was convicted on 2 November 2023 and sentenced on 28 March 2024.",
+      "date": "11 November 2022",
+      "keywords": "an account balance is a promise",
+      "sections": {
+        "whatThisChanged": "When a company holds customer assets, the customer's experience depends on how that company actually handles them. A reassuring account screen does not reveal whether funds have been kept available or misused.",
+        "howItWorks": "An exchange interface can show balances without giving users direct control of corresponding on-chain assets. Proof of reserves alone also cannot establish the absence of undisclosed liabilities.",
+        "whatTheEvidenceDoesNotProve": "FTX's case involved fraud and misuse of customer money. Its founder was later convicted and sentenced. This is different from a Bitcoin validation bug, but both belong in a history concerned with the people who bear losses."
+      }
+    },
+    "brazil-sets-rules-for-service-providers": {
+      "title": "Brazil sets rules for service providers.",
+      "summary": "Brazil enacted a framework for virtual-asset services. It concerned the businesses surrounding assets such as bitcoin. Regulating services is different from declaring bitcoin a national currency or guaranteeing an investment.",
+      "lead": "Brazil enacted a framework for virtual-asset services. It concerned the businesses surrounding assets such as bitcoin.",
+      "date": "2022-12-21",
+      "keywords": "brazil sets rules for service providers",
+      "sections": {
+        "whatThisChanged": "A service framework addresses businesses that help customers exchange, transfer or safeguard assets. It can define responsibilities without changing Bitcoin's own transaction rules.",
+        "howItWorks": "A framework law sets direction and powers; implementing regulation, authorization and supervision are separate steps.",
+        "whatTheEvidenceDoesNotProve": "For readers in Brazil, the sequence matters: a law sets a framework, a decree identifies the regulator and later rules shape supervision. None of those steps makes bitcoin Brazil's national currency or guarantees an investment."
+      }
+    },
+    "the-wider-crypto-crisis-reaches-users": {
+      "title": "The wider crypto crisis reaches users.",
+      "summary": "BIS research published in February 2023 examined the crypto turmoil of 2022 and estimated losses for many bitcoin app users. Terra/Luna and FTX failed for different reasons, but both affected people who trusted crypto markets and services.",
+      "lead": "BIS research published in February 2023 examined the crypto turmoil of 2022 and estimated losses for many bitcoin app users. Terra/Luna and FTX failed for different reasons, but both affected people who trusted crypto markets and services.",
+      "date": "20 February 2023",
+      "keywords": "the wider crypto crisis reaches users",
+      "sections": {
+        "whatThisChanged": "Customers experienced losses and disruption across a sector containing very different businesses and tokens. Explaining those differences is necessary, but it should not erase the consequences for people who trusted the services.",
+        "whatTheEvidenceDoesNotProve": "The BIS analysis used assumptions to estimate retail outcomes over its study period. It is not a ledger of every person's realised loss or a live measure of investor performance. Its result should be read with that method in mind.",
+        "aboutThisDate": "The date is the BIS publication, looking back at events including Terra's collapse in May and FTX's bankruptcy in November 2022. The study does not establish that those events occurred in February 2023."
+      }
+    },
+    "silent-payments": {
+      "title": "One public contact. Different on-chain destinations.",
+      "summary": "Silent Payments specifies a way to publish a reusable payment contact while deriving distinct on-chain destinations. It addresses the privacy problem created by repeatedly posting an ordinary address.",
+      "lead": "Silent Payments specifies a way to publish a reusable payment contact while deriving distinct on-chain destinations. It addresses the privacy problem created by repeatedly posting an ordinary address.",
+      "date": "9 March 2023",
+      "keywords": "silent payments",
+      "sections": {
+        "howItWorks": "Sender and receiver key material helps derive outputs without a separate on-chain notification. Receiving wallets must perform additional scanning work.",
+        "whatTheEvidenceDoesNotProve": "This is the BIP's assigned date, not a 2024 consensus activation. Earlier discussion began in 2022; application support and complete anonymity must not be inferred from publication."
+      }
+    },
+    "a-legal-tender-decision-is-reversed": {
+      "title": "A legal-tender decision is reversed.",
+      "summary": "The Central African Republic gave crypto assets legal-tender status in 2022, then removed relevant provisions in its revised 2023 law. The case shows why a national announcement needs follow-up, including the surrounding monetary and institutional constraints.",
+      "lead": "The Central African Republic gave crypto assets legal-tender status in 2022, then removed relevant provisions in its revised 2023 law. The case shows why a national announcement needs follow-up, including the surrounding monetary and institutional constraints.",
+      "date": "6 April 2023",
+      "keywords": "a legal tender decision is reversed",
+      "sections": {
+        "whatThisChanged": "National announcements interact with existing monetary institutions, legal arrangements and practical infrastructure. A legal-tender decision alone cannot establish how residents will pay or save.",
+        "whatTheEvidenceDoesNotProve": "The IMF's account identifies the original law of 22 April 2022 and its revision by law 23.005 of 6 April 2023. This entry is dated to the reversal, not the earlier adoption. A legal change alone does not measure actual use by residents."
+      }
+    },
+    "europe-adopts-a-shared-framework": {
+      "title": "Europe adopts a shared framework.",
+      "summary": "The EU adopted MiCA to regulate parts of the crypto-asset market and its service providers. Adoption, application and transitional authorisation were separate stages. The timeline should follow those stages rather than display one permanent 'regulated' badge.",
+      "lead": "The EU adopted MiCA to regulate parts of the crypto-asset market and its service providers. Adoption, application and transitional authorisation were separate stages.",
+      "date": "16 May 2023",
+      "keywords": "europe adopts a shared framework",
+      "sections": {
+        "whatThisChanged": "A shared European framework can reduce fragmentation, but adoption of legislation is only one stage. Rules then need application dates, supervision and decisions about existing providers.",
+        "whatTheEvidenceDoesNotProve": "The timeline therefore separates 2023 adoption, 2024 application and the final 2026 transition deadline. A simple label saying regulated would hide which entity, service and date the claim actually concerns.",
+        "aboutThisDate": "This date marks Council adoption. Publication and entry into force followed in June 2023. The application stages in 2024 are separate timeline entries."
+      }
+    },
+    "brazil-identifies-the-supervisor": {
+      "title": "Brazil identifies the supervisor.",
+      "summary": "A decree designated Brazil's Central Bank as the regulator for the virtual-asset service framework while preserving the securities regulator's remit. The distinction helps users understand that asset type and service activity can lead to different oversight.",
+      "lead": "A decree designated Brazil's Central Bank as the regulator for the virtual-asset service framework while preserving the securities regulator's remit. The distinction helps users understand that asset type and service activity can lead to different oversight.",
+      "date": "2023-06-14",
+      "keywords": "brazil identifies the supervisor",
+      "sections": {
+        "whatThisChanged": "Giving a regulator responsibility makes a legal framework more concrete. Brazil's Central Bank and securities regulator have distinct remits, so the type of activity and asset matters.",
+        "whatTheEvidenceDoesNotProve": "For a customer, a familiar app name alone cannot explain which oversight applies. This decree belongs after the 2022 law and before later implementation, rather than being presented as a separate declaration of national currency.",
+        "aboutThisDate": "The decree was signed on 13 June, published on 14 June and took effect on 20 June 2023. This entry uses the publication date."
+      }
+    },
+    "a-court-changes-the-route-to-approval": {
+      "title": "A court changes the route to approval.",
+      "summary": "A US appeals court rejected the SEC's explanation for denying Grayscale's proposed conversion to a spot product. The SEC later cited that decision in its 2024 approvals. Institutions and courts, not just technology, shaped how people could obtain exposure.",
+      "lead": "A US appeals court rejected the SEC's explanation for denying Grayscale's proposed conversion to a spot product. The SEC later cited that decision in its 2024 approvals.",
+      "date": "29 August 2023",
+      "keywords": "a court changes the route to approval",
+      "sections": {
+        "whatThisChanged": "An agency must explain its decisions within the law. Judicial review can change the path available to a financial product, even when the underlying technology has not changed.",
+        "howItWorks": "Administrative-law review changes the path toward regulated-market access without endorsing Bitcoin's merits.",
+        "whatTheEvidenceDoesNotProve": "The court development preceded the SEC's later approvals. A successful challenge to an explanation was not itself a blanket endorsement of bitcoin, a guarantee of returns or the final approval of every proposed product."
+      }
+    },
+    "a-major-exchange-pleads-guilty": {
+      "title": "A major exchange pleads guilty.",
+      "summary": "Binance pleaded guilty in a US resolution involving anti-money-laundering, money-transmission and sanctions violations. The case highlighted responsibilities at the business layer. A network's openness did not exempt a company serving customers from applicable laws.",
+      "lead": "Binance pleaded guilty in a US resolution involving anti-money-laundering, money-transmission and sanctions violations. The case highlighted responsibilities at the business layer.",
+      "date": "2023-11-21",
+      "keywords": "a major exchange pleads guilty",
+      "sections": {
+        "whatThisChanged": "The company admitted violations involving compliance with US obligations. The resolution concerned how a business operated, not whether every transaction on Bitcoin's network was valid.",
+        "howItWorks": "Exchange access and liquidity depend on institutions that remain subject to law even when the assets they trade settle on open networks.",
+        "whatTheEvidenceDoesNotProve": "This case should not be merged with FTX's fraud case or the separate 2026 security incident. Different failures call for different questions about responsibility, controls and customer protection."
+      }
+    },
+    "bip324": {
+      "title": "The public ledger does not require plaintext transport.",
+      "summary": "Bitcoin Core 26 adds support for the version 2 peer-to-peer transport protocol. Opportunistic encryption makes passive identification and reading of node traffic harder.",
+      "lead": "Bitcoin Core 26 adds support for the version 2 peer-to-peer transport protocol. Opportunistic encryption makes passive identification and reading of node traffic harder.",
+      "date": "6 December 2023",
+      "keywords": "bip324",
+      "sections": {
+        "howItWorks": "Transport privacy protects some network metadata; it does not hide the public transaction ledger or automatically authenticate peers.",
+        "whatTheEvidenceDoesNotProve": "The 2023 date identifies implementation support. BIP 324 was assigned in 2019, and adoption across connections is not instantaneous or universal.",
+        "rolloutAndLimits": "Bitcoin Core 26.0 included experimental BIP 324 transport support, disabled by default. Its release did not automatically encrypt every connection across the network."
+      }
+    },
+    "what-belongs-in-a-bitcoin-block": {
+      "title": "What belongs in a Bitcoin block?",
+      "summary": "Ordinals inscriptions used Bitcoin transactions to carry digital content. They reopened a debate about uses of limited block space. The question is both technical and social: who decides which valid uses are worthwhile, and who pays when demand increases?",
+      "lead": "Ordinals inscriptions used Bitcoin transactions to carry digital content. They reopened a debate about uses of limited block space.",
+      "date": "2023 · inscriptions retrospective",
+      "keywords": "what belongs in a bitcoin block",
+      "sections": {
+        "whatThisChanged": "Limited block space can be used for more than straightforward payments. Inscriptions put digital content into transactions, prompting disagreement about priorities and the costs of competing uses.",
+        "howItWorks": "Existing witness and script capabilities can support uses not anticipated by every participant. Paid block space is scarce even when users disagree about which uses are worthwhile.",
+        "aCloserHistoricalDetail": "The BRC-20 experiment used inscriptions to describe token operations, while software outside Bitcoin consensus interpreted token balances. Bitcoin nodes checking a valid transaction do not thereby endorse those tokens or guarantee that different indexers agree.",
+        "whatTheEvidenceDoesNotProve": "Valid under the rules and desirable to a particular user are different judgments. Inscriptions are not newly issued bitcoin. Fee conditions also have multiple causes, so one use should not be blamed for every increase.",
+        "aboutThisDate": "Ordinals inscriptions and the later BRC-20 experiment were separate developments during 2023. This annual overview appears at year-end, not on a claimed launch day for both technologies."
+      }
+    },
+    "a-familiar-wrapper-arrives": {
+      "title": "A familiar wrapper arrives.",
+      "summary": "The SEC approved US spot bitcoin exchange-traded products. Brokerage customers gained another route to price exposure, with providers and custodians between them and the asset. Approval was not an endorsement of bitcoin or a promise of safety.",
+      "lead": "The SEC approved US spot bitcoin exchange-traded products. Brokerage customers gained another route to price exposure, with providers and custodians between them and the asset.",
+      "date": "2024-01-10",
+      "keywords": "a familiar wrapper arrives",
+      "sections": {
+        "whatThisChanged": "A brokerage account can offer exposure through a listed product, while a custodian handles the underlying bitcoin. The buyer owns an interest in the product rather than directly controlling the private keys.",
+        "howItWorks": "An ETP share and direct control of bitcoin are different forms of exposure. Custody, market structure, fees and legal rights sit between the share holder and the underlying asset.",
+        "aCloserHistoricalDetail": "The SEC approved exchange rule changes for 11 spot Bitcoin products on 10 January 2024. Listing approval did not endorse the asset. Customers bought product shares, with fees and custody arrangements, rather than receiving keys to bitcoin.",
+        "whatTheEvidenceDoesNotProve": "That can simplify access but adds product fees, provider rules and custody arrangements. SEC approval permitted these US products under the relevant framework; it was not a judgment that bitcoin was safe or suitable for everyone."
+      }
+    },
+    "the-fourth-halving": {
+      "title": "The fourth halving.",
+      "summary": "At block 840,000, the subsidy fell to 3.125 bitcoin. The event renewed questions about miners' costs and future security funding. The scheduled reduction did not dictate future prices or guarantee that transaction fees would replace subsidy income.",
+      "lead": "At block 840,000, the subsidy fell to 3.125 bitcoin. The event renewed questions about miners' costs and future security funding.",
+      "date": "2024-04-20",
+      "keywords": "the fourth halving",
+      "sections": {
+        "whatThisChanged": "At block 840,000 the subsidy changed from 6.25 to 3.125 bitcoin. Transaction fees remained another source of miner income, while costs depended on equipment, electricity and competition.",
+        "howItWorks": "A block's coinbase can contain subsidy plus transaction fees. The subsidy reduction should not be confused with a reduction in all miner revenue or a mechanical change in market price.",
+        "whatTheEvidenceDoesNotProve": "Long-term security funding is an open economic question. A lower subsidy does not establish that fees will replace it, nor does it determine the next market price. The date displayed here uses UTC."
+      }
+    },
+    "samourai": {
+      "title": "Privacy software becomes a criminal-law battleground.",
+      "summary": "US authorities charge Samourai Wallet's founders and seize infrastructure, disrupting a Bitcoin privacy service. The case sharpens debate over software, coordination, criminal proceeds and money-transmission obligations.",
+      "lead": "US authorities charge Samourai Wallet's founders and seize infrastructure, disrupting a Bitcoin privacy service. The case sharpens debate over software, coordination, criminal proceeds and money-transmission obligations.",
+      "date": "24 April 2024",
+      "keywords": "samourai",
+      "sections": {
+        "howItWorks": "The network can remain operational while particular wallet services, servers and distribution channels are removed.",
+        "whatTheEvidenceDoesNotProve": "Charges were allegations in April 2024. The later record includes guilty pleas to an unlicensed money-transmission conspiracy and 2025 sentences; neither event establishes that all privacy tools or all CoinJoin use are illegal."
+      }
+    },
+    "copa-wright": {
+      "title": "An identity claim faces the evidence.",
+      "summary": "England's High Court publishes its reasons for finding that Craig Wright did not write the Bitcoin whitepaper, create the system or operate as Satoshi Nakamoto. The judgment scrutinizes an extensive evidentiary record.",
+      "lead": "England's High Court publishes its reasons for finding that Craig Wright did not write the Bitcoin whitepaper, create the system or operate as Satoshi Nakamoto. The judgment scrutinizes an extensive evidentiary record.",
+      "date": "20 May 2024",
+      "keywords": "copa wright",
+      "sections": {
+        "howItWorks": "A pseudonymous project can attract claims of personal authority and intellectual-property control. Courts can test particular claims without identifying the actual creator.",
+        "whatTheEvidenceDoesNotProve": "20 May dates the reasoned judgment; the result had been announced orally in March. The ruling does not reveal who Satoshi is."
+      }
+    },
+    "a-decade-later-repayment-begins": {
+      "title": "A decade later, repayment begins.",
+      "summary": "The Mt. Gox trustee began bitcoin and bitcoin-cash repayments in July. The long interval made the human cost of custody failure visible: lost access, legal procedures and uncertainty. Beginning repayments did not mean every creditor had been paid.",
+      "lead": "The Mt. Gox trustee began bitcoin and bitcoin-cash repayments in July. The long interval made the human cost of custody failure visible: lost access, legal procedures and uncertainty.",
+      "date": "5 July 2024",
+      "keywords": "a decade later repayment begins",
+      "sections": {
+        "whatThisChanged": "For creditors, the passing years mattered: access to assets was delayed while legal and administrative work continued. Repayment beginning is therefore a human milestone as well as a financial one.",
+        "howItWorks": "A blockchain can preserve assets while legal entitlement, distribution and intermediary procedures take years to resolve.",
+        "whatTheEvidenceDoesNotProve": "Different creditors can face different steps and timetables. Trustee notices continued to matter after July 2024. This entry records the start of repayments, not a claim that all claims were settled by the review date."
+      }
+    },
+    "seized-bitcoin-is-sold-under-legal-rules": {
+      "title": "Seized bitcoin is sold under legal rules.",
+      "summary": "Saxon authorities sold nearly 50,000 bitcoin connected to criminal proceedings. The proceeds were held for the case. This was a legal asset-disposal process, not simply a national investment manager deciding to time the market.",
+      "lead": "Saxon authorities sold nearly 50,000 bitcoin connected to criminal proceedings. The proceeds were held for the case.",
+      "date": "19 June to 12 July 2024",
+      "keywords": "seized bitcoin is sold under legal rules",
+      "sections": {
+        "whatThisChanged": "Assets held in criminal proceedings are governed by legal duties and procedures. A sale under those rules is not equivalent to an investment fund making an ordinary portfolio decision.",
+        "whatTheEvidenceDoesNotProve": "The proceeds remained connected to the proceedings. This record does not establish that the sale caused a particular market move; proving that would require evidence beyond the timing of a large transaction.",
+        "aboutThisDate": "The Saxony prosecutor's announcement on 16 July describes sales from 19 June through 12 July. This interval is placed at its end; the announcement date is not the start of sales."
+      }
+    },
+    "hundred-thousand": {
+      "title": "Six figures become a public symbol.",
+      "summary": "Bitcoin trades above US$100,000 and attracts broad mainstream coverage. Like dollar parity in 2011, a round number becomes a cultural marker for an expanding and politically contested market.",
+      "lead": "Bitcoin trades above US$100,000 and attracts broad mainstream coverage. Like dollar parity in 2011, a round number becomes a cultural marker for an expanding and politically contested market.",
+      "date": "5 December 2024",
+      "keywords": "hundred thousand",
+      "sections": {
+        "howItWorks": "Nominal dollar prices connect a scarce digital unit to global speculation, institutional narratives and public attention.",
+        "whatTheEvidenceDoesNotProve": "Markets are fragmented: this is not a single universal price or a claim about an exact first minute at every venue. A milestone says nothing certain about future returns or social usefulness."
+      }
+    },
+    "mica-moves-into-application": {
+      "title": "MiCA moves into application.",
+      "summary": "The EU framework became broadly applicable in December 2024, while some existing providers could use national transitional arrangements. Legal protection depended on the service, entity and authorisation status, not just a familiar brand name.",
+      "lead": "The EU framework became broadly applicable in December 2024, while some existing providers could use national transitional arrangements. Legal protection depended on the service, entity and authorisation status, not just a familiar brand name.",
+      "date": "30 December 2024",
+      "keywords": "mica moves into application",
+      "sections": {
+        "whatThisChanged": "Application made the framework relevant to ongoing service provision, but transitional arrangements could still affect existing businesses. Different national periods meant customers could not infer status from a date alone.",
+        "howItWorks": "Authorization and conduct requirements govern covered businesses across a shared legal framework, with national transitional arrangements.",
+        "whatTheEvidenceDoesNotProve": "Rules for particular asset categories also had their own phases. The practical questions remained which company served the customer, where it was authorised and what protections applied to that activity.",
+        "aboutThisDate": "MiCA's general application began on 30 December. Titles covering asset-referenced and e-money tokens applied from 30 June 2024. Provider transition periods were a further, distinct question."
+      }
+    },
+    "el-salvador-changes-the-terms": {
+      "title": "El Salvador changes the terms.",
+      "summary": "El Salvador approved changes to its Bitcoin law on 29 January 2025, making private acceptance voluntary and changing the tax-payment framework. The IMF later reported that the prohibition on paying taxes in bitcoin took effect on 1 May. Approval and implementation were separate stages.",
+      "lead": "El Salvador approved changes to its Bitcoin law on 29 January 2025, making private acceptance voluntary and changing the tax-payment framework. The IMF later reported that the prohibition on paying taxes in bitcoin took effect on 1 May.",
+      "date": "29 January 2025",
+      "keywords": "el salvador changes the terms",
+      "sections": {
+        "whatThisChanged": "Making acceptance voluntary changes the position of a private merchant. Requiring taxes in dollars also distinguishes what individuals may choose from what the state requires for a public obligation.",
+        "howItWorks": "The distinction between mandatory acceptance, optional payments and public-sector exposure becomes central to the law's revision.",
+        "whatTheEvidenceDoesNotProve": "The reforms qualify the original 2021 story. They are evidence of a policy change, not a complete measurement of compliance, use or public attitudes. Later reporting on Chivo adds another piece rather than replacing this one.",
+        "aboutThisDate": "The timeline date is legislative approval. The IMF's later review dates the tax-payment prohibition to 1 May 2025; programme commitments and Chivo's later changes should not all be treated as completed on 29 January."
+      }
+    },
+    "bybit-custody": {
+      "title": "Custody risk crosses networks.",
+      "summary": "The FBI attributed the theft of about $1.5 billion in virtual assets from Bybit to North Korean actors. It reported that some stolen assets were converted to bitcoin and other assets.",
+      "lead": "The FBI attributed the theft of about $1.5 billion in virtual assets from Bybit to North Korean actors. It reported that some stolen assets were converted to bitcoin and other assets.",
+      "date": "2025-02-21",
+      "keywords": "bybit custody",
+      "sections": {
+        "whyItMatters": "An incident at a custodian can spread across trading venues and blockchains. Users depend on signing procedures, operational controls and the ability of intermediaries to respond.",
+        "whatTheEvidenceDoesNotProve": "This was not a failure of Bitcoin's consensus rules. The stolen value was not simply a bitcoin balance, and attribution should remain tied to the dated FBI statement.",
+        "aboutThisDate": "The theft occurred on 21 February. The FBI published its attribution on 26 February 2025. The stolen assets were on Ethereum; this was a custody incident, not a failure of Bitcoin consensus."
+      }
+    },
+    "a-government-creates-a-reserve-policy": {
+      "title": "A government creates a reserve policy.",
+      "summary": "A US executive order established a Strategic Bitcoin Reserve intended initially to use finally forfeited government holdings. It also directed work on budget-neutral acquisition strategies. A policy authorisation is different from proof that new purchases actually occurred.",
+      "lead": "A US executive order established a Strategic Bitcoin Reserve intended initially to use finally forfeited government holdings. It also directed work on budget-neutral acquisition strategies.",
+      "date": "2025-03-06",
+      "keywords": "a government creates a reserve policy",
+      "sections": {
+        "whatThisChanged": "A reserve policy defines how a government intends to hold particular assets. The order initially pointed to finally forfeited bitcoin, while directing work on budget-neutral strategies for possible additional acquisition.",
+        "howItWorks": "Assets accumulated through enforcement are assigned a different policy role. The order also directs work on budget-neutral acquisition strategies.",
+        "whatTheEvidenceDoesNotProve": "Authorisation, an announced strategy and a completed purchase are different facts. This entry does not infer new purchases or holdings totals from the executive order, and it does not adopt the order's political claims as neutral evidence."
+      }
+    },
+    "the-electricity-bill-becomes-measurable": {
+      "title": "The electricity bill becomes measurable.",
+      "summary": "Cambridge's mining report estimated annual electricity use at 138 TWh. Its survey also examined energy sources and industrial conditions. The figures depend on coverage and methods; a cleaner energy mix does not automatically mean less total electricity use.",
+      "lead": "Cambridge's mining report estimated annual electricity use at 138 TWh. Its survey also examined energy sources and industrial conditions.",
+      "date": "2025-04-28",
+      "keywords": "the electricity bill becomes measurable",
+      "sections": {
+        "whatThisChanged": "Electricity demand is a physical part of a digital service. Cambridge estimated annual network use at 138 TWh in its 2025 report, using a model and industry evidence rather than a meter attached to the entire network.",
+        "howItWorks": "Its sample covers roughly 48% of network hashrate at collection. The report estimates annual electricity use near 138 TWh and discusses an energy mix that includes renewables, nuclear power and fossil fuels.",
+        "whatTheEvidenceDoesNotProve": "Energy mix, electricity consumption and emissions answer different questions. Nuclear energy is not renewable; cleaner supply does not necessarily mean lower demand. This is a dated research estimate, not a live November 2026 reading."
+      }
+    },
+    "in-kind-etps": {
+      "title": "The fund's plumbing changes.",
+      "summary": "The SEC permits in-kind creation and redemption for covered Bitcoin and Ether ETPs. Authorized participants can exchange underlying assets for shares rather than relying only on cash-based processes.",
+      "lead": "The SEC permits in-kind creation and redemption for covered Bitcoin and Ether ETPs. Authorized participants can exchange underlying assets for shares rather than relying only on cash-based processes.",
+      "date": "29 July 2025",
+      "keywords": "in kind etps",
+      "sections": {
+        "howItWorks": "The change concerns institutional fund mechanics, potentially altering operational costs and flows between custodians, markets and funds.",
+        "whatTheEvidenceDoesNotProve": "It is not a promise that ordinary shareholders can redeem every share for bitcoin, a new Bitcoin consensus rule, or a general investment endorsement."
+      }
+    },
+    "the-debate-over-data-continues": {
+      "title": "The debate over data continues.",
+      "summary": "Bitcoin Core 30.0 changed default handling of data-carrying transactions. The change belongs in the continuing discussion about what node software relays and miners include. These defaults are not the same thing as changing the maximum supply or the rules for valid blocks.",
+      "lead": "Bitcoin Core 30.0 changed default handling of data-carrying transactions. The change belongs in the continuing discussion about what node software relays and miners include.",
+      "date": "2025-10-10",
+      "keywords": "the debate over data continues",
+      "sections": {
+        "whatThisChanged": "A node can choose which transactions to relay or keep waiting locally. Those policies are not identical to the consensus rules that decide whether a block is valid.",
+        "howItWorks": "Policy decides what a node normally relays or includes in its own templates; consensus decides which blocks it accepts as valid. These layers are related but not interchangeable.",
+        "whatTheEvidenceDoesNotProve": "Core 30.0's default-policy changes continued the argument about data use. Installing software does not by itself give a developer control over every node. The monetary supply limit was not changed by these defaults."
+      }
+    },
+    "tax-reporting-gathers-more-information": {
+      "title": "Tax reporting gathers more information.",
+      "summary": "DAC8 rules began applying to reportable crypto-asset activity in the EU. Providers started collecting information for the 2026 reporting year, with the first cross-border exchanges due in 2027. Collection and reporting are different milestones.",
+      "lead": "DAC8 rules began applying to reportable crypto-asset activity in the EU. Providers started collecting information for the 2026 reporting year, with the first cross-border exchanges due in 2027.",
+      "date": "2026-01-01",
+      "keywords": "tax reporting gathers more information",
+      "sections": {
+        "whatThisChanged": "Reporting rules make information about covered activity available to tax authorities. Collection begins before authorities exchange the resulting reports across borders.",
+        "whatTheEvidenceDoesNotProve": "For DAC8, 2026 collection and the first 2027 exchanges are different milestones. The rules do not create one common EU tax rate or establish that every movement between wallets is taxable. Tax reporting and tax liability are different questions."
+      }
+    },
+    "wallet-migration-bug": {
+      "title": "Migration can be as dangerous as storage.",
+      "summary": "Bitcoin Core warns that a rare failure during legacy-wallet migration in versions 30.0 and 30.1 can delete unrelated files in the wallet directory. Affected binaries are removed from official distribution pending a fix.",
+      "lead": "Bitcoin Core warns that a rare failure during legacy-wallet migration in versions 30.0 and 30.1 can delete unrelated files in the wallet directory. Affected binaries are removed from official distribution pending a fix.",
+      "date": "5 January 2026",
+      "keywords": "wallet migration bug",
+      "sections": {
+        "howItWorks": "A wallet's keys and backups depend on filesystem and migration code as well as cryptographic primitives. Software-maintenance work can create custody risk.",
+        "whatTheEvidenceDoesNotProve": "The advisory concerns specific migration conditions, not every wallet, ordinary transaction processing or Bitcoin's consensus rules. It records the January warning, not an assertion that the problem remained unfixed in November.",
+        "whatHappenedNext": "Bitcoin Core 30.2 subsequently documented fixes for the legacy-wallet migration failure and related directory-deletion problem. The warning describes specific conditions in affected versions, not a failure of Bitcoin transaction validation or evidence that every wallet was affected."
+      }
+    },
+    "brazil-s-framework-reaches-supervision": {
+      "title": "Brazil's framework reaches supervision.",
+      "summary": "Brazil's Central Bank identifies Resolution 520 of 2025 as governing virtual-asset service providers and confirms its authorisation and supervisory role. This is a follow-up to the 2022 law, showing the distance between legislation and operational rules.",
+      "lead": "Brazil's Central Bank identifies Resolution 520 of 2025 as governing virtual-asset service providers and confirms its authorisation and supervisory role. This is a follow-up to the 2022 law, showing the distance between legislation and operational rules.",
+      "date": "2 February 2026",
+      "keywords": "brazil s framework reaches supervision",
+      "sections": {
+        "whatThisChanged": "Operational rules turn a broad legislative framework into expectations for providers and supervisors. The Central Bank's FAQ links that work to Resolution 520 of 2025 and its authorisation role.",
+        "howItWorks": "Bitcoin trading and custody businesses face institutional requirements beyond the mere existence of an open payment protocol.",
+        "whatTheEvidenceDoesNotProve": "The rules entered into force in February 2026, but transitional processes and later amendments still matter. That date does not establish that every provider had completed authorisation.",
+        "fromIssuanceToApplication": "Brazil's Central Bank issued Resolutions 519, 520 and 521 of 2025, covering authorisation, operation and the foreign-exchange aspects of virtual-asset services. The framework's entry into force on 2 February 2026 takes the 2022 statute into a more concrete supervisory phase."
+      }
+    },
+    "twenty-million": {
+      "title": "Most issuance is already behind us.",
+      "summary": "The block-subsidy schedule reached approximately 20 million bitcoin in March 2026. The remaining issuance is spread over increasingly small rewards.",
+      "lead": "The block-subsidy schedule reached approximately 20 million bitcoin in March 2026. The remaining issuance is spread over increasingly small rewards.",
+      "date": "2026-03-09",
+      "keywords": "twenty million",
+      "sections": {
+        "whyItMatters": "The schedule is front-loaded: the first decades account for most potential issuance. This helps explain why the last fraction takes so much longer than the first millions.",
+        "whatTheEvidenceDoesNotProve": "Scheduled issuance is not the same as spendable or circulating supply. Unclaimed rewards, unspendable outputs and lost keys prevent a single total from describing what people can actually use."
+      }
+    },
+    "sec-interpretation-2026": {
+      "title": "Agencies explain their reading of the law.",
+      "summary": "The SEC issues an interpretation on federal securities laws and crypto assets, joined by related CFTC guidance. The document discusses asset categories and transactions, including distinctions relevant to Bitcoin and proof-of-work mining.",
+      "lead": "The SEC issues an interpretation on federal securities laws and crypto assets, joined by related CFTC guidance. The document discusses asset categories and transactions, including distinctions relevant to Bitcoin and proof-of-work mining.",
+      "date": "17 March 2026",
+      "keywords": "sec interpretation 2026",
+      "sections": {
+        "howItWorks": "An asset's characteristics and the contract through which it is offered can produce different legal questions. Agency interpretation changes regulatory guidance, not Bitcoin's validation rules.",
+        "whatTheEvidenceDoesNotProve": "17 March is issuance; the document specifies 23 March effectiveness. This is not a newly enacted congressional market-structure statute, a replacement for binding court precedent, or immunity for every Bitcoin-related investment contract.",
+        "aboutThisDate": "The conformed SEC/CFTC interpretation states \"Effective Date: March 23, 2026\" on page 1. This entry remains anchored to issuance on 17 March."
+      }
+    },
+    "maintenance-continues-behind-the-scenes": {
+      "title": "Maintenance continues behind the scenes.",
+      "summary": "Bitcoin Core 31.0 introduced a redesigned way to manage groups of pending transactions, alongside fixes and other changes. The story is about maintaining a system people rely on. A software release is not, by itself, a change to Bitcoin's monetary rules.",
+      "lead": "Bitcoin Core 31.0 introduced a redesigned way to manage groups of pending transactions, alongside fixes and other changes. The story is about maintaining a system people rely on.",
+      "date": "2026-04-19",
+      "keywords": "maintenance continues behind the scenes",
+      "sections": {
+        "whatThisChanged": "The mempool is a node's waiting area for transactions that have not yet been confirmed. Managing related transactions together can matter because one may depend on another.",
+        "whatTheEvidenceDoesNotProve": "Core 31.0 changed that management through cluster mempool work alongside other improvements. This records a documented release, not a claim that 31.0 is the newest version at the review date or that monetary rules changed."
+      }
+    },
+    "europe-s-longest-transition-ends": {
+      "title": "Europe's longest transition ends.",
+      "summary": "The latest EU-wide deadline for MiCA transitional arrangements arrived. ESMA explained the expectations for authorisation and orderly exits. The practical issue for users was which legal entity held their assets and what would happen if a provider could not continue.",
+      "lead": "The latest EU-wide deadline for MiCA transitional arrangements arrived. ESMA explained the expectations for authorisation and orderly exits.",
+      "date": "2026-07-01",
+      "keywords": "europe s longest transition ends",
+      "sections": {
+        "whatThisChanged": "Transition periods allowed some existing providers time to move into the new framework. ESMA's deadline was the latest end point; some countries had already ended their arrangements earlier.",
+        "howItWorks": "A common deadline brings authorization status, client communication and orderly transfer of assets into focus for Bitcoin service users.",
+        "whatTheEvidenceDoesNotProve": "Customers needed to understand whether their provider could continue and how an orderly exit would work. Authorisation brings obligations and oversight, but does not guarantee that an asset keeps its value or that losses become impossible."
+      }
+    },
+    "bip110-split": {
+      "title": "A proposal fails to become a shared rule.",
+      "summary": "BIP 110 proposed temporary restrictions on certain data in Bitcoin blocks. Its own change log records that it was closed on 9 August 2026 following a chain split and stalled mining. The proposal did not become the shared rules of Bitcoin's dominant chain.",
+      "lead": "BIP 110 proposed temporary restrictions on certain data in Bitcoin blocks. Its own change log records that it was closed on 9 August 2026 following a chain split and stalled mining.",
+      "date": "9 August 2026",
+      "keywords": "bip110 split",
+      "sections": {
+        "whyAgreementMatters": "A proposal can describe precise rules without persuading the wider network to adopt them. Participants choose software independently, while miners and services also affect which history remains useful to others. A split exposes the distance between proposing a rule and building agreement around it.",
+        "whatTheEvidenceDoesNotProve": "The proposal record documents closure after a split. It does not establish that its restrictions activated on Bitcoin's dominant chain. Early block counts are snapshots, not final totals. The proposal's arguments about which uses Bitcoin should prioritise are its authors' position, not neutral findings.",
+        "aboutThisDate": "The BIP change log records closure on 9 August following a split and stalled mining. That is a document-status date, not a measurement of the precise moment a chain split began."
+      }
+    },
+    "clarity-cloture": {
+      "title": "A procedural hurdle is not a final statute.",
+      "summary": "An attempt to advance the Digital Asset Market Clarity Act in the US Senate fails at a procedural vote. The vote concerned whether to move forward with considering the bill, not whether its entire contents should become law.",
+      "lead": "An attempt to advance the Digital Asset Market Clarity Act in the US Senate fails at a procedural vote. The vote concerned whether to move forward with considering the bill, not whether its entire contents should become law.",
+      "date": "15 September 2026",
+      "keywords": "clarity cloture",
+      "sections": {
+        "howItWorks": "Trading businesses can be affected by uncertainty about which agency oversees their activities. Legislative proposals still have to pass procedural steps and political negotiation. An agency publishing guidance and Congress passing a statute are different developments.",
+        "whatTheEvidenceDoesNotProve": "This was not enactment or a final vote rejecting every provision of the bill. Contemporary reports and the final official tally differ after a procedural vote switch; the project does not turn the initial count into the definitive result."
+      }
+    },
+    "the-national-experiment-keeps-changing": {
+      "title": "The national experiment keeps changing.",
+      "summary": "The IMF reported that majority ownership and control of Chivo had moved to a private operator, while remaining public exposure still needed attention. The follow-up shows why adoption stories need updates: ownership, obligations and actual use can change after launch.",
+      "lead": "The IMF reported that majority ownership and control of Chivo had moved to a private operator, while remaining public exposure still needed attention. The follow-up shows why adoption stories need updates: ownership, obligations and actual use can change after launch.",
+      "date": "2026-10-01",
+      "keywords": "the national experiment keeps changing",
+      "sections": {
+        "whatThisChanged": "Who owns and controls a wallet service affects governance and public exposure. The IMF's update reported a transfer of majority ownership and control, while noting that remaining public exposure still needed to be unwound.",
+        "whatTheEvidenceDoesNotProve": "This is a report about institutional arrangements, not a new survey of residents' payment habits. It does not establish that all state involvement ended. The source and date stay attached because this national experiment continues to evolve.",
+        "aboutThisDate": "1 October is the IMF report's publication date. It is not asserted as the exact day of an ownership transfer involving Chivo."
+      }
+    },
+    "core32-1": {
+      "title": "A release records a decision to wait.",
+      "summary": "Bitcoin Core 32.1 is published after version 32.0 is marked in the code repository but not fully released because of late problems. The new release includes fixes and changes to fee estimates and wallet tools.",
+      "lead": "Bitcoin Core 32.1 is published after version 32.0 is marked in the code repository but not fully released because of late problems. The new release includes fixes and changes to fee estimates and wallet tools.",
+      "date": "27 October 2026",
+      "keywords": "core32 1",
+      "sections": {
+        "howItWorks": "Preparing software involves more than assigning a version number. A marked point in the code, a version offered for testing and a fully announced release have different meanings. Choosing to delay a release is part of maintaining software that people rely on.",
+        "whatTheEvidenceDoesNotProve": "This entry records a documented release before the 8 November 2026 cutoff. Publication does not mean that every user installed it or that Bitcoin's shared monetary rules changed. Version numbers should not be confused with network-wide activation."
+      }
+    },
+    "custody-risk-returns-to-the-headlines": {
+      "title": "Custody risk returns to the headlines.",
+      "summary": "Binance reported a major security breach, and the FBI attributed the theft to North Korean actors. The exchange described losses across several assets, including bitcoin, and said it would cover them. Investigation and independent review were still ongoing at the cutoff.",
+      "lead": "Binance reported a major security breach, and the FBI attributed the theft to North Korean actors. The exchange described losses across several assets, including bitcoin, and said it would cover them.",
+      "date": "2026-10-29 / 11-03",
+      "keywords": "custody risk returns to the headlines",
+      "sections": {
+        "whatThisChanged": "The exchange described a breach affecting several assets, including bitcoin. The FBI separately attributed the theft to North Korean actors. Those are different sources making different claims about the same developing incident.",
+        "whatTheEvidenceDoesNotProve": "The company's statement that it would cover losses is not an independent audit or proof that every customer has been made whole. This entry is provisional as of 8 November 2026. It concerns custody systems, not a demonstrated failure of Bitcoin consensus.",
+        "aboutThisDate": "The incident was reported for 29 October, the FBI attribution for 31 October and Binance's update for 3 November. This developing account retains an 8 November information cutoff. A promise to cover losses is not proof that every customer has been repaid."
+      }
+    },
+    "fifth-halving": {
+      "title": "The next step is written in blocks.",
+      "summary": "Under current rules, block 1,050,000 reduces the subsidy from 3.125 to 1.5625 BTC. The year is an estimate, not an appointment.",
+      "lead": "Under current rules, block 1,050,000 reduces the subsidy from 3.125 to 1.5625 BTC. The year is an estimate, not an appointment.",
+      "date": "Expected around 2028",
+      "assumption": "Under current consensus rules; calendar timing is estimated.",
+      "keywords": "fifth halving",
+      "sections": {
+        "whyItMatters": "The reduction changes newly issued bitcoin, not existing balances. Miners also receive transaction fees, while their costs depend on equipment, electricity and competition.",
+        "whatTheEvidenceDoesNotProve": "The rule does not guarantee a price increase or a particular security outcome. This is a projection under current consensus rules, not a promise about future adoption or calendar timing."
+      }
+    },
+    "issuance-ends": {
+      "title": "When new issuance ends.",
+      "summary": "Under current rules, the last positive block subsidy is at height 6,929,999. From block 6,930,000, the subsidy is zero; blocks can still carry transactions.",
+      "lead": "Under current rules, the last positive block subsidy is at height 6,929,999. From block 6,930,000, the subsidy is zero; blocks can still carry transactions.",
+      "date": "Estimated around 2140",
+      "assumption": "Under current consensus rules; calendar timing is estimated.",
+      "keywords": "issuance ends",
+      "sections": {
+        "whyItMatters": "Transaction fees could continue to compensate miners. Whether fees support enough security is an economic question, not a guarantee hidden in the issuance formula.",
+        "whatTheEvidenceDoesNotProve": "Around 2140 is a calendar estimate. The theoretical subsidy sum is slightly below 21 million BTC and is not the spendable supply. This does not predict that the network stops or that its future rules cannot be debated."
+      }
+    },
+    "ctv": {
+      "title": "Spending can follow a template.",
+      "summary": "CTV proposes letting an output commit to a template for a later spending transaction.",
+      "lead": "CTV proposes letting an output commit to a template for a later spending transaction.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "ctv",
+      "sections": {
+        "howTheIdeaWorks": "Today, a spending condition can ask for a valid signature. This proposal would add a way to check whether parts of the next transaction match a previously chosen template. Think of preparing a route for funds before they move. That can help a wallet designer build safeguards, but a route fixed in advance can also be inconvenient when circumstances change.",
+        "whyItMatters": "It could support designs for vaults or coordinating future transactions, with trade-offs in flexibility and implementation.",
+        "whatTheEvidenceDoesNotProve": "A draft, an activation client or miner signalling does not establish adoption by the network."
+      }
+    },
+    "csfs": {
+      "title": "A signature could check supplied data.",
+      "summary": "CHECKSIGFROMSTACK proposes checking a signature against a message supplied to a script.",
+      "lead": "CHECKSIGFROMSTACK proposes checking a signature against a message supplied to a script.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "csfs",
+      "sections": {
+        "whyCheckingAMessageIsDifferent": "Bitcoin normally checks signatures as part of authorising a transaction. This proposal would let a script check a signature against supplied data. The distinction matters to people building more elaborate spending rules: a signature could support another condition inside a larger design. The operation alone does not tell the network whether an outside statement is true.",
+        "whyItMatters": "The operation could be combined with other designs to express additional spending conditions. Its usefulness depends on the surrounding construction.",
+        "whatTheEvidenceDoesNotProve": "A possible application is not a deployed product or an activated consensus rule."
+      }
+    },
+    "opcat": {
+      "title": "Two pieces of data could become one.",
+      "summary": "OP_CAT proposes joining two values inside a script. The specification is marked complete in the reviewed record.",
+      "lead": "OP_CAT proposes joining two values inside a script. The specification is marked complete in the reviewed record.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "opcat",
+      "sections": {
+        "aSmallToolWithAWiderDebate": "Joining two pieces of data sounds ordinary. In a spending script, however, a small building block can make other constructions possible. That is why the discussion is about more than one short instruction. Developers must examine combinations, resource limits and failure cases. For most people, any practical benefit would arrive through wallets or services built on top, not through using the instruction directly.",
+        "whyItMatters": "A small operation can support more complex constructions. Review must consider the resulting capabilities as well as the simplicity of the operation itself.",
+        "whatTheEvidenceDoesNotProve": "Complete describes the specification, not mainnet activation or community agreement."
+      }
+    },
+    "anyprevout": {
+      "title": "A channel update could be easier to reuse.",
+      "summary": "ANYPREVOUT proposes signatures that do not commit to the exact previous output being spent.",
+      "lead": "ANYPREVOUT proposes signatures that do not commit to the exact previous output being spent.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "anyprevout",
+      "sections": {
+        "whatThisCouldChangeForPayments": "An ordinary transaction points to particular earlier outputs. The proposed signature rules relax part of that connection, so a suitable update can work with compatible outputs in a larger construction. This is relevant to research on payment channels and replacing older states. Wallet software, channel design and careful deployment would still be needed. A proposal in the repository does not change the channels people use today.",
+        "whyItMatters": "Compatible transactions could be rebound in designs for off-chain payment updates, changing how participants manage their state.",
+        "whatTheEvidenceDoesNotProve": "This is a draft proposal. It does not make an existing Lightning channel automatically use a new update mechanism."
+      }
+    },
+    "consensus-cleanup": {
+      "title": "Maintenance can reach the rules themselves.",
+      "summary": "Consensus Cleanup proposes a group of changes addressing long-standing edge cases. The reviewed specification is marked complete.",
+      "lead": "Consensus Cleanup proposes a group of changes addressing long-standing edge cases. The reviewed specification is marked complete.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "consensus cleanup",
+      "sections": {
+        "whyMaintenanceIsASocialQuestionToo": "A network must check transactions and blocks consistently. Unusual cases can make that work harder or expose weaknesses in rules. The proposal groups several repairs, rather than offering a new consumer feature. Even maintenance requires review and coordination: independent users have to decide which software and rules to accept. Calling a change a cleanup does not remove the need to examine its consequences.",
+        "whyItMatters": "The proposal targets timewarp, costly validation and other weaknesses. Rules that appear invisible to most users can matter to the resilience of the shared system.",
+        "whatTheEvidenceDoesNotProve": "A completed specification is not an activated soft fork. There is no activation date stated here."
+      }
+    },
+    "p2mr": {
+      "title": "Preparing for a different kind of attack.",
+      "summary": "Pay-to-Merkle-Root proposes a new output type similar to Taproot, with the key-spending path removed.",
+      "lead": "Pay-to-Merkle-Root proposes a new output type similar to Taproot, with the key-spending path removed.",
+      "date": "No activation date",
+      "assumption": "No activation date. Proposal status is not network adoption.",
+      "keywords": "p2mr",
+      "sections": {
+        "protectionHasMoreThanOneLayer": "Taproot offers a key-spending route and a script-spending route. This proposal removes the direct key route and commits to a tree of scripts instead. Reducing one kind of key exposure can be useful without solving every cryptographic risk. Signatures, old outputs, wallet migration and the way funds are eventually spent remain part of the wider problem. There is no reliable calendar date for an attack implied by this proposal.",
+        "whyItMatters": "The draft addresses some risks from prolonged exposure of public keys. It is part of a wider discussion about cryptography and migration.",
+        "whatTheEvidenceDoesNotProve": "It is not complete quantum protection and does not establish a date when quantum attacks become practical. The proposal remains distinct from an activated network rule."
+      }
+    }
+  }
+}

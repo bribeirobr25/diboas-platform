@@ -1,0 +1,1 @@
+export { BtcHistoryPage } from './BtcHistoryPage';
