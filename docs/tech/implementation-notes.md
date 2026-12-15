@@ -1330,8 +1330,8 @@ architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
   reads (`STANDALONE_ONLY_UI_KEYS`) are left out of the copy so the reachability ratchet stays exact. The data folder
   is in `.prettierignore`: formatting it would break the recorded hashes (and `prettier --write` run from `apps/web`
   does not read the root ignore file: format named files only). The sync drops every WebP's EXIF and XMP chunks
-  (`scripts/btc-history/webp.mjs`): the agencies' photos carry names, contacts and camera serials.
-- **The styles are one scoped CSS Module,** generated once by `scripts/btc-history/scope-css.mjs` (BTC-SCOPE-1):
+  (`apps/web/scripts/btc-history/webp.mjs`): the agencies' photos carry names, contacts and camera serials.
+- **The styles are one scoped CSS Module,** generated once by `apps/web/scripts/btc-history/scope-css.mjs` (BTC-SCOPE-1):
   every selector starts with `.root`; btc-history's colours and type scale stay literals (founder decision 7, a
   page-only exception to the token rule); fonts are diBoaS's; the stage height and scroll targets take
   `--nav-height` for the fixed header. The archive row's title is a `<span class="archive-row-title">`, not an `<h3>`
@@ -1343,7 +1343,7 @@ architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
   and pushes nothing (`managedByNext`): Next copies `__NA` only from the current entry and reloads the page on Back
   to an entry without it. The tab title is restored only while it still shows the story's title (after a client
   navigation the next page owns it), and the dialog cleanup swallows the `close` event it causes itself.
-- **Image `sizes` are measured, not guessed:** after any change to the files in `scripts/btc-history/fingerprint.mjs`
+- **Image `sizes` are measured, not guessed:** after any change to the files in `apps/web/scripts/btc-history/fingerprint.mjs`
   rebuild, `next start`, and run `node apps/web/scripts/btc-history/measure-image-sizes.mjs`; `images.test.ts` fails
   on a stale fingerprint.
 - **Bundle budget:** the page's catalogues are lazy client chunks (the i18n loader's template import), which raised
