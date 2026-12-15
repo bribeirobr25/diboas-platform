@@ -64,5 +64,11 @@
   "talkNav": {
     "label": "Talk-Navigation",
     "allTalks": "Alle Talks"
+  },
+  "bitcoinHistory": {
+    "kicker": "Interaktive Zeitleiste",
+    "title": "Bitcoin: Die menschliche Geschichte",
+    "body": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme.",
+    "cta": "Zeitleiste erkunden"
   }
 }

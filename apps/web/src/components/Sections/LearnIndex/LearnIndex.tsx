@@ -8,6 +8,7 @@ import { LESSON_EVENTS } from '@/lib/learn';
 import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { CinematicHeroFactory } from '@/components/Sections/CinematicHero';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
+import { BtcHistoryCard } from './BtcHistoryCard';
 import styles from './LearnIndex.module.css';
 
 interface LearnIndexProps {
@@ -50,6 +51,7 @@ export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
         <div className={styles.arcBlock}>
           <TalkArcFactory enableAnalytics={enableAnalytics} />
         </div>
+        <BtcHistoryCard />
       </SectionContainer>
 
       <SectionContainer variant="standard" padding="standard" as="section">

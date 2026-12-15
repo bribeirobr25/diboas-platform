@@ -176,6 +176,9 @@ export const B2C_FOOTER_NAV = [
   },
   // Surfaced in the footer too (redesign Phase 1) → the /tools hub indexes all 10.
   { id: 'moneyTools', labelKey: 'landing-b2c.footer.nav.moneyTools', href: ROUTES.TOOLS },
+  // P18 B3: the footer had no Learn entry; the label is the header menu's own for /learn
+  // (common.navigation.landing.learn), so one destination keeps one name.
+  { id: 'learn', labelKey: 'landing-b2c.footer.nav.learn', href: ROUTES.LEARN },
   // 2026-05-13: route renamed to `/market`; label "Adelaide Market" stays.
   { id: 'adelaideDaily', labelKey: 'landing-b2c.footer.nav.adelaideDaily', href: ROUTES.MARKET },
   { id: 'about', labelKey: 'landing-b2c.footer.nav.about', href: ROUTES.ABOUT },
