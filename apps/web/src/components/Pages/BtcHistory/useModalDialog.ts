@@ -8,6 +8,8 @@
 import { useEffect, type RefObject } from 'react';
 import { currentStoryButton, scrollToHistory } from './dom';
 
+const swallow = (ev: Event) => ev.stopImmediatePropagation();
+
 export function useModalDialog(ref: RefObject<HTMLDialogElement | null>) {
   useEffect(() => {
     const el = ref.current;
@@ -20,7 +22,12 @@ export function useModalDialog(ref: RefObject<HTMLDialogElement | null>) {
     }
     document.body.style.overflow = 'hidden';
     return () => {
-      el?.close();
+      // The close this cleanup causes is not the reader's: in development Strict Mode remounts the dialog at once and
+      // its queued close event would otherwise reach onClose and go Back.
+      if (el?.open) {
+        el.addEventListener('close', swallow, { capture: true, once: true });
+        el.close();
+      }
       document.body.style.overflow = overflow;
       const target =
         previous?.isConnected &&

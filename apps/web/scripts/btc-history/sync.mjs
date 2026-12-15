@@ -6,13 +6,14 @@
  *   node apps/web/scripts/btc-history/sync.mjs --from <checkout> --draft --out <dir>   (writes nowhere tracked)
  *   node apps/web/scripts/btc-history/sync.mjs --check                                 (re-hash what SOURCE.json records)
  *
- * Normal mode refuses a checkout with uncommitted changes, a commit that is not btc-history's `main`, or a commit whose
+ * Normal mode refuses a checkout with uncommitted changes, a commit that is not btc-history's `origin/main`, or a commit whose
  * `npm run check` fails (it runs it; that also builds the WebP files this script copies). It writes:
  *   - the 12 catalogues into packages/i18n/translations/<locale>/, byte for byte except the interface keys only
  *     btc-history's standalone site reads (STANDALONE_ONLY_UI_KEYS), which the copy leaves out;
  *   - apps/web/src/lib/btc-history/data/timeline.json and images.json: only the fields the page reads (an allow-list),
  *     plus the catalogue keys derived with btc-history's own slug();
- *   - the WebP files into apps/web/public/assets/btc-history/, only the ones whose bytes changed;
+ *   - the WebP files into apps/web/public/assets/btc-history/ without their EXIF/XMP metadata (webp.mjs), only the
+ *     ones whose bytes changed;
  *   - data/contentShape.json (derived counts) and data/SOURCE.json (btc-history commit + sha256 of every file written).
  * `--scope data` writes only data/. A run that would rewrite more than 10% of the existing images stops unless
  * `--reencode` is given, so an upstream encoder change cannot silently rewrite the published history.
@@ -23,6 +24,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import { stripWebpMetadata } from './webp.mjs';
 
 const HERE = path.dirname(url.fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '../../../..');
@@ -79,7 +81,22 @@ export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 /** `/assets/approved-v18/x.jpg` → `/assets/btc-history/approved-v18/x.jpg` (the base the variants hang off). */
-const localSrc = (src) => src.replace(/^\/assets\//, `${IMAGE_URL_PREFIX}/`);
+/** An upstream image path: `/assets/` then plain path segments only (no `..`, no empty or dot segment). */
+export function assetPath(src) {
+  const rest =
+    typeof src === 'string' && src.startsWith('/assets/') ? src.slice('/assets/'.length) : null;
+  if (!rest || rest.split('/').some((seg) => !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(seg)))
+    throw new Error(`refused image path ${JSON.stringify(src)}`);
+  return rest;
+}
+/** A repo-relative path that stays under `dir` once resolved, or throws. */
+export function contained(dir, rel) {
+  const base = path.resolve(REPO_ROOT, dir);
+  const target = path.resolve(REPO_ROOT, rel);
+  if (!target.startsWith(base + path.sep)) throw new Error(`refused path outside ${dir}: ${rel}`);
+  return target;
+}
+const localSrc = (src) => `${IMAGE_URL_PREFIX}/${assetPath(src)}`;
 const variantFile = (src, width) => `${src.replace(/\.[a-z0-9]+$/i, '')}-${width}.webp`;
 
 /** The fields of one story the page reads. Text (title, summary, lead, date, sections, keywords) comes from the catalogue. */
@@ -155,7 +172,9 @@ export function buildFromCheckout(from) {
     const v = variantsIn[original];
     variants[images[art].src] = { width: v.width, height: v.height, widths: v.widths };
     for (const w of v.widths) {
-      const rel = variantFile(original, w).replace(/^\/assets\//, '');
+      if (!Number.isInteger(w) || w <= 0)
+        throw new Error(`refused image width ${w} for ${original}`);
+      const rel = assetPath(variantFile(original, w));
       webp.set(`${IMAGE_DIR}/${rel}`, path.join(from, 'dist/assets', rel));
     }
   }
@@ -205,14 +224,15 @@ function verifyCheckout(from) {
   if (git(from, 'status', '--porcelain'))
     throw new Error('btc-history checkout has uncommitted changes');
   const head = git(from, 'rev-parse', 'HEAD');
-  const mains = ['main', 'origin/main'].map((ref) => {
+  // Only what btc-history has published: a local `main` may hold commits nobody reviewed.
+  const published = (() => {
     try {
-      return git(from, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`);
+      return git(from, 'rev-parse', '--verify', '--quiet', 'origin/main^{commit}');
     } catch {
       return null;
     }
-  });
-  if (!mains.includes(head)) throw new Error(`btc-history HEAD ${head} is not main`);
+  })();
+  if (head !== published) throw new Error(`btc-history HEAD ${head} is not origin/main`);
   const check = spawnSync('npm', ['run', 'check'], { cwd: from, stdio: 'inherit' });
   if (check.status !== 0)
     throw new Error('btc-history `npm run check` failed; nothing was written');
@@ -227,8 +247,10 @@ function writeFile(root, rel, content) {
 }
 
 export function sync({ from, scope = 'all', draft = false, out, reencode = false }) {
+  const root = draft ? path.resolve(out ?? '') : REPO_ROOT;
+  if (draft && (root === REPO_ROOT || root.startsWith(REPO_ROOT + path.sep)))
+    throw new Error('--draft writes outside the repository; give --out a folder elsewhere');
   const commit = draft ? git(from, 'rev-parse', 'HEAD') : verifyCheckout(from);
-  const root = draft ? path.resolve(out) : REPO_ROOT;
   const built = buildFromCheckout(from);
   const previous = fs.existsSync(path.join(REPO_ROOT, SOURCE_FILE))
     ? readJson(path.join(REPO_ROOT, SOURCE_FILE)).files
@@ -243,7 +265,7 @@ export function sync({ from, scope = 'all', draft = false, out, reencode = false
     for (const [rel, abs] of built.webp) {
       if (!fs.existsSync(abs))
         throw new Error(`missing built image ${rel}; run npm run check in btc-history`);
-      const bytes = fs.readFileSync(abs);
+      const bytes = stripWebpMetadata(fs.readFileSync(abs));
       const hash = sha256(bytes);
       if (previous[rel]) {
         existing += 1;
@@ -263,11 +285,14 @@ export function sync({ from, scope = 'all', draft = false, out, reencode = false
     if (!draft)
       for (const rel of Object.keys(previous))
         if (rel.startsWith(`${IMAGE_DIR}/`) && !files[rel])
-          fs.rmSync(path.join(root, rel), { force: true });
+          fs.rmSync(contained(IMAGE_DIR, rel), { force: true });
   } else {
     for (const [rel, hash] of Object.entries(previous)) if (!files[rel]) files[rel] = hash;
   }
-  const sorted = Object.fromEntries(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)));
+  // Code-unit order, the same on every machine (localeCompare depends on the locale).
+  const sorted = Object.fromEntries(
+    Object.entries(files).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  );
   writeFile(root, SOURCE_FILE, json({ source: 'btc-history', commit, files: sorted }));
   return { commit, contentShape: built.contentShape, written: Object.keys(sorted).length, root };
 }

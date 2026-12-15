@@ -78,4 +78,33 @@ describe('BtcHistoryPage', () => {
     expect(location.hash).toBe(`#story-${events[0].id}`);
     expect(document.title).toContain('| diBoaS');
   });
+
+  it('should never skip a heading level, on the page, in a story and in the archive', () => {
+    const skips = (root: ParentNode) => {
+      const levels = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) =>
+        Number(h.tagName[1])
+      );
+      return levels.filter((l, i) => i > 0 && l > levels[i - 1] + 1);
+    };
+    renderPage('en');
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(skips(document)).toEqual([]);
+    act(() => {
+      fireEvent.click(document.querySelector('.cinema-object.is-current') as Element);
+    });
+    const story = document.querySelector('dialog.evidence-room[open]') as HTMLElement;
+    expect(story.querySelector('h2')).toBeTruthy();
+    expect(skips(story)).toEqual([]);
+    cleanup();
+    history.replaceState(null, '', '/en/learn/bitcoin-history');
+    renderPage('en');
+    act(() => {
+      fireEvent.click(
+        document.querySelector('.cinema-toolbar button[aria-haspopup="dialog"]') as Element
+      );
+    });
+    const archive = document.querySelector('dialog.archive-dialog[open]') as HTMLElement;
+    expect(archive.querySelector('h2')).toBeTruthy();
+    expect(skips(archive)).toEqual([]);
+  });
 });

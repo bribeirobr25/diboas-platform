@@ -75,6 +75,9 @@ const PROTECTION = new RegExp(
     'werterhalt',
     'wertstabil',
     'bleibt erhalten',
+    'erhalten (?:bleib|zu bleib)', // "… erhalten bleiben", the subordinate-clause order (P18 audit)
+    '\\bconserv(?:a|am|an|ar|e|em|en|ara|aran)\\b', // es/pt conservar — not English "conservative"
+    '\\bintact', // mantém intacto, intacto, intact
     'trotz(?:en|t)',
     '\\bbewahr(?!ung)', // bewahren — not Aufbewahrung / Bewährung
   ].join('|'),
@@ -144,6 +147,16 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     {
       why: 'a denial: the schedule cannot promise that a household will preserve its savings',
       sha: 'e89f4a7e0d26de4c',
+    },
+  'pt-BR:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
+    {
+      why: 'a denial: the schedule cannot promise that a family will keep its savings intact',
+      sha: '3d107274c158a0b4',
+    },
+  'es:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
+    {
+      why: 'a denial: the schedule cannot promise that a household will conserve its savings',
+      sha: '033494f3aca32825',
     },
   'en:btc-history-stories:events.japan-regime.summary': {
     why: 'regulatory fact: consumer-protection rules placed around exchanges, no claim about a currency',
@@ -331,6 +344,11 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'Schützt z.B. vor Inflation und Abwertung.',
       'We protect e.g. against inflation.',
       'Protection against a weak U.S. dollar.',
+      // P18 audit: the translated forms of a claim the English stems already catch.
+      'Bitcoin conserva tu poder adquisitivo.',
+      'Deine Kaufkraft wird erhalten bleiben.',
+      'dass die Ersparnisse eines Haushalts trotz Inflation erhalten bleiben',
+      'O bitcoin mantém intacto o seu poder de compra.',
     ])
       expect(protectsACurrency(claim), claim).toBe(true);
     // An abbreviation's dot inside a LONG text (over the short-text length) must not split a claim.
@@ -355,6 +373,8 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'Die Aufbewahrung erfolgt in einer Wallet, in Dollar.',
       'Der Sitz der Bewährung, 5 Euro.',
       'A bug bounty program on Immunefi, paid in dollars',
+      'A conservative estimate, in dollars.',
+      'Sie erhalten eine Bestätigung in Euro.',
     ])
       expect(protectsACurrency(safe), safe).toBe(false);
     // …and a protection word in a neighbouring sentence of a long text is not a pairing.

@@ -1,5 +1,5 @@
 // The inputs that decide how wide each btc-history image is painted (plan P18, D-A8). data/image-sizes.json records
-// the fingerprint it was measured against; imageManifest.test.ts fails when these files change without a re-measure.
+// the fingerprint it was measured against; images.test.ts fails when these files change without a re-measure.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

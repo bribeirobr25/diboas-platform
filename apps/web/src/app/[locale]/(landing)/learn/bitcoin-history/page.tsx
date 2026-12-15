@@ -30,12 +30,21 @@ export default async function BitcoinHistoryPage({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
   if (!isValidLocale(localeParam)) notFound();
   const locale = localeParam as SupportedLocale;
-  const pageMessages = await loadPageNamespaces(locale, [UI_NS, STORIES_NS, IMAGES_NS, 'learn', 'landing-b2c']);
+  const pageMessages = await loadPageNamespaces(locale, [
+    UI_NS,
+    STORIES_NS,
+    IMAGES_NS,
+    'learn',
+    'landing-b2c',
+  ]);
   const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(
     [
       { name: pageMessages['learn.nav.home'] ?? 'Home', url: '/' },
       { name: pageMessages['learn.nav.label'] ?? 'Learn', url: '/learn' },
-      { name: pageMessages['btc-history-ui.page.title'] ?? 'Bitcoin: The Human Story', url: BTC_HISTORY_PATH },
+      {
+        name: pageMessages['btc-history-ui.page.title'] ?? 'Bitcoin: The Human Story',
+        url: BTC_HISTORY_PATH,
+      },
     ],
     locale
   );
@@ -43,7 +52,12 @@ export default async function BitcoinHistoryPage({ params }: LocalePageProps) {
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[breadcrumbs]} />
       <div className="main-page-wrapper">
-        <SectionErrorBoundary sectionId="btc-history" sectionType="BtcHistoryPage" enableReporting context={{ page: "learn/bitcoin-history" }}>
+        <SectionErrorBoundary
+          sectionId="btc-history"
+          sectionType="BtcHistoryPage"
+          enableReporting
+          context={{ page: 'learn/bitcoin-history' }}
+        >
           <BtcHistoryPage />
         </SectionErrorBoundary>
         <MinimalFooter

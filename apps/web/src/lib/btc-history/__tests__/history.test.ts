@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   freshState,
+  managedByNext,
   newEntryKey,
   ownsEntry,
   readState,
@@ -22,13 +23,21 @@ function nextLikeHistory() {
       state = data;
       return;
     }
-    const copied = { ...(data ?? {}), __NA: true, __PRIVATE_NEXTJS_INTERNALS_TREE: {} };
+    // Next copies its fields only from the CURRENT entry (copyNextJsInternalHistoryState).
+    const copied: Record<string, unknown> = { ...(data ?? {}) };
+    if (state?.__NA) copied.__NA = state.__NA;
+    if (state?.__PRIVATE_NEXTJS_INTERNALS_TREE)
+      copied.__PRIVATE_NEXTJS_INTERNALS_TREE = state.__PRIVATE_NEXTJS_INTERNALS_TREE;
     if (url) routerUpdates.push(url);
     state = copied;
   };
   return {
     get state() {
       return state;
+    },
+    /** An in-page link (the skip link) leaves a new entry with a null state. */
+    followInPageLink() {
+      state = null;
     },
     routerUpdates,
     pushState: (data: Record<string, unknown> | null, _: string, url?: string) => write(data, url),
@@ -112,5 +121,19 @@ describe('safeWrite against Next-like history', () => {
 
   it('should make distinct entry keys', () => {
     expect(newEntryKey()).not.toBe(newEntryKey());
+  });
+});
+
+describe('managedByNext', () => {
+  it('should tell Next-managed entries from the null entry an in-page link leaves', () => {
+    const history = nextLikeHistory();
+    expect(managedByNext(history.state)).toBe(true);
+    history.followInPageLink();
+    expect(managedByNext(history.state)).toBe(false);
+    // Two writes in one tick on that entry: the marker write gets no __NA, so Back to it would reload in Next.
+    safeWrite(history, 'replaceState', { beneath: 'k' });
+    expect(managedByNext(history.state)).toBe(false);
+    expect(managedByNext({ overlay: 'story' })).toBe(false);
+    expect(managedByNext('x')).toBe(false);
   });
 });

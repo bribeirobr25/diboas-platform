@@ -20,6 +20,11 @@ import {
   type MeasuredSizes,
 } from '../images';
 import { sizesFingerprint } from '../../../../scripts/btc-history/fingerprint.mjs';
+import {
+  stripWebpMetadata,
+  webpMetadata,
+  webpSize,
+} from '../../../../scripts/btc-history/webp.mjs';
 
 const PUBLIC = path.resolve(__dirname, '../../../../public');
 const CATALOGUE = path.resolve(
@@ -68,6 +73,54 @@ describe('btc-history images', () => {
     const onDisk = walk(path.join(PUBLIC, 'assets/btc-history')).map((p) => p.slice(PUBLIC.length));
     expect(onDisk.filter((f) => !expected.has(f))).toEqual([]);
     expect(onDisk.length).toBe(contentShape.webp);
+  });
+
+  it('should publish no photo metadata and label every file with its real width', () => {
+    // The agencies' EXIF/XMP (names, contacts, serial numbers) never ships; sync.mjs strips it (webp.mjs).
+    const carrying: string[] = [];
+    const mislabelled: string[] = [];
+    for (const [src, v] of Object.entries(imagesData.variants))
+      for (const w of v.widths) {
+        const file = variantPath(src, w);
+        const bytes = readFileSync(path.join(PUBLIC, file));
+        if (webpMetadata(bytes).length) carrying.push(file);
+        const size = webpSize(bytes);
+        if (size.width !== w || Math.abs(size.height - (w * v.height) / v.width) > 1)
+          mislabelled.push(`${file} is ${size.width}×${size.height}`);
+      }
+    expect(carrying).toEqual([]);
+    expect(mislabelled).toEqual([]);
+  });
+
+  it('should strip EXIF and XMP from a WebP and leave the image chunks alone (detector self-test)', () => {
+    const chunk = (type: string, data: Buffer) => {
+      const head = Buffer.alloc(8);
+      head.write(type, 0, 'latin1');
+      head.writeUInt32LE(data.length, 4);
+      return Buffer.concat([head, data, Buffer.alloc(data.length % 2)]);
+    };
+    const vp8x = Buffer.alloc(10);
+    vp8x[0] = 0x08 | 0x04; // EXIF + XMP flags
+    vp8x.writeUIntLE(119, 4, 3); // 120 wide
+    vp8x.writeUIntLE(79, 7, 3); // 80 high
+    const body = Buffer.concat([
+      Buffer.from('WEBP', 'latin1'),
+      chunk('VP8X', vp8x),
+      chunk('VP8L', Buffer.from([0x2f, 0, 0, 0, 0])),
+      chunk('EXIF', Buffer.from('Photographer: someone')),
+      chunk('XMP ', Buffer.from('<x:xmpmeta>desk@example.test</x:xmpmeta>')),
+    ]);
+    const head = Buffer.alloc(8);
+    head.write('RIFF', 0, 'latin1');
+    head.writeUInt32LE(body.length, 4);
+    const withMetadata = Buffer.concat([head, body]);
+    expect(webpMetadata(withMetadata)).toEqual(['EXIF', 'XMP ']);
+    const clean = stripWebpMetadata(withMetadata);
+    expect(webpMetadata(clean)).toEqual([]);
+    expect(clean.includes(Buffer.from('desk@'))).toBe(false);
+    expect(clean[20] & 0x0c).toBe(0);
+    expect(webpSize(clean)).toEqual({ width: 120, height: 80 });
+    expect(() => webpSize(Buffer.from('RIFF\x04\0\0\0WEBX'))).toThrow();
   });
 
   it('should keep the width ladder ending at the source width, never enlarged', () => {

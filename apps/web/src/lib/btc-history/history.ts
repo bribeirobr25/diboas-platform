@@ -53,6 +53,16 @@ export function safeWrite(
   }
 }
 
+/**
+ * Whether Next's router manages the current entry (its state carries `__NA`). Next copies `__NA` into a write only from
+ * the current entry and repairs only the entry current when its router update commits; on popstate it reloads the
+ * page for a non-null state without `__NA`. An in-page link such as the skip link leaves an entry with a null state, so
+ * two writes in one tick there (a marker, then a push) would leave the entry beneath without `__NA`, and Back would
+ * reload. On such an entry the page writes once and pushes nothing until Next has repaired it.
+ */
+export const managedByNext = (state: unknown) =>
+  Boolean(state && typeof state === 'object' && (state as Record<string, unknown>).__NA);
+
 /** Whether closing an overlay may go Back: only when the current entry is the one this page pushed for it. */
 export const ownsEntry = (state: unknown, overlay: Overlay) =>
   readState(state)?.overlay === overlay;

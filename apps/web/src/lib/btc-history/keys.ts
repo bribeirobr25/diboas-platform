@@ -1,6 +1,7 @@
 /**
- * Catalogue keys the page reads, in one place, so the reachability test (D-A4b, BTC-INVARIANTS-1) can prove that every
- * key in the three btc-history catalogues is read and every key read exists.
+ * Catalogue keys the page reads, in one place. btcHistoryReachability.test.tsx (D-A4b, BTC-INVARIANTS-1) uses them to
+ * prove that the story and image catalogues hold exactly the keys the page reads; the interface catalogue is covered by
+ * the site-wide catalogueReachability ratchet.
  */
 import type { TimelineEvent } from './types';
 

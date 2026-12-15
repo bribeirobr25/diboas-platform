@@ -46,15 +46,24 @@ export function Timeline({ text, paused, onToggleMotion }: TimelineProps) {
   const reviewed = text.formatDate(timeline.metadata.reviewedAt);
   const image = imageFor(e.art);
 
-  // While a story is open the tab shows its title (D-A12); the page's own title comes back on close.
-  const pageTitle = useRef<string | null>(null);
+  // While a story is open the tab shows its title (D-A12). The title in place when it opened comes back on close or
+  // unmount, and only while the tab still shows the story's title: after a client navigation the next page owns it.
+  const storyTitle = useRef<{ base: string; shown: string } | null>(null);
   useEffect(() => {
-    if (pageTitle.current === null) pageTitle.current = document.title;
-    document.title = overlay === 'story' ? `${e.title} | diBoaS` : pageTitle.current;
+    const open = storyTitle.current;
+    if (overlay === 'story') {
+      const shown = `${e.title} | diBoaS`;
+      storyTitle.current = { base: open ? open.base : document.title, shown };
+      document.title = shown;
+    } else if (open) {
+      if (document.title === open.shown) document.title = open.base;
+      storyTitle.current = null;
+    }
   }, [overlay, e.title]);
   useEffect(
     () => () => {
-      if (pageTitle.current !== null) document.title = pageTitle.current;
+      const open = storyTitle.current;
+      if (open && document.title === open.shown) document.title = open.base;
     },
     []
   );

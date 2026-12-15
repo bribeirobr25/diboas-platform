@@ -153,7 +153,7 @@ export function imageAttributes(
   if (!v) throw new Error(`No image variants for ${src}`);
   const m = measured[src]?.[context];
   // Not yet measured: the full-width file without srcset lays out exactly like the original, which is also the state
-  // the measurement needs. imageManifest.test.ts requires every displayed image to be measured.
+  // the measurement needs. images.test.ts requires every displayed image to be measured.
   if (!m) return { src: variantPath(src, v.width) };
   const mid = v.widths.find((w) => w >= 720) ?? v.widths[v.widths.length - 1];
   // No `sizes` above the source width: an image sized by its intrinsic width would otherwise be drawn upscaled.

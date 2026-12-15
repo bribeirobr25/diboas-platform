@@ -7,7 +7,13 @@
  * by handlers lives in a ref because popstate can arrive before React re-renders (R-5).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { newEntryKey, ownsEntry, readState, safeWrite } from '@/lib/btc-history/history';
+import {
+  managedByNext,
+  newEntryKey,
+  ownsEntry,
+  readState,
+  safeWrite,
+} from '@/lib/btc-history/history';
 import { fragmentFor, moveKind, routeFrom, type MoveSource } from '@/lib/btc-history/navigation';
 import type { Overlay } from '@/lib/btc-history/types';
 import { keepFocusInView, scrollToHistory } from './dom';
@@ -53,7 +59,9 @@ export function useTimelineHistory(ids: readonly string[]) {
   function move(to: number, source: MoveSource) {
     if (to < 0 || to >= ids.length) return;
     const n = nav.current;
-    const kind = moveKind(ids.indexOf(n.selected), to, source);
+    const planned = moveKind(ids.indexOf(n.selected), to, source);
+    // A jump pushes; on an entry Next does not manage yet it is recorded as a step instead (see managedByNext).
+    const kind = planned === 'jump' && !managedByNext(history.state) ? 'step' : planned;
     if (kind === 'none') return;
     const id = ids[to];
     if (kind === 'step') {
@@ -76,6 +84,14 @@ export function useTimelineHistory(ids: readonly string[]) {
     const n = nav.current;
     if (n.overlay) return;
     flushStep();
+    if (!managedByNext(history.state)) {
+      // One write, no entry of its own: the overlay closes in place, as one opened from a shared link does.
+      if (next === 'story')
+        safeWrite(history, 'replaceState', null, fragmentFor(n.selected, 'story'));
+      n.key = null;
+      show(n.selected, next);
+      return;
+    }
     const key = newEntryKey();
     const marked = safeWrite(history, 'replaceState', { beneath: key });
     const pushed =

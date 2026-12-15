@@ -1,7 +1,8 @@
 /**
  * Gate BTC-SCOPE-1 (plan P18, D-A6): btc-history's styles cannot reach any other diBoaS page. Every selector of the
  * page's stylesheet starts with the CSS module's `.root` (a class only this page renders), no rule targets the
- * document (`html`, `body`, `:root`), and no font or import is loaded; the generator's own rules are checked too.
+ * document (`html`, `body`, `:root`) or a sibling of the page root, and no font, import, registered property, cascade
+ * layer or global keyframes name is declared; the generator's own rules are checked too.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -15,13 +16,18 @@ function unscopedSelectors(css: string): string[] {
   const bad: string[] = [];
   const root = postcss.parse(css);
   root.walkAtRules((at) => {
-    if (['font-face', 'import'].includes(at.name)) bad.push(`@${at.name}`);
+    // Global by nature: a font, an import, a registered property or a cascade layer; a global keyframes name.
+    if (['font-face', 'import', 'property', 'layer'].includes(at.name)) bad.push(`@${at.name}`);
+    if (/keyframes$/.test(at.name) && /:global/.test(at.params))
+      bad.push(`@${at.name} ${at.params}`);
   });
   root.walkRules((rule) => {
     if (rule.parent?.type === 'atrule' && /keyframes$/.test((rule.parent as postcss.AtRule).name))
       return;
     for (const sel of rule.selectors) {
-      if (!/^\.root(?![\w-])/.test(sel.trim())) bad.push(sel);
+      // `.root` must be followed by a descendant/child step or a pseudo of itself, never a sibling combinator that
+      // reaches past the page (`.root ~ :global(footer)`).
+      if (!/^\.root(?![\w-])/.test(sel.trim()) || /^\.root\s*[~+]/.test(sel.trim())) bad.push(sel);
       else if (/(^|[\s>+~(,])(html|body)(?![\w-])|:root\b/.test(sel)) bad.push(sel);
     }
   });
@@ -43,6 +49,13 @@ describe('BTC-SCOPE-1 · the page stylesheet stays on the page', () => {
     expect(unscopedSelectors('@font-face{font-family:x}')).toEqual(['@font-face']);
     expect(unscopedSelectors('.rooted{x:y}')).toEqual(['.rooted']);
     expect(unscopedSelectors('@keyframes k{from{opacity:0}to{opacity:1}}')).toEqual([]);
+    expect(unscopedSelectors('.root ~ :global(footer){x:y}')).toEqual(['.root ~ :global(footer)']);
+    expect(unscopedSelectors('.root+:global(.x){x:y}')).toEqual(['.root+:global(.x)']);
+    expect(unscopedSelectors('@keyframes :global(spin){from{opacity:0}}')).toEqual([
+      '@keyframes :global(spin)',
+    ]);
+    expect(unscopedSelectors('@property --x{syntax:"*";inherits:false}')).toEqual(['@property']);
+    expect(unscopedSelectors('@layer base{.root a{x:y}}')).toEqual(['@layer']);
   });
 
   it('should scope, re-root and drop as the generator promises', () => {

@@ -6,11 +6,20 @@
  * that commit, it is skipped (and says so); it runs in full locally and wherever the history is present.
  */
 import { execFileSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  assetPath,
+  CATALOGUES,
   catalogueCopy,
   check,
+  contained,
+  DATA_DIR,
+  IMAGE_DIR,
+  LOCALES,
   REPO_ROOT,
+  sync,
   SOURCE_FILE,
   STANDALONE_ONLY_UI_KEYS,
 } from '../../../../scripts/btc-history/sync.mjs';
@@ -60,5 +69,41 @@ describe('BTC-SYNC-1 · btc-history content arrives only through the sync', () =
       /page.noscript is gone/
     );
     expect(catalogueCopy('btc-history-stories', '{"a":1}\n', 'test').toString()).toBe('{"a":1}\n');
+  });
+
+  it('should record only repo-relative paths inside the three synced places, and leave nothing unrecorded there', () => {
+    const allowed = [`${DATA_DIR}/`, `${IMAGE_DIR}/`, 'packages/i18n/translations/'];
+    for (const rel of Object.keys(source.files)) {
+      expect(path.isAbsolute(rel) || rel.split('/').includes('..'), rel).toBe(false);
+      expect(
+        allowed.some((a) => rel.startsWith(a)),
+        rel
+      ).toBe(true);
+    }
+    // Not recorded by design: SOURCE.json itself and image-sizes.json (guarded by its own fingerprint).
+    const notRecorded = new Set([SOURCE_FILE, `${DATA_DIR}/image-sizes.json`]);
+    const dataFiles = readdirSync(path.join(REPO_ROOT, DATA_DIR)).map((f) => `${DATA_DIR}/${f}`);
+    const catalogueFiles = LOCALES.flatMap((l: string) =>
+      CATALOGUES.map((c: string) => `packages/i18n/translations/${l}/${c}.json`)
+    );
+    expect(
+      [...dataFiles, ...catalogueFiles].filter((f) => !notRecorded.has(f) && !(f in source.files))
+    ).toEqual([]);
+  });
+
+  it('should refuse image paths that leave the asset folder and a draft written into the repository', () => {
+    expect(assetPath('/assets/complete/16.png')).toBe('complete/16.png');
+    for (const bad of [
+      '/assets/../../.github/x.jpg',
+      'complete/16.png',
+      '/assets/a//b.png',
+      '/assets/.x/y.png',
+    ])
+      expect(() => assetPath(bad), bad).toThrow(/refused image path/);
+    expect(contained(IMAGE_DIR, `${IMAGE_DIR}/complete/16-120.webp`)).toContain(IMAGE_DIR);
+    expect(() => contained(IMAGE_DIR, `${IMAGE_DIR}/../../../package.json`)).toThrow(/outside/);
+    expect(() =>
+      sync({ from: REPO_ROOT, draft: true, out: path.join(REPO_ROOT, 'draft-out') })
+    ).toThrow(/outside the repository/);
   });
 });
