@@ -49,7 +49,7 @@
   },
   "goalNew": {
     "travel": "Viagem",
-    "house": "Casa",
+    "house": "Moradia",
     "study": "Estudos",
     "current": "Hoje: {amount} ({percent})",
     "next": "Continuar",
