@@ -139,6 +139,32 @@ describe('Goal creation guidance and submission', () => {
     };
   }
 
+  it('keeps the scenario editable across Back and applies the suggestion without a ledger write', () => {
+    const { set, submit, year } = setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Education' }));
+    set('nameLabel', 'Course');
+    fireEvent.click(submit);
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '5000' } });
+    expect((screen.getByLabelText('Target amount') as HTMLInputElement).value).toBe('5000');
+    set('monthLabel', String(new Date().getMonth()));
+    set('yearLabel', year);
+    fireEvent.click(submit);
+    const monthly = () =>
+      screen.getByLabelText('Monthly contribution (optional)') as HTMLInputElement;
+    fireEvent.change(monthly(), { target: { value: '-' } });
+    expect(submit.disabled).toBe(true);
+    fireEvent.change(monthly(), { target: { value: '300' } });
+    expect(screen.getByText(/72%/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    fireEvent.click(submit);
+    expect(monthly().value).toBe('300');
+    fireEvent.click(screen.getByRole('button', { name: /Use .* per month/ }));
+    expect(monthly().value).toBe('416.67');
+    expect(screen.getByText(/100%/)).toBeTruthy();
+    expect(create).not.toHaveBeenCalled();
+    fireEvent.change(monthly(), { target: { value: '500' } });
+    expect(screen.getByText(/You could reach your goal by/)).toBeTruthy();
+  });
   it('guides missing fields in order without flagging untouched inputs', () => {
     const { set, submit, year } = setup();
     const hint = (text: string) => {
@@ -252,6 +278,9 @@ describe('Goal creation guidance and submission', () => {
     fireEvent.click(submit);
     await screen.findByText(/Creation unconfirmed/);
     expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Goals' }));
+    expect(push).toHaveBeenCalledWith('/en');
+    expect(create).toHaveBeenCalledTimes(2);
   });
   it.each(['', '0', '50'])('preserves a valid starting amount "%s"', (value) => {
     const { complete, submit, fund: getFund } = setup();
