@@ -57,6 +57,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
   const [month, setMonth] = useState<number | ''>('');
   const [year, setYear] = useState<number | ''>('');
   const [fund, setFund] = useState('');
+  const [badFundInput, setBadFundInput] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const available = useMemo(() => new Decimal(state.buckets.working), [state.buckets.working]);
@@ -72,23 +73,40 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
 
   const nameValid = name.trim().length > 0;
   const horizonValid = horizonSet && !draftErrors.includes('horizon_out_of_range');
-  const fundValid = fundValue === 0 || available.gte(fundValue);
-  const canSubmit = nameValid && targetValue > 0 && horizonValid && fundValid;
+  // A number input can report an empty value while the user is still typing a sign.
+  const fundError = badFundInput
+    ? 'goalNew.errorIncompleteFund'
+    : fundValue < 0
+      ? 'goalNew.errorNegativeFund'
+      : fundValue > 0 && !available.gte(fundValue)
+        ? 'goalNew.errorFund'
+        : null;
+  const canSubmit = nameValid && targetValue > 0 && horizonValid && !fundError;
 
   // Errors surface only once the relevant field is touched (no red on untouched).
   const targetError = target !== '' && targetValue <= 0;
   const horizonError = horizonSet && draftErrors.includes('horizon_out_of_range');
-  const fundError = fundValue > 0 && !fundValid;
   const errors: string[] = [];
   if (targetError) errors.push('goalNew.errorTarget');
   if (horizonError) errors.push('goalNew.errorHorizon');
-  if (fundError) errors.push('goalNew.errorFund');
+  if (fundError) errors.push(fundError);
+
+  function nextHint() {
+    if (submitted || errors.length > 0) return null;
+    if (!nameValid) return 'goalNew.errorName';
+    if (target === '') return 'goalNew.hintTarget';
+    if (month === '' && year === '') return 'goalNew.hintDate';
+    if (month === '') return 'goalNew.hintMonth';
+    if (year === '') return 'goalNew.hintYear';
+    return null;
+  }
+  const hint = nextHint();
   /* Each message is tied to its field (2026-10-18 lane audit, WCAG 3.3.1/1.3.1): the
      field reports `aria-invalid` and points at its own message, so a screen-reader user
      who lands on it hears what is wrong — not only the one-off alert. */
   const errorDomId = (id: string) => `goalnew-${id.replace('goalNew.', '')}`;
-  const invalid = (on: boolean, id: string) =>
-    on ? { 'aria-invalid': true as const, 'aria-describedby': errorDomId(id) } : {};
+  const invalid = (id: string | null) =>
+    id ? { 'aria-invalid': true as const, 'aria-describedby': errorDomId(id) } : {};
 
   function submit() {
     if (!canSubmit || submitted) return;
@@ -134,7 +152,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
         <label className={styles.label} htmlFor="goal-target">
           <FormattedMessage id="goalNew.targetLabel" />
         </label>
-        <div className={styles.amountInput}>
+        <label className={styles.amountInput}>
           <span className={styles.amountPrefix} aria-hidden>
             {symbol}
           </span>
@@ -146,10 +164,10 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
             min={0}
             value={target}
             onChange={(e) => setTarget(e.target.value)}
-            {...invalid(targetError, 'goalNew.errorTarget')}
+            {...invalid(targetError ? 'goalNew.errorTarget' : null)}
             placeholder={zeroPlaceholder}
           />
-        </div>
+        </label>
       </div>
 
       <fieldset className={styles.field}>
@@ -166,7 +184,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
               value={month}
               onChange={(e) => setMonth(e.target.value === '' ? '' : Number(e.target.value))}
               aria-label={intl.formatMessage({ id: 'goalNew.monthLabel' })}
-              {...invalid(horizonError, 'goalNew.errorHorizon')}
+              {...invalid(horizonError ? 'goalNew.errorHorizon' : null)}
             >
               <option value="">{intl.formatMessage({ id: 'goalNew.monthLabel' })}</option>
               {MONTHS.map((m) => (
@@ -185,7 +203,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
               value={year}
               onChange={(e) => setYear(e.target.value === '' ? '' : Number(e.target.value))}
               aria-label={intl.formatMessage({ id: 'goalNew.yearLabel' })}
-              {...invalid(horizonError, 'goalNew.errorHorizon')}
+              {...invalid(horizonError ? 'goalNew.errorHorizon' : null)}
             >
               <option value="">{intl.formatMessage({ id: 'goalNew.yearLabel' })}</option>
               {years.map((y) => (
@@ -208,7 +226,7 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
         <span className={styles.subLabel}>
           <FormattedMessage id="goalNew.startingFrom" />
         </span>
-        <div className={styles.amountInput}>
+        <label className={styles.amountInput}>
           <span className={styles.amountPrefix} aria-hidden>
             {symbol}
           </span>
@@ -219,11 +237,12 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
             inputMode="decimal"
             min={0}
             value={fund}
-            onChange={(e) => setFund(e.target.value)}
-            {...invalid(fundError, 'goalNew.errorFund')}
+            onInput={(e) => setBadFundInput(e.currentTarget.validity.badInput)}
+            onChange={(e) => setFund(e.currentTarget.value)}
+            {...invalid(fundError)}
             placeholder={zeroPlaceholder}
           />
-        </div>
+        </label>
         <p className={styles.hint}>
           <FormattedMessage
             id="goalNew.fundAvailable"
@@ -247,19 +266,13 @@ export function GoalNewScreen({ locale }: { locale: SandboxLocale }) {
         className={styles.createBtn}
         onClick={submit}
         disabled={!canSubmit || submitted}
+        aria-describedby={hint ? 'goalnew-hint' : undefined}
       >
         <FormattedMessage id="goalNew.createCta" />
       </button>
-      {/* A disabled control always says why (the §4.6/§4.7/§4.9/§4.10
-          precedent). The touched-field errors above cover target, horizon and
-          fund; a MISSING NAME had nothing — the CTA simply sat dead with no
-          explanation, and `goalNew.errorName` was written for exactly this and
-          never wired. Stated as a plain hint, not red-on-untouched. */}
-      {!canSubmit && !submitted && !nameValid && errors.length === 0 ? (
-        <p className={styles.hint}>
-          <FormattedMessage id="goalNew.errorName" />
-        </p>
-      ) : null}
+      <div role="status" id="goalnew-hint" className={styles.hint}>
+        {hint ? <FormattedMessage id={hint} /> : null}
+      </div>
     </section>
   );
 }
