@@ -218,28 +218,6 @@
     "header": "Bevor dein Unternehmen entscheidet."
   },
   "footer": {
-    "copyright": "© 2026 diBoaS. Alle Rechte vorbehalten.",
-    "riskDisclaimer": "diBoaS verbindet dich mit dezentralen Finanzsystemen. Renditen sind nicht garantiert. Vergangene Wertentwicklung sagt keine künftigen Ergebnisse voraus. Es bestehen Risiken, darunter Code-Schwachstellen, Marktschwankungen und Zugangsherausforderungen. Verwende nur Mittel, deren Verlust du dir leisten kannst. diBoaS ist keine Bank. Es gilt keine Einlagensicherung.",
-    "micaArticle68": "Der Wert von Kryptowerten kann schwanken. Du kannst dein gesamtes investiertes Geld oder einen Teil davon verlieren. Kryptowerte sind nicht durch Einlagensicherungssysteme gedeckt.",
-    "micaArticle7": "Diese Marketingmitteilung zu Kryptowerten wurde von keiner zuständigen Behörde eines Mitgliedstaats der Europäischen Union überprüft oder genehmigt. Der Anbieter des Kryptowerts ist allein für den Inhalt dieser Marketingmitteilung zu Kryptowerten verantwortlich.",
-    "aiDisclosure": "Bestimmte Inhalte auf dieser Plattform, einschließlich Marktanalysen und Bildungsmaterialien, werden durch künstliche Intelligenz generiert oder unterstützt. KI-generierte Inhalte können Fehler oder Einschränkungen enthalten. Nutzer sollten Informationen unabhängig überprüfen, bevor sie finanzielle Entscheidungen treffen.",
-    "usDisclosure": "",
-    "cvmWarning": "",
-    "fictionalResults": "Die Beispiele auf dieser Seite sind illustrativ und stellen keine realen Unternehmen oder tatsächlichen Ergebnisse dar. Rechner-Projektionen basieren auf hypothetischen Szenarien und historischen Durchschnitten. Die tatsächlichen Ergebnisse werden abweichen.",
-    "cryptoDisclosure": "Kryptoassets sind hochvolatil. Du kannst einen Teil oder dein gesamtes Investment verlieren. Vergangene Wertentwicklung ist kein Indikator für zukünftige Ergebnisse.",
-    "closing": "diBoaS ist eine Technologieplattform, keine Bank und kein Finanzberater. Alle finanziellen Entscheidungen liegen in deiner eigenen Verantwortung.",
-    "nav": {
-      "forYou": "Für Dich",
-      "forBusiness": "Für Unternehmen",
-      "adelaideDaily": "Adelaide Market",
-      "about": "Über uns",
-      "help": "Hilfe",
-      "strategies": "Strategien",
-      "protocols": "Protokolle",
-      "privacy": "Datenschutzerklärung",
-      "terms": "Nutzungsbedingungen",
-      "cookies": "Cookie-Richtlinie"
-    },
     "tagline": "Firmengeld verdient Regeln."
   },
   "waitlistSuccess": {

@@ -39,15 +39,14 @@ const REFERENCE_LOCALE = 'en';
  */
 const LOCALE_SPECIFIC_KEYS = {
   'pt-BR': {
-    'landing-b2b.json': ['calculator.fields.currencyLoss', 'footer.bcbDisclaimer'],
-    'landing-b2c.json': ['footer.brDisclaimer', 'ptbr'],
+    'landing-b2b.json': ['calculator.fields.currencyLoss'],
+    'landing-b2c.json': ['ptbr'],
     'legal/cookies.json': ['sections.brazilNote'],
     // `sections.yourRights.table.rows.7` — Brazil's LGPD adds an eighth right (Revisão de
     // Decisões Automatizadas), the last row of the rights table. Owned by Legal: the
     // exclusion names that one index, so any other row-count change still fails (5.733).
     'legal/privacy.json': ['sections.brazilNote', 'sections.yourRights.table.rows.7'],
     'legal/terms.json': ['sections.brazilNote'],
-    'strategies.json': ['footer.bcbDisclaimer'],
     'waitlist.json': ['legal.bcbDisclaimer'],
   },
   // EU IFR 2015/751 interchange-cap disclosure is an EU-only obligation

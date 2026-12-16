@@ -3,9 +3,12 @@
  *
  * Runs only as the `withdrawal` project (`E2E_WITHDRAWAL=1`), against a build with stub analytics
  * keys: GA's and PostHog's hosts are routed here, so nothing leaves the machine. A `_ga` cookie is
- * planted before the Decline. Two paths: Accept → Decline in one page, and Accept → reload (consent
- * present at load) → Decline. After the Decline: GA4's `ga-disable-<ID>` flag is set, no `_ga*`
- * cookie is left, and PostHog keeps no `ph_*_posthog` item in cookies or storage.
+ * planted before the Decline. "Cookie settings" lives on the cookie policy page, which the footer's
+ * "Cookies" link opens (P19 B3, DR-2026-12-16 answer 3). Two paths: Accept on the home page, then
+ * the footer's "Cookies" link and Decline from the policy's button, in one browsing session; and
+ * Accept on the policy page → reload (consent present at load) → Decline. After the Decline:
+ * GA4's `ga-disable-<ID>` flag is set, no `_ga*` cookie is left, and PostHog keeps no
+ * `ph_*_posthog` item in cookies or storage.
  */
 import { expect, test, type Page } from '@playwright/test';
 
@@ -28,7 +31,9 @@ async function accept(page: Page) {
 }
 
 async function declineFromSettings(page: Page) {
-  await page.getByRole('button', { name: 'Cookie settings' }).first().click();
+  const settings = page.locator('#your-choices').getByRole('button', { name: 'Cookie settings' });
+  await expect(settings).toHaveCount(1);
+  await settings.click();
   const banner = page.getByRole('dialog');
   await expect(banner).toBeVisible();
   await banner.getByRole('button', { name: 'Decline cookies' }).click();
@@ -73,12 +78,14 @@ test('Accept, then Decline from "Cookie settings", stops GA4 and PostHog', async
   await accept(page);
   await expectPostHogStarted(page);
   await plantGaCookie(page);
+  await page.locator('footer').getByRole('link', { name: 'Cookies', exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/legal\/cookies$/);
   await declineFromSettings(page);
   await expectStopped(page);
 });
 
 test('Accept, reload, then Decline stops them too (consent present at load)', async ({ page }) => {
-  await page.goto('/en');
+  await page.goto('/en/legal/cookies');
   await accept(page);
   await page.reload();
   await expectPostHogStarted(page);

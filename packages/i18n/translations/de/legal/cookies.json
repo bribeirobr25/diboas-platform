@@ -9,8 +9,8 @@
   "backToTop": "Nach oben",
   "header": {
     "title": "Cookie-Richtlinie",
-    "lastUpdated": "Zuletzt aktualisiert: 25. November 2026",
-    "notice": "Aktualisiert am 25. November 2026: Wir listen jetzt auf, was die Website in Ihrem Browser speichert, die Anmeldeformulare haben ein eigenes Kästchen, um zu notieren, welcher Link Sie zu uns gebracht hat, und mit dem Button „Cookie-Einstellungen“ können Sie Ihre Wahl ändern."
+    "lastUpdated": "Zuletzt aktualisiert: 16. Dezember 2026",
+    "notice": "Aktualisiert am 16. Dezember 2026: Der Button „Cookie-Einstellungen“ befindet sich jetzt auf dieser Seite, unter „Ihre Wahlmöglichkeiten“, statt am Fuß jeder Seite. Aktualisiert am 25. November 2026: Wir listen jetzt auf, was die Website in Ihrem Browser speichert, die Anmeldeformulare haben ein eigenes Kästchen, um zu notieren, welcher Link Sie zu uns gebracht hat, und mit dem Button „Cookie-Einstellungen“ können Sie Ihre Wahl ändern."
   },
   "sections": {
     "whatAreCookies": {
@@ -155,7 +155,7 @@
       "options": [
         "Das Banner, das bei Ihrem ersten Besuch erscheint und immer dann, wenn Sie auf „Cookie-Einstellungen“ klicken",
         "Ihre Browsereinstellungen",
-        "Den Button „Cookie-Einstellungen“ am Fuß der Seiten dieser Website, der diese Wahl erneut öffnet"
+        "Den Button „Cookie-Einstellungen“ weiter unten, der diese Wahl erneut öffnet"
       ],
       "deleteNote": "Um vorhandene Cookies zu löschen, verwenden Sie die Einstellungen Ihres Browsers."
     },

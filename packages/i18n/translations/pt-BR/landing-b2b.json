@@ -218,28 +218,6 @@
     "header": "Antes da sua empresa decidir."
   },
   "footer": {
-    "copyright": "© 2026 diBoaS. Todos os direitos reservados.",
-    "riskDisclaimer": "A diBoaS conecta você a sistemas de finanças descentralizadas. Retornos não são garantidos. Desempenho passado não prevê resultados futuros. Envolve riscos incluindo vulnerabilidades de código, flutuações de mercado e desafios de acesso. Use apenas fundos que você pode se dar ao luxo de arriscar. A diBoaS não é um banco. Não se aplica seguro de depósitos ou cobertura do FGC.",
-    "micaArticle68": "",
-    "micaArticle7": "",
-    "usDisclosure": "",
-    "cvmWarning": "Retornos passados não são garantia de retorno futuro. Investimentos envolvem riscos e podem ensejar perdas, inclusive da totalidade do capital investido. Percentuais prospectivos refletem apenas a opinião do autor, com base em informações disponíveis à época e consideradas confiáveis.",
-    "aiDisclosure": "Determinados conteúdos desta plataforma, incluindo análises de mercado e materiais educativos, são gerados ou assistidos por inteligência artificial. Conteúdo gerado por IA pode conter erros ou limitações. Usuários devem verificar informações de forma independente antes de tomar decisões financeiras.",
-    "fictionalResults": "Os exemplos nesta página são ilustrativos e não representam negócios reais ou resultados reais. Projeções das calculadoras são baseadas em cenários hipotéticos e médias históricas. Os resultados reais irão variar.",
-    "cryptoDisclosure": "Criptoativos são altamente voláteis. Você pode perder parte ou todo o seu investimento. Desempenho passado não é indicativo de resultados futuros.",
-    "closing": "diBoaS é uma plataforma de tecnologia, não um banco ou consultor financeiro. Todas as decisões financeiras são de sua própria responsabilidade.",
-    "nav": {
-      "forYou": "Para Você",
-      "forBusiness": "Para Empresas",
-      "adelaideDaily": "Adelaide Market",
-      "about": "Sobre nós",
-      "help": "Ajuda",
-      "strategies": "Estratégias",
-      "protocols": "Protocolos",
-      "privacy": "Política de Privacidade",
-      "terms": "Termos de Serviço",
-      "cookies": "Política de Cookies"
-    },
     "tagline": "O caixa da empresa merece regras."
   },
   "waitlistSuccess": {

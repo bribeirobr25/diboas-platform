@@ -29,7 +29,7 @@
     },
     "micaRegulated": {
       "question": "Is diBoaS MiCA-regulated?",
-      "answer": "diBoaS is built non-custodial: it never holds your money or your keys. Under the EU's crypto rules (MiCA), a license is required for services that hold customer funds, and diBoaS is designed not to hold them. The rules keep evolving, and we track them closely; diBoaS opens in each market only when its legal path is confirmed. Either way, your money stays under your control. See the full MiCA notice in our footer."
+      "answer": "diBoaS is built non-custodial: it never holds your money or your keys. Under the EU's crypto rules (MiCA), a license is required for services that hold customer funds, and diBoaS is designed not to hold them. The rules keep evolving, and we track them closely; diBoaS opens in each market only when its legal path is confirmed. Either way, your money stays under your control."
     },
     "pixFaq": {
       "question": "Can I use PIX with diBoaS?",

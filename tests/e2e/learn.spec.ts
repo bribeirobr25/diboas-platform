@@ -47,12 +47,14 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     // The card sits below the arc, never inside it: the arc stays seven talks.
     await expect(page.locator('ol > li')).toHaveCount(7);
     await expect(page.locator('ol a[href$="/learn/bitcoin-history"]')).toHaveCount(0);
-    const card = page.locator('main a[href$="/learn/bitcoin-history"]');
+    // The footer sits inside <main> on these pages and links to the timeline too (P19 B3).
+    const card = page.locator('main a[href$="/learn/bitcoin-history"]:not(footer a)');
     await expect(card).toHaveCount(1);
     await expect(card.getByRole('heading', { level: 2 })).toHaveText('Bitcoin: The Human Story');
 
-    // Every page with the B2C footer now reaches /learn in one click.
+    // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href$="/en/learn/bitcoin-history"]')).toHaveCount(1);
 
     await card.click();
     await expect(page).toHaveURL(/\/en\/learn\/bitcoin-history$/);

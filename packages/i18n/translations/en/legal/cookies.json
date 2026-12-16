@@ -9,8 +9,8 @@
   "backToTop": "Back to top",
   "header": {
     "title": "Cookie Policy",
-    "lastUpdated": "Last Updated: November 25, 2026",
-    "notice": "Updated on November 25, 2026: we now list what the site keeps in your browser, the signup forms have a separate box for noting which link brought you, and a \"Cookie settings\" button lets you change your choice."
+    "lastUpdated": "Last Updated: December 16, 2026",
+    "notice": "Updated on December 16, 2026: the \"Cookie settings\" button is now on this page, under \"Your Choices\", instead of at the foot of every page. Updated on November 25, 2026: we now list what the site keeps in your browser, the signup forms have a separate box for noting which link brought you, and a \"Cookie settings\" button lets you change your choice."
   },
   "sections": {
     "whatAreCookies": {
@@ -155,7 +155,7 @@
       "options": [
         "The banner, which appears on your first visit and whenever you press \"Cookie settings\"",
         "Your browser settings",
-        "The \"Cookie settings\" button at the foot of this site's pages, which reopens this choice"
+        "The \"Cookie settings\" button below, which reopens this choice"
       ],
       "deleteNote": "To delete existing cookies, use your browser's settings."
     },

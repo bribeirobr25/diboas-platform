@@ -84,7 +84,6 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * Config-driven composition pattern (Phase 3E migration).
  * Each section is a self-contained client component with SectionErrorBoundary.
  *
- * - CVM Banner (PT-BR only, before Hero)
  * - Section 1: Hero with trust line + honest limitation
  * - Section 2: Strategy Matrix (6 rows, null handling)
  * - Section 3: Strategy Cards ×10 (expanded with protocols, allocation, use cases)
@@ -93,7 +92,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * - Section 6: How to Choose (3 questions + brand promise)
  * - Section 7: FAQ Accordion (10 items, A/B answer for "safe")
  * - Section 8: Waitlist / CTA
- * - Section 9: Footer Disclaimers (locale-conditional)
+ * - Section 9: Footer (the two legal paragraphs, the same notices in every locale)
  */
 export default async function StrategiesPage({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
@@ -119,8 +118,9 @@ export default async function StrategiesPage({ params }: LocalePageProps) {
       <StructuredData data={[organizationData, breadcrumbData]} />
 
       <main className="main-page-wrapper">
-        {/* Section 1: Hero (CVM disclosures live in the footer for pt-BR, so the
-            standalone top banner was removed to give the hero its full height). */}
+        {/* Section 1: Hero. The pt-BR regulator banner above it was removed earlier (register
+            5.61), and the footer's Brazilian regulator notices by DR-2026-12-16 answer 1, so
+            this page carries no regulator notice. */}
         <StrategiesHeroSection />
 
         {/* Section 2: Strategy Matrix */}
