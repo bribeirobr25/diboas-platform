@@ -68,18 +68,6 @@
       "substack": "Substack"
     }
   },
-  "footer": {
-    "general": "Este conteúdo é apenas para fins educativos e não constitui aconselhamento de investimento, aconselhamento financeiro ou qualquer outro tipo de aconselhamento. Desempenho passado não é indicativo de resultados futuros. Quaisquer dados históricos ou simulações são hipotéticos e não constituem garantias.",
-    "crypto": "O valor dos criptoativos pode flutuar. Você pode perder parte ou a totalidade do seu dinheiro. Criptoativos não são protegidos por sistemas de garantia de depósito.",
-    "stories": "Depoimentos nesta página são exemplos ilustrativos e não representam usuários reais.",
-    "ai": "Parte do conteúdo desta plataforma, incluindo análises de mercado e materiais educacionais, é gerado ou assistido por inteligência artificial. Conteúdo gerado por IA pode conter erros ou limitações. Usuários devem verificar informações de forma independente antes de tomar decisões financeiras.",
-    "closing": "Você decide o que é melhor pra sua situação.",
-    "mica": "",
-    "micaArticle7": "",
-    "cvm": "Retornos passados não são garantia de retorno futuro. Investimentos envolvem riscos e podem ensejar perdas, inclusive da totalidade do capital investido. Percentuais prospectivos refletem apenas a opinião do autor, com base em informações disponíveis à época e consideradas confiáveis.",
-    "bcb": "A diBoaS não é uma instituição financeira autorizada pelo Banco Central do Brasil.",
-    "us": ""
-  },
   "sections": {
     "story": {
       "ariaLabel": "A história, o nome dela era Adelaide"

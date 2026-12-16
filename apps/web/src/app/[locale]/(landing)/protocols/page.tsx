@@ -87,7 +87,6 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * Config-driven composition pattern (Phase 3E migration).
  * Each section is a self-contained client component with SectionErrorBoundary.
  *
- * - CVM Banner (PT-BR only, before Hero)
  * - Section 1: Hero with headline
  * - t1: Transition hook
  * - Section 2: Transparency (intro / why this page exists)
@@ -99,7 +98,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * - t4: Transition hook (pivotal) — "Before you go further, something important."
  * - Section 6: Attention (What This Page Is Not, warm bg)
  * - Section 7: FAQ (8 items)
- * - Section 8: Footer Disclaimers (locale-conditional)
+ * - Section 8: Footer (the two legal paragraphs, the same notices in every locale)
  */
 export default async function ProtocolsPage({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
@@ -125,8 +124,9 @@ export default async function ProtocolsPage({ params }: LocalePageProps) {
       <StructuredData data={[organizationData, breadcrumbData]} />
 
       <main className="main-page-wrapper">
-        {/* Section 1: Hero (CVM disclosures live in the footer for pt-BR, so the
-            standalone top banner was removed to give the hero its full height). */}
+        {/* Section 1: Hero. The pt-BR regulator banner above it was removed earlier (register
+            5.61), and the footer's Brazilian regulator notices by DR-2026-12-16 answer 1, so
+            this page carries no regulator notice. */}
         <div data-section-id="hero-section-protocols">
           <ProtocolsHeroSection />
         </div>

@@ -13,6 +13,8 @@
  * - LegalTableOfContents: Navigation
  * - LegalContentSection: Each policy section
  * - LegalTable: Cookie disclosure tables
+ * - CookieSettingsButton: in "Your Choices", the control that reopens the cookie banner. It moved
+ *   here from the footer (DR-2026-12-16 answer 3); the footer's "Cookies" link opens this page.
  */
 
 import { useTranslation } from '@diboas/i18n/client';
@@ -27,6 +29,8 @@ import {
   LegalList,
   LegalBackToTop,
 } from './LegalDocument';
+import styles from './LegalDocument.module.css';
+import { CookieSettingsButton } from '@/components/CookieConsent/CookieSettingsButton';
 
 export function CookiePolicyContent() {
   const intl = useTranslation();
@@ -204,6 +208,7 @@ export function CookiePolicyContent() {
         <LegalContentSection title={t('sections.yourChoices.title')} id="your-choices">
           <LegalParagraph>{t('sections.yourChoices.content')}</LegalParagraph>
           <LegalList items={choicesOptions} />
+          <CookieSettingsButton className={styles.cookieSettingsButton} />
           <LegalParagraph>{t('sections.yourChoices.deleteNote')}</LegalParagraph>
         </LegalContentSection>
 

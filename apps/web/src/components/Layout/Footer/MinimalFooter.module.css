@@ -104,6 +104,11 @@
 }
 
 .legalLink {
+  /* The Cookies link is the first step to "Cookie settings" now (P19 B3): it keeps the
+     button's 44 px target (W-D1 E6), and its neighbours keep the same height. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--consent-settings-min-target);
   font-size: var(--font-size-sm);
   color: var(--footer-text-color);
   opacity: var(--opacity-75);
@@ -120,18 +125,6 @@
 .legalLink:focus-visible {
   outline: var(--radius-sm) solid var(--color-white);
   outline-offset: var(--spacing-xs);
-}
-
-/* The "Cookie settings" control is a button that looks like its sibling links (W-D1). */
-.legalLinkButton {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--consent-settings-min-target);
-  background: none;
-  border: 0;
-  padding: 0;
-  font-family: inherit;
-  cursor: pointer;
 }
 
 /* Bottom Section */

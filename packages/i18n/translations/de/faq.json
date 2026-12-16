@@ -29,7 +29,7 @@
     },
     "micaRegulated": {
       "question": "Ist diBoaS MiCA-reguliert?",
-      "answer": "diBoaS ist ohne Verwahrung gebaut: Es hält niemals dein Geld oder deine Schlüssel. Nach den EU-Kryptoregeln (MiCA) braucht eine Lizenz, wer Kundengelder verwahrt, und diBoaS ist so gebaut, dass es das nicht tut. Die Regeln entwickeln sich weiter, und wir verfolgen sie genau; diBoaS startet in jedem Markt erst, wenn der rechtliche Weg bestätigt ist. So oder so: Dein Geld bleibt unter deiner Kontrolle. Den vollständigen MiCA-Hinweis findest du in unserer Fußzeile."
+      "answer": "diBoaS ist ohne Verwahrung gebaut: Es hält niemals dein Geld oder deine Schlüssel. Nach den EU-Kryptoregeln (MiCA) braucht eine Lizenz, wer Kundengelder verwahrt, und diBoaS ist so gebaut, dass es das nicht tut. Die Regeln entwickeln sich weiter, und wir verfolgen sie genau; diBoaS startet in jedem Markt erst, wenn der rechtliche Weg bestätigt ist. So oder so: Dein Geld bleibt unter deiner Kontrolle."
     },
     "pixFaq": {
       "question": "Kann ich PIX bei diBoaS nutzen?",

@@ -218,28 +218,6 @@
     "header": "Before your business decides."
   },
   "footer": {
-    "copyright": "© 2026 diBoaS. All rights reserved.",
-    "riskDisclaimer": "diBoaS connects you to decentralized finance systems. Returns are not guaranteed. Past performance does not predict future results. Involves risks including code vulnerabilities, market fluctuations, and access challenges. Only use funds you can afford to risk. diBoaS is not a bank. No deposit insurance applies.",
-    "micaArticle68": "The value of crypto-assets may fluctuate. You may lose some or all of your money. Crypto-assets are not covered by deposit guarantee schemes.",
-    "micaArticle7": "This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.",
-    "aiDisclosure": "Certain content on this platform, including market analysis and educational materials, is generated or assisted by artificial intelligence. AI-generated content may contain errors or limitations. Users should verify information independently before making financial decisions.",
-    "usDisclosure": "US Disclosure: diBoaS is a non-custodial interface providing access to decentralized finance protocols. diBoaS is not registered with the SEC, CFTC, FinCEN, or any state regulatory agency. US regulatory treatment of DeFi is evolving. You are responsible for determining whether your use of this interface complies with applicable laws.",
-    "cvmWarning": "",
-    "fictionalResults": "Examples on this page are illustrative and do not represent real businesses or actual results. Calculator projections are based on hypothetical scenarios and historical averages. Actual results will vary.",
-    "cryptoDisclosure": "Crypto-assets are highly volatile. You may lose some or all of your investment. Past performance is not indicative of future results.",
-    "closing": "diBoaS is a technology platform, not a bank or financial advisor. All financial decisions are your own responsibility.",
-    "nav": {
-      "forYou": "For You",
-      "forBusiness": "For Business",
-      "adelaideDaily": "Adelaide Market",
-      "about": "About",
-      "help": "Help",
-      "strategies": "Strategies",
-      "protocols": "Protocols",
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
-      "cookies": "Cookie Policy"
-    },
     "tagline": "Business cash deserves rules."
   },
   "waitlistSuccess": {
