@@ -49,8 +49,6 @@ import {
   calculateCurrencyDepreciationRetrospective,
   formatRetrospectiveChange,
   formatRetrospectiveNumber,
-  showsAnchorCorrection,
-  EUR_ANCHOR_CORRECTION,
   CURRENCY_DEPRECIATION_OPTIONS,
   CURRENCY_DEPRECIATION_SCENARIO_USD_PERCENT,
   type CurrencyDepreciationOption,
@@ -179,9 +177,6 @@ export function CurrencyDepreciationCalculator() {
   // methodology footnote must all equal the series' anchor pair — never a
   // hand-typed date in the i18n string. Derived from the snapshot (not the
   // result) so the footnote renders even when the amount input is invalid.
-  // Today's date, read once (lazy init keeps render pure); decides whether the dated
-  // euro correction note is still inside its four weeks (5.848, B-13).
-  const [todayIso] = useState(() => new Date().toISOString().slice(0, 10));
   const retrospectiveVintage = useMemo(() => {
     const rate = snapshot.exchangeRates.rates[form.currency];
     if (!rate?.historicalAnchorStart || !rate?.historicalAnchorEnd) return null;
@@ -195,7 +190,6 @@ export function CurrencyDepreciationCalculator() {
     return {
       startMonth: fmt.format(start),
       asOfMonth: fmt.format(end),
-      correctionMonth: fmt.format(new Date(EUR_ANCHOR_CORRECTION.correctedOn)),
       years: Math.round((end.getTime() - start.getTime()) / (365.25 * 24 * 60 * 60 * 1000)),
     };
   }, [snapshot, form.currency, localeKey]);
@@ -532,16 +526,6 @@ export function CurrencyDepreciationCalculator() {
                 years: retrospectiveVintage.years,
               })}
             </p>
-            {/* 5.848 / B-13: a dated correction note under the euro's result for four weeks
-                after the fix; it hides itself after EUR_ANCHOR_CORRECTION.showUntil. */}
-            {showsAnchorCorrection(currency, todayIso) ? (
-              <p className={styles.resultRate}>
-                {t('output.retrospectiveCorrectionNote', {
-                  correctionMonth: retrospectiveVintage.correctionMonth,
-                  startMonth: retrospectiveVintage.startMonth,
-                })}
-              </p>
-            ) : null}
             {/* FX-16 Phase 2 step 4 baseline (2026-05-26): confidence map
                 rewritten — ARS/CLP/COP branches deleted (per FX model §5
                 hyperinflation exclusion); MXN activated at MEDIUM (currency-pain

@@ -15,6 +15,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { stripComments } from '@diboas/test-support';
 import { describe, expect, it } from 'vitest';
 import { makeEuLandingConfig } from '../landing-b2c-eu';
 import { B2C_PTBR_HERO_CONFIG } from '../landing-b2c-ptbr';
@@ -169,5 +170,34 @@ describe('SITE-FOOTER-1: no other footer notice anywhere', () => {
         .map((sentence) => `${ns}: ${sentence}`)
     );
     expect(pointers).toEqual([]);
+  });
+});
+
+/**
+ * 5.1131: the two /market views rendered the footer without its sentence (they passed no
+ * `taglineKey`) while every other page carried it. Every page that renders `MinimalFooter` must
+ * pass a sentence (the hero's; the business page passes its own B2B one), so no page drops it again.
+ */
+describe('SITE-FOOTER-1: the sentence on every page', () => {
+  const APP = join(__dirname, '../../app');
+  const pages = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) return entry.name === '__tests__' ? [] : pages(path);
+      return entry.name.endsWith('.tsx') ? [path] : [];
+    });
+
+  it('should pass a footer sentence wherever the footer renders', () => {
+    const missing = pages(APP).flatMap((file) => {
+      const code = stripComments(readFileSync(file, 'utf8'));
+      const footers = code.match(/<MinimalFooter\b[^>]*>/g) ?? [];
+      return footers
+        .filter((tag) => !/\staglineKey="landing-b2[bc]\.footer\.tagline"/.test(tag))
+        .map(() => relative(APP, file));
+    });
+    expect(missing).toEqual([]);
+    expect(
+      pages(APP).filter((f) => readFileSync(f, 'utf8').includes('<MinimalFooter')).length
+    ).toBeGreaterThan(20);
   });
 });
