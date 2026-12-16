@@ -205,6 +205,7 @@ export function makeEuLandingConfig(locale: EuLocale): EuLandingConfig {
         title: 'landing-b2c.draper.hero.headline',
         description: 'landing-b2c.draper.hero.subtitle',
         ctaText: 'common.navigation.openApp',
+        ctaNote: 'common.navigation.appPlayMoney',
         // P19 B2 (founder 2026-12-15): the hero's one button opens the App; "See the path" is gone.
         ctaHref: PRACTICE_APP_URL,
         ctaTarget: '_self',

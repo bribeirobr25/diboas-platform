@@ -97,7 +97,8 @@
     "shareTitle": "Mi resultado diBoaS",
     "ctaHeadline": "Esto es lo que cambia el acceso justo.",
     "ctaBody": "Únete a la lista de espera para ponerlo a trabajar de verdad.",
-    "appCtaBody": "Prueba tu propio plan en la App. Funciona con dinero de juguete.",
+    "appCtaHeadline": "Tu plan, con dinero de juguete.",
+    "appCtaBody": "Crea tu propio plan en la App. No se mueve dinero real.",
     "ctaLabel": "Unirme a la lista de espera"
   }
 }

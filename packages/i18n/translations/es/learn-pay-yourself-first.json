@@ -40,7 +40,6 @@
     ],
     "cta": {
       "primary": "Dale una función a tu trozo \"primero\"",
-      "primaryNote": "La App funciona con dinero de juguete. No se mueve dinero real.",
       "next": "Siguiente charla: {title}",
       "secondary": "Vendrán más charlas",
       "prev": "Volver a: {title}",

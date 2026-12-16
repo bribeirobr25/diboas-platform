@@ -640,7 +640,7 @@ export function AssetHistoryCalculatorDefault() {
             const disclaimer = `${tShared(`confidence.${result.confidence.toLowerCase()}`)}. ${note}`;
             // P19 B2: the result card opens the App (play money) instead of the home waitlist.
             const cta = {
-              headline: tShared('resultMoment.ctaHeadline'),
+              headline: tShared('resultMoment.appCtaHeadline'),
               body: tShared('resultMoment.appCtaBody'),
               label: intl.formatMessage({ id: 'common.navigation.openApp' }),
               href: PRACTICE_APP_URL,

@@ -18,6 +18,7 @@
  * @vitest-environment happy-dom
  */
 import { readFileSync } from 'node:fs';
+import { stripComments } from '@diboas/test-support';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -220,7 +221,7 @@ describe('market page layout and links', () => {
     'components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationCalculator.tsx',
   ])('should send the result CTA to the App with no signup label when the tool is %s', (file) => {
     // P19 B2: these two result cards opened the home waitlist, which the founder hid.
-    const src = read(file);
+    const src = stripComments(read(file), file);
     expect(src).toMatch(/href: PRACTICE_APP_URL/);
     expect(src).not.toMatch(/#waitlist/);
     expect(src).not.toMatch(/toolSlug:/);
@@ -232,7 +233,7 @@ describe('market page layout and links', () => {
   ])(
     'should send the result CTA to the waitlist form with its tool label when the tool is %s',
     (file, slug) => {
-      const src = read(file);
+      const src = stripComments(read(file), file);
       const hrefs = [...src.matchAll(/href: '(\/[^']*#waitlist)'/g)].map((m) => m[1]);
       expect(hrefs.length).toBeGreaterThan(0);
       // No `?source=` (nothing ever read it; market clean-up W-C): the label rides `toolSlug`.

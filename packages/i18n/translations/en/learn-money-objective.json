@@ -41,7 +41,6 @@
     ],
     "cta": {
       "primary": "Give a piece of it a job",
-      "primaryNote": "The App runs on play money. No real money moves.",
       "next": "Next talk: {title}",
       "secondary": "More talks are on the way",
       "prev": "Back to: {title}",

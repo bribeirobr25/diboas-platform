@@ -387,7 +387,9 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               >
                 {intl.formatMessage({ id: 'common.navigation.openApp' })}
               </LocaleLink>
-              <p className={styles.ctaNote}>{t('beat3.cta.primaryNote')}</p>
+              <p className={styles.ctaNote}>
+                {intl.formatMessage({ id: 'common.navigation.appPlayMoney' })}
+              </p>
             </div>
 
             {/* P-3 (talk-page polish): the two-slot spine navigation. Left =

@@ -108,7 +108,7 @@ export function LandingPtBR() {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §5 Como funciona (3 passos + porta de saída) — clear day. Hero CTA target. */}
+      {/* §5 Como funciona (3 passos + porta de saída) — clear day. */}
       <ScrollReveal>
         <SectionErrorBoundary
           sectionId="how-it-works-ptbr"

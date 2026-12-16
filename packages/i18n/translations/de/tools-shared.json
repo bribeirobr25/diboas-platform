@@ -97,7 +97,8 @@
     "shareTitle": "Mein diBoaS-Ergebnis",
     "ctaHeadline": "Das ändert fairer Zugang.",
     "ctaBody": "Tritt der Warteliste bei, um es wirklich zu nutzen.",
-    "appCtaBody": "Probier deinen eigenen Plan in der App. Sie läuft mit Spielgeld.",
+    "appCtaHeadline": "Dein Plan, mit Spielgeld.",
+    "appCtaBody": "Richte in der App einen eigenen Plan ein. Es fließt kein echtes Geld.",
     "ctaLabel": "Auf die Warteliste"
   }
 }

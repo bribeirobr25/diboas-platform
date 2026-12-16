@@ -97,7 +97,8 @@
     "shareTitle": "My diBoaS result",
     "ctaHeadline": "This is what fair access changes.",
     "ctaBody": "Join the waitlist to put it to work for real.",
-    "appCtaBody": "Try your own plan in the App. It runs on play money.",
+    "appCtaHeadline": "Your plan, in play money.",
+    "appCtaBody": "Set up a plan of your own in the App. No real money moves.",
     "ctaLabel": "Join the waitlist"
   }
 }

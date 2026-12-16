@@ -79,7 +79,6 @@
     ],
     "cta": {
       "primary": "Sieh es in deinen eigenen Zahlen",
-      "primaryNote": "Die App läuft mit Spielgeld. Echtes Geld bewegt sich nicht.",
       "next": "Nächster Talk: {title}",
       "secondary": "Weitere Talks kommen",
       "prev": "Zurück zu: {title}",

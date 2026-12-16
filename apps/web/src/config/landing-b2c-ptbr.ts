@@ -27,6 +27,7 @@ export const B2C_PTBR_HERO_CONFIG: HeroVariantConfig = {
     title: 'landing-b2c.ptbr.hero.headline',
     description: 'landing-b2c.ptbr.hero.subtitle',
     ctaText: 'common.navigation.openApp',
+    ctaNote: 'common.navigation.appPlayMoney',
     // P19 B2 (founder 2026-12-15): the hero's button opens the App.
     ctaHref: PRACTICE_APP_URL,
     ctaTarget: '_self',

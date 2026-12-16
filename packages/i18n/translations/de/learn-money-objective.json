@@ -41,7 +41,6 @@
     ],
     "cta": {
       "primary": "Gib einem Teil davon eine Aufgabe",
-      "primaryNote": "Die App läuft mit Spielgeld. Echtes Geld bewegt sich nicht.",
       "next": "Nächster Talk: {title}",
       "secondary": "Weitere Talks kommen",
       "prev": "Zurück zu: {title}",

@@ -7,7 +7,8 @@
  *    the page at all: no section id and no `#fees` / `#comparison` / `#waitlist` anchor, even
  *    after scrolling to the bottom so every lazily loaded section has rendered;
  * 2. the hero has one button, it opens the App, and its label is the locale's "Open the App";
- * 3. no sign-up form and no sticky phone button remain on the page.
+ * 3. no sign-up form and no fee or comparison table remain on the page;
+ * 4. the line under the hero button says the App runs on play money.
  */
 import { test, expect } from '@playwright/test';
 
@@ -17,6 +18,12 @@ const OPEN_APP = {
   de: 'App öffnen',
   es: 'Abrir la App',
   'pt-BR': 'Abrir o App',
+};
+const NOTE = {
+  en: 'The App runs on play money. No real money moves.',
+  de: 'Die App läuft mit Spielgeld. Es fließt kein echtes Geld.',
+  es: 'La App funciona con dinero de juguete. No se mueve dinero real.',
+  'pt-BR': 'O App funciona com dinheiro de teste. Não envolve dinheiro real.',
 };
 const HIDDEN_IDS = ['fees-section-b2c', 'comparison-section-b2c', 'waitlist-section-b2c'];
 const HIDDEN_ANCHORS = ['fees', 'comparison', 'waitlist'];
@@ -45,6 +52,10 @@ for (const [locale, label] of Object.entries(OPEN_APP)) {
     for (const anchor of HIDDEN_ANCHORS)
       await expect(page.locator(`[id="${anchor}"]`)).toHaveCount(0);
     await expect(page.locator('form input[name="email"]')).toHaveCount(0);
-    await expect(page.locator('.sticky-mobile-cta')).toHaveCount(0);
+    // The fee table and the comparison chart both render a <table>, and nothing else on the home
+    // page does: none may appear, whatever id or component name it comes back under.
+    await expect(page.locator('main table')).toHaveCount(0);
+    // The hero's one line under the button says the App runs on play money (F-R4, P19 audit).
+    await expect(hero.locator('p').last()).toHaveText(NOTE[locale as keyof typeof NOTE]);
   });
 }

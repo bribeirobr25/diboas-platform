@@ -246,7 +246,15 @@ describe('CinematicHero centre variant (5.738)', () => {
   });
 
   it('should derive exactly the capped blocks the hero renders when reading the stylesheet', () => {
-    expect(cappedAndRendered).toEqual(['container', 'content', 'subheadline', 'subheadline2']);
+    // `ctaNote`: the play-money line under the hero button (P19 B2, `5.1127`), 44ch like the
+    // second subheadline, centred by auto inline margins in the centre variant.
+    expect(cappedAndRendered).toEqual([
+      'container',
+      'content',
+      'ctaNote',
+      'subheadline',
+      'subheadline2',
+    ]);
   });
 
   it('should read every rendered class when the component names its classes literally', () => {

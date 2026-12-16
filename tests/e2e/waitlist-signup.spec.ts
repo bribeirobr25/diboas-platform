@@ -77,15 +77,23 @@ test.describe('Waitlist signup — happy path', () => {
   });
 
   // P19 B2 (founder 2026-12-15): the home page's waitlist is hidden, so its sign-up case went with
-  // it; the business form below is the one left on the site.
-  test('posts landing_b2b from the business page waitlist form', async ({ page }) => {
+  // it. The business form is the one left on the site, and it now carries that case's checks:
+  // no consent box, the optional note box unticked, and the confirmation showing the position.
+  test('submits the business page waitlist form, posts landing_b2b and shows confirmation', async ({
+    page,
+  }) => {
     await page.goto('/en/business#waitlist');
     const waitlistSection = page.locator('#waitlist');
     await waitlistSection.waitFor({ state: 'visible', timeout: 15_000 });
+    // W-D1 (F5, G1): no consent box, an email is enough; the optional note box stays unticked.
+    await expect(waitlistSection.locator('input[name="gdprAccepted"]')).toHaveCount(0);
+    await expect(waitlistSection.locator('input[name="noteConsent"]').first()).not.toBeChecked();
     await waitlistSection.locator('input[name="email"]').first().fill('e2e+b2b@example.com');
     await waitlistSection.locator('form button[type="submit"]').first().click();
-    await expect.poll(() => posted.length, { timeout: 10_000 }).toBe(1);
+    await expect(waitlistSection.getByText('421')).toBeVisible({ timeout: 10_000 });
+    expect(posted).toHaveLength(1);
     expect(posted[0]!.source).toBe('landing_b2b');
+    expect(posted[0]).not.toHaveProperty('attributionConsent');
   });
 
   test('posts tool_money_jobs from the Money Jobs gate', async ({ page }) => {

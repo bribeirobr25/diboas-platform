@@ -42,12 +42,12 @@ export interface ResultMomentChartConfig {
   ariaLabel: string;
 }
 
-/** Contextual waitlist CTA shown after the result. */
+/** The CTA shown after the result: the App, or the business waitlist (idle-cash, card-fees). */
 export interface ResultMomentCta {
   headline: string;
   body?: string;
   label: string;
-  /** Locale-relative href (rendered via LocaleLink). */
+  /** A locale-relative path or an absolute URL such as the App's (rendered via LocaleLink). */
   href: string;
   /**
    * The tool whose result sent the person to the waitlist: stored as the signup label

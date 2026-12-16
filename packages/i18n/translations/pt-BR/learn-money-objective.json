@@ -41,7 +41,6 @@
     ],
     "cta": {
       "primary": "Dá uma função a um pedaço",
-      "primaryNote": "O App funciona com dinheiro de teste. Nenhum dinheiro real se move.",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos vindo aí",
       "prev": "Voltar pro: {title}",

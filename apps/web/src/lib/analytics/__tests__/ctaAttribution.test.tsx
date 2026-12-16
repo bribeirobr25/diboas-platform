@@ -16,6 +16,7 @@
  * @vitest-environment happy-dom
  */
 import { readFileSync } from 'node:fs';
+import { stripComments } from '@diboas/test-support';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -121,7 +122,8 @@ describe('ATTR-1: the signup-source label', () => {
           'card-fees': 'components/Sections/CardFeesCalculator/CardFeesCalculator.tsx',
         } as const
       )[slug];
-      expect(readFileSync(join(SRC, files), 'utf8'), slug).toContain(`toolSlug: '${slug}'`);
+      const source = stripComments(readFileSync(join(SRC, files), 'utf8'), files);
+      expect(source, slug).toContain(`toolSlug: '${slug}'`);
     }
   });
 

@@ -468,7 +468,7 @@ export function CurrencyDepreciationCalculator() {
               disclaimer={t('output.diboasNote', { rate: HISTORICAL_RATE.toString() })}
               cta={{
                 // P19 B2: the result card opens the App (play money) instead of the home waitlist.
-                headline: tShared('resultMoment.ctaHeadline'),
+                headline: tShared('resultMoment.appCtaHeadline'),
                 body: tShared('resultMoment.appCtaBody'),
                 label: intl.formatMessage({ id: 'common.navigation.openApp' }),
                 href: PRACTICE_APP_URL,
