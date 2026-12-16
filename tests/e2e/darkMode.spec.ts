@@ -227,7 +227,7 @@ test.describe('DARK-1 · a page loaded in OS dark mode matches one loaded in lig
 
 test.describe('STATUS-TEXT-1 · status texts stay readable', () => {
   for (const [route, source] of [
-    ['/en#waitlist', 'home'],
+    // P19 B2: the home waitlist is hidden; the business form is the one left.
     ['/en/business#waitlist', 'business'],
   ] as const) {
     test(`should show the ${source} waitlist error at 4.5:1 or more when the signup fails on its dark section`, async ({
@@ -280,7 +280,7 @@ test.describe('STATUS-TEXT-1 · status texts stay readable', () => {
 });
 
 test.describe('STATUS-TEXT-1 · the sign-up confirmation stays readable on its dark section', () => {
-  for (const route of ['/en#waitlist', '/de/business#waitlist']) {
+  for (const route of ['/en/business#waitlist', '/de/business#waitlist']) {
     test(`should show the ${route} confirmation texts at their size minimum when the signup succeeds`, async ({
       page,
     }) => {

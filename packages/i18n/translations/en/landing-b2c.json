@@ -140,10 +140,6 @@
   "faq": {
     "header": "Before you decide."
   },
-  "nav": {
-    "ctaDesktop": "Join Waitlist",
-    "ctaMobile": "Join the Waitlist"
-  },
   "cookie": {
     "consent": "We use cookies for analytics.",
     "accept": "Accept",
@@ -204,9 +200,7 @@
   "draper": {
     "hero": {
       "headline": "Money works better when it has a job.",
-      "subtitle": "A reserve. A plan. A future you can point to.\n\nChoose what this money is for. See the path. Stay in control.",
-      "cta": "Show me how",
-      "ctaSecondary": "See the path"
+      "subtitle": "A reserve. A plan. A future you can point to.\n\nChoose what this money is for. See the path. Stay in control."
     },
     "neverHold": {
       "header": "Your wallet. Your call.",

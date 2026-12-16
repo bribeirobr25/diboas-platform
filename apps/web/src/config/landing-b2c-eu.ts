@@ -60,7 +60,6 @@ const CTA_DE_ES = [
  * (verified against the pre-refactor LandingEn/De/Es compositions), NOT derived.
  */
 interface EuVariant {
-  heroCtaHref: string;
   heroTrackingPrefix: string;
   /** data-section-id + analytics.sectionId for the locale-suffixed sections. */
   sectionIds: {
@@ -88,7 +87,6 @@ interface EuVariant {
 
 const EU_VARIANTS: Record<EuLocale, EuVariant> = {
   en: {
-    heroCtaHref: '#how-it-works',
     heroTrackingPrefix: 'hero_b2c_en',
     sectionIds: {
       tension: 'tension-section-en',
@@ -112,7 +110,6 @@ const EU_VARIANTS: Record<EuLocale, EuVariant> = {
     pictureCta: CTA_EN,
   },
   de: {
-    heroCtaHref: '#so-funktioniert',
     heroTrackingPrefix: 'hero_b2c_de',
     sectionIds: {
       tension: 'tension-section-de',
@@ -136,7 +133,6 @@ const EU_VARIANTS: Record<EuLocale, EuVariant> = {
     pictureCta: CTA_DE_ES,
   },
   es: {
-    heroCtaHref: '#como-funciona',
     heroTrackingPrefix: 'hero_b2c_es',
     sectionIds: {
       tension: 'tension-section-es',
@@ -208,12 +204,10 @@ export function makeEuLandingConfig(locale: EuLocale): EuLandingConfig {
       content: {
         title: 'landing-b2c.draper.hero.headline',
         description: 'landing-b2c.draper.hero.subtitle',
-        ctaText: 'landing-b2c.draper.hero.cta',
-        ctaHref: v.heroCtaHref,
+        ctaText: 'common.navigation.openApp',
+        // P19 B2 (founder 2026-12-15): the hero's one button opens the App; "See the path" is gone.
+        ctaHref: PRACTICE_APP_URL,
         ctaTarget: '_self',
-        secondaryCtaText: 'landing-b2c.draper.hero.ctaSecondary',
-        secondaryCtaHref: `#${v.anchors.tension}`,
-        secondaryCtaTarget: '_self',
       },
       cinematic: {
         scene: 'dawn-water',

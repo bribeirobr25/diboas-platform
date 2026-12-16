@@ -5,13 +5,14 @@
  * line, so the button ran past the form and, on 480–645 px screens, past the screen (es by 86 px
  * even at 1440 against the form). Now the row wraps by content. On `/` and `/business`, in every
  * language and at widths from 320 to 1440, the button and the input sit inside both the viewport and
- * the form, and the button's label is not clipped.
+ * the form, and the button's label is not clipped. Since P19 B2 (founder 2026-12-15) only
+ * `/business` renders a sign-up form: the home page's waitlist is hidden.
  */
 import { expect, test } from '@playwright/test';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const WIDTHS = [320, 360, 414, 480, 540, 600, 641, 700, 768, 1024, 1440] as const;
-const PAGES = ['', '/business'] as const;
+const PAGES = ['/business'] as const;
 
 for (const path of PAGES) {
   for (const locale of LOCALES) {
@@ -107,7 +108,7 @@ for (const locale of LOCALES) {
     await page.setViewportSize({ width: 1440, height: 900 });
     // Hold the request open so the loading state stays on screen.
     await page.route('**/api/waitlist/signup', () => new Promise(() => undefined));
-    await page.goto(`/${locale}#waitlist`);
+    await page.goto(`/${locale}/business#waitlist`);
     const form = page.locator('#waitlist form').first();
     await form.waitFor({ state: 'visible', timeout: 15_000 });
     await form.locator('input[name="email"]').fill('e2e+p15@example.com');

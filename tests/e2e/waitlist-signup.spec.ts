@@ -76,44 +76,8 @@ test.describe('Waitlist signup — happy path', () => {
     });
   });
 
-  test('submits the homepage waitlist form and shows confirmation', async ({ page }) => {
-    // Use the homepage hash anchor (#waitlist) so the browser scrolls
-    // straight to the section — the section is below-the-fold and the
-    // page lazy-loads heavy below-the-fold sections via next/dynamic,
-    // so we navigate to the anchor rather than visiting + scrolling.
-    await page.goto('/en#waitlist');
-
-    // The B2C homepage wraps the WaitlistSection in `<div id="waitlist">`
-    // (see apps/web/src/app/[locale]/(landing)/page.tsx). That ID is the
-    // stable DOM anchor used for navigation; the inner section's
-    // data-testid is keyed by its B2C config (`waitlist-section-b2c`).
-    const waitlistSection = page.locator('#waitlist');
-    await waitlistSection.waitFor({ state: 'visible', timeout: 15_000 });
-    await expect(waitlistSection).toBeVisible();
-
-    // Fill the form. The form uses native HTML inputs — name attributes
-    // are stable, role-based locators stay readable.
-    // W-D1 (F5, G1): no consent box, an email is enough; the optional note box stays unticked.
-    const emailInput = waitlistSection.locator('input[name="email"]').first();
-    await expect(waitlistSection.locator('input[name="gdprAccepted"]')).toHaveCount(0);
-    await expect(waitlistSection.locator('input[name="noteConsent"]').first()).not.toBeChecked();
-
-    await emailInput.fill('e2e+playwright@example.com');
-
-    // Submit. The submit button is the only one inside the form.
-    const submitButton = waitlistSection.locator('form button[type="submit"]').first();
-    await submitButton.click();
-
-    // The form swaps to a confirmation view rendered by
-    // `WaitlistConfirmation`. We don't assert on copy (it's i18n + may
-    // change) — instead we look for the position number we returned in
-    // the stub, which the confirmation component is required to render.
-    await expect(waitlistSection.getByText('421')).toBeVisible({ timeout: 10_000 });
-    expect(posted).toHaveLength(1);
-    expect(posted[0]!.source).toBe('landing_b2c');
-    expect(posted[0]).not.toHaveProperty('attributionConsent');
-  });
-
+  // P19 B2 (founder 2026-12-15): the home page's waitlist is hidden, so its sign-up case went with
+  // it; the business form below is the one left on the site.
   test('posts landing_b2b from the business page waitlist form', async ({ page }) => {
     await page.goto('/en/business#waitlist');
     const waitlistSection = page.locator('#waitlist');

@@ -18,12 +18,10 @@ import { getLesson, type LessonId } from '@/lib/learn';
 
 interface LessonFactoryProps {
   lessonId: LessonId;
-  /** Phase 2 (F-3): the demoted tertiary waitlist link's destination. */
-  waitlistCtaHref?: string;
   enableAnalytics?: boolean;
 }
 
-export function LessonFactory({ lessonId, waitlistCtaHref, enableAnalytics }: LessonFactoryProps) {
+export function LessonFactory({ lessonId, enableAnalytics }: LessonFactoryProps) {
   const lesson = getLesson(lessonId);
   if (!lesson) {
     return null;
@@ -32,12 +30,6 @@ export function LessonFactory({ lessonId, waitlistCtaHref, enableAnalytics }: Le
   switch (lesson.variant) {
     case 'threeBeat':
     default:
-      return (
-        <LessonThreeBeat
-          lesson={lesson}
-          waitlistCtaHref={waitlistCtaHref}
-          enableAnalytics={enableAnalytics}
-        />
-      );
+      return <LessonThreeBeat lesson={lesson} enableAnalytics={enableAnalytics} />;
   }
 }

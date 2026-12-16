@@ -140,10 +140,6 @@
   "faq": {
     "header": "Antes de que decidas."
   },
-  "nav": {
-    "ctaDesktop": "Unirse a la lista",
-    "ctaMobile": "Unirse a la lista de espera"
-  },
   "cookie": {
     "consent": "Usamos cookies para análisis.",
     "accept": "Aceptar",
@@ -204,9 +200,7 @@
   "draper": {
     "hero": {
       "headline": "Tu dinero necesita un plan. No otra promesa.",
-      "subtitle": "Un colchón. Un objetivo. Un plan que no quieres improvisar.\n\ndiBoaS te muestra caminos con dólares digitales, costes y riesgos antes de que decidas.",
-      "cta": "Ver cómo funciona",
-      "ctaSecondary": "Ver el camino"
+      "subtitle": "Un colchón. Un objetivo. Un plan que no quieres improvisar.\n\ndiBoaS te muestra caminos con dólares digitales, costes y riesgos antes de que decidas."
     },
     "neverHold": {
       "header": "Tu cartera digital. Tu decisión.",

@@ -17,6 +17,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
+import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { Select } from '@diboas/ui';
 import { SegmentedControl } from '@/components/UI';
 import { LucideIcon, Info } from '@/components/UI/LucideIcon';
@@ -637,12 +638,12 @@ export function AssetHistoryCalculatorDefault() {
                 ? t('output.uncertaintyMedium')
                 : t('resultMoment.pastPerformance');
             const disclaimer = `${tShared(`confidence.${result.confidence.toLowerCase()}`)}. ${note}`;
+            // P19 B2: the result card opens the App (play money) instead of the home waitlist.
             const cta = {
               headline: tShared('resultMoment.ctaHeadline'),
-              body: tShared('resultMoment.ctaBody'),
-              label: tShared('resultMoment.ctaLabel'),
-              href: '/#waitlist',
-              toolSlug: 'asset-history' as const,
+              body: tShared('resultMoment.appCtaBody'),
+              label: intl.formatMessage({ id: 'common.navigation.openApp' }),
+              href: PRACTICE_APP_URL,
             };
             const investedPoint: ResultMomentSupportingPoint = {
               id: 'invested',

@@ -64,7 +64,8 @@
       "calculator": "Calculator",
       "calculatorDescription": "See your money grow"
     },
-    "app": "App"
+    "app": "App",
+    "openApp": "Open the App"
   },
   "buttons": {
     "getStarted": "Get Started",

@@ -19,6 +19,7 @@ const FAQAccordion = nextDynamic(() =>
   }))
 );
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
+import { HOME_SECTIONS } from '@/config/homeSections';
 import { ScrollReveal } from '@/components/UI';
 import { B2C_FEES_CONFIG, B2C_FAQ_CONFIG } from '@/config/landing-b2c';
 import {
@@ -135,33 +136,37 @@ export function LandingPtBR() {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §8 Quanto custa (recibo honesto) — neutral bg */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="fees-section-b2c"
-          sectionType="FeeTable"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale: 'pt-BR' }}
-        >
-          <div
-            id="fees"
-            data-section-id="fees-section-b2c"
-            style={{ backgroundColor: 'var(--section-bg-neutral)' }}
-          >
-            {/* Lean mode: 3 primeiras linhas; ao expandir mostra o resto + o
-                gráfico "Veja os números" (expandedSlot da FeeTable). */}
-            <FeeTable
-              config={B2C_FEES_CONFIG}
-              enableAnalytics={true}
-              expandedSlot={
-                <div id="comparison" data-section-id="comparison-section-b2c">
-                  <ComparisonTable enableAnalytics={true} embedded />
-                </div>
-              }
-            />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.fees ? (
+        <>
+          {/* §8 Quanto custa (recibo honesto) — neutral bg */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="fees-section-b2c"
+              sectionType="FeeTable"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale: 'pt-BR' }}
+            >
+              <div
+                id="fees"
+                data-section-id="fees-section-b2c"
+                style={{ backgroundColor: 'var(--section-bg-neutral)' }}
+              >
+                {/* Lean mode: 3 primeiras linhas; ao expandir mostra o resto + o
+                    gráfico "Veja os números" (expandedSlot da FeeTable). */}
+                <FeeTable
+                  config={B2C_FEES_CONFIG}
+                  enableAnalytics={true}
+                  expandedSlot={
+                    <div id="comparison" data-section-id="comparison-section-b2c">
+                      <ComparisonTable enableAnalytics={true} embedded />
+                    </div>
+                  }
+                />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §9 A Adelaide (the founder story) — warm, intimate */}
       <ScrollReveal>
@@ -181,19 +186,23 @@ export function LandingPtBR() {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §9b final CTA — waitlist, ACIMA do FAQ */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="waitlist-section-b2c"
-          sectionType="WaitlistSection"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale: 'pt-BR' }}
-        >
-          <div id="waitlist" data-section-id="waitlist-section-b2c">
-            <WaitlistSection enableAnalytics={true} config={B2C_PTBR_WAITLIST_CONFIG} />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.waitlist ? (
+        <>
+          {/* §9b final CTA — waitlist, ACIMA do FAQ */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="waitlist-section-b2c"
+              sectionType="WaitlistSection"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale: 'pt-BR' }}
+            >
+              <div id="waitlist" data-section-id="waitlist-section-b2c">
+                <WaitlistSection enableAnalytics={true} config={B2C_PTBR_WAITLIST_CONFIG} />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §10 Objeções — FAQ em acordeão (referência final, abaixo do CTA) */}
       <ScrollReveal>

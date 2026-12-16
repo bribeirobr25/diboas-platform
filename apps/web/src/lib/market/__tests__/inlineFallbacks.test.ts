@@ -44,7 +44,7 @@ export function inlineFallbacks(source: string): Array<{ key: string; fallback: 
  */
 const FILES: Array<[file: string, chain: string[], minCalls: number]> = [
   ['MarketViewShell.tsx', ['market'], 40],
-  ['UmbrellaView.tsx', ['market'], 20],
+  ['UmbrellaView.tsx', ['market'], 19], // 19 since P19 B2 dropped the band's waitlist label
   ['StateViewSections.tsx', ['market-backdrop', 'market'], 4],
 ];
 

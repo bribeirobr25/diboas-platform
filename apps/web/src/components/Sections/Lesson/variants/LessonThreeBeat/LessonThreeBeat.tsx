@@ -11,7 +11,7 @@ import {
   readMessageArray,
   type LessonMetadata,
 } from '@/lib/learn';
-import { setCtaSource } from '@/lib/analytics/utmAttribution';
+import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { LessonHero } from '@/components/UI/LessonHero';
 import { LessonProgressBar } from '@/components/UI/LessonProgressBar';
@@ -43,11 +43,6 @@ import styles from './LessonThreeBeat.module.css';
 interface LessonThreeBeatProps {
   /** The registry entry: namespace, blocks, spine, video, read time. */
   lesson: LessonMetadata;
-  /**
-   * Where the demoted waitlist CTA links to (Phase 2, F-3 education-first:
-   * the primary CTA anchors to the Beat-3 tool; the waitlist is tertiary).
-   */
-  waitlistCtaHref?: string;
   enableAnalytics?: boolean;
 }
 
@@ -62,11 +57,7 @@ const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
  * `lesson.blocks` decides whether Beat 2 shows the vignette cluster and
  * whether Beat 3 embeds the calculator (Talk 1) or links out to a tool.
  */
-export function LessonThreeBeat({
-  lesson,
-  waitlistCtaHref = '/#waitlist',
-  enableAnalytics = true,
-}: LessonThreeBeatProps) {
+export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeBeatProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
 
@@ -100,8 +91,8 @@ export function LessonThreeBeat({
 
   // Phase 2 CTA order (F-3 education-first): primary anchors back to the
   // Beat-3 tool, the next-talk link renders only when the next talk is live
-  // (D-2 drip), and the waitlist demotes to the tertiary slot with its honest
-  // note kept verbatim. Wire names stay stable; `target` disambiguates.
+  // (D-2 drip), and the App link (P19: was the waitlist) takes the tertiary slot
+  // with its play-money note. Wire names stay stable; `target` disambiguates.
   const handlePrimaryCta = () => {
     if (!enableAnalytics) return;
     analyticsService.track({
@@ -118,16 +109,14 @@ export function LessonThreeBeat({
     });
   };
 
-  const handleWaitlistCta = () => {
-    // Phase 3 (RV-2): per-talk waitlist attribution through the in-memory
-    // attribution hold (`setCtaSource`, W-D1). Runs regardless of analytics
-    // consent: the label is stored with the signup only when its note box is
-    // ticked, same as every other CTA source.
-    setCtaSource(`learn-${lessonId}`);
+  // P19 B2 (founder 2026-12-15): the tertiary link opens the App, which runs on play money,
+  // instead of the home waitlist the founder hid. No signup source is held: it could not cross
+  // to the App's origin.
+  const handleAppCta = () => {
     if (!enableAnalytics) return;
     analyticsService.track({
       name: LESSON_EVENTS.CTA_SECONDARY_CLICKED,
-      parameters: { lessonId, locale, target: 'waitlist', timestamp: Date.now() },
+      parameters: { lessonId, locale, target: 'app', timestamp: Date.now() },
     });
   };
 
@@ -391,12 +380,12 @@ export function LessonThreeBeat({
                 <p className={styles.ctaFallback}>{t('beat3.cta.secondary')}</p>
               ) : null}
               <LocaleLink
-                href={waitlistCtaHref}
+                href={PRACTICE_APP_URL}
                 className={styles.ctaTertiary}
-                onClick={handleWaitlistCta}
+                onClick={handleAppCta}
                 prefetch={false}
               >
-                {t('beat3.cta.waitlist')}
+                {intl.formatMessage({ id: 'common.navigation.openApp' })}
               </LocaleLink>
               <p className={styles.ctaNote}>{t('beat3.cta.primaryNote')}</p>
             </div>

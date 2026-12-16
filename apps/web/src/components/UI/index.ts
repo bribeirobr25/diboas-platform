@@ -35,7 +35,6 @@ export { CurrencyInput, type CurrencyInputProps } from './CurrencyInput';
 export { CarouselDots, type CarouselDotsProps } from './CarouselDots';
 export { ContentCard, type ContentCardProps } from './ContentCard';
 export { ScrollReveal } from './ScrollReveal';
-export { StickyMobileCTA } from './StickyMobileCTA';
 // LanguageSwitcher is exported from @/components/LanguageSwitcher
 // Phase I extension (2026-05-23) — USD equivalent badge on forward tools
 export { UsdEquivalentBadge } from './UsdEquivalentBadge';

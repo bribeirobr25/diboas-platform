@@ -140,10 +140,6 @@
   "faq": {
     "header": "Antes de você decidir."
   },
-  "nav": {
-    "ctaDesktop": "Entrar na lista",
-    "ctaMobile": "Entrar na lista de espera"
-  },
   "cookie": {
     "consent": "Usamos cookies pra análise.",
     "accept": "Aceitar",
@@ -204,8 +200,7 @@
   "ptbr": {
     "hero": {
       "headline": "Você não guarda dinheiro. Você guarda futuro.",
-      "subtitle": "Uma reserva. Uma proteção. Um plano que sai do papel.\n\nVeja o caminho em dólar digital, com você no controle.",
-      "cta": "Ver como funciona"
+      "subtitle": "Uma reserva. Uma proteção. Um plano que sai do papel.\n\nVeja o caminho em dólar digital, com você no controle."
     },
     "whatIsSection": {
       "header": "Um lugar separado para o dinheiro que importa.",

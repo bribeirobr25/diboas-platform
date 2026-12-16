@@ -39,9 +39,8 @@
     ],
     "cta": {
       "primary": "Run your whole plan",
-      "primaryNote": "Joining doesn't move your money. You decide later.",
+      "primaryNote": "The App runs on play money. No real money moves.",
       "next": "Next talk: {title}",
-      "waitlist": "Join the waitlist",
       "secondary": "More talks are on the way",
       "prev": "Back to: {title}",
       "toolsHub": "Keep going with the tools"

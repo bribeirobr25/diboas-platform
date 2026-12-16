@@ -64,7 +64,8 @@
       "calculator": "Rechner",
       "calculatorDescription": "Sieh dein Geld wachsen"
     },
-    "app": "App"
+    "app": "App",
+    "openApp": "App öffnen"
   },
   "buttons": {
     "getStarted": "Jetzt starten",

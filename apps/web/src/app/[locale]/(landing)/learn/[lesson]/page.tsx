@@ -143,7 +143,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
       <ScrollToHash />
 
       <div className="main-page-wrapper">
-        <LessonFactory lessonId={lesson.id} waitlistCtaHref="/#waitlist" />
+        <LessonFactory lessonId={lesson.id} />
 
         <MinimalFooter
           taglineKey="landing-b2c.footer.tagline"

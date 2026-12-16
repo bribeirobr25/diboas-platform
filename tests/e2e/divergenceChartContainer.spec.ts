@@ -6,24 +6,19 @@
  *   - exactly one drawing, and the narrow set only with the narrow drawing, at nine widths;
  *   - the wide lines draw fully once in view (the draw-on lives on the wrapper);
  *   - the narrow markers keep a constant pixel size and sit on their line ends.
- * The home fee table's chart (no captions) and a tool's (with captions) are both read.
+ * Read on a tool's chart (with captions). The home fee table's chart (no captions) was read too
+ * until P19 B2 (founder 2026-12-15) hid the home fees section; no other page renders it.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 test.use({ viewport: { width: 1280, height: 900 } });
 test.setTimeout(90_000);
 
-async function openFeeTableChart(page: Page): Promise<Locator> {
-  await page.goto('/en');
+async function openToolChart(page: Page): Promise<Locator> {
+  await page.goto('/en/tools/currency-depreciation');
   await page.waitForLoadState('networkidle');
-  const toggle = page
-    .locator('button[aria-expanded="false"]')
-    .filter({ has: page.locator('[class*="expandToggleText"]') })
-    .first();
-  await toggle.scrollIntoViewIfNeeded();
-  await toggle.click();
   const root = page.locator('[data-chart="divergence"]').first();
-  await root.waitFor({ state: 'visible' });
+  await root.scrollIntoViewIfNeeded();
   return root;
 }
 
@@ -49,19 +44,7 @@ async function stateAt(root: Locator, width: number) {
 
 const WIDTHS = [300, 399, 399.5, 400, 401, 500, 640, 641, 900] as const;
 
-for (const [name, open] of [
-  ['the home fee table', openFeeTableChart],
-  [
-    'a tool result (with captions)',
-    async (page: Page) => {
-      await page.goto('/en/tools/currency-depreciation');
-      await page.waitForLoadState('networkidle');
-      const root = page.locator('[data-chart="divergence"]').first();
-      await root.scrollIntoViewIfNeeded();
-      return root;
-    },
-  ],
-] as const) {
+for (const [name, open] of [['a tool result (with captions)', openToolChart]] as const) {
   test(`${name}: exactly one drawing at every width, the narrow set only with the narrow drawing`, async ({
     page,
   }) => {
@@ -79,7 +62,7 @@ for (const [name, open] of [
 }
 
 test('the wide lines draw fully once in view, and their end dots appear', async ({ page }) => {
-  const root = await openFeeTableChart(page);
+  const root = await openToolChart(page);
   await stateAt(root, 900);
   await root.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
@@ -100,7 +83,7 @@ test('the wide lines draw fully once in view, and their end dots appear', async 
 test('the narrow markers keep a constant pixel size and sit on their line ends', async ({
   page,
 }) => {
-  const root = await openFeeTableChart(page);
+  const root = await openToolChart(page);
   await root.scrollIntoViewIfNeeded();
   for (const width of [300, 360]) {
     await stateAt(root, width);

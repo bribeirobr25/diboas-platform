@@ -18,6 +18,7 @@ const FAQAccordion = nextDynamic(() =>
   }))
 );
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
+import { HOME_SECTIONS } from '@/config/homeSections';
 import { ScrollReveal } from '@/components/UI';
 import { B2C_FEES_CONFIG, B2C_FAQ_CONFIG } from '@/config/landing-b2c';
 import { makeEuLandingConfig, EU_SHARED_ANCHORS, type EuLocale } from '@/config/landing-b2c-eu';
@@ -155,32 +156,36 @@ export function LandingEuSpine({ locale }: { locale: EuLocale }) {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §9 What it costs — neutral bg. Lean mode: first 3 rows; expanding reveals
-          the rest + the "See the numbers" comparison chart (FeeTable expandedSlot). */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="fees-section-b2c"
-          sectionType="FeeTable"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale }}
-        >
-          <div
-            id={EU_SHARED_ANCHORS.fees}
-            data-section-id="fees-section-b2c"
-            style={{ backgroundColor: 'var(--section-bg-neutral)' }}
-          >
-            <FeeTable
-              config={B2C_FEES_CONFIG}
-              enableAnalytics={true}
-              expandedSlot={
-                <div id={EU_SHARED_ANCHORS.comparison} data-section-id="comparison-section-b2c">
-                  <ComparisonTable enableAnalytics={true} embedded />
-                </div>
-              }
-            />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.fees ? (
+        <>
+          {/* §9 What it costs — neutral bg. Lean mode: first 3 rows; expanding reveals
+              the rest + the "See the numbers" comparison chart (FeeTable expandedSlot). */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="fees-section-b2c"
+              sectionType="FeeTable"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale }}
+            >
+              <div
+                id={EU_SHARED_ANCHORS.fees}
+                data-section-id="fees-section-b2c"
+                style={{ backgroundColor: 'var(--section-bg-neutral)' }}
+              >
+                <FeeTable
+                  config={B2C_FEES_CONFIG}
+                  enableAnalytics={true}
+                  expandedSlot={
+                    <div id={EU_SHARED_ANCHORS.comparison} data-section-id="comparison-section-b2c">
+                      <ComparisonTable enableAnalytics={true} embedded />
+                    </div>
+                  }
+                />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §10 Built by Bar (the founder story) — warm. Anchor `#founder` is shared
           across locales even though the section-id is locale-suffixed. */}
@@ -197,19 +202,23 @@ export function LandingEuSpine({ locale }: { locale: EuLocale }) {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §10b Join (final CTA) — waitlist, placed ABOVE the FAQ */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="waitlist-section-b2c"
-          sectionType="WaitlistSection"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale }}
-        >
-          <div id={EU_SHARED_ANCHORS.waitlist} data-section-id="waitlist-section-b2c">
-            <WaitlistSection enableAnalytics={true} config={cfg.waitlist} />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.waitlist ? (
+        <>
+          {/* §10b Join (final CTA) — waitlist, placed ABOVE the FAQ */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="waitlist-section-b2c"
+              sectionType="WaitlistSection"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale }}
+            >
+              <div id={EU_SHARED_ANCHORS.waitlist} data-section-id="waitlist-section-b2c">
+                <WaitlistSection enableAnalytics={true} config={cfg.waitlist} />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §11 Objections — FAQ accordion (trailing reference, below the CTA) */}
       <ScrollReveal>
