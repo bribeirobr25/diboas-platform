@@ -42,6 +42,9 @@ describe('5.862 · every Sentry runtime scrubs errors and transactions', () => {
       const src = read(file);
       expect(src).toMatch(/\btracesSampler:\s*\(\)\s*=>\s*0\s*,/);
       expect(src).not.toMatch(/\btracesSampleRate\s*:/);
+      // Nothing later in the file may override the sampler (audit 2): one mention, no spread.
+      expect(src.match(/\btracesSampler\b/g)).toHaveLength(1);
+      expect(src).not.toMatch(/\.\.\./);
     }
   );
 

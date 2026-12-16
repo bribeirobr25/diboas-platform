@@ -144,17 +144,21 @@ describe('TUNNEL-OPEN-1 · the bounded store', () => {
     });
   });
 
-  it('should clear expired keys before evicting a live one', async () => {
+  /* Every relay key has the same window, so its expired keys are always its oldest: expired-first
+   * and oldest-first evict the same keys here (the general store's test in rateLimiterTimeout
+   * pins expired-first across different windows). What clearing must not do is touch a live key:
+   * the store stops at the first live key, and that key keeps its count. */
+  it('should clear the expired keys at the cap and keep a live key’s count', async () => {
     const m = await load();
-    for (let i = 0; i <= m.TUNNEL_LIMIT; i += 1) m.checkMonitoringTunnelRateLimit('live');
-    vi.advanceTimersByTime(30_000);
     for (let i = 0; i < m.TUNNEL_MEMORY_MAX_KEYS - 1; i += 1) {
       m.checkMonitoringTunnelRateLimit(`early${i}`);
     }
-    // 'live' was first in; the early keys expire before it does.
     vi.advanceTimersByTime(30_000);
+    for (let i = 0; i <= m.TUNNEL_LIMIT; i += 1) m.checkMonitoringTunnelRateLimit('live');
+    vi.advanceTimersByTime(30_000); // the early keys expire; 'live' has 30 s left
     m.checkMonitoringTunnelRateLimit('newcomer');
-    expect(m.checkMonitoringTunnelRateLimit('live').success).toBe(true);
+    expect(m.checkMonitoringTunnelRateLimit('live').success).toBe(false);
+    expect(m.checkMonitoringTunnelRateLimit('early0')).toMatchObject({ remaining: 999 });
   });
 
   it('should move a renewed key to the end, so it is not the next one evicted', async () => {
@@ -185,6 +189,17 @@ describe('TUNNEL-OPEN-1 · the bounded store', () => {
     // The relay flood filled only its own store.
     expect((await m.checkRateLimit('198.51.100.50', 2, 60_000)).success).toBe(false);
   });
+
+  it('should keep the relay’s keys when the general fallback is flooded', async () => {
+    state.isProduction = false;
+    const m = await load();
+    for (let i = 0; i <= m.TUNNEL_LIMIT; i += 1) m.checkMonitoringTunnelRateLimit('203.0.113.9');
+    expect(m.checkMonitoringTunnelRateLimit('203.0.113.9').success).toBe(false);
+    for (let i = 0; i <= m.TUNNEL_MEMORY_MAX_KEYS; i += 1) {
+      await m.checkRateLimit(`general${i}`, 5, 60_000);
+    }
+    expect(m.checkMonitoringTunnelRateLimit('203.0.113.9').success).toBe(false);
+  });
 });
 
 describe('TUNNEL-OPEN-1 · the relay key', () => {
@@ -196,6 +211,13 @@ describe('TUNNEL-OPEN-1 · the relay key', () => {
     ['an IPv6 address with a zone', 'fe80::a%eth0', 'fe80:0:0:0::/64'],
     ['the loopback', '::1', '0:0:0:0::/64'],
     ['an IPv4-mapped IPv6 address', '::ffff:203.0.113.7', '203.0.113.7'],
+    ['an IPv4-mapped IPv6 address in hex', '::ffff:cb00:7107', '203.0.113.7'],
+    ['a long-form IPv4-mapped address', '0:0:0:0:0:ffff:cb00:7107', '203.0.113.7'],
+    ['an IPv6 address in capitals', '2001:DB8:1:2::1', '2001:db8:1:2::/64'],
+    ['an IPv4 address with a port', '203.0.113.7:51234', '203.0.113.7'],
+    ['a bracketed IPv6 address with a port', '[2001:db8:1:2::1]:443', '2001:db8:1:2::/64'],
+    ['an IPv6 address with a dotted tail', '2001:db8:1:2::203.0.113.7', '2001:db8:1:2::/64'],
+    ['a dotted tail with an octet over 255', '2001:db8::1.2.3.256', '2001:db8::1.2.3.256'],
     ['an address with spaces', ' 203.0.113.7 ', '203.0.113.7'],
     ['too few groups', '1:2:3', '1:2:3'],
     ['too many groups', '1:2:3:4:5:6:7:8:9', '1:2:3:4:5:6:7:8:9'],

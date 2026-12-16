@@ -372,7 +372,7 @@ describe('rateLimiter', () => {
     });
   });
 
-  describe('cleanupInMemoryStore', () => {
+  describe('the in-memory window’s periodic clearing', () => {
     it('should clean up expired entries when Math.random triggers cleanup', async () => {
       vi.useFakeTimers();
       const { checkRateLimit } = await importModule();
@@ -387,7 +387,7 @@ describe('rateLimiter', () => {
       // Mock Math.random to trigger cleanup (< 0.01)
       const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.001);
 
-      // This call triggers cleanupInMemoryStore via the random check
+      // This call triggers the periodic clearing via the random check
       const result = await checkRateLimit('cleanup-user-3', 5, 60000);
 
       expect(result.success).toBe(true);

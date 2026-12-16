@@ -82,6 +82,16 @@ describe('TRACE-CONSENT-1 · the gate reads the version', () => {
     expect(traceConsentSampler()).toBe(expected ? TRACES_SAMPLE_RATE : 0);
   });
 
+  /* Audit 2: the older-accept row above is refused by the minimum alone. Here the stored accept
+   * clears the minimum but the banner has moved on (a re-ask), so only the current-version rule
+   * refuses it. */
+  it('should refuse an accept above the minimum once the banner asks again', () => {
+    config.consentVersion = '1.2';
+    stored.value = accept('1.1');
+    expect(hasTraceConsent()).toBe(false);
+    expect(traceConsentSampler()).toBe(0);
+  });
+
   it('should refuse a current 1.0 accept while the minimum is 1.1', () => {
     config.consentVersion = '1.0';
     stored.value = accept('1.0');

@@ -71,7 +71,7 @@ API routes apply rate limiting through `applyRateLimit()` in `apps/web/src/lib/a
 
 Client IP is extracted from `x-forwarded-for` or `x-real-ip` headers.
 
-In addition to the IP-keyed presets, two dedicated sliding-window limiters guard specific abuse vectors (added 2026-06-02):
+In addition to the IP-keyed presets, two dedicated limiters guard specific abuse vectors (added 2026-06-02): the email limiter, a sliding window on Upstash; and the Sentry relay's cap, a fixed window in each instance's memory since P15 B1c:
 
 - **Per-email-address outbound limiter (F8):** `checkOutboundEmailRateLimit(emailHash)` — max 2 emails per address per 5 minutes, keyed by the email's HMAC hash (key prefix `signup:email:`). Gates all four outbound sends in `WaitlistApplicationService` (welcome, deletion-confirmation, deletion-complete, referral-success) via `allowOutboundEmail()` to prevent email-bombing. Only the HMAC hash reaches Upstash (never the raw email). Fail-closed in production; in-memory fallback in dev/test.
 - **Monitoring-relay cap (F9, P15 B1c):** `checkMonitoringTunnelRateLimit(ip)` — 1000/60 s per address (an IPv6 /64 counts as one), **per server instance, in the relay's own bounded memory window** (10,000 keys). It never asks Upstash and never refuses for want of a store (the founder's W4, 2026-11-19: fail open with a per-instance cap); before B1c it needed Upstash and refused every envelope without it. Over the cap: 429 + `Retry-After` (the window's reset); the browser SDK drops envelopes until then (it does not buffer). The route also forwards only from the production deployment and only to our own Sentry project (`403 forbidden_project` otherwise). CSRF stays intentionally skipped (the SDK can't send a token).

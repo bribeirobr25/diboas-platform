@@ -22,9 +22,9 @@ function specFiles(dir: string): string[] {
   });
 }
 
-/** Code that names the relay and a 429 excuses it. */
+/** Code that names the relay (its path, or any `monitoring` path segment) and a 429 excuses it. */
 export function excusesRelay429(code: string): boolean {
-  return /\/api\/monitoring/.test(code) && /\b429\b|Too Many Requests/.test(code);
+  return /\/monitoring\b|['"`]monitoring['"`]/.test(code) && /\b429\b|Too Many Requests/.test(code);
 }
 
 describe('TUNNEL-OPEN-1 · no e2e excuse for a relay 429', () => {
@@ -52,6 +52,12 @@ describe('TUNNEL-OPEN-1 · no e2e excuse for a relay 429', () => {
       "t.includes('Too Many Requests') && p === '/api/monitoring'",
       true,
     ],
+    [
+      'the relay named by its last segment (audit 1)',
+      "if (r.status() === 429 && r.url().endsWith('/monitoring')) return;",
+      true,
+    ],
+    ['the relay built from parts', "r.status() === 429 && r.url().includes('monitoring')", true],
     ['a 429 on another route', "if (/429/.test(t) && p === '/api/waitlist') return;", false],
     ['the relay named without a 429', "expect(p).not.toBe('/api/monitoring');", false],
   ])('should judge %s', (_label, code, expected) => {

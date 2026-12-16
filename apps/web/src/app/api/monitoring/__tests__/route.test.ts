@@ -68,10 +68,14 @@ describe('POST /api/monitoring — gating', () => {
       remaining: 0,
       reset,
     });
-    const res = await POST(
-      tunnel(envelope({ dsn: VALID_DSN }), { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' })
-    );
+    const req = tunnel(envelope({ dsn: VALID_DSN }), {
+      'x-forwarded-for': '203.0.113.7, 10.0.0.1',
+    });
+    const bodyReads = [vi.spyOn(req, 'text'), vi.spyOn(req, 'arrayBuffer')];
+    const res = await POST(req);
     expect(res.status).toBe(429);
+    // D-C2: the cap refuses before the body is read (the cap protects the read).
+    for (const read of bodyReads) expect(read).not.toHaveBeenCalled();
     expect(await res.json()).toEqual({ error: 'rate_limited' });
     expect(res.headers.get('Content-Type')).toBe('application/json');
     expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0);
@@ -270,6 +274,25 @@ describe('POST /api/monitoring — forwarding', () => {
       status: 429,
     });
     expect(Logger.error).not.toHaveBeenCalled();
+  });
+
+  it('should pass Sentry’s back-off headers to the browser SDK', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(null, {
+        status: 429,
+        headers: { 'Retry-After': '60', 'X-Sentry-Rate-Limits': '60:transaction:key' },
+      })
+    );
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.status).toBe(429);
+    expect(res.headers.get('Retry-After')).toBe('60');
+    expect(res.headers.get('X-Sentry-Rate-Limits')).toBe('60:transaction:key');
+  });
+
+  it('should add no back-off header that Sentry did not send', async () => {
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.headers.get('Retry-After')).toBeNull();
+    expect(res.headers.get('X-Sentry-Rate-Limits')).toBeNull();
   });
 
   it('should record nothing when the upstream accepts the envelope', async () => {

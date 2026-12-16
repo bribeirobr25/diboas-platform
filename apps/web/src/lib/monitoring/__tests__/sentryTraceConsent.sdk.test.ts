@@ -100,6 +100,7 @@ describe('TRACE-CONSENT-1 · the real browser SDK', () => {
   it('should run the client build, with browser tracing (the test is not blind)', async () => {
     const Sentry = await loadPage();
     expect(Sentry.getClient()?.getIntegrationByName('BrowserTracing')).toBeDefined();
+    expect(Sentry.getClient()?.getIntegrationByName('WebVitals')).toBeDefined();
     expect(Sentry.getActiveSpan()).toBeDefined();
   });
 
@@ -125,8 +126,11 @@ describe('TRACE-CONSENT-1 · the real browser SDK', () => {
       JSON.stringify({ analytics: true, version: '1.0', timestamp: 1 })
     );
     const Sentry = await loadPage();
+    Sentry.captureMessage('still sent');
     await endPageLoad(Sentry);
+    expect(itemTypes()).toContain('event');
     expect(itemTypes()).not.toContain('transaction');
+    expect(itemTypes()).not.toContain('span');
   });
 
   it('should trace a consented page load though the server flag says unsampled', async () => {
@@ -136,7 +140,9 @@ describe('TRACE-CONSENT-1 · the real browser SDK', () => {
       JSON.stringify({ analytics: true, version: '1.0', timestamp: 1 })
     );
     const Sentry = await loadPage();
+    Sentry.captureMessage('still sent');
     await endPageLoad(Sentry);
+    expect(itemTypes()).toContain('event');
     expect(itemTypes()).toContain('transaction');
     const withTransaction = (sent.envelopes as Envelope[]).find(([, items]) =>
       items.some(([h]) => h.type === 'transaction')
@@ -160,7 +166,10 @@ describe('TRACE-CONSENT-1 · the real browser SDK', () => {
       CONSENT_KEY,
       JSON.stringify({ analytics: false, version: '1.0', timestamp: 2 })
     );
+    Sentry.captureMessage('still sent after a decline');
     await endPageLoad(Sentry);
+    expect(itemTypes()).toContain('event');
     expect(itemTypes()).not.toContain('transaction');
+    expect(itemTypes()).not.toContain('span');
   });
 });

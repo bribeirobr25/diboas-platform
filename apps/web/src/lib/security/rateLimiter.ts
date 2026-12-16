@@ -28,7 +28,7 @@ export interface IRateLimiter {
  * Timeouts (P15 B1b, 5.1085). `@upstash/ratelimit` waits 5000 ms by default and then answers
  * `{ success: true, limit: 0, reason: 'timeout' }`: a slow Redis let every request through, and
  * added 5 s to each. A timed-out answer is not an answer here: the general limiter takes the
- * in-memory window and the dedicated limiters block in production, as the sandbox's market
+ * in-memory window and the email limiter blocks in production, as the sandbox's market
  * limiter does (`apps/sandbox/src/lib/security/rateLimiter.ts`). Why 1000 ms: a sliding-window
  * check is one or two round trips, the Redis client's first three retries take about 555 ms,
  * and production's ready check (database included) answers in about 260 ms.
@@ -43,9 +43,10 @@ export const RATE_LIMIT_TIMEOUT_MS = 1000;
  */
 export const REDIS_REQUEST_ABORT_MS = 1500;
 /**
- * A dedicated limiter that cannot ask Redis refuses with a reset this many seconds ahead, not a
- * whole window: the browser Sentry SDK drops every envelope until `Retry-After` (it does not
- * buffer), so a short reset bounds the telemetry gap one slow call causes.
+ * The email limiter, when it cannot ask Redis, refuses with a reset this many seconds ahead, not
+ * its whole five-minute window: the next send asks Redis again soon, so one slow call does not
+ * hold back an address's emails for the whole window. (The Sentry relay used it too until P15
+ * B1c; it no longer asks Redis at all.)
  */
 export const UNAVAILABLE_RETRY_S = 10;
 /** One log line (and one fallback event) per reason per this window, per instance. */
@@ -287,16 +288,23 @@ export async function checkRateLimit(
 }
 
 /**
- * A bounded in-memory sliding window, one per store (P15 B1c, D-C1). A new key at the cap clears
- * the expired keys first, then evicts the oldest (Map keeps insertion order); a renewed key moves
- * to the end. The read-modify-write is synchronous, so concurrent requests cannot interleave it.
+ * A bounded in-memory fixed window, one per store (P15 B1c, D-C1): a key's count resets when its
+ * window ends, so up to twice the limit can land around a window boundary. A new key at the cap
+ * clears the expired keys first, then evicts the oldest (Map keeps insertion order); a renewed
+ * key moves to the end. The read-modify-write is synchronous, so concurrent requests cannot
+ * interleave it.
+ *
+ * `expiryOrdered`: every key of the store has the same window, so insertion order is expiry order
+ * and clearing stops at the first live key instead of scanning the whole store (the relay's store,
+ * where a flood of new keys would otherwise scan 10,000 entries per request).
  */
-function createMemoryWindow(maxKeys: number) {
+function createMemoryWindow(maxKeys: number, expiryOrdered = false) {
   const store = new Map<string, { count: number; resetAt: number }>();
 
   function cleanup(now: number): void {
     for (const [key, entry] of store.entries()) {
       if (entry.resetAt <= now) store.delete(key);
+      else if (expiryOrdered) return;
     }
   }
 
@@ -339,7 +347,7 @@ function createMemoryWindow(maxKeys: number) {
 /** The general fallback window (and the email limiter's dev/test window). */
 const checkInMemoryRateLimit = createMemoryWindow(MEMORY_MAX_KEYS);
 /** The Sentry relay's own window (P15 B1c, D-C1). */
-const checkTunnelWindow = createMemoryWindow(TUNNEL_MEMORY_MAX_KEYS);
+const checkTunnelWindow = createMemoryWindow(TUNNEL_MEMORY_MAX_KEYS, true);
 
 /**
  * Get client IP from request headers
@@ -482,27 +490,39 @@ export function checkOutboundEmailRateLimit(emailHash: string): Promise<RateLimi
 /**
  * The relay's key for an address (P15 B1c, D-C1). An IPv6 address is keyed by its /64 prefix: one
  * /64 is one subscriber, and full addresses would give one client unlimited keys. An IPv4-mapped
- * IPv6 address counts as its IPv4 address. Anything that does not parse is its own key.
+ * IPv6 address (dotted or hex) counts as its IPv4 address; a port, brackets and a zone are dropped.
+ * Anything that does not parse is its own key.
  */
 export function tunnelKey(ip: string): string {
-  const bare = ip
-    .trim()
-    .replace(/^\[|\]$/g, '')
-    .replace(/%.*$/, '');
+  let bare = ip.trim();
+  const bracketed = /^\[([^\]]*)\](?::\d+)?$/.exec(bare);
+  if (bracketed) bare = bracketed[1];
+  const v4WithPort = /^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/.exec(bare);
+  if (v4WithPort) return v4WithPort[1];
+  bare = bare.replace(/%.*$/, '');
   if (!bare.includes(':')) return bare;
-  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(bare);
-  if (mapped) return mapped[1];
   const halves = bare.split('::');
   if (halves.length > 2) return bare;
   const head = halves[0] ? halves[0].split(':') : [];
   const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const last = tail.length ? tail : head;
+  if (last.length && last[last.length - 1].includes('.')) {
+    const quad = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(last[last.length - 1]);
+    if (!quad || quad.slice(1).some((o) => Number(o) > 255)) return bare;
+    const [a, b, c, d] = quad.slice(1).map(Number);
+    last.splice(-1, 1, ((a << 8) | b).toString(16), ((c << 8) | d).toString(16));
+  }
   const missing = 8 - head.length - tail.length;
   if (halves.length === 1 ? missing !== 0 : missing < 1) return bare;
   const groups = [...head, ...Array<string>(missing).fill('0'), ...tail];
   if (!groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g))) return bare;
-  return `${groups
+  const words = groups.map((g) => parseInt(g, 16));
+  if (words.slice(0, 5).every((w) => w === 0) && words[5] === 0xffff) {
+    return [words[6] >> 8, words[6] & 255, words[7] >> 8, words[7] & 255].join('.');
+  }
+  return `${words
     .slice(0, 4)
-    .map((g) => parseInt(g, 16).toString(16))
+    .map((w) => w.toString(16))
     .join(':')}::/64`;
 }
 

@@ -63,6 +63,9 @@ function dsnTarget(dsn: string): { host: string; projectId: string } | null {
   return { host: url.hostname.toLowerCase(), projectId: url.pathname.replace(/^\//, '') };
 }
 
+/** The upstream headers the browser SDK reads to back off (`@sentry/core` `utils/ratelimit.js`). */
+const SENTRY_BACKOFF_HEADERS = ['Retry-After', 'X-Sentry-Rate-Limits'] as const;
+
 export async function POST(req: Request): Promise<Response> {
   const ownDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
   // 1. Quick-exit if Sentry isn't configured for this environment.
@@ -155,10 +158,16 @@ export async function POST(req: Request): Promise<Response> {
       Logger.warn('[monitoring] Sentry rejected a forwarded envelope', {
         status: upstreamRes.status,
       });
-    return new NextResponse(upstreamRes.body, {
-      status: upstreamRes.status,
-      headers: { 'Content-Type': upstreamRes.headers.get('Content-Type') || 'application/json' },
-    });
+    // Sentry's own back-off headers reach the browser SDK, so it waits when Sentry rate-limits or
+    // the quota is spent (P15 B1c audit; until then the relay dropped them).
+    const headers: Record<string, string> = {
+      'Content-Type': upstreamRes.headers.get('Content-Type') || 'application/json',
+    };
+    for (const name of SENTRY_BACKOFF_HEADERS) {
+      const value = upstreamRes.headers.get(name);
+      if (value !== null) headers[name] = value;
+    }
+    return new NextResponse(upstreamRes.body, { status: upstreamRes.status, headers });
   } catch (error) {
     Logger.warn('[monitoring] Sentry is unreachable', {
       reason: error instanceof Error ? error.message : String(error),
