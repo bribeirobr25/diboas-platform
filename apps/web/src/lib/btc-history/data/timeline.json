@@ -1,0 +1,3519 @@
+{
+  "metadata": {
+    "cutoff": "2026-11-08",
+    "reviewedAt": "2026-11-19"
+  },
+  "events": [
+    {
+      "id": "bitcoin-domain",
+      "kind": "history",
+      "year": "2008",
+      "art": 16,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "origins",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-185"
+      ]
+    },
+    {
+      "id": "a-proposal-not-a-promise",
+      "kind": "history",
+      "year": "2008",
+      "art": 0,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "origins",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-1",
+        "source-2"
+      ]
+    },
+    {
+      "id": "the-shared-record-begins",
+      "kind": "history",
+      "year": "2009",
+      "art": 20,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "origins",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-4",
+        "source-62",
+        "v7-source-179"
+      ]
+    },
+    {
+      "id": "cpu",
+      "kind": "history",
+      "year": "2009",
+      "art": 163,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-63"
+      ]
+    },
+    {
+      "id": "a-payment-between-two-people",
+      "kind": "history",
+      "year": "2009",
+      "art": 21,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-3",
+        "source-64"
+      ]
+    },
+    {
+      "id": "new-liberty-standard",
+      "kind": "history",
+      "year": "2009",
+      "art": 17,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "v7-source-186",
+        "v19-nls-2009-history"
+      ]
+    },
+    {
+      "id": "bitcoin-market",
+      "kind": "history",
+      "year": "2010",
+      "art": 110,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-65",
+        "source-66",
+        "v13-market"
+      ]
+    },
+    {
+      "id": "two-pizzas-one-agreement",
+      "kind": "history",
+      "year": "2010",
+      "art": 2,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-5"
+      ]
+    },
+    {
+      "id": "the-rules-needed-a-repair",
+      "kind": "history",
+      "year": "2010",
+      "art": 164,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "security",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-6",
+        "source-67"
+      ]
+    },
+    {
+      "id": "cuda",
+      "kind": "history",
+      "year": "2010",
+      "art": 119,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-68"
+      ]
+    },
+    {
+      "id": "logo",
+      "kind": "history",
+      "year": "2010",
+      "art": 180,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "culture",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-69"
+      ]
+    },
+    {
+      "id": "mining-becomes-teamwork",
+      "kind": "history",
+      "year": "2010",
+      "art": 120,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-7",
+        "source-70"
+      ]
+    },
+    {
+      "id": "an-open-network-meets-an-illegal-market",
+      "kind": "history",
+      "year": "2011",
+      "art": 100,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-8",
+        "source-9",
+        "source-71"
+      ]
+    },
+    {
+      "id": "dollar-parity",
+      "kind": "history",
+      "year": "2011",
+      "art": 111,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v13-parity",
+        "v13-parity-press"
+      ]
+    },
+    {
+      "id": "satoshi-stepback",
+      "kind": "history",
+      "year": "2011",
+      "art": 14,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "culture",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-73",
+        "source-74"
+      ]
+    },
+    {
+      "id": "fpga",
+      "kind": "history",
+      "year": "2011",
+      "art": 121,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-75"
+      ]
+    },
+    {
+      "id": "wikileaks",
+      "kind": "history",
+      "year": "2011",
+      "art": 181,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "culture",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-76",
+        "v13-wikileaks"
+      ]
+    },
+    {
+      "id": "bip-process",
+      "kind": "history",
+      "year": "2011",
+      "art": 18,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "governance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-187"
+      ]
+    },
+    {
+      "id": "electrum",
+      "kind": "history",
+      "year": "2011",
+      "art": 125,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-77"
+      ]
+    },
+    {
+      "id": "bip32",
+      "kind": "history",
+      "year": "2012",
+      "art": 126,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-78"
+      ]
+    },
+    {
+      "id": "p2sh",
+      "kind": "history",
+      "year": "2012",
+      "art": 165,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-79"
+      ]
+    },
+    {
+      "id": "bitcoin-foundation",
+      "kind": "history",
+      "year": "2012",
+      "art": 187,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "governance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-188"
+      ]
+    },
+    {
+      "id": "another-way-to-pay-for-publishing",
+      "kind": "history",
+      "year": "2012",
+      "art": 135,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-10"
+      ]
+    },
+    {
+      "id": "new-issuance-is-cut-in-half",
+      "kind": "history",
+      "year": "2012",
+      "art": 131,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-11",
+        "source-80"
+      ]
+    },
+    {
+      "id": "specialised-machines-enter-the-story",
+      "kind": "history",
+      "year": "2013",
+      "art": 6,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-12",
+        "source-81"
+      ]
+    },
+    {
+      "id": "two-versions-disagree",
+      "kind": "history",
+      "year": "2013",
+      "art": 166,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-13",
+        "source-82"
+      ]
+    },
+    {
+      "id": "rules-reach-the-gateways",
+      "kind": "history",
+      "year": "2013",
+      "art": 141,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-14"
+      ]
+    },
+    {
+      "id": "bitcoin-savings-trust",
+      "kind": "history",
+      "year": "2013",
+      "art": 171,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-83"
+      ]
+    },
+    {
+      "id": "coinjoin",
+      "kind": "history",
+      "year": "2013",
+      "art": 3,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "privacy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-84"
+      ]
+    },
+    {
+      "id": "bip39",
+      "kind": "history",
+      "year": "2013",
+      "art": 127,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-85"
+      ]
+    },
+    {
+      "id": "a-marketplace-is-shut-down",
+      "kind": "history",
+      "year": "2013",
+      "art": 101,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-8",
+        "source-9"
+      ]
+    },
+    {
+      "id": "china-2013",
+      "kind": "history",
+      "year": "2013",
+      "art": 142,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-86"
+      ]
+    },
+    {
+      "id": "hodl",
+      "kind": "history",
+      "year": "2013",
+      "art": 182,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "culture",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-87"
+      ]
+    },
+    {
+      "id": "merchant-adoption",
+      "kind": "history",
+      "year": "2014",
+      "art": 136,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-88",
+        "source-89",
+        "source-90"
+      ]
+    },
+    {
+      "id": "when-an-exchange-fails-users-wait",
+      "kind": "history",
+      "year": "2014",
+      "art": 13,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-15",
+        "source-16",
+        "source-91"
+      ]
+    },
+    {
+      "id": "spending-can-create-paperwork",
+      "kind": "history",
+      "year": "2014",
+      "art": 143,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-17",
+        "source-92"
+      ]
+    },
+    {
+      "id": "ghash",
+      "kind": "history",
+      "year": "2014",
+      "art": 122,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-93",
+        "source-94",
+        "v13-ghash-observer",
+        "v13-ghash-response"
+      ]
+    },
+    {
+      "id": "keys-get-a-separate-device",
+      "kind": "history",
+      "year": "2014",
+      "art": 8,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-18"
+      ]
+    },
+    {
+      "id": "lightning-proposal",
+      "kind": "history",
+      "year": "2015",
+      "art": 188,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-95"
+      ]
+    },
+    {
+      "id": "a-licence-for-the-businesses-around-it",
+      "kind": "history",
+      "year": "2015",
+      "art": 144,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-19",
+        "source-96"
+      ]
+    },
+    {
+      "id": "bip66-fork",
+      "kind": "history",
+      "year": "2015",
+      "art": 172,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "security",
+      "sectionKeys": [
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-97",
+        "v7-source-182"
+      ]
+    },
+    {
+      "id": "cftc-commodity",
+      "kind": "history",
+      "year": "2015",
+      "art": 145,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-98"
+      ]
+    },
+    {
+      "id": "europe-draws-a-tax-distinction",
+      "kind": "history",
+      "year": "2015",
+      "art": 146,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-20"
+      ]
+    },
+    {
+      "id": "cltv",
+      "kind": "history",
+      "year": "2015",
+      "art": 167,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-99",
+        "source-100"
+      ]
+    },
+    {
+      "id": "hongkong",
+      "kind": "history",
+      "year": "2016",
+      "art": 184,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "governance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-101"
+      ]
+    },
+    {
+      "id": "optin-rbf",
+      "kind": "history",
+      "year": "2016",
+      "art": 128,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-102"
+      ]
+    },
+    {
+      "id": "csv",
+      "kind": "history",
+      "year": "2016",
+      "art": 32,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-103",
+        "source-104",
+        "source-105",
+        "v7-source-179"
+      ]
+    },
+    {
+      "id": "the-second-halving",
+      "kind": "history",
+      "year": "2016",
+      "art": 132,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-11",
+        "source-106"
+      ]
+    },
+    {
+      "id": "a-large-theft-exposes-custody-risk",
+      "kind": "history",
+      "year": "2016",
+      "art": 173,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-21",
+        "source-22",
+        "v13-bitfinex"
+      ]
+    },
+    {
+      "id": "japan-regime",
+      "kind": "history",
+      "year": "2017",
+      "art": 147,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-107"
+      ]
+    },
+    {
+      "id": "one-history-two-paths",
+      "kind": "history",
+      "year": "2017",
+      "art": 15,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-25",
+        "source-109",
+        "v13-abc",
+        "v13-bch-irs"
+      ]
+    },
+    {
+      "id": "an-upgrade-creates-more-room",
+      "kind": "history",
+      "year": "2017",
+      "art": 30,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-23",
+        "source-112",
+        "source-113"
+      ]
+    },
+    {
+      "id": "btcpay",
+      "kind": "history",
+      "year": "2017",
+      "art": 137,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-108"
+      ]
+    },
+    {
+      "id": "2x",
+      "kind": "history",
+      "year": "2017",
+      "art": 185,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "governance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-114"
+      ]
+    },
+    {
+      "id": "bitcoin-enters-a-derivatives-market",
+      "kind": "history",
+      "year": "2017",
+      "art": 112,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-26",
+        "source-115",
+        "v19-cboe-xbt-launch"
+      ]
+    },
+    {
+      "id": "who-gets-to-change-the-rules",
+      "kind": "history",
+      "year": "2017",
+      "art": 12,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-23",
+        "source-24",
+        "source-110",
+        "source-111"
+      ]
+    },
+    {
+      "id": "bech32",
+      "kind": "history",
+      "year": "2018",
+      "art": 31,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-116",
+        "v7-source-183"
+      ]
+    },
+    {
+      "id": "payments-try-another-layer",
+      "kind": "history",
+      "year": "2018",
+      "art": 22,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-27"
+      ]
+    },
+    {
+      "id": "a-serious-bug-is-disclosed",
+      "kind": "history",
+      "year": "2018",
+      "art": 168,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "security",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-28"
+      ]
+    },
+    {
+      "id": "psbt",
+      "kind": "history",
+      "year": "2018",
+      "art": 129,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-117",
+        "source-118"
+      ]
+    },
+    {
+      "id": "lightning-torch",
+      "kind": "history",
+      "year": "2019",
+      "art": 183,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "culture",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-120",
+        "v13-torch"
+      ]
+    },
+    {
+      "id": "identity-checks-cross-borders",
+      "kind": "history",
+      "year": "2019",
+      "art": 148,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-29",
+        "source-121",
+        "source-122"
+      ]
+    },
+    {
+      "id": "miniscript",
+      "kind": "history",
+      "year": "2019",
+      "art": 130,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "wallets",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-123"
+      ]
+    },
+    {
+      "id": "pandemic-market-shock",
+      "kind": "history",
+      "year": "2020",
+      "art": 19,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "v7-source-189"
+      ]
+    },
+    {
+      "id": "the-third-halving",
+      "kind": "history",
+      "year": "2020",
+      "art": 133,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-11",
+        "source-124"
+      ]
+    },
+    {
+      "id": "bitcoin-joins-a-corporate-treasury",
+      "kind": "history",
+      "year": "2020",
+      "art": 5,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-31",
+        "source-125",
+        "v7-source-180"
+      ]
+    },
+    {
+      "id": "paypal",
+      "kind": "history",
+      "year": "2020",
+      "art": 113,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-126",
+        "source-127"
+      ]
+    },
+    {
+      "id": "a-public-record-leaves-a-trail",
+      "kind": "history",
+      "year": "2020",
+      "art": 102,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-32"
+      ]
+    },
+    {
+      "id": "funding-when-banking-access-is-blocked",
+      "kind": "history",
+      "year": "2020",
+      "art": 138,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "v13-hrf"
+      ]
+    },
+    {
+      "id": "purpose-etf",
+      "kind": "history",
+      "year": "2021",
+      "art": 24,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatItMeantForPeople",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-130"
+      ]
+    },
+    {
+      "id": "a-company-tries-payments-then-stops",
+      "kind": "history",
+      "year": "2021",
+      "art": 139,
+      "theme": "pizza",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "payments",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-33",
+        "source-128",
+        "source-129"
+      ]
+    },
+    {
+      "id": "mining-moves-across-borders",
+      "kind": "history",
+      "year": "2021",
+      "art": 123,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-34",
+        "source-131",
+        "source-132"
+      ]
+    },
+    {
+      "id": "a-national-experiment-begins",
+      "kind": "history",
+      "year": "2021",
+      "art": 4,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-35",
+        "source-133"
+      ]
+    },
+    {
+      "id": "bito-futures-etf",
+      "kind": "history",
+      "year": "2021",
+      "art": 189,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "v7-source-190",
+        "v13-bito-trading",
+        "v13-bito-nyse"
+      ]
+    },
+    {
+      "id": "taproot-changes-what-transactions-can-do",
+      "kind": "history",
+      "year": "2021",
+      "art": 23,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-36",
+        "source-134"
+      ]
+    },
+    {
+      "id": "stolen-funds-can-sometimes-be-recovered",
+      "kind": "history",
+      "year": "2022",
+      "art": 104,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-22"
+      ]
+    },
+    {
+      "id": "donations-cross-borders-during-war",
+      "kind": "history",
+      "year": "2022",
+      "art": 140,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-39"
+      ]
+    },
+    {
+      "id": "does-an-incentive-become-a-habit",
+      "kind": "history",
+      "year": "2022",
+      "art": 103,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-37",
+        "v13-chivo-study"
+      ]
+    },
+    {
+      "id": "terra-reserves",
+      "kind": "history",
+      "year": "2022",
+      "art": 115,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-135",
+        "source-136",
+        "v13-lfg-post",
+        "v13-lfg-review"
+      ]
+    },
+    {
+      "id": "celsius",
+      "kind": "history",
+      "year": "2022",
+      "art": 174,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-137",
+        "v13-celsius-court"
+      ]
+    },
+    {
+      "id": "an-account-balance-is-a-promise",
+      "kind": "history",
+      "year": "2022",
+      "art": 175,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-40",
+        "source-38",
+        "source-138",
+        "v13-ftx-verdict",
+        "v13-ftx-filing"
+      ]
+    },
+    {
+      "id": "brazil-sets-rules-for-service-providers",
+      "kind": "history",
+      "year": "2022",
+      "art": 150,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-41",
+        "source-139"
+      ]
+    },
+    {
+      "id": "the-wider-crypto-crisis-reaches-users",
+      "kind": "history",
+      "year": "2023",
+      "art": 114,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-38"
+      ]
+    },
+    {
+      "id": "silent-payments",
+      "kind": "history",
+      "year": "2023",
+      "art": 105,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "privacy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-140"
+      ]
+    },
+    {
+      "id": "a-legal-tender-decision-is-reversed",
+      "kind": "history",
+      "year": "2023",
+      "art": 149,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-42"
+      ]
+    },
+    {
+      "id": "europe-adopts-a-shared-framework",
+      "kind": "history",
+      "year": "2023",
+      "art": 151,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-46"
+      ]
+    },
+    {
+      "id": "brazil-identifies-the-supervisor",
+      "kind": "history",
+      "year": "2023",
+      "art": 152,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-47",
+        "v13-brazil-decree"
+      ]
+    },
+    {
+      "id": "a-court-changes-the-route-to-approval",
+      "kind": "history",
+      "year": "2023",
+      "art": 116,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-45",
+        "source-142"
+      ]
+    },
+    {
+      "id": "a-major-exchange-pleads-guilty",
+      "kind": "history",
+      "year": "2023",
+      "art": 153,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-48"
+      ]
+    },
+    {
+      "id": "bip324",
+      "kind": "history",
+      "year": "2023",
+      "art": 106,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "privacy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "rolloutAndLimits"
+      ],
+      "sources": [
+        "source-143",
+        "source-144"
+      ]
+    },
+    {
+      "id": "what-belongs-in-a-bitcoin-block",
+      "kind": "history",
+      "year": "2023",
+      "art": 169,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-43",
+        "source-44",
+        "source-141",
+        "v7-source-184"
+      ]
+    },
+    {
+      "id": "a-familiar-wrapper-arrives",
+      "kind": "history",
+      "year": "2024",
+      "art": 190,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "aCloserHistoricalDetail",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-45",
+        "v7-source-181"
+      ]
+    },
+    {
+      "id": "the-fourth-halving",
+      "kind": "history",
+      "year": "2024",
+      "art": 134,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-11",
+        "source-145"
+      ]
+    },
+    {
+      "id": "samourai",
+      "kind": "history",
+      "year": "2024",
+      "art": 107,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "privacy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-146",
+        "source-147"
+      ]
+    },
+    {
+      "id": "copa-wright",
+      "kind": "history",
+      "year": "2024",
+      "art": 154,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-148"
+      ]
+    },
+    {
+      "id": "a-decade-later-repayment-begins",
+      "kind": "history",
+      "year": "2024",
+      "art": 176,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-16",
+        "source-149"
+      ]
+    },
+    {
+      "id": "seized-bitcoin-is-sold-under-legal-rules",
+      "kind": "history",
+      "year": "2024",
+      "art": 155,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-49"
+      ]
+    },
+    {
+      "id": "hundred-thousand",
+      "kind": "history",
+      "year": "2024",
+      "art": 117,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-150",
+        "source-151"
+      ]
+    },
+    {
+      "id": "mica-moves-into-application",
+      "kind": "history",
+      "year": "2024",
+      "art": 156,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-46",
+        "source-50",
+        "source-152",
+        "v13-mica-149"
+      ]
+    },
+    {
+      "id": "el-salvador-changes-the-terms",
+      "kind": "history",
+      "year": "2025",
+      "art": 108,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-35",
+        "source-153",
+        "source-154",
+        "v13-salvador-review"
+      ]
+    },
+    {
+      "id": "bybit-custody",
+      "kind": "history",
+      "year": "2025",
+      "art": 177,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "v7-source-191"
+      ]
+    },
+    {
+      "id": "a-government-creates-a-reserve-policy",
+      "kind": "history",
+      "year": "2025",
+      "art": 157,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-51",
+        "source-155"
+      ]
+    },
+    {
+      "id": "the-electricity-bill-becomes-measurable",
+      "kind": "history",
+      "year": "2025",
+      "art": 124,
+      "theme": "energy",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-52",
+        "source-156",
+        "source-157"
+      ]
+    },
+    {
+      "id": "in-kind-etps",
+      "kind": "history",
+      "year": "2025",
+      "art": 118,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "finance",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-158",
+        "source-159"
+      ]
+    },
+    {
+      "id": "the-debate-over-data-continues",
+      "kind": "history",
+      "year": "2025",
+      "art": 33,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-53",
+        "source-54",
+        "source-160"
+      ]
+    },
+    {
+      "id": "tax-reporting-gathers-more-information",
+      "kind": "history",
+      "year": "2026",
+      "art": 159,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-56"
+      ]
+    },
+    {
+      "id": "wallet-migration-bug",
+      "kind": "history",
+      "year": "2026",
+      "art": 178,
+      "theme": "institution",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "whatHappenedNext"
+      ],
+      "sources": [
+        "source-164",
+        "source-165",
+        "source-179"
+      ]
+    },
+    {
+      "id": "brazil-s-framework-reaches-supervision",
+      "kind": "history",
+      "year": "2026",
+      "art": 158,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "fromIssuanceToApplication"
+      ],
+      "sources": [
+        "source-55",
+        "source-161",
+        "source-162",
+        "v13-bcb-520"
+      ]
+    },
+    {
+      "id": "twenty-million",
+      "kind": "history",
+      "year": "2026",
+      "art": 191,
+      "theme": "paper",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "mining",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-192"
+      ]
+    },
+    {
+      "id": "sec-interpretation-2026",
+      "kind": "history",
+      "year": "2026",
+      "art": 160,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-166",
+        "source-167",
+        "source-168"
+      ]
+    },
+    {
+      "id": "maintenance-continues-behind-the-scenes",
+      "kind": "history",
+      "year": "2026",
+      "art": 34,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-57",
+        "source-54"
+      ]
+    },
+    {
+      "id": "europe-s-longest-transition-ends",
+      "kind": "history",
+      "year": "2026",
+      "art": 161,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "whatThisChanged",
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-50",
+        "source-169",
+        "source-170"
+      ]
+    },
+    {
+      "id": "bip110-split",
+      "kind": "history",
+      "year": "2026",
+      "art": 186,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "governance",
+      "sectionKeys": [
+        "whyAgreementMatters",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-171"
+      ]
+    },
+    {
+      "id": "clarity-cloture",
+      "kind": "history",
+      "year": "2026",
+      "art": 162,
+      "theme": "country",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "policy",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-174",
+        "source-175",
+        "source-176"
+      ]
+    },
+    {
+      "id": "the-national-experiment-keeps-changing",
+      "kind": "history",
+      "year": "2026",
+      "art": 109,
+      "theme": "trace",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "society",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-58"
+      ]
+    },
+    {
+      "id": "core32-1",
+      "kind": "history",
+      "year": "2026",
+      "art": 170,
+      "theme": "network",
+      "developing": false,
+      "hasAssumption": false,
+      "topicKey": "technology",
+      "sectionKeys": [
+        "howItWorks",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "source-177",
+        "source-178"
+      ]
+    },
+    {
+      "id": "custody-risk-returns-to-the-headlines",
+      "kind": "history",
+      "year": "2026",
+      "art": 179,
+      "theme": "institution",
+      "developing": true,
+      "hasAssumption": false,
+      "topicKey": "custody",
+      "sectionKeys": [
+        "whatThisChanged",
+        "whatTheEvidenceDoesNotProve",
+        "aboutThisDate"
+      ],
+      "sources": [
+        "source-59",
+        "source-60",
+        "source-61"
+      ]
+    },
+    {
+      "id": "fifth-halving",
+      "kind": "milestone",
+      "year": "≈2028",
+      "art": 26,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "issuance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-193"
+      ]
+    },
+    {
+      "id": "issuance-ends",
+      "kind": "milestone",
+      "year": "≈2140",
+      "art": 25,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "issuance",
+      "sectionKeys": [
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-193"
+      ]
+    },
+    {
+      "id": "ctv",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 27,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "howTheIdeaWorks",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-194"
+      ]
+    },
+    {
+      "id": "csfs",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 28,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "whyCheckingAMessageIsDifferent",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-195"
+      ]
+    },
+    {
+      "id": "opcat",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 29,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "aSmallToolWithAWiderDebate",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-196"
+      ]
+    },
+    {
+      "id": "anyprevout",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 35,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "whatThisCouldChangeForPayments",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-197"
+      ]
+    },
+    {
+      "id": "consensus-cleanup",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 36,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "whyMaintenanceIsASocialQuestionToo",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-198"
+      ]
+    },
+    {
+      "id": "p2mr",
+      "kind": "proposal",
+      "year": "Undated",
+      "art": 37,
+      "theme": "future",
+      "developing": false,
+      "hasAssumption": true,
+      "topicKey": "proposals",
+      "sectionKeys": [
+        "protectionHasMoreThanOneLayer",
+        "whyItMatters",
+        "whatTheEvidenceDoesNotProve"
+      ],
+      "sources": [
+        "v7-source-199"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-1",
+      "name": "Satoshi: mailing-list announcement, 31 Oct 2008",
+      "url": "https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html"
+    },
+    {
+      "id": "source-2",
+      "name": "Satoshi Nakamoto: original paper",
+      "url": "https://bitcoin.org/bitcoin.pdf"
+    },
+    {
+      "id": "source-3",
+      "name": "Hal Finney: Bitcoin and me, 2013 recollection",
+      "url": "https://bitcointalk.org/index.php?topic=155054.0"
+    },
+    {
+      "id": "source-4",
+      "name": "Blockstream: Genesis block",
+      "url": "https://help.blockstream.com/education/glossary/genesis-block"
+    },
+    {
+      "id": "source-5",
+      "name": "Laszlo Hanyecz: original pizza thread",
+      "url": "https://bitcointalk.org/index.php?topic=137.0"
+    },
+    {
+      "id": "source-6",
+      "name": "Original 2010 overflow incident discussion",
+      "url": "https://bitcointalk.org/index.php?topic=823.0"
+    },
+    {
+      "id": "source-7",
+      "name": "Cooperative mining discussion, Nov–Dec 2010",
+      "url": "https://bitcointalk.org/index.php?topic=1976.20"
+    },
+    {
+      "id": "source-8",
+      "name": "US DOJ: Silk Road indictment and operating period",
+      "url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-indictment-ross-ulbricht-creator-and-owner-silk-road"
+    },
+    {
+      "id": "source-9",
+      "name": "US DOJ: Journal of Federal Law and Practice, Oct 2018 (forfeiture article)",
+      "url": "https://www.justice.gov/usao/page/file/1106771/dl"
+    },
+    {
+      "id": "source-10",
+      "name": "WordPress.com: payment announcement, 15 Nov 2012",
+      "url": "https://wordpress.com/blog/2012/11/15/pay-another-way-bitcoin/"
+    },
+    {
+      "id": "source-11",
+      "name": "Bitcoin.org: halving history",
+      "url": "https://bitcoin.org/en/halving"
+    },
+    {
+      "id": "source-12",
+      "name": "Bitcoin Magazine: Avalon shipment article with founder interview, 23 Jan 2013",
+      "url": "https://bitcoinmagazine.com/business/avalon-ships-bitcoins-first-consumer-asics-1358905223"
+    },
+    {
+      "id": "source-13",
+      "name": "BIP 50: March 2013 post-mortem",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki"
+    },
+    {
+      "id": "source-14",
+      "name": "FinCEN: 18 Mar 2013 guidance",
+      "url": "https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering"
+    },
+    {
+      "id": "source-15",
+      "name": "US DOJ: Mt. Gox theft charges, 2023",
+      "url": "https://www.justice.gov/usao-ndca/pr/russian-nationals-charged-hacking-one-cryptocurrency-exchange-and-illicitly-operating"
+    },
+    {
+      "id": "source-16",
+      "name": "Mt. Gox trustee: notices",
+      "url": "https://www.mtgox.com/"
+    },
+    {
+      "id": "source-17",
+      "name": "IRS: Notice 2014-21",
+      "url": "https://www.irs.gov/pub/irs-drop/n-14-21.pdf"
+    },
+    {
+      "id": "source-18",
+      "name": "Trezor: launch anniversary",
+      "url": "https://trezor.io/blog/news/a-decade-of-pioneering-10-years-since-trezors-first-hardware-wallet-revolution"
+    },
+    {
+      "id": "source-19",
+      "name": "NYDFS: virtual currency business licensing",
+      "url": "https://www.dfs.ny.gov/virtual_currency_businesses"
+    },
+    {
+      "id": "source-20",
+      "name": "CJEU: Hedqvist, 22 Oct 2015",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2015-10/cp150128en.pdf"
+    },
+    {
+      "id": "source-21",
+      "name": "US DOJ: 2016 Bitfinex hack case",
+      "url": "https://www.justice.gov/usao-dc/2016-bitfinex-hack"
+    },
+    {
+      "id": "source-22",
+      "name": "US DOJ: Bitfinex seizure, 8 Feb 2022",
+      "url": "https://www.justice.gov/archives/opa/pr/two-arrested-alleged-conspiracy-launder-45-billion-stolen-cryptocurrency"
+    },
+    {
+      "id": "source-23",
+      "name": "Bitcoin Optech: Segregated witness",
+      "url": "https://bitcoinops.org/en/topics/segregated-witness/"
+    },
+    {
+      "id": "source-24",
+      "name": "BIP 148: activation proposal",
+      "url": "https://bitcoin.org/bip/148/"
+    },
+    {
+      "id": "source-25",
+      "name": "Bitcoin ABC: fork activation source",
+      "url": "https://www.bitcoinabc.org/doc/dev/kernel_2chainparams_8cpp_source.html"
+    },
+    {
+      "id": "source-26",
+      "name": "CME: initial futures listing notice",
+      "url": "https://www.cmegroup.com/notices/ser/2017/12/SER-8051R.html"
+    },
+    {
+      "id": "source-27",
+      "name": "Lightning Labs: lnd 0.4-beta, 15 Mar 2018",
+      "url": "https://lightning.engineering/posts/2018-03-15-lnd-beta/"
+    },
+    {
+      "id": "source-28",
+      "name": "Bitcoin Core: CVE-2018-17144",
+      "url": "https://bitcoincore.org/en/2018/09/20/notice/"
+    },
+    {
+      "id": "source-29",
+      "name": "FATF: virtual-asset standards, 21 Jun 2019",
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Public-statement-virtual-assets.html"
+    },
+    {
+      "id": "source-31",
+      "name": "MicroStrategy: Q3 2020 report",
+      "url": "https://www.strategy.com/press/microstrategy-announces-third-quarter-2020-financial-results"
+    },
+    {
+      "id": "source-32",
+      "name": "US DOJ: Silk Road-related seizure, Nov 2020",
+      "url": "https://www.justice.gov/usao-ndca/pr/united-states-files-civil-action-forfeit-cryptocurrency-valued-over-one-billion-us"
+    },
+    {
+      "id": "source-33",
+      "name": "Tesla: Q2 2021 SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017021000524/tsla-20210630.htm"
+    },
+    {
+      "id": "source-34",
+      "name": "Cambridge: mining relocation and resurgence",
+      "url": "https://www.jbs.cam.ac.uk/2022/bitcoin-mining-new-data-reveal-a-surprising-resurgence/"
+    },
+    {
+      "id": "source-35",
+      "name": "IMF: El Salvador country report 25/58",
+      "url": "https://www.elibrary.imf.org/abstract/journals/002/2025/058/article-A001-en.xml"
+    },
+    {
+      "id": "source-36",
+      "name": "Bitcoin Optech: activation report, 17 Nov 2021",
+      "url": "https://bitcoinops.org/en/newsletters/2021/11/17/"
+    },
+    {
+      "id": "source-37",
+      "name": "Alvarez, Argente and Van Patten: NBER working paper 29968",
+      "url": "https://www.nber.org/system/files/working_papers/w29968/w29968.pdf"
+    },
+    {
+      "id": "source-38",
+      "name": "BIS: Crypto shocks and retail losses, Feb 2023",
+      "url": "https://www.bis.org/publ/bisbull69.pdf"
+    },
+    {
+      "id": "source-39",
+      "name": "Ukraine government: donation update, 4 Mar 2022",
+      "url": "https://www.kmu.gov.ua/en/news/mincifri-na-pidtrimku-ukrayini-zibrali-53-mln-u-kriptoaktivah"
+    },
+    {
+      "id": "source-40",
+      "name": "US DOJ: Bankman-Fried sentencing, 28 Mar 2024",
+      "url": "https://www.justice.gov/archives/opa/pr/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes"
+    },
+    {
+      "id": "source-41",
+      "name": "Brazil: Law 14,478/2022",
+      "url": "https://legis.senado.gov.br/norma/36622620/publicacao/36628501"
+    },
+    {
+      "id": "source-42",
+      "name": "IMF: Central African Republic: Selected Issues, 2023 (CR 23/156)",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2023/english/1cafea2023002.pdf"
+    },
+    {
+      "id": "source-43",
+      "name": "Ordinal Theory Handbook: inscriptions",
+      "url": "https://docs.ordinals.com/inscriptions.html"
+    },
+    {
+      "id": "source-44",
+      "name": "Bitcoin Optech: 2023 year in review",
+      "url": "https://bitcoinops.org/en/newsletters/2023/12/20/"
+    },
+    {
+      "id": "source-45",
+      "name": "SEC: spot Bitcoin ETP approval, 10 Jan 2024",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023"
+    },
+    {
+      "id": "source-46",
+      "name": "Council of the EU: digital finance",
+      "url": "https://www.consilium.europa.eu/en/policies/digital-finance/"
+    },
+    {
+      "id": "source-47",
+      "name": "CVM: Decree 11,563, 14 Jun 2023",
+      "url": "https://www.gov.br/cvm/pt-br/assuntos/noticias/2023/publicado-decreto-sobre-ativos-virtuais"
+    },
+    {
+      "id": "source-48",
+      "name": "US DOJ: Binance guilty plea, 21 Nov 2023",
+      "url": "https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution"
+    },
+    {
+      "id": "source-49",
+      "name": "Saxony prosecutor: sale of seized BTC, 16 Jul 2024",
+      "url": "https://www.medienservice.sachsen.de/medien/news/1077662"
+    },
+    {
+      "id": "source-50",
+      "name": "ESMA: end of MiCA transition, 17 Apr 2026",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-04/ESMA75-113276571-1679_Statement_on_the_end_of_transitional_periods_under_MiCA.pdf"
+    },
+    {
+      "id": "source-51",
+      "name": "US executive order: Strategic Bitcoin Reserve, 6 Mar 2025",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/03/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile/"
+    },
+    {
+      "id": "source-52",
+      "name": "Cambridge: Digital Mining Industry Report 2025",
+      "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/"
+    },
+    {
+      "id": "source-53",
+      "name": "Bitcoin Core: 30.0 release notes",
+      "url": "https://bitcoincore.org/en/releases/30.0/"
+    },
+    {
+      "id": "source-54",
+      "name": "Bitcoin Core: software lifecycle",
+      "url": "https://bitcoincore.org/en/lifecycle/"
+    },
+    {
+      "id": "source-55",
+      "name": "BCB: virtual-asset FAQ, updated Feb 2026",
+      "url": "https://www.bcb.gov.br/meubc/faqs/s/moedas-virtuais"
+    },
+    {
+      "id": "source-56",
+      "name": "European Commission: DAC8",
+      "url": "https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en"
+    },
+    {
+      "id": "source-57",
+      "name": "Bitcoin Core: 31.0 release notes",
+      "url": "https://bitcoincore.org/en/releases/31.0/"
+    },
+    {
+      "id": "source-58",
+      "name": "IMF: combined reviews, 1 Oct 2026",
+      "url": "https://www.imf.org/en/news/articles/2026/10/01/pr26316-el-salvador-imf-concludes-2nd-and-3rd-reviews-under-the-eff"
+    },
+    {
+      "id": "source-59",
+      "name": "Binance: initial findings and response update, 3 Nov 2026",
+      "url": "https://www.binance.com/en/blog/community/3229153443759566763"
+    },
+    {
+      "id": "source-60",
+      "name": "FBI: 31 Oct 2026 attribution notice",
+      "url": "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack"
+    },
+    {
+      "id": "source-61",
+      "name": "Reuters: incident reporting, 3 Nov 2026",
+      "url": "https://www.reuters.com/world/binance-says-hackers-used-fake-job-interview-compromise-computer-before-63-2026-11-03/"
+    },
+    {
+      "id": "source-62",
+      "name": "Block 0 · inspect the on-chain record",
+      "url": "https://mempool.space/block/0"
+    },
+    {
+      "id": "source-63",
+      "name": "Original Bitcoin v0.1 release email",
+      "url": "https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html"
+    },
+    {
+      "id": "source-64",
+      "name": "Block 170 · transaction record",
+      "url": "https://mempool.space/block/170"
+    },
+    {
+      "id": "source-65",
+      "name": "Original Bitcoin Market thread",
+      "url": "https://bitcointalk.org/index.php?topic=20.0"
+    },
+    {
+      "id": "source-66",
+      "name": "Operational date and context",
+      "url": "https://www.guinnessworldrecords.com/world-records/696258-first-cryptocurrency-exchange"
+    },
+    {
+      "id": "source-67",
+      "name": "Original overflow discussion",
+      "url": "https://bitcointalk.org/index.php?topic=822.0"
+    },
+    {
+      "id": "source-68",
+      "name": "Original CUDA source-release post",
+      "url": "https://bitcointalk.org/index.php?topic=133.msg13135"
+    },
+    {
+      "id": "source-69",
+      "name": "Original graphics thread",
+      "url": "https://bitcointalk.org/index.php?topic=1631.0"
+    },
+    {
+      "id": "source-70",
+      "name": "Slush pool · original forum thread",
+      "url": "https://bitcointalk.org/index.php?topic=1976"
+    },
+    {
+      "id": "source-71",
+      "name": "Justice Department case account",
+      "url": "https://www.justice.gov/usao-sdny/pr/ross-ulbricht-aka-dread-pirate-roberts-sentenced-manhattan-federal-court-life-prison"
+    },
+    {
+      "id": "source-73",
+      "name": "Correspondence published by its recipient",
+      "url": "https://plan99.net/~mike/satoshi-emails/thread5.html"
+    },
+    {
+      "id": "source-74",
+      "name": "December technical forum post",
+      "url": "https://bitcointalk.org/index.php?topic=2228"
+    },
+    {
+      "id": "source-75",
+      "name": "FPGA miner · original announcement and updates",
+      "url": "https://bitcointalk.org/index.php?topic=9047.0"
+    },
+    {
+      "id": "source-76",
+      "name": "Reporting on WikiLeaks and Bitcoin",
+      "url": "https://www.forbes.com/sites/rogerhuang/2019/04/26/how-bitcoin-and-wikileaks-saved-each-other/"
+    },
+    {
+      "id": "source-77",
+      "name": "Original Electrum announcement thread",
+      "url": "https://bitcointalk.org/index.php?topic=50936.0"
+    },
+    {
+      "id": "source-78",
+      "name": "BIP 32 specification",
+      "url": "https://bips.dev/32/"
+    },
+    {
+      "id": "source-79",
+      "name": "BIP 16 · specification and deployment rules",
+      "url": "https://bips.dev/16/"
+    },
+    {
+      "id": "source-80",
+      "name": "Block 210,000 · first halving",
+      "url": "https://mempool.space/block/210000"
+    },
+    {
+      "id": "source-81",
+      "name": "Historical photograph · source and CC0 dedication",
+      "url": "https://commons.wikimedia.org/wiki/File:Avalon-An_ASIC_base_bitcoin_machine.jpg"
+    },
+    {
+      "id": "source-82",
+      "name": "Contemporary network alert",
+      "url": "https://bitcoin.org/en/alert/2013-03-11-chain-fork"
+    },
+    {
+      "id": "source-83",
+      "name": "SEC charging announcement",
+      "url": "https://www.sec.gov/newsroom/press-releases/2013-132"
+    },
+    {
+      "id": "source-84",
+      "name": "Original CoinJoin proposal",
+      "url": "https://bitcointalk.org/index.php?topic=279249.0"
+    },
+    {
+      "id": "source-85",
+      "name": "BIP 39 specification",
+      "url": "https://bips.dev/39/"
+    },
+    {
+      "id": "source-86",
+      "name": "Contemporary policy report",
+      "url": "https://www.bbc.com/news/technology-25233224"
+    },
+    {
+      "id": "source-87",
+      "name": "Original HODL thread",
+      "url": "https://bitcointalk.org/index.php?topic=375643.0"
+    },
+    {
+      "id": "source-88",
+      "name": "Overstock company announcement",
+      "url": "https://www.prnewswire.com/news-releases/overstockcom-first-online-retailer-to-accept-bitcoin-239488961.html"
+    },
+    {
+      "id": "source-89",
+      "name": "BitPay's Microsoft announcement",
+      "url": "https://www.bitpay.com/blog/microsoft-chooses-bitpay-to-power-bitcoin-payments"
+    },
+    {
+      "id": "source-90",
+      "name": "Contemporary Microsoft scope check",
+      "url": "https://www.bbc.com/news/technology-30377654"
+    },
+    {
+      "id": "source-91",
+      "name": "Mt. Gox · original announcement PDF",
+      "url": "https://www.mtgox.com/img/pdf/20140228-announcement_eng.pdf"
+    },
+    {
+      "id": "source-92",
+      "name": "IRS announcement",
+      "url": "https://www.irs.gov/pub/irs-news/IR-14-036.pdf"
+    },
+    {
+      "id": "source-93",
+      "name": "Contemporary reporting and researcher interviews",
+      "url": "https://arstechnica.com/information-technology/2014/06/bitcoin-security-guarantee-shattered-by-anonymous-miner-with-51-network-power/"
+    },
+    {
+      "id": "source-94",
+      "name": "Pool's later public commitment",
+      "url": "https://techcrunch.com/2014/07/16/popular-bitcoin-mining-pool-promises-to-restrict-its-compute-power-to-prevent-feared-51-fiasco/"
+    },
+    {
+      "id": "source-95",
+      "name": "Original dated presentation",
+      "url": "https://lightning.network/lightning-network.pdf"
+    },
+    {
+      "id": "source-96",
+      "name": "NYDFS framework and historical timeline",
+      "url": "https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses"
+    },
+    {
+      "id": "source-97",
+      "name": "Contemporary invalid-block alert",
+      "url": "https://bitcoin.org/en/alert/2015-07-04-spv-mining"
+    },
+    {
+      "id": "source-98",
+      "name": "CFTC order announcement",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/7231-15"
+    },
+    {
+      "id": "source-99",
+      "name": "Core 0.11.2 release notes",
+      "url": "https://bitcoin.org/en/release/v0.11.2"
+    },
+    {
+      "id": "source-100",
+      "name": "BIP 65 specification",
+      "url": "https://bips.dev/65/"
+    },
+    {
+      "id": "source-101",
+      "name": "Roundtable · original signed statement",
+      "url": "https://medium.com/@bitcoinroundtable/bitcoin-roundtable-consensus-266d475a61ff"
+    },
+    {
+      "id": "source-102",
+      "name": "Core 0.12.0 release notes",
+      "url": "https://bitcoincore.org/en/releases/0.12.0/"
+    },
+    {
+      "id": "source-103",
+      "name": "BIP 68 deployment and semantics",
+      "url": "https://bips.dev/68/"
+    },
+    {
+      "id": "source-104",
+      "name": "BIP 112 specification",
+      "url": "https://bips.dev/112/"
+    },
+    {
+      "id": "source-105",
+      "name": "Activation-height block record",
+      "url": "https://mempool.space/block/419328"
+    },
+    {
+      "id": "source-106",
+      "name": "Block 420,000",
+      "url": "https://mempool.space/block/420000"
+    },
+    {
+      "id": "source-107",
+      "name": "Financial Services Agency notice",
+      "url": "https://www.fsa.go.jp/common/about/20170403.html"
+    },
+    {
+      "id": "source-108",
+      "name": "Creator's retrospective",
+      "url": "https://medium.com/@nicolasdorier/btcpay-server-is-growing-5e170452c7c5"
+    },
+    {
+      "id": "source-109",
+      "name": "Contemporary chain-split reporting",
+      "url": "https://www.bbc.com/news/technology-40800270"
+    },
+    {
+      "id": "source-110",
+      "name": "BIP 148 · specification",
+      "url": "https://bips.dev/148/"
+    },
+    {
+      "id": "source-111",
+      "name": "BIP 91 · related activation mechanism",
+      "url": "https://bips.dev/91/"
+    },
+    {
+      "id": "source-112",
+      "name": "BIP 141 · consensus specification",
+      "url": "https://bips.dev/141/"
+    },
+    {
+      "id": "source-113",
+      "name": "Block 481,824 · activation record",
+      "url": "https://mempool.space/block/481824"
+    },
+    {
+      "id": "source-114",
+      "name": "Preserved reproduction · organizers' email",
+      "url": "https://bitcointalk.org/index.php?topic=2376285.msg24246991"
+    },
+    {
+      "id": "source-115",
+      "name": "CFTC self-certification statement",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/7654-17"
+    },
+    {
+      "id": "source-116",
+      "name": "Original Bitcoin Core 0.16.0 release notes",
+      "url": "https://bitcoin.org/en/release/v0.16.0"
+    },
+    {
+      "id": "source-117",
+      "name": "Core 0.17 release notes",
+      "url": "https://bitcoincore.org/en/releases/0.17.0/"
+    },
+    {
+      "id": "source-118",
+      "name": "BIP 174 format",
+      "url": "https://bips.dev/174/"
+    },
+    {
+      "id": "source-120",
+      "name": "Contemporary report and participant interview",
+      "url": "https://www.coindesk.com/markets/2019/02/05/bitcoins-lightning-torch-explained-what-it-is-and-why-it-matters"
+    },
+    {
+      "id": "source-121",
+      "name": "FATF plenary outcomes",
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfgeneral/Outcomes-plenary-june-2019.html"
+    },
+    {
+      "id": "source-122",
+      "name": "US Treasury plenary remarks",
+      "url": "https://home.treasury.gov/news/press-releases/sm713"
+    },
+    {
+      "id": "source-123",
+      "name": "Contemporary technical review",
+      "url": "https://bitcoinops.org/en/newsletters/2019/08/28/"
+    },
+    {
+      "id": "source-124",
+      "name": "Block 630,000",
+      "url": "https://mempool.space/block/630000"
+    },
+    {
+      "id": "source-125",
+      "name": "Company release filed with the SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312520215604/d921849dex991.htm"
+    },
+    {
+      "id": "source-126",
+      "name": "PayPal announcement and dated rollout update",
+      "url": "https://newsroom.paypal-corp.com/2020-10-21-PayPal-Launches-New-Service-Enabling-Users-to-Buy-Hold-and-Sell-Cryptocurrency"
+    },
+    {
+      "id": "source-127",
+      "name": "NYDFS authorization announcement",
+      "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202010211"
+    },
+    {
+      "id": "source-128",
+      "name": "Tesla annual report",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm"
+    },
+    {
+      "id": "source-129",
+      "name": "Contemporary suspension report",
+      "url": "https://www.reuters.com/technology/tesla-stops-taking-bitcoin-cites-fossil-fuel-use-mining-cybercurrency-2021-05-12/"
+    },
+    {
+      "id": "source-130",
+      "name": "Toronto Stock Exchange launch announcement",
+      "url": "https://investors.tmx.com/English/News--Events/news/news-details/2021/Toronto-Stock-Exchange-Lists-Worlds-First-Bitcoin-ETF-2021-2-18/default.aspx"
+    },
+    {
+      "id": "source-131",
+      "name": "Cambridge's July analysis",
+      "url": "https://www.jbs.cam.ac.uk/2021/new-data-reveals-timeline-of-chinas-bitcoin-mining-exodus/"
+    },
+    {
+      "id": "source-132",
+      "name": "Cambridge's subsequent geographic update",
+      "url": "https://www.jbs.cam.ac.uk/2021/geographic-shift/"
+    },
+    {
+      "id": "source-133",
+      "name": "IMF · 2021 mission statement",
+      "url": "https://www.imf.org/en/news/articles/2021/11/22/mcs-el-salvador-staff-concluding-statement-of-the-2021-article-iv-mission"
+    },
+    {
+      "id": "source-134",
+      "name": "BIP 341 · Taproot specification",
+      "url": "https://bips.dev/341/"
+    },
+    {
+      "id": "source-135",
+      "name": "Reuters contemporaneous account",
+      "url": "https://www.reuters.com/markets/us/bitcoin-back-below-30000-european-regulators-renew-crypto-warnings-2022-05-16/"
+    },
+    {
+      "id": "source-136",
+      "name": "CoinDesk report quoting reserve disclosure",
+      "url": "https://www.coindesk.com/business/2022/05/16/luna-foundation-guard-left-with-313-bitcoin-after-ust-crash"
+    },
+    {
+      "id": "source-137",
+      "name": "Contemporary bankruptcy account",
+      "url": "https://www.reuters.com/technology/crypto-lender-celsius-files-bankruptcy-2022-07-14/"
+    },
+    {
+      "id": "source-138",
+      "name": "US Department of Justice · case and sentencing account",
+      "url": "https://www.justice.gov/usao-sdny/pr/samuel-bankman-fried-sentenced-25-years-prison"
+    },
+    {
+      "id": "source-139",
+      "name": "Official statutory text",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14478.htm"
+    },
+    {
+      "id": "source-140",
+      "name": "BIP 352 and recorded discussion history",
+      "url": "https://bips.dev/352/"
+    },
+    {
+      "id": "source-141",
+      "name": "Contemporary Ordinals debate",
+      "url": "https://www.reuters.com/technology/cryptoverse-new-breed-bitcoin-nfts-sell-millions-2023-03-14/"
+    },
+    {
+      "id": "source-142",
+      "name": "Official appellate opinion",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-22-01142/pdf/USCOURTS-caDC-22-01142-0.pdf"
+    },
+    {
+      "id": "source-143",
+      "name": "Core 26.0 release notes",
+      "url": "https://bitcoincore.org/en/releases/26.0/"
+    },
+    {
+      "id": "source-144",
+      "name": "BIP 324 specification",
+      "url": "https://bips.dev/324/"
+    },
+    {
+      "id": "source-145",
+      "name": "Block 840,000 · fourth halving",
+      "url": "https://mempool.space/block/840000"
+    },
+    {
+      "id": "source-146",
+      "name": "DOJ charging announcement",
+      "url": "https://www.justice.gov/usao-sdny/pr/founders-and-ceo-cryptocurrency-mixing-service-arrested-and-charged-money-laundering"
+    },
+    {
+      "id": "source-147",
+      "name": "DOJ later case outcome",
+      "url": "https://www.justice.gov/usao-sdny/pr/founders-samourai-wallet-cryptocurrency-mixing-service-sentenced-five-and-four-years"
+    },
+    {
+      "id": "source-148",
+      "name": "Judiciary judgment record",
+      "url": "https://www.judiciary.uk/judgments/copa-v-wright/"
+    },
+    {
+      "id": "source-149",
+      "name": "Trustee's repayment notice",
+      "url": "https://www.mtgox.com/img/pdf/20240705_01_announcement_en.pdf"
+    },
+    {
+      "id": "source-150",
+      "name": "Reuters contemporary report",
+      "url": "https://www.reuters.com/technology/bitcoin-tops-100000-optimism-over-trump-crypto-plans-2024-12-05/"
+    },
+    {
+      "id": "source-151",
+      "name": "Independent AP coverage",
+      "url": "https://apnews.com/article/bitcoin-trump-election-crypto-regulation-c45a747d9c32591bc4e5dcd6e5cc0c22"
+    },
+    {
+      "id": "source-152",
+      "name": "Official MiCA regulation",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj"
+    },
+    {
+      "id": "source-153",
+      "name": "Contemporary legislative report",
+      "url": "https://www.reuters.com/world/americas/lawmakers-el-salvador-rush-new-bitcoin-reform-after-imf-deal-2025-01-30/"
+    },
+    {
+      "id": "source-154",
+      "name": "IMF program approval and reforms",
+      "url": "https://www.imf.org/en/news/articles/2025/02/26/pr25043-el-salvador-imf-approves-new-40-month-us1-bn-eff-arr"
+    },
+    {
+      "id": "source-155",
+      "name": "Independent contemporary account",
+      "url": "https://www.bloomberg.com/news/articles/2025-03-06/crypto-execs-head-to-white-house-amid-questions-around-us-bitcoin-reserve"
+    },
+    {
+      "id": "source-156",
+      "name": "Official dated publication announcement",
+      "url": "https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/"
+    },
+    {
+      "id": "source-157",
+      "name": "Independent reporting and sample caveat",
+      "url": "https://forklog.com/en/ccaf-finds-bitcoin-miners-increasingly-using-cleaner-energy/"
+    },
+    {
+      "id": "source-158",
+      "name": "SEC approval announcement",
+      "url": "https://www.sec.gov/newsroom/press-releases/2025-101-sec-permits-kind-creations-redemptions-crypto-etps"
+    },
+    {
+      "id": "source-159",
+      "name": "Independent contemporary account",
+      "url": "https://www.reuters.com/technology/us-securities-regulator-allows-in-kind-crypto-etf-redemptions-2025-07-29/"
+    },
+    {
+      "id": "source-160",
+      "name": "Independent technical release review",
+      "url": "https://bitcoinops.org/en/newsletters/2025/10/17/"
+    },
+    {
+      "id": "source-161",
+      "name": "Central Bank official presentation",
+      "url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/Picchetti_IBRE_FGV_6.4.26.pdf"
+    },
+    {
+      "id": "source-162",
+      "name": "Contemporary issuance reporting",
+      "url": "https://www.reuters.com/world/americas/brazil-central-bank-tightens-rules-virtual-assets-cryptocurrency-2025-11-10/"
+    },
+    {
+      "id": "source-164",
+      "name": "Core advisory",
+      "url": "https://bitcoincore.org/en/2026/01/05/wallet-migration-bug/"
+    },
+    {
+      "id": "source-165",
+      "name": "Independent contemporary account",
+      "url": "https://thebitcoinmanual.com/articles/bitcoin-core-rollback/"
+    },
+    {
+      "id": "source-166",
+      "name": "SEC announcement",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets"
+    },
+    {
+      "id": "source-167",
+      "name": "Interpretation text",
+      "url": "https://www.sec.gov/files/rules/interp/2026/33-11412.pdf"
+    },
+    {
+      "id": "source-168",
+      "name": "Independent contemporary account",
+      "url": "https://www.reuters.com/world/us-securities-regulator-issues-long-awaited-crypto-guidance-2026-03-17/"
+    },
+    {
+      "id": "source-169",
+      "name": "MiCA Article 143",
+      "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-143-transitional-measures"
+    },
+    {
+      "id": "source-170",
+      "name": "ESMA 2026 public statement",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf"
+    },
+    {
+      "id": "source-171",
+      "name": "BIP 110 specification and status record",
+      "url": "https://bips.dev/110/"
+    },
+    {
+      "id": "source-174",
+      "name": "Senate daily record",
+      "url": "https://www.dailypress.senate.gov/tuesday-september-15-2026/"
+    },
+    {
+      "id": "source-175",
+      "name": "Senate cloture table",
+      "url": "https://www.senate.gov/legislative/cloture/119.htm"
+    },
+    {
+      "id": "source-176",
+      "name": "Independent contemporary reporting",
+      "url": "https://www.cnbc.com/2026/09/15/senate-cloture-vote-on-clarity-act-fails-dealing-regulatory-setback-to-crypto-industry.html"
+    },
+    {
+      "id": "source-177",
+      "name": "Official release notes",
+      "url": "https://bitcoincore.org/en/releases/32.1/"
+    },
+    {
+      "id": "source-178",
+      "name": "Independent technical release review",
+      "url": "https://bitcoinops.org/en/newsletters/2026/10/30/"
+    },
+    {
+      "id": "source-179",
+      "name": "Bitcoin Core 30.2: documented migration fixes",
+      "url": "https://bitcoincore.org/en/releases/30.2/"
+    },
+    {
+      "id": "v7-source-179",
+      "name": "Bitcoin Core · mainnet chain parameters",
+      "url": "https://github.com/bitcoin/bitcoin/blob/44997c391afc1f3ae75d2331606e1261fd365801/src/kernel/chainparams.cpp"
+    },
+    {
+      "id": "v7-source-180",
+      "name": "MicroStrategy · SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312520215604/d921849d8k.htm"
+    },
+    {
+      "id": "v7-source-181",
+      "name": "SEC · consolidated listing order",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00743.htm"
+    },
+    {
+      "id": "v7-source-182",
+      "name": "BIP 66 · signature encoding",
+      "url": "https://bips.dev/66/"
+    },
+    {
+      "id": "v7-source-183",
+      "name": "BIP 173 · Bech32",
+      "url": "https://bips.dev/173/"
+    },
+    {
+      "id": "v7-source-184",
+      "name": "domo · original BRC-20 experiment",
+      "url": "https://domo-2.gitbook.io/brc-20-experiment"
+    },
+    {
+      "id": "v7-source-185",
+      "name": "Bitcoin.org · domain history",
+      "url": "https://bitcoin.org/en/posts/ten-year-anniversary"
+    },
+    {
+      "id": "v7-source-186",
+      "name": "New Liberty Standard · exchange-rate page, archived 29 Dec 2009",
+      "url": "https://web.archive.org/web/20091229132610/http://newlibertystandard.wetpaint.com:80/page/Exchange+Rate"
+    },
+    {
+      "id": "v19-nls-2009-history",
+      "name": "New Liberty Standard · 2009 rate history and method, archived Apr 2010",
+      "url": "https://web.archive.org/web/20100428024753/http://newlibertystandard.wetpaint.com:80/page/2009+Exchange+Rate"
+    },
+    {
+      "id": "v7-source-187",
+      "name": "BIP 1 · process record",
+      "url": "https://bips.dev/1/"
+    },
+    {
+      "id": "v7-source-188",
+      "name": "Gavin Andresen · Foundation announcement",
+      "url": "https://bitcointalk.org/index.php?topic=113400.0"
+    },
+    {
+      "id": "v7-source-189",
+      "name": "CFTC-hosted presentation · March 2020 markets",
+      "url": "https://www.cftc.gov/media/4246/TAC071620_BTCStockVolatility/download"
+    },
+    {
+      "id": "v7-source-190",
+      "name": "ProShares · BITO launch",
+      "url": "https://www.proshares.com/press-releases/proshares-to-launch-the-first-u.s.-bitcoin-linked-etf-on-october-19"
+    },
+    {
+      "id": "v7-source-191",
+      "name": "FBI · 26 February 2025 attribution",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250226"
+    },
+    {
+      "id": "v7-source-192",
+      "name": "Block 939,999 · on-chain record",
+      "url": "https://mempool.space/block/939999"
+    },
+    {
+      "id": "v7-source-193",
+      "name": "Bitcoin Core · subsidy calculation",
+      "url": "https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp"
+    },
+    {
+      "id": "v7-source-194",
+      "name": "BIP 119 · current specification",
+      "url": "https://bips.dev/119/"
+    },
+    {
+      "id": "v7-source-195",
+      "name": "BIP 348 · current specification",
+      "url": "https://bips.dev/348/"
+    },
+    {
+      "id": "v7-source-196",
+      "name": "BIP 347 · current specification",
+      "url": "https://bips.dev/347/"
+    },
+    {
+      "id": "v7-source-197",
+      "name": "BIP 118 · current specification",
+      "url": "https://bips.dev/118/"
+    },
+    {
+      "id": "v7-source-198",
+      "name": "BIP 54 · current specification",
+      "url": "https://bips.dev/54/"
+    },
+    {
+      "id": "v7-source-199",
+      "name": "BIP 360 · current specification",
+      "url": "https://bips.dev/360/"
+    },
+    {
+      "id": "v13-market",
+      "name": "Bitcoin Market: operator's first-trade report",
+      "url": "https://bitcointalk.org/index.php?topic=20.40"
+    },
+    {
+      "id": "v13-parity",
+      "name": "Contemporary Bitcoin forum: dollar parity",
+      "url": "https://bitcointalk.org/index.php?topic=2734.0"
+    },
+    {
+      "id": "v13-parity-press",
+      "name": "Slashdot: dollar parity, 10 February 2011",
+      "url": "https://slashdot.org/story/11/02/10/189246/online-only-currency-bitcoin-reaches-dollar-parity"
+    },
+    {
+      "id": "v13-wikileaks",
+      "name": "WikiLeaks original donation announcement",
+      "url": "https://x.com/wikileaks/status/80774521350668288"
+    },
+    {
+      "id": "v13-ghash-observer",
+      "name": "Vitalik Buterin: contemporary discussion of mining concentration",
+      "url": "https://blog.ethereum.org/en/2014/06/19/mining"
+    },
+    {
+      "id": "v13-ghash-response",
+      "name": "GHash.IO public response",
+      "url": "https://pressat.co.uk/releases/ghashio-is-open-for-discussion-93ee9eeb66b80e94bbe31705d451780e/"
+    },
+    {
+      "id": "v13-bitfinex",
+      "name": "Bitfinex: contemporary security-breach notice",
+      "url": "https://blog.bitfinex.com/announcements/security-breach/"
+    },
+    {
+      "id": "v13-abc",
+      "name": "Bitcoin ABC 0.14.6: historical fork specification",
+      "url": "https://github.com/Bitcoin-ABC/bitcoin-abc/blob/a46e63c2bb3d189beb846a8d34a0d33fd563fa7b/doc/abc/uahf-technical-spec.md"
+    },
+    {
+      "id": "v13-bch-irs",
+      "name": "IRS memorandum: Bitcoin Cash fork chronology",
+      "url": "https://www.irs.gov/pub/irs-wd/202114020.pdf"
+    },
+    {
+      "id": "v13-torch",
+      "name": "Hodlonaut: original Lightning Torch proposal",
+      "url": "https://x.com/hodlonaut/status/1086703428791865345"
+    },
+    {
+      "id": "v13-hrf",
+      "name": "HRF 2020 annual report: Bitcoin and civil society",
+      "url": "https://hrf.org/wp-content/uploads/2020/11/2020-HRF-Annual-Report-V2.pdf#page=20"
+    },
+    {
+      "id": "v13-bito-trading",
+      "name": "Cboe: BITO trading circular",
+      "url": "https://cdn.cboe.com/resources/regulation/circulars/products/IC_2021-268.pdf"
+    },
+    {
+      "id": "v13-bito-nyse",
+      "name": "NYSE: BITO launch-day post",
+      "url": "https://x.com/NYSE/status/1450453932308717570"
+    },
+    {
+      "id": "v13-chivo-study",
+      "name": "BFI: Are Cryptocurrencies Currencies?",
+      "url": "https://bfi.uchicago.edu/working-paper/are-cryptocurrencies-currencies-bitcoin-as-legal-tender-in-el-salvador/"
+    },
+    {
+      "id": "v13-lfg-post",
+      "name": "Luna Foundation Guard: reserve disclosure",
+      "url": "https://x.com/LFG_org/status/1526126703046582272"
+    },
+    {
+      "id": "v13-lfg-review",
+      "name": "JS Held: LFG reserve report",
+      "url": "https://www.lfg.org/audit/LFG-Audit-2022-11-14.pdf"
+    },
+    {
+      "id": "v13-celsius-court",
+      "name": "US Bankruptcy Court: Celsius procedural history",
+      "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/298836_73_opinion.pdf#page=6"
+    },
+    {
+      "id": "v13-ftx-verdict",
+      "name": "DOJ: Bankman-Fried conviction, 2 November 2023",
+      "url": "https://www.justice.gov/usao-sdny/pr/statement-us-attorney-damian-williams-conviction-samuel-bankman-fried"
+    },
+    {
+      "id": "v13-ftx-filing",
+      "name": "Louisiana OFI: FTX Chapter 11 filing",
+      "url": "https://ofi.la.gov/ftx-files-chapter-11-bankruptcy/"
+    },
+    {
+      "id": "v13-brazil-decree",
+      "name": "Brazil Chamber of Deputies: Decree 11,563",
+      "url": "https://www2.camara.leg.br/legin/fed/decret/2023/decreto-11563-13-junho-2023-794295-publicacaooriginal-168062-pe.html"
+    },
+    {
+      "id": "v13-mica-149",
+      "name": "ESMA: MiCA Article 149, application dates",
+      "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-149-entry-force-and-application"
+    },
+    {
+      "id": "v13-salvador-review",
+      "name": "IMF: El Salvador 2025 programme review",
+      "url": "https://www.elibrary.imf.org/abstract/journals/002/2025/190/article-A001-en.xml"
+    },
+    {
+      "id": "v13-bcb-520",
+      "name": "BCB Resolution 520: Article 92, entry into force",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=520&tipo=Resolu%C3%A7%C3%A3o+BCB"
+    },
+    {
+      "id": "v19-cboe-xbt-launch",
+      "name": "Cboe: bitcoin futures (XBT) open for trading, 10 Dec 2017",
+      "url": "https://www.prnewswire.com/news-releases/cboe-bitcoin-futures-open-for-trading-663276183.html"
+    }
+  ],
+  "paths": [
+    {
+      "id": "wallets",
+      "members": [
+        "electrum",
+        "bip32",
+        "bip39",
+        "keys-get-a-separate-device",
+        "psbt",
+        "wallet-migration-bug"
+      ]
+    },
+    {
+      "id": "mining",
+      "members": [
+        "cpu",
+        "cuda",
+        "fpga",
+        "specialised-machines-enter-the-story",
+        "ghash",
+        "mining-moves-across-borders",
+        "the-electricity-bill-becomes-measurable",
+        "twenty-million",
+        "fifth-halving",
+        "issuance-ends"
+      ]
+    },
+    {
+      "id": "privacy",
+      "members": [
+        "coinjoin",
+        "silent-payments",
+        "bip324",
+        "samourai"
+      ]
+    },
+    {
+      "id": "governance",
+      "members": [
+        "bip-process",
+        "bitcoin-foundation",
+        "satoshi-stepback",
+        "hongkong",
+        "who-gets-to-change-the-rules",
+        "one-history-two-paths",
+        "an-upgrade-creates-more-room",
+        "2x",
+        "the-debate-over-data-continues",
+        "bip110-split"
+      ]
+    },
+    {
+      "id": "payments",
+      "members": [
+        "bitcoin-market",
+        "two-pizzas-one-agreement",
+        "wikileaks",
+        "merchant-adoption",
+        "lightning-proposal",
+        "btcpay",
+        "payments-try-another-layer",
+        "paypal",
+        "a-national-experiment-begins",
+        "el-salvador-changes-the-terms"
+      ]
+    },
+    {
+      "id": "markets",
+      "members": [
+        "new-liberty-standard",
+        "dollar-parity",
+        "pandemic-market-shock",
+        "bito-futures-etf",
+        "the-wider-crypto-crisis-reaches-users",
+        "a-familiar-wrapper-arrives"
+      ]
+    }
+  ]
+}

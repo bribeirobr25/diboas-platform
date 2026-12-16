@@ -119,6 +119,8 @@ const FLOOR_BASELINE: Record<string, Record<string, Floor | number>> = {
     'src/config/**': { lines: 43, branches: 53, functions: 37, statements: 44 },
     'src/hooks/**': { lines: 57, branches: 53, functions: 60, statements: 57 },
     'src/lib/**': { lines: 66, branches: 60, functions: 59, statements: 66 },
+    // P18 (D-A18, 2026-12-15): btc-history's pure modules.
+    'src/lib/btc-history/**': { lines: 96, branches: 90, functions: 95, statements: 95 },
   },
   sandbox: {
     lines: 89,

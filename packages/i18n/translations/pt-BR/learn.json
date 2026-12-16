@@ -64,5 +64,11 @@
   "talkNav": {
     "label": "Navegação dos papos",
     "allTalks": "Todos os papos"
+  },
+  "bitcoinHistory": {
+    "kicker": "Linha do tempo interativa",
+    "title": "Bitcoin: a história humana",
+    "body": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido.",
+    "cta": "Explorar a linha do tempo"
   }
 }

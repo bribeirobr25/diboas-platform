@@ -95,6 +95,8 @@ apps/web/src/app/
         [lesson]/          #   2026-07-16; registry-driven at lib/learn/registry.ts:
                            #   3-beat talks + quiz + tool moment; Talk 1 embeds the
                            #   calculator; YouTube facade ships dark until recordings)
+        bitcoin-history/   # "Bitcoin: The Human Story" — btc-history's timeline (plan P18); its content is
+                           #   synced from btc-history by apps/web/scripts/btc-history/sync.mjs, never edited here
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy
@@ -313,7 +315,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **37 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, and the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13).
+- **40 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 

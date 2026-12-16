@@ -25,6 +25,8 @@ const COVERAGE_THRESHOLDS = {
   'src/config/**': { lines: 43, branches: 53, functions: 37, statements: 44 },
   'src/hooks/**': { lines: 57, branches: 53, functions: 60, statements: 57 },
   'src/lib/**': { lines: 66, branches: 60, functions: 59, statements: 66 },
+  // P18 (D-A18): btc-history's pure modules, measured 2026-12-15 at 96.55/90.98/95.00/95.37, rounded down.
+  'src/lib/btc-history/**': { lines: 96, branches: 90, functions: 95, statements: 95 },
   // Security utilities: 100% on every metric.
   'src/lib/security/**': { 100: true },
   'middleware.ts': { 100: true },

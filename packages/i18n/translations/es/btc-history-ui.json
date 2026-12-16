@@ -1,0 +1,156 @@
+{
+  "formats": {
+    "dateLocale": "es-ES",
+    "numberLocale": "es-ES"
+  },
+  "page": {
+    "title": "Bitcoin: la historia humana",
+    "description": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido."
+  },
+  "toolbar": {
+    "brand": "BITCOIN / LA HISTORIA HUMANA",
+    "periods": "Periodos de la línea temporal",
+    "future": "Futuro",
+    "findStory": "Buscar una historia"
+  },
+  "status": {
+    "historical": "REGISTRO HISTÓRICO",
+    "developing": "HISTORIA · EN CURSO",
+    "milestone": "ESTIMACIÓN · REGLAS ACTUALES",
+    "proposal": "PROPUESTA · SIN FECHA DE ACTIVACIÓN"
+  },
+  "carousel": {
+    "readStory": "LEER LA HISTORIA",
+    "readStoryName": "Leer la historia: {title}",
+    "readStoryCaptionName": "{caption}. Leer la historia",
+    "readStoryCaptionTitleName": "{caption}. Leer la historia: {title}",
+    "goTo": "Ir a la historia ({year}): {title}",
+    "previous": "Historia anterior",
+    "next": "Historia siguiente",
+    "counter": "HISTORIA {current} / {total}",
+    "nextTitle": "Siguiente: {title}",
+    "end": "Las posibilidades siguen abiertas."
+  },
+  "ruler": {
+    "label": "Historias de la línea temporal",
+    "proposal": "Propuesta",
+    "futureJump": "Lo que viene"
+  },
+  "dialog": {
+    "close": "Cerrar la historia",
+    "bar": "{year} / LA HISTORIA Y LAS PRUEBAS",
+    "reviewed": "Revisado el {date}",
+    "developing": "HISTORIA EN CURSO · Las conclusiones y las declaraciones de las empresas pueden cambiar.",
+    "followEvidence": "Sigue las pruebas",
+    "sourcesNote": "El resumen del acontecimiento se basa en estas fuentes, cuyos títulos se citan en inglés. Las explicaciones sobre su importancia son contexto editorial. La declaración de una empresa o el recuerdo de un participante se identifican como tales; ninguno de los dos es una auditoría independiente.",
+    "copyLink": "Copiar el enlace de la historia",
+    "linkCopied": "Enlace copiado",
+    "copyError": "Copia la dirección en tu navegador para compartir esta historia.",
+    "next": "Siguiente",
+    "nextName": "Siguiente: "
+  },
+  "credit": {
+    "aiGenerated": "Generado con IA",
+    "originalSource": "Fuente original"
+  },
+  "archive": {
+    "eyebrow": "EL ARCHIVO COMPLETO DE HISTORIAS",
+    "title": "Cada año tiene más que contar.",
+    "close": "Cerrar el archivo de historias",
+    "intro": "{historical} historias del pasado · {milestones} hitos futuros · {proposals} propuestas sin fecha. Sigue un tema, vuelve a un año o encuentra la historia detrás de un titular.",
+    "paths": "{count} CAMINOS HACIA LA HISTORIA",
+    "recordType": "Tipo de registro",
+    "allRecords": "Todos los registros",
+    "history": "Historia",
+    "milestones": "Hitos futuros",
+    "proposals": "Propuestas sin fecha",
+    "searchLabel": "Buscar historias, personas, ideas",
+    "searchPlaceholder": "Buscar historias, personas, ideas…",
+    "year": "Año",
+    "yearLabel": "Filtrar por año",
+    "allYears": "Todos los años",
+    "theme": "Tema",
+    "themeLabel": "Filtrar por tema",
+    "allThemes": "Todos los temas",
+    "count": "{count, plural, one {# historia} other {# historias}}",
+    "reset": "Quitar los filtros",
+    "emptyTitle": "No se han encontrado historias.",
+    "emptyHint": "Prueba una palabra más general o quita el año y el tema.",
+    "end": "Relato histórico revisado el {date}. Las fechas parciales son intencionadas; el orden dentro de un año no indica un día exacto. Es una historia con una selección de acontecimientos, no un registro exhaustivo de todos ellos."
+  },
+  "years": {
+    "undated": "Sin fecha"
+  },
+  "issuance": {
+    "eyebrow": "EXPLORA LAS REGLAS ACTUALES",
+    "title": "Menos emisión nueva. Más bitcoins ya emitidos.",
+    "halvings": "Halvings transcurridos: {count}",
+    "blockHeight": "ALTURA DE BLOQUE",
+    "subsidy": "SUBSIDIO POR BLOQUE",
+    "share": "{percent}% de la emisión teórica aproximada de 21 millones",
+    "cumulative": "{amount} BTC en subsidios previstos, acumulados hasta este bloque.",
+    "note": "Calculado con la regla de subsidio actual, no con datos en directo. Incluye subsidios potenciales, no la oferta disponible para gastar. No se miden las monedas perdidas ni las recompensas sin reclamar. No hay ninguna predicción de precio."
+  },
+  "headings": {
+    "whyItMatters": "Por qué importa",
+    "whatTheEvidenceDoesNotProve": "Lo que las pruebas no demuestran",
+    "whatThisChanged": "Qué cambió",
+    "howItWorks": "Cómo funciona",
+    "aCloserHistoricalDetail": "Un detalle histórico en primer plano",
+    "aboutThisDate": "Sobre esta fecha",
+    "whatItMeantForPeople": "Lo que supuso para la gente",
+    "rolloutAndLimits": "Despliegue y límites",
+    "whatHappenedNext": "Qué pasó después",
+    "fromIssuanceToApplication": "De la norma a su aplicación",
+    "whyAgreementMatters": "Por qué importa el acuerdo",
+    "howTheIdeaWorks": "Cómo funciona la idea",
+    "whyCheckingAMessageIsDifferent": "Por qué verificar un mensaje es distinto",
+    "aSmallToolWithAWiderDebate": "Una herramienta pequeña en un debate más amplio",
+    "whatThisCouldChangeForPayments": "Qué podría cambiar en los pagos",
+    "whyMaintenanceIsASocialQuestionToo": "Por qué el mantenimiento también es una cuestión social",
+    "protectionHasMoreThanOneLayer": "La protección tiene más de una capa"
+  },
+  "topics": {
+    "origins": "Orígenes",
+    "technology": "Tecnología",
+    "payments": "Pagos",
+    "finance": "Finanzas",
+    "security": "Seguridad",
+    "mining": "Minería",
+    "culture": "Cultura",
+    "society": "Sociedad",
+    "governance": "Gobernanza",
+    "wallets": "Carteras",
+    "policy": "Leyes y regulación",
+    "custody": "Custodia",
+    "privacy": "Privacidad",
+    "issuance": "Emisión",
+    "proposals": "Propuestas"
+  },
+  "paths": {
+    "wallets": {
+      "name": "Carteras y recuperación",
+      "question": "¿Quién controla las claves y qué pasa cuando se pierden?"
+    },
+    "mining": {
+      "name": "Minería y energía",
+      "question": "¿Cómo pasó un experimento en ordenadores domésticos a ser infraestructura física?"
+    },
+    "privacy": {
+      "name": "Privacidad y visibilidad",
+      "question": "¿Qué puede revelar de una persona un registro público de pagos?"
+    },
+    "governance": {
+      "name": "¿Quién pone las reglas?",
+      "question": "¿Cómo se puede discrepar cuando nadie está al mando?"
+    },
+    "payments": {
+      "name": "Pagos en la vida real",
+      "question": "¿Qué convierte el acceso técnico en algo que la gente elige usar?"
+    },
+    "markets": {
+      "name": "Mercados y consecuencias",
+      "question": "¿Cómo puede convivir una red que funciona con pérdidas financieras?"
+    }
+  }
+}

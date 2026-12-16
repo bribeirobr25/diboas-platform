@@ -25,6 +25,14 @@
       "screenCapture": "./pa11y-screenshots/learn-compound-interest.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/bitcoin-history",
+      "screenCapture": "./pa11y-screenshots/learn-bitcoin-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/bitcoin-history",
+      "screenCapture": "./pa11y-screenshots/learn-bitcoin-history-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

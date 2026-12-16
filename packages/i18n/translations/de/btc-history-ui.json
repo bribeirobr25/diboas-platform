@@ -1,0 +1,156 @@
+{
+  "formats": {
+    "dateLocale": "de-DE",
+    "numberLocale": "de-DE"
+  },
+  "page": {
+    "title": "Bitcoin: Die menschliche Geschichte",
+    "description": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme."
+  },
+  "toolbar": {
+    "brand": "BITCOIN / DIE MENSCHLICHE GESCHICHTE",
+    "periods": "Abschnitte der Zeitleiste",
+    "future": "Zukunft",
+    "findStory": "Geschichte finden"
+  },
+  "status": {
+    "historical": "HISTORISCH BELEGT",
+    "developing": "HISTORISCH · NOCH IN ENTWICKLUNG",
+    "milestone": "GESCHÄTZT · AKTUELLE REGELN",
+    "proposal": "VORSCHLAG · KEIN AKTIVIERUNGSDATUM"
+  },
+  "carousel": {
+    "readStory": "GESCHICHTE LESEN",
+    "readStoryName": "Geschichte lesen: {title}",
+    "readStoryCaptionName": "{caption}. Geschichte lesen",
+    "readStoryCaptionTitleName": "{caption}. Geschichte lesen: {title}",
+    "goTo": "Zu {year} wechseln: {title}",
+    "previous": "Vorherige Geschichte",
+    "next": "Nächste Geschichte",
+    "counter": "GESCHICHTE {current} / {total}",
+    "nextTitle": "Als Nächstes: {title}",
+    "end": "Die Möglichkeiten bleiben offen."
+  },
+  "ruler": {
+    "label": "Geschichten der Zeitleiste",
+    "proposal": "Vorschlag",
+    "futureJump": "Ausblick"
+  },
+  "dialog": {
+    "close": "Geschichte schließen",
+    "bar": "{year} / DIE GESCHICHTE UND DIE BELEGE",
+    "reviewed": "Geprüft am {date}",
+    "developing": "NOCH IN ENTWICKLUNG · Erkenntnisse und Angaben der Unternehmen können sich ändern.",
+    "followEvidence": "Den Belegen folgen",
+    "sourcesNote": "Die Zusammenfassung stützt sich auf diese Quellen, deren Titel auf Englisch angegeben sind. Erklärungen zur Bedeutung des Ereignisses sind redaktioneller Kontext. Die Aussage eines Unternehmens oder die Erinnerung eines Beteiligten ist als solche gekennzeichnet; keine von beiden ist eine unabhängige Prüfung.",
+    "copyLink": "Link zur Geschichte kopieren",
+    "linkCopied": "Link kopiert",
+    "copyError": "Kopiere die Adresse in deinem Browser, um diese Geschichte zu teilen.",
+    "next": "Als Nächstes",
+    "nextName": "Als Nächstes: "
+  },
+  "credit": {
+    "aiGenerated": "KI-generiert",
+    "originalSource": "Originalquelle"
+  },
+  "archive": {
+    "eyebrow": "DAS VOLLSTÄNDIGE LESEARCHIV",
+    "title": "Jedes Jahr hat mehr zu erzählen.",
+    "close": "Archiv schließen",
+    "intro": "{historical} Geschichten aus der Vergangenheit · {milestones} künftige Meilensteine · {proposals} Vorschläge ohne Datum. Folge einem Thema, kehre zu einem Jahr zurück oder finde die Geschichte hinter einer Schlagzeile.",
+    "paths": "{count} WEGE IN DIE GESCHICHTE",
+    "recordType": "Art des Eintrags",
+    "allRecords": "Alle Einträge",
+    "history": "Historische Einträge",
+    "milestones": "Künftige Meilensteine",
+    "proposals": "Vorschläge ohne Datum",
+    "searchLabel": "Geschichten, Personen, Ideen suchen",
+    "searchPlaceholder": "Geschichten, Personen, Ideen suchen…",
+    "year": "Jahr",
+    "yearLabel": "Nach Jahr filtern",
+    "allYears": "Alle Jahre",
+    "theme": "Thema",
+    "themeLabel": "Nach Thema filtern",
+    "allThemes": "Alle Themen",
+    "count": "{count, plural, one {# Geschichte} other {# Geschichten}}",
+    "reset": "Filter zurücksetzen",
+    "emptyTitle": "Keine Geschichten gefunden.",
+    "emptyHint": "Versuche ein allgemeineres Wort oder setze Jahr und Thema zurück.",
+    "end": "Historische Darstellung geprüft am {date}. Unvollständige Datumsangaben sind beabsichtigt; die Reihenfolge innerhalb eines Jahres lässt nicht auf einen genauen Tag schließen. Dies ist eine kuratierte Auswahl, keine vollständige Chronik aller Ereignisse."
+  },
+  "years": {
+    "undated": "Ohne Datum"
+  },
+  "issuance": {
+    "eyebrow": "DIE AKTUELLEN REGELN ERKUNDEN",
+    "title": "Weniger neu emittiert. Mehr bereits emittiert.",
+    "halvings": "Halvings bis zu diesem Block: {count}",
+    "blockHeight": "BLOCKHÖHE",
+    "subsidy": "SUBVENTION PRO BLOCK",
+    "share": "{percent}% der theoretischen Gesamtmenge von rund 21 Millionen",
+    "cumulative": "{amount} BTC an planmäßigen, bis zu diesem Block aufsummierten Subventionen.",
+    "note": "Berechnet nach der aktuellen Subventionsregel, nicht aus Live-Daten. Enthalten sind mögliche Subventionen, nicht die ausgebbare Menge. Verlorene Coins und nicht beanspruchte Belohnungen werden nicht erfasst. Es gibt keine Kursprognose."
+  },
+  "headings": {
+    "whyItMatters": "Warum es wichtig ist",
+    "whatTheEvidenceDoesNotProve": "Was die Belege nicht beweisen",
+    "whatThisChanged": "Was sich dadurch änderte",
+    "howItWorks": "Wie es funktioniert",
+    "aCloserHistoricalDetail": "Ein historisches Detail im Fokus",
+    "aboutThisDate": "Zu diesem Datum",
+    "whatItMeantForPeople": "Was es für die Menschen bedeutete",
+    "rolloutAndLimits": "Einführung und Grenzen",
+    "whatHappenedNext": "Wie es weiterging",
+    "fromIssuanceToApplication": "Vom Erlass zur Anwendung",
+    "whyAgreementMatters": "Warum Einigkeit zählt",
+    "howTheIdeaWorks": "Wie die Idee funktioniert",
+    "whyCheckingAMessageIsDifferent": "Warum das Prüfen einer Nachricht etwas anderes ist",
+    "aSmallToolWithAWiderDebate": "Ein kleines Werkzeug in einer größeren Debatte",
+    "whatThisCouldChangeForPayments": "Was das für Zahlungen ändern könnte",
+    "whyMaintenanceIsASocialQuestionToo": "Warum Wartung auch eine soziale Frage ist",
+    "protectionHasMoreThanOneLayer": "Schutz hat mehr als eine Ebene"
+  },
+  "topics": {
+    "origins": "Ursprünge",
+    "technology": "Technik",
+    "payments": "Zahlungen",
+    "finance": "Finanzen",
+    "security": "Sicherheit",
+    "mining": "Mining",
+    "culture": "Kultur",
+    "society": "Gesellschaft",
+    "governance": "Governance",
+    "wallets": "Wallets",
+    "policy": "Recht und Politik",
+    "custody": "Verwahrung",
+    "privacy": "Privatsphäre",
+    "issuance": "Emission",
+    "proposals": "Vorschläge"
+  },
+  "paths": {
+    "wallets": {
+      "name": "Wallets und Wiederherstellung",
+      "question": "Wer kontrolliert die Schlüssel, und was passiert, wenn sie verloren gehen?"
+    },
+    "mining": {
+      "name": "Mining und Energie",
+      "question": "Wie wurde aus einem Experiment auf Heimcomputern eine physische Infrastruktur?"
+    },
+    "privacy": {
+      "name": "Privatsphäre und Sichtbarkeit",
+      "question": "Was kann ein öffentliches Zahlungsregister über einen Menschen verraten?"
+    },
+    "governance": {
+      "name": "Wer macht die Regeln?",
+      "question": "Wie kann man uneins sein, wenn niemand das Sagen hat?"
+    },
+    "payments": {
+      "name": "Zahlungen im Alltag",
+      "question": "Was macht aus technischem Zugang etwas, das Menschen nutzen wollen?"
+    },
+    "markets": {
+      "name": "Märkte und Folgen",
+      "question": "Wie können ein funktionierendes Netzwerk und finanzielle Verluste nebeneinander bestehen?"
+    }
+  }
+}

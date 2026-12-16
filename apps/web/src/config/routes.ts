@@ -29,6 +29,7 @@ export const ROUTES = {
   // Learn Center
   LEARN: '/learn',
   LEARN_COMPOUND_INTEREST: '/learn/compound-interest',
+  LEARN_BITCOIN_HISTORY: '/learn/bitcoin-history',
 
   // Legal
   LEGAL: {

@@ -15,6 +15,8 @@ vi.mock('@diboas/i18n/client', () => ({
 }));
 vi.mock('@diboas/ui', () => ({
   Button: ({ children }: { children: ReactNode }) => <button type="button">{children}</button>,
+  // The App link takes the button's classes, not the button (P19 B1).
+  buttonVariants: () => 'btn',
 }));
 vi.mock('@/components/UI', () => ({
   Container: ({ children }: { children: ReactNode }) => <div>{children}</div>,
