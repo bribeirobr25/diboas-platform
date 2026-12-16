@@ -3,7 +3,7 @@
  *
  * On the production build: the demo's old addresses answer 308 to exactly Practice's address (no
  * path, no query: the welcome emails' `utm_*` never reach Practice); every link to Practice on the
- * four landings has exactly that address; and a click on the navigation's "Try Practice" leaves
+ * four landings has exactly that address; and a click on the navigation's "App" button leaves
  * for Practice and opens no dialog (before P13 a document-level interceptor turned every
  * app.diboas.com link into the waitlist modal). Practice itself is never reached: its requests
  * are answered here.
@@ -91,7 +91,7 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
     });
   }
 
-  test('should leave for Practice and open no dialog when "Try Practice" is clicked', async ({
+  test('should leave for Practice and open no dialog when the "App" button is clicked', async ({
     page,
   }) => {
     const visited: string[] = [];
@@ -101,7 +101,7 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
     });
     await page.goto('/en');
     await page
-      .getByRole('link', { name: 'Try Practice' })
+      .getByRole('link', { name: 'App', exact: true })
       .filter({ visible: true })
       .first()
       .click();

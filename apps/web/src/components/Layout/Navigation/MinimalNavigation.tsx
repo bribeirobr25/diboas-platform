@@ -5,9 +5,9 @@
  *
  * A simplified navigation variant for landing pages that displays:
  * - Logo (linked to home)
- * - Landing page links (For Business, Strategies, Future You)
+ * - Landing page links (Market, BTC History, Real Talk, Money Tools, About)
  * - Language switcher
- * - CTA button (scrolls to waitlist section)
+ * - The "App" button, which opens the Practice app (PRACTICE_APP_URL)
  * - Hamburger menu for mobile/tablet
  *
  * Used for B2C/B2B landing pages where full navigation is not needed.
@@ -29,32 +29,29 @@ import { ROUTES } from '@/config/routes';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 
 /**
- * Landing page navigation links configuration
- * For Business | Money Tools | Adelaide Market | Learn | About
+ * Landing page navigation links (P19 B1, founder 2026-12-15):
+ * Market | BTC History | Real Talk | Money Tools | About
  */
 const LANDING_NAV_LINKS = [
   {
-    id: 'for-business',
-    labelKey: 'common.navigation.landing.forBusiness',
-    href: ROUTES.BUSINESS_LANDING,
-  },
-  {
-    id: 'money-tools',
-    // Surfaced in the nav (redesign Phase 1) — previously reachable only by URL,
-    // which the growth plan flagged as the #1 acquisition gap.
-    labelKey: 'common.navigation.landing.moneyTools',
-    href: ROUTES.TOOLS,
-  },
-  {
-    id: 'adelaide-daily',
-    labelKey: 'common.navigation.landing.adelaideDaily',
-    // 2026-05-13: route renamed to `/market`; label "Adelaide Market" stays.
+    id: 'market',
+    labelKey: 'common.navigation.landing.market',
     href: ROUTES.MARKET,
+  },
+  {
+    id: 'btc-history',
+    labelKey: 'common.navigation.landing.btcHistory',
+    href: ROUTES.LEARN_BITCOIN_HISTORY,
   },
   {
     id: 'learn',
     labelKey: 'common.navigation.landing.learn',
     href: ROUTES.LEARN,
+  },
+  {
+    id: 'money-tools',
+    labelKey: 'common.navigation.landing.moneyTools',
+    href: ROUTES.TOOLS,
   },
   {
     id: 'about',
@@ -194,7 +191,7 @@ export default function MinimalNavigation() {
                 trackable={DEFAULT_CTA_PROPS.trackable}
                 className="minimal-nav-cta"
               >
-                {intl.formatMessage({ id: 'common.navigation.tryPractice' })}
+                {intl.formatMessage({ id: 'common.navigation.app' })}
               </Button>
             </LocaleLink>
           </div>
@@ -209,7 +206,7 @@ export default function MinimalNavigation() {
                 trackable={DEFAULT_CTA_PROPS.trackable}
                 className="minimal-nav-cta"
               >
-                {intl.formatMessage({ id: 'common.navigation.tryPractice' })}
+                {intl.formatMessage({ id: 'common.navigation.app' })}
               </Button>
             </LocaleLink>
 
