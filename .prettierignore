@@ -9,3 +9,7 @@ pnpm-lock.yaml
 
 # LEDGER-CHAR-1 goldens: written by `pnpm --filter sandbox char:update` and compared byte for byte (plan P12 §4.2)
 apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens/
+
+# btc-history (plan P18): written byte for byte by apps/web/scripts/btc-history/sync.mjs and re-hashed by BTC-SYNC-1,
+# and the image sizes written by measure-image-sizes.mjs; formatting them would break the recorded hashes.
+apps/web/src/lib/btc-history/data/

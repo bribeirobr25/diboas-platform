@@ -18,11 +18,15 @@
  * @vitest-environment happy-dom
  */
 import { readFileSync } from 'node:fs';
+import { stripComments } from '@diboas/test-support';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 
 vi.mock('@/components/Providers', () => ({ useLocale: () => ({ locale: 'en' }) }));
+vi.mock('@diboas/i18n/client', () => ({
+  useTranslation: () => ({ formatMessage: ({ id }: { id: string }) => id }),
+}));
 
 import { RegimeScore } from '../RegimeScore';
 import { HistoricalRegimeChart } from '../HistoricalRegimeChart/HistoricalRegimeChart';
@@ -191,14 +195,14 @@ describe('history chart time axis', () => {
 });
 
 describe('market page layout and links', () => {
-  it('should send "Join the waitlist" to the waitlist form when clicked on the market band', () => {
+  // P19 B2 (founder 2026-12-15): the band opens the App; the home waitlist it used to reach is hidden.
+  it('should send the market band\'s main link to the App, labelled "Open the App"', () => {
     const { container } = render(
       <MarketCtaBand
         locale="en"
         cadence="c"
         headline="h"
         body="b"
-        waitlistLabel="Join the waitlist"
         shareLabel="s"
         shareCopied="sc"
         shareUrl="https://example.test"
@@ -206,24 +210,30 @@ describe('market page layout and links', () => {
         shareTitle="tt"
       />
     );
-    const link = [...container.querySelectorAll('a')].find(
-      (a) => a.textContent === 'Join the waitlist'
-    )!;
-    expect(link.getAttribute('href')).toMatch(/#waitlist$/);
+    const links = [...container.querySelectorAll('a')];
+    expect(links).toHaveLength(1);
+    expect(links[0]!.textContent).toBe('common.navigation.openApp');
+    expect(links[0]!.getAttribute('href')).toBe('https://app.diboas.com');
   });
 
   it.each([
-    ['components/Sections/AssetHistoryCalculator/variants/Default/Default.tsx', 'asset-history'],
-    [
-      'components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationCalculator.tsx',
-      'currency-depreciation',
-    ],
+    'components/Sections/AssetHistoryCalculator/variants/Default/Default.tsx',
+    'components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationCalculator.tsx',
+  ])('should send the result CTA to the App with no signup label when the tool is %s', (file) => {
+    // P19 B2: these two result cards opened the home waitlist, which the founder hid.
+    const src = stripComments(read(file), file);
+    expect(src).toMatch(/href: PRACTICE_APP_URL/);
+    expect(src).not.toMatch(/#waitlist/);
+    expect(src).not.toMatch(/toolSlug:/);
+  });
+
+  it.each([
     ['components/Sections/IdleCashCalculator/IdleCashCalculator.tsx', 'idle-cash'],
     ['components/Sections/CardFeesCalculator/CardFeesCalculator.tsx', 'card-fees'],
   ])(
     'should send the result CTA to the waitlist form with its tool label when the tool is %s',
     (file, slug) => {
-      const src = read(file);
+      const src = stripComments(read(file), file);
       const hrefs = [...src.matchAll(/href: '(\/[^']*#waitlist)'/g)].map((m) => m[1]);
       expect(hrefs.length).toBeGreaterThan(0);
       // No `?source=` (nothing ever read it; market clean-up W-C): the label rides `toolSlug`.

@@ -165,49 +165,49 @@ export const B2C_FAQ_CONFIG: FAQAccordionVariantConfig = {
 };
 
 /**
- * Footer nav links for B2C landing page
+ * Footer nav links, in the founder's order (P19 B3, 5.1127; DR-2026-12-16): For You, Market,
+ * Money Tools, BTC History, Real Talk, About, Protocols, Help. For Business and Strategies left
+ * the footer; their pages stay live and in the sitemap. Market, BTC History and Real Talk carry
+ * the header's own labels (`common.navigation.landing.*`), pinned equal by tests, so one
+ * destination keeps one name.
  */
 export const B2C_FOOTER_NAV = [
   { id: 'forYou', labelKey: 'landing-b2c.footer.nav.forYou', href: ROUTES.HOME },
-  {
-    id: 'forBusiness',
-    labelKey: 'landing-b2c.footer.nav.forBusiness',
-    href: ROUTES.BUSINESS_LANDING,
-  },
-  // Surfaced in the footer too (redesign Phase 1) → the /tools hub indexes all 10.
+  { id: 'market', labelKey: 'landing-b2c.footer.nav.market', href: ROUTES.MARKET },
+  // Surfaced in the footer too (redesign Phase 1) → the /tools hub indexes every tool.
   { id: 'moneyTools', labelKey: 'landing-b2c.footer.nav.moneyTools', href: ROUTES.TOOLS },
-  // 2026-05-13: route renamed to `/market`; label "Adelaide Market" stays.
-  { id: 'adelaideDaily', labelKey: 'landing-b2c.footer.nav.adelaideDaily', href: ROUTES.MARKET },
+  {
+    id: 'btcHistory',
+    labelKey: 'landing-b2c.footer.nav.btcHistory',
+    href: ROUTES.LEARN_BITCOIN_HISTORY,
+  },
+  // P18 B3: the label is the header menu's own for /learn (common.navigation.landing.learn).
+  { id: 'learn', labelKey: 'landing-b2c.footer.nav.learn', href: ROUTES.LEARN },
   { id: 'about', labelKey: 'landing-b2c.footer.nav.about', href: ROUTES.ABOUT },
-  { id: 'strategies', labelKey: 'landing-b2c.footer.nav.strategies', href: ROUTES.STRATEGIES },
   { id: 'protocols', labelKey: 'landing-b2c.footer.nav.protocols', href: ROUTES.PROTOCOLS },
   { id: 'help', labelKey: 'landing-b2c.footer.nav.help', href: '/help' },
 ] as const;
 
 /**
- * Footer disclosure keys, locale-conditional
+ * The footer's two legal paragraphs, the same two notices in every locale (founder ruling as Legal owner,
+ * DR-2026-12-16 answer 1): the educational-purposes paragraph and the AI paragraph. The other
+ * notices were removed from the catalogues. `MinimalFooter` names and renders only these two
+ * keys, so a key added here never renders; SITE-FOOTER-1 (`siteFooter.test.ts`) pins this object
+ * and fails if a removed notice comes back into a catalogue.
  */
 export const B2C_FOOTER_DISCLOSURES = {
-  // All locales
   general: 'landing-b2c.footer.disclosures.general',
-  crypto: 'landing-b2c.footer.disclosures.crypto',
-  stories: 'landing-b2c.footer.disclosures.stories',
   ai: 'landing-b2c.footer.disclosures.ai',
-  closing: 'landing-b2c.footer.disclosures.closing',
-  // Locale-conditional (keys may not exist in all locales)
-  micaArticle7: 'landing-b2c.footer.disclosures.micaArticle7',
-  cvm: 'landing-b2c.footer.disclosures.cvm',
-  bcb: 'landing-b2c.footer.disclosures.bcb',
-  us: 'landing-b2c.footer.disclosures.us',
 } as const;
 
 /**
  * Page-specific footer disclosures. Passed to <MinimalFooter extraDisclosureKeys>
  * so they render on one surface only, never in the site-wide footer.
  *
- * `/market` (Adelaide Market) carries the forward-looking analyst-opinion note —
- * CVM-flavoured but shown in all locales, since the regime analysis is
- * forward-looking on every locale of that page.
+ * `/market` carries the forward-looking analyst-opinion note, in every locale,
+ * because the regime analysis on that page is forward-looking in every locale.
+ * It is the page's own note, not one of the site-wide footer paragraphs, and the
+ * founder's two-paragraph ruling (DR-2026-12-16) left it in place.
  */
 export const MARKET_FOOTER_EXTRA_DISCLOSURES = [
   'landing-b2c.footer.disclosures.marketAnalysis',

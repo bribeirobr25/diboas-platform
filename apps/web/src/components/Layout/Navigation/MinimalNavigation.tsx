@@ -5,9 +5,9 @@
  *
  * A simplified navigation variant for landing pages that displays:
  * - Logo (linked to home)
- * - Landing page links (For Business, Strategies, Future You)
+ * - Landing page links (Market, BTC History, Real Talk, Money Tools, About)
  * - Language switcher
- * - CTA button (scrolls to waitlist section)
+ * - The "App" button, which opens the Practice app (PRACTICE_APP_URL)
  * - Hamburger menu for mobile/tablet
  *
  * Used for B2C/B2B landing pages where full navigation is not needed.
@@ -18,7 +18,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@diboas/i18n/client';
-import { Button } from '@diboas/ui';
+import { buttonVariants } from '@diboas/ui';
 import { Container, FlexBetween, LocaleLink } from '@/components/UI';
 import { BrandWordmark } from '@/components/UI/BrandWordmark';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -29,32 +29,40 @@ import { ROUTES } from '@/config/routes';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 
 /**
- * Landing page navigation links configuration
- * For Business | Money Tools | Adelaide Market | Learn | About
+ * Landing page navigation links (P19 B1, founder 2026-12-15):
+ * Market | BTC History | Real Talk | Money Tools | About
  */
+/**
+ * The App button is ONE link styled as the shared primary button (P19 audit, 2026-12-16): a
+ * `<button>` inside the link made two tab stops for one action and hid the focus ring of the
+ * second. `.minimal-nav-cta` owns its colours and focus ring (semantic-components.css).
+ */
+const APP_CTA_CLASS = buttonVariants({
+  variant: DEFAULT_CTA_PROPS.variant,
+  size: 'sm',
+  className: 'minimal-nav-cta',
+});
+
 const LANDING_NAV_LINKS = [
   {
-    id: 'for-business',
-    labelKey: 'common.navigation.landing.forBusiness',
-    href: ROUTES.BUSINESS_LANDING,
-  },
-  {
-    id: 'money-tools',
-    // Surfaced in the nav (redesign Phase 1) — previously reachable only by URL,
-    // which the growth plan flagged as the #1 acquisition gap.
-    labelKey: 'common.navigation.landing.moneyTools',
-    href: ROUTES.TOOLS,
-  },
-  {
-    id: 'adelaide-daily',
-    labelKey: 'common.navigation.landing.adelaideDaily',
-    // 2026-05-13: route renamed to `/market`; label "Adelaide Market" stays.
+    id: 'market',
+    labelKey: 'common.navigation.landing.market',
     href: ROUTES.MARKET,
+  },
+  {
+    id: 'btc-history',
+    labelKey: 'common.navigation.landing.btcHistory',
+    href: ROUTES.LEARN_BITCOIN_HISTORY,
   },
   {
     id: 'learn',
     labelKey: 'common.navigation.landing.learn',
     href: ROUTES.LEARN,
+  },
+  {
+    id: 'money-tools',
+    labelKey: 'common.navigation.landing.moneyTools',
+    href: ROUTES.TOOLS,
   },
   {
     id: 'about',
@@ -187,30 +195,19 @@ export default function MinimalNavigation() {
 
           {/* Mobile CTA — centered between logo and hamburger */}
           <div className="minimal-nav-mobile-center">
-            <LocaleLink href={PRACTICE_APP_URL} onClick={handleCtaClick}>
-              <Button
-                variant={DEFAULT_CTA_PROPS.variant}
-                size="sm"
-                trackable={DEFAULT_CTA_PROPS.trackable}
-                className="minimal-nav-cta"
-              >
-                {intl.formatMessage({ id: 'common.navigation.tryPractice' })}
-              </Button>
+            <LocaleLink href={PRACTICE_APP_URL} onClick={handleCtaClick} className={APP_CTA_CLASS}>
+              {intl.formatMessage({ id: 'common.navigation.app' })}
             </LocaleLink>
           </div>
 
           {/* Right Actions */}
           <div className="minimal-nav-actions">
             {/* Desktop CTA */}
-            <LocaleLink href={PRACTICE_APP_URL} className="minimal-nav-cta-desktop">
-              <Button
-                variant={DEFAULT_CTA_PROPS.variant}
-                size="sm"
-                trackable={DEFAULT_CTA_PROPS.trackable}
-                className="minimal-nav-cta"
-              >
-                {intl.formatMessage({ id: 'common.navigation.tryPractice' })}
-              </Button>
+            <LocaleLink
+              href={PRACTICE_APP_URL}
+              className={`${APP_CTA_CLASS} minimal-nav-cta-desktop`}
+            >
+              {intl.formatMessage({ id: 'common.navigation.app' })}
             </LocaleLink>
 
             {/* Language Switcher — desktop nav bar only */}

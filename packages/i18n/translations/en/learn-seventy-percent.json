@@ -37,9 +37,7 @@
     ],
     "cta": {
       "primary": "Find your gap",
-      "primaryNote": "Joining doesn't move your money. You decide later.",
       "next": "Next talk: {title}",
-      "waitlist": "Join the waitlist",
       "secondary": "More talks are on the way",
       "prev": "Back to: {title}",
       "toolsHub": "Keep going with the tools"

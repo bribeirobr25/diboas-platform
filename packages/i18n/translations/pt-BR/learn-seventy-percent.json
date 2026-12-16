@@ -37,9 +37,7 @@
     ],
     "cta": {
       "primary": "Ache a sua folga",
-      "primaryNote": "Entrar na lista não mexe no seu dinheiro. Você decide depois.",
       "next": "Próximo papo: {title}",
-      "waitlist": "Entrar na lista de espera",
       "secondary": "Mais papos vindo aí",
       "prev": "Voltar pro: {title}",
       "toolsHub": "Continue com as ferramentas"

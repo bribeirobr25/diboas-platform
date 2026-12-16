@@ -229,9 +229,8 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
           headline={t('cta.headline', 'A calm read, every week.')}
           body={t(
             'cta.body',
-            'Adelaide Market is free and refreshed every week. Join the waitlist to be first when diBoaS opens.'
+            'Adelaide Market is free and refreshed every week. To try a plan of your own, open the App: it runs on play money.'
           )}
-          waitlistLabel={t('cta.waitlist', 'Join the waitlist')}
           shareLabel={t('cta.share', 'Share')}
           shareCopied={t('cta.shareCopied', 'Link copied')}
           shareUrl={`${siteUrl}/${locale}/market`}

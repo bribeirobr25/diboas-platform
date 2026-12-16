@@ -10,7 +10,8 @@
       "futureYou": "Seu Futuro",
       "about": "Sobre",
       "protocols": "Protocolos",
-      "adelaideDaily": "Adelaide Market",
+      "market": "Mercado",
+      "btcHistory": "História do BTC",
       "learn": "Bater um papo",
       "joinWaitlist": "Entrar na Lista"
     },
@@ -63,7 +64,9 @@
       "calculator": "Calculadora",
       "calculatorDescription": "Veja seu dinheiro crescer"
     },
-    "tryPractice": "Experimente o Practice"
+    "app": "App",
+    "openApp": "Abrir o App",
+    "appPlayMoney": "O App funciona com dinheiro de teste. Não envolve dinheiro real."
   },
   "buttons": {
     "getStarted": "Começar Agora",

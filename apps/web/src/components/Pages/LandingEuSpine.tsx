@@ -18,6 +18,7 @@ const FAQAccordion = nextDynamic(() =>
   }))
 );
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
+import { HOME_SECTIONS } from '@/config/homeSections';
 import { ScrollReveal } from '@/components/UI';
 import { B2C_FEES_CONFIG, B2C_FAQ_CONFIG } from '@/config/landing-b2c';
 import { makeEuLandingConfig, EU_SHARED_ANCHORS, type EuLocale } from '@/config/landing-b2c-eu';
@@ -29,7 +30,7 @@ import { makeEuLandingConfig, EU_SHARED_ANCHORS, type EuLocale } from '@/config/
  * spine ("It's your money. The upside should be too."): pain -> "we never hold
  * your money" (the hinge) -> "the upside goes to you" -> hope, on a dusk->dawn
  * light journey. Per-locale copy resolves from the shared `draper.*` i18n keys;
- * the only divergences (hero CTA target, the 6 locale-suffixed section-ids, the
+ * the only divergences (the 6 locale-suffixed section-ids, the
  * 5 translated scroll anchors, the rotating-CTA set) come from
  * `makeEuLandingConfig(locale)`. Reused-component ids (hero/wedge/fees/
  * comparison/waitlist/faq) stay shared for analytics continuity. pt-BR has its
@@ -127,7 +128,7 @@ export function LandingEuSpine({ locale }: { locale: EuLocale }) {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §6 How it works (3 steps + the exit door) — clear day. Hero CTA target. */}
+      {/* §6 How it works (3 steps + the exit door) — clear day. */}
       <ScrollReveal>
         <SectionErrorBoundary
           sectionId={cfg.ids.howItWorks}
@@ -155,32 +156,36 @@ export function LandingEuSpine({ locale }: { locale: EuLocale }) {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §9 What it costs — neutral bg. Lean mode: first 3 rows; expanding reveals
-          the rest + the "See the numbers" comparison chart (FeeTable expandedSlot). */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="fees-section-b2c"
-          sectionType="FeeTable"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale }}
-        >
-          <div
-            id={EU_SHARED_ANCHORS.fees}
-            data-section-id="fees-section-b2c"
-            style={{ backgroundColor: 'var(--section-bg-neutral)' }}
-          >
-            <FeeTable
-              config={B2C_FEES_CONFIG}
-              enableAnalytics={true}
-              expandedSlot={
-                <div id={EU_SHARED_ANCHORS.comparison} data-section-id="comparison-section-b2c">
-                  <ComparisonTable enableAnalytics={true} embedded />
-                </div>
-              }
-            />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.fees ? (
+        <>
+          {/* §9 What it costs — neutral bg. Lean mode: first 3 rows; expanding reveals
+              the rest + the "See the numbers" comparison chart (FeeTable expandedSlot). */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="fees-section-b2c"
+              sectionType="FeeTable"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale }}
+            >
+              <div
+                id={EU_SHARED_ANCHORS.fees}
+                data-section-id="fees-section-b2c"
+                style={{ backgroundColor: 'var(--section-bg-neutral)' }}
+              >
+                <FeeTable
+                  config={B2C_FEES_CONFIG}
+                  enableAnalytics={true}
+                  expandedSlot={
+                    <div id={EU_SHARED_ANCHORS.comparison} data-section-id="comparison-section-b2c">
+                      <ComparisonTable enableAnalytics={true} embedded />
+                    </div>
+                  }
+                />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §10 Built by Bar (the founder story) — warm. Anchor `#founder` is shared
           across locales even though the section-id is locale-suffixed. */}
@@ -197,19 +202,23 @@ export function LandingEuSpine({ locale }: { locale: EuLocale }) {
         </SectionErrorBoundary>
       </ScrollReveal>
 
-      {/* §10b Join (final CTA) — waitlist, placed ABOVE the FAQ */}
-      <ScrollReveal>
-        <SectionErrorBoundary
-          sectionId="waitlist-section-b2c"
-          sectionType="WaitlistSection"
-          enableReporting={true}
-          context={{ page: 'landing-b2c', locale }}
-        >
-          <div id={EU_SHARED_ANCHORS.waitlist} data-section-id="waitlist-section-b2c">
-            <WaitlistSection enableAnalytics={true} config={cfg.waitlist} />
-          </div>
-        </SectionErrorBoundary>
-      </ScrollReveal>
+      {HOME_SECTIONS.waitlist ? (
+        <>
+          {/* §10b Join (final CTA) — waitlist, placed ABOVE the FAQ */}
+          <ScrollReveal>
+            <SectionErrorBoundary
+              sectionId="waitlist-section-b2c"
+              sectionType="WaitlistSection"
+              enableReporting={true}
+              context={{ page: 'landing-b2c', locale }}
+            >
+              <div id={EU_SHARED_ANCHORS.waitlist} data-section-id="waitlist-section-b2c">
+                <WaitlistSection enableAnalytics={true} config={cfg.waitlist} />
+              </div>
+            </SectionErrorBoundary>
+          </ScrollReveal>
+        </>
+      ) : null}
 
       {/* §11 Objections — FAQ accordion (trailing reference, below the CTA) */}
       <ScrollReveal>

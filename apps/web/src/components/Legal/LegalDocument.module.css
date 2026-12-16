@@ -536,7 +536,8 @@
 
 @media print {
   .tableOfContents,
-  .backToTop {
+  .backToTop,
+  .cookieSettingsButton {
     display: none;
   }
 
@@ -568,6 +569,45 @@
   .contactLink::after {
     content: ' (' attr(href) ')';
     font-size: 9pt;
+  }
+}
+
+/* =================================
+   COOKIE SETTINGS (cookie policy, "Your Choices")
+   ================================= */
+
+/* P19 B3 (DR-2026-12-16 answer 3): the "Cookie settings" control moved here from the footer.
+ * The 44 px target matches its other mounts (--consent-settings-min-target, W-D1 E6). */
+.cookieSettingsButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--consent-settings-min-target);
+  min-width: var(--consent-settings-min-target);
+  margin: 0 0 var(--spacing-lg) 0;
+  padding: var(--spacing-sm) 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: var(--font-size-description-mobile);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary-accessible);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cookieSettingsButton:hover {
+  text-decoration-thickness: var(--focus-ring-width);
+}
+
+.cookieSettingsButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--text-primary-accessible);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .cookieSettingsButton {
+    font-size: var(--font-size-description-tablet);
   }
 }
 

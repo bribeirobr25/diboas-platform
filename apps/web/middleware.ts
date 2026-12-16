@@ -183,6 +183,8 @@ export const config = {
     // the nested `/.well-known/security.txt`. The Vercel `/.well-known is
     // reserved` doc note was hopeful but production disproved it — middleware
     // does run on this path. Trailing slash matches `assets/` convention.
-    '/((?!api|149e9513-01fa-4fb0-aad4-566afd725d1b/|_next/static|_next/image|favicon|robots.txt|sitemap.xml|security.txt|\\.well-known/|assets/|.*\\.(?:ico|svg|png|jpg|jpeg|gif|webp|avif|css|js|woff|woff2|ttf|eot)).*)',
+    // `llms.txt` added 2026-12-15 (P18 B3): production redirected `/llms.txt` to
+    // `/en/llms.txt` (307 → 404), so the file was never served at its canonical path.
+    '/((?!api|149e9513-01fa-4fb0-aad4-566afd725d1b/|_next/static|_next/image|favicon|robots.txt|llms.txt|sitemap.xml|security.txt|\\.well-known/|assets/|.*\\.(?:ico|svg|png|jpg|jpeg|gif|webp|avif|css|js|woff|woff2|ttf|eot)).*)',
   ],
 };

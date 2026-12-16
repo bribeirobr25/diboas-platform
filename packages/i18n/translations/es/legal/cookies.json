@@ -9,8 +9,8 @@
   "backToTop": "Volver arriba",
   "header": {
     "title": "Política de Cookies",
-    "lastUpdated": "Última actualización: 25 de noviembre de 2026",
-    "notice": "Actualizado el 25 de noviembre de 2026: ahora listamos lo que el sitio guarda en tu navegador, los formularios de registro tienen una casilla aparte para anotar qué enlace te trajo, y un botón \"Configuración de cookies\" te permite cambiar tu elección."
+    "lastUpdated": "Última actualización: 16 de diciembre de 2026",
+    "notice": "Actualizado el 16 de diciembre de 2026: el botón \"Configuración de cookies\" está ahora en esta página, en \"Tus Opciones\", en lugar de al pie de cada página. Actualizado el 25 de noviembre de 2026: ahora listamos lo que el sitio guarda en tu navegador, los formularios de registro tienen una casilla aparte para anotar qué enlace te trajo, y un botón \"Configuración de cookies\" te permite cambiar tu elección."
   },
   "sections": {
     "whatAreCookies": {
@@ -155,7 +155,7 @@
       "options": [
         "El banner, que aparece en tu primera visita y cada vez que pulsas \"Configuración de cookies\"",
         "La configuración de tu navegador",
-        "El botón \"Configuración de cookies\" al pie de las páginas de este sitio, que vuelve a abrir esta elección"
+        "El botón \"Configuración de cookies\", más abajo, que vuelve a abrir esta elección"
       ],
       "deleteNote": "Para eliminar las cookies existentes, utiliza la configuración de tu navegador."
     },

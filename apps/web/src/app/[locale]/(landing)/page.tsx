@@ -7,7 +7,6 @@ import { ScrollToHash } from '@/components/Layout/ScrollToHash';
 import { PageI18nProvider, MarketDataContextProvider } from '@/components/Providers';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { marketDataService } from '@/lib/market-data';
-import { StickyMobileCTA } from '@/components/UI';
 import { LandingPtBR } from '@/components/Pages/LandingPtBR';
 import { LandingEuSpine } from '@/components/Pages/LandingEuSpine';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
@@ -100,7 +99,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * B2C Landing Page (route shell)
  *
  * Owns the shared, locale-param-driven shell — metadata, the 3 JSON-LD blocks,
- * the i18n + market-data providers, ScrollToHash, MinimalFooter, StickyMobileCTA —
+ * the i18n + market-data providers, ScrollToHash, MinimalFooter —
  * and selects the per-locale section composition. Each supported locale has its
  * own Draper composition (LandingPtBR/LandingDe/LandingEs/LandingEn); the shell
  * picks one by locale. See LANDING_REBUILD_PLAN*.md.
@@ -160,9 +159,6 @@ export default async function B2CLandingPage({ params }: LocalePageProps) {
           navLinks={B2C_FOOTER_NAV}
           disclosureKeys={B2C_FOOTER_DISCLOSURES}
         />
-
-        {/* Sticky Mobile CTA — appears after hero, hides at waitlist */}
-        <StickyMobileCTA />
       </MarketDataContextProvider>
     </PageI18nProvider>
   );

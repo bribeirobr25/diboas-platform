@@ -35,7 +35,6 @@ const EXPECTED = {
       howItWorks: 'how-it-works',
       catch: 'the-catch',
     },
-    heroCtaHref: '#how-it-works',
     pictureCta: ['compound-interest', 'idle-cash', 'practice'],
   },
   de: {
@@ -58,7 +57,6 @@ const EXPECTED = {
       howItWorks: 'so-funktioniert',
       catch: 'haken',
     },
-    heroCtaHref: '#so-funktioniert',
     pictureCta: ['inflation-impact', 'compound-interest', 'practice'],
   },
   es: {
@@ -81,7 +79,6 @@ const EXPECTED = {
       howItWorks: 'como-funciona',
       catch: 'la-trampa',
     },
-    heroCtaHref: '#como-funciona',
     pictureCta: ['inflation-impact', 'compound-interest', 'practice'],
   },
 } as const;
@@ -122,10 +119,13 @@ describe('EU landing config — id/anchor preservation (Phase B)', () => {
     expect(EU_SHARED_ANCHORS.founder).toBe('founder');
   });
 
-  it.each(LOCALES)('%s: hero CTA targets the howItWorks anchor', (locale) => {
+  // P19 B2 (founder 2026-12-15): the hero's one button opens the App; "See the path" is gone.
+  it.each(LOCALES)('%s: hero CTA opens the App and has no second button', (locale) => {
     const cfg = makeEuLandingConfig(locale);
-    expect(cfg.hero.content.ctaHref).toBe(EXPECTED[locale].heroCtaHref);
-    expect(cfg.hero.content.ctaHref).toBe(`#${EXPECTED[locale].anchors.howItWorks}`);
+    expect(cfg.hero.content.ctaText).toBe('common.navigation.openApp');
+    expect(cfg.hero.content.ctaHref).toBe('https://app.diboas.com');
+    expect(cfg.hero.content.secondaryCtaText).toBeUndefined();
+    expect(cfg.hero.content.secondaryCtaHref).toBeUndefined();
   });
 
   it.each(LOCALES)('%s: pictureFuture rotating CTA set', (locale) => {

@@ -1,0 +1,766 @@
+{
+  "images": {
+    "0": {
+      "caption": "Bitcoin-Whitepaper · Satoshi Nakamoto · 2008",
+      "note": "Vergrößerter Ausschnitt der ersten Seite, der Titel und Autor hervorhebt. Die vollständige Originalseite ist über den Bildnachweis in der Geschichte verlinkt.",
+      "credit": "Satoshi Nakamoto"
+    },
+    "2": {
+      "alt": "Zwei Pizzen · der Kauf, der zur kulturellen Referenz wurde",
+      "caption": "Zwei Pizzen · der Kauf, der zur kulturellen Referenz wurde",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "3": {
+      "alt": "Gregory Maxwell bei einem technischen Vortrag.",
+      "caption": "Privatsphäre wird zur Koordinationsaufgabe",
+      "note": "Gregory Maxwell bei einem technischen Vortrag."
+    },
+    "4": {
+      "caption": "El Salvador · Bitcoin-Automat von Athena Bitcoin",
+      "note": "Foto eines Bitcoin-Automaten von Athena Bitcoin, bereitgestellt von Diario El Salvador aus seinem Bildarchiv vom Juni 2021. Als Kontext für das nationale Experiment verwendet; dies ist kein Chivo-Automat und kein Foto vom Start im September.",
+      "credit": "Diario El Salvador"
+    },
+    "5": {
+      "alt": "Michael Saylor · fotografiert 2016",
+      "caption": "Michael Saylor · fotografiert 2016",
+      "note": "Michael Saylor · fotografiert 2016. Datum des Ausgangsbilds: 2016-11-03. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "MicroStrategy",
+      "license": "CC BY 4.0"
+    },
+    "6": {
+      "caption": "Früher Avalon-ASIC · Ausgangsfoto von 2013",
+      "note": "Im September 2013 hochgeladen. Illustration der Geräte, kein Foto der Lieferung im Januar.",
+      "credit": "N. G. Zhang",
+      "license": "CC0 1.0"
+    },
+    "8": {
+      "caption": "Erste Hardware-Wallet von Trezor · Upload von 2014",
+      "note": "Originalfoto übernommen; ohne Retusche oder generative Rekonstruktion angezeigt.",
+      "credit": "Ladislav Mecir",
+      "license": "CC BY-SA 3.0"
+    },
+    "12": {
+      "alt": "Paul Sztorc bei einem Vortrag auf der Konferenz Scaling Bitcoin, neben einem Poster mit einem Bitcoin-Puzzle.",
+      "caption": "Die Debatte über die Skalierung von Bitcoin",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "CoinDesk",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "13": {
+      "alt": "Erscheinungsbild der Kryptobörse Mt. Gox.",
+      "caption": "Mt. Gox",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "BullionStar",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "14": {
+      "caption": "Lugano · ein Denkmal für einen abwesenden Schöpfer",
+      "note": "Skulptur von Valentina Picozzi, enthüllt 2024. Dieses spätere Foto veranschaulicht die Abwesenheit des Schöpfers; es dokumentiert nicht den Rückzug von 2011.",
+      "credit": "Bitcoin.com News"
+    },
+    "15": {
+      "alt": "Ein schweres altes Buch, dessen gemeinsame Seiten sich in zwei getrennte, kleinere gebundene Bände teilen, einer waldgrün und einer warmbraun; sie liegen nebeneinander und haben sichtbar denselben Anfang: eine Buchskulptur.",
+      "caption": "Eine Geschichte, zwei Wege",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "16": {
+      "alt": "Ein kompakter cremefarbener Vintage-Monitor neben einem kleinen, unbeschrifteten Adressschild aus Messing in Hausform; ein waldgrünes Netzwerkkabel steckt im Monitor.",
+      "caption": "Eine Idee bekommt eine Adresse",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "17": {
+      "alt": "New Liberty Standard · Dezember 2009",
+      "caption": "New Liberty Standard · Dezember 2009",
+      "note": "Ausgangsbild ohne Änderung seines historischen Textes übernommen. Der Bildausschnitt in der Ansicht kann das Original beschneiden.",
+      "credit": "Historischer Screenshot, wiedergegeben von BullionStar / Ronan Manly",
+      "license": "Rechte beim ursprünglichen Herausgeber; keine offene Lizenz angegeben"
+    },
+    "18": {
+      "alt": "Amir Taaki, dessen Name mit dem ursprünglichen Verfahren für Bitcoin Improvement Proposals verbunden ist.",
+      "caption": "Ein Vorschlag wird öffentlich dokumentiert",
+      "note": "Amir Taaki, dessen Name mit dem ursprünglichen Verfahren für Bitcoin Improvement Proposals verbunden ist."
+    },
+    "19": {
+      "alt": "Times Square während der COVID-19-Pandemie.",
+      "caption": "Ein offenes Netzwerk trifft auf einen weltweiten Schock",
+      "note": "Times Square während der COVID-19-Pandemie."
+    },
+    "20": {
+      "alt": "Genesis-Block von Bitcoin · Rohdaten in Hex",
+      "caption": "Genesis-Block von Bitcoin · Rohdaten in Hex",
+      "note": "Ausgangsbild ohne Änderung seines historischen Textes übernommen. Der Bildausschnitt in der Ansicht kann das Original beschneiden.",
+      "credit": "Blocktrainer",
+      "license": "Rechte beim ursprünglichen Herausgeber; keine offene Lizenz angegeben"
+    },
+    "21": {
+      "alt": "Hal Finney · der Beitrag \"Running bitcoin\"",
+      "caption": "Hal Finney · der Beitrag \"Running bitcoin\"",
+      "note": "Hal Finneys Beitrag \"Running bitcoin\" vom Januar 2009 ist ein früher öffentlicher Beleg seiner Beteiligung. Er ist kein Screenshot der ersten Zahlung.",
+      "license": "Gemeinfrei"
+    },
+    "22": {
+      "alt": "Ein Smartphone wird in einem Café für eine Lightning-Zahlung genutzt.",
+      "caption": "Lightning im Alltag · Foto von 2024",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "Heute",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "23": {
+      "alt": "Ein polierter Holzkasten mit mehreren verborgenen inneren Fächern; nur ein schmales Fach ist geöffnet und gibt einen kleinen Schlüssel frei. Die geschlossenen Fächer bleiben privat.",
+      "caption": "Taproot verändert die Privatsphäre von Transaktionen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "24": {
+      "alt": "Toronto Stock Exchange · Marktkontext",
+      "caption": "Toronto Stock Exchange · Marktkontext",
+      "note": "Toronto Stock Exchange · Marktkontext. Datum des Ausgangsbilds: 2008-09-10. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst. Das Karussell zeigt einen per CSS gewählten Bildausschnitt; der Bildnachweis verlinkt auf das vollständige Ausgangsbild.",
+      "credit": "Wladyslaw [Disk.]",
+      "license": "CC BY-SA 3.0"
+    },
+    "25": {
+      "alt": "Mining-Ausrüstung in der Anlage von Argo Blockchain in Mirabel; zur Veranschaulichung des Minings, kein Foto der Zukunft.",
+      "caption": "Wenn die Neuemission endet",
+      "note": "Mining-Ausrüstung in der Anlage von Argo Blockchain in Mirabel; zur Veranschaulichung des Minings, kein Foto der Zukunft.",
+      "credit": "MikeBogosian",
+      "license": "CC BY-SA 4.0"
+    },
+    "26": {
+      "alt": "Ein Stillleben zur Planung: ein Messschieber aus Messing um einen kleinen, unfertigen Metallbarren, ein leeres elfenbeinfarbenes Kalenderblatt und ein grüner Lüfter eines Mining-Geräts, als Bild für einen vorsichtigen technischen Plan.",
+      "caption": "Der nächste Schritt ist in Blöcken festgeschrieben",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "27": {
+      "alt": "Der Mechanismus einer Tresortür als bildliche Metapher für Ausgabebedingungen.",
+      "caption": "Ausgaben können einer Vorlage folgen",
+      "note": "Der Mechanismus einer Tresortür als bildliche Metapher für Ausgabebedingungen."
+    },
+    "28": {
+      "alt": "Ein grünes Wachssiegel mit einem eleganten Prüfstempel aus Messing neben einem separaten cremefarbenen Dokument und einem losen Umschlag: eine greifbare Metapher für das Prüfen von Signaturen.",
+      "caption": "Signaturen über die Transaktion hinaus",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "29": {
+      "alt": "Zu einer Zeile zusammengesetzte Lettern aus dem Buchdruck, als Metapher für das Verketten von Daten.",
+      "caption": "Aus zwei Datenstücken könnte eines werden",
+      "note": "Zu einer Zeile zusammengesetzte Lettern aus dem Buchdruck, als Metapher für das Verketten von Daten."
+    },
+    "30": {
+      "alt": "Eine präzise gefertigte, cremefarbene Archivbox mit einem separaten schmalen Seitenfach voller leerer, signaturähnlicher Zettel, sodass das Hauptfach ordentlich sortiert ist und mehr Platz bietet: eine gegenständliche Metapher für das Packen und Trennen von Daten.",
+      "caption": "Ein Upgrade schafft mehr Platz",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "31": {
+      "alt": "Eine Hardware-Wallet als Kontext für Adressformate",
+      "caption": "Eine Hardware-Wallet als Kontext für Adressformate",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "32": {
+      "alt": "Eine Sanduhr aus Messing, eingeschlossen in einer kleinen durchsichtigen Glasvitrine mit einem Vorhängeschloss, einige feine Sandkörner im unteren Glaskolben: ein Warteintervall.",
+      "caption": "Ein Coin kann seine eigene Wartezeit mitbringen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "33": {
+      "alt": "GitHub-Diskussion über die Grenzwerte der Datacarrier-Richtlinie, datiert auf den 27. April 2025.",
+      "caption": "Die Debatte über Daten geht weiter",
+      "note": "GitHub-Diskussion über die Grenzwerte der Datacarrier-Richtlinie, datiert auf den 27. April 2025."
+    },
+    "34": {
+      "alt": "Ein kompakter grüner Server auf einer Präzisionswerkbank mit einem feinen Schraubendreher, einem Ersatzlüfter und einem ordentlich aufgerollten Kabel: stille Routinewartung.",
+      "caption": "Die Wartung geht hinter den Kulissen weiter",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "35": {
+      "alt": "Christian Decker, ein Forscher, dessen Name mit eltoo und Kanalaktualisierungen verbunden ist.",
+      "caption": "Eine Kanalaktualisierung könnte sich leichter wiederverwenden lassen",
+      "note": "Christian Decker, ein Forscher, dessen Name mit eltoo und Kanalaktualisierungen verbunden ist."
+    },
+    "36": {
+      "alt": "Antoine Poinsot, ein Entwickler, dessen Name mit den Vorschlägen zum Consensus Cleanup verbunden ist.",
+      "caption": "Wartung kann bis zu den Regeln selbst reichen",
+      "note": "Antoine Poinsot, ein Entwickler, dessen Name mit den Vorschlägen zum Consensus Cleanup verbunden ist."
+    },
+    "37": {
+      "alt": "Die physische Verkabelung und die Kühlbaugruppe im Inneren eines Quantencomputers.",
+      "caption": "Hardware für Quantencomputing · Kontextfoto",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "Popular Science",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "100": {
+      "caption": "Ross Ulbrichts Laptop · Sammlung des FBI",
+      "note": "Foto des FBI vom 15. Oktober 2020, das den 2013 beschlagnahmten Laptop zeigt. Das Objekt liefert Kontext zum Marktplatz der Jahre 2011–2013; es ist kein Foto aus dem Jahr 2011.",
+      "credit": "Federal Bureau of Investigation",
+      "license": "Gemeinfrei in den USA"
+    },
+    "101": {
+      "caption": "Silk Road · der ursprüngliche Beschlagnahmehinweis · 2013",
+      "note": "Mitteilung des FBI auf der ursprünglichen Silk-Road-Seite im Oktober 2013. Die Darstellung hebt die Überschrift zur Beschlagnahme hervor. Dies ist nicht die Mitteilung zu Silk Road 2.0 aus dem Jahr 2014.",
+      "credit": "Federal Bureau of Investigation",
+      "license": "Gemeinfrei in den USA"
+    },
+    "102": {
+      "alt": "Eine Lupe über einem langen, gefalteten Streifen aus Transaktionsbelegen mit schwachen, unlesbaren Zeichen, der sich aus einem aufgeschlagenen dunkelgrünen Kontobuch windet.",
+      "caption": "Ein öffentliches Register hinterlässt eine Spur",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "103": {
+      "alt": "Nutzer eines Bitcoin-Automaten · El Zonte",
+      "caption": "Nutzer eines Bitcoin-Automaten · El Zonte",
+      "note": "Nutzer eines Bitcoin-Automaten · El Zonte. Datum des Ausgangsbilds: 2021-06-21. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Karlalhdz",
+      "license": "CC BY-SA 4.0"
+    },
+    "104": {
+      "alt": "Ein versiegelter, durchsichtiger Beweismittelbeutel mit einem kleinen Schlüssel neben einem wiedergefundenen, verschlossenen dunkelgrünen Koffer und einer schlichten Fallakte.",
+      "caption": "Gestohlene Gelder lassen sich manchmal zurückholen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "105": {
+      "alt": "Empfangsbildschirm von Silentium mit einer Silent-Payment-Adresse und einem QR-Code.",
+      "caption": "Ein öffentlicher Kontakt. Verschiedene Ziele im Bitcoin-Netzwerk",
+      "note": "Empfangsbildschirm von Silentium mit einer Silent-Payment-Adresse und einem QR-Code."
+    },
+    "106": {
+      "alt": "Ein Bitcoin-Node vom Typ RaspiBlitz, per Ethernet angeschlossen; ein illustratives Gerät, kein Beleg für verschlüsselte Übertragung.",
+      "caption": "Das öffentliche Register erfordert keine Übertragung im Klartext",
+      "note": "Ein Bitcoin-Node vom Typ RaspiBlitz, per Ethernet angeschlossen; ein illustratives Gerät, kein Beleg für verschlüsselte Übertragung."
+    },
+    "107": {
+      "alt": "Ein zugeklapptes Smartphone in einer zartgrünen Abschirmhülle neben einer kleinen Justizwaage aus Messing und einer Aktenmappe, als Bild für die Spannung zwischen Privatsphäre und Strafverfolgung.",
+      "caption": "Software für Privatsphäre trifft auf Strafverfolgung",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "108": {
+      "alt": "Gesetzgebende Versammlung · El Salvador",
+      "caption": "Gesetzgebende Versammlung · El Salvador",
+      "note": "Gesetzgebende Versammlung · El Salvador. Datum des Ausgangsbilds: 2023-01-16. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Asamblea184577",
+      "license": "CC BY-SA 4.0"
+    },
+    "109": {
+      "alt": "Eine Person neben einem blauen Chivo-Bitcoin-Terminal.",
+      "caption": "Die Zahlungsinfrastruktur von Chivo · früheres Foto",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "Chivo Wallet",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "110": {
+      "alt": "Bitcoin Market · Oberfläche, archiviert im August 2011",
+      "caption": "Bitcoin Market · Oberfläche, archiviert im August 2011",
+      "note": "Ausgangsbild ohne Änderung seines historischen Textes übernommen. Der Bildausschnitt in der Ansicht kann das Original beschneiden.",
+      "credit": "Historischer Screenshot, wiedergegeben von BullionStar / Ronan Manly",
+      "license": "Rechte beim ursprünglichen Herausgeber; keine offene Lizenz angegeben"
+    },
+    "111": {
+      "alt": "Ein US-Dollar · die Einheit hinter der Schlagzeile",
+      "caption": "Ein US-Dollar · die Einheit hinter der Schlagzeile",
+      "note": "Ein US-Dollar · die Einheit hinter der Schlagzeile. Datum des Ausgangsbilds: 2015-04-26. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Sar Maroof",
+      "license": "CC BY-SA 4.0"
+    },
+    "112": {
+      "alt": "Chicago Mercantile Exchange",
+      "caption": "Chicago Mercantile Exchange",
+      "note": "Chicago Mercantile Exchange. Datum des Ausgangsbilds: 30. März 2007. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "liz_noise",
+      "license": "CC BY 2.0"
+    },
+    "113": {
+      "alt": "PayPal-Hauptsitz · San Jose",
+      "caption": "PayPal-Hauptsitz · San Jose",
+      "note": "PayPal-Hauptsitz · San Jose. Datum des Ausgangsbilds: 2013-07-08 12:55:48. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Sagar Savla",
+      "license": "CC BY-SA 3.0"
+    },
+    "114": {
+      "alt": "Eine gesprungene Spardose aus Keramik neben einem geschlossenen Haushaltsbuch und einigen leeren Auszahlungsbelegen, als Bild für die menschlichen Kosten finanzieller Verluste.",
+      "caption": "Die größere Kryptokrise erreicht die Nutzer",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "115": {
+      "alt": "Do Kwon, Mitgründer von Terraform Labs.",
+      "caption": "Die Verteidigung eines Stablecoins verbraucht Bitcoin-Reserven",
+      "note": "Do Kwon, Mitgründer von Terraform Labs."
+    },
+    "116": {
+      "alt": "US-Gerichtsgebäude E. Barrett Prettyman",
+      "caption": "US-Gerichtsgebäude E. Barrett Prettyman",
+      "note": "US-Gerichtsgebäude E. Barrett Prettyman. Datum des Ausgangsbilds: 2010-05-30. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "AgnosticPreachersKid",
+      "license": "CC BY-SA 3.0"
+    },
+    "117": {
+      "alt": "Ein altes mechanisches Zählwerk mit sechs Fenstern, das 100000 anzeigt, neben einer gefalteten Zeitung.",
+      "caption": "Eine sechsstellige Zahl wird zum öffentlichen Symbol",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "118": {
+      "alt": "Beschilderung der US-Börsenaufsicht SEC (Securities and Exchange Commission).",
+      "caption": "Das Innenleben der Fonds ändert sich",
+      "note": "Beschilderung der US-Börsenaufsicht SEC (Securities and Exchange Commission)."
+    },
+    "119": {
+      "alt": "Ausrüstung für GPU-Mining · fotografiert 2012",
+      "caption": "Ausrüstung für GPU-Mining · fotografiert 2012",
+      "note": "Späteres Hardwarefoto zur Veranschaulichung der Technik. Es zeigt nicht das Ereignis an seinem ursprünglichen Datum.",
+      "credit": "Gastev / Mirko Tobias Schaefer",
+      "license": "CC BY 2.0"
+    },
+    "120": {
+      "alt": "Drei verschiedene kleine Vintage-Desktopcomputer, per Kabel mit einer gemeinsamen Sammelschale verbunden. Zusammenarbeit statt einer großen industriellen Mining-Anlage.",
+      "caption": "Mining wird zur Teamarbeit",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "121": {
+      "alt": "Icarus-FPGA-Hardware · fotografiert 2012",
+      "caption": "Icarus-FPGA-Hardware · fotografiert 2012",
+      "note": "Späteres Hardwarefoto zur Veranschaulichung der Technik. Es zeigt nicht das Ereignis an seinem ursprünglichen Datum.",
+      "credit": "Xiangfu",
+      "license": "CC BY-SA 4.0"
+    },
+    "122": {
+      "alt": "Avalon-A10-Miner · spätere Geräte, 2019",
+      "caption": "Avalon-A10-Miner · spätere Geräte, 2019",
+      "note": "Späteres Hardwarefoto zur Veranschaulichung der Technik. Es zeigt nicht das Ereignis an seinem ursprünglichen Datum.",
+      "credit": "Canaan",
+      "license": "CC BY-SA 4.0"
+    },
+    "123": {
+      "alt": "Ein mit Mining-Ausrüstung bestückter Container",
+      "caption": "Ein mit Mining-Ausrüstung bestückter Container",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "124": {
+      "alt": "Mining-Ausrüstung und ein Stromzähler",
+      "caption": "Mining-Ausrüstung und ein Stromzähler",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "125": {
+      "alt": "Electrum · Oberfläche der Software",
+      "caption": "Electrum · Oberfläche der Software",
+      "note": "Electrum · Oberfläche der Software. Datum des Ausgangsbilds: 2012-10-05 01:31:45. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "electrum",
+      "license": "GPL"
+    },
+    "126": {
+      "alt": "Trezor-Wallet mit mehreren Empfangsadressen und einem BIP32-Ableitungspfad.",
+      "caption": "Ein Baum von Schlüsseln aus einem Seed",
+      "note": "Trezor-Wallet mit mehreren Empfangsadressen und einem BIP32-Ableitungspfad."
+    },
+    "127": {
+      "alt": "Leeres Trezor-Heft für den Recovery Seed mit nummerierten Feldern für die Backup-Wörter.",
+      "caption": "Ein Backup wird zur Wortliste",
+      "note": "Leeres Trezor-Heft für den Recovery Seed mit nummerierten Feldern für die Backup-Wörter."
+    },
+    "128": {
+      "alt": "BitPay-Wallet mit einem RBF-Hinweis und der Aktion \"Speed up transaction\".",
+      "caption": "Eine unbestätigte Zahlung kann erneut konkurrieren",
+      "note": "BitPay-Wallet mit einem RBF-Hinweis und der Aktion \"Speed up transaction\"."
+    },
+    "129": {
+      "alt": "Ein physisches COLDCARD-Gerät zeigt vor dem Signieren eine Transaktion zur Freigabe an.",
+      "caption": "Eine Transaktion vor dem Signieren prüfen",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "COLDCARD-Dokumentation",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "130": {
+      "alt": "Die Wallet Liana zeigt eine Wiederherstellungsregel an.",
+      "caption": "Eine Ausgaberegel lässt sich leichter prüfen",
+      "note": "Die Wallet Liana zeigt eine Wiederherstellungsregel an."
+    },
+    "131": {
+      "alt": "Ein massiver rechteckiger Barren aus gealtertem Messing, sauber in zwei gleiche Hälften geteilt, eine Hälfte leicht abgerückt, neben einer kleinen alten Mining-Platine.",
+      "caption": "Die Neuemission wird halbiert",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "132": {
+      "alt": "Eine waldgrüne mechanische Presse mit einem Messinghebel und einem kleinen, frisch gepressten Messingbarren neben der größeren, leeren Gussform: eine zweite Verringerung der Neuproduktion, als Tischminiatur dargestellt.",
+      "caption": "Das zweite Halving",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "133": {
+      "alt": "Eine offene dunkelgrüne Barrenschale, in der nur die Hälfte der Fächer kleine Messingbarren enthält, neben einem kompakten silbernen Lüftermodul für das Mining.",
+      "caption": "Das dritte Halving",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "134": {
+      "alt": "Das vierte Halving. KI-generierte redaktionelle Illustration, kein historisches Foto."
+    },
+    "135": {
+      "alt": "Eine kleine alte Buchdruckpresse aus dunkelgrünem Gusseisen, aus der ein elfenbeinfarbenes Blatt kommt, neben einem schlichten modernen Zahlungsterminal ohne Text. Veröffentlichen und Bezahlen nebeneinander.",
+      "caption": "Ein weiterer Weg, fürs Veröffentlichen zu bezahlen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "136": {
+      "alt": "Eine Zahlung per Smartphone in einem Laden um die Ecke",
+      "caption": "Eine Zahlung per Smartphone in einem Laden um die Ecke",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "137": {
+      "alt": "Kassenoberfläche von BTCPay Server mit Produkten zum Verkauf.",
+      "caption": "Eine selbst gehostete Kasse",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "Dokumentation von BTCPay Server",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "138": {
+      "alt": "End-SARS-Protest · Lagos, Nigeria",
+      "caption": "End-SARS-Protest · Lagos, Nigeria",
+      "note": "End-SARS-Protest · Lagos, Nigeria. Datum des Ausgangsbilds: 2020-10-13 13:25:16. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Kaizenify",
+      "license": "CC BY-SA 4.0"
+    },
+    "139": {
+      "alt": "Tesla Model S · Fahrzeugkontext",
+      "caption": "Tesla Model S · Fahrzeugkontext",
+      "note": "Tesla Model S · Fahrzeugkontext. Datum des Ausgangsbilds: 2022-12-21 11:33:17. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Dllu",
+      "license": "CC BY-SA 4.0"
+    },
+    "140": {
+      "alt": "Humanitäre Lieferungen · Ukraine, März 2022",
+      "caption": "Humanitäre Lieferungen · Ukraine, März 2022",
+      "note": "Humanitäre Lieferungen · Ukraine, März 2022. Datum des Ausgangsbilds: 2022-03-25. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "National Police of Ukraine",
+      "license": "CC BY 4.0"
+    },
+    "141": {
+      "alt": "US-Finanzministerium · Finanzregulierung",
+      "caption": "US-Finanzministerium · Finanzregulierung",
+      "note": "US-Finanzministerium · Finanzregulierung. Datum des Ausgangsbilds: 2009-10-11 12:15:55. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Tony Webster",
+      "license": "CC BY-SA 3.0"
+    },
+    "142": {
+      "alt": "Chinesische Volksbank · Peking",
+      "caption": "Chinesische Volksbank · Peking",
+      "note": "Sitz der Chinesischen Volksbank in Peking. Foto im Februar 2006 hochgeladen; diese bearbeitete Fassung stammt vom Januar 2007. Kontext zur Institution, kein Foto der Ankündigung von 2013.",
+      "credit": "Yongxinge; bearbeitet von Dr. Meierhofer (Zuschnitt und hellere Farben, 2007)",
+      "license": "CC BY-SA 3.0"
+    },
+    "143": {
+      "alt": "US-Steuerbehörde IRS · Washington",
+      "caption": "US-Steuerbehörde IRS · Washington",
+      "note": "US-Steuerbehörde IRS · Washington. Datum des Ausgangsbilds: 2012. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Carol M. Highsmith",
+      "license": "Gemeinfrei"
+    },
+    "144": {
+      "alt": "Ein kleines Eingangstor aus Messing neben einer grünen Mappe mit einer Geschäftserlaubnis und einem geprägten, leeren Genehmigungsstempel. Ein Bild für eine behördliche Erlaubnis.",
+      "caption": "Eine Lizenz wird zum Tor",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "145": {
+      "alt": "Chicago Board of Trade · Rohstoffmärkte",
+      "caption": "Chicago Board of Trade · Rohstoffmärkte",
+      "note": "Chicago Board of Trade · Rohstoffmärkte. Datum des Ausgangsbilds: 2011-05-10. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Joe Ravi (Shutterstock iStock Dreamstime)",
+      "license": "CC BY-SA 3.0"
+    },
+    "146": {
+      "alt": "Gerichtshof der Europäischen Union",
+      "caption": "Gerichtshof der Europäischen Union",
+      "note": "Gerichtshof der Europäischen Union. Datum des Ausgangsbilds: 2009-05-09 18:00. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Cédric Puisney aus Brüssel, Belgien",
+      "license": "CC BY 2.0"
+    },
+    "147": {
+      "alt": "Finanzaufsicht FSA · Japan",
+      "caption": "Finanzaufsicht FSA · Japan",
+      "note": "Finanzaufsicht FSA · Japan. Datum des Ausgangsbilds: 2005-12. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "っ",
+      "license": "CC BY-SA 3.0"
+    },
+    "148": {
+      "alt": "Ein geschlossener, schlichter Reisepass neben einem kleinen Dokumentenscanner und einer ledernen Reisebrieftasche, angeordnet an einem abstrakten Zollschalter.",
+      "caption": "Identitätsprüfungen überschreiten Grenzen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "149": {
+      "alt": "Bangui · Zentralafrikanische Republik",
+      "caption": "Bangui · Zentralafrikanische Republik",
+      "note": "Bangui · Zentralafrikanische Republik. Datum des Ausgangsbilds: 2014-09-16. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Bagassi Koura (VOA)",
+      "license": "Gemeinfrei"
+    },
+    "150": {
+      "alt": "Nationalkongress · Brasília",
+      "caption": "Nationalkongress · Brasília",
+      "note": "Nationalkongress · Brasília. Datum des Ausgangsbilds: 2009-10-28 10:58:36. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Cayambe",
+      "license": "CC BY-SA 3.0"
+    },
+    "151": {
+      "alt": "Europäisches Parlament · Straßburg",
+      "caption": "Europäisches Parlament · Straßburg",
+      "note": "Europäisches Parlament · Straßburg. Datum des Ausgangsbilds: 2014-02-05. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Diliff",
+      "license": "CC BY-SA 3.0"
+    },
+    "152": {
+      "alt": "Brasilianische Zentralbank · Brasília",
+      "caption": "Brasilianische Zentralbank · Brasília",
+      "note": "Brasilianische Zentralbank · Brasília. Datum des Ausgangsbilds: 2015-02-23 18:01. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Senado Federal",
+      "license": "CC BY 2.0"
+    },
+    "153": {
+      "alt": "Changpeng Zhao · fotografiert 2018",
+      "caption": "Changpeng Zhao · fotografiert 2018",
+      "note": "Changpeng Zhao · fotografiert 2018. Datum des Ausgangsbilds: 2018-09-19. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Smorshedi",
+      "license": "CC BY-SA 4.0"
+    },
+    "154": {
+      "alt": "Royal Courts of Justice · London",
+      "caption": "Royal Courts of Justice · London",
+      "note": "Royal Courts of Justice · London. Datum des Ausgangsbilds: 2019-04-20 14:44:27. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "David Castor",
+      "license": "CC0"
+    },
+    "155": {
+      "alt": "Bundeskriminalamt · Berlin",
+      "caption": "Bundeskriminalamt · Berlin",
+      "note": "Bundeskriminalamt · Berlin. Datum des Ausgangsbilds: 2012-09-23 14:36:11. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Aude",
+      "license": "CC BY-SA 3.0"
+    },
+    "156": {
+      "alt": "Europäische Kommission · Berlaymont, Brüssel",
+      "caption": "Europäische Kommission · Berlaymont, Brüssel",
+      "note": "Europäische Kommission · Berlaymont, Brüssel. Datum des Ausgangsbilds: 2019-09-14 14:06:31. Kontextfoto der Institution, kein Foto vom Beginn der Anwendung der Verordnung.",
+      "credit": "EmDee",
+      "license": "CC BY-SA 4.0"
+    },
+    "157": {
+      "alt": "Das Gebäude des US-Finanzministeriums.",
+      "caption": "Eine Regierung schafft eine Reservepolitik",
+      "note": "Das Gebäude des US-Finanzministeriums."
+    },
+    "158": {
+      "alt": "Das Gebäude der Banco Central do Brasil in Brasília.",
+      "caption": "Brasiliens Rechtsrahmen erreicht die Aufsichtsphase",
+      "note": "Das Gebäude der Banco Central do Brasil in Brasília."
+    },
+    "159": {
+      "alt": "OECD-Hauptsitz · Paris",
+      "caption": "OECD-Hauptsitz · Paris",
+      "note": "OECD-Hauptsitz · Paris. Datum des Ausgangsbilds: 2019-03-20 13:42. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "MySociety",
+      "license": "CC BY 2.0"
+    },
+    "160": {
+      "alt": "US-Börsenaufsicht SEC",
+      "caption": "US-Börsenaufsicht SEC",
+      "note": "US-Börsenaufsicht SEC. Datum des Ausgangsbilds: 2009-10-13. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "AgnosticPreachersKid",
+      "license": "CC BY-SA 3.0"
+    },
+    "161": {
+      "alt": "Das Gebäude des Europäischen Parlaments und Europaflaggen.",
+      "caption": "Europas längste Übergangsfrist endet",
+      "note": "Das Gebäude des Europäischen Parlaments und Europaflaggen."
+    },
+    "162": {
+      "alt": "Historisches Gruppenfoto im Sitzungssaal des Senats; nicht die in dieser Geschichte beschriebene Abstimmung.",
+      "caption": "Eine Verfahrenshürde ist kein fertiges Gesetz",
+      "note": "Historisches Gruppenfoto im Sitzungssaal des Senats; nicht die in dieser Geschichte beschriebene Abstimmung."
+    },
+    "163": {
+      "alt": "Ein gewöhnlicher Computer konnte mitmachen. KI-generierte redaktionelle Illustration, kein historisches Foto."
+    },
+    "164": {
+      "alt": "Eine gesprungene grüne Elektronikplatine, sorgfältig mit einer sichtbaren Kupferbrücke repariert, daneben ein Präzisionslötkolben.",
+      "caption": "Die Regeln mussten repariert werden",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "165": {
+      "alt": "Ein versiegelter elfenbeinfarbener Umschlag, verschlossen mit einem dunkelgrünen Zahlenschloss aus Metall, daneben eine entfaltete leere Pergamentrolle, teilweise sichtbar: ein physisches Siegel über verborgenen Bedingungen.",
+      "caption": "Eine Adresse kann sich auf ein Skript festlegen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "166": {
+      "alt": "Gavin Andresen, Autor des BIP50-Berichts über die Spaltung der Kette im März 2013.",
+      "caption": "Zwei Versionen sind uneins",
+      "note": "Gavin Andresen, Autor des BIP50-Berichts über die Spaltung der Kette im März 2013."
+    },
+    "167": {
+      "alt": "Ein elegantes antikes Zeitschloss aus Messing an einem kompakten, dunkel waldgrünen Tresor, mit einem einzelnen elfenbeinfarbenen analogen Zifferblatt mit schlichten, unnummerierten Markierungen. Der Tresor ist geschlossen, der Schlüssel liegt im Vordergrund außer Reichweite.",
+      "caption": "Ein Skript kann Geduld verlangen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "168": {
+      "alt": "Eine Präzisionslupe über einem beschädigten Bauteil auf einer grünen Platine, daneben ein Ersatzbauteil und eine feine Pinzette: einen Fehler untersuchen und beheben.",
+      "caption": "Ein schwerer Fehler wird gefunden",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "169": {
+      "alt": "Ein kleines, reich strukturiertes Miniaturkunstwerk im Rahmen, sorgfältig in einen massiven Archivblock eingesetzt, mit wenig sichtbarem Platz ringsum.",
+      "caption": "Was gehört in einen Bitcoin-Block",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "170": {
+      "alt": "Ein sorgfältig gepacktes, geöffnetes Paket eines Software-Releases mit einem kompakten Schaltungsmodul, daneben eine kleine Prüfliste mit leeren Feldern und eine Zeitschaltuhr in Form einer Sanduhr: ein Wartungsrelease.",
+      "caption": "Ein Release dokumentiert die Entscheidung, zu warten",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "171": {
+      "alt": "Ein elegantes dunkelgrünes Kassenbuch liegt aufgeschlagen über einer sichtbar leeren, flachen Kassenschublade; eine Lupe zeigt den Hohlraum darunter.",
+      "caption": "Ein Bitcoin-Guthaben kann einen alten Betrug verbergen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "172": {
+      "alt": "Ein grünes mechanisches Prüfmessgerät neben einem Stapel Metallblöcke; ein Block hat einen feinen Riss, obwohl eine kleine grüne Signallampe leuchtet.",
+      "caption": "Ein Signal ist keine Validierung",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "173": {
+      "alt": "Ein kompakter Tresor aus gebürstetem Stahl, dessen ausgebauter Schließzylinder auf einem elfenbeinfarbenen Tuch für Beweisstücke liegt; das offene, dunkle Tresorfach ist leer.",
+      "caption": "Ein großer Diebstahl legt das Verwahrrisiko offen",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "174": {
+      "alt": "Alex Mashinsky · Web Summit, 2021",
+      "caption": "Alex Mashinsky · Web Summit, 2021",
+      "note": "Alex Mashinsky · Web Summit, 2021. Datum des Ausgangsbilds: 2021-11-04 10:44. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Web Summit",
+      "license": "CC BY 2.0"
+    },
+    "175": {
+      "alt": "Gebäude der Bank für Internationalen Zahlungsausgleich in Basel.",
+      "caption": "Ein Kontoguthaben ist ein Versprechen",
+      "note": "Gebäude der Bank für Internationalen Zahlungsausgleich in Basel."
+    },
+    "176": {
+      "alt": "Nobuaki Kobayashi, Insolvenzverwalter im Sanierungsverfahren von Mt. Gox.",
+      "caption": "Ein Jahrzehnt später beginnen die Rückzahlungen",
+      "note": "Nobuaki Kobayashi, Insolvenzverwalter im Sanierungsverfahren von Mt. Gox."
+    },
+    "177": {
+      "alt": "Ein abgekoppeltes Gerät zum Signieren von Transaktionen neben einem aufgebrochenen Manipulationssiegel und einem versiegelten Verwahrkoffer, als Bild für eine kompromittierte Autorisierung.",
+      "caption": "Ein Einbruch reicht über eine einzelne Kette hinaus",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "178": {
+      "alt": "Bestätigungsdialog für die Wallet-Migration in Bitcoin Core.",
+      "caption": "Die Migration kann so gefährlich sein wie die Aufbewahrung",
+      "note": "Bestätigungsdialog für die Wallet-Migration in Bitcoin Core."
+    },
+    "179": {
+      "alt": "Ein Hardware-Sicherheitsmodul",
+      "caption": "Ein Hardware-Sicherheitsmodul",
+      "note": "Wiederverwendete redaktionelle Illustration. Ein konzeptuelles Bild, kein Foto des historischen Ereignisses.",
+      "credit": "Vorhandenes Projektbild; ohne Neuerstellung wiederverwendet"
+    },
+    "180": {
+      "alt": "Das Bitcoin-Symbol · eine spätere Bilddatei",
+      "caption": "Das Bitcoin-Symbol · eine spätere Bilddatei",
+      "note": "Das bekannte Bitcoin-Symbol ist als spätere Rastergrafik zu sehen. Es wird nicht behauptet, dass dies die ursprüngliche Datei ist, die 2010 ins Forum hochgeladen wurde.",
+      "credit": "BitCoin",
+      "license": "Gemeinfrei"
+    },
+    "181": {
+      "alt": "Julian Assange · Norwegen, März 2010",
+      "caption": "Julian Assange · Norwegen, März 2010",
+      "note": "Julian Assange · Norwegen, März 2010. Datum des Ausgangsbilds: 2010-03-20 15:37:12. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Espen Moe",
+      "license": "CC BY 2.0"
+    },
+    "182": {
+      "alt": "Nahaufnahme einer abgenutzten, cremefarbenen mechanischen Tastatur mit vier hervorgehobenen Tasten mit den Buchstaben H O D L, daneben eine umgekippte leere Espressotasse.",
+      "caption": "Ein Tippfehler wird zur kulturellen Referenz",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "183": {
+      "alt": "Ein eleganter Staffelstab aus Messing wird zwischen zwei Händen in schlichten waldgrünen Ärmeln weitergereicht, dahinter zwei kleine Smartphones für Zahlungen.",
+      "caption": "Eine Zahlung wird zum Staffellauf",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "184": {
+      "alt": "Hongkong · Ortskontext",
+      "caption": "Hongkong · Ortskontext",
+      "note": "Hongkong · Ortskontext. Datum des Ausgangsbilds: Dezember 2008 (10. Dezember 2007 laut Exif-Daten). Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst. Das Karussell zeigt einen per CSS gewählten Bildausschnitt; der Bildnachweis verlinkt auf das vollständige Ausgangsbild.",
+      "credit": "Diliff",
+      "license": "CC BY-SA 3.0"
+    },
+    "185": {
+      "alt": "Eine sorgfältig gebaute Miniaturbrücke mit einem fertigen Brückenfeld und einer zweiten, unvollendeten Verlängerung, daneben ein gefalteter Bauplan.",
+      "caption": "Der zweite Schritt wird ausgesetzt",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    },
+    "186": {
+      "alt": "Die Kennung BIP110 von der Kampagnenseite des Vorschlags.",
+      "caption": "Ein Vorschlag wird nicht zur gemeinsamen Regel",
+      "note": "Die Kennung BIP110 von der Kampagnenseite des Vorschlags."
+    },
+    "187": {
+      "alt": "Gavin Andresen · fotografiert 2014",
+      "caption": "Gavin Andresen · fotografiert 2014",
+      "note": "Gavin Andresen · fotografiert 2014. Datum des Ausgangsbilds: 2014-11-06 13:07:15. Dies ist ein Kontextbild der Person, des Ortes, des Dokuments oder des Themas, kein Foto des Ereignisses aus der Zeitleiste selbst.",
+      "credit": "Stephen McCarthy / SPORTSFILE / Web Summit",
+      "license": "CC BY 2.0"
+    },
+    "188": {
+      "alt": "Bolt Card und Zahlungsterminal: eine spätere Lightning-Anwendung, kein Gerät von 2015.",
+      "caption": "Nicht jede Zahlung muss einzeln abgewickelt werden",
+      "note": "Bolt Card und Zahlungsterminal: eine spätere Lightning-Anwendung, kein Gerät von 2015."
+    },
+    "189": {
+      "alt": "Vertreter von ProShares an der New Yorker Börse zum Start von BITO.",
+      "caption": "BITO startet an der NYSE · 2021",
+      "note": "Für die Nutzung auf dieser Website freigegebenes Ausgangsbild. Spätere Kontextfotos belegen nicht das ursprüngliche Datum des Ereignisses.",
+      "credit": "Zeremonie an der NYSE, Bild geteilt von Alp Mimaroglu",
+      "license": "Die Rechte liegen bei der Quelle; keine offene Lizenz angegeben."
+    },
+    "190": {
+      "caption": "Genehmigungsverfügung der SEC · 10. Januar 2024",
+      "note": "Vergrößerter Titel und Datum der SEC-Verfügung, veröffentlicht im Federal Register, dem US-Amtsblatt, am 17. Januar 2024. Die Verfügung ist auf den 10. Januar datiert. Die Originalseite ist weiterhin abrufbar; es wurde keine Schrift generiert.",
+      "credit": "SEC / Federal Register / U.S. Government Publishing Office"
+    },
+    "191": {
+      "alt": "Ein schönes durchsichtiges Messgefäß, fast voll mit kleinen schlichten Messingperlen, daneben ein kleiner verbleibender Rest in einer flachen Schale. Knappheit und ein endlicher Zeitplan, nicht Reichtum oder Preis.",
+      "caption": "Zwanzig Millionen wurden emittiert",
+      "note": "Für diese Geschichte erzeugte konzeptuelle Illustration. Die Gegenstände sind Metaphern, keine originalen Bitcoin-Artefakte und keine wörtliche Darstellung des Protokolls.",
+      "credit": "Erzeugt mit OpenAI GPT Image über Higgsfield, 9. November 2026"
+    }
+  }
+}

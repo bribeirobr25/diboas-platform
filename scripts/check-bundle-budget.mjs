@@ -109,7 +109,19 @@ const BUDGETS = {
   // (main, 2026-10-30; it was 4696 / 248 before the removal); a local clean build
   // measures more (4178 / 235, env-dependent chunks). 4220 passes both and still
   // catches an accidental heavy import (~230 KB / 5.5% over the CI truth).
-  maxTotalJsKB: 4220,
+  // Recalibrated 2026-12-15 (btc-history, plan P18 D-A4c; was 4220, a local clean
+  // build hit 5165): /learn/bitcoin-history adds its page chunk (~147 KB: the
+  // timeline, its data and image manifest) and 12 LAZY per-locale catalogue
+  // chunks (btc-history-stories ~150-195 KB, -images ~41-48 KB, -ui ~8 KB, × 4).
+  // Same deliberate-lazy class as the talks and the old investor-docs: the
+  // catalogues reach the visitor once, in the page payload, through
+  // PageI18nProvider; the chunks exist only because the i18n package's
+  // dynamic-import context makes every catalogue file a chunk (a server-only
+  // loader was tried first and changed nothing). No new library; peak asset and
+  // chunk caps unchanged. 5250 passes the local clean build (~85 KB / 1.6%
+  // headroom) and CI (which measures ~190 KB less) while still catching an
+  // accidental heavy import.
+  maxTotalJsKB: 5250,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't

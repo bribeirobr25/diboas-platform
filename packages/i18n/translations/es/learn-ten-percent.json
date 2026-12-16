@@ -39,9 +39,7 @@
     ],
     "cta": {
       "primary": "Saca tu propio 10%",
-      "primaryNote": "Apuntarte no mueve tu dinero. Tú decides después.",
       "next": "Siguiente charla: {title}",
-      "waitlist": "Apuntarme a la lista de espera",
       "secondary": "Vendrán más charlas",
       "prev": "Volver a: {title}",
       "toolsHub": "Sigue con las herramientas"

@@ -8,25 +8,22 @@
  * clean-up W-C, plan §10.2: a refused label kept until success would lock a tab out of
  * signing up on every retry).
  */
-import { LESSONS } from '@/lib/learn/registry';
-import type { LessonId } from '@/lib/learn/types';
-
-/** The tools whose result card sends people to the waitlist. */
-export const TOOL_CTA_SLUGS = [
-  'asset-history',
-  'currency-depreciation',
-  'idle-cash',
-  'card-fees',
-] as const;
+/**
+ * The tools whose result card sends people to the waitlist (the business page's form).
+ *
+ * P19 B2 (founder 2026-12-15, the home waitlist hidden): the Learn talks, `/market`, asset-history
+ * and currency-depreciation now open the Practice app instead. A label is held in page memory
+ * and cannot cross to the App's origin, so their labels ('learn-*', 'market', 'tool-asset-history',
+ * 'tool-currency-depreciation') are retired; the server drops them like any unknown label.
+ */
+export const TOOL_CTA_SLUGS = ['idle-cash', 'card-fees'] as const;
 export type ToolCtaSlug = (typeof TOOL_CTA_SLUGS)[number];
 
-export type CtaSource = 'market' | `tool-${ToolCtaSlug}` | `learn-${LessonId}`;
+export type CtaSource = `tool-${ToolCtaSlug}`;
 
-export const CTA_SOURCES: ReadonlySet<CtaSource> = new Set<CtaSource>([
-  'market',
-  ...TOOL_CTA_SLUGS.map((slug) => `tool-${slug}` as const),
-  ...(Object.keys(LESSONS) as LessonId[]).map((id) => `learn-${id}` as const),
-]);
+export const CTA_SOURCES: ReadonlySet<CtaSource> = new Set<CtaSource>(
+  TOOL_CTA_SLUGS.map((slug) => `tool-${slug}` as const)
+);
 
 /** The tag prefix lives with the waitlist's other note prefixes (one home, W-D1). */
 export { CTA_SOURCE_TAG_PREFIX } from '@/lib/waitingList/constants';

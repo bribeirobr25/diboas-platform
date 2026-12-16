@@ -39,9 +39,7 @@
     ],
     "cta": {
       "primary": "Rechne deinen ganzen Plan durch",
-      "primaryNote": "Du musst kein Geld bewegen, um auf die Warteliste zu kommen. Du entscheidest später.",
       "next": "Nächster Talk: {title}",
-      "waitlist": "Auf die Warteliste",
       "secondary": "Weitere Talks kommen",
       "prev": "Zurück zu: {title}",
       "toolsHub": "Mach mit den Tools weiter"

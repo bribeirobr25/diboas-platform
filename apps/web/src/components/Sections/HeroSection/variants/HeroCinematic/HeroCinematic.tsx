@@ -48,6 +48,7 @@ export function HeroCinematic({ config, className, priority }: HeroVariantProps)
         href: config.content.ctaHref,
         target: config.content.ctaTarget,
         onClick: () => trackCta('primary', config.content.ctaHref),
+        note: config.content.ctaNote,
       }
     : undefined;
 

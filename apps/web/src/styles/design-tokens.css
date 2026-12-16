@@ -142,9 +142,6 @@
   --cta-mini-height-tablet: 48px;
   --cta-mini-height-mobile: 44px;
 
-  /* Sticky mobile CTA bar (StickyMobileCTA — P2-d tokenization, 2026-07-11) */
-  --sticky-cta-height: 60px;
-
   /* CTA Button Spacing */
   --cta-padding-desktop: 16px 32px;
   --cta-padding-tablet: 16px 32px;
@@ -228,8 +225,7 @@
   /* ================================
      CINEMATIC REDESIGN — ACCENT RAMP (additive; teal stays brand primary)
      Introduced for the GSAP/Three.js hero family, the reskinned nav, and /market.
-     Decorative golds are for large/graphical use only; use --text-gold-accessible
-     for any normal-size gold text (computed 5.0:1 on white — passes WCAG AA).
+     Decorative golds are for large/graphical use only, never normal-size text.
      ================================ */
   --accent-ink: #0b1f24; /* deep ink-teal — dark hero/nav surfaces */
   --accent-ink-soft: #112a30;
@@ -237,18 +233,12 @@
   --teal-deep-900: #042f2e; /* teal-900 — deepest accent */
   --accent-gold: #d29a46; /* decorative gold (graphical/large only) — hue-aligned */
   --accent-gold-strong: #ad7f36; /* decorative gold, stronger */
-  --text-gold-accessible: #8a6526; /* Gold-on-white text: ~5.0:1 — WCAG AA pass */
-
-  /* Nav CTA gold pill (coastal-atmospheric "Try Practice" aesthetic). --accent-ink
-     (#0b1f24) on --cta-gold is ~8:1 — WCAG AA pass for the filled pill label. */
-  --cta-gold: #e8a14b;
-  --cta-gold-hover: #d68f37;
 
   /* WebGL scene palette — read at runtime by useWebGLScene (NOT for component CSS).
      Values match the awwwards prototypes the cinematic heroes replicate:
      liquid-capital (fluid), data-cinematic (wireframe/particles). */
   --scene-ink: #06120f; /* liquid-capital dark fluid base (business) */
-  --scene-gold: #ecbe82; /* cinematic gold — filament/accent (hue-aligned to --cta-gold) */
+  --scene-gold: #ecbe82; /* cinematic gold — filament/accent (hue-aligned to --accent-gold) */
   --scene-emerald: #2dd4bf; /* teal-400 — bright "data" teal (unified on the brand ramp) */
   --scene-terra: #bd823f; /* warm copper trough (unified warm; was a one-off terracotta) */
   --scene-paper: #e8efe9; /* calm light fluid/particle base (learn/tools) */
@@ -735,7 +725,6 @@
 
   /* Z-Index Hierarchy */
   --z-index-dropdown: 40;
-  --z-index-stickyCta: 40; /* same layer as dropdown; below mobileMenu (P2-d, 2026-07-11) */
   --z-index-mobileMenu: 50;
   --z-index-modal: 60;
   --z-index-fixed: 65;

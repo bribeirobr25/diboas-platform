@@ -27,7 +27,7 @@ const CENTRED_HERO_PAGES: ReadonlyArray<readonly [string, number]> = [
   ['/en/strategies', 2],
   ['/en/about', 2],
 ];
-const WAITLIST_PAGES = ['/en', '/en/business'];
+const WAITLIST_PAGES = ['/en/business']; // P19 B2: the home waitlist is hidden
 const WIDTHS = [1440, 768];
 const TOLERANCE_PX = 2;
 

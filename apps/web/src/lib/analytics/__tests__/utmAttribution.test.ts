@@ -68,8 +68,8 @@ describe('ATTR-3: first touch, in memory only', () => {
     vi.resetModules();
     const again = await import('../utmAttribution');
     expect(again.getNoteForSignup().utm).toEqual({ utm_source: 'a' });
-    again.setCtaSource('market');
-    expect(getNoteForSignup().ctaLabel).toBe('market');
+    again.setCtaSource('tool-idle-cash');
+    expect(getNoteForSignup().ctaLabel).toBe('tool-idle-cash');
   });
 
   it('should return copies, so a reader cannot change the hold', () => {
@@ -81,23 +81,23 @@ describe('ATTR-3: first touch, in memory only', () => {
 
 describe('ATTR-3: a label before any campaign value', () => {
   it('should still take the first campaign values, and hold no unknown label', () => {
-    setCtaSource('market');
+    setCtaSource('tool-idle-cash');
     setCtaSource('not-a-label' as never);
     captureUtmFromUrl('/?utm_source=a');
-    expect(getNoteForSignup()).toEqual({ utm: { utm_source: 'a' }, ctaLabel: 'market' });
+    expect(getNoteForSignup()).toEqual({ utm: { utm_source: 'a' }, ctaLabel: 'tool-idle-cash' });
   });
 });
 
 describe('ATTR-3: the readers', () => {
   beforeEach(() => {
     captureUtmFromUrl('/?utm_source=a&utm_medium=b');
-    setCtaSource('learn-ten-percent');
+    setCtaSource('tool-card-fees');
   });
 
   it('should give the note to a ticked box whatever the analytics choice', () => {
     expect(getNoteForSignup()).toEqual({
       utm: { utm_source: 'a', utm_medium: 'b' },
-      ctaLabel: 'learn-ten-percent',
+      ctaLabel: 'tool-card-fees',
     });
   });
 
@@ -106,13 +106,13 @@ describe('ATTR-3: the readers', () => {
     expect(getConsentedCtaLabel()).toBeNull();
     consent.given = true;
     expect(getConsentedUtmParams()).toEqual({ utm_source: 'a', utm_medium: 'b' });
-    expect(getConsentedCtaLabel()).toBe('learn-ten-percent');
+    expect(getConsentedCtaLabel()).toBe('tool-card-fees');
   });
 
   it('should keep the hold when analytics is withdrawn (it belongs to the box)', () => {
     consent.given = true;
     consent.given = false;
-    expect(getNoteForSignup().ctaLabel).toBe('learn-ten-percent');
+    expect(getNoteForSignup().ctaLabel).toBe('tool-card-fees');
     clearCtaSource();
     expect(getNoteForSignup()).toEqual({
       utm: { utm_source: 'a', utm_medium: 'b' },
@@ -124,7 +124,7 @@ describe('ATTR-3: the readers', () => {
     expect(noteTags(getNoteForSignup(), true)).toEqual([
       'utm_source:a',
       'utm_medium:b',
-      'cta_source:learn-ten-percent',
+      'cta_source:tool-card-fees',
     ]);
     expect(noteTags(getNoteForSignup(), false)).toEqual(['utm_source:a', 'utm_medium:b']);
   });

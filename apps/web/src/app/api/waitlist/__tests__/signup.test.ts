@@ -306,7 +306,7 @@ describe('POST /api/waitlist/signup', () => {
 
     const TAGS = [
       'utm_source:ig',
-      'cta_source:market',
+      'cta_source:tool-idle-cash',
       'cta_source:ana@example.com',
       'x:free text',
       `utm_campaign:${'x'.repeat(60)}`,
@@ -328,7 +328,7 @@ describe('POST /api/waitlist/signup', () => {
       const day = new Date().toISOString().slice(0, 10);
       expect(storedTags()).toEqual([
         'utm_source:ig',
-        'cta_source:market',
+        'cta_source:tool-idle-cash',
         `consent:note:v1:${day}`,
       ]);
     });

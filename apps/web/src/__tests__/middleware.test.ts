@@ -430,5 +430,11 @@ describe('middleware', () => {
       const pattern = String(config.matcher[0]);
       expect(pattern).toContain('\\.well-known/');
     });
+
+    // P18 B3 (2026-12-15): production sent `/llms.txt` to `/en/llms.txt` (307, then 404).
+    // The served answer is proven by `tests/e2e/learn.spec.ts` on the production build.
+    it('should exclude /llms.txt from middleware execution', () => {
+      expect(String(config.matcher[0])).toContain('|llms.txt|');
+    });
   });
 });

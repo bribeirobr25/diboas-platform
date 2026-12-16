@@ -10,7 +10,8 @@
       "futureYou": "Future You",
       "about": "About",
       "protocols": "Protocols",
-      "adelaideDaily": "Adelaide Market",
+      "market": "Market",
+      "btcHistory": "BTC History",
       "learn": "Real Talk",
       "joinWaitlist": "Join Waitlist"
     },
@@ -63,7 +64,9 @@
       "calculator": "Calculator",
       "calculatorDescription": "See your money grow"
     },
-    "tryPractice": "Try Practice"
+    "app": "App",
+    "openApp": "Open the App",
+    "appPlayMoney": "The App runs on play money. No real money moves."
   },
   "buttons": {
     "getStarted": "Get Started",

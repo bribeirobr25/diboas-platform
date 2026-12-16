@@ -1,0 +1,2882 @@
+{
+  "images": {
+    "0": {
+      "registry": "documentary",
+      "id": "a-proposal-not-a-promise",
+      "src": "/assets/btc-history/documentary/whitepaper.png",
+      "kind": "document",
+      "page": "https://bitcoin.org/bitcoin.pdf"
+    },
+    "2": {
+      "registry": "complete",
+      "id": "two-pizzas-one-agreement",
+      "src": "/assets/btc-history/pizza.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "3": {
+      "registry": "complete",
+      "id": "coinjoin",
+      "src": "/assets/btc-history/approved-v19/coinjoin.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1772,
+      "page": "https://static.lwn.net/images/2013/10-maxwell.jpg"
+    },
+    "4": {
+      "registry": "documentary",
+      "id": "a-national-experiment-begins",
+      "src": "/assets/btc-history/documentary/el-salvador-athena-2021.jpg",
+      "kind": "equipment",
+      "page": "https://diarioelsalvador.com/wp-content/uploads/2021/06/WhatsApp-Image-2021-06-24-at-11.53.54-AM-1-682x1024.jpeg"
+    },
+    "5": {
+      "registry": "complete",
+      "id": "bitcoin-joins-a-corporate-treasury",
+      "src": "/assets/btc-history/complete/5.png",
+      "type": "photo",
+      "fit": "contain",
+      "position": "50% 35%",
+      "page": "https://commons.wikimedia.org/wiki/File:Michael_J_Saylor_2016.png",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "6": {
+      "registry": "documentary",
+      "id": "specialised-machines-enter-the-story",
+      "src": "/assets/btc-history/historical/avalon.jpg",
+      "kind": "landscape",
+      "page": "https://commons.wikimedia.org/wiki/File:Avalon-An_ASIC_base_bitcoin_machine.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "8": {
+      "registry": "documentary",
+      "id": "keys-get-a-separate-device",
+      "src": "/assets/btc-history/documentary/trezor-2014.jpg",
+      "kind": "landscape",
+      "page": "https://commons.wikimedia.org/wiki/File:10elqpi.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "12": {
+      "registry": "complete",
+      "id": "who-gets-to-change-the-rules",
+      "src": "/assets/btc-history/approved-v18/who-gets-to-change-the-rules.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://www.coindesk.com/markets/2017/07/13/beyond-segwit2x-paul-sztorc-thinks-bitcoin-needs-a-new-scaling-roadmap/"
+    },
+    "13": {
+      "registry": "complete",
+      "id": "when-an-exchange-fails-users-wait",
+      "src": "/assets/btc-history/approved-v18/when-an-exchange-fails-users-wait.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://www.bullionstar.com/blogs/ronan-manly/dawn-of-bitcoin-price-discovery-2009-2011-the-very-early-bitcoin-exchanges/"
+    },
+    "14": {
+      "registry": "documentary",
+      "id": "satoshi-stepback",
+      "src": "/assets/btc-history/documentary/satoshi-bitcoincom.jpg",
+      "kind": "landscape",
+      "page": "https://static.news.bitcoin.com/wp-content/uploads/2024/10/satttststst.jpg"
+    },
+    "15": {
+      "registry": "complete",
+      "id": "one-history-two-paths",
+      "src": "/assets/btc-history/complete/15.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "16": {
+      "registry": "complete",
+      "id": "bitcoin-domain",
+      "src": "/assets/btc-history/complete/16.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "17": {
+      "registry": "complete",
+      "id": "new-liberty-standard",
+      "src": "/assets/btc-history/replacements-v15/nls.png",
+      "type": "document",
+      "fit": "cover",
+      "position": "left top",
+      "page": "https://www.bullionstar.com/blogs/ronan-manly/dawn-of-bitcoin-price-discovery-2009-2011-the-very-early-bitcoin-exchanges/"
+    },
+    "18": {
+      "registry": "complete",
+      "id": "bip-process",
+      "src": "/assets/btc-history/approved-v19/bip-process.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1200,
+      "page": "https://static.standard.co.uk/s3fs-public/thumbnails/image/2014/01/29/12/20taaki2901a.jpg?auto=webp&quality=75&width=1200"
+    },
+    "19": {
+      "registry": "complete",
+      "id": "pandemic-market-shock",
+      "src": "/assets/btc-history/approved-v19/pandemic-market-shock.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1200,
+      "page": "https://cdn.cfr.org/sites/default/files/styles/immersive_image_3_2_large_mobile_3x/public/2020-12/timessquare.jpg.webp"
+    },
+    "20": {
+      "registry": "complete",
+      "id": "the-shared-record-begins",
+      "src": "/assets/btc-history/replacements-v15/genesis.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "left top",
+      "page": "https://www.blocktrainer.de/fileadmin/_processed_/5/1/csm_Was_ist_der_Genesis_Block_446f559eed.jpg"
+    },
+    "21": {
+      "registry": "complete",
+      "id": "a-payment-between-two-people",
+      "src": "/assets/btc-history/complete/21.png",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:First_tweet_about_bitcoin.png"
+    },
+    "22": {
+      "registry": "complete",
+      "id": "payments-try-another-layer",
+      "src": "/assets/btc-history/approved-v18/payments-try-another-layer.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://www.heute.at/s/bei-paul-kann-man-kaffee-und-burger-mit-bitcoins-zahlen-120069518"
+    },
+    "23": {
+      "registry": "complete",
+      "id": "taproot-changes-what-transactions-can-do",
+      "src": "/assets/btc-history/complete/23.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "24": {
+      "registry": "complete",
+      "id": "purpose-etf",
+      "src": "/assets/btc-history/complete/24.jpg",
+      "type": "photo",
+      "fit": "cover",
+      "position": "50% 35%",
+      "page": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Toronto_Stock_Exchange.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "25": {
+      "registry": "complete",
+      "id": "issuance-ends",
+      "src": "/assets/btc-history/approved-v19/issuance-ends.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1350,
+      "page": "https://commons.wikimedia.org/wiki/File:Argo_Blockchain_Mirabel_Facility.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "26": {
+      "registry": "complete",
+      "id": "fifth-halving",
+      "src": "/assets/btc-history/complete/26.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "27": {
+      "registry": "complete",
+      "id": "ctv",
+      "src": "/assets/btc-history/approved-v19/ctv.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1200,
+      "page": "https://images.csmonitor.com/csm/2013/04/0415-everything.jpg?alias=standard_1200x800"
+    },
+    "28": {
+      "registry": "complete",
+      "id": "csfs",
+      "src": "/assets/btc-history/complete/28.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "29": {
+      "registry": "complete",
+      "id": "opcat",
+      "src": "/assets/btc-history/approved-v19/opcat.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1349,
+      "page": "https://www.coppercountryarts.com/uploads/2/3/0/6/23068654/composing-stick-2_orig.jpeg"
+    },
+    "30": {
+      "registry": "complete",
+      "id": "an-upgrade-creates-more-room",
+      "src": "/assets/btc-history/complete/30.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "31": {
+      "registry": "complete",
+      "id": "bech32",
+      "src": "/assets/btc-history/wallet.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "32": {
+      "registry": "complete",
+      "id": "csv",
+      "src": "/assets/btc-history/complete/32.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "33": {
+      "registry": "complete",
+      "id": "the-debate-over-data-continues",
+      "src": "/assets/btc-history/approved-v19/the-debate-over-data-continues.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 687,
+      "page": "https://s3-images.ctmedia.io/media/content/019bf122-7f83-743c-be5c-e04e0a36d4f6.png"
+    },
+    "34": {
+      "registry": "complete",
+      "id": "maintenance-continues-behind-the-scenes",
+      "src": "/assets/btc-history/complete/34.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "35": {
+      "registry": "complete",
+      "id": "anyprevout",
+      "src": "/assets/btc-history/approved-v19/anyprevout.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1800,
+      "page": "https://blog.blockstream.com/content/images/2023/06/christian.png"
+    },
+    "36": {
+      "registry": "complete",
+      "id": "consensus-cleanup",
+      "src": "/assets/btc-history/approved-v19/consensus-cleanup.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1800,
+      "page": "https://chaincode.com/assets/images/antoine.jpg"
+    },
+    "37": {
+      "registry": "complete",
+      "id": "p2mr",
+      "src": "/assets/btc-history/approved-v18/p2mr.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://www.popsci.com/technology/in-photos-journey-to-the-center-of-a-quantum-computer/"
+    },
+    "100": {
+      "registry": "documentary",
+      "id": "an-open-network-meets-an-illegal-market",
+      "src": "/assets/btc-history/documentary/ulbricht-laptop-2020.jpg",
+      "kind": "landscape",
+      "page": "https://commons.wikimedia.org/wiki/File:November_2020_Ross_William_Ulbricht's_Laptop_(50586804768).jpg",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-FBI"
+    },
+    "101": {
+      "registry": "documentary",
+      "id": "a-marketplace-is-shut-down",
+      "src": "/assets/btc-history/documentary/silk-road-seized-2013.jpg",
+      "kind": "notice",
+      "page": "https://commons.wikimedia.org/wiki/File:Silk_Road_Seized.jpg",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-FBI"
+    },
+    "102": {
+      "registry": "complete",
+      "id": "a-public-record-leaves-a-trail",
+      "src": "/assets/btc-history/complete/102.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "103": {
+      "registry": "complete",
+      "id": "does-an-incentive-become-a-habit",
+      "src": "/assets/btc-history/complete/103.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Personas_Cajero_Bitcoin_El_Zonte,_El_Salvador.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "104": {
+      "registry": "complete",
+      "id": "stolen-funds-can-sometimes-be-recovered",
+      "src": "/assets/btc-history/complete/104.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "105": {
+      "registry": "complete",
+      "id": "silent-payments",
+      "src": "/assets/btc-history/approved-v19/silent-payments.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1201,
+      "page": "https://www.nobsbitcoin.com/content/images/size/w1200/2024/05/silentium.png"
+    },
+    "106": {
+      "registry": "complete",
+      "id": "bip324",
+      "src": "/assets/btc-history/approved-v19/bip324.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1710,
+      "page": "https://makerversum.de/cdn/shop/files/IMG_4263.png?v=1718220016"
+    },
+    "107": {
+      "registry": "complete",
+      "id": "samourai",
+      "src": "/assets/btc-history/complete/107.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "108": {
+      "registry": "complete",
+      "id": "el-salvador-changes-the-terms",
+      "src": "/assets/btc-history/complete/108.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Sal%C3%B3n_Azul_de_la_nueva_Asamblea_Legislativa.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "109": {
+      "registry": "complete",
+      "id": "the-national-experiment-keeps-changing",
+      "src": "/assets/btc-history/approved-v18/the-national-experiment-keeps-changing.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://x.com/chivowallet"
+    },
+    "110": {
+      "registry": "complete",
+      "id": "bitcoin-market",
+      "src": "/assets/btc-history/replacements-v15/market.png",
+      "type": "document",
+      "fit": "contain",
+      "position": "left top",
+      "page": "https://www.bullionstar.com/blogs/ronan-manly/dawn-of-bitcoin-price-discovery-2009-2011-the-very-early-bitcoin-exchanges/"
+    },
+    "111": {
+      "registry": "complete",
+      "id": "dollar-parity",
+      "src": "/assets/btc-history/complete/111.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:One-dollar-bill.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "112": {
+      "registry": "complete",
+      "id": "bitcoin-enters-a-derivatives-market",
+      "src": "/assets/btc-history/complete/112.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Chicago_Mercantile_Exchange_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "113": {
+      "registry": "complete",
+      "id": "paypal",
+      "src": "/assets/btc-history/complete/113.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:PayPal_San_Jose_Headquarters.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "114": {
+      "registry": "complete",
+      "id": "the-wider-crypto-crisis-reaches-users",
+      "src": "/assets/btc-history/complete/114.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "115": {
+      "registry": "complete",
+      "id": "terra-reserves",
+      "src": "/assets/btc-history/approved-v19/terra-reserves.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1125,
+      "page": "https://businesscloud.co.uk/wp-content/uploads/2022/05/Do-Kwon-Terra-founder.jpg"
+    },
+    "116": {
+      "registry": "complete",
+      "id": "a-court-changes-the-route-to-approval",
+      "src": "/assets/btc-history/complete/116.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:E._Barrett_Prettyman_U.S._Courthouse.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "117": {
+      "registry": "complete",
+      "id": "hundred-thousand",
+      "src": "/assets/btc-history/complete/117.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "118": {
+      "registry": "complete",
+      "id": "in-kind-etps",
+      "src": "/assets/btc-history/approved-v19/in-kind-etps.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1200,
+      "page": "https://arizent.brightspotcdn.com/9a/8e/08829c8d4e3682d441b01e102bbe/428490503.jpg"
+    },
+    "119": {
+      "registry": "complete",
+      "id": "cuda",
+      "src": "/assets/btc-history/historical/gpu.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "page": "https://commons.wikimedia.org/wiki/File:AustrianBitCoinMiningRig.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "120": {
+      "registry": "complete",
+      "id": "mining-becomes-teamwork",
+      "src": "/assets/btc-history/complete/120.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "121": {
+      "registry": "complete",
+      "id": "fpga",
+      "src": "/assets/btc-history/historical/icarus.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "page": "https://commons.wikimedia.org/wiki/File:Icarus_Bitcoin_Mining_rig.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "122": {
+      "registry": "complete",
+      "id": "ghash",
+      "src": "/assets/btc-history/avalon-a10-2019.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "page": "https://commons.wikimedia.org/wiki/File:Canaan_AvalonMiner_A10_Bitcoin_Mining_Machines.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "123": {
+      "registry": "complete",
+      "id": "mining-moves-across-borders",
+      "src": "/assets/btc-history/refined/mining-container.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "124": {
+      "registry": "complete",
+      "id": "the-electricity-bill-becomes-measurable",
+      "src": "/assets/btc-history/refined/electricity-meter.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "125": {
+      "registry": "complete",
+      "id": "electrum",
+      "src": "/assets/btc-history/complete/125.png",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Electrum_Bitcoin_Wallet.png",
+      "licenseUrl": "https://www.gnu.org/licenses/gpl.html"
+    },
+    "126": {
+      "registry": "complete",
+      "id": "bip32",
+      "src": "/assets/btc-history/approved-v19/bip32.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1104,
+      "page": "https://miro.medium.com/v2/resize%3Afit%3A2910/1%2At_Qwg-8rqs6afdI-Zqapzg.png"
+    },
+    "127": {
+      "registry": "complete",
+      "id": "bip39",
+      "src": "/assets/btc-history/approved-v19/bip39.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1350,
+      "page": "https://i.insider.com/628e07e93dbbd20018b71c50?auto=webp&format=jpeg&width=600"
+    },
+    "128": {
+      "registry": "complete",
+      "id": "optin-rbf",
+      "src": "/assets/btc-history/approved-v19/optin-rbf.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1726,
+      "height": 1800,
+      "page": "https://support.bitpay.com/hc/article_attachments/360074492511/image1.png"
+    },
+    "129": {
+      "registry": "complete",
+      "id": "psbt",
+      "src": "/assets/btc-history/approved-v18/psbt.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://coldcard.com/docs/middle-ground/"
+    },
+    "130": {
+      "registry": "complete",
+      "id": "miniscript",
+      "src": "/assets/btc-history/approved-v19/miniscript.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1477,
+      "page": "https://wizardsardine.com/blog/liana-0.2-release/Liana_screenshot_safety_net.webp"
+    },
+    "131": {
+      "registry": "complete",
+      "id": "new-issuance-is-cut-in-half",
+      "src": "/assets/btc-history/complete/131.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "132": {
+      "registry": "complete",
+      "id": "the-second-halving",
+      "src": "/assets/btc-history/complete/132.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "133": {
+      "registry": "complete",
+      "id": "the-third-halving",
+      "src": "/assets/btc-history/complete/133.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "134": {
+      "registry": "pilot",
+      "id": "the-fourth-halving",
+      "src": "/assets/btc-history/pilot/the-fourth-halving.png",
+      "scene": false
+    },
+    "135": {
+      "registry": "complete",
+      "id": "another-way-to-pay-for-publishing",
+      "src": "/assets/btc-history/complete/135.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "136": {
+      "registry": "complete",
+      "id": "merchant-adoption",
+      "src": "/assets/btc-history/pilot/a-national-experiment-begins.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "137": {
+      "registry": "complete",
+      "id": "btcpay",
+      "src": "/assets/btc-history/approved-v18/btcpay.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://docs.btcpayserver.org/Apps/"
+    },
+    "138": {
+      "registry": "complete",
+      "id": "funding-when-banking-access-is-blocked",
+      "src": "/assets/btc-history/complete/138.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Protesters_at_the_endSARS_protest_in_Lagos,_Nigeria_92_-_cropped.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "139": {
+      "registry": "complete",
+      "id": "a-company-tries-payments-then-stops",
+      "src": "/assets/btc-history/complete/139.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:2021_Tesla_Model_S_P2_Long_Range_front_right_view.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "140": {
+      "registry": "complete",
+      "id": "donations-cross-borders-during-war",
+      "src": "/assets/btc-history/complete/140.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Ukrainian_police_delivers_humanitarian_aid_to_Maryinka,_25_March_2022_(01).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "141": {
+      "registry": "complete",
+      "id": "rules-reach-the-gateways",
+      "src": "/assets/btc-history/complete/141.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:United_States_Treasury_Washington_DC_5383075936_o.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "142": {
+      "registry": "complete",
+      "id": "china-2013",
+      "src": "/assets/btc-history/complete/142.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:People%27s_Bank_of_China.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "143": {
+      "registry": "complete",
+      "id": "spending-can-create-paperwork",
+      "src": "/assets/btc-history/complete/143.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Internal_Revenue_Service_Building,_located_in_the_center_of_the_Federal_Triangle_complex_in_Washington,_D.C_LCCN2013634106.jpg"
+    },
+    "144": {
+      "registry": "complete",
+      "id": "a-licence-for-the-businesses-around-it",
+      "src": "/assets/btc-history/complete/144.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "145": {
+      "registry": "complete",
+      "id": "cftc-commodity",
+      "src": "/assets/btc-history/complete/145.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Chicago_Board_Of_Trade_Building.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "146": {
+      "registry": "complete",
+      "id": "europe-draws-a-tax-distinction",
+      "src": "/assets/btc-history/complete/146.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Justice_-_Grand_courtoom_(3516682090).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "147": {
+      "registry": "complete",
+      "id": "japan-regime",
+      "src": "/assets/btc-history/complete/147.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "50% 35%",
+      "page": "https://commons.wikimedia.org/wiki/File:Kinyucho3.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "148": {
+      "registry": "complete",
+      "id": "identity-checks-cross-borders",
+      "src": "/assets/btc-history/complete/148.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "149": {
+      "registry": "complete",
+      "id": "a-legal-tender-decision-is-reversed",
+      "src": "/assets/btc-history/complete/149.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Street_scene_in_Bangui,_september_2014.jpg"
+    },
+    "150": {
+      "registry": "complete",
+      "id": "brazil-sets-rules-for-service-providers",
+      "src": "/assets/btc-history/complete/150.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Brasilia_National_Congress_Buildings.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "151": {
+      "registry": "complete",
+      "id": "europe-adopts-a-shared-framework",
+      "src": "/assets/btc-history/complete/151.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "152": {
+      "registry": "complete",
+      "id": "brazil-identifies-the-supervisor",
+      "src": "/assets/btc-history/complete/152.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_sede_do_Banco_Central_do_Brasil_(16011634694).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "153": {
+      "registry": "complete",
+      "id": "a-major-exchange-pleads-guilty",
+      "src": "/assets/btc-history/complete/153.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "50% 35%",
+      "page": "https://commons.wikimedia.org/wiki/File:Changpeng_Zhao_(2018).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "154": {
+      "registry": "complete",
+      "id": "copa-wright",
+      "src": "/assets/btc-history/complete/154.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Royal_Courts_of_Justice_2019.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "155": {
+      "registry": "complete",
+      "id": "seized-bitcoin-is-sold-under-legal-rules",
+      "src": "/assets/btc-history/complete/155.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Bundeskriminalamt_Berlin.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "156": {
+      "registry": "complete",
+      "id": "mica-moves-into-application",
+      "src": "/assets/btc-history/complete/156-wide.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "157": {
+      "registry": "complete",
+      "id": "a-government-creates-a-reserve-policy",
+      "src": "/assets/btc-history/approved-v19/a-government-creates-a-reserve-policy.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1012,
+      "page": "https://cdn.mos.cms.futurecdn.net/5fj9R29NohZyaWgwpMJv86.jpg"
+    },
+    "158": {
+      "registry": "complete",
+      "id": "brazil-s-framework-reaches-supervision",
+      "src": "/assets/btc-history/approved-v19/brazil-s-framework-reaches-supervision.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1208,
+      "page": "https://s2-oglobo.glbimg.com/zCCfEbrMzymPima_4JjBXPekY-0%3D/0x0%3A4462x2995/888x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2024/E/F/GMrPbOTZ6PzVQ3zo0TAg/20231025-150606.jpg"
+    },
+    "159": {
+      "registry": "complete",
+      "id": "tax-reporting-gathers-more-information",
+      "src": "/assets/btc-history/complete/159.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_la_Muette,_Paris_20_March_2019_002.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "160": {
+      "registry": "complete",
+      "id": "sec-interpretation-2026",
+      "src": "/assets/btc-history/complete/160.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "161": {
+      "registry": "complete",
+      "id": "europe-s-longest-transition-ends",
+      "src": "/assets/btc-history/approved-v19/europe-s-longest-transition-ends.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1202,
+      "page": "https://storage.radiomoldova.md/images/7d161274-7954-4584-96ba-eeb4ea615a8b.jpg"
+    },
+    "162": {
+      "registry": "complete",
+      "id": "clarity-cloture",
+      "src": "/assets/btc-history/approved-v19/clarity-cloture.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1176,
+      "page": "https://www.aoc.gov/sites/default/files/images/buildings/6498872387_ace7359bbc_b.jpg"
+    },
+    "163": {
+      "registry": "pilot",
+      "id": "cpu",
+      "src": "/assets/btc-history/pilot/cpu.png",
+      "scene": false
+    },
+    "164": {
+      "registry": "complete",
+      "id": "the-rules-needed-a-repair",
+      "src": "/assets/btc-history/complete/164.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "165": {
+      "registry": "complete",
+      "id": "p2sh",
+      "src": "/assets/btc-history/complete/165.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "166": {
+      "registry": "complete",
+      "id": "two-versions-disagree",
+      "src": "/assets/btc-history/approved-v19/two-versions-disagree.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1800,
+      "page": "https://static.news.bitcoin.com/wp-content/uploads/2018/01/Gavin.jpg"
+    },
+    "167": {
+      "registry": "complete",
+      "id": "cltv",
+      "src": "/assets/btc-history/complete/167.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "168": {
+      "registry": "complete",
+      "id": "a-serious-bug-is-disclosed",
+      "src": "/assets/btc-history/complete/168.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "169": {
+      "registry": "complete",
+      "id": "what-belongs-in-a-bitcoin-block",
+      "src": "/assets/btc-history/complete/169.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "170": {
+      "registry": "complete",
+      "id": "core32-1",
+      "src": "/assets/btc-history/complete/170.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "171": {
+      "registry": "complete",
+      "id": "bitcoin-savings-trust",
+      "src": "/assets/btc-history/complete/171.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "172": {
+      "registry": "complete",
+      "id": "bip66-fork",
+      "src": "/assets/btc-history/complete/172.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "173": {
+      "registry": "complete",
+      "id": "a-large-theft-exposes-custody-risk",
+      "src": "/assets/btc-history/complete/173.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "174": {
+      "registry": "complete",
+      "id": "celsius",
+      "src": "/assets/btc-history/complete/174.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:2021_-_Centre_Stage_PO1_0057_(51654289843).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "175": {
+      "registry": "complete",
+      "id": "an-account-balance-is-a-promise",
+      "src": "/assets/btc-history/approved-v19/an-account-balance-is-a-promise.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1291,
+      "page": "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/HB7D47D3N5IDFEGQRQVEO6IBIQ.jpg"
+    },
+    "176": {
+      "registry": "complete",
+      "id": "a-decade-later-repayment-begins",
+      "src": "/assets/btc-history/approved-v19/a-decade-later-repayment-begins.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1224,
+      "page": "https://www.trustnodes.com/uploads/2019/11/nobuaki-kobayashi-mtgox-jpg.webp"
+    },
+    "177": {
+      "registry": "complete",
+      "id": "bybit-custody",
+      "src": "/assets/btc-history/complete/177.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "178": {
+      "registry": "complete",
+      "id": "wallet-migration-bug",
+      "src": "/assets/btc-history/approved-v19/wallet-migration-bug.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1406,
+      "page": "https://github.com/bitcoin-core/gui/pull/738"
+    },
+    "179": {
+      "registry": "complete",
+      "id": "custody-risk-returns-to-the-headlines",
+      "src": "/assets/btc-history/refined/security-module.png",
+      "type": "generated",
+      "fit": "contain"
+    },
+    "180": {
+      "registry": "complete",
+      "id": "logo",
+      "src": "/assets/btc-history/complete/180.png",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_Logo.png"
+    },
+    "181": {
+      "registry": "complete",
+      "id": "wikileaks",
+      "src": "/assets/btc-history/complete/181-portrait.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Julian_Assange_cropped_(Norway,_March_2010).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "182": {
+      "registry": "complete",
+      "id": "hodl",
+      "src": "/assets/btc-history/complete/182.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "183": {
+      "registry": "complete",
+      "id": "lightning-torch",
+      "src": "/assets/btc-history/complete/183.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "184": {
+      "registry": "complete",
+      "id": "hongkong",
+      "src": "/assets/btc-history/complete/184.jpg",
+      "type": "photo",
+      "fit": "cover",
+      "position": "center",
+      "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Skyline_Panorama_-_Dec_2008.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "185": {
+      "registry": "complete",
+      "id": "2x",
+      "src": "/assets/btc-history/complete/185.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    },
+    "186": {
+      "registry": "complete",
+      "id": "bip110-split",
+      "src": "/assets/btc-history/approved-v19/bip110-split.jpg",
+      "type": "document",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 866,
+      "page": "https://digitalpress.fra1.cdn.digitaloceanspaces.com/831fftl/2026/02/bip-110-cover-image.png"
+    },
+    "187": {
+      "registry": "complete",
+      "id": "bitcoin-foundation",
+      "src": "/assets/btc-history/complete/187.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "50% 25%",
+      "page": "https://commons.wikimedia.org/wiki/File:Gavin_Andresen_at_2014_Web_Summit.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "188": {
+      "registry": "complete",
+      "id": "lightning-proposal",
+      "src": "/assets/btc-history/approved-v19/lightning-proposal.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "width": 1800,
+      "height": 1335,
+      "page": "https://coincharge.io/wp-content/uploads/2024/05/coin-corner-bolt-card.png"
+    },
+    "189": {
+      "registry": "complete",
+      "id": "bito-futures-etf",
+      "src": "/assets/btc-history/approved-v18/bito-futures-etf.jpg",
+      "type": "photo",
+      "fit": "contain",
+      "position": "center",
+      "page": "https://twitter.com/alpmimar/status/1450465338886434827"
+    },
+    "190": {
+      "registry": "documentary",
+      "id": "a-familiar-wrapper-arrives",
+      "src": "/assets/btc-history/documentary/etf-order-2024.png",
+      "kind": "order",
+      "page": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/pdf/2024-00743.pdf"
+    },
+    "191": {
+      "registry": "complete",
+      "id": "twenty-million",
+      "src": "/assets/btc-history/complete/191.png",
+      "type": "generated",
+      "fit": "contain",
+      "position": "center"
+    }
+  },
+  "variants": {
+    "/assets/btc-history/documentary/whitepaper.png": {
+      "width": 1082,
+      "height": 1400,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1082
+      ]
+    },
+    "/assets/btc-history/pizza.png": {
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1536
+      ]
+    },
+    "/assets/btc-history/approved-v19/coinjoin.jpg": {
+      "width": 1800,
+      "height": 1772,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/documentary/el-salvador-athena-2021.jpg": {
+      "width": 682,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        682
+      ]
+    },
+    "/assets/btc-history/complete/5.png": {
+      "width": 880,
+      "height": 1203,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        880
+      ]
+    },
+    "/assets/btc-history/historical/avalon.jpg": {
+      "width": 1600,
+      "height": 1063,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1600
+      ]
+    },
+    "/assets/btc-history/documentary/trezor-2014.jpg": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1600
+      ]
+    },
+    "/assets/btc-history/approved-v18/who-gets-to-change-the-rules.jpg": {
+      "width": 1800,
+      "height": 1002,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v18/when-an-exchange-fails-users-wait.jpg": {
+      "width": 1800,
+      "height": 767,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/documentary/satoshi-bitcoincom.jpg": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/15.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/16.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/replacements-v15/nls.png": {
+      "width": 1884,
+      "height": 695,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1884
+      ]
+    },
+    "/assets/btc-history/approved-v19/bip-process.jpg": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/pandemic-market-shock.jpg": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/replacements-v15/genesis.jpg": {
+      "width": 1920,
+      "height": 1008,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1920
+      ]
+    },
+    "/assets/btc-history/complete/21.png": {
+      "width": 640,
+      "height": 278,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        640
+      ]
+    },
+    "/assets/btc-history/approved-v18/payments-try-another-layer.jpg": {
+      "width": 1800,
+      "height": 1199,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/23.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/24.jpg": {
+      "width": 1280,
+      "height": 1042,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/approved-v19/issuance-ends.jpg": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/26.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/ctv.jpg": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/28.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/opcat.jpg": {
+      "width": 1800,
+      "height": 1349,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/30.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/wallet.png": {
+      "width": 1774,
+      "height": 887,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1774
+      ]
+    },
+    "/assets/btc-history/complete/32.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/the-debate-over-data-continues.jpg": {
+      "width": 1800,
+      "height": 687,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/34.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/anyprevout.jpg": {
+      "width": 1800,
+      "height": 1800,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/consensus-cleanup.jpg": {
+      "width": 1800,
+      "height": 1800,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v18/p2mr.jpg": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/documentary/ulbricht-laptop-2020.jpg": {
+      "width": 2341,
+      "height": 1566,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        2341
+      ]
+    },
+    "/assets/btc-history/documentary/silk-road-seized-2013.jpg": {
+      "width": 1024,
+      "height": 768,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/102.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/103.jpg": {
+      "width": 1280,
+      "height": 1707,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/104.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/silent-payments.jpg": {
+      "width": 1800,
+      "height": 1201,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/bip324.jpg": {
+      "width": 1800,
+      "height": 1710,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/107.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/108.jpg": {
+      "width": 924,
+      "height": 505,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        924
+      ]
+    },
+    "/assets/btc-history/approved-v18/the-national-experiment-keeps-changing.jpg": {
+      "width": 1800,
+      "height": 1275,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/replacements-v15/market.png": {
+      "width": 1517,
+      "height": 660,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1517
+      ]
+    },
+    "/assets/btc-history/complete/111.jpg": {
+      "width": 617,
+      "height": 680,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        617
+      ]
+    },
+    "/assets/btc-history/complete/112.jpg": {
+      "width": 1024,
+      "height": 768,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/113.jpg": {
+      "width": 1280,
+      "height": 931,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/114.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/terra-reserves.jpg": {
+      "width": 1800,
+      "height": 1125,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/116.jpg": {
+      "width": 1280,
+      "height": 754,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/117.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/in-kind-etps.jpg": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/historical/gpu.jpg": {
+      "width": 3264,
+      "height": 2176,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        3264
+      ]
+    },
+    "/assets/btc-history/complete/120.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/historical/icarus.jpg": {
+      "width": 1600,
+      "height": 1200,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1600
+      ]
+    },
+    "/assets/btc-history/avalon-a10-2019.jpg": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1920
+      ]
+    },
+    "/assets/btc-history/refined/mining-container.png": {
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1536
+      ]
+    },
+    "/assets/btc-history/refined/electricity-meter.png": {
+      "width": 1312,
+      "height": 1199,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1312
+      ]
+    },
+    "/assets/btc-history/complete/125.png": {
+      "width": 405,
+      "height": 226,
+      "widths": [
+        120,
+        180,
+        240,
+        405
+      ]
+    },
+    "/assets/btc-history/approved-v19/bip32.jpg": {
+      "width": 1800,
+      "height": 1104,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/bip39.jpg": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/optin-rbf.jpg": {
+      "width": 1726,
+      "height": 1800,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1726
+      ]
+    },
+    "/assets/btc-history/approved-v18/psbt.jpg": {
+      "width": 1800,
+      "height": 1550,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/miniscript.jpg": {
+      "width": 1800,
+      "height": 1477,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/131.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/132.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/133.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/pilot/the-fourth-halving.png": {
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1536
+      ]
+    },
+    "/assets/btc-history/complete/135.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/pilot/a-national-experiment-begins.png": {
+      "width": 1448,
+      "height": 1086,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1448
+      ]
+    },
+    "/assets/btc-history/approved-v18/btcpay.jpg": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/138.jpg": {
+      "width": 665,
+      "height": 665,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        665
+      ]
+    },
+    "/assets/btc-history/complete/139.jpg": {
+      "width": 1280,
+      "height": 960,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/140.jpg": {
+      "width": 1152,
+      "height": 640,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1152
+      ]
+    },
+    "/assets/btc-history/complete/141.jpg": {
+      "width": 1280,
+      "height": 853,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/142.jpg": {
+      "width": 1280,
+      "height": 786,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/143.jpg": {
+      "width": 1280,
+      "height": 617,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/144.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/145.jpg": {
+      "width": 1280,
+      "height": 2585,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/146.jpg": {
+      "width": 1280,
+      "height": 853,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/147.jpg": {
+      "width": 1280,
+      "height": 947,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/148.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/149.jpg": {
+      "width": 600,
+      "height": 302,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        600
+      ]
+    },
+    "/assets/btc-history/complete/150.jpg": {
+      "width": 1280,
+      "height": 883,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/151.jpg": {
+      "width": 1280,
+      "height": 723,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/152.jpg": {
+      "width": 1280,
+      "height": 851,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/153.jpg": {
+      "width": 244,
+      "height": 326,
+      "widths": [
+        120,
+        180,
+        244
+      ]
+    },
+    "/assets/btc-history/complete/154.jpg": {
+      "width": 1280,
+      "height": 853,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/155.jpg": {
+      "width": 1280,
+      "height": 960,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/156-wide.jpg": {
+      "width": 1280,
+      "height": 715,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/approved-v19/a-government-creates-a-reserve-policy.jpg": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/brazil-s-framework-reaches-supervision.jpg": {
+      "width": 1800,
+      "height": 1208,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/159.jpg": {
+      "width": 1280,
+      "height": 853,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/160.jpg": {
+      "width": 1280,
+      "height": 1318,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/approved-v19/europe-s-longest-transition-ends.jpg": {
+      "width": 1800,
+      "height": 1202,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/clarity-cloture.jpg": {
+      "width": 1800,
+      "height": 1176,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/pilot/cpu.png": {
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1536
+      ]
+    },
+    "/assets/btc-history/complete/164.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/165.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/two-versions-disagree.jpg": {
+      "width": 1800,
+      "height": 1800,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/167.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/168.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/169.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/170.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/171.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/172.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/173.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/174.jpg": {
+      "width": 1280,
+      "height": 853,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/approved-v19/an-account-balance-is-a-promise.jpg": {
+      "width": 1800,
+      "height": 1291,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v19/a-decade-later-repayment-begins.jpg": {
+      "width": 1800,
+      "height": 1224,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/177.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/wallet-migration-bug.jpg": {
+      "width": 1800,
+      "height": 1406,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/refined/security-module.png": {
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1536
+      ]
+    },
+    "/assets/btc-history/complete/180.png": {
+      "width": 1280,
+      "height": 1280,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/181-portrait.jpg": {
+      "width": 586,
+      "height": 587,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        586
+      ]
+    },
+    "/assets/btc-history/complete/182.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/183.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/complete/184.jpg": {
+      "width": 1280,
+      "height": 212,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/complete/185.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    },
+    "/assets/btc-history/approved-v19/bip110-split.jpg": {
+      "width": 1800,
+      "height": 866,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/complete/187.jpg": {
+      "width": 1280,
+      "height": 1923,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1280
+      ]
+    },
+    "/assets/btc-history/approved-v19/lightning-proposal.jpg": {
+      "width": 1800,
+      "height": 1335,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/approved-v18/bito-futures-etf.jpg": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        960,
+        1440,
+        1800
+      ]
+    },
+    "/assets/btc-history/documentary/etf-order-2024.png": {
+      "width": 1082,
+      "height": 1400,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1082
+      ]
+    },
+    "/assets/btc-history/complete/191.png": {
+      "width": 1024,
+      "height": 688,
+      "widths": [
+        120,
+        180,
+        240,
+        360,
+        480,
+        720,
+        1024
+      ]
+    }
+  }
+}

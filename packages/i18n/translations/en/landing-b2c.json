@@ -140,10 +140,6 @@
   "faq": {
     "header": "Before you decide."
   },
-  "nav": {
-    "ctaDesktop": "Join Waitlist",
-    "ctaMobile": "Join the Waitlist"
-  },
   "cookie": {
     "consent": "We use cookies for analytics.",
     "accept": "Accept",
@@ -165,27 +161,21 @@
     }
   },
   "footer": {
-    "tagline": "Your money deserves an explanation.",
+    "tagline": "Money works better when it has a job.",
     "nav": {
       "forYou": "For You",
-      "forBusiness": "For Business",
+      "market": "Market",
+      "btcHistory": "BTC History",
       "moneyTools": "Money Tools",
-      "adelaideDaily": "Adelaide Market",
+      "learn": "Real Talk",
       "about": "About",
       "help": "Help",
-      "strategies": "Strategies",
       "protocols": "Protocols"
     },
     "disclosures": {
       "general": "This content is for educational purposes only and does not constitute investment advice, financial advice, or any other type of advice. Past performance is not indicative of future results. Any historical data or simulations are hypothetical and not guarantees.",
-      "crypto": "The value of crypto-assets may fluctuate. You may lose some or all of your money. Crypto-assets are not covered by deposit guarantee schemes.",
       "ai": "Certain content on this platform, including market analysis and educational materials, is generated or assisted by artificial intelligence. AI-generated content may contain errors or limitations. Users should verify information independently before making financial decisions.",
-      "micaArticle7": "This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.",
-      "cvm": "",
-      "bcb": "",
-      "us": "diBoaS is a non-custodial interface providing access to decentralized finance protocols. diBoaS is not registered with the SEC, CFTC, FinCEN, or any state regulatory agency. US regulatory treatment of DeFi is evolving. You are responsible for determining whether your use of this interface complies with applicable laws.",
-      "marketAnalysis": "Forward-looking figures reflect only the author's opinion, based on information available at the time and believed to be reliable.",
-      "closing": "You decide what's best for your situation."
+      "marketAnalysis": "Forward-looking figures reflect only the author's opinion, based on information available at the time and believed to be reliable."
     },
     "copyright": "© 2026 diBoaS. All rights reserved."
   },
@@ -203,9 +193,7 @@
   "draper": {
     "hero": {
       "headline": "Money works better when it has a job.",
-      "subtitle": "A reserve. A plan. A future you can point to.\n\nChoose what this money is for. See the path. Stay in control.",
-      "cta": "Show me how",
-      "ctaSecondary": "See the path"
+      "subtitle": "A reserve. A plan. A future you can point to.\n\nChoose what this money is for. See the path. Stay in control."
     },
     "neverHold": {
       "header": "Your wallet. Your call.",

@@ -27,8 +27,9 @@ import { describe, expect, it } from 'vitest';
  * passed. Every rule above is local to the reading file or the declared family.
  *
  * It is a RATCHET: the keys unread when it was built are listed in
- * `catalogueReachability.baseline.json`, to be classified and deleted (register 5.808; the
- * `footer.*` disclosures are Legal's to retire, and `common.errors.*` are unread because the error
+ * `catalogueReachability.baseline.json`, to be classified and deleted (register 5.808; the unread
+ * `about.footer.*` and `landing-b2b.footer.*` notice copies were deleted by P19 B3, after the
+ * founder's two-paragraph ruling, DR-2026-12-16; `common.errors.*` are unread because the error
  * fallbacks render hard-coded English — a defect to wire, not keys to delete). A key unread and
  * NOT listed fails; a listed key that is read again, or deleted, fails too: the list only shrinks.
  */
@@ -91,6 +92,44 @@ const INJECTED: ReadonlyArray<{ file: string; namespaces: readonly string[] }> =
   {
     file: 'apps/web/src/components/WaitingList/hooks/useWaitlistForm.ts',
     namespaces: ['waitlist'],
+  },
+  // btc-history (plan P18): the page's components read interface keys through `text.t`, which
+  // useBtcText scopes to btc-history-ui; story and image keys are full ids built in lib/btc-history/keys.ts.
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/ArchiveDialog.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Carousel.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/ImageCredit.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/IssuanceExplorer.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/PeriodNavigation.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Ruler.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/StoryDialog.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/Timeline.tsx',
+    namespaces: ['btc-history-ui'],
+  },
+  {
+    file: 'apps/web/src/components/Pages/BtcHistory/useBtcText.ts',
+    namespaces: ['btc-history-ui'],
   },
 ];
 

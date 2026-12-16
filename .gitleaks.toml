@@ -45,7 +45,7 @@ regexes = [
   '''192\.168\.1\.(100|1)''',
 
   # i18n translation keys + static-page-key strings — namespace lookups in the
-  # react-intl catalog like 'landing-b2c.footer.nav.adelaideDaily', or static
+  # react-intl catalog like 'landing-b2c.footer.nav.market', or static
   # page identifiers like 'rewards/campaigns'. Flagged as generic-api-key
   # because the variable they land in is named `labelKey`/`disclaimerKey`/
   # `pageKey`/`B2C_DISCLAIMER_KEY`. Pattern: must start with a lowercase

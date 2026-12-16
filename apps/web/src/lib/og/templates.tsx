@@ -45,7 +45,9 @@ export type OGPageType =
   // Learn redesign Phase 1 (2026-07-15) — shared OG for /learn + all talk
   // pages. Bespoke per-talk art from the generated asset system is a later
   // CMO iteration; one honest shared template beats seven defaults.
-  | 'learn';
+  | 'learn'
+  // btc-history (plan P18, D-A11): /learn/bitcoin-history, "Bitcoin: The Human Story".
+  | 'learn-bitcoin-history';
 
 interface OGTemplateConfig {
   title: string;
@@ -208,6 +210,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
     title: 'Real Talk',
     subtitle: 'Honest talks about money, made plain.',
     badge: 'Real Talk',
+    theme: 'teal',
+  },
+  'learn-bitcoin-history': {
+    title: 'Bitcoin: The Human Story',
+    subtitle: 'An independent interactive story. No price predictions. No taking sides.',
+    badge: 'Learn',
     theme: 'teal',
   },
 };
@@ -377,5 +385,6 @@ export function isValidPageType(page: string): page is OGPageType {
     // the default template. The PAGE_CONFIGS<->validator drift guard test now
     // fails loudly on this class of miss.
     'learn',
+    'learn-bitcoin-history',
   ].includes(page);
 }

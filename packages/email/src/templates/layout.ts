@@ -1,18 +1,16 @@
 import { BRAND } from '../config';
 
 /**
- * Locale-specific regulatory disclaimers.
- * Mirrors the MinimalFooter pattern from the web app.
+ * Locale-specific risk lines at the foot of every email.
  *
- * CLO Board compliance:
- * - pt-BR: CVM Resolution 88 (3 warnings) + BCB regulation
- * - de: MiCA (EU Markets in Crypto-Assets Regulation)
- * - es: General financial services disclaimer
- * - en: US SEC/FINRA standard disclaimer
+ * pt-BR says only that investing carries risk and past returns are no guarantee. Its line saying
+ * the services are regulated by Brazil's securities regulator and central bank was removed by the
+ * founder as owner of Legal (2026-12-16, register 5.1129): no authorisation supports it, and the
+ * website no longer carries the notice that said the opposite. `emailRegulatorClaim.test.ts`
+ * fails if any email claims regulation again.
  */
 const REGULATORY_DISCLAIMERS: Record<string, string> = {
-  'pt-BR':
-    'Investimentos envolvem riscos. Rentabilidade passada não garante rentabilidade futura. Serviços regulados conforme CVM e BCB.',
+  'pt-BR': 'Investimentos envolvem riscos. Rentabilidade passada não garante rentabilidade futura.',
   de: 'Investitionen sind mit Risiken verbunden. Vergangene Renditen garantieren keine zukünftigen Ergebnisse. Krypto-Assets unterliegen der MiCA-Verordnung (EU) 2023/1114.',
   es: 'Las inversiones implican riesgos. El rendimiento pasado no garantiza resultados futuros.',
   en: 'Investments involve risk. Past performance does not guarantee future results. Not FDIC insured.',

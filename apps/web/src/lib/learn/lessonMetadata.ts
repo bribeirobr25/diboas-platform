@@ -22,7 +22,7 @@ const SITE_URL = SEO_DEFAULTS.siteUrl;
 // to every page title — we hand back the bare localized title so the
 // template renders `Foo | diBoaS`, not `Foo | diBoaS | diBoaS`.
 
-interface LearnSeoFields {
+export interface LearnSeoFields {
   title?: string;
   description?: string;
   ogTitle?: string;
@@ -43,7 +43,7 @@ function buildAlternates(path: string, currentLocale: SupportedLocale) {
   };
 }
 
-function buildLearnMetadata(args: {
+export function buildLearnMetadata(args: {
   locale: SupportedLocale;
   path: string;
   ogImagePath: string;

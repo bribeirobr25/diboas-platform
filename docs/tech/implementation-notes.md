@@ -14,7 +14,7 @@
 
 - **Bundle optimization:** `experimental.optimizePackageImports` for 14 packages in `next.config.js` (Turbopack-aware tree-shaking).
 - **Bundler:** `next build` uses Turbopack by default in Next.js 16 (do not pass `--webpack` — silently drops middleware, see B1 audit fix). The webpack `splitChunks` config + `WebpackPerformancePlugin` were removed in F1 audit (2026-05-08) — they were dead code under Turbopack. Restore from git history if you ever flip back to webpack mode.
-- **Prefetch hygiene (W7 audit/2026-05-08):** Secondary `<LocaleLink>` / `<Link>` to other top-level routes use `prefetch={false}` to avoid the "preloaded but not used" browser warning. The pattern is: high-intent CTAs (waitlist, brand-logo home; the "Try Practice" CTA is an external link) prefetch by default; secondary nav (Business / Adelaide Market / Learn / About) and exploratory cards (LessonRoadmap active card → lesson page) opt out. Trade: marginally slower navigation on those clicks; gain: clean console + ~2.5KB less wasted bandwidth per page.
+- **Prefetch hygiene (W7 audit/2026-05-08):** Secondary `<LocaleLink>` / `<Link>` to other top-level routes use `prefetch={false}` to avoid the "preloaded but not used" browser warning. The pattern is: high-intent CTAs (the business waitlist, brand-logo home; the "App" button is an external link) prefetch by default; secondary nav (Market / BTC History / Real Talk / Money Tools / About, P19) and exploratory cards (LessonRoadmap active card → lesson page) opt out. Trade: marginally slower navigation on those clicks; gain: clean console + ~2.5KB less wasted bandwidth per page.
 - **Color contrast (W2 audit/2026-05-08):** All clickable brand-colored text uses `--text-brand-accessible` (teal-700, 4.85:1 on white) NOT `--color-teal-600`. Success-tinted text uses `--text-success-accessible` (emerald-700, 5.53:1) NOT `--color-emerald-600`. Muted-on-light text uses `--color-slate-600` (7.55:1) NOT `--color-slate-400` (2.56:1, fails AA). Muted-on-dark uses `--color-text-on-dark-muted` at 0.95 alpha (was 0.85). Verified across 263 axe runs (static + `:hover` + `:focus-visible` + `:disabled` + mobile + demo flow), 0 violations.
 - **Analytics deferral:** GA4 `afterInteractive`, PostHog consent-gated lazy init, web-vitals dynamic `import()` with sample rate. (See also `CLAUDE.md` § Monitoring for the live invariants.)
 - **Carousel CTA navigation + fire-and-forget handlers (PERF-1/2026-06-07):** In `AppFeaturesCarouselFactory.tsx` the CTA is owned by the variant's native `<Link>` (internal) / `<a target="_blank" rel="noopener noreferrer">` (external) — the factory's `onCTAClick` handler **only records analytics; it must NOT call `window.location.href` / `window.open`** (that double-navigated: a hard reload over the `<Link>`'s SPA push, or a second tab over `<a target="_blank">`). All four factory handlers (`onNavigate`/`onSlideChange`/`onCTAClick`/`onPlayPause`) are fire-and-forget — `void analyticsService.trackEvent(...).catch(() => {})`, never `async`/`await` — so carousel interaction never blocks on the analytics round-trip. Note: the live B2C/B2B "How It Works" carousels (`B2C_HOW_IT_WORKS_CONFIG`, `B2B_HOW_IT_WORKS_CONFIG`) intentionally define cards **without** `ctaText`/`ctaHref`, so no CTA renders there — the CTA path is exercised only by the `default` config (Storybook). Also (RC-5): `useCarousel`'s unmount effect clears the transition `timerRef` (`timerRef.current?.clear()`) — `goToSlide` reassigns it per navigation and the `CleanupManager` doesn't own it, so without the clear an in-flight transition timer could `setIsTransitioning` after unmount.
@@ -793,6 +793,33 @@ pinned by a test that was watched failing.
   (`5.363`/`GATE-BOUND-1`).
 - **Run `pnpm market:simulate-next-week` AFTER committing**, not before: its dirty-tree guard refuses
   an ambiguous rollback while `data/market/` is modified.
+- **The simulator places next week on the run's own clock, and a killed run is undone only on
+  `--recover`** (`5.1094`, 2026-12-04). A collecting scenario puts next week's ETF data at
+  `etfSnapshotAnchor(clock)` (`lib/etf-flows.mjs`, the one rule `run.mjs` also calls), never the
+  ledger's last week plus seven days: with real refused weeks above the ledger that re-played a week the
+  run had already attempted, and scenario E went red on a correct pipeline. Do not regress: (1) one
+  Friday rule for the run and the simulator, no copy of it in either; (2) scenario E works out its
+  expected week itself (`expectedEtfWeek`), so a wrong shared rule cannot pass its own check; (3) a week
+  the ledger already holds is not collected again and the scenario goes on, as the real run does (a
+  complete record: nothing to do; an incomplete one: refused, exit 21); only a state a scenario cannot
+  rehearse (a week before the last real one, or E's refused pull on a week already held) is a setup
+  error (exit 3, NOT RUN), never a red scenario; (4) the arguments are checked before anything is
+  touched (exit 2), and a start on market data that is not clean touches nothing (exit 6); (5) the
+  lock, in this worktree's git folder (`git rev-parse --git-path simulate-next-week.lock`), is taken
+  before any change and removed only when the tree is clean again; a run counts as in progress only
+  while its pid is alive AND its command is the simulator (the lock outlives a reboot, and a pid is
+  reused); a dead run's lock blocks the next start until `--recover` rewrites the listed files from
+  HEAD, so an edit made after a crash is never overwritten unasked, and recovery removes only the files
+  a run creates (`isRunCreated`), stopping on any other new file; (6) the SIGINT listener lives inside
+  `main()` only and stays until the restore is done; only a child killed by SIGINT stops the loop so
+  the `finally` restores at once (exit 130), while a child killed any other way, such as its output
+  over the buffer, is a failed scenario (a long failing diff once read as an interruption); `main()`
+  is synchronous, so a Ctrl-C while no child step runs, or a SIGINT to the parent alone, is never seen
+  and the run goes on to its normal end; (7) a test that runs
+  the simulator as a child gives it a `GIT_DIR` that names no repository, so a regression that lets it
+  past the arguments stops at its first git call: without that, a broken argument check ran every
+  scenario under the test's time limit and left the data changed. Guard:
+  `src/lib/market/__tests__/simulateNextWeek.test.ts`; gate `SIM-PARITY-1`.
 - **An evidence ORIGIN is looked up, never typed** (Block A, 2026-09-24). `originOf(SOURCE, subject)`
   reads an exhaustive `Record<EvidenceSourceId, Record<EvidenceSubject, …>>` where every entry states
   its BASIS. **Do not reintroduce an origin literal in an adapter** and do not add a default — a
@@ -1331,3 +1358,40 @@ pinned by a test that was watched failing.
 - **The in-memory store** holds at most 10,000 keys: expired keys first, then the oldest.
 - **Only `rateLimiter.ts` imports the Upstash packages,** with inline options at every construction. Guard: RL-TIMEOUT-1 (`rateLimiterTimeout.test.ts`, `rateLimitPrivacy.test.ts`, `WaitlistApplicationService.test.ts`).
 - **The browser Sentry SDK does not buffer:** a tunnel 429 drops envelopes until `Retry-After`, and stops a Session Replay for the page session.
+
+## btc-history on diBoaS (`/learn/bitcoin-history`, plan P18, 2026-12-15 — do not regress)
+
+"Bitcoin: The Human Story" is btc-history's interactive timeline, ported into the web app. btc-history stays the
+author of its content; diBoaS owns the code (founder decisions `DR-2026-11-25-btc-history-port-founder-decisions`,
+architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
+
+- **Content arrives only through `apps/web/scripts/btc-history/sync.mjs`** from a btc-history checkout whose
+  `npm run check` passes: the 12 catalogues (`btc-history-{ui,stories,images}` ×4), `lib/btc-history/data/`, and
+  the WebP files under `public/assets/btc-history/`, each hashed into `data/SOURCE.json`. Never edit them here; the
+  sync commit names `btc-history@<sha>` (gate BTC-SYNC-1). The interface texts diBoaS does not show (`LEFT_OUT_UI_KEYS`) are left out of
+  the copy so the reachability ratchet stays exact: five only btc-history's standalone site reads, and what the founder
+  removed from the diBoaS page on 2026-12-15 (plan P18 §14: the record-boundary bar, the caption bar, the bar under the
+  ruler with its pause and browse buttons, the dialog's image-type label and date-precision line), listed as whole
+  groups where a group went. The founder ruled the dialog's "AI generated" credit line sufficient AI disclosure; none
+  of these comes back without the founder. The data folder
+  is in `.prettierignore`: formatting it would break the recorded hashes (and `prettier --write` run from `apps/web`
+  does not read the root ignore file: format named files only). The sync drops every WebP's EXIF and XMP chunks
+  (`apps/web/scripts/btc-history/webp.mjs`): the agencies' photos carry names, contacts and camera serials.
+- **The styles are one scoped CSS Module,** generated once by `apps/web/scripts/btc-history/scope-css.mjs` (BTC-SCOPE-1):
+  every selector starts with `.root`; btc-history's colours and type scale stay literals (founder decision 7, a
+  page-only exception to the token rule); fonts are diBoaS's; the stage height and scroll targets take
+  `--nav-height` for the fixed header. The archive row's title is a `<span class="archive-row-title">`, not an `<h3>`
+  (a heading inside a `<button>` is invalid); the generator restyles it with no visual change.
+- **History writes never pass Next's state back** (`lib/btc-history/history.ts`): a write without a URL keeps the
+  address and skips Next's router update. A shared `#story-` link opens without adding an entry and closes in place;
+  a story the page opened closes with Back. The first render has nothing open; the fragment applies after hydration.
+  **On an entry Next has not marked** (`history.state` without `__NA`, e.g. after the skip link) the page writes once
+  and pushes nothing (`managedByNext`): Next copies `__NA` only from the current entry and reloads the page on Back
+  to an entry without it. The tab title is restored only while it still shows the story's title (after a client
+  navigation the next page owns it), and the dialog cleanup swallows the `close` event it causes itself.
+- **Image `sizes` are measured, not guessed:** after any change to the files in `apps/web/scripts/btc-history/fingerprint.mjs`
+  rebuild, `next start`, and run `node apps/web/scripts/btc-history/measure-image-sizes.mjs`; `images.test.ts` fails
+  on a stale fingerprint.
+- **Bundle budget:** the page's catalogues are lazy client chunks (the i18n loader's template import), which raised
+  `check:budget`'s total to 5250 KB; the first-load cost is guarded by BTC-JOURNEY-1's per-language document budget.
+- Gates: BTC-SYNC-1, BTC-SCOPE-1, BTC-INVARIANTS-1, BTC-JOURNEY-1 (`engineering-gates.md`).

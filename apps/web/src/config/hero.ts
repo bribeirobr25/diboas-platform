@@ -20,6 +20,8 @@ export interface HeroContent {
   readonly ctaText: string;
   readonly ctaHref: string;
   readonly ctaTarget?: '_blank' | '_self';
+  /** One line under the CTA — used by the `cinematic` variant (i18n key). */
+  readonly ctaNote?: string;
   /** Mono eyebrow/kicker — used by the `cinematic` variant (i18n key). */
   readonly eyebrow?: string;
   /** Optional secondary CTA — used by the `cinematic` variant (i18n keys/href). */
