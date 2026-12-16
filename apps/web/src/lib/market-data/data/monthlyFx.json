@@ -1014,6 +1014,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 1.1163,
         "closeLocalPerUsd": 0.895817
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 1.0868,
+        "closeLocalPerUsd": 0.920132
       }
     ]
   },
@@ -2032,6 +2037,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 1.3398,
         "closeLocalPerUsd": 0.74638
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 1.3024,
+        "closeLocalPerUsd": 0.767813
       }
     ]
   },
@@ -3050,6 +3060,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 0.7038,
         "closeLocalPerUsd": 1.420858
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 0.6605,
+        "closeLocalPerUsd": 1.514005
       }
     ]
   },
@@ -4068,6 +4083,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 0.00635,
         "closeLocalPerUsd": 157.47
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 0.00626,
+        "closeLocalPerUsd": 159.74
       }
     ]
   },
@@ -5086,6 +5106,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 1.215067,
         "closeLocalPerUsd": 0.823
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 1.186944,
+        "closeLocalPerUsd": 0.8425
       }
     ]
   },
@@ -6104,6 +6129,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 0.716486,
         "closeLocalPerUsd": 1.3957
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 0.699937,
+        "closeLocalPerUsd": 1.4287
       }
     ]
   },
@@ -7122,6 +7152,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 0.053208,
         "closeLocalPerUsd": 18.7942
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 0.050692,
+        "closeLocalPerUsd": 19.727
       }
     ]
   },
@@ -8140,6 +8175,11 @@
         "ym": "2026-10-01",
         "closeUsdPerLocal": 0.184325,
         "closeLocalPerUsd": 5.4252
+      },
+      {
+        "ym": "2026-11-01",
+        "closeUsdPerLocal": 0.179614,
+        "closeLocalPerUsd": 5.5675
       }
     ]
   },
