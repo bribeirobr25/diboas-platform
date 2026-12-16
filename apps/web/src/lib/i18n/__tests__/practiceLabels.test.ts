@@ -1,9 +1,12 @@
 /**
- * ⛑ RETIRED-SURFACES-1 guard 5 · the Practice labels (plan P13, D4).
+ * ⛑ RETIRED-SURFACES-1 guard 5 · the labels that open the Practice app (plan P13, D4; P19 B1).
  *
- * `common.navigation.tryPractice` replaces the demo's two keys; the landing tool CTA's key is
- * `toolCtas.practice`; the English wedge says "Try it in Practice". "Practice" is the public
- * name, untranslated in all four locales (CLAUDE.md, F-R4).
+ * The website's header button says "App" in all four locales (founder, 2026-12-16:
+ * DR-2026-12-16-site-header-home-footer-founder-decisions answer 2, which narrows F-R4 for the
+ * website's header and hero buttons). Its key `common.navigation.app` replaced
+ * `common.navigation.tryPractice`, which replaced the demo's two keys. Everywhere else
+ * "Practice" stays the public name: the landing tool CTA's key is `toolCtas.practice`, and the
+ * English wedge says "Try it in Practice".
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,12 +21,15 @@ const read = (locale: string, file: string): Record<string, unknown> =>
 const at = (obj: Record<string, unknown>, path: string): unknown =>
   path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], obj);
 
-describe('the Practice labels (P13 · D4)', () => {
-  it.each(LOCALES)('should label the navigation CTA with Practice in %s', (locale) => {
+describe('the labels that open Practice (P13 · D4 · P19 B1)', () => {
+  it.each(LOCALES)('should label the navigation CTA "App" in %s', (locale) => {
     const common = read(locale, 'common.json');
-    const label = at(common, 'navigation.tryPractice');
-    expect(typeof label).toBe('string');
-    expect(label as string).toMatch(/Practice/);
+    expect(at(common, 'navigation.app')).toBe('App');
+    expect(at(common, 'navigation.tryPractice')).toBeUndefined();
+    // The header's retired link labels (P19 B1) stay retired in every locale.
+    expect(at(common, 'navigation.landing.adelaideDaily')).toBeUndefined();
+    expect(at(common, 'navigation.landing.market')).toBeTruthy();
+    expect(at(common, 'navigation.landing.btcHistory')).toBeTruthy();
     expect(at(common, 'navigation.landing.tryDemo')).toBeUndefined();
     expect(at(common, 'navigation.actions.demo')).toBeUndefined();
   });

@@ -185,10 +185,6 @@ a:focus-visible {
   @apply flex items-center;
 }
 
-.brand-logo img {
-  @apply rounded-full;
-}
-
 .brand-image {
   @apply w-8 h-8;
 }
@@ -1255,8 +1251,8 @@ a:focus-visible {
    * 3.57:1 on slate-50 nav bg — fails AA when forced via :hover or
    * :focus-visible. teal-700 is 4.85:1. */
   @apply px-4 py-2 text-sm font-medium text-slate-600 hover:text-teal-700 rounded-lg transition-colors;
-  /* A link label never breaks onto two lines (P13 review: with the longer "Try Practice"
-     labels, de/es/pt-BR links wrapped between 1024px and 1150px). */
+  /* A link label never breaks onto two lines (P13 review). Fit at 768–1440px in every locale is
+     asserted by tests/e2e/siteHeader.spec.ts (P19), not by a number kept here. */
   white-space: nowrap;
 }
 
@@ -1272,23 +1268,10 @@ a:focus-visible {
   margin-inline: var(--spacing-xs);
 }
 
-/* P13 (2026-11-19): the "Try Practice" labels are longer than the demo's were ("Practice
-   ausprobieren", "Experimente o Practice"). The logo keeps its full width (it used to shrink
-   under the CTA); below the md breakpoint (phones and small tablets) the CTA is a size smaller
-   and, on the narrowest screens (320px), wraps onto two balanced lines inside its 44px pill
-   instead of covering the logo. */
+/* The logo keeps its full width beside the phone CTA (P13, 2026-11-19). The two-line phone
+   CTA rules P13 added for the long "Try Practice" labels went with the "App" label (P19 B1). */
 .minimal-navigation-content > .brand-logo {
   flex-shrink: 0;
-}
-.minimal-nav-mobile-center .minimal-nav-cta.minimal-nav-cta {
-  padding-inline: var(--spacing-md-minus);
-  line-height: var(--line-height-tight);
-  white-space: normal;
-  text-wrap: balance;
-  text-align: center;
-}
-.minimal-nav-mobile-center .minimal-nav-cta .btn-content {
-  font-size: var(--font-size-xs-plus);
 }
 
 /* Language Switcher — visible in nav bar on desktop only, after CTA */
@@ -1316,27 +1299,6 @@ a:focus-visible {
 .minimal-nav-cta.btn-base,
 .minimal-nav-cta .btn-content {
   font-size: var(--font-size-sm);
-}
-
-/* P13 review (2026-11-19), placed after the base nav rules so it wins on order: from the md
-   breakpoint up to 1279px the desktop bar is tight in
-   de, es and pt-BR. Below 1280px the links and the CTA take less room, so everything fits on
-   one line (measured 1024–1280px in all four locales: at least 12px between the groups). */
-@media (max-width: 1279px) {
-  .minimal-nav-link {
-    padding-left: var(--spacing-xs-plus);
-    padding-right: var(--spacing-xs-plus);
-  }
-  .minimal-nav-cta-desktop,
-  .minimal-nav-lang-desktop {
-    margin-left: var(--spacing-sm);
-  }
-  .minimal-nav-cta-desktop .minimal-nav-cta.minimal-nav-cta {
-    padding-inline: var(--spacing-md-minus);
-  }
-  .minimal-nav-cta-desktop .minimal-nav-cta .btn-content {
-    font-size: var(--font-size-xs-plus);
-  }
 }
 
 /* Mobile Hamburger Button */
@@ -1636,33 +1598,47 @@ a:focus-visible {
   display: none;
 }
 
-/* Try Practice — coastal-style filled gold pill. Double class beats the
-   @diboas/ui .btn-primary variant without !important. Ink-on-gold ≈ 8:1. */
+/* App button (P19 B1, 2026-12-16) — the hero button's teal, not the old gold. Over a dark hero
+   it is the hero's own --brand-primary with ink text (6.8:1). On the solid nav and over a light
+   hero it is --brand-primary-dark, so the pill keeps 3:1 against the light bar (3.58:1) with
+   ink text at 4.54:1. Double class beats the @diboas/ui .btn-primary variant without !important. */
 .minimal-nav-cta.minimal-nav-cta {
-  background: var(--cta-gold);
+  background: var(--brand-primary-dark);
   color: var(--accent-ink);
-  border: 1px solid var(--cta-gold);
+  border: 1px solid var(--brand-primary-dark);
   border-radius: 999px;
-  box-shadow: 0 8px 28px rgba(232, 161, 75, 0.3);
   transition:
     background 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease,
+    border-color 0.25s ease,
     transform 0.25s ease;
 }
-.minimal-nav-cta.minimal-nav-cta:hover {
-  background: var(--cta-gold-hover);
-  border-color: var(--cta-gold-hover);
-  box-shadow: 0 12px 36px rgba(232, 161, 75, 0.45);
+.minimal-navigation-bar.nav-transparent:not(.nav-transparent--on-light)
+  .minimal-nav-cta.minimal-nav-cta {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+.minimal-nav-cta.minimal-nav-cta:hover,
+.minimal-navigation-bar.nav-transparent:not(.nav-transparent--on-light)
+  .minimal-nav-cta.minimal-nav-cta:hover {
+  background: var(--brand-primary-dark);
+  border-color: var(--accent-ink);
   transform: translateY(-1px);
 }
+/* Focus: an ink ring with a white halo, so it reads on the light bar and on any hero photo
+   (the global blue ring measured 1.2:1 against the home photo, P19 audit). */
+.minimal-nav-cta.minimal-nav-cta:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent-ink);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: 0 0 0 calc(var(--focus-ring-width) * 3) var(--color-white);
+}
 
-/* Language switcher trigger — matching gold outline pill (nav desktop only).
-   Resting colour uses the AA-safe darker gold so it passes on the light/solid
-   nav; over a dark hero it brightens to the CTA gold. Hover fills gold. */
+/* Language switcher trigger — a neutral pill, never gold (P19 B1). On the solid nav: an outline
+   (slate-500, 3:1 or more on the light bar). Over a hero photo it carries its own opaque fill,
+   so its text never depends on the photo behind it (white text measured 1.95:1 over the home
+   sky, P19 audit): ink with white text over a dark hero, white with slate text over a light one. */
 .minimal-nav-lang-desktop button[aria-haspopup='true'] {
-  border: 1px solid var(--text-gold-accessible);
-  color: var(--text-gold-accessible);
+  border: 1px solid var(--color-slate-500);
+  color: var(--color-slate-700);
   background: transparent;
   border-radius: 999px;
   transition:
@@ -1670,16 +1646,36 @@ a:focus-visible {
     color 0.25s ease,
     border-color 0.25s ease;
 }
+.minimal-nav-lang-desktop button[aria-haspopup='true']:hover {
+  background: var(--color-slate-100);
+  border-color: var(--color-slate-700);
+  color: var(--color-slate-900);
+}
 .minimal-navigation-bar.nav-transparent:not(.nav-transparent--on-light)
   .minimal-nav-lang-desktop
   button[aria-haspopup='true'] {
-  border-color: var(--cta-gold);
-  color: var(--cta-gold);
+  background: var(--accent-ink);
+  border-color: var(--color-white);
+  color: var(--color-white);
 }
-.minimal-nav-lang-desktop button[aria-haspopup='true']:hover {
-  background: var(--cta-gold);
-  border-color: var(--cta-gold);
+.minimal-navigation-bar.nav-transparent:not(.nav-transparent--on-light)
+  .minimal-nav-lang-desktop
+  button[aria-haspopup='true']:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
   color: var(--accent-ink);
+}
+.minimal-navigation-bar.nav-transparent.nav-transparent--on-light
+  .minimal-nav-lang-desktop
+  button[aria-haspopup='true'] {
+  background: var(--color-white);
+  color: var(--color-slate-800);
+}
+.minimal-navigation-bar.nav-transparent.nav-transparent--on-light
+  .minimal-nav-lang-desktop
+  button[aria-haspopup='true']:hover {
+  background: var(--color-slate-100);
+  color: var(--color-slate-900);
 }
 
 /* Reduced motion — no transition */
