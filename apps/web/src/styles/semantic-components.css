@@ -1251,8 +1251,8 @@ a:focus-visible {
    * 3.57:1 on slate-50 nav bg — fails AA when forced via :hover or
    * :focus-visible. teal-700 is 4.85:1. */
   @apply px-4 py-2 text-sm font-medium text-slate-600 hover:text-teal-700 rounded-lg transition-colors;
-  /* A link label never breaks onto two lines (P13 review; with P19's shorter labels the
-     widest locale, es, keeps 147px between the link and action groups at 1024px). */
+  /* A link label never breaks onto two lines (P13 review). Fit at 768–1440px in every locale is
+     asserted by tests/e2e/siteHeader.spec.ts (P19), not by a number kept here. */
   white-space: nowrap;
 }
 
@@ -1624,10 +1624,18 @@ a:focus-visible {
   border-color: var(--accent-ink);
   transform: translateY(-1px);
 }
+/* Focus: an ink ring with a white halo, so it reads on the light bar and on any hero photo
+   (the global blue ring measured 1.2:1 against the home photo, P19 audit). */
+.minimal-nav-cta.minimal-nav-cta:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent-ink);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: 0 0 0 calc(var(--focus-ring-width) * 3) var(--color-white);
+}
 
-/* Language switcher trigger — a neutral outline pill that takes the nav links' colours:
-   slate on the solid nav and over a light hero (outline slate-500, 3:1 or more on the light
-   bar), white over a dark hero. Hover fills it, never gold (P19 B1). */
+/* Language switcher trigger — a neutral pill, never gold (P19 B1). On the solid nav: an outline
+   (slate-500, 3:1 or more on the light bar). Over a hero photo it carries its own opaque fill,
+   so its text never depends on the photo behind it (white text measured 1.95:1 over the home
+   sky, P19 audit): ink with white text over a dark hero, white with slate text over a light one. */
 .minimal-nav-lang-desktop button[aria-haspopup='true'] {
   border: 1px solid var(--color-slate-500);
   color: var(--color-slate-700);
@@ -1646,6 +1654,7 @@ a:focus-visible {
 .minimal-navigation-bar.nav-transparent:not(.nav-transparent--on-light)
   .minimal-nav-lang-desktop
   button[aria-haspopup='true'] {
+  background: var(--accent-ink);
   border-color: var(--color-white);
   color: var(--color-white);
 }
@@ -1659,7 +1668,14 @@ a:focus-visible {
 .minimal-navigation-bar.nav-transparent.nav-transparent--on-light
   .minimal-nav-lang-desktop
   button[aria-haspopup='true'] {
+  background: var(--color-white);
   color: var(--color-slate-800);
+}
+.minimal-navigation-bar.nav-transparent.nav-transparent--on-light
+  .minimal-nav-lang-desktop
+  button[aria-haspopup='true']:hover {
+  background: var(--color-slate-100);
+  color: var(--color-slate-900);
 }
 
 /* Reduced motion — no transition */

@@ -4,7 +4,7 @@ Goal-driven wealth building platform. Open access and fair opportunities for eve
 
 ## Overview
 
-diBoaS is a pre-launch marketing site with waitlist functionality, the Money Tools and the Real Talk lessons; its "Try Practice" links open the Practice app. Live at [diboas.com](https://diboas.com) in 4 languages.
+diBoaS is a pre-launch marketing site with waitlist functionality, the Money Tools and the Real Talk lessons; its "App" links open the Practice app, which runs on play money. Live at [diboas.com](https://diboas.com) in 4 languages.
 
 **Current phase:** Pre-launch waitlist. Live since March 11, 2026.
 

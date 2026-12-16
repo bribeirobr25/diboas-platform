@@ -26,6 +26,10 @@ describe('the labels that open Practice (P13 · D4 · P19 B1)', () => {
     const common = read(locale, 'common.json');
     expect(at(common, 'navigation.app')).toBe('App');
     expect(at(common, 'navigation.tryPractice')).toBeUndefined();
+    // The header's retired link labels (P19 B1) stay retired in every locale.
+    expect(at(common, 'navigation.landing.adelaideDaily')).toBeUndefined();
+    expect(at(common, 'navigation.landing.market')).toBeTruthy();
+    expect(at(common, 'navigation.landing.btcHistory')).toBeTruthy();
     expect(at(common, 'navigation.landing.tryDemo')).toBeUndefined();
     expect(at(common, 'navigation.actions.demo')).toBeUndefined();
   });
