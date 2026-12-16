@@ -29,10 +29,14 @@ vi.mock('@sentry/nextjs', () => ({
   getReplay: () => (sentry.state.added > 0 ? sentry.replay : undefined),
   replayIntegration: vi.fn(() => ({ name: 'Replay' })),
   captureRouterTransitionStart: vi.fn(),
+  // P15 B1c: the init wraps the fetch transport with the trace-consent filter.
+  makeFetchTransport: vi.fn(),
 }));
 vi.mock('botid/client/core', () => ({ initBotId: vi.fn() }));
 vi.mock('@/components/CookieConsent/consentUtils', () => ({
   hasAnalyticsConsent: () => consent.given,
+  // P15 B1c: read by the trace-consent gate (lib/monitoring/sentryTraceConsent.ts).
+  getStoredConsent: () => null,
 }));
 
 const emit = async (type: 'consent_given' | 'consent_withdrawn') => {

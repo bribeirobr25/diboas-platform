@@ -439,9 +439,9 @@ describe('rateLimiter', () => {
       expect(freshB.success).toBe(true);
     });
 
-    it('checkMonitoringTunnelRateLimit permits a fresh IP with 1000/min headroom', async () => {
+    it('checkMonitoringTunnelRateLimit permits a fresh IP with 1000/min headroom, synchronously', async () => {
       const { checkMonitoringTunnelRateLimit } = await importModule();
-      const r = await checkMonitoringTunnelRateLimit('203.0.113.7');
+      const r = checkMonitoringTunnelRateLimit('203.0.113.7');
       expect(r.success).toBe(true);
       expect(r.limit).toBe(1000);
       expect(r.remaining).toBe(999);

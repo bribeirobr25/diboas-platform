@@ -20,8 +20,9 @@ if (SENTRY_DSN) {
     // @sentry/nextjs build plugin overrides this with the Vercel commit SHA.
     release: process.env.NEXT_PUBLIC_APP_VERSION || '0.1.0',
 
-    // Performance Monitoring
-    tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+    // No Edge performance traces (P15 B1c, D-C5): a sampler is asked before an incoming
+    // `sentry-trace` flag, and outranks SENTRY_TRACES_SAMPLE_RATE; a zero rate is not.
+    tracesSampler: () => 0,
 
     // Debug mode disabled to reduce log noise
     debug: false,

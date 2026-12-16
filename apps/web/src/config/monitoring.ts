@@ -17,42 +17,6 @@ export interface MonitoringError {
   [key: string]: unknown;
 }
 
-/**
- * Sentry event shape for beforeSend callback
- * Using a flexible type that's compatible with Sentry's actual types
- */
-export interface SentryEventLike {
-  event_id?: string;
-  message?: string;
-  level?: string;
-  platform?: string;
-  timestamp?: number;
-  user?: {
-    id?: string | number;
-    email?: string;
-    username?: string;
-    ip_address?: string;
-    [key: string]: unknown;
-  };
-  tags?: Record<string, string>;
-  extra?: Record<string, unknown>;
-  exception?: {
-    values?: Array<{
-      type?: string;
-      value?: string;
-      stacktrace?: {
-        frames?: Array<{
-          filename?: string;
-          function?: string;
-          lineno?: number;
-          colno?: number;
-        }>;
-      };
-    }>;
-  };
-  [key: string]: unknown;
-}
-
 export interface MonitoringConfig {
   errorReporting: {
     enabled: boolean;
@@ -165,28 +129,5 @@ export const MONITORING_CONFIG: MonitoringConfig = {
           }
         : undefined,
     },
-  },
-};
-
-/**
- * Sentry Configuration (if using Sentry)
- */
-export const SENTRY_CONFIG = {
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  org: process.env.NEXT_PUBLIC_SENTRY_ORG,
-  project: process.env.NEXT_PUBLIC_SENTRY_PROJECT,
-  environment: process.env.NODE_ENV,
-  release: process.env.NEXT_PUBLIC_APP_VERSION,
-  sampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
-  tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.01 : 0.1,
-  debug: process.env.NODE_ENV === 'development',
-  // Note: Using SentryEventLike for local type safety; Sentry's init() will adapt
-  beforeSend: (event: SentryEventLike) => {
-    // Privacy: Don't send user data in production
-    if (process.env.NODE_ENV === 'production' && event.user) {
-      delete event.user.email;
-      delete event.user.username;
-    }
-    return event;
   },
 };

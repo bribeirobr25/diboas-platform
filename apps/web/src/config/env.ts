@@ -201,6 +201,13 @@ export const COOKIE_CONFIG = {
   consentCookieName: `${STORAGE_PREFIX}-consent`,
   /** Consent version (bump to re-ask earlier accepts) */
   consentVersion: '1.0',
+  /**
+   * The first banner version whose text names performance measurement (P15 B1c, D-C4): browser
+   * performance traces need an analytics accept at or above it. `null` until P17a-2 sets it in the
+   * same change as that text (TRACE-CONSENT-1 pins the pairing); with `null`, no visitor's
+   * browser traces are sampled or sent.
+   */
+  tracesConsentMinVersion: null as string | null,
   /** Consent localStorage key (for SSR hydration) */
   consentLocalStorageKey: `${STORAGE_PREFIX}-cookie-consent`,
   /** Cookie max age in seconds (default: 1 year) */

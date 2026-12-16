@@ -71,7 +71,7 @@ For the API surface specifically:
 | `/api/waitlist/stats`              | GET                 | None                             | lenient                                 | —                                            | —                                  |
 | `/api/email/unsubscribe`           | GET + POST          | None                             | standard                                | —                                            | HMAC token (constant-time verify)  |
 | `/api/consent`                     | GET + POST + DELETE | None                             | standard / lenient                      | ✓ on mutate                                  | —                                  |
-| `/api/monitoring`                  | POST                | None                             | per-IP 1000/60s (F9, 2026-06-02)        | **NONE** (deliberate — SDK can't send token) | DSN regex + 1MB body cap           |
+| `/api/monitoring`                  | POST                | None                             | per-IP 1000/60s, in memory (B1c)        | **NONE** (deliberate — SDK can't send token) | prod only + own project + 1MB cap  |
 | `/api/health` (+`/ready`, `/live`) | GET + HEAD          | Optional API key for detail      | lenient                                 | —                                            | —                                  |
 | `/api/og/*`                        | GET                 | None                             | per-IP `checkRateLimit` (lenient, Edge) | —                                            | —                                  |
 

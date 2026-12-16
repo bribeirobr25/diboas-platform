@@ -176,11 +176,10 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     });
   });
 
-  describe('the dedicated limiters refuse in production and fall back elsewhere', () => {
-    it.each([
-      ['checkOutboundEmailRateLimit', 'hash-1', 2],
-      ['checkMonitoringTunnelRateLimit', '198.51.100.1', 1000],
-    ] as const)(
+  // The Sentry relay left Upstash in P15 B1c (its own memory window, rateLimiterTunnel.test.ts);
+  // the email limiter is the dedicated limiter's only caller.
+  describe('the dedicated limiter refuses in production and falls back elsewhere', () => {
+    it.each([['checkOutboundEmailRateLimit', 'hash-1', 2]] as const)(
       'should refuse with reason unavailable and a 10 s reset when Redis hangs in production (%s)',
       async (fn, key, limit) => {
         state.isProduction = true;
@@ -199,15 +198,11 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
           reset: Math.ceil((NOW.getTime() + m.RATE_LIMIT_TIMEOUT_MS) / 1000) + 10,
           reason: 'unavailable',
         });
-        // The tunnel answers 429 with Retry-After 10: the Sentry SDK drops envelopes until then.
         expect(m.createRateLimitHeaders(call.value!).get('Retry-After')).toBe('10');
       }
     );
 
-    it.each([
-      ['checkOutboundEmailRateLimit', 'hash-2', 2],
-      ['checkMonitoringTunnelRateLimit', '198.51.100.2', 1000],
-    ] as const)(
+    it.each([['checkOutboundEmailRateLimit', 'hash-2', 2]] as const)(
       'should use the in-memory window when Redis hangs outside production (%s)',
       async (fn, key, limit) => {
         vi.stubGlobal('fetch', hangingFetch());
@@ -228,7 +223,6 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
 
       for (let i = 0; i < 3; i += 1) {
         await m.checkOutboundEmailRateLimit('hash-3');
-        await m.checkMonitoringTunnelRateLimit('198.51.100.3');
       }
       const dedicated = () =>
         (m.Logger.error as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
@@ -236,12 +230,11 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
         );
       expect(dedicated().map((c) => [c[0], (c[1] as { reason: string }).reason])).toEqual([
         ["[RateLimiter] Dedicated limiter 'signup:email:' failed", 'unreachable'],
-        ["[RateLimiter] Dedicated limiter 'monitoring:tunnel:' failed", 'unreachable'],
       ]);
 
       await vi.advanceTimersByTimeAsync(60_000);
       await m.checkOutboundEmailRateLimit('hash-3');
-      expect(dedicated()).toHaveLength(3);
+      expect(dedicated()).toHaveLength(2);
     });
   });
 
@@ -420,7 +413,7 @@ describe('RL-TIMEOUT-1 · a slow Redis never means no rate limit (5.1085)', () =
     state.isProduction = true;
     vi.stubGlobal('fetch', failingFetch());
     const m = await load();
-    const refusal = await m.checkMonitoringTunnelRateLimit('198.51.100.70');
+    const refusal = await m.checkOutboundEmailRateLimit('hash-70');
     expect(refusal.reason).toBe('unavailable');
     expect(m.createRateLimitHeaders(refusal).get('Retry-After')).toBe('10');
   });

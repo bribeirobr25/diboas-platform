@@ -10,6 +10,9 @@
  *   - Error capture initialises unconditionally if SENTRY_DSN is set. Error
  *     events don't carry PII (scrubbed in beforeSend below). Lawful basis:
  *     GDPR Article 6(1)(f) legitimate interest (site reliability + security).
+ *   - Performance traces (P15 B1c, D-C4) need a consent whose text names them: the sampler and
+ *     the transport both read `hasTraceConsent()` (lib/monitoring/sentryTraceConsent.ts). No
+ *     banner version names them yet, so they are off for every visitor.
  *   - Session Replay is OFF by default (replaysSessionSampleRate: 0, no Replay
  *     integration at init). It is added via client.addIntegration() only after
  *     receiving a CONSENT_GIVEN event from applicationEventBus.
@@ -29,6 +32,7 @@ import {
   type ConsentEventPayload,
 } from '@/lib/events/ApplicationEventBus';
 import { hasAnalyticsConsent } from '@/components/CookieConsent/consentUtils';
+import { traceConsentSampler, withTraceConsent } from '@/lib/monitoring/sentryTraceConsent';
 
 const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -43,9 +47,11 @@ if (SENTRY_DSN) {
     // (when SENTRY_AUTH_TOKEN + SENTRY_ORG + SENTRY_PROJECT are all set).
     release: process.env.NEXT_PUBLIC_APP_VERSION || '0.1.0',
 
-    // Performance Monitoring
-    // Capture 10% of transactions in production, 100% in development
-    tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+    // Performance traces only with a consent that names them (P15 B1c, D-C4): the sampler
+    // returns the rate itself, never the parent's (the server's) decision, and the transport
+    // drops trace items at send time without that consent.
+    tracesSampler: traceConsentSampler,
+    transport: withTraceConsent(Sentry.makeFetchTransport),
 
     // Session Replay sample rates are 0 at init — Replay is added later only
     // after CONSENT_GIVEN. See enableReplay() below.

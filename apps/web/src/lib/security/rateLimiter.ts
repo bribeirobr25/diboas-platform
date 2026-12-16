@@ -24,9 +24,6 @@ export interface IRateLimiter {
   checkRateLimit(key: string, limit?: number, windowMs?: number): Promise<RateLimitResult>;
 }
 
-// In-memory fallback store
-const inMemoryStore = new Map<string, { count: number; resetAt: number }>();
-
 /**
  * Timeouts (P15 B1b, 5.1085). `@upstash/ratelimit` waits 5000 ms by default and then answers
  * `{ success: true, limit: 0, reason: 'timeout' }`: a slow Redis let every request through, and
@@ -55,6 +52,14 @@ export const UNAVAILABLE_RETRY_S = 10;
 const FALLBACK_NOTICE_WINDOW_MS = 60_000;
 /** The in-memory store keeps at most this many keys, evicting the oldest (as the sandbox). */
 export const MEMORY_MAX_KEYS = 10_000;
+/**
+ * The Sentry relay's own window keeps at most this many keys (P15 B1c, D-C1). It is a separate
+ * store, so a relay flood never evicts the general fallback's keys, nor the reverse.
+ */
+export const TUNNEL_MEMORY_MAX_KEYS = 10_000;
+/** The relay's cap: F9's numbers, kept (P15 B1c, D-C1). */
+export const TUNNEL_LIMIT = 1000;
+export const TUNNEL_WINDOW_MS = 60 * 1000;
 
 /**
  * Why the limiter fell back. `timeout`: Redis gave no usable answer in time. That includes a
@@ -282,74 +287,59 @@ export async function checkRateLimit(
 }
 
 /**
- * In-memory rate limiting fallback
+ * A bounded in-memory sliding window, one per store (P15 B1c, D-C1). A new key at the cap clears
+ * the expired keys first, then evicts the oldest (Map keeps insertion order); a renewed key moves
+ * to the end. The read-modify-write is synchronous, so concurrent requests cannot interleave it.
  */
-function checkInMemoryRateLimit(
-  identifier: string,
-  limit: number,
-  windowMs: number
-): RateLimitResult {
-  const now = Date.now();
-  const entry = inMemoryStore.get(identifier);
+function createMemoryWindow(maxKeys: number) {
+  const store = new Map<string, { count: number; resetAt: number }>();
 
-  // Clean up expired entries periodically
-  if (Math.random() < 0.01) {
-    cleanupInMemoryStore();
+  function cleanup(now: number): void {
+    for (const [key, entry] of store.entries()) {
+      if (entry.resetAt <= now) store.delete(key);
+    }
   }
 
-  if (!entry || entry.resetAt <= now) {
-    // New window. A new key at the cap evicts the oldest (Map keeps insertion order), and a
-    // renewed key moves to the end, so the store stays bounded while timeouts reach it.
-    if (!entry && inMemoryStore.size >= MEMORY_MAX_KEYS) {
-      cleanupInMemoryStore(); // expired keys go first, as in the sandbox
-      if (inMemoryStore.size >= MEMORY_MAX_KEYS) {
-        inMemoryStore.delete(inMemoryStore.keys().next().value as string);
+  return function check(identifier: string, limit: number, windowMs: number): RateLimitResult {
+    const now = Date.now();
+    const entry = store.get(identifier);
+
+    // Clean up expired entries periodically
+    if (Math.random() < 0.01) cleanup(now);
+
+    if (!entry || entry.resetAt <= now) {
+      if (!entry && store.size >= maxKeys) {
+        cleanup(now); // expired keys go first, as in the sandbox
+        if (store.size >= maxKeys) store.delete(store.keys().next().value as string);
       }
+      store.delete(identifier);
+      store.set(identifier, { count: 1, resetAt: now + windowMs });
+      return {
+        success: true,
+        limit,
+        remaining: limit - 1,
+        reset: Math.ceil((now + windowMs) / 1000),
+      };
     }
-    inMemoryStore.delete(identifier);
-    inMemoryStore.set(identifier, {
-      count: 1,
-      resetAt: now + windowMs,
-    });
+
+    if (entry.count >= limit) {
+      return { success: false, limit, remaining: 0, reset: Math.ceil(entry.resetAt / 1000) };
+    }
+
+    entry.count++;
     return {
       success: true,
       limit,
-      remaining: limit - 1,
-      reset: Math.ceil((now + windowMs) / 1000),
-    };
-  }
-
-  if (entry.count >= limit) {
-    // Rate limited
-    return {
-      success: false,
-      limit,
-      remaining: 0,
+      remaining: limit - entry.count,
       reset: Math.ceil(entry.resetAt / 1000),
     };
-  }
-
-  // Increment count
-  entry.count++;
-  return {
-    success: true,
-    limit,
-    remaining: limit - entry.count,
-    reset: Math.ceil(entry.resetAt / 1000),
   };
 }
 
-/**
- * Clean up expired entries from in-memory store
- */
-function cleanupInMemoryStore(): void {
-  const now = Date.now();
-  for (const [key, entry] of inMemoryStore.entries()) {
-    if (entry.resetAt <= now) {
-      inMemoryStore.delete(key);
-    }
-  }
-}
+/** The general fallback window (and the email limiter's dev/test window). */
+const checkInMemoryRateLimit = createMemoryWindow(MEMORY_MAX_KEYS);
+/** The Sentry relay's own window (P15 B1c, D-C1). */
+const checkTunnelWindow = createMemoryWindow(TUNNEL_MEMORY_MAX_KEYS);
 
 /**
  * Get client IP from request headers
@@ -388,7 +378,8 @@ export function createRateLimitHeaders(result: RateLimitResult): Headers {
 }
 
 // ---------------------------------------------------------------------------
-// Dedicated rate limiters (F8 / F9 — Bar R2 exception, 2026-06-02)
+// The dedicated Upstash limiter (F8 — Bar R2 exception, 2026-06-02): the outbound-email
+// limiter is its only caller since P15 B1c (the Sentry relay keeps its own memory window).
 //
 // `@upstash/ratelimit` bakes the limit + window into the Ratelimit instance at
 // construction (per-call args are ignored), so each distinct policy needs its
@@ -460,8 +451,7 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
         reason = failureReason(error);
         detail = errorMessage(error);
       }
-      // Throttled: the tunnel limiter runs on every Sentry envelope, and each server
-      // Logger.error is itself a Sentry event.
+      // Throttled: each server Logger.error is itself a Sentry event.
       if (shouldNotify(`${prefix}${reason}`)) {
         Logger.error(`[RateLimiter] Dedicated limiter '${prefix}' failed`, {
           reason,
@@ -478,7 +468,6 @@ function createDedicatedLimiter(limit: number, windowMs: number, prefix: string)
 }
 
 const checkOutboundEmail = createDedicatedLimiter(2, 5 * 60 * 1000, 'signup:email:');
-const checkMonitoringTunnel = createDedicatedLimiter(1000, 60 * 1000, 'monitoring:tunnel:');
 
 /**
  * F8 — per-email-address outbound email rate limit (max 2 per 5 minutes).
@@ -491,13 +480,40 @@ export function checkOutboundEmailRateLimit(emailHash: string): Promise<RateLimi
 }
 
 /**
- * F9 — permissive per-IP rate limit for the `/api/monitoring` Sentry tunnel
- * (1000 per 60s). ~40× headroom over the Sentry SDK's normal ~25/min/session
- * rate so legitimate envelope traffic is never blocked, while a single-source
- * billing-amplification flood is capped.
+ * The relay's key for an address (P15 B1c, D-C1). An IPv6 address is keyed by its /64 prefix: one
+ * /64 is one subscriber, and full addresses would give one client unlimited keys. An IPv4-mapped
+ * IPv6 address counts as its IPv4 address. Anything that does not parse is its own key.
  */
-export function checkMonitoringTunnelRateLimit(ip: string): Promise<RateLimitResult> {
-  return checkMonitoringTunnel(ip);
+export function tunnelKey(ip: string): string {
+  const bare = ip
+    .trim()
+    .replace(/^\[|\]$/g, '')
+    .replace(/%.*$/, '');
+  if (!bare.includes(':')) return bare;
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(bare);
+  if (mapped) return mapped[1];
+  const halves = bare.split('::');
+  if (halves.length > 2) return bare;
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return bare;
+  const groups = [...head, ...Array<string>(missing).fill('0'), ...tail];
+  if (!groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g))) return bare;
+  return `${groups
+    .slice(0, 4)
+    .map((g) => parseInt(g, 16).toString(16))
+    .join(':')}::/64`;
+}
+
+/**
+ * F9's cap for the `/api/monitoring` Sentry relay: 1000 per 60 s per address (an IPv6 /64), per
+ * server instance, in the relay's own memory window (P15 B1c). It never asks Upstash and never
+ * refuses for want of a store (the founder's W4, 2026-11-19: "fail open, with a per-instance
+ * cap"). About 40x the SDK's normal ~25 a minute per session; a single-source flood is capped.
+ */
+export function checkMonitoringTunnelRateLimit(ip: string): RateLimitResult {
+  return checkTunnelWindow(tunnelKey(ip), TUNNEL_LIMIT, TUNNEL_WINDOW_MS);
 }
 
 /**

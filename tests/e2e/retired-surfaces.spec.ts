@@ -51,21 +51,11 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
         Math.random = () => 0.999;
       });
       const errors: string[] = [];
-      let tunnelRefused = 0;
       page.on('pageerror', (e) => errors.push(e.message));
+      // Every console error is a fault: the Sentry relay no longer refuses for want of a store
+      // (P15 B1c), so a 429 from /api/monitoring would be a real fault too.
       page.on('console', (m) => {
         if (m.type() !== 'error') return;
-        // One named exception: the Sentry tunnel (`/api/monitoring`) answers 429 when the run has
-        // no reachable Upstash Redis, because its limiter fails closed in production mode (F9,
-        // `rateLimiter.ts` createDedicatedLimiter); this run and CI have none. Any other
-        // resource or status is a fault, and more than ten refusals on one page would be a loop.
-        if (
-          /status of 429 \(Too Many Requests\)/.test(m.text()) &&
-          new URL(m.location().url).pathname === '/api/monitoring'
-        ) {
-          tunnelRefused += 1;
-          return;
-        }
         errors.push(m.text());
       });
       await page.goto(`/${locale}`);
@@ -87,7 +77,6 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
       for (const href of hrefs) expect(href).toBe(PRACTICE);
       expect(await page.locator('a[href*="/demo"]').count()).toBe(0);
       expect(errors).toEqual([]);
-      expect(tunnelRefused).toBeLessThanOrEqual(10);
     });
   }
 
