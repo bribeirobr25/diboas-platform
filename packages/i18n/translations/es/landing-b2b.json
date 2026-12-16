@@ -218,28 +218,6 @@
     "header": "Antes de decidir."
   },
   "footer": {
-    "copyright": "© 2026 diBoaS. Todos los derechos reservados.",
-    "riskDisclaimer": "diBoaS te conecta a sistemas de finanzas descentralizadas. Los retornos no están garantizados. El rendimiento pasado no predice resultados futuros. Implica riesgos incluyendo vulnerabilidades de código, fluctuaciones de mercado y desafíos de acceso. Usa solo fondos que puedas permitirte arriesgar. diBoaS no es un banco. No se aplica seguro de depósitos.",
-    "micaArticle68": "El valor de los criptoactivos puede fluctuar. Puede perder parte o la totalidad de su dinero. Los criptoactivos no están cubiertos por los sistemas de garantía de depósitos.",
-    "micaArticle7": "Esta comunicación de marketing sobre criptoactivos no ha sido revisada ni aprobada por ninguna autoridad competente de ningún Estado miembro de la Unión Europea. El oferente del criptoactivo es el único responsable del contenido de esta comunicación de marketing sobre criptoactivos.",
-    "aiDisclosure": "Ciertos contenidos de esta plataforma, incluyendo análisis de mercado y materiales educativos, son generados o asistidos por inteligencia artificial. El contenido generado por IA puede contener errores o limitaciones. Los usuarios deben verificar la información de forma independiente antes de tomar decisiones financieras.",
-    "usDisclosure": "",
-    "cvmWarning": "",
-    "fictionalResults": "Los ejemplos en esta página son ilustrativos y no representan negocios reales ni resultados reales. Las proyecciones de las calculadoras se basan en escenarios hipotéticos y medias históricas. Los resultados reales variarán.",
-    "cryptoDisclosure": "Los criptoactivos son altamente volátiles. Puede perder parte o la totalidad de su inversión. El rendimiento pasado no es indicativo de resultados futuros.",
-    "closing": "diBoaS es una plataforma tecnológica, no un banco ni un asesor financiero. Todas las decisiones financieras son su propia responsabilidad.",
-    "nav": {
-      "forYou": "Para Ti",
-      "forBusiness": "Para Empresas",
-      "adelaideDaily": "Adelaide Market",
-      "about": "Sobre nosotros",
-      "help": "Ayuda",
-      "strategies": "Estrategias",
-      "protocols": "Protocolos",
-      "privacy": "Política de Privacidad",
-      "terms": "Términos de Servicio",
-      "cookies": "Política de Cookies"
-    },
     "tagline": "El efectivo de tu empresa merece reglas."
   },
   "waitlistSuccess": {

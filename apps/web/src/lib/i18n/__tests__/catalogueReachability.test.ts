@@ -27,8 +27,9 @@ import { describe, expect, it } from 'vitest';
  * passed. Every rule above is local to the reading file or the declared family.
  *
  * It is a RATCHET: the keys unread when it was built are listed in
- * `catalogueReachability.baseline.json`, to be classified and deleted (register 5.808; the
- * `footer.*` disclosures are Legal's to retire, and `common.errors.*` are unread because the error
+ * `catalogueReachability.baseline.json`, to be classified and deleted (register 5.808; the unread
+ * `about.footer.*` and `landing-b2b.footer.*` notice copies were deleted by P19 B3, after the
+ * founder's two-paragraph ruling, DR-2026-12-16; `common.errors.*` are unread because the error
  * fallbacks render hard-coded English — a defect to wire, not keys to delete). A key unread and
  * NOT listed fails; a listed key that is read again, or deleted, fails too: the list only shrinks.
  */

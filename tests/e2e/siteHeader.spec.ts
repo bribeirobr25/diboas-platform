@@ -120,9 +120,20 @@ async function switchContrast(page: Page): Promise<number> {
   return Math.min(contrast(parse(fg), over(0)), contrast(parse(fg), over(255)));
 }
 
+/**
+ * Scroll until the bar turns solid, retrying for up to 15 s. A single scroll then a 5 s wait
+ * failed 1 run in 3 in the full suite (P19 B3); the cause is not known (the header reads the
+ * scroll position when it mounts, so a scroll made before hydration is not it). Scrolling again
+ * to the same place fires no event, so each try goes back to the top first. A bar that never
+ * turns solid still fails.
+ */
 async function toSolid(page: Page): Promise<void> {
-  await page.evaluate(() => window.scrollTo(0, 600));
-  await expect(page.locator('.minimal-navigation-bar.nav-solid')).toHaveCount(1);
+  const solid = page.locator('.minimal-navigation-bar.nav-solid');
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(solid).toHaveCount(1, { timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
 }
 
 for (const width of [1440, 375] as const) {

@@ -9,15 +9,16 @@
  * - Legal info (brand name, copyright)
  * - Language switcher
  * - Social media links
- * - Full disclosure block with locale-conditional disclaimers
+ * - The two legal paragraphs, the same two notices in every locale (DR-2026-12-16)
+ *
+ * "Cookie settings" is not here (DR-2026-12-16 answer 3): the footer's "Cookies" link opens the
+ * cookie policy, which holds the button (WITHDRAW-1, `cookieSettingsPlacement.test.ts`).
  */
 
 import { useTranslation } from '@diboas/i18n/client';
-import { useLocale } from '@/components/Providers';
 import { InstagramIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/UI/SocialIcons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { LocaleLink } from '@/components/UI';
-import { CookieSettingsButton } from '@/components/CookieConsent/CookieSettingsButton';
 import { FOOTER_CONFIG } from '@/config/footer';
 import { ROUTES } from '@/config/routes';
 import styles from './MinimalFooter.module.css';
@@ -66,22 +67,17 @@ interface MinimalFooterProps {
   taglineKey?: string;
   copyrightKey?: string;
   navLinks?: readonly NavLink[];
+  /**
+   * The footer's two legal paragraphs (founder ruling as Legal owner, DR-2026-12-16). Only these
+   * two keys are read, so any other key passed here never renders (SITE-FOOTER-1).
+   */
   disclosureKeys?: {
-    general?: string;
-    crypto?: string;
-    stories?: string;
-    ai?: string;
-    closing?: string;
-    micaArticle7?: string;
-    cvm?: string;
-    bcb?: string;
-    us?: string;
+    readonly general: string;
+    readonly ai: string;
   };
   /**
-   * Page-specific disclosure i18n keys, appended after the standard set but
-   * before the closing line. Used by surfaces that carry an extra disclaimer —
-   * e.g. `/market` adds the forward-looking analyst-opinion note (CVM-flavoured,
-   * shown in all locales on that page only). Empty/missing keys are skipped.
+   * Page-specific disclosure i18n keys, rendered after the two paragraphs. `/market` adds its
+   * forward-looking analyst-opinion note this way, on that page only. Missing keys are skipped.
    */
   extraDisclosureKeys?: readonly string[];
 }
@@ -90,53 +86,6 @@ interface SocialIconProps {
   iconName: string;
   label: string;
   href: string;
-}
-
-/**
- * Locale-conditional disclosure logic
- * - general, crypto, stories, ai, closing: ALL locales
- *   (crypto = the MiCA-style risk warning "value may fluctuate / you may lose
- *   your money / not covered by deposit guarantee" — required in every locale,
- *   incl. the EU markets DE/ES; CLO-approved 2026-07-27)
- * - cvm, bcb: PT-BR only
- * - us: EN only
- */
-function getDisclosureKeysForLocale(
-  locale: string,
-  keys: NonNullable<MinimalFooterProps['disclosureKeys']>,
-  extraKeys: readonly string[] = []
-): string[] {
-  const result: string[] = [];
-
-  if (keys.general) result.push(keys.general);
-
-  // Crypto risk warning (MiCA-style): ALL locales. Previously suppressed for
-  // DE/ES on the assumption an (empty) `mica` key covered it — that left the two
-  // EU-language footers with no risk warning at all. Rendered everywhere now.
-  if (keys.crypto) result.push(keys.crypto);
-
-  // MiCA Article 7 (marketing communication not approved): EN, ES, DE only
-  if (keys.micaArticle7 && ['en', 'es', 'de'].includes(locale)) {
-    result.push(keys.micaArticle7);
-  }
-
-  // CVM + BCB: PT-BR only
-  if (keys.cvm && locale === 'pt-BR') result.push(keys.cvm);
-  if (keys.bcb && locale === 'pt-BR') result.push(keys.bcb);
-
-  // US regulatory: EN only
-  if (keys.us && locale === 'en') result.push(keys.us);
-
-  if (keys.stories) result.push(keys.stories);
-  if (keys.ai) result.push(keys.ai);
-
-  // Page-specific extras (e.g. the /market analyst-opinion disclaimer) render
-  // after the standard disclosures but before the warm closing line.
-  for (const key of extraKeys) result.push(key);
-
-  if (keys.closing) result.push(keys.closing);
-
-  return result;
 }
 
 export function MinimalFooter({
@@ -148,11 +97,10 @@ export function MinimalFooter({
   extraDisclosureKeys,
 }: MinimalFooterProps) {
   const intl = useTranslation();
-  const { locale } = useLocale();
   const config = FOOTER_CONFIG;
 
   const disclosures = disclosureKeys
-    ? getDisclosureKeysForLocale(locale, disclosureKeys, extraDisclosureKeys)
+    ? [disclosureKeys.general, disclosureKeys.ai, ...(extraDisclosureKeys ?? [])]
     : [];
 
   return (
@@ -192,7 +140,7 @@ export function MinimalFooter({
         {/* Divider */}
         <div className={styles.divider} />
 
-        {/* Locale-conditional Disclosures */}
+        {/* The two legal paragraphs, then any page-specific note */}
         {disclosures.length > 0 && (
           <div className={styles.disclosures}>
             {disclosures.map((disclosureKey) => {
@@ -234,8 +182,6 @@ export function MinimalFooter({
               {intl.formatMessage({ id: link.labelKey })}
             </LocaleLink>
           ))}
-          {/* W-D1 (D6, F2): reopens the cookie choice at the foot of every page with a banner */}
-          <CookieSettingsButton className={`${styles.legalLink} ${styles.legalLinkButton}`} />
         </nav>
 
         {/* Divider between legal links and bottom section */}

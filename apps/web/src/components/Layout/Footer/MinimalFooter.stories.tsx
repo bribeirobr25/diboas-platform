@@ -1,11 +1,13 @@
 /**
  * MinimalFooter Storybook Stories
  *
- * Demonstrates the minimal footer for landing pages with locale-conditional disclosures.
+ * The footer as the site renders it: the B2C links and the two legal paragraphs (DR-2026-12-16),
+ * read from the same config the pages pass.
  */
 
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { MinimalFooter } from './MinimalFooter';
+import { B2C_FOOTER_DISCLOSURES, B2C_FOOTER_NAV } from '@/config/landing-b2c';
 
 const meta: Meta<typeof MinimalFooter> = {
   title: 'Layout/MinimalFooter',
@@ -17,8 +19,8 @@ const meta: Meta<typeof MinimalFooter> = {
         component: `
 # MinimalFooter
 
-Landing page footer with tagline, product nav links, locale-conditional
-regulatory disclosures, legal links, language switcher, and social icons.
+Landing page footer with tagline, product nav links, the two legal paragraphs
+(the same in every locale), legal links, language switcher, and social icons.
         `,
       },
     },
@@ -28,33 +30,14 @@ regulatory disclosures, legal links, language switcher, and social icons.
 export default meta;
 type Story = StoryObj<typeof MinimalFooter>;
 
-const SAMPLE_NAV_LINKS = [
-  { id: 'story', labelKey: 'landing-b2c.footer.nav.story', href: '#our-story' },
-  { id: 'scenarios', labelKey: 'landing-b2c.footer.nav.scenarios', href: '#scenarios' },
-  { id: 'how', labelKey: 'landing-b2c.footer.nav.howItWorks', href: '#how-it-works' },
-  { id: 'fees', labelKey: 'landing-b2c.footer.nav.fees', href: '#fees' },
-  { id: 'faq', labelKey: 'landing-b2c.footer.nav.faq', href: '#faq' },
-] as const;
-
-const SAMPLE_DISCLOSURES = {
-  general: 'landing-b2c.footer.disclosures.general',
-  crypto: 'landing-b2c.footer.disclosures.crypto',
-  stories: 'landing-b2c.footer.disclosures.stories',
-  ai: 'landing-b2c.footer.disclosures.ai',
-  closing: 'landing-b2c.footer.disclosures.closing',
-  cvm: 'landing-b2c.footer.disclosures.cvm',
-  bcb: 'landing-b2c.footer.disclosures.bcb',
-  us: 'landing-b2c.footer.disclosures.us',
-};
-
 /**
  * Default — B2C footer with all options
  */
 export const Default: Story = {
   args: {
     taglineKey: 'landing-b2c.footer.tagline',
-    navLinks: SAMPLE_NAV_LINKS,
-    disclosureKeys: SAMPLE_DISCLOSURES,
+    navLinks: B2C_FOOTER_NAV,
+    disclosureKeys: B2C_FOOTER_DISCLOSURES,
   },
 };
 
@@ -73,23 +56,18 @@ export const MinimalVariant: Story = {
 export const WithNavLinks: Story = {
   args: {
     taglineKey: 'landing-b2c.footer.tagline',
-    navLinks: SAMPLE_NAV_LINKS,
+    navLinks: B2C_FOOTER_NAV,
   },
 };
 
 /**
- * B2B variant
+ * Business page: its own sentence, the same links and paragraphs
  */
 export const B2BVariant: Story = {
   args: {
     taglineKey: 'landing-b2b.footer.tagline',
-    copyrightKey: 'landing-b2b.footer.copyright',
-    navLinks: [
-      { id: 'two-worlds', labelKey: 'landing-b2b.footer.nav.twoWorlds', href: '#two-worlds' },
-      { id: 'how', labelKey: 'landing-b2b.footer.nav.howItWorks', href: '#how-it-works' },
-      { id: 'fees', labelKey: 'landing-b2b.footer.nav.fees', href: '#fees' },
-      { id: 'faq', labelKey: 'landing-b2b.footer.nav.faq', href: '#faq' },
-    ],
+    navLinks: B2C_FOOTER_NAV,
+    disclosureKeys: B2C_FOOTER_DISCLOSURES,
   },
 };
 
@@ -99,8 +77,8 @@ export const B2BVariant: Story = {
 export const MobileOptimized: Story = {
   args: {
     taglineKey: 'landing-b2c.footer.tagline',
-    navLinks: SAMPLE_NAV_LINKS,
-    disclosureKeys: SAMPLE_DISCLOSURES,
+    navLinks: B2C_FOOTER_NAV,
+    disclosureKeys: B2C_FOOTER_DISCLOSURES,
   },
   parameters: {
     viewport: { defaultViewport: 'mobile1' },
