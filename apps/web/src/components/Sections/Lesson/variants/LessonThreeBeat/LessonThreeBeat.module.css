@@ -106,7 +106,7 @@
 }
 
 /* Phase 2 (F-3 education-first CTA order): pre-drip fallback line when no
-   next talk is live, and the demoted tertiary waitlist link. */
+   next talk is live, and the tertiary App link (P19: was the waitlist). */
 .ctaFallback {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-sm);

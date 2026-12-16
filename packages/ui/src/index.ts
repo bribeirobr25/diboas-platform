@@ -21,6 +21,3 @@ export { cn } from './utils/cn';
 //   - CurrencyInput — formatted currency input field
 //   - SocialIcons — social media icon components (Instagram, X, YouTube, LinkedIn)
 //   - ScrollReveal — intersection-observer reveal animation wrapper
-//
-// Low-priority (page-specific or recently added):
-//   - StickyMobileCTA — sticky mobile call-to-action bar

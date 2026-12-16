@@ -9,9 +9,15 @@
  *   * The analytics reader sees the label only under analytics consent; withdrawal does not
  *     clear the hold.
  *   * No waitlist link carries `?source=` (nothing ever read it).
+ *   * P19 B2 (founder 2026-12-15, the home waitlist hidden): only the two business tools still send
+ *     people to a waitlist form, so 'market' and the 'learn-*' labels are retired; the market band
+ *     opens the App and holds no label.
  *
  * @vitest-environment happy-dom
  */
+import { readFileSync } from 'node:fs';
+import { stripComments } from '@diboas/test-support';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 
@@ -21,6 +27,9 @@ vi.mock('@/components/CookieConsent/consentUtils', () => ({
 }));
 vi.mock('@/components/Providers', () => ({ useLocale: () => ({ locale: 'en' }) }));
 vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
+vi.mock('@diboas/i18n/client', () => ({
+  useTranslation: () => ({ formatMessage: ({ id }: { id: string }) => id }),
+}));
 
 import {
   clearCtaSource,
@@ -55,11 +64,11 @@ afterEach(() => {
 
 describe('ATTR-1: the signup-source label', () => {
   it('should hold any known label in memory, with or without consent, and store nothing', () => {
-    setCtaSource('market');
-    expect(heldLabel()).toBe('market');
+    setCtaSource('tool-idle-cash');
+    expect(heldLabel()).toBe('tool-idle-cash');
     consent.given = true;
-    setCtaSource('learn-compound-interest');
-    expect(heldLabel()).toBe('learn-compound-interest');
+    setCtaSource('tool-card-fees');
+    expect(heldLabel()).toBe('tool-card-fees');
     expect(writes).toEqual([]);
     expect(document.cookie).toBe('');
   });
@@ -73,47 +82,58 @@ describe('ATTR-1: the signup-source label', () => {
   });
 
   it('should give the analytics reader the label only under consent, and keep it on withdrawal', () => {
-    setCtaSource('market');
+    setCtaSource('tool-card-fees');
     expect(getConsentedCtaLabel()).toBeNull();
     consent.given = true;
-    expect(getConsentedCtaLabel()).toBe('market');
+    expect(getConsentedCtaLabel()).toBe('tool-card-fees');
     consent.given = false;
     expect(getConsentedCtaLabel()).toBeNull();
-    expect(heldLabel()).toBe('market');
+    expect(heldLabel()).toBe('tool-card-fees');
   });
 
   it('should forget the label when cleared (after a successful signup)', () => {
-    setCtaSource('learn-ten-percent');
+    setCtaSource('tool-idle-cash');
     clearCtaSource();
     expect(heldLabel()).toBeNull();
     clearCtaSource();
     expect(heldLabel()).toBeNull();
   });
 
-  it('should list every lesson and tool label, each short enough to be stored as a tag', () => {
-    for (const id of Object.keys(LESSONS))
-      expect(CTA_SOURCES.has(`learn-${id}` as never)).toBe(true);
+  it('should list exactly the two business-tool labels, each short enough to be stored as a tag', () => {
+    expect([...CTA_SOURCES]).toEqual(['tool-idle-cash', 'tool-card-fees']);
     for (const slug of TOOL_CTA_SLUGS) expect(CTA_SOURCES.has(`tool-${slug}`)).toBe(true);
     for (const label of CTA_SOURCES) expect(`cta_source:${label}`.length).toBeLessThanOrEqual(50);
   });
 
-  it('should list no label that no button writes', () => {
-    const written = new Set<string>([
-      'market',
-      ...TOOL_CTA_SLUGS.map((slug) => `tool-${slug}`),
-      ...Object.keys(LESSONS).map((id) => `learn-${id}`),
-    ]);
-    for (const label of CTA_SOURCES) expect(written.has(label)).toBe(true);
+  it('should hold no retired label (the market band and the Learn talks open the App)', () => {
+    for (const label of ['market', ...Object.keys(LESSONS).map((id) => `learn-${id}`)]) {
+      expect(CTA_SOURCES.has(label as CtaSource), label).toBe(false);
+      setCtaSource(label as CtaSource);
+      expect(heldLabel(), label).toBeNull();
+    }
   });
 
-  it('should hold "market" when the market band link is clicked, with no ?source= on the link', () => {
+  it('should list no label that no button writes', () => {
+    const SRC = join(__dirname, '../../..');
+    for (const slug of TOOL_CTA_SLUGS) {
+      const files = (
+        {
+          'idle-cash': 'components/Sections/IdleCashCalculator/IdleCashCalculator.tsx',
+          'card-fees': 'components/Sections/CardFeesCalculator/CardFeesCalculator.tsx',
+        } as const
+      )[slug];
+      const source = stripComments(readFileSync(join(SRC, files), 'utf8'), files);
+      expect(source, slug).toContain(`toolSlug: '${slug}'`);
+    }
+  });
+
+  it('should open the App from the market band and hold no label', () => {
     const { container } = render(
       <MarketCtaBand
         locale="en"
         cadence="c"
         headline="h"
         body="b"
-        waitlistLabel="Join the waitlist"
         shareLabel="s"
         shareCopied="sc"
         shareUrl="https://example.test"
@@ -122,11 +142,11 @@ describe('ATTR-1: the signup-source label', () => {
       />
     );
     const a = [...container.querySelectorAll('a')].find(
-      (el) => el.textContent === 'Join the waitlist'
+      (el) => el.textContent === 'common.navigation.openApp'
     )!;
-    expect(a.getAttribute('href')).not.toMatch(/\?source=/);
+    expect(a.getAttribute('href')).toBe('https://app.diboas.com');
     fireEvent.click(a);
-    expect(heldLabel()).toBe('market');
+    expect(heldLabel()).toBeNull();
     expect(writes).toEqual([]);
   });
 
@@ -164,7 +184,6 @@ describe('ATTR-1: the signup-source label', () => {
             cadence="c"
             headline="h"
             body="b"
-            waitlistLabel="Join the waitlist"
             shareLabel="Share"
             shareCopied="Copied"
             shareUrl="https://example.test"
@@ -204,7 +223,7 @@ describe('ATTR-1: the signup-source label', () => {
         headlineValue={1}
         headlineFormatter={String}
         headlineCaption="c"
-        cta={{ headline: 'h', label: 'Join', href: '/#waitlist', toolSlug: 'card-fees' }}
+        cta={{ headline: 'h', label: 'Join', href: '/business#waitlist', toolSlug: 'card-fees' }}
       />
     );
     fireEvent.click([...container.querySelectorAll('a')].find((a) => a.textContent === 'Join')!);

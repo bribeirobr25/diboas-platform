@@ -90,8 +90,8 @@ describe('sanitizeTags', () => {
       'utm_term:x',
       'utm_content:y',
     ];
-    expect(sanitizeTags([...utm, 'cta_source:market'])).toEqual({
-      tags: [...utm, 'cta_source:market'],
+    expect(sanitizeTags([...utm, 'cta_source:tool-idle-cash'])).toEqual({
+      tags: [...utm, 'cta_source:tool-idle-cash'],
       dropped: 0,
     });
   });
@@ -122,12 +122,17 @@ describe('sanitizeTags', () => {
 
   it('should drop a tag whose key is not a UTM key or cta_source (no free text by another key)', () => {
     expect(
-      kept(['x:ana@example.com', 'CTA_SOURCE:market', ' cta_source:market', 'utm_source:ig'])
+      kept([
+        'x:ana@example.com',
+        'CTA_SOURCE:tool-idle-cash',
+        ' cta_source:tool-idle-cash',
+        'utm_source:ig',
+      ])
     ).toEqual(['utm_source:ig']);
   });
 
   it('should keep a known cta_source label once and drop an unknown, free-text or second one', () => {
-    for (const label of ['market', 'tool-idle-cash', 'learn-putting-it-together']) {
+    for (const label of ['tool-idle-cash', 'tool-card-fees']) {
       expect(kept([`cta_source:${label}`])).toEqual([`cta_source:${label}`]);
     }
     expect(
@@ -135,7 +140,9 @@ describe('sanitizeTags', () => {
     ).toEqual(['utm_source:ig']);
     // P13 (D6): the demo launcher is gone, so its label is no longer accepted
     expect(kept(['cta_source:demo-launcher'])).toEqual([]);
-    expect(kept(['cta_source:market', 'cta_source:tool-card-fees'])).toEqual(['cta_source:market']);
+    expect(kept(['cta_source:tool-idle-cash', 'cta_source:tool-card-fees'])).toEqual([
+      'cta_source:tool-idle-cash',
+    ]);
   });
 });
 
@@ -175,11 +182,11 @@ describe('applyNoteConsent', () => {
   });
 
   const NOW = new Date('2026-11-25T23:59:00Z');
-  const NOTE = ['utm_source:ig', 'utm_campaign:Spring', 'cta_source:market'];
+  const NOTE = ['utm_source:ig', 'utm_campaign:Spring', 'cta_source:tool-idle-cash'];
 
   it('should keep the shaped note and append one evidence tag under a current `note` box', () => {
     expect(applyNoteConsent(NOTE, { text: 'note', version: 1 }, NOW)).toEqual({
-      tags: ['utm_source:ig', 'cta_source:market', 'consent:note:v1:2026-11-25'],
+      tags: ['utm_source:ig', 'cta_source:tool-idle-cash', 'consent:note:v1:2026-11-25'],
       dropped: 1,
     });
   });

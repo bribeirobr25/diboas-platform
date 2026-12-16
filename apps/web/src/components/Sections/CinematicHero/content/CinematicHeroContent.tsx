@@ -98,6 +98,7 @@ export function CinematicHeroContent({
           )}
         </div>
       )}
+      {primaryCta?.note ? <p className={styles.ctaNote}>{primaryCta.note}</p> : null}
     </div>
   );
 }

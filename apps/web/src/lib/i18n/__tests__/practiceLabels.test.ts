@@ -30,6 +30,8 @@ describe('the labels that open Practice (P13 · D4 · P19 B1)', () => {
     expect(at(common, 'navigation.landing.adelaideDaily')).toBeUndefined();
     expect(at(common, 'navigation.landing.market')).toBeTruthy();
     expect(at(common, 'navigation.landing.btcHistory')).toBeTruthy();
+    // One play-money line for every App button's note (hero, Learn), in every locale.
+    expect(at(common, 'navigation.appPlayMoney')).toBeTruthy();
     expect(at(common, 'navigation.landing.tryDemo')).toBeUndefined();
     expect(at(common, 'navigation.actions.demo')).toBeUndefined();
   });

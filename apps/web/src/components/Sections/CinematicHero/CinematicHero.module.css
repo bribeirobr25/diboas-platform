@@ -222,6 +222,18 @@
 .hero[data-align='center'] .ctaRow {
   justify-content: center;
 }
+/* The line under the CTA row (P19: "The App runs on play money…"), in the subcopy's muted tone. */
+.ctaNote {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--_fg-muted);
+  margin: var(--spacing-md) 0 0;
+  max-width: 44ch;
+}
+.hero[data-align='center'] .ctaNote {
+  margin-left: auto;
+  margin-right: auto;
+}
 .ctaPrimary {
   display: inline-flex;
   align-items: center;

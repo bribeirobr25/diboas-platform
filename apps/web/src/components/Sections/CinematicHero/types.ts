@@ -21,6 +21,8 @@ export interface CinematicHeroCta {
   readonly target?: '_blank' | '_self';
   /** Fired (fire-and-forget) when the CTA is activated. */
   readonly onClick?: () => void;
+  /** One short line under the CTA row (already-resolved string), e.g. the App's play-money note. */
+  readonly note?: string;
 }
 
 export interface CinematicHeroProps {

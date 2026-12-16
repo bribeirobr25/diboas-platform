@@ -62,7 +62,7 @@ describe('faqRegistry — drift anchor', () => {
 
 describe('faqRegistry — per-surface selection', () => {
   const expected: Record<keyof typeof FAQ_SURFACES, number> = {
-    landing: 5,
+    landing: 4, // P19 B2: afterSignup removed with the home waitlist
     business: 5,
     strategies: 5,
     protocols: 5,

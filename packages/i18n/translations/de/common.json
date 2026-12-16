@@ -64,7 +64,9 @@
       "calculator": "Rechner",
       "calculatorDescription": "Sieh dein Geld wachsen"
     },
-    "app": "App"
+    "app": "App",
+    "openApp": "App öffnen",
+    "appPlayMoney": "Die App läuft mit Spielgeld. Es fließt kein echtes Geld."
   },
   "buttons": {
     "getStarted": "Jetzt starten",

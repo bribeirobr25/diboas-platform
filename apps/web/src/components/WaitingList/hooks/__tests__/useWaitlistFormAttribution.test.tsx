@@ -74,7 +74,7 @@ beforeEach(() => {
   track.mockReset();
   delete (globalThis as Record<symbol, unknown>)[HOLD];
   captureUtmFromUrl('https://diboas.com/en?utm_source=Newsletter');
-  setCtaSource('market');
+  setCtaSource('tool-idle-cash');
   consent.given = true;
 });
 
@@ -82,7 +82,7 @@ describe('ATTR-2: the note goes only with the ticked box', () => {
   it('should send the note, the box text and its version when ticked', async () => {
     respond(true, { position: 1, referralCode: 'R', referralUrl: 'u' });
     const body = await submit();
-    expect(body?.tags).toEqual(['utm_source:newsletter', 'cta_source:market']);
+    expect(body?.tags).toEqual(['utm_source:newsletter', 'cta_source:tool-idle-cash']);
     expect(body?.attributionConsent).toEqual({ text: 'note', version: 1 });
     expect(body?.gdprAccepted).toBe(true);
   });
@@ -99,16 +99,16 @@ describe('ATTR-2: the note goes only with the ticked box', () => {
     consent.given = false;
     respond(true, { position: 1, referralCode: 'R', referralUrl: 'u' });
     const body = await submit();
-    expect(body?.tags).toContain('cta_source:market');
+    expect(body?.tags).toContain('cta_source:tool-idle-cash');
   });
 
   it('should keep the label when the attempt is refused or the network fails, for the retry', async () => {
     respond(false, { errorCode: 'SERVER_ERROR' }, 500);
-    expect((await submit())?.tags).toContain('cta_source:market');
-    expect(getNoteForSignup().ctaLabel).toBe('market');
+    expect((await submit())?.tags).toContain('cta_source:tool-idle-cash');
+    expect(getNoteForSignup().ctaLabel).toBe('tool-idle-cash');
     vi.mocked(fetchWithRetry).mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    expect((await submit())?.tags).toContain('cta_source:market');
-    expect(getNoteForSignup().ctaLabel).toBe('market');
+    expect((await submit())?.tags).toContain('cta_source:tool-idle-cash');
+    expect(getNoteForSignup().ctaLabel).toBe('tool-idle-cash');
   });
 
   it('should clear the label after a success, so a later signup never resends it', async () => {
@@ -124,7 +124,7 @@ describe('ATTR-2: the note goes only with the ticked box', () => {
     const body = await submit({ readCtaSource: false });
     expect(body?.tags).toEqual(['utm_source:newsletter']);
     expect(body?.attributionConsent).toEqual({ text: 'note-campaign', version: 1 });
-    expect(getNoteForSignup().ctaLabel).toBe('market');
+    expect(getNoteForSignup().ctaLabel).toBe('tool-idle-cash');
   });
 });
 
@@ -132,8 +132,10 @@ describe('ATTR-2: what the analytics events carry', () => {
   it('should put the label on the success event only under analytics consent', async () => {
     respond(true, { position: 1, referralCode: 'R', referralUrl: 'u' });
     await submit();
-    expect(tracked(WAITING_LIST_EVENTS.SUBMISSION_SUCCESS)[0].parameters.cta_source).toBe('market');
-    setCtaSource('market');
+    expect(tracked(WAITING_LIST_EVENTS.SUBMISSION_SUCCESS)[0].parameters.cta_source).toBe(
+      'tool-idle-cash'
+    );
+    setCtaSource('tool-idle-cash');
     consent.given = false;
     respond(true, { position: 1, referralCode: 'R', referralUrl: 'u' });
     await submit();

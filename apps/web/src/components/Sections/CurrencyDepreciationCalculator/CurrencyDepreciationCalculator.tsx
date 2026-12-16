@@ -35,6 +35,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
+import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { Select } from '@diboas/ui';
 import { useLocale } from '@/components/Providers';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
@@ -466,11 +467,11 @@ export function CurrencyDepreciationCalculator() {
               supportingPoints={points}
               disclaimer={t('output.diboasNote', { rate: HISTORICAL_RATE.toString() })}
               cta={{
-                headline: tShared('resultMoment.ctaHeadline'),
-                body: tShared('resultMoment.ctaBody'),
-                label: tShared('resultMoment.ctaLabel'),
-                href: '/#waitlist',
-                toolSlug: 'currency-depreciation',
+                // P19 B2: the result card opens the App (play money) instead of the home waitlist.
+                headline: tShared('resultMoment.appCtaHeadline'),
+                body: tShared('resultMoment.appCtaBody'),
+                label: intl.formatMessage({ id: 'common.navigation.openApp' }),
+                href: PRACTICE_APP_URL,
               }}
               share={{
                 onShare: resultShare.share,

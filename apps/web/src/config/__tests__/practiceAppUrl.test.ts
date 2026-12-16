@@ -75,6 +75,11 @@ describe('one Practice address (P13 · D2)', { timeout: 30_000 }, () => {
     expect((ptbr.B2C_PTBR_IMAGINE_CONFIG.cta ?? []).find((c) => c.id === 'practice')?.href).toBe(
       PRACTICE
     );
+    // P19 B2: both home heroes open the App
+    for (const locale of ['en', 'de', 'es'] as const) {
+      expect(eu.makeEuLandingConfig(locale).hero.content.ctaHref, locale).toBe(PRACTICE);
+    }
+    expect(ptbr.B2C_PTBR_HERO_CONFIG.content.ctaHref).toBe(PRACTICE);
   });
 
   it('should point both navigation CTAs at the Practice address', () => {

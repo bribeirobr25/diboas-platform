@@ -102,7 +102,9 @@ export const FAQ_SURFACES = {
       { id: 'safety', contentId: 'safety', category: 'security' },
       { id: 'howPossible', contentId: 'howPossible', category: 'fees' },
       { id: 'withdraw', contentId: 'withdraw', category: 'fees' },
-      { id: 'afterSignup', contentId: 'afterSignup', category: 'getting-started' },
+      // P19 B2: the home page has no waitlist form any more, so "What happens after I join the
+      // waitlist?" is gone. No existing answer fits in its place (the plan's rule), so the home
+      // list has four questions.
     ],
   },
   business: {

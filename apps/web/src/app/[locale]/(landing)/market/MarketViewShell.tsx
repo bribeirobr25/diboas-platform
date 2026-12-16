@@ -507,7 +507,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           ) : null}
         </Container>
 
-        {/* Closing band — weekly cadence + subscribe-to-waitlist + share (Phase 5). */}
+        {/* Closing band — weekly cadence + open the App + share (Phase 5; P19 B2). */}
         <MarketInteractionTracker key={view.slug} view={view.slug} />
         <MarketCtaBand
           locale={locale}
@@ -515,9 +515,8 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           headline={t('cta.headline', 'A calm read, every week.')}
           body={t(
             'cta.body',
-            'Adelaide Market is free and refreshed every week. Join the waitlist to be first when diBoaS opens.'
+            'Adelaide Market is free and refreshed every week. To try a plan of your own, open the App: it runs on play money.'
           )}
-          waitlistLabel={t('cta.waitlist', 'Join the waitlist')}
           shareLabel={t('cta.share', 'Share')}
           shareCopied={t('cta.shareCopied', 'Link copied')}
           shareUrl={`${siteUrl}/${locale}${path}`}

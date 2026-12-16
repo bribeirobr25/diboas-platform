@@ -64,7 +64,9 @@
       "calculator": "Calculadora",
       "calculatorDescription": "Veja seu dinheiro crescer"
     },
-    "app": "App"
+    "app": "App",
+    "openApp": "Abrir o App",
+    "appPlayMoney": "O App funciona com dinheiro de teste. Não envolve dinheiro real."
   },
   "buttons": {
     "getStarted": "Começar Agora",

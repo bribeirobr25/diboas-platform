@@ -64,7 +64,9 @@
       "calculator": "Calculator",
       "calculatorDescription": "See your money grow"
     },
-    "app": "App"
+    "app": "App",
+    "openApp": "Open the App",
+    "appPlayMoney": "The App runs on play money. No real money moves."
   },
   "buttons": {
     "getStarted": "Get Started",

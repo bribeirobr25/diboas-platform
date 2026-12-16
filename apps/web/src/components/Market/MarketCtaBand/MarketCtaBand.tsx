@@ -3,16 +3,18 @@
 /**
  * MarketCtaBand — the Adelaide Market closing band (Phase 5 redesign).
  *
- * A calm "weekly cadence" frame + the two CTAs the signature surface was missing:
- * subscribe-to-waitlist and a one-tap share of the (OG-card-backed) /market page.
+ * A calm "weekly cadence" frame + two CTAs: open the App (P19 B2, founder 2026-12-15: the home
+ * waitlist it used to send people to is hidden; the App runs on play money) and a one-tap share
+ * of the (OG-card-backed) /market page.
  * Editorial language (Fraunces / IBM Plex Mono / cream paper), reduced-motion-safe.
  * Share is Web Share API + copy fallback; analytics are Format-A (no PII).
  */
 
+import { useTranslation } from '@diboas/i18n/client';
 import { LocaleLink } from '@/components/UI/LocaleLink';
+import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { Share2, Check, ArrowRight } from '@/components/UI/LucideIcon';
 import { analyticsService } from '@/lib/analytics';
-import { setCtaSource } from '@/lib/analytics/utmAttribution';
 import { useWebShare, SHARE_EVENTS, type WebShareMethod } from '@/hooks/useWebShare';
 import styles from './MarketCtaBand.module.css';
 
@@ -22,7 +24,6 @@ interface MarketCtaBandProps {
   cadence: string;
   headline: string;
   body: string;
-  waitlistLabel: string;
   shareLabel: string;
   shareCopied: string;
   /** Absolute canonical /market URL (carries the page's OG card). */
@@ -36,13 +37,13 @@ export function MarketCtaBand({
   cadence,
   headline,
   body,
-  waitlistLabel,
   shareLabel,
   shareCopied,
   shareUrl,
   shareText,
   shareTitle,
 }: MarketCtaBandProps) {
+  const intl = useTranslation();
   // Analytics are surface-specific (source: 'adelaide_market'); the share/copy
   // mechanics live in the shared useWebShare engine (Principle 4 / DRY).
   const trackShare = (eventName: string, platform: WebShareMethod) => {
@@ -67,12 +68,8 @@ export function MarketCtaBand({
         <h2 className={styles.headline}>{headline}</h2>
         <p className={styles.body}>{body}</p>
         <div className={styles.actions}>
-          <LocaleLink
-            href="/#waitlist"
-            className={styles.primary}
-            onClick={() => setCtaSource('market')}
-          >
-            <span>{waitlistLabel}</span>
+          <LocaleLink href={PRACTICE_APP_URL} className={styles.primary}>
+            <span>{intl.formatMessage({ id: 'common.navigation.openApp' })}</span>
             <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </LocaleLink>
           <button type="button" onClick={() => void onShare()} className={styles.secondary}>
