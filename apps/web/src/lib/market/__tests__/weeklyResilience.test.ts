@@ -20,6 +20,9 @@ import {
   cycleStartUtc,
 } from '../../../../scripts/market-refresh/retry-decision.mjs';
 
+// js-yaml ships no types: required as in etfCollectWorkflow.test.ts
+const yaml = require('js-yaml') as { load: (text: string) => unknown };
+
 const dirs: string[] = [];
 afterEach(() => {
   for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true });
@@ -335,8 +338,10 @@ describe('C1 wiring in the weekly workflow', () => {
   );
 
   it('should schedule Tuesday and the Wednesday second attempt, gated by the decision job', () => {
-    // exactly these two slots (plan 5.1122): a leftover 06:17 line beside the new ones fails
-    const crons = [...wf.matchAll(/^\s+- cron: '([^']+)'/gm)].map((m) => m[1]);
+    // exactly these two slots (plan 5.1122), read as GitHub reads them, so a leftover 06:17
+    // line beside the new ones fails in any quoting
+    const parsed = yaml.load(wf) as { on: { schedule: { cron: string }[] } };
+    const crons = parsed.on.schedule.map((s) => s.cron);
     expect(crons).toEqual(['7 2 * * 2', '7 2 * * 3']);
     expect(wf).not.toMatch(/- cron: '7 2 \* \* 1'/);
     // the second attempt is the run whose schedule string is the Wednesday cron, read from the

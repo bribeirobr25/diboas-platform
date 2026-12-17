@@ -5,7 +5,9 @@
  * wherever in the week GitHub starts the watchdog itself; it fails, with the remedy, when none
  * was. Fixtures only.
  */
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { refreshWatchVerdict } from '../../../../scripts/market-refresh/refresh-watch.mjs';
@@ -40,6 +42,13 @@ describe('the refresh watchdog: a weekly run was created this cycle', () => {
 
   it('should pass for a run still in progress, and one that failed a data gate', () => {
     expect(verdict([weekly('2026-12-22T14:00:00Z', null)], '2026-12-22T22:00:00Z').ok).toBe(true);
+    // gh lists an unfinished run's conclusion as "" (a Go string), not null
+    const inProgress = verdict(
+      [{ ...weekly('2026-12-22T14:00:00Z', ''), status: 'in_progress' }],
+      '2026-12-22T22:00:00Z'
+    );
+    expect(inProgress.ok).toBe(true);
+    expect(inProgress.reason).toMatch(/\(in_progress\/pending\)/);
     expect(verdict([weekly('2026-12-22T14:00:00Z', 'failure')], '2026-12-22T22:00:00Z').ok).toBe(
       true
     );
@@ -57,6 +66,34 @@ describe('the refresh watchdog: a weekly run was created this cycle', () => {
     expect(v.ok).toBe(false);
     expect(v.reason).toMatch(/gh workflow run market-refresh-weekly\.yml --ref main/);
     expect(verdict([], '2026-12-22T22:00:00Z').ok).toBe(false);
+  });
+
+  it('should find the weekly run behind newer runs it does not count (not only the newest)', () => {
+    // the Tuesday run, then a cancelled dispatch and an afternoon rehearsal listed before it
+    const runs = [
+      { ...weekly('2026-12-22T15:00:00Z'), displayTitle: 'Market Refresh REHEARSAL (no PR)' },
+      weekly('2026-12-22T10:00:00Z', 'cancelled'),
+      ON_TIME,
+      LAST_WEEK,
+    ];
+    const v = verdict(runs, '2026-12-22T22:00:00Z');
+    expect(v.ok).toBe(true);
+    expect(v.reason).toMatch(/created 2026-12-22T02:07:00Z/);
+  });
+
+  it('should name the runs it ignored when it fails', () => {
+    const runs = [
+      { ...weekly('2026-12-22T15:00:00Z'), displayTitle: 'Market Refresh REHEARSAL (no PR)' },
+      weekly('2026-12-22T10:00:00Z', 'cancelled'),
+      LAST_WEEK,
+    ];
+    const v = verdict(runs, '2026-12-22T22:00:00Z');
+    expect(v.ok).toBe(false);
+    expect(v.reason).toMatch(/2026-12-22T15:00:00Z "Market Refresh REHEARSAL \(no PR\)"/);
+    expect(v.reason).toMatch(
+      /2026-12-22T10:00:00Z "Market Refresh \(weekly\)" completed\/cancelled/
+    );
+    expect(verdict([], '2026-12-22T22:00:00Z').reason).toMatch(/runs listed .*: none\./);
   });
 
   it('should not count a rehearsal, which opens no PR', () => {
@@ -101,12 +138,32 @@ describe('the refresh watchdog is wired to this rule', () => {
     );
     expect(wd).toMatch(/--workflow market-refresh-weekly\.yml/);
     expect(wd).toMatch(/--json createdAt,displayTitle,status,conclusion/);
+    // enough runs to see past a few rehearsals, and the folder the script and its imports live in
+    expect(wd).toMatch(/--limit 20 /);
+    expect(wd).toMatch(/^\s+sparse-checkout: apps\/web\/scripts\/market-refresh\s*$/m);
     // the workflow's own lines (its header still names the superseded rule, as history)
     const code = wd
       .split('\n')
       .filter((l) => !/^\s*#/.test(l))
       .join('\n');
     expect(code).not.toMatch(/MAX_AGE_HOURS|age_hours|date -u -d/);
+  });
+
+  it('should fail loudly, never as "no runs", when the listing is not a JSON array', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-watch-'));
+    try {
+      const file = path.join(dir, 'runs.json');
+      fs.writeFileSync(file, JSON.stringify({ message: 'API rate limit exceeded' }));
+      const r = spawnSync(
+        process.execPath,
+        [path.join(repo, 'apps/web/scripts/market-refresh/refresh-watch.mjs')],
+        { env: { ...process.env, RUNS_FILE: file }, encoding: 'utf8' }
+      );
+      expect(r.status).toBe(1);
+      expect(r.stdout).toMatch(/::error::the run listing is not a JSON array/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('should take the cycle start and the rehearsal test from retry-decision.mjs, never a copy', () => {

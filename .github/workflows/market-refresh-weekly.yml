@@ -47,7 +47,7 @@ on:
     # popular cron minutes. The record says otherwise (5.183): no run of this
     # workflow has been dropped, and every one starts hours late (measured
     # +1h06m to +7h19m through 2026-09-07; 8h04m to 24h59m from 2026-11-10 to
-    # 12-16). The Wednesday attempt and the watchdog (market-refresh-watchdog.yml)
+    # 12-16 over both slots; Tuesday runs 8h41m to 20h31m). The Wednesday attempt and the watchdog (market-refresh-watchdog.yml)
     # cover a late, failed or missing Tuesday. 02:07 rather than 02:00: GitHub
     # names the start of every hour as a high-load time (plan 5.1122 §0).
     - cron: '7 2 * * 2' # Tuesdays 02:07 UTC (founder 2026-12-15, plan 5.1122; Tuesdays 06:17 before, Mondays before 2026-11-10)

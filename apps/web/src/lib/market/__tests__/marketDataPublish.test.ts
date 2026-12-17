@@ -740,7 +740,9 @@ describe('the rehearsal input (plan 5.760 §8.7)', () => {
       const script = runScript(wd, 'Assert a Market Refresh run was created this cycle');
       // the step's real script and listing, with gh standing in for the API; the verdict is
       // refresh-watch.mjs's, read at the real clock, so the runs are dated from this cycle's
-      // start (Tuesday 00:00 UTC, counted) and the second before it (last cycle, not counted)
+      // start (Tuesday 00:00 UTC, counted) and the second before it (last cycle, not counted).
+      // Run across Tuesday 00:00 UTC itself, the child's clock is a cycle later and the positive
+      // case fails: a rare false red, never a false pass (refreshWatch.test.ts fixes the clock).
       const since = cycleStartUtc(new Date()).getTime();
       const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
       const watch = (runs: object[]) => {

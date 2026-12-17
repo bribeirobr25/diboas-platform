@@ -37,7 +37,9 @@
 #     external monitor would, and is deliberately not built for one weekly job.
 #   * A refresh started more than ~20 h late (after this watchdog's own start)
 #     alarms falsely; the measured refresh delays were 8 h 04 min to 24 h 59 min
-#     late (2026-11-10 to 12-16), so a very late Tuesday can do this.
+#     late over both slots (2026-11-10 to 12-16; Tuesday runs 8 h 41 min to
+#     20 h 31 min), so a very late Tuesday can do this.
+#   * A non-rehearsal dispatch from any branch counts, as in retry-decision.mjs.
 
 name: Market Refresh Watchdog
 
@@ -46,8 +48,10 @@ on:
     # Tuesdays 22:00 UTC (moved with the refresh, founder 2026-11-10) — deliberately LATE in the
     # day. GitHub starts scheduled runs hours late (the 2026-08-31 run fired 7h19m late), and a
     # check that alarms while the run is still coming is a false alarm, which teaches people to
-    # ignore the alarm. From the 02:07 refresh slot to 22:00 is 19h53m (was 15h43m from 06:17);
-    # a genuinely missed Tuesday still alarms the same day. PENDING_ALL 5.151, plan 5.1122.
+    # ignore the alarm. From the 02:07 refresh slot to 22:00 is 19h53m (was 15h43m from 06:17).
+    # The watchdog itself starts hours late (Wednesday 03:12 to 17:05 measured), so a missed
+    # Tuesday alarms on Wednesday, before the Wednesday retry exists; if that retry is created
+    # first, the cycle has a run and nothing alarms. PENDING_ALL 5.151, plan 5.1122.
     - cron: '0 22 * * 2'
   workflow_dispatch: {}
 
