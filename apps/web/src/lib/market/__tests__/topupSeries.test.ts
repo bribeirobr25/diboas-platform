@@ -157,7 +157,7 @@ describe('TOPUP-1 wiring', () => {
     expect(job).toMatch(/topup: true/);
     // only on the schedule (decision A-5): never a rehearsal, never a manual dispatch; the whole
     // condition, so an added clause (a stale schedule string would stop every top-up) fails
-    const cond = /\n    if: >-\n((?:      .*\n)+)/.exec(job)?.[1].replace(/\s+/g, ' ').trim();
+    const cond = /\n {4}if: >-\n((?: {6}.*\n)+)/.exec(job)?.[1].replace(/\s+/g, ' ').trim();
     expect(cond).toBe(
       "needs.decide.outputs.run == 'true' && github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.MARKET_TOPUP != 'off'"
     );
