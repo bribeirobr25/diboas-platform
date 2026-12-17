@@ -27,7 +27,9 @@
 > already recorded as incomplete (preserved, not collected again). _"ETF-01 collection step ended with an
 > error"_ means the run did not establish whether the week was recorded. No note promises anything about later
 > scoring. A week recorded before a later failure in the same
-> step gets no section, only a log notice. **If the PR's `quality` check fails on anything OTHER than `memoFigureReconciliation`**
+> step gets no section, only a log notice. **If the PR's `quality` check fails on the `5.1054` tests of
+> `genius-stablecoin-wall`, reword the `/market` sentence it names, never the test (§6). If it fails on anything
+> OTHER than those or `memoFigureReconciliation`**
 > (2026-10-06, `5.478`): a test that reads the monthly series the pipeline writes is pinning a moving value.
 > It is declared in `releaseGateBoundary.test.ts#PIPELINE_DATA_READERS`; fix the test to assert a rule or a
 > value derived from the same series (never widen a band), and confirm with
@@ -217,7 +219,7 @@ Use **"digital dollar"** / **"dólar digital"** / **"Digital-Dollar"** / **"dól
 
 **The weekly memo, the `/market` titles and `editorial-override.json` name no stablecoin at all, "digital dollar" included** (gate GENIUS-WALL-1, since 2026-12-17): reword the sentence without it. The test that enforces it runs in the pull request's CI (`genius-stablecoin-wall.test.ts`), not in `pnpm validate:market-data`.
 
-The `pnpm validate:market-data` check enforces this gate via `scripts/check-market-data-jargon.mjs`. Matches inside keys with `disclosure`, `disclaimer`, or `regulatoryFootnote` in the path are exempted as the regulatory-carveout.
+The `pnpm validate:market-data` check enforces the jargon ban above via `scripts/check-market-data-jargon.mjs`. Matches inside keys with `disclosure`, `disclaimer`, or `regulatoryFootnote` in the path are exempted as the regulatory-carveout.
 
 Reference: `CLAUDE.md` §"Digital dollar terminology + jargon ban (Phase 7 Q2a/Q4/2026-05-13)".
 

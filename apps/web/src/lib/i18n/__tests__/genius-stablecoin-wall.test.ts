@@ -22,7 +22,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { join } from 'node:path';
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { decodeEntities, jsxTexts, sourceLiterals } from '@diboas/test-support';
 import { SHARED_DIR } from '../../../../scripts/market-refresh/lib/paths.mjs';
 import { OG_TRANSLATIONS } from '../../../app/api/og/share/ogTranslations';
@@ -685,10 +685,16 @@ function handKeptMarketText(dir: string): MarketText[] {
   const files = ['regime.json', 'signals.json'];
   if (existsSync(join(dir, OVERRIDE_FILE))) files.push(OVERRIDE_FILE);
   const out: MarketText[] = [];
-  for (const file of files)
-    walkStrings(JSON.parse(readFileSync(join(dir, file), 'utf8')), '', (text, path) =>
-      out.push({ path: `${file}::${path}`, text })
-    );
+  for (const file of files) {
+    const body = readFileSync(join(dir, file), 'utf8');
+    let data: unknown;
+    try {
+      data = JSON.parse(body);
+    } catch (cause) {
+      throw new Error(`${file} is not valid JSON`, { cause });
+    }
+    walkStrings(data, '', (text, path) => out.push({ path: `${file}::${path}`, text }));
+  }
   return out;
 }
 const brokenRules = (text: string): string[] => [
@@ -702,7 +708,10 @@ const marketBreaches = (texts: MarketText[]): string[] =>
   });
 
 describe('5.1054 — the wall reads the /market text a person writes', () => {
-  const texts = handKeptMarketText(SHARED_DIR);
+  let texts: MarketText[] = [];
+  beforeAll(() => {
+    texts = handKeptMarketText(SHARED_DIR);
+  });
 
   it('should find no stablecoin named or paired in the memo, the titles or the override', () => {
     expect(
@@ -716,8 +725,10 @@ describe('5.1054 — the wall reads the /market text a person writes', () => {
     const signals = JSON.parse(readFileSync(join(SHARED_DIR, 'signals.json'), 'utf8'));
     const memo = regime.summary[locale];
     for (const key of ['short', 'detailed', 'plain']) expect(memo[key].trim(), key).not.toBe('');
-    expect(memo.key_supportive_factors.length).toBeGreaterThan(0);
-    expect(memo.key_headwinds.length).toBeGreaterThan(0);
+    // One list may be empty in a truthful memo (a hostile week has no supportive factor).
+    expect(Array.isArray(memo.key_supportive_factors)).toBe(true);
+    expect(Array.isArray(memo.key_headwinds)).toBe(true);
+    expect(memo.key_supportive_factors.length + memo.key_headwinds.length).toBeGreaterThan(0);
     // short, detailed, plain, confidence_level and the two lists. A new text field fails here on
     // purpose: raise the number once the field is known to be read.
     expect(texts.filter((t) => t.path.startsWith(`regime.json::summary.${locale}.`)).length).toBe(
@@ -733,7 +744,7 @@ describe('5.1054 — the wall reads the /market text a person writes', () => {
         ]
       ),
     ];
-    expect(titles.length, 'titles in one language (18 on 2026-12-17)').toBeGreaterThanOrEqual(12);
+    expect(titles.length, 'titles in one language (19 on 2026-12-17)').toBeGreaterThanOrEqual(12);
     expect(titles.filter((title) => !title || !read.has(title))).toEqual([]);
   });
 
@@ -811,7 +822,7 @@ describe('5.1054 — the wall reads the /market text a person writes', () => {
 
     it('should fail, not skip, an override it cannot parse and a missing memo', () => {
       withFiles({ ...clean, [OVERRIDE_FILE]: '{"a":' }, (dir) =>
-        expect(() => handKeptMarketText(dir)).toThrow()
+        expect(() => handKeptMarketText(dir)).toThrow(/editorial-override\.json is not valid JSON/)
       );
       withFiles({ 'signals.json': '{}' }, (dir) =>
         expect(() => handKeptMarketText(dir)).toThrow(/ENOENT/)
