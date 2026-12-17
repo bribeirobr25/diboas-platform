@@ -5,6 +5,7 @@
  * to end with every provider faked, the zero-value rule, the POST source and
  * the commit guard's revisable list. No network; no committed data.
  */
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,9 +14,16 @@ import { collectSeries, comparable } from '../../../../scripts/market-data/colle
 import { compareCloses, monthlyChanges } from '../../../../scripts/market-data/checks.mjs';
 import { createFetcher } from '../../../../scripts/market-data/fetch-source.mjs';
 import { createStore, sameValue } from '../../../../scripts/market-data/store.mjs';
-import { evaluateStaged, parseNumstat } from '../../../../scripts/market-data/commit-guard.mjs';
+import {
+  evaluateStaged,
+  parseNumstat,
+  windowContents,
+  windowViolations,
+} from '../../../../scripts/market-data/commit-guard.mjs';
 import { SERIES as SERIES_MJS, SOURCES } from '../../../../scripts/market-data/catalogue.mjs';
 import * as P from '../../../../scripts/market-data/parsers.mjs';
+
+const GUARD = path.resolve(__dirname, '../../../../scripts/market-data/commit-guard.mjs');
 
 // catalogue.mjs is untyped JavaScript; its rows are read through this shape
 type CatalogueRow = {
@@ -568,6 +576,19 @@ describe('an ECB MIR rate accepts a confirmed month inside its window and blocks
     );
   });
 
+  it('should count the window from the newest stored month when a new month arrives in the same run', async () => {
+    const store = freshStore();
+    const first = await runMir({ primary: RATES.slice(0, 24), check: RATES.slice(0, 24), store });
+    expect(first.blocked).toEqual([]);
+    // newest stored is 2026-08: March is five months back (inside); counted from the
+    // newly fetched 2026-09 it would be six (outside)
+    const march = bump(RATES, 18);
+    const out = await runMir({ primary: march, check: march, store });
+    expect(out.blocked).toEqual([]);
+    expect(storedClose(store, DATES[18])).toBe(String(march[18].close));
+    expect(storedClose(store, DATES[24])).toBe(String(RATES[24].close));
+  });
+
   it('should block a changed month that no check compared', async () => {
     const store = await seeded();
     const changed = bump(RATES, 21);
@@ -616,7 +637,11 @@ describe('an ECB MIR rate accepts a confirmed month inside its window and blocks
       primary: RATES,
       check: RATES,
       store,
-      primaryBody: withStatus(RATES, { [DATES[24]]: 'P' }),
+      // a flagged month before the series' start date is not counted
+      primaryBody: withStatus([{ date: '2024-08-01', close: 1.9 }, ...RATES], {
+        '2024-08-01': 'P',
+        [DATES[24]]: 'P',
+      }),
     });
     expect(out.notes.join(' ')).toMatch(
       /1 value\(s\) flagged by the publisher as estimated or provisional \(latest 2026-09-01: P\)/
@@ -746,6 +771,148 @@ describe('the store, the fetch layer and the guard handle official statistics', 
       deleted: NaN,
     });
   });
+
+  it('should refuse a removed month, a repeated date and an empty file in a windowed file', () => {
+    const p = 'market/daily/rate_es_deposit_1y.csv';
+    const mod = [{ status: 'M', path: p }];
+    const csv = (rows: [string, number][]) =>
+      `date,open,high,low,close,source\n${rows.map(([d, v]) => `${d},,,,${v},ecb`).join('\n')}\n`;
+    const months = ['2026-05-01', '2026-06-01', '2026-07-01', '2026-08-01', '2026-09-01'];
+    const before = csv(months.map((d) => [d, 2]));
+    const check = (after: string, added = 1, deleted = 1) =>
+      evaluateStaged(
+        mod,
+        new Map([[p, { added, deleted }]]),
+        {},
+        new Map(),
+        new Map([[p, { before, after }]])
+      );
+    // an in-window month removed and a new month appended (one line each way)
+    const removed = csv(
+      [...months.filter((d) => d !== '2026-06-01'), '2026-10-01'].map((d) => [d, 2])
+    );
+    expect(check(removed)).toEqual([`${p}: 2026-06-01 removed`]);
+    // a second line for an old date, placed ABOVE the original, so a last-wins read would miss it
+    const dup = before.replace(
+      '2026-05-01,,,,2,ecb\n',
+      '2026-05-01,,,,9.9,ecb\n2026-05-01,,,,2,ecb\n'
+    );
+    expect(check(dup, 1, 0)).toEqual([`${p}: 2026-05-01 appears more than once`]);
+    // an emptied file is refused with a reason, not a crash
+    expect(check('', 0, 6)).toEqual([
+      `${p}: more lines removed than added in a revisable file (a revision replaces a line)`,
+    ]);
+    expect(windowViolations(p, { before, after: '' }, 6)).toEqual([
+      `${p}: STORE: ${p} (after) exists but is empty`,
+    ]);
+  });
+
+  it('should count the guard window from the file before the change, as the collector does', () => {
+    const p = 'market/daily/rate_es_deposit_1y.csv';
+    const csv = (rows: [string, number][]) =>
+      `date,open,high,low,close,source\n${rows.map(([d, v]) => `${d},,,,${v},ecb`).join('\n')}\n`;
+    const months = [
+      '2026-04-01',
+      '2026-05-01',
+      '2026-06-01',
+      '2026-07-01',
+      '2026-08-01',
+      '2026-09-01',
+      '2026-10-01',
+    ];
+    const before = csv(months.map((d) => [d, 2]));
+    // November arrives with a change to May: five months back from October (inside),
+    // six from November (outside)
+    const after = csv([...months, '2026-11-01'].map((d) => [d, d === '2026-05-01' ? 2.1 : 2]));
+    expect(windowViolations(p, { before, after }, 6)).toEqual([]);
+    const april = csv([...months, '2026-11-01'].map((d) => [d, d === '2026-04-01' ? 2.1 : 2]));
+    expect(windowViolations(p, { before, after: april }, 6)).toEqual([
+      `${p}: 2026-04-01 changed outside its 6-month revision window`,
+    ]);
+  });
+
+  it('should refuse a binary diff of an append-only file', () => {
+    const p = 'market/daily/spy.csv';
+    expect(evaluateStaged([{ status: 'M', path: p }], parseNumstat(`-\t-\t${p}\0`))).toEqual([
+      `${p}: unreadable line counts (a binary or missing diff)`,
+    ]);
+  });
+
+  it('should read the before and after text of modified windowed files only', () => {
+    const asked: string[] = [];
+    const blob = (spec: string) => {
+      asked.push(spec);
+      return Buffer.from(spec.startsWith('B:') ? 'old' : 'new');
+    };
+    const changes = [
+      { status: 'M', path: 'market/daily/rate_es_deposit_1y.csv' },
+      { status: 'A', path: 'market/daily/rate_de_deposit_1y.csv' },
+      { status: 'M', path: 'market/daily/spy.csv' },
+    ];
+    const got = windowContents(changes, blob, 'B:', 'A:');
+    expect([...got]).toEqual([
+      ['market/daily/rate_es_deposit_1y.csv', { before: 'old', after: 'new' }],
+    ]);
+    expect(asked).toEqual([
+      'B:market/daily/rate_es_deposit_1y.csv',
+      'A:market/daily/rate_es_deposit_1y.csv',
+    ]);
+  });
+
+  it('should pass an in-window confirmation and refuse an older change when the guard runs on a real index', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-'));
+    try {
+      const env: NodeJS.ProcessEnv = {
+        NODE_ENV: 'test',
+        PATH: process.env.PATH,
+        HOME: root,
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_AUTHOR_NAME: 't',
+        GIT_AUTHOR_EMAIL: 't@example.invalid',
+        GIT_COMMITTER_NAME: 't',
+        GIT_COMMITTER_EMAIL: 't@example.invalid',
+      };
+      const git = (...a: string[]) =>
+        execFileSync('git', ['-C', root, ...a], { encoding: 'utf8', stdio: 'pipe', env });
+      const guard = () => spawnSync('node', [GUARD], { cwd: root, encoding: 'utf8', env });
+      const file = path.join(root, 'market/daily/rate_es_deposit_1y.csv');
+      const csv = (rows: [string, number][]) =>
+        `date,open,high,low,close,source\n${rows.map(([d, v]) => `${d},,,,${v},ecb`).join('\n')}\n`;
+      const months = [
+        '2026-04-01',
+        '2026-05-01',
+        '2026-06-01',
+        '2026-07-01',
+        '2026-08-01',
+        '2026-09-01',
+        '2026-10-01',
+      ];
+      git('init', '-q', '-b', 'main');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, csv(months.map((d) => [d, 2])));
+      git('add', '-A');
+      git('commit', '-q', '-m', 'seed');
+      // November arrives with May confirmed: inside the window counted from October
+      fs.writeFileSync(
+        file,
+        csv([...months, '2026-11-01'].map((d) => [d, d === '2026-05-01' ? 2.1 : 2]))
+      );
+      git('add', '-A');
+      const ok = guard();
+      expect(ok.status, ok.stdout + ok.stderr).toBe(0);
+      // April changed instead: outside it
+      fs.writeFileSync(
+        file,
+        csv([...months, '2026-11-01'].map((d) => [d, d === '2026-04-01' ? 2.1 : 2]))
+      );
+      git('add', '-A');
+      const refused = guard();
+      expect(refused.status).toBe(1);
+      expect(refused.stderr).toMatch(/2026-04-01 changed outside its 6-month revision window/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }, 30_000);
 
   it('should give every catalogue series a unique id and a comparison its kind supports', () => {
     const ids = SERIES.map((s) => s.id);

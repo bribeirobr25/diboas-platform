@@ -134,6 +134,16 @@ const run = async (
   const out = await collectSeries(s, { store, fetcher, today: TODAY, backfill: false, exceptions });
   return { out, store };
 };
+const logged = (store: ReturnType<typeof createStore>) => {
+  const f = path.join(store.root, 'revisions.jsonl');
+  return fs.existsSync(f)
+    ? fs
+        .readFileSync(f, 'utf8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l))
+    : [];
+};
 const written = (store: ReturnType<typeof createStore>) =>
   fs.existsSync(path.join(store.root, 'daily', 't.csv'));
 
@@ -192,6 +202,63 @@ describe('collectSeries: a series is stored only when every check passes', () =>
     expect(out.blocked.join()).toMatch(/not_a_trading_day/);
     expect(written(store)).toBe(false);
     expect(fs.existsSync(path.join(store.root, 'events', 't.distributions.csv'))).toBe(false);
+  });
+
+  it('should log a stored distribution that changed at the source, and store nothing', async () => {
+    const { store } = await run(series(), {
+      'p.test': yahoo(undefined, DIV),
+      'c.test': cnbc(),
+      'n.test': nasdaqDiv(DIV),
+    });
+    const moved = [{ date: '2026-10-15', amount: 0.6 }];
+    const { out } = await run(
+      series(),
+      { 'p.test': yahoo(undefined, moved), 'c.test': cnbc(), 'n.test': nasdaqDiv(moved) },
+      { store }
+    );
+    expect(out.blocked.join()).toMatch(/1 stored distribution\(s\) changed at the source/);
+    expect(logged(store)).toEqual([
+      expect.objectContaining({
+        series: 't.distributions',
+        date: '2026-10-15',
+        stored: 0.5,
+        fetched: 0.6,
+        accepted: false,
+      }),
+    ]);
+  });
+
+  it('should log a revisable change as refused, and store nothing, when the derived series fail', async () => {
+    const s = series({ revisable: true });
+    const routes = { 'p.test': yahoo(undefined, DIV), 'c.test': cnbc(), 'n.test': nasdaqDiv(DIV) };
+    const { out: first, store } = await run(s, routes);
+    expect(first.blocked).toEqual([]);
+    const i = DAYS.length - 3;
+    const revised = DAYS.map((_, k) =>
+      k === i ? Math.round((close(k) + 0.2) * 100) / 100 : close(k)
+    );
+    // a fault in the derived series: a distribution dated on a Saturday
+    const faulty = {
+      ...store,
+      planEvents: (id: string, events: object[], opts: { runAt: string }) => {
+        const r = store.planEvents(id, events, opts);
+        return { ...r, all: [...r.all, { date: '2026-10-17', amount: 0.1, sources: 'yahoo' }] };
+      },
+    };
+    const { out } = await run(
+      s,
+      { 'p.test': yahoo(revised, DIV), 'c.test': cnbc(revised), 'n.test': nasdaqDiv(DIV) },
+      { store: faulty }
+    );
+    expect(out.blocked.join()).toMatch(/derived series: .*no trading day/);
+    const line = fs
+      .readFileSync(path.join(store.root, 'daily', 't.csv'), 'utf8')
+      .split('\n')
+      .find((l) => l.startsWith(`${DAYS[i]},`));
+    expect(line?.split(',')[4]).toBe(String(close(i)));
+    expect(logged(store)).toEqual([
+      expect.objectContaining({ date: DAYS[i], fetched: revised[i], accepted: false }),
+    ]);
   });
 
   it('should BLOCK a check outlier, and unblock it only with an exception bound to that source AND value', async () => {

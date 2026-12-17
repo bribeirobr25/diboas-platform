@@ -1302,10 +1302,13 @@ pinned by a test that was watched failing.
   published one: US M2 (the Fed revises months older than any overlap) and Eurostat's HICP, over
   their whole history; and the ECB's four MIR bank rates (the ECB publishes each month as provisional
   and confirms it a month later, sometimes at another value), only inside `revisionWindowMonths: 6`
-  (the six newest stored months) and only on a date a check agreed with, a reviewed `check`
-  exception counting as agreement (founder ruling 2026-12-15, register `5.1118`). Anything older, or
-  unchecked, still blocks for review. For a windowed file the commit guard re-checks the window from
-  the file itself and refuses a revisable file that loses more lines than it gains. The log's key is
+  (the six newest stored months) and only on a date a check agreed with (founder ruling 2026-12-15,
+  register `5.1118`); a reviewed `check` exception bound to the new value also counts as agreement
+  (the approved plan's reading, not the ruling's words). Anything older, or unchecked, still blocks
+  for review. The window is counted from the newest month stored before the run, by the collector
+  and the guard alike. For a windowed file the commit guard re-checks that window from the file
+  itself (it does not re-check the agreement) and refuses a removed month, a date written twice and
+  an unreadable file; any revisable file that loses more lines than it gains is refused. The log's key is
   the change and its outcome (`accepted`, `kept_by_review`; a missing field reads as false), so a
   revision first refused and later kept or accepted gets one more line, never a repeat. Do not add
   `revisable` to a price series to make a block go away: the MIR window answered a measured

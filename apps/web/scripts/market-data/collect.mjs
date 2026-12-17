@@ -290,9 +290,11 @@ export async function collectSeries(s, { store, fetcher, today, backfill, except
   const testDates = new Set(
     rows.filter((r) => !storedDates.has(r.date) || changed(r)).map((r) => r.date)
   );
-  if (primary.flagged?.length)
+  // only the stored range counts (the source can return earlier years)
+  const flagged = (primary.flagged ?? []).filter((f) => f.date >= s.since);
+  if (flagged.length)
     out.notes.push(
-      `${primary.flagged.length} value(s) flagged by the publisher as estimated or provisional (latest ${primary.flagged.at(-1).date}: ${primary.flagged.at(-1).flag})`
+      `${flagged.length} value(s) flagged by the publisher as estimated or provisional (latest ${flagged.at(-1).date}: ${flagged.at(-1).flag})`
     );
 
   const { checkedThrough, agreed } = await runChecks(s, {

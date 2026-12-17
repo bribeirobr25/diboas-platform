@@ -97,10 +97,23 @@ export const WINDOWED = new Map(
  * @param {number} months
  */
 export function windowViolations(path, { before, after }, months) {
-  const old = readCsvText(before);
-  const now = new Map(readCsvText(after).map((r) => [r.date, JSON.stringify(r)]));
-  const newest = old.at(-1)?.date ?? null;
+  let old;
+  let rows;
+  try {
+    old = readCsvText(before, `${path} (before)`);
+    rows = readCsvText(after, `${path} (after)`);
+  } catch (e) {
+    return [`${path}: ${e.message}`];
+  }
   const out = [];
+  // one line per date: a second line for a stored date would let a change pass unseen
+  const now = new Map();
+  for (const r of rows) {
+    if (now.has(r.date)) out.push(`${path}: ${r.date} appears more than once`);
+    now.set(r.date, JSON.stringify(r));
+  }
+  // the window is counted from the newest date stored BEFORE the change, as the collector does
+  const newest = old.at(-1)?.date ?? null;
   for (const r of old) {
     const line = now.get(r.date);
     if (line == null) out.push(`${path}: ${r.date} removed`);
@@ -108,6 +121,26 @@ export function windowViolations(path, { before, after }, months) {
       out.push(`${path}: ${r.date} changed outside its ${months}-month revision window`);
   }
   return out;
+}
+
+/**
+ * The before and after text of every modified windowed file, read through `blob`
+ * (`git show <spec>`), for `evaluateStaged`'s window re-check.
+ *
+ * @param {{status: string, path: string}[]} changes
+ * @param {(spec: string) => Buffer | string} blob
+ * @param {string} before the "before" tree prefix, e.g. `HEAD:` or `<commit>^:`
+ * @param {string} after the "after" tree prefix, e.g. `:` (the index) or `<commit>:`
+ */
+export function windowContents(changes, blob, before, after) {
+  return new Map(
+    changes
+      .filter((c) => c.status[0] === 'M' && WINDOWED.has(c.path))
+      .map((c) => [
+        c.path,
+        { before: String(blob(before + c.path)), after: String(blob(after + c.path)) },
+      ])
+  );
 }
 const REBUILT = /^market\/derived\//;
 // Changed only through a reviewed pull request, never by a collection: the exceptions
@@ -265,17 +298,7 @@ if (isDirectInvocation(import.meta.url)) {
         .filter((c) => c.status[0] === 'M' && ETF_GROWS.some((r) => r.test(c.path)))
         .map((c) => [c.path, onlyAppends(blob(before + c.path), blob(after + c.path))])
     );
-    const contents = new Map(
-      changes
-        .filter((c) => c.status[0] === 'M' && WINDOWED.has(c.path))
-        .map((c) => [
-          c.path,
-          {
-            before: blob(before + c.path).toString('utf8'),
-            after: blob(after + c.path).toString('utf8'),
-          },
-        ])
-    );
+    const contents = windowContents(changes, (spec) => blob(spec).toString('utf8'), before, after);
     paths += changes.length;
     refused.push(...evaluateStaged(changes, numstat, args.scope, appends, contents));
   }
