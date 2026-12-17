@@ -112,7 +112,7 @@ The CSP has additional allowlists for non-script directives that are worth disti
 - **`connect-src`** — `api.diboas.com` (own API — **data-exfiltration risk if taken over**; `api.diboas-analytics.com` and its staging twin were removed 2026-11-11, decision G-2: no diBoaS Analytics product), `vitals.vercel-analytics.com` (Vercel web-vitals), `app.posthog.com` + `*.posthog.com` (PostHog `/decide` and ingest POSTs — broader wildcard than script-src because the SDK posts to non-`.i.` subdomains too), `*.google-analytics.com`, `*.googletagmanager.com`, `*.doubleclick.net` (GA4 collect + tag-manager + DoubleClick beacons)
 - **`img-src`** — `cdn.diboas.com` (asset CDN; **asset-substitution risk only if taken over** — no data exfil)
 - **`media-src`** — `cdn.diboas.com` (same as above)
-- **`worker-src`** — `'self' blob:` (Sentry session-replay spawns a worker from a `blob:` URL; documented in MONITORING_OPS.md § B)
+- **`worker-src`** — `'self' blob:` (PostHog's session recorder starts a worker from a `blob:` URL for canvas capture; documented in MONITORING_OPS.md § C. It was added for Sentry's session replay, removed 2026-12-17, 5.902)
 
 The distinction matters for subdomain-takeover analysis (see §5.4). A dangling `cdn.diboas.com` would let an attacker swap images/video; a dangling `api.diboas.com` would let an attacker intercept fetch responses to logged-in users. Don't conflate the two.
 

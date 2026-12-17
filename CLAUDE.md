@@ -19,7 +19,7 @@ the legacy line.**
 - **Monorepo:** Turborepo + pnpm 10.33 workspaces (supply-chain hardened: script-blocking allowlist + 3-day `minimumReleaseAge`; re-resolving commands need `--config.minimumReleaseAge=0`)
 - **i18n:** react-intl (4 locales: en, pt-BR, es, de)
 - **Testing:** Vitest, @vitest/coverage-v8, Lighthouse CI, Playwright + axe-core (the accessibility audit; `scripts/pa11y.mjs` keeps its old name)
-- **Monitoring:** Sentry (error tracking + session replay), PostHog (product analytics), GA4 (traffic analytics), web-vitals
+- **Monitoring:** Sentry (error tracking; browser traces only after a consent that names them, none yet), PostHog (product analytics), GA4 (traffic analytics), web-vitals
 - **Security:** DOMPurify, Upstash Redis rate limiting, AES-256-GCM encryption, HMAC blind indexing
 - **Email:** Resend (transactional email with retry + backoff)
 - **Database:** Neon PostgreSQL (serverless)
@@ -335,7 +335,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 ## Monitoring
 
-Sentry (errors + replay) · PostHog (product) · GA4 (traffic) · web-vitals. All consent-gated
+Sentry (errors) · PostHog (product) · GA4 (traffic) · web-vitals. All consent-gated
 where it matters, all lazy-loaded, all in `apps/web`.
 
 **The operating playbook, every config invariant, and the verification and rotation runbooks

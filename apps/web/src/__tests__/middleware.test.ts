@@ -135,6 +135,21 @@ describe('middleware', () => {
       }
     });
 
+    // P20 (5.902): Sentry replay is gone, but PostHog's recorder still starts a `blob:` worker for
+    // canvas capture. The directive stays exactly `'self' blob:`: no `data:` (posthog-js falls back
+    // to a `data:` worker, which must stay blocked), no wildcard.
+    it("should keep worker-src exactly 'self' blob:, in dev and production", () => {
+      for (const env of ['test', 'production']) {
+        vi.stubEnv('NODE_ENV', env);
+        const csp = middleware(makeRequest('/en')).headers.get('Content-Security-Policy') ?? '';
+        const worker = csp
+          .split(';')
+          .map((d) => d.trim())
+          .filter((d) => d.startsWith('worker-src'));
+        expect(worker, env).toEqual(["worker-src 'self' blob:"]);
+      }
+    });
+
     // Regression guard for the PostHog CSP fix (2026-06-01, corrected same day).
     // PostHog SDK loads `array.js`, `recorder.js`, `surveys.js` etc. from
     // `<region>-assets.i.posthog.com` (US: `us-assets.i.posthog.com`,

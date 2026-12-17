@@ -12,7 +12,7 @@ The main web application for diBoaS — a goal-driven wealth building platform (
 - **Tailwind CSS 3**
 - **react-intl** for internationalization (4 locales: en, pt-BR, es, de)
 - **Storybook** for component development
-- **Sentry** for error monitoring + session replay
+- **Sentry** for error monitoring (no session replay since 2026-12-17, register 5.902)
 
 ## Installation
 
