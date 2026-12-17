@@ -54,8 +54,11 @@
 # and enforces nothing (post-merge audit, 2026-11-11).
 /apps/web/scripts/market-data/                     @bribeirobr25
 /apps/web/scripts/market-refresh/retry-decision.mjs @bribeirobr25
+# the ETF route's adapters and rules, which the ETF collection writes the store with (plan MP-5)
+/apps/web/scripts/market-refresh/etf-daily/         @bribeirobr25
 /.github/workflows/market-refresh-watchdog.yml     @bribeirobr25
 /.github/workflows/market-data-collect.yml         @bribeirobr25
 /.github/workflows/market-data-collect-watchdog.yml @bribeirobr25
+/.github/workflows/market-etf-collect.yml          @bribeirobr25
 /.github/workflows/market-publish-drift.yml        @bribeirobr25
 /.github/workflows/market-refresh-weekly.yml       @bribeirobr25
