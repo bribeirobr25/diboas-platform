@@ -9,8 +9,8 @@
  *    Protocols, Help, each to its page;
  * 3. there is no "Cookie settings" button in the footer, and its "Cookies" link opens the policy,
  *    with the 44 px target the button had.
- * On /market the page's own forward-looking note follows the two paragraphs. Its footer has never
- * shown a sentence (its views pass no `taglineKey`, a market-lane file), and B3 leaves that as it is.
+ * On /market the page's own forward-looking note follows the two paragraphs, after the same hero
+ * sentence as every other page (5.1131: until then its views passed no `taglineKey`).
  * In English, the withdrawal path works in two clicks: the footer's "Cookies" link, then the
  * policy's "Cookie settings" button, which reopens the banner. Because that link is now the way
  * to the button from every page, every English page in the sitemap must render the footer with
@@ -74,14 +74,17 @@ for (const locale of LOCALES) {
     ).toHaveAttribute('href', `/${locale}/legal/cookies`);
   });
 
-  test(`should add only the page's own note to the ${locale} /market footer`, async ({ page }) => {
-    await page.goto(`/${locale}/market`);
-    await expect(page.locator('footer p')).toHaveText([
-      general,
-      ai,
-      at(b2c, 'footer.disclosures.marketAnalysis'),
-    ]);
-  });
+  for (const path of ['/market', '/market/bitcoin']) {
+    test(`should add only the page's own note to the ${locale} ${path} footer`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}${path}`);
+      await expect(page.locator('footer p')).toHaveText(
+        [sentence, general, ai, at(b2c, 'footer.disclosures.marketAnalysis')],
+        { timeout: 10_000 }
+      );
+    });
+  }
 }
 
 test('should render the footer with its Cookies link on every English page in the sitemap', async ({

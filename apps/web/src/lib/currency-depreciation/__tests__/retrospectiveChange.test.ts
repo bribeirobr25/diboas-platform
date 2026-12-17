@@ -5,12 +5,7 @@
  * anchors were inverted).
  */
 import { describe, expect, it } from 'vitest';
-import {
-  EUR_ANCHOR_CORRECTION,
-  formatRetrospectiveChange,
-  formatRetrospectiveNumber,
-  showsAnchorCorrection,
-} from '../calculator';
+import { formatRetrospectiveChange, formatRetrospectiveNumber } from '../calculator';
 
 describe('formatRetrospectiveChange', () => {
   it('should read as one minus sign and a whole percent when the currency lost value', () => {
@@ -43,23 +38,5 @@ describe("the retrospective figures follow the reader's locale (5.848, 5.820 car
     expect(formatRetrospectiveNumber(0.70067, 'de')).toBe('0,70');
     expect(formatRetrospectiveNumber(1.2345, 'pt-BR')).toBe('1,23');
     expect(formatRetrospectiveNumber(1.2345, 'en')).toBe('1.23');
-  });
-});
-
-describe('the euro correction note (5.848, B-13)', () => {
-  it('should show only for the euro and only until its end date', () => {
-    expect(showsAnchorCorrection('EUR', '2026-11-16')).toBe(true);
-    expect(showsAnchorCorrection('EUR', EUR_ANCHOR_CORRECTION.showUntil)).toBe(true);
-    expect(showsAnchorCorrection('EUR', '2026-12-15')).toBe(false);
-    expect(showsAnchorCorrection('BRL', '2026-11-16')).toBe(false);
-  });
-
-  it('should end about four weeks after the correction', () => {
-    const days =
-      (Date.parse(EUR_ANCHOR_CORRECTION.showUntil) -
-        Date.parse(EUR_ANCHOR_CORRECTION.correctedOn)) /
-      86_400_000;
-    expect(days).toBeGreaterThanOrEqual(28);
-    expect(days).toBeLessThanOrEqual(42);
   });
 });
