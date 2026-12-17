@@ -115,6 +115,13 @@ export function createStore(root) {
    * caller writes only once every check for the series has passed).
    * `keep` holds dates whose changed value a reviewed exception resolved by
    * keeping the stored value. Returns the full planned series.
+   *
+   * @param {string} series
+   * @param {{date: string, close: number, open?: number, high?: number, low?: number}[]} rows
+   * @param {{source: string, revisable?: boolean, revisionWindowMonths?: number,
+   *   verified?: Set<string>, runAt: string, keep?: Set<string>}} opts — `revisionWindowMonths`
+   *   bounds a revisable change to that many newest stored months; `verified`, when given, the
+   *   dates a check agreed with (5.1118)
    */
   function planDaily(
     series,
