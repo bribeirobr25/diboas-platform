@@ -217,21 +217,6 @@ export function formatRetrospectiveNumber(
   }).format(value);
 }
 
-/**
- * The euro's retrospective anchors were inverted until 2026-11 (5.848). Decision B-13
- * (DR-2026-11-10): a dated correction note under the euro's result for four weeks. The
- * note hides itself after `showUntil`; the register row closes when this constant and
- * the note are deleted. `correctedOn` is the month the note names.
- */
-export const EUR_ANCHOR_CORRECTION = {
-  correctedOn: '2026-11-10',
-  showUntil: '2026-12-14',
-} as const;
-
-export function showsAnchorCorrection(currency: string, todayIso: string): boolean {
-  return currency === 'EUR' && todayIso.slice(0, 10) <= EUR_ANCHOR_CORRECTION.showUntil;
-}
-
 export function calculateCurrencyDepreciationRetrospective(
   input: CurrencyDepreciationRetrospectiveInput,
   snapshot: MarketDataSnapshot

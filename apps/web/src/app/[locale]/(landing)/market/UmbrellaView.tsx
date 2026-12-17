@@ -267,6 +267,7 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
         </section>
 
         <MinimalFooter
+          taglineKey="landing-b2c.footer.tagline"
           navLinks={B2C_FOOTER_NAV}
           disclosureKeys={B2C_FOOTER_DISCLOSURES}
           extraDisclosureKeys={MARKET_FOOTER_EXTRA_DISCLOSURES}
