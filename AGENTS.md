@@ -47,6 +47,8 @@ For every AI agent working in this repository (Claude Code, Codex, GPT Work and 
   settings, new vendors or keys, unruled Legal/Brand/Product questions and I-2, I-8/Real stay the
   founder's in every case, with one named exception for production data: the market lane's store
   PRs to the private market data store, merged within that lane's delegation after the full process
-  and green checks (`DR-2026-12-15-market-founder-answers`).
+  and green checks (`DR-2026-12-15-market-founder-answers`); the store repository runs no CI, so for
+  a store PR "green checks" means the evidence list pasted in its body
+  (`DR-2026-12-17-market-founder-answers` § Question 3).
 - Agent-to-agent notes go in the private `diboas-docs` repository (`cc-sync/`, `gpt-sync/`), never
   in this one.

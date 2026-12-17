@@ -14,7 +14,11 @@ import zlib from 'node:zlib';
 import { afterEach, describe, expect, it } from 'vitest';
 import { monthlyBars, weeklyCloses } from '../../../../scripts/market-data/derive.mjs';
 import { compareCloses, reconcileDistributions } from '../../../../scripts/market-data/checks.mjs';
-import { createStore, readCsv } from '../../../../scripts/market-data/store.mjs';
+import {
+  createStore,
+  readCsv,
+  withinRevisionWindow,
+} from '../../../../scripts/market-data/store.mjs';
 import { SERIES as SERIES_TYPED } from '../../../../scripts/market-data/catalogue.mjs';
 import { strictFridayCloses } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 
@@ -355,6 +359,104 @@ describe('the store plans before it writes, and never rewrites a stored day', ()
     expect(
       fs.readFileSync(path.join(store.root, 'revisions.jsonl'), 'utf8').trim().split('\n')
     ).toHaveLength(1);
+  });
+
+  it('should log a kept day as kept and not accepted when a reviewed keep holds a revisable series', () => {
+    const store = createStore(freshDir());
+    seed(store, [{ date: '2026-09-01', open: '', high: '', low: '', close: 2.29, source: 'ecb' }]);
+    const plan = store.planDaily('x', [{ date: '2026-09-01', close: 2.3 }], {
+      source: 'ecb',
+      revisable: true,
+      runAt,
+      keep: new Set(['2026-09-01']),
+    });
+    expect(plan.blocked).toBe(false);
+    expect(plan.all[0].close).toBe('2.29');
+    expect(plan.revisions[0]).toMatchObject({ accepted: false, kept_by_review: true });
+  });
+
+  it('should accept a revisable change only inside its window of months when the series has one', () => {
+    const store = createStore(freshDir());
+    const months = [
+      '2026-03-01',
+      '2026-04-01',
+      '2026-05-01',
+      '2026-06-01',
+      '2026-07-01',
+      '2026-08-01',
+      '2026-09-01',
+      '2026-10-01',
+    ];
+    seed(
+      store,
+      months.map((date) => ({ date, open: '', high: '', low: '', close: 1, source: 'ecb' }))
+    );
+    // October is the newest stored month: May is 5 months back (inside six), April 6 (outside)
+    const plan = store.planDaily(
+      'x',
+      [
+        { date: '2026-04-01', close: 2 },
+        { date: '2026-05-01', close: 2 },
+      ],
+      { source: 'ecb', revisable: true, revisionWindowMonths: 6, runAt }
+    );
+    const byDate = Object.fromEntries(
+      plan.revisions.map((r: { date: string; accepted: boolean }) => [r.date, r.accepted])
+    );
+    expect(byDate).toEqual({ '2026-04-01': false, '2026-05-01': true });
+    expect(plan.blocked).toBe(true);
+    expect(withinRevisionWindow('2026-10-01', '2026-05-01', 6)).toBe(true);
+    expect(withinRevisionWindow('2026-10-01', '2026-04-01', 6)).toBe(false);
+  });
+
+  it('should refuse a revisable change that no check verified when the caller names the verified dates', () => {
+    const store = createStore(freshDir());
+    seed(store, [{ date: '2026-09-01', open: '', high: '', low: '', close: 1, source: 'ecb' }]);
+    const plan = store.planDaily('x', [{ date: '2026-09-01', close: 2 }], {
+      source: 'ecb',
+      revisable: true,
+      revisionWindowMonths: 6,
+      verified: new Set(),
+      runAt,
+    });
+    expect(plan.revisions[0]).toMatchObject({ accepted: false, kept_by_review: false });
+    expect(plan.blocked).toBe(true);
+  });
+
+  it('should log one line per outcome when a revision is first blocked, then kept or accepted', () => {
+    const store = createStore(freshDir());
+    const rev = {
+      series: 'x',
+      date: '2026-09-01',
+      stored: 2.29,
+      fetched: 2.3,
+      source: 'ecb',
+      detected_at: runAt,
+      accepted: false,
+      kept_by_review: false,
+    };
+    const lines = () =>
+      fs.readFileSync(path.join(store.root, 'revisions.jsonl'), 'utf8').trim().split('\n');
+    expect(store.logRevisions([rev])).toBe(1);
+    expect(store.logRevisions([{ ...rev, kept_by_review: true }])).toBe(1);
+    expect(store.logRevisions([{ ...rev, kept_by_review: true }])).toBe(0);
+    expect(store.logRevisions([{ ...rev, accepted: true }])).toBe(1);
+    expect(lines()).toHaveLength(3);
+  });
+
+  it('should match a legacy line without kept_by_review to a new detection that is not kept', () => {
+    const store = createStore(freshDir());
+    const legacy = {
+      series: 'x.distributions',
+      date: '2026-09-21',
+      stored: 0.75,
+      fetched: 0.76,
+      source: 'yahoo',
+      detected_at: runAt,
+      accepted: false,
+    };
+    expect(store.logRevisions([legacy])).toBe(1);
+    expect(store.logRevisions([{ ...legacy, kept_by_review: false }])).toBe(0);
   });
 
   it('should treat an existing but empty series file as damage, never as "nothing stored"', () => {

@@ -40,7 +40,7 @@ import {
   parseExceptions,
 } from './exceptions.mjs';
 import { createFetcher } from './fetch-source.mjs';
-import { createStore, sameValue, toCsv } from './store.mjs';
+import { createStore, sameValue, toCsv, withinRevisionWindow } from './store.mjs';
 import { isDirectInvocation } from '../market-refresh/lib/invocation.mjs';
 
 export const OVERLAP_DAYS = 45;
@@ -139,12 +139,17 @@ export function comparable(s, c, primaryRows, checkRows) {
  * @param {Set<string>} testDates the dates this run would write: new days AND
  *   stored days whose value changed at the source (a revision is checked like
  *   a new value; review of #820)
- * @returns {Promise<string|null>} the newest date at least one covering check
- *   has published (rows after it are held), or null when no check covers the window
+ * @returns {Promise<{checkedThrough: string|null, agreed: Set<string>}>}
+ *   `checkedThrough`: the newest date at least one covering check has published
+ *   (rows after it are held), or null when no check covers the window;
+ *   `agreed`: every date some check compared and agreed with, or whose
+ *   disagreement a reviewed `check` exception waived (a revision inside a
+ *   series' window is accepted only on such a date, 5.1118)
  */
 async function runChecks(s, { rows, testDates, from, to, today, fetcher, exceptions, out }) {
   const results = [];
   let checkedThrough = null;
+  const agreedAny = new Set();
   for (const c of s.checks) {
     const cFrom = c.since && c.since > from ? c.since : from;
     const inCoverage = rows.filter((r) => r.date >= cFrom);
@@ -160,6 +165,7 @@ async function runChecks(s, { rows, testDates, from, to, today, fetcher, excepti
       const res = compareCloses(eligible, cmp.check, c.tolerance, cmp.opts);
       const bad = new Set(res.outliers.map((o) => o.date));
       const agreed = new Set(cmp.check.map((r) => r.date).filter((d) => !bad.has(d)));
+      for (const d of agreed) agreedAny.add(d);
       results.push({ c, cFrom, eligible, res, agreed });
       if (cmp.checkLast && (checkedThrough == null || cmp.checkLast > checkedThrough))
         checkedThrough = cmp.checkLast;
@@ -174,7 +180,11 @@ async function runChecks(s, { rows, testDates, from, to, today, fetcher, excepti
     const corroborated = [];
     const unresolved = [];
     for (const o of res.outliers) {
-      if (!testDates.has(o.date) || checkException(exceptions, s.id, provider, o)) continue;
+      if (checkException(exceptions, s.id, provider, o)) {
+        agreedAny.add(o.date);
+        continue;
+      }
+      if (!testDates.has(o.date)) continue;
       const by = others.find((r) => r.agreed.has(o.date));
       if (by) corroborated.push({ date: o.date, agreed_by: by.c.source.provider });
       else unresolved.push(o);
@@ -201,7 +211,7 @@ async function runChecks(s, { rows, testDates, from, to, today, fetcher, excepti
   const firstChecked = s.checks.map((c) => c.since ?? s.since).sort()[0];
   if (!s.checks.length) out.notes.push('no second source: the publisher is the only source');
   else if (firstChecked > s.since) out.notes.push(`single-source before ${firstChecked}`);
-  return results.length ? checkedThrough : null;
+  return { checkedThrough: results.length ? checkedThrough : null, agreed: agreedAny };
 }
 
 async function runDistributions(
@@ -280,12 +290,14 @@ export async function collectSeries(s, { store, fetcher, today, backfill, except
   const testDates = new Set(
     rows.filter((r) => !storedDates.has(r.date) || changed(r)).map((r) => r.date)
   );
-  if (primary.flagged?.length)
+  // only the stored range counts (the source can return earlier years)
+  const flagged = (primary.flagged ?? []).filter((f) => f.date >= s.since);
+  if (flagged.length)
     out.notes.push(
-      `${primary.flagged.length} value(s) flagged by the publisher as estimated or provisional (latest ${primary.flagged.at(-1).date}: ${primary.flagged.at(-1).flag})`
+      `${flagged.length} value(s) flagged by the publisher as estimated or provisional (latest ${flagged.at(-1).date}: ${flagged.at(-1).flag})`
     );
 
-  const checkedThrough = await runChecks(s, {
+  const { checkedThrough, agreed } = await runChecks(s, {
     rows,
     testDates,
     from,
@@ -328,39 +340,60 @@ export async function collectSeries(s, { store, fetcher, today, backfill, except
     });
   }
 
-  // Plan every write; revisions are logged whatever happens.
-  const first = store.planDaily(s.id, writable, {
+  // Plan every write. A series with a revision window accepts a change only on
+  // a date a check agreed with (5.1118); M2 and HICP keep their rule.
+  const planOpts = {
     source: s.primary.provider,
     revisable: s.revisable,
+    revisionWindowMonths: s.revisionWindowMonths,
+    verified: s.revisionWindowMonths != null ? agreed : undefined,
     runAt,
-  });
+  };
+  const first = store.planDaily(s.id, writable, planOpts);
   const keep = keptRevisionDates(exceptions, s.id, first.revisions);
-  const daily = keep.size
-    ? store.planDaily(s.id, writable, {
-        source: s.primary.provider,
-        revisable: s.revisable,
-        runAt,
-        keep,
-      })
-    : first;
-  if (daily.revisions.length) {
-    out.revisions = daily.revisions;
-    store.logRevisions(daily.revisions);
+  const daily = keep.size ? store.planDaily(s.id, writable, { ...planOpts, keep }) : first;
+  // Revisions are logged once every block decision is made (`finish`): a run
+  // that stores nothing never logs a change as accepted (5.1118).
+  const finish = () => {
+    const blocked = out.blocked.length > 0;
+    const lines = blocked
+      ? daily.revisions.map((r) => (r.accepted ? { ...r, accepted: false } : r))
+      : daily.revisions;
+    if (lines.length) {
+      out.revisions = lines;
+      store.logRevisions(lines);
+    }
+    if (ev?.revisions.length) store.logRevisions(ev.revisions);
+    return out;
+  };
+  const refused = daily.revisions.filter((r) => !r.accepted && !r.kept_by_review);
+  if (refused.length) {
+    const newest = stored.at(-1)?.date ?? null;
+    const w = s.revisionWindowMonths;
+    const outside =
+      w != null ? refused.filter((r) => !withinRevisionWindow(newest, r.date, w)) : [];
+    const unverified =
+      w != null ? refused.filter((r) => !outside.includes(r) && !agreed.has(r.date)) : [];
+    const other = refused.filter((r) => !outside.includes(r) && !unverified.includes(r));
+    if (outside.length)
+      out.blocked.push(
+        `${outside.length} stored day(s) changed outside the ${w}-month revision window (first ${outside[0].date})`
+      );
+    if (unverified.length)
+      out.blocked.push(
+        `${unverified.length} stored day(s) changed with no check agreeing (first ${unverified[0].date})`
+      );
+    if (other.length) out.blocked.push(`${other.length} stored day(s) changed at the source`);
   }
-  if (daily.blocked)
-    out.blocked.push(
-      `${daily.revisions.filter((r) => !r.accepted && !r.kept_by_review).length} stored day(s) changed at the source`
-    );
   // A distribution dated on a held day waits with its day.
   const writableEvents =
     events && held.length
       ? events.filter((e) => checkedThrough != null && e.date <= checkedThrough)
       : events;
   const ev = writableEvents ? store.planEvents(s.id, writableEvents, { runAt }) : null;
-  if (ev?.revisions.length) store.logRevisions(ev.revisions);
   if (ev?.blocked)
     out.blocked.push(`${ev.revisions.length} stored distribution(s) changed at the source`);
-  if (out.blocked.length) return out;
+  if (out.blocked.length) return finish();
 
   let weekly;
   let monthly;
@@ -369,7 +402,7 @@ export async function collectSeries(s, { store, fetcher, today, backfill, except
     monthly = monthlyBars(daily.all, ev?.all ?? [], today);
   } catch (e) {
     out.blocked.push(`derived series: ${e.message}`);
-    return out;
+    return finish();
   }
 
   store.writeDaily(s.id, daily.all);
@@ -385,7 +418,7 @@ export async function collectSeries(s, { store, fetcher, today, backfill, except
   out.added = daily.added;
   out.total = daily.all.length;
   if (ev) out.distributionsAdded = ev.added;
-  return out;
+  return finish();
 }
 
 const SERIES_ARG = /^[a-z0-9_]+(,[a-z0-9_]+)*$/;
