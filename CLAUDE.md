@@ -165,7 +165,7 @@ pnpm check:dead-code           # Dead code detection (knip)
 ### Market data refresh (`/market` — Adelaide Market)
 
 Build-time pipeline; never runs at request time. Editorial writes go out as a
-PR, never a direct push (weekly workflow: `.github/workflows/market-refresh-weekly.yml`, **Tuesdays** 06:17 UTC since plan MP-3b, retry Wednesday; it first tops up the store with Monday's late series and Bitcoin, fail-open, `MARKET_TOPUP=off` to stop it).
+PR, never a direct push (weekly workflow: `.github/workflows/market-refresh-weekly.yml`, **Tuesdays** 02:07 UTC since plan 5.1122 (06:17 from plan MP-3b), retry Wednesday 02:07; it first tops up the store with Monday's late series and Bitcoin, fail-open, `MARKET_TOPUP=off` to stop it).
 
 ```bash
 # full pipeline: fetch -> fail-closed quality gate -> engine -> computed.json (+ run archive)

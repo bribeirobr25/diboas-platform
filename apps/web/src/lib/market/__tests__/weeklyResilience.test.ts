@@ -20,6 +20,9 @@ import {
   cycleStartUtc,
 } from '../../../../scripts/market-refresh/retry-decision.mjs';
 
+// js-yaml ships no types: required as in etfCollectWorkflow.test.ts
+const yaml = require('js-yaml') as { load: (text: string) => unknown };
+
 const dirs: string[] = [];
 afterEach(() => {
   for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true });
@@ -148,10 +151,10 @@ describe('C1d — the Wednesday attempt (the refresh runs on Tuesday since MP-3b
 });
 
 describe('MP-3b: the watchdog checks the day the refresh runs', () => {
-  it('should run the refresh watchdog on the refresh day, after the 06:17 slot', () => {
+  it('should run the refresh watchdog on the refresh day, after the 02:07 slot', () => {
     const read = (f: string) =>
       fs.readFileSync(path.resolve(__dirname, '../../../../../../.github/workflows', f), 'utf8');
-    const day = /- cron: '17 6 \* \* (\d)' # Tuesdays/.exec(read('market-refresh-weekly.yml'))?.[1];
+    const day = /- cron: '7 2 \* \* (\d)' # Tuesdays/.exec(read('market-refresh-weekly.yml'))?.[1];
     const wd = /- cron: '0 22 \* \* (\d)'/.exec(read('market-refresh-watchdog.yml'))?.[1];
     expect(day).toBe('2');
     expect(wd).toBe(day);
@@ -284,6 +287,50 @@ describe('MP-3b: a refresh is never a day or two after the last one', () => {
   });
 });
 
+describe('plan 5.1122: the week the refresh moves to Tuesday 02:07 (the 5-day rule)', () => {
+  const run = (id: number, createdAt: string) => ({
+    databaseId: id,
+    conclusion: 'success',
+    createdAt,
+  });
+  const tuesday = (runs: ReturnType<typeof run>[], now: string) =>
+    retryDecision({
+      retrySchedule: false,
+      scheduled: true,
+      openPrUrl: '',
+      runs,
+      now: new Date(now),
+      refreshedRunIds: runs.map((r) => String(r.databaseId)),
+    });
+
+  it('should run the first 02:07 Tuesday after a refresh created the Wednesday before at 02:25', () => {
+    // the measured case: the 2026-12-15 cycle's refresh was created Wed 12-16 02:25:31 UTC
+    const d = tuesday([run(1, '2026-12-16T02:25:31Z')], '2026-12-22T02:07:00Z');
+    expect(d.run).toBe(true);
+  });
+
+  it('should skip the Tuesday after a refresh created on Thursday, and let the Wednesday retry run', () => {
+    const runs = [run(1, '2026-12-17T03:00:00Z')];
+    const tue = tuesday(runs, '2026-12-22T02:07:00Z');
+    expect(tue.run).toBe(false);
+    expect(tue.reason).toMatch(/a refresh succeeded \d\.\d days ago \(run 1\)/);
+    const wed = retryDecision({
+      retrySchedule: true,
+      scheduled: true,
+      openPrUrl: '',
+      runs,
+      now: new Date('2026-12-23T02:07:00Z'),
+      refreshedRunIds: ['1'],
+    });
+    expect(wed.run).toBe(true);
+  });
+
+  it('should treat exactly 5 days as old enough to refresh, and a second less as too recent', () => {
+    expect(tuesday([run(1, '2026-12-17T02:07:00Z')], '2026-12-22T02:07:00Z').run).toBe(true);
+    expect(tuesday([run(1, '2026-12-17T02:07:01Z')], '2026-12-22T02:07:00Z').run).toBe(false);
+  });
+});
+
 describe('C1 wiring in the weekly workflow', () => {
   const wf = fs.readFileSync(
     path.resolve(__dirname, '../../../../../../.github/workflows/market-refresh-weekly.yml'),
@@ -291,12 +338,19 @@ describe('C1 wiring in the weekly workflow', () => {
   );
 
   it('should schedule Tuesday and the Wednesday second attempt, gated by the decision job', () => {
-    expect(wf).toMatch(/- cron: '17 6 \* \* 2'/);
-    expect(wf).toMatch(/- cron: '17 6 \* \* 3'/);
-    expect(wf).not.toMatch(/- cron: '17 6 \* \* 1'/);
-    expect(wf).toMatch(
-      /RETRY_SCHEDULE: \$\{\{ github\.event_name == 'schedule' && github\.event\.schedule == '17 6 \* \* 3' \}\}/
-    );
+    // exactly these two slots (plan 5.1122), read as GitHub reads them, so a leftover 06:17
+    // line beside the new ones fails in any quoting
+    const parsed = yaml.load(wf) as { on: { schedule: { cron: string }[] } };
+    const crons = parsed.on.schedule.map((s) => s.cron);
+    expect(crons).toEqual(['7 2 * * 2', '7 2 * * 3']);
+    expect(wf).not.toMatch(/- cron: '7 2 \* \* 1'/);
+    // the second attempt is the run whose schedule string is the Wednesday cron, read from the
+    // YAML: a cron moved without RETRY_SCHEDULE would make every Wednesday a first attempt
+    const retry =
+      /RETRY_SCHEDULE: \$\{\{ github\.event_name == 'schedule' && github\.event\.schedule == '([^']+)' \}\}/.exec(
+        wf
+      )?.[1];
+    expect(retry).toBe(crons.find((c) => c.endsWith(' * * 3')));
     expect(wf).toMatch(
       /node apps\/web\/scripts\/market-refresh\/retry-decision\.mjs >> "\$GITHUB_OUTPUT"/
     );

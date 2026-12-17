@@ -127,7 +127,7 @@ describe('TOPUP-1: a partial report, and series a week behind (answer 13)', () =
   });
 
   it('should find the Friday before a day', () => {
-    expect(lastFriday(new Date('2026-11-17T06:17:00Z'))).toBe('2026-11-13'); // Tuesday
+    expect(lastFriday(new Date('2026-11-17T02:07:00Z'))).toBe('2026-11-13'); // Tuesday
     expect(lastFriday(new Date('2026-11-13T10:00:00Z'))).toBe('2026-11-06'); // a Friday: the one before
     expect(lastFriday(new Date('2026-11-14T10:00:00Z'))).toBe('2026-11-13'); // Saturday
   });
@@ -139,7 +139,7 @@ describe('TOPUP-1: a partial report, and series a week behind (answer 13)', () =
     fs.writeFileSync(path.join(root, 'daily', 'dollar_broad.csv'), row('2026-11-06')); // a week behind
     fs.writeFileSync(path.join(root, 'daily', 'us10y.csv'), row('2026-11-12')); // one day short
     fs.writeFileSync(path.join(root, 'daily', 'btc.csv'), row('2026-11-01')); // every-day: not judged here
-    const behind = behindSeries(root, new Date('2026-11-17T06:17:00Z'));
+    const behind = behindSeries(root, new Date('2026-11-17T02:07:00Z'));
     expect(behind).toContain('dollar_broad');
     expect(behind).not.toContain('us10y');
     expect(behind).not.toContain('btc');
@@ -155,10 +155,12 @@ describe('TOPUP-1 wiring', () => {
     const job = weekly.slice(weekly.indexOf('\n  topup:'), weekly.indexOf('\n  refresh:'));
     expect(job).toMatch(/uses: \.\/\.github\/workflows\/market-data-collect\.yml/);
     expect(job).toMatch(/topup: true/);
-    // only on the schedule (decision A-5): never a rehearsal, never a manual dispatch
-    expect(job).toMatch(/github\.event_name == 'schedule'/);
-    expect(job).toMatch(/github\.ref == 'refs\/heads\/main'/);
-    expect(job).toMatch(/vars\.MARKET_TOPUP != 'off'/);
+    // only on the schedule (decision A-5): never a rehearsal, never a manual dispatch; the whole
+    // condition, so an added clause (a stale schedule string would stop every top-up) fails
+    const cond = /\n {4}if: >-\n((?: {6}.*\n)+)/.exec(job)?.[1].replace(/\s+/g, ' ').trim();
+    expect(cond).toBe(
+      "needs.decide.outputs.run == 'true' && github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.MARKET_TOPUP != 'off'"
+    );
   });
 
   it('should refresh whatever the top-up concludes (fail-open) and say so in the PR', () => {

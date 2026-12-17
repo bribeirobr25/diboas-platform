@@ -23,7 +23,10 @@ import {
   main,
   seriesHashes,
 } from '../../../../scripts/market-data/publish.mjs';
-import { retryDecision } from '../../../../scripts/market-refresh/retry-decision.mjs';
+import {
+  cycleStartUtc,
+  retryDecision,
+} from '../../../../scripts/market-refresh/retry-decision.mjs';
 
 type Row = Record<string, number | string>;
 type Series = { months: Row[]; unit?: string; [k: string]: unknown };
@@ -731,23 +734,47 @@ describe('the rehearsal input (plan 5.760 §8.7)', () => {
   });
 
   it(
-    'should never count a rehearsal as the weekly run (the watchdog)',
+    'should never count a rehearsal as the weekly run (the watchdog, run as on Actions)',
     () => {
       const wd = read('.github/workflows/market-refresh-watchdog.yml');
-      // The listing and its filter only: the age arithmetic below it uses GNU
-      // `date -d`, which this suite's macOS hosts lack.
-      const full = runScript(wd, 'Assert a Market Refresh run started in the last 24h');
-      const script = `${full.slice(0, full.indexOf('if [ -z "$latest" ]'))}echo "LATEST=$latest"`;
-      const r = runner();
-      const runs = JSON.stringify([
-        { createdAt: '2026-11-09T10:00:00Z', displayTitle: 'Market Refresh REHEARSAL (no PR)' },
-        { createdAt: '2026-11-02T13:00:00Z', displayTitle: 'Market Refresh (weekly)' },
-      ]);
-      // gh applies its --jq filter to the listing; the stand-in does the same with jq
-      const gh = `gh() { local q=''; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done; printf '%s' '${runs}' | jq -r "$q"; }\n`;
-      const res = r.run(gh + script, { GH_TOKEN: 'x', GITHUB_REPOSITORY: 'o/r' });
-      expect(res.status).toBe(0);
-      expect(res.stdout).toBe('LATEST=2026-11-02T13:00:00Z\n');
+      const script = runScript(wd, 'Assert a Market Refresh run was created this cycle');
+      // the step's real script and listing, with gh standing in for the API; the verdict is
+      // refresh-watch.mjs's, read at the real clock, so the runs are dated from this cycle's
+      // start (Tuesday 00:00 UTC, counted) and the second before it (last cycle, not counted).
+      // Run across Tuesday 00:00 UTC itself, the child's clock is a cycle later and the positive
+      // case fails: a rare false red, never a false pass (refreshWatch.test.ts fixes the clock).
+      const since = cycleStartUtc(new Date()).getTime();
+      const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+      const watch = (runs: object[]) => {
+        const r = runner();
+        const root = path.dirname(r.run('true').temp);
+        fs.symlinkSync(
+          path.join(REPO, 'apps/web/scripts/market-refresh'),
+          path.join(root, 'apps/web/scripts/market-refresh')
+        );
+        const gh = `gh() { printf '%s' '${JSON.stringify(runs)}'; }\n`;
+        return r.run(gh + script, { GH_TOKEN: 'x', GITHUB_REPOSITORY: 'o/r' });
+      };
+      const rehearsal = {
+        createdAt: iso(since),
+        displayTitle: 'Market Refresh REHEARSAL (no PR)',
+        status: 'completed',
+        conclusion: 'success',
+      };
+      const lastWeek = {
+        createdAt: iso(since - 1000),
+        displayTitle: 'Market Refresh (weekly)',
+        status: 'completed',
+        conclusion: 'success',
+      };
+      const onlyRehearsal = watch([rehearsal, lastWeek]);
+      expect(onlyRehearsal.status).toBe(1);
+      expect(onlyRehearsal.stdout).toMatch(
+        /::error::no weekly Market Refresh run was created since/
+      );
+      const weekly = watch([{ ...rehearsal, displayTitle: 'Market Refresh (weekly)' }, lastWeek]);
+      expect(weekly.status, weekly.stderr).toBe(0);
+      expect(weekly.stdout).toMatch(/^OK: a weekly refresh run was created /);
     },
     TIMEOUT
   );

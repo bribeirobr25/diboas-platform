@@ -1050,7 +1050,8 @@ function storeBackedWeek(storeArg) {
   try {
     // synthetic, per series as Saturday's collection and the Tuesday top-up leave it: Bitcoin
     // and gold through Monday; the Fed and FRED series through Friday (the Fed publishes Friday's
-    // values on Monday, FRED a business day late, so Monday's are not out at 06:17 UTC Tuesday)
+    // values on Monday, FRED a business day late, so Monday's are not out at 02:07 UTC Tuesday;
+    // FRED posted Friday's on Monday at 21:16 UTC, plan 5.1122 §1)
     const monday = shiftDay(today.toISOString().slice(0, 10), -1);
     const friday = shiftDay(today.toISOString().slice(0, 10), -4);
     const writeStore = (name, endOf) => {
@@ -1084,19 +1085,19 @@ function storeBackedWeek(storeArg) {
     // the top-up FAILED (an outage, MARKET_TOPUP=off, or a manual run, which never tops up):
     // every series ends on Friday
     writeStore('synthetic-no-topup', () => friday);
-    // the Tuesday run at 06:17 UTC, and the Wednesday retry when its own top-up failed (the
+    // the Tuesday run at 02:07 UTC, and the Wednesday retry when its own top-up failed (the
     // store as Tuesday's left it): the score's limits must hold at both
     const at = (d, hhmm) =>
       new Date(`${shiftDay(today.toISOString().slice(0, 10), d)}T${hhmm}:00Z`);
     check(
-      'synthetic store as the Tuesday top-up leaves it, Tuesday 06:17',
+      'synthetic store as the Tuesday top-up leaves it, Tuesday 02:07',
       path.join(tmp, 'synthetic'),
-      at(0, '06:17')
+      at(0, '02:07')
     );
     check(
-      'the same store at the Wednesday retry, 06:17',
+      'the same store at the Wednesday retry, 02:07',
       path.join(tmp, 'synthetic'),
-      at(1, '06:17')
+      at(1, '02:07')
     );
     // Without the top-up, Friday's Bitcoin is past the score's 3-day limit on Tuesday. Once the
     // score reads the store (MP-4) that run STOPS, as ruled (decision B-2: a series still blocked
@@ -1104,9 +1105,9 @@ function storeBackedWeek(storeArg) {
     let stopped = null;
     try {
       check(
-        'store without the top-up, Tuesday 06:17',
+        'store without the top-up, Tuesday 02:07',
         path.join(tmp, 'synthetic-no-topup'),
-        at(0, '06:17')
+        at(0, '02:07')
       );
     } catch (e) {
       stopped = String(e.message);
