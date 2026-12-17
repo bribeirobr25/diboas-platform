@@ -550,7 +550,9 @@ founder's process and that record's pre-merge checks, with fresh green CI. Produ
 account or dashboard settings, new vendors or keys, Legal, Brand or Product questions with no ruling, and
 I-2 and I-8/Real stay the founder's in every case, with one named exception for production data: the
 market lane's store PRs to the private market data store, merged within that lane's delegation after
-the full process and green checks (`docs/decisions/DR-2026-12-15-market-founder-answers.md`). After
+the full process and green checks (`docs/decisions/DR-2026-12-15-market-founder-answers.md`); the store
+repository runs no CI, so for a store PR "green checks" means the evidence list pasted in its body
+(`docs/decisions/DR-2026-12-17-market-founder-answers.md` § Question 3). After
 verifying a merge, Claude may delete and clean up what that merge made obsolete. Sabotage restores still use a saved file copy verified by
 `sha256`, never `git checkout`.
 

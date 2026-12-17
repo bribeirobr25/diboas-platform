@@ -365,8 +365,13 @@ export function parseSdmxCsv(body, label) {
   const at = (name) => head.indexOf(name);
   const t = at('TIME_PERIOD');
   const v = at('OBS_VALUE');
+  // The ECB marks a month it may still change (`P` provisional, `E` estimated);
+  // the Bundesbank leaves the status empty on a normal row. A non-empty status
+  // other than `A` (normal) is reported with the run (5.1118).
+  const st = at('OBS_STATUS');
   if (t < 0 || v < 0) fail(label, `no TIME_PERIOD/OBS_VALUE in ${String(lines[0]).slice(0, 80)}`);
   const rows = [];
+  const flagged = [];
   for (const line of lines.slice(1)) {
     if (!line.trim()) continue;
     // a quoted field holding a line break, or a cut-off row, is refused
@@ -376,9 +381,13 @@ export function parseSdmxCsv(body, label) {
     const period = f[t];
     const date = /^\d{4}-\d{2}$/.test(period) ? `${period}-01` : period;
     const close = strictNum(f[v], label);
-    if (close != null) rows.push({ date, close });
+    if (close == null) continue;
+    rows.push({ date, close });
+    const flag = st < 0 ? '' : f[st].trim();
+    if (flag && flag !== 'A') flagged.push({ date, flag });
   }
-  return { rows: uniqueRows(rows, label) };
+  flagged.sort((a, b) => a.date.localeCompare(b.date));
+  return { rows: uniqueRows(rows, label), flagged };
 }
 
 /**

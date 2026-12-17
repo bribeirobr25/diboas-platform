@@ -1296,11 +1296,24 @@ pinned by a test that was watched failing.
   limit still names what it did not reach (5.883). Data commits go to its `main`, under `market/` only; collector code
   changes go through a PR. Guard: `DATA-STORE-1`.
 - **Append-only, enforced twice.** The collector never rewrites a stored day (a changed value is
-  logged once in `revisions.jsonl` and blocks the series), and `commit-guard.mjs` refuses any staged
-  deletion, rename, removed line or path outside `market/` before the workflow commits, because the
-  analytics repository has no branch protection. Only `us_m2` (`revisable: true`, re-read whole on
-  every run) accepts and logs a revision: the Fed's revised figure IS the published one. Do not add
-  `revisable` to a price series to make a block go away.
+  logged in `revisions.jsonl`, once per outcome, and blocks the series), and `commit-guard.mjs`
+  refuses any staged deletion, rename, removed line or path outside `market/` before the workflow
+  commits, because the analytics repository has no branch protection. Only the catalogue's
+  `revisable` families accept and log a revision, each because its publisher's revised figure IS the
+  published one: US M2 (the Fed revises months older than any overlap) and Eurostat's HICP, over
+  their whole history; and the ECB's four MIR bank rates (the ECB publishes each month as provisional
+  and confirms it a month later, sometimes at another value), only inside `revisionWindowMonths: 6`
+  (the six newest stored months) and only on a date a check agreed with (founder ruling 2026-12-15,
+  register `5.1118`); a reviewed `check` exception bound to the new value also counts as agreement
+  (the approved plan's reading, not the ruling's words). Anything older, or unchecked, still blocks
+  for review. The window is counted from the newest month stored before the run, by the collector
+  and the guard alike. For a windowed file the commit guard re-checks that window from the file
+  itself (it does not re-check the agreement) and refuses a removed month, a date written twice and
+  an unreadable file; any revisable file that loses more lines than it gains is refused. The log's key is
+  the change and its outcome (`accepted`, `kept_by_review`; a missing field reads as false), so a
+  revision first refused and later kept or accepted gets one more line, never a repeat. Do not add
+  `revisable` to a price series to make a block go away: the MIR window answered a measured
+  publisher cycle, and a reviewed keep (`5.1117`) came first.
 - **Fail closed, per series, and plan before writing.** A failed or empty check source, a check
   that shares under half the window's days or is shifted by a day, an unresolved outlier, a
   distribution disagreement or a non-trading ex-date blocks the series, and NOTHING is written to
