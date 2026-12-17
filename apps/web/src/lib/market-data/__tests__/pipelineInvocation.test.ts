@@ -53,6 +53,8 @@ const WRITERS = [
   // plan MP-3b: two entry points that print and set the exit code; tests import both
   'market-data/collect-watch.mjs',
   'market-data/topup-series.mjs',
+  // plan MP-5: the ETF collection writes the store's market/etf/ (tests import it)
+  'market-data/etf-collect.mjs',
   // post-merge audit (2026-11-11): guarded and imported by tests, but missing from this list
   'market-refresh/retry-decision.mjs',
   'market-refresh/lib/staleness.mjs',

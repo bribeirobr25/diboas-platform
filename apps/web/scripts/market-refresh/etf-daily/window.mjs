@@ -99,7 +99,11 @@ function providerWindow(index, provider, fridays, universe = ETF_UNIVERSE) {
     const sessions = sessionsInWeek(friday);
     let netUsd = 0;
     let fundDays = 0;
+    // Each session's net, all required funds summed (MP-5: last week's daily totals).
+    // A holiday is not a session, so it is absent here, never a zero.
+    const dailyNetUsd = [];
     for (const session of sessions) {
+      let dayNetUsd = 0;
       for (const ticker of requiredFunds(session, universe)) {
         const v = stableValue(index, provider, session, ticker);
         if (v.status !== 'stable') {
@@ -112,10 +116,19 @@ function providerWindow(index, provider, fridays, universe = ETF_UNIVERSE) {
         }
         values.set(`${session}|${ticker}`, v.value);
         netUsd += v.value;
+        dayNetUsd += v.value;
         fundDays += 1;
       }
+      dailyNetUsd.push({ session, netUsd: dayNetUsd });
     }
-    return { friday, sessions, netUsd, fundDays, roundingBoundUsd: fundDays * rounding };
+    return {
+      friday,
+      sessions,
+      netUsd,
+      dailyNetUsd,
+      fundDays,
+      roundingBoundUsd: fundDays * rounding,
+    };
   });
   return { provider, eligible: problems.length === 0, weeks, values, problems };
 }
@@ -232,7 +245,9 @@ export const isPastDeadline = (nowMs, deadlineIso) =>
  * @property {string | null} delayed_after
  * @property {string | null} stale_after
  * @property {number} [positives]
- * @property {{friday: string, sessions: string[], netUsd: number, roundingBoundUsd: number}[]} [weeks]
+ * @property {{friday: string, sessions: string[], netUsd: number,
+ *   dailyNetUsd: {session: string, netUsd: number}[], roundingBoundUsd: number}[]} [weeks]
+ *   — `dailyNetUsd`: each session's net, all required funds summed (MP-5); a holiday is absent
  * @property {{uncertainWeeks: string[], robust: boolean}} [sensitivity]
  * @property {ReturnType<typeof compareWindows> | null} [comparison]
  * @property {Record<string, {session: string, ticker: string, status: string}[]>} [problems]
@@ -353,12 +368,15 @@ function decideWithinCalendar({
     insufficientHistory: false,
     confidenceEffect: null,
     positives: outcome.positives,
-    weeks: selectedWindow.weeks.map(({ friday, sessions, netUsd, roundingBoundUsd }) => ({
-      friday,
-      sessions,
-      netUsd,
-      roundingBoundUsd,
-    })),
+    weeks: selectedWindow.weeks.map(
+      ({ friday, sessions, netUsd, dailyNetUsd, roundingBoundUsd }) => ({
+        friday,
+        sessions,
+        netUsd,
+        dailyNetUsd,
+        roundingBoundUsd,
+      })
+    ),
     sensitivity,
     comparison,
     problems,

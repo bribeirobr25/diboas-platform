@@ -228,7 +228,8 @@ jobs:
           cd analytics
           # -f: the analytics .gitignore ignores names such as logs/ and *.log
           git add -A -f market
-          node ../apps/web/scripts/market-data/commit-guard.mjs
+          # --except: the ETF collection (market-etf-collect.yml) owns market/etf/; this one never writes it
+          node ../apps/web/scripts/market-data/commit-guard.mjs --except market/etf/
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit --quiet -m "data(market): collection $(date -u +%F) (${MODE})" \
             -m "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
@@ -242,7 +243,7 @@ jobs:
             echo "push rejected (attempt $attempt); rebasing onto the moved branch"
             git fetch --quiet origin "$BRANCH"
             git rebase --quiet "origin/${BRANCH}"
-            node ../apps/web/scripts/market-data/commit-guard.mjs --range "origin/${BRANCH}..HEAD"
+            node ../apps/web/scripts/market-data/commit-guard.mjs --except market/etf/ --range "origin/${BRANCH}..HEAD"
           done
           echo "push failed three times"; exit 1
 
