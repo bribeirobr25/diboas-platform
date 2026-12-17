@@ -84,14 +84,14 @@ Single web application (`apps/web`). No backend services, no microservices, no m
 
 The monitoring operating invariants (PostHog ingest-host, CSP full-label wildcards, Sentry build secrets in `turbo.json#env`, DSN-active check, tunnel-path, GA4 two-stage loading) are **owned by `MONITORING_OPS.md` § E** — do not restate them here. The sub-sections below cover only the infra-facing facts (which config files, which env vars) that belong in this deployment doc.
 
-### Sentry (error tracking + session replay + consent-gated browser perf tracing)
+### Sentry (error tracking + consent-gated browser perf tracing; no session replay)
 
-- **Package:** `@sentry/nextjs` 10.65.x.
+- **Package:** `@sentry/nextjs` 10.78.x.
 - **Config files:**
   - `apps/web/src/instrumentation.ts` — Next.js root instrumentation; wires server/edge Sentry configs based on `NEXT_RUNTIME`; also exports `onRequestError` hook for server-side error capture (RSC, route handlers, middleware)
   - `apps/web/sentry.server.config.ts` — Node.js runtime (loaded by `instrumentation.ts` when runtime is `nodejs`)
   - `apps/web/sentry.edge.config.ts` — middleware + edge routes (loaded when runtime is `edge`)
-  - `apps/web/src/instrumentation-client.ts` — browser; auto-loaded by Next.js 16 (replaces legacy `sentry.client.config.ts`); session replay is OFF by default and added only after `CONSENT_GIVEN` per Lighthouse Workstream B
+  - `apps/web/src/instrumentation-client.ts` — browser; auto-loaded by Next.js 16 (replaces legacy `sentry.client.config.ts`); no session replay (removed 2026-12-17, register 5.902; `MONITORING_OPS.md` § B)
 - **Tunnel route:** `apps/web/src/app/api/monitoring/route.ts` — same-origin POST endpoint that forwards Sentry envelopes to our own Sentry project only, and only from the production deployment (P15 B1c; `docs/tech/MONITORING_OPS.md` § B). Bypasses ad-blockers AND keeps the CSP narrow (no `connect-src` exposure to Sentry's hostname). Manual handler — Turbopack does NOT auto-generate the tunnel route.
 - **Build plugin:** `apps/web/next.config.js` § `sentryWebpackPluginOptions` — uploads source maps + tags releases. Configured with `tunnelRoute: '/api/monitoring'`. `silent: true` to reduce build-log noise — flip to `false` to debug build-time issues.
 - **Release tagging:** falls back to `apps/web/package.json#version` (currently `0.1.0`); production builds override with the Vercel commit SHA via the build plugin.

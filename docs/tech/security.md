@@ -174,12 +174,11 @@ The two layers are complementary: Consent Mode v2 handles the _data-send_ contra
 
 **File:** `apps/web/src/instrumentation-client.ts` (2026-05-22 — Lighthouse Remediation Plan Workstream B)
 
-Sentry runs in two distinct modes:
+Sentry runs in two distinct modes, and has no session replay:
 
 1. **Error capture** — initialises unconditionally if `NEXT_PUBLIC_SENTRY_DSN` is set. Lawful basis: GDPR Article 6(1)(f) legitimate interest (site reliability + security). PII is scrubbed in `beforeSend` (user.email, user.username, user.ip_address; emails in `event.extra` and breadcrumb data replaced with `[EMAIL_REDACTED]`).
-2. **Session Replay** — OFF at init (`replaysSessionSampleRate: 0`, empty `integrations`). Enabled via `client.addIntegration(Sentry.replayIntegration({maskAllText: true, blockAllMedia: true}))` **only after** `applicationEventBus` `CONSENT_GIVEN` arrives. On `CONSENT_WITHDRAWN`, `Sentry.getReplay()?.stop()` halts the active recording.
-
-This closes the CTO Board GDPR finding from 2026-05-21 (Replay was previously recording 10% of all sessions pre-consent).
+2. **Browser performance traces** — only after an analytics accept of a banner version whose text names them; none does yet (P15 B1c, `MONITORING_OPS.md` § B).
+3. **No session replay** (removed 2026-12-17, register 5.902; re-adding it needs a founder ruling). History: until 2026-05-22 replay recorded a sample of production sessions and every error session before consent (the CTO Board GDPR finding of 2026-05-21); the 2026-05-22 change made it wait for consent, where, with both sample rates at 0, it never started. Guard: `apps/web/src/lib/monitoring/__tests__/sentryNoReplay.test.ts`.
 
 ## 9. Security Headers
 

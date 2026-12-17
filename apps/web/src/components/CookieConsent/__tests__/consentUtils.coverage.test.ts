@@ -191,9 +191,9 @@ describe('consentUtils — additional coverage', () => {
      * The ApplicationEventBus is constructed with `rethrowErrors: false`, so a
      * payload missing a field required by EVENT_VALIDATION_SCHEMA is silently
      * swallowed (logged but not thrown). If `dispatchConsentEvent()` ever drops
-     * `consentType` or `newState`, Sentry Replay (Workstream B) and GA4 loader
-     * (Workstream D) will silently never initialize after consent — no error
-     * surface to user or smoke test.
+     * `consentType` or `newState`, the bus's consent listeners (such as PostHog, the analytics service, the GA4
+     * loader of Workstream D, the web-vitals tracker) silently never act on
+     * consent — no error surface to user or smoke test.
      *
      * These tests assert `dispatchConsentEvent` PASSES a payload to
      * `applicationEventBus.emit()` that satisfies the required-fields contract.

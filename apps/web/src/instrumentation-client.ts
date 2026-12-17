@@ -13,25 +13,14 @@
  *   - Performance traces (P15 B1c, D-C4) need a consent whose text names them: the sampler and
  *     the transport both read `hasTraceConsent()` (lib/monitoring/sentryTraceConsent.ts). No
  *     banner version names them yet, so they are off for every visitor.
- *   - Session Replay is OFF by default (replaysSessionSampleRate: 0, no Replay
- *     integration at init). It is added via client.addIntegration() only after
- *     receiving a CONSENT_GIVEN event from applicationEventBus.
- *   - On CONSENT_WITHDRAWN, Sentry.getReplay()?.stop() halts active recording.
- *   - Subscribes to applicationEventBus (NOT the cookie-consent-changed DOM
- *     event). The DOM event is a pre-hydration fallback for the inline GA4
- *     bootstrap only — see consentUtils.ts -> dispatchConsentEvent docstring
- *     and the verified PostHogProvider precedent.
+ *   - No session replay (removed 2026-12-17, register 5.902, the founder's option b). It had not
+ *     recorded since 2026-05-22. Re-adding it needs a founder ruling (privacy and Legal weight);
+ *     `lib/monitoring/__tests__/sentryNoReplay.test.ts` fails if it comes back.
  */
 
 import * as Sentry from '@sentry/nextjs';
 import { scrubSentryEvent } from '@/lib/monitoring/sentryScrub';
 import { initBotId } from 'botid/client/core';
-import {
-  applicationEventBus,
-  ApplicationEventType,
-  type ConsentEventPayload,
-} from '@/lib/events/ApplicationEventBus';
-import { hasAnalyticsConsent } from '@/components/CookieConsent/consentUtils';
 import { traceConsentSampler, withTraceConsent } from '@/lib/monitoring/sentryTraceConsent';
 
 const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -52,11 +41,6 @@ if (SENTRY_DSN) {
     // drops trace items at send time without that consent.
     tracesSampler: traceConsentSampler,
     transport: withTraceConsent(Sentry.makeFetchTransport),
-
-    // Session Replay sample rates are 0 at init — Replay is added later only
-    // after CONSENT_GIVEN. See enableReplay() below.
-    replaysSessionSampleRate: 0,
-    replaysOnErrorSampleRate: 0,
 
     // Debug mode disabled to reduce log noise
     debug: false,
@@ -83,74 +67,9 @@ if (SENTRY_DSN) {
     },
     beforeSendTransaction: (event) => scrubSentryEvent(event),
 
-    // Integrations: empty at init. Replay added via addIntegration() after
-    // CONSENT_GIVEN (see below). The error-capture path uses Sentry's built-in
-    // default integrations automatically.
+    // Nothing added to Sentry's default integrations, now or later (no session replay, 5.902).
     integrations: [],
   });
-
-  // Consent-driven Sentry Replay activation.
-  //
-  // Subscriptions live for the document lifetime — this module is not a React
-  // component and there is no unmount. This is correct here; applicationEventBus
-  // is a module singleton. The pattern mirrors the inline GA4 bootstrap's
-  // un-removed listener documented in apps/web/src/app/layout.tsx (Phase 3 L12).
-  if (typeof window !== 'undefined') {
-    let replayActive = false;
-
-    const enableReplay = () => {
-      if (replayActive) return;
-      const client = Sentry.getClient();
-      if (!client) return;
-      // W-D1 (spec §3.7): added once per page. After `stop()`, `getReplay()` still returns the
-      // instance, so Accept → Decline → Accept must not register a second replay. Nothing here
-      // calls start(), flush() or startBuffering(): the sample rates stay 0.
-      if (!Sentry.getReplay()) {
-        client.addIntegration(
-          Sentry.replayIntegration({
-            maskAllText: true,
-            blockAllMedia: true,
-          })
-        );
-      }
-      replayActive = true;
-    };
-
-    const stopReplay = () => {
-      if (!replayActive) return;
-      const replay = Sentry.getReplay();
-      if (replay && typeof replay.stop === 'function') {
-        // Fire-and-forget — replay.stop() returns a Promise that flushes
-        // the final segment. We don't await because the listener can be sync.
-        void replay.stop();
-      }
-      replayActive = false;
-    };
-
-    // Honor existing consent on cold start (user accepted on a prior visit).
-    // hasAnalyticsConsent() is SSR-safe (guarded by typeof window check) and
-    // returns false if storage is unavailable.
-    if (hasAnalyticsConsent()) {
-      enableReplay();
-    }
-
-    // Subscribe to runtime consent events via ApplicationEventBus.
-    // (NOT the cookie-consent-changed DOM event — that channel is for the
-    // pre-hydration GA4 inline bootstrap only; React/module consumers use
-    // the bus per consentUtils.ts docstring + PostHogProvider precedent.)
-    applicationEventBus.on<ConsentEventPayload>(ApplicationEventType.CONSENT_GIVEN, (payload) => {
-      // Accept 'analytics' or 'all'; explicitly reject 'marketing' alone.
-      // Filter on type, not on current dispatchConsentEvent emit behaviour —
-      // future marketing-consent feature must not silently activate Replay.
-      if (payload.consentType === 'analytics' || payload.consentType === 'all') {
-        enableReplay();
-      }
-    });
-
-    applicationEventBus.on<ConsentEventPayload>(ApplicationEventType.CONSENT_WITHDRAWN, () => {
-      stopReplay();
-    });
-  }
 }
 
 /**

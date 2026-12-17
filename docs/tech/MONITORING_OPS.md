@@ -19,12 +19,12 @@
 
 ### What we run and why
 
-| Tool                                  | Purpose                                                                                                                                                          | Loading strategy                                         | Consent-gated?                                                                             |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| **Sentry** (`@sentry/nextjs`)         | Error tracking + session replay (never records today, 5.902) + perf tracing (P15 B1c: browser only after a consent that names it, none yet; server and edge off) | Server, edge, client SDKs all init at startup if DSN set | No for errors; browser traces need a consent version that names them; replay consent-gated |
-| **PostHog** (`posthog-js`)            | Product analytics, feature flags, A/B tests, surveys                                                                                                             | Lazy `import('posthog-js')` after consent                | **Yes** — only initialises after `hasAnalyticsConsent()` returns true                      |
-| **GA4** (`gtag.js` via `next/script`) | Traffic analytics, conversion attribution                                                                                                                        | `afterInteractive` script strategy                       | **Yes** — gated via Google Consent Mode v2                                                 |
-| **web-vitals** (`web-vitals` npm)     | Core Web Vitals (LCP, INP, CLS, FCP, TTFB)                                                                                                                       | Dynamic `import()` with sample rate                      | No (no PII)                                                                                |
+| Tool                                  | Purpose                                                                                                                                                           | Loading strategy                                         | Consent-gated?                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Sentry** (`@sentry/nextjs`)         | Error tracking + perf tracing (P15 B1c: browser only after a consent that names it, none yet; server and edge off); no session replay (removed 2026-12-17, 5.902) | Server, edge, client SDKs all init at startup if DSN set | No for errors; browser traces need a consent version that names them  |
+| **PostHog** (`posthog-js`)            | Product analytics, feature flags, A/B tests, surveys                                                                                                              | Lazy `import('posthog-js')` after consent                | **Yes** — only initialises after `hasAnalyticsConsent()` returns true |
+| **GA4** (`gtag.js` via `next/script`) | Traffic analytics, conversion attribution                                                                                                                         | `afterInteractive` script strategy                       | **Yes** — gated via Google Consent Mode v2                            |
+| **web-vitals** (`web-vitals` npm)     | Core Web Vitals (LCP, INP, CLS, FCP, TTFB)                                                                                                                        | Dynamic `import()` with sample rate                      | No (no PII)                                                           |
 
 ### High-level architecture
 
@@ -54,7 +54,7 @@ The Sentry tunnel route exists for two reasons:
 | Next.js root instrumentation (loads server/edge Sentry by runtime)                        | `apps/web/src/instrumentation.ts`                                                  |
 | Server-side Sentry init (loaded by `instrumentation.ts` when `NEXT_RUNTIME === 'nodejs'`) | `apps/web/sentry.server.config.ts`                                                 |
 | Edge-runtime Sentry init (loaded when `NEXT_RUNTIME === 'edge'`)                          | `apps/web/sentry.edge.config.ts`                                                   |
-| Client-side Sentry init (consent-gated Replay — Lighthouse Workstream B)                  | `apps/web/src/instrumentation-client.ts`                                           |
+| Client-side Sentry init (trace consent; no session replay, 5.902)                         | `apps/web/src/instrumentation-client.ts`                                           |
 | Server-side error capture hook (`onRequestError`) for RSC + route handlers + middleware   | `apps/web/src/instrumentation.ts` § `onRequestError`                               |
 | Sentry build plugin config                                                                | `apps/web/next.config.js` § `sentryWebpackPluginOptions`                           |
 | Sentry tunnel route                                                                       | `apps/web/src/app/api/monitoring/route.ts`                                         |
@@ -118,14 +118,14 @@ apps/web/src/app/api/monitoring/route.ts
 
 - The path was originally `/monitoring` (per Sentry docs default). Our locale-prefix middleware redirected unknown paths to `/<locale>/...`, which turned `/monitoring` into `/en/monitoring` 404. **Phase 5.1.b (2026-05-09)** moved it to `/api/monitoring` because `apps/web/middleware.ts` already excludes `/api/...` from the locale-prefix matcher.
 - We ship a **manual handler** that forwards the body upstream only to **our own project**: the envelope's DSN host and project id must equal `NEXT_PUBLIC_SENTRY_DSN`'s (P15 B1c, D-C9; until then it forwarded to any `*.ingest(.<region>)?.sentry.io` project). **Why it, and not Sentry, answers `/api/monitoring` (corrected 2026-12-02, plan P16-2):** with `tunnelRoute` set, `withSentryConfig` adds its own rewrite of `/api/monitoring?o=…&p=…` straight to `o<org>.ingest.sentry.io`. Our handler wins only because the composed `rewrites()` returns a plain array (BotID's), so Sentry's rules land in `afterFiles`, which Next tries after the filesystem routes. If our config, or a BotID update, ever returns the object form with `beforeFiles`, Sentry puts its rules there and every client event skips the rate limit, the 1 MB cap and the project allowlist. Guard: `apps/web/src/lib/monitoring/__tests__/sentryTunnelHandler.test.ts`, which loads the composed config and refuses tunnel rules in `beforeFiles`.
-- The handler **deliberately skips `applyCsrf`** (the Sentry SDK posts on every error/replay segment without a CSRF token). Since **P15 B1c (2026-12-16)** it checks, cheapest first, nothing on the network before forwarding (`route.ts` header):
+- The handler **deliberately skips `applyCsrf`** (the Sentry SDK posts every envelope without a CSRF token). Since **P15 B1c (2026-12-16)** it checks, cheapest first, nothing on the network before forwarding (`route.ts` header):
   1. **No DSN → 204.**
   2. **Only the production deployment forwards** (`VERCEL_ENV === 'production'`, or `next dev` for local debugging). Preview deployments, CI and a laptop's `next start` answer **204** and forward nothing, so they no longer send to production Sentry labelled `production` (register 5.1043). A production-mode instance that does not forward logs `[monitoring] this deployment does not forward Sentry envelopes` once. **Local builds:** the one way a laptop still forwards is a Vercel production environment file pulled locally (`vercel pull --environment=production`), which sets `VERCEL_ENV=production`; do not run `next start` with it.
   3. **A per-address cap of 1000 a minute, per server instance, in the relay's own memory window** (`checkMonitoringTunnelRateLimit`; an IPv6 address counts by its /64). It never asks Upstash and never refuses for want of a store (the founder's W4, 2026-11-19: "fail open, with a per-instance cap"); before B1c it needed Upstash and refused every envelope without it. Over the cap: `429` with the window's own `Retry-After`. The browser SDK does **not** buffer (no offline transport is configured): it drops every envelope until `Retry-After`.
   4. **The 1 MB body cap, the envelope parse, then our own project only** (`403 forbidden_project` otherwise).
 
-  Session Replay **never records today** (both sample rates are 0 and nothing calls `start()`; register 5.902). If it ever does, a replay segment answered with any non-2xx (a 429 included) stops recording for the rest of that page session (`@sentry/replay` 10.78.0 `stop({ reason: 'sendError' })`); handling that is a precondition in 5.902. Other defense in depth:
-  - Body size cap at 1 MB (Sentry envelopes are typically <100 KB; replay segments peak ~500 KB)
+  There is no session replay (removed 2026-12-17, register 5.902), so no replay segment ever reaches the relay. Other defense in depth:
+  - Body size cap at 1 MB (Sentry error envelopes are typically <100 KB; the cap bounds what one request can make the relay hold and forward)
   - Own-project allowlist (the DSN host and project id of `NEXT_PUBLIC_SENTRY_DSN`; rejects forwarding anywhere else)
   - POST-only (other methods 405 automatically)
 
@@ -143,7 +143,7 @@ When debugging tunnel failures, the first thing to check is the response from `P
 | **204 No Content**        | empty                                                                                              | Sentry DSN unset, or this is not the production deployment (P15 B1c: Preview, CI, a laptop's `next start`) — nothing is forwarded. A production-mode instance that does not forward logs one warning.                                                          |
 | **400 Bad Request**       | `{"error":"invalid_body"\|"invalid_envelope"\|"missing_dsn"\|"invalid_dsn"\|"invalid_project_id"}` | Body/envelope validation failed before forwarding. Indicates a bug in either the SDK or our route.                                                                                                                                                             |
 | **403 Forbidden**         | `{"error":"forbidden_project"}`                                                                    | The envelope's DSN host or project id is not `NEXT_PUBLIC_SENTRY_DSN`'s (P15 B1c). **Our** guard against SSRF and against serving as anyone's Sentry proxy. During a DSN rotation, pages built with the old DSN get it until a reload (§ H.1).                 |
-| **413 Payload Too Large** | `{"error":"payload_too_large"}`                                                                    | Envelope exceeded 1 MB. Usually a runaway session replay.                                                                                                                                                                                                      |
+| **413 Payload Too Large** | `{"error":"payload_too_large"}`                                                                    | Envelope exceeded 1 MB. Unusual for an error envelope: look for an oversized payload or abuse.                                                                                                                                                                 |
 | **429 Too Many Requests** | `{"error":"rate_limited"}` + `Retry-After`                                                         | The per-address cap (1000 a minute per server instance, in memory; an IPv6 /64 counts as one address) is hit. `Retry-After` is the rest of the window; the SDK drops envelopes until then; it does not buffer. Since P15 B1c it never means a missing Upstash. |
 | **502 Bad Gateway**       | `{"error":"upstream_unreachable"}`                                                                 | `fetch()` to upstream Sentry threw (network error, DNS failure, etc). Distinct from upstream Sentry returning 502.                                                                                                                                             |
 
@@ -195,31 +195,13 @@ The plugin needs **three** env vars at build time. **None of them are `NEXT_PUBL
 
 **If any of the three is missing, source maps will NOT upload** but the build does NOT fail — it logs and continues. With `silent: true` (the default), you won't see the warning unless you flip silent off. See § E "Common build & deploy pitfalls" below.
 
-### Sentry session replay (consent-gated, Lighthouse Workstream B)
+### Lawful basis: errors and browser traces
 
-Session replay is bundled into `@sentry/nextjs`. Replay traffic goes through the same `/api/monitoring` tunnel.
+Lawful basis: GDPR Article 6(1)(f) legitimate interest (site reliability + security) for the bare error-capture SDK, which initialises unconditionally. **Performance traces are not covered by it** (P15 B1c): server and edge send none (`tracesSampler: () => 0`, which also outranks an incoming `sentry-trace` flag and `SENTRY_TRACES_SAMPLE_RATE`), and the browser sends them only after an analytics accept of a banner version whose text names performance measurement (`COOKIE_CONFIG.tracesConsentMinVersion`; `null` until P17a-2, so none today). The gate is read when a span starts (`tracesSampler`) and again when an envelope is sent (a transport wrapper drops `transaction`, `span`, `profile` and `profile_chunk` items), in `apps/web/src/lib/monitoring/sentryTraceConsent.ts`. Automatic Vercel cron check-ins need a sampled server span, so they cannot run (register 5.1027: use a manual `captureCheckIn`).
 
-**Replay is OFF by default and added only after consent — NOT at SDK init time.** This is the Lighthouse Remediation Plan Workstream B pattern (2026-05-22) — defers the ~120 KB Replay integration until the user accepts analytics cookies.
+### No session replay (removed 2026-12-17)
 
-The flow in `apps/web/src/instrumentation-client.ts`:
-
-1. `Sentry.init({ replaysSessionSampleRate: 0, ... })` — Replay integration NOT included at init.
-2. Subscribe to `applicationEventBus` events:
-   - `CONSENT_GIVEN` (analytics or all) → `client.addIntegration(Sentry.replayIntegration({ maskAllText: true, blockAllMedia: true }))`. Note: the init sample rates (`replaysSessionSampleRate: 0`, `replaysOnErrorSampleRate: 0`) are NOT changed on consent. With both at 0 the integration waits for a manual `start()` that nothing calls, so **it never records** (`@sentry/replay` 10.78.0 `index.js:7346-7347`; register 5.902, corrected by P15 B1c — this note used to say adding the integration enabled recording).
-   - `CONSENT_WITHDRAWN` → `Sentry.getReplay()?.stop()` stops the integration (a no-op today: nothing records).
-   - W-D1: the integration is added only while `Sentry.getReplay()` returns nothing, so Accept → Decline → Accept never registers a second replay; nothing calls `start()`, `flush()` or `startBuffering()` (`sentryReplayConsent.test.ts`, WITHDRAW-1).
-3. The `CONSENT_GIVEN`/`CONSENT_WITHDRAWN` events come from the `applicationEventBus` (NOT the DOM `cookie-consent-changed` event — that's pre-hydration-only for the GA4 Consent Mode v2 inline bootstrap).
-
-Lawful basis: GDPR Article 6(1)(f) legitimate interest (site reliability + security) for the bare error-capture SDK, which initialises unconditionally. **Performance traces are not covered by it** (P15 B1c): server and edge send none (`tracesSampler: () => 0`, which also outranks an incoming `sentry-trace` flag and `SENTRY_TRACES_SAMPLE_RATE`), and the browser sends them only after an analytics accept of a banner version whose text names performance measurement (`COOKIE_CONFIG.tracesConsentMinVersion`; `null` until P17a-2, so none today). The gate is read when a span starts (`tracesSampler`) and again when an envelope is sent (a transport wrapper drops `transaction`, `span`, `profile` and `profile_chunk` items), in `apps/web/src/lib/monitoring/sentryTraceConsent.ts`. Automatic Vercel cron check-ins need a sampled server span, so they cannot run (register 5.1027: use a manual `captureCheckIn`). Replay specifically needs explicit consent because it records DOM mutations (Recital 26 — even with masking applied, the data is "personal" in legal terms).
-
-Replay requires a CSP `worker-src 'self' blob:` directive — the SDK spawns a worker from a `blob:` URL. Without it, replay silently dies on the worker spawn. See `apps/web/middleware.ts` `csp` builder for the `worker-src` line and the audit-trail comment.
-
-**Replay privacy defaults** (set in `instrumentation-client.ts` when Replay is added post-consent):
-
-- `maskAllText: true` — every text node in the recording is replaced with `*` characters. We never see the user's email, name, message content, etc.
-- `blockAllMedia: true` — `<img>`, `<video>`, `<audio>`, `<canvas>` are blocked from recording. Only their bounding boxes are captured.
-
-These defaults are why post-consent Replay is safe to enable — the recording shows the user's _interaction_ (clicks, scrolls, form submissions) without exposing the _content_.
+The website has no Sentry session replay (register 5.902, the founder's option b, `DR-2026-12-17-replay-removal` in the private docs; plan P20). History: until 2026-05-22 replay was on at init and recorded a sample of production sessions and every session with an error, before any consent (the CTO Board GDPR finding, `docs/tech/security.md`); from then it was added only after consent but, with both sample rates at 0, never started. **Re-adding it needs a founder ruling** (privacy and Legal weight). `apps/web/src/lib/monitoring/__tests__/sentryNoReplay.test.ts` (WITHDRAW-1's Sentry half) fails if a replay API, rate or package returns, or if a consent change adds a `Replay` integration on the real SDK. The CSP's `worker-src 'self' blob:` stays, for PostHog's recorder (§ C).
 
 ### Sentry `beforeSend` — error filtering + PII scrubbing
 
@@ -235,15 +217,15 @@ Both `sentry.server.config.ts` and `instrumentation-client.ts` have a `beforeSen
 
 ### Sentry integration whitelist (Workstream B)
 
-`instrumentation-client.ts` passes `integrations: []` at `Sentry.init()` time. This does NOT disable Sentry's default integrations — there is no `defaultIntegrations: false`, so the built-in defaults (error capture, `LinkedErrors`, etc.) are RETAINED and run automatically. The empty array only means no _extra_ integrations are registered at init. There is **no** `Sentry.browserTracingIntegration(...)` call of our own, but the Next.js SDK adds browser tracing itself; what it may send is decided by the trace consent gate (lawful-basis paragraph above, P15 B1c). Only `Replay` is added later, and only after consent:
-
-- `Replay` — added LATER via `client.addIntegration(Sentry.replayIntegration({ maskAllText: true, blockAllMedia: true }))` only after `CONSENT_GIVEN`
-
-This is the Workstream B pattern — Replay is the one integration deferred behind consent; everything else relies on Sentry's retained defaults.
+`instrumentation-client.ts` passes `integrations: []` at `Sentry.init()` time. This does NOT disable Sentry's default integrations — there is no `defaultIntegrations: false`, so the built-in defaults (error capture, `LinkedErrors`, etc.) are RETAINED and run automatically. The empty array only means no _extra_ integrations are registered at init. There is **no** `Sentry.browserTracingIntegration(...)` call of our own, but the Next.js SDK adds browser tracing itself; what it may send is decided by the trace consent gate (§ "Lawful basis: errors and browser traces" above, P15 B1c). Nothing is added later: there is no session replay (5.902), and everything relies on Sentry's retained defaults.
 
 ---
 
 ## C. PostHog configuration
+
+### CSP `worker-src 'self' blob:` (PostHog's recorder)
+
+PostHog's session recorder (`posthog-js` 1.455.4, `dist/lazy-recorder.js`) starts a worker from a `blob:` URL for canvas capture, when the PostHog project turns canvas recording on (our init options do not). Without an explicit `worker-src`, the browser falls back to `script-src`, which has no `blob:`, and blocks it. The directive was added on 2026-05-09 for Sentry's session replay, which the website no longer has (5.902); it stays for PostHog. See `apps/web/middleware.ts` `csp` builder.
 
 ### The ingest-vs-console host distinction (load-bearing)
 
@@ -640,10 +622,10 @@ curl -s https://diboas.com/en/learn/compound-interest | grep -c 'BAILOUT_TO_CLIE
 If you're seeing 5xx (500 / 502 / 503 / 504) on most or every envelope POST:
 
 1. **Check `vercel logs` for our function:** confirm whether the 5xx is from our handler (our 502 = `upstream_unreachable`) or forwarded from upstream (anything else).
-2. **Check Sentry quota usage:** Sentry → Settings → Subscription → Usage. Free tier is 5K errors + 50 replays + 10K performance units/month. Exhaustion returns 5xx until the next billing window.
+2. **Check Sentry quota usage:** Sentry → Settings → Subscription → Usage. Free tier is 5K errors + 10K performance units/month (its 50 replays go unused: the site has no session replay). Exhaustion returns 5xx until the next billing window.
 3. **Check Sentry rate limits:** Sentry → Settings → Rate Limits. If you've configured a per-key cap and you're hitting it (e.g., a runaway error loop), the project rate-limits and returns 5xx with `Retry-After`.
 4. **Check [status.sentry.io](https://status.sentry.io):** ongoing platform incidents are surfaced there.
-5. **Check our Vercel function logs** for cold-start / timeout patterns. Our `/api/monitoring` is a server-side route on Fluid Compute; if it's cold-starting too often, envelopes time out and are lost (the SDK does not resend them), and (should replay ever record, 5.902) a replay that gets an error stops recording.
+5. **Check our Vercel function logs** for cold-start / timeout patterns. Our `/api/monitoring` is a server-side route on Fluid Compute; if it's cold-starting too often, envelopes time out and are lost (the SDK does not resend them).
 
 ### "PostHog returns 404 for /array/<token>/config.js"
 
