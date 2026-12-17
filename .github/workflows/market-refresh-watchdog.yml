@@ -7,37 +7,47 @@
 # scheduled runs under load. Unwatched, /market ages to its 14-day staleness
 # gate with no signal at all.
 #
-# This job is the missing alarm and nothing else: it asserts that a Market
-# Refresh run STARTED recently. It never touches data, never opens a PR, and
-# has read-only permissions. It fails CLOSED (principle 7 / robustness R-14:
-# background jobs fail loudly, not silently) — a failure sends the standard
-# workflow-failure notification.
+# This job is the missing alarm and nothing else: it asserts that a weekly
+# Market Refresh run was CREATED this cycle. It never touches data, never opens
+# a PR, and has read-only permissions. It fails CLOSED (principle 7 / robustness
+# R-14: background jobs fail loudly, not silently): a failure sends the standard
+# workflow-failure notification, and so does a failure of its own checkout or
+# Node step (a false alarm, stated rather than hidden).
 #
-# It deliberately checks "a run started", not "a run succeeded": a refresh that
-# runs and legitimately fails a data gate is the fail-closed pipeline working,
-# and that already notifies. The blind spot this covers is the run that never
-# happened.
+# It deliberately checks "a run was created", not "a run succeeded": a refresh
+# that runs and legitimately fails a data gate is the fail-closed pipeline
+# working, and that already notifies. The blind spot this covers is the run
+# that never happened.
+#
+# THE RULE (plan 5.1122 §10.1, when the refresh moved to Tuesday 02:07 UTC):
+# pass when a weekly refresh run that is not a rehearsal and did not end
+# `cancelled` or `startup_failure` was created since this cycle's start,
+# Tuesday 00:00 UTC (scripts/market-refresh/refresh-watch.mjs, which imports
+# `cycleStartUtc` from retry-decision.mjs). SUPERSEDED: "the newest run is at
+# most 24 h old" (MAX_AGE_HOURS), which, measured from the watchdog's own late
+# start, would alarm every week once the refresh runs at 02:07.
 #
 # Known limits, stated rather than implied:
 #   * A manual `workflow_dispatch` also satisfies it — correct by intent, since
-#     the question is "did a refresh run", not "did the cron fire".
+#     the question is "did a refresh run", not "did the cron fire". A Monday
+#     dispatch does not count (it is before Tuesday 00:00), but the Tuesday run
+#     it makes skip is still created, so the watchdog passes.
 #   * This watchdog is itself a scheduled workflow, so GitHub could drop IT too.
 #     It narrows the blind spot; it does not eliminate it. A belt-and-braces
 #     external monitor would, and is deliberately not built for one weekly job.
+#   * A refresh started more than ~20 h late (after this watchdog's own start)
+#     alarms falsely; the measured refresh delays were 8 h 04 min to 24 h 59 min
+#     late (2026-11-10 to 12-16), so a very late Tuesday can do this.
 
 name: Market Refresh Watchdog
 
 on:
   schedule:
-    # Tuesdays 22:00 UTC (moved with the refresh, founder 2026-11-10) — deliberately LATE in the day, not shortly after the
-    # 06:17 window. The first version sat at 09:23 on the assumption that a
-    # delayed run arrives 1-2h late (07:06-07:52 historically). That assumption
-    # was wrong: the 2026-08-31 schedule fired at 13:19 UTC, 7h19m late. A
-    # 09:23 check would have alarmed while the run was still coming — a false
-    # alarm, which is worse than a late one because it teaches people to ignore
-    # the alarm. At 22:00 a 06:17 run is 15h43m old and a 13:19 run 8h41m old
-    # (both inside MAX_AGE_HOURS), while a genuinely missed Tuesday is ~7 days
-    # old and still alarms the same day. PENDING_ALL 5.151.
+    # Tuesdays 22:00 UTC (moved with the refresh, founder 2026-11-10) — deliberately LATE in the
+    # day. GitHub starts scheduled runs hours late (the 2026-08-31 run fired 7h19m late), and a
+    # check that alarms while the run is still coming is a false alarm, which teaches people to
+    # ignore the alarm. From the 02:07 refresh slot to 22:00 is 19h53m (was 15h43m from 06:17);
+    # a genuinely missed Tuesday still alarms the same day. PENDING_ALL 5.151, plan 5.1122.
     - cron: '0 22 * * 2'
   workflow_dispatch: {}
 
@@ -50,40 +60,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Assert a Market Refresh run started in the last 24h
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: apps/web/scripts/market-refresh
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Assert a Market Refresh run was created this cycle
         env:
           GH_TOKEN: ${{ github.token }}
-          MAX_AGE_HOURS: '24'
         run: |
           set -euo pipefail
-
-          # A rehearsal (run title "… REHEARSAL …", plan 5.760 §8.7) opens no
-          # PR, so it does not count as the weekly run.
-          latest=$(gh run list \
-            --repo "$GITHUB_REPOSITORY" \
-            --workflow market-refresh-weekly.yml \
-            --limit 20 --json createdAt,displayTitle \
-            --jq '[.[] | select(.displayTitle | test("\\bREHEARSAL\\b") | not)][0].createdAt // empty')
-
-          if [ -z "$latest" ]; then
-            echo "::error::No Market Refresh run has EVER been recorded. The weekly pipeline is not running."
-            exit 1
-          fi
-
-          latest_epoch=$(date -u -d "$latest" +%s)
-          now_epoch=$(date -u +%s)
-          age_hours=$(( (now_epoch - latest_epoch) / 3600 ))
-
-          echo "Most recent Market Refresh run started: $latest (${age_hours}h ago)"
-
-          if [ "$age_hours" -gt "$MAX_AGE_HOURS" ]; then
-            echo "::error::Market Refresh has not run for ${age_hours}h (limit ${MAX_AGE_HOURS}h)."
-            echo "::error::GitHub most likely DROPPED the scheduled run (PENDING_ALL 5.151)."
-            echo "::error::Remedy: dispatch it manually —"
-            echo "::error::  gh workflow run market-refresh-weekly.yml --ref main"
-            echo "::error::/market data ages toward its 14-day staleness gate until a refresh merges."
-            echo "::error::A second attempt is scheduled for Wednesday 06:17 UTC (C1d); dispatching now is still the faster fix."
-            exit 1
-          fi
-
-          echo "OK — the weekly refresh fired within the last ${MAX_AGE_HOURS}h."
+          # A rehearsal (run title "… REHEARSAL …", plan 5.760 §8.7) opens no PR, so the script
+          # does not count it as the weekly run.
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow market-refresh-weekly.yml \
+            --limit 20 --json createdAt,displayTitle,status,conclusion > "$RUNNER_TEMP/refresh-runs.json"
+          RUNS_FILE="$RUNNER_TEMP/refresh-runs.json" node apps/web/scripts/market-refresh/refresh-watch.mjs

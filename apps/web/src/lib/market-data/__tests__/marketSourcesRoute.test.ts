@@ -23,7 +23,7 @@ const SCRIPTS = join(__dirname, '../../../../scripts');
 const read = (p: string) => readFileSync(join(SCRIPTS, p), 'utf8');
 
 const DAY = 86_400_000;
-const TODAY = new Date('2026-10-19T06:17:00Z');
+const TODAY = new Date('2026-10-19T02:07:00Z');
 
 /** `n` daily points ending `endAgoDays` before TODAY, flat at `value`. */
 function daily(n: number, endAgoDays: number, value: number): Array<[Date, number]> {

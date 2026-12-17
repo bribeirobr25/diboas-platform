@@ -44,7 +44,7 @@ const HISTORY = {
   snapshots: Array.from({ length: 60 }, (_, i) => {
     const day = new Date(Date.UTC(2026, 9, 12) - (59 - i) * 7 * 86_400_000);
     return {
-      date: `${day.toISOString().slice(0, 10)}T06:17:00Z`,
+      date: `${day.toISOString().slice(0, 10)}T02:07:00Z`,
       score: i % 15,
       regime_code: CODES[i % CODES.length],
     };
@@ -133,7 +133,7 @@ function expectUtcLabels() {
     expect(labels['2026-01-01']).toMatch(/2026/);
     expect(labels['2026-10-12']).not.toBe('2026-10-12');
   }
-  expect(historicalDateLabels([{ date: '2026-10-12T06:17:00Z' }], 'de')['2026-10-12']).toBe(
+  expect(historicalDateLabels([{ date: '2026-10-12T02:07:00Z' }], 'de')['2026-10-12']).toBe(
     '12.10.2026'
   );
 }

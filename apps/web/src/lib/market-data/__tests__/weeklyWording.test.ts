@@ -35,7 +35,7 @@ describe('isWeekApart — 7±1 days', () => {
     expect(WEEKLY_GAP_DAYS).toEqual({ min: 6, max: 8 });
     expect(isWeekApart('2026-10-12', '2026-10-17')).toBe(false);
     expect(isWeekApart('2026-10-12', '2026-10-18')).toBe(true);
-    expect(isWeekApart('2026-10-12', '2026-10-19T06:17:00Z')).toBe(true);
+    expect(isWeekApart('2026-10-12', '2026-10-19T02:07:00Z')).toBe(true);
     expect(isWeekApart('2026-10-12T00:00:00Z', '2026-10-20')).toBe(true);
     expect(isWeekApart('2026-10-12', '2026-10-21')).toBe(false);
     expect(isWeekApart('2026-10-05', '2026-10-19')).toBe(false); // a missed Monday

@@ -60,6 +60,8 @@ const WRITERS = [
   'market-refresh/lib/staleness.mjs',
   'market-refresh/lib/memo-orphans.mjs',
   'data-freshness/check.mjs',
+  // plan 5.1122: the refresh watchdog's rule prints and sets the exit code; a test imports it
+  'market-refresh/refresh-watch.mjs',
 ];
 
 describe('isDirectInvocation — the guard itself', () => {

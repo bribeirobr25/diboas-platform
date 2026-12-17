@@ -251,8 +251,9 @@ Reference: `CLAUDE.md` §"Digital dollar terminology + jargon ban (Phase 7 Q2a/Q
 > and an unstamped or stale file is IGNORED with a warning, so a forgotten
 > override can never pin old copy onto a new cycle. Re-run the generator
 > after writing it. The whole flow is automated weekly by
-> `.github/workflows/market-refresh-weekly.yml` (Tuesdays 06:17 UTC → PR,
-> never a direct push; Mondays until plan MP-3b, 2026-11-10).
+> `.github/workflows/market-refresh-weekly.yml` (Tuesdays 02:07 UTC → PR,
+> never a direct push; 02:07 since plan 5.1122, 2026-12; Tuesdays 06:17 from
+> plan MP-3b, 2026-11-10; Mondays before).
 
 ```bash
 # 1. Get the latest main
@@ -475,7 +476,7 @@ monthly averages (BRL: the PTAX month-end).
 
 ### The Tuesday run was missed or failed: the Wednesday second attempt (C1d, 2026-10-21; moved a day by plan MP-3b, 2026-11-10)
 
-The workflow is also scheduled on **Wednesdays at 06:17 UTC**. Its first job decides, from the run history:
+The workflow is also scheduled on **Wednesdays at 02:07 UTC** (06:17 until plan 5.1122, 2026-12). Its first job decides, from the run history:
 
 - this cycle (since Tuesday 00:00 UTC) already has a successful run: it skips;
 - otherwise (Tuesday's run was dropped by GitHub or failed): it runs the full refresh, **carrying** an open refresh PR if there is one (C1a, 2026-10-28; previously it skipped while a PR was open).

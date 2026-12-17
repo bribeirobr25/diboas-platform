@@ -201,7 +201,7 @@ describe("nextScenarioAnchor: where a collecting scenario puts next week's ETF d
 
   it('should collect when no attempt was ever refused', () => {
     expect(
-      nextScenarioAnchor({ computedAt: '2026-11-24T06:17:00Z', ledger, attempts: [] }).outcome
+      nextScenarioAnchor({ computedAt: '2026-11-24T02:07:00Z', ledger, attempts: [] }).outcome
     ).toBe('collect');
   });
 

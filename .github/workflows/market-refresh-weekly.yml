@@ -1,5 +1,5 @@
-# Weekly /market refresh — automated PR (P3, founder ruling 2026-07-11; Tuesdays 06:17 UTC since
-# plan MP-3b, founder 2026-11-10: Mondays before).
+# Weekly /market refresh — automated PR (P3, founder ruling 2026-07-11; Tuesdays 02:07 UTC since
+# plan 5.1122, founder 2026-12-15; Tuesdays 06:17 from plan MP-3b, founder 2026-11-10; Mondays before).
 #
 # The pipeline NEVER pushes to main. It opens a PR with the compute log in the
 # body; CODEOWNERS reviews the editorial copy and merges. The 14-day staleness
@@ -46,13 +46,14 @@ on:
     # 5.151 moved this to :17 past on the premise that GitHub drops runs at
     # popular cron minutes. The record says otherwise (5.183): no run of this
     # workflow has been dropped, and every one starts hours late (measured
-    # +1h06m to +7h19m through 2026-09-07; 12:19-15:24 UTC since). The Tuesday
-    # attempt and the watchdog (market-refresh-watchdog.yml) cover a late,
-    # failed or missing Tuesday.
-    - cron: '17 6 * * 2' # Tuesdays 06:17 UTC (moved from Monday: the Fed's Monday data is in; founder 2026-11-10)
+    # +1h06m to +7h19m through 2026-09-07; 8h04m to 24h59m from 2026-11-10 to
+    # 12-16). The Wednesday attempt and the watchdog (market-refresh-watchdog.yml)
+    # cover a late, failed or missing Tuesday. 02:07 rather than 02:00: GitHub
+    # names the start of every hour as a high-load time (plan 5.1122 §0).
+    - cron: '7 2 * * 2' # Tuesdays 02:07 UTC (founder 2026-12-15, plan 5.1122; Tuesdays 06:17 before, Mondays before 2026-11-10)
     # C1d (2026-10-21): the second attempt. It refreshes only when this week
     # has no successful run yet (a dropped or failed Tuesday); see `decide`.
-    - cron: '17 6 * * 3' # Wednesdays 06:17 UTC: the second attempt
+    - cron: '7 2 * * 3' # Wednesdays 02:07 UTC: the second attempt
   workflow_dispatch:
     inputs:
       # 5.760 increment 2 (plan §8.7): run the real workflow from any branch
@@ -101,7 +102,7 @@ jobs:
         id: decide
         env:
           GH_TOKEN: ${{ github.token }}
-          RETRY_SCHEDULE: ${{ github.event_name == 'schedule' && github.event.schedule == '17 6 * * 3' }}
+          RETRY_SCHEDULE: ${{ github.event_name == 'schedule' && github.event.schedule == '7 2 * * 3' }}
           SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: |
           set -euo pipefail
