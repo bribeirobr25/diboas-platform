@@ -13,30 +13,25 @@
  *
  * Reference: https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/#configure-tunneling-to-avoid-ad-blockers
  *
- * Security:
- *   - Only forwards to host `*.ingest(.<region>)?.sentry.io` (validated from
- *     envelope DSN via regex)
- *   - Method-restricted to POST (Next.js app-router only invokes the
- *     exported handler; GET/PUT/DELETE 405 automatically)
- *   - Body size capped at 1 MB (Sentry envelopes are typically <100 KB; a
- *     real-world replay envelope tops out around 500 KB. The cap protects
- *     against memory-exhaustion attacks since req.text() buffers fully.)
- *   - Returns upstream status verbatim
- *   - **Permissive per-IP rate limit (F9, 2026-06-02): 1000/min** via
- *     `checkMonitoringTunnelRateLimit` — high enough never to block legitimate
- *     Sentry bursts (~40× the SDK's ~25/min/session rate), low enough to cap a
- *     single-source billing-amplification flood. Returns 429 + `Retry-After`.
- *     The browser SDK does not buffer (no offline transport is configured): it
- *     drops every envelope until `Retry-After`. A limiter that cannot ask Redis
- *     (Upstash absent, or slower than 1 s) refuses with `Retry-After: 10` (P15 B1b).
- *     Session Replay stops recording for the rest of the page session on any
- *     non-2xx answer, a 429 included.
- *   - **Deliberately skips `applyCsrf`**: the Sentry SDK posts on every
- *     error/replay-segment without a CSRF token. Defense in depth is the
- *     body-size cap + DSN host validation + the per-IP rate limit above.
- *
- * No-op if `NEXT_PUBLIC_SENTRY_DSN` is unset (returns 204) — keeps local /
- * stub-env builds quiet without 404 noise in browser consoles.
+ * Security (P15 B1c, in order — cheapest first, nothing on the network before forwarding):
+ *   1. No `NEXT_PUBLIC_SENTRY_DSN` → 204 (keeps local / stub-env builds quiet).
+ *   2. Not the production deployment → 204, nothing forwarded: only `VERCEL_ENV === 'production'`
+ *      forwards, or `next dev` (`NODE_ENV === 'development'`, for local debugging). A laptop's
+ *      `next start`, CI and Preview deployments would otherwise send to production Sentry labelled
+ *      `production`. A production-mode instance that does not forward says so once per instance.
+ *   3. A per-address cap of 1000 a minute (an IPv6 /64 counts as one address), per instance, in
+ *      the relay's own memory window: never Upstash, never a refusal for want of a store (the
+ *      founder's W4, 2026-11-19). Over the cap: 429 with the window's own `Retry-After`; the
+ *      browser SDK drops envelopes until then (no offline transport is configured).
+ *   4. The body is capped at 1 MB (Sentry envelopes are typically <100 KB; `req.text()` buffers).
+ *   5. The envelope header must parse and name a DSN.
+ *   6. Our own project only: the DSN's host and project id must equal `NEXT_PUBLIC_SENTRY_DSN`'s,
+ *      or 403 `forbidden_project` — the relay is nobody else's free Sentry proxy. During a DSN
+ *      rotation, pages built with the old DSN get 403 until a reload (MONITORING_OPS §H.1).
+ *   7. Forward to `https://<host>/api/<project>/envelope/` and return the upstream status.
+ *   - Method-restricted to POST (the app router 405s the rest).
+ *   - **Deliberately skips `applyCsrf`**: the Sentry SDK posts without a CSRF token. Defense in
+ *     depth is the order above.
  */
 
 import { Logger } from '@/lib/monitoring/Logger';
@@ -49,25 +44,55 @@ import {
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
+/** One warning per server instance when a production-mode relay does not forward (D-C3). */
+let notForwardingLogged = false;
+
+/** Whether this deployment forwards envelopes (D-C3). Read at request time, never inlined. */
+function forwards(): boolean {
+  return process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'development';
+}
+
+/** The host and numeric project id of a DSN, or null when it is not a valid Sentry DSN URL. */
+function dsnTarget(dsn: string): { host: string; projectId: string } | null {
+  let url: URL;
+  try {
+    url = new URL(dsn);
+  } catch {
+    return null;
+  }
+  return { host: url.hostname.toLowerCase(), projectId: url.pathname.replace(/^\//, '') };
+}
+
+/** The upstream headers the browser SDK reads to back off (`@sentry/core` `utils/ratelimit.js`). */
+const SENTRY_BACKOFF_HEADERS = ['Retry-After', 'X-Sentry-Rate-Limits'] as const;
+
 export async function POST(req: Request): Promise<Response> {
-  // Quick-exit if Sentry isn't configured for this environment.
-  if (!process.env.NEXT_PUBLIC_SENTRY_DSN) {
+  const ownDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+  // 1. Quick-exit if Sentry isn't configured for this environment.
+  if (!ownDsn) {
     return new NextResponse(null, { status: 204 });
   }
 
-  // F9 (Bar R2 exception, 2026-06-02): permissive per-IP rate limit, checked
-  // before the envelope parse for the cheapest exit on an amplification flood.
-  // Fail-closed in production (handled inside the limiter): 429 + Retry-After. The
-  // Sentry SDK drops envelopes until then (it does not buffer), so an unavailable
-  // limiter answers with a 10 s Retry-After, not a whole window (P15 B1b, 5.1085).
-  const monitoringRateLimit = await checkMonitoringTunnelRateLimit(getClientIP(req));
+  // 2. Only the production deployment (or `next dev`) forwards (P15 B1c, D-C3).
+  if (!forwards()) {
+    if (!notForwardingLogged) {
+      notForwardingLogged = true;
+      Logger.warn('[monitoring] this deployment does not forward Sentry envelopes', {
+        vercelEnv: process.env.VERCEL_ENV ?? 'unset',
+      });
+    }
+    return new NextResponse(null, { status: 204 });
+  }
+
+  // 3. The relay's own per-instance memory cap (P15 B1c, D-C1): synchronous, never Upstash.
+  const monitoringRateLimit = checkMonitoringTunnelRateLimit(getClientIP(req));
   if (!monitoringRateLimit.success) {
     const headers = createRateLimitHeaders(monitoringRateLimit);
     headers.set('Content-Type', 'application/json');
     return new NextResponse(JSON.stringify({ error: 'rate_limited' }), { status: 429, headers });
   }
 
-  // Reject oversized bodies up front (Content-Length isn't trusted by itself
+  // 4. Reject oversized bodies up front (Content-Length isn't trusted by itself
   // because chunked transfer-encoding can hide it; we re-check after read).
   const declaredLen = Number(req.headers.get('content-length') ?? 0);
   if (declaredLen > MAX_BODY_BYTES) {
@@ -103,30 +128,24 @@ export async function POST(req: Request): Promise<Response> {
     return NextResponse.json({ error: 'missing_dsn' }, { status: 400 });
   }
 
-  let dsnUrl: URL;
-  try {
-    dsnUrl = new URL(header.dsn);
-  } catch {
+  const target = dsnTarget(header.dsn);
+  if (!target) {
     return NextResponse.json({ error: 'invalid_dsn' }, { status: 400 });
   }
-
-  // Defense in depth: only forward to Sentry ingestion. Sentry has multiple
-  // regional endpoints (US `*.ingest.sentry.io`, EU `*.ingest.de.sentry.io`,
-  // newer `*.ingest.us.sentry.io`, plus the bare `sentry.io`). The match
-  // checks that the host is some `*.sentry.io` ingestion subdomain.
-  const host = dsnUrl.hostname;
-  const isSentryIngestion =
-    /^([a-z0-9-]+\.)?ingest(\.[a-z]{2})?\.sentry\.io$/i.test(host) || host === 'sentry.io';
-  if (!isSentryIngestion) {
-    return NextResponse.json({ error: 'forbidden_host' }, { status: 403 });
-  }
-
-  const projectId = dsnUrl.pathname.replace(/^\//, '');
-  if (!/^\d+$/.test(projectId)) {
+  if (!/^\d+$/.test(target.projectId)) {
     return NextResponse.json({ error: 'invalid_project_id' }, { status: 400 });
   }
 
-  const upstream = `https://${dsnUrl.hostname}/api/${projectId}/envelope/`;
+  // 6. Our own project only (P15 B1c, D-C9): the envelope's DSN host and project id must equal
+  // those of NEXT_PUBLIC_SENTRY_DSN, so the relay forwards nowhere else — not even to another
+  // Sentry organisation.
+  const own = dsnTarget(ownDsn);
+  if (!own || target.host !== own.host || target.projectId !== own.projectId) {
+    return NextResponse.json({ error: 'forbidden_project' }, { status: 403 });
+  }
+
+  // 7. Forward.
+  const upstream = `https://${own.host}/api/${own.projectId}/envelope/`;
 
   try {
     const upstreamRes = await fetch(upstream, {
@@ -139,10 +158,16 @@ export async function POST(req: Request): Promise<Response> {
       Logger.warn('[monitoring] Sentry rejected a forwarded envelope', {
         status: upstreamRes.status,
       });
-    return new NextResponse(upstreamRes.body, {
-      status: upstreamRes.status,
-      headers: { 'Content-Type': upstreamRes.headers.get('Content-Type') || 'application/json' },
-    });
+    // Sentry's own back-off headers reach the browser SDK, so it waits when Sentry rate-limits or
+    // the quota is spent (P15 B1c audit; until then the relay dropped them).
+    const headers: Record<string, string> = {
+      'Content-Type': upstreamRes.headers.get('Content-Type') || 'application/json',
+    };
+    for (const name of SENTRY_BACKOFF_HEADERS) {
+      const value = upstreamRes.headers.get(name);
+      if (value !== null) headers[name] = value;
+    }
+    return new NextResponse(upstreamRes.body, { status: upstreamRes.status, headers });
   } catch (error) {
     Logger.warn('[monitoring] Sentry is unreachable', {
       reason: error instanceof Error ? error.message : String(error),

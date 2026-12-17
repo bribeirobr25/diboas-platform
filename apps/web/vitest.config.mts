@@ -46,6 +46,8 @@ const COVERAGE_THRESHOLDS = {
   // 5.862 / 5.864: the scrubbers between the site and Sentry, PostHog and GA4.
   'src/lib/utils/scrubUrl.ts': { 100: true },
   'src/lib/monitoring/sentryScrub.ts': { 100: true },
+  // P15 B1c (TRACE-CONSENT-1): the gate between consent and browser performance traces.
+  'src/lib/monitoring/sentryTraceConsent.ts': { 100: true },
   'src/lib/analytics/scrubAnalyticsEvent.ts': { 100: true },
   // W-D1 (5.924): the campaign-value shape and the one-off PostHog session clean-up.
   'src/lib/analytics/utmShape.ts': { 100: true },
@@ -100,6 +102,14 @@ export default defineConfig({
       thresholds: COVERAGE_THRESHOLDS,
     },
     setupFiles: ['./src/test/setup.ts'],
+    server: {
+      deps: {
+        // P15 B1c (TRACE-CONSENT-1): sentryTraceConsent.sdk.test.ts runs the real browser build of
+        // @sentry/nextjs, whose ESM imports `next/router` without an extension; Vite must transform
+        // it. Only the client ESM build is inlined: the server suites load the CJS build untouched.
+        inline: [/@sentry\/nextjs\/build\/esm\//],
+      },
+    },
   },
   resolve: {
     alias: {

@@ -1,11 +1,11 @@
 /**
- * Sentry tunnel — /api/monitoring (Phase 5.1.b; F9 rate limit).
+ * Sentry tunnel — /api/monitoring (Phase 5.1.b; F9 rate limit; P15 B1c).
  *
- * Pins the SECURE outcomes: the tunnel forwards ONLY to a Sentry ingestion
- * host over https, to a numeric project path it builds itself (no
- * attacker-chosen host, port, scheme or path); oversized bodies and floods are
- * refused before any upstream call; and with Sentry unconfigured it does
- * nothing at all. No test touches the network: `fetch` is stubbed.
+ * Pins the SECURE outcomes: the tunnel forwards ONLY to our own Sentry project (the host and
+ * project id of NEXT_PUBLIC_SENTRY_DSN) over https, to a path it builds itself (no
+ * attacker-chosen host, port, scheme or path); only the production deployment (or `next dev`)
+ * forwards; oversized bodies and floods are refused before any upstream call; and with Sentry
+ * unconfigured it does nothing at all. No test touches the network: `fetch` is stubbed.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -34,6 +34,7 @@ const fetchMock = vi.fn();
 
 beforeEach(() => {
   vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', VALID_DSN);
+  vi.stubEnv('VERCEL_ENV', 'production');
   vi.stubGlobal('fetch', fetchMock);
   fetchMock
     .mockReset()
@@ -42,7 +43,7 @@ beforeEach(() => {
     );
   checkMonitoringTunnelRateLimit
     .mockReset()
-    .mockResolvedValue({ success: true, limit: 1000, remaining: 999, reset: 0 });
+    .mockReturnValue({ success: true, limit: 1000, remaining: 999, reset: 0 });
 });
 
 afterEach(() => {
@@ -61,22 +62,78 @@ describe('POST /api/monitoring — gating', () => {
 
   it('should return 429 with Retry-After and forward nothing when the client IP is rate limited', async () => {
     const reset = Math.floor(Date.now() / 1000) + 60;
-    checkMonitoringTunnelRateLimit.mockResolvedValue({
+    checkMonitoringTunnelRateLimit.mockReturnValue({
       success: false,
       limit: 1000,
       remaining: 0,
       reset,
     });
-    const res = await POST(
-      tunnel(envelope({ dsn: VALID_DSN }), { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' })
-    );
+    const req = tunnel(envelope({ dsn: VALID_DSN }), {
+      'x-forwarded-for': '203.0.113.7, 10.0.0.1',
+    });
+    const bodyReads = [vi.spyOn(req, 'text'), vi.spyOn(req, 'arrayBuffer')];
+    const res = await POST(req);
     expect(res.status).toBe(429);
+    // D-C2: the cap refuses before the body is read (the cap protects the read).
+    for (const read of bodyReads) expect(read).not.toHaveBeenCalled();
     expect(await res.json()).toEqual({ error: 'rate_limited' });
     expect(res.headers.get('Content-Type')).toBe('application/json');
     expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0);
     expect(res.headers.get('X-RateLimit-Remaining')).toBe('0');
     expect(checkMonitoringTunnelRateLimit).toHaveBeenCalledWith('203.0.113.7');
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/monitoring — only the production deployment forwards (D-C3)', () => {
+  it.each([
+    ['a Preview deployment', 'preview'],
+    ['a Vercel development deployment', 'development'],
+    ['a laptop next start (no VERCEL_ENV)', ''],
+  ])(
+    'should return 204 and neither count nor forward anything on %s, even with VERCEL=1',
+    async (_label, vercelEnv) => {
+      vi.stubEnv('VERCEL_ENV', vercelEnv);
+      vi.stubEnv('VERCEL', '1');
+      const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+      expect(res.status).toBe(204);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(checkMonitoringTunnelRateLimit).not.toHaveBeenCalled();
+    }
+  );
+
+  it('should say once per instance that it does not forward', async () => {
+    vi.resetModules();
+    const { POST: freshPost } = await import('../route');
+    const { Logger: freshLogger } = await import('@/lib/monitoring/Logger');
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    await freshPost(tunnel(envelope({ dsn: VALID_DSN })));
+    await freshPost(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(freshLogger.warn).toHaveBeenCalledTimes(1);
+    expect(freshLogger.warn).toHaveBeenCalledWith(
+      '[monitoring] this deployment does not forward Sentry envelopes',
+      { vercelEnv: 'preview' }
+    );
+  });
+
+  it('should name an unset VERCEL_ENV in its one warning', async () => {
+    vi.resetModules();
+    const { POST: freshPost } = await import('../route');
+    const { Logger: freshLogger } = await import('@/lib/monitoring/Logger');
+    vi.stubEnv('VERCEL_ENV', undefined as unknown as string);
+    await freshPost(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(freshLogger.warn).toHaveBeenCalledWith(
+      '[monitoring] this deployment does not forward Sentry envelopes',
+      { vercelEnv: 'unset' }
+    );
+  });
+
+  it('should forward under next dev outside Vercel', async () => {
+    vi.stubEnv('VERCEL_ENV', '');
+    vi.stubEnv('NODE_ENV', 'development');
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -132,28 +189,37 @@ describe('POST /api/monitoring — envelope and DSN validation', () => {
   });
 
   it.each([
+    // P15 B1c, D-C9: another organisation's or project's ingestion host is refused too.
+    'https://k@o999.ingest.sentry.io/4507',
+    'https://k@o123.ingest.de.sentry.io/4507',
+    'https://k@o123.ingest.sentry.io/4508',
     'https://k@evil.example/4507',
     'https://k@o123.ingest.sentry.io.evil.example/4507',
-    'https://k@evil.example/?.ingest.sentry.io/4507',
     'https://k@evilsentry.io/4507',
     'https://k@notingest.sentry.io/4507',
     'https://k@a.b.ingest.sentry.io/4507',
     'https://k@o123.ingest.sentry.com/4507',
     'https://k@127.0.0.1/4507',
     'https://k@localhost/4507',
-  ])('should return 403 and forward nothing when the dsn host is %s', async (dsn) => {
-    const res = await POST(tunnel(envelope({ dsn })));
-    expect(res.status).toBe(403);
-    expect(await res.json()).toEqual({ error: 'forbidden_host' });
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
+  ])(
+    'should return 403 and forward nothing when the dsn is %s, not our own project',
+    async (dsn) => {
+      const res = await POST(tunnel(envelope({ dsn })));
+      expect(res.status).toBe(403);
+      expect(await res.json()).toEqual({ error: 'forbidden_project' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    }
+  );
 
   it.each([
     'https://k@o123.ingest.sentry.io/abc',
     'https://k@o123.ingest.sentry.io/4507/extra',
     'https://k@o123.ingest.sentry.io/',
     'https://k@o123.ingest.sentry.io/../../api/0/organizations',
+    // A query string hides nothing: the path is "/", no project id.
+    'https://k@evil.example/?.ingest.sentry.io/4507',
   ])('should return 400 and forward nothing when the project path is %s', async (dsn) => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', dsn);
     const res = await POST(tunnel(envelope({ dsn })));
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: 'invalid_project_id' });
@@ -173,17 +239,29 @@ describe('POST /api/monitoring — forwarding', () => {
       'http://k@o123.ingest.sentry.io:8080/4507',
       'https://o123.ingest.sentry.io/api/4507/envelope/',
     ],
-  ])('should forward the envelope verbatim when the dsn is %s', async (dsn, upstream) => {
-    const body = envelope({ dsn });
-    const res = await POST(tunnel(body));
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ id: 'abc' });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock).toHaveBeenCalledWith(upstream, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-sentry-envelope' },
-      body,
-    });
+  ])(
+    'should forward the envelope verbatim when the dsn is %s and it is our own',
+    async (dsn, upstream) => {
+      vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', dsn);
+      const body = envelope({ dsn });
+      const res = await POST(tunnel(body));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ id: 'abc' });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledWith(upstream, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-sentry-envelope' },
+        body,
+      });
+    }
+  );
+
+  it('should refuse with 403 when our own DSN is not a URL, forwarding nothing', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'not a url');
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: 'forbidden_project' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('should pass the upstream status through and default the content type when upstream sends none', async () => {
@@ -196,6 +274,25 @@ describe('POST /api/monitoring — forwarding', () => {
       status: 429,
     });
     expect(Logger.error).not.toHaveBeenCalled();
+  });
+
+  it('should pass Sentry’s back-off headers to the browser SDK', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(null, {
+        status: 429,
+        headers: { 'Retry-After': '60', 'X-Sentry-Rate-Limits': '60:transaction:key' },
+      })
+    );
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.status).toBe(429);
+    expect(res.headers.get('Retry-After')).toBe('60');
+    expect(res.headers.get('X-Sentry-Rate-Limits')).toBe('60:transaction:key');
+  });
+
+  it('should add no back-off header that Sentry did not send', async () => {
+    const res = await POST(tunnel(envelope({ dsn: VALID_DSN })));
+    expect(res.headers.get('Retry-After')).toBeNull();
+    expect(res.headers.get('X-Sentry-Rate-Limits')).toBeNull();
   });
 
   it('should record nothing when the upstream accepts the envelope', async () => {

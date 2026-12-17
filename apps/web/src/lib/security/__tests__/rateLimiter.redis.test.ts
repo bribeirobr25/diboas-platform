@@ -335,8 +335,7 @@ describe('rateLimiter — Redis and production paths', () => {
       state.isProduction = true;
       const { checkOutboundEmailRateLimit, checkMonitoringTunnelRateLimit } = await importFresh();
 
-      // Unavailable, not over the limit: a short reset (P15 B1b), so a refused Sentry tunnel
-      // blinds the browser SDK for seconds, not a whole window.
+      // Unavailable, not over the limit: a short reset (P15 B1b).
       expect(await checkOutboundEmailRateLimit('hash-1')).toEqual({
         success: false,
         limit: 2,
@@ -344,13 +343,10 @@ describe('rateLimiter — Redis and production paths', () => {
         reset: Math.ceil(FIXED_NOW.getTime() / 1000) + 10,
         reason: 'unavailable',
       });
-      expect(await checkMonitoringTunnelRateLimit('198.51.100.1')).toEqual({
-        success: false,
-        limit: 1000,
-        remaining: 0,
-        reset: Math.ceil(FIXED_NOW.getTime() / 1000) + 10,
-        reason: 'unavailable',
-      });
+      // The Sentry relay never asks Upstash (P15 B1c): a missing store does not refuse it.
+      expect(checkMonitoringTunnelRateLimit('198.51.100.1')).toEqual(
+        expect.objectContaining({ success: true, limit: 1000, remaining: 999 })
+      );
     });
 
     it('should block when the dedicated limiter fails to initialise in production', async () => {
@@ -373,15 +369,15 @@ describe('rateLimiter — Redis and production paths', () => {
       withRedisEnv();
       state.isProduction = true;
       state.limit = () => Promise.reject(new Error('ETIMEDOUT'));
-      const { checkMonitoringTunnelRateLimit, Logger } = await importFresh();
+      const { checkOutboundEmailRateLimit, Logger } = await importFresh();
 
-      const result = await checkMonitoringTunnelRateLimit('198.51.100.2');
+      const result = await checkOutboundEmailRateLimit('hash-2b');
 
       expect(result.success).toBe(false);
-      expect(result.limit).toBe(1000);
+      expect(result.limit).toBe(2);
       expect(result.reason).toBe('unavailable');
       expect(Logger.error).toHaveBeenCalledWith(
-        "[RateLimiter] Dedicated limiter 'monitoring:tunnel:' failed",
+        "[RateLimiter] Dedicated limiter 'signup:email:' failed",
         { reason: 'unreachable', error: 'ETIMEDOUT' }
       );
     });
@@ -442,25 +438,25 @@ describe('rateLimiter — Redis and production paths', () => {
     it('should fall back to the in-memory limiter and log the stringified value when init throws a non-Error outside production', async () => {
       withRedisEnv();
       state.ratelimitCtorError = 'raw ctor failure';
-      const { checkMonitoringTunnelRateLimit, Logger } = await importFresh();
+      const { checkOutboundEmailRateLimit, Logger } = await importFresh();
 
-      const result = await checkMonitoringTunnelRateLimit('198.51.100.3');
+      const result = await checkOutboundEmailRateLimit('hash-3b');
 
-      expect(result).toEqual(expect.objectContaining({ success: true, remaining: 999 }));
+      expect(result).toEqual(expect.objectContaining({ success: true, remaining: 1 }));
       expect(Logger.error).toHaveBeenCalledWith(
-        "[RateLimiter] Failed to init dedicated limiter 'monitoring:tunnel:'",
+        "[RateLimiter] Failed to init dedicated limiter 'signup:email:'",
         { error: 'raw ctor failure' }
       );
     });
 
-    it('should namespace the in-memory fallback by prefix so the two limiters never share a counter', async () => {
+    it('should keep the relay window apart from the email fallback so they never share a counter', async () => {
       withoutRedisEnv();
       const { checkOutboundEmailRateLimit, checkMonitoringTunnelRateLimit } = await importFresh();
 
       await checkOutboundEmailRateLimit('same-id');
       await checkOutboundEmailRateLimit('same-id');
       const emailBlocked = await checkOutboundEmailRateLimit('same-id');
-      const tunnel = await checkMonitoringTunnelRateLimit('same-id');
+      const tunnel = checkMonitoringTunnelRateLimit('same-id');
 
       expect(emailBlocked.success).toBe(false);
       expect(tunnel).toEqual(expect.objectContaining({ success: true, remaining: 999 }));

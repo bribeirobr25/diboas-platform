@@ -69,7 +69,7 @@ Single web application (`apps/web`). No backend services, no microservices, no m
 ## 6. Rate Limiting — Upstash Redis
 
 - **Packages:** `@upstash/ratelimit` + `@upstash/redis`.
-- **Fallback:** In-memory rate limiting when Upstash credentials are not configured, when Redis errors, or when it gives no answer within 1 s (the email and Sentry-tunnel limiters refuse in production instead).
+- **Fallback:** In-memory rate limiting when Upstash credentials are not configured, when Redis errors, or when it gives no answer within 1 s (the email limiter refuses in production instead). The Sentry relay never uses Upstash: it has its own per-instance memory window (P15 B1c).
 - **Three tiers configured via env vars:**
   - **Strict** (sensitive endpoints like signup): 5 req / 60s
   - **Standard** (general API): 30 req / 60s
@@ -84,7 +84,7 @@ Single web application (`apps/web`). No backend services, no microservices, no m
 
 The monitoring operating invariants (PostHog ingest-host, CSP full-label wildcards, Sentry build secrets in `turbo.json#env`, DSN-active check, tunnel-path, GA4 two-stage loading) are **owned by `MONITORING_OPS.md` § E** — do not restate them here. The sub-sections below cover only the infra-facing facts (which config files, which env vars) that belong in this deployment doc.
 
-### Sentry (error tracking + session replay + perf tracing)
+### Sentry (error tracking + session replay + consent-gated browser perf tracing)
 
 - **Package:** `@sentry/nextjs` 10.65.x.
 - **Config files:**
@@ -92,12 +92,12 @@ The monitoring operating invariants (PostHog ingest-host, CSP full-label wildcar
   - `apps/web/sentry.server.config.ts` — Node.js runtime (loaded by `instrumentation.ts` when runtime is `nodejs`)
   - `apps/web/sentry.edge.config.ts` — middleware + edge routes (loaded when runtime is `edge`)
   - `apps/web/src/instrumentation-client.ts` — browser; auto-loaded by Next.js 16 (replaces legacy `sentry.client.config.ts`); session replay is OFF by default and added only after `CONSENT_GIVEN` per Lighthouse Workstream B
-- **Tunnel route:** `apps/web/src/app/api/monitoring/route.ts` — same-origin POST endpoint that forwards Sentry envelopes to `*.ingest.sentry.io`. Bypasses ad-blockers AND keeps the CSP narrow (no `connect-src` exposure to Sentry's hostname). Manual handler — Turbopack does NOT auto-generate the tunnel route.
+- **Tunnel route:** `apps/web/src/app/api/monitoring/route.ts` — same-origin POST endpoint that forwards Sentry envelopes to our own Sentry project only, and only from the production deployment (P15 B1c; `docs/tech/MONITORING_OPS.md` § B). Bypasses ad-blockers AND keeps the CSP narrow (no `connect-src` exposure to Sentry's hostname). Manual handler — Turbopack does NOT auto-generate the tunnel route.
 - **Build plugin:** `apps/web/next.config.js` § `sentryWebpackPluginOptions` — uploads source maps + tags releases. Configured with `tunnelRoute: '/api/monitoring'`. `silent: true` to reduce build-log noise — flip to `false` to debug build-time issues.
 - **Release tagging:** falls back to `apps/web/package.json#version` (currently `0.1.0`); production builds override with the Vercel commit SHA via the build plugin.
 - **Runtime env var (browser):** `NEXT_PUBLIC_SENTRY_DSN`
 - **Build-time env vars** (must also be in `turbo.json#tasks.build.env`): `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`
-- **Client telemetry-tagging env vars** (read by `apps/web/src/config/monitoring.ts` `SENTRY_CONFIG`): `NEXT_PUBLIC_SENTRY_ORG`, `NEXT_PUBLIC_SENTRY_PROJECT`
+- **Alert-link env vars** (read by `apps/web/src/lib/monitoring/alertUtils.ts`): `NEXT_PUBLIC_SENTRY_ORG`, `NEXT_PUBLIC_SENTRY_PROJECT`
 
 ### PostHog (product analytics, feature flags, surveys, session replay)
 

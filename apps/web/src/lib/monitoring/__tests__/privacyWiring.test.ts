@@ -34,6 +34,27 @@ describe('5.862 · every Sentry runtime scrubs errors and transactions', () => {
     }
   );
 
+  /* P15 B1c (D-C5): no server or Edge performance traces, by a sampler that is asked before an
+   * incoming `sentry-trace` flag and before SENTRY_TRACES_SAMPLE_RATE; a zero rate is not. */
+  it.each(['sentry.server.config.ts', 'sentry.edge.config.ts'])(
+    'should sample no trace in %s, by a sampler and no rate',
+    (file) => {
+      const src = read(file);
+      expect(src).toMatch(/\btracesSampler:\s*\(\)\s*=>\s*0\s*,/);
+      expect(src).not.toMatch(/\btracesSampleRate\s*:/);
+      // Nothing later in the file may override the sampler (audit 2): one mention, no spread.
+      expect(src.match(/\btracesSampler\b/g)).toHaveLength(1);
+      expect(src).not.toMatch(/\.\.\./);
+    }
+  );
+
+  it('should gate client traces by the consent sampler and transport, with no rate (D-C4)', () => {
+    const src = read('src/instrumentation-client.ts');
+    expect(src).toMatch(/\btracesSampler:\s*traceConsentSampler\s*,/);
+    expect(src).toMatch(/\btransport:\s*withTraceConsent\(Sentry\.makeFetchTransport\)/);
+    expect(src).not.toMatch(/\btracesSampleRate\s*:/);
+  });
+
   /* Fourteenth audit: the server SDK attached request bodies (deletion and unsubscribe tokens) to
    * errors and sampled transactions by default. */
   it('should capture no incoming request body on the server', () => {

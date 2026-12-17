@@ -50,6 +50,8 @@ const SECURITY_AT_100: Record<string, string[]> = {
     'src/lib/email/unsubscribeToken.ts',
     'src/lib/utils/scrubUrl.ts',
     'src/lib/monitoring/sentryScrub.ts',
+    // P15 B1c (TRACE-CONSENT-1): the gate between consent and browser performance traces.
+    'src/lib/monitoring/sentryTraceConsent.ts',
     'src/lib/analytics/scrubAnalyticsEvent.ts',
     'src/lib/analytics/utmShape.ts',
     'src/lib/analytics/posthogLegacySessionCleanup.ts',
@@ -76,7 +78,7 @@ const SECURITY_AT_100: Record<string, string[]> = {
 };
 
 /** How many 100% keys each workspace has (5.893): raise it when a file is locked, never lower it. */
-const LOCKED_AT_100: Record<string, number> = { web: 24, sandbox: 13 };
+const LOCKED_AT_100: Record<string, number> = { web: 25, sandbox: 13 }; // web 24 → 25: sentryTraceConsent.ts (P15 B1c)
 
 /** The measured scope of each workspace, exactly (agent D findings 1–2). */
 const PINNED_SCOPE: Record<string, { include: string[]; exclude: string[] }> = {

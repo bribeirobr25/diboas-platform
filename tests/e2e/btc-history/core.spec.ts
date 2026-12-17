@@ -75,17 +75,12 @@ const markWindow = (page: Page) =>
 const windowKept = (page: Page) =>
   page.evaluate(() => (window as unknown as { __kept?: number }).__kept === 1);
 
-/** Page errors and console errors, with the one exception retired-surfaces.spec.ts names (the Sentry tunnel's 429). */
+/** Page errors and console errors, every one a fault (a Sentry relay 429 too, since P15 B1c). */
 function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
-    if (
-      /status of 429 \(Too Many Requests\)/.test(m.text()) &&
-      new URL(m.location().url).pathname === '/api/monitoring'
-    )
-      return;
     errors.push(m.text());
   });
   return errors;

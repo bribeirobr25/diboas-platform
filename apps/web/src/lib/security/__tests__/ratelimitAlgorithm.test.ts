@@ -4,7 +4,7 @@
  * `@upstash/ratelimit` 2.2.2 made `tokenBucket` (and the reset helper) throw for a few reserved
  * identifiers (`dynamic:global`, `denyList:all`, `events:<ts>`, …). The prefix does not protect us:
  * the library strips it before comparing, and two limiters key on a raw client header (the web
- * tunnel limiter, the sandbox `clientKey`). We are safe only because every limiter we build uses
+ * general limiter's address key, the sandbox `clientKey`). We are safe only because every limiter we build uses
  * `slidingWindow`, which has no such check. This test keeps that true: a `new Ratelimit(` whose
  * `limiter` is anything else fails, and so does finding fewer limiters than exist today.
  */

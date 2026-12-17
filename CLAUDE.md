@@ -271,7 +271,7 @@ ComponentName/
 ### Security
 
 - All user input sanitized with DOMPurify
-- API routes require rate limiting (Upstash Redis)
+- API routes require rate limiting (Upstash Redis). The one exception is the Sentry relay `/api/monitoring`, which keeps a per-instance memory cap and never refuses for want of a store (P15 B1c)
 - PII encrypted with AES-256-GCM
 - CSP: Nonce-based CSP generated per-request in `middleware.ts` (`'unsafe-inline'` prohibited for scripts) — live in **both** apps: `apps/web` since the F4 security batch, `apps/sandbox` since 2026-09-14 (register `5.212`; the sandbox shipped no CSP at all until then, which is what `5.212` recorded). The sandbox policy is deliberately TIGHTER (`connect-src`/`font-src` are `'self'`, no analytics hosts) and deliberately omits `upgrade-insecure-requests`, which breaks any HTTP origin; `docs/tech/engineering-gates.md` → `CSP-1`
 - No hardcoded secrets - use environment variables

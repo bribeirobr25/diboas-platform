@@ -61,7 +61,7 @@ export async function GET(
     // would page as DOWN. Memory stays in the authorized payload as telemetry.
     //   unhealthy (503) = database unreachable — the site genuinely cannot serve
     //   degraded  (200) = redis unreachable — rate limits fall back to per-instance memory
-    //                     (the email and tunnel limiters refuse in production), site works
+    //                     (the email limiter refuses in production), site works
     let status: 'healthy' | 'degraded' | 'unhealthy' = 'healthy';
     if (!dbHealthy) {
       status = 'unhealthy';

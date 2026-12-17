@@ -131,6 +131,18 @@ describe('every website limiter has the timeout and every Redis client the abort
     expect(constructorOptions(code, 'Redis')).toHaveLength(2);
   });
 
+  /* P15 B1c (TUNNEL-OPEN-1): the Sentry relay keeps its own memory window, so the dedicated
+   * Upstash limiter has one caller, the email limiter. A second call site would put a route back
+   * on a store that refuses in production when Upstash is missing. */
+  it('should call createDedicatedLimiter once, for the email limiter only', () => {
+    const code = stripComments(readFileSync(LIMITER_FILE, 'utf8'));
+    const calls = [...code.matchAll(/\bcreateDedicatedLimiter\s*\(([^)]*)\)/g)]
+      .map((m) => m[1])
+      .filter((args) => !/:\s*number/.test(args)); // the declaration's own parameter list
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatch(/'signup:email:'/);
+  });
+
   it('should find the three limiters and the two Redis clients (the scan is not vacuous)', () => {
     expect(limiters.length).toBeGreaterThanOrEqual(3);
     expect(clients.length).toBeGreaterThanOrEqual(2);

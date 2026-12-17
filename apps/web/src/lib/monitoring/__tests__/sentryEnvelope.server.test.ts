@@ -21,6 +21,12 @@
  * `beforeSend`; register 5.1091).
  * Limit: no real HTTP request reaches the SDK here, so `httpIntegration`'s own body capture
  * (`maxIncomingRequestBodySize: 'none'`) is not exercised (see the PR record).
+ *
+ * P15 B1c (D-C5): the server sends no performance traces. The request arrives with a
+ * `sentry-trace` header that says "sampled" (`-1`), through `continueTrace`, and with
+ * SENTRY_TRACES_SAMPLE_RATE=1 in the environment: no transaction may leave, and the error still
+ * does. The transaction scrub stays proven in the second block, where a test-only sampler forces
+ * sampling.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -28,127 +34,38 @@ import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { stripComments } from '@diboas/test-support';
 
-const LEAKS = {
-  deletionLink: 'LEAKDELETIONMARKER',
-  unsubscribeLink: 'LEAKUNSUBSCRIBEMARKER',
-  bodyField: 'LEAKBODYMARKER',
-  // Free text under a key no redaction recognises: only dropping the body itself protects it.
-  bodyText: 'LEAKBODYTEXT',
-  email: 'leaky.person@example.com',
-  ip: '2001:db8:85a3::8a2e:370:7334',
-  referer: 'LEAKREFERER',
-  routerState: 'LEAKROUTERSTATE',
-  cookie: 'LEAKCOOKIE',
-} as const;
-
-/** A DSN the SDK accepts (the key is word characters only); no such project exists. */
-const STUB_DSN = 'https://0123456789abcdef0123456789abcdef@o0.ingest.sentry.io/0';
-
-const RECORDED = '__sentryEnvelopeTestSent';
-const recorded = () => (globalThis as unknown as Record<string, unknown[]>)[RECORDED];
+import {
+  FORCE_SAMPLE,
+  LEAKS,
+  SAMPLED_TRACE,
+  STUB_DSN,
+  feed,
+  recorded,
+  store,
+} from './sentryServerScenario';
 
 vi.mock('@sentry/nextjs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@sentry/nextjs')>();
-  return {
-    ...actual,
-    // Our config's options, unchanged, plus a transport that records instead of sending.
-    init: (options: Parameters<typeof actual.init>[0]) =>
-      actual.init({
-        ...options,
-        transport: () => ({
-          send: async (envelope: unknown) => {
-            (globalThis as unknown as Record<string, unknown[]>).__sentryEnvelopeTestSent.push(
-              envelope
-            );
-            return {};
-          },
-          flush: async () => true,
-        }),
-      }),
-  };
+  const { recordingInit } = await import('./sentryServerScenario');
+  return { ...actual, init: recordingInit(actual.init as never) };
 });
 
 let Sentry: typeof import('@sentry/nextjs');
 
 beforeAll(async () => {
-  (globalThis as unknown as Record<string, unknown[]>)[RECORDED] = [];
   vi.stubGlobal('fetch', () => {
     throw new Error('no network in this test');
   });
   vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', STUB_DSN);
-  vi.stubEnv('NODE_ENV', 'test'); // tracesSampleRate 1.0 outside production
-  Sentry = await import('@sentry/nextjs');
-  await import('../../../../sentry.server.config');
-
-  const deletion = `https://diboas.com/en/delete-confirm?token=${LEAKS.deletionLink}`;
-  const unsubscribe = `https://diboas.com/en/email-preferences?t=${LEAKS.unsubscribeLink}&email=${encodeURIComponent(LEAKS.email)}`;
-  const target = unsubscribe.replace('https://diboas.com', '');
-  const body = JSON.stringify({
-    unsubscribeToken: LEAKS.bodyField,
-    email: LEAKS.email,
-    note: LEAKS.bodyText,
-  });
-
-  Sentry.withIsolationScope((scope) => {
-    scope.setSDKProcessingMetadata({
-      normalizedRequest: {
-        url: unsubscribe,
-        method: 'POST',
-        query_string: target.split('?')[1],
-        data: body,
-        headers: {
-          host: 'diboas.com',
-          'x-vercel-proxied-for': LEAKS.ip,
-          'x-forwarded-for': LEAKS.ip,
-          referer: `https://referrer.example/inbox?mail=${LEAKS.referer}`,
-          'next-router-state-tree': LEAKS.routerState,
-          cookie: `session=${LEAKS.cookie}`,
-        },
-      },
-    });
-    scope.setContext('nextjs', { request_path: target });
-    Sentry.addBreadcrumb({
-      category: 'http',
-      type: 'http',
-      data: { url: deletion, method: 'GET', 'http.query': `token=${LEAKS.deletionLink}` },
-    });
-    Sentry.startSpan(
-      {
-        // As Next names a server request span: the raw target, SERVER kind, no source.
-        name: `POST ${target}`,
-        kind: 1,
-        attributes: {
-          'http.method': 'POST',
-          'http.target': target,
-          'url.full': unsubscribe,
-          'http.client_ip': LEAKS.ip,
-          'http.request.body.data': body,
-          'next.span_type': 'BaseServer.handleRequest',
-        },
-      },
-      () => {
-        Sentry.startSpan(
-          {
-            name: `GET https://api.example/check?token=${LEAKS.deletionLink}`,
-            kind: 2,
-            attributes: {
-              'http.method': 'GET',
-              'url.full': `https://api.example/check?token=${LEAKS.deletionLink}`,
-              'http.query': `token=${LEAKS.deletionLink}`,
-            },
-          },
-          () => undefined
-        );
-        Sentry.captureException(
-          new Error(`unsubscribe failed for ${LEAKS.email} at ${unsubscribe}`)
-        );
-      }
-    );
-  });
-  await Sentry.flush(2000);
+  vi.stubEnv('NODE_ENV', 'test');
+  // The SDK reads this when no sampling option is set; the sampler must outrank it.
+  vi.stubEnv('SENTRY_TRACES_SAMPLE_RATE', '1');
+  store[FORCE_SAMPLE] = false;
+  Sentry = await feed();
 });
 
 afterAll(() => {
+  store[FORCE_SAMPLE] = false;
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -167,11 +84,13 @@ describe('Sentry server envelopes (real SDK, real config, enabled client)', () =
     expect(client?.getIntegrationByName('RequestData')).toBeDefined();
   });
 
-  it('should record an error event and a transaction through the transport', () => {
+  it('should record the error, and no transaction, though the incoming header says sampled (D-C5)', () => {
     const text = JSON.stringify(recorded());
     expect(text).toContain('"type":"event"');
-    expect(text).toContain('"type":"transaction"');
     expect(text).toContain('unsubscribe failed for');
+    expect(text).not.toContain('"type":"transaction"');
+    // The error keeps the incoming trace id.
+    expect(text).toContain(SAMPLED_TRACE.sentryTrace.split('-')[0]);
   });
 
   it('should send no token, email, client IP, referer, router state, body or cookie, raw or encoded', () => {

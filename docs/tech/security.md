@@ -59,7 +59,7 @@ API routes sanitize text inputs via `sanitizeText()` and validate/normalize emai
 
 **File:** `apps/web/src/lib/security/rateLimiter.ts`
 
-Uses `@upstash/ratelimit` with Upstash Redis for distributed sliding-window rate limiting. Falls back to an in-memory `Map`-based limiter (at most 10,000 keys) when Redis credentials are not configured, when Redis errors, or when it gives no answer within 1 s; the email and Sentry-tunnel limiters refuse instead in production (P15 B1b, gate RL-TIMEOUT-1).
+Uses `@upstash/ratelimit` with Upstash Redis for distributed sliding-window rate limiting. Falls back to an in-memory `Map`-based limiter (at most 10,000 keys) when Redis credentials are not configured, when Redis errors, or when it gives no answer within 1 s; the email limiter refuses instead in production (P15 B1b, gate RL-TIMEOUT-1). The Sentry relay is the one route not on Upstash: it keeps its own per-instance memory window (P15 B1c, gate TUNNEL-OPEN-1).
 
 Three presets (configured via environment variables):
 
@@ -71,10 +71,10 @@ API routes apply rate limiting through `applyRateLimit()` in `apps/web/src/lib/a
 
 Client IP is extracted from `x-forwarded-for` or `x-real-ip` headers.
 
-In addition to the IP-keyed presets, two dedicated sliding-window limiters guard specific abuse vectors (added 2026-06-02):
+In addition to the IP-keyed presets, two dedicated limiters guard specific abuse vectors (added 2026-06-02): the email limiter, a sliding window on Upstash; and the Sentry relay's cap, a fixed window in each instance's memory since P15 B1c:
 
 - **Per-email-address outbound limiter (F8):** `checkOutboundEmailRateLimit(emailHash)` — max 2 emails per address per 5 minutes, keyed by the email's HMAC hash (key prefix `signup:email:`). Gates all four outbound sends in `WaitlistApplicationService` (welcome, deletion-confirmation, deletion-complete, referral-success) via `allowOutboundEmail()` to prevent email-bombing. Only the HMAC hash reaches Upstash (never the raw email). Fail-closed in production; in-memory fallback in dev/test.
-- **Monitoring-tunnel limiter (F9):** `checkMonitoringTunnelRateLimit(ip)` — permissive per-IP 1000/60s on `/api/monitoring`, high enough not to break the Sentry SDK (~40× its normal rate) but enough to cap a billing-amplification flood. Returns 429 + `Retry-After`; the browser SDK drops envelopes until then (it does not buffer), and a limiter that cannot ask Redis (absent, or slower than 1 s) answers with `Retry-After: 10` (P15 B1b). CSRF stays intentionally skipped (the SDK can't send a token).
+- **Monitoring-relay cap (F9, P15 B1c):** `checkMonitoringTunnelRateLimit(ip)` — 1000/60 s per address (an IPv6 /64 counts as one), **per server instance, in the relay's own bounded memory window** (10,000 keys). It never asks Upstash and never refuses for want of a store (the founder's W4, 2026-11-19: fail open with a per-instance cap); before B1c it needed Upstash and refused every envelope without it. Over the cap: 429 + `Retry-After` (the window's reset); the browser SDK drops envelopes until then (it does not buffer). The route also forwards only from the production deployment and only to our own Sentry project (`403 forbidden_project` otherwise). CSRF stays intentionally skipped (the SDK can't send a token).
 
 ## 5. CSRF Protection
 
