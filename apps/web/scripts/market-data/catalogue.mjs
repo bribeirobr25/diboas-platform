@@ -591,6 +591,14 @@ export const SERIES = [
             },
       ],
       fullHistory: true,
+      // The ECB publishes each month as provisional (OBS_STATUS P) and confirms
+      // it a month later, sometimes at another value (Spain's deposit rate,
+      // September 2026: 2.29 then 2.30; 5.1117). A changed month is accepted
+      // only inside the six newest stored months AND when a check agreed with the
+      // new value; anything else still blocks for review (founder ruling
+      // 2026-12-15, option (a); 5.1118).
+      revisable: true,
+      revisionWindowMonths: 6,
     }))
   ),
   {

@@ -14,7 +14,9 @@
  *   - M (modified) on files that only ever grow: `daily/*.csv`,
  *     `events/*.distributions.csv`, `raw/manifest.jsonl`, `revisions.jsonl`,
  *     with ZERO deleted lines; the daily file of a `revisable` catalogue series
- *     (M2; Eurostat's HICP) may also change lines (the publisher revises; the
+ *     (US M2 and Eurostat's HICP over their whole history; the ECB's four MIR
+ *     rates only inside their `revisionWindowMonths`, 5.1118) may also change
+ *     lines, never removing more than it adds (the publisher revises; the
  *     collector logs each change in revisions.jsonl);
  *   - M on `derived/**` (rebuilt in full from the stored days every run).
  *   - the ETF collection's growing files (MP-5): `etf/ledger/<YYYY-MM>.jsonl`,
@@ -41,6 +43,7 @@
 import { execFileSync } from 'node:child_process';
 import { isDirectInvocation } from '../market-refresh/lib/invocation.mjs';
 import { SERIES } from './catalogue.mjs';
+import { readCsvText, withinRevisionWindow } from './store.mjs';
 
 const GROWS = [
   /^market\/daily\/[a-z0-9_]+\.csv$/,
@@ -69,11 +72,43 @@ const ETF_GROWS = [
 export function onlyAppends(before, after) {
   return after.length >= before.length && after.subarray(0, before.length).equals(before);
 }
-// The series whose publisher revises past values (M2, Eurostat's HICP): the
-// catalogue is the one list; the collector logs each change in revisions.jsonl.
+// The series whose publisher revises past values (M2, Eurostat's HICP, the ECB's
+// MIR rates): the catalogue is the one list; the collector logs each change in
+// revisions.jsonl.
 const REVISABLE = SERIES.filter((s) => s.revisable).map(
   (s) => new RegExp(`^market/daily/${s.id}\\.csv$`)
 );
+/** The daily file of each series with a revision window, and its window in months. */
+export const WINDOWED = new Map(
+  SERIES.filter((s) => s.revisable && s.revisionWindowMonths != null).map((s) => [
+    `market/daily/${s.id}.csv`,
+    s.revisionWindowMonths,
+  ])
+);
+
+/**
+ * The reasons a windowed daily file's change is refused: a stored date removed,
+ * or a stored date's line changed outside the window counted back from the
+ * newest date stored before the change (the guard is the trust boundary,
+ * ADR-002; the collector applies the same window).
+ *
+ * @param {string} path
+ * @param {{before: string, after: string}} contents the file at HEAD and in the index
+ * @param {number} months
+ */
+export function windowViolations(path, { before, after }, months) {
+  const old = readCsvText(before);
+  const now = new Map(readCsvText(after).map((r) => [r.date, JSON.stringify(r)]));
+  const newest = old.at(-1)?.date ?? null;
+  const out = [];
+  for (const r of old) {
+    const line = now.get(r.date);
+    if (line == null) out.push(`${path}: ${r.date} removed`);
+    else if (line !== JSON.stringify(r) && !withinRevisionWindow(newest, r.date, months))
+      out.push(`${path}: ${r.date} changed outside its ${months}-month revision window`);
+  }
+  return out;
+}
 const REBUILT = /^market\/derived\//;
 // Changed only through a reviewed pull request, never by a collection: the exceptions
 // file and the reviewed records (the range-pass report and its reviews, 5.776).
@@ -89,9 +124,17 @@ export const SCOPE_PREFIX = /^market\/[a-z0-9_-]+\/$/;
  *   (`only`) or must never touch (`except`)
  * @param {Map<string, boolean>} [appends] — for the ETF growing files, whether the change only
  *   appends bytes (`onlyAppends`); a path missing here is refused
+ * @param {Map<string, {before: string, after: string}>} [contents] — for the windowed revisable
+ *   daily files, the file before and after; a path missing here is refused
  * @returns {string[]} reasons the commit is refused (empty = allowed)
  */
-export function evaluateStaged(changes, numstat, scope = {}, appends = new Map()) {
+export function evaluateStaged(
+  changes,
+  numstat,
+  scope = {},
+  appends = new Map(),
+  contents = new Map()
+) {
   const refused = [];
   for (const { status, path } of changes) {
     const kind = status[0];
@@ -104,7 +147,23 @@ export function evaluateStaged(changes, numstat, scope = {}, appends = new Map()
       refused.push(`${path}: only a reviewed PR changes the exceptions or the review records`);
     else if (kind === 'A') continue;
     else if (kind === 'M') {
-      if (REBUILT.test(path) || REVISABLE.some((r) => r.test(path))) continue;
+      if (REBUILT.test(path)) continue;
+      const counts = numstat.get(path);
+      const readable =
+        counts != null && Number.isFinite(counts.added) && Number.isFinite(counts.deleted);
+      if (REVISABLE.some((r) => r.test(path))) {
+        if (!readable) refused.push(`${path}: unreadable line counts (a binary or missing diff)`);
+        else if (counts.deleted > counts.added)
+          refused.push(
+            `${path}: more lines removed than added in a revisable file (a revision replaces a line)`
+          );
+        else if (WINDOWED.has(path)) {
+          const c = contents.get(path);
+          if (!c) refused.push(`${path}: revision window not checked (no file contents given)`);
+          else refused.push(...windowViolations(path, c, WINDOWED.get(path)));
+        }
+        continue;
+      }
       if (ETF_GROWS.some((r) => r.test(path))) {
         if (appends.get(path) !== true)
           refused.push(`${path}: not an append to an append-only file`);
@@ -112,7 +171,9 @@ export function evaluateStaged(changes, numstat, scope = {}, appends = new Map()
       }
       if (!GROWS.some((r) => r.test(path)))
         refused.push(`${path}: modified, and it is not an append-only file`);
-      else if ((numstat.get(path)?.deleted ?? 1) > 0)
+      else if (counts != null && !readable)
+        refused.push(`${path}: unreadable line counts (a binary or missing diff)`);
+      else if ((counts?.deleted ?? 1) > 0)
         refused.push(`${path}: lines removed from an append-only file`);
     } else
       refused.push(
@@ -141,9 +202,10 @@ export function parseNumstat(z) {
   const m = new Map();
   for (const rec of z.split('\0').filter(Boolean)) {
     const [added, deleted, ...rest] = rec.split('\t');
+    // git writes `-` for a binary file: NaN, which the guard refuses as unreadable
     m.set(rest.join('\t'), {
-      added: Number(added),
-      deleted: deleted === '-' ? 1 : Number(deleted),
+      added: added === '-' ? NaN : Number(added),
+      deleted: deleted === '-' ? NaN : Number(deleted),
     });
   }
   return m;
@@ -203,8 +265,19 @@ if (isDirectInvocation(import.meta.url)) {
         .filter((c) => c.status[0] === 'M' && ETF_GROWS.some((r) => r.test(c.path)))
         .map((c) => [c.path, onlyAppends(blob(before + c.path), blob(after + c.path))])
     );
+    const contents = new Map(
+      changes
+        .filter((c) => c.status[0] === 'M' && WINDOWED.has(c.path))
+        .map((c) => [
+          c.path,
+          {
+            before: blob(before + c.path).toString('utf8'),
+            after: blob(after + c.path).toString('utf8'),
+          },
+        ])
+    );
     paths += changes.length;
-    refused.push(...evaluateStaged(changes, numstat, args.scope, appends));
+    refused.push(...evaluateStaged(changes, numstat, args.scope, appends, contents));
   }
   if (refused.length) {
     console.error(`REFUSED (${refused.length}):\n  ${refused.slice(0, 40).join('\n  ')}`);

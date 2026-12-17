@@ -15,14 +15,19 @@
  *   checks/<run start, UTC>.json                    every cross-source comparison
  *                                                   of one run (20261104T231117Z)
  *   revisions.jsonl                                 any stored day a later fetch
- *                                                   disagreed with, logged once
+ *                                                   disagreed with, logged once per
+ *                                                   outcome (refused, kept, accepted)
  *
  * APPEND-ONLY. A stored day is never rewritten. If a later fetch returns a
  * different value for a day already stored, the difference is written to
  * `revisions.jsonl` and the stored value stays. For a series marked
- * `revisable` (M2, which the Fed revises) the revision is accepted as the new
- * value AND logged, because the published figure IS the revised one; for
- * every other series a revision stops the update so a person looks at it
+ * `revisable` the revision is accepted as the new value AND logged, because the
+ * published figure IS the revised one: US M2 and Eurostat's HICP over their
+ * whole history; the ECB's four MIR bank rates only inside their
+ * `revisionWindowMonths` (the ECB publishes each month as provisional and
+ * confirms it a month later) and only when a check agreed with the new value
+ * (5.1118). For every other series, and for a revisable change outside those
+ * bounds, a revision stops the update so a person looks at it
  * (a split, a corrected print, or a source fault are all possible). The person
  * resolves it in `checks/accepted-exceptions.json` with `kind: "revision"`,
  * `decision: "keep"`, the stored and fetched values and a reason: the stored
@@ -111,9 +116,20 @@ export function createStore(root) {
    * `keep` holds dates whose changed value a reviewed exception resolved by
    * keeping the stored value. Returns the full planned series.
    */
-  function planDaily(series, rows, { source, revisable = false, runAt, keep = new Set() }) {
+  function planDaily(
+    series,
+    rows,
+    { source, revisable = false, revisionWindowMonths, verified, runAt, keep = new Set() }
+  ) {
     const stored = readDaily(series);
+    const newest = stored.at(-1)?.date ?? null;
     const byDate = new Map(stored.map((r) => [r.date, r]));
+    // A revisable change is accepted unless a bound refuses it: the series'
+    // window of months, or (`verified`, given by the collector) no check agreed.
+    const acceptable = (date) =>
+      revisable &&
+      (revisionWindowMonths == null || withinRevisionWindow(newest, date, revisionWindowMonths)) &&
+      (verified == null || verified.has(date));
     let added = 0;
     const revisions = [];
     for (const r of rows) {
@@ -133,6 +149,8 @@ export function createStore(root) {
       const a = Number(old.close);
       if (sameValue(r.close, a)) continue;
       const resolved = keep.has(r.date);
+      // a kept day is never logged as accepted: its stored value stays
+      const accepted = acceptable(r.date) && !resolved;
       revisions.push({
         series,
         date: r.date,
@@ -140,10 +158,10 @@ export function createStore(root) {
         fetched: r.close,
         source,
         detected_at: runAt,
-        accepted: revisable,
+        accepted,
         kept_by_review: resolved,
       });
-      if (revisable && !resolved) byDate.set(r.date, { ...old, close: r.close, source });
+      if (accepted) byDate.set(r.date, { ...old, close: r.close, source });
     }
     const blocked = revisions.some((x) => !x.accepted && !x.kept_by_review);
     return { all: sortByDate([...byDate.values()]), added, revisions, blocked };
@@ -179,11 +197,18 @@ export function createStore(root) {
     };
   }
 
-  /** Append revisions not already logged (the same change is detected again on every overlapping run). */
+  /**
+   * Append revisions not already logged (the same change is detected again on
+   * every overlapping run). The key includes the outcome, so a change first
+   * refused and later kept by a review, or later accepted, gets one line per
+   * outcome; a missing `kept_by_review` (distribution lines, older lines) reads
+   * as false (5.1118).
+   */
   function logRevisions(revisions) {
     if (!revisions.length) return 0;
     const file = p('revisions.jsonl');
-    const key = (r) => `${r.series}|${r.date}|${r.stored}|${r.fetched}`;
+    const key = (r) =>
+      `${r.series}|${r.date}|${r.stored}|${r.fetched}|${r.accepted === true}|${r.kept_by_review === true}`;
     const seen = new Set(
       fs.existsSync(file)
         ? fs
@@ -248,10 +273,30 @@ export function createStore(root) {
 
 const sortByDate = (rows) => rows.sort((x, y) => x.date.localeCompare(y.date));
 
+/** Whole calendar months from `date` back to `newest` (both ISO dates). */
+const monthsBack = (newest, date) =>
+  12 * Number(newest.slice(0, 4)) +
+  Number(newest.slice(5, 7)) -
+  (12 * Number(date.slice(0, 4)) + Number(date.slice(5, 7)));
+
+/**
+ * True when a changed stored `date` lies inside a revision window of `months`
+ * calendar months counted back from `newest`, the newest day stored before the
+ * run: with 6, the six newest stored months (May to October when October is the
+ * newest; the founder's "within 6 months", DR-2026-12-15). The commit guard and
+ * the collector share it.
+ */
+export const withinRevisionWindow = (newest, date, months) =>
+  newest != null && monthsBack(newest, date) <= months - 1;
+
 export function readCsv(file) {
   if (!fs.existsSync(file)) return [];
-  const text = fs.readFileSync(file, 'utf8');
-  const [head, ...lines] = text.trim().split('\n');
+  return readCsvText(fs.readFileSync(file, 'utf8'), file);
+}
+
+/** Parse one store CSV's text (a header line, then rows); `file` names it in the error. */
+export function readCsvText(text, file = 'a store CSV') {
+  const [head, ...lines] = String(text).trim().split('\n');
   // An existing file that reads as empty is damage, not "nothing stored yet":
   // treating it as empty would re-fetch from the start and skip every
   // revision check.

@@ -13,7 +13,7 @@ import { collectSeries, comparable } from '../../../../scripts/market-data/colle
 import { compareCloses, monthlyChanges } from '../../../../scripts/market-data/checks.mjs';
 import { createFetcher } from '../../../../scripts/market-data/fetch-source.mjs';
 import { createStore, sameValue } from '../../../../scripts/market-data/store.mjs';
-import { evaluateStaged } from '../../../../scripts/market-data/commit-guard.mjs';
+import { evaluateStaged, parseNumstat } from '../../../../scripts/market-data/commit-guard.mjs';
 import { SERIES as SERIES_MJS, SOURCES } from '../../../../scripts/market-data/catalogue.mjs';
 import * as P from '../../../../scripts/market-data/parsers.mjs';
 
@@ -56,6 +56,32 @@ describe('official-statistics parsers read the real formats', () => {
       'BBK:BBIM1(1.0);M;2026-08;0.51;% p.a.\n' +
       'BBK:BBIM1(1.0);M;2026-09;0.52;% p.a.\n';
     expect(P.parseSdmxCsv(bbk, 'bbk').rows.map((r) => r.close)).toEqual([0.51, 0.52]);
+  });
+
+  it('should report the ECB provisional statuses in date order, and none for a file without the column', () => {
+    const ecb =
+      'KEY,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF\n' +
+      'MIR.M.ES,M,2026-07,2.31,E,F\n' +
+      'MIR.M.ES,M,2026-08,2.28,A,F\n' +
+      'MIR.M.ES,M,2026-10,2.39,P,F\n' +
+      'MIR.M.ES,M,2026-11,,M,F\n' +
+      'MIR.M.ES,M,2026-09,2.3,A,F\n';
+    const r = P.parseSdmxCsv(ecb, 'ecb');
+    expect(r.rows.map((x: { close: number }) => x.close)).toEqual([2.31, 2.28, 2.3, 2.39]);
+    expect(r.flagged).toEqual([
+      { date: '2026-07-01', flag: 'E' },
+      { date: '2026-10-01', flag: 'P' },
+    ]);
+    const bbim1 =
+      '\uFEFFDATAFLOW;BBK_STD_FREQ;TIME_PERIOD;OBS_VALUE;OBS_STATUS;BBK_UNIT\n' +
+      'BBK:BBIM1(1.0);M;2026-08;0.51;;% p.a.\n' +
+      'BBK:BBIM1(1.0);M;2026-09;0.52;;% p.a.\n' +
+      'BBK:BBIM1(1.0);M;2026-10;0.54;P;% p.a.\n';
+    const b = P.parseSdmxCsv(bbim1, 'bbk');
+    expect(b.rows.map((x: { close: number }) => x.close)).toEqual([0.51, 0.52, 0.54]);
+    expect(b.flagged).toEqual([{ date: '2026-10-01', flag: 'P' }]);
+    const bbsis = 'DATAFLOW;TIME_PERIOD;OBS_VALUE\nBBK:BBSIS(1.0);2026-10;2.01\n';
+    expect(P.parseSdmxCsv(bbsis, 'bbk').flagged).toEqual([]);
   });
 
   it('should refuse an SDMX body without TIME_PERIOD and OBS_VALUE when the agency returns an error page', () => {
@@ -331,6 +357,23 @@ const storedRows = (store: ReturnType<typeof createStore>) =>
         .split('\n').length - 1
     : 0;
 
+const loggedRevisions = (store: ReturnType<typeof createStore>) => {
+  const f = path.join(store.root, 'revisions.jsonl');
+  return fs.existsSync(f)
+    ? fs
+        .readFileSync(f, 'utf8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l))
+    : [];
+};
+const storedClose = (store: ReturnType<typeof createStore>, date: string) =>
+  fs
+    .readFileSync(path.join(store.root, 'daily', 't.csv'), 'utf8')
+    .split('\n')
+    .find((l) => l.startsWith(`${date},`))
+    ?.split(',')[4];
+
 describe('a monthly price index is stored only when its changes agree', () => {
   it('should store the index and no weekly series when the check agrees on another base year', async () => {
     const rebased = PRIMARY.map((r) => ({ ...r, close: Math.round((r.close / 3) * 1e6) / 1e6 }));
@@ -391,6 +434,10 @@ describe('the collector holds, re-checks and refuses what no check has verified'
       backfill: false,
     });
     expect(out.blocked.join(' ')).toMatch(/beyond 0.02 points/);
+    // nothing was stored, so the log must not say the revision was accepted
+    expect(loggedRevisions(store)).toEqual([
+      expect.objectContaining({ date: DATES[10], accepted: false }),
+    ]);
   });
 
   it('should check the month after a gap both sources skipped', async () => {
@@ -411,6 +458,169 @@ describe('the collector holds, re-checks and refuses what no check has verified'
     expect(P.parseEurostat(JSON.stringify(estat), 'estat').flagged).toEqual([
       { date: '2026-10-01', flag: 'e' },
     ]);
+  });
+});
+
+// ---- the ECB's MIR rates: a confirmation inside the window is accepted (5.1118) ----
+
+const RATES: Rows = DATES.map((date, i) => ({
+  date,
+  close: Math.round((2 + i * 0.01) * 1e4) / 1e4,
+}));
+const withStatus = (rows: Rows, status: Record<string, string>) =>
+  `TIME_PERIOD,OBS_VALUE,OBS_STATUS\n${rows
+    .map((r) => `${r.date.slice(0, 7)},${r.close},${status[r.date] ?? 'A'}`)
+    .join('\n')}\n`;
+const mirSeries = (over: object = {}) => ({
+  id: 't',
+  kind: 'monthly',
+  since: '2024-09-01',
+  primary: { provider: 'ecb', parser: 'sdmx', url: () => 'https://p.test/x' },
+  checks: [
+    {
+      source: { provider: 'bundesbank', parser: 'sdmx', url: () => 'https://c.test/x' },
+      compare: 'points',
+      tolerance: 0.006,
+      relation: 'same-figure',
+    },
+  ],
+  fullHistory: true,
+  revisable: true,
+  revisionWindowMonths: 6,
+  ...over,
+});
+const bump = (rows: Rows, i: number, by = 0.01) =>
+  rows.map((r, k) => (k === i ? { ...r, close: Math.round((r.close + by) * 1e4) / 1e4 } : r));
+const runMir = async ({
+  primary,
+  check,
+  store,
+  primaryBody,
+  exceptions = [],
+}: {
+  primary: Rows;
+  check: Rows;
+  store: ReturnType<typeof createStore>;
+  primaryBody?: string;
+  exceptions?: object[];
+}) => {
+  const fetcher = createFetcher({
+    store,
+    retryBaseMs: 1,
+    fetchImpl: fakeFetch({ 'p.test': primaryBody ?? sdmx(primary), 'c.test': sdmx(check) }),
+  });
+  const out: Run = await collectSeries(mirSeries(), {
+    store,
+    fetcher,
+    today: TODAY,
+    backfill: false,
+    exceptions,
+  });
+  return out;
+};
+const seeded = async () => {
+  const store = freshStore();
+  const first = await runMir({ primary: RATES, check: RATES, store });
+  expect(first.blocked).toEqual([]);
+  return store;
+};
+
+describe('an ECB MIR rate accepts a confirmed month inside its window and blocks the rest', () => {
+  it('should store the confirmed value and log it accepted when the check agrees inside the window', async () => {
+    const store = await seeded();
+    const confirmed = bump(RATES, 23);
+    const out = await runMir({ primary: confirmed, check: confirmed, store });
+    expect(out.blocked).toEqual([]);
+    expect(storedClose(store, DATES[23])).toBe(String(confirmed[23].close));
+    expect(loggedRevisions(store)).toEqual([
+      expect.objectContaining({ date: DATES[23], accepted: true, kept_by_review: false }),
+    ]);
+  });
+
+  it('should block, store nothing and log it refused when the check still disagrees', async () => {
+    const store = await seeded();
+    const out = await runMir({ primary: bump(RATES, 22), check: RATES, store });
+    expect(out.blocked.join(' ')).toMatch(/beyond 0.006 points/);
+    expect(storedClose(store, DATES[22])).toBe(String(RATES[22].close));
+    expect(loggedRevisions(store)).toEqual([
+      expect.objectContaining({ date: DATES[22], accepted: false }),
+    ]);
+  });
+
+  it('should block a change older than the window even when the check agrees', async () => {
+    const store = await seeded();
+    const old = bump(RATES, 10);
+    const out = await runMir({ primary: old, check: old, store });
+    expect(out.blocked.join(' ')).toMatch(
+      /1 stored day\(s\) changed outside the 6-month revision window \(first 2025-07-01\)/
+    );
+    expect(storedClose(store, DATES[10])).toBe(String(RATES[10].close));
+  });
+
+  it('should accept five months back and block six, counted from the newest stored month', async () => {
+    const five = await seeded();
+    const at19 = bump(RATES, 19);
+    expect((await runMir({ primary: at19, check: at19, store: five })).blocked).toEqual([]);
+    const six = await seeded();
+    const at18 = bump(RATES, 18);
+    expect((await runMir({ primary: at18, check: at18, store: six })).blocked.join(' ')).toMatch(
+      /outside the 6-month revision window/
+    );
+  });
+
+  it('should block a changed month that no check compared', async () => {
+    const store = await seeded();
+    const changed = bump(RATES, 21);
+    const hole = changed.filter((_, k) => k !== 21);
+    const out = await runMir({ primary: changed, check: hole, store });
+    expect(out.blocked.join(' ')).toMatch(
+      /1 stored day\(s\) changed with no check agreeing \(first 2026-06-01\)/
+    );
+    expect(storedClose(store, DATES[21])).toBe(String(RATES[21].close));
+  });
+
+  it('should accept a reviewed check exception as agreement for a changed month', async () => {
+    const store = await seeded();
+    const changed = bump(RATES, 22);
+    const exceptions = [
+      {
+        kind: 'check',
+        series: 't',
+        date: DATES[22],
+        source: 'bundesbank',
+        primary: changed[22].close,
+      },
+    ];
+    const out = await runMir({ primary: changed, check: RATES, store, exceptions });
+    expect(out.blocked).toEqual([]);
+    expect(storedClose(store, DATES[22])).toBe(String(changed[22].close));
+  });
+
+  it('should accept the confirmation of last month while the new month waits for a lagging check', async () => {
+    const store = freshStore();
+    const first = await runMir({ primary: RATES.slice(0, 24), check: RATES.slice(0, 24), store });
+    expect(first.blocked).toEqual([]);
+    const confirmed = bump(RATES, 23);
+    const out = await runMir({ primary: confirmed, check: confirmed.slice(0, 24), store });
+    expect(out.blocked).toEqual([]);
+    expect(out.held).toBe(1);
+    expect(storedClose(store, DATES[23])).toBe(String(confirmed[23].close));
+    expect(loggedRevisions(store)).toEqual([
+      expect.objectContaining({ date: DATES[23], accepted: true }),
+    ]);
+  });
+
+  it('should note how many values the ECB still marks provisional, naming the latest', async () => {
+    const store = await seeded();
+    const out = await runMir({
+      primary: RATES,
+      check: RATES,
+      store,
+      primaryBody: withStatus(RATES, { [DATES[24]]: 'P' }),
+    });
+    expect(out.notes.join(' ')).toMatch(
+      /1 value\(s\) flagged by the publisher as estimated or provisional \(latest 2026-09-01: P\)/
+    );
   });
 });
 
@@ -463,7 +673,17 @@ describe('the store, the fetch layer and the guard handle official statistics', 
 
   it('should let only revisable catalogue series change stored lines when the commit is checked', () => {
     const revisable = SERIES.filter((s) => s.revisable).map((s) => s.id);
-    expect(revisable).toEqual(expect.arrayContaining(['us_m2', 'hicp_de', 'hicp_es']));
+    expect([...revisable].sort()).toEqual(
+      [
+        'us_m2',
+        'hicp_de',
+        'hicp_es',
+        'rate_de_overnight',
+        'rate_de_deposit_1y',
+        'rate_es_overnight',
+        'rate_es_deposit_1y',
+      ].sort()
+    );
     const mod = (id: string) => ({ status: 'M', path: `market/daily/${id}.csv` });
     const numstat = new Map(
       ['hicp_de', 'cpi_us'].map((id) => [`market/daily/${id}.csv`, { added: 1, deleted: 1 }])
@@ -472,6 +692,59 @@ describe('the store, the fetch layer and the guard handle official statistics', 
     expect(evaluateStaged([mod('cpi_us')], numstat)).toEqual([
       'market/daily/cpi_us.csv: lines removed from an append-only file',
     ]);
+  });
+
+  it('should let an ECB MIR rate change a line only inside its window, never the 1-year yields', () => {
+    const file = (id: string) => `market/daily/${id}.csv`;
+    const mod = (id: string) => ({ status: 'M', path: file(id) });
+    const csv = (rows: [string, number][]) =>
+      `date,open,high,low,close,source\n${rows.map(([d, v]) => `${d},,,,${v},ecb`).join('\n')}\n`;
+    const months = [
+      '2026-03-01',
+      '2026-04-01',
+      '2026-05-01',
+      '2026-06-01',
+      '2026-07-01',
+      '2026-08-01',
+      '2026-09-01',
+      '2026-10-01',
+    ];
+    const before = csv(months.map((d) => [d, 2]));
+    const inside = csv(months.map((d) => [d, d === '2026-09-01' ? 2.1 : 2]));
+    const outside = csv(months.map((d) => [d, d === '2026-04-01' ? 2.1 : 2]));
+    const one = new Map([[file('rate_es_deposit_1y'), { added: 1, deleted: 1 }]]);
+    const contents = (after: string) => new Map([[file('rate_es_deposit_1y'), { before, after }]]);
+    expect(
+      evaluateStaged([mod('rate_es_deposit_1y')], one, {}, new Map(), contents(inside))
+    ).toEqual([]);
+    expect(
+      evaluateStaged([mod('rate_es_deposit_1y')], one, {}, new Map(), contents(outside)).join(' ')
+    ).toMatch(/2026-04-01 changed outside its 6-month revision window/);
+    // a windowed file whose contents the guard was not given is refused, not waved through
+    expect(evaluateStaged([mod('rate_es_deposit_1y')], one).join(' ')).toMatch(
+      /window not checked/
+    );
+    for (const id of ['rate_de_1y', 'rate_es_1y']) {
+      const ns = new Map([[file(id), { added: 1, deleted: 1 }]]);
+      expect(evaluateStaged([mod(id)], ns)).toEqual([
+        `${file(id)}: lines removed from an append-only file`,
+      ]);
+    }
+  });
+
+  it('should refuse a revisable file that loses lines, and a numstat it cannot read', () => {
+    const p = 'market/daily/hicp_de.csv';
+    const mod = [{ status: 'M', path: p }];
+    expect(evaluateStaged(mod, new Map([[p, { added: 1, deleted: 2 }]]))).toEqual([
+      `${p}: more lines removed than added in a revisable file (a revision replaces a line)`,
+    ]);
+    expect(evaluateStaged(mod, new Map([[p, { added: NaN, deleted: 1 }]])).join(' ')).toMatch(
+      /unreadable line counts/
+    );
+    expect(parseNumstat('-\t-\tmarket/daily/cpi_us.csv\0').get('market/daily/cpi_us.csv')).toEqual({
+      added: NaN,
+      deleted: NaN,
+    });
   });
 
   it('should give every catalogue series a unique id and a comparison its kind supports', () => {
