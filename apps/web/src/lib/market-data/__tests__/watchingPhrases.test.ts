@@ -32,8 +32,10 @@ const PHRASES = JSON.parse(
   )
 ).watching as Record<string, Record<string, Record<string, string>>>;
 
+// 5.1133 build (refactor step): the summary is composed in lib/plain-summary.mjs,
+// which generate.mjs calls; the selector checks below read that module.
 const GENERATE = readFileSync(
-  join(__dirname, '../../../../scripts/market-refresh/generate.mjs'),
+  join(__dirname, '../../../../scripts/market-refresh/lib/plain-summary.mjs'),
   'utf8'
 );
 
@@ -90,14 +92,16 @@ describe('the selector reads the state, not just the id', () => {
     // generate.mjs, so the state-aware FALLBACK line satisfied it while the
     // main lookup was sabotaged back to a fixed state — a guard that could not
     // fail. Scope it to the function that actually composes the sentence.
-    const body = GENERATE.slice(
-      GENERATE.indexOf('function plainSummary'),
-      GENERATE.indexOf('function applyOverride')
-    );
-    expect(body.length, 'plainSummary not found — the instrument, not the finding').toBeGreaterThan(
-      200
-    );
-    expect(body, "plainSummary must resolve the phrase by the signal's own state").toMatch(
+    const body = GENERATE.slice(GENERATE.indexOf('function composePlainSummary'));
+    expect(
+      GENERATE.indexOf('function composePlainSummary'),
+      'composePlainSummary not found — the instrument, not the finding'
+    ).toBeGreaterThan(0);
+    expect(
+      body.length,
+      'composePlainSummary not found — the instrument, not the finding'
+    ).toBeGreaterThan(200);
+    expect(body, "composePlainSummary must resolve the phrase by the signal's own state").toMatch(
       /phrases\.watching\[[^\]]+\]\?\.\[[^\]]*\.state\]/
     );
     expect(body, 'a hardcoded state here is the original defect').not.toMatch(

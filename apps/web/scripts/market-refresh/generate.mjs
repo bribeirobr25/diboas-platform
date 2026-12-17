@@ -69,7 +69,7 @@ import { fileURLToPath } from 'node:url';
 import { isDirectInvocation } from './lib/invocation.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { readArchiveRows, runDayIndex } from './lib/archive.mjs';
-import { LOCALE_AND, fill, groupStatus, groupSummary } from './lib/group-summaries.mjs';
+import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
 import { readAttempts, readSnapshots } from './lib/etf-flows.mjs';
@@ -78,6 +78,9 @@ import { selectSignalTemplate } from './lib/template-select.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
 import { cycleCoverage } from './lib/coverage.mjs';
 import { BANDS } from './lib/regime-engine.mjs';
+import { gapDigits, renderTemplate, signalSlots } from './lib/signal-slots.mjs';
+export { gapDigits };
+import { composePlainSummary, isoWeek, renderWeeklyOpener } from './lib/plain-summary.mjs';
 import { RUN_ARCHIVE_PATH, SHARED_DIR } from './lib/paths.mjs'; // 5.92: run-shared outputs
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -111,33 +114,6 @@ const overrides = activeOverrides(
 );
 
 // ── locale number formatting (Intl, matches the rest of the site) ──────────
-const MONTHS = {
-  en: 'January February March April May June July August September October November December'.split(
-    ' '
-  ),
-  'pt-BR':
-    'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(
-      ' '
-    ),
-  es: 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(
-    ' '
-  ),
-  de: 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(
-    ' '
-  ),
-};
-function monthName(ym, locale) {
-  if (!ym) return '';
-  const m = Number(ym.slice(5, 7)) - 1;
-  return MONTHS[locale][m] ?? '';
-}
-function num(value, locale, digits = 0) {
-  return new Intl.NumberFormat(locale, {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(value);
-}
-
 // ── signal sentences ───────────────────────────────────────────────────────
 const byId = Object.fromEntries(computed.signals.map((s) => [s.id, s]));
 
@@ -175,120 +151,6 @@ function monthEnd(anchor) {
  *  end; weekly signals date to the refresh moment. */
 function signalUpdatedAt(sig) {
   return sig.anchorKind === 'monthly' ? monthEnd(sig.anchor) : computed.computed_at;
-}
-
-/**
- * Locale-formatted template slots for a signal.
- *
- * Extracted 2026-08-24 so the /market/backdrop depth sentences render through
- * the SAME formatter and the SAME empty-slot guard as the scored view's signal
- * sentences (Principle 4). `prior` supplies the previous run's reading for the
- * "after sitting {priorGapAbsPrecise}% above it a week earlier" clause.
- */
-function signalSlots(sig, locale, prior) {
-  const v = sig.values ?? {};
-  // Precision follows the magnitude: sub-100 values are rates (yields, indices)
-  // that need 2 decimals; large index/price values read cleaner whole. This
-  // keeps a value and its own trend line at the SAME precision (the MAC-02
-  // yield bug: "4%" beside "4.39%" — caught in the 2026-07-11 audit).
-  const scaleDigits = (x) => (x < 100 ? 2 : 0);
-  const slots = {
-    monthName: monthName(sig.anchor, locale),
-    close: v.close != null ? num(v.close, locale, scaleDigits(v.close)) : '',
-    ema20: v.ema20 != null ? num(v.ema20, locale, scaleDigits(v.ema20)) : '',
-    sma50: v.sma50 != null ? num(v.sma50, locale, scaleDigits(v.sma50)) : '',
-    // 5.822: one decimal below 10%, as the memo writes it, so the card and the memo agree
-    // ("about 1.5%", not "about 1%") and a gap under 0.5% never reads "about 0%".
-    gapAbs: gapAbsOf(v) != null ? num(gapAbsOf(v), locale, gapDigits(gapAbsOf(v))) : '',
-    // M2's month-over-month change in billions. TWO slots on purpose:
-    // `mom` is ABSOLUTE and may only be used where the template itself supplies
-    // the direction ("added roughly ${mom}bn", which fires only when the signal
-    // is supportive and the change is therefore non-negative). `momSigned`
-    // keeps the sign and must be used everywhere else — MAC-03 turns
-    // restrictive precisely WHEN the monthly change goes negative, so an
-    // absolute value there would publish a fall as a rise (self-audit
-    // 2026-08-24, before it ever shipped).
-    mom: v.mom != null ? num(Math.abs(v.mom), locale, 0) : '',
-    momSigned: v.mom != null ? num(v.mom, locale, 0) : '',
-    // PRECISE variants for the /market/backdrop depth sentences. `scaleDigits`
-    // rounds >=100 to whole numbers, which is right for a BTC price but makes
-    // the dollar index read "119 against a 120 trend, 1% below" when the real
-    // distance is 0.69%. Separate slots rather than a changed rule: the scored
-    // view's published sentences must not move (5.141).
-    closePrecise: v.close != null ? num(v.close, locale, 2) : '',
-    ema20Precise: v.ema20 != null ? num(v.ema20, locale, 2) : '',
-    gapAbsPrecise: gapAbsOf(v) != null ? num(gapAbsOf(v), locale, 2) : '',
-    priorGapAbsPrecise:
-      gapAbsOf(prior?.values) != null ? num(gapAbsOf(prior.values), locale, 2) : '',
-    // The prior LEVEL, for rates. A relative gap is the natural framing for an
-    // index (the dollar sat 0.67% above its trend) but ambiguous for a yield:
-    // "after sitting 3.83% above it" lands beside "4.42%" and "4.51%" and reads
-    // as a third level. The level itself is unambiguous and directly
-    // comparable. Found by simulating a MAC-02 flip, which today's all-holding
-    // data never exercises (self-audit 2026-08-24).
-    priorClosePrecise: prior?.values?.close != null ? num(prior.values.close, locale, 2) : '',
-    rsiCur: v.rsiCurrent != null ? num(v.rsiCurrent, locale) : '',
-    rsiPrev: v.rsiPrev != null ? num(v.rsiPrev, locale) : '',
-    stochK: v.stochK != null ? num(v.stochK, locale) : '',
-    rsi: v.rsi != null ? num(v.rsi, locale) : '',
-    roc12m: v.roc12m != null ? num(v.roc12m, locale, 1) : '',
-    ratio: v.ratio != null ? num(v.ratio, locale, 3) : '',
-    ratioEma: v.ema20 != null ? num(v.ema20, locale, 3) : '',
-    positives: v.positives != null ? String(v.positives) : '',
-    snapshots: v.snapshots != null ? String(v.snapshots) : '',
-    warmupTarget: v.warmupTarget != null ? String(v.warmupTarget) : '',
-    // 5.301: the length of a non-weekly interval, for the gapped ETF sentence.
-    gapDays: v.gapDays != null ? String(v.gapDays) : '',
-  };
-  // A slot left '' here is NOT checked in this function: `renderTemplate` is
-  // the guard (2026-07-11 audit, the REL-03 empty-slot bug) and throws when a
-  // template references a slot that resolved to ''.
-  return slots;
-}
-
-/** Gap to trend as a positive percentage. MAC-02 publishes close/ema20 but no
- *  gapPct, so it is derived rather than required — the sentence needs it either
- *  way and a missing slot would (correctly) throw. */
-/**
- * Decimals for a gap shown as "about X%" (5.822): one below 10%, none from 10%, two when one
- * decimal would read "0.0". Decided on the value as `Intl` rounds it (the formatter `num()`
- * uses), not on `toFixed`, which rounds the binary value: 9.95 must read "10", never "10.0".
- * A gap under 0.005% still reads "0.00", which is a true statement of a negligible gap.
- */
-const ONE_DECIMAL = new Intl.NumberFormat('en-US', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-  useGrouping: false,
-});
-export function gapDigits(gap) {
-  const shown = Number(ONE_DECIMAL.format(Math.abs(gap)));
-  if (shown >= 10) return 0;
-  if (shown === 0) return 2;
-  return 1;
-}
-
-function gapAbsOf(v) {
-  if (v?.gapPct != null) return Math.abs(v.gapPct);
-  if (v?.close != null && v?.ema20) return Math.abs(((v.close - v.ema20) / v.ema20) * 100);
-  return null;
-}
-
-/**
- * Fill a template and REFUSE to ship a hole. A slot resolving to '' means the
- * engine did not emit the value the sentence claims (the REL-03 empty-slot bug
- * — 2026-07-11 audit — where --check was blind because both sides were equally
- * empty). Fail loudly instead of publishing "the dollar closed at ".
- */
-function renderTemplate(template, slots, context) {
-  const referenced = [...template.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
-  const empty = referenced.filter((k) => slots[k] === '' || slots[k] == null);
-  if (empty.length) {
-    throw new Error(
-      `${context}: template references [${empty.join(', ')}] but computed.json has ` +
-        `no value for them — check the engine emits these in \`values\`.`
-    );
-  }
-  return fill(template, slots);
 }
 
 function signalSentence(id, locale) {
@@ -352,75 +214,20 @@ function weeklyOpener(locale) {
     // days back (a missed or extra run) the monthly standing read stands alone.
     weekly: isWeekApart(priorSnap?.date, computed.computed_at),
   });
-  return parts
-    .map(({ key, slots }) => {
-      const template = weeklyTpl[key]?.[locale];
-      if (!template) throw new Error(`weekly opener '${key}' has no ${locale} template`);
-      return renderTemplate(
-        template,
-        {
-          ...Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, String(v)])),
-          max: String(computed.max_score),
-        },
-        `weekly opener ${key} (${locale})`
-      );
-    })
-    .join(' ');
+  return renderWeeklyOpener(parts, weeklyTpl, locale, computed.max_score);
 }
-/** ISO week number for deterministic variant rotation (no Date.now — passed in). */
-function isoWeek(dateStr) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  const day = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - day + 3);
-  const firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
-  const firstDay = (firstThu.getUTCDay() + 6) % 7;
-  firstThu.setUTCDate(firstThu.getUTCDate() - firstDay + 3);
-  return 1 + Math.round((d - firstThu) / (7 * 86400000));
-}
-
-/** The two signals nearest to flipping — the {watching} slot. */
-function watchingIds() {
-  const flippable = computed.signals
-    .filter((s) => (s.state === 'INACTIVE' || s.state === 'ACTIVE') && s.values?.gapPct != null)
-    .map((s) => ({ id: s.id, state: s.state, dist: Math.abs(s.values.gapPct) }))
-    .sort((a, b) => a.dist - b.dist);
-  const two = flippable.slice(0, 2);
-  // Deterministic fallback so the slot is never empty. 5.192: it must also be
-  // STATE-AWARE — `phrases.watching[id]` is now keyed by state, so a signal in
-  // any other state (ETF-01 while the ledger warms up, anything UNAVAILABLE)
-  // has no phrase to emit and must not be chosen.
-  if (two.length < 2) {
-    for (const s of computed.signals) {
-      if (two.some((x) => x.id === s.id)) continue;
-      if (phrases.watching[s.id]?.[s.state]) two.push({ id: s.id, state: s.state });
-    }
-    return two.slice(0, 2);
-  }
-  return two;
-}
-
 function plainSummary(locale) {
-  // Monthly "standing" read (transition-agnostic: state + why), rotated weekly.
-  const variants = plainTpl[computed.regime_code].standing;
-  const week = isoWeek(computed.computed_at.slice(0, 10));
-  const standing = variants[week % variants.length][locale];
-  // 5.192: the phrase must match the state the signal is ACTUALLY in. Keying by
-  // id alone emitted a phrase written for the opposite state — production read
-  // "nearly all of what we track is aligned toward the price. What we're
-  // watching: whether the price can climb back above its long middle line"
-  // while BTC-01 was ACTIVE and already above that line.
-  const picks = watchingIds();
-  const watchParts = picks.map((p) => phrases.watching[p.id]?.[p.state]?.[locale]).filter(Boolean);
-  // Localize the joining conjunction (F-2, 2026-07-12). German joins two
-  // "ob"-clauses without a comma ("ob A und ob B"); es/pt keep the comma.
-  const sep =
-    locale === 'de' ? ` ${LOCALE_AND[locale]} ` : `, ${LOCALE_AND[locale] ?? LOCALE_AND.en} `;
-  const watching =
-    watchParts.length === 2 ? `${watchParts[0]}${sep}${watchParts[1]}` : (watchParts[0] ?? '');
-  const body = fill(standing, { watching });
-  // Prepend the week-over-week lead-in (empty while the ledger is seed-only).
-  const opener = weeklyOpener(locale);
-  return opener ? `${opener} ${body}` : body;
+  return composePlainSummary(
+    {
+      plainTpl,
+      phrases,
+      regimeCode: computed.regime_code,
+      computedAt: computed.computed_at,
+      signals: computed.signals,
+      opener: weeklyOpener(locale),
+    },
+    locale
+  );
 }
 
 // ── assemble the generated object per locale ────────────────────────────────
