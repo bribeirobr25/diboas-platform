@@ -35,8 +35,9 @@
 #   * This watchdog is itself a scheduled workflow, so GitHub could drop IT too.
 #     It narrows the blind spot; it does not eliminate it. A belt-and-braces
 #     external monitor would, and is deliberately not built for one weekly job.
-#   * A refresh started more than ~20 h late (after this watchdog's own start)
-#     alarms falsely; the measured refresh delays were 8 h 04 min to 24 h 59 min
+#   * A refresh created after this watchdog's own (also late) start alarms
+#     falsely: about 20 h late if the watchdog starts on time, 25-39 h at its
+#     measured late starts; the measured refresh delays were 8 h 04 min to 24 h 59 min
 #     late over both slots (2026-11-10 to 12-16; Tuesday runs 8 h 41 min to
 #     20 h 31 min), so a very late Tuesday can do this.
 #   * A non-rehearsal dispatch from any branch counts, as in retry-decision.mjs.
