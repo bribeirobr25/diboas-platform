@@ -215,6 +215,8 @@ USDC, stablecoin, DeFi, tokenized, yield farming, liquidity pool, blockchain
 
 Use **"digital dollar"** / **"dólar digital"** / **"Digital-Dollar"** / **"dólar digital"** instead. The ban also applies to "APY" in body copy (TILA Reg DD compliance text in `disclosure` / `disclaimer` keys is exempt).
 
+**The weekly memo, the `/market` titles and `editorial-override.json` name no stablecoin at all, "digital dollar" included** (gate GENIUS-WALL-1, since 2026-12-17): reword the sentence without it. The test that enforces it runs in the pull request's CI (`genius-stablecoin-wall.test.ts`), not in `pnpm validate:market-data`.
+
 The `pnpm validate:market-data` check enforces this gate via `scripts/check-market-data-jargon.mjs`. Matches inside keys with `disclosure`, `disclaimer`, or `regulatoryFootnote` in the path are exempted as the regulatory-carveout.
 
 Reference: `CLAUDE.md` §"Digital dollar terminology + jargon ban (Phase 7 Q2a/Q4/2026-05-13)".
@@ -290,7 +292,7 @@ On merge, Vercel auto-deploys `main`. The new build inlines your updated JSON in
 
 | Error pattern                                         | Fix                                                                                                     |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `Phase 7 jargon gate FAILED — banned terms found`     | Search-replace the flagged term with the digital-dollar phrasing.                                       |
+| `Phase 7 jargon gate FAILED — banned terms found`     | Reword the sentence without the term. Do not swap in "digital dollar": GENIUS-WALL-1 blocks it here.    |
 | `INVALID_JSON`                                        | Open the file in an editor with JSON syntax highlighting; fix the trailing comma / missing quote / etc. |
 | Vitest test fails on locale-key check                 | One of your locale slots is missing or empty. Restore all 4 locale keys with non-empty strings.         |
 | Vitest test fails on `score within [0, 14]`           | You set the score outside the valid range.                                                              |
@@ -298,7 +300,7 @@ On merge, Vercel auto-deploys `main`. The new build inlines your updated JSON in
 
 ### The PR's CI is red on a check you don't recognize
 
-Don't fix engineering checks yourself — escalate to engineering. The CI tests cover schema parity, translation parity, bundle budget, etc. Editorial concerns are limited to the `validate:market-data` gate above.
+Don't fix engineering checks yourself — escalate to engineering. The CI tests cover schema parity, translation parity, bundle budget, etc. Two checks are editorial: the `validate:market-data` gate above, and GENIUS-WALL-1 when it names a `/market` file (§6).
 
 ### You merged the PR but `/market` still shows the old data after 15 minutes (NF7 round-3.6)
 
