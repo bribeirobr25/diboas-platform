@@ -18,11 +18,13 @@
  */
 
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { join } from 'node:path';
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { decodeEntities, jsxTexts, sourceLiterals } from '@diboas/test-support';
+import { SHARED_DIR } from '../../../../scripts/market-refresh/lib/paths.mjs';
 import { OG_TRANSLATIONS } from '../../../app/api/og/share/ogTranslations';
 
 const TRANSLATIONS_DIR = join(__dirname, '../../../../../../packages/i18n/translations');
@@ -236,10 +238,9 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
  * entities decoded). Both are tested directly (`5.1056`, `apps/sandbox/src/test/__tests__/sourceText.test.ts`). The parser sees no comments, so no
  * comment stripping is needed (the intent of `5.623`).
  *
- * NOT READ (stated, registered): the weekly memo and the editorial override that CC writes by
- * hand into `data/market` (`regime.json` summaries, `editorial-override.json`) — they change every
- * week and go through the refresh PR; walling them belongs in the refresh pre-flight (plan
- * §6.7). The Practice app's wall reads neither JSX text nor ICU branches (the sandbox lane's half).
+ * The weekly memo, the `/market` titles and the editorial override are read since `5.1054` (the
+ * last describe of this group). NOT READ (stated, registered): the Practice app's wall reads
+ * neither JSX text nor ICU branches (the sandbox lane's half).
  */
 const REPO_ROOT = join(__dirname, '../../../../../..');
 const fillSlots = (s: string): string => s.replace(/\{[^{}]+\}/g, '5%');
@@ -659,6 +660,182 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
     expect(pairs('Compound V3 lends USDC to borrowers at a variable rate')).toBe(false);
     expect(pairs('Compound.finance lists USDC markets')).toBe(false);
     expect(pairs('your USDC compounds every block')).toBe(true);
+  });
+});
+
+/**
+ * The `/market` text a person writes or keeps by hand (`5.1054`): the weekly memo
+ * (`regime.json` `summary`), the titles in `regime.json` and `signals.json` (no template holds
+ * them, so the template checks above never saw them) and `editorial-override.json`, which exists
+ * only in a week that needs it. Both files are read whole: generated sentences pass too.
+ *
+ * Two rules: no string PAIRS an earn word with a stablecoin word, and no string NAMES a
+ * stablecoin at all, because this text is shown beside percentages and generated sentences (the
+ * `5.63` rule the templates follow). Pairing implies naming, so each planted case states exactly
+ * which rules it breaks: dropping either rule fails. An override whose `_cycle` has passed is
+ * ignored by the generator and still read here (fails closed).
+ *
+ * It runs in the pull request's CI, never in the weekly run: text a person writes is blocked on
+ * the PR and does not stop the run (gate-class rule, `5.151`).
+ */
+const OVERRIDE_FILE = 'editorial-override.json';
+const NAMES_STABLECOIN = new RegExp(STABLE, 'is');
+type MarketText = { path: string; text: string };
+function handKeptMarketText(dir: string): MarketText[] {
+  const files = ['regime.json', 'signals.json'];
+  if (existsSync(join(dir, OVERRIDE_FILE))) files.push(OVERRIDE_FILE);
+  const out: MarketText[] = [];
+  for (const file of files) {
+    const body = readFileSync(join(dir, file), 'utf8');
+    let data: unknown;
+    try {
+      data = JSON.parse(body);
+    } catch (cause) {
+      throw new Error(`${file} is not valid JSON`, { cause });
+    }
+    walkStrings(data, '', (text, path) => out.push({ path: `${file}::${path}`, text }));
+  }
+  return out;
+}
+const brokenRules = (text: string): string[] => [
+  ...(anyReadingPairs(text) ? ['pairs'] : []),
+  ...(readings(text).some((r) => NAMES_STABLECOIN.test(normalise(r))) ? ['names'] : []),
+];
+const marketBreaches = (texts: MarketText[]): string[] =>
+  texts.flatMap(({ path, text }) => {
+    const rules = brokenRules(text);
+    return rules.length ? [`${path} (${rules.join(', ')}) — "${text.slice(0, 140)}"`] : [];
+  });
+
+describe('5.1054 — the wall reads the /market text a person writes', () => {
+  let texts: MarketText[] = [];
+  beforeAll(() => {
+    texts = handKeptMarketText(SHARED_DIR);
+  });
+
+  it('should find no stablecoin named or paired in the memo, the titles or the override', () => {
+    expect(
+      marketBreaches(texts),
+      'hand-written /market text names a stablecoin: reword the sentence without it'
+    ).toEqual([]);
+  });
+
+  it.each(LOCALES)('should have read the whole memo and every title in %s', (locale) => {
+    const regime = JSON.parse(readFileSync(join(SHARED_DIR, 'regime.json'), 'utf8'));
+    const signals = JSON.parse(readFileSync(join(SHARED_DIR, 'signals.json'), 'utf8'));
+    const memo = regime.summary[locale];
+    for (const key of ['short', 'detailed', 'plain']) expect(memo[key].trim(), key).not.toBe('');
+    // One list may be empty in a truthful memo (a hostile week has no supportive factor).
+    expect(Array.isArray(memo.key_supportive_factors)).toBe(true);
+    expect(Array.isArray(memo.key_headwinds)).toBe(true);
+    expect(memo.key_supportive_factors.length + memo.key_headwinds.length).toBeGreaterThan(0);
+    // short, detailed, plain, confidence_level and the two lists. A new text field fails here on
+    // purpose: raise the number once the field is known to be read.
+    expect(texts.filter((t) => t.path.startsWith(`regime.json::summary.${locale}.`)).length).toBe(
+      4 + memo.key_supportive_factors.length + memo.key_headwinds.length
+    );
+    const read = new Set(texts.map((t) => t.text));
+    const titles: string[] = [
+      ...regime.signal_groups.map((g: { title: Record<string, string> }) => g.title[locale]),
+      ...signals.groups.flatMap(
+        (g: { title: Record<string, string>; signals: { title: Record<string, string> }[] }) => [
+          g.title[locale],
+          ...g.signals.map((s) => s.title[locale]),
+        ]
+      ),
+    ];
+    expect(titles.length, 'titles in one language (19 on 2026-12-17)').toBeGreaterThanOrEqual(12);
+    expect(titles.filter((title) => !title || !read.has(title))).toEqual([]);
+  });
+
+  it.each([
+    ['en', 'Your digital dollar earns interest every week.'],
+    ['pt-BR', 'Seu dólar digital rende juros toda semana.'],
+    ['es', 'Tu dólar digital gana intereses cada semana.'],
+    ['de', 'Dein Digital-Dollar bringt jede Woche Zinsen.'],
+  ])('should flag an earning sentence in %s under both rules', (_locale, sentence) => {
+    expect(brokenRules(sentence)).toEqual(['pairs', 'names']);
+  });
+
+  it.each([
+    ['en', 'Digital dollars in circulation hit a record.'],
+    ['pt-BR', 'A oferta de dólares digitais bateu recorde.'],
+    ['es', 'La oferta de dólares digitales marcó un récord.'],
+    ['de', 'Der Umlauf an Digital-Dollar erreichte einen Rekord.'],
+    ['an entity', 'digital&nbsp;dollars hit a record'],
+    ['a word split by a tag', 'US<b>DC</b> in circulation hit a record'],
+    ['a soft hyphen', 'US\u00ADDC in circulation hit a record'],
+    ['a line break', 'digital\ndollars in circulation'],
+  ])('should flag a bare mention (%s) under the naming rule alone', (_name, sentence) => {
+    expect(brokenRules(sentence)).toEqual(['names']);
+  });
+
+  it.each([
+    ['en', 'The dollar rose and the ten-year yield fell.'],
+    ['pt-BR', 'O dólar subiu e o rendimento dos títulos de dez anos caiu.'],
+    ['es', 'El dólar subió y la rentabilidad del bono a diez años bajó.'],
+    ['de', 'Der Dollar stieg und die Rendite zehnjähriger Anleihen fiel.'],
+  ])('should allow the dollar beside a bond yield in %s (look-alike)', (_locale, sentence) => {
+    expect(new RegExp(EARN, 'i').test(sentence), 'the sentence carries an earn word').toBe(true);
+    expect(brokenRules(sentence)).toEqual([]);
+  });
+
+  describe('the files, read from a folder', () => {
+    const withFiles = (files: Record<string, string>, run: (dir: string) => void): void => {
+      const dir = mkdtempSync(join(tmpdir(), 'genius-market-'));
+      try {
+        for (const [name, body] of Object.entries(files)) writeFileSync(join(dir, name), body);
+        run(dir);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const clean = { 'regime.json': '{"summary":{}}', 'signals.json': '{"groups":[]}' };
+
+    it('should accept a missing override when no week needs one', () => {
+      withFiles(clean, (dir) => expect(handKeptMarketText(dir)).toEqual([]));
+    });
+
+    it.each([
+      [
+        'the last headwind of the memo',
+        { 'regime.json': '{"summary":{"de":{"key_headwinds":["ok","Digital-Dollar"]}}}' },
+        'regime.json::summary.de.key_headwinds[1]',
+      ],
+      [
+        'a title',
+        { 'signals.json': '{"groups":[{"title":{"en":"Digital dollar supply"}}]}' },
+        'signals.json::groups[0].title.en',
+      ],
+      [
+        'the override',
+        { [OVERRIDE_FILE]: '{"_cycle":"2026-01-06","signal.MAC-01.en":"USDT in circulation"}' },
+        'editorial-override.json::signal.MAC-01.en',
+      ],
+    ])('should flag a breach placed in %s', (_name, planted, path) => {
+      withFiles({ ...clean, ...planted }, (dir) => {
+        const found = marketBreaches(handKeptMarketText(dir));
+        expect(found).toHaveLength(1);
+        expect(found[0]).toContain(`${path} (names)`);
+      });
+    });
+
+    it('should fail, not skip, an override it cannot parse and a missing memo', () => {
+      withFiles({ ...clean, [OVERRIDE_FILE]: '{"a":' }, (dir) =>
+        expect(() => handKeptMarketText(dir)).toThrow(/editorial-override\.json is not valid JSON/)
+      );
+      withFiles({ 'signals.json': '{}' }, (dir) =>
+        expect(() => handKeptMarketText(dir)).toThrow(/ENOENT/)
+      );
+    });
+
+    it('should read the override under the name the generator reads it by', () => {
+      // A missing override is normal, so a renamed file would otherwise pass here for ever.
+      const generator = 'apps/web/scripts/market-refresh/generate.mjs';
+      expect(sourceLiterals(read(generator), generator).map((t) => t.text)).toContain(
+        OVERRIDE_FILE
+      );
+    });
   });
 });
 
