@@ -55,6 +55,7 @@ export function isWeekApart(priorDay, currentDay) {
  *   (`coverage.past_pauses[].returned_on`)
  * @param {boolean} [io.etfPauseStarts] — this run is the first of its pause
  *   (`coverage.suspended[].since`); without it, the previous run's record decides
+ * @param {{change: 'missing'|'back', points: number}} [io.etfGap] — `coverage.reading_gap`
  * @param {boolean} [io.weekly] — the previous snapshot is 7±1 days back. The
  *   ordinary openers say "this week" / "a steady week", so without it they are
  *   omitted; the suspension disclosure ("from this update") always applies.
@@ -69,6 +70,7 @@ export function planWeeklyOpener({
   priorEtf,
   etfReturns = false,
   etfPauseStarts,
+  etfGap,
   weekly = true,
 }) {
   if (!prior || prior.score == null) return [];
@@ -104,6 +106,17 @@ export function planWeeklyOpener({
     return [
       { key: added > 0 ? 'pauseEnd' : 'pauseEndNoPoints', slots: { points: added } },
       { key: othersKey, slots: { score: comparable, prior: prior.score } },
+    ];
+  }
+  // 5.1150: a reading that went missing, or came back, is a gap in our data, not a market move.
+  if (etfGap) {
+    const back = etfGap.change === 'back';
+    const now = back ? score - etfGap.points : score;
+    const before = back ? prior.score : prior.score - etfGap.points;
+    const othersKey = now > before ? 'othersUp' : now < before ? 'othersDown' : 'othersHeld';
+    return [
+      { key: back ? 'readingBack' : 'readingMissing', slots: { points: etfGap.points } },
+      { key: othersKey, slots: { score: now, prior: before } },
     ];
   }
   if (!weekly) return [];

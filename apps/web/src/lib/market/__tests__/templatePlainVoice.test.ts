@@ -217,9 +217,14 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
   const OPENERS = [
     [],
     ...['held', 'moveUp', 'moveDown', 'bandUp', 'bandDown'].map((k) => [k]),
-    ...['suspensionStart', 'suspensionStartNoPoints', 'pauseEnd', 'pauseEndNoPoints'].flatMap(
-      (start) => ['othersHeld', 'othersUp', 'othersDown'].map((others) => [start, others])
-    ),
+    ...[
+      'suspensionStart',
+      'suspensionStartNoPoints',
+      'pauseEnd',
+      'pauseEndNoPoints',
+      'readingMissing',
+      'readingBack',
+    ].flatMap((start) => ['othersHeld', 'othersUp', 'othersDown'].map((others) => [start, others])),
   ];
   /** The band is named by the monthly sentence alone, never by the opener too. */
   const BAND_WORD =
@@ -267,6 +272,8 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
                 score: 5,
                 max_score: 14,
                 summary: { plain: text },
+                // The card of a week whose reading went missing or came back shows two sentences.
+                ...(keys[0]?.startsWith('reading') && { coverage: { reading_gap: {} } }),
               },
             } as never).plainLine!;
             expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(

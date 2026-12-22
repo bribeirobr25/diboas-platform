@@ -71,5 +71,17 @@
     "pt-BR": "Contando só os outros medidores, a nota caiu de {prior} para {score} de {max}.",
     "es": "Contando solo los demás indicadores, la puntuación bajó de {prior} a {score} de {max}.",
     "de": "Nur die übrigen Kennzahlen gezählt, sank der Wert von {prior} auf {score} von {max}."
+  },
+  "readingMissing": {
+    "en": "We could not read the measure of money going into and out of the big Bitcoin funds (ETF flows) this time, so its {points} points do not count: that is a gap in our data, not a move in the market.",
+    "pt-BR": "Desta vez não conseguimos ler o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então os {points} pontos dele não contam: é uma falha nos nossos dados, não um movimento do mercado.",
+    "es": "Esta vez no pudimos leer el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que sus {points} puntos no cuentan: es un hueco en nuestros datos, no un movimiento del mercado.",
+    "de": "Diesmal konnten wir die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht auslesen. Ihre {points} Punkte zählen deshalb nicht: Das ist eine Lücke in unseren Daten, keine Marktbewegung."
+  },
+  "readingBack": {
+    "en": "We can read the measure of money going into and out of the big Bitcoin funds (ETF flows) again. It adds {points} points: that is our data coming back, not a move in the market.",
+    "pt-BR": "Voltamos a conseguir ler o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF). Ele soma {points} pontos: são os nossos dados que voltaram, não um movimento do mercado.",
+    "es": "Volvemos a poder leer el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF). Suma {points} puntos: son nuestros datos los que vuelven, no un movimiento del mercado.",
+    "de": "Die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), können wir wieder auslesen. Sie bringt {points} Punkte: Unsere Daten sind zurück, der Markt hat sich dadurch nicht bewegt."
   }
 }

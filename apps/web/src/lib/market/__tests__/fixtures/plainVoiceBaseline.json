@@ -1003,6 +1003,18 @@
       "es": "points||df125c20ab7b",
       "de": "points||ea4cfc22b6dc"
     },
+    "weekly-openers.json:readingMissing": {
+      "en": "points||cc8959be59b3",
+      "pt-BR": "points||543feaf982ab",
+      "es": "points||9ffcb90e5b8a",
+      "de": "points||7947cba982f5"
+    },
+    "weekly-openers.json:readingBack": {
+      "en": "points||5f474fca6650",
+      "pt-BR": "points||61e96728c83b",
+      "es": "points||c50952ec8cf4",
+      "de": "points||b6d0d5602a8c"
+    },
     "weekly-openers.json:pauseEndNoPoints": {
       "en": "||a611487f0290",
       "pt-BR": "||b378a07a6205",

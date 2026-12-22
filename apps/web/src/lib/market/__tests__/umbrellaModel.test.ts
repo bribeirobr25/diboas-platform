@@ -133,6 +133,27 @@ describe('scored cards', () => {
     expect(line('2026-07-26')).toBe('It counts again.');
   });
 
+  it('should show no direction and two sentences when a reading went missing or came back', () => {
+    const card = (reading_gap?: object) =>
+      umbrellaCardModel(
+        bitcoin,
+        scoredData({
+          regime: {
+            regime_code: 'NEUTRAL_MIXED',
+            summary: { plain: 'We could not read it. Without it, nothing moved. The rest.' },
+            coverage: { suspended: [], past_pauses: [], ...(reading_gap && { reading_gap }) },
+          } as unknown as AnalyticsInitialData['regime'],
+          historical: snaps(4, 2) as AnalyticsInitialData['historical'],
+        })
+      );
+    for (const change of ['missing', 'back']) {
+      const shown = card({ signal_id: 'ETF-01', change, points: 2 });
+      expect(shown.direction).toBeUndefined();
+      expect(shown.plainLine).toBe('We could not read it. Without it, nothing moved.');
+    }
+    expect(card().direction).toBe('down');
+  });
+
   it('should omit direction with fewer than two real snapshots or a synthetic seed', () => {
     const one = umbrellaCardModel(
       bitcoin,

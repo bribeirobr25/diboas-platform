@@ -231,6 +231,7 @@ function weeklyOpener(locale) {
     priorEtf: lastRun?.signals['ETF-01'],
     etfReturns: coverage.past_pauses.some((p) => p.returned_on === today),
     etfPauseStarts: coverage.suspended.some((p) => p.since === today),
+    etfGap: coverage.reading_gap,
     // 2026-10-21: the ordinary openers say "this week"; with no snapshot 7±1
     // days back (a missed or extra run) the monthly standing read stands alone.
     weekly: isWeekApart(priorSnap?.date, computed.computed_at),

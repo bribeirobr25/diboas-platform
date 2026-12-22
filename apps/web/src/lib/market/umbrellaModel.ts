@@ -44,8 +44,8 @@ export interface UmbrellaCardModel {
 }
 
 /** The first `count` sentences of a plain summary, the card-sized cut. The templates end
- *  sentences with '. '; a text with fewer is returned whole. The week a measure returns takes two:
- *  the second says what the return did to the score. */
+ *  sentences with '. '; a text with fewer is returned whole. A week when our own data
+ *  changed the score takes two: the second completes what the change did. */
 function leadSentences(text: string, count: number): string {
   return text
     .split(/(?<=\.) /)
@@ -78,7 +78,8 @@ export function umbrellaCardModel(
     const snaps = data.historical?.snapshots ?? [];
     const real = data.historical?.synthetic_seed ? [] : snaps;
     let direction: UmbrellaDirection | undefined;
-    let returnsHere = false;
+    // 5.1150: a reading that went missing, or came back, moves the score without the market.
+    let dataChange = Boolean(data.regime?.coverage?.reading_gap);
     if (real.length >= 2) {
       const [prev, last] = real.slice(-2);
       // 2026-10-18: on the cycle a suspension STARTS, the two points are not
@@ -89,10 +90,10 @@ export function umbrellaCardModel(
         (s) => s.since === last.date.slice(0, 10)
       );
       // MP-12: the same on the cycle it RETURNS, when points can appear without a market move.
-      returnsHere = (data.regime?.coverage?.past_pauses ?? []).some(
+      dataChange ||= (data.regime?.coverage?.past_pauses ?? []).some(
         (p) => p.returned_on === last.date.slice(0, 10)
       );
-      if (!startsHere && !returnsHere) {
+      if (!startsHere && !dataChange) {
         direction = last.score > prev.score ? 'up' : last.score < prev.score ? 'down' : 'held';
       }
     }
@@ -102,7 +103,7 @@ export function umbrellaCardModel(
       available: true,
       bandCode: code as RegimeCode,
       direction,
-      plainLine: plain ? leadSentences(plain, returnsHere ? 2 : 1) : undefined,
+      plainLine: plain ? leadSentences(plain, dataChange ? 2 : 1) : undefined,
     };
   }
 
