@@ -81,6 +81,11 @@ const SOURCE_DISPOSITIONS: Record<EvidenceSourceId, SourceDisposition> = {
     because:
       'As above. The optional x-cg-demo-api-key is a reliability header, not an expenditure: no paid plan exists in this repository and none may be activated automatically (see fallbackEligibility.ts).',
   },
+  arbitrum: {
+    state: 'ACTIVE',
+    because:
+      'Public contract state, read without an account or key from public servers, under the same 6 h cadence and not persisted. Reading free public sources for Practice is authorized (recorded privately); storing them is a separate decision, see sourcePersistenceRights.ts.',
+  },
   fixture: {
     state: 'ACTIVE',
     because:

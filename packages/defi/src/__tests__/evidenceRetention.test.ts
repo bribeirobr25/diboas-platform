@@ -327,7 +327,7 @@ describe('provider-agnostic lifecycle', () => {
   });
 
   it('should behave identically regardless of which source stamped the evidence', async () => {
-    for (const source of ['fixture', 'defillama', 'coingecko'] as const) {
+    for (const source of ['fixture', 'defillama', 'coingecko', 'arbitrum'] as const) {
       const store = new InMemoryEvidenceStore();
       const envelope = referenceEvidence({
         value: 0.03,

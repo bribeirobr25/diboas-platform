@@ -51,6 +51,12 @@ const PERSISTENCE_RIGHTS: Record<EvidenceSourceId, PersistenceRight> = {
     permittedCeilingDays: null,
     because: 'As coingecko: not opened by the per-source persistence decision (LC-LIC-01).',
   },
+  arbitrum: {
+    mayPersistNormalized: false,
+    permittedCeilingDays: null,
+    because:
+      'Not persisted: no decision covers storing rates read from the contracts in Practice. Opening it is a Founder decision.',
+  },
 };
 
 export function persistenceRightFor(source: EvidenceSourceId): PersistenceRight {

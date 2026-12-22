@@ -121,14 +121,21 @@ export type EvidenceSourceKind =
 /**
  * The registry of sources this build actually has.
  *
- * ⚑ NO SPECULATIVE ENTRIES (canon §2). Exactly the three that exist today; a
- * collector or route provider is added here when one is actually authorized,
- * which is what makes the identity generalizable without pre-authorizing
- * anything.
+ * ⚑ NO SPECULATIVE ENTRIES (canon §2). Exactly the sources that are authorized; a
+ * collector or route provider is added here when one is, which is what makes the
+ * identity generalizable without pre-authorizing anything.
+ *
+ * ⚑ A NEW ID SHIPS ONE RELEASE BEFORE THE FIRST STAMP THAT CARRIES IT (`5.1135`).
+ * `dataStampIssue` refuses a stamp whose source it does not know, and one refused stamp
+ * refuses the whole market answer. A tab opened before the release still runs the old
+ * check, so the id must be known everywhere before any answer uses it.
  */
 export const EVIDENCE_SOURCES = {
   defillama: { kind: 'provider', label: 'DeFiLlama' },
   coingecko: { kind: 'provider', label: 'CoinGecko' },
+  /* The lending and savings contracts themselves, read on Arbitrum. The label names the
+     network they are read on, so it needs no translation. No adapter reads it yet. */
+  arbitrum: { kind: 'rpc', label: 'Arbitrum' },
   fixture: { kind: 'fixture', label: 'diBoaS reference values' },
 } as const satisfies Record<string, { kind: EvidenceSourceKind; label: string }>;
 

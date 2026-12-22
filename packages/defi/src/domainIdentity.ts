@@ -174,6 +174,8 @@ const SOURCE_ASSET_ID: Record<string, Partial<Record<MarketAssetId, string>>> = 
   },
   /* DeFiLlama is a rate source in this build and names no asset for pricing. */
   defillama: {},
+  /* Read for lending and savings rates only; it names no asset for pricing. */
+  arbitrum: {},
   /* The fixture set is keyed by ProtocolId and needs no per-asset vendor id. */
   fixture: {},
 };

@@ -513,8 +513,9 @@ Register: `5.527` (closed), `5.528` (open). Gate: `HARNESS-1`. Code: `apps/sandb
 - **The server env is hermetic.** `next start` also loads `.env.local`, which on a developer machine
   can point at a real database or carry a provider key; `@next/env` never overwrites a key the process
   already has, empty included, so every key the app reads is pinned. The market kill switch takes
-  SOURCE IDS — `MARKET_SOURCES_DISABLED=defillama,coingecko`; the value `true` disables nothing (an
-  independent review caught exactly that). A self-test asserts every `/api/market` stamp is `fixture`.
+  SOURCE IDS — `MARKET_SOURCES_DISABLED=defillama,coingecko,arbitrum`; the value `true` disables nothing
+  (an independent review caught exactly that). A new source id ships one release before the first stamp
+  that carries it: a tab opened earlier refuses the whole market answer over one unknown id (`5.1135`). A self-test asserts every `/api/market` stamp is `fixture`.
   One case (`RATE-AGE-1`, `5.814`) rewrites each APY stamp in the real answer into a live observation
   of a chosen age with `page.route`, so the age-aware rate line is read on a production build; it
   checks the rewritten answer still passes the app's own `marketResponseIssue`.

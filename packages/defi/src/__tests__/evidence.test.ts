@@ -116,7 +116,12 @@ describe('EXTERNAL SOURCE ≠ OBSERVED', () => {
   });
 
   it('should register only the sources that actually exist (no speculative entries)', () => {
-    expect(Object.keys(EVIDENCE_SOURCES).sort()).toEqual(['coingecko', 'defillama', 'fixture']);
+    expect(Object.keys(EVIDENCE_SOURCES).sort()).toEqual([
+      'arbitrum',
+      'coingecko',
+      'defillama',
+      'fixture',
+    ]);
   });
 });
 

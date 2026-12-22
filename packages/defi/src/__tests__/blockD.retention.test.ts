@@ -121,6 +121,8 @@ describe('Block D · persistence is a declared right, not a hard-coded set', () 
     expect(mayPersistNormalized('fixture')).toBe(true);
     expect(mayPersistNormalized('coingecko')).toBe(false);
     expect(mayPersistNormalized('defillama')).toBe(false);
+    // Storing rates read from the contracts is the founder's open question (P24 batch 3).
+    expect(mayPersistNormalized('arbitrum')).toBe(false);
   });
 
   it('should name LC-LIC-01 as the basis wherever a provider is withheld', () => {
