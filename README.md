@@ -10,7 +10,7 @@ diBoaS is a pre-launch marketing site with waitlist functionality, the Money Too
 
 ## Tech Stack
 
-- **Framework:** Next.js 16.4.5 (App Router, Turbopack)
+- **Framework:** Next.js 16.5.3 (App Router, Turbopack)
 - **Language:** TypeScript ~5.9.3 (strict mode)
 - **UI:** React 18.3.1, Tailwind CSS 3.4.17
 - **Monorepo:** Turborepo 2.11.17 + pnpm 10.33.2

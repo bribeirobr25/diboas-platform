@@ -16,7 +16,8 @@
  *      could not see a version a consumer excludes; this check is what closes that gap;
  *  (d) inside the website's PRODUCTION closure (apps/web's dependencies, walked through
  *      `snapshots:`), the runtime packages Lighthouse also installs in another major
- *      (`@sentry/core`, OpenTelemetry's logs api, the module hooks, react-intl) resolve once.
+ *      (`@sentry/core`, OpenTelemetry's logs api, the module hooks, react-intl) resolve once;
+ *  (e) the pins of `next` agree everywhere they are written, with its lint rules and `postcss`.
  * Limits: (b) reads peer ranges only, because the lockfile does not record dependency ranges (the
  * three tightest `@opentelemetry/api` ranges are Sentry's dependencies); (c) is what covers them.
  * The reader fails loudly on a key or range it cannot read, naming where, so a lockfile format
@@ -119,6 +120,12 @@ const KNOWN_VULNERABLE: Readonly<Record<string, { ranges: string[]; advisories: 
     ranges: ['<7.1.3'],
     advisories: 'GHSA-qj8w-gfj5-8c6v, GHSA-m5mm-p8h7-m29v, GHSA-5c6j-r48x-rmvq',
   },
+  next: {
+    ranges: ['>=13.0.0 <15.5.31', '>=16.0.0 <16.5.2'],
+    advisories:
+      'GHSA-4f2j-f7g9-g3gf, GHSA-rq6j-fh97-5944, GHSA-88fg-wmqf-r2vf, GHSA-8887-pcm3-cj28, ' +
+      'GHSA-7v27-pfr2-q832, GHSA-v7pf-f7p7-pj9g, GHSA-v3w4-h9c5-whmh, GHSA-ccxq-p9j9-rxm5',
+  },
   tmp: {
     ranges: ['<0.2.7'],
     advisories: 'GHSA-7c78-jf6q-g5cm, GHSA-ph9p-34f9-6g65, GHSA-52f5-9888-hmc6',
@@ -150,6 +157,7 @@ const MUST_BE_REPORTED = [
   ...['css-what@6.2.2', 'css-what@2.0.0', 'css-what@8.0.0'],
   ...['js-yaml@4.0.0', 'js-yaml@4.3.1', 'js-yaml@3.15.1'],
   ...['serialize-javascript@7.0.3', 'serialize-javascript@7.1.2', 'tmp@0.2.6'],
+  ...['next@16.4.5', 'next@16.5.1', 'next@16.0.0', 'next@15.5.29', 'next@14.2.35', 'next@13.0.0'],
 ];
 
 interface Snapshot {
@@ -295,7 +303,7 @@ function vulnerableRanges(name: string, version: string, what: string): string[]
     .map((range) => `${what}, inside ${range} (${entry.advisories})`);
 }
 
-/** (e) Installed versions, and override targets, inside a known-vulnerable range. */
+/** (f) Installed versions, and override targets, inside a known-vulnerable range. */
 function vulnerableProblems(lock: Lockfile): string[] {
   const installed = Object.keys(lock.packages)
     .map(splitKey)
@@ -313,7 +321,7 @@ function vulnerableProblems(lock: Lockfile): string[] {
   return [...installed, ...allowed];
 }
 
-/** (f) webpack's peer variants: two graphs break `build-storybook` (`5.734`). */
+/** (g) webpack's peer variants: two graphs break `build-storybook` (`5.734`). */
 function webpackVariants(lock: Lockfile): string[] {
   return Object.keys(lock.snapshots).filter((key) => splitKey(key).name === 'webpack');
 }
@@ -494,6 +502,47 @@ describe('lockfile runtime singletons (5.1083)', () => {
     expect(satisfies('1.9.1', '~1.9.0 || 2.0.0')).toBe(true);
     expect(() => satisfies('1.9.1', '1.x', 'pkg@1.0.0')).toThrow(
       'unreadable range "1.x" in pkg@1.0.0'
+    );
+  });
+});
+
+describe('the next version is one decision, written in five places (5.867)', () => {
+  interface Manifest {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+    pnpm?: { overrides?: Record<string, string> };
+  }
+  const manifest = (dir: string) =>
+    JSON.parse(fs.readFileSync(path.join(REPO, dir, 'package.json'), 'utf8')) as Manifest;
+  const installed = (name: string) =>
+    Object.keys(lockfile.packages)
+      .map(splitKey)
+      .filter((k) => k.name === name)
+      .map((k) => k.version);
+
+  it('should pin the same exact version in both apps and the root override, and install it', () => {
+    const pins = [
+      manifest('apps/web').dependencies?.next,
+      manifest('apps/sandbox').dependencies?.next,
+      manifest('.').pnpm?.overrides?.next,
+    ];
+    expect(pins[0]).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(pins).toEqual([pins[0], pins[0], pins[0]]);
+    expect(installed('next')).toEqual([pins[0]]);
+    expect(lockfile.overrides?.next).toBe(pins[0]);
+  });
+
+  it("should lint with next's own minor version, and pin postcss to the one next uses", () => {
+    const [next] = installed('next');
+    const minor = (v: string) => v.split('.').slice(0, 2).join('.');
+    expect(installed('eslint-config-next').map(minor)).toEqual([minor(next)]);
+    for (const app of ['apps/web', 'apps/sandbox'])
+      expect(manifest(app).devDependencies?.['eslint-config-next'], app).toBe(
+        `^${installed('eslint-config-next')[0]}`
+      );
+    const nextKey = Object.keys(lockfile.snapshots).find((k) => splitKey(k).name === 'next')!;
+    expect(manifest('apps/web').devDependencies?.postcss).toBe(
+      lockfile.snapshots[nextKey]?.dependencies?.postcss
     );
   });
 });

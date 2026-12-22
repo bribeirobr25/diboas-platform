@@ -73,9 +73,9 @@ jobs:
           #     the 3-day minimumReleaseAge window by the founder's override for this run
           #     (DR-2026-12-01-release-age-override); same publisher, code diff reviewed.
           # Batch note (2026-07-27, Snyk app report): next 16.2.6→16.2.11 cleared the
-          # CVE-2026-6464x set of 8; sharp stays 0.34.5 via next's pin — RISK-ACCEPTED
-          # (our code never imports sharp; build-time/repo-owned assets only; re-check on
-          # next→sharp 0.35.x). Those findings were HIGH-not-CRITICAL, so this gate stayed green.
+          # CVE-2026-6464x set of 8; sharp stayed 0.34.5 via next's pin — RISK-ACCEPTED
+          # (our code never imports sharp; build-time/repo-owned assets only); next 16.5.3 brings
+          # sharp 0.35.6 (2026-12-22). Those findings were HIGH-not-CRITICAL, so this gate stayed green.
           #
           # KNOWN BLIND SPOT (F24): pnpm audit reads the npm/GHSA DB only — advisories
           # with a Snyk-only ID and no CVE (e.g. SNYK-JS-ESBUILD-17750822) are invisible
