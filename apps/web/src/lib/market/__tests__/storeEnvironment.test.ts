@@ -123,4 +123,15 @@ describe('STORE-ENV-1: the store writer token is bound to the main-only environm
       /(CRYPTOETF|SOSOVALUE)_API_KEY/
     );
   });
+
+  it('should read every secret by its plain name, so the checks above can see it', () => {
+    for (const f of workflowFiles()) {
+      expect(read(f), f).not.toMatch(/toJSON\(\s*secrets|secrets\s*\[/i);
+      const names = [...read(f).matchAll(/\bsecrets\.([A-Za-z0-9_]+)/g)].map((m) => m[1]);
+      expect(
+        names.filter((n) => n !== n.toUpperCase()),
+        f
+      ).toEqual([]);
+    }
+  });
 });

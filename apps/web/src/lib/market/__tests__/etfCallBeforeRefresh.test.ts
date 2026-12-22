@@ -96,7 +96,11 @@ describe('ETF-STEP-1: the refresh PR says what the call did', () => {
       ETF_CALL_RESULT: '${{ needs.etf.result }}',
       ETF_CALL_STATUS: '${{ needs.etf.outputs.status }}',
       ETF_CALL_SUMMARY: '${{ needs.etf.outputs.summary_path }}',
+      ETF_CALL_HEALTH: '${{ needs.etf.outputs.health }}',
     });
+    // nothing else uses the call: the refresh reads the store's current main, never a pinned commit
+    const others = WEEKLY.refresh.steps!.filter((s) => s !== compose);
+    expect(JSON.stringify(others)).not.toContain('needs.etf');
   });
 
   it('should tell the four outcomes apart, whatever colour the job had', () => {
@@ -104,24 +108,38 @@ describe('ETF-STEP-1: the refresh PR says what the call did', () => {
       expect(
         body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'complete', ETF_CALL_SUMMARY: SUMMARY })
       ).toBe(
-        "\n## Weekly ETF summary\n\nThe refresh asked for the week's ETF summary, and a new one was written before the store was read.\n"
+        "\n## Weekly ETF summary\n\nThe refresh asked for the week's ETF summary, and a new one was written.\n"
       );
       expect(body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'complete', ETF_CALL_SUMMARY: '' })).toMatch(
         /the one already in the store stands\./
       );
-      const failed = body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'failed', ETF_CALL_SUMMARY: '' });
-      expect(failed).toMatch(/request for the week's ETF summary failed \(failed, /);
-      expect(failed).toMatch(/the store was read as it stood\. See the etf job's log/);
+      // whole sentence: a fail-open job can end "success", which must not be printed beside "failed"
+      expect(body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'failed', ETF_CALL_SUMMARY: '' })).toContain(
+        "\n\nThe request for the week's ETF summary did not finish (failed). No new summary is confirmed, and the store was read as it stood. See the etf job's log.\n"
+      );
     }
-    expect(body({ ETF_CALL_RESULT: 'skipped' })).toMatch(
-      /did not ask for a new ETF summary .*MARKET_ETF_CALL is off/
-    );
+    const skipped = body({ ETF_CALL_RESULT: 'skipped' });
+    expect(skipped).toMatch(/did not ask for a new ETF summary .*MARKET_ETF_CALL is off/);
+    expect(skipped).toMatch(/The store was read as it stood\.\n$/);
   });
 
   it('should call a run that ended without a report failed, never silent', () => {
-    expect(body({ ETF_CALL_RESULT: 'failure' })).toMatch(/failed \(no report, failure\)/);
+    expect(body({ ETF_CALL_RESULT: 'failure' })).toMatch(/did not finish \(no report\)/);
     expect(body({ ETF_CALL_RESULT: 'cancelled', ETF_CALL_STATUS: '' })).toMatch(
-      /failed \(no report, cancelled\)/
+      /did not finish \(no report\)/
     );
+  });
+
+  it('should not let the fail-open call hide a week with too few pulls', () => {
+    const wrote = {
+      ETF_CALL_RESULT: 'success',
+      ETF_CALL_STATUS: 'complete',
+      ETF_CALL_SUMMARY: SUMMARY,
+    };
+    expect(body({ ...wrote, ETF_CALL_HEALTH: 'failure' })).toMatch(
+      /a new one was written\. \*\*Check the collection:\*\* too few pulls/
+    );
+    for (const ETF_CALL_HEALTH of ['success', 'skipped', ''])
+      expect(body({ ...wrote, ETF_CALL_HEALTH })).not.toMatch(/Check the collection/);
   });
 });

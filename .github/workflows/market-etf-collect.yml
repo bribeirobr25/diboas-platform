@@ -7,8 +7,8 @@
 #
 # PUBLIC LOG: this repository's Actions logs are public. Steps print counts, statuses and fixed
 # kinds only; there is no artifact, no step summary and no `set -x`.
-# SECRETS: the provider keys are repository secrets (founder 2026-12-03) and appear in the pull
-# step's env only; the store's writer token (environment `market-data`, main only) appears in
+# SECRETS: the provider keys are repository secrets (founder 2026-12-03) and appear here in the
+# pull step's env only (the weekly refresh passes them by name, because a call must); the store's writer token (environment `market-data`, main only) appears in
 # the clone and commit steps only. The collector never runs git.
 # NO MANUAL TRIGGER: CC never dispatches a collection (decision A-5); store writes happen only
 # on schedule from main, or from the weekly refresh's scheduled call (its `etf` job).
@@ -58,6 +58,9 @@ on:
       eligible:
         description: 'true when a provider window was eligible'
         value: ${{ jobs.collect.outputs.eligible }}
+      health:
+        description: 'failure when too few pulls came before the cutoff (skipped: no new summary)'
+        value: ${{ jobs.collect.outputs.health }}
 
 permissions:
   contents: read
@@ -84,6 +87,7 @@ jobs:
       summary_path: ${{ steps.report.outputs.summary_path }}
       ledger_commit: ${{ steps.report.outputs.ledger_commit }}
       eligible: ${{ steps.report.outputs.eligible }}
+      health: ${{ steps.health.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -247,6 +251,7 @@ jobs:
           echo "ETF collection: $status (mode $MODE, summary ${SUMMARY_PATH:-none})"
 
       - name: Health of the week's collection
+        id: health
         if: always() && steps.publish.outcome == 'success' && steps.summary.outputs.path != ''
         env:
           SUMMARY_PATH: ${{ steps.summary.outputs.path }}

@@ -46,6 +46,7 @@ type Step = {
 };
 type Job = {
   steps: Step[];
+  outputs?: Record<string, string>;
   environment?: string;
   concurrency?: { group: string; 'cancel-in-progress': boolean; queue?: string };
   'timeout-minutes'?: number;
@@ -130,12 +131,27 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
       ['CRYPTOETF_API_KEY', { required: true }],
       ['SOSOVALUE_API_KEY', { required: true }],
     ]);
-    expect(Object.keys(call.outputs).sort()).toEqual([
-      'eligible',
-      'ledger_commit',
-      'status',
-      'summary_path',
-    ]);
+    // each output from its own source: a swapped one would be told wrongly in the refresh PR
+    expect(
+      Object.fromEntries(
+        Object.entries(call.outputs).map(([k, v]) => [k, (v as { value: string }).value])
+      )
+    ).toEqual(
+      Object.fromEntries(
+        ['status', 'summary_path', 'ledger_commit', 'eligible', 'health'].map((k) => [
+          k,
+          `\${{ jobs.collect.outputs.${k} }}`,
+        ])
+      )
+    );
+    expect(JOB.outputs).toEqual({
+      status: '${{ steps.report.outputs.status }}',
+      summary_path: '${{ steps.report.outputs.summary_path }}',
+      ledger_commit: '${{ steps.report.outputs.ledger_commit }}',
+      eligible: '${{ steps.report.outputs.eligible }}',
+      health: '${{ steps.health.outcome }}',
+    });
+    expect(step("Health of the week's collection").id).toBe('health');
   });
 
   it('should read the main-only environment, one run at a time, with read-only repository access', () => {
