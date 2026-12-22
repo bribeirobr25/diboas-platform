@@ -223,7 +223,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
     {
       score: t(
         'dashboard.coverageNote',
-        'Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.'
+        'Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows) while we check its data. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.'
       ),
       pause: t(
         'dashboard.chartPauseNote',
