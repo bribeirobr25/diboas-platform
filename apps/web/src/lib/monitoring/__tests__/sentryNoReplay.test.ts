@@ -158,15 +158,24 @@ const configFiles = () =>
     )
     .map((f) => join(WEB, f));
 
+/** Line numbers of every forbidden name outside comments. */
+const mentionLines = (text: string, file: string): number[] => {
+  // Parsing every web source timed out at 5 s on CI (2026-12-22). `stripComments` only turns
+  // comment characters into spaces, so a name it leaves is in the raw text too: skip the rest.
+  if (!FORBIDDEN.test(text)) return [];
+  return stripComments(text, file)
+    .split('\n')
+    .flatMap((line, i) => (FORBIDDEN.test(line) ? [i + 1] : []));
+};
+
 /** `file:line` of every forbidden name outside comments. */
 const replayMentions = (files: string[]): string[] =>
   files.flatMap((f) =>
-    stripComments(readFileSync(f, 'utf8'), f)
-      .split('\n')
-      .flatMap((line, i) => (FORBIDDEN.test(line) ? [`${f.slice(WEB.length + 1)}:${i + 1}`] : []))
+    mentionLines(readFileSync(f, 'utf8'), f).map((n) => `${f.slice(WEB.length + 1)}:${n}`)
   );
 
-describe('WITHDRAW-1 · Sentry: no session replay in the source', () => {
+/* A whole-tree source scan: its own timeout under coverage (COV-1), like the other scans. */
+describe('WITHDRAW-1 · Sentry: no session replay in the source', { timeout: 30_000 }, () => {
   it('should walk the whole web source and its configs (the walk is not empty)', () => {
     expect(walk(join(WEB, 'src')).length).toBeGreaterThan(500);
     expect(
@@ -196,5 +205,12 @@ describe('WITHDRAW-1 · Sentry: no session replay in the source', () => {
     expect(stripComments('// Sentry.replayIntegration()\nconst a = 1;', 'x.ts')).not.toMatch(
       FORBIDDEN
     );
+  });
+
+  it('should report a name in code and not in a comment when one file holds both', () => {
+    const both = '// Sentry.replayIntegration()\n/* getReplay */ const r = Sentry.getReplay();\n';
+    expect(mentionLines(both, 'x.ts')).toEqual([2]);
+    expect(mentionLines('/** getReplay */\nconst a = 1; // getReplay\n', 'x.ts')).toEqual([]);
+    expect(mentionLines('const a = 1;\n', 'x.ts')).toEqual([]);
   });
 });
