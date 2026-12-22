@@ -40,21 +40,21 @@ const FALLBACKS: Record<
     active: 'Softening',
     inactive: 'Firm',
     explainer:
-      'The broad dollar index tracks the US dollar against major currencies. A softer dollar tends to loosen global financial conditions; a firm one keeps them tight.',
+      "This measure follows the US dollar against the world's main currencies (the broad dollar index). When the dollar softens, money around the world tends to get easier to come by; when it stays firm, money stays tight.",
   },
   rates: {
     title: 'Rates',
     active: 'Easing',
     inactive: 'Firm',
     explainer:
-      'The US 10-year Treasury yield is the anchor price of money. Easing yields lower the bar for other assets; firm yields raise it.',
+      'This is the rate the US government pays on money it borrows for 10 years (the 10-year Treasury yield): the base price of money. When it eases, other investments have a lower bar to clear; when it holds firm, the bar goes up.',
   },
   liquidity: {
     title: 'Liquidity',
     active: 'Expanding',
     inactive: 'Contracting',
     explainer:
-      'M2 measures the broad money supply. Expanding liquidity is a supportive backdrop; contraction withdraws it.',
+      'This is the total amount of money circulating in the US economy (M2). When it grows, the markets have a supportive backdrop; when it shrinks, that support is withdrawn.',
   },
 };
 

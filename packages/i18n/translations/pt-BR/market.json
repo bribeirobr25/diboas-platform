@@ -19,9 +19,9 @@
     },
     "lowReason": {
       "lead": "Por que a confiança está baixa:",
-      "etf": "o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não tem uma semana completa de dados desde {date}. Nós pausamos esse medidor: ele vale zero pontos, então não altera a pontuação em si.",
-      "staleOne": "{sources} não mandou a atualização no prazo, então esta leitura usa dados mais antigos que o normal.",
-      "staleOther": "{sources} não mandaram as atualizações no prazo, então esta leitura usa dados mais antigos que o normal.",
+      "etf": "o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não tem uma semana completa de dados desde {date}. Nós pausamos esse medidor: ele vale zero pontos, então não altera a nota em si.",
+      "staleOne": "{sources} não foi atualizado no prazo, então esta leitura usa dados mais antigos que o normal.",
+      "staleOther": "{sources} não foram atualizados no prazo, então esta leitura usa dados mais antigos que o normal.",
       "unavailable": "{count} das nossas fontes de dados não estão respondendo no momento, então esta leitura olha para menos medidores que o normal."
     },
     "regimeLabels": {
@@ -33,7 +33,7 @@
     },
     "signalsSectionTitle": "Grupos de sinais",
     "historicalTitle": "Score ao longo do tempo",
-    "historicalLead": "Como o cenário esteve, semana a semana, desde que começamos a publicar esta leitura.",
+    "historicalLead": "Como a nota andou, semana a semana, desde que começamos a publicar esta leitura.",
     "historicalAriaLabel": "Pontuação do ambiente macro em cada semana desde que o framework entrou no ar",
     "historicalTableDate": "Data",
     "historicalTableScore": "Score",
@@ -56,8 +56,8 @@
       "btcEtf": "Fluxos de ETFs de Bitcoin"
     },
     "memoToggle": "Ler o memorando completo da semana",
-    "coverageNote": "Menos medidores que o normal: pausamos o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Os {points} pontos dele não contam, e a pontuação continua sendo lida sobre {max}. Se a pontuação mudar por causa disso, é uma mudança nos nossos dados, não um movimento do mercado.",
-    "chartCoverageNote": "A partir de {date}, as pontuações deixam de fora o medidor de fluxos dos fundos, que está pausado. Uma mudança nesse ponto pode misturar duas coisas: a saída dos pontos dele e os movimentos dos outros medidores.",
+    "coverageNote": "Menos medidores que o normal: pausamos o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Os {points} pontos dele não contam, e a nota continua sendo lida sobre {max}. Se a nota mudar por causa disso, é uma mudança nos nossos dados, não um movimento do mercado.",
+    "chartCoverageNote": "A partir de {date}, as notas deixam de fora o medidor de fluxos dos fundos, que está pausado. Uma mudança nesse ponto pode misturar duas coisas: a saída dos pontos dele e os movimentos dos outros medidores.",
     "dataSource": "Todos os dados vêm do diBoaS Analytics."
   },
   "cta": {
@@ -70,7 +70,7 @@
   },
   "fallback": {
     "outageTitle": "Dados ao vivo temporariamente indisponíveis",
-    "outageBody": "Estamos reconectando com as nossas fontes de dados. As leituras anteriores continuam aqui.",
+    "outageBody": "Estamos reconectando com as nossas fontes de dados. As leituras anteriores estão guardadas.",
     "partialOutageTitle": "Algumas fontes de dados estão atrasadas",
     "partialOutageBody": "A maioria dos medidores está em dia. Uma ou mais das nossas fontes estão atrasadas, então a confiança pode estar mais baixa que o normal."
   },

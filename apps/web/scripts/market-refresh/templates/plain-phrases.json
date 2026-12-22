@@ -67,9 +67,9 @@
       },
       "INACTIVE": {
         "en": "whether the dollar turns soft",
-        "pt-BR": "se o dólar enfraquece",
-        "es": "si el dólar se debilita",
-        "de": "ob der Dollar schwächer wird"
+        "pt-BR": "se o dólar fica fraco",
+        "es": "si el dólar pasa a estar débil",
+        "de": "ob der Dollar schwach wird"
       }
     },
     "MAC-02": {
@@ -82,7 +82,7 @@
       "INACTIVE": {
         "en": "whether the cost of money falls below its average",
         "pt-BR": "se o custo do dinheiro cai abaixo da sua média",
-        "es": "si el precio del dinero baja de su media",
+        "es": "si el precio del dinero cae por debajo de su media",
         "de": "ob der Preis des Geldes unter seinen Durchschnitt fällt"
       }
     },

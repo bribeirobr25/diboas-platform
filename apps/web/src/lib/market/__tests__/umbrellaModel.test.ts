@@ -192,7 +192,7 @@ describe('state cards (backdrop)', () => {
     'the cost of money not (2 of 3 points).';
   const REAL_LEAD =
     'Money conditions are mixed: the dollar and the money in circulation helping, ' +
-    'the cost of money not. The dollar is still soft: below its 20-week average and losing strength.';
+    'the cost of money not. The dollar is soft: below its 20-week average, with a weak strength reading.';
 
   const withCopy = (summary?: string, lead?: string) => {
     const data = macroData(['ACTIVE', 'INACTIVE', 'ACTIVE']);

@@ -69,6 +69,22 @@ describe('watching phrases are keyed by (signal x state)', () => {
 });
 
 describe('the ACTIVE phrasing cannot presuppose the condition is absent', () => {
+  // The rule stated positively (5.1133): a list of turn words went blind when the phrases were
+  // reworded, a persistence word cannot. ACTIVE says the condition stays; INACTIVE never does.
+  const PERSISTS: Record<string, RegExp> = {
+    en: /\b(?:stays|keeps)\b/i,
+    'pt-BR': /\b(?:continua|se mantém)(?![\p{L}])/iu,
+    es: /\b(?:sigue|se mantiene|continúa)(?![\p{L}])/iu,
+    de: /\b(?:bleibt|weiter)\b/i,
+  };
+
+  it.each(SIGNALS)('%s should say "stays" when ACTIVE and never when INACTIVE', (id) => {
+    for (const l of LOCALES) {
+      expect(PHRASES[id].ACTIVE[l], `${id}/${l} ACTIVE`).toMatch(PERSISTS[l]);
+      expect(PHRASES[id].INACTIVE[l], `${id}/${l} INACTIVE`).not.toMatch(PERSISTS[l]);
+    }
+  });
+
   // The words that made the live sentence self-contradicting: each implies the
   // supportive condition has NOT happened yet. They belong only to INACTIVE.
   const TURN_WORDS: Record<string, RegExp> = {

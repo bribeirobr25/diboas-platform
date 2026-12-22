@@ -1,7 +1,8 @@
 /**
  * PLAIN-VOICE-1: the generated /market sentences and the fixed page text keep the plain voice
- * (5.1133), and a rewording never drops a value, adds a figure or changes what a sentence says
- * a signal does to the score.
+ * (5.1133), and no sentence changes without its pin changing too. The pin holds the values, the
+ * figures and a hash of the whole text, so a swapped "above" and "below" fails like a lost value.
+ * Change a pin only for approved text: the failure prints the new one.
  *
  * Every assertion is about a RULE. Nothing here reads the week's data: the weekly run rewrites
  * those files, and a test that reads them would gate a release on whatever the week produced.
@@ -11,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  composeStateDepth,
   composeStateLead,
   STATE_BEAT_ORDER,
 } from '../../../../scripts/market-refresh/lib/state-lead.mjs';
@@ -18,6 +20,7 @@ import {
   composePlainSummary,
   renderWeeklyOpener,
 } from '../../../../scripts/market-refresh/lib/plain-summary.mjs';
+import { renderTemplate } from '../../../../scripts/market-refresh/lib/signal-slots.mjs';
 import { ETF01_WEIGHT } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 import { MARKET_VIEWS, MM2_SCORE_FRAGMENT } from '../viewRegistry';
 import { umbrellaCardModel } from '../umbrellaModel';
@@ -25,6 +28,7 @@ import BASELINE from './fixtures/plainVoiceBaseline.json';
 import {
   figuresOf,
   LOCALES,
+  PAGE_KEYS,
   pageStrings,
   ROOT,
   scoreEffects,
@@ -84,15 +88,16 @@ describe('PLAIN-VOICE-1 · what a rewording may not change', () => {
 
   it('should cover exactly the pinned strings, so none is added or lost unseen', () => {
     expect(TEMPLATES.length).toBeGreaterThan(500);
+    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(22);
     expect([...new Set(ALL.map((s) => s.key))].sort()).toEqual(Object.keys(strings).sort());
     for (const key of Object.keys(strings)) {
       expect(ALL.filter((s) => s.key === key).map((s) => s.locale)).toEqual([...LOCALES]);
     }
   });
 
-  it('should keep the values and the written figures of every string, in every language', () => {
+  it('should keep every string as pinned: its values, its figures and its exact words', () => {
     const drift = ALL.map((s) => {
-      const now = `${slotsOf(s.text).join(',')}|${figuresOf(s.text, s.locale).join(',')}`;
+      const now = `${slotsOf(s.text).join(',')}|${figuresOf(s.text, s.locale).join(',')}|${shortHash(s.text)}`;
       const pinned = strings[s.key]?.[s.locale];
       return now === pinned ? null : `${label(s)}: pinned "${pinned}", now "${now}"`;
     }).filter(Boolean);
@@ -147,8 +152,8 @@ describe('PLAIN-VOICE-1 · wording', () => {
       ...VOICE.allLocales.map((t) => shortHash(`*|${t.term}`)),
       ...VOICE.raw.map((t) => shortHash(`raw|${t.pattern}|${t.flags}`)),
     ]);
-    expect(BASELINE.termPins.length).toBeGreaterThan(160);
-    expect(BASELINE.termPins.filter((pin) => !now.has(pin))).toEqual([]);
+    expect(BASELINE.termPins.length).toBeGreaterThanOrEqual(166);
+    expect([...now].sort()).toEqual([...BASELINE.termPins].sort());
   });
 
   it('should carry no banned term, dash or emoji in any language', () => {
@@ -187,8 +192,14 @@ const THIS_WEEK: Record<Locale, RegExp> = {
   en: /this week/i,
   'pt-BR': /(?:n?esta) semana/i,
   es: /esta semana/i,
-  de: /diese Woche/i,
+  de: /diese[rn]? Woche/i,
 };
+
+/**
+ * The longest composed paragraphs seen in the browser at 375 and 1440 px, in characters. Not a
+ * pixel measure: past these lengths, look at the page again before raising the number.
+ */
+const VIEWED = { calm: 700, lead: 580, depth: 640 };
 
 function expectWellFormed(text: string, context: string) {
   expect(text, context).not.toMatch(/[{}\u2014]| {2}|undefined|\( ?\)|\.\./);
@@ -249,6 +260,7 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
             );
             const context = `${regimeCode} ${rotation} ${keys.join('+')} ${id}/${other}`;
             expectWellFormed(text, context);
+            expect(text.length, context).toBeLessThanOrEqual(VIEWED.calm);
             const card = umbrellaCardModel(bitcoin, {
               regime: {
                 regime_code: regimeCode,
@@ -276,10 +288,43 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   const byId = (states: string[]) =>
     Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i] }]));
 
+  it('should say "this week" only where a sentence reports a move of the week', () => {
+    const says = TEMPLATES.filter((s) => THIS_WEEK[s.locale].test(s.text)).map((s) => s.key);
+    expect(says.length).toBeGreaterThan(0);
+    for (const key of says)
+      expect(key).toMatch(/^(?:weekly-openers|state-beats\.json:beat\..*\.moved)/);
+  });
+
+  it.each(LOCALES)('should read whole in %s in the depth, for every state and move', (locale) => {
+    const values = { gapPct: -12.34, close: 1234.56, ema20: 1234.56 };
+    const slots = Object.fromEntries(
+      TEMPLATES.flatMap((s) => slotsOf(s.text)).map((name) => [name, '1.234,56'])
+    );
+    for (const now of combos) {
+      for (const before of [null, ...combos]) {
+        const withValues = Object.fromEntries(
+          Object.entries(byId(now)).map(([id, s]) => [id, { ...s, values }])
+        );
+        const text = composeStateDepth(
+          { byId: withValues },
+          stateTpl,
+          locale,
+          before ? byId(before) : null,
+          (_id: string, _locale: string, template: string) =>
+            renderTemplate(template, slots, 'depth')
+        );
+        const context = `${locale} ${before} -> ${now}: "${text}"`;
+        expectWellFormed(text, context);
+        expect(text, context).not.toMatch(MM2_SCORE_FRAGMENT);
+        expect(text.length, context).toBeLessThanOrEqual(VIEWED.depth);
+      }
+    }
+  });
+
   it('should name no score or points in any Backdrop string (MM-2)', () => {
     const SCORE_WORD =
-      /(?<!\p{L})(?:scores?|points?(?! the same way)|nota|pontos?|puntuación|puntos?|Wert|Punkte?n?)(?!\p{L})/iu;
-    const strings = TEMPLATES.filter((s) => s.key.startsWith('state-beats.json:'));
+      /(?<!\p{L})(?:scores?|points?(?! the same way)|notas?|pontos?|pontuaç(?:ão|ões)|puntuaci(?:ón|ones)|puntaje|calificación|puntos?|Wert|Wertung|Punkte?n?|Punktzahl|Punktestand)(?!\p{L})/iu;
+    const strings = ALL.filter((s) => /^(?:state-beats|market-backdrop)\.json:/.test(s.key));
     expect(strings.filter((s) => s.key.includes(':read.'))).toHaveLength(24);
     for (const s of strings) expect(s.text, label(s)).not.toMatch(SCORE_WORD);
     // Control: the scored sentences do name it, in every language.
@@ -302,6 +347,11 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           const context = `${locale} ${before} -> ${now} weekly=${weekly}`;
           expectWellFormed(text, context);
           expect(text, context).not.toMatch(MM2_SCORE_FRAGMENT);
+          expect(text.length, context).toBeLessThanOrEqual(VIEWED.lead);
+          // The /market card shows the first sentence alone.
+          const card = /^.*?[.!?](?=\s|$)/.exec(text)![0];
+          expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(35);
+          expect(card, context).toMatch(/\p{Ll}{2}\.$/u);
           const moved = weekly && before !== null && before.some((s, i) => s !== now[i]);
           expect(THIS_WEEK[locale].test(text), `${context}: "${text}"`).toBe(moved);
         }

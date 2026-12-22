@@ -170,12 +170,12 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
     outageTitle: t('fallback.outageTitle', 'Live data is temporarily unavailable'),
     outageBody: t(
       'fallback.outageBody',
-      'We are reconnecting to our data sources. Past readings are still here.'
+      'We are reconnecting to our data sources. Past readings are kept.'
     ),
     partialOutageTitle: t('fallback.partialOutageTitle', 'Some data sources are delayed'),
     partialOutageBody: t(
       'fallback.partialOutageBody',
-      'Most measures are up to date. One or more of our sources is running late, so confidence may be lower than usual.'
+      'Most measures are up to date. One or more of our sources are running late, so confidence may be lower than usual.'
     ),
   };
 
@@ -200,11 +200,11 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
       ),
       staleOne: t(
         'dashboard.lowReason.staleOne',
-        '{sources} did not send its update on time, so this reading uses older data than usual.'
+        '{sources} has not been updated on time, so this reading uses older data than usual.'
       ),
       staleOther: t(
         'dashboard.lowReason.staleOther',
-        '{sources} did not send their updates on time, so this reading uses older data than usual.'
+        '{sources} have not been updated on time, so this reading uses older data than usual.'
       ),
       unavailable: t(
         'dashboard.lowReason.unavailable',
@@ -434,7 +434,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                   <h2 className={styles.h2}>
                     {t(
                       'dashboard.historicalLead',
-                      'How the backdrop has looked, week by week, since we started publishing this reading.'
+                      'How the score has moved, week by week, since we started publishing this reading.'
                     )}
                   </h2>
                 </div>

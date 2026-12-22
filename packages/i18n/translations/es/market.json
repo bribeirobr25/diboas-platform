@@ -20,8 +20,8 @@
     "lowReason": {
       "lead": "Por qué la confianza es baja:",
       "etf": "el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no tiene una semana completa de datos desde el {date}. Lo hemos pausado: cuenta cero puntos, así que no cambia la puntuación en sí.",
-      "staleOne": "{sources} no ha enviado su actualización a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
-      "staleOther": "{sources} no han enviado sus actualizaciones a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
+      "staleOne": "{sources} no se ha actualizado a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
+      "staleOther": "{sources} no se han actualizado a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
       "unavailable": "{count} de nuestras fuentes de datos no responden ahora, así que esta lectura mira menos indicadores de lo habitual."
     },
     "regimeLabels": {
@@ -33,7 +33,7 @@
     },
     "signalsSectionTitle": "Grupos de señales",
     "historicalTitle": "Score a lo largo del tiempo",
-    "historicalLead": "Cómo ha estado el panorama, semana a semana, desde que empezamos a publicar esta lectura.",
+    "historicalLead": "Cómo se ha movido la puntuación, semana a semana, desde que empezamos a publicar esta lectura.",
     "historicalAriaLabel": "Puntuación del entorno macro en cada semana desde que el framework entró en funcionamiento",
     "historicalTableDate": "Fecha",
     "historicalTableScore": "Score",
@@ -70,7 +70,7 @@
   },
   "fallback": {
     "outageTitle": "Datos en vivo temporalmente no disponibles",
-    "outageBody": "Estamos volviendo a conectar con nuestras fuentes de datos. Las lecturas anteriores siguen aquí.",
+    "outageBody": "Estamos volviendo a conectar con nuestras fuentes de datos. Las lecturas anteriores están guardadas.",
     "partialOutageTitle": "Algunas fuentes de datos están retrasadas",
     "partialOutageBody": "La mayoría de los indicadores están al día. Una o más de nuestras fuentes van con retraso, así que la confianza puede ser menor de lo habitual."
   },

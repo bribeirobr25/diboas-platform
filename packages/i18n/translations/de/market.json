@@ -20,8 +20,8 @@
     "lowReason": {
       "lead": "Warum die Konfidenz niedrig ist:",
       "etf": "Für die Kennzahl, die das Geld verfolgt, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), gibt es seit dem {date} keine vollständige Woche an Daten. Wir haben sie pausiert: Sie zählt null Punkte und verändert den Wert selbst also nicht.",
-      "staleOne": "{sources} hat das Update nicht rechtzeitig geliefert, diese Einschätzung beruht also auf älteren Daten als sonst.",
-      "staleOther": "{sources} haben ihre Updates nicht rechtzeitig geliefert, diese Einschätzung beruht also auf älteren Daten als sonst.",
+      "staleOne": "{sources} wurde nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
+      "staleOther": "{sources} wurden nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "unavailable": "{count} unserer Datenquellen antworten gerade nicht, diese Einschätzung schaut also auf weniger Kennzahlen als sonst."
     },
     "regimeLabels": {
@@ -33,7 +33,7 @@
     },
     "signalsSectionTitle": "Signalgruppen",
     "historicalTitle": "Score im Zeitverlauf",
-    "historicalLead": "Wie das Umfeld aussah, Woche für Woche, seit wir diese Einschätzung veröffentlichen.",
+    "historicalLead": "Wie sich der Wert bewegt hat, Woche für Woche, seit wir diese Einschätzung veröffentlichen.",
     "historicalAriaLabel": "Makro-Umfeld-Bewertung für jede Woche, seit das Framework live ist",
     "historicalTableDate": "Datum",
     "historicalTableScore": "Score",
@@ -70,7 +70,7 @@
   },
   "fallback": {
     "outageTitle": "Live-Daten vorübergehend nicht verfügbar",
-    "outageBody": "Wir stellen die Verbindung zu unseren Datenquellen wieder her. Frühere Einschätzungen findest du weiter hier.",
+    "outageBody": "Wir stellen die Verbindung zu unseren Datenquellen wieder her. Frühere Einschätzungen bleiben gespeichert.",
     "partialOutageTitle": "Einige Datenquellen sind verzögert",
     "partialOutageBody": "Die meisten Kennzahlen sind aktuell. Eine oder mehrere unserer Quellen hängen hinterher, die Konfidenz kann also niedriger sein als gewohnt."
   },

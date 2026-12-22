@@ -31,16 +31,16 @@
     "de": "Der Wert ist diese Woche von {prior} auf {score} von {max} gefallen; damit kommt die Einordnung auf eine niedrigere Stufe."
   },
   "suspensionStart": {
-    "en": "From this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points no longer count: that is a change in our data, not in the market.",
+    "en": "With this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points no longer count: that is a change in our data, not in the market.",
     "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Os {points} pontos dele deixam de contar: é uma mudança nos nossos dados, não no mercado.",
     "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. Sus {points} puntos dejan de contar: es un cambio en nuestros datos, no en el mercado.",
-    "de": "Ab diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht mehr: Das ist eine Änderung in unseren Daten, nicht im Markt."
+    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht mehr: Das ist eine Änderung in unseren Daten, nicht im Markt."
   },
   "suspensionStartNoPoints": {
-    "en": "From this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. It was adding no points, so this does not move the score.",
+    "en": "With this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. It was adding no points, so this does not move the score.",
     "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Ele não somava pontos, então isso não muda a nota.",
     "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. No sumaba puntos, así que esto no cambia la puntuación.",
-    "de": "Ab diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Sie brachte keine Punkte, daher ändert das den Wert nicht."
+    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Sie brachte keine Punkte, daher ändert das den Wert nicht."
   },
   "othersHeld": {
     "en": "Counting only the other measures, the score is unchanged at {score} of {max}.",

@@ -94,7 +94,7 @@ apps/web/data/market/shared/
   product-disclaimer.json     # Educational-framing disclaimer text (legal-driven; rare edits)
 ```
 
-**State-grammar copy (`/market/backdrop`, 2026-08-24).** The backdrop lead is NOT `groups[].summary` (that one keeps its "(N of M points)" for the scored Bitcoin view). It is generated separately into `groups[macro_environment].state_view` from `apps/web/scripts/market-refresh/templates/state-beats.json`. **The beats report CHANGE, not level:** each condition selects a `moved*` or `hold*` variant by comparing its state to the PREVIOUS RUN DAY in `run-archive.jsonl`, and falls back to `hold` when there is no prior run. Never rewrite a beat to describe a level ("the dollar has slipped below its trend") — it would imply a recency the data does not have, every week. Never add a duration ("for six weeks"): the archive starts 2026-07-11, so any duration is a floor. Editorial overrides work here too, keyed `stateView.lead.<locale>` / `stateView.depth.<locale>`.
+**State-grammar copy (`/market/backdrop`, 2026-08-24).** The backdrop lead is NOT `groups[].summary` (that one keeps its "(N of M points)" for the scored Bitcoin view). It is generated separately into `groups[macro_environment].state_view` from `apps/web/scripts/market-refresh/templates/state-beats.json`. **The beats report CHANGE, not level:** each condition selects a `moved*` or `hold*` variant by comparing its state to the PREVIOUS RUN DAY in `run-archive.jsonl`, and falls back to `hold` when there is no prior run. Never rewrite a beat to describe a level ("the dollar has slipped below its trend") — it would imply a recency the data does not have, every week. Never add a duration ("for six weeks"): the archive starts 2026-07-11, so any duration is a floor. Editorial overrides work here too, keyed `stateView.lead.<locale>` / `stateView.depth.<locale>`, and `stateView.read.<signal id>.<locale>` for the sentence in a condition row (since 5.1133 a `signal.<id>.<locale>` override corrects the Bitcoin card only).
 
 **Reproducible compute helper:** `apps/web/scripts/data-fetchers/compute-regime.mjs` is the engineering-owned, doc-02-conformant compute path for the 11-signal registry. It pulls the underlying data (FRED, Yahoo, in-repo BTC monthlies), applies the strict-Friday weekly resampling convention (locked — never use intra-week values as "the latest weekly close"), enforces the §5.1 confirmed-candle rule on BTC monthly signals, and prints per-signal state + group totals + score. Run it before every refresh and copy the resulting state/points into `regime.json` + `signals.json`. ETF-01 is now auto-derived by the P4 pipeline from the Polygon shares-outstanding ledger (`apps/web/scripts/market-refresh/lib/etf-flows.mjs`), NOT a manual feed — it warms up over 5 weekly snapshots and stays UNAVAILABLE (not weak) until then. **Since 2026-10-19 ETF-01 is suspended** (UNAVAILABLE, 0 points) until an explicit founder decision; see §8 "ETF-01 suspension". **Preferred path: run the full pipeline `apps/web/scripts/market-refresh/run.mjs` + `generate.mjs`, not this CLI-copy step** — the CLI remains for a quick manual score check only, and since 2026-10-18 it applies the pipeline's quality checks first and refuses data that fails them.
 
@@ -403,9 +403,10 @@ Default to the more conservative §10.1 path when in doubt — overclaiming "con
 
 **Changing a generated sentence.** The wording lives in `apps/web/scripts/market-refresh/templates/` (and the
 fixed page text in the `market*` translation files) in a plain voice: plain words first, a technical name once,
-in parentheses. `PLAIN-VOICE-1` refuses a rewording that drops a value or a figure, changes what a signal adds to
-the score, or uses a term from `config/market-voice-terms.json`. Change all four languages together, from
-approved text, then run `generate.mjs`.
+in parentheses. `PLAIN-VOICE-1` pins every string by hash, so any edit fails until its pin in
+`plainVoiceBaseline.json` changes too: change both only for approved text, in all four languages, then run
+`generate.mjs`. It also refuses a term from `config/market-voice-terms.json`. It cannot tell whether an approved
+sentence is true in every state: check each new one against the rule in `regime-engine.mjs`.
 
 **Memo rule while suspended.** The hand-written memo (`summary.<locale>.{detailed,short,key_*}`) must:
 

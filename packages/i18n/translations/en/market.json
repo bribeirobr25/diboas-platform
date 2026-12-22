@@ -20,8 +20,8 @@
     "lowReason": {
       "lead": "Why confidence is low:",
       "etf": "the measure that follows money going into and out of the big Bitcoin funds (ETF flows) has had no complete week of data since {date}. We have paused it: it counts for zero points, so it does not change the score itself.",
-      "staleOne": "{sources} did not send its update on time, so this reading uses older data than usual.",
-      "staleOther": "{sources} did not send their updates on time, so this reading uses older data than usual.",
+      "staleOne": "{sources} has not been updated on time, so this reading uses older data than usual.",
+      "staleOther": "{sources} have not been updated on time, so this reading uses older data than usual.",
       "unavailable": "{count} of our data sources are not answering right now, so this reading looks at fewer measures than usual."
     },
     "regimeLabels": {
@@ -33,7 +33,7 @@
     },
     "signalsSectionTitle": "Signal groups",
     "historicalTitle": "Score over time",
-    "historicalLead": "How the backdrop has looked, week by week, since we started publishing this reading.",
+    "historicalLead": "How the score has moved, week by week, since we started publishing this reading.",
     "historicalAriaLabel": "Macro environment score for each week since the framework went live",
     "historicalTableDate": "Date",
     "historicalTableScore": "Score",
@@ -70,9 +70,9 @@
   },
   "fallback": {
     "outageTitle": "Live data is temporarily unavailable",
-    "outageBody": "We are reconnecting to our data sources. Past readings are still here.",
+    "outageBody": "We are reconnecting to our data sources. Past readings are kept.",
     "partialOutageTitle": "Some data sources are delayed",
-    "partialOutageBody": "Most measures are up to date. One or more of our sources is running late, so confidence may be lower than usual."
+    "partialOutageBody": "Most measures are up to date. One or more of our sources are running late, so confidence may be lower than usual."
   },
   "disclaimer": {
     "host": {

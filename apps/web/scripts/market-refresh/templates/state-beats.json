@@ -29,47 +29,47 @@
   "beat": {
     "MAC-01": {
       "movedSupportive": {
-        "en": "The dollar turned soft this week: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar ficou fraco nesta semana: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar se debilitó esta semana: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist diese Woche schwach geworden: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar turned soft this week: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar ficou fraco nesta semana: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar se debilitó esta semana: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist diese Woche schwach geworden: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "movedRestrictive": {
-        "en": "The dollar stopped being soft this week. Our test for soft: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar deixou de estar fraco nesta semana. Nosso critério de dólar fraco: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar dejó de estar débil esta semana. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist diese Woche nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar stopped being soft this week. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar deixou de estar fraco nesta semana. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar dejó de estar débil esta semana. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist diese Woche nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "holdSupportive": {
-        "en": "The dollar is soft: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar está fraco: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar está débil: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist schwach: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar is soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "holdRestrictive": {
-        "en": "The dollar is not soft. Our test for soft: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar não está fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist nicht schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar is not soft. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar não está fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist nicht schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "nowSupportive": {
-        "en": "The dollar is now soft: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar agora está fraco: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar ahora está débil: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist jetzt schwach: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar is now soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar agora está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar ahora está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist jetzt schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "nowRestrictive": {
-        "en": "The dollar is now no longer soft. Our test for soft: below its 20-week average and losing strength.",
-        "pt-BR": "O dólar agora não está mais fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e perdendo força.",
-        "es": "El dólar ahora ya no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y perdiendo fuerza.",
-        "de": "Der Dollar ist jetzt nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit nachlassender Kraft."
+        "en": "The dollar is now no longer soft. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar agora não está mais fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar ahora ya no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist jetzt nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       }
     },
     "MAC-02": {
       "movedSupportive": {
         "en": "The cost of money fell below its 20-week average this week.",
         "pt-BR": "O custo do dinheiro caiu abaixo da média de 20 semanas nesta semana.",
-        "es": "El precio del dinero bajó de su media de 20 semanas esta semana.",
+        "es": "El precio del dinero cayó por debajo de su media de 20 semanas esta semana.",
         "de": "Der Preis des Geldes ist diese Woche unter seinen 20-Wochen-Durchschnitt gefallen."
       },
       "movedRestrictive": {
@@ -171,25 +171,25 @@
     },
     "MAC-02": {
       "supportive": {
-        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, below its average of {ema20Precise}%.",
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, below its 20-week average of {ema20Precise}%.",
         "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}%, abaixo da média de 20 semanas ({ema20Precise}%).",
         "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}%, por debajo de su media de 20 semanas ({ema20Precise}%).",
         "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}%, unter dem 20-Wochen-Durchschnitt ({ema20Precise}%)."
       },
       "restrictive": {
-        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, above its average of {ema20Precise}%.",
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, above its 20-week average of {ema20Precise}%.",
         "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}%, acima da média de 20 semanas ({ema20Precise}%).",
         "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}%, por encima de su media de 20 semanas ({ema20Precise}%).",
         "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}%, über dem 20-Wochen-Durchschnitt ({ema20Precise}%)."
       },
       "freshSupportive": {
-        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed below its average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed below its 20-week average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
         "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}% e cruzou para baixo da média de 20 semanas ({ema20Precise}%); uma semana antes estava em {priorClosePrecise}%.",
         "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}% y ha cruzado por debajo de su media de 20 semanas ({ema20Precise}%); una semana antes estaba en {priorClosePrecise}%.",
         "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}% und hat den 20-Wochen-Durchschnitt ({ema20Precise}%) unterschritten; eine Woche zuvor waren es {priorClosePrecise}%."
       },
       "freshRestrictive": {
-        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed above its average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed above its 20-week average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
         "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}% e cruzou para cima da média de 20 semanas ({ema20Precise}%); uma semana antes estava em {priorClosePrecise}%.",
         "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}% y ha cruzado por encima de su media de 20 semanas ({ema20Precise}%); una semana antes estaba en {priorClosePrecise}%.",
         "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}% und hat den 20-Wochen-Durchschnitt ({ema20Precise}%) überschritten; eine Woche zuvor waren es {priorClosePrecise}%."
@@ -225,16 +225,16 @@
   "read": {
     "MAC-01": {
       "ACTIVE": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) is at {close}, below its 20-week average of {ema20} and losing strength (its strength reading, RSI, is {rsi}).",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {close}, abaixo da sua média de 20 semanas ({ema20}) e perdendo força (o medidor de força, RSI, está em {rsi}).",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {close}, por debajo de su media de 20 semanas ({ema20}) y perdiendo fuerza (su indicador de fuerza, RSI, está en {rsi}).",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {close}, unter seinem 20-Wochen-Durchschnitt von {ema20}, und verliert an Kraft (sein Kraft-Messwert, RSI, liegt bei {rsi})."
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}, below its 20-week average of {ema20Precise}, with a weak strength reading (RSI) of {rsi}.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}, abaixo da sua média de 20 semanas ({ema20Precise}), com o medidor de força (RSI) fraco, em {rsi}.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}, por debajo de su media de 20 semanas ({ema20Precise}), con un indicador de fuerza (RSI) débil, en {rsi}.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem schwachen Kraft-Messwert (RSI) von {rsi}."
       },
       "INACTIVE": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) is at {close}; its 20-week average is {ema20} and its strength reading (RSI) is {rsi}.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {close}; a sua média de 20 semanas é {ema20} e o medidor de força (RSI) está em {rsi}.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {close}; su media de 20 semanas es {ema20} y su indicador de fuerza (RSI) está en {rsi}.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {close}; sein 20-Wochen-Durchschnitt liegt bei {ema20} und sein Kraft-Messwert (RSI) bei {rsi}."
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. We call the dollar soft only when it is below that average and its strength reading is under 50; that is not the case.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. Só chamamos o dólar de fraco quando ele está abaixo dessa média e o medidor de força está abaixo de 50; não é o caso.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50; no es el caso.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Kraft-Messwert (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht; das ist nicht der Fall."
       }
     },
     "MAC-02": {
@@ -245,10 +245,10 @@
         "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, unter dem 20-Wochen-Durchschnitt von {ema20}%."
       },
       "INACTIVE": {
-        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, above its 20-week average of {ema20}%: money is not getting cheaper.",
-        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, acima da sua média de 20 semanas ({ema20}%): o dinheiro não está ficando mais barato.",
-        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por encima de su media de 20 semanas ({ema20}%): el dinero no se está abaratando.",
-        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, über dem 20-Wochen-Durchschnitt von {ema20}%: Geld wird nicht billiger."
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, above its 20-week average of {ema20}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, acima da sua média de 20 semanas ({ema20}%).",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por encima de su media de 20 semanas ({ema20}%).",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, über dem 20-Wochen-Durchschnitt von {ema20}%."
       }
     },
     "MAC-03": {
@@ -259,10 +259,10 @@
         "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um {roc12m}% höher und ist gegenüber dem Vormonat nicht geschrumpft."
       },
       "INACTIVE": {
-        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year.",
-        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses.",
-        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual.",
-        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert."
+        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. We count it as growing only when it is up on the year and not down from the month before; that is not the case.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. Só contamos que ele está crescendo quando está maior do que 12 meses atrás e não menor do que no mês anterior; não é o caso.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. Solo decimos que crece cuando es mayor que hace un año y no menor que el mes anterior; no es el caso.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Als wachsend zählen wir sie nur, wenn sie über dem Vorjahr und nicht unter dem Vormonat liegt; das ist nicht der Fall."
       }
     }
   }

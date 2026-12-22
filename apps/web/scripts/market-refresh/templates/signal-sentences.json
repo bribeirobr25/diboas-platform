@@ -58,16 +58,16 @@
   },
   "MAC-01": {
     "ACTIVE": {
-      "en": "The dollar against the world's main currencies (the broad dollar index) is at {close}, below its 20-week average of {ema20} and losing strength (its strength reading, RSI, is {rsi}). The score counts a softer dollar as help for riskier assets, so this adds one point.",
-      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {close}, abaixo da sua média de 20 semanas ({ema20}) e perdendo força (o medidor de força, RSI, está em {rsi}). A nota conta um dólar mais fraco como ajuda para os ativos de mais risco, por isso soma um ponto.",
-      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {close}, por debajo de su media de 20 semanas ({ema20}) y perdiendo fuerza (su indicador de fuerza, RSI, está en {rsi}). La puntuación cuenta un dólar más débil como una ayuda para los activos de más riesgo, así que suma un punto.",
-      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {close}, unter seinem 20-Wochen-Durchschnitt von {ema20}, und verliert an Kraft (sein Kraft-Messwert, RSI, liegt bei {rsi}). Der Wert zählt einen schwächeren Dollar als Hilfe für riskantere Anlagen; deshalb bringt das einen Punkt."
+      "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}, below its 20-week average of {ema20Precise}, with a weak strength reading (RSI) of {rsi}. The score counts a softer dollar as help for riskier assets, so this adds one point.",
+      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}, abaixo da sua média de 20 semanas ({ema20Precise}), com o medidor de força (RSI) fraco, em {rsi}. A nota conta um dólar mais fraco como ajuda para os ativos de mais risco, por isso soma um ponto.",
+      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}, por debajo de su media de 20 semanas ({ema20Precise}), con un indicador de fuerza (RSI) débil, en {rsi}. La puntuación cuenta un dólar más débil como una ayuda para los activos de más riesgo, así que suma un punto.",
+      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem schwachen Kraft-Messwert (RSI) von {rsi}. Der Wert zählt einen schwächeren Dollar als Hilfe für riskantere Anlagen; deshalb bringt das einen Punkt."
     },
     "INACTIVE": {
-      "en": "The dollar against the world's main currencies (the broad dollar index) is at {close}; its 20-week average is {ema20} and its strength reading (RSI) is {rsi}. The score counts the dollar as help for riskier assets only when it is below that average and losing strength. That is not the case, so this adds nothing.",
-      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {close}; a sua média de 20 semanas é {ema20} e o medidor de força (RSI) está em {rsi}. A nota só conta o dólar como ajuda para os ativos de mais risco quando ele está abaixo dessa média e perdendo força. Não é o caso, por isso não soma nada.",
-      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {close}; su media de 20 semanas es {ema20} y su indicador de fuerza (RSI) está en {rsi}. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando está por debajo de esa media y perdiendo fuerza. No es el caso, así que no suma nada.",
-      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {close}; sein 20-Wochen-Durchschnitt liegt bei {ema20} und sein Kraft-Messwert (RSI) bei {rsi}. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn er unter diesem Durchschnitt liegt und an Kraft verliert. Das ist nicht der Fall; deshalb bringt das keinen Punkt."
+      "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. The score counts the dollar as help for riskier assets only when it is below that average and its strength reading is under 50. That is not the case, so this adds nothing.",
+      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. A nota só conta o dólar como ajuda para os ativos de mais risco quando ele está abaixo dessa média e o medidor de força está abaixo de 50. Não é o caso, por isso não soma nada.",
+      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50. No es el caso, así que no suma nada.",
+      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Kraft-Messwert (RSI) bei {rsi}. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht. Das ist nicht der Fall; deshalb bringt das keinen Punkt."
     }
   },
   "MAC-02": {
@@ -78,10 +78,10 @@
       "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, unter dem 20-Wochen-Durchschnitt von {ema20}%. Der Wert zählt billigeres Geld als lockerere Bedingungen; deshalb bringt das einen Punkt."
     },
     "INACTIVE": {
-      "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, above its 20-week average of {ema20}%: money is not getting cheaper, so this adds nothing to the score.",
-      "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, acima da sua média de 20 semanas ({ema20}%): o dinheiro não está ficando mais barato, por isso não soma nada à nota.",
-      "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por encima de su media de 20 semanas ({ema20}%): el dinero no se está abaratando, así que no suma nada a la puntuación.",
-      "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, über dem 20-Wochen-Durchschnitt von {ema20}%: Geld wird nicht billiger; deshalb bringt das dem Wert keinen Punkt."
+      "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, above its 20-week average of {ema20}%. The score counts money as cheaper only below that average, so this adds nothing.",
+      "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, acima da sua média de 20 semanas ({ema20}%). A nota só conta o dinheiro como mais barato abaixo dessa média, por isso não soma nada.",
+      "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por encima de su media de 20 semanas ({ema20}%). La puntuación solo cuenta el dinero como más barato por debajo de esa media, así que no suma nada.",
+      "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, über dem 20-Wochen-Durchschnitt von {ema20}%. Der Wert zählt Geld nur unter diesem Durchschnitt als billiger; deshalb bringt das keinen Punkt."
     }
   },
   "MAC-03": {
@@ -148,30 +148,30 @@
   },
   "REL-02": {
     "ACTIVE": {
-      "en": "Bitcoin measured against the Nasdaq, the index of the big US tech companies (the BTC/Nasdaq ratio), is at {ratio}, above its 20-week average of {ratioEma}: Bitcoin is doing better than the Nasdaq, so this adds one point to the score.",
-      "pt-BR": "O Bitcoin medido contra a Nasdaq, o índice das grandes empresas de tecnologia dos EUA (a razão BTC/Nasdaq), está em {ratio}, acima da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo melhor que a Nasdaq, por isso soma um ponto à nota.",
-      "es": "Bitcoin medido frente al Nasdaq, el índice de las grandes tecnológicas de Estados Unidos (la ratio BTC/Nasdaq), está en {ratio}, por encima de su media de 20 semanas ({ratioEma}): a Bitcoin le va mejor que al Nasdaq, así que suma un punto a la puntuación.",
-      "de": "Bitcoin gegenüber dem Nasdaq gemessen, dem Index der großen US-Technologiekonzerne (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich besser als der Nasdaq; deshalb bringt das dem Wert einen Punkt."
+      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, above its 20-week average of {ratioEma}: Bitcoin is doing better than the Nasdaq, so this adds one point to the score.",
+      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, acima da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo melhor que a Nasdaq, por isso soma um ponto à nota.",
+      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por encima de su media de 20 semanas ({ratioEma}): a Bitcoin le va mejor que al Nasdaq, así que suma un punto a la puntuación.",
+      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich besser als der Nasdaq; deshalb bringt das dem Wert einen Punkt."
     },
     "INACTIVE": {
-      "en": "Bitcoin measured against the Nasdaq, the index of the big US tech companies (the BTC/Nasdaq ratio), is at {ratio}, below its 20-week average of {ratioEma}: Bitcoin is doing worse than the Nasdaq, so this adds nothing to the score.",
-      "pt-BR": "O Bitcoin medido contra a Nasdaq, o índice das grandes empresas de tecnologia dos EUA (a razão BTC/Nasdaq), está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo pior que a Nasdaq, por isso não soma nada à nota.",
-      "es": "Bitcoin medido frente al Nasdaq, el índice de las grandes tecnológicas de Estados Unidos (la ratio BTC/Nasdaq), está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}): a Bitcoin le va peor que al Nasdaq, así que no suma nada a la puntuación.",
-      "de": "Bitcoin gegenüber dem Nasdaq gemessen, dem Index der großen US-Technologiekonzerne (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich schlechter als der Nasdaq; deshalb bringt das dem Wert keinen Punkt."
+      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, below its 20-week average of {ratioEma}: Bitcoin is doing worse than the Nasdaq, so this adds nothing to the score.",
+      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo pior que a Nasdaq, por isso não soma nada à nota.",
+      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}): a Bitcoin le va peor que al Nasdaq, así que no suma nada a la puntuación.",
+      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich schlechter als der Nasdaq; deshalb bringt das dem Wert keinen Punkt."
     }
   },
   "REL-03": {
     "ACTIVE": {
-      "en": "The Nasdaq, the index of the big US tech companies and our stand-in for the wider market, is at {close}, above its 20-week average of {ema20}, so this adds one point to the score.",
-      "pt-BR": "A Nasdaq, o índice das grandes empresas de tecnologia dos EUA e a nossa referência para o mercado amplo, está em {close}, acima da sua média de 20 semanas ({ema20}), por isso soma um ponto à nota.",
-      "es": "El Nasdaq, el índice de las grandes tecnológicas de Estados Unidos y nuestra referencia para el mercado amplio, está en {close}, por encima de su media de 20 semanas ({ema20}), así que suma un punto a la puntuación.",
-      "de": "Der Nasdaq, der Index der großen US-Technologiekonzerne und unser Maßstab für den breiteren Markt, steht bei {close}, über seinem 20-Wochen-Durchschnitt von {ema20}; deshalb bringt das dem Wert einen Punkt."
+      "en": "The Nasdaq, a broad US stock index led by the big tech companies and our stand-in for the wider market, is at {close}, above its 20-week average of {ema20}, so this adds one point to the score.",
+      "pt-BR": "A Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia e a nossa referência para o mercado amplo, está em {close}, acima da sua média de 20 semanas ({ema20}), por isso soma um ponto à nota.",
+      "es": "El Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas y nuestra referencia para el mercado amplio, está en {close}, por encima de su media de 20 semanas ({ema20}), así que suma un punto a la puntuación.",
+      "de": "Der Nasdaq, ein breiter US-Aktienindex mit viel Gewicht auf den großen Technologiekonzernen und unser Maßstab für den breiteren Markt, steht bei {close}, über seinem 20-Wochen-Durchschnitt von {ema20}; deshalb bringt das dem Wert einen Punkt."
     },
     "INACTIVE": {
-      "en": "The Nasdaq, the index of the big US tech companies and our stand-in for the wider market, is at {close}, below its 20-week average of {ema20}, so this adds nothing to the score.",
-      "pt-BR": "A Nasdaq, o índice das grandes empresas de tecnologia dos EUA e a nossa referência para o mercado amplo, está em {close}, abaixo da sua média de 20 semanas ({ema20}), por isso não soma nada à nota.",
-      "es": "El Nasdaq, el índice de las grandes tecnológicas de Estados Unidos y nuestra referencia para el mercado amplio, está en {close}, por debajo de su media de 20 semanas ({ema20}), así que no suma nada a la puntuación.",
-      "de": "Der Nasdaq, der Index der großen US-Technologiekonzerne und unser Maßstab für den breiteren Markt, steht bei {close}, unter seinem 20-Wochen-Durchschnitt von {ema20}; deshalb bringt das dem Wert keinen Punkt."
+      "en": "The Nasdaq, a broad US stock index led by the big tech companies and our stand-in for the wider market, is at {close}, below its 20-week average of {ema20}, so this adds nothing to the score.",
+      "pt-BR": "A Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia e a nossa referência para o mercado amplo, está em {close}, abaixo da sua média de 20 semanas ({ema20}), por isso não soma nada à nota.",
+      "es": "El Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas y nuestra referencia para el mercado amplio, está en {close}, por debajo de su media de 20 semanas ({ema20}), así que no suma nada a la puntuación.",
+      "de": "Der Nasdaq, ein breiter US-Aktienindex mit viel Gewicht auf den großen Technologiekonzernen und unser Maßstab für den breiteren Markt, steht bei {close}, unter seinem 20-Wochen-Durchschnitt von {ema20}; deshalb bringt das dem Wert keinen Punkt."
     }
   }
 }
