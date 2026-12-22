@@ -19,12 +19,12 @@
 
 ### What we run and why
 
-| Tool                                  | Purpose                                                                                                                                                           | Loading strategy                                         | Consent-gated?                                                        |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Sentry** (`@sentry/nextjs`)         | Error tracking + perf tracing (P15 B1c: browser only after a consent that names it, none yet; server and edge off); no session replay (removed 2026-12-17, 5.902) | Server, edge, client SDKs all init at startup if DSN set | No for errors; browser traces need a consent version that names them  |
-| **PostHog** (`posthog-js`)            | Product analytics, feature flags, A/B tests, surveys                                                                                                              | Lazy `import('posthog-js')` after consent                | **Yes** — only initialises after `hasAnalyticsConsent()` returns true |
-| **GA4** (`gtag.js` via `next/script`) | Traffic analytics, conversion attribution                                                                                                                         | `afterInteractive` script strategy                       | **Yes** — gated via Google Consent Mode v2                            |
-| **web-vitals** (`web-vitals` npm)     | Core Web Vitals (LCP, INP, CLS, FCP, TTFB)                                                                                                                        | Dynamic `import()` with sample rate                      | No (no PII)                                                           |
+| Tool                                  | Purpose                                                                                                                                                           | Loading strategy                                                                       | Consent-gated?                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Sentry** (`@sentry/nextjs`)         | Error tracking + perf tracing (P15 B1c: browser only after a consent that names it, none yet; server and edge off); no session replay (removed 2026-12-17, 5.902) | All three init at startup if DSN set (server and edge not in a local production build) | No for errors; browser traces need a consent version that names them  |
+| **PostHog** (`posthog-js`)            | Product analytics, feature flags, A/B tests, surveys                                                                                                              | Lazy `import('posthog-js')` after consent                                              | **Yes** — only initialises after `hasAnalyticsConsent()` returns true |
+| **GA4** (`gtag.js` via `next/script`) | Traffic analytics, conversion attribution                                                                                                                         | `afterInteractive` script strategy                                                     | **Yes** — gated via Google Consent Mode v2                            |
+| **web-vitals** (`web-vitals` npm)     | Core Web Vitals (LCP, INP, CLS, FCP, TTFB)                                                                                                                        | Dynamic `import()` with sample rate                                                    | No (no PII)                                                           |
 
 ### High-level architecture
 
@@ -90,7 +90,7 @@ apps/web/sentry.edge.config.ts             ← middleware.ts + any edge-runtime 
 apps/web/src/instrumentation-client.ts     ← browser; auto-loaded by Next.js 16 (replaces the legacy `sentry.client.config.ts` per Turbopack-compat convention)
 ```
 
-All read `process.env.NEXT_PUBLIC_SENTRY_DSN`. If unset, `Sentry.init()` is skipped entirely — the SDK becomes a no-op. This is the intended dev / stub-env behaviour: builds run, no Sentry traffic generated.
+All read `process.env.NEXT_PUBLIC_SENTRY_DSN`. If unset, `Sentry.init()` is skipped entirely — the SDK becomes a no-op. The server and Edge files also skip it in a production build made outside Vercel, with one console warning (see the labels below). This is the intended dev / stub-env behaviour: builds run, no Sentry traffic generated.
 
 The `onRequestError` hook in `instrumentation.ts` is what catches **server-side** errors (RSC render failures, route handler exceptions, middleware crashes). It dynamically imports `@sentry/nextjs` and calls `Sentry.captureException(error, { tags: { correlationId: request.headers['x-request-id'] }, extra: { path, method, routePath, routeType } })`. This is separate from the browser-side `window.onerror` / `unhandledrejection` hooks that the client SDK registers automatically.
 
@@ -98,15 +98,20 @@ The `onRequestError` hook in `instrumentation.ts` is what catches **server-side*
 
 **Server↔client error correlation (E-2, 2026-06-07).** Both Sentry doors tag every event with `correlationId` = the middleware-set `x-request-id`: the **server door** here reads `request.headers['x-request-id']`; the **client door** (`ErrorReportingService.captureException`) reads `Logger.getRequestId()` (which the client picks up from the `<meta name="x-request-id">` tag rendered in `layout.tsx`). A client error and the server request that produced it therefore share a `correlationId` tag in Sentry. This rides on **`tags`** specifically because `beforeSend` scrubs `user` / `extra` / `breadcrumbs` but **not** `tags` (see below) — do not move `correlationId` onto `extra`, and do not add `tags` to the scrub list.
 
-### Release tagging — single source of truth
+### Environment and release labels (gate `SENTRY-LABELS-1`, register 5.1043, 5.1137)
 
-`Sentry.init({ release })` reads from `process.env.NEXT_PUBLIC_APP_VERSION || '0.1.0'`. **The fallback `'0.1.0'` MUST match `apps/web/package.json#version`.** When you bump the package version, the fallback must follow. The Sentry build plugin overrides this in production builds with the Vercel commit SHA, but the fallback covers dev / preview / stub builds.
+**Where an error happened (`environment`).** `next.config.js` fixes one value at build time for the browser, Node and Edge: `env.SENTRY_DEPLOY_ENVIRONMENT`, from `deployEnvironment()` in `apps/web/scripts/sentry-build-env.cjs`.
 
-If `release` is stale or empty:
+| Build                                                                                    | Label                                                               |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Production-mode build with `VERCEL_ENV` = `production` or `preview`                      | that value                                                          |
+| Any other production-mode build, also with `VERCEL_ENV="development"` from a pulled file | `local`: the server and Edge halves do not start and send nothing   |
+| `next dev`                                                                               | `development` (it still sends when a DSN is set)                    |
+| Vercel's own build without `VERCEL_ENV`, or the value is absent                          | `unknown`: it still sends, and is never mislabelled as `production` |
 
-- Errors get tagged to the wrong release in Sentry
-- Source maps fail to associate with the in-flight build
-- "Resolved in version X" tracking in Sentry breaks
+In a `local` build the browser half still starts, so a local performance or browser check measures the page production serves; the relay drops its events. Known limit: a laptop build made with a pulled **production** environment file reports as `production`.
+
+**Which commit it ran (`release`).** The Sentry build tool puts the commit into every bundle, and the SDK reads it. **Never pass `release` to `Sentry.init`:** our option comes last and wins, even when it is `undefined`. That is how every live event said `0.1.0` until 2026-12. `VERCEL_GIT_COMMIT_SHA` is deliberately not in `turbo.json#env`: it would rebuild the site on every commit. So after a commit that does not touch the website, a cached build may keep the commit that built it, which is the code that runs.
 
 ### Tunnel route — `/api/monitoring`
 
@@ -167,9 +172,7 @@ In `apps/web/next.config.js`:
 ```js
 const sentryWebpackPluginOptions = {
   silent: true, // flip to false to debug build-time issues
-  disableServerWebpackPlugin: !process.env.SENTRY_AUTH_TOKEN,
-  disableClientWebpackPlugin: !process.env.SENTRY_AUTH_TOKEN,
-  hideSourceMaps: process.env.NODE_ENV === 'production',
+  errorHandler: (error) => reportUploadError(error), // names the failure, the build goes on
   widenClientFileUpload: true,
   tunnelRoute: '/api/monitoring',
   webpack: {
@@ -193,11 +196,11 @@ The plugin needs **three** env vars at build time. **None of them are `NEXT_PUBL
 | `SENTRY_ORG`        | Sentry organisation slug                          | Vercel project env, also `turbo.json#env` |
 | `SENTRY_PROJECT`    | Sentry project slug                               | Vercel project env, also `turbo.json#env` |
 
-**If any of the three is missing, source maps will NOT upload** but the build does NOT fail — it logs and continues. With `silent: true` (the default), you won't see the warning unless you flip silent off. See § E "Common build & deploy pitfalls" below.
+**If any of the three is missing, source maps will NOT upload** but the build does NOT fail. The production build log names what is missing (`[sentry] Source maps will not be uploaded. Missing: …`), a missing release name, a missing `VERCEL_ENV`, and a failed release or upload; it never prints the token. A failed upload names only the command and its exit code: set `silent: false` to see the reason. A source map the tool could not delete after the build is **not** reported, so after a change here check that a chunk's `.map` answers 404 on the live site. (`SENTRY_ORG` is not needed when the token starts with `sntrys_`.) See § E "Common build & deploy pitfalls" below.
 
 ### Lawful basis: errors and browser traces
 
-Lawful basis: GDPR Article 6(1)(f) legitimate interest (site reliability + security) for the bare error-capture SDK, which initialises unconditionally. **Performance traces are not covered by it** (P15 B1c): server and edge send none (`tracesSampler: () => 0`, which also outranks an incoming `sentry-trace` flag and `SENTRY_TRACES_SAMPLE_RATE`), and the browser sends them only after an analytics accept of a banner version whose text names performance measurement (`COOKIE_CONFIG.tracesConsentMinVersion`; `null` until P17a-2, so none today). The gate is read when a span starts (`tracesSampler`) and again when an envelope is sent (a transport wrapper drops `transaction`, `span`, `profile` and `profile_chunk` items), in `apps/web/src/lib/monitoring/sentryTraceConsent.ts`. Automatic Vercel cron check-ins need a sampled server span, so they cannot run (register 5.1027: use a manual `captureCheckIn`).
+Lawful basis: GDPR Article 6(1)(f) legitimate interest (site reliability + security) for the bare error-capture SDK, which needs no consent to initialise (server and edge skip a local production build). **Performance traces are not covered by it** (P15 B1c): server and edge send none (`tracesSampler: () => 0`, which also outranks an incoming `sentry-trace` flag and `SENTRY_TRACES_SAMPLE_RATE`), and the browser sends them only after an analytics accept of a banner version whose text names performance measurement (`COOKIE_CONFIG.tracesConsentMinVersion`; `null` until P17a-2, so none today). The gate is read when a span starts (`tracesSampler`) and again when an envelope is sent (a transport wrapper drops `transaction`, `span`, `profile` and `profile_chunk` items), in `apps/web/src/lib/monitoring/sentryTraceConsent.ts`. Automatic Vercel cron check-ins need a sampled server span, so they cannot run (register 5.1027: use a manual `captureCheckIn`).
 
 ### No session replay (removed 2026-12-17)
 
@@ -351,7 +354,7 @@ The Lighthouse audit (Workstream D, 2026-05-22) found that loading `gtag/js` at 
 
 ### 1. Turborepo env passthrough — silent scrubbing
 
-**Symptom:** `SENTRY_AUTH_TOKEN` is set in Vercel, but the build log says "no auth token, skipping source map upload" (visible only if `silent: false` in `sentryWebpackPluginOptions`).
+**Symptom:** `SENTRY_AUTH_TOKEN` is set in Vercel, but the production build log says `[sentry] Source maps will not be uploaded. Missing: SENTRY_AUTH_TOKEN.`
 
 **Root cause:** Turborepo passes env vars to tasks only when the var name is declared in `turbo.json`. By default, the `build` and `dev` tasks see a curated whitelist — anything else is scrubbed for build cacheability.
 
@@ -371,9 +374,9 @@ After adding a var to `turbo.json#env`:
 
 1. Invalidate the Turborepo cache (`pnpm turbo run build --force` once, or just delete `.turbo/`)
 2. Trigger a fresh Vercel build
-3. Verify in build log: `Created release: <sha>` and `Uploaded N source maps` lines should appear
+3. Verify that the production build log has no `[sentry]` line, then check Sentry → Releases (§ F.5)
 
-**Why this isn't obvious:** the build doesn't fail when env vars are missing — the Sentry plugin silently skips source map upload. The first time you notice is when a production error in Sentry shows minified stack frames with no source mapping.
+**Why this isn't obvious:** the build doesn't fail when env vars are missing. Since 2026-12 the build log names them; before that, the first sign was a production error with minified stack frames.
 
 ### 2. Sentry DSN keys can be **disabled** silently
 
@@ -505,7 +508,7 @@ After deploying any change to the monitoring stack, run these in order.
    - Request body is binary (Sentry envelope format)
 5. Verify in Sentry dashboard:
    - Within 30 seconds, a new issue titled "Error: monitoring verification <timestamp>" appears
-   - The issue has the correct release tag (e.g., `0.1.0`)
+   - The event's environment is `production` and its release is the deployed commit
    - The stack trace shows readable filenames + line numbers (if source maps uploaded successfully)
 
 **If step 4 returns 403:** see § E.2 (disabled DSN key).
@@ -565,11 +568,11 @@ This is the **only reliable test for CSP validity** — string-matching the CSP 
 
 1. After deploy, check Sentry → Releases → top of list.
 2. The newest release should have:
-   - Version matching the Vercel commit SHA (production) or `apps/web/package.json#version` (preview/dev)
+   - Version matching the Vercel commit SHA
    - Source Maps tab: non-empty list of uploaded `.map` files (one per generated chunk)
    - Commits tab: linked GitHub commits since previous release (if Vercel + GitHub integration is wired)
 
-If the newest release is older than your most recent deploy, the Sentry build plugin didn't run — see § E.1.
+An older newest release is normal when the latest commits did not touch the website (a cached build). Otherwise the build tool failed or lacked a variable: read the `[sentry]` lines of the build log, then § E.1.
 
 ### F.6. Lesson page calculator (LessonThreeBeat regression test)
 
@@ -595,6 +598,7 @@ curl -s https://diboas.com/en/learn/compound-interest | grep -c 'BAILOUT_TO_CLIE
 2. Trigger an error (use the `setTimeout(throw)` pattern from § F.1).
 3. **No POST appears:** SDK isn't initialising. Check:
    - `NEXT_PUBLIC_SENTRY_DSN` is set (build log + `vercel env ls`)
+   - For server errors only: the function log says `Local production build` when the build was not made by Vercel
    - `instrumentation-client.ts` is being loaded (search Vercel build log for "Sentry" lines)
    - No JS error before Sentry init blocks it (check Console for unrelated errors)
 4. **POST returns 204:** DSN unset at runtime, or `VERCEL_ENV` is not `production` (P15 B1c: only the production deployment forwards; the function log says `this deployment does not forward Sentry envelopes`). Same checks as step 3 but verify the production env vars, not preview.
@@ -641,7 +645,7 @@ If you're seeing 5xx (500 / 502 / 503 / 504) on most or every envelope POST:
 
 ### "Sentry release tag is `0.1.0` in production but should be the commit SHA"
 
-→ The Sentry build plugin didn't run, or `SENTRY_AUTH_TOKEN` was scrubbed by Turborepo. Same fix as above. The fallback `'0.1.0'` from `sentry.server.config.ts` / `sentry.edge.config.ts` is what you see when the plugin's release-injection didn't execute.
+→ Someone passed `release` to `Sentry.init` again (it overrides the commit), or the event came from a build older than 2026-12. No missing `SENTRY_*` variable causes this. See § B, environment and release labels; `sentryEnvironmentRelease.test.ts` fails on it.
 
 ### "I can see PostHog `/decide` 200 but no events fire when I click around"
 
@@ -703,7 +707,7 @@ Step-by-step procedures for rotating each service's secret. **Org-specific value
 2. Click "Create New Token". Scopes needed: `project:releases`, `org:read`, `project:read`. (Don't grant more.)
 3. Copy the token. **You won't see it again.**
 4. Update Vercel env var: `SENTRY_AUTH_TOKEN` (Production + Preview only; not needed in Development unless you build locally)
-5. Verify in next build log: source maps upload successfully (look for "Created release" + "Uploaded N source maps")
+5. Verify that the next production build log has no `[sentry]` line, then check Sentry → Releases (§ F.5)
 6. Revoke the OLD token in Sentry.
 
 ### H.3. Rotate PostHog Project Token
@@ -736,7 +740,8 @@ Step-by-step procedures for rotating each service's secret. **Org-specific value
 | `import posthog from 'posthog-js'` at module level                                  | Inlines 250 KB into every page; bypasses consent gate                                                                                             | `await import('posthog-js')` inside a `useEffect` after consent check                                                                                                          |
 | Setting `NEXT_PUBLIC_POSTHOG_HOST=https://app.posthog.com`                          | Breaks assets-host derivation → `/array/<token>/config.js` 404                                                                                    | Use the **ingest** host: `https://us.i.posthog.com`                                                                                                                            |
 | CSP `script-src ... https://*-assets.i.posthog.com`                                 | Partial-label wildcards are invalid CSP 3 — silently ignored                                                                                      | `https://*.i.posthog.com` (full-label wildcard)                                                                                                                                |
-| Setting `SENTRY_AUTH_TOKEN` in Vercel but forgetting `turbo.json#env`               | Turborepo scrubs the var; source maps silently fail to upload                                                                                     | Add all three (`SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`) to `turbo.json#env`                                                                                        |
+| Setting `SENTRY_AUTH_TOKEN` in Vercel but forgetting `turbo.json#env`               | Turborepo scrubs the var; source maps are not uploaded (the build log names it)                                                                   | Add all three (`SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`) to `turbo.json#env`                                                                                        |
+| Passing `release` to `Sentry.init`, or labelling events by `NODE_ENV`               | The option overrides the injected commit; every production-mode build, a laptop's included, says `production`                                     | Leave `release` out; use `SENTRY_ENVIRONMENT_LABEL`                                                                                                                            |
 | Marking `NEXT_PUBLIC_SENTRY_DSN` as "Sensitive" in Vercel                           | The flag is theatre for `NEXT_PUBLIC_*` (the value is inlined into the browser bundle); just inconveniences future-you who needs to see the value | Mark server-side secrets (`HMAC_KEY`, `RESEND_API_KEY`) as Sensitive; leave `NEXT_PUBLIC_*` unmarked                                                                           |
 | Wrapping a `'use client'` component in `dynamic(() => import(...), { ssr: false })` | Next.js 16 + Turbopack edge case: produces a `BAILOUT_TO_CLIENT_SIDE_RENDERING` placeholder that never hydrates                                   | Import the component directly; Next.js App Router auto-splits client components at the route level                                                                             |
 | Tunneling Sentry through a CSRF-protected route                                     | Sentry posts on every error without a CSRF token; would silently drop events                                                                      | Use the bare `/api/monitoring` route (no CSRF; defended by production-only forwarding, a per-instance per-address memory cap, the body-size cap and the own-project allowlist) |

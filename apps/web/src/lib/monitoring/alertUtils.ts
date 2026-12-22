@@ -45,7 +45,7 @@ export function generateFingerprint(alert: Omit<Alert, 'id' | 'timestamp'>): str
 export function generateActionUrl(type: string, _params: Record<string, unknown>): string {
   if (type === 'error' || type === 'performance') {
     const org = process.env.NEXT_PUBLIC_SENTRY_ORG;
-    return org ? `https://${org}.sentry.io/` : 'https://diboas.sentry.io/';
+    return org ? `https://${org}.sentry.io/` : 'https://sentry.io/';
   }
 
   // PostHog console host, derived from the ingest host (us.i.posthog.com → us.posthog.com).

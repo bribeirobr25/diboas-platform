@@ -93,10 +93,10 @@ The monitoring operating invariants (PostHog ingest-host, CSP full-label wildcar
   - `apps/web/sentry.edge.config.ts` — middleware + edge routes (loaded when runtime is `edge`)
   - `apps/web/src/instrumentation-client.ts` — browser; auto-loaded by Next.js 16 (replaces legacy `sentry.client.config.ts`); no session replay (removed 2026-12-17, register 5.902; `MONITORING_OPS.md` § B)
 - **Tunnel route:** `apps/web/src/app/api/monitoring/route.ts` — same-origin POST endpoint that forwards Sentry envelopes to our own Sentry project only, and only from the production deployment (P15 B1c; `docs/tech/MONITORING_OPS.md` § B). Bypasses ad-blockers AND keeps the CSP narrow (no `connect-src` exposure to Sentry's hostname). Manual handler — Turbopack does NOT auto-generate the tunnel route.
-- **Build plugin:** `apps/web/next.config.js` § `sentryWebpackPluginOptions` — uploads source maps + tags releases. Configured with `tunnelRoute: '/api/monitoring'`. `silent: true` to reduce build-log noise — flip to `false` to debug build-time issues.
-- **Release tagging:** falls back to `apps/web/package.json#version` (currently `0.1.0`); production builds override with the Vercel commit SHA via the build plugin.
+- **Build plugin:** `apps/web/next.config.js` § `sentryWebpackPluginOptions` — uploads source maps + tags releases. Configured with `tunnelRoute: '/api/monitoring'`. `silent: true` to reduce build-log noise; missing variables and failed uploads are still named in the log.
+- **Release and environment labels:** the SDK injects the deployed commit (never pass `release`); `next.config.js` fixes the environment at build time (`production`, `preview`, `local`, `development`). Details: `MONITORING_OPS.md` § B; gate `SENTRY-LABELS-1`.
 - **Runtime env var (browser):** `NEXT_PUBLIC_SENTRY_DSN`
-- **Build-time env vars** (must also be in `turbo.json#tasks.build.env`): `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`
+- **Build-time env vars** (must also be in `turbo.json#tasks.build.env`): `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `VERCEL_ENV`
 - **Alert-link env vars** (read by `apps/web/src/lib/monitoring/alertUtils.ts`): `NEXT_PUBLIC_SENTRY_ORG`, `NEXT_PUBLIC_SENTRY_PROJECT`
 
 ### PostHog (product analytics, feature flags, surveys, session replay)

@@ -17,6 +17,7 @@
         "SENTRY_AUTH_TOKEN",
         "SENTRY_ORG",
         "SENTRY_PROJECT",
+        "VERCEL_ENV",
         "PA11Y_DISABLE_IMAGE_OPT",
         "CRON_SECRET",
         "SANDBOX_ACCESS_PASSWORD",
