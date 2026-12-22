@@ -16,6 +16,8 @@ import { readArchiveRows, runDayIndex } from './archive.mjs';
  * @param {string} archiveText — raw run-archive.jsonl ('' if absent)
  * @param {string} computedAt — this run's ISO timestamp
  * @param {string} [chartFrom] — the chart's first day; a pause that ended before it is left out
+ * @param {string} [priorDay] — run day of the chart point this run is compared with; the archive
+ *   can hold a later run that was never published, and the gap must be told against the same week
  * @returns {{suspended: Array<{signal_id: string, points: number, since: string}>,
  *   past_pauses: Array<{signal_id: string, since: string, until: string, returned_on: string|null}>,
  *   reading_gap?: {signal_id: string, change: 'missing'|'back', points: number}}}
@@ -24,7 +26,7 @@ import { readArchiveRows, runDayIndex } from './archive.mjs';
  *   `reading_gap` is there only on a run where a reading worth points went missing (`missing`), or
  *   came back worth points as before the gap (`back`): the score then moves without the market.
  */
-export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '') {
+export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '', priorDay = '') {
   const today = String(computedAt).slice(0, 10);
   const etfByDay = new Map(
     [...runDayIndex(readArchiveRows(archiveText))]
@@ -54,7 +56,9 @@ export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '') 
   // The switch is off but no reading has come yet: the scores still leave the measure out.
   if (since && !suspended.length)
     past.push({ signal_id: 'ETF-01', since, until: today, returned_on: null });
-  const gap = past.some((p) => p.returned_on === today) ? null : readingGap(etfByDay, today);
+  const gap = past.some((p) => p.returned_on === today)
+    ? null
+    : readingGap(etfByDay, today, priorDay);
   return {
     suspended,
     past_pauses: past.filter((p) => p.until >= chartFrom),
@@ -66,13 +70,13 @@ const isReading = (etf) => etf?.state === 'ACTIVE' || etf?.state === 'INACTIVE';
 const isUnread = (etf) => etf?.state === 'UNAVAILABLE' && !isSuspendedEtf(etf);
 
 /** @returns {{signal_id: string, change: 'missing'|'back', points: number}|null} */
-function readingGap(etfByDay, today) {
+function readingGap(etfByDay, today, priorDay) {
   const current = etfByDay.get(today);
   const earlier = [...etfByDay.keys()]
-    .filter((day) => day < today)
+    .filter((day) => day < today && (!priorDay || day <= priorDay))
     .sort()
     .map((day) => etfByDay.get(day));
-  const previous = earlier.at(-1);
+  const previous = priorDay ? etfByDay.get(priorDay) : earlier.at(-1);
   const gap = (change, points) => ({ signal_id: 'ETF-01', change, points });
   if (isUnread(current) && isReading(previous) && previous.points > 0)
     return gap('missing', previous.points);

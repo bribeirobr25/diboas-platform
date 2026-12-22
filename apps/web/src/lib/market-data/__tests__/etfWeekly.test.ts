@@ -434,7 +434,7 @@ describe('the words of the return', () => {
     ...LOCALES.map((l) => read(`../../../../../../packages/i18n/translations/${l}/market.json`)),
   ].join('\n');
 
-  it('should give one reason for a pause, the approved one, on every surface', () => {
+  it('should no longer give the old reason for a pause in any template or translation', () => {
     // `historicalLead` says "week by week" of the chart, so the old reason is matched as a clause.
     expect(all).not.toMatch(/because (we cannot|its data cannot)|porque (não conseguimos|os seus)/);
     expect(all).not.toMatch(/porque (no podemos|sus datos no)|weil (wir ihre|sich ihre) Daten/);

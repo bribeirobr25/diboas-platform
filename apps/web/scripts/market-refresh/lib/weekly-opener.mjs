@@ -20,6 +20,7 @@
  *
  * Pure: the caller supplies the prior snapshot and both ETF-01 records.
  */
+import { BANDS } from './regime-engine.mjs';
 import { isSuspendedEtf } from './etf-suspension.mjs';
 
 /**
@@ -43,6 +44,8 @@ export function isWeekApart(priorDay, currentDay) {
   const days = (b - a) / 86_400_000;
   return days >= WEEKLY_GAP_DAYS.min && days <= WEEKLY_GAP_DAYS.max;
 }
+
+const bandOf = (score) => BANDS.find((b) => score >= b.min && score <= b.max)?.code;
 
 /**
  * @param {object} io
@@ -117,6 +120,10 @@ export function planWeeklyOpener({
     return [
       { key: back ? 'readingBack' : 'readingMissing', slots: { points: etfGap.points } },
       { key: othersKey, slots: { score: now, prior: before } },
+      // The level the other signals alone would give is the one before: the data moved it.
+      ...(bandChanged && bandOf(back ? now : score + etfGap.points) === prior.regime_code
+        ? [{ key: back ? 'gapBandUp' : 'gapBandDown', slots: {} }]
+        : []),
     ];
   }
   if (!weekly) return [];

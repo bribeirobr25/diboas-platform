@@ -225,6 +225,10 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
       'readingMissing',
       'readingBack',
     ].flatMap((start) => ['othersHeld', 'othersUp', 'othersDown'].map((others) => [start, others])),
+    ...['othersHeld', 'othersUp', 'othersDown'].flatMap((others) => [
+      ['readingMissing', others, 'gapBandDown'],
+      ['readingBack', others, 'gapBandUp'],
+    ]),
   ];
   /** The band is named by the monthly sentence alone, never by the opener too. */
   const BAND_WORD =

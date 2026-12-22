@@ -56,6 +56,10 @@ const ALLOWED: Record<string, { cls: Cls; why: string }> = {
     cls: 'UNIT-READS-LIVE',
     why: '5.822: the BTC-01/02 cards quote the engine gap at the gapDigits precision (a relationship, never a weekly value)',
   },
+  'generatorReadingGap.test.ts': {
+    cls: 'UNIT-READS-LIVE',
+    why: '5.1150: the generator run on a copy of the committed week plus one; every expected figure is derived from that week',
+  },
   'snapshotImmutability.test.ts': {
     cls: 'WEEKLY-GATE',
     why: 'SNAP-IMMUT-1 (5.180): every published history point equals the last run of its day; a mismatch is a pipeline defect',
@@ -160,7 +164,7 @@ describe('every weekly release gate is declared, not inherited from a directory 
     const units = Object.values(ALLOWED).filter((e) => e.cls === 'UNIT-READS-LIVE').length;
     expect(gates + units).toBe(Object.keys(ALLOWED).length);
     expect(gates).toBe(5);
-    expect(units).toBe(8);
+    expect(units).toBe(9);
   });
 });
 

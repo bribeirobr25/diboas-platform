@@ -159,6 +159,8 @@ describe('ETF-01 suspension — every locale exists and none falls back', () => 
       'pauseEndNoPoints',
       'readingMissing',
       'readingBack',
+      'gapBandDown',
+      'gapBandUp',
       'othersHeld',
       'othersUp',
       'othersDown',
@@ -308,7 +310,7 @@ describe('ETF-01 suspension — the weekly opener separates data from market', (
       const parts = planWeeklyOpener({
         prior: { score: prior, regime_code: 'NEUTRAL_MIXED' },
         score,
-        regimeCode: 'HOSTILE',
+        regimeCode: 'NEUTRAL_MIXED',
         currentEtf: undefined,
         priorEtf: undefined,
         etfGap: { change, points: 2 },
@@ -317,6 +319,27 @@ describe('ETF-01 suspension — the weekly opener separates data from market', (
         { key, slots: { points: 2 } },
         { key: others, slots: { score: now, prior: before } },
       ]);
+    }
+  );
+
+  it.each([
+    ['missing', 'NEUTRAL_MIXED', 6, 'DEFENSIVE', 4, true],
+    ['back', 'DEFENSIVE', 4, 'NEUTRAL_MIXED', 6, true],
+    // The others moved too, and would have changed the level without the gap.
+    ['missing', 'NEUTRAL_MIXED', 6, 'HOSTILE', 1, false],
+    ['back', 'DEFENSIVE', 4, 'CONSTRUCTIVE', 9, false],
+    ['missing', 'DEFENSIVE', 5, 'DEFENSIVE', 3, false],
+  ] as const)(
+    'should say the data alone changed the level only when it did (%s, %s %i to %s %i: %s)',
+    (change, was, prior, regimeCode, score, said) => {
+      const keys = planWeeklyOpener({
+        prior: { score: prior, regime_code: was },
+        score,
+        regimeCode,
+        etfGap: { change, points: 2 },
+      } as never).map((p) => p.key);
+      const band = change === 'back' ? 'gapBandUp' : 'gapBandDown';
+      expect(keys.slice(2)).toEqual(said ? [band] : []);
     }
   );
 
@@ -381,6 +404,25 @@ describe('ETF-01 suspension — coverage record', () => {
       [on, paused, unread, on],
     ])
       expect(gap(...weeks), JSON.stringify(weeks)).toBeUndefined();
+  });
+
+  it('should measure the gap from the week the chart compares with, not from an unpublished run', () => {
+    const at = (state: string, points: number) => ({ id: 'ETF-01', state, points, values: {} });
+    const [on, off, unread] = [at('ACTIVE', 2), at('INACTIVE', 0), at('UNAVAILABLE', 0)];
+    const gap = (published: object, archiveOnly: object, now: object, priorDay = '2026-11-03') =>
+      cycleCoverage(
+        [now],
+        [line('2026-11-03T03:00:00Z', published), line('2026-11-05T03:00:00Z', archiveOnly)].join(
+          '\n'
+        ),
+        '2026-11-10T03:00:00Z',
+        '',
+        priorDay
+      ).reading_gap;
+    expect(gap(on, unread, on)).toBeUndefined();
+    expect(gap(off, on, unread)).toBeUndefined();
+    expect(gap(on, off, unread)).toMatchObject({ change: 'missing', points: 2 });
+    expect(gap(on, on, unread, '2026-11-04'), 'no archived run that day').toBeUndefined();
   });
 
   it('should date the suspension to the first archived run day that applied it', () => {

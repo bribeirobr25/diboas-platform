@@ -272,7 +272,13 @@ function previousRun() {
 /** This run's pauses and returns, over the days the chart will show. */
 function cycleCoverageNow() {
   const chartFrom = nextHistorical(realSnapshotCount()).snapshots[0].date.slice(0, 10);
-  return cycleCoverage(computed.signals, readArchiveText(), computed.computed_at, chartFrom);
+  return cycleCoverage(
+    computed.signals,
+    readArchiveText(),
+    computed.computed_at,
+    chartFrom,
+    priorSnapshot()?.date.slice(0, 10)
+  );
 }
 
 function generate() {

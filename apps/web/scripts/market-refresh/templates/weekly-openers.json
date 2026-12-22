@@ -1,5 +1,5 @@
 {
-  "_comment": "Weekly lead-in for summary.plain (the grandmother layer). generate.mjs weeklyOpener() compares this week's score to the most recent prior snapshot in historical.json and prepends one of these, ahead of the transition-agnostic monthly 'standing' read, which already names the band. Slots: {score} {max} {prior}, plus {points} for the suspension keys. Suspension keys (2026-10-18, lib/weekly-opener.mjs): on the cycle where the ETF-01 suspension starts, 'suspensionStart' (or 'suspensionStartNoPoints') states the data effect, then 'othersHeld'/'othersUp'/'othersDown' report the other signals against the prior score minus the removed points ({prior} is that comparable figure). Shown only when a genuine prior snapshot exists. Every key must exist in all four locales: generate.mjs throws on a missing one.",
+  "_comment": "Weekly lead-in for summary.plain (the grandmother layer). generate.mjs weeklyOpener() compares this week's score to the most recent prior snapshot in historical.json and prepends one of these, ahead of the transition-agnostic monthly 'standing' read, which already names the band. Slots: {score} {max} {prior}, plus {points} for the suspension, pause-end and reading keys. Suspension keys (2026-10-18, lib/weekly-opener.mjs): on the cycle where the ETF-01 suspension starts, 'suspensionStart' (or 'suspensionStartNoPoints') states the data effect, then 'othersHeld'/'othersUp'/'othersDown' report the other signals against the prior score minus the removed points ({prior} is that comparable figure). 'pauseEnd' (or 'pauseEndNoPoints') opens the first run with a reading after a pause. 'readingMissing' / 'readingBack' (5.1150) open a run where a reading worth points went missing, or came back, without a pause; an 'others' sentence follows, then 'gapBandDown' / 'gapBandUp' when that alone changed the level. Shown only when a genuine prior snapshot exists. Every key must exist in all four locales: generate.mjs throws on a missing one.",
   "held": {
     "en": "A steady week: the score is still {score} of {max}.",
     "pt-BR": "Uma semana estável: a nota continua em {score} de {max}.",
@@ -73,15 +73,27 @@
     "de": "Nur die übrigen Kennzahlen gezählt, sank der Wert von {prior} auf {score} von {max}."
   },
   "readingMissing": {
-    "en": "We could not read the measure of money going into and out of the big Bitcoin funds (ETF flows) this time, so its {points} points do not count: that is a gap in our data, not a move in the market.",
-    "pt-BR": "Desta vez não conseguimos ler o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então os {points} pontos dele não contam: é uma falha nos nossos dados, não um movimento do mercado.",
-    "es": "Esta vez no pudimos leer el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que sus {points} puntos no cuentan: es un hueco en nuestros datos, no un movimiento del mercado.",
-    "de": "Diesmal konnten wir die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht auslesen. Ihre {points} Punkte zählen deshalb nicht: Das ist eine Lücke in unseren Daten, keine Marktbewegung."
+    "en": "We have no usable figures this time for money going into and out of the big Bitcoin funds (ETF flows), so that measure's {points} points do not count: that is a gap in our data, not a move in the market.",
+    "pt-BR": "Desta vez não temos números que possamos usar sobre o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então os {points} pontos desse medidor não contam: é uma lacuna nos nossos dados, não um movimento do mercado.",
+    "es": "Esta vez no tenemos cifras que podamos usar sobre el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que los {points} puntos de ese indicador no cuentan: es una carencia de nuestros datos, no un movimiento del mercado.",
+    "de": "Diesmal haben wir keine brauchbaren Zahlen zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), deshalb zählen die {points} Punkte dieser Kennzahl nicht: Das ist eine Lücke in unseren Daten, keine Marktbewegung."
   },
   "readingBack": {
-    "en": "We can read the measure of money going into and out of the big Bitcoin funds (ETF flows) again. It adds {points} points: that is our data coming back, not a move in the market.",
-    "pt-BR": "Voltamos a conseguir ler o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF). Ele soma {points} pontos: são os nossos dados que voltaram, não um movimento do mercado.",
-    "es": "Volvemos a poder leer el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF). Suma {points} puntos: son nuestros datos los que vuelven, no un movimiento del mercado.",
-    "de": "Die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), können wir wieder auslesen. Sie bringt {points} Punkte: Unsere Daten sind zurück, der Markt hat sich dadurch nicht bewegt."
+    "en": "We have usable figures again for money going into and out of the big Bitcoin funds (ETF flows), so that measure adds its {points} points: that is our data coming back, not a move in the market.",
+    "pt-BR": "Voltamos a ter números que podemos usar sobre o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então esse medidor soma os seus {points} pontos: são os nossos dados que voltaram, não um movimento do mercado.",
+    "es": "Volvemos a tener cifras que podemos usar sobre el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que ese indicador suma sus {points} puntos: son nuestros datos los que vuelven, no un movimiento del mercado.",
+    "de": "Zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), haben wir wieder brauchbare Zahlen, deshalb bringt diese Kennzahl ihre {points} Punkte: Unsere Daten sind zurück, der Markt hat sich dadurch nicht bewegt."
+  },
+  "gapBandDown": {
+    "en": "The reading moves to a lower level only because of that gap.",
+    "pt-BR": "A leitura vai para um nível mais baixo só por causa dessa lacuna.",
+    "es": "La lectura pasa a un nivel más bajo solo por esa carencia.",
+    "de": "Die Einordnung kommt nur wegen dieser Lücke auf eine niedrigere Stufe."
+  },
+  "gapBandUp": {
+    "en": "The reading moves to a higher level only because that data is back.",
+    "pt-BR": "A leitura vai para um nível mais alto só porque esses dados voltaram.",
+    "es": "La lectura pasa a un nivel más alto solo porque esos datos han vuelto.",
+    "de": "Die Einordnung kommt nur deshalb auf eine höhere Stufe, weil diese Daten wieder da sind."
   }
 }

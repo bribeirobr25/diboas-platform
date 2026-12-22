@@ -1004,16 +1004,28 @@
       "de": "points||ea4cfc22b6dc"
     },
     "weekly-openers.json:readingMissing": {
-      "en": "points||cc8959be59b3",
-      "pt-BR": "points||543feaf982ab",
-      "es": "points||9ffcb90e5b8a",
-      "de": "points||7947cba982f5"
+      "en": "points||720f85bdabf8",
+      "pt-BR": "points||1c016438c21a",
+      "es": "points||d3baed5de98d",
+      "de": "points||e1b47be21f9a"
     },
     "weekly-openers.json:readingBack": {
-      "en": "points||5f474fca6650",
-      "pt-BR": "points||61e96728c83b",
-      "es": "points||c50952ec8cf4",
-      "de": "points||b6d0d5602a8c"
+      "en": "points||241fa943564d",
+      "pt-BR": "points||d61179b1946d",
+      "es": "points||65fd5708e08f",
+      "de": "points||8ce72c915a58"
+    },
+    "weekly-openers.json:gapBandDown": {
+      "en": "||212a65ed498e",
+      "pt-BR": "||3e6d73f22de8",
+      "es": "||c64c2f8edcdd",
+      "de": "||f90b8002aa09"
+    },
+    "weekly-openers.json:gapBandUp": {
+      "en": "||121333d193ac",
+      "pt-BR": "||282d5e804580",
+      "es": "||291c2f860f41",
+      "de": "||efd133d3cd8b"
     },
     "weekly-openers.json:pauseEndNoPoints": {
       "en": "||a611487f0290",
