@@ -108,6 +108,7 @@ export function etfWeek(friday: string, nets = [1, 1, 1, 1]) {
     schema: 1,
     reference_week_end: friday,
     cutoff: `${day(4)}T05:00:00.000Z`,
+    computed_at: `${day(4)}T05:01:00.000Z`,
     provider: 'cryptoetf',
     state: positives >= 3 ? 'ACTIVE' : 'INACTIVE',
     reason: null,

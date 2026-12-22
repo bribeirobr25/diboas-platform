@@ -195,7 +195,7 @@ function assertCompatibleArgs(argv) {
   if (argv.includes('--etf-snapshot') && argv.includes('--append-btc')) {
     throw new Error(
       '--etf-snapshot runs ONLY the ETF-01 snapshot and cannot be combined with --append-btc. ' +
-        'Run them as two invocations, as the weekly workflow does.'
+        'Run them as two invocations.'
     );
   }
 }

@@ -213,8 +213,8 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
     }
   );
   // 2026-10-18: reduced coverage while a signal is suspended (regime.coverage,
-  // generator-written). Read from the data, never inferred here, so the notes
-  // appear exactly on the cycles computed under the suspension.
+  // generator-written). Read from the data, never inferred here: the score note shows on the
+  // cycles computed under it, the chart note for as long as the chart holds a paused week.
   const { score: coverageNote, chart: chartCoverageNote } = coverageNotes(
     regime?.coverage,
     // The notes appear only with a regime; they name the scale the score is read on (as before).

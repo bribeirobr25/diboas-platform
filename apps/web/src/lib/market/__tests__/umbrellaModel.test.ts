@@ -111,6 +111,28 @@ describe('scored cards', () => {
     expect(at(null, 10, 12)).toBe('up'); // no reading yet: like is compared with like
   });
 
+  it('should show, on that run only, also the sentence saying what the return did to the score', () => {
+    const line = (returned_on: string) =>
+      umbrellaCardModel(
+        bitcoin,
+        scoredData({
+          regime: {
+            regime_code: 'NEUTRAL_MIXED',
+            summary: { plain: 'It counts again. It adds no points. The rest follows.' },
+            coverage: {
+              suspended: [],
+              past_pauses: [
+                { signal_id: 'ETF-01', since: '2026-07-01', until: '2026-08-01', returned_on },
+              ],
+            },
+          } as unknown as AnalyticsInitialData['regime'],
+          historical: snaps(10, 12) as AnalyticsInitialData['historical'],
+        })
+      ).plainLine;
+    expect(line('2026-08-02')).toBe('It counts again. It adds no points.');
+    expect(line('2026-07-26')).toBe('It counts again.');
+  });
+
   it('should omit direction with fewer than two real snapshots or a synthetic seed', () => {
     const one = umbrellaCardModel(
       bitcoin,

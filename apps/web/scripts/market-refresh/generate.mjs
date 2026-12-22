@@ -221,15 +221,16 @@ function weeklyOpener(locale) {
   // effect (points removed) from what the other signals did, so a suspension is
   // never narrated as a market move (lib/weekly-opener.mjs).
   const lastRun = previousRun();
+  const today = computed.computed_at.slice(0, 10);
+  const coverage = cycleCoverageNow();
   const parts = planWeeklyOpener({
     prior: priorSnap,
     score: computed.score,
     regimeCode: computed.regime_code,
     currentEtf: byId['ETF-01'],
     priorEtf: lastRun?.signals['ETF-01'],
-    etfReturns: cycleCoverageNow().past_pauses.some(
-      (p) => p.returned_on === computed.computed_at.slice(0, 10)
-    ),
+    etfReturns: coverage.past_pauses.some((p) => p.returned_on === today),
+    etfPauseStarts: coverage.suspended.some((p) => p.since === today),
     // 2026-10-21: the ordinary openers say "this week"; with no snapshot 7±1
     // days back (a missed or extra run) the monthly standing read stands alone.
     weekly: isWeekApart(priorSnap?.date, computed.computed_at),

@@ -143,9 +143,13 @@ describe('the weekly PR about ETF-01, executed', () => {
   it('should warn and go on when the summary is refused', () => {
     const script = runScript(COPY);
     expect(script).toContain('publish-etf-weekly.mjs');
-    const r = bash(script.replace(/node [^|]*\|\|/, '(exit 1) ||'), os.tmpdir(), {});
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etf-copy-'));
+    const out = path.join(dir, 'output');
+    const r = bash(script.replace(/node [^|]*\|\|/, '(exit 1) ||'), dir, { GITHUB_OUTPUT: out });
     expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/^::warning::.*ETF-01 has no reading this week/);
+    expect(r.stdout).toMatch(/^::warning::the newest ETF summary was refused/);
+    expect(fs.readFileSync(out, 'utf8')).toBe('refused=true\n');
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 
   it('keeps a failure of the core refresh step blocking the workflow', () => {

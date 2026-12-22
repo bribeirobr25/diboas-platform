@@ -53,6 +53,8 @@ export function isWeekApart(priorDay, currentDay) {
  * @param {object|undefined} io.priorEtf — the previous run's ETF-01 record
  * @param {boolean} [io.etfReturns] — this run is the first with an ETF-01 reading after a pause
  *   (`coverage.past_pauses[].returned_on`)
+ * @param {boolean} [io.etfPauseStarts] — this run is the first of its pause
+ *   (`coverage.suspended[].since`); without it, the previous run's record decides
  * @param {boolean} [io.weekly] — the previous snapshot is 7±1 days back. The
  *   ordinary openers say "this week" / "a steady week", so without it they are
  *   omitted; the suspension disclosure ("from this update") always applies.
@@ -66,12 +68,15 @@ export function planWeeklyOpener({
   currentEtf,
   priorEtf,
   etfReturns = false,
+  etfPauseStarts,
   weekly = true,
 }) {
   if (!prior || prior.score == null) return [];
   const bandChanged = Boolean(prior.regime_code) && prior.regime_code !== regimeCode;
 
-  const suspensionStarts = isSuspendedEtf(currentEtf) && !isSuspendedEtf(priorEtf);
+  // The coverage dates decide when given: a pause resumed after a week without data never ended.
+  const suspensionStarts =
+    isSuspendedEtf(currentEtf) && (etfPauseStarts ?? !isSuspendedEtf(priorEtf));
   if (suspensionStarts) {
     const removed = Number(priorEtf?.points ?? 0);
     const comparablePrior = prior.score - removed;

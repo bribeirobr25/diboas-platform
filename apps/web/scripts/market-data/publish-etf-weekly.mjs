@@ -5,7 +5,7 @@
  *
  *   node publish-etf-weekly.mjs --store <dir>/market --store-commit <sha> [--as-of <ISO instant>]
  *
- * Takes the newest summary of the Friday the run expects whose cutoff is not after the run. With
+ * Takes the newest summary of the Friday the run expects that was already computed at the run. With
  * none, it writes nothing and says so: the old file then belongs to an older week, and the score
  * reads "no summary" from its date. Exit 0 = written or nothing to write, 1 = refused.
  */
@@ -28,7 +28,7 @@ export function pickSummary(storeDir, nowMs) {
     .readdirSync(dir)
     .filter((n) => n.endsWith('.json'))
     .map((n) => JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')))
-    .filter((s) => Date.parse(s.cutoff) <= nowMs)
+    .filter((s) => Date.parse(s.computed_at) <= nowMs)
     .sort(
       (a, b) =>
         Date.parse(a.cutoff) - Date.parse(b.cutoff) ||

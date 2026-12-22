@@ -3,7 +3,7 @@
  * APPENDED whole rows to the append-only JSONL ledgers (2026-10-20).
  *
  * WHY. `appendJsonlLine` can fail part-way and leave a fragment of a row on
- * disk. The ETF leg is fail-open, so the core refresh carries on and
+ * disk. If the run carries on after it (the fail-open ETF leg did, until MP-12),
  * `create-pull-request` commits every changed file: without this check a
  * fragment would reach the weekly PR silently, and merging it would make it a
  * permanent line of a public append-only ledger. Removing it afterwards would

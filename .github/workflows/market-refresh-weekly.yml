@@ -240,12 +240,14 @@ jobs:
       # Plan MP-12: ETF-01 is read from the store's weekly summary (aggregates only). Fail-open for
       # the run: without this week's summary ETF-01 publishes "no reading" and 0 points.
       - name: Copy this week's ETF summary from the store
+        id: etfcopy
         if: steps.store.outputs.ok == 'true'
         env:
           STORE_COMMIT: ${{ steps.store.outputs.commit }}
         run: |
           node apps/web/scripts/market-data/publish-etf-weekly.mjs --store "$RUNNER_TEMP/analytics/market" --store-commit "$STORE_COMMIT" \
-            || echo "::warning::this week's ETF summary was refused (see this step's log); ETF-01 has no reading this week"
+            || { echo "refused=true" >> "$GITHUB_OUTPUT"
+              echo "::warning::the newest ETF summary was refused (see this step's log); the committed record is kept, and counts only if it is this week's"; }
 
       - name: Install dependencies (frozen)
         run: pnpm install --frozen-lockfile
@@ -276,6 +278,8 @@ jobs:
         id: etf
         # `bash` adds pipefail: if this step dies, a review week must not lose its warning.
         shell: bash
+        env:
+          ETF_REFUSED: ${{ steps.etfcopy.outputs.refused }}
         run: node apps/web/scripts/market-refresh/etf-note.mjs | tee -a "$GITHUB_OUTPUT"
 
       - name: Publish the Money Tools series from the store

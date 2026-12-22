@@ -250,6 +250,7 @@ export function simulatedSummary(mode, nowMs) {
   return {
     reference_week_end: reference,
     cutoff: `${addDays(reference, 4)}T00:00:00.000Z`,
+    computed_at: `${addDays(reference, 4)}T00:00:00.000Z`,
     universe_version: '2026-12-22.1',
     weeks: scored ? weeks : null,
     decision: {

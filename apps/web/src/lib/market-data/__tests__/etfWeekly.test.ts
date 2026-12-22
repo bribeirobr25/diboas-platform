@@ -75,6 +75,7 @@ describe('the allow-list: aggregates only, each of its type', () => {
       'schema',
       'reference_week_end',
       'cutoff',
+      'computed_at',
       'provider',
       'state',
       'reason',
@@ -103,6 +104,10 @@ describe('the allow-list: aggregates only, each of its type', () => {
 
   it.each([
     ['a missing field', (r: Rec) => ({ ...r, cutoff: undefined })],
+    [
+      'a summary computed before its cutoff',
+      (r: Rec) => ({ ...r, computed_at: '2026-11-10T04:00:00Z' }),
+    ],
     ['a figure as text', (r: Rec) => ({ ...r, positives: '3' })],
     ['a net that is not a whole number', (r: Rec) => withNet(r, 0.5)],
     ['a net that is not a number', (r: Rec) => withNet(r, null)],
@@ -223,6 +228,28 @@ describe('no reading: the wording and the confidence of every reason', () => {
     for (const week of [record([-M, M, M, M]), null]) expect(note(week).note).not.toMatch(/\n/);
   });
 
+  it('should keep the review of a carried week, and ask for one when the newest is refused', () => {
+    const computed = {
+      computed_at: '2026-11-10T08:00:00Z',
+      signals: [evaluateEtf01Weekly(record([M, M, M, M]), RUN)],
+    };
+    const row = (run_at: string, hold: boolean) => ({
+      run_at,
+      signals: [{ id: 'ETF-01', values: { holdForReview: hold } }],
+    });
+    const carried = etfNote(computed, { addedRows: [row('2026-11-03T08:00:00Z', true)] });
+    expect(carried).toMatchObject({ hold: true });
+    expect(carried.note).toContain('run of 2026-11-03');
+    expect(carried.note).not.toMatch(/\n/);
+    // An earlier run of the same day is replaced by this one; a clean carried week holds nothing.
+    for (const other of [row('2026-11-10T03:00:00Z', true), row('2026-11-03T08:00:00Z', false)])
+      expect(etfNote(computed, { addedRows: [other] }).hold).toBe(false);
+    expect(etfNote(computed, { refused: true })).toMatchObject({
+      hold: true,
+      note: expect.stringContaining('was refused'),
+    });
+  });
+
   it.each(LOCALES)('should say in %s how many weeks were positive, or that none was', (locale) => {
     for (const nets of [
       [M, M, M, M],
@@ -287,7 +314,11 @@ describe('copying the summary from the store', () => {
       publishEtfWeekly({ storeDir: path.join(root, 'market'), storeCommit: SHA, nowMs, out });
     return { out, publish, read: () => JSON.parse(fs.readFileSync(out, 'utf8')) };
   }
-  const later = { ...summary([M, M, M, M]), cutoff: '2026-11-10T07:00:00.000Z' };
+  const later = {
+    ...summary([M, M, M, M]),
+    cutoff: '2026-11-10T07:00:00.000Z',
+    computed_at: '2026-11-10T07:01:00.000Z',
+  };
 
   it('should take the newest summary that existed at the run, and only of the week due', () => {
     const s = store({
@@ -299,6 +330,21 @@ describe('copying the summary from the store', () => {
     // At 06:00 the 07:00 one did not exist yet: a correction can never use later knowledge.
     expect(s.publish(Date.parse('2026-11-10T06:00:00Z'))).toMatchObject({ state: 'INACTIVE' });
     expect(s.read().cutoff).toBe('2026-11-10T05:00:00.000Z');
+  });
+
+  it('should not take a summary computed after the run, although its cutoff is earlier', () => {
+    // The Wednesday fallback caps the cutoff at the end of Tuesday (etf-summary.mjs).
+    const capped = {
+      ...summary([M, M, M, M]),
+      cutoff: '2026-11-10T23:59:59.999Z',
+      computed_at: '2026-11-11T10:00:00.000Z',
+    };
+    const s = store({ '2026-11-06/a.json': capped });
+    const run = Date.parse('2026-11-11T05:00:00Z');
+    expect(s.publish(run)).toMatchObject({ written: false });
+    const read = (at: number) => evaluateEtf01Weekly(toEtfWeekly(capped, SHA), new Date(at));
+    expect(read(run).values).toMatchObject({ reason: 'no-summary' });
+    expect(read(Date.parse('2026-11-11T10:00:00Z')).state).toBe('ACTIVE');
   });
 
   it('should write nothing when the week has no summary', () => {
@@ -369,7 +415,7 @@ describe('correcting the published run', () => {
 
   it('should refuse a week that gives no reading, or a summary newer than the run', () => {
     expect(() => correctEtf(published(), null)).toThrow(/no ETF reading/);
-    const newer = { ...record([M, M, M, M]), cutoff: '2026-11-10T09:00:00.000Z' };
+    const newer = { ...record([M, M, M, M]), computed_at: '2026-11-10T09:00:00.000Z' };
     expect(() => correctEtf(published(), newer)).toThrow(/no ETF reading/);
   });
 

@@ -516,6 +516,21 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
     );
   });
 
+  it('should not announce again a pause that a week without data did not end', () => {
+    const now = board(before, suspended);
+    const plan = (etfPauseStarts: boolean) =>
+      planWeeklyOpener({
+        prior: { score: now.score, regime_code: now.band?.code },
+        score: now.score,
+        regimeCode: now.band?.code ?? '',
+        currentEtf: suspended,
+        priorEtf: { id: 'ETF-01', state: 'UNAVAILABLE', points: 0, values: { variant: 'unread' } },
+        etfPauseStarts,
+      }).map((p) => p.key);
+    expect(plan(false)).toEqual(['held']);
+    expect(plan(true)[0]).toBe('suspensionStartNoPoints');
+  });
+
   describe('scenario 2 — MAC-01 gains 1 and REL-01 loses 1 with ETF-01 suspended (total 10)', () => {
     const now = board({ ...before, 'MAC-01': 'ACTIVE', 'REL-01': 'INACTIVE' }, suspended);
     const parts = planWeeklyOpener({

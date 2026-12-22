@@ -4,7 +4,7 @@
  *
  * WHY. `create-pull-request` rebuilds `editorial/market-refresh-auto` from
  * `main` on every run. Until now a run refused to start while the previous
- * refresh PR was open (5.464), so one unmerged week cost the next week's run,
+ * refresh PR was open (5.464), so one unmerged week cost the next week's run.
  * Design P: check out `main`, lay the files the
  * open PR changed in the DATA paths on top, run, and publish. The PR then
  * carries both weeks, and the founder's memo edits ride along because the memo

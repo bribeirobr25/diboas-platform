@@ -43,12 +43,16 @@ export interface UmbrellaCardModel {
   plainLine?: string;
 }
 
-/** First sentence of a plain summary — the card-sized cut. The grandmother
- *  templates end sentences with '. '; fall back to the whole string. */
-function firstSentence(text: string): string {
-  const idx = text.indexOf('. ');
-  return idx > 0 ? text.slice(0, idx + 1) : text;
+/** The first `count` sentences of a plain summary, the card-sized cut. The templates end
+ *  sentences with '. '; a text with fewer is returned whole. The week a measure returns takes two:
+ *  the second says what the return did to the score. */
+function leadSentences(text: string, count: number): string {
+  return text
+    .split(/(?<=\.) /)
+    .slice(0, count)
+    .join(' ');
 }
+const firstSentence = (text: string) => leadSentences(text, 1);
 
 const BACKDROP_COMPONENT_ORDER = BACKDROP_CONDITIONS.map((c) => c.id);
 
@@ -74,6 +78,7 @@ export function umbrellaCardModel(
     const snaps = data.historical?.snapshots ?? [];
     const real = data.historical?.synthetic_seed ? [] : snaps;
     let direction: UmbrellaDirection | undefined;
+    let returnsHere = false;
     if (real.length >= 2) {
       const [prev, last] = real.slice(-2);
       // 2026-10-18: on the cycle a suspension STARTS, the two points are not
@@ -84,7 +89,7 @@ export function umbrellaCardModel(
         (s) => s.since === last.date.slice(0, 10)
       );
       // MP-12: the same on the cycle it RETURNS, when points can appear without a market move.
-      const returnsHere = (data.regime?.coverage?.past_pauses ?? []).some(
+      returnsHere = (data.regime?.coverage?.past_pauses ?? []).some(
         (p) => p.returned_on === last.date.slice(0, 10)
       );
       if (!startsHere && !returnsHere) {
@@ -97,7 +102,7 @@ export function umbrellaCardModel(
       available: true,
       bandCode: code as RegimeCode,
       direction,
-      plainLine: plain ? firstSentence(plain) : undefined,
+      plainLine: plain ? leadSentences(plain, returnsHere ? 2 : 1) : undefined,
     };
   }
 

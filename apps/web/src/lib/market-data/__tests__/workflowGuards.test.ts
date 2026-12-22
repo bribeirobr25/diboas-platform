@@ -161,6 +161,25 @@ describe('weekly refresh — ETF-01 comes from the store summary (plan MP-12)', 
     expect(stepText(weekly, ETF_STEP)).toContain("if: steps.store.outputs.ok == 'true'");
   });
 
+  it('should stop the run when the note step dies, and tell it of a refused summary', () => {
+    const note = stepText(weekly, 'Say what ETF-01 reads');
+    expect(note).toMatch(/\n {8}id: etf\n/);
+    expect(note).toMatch(/\n {8}shell: bash\n/); // pipefail: tee must not hide a crash
+    expect(note).not.toContain('continue-on-error');
+    expect(note).toContain('ETF_REFUSED: ${{ steps.etfcopy.outputs.refused }}');
+    const copy = stepText(weekly, ETF_STEP);
+    expect(copy).toMatch(/\n {8}id: etfcopy\n/);
+    expect(copy).toContain('echo "refused=true" >> "$GITHUB_OUTPUT"');
+  });
+
+  it('should read only aggregates of the ETF data from the store, never the per-fund files', () => {
+    const script = readFileSync(join(ROOT, 'apps/web/scripts/market-data/read-store.sh'), 'utf8');
+    const sets = script.match(/^.*sparse-checkout set .*$/gm);
+    expect(sets).toEqual([
+      'git -C "$dir" sparse-checkout set market/daily market/derived market/checks market/etf/summary',
+    ]);
+  });
+
   it('should name a review week in the PR title, after the ledger check and before the memo', () => {
     const title = weekly.slice(weekly.indexOf('title: >-'), weekly.indexOf('body-path:'));
     const at = ['steps.ledgers', 'steps.etf.outputs.hold', 'steps.memo'].map((x) =>

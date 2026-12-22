@@ -4,7 +4,8 @@
  * The private market data store holds the daily figures and writes one aggregate summary a week.
  * `market-data/publish-etf-weekly.mjs` copies that summary, through the allow-list below, into
  * `etf01-weekly.json`; this module turns that file into the ETF-01 record. Nothing per fund ever
- * reaches this repository: a field the allow-list does not name stops the copy.
+ * reaches this repository: only the named fields are copied, and a file that holds any other is
+ * refused.
  *
  * The rule is unchanged (`ETF01_RULE`: at least 3 of the last 4 full weeks above zero, 2 points).
  * The positive weeks are recounted here from the four totals, so a summary whose state disagrees
@@ -69,6 +70,7 @@ const FIELDS = Object.freeze({
   schema: oneOf(ETF_WEEKLY_SCHEMA),
   reference_week_end: isRealDay,
   cutoff: isInstant,
+  computed_at: isInstant,
   provider: nullOr((v) => Object.hasOwn(ETF_PROVIDERS, v)),
   state: oneOf('ACTIVE', 'INACTIVE', 'UNAVAILABLE'),
   reason: nullOr((v) => Object.hasOwn(NO_READING, v) && v !== 'no-summary'),
@@ -102,6 +104,8 @@ export function assertEtfWeekly(record) {
   const cutoff = Date.parse(record.cutoff);
   if (cutoff < summaryFrom || cutoff >= summaryFrom + DAY_MS)
     throw new Error('etf01-weekly: the cutoff is not on the Tuesday after the reference Friday');
+  if (Date.parse(record.computed_at) < cutoff)
+    throw new Error('etf01-weekly: computed before its own cutoff');
   if (record.state === 'UNAVAILABLE') {
     if (record.reason === null) throw new Error('etf01-weekly: UNAVAILABLE without a reason');
     if (record.weeks !== null || record.positives !== null)
@@ -139,6 +143,7 @@ export function toEtfWeekly(summary, storeCommit) {
     schema: ETF_WEEKLY_SCHEMA,
     reference_week_end: summary.reference_week_end,
     cutoff: summary.cutoff,
+    computed_at: summary.computed_at,
     provider: d.selected,
     state: d.state,
     reason: d.reason,
@@ -191,11 +196,11 @@ function noReading(reason, record) {
  */
 export function evaluateEtf01Weekly(record, today) {
   const now = today.getTime();
-  // An older week, or one summarised after this run's own clock, is not this run's reading.
+  // An older week, or a summary that did not exist yet at this run's own clock, is not its reading.
   if (
     record === null ||
     record.reference_week_end !== expectedReference(now) ||
-    Date.parse(record.cutoff) > now
+    !(Date.parse(record.computed_at) <= now)
   )
     return noReading('no-summary', null);
   assertEtfWeekly(record);

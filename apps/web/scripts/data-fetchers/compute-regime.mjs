@@ -27,8 +27,8 @@
  *   - DXY/US10Y/M2/Nasdaq: FRED public CSV
  *   - Gold: Yahoo GC=F (SUBSTITUTE — FRED LBMA retired; D-gold-2026-05-29)
  *   - BTC weekly: Yahoo BTC-USD
- *   - ETF-01: the shared `resolveEtfSignals` route — Polygon shares ledger
- *     first, manual file as the auto-expiring fallback (doc 02 §10.1)
+ *   - ETF-01: the shared `resolveEtfSignals` route, which reads the weekly
+ *     record `etf01-weekly.json` (plan MP-12)
  *
  * Note: this script computes signal states but does NOT write editorial
  * files. The full pipeline (fetch → quality gate → computed.json) is
