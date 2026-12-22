@@ -126,7 +126,7 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
         <p className={styles.stateExplainer}>
           {t(
             'conditions.sectionExplainer',
-            'Three forces set the weather behind every market: what the dollar is doing, what money costs, and how much of it is moving. No single week decides anything. The direction is what matters.'
+            'Three things shape the climate every market lives in: what the dollar is doing, what money costs, and how much of it is moving around. One week on its own settles nothing; what we watch is the direction.'
           )}
         </p>
       </section>

@@ -7,7 +7,7 @@
   },
   "hero": {
     "kicker": "El entorno macro",
-    "subtitle": "Dólar, rendimientos y liquidez: las condiciones detrás de los mercados."
+    "subtitle": "El dólar, el precio del dinero y cuánto dinero circula: las condiciones detrás de los mercados."
   },
   "conditions": {
     "title": "Las tres condiciones",
@@ -29,8 +29,8 @@
     "unavailable": "No disponible"
   },
   "explainers": {
-    "dollar": "El índice amplio del dólar sigue al dólar estadounidense frente a las principales monedas. Un dólar más débil tiende a relajar las condiciones financieras globales; uno firme las mantiene tensas.",
-    "rates": "El rendimiento del Treasury americano a 10 años es el precio de referencia del dinero. Rendimientos a la baja bajan el listón para los demás activos; rendimientos firmes lo suben.",
-    "liquidity": "El M2 mide la oferta monetaria amplia. Una liquidez en expansión es un trasfondo favorable; la contracción lo retira."
+    "dollar": "Este indicador sigue al dólar estadounidense frente a las principales monedas del mundo (el índice amplio del dólar). Cuando el dólar se debilita, el dinero en el mundo tiende a conseguirse con más facilidad; cuando se mantiene firme, el dinero sigue difícil de conseguir.",
+    "rates": "Es lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años): el precio base del dinero. Cuando cede, las demás inversiones tienen un listón más bajo que superar; cuando se mantiene firme, el listón sube.",
+    "liquidity": "Es el total de dinero que circula en la economía de Estados Unidos (M2). Cuando crece, los mercados tienen un trasfondo favorable; cuando se encoge, ese apoyo se retira."
   }
 }

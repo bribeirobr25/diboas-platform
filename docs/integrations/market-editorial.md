@@ -393,13 +393,19 @@ Default to the more conservative §10.1 path when in doubt — overclaiming "con
 
 | Surface                            | While suspended                                                                                                                                                                                                        |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ETF-01 signal sentence             | "ETF flows are not scored for now… a gap in our data, not a sign of outflows or weaker demand."                                                                                                                        |
-| Institutional Demand group         | "…not assessed while the ETF flow indicator is suspended… unavailable, not weak (0 of 2 points)." Status `UNAVAILABLE` (2026-10-19); the closed row shows 0/2 with "Unavailable" instead of the bar.                   |
+| ETF-01 signal sentence             | "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows)… a gap in our data, not a sign that money is leaving or that demand is weaker."                                           |
+| Institutional Demand group         | "…not scored while we have that measure paused… The reading is missing, not weak (0 of 2 points)." Status `UNAVAILABLE` (2026-10-19); the closed row shows 0/2 with "Unavailable" instead of the bar.                  |
 | Plain read, on the cycle it STARTS | Opens by stating the suspension and the points it removed, then what the OTHER signals did against the previous score minus those points. It never calls the drop a market move. Later cycles use the ordinary opener. |
 | Beside the score and the chart     | A reduced-coverage note from `regime.coverage`; the chart note dates it from the first suspended run.                                                                                                                  |
 | Data sources panel                 | "Bitcoin ETF flows · Unavailable"; the row message says why and that collection does not reactivate it.                                                                                                                |
 | Confidence                         | At most **MODERATE** (one unavailable source, the existing rule). Every route to **LOW** is unchanged.                                                                                                                 |
 | Umbrella card                      | No week-over-week direction on the cycle the suspension starts.                                                                                                                                                        |
+
+**Changing a generated sentence.** The wording lives in `apps/web/scripts/market-refresh/templates/` (and the
+fixed page text in the `market*` translation files) in a plain voice: plain words first, a technical name once,
+in parentheses. `PLAIN-VOICE-1` refuses a rewording that drops a value or a figure, changes what a signal adds to
+the score, or uses a term from `config/market-voice-terms.json`. Change all four languages together, from
+approved text, then run `generate.mjs`.
 
 **Memo rule while suspended.** The hand-written memo (`summary.<locale>.{detailed,short,key_*}`) must:
 

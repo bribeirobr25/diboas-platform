@@ -154,7 +154,7 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
               <span>
                 {t(
                   'fallback.outageBody',
-                  'We are restoring the connection to our data sources. The historical archive remains available.'
+                  'We are reconnecting to our data sources. Past readings are still here.'
                 )}
               </span>
             </div>

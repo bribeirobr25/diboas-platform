@@ -1,63 +1,63 @@
 {
   "_comment": "Weekly lead-in for summary.plain (the grandmother layer). generate.mjs weeklyOpener() compares this week's score to the most recent prior snapshot in historical.json and prepends one of these, ahead of the transition-agnostic monthly 'standing' read, which already names the band. Slots: {score} {max} {prior}, plus {points} for the suspension keys. Suspension keys (2026-10-18, lib/weekly-opener.mjs): on the cycle where the ETF-01 suspension starts, 'suspensionStart' (or 'suspensionStartNoPoints') states the data effect, then 'othersHeld'/'othersUp'/'othersDown' report the other signals against the prior score minus the removed points ({prior} is that comparable figure). Shown only when a genuine prior snapshot exists. Every key must exist in all four locales: generate.mjs throws on a missing one.",
   "held": {
-    "en": "A steady week — still {score} of {max}.",
-    "pt-BR": "Uma semana estável — ainda {score} de {max}.",
-    "es": "Una semana estable — todavía {score} de {max}.",
-    "de": "Eine ruhige Woche — weiterhin {score} von {max}."
+    "en": "A steady week: the score is still {score} of {max}.",
+    "pt-BR": "Uma semana estável: a nota continua em {score} de {max}.",
+    "es": "Una semana estable: la puntuación sigue en {score} de {max}.",
+    "de": "Eine ruhige Woche: Der Wert liegt weiterhin bei {score} von {max}."
   },
   "moveUp": {
-    "en": "The score firmed a little this week, from {prior} to {score} of {max}.",
-    "pt-BR": "A pontuação se firmou um pouco nesta semana, de {prior} para {score} de {max}.",
-    "es": "La puntuación mejoró un poco esta semana, de {prior} a {score} de {max}.",
-    "de": "Der Wert festigte sich diese Woche etwas, von {prior} auf {score} von {max}."
+    "en": "The score rose from {prior} to {score} of {max} this week, and the reading stays at the same level.",
+    "pt-BR": "A nota subiu de {prior} para {score} de {max} nesta semana, e a leitura continua no mesmo nível.",
+    "es": "La puntuación subió de {prior} a {score} de {max} esta semana, y la lectura sigue en el mismo nivel.",
+    "de": "Der Wert ist diese Woche von {prior} auf {score} von {max} gestiegen; die Einordnung bleibt auf derselben Stufe."
   },
   "moveDown": {
-    "en": "The score eased a little this week, from {prior} to {score} of {max}.",
-    "pt-BR": "A pontuação cedeu um pouco nesta semana, de {prior} para {score} de {max}.",
-    "es": "La puntuación cedió un poco esta semana, de {prior} a {score} de {max}.",
-    "de": "Der Wert gab diese Woche etwas nach, von {prior} auf {score} von {max}."
+    "en": "The score fell from {prior} to {score} of {max} this week, and the reading stays at the same level.",
+    "pt-BR": "A nota caiu de {prior} para {score} de {max} nesta semana, e a leitura continua no mesmo nível.",
+    "es": "La puntuación bajó de {prior} a {score} de {max} esta semana, y la lectura sigue en el mismo nivel.",
+    "de": "Der Wert ist diese Woche von {prior} auf {score} von {max} gefallen; die Einordnung bleibt auf derselben Stufe."
   },
   "bandUp": {
-    "en": "This week the read stepped up a level, from {prior} to {score} of {max}.",
-    "pt-BR": "Nesta semana a leitura subiu um nível, de {prior} para {score} de {max}.",
-    "es": "Esta semana la lectura subió un nivel, de {prior} a {score} de {max}.",
-    "de": "Diese Woche rückte die Bewertung eine Stufe höher, von {prior} auf {score} von {max}."
+    "en": "The score rose from {prior} to {score} of {max} this week, which moves the reading to a higher level.",
+    "pt-BR": "A nota subiu de {prior} para {score} de {max} nesta semana, o que leva a leitura para um nível mais alto.",
+    "es": "La puntuación subió de {prior} a {score} de {max} esta semana, lo que lleva la lectura a un nivel más alto.",
+    "de": "Der Wert ist diese Woche von {prior} auf {score} von {max} gestiegen; damit kommt die Einordnung auf eine höhere Stufe."
   },
   "bandDown": {
-    "en": "This week the read stepped down a level, from {prior} to {score} of {max}.",
-    "pt-BR": "Nesta semana a leitura desceu um nível, de {prior} para {score} de {max}.",
-    "es": "Esta semana la lectura bajó un nivel, de {prior} a {score} de {max}.",
-    "de": "Diese Woche rückte die Bewertung eine Stufe tiefer, von {prior} auf {score} von {max}."
+    "en": "The score fell from {prior} to {score} of {max} this week, which moves the reading to a lower level.",
+    "pt-BR": "A nota caiu de {prior} para {score} de {max} nesta semana, o que leva a leitura para um nível mais baixo.",
+    "es": "La puntuación bajó de {prior} a {score} de {max} esta semana, lo que lleva la lectura a un nivel más bajo.",
+    "de": "Der Wert ist diese Woche von {prior} auf {score} von {max} gefallen; damit kommt die Einordnung auf eine niedrigere Stufe."
   },
   "suspensionStart": {
-    "en": "From this update, the ETF flow indicator is suspended because its data cannot be verified week by week. Its {points} points no longer count, which is a change in our data, not in the market.",
-    "pt-BR": "A partir desta atualização, o indicador de fluxos de ETF está suspenso porque seus dados não podem ser verificados semana a semana. Os {points} pontos dele deixam de contar, o que é uma mudança nos nossos dados, não no mercado.",
-    "es": "Desde esta actualización, el indicador de flujos de ETF queda suspendido porque sus datos no pueden verificarse semana a semana. Sus {points} puntos dejan de contar, lo que es un cambio en nuestros datos, no en el mercado.",
-    "de": "Ab diesem Update ist der ETF-Fluss-Indikator ausgesetzt, weil sich seine Daten nicht Woche für Woche prüfen lassen. Seine {points} Punkte zählen nicht mehr. Das ist eine Änderung in unseren Daten, nicht im Markt."
+    "en": "From this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points no longer count: that is a change in our data, not in the market.",
+    "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Os {points} pontos dele deixam de contar: é uma mudança nos nossos dados, não no mercado.",
+    "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. Sus {points} puntos dejan de contar: es un cambio en nuestros datos, no en el mercado.",
+    "de": "Ab diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht mehr: Das ist eine Änderung in unseren Daten, nicht im Markt."
   },
   "suspensionStartNoPoints": {
-    "en": "From this update, the ETF flow indicator is suspended because its data cannot be verified week by week. It was adding no points, so this does not move the score.",
-    "pt-BR": "A partir desta atualização, o indicador de fluxos de ETF está suspenso porque seus dados não podem ser verificados semana a semana. Ele não somava pontos, então isso não muda a pontuação.",
-    "es": "Desde esta actualización, el indicador de flujos de ETF queda suspendido porque sus datos no pueden verificarse semana a semana. No sumaba puntos, así que esto no cambia la puntuación.",
-    "de": "Ab diesem Update ist der ETF-Fluss-Indikator ausgesetzt, weil sich seine Daten nicht Woche für Woche prüfen lassen. Er brachte keine Punkte, daher ändert das den Wert nicht."
+    "en": "From this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. It was adding no points, so this does not move the score.",
+    "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Ele não somava pontos, então isso não muda a nota.",
+    "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. No sumaba puntos, así que esto no cambia la puntuación.",
+    "de": "Ab diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Sie brachte keine Punkte, daher ändert das den Wert nicht."
   },
   "othersHeld": {
-    "en": "The combined score of the other signals is unchanged, at {score} of {max}.",
-    "pt-BR": "A pontuação conjunta dos demais sinais ficou igual, em {score} de {max}.",
-    "es": "La puntuación conjunta de las demás señales no cambió: {score} de {max}.",
-    "de": "Der Gesamtwert der übrigen Signale ist unverändert, bei {score} von {max}."
+    "en": "Counting only the other measures, the score is unchanged at {score} of {max}.",
+    "pt-BR": "Contando só os outros medidores, a nota ficou igual, em {score} de {max}.",
+    "es": "Contando solo los demás indicadores, la puntuación no cambió: {score} de {max}.",
+    "de": "Nur die übrigen Kennzahlen gezählt, ist der Wert unverändert bei {score} von {max}."
   },
   "othersUp": {
-    "en": "Across the other signals, the score firmed from a comparable {prior} to {score} of {max}.",
-    "pt-BR": "Nos demais sinais, a pontuação subiu de um equivalente a {prior} para {score} de {max}.",
-    "es": "En las demás señales, la puntuación subió de un equivalente a {prior} a {score} de {max}.",
-    "de": "Bei den übrigen Signalen stieg der Wert von vergleichbaren {prior} auf {score} von {max}."
+    "en": "Counting only the other measures, the score rose from {prior} to {score} of {max}.",
+    "pt-BR": "Contando só os outros medidores, a nota subiu de {prior} para {score} de {max}.",
+    "es": "Contando solo los demás indicadores, la puntuación subió de {prior} a {score} de {max}.",
+    "de": "Nur die übrigen Kennzahlen gezählt, stieg der Wert von {prior} auf {score} von {max}."
   },
   "othersDown": {
-    "en": "Across the other signals, the score eased from a comparable {prior} to {score} of {max}.",
-    "pt-BR": "Nos demais sinais, a pontuação caiu de um equivalente a {prior} para {score} de {max}.",
-    "es": "En las demás señales, la puntuación bajó de un equivalente a {prior} a {score} de {max}.",
-    "de": "Bei den übrigen Signalen sank der Wert von vergleichbaren {prior} auf {score} von {max}."
+    "en": "Counting only the other measures, the score fell from {prior} to {score} of {max}.",
+    "pt-BR": "Contando só os outros medidores, a nota caiu de {prior} para {score} de {max}.",
+    "es": "Contando solo los demás indicadores, la puntuación bajó de {prior} a {score} de {max}.",
+    "de": "Nur die übrigen Kennzahlen gezählt, sank der Wert von {prior} auf {score} von {max}."
   }
 }

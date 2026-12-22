@@ -4,156 +4,156 @@
     "_comment": "PENDING_ALL 5.192, founder-ruled option (a), authorised 2026-09-15. Keyed by (signal x STATE), like signal-sentences.json. It was keyed by id ALONE, while generate.mjs#watchingIds() picks the two signals nearest a flip REGARDLESS of state — so a phrase written for one state was emitted in the other. Ten of the eleven presupposed a state; on 2026-09-15 production read 'nearly all of what we track is aligned toward the price. What we're watching: whether the price can climb back above its long middle line' with BTC-01 ACTIVE and already above that line. ACTIVE phrases watch a supportive condition PERSISTING; INACTIVE phrases watch it TURNING. Both states are required for every signal.",
     "BTC-01": {
       "ACTIVE": {
-        "en": "whether the price can hold above its long middle line",
-        "pt-BR": "se o preço consegue se manter acima da sua linha média longa",
-        "es": "si el precio logra mantenerse por encima de su línea media larga",
-        "de": "ob der Preis sich über seiner langen Mittellinie halten kann"
+        "en": "whether the price stays above its mid-term trend",
+        "pt-BR": "se o preço se mantém acima da tendência de médio prazo",
+        "es": "si el precio se mantiene por encima de la tendencia a medio plazo",
+        "de": "ob der Preis über dem mittelfristigen Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether the price can climb back above its long middle line",
-        "pt-BR": "se o preço consegue voltar acima da sua linha média longa",
-        "es": "si el precio logra volver por encima de su línea media larga",
-        "de": "ob der Preis wieder über seine lange Mittellinie klettern kann"
+        "en": "whether the price rises above its mid-term trend",
+        "pt-BR": "se o preço passa para cima da tendência de médio prazo",
+        "es": "si el precio sube por encima de la tendencia a medio plazo",
+        "de": "ob der Preis über den mittelfristigen Trend steigt"
       }
     },
     "BTC-02": {
       "ACTIVE": {
-        "en": "whether the price keeps the slow line it has held for years",
-        "pt-BR": "se o preço mantém a linha lenta que segurou por anos",
-        "es": "si el precio conserva la línea lenta que sostuvo durante años",
-        "de": "ob der Preis die langsame Linie hält, die er jahrelang gehalten hat"
+        "en": "whether the price stays above its long-term trend",
+        "pt-BR": "se o preço se mantém acima da tendência de longo prazo",
+        "es": "si el precio se mantiene por encima de la tendencia a largo plazo",
+        "de": "ob der Preis über dem langfristigen Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether the price can reclaim the slow line it has held for years",
-        "pt-BR": "se o preço consegue retomar a linha lenta que segurou por anos",
-        "es": "si el precio recupera la línea lenta que sostuvo durante años",
-        "de": "ob der Preis die langsame Linie zurückerobern kann, die er jahrelang gehalten hat"
+        "en": "whether the price rises above its long-term trend",
+        "pt-BR": "se o preço passa para cima da tendência de longo prazo",
+        "es": "si el precio sube por encima de la tendencia a largo plazo",
+        "de": "ob der Preis über den langfristigen Trend steigt"
       }
     },
     "BTC-03": {
       "ACTIVE": {
-        "en": "whether the monthly mood keeps warming",
-        "pt-BR": "se o humor mensal continua esquentando",
-        "es": "si el ánimo mensual sigue templándose",
-        "de": "ob sich die Monatsstimmung weiter aufhellt"
+        "en": "whether the monthly pace keeps picking up",
+        "pt-BR": "se o ritmo mensal continua acelerando",
+        "es": "si el ritmo mensual sigue acelerándose",
+        "de": "ob das monatliche Tempo weiter zulegt"
       },
       "INACTIVE": {
-        "en": "whether the monthly mood stops cooling",
-        "pt-BR": "se o humor mensal para de esfriar",
-        "es": "si el ánimo mensual deja de enfriarse",
-        "de": "ob sich die Monatsstimmung nicht weiter abkühlt"
+        "en": "whether the monthly pace starts to pick up",
+        "pt-BR": "se o ritmo mensal começa a acelerar",
+        "es": "si el ritmo mensual empieza a acelerarse",
+        "de": "ob das monatliche Tempo zuzulegen beginnt"
       }
     },
     "BTC-04": {
       "ACTIVE": {
-        "en": "whether the short-term pulse keeps its footing",
-        "pt-BR": "se o pulso de curto prazo mantém o pé firme",
-        "es": "si el pulso a corto plazo mantiene el pie firme",
-        "de": "ob der kurzfristige Puls seinen Halt behält"
+        "en": "whether the short-term pace stays above its floor",
+        "pt-BR": "se o ritmo de curto prazo se mantém acima do piso",
+        "es": "si el ritmo a corto plazo se mantiene por encima de su suelo",
+        "de": "ob das kurzfristige Tempo über seiner Untergrenze bleibt"
       },
       "INACTIVE": {
-        "en": "whether the short-term pulse finds its footing",
-        "pt-BR": "se o pulso de curto prazo firma o pé",
-        "es": "si el pulso a corto plazo afirma el pie",
-        "de": "ob der kurzfristige Puls Halt findet"
+        "en": "whether the short-term pace rises above its floor",
+        "pt-BR": "se o ritmo de curto prazo passa para cima do piso",
+        "es": "si el ritmo a corto plazo sube por encima de su suelo",
+        "de": "ob das kurzfristige Tempo über seine Untergrenze steigt"
       }
     },
     "MAC-01": {
       "ACTIVE": {
-        "en": "whether the dollar keeps its grip loose",
-        "pt-BR": "se o dólar mantém o aperto frouxo",
-        "es": "si el dólar mantiene floja su presión",
-        "de": "ob der Dollar seinen Griff locker lässt"
+        "en": "whether the dollar stays soft",
+        "pt-BR": "se o dólar continua fraco",
+        "es": "si el dólar sigue débil",
+        "de": "ob der Dollar schwach bleibt"
       },
       "INACTIVE": {
-        "en": "whether the dollar loosens its grip",
-        "pt-BR": "se o dólar afrouxa o aperto",
-        "es": "si el dólar afloja su presión",
-        "de": "ob der Dollar seinen Griff lockert"
+        "en": "whether the dollar turns soft",
+        "pt-BR": "se o dólar enfraquece",
+        "es": "si el dólar se debilita",
+        "de": "ob der Dollar schwächer wird"
       }
     },
     "MAC-02": {
       "ACTIVE": {
-        "en": "whether borrowing costs keep easing",
-        "pt-BR": "se o custo do dinheiro continua cedendo",
-        "es": "si el coste del dinero sigue cediendo",
-        "de": "ob die Zinsen weiter nachgeben"
+        "en": "whether the cost of money stays below its average",
+        "pt-BR": "se o custo do dinheiro continua abaixo da sua média",
+        "es": "si el precio del dinero sigue por debajo de su media",
+        "de": "ob der Preis des Geldes unter seinem Durchschnitt bleibt"
       },
       "INACTIVE": {
-        "en": "whether borrowing costs finally ease",
-        "pt-BR": "se o custo do dinheiro finalmente cede",
-        "es": "si el coste del dinero por fin cede",
-        "de": "ob die Zinsen endlich nachgeben"
+        "en": "whether the cost of money falls below its average",
+        "pt-BR": "se o custo do dinheiro cai abaixo da sua média",
+        "es": "si el precio del dinero baja de su media",
+        "de": "ob der Preis des Geldes unter seinen Durchschnitt fällt"
       }
     },
     "MAC-03": {
       "ACTIVE": {
-        "en": "whether more money keeps flowing into the system",
-        "pt-BR": "se mais dinheiro continua entrando no sistema",
-        "es": "si sigue entrando más dinero en el sistema",
-        "de": "ob weiter mehr Geld ins System fließt"
+        "en": "whether the money in circulation keeps growing",
+        "pt-BR": "se o dinheiro na praça continua crescendo",
+        "es": "si el dinero en circulación sigue creciendo",
+        "de": "ob die Geldmenge im Umlauf weiter wächst"
       },
       "INACTIVE": {
-        "en": "whether money starts flowing into the system again",
-        "pt-BR": "se o dinheiro volta a entrar no sistema",
-        "es": "si el dinero vuelve a entrar en el sistema",
-        "de": "ob wieder Geld ins System fließt"
+        "en": "whether the money in circulation starts growing",
+        "pt-BR": "se o dinheiro na praça começa a crescer",
+        "es": "si el dinero en circulación empieza a crecer",
+        "de": "ob die Geldmenge im Umlauf zu wachsen beginnt"
       }
     },
     "ETF-01": {
       "ACTIVE": {
-        "en": "whether the big funds keep buying",
-        "pt-BR": "se os grandes fundos continuam comprando",
-        "es": "si los grandes fondos siguen comprando",
-        "de": "ob die großen Fonds weiter kaufen"
+        "en": "whether money keeps going into the big Bitcoin funds",
+        "pt-BR": "se continua entrando dinheiro nos grandes fundos de Bitcoin",
+        "es": "si sigue entrando dinero en los grandes fondos de Bitcoin",
+        "de": "ob weiter Geld in die großen Bitcoin-Fonds fließt"
       },
       "INACTIVE": {
-        "en": "whether the big funds start buying again",
-        "pt-BR": "se os grandes fundos voltam a comprar",
-        "es": "si los grandes fondos vuelven a comprar",
-        "de": "ob die großen Fonds wieder kaufen"
+        "en": "whether money starts going into the big Bitcoin funds",
+        "pt-BR": "se começa a entrar dinheiro nos grandes fundos de Bitcoin",
+        "es": "si empieza a entrar dinero en los grandes fondos de Bitcoin",
+        "de": "ob Geld in die großen Bitcoin-Fonds zu fließen beginnt"
       }
     },
     "REL-01": {
       "ACTIVE": {
-        "en": "whether Bitcoin keeps winning against gold",
-        "pt-BR": "se o Bitcoin continua ganhando do ouro",
-        "es": "si Bitcoin sigue ganando al oro",
-        "de": "ob Bitcoin weiter gegen Gold gewinnt"
+        "en": "whether Bitcoin stays ahead of gold",
+        "pt-BR": "se o Bitcoin continua à frente do ouro",
+        "es": "si Bitcoin sigue por delante del oro",
+        "de": "ob Bitcoin vor Gold bleibt"
       },
       "INACTIVE": {
-        "en": "whether Bitcoin starts winning against gold again",
-        "pt-BR": "se o Bitcoin volta a ganhar do ouro",
-        "es": "si Bitcoin vuelve a ganar al oro",
-        "de": "ob Bitcoin wieder gegen Gold gewinnt"
+        "en": "whether Bitcoin pulls ahead of gold",
+        "pt-BR": "se o Bitcoin passa à frente do ouro",
+        "es": "si Bitcoin se pone por delante del oro",
+        "de": "ob sich Bitcoin vor Gold schiebt"
       }
     },
     "REL-02": {
       "ACTIVE": {
-        "en": "whether Bitcoin keeps its lead over the stock market",
-        "pt-BR": "se o Bitcoin mantém a dianteira sobre a bolsa",
-        "es": "si Bitcoin mantiene la delantera sobre la bolsa",
-        "de": "ob Bitcoin seinen Vorsprung vor dem Aktienmarkt hält"
+        "en": "whether Bitcoin stays ahead of the Nasdaq",
+        "pt-BR": "se o Bitcoin continua à frente da Nasdaq",
+        "es": "si Bitcoin sigue por delante del Nasdaq",
+        "de": "ob Bitcoin vor dem Nasdaq bleibt"
       },
       "INACTIVE": {
-        "en": "whether Bitcoin regains its lead over the stock market",
-        "pt-BR": "se o Bitcoin retoma a dianteira sobre a bolsa",
-        "es": "si Bitcoin recupera la delantera sobre la bolsa",
-        "de": "ob Bitcoin seinen Vorsprung vor dem Aktienmarkt zurückgewinnt"
+        "en": "whether Bitcoin pulls ahead of the Nasdaq",
+        "pt-BR": "se o Bitcoin passa à frente da Nasdaq",
+        "es": "si Bitcoin se pone por delante del Nasdaq",
+        "de": "ob sich Bitcoin vor den Nasdaq schiebt"
       }
     },
     "REL-03": {
       "ACTIVE": {
-        "en": "whether the stock market itself stays steady",
-        "pt-BR": "se a própria bolsa segue firme",
-        "es": "si la propia bolsa se mantiene firme",
-        "de": "ob der Aktienmarkt selbst stabil bleibt"
+        "en": "whether the wider market stays above its own trend",
+        "pt-BR": "se o mercado amplo se mantém acima da própria tendência",
+        "es": "si el mercado amplio se mantiene por encima de su propia tendencia",
+        "de": "ob der breitere Markt über seinem eigenen Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether the stock market itself steadies",
-        "pt-BR": "se a própria bolsa se firma",
-        "es": "si la propia bolsa se afirma",
-        "de": "ob der Aktienmarkt selbst zur Ruhe kommt"
+        "en": "whether the wider market rises above its own trend",
+        "pt-BR": "se o mercado amplo passa para cima da própria tendência",
+        "es": "si el mercado amplio sube por encima de su propia tendencia",
+        "de": "ob der breitere Markt über seinen eigenen Trend steigt"
       }
     }
   }

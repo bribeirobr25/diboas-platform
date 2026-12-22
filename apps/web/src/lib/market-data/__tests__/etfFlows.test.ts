@@ -328,10 +328,10 @@ describe('the gapped sentence can actually be published (the 5.133 trap)', () =>
     // An unavailable state that dead-ends is the empty-state defect. Each
     // locale names the condition that brings the signal back.
     const resolves = {
-      en: /returns once/i,
-      'pt-BR': /volta a pontuar/i,
-      es: /vuelve a puntuar/i,
-      de: /zählt wieder/i,
+      en: /counts again once/i,
+      'pt-BR': /volta a contar quando/i,
+      es: /vuelve a contar cuando/i,
+      de: /zählt wieder, sobald/i,
     };
     for (const [l, re] of Object.entries(resolves)) expect(String(gapped[l]), l).toMatch(re);
   });

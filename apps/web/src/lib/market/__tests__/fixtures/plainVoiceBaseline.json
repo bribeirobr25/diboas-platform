@@ -1,0 +1,1115 @@
+{
+  "$comment": "The values and written figures each /market string carries, per language: `values|figures`, every mention counted. Taken from the founder-approved text after proving it carries the same set as the text it replaced (one approved departure: the chart note counts its 'two' effects). A rewording may not change it. `termPins` are short hashes of every banned term; they may only be added to.",
+  "strings": {
+    "group-summaries.json:btc_structure.weak": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:btc_structure.mixed": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:btc_structure.mixedComposed": {
+      "en": "against,max,points,supportive|",
+      "pt-BR": "against,max,points,supportive|",
+      "es": "against,max,points,supportive|",
+      "de": "against,max,points,supportive|"
+    },
+    "group-summaries.json:btc_structure.strong": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:macro_environment.weak": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:macro_environment.mixed": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:macro_environment.mixedComposed": {
+      "en": "against,max,points,supportive|",
+      "pt-BR": "against,max,points,supportive|",
+      "es": "against,max,points,supportive|",
+      "de": "against,max,points,supportive|"
+    },
+    "group-summaries.json:macro_environment.strong": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:institutional_demand.weak": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:institutional_demand.mixed": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:institutional_demand.strong": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:institutional_demand.unavailable": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:institutional_demand.suspended": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:relative_strength.weak": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:relative_strength.mixed": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:relative_strength.mixedComposed": {
+      "en": "against,max,points,supportive|",
+      "pt-BR": "against,max,points,supportive|",
+      "es": "against,max,points,supportive|",
+      "de": "against,max,points,supportive|"
+    },
+    "group-summaries.json:relative_strength.mixedBackdropOnly": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:relative_strength.mixedLeadsBoth": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "group-summaries.json:relative_strength.strong": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "plain-phrases.json:watching.BTC-01.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-01.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-02.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-02.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-03.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-03.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-04.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.BTC-04.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-01.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-01.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-02.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-02.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-03.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.MAC-03.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.ETF-01.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.ETF-01.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-01.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-01.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-02.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-02.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-03.ACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-phrases.json:watching.REL-03.INACTIVE": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "plain-summaries.json:HOSTILE.standing.0": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:HOSTILE.standing.1": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:HOSTILE.standing.2": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:DEFENSIVE.standing.0": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:DEFENSIVE.standing.1": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:DEFENSIVE.standing.2": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:NEUTRAL_MIXED.standing.0": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:NEUTRAL_MIXED.standing.1": {
+      "en": "watching|half,half",
+      "pt-BR": "watching|metade,metade",
+      "es": "watching|mitad,mitad",
+      "de": "watching|hälfte,hälfte"
+    },
+    "plain-summaries.json:NEUTRAL_MIXED.standing.2": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:CONSTRUCTIVE.standing.0": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:CONSTRUCTIVE.standing.1": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:CONSTRUCTIVE.standing.2": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:VERY_FAVORABLE.standing.0": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:VERY_FAVORABLE.standing.1": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "plain-summaries.json:VERY_FAVORABLE.standing.2": {
+      "en": "watching|",
+      "pt-BR": "watching|",
+      "es": "watching|",
+      "de": "watching|"
+    },
+    "signal-labels.json:BTC-01": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:BTC-02": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:BTC-03": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:BTC-04": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:MAC-01": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:MAC-02": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:MAC-03": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:REL-01": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:REL-02": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-labels.json:REL-03": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-sentences.json:BTC-01.ACTIVE": {
+      "en": "close,ema20,gapAbs,monthName|20,20",
+      "pt-BR": "close,ema20,gapAbs,monthName|20,20",
+      "es": "close,ema20,gapAbs,monthName|20,20",
+      "de": "close,ema20,gapAbs,monthName|20,20"
+    },
+    "signal-sentences.json:BTC-01.INACTIVE": {
+      "en": "close,ema20,gapAbs,monthName|20,20",
+      "pt-BR": "close,ema20,gapAbs,monthName|20,20",
+      "es": "close,ema20,gapAbs,monthName|20,20",
+      "de": "close,ema20,gapAbs,monthName|20,20"
+    },
+    "signal-sentences.json:BTC-02.ACTIVE": {
+      "en": "close,gapAbs,monthName,sma50|50,50",
+      "pt-BR": "close,gapAbs,monthName,sma50|50,50",
+      "es": "close,gapAbs,monthName,sma50|50,50",
+      "de": "close,gapAbs,monthName,sma50|50,50"
+    },
+    "signal-sentences.json:BTC-02.INACTIVE": {
+      "en": "close,gapAbs,monthName,sma50|50,50",
+      "pt-BR": "close,gapAbs,monthName,sma50|50,50",
+      "es": "close,gapAbs,monthName,sma50|50,50",
+      "de": "close,gapAbs,monthName,sma50|50,50"
+    },
+    "signal-sentences.json:BTC-03.ACTIVE": {
+      "en": "rsiCur,rsiPrev|",
+      "pt-BR": "rsiCur,rsiPrev|",
+      "es": "rsiCur,rsiPrev|",
+      "de": "rsiCur,rsiPrev|"
+    },
+    "signal-sentences.json:BTC-03.INACTIVE": {
+      "en": "rsiCur,rsiPrev|",
+      "pt-BR": "rsiCur,rsiPrev|",
+      "es": "rsiCur,rsiPrev|",
+      "de": "rsiCur,rsiPrev|"
+    },
+    "signal-sentences.json:BTC-04.ACTIVE": {
+      "en": "stochK|10",
+      "pt-BR": "stochK|10",
+      "es": "stochK|10",
+      "de": "stochK|10"
+    },
+    "signal-sentences.json:BTC-04.INACTIVE": {
+      "en": "stochK|10",
+      "pt-BR": "stochK|10",
+      "es": "stochK|10",
+      "de": "stochK|10"
+    },
+    "signal-sentences.json:MAC-01.ACTIVE": {
+      "en": "close,ema20,rsi|20",
+      "pt-BR": "close,ema20,rsi|20",
+      "es": "close,ema20,rsi|20",
+      "de": "close,ema20,rsi|20"
+    },
+    "signal-sentences.json:MAC-01.INACTIVE": {
+      "en": "close,ema20,rsi|20",
+      "pt-BR": "close,ema20,rsi|20",
+      "es": "close,ema20,rsi|20",
+      "de": "close,ema20,rsi|20"
+    },
+    "signal-sentences.json:MAC-02.ACTIVE": {
+      "en": "close,ema20|10,10,20",
+      "pt-BR": "close,ema20|10,10,20",
+      "es": "close,ema20|10,10,20",
+      "de": "close,ema20|10,10,20"
+    },
+    "signal-sentences.json:MAC-02.INACTIVE": {
+      "en": "close,ema20|10,10,20",
+      "pt-BR": "close,ema20|10,10,20",
+      "es": "close,ema20|10,10,20",
+      "de": "close,ema20|10,10,20"
+    },
+    "signal-sentences.json:MAC-03.ACTIVE": {
+      "en": "roc12m|2",
+      "pt-BR": "roc12m|12,2",
+      "es": "roc12m|2",
+      "de": "roc12m|2"
+    },
+    "signal-sentences.json:MAC-03.INACTIVE": {
+      "en": "roc12m|2",
+      "pt-BR": "roc12m|12,12,2",
+      "es": "roc12m|2",
+      "de": "roc12m|2"
+    },
+    "signal-sentences.json:ETF-01.ACTIVE": {
+      "en": "positives|4",
+      "pt-BR": "positives|4",
+      "es": "positives|4",
+      "de": "positives|4"
+    },
+    "signal-sentences.json:ETF-01.INACTIVE": {
+      "en": "positives|4",
+      "pt-BR": "positives|4",
+      "es": "positives|4",
+      "de": "positives|4"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE": {
+      "en": "snapshots,warmupTarget|four",
+      "pt-BR": "snapshots,warmupTarget|quatro",
+      "es": "snapshots,warmupTarget|cuatro",
+      "de": "snapshots,warmupTarget|vier"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.gapped": {
+      "en": "gapDays|four,four,two",
+      "pt-BR": "gapDays|duas,quatro,quatro",
+      "es": "gapDays|cuatro,cuatro,dos",
+      "de": "gapDays|vier,vier,zwei"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.suspended": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "signal-sentences.json:REL-01.ACTIVE": {
+      "en": "ratio,ratioEma|20",
+      "pt-BR": "ratio,ratioEma|20",
+      "es": "ratio,ratioEma|20",
+      "de": "ratio,ratioEma|20"
+    },
+    "signal-sentences.json:REL-01.INACTIVE": {
+      "en": "ratio,ratioEma|20",
+      "pt-BR": "ratio,ratioEma|20",
+      "es": "ratio,ratioEma|20",
+      "de": "ratio,ratioEma|20"
+    },
+    "signal-sentences.json:REL-02.ACTIVE": {
+      "en": "ratio,ratioEma|20",
+      "pt-BR": "ratio,ratioEma|20",
+      "es": "ratio,ratioEma|20",
+      "de": "ratio,ratioEma|20"
+    },
+    "signal-sentences.json:REL-02.INACTIVE": {
+      "en": "ratio,ratioEma|20",
+      "pt-BR": "ratio,ratioEma|20",
+      "es": "ratio,ratioEma|20",
+      "de": "ratio,ratioEma|20"
+    },
+    "signal-sentences.json:REL-03.ACTIVE": {
+      "en": "close,ema20|20",
+      "pt-BR": "close,ema20|20",
+      "es": "close,ema20|20",
+      "de": "close,ema20|20"
+    },
+    "signal-sentences.json:REL-03.INACTIVE": {
+      "en": "close,ema20|20",
+      "pt-BR": "close,ema20|20",
+      "es": "close,ema20|20",
+      "de": "close,ema20|20"
+    },
+    "state-beats.json:opening.weak": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:opening.mixed": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:opening.mixedComposed": {
+      "en": "against,supportive|",
+      "pt-BR": "against,supportive|",
+      "es": "against,supportive|",
+      "de": "against,supportive|"
+    },
+    "state-beats.json:opening.strong": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-01.movedSupportive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-01.movedRestrictive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-01.holdSupportive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-01.holdRestrictive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-01.nowSupportive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-01.nowRestrictive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-02.movedSupportive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-02.movedRestrictive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-02.holdSupportive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-02.holdRestrictive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-02.nowSupportive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-02.nowRestrictive": {
+      "en": "|20",
+      "pt-BR": "|20",
+      "es": "|20",
+      "de": "|20"
+    },
+    "state-beats.json:beat.MAC-03.movedSupportive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-03.movedRestrictive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-03.holdSupportive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-03.holdRestrictive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-03.nowSupportive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:beat.MAC-03.nowRestrictive": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "state-beats.json:depth.MAC-01.supportive": {
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi|"
+    },
+    "state-beats.json:depth.MAC-01.restrictive": {
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,rsi|",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi|"
+    },
+    "state-beats.json:depth.MAC-01.freshSupportive": {
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|"
+    },
+    "state-beats.json:depth.MAC-01.freshRestrictive": {
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise|"
+    },
+    "state-beats.json:depth.MAC-02.supportive": {
+      "en": "closePrecise,ema20Precise|10,10",
+      "pt-BR": "closePrecise,ema20Precise|10,10,20",
+      "es": "closePrecise,ema20Precise|10,10,20",
+      "de": "closePrecise,ema20Precise|10,10,20"
+    },
+    "state-beats.json:depth.MAC-02.restrictive": {
+      "en": "closePrecise,ema20Precise|10,10",
+      "pt-BR": "closePrecise,ema20Precise|10,10,20",
+      "es": "closePrecise,ema20Precise|10,10,20",
+      "de": "closePrecise,ema20Precise|10,10,20"
+    },
+    "state-beats.json:depth.MAC-02.freshSupportive": {
+      "en": "closePrecise,ema20Precise,priorClosePrecise|10,10",
+      "pt-BR": "closePrecise,ema20Precise,priorClosePrecise|10,10,20",
+      "es": "closePrecise,ema20Precise,priorClosePrecise|10,10,20",
+      "de": "closePrecise,ema20Precise,priorClosePrecise|10,10,20"
+    },
+    "state-beats.json:depth.MAC-02.freshRestrictive": {
+      "en": "closePrecise,ema20Precise,priorClosePrecise|10,10",
+      "pt-BR": "closePrecise,ema20Precise,priorClosePrecise|10,10,20",
+      "es": "closePrecise,ema20Precise,priorClosePrecise|10,10,20",
+      "de": "closePrecise,ema20Precise,priorClosePrecise|10,10,20"
+    },
+    "state-beats.json:depth.MAC-03.supportive": {
+      "en": "mom,roc12m|2",
+      "pt-BR": "mom,roc12m|12,2",
+      "es": "mom,roc12m|2",
+      "de": "mom,roc12m|2"
+    },
+    "state-beats.json:depth.MAC-03.restrictive": {
+      "en": "momSigned,roc12m|2",
+      "pt-BR": "momSigned,roc12m|12,2",
+      "es": "momSigned,roc12m|2",
+      "de": "momSigned,roc12m|2"
+    },
+    "state-beats.json:depth.MAC-03.freshSupportive": {
+      "en": "mom,roc12m|2",
+      "pt-BR": "momSigned,roc12m|12,2",
+      "es": "momSigned,roc12m|2",
+      "de": "momSigned,roc12m|2"
+    },
+    "state-beats.json:depth.MAC-03.freshRestrictive": {
+      "en": "momSigned,roc12m|2",
+      "pt-BR": "momSigned,roc12m|12,2",
+      "es": "momSigned,roc12m|2",
+      "de": "momSigned,roc12m|2"
+    },
+    "weekly-openers.json:held": {
+      "en": "max,score|",
+      "pt-BR": "max,score|",
+      "es": "max,score|",
+      "de": "max,score|"
+    },
+    "weekly-openers.json:moveUp": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "weekly-openers.json:moveDown": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "weekly-openers.json:bandUp": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "weekly-openers.json:bandDown": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "weekly-openers.json:suspensionStart": {
+      "en": "points|",
+      "pt-BR": "points|",
+      "es": "points|",
+      "de": "points|"
+    },
+    "weekly-openers.json:suspensionStartNoPoints": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "weekly-openers.json:othersHeld": {
+      "en": "max,score|",
+      "pt-BR": "max,score|",
+      "es": "max,score|",
+      "de": "max,score|"
+    },
+    "weekly-openers.json:othersUp": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "weekly-openers.json:othersDown": {
+      "en": "max,prior,score|",
+      "pt-BR": "max,prior,score|",
+      "es": "max,prior,score|",
+      "de": "max,prior,score|"
+    },
+    "market.json:hero.subtitle": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:dashboard.lowReason.lead": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:dashboard.lowReason.etf": {
+      "en": "date|",
+      "pt-BR": "date|",
+      "es": "date|",
+      "de": "date|"
+    },
+    "market.json:dashboard.lowReason.staleOne": {
+      "en": "sources|",
+      "pt-BR": "sources|",
+      "es": "sources|",
+      "de": "sources|"
+    },
+    "market.json:dashboard.lowReason.staleOther": {
+      "en": "sources|",
+      "pt-BR": "sources|",
+      "es": "sources|",
+      "de": "sources|"
+    },
+    "market.json:dashboard.lowReason.unavailable": {
+      "en": "count|",
+      "pt-BR": "count|",
+      "es": "count|",
+      "de": "count|"
+    },
+    "market.json:dashboard.historicalLead": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:dashboard.dataStatusLead": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:dashboard.coverageNote": {
+      "en": "max,points|",
+      "pt-BR": "max,points|",
+      "es": "max,points|",
+      "de": "max,points|"
+    },
+    "market.json:dashboard.chartCoverageNote": {
+      "en": "date|two",
+      "pt-BR": "date|duas",
+      "es": "date|dos",
+      "de": "date|zwei"
+    },
+    "market.json:dashboard.dataSource": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:cta.headline": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:cta.body": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:cta.shareText": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:fallback.outageBody": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:fallback.partialOutageBody": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market.json:conditions.sectionExplainer": {
+      "en": "|three",
+      "pt-BR": "|três",
+      "es": "|tres",
+      "de": "|drei"
+    },
+    "market-bitcoin.json:hero.subtitle": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market-backdrop.json:hero.subtitle": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market-backdrop.json:explainers.dollar": {
+      "en": "|",
+      "pt-BR": "|",
+      "es": "|",
+      "de": "|"
+    },
+    "market-backdrop.json:explainers.rates": {
+      "en": "|10,10",
+      "pt-BR": "|10,10",
+      "es": "|10,10",
+      "de": "|10,10"
+    },
+    "market-backdrop.json:explainers.liquidity": {
+      "en": "|2",
+      "pt-BR": "|2",
+      "es": "|2",
+      "de": "|2"
+    }
+  },
+  "termPins": [
+    "62abf236556f",
+    "40a293431a6e",
+    "3a6642ad25f0",
+    "32b0f98703b9",
+    "966acf5a2901",
+    "a7e8a2b566ee",
+    "b609fd1db3f2",
+    "dfbff3e1cf22",
+    "2fe01a4e4d71",
+    "a4cea80f691c",
+    "38bb472d582c",
+    "577a03050d84",
+    "b61e6c36b192",
+    "124a65858e8b",
+    "601d4f8b0dc0",
+    "f7ce90d71ef4",
+    "7104297bd48d",
+    "bea1d0b25970",
+    "79ca79c4ff84",
+    "c63df063ac68",
+    "574cc0a6823d",
+    "c5fff113bbc4",
+    "a6d803e9dba2",
+    "d4201858a5cd",
+    "982aa7932552",
+    "e14ef3b0291a",
+    "8b391c41e16d",
+    "4c3da8189bcf",
+    "ecf22895244f",
+    "8f49bed49890",
+    "aab07df8c445",
+    "d9a011c17b9b",
+    "13869463a538",
+    "21d64b755883",
+    "51a000f9da20",
+    "07968271a6ab",
+    "a9f3569f502e",
+    "800b3583cb35",
+    "4f578d95caf3",
+    "177316c096d2",
+    "db3ff95a05d3",
+    "8fcc634c7fd9",
+    "8d317f5e2328",
+    "8f08e63537b2",
+    "9516cf389012",
+    "901299c3af63",
+    "3483db5a10b3",
+    "bc0b77fc363a",
+    "78abece1fa4e",
+    "2947e3ea473c",
+    "7b208b472b14",
+    "f91c1441e388",
+    "fd9c8593b640",
+    "a7874ae31933",
+    "dbac0fd4fd52",
+    "084bf2ffafa6",
+    "f519030e83e6",
+    "072e9b3d53d1",
+    "9eee87f87c10",
+    "97fad4c171a3",
+    "0eb1da9d6d4d",
+    "7aba0a1095c1",
+    "db4316ea04f3",
+    "3b7c6e8ab8f6",
+    "e64707ab8ad1",
+    "a4289f6182d9",
+    "60c3825f9ee0",
+    "d09f26cf3582",
+    "1c4442a17b7c",
+    "86e78730b89b",
+    "35bc08e903ea",
+    "86ff37255db3",
+    "4484188ae02b",
+    "7f44250d82d2",
+    "bab9fc432276",
+    "fbb8c8f85ed5",
+    "524f11106ebe",
+    "439b700810c6",
+    "4ac96d929be5",
+    "9b3e5a177818",
+    "34615d97c40b",
+    "caf26436b96e",
+    "82ac1e2da68e",
+    "724e03d3e401",
+    "891a2f560a27",
+    "d3790524cda3",
+    "7cc86d7b2fb3",
+    "39900e647bd8",
+    "16a1df0a8872",
+    "3f8f933dc83c",
+    "d7b99ca29ef2",
+    "de5625105c1d",
+    "107af65d9916",
+    "7fe9cfe4aac4",
+    "f19ebabf629c",
+    "a40ff14c3f9f",
+    "75bef41153a0",
+    "486ce87acd26",
+    "1378de66801b",
+    "8baca96dc8ed",
+    "5a457d689e46",
+    "3a4de09a06f2",
+    "2ee684956465",
+    "d139e8314b99",
+    "d146415e3b7b",
+    "42f69a112180",
+    "9835fe2c96c3",
+    "5cacc38b06fc",
+    "eaa65075a470",
+    "b85c6c305fb8",
+    "0037d17b1567",
+    "4df35f41f119",
+    "7351cfc8e385",
+    "7d92bc0433d8",
+    "211fcd3308c6",
+    "ff192cd3c3c8",
+    "e5dde1ece13e",
+    "519e83d3371e",
+    "b06e79b90687",
+    "3e53df6a1683",
+    "2f5e55131d2b",
+    "331b319630a1",
+    "e9fd68ba8d02",
+    "834b3dd4c22a",
+    "29b27b5819af",
+    "a05a0d091b7e",
+    "7ff88f8b4d2e",
+    "ee192e19ac33",
+    "3b8ce29619e7",
+    "e66baedc72d5",
+    "704211d0c041",
+    "2fcafa57e94b",
+    "5298c9b73766",
+    "20652be8e999",
+    "8366f842716f",
+    "d109ed2f3192",
+    "2508e16583da",
+    "7f829e8def36",
+    "df9bd97171db",
+    "199621bcc6a5",
+    "ebe9abcec6c5",
+    "8efe6a7693f4",
+    "10736eb2f502",
+    "3f17251c4216",
+    "5516b19710c6",
+    "ddbd57729598",
+    "d1653099b2e1",
+    "8f019227a80a",
+    "cebf44707cbc",
+    "1aaf1a3c0dce",
+    "864e2e1b1900",
+    "fb545003b004",
+    "4067a1872e9d",
+    "24734896d2c9",
+    "112d35705a8f",
+    "15f022f4c86b",
+    "1905bfc96674",
+    "ab53fc43b1dd",
+    "1a571e98aaee",
+    "d10cb9e88a9b",
+    "8ec250fde7da",
+    "3d7f8bbe059d",
+    "c50c9484d4f3",
+    "ad284b514e3b",
+    "bfe160c03d5c",
+    "121184c2d40d"
+  ]
+}

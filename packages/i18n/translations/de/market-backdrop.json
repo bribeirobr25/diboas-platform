@@ -7,7 +7,7 @@
   },
   "hero": {
     "kicker": "Das Makro-Umfeld",
-    "subtitle": "Dollar, Renditen und Liquidität: die Bedingungen hinter den Märkten."
+    "subtitle": "Der Dollar, der Preis des Geldes und wie viel Geld unterwegs ist: die Bedingungen hinter den Märkten."
   },
   "conditions": {
     "title": "Die drei Bedingungen",
@@ -29,8 +29,8 @@
     "unavailable": "Nicht verfügbar"
   },
   "explainers": {
-    "dollar": "Der breite Dollar-Index verfolgt den US-Dollar gegenüber den wichtigsten Währungen. Ein weicherer Dollar lockert tendenziell die globalen Finanzbedingungen; ein fester hält sie straff.",
-    "rates": "Die Rendite 10-jähriger US-Staatsanleihen ist der Ankerpreis des Geldes. Nachgebende Renditen senken die Messlatte für andere Anlagen; feste Renditen heben sie an.",
-    "liquidity": "M2 misst die breite Geldmenge. Wachsende Liquidität ist ein unterstützendes Umfeld; eine Schrumpfung entzieht es."
+    "dollar": "Diese Kennzahl verfolgt den US-Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index). Wird der Dollar schwächer, kommt man weltweit tendenziell leichter an Geld; bleibt er fest, bleibt Geld knapp.",
+    "rates": "Das ist, was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen): der Grundpreis des Geldes. Gibt sie nach, liegt die Messlatte für andere Anlagen niedriger; bleibt sie fest, steigt die Messlatte.",
+    "liquidity": "Das ist die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2). Wächst sie, haben die Märkte ein unterstützendes Umfeld; schrumpft sie, wird diese Unterstützung entzogen."
   }
 }

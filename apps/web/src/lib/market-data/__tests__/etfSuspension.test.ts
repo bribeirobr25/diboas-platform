@@ -395,22 +395,22 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
 
   /** Old claims, per locale. Their return is the regression these tests exist for. */
   const ALL_ATTRIBUTED_TO_DATA: Record<string, RegExp> = {
-    en: /reflects our data, not the market/,
-    'pt-BR': /reflete nossos dados, não o mercado/,
-    es: /refleja nuestros datos, no el mercado/,
-    de: /spiegelt unsere Daten wider, nicht den Markt/,
+    en: /(?:reflects|is a change in) our data, not (?:in )?the market/i,
+    'pt-BR': /(?:reflete|mudança nos) nossos dados, não (?:n?o) mercado/i,
+    es: /(?:refleja|cambio en) nuestros datos, no (?:en )?el mercado/i,
+    de: /unsere(?:n)? Daten(?: wider)?, nicht (?:den|im) Markt/i,
   };
   const EVERY_SIGNAL_HELD: Record<string, RegExp> = {
-    en: /other signals held/i,
-    'pt-BR': /demais sinais se mantiveram/i,
-    es: /demás señales se mantuvieron/i,
-    de: /übrigen Signale blieben unverändert/i,
+    en: /other (?:signals|measures) (?:held|are unchanged|did not change|stayed)/i,
+    'pt-BR': /(?:demais sinais|outros medidores) (?:se mantiveram|não mudaram|ficaram iguais)/i,
+    es: /demás (?:señales|indicadores) (?:se mantuvieron|no cambiaron|siguen igual)/i,
+    de: /übrigen (?:Signale|Kennzahlen) (?:blieben|sind) unverändert/i,
   };
   const COMBINED: Record<string, RegExp> = {
-    en: /combined score of the other signals is unchanged/i,
-    'pt-BR': /pontuação conjunta dos demais sinais ficou igual/i,
-    es: /puntuación conjunta de las demás señales no cambió/i,
-    de: /Gesamtwert der übrigen Signale ist unverändert/i,
+    en: /counting only the other measures, the score is unchanged/i,
+    'pt-BR': /contando só os outros medidores, a nota ficou igual/i,
+    es: /contando solo los demás indicadores, la puntuación no cambió/i,
+    de: /nur die übrigen Kennzahlen gezählt, ist der Wert unverändert/i,
   };
 
   type Sig = { id: string; state: string; weight: number; values?: object };
@@ -483,6 +483,8 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
         expect(opener).toContain('10'); // the comparable prior without them
         expect(opener).toContain('8'); // where the other signals took the score
         expect(opener).not.toMatch(EVERY_SIGNAL_HELD[locale]);
+        // Control: the pattern knows the wording in use. The opener says it of the two points only.
+        expect(opener).toMatch(ALL_ATTRIBUTED_TO_DATA[locale]);
         const d = market(locale);
         const { chart } = coverageNotes(coverage, 14, locale, {
           score: d.coverageNote,

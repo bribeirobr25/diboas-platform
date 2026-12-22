@@ -13,16 +13,16 @@
     "de": "der langfristige Trend"
   },
   "BTC-03": {
-    "en": "monthly momentum",
-    "pt-BR": "o momentum mensal",
-    "es": "el impulso mensual",
-    "de": "das monatliche Momentum"
+    "en": "the monthly pace",
+    "pt-BR": "o ritmo mensal",
+    "es": "el ritmo mensual",
+    "de": "das monatliche Tempo"
   },
   "BTC-04": {
-    "en": "short-term momentum",
-    "pt-BR": "o momentum de curto prazo",
-    "es": "el impulso a corto plazo",
-    "de": "das kurzfristige Momentum"
+    "en": "the short-term pace",
+    "pt-BR": "o ritmo de curto prazo",
+    "es": "el ritmo a corto plazo",
+    "de": "das kurzfristige Tempo"
   },
   "MAC-01": {
     "en": "the dollar",
@@ -31,16 +31,16 @@
     "de": "der Dollar"
   },
   "MAC-02": {
-    "en": "yields",
-    "pt-BR": "os juros",
-    "es": "los rendimientos",
-    "de": "die Renditen"
+    "en": "the cost of money",
+    "pt-BR": "o custo do dinheiro",
+    "es": "el precio del dinero",
+    "de": "der Preis des Geldes"
   },
   "MAC-03": {
-    "en": "liquidity",
-    "pt-BR": "a liquidez",
-    "es": "la liquidez",
-    "de": "die Liquidität"
+    "en": "the money in circulation",
+    "pt-BR": "o dinheiro na praça",
+    "es": "el dinero en circulación",
+    "de": "die Geldmenge im Umlauf"
   },
   "REL-01": {
     "en": "gold",

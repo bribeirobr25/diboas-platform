@@ -19,10 +19,10 @@
     },
     "lowReason": {
       "lead": "Por qué la confianza es baja:",
-      "etf": "los datos de flujos de ETF de Bitcoin no tienen un registro semanal completo desde el {date}. Este indicador está suspendido y cuenta cero puntos, así que no cambia la puntuación en sí.",
-      "staleOne": "{sources} no se ha actualizado en el plazo previsto, así que esta lectura usa datos más antiguos de lo habitual.",
-      "staleOther": "{sources} no se han actualizado en el plazo previsto, así que esta lectura usa datos más antiguos de lo habitual.",
-      "unavailable": "{count} fuentes de datos no están disponibles ahora, así que esta lectura cubre menos indicadores de lo habitual."
+      "etf": "el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no tiene una semana completa de datos desde el {date}. Lo hemos pausado: cuenta cero puntos, así que no cambia la puntuación en sí.",
+      "staleOne": "{sources} no ha enviado su actualización a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
+      "staleOther": "{sources} no han enviado sus actualizaciones a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
+      "unavailable": "{count} de nuestras fuentes de datos no responden ahora, así que esta lectura mira menos indicadores de lo habitual."
     },
     "regimeLabels": {
       "VERY_FAVORABLE": "Muy favorable",
@@ -33,13 +33,13 @@
     },
     "signalsSectionTitle": "Grupos de señales",
     "historicalTitle": "Score a lo largo del tiempo",
-    "historicalLead": "Dónde ha estado el entorno, semana a semana desde que el framework entró en funcionamiento.",
+    "historicalLead": "Cómo ha estado el panorama, semana a semana, desde que empezamos a publicar esta lectura.",
     "historicalAriaLabel": "Puntuación del entorno macro en cada semana desde que el framework entró en funcionamiento",
     "historicalTableDate": "Fecha",
     "historicalTableScore": "Score",
     "historicalTableRegime": "Régimen",
     "dataStatusTitle": "Fuentes de datos",
-    "dataStatusLead": "Confianza en vivo por fuente upstream.",
+    "dataStatusLead": "Cómo de actualizada está ahora cada una de nuestras fuentes de datos.",
     "freshness": {
       "FRESH": "Actual",
       "DELAYED": "Retrasado",
@@ -56,8 +56,8 @@
       "btcEtf": "Flujos de ETF de Bitcoin"
     },
     "memoToggle": "Leer el memorando completo de la semana",
-    "coverageNote": "Cobertura reducida: el indicador de flujos de ETF está suspendido porque sus datos no pueden verificarse semana a semana. Sus {points} puntos no cuentan, y la puntuación se sigue leyendo en la escala de {max} puntos. Un cambio de puntuación causado por esto es un cambio en nuestros datos, no un movimiento del mercado.",
-    "chartCoverageNote": "Desde el {date}, las puntuaciones dejan de contar el indicador de flujos de ETF, que está suspendido. Un cambio en ese punto puede combinar la retirada de sus puntos con movimientos en las demás señales.",
+    "coverageNote": "Menos indicadores de lo habitual: hemos pausado el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. Sus {points} puntos no cuentan, y la puntuación se sigue leyendo sobre {max}. Si la puntuación cambia por esto, es un cambio en nuestros datos, no un movimiento del mercado.",
+    "chartCoverageNote": "Desde el {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que está pausado. Un cambio en ese punto puede mezclar dos cosas: la salida de sus puntos y los movimientos de los demás indicadores.",
     "dataSource": "Todos los datos provienen de diBoaS Analytics."
   },
   "cta": {
@@ -70,9 +70,9 @@
   },
   "fallback": {
     "outageTitle": "Datos en vivo temporalmente no disponibles",
-    "outageBody": "Estamos restableciendo la conexión con nuestras fuentes de datos. El histórico sigue disponible.",
+    "outageBody": "Estamos volviendo a conectar con nuestras fuentes de datos. Las lecturas anteriores siguen aquí.",
     "partialOutageTitle": "Algunas fuentes de datos están retrasadas",
-    "partialOutageBody": "La mayoría de las señales están actualizadas. Una o más fuentes upstream se están poniendo al día; la confianza puede ser menor de lo habitual."
+    "partialOutageBody": "La mayoría de los indicadores están al día. Una o más de nuestras fuentes van con retraso, así que la confianza puede ser menor de lo habitual."
   },
   "disclaimer": {
     "host": {
@@ -112,7 +112,7 @@
     }
   },
   "conditions": {
-    "sectionExplainer": "Tres fuerzas marcan el clima detrás de todos los mercados: qué hace el dólar, cuánto cuesta el dinero y cuánto está circulando. Ninguna semana aislada decide nada. Lo que importa es la dirección.",
+    "sectionExplainer": "Tres cosas marcan el clima en el que vive cualquier mercado: qué hace el dólar, cuánto cuesta el dinero y cuánto dinero está circulando. Una semana sola no decide nada; lo que miramos es la dirección.",
     "depthToggle": "Qué hay detrás de las tres condiciones"
   }
 }
