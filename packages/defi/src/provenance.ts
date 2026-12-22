@@ -23,8 +23,11 @@ import type {
   ProtocolApy,
   StrategyDef,
 } from './types';
-import { isLiveObservation } from './types';
+import { EVIDENCE_SOURCES, isLiveObservation } from './types';
 import { legRequiresCurrentRate } from './catalogueEvidence';
+
+/** One order on every screen, whichever leg came from which source. */
+const SOURCE_ORDER = Object.keys(EVIDENCE_SOURCES) as EvidenceSourceId[];
 
 export type ProvenanceState = 'live' | 'mixed' | 'fixture';
 
@@ -110,7 +113,7 @@ export interface StrategyProvenance {
    */
   newestLiveAsOf: string | null;
   /**
-   * EVERY source a live leg came from, once each, in allocation order (`5.440`, `5.1135`).
+   * EVERY source a live leg came from, once each, in the registry's order (`5.440`, `5.1135`).
    *
    * The rendered attribution is looked up from these ids via `sourceLabelOf`, so Product
    * carries no provider name. All of them are named: with two live sources, crediting only
@@ -238,6 +241,6 @@ export function strategyProvenance(
     // though vitest/tsup strip types without checking).
     /* Newest by RETRIEVAL time. Both fields come from the same live legs. */
     newestLiveAsOf: newestLive?.asOf ?? null,
-    liveSources: [...new Set(liveObservations.map((stamp) => stamp.source))],
+    liveSources: SOURCE_ORDER.filter((id) => liveObservations.some((s) => s.source === id)),
   };
 }

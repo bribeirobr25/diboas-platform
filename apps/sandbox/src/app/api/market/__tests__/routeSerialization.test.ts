@@ -114,7 +114,7 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
     ['closed', ENABLED, 'llama-down'],
     ['switched off', { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama' }, 'answer'],
   ] as const)(
-    'second source: with DeFiLlama %s the three rates stay live and a strategy can start',
+    'second source: with DeFiLlama %s the three rates stay live and no rate blocks a strategy',
     async (_, env, mode) => {
       const r = await runCase(env, mode);
       const live = r.mBody.apys.filter((a: any) => a.stamp.source === 'arbitrum');

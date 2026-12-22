@@ -439,6 +439,9 @@ describe('5.440 — liveness is a property of the stamp, not the provider name',
     expect(strategy.allocation.length).toBeGreaterThan(2);
     const p = strategyProvenance(strategy, apys);
     expect(p.liveSources).toEqual(['defillama', 'arbitrum']);
+    // The same order when the other source served the first leg.
+    const swapped = apys.map((a, i) => ({ ...a, stamp: stamps[(i + 1) % 2] }));
+    expect(strategyProvenance(strategy, swapped).liveSources).toEqual(['defillama', 'arbitrum']);
     expect(p.newestLiveAsOf).toBe('2026-12-22T10:00:00.000Z');
     apys[1] = { ...apys[1], stamp: FIXTURE_STAMP };
     expect(strategyProvenance(strategy, apys).liveSources).toEqual(['defillama']);
