@@ -1,15 +1,16 @@
 /**
  * Shared sendEmail utility
  *
- * Wraps email sending in a non-blocking fire-and-forget pattern.
+ * Sends an email without making the visitor wait: the server stays alive until it is done.
  * Failures are logged but never propagated to the caller.
  *
  * Usage:
  *   sendEmailAsync('welcome', recipientEmail, data, locale);
  *
- * This eliminates duplicated fire-and-forget boilerplate across routes.
+ * One place for the retry, the delivery row and `runAfterResponse`, instead of one per route.
  */
 
+import { runAfterResponse } from '@/lib/api/runAfterResponse';
 import { Logger } from '@/lib/monitoring/Logger';
 import { logEmailDelivery, type DeliveryTemplate } from '@/lib/email/deliveryLogger';
 import { CircuitBreaker } from '@/lib/utils/CircuitBreaker';
@@ -82,11 +83,9 @@ interface SendEmailOptions {
 }
 
 /**
- * Send an email asynchronously (fire-and-forget).
- *
- * The function returns void synchronously. The actual email sending
- * happens in a detached promise chain. Errors are caught and logged
- * but never thrown to the caller.
+ * Start sending an email and return at once. The sending and its delivery row go through
+ * `runAfterResponse`, so the server is kept alive until both are done (5.1045). Errors are caught
+ * and logged but never thrown to the caller.
  */
 export function sendEmailAsync(options: SendEmailOptions): void {
   const { method, recipient, template, locale, data, enrichData, recordDelivery } = options;
@@ -119,7 +118,7 @@ export function sendEmailAsync(options: SendEmailOptions): void {
     }
 
     if (recordDelivery) {
-      logEmailDelivery({
+      await logEmailDelivery({
         recipientEmail: recipient,
         template,
         locale,
@@ -129,11 +128,15 @@ export function sendEmailAsync(options: SendEmailOptions): void {
     }
   };
 
-  execute().catch((err) => {
-    Logger.error(
-      `[Email] Failed to send ${template} email`,
-      {},
-      err instanceof Error ? err : undefined
-    );
+  runAfterResponse(`email:${template}`, async () => {
+    try {
+      await execute();
+    } catch (err) {
+      Logger.error(
+        `[Email] Failed to send ${template} email`,
+        {},
+        err instanceof Error ? err : undefined
+      );
+    }
   });
 }

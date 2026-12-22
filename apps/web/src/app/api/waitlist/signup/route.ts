@@ -27,6 +27,7 @@ import {
   isValidName,
 } from '@/lib/api/validators';
 import { logRequestStart, logRequestEnd } from '@/lib/api/requestLogger';
+import { runAfterResponse } from '@/lib/api/runAfterResponse';
 import { Logger } from '@/lib/monitoring/Logger';
 import { classifyRequest } from '@/lib/security/verifyHuman';
 import { waitlistApplicationService } from '@/lib/waitingList/WaitlistApplicationService';
@@ -100,8 +101,8 @@ export async function POST(request: NextRequest): Promise<NextResponse<SignupRes
     if (rateLimited) return rateLimited as NextResponse<SignupResponse>;
     // BotID Stage 1 (5.22): LOG-ONLY classification — placed AFTER the rate-limit
     // early-return so rate-limited requests never trigger the (billed) check.
-    // Fire-and-forget: classifyRequest never rejects (fail-open, unit-proven).
-    void classifyRequest('waitlist-signup');
+    // Never awaited: the answer does not depend on it (fail-open, unit-proven).
+    runAfterResponse('botid:waitlist-signup', () => classifyRequest('waitlist-signup'));
 
     const body = await readJsonObject<WaitlistSignupBody>(request);
 

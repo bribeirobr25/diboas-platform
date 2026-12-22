@@ -300,7 +300,6 @@ Prioritized by real-world impact (ref: Vercel React Best Practices).
 - **`next/dynamic` with `ssr: false`:** For heavy client-only components (charts, editors, rich text)
 - **Cross-request LRU caching:** For frequently accessed data shared across requests
 - **`React.cache()` for per-request dedup:** Wrap repeated DB queries or auth checks within a single request
-- **`after()` from `next/server`:** Schedule non-blocking work (logging, analytics, email) after response is sent
 - **SWR for client-side data fetching:** Automatic deduplication, caching, and revalidation
 - **`content-visibility: auto`:** For long scrollable lists (transaction history, activity feeds)
 - **`useRef` for transient values:** Store frequently-changing non-UI values (mouse position, intervals) without re-renders
@@ -410,6 +409,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 - Use refs (not state) for values that should not trigger re-renders
 - Service classes with global listeners → store bound references, remove in `destroy()`
 - Never include state-setter output in same effect's dependency array if the effect sets that state
+- Server work that outlives the answer (email, audit row) → `runAfterResponse` in `apps/web` (`after()` in `apps/sandbox`), never a bare, `void` or `.catch()` call: Vercel may freeze it (gate `AFTER-RESPONSE-1`)
 
 ## Accessibility Standards
 

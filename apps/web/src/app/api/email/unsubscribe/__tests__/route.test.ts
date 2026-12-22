@@ -30,9 +30,9 @@ vi.mock('@/lib/security/encryption', () => ({
   hmacHash: (...args: unknown[]) => hmacHash(...args),
 }));
 
-const logAuditEvent = vi.fn();
+const recordAuditEvent = vi.fn();
 vi.mock('@/lib/audit/AuditService', () => ({
-  logAuditEvent: (...args: unknown[]) => logAuditEvent(...args),
+  recordAuditEvent: (...args: unknown[]) => recordAuditEvent(...args),
 }));
 
 const mockSql = vi.fn();
@@ -76,7 +76,7 @@ const sqlValues = (call = 0) => mockSql.mock.calls[call].slice(1);
 beforeEach(() => {
   applyRateLimit.mockReset().mockResolvedValue(null);
   hmacHash.mockReset().mockImplementation((v: string) => fakeHmac(v));
-  logAuditEvent.mockReset();
+  recordAuditEvent.mockReset();
   mockSql.mockReset().mockResolvedValue([]);
   timingSafeEqualSpy.mockReset();
 });
@@ -110,7 +110,7 @@ describe('GET /api/email/unsubscribe — redirect only', () => {
     expect(location.pathname).toBe('/de/email-preferences');
     expect(location.searchParams.get('t')).toBe(t);
     expect(mockSql).not.toHaveBeenCalled();
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it('should re-encode legacy id and token as t and default to en when no language is sent', async () => {
@@ -163,7 +163,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     const [optOut, , whereId] = sqlValues();
     expect(optOut).toBe(true);
     expect(whereId).toBe(ID);
-    expect(logAuditEvent).toHaveBeenCalledWith({
+    expect(recordAuditEvent).toHaveBeenCalledWith({
       eventType: 'EMAIL_UNSUBSCRIBED',
       entityType: 'waitlist_entry',
       entityId: ID.substring(0, 16),
@@ -175,7 +175,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     await POST(postReq(`?t=${encodeT(ID, TOKEN)}`));
     const logged = JSON.stringify([
       (Logger.info as ReturnType<typeof vi.fn>).mock.calls,
-      logAuditEvent.mock.calls,
+      recordAuditEvent.mock.calls,
     ]);
     expect(logged).not.toContain(ID);
     expect(Logger.info).toHaveBeenCalledWith('Email email_unsubscribed', {
@@ -202,7 +202,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ success: false, error: 'Invalid request' });
     expect(mockSql).not.toHaveBeenCalled();
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it('should fail closed and write nothing when the HMAC key is unavailable', async () => {
@@ -267,7 +267,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     expect(res.status).toBe(200);
     expect((await res.json()).message).toBe('You have been re-subscribed to diBoaS emails.');
     expect(sqlValues()[0]).toBe(false);
-    expect(logAuditEvent).toHaveBeenCalledWith(
+    expect(recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: 'EMAIL_RESUBSCRIBED',
         details: { action: 'resubscribe' },
@@ -284,7 +284,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
       const res = await POST(postReq('', { id: ID, token: TOKEN, action }));
       expect(res.status).toBe(400);
       expect(mockSql).not.toHaveBeenCalled();
-      expect(logAuditEvent).not.toHaveBeenCalled();
+      expect(recordAuditEvent).not.toHaveBeenCalled();
     }
   );
 
@@ -292,7 +292,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     const res = await POST(postReq('', { id: ID, token: TOKEN, action: '' }));
     expect(res.status).toBe(200);
     expect(sqlValues()[0]).toBe(true);
-    expect(logAuditEvent).toHaveBeenCalledWith(
+    expect(recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ eventType: 'EMAIL_UNSUBSCRIBED' })
     );
   });
@@ -305,7 +305,7 @@ describe('POST /api/email/unsubscribe — HMAC verification', () => {
     const body = await res.json();
     expect(body).toEqual({ success: false, error: 'An error occurred' });
     expect(JSON.stringify(body)).not.toContain('db-host-1');
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
     expect(Logger.error).toHaveBeenCalledWith('Unsubscribe error', {}, err);
   });
 

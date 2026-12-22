@@ -43,6 +43,7 @@ const SECURITY_AT_100: Record<string, string[]> = {
     'src/lib/privacy/**',
     'src/app/api/consent/route.ts',
     'src/app/api/monitoring/route.ts',
+    'src/lib/api/runAfterResponse.ts',
     'src/lib/api/routeHelpers.ts',
     'src/lib/api/validators.ts',
     'src/lib/utils/redactContext.ts',
@@ -78,7 +79,7 @@ const SECURITY_AT_100: Record<string, string[]> = {
 };
 
 /** How many 100% keys each workspace has (5.893): raise it when a file is locked, never lower it. */
-const LOCKED_AT_100: Record<string, number> = { web: 25, sandbox: 13 }; // web 24 → 25: sentryTraceConsent.ts (P15 B1c)
+const LOCKED_AT_100: Record<string, number> = { web: 26, sandbox: 13 }; // web 24 → 25: sentryTraceConsent.ts (P15 B1c)
 
 /** The measured scope of each workspace, exactly (agent D findings 1–2). */
 const PINNED_SCOPE: Record<string, { include: string[]; exclude: string[] }> = {

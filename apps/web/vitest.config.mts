@@ -37,6 +37,8 @@ const COVERAGE_THRESHOLDS = {
   'src/lib/privacy/**': { 100: true },
   'src/app/api/consent/route.ts': { 100: true },
   'src/app/api/monitoring/route.ts': { 100: true },
+  // P22 (5.1045): keeps the server alive for emails, audit rows and error reports.
+  'src/lib/api/runAfterResponse.ts': { 100: true },
   'src/lib/api/routeHelpers.ts': { 100: true },
   'src/lib/api/validators.ts': { 100: true },
   'src/lib/utils/redactContext.ts': { 100: true },

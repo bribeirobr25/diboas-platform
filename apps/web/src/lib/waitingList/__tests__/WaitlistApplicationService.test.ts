@@ -51,7 +51,7 @@ vi.mock('@/lib/database/client', () => ({
 }));
 
 vi.mock('@/lib/audit/AuditService', () => ({
-  logAuditEvent: vi.fn(),
+  recordAuditEvent: vi.fn(),
 }));
 
 vi.mock('@/lib/audit/GdprDeletionLogger', () => ({
@@ -186,7 +186,7 @@ describe('WaitlistApplicationService.requestDeletion', () => {
     expect(mockedSql).toHaveBeenCalled();
 
     // Audit + event emitted
-    expect(audit.logAuditEvent).toHaveBeenCalledWith(
+    expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: 'gdpr.deletion.request',
         correlationId: 'req-2',
@@ -261,7 +261,7 @@ describe('WaitlistApplicationService.confirmDeletion', () => {
   });
 
   const noCompletionEffects = () => {
-    expect(audit.logAuditEvent).not.toHaveBeenCalled();
+    expect(audit.recordAuditEvent).not.toHaveBeenCalled();
     expect(gdpr.logGdprDeletion).not.toHaveBeenCalled();
     expect(emailModule.sendEmailAsync).not.toHaveBeenCalled();
   };
@@ -292,7 +292,7 @@ describe('WaitlistApplicationService.confirmDeletion', () => {
     expect(erasure.consumeAndErase).toHaveBeenCalledWith('hashed:valid-token', 'stored-hash', {
       correlationId: 'req-3',
     });
-    expect(audit.logAuditEvent).toHaveBeenCalledWith(
+    expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ eventType: 'gdpr.deletion.completed', correlationId: 'req-3' })
     );
     // the GDPR record is written inside the erasure statement, never separately
@@ -396,7 +396,7 @@ describe('WaitlistApplicationService.confirmDeletion', () => {
     const result = await service.confirmDeletion({ token: 'tok', correlationId: 'req-9' });
     expect(result).toEqual({ ok: true, deleted: true });
     expect(erasure.isErased).toHaveBeenCalledWith('hashed:tok', 'stored-hash');
-    expect(audit.logAuditEvent).toHaveBeenCalledWith(
+    expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ eventType: 'gdpr.deletion.completed', correlationId: 'req-9' })
     );
     expect(gdpr.logGdprDeletion).not.toHaveBeenCalled();

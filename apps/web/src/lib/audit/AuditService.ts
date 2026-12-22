@@ -5,6 +5,7 @@
  * consent changes, admin actions, etc.) for compliance and debugging.
  */
 
+import { runAfterResponse } from '@/lib/api/runAfterResponse';
 import { sql } from '@/lib/database';
 import { Logger } from '@/lib/monitoring/Logger';
 
@@ -46,12 +47,17 @@ export interface AuditLogRow {
 /* ------------------------------------------------------------------ */
 
 /**
- * Insert an audit event into the `audit_logs` table.
+ * Record an audit event without making the visitor wait. The server is kept alive until the row is
+ * written (5.1045).
  *
  * Failures are logged but never thrown — audit logging must not break
  * the primary request path.
  */
-export async function logAuditEvent(event: AuditEvent): Promise<void> {
+export function recordAuditEvent(event: AuditEvent): void {
+  runAfterResponse(`audit:${event.eventType}`, () => insertAuditEvent(event));
+}
+
+async function insertAuditEvent(event: AuditEvent): Promise<void> {
   try {
     await sql`
       INSERT INTO audit_logs (

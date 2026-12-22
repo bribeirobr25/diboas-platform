@@ -10,7 +10,7 @@
  */
 
 import { sql } from '@/lib/database/client';
-import { logAuditEvent } from '@/lib/audit/AuditService';
+import { recordAuditEvent } from '@/lib/audit/AuditService';
 import { ApplicationEventType } from '@/lib/events/applicationEventTypes';
 import { INVITE_LIMIT, type WaitlistEntry } from './types';
 import { emailHash, rowToEntry, executeOptimisticUpdate, emitStoreEvent } from './internals';
@@ -68,8 +68,8 @@ export async function processReferral(
     metadata: { referrerId: referralEntry.id, referralCount: referralEntry.referralCount },
   });
 
-  // Audit trail (fire-and-forget)
-  logAuditEvent({
+  // Audit trail (written after the answer; the server waits for it)
+  recordAuditEvent({
     eventType: 'waitlist.referral.processed',
     entityType: 'waitlist_entry',
     entityId: referralEntry.id,

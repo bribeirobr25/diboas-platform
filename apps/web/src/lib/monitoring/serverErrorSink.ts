@@ -8,7 +8,11 @@
  * through that config's `beforeSend`, which scrubs them (5.862).
  */
 import * as Sentry from '@sentry/nextjs';
+import { keepAlive } from '@/lib/api/runAfterResponse';
 import { Logger, LogLevel, type LogEntry } from './Logger';
+
+/** How long an event may take to leave before the server is allowed to stop. */
+const FLUSH_TIMEOUT_MS = 2000;
 
 /**
  * Context fields that become Sentry tags: few distinct values each, so they can be searched and
@@ -29,13 +33,18 @@ function tagsOf(entry: LogEntry): Record<string, string> {
   return tags;
 }
 
-/** One Logger ERROR or CRITICAL entry as one Sentry event. */
+/**
+ * One Logger ERROR or CRITICAL entry as one Sentry event. The SDK does not keep a Node function
+ * alive in our build (its route wrapper is webpack-only), so the flush is kept alive here; without
+ * it an error logged just before or after the answer can be lost (5.1045).
+ */
 export function sendLogEntryToSentry(entry: LogEntry): void {
   Sentry.captureException(entry.error ?? new Error(entry.message), {
     level: entry.level === LogLevel.CRITICAL ? 'fatal' : 'error',
     tags: tagsOf(entry),
     extra: { logMessage: entry.message, context: entry.context, callSite: entry.source },
   });
+  keepAlive(Sentry.flush(FLUSH_TIMEOUT_MS));
 }
 
 export function connectServerErrorSink(): void {

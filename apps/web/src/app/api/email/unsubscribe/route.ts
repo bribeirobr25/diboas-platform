@@ -15,7 +15,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { detectPreferredLocale } from '@diboas/i18n/config';
 import { extractEmailLinkId, verifyEmailLinkToken } from '@/lib/email/emailLinkToken';
 import { applyRateLimit, readJsonObject } from '@/lib/api/routeHelpers';
-import { logAuditEvent } from '@/lib/audit/AuditService';
+import { recordAuditEvent } from '@/lib/audit/AuditService';
 import { Logger } from '@/lib/monitoring/Logger';
 import { sql } from '@/lib/database/client';
 
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     `;
 
     const eventType = optOut ? 'EMAIL_UNSUBSCRIBED' : 'EMAIL_RESUBSCRIBED';
-    logAuditEvent({
+    recordAuditEvent({
       eventType,
       entityType: 'waitlist_entry',
       entityId: id.substring(0, 16),

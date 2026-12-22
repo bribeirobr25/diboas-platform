@@ -37,9 +37,9 @@ vi.mock('@/lib/security/cookies', async (importOriginal) => {
   };
 });
 
-const logAuditEvent = vi.fn();
+const recordAuditEvent = vi.fn();
 vi.mock('@/lib/audit/AuditService', () => ({
-  logAuditEvent: (...args: unknown[]) => logAuditEvent(...args),
+  recordAuditEvent: (...args: unknown[]) => recordAuditEvent(...args),
 }));
 
 const emit = vi.fn();
@@ -80,7 +80,7 @@ const cookieNamed = (res: Response, name: string) =>
 beforeEach(async () => {
   applyRateLimit.mockReset().mockResolvedValue(null);
   emitErrorEvent.mockReset();
-  logAuditEvent.mockReset();
+  recordAuditEvent.mockReset();
   emit.mockReset();
   const actual =
     await vi.importActual<typeof import('@/lib/security/cookies')>('@/lib/security/cookies');
@@ -97,7 +97,7 @@ describe('POST /api/consent', () => {
     expect(setCookies(res)).toEqual([]);
     expect(applyRateLimit).not.toHaveBeenCalled();
     expect(emit).not.toHaveBeenCalled();
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it('should return the 429 and set no cookie when the client is rate limited', async () => {
@@ -106,7 +106,7 @@ describe('POST /api/consent', () => {
     expect(res.status).toBe(429);
     expect(setCookies(res)).toEqual([]);
     expect(applyRateLimit).toHaveBeenCalledWith(expect.anything(), 'consent', 'standard');
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it.each([['true'], [1], [null], [undefined], [{}]])(
@@ -120,7 +120,7 @@ describe('POST /api/consent', () => {
       });
       expect(setCookies(res)).toEqual([]);
       expect(emit).not.toHaveBeenCalled();
-      expect(logAuditEvent).not.toHaveBeenCalled();
+      expect(recordAuditEvent).not.toHaveBeenCalled();
     }
   );
 
@@ -159,7 +159,7 @@ describe('POST /api/consent', () => {
         correlationId: 'req-1',
       })
     );
-    expect(logAuditEvent).toHaveBeenCalledWith(
+    expect(recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: 'consent.given',
         actorIp: '203.0.113.7',
@@ -186,7 +186,7 @@ describe('POST /api/consent', () => {
       ApplicationEventType.CONSENT_WITHDRAWN,
       expect.objectContaining({ previousState: true, newState: false, correlationId: undefined })
     );
-    expect(logAuditEvent).toHaveBeenCalledWith(
+    expect(recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: 'consent.withdrawn',
         actorIp: undefined,
@@ -216,7 +216,7 @@ describe('POST /api/consent', () => {
       error: 'Invalid consent data. analytics must be boolean.',
     });
     expect(setCookies(res)).toEqual([]);
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
     expect(emitErrorEvent).not.toHaveBeenCalled();
   });
 
