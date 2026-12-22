@@ -92,6 +92,16 @@ describe('the market response boundary (5.353)', () => {
         apys: [{ protocolId: 'skySsr', apyPercent: 6.5, chain: 'Arbitrum', stamp: LIVE_STAMP }],
       }),
       body({ apys: [{ ...APY, stamp: { ...LIVE_STAMP, derivedAt: undefined } }] }),
+      // `5.1135`: the second rate source, known one release before it is used, beside the first.
+      body({
+        apys: [
+          {
+            ...APY,
+            stamp: { ...LIVE_STAMP, source: 'arbitrum', observedAt: '2026-10-19T09:00:00.000Z' },
+          },
+          { ...APY, protocolId: 'aaveV3' },
+        ],
+      }),
       body({ apys: [{ ...APY, stamp: { ...LIVE_STAMP, derivedAt: '2026-10-19T11:56:00.000Z' } }] }),
       body({
         apys: [

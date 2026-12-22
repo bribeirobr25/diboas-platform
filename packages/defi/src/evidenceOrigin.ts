@@ -65,7 +65,7 @@ export interface OriginDetermination {
 /**
  * What each source supplies, per subject.
  *
- * ⚑ NO SPECULATIVE ENTRIES. Exactly the three sources the registry declares.
+ * ⚑ NO SPECULATIVE ENTRIES. Exactly the sources the registry declares.
  * A subject a source cannot serve at all still needs an entry, because the
  * honest answer ("this source does not supply it") is itself a determination —
  * recorded as the origin it WOULD carry, with the basis saying so.
@@ -126,6 +126,30 @@ const ORIGIN_DETERMINATIONS: Record<
     NETWORK_COST: {
       origin: 'PROXY',
       because: 'DeFiLlama supplies no network cost.',
+    },
+  },
+  arbitrum: {
+    APY_CURRENT: {
+      origin: 'OBSERVED',
+      because:
+        'The rate the lending or savings contract itself is applying, converted from its unit to a yearly percent. It is the BASE rate only: rewards paid outside the contract are not in it.',
+    },
+    APY_HISTORY: {
+      origin: 'PROXY',
+      because:
+        'No past rate is read from the contracts in this build; declared for exhaustiveness.',
+    },
+    PRICE_CURRENT: {
+      origin: 'PROXY',
+      because: 'Not an asset-price source in this build; asked by no adapter path.',
+    },
+    PRICE_HISTORY: {
+      origin: 'PROXY',
+      because: 'As PRICE_CURRENT: not a price source, asked by no adapter path.',
+    },
+    NETWORK_COST: {
+      origin: 'PROXY',
+      because: 'Not asked for a network cost in this build.',
     },
   },
   fixture: {

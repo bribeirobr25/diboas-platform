@@ -63,7 +63,7 @@ const HERMETIC_ENV: Record<string, string> = {
   DEV_ALLOWED_ORIGINS: '',
   // No external market fetches from a test run: the kill switch takes source ids
   // (`lib/market/killSwitch.ts`), and no provider key reaches the server.
-  MARKET_SOURCES_DISABLED: 'defillama,coingecko',
+  MARKET_SOURCES_DISABLED: 'defillama,coingecko,arbitrum',
   COINGECKO_API_KEY: '',
 };
 

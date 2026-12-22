@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CHAINS,
   EVIDENCE_ORIGINS,
+  EVIDENCE_SOURCES,
   FIXTURE_STAMP,
   dataStampIssue,
   datesAreConsecutiveDays,
@@ -65,6 +66,14 @@ describe('market wire-format primitives', () => {
   it('should treat the real reference stamp (day-only asOf) as valid', () => {
     expect(dataStampIssue(FIXTURE_STAMP, 's')).toBeNull();
     expect(dataStampIssue(JSON.parse(JSON.stringify(FIXTURE_STAMP)), 's')).toBeNull();
+  });
+
+  it('should accept a stamp from every registered source, so a new id is known before it is used', () => {
+    // `5.1135`: a tab opened before a release runs that release's check. The id of the
+    // second rate source therefore ships one release before the first answer carries it.
+    expect(Object.keys(EVIDENCE_SOURCES)).toContain('arbitrum');
+    for (const source of Object.keys(EVIDENCE_SOURCES))
+      expect(dataStampIssue({ ...FIXTURE_STAMP, source }, 's'), source).toBeNull();
   });
 
   it('should name the failing field, and never a value', () => {

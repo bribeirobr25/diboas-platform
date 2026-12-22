@@ -82,6 +82,10 @@ describe('provider operational disposition', () => {
   });
 
   it('should disable each source INDEPENDENTLY', () => {
+    const NO_CHAIN: ReadonlySet<string> = new Set(['arbitrum']);
+    expect(isSourceUsable('arbitrum', NO_CHAIN)).toBe(false);
+    expect(isSourceUsable('arbitrum', NO_LLAMA)).toBe(true);
+    expect(isSourceUsable('defillama', NO_CHAIN)).toBe(true);
     expect(isSourceUsable('defillama', NO_GECKO)).toBe(true);
     expect(isSourceUsable('coingecko', NO_GECKO)).toBe(false);
     expect(isSourceUsable('coingecko', NO_LLAMA)).toBe(true);
