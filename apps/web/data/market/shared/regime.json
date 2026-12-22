@@ -1,11 +1,11 @@
 {
   "_comment": "Weekly refresh generated 2026-08-10 by apps/web/scripts/market-refresh/run.mjs (P2 fetch + fail-closed quality gate + shared engine) with editorial copy from generate.mjs (P3 template library; overrides in editorial-override.json). Cycle 2026-08-10: score 7 → 6, staying NEUTRAL_MIXED — REL-01 (BTC/Gold) flipped INACTIVE (ratio 14.947 vs 20-week trend 15.297). Structural signals anchor the confirmed July 31 monthly close per doc 02 §5.1 (BTC-02 + BTC-03 active; BTC-01 + BTC-04 inactive); weekly signals anchor the most recent confirmed Friday per source — NASDAQCOM/GC=F at 2026-08-07, DGS10/DTWEXBGS at 2026-07-31 (publication lag at the Monday 07:55 UTC run), M2SL at the June print (July due ~late August). ETF-01 evaluated UNAVAILABLE per doc 02 §10.1 while the Polygon shares-outstanding ledger warms up (4 of 5 weekly snapshots; first scorable evaluation expected ~2026-08-17). data_status carries the same source list as apps/web/data/market/data-status.json (byte-parity audit gate, F-M6). _translation_status sibling block tracks non-EN content review state per market-editorial.md §5.",
-  "score": 3,
+  "score": 2,
   "max_score": 14,
-  "regime_code": "DEFENSIVE",
-  "regime_label": "Defensive",
-  "environment_bias": "DEFENSIVE",
-  "last_updated_at": "2026-12-16T02:29:41.545Z",
+  "regime_code": "HOSTILE",
+  "regime_label": "Hostile",
+  "environment_bias": "HOSTILE",
+  "last_updated_at": "2026-12-22T08:45:52.342Z",
   "summary": {
     "en": {
       "short": "The composite reads 3 of 14, Defensive, up from 2 (Hostile) a week ago. One signal changed state: the US 10-year yield fell to 4.88%, just below its 4.90% trend, so that macro signal turned on. The monthly structure still reads the November 30 close, as a week ago. The weekly readings moved on to December 11: the dollar rose a little further above its 20-week trend, now 2.72% above; Bitcoin's ratios to gold and to the Nasdaq rose and sit about 24.6% below their trends, both closer than a week ago; the Nasdaq fell to 6.1% below its own trend. Liquidity still reads the October print and stays on.",
@@ -25,7 +25,7 @@
         "Bitcoin trails the Nasdaq: the BTC/Nasdaq ratio sits about 24.6% below its 20-week trend (1.99 against 2.64), a narrower gap than a week ago, so that signal stays off",
         "The Nasdaq fell to 6.1% below its own 20-week trend (23,588 against 25,126), so the wider risk-market signal stays off"
       ],
-      "plain": "This week the read stepped up a level, from 2 to 3 of 14. It's a cautious, defensive month for Bitcoin: more of what we track leans against the price than for it. What we're watching: whether the dollar loosens its grip, and whether the stock market itself steadies."
+      "plain": "This week the read stepped down a level, from 3 to 2 of 14. The monthly read is hostile — the price trend, the money backdrop, and demand are all leaning against Bitcoin. What we're watching: whether the stock market itself steadies, and whether the dollar loosens its grip."
     },
     "pt-BR": {
       "short": "O composto marca 3 de 14, Defensivo, ante 2 de 14 (Hostil) há uma semana. Um sinal mudou de estado: a taxa de 10 anos dos EUA caiu para 4,88%, logo abaixo da tendência de 4,90%, então esse sinal macro passou a ficar ligado. A estrutura mensal segue no fechamento de 30 de novembro, como há uma semana. As leituras semanais passaram a 11 de dezembro: o dólar subiu um pouco mais acima da sua tendência de 20 semanas, agora 2,72% acima; as razões do Bitcoin em relação ao ouro e ao Nasdaq subiram e estão cerca de 24,6% abaixo das suas tendências, as duas mais perto do que há uma semana; o Nasdaq caiu para 6,1% abaixo da sua própria tendência. A liquidez ainda lê o dado de outubro e segue ligada.",
@@ -45,7 +45,7 @@
         "O Bitcoin fica atrás do Nasdaq: a razão BTC/Nasdaq está cerca de 24,6% abaixo da sua tendência de 20 semanas (1,99 contra 2,64), uma distância menor do que há uma semana, então esse sinal segue desligado",
         "O Nasdaq caiu e está agora 6,1% abaixo da sua própria tendência de 20 semanas (23.588 contra 25.126), então o sinal do mercado de risco mais amplo segue desligado"
       ],
-      "plain": "Nesta semana a leitura subiu um nível, de 2 para 3 de 14. É um mês cauteloso e defensivo para o Bitcoin: mais coisas que acompanhamos pesam contra o preço do que a favor. O que estamos observando: se o dólar afrouxa o aperto, e se a própria bolsa se firma."
+      "plain": "Nesta semana a leitura desceu um nível, de 3 para 2 de 14. A leitura do mês é hostil — a tendência do preço, o pano de fundo do dinheiro e a demanda estão todos pendendo contra o Bitcoin. O que estamos observando: se a própria bolsa se firma, e se o dólar afrouxa o aperto."
     },
     "es": {
       "short": "El compuesto marca 3 de 14, Defensivo, frente a 2 de 14 (Hostil) hace una semana. Una señal cambió de estado: la rentabilidad del bono estadounidense a 10 años bajó al 4,88%, justo por debajo de su tendencia del 4,90%, así que esa señal macro se encendió. La estructura mensual sigue leyendo el cierre del 30 de noviembre, como hace una semana. Las lecturas semanales pasaron al 11 de diciembre: el dólar subió un poco más por encima de su tendencia de 20 semanas, ahora un 2,72% por encima; los ratios de Bitcoin frente al oro y frente al Nasdaq subieron y están alrededor de un 24,6% por debajo de sus tendencias, ambos más cerca que hace una semana; el Nasdaq bajó y quedó un 6,1% por debajo de su propia tendencia. La liquidez todavía lee el dato de octubre y sigue encendida.",
@@ -65,7 +65,7 @@
         "Bitcoin queda por detrás del Nasdaq: el ratio BTC/Nasdaq está alrededor de un 24,6% por debajo de su tendencia de 20 semanas (1,99 frente a 2,64), una distancia menor que hace una semana, así que esa señal sigue apagada",
         "El Nasdaq bajó y quedó un 6,1% por debajo de su propia tendencia de 20 semanas (23.588 frente a 25.126), así que la señal del mercado de riesgo más amplio sigue apagada"
       ],
-      "plain": "Esta semana la lectura subió un nivel, de 2 a 3 de 14. Es un mes cauto y defensivo para Bitcoin: la balanza de lo que seguimos se inclina en contra del precio. Lo que observamos: si el dólar afloja su presión, y si la propia bolsa se afirma."
+      "plain": "Esta semana la lectura bajó un nivel, de 3 a 2 de 14. La lectura del mes es hostil: la tendencia del precio, el entorno del dinero y la demanda están todos en contra de Bitcoin. Lo que observamos: si la propia bolsa se afirma, y si el dólar afloja su presión."
     },
     "de": {
       "short": "Der Gesamtwert steht bei 3 von 14, Defensiv, nach 2 (Ungünstig) vor einer Woche. Ein Signal hat seinen Zustand geändert: Die US-Rendite auf zehn Jahre fiel auf 4,88% und liegt knapp unter ihrem Trend von 4,90%, damit wurde dieses Makrosignal aktiv. Die monatliche Struktur liest weiterhin den Schluss vom 30. November, wie vor einer Woche. Die Wochenwerte sind auf den 11. Dezember weitergerückt: Der Dollar ist etwas weiter über seinen 20-Wochen-Trend gestiegen, jetzt 2,72% darüber; die Verhältnisse von Bitcoin zu Gold und zum Nasdaq sind gestiegen und liegen rund 24,6% unter ihren Trends, beide näher daran als vor einer Woche; der Nasdaq fiel auf 6,1% unter seinen eigenen Trend. Die Liquidität liest weiterhin den Oktober-Wert und bleibt aktiv.",
@@ -85,7 +85,7 @@
         "Bitcoin liegt hinter dem Nasdaq: Das Verhältnis BTC/Nasdaq liegt rund 24,6% unter seinem 20-Wochen-Trend (1,99 gegenüber 2,64), ein kleinerer Abstand als vor einer Woche, damit bleibt dieses Signal inaktiv",
         "Der Nasdaq fiel und liegt jetzt 6,1% unter seinem eigenen 20-Wochen-Trend (23.588 gegenüber 25.126), damit bleibt das Signal zum breiteren Risikomarkt inaktiv"
       ],
-      "plain": "Diese Woche rückte die Bewertung eine Stufe höher, von 2 auf 3 von 14. Es ist ein vorsichtiger, defensiver Monat für Bitcoin: Die Waage dessen, was wir verfolgen, neigt sich gegen den Preis. Worauf wir achten: ob der Dollar seinen Griff lockert und ob der Aktienmarkt selbst zur Ruhe kommt."
+      "plain": "Diese Woche rückte die Bewertung eine Stufe tiefer, von 3 auf 2 von 14. Die Lage im Monat ist ungünstig — Preistrend, Geldumfeld und Nachfrage arbeiten alle gegen Bitcoin. Worauf wir achten: ob der Aktienmarkt selbst zur Ruhe kommt und ob der Dollar seinen Griff lockert."
     }
   },
   "signal_groups": [
@@ -118,13 +118,13 @@
         "de": "Makro-Umfeld"
       },
       "status": "MIXED",
-      "points_awarded": 2,
+      "points_awarded": 1,
       "max_points": 3,
       "summary": {
-        "en": "Macro conditions are mixed: yields and liquidity on the supportive side, the dollar on the restrictive side (2 of 3 points).",
-        "pt-BR": "As condições macro estão mistas: os juros e a liquidez do lado favorável, o dólar do lado restritivo (2 de 3 pontos).",
-        "es": "Las condiciones macro son mixtas: los rendimientos y la liquidez del lado favorable, el dólar del lado restrictivo (2 de 3 puntos).",
-        "de": "Die Makro-Bedingungen sind gemischt: die Renditen und die Liquidität auf der unterstützenden Seite, der Dollar auf der restriktiven Seite (2 von 3 Punkten)."
+        "en": "Macro conditions are mixed: liquidity on the supportive side, the dollar and yields on the restrictive side (1 of 3 points).",
+        "pt-BR": "As condições macro estão mistas: a liquidez do lado favorável, o dólar e os juros do lado restritivo (1 de 3 pontos).",
+        "es": "Las condiciones macro son mixtas: la liquidez del lado favorable, el dólar y los rendimientos del lado restrictivo (1 de 3 puntos).",
+        "de": "Die Makro-Bedingungen sind gemischt: die Liquidität auf der unterstützenden Seite, der Dollar und die Renditen auf der restriktiven Seite (1 von 3 Punkten)."
       }
     },
     {
@@ -172,7 +172,7 @@
       "past_stale": ["Polygon:ETF (shares-outstanding)"],
       "unavailable": ["Polygon:ETF (shares-outstanding)"]
     },
-    "last_successful_update_at": "2026-12-16T02:29:41.545Z",
+    "last_successful_update_at": "2026-12-22T08:45:52.342Z",
     "sources": [
       {
         "source": "in-repo:monthlyPrices.json (BTC)",
@@ -186,20 +186,20 @@
       {
         "source": "FRED:DGS10",
         "status": "FRESH",
-        "last_updated_at": "2026-12-11T00:00:00Z",
-        "expected_next_update_at": "2026-12-18T20:00:00Z",
-        "stale_after": "2026-12-25T20:00:00Z",
-        "delayed_after": "2026-12-25T00:00:00Z",
-        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+        "last_updated_at": "2026-12-18T00:00:00Z",
+        "expected_next_update_at": "2026-12-25T20:00:00Z",
+        "stale_after": "2027-01-01T20:00:00Z",
+        "delayed_after": "2027-01-01T00:00:00Z",
+        "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
       },
       {
         "source": "FRED:DTWEXBGS",
         "status": "FRESH",
-        "last_updated_at": "2026-12-11T00:00:00Z",
-        "expected_next_update_at": "2026-12-18T20:00:00Z",
-        "stale_after": "2026-12-25T20:00:00Z",
-        "delayed_after": "2026-12-25T00:00:00Z",
-        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+        "last_updated_at": "2026-12-18T00:00:00Z",
+        "expected_next_update_at": "2026-12-25T20:00:00Z",
+        "stale_after": "2027-01-01T20:00:00Z",
+        "delayed_after": "2027-01-01T00:00:00Z",
+        "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
       },
       {
         "source": "FRED:M2SL",
@@ -213,20 +213,20 @@
       {
         "source": "FRED:NASDAQCOM",
         "status": "FRESH",
-        "last_updated_at": "2026-12-11T00:00:00Z",
-        "expected_next_update_at": "2026-12-18T20:00:00Z",
-        "stale_after": "2026-12-25T20:00:00Z",
-        "delayed_after": "2026-12-25T00:00:00Z",
-        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+        "last_updated_at": "2026-12-18T00:00:00Z",
+        "expected_next_update_at": "2026-12-25T20:00:00Z",
+        "stale_after": "2027-01-01T20:00:00Z",
+        "delayed_after": "2027-01-01T00:00:00Z",
+        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
       },
       {
         "source": "Yahoo:GC=F",
         "status": "FRESH",
-        "last_updated_at": "2026-12-11T00:00:00Z",
-        "expected_next_update_at": "2026-12-18T20:00:00Z",
-        "stale_after": "2026-12-25T20:00:00Z",
-        "delayed_after": "2026-12-25T00:00:00Z",
-        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-11."
+        "last_updated_at": "2026-12-18T00:00:00Z",
+        "expected_next_update_at": "2026-12-25T20:00:00Z",
+        "stale_after": "2027-01-01T20:00:00Z",
+        "delayed_after": "2027-01-01T00:00:00Z",
+        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-18."
       },
       {
         "source": "Polygon:ETF (shares-outstanding)",
