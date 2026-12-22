@@ -1,5 +1,7 @@
 /**
- * Runtime singletons resolve once (register `5.1083`, plan P16-2).
+ * Two promises the lockfile keeps: runtime singletons resolve once (register `5.1083`, plan P16-2),
+ * and no version with a known fixed vulnerability comes back (gate `VULN-FLOOR-1`, `5.1053`, plan
+ * P23; see `KNOWN_VULNERABLE` below).
  *
  * Dependabot's #1002 re-resolved a dev tree and the lockfile ended with two `@opentelemetry/api`
  * (1.9.1 and 1.10.0) and extra `next` variants, with every check green. Some packages must exist
@@ -53,6 +55,102 @@ const WEB_RUNTIME_SINGLETONS = [
  * places), semantic-conventions the documented leftover pin (implementation-notes.md).
  */
 const ALLOWED_SINGLETON_OVERRIDES = ['next', '@opentelemetry/semantic-conventions'];
+
+/**
+ * Every affected range of the advisories the root overrides lift us out of, as GitHub lists them
+ * (2026-12-22), other majors and minors included: a later move to `vite` 8.3 must not bring the
+ * same critical back. An installed version inside one fails, and so does an override whose lowest
+ * allowed version is inside one, even when nothing matches it: three of our own pins had become
+ * the reason a vulnerable version stayed (`glob`, `minimatch`, `brace-expansion`).
+ * Limits: it knows no advisory published after its last edit (the audit job finds those), and it
+ * reads the lockfile, so it cannot see code a package carries inside itself: `glob` 14 bundles its
+ * own `minimatch` and `brace-expansion`, so an advisory on either means raising `glob` too.
+ */
+const KNOWN_VULNERABLE: Readonly<Record<string, { ranges: string[]; advisories: string }>> = {
+  vite: {
+    ranges: ['<6.4.6', '>=7.0.0 <7.3.8', '>=8.0.0 <8.1.7', '>=8.2.0 <8.2.5', '>=8.3.0 <8.3.7'],
+    advisories: 'GHSA-p4f5-76q4-ffq7 (critical)',
+  },
+  'cross-spawn': {
+    ranges: ['<6.0.8', '>=7.0.0 <7.1.1'],
+    advisories: 'GHSA-ghv9-86vm-4v8m (critical), GHSA-w3gc-668g-rf8f',
+  },
+  ws: {
+    ranges: ['<5.2.8', '>=6.0.0 <6.2.7', '>=7.0.0 <7.5.14', '>=8.0.0 <8.23.0'],
+    advisories: 'GHSA-37g9-w4hg-h9qr',
+  },
+  zod: { ranges: ['<4.6.6'], advisories: 'GHSA-mrhx-c7xc-m3w5' },
+  'smol-toml': { ranges: ['<1.9.0'], advisories: 'GHSA-7w5x-hrqm-74c2, GHSA-r4xh-jqrq-34v2' },
+  glob: {
+    ranges: ['>=9.0.0 <13.0.7', '>=13.0.5 <14.0.6'],
+    advisories: 'GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g',
+  },
+  minimatch: {
+    ranges: ['<3.1.4', '>=4.0.0 <4.2.5', '>=5.0.0 <5.1.8', '>=6.0.0 <6.2.2', '>=7.0.0 <11.0.10'],
+    advisories:
+      'GHSA-23c5-xmqv-rm74, GHSA-7r86-cg39-jmmj, GHSA-3ppc-4f35-3m26, GHSA-g3hv-75wg-m249, ' +
+      'GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w',
+  },
+  'brace-expansion': {
+    ranges: ['<1.1.21', '>=2.0.0 <2.1.7', '>=3.0.0 <3.0.9', '>=4.0.0 <5.0.12'],
+    advisories:
+      'GHSA-q2hr-2g5m-vwhr, GHSA-rgw5-rvv9-x895, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p',
+  },
+  semver: {
+    ranges: ['<5.7.3', '>=6.0.0 <6.3.2', '>=7.0.0 <7.8.6'],
+    advisories: 'GHSA-rfgr-cjwv-66j6',
+  },
+  terser: { ranges: ['<4.8.2', '>=5.0.0 <5.51.3'], advisories: 'GHSA-6jpm-p5cq-9q44' },
+  pbkdf2: { ranges: ['<3.1.7'], advisories: 'GHSA-477h-4r7f-fvrx' },
+  'postcss-selector-parser': {
+    ranges: ['<6.1.5', '>=7.0.0 <7.1.6'],
+    advisories: 'GHSA-rj75-hqrm-r3gf',
+  },
+  'css-what': {
+    ranges: ['>=2.0.0 <8.1.0'],
+    advisories: 'GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff',
+  },
+  'js-yaml': {
+    ranges: ['<3.15.2', '>=4.0.0 <4.3.2'],
+    advisories:
+      'GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj, GHSA-52cp-r559-cp3m, GHSA-h67p-54hq-rp68',
+  },
+  'serialize-javascript': {
+    ranges: ['<7.1.3'],
+    advisories: 'GHSA-qj8w-gfj5-8c6v, GHSA-m5mm-p8h7-m29v, GHSA-5c6j-r48x-rmvq',
+  },
+  tmp: {
+    ranges: ['<0.2.7'],
+    advisories: 'GHSA-7c78-jf6q-g5cm, GHSA-ph9p-34f9-6g65, GHSA-52f5-9888-hmc6',
+  },
+};
+
+/**
+ * Known-bad versions, written by hand and not derived from the table above, so a row that is
+ * deleted, narrowed or shifted fails: what `main` installed on 2026-12-22, the first version of
+ * each later range, and the last one before a fix.
+ */
+const MUST_BE_REPORTED = [
+  ...['vite@8.1.4', 'vite@8.0.0', 'vite@8.1.6', 'vite@8.2.0', 'vite@8.2.4', 'vite@8.3.0'],
+  ...['vite@8.3.6', 'vite@7.0.0', 'vite@7.3.7', 'vite@6.4.5'],
+  ...['cross-spawn@7.0.6', 'cross-spawn@7.0.0', 'cross-spawn@7.1.0', 'cross-spawn@6.0.7'],
+  ...['ws@8.22.2', 'ws@8.0.0', 'ws@7.0.0', 'ws@7.5.13', 'ws@6.0.0', 'ws@6.2.6', 'ws@5.2.7'],
+  ...['zod@4.4.3', 'zod@4.6.5', 'smol-toml@1.7.0', 'smol-toml@1.8.0'],
+  ...['glob@10.5.0', 'glob@9.0.0', 'glob@13.0.6', 'glob@13.0.7', 'glob@14.0.5'],
+  ...['minimatch@9.0.9', 'minimatch@10.2.3', 'minimatch@11.0.8', 'minimatch@11.0.9'],
+  ...['minimatch@7.0.0', 'minimatch@6.0.0', 'minimatch@6.2.1', 'minimatch@5.0.0'],
+  ...['minimatch@5.1.7', 'minimatch@4.0.0', 'minimatch@4.2.4', 'minimatch@3.1.3'],
+  ...['brace-expansion@5.0.8', 'brace-expansion@5.0.11', 'brace-expansion@4.0.0'],
+  ...['brace-expansion@3.0.0', 'brace-expansion@3.0.8', 'brace-expansion@2.0.0'],
+  ...['brace-expansion@2.1.6', 'brace-expansion@1.1.20'],
+  ...['semver@7.8.5', 'semver@7.0.0', 'semver@6.3.1', 'semver@6.0.0', 'semver@5.7.2'],
+  ...['terser@5.49.0', 'terser@5.51.2', 'terser@5.0.0', 'terser@4.8.1'],
+  ...['pbkdf2@3.1.6', 'postcss-selector-parser@6.1.4', 'postcss-selector-parser@7.1.4'],
+  ...['postcss-selector-parser@7.0.0', 'postcss-selector-parser@7.1.5'],
+  ...['css-what@6.2.2', 'css-what@2.0.0', 'css-what@8.0.0'],
+  ...['js-yaml@4.0.0', 'js-yaml@4.3.1', 'js-yaml@3.15.1'],
+  ...['serialize-javascript@7.0.3', 'serialize-javascript@7.1.2', 'tmp@0.2.6'],
+];
 
 interface Snapshot {
   dependencies?: Record<string, string>;
@@ -185,6 +283,39 @@ function overrideProblems(lock: Lockfile): string[] {
       return RUNTIME_SINGLETONS.includes(target) && !ALLOWED_SINGLETON_OVERRIDES.includes(target);
     })
     .map((selector) => `override "${selector}" forces a runtime singleton`);
+}
+
+/** The ranges `name@version` is inside; names `what` when the version cannot be read. */
+function vulnerableRanges(name: string, version: string, what: string): string[] {
+  const entry = Object.hasOwn(KNOWN_VULNERABLE, name) ? KNOWN_VULNERABLE[name] : undefined;
+  if (!entry) return [];
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`cannot judge the version of ${what}`);
+  return entry.ranges
+    .filter((range) => satisfies(version, range))
+    .map((range) => `${what}, inside ${range} (${entry.advisories})`);
+}
+
+/** (e) Installed versions, and override targets, inside a known-vulnerable range. */
+function vulnerableProblems(lock: Lockfile): string[] {
+  const installed = Object.keys(lock.packages)
+    .map(splitKey)
+    .flatMap(({ name, version }) =>
+      vulnerableRanges(name, version, `${name}@${version} (installed)`)
+    );
+  const allowed = Object.entries(lock.overrides ?? {}).flatMap(([selector, target]) => {
+    // `foo: npm:minimatch@9.0.9` installs minimatch, whatever the selector says.
+    const alias = /^npm:((?:@[^/@]+\/)?[^@/]+)@(.+)$/.exec(target);
+    const name = alias ? alias[1] : overrideTarget(selector);
+    // `^1.2.3`, `~1.2.3`, `>=1.2.3` and `1.2.3` all allow 1.2.3 and nothing lower.
+    const lowest = (alias ? alias[2] : target).trim().replace(/^(?:\^|~|>=)/, '');
+    return vulnerableRanges(name, lowest, `override "${selector}": "${target}"`);
+  });
+  return [...installed, ...allowed];
+}
+
+/** (f) webpack's peer variants: two graphs break `build-storybook` (`5.734`). */
+function webpackVariants(lock: Lockfile): string[] {
+  return Object.keys(lock.snapshots).filter((key) => splitKey(key).name === 'webpack');
 }
 
 /**
@@ -364,5 +495,70 @@ describe('lockfile runtime singletons (5.1083)', () => {
     expect(() => satisfies('1.9.1', '1.x', 'pkg@1.0.0')).toThrow(
       'unreadable range "1.x" in pkg@1.0.0'
     );
+  });
+});
+
+describe('lockfile known-vulnerable versions (VULN-FLOOR-1, 5.1053)', () => {
+  it('should install no version, and allow none by override, inside a known-vulnerable range', () => {
+    expect(vulnerableProblems(lockfile)).toEqual([]);
+  });
+
+  it('should report every known-bad version, installed or allowed by an override', () => {
+    const judge = (lock: Partial<Lockfile>) =>
+      vulnerableProblems({ ...lockfile, packages: {}, overrides: {}, ...lock }).length > 0;
+    const missed = MUST_BE_REPORTED.filter((key) => {
+      const { name, version } = splitKey(key);
+      return (
+        !judge({ packages: { [key]: {} } }) || !judge({ overrides: { [name]: `^${version}` } })
+      );
+    });
+    expect(missed).toEqual([]);
+    // Every row has a known-bad version, so a new row needs one too.
+    const named = new Set(MUST_BE_REPORTED.map((key) => splitKey(key).name));
+    expect(Object.keys(KNOWN_VULNERABLE).filter((name) => !named.has(name))).toEqual([]);
+  });
+
+  it('should name the version, the range and the advisory when one comes back', () => {
+    const planted: Lockfile = {
+      ...lockfile,
+      packages: { ...lockfile.packages, 'vite@8.3.0': {} },
+      overrides: { ...lockfile.overrides, 'a>tmp@<1.0.0': '>=0.2.6', x: 'npm:minimatch@9.0.9' },
+    };
+    expect(vulnerableProblems(planted)).toEqual([
+      expect.stringMatching(/^vite@8\.3\.0 \(installed\), inside >=8\.3\.0 <8\.3\.7 .*GHSA-p4f5/),
+      expect.stringMatching(/^override "a>tmp@<1\.0\.0": ">=0\.2\.6", inside <0\.2\.7/),
+      expect.stringMatching(/^override "x": "npm:minimatch@9\.0\.9", inside >=7\.0\.0/),
+    ]);
+  });
+
+  it('should accept the first fixed version of every range (the bounds are not too wide)', () => {
+    const fixed = Object.entries(KNOWN_VULNERABLE).flatMap(([name, { ranges }]) =>
+      ranges.map((range) => `${name}@${range.split('<')[1]}`)
+    );
+    const packages = Object.fromEntries(fixed.map((key) => [key, {}]));
+    // glob 13.0.7 fixes one advisory and is inside the next; every other bound is clean.
+    expect(vulnerableProblems({ ...lockfile, overrides: {}, packages })).toEqual([
+      expect.stringMatching(/^glob@13\.0\.7 \(installed\), inside >=13\.0\.5 <14\.0\.6/),
+    ]);
+  });
+
+  it('should refuse a version it cannot read for a listed package, and ignore other packages', () => {
+    const withOverride = (overrides: Record<string, string>) => () =>
+      vulnerableProblems({ ...lockfile, overrides });
+    for (const target of ['latest', '<15.0.0', '15.0.0-rc.1', '>=14.0.6 <15.0.0'])
+      expect(withOverride({ glob: target })).toThrow(
+        `cannot judge the version of override "glob": "${target}"`
+      );
+    expect(withOverride({ 'left-pad': '-', constructor: 'workspace:*' })()).toEqual([]);
+  });
+
+  it('should keep one webpack variant (5.734), and see a second', () => {
+    expect(webpackVariants(lockfile)).toHaveLength(1);
+    const [only] = webpackVariants(lockfile);
+    const split = {
+      ...lockfile,
+      snapshots: { ...lockfile.snapshots, [`${only}(@x/y@1.0.0)`]: {} },
+    };
+    expect(webpackVariants(split)).toHaveLength(2);
   });
 });
