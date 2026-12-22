@@ -193,9 +193,9 @@ describe('B: independent time and scoring oracles', () => {
 
   it.each([-1, 0, 1])('B02 ETF 22-day expiry at offset %i ms, counted from the Friday', (delta) => {
     const ds = panel('2026-10-26T06:20:00Z', WEEK);
+    expect((etfRow(ds) as { reference_week_end?: string }).reference_week_end).toBe('2026-10-16');
     expect(etfRow(ds)).toMatchObject({
       status: 'FRESH',
-      reference_week_end: '2026-10-16',
       last_updated_at: '2026-10-20T05:00:00Z',
       stale_after: '2026-11-07T00:00:00Z',
     });
