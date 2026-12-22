@@ -46,6 +46,13 @@ describe('runAfterResponse', () => {
     expect(Logger.error).toHaveBeenCalledWith(expect.any(String), { work: 'job' }, cause);
   });
 
+  it('should log a rejection that is not an Error', async () => {
+    const scope = createRequestScope();
+    scope.run(() => runAfterResponse('job', () => Promise.reject('refused')));
+    expect(await scope.pending()).toBe(0);
+    expect(Logger.error).toHaveBeenCalledWith(expect.any(String), { work: 'job' }, undefined);
+  });
+
   it('should not throw when the work throws before its first await', async () => {
     const scope = createRequestScope();
     const boom = () => {

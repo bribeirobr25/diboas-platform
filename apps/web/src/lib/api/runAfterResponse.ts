@@ -27,7 +27,7 @@ export function keepAlive(work: Promise<unknown>): Error | null {
     after(work);
     return null;
   } catch (error) {
-    const reason = error instanceof Error ? error : new Error(String(error));
+    const reason = error as Error; // `after()` throws nothing else
     return OUTSIDE_REQUEST.test(reason.message) ? null : reason;
   }
 }
