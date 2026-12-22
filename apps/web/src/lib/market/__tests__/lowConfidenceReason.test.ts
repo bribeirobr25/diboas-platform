@@ -16,7 +16,7 @@ import { lowConfidenceReason, type LowConfidenceTemplates } from '../presentatio
 
 const EN: LowConfidenceTemplates = {
   lead: 'Why confidence is low:',
-  etf: 'the Bitcoin ETF flow data has had no complete weekly record since {date}. This indicator is suspended and counts for zero points, so it does not change the score itself.',
+  etf: 'the ETF flow measure does not have four complete, settled weeks.',
   staleOne:
     '{sources} has not been updated within its expected time, so this reading relies on older data than usual.',
   staleOther:
@@ -42,7 +42,7 @@ const src = (source: string, over: Partial<Source> = {}): Source => ({
   message: null,
   ...over,
 });
-/** A panel shaped like the 19/10 cycle: the suspended ETF row expires at 30/10 00:00. */
+/** A panel whose ETF row expires at 30/10 00:00. */
 const panel = (extra: Source[] = []): DataStatus =>
   ({
     overall_confidence: 'MODERATE',
@@ -73,26 +73,37 @@ describe('the read-time check records why confidence is LOW, at the same instant
       low_confidence_causes: {
         past_stale: [ETF_FLOW_SOURCE_ID],
         unavailable: [ETF_FLOW_SOURCE_ID],
+        insufficient: [],
       },
+    });
+  });
+
+  it('should record a LOW no clock can derive, from confidence_effect', () => {
+    const p = panel();
+    p.sources[1].confidence_effect = 'LOW';
+    expect(applyReadTimeFreshness(p, new Date(ETF_LIMIT - 1))).toMatchObject({
+      overall_confidence: 'LOW',
+      low_confidence_causes: { past_stale: [], insufficient: [ETF_FLOW_SOURCE_ID] },
     });
   });
 });
 
 describe('lowConfidenceReason — the approved sentences', () => {
-  const low = (past_stale: string[], unavailable: string[] = [], extra: Source[] = []) =>
+  const low = (past_stale: string[], unavailable: string[] = [], insufficient: string[] = []) =>
     ({
-      ...panel(extra),
+      ...panel(),
       overall_confidence: 'LOW',
-      low_confidence_causes: { past_stale, unavailable },
+      low_confidence_causes: { past_stale, unavailable, insufficient },
     }) as DataStatus;
 
-  it('should explain the 30/10 case: the suspended ETF data, dated by its latest complete record', () => {
-    expect(lowConfidenceReason(low([ETF_FLOW_SOURCE_ID]), label, 'en', EN)).toEqual({
+  it('should use the ETF sentence only when its history is the cause', () => {
+    expect(lowConfidenceReason(low([], [], [ETF_FLOW_SOURCE_ID]), label, 'en', EN)).toEqual({
       lead: 'Why confidence is low:',
-      sentences: [
-        'the Bitcoin ETF flow data has had no complete weekly record since October 9, 2026. This indicator is suspended and counts for zero points, so it does not change the score itself.',
-      ],
+      sentences: [EN.etf],
     });
+    // Merely out of date: the general sentence, with its name.
+    const aged = lowConfidenceReason(low([ETF_FLOW_SOURCE_ID]), () => 'ETF flows', 'en', EN);
+    expect(aged?.sentences).toEqual([EN.staleOne.replace('{sources}', 'ETF flows')]);
   });
 
   it('should name one other stale source in the singular and several as a list', () => {
@@ -116,13 +127,13 @@ describe('lowConfidenceReason — the approved sentences', () => {
 
   it('should keep the order ETF, other sources, unavailable when several causes apply', () => {
     const r = lowConfidenceReason(
-      low([ETF_FLOW_SOURCE_ID, 'FRED:DGS10'], ['A', ETF_FLOW_SOURCE_ID]),
+      low(['FRED:DGS10'], ['A', ETF_FLOW_SOURCE_ID], [ETF_FLOW_SOURCE_ID]),
       label,
       'en',
       EN
     );
     expect(r?.sentences.map((s) => s.slice(0, 22))).toEqual([
-      'the Bitcoin ETF flow d',
+      'the ETF flow measure d',
       '10-year Treasury yield',
       '2 data sources are una',
     ]);
@@ -134,17 +145,6 @@ describe('lowConfidenceReason — the approved sentences', () => {
       lowConfidenceReason({ ...panel(), overall_confidence: 'LOW' } as DataStatus, label, 'en', EN)
     ).toBeNull();
     expect(lowConfidenceReason(null, label, 'en', EN)).toBeNull();
-  });
-
-  it('should format the date in the reader’s language, in UTC', () => {
-    const de: LowConfidenceTemplates = {
-      ...EN,
-      lead: 'Warum die Konfidenz niedrig ist:',
-      etf: 'Für die Bitcoin-ETF-Zuflüsse gibt es seit dem {date} keinen vollständigen Wochenwert.',
-    };
-    expect(lowConfidenceReason(low([ETF_FLOW_SOURCE_ID]), label, 'de', de)?.sentences[0]).toBe(
-      'Für die Bitcoin-ETF-Zuflüsse gibt es seit dem 9. Oktober 2026 keinen vollständigen Wochenwert.'
-    );
   });
 });
 

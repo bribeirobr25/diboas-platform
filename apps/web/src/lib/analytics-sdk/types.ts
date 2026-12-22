@@ -117,7 +117,12 @@ export interface DataStatus {
    * `stale_after`, and the sources that are unavailable. The page explains a
    * LOW badge from these facts, so the badge and its reason cannot disagree.
    */
-  low_confidence_causes?: { past_stale: string[]; unavailable: string[] };
+  low_confidence_causes?: {
+    past_stale: string[];
+    unavailable: string[];
+    /** Sources without a usable history (`confidence_effect` LOW, plan MP-12). */
+    insufficient?: string[];
+  };
   last_successful_update_at: string | null;
   sources: Array<{
     source: string;
@@ -134,6 +139,10 @@ export interface DataStatus {
      * and `applyReadTimeFreshness` treats absence as "no downgrade".
      */
     delayed_after?: string | null;
+    /** The Friday an ETF reading describes; `last_updated_at` is when its data were taken. */
+    reference_week_end?: string | null;
+    /** LOW when the source lacks a usable history, a state no clock can derive (plan MP-12). */
+    confidence_effect?: 'LOW' | null;
     message: string | null;
   }>;
   delayed_sources: string[];
@@ -152,6 +161,11 @@ export interface DataStatus {
  */
 export interface RegimeCoverage {
   suspended: { signal_id: string; points: number; since: string }[];
+  /**
+   * Pauses that ended, while the chart still shows them (plan MP-12): `until` is the last run day
+   * without the measure, `returned_on` the first with a reading again (null: none yet).
+   */
+  past_pauses?: { signal_id: string; since: string; until: string; returned_on: string | null }[];
 }
 
 export interface RegimeData {

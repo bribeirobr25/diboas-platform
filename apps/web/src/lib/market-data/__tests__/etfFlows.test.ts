@@ -1,4 +1,7 @@
 /**
+ * The RETIRED share-count route (plan MP-12: ETF-01 is scored from lib/etf-weekly.mjs); it and
+ * these tests go together in MP-12's PR B.
+ *
  * ETF-01 flow-ledger unit tests (P4, Polygon route — founder-approved
  * 2026-07-11). Locks the doc 02 §8.3 activation rule (≥3 of trailing 4
  * weekly aggregates positive), the warm-up honesty (UNAVAILABLE below 5
@@ -16,7 +19,6 @@ import {
   WEEK_SPAN_DAYS,
   WEEK_SPAN_TOLERANCE_DAYS,
 } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
-import { archiveSignals } from '../../../../scripts/market-refresh/lib/archive.mjs';
 import { isCompleteSnapshot } from '../../../../scripts/market-refresh/lib/etf-coverage.mjs';
 
 const D = new Date('2026-07-11T00:00:00Z');
@@ -111,7 +113,6 @@ describe('computeWeeklyFlows — corruption guards', () => {
  * fortnight, because the 07-17 snapshot was missed — and it was published as
  * one of "the last 4 weekly aggregates".
  */
-const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 
 const ON = new Date('2026-07-31T00:00:00Z');
 // One fresh `lastUpdated` for every snapshot, as `ledger()` above does. Tying
@@ -242,120 +243,6 @@ describe('week spacing is asserted, not assumed (5.301)', () => {
       // Four real weeks: the signal must be scored, not withheld.
       expect(trailing4).toHaveLength(4);
       expect(['ACTIVE', 'INACTIVE']).toContain(result.state);
-    }
-  });
-});
-
-describe('the gapped sentence can actually be published (the 5.133 trap)', () => {
-  const TPL = JSON.parse(
-    readFileSync(
-      join(__dirname, '../../../../scripts/market-refresh/templates/signal-sentences.json'),
-      'utf8'
-    )
-  );
-  const gapped = TPL['ETF-01'].UNAVAILABLE.variants?.gapped;
-
-  it('should exist in all four locales', () => {
-    expect(gapped).toBeDefined();
-    for (const l of LOCALES) expect(typeof gapped[l], `${l} missing`).toBe('string');
-  });
-
-  it('should reference only slots the engine actually emits', () => {
-    // renderTemplate THROWS on any slot resolving to '' (5.133). A new
-    // UNAVAILABLE reason whose sentence needs a value the engine does not put
-    // in `values` stops the weekly generator dead.
-    const gappedLedger = ledgerAt(
-      ['2026-06-19', '2026-06-26', '2026-07-03', '2026-07-10', '2026-07-24'],
-      [0, 5, 5, 5, 5]
-    );
-    const values = evaluateEtf01FromFlows(gappedLedger, ON).values as Record<string, unknown>;
-    for (const l of LOCALES) {
-      const slots = [...String(gapped[l]).matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
-      expect(slots.length, `${l} should carry the gap length`).toBeGreaterThan(0);
-      for (const slot of slots) {
-        expect(values[slot], `${l} references {${slot}} but values has no such key`).toBeDefined();
-      }
-    }
-  });
-
-  it('should survive the archive seam — the stored record still selects the gapped wording (5.476)', () => {
-    // The generator reads the record AFTER `archiveSignals` (run.mjs → computed.json),
-    // not the engine's return value. That seam used to REPLACE an UNAVAILABLE
-    // record's values with warm-up slots, dropping `variant`/`gapDays`, so a gap
-    // week would have published "10 of 5 weekly snapshots recorded". The two
-    // tests above checked the engine and the templates; nothing checked the seam.
-    const gappedLedger = ledgerAt(
-      ['2026-06-19', '2026-06-26', '2026-07-03', '2026-07-10', '2026-07-24'],
-      [0, 5, 5, 5, 5]
-    );
-    const engine = evaluateEtf01FromFlows(gappedLedger, ON);
-    const [stored] = archiveSignals([engine], { etfSnapshotCount: gappedLedger.length });
-    expect(stored.state).toBe('UNAVAILABLE');
-    expect(stored.values).toMatchObject({ variant: 'gapped', gapDays: engine.values.gapDays });
-    // …and the warm-up floor is still there for a record that brings no values.
-    const [bare] = archiveSignals([{ ...engine, values: null }], { etfSnapshotCount: 3 });
-    expect(bare.values).toEqual({ snapshots: 3, warmupTarget: WARMUP_SNAPSHOTS });
-  });
-
-  it('should keep the warm-up slots populated so the default stays renderable', () => {
-    // The gapped branch still emits snapshots/warmupTarget, so if a locale ever
-    // lacks the variant the fallback sentence renders instead of throwing.
-    const values = evaluateEtf01FromFlows(
-      ledgerAt(
-        ['2026-06-19', '2026-06-26', '2026-07-03', '2026-07-10', '2026-07-24'],
-        [0, 5, 5, 5, 5]
-      ),
-      ON
-    ).values as Record<string, unknown>;
-    for (const slot of [...String(TPL['ETF-01'].UNAVAILABLE.en).matchAll(/\{(\w+)\}/g)].map(
-      (m) => m[1]
-    )) {
-      expect(values[slot], `fallback needs {${slot}}`).toBeDefined();
-    }
-  });
-
-  it('should carry no em-dash (anti-slop Part 2) or emoji', () => {
-    // "The single most common AI tell, so the default is none." The corpus has
-    // 97 template dashes awaiting a founder copy call; new copy must not grow
-    // that number.
-    for (const l of LOCALES) {
-      expect(String(gapped[l]), `${l} em-dash`).not.toMatch(/—/);
-      expect(String(gapped[l]), `${l} emoji`).not.toMatch(/\p{Extended_Pictographic}/u);
-    }
-  });
-
-  it('should say how the state RESOLVES, not only why it failed (Part 3 row 19)', () => {
-    // An unavailable state that dead-ends is the empty-state defect. Each
-    // locale names the condition that brings the signal back.
-    const resolves = {
-      en: /counts again once/i,
-      'pt-BR': /volta a contar quando/i,
-      es: /vuelve a contar cuando/i,
-      de: /zählt wieder, sobald/i,
-    };
-    for (const [l, re] of Object.entries(resolves)) expect(String(gapped[l]), l).toMatch(re);
-  });
-
-  it('should not stack negation in German (5.317)', () => {
-    // "Keine Punkte in keine Richtung" was live for months: German does not take
-    // negative concord, so `keine … keine` reads as broken rather than emphatic.
-    // Portuguese and Spanish DO take it, which is why their equivalents are
-    // correct and only this locale was wrong — a defect a parity check cannot
-    // see, because all four strings were present and all four were translated.
-    const de = [TPL['ETF-01'].UNAVAILABLE.de, gapped.de].join(' ');
-    expect(de, 'double negative: keine … keine').not.toMatch(/\bkeine\b[^.]*\bkeine\b/i);
-    expect(de, 'nor the nicht … keine form').not.toMatch(
-      /\bnicht\b[^.]*\bkeine\b(?![^.]*verfügbar)/i
-    );
-  });
-
-  it('should not say "warming up" when the ledger is not warming up', () => {
-    // The whole reason a variant exists: the default would publish "9 of 5
-    // snapshots recorded", which is both nonsense and the wrong reason.
-    for (const l of LOCALES) {
-      expect(String(gapped[l]).toLowerCase()).not.toMatch(
-        /warming up|aquecimento|calentamiento|warm/
-      );
     }
   });
 });

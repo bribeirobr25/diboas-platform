@@ -62,6 +62,9 @@ const WRITERS = [
   'data-freshness/check.mjs',
   // plan 5.1122: the refresh watchdog's rule prints and sets the exit code; a test imports it
   'market-refresh/refresh-watch.mjs',
+  // plan MP-12: the weekly ETF record, and what the refresh PR says about it
+  'market-data/publish-etf-weekly.mjs',
+  'market-refresh/etf-note.mjs',
 ];
 
 describe('isDirectInvocation — the guard itself', () => {

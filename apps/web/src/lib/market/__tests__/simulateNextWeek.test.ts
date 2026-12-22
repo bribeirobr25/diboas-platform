@@ -23,6 +23,7 @@ import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stripComments } from '@diboas/test-support';
+import { toEtfWeekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
 import { etfSnapshotAnchor } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
 import {
   MONTHLY_PRICES_PATH,
@@ -40,15 +41,12 @@ import {
 } from '../../../../scripts/market-refresh/lib/sim-lock.mjs';
 import {
   ETF_MODES,
+  simulatedSummary,
   SIM_EXIT,
-  SimSetupError,
-  assertEtfMode,
-  expectedEtfWeek,
   finalExitCode,
   finishRun,
   handleLock,
   isInterrupt,
-  nextScenarioAnchor,
   parseArgs,
   writableRel,
 } from '../../../../scripts/market-refresh/simulate-next-week.mjs';
@@ -152,95 +150,28 @@ describe('etfSnapshotAnchor: the most recent Friday on or before the clock, in U
   });
 });
 
-describe("nextScenarioAnchor: where a collecting scenario puts next week's ETF data", () => {
-  // The state on main on 2026-12-02: the ledger ends 11-13, two real refusals sit above it.
-  const ledger = [{ anchor: '2026-11-06' }, { anchor: '2026-11-13' }];
-  const attempts = [{ anchor: '2026-11-20' }, { anchor: '2026-11-27' }];
+describe('the ETF week a scenario finds in the store', () => {
+  const TUESDAY = Date.parse('2026-12-08T02:07:00Z');
 
-  it("should place the 2026-12-02 state's next week at the clock's Friday, 2026-12-04", () => {
-    // computed_at 2026-12-02T02:52Z moved seven days on
-    expect(nextScenarioAnchor({ computedAt: '2026-12-09T02:52:00Z', ledger, attempts })).toEqual({
-      anchor: '2026-12-04',
-      outcome: 'collect',
-    });
-  });
-
-  it("should refuse the old rule's week (ledger + 7 = 11-20) as a setup error, never a red scenario", () => {
-    // a clock whose Friday is 11-20 is what the old rule produced from this state
-    expect(() =>
-      nextScenarioAnchor({ computedAt: '2026-11-23T02:52:00Z', ledger, attempts })
-    ).toThrow(SimSetupError);
-  });
-
-  // A complete record: every fund has its share count (isCompleteSnapshot).
-  const complete = (anchor: string) => ({
-    anchor,
-    funds: { AAA: { shares: 1, price: 1 }, BBB: { shares: 2, price: 1 } },
-  });
-
-  it('should report a week the ledger holds complete as already recorded, as the run finds it', () => {
-    const recorded = [...ledger, complete('2026-12-04')];
-    expect(
-      nextScenarioAnchor({ computedAt: '2026-12-09T02:52:00Z', ledger: recorded, attempts })
-    ).toEqual({ anchor: '2026-12-04', outcome: 'already-recorded' });
-  });
-
-  it('should report a week holding an incomplete record apart: the run refuses it (exit 21)', () => {
-    const held = [...ledger, { anchor: '2026-12-04', funds: { AAA: { shares: null, price: 1 } } }];
-    expect(
-      nextScenarioAnchor({ computedAt: '2026-12-09T02:52:00Z', ledger: held, attempts })
-    ).toEqual({ anchor: '2026-12-04', outcome: 'incomplete-record' });
-  });
-
-  it('should collect again a week whose only attempt was refused, as a real retry does', () => {
-    const refused = [...attempts, { anchor: '2026-12-04' }];
-    expect(
-      nextScenarioAnchor({ computedAt: '2026-12-09T02:52:00Z', ledger, attempts: refused })
-    ).toEqual({ anchor: '2026-12-04', outcome: 'collect' });
-  });
-
-  it('should collect when no attempt was ever refused', () => {
-    expect(
-      nextScenarioAnchor({ computedAt: '2026-11-24T02:07:00Z', ledger, attempts: [] }).outcome
-    ).toBe('collect');
-  });
-
-  it('should be what advance() uses, with no anchor arithmetic of its own', () => {
-    const body = functionBody(SIMULATOR, 'advance');
-    expect(body).toContain('nextScenarioAnchor(');
-    expect(body).toContain('assertEtfMode(');
-    expect(body).not.toMatch(/etfDays|getUTCDay|%\s*7/);
-    // The one place the ETF week is set, and from nothing but the shared rule's answer. The old
-    // rule came back in one line (`shiftDay(rows.at(-1).anchor, 7)`) past a narrower check.
-    expect(body.match(/\bnextAnchor\s*=/g)).toHaveLength(1);
-    expect(body).toMatch(/\bnextAnchor\s*=\s*placed\.anchor\s*;/);
-    expect(body).not.toMatch(/shiftDay\([^)]*\b(rows|ledger|base)\b/);
-  });
-});
-
-describe("scenario E's own expected week", () => {
-  it('should agree with etfSnapshotAnchor on every weekday and hour, worked out apart from it', () => {
-    for (let h = 0; h < 7 * 24; h += 5) {
-      const iso = new Date(Date.UTC(2026, 10, 30, h, 17)).toISOString();
-      expect(expectedEtfWeek(iso), iso).toBe(etfSnapshotAnchor(new Date(iso)));
+  it.each(Object.entries(ETF_MODES).filter(([key]) => key !== 'absent'))(
+    'should pass %s through the real allow-list, for the week that is due',
+    (key, mode) => {
+      const record = toEtfWeekly(simulatedSummary(key, TUESDAY), 'c'.repeat(40));
+      expect(record.reference_week_end).toBe('2026-12-04');
+      expect(record.hold_for_review).toBe('hold' in mode);
     }
+  );
+
+  it('should refuse an unknown week', () => {
+    expect(() => simulatedSummary('strong', TUESDAY)).toThrow(/unknown ETF week/);
   });
 
-  it('should not call the shared rule it checks', () => {
-    expect(functionBody(SIMULATOR, 'expectedEtfWeek')).not.toContain('etfSnapshotAnchor');
-    expect(functionBody(SIMULATOR, 'assertRefusalAndRetry')).toContain('expectedEtfWeek(');
-  });
-});
-
-describe('the ETF mode of a simulated run', () => {
-  it.each(ETF_MODES)('should accept %s', (mode) => {
-    expect(assertEtfMode(mode)).toBe(mode);
-  });
-
-  it('should refuse a missing or unknown mode', () => {
-    expect(() => assertEtfMode(undefined)).toThrow(/etf must be one of/);
-    expect(() => assertEtfMode(7)).toThrow(/etf must be one of/);
-    expect(() => assertEtfMode('complete')).toThrow(/etf must be one of/);
+  it('should rehearse every one of them', () => {
+    const src = stripComments(fs.readFileSync(SIMULATOR, 'utf8'), 'x.js');
+    const used = [...src.matchAll(/\betf: \[([^\]]+)\]/g)].flatMap((m) =>
+      [...m[1].matchAll(/'(\w+)'/g)].map((x) => x[1])
+    );
+    expect([...new Set(used)].sort()).toEqual(Object.keys(ETF_MODES).sort());
   });
 });
 

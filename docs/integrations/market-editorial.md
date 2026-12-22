@@ -8,26 +8,18 @@
 > **⭐ MERGE THE WEEKLY PR BY WEDNESDAY (the run is on Tuesday since plan MP-3b, 2026-11-10; it was "before the next Monday") — BUT AN UNMERGED WEEK IS NO LONGER LOST (C1a, 2026-10-28, `5.632`).**
 > If the previous refresh PR is still open, the next run **carries** it: it starts from `main`, lays that
 > PR's data (and your memo edits, which live in `regime.json`) on top, adds its own week, and updates the
-> same PR. The PR body then has a section **"This PR carries an unmerged week"** naming the carried run days
-> and ETF weeks; the memo still describes the earlier week, so rewrite it for the latest one before merging.
+> same PR. The PR body then has a section **"This PR carries an unmerged week"** naming the carried run days; the memo still describes the earlier week, so rewrite it for the latest one before merging.
 > The run **refuses**, naming why and what to do in the log, when carrying would lose or misstate
 > something: the PR branch holds a non-data change (move it to its own PR); `main` changed a data file the
 > PR also changes (update the PR branch from `main`); a ledger on the branch is not a clean append (fix it
 > on the branch, see "LEDGER CHECK FAILED"); more than one refresh PR is open (merge the older one); the run
-> did not start from `main`; or the branch moved during the run (run again). A refusal keeps that week's
-> ETF collection as the run artifact. If you recover from that artifact, append only the new week's row to
-> the PR branch's ledger: the artifact holds `main`'s ledger, not the PR's. **Never close an open refresh PR
+> did not start from `main`; or the branch moved during the run (run again). **Never close an open refresh PR
 > unmerged to get past a refusal**: that throws away its week. _(SUPERSEDED 2026-10-28: "The workflow now
 > refuses to run while a refresh PR is still open (its first step) … rewrite that PR's memo if required,
 > merge it, then re-run" — the 2026-09-29 `5.464` rule.)_ The PR body now lists **every** stale memo
 > figure plus any "latest spot-ETF week" finding (`5.467`/`5.469`); fix them all in four locales, not only the
-> first. If the body has an ETF-01 collection section, read its title and note (the same text as the run's log
-> annotation). _"ETF-01 collection did not record a complete snapshot this week"_ is used only when that is
-> established: an incomplete pull refused and kept as evidence (that week can still be collected), or a week
-> already recorded as incomplete (preserved, not collected again). _"ETF-01 collection step ended with an
-> error"_ means the run did not establish whether the week was recorded. No note promises anything about later
-> scoring. A week recorded before a later failure in the same
-> step gets no section, only a log notice. **If the PR's `quality` check fails on the `5.1054` tests of
+> first. If the PR is titled **"ETF NEEDS
+> REVIEW before merge"**, read "ETF-01: what to do each week" below before anything else. **If the PR's `quality` check fails on the `5.1054` tests of
 > `genius-stablecoin-wall`, reword the `/market` sentence it names, never the test (§6). If it fails on anything
 > OTHER than those or `memoFigureReconciliation`**
 > (2026-10-06, `5.478`): a test that reads the monthly series the pipeline writes is pinning a moving value.
@@ -96,7 +88,7 @@ apps/web/data/market/shared/
 
 **State-grammar copy (`/market/backdrop`, 2026-08-24).** The backdrop lead is NOT `groups[].summary` (that one keeps its "(N of M points)" for the scored Bitcoin view). It is generated separately into `groups[macro_environment].state_view` from `apps/web/scripts/market-refresh/templates/state-beats.json`. **The beats report CHANGE, not level:** each condition selects a `moved*` or `hold*` variant by comparing its state to the PREVIOUS RUN DAY in `run-archive.jsonl`, and falls back to `hold` when there is no prior run. Never rewrite a beat to describe a level ("the dollar has slipped below its trend") — it would imply a recency the data does not have, every week. Never add a duration ("for six weeks"): the archive starts 2026-07-11, so any duration is a floor. Editorial overrides work here too, keyed `stateView.lead.<locale>` / `stateView.depth.<locale>`, and `stateView.read.<signal id>.<locale>` for the sentence in a condition row (since 5.1133 a `signal.<id>.<locale>` override corrects the Bitcoin card only).
 
-**Reproducible compute helper:** `apps/web/scripts/data-fetchers/compute-regime.mjs` is the engineering-owned, doc-02-conformant compute path for the 11-signal registry. It pulls the underlying data (FRED, Yahoo, in-repo BTC monthlies), applies the strict-Friday weekly resampling convention (locked — never use intra-week values as "the latest weekly close"), enforces the §5.1 confirmed-candle rule on BTC monthly signals, and prints per-signal state + group totals + score. Run it before every refresh and copy the resulting state/points into `regime.json` + `signals.json`. ETF-01 is now auto-derived by the P4 pipeline from the Polygon shares-outstanding ledger (`apps/web/scripts/market-refresh/lib/etf-flows.mjs`), NOT a manual feed — it warms up over 5 weekly snapshots and stays UNAVAILABLE (not weak) until then. **Since 2026-10-19 ETF-01 is suspended** (UNAVAILABLE, 0 points) until an explicit founder decision; see §8 "ETF-01 suspension". **Preferred path: run the full pipeline `apps/web/scripts/market-refresh/run.mjs` + `generate.mjs`, not this CLI-copy step** — the CLI remains for a quick manual score check only, and since 2026-10-18 it applies the pipeline's quality checks first and refuses data that fails them.
+**Reproducible compute helper:** `apps/web/scripts/data-fetchers/compute-regime.mjs` is the engineering-owned, doc-02-conformant compute path for the 11-signal registry. It pulls the underlying data (FRED, Yahoo, in-repo BTC monthlies), applies the strict-Friday weekly resampling convention (locked — never use intra-week values as "the latest weekly close"), enforces the §5.1 confirmed-candle rule on BTC monthly signals, and prints per-signal state + group totals + score. Run it before every refresh and copy the resulting state/points into `regime.json` + `signals.json`. ETF-01 comes from the store's weekly summary, never from a manual feed; see "ETF-01: what it reads and what to do each week" below. **Preferred path: run the full pipeline `apps/web/scripts/market-refresh/run.mjs` + `generate.mjs`, not this CLI-copy step** — the CLI remains for a quick manual score check only, and since 2026-10-18 it applies the pipeline's quality checks first and refuses data that fails them.
 
 ### What each file drives on the rendered page
 
@@ -125,7 +117,7 @@ The iter-2 fixtures at `apps/web/src/lib/analytics-sdk/fixtures/` (including `re
 | `regime.json`             | Weekly (or as the macro environment shifts) | The **Tuesday** refresh run writes it and opens the weekly PR (moved from Monday by plan MP-3b, founder 2026-11-10: the Fed's dollar index and exchange rates and Friday's 10-year publish on Monday, so a Monday run read them a week late); the memo is written on Tuesday on that PR's branch, and the founder merges by Wednesday. _(Superseded: "The Monday refresh run writes it"; and earlier "Tuesday before close is the default rhythm", a pre-automation cadence, `5.471`.)_ |
 | `historical.json`         | **Pipeline-owned — never edit by hand**     | `generate.mjs` appends one point per real run and flips `synthetic_seed`. Hand-adding a point publishes history that never happened (5.127). A 52-entry cap still exists in code and will start dropping the oldest points around mid-2027, at which point the "since the framework went live" copy needs revisiting — tracked as **5.139**.                                                                                                                                            |
 | `signals.json`            | Weekly                                      | Per-signal `state` + `last_updated_at`. Some sub-signals will be stale faster than others.                                                                                                                                                                                                                                                                                                                                                                                              |
-| `data-status.json`        | AUTO-GENERATED weekly (B3, 2026-08-11)      | Written by `generate.mjs` from `computed.json` anchors + the ETF ledger — never hand-edit; `--check` enforces.                                                                                                                                                                                                                                                                                                                                                                          |
+| `data-status.json`        | AUTO-GENERATED weekly (B3, 2026-08-11)      | Written by `generate.mjs` from `computed.json` — never hand-edit; `--check` enforces.                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `methodology.json`        | Rare                                        | Only on methodology version bump.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `product-disclaimer.json` | Very rare                                   | Only on legal-driven copy change.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -148,7 +140,7 @@ The iter-2 fixtures at `apps/web/src/lib/analytics-sdk/fixtures/` (including `re
 | `signal_groups`    | Array of 4 objects: BTC Structure (6 max pts), Macro Environment (3 max pts), Institutional Demand (2 max pts), Relative Strength (3 max pts) = 14 total. Each group has localized `title` + localized `summary`.                                                                                                                                                                                                                                                                                                                       |
 | `data_status`      | Per-source freshness — MUST mirror `data-status.json` exactly (same source set, same per-source entries, same `overall_confidence` / `last_successful_update_at` / `delayed_sources` / `unavailable_sources`). This is an audit gate: the embedded inline copy and the standalone file are the same contract surface served two ways. The only legal divergence is the `_comment` metadata key in `data-status.json` (no runtime presence). After editing, sanity-check with a JSON diff that the per-source arrays are byte-identical. |
 | `last_updated_at`  | ISO-8601 UTC timestamp. Must be within 14 days (staleness backstop — blocks market changes + the weekly run; warns elsewhere, see §3).                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `coverage`         | **Generator-owned — never hand-edit** (2026-10-18). `{ suspended: [{ signal_id, points, since }] }`, empty when nothing is suspended. Drives the reduced-coverage notes beside the score and the chart; `since` is the first archived run day computed under the suspension. See §8 "ETF-01 suspension".                                                                                                                                                                                                                                |
+| `coverage`         | **Generator-owned — never hand-edit** (2026-10-18). `{ suspended: [{ signal_id, points, since }], past_pauses: [{ signal_id, since, until, returned_on }] }`, empty when nothing is or was paused in the chart's range. Drives the reduced-coverage notes beside the score and the chart; `since` is the first archived run day computed under the suspension. See §8 "ETF-01: what it reads and what to do each week".                                                                                                                 |
 
 ### `historical.json`
 
@@ -169,7 +161,7 @@ Same shape as `regime.json#signal_groups` but with the full per-signal array pop
 | `overall_confidence` | `HIGH` / `MODERATE` / `LOW`                                                                                                                                                  |
 | `sources[*]`         | Each source has `source` (string), `status` (`FRESH` / `STALE` / `DELAYED` / `UNAVAILABLE`), `last_updated_at`, `expected_next_update_at`, `stale_after`, optional `message` |
 
-**AUTO-GENERATED since B3 (2026-08-11):** both this file and `regime.json#data_status` are written by `generate.mjs` from one derivation (`scripts/market-refresh/lib/data-status.mjs` — status rules per cadence class, F-M3 laggard window, warm-up ledger honesty), so the mirror holds by construction and a hand edit fails the `--check` drift gate + the golden test (`dataStatusDerivation.test.ts`). **Mirror audit gate** (still the contract): this file and `regime.json#data_status` MUST list the same source set with byte-identical per-source entries. The only legal divergence is this file's `_comment` metadata key (no runtime presence). Quick check: `node -e "const r=require('./regime.json').data_status; const s=require('./data-status.json'); console.log(r.sources.map(x=>JSON.stringify(x)).sort().join('\n')===s.sources.map(x=>JSON.stringify(x)).sort().join('\n'))"` should print `true`.
+**AUTO-GENERATED since B3 (2026-08-11):** both this file and `regime.json#data_status` are written by `generate.mjs` from one derivation (`scripts/market-refresh/lib/data-status.mjs` — status rules per cadence class, F-M3 laggard window), so the mirror holds by construction and a hand edit fails the `--check` drift gate + the golden test (`dataStatusDerivation.test.ts`). **Mirror audit gate** (still the contract): this file and `regime.json#data_status` MUST list the same source set with byte-identical per-source entries. The only legal divergence is this file's `_comment` metadata key (no runtime presence). Quick check: `node -e "const r=require('./regime.json').data_status; const s=require('./data-status.json'); console.log(r.sources.map(x=>JSON.stringify(x)).sort().join('\n')===s.sources.map(x=>JSON.stringify(x)).sort().join('\n'))"` should print `true`.
 
 ### `methodology.json`
 
@@ -330,76 +322,38 @@ This opens an inverse PR that, once merged, restores the previous state. Vercel 
 
 You don't need to act on Sentry alerts — those route to engineering. They cover SSR render errors, hydration mismatches, etc., which aren't editorial concerns.
 
-### ETF-01 cannot strictly invoke §4.5 partial-data because too few trailing weeks are visible
+### ETF-01: what it reads and what to do each week (plan MP-12, 2026-12-22)
 
-> **⚠️ HISTORICAL — do not follow this as a procedure (marked 2026-08-24).** Everything in this
-> subsection describes the pre-P4 world, when ETF-01 was read by hand from CoinGlass/Farside and an
-> editor wrote the verdict. There is no manual ETF-01 step any more: `resolveEtfSignals()` in
-> `apps/web/scripts/market-refresh/lib/etf-flows.mjs` is the single route for BOTH entry points
-> (pipeline and the `compute-regime.mjs` check), reading the Polygon shares-outstanding ledger and
-> falling back to `etf01-manual.json` only when that ledger is empty. Leaving this readable as live
-> procedure is how `compute-regime.mjs` went two months contradicting the published score (5.136).
-> Kept for the §4.5-vs-§10.1 reasoning, which still governs how the ENGINE scores a gap.
+**The rule** (unchanged): ETF-01 (Institutional Demand, 2 points) scores when at least 3 of the last 4 full
+US trading weeks brought more money into the US spot Bitcoin ETFs than left them.
 
-ETF-01 (Institutional Demand, 2 pts) requires **≥3 of the trailing 4 weekly aggregates positive**, evaluated against the most recent confirmed Friday close. The default CoinGlass `/etf/bitcoin` page only renders the trailing ~10 trading days — typically 1 fully-confirmed prior week plus the current in-progress week — so you often cannot directly observe 3 of the 4 trailing weeks anchored at the confirmed Friday close.
+**The data.** A provider's estimated daily net flows, collected in the private store from Friday to Tuesday.
+A week counts only when every fund has a settled value for every trading day. The weekly run reads the store's
+summary: four weekly totals, never a fund. Nobody types an ETF figure or verdict by hand.
 
-Two valid paths to a 0-pt verdict, both producing identical scoring:
+**What you see in the weekly PR**
 
-| Path                       | When to use                                                                                                 | State to write | Message framing                                                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| §4.5 partial-data INACTIVE | ≥2 of trailing 4 weeks are confirmed net-negative AND you can observe that data directly                    | `INACTIVE`     | "INACTIVE per §4.5 — N of trailing 4 weeks confirmed net-negative"                                                          |
-| §10.1 UNAVAILABLE          | <2 of trailing 4 weeks are confirmable from your source(s), even if the visible direction supports INACTIVE | `UNAVAILABLE`  | "UNAVAILABLE per §10.1 — insufficient data for full trailing-4 evaluation; visible direction would otherwise read INACTIVE" |
+| In the PR                                                       | What it means                                                                                                      | What to do                                                                                      |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| One line, "ETF-01: ACTIVE/INACTIVE, N of the last 4 full weeks" | A normal week                                                                                                      | Nothing                                                                                         |
+| One line, "no reading (…)"                                      | No usable summary; 0 points, and the page says it is a gap in our data                                             | Merge as usual; tell the market lane                                                            |
+| Title "ETF NEEDS REVIEW before merge"                           | The summary asks a person to look: the two sources differ, a value is invalid, or rounding could change the result | Ask the market lane to check the store's evidence. Merge once they answer; never edit the state |
 
-Default to the more conservative §10.1 path when in doubt — overclaiming "confirmed net-negative" weeks that you can't actually see on the source is the methodology error to avoid. Both paths award 0 pts so the score outcome is invariant; only the messaging surfaces (signal-card summary + `data-status.json` source message) differ.
+**In the memo:** ETF flows are an estimate from one data provider; never call them official or confirmed by a
+second source. When you quote a week, include the latest one (`MEMO-3`). In a week without a reading, ETF-01 is
+neither a supportive factor nor a headwind.
 
-**ETF-01 source RESOLVED (2026-07-11, P4):** the founder approved the free **Polygon shares-outstanding** route. Weekly flow = Δshares × NAV proxy across the 11 spot-BTC funds; the pipeline records one snapshot per Friday to an append-only ledger and activates ETF-01 on the doc-02 §8.3 rule (≥3 of trailing 4 weekly flows positive). It warms up over 5 snapshots (first snapshot 2026-07-10 → scores ~2026-08-10) and reports UNAVAILABLE-not-weak until then. The CoinGlass 404 / Farside-Cloudflare story below is retained only as historical context for why Polygon was chosen.
+**If ETF-01 has to be paused again:** the founder decides, and `ETF01_SUSPENSION.active` in
+`lib/etf-suspension.mjs` is changed in a reviewed PR. ETF-01 is then `UNAVAILABLE` and worth 0 points whatever
+the data say, confidence is at most MODERATE, and the page says so: in the signal and group sentences, beside
+the score, under the chart and in the opening line. The start and the end of a pause are told as changes in
+our data, never in the market: the memo must do the same. The first pause ran from 2026-10-19 to 2026-12-16
+(the share counts used until then could not support a weekly reading).
 
-~~The deeper fix is the canonical Farside manual feed~~ — SUPERSEDED 2026-07-11 by the Polygon shares-outstanding route (P4); Farside is no longer needed.
+**If a published week was wrong:** the market lane copies the right summary, runs `run.mjs --correct-etf` and
+`generate.mjs`, and opens a PR. The run keeps its date; the archive gets a new line that says what was corrected.
 
----
-
-### ETF-01 suspension (2026-10-18) — what it is and what editors do
-
-**The rule.** ETF-01 (Institutional Demand, 2 points) is **suspended**: it is scored `UNAVAILABLE` with
-`values.variant: 'suspended'` and contributes **0 points**, through the engine's existing treatment of
-`UNAVAILABLE`. The constant and its record live in `apps/web/scripts/market-refresh/lib/etf-suspension.mjs`;
-`resolveEtfSignals()` applies it on every route, the manual fallback included.
-
-- **Reason.** The data route cannot support a weekly evaluation. For 10 of the 11 funds the Polygon/Massive
-  ticker-overview endpoint returns share counts that stay constant or move once a quarter (they match the
-  SEC report cover pages), and its documented contract carries no observation date for the count. In
-  practice ETF-01 was measuring one fund (IBIT), and the per-fund age guard could never fire.
-- **Decision and start.** Founder decision 2026-10-18; first cycle computed under it: **2026-10-19**.
-  Introduced on branch `fix/market-etf01-suspension-2026-10-19`, commit `5f90f386` (the squash-merge commit
-  on `main` supersedes this reference once the PR merges).
-- **End condition.** Only an **explicit founder decision**, made by changing `ETF01_SUSPENSION` in a reviewed
-  PR and backed by a data route that supports a weekly evaluation. A successful collection, a clean ledger or
-  a healthy flow window **never** reactivates it, and the tests assert exactly that.
-- **What does NOT change.** Methodology stays **v1.1.0**; weights, thresholds, bands and the 14-point scale are
-  unchanged and nothing is renormalised. Collection is still attempted weekly. Earlier archive lines and
-  published cycles keep the state they were computed with.
-- **Complete records only (2026-10-19).** A collection enters `etf-shares-weekly.jsonl` only when every fund
-  has a share count and a price. An incomplete pull (the 2026-10-19 run returned prices and no share counts)
-  is refused as ledger data and kept, with what came back, in `etf-snapshot-attempts.jsonl`; the ledger is
-  untouched and the same week can still be collected. The record anchored 2026-10-16, written before this
-  rule, stays as it is: it is never filled in, deleted or treated as a week or a zero flow. The panel row
-  counts records and complete records apart, and its dates (`last_updated_at`, `expected_next_update_at`,
-  `stale_after`) follow the latest COMPLETE record's conventional Friday anchor; they are not observation
-  dates (the route provides none) and not collection times. A failing collection therefore lets the row age,
-  and the confidence rule applies unchanged: LOW once it passes `stale_after`. Completeness is not
-  currentness: a complete record is never described as a usable week.
-
-**What readers see** (all generated, all four locales, no hand edit):
-
-| Surface                            | While suspended                                                                                                                                                                                                        |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ETF-01 signal sentence             | "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows)… a gap in our data, not a sign that money is leaving or that demand is weaker."                                           |
-| Institutional Demand group         | "…not scored while we have that measure paused… The reading is missing, not weak (0 of 2 points)." Status `UNAVAILABLE` (2026-10-19); the closed row shows 0/2 with "Unavailable" instead of the bar.                  |
-| Plain read, on the cycle it STARTS | Opens by stating the suspension and the points it removed, then what the OTHER signals did against the previous score minus those points. It never calls the drop a market move. Later cycles use the ordinary opener. |
-| Beside the score and the chart     | A reduced-coverage note from `regime.coverage`; the chart note dates it from the first suspended run.                                                                                                                  |
-| Data sources panel                 | "Bitcoin ETF flows · Unavailable"; the row message says why and that collection does not reactivate it.                                                                                                                |
-| Confidence                         | At most **MODERATE** (one unavailable source, the existing rule). Every route to **LOW** is unchanged.                                                                                                                 |
-| Umbrella card                      | No week-over-week direction on the cycle the suspension starts.                                                                                                                                                        |
+**Never** hand-edit ETF-01's state, points or `regime.coverage`; regenerate through the pipeline.
 
 **Changing a generated sentence.** The wording lives in `apps/web/scripts/market-refresh/templates/` (and the
 fixed page text in the `market*` translation files) in a plain voice: plain words first, a technical name once,
@@ -408,23 +362,13 @@ in parentheses. `PLAIN-VOICE-1` pins every string by hash, so any edit fails unt
 `generate.mjs`. It also refuses a term from `config/market-voice-terms.json`. It cannot tell whether an approved
 sentence is true in every state: check each new one against the rule in `regime-engine.mjs`.
 
-**Memo rule while suspended.** The hand-written memo (`summary.<locale>.{detailed,short,key_*}`) must:
-
-- on the start cycle, separate the **data effect** (ETF-01's points removed) from what the other signals
-  actually did; never write that the score "fell" or the environment "weakened" because of the suspension;
-- never quote ETF flows as current institutional demand, and never list ETF-01 as a supportive factor or a
-  headwind (it is neither: it is unavailable);
-- keep every figure reconcilable with `computed.json` (`memoFigureReconciliation` still applies).
-
-**Never** hand-edit ETF-01's state, points or `regime.coverage`; regenerate through the pipeline.
-
 ### The weekly PR is titled "LEDGER CHECK FAILED, do not merge as is" (2026-10-20)
 
-**What it means.** Before opening the weekly PR, the workflow compares every JSONL ledger in `apps/web/data/market/shared/` with the commit it started from (`main` for the scheduled run). A ledger may only grow by complete rows. The title appears when that is not true. Typically a write failed part-way and left a fragment of a row at the end of `etf-shares-weekly.jsonl`, `etf-snapshot-attempts.jsonl` or `run-archive.jsonl`. The title also appears when the check itself could not complete (for example, Git could not read a ledger's committed version). The body then says the ledgers' integrity is **UNVERIFIED**: nothing was found wrong, and nothing was ruled out. The PR body names the file and the problem; the "Ledger append check" step log has the detail.
+**What it means.** Before opening the weekly PR, the workflow compares every JSONL ledger in `apps/web/data/market/shared/` with the commit it started from (`main` for the scheduled run). A ledger may only grow by complete rows. The title appears when that is not true. Typically a write failed part-way and left a fragment of a row at the end of `run-archive.jsonl`. The title also appears when the check itself could not complete (for example, Git could not read a ledger's committed version). The body then says the ledgers' integrity is **UNVERIFIED**: nothing was found wrong, and nothing was ruled out. The PR body names the file and the problem; the "Ledger append check" step log has the detail.
 
 **What to do.** **Do not merge as is.** Merging would make the fragment a permanent line of a public append-only ledger. While the PR stays open, the next run refuses to carry it; since C1a (2026-10-28) that refusal reads the ledgers themselves, so once the fix below is on the branch the next run carries the PR again, whatever its title says. Nothing was removed or repaired automatically, by design. **Ask the market lane (CC) to handle it.**
 
-**The rule (owner decision 2026-10-21):** on the PR branch, **remove only the bytes this run added** to the ledger, and state the removal in the PR (file, byte count, checksum before and after, and why). Rows already on `main` are never touched. If the run's addition was a fragment, that week's new row is lost; for the suspended ETF-01 the week counts 0 points, and a damaged row was not usable either. Keeping the fragment and recording it was considered and rejected: a broken line on `main` stays in the public ledger and can affect how later runs read it.
+**The rule (owner decision 2026-10-21):** on the PR branch, **remove only the bytes this run added** to the ledger, and state the removal in the PR (file, byte count, checksum before and after, and why). Rows already on `main` are never touched. If the run's addition was a fragment, that week's new row is lost. Keeping the fragment and recording it was considered and rejected: a broken line on `main` stays in the public ledger and can affect how later runs read it.
 
 **Before removing anything:**
 
@@ -437,15 +381,6 @@ sentence is true in every state: check each new one against the rule in `regime-
 - truncate a file automatically.
 
 Readers skip an unparseable line and the next append starts a fresh line, so an isolated fragment usually leaves the same parsed rows. **That alone does not prove the publication is unaffected** (provenance, raw-versus-derived consistency), which is why the case is verified, not assumed.
-
-### The weekly run failed after the ETF step had recorded the week (2026-10-21)
-
-**What happens:** every step after the ETF collection runs only if the previous ones succeed. When a later step fails (a stale input, a source outage, a data check), no PR opens, and this week's ETF record would be lost with the runner. The run therefore keeps both files as an artifact named `etf-ledger-<run id>`, for 90 days:
-
-- `etf-shares-weekly.jsonl`;
-- `etf-snapshot-attempts.jsonl`.
-
-**What to do:** ask the market lane to recover it. Recovery is a manual, reviewed change that **appends only** the missing complete week to `main`'s ledger; it never rewrites existing rows. The ledger check then verifies it in the next weekly PR.
 
 ### A monthly series is missing a month (2026-10-21)
 
@@ -525,5 +460,5 @@ If you're unsure whether a change is editorial or engineering, default to engine
 - i18n locale list + naming conventions: `docs/tech/internationalization.md`
 - ETF-01 net-flow sourcing + source fetchability / headless-browser policy: `docs/researches/MoneyTools_LiveData_Consolidated.md` §4.5
 - canonical-vs-live drift log (signal-taxonomy + score-band decisions, D1/D2): formerly `docs/mvp/…/diboas_platform.md` §23, deleted (not reachable here; `5.471`, `5.519`)
-- reproducible compute helper (strict-Friday weekly resampling locked, §5.1 candle-lock for BTC monthlies, evaluates all 11 signals — ETF-01 now auto-derived from the Polygon shares-outstanding ledger, P4): `apps/web/scripts/data-fetchers/compute-regime.mjs`
+- reproducible compute helper (strict-Friday weekly resampling locked, §5.1 candle-lock for BTC monthlies, evaluates all 11 signals — ETF-01 from the store's weekly summary, plan MP-12): `apps/web/scripts/data-fetchers/compute-regime.mjs`
 - standing pre-launch carry-forwards (chart strategy, Farside acquisition, LBMA replacement): `docs/audit/PENDING_ALL.md` items 5.27 / 5.28 / 5.29

@@ -230,7 +230,7 @@ describe('every pipeline append goes through appendJsonlLine', () => {
     // and it reads the archive tolerantly (a torn line must not crash the rehearsal)
     expect(sim).not.toMatch(/run-archive\.jsonl'\), 'utf8'\)\.trim\(\)\.split/);
     expect(sim).toMatch(
-      /readJsonlTolerant\(fs\.readFileSync\(path\.join\(SHARED, 'run-archive\.jsonl'\)/
+      /readJsonlTolerant\(\s*fs\.readFileSync\(path\.join\(SHARED, 'run-archive\.jsonl'\)/
     );
   });
 });

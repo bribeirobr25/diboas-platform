@@ -72,7 +72,6 @@ import { readArchiveRows, runDayIndex } from './lib/archive.mjs';
 import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
-import { readAttempts, readSnapshots } from './lib/etf-flows.mjs';
 import {
   priorRun,
   composeStateLead,
@@ -222,12 +221,16 @@ function weeklyOpener(locale) {
   // effect (points removed) from what the other signals did, so a suspension is
   // never narrated as a market move (lib/weekly-opener.mjs).
   const lastRun = previousRun();
+  const today = computed.computed_at.slice(0, 10);
+  const coverage = cycleCoverageNow();
   const parts = planWeeklyOpener({
     prior: priorSnap,
     score: computed.score,
     regimeCode: computed.regime_code,
     currentEtf: byId['ETF-01'],
     priorEtf: lastRun?.signals['ETF-01'],
+    etfReturns: coverage.past_pauses.some((p) => p.returned_on === today),
+    etfPauseStarts: coverage.suspended.some((p) => p.since === today),
     // 2026-10-21: the ordinary openers say "this week"; with no snapshot 7±1
     // days back (a missed or extra run) the monthly standing read stands alone.
     weekly: isWeekApart(priorSnap?.date, computed.computed_at),
@@ -263,6 +266,12 @@ function readArchiveText() {
  *  (5.141) and the suspension-aware weekly opener. */
 function previousRun() {
   return priorRun(readArchiveText(), computed.computed_at);
+}
+
+/** This run's pauses and returns, over the days the chart will show. */
+function cycleCoverageNow() {
+  const chartFrom = nextHistorical(realSnapshotCount()).snapshots[0].date.slice(0, 10);
+  return cycleCoverage(computed.signals, readArchiveText(), computed.computed_at, chartFrom);
 }
 
 function generate() {
@@ -393,7 +402,7 @@ async function patchEditorial(gen, write) {
   // 2026-10-18: which signals this cycle could not assess, and since which run
   // day (lib/coverage.mjs). Always written, empty when nothing is suspended, so
   // the page never has to guess and the drift gate covers it like the rest.
-  const coverage = cycleCoverage(computed.signals, readArchiveText(), computed.computed_at);
+  const coverage = cycleCoverageNow();
   if (JSON.stringify(regime.coverage) !== JSON.stringify(coverage)) {
     drift.push('regime.coverage');
     regime.coverage = coverage;
@@ -488,7 +497,7 @@ async function patchEditorial(gen, write) {
   // ── data_status (B3, 2026-08-11 — closes Follow-up L): ONE derivation
   //    written to BOTH panels, so the F-M6 mirror holds by construction and
   //    the --check gate makes a hand-edited panel un-mergeable. ─────────────
-  const derivedStatus = deriveDataStatus(computed, readSnapshots(), readAttempts());
+  const derivedStatus = deriveDataStatus(computed);
   if (JSON.stringify(regime.data_status) !== JSON.stringify(derivedStatus)) {
     drift.push('regime.data_status');
     regime.data_status = derivedStatus;

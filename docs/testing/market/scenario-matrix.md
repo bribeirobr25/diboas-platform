@@ -1,5 +1,9 @@
 # Matriz de cenários
 
+> 2026-12-22 (MP-12): o ETF-01 passou a ler o resumo semanal do store. B01 a B04, N02, N03, M02 e M03 foram
+> refeitos para essa rota (as versões atuais estão em `experimentalAudit.test.ts` e em
+> `scripts/market-audit-experiments.mjs`); as linhas abaixo são o registro da rodada original.
+
 ## Rodada original — preservada
 
 Base `46e92077`. IDs abaixo correspondem aos prefixos dos testes. “Falha”

@@ -47,7 +47,7 @@ describe('coverageNotes', () => {
   const coverage = { suspended: [{ signal_id: 'ETF-01', points: 2, since: '2026-10-19' }] };
 
   it('should return no notes when nothing is suspended, or when the field is absent', () => {
-    const t = { score: 'x {points}', chart: 'y {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
     expect(coverageNotes({ suspended: [] }, 14, 'en', t)).toEqual({ score: null, chart: null });
     expect(coverageNotes(undefined, 14, 'en', t)).toEqual({ score: null, chart: null });
   });
@@ -57,6 +57,7 @@ describe('coverageNotes', () => {
     const notes = coverageNotes(coverage, 14, l, {
       score: d.coverageNote,
       chart: d.chartCoverageNote,
+      pause: d.chartPauseNote,
     });
     expect(notes.score).toContain('2');
     expect(notes.score).toContain('14');
@@ -68,21 +69,48 @@ describe('coverageNotes', () => {
   });
 
   it('should date the chart note in the reader’s locale, from UTC', () => {
-    const t = { score: '', chart: '{date}' };
+    const t = { score: '', chart: '{date}', pause: '' };
     expect(coverageNotes(coverage, 14, 'en', t).chart).toBe('October 19, 2026');
     expect(coverageNotes(coverage, 14, 'de', t).chart).toBe('19. Oktober 2026');
   });
 });
 
+describe('coverageNotes: a pause that ended (plan MP-12)', () => {
+  const past = { signal_id: 'ETF-01', since: '2026-10-19', until: '2026-12-16', returned_on: null };
+
+  it.each(LOCALES)('should keep the chart note, and no score note, in %s', (l) => {
+    const d = market(l).dashboard;
+    const notes = coverageNotes({ suspended: [], past_pauses: [past] }, 14, l, {
+      score: d.coverageNote,
+      chart: d.chartCoverageNote,
+      pause: d.chartPauseNote,
+    });
+    expect(notes.score).toBeNull();
+    expect(notes.chart).toMatch(/19[^{}]*16/);
+    expect(notes.chart).not.toMatch(/\{\w+\}/);
+  });
+
+  it('should name an earlier pause and the current one, each with its own dates', () => {
+    const t = { score: 's', chart: 'now {date}.', pause: 'then {since} to {date}.' };
+    const both = {
+      suspended: [{ signal_id: 'ETF-01', points: 2, since: '2027-01-05' }],
+      past_pauses: [past],
+    };
+    expect(coverageNotes(both, 14, 'en', t).chart).toBe(
+      'then October 19, 2026 to December 16, 2026. now January 5, 2027.'
+    );
+  });
+});
+
 describe('coverageNotes — scoped to the ETF flow indicator (2026-10-18)', () => {
   it('should not lend the ETF sentences to another suspended signal', () => {
-    const t = { score: 'x {points}', chart: 'y {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
     const other = { suspended: [{ signal_id: 'MAC-03', points: 1, since: '2026-11-02' }] };
     expect(coverageNotes(other, 14, 'en', t)).toEqual({ score: null, chart: null });
   });
 
   it('should find the ETF-01 entry wherever it sits in the list', () => {
-    const t = { score: 'x {points}', chart: 'y {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
     const both = {
       suspended: [
         { signal_id: 'MAC-03', points: 1, since: '2026-11-02' },

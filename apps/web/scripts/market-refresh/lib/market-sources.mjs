@@ -29,7 +29,8 @@ import {
   anchorCoherence,
   M2_MONTHS_FOR_ROC,
 } from './regime-engine.mjs';
-import { resolveEtfSignals } from './etf-flows.mjs';
+import { evaluateEtf01Weekly } from './etf-weekly.mjs';
+import { ETF01_SUSPENSION, suspendedEtfSignal } from './etf-suspension.mjs';
 import { FETCHED_SOURCES } from './source-registry.mjs';
 
 /**
@@ -80,17 +81,29 @@ export function assertMarketSourcesQuality(sources, today) {
 }
 
 /**
+ * THE single ETF-01 route decision, for the weekly run, the manual check and the simulator: the
+ * pause switch wins over any data, then the weekly record.
+ *
+ * @param {object|null} etfWeekly
+ * @param {Date} today
+ * @param {{active: boolean}} [suspension] — injected by tests only
+ * @returns {Array} always length 1
+ */
+export function resolveEtfSignals(etfWeekly, today, suspension = ETF01_SUSPENSION) {
+  return [suspension.active ? suspendedEtfSignal() : evaluateEtf01Weekly(etfWeekly, today)];
+}
+
+/**
  * Evaluate all eleven signals and score them. Pure apart from what the caller
  * injects.
  *
  * @param {object} io
  * @param {object} io.sources — from `fetchMarketSources`, already gated
  * @param {Array} io.btcMonths — the in-repo monthly BTC series
- * @param {Array} io.etfSnapshots — the ETF shares ledger
- * @param {object|null} io.etfManual — parsed etf01-manual.json, or null
+ * @param {object|null} io.etfWeekly — the committed weekly ETF record (`readEtfWeekly`), or null
  * @param {Date} io.today
  */
-export function evaluateMarketSignals({ sources, btcMonths, etfSnapshots, etfManual, today }) {
+export function evaluateMarketSignals({ sources, btcMonths, etfWeekly, today }) {
   const { dxy, us10y, m2, nasdaq, btc: btcDaily, gold } = sources;
   const btc = evaluateBtcStructure(btcMonths, today); // throws STALE INPUT (F-M2) if the due candle is missing
   const macro = evaluateMacro(
@@ -101,7 +114,7 @@ export function evaluateMarketSignals({ sources, btcMonths, etfSnapshots, etfMan
     { btcDaily: btcDaily.series, goldDaily: gold.series, nasdaqDaily: nasdaq.series },
     today
   );
-  const etf = resolveEtfSignals({ snapshots: etfSnapshots, manual: etfManual }, today);
+  const etf = resolveEtfSignals(etfWeekly, today);
   const all = [...btc, ...macro, ...etf, ...rel];
   const { groupTotals, score, band } = scoreSignals({ btc, macro, etf, rel });
   const { spreadDays, warning } = anchorCoherence(all);

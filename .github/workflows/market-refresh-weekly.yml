@@ -23,17 +23,14 @@
 #     The honesty guarantee is unchanged: a stale memo still cannot MERGE,
 #     because memoFigureReconciliation runs in the PR's full CI battery.
 #
-# Requires repo secret POLYGON_API_KEY (founder-owned) for the ETF-01 leg.
-# Without it the ETF snapshot step is skipped and ETF-01 stays UNAVAILABLE —
-# the run still succeeds (fail-open on the optional leg, fail-closed on core),
-# and says so in an annotation and the PR body (P4, 2026-10-28).
+# ETF-01 is read from the weekly summary in the market data store (plan MP-12). Without one it
+# publishes "no reading" and 0 points, and the run still succeeds.
 #
 # AN OPEN REFRESH PR IS CARRIED, NOT REFUSED (C1a, 5.632, 2026-10-28). The run
 # starts from `main` with the open PR's data paths laid on top
 # (scripts/market-refresh/carry-open-pr.mjs), so the PR it publishes holds both
 # weeks and the founder's memo edits. It refuses, naming why, only when carrying
-# would lose or misstate something; a refusal is acted on after the ETF leg, so
-# that week's collection is kept as the run artifact. SUPERSEDED: "refuse to run
+# would lose or misstate something; it then stops before anything is computed. SUPERSEDED: "refuse to run
 # while a refresh PR is open" (5.464, 2026-09-29).
 
 name: Market Refresh (weekly)
@@ -57,10 +54,10 @@ on:
   workflow_dispatch:
     inputs:
       # 5.760 increment 2 (plan §8.7): run the real workflow from any branch
-      # without the carry step, the ETF leg or a PR. The would-be PR body, the
+      # without the carry step or a PR. The would-be PR body, the
       # changed files and the diff summary go to the run summary instead.
       rehearsal:
-        description: 'Rehearsal: run everything except the carry, the ETF leg and the PR'
+        description: 'Rehearsal: run everything except the carry and the PR'
         type: boolean
         default: false
 
@@ -174,14 +171,7 @@ jobs:
     if: ${{ !cancelled() && needs.decide.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # 5.135: the SECRET itself is now STEP-scoped (only the ETF-01 leg runs the
-    # script that reads it), so it is not exposed to the third-party actions in
-    # this job. Only a non-secret BOOLEAN stays job-level, because step-level
-    # env is NOT dependable in that same step's own `if` condition — the ETF leg
-    # would otherwise skip even when the secret is set — and `secrets` is not an
-    # available context in a step-level `if:` at all. Guard semantics unchanged.
     env:
-      HAS_POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY != '' }}
       # 5.468: the 14-day staleness backstop BLOCKS here (the refresh is the
       # market's own run); in other lanes' CI it only warns.
       MARKET_STALENESS_ENFORCE: '1'
@@ -205,9 +195,8 @@ jobs:
 
       # C1a (5.632): carry an open refresh PR's data instead of refusing the run.
       # Decides fresh | carry | refuse; on carry it lays the PR's data paths onto
-      # main's checkout. It never fails for a refusal: the refusal is acted on
-      # after the ETF leg, so that week's collection is kept. Fail-closed only if
-      # the PR lookup or git itself fails, before anything is collected.
+      # main's checkout. It never fails for a refusal: the stop step below
+      # acts on it. Fail-closed only if the PR lookup or git itself fails.
       - name: Carry an open refresh PR, or refuse (5.632)
         id: carry
         if: ${{ !inputs.rehearsal }}
@@ -220,7 +209,6 @@ jobs:
           OPEN_PR_JSON="$prs" NOTE_PATH="$RUNNER_TEMP/carry-note.md" \
             node apps/web/scripts/market-refresh/carry-open-pr.mjs prepare >> "$GITHUB_OUTPUT"
 
-      # P4 (2026-10-28): a missing key used to skip the ETF leg silently.
       # 5.760 increment 2: the Money Tools series (every price series but BTC,
       # and the FX rates) are published FROM the market data store, read-only.
       # Read here, before any install (plan §8.2), outside the repository.
@@ -249,9 +237,17 @@ jobs:
           fi
           exit 0
 
-      - name: Say so when the Polygon key is missing (P4)
-        if: ${{ env.HAS_POLYGON_API_KEY != 'true' }}
-        run: echo "::warning::POLYGON_API_KEY is not set, so no ETF-01 collection runs this week. The core refresh continues; ETF-01 is scored from complete records only."
+      # Plan MP-12: ETF-01 is read from the store's weekly summary (aggregates only). Fail-open for
+      # the run: without this week's summary ETF-01 publishes "no reading" and 0 points.
+      - name: Copy this week's ETF summary from the store
+        id: etfcopy
+        if: steps.store.outputs.ok == 'true'
+        env:
+          STORE_COMMIT: ${{ steps.store.outputs.commit }}
+        run: |
+          node apps/web/scripts/market-data/publish-etf-weekly.mjs --store "$RUNNER_TEMP/analytics/market" --store-commit "$STORE_COMMIT" \
+            || { echo "refused=true" >> "$GITHUB_OUTPUT"
+              echo "::warning::the newest ETF summary was refused (see this step's log); the committed record is kept, and counts only if it is this week's"; }
 
       - name: Install dependencies (frozen)
         run: pnpm install --frozen-lockfile
@@ -264,87 +260,7 @@ jobs:
       - name: Build the website's workspace packages (validators and tests import them)
         run: pnpm exec turbo run build --filter='web^...'
 
-      # Fail-OPEN for the score (the optional leg must not block the core run),
-      # but never SILENT (5.465): a missed snapshot becomes next week's ledger
-      # gap, so the failure is annotated here and repeated in the PR body.
-      # 2026-10-19: an INCOMPLETE pull is refused as ledger data (kept as evidence
-      # in etf-snapshot-attempts.jsonl) and also fails this step. While ETF-01 is
-      # suspended the message says so: the score is unaffected either way.
-      - name: ETF-01 weekly snapshot (optional leg)
-        id: etf
-        if: ${{ env.HAS_POLYGON_API_KEY == 'true' && !inputs.rehearsal }}
-        # P2 (2026-10-28): a hung provider must not hold the whole job (20 min).
-        # A normal collection takes ~2.2 min; 12 leaves room for a degraded
-        # provider's retries (two 429s per fund is ~10.5 min). A timeout fails
-        # the step; continue-on-error keeps the leg fail-open, and the steps
-        # below report it and keep whatever it wrote.
-        timeout-minutes: 12
-        continue-on-error: true
-        env:
-          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
-        run: |
-          # Never let this lookup abort the step (bash -e): an unreadable state
-          # falls back to the neutral wording below, and the step stays fail-open.
-          suspended=$(node --input-type=module -e "import { ETF01_SUSPENSION as s } from './apps/web/scripts/market-refresh/lib/etf-suspension.mjs'; console.log(s.active)") || suspended=unknown
-          echo "suspended=$suspended" >> "$GITHUB_OUTPUT"
-          # 2026-10-19: the exit code says what happened to this week's snapshot
-          # (lib/etf-flows.mjs ETF_SNAPSHOT_EXIT): 20 = an incomplete pull was
-          # refused (that week can still be collected); 21 = the week already has
-          # an incomplete ledger record (preserved, not collected again); 22 = the
-          # complete snapshot IS recorded and this step failed after writing it (the
-          # step is snapshot-only, so only its closing report runs after the write;
-          # the core refresh is the next step).
-          rc=0
-          node apps/web/scripts/market-refresh/run.mjs --etf-snapshot --no-archive || rc=$?
-          case "$rc" in
-            0) outcome=ok ;;
-            20) outcome=refused ;;
-            21) outcome=incomplete-record ;;
-            22) outcome=recorded ;;
-            *) outcome=error ;;
-          esac
-          echo "outcome=$outcome" >> "$GITHUB_OUTPUT"
-          if [ "$outcome" = 'ok' ] || [ "$outcome" = 'recorded' ]; then
-            echo 'status=ok' >> "$GITHUB_OUTPUT"
-            if [ "$outcome" = 'recorded' ]; then
-              echo "::notice::ETF-01 snapshot recorded for this week. This step failed after writing it (see its log). The record is in the ledger on this runner: it reaches the refresh PR if the run opens one, and is saved as the run artifact otherwise."
-            fi
-            exit 0
-          fi
-          echo 'status=failed' >> "$GITHUB_OUTPUT"
-          # One note, used verbatim by the annotation and the PR body, so the two
-          # cannot disagree. It states only what this run established.
-          # The title states only what the outcome establishes: "no complete
-          # snapshot recorded" is true for 20 and 21, and NOT established for a
-          # generic error (2026-10-19).
-          case "$outcome" in
-            refused)
-              title="ETF-01 collection did not record a complete snapshot this week"
-              what="The provider returned incomplete data: the attempt is kept in etf-snapshot-attempts.jsonl and was not added to the ledger. A later complete collection for this week can still be accepted." ;;
-            incomplete-record)
-              title="ETF-01 collection did not record a complete snapshot this week"
-              what="This week already has an incomplete record in the ledger, written before the completeness rule. It is preserved as written, and the current behaviour does not collect this week again." ;;
-            *)
-              title="ETF-01 collection step ended with an error"
-              what="Whether this week's snapshot was recorded is not established by this run (see this step's log)." ;;
-          esac
-          case "$suspended" in
-            true) effect="ETF-01 is suspended, so the score and the other signals are unaffected." ;;
-            false) effect="The core refresh and the other signals continue. ETF-01 is scored from complete records only." ;;
-            *) effect="The suspension state could not be read in this run. The core refresh and the other signals continue." ;;
-          esac
-          note="$title. $what $effect"
-          echo "title=$title" >> "$GITHUB_OUTPUT"
-          echo "note=$note" >> "$GITHUB_OUTPUT"
-          echo "::warning::$note"
-
-      # P2: a timed-out or crashed ETF step sets no outputs; say so, neutrally.
-      - name: Report an ETF-01 step that did not finish (P2)
-        if: ${{ steps.etf.outcome == 'failure' }}
-        run: echo "::warning::The ETF-01 collection step did not finish (its 12-minute limit or an unexpected error). Whether this week's snapshot was recorded is not established; the ledger files are kept if the run fails later. The core refresh continues."
-
-      # C1a: a refusal from the carry step stops the run HERE, after the ETF leg,
-      # so the artifact step below keeps this week's collection.
+      # C1a: a refusal from the carry step stops the run HERE, before anything is computed.
       - name: Stop on a carry refusal (5.632)
         if: ${{ steps.carry.outputs.decision == 'refuse' }}
         env:
@@ -352,11 +268,19 @@ jobs:
           REMEDY: ${{ steps.carry.outputs.remedy }}
         run: |
           echo "::error::The weekly refresh refused to run: $REASON."
-          echo "::error::This week's ETF-01 collection, if any, is kept as the run artifact. Remedy: $REMEDY"
+          echo "::error::Remedy: $REMEDY"
           exit 1
 
       - name: Refresh pipeline (fetch → gate → compute → archive)
         run: node apps/web/scripts/market-refresh/run.mjs --append-btc
+
+      - name: Say what ETF-01 reads
+        id: etf
+        # `bash` adds pipefail: if this step dies, a review week must not lose its warning.
+        shell: bash
+        env:
+          ETF_REFUSED: ${{ steps.etfcopy.outputs.refused }}
+        run: node apps/web/scripts/market-refresh/etf-note.mjs | tee -a "$GITHUB_OUTPUT"
 
       - name: Publish the Money Tools series from the store
         if: steps.store.outputs.ok == 'true'
@@ -428,11 +352,9 @@ jobs:
       - name: Format check on pipeline-written files
         run: pnpm exec prettier --check "apps/web/data/market/**/*.json" "apps/web/src/lib/market-data/data/*.json"
 
-      # 2026-10-20: a failed append can leave part of a row in a ledger, and the
-      # ETF leg is fail-open, so a run can still reach this point. Reported in
-      # the PR title and body, never repaired: the ledgers are append-only
-      # (5.302). continue-on-error: if the check itself cannot run, the PR is
-      # still opened (a lost week of ETF collection is not known to be reconstructible)
+      # 2026-10-20: a failed append can leave part of a row in a ledger.
+      # Reported in the PR title and body, never repaired: the ledgers are append-only
+      # (5.302). continue-on-error: if the check itself cannot run, the PR is still opened
       # and its empty status is treated as NOT ok below.
       - name: Ledger append check (reported)
         id: ledgers
@@ -447,12 +369,8 @@ jobs:
       # be committed into the refresh PR.
       - name: Compose PR body
         env:
-          # The ETF step's own note (2026-10-19), passed as data, never spliced
-          # into the script: the PR body repeats exactly what the log says.
-          ETF_STATUS: ${{ steps.etf.outputs.status }}
-          ETF_TITLE: ${{ steps.etf.outputs.title }}
+          ETF_HOLD: ${{ steps.etf.outputs.hold }}
           ETF_NOTE: ${{ steps.etf.outputs.note }}
-          ETF_STEP_OUTCOME: ${{ steps.etf.outcome }}
           LEDGER_STATUS: ${{ steps.ledgers.outputs.status }}
           CARRY_DECISION: ${{ steps.carry.outputs.decision }}
           REHEARSAL: ${{ inputs.rehearsal }}
@@ -555,36 +473,23 @@ jobs:
               cat "$RUNNER_TEMP/carry-note.md"
             } >> "$BODY"
           fi
-          # The ETF step is skipped exactly when the key is missing (its only `if`).
           if [ "$REHEARSAL" = 'true' ]; then
             {
               echo
               echo '## Rehearsal'
               echo
-              echo 'A rehearsal skips the carry step, the ETF-01 collection and the PR.'
-            } >> "$BODY"
-          elif [ "$ETF_STEP_OUTCOME" = 'skipped' ]; then
-            {
-              echo
-              echo '## ETF-01 collection did not run'
-              echo
-              echo 'POLYGON_API_KEY is not set, so no ETF-01 collection ran this week. ETF-01 is scored from complete records only.'
-            } >> "$BODY"
-          elif [ "$ETF_STEP_OUTCOME" = 'failure' ] && [ -z "$ETF_STATUS" ]; then
-            {
-              echo
-              echo '## ETF-01 collection step did not finish'
-              echo
-              echo "It stopped at its 12-minute limit or on an unexpected error (see the step log). Whether this week's snapshot was recorded is not established by this run."
+              echo 'A rehearsal skips the carry step and the PR.'
             } >> "$BODY"
           fi
-          if [ "$ETF_STATUS" = 'failed' ]; then
+          if [ "$ETF_HOLD" = 'true' ]; then
             {
               echo
-              echo "## $ETF_TITLE"
+              echo '## ⚠️ ETF-01 needs a review before this merges'
               echo
               echo "$ETF_NOTE"
             } >> "$BODY"
+          else
+            echo "- ${ETF_NOTE:-ETF-01: see the run log}" >> "$BODY"
           fi
           {
             echo
@@ -638,6 +543,8 @@ jobs:
           title: >-
             ${{ steps.ledgers.outputs.status != 'ok'
             && 'data(market): weekly refresh — LEDGER CHECK FAILED, do not merge as is'
+            || steps.etf.outputs.hold == 'true'
+            && 'data(market): weekly refresh — ETF NEEDS REVIEW before merge'
             || steps.memo.outputs.status == 'stale'
             && 'data(market): weekly refresh — MEMO REWRITE REQUIRED before merge'
             || steps.carry.outputs.decision == 'carry'
@@ -645,11 +552,9 @@ jobs:
             || 'data(market): weekly refresh — review before merge' }}
           body-path: ${{ runner.temp }}/pr-body.md
           labels: >-
-            ${{ steps.memo.outputs.status == 'stale'
+            ${{ (steps.memo.outputs.status == 'stale' || steps.carry.outputs.decision == 'carry')
             && 'market-refresh,needs-editorial-review,memo-rewrite-required'
-            || steps.carry.outputs.decision == 'carry'
-            && 'market-refresh,needs-editorial-review,memo-rewrite-required'
-            || 'market-refresh,needs-editorial-review' }}
+            || 'market-refresh,needs-editorial-review' }}${{ steps.etf.outputs.hold == 'true' && ',etf-needs-review' || '' }}
 
       - name: Rehearsal summary (no PR)
         if: ${{ inputs.rehearsal }}
@@ -666,20 +571,3 @@ jobs:
             echo
             cat "$RUNNER_TEMP/pr-body.md"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      # 2026-10-21 (review gate): every step after the ETF leg runs only on
-      # success, so a later failure (STALE INPUT, a source outage, a gate)
-      # stopped the job before the PR and the runner, with this week's ETF
-      # record on it, was discarded. Keep the ETF files whenever the run fails
-      # after the leg wrote something, or may have written part of something
-      # ('error': a failed append exits 1). Recovery is a manual, reviewed append.
-      - name: Keep the ETF ledger files when the run fails after the ETF leg
-        if: ${{ failure() && (steps.etf.outputs.outcome == 'ok' || steps.etf.outputs.outcome == 'recorded' || steps.etf.outputs.outcome == 'refused' || steps.etf.outputs.outcome == 'error' || steps.etf.outcome == 'failure') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: etf-ledger-${{ github.run_id }}
-          path: |
-            apps/web/data/market/shared/etf-shares-weekly.jsonl
-            apps/web/data/market/shared/etf-snapshot-attempts.jsonl
-          if-no-files-found: warn
-          retention-days: 90

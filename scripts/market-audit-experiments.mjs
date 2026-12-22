@@ -87,19 +87,20 @@ const mutations = [
   },
   {
     id: 'M02',
-    file: 'lib/etf-flows.mjs',
-    needle: 'if (ETF01_SUSPENSION.active) return [suspendedEtfSignal(snapshots)];',
-    replacement: 'if (false) return [suspendedEtfSignal(snapshots)];',
+    file: 'lib/market-sources.mjs',
+    needle: 'suspension.active ? suspendedEtfSignal()',
+    replacement: 'false ? suspendedEtfSignal()',
     test: 'B01',
-    expected: /suspended/,
+    expected: /expected 'ACTIVE' to be 'UNAVAILABLE'/,
   },
   {
+    // The week's end and the day it was collected are two dates; swapped, the panel ages wrongly.
     id: 'M03',
     file: 'lib/data-status.mjs',
-    needle: 'cov.latestCompleteAnchor ?? snapshots[0]?.anchor ?? ymd(run)',
-    replacement: 'cov.latestRecordAnchor ?? snapshots[0]?.anchor ?? ymd(run)',
+    needle: 'freshnessFromReference(scored ? signal.anchor : null)',
+    replacement: 'freshnessFromReference(v.cutoff?.slice(0, 10) ?? null)',
     test: 'B02',
-    expected: /2026-10-09/,
+    expected: /2026-10-16/,
   },
   {
     id: 'M04',

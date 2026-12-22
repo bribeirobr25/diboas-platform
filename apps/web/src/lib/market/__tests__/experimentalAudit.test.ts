@@ -1,7 +1,5 @@
 /**
  * Experimental contract audit; intentionally outside the weekly blocking directories.
- * `fails` cases are unresolved defects, NOT a waiver or a successful scenario.
- * MARKET_AUDIT_STRICT=1 exposes them as ordinary failing assertions.
  * Script mutation experiments use MARKET_AUDIT_SCRIPTS, always a disposable copy.
  */
 import fs from 'node:fs';
@@ -13,6 +11,7 @@ import {
   cleanup,
   cli,
   computed,
+  etfWeek,
   load,
   locales,
   random,
@@ -22,18 +21,21 @@ import {
   snapshot,
 } from './fixtures/experimentalAudit';
 
-const { recordEtfSnapshot, readSnapshots, readAttempts, resolveEtfSignals } =
-  await load('lib/etf-flows.mjs');
+const { recordEtfSnapshot, readSnapshots, readAttempts } = await load('lib/etf-flows.mjs');
+const { resolveEtfSignals } = await load('lib/market-sources.mjs');
 const { deriveDataStatus } = await load('lib/data-status.mjs');
 const { scoreSignals, strictFridayCloses, evaluateMacro, evaluateBtcStructure } =
   await load('lib/regime-engine.mjs');
 const { writeFileAtomic } = await load('lib/atomic.mjs');
 const { selectSignalTemplate } = await load('lib/template-select.mjs');
-const defect = process.env.MARKET_AUDIT_STRICT === '1' ? it : it.fails;
 const now = new Date('2026-10-26T06:20:00Z');
-const signal = (rows: object[]) => resolveEtfSignals({ snapshots: rows, manual: null }, now)[0];
-const panel = (at: string, rows: object[]) =>
-  deriveDataStatus(computed(at, signal(rows)), rows) as DataStatus;
+type Week = ReturnType<typeof etfWeek> | null;
+const signal = (week: Week, at: Date = now, active = false) =>
+  resolveEtfSignals(week, at, { active })[0];
+const panel = (at: string, week: Week) =>
+  deriveDataStatus(computed(at, signal(week, new Date(at)))) as DataStatus;
+const WEEK = etfWeek('2026-10-16');
+const etfRow = (ds: DataStatus) => ds.sources.find((s) => s.source.startsWith('Store:ETF'))!;
 afterAll(cleanup);
 
 describe('A: ledger integrity and recovery', () => {
@@ -163,7 +165,7 @@ describe('B: independent time and scoring oracles', () => {
         weight,
         state: bits & (1 << i) ? 'ACTIVE' : 'INACTIVE',
       }));
-      const etf = signal([snapshot()]);
+      const etf = signal(WEEK, now, true);
       expect(etf.state).toBe('UNAVAILABLE');
       expect(etf.values.variant).toBe('suspended');
       const result = scoreSignals({
@@ -189,19 +191,31 @@ describe('B: independent time and scoring oracles', () => {
     }
   });
 
-  it.each([-1, 0, 1])(
-    'B02 ETF 21-day expiry at offset %i ms; incomplete cycles cannot renew it',
-    (delta) => {
-      const at = new Date(Date.parse('2026-10-30T00:00:00Z') + delta);
-      const rows = [snapshot(), snapshot('2026-10-16', null), snapshot('2026-10-23', null)];
-      const ds = panel(at.toISOString(), rows);
-      const etf = ds.sources.find((s) => s.source.startsWith('Polygon'))!;
-      expect(etf.last_updated_at).toBe('2026-10-09T00:00:00Z');
-      expect(etf.stale_after).toBe('2026-10-30T00:00:00Z');
-      expect(ds.overall_confidence).toBe(delta <= 0 ? 'MODERATE' : 'LOW');
-      expect(applyReadTimeFreshness(ds, at).overall_confidence).toBe(ds.overall_confidence);
-    }
-  );
+  it.each([-1, 0, 1])('B02 ETF 22-day expiry at offset %i ms, counted from the Friday', (delta) => {
+    const ds = panel('2026-10-26T06:20:00Z', WEEK);
+    expect((etfRow(ds) as { reference_week_end?: string }).reference_week_end).toBe('2026-10-16');
+    expect(etfRow(ds)).toMatchObject({
+      status: 'FRESH',
+      last_updated_at: '2026-10-20T05:00:00Z',
+      stale_after: '2026-11-07T00:00:00Z',
+    });
+    const at = new Date(Date.parse('2026-11-07T00:00:00Z') + delta);
+    expect(etfRow(applyReadTimeFreshness(ds, at)).status).toBe(delta <= 0 ? 'DELAYED' : 'STALE');
+  });
+
+  it('B02b an older week is no reading: no points, no date, LOW', () => {
+    // From Tuesday 27/10 the week to 23/10 is due; the week to 16/10 no longer counts.
+    const ds = panel('2026-10-27T00:00:00Z', WEEK);
+    expect(signal(WEEK, new Date('2026-10-26T23:59:59Z')).state).toBe('ACTIVE');
+    expect(signal(WEEK, new Date('2026-10-27T00:00:00Z')).state).toBe('UNAVAILABLE');
+    expect(etfRow(ds)).toMatchObject({
+      status: 'UNAVAILABLE',
+      reference_week_end: null,
+      last_updated_at: null,
+      stale_after: null,
+    });
+    expect(ds.overall_confidence).toBe('LOW');
+  });
 
   it('B03 per-source deadlines are strict (past, not at); clock-only reading never promotes a source', () => {
     // Requirement: the read-time overlay only DOWNGRADES (freshness.ts header:
@@ -212,7 +226,7 @@ describe('B: independent time and scoring oracles', () => {
     expect.hasAssertions();
     const rank = { FRESH: 0, DELAYED: 1, STALE: 2 } as const;
     type Graded = keyof typeof rank;
-    const ds = panel('2026-10-26T06:20:00Z', [snapshot()]);
+    const ds = panel('2026-10-26T06:20:00Z', WEEK);
     for (const source of ds.sources) {
       for (const key of ['delayed_after', 'stale_after'] as const) {
         const deadline = source[key];
@@ -235,25 +249,26 @@ describe('B: independent time and scoring oracles', () => {
   });
 
   it('N02 exact monthly grace boundary must agree at generation and read time (fixed 5.630)', () => {
-    const before = panel('2026-11-03T23:59:59.999Z', [snapshot('2026-10-30')]);
+    const LATER = etfWeek('2026-10-30');
+    const before = panel('2026-11-03T23:59:59.999Z', LATER);
     const at = new Date('2026-11-04T00:00:00Z');
     // Hold all observations fixed; only the clock moves.
-    const input = computed(before.last_successful_update_at!, signal([snapshot('2026-10-30')]));
+    const input = computed(
+      before.last_successful_update_at!,
+      signal(LATER, new Date('2026-11-03T23:59:59.999Z'))
+    );
     input.signals.find((s) => s.id === 'BTC-01')!.anchor = '2026-09-01';
-    const old = deriveDataStatus(input, [snapshot('2026-10-30')]) as DataStatus;
-    const built = deriveDataStatus({ ...input, computed_at: at.toISOString() }, [
-      snapshot('2026-10-30'),
-    ]);
+    const old = deriveDataStatus(input) as DataStatus;
+    const built = deriveDataStatus({ ...input, computed_at: at.toISOString() });
     expect(applyReadTimeFreshness(old, at).sources[0].status).toBe(built.sources[0].status);
   });
 
-  defect('N03 empty ledger must not invent last-updated dates from each new run', () => {
-    const first = panel('2026-10-26T06:20:00Z', []);
-    const later = panel('2026-12-28T06:20:00Z', []);
-    const row = (ds: DataStatus) => ds.sources.find((s) => s.source.startsWith('Polygon'))!;
+  it('N03 a run without ETF data must not invent last-updated dates from each new run', () => {
+    const first = panel('2026-10-26T06:20:00Z', null);
+    const later = panel('2026-12-28T06:20:00Z', null);
     // R3: with no evidence added, a new run cannot advance the evidence date.
     // Do not prescribe null representation or a new confidence policy here.
-    expect(row(later).last_updated_at).toBe(row(first).last_updated_at);
+    expect(etfRow(later).last_updated_at).toBe(etfRow(first).last_updated_at);
   });
 
   it('B04 the host time zone never changes generation or read-time results (DST, month and year rolls)', () => {
@@ -271,7 +286,7 @@ describe('B: independent time and scoring oracles', () => {
     ];
     const run = () =>
       instants.map((at) =>
-        applyReadTimeFreshness(panel('2026-10-26T06:20:00Z', [snapshot()]), new Date(at))
+        applyReadTimeFreshness(panel('2026-10-26T06:20:00Z', WEEK), new Date(at))
       );
     const original = process.env.TZ;
     try {

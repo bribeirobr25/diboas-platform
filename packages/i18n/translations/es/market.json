@@ -19,7 +19,7 @@
     },
     "lowReason": {
       "lead": "Por qué la confianza es baja:",
-      "etf": "el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no tiene una semana completa de datos desde el {date}. Lo hemos pausado: cuenta cero puntos, así que no cambia la puntuación en sí.",
+      "etf": "no tenemos cifras completas y estables del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF). Este indicador cuenta cero puntos hasta que las tengamos.",
       "staleOne": "{sources} no se ha actualizado a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
       "staleOther": "{sources} no se han actualizado a tiempo, así que esta lectura usa datos más antiguos de lo habitual.",
       "unavailable": "{count} de nuestras fuentes de datos no responden ahora, así que esta lectura mira menos indicadores de lo habitual."
@@ -58,6 +58,7 @@
     "memoToggle": "Leer el memorando completo de la semana",
     "coverageNote": "Menos indicadores de lo habitual: hemos pausado el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. Sus {points} puntos no cuentan, y la puntuación se sigue leyendo sobre {max}. Si la puntuación cambia por esto, es un cambio en nuestros datos, no un movimiento del mercado.",
     "chartCoverageNote": "Desde el {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que está pausado. Un cambio en ese punto puede mezclar dos cosas: la salida de sus puntos y los movimientos de los demás indicadores.",
+    "chartPauseNote": "Del {since} al {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que estaba pausado. Un cambio en cualquiera de los dos extremos puede mezclar dos cosas: la salida o el regreso de ese indicador y los movimientos de los demás.",
     "dataSource": "Todos los datos provienen de diBoaS Analytics."
   },
   "cta": {

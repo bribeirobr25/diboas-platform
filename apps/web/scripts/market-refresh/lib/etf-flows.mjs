@@ -1,4 +1,7 @@
 /**
+ * RETIRED ROUTE (plan MP-12, 2026-12-22): ETF-01 is scored from `lib/etf-weekly.mjs`. Only
+ * `ETF01_RULE` and `isPositiveWeek` are live; the rest waits for its deletion in MP-12's PR B.
+ *
  * etf-flows.mjs — ETF-01 shares-outstanding flow ledger (P4, founder-approved
  * Polygon route 2026-07-11).
  *
@@ -23,13 +26,7 @@ import { appendJsonlLine, readJsonlTolerant } from './jsonl.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SHARED_DIR } from './paths.mjs';
-import {
-  evaluateEtfManual,
-  WARMUP_SNAPSHOTS,
-  ETF01_WEIGHT,
-  ETF_VARIANT,
-} from './regime-engine.mjs';
-import { ETF01_SUSPENSION, suspendedEtfSignal } from './etf-suspension.mjs';
+import { WARMUP_SNAPSHOTS, ETF01_WEIGHT, ETF_VARIANT } from './regime-engine.mjs';
 import { isCompleteSnapshot, missingFields } from './etf-coverage.mjs';
 
 export const ETF_SHARES_ARCHIVE = path.join(SHARED_DIR, 'etf-shares-weekly.jsonl');
@@ -350,33 +347,4 @@ export function evaluateEtf01FromFlows(ledger, today = new Date()) {
     anchor: snapshots[snapshots.length - 1].anchor,
     anchorKind: 'weekly',
   };
-}
-
-/**
- * THE single ETF-01 route decision — Polygon ledger first, manual file as the
- * auto-expiring fallback (doc 02 §10.1).
- *
- * Extracted 2026-08-24 (audit) because this choice previously existed ONLY
- * inside `run.mjs`, while `compute-regime.mjs` — the CLI that CLAUDE.md
- * documents as the "manual score check" — still called `evaluateEtfManual`
- * directly against a file that expired 2026-07-18. The verification tool
- * therefore scored ETF-01 UNAVAILABLE and reported 8/14 against a published
- * 10/14: an operator checking the site would have concluded the SITE was
- * wrong. Principle 4 (DRY) is the whole reason the engine was extracted, so
- * the route decision lives here, once, and both entry points call it.
- *
- * @param {object} io
- * @param {Array} io.snapshots — the Polygon weekly shares ledger
- * @param {object|null} io.manual — parsed etf01-manual.json, or null
- * @param {Date} today
- * @returns {Array} ETF signal array (always length 1)
- */
-export function resolveEtfSignals({ snapshots, manual }, today) {
-  // The 2026-10-18 suspension (lib/etf-suspension.mjs) wins over every route,
-  // the manual fallback included: while it is active, no ledger state and no
-  // successful collection can produce an ACTIVE or INACTIVE ETF-01.
-  if (ETF01_SUSPENSION.active) return [suspendedEtfSignal(snapshots)];
-  return snapshots.length > 0
-    ? [evaluateEtf01FromFlows(snapshots, today)]
-    : evaluateEtfManual(manual, today);
 }

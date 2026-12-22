@@ -42,7 +42,7 @@ function isPast(instant: string | null | undefined, now: Date): boolean {
 /**
  * Recompute the headline confidence from the (possibly downgraded) sources.
  * Mirrors `deriveDataStatus`'s rule exactly — HIGH when all fresh, LOW when two
- * or more are unavailable or any source is past its own `stale_after`,
+ * or more are unavailable, any source is past its own `stale_after` or carries a LOW effect,
  * MODERATE otherwise. The equivalence test pins the two together at
  * `now === computed_at`, so a change to one that is not made to the other fails.
  */
@@ -50,7 +50,8 @@ function overallConfidence(sources: DataStatus['sources'], now: Date): Confidenc
   const unavailable = sources.filter((s) => s.status === 'UNAVAILABLE').length;
   const delayed = sources.filter((s) => s.status === 'DELAYED' || s.status === 'STALE').length;
   const pastStale = sources.some((s) => isPast(s.stale_after, now));
-  if (unavailable >= 2 || pastStale) return 'LOW';
+  if (unavailable >= 2 || pastStale || sources.some((s) => s.confidence_effect === 'LOW'))
+    return 'LOW';
   if (delayed || unavailable) return 'MODERATE';
   return 'HIGH';
 }
@@ -106,6 +107,7 @@ function withLowCauses(
     low_confidence_causes: {
       past_stale: sources.filter((s) => isPast(s.stale_after, now)).map((s) => s.source),
       unavailable: sources.filter((s) => s.status === 'UNAVAILABLE').map((s) => s.source),
+      insufficient: sources.filter((s) => s.confidence_effect === 'LOW').map((s) => s.source),
     },
   };
 }
