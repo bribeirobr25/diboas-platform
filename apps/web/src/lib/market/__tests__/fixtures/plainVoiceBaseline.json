@@ -74,10 +74,10 @@
       "de": "max,points||ae0b44101350"
     },
     "group-summaries.json:institutional_demand.suspended": {
-      "en": "max,points||5f8a47a33daa",
-      "pt-BR": "max,points||077a6a15b930",
-      "es": "max,points||70844278656b",
-      "de": "max,points||04792a6dcef5"
+      "en": "max,points||5d2a5b0b2d57",
+      "pt-BR": "max,points||bdc911f69936",
+      "es": "max,points||7fd7c772976e",
+      "de": "max,points||8282720e23b3"
     },
     "group-summaries.json:relative_strength.weak": {
       "en": "max,points||ef31212acc69",
@@ -812,16 +812,16 @@
       "de": "max,prior,score||ea04ebc12da2"
     },
     "weekly-openers.json:suspensionStart": {
-      "en": "points||9e868c08409c",
-      "pt-BR": "points||69aeb7ba04ff",
-      "es": "points||7b45942360f3",
-      "de": "points||e8ec764aa7b0"
+      "en": "points||58a87a6f2693",
+      "pt-BR": "points||f4b09ad2a5f7",
+      "es": "points||db0b95edba23",
+      "de": "points||08dcd9629146"
     },
     "weekly-openers.json:suspensionStartNoPoints": {
-      "en": "||dc1b450bfa33",
-      "pt-BR": "||cb82742564b2",
-      "es": "||42cf1972f83a",
-      "de": "||1813a0908072"
+      "en": "||20a85b5f148d",
+      "pt-BR": "||d92af56b481c",
+      "es": "||1e956d679164",
+      "de": "||3c7ab9c821c0"
     },
     "weekly-openers.json:othersHeld": {
       "en": "max,score||e55a33a9ed82",
@@ -890,10 +890,10 @@
       "de": "||34c8089619c9"
     },
     "market.json:dashboard.coverageNote": {
-      "en": "max,points||c4621771466a",
-      "pt-BR": "max,points||274e0ba23f80",
-      "es": "max,points||d998d5150e09",
-      "de": "max,points||d20b30c8a94c"
+      "en": "max,points||b57b4f491477",
+      "pt-BR": "max,points||035144426c90",
+      "es": "max,points||6d9356de10ca",
+      "de": "max,points||c8ff133b7ec5"
     },
     "market.json:dashboard.chartCoverageNote": {
       "en": "date|two|76302519fbe3",
@@ -1025,7 +1025,7 @@
       "en": "date,since|two|5906f5a7d687",
       "pt-BR": "date,since|duas,duas|e1aebc1eb7df",
       "es": "date,since|dos,dos|54ed5be8ebc2",
-      "de": "date,since|zwei|c39999343ed7"
+      "de": "date,since|zwei|63050fc9b1ce"
     }
   },
   "termPins": [
