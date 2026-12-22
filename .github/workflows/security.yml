@@ -57,7 +57,7 @@ jobs:
           #   The last three leave with Storybook 11 and Lighthouse CI 0.18 (register 5.737).
           #
           # Defanged via pnpm.overrides at root (update SECURITY_FINDINGS when lifted):
-          #   - fast-uri — overridden to >=4.1.1 (F21→2026-07-27: raised from >=3.1.2 to
+          #   - fast-uri — overridden to ^4.2.3 (F21→2026-07-27: raised from >=3.1.2 to
           #     clear CVE-2026-16221 backslash-host SSRF; build-time via @sentry webpack plugin)
           #   - postcss <8.5.18 — overridden to 8.5.18 (F24→2026-07-27: raised from 8.5.16 to
           #     clear SNYK-JS-POSTCSS-18313038 loadMap traversal; build-time, our own CSS)
@@ -65,7 +65,7 @@ jobs:
           #     SAFE_FOR_TEMPLATES unused; earlier 3.4.12 for CVE-2026-66010 low)
           #   - vite, ws, zod, smol-toml, glob, minimatch, brace-expansion, semver, terser, pbkdf2,
           #     postcss-selector-parser, css-what, serialize-javascript, tmp — floors raised
-          #     2026-12-22 (register 5.1053, plan P23; 30 advisories, one CRITICAL in the vite dev
+          #     2026-12-22 (register 5.1053, plan P23; 30 warnings cleared, one CRITICAL in the vite dev
           #     server). The ranges are in lockfileInvariants.test.ts, which fails if one comes back.
           #   - cross-spawn 7.0.x — overridden to 7.1.2 (2026-12-01, register 5.1053: CRITICAL
           #     GHSA-ghv9-86vm-4v8m + high GHSA-w3gc-668g-rf8f, Windows batch files only; since
@@ -75,13 +75,13 @@ jobs:
           # Batch note (2026-07-27, Snyk app report): next 16.2.6→16.2.11 cleared the
           # CVE-2026-6464x set of 8; sharp stays 0.34.5 via next's pin — RISK-ACCEPTED
           # (our code never imports sharp; build-time/repo-owned assets only; re-check on
-          # next→sharp 0.35.x). All the above are HIGH-not-CRITICAL, so this gate stays green.
+          # next→sharp 0.35.x). Those findings were HIGH-not-CRITICAL, so this gate stayed green.
           #
           # KNOWN BLIND SPOT (F24): pnpm audit reads the npm/GHSA DB only — advisories
           # with a Snyk-only ID and no CVE (e.g. SNYK-JS-ESBUILD-17750822) are invisible
           # here. Coverage for those = Snyk PR checks + the quarterly workflow's snyk step.
           #
-          # Baseline 2026-07-17: prod audit CLEAN; full audit 1 moderate / 1 low (dev-only).
+          # Baseline 2026-12-22: prod audit CLEAN; full audit 2 high / 2 moderate / 1 low (dev-only).
           #
           # 2026-07-16: npm RETIRED the audit endpoints pnpm 10.33 calls
           # (HTTP 410 on both /audits/quick and /audits; ERR_PNPM_AUDIT_BAD_RESPONSE),
@@ -109,18 +109,19 @@ jobs:
       # so this step never fails the job. Before it, a critical in the vite dev server showed nowhere.
       - name: Warn about critical problems in development tools
         id: devaudit
+        continue-on-error: true
+        timeout-minutes: 5
         run: |
           set +e
-          OUTPUT=$(pnpm audit --audit-level=critical 2>&1)
+          OUTPUT=$(pnpm audit --dev --audit-level=critical 2>&1)
           CODE=$?
           set -e
-          echo "$OUTPUT" | tail -n 40
-          if echo "$OUTPUT" | grep -q "ERR_PNPM_AUDIT_BAD_RESPONSE"; then
-            echo "::warning title=npm audit endpoint retired::The development-tools audit did not run (npm endpoint error)."
-          elif [ $CODE -ne 0 ]; then
-            COUNTS=$(echo "$OUTPUT" | grep '^Severity:' || echo 'no severity line: the audit itself may have failed')
+          echo "$OUTPUT"
+          if COUNTS=$(grep -E '^Severity:.* critical' <<< "$OUTPUT"); then
             echo "::warning title=Critical problem in the development tools::$COUNTS. The required check covers production packages only; read this step's log."
-            echo "critical=true" >> $GITHUB_OUTPUT
+            echo "critical=true" >> "$GITHUB_OUTPUT"
+          elif [ $CODE -ne 0 ]; then
+            echo "::warning title=Development-tools audit did not run::pnpm audit ended without a result; read this step's log."
           fi
 
       # Weekly only: a pull request shows the warning, a scheduled run would be read by nobody.

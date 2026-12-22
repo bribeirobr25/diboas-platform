@@ -6,10 +6,10 @@ settings:
 
 overrides:
   esbuild: ^0.25.0
-  js-yaml: ^4.1.1
+  js-yaml: ^4.3.2
   next: 16.4.5
   rollup@>=4.0.0 <4.59.0: '>=4.59.0'
-  minimatch@<3.0.0: '>=3.1.2'
+  minimatch@<3.1.4: ^3.1.5
   tailwindcss: 3.4.17
   fast-uri: ^4.2.3
   axe-core: 4.11.1
@@ -297,7 +297,7 @@ importers:
         specifier: ^21.0.4
         version: 21.0.4
       js-yaml:
-        specifier: ^4.1.1
+        specifier: ^4.3.2
         version: 4.3.2
       postcss:
         specifier: 8.5.23
