@@ -5,6 +5,7 @@
  * protocol's own contract fails the run; one lost request or one public server down does not;
  * and no rate is ever printed. Every answer is faked: no test here reaches the network.
  */
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -12,9 +13,11 @@ import {
   CURRENT_CATALOG_PROTOCOL_NETWORK,
   DefiLlamaApyProvider,
   POOL_MATCHERS,
+  PROVIDER_FETCH_TIMEOUT_MS,
   type ProtocolId,
 } from '@diboas/defi';
 import {
+  APP_TIMEOUT_MS,
   checkRateSources,
   historyProblem,
   LEGS,
@@ -37,6 +40,15 @@ const COMPOUND_PER_SECOND = 624_521_816n;
 const SKY_FACTOR = 0x33b2e3cb03a167c715dfc4fn;
 const UTILIZATION = 0x797a2e8ec8075e3n;
 
+/* The contracts of record (plan P24), by the function each call asks for. */
+const NATIVE_USDC = 'af88d065e77c8cC2239327C5EDb3A432268e5831';
+const CONTRACTS: Record<string, string> = {
+  '0x35ea6a75': '0x794a61358D6845594F94dc1DB02A252b5b4814aD', // Aave pool, getReserveData
+  '0x7eb71131': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getUtilization
+  '0xd955759d': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getSupplyRate
+  '0x5e37e811': '0xEE2816c1E1eed14d444552654Ed3027abC033A36', // Sky on Arbitrum, getSSR
+};
+
 const hex = (v: bigint) => v.toString(16).padStart(64, '0');
 
 interface Pool {
@@ -46,6 +58,7 @@ interface Pool {
   symbol: string;
   apy: number | null;
   apyBase: number | null;
+  apyReward: number | null;
   tvlUsd: number | null;
 }
 
@@ -56,6 +69,7 @@ const pool = (project: string, chain: string, symbol: string, apy: number): Pool
   symbol,
   apy,
   apyBase: apy,
+  apyReward: null,
   tvlUsd: 1_000_000,
 });
 
@@ -70,16 +84,18 @@ const history = (days = 400, end = NOW) => ({
 function world() {
   return {
     pools: [
-      pool('sky-lending', 'Arbitrum', 'SUSDS', 3.8),
-      pool('aave-v3', 'Arbitrum', 'USDC', 2.998),
-      pool('compound-v3', 'Arbitrum', 'USDC', 1.969),
-      pool('sanctum-infinity', 'Solana', 'INF', 5.514),
-      pool('jito-liquid-staking', 'Solana', 'JITOSOL', 4.88),
+      pool('sky-lending', 'Arbitrum', 'SUSDS', 3.9),
+      pool('aave-v3', 'Arbitrum', 'USDC', 3.1),
+      pool('compound-v3', 'Arbitrum', 'USDC', 2.1),
+      pool('sanctum-infinity', 'Solana', 'INF', 6.6),
+      pool('jito-liquid-staking', 'Solana', 'JITOSOL', 7.7),
     ] as unknown,
     chart: (() => history()) as (id: string) => unknown,
     protocols: [{ slug: 'aave-v3', tvl: 1 }] as unknown,
     chainId: '0xa4b1',
     sky: SKY_FACTOR,
+    /** How long an address takes to answer, in milliseconds. */
+    takes: (() => 0) as (url: string) => number,
     /** Return a response to replace the healthy answer of a URL, or nothing. */
     override: (() => undefined) as (url: string, attempt: number) => Response | undefined,
   };
@@ -87,9 +103,12 @@ function world() {
 
 function run(w = world()) {
   const attempts = new Map<string, number>();
-  const fetchFake = vi.fn(async (input: string, init?: { body?: string }) => {
+  let clock = NOW;
+  const waits: number[] = [];
+  const fetchFake = vi.fn(async (input: string, init?: { body?: string; signal?: AbortSignal }) => {
     const attempt = (attempts.get(input) ?? 0) + 1;
     attempts.set(input, attempt);
+    clock += w.takes(input);
     const replaced = w.override(input, attempt);
     if (replaced) return replaced;
     const json = (body: unknown) => new Response(JSON.stringify(body));
@@ -101,12 +120,14 @@ function run(w = world()) {
       const calls = JSON.parse(init?.body ?? '[]') as {
         id: number;
         method: string;
-        params: [{ data: string }];
+        params: [{ to: string; data: string }];
       }[];
       const answer = (c: (typeof calls)[number]) => {
         if (c.method === 'eth_chainId') return w.chainId;
-        const data = c.params[0].data;
-        if (data.startsWith('0x35ea6a75'))
+        const { to, data } = c.params[0];
+        // A call to any other address answers nothing, as a real server does.
+        if (to !== CONTRACTS[data.slice(0, 10)]) return '0x';
+        if (data === `0x35ea6a75${NATIVE_USDC.toLowerCase().padStart(64, '0')}`)
           return `0x${hex(1n)}${hex(2n)}${hex(AAVE_LIQUIDITY_RATE)}${hex(3n)}`;
         if (data === '0x7eb71131') return `0x${hex(UTILIZATION)}`;
         if (data === `0xd955759d${hex(UTILIZATION)}`) return `0x${hex(COMPOUND_PER_SECOND)}`;
@@ -120,14 +141,16 @@ function run(w = world()) {
   });
   const io = {
     fetch: fetchFake as unknown as typeof fetch,
-    sleep: async () => {},
-    now: () => NOW,
+    sleep: async (ms: number) => void waits.push(ms),
+    now: () => clock,
   };
   return checkRateSources(io).then((results) => ({
     results,
     failed: results.filter((r) => r.level === 'FAIL').map((r) => `${r.what}: ${r.detail}`),
     warned: results.filter((r) => r.level === 'WARN').map((r) => `${r.what}: ${r.detail}`),
-    calls: fetchFake.mock.calls.length,
+    waits,
+    asked: fetchFake.mock.calls.map(([url]) => url),
+    signals: fetchFake.mock.calls.map(([, init]) => init?.signal),
   }));
 }
 
@@ -166,6 +189,7 @@ describe('RATE-SOURCE-1: the copy of the app’s selection rules', () => {
           entry(chain, symbol, 22, null),
           entry(chain, symbol, 3 + i, 2e6),
           entry(chain, symbol, 23, 1e6),
+          { ...entry(chain, symbol, 24, 6e9), apyBase: null, apyReward: null },
         ];
       }),
     ];
@@ -215,13 +239,21 @@ describe('RATE-SOURCE-1: past rates', () => {
     expect(historyProblem(gap, NOW)).toMatch(/^not one point a day around 2026-12-/);
     expect(historyProblem(twice, NOW)).toMatch(/^not one point a day/);
     expect(historyProblem(wild, NOW)).toBe('a value outside the limits');
-    expect(historyProblem(history(400, NOW - 5 * DAY), NOW)).toBe('last point is 5 days old');
+    wild.data[390].apy = -1;
+    expect(historyProblem(wild, NOW)).toBe('a value outside the limits');
+    expect(historyProblem(history(400, NOW - 3 * DAY), NOW)).toBe('last point is 3 days old');
   });
 
-  it('should ignore a gap older than the days the app reads', () => {
+  it('should judge exactly the 366 days the projection reads, and every value', () => {
+    const first = history();
+    first.data[0].apy = 5000;
+    expect(historyProblem(first, NOW)).toBe('a value outside the limits');
     const old = history();
-    old.data.splice(5, 2);
+    old.data.splice(400 - 367, 1);
     expect(historyProblem(old, NOW)).toBeNull();
+    const inside = history();
+    inside.data.splice(400 - 365, 1);
+    expect(historyProblem(inside, NOW)).toMatch(/^not one point a day/);
   });
 });
 
@@ -242,6 +274,15 @@ describe('RATE-SOURCE-1: the run', () => {
     expect(results.some((r) => r.what === 'DeFiLlama website figures' && r.level === 'OK')).toBe(
       true
     );
+  });
+
+  it('should ask each leg’s own past rates, by the id of the pool it picked', async () => {
+    const w = world();
+    const { asked, signals } = await run(w);
+    expect(asked.filter((u) => u.includes('/chart/')).sort()).toEqual(
+      (w.pools as Pool[]).map((p) => `https://yields.llama.fi/chart/${p.pool}`).sort()
+    );
+    expect(signals.every((s) => s instanceof AbortSignal)).toBe(true);
   });
 
   it('should fail for each past-rate address that closes', async () => {
@@ -271,16 +312,25 @@ describe('RATE-SOURCE-1: the run', () => {
   });
 
   it('should fail on a closing notice while the address still works', async () => {
+    for (const header of ['sunset', 'deprecation']) {
+      const w = world();
+      w.override = (url) =>
+        url.endsWith('/aave-v3-id')
+          ? new Response(JSON.stringify(history()), { headers: { [header]: 'Fri, 01 Jan 2027' } })
+          : undefined;
+      expect((await run(w)).failed, header).toEqual([
+        'Closing notice from yields.llama.fi/chart: Fri, 01 Jan 2027',
+      ]);
+    }
+  });
+
+  it('should warn when an answer takes longer than the app waits', async () => {
+    expect(APP_TIMEOUT_MS).toBe(PROVIDER_FETCH_TIMEOUT_MS);
     const w = world();
-    w.override = (url) =>
-      url === POOLS_URL
-        ? new Response(JSON.stringify({ data: w.pools }), {
-            headers: { sunset: 'Fri, 01 Jan 2027 00:00:00 GMT' },
-          })
-        : undefined;
-    expect((await run(w)).failed).toEqual([
-      'Closing notice from yields.llama.fi: Fri, 01 Jan 2027 00:00:00 GMT',
-    ]);
+    w.takes = (url) => (url === PROTOCOLS_URL ? 15_000 : 0);
+    const { failed, warned } = await run(w);
+    expect(failed).toEqual([]);
+    expect(warned).toContain('Slow answer from api.llama.fi/protocols: 15 s; the app waits 8 s');
   });
 
   it('should fail when a leg disappears or its value is impossible', async () => {
@@ -295,19 +345,68 @@ describe('RATE-SOURCE-1: the run', () => {
   });
 
   it('should fail when DeFiLlama and the contract drift apart', async () => {
+    // Just over each limit, above and below: index, contract rate, limit.
+    for (const [i, id, rate, limit] of [
+      [0, 'skySsr', 3.8, 0.25],
+      [1, 'aaveV3', 2.998, 10],
+      [2, 'compoundV3', 1.9695, 10],
+    ] as const)
+      for (const sign of [1, -1]) {
+        const w = world();
+        (w.pools as Pool[])[i].apyBase = rate + sign * (limit + 0.02);
+        const { failed } = await run(w);
+        expect(failed, `${id} ${sign}`).toHaveLength(2); // once per server
+        expect(failed[0]).toMatch(new RegExp(`^${id} against its contract .*limit ${limit}$`));
+      }
+  });
+
+  it('should only warn for a move the lending markets make in an hour', async () => {
+    for (const i of [1, 2]) {
+      const w = world();
+      (w.pools as Pool[])[i].apyBase = 4.2;
+      const { failed, warned } = await run(w);
+      expect(failed).toEqual([]);
+      expect(warned).toHaveLength(2);
+      expect(warned[0]).toMatch(/points apart, limit 10$/);
+    }
+  });
+
+  it('should ask again when a busy server refuses a call inside a good answer', async () => {
     const w = world();
-    (w.pools as Pool[])[0].apyBase = 4.1;
-    const { failed } = await run(w);
-    expect(failed).toHaveLength(2); // once per server
-    expect(failed[0]).toMatch(/^skySsr against its contract .*0\.300 points apart, limit 0\.25$/);
+    w.override = (url, attempt) =>
+      RPC_URLS.includes(url) && attempt === 1
+        ? new Response(JSON.stringify([{ jsonrpc: '2.0', id: 0, error: { code: -32005 } }]))
+        : undefined;
+    const { failed, warned } = await run(w);
+    expect([...failed, ...warned]).toEqual([]);
+  });
+
+  it('should fail when the days of a lending or savings leg lose their base rate', async () => {
+    const noBase = {
+      data: history().data.map((d) => ({ ...d, apyBase: null, apyReward: 1 })),
+    };
+    const w = world();
+    w.chart = () => noBase;
+    expect((await run(w)).failed.sort()).toEqual([
+      'aaveV3 past rates: days without a base rate',
+      'compoundV3 past rates: days without a base rate',
+      'skySsr past rates: days without a base rate',
+    ]);
+  });
+
+  it('should compare the total when a source states no base', async () => {
+    const w = world();
+    Object.assign((w.pools as Pool[])[1], { apyBase: null, apyReward: 0 });
+    expect((await run(w)).failed).toEqual([]);
   });
 
   it('should not ring for one lost request', async () => {
     const w = world();
     w.override = (url, attempt) =>
       attempt === 1 && !RPC_URLS.includes(url) ? new Response('', { status: 503 }) : undefined;
-    const { failed, warned } = await run(w);
+    const { failed, warned, waits } = await run(w);
     expect([...failed, ...warned]).toEqual([]);
+    expect(new Set(waits)).toEqual(new Set([10_000]));
   });
 
   it('should warn for one public server down, and fail when both are', async () => {
@@ -337,6 +436,40 @@ describe('RATE-SOURCE-1: the run', () => {
     const text = report((await run(w)).results);
     for (const p of w.pools as Pool[]) expect(text).not.toContain(String(p.apy));
     expect(text).not.toMatch(/2\.99|1\.96|3\.80/);
+    expect(text).toContain('points apart');
+  });
+});
+
+describe('RATE-SOURCE-1: the alarm itself', () => {
+  /** Run the real script in its own process, with every address answered by `response`. */
+  const alarm = (response: string) =>
+    spawnSync(
+      process.execPath,
+      [
+        '--import',
+        `data:text/javascript,${encodeURIComponent(
+          `globalThis.fetch = async () => ${response}; globalThis.setTimeout = (f) => queueMicrotask(f);`
+        )}`,
+        resolve(__dirname, '../../../scripts/rate-sources/check.mjs'),
+      ],
+      { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } }
+    );
+
+  it('should end the run red, name each source and say what to do', () => {
+    const r = alarm(`new Response('', { status: 410 })`);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain('| FAIL | DeFiLlama current rates | answered 410 |');
+    expect(r.stdout).toContain('::error::DeFiLlama current rates: answered 410');
+    expect(r.stdout).toContain('What to do: re-run once.');
+  });
+
+  it('should not let a source write into the public log', () => {
+    const r = alarm(`new Response('x\\n::error::pwned')`);
+    expect(r.status).toBe(1);
+    expect(r.stdout).not.toContain('pwned');
+    const closing = report([{ level: 'FAIL', what: 'a|b', detail: 'x\n::error::y%0A' }]);
+    expect(closing.split('\n')).toHaveLength(3);
+    expect(closing).toContain('| FAIL | a b | x ::error::y 0A |');
   });
 });
 

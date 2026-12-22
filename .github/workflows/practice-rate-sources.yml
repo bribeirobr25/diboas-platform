@@ -2,9 +2,9 @@
 # (register 5.1135, batch 1)
 #
 # WHY THIS EXISTS: DeFiLlama marks the two addresses Practice uses as closing soon, without a
-# date, and the app answers a dead source with its reference rates, so nobody would notice. This
-# job reads each address the way the app does, and compares DeFiLlama with the protocols' own
-# contracts. It FAILS when something the app needs is broken, and a failed scheduled run emails
+# date. Without them nobody can start a strategy, and earnings are calculated from the app's own
+# reference rates with no sign of it. This job accepts the same answers as the app, and compares
+# DeFiLlama with the protocols' own contracts. It FAILS when something the app needs is broken, and a failed scheduled run emails
 # the repository owner. Read-only: no secret, no data written, no PR.
 #
 # Its results table also shows, day by day, how far the two sources differ. Differences only: the
