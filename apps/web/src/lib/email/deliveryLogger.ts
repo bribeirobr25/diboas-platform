@@ -2,7 +2,7 @@
  * Email Delivery Logger
  *
  * Logs email delivery attempts to the email_delivery_logs table.
- * Fire-and-forget: failures are logged but never propagated.
+ * Awaited by `sendEmail.ts`; failures are logged but never propagated.
  *
  * Security: recipient email is AES-256-GCM encrypted with HMAC blind index.
  *
@@ -64,7 +64,7 @@ export async function logEmailDelivery(input: DeliveryLogInput): Promise<void> {
          ${input.providerId || null}, ${errorCode})
     `;
   } catch (err) {
-    // Fire-and-forget: log failure but don't propagate
+    // Log the failure but don't propagate
     Logger.error(
       '[DeliveryLog] Failed to log email delivery',
       {},

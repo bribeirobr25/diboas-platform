@@ -20,6 +20,8 @@ vi.mock('@/lib/monitoring/Logger', () => ({
   Logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 
+import { Logger } from '@/lib/monitoring/Logger';
+import { createRequestScope } from '@/test/requestScope';
 import { sendEmailAsync } from '../sendEmail';
 
 const settle = () => new Promise((r) => setTimeout(r, 20));
@@ -69,5 +71,32 @@ describe('RETENTION-1 guard 5 · sendEmailAsync records only when told to', () =
     // @ts-expect-error recordDelivery is required
     const missing: Parameters<typeof sendEmailAsync>[0] = { ...BASE };
     expect(missing).toBeDefined();
+  });
+});
+
+describe('AFTER-RESPONSE-1 · an email and its delivery row are one kept piece of work', () => {
+  it('should keep the server alive until the delivery row is written, not only until the send', async () => {
+    send.mockReset().mockResolvedValue({ success: true, messageId: 'm1' });
+    let written!: () => void;
+    logEmailDelivery.mockReset().mockReturnValue(new Promise<void>((r) => (written = r)));
+    const scope = createRequestScope();
+    scope.run(() => sendEmailAsync({ ...BASE, recordDelivery: true }));
+    await vi.waitFor(() => expect(logEmailDelivery).toHaveBeenCalledTimes(1));
+    expect(scope.kept).toBe(1);
+    expect(await scope.pending()).toBe(1);
+    written();
+    expect(await scope.pending()).toBe(0);
+  });
+
+  it('should keep a failing send until it is reported, and never throw', async () => {
+    send.mockReset().mockRejectedValue(new Error('401 no key'));
+    const scope = createRequestScope();
+    expect(() => scope.run(() => sendEmailAsync({ ...BASE, recordDelivery: true }))).not.toThrow();
+    await vi.waitFor(async () => expect(await scope.pending()).toBe(0));
+    expect(Logger.error).toHaveBeenCalledWith(
+      expect.stringMatching(/Failed to send welcome/),
+      {},
+      expect.any(Error)
+    );
   });
 });

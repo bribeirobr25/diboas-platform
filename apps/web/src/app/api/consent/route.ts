@@ -18,7 +18,7 @@ import {
   clearConsentCookie,
   CookieConfig,
 } from '@/lib/security/cookies';
-import { logAuditEvent } from '@/lib/audit/AuditService';
+import { recordAuditEvent } from '@/lib/audit/AuditService';
 import { applyRateLimit, applyCsrf, emitErrorEvent, readJsonObject } from '@/lib/api/routeHelpers';
 import { logRequestStart, logRequestEnd } from '@/lib/api/requestLogger';
 import { applicationEventBus, ApplicationEventType } from '@/lib/events/ApplicationEventBus';
@@ -96,8 +96,8 @@ export async function POST(request: NextRequest): Promise<NextResponse<ConsentRe
       },
     });
 
-    // Audit trail (fire-and-forget)
-    logAuditEvent({
+    // Audit trail (started here, not awaited; the server stays up until it ends)
+    recordAuditEvent({
       eventType: body.analytics ? 'consent.given' : 'consent.withdrawn',
       entityType: 'consent',
       actorIp: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim(),

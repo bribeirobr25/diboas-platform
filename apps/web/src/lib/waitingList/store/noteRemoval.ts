@@ -10,7 +10,7 @@
  * 90-day audit entry shows a note existed (F6).
  */
 import { sql as defaultSql, type QueryFn } from '@/lib/database/client';
-import { logAuditEvent } from '@/lib/audit/AuditService';
+import { recordAuditEvent } from '@/lib/audit/AuditService';
 import { ApplicationEventType } from '@/lib/events/applicationEventTypes';
 import { CONSENT_TAG_PREFIX, CTA_SOURCE_TAG_PREFIX, UTM_TAG_PREFIX } from '../constants';
 import { emitStoreEvent } from './internals';
@@ -45,7 +45,7 @@ export async function removeSignupNote(
   const removed = rows.length > 0;
   if (removed) {
     const entryId = String(rows[0].id);
-    logAuditEvent({
+    recordAuditEvent({
       eventType: 'waitlist.note.removed',
       entityType: 'waitlist_entry',
       entityId: entryId,

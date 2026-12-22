@@ -37,7 +37,7 @@ import {
   type WaitlistTier,
 } from '@/lib/waitingList/store';
 import { Logger } from '@/lib/monitoring/Logger';
-import { logAuditEvent } from '@/lib/audit/AuditService';
+import { recordAuditEvent } from '@/lib/audit/AuditService';
 import { sendEmailAsync } from '@/lib/email/sendEmail';
 import { buildUnsubscribeUrls } from '@/lib/email/unsubscribeUrl';
 import { encrypt, decrypt } from '@/lib/security/encryption';
@@ -190,7 +190,7 @@ export class WaitlistApplicationService {
       });
 
       // --- Audit + observability -----------------------------------------
-      logAuditEvent({
+      recordAuditEvent({
         eventType: 'waitlist.signup',
         entityType: 'waitlist_entry',
         entityId: String(entry.id),
@@ -207,8 +207,8 @@ export class WaitlistApplicationService {
       // --- Referrer credit + notification --------------------------------
       // Inline-awaited to preserve the original route's behaviour. The
       // outer try/catch funnels any failure here into SERVER_ERROR — same
-      // as before the M4 refactor. `sendEmailAsync` itself is internally
-      // fire-and-forget, so the email send never blocks the response.
+      // as before the M4 refactor. `sendEmailAsync` is not
+      // awaited, so the email send never blocks the response.
       if (referredBy) {
         await this.creditReferrer(referredBy, locale);
       }
@@ -217,7 +217,7 @@ export class WaitlistApplicationService {
 
       // --- Welcome email (opt-out aware, awaited check) ------------------
       // Same pattern as the original route: opt-out check is awaited
-      // inline; the email send itself is internally fire-and-forget.
+      // inline; the email itself is started and not awaited.
       const welcomeName = input.name ? sanitizeUserName(input.name) : undefined;
       const emailHash = hashEmailAddress(input.email);
       const isOptedOut = emailHash ? await checkEmailOptOut(emailHash) : false;
@@ -322,7 +322,7 @@ export class WaitlistApplicationService {
 
       Logger.info('[GDPR] Deletion requested for email, token generated');
 
-      logAuditEvent({
+      recordAuditEvent({
         eventType: 'gdpr.deletion.request',
         entityType: 'waitlist_entry',
         actorIp: input.actorIp,
@@ -414,7 +414,7 @@ export class WaitlistApplicationService {
       if (erasedEntry) {
         Logger.info('[GDPR] Data deleted successfully');
 
-        logAuditEvent({
+        recordAuditEvent({
           eventType: 'gdpr.deletion.completed',
           entityType: 'waitlist_entry',
           actorIp: input.actorIp,
@@ -496,7 +496,7 @@ export class WaitlistApplicationService {
     if (!wasOptedOut) return;
     const didReset = await resetEmailOptOut(hash);
     if (!didReset) return;
-    logAuditEvent({
+    recordAuditEvent({
       eventType: 'EMAIL_RESUBSCRIBED',
       entityType: 'waitlist_entry',
       entityId: entryId,
@@ -508,7 +508,7 @@ export class WaitlistApplicationService {
    * Look up the referrer, increment their invite count, and queue the
    * referral-success email. Awaited by `submitSignup()` so any failure
    * surfaces through the outer try/catch — matches the pre-M4 route's
-   * behaviour exactly. The email send itself is internally fire-and-forget.
+   * behaviour exactly. The email itself is started and not awaited.
    */
   private async creditReferrer(referredBy: string, locale: string): Promise<void> {
     const referrer = await getByReferralCode(referredBy);

@@ -9,9 +9,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestDatabase, TEST_DATABASE_BOOT_MS, type TestDatabase } from '@/test/pglite';
 
-const logAuditEvent = vi.fn();
+const recordAuditEvent = vi.fn();
 vi.mock('@/lib/audit/AuditService', () => ({
-  logAuditEvent: (...args: unknown[]) => logAuditEvent(...args),
+  recordAuditEvent: (...args: unknown[]) => recordAuditEvent(...args),
 }));
 const emitStoreEvent = vi.fn();
 vi.mock('../internals', () => ({
@@ -34,7 +34,7 @@ beforeAll(async () => {
 afterAll(async () => t.close());
 beforeEach(async () => {
   await t.reset();
-  logAuditEvent.mockReset();
+  recordAuditEvent.mockReset();
   emitStoreEvent.mockReset();
   await t.exec(
     `INSERT INTO waitlist_entries (id, email_hash, tags, email_opted_out) VALUES
@@ -56,11 +56,11 @@ describe('removeSignupNote', () => {
 
   it('should be a no-op the second time, with nothing audited', async () => {
     await removeSignupNote(ANA, t.query);
-    logAuditEvent.mockReset();
+    recordAuditEvent.mockReset();
     emitStoreEvent.mockReset();
     expect(await removeSignupNote(ANA, t.query)).toEqual({ removed: false });
     expect(await tagsOf(ANA)).toEqual({ tags: ['other:keep'], email_opted_out: true });
-    expect(logAuditEvent).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
     expect(emitStoreEvent).not.toHaveBeenCalled();
   });
 
@@ -78,13 +78,13 @@ describe('removeSignupNote', () => {
 
   it('should audit the removal with no tag value, and emit the store event', async () => {
     await removeSignupNote(ANA, t.query);
-    expect(logAuditEvent).toHaveBeenCalledWith({
+    expect(recordAuditEvent).toHaveBeenCalledWith({
       eventType: 'waitlist.note.removed',
       entityType: 'waitlist_entry',
       entityId: 'wl_ana',
       details: {},
     });
-    expect(JSON.stringify(logAuditEvent.mock.calls)).not.toMatch(/ig|market|consent:/);
+    expect(JSON.stringify(recordAuditEvent.mock.calls)).not.toMatch(/ig|market|consent:/);
     expect(emitStoreEvent).toHaveBeenCalledWith('waitlist:noteRemoved', {
       metadata: { entryId: 'wl_ana' },
     });
