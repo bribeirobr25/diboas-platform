@@ -220,6 +220,16 @@ describe('normalisation — a fund that changed its ticker', () => {
     expect(day([empty('ARKB'), empty('TBIT')]).rows).toEqual(row('pending', null));
   });
 
+  it('should keep a day pending when the only figure beside an empty row is a zero', () => {
+    const empty = { ticker: 'TBIT', netFlowUsdM: null };
+    const zero = { ticker: 'ARKB', netFlowUsdM: 0 };
+    for (const funds of [
+      [empty, zero],
+      [zero, empty],
+    ])
+      expect(day(funds).rows).toEqual(row('pending', null));
+  });
+
   it('should join a day the provider lists twice, once per name', () => {
     const out = normalizeCryptoEtf({
       days: [

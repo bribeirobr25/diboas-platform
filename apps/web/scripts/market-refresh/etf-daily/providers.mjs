@@ -66,9 +66,9 @@ export const ETF_PROVIDERS = Object.freeze({
  *
  * A candidate may carry the `name` its provider used and `from`, the number of the answer it came
  * in. A renamed fund can be listed under two names (universe.mjs): an empty row under one name
- * then says nothing against a figure under the other. Two different figures in ONE answer are
- * contradictory; in two answers the first one stands (the newer name, the one a provider keeps
- * up to date) and the difference is reported.
+ * then says nothing against a figure under the other, except a zero, which may only fill a day
+ * the provider has not published yet: that day stays pending. Two different figures are
+ * contradictory, in one answer or in two: neither name is trusted over the other.
  * `from[i]` of the result is the answer `rows[i]` came in.
  */
 function collect(candidates) {
@@ -118,22 +118,18 @@ function collect(candidates) {
       continue;
     }
     const prior = kept.row;
-    if (c.name !== kept.name) {
-      if (row.observation === 'pending') continue;
-      if (prior.observation === 'pending') {
-        byKey.set(key, { row, name: c.name, from: c.from });
-        continue;
-      }
+    const pending = [prior, row].filter((o) => o.observation === 'pending').length;
+    if ((c.name !== kept.name || c.from !== kept.from) && pending === 1) {
+      const zero = prior.netFlowUsd === 0 || row.netFlowUsd === 0;
+      const rowWins = (row.observation === 'pending') === zero;
+      if (rowWins) byKey.set(key, { row, name: c.name, from: c.from });
+      continue;
     }
     const same =
       prior.observation === row.observation &&
       prior.netFlowUsd === row.netFlowUsd &&
       prior.issue === row.issue;
     if (same) continue; // an identical repeat says nothing new
-    if (c.from !== kept.from) {
-      problems.push({ kind: 'names-differ', ...base });
-      continue; // the answer under the newer name, asked first, stands
-    }
     problems.push({ kind: 'duplicate-conflict', ...base });
     kept.row = { ...base, observation: 'invalid', netFlowUsd: null, issue: 'contradictory' };
   }
@@ -203,6 +199,9 @@ function sosoCandidates(ticker, payload, from = 0) {
   return { candidates, problems };
 }
 
+/** How a provider says it does not know a ticker; any other failure is an outage. */
+const UNKNOWN_NAME = [400, 404, 410, 422];
+
 /**
  * Collect one provider's current rows (network). Keys come from `env` only and
  * travel only in the key header; evidence of every attempt goes to `evidence`.
@@ -213,7 +212,7 @@ function sosoCandidates(ticker, payload, from = 0) {
  *   tickers: string[], fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>,
  *   now?: () => Date, deadlineMs?: number}} options — `now` stamps each attempt's retrieval
  *   time (tests inject it); past `deadlineMs` no new SoSoValue request starts. The result's
- *   `incomplete` is true when a fund of `tickers` gave no row.
+ *   `incomplete` is true when a fund of `tickers` gave no row, or a request for one failed.
  * @returns {Promise<{rows: object[], problems: object[], evidence: object[],
  *   groups: {evidence: object, rows: object[]}[], incomplete?: boolean}>}
  *   `groups` pairs each response's manifest row with the rows normalised from
@@ -253,66 +252,74 @@ export async function collectProvider(
       incomplete: lacksAFund(n.rows),
     };
   }
+  // A renamed fund is asked for under each of its names: a provider may hold the days before the
+  // change under the old name only. Older names come last, so that a refusal of one of them can
+  // never cost another fund its answer.
+  const asks = tickers.map((t) => ({ t, name: fundNames(t)[0], older: false }));
+  for (const t of tickers)
+    for (const name of fundNames(t).slice(1)) asks.push({ t, name, older: true });
+  const funds = new Map(
+    tickers.map((t) => [t, { answers: [], candidates: [], problems: [], unknown: null }])
+  );
+  let cutShort = false;
+  const clock = () => (now ? now() : new Date()).getTime();
+  for (const [i, { t, name, older }] of asks.entries()) {
+    const fund = funds.get(t);
+    // A time budget (MP-5): past it, no new request starts, so the step's timeout never kills a
+    // run half-written. The funds not asked are listed; the window stays ineligible.
+    if (deadlineMs !== undefined && clock() >= deadlineMs) {
+      for (const rest of asks.slice(i))
+        funds.get(rest.t).problems.push({ kind: 'deadline', ticker: rest.t });
+      cutShort = true;
+      break;
+    }
+    if (i > 0) await pace(p.paceMs);
+    try {
+      const res = await request(`/etfs/${encodeURIComponent(name)}/history`);
+      const c = sosoCandidates(t, res.json, fund.answers.length);
+      fund.answers.push(res.evidence);
+      fund.candidates.push(...c.candidates);
+      fund.problems.push(...c.problems);
+    } catch (err) {
+      // A stop (401/403/429) or a storage failure ends the collection. Any other
+      // failure loses only this fund: the funds already collected keep their
+      // rows, and this one is simply absent (so its window stays ineligible).
+      if (err instanceof EvidenceStorageError) throw err;
+      if (err instanceof ProviderStopped) {
+        if (!older) throw err;
+        // every fund has been asked by now: no further request, and what was collected stays
+        fund.problems.push({ kind: 'stopped', ticker: t });
+        cutShort = true;
+        break;
+      }
+      if (UNKNOWN_NAME.includes(err.status)) fund.unknown = err;
+      else {
+        fund.problems.push({ kind: 'request-failed', ticker: t, message: err.message });
+        cutShort = true;
+      }
+    }
+  }
+  // Each fund's answers are joined day by day; a row keeps the evidence of the answer it came in.
   const rows = [];
   const problems = [];
   const ev = [];
   const groups = [];
-  const clock = () => (now ? now() : new Date()).getTime();
-  for (const [i, t] of tickers.entries()) {
-    // A time budget (MP-5): past it, no new request starts, so the step's timeout never kills a
-    // run half-written. The funds not asked are listed; the window stays ineligible.
-    if (deadlineMs !== undefined && clock() >= deadlineMs) {
-      for (const rest of tickers.slice(i)) problems.push({ kind: 'deadline', ticker: rest });
-      return { rows, problems, evidence: ev, groups, incomplete: true };
-    }
-    if (i > 0) await pace(p.paceMs);
-    // A renamed fund is asked for under each of its names, newest first: a provider may hold the
-    // days before the change under the old name only. The answers are joined day by day, and each
-    // row keeps the evidence of the answer it came in.
-    const answers = [];
-    const heard = []; // what the answers and failures said, reported below
-    const candidates = [];
-    let failure = null;
-    let outOfTime = false;
-    for (const [j, name] of fundNames(t).entries()) {
-      if (j > 0) {
-        outOfTime = deadlineMs !== undefined && clock() >= deadlineMs;
-        if (outOfTime) break;
-        await pace(p.paceMs);
-      }
-      try {
-        const res = await request(`/etfs/${encodeURIComponent(name)}/history`);
-        const c = sosoCandidates(t, res.json, answers.length);
-        answers.push(res.evidence);
-        candidates.push(...c.candidates);
-        heard.push(...c.problems);
-      } catch (err) {
-        // A stop (401/403/429) or a storage failure ends the collection. Any other
-        // failure loses only this fund: the funds already collected keep their
-        // rows, and this one is simply absent (so its window stays ineligible).
-        if (err instanceof ProviderStopped || err instanceof EvidenceStorageError) throw err;
-        // a 4xx is a name the provider does not know: a failure only if no other name gives a row
-        if (!(err.status >= 400 && err.status < 500)) {
-          heard.push({ kind: 'request-failed', ticker: t, message: err.message });
-        } else failure = err;
-      }
-    }
-    const n = collect(candidates);
-    problems.push(...heard, ...n.problems);
-    if (outOfTime) problems.push({ kind: 'deadline', ticker: t });
-    else if (n.rows.length === 0 && heard.length === 0) {
+  for (const [t, fund] of funds) {
+    const n = collect(fund.candidates);
+    problems.push(...fund.problems, ...n.problems);
+    if (n.rows.length === 0 && fund.problems.length === 0) {
       problems.push(
-        failure
-          ? { kind: 'request-failed', ticker: t, message: failure.message }
+        fund.unknown
+          ? { kind: 'request-failed', ticker: t, message: fund.unknown.message }
           : { kind: 'no-rows', ticker: t }
       );
     }
     rows.push(...n.rows);
-    for (const [k, evidenceRow] of answers.entries()) {
+    for (const [k, evidenceRow] of fund.answers.entries()) {
       ev.push(evidenceRow);
       const own = n.rows.filter((_, r) => n.from[r] === k);
       if (own.length > 0) groups.push({ evidence: evidenceRow, rows: own });
     }
   }
-  return { rows, problems, evidence: ev, groups, incomplete: lacksAFund(rows) };
+  return { rows, problems, evidence: ev, groups, incomplete: cutShort || lacksAFund(rows) };
 }

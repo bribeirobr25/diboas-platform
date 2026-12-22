@@ -403,7 +403,11 @@ describe('a fund that changed its ticker', () => {
   /** What each name answers: an HTTP status, a refusal, or its figures by day. */
   const run = async (
     byName: Record<string, Reply>,
-    { tickers = ['ARKB'], deadlineMs }: { tickers?: string[]; deadlineMs?: number } = {}
+    {
+      tickers = ['ARKB'],
+      deadlineMs,
+      rowName,
+    }: { tickers?: string[]; deadlineMs?: number; rowName?: string } = {}
   ) => {
     const { evidence } = store();
     const asked: string[] = [];
@@ -422,7 +426,7 @@ describe('a fund that changed its ticker', () => {
         if (reply === 'refused') return new Response(JSON.stringify({ code: 1 }));
         const data = Object.entries(reply).map(([date, net_inflow]) => ({
           date,
-          ticker: name,
+          ticker: rowName ?? name,
           net_inflow,
         }));
         return new Response(JSON.stringify({ code: 0, data }));
@@ -469,10 +473,30 @@ describe('a fund that changed its ticker', () => {
     ]);
   });
 
-  it('should let the newer name stand when the two answers differ, and say so', async () => {
-    const r = await run({ TBIT: { [DAY]: 4 }, ARKB: { [DAY]: 9 } });
-    expect(r.figures).toEqual({ [DAY]: 4 });
-    expect(r.kinds).toEqual(['names-differ']);
+  it('should trust neither name when the two answers differ, a zero included', async () => {
+    for (const TBIT of [{ [DAY]: 4 }, { [DAY]: 0 }]) {
+      const r = await run({ TBIT, ARKB: { [DAY]: 9 } });
+      expect(r.out.rows).toEqual([
+        expect.objectContaining({ observation: 'invalid', issue: 'contradictory' }),
+      ]);
+      expect(r.kinds).toEqual(['duplicate-conflict']);
+    }
+  });
+
+  it('should keep a day pending when the other answer holds only a zero for it', async () => {
+    for (const [TBIT, ARKB] of [
+      [null, 0],
+      [0, null],
+    ]) {
+      const r = await run({ TBIT: { [DAY]: TBIT }, ARKB: { [DAY]: ARKB } });
+      expect(r.out.rows).toEqual([expect.objectContaining({ observation: 'pending' })]);
+    }
+  });
+
+  it('should join two answers whose rows carry the same name', async () => {
+    const r = await run({ TBIT: { [DAY]: null }, ARKB: { [DAY]: 5 } }, { rowName: 'TBIT' });
+    expect(r.figures).toEqual({ [DAY]: 5 });
+    expect(r.kinds).toEqual([]);
   });
 
   it('should read either name alone, whichever way the other says it is unknown', async () => {
@@ -486,9 +510,12 @@ describe('a fund that changed its ticker', () => {
   });
 
   it('should keep the figures and still report an outage or a refusal of one name', async () => {
-    const outage = await run({ TBIT: 500 });
-    expect(outage.figures).toEqual({ [DAY]: 1 });
-    expect(outage.kinds).toEqual(['request-failed']);
+    for (const status of [500, 408, 425]) {
+      const outage = await run({ TBIT: status });
+      expect(outage.figures).toEqual({ [DAY]: 1 });
+      expect(outage.kinds).toEqual(['request-failed']);
+      expect(outage.out.incomplete).toBe(true); // never green: days may be missing
+    }
     expect((await run({ TBIT: 'refused' })).kinds).toEqual(['bad-payload']);
   });
 
@@ -514,12 +541,22 @@ describe('a fund that changed its ticker', () => {
     expect(late.asked).toEqual(['TBIT']);
     expect(late.figures).toEqual({ [DAY]: 1 });
     expect(late.kinds).toEqual(['deadline']);
+    expect(late.out.incomplete).toBe(true);
   });
 
-  it('should still end on a stop status, and ask every other fund once', async () => {
-    await expect(run({ TBIT: 404, ARKB: 429 })).rejects.toBeInstanceOf(ProviderStopped);
+  it('should ask every fund once before any older name', async () => {
     const { asked } = await run({}, { tickers: ['IBIT', 'ARKB', 'FBTC'] });
-    expect(asked).toEqual(['IBIT', 'TBIT', 'ARKB', 'FBTC']);
+    expect(asked).toEqual(['IBIT', 'TBIT', 'FBTC', 'ARKB']);
+  });
+
+  it('should end on a stop status, keeping every fund when only an older name was refused', async () => {
+    await expect(run({ TBIT: 429 })).rejects.toBeInstanceOf(ProviderStopped);
+    for (const status of [401, 403, 429]) {
+      const r = await run({ ARKB: status }, { tickers: ['IBIT', 'ARKB', 'FBTC'] });
+      expect(r.funds).toEqual(['IBIT', 'ARKB', 'FBTC']);
+      expect(r.kinds).toEqual(['stopped']);
+      expect(r.out.incomplete).toBe(true);
+    }
   });
 
   it('should call CryptoETF incomplete when a fund is listed under none of its names', async () => {

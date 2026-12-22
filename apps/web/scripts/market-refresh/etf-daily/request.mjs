@@ -219,7 +219,7 @@ export async function fetchProviderJson({
       continue;
     }
     if (res.status !== 200) {
-      // the status travels with the error: a 4xx is how a provider says it does not know a name
+      // the status travels with the error: some say the provider does not know a ticker
       throw Object.assign(new Error(`${provider}: HTTP ${res.status}`), { status: res.status });
     }
     try {
