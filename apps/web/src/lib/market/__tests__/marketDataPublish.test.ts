@@ -694,7 +694,7 @@ describe('PUBLISH-1 wiring: the drift check, run as on GitHub Actions', () => {
 });
 
 describe('the rehearsal input (plan 5.760 §8.7)', () => {
-  it('should skip the carry, the ETF leg and the PR, and write the would-be PR to the summary', () => {
+  it('should skip the carry and the PR, and write the would-be PR to the summary', () => {
     expect(WEEKLY).toMatch(/run-name: .*inputs\.rehearsal && 'Market Refresh REHEARSAL \(no PR\)'/);
     for (const step of [
       'Carry an open refresh PR, or refuse (5.632)',
@@ -706,9 +706,6 @@ describe('the rehearsal input (plan 5.760 §8.7)', () => {
           `- name: ${step.replace(/[()]/g, '\\$&')}\\n(\\s+id: \\w+\\n)?\\s+if: \\$\\{\\{ !inputs\\.rehearsal \\}\\}`
         )
       );
-    expect(WEEKLY).toMatch(
-      /if: \$\{\{ env\.HAS_POLYGON_API_KEY == 'true' && !inputs\.rehearsal \}\}/
-    );
     expect(runScript(WEEKLY, 'Rehearsal summary (no PR)')).toMatch(/>> "\$GITHUB_STEP_SUMMARY"/);
   });
 

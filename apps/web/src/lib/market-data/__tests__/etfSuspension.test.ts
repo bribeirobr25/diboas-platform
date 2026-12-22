@@ -1,20 +1,14 @@
 /**
- * ETF-01 operational suspension (founder decision 2026-10-18, the 2026-10-19
- * cycle package). Every assertion here is about a RULE, never about the state
- * of the committed data files (5.478): the weekly run rewrites those, and a
- * test that reads them becomes a release gate on whatever Monday produces.
+ * The ETF-01 pause switch (lib/etf-suspension.mjs). It is off since plan MP-12 and stays the
+ * rollback, so every rule below is proven with the switch turned on through the route's own
+ * parameter. Rules only, never the committed data (5.478).
  *
- * What is locked:
- *   1. ETF-01 is UNAVAILABLE/suspended through every route, and 0 points.
- *   2. Nothing in the data can lift it: not a healthy flow window, not a new
- *      snapshot, not the manual fallback.
- *   3. Weights, bands and the 14-point scale are untouched (no renormalisation).
- *   4. The panel says why, never "scored from the trailing 4 weekly flows", and
- *      the headline confidence is capped at MODERATE by the suspension while
- *      every route to LOW survives, identically at build and at read time.
- *   5. No locale can silently fall back to the warm-up sentence.
- *   6. The opener separates the data effect from what the other signals did,
- *      and assumes no particular size of change.
+ *   1. While on, ETF-01 is UNAVAILABLE/suspended and worth 0 points, whatever the data say.
+ *   2. Weights, bands and the 14-point scale are untouched (no renormalisation).
+ *   3. The panel says why, and the pause alone caps confidence at MODERATE.
+ *   4. A pause is dated to itself: never to an earlier pause.
+ *   5. The opener separates the data effect from what the other signals did, both when a pause
+ *      starts and when it ends.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -24,10 +18,9 @@ import {
   suspendedEtfSignal,
   isSuspendedEtf,
 } from '../../../../scripts/market-refresh/lib/etf-suspension.mjs';
-import {
-  resolveEtfSignals,
-  evaluateEtf01FromFlows,
-} from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
+import { resolveEtfSignals } from '../../../../scripts/market-refresh/lib/market-sources.mjs';
+import { toEtfWeekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
+import { simulatedSummary } from '../../../../scripts/market-refresh/simulate-next-week.mjs';
 import { archiveSignals } from '../../../../scripts/market-refresh/lib/archive.mjs';
 import { scoreSignals } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 import { deriveDataStatus } from '../../../../scripts/market-refresh/lib/data-status.mjs';
@@ -36,6 +29,7 @@ import { planWeeklyOpener } from '../../../../scripts/market-refresh/lib/weekly-
 import { cycleCoverage } from '../../../../scripts/market-refresh/lib/coverage.mjs';
 import { groupSummary } from '../../../../scripts/market-refresh/lib/group-summaries.mjs';
 import { applyReadTimeFreshness } from '../../analytics-sdk/freshness';
+import { ETF_FLOW_SOURCE_ID } from '../../market/constants';
 import { coverageNotes } from '../../market/presentationState';
 import type { DataStatus } from '../../analytics-sdk/types';
 
@@ -43,72 +37,29 @@ const TPL_DIR = join(__dirname, '../../../../scripts/market-refresh/templates');
 const tpl = (f: string) => JSON.parse(readFileSync(join(TPL_DIR, f), 'utf8'));
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 
-type Fund = { shares: number; price: number; lastUpdated: string | null };
-const fund = (shares: number): Fund => ({ shares, price: 40, lastUpdated: null });
-/** Weekly snapshots with IBIT stepping by `steps` (millions): a HEALTHY, gap-free
- *  ledger that the pre-suspension rule would score ACTIVE (≥3 of 4 positive). */
-function healthyLedger(extraWeeks = 0) {
-  const anchors = ['2026-09-04', '2026-09-11', '2026-09-18', '2026-09-25', '2026-10-02'];
-  for (let i = 1; i <= extraWeeks; i += 1) {
-    const d = new Date(`${anchors[anchors.length - 1]}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + 7);
-    anchors.push(d.toISOString().slice(0, 10));
-  }
-  let shares = 1000e6;
-  return anchors.map((anchor) => {
-    shares += 5e6;
-    return { anchor, funds: { IBIT: fund(shares) } };
-  });
-}
-const AT = new Date('2026-10-19T08:00:00Z');
+const AT = new Date('2026-10-20T08:00:00Z');
+const ON = { active: true };
+const healthy = toEtfWeekly(simulatedSummary('positive', AT.getTime()), 'a'.repeat(40));
 
 describe('ETF-01 suspension — the engine route', () => {
-  it('should be active, with a decision date, a first cycle, a reason and an end condition', () => {
-    expect(ETF01_SUSPENSION.active).toBe(true);
-    expect(ETF01_SUSPENSION.decidedOn).toBe('2026-10-18');
-    expect(ETF01_SUSPENSION.firstCycle).toBe('2026-10-19');
-    expect(ETF01_SUSPENSION.reason.length).toBeGreaterThan(20);
-    expect(ETF01_SUSPENSION.endCondition).toMatch(/explicit/i);
+  it('should be off by a dated decision', () => {
+    expect(ETF01_SUSPENSION).toEqual({ active: false, decidedOn: '2026-12-22' });
+    expect(resolveEtfSignals(healthy, AT)[0].state).toBe('ACTIVE');
   });
 
-  it('should score UNAVAILABLE/suspended even when the flow rule alone would say ACTIVE', () => {
-    const ledger = healthyLedger();
-    // Control: without the suspension this ledger is a clean ACTIVE.
-    expect(evaluateEtf01FromFlows(ledger, AT).state).toBe('ACTIVE');
-    const [sig] = resolveEtfSignals({ snapshots: ledger, manual: null }, AT);
-    expect(sig.state).toBe('UNAVAILABLE');
-    expect(sig.values.variant).toBe('suspended');
-    expect(isSuspendedEtf(sig)).toBe(true);
-  });
-
-  it('should NOT be lifted by a successful collection (a new clean weekly snapshot)', () => {
-    for (const extra of [1, 2, 6]) {
-      const [sig] = resolveEtfSignals({ snapshots: healthyLedger(extra), manual: null }, AT);
-      expect(sig.state).toBe('UNAVAILABLE');
+  it('should score UNAVAILABLE/suspended while on, whatever the data say', () => {
+    for (const record of [healthy, null]) {
+      const [sig] = resolveEtfSignals(record, AT, ON);
+      expect(sig).toMatchObject({ state: 'UNAVAILABLE', anchor: null });
       expect(sig.values.variant).toBe('suspended');
-      expect(sig.values.snapshots).toBe(5 + extra);
+      expect(isSuspendedEtf(sig)).toBe(true);
     }
   });
 
-  it('should also override the manual fallback route (empty ledger + a valid manual ACTIVE)', () => {
-    const manual = {
-      state: 'ACTIVE',
-      positiveWeeks: 4,
-      expires: '2099-01-01',
-      updated: '2026-10-18',
-    };
-    const [sig] = resolveEtfSignals({ snapshots: [], manual }, AT);
-    expect(sig.state).toBe('UNAVAILABLE');
-    expect(sig.values.variant).toBe('suspended');
-    expect(sig.anchor).toBeNull();
-  });
-
-  it('should award 0 points through the archive seam and keep the variant and slots', () => {
-    const [rec] = archiveSignals([suspendedEtfSignal(healthyLedger())], { etfSnapshotCount: 5 });
-    expect(rec.points).toBe(0);
-    expect(rec.weight).toBe(2);
+  it('should award 0 points through the archive seam and keep the variant', () => {
+    const [rec] = archiveSignals([suspendedEtfSignal()]);
+    expect(rec).toMatchObject({ points: 0, weight: 2 });
     expect(rec.values.variant).toBe('suspended');
-    expect(rec.values.snapshots).toBe(5);
   });
 });
 
@@ -128,7 +79,7 @@ describe('ETF-01 suspension — the scale is unchanged', () => {
   it('should keep the 14-point bands: every other signal ACTIVE reaches 12, still Very Favorable', () => {
     const { score, band, groupTotals } = scoreSignals({
       ...others('ACTIVE'),
-      etf: [suspendedEtfSignal(healthyLedger())],
+      etf: [suspendedEtfSignal()],
     });
     expect(score).toBe(12);
     expect(groupTotals.institutional_demand).toBe(0);
@@ -141,7 +92,7 @@ describe('ETF-01 suspension — the scale is unchanged', () => {
       .map((s) => ({ ...s, state: 'INACTIVE' }))
       .slice(0, 2)
       .concat(base.rel[2]);
-    const { score, band } = scoreSignals({ ...base, etf: [suspendedEtfSignal(healthyLedger())] });
+    const { score, band } = scoreSignals({ ...base, etf: [suspendedEtfSignal()] });
     expect(score).toBe(10);
     expect(band?.code).toBe('CONSTRUCTIVE');
   });
@@ -163,52 +114,37 @@ describe('ETF-01 suspension — the data-status panel and confidence', () => {
       ],
     };
   }
-  const ledger = healthyLedger(2); // latest anchor 2026-10-16
-  const suspended = { ...suspendedEtfSignal(ledger) };
+  const suspended = suspendedEtfSignal();
+  const etfRow = (ds: { sources: { source: string }[] }) =>
+    ds.sources.find((x) => x.source === ETF_FLOW_SOURCE_ID) as DataStatus['sources'][number];
 
-  it('should report the ETF row UNAVAILABLE, say why, and never claim the signal is scored', () => {
-    const ds = deriveDataStatus(computed(suspended), ledger);
-    const row = ds.sources.find((s: { source: string }) => s.source.startsWith('Polygon'));
-    expect(row?.status).toBe('UNAVAILABLE');
-    expect(row?.message).toContain('is suspended');
-    expect(row?.message).toContain('does not reactivate');
-    expect(row?.message).not.toMatch(/scored from the trailing/);
-    expect(row?.message).not.toContain('doc 02');
+  it('should report the ETF row UNAVAILABLE, say why, and date nothing', () => {
+    const row = etfRow(deriveDataStatus(computed(suspended)));
+    expect(row).toMatchObject({ status: 'UNAVAILABLE', reference_week_end: null });
+    expect(row.stale_after).toBeNull();
+    expect(row.message).toContain('is paused');
   });
 
-  it('should cap the headline at MODERATE when the suspension is the only issue', () => {
-    const ds = deriveDataStatus(computed(suspended), ledger);
+  it('should cap the headline at MODERATE when the pause is the only issue, at both times', () => {
+    const ds = deriveDataStatus(computed(suspended)) as unknown as DataStatus;
     expect(ds.unavailable_sources).toHaveLength(1);
     expect(ds.overall_confidence).toBe('MODERATE');
+    const read = applyReadTimeFreshness(ds, new Date(computedAt));
+    expect(read.overall_confidence).toBe('MODERATE');
+    expect(etfRow(read).status).toBe('UNAVAILABLE');
   });
 
-  it('should still reach LOW when a source is past its stale_after (build time)', () => {
-    const late = { ...computed(suspended), computed_at: '2026-11-20T15:00:00Z' };
-    expect(deriveDataStatus(late, ledger).overall_confidence).toBe('LOW');
-  });
-
-  it('should agree at read time: MODERATE at computed_at, LOW once stale, LOW with a second UNAVAILABLE', () => {
-    const ds = deriveDataStatus(computed(suspended), ledger) as unknown as DataStatus;
-    expect(applyReadTimeFreshness(ds, new Date(computedAt)).overall_confidence).toBe('MODERATE');
-    expect(applyReadTimeFreshness(ds, new Date('2026-12-15T00:00:00Z')).overall_confidence).toBe(
-      'LOW'
-    );
+  it('should still reach LOW with a second unavailable source', () => {
+    const ds = deriveDataStatus(computed(suspended)) as unknown as DataStatus;
     const second: DataStatus = {
       ...ds,
-      sources: ds.sources.map((s, i) => (i === 0 ? { ...s, status: 'UNAVAILABLE' } : s)),
+      sources: ds.sources.map((x, i) => (i === 0 ? { ...x, status: 'UNAVAILABLE' } : x)),
     };
     expect(applyReadTimeFreshness(second, new Date(computedAt)).overall_confidence).toBe('LOW');
   });
-
-  it('should never promote the suspended row back to FRESH at read time', () => {
-    const ds = deriveDataStatus(computed(suspended), ledger) as unknown as DataStatus;
-    const read = applyReadTimeFreshness(ds, new Date('2026-10-20T00:00:00Z'));
-    const row = read.sources.find((s) => s.source.startsWith('Polygon'));
-    expect(row?.status).toBe('UNAVAILABLE');
-  });
 });
 
-describe('ETF-01 suspension — every locale exists and none falls back to warm-up', () => {
+describe('ETF-01 suspension — every locale exists and none falls back', () => {
   const signals = tpl('signal-sentences.json');
   const groups = tpl('group-summaries.json');
   const openers = tpl('weekly-openers.json');
@@ -219,6 +155,8 @@ describe('ETF-01 suspension — every locale exists and none falls back to warm-
     for (const key of [
       'suspensionStart',
       'suspensionStartNoPoints',
+      'pauseEnd',
+      'pauseEndNoPoints',
       'othersHeld',
       'othersUp',
       'othersDown',
@@ -228,7 +166,7 @@ describe('ETF-01 suspension — every locale exists and none falls back to warm-
   });
 
   it.each(LOCALES)(
-    'should select the suspended sentence in %s, never the warm-up one',
+    'should select the suspended sentence in %s, never the default one',
     (locale) => {
       const set = signals['ETF-01'].UNAVAILABLE;
       const chosen = selectSignalTemplate(set, 'suspended', locale, 'test');
@@ -255,7 +193,7 @@ describe('ETF-01 suspension — every locale exists and none falls back to warm-
 
   it('should pick the suspended group summary and throw when its locale is missing', () => {
     const ctx = {
-      byId: { 'ETF-01': suspendedEtfSignal(healthyLedger()) },
+      byId: { 'ETF-01': suspendedEtfSignal() },
       groupTotals: { institutional_demand: 0 },
       groupTpl: groups,
       signalLabels: {},
@@ -331,6 +269,30 @@ describe('ETF-01 suspension — the weekly opener separates data from market', (
     expect(parts).toEqual([{ key: 'moveDown', slots: { score: 9, prior: 10 } }]);
   });
 
+  it.each([
+    [2, 5, 3, 'pauseEnd', 'othersHeld'],
+    [2, 6, 3, 'pauseEnd', 'othersUp'],
+    [2, 4, 3, 'pauseEnd', 'othersDown'],
+    [0, 3, 3, 'pauseEndNoPoints', 'othersHeld'],
+    [0, 2, 3, 'pauseEndNoPoints', 'othersDown'],
+  ])(
+    'should tell a return worth %i (now %i, before %i) as ours, then what the others did',
+    (points, score, prior, start, others) => {
+      const parts = planWeeklyOpener({
+        prior: { score: prior, regime_code: 'DEFENSIVE' },
+        score,
+        regimeCode: 'NEUTRAL_MIXED',
+        currentEtf: { id: 'ETF-01', state: points ? 'ACTIVE' : 'INACTIVE', points, values: {} },
+        priorEtf: susp,
+        etfReturns: true,
+      });
+      expect(parts).toEqual([
+        { key: start, slots: { points } },
+        { key: others, slots: { score: score - points, prior } },
+      ]);
+    }
+  );
+
   it('should produce nothing when there is no prior snapshot', () => {
     expect(
       planWeeklyOpener({
@@ -351,7 +313,10 @@ describe('ETF-01 suspension — coverage record', () => {
   const active = { id: 'ETF-01', state: 'ACTIVE', values: {} };
 
   it('should be empty when ETF-01 is not suspended', () => {
-    expect(cycleCoverage([active], '', '2026-10-19T15:00:00Z')).toEqual({ suspended: [] });
+    expect(cycleCoverage([active], '', '2026-10-19T15:00:00Z')).toEqual({
+      suspended: [],
+      past_pauses: [],
+    });
   });
 
   it('should date the suspension to the first archived run day that applied it', () => {
@@ -361,13 +326,67 @@ describe('ETF-01 suspension — coverage record', () => {
       line('2026-10-26T15:00:00Z', susp),
     ].join('\n');
     const cov = cycleCoverage([{ ...susp, weight: 2 }], archive, '2026-10-26T15:00:00Z');
-    expect(cov).toEqual({ suspended: [{ signal_id: 'ETF-01', points: 2, since: '2026-10-19' }] });
+    expect(cov).toEqual({
+      suspended: [{ signal_id: 'ETF-01', points: 2, since: '2026-10-19' }],
+      past_pauses: [],
+    });
   });
 
   it('should count the current run even when its archive line was skipped', () => {
     const archive = line('2026-10-12T15:00:00Z', active);
     const cov = cycleCoverage([{ ...susp, weight: 2 }], archive, '2026-10-20T09:00:00Z');
     expect(cov.suspended[0].since).toBe('2026-10-20');
+  });
+
+  const inactive = { id: 'ETF-01', state: 'INACTIVE', values: {} };
+  const noReading = { id: 'ETF-01', state: 'UNAVAILABLE', values: { variant: 'unread' } };
+  const pausedRuns = [
+    line('2026-10-12T15:00:00Z', active),
+    line('2026-10-19T15:00:00Z', susp),
+    line('2026-12-16T15:00:00Z', susp),
+  ].join('\n');
+  const first = { signal_id: 'ETF-01', since: '2026-10-19', until: '2026-12-16' };
+
+  it('should name the return on the first run with a reading, and keep the pause after it', () => {
+    const cov = cycleCoverage([inactive], pausedRuns, '2026-12-22T09:00:00Z');
+    expect(cov).toEqual({
+      suspended: [],
+      past_pauses: [{ ...first, returned_on: '2026-12-22' }],
+    });
+    const later = `${pausedRuns}\n${line('2026-12-22T09:00:00Z', inactive)}`;
+    expect(cycleCoverage([active], later, '2026-12-29T09:00:00Z').past_pauses).toEqual([
+      { ...first, returned_on: '2026-12-22' },
+    ]);
+  });
+
+  it('should follow the LAST run of a day, so a correction replaces what the day said', () => {
+    const corrected = [
+      pausedRuns,
+      line('2026-12-22T09:00:00Z', susp),
+      line('2026-12-22T09:00:00Z', inactive),
+    ].join('\n');
+    expect(cycleCoverage([inactive], corrected, '2026-12-29T09:00:00Z').past_pauses).toEqual([
+      { ...first, returned_on: '2026-12-22' },
+    ]);
+  });
+
+  it('should announce no return on a run without a reading: the gap goes on', () => {
+    const cov = cycleCoverage([noReading], pausedRuns, '2026-12-22T09:00:00Z');
+    expect(cov.past_pauses).toEqual([
+      { signal_id: 'ETF-01', since: '2026-10-19', until: '2026-12-22', returned_on: null },
+    ]);
+  });
+
+  it('should date a new pause to itself, never to the earlier one', () => {
+    const later = `${pausedRuns}\n${line('2026-12-22T09:00:00Z', inactive)}`;
+    const cov = cycleCoverage([{ ...susp, weight: 2 }], later, '2027-01-05T09:00:00Z');
+    expect(cov.suspended[0].since).toBe('2027-01-05');
+    expect(cov.past_pauses).toEqual([{ ...first, returned_on: '2026-12-22' }]);
+  });
+
+  it('should drop a pause that ended before the chart begins', () => {
+    const cov = cycleCoverage([active], pausedRuns, '2026-12-22T09:00:00Z', '2026-12-20');
+    expect(cov.past_pauses).toEqual([]);
   });
 });
 
@@ -435,7 +454,7 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
     return scoreSignals({ btc: pick('BTC-'), macro: pick('MAC-'), rel: pick('REL-'), etf: [etf] });
   };
   const activeEtf: Sig = { id: 'ETF-01', state: 'ACTIVE', weight: 2, values: {} };
-  const suspended = suspendedEtfSignal(healthyLedger());
+  const suspended = suspendedEtfSignal();
   // 12/14 before: everything ACTIVE except MAC-01 and MAC-02, ETF-01 ACTIVE.
   const before: Record<string, string> = {
     'BTC-01': 'ACTIVE',
@@ -489,6 +508,7 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
         const { chart } = coverageNotes(coverage, 14, locale, {
           score: d.coverageNote,
           chart: d.chartCoverageNote,
+          pause: d.chartPauseNote,
         });
         expect(chart).not.toMatch(ALL_ATTRIBUTED_TO_DATA[locale]);
         expect(chart).not.toMatch(/\{\w+\}/);

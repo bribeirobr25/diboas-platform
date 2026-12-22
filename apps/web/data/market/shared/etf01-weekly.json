@@ -1,0 +1,36 @@
+{
+  "_comment": "Weekly ETF-01 input: aggregate estimated net flows, never per fund. Written ONLY by scripts/market-data/publish-etf-weekly.mjs from the market data store; do not hand-edit.",
+  "schema": 1,
+  "reference_week_end": "2026-12-18",
+  "cutoff": "2026-12-22T07:37:26.971Z",
+  "provider": "cryptoetf",
+  "state": "INACTIVE",
+  "reason": null,
+  "positives": 1,
+  "cross_check": "unavailable",
+  "hold_for_review": false,
+  "weeks": [
+    {
+      "friday": "2026-11-27",
+      "sessions": 4,
+      "net_usd": -1643100000
+    },
+    {
+      "friday": "2026-12-04",
+      "sessions": 5,
+      "net_usd": -1799000000
+    },
+    {
+      "friday": "2026-12-11",
+      "sessions": 5,
+      "net_usd": 570900000
+    },
+    {
+      "friday": "2026-12-18",
+      "sessions": 5,
+      "net_usd": -902300000
+    }
+  ],
+  "universe_version": "2026-10-20.1",
+  "store_commit": "2db0d2bca11e4c2162b05019beff96c1efd628d2"
+}

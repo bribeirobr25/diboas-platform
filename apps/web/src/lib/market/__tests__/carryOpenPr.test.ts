@@ -134,7 +134,6 @@ describe('CARRY-PR-1 prepare — what the run starts from', { timeout: TIMEOUT_M
     const res = prepare({ cwd: runner, openPrs: [pr(head)] });
     expect(res).toMatchObject({ decision: 'carry', prNumber: 751, prHead: head, startHead: head });
     expect(res.carriedRuns).toEqual(['2026-10-26']);
-    expect(res.carriedEtf).toEqual(['2026-10-23']);
     expect(read(runner, ARCHIVE)).toBe(run('2026-10-19') + run('2026-10-26'));
     expect(read(runner, LEDGER)).toBe(etf('2026-10-16') + etf('2026-10-23'));
     expect(read(runner, REGIME)).toContain('founder memo for 10-26');
@@ -450,11 +449,9 @@ describe('CARRY-PR-1 PR body and command line', { timeout: TIMEOUT_MS }, () => {
       prNumber: 751,
       prHead: 'abcdef1234',
       carriedRuns: ['2026-10-26'],
-      carriedEtf: ['2026-10-23'],
     });
     expect(note).toContain('carries an unmerged week (PR #751)');
     expect(note).toContain('Run days carried from it: 2026-10-26');
-    expect(note).toContain('ETF-01 snapshot weeks carried from it: 2026-10-23');
     expect(note).toContain('rewrite them for this week');
   });
 
@@ -474,7 +471,6 @@ describe('CARRY-PR-1 PR body and command line', { timeout: TIMEOUT_MS }, () => {
       prNumber: 1,
       prHead: 'x',
       carriedRuns: null,
-      carriedEtf: null,
     });
     expect(note).toContain('could not be listed');
     expect(note).not.toContain(': none');
@@ -523,6 +519,5 @@ describe('CARRY-PR-1 PR body and command line', { timeout: TIMEOUT_MS }, () => {
     }
     expect(code).toBe(1);
     expect(stdout).toContain('::error::Refusing to publish');
-    expect(stdout).toContain('kept as the run artifact');
   });
 });

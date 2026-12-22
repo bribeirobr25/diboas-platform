@@ -54,10 +54,10 @@
   },
   "institutional_demand": {
     "weak": {
-      "en": "The big Bitcoin funds are not bringing in money steadily: their flows (ETF flows) are missing, or were not positive in enough of the weeks we look at ({points} of {max} points).",
-      "pt-BR": "Os grandes fundos de Bitcoin não estão trazendo dinheiro de forma constante: os seus fluxos (fluxos de ETF) estão ausentes ou não foram positivos em semanas suficientes entre as que olhamos ({points} de {max} pontos).",
-      "es": "Los grandes fondos de Bitcoin no están atrayendo dinero de forma constante: sus flujos (flujos de ETF) faltan o no fueron positivos en suficientes de las semanas que miramos ({points} de {max} puntos).",
-      "de": "Die großen Bitcoin-Fonds ziehen nicht beständig Geld an: Ihre Zuflüsse (ETF-Zuflüsse) fehlen oder waren in zu wenigen der betrachteten Wochen positiv ({points} von {max} Punkten)."
+      "en": "The big Bitcoin funds are not bringing in money steadily: more money went in than came out in too few of the last weeks ({points} of {max} points).",
+      "pt-BR": "Os grandes fundos de Bitcoin não estão trazendo dinheiro de forma constante: entrou mais dinheiro do que saiu em poucas das últimas semanas ({points} de {max} pontos).",
+      "es": "Los grandes fondos de Bitcoin no están atrayendo dinero de forma constante: entró más dinero del que salió en muy pocas de las últimas semanas ({points} de {max} puntos).",
+      "de": "Die großen Bitcoin-Fonds ziehen nicht beständig Geld an: In zu wenigen der letzten Wochen floss mehr hinein als heraus ({points} von {max} Punkten)."
     },
     "mixed": {
       "en": "The big Bitcoin funds are bringing in money only in part: more money went in than came out in some weeks, but not in enough of them for the full score ({points} of {max} points).",

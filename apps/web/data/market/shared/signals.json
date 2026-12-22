@@ -223,14 +223,14 @@
         "es": "Demanda institucional",
         "de": "Institutionelle Nachfrage"
       },
-      "status": "UNAVAILABLE",
+      "status": "WEAK",
       "points_awarded": 0,
       "max_points": 2,
       "summary": {
-        "en": "Money going into and out of the big Bitcoin funds (ETF flows) is not scored while we have that measure paused, because its data cannot be checked week by week. The reading is missing, not weak (0 of 2 points).",
-        "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não entra na nota enquanto esse medidor está pausado, porque os seus dados não podem ser conferidos semana a semana. A leitura está faltando, não está fraca (0 de 2 pontos).",
-        "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no entra en la puntuación mientras ese indicador esté pausado, porque sus datos no pueden comprobarse semana a semana. La lectura falta, no es débil (0 de 2 puntos).",
-        "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, weil sich ihre Daten nicht Woche für Woche prüfen lassen. Die Messung fehlt, sie ist nicht schwach (0 von 2 Punkten)."
+        "en": "The big Bitcoin funds are not bringing in money steadily: more money went in than came out in too few of the last weeks (0 of 2 points).",
+        "pt-BR": "Os grandes fundos de Bitcoin não estão trazendo dinheiro de forma constante: entrou mais dinheiro do que saiu em poucas das últimas semanas (0 de 2 pontos).",
+        "es": "Los grandes fondos de Bitcoin no están atrayendo dinero de forma constante: entró más dinero del que salió en muy pocas de las últimas semanas (0 de 2 puntos).",
+        "de": "Die großen Bitcoin-Fonds ziehen nicht beständig Geld an: In zu wenigen der letzten Wochen floss mehr hinein als heraus (0 von 2 Punkten)."
       },
       "signals": [
         {
@@ -241,14 +241,14 @@
             "es": "Flujos positivos hacia ETFs",
             "de": "Positive ETF-Zuflüsse"
           },
-          "state": "UNAVAILABLE",
+          "state": "INACTIVE",
           "points_awarded": 0,
           "max_points": 2,
           "summary": {
-            "en": "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows): the share counts we can get cannot be checked week by week, so it adds no points. That is a gap in our data, not a sign that money is leaving or that demand is weaker.",
-            "pt-BR": "Pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF): as contagens de cotas que conseguimos não podem ser conferidas semana a semana, então ele não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo ou de que a procura está mais fraca.",
-            "es": "Hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF): los recuentos de participaciones que podemos obtener no pueden comprobarse semana a semana, así que no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo ni de que la demanda sea menor.",
-            "de": "Wir haben die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse): Die Anteilszählungen, die wir bekommen, lassen sich nicht Woche für Woche prüfen, deshalb bringt sie keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt oder die Nachfrage schwächer ist."
+            "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in only 1 of the last 4 full weeks. It takes at least 3, so this adds nothing to the score.",
+            "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em apenas 1 das últimas 4 semanas completas. São necessárias pelo menos 3, por isso não soma nada à nota.",
+            "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en solo 1 de las últimas 4 semanas completas. Hacen falta al menos 3, así que no suma nada a la puntuación.",
+            "de": "Nur in 1 der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z"
         }

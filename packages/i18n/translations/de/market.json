@@ -19,7 +19,7 @@
     },
     "lowReason": {
       "lead": "Warum die Konfidenz niedrig ist:",
-      "etf": "Für die Kennzahl, die das Geld verfolgt, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), gibt es seit dem {date} keine vollständige Woche an Daten. Wir haben sie pausiert: Sie zählt null Punkte und verändert den Wert selbst also nicht.",
+      "etf": "Uns fehlen vollständige, feststehende Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse). Bis wir sie haben, zählt diese Kennzahl null Punkte.",
       "staleOne": "{sources} wurde nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "staleOther": "{sources} wurden nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "unavailable": "{count} unserer Datenquellen antworten gerade nicht, diese Einschätzung schaut also auf weniger Kennzahlen als sonst."
@@ -58,6 +58,7 @@
     "memoToggle": "Das vollständige Wochen-Memo lesen",
     "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
     "chartCoverageNote": "Ab dem {date} lassen die Werte die pausierte Fonds-Kennzahl weg. Eine Änderung an dieser Stelle kann zwei Dinge mischen: den Wegfall ihrer Punkte und Bewegungen der übrigen Kennzahlen.",
+    "chartPauseNote": "Vom {since} bis zum {date} lassen die Werte die Fonds-Kennzahl weg, die pausiert war. Eine Änderung an beiden Enden kann zwei Dinge mischen: den Wegfall oder die Rückkehr dieser Kennzahl und Bewegungen der übrigen.",
     "dataSource": "Alle Daten stammen von diBoaS Analytics."
   },
   "cta": {

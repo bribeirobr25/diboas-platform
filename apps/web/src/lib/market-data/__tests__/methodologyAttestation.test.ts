@@ -41,6 +41,7 @@ import {
 } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 import { evaluateEtf01FromFlows } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
 import { suspendedEtfSignal } from '../../../../scripts/market-refresh/lib/etf-suspension.mjs';
+import { evaluateEtf01Weekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
 import { MAX_BY_GROUP } from '../../../../scripts/market-refresh/lib/group-summaries.mjs';
 
 /** doc 02 §8 — the eleven signals and what each is worth. Sums to 14. */
@@ -276,8 +277,9 @@ describe('every ETF-01 route emits the ratified weight', () => {
     expect(evaluateEtf01FromFlows(ledger, at).weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
   });
 
-  it('should weight the suspended and manual records at the ratified value', () => {
-    expect(suspendedEtfSignal([]).weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
+  it('should weight the suspended, no-reading and manual records at the ratified value', () => {
+    expect(evaluateEtf01Weekly(null, at).weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
+    expect(suspendedEtfSignal().weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
     expect(evaluateEtfManual(null, at)[0].weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
   });
 

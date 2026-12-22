@@ -89,6 +89,28 @@ describe('scored cards', () => {
     expect(later.direction).toBe('down');
   });
 
+  it('should omit direction on the run a pause ends (points can appear without a market move)', () => {
+    const at = (returned_on: string | null, ...scores: number[]) =>
+      umbrellaCardModel(
+        bitcoin,
+        scoredData({
+          regime: {
+            regime_code: 'NEUTRAL_MIXED',
+            coverage: {
+              suspended: [],
+              past_pauses: [
+                { signal_id: 'ETF-01', since: '2026-07-01', until: '2026-08-01', returned_on },
+              ],
+            },
+          } as unknown as AnalyticsInitialData['regime'],
+          historical: snaps(...scores) as AnalyticsInitialData['historical'],
+        })
+      ).direction;
+    expect(at('2026-08-02', 10, 12)).toBeUndefined();
+    expect(at('2026-08-02', 10, 12, 13)).toBe('up');
+    expect(at(null, 10, 12)).toBe('up'); // no reading yet: like is compared with like
+  });
+
   it('should omit direction with fewer than two real snapshots or a synthetic seed', () => {
     const one = umbrellaCardModel(
       bitcoin,

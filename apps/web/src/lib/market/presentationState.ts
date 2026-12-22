@@ -145,14 +145,17 @@ export function conditionWordSuffix(state: string | undefined): ConditionWordSuf
 export interface CoverageNoteTemplates {
   score: string;
   chart: string;
+  /** A pause that ended, `{since}` to `{date}` (plan MP-12). */
+  pause: string;
 }
 
 /**
  * @param coverage  regime.coverage (absent on cycles that predate the field)
  * @param maxScore  regime.max_score
  * @param locale    BCP-47 locale for the date
- * @param templates the two translated sentences, with {points} {max} {date}
- * @returns both sentences filled, or nulls when nothing is suspended
+ * @param templates the translated sentences, with {points} {max} {since} {date}
+ * @returns the score note while the measure is paused, the chart note for that pause and any
+ *   earlier one the chart still shows; null where there is nothing to say
  */
 export function coverageNotes(
   coverage: RegimeCoverage | undefined,
@@ -163,16 +166,20 @@ export function coverageNotes(
   // The two sentences name the ETF flow indicator, so they are only ever
   // filled from ETF-01's entry; another signal's suspension must not borrow
   // them (2026-10-18 compliance pass: this read `suspended[0]`).
+  const formatter = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+  const longDate = (day: string) => formatter.format(new Date(`${day}T00:00:00Z`));
   const entry = coverage?.suspended?.find((e) => e.signal_id === 'ETF-01');
-  if (!entry) return { score: null, chart: null };
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${entry.since}T00:00:00Z`)
-  );
+  const chart = (coverage?.past_pauses ?? [])
+    .filter((p) => p.signal_id === 'ETF-01')
+    .map((p) =>
+      templates.pause.replace('{since}', longDate(p.since)).replace('{date}', longDate(p.until))
+    );
+  if (entry) chart.push(templates.chart.replace('{date}', longDate(entry.since)));
   return {
-    score: templates.score
-      .replace('{points}', String(entry.points))
-      .replace('{max}', String(maxScore)),
-    chart: templates.chart.replace('{date}', date),
+    score: entry
+      ? templates.score.replace('{points}', String(entry.points)).replace('{max}', String(maxScore))
+      : null,
+    chart: chart.length ? chart.join(' ') : null,
   };
 }
 
@@ -180,7 +187,7 @@ export function coverageNotes(
 export interface LowConfidenceTemplates {
   /** "Why confidence is low:" */
   lead: string;
-  /** The suspended ETF data past its limit; `{date}` = its latest complete weekly record. */
+  /** The ETF source without a complete, settled history. */
   etf: string;
   /** One other source past its limit; `{sources}` = its name. */
   staleOne: string;
@@ -195,9 +202,7 @@ export interface LowConfidenceTemplates {
  * stale sources, unavailable sources, in that order), or null when confidence
  * is not LOW. Built only from `low_confidence_causes`, which the read-time
  * check writes at the same instant and by the same rule as the badge, so the
- * badge and its reason cannot disagree. A date comes from the source's own
- * `last_updated_at` (the latest complete record), never from a collection
- * attempt.
+ * badge and its reason cannot disagree.
  */
 export function lowConfidenceReason(
   status: DataStatus | null | undefined,
@@ -208,16 +213,8 @@ export function lowConfidenceReason(
   const causes = status?.overall_confidence === 'LOW' ? status.low_confidence_causes : undefined;
   if (!causes) return null;
   const sentences: string[] = [];
-  if (causes.past_stale.includes(ETF_FLOW_SOURCE_ID)) {
-    const updated = status?.sources.find((s) => s.source === ETF_FLOW_SOURCE_ID)?.last_updated_at;
-    if (updated) {
-      const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-        new Date(updated)
-      );
-      sentences.push(templates.etf.replace('{date}', date));
-    }
-  }
-  const others = causes.past_stale.filter((id) => id !== ETF_FLOW_SOURCE_ID).map(sourceLabel);
+  if (causes.insufficient?.includes(ETF_FLOW_SOURCE_ID)) sentences.push(templates.etf);
+  const others = causes.past_stale.map(sourceLabel);
   if (others.length) {
     const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(others);
     sentences.push(

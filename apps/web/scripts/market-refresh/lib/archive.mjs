@@ -23,7 +23,6 @@
  * reaches every writer at once, which is the whole point.
  */
 
-import { WARMUP_SNAPSHOTS } from './regime-engine.mjs';
 import { readJsonlTolerant } from './jsonl.mjs';
 
 /**
@@ -32,9 +31,8 @@ import { readJsonlTolerant } from './jsonl.mjs';
  * archive and the machine-truth file from drifting apart.
  *
  * @param {Array} signals — raw engine output (evaluate* results, concatenated)
- * @param {{etfSnapshotCount?: number}} io — ledger depth, for the ETF warm-up case
  */
-export function archiveSignals(signals, { etfSnapshotCount = 0 } = {}) {
+export function archiveSignals(signals) {
   return signals.map(
     ({ id, state, weight, detail, values = null, anchor = null, anchorKind = null }) => ({
       id,
@@ -43,21 +41,8 @@ export function archiveSignals(signals, { etfSnapshotCount = 0 } = {}) {
       points: state === 'ACTIVE' ? weight : 0,
       detail,
       // Structured values feed the Stage-4 template generator (never re-parsed
-      // from `detail`). An ETF UNAVAILABLE record may carry no engine values, so
-      // the warm-up slots its sentence templates reference are injected here —
-      // without them `renderTemplate` throws (5.133).
-      //
-      // 5.476 (2026-09-29): the slots are a FLOOR, merged UNDER the engine's own
-      // values, never a replacement. The earlier version REPLACED them, which
-      // dropped `variant: 'gapped'` and `gapDays` from the missing-week branch —
-      // so a gap week would have published the WARM-UP sentence ("10 of 5 weekly
-      // snapshots recorded") in four locales. It never shipped only because a
-      // test blocked the 2026-09-28 run first; unblocking that run (5.463) would
-      // have exposed it.
-      values:
-        id === 'ETF-01' && state === 'UNAVAILABLE'
-          ? { snapshots: etfSnapshotCount, warmupTarget: WARMUP_SNAPSHOTS, ...(values ?? {}) }
-          : values,
+      // from `detail`), exactly as the engine produced them.
+      values,
       anchor,
       anchorKind,
     })
@@ -88,6 +73,7 @@ export function archiveSignals(signals, { etfSnapshotCount = 0 } = {}) {
  * @property {string|null} anchor_warning
  * @property {object|null} [btc_append]
  * @property {ArchiveSignal[]} signals
+ * @property {{corrected_at: string, what: string}|null} [correction] — absent on older lines
  */
 
 /**
@@ -193,6 +179,7 @@ export function archiveLine({
   anchorWarning,
   btcAppend = null,
   signals,
+  correction = null,
 }) {
   return {
     run_at: runAt,
@@ -203,5 +190,7 @@ export function archiveLine({
     anchor_warning: anchorWarning,
     btc_append: btcAppend,
     signals,
+    // Set only by a correction of an earlier run of the same day (`run.mjs --correct-etf`).
+    correction,
   };
 }

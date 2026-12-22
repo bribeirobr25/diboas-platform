@@ -40,8 +40,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDirectInvocation } from '../market-refresh/lib/invocation.mjs';
 import { MAX_SCORE } from '../market-refresh/lib/regime-engine.mjs';
-import { readSnapshots } from '../market-refresh/lib/etf-flows.mjs';
-import { ledgerCoverage } from '../market-refresh/lib/etf-coverage.mjs';
+import { readEtfWeekly } from '../market-refresh/lib/etf-weekly.mjs';
 import { archiveSignals, archiveLine } from '../market-refresh/lib/archive.mjs';
 import { appendJsonlLine } from '../market-refresh/lib/jsonl.mjs';
 import {
@@ -55,7 +54,6 @@ import { REPO_ROOT, RUN_ARCHIVE_PATH, SHARED_DIR } from '../market-refresh/lib/p
 
 const REGIME_PATH = path.join(SHARED_DIR, 'regime.json');
 const ARCHIVE_PATH = RUN_ARCHIVE_PATH;
-const ETF_MANUAL_PATH = path.join(SHARED_DIR, 'etf01-manual.json');
 
 const TODAY = new Date();
 
@@ -66,9 +64,6 @@ async function main() {
   // the provenance ledger, data the pipeline would have refused.
   const sources = await fetchMarketSources();
   assertMarketSourcesQuality(sources, TODAY);
-  const etfManual = fs.existsSync(ETF_MANUAL_PATH)
-    ? JSON.parse(fs.readFileSync(ETF_MANUAL_PATH, 'utf8'))
-    : null;
   // 5.136 (audit 2026-08-24): ETF-01 goes through the SAME resolver the
   // pipeline uses (now inside evaluateMarketSignals). This CLI once called
   // evaluateEtfManual directly against an expired file and printed 8/14
@@ -77,8 +72,7 @@ async function main() {
   const { all, groupTotals, score, band, spreadDays, warning } = evaluateMarketSignals({
     sources,
     btcMonths: btcMonths(),
-    etfSnapshots: readSnapshots(),
-    etfManual,
+    etfWeekly: readEtfWeekly(),
     today: TODAY,
   });
 
@@ -136,7 +130,7 @@ async function main() {
       published,
       anchorSpreadDays: Number(spreadDays.toFixed(2)),
       anchorWarning: warning,
-      signals: archiveSignals(all, { etfSnapshotCount: ledgerCoverage(readSnapshots()).complete }),
+      signals: archiveSignals(all),
     });
     appendJsonlLine(ARCHIVE_PATH, JSON.stringify(line));
     console.log(`  Archived run → ${path.relative(REPO_ROOT, ARCHIVE_PATH)}`);

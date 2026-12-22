@@ -83,7 +83,11 @@ export function umbrellaCardModel(
       const startsHere = (data.regime?.coverage?.suspended ?? []).some(
         (s) => s.since === last.date.slice(0, 10)
       );
-      if (!startsHere) {
+      // MP-12: the same on the cycle it RETURNS, when points can appear without a market move.
+      const returnsHere = (data.regime?.coverage?.past_pauses ?? []).some(
+        (p) => p.returned_on === last.date.slice(0, 10)
+      );
+      if (!startsHere && !returnsHere) {
         direction = last.score > prev.score ? 'up' : last.score < prev.score ? 'down' : 'held';
       }
     }

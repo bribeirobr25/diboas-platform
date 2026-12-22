@@ -96,6 +96,30 @@ export function cli(box: ReturnType<typeof sandbox>, mode = 'ok', shares: number
   };
 }
 
+/** The public weekly ETF record, written out by hand: four full weeks to `friday`. */
+export function etfWeek(friday: string, nets = [1, 1, 1, 1]) {
+  const day = (offset: number) =>
+    new Date(Date.parse(`${friday}T00:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10);
+  const positives = nets.filter((n) => n > 0).length;
+  return {
+    _comment:
+      'Weekly ETF-01 input: aggregate estimated net flows, never per fund. Written ONLY by ' +
+      'scripts/market-data/publish-etf-weekly.mjs from the market data store; do not hand-edit.',
+    schema: 1,
+    reference_week_end: friday,
+    cutoff: `${day(4)}T05:00:00.000Z`,
+    provider: 'cryptoetf',
+    state: positives >= 3 ? 'ACTIVE' : 'INACTIVE',
+    reason: null,
+    positives,
+    cross_check: 'unavailable',
+    hold_for_review: false,
+    weeks: nets.map((net_usd, i) => ({ friday: day(7 * (i - 3)), sessions: 5, net_usd })),
+    universe_version: '2026-01-01.1',
+    store_commit: 'a'.repeat(40),
+  };
+}
+
 /** Fresh other sources, while the caller independently controls ETF evidence. */
 export function computed(at: string, etf: { id: string; anchor: string | null }) {
   const now = new Date(at);

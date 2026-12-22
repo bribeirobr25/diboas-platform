@@ -23,6 +23,7 @@ export const PAGE_KEYS: Record<string, readonly string[]> = {
     'dashboard.dataStatusLead',
     'dashboard.coverageNote',
     'dashboard.chartCoverageNote',
+    'dashboard.chartPauseNote',
     'dashboard.dataSource',
     'cta.headline',
     'cta.body',

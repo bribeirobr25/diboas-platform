@@ -62,7 +62,7 @@ describe('archiveSignals — the canonical per-signal record', () => {
   });
 
   it('should always carry points AND values — the two the CLI used to drop', () => {
-    for (const s of archiveSignals(RAW, { etfSnapshotCount: 3 })) {
+    for (const s of archiveSignals(RAW)) {
       expect(s, `${s.id} missing points`).toHaveProperty('points');
       expect(s, `${s.id} missing values`).toHaveProperty('values');
       expect(s.values, `${s.id} values must not be undefined`).not.toBeUndefined();
@@ -75,9 +75,9 @@ describe('archiveSignals — the canonical per-signal record', () => {
     expect(inactive.points).toBe(0); // INACTIVE
   });
 
-  it('should inject the warm-up slots the ETF UNAVAILABLE sentence needs (5.133)', () => {
-    const etf = archiveSignals(RAW, { etfSnapshotCount: 3 }).find((s) => s.id === 'ETF-01');
-    expect(etf!.values).toEqual({ snapshots: 3, warmupTarget: 5 });
+  it('should add nothing of its own to a signal without values', () => {
+    const etf = archiveSignals(RAW).find((s) => s.id === 'ETF-01');
+    expect(etf!.values).toBeNull();
   });
 
   it('should preserve the values the depth sentences read as `prior`', () => {

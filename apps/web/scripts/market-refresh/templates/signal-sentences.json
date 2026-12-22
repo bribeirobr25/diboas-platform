@@ -100,34 +100,54 @@
   },
   "ETF-01": {
     "ACTIVE": {
-      "en": "More money went into the big Bitcoin funds than came out (ETF flows, counted by the funds' number of shares) in {positives} of the last 4 weeks, so this adds two points to the score.",
-      "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, contados pelo número de cotas) em {positives} das últimas 4 semanas, por isso soma dois pontos à nota.",
-      "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, contados por su número de participaciones) en {positives} de las últimas 4 semanas, así que suma dos puntos a la puntuación.",
-      "de": "In {positives} der letzten 4 Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, gezählt an der Zahl ihrer Anteile); deshalb bringt das dem Wert zwei Punkte."
+      "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in {positives} of the last 4 full weeks, so this adds two points to the score.",
+      "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em {positives} das últimas 4 semanas completas, por isso soma dois pontos à nota.",
+      "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en {positives} de las últimas 4 semanas completas, así que suma dos puntos a la puntuación.",
+      "de": "In {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter); deshalb bringt das dem Wert zwei Punkte."
     },
     "INACTIVE": {
-      "en": "More money went into the big Bitcoin funds than came out (ETF flows, counted by the funds' number of shares) in only {positives} of the last 4 weeks, so this adds nothing to the score.",
-      "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, contados pelo número de cotas) em apenas {positives} das últimas 4 semanas, por isso não soma nada à nota.",
-      "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, contados por su número de participaciones) en solo {positives} de las últimas 4 semanas, así que no suma nada a la puntuación.",
-      "de": "Nur in {positives} der letzten 4 Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, gezählt an der Zahl ihrer Anteile); deshalb bringt das dem Wert keinen Punkt."
+      "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in only {positives} of the last 4 full weeks. It takes at least 3, so this adds nothing to the score.",
+      "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em apenas {positives} das últimas 4 semanas completas. São necessárias pelo menos 3, por isso não soma nada à nota.",
+      "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en solo {positives} de las últimas 4 semanas completas. Hacen falta al menos 3, así que no suma nada a la puntuación.",
+      "de": "Nur in {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt.",
+      "variants": {
+        "none": {
+          "en": "In none of the last 4 full weeks did more money go into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider). It takes at least 3, so this adds nothing to the score.",
+          "pt-BR": "Em nenhuma das últimas 4 semanas completas entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados). São necessárias pelo menos 3, por isso não soma nada à nota.",
+          "es": "En ninguna de las últimas 4 semanas completas entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos). Hacen falta al menos 3, así que no suma nada a la puntuación.",
+          "de": "In keiner der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
+        }
+      }
     },
     "UNAVAILABLE": {
-      "en": "We are building the record of money going into and out of the big Bitcoin funds (ETF flows): {snapshots} of the {warmupTarget} weekly share counts we need are in. Until four full weeks can be compared, this measure is not scored. No points either way.",
-      "pt-BR": "Estamos montando o registro do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF): já temos {snapshots} das {warmupTarget} contagens semanais de cotas de que precisamos. Até ser possível comparar quatro semanas completas, este medidor não entra na nota. Sem pontos em nenhuma direção.",
-      "es": "Estamos formando el registro del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF): ya tenemos {snapshots} de los {warmupTarget} recuentos semanales de participaciones que necesitamos. Hasta que se puedan comparar cuatro semanas completas, este indicador no entra en la puntuación. Sin puntos en ningún sentido.",
-      "de": "Wir bauen die Aufzeichnung des Geldes auf, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse): {snapshots} von {warmupTarget} wöchentlichen Anteilszählungen, die wir brauchen, liegen vor. Bis sich vier volle Wochen vergleichen lassen, zählt diese Kennzahl nicht zum Wert. So oder so keine Punkte.",
+      "en": "We could not read this week's figures for money going into and out of the big Bitcoin funds (ETF flows), so this measure adds no points. That is a gap in our data, not a sign that money is leaving.",
+      "pt-BR": "Não conseguimos ler os números desta semana do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então este medidor não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
+      "es": "No hemos podido leer las cifras de esta semana del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
+      "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt.",
       "variants": {
-        "gapped": {
-          "en": "A weekly share count is missing from our record of money going into and out of the big Bitcoin funds (ETF flows): {gapDays} days separate two readings in a row. Four full weeks cannot be compared, so this measure is left out of the score rather than counted as a week. It counts again once four unbroken weeks are on record. No points either way.",
-          "pt-BR": "Falta uma contagem semanal de cotas no nosso registro do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF): {gapDays} dias separam duas leituras seguidas. Não dá para comparar quatro semanas completas, então este medidor fica fora da nota em vez de contar como uma semana. Ele volta a contar quando houver quatro semanas seguidas sem falhas registradas. Sem pontos em nenhuma direção.",
-          "es": "Falta un recuento semanal de participaciones en nuestro registro del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF): {gapDays} días separan dos lecturas seguidas. No se pueden comparar cuatro semanas completas, así que este indicador queda fuera de la puntuación en vez de contarse como una semana. Vuelve a contar cuando haya cuatro semanas seguidas sin huecos registradas. Sin puntos en ningún sentido.",
-          "de": "In unserer Aufzeichnung des Geldes, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), fehlt eine wöchentliche Anteilszählung: {gapDays} Tage liegen zwischen zwei Erfassungen in Folge. Vier volle Wochen lassen sich nicht vergleichen, daher bleibt diese Kennzahl beim Wert außen vor, statt als eine Woche zu zählen. Sie zählt wieder, sobald vier lückenlose Wochen erfasst sind. So oder so keine Punkte."
+        "unread": {
+          "en": "We could not read this week's figures for money going into and out of the big Bitcoin funds (ETF flows), so this measure adds no points. That is a gap in our data, not a sign that money is leaving.",
+          "pt-BR": "Não conseguimos ler os números desta semana do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então este medidor não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
+          "es": "No hemos podido leer las cifras de esta semana del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
+          "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
+        },
+        "unsettled": {
+          "en": "The figures for money going into and out of the big Bitcoin funds (ETF flows) are not complete, or are still being corrected, for the last 4 full weeks. We do not use them until they settle, so this measure adds no points this week.",
+          "pt-BR": "Os números do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) nas últimas 4 semanas completas não estão completos ou ainda estão sendo corrigidos. Não os usamos até que se estabilizem, então este medidor não soma pontos nesta semana.",
+          "es": "Las cifras del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) en las últimas 4 semanas completas no están completas o todavía se están corrigiendo. No las usamos hasta que se estabilicen, así que este indicador no suma puntos esta semana.",
+          "de": "Die Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), sind für die letzten 4 vollen Wochen nicht vollständig oder werden noch korrigiert. Wir verwenden sie erst, wenn sie feststehen; deshalb bringt diese Kennzahl diese Woche keine Punkte."
+        },
+        "disagree": {
+          "en": "Our two sources for money going into and out of the big Bitcoin funds (ETF flows) give different answers this week. We do not pick one, so this measure adds no points.",
+          "pt-BR": "As nossas duas fontes para o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) dão respostas diferentes nesta semana. Não escolhemos uma delas, então este medidor não soma pontos.",
+          "es": "Nuestras dos fuentes para el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) dan respuestas distintas esta semana. No elegimos una, así que este indicador no suma puntos.",
+          "de": "Unsere zwei Quellen für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), geben diese Woche unterschiedliche Antworten. Wir wählen keine davon aus, deshalb bringt diese Kennzahl keine Punkte."
         },
         "suspended": {
-          "en": "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows): the share counts we can get cannot be checked week by week, so it adds no points. That is a gap in our data, not a sign that money is leaving or that demand is weaker.",
-          "pt-BR": "Pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF): as contagens de cotas que conseguimos não podem ser conferidas semana a semana, então ele não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo ou de que a procura está mais fraca.",
-          "es": "Hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF): los recuentos de participaciones que podemos obtener no pueden comprobarse semana a semana, así que no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo ni de que la demanda sea menor.",
-          "de": "Wir haben die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse): Die Anteilszählungen, die wir bekommen, lassen sich nicht Woche für Woche prüfen, deshalb bringt sie keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt oder die Nachfrage schwächer ist."
+          "en": "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows) while we check its data, so it adds no points. That is a gap in our data, not a sign that money is leaving.",
+          "pt-BR": "Pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) enquanto conferimos os dados dele, então ele não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
+          "es": "Hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos, así que no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
+          "de": "Wir haben die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), pausiert, während wir ihre Daten prüfen, deshalb bringt sie keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
         }
       }
     }

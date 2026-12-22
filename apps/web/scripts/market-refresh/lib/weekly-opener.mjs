@@ -51,6 +51,8 @@ export function isWeekApart(priorDay, currentDay) {
  * @param {string} io.regimeCode
  * @param {object|undefined} io.currentEtf — this run's ETF-01 record
  * @param {object|undefined} io.priorEtf — the previous run's ETF-01 record
+ * @param {boolean} [io.etfReturns] — this run is the first with an ETF-01 reading after a pause
+ *   (`coverage.past_pauses[].returned_on`)
  * @param {boolean} [io.weekly] — the previous snapshot is 7±1 days back. The
  *   ordinary openers say "this week" / "a steady week", so without it they are
  *   omitted; the suspension disclosure ("from this update") always applies.
@@ -63,6 +65,7 @@ export function planWeeklyOpener({
   regimeCode,
   currentEtf,
   priorEtf,
+  etfReturns = false,
   weekly = true,
 }) {
   if (!prior || prior.score == null) return [];
@@ -80,6 +83,22 @@ export function planWeeklyOpener({
         slots: { points: removed },
       },
       { key: othersKey, slots: { score, prior: comparablePrior } },
+    ];
+  }
+  // MP-12: the mirror of the start. The first reading after a pause is a change in our data, so
+  // its points are named first and the other measures are compared without them.
+  if (etfReturns) {
+    const added = Number(currentEtf?.points ?? 0);
+    const comparable = score - added;
+    const othersKey =
+      comparable > prior.score
+        ? 'othersUp'
+        : comparable < prior.score
+          ? 'othersDown'
+          : 'othersHeld';
+    return [
+      { key: added > 0 ? 'pauseEnd' : 'pauseEndNoPoints', slots: { points: added } },
+      { key: othersKey, slots: { score: comparable, prior: prior.score } },
     ];
   }
   if (!weekly) return [];
