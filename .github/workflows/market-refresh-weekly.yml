@@ -492,18 +492,19 @@ jobs:
           # the job's colour: it is fail-open, and a failed job can still have written a summary.
           if [ -n "${ETF_CALL_RESULT:-}" ]; then
             if [ "$ETF_CALL_RESULT" = 'skipped' ]; then
-              ETF_CALL_LINE='The refresh did not ask for a new ETF summary (it asks only on the scheduled runs from main, and not when MARKET_ETF_CALL is off). The store was read as it stood.'
+              ETF_CALL_LINE='The refresh did not ask for a new ETF summary (it asks only on the scheduled runs from main, and not when MARKET_ETF_CALL is off).'
             elif [ -n "${ETF_CALL_SUMMARY:-}" ]; then
               ETF_CALL_LINE="The refresh asked for the week's ETF summary, and a new one was written."
             elif [ "${ETF_CALL_STATUS:-}" = 'complete' ]; then
               ETF_CALL_LINE="The refresh asked for the week's ETF summary; the one already in the store stands."
             else
-              ETF_CALL_LINE="The request for the week's ETF summary did not finish (${ETF_CALL_STATUS:-no report}). No new summary is confirmed, and the store was read as it stood. See the etf job's log."
+              ETF_CALL_LINE="The request for the week's ETF summary did not finish (${ETF_CALL_STATUS:-no report}). No new summary is confirmed. See the etf job's log."
             fi
             # The call is fail-open, so its red "too few pulls" step would otherwise go unseen, and
-            # Wednesday's run finds a summary that stands and does not check again.
-            if [ "${ETF_CALL_HEALTH:-}" = 'failure' ]; then
-              ETF_CALL_LINE="$ETF_CALL_LINE **Check the collection:** too few pulls were stored before this week's cutoff, or the check itself failed. See the etf job's log."
+            # Wednesday's run finds a summary that stands and does not check again. Anything but a
+            # passed check of a new summary is told.
+            if [ -n "${ETF_CALL_SUMMARY:-}" ] && [ "${ETF_CALL_HEALTH:-}" != 'success' ]; then
+              ETF_CALL_LINE="$ETF_CALL_LINE **Check the collection:** too few pulls were stored before this week's cutoff, or the check did not finish. See the etf job's log."
             fi
             { echo; echo '## Weekly ETF summary'; echo; echo "$ETF_CALL_LINE"; } >> "$BODY"
           fi

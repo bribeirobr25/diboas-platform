@@ -106,7 +106,12 @@ describe('ETF-STEP-1: the refresh PR says what the call did', () => {
   it('should tell the four outcomes apart, whatever colour the job had', () => {
     for (const ETF_CALL_RESULT of ['success', 'failure']) {
       expect(
-        body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'complete', ETF_CALL_SUMMARY: SUMMARY })
+        body({
+          ETF_CALL_RESULT,
+          ETF_CALL_STATUS: 'complete',
+          ETF_CALL_SUMMARY: SUMMARY,
+          ETF_CALL_HEALTH: 'success',
+        })
       ).toBe(
         "\n## Weekly ETF summary\n\nThe refresh asked for the week's ETF summary, and a new one was written.\n"
       );
@@ -115,12 +120,11 @@ describe('ETF-STEP-1: the refresh PR says what the call did', () => {
       );
       // whole sentence: a fail-open job can end "success", which must not be printed beside "failed"
       expect(body({ ETF_CALL_RESULT, ETF_CALL_STATUS: 'failed', ETF_CALL_SUMMARY: '' })).toContain(
-        "\n\nThe request for the week's ETF summary did not finish (failed). No new summary is confirmed, and the store was read as it stood. See the etf job's log.\n"
+        "\n\nThe request for the week's ETF summary did not finish (failed). No new summary is confirmed. See the etf job's log.\n"
       );
     }
     const skipped = body({ ETF_CALL_RESULT: 'skipped' });
     expect(skipped).toMatch(/did not ask for a new ETF summary .*MARKET_ETF_CALL is off/);
-    expect(skipped).toMatch(/The store was read as it stood\.\n$/);
   });
 
   it('should call a run that ended without a report failed, never silent', () => {
@@ -136,10 +140,15 @@ describe('ETF-STEP-1: the refresh PR says what the call did', () => {
       ETF_CALL_STATUS: 'complete',
       ETF_CALL_SUMMARY: SUMMARY,
     };
-    expect(body({ ...wrote, ETF_CALL_HEALTH: 'failure' })).toMatch(
-      /a new one was written\. \*\*Check the collection:\*\* too few pulls/
+    // a check that failed, was cancelled or never ran is told; only a passed one is silent
+    for (const ETF_CALL_HEALTH of ['failure', 'cancelled', 'skipped', ''])
+      expect(body({ ...wrote, ETF_CALL_HEALTH }), ETF_CALL_HEALTH).toMatch(
+        /a new one was written\. \*\*Check the collection:\*\* too few pulls/
+      );
+    expect(body({ ...wrote, ETF_CALL_HEALTH: 'success' })).not.toMatch(/Check the collection/);
+    // no new summary, nothing to check
+    expect(body({ ...wrote, ETF_CALL_SUMMARY: '', ETF_CALL_HEALTH: 'skipped' })).not.toMatch(
+      /Check the collection/
     );
-    for (const ETF_CALL_HEALTH of ['success', 'skipped', ''])
-      expect(body({ ...wrote, ETF_CALL_HEALTH })).not.toMatch(/Check the collection/);
   });
 });

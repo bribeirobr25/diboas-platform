@@ -444,7 +444,7 @@ Before it reads the store, the refresh asks for the week's ETF summary. It never
 
 - **a new one was written**, or **the one already in the store stands**: nothing to do; the ETF-01 line of the PR says what was read;
 - **Check the collection**: too few weekend pulls were stored before the cutoff; read the `etf` job's log and the Market ETF collection runs of that weekend;
-- **the request did not finish**: read the `etf` job's log. The store was read as it stood, so ETF-01 may have no reading this week. If it waits behind another ETF collection, cancel that one: each can take up to 30 minutes;
+- **the request did not finish**: read the `etf` job's log. ETF-01 may have no reading this week; the ETF-01 line of the PR says what was read. If it waits behind another ETF collection, cancel that one: each can take up to 30 minutes;
 - **did not ask**: a rehearsal, a run from a branch, or the repository variable `MARKET_ETF_CALL` is `off` (the kill switch).
 
 ### The Saturday collection did not run (COLLECT-WATCH-1)
