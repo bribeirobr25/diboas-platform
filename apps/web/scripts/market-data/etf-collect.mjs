@@ -176,8 +176,8 @@ export async function pull({
         appendRows(file, fileRows);
         written.add(file);
       }
-      // Recorded = rows for the whole universe: SoSoValue answers per fund, so a fund without a
-      // response (a failed request, the time budget) leaves the provider incomplete.
+      // Recorded = rows for the whole universe: a fund without a row (not listed, a failed
+      // request, an empty answer, the time budget) leaves the provider incomplete.
       providers[provider] = {
         status: rows.length === 0 ? 'empty' : res.incomplete ? 'incomplete' : 'recorded',
         attempts,

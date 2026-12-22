@@ -347,6 +347,58 @@ describe('ETF-COLLECT-1: what counts as recorded (audit 2026-12-03)', () => {
     expect(tickers.size).toBe(11);
   });
 
+  it('should keep a renamed fund whole across the change: the week still scores', async () => {
+    const store = tempStore();
+    const inner = providers(base, { last: '2026-12-18' });
+    const renamed = (text: string) => new Response(text.replaceAll('"ARKB"', '"TBIT"'));
+    // both providers switch to the new ticker between two pulls, a day apart
+    const before = (async (input: string | URL) =>
+      String(input).includes('/etfs/TBIT/')
+        ? new Response('{}', { status: 404 })
+        : inner(input)) as typeof fetch;
+    const after = (async (input: string | URL) => {
+      const u = String(input);
+      if (u.includes('/etfs/ARKB/')) return new Response('{}', { status: 404 });
+      return renamed(await (await inner(u.replace('/etfs/TBIT/', '/etfs/ARKB/'))).text());
+    }) as typeof fetch;
+    for (const [iso, fetchImpl] of [
+      ['2026-12-19T08:00:00Z', before],
+      ['2026-12-20T21:00:00Z', after],
+    ] as const)
+      expect(await pullWith(store, fetchImpl, { now: () => new Date(iso) })).toBe(EXIT.ok);
+    const r = summaryAt(store, '2026-12-22T08:00:00Z');
+    const summary = readSummary(store, r.summaryPath as string);
+    expect(ledgerText(store, '2026-12')).not.toContain('TBIT');
+    expect(r.eligible).toBe(true);
+    expect(summary.decision.selected).toBe('cryptoetf');
+    expect(summary.reference_week_end).toBe('2026-12-18'); // five sessions under the new ticker
+    // the backup lost nothing either: both providers recorded all twelve funds in both pulls
+    for (const provider of ['cryptoetf', 'sosovalue'])
+      for (const day of ['2026-12-19', '2026-12-20'])
+        expect(
+          new Set(
+            jsonl(ledgerText(store, '2026-12'))
+              .filter((x) => x.provider === provider && x.retrieved_at.startsWith(day))
+              .map((x) => x.ticker)
+          ).size
+        ).toBe(12);
+  });
+
+  it('should count a row already stored under the later ticker for the same fund', async () => {
+    const store = tempStore();
+    for (const iso of ['2026-12-13T08:00:00Z', '2026-12-14T21:00:00Z']) await pullAt(store, iso);
+    const file = path.join(store, 'etf/ledger/2026-12.jsonl');
+    const text = fs.readFileSync(file, 'utf8');
+    // the first pull as an older version of the collector would have stored it
+    const older = text
+      .split('\n')
+      .map((l) => (l.includes('2026-12-13T') ? l.replace('"ARKB"', '"TBIT"') : l))
+      .join('\n');
+    expect(older).toContain('"TBIT"');
+    fs.writeFileSync(file, older);
+    expect(summaryAt(store, '2026-12-15T08:00:00Z').eligible).toBe(true);
+  });
+
   it('should start no request past the time budget, and list the funds not asked', async () => {
     const store = tempStore();
     let t = Date.parse('2026-12-13T08:00:00Z');
@@ -372,7 +424,9 @@ describe('ETF-COLLECT-1: what counts as recorded (audit 2026-12-03)', () => {
     expect(sv.status).toBe('incomplete');
     expect(sv.problems.deadline).toBeGreaterThan(0);
     expect(sv.responses + sv.problems.deadline).toBe(12);
-    expect(asked.filter((a) => a.includes('/etfs/'))).toHaveLength(sv.responses);
+    // one request per fund, plus the renamed fund's new name, which this stand-in does not know
+    const requests = asked.filter((a) => a.includes('/etfs/'));
+    expect(requests.filter((a) => !a.includes('/etfs/TBIT/'))).toHaveLength(sv.responses);
   });
 
   it('should keep the first provider rows when the second never answers (a step timeout)', async () => {

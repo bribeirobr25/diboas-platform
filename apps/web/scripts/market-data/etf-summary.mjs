@@ -112,10 +112,10 @@ export function pullsThisWeek(ledgerText, reference, cutoffMs) {
     if (t < from || t > cutoffMs || !out[row.provider]) continue;
     out[row.provider].set(row.attempt_id, t);
   }
-  /** One provider's pulls: SoSoValue answers once per fund, so a pull is a run of responses. */
+  /** One provider's pulls: SoSoValue answers once per fund's name, so a pull is a run of responses. */
   const summarise = (times) => {
     const sorted = [...times.values()].sort((a, b) => a - b);
-    // responses less than an hour apart belong to one pull (SoSoValue's 12 paced requests)
+    // responses less than an hour apart belong to one pull (SoSoValue's paced requests)
     const pulls = [];
     for (const t of sorted)
       if (!pulls.length || t - pulls[pulls.length - 1] >= HOUR_MS) pulls.push(t);

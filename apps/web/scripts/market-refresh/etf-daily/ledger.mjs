@@ -42,6 +42,7 @@
 
 import { ETF_PROVIDERS } from './providers.mjs';
 import { ISO_DAY_PATTERN, TICKER_PATTERN, isValidFlowUsd, parseUtcInstant } from './formats.mjs';
+import { fundId } from './universe.mjs';
 
 const LEDGER_SCHEMA = 1;
 const STABILITY_MIN_GAP_MS = 12 * 60 * 60 * 1000;
@@ -158,7 +159,8 @@ export function indexLedger(parsed, cutoffMs) {
   const add = (row, entry) => {
     const t = parseUtcInstant(row.retrieved_at);
     if (t > cutoffMs) return;
-    const key = `${row.provider}|${row.session}|${row.ticker}`;
+    // a row stored under a fund's later name belongs to the same fund (universe.mjs)
+    const key = `${row.provider}|${row.session}|${fundId(row.ticker)}`;
     if (!index.has(key)) index.set(key, []);
     index.get(key).push({ t, ...entry });
   };

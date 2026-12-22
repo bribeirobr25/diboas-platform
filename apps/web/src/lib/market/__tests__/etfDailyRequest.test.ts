@@ -17,7 +17,10 @@ import {
   createEvidenceStore,
   fetchProviderJson,
 } from '../../../../scripts/market-refresh/etf-daily/request.mjs';
-import { collectProvider } from '../../../../scripts/market-refresh/etf-daily/providers.mjs';
+import {
+  ETF_PROVIDERS,
+  collectProvider,
+} from '../../../../scripts/market-refresh/etf-daily/providers.mjs';
 
 // A stand-in, deliberately not key-shaped (the secrets scan must stay quiet).
 const KEY = 'x'.repeat(20);
@@ -390,6 +393,211 @@ describe('evidence that cannot be written', () => {
     const f = fakeFetch([{ throws: 'fetch failed' }, { body: '{}' }]);
     await expect(call(f.fn, failingStore() as never)).rejects.toBeInstanceOf(EvidenceStorageError);
     expect(f.calls).toHaveLength(1);
+  });
+});
+
+describe('a fund that changed its ticker', () => {
+  type Row = { session: string; ticker: string; observation: string; netFlowUsd: number | null };
+  type Reply = number | 'refused' | Record<string, number | null>;
+  const DAY = '2026-12-21';
+  /** What each name answers: an HTTP status, a refusal, or its figures by day. */
+  const run = async (
+    byName: Record<string, Reply>,
+    {
+      tickers = ['ARKB'],
+      deadlineMs,
+      rowName,
+    }: { tickers?: string[]; deadlineMs?: number; rowName?: string } = {}
+  ) => {
+    const { evidence } = store();
+    const asked: string[] = [];
+    const pauses: number[] = [];
+    let t = 0;
+    const out = await collectProvider('sosovalue', {
+      env: { SOSOVALUE_API_KEY: KEY },
+      evidence,
+      tickers,
+      fetchImpl: (async (u: string) => {
+        const name = u.split('/etfs/')[1].split('/')[0];
+        asked.push(name);
+        t += 1_000;
+        const reply = byName[name] ?? { [DAY]: 1 };
+        if (typeof reply === 'number') return new Response('{}', { status: reply });
+        if (reply === 'refused') return new Response(JSON.stringify({ code: 1 }));
+        const data = Object.entries(reply).map(([date, net_inflow]) => ({
+          date,
+          ticker: rowName ?? name,
+          net_inflow,
+        }));
+        return new Response(JSON.stringify({ code: 0, data }));
+      }) as unknown as typeof fetch,
+      sleep: async (ms: number) => {
+        pauses.push(ms);
+      },
+      now: () => new Date(t),
+      deadlineMs,
+    });
+    const rows = out.rows as Row[];
+    return {
+      asked,
+      pauses,
+      out,
+      kinds: (out.problems as { kind: string }[]).map((p) => p.kind),
+      figures: Object.fromEntries(
+        rows.filter((r) => r.ticker === 'ARKB').map((r) => [r.session, r.netFlowUsd])
+      ),
+      funds: [...new Set(rows.map((r) => r.ticker))],
+    };
+  };
+
+  it('should join both names day by day, each row with the evidence of its own answer', async () => {
+    const r = await run({
+      TBIT: { '2026-12-21': 4, '2026-12-18': 3, '2026-12-11': null },
+      ARKB: { '2026-12-18': 3, '2026-12-11': 2, '2026-12-10': 1 },
+    });
+    expect(r.asked).toEqual(['TBIT', 'ARKB']);
+    expect(r.figures).toEqual({
+      '2026-12-21': 4,
+      '2026-12-18': 3,
+      '2026-12-11': 2,
+      '2026-12-10': 1,
+    });
+    expect(r.kinds).toEqual([]);
+    expect(r.out.incomplete).toBe(false);
+    const groups = r.out.groups as { evidence: { url: string }; rows: Row[] }[];
+    expect(
+      groups.map((g) => [g.evidence.url.includes('/TBIT/'), g.rows.map((x) => x.session)])
+    ).toEqual([
+      [true, ['2026-12-21', '2026-12-18']],
+      [false, ['2026-12-11', '2026-12-10']],
+    ]);
+  });
+
+  it('should trust neither name when the two answers differ, a zero included', async () => {
+    for (const TBIT of [{ [DAY]: 4 }, { [DAY]: 0 }]) {
+      const r = await run({ TBIT, ARKB: { [DAY]: 9 } });
+      expect(r.out.rows).toEqual([
+        expect.objectContaining({ observation: 'invalid', issue: 'contradictory' }),
+      ]);
+      expect(r.kinds).toEqual(['duplicate-conflict']);
+    }
+  });
+
+  it('should keep a day pending when the other answer holds only a zero for it', async () => {
+    for (const [TBIT, ARKB] of [
+      [null, 0],
+      [0, null],
+    ]) {
+      const r = await run({ TBIT: { [DAY]: TBIT }, ARKB: { [DAY]: ARKB } });
+      expect(r.out.rows).toEqual([expect.objectContaining({ observation: 'pending' })]);
+    }
+  });
+
+  it('should not count a zero while another name of the fund could not be read', async () => {
+    const zero = { [DAY]: 0 };
+    const cases: [Record<string, Reply>, { deadlineMs?: number }?][] = [
+      [{ TBIT: 500, ARKB: zero }],
+      [{ TBIT: 'refused', ARKB: zero }],
+      [{ TBIT: zero, ARKB: 429 }],
+      [{ TBIT: zero }, { deadlineMs: 1_000 }],
+    ];
+    for (const [byName, options] of cases)
+      expect((await run(byName, options)).figures).toEqual({ [DAY]: null });
+    // an unknown name hides nothing, and a fund with one name is not in doubt
+    expect((await run({ TBIT: zero, ARKB: 404 })).figures).toEqual({ [DAY]: 0 });
+    const other = await run({ IBIT: zero, ARKB: 500 }, { tickers: ['IBIT', 'ARKB'] });
+    expect(other.out.rows).toContainEqual(
+      expect.objectContaining({ ticker: 'IBIT', netFlowUsd: 0 })
+    );
+  });
+
+  it('should join two answers whose rows carry the same name', async () => {
+    const r = await run({ TBIT: { [DAY]: null }, ARKB: { [DAY]: 5 } }, { rowName: 'TBIT' });
+    expect(r.figures).toEqual({ [DAY]: 5 });
+    expect(r.kinds).toEqual([]);
+  });
+
+  it('should read either name alone, whichever way the other says it is unknown', async () => {
+    for (const unknown of [404, 400, 410, 422, {}] as Reply[])
+      for (const name of ['TBIT', 'ARKB']) {
+        const r = await run({ [name]: unknown });
+        expect(r.figures).toEqual({ [DAY]: 1 });
+        expect(r.out.incomplete).toBe(false);
+        expect(r.kinds).toEqual([]);
+      }
+  });
+
+  it('should keep the figures and still report an outage or a refusal of one name', async () => {
+    for (const status of [500, 408, 425]) {
+      const outage = await run({ TBIT: status });
+      expect(outage.figures).toEqual({ [DAY]: 1 });
+      expect(outage.kinds).toEqual(['request-failed']);
+      expect(outage.out.incomplete).toBe(true); // never green: days may be missing
+    }
+    const refused = await run({ TBIT: 'refused' });
+    expect(refused.figures).toEqual({ [DAY]: 1 });
+    expect(refused.kinds).toEqual(['bad-payload']);
+    expect(refused.out.incomplete).toBe(true);
+  });
+
+  it('should be incomplete, with a reason, when no name gives a row', async () => {
+    for (const [byName, kinds] of [
+      [{ TBIT: 404, ARKB: 404 }, ['request-failed']],
+      [{ TBIT: {}, ARKB: 404 }, ['request-failed']],
+      [{ TBIT: {}, ARKB: {} }, ['no-rows']],
+      [{ TBIT: 'refused', ARKB: {} }, ['bad-payload']],
+    ] as [Record<string, Reply>, string[]][]) {
+      const r = await run(byName, { tickers: ['ARKB', 'IBIT'] });
+      expect(r.funds).toEqual(['IBIT']);
+      expect(r.out.incomplete).toBe(true);
+      expect(r.kinds).toEqual(kinds);
+    }
+  });
+
+  it('should pause between the names, and ask for no other past the time budget', async () => {
+    expect((await run({}, { deadlineMs: 60_000 })).pauses).toEqual([
+      ETF_PROVIDERS.sosovalue.paceMs,
+    ]);
+    const late = await run({}, { deadlineMs: 1_000 }); // reached while the new name was asked
+    expect(late.asked).toEqual(['TBIT']);
+    expect(late.figures).toEqual({ [DAY]: 1 });
+    expect(late.kinds).toEqual(['deadline']);
+    expect(late.out.incomplete).toBe(true);
+  });
+
+  it('should ask every fund once before any older name', async () => {
+    const { asked } = await run({}, { tickers: ['IBIT', 'ARKB', 'FBTC'] });
+    expect(asked).toEqual(['IBIT', 'TBIT', 'FBTC', 'ARKB']);
+  });
+
+  it('should end on a stop status, keeping every fund when only an older name was refused', async () => {
+    await expect(run({ TBIT: 429 })).rejects.toBeInstanceOf(ProviderStopped);
+    for (const status of [401, 403, 429]) {
+      const r = await run({ ARKB: status }, { tickers: ['IBIT', 'ARKB', 'FBTC'] });
+      expect(r.funds).toEqual(['IBIT', 'ARKB', 'FBTC']);
+      expect(r.kinds).toEqual(['stopped']);
+      expect(r.out.incomplete).toBe(true);
+    }
+  });
+
+  it('should call CryptoETF incomplete when a fund is listed under none of its names', async () => {
+    const crypto = async (names: string[]) => {
+      const funds = names.map((ticker) => ({ ticker, netFlowUsdM: 1 }));
+      const out = await collectProvider('cryptoetf', {
+        env: { CRYPTOETF_API_KEY: KEY },
+        evidence: store().evidence,
+        tickers: ['IBIT', 'ARKB'],
+        fetchImpl: (async () =>
+          new Response(
+            JSON.stringify({ days: [{ date: DAY, funds }] })
+          )) as unknown as typeof fetch,
+        sleep: noSleep,
+      });
+      return out.incomplete;
+    };
+    expect(await crypto(['IBIT', 'ARKB'])).toBe(false);
+    expect(await crypto(['IBIT', 'TBIT'])).toBe(false);
+    expect(await crypto(['IBIT'])).toBe(true);
   });
 });
 
