@@ -19,10 +19,10 @@
     },
     "lowReason": {
       "lead": "Why confidence is low:",
-      "etf": "the Bitcoin ETF flow data has had no complete weekly record since {date}. This indicator is suspended and counts for zero points, so it does not change the score itself.",
-      "staleOne": "{sources} has not been updated within its expected time, so this reading relies on older data than usual.",
-      "staleOther": "{sources} have not been updated within their expected time, so this reading relies on older data than usual.",
-      "unavailable": "{count} data sources are unavailable right now, so this reading covers fewer indicators than usual."
+      "etf": "the measure that follows money going into and out of the big Bitcoin funds (ETF flows) has had no complete week of data since {date}. We have paused it: it counts for zero points, so it does not change the score itself.",
+      "staleOne": "{sources} has not been updated on time, so this reading uses older data than usual.",
+      "staleOther": "{sources} have not been updated on time, so this reading uses older data than usual.",
+      "unavailable": "{count} of our data sources are not answering right now, so this reading looks at fewer measures than usual."
     },
     "regimeLabels": {
       "VERY_FAVORABLE": "Very Favorable",
@@ -33,13 +33,13 @@
     },
     "signalsSectionTitle": "Signal groups",
     "historicalTitle": "Score over time",
-    "historicalLead": "Where the environment has been, week by week since the framework went live.",
+    "historicalLead": "How the score has moved, week by week, since we started publishing this reading.",
     "historicalAriaLabel": "Macro environment score for each week since the framework went live",
     "historicalTableDate": "Date",
     "historicalTableScore": "Score",
     "historicalTableRegime": "Regime",
     "dataStatusTitle": "Data sources",
-    "dataStatusLead": "Live confidence per upstream feed.",
+    "dataStatusLead": "How up to date each of our data sources is right now.",
     "freshness": {
       "FRESH": "Fresh",
       "DELAYED": "Delayed",
@@ -56,8 +56,8 @@
       "btcEtf": "Bitcoin ETF flows"
     },
     "memoToggle": "Read the full weekly memo",
-    "coverageNote": "Reduced coverage: the ETF flow indicator is suspended because its data cannot be verified week by week. Its {points} points do not count, and the score is still read on the {max}-point scale. A score change caused by this is a change in our data, not a market move.",
-    "chartCoverageNote": "From {date}, scores no longer count the suspended ETF flow indicator. A change at that point can combine the removal of its points with moves in the other signals.",
+    "coverageNote": "Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.",
+    "chartCoverageNote": "From {date}, the scores leave out the paused fund-flow measure. A change at that point can mix two things: its points coming out, and moves in the other measures.",
     "dataSource": "All data comes from diBoaS Analytics."
   },
   "cta": {
@@ -70,9 +70,9 @@
   },
   "fallback": {
     "outageTitle": "Live data is temporarily unavailable",
-    "outageBody": "We are restoring the connection to our data sources. The historical archive remains available.",
+    "outageBody": "We are reconnecting to our data sources. Past readings are kept.",
     "partialOutageTitle": "Some data sources are delayed",
-    "partialOutageBody": "Most signals are current. One or more upstream feeds are catching up; confidence may be lower than usual."
+    "partialOutageBody": "Most measures are up to date. One or more of our sources are running late, so confidence may be lower than usual."
   },
   "disclaimer": {
     "host": {
@@ -112,7 +112,7 @@
     }
   },
   "conditions": {
-    "sectionExplainer": "Three forces set the weather behind every market: what the dollar is doing, what money costs, and how much of it is moving. No single week decides anything. The direction is what matters.",
+    "sectionExplainer": "Three things shape the climate every market lives in: what the dollar is doing, what money costs, and how much of it is moving around. One week on its own settles nothing; what we watch is the direction.",
     "depthToggle": "What is behind the three conditions"
   }
 }

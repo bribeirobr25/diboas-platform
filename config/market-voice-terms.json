@@ -1,0 +1,756 @@
+{
+  "$comment": "Banned wording for the generated /market sentences and page text: forecasts, likelihood words, advice, signal images, funding-incentive words, dashes used as punctuation, emoji, and formal address in Spanish and German. ONE source, read by apps/web templatePlainVoice.test.ts (gate PLAIN-VOICE-1) and by the weekly memo's wording check. The list may only GROW: each term is pinned in the test's fixture. Every term carries a sample it must match; `clean` holds real market phrasing that must never match. The list is a floor, not the definition of the voice: people still read every sentence. Terms are matched case-insensitively and bounded by non-letters, after look-alike spaces and invisible characters are normalised.",
+  "terms": {
+    "en": [
+      {
+        "term": "likely",
+        "sample": "Bitcoin is likely higher"
+      },
+      {
+        "term": "unlikely",
+        "sample": "a drop is unlikely"
+      },
+      {
+        "term": "probabl\\p{L}*",
+        "sample": "it will probably climb"
+      },
+      {
+        "term": "poised",
+        "sample": "poised for gains"
+      },
+      {
+        "term": "bullish",
+        "sample": "a bullish setup"
+      },
+      {
+        "term": "bearish",
+        "sample": "a bearish turn"
+      },
+      {
+        "term": "recommend\\p{L}*",
+        "sample": "we recommend holding"
+      },
+      {
+        "term": "you (?:should|ought to|need to|must|have to)",
+        "sample": "you should look"
+      },
+      {
+        "term": "(?:it is |it's )?worth (?:going|taking|being|holding|waiting|buying|selling)",
+        "sample": "worth going slowly"
+      },
+      {
+        "term": "(?:calls|asks) for (?:a )?(?:defensive|cautious|careful|patient)",
+        "sample": "calls for a defensive stance"
+      },
+      {
+        "term": "room to (?:run|rise|climb)",
+        "sample": "still has room to run"
+      },
+      {
+        "term": "(?:gaining|picking up) (?:traction|steam)",
+        "sample": "gaining traction"
+      },
+      {
+        "term": "(?:the )?bottom (?:is|was) in",
+        "sample": "the bottom is in"
+      },
+      {
+        "term": "(?:hit|reached|touched) (?:the |a )?bottom",
+        "sample": "has not hit bottom"
+      },
+      {
+        "term": "(?:will|would|could|may|might|should|shall)(?: \\p{L}+)? (?:rise|fall|climb|drop|recover|rally|rebound|turn|reach|break|continue|go)",
+        "sample": "prices could rise"
+      },
+      {
+        "term": "expected to",
+        "sample": "expected to climb"
+      },
+      {
+        "term": "we expect\\p{L}*",
+        "sample": "We expect a turn"
+      },
+      {
+        "term": "expect\\p{L}* (?:bitcoin|the price|prices|a )",
+        "sample": "expect bitcoin to"
+      },
+      {
+        "term": "on track to",
+        "sample": "on track to recover"
+      },
+      {
+        "term": "set to",
+        "sample": "set to climb"
+      },
+      {
+        "term": "upside",
+        "sample": "more upside from here"
+      },
+      {
+        "term": "downside",
+        "sample": "more downside"
+      },
+      {
+        "term": "price target",
+        "sample": "a price target"
+      },
+      {
+        "term": "add exposure",
+        "sample": "add exposure now"
+      },
+      {
+        "term": "(?:buy|sell)(?:ing)? (?:now|the dip|more|bitcoin)",
+        "sample": "buy the dip"
+      },
+      {
+        "term": "opportunit\\p{L}*",
+        "sample": "an opportunity"
+      },
+      {
+        "term": "outlook",
+        "sample": "the outlook"
+      },
+      {
+        "term": "forecast\\p{L}*",
+        "sample": "our forecast"
+      },
+      {
+        "term": "predict\\p{L}*",
+        "sample": "we predict"
+      },
+      {
+        "term": "you (?:can|could|may|might)(?: (?:want|wish|like) to)?(?: \\p{L}+)? (?:buy|sell|hold|wait|consider|add|reduce|enter|exit|invest|take (?:some )?profits?|keep (?:buying|selling|holding|adding)|stay (?:in|out|invested|away)|get (?:in|out) (?:now|of|before))",
+        "sample": "You can take profits here"
+      },
+      {
+        "term": "(?:you )?(?:may|might) want to (?:buy|sell|hold|wait|consider|reduce|add|stay|keep|avoid)",
+        "sample": "You may want to wait"
+      },
+      {
+        "term": "consider (?:buying|selling|holding|waiting|adding|reducing|taking)",
+        "sample": "consider holding"
+      },
+      {
+        "term": "(?:hold(?:ing)? off|sit tight|stay put|stay on the sidelines|tak(?:e|ing) (?:some )?profits?)",
+        "sample": "You might consider holding off"
+      },
+      {
+        "term": "(?:a |the )?(?:good|right|best|ideal) (?:time|moment) to",
+        "sample": "a good time to buy"
+      },
+      {
+        "term": "time to (?:buy|sell|get in|get out|act|invest)",
+        "sample": "time to buy"
+      },
+      {
+        "term": "(?:green|amber|yellow|red) (?:light|signal|flag)",
+        "sample": "enough to turn on a green light"
+      },
+      {
+        "term": "(?:is|are|it's|it is) (?:going|about|bound|due) to",
+        "sample": "Bitcoin is going to recover"
+      },
+      {
+        "term": "we (?:suggest|advise|urge)\\p{L}*",
+        "sample": "We suggest waiting"
+      },
+      {
+        "term": "the (?:smart|right|wise|best) (?:move|choice|call|play)",
+        "sample": "The smart move is to wait"
+      },
+      {
+        "term": "(?:it )?(?:makes sense|pays) to",
+        "sample": "It pays to be patient"
+      },
+      {
+        "term": "(?:don't|do not|never) (?:sell|buy|panic|chase)",
+        "sample": "Don't chase the rally"
+      },
+      {
+        "term": "(?:will|would|could|may|might|should)(?: \\p{L}+)? (?:bounce|improve|stay|remain|head)",
+        "sample": "Prices will stay under pressure"
+      },
+      {
+        "term": "(?:the worst is (?:behind|over)|heading (?:higher|lower))",
+        "sample": "The worst is behind us"
+      },
+      {
+        "term": "(?:go easy|take it slow|stay the course|stay invested|hold tight|hang in there|keep calm|be brave|sit on the sidelines)",
+        "sample": "Go easy on Bitcoin this month"
+      },
+      {
+        "term": "(?:accumulate on|keep accumulating|buying zone|stack(?:ing)? sats|trim (?:now|your)|lock in gains|use this dip|chips off the table)",
+        "sample": "Use this dip to add"
+      },
+      {
+        "term": "(?:you'd be wise|if i were you|better to wait|you'll want to|expect more|brace yourself|more pain to come|looks imminent|should be better|great time to)",
+        "sample": "Expect more volatility ahead"
+      },
+      {
+        "term": "(?:don't|do not|no need to) worry\\P{L}{1,3}(?=[^.]{0,80}(?:price|bitcoin|dip|drop|fall|market|crash))[^.]{0,80}(?:temporar\\p{L}*|recover\\p{L}*|bounce\\p{L}*|come back)",
+        "sample": "Don't worry, the dip is temporary"
+      }
+    ],
+    "pt-BR": [
+      {
+        "term": "provavelmente",
+        "sample": "provavelmente sobe"
+      },
+      {
+        "term": "prov[áa]ve(?:l|is)",
+        "sample": "é provável"
+      },
+      {
+        "term": "otimista",
+        "sample": "um quadro otimista"
+      },
+      {
+        "term": "pessimista",
+        "sample": "leitura pessimista"
+      },
+      {
+        "term": "recomend\\p{L}*",
+        "sample": "recomendamos manter"
+      },
+      {
+        "term": "voc[êe] (?:deve|deveria|precisa|tem que|teria que)",
+        "sample": "você deveria esperar"
+      },
+      {
+        "term": "vale a pena (?:ir|esperar|comprar|vender|manter|entrar|sair|ter|ficar)",
+        "sample": "vale a pena ir com calma"
+      },
+      {
+        "term": "pede (?:uma )?(?:postura|cautela|calma)",
+        "sample": "o que ainda pede postura defensiva"
+      },
+      {
+        "term": "(?:vai|v[áa]|ir) com calma",
+        "sample": "Vai com calma"
+      },
+      {
+        "term": "sinal (?:verde|amarelo|vermelho)",
+        "sample": "acender um sinal verde"
+      },
+      {
+        "term": "(?:fica|fique|pode ficar|podem ficar) tranquil\\p{L}*",
+        "sample": "Fica tranquilo"
+      },
+      {
+        "term": "(?:sugerimos|sugiro|aconselh\\p{L}*)",
+        "sample": "Sugerimos esperar"
+      },
+      {
+        "term": "(?:melhor|o ideal [ée]|o jeito [ée]|compensa) (?:esperar|n[ãa]o|comprar|vender|reduzir|aguardar)",
+        "sample": "Melhor esperar"
+      },
+      {
+        "term": "(?:aproveita|segura|compra|acumule|acumula|mantenha) (?:a queda|firme|mais|na baixa|aos poucos|suas)",
+        "sample": "Aproveita a queda e compra mais"
+      },
+      {
+        "term": "(?:tende a|deve|devem|pode|vai|v[ãa]o)(?: se)? (?:recuperar|melhorar|firmar|disparar|virar)",
+        "sample": "O mercado deve se recuperar"
+      },
+      {
+        "term": "n[ãa]o (?:entre em p[âa]nico|se assuste|venda|compre)",
+        "sample": "Não venda no desespero"
+      },
+      {
+        "term": "(?:o pior j[áa] passou|a recupera[çc][ãa]o est[áa] chegando|a tend[êe]ncia [ée] de alta|logo,? logo|prepare-se|nossa dica|n[ãa]o perca|segura a onda)",
+        "sample": "O pior já passou"
+      },
+      {
+        "term": "(?:considere|pense em|espera o|compre na|n[ãa]o precisa se preocupar)",
+        "sample": "Considere vender uma parte"
+      },
+      {
+        "term": "f[ôo]lego de (?:subida|alta)",
+        "sample": "ainda com fôlego de subida"
+      },
+      {
+        "term": "fundo do po[çc]o",
+        "sample": "não chegamos no fundo do poço"
+      },
+      {
+        "term": "(?:pegando|ganhando) tra[çc][ãa]o",
+        "sample": "pegando tração"
+      },
+      {
+        "term": "(?:deve|dever[áa]|devem|pode|poder[áa]|podem|vai|v[ãa]o|tende a)(?: \\p{L}+)? (?:subir|cair|recuar|avan[çc]ar|voltar|atingir|chegar|continuar|seguir)",
+        "sample": "o preço deverá subir"
+      },
+      {
+        "term": "(?:subir|cair|recuar|avan[çc]ar|voltar)[áa]o?",
+        "sample": "o preço subirá"
+      },
+      {
+        "term": "esperamos",
+        "sample": "Esperamos alta"
+      },
+      {
+        "term": "espera-se",
+        "sample": "espera-se que suba"
+      },
+      {
+        "term": "oportunidade\\p{L}*",
+        "sample": "uma oportunidade"
+      },
+      {
+        "term": "previs[ãa]o",
+        "sample": "a previsão"
+      },
+      {
+        "term": "prev[êe]\\p{L}*",
+        "sample": "o mercado prevê"
+      },
+      {
+        "term": "(?:compre|comprar|venda|vender) (?:agora|j[áa]|bitcoin|mais)",
+        "sample": "compre agora"
+      },
+      {
+        "term": "voc[êe]s? (?:pode|podem|poderia|poderiam)(?: \\p{L}+)? (?:comprar|vender|manter|esperar|aproveitar|entrar|sair|investir|aumentar|reduzir|considerar|aguardar)",
+        "sample": "Você pode aproveitar para comprar"
+      },
+      {
+        "term": "voc[êe]s? (?:pode|podem) ficar tranquil\\p{L}*",
+        "sample": "Vocês podem ficar tranquilos"
+      },
+      {
+        "term": "fique tranquil\\p{L}*",
+        "sample": "fique tranquilo"
+      },
+      {
+        "term": "(?:aproveit[ae]|aguarde|segur[ae])(?: \\p{L}+){0,2} (?:a queda|a baixa|na baixa|para comprar|para vender|para entrar|para sair|firme|o bitcoin|suas)",
+        "sample": "Aproveite a queda"
+      },
+      {
+        "term": "espere (?:um pouco|mais|antes|a )",
+        "sample": "espere um pouco"
+      },
+      {
+        "term": "(?:hora|momento) (?:\\p{L}+ )?(?:de|para) (?:comprar|vender|entrar|sair|investir|agir|acumular)",
+        "sample": "Agora é a hora certa de comprar"
+      },
+      {
+        "term": "bom momento (?:para|de) (?:comprar|vender|entrar|sair|investir|agir)",
+        "sample": "um bom momento para comprar"
+      },
+      {
+        "term": "n[ãa]o se preocupe\\P{L}{1,3}(?=[^.]{0,80}(?:pre[çc]o|bitcoin|queda|baixa|mercado|cota[çc][ãa]o))[^.]{0,80}(?:tempor[áa]ri\\p{L}*|recuper\\p{L}*|volta\\p{L}*)",
+        "sample": "Não se preocupe, a queda é temporária"
+      }
+    ],
+    "es": [
+      {
+        "term": "probablemente",
+        "sample": "probablemente suba"
+      },
+      {
+        "term": "probables?",
+        "sample": "es probable"
+      },
+      {
+        "term": "alcista",
+        "sample": "un giro alcista"
+      },
+      {
+        "term": "bajista",
+        "sample": "tono bajista"
+      },
+      {
+        "term": "recom(?:end|iend)\\p{L}*",
+        "sample": "Te recomiendo esperar"
+      },
+      {
+        "term": "usted\\p{L}*",
+        "sample": "usted puede"
+      },
+      {
+        "term": "(?:deber[íi]as|debes|tienes que|te conviene)",
+        "sample": "deberías esperar"
+      },
+      {
+        "term": "vale la pena (?:ir|esperar|comprar|vender|mantener|entrar|salir|tener|quedarse)",
+        "sample": "vale la pena ir con calma"
+      },
+      {
+        "term": "pide (?:una )?(?:postura|cautela|calma|prudencia)",
+        "sample": "pide una postura defensiva"
+      },
+      {
+        "term": "(?:ir|ve|vaya) con calma",
+        "sample": "ve con calma"
+      },
+      {
+        "term": "(?:luz|se[ñn]al) (?:verde|amarilla|roja)",
+        "sample": "enciende una luz verde"
+      },
+      {
+        "term": "no (?:vendas|compres|entres|salgas|pierdas)",
+        "sample": "No vendas ahora"
+      },
+      {
+        "term": "(?:sugerimos|sugiero|aconsej\\p{L}*|conviene)",
+        "sample": "Conviene esperar"
+      },
+      {
+        "term": "es (?:el |un )?(?:\\p{L}+ )?(?:momento|hora) de",
+        "sample": "Ahora es el momento de comprar"
+      },
+      {
+        "term": "(?:lo )?mejor (?:es )?esperar",
+        "sample": "Mejor esperar"
+      },
+      {
+        "term": "(?:va a|van a|tiende a|puede|podr[íi]a)(?: \\p{L}+)? (?:rebotar|recuperar\\p{L}*|repuntar|dispararse|debilitarse)",
+        "sample": "El precio va a rebotar"
+      },
+      {
+        "term": "(?:rebotar|recuperar|repuntar)[áa]n?",
+        "sample": "Bitcoin se recuperará pronto"
+      },
+      {
+        "term": "(?:lo peor ya pas[óo]|se viene una|habr[áa] rebote|ve despacio|t[óo]matelo con calma|ten paciencia|hay que tener paciencia|ap?rov[ée]chalo|sigue acumulando|acumula poco|mant[ée]n tus|compra en la|espera un poco|vale m[áa]s esperar|gran momento para)",
+        "sample": "Lo peor ya pasó"
+      },
+      {
+        "term": "margen (?:de|para) (?:subida|subir)",
+        "sample": "aún con margen de subida"
+      },
+      {
+        "term": "(?:toc\\p{L}*|lleg\\p{L}*) (?:al |el )?fondo",
+        "sample": "no ha tocado fondo"
+      },
+      {
+        "term": "(?:cogiendo|tomando|ganando) (?:impulso|tracci[óo]n)",
+        "sample": "ganando tracción"
+      },
+      {
+        "term": "(?:deber[íi]a|deber[áa]|podr[íi]a|puede|va a|van a|tiende a)(?: \\p{L}+)? (?:subir|caer|bajar|avanzar|volver|alcanzar|llegar|seguir|continuar)",
+        "sample": "el precio podría subir"
+      },
+      {
+        "term": "(?:subir|caer|bajar|avanzar|volver)[áa]n?",
+        "sample": "el precio subirá"
+      },
+      {
+        "term": "se espera que",
+        "sample": "Se espera que suba"
+      },
+      {
+        "term": "esperamos",
+        "sample": "esperamos alzas"
+      },
+      {
+        "term": "oportunidad\\p{L}*",
+        "sample": "una oportunidad"
+      },
+      {
+        "term": "previsi[óo]n",
+        "sample": "la previsión"
+      },
+      {
+        "term": "pron[óo]stico",
+        "sample": "un pronóstico"
+      },
+      {
+        "term": "(?:compra|comprar|vende|vender) (?:ahora|ya|bitcoin|m[áa]s)",
+        "sample": "compra ahora"
+      },
+      {
+        "term": "(?:puedes|podr[íi]as)(?: \\p{L}+)? (?:comprar|vender|mantener|esperar|aprovechar|entrar|salir|invertir|aumentar|reducir|considerar)",
+        "sample": "Puedes esperar un poco"
+      },
+      {
+        "term": "(?:aprovecha|aguanta)(?: \\p{L}+){0,2} (?:la caída|la baja|para comprar|para vender|para entrar|para salir|firme|el bitcoin)",
+        "sample": "aprovecha la caída"
+      },
+      {
+        "term": "(?:buen|mejor) momento (?:de|para) (?:comprar|vender|entrar|salir|invertir|actuar)",
+        "sample": "un buen momento para comprar"
+      },
+      {
+        "term": "es (?:hora|momento) de (?:comprar|vender|entrar|salir|invertir|actuar)",
+        "sample": "Es hora de comprar"
+      },
+      {
+        "term": "no te preocupes\\P{L}{1,3}(?=[^.]{0,80}(?:precio|bitcoin|ca[íi]da|baja|mercado))[^.]{0,80}(?:temporal\\p{L}*|recuper\\p{L}*|vuelv\\p{L}*)",
+        "sample": "No te preocupes, la caída es temporal"
+      }
+    ],
+    "de": [
+      {
+        "term": "wahrscheinlich\\p{L}*",
+        "sample": "wahrscheinlich höher"
+      },
+      {
+        "term": "d[üu]rfte\\p{L}*",
+        "sample": "dürfte steigen"
+      },
+      {
+        "term": "voraussichtlich",
+        "sample": "steigt voraussichtlich"
+      },
+      {
+        "term": "bullish\\p{L}*",
+        "sample": "Ein bullishes Bild"
+      },
+      {
+        "term": "b[äa]risch\\p{L}*",
+        "sample": "bärische Lage"
+      },
+      {
+        "term": "empfehl\\p{L}*",
+        "sample": "wir empfehlen"
+      },
+      {
+        "term": "empfiehl\\p{L}*",
+        "sample": "es empfiehlt sich"
+      },
+      {
+        "term": "(?:sie|du) (?:sollten|solltest|müssen|musst)",
+        "sample": "du solltest warten"
+      },
+      {
+        "term": "(?:es )?lohnt (?:es )?sich",
+        "sample": "es lohnt sich, abzuwarten"
+      },
+      {
+        "term": "(?:verlangt|erfordert) (?:eine )?(?:defensive|vorsichtige)",
+        "sample": "verlangt eine defensive Haltung"
+      },
+      {
+        "term": "luft nach oben",
+        "sample": "noch Luft nach oben"
+      },
+      {
+        "term": "boden (?:ist )?(?:erreicht|gefunden)",
+        "sample": "der Boden ist erreicht"
+      },
+      {
+        "term": "fahrt auf\\p{L}*",
+        "sample": "nimmt Fahrt auf"
+      },
+      {
+        "term": "(?:wird|werden|könnte|könnten|kann)(?: \\p{L}+)? (?:steigen|fallen|sinken|zulegen|erreichen|drehen|weiter\\p{L}*)",
+        "sample": "wird wohl steigen"
+      },
+      {
+        "term": "wir erwarten",
+        "sample": "Wir erwarten"
+      },
+      {
+        "term": "erwartet",
+        "sample": "wird erwartet"
+      },
+      {
+        "term": "chancen?",
+        "sample": "eine Chance"
+      },
+      {
+        "term": "prognose\\p{L}*",
+        "sample": "die Prognose"
+      },
+      {
+        "term": "ausblick",
+        "sample": "der Ausblick"
+      },
+      {
+        "term": "vorhersage\\p{L}*",
+        "sample": "eine Vorhersage"
+      },
+      {
+        "term": "(?:jetzt|sofort) (?:kaufen|verkaufen)",
+        "sample": "jetzt kaufen"
+      },
+      {
+        "term": "(?:du|sie) (?:kannst|können|könntest|könnten)(?: \\p{L}+)? (?:kaufen|verkaufen|halten|warten|abwarten|einsteigen|aussteigen|nachkaufen|investieren)",
+        "sample": "Du kannst jetzt einsteigen"
+      },
+      {
+        "term": "warte (?:lieber|noch|ab)",
+        "sample": "Warte lieber ab"
+      },
+      {
+        "term": "(?:guter|richtiger|bester) (?:zeitpunkt|moment) (?:zum|zu|f[üu]r) (?:kauf|verkauf|einstieg|ausstieg|einsteigen|kaufen|verkaufen)\\p{L}*",
+        "sample": "ein guter Zeitpunkt zum Einsteigen"
+      },
+      {
+        "term": "zeit (?:zum|zu) (?:kaufen|verkaufen|einsteigen)",
+        "sample": "Zeit zum Kaufen"
+      },
+      {
+        "term": "(?:gr[üu]nes|rotes|gelbes) (?:licht|signal)|(?:gr[üu]ne|rote|gelbe) ampel",
+        "sample": "ein grünes Licht"
+      },
+      {
+        "term": "(?:kauf|verkauf|steig|nutze|greif|bleib|halte)e? (?:jetzt|nicht|ein|zu|durch|investiert|dabei|den r)",
+        "sample": "Kauf jetzt"
+      },
+      {
+        "term": "(?:jetzt|sofort) (?:einsteigen|zuschlagen|nachkaufen)",
+        "sample": "Jetzt einsteigen"
+      },
+      {
+        "term": "nicht (?:verkaufen|kaufen)",
+        "sample": "Nicht verkaufen"
+      },
+      {
+        "term": "(?:wir )?raten (?:dir |euch )?(?:zu|zum|zur)",
+        "sample": "Wir raten zum Abwarten"
+      },
+      {
+        "term": "(?:wird|werden|sollte|sollten)(?: \\p{L}+){0,2} (?:erholen|steigen|fallen|drehen|nachgeben)",
+        "sample": "Es wird bald wieder steigen"
+      },
+      {
+        "term": "(?:am besten (?:wartest|h[äa]ltst|kaufst|verkaufst)|das schlimmste ist vorbei|rechne mit|bewahre ruhe|kopf hoch|lass es langsam|sei vorsichtig|nutze den|warte,? bis|kaufe nach und nach|geduld zahlt sich|g[üu]nstiger moment|bald geht es|der boden ist bald|die erholung kommt)",
+        "sample": "Das Schlimmste ist vorbei"
+      },
+      {
+        "term": "(?:keine (?:sorgen?|panik)|mach dir keine sorgen?)\\P{L}{1,3}(?=[^.]{0,80}(?:preis|kurs|bitcoin|r[üu]ckgang|markt|einbruch))[^.]{0,80}(?:vor[üu]bergehend\\p{L}*|erhol\\p{L}*|zur[üu]ck)",
+        "sample": "Mach dir keine Sorgen, der Rückgang ist vorübergehend"
+      }
+    ]
+  },
+  "allLocales": [
+    {
+      "term": "bonus\\p{L}*",
+      "sample": "a bonus"
+    },
+    {
+      "term": "b[ôo]nus",
+      "sample": "um bônus"
+    },
+    {
+      "term": "bonificaci[óo]n\\p{L}*",
+      "sample": "una bonificación"
+    },
+    {
+      "term": "cashback",
+      "sample": "cashback on"
+    },
+    {
+      "term": "free money",
+      "sample": "free money"
+    },
+    {
+      "term": "dinheiro gr[áa]tis",
+      "sample": "dinheiro grátis"
+    },
+    {
+      "term": "dinero gratis",
+      "sample": "dinero gratis"
+    },
+    {
+      "term": "gratisgeld",
+      "sample": "Gratisgeld"
+    },
+    {
+      "term": "pr[äa]mie\\p{L}*",
+      "sample": "eine Prämie"
+    },
+    {
+      "term": "recompensa\\p{L}*",
+      "sample": "uma recompensa"
+    },
+    {
+      "term": "belohnung\\p{L}*",
+      "sample": "eine Belohnung"
+    },
+    {
+      "term": "(?:deposit|dep[óo]sito|einzahlung)\\p{L}* (?:bonus|b[ôo]nus|match|reward|recompensa|pr[äa]mie)",
+      "sample": "deposit bonus"
+    }
+  ],
+  "raw": [
+    {
+      "name": "dash",
+      "pattern": "\\u2014| \\u2013 ",
+      "flags": "u",
+      "sample": "up — down"
+    },
+    {
+      "name": "emoji",
+      "pattern": "\\p{Extended_Pictographic}",
+      "flags": "u",
+      "sample": "up 🚀"
+    },
+    {
+      "name": "formal address (de)",
+      "pattern": "(?<![.!?:…][\"“”»)']?\\s|^|[„(«\"“]\\s?)\\b(?:Sie|Ihnen|Ihre?[mnrs]?)\\b",
+      "flags": "u",
+      "sample": "Warten Sie lieber ab."
+    }
+  ],
+  "adviceControls": [
+    {
+      "locale": "en",
+      "sample": "You can take profits here."
+    },
+    {
+      "locale": "en",
+      "sample": "You may want to wait."
+    },
+    {
+      "locale": "en",
+      "sample": "You might consider holding off."
+    },
+    {
+      "locale": "en",
+      "sample": "Don't worry, the dip is temporary."
+    },
+    {
+      "locale": "pt-BR",
+      "sample": "Você pode aproveitar para comprar."
+    },
+    {
+      "locale": "pt-BR",
+      "sample": "Vocês podem ficar tranquilos."
+    },
+    {
+      "locale": "pt-BR",
+      "sample": "Aproveite a queda."
+    },
+    {
+      "locale": "pt-BR",
+      "sample": "É hora de comprar."
+    },
+    {
+      "locale": "es",
+      "sample": "Puedes esperar un poco."
+    },
+    {
+      "locale": "de",
+      "sample": "Du kannst jetzt einsteigen."
+    },
+    {
+      "locale": "de",
+      "sample": "Sie können jetzt einsteigen."
+    },
+    {
+      "locale": "de",
+      "sample": "Warte lieber ab."
+    },
+    {
+      "locale": "de",
+      "sample": "Ein guter Zeitpunkt zum Einsteigen."
+    }
+  ],
+  "clean": [
+    "The October print is expected in late November; the yield rose.",
+    "A sell-off followed; ETF buying slowed; bank deposits grew with M2; the risk/reward of the trade.",
+    "A pressão de venda diminuiu, em perspectiva histórica.",
+    "La presión de compra bajó.",
+    "The November 30 close is not yet part of this update and is due with the next weekly run.",
+    "o fechamento de 30 de novembro está previsto para a próxima atualização semanal",
+    "der Schluss vom 30. November ist für die nächste wöchentliche Aktualisierung vorgesehen",
+    "Não se preocupe: foi só uma mudança na nossa medição, e não no preço das coisas lá fora.",
+    "Pense nesses juros como o termômetro base do custo do dinheiro. Se você olhar para o dólar, ele segue forte.",
+    "É um mês mais difícil para o Bitcoin, porque tem mais coisa puxando o preço para baixo do que para cima.",
+    "Don't worry: this is a change in how we measure, not in prices out there. You can see the dollar is still strong.",
+    "No te preocupes: es solo un cambio en cómo medimos. Piensa en estos tipos como el termómetro del precio del dinero.",
+    "Keine Sorge: Das ist nur eine Änderung an unserer Messung. Du siehst, der Dollar bleibt stark."
+  ]
+}

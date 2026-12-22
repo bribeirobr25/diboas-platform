@@ -188,12 +188,11 @@ describe('state cards (backdrop)', () => {
    * below now carry the REAL shape of both fields.
    */
   const REAL_SUMMARY =
-    'Macro conditions are mixed: the dollar and liquidity on the supportive side, ' +
-    'yields on the restrictive side (2 of 3 points).';
+    'Money conditions are mixed: the dollar and the money in circulation helping, ' +
+    'the cost of money not (2 of 3 points).';
   const REAL_LEAD =
-    'Macro conditions are mixed: the dollar and liquidity on the supportive side, ' +
-    'yields on the restrictive side. The dollar is still below its 20 week trend. ' +
-    'Money has not got cheaper. Liquidity keeps expanding.';
+    'Money conditions are mixed: the dollar and the money in circulation helping, ' +
+    'the cost of money not. The dollar is soft: below its 20-week average, with a weak strength reading.';
 
   const withCopy = (summary?: string, lead?: string) => {
     const data = macroData(['ACTIVE', 'INACTIVE', 'ACTIVE']);
@@ -210,8 +209,8 @@ describe('state cards (backdrop)', () => {
   it('should take the state-view lead, first sentence only (view-voice)', () => {
     const m = umbrellaCardModel(backdrop, withCopy(REAL_SUMMARY, REAL_LEAD));
     expect(m.plainLine).toBe(
-      'Macro conditions are mixed: the dollar and liquidity on the supportive side, ' +
-        'yields on the restrictive side.'
+      'Money conditions are mixed: the dollar and the money in circulation helping, ' +
+        'the cost of money not.'
     );
   });
 
@@ -237,7 +236,7 @@ describe('state cards (backdrop)', () => {
   it('should still fall back to a summary that carries no score', () => {
     // Refusing is about the score, not about the fallback. A pre-state_view
     // payload whose summary is clean is still better than a bare card.
-    const clean = 'Macro conditions are mixed: the dollar supportive, yields restrictive.';
+    const clean = 'Money conditions are mixed: the dollar helping, the cost of money not.';
     const m = umbrellaCardModel(backdrop, withCopy(clean, undefined));
     expect(m.plainLine).toBe(clean);
   });

@@ -1,127 +1,127 @@
 {
-  "_comment": "P3 group-summary templates keyed by awarded-points level: weak (<1/3 of max), mixed (1/3–2/3), strong (>2/3). {points}/{max} slots available. Voice matches the memo register.",
+  "_comment": "P3 group-summary templates keyed by awarded-points level: weak (<1/3 of max), mixed (1/3–2/3), strong (>2/3). {points}/{max} slots available. Plain voice since 5.1133, held by PLAIN-VOICE-1 (templatePlainVoice.test.ts): change a sentence only with its approved text in all four languages.",
   "btc_structure": {
     "weak": {
-      "en": "Bitcoin's own structure is damaged: the monthly trend lines are broken and momentum offers little support ({points} of {max} points).",
-      "pt-BR": "A própria estrutura do Bitcoin está comprometida: as linhas de tendência mensais estão rompidas e o momentum dá pouco suporte ({points} de {max} pontos).",
-      "es": "La estructura de Bitcoin está deteriorada: las líneas de tendencia mensuales están rotas y el impulso ofrece poco apoyo ({points} de {max} puntos).",
-      "de": "Bitcoins Struktur ist angeschlagen: Die monatlichen Trendlinien sind gebrochen und das Momentum bietet wenig Halt ({points} von {max} Punkten)."
+      "en": "Bitcoin's own picture is weak: the price is below its monthly trend lines, and its pace readings add little ({points} of {max} points).",
+      "pt-BR": "O quadro do próprio Bitcoin está fraco: o preço está abaixo das suas linhas de tendência mensais, e os medidores de ritmo somam pouco ({points} de {max} pontos).",
+      "es": "El panorama propio de Bitcoin es débil: el precio está por debajo de sus líneas de tendencia mensuales y sus indicadores de ritmo suman poco ({points} de {max} puntos).",
+      "de": "Bitcoins eigenes Bild ist schwach: Der Preis liegt unter seinen monatlichen Trendlinien, und die Tempo-Messwerte tragen wenig bei ({points} von {max} Punkten)."
     },
     "mixed": {
-      "en": "Bitcoin's structure is split: some monthly trend measures hold while others have given way ({points} of {max} points).",
-      "pt-BR": "A estrutura do Bitcoin está dividida: algumas medidas mensais de tendência se sustentam enquanto outras cederam ({points} de {max} pontos).",
-      "es": "La estructura de Bitcoin está dividida: algunas medidas mensuales de tendencia aguantan mientras otras han cedido ({points} de {max} puntos).",
-      "de": "Bitcoins Struktur ist gespalten: Einige monatliche Trendmaße halten, andere haben nachgegeben ({points} von {max} Punkten)."
+      "en": "Bitcoin's own picture is split: some of its monthly trend measures are on its side and others are not ({points} of {max} points).",
+      "pt-BR": "O quadro do próprio Bitcoin está dividido: algumas medidas mensais de tendência estão a favor e outras não ({points} de {max} pontos).",
+      "es": "El panorama propio de Bitcoin está dividido: algunas medidas mensuales de tendencia están a su favor y otras no ({points} de {max} puntos).",
+      "de": "Bitcoins eigenes Bild ist geteilt: Einige monatliche Trendmaße sprechen für Bitcoin, andere nicht ({points} von {max} Punkten)."
     },
     "mixedComposed": {
-      "en": "Bitcoin's structure is split: {supportive} still holding, {against} faltering ({points} of {max} points).",
-      "pt-BR": "A estrutura do Bitcoin está dividida: {supportive} ainda se sustentando, {against} enfraquecendo ({points} de {max} pontos).",
-      "es": "La estructura de Bitcoin está dividida: {supportive} aún aguantando, {against} flaqueando ({points} de {max} puntos).",
-      "de": "Bitcoins Struktur ist gespalten: {supportive} auf der stabilen Seite, {against} auf der schwachen Seite ({points} von {max} Punkten)."
+      "en": "Bitcoin's own picture is split: {supportive} on its side, {against} against it ({points} of {max} points).",
+      "pt-BR": "O quadro do próprio Bitcoin está dividido: {supportive} a favor, {against} contra ({points} de {max} pontos).",
+      "es": "El panorama propio de Bitcoin está dividido: {supportive} a favor, {against} en contra ({points} de {max} puntos).",
+      "de": "Bitcoins eigenes Bild ist geteilt: {supportive} auf der stützenden Seite, {against} auf der schwachen Seite ({points} von {max} Punkten)."
     },
     "strong": {
-      "en": "Bitcoin's structure is sound: price holds its monthly trend lines and momentum confirms ({points} of {max} points).",
-      "pt-BR": "A estrutura do Bitcoin está sólida: o preço mantém as linhas de tendência mensais e o momentum confirma ({points} de {max} pontos).",
-      "es": "La estructura de Bitcoin es sólida: el precio mantiene sus líneas de tendencia mensuales y el impulso confirma ({points} de {max} puntos).",
-      "de": "Bitcoins Struktur ist solide: Der Preis hält seine monatlichen Trendlinien und das Momentum stützt ({points} von {max} Punkten)."
+      "en": "Bitcoin's own picture is strong: the price is above its monthly trend lines, and its pace readings add to that ({points} of {max} points).",
+      "pt-BR": "O quadro do próprio Bitcoin está forte: o preço está acima das suas linhas de tendência mensais, e os medidores de ritmo reforçam isso ({points} de {max} pontos).",
+      "es": "El panorama propio de Bitcoin es fuerte: el precio está por encima de sus líneas de tendencia mensuales y sus indicadores de ritmo lo refuerzan ({points} de {max} puntos).",
+      "de": "Bitcoins eigenes Bild ist stark: Der Preis liegt über seinen monatlichen Trendlinien, und die Tempo-Messwerte stützen das ({points} von {max} Punkten)."
     }
   },
   "macro_environment": {
     "weak": {
-      "en": "The macro backdrop is restrictive: the dollar and yields are not helping, and liquidity gives no offset ({points} of {max} points).",
-      "pt-BR": "O cenário macro é restritivo: dólar e juros não ajudam, e a liquidez não compensa ({points} de {max} pontos).",
-      "es": "El entorno macro es restrictivo: el dólar y los rendimientos no ayudan, y la liquidez no lo compensa ({points} de {max} puntos).",
-      "de": "Das Makro-Umfeld ist restriktiv: Dollar und Renditen helfen nicht, und die Liquidität gleicht nichts aus ({points} von {max} Punkten)."
+      "en": "Money conditions are tight: the dollar and the cost of money are not helping, and the money in circulation does not make up for it ({points} of {max} points).",
+      "pt-BR": "As condições do dinheiro estão apertadas: o dólar e o custo do dinheiro não ajudam, e o dinheiro na praça não compensa ({points} de {max} pontos).",
+      "es": "Las condiciones del dinero son ajustadas: el dólar y el precio del dinero no ayudan, y el dinero en circulación no lo compensa ({points} de {max} puntos).",
+      "de": "Die Geldbedingungen sind eng: Der Dollar und der Preis des Geldes helfen nicht, und die Geldmenge im Umlauf gleicht das nicht aus ({points} von {max} Punkten)."
     },
     "mixed": {
-      "en": "Macro conditions are mixed: part of the backdrop leans supportive while the rest stays restrictive ({points} of {max} points).",
-      "pt-BR": "As condições macro estão mistas: parte do cenário pende para o suporte enquanto o resto segue restritivo ({points} de {max} pontos).",
-      "es": "Las condiciones macro son mixtas: parte del entorno apoya mientras el resto sigue restrictivo ({points} de {max} puntos).",
-      "de": "Die Makro-Bedingungen sind gemischt: Ein Teil des Umfelds stützt, der Rest bleibt restriktiv ({points} von {max} Punkten)."
+      "en": "Money conditions are mixed: part of the picture helps while the rest is tight ({points} of {max} points).",
+      "pt-BR": "As condições do dinheiro estão mistas: parte do quadro ajuda, e o resto está apertado ({points} de {max} pontos).",
+      "es": "Las condiciones del dinero son mixtas: una parte del panorama ayuda y el resto es ajustado ({points} de {max} puntos).",
+      "de": "Die Geldbedingungen sind gemischt: Ein Teil des Bildes hilft, der Rest ist eng ({points} von {max} Punkten)."
     },
     "mixedComposed": {
-      "en": "Macro conditions are mixed: {supportive} on the supportive side, {against} on the restrictive side ({points} of {max} points).",
-      "pt-BR": "As condições macro estão mistas: {supportive} do lado favorável, {against} do lado restritivo ({points} de {max} pontos).",
-      "es": "Las condiciones macro son mixtas: {supportive} del lado favorable, {against} del lado restrictivo ({points} de {max} puntos).",
-      "de": "Die Makro-Bedingungen sind gemischt: {supportive} auf der unterstützenden Seite, {against} auf der restriktiven Seite ({points} von {max} Punkten)."
+      "en": "Money conditions are mixed: {supportive} helping, {against} not ({points} of {max} points).",
+      "pt-BR": "As condições do dinheiro estão mistas: {supportive} ajudando, {against} não ({points} de {max} pontos).",
+      "es": "Las condiciones del dinero son mixtas: {supportive} a favor, {against} en contra ({points} de {max} puntos).",
+      "de": "Die Geldbedingungen sind gemischt: {supportive} auf der helfenden Seite, {against} auf der bremsenden Seite ({points} von {max} Punkten)."
     },
     "strong": {
-      "en": "The macro backdrop is supportive: a softer dollar, easing yields and expanding liquidity are aligned ({points} of {max} points).",
-      "pt-BR": "O cenário macro é favorável: dólar mais fraco, juros cedendo e liquidez em expansão estão alinhados ({points} de {max} pontos).",
-      "es": "El entorno macro es favorable: un dólar más débil, rendimientos a la baja y liquidez en expansión están alineados ({points} de {max} puntos).",
-      "de": "Das Makro-Umfeld ist unterstützend: Weicherer Dollar, nachgebende Renditen und wachsende Liquidität ziehen an einem Strang ({points} von {max} Punkten)."
+      "en": "Money conditions are helping: a softer dollar, cheaper money and more money in circulation point the same way ({points} of {max} points).",
+      "pt-BR": "As condições do dinheiro ajudam: dólar mais fraco, dinheiro mais barato e mais dinheiro na praça apontam para o mesmo lado ({points} de {max} pontos).",
+      "es": "Las condiciones del dinero ayudan: un dólar más débil, dinero más barato y más dinero en circulación apuntan en la misma dirección ({points} de {max} puntos).",
+      "de": "Die Geldbedingungen helfen: Ein schwächerer Dollar, billigeres Geld und mehr Geld im Umlauf ziehen an einem Strang ({points} von {max} Punkten)."
     }
   },
   "institutional_demand": {
     "weak": {
-      "en": "Institutional demand is not confirming: ETF flows are absent or negative in the observed weeks ({points} of {max} points).",
-      "pt-BR": "A demanda institucional não confirma: os fluxos de ETF estão ausentes ou negativos nas semanas observadas ({points} de {max} pontos).",
-      "es": "La demanda institucional no confirma: los flujos de ETF están ausentes o negativos en las semanas observadas ({points} de {max} puntos).",
-      "de": "Die institutionelle Nachfrage bestätigt nicht: ETF-Flüsse fehlen oder sind in den beobachteten Wochen negativ ({points} von {max} Punkten)."
+      "en": "The big Bitcoin funds are not bringing in money steadily: their flows (ETF flows) are missing, or were not positive in enough of the weeks we look at ({points} of {max} points).",
+      "pt-BR": "Os grandes fundos de Bitcoin não estão trazendo dinheiro de forma constante: os seus fluxos (fluxos de ETF) estão ausentes ou não foram positivos em semanas suficientes entre as que olhamos ({points} de {max} pontos).",
+      "es": "Los grandes fondos de Bitcoin no están atrayendo dinero de forma constante: sus flujos (flujos de ETF) faltan o no fueron positivos en suficientes de las semanas que miramos ({points} de {max} puntos).",
+      "de": "Die großen Bitcoin-Fonds ziehen nicht beständig Geld an: Ihre Zuflüsse (ETF-Zuflüsse) fehlen oder waren in zu wenigen der betrachteten Wochen positiv ({points} von {max} Punkten)."
     },
     "mixed": {
-      "en": "Institutional demand is only partly confirming: ETF flows turned positive in some weeks but not enough for a full score ({points} of {max} points).",
-      "pt-BR": "A demanda institucional confirma só em parte: os fluxos de ETF ficaram positivos em algumas semanas, mas não o bastante para a pontuação máxima ({points} de {max} pontos).",
-      "es": "La demanda institucional solo confirma en parte: los flujos de ETF fueron positivos algunas semanas, pero no lo suficiente para la puntuación completa ({points} de {max} puntos).",
-      "de": "Die institutionelle Nachfrage bestätigt nur teilweise: Die ETF-Flüsse waren in einigen Wochen positiv, aber nicht genug für die volle Punktzahl ({points} von {max} Punkten)."
+      "en": "The big Bitcoin funds are bringing in money only in part: more money went in than came out in some weeks, but not in enough of them for the full score ({points} of {max} points).",
+      "pt-BR": "Os grandes fundos de Bitcoin estão trazendo dinheiro só em parte: entrou mais dinheiro do que saiu em algumas semanas, mas não em semanas suficientes para a nota máxima ({points} de {max} pontos).",
+      "es": "Los grandes fondos de Bitcoin solo atraen dinero en parte: entró más dinero del que salió en algunas semanas, pero no en las suficientes para la puntuación completa ({points} de {max} puntos).",
+      "de": "Die großen Bitcoin-Fonds ziehen nur teilweise Geld an: In einigen Wochen floss mehr hinein als heraus, aber nicht oft genug für die volle Punktzahl ({points} von {max} Punkten)."
     },
     "strong": {
-      "en": "Institutional demand is flowing: spot-ETF creations outpaced redemptions in most of the recent weeks ({points} of {max} points).",
-      "pt-BR": "A demanda institucional está entrando: as emissões dos ETFs à vista superaram os resgates na maioria das semanas recentes ({points} de {max} pontos).",
-      "es": "La demanda institucional está entrando: las creaciones de los ETF al contado superaron los reembolsos en la mayoría de las semanas recientes ({points} de {max} puntos).",
-      "de": "Die institutionelle Nachfrage fließt: Zuflüsse in die Spot-ETFs überwogen die Abflüsse in den meisten der letzten Wochen ({points} von {max} Punkten)."
+      "en": "The big Bitcoin funds are bringing in money: more money went into them than came out in most of the recent weeks ({points} of {max} points).",
+      "pt-BR": "Os grandes fundos de Bitcoin estão trazendo dinheiro: entrou mais dinheiro do que saiu na maioria das semanas recentes ({points} de {max} pontos).",
+      "es": "Los grandes fondos de Bitcoin están atrayendo dinero: entró más dinero del que salió en la mayoría de las semanas recientes ({points} de {max} puntos).",
+      "de": "Die großen Bitcoin-Fonds ziehen Geld an: In den meisten der letzten Wochen floss mehr hinein als heraus ({points} von {max} Punkten)."
     },
     "unavailable": {
-      "en": "Institutional demand could not be measured this cycle — the ETF flow read is unavailable, not weak ({points} of {max} points).",
-      "pt-BR": "A demanda institucional não pôde ser medida neste ciclo — a leitura de fluxos de ETF está indisponível, não fraca ({points} de {max} pontos).",
-      "es": "La demanda institucional no pudo medirse en este ciclo: la lectura de flujos de ETF no está disponible, no es débil ({points} de {max} puntos).",
-      "de": "Die institutionelle Nachfrage konnte in diesem Zyklus nicht gemessen werden — die ETF-Flussdaten sind nicht verfügbar, nicht schwach ({points} von {max} Punkten)."
+      "en": "Money going into and out of the big Bitcoin funds (ETF flows) could not be measured this cycle: the reading is missing, not weak ({points} of {max} points).",
+      "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não pôde ser medido neste ciclo: a leitura está faltando, não está fraca ({points} de {max} pontos).",
+      "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no pudo medirse en este ciclo: la lectura falta, no es débil ({points} de {max} puntos).",
+      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), ließ sich in diesem Zyklus nicht messen: Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     },
     "suspended": {
-      "en": "Institutional demand is not assessed while the ETF flow indicator is suspended, because its data cannot be verified week by week. The read is unavailable, not weak ({points} of {max} points).",
-      "pt-BR": "A demanda institucional não é avaliada enquanto o indicador de fluxos de ETF estiver suspenso, porque seus dados não podem ser verificados semana a semana. A leitura está indisponível, não fraca ({points} de {max} pontos).",
-      "es": "La demanda institucional no se evalúa mientras el indicador de flujos de ETF esté suspendido, porque sus datos no pueden verificarse semana a semana. La lectura no está disponible, no es débil ({points} de {max} puntos).",
-      "de": "Die institutionelle Nachfrage wird nicht bewertet, solange der ETF-Fluss-Indikator ausgesetzt ist, weil sich seine Daten nicht Woche für Woche prüfen lassen. Die Werte sind nicht verfügbar, nicht schwach ({points} von {max} Punkten)."
+      "en": "Money going into and out of the big Bitcoin funds (ETF flows) is not scored while we have that measure paused, because its data cannot be checked week by week. The reading is missing, not weak ({points} of {max} points).",
+      "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não entra na nota enquanto esse medidor está pausado, porque os seus dados não podem ser conferidos semana a semana. A leitura está faltando, não está fraca ({points} de {max} pontos).",
+      "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no entra en la puntuación mientras ese indicador esté pausado, porque sus datos no pueden comprobarse semana a semana. La lectura falta, no es débil ({points} de {max} puntos).",
+      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, weil sich ihre Daten nicht Woche für Woche prüfen lassen. Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     }
   },
   "relative_strength": {
     "weak": {
-      "en": "Bitcoin is lagging its benchmarks: it trails gold and the Nasdaq on the weekly trend ({points} of {max} points).",
-      "pt-BR": "O Bitcoin está atrás dos seus referenciais: perde para o ouro e para a Nasdaq na tendência semanal ({points} de {max} pontos).",
-      "es": "Bitcoin va rezagado frente a sus referencias: pierde contra el oro y el Nasdaq en la tendencia semanal ({points} de {max} puntos).",
-      "de": "Bitcoin hinkt seinen Vergleichsmaßstäben hinterher: Gegen Gold und Nasdaq liegt es im Wochentrend zurück ({points} von {max} Punkten)."
+      "en": "Bitcoin is behind in its comparisons: it is doing worse than gold and the Nasdaq on the weekly trend ({points} of {max} points).",
+      "pt-BR": "O Bitcoin está atrás nas suas comparações: vai pior que o ouro e a Nasdaq na tendência semanal ({points} de {max} pontos).",
+      "es": "Bitcoin va por detrás en sus comparaciones: le va peor que al oro y al Nasdaq en la tendencia semanal ({points} de {max} puntos).",
+      "de": "Bitcoin liegt in seinen Vergleichen zurück: Im Wochentrend schlägt es sich schlechter als Gold und der Nasdaq ({points} von {max} Punkten)."
     },
     "mixed": {
-      "en": "Relative strength is split: Bitcoin leads on part of the board while the rest holds firm against it ({points} of {max} points).",
-      "pt-BR": "A força relativa está dividida: o Bitcoin lidera em parte do quadro enquanto o resto resiste ({points} de {max} pontos).",
-      "es": "La fuerza relativa está dividida: Bitcoin lidera frente a algunos de sus referentes mientras el resto resiste ({points} de {max} puntos).",
-      "de": "Die relative Stärke ist geteilt: Bitcoin führt auf einem Teil des Feldes, der Rest hält dagegen ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: it is ahead on some and behind on others ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: ele vai melhor em algumas e pior em outras ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: va por delante en unas y por detrás en otras ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Bei einigen liegt es vorn, bei anderen zurück ({points} von {max} Punkten)."
     },
     "mixedComposed": {
-      "en": "Relative strength is split: Bitcoin leads {supportive} but lags {against} ({points} of {max} points).",
-      "pt-BR": "A força relativa está dividida: o Bitcoin supera {supportive}, mas perde para {against} ({points} de {max} pontos).",
-      "es": "La fuerza relativa está dividida: Bitcoin supera a {supportive}, pero va por detrás de {against} ({points} de {max} puntos).",
-      "de": "Die relative Stärke ist geteilt: Bitcoin schlägt {supportive}, verliert aber gegen {against} ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: Bitcoin is doing better than {supportive} but worse than {against} ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai melhor que {supportive}, mas pior que {against} ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va mejor que a {supportive}, pero peor que a {against} ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin schlägt {supportive}, verliert aber gegen {against} ({points} von {max} Punkten)."
     },
     "mixedBackdropOnly": {
       "_comment": "B1 (2026-08-11): the 'mixed' state where BOTH BTC-relative reads (REL-01 gold, REL-02 Nasdaq) are INACTIVE and the group's point is REL-03 alone — the generic 'mixed' claim 'Bitcoin leads on part of the board' is false there. First hit 2026-08-10 (shipped that week as an editorial override; copy identical).",
-      "en": "Relative strength is split: Bitcoin trails both gold and the Nasdaq, but the wider risk market itself stays structurally healthy ({points} of {max} points).",
-      "pt-BR": "A força relativa está dividida: o Bitcoin perde para o ouro e para a Nasdaq, mas o mercado de risco mais amplo segue estruturalmente saudável ({points} de {max} pontos).",
-      "es": "La fuerza relativa está dividida: Bitcoin pierde contra el oro y el Nasdaq, pero el mercado de riesgo más amplio sigue estructuralmente sano ({points} de {max} puntos).",
-      "de": "Die relative Stärke ist geteilt: Bitcoin liegt hinter Gold und dem Nasdaq zurück, doch der breitere Risikomarkt bleibt strukturell gesund ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: Bitcoin is behind both gold and the Nasdaq, but the wider market itself is above its own trend ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai pior que o ouro e a Nasdaq, mas o mercado amplo está acima da própria tendência ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va peor que al oro y al Nasdaq, pero el mercado amplio está por encima de su propia tendencia ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin liegt hinter Gold und dem Nasdaq, doch der breitere Markt selbst liegt über seinem eigenen Trend ({points} von {max} Punkten)."
     },
     "mixedLeadsBoth": {
       "_comment": "2026-10-28: the mirror of mixedBackdropOnly. BOTH BTC-relative reads (REL-01 gold, REL-02 Nasdaq) are ACTIVE and REL-03 (the Nasdaq's own trend) is INACTIVE, so the group scores 2 of 3. The generic 'mixed' claim 'the rest holds firm against it' is false there: nothing the group compares Bitcoin with is ahead of it. First hit 2026-10-26.",
-      "en": "Relative strength is split: Bitcoin leads both gold and the Nasdaq, but the wider risk market itself has slipped below its trend ({points} of {max} points).",
-      "pt-BR": "A força relativa está dividida: o Bitcoin supera o ouro e a Nasdaq, mas o mercado de risco mais amplo caiu abaixo da própria tendência ({points} de {max} pontos).",
-      "es": "La fuerza relativa está dividida: Bitcoin supera al oro y al Nasdaq, pero el mercado de riesgo más amplio ha caído por debajo de su tendencia ({points} de {max} puntos).",
-      "de": "Die relative Stärke ist geteilt: Bitcoin liegt vor Gold und dem Nasdaq, doch der breitere Risikomarkt ist unter seinen eigenen Trend gefallen ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: Bitcoin is ahead of both gold and the Nasdaq, but the wider market itself is below its own trend ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai melhor que o ouro e a Nasdaq, mas o mercado amplo está abaixo da própria tendência ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va mejor que al oro y al Nasdaq, pero el mercado amplio está por debajo de su propia tendencia ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin liegt vor Gold und dem Nasdaq, doch der breitere Markt selbst liegt unter seinem eigenen Trend ({points} von {max} Punkten)."
     },
     "strong": {
-      "en": "Bitcoin leads its benchmarks: it outpaces gold and the Nasdaq on the weekly trend ({points} of {max} points).",
-      "pt-BR": "O Bitcoin lidera seus referenciais: supera o ouro e a Nasdaq na tendência semanal ({points} de {max} pontos).",
-      "es": "Bitcoin lidera sus referencias: supera al oro y al Nasdaq en la tendencia semanal ({points} de {max} puntos).",
-      "de": "Bitcoin führt seine Vergleichsmaßstäbe an: Im Wochentrend läuft es Gold und dem Nasdaq voraus ({points} von {max} Punkten)."
+      "en": "Bitcoin is ahead in its comparisons: it is doing better than gold and the Nasdaq on the weekly trend ({points} of {max} points).",
+      "pt-BR": "O Bitcoin está à frente nas suas comparações: vai melhor que o ouro e a Nasdaq na tendência semanal ({points} de {max} pontos).",
+      "es": "Bitcoin va por delante en sus comparaciones: le va mejor que al oro y al Nasdaq en la tendencia semanal ({points} de {max} puntos).",
+      "de": "Bitcoin liegt in seinen Vergleichen vorn: Im Wochentrend schlägt es sich besser als Gold und der Nasdaq ({points} von {max} Punkten)."
     }
   }
 }

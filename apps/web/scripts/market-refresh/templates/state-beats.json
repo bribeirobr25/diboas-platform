@@ -1,224 +1,268 @@
 {
-  "_comment": "State-grammar lead + depth for /market/backdrop (founder-designed 2026-08-24; PENDING_ALL 5.140 + 5.141). THREE BEATS IN FIXED ORDER (dollar, rates, liquidity), each independently reporting a MOVE or a HOLD, then a depth paragraph carrying the numbers. WHY A SEPARATE FILE FROM group-summaries.json: that file's macro variants end with '({points} of {max} points)' and are rendered on the SCORED Bitcoin view via SignalCardsGrid, where the points belong. Editing them to satisfy 5.140 would strip the points from Bitcoin too. So the state view gets its own points-free openings here and group-summaries.json is left untouched , zero blast radius on the scored view. SELECTOR: opening = the same groupLevel() variant the scored summary uses; beat = moved|hold x supportive|restrictive, where moved means the signal's state differs from the PREVIOUS RUN DAY in run-archive.jsonl (never inferred from levels , a level-based lead implies a recency the data does not have, which is exactly what the 2026-08-24 review caught); depth = the same axis plus a 'fresh' variant used only for the condition that moved. ACTIVE maps to supportive for all three macro signals. HONESTY RULES BAKED IN: (1) no duration claims ('for six weeks') , the archive starts 2026-07-11 so any duration is a floor, not a measurement; 'still' and 'keeps' carry persistence without asserting a length. (2) MAC-02 copy stays CHANGE-relative ('money has not got cheaper') rather than absolute ('money is expensive') because the signal measures the 10 year against its own 20 week trend, not the absolute cost of money. (3) No em dash characters anywhere in this file (founder ruling 2026-08-24; see also 5.132e). (4) No mention of 'the framework' , the subject is the market. LOCALE PASS DONE 2026-08-24 (founder-requested): the non-EN copy is no longer a shape draft. Openings are the LIVE reviewed group-summary text verbatim, minus the points clause, so one concept cannot read two ways across the scored and state views. Beats and depth reuse the vocabulary already published in signal-sentences.json and market-backdrop.json for each locale (pt-BR \"o juro americano de 10 anos\" / \"a oferta monetaria M2 dos EUA\" / \"segue\"; es \"el rendimiento estadounidense a 10 anos\" / \"la masa monetaria M2 de EE. UU.\" / \"interanual\" / \"sigue\", peninsular perfect tense; de \"Die 10-jaehrige US-Rendite\" / \"Die US-Geldmenge M2\" / \"im Jahresvergleich\" / \"haelt sich\"), rather than introducing synonyms. Voice: descriptive throughout, no second person, so the de du/Sie register question does not arise; Q3 holds because nothing here sells, promises or advises, it only states what moved. NOW BEATS (2026-10-21): 'nowSupportive'/'nowRestrictive' replace the moved beats when the previous run day is not 7±1 days back, because the moved beats say 'this week'; they state the new position with no time claim.",
+  "_comment": "State-grammar lead + depth for /market/backdrop (founder-designed 2026-08-24; PENDING_ALL 5.140 + 5.141). THREE BEATS IN FIXED ORDER (dollar, rates, liquidity), each independently reporting a MOVE or a HOLD, then a depth paragraph carrying the numbers. WHY A SEPARATE FILE FROM group-summaries.json: that file's macro variants end with '({points} of {max} points)' and are rendered on the SCORED Bitcoin view via SignalCardsGrid, where the points belong. Editing them to satisfy 5.140 would strip the points from Bitcoin too. So the state view gets its own points-free openings here and group-summaries.json is left untouched , zero blast radius on the scored view. SELECTOR: opening = the same groupLevel() variant the scored summary uses; beat = moved|hold x supportive|restrictive, where moved means the signal's state differs from the PREVIOUS RUN DAY in run-archive.jsonl (never inferred from levels , a level-based lead implies a recency the data does not have, which is exactly what the 2026-08-24 review caught); depth = the same axis plus a 'fresh' variant used only for the condition that moved. ACTIVE maps to supportive for all three macro signals. HONESTY RULES BAKED IN: (1) no duration claims ('for six weeks') , the archive starts 2026-07-11 so any duration is a floor, not a measurement; 'still' and 'keeps' carry persistence without asserting a length. (2) MAC-02 copy stays CHANGE-relative ('money has not got cheaper') rather than absolute ('money is expensive') because the signal measures the 10 year against its own 20 week trend, not the absolute cost of money. (3) No em dash characters anywhere in this file (founder ruling 2026-08-24; see also 5.132e). (4) No mention of 'the framework' , the subject is the market. WORDING REPLACED by the plain voice (5.1133); held by PLAIN-VOICE-1 (templatePlainVoice.test.ts): change a sentence only with its approved text in all four languages. The rules above still bind; the wording quoted in this comment is the earlier text. EARLIER LOCALE PASS 2026-08-24 (founder-requested): the non-EN copy is no longer a shape draft. Openings are the LIVE reviewed group-summary text verbatim, minus the points clause, so one concept cannot read two ways across the scored and state views. Beats and depth reuse the vocabulary already published in signal-sentences.json and market-backdrop.json for each locale (pt-BR \"o juro americano de 10 anos\" / \"a oferta monetaria M2 dos EUA\" / \"segue\"; es \"el rendimiento estadounidense a 10 anos\" / \"la masa monetaria M2 de EE. UU.\" / \"interanual\" / \"sigue\", peninsular perfect tense; de \"Die 10-jaehrige US-Rendite\" / \"Die US-Geldmenge M2\" / \"im Jahresvergleich\" / \"haelt sich\"), rather than introducing synonyms. Voice: descriptive throughout, no second person, so the de du/Sie register question does not arise; Q3 holds because nothing here sells, promises or advises, it only states what moved. NOW BEATS (2026-10-21): 'nowSupportive'/'nowRestrictive' replace the moved beats when the previous run day is not 7±1 days back, because the moved beats say 'this week'; they state the new position with no time claim. READ (5.1133): the sentence in each condition row, per signal state: the scored sentence of signal-sentences.json without its score clause, because a state view carries no score (MM-2).",
   "opening": {
     "weak": {
-      "en": "The macro backdrop is restrictive: the dollar and yields are not helping, and liquidity gives no offset.",
-      "pt-BR": "O cenário macro é restritivo: dólar e juros não ajudam, e a liquidez não compensa.",
-      "es": "El entorno macro es restrictivo: el dólar y los rendimientos no ayudan, y la liquidez no lo compensa.",
-      "de": "Das Makro-Umfeld ist restriktiv: Dollar und Renditen helfen nicht, und die Liquidität gleicht nichts aus."
+      "en": "Money conditions are tight: the dollar and the cost of money are not helping, and the money in circulation does not make up for it.",
+      "pt-BR": "As condições do dinheiro estão apertadas: o dólar e o custo do dinheiro não ajudam, e o dinheiro na praça não compensa.",
+      "es": "Las condiciones del dinero son ajustadas: el dólar y el precio del dinero no ayudan, y el dinero en circulación no lo compensa.",
+      "de": "Die Geldbedingungen sind eng: Der Dollar und der Preis des Geldes helfen nicht, und die Geldmenge im Umlauf gleicht das nicht aus."
     },
     "mixed": {
-      "en": "Macro conditions are mixed: part of the backdrop leans supportive while the rest stays restrictive.",
-      "pt-BR": "As condições macro estão mistas: parte do cenário pende para o suporte enquanto o resto segue restritivo.",
-      "es": "Las condiciones macro son mixtas: parte del entorno apoya mientras el resto sigue restrictivo.",
-      "de": "Die Makro-Bedingungen sind gemischt: Ein Teil des Umfelds stützt, der Rest bleibt restriktiv."
+      "en": "Money conditions are mixed: part of the picture helps while the rest is tight.",
+      "pt-BR": "As condições do dinheiro estão mistas: parte do quadro ajuda, e o resto está apertado.",
+      "es": "Las condiciones del dinero son mixtas: una parte del panorama ayuda y el resto es ajustado.",
+      "de": "Die Geldbedingungen sind gemischt: Ein Teil des Bildes hilft, der Rest ist eng."
     },
     "mixedComposed": {
-      "en": "Macro conditions are mixed: {supportive} on the supportive side, {against} on the restrictive side.",
-      "pt-BR": "As condições macro estão mistas: {supportive} do lado favorável, {against} do lado restritivo.",
-      "es": "Las condiciones macro son mixtas: {supportive} del lado favorable, {against} del lado restrictivo.",
-      "de": "Die Makro-Bedingungen sind gemischt: {supportive} auf der unterstützenden Seite, {against} auf der restriktiven Seite."
+      "en": "Money conditions are mixed: {supportive} helping, {against} not.",
+      "pt-BR": "As condições do dinheiro estão mistas: {supportive} ajudando, {against} não.",
+      "es": "Las condiciones del dinero son mixtas: {supportive} a favor, {against} en contra.",
+      "de": "Die Geldbedingungen sind gemischt: {supportive} auf der helfenden Seite, {against} auf der bremsenden Seite."
     },
     "strong": {
-      "en": "The macro backdrop is supportive: a softer dollar, easing yields and expanding liquidity are aligned.",
-      "pt-BR": "O cenário macro é favorável: dólar mais fraco, juros cedendo e liquidez em expansão estão alinhados.",
-      "es": "El entorno macro es favorable: un dólar más débil, rendimientos a la baja y liquidez en expansión están alineados.",
-      "de": "Das Makro-Umfeld ist unterstützend: Weicherer Dollar, nachgebende Renditen und wachsende Liquidität ziehen an einem Strang."
+      "en": "Money conditions are helping: a softer dollar, cheaper money and more money in circulation point the same way.",
+      "pt-BR": "As condições do dinheiro ajudam: dólar mais fraco, dinheiro mais barato e mais dinheiro na praça apontam para o mesmo lado.",
+      "es": "Las condiciones del dinero ayudan: un dólar más débil, dinero más barato y más dinero en circulación apuntan en la misma dirección.",
+      "de": "Die Geldbedingungen helfen: Ein schwächerer Dollar, billigeres Geld und mehr Geld im Umlauf ziehen an einem Strang."
     }
   },
   "beat": {
     "MAC-01": {
       "movedSupportive": {
-        "en": "The dollar crossed below its 20 week trend this week.",
-        "pt-BR": "O dólar caiu abaixo da tendência de 20 semanas nesta semana.",
-        "es": "El dólar cayó por debajo de su tendencia de 20 semanas esta semana.",
-        "de": "Der Dollar ist diese Woche unter seinen 20-Wochen-Trend gefallen."
+        "en": "The dollar turned soft this week: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar ficou fraco nesta semana: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar se debilitó esta semana: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist diese Woche schwach geworden: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "movedRestrictive": {
-        "en": "The dollar climbed back above its 20 week trend this week.",
-        "pt-BR": "O dólar voltou a superar a tendência de 20 semanas nesta semana.",
-        "es": "El dólar volvió a superar su tendencia de 20 semanas esta semana.",
-        "de": "Der Dollar ist diese Woche wieder über seinen 20-Wochen-Trend gestiegen."
+        "en": "The dollar stopped being soft this week. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar deixou de estar fraco nesta semana. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar dejó de estar débil esta semana. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist diese Woche nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "holdSupportive": {
-        "en": "The dollar is still below its 20 week trend.",
-        "pt-BR": "O dólar segue abaixo da tendência de 20 semanas.",
-        "es": "El dólar sigue por debajo de su tendencia de 20 semanas.",
-        "de": "Der Dollar liegt weiter unter seinem 20-Wochen-Trend."
+        "en": "The dollar is soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "holdRestrictive": {
-        "en": "The dollar is still above its 20 week trend.",
-        "pt-BR": "O dólar segue acima da tendência de 20 semanas.",
-        "es": "El dólar sigue por encima de su tendencia de 20 semanas.",
-        "de": "Der Dollar hält sich weiter über seinem 20-Wochen-Trend."
+        "en": "The dollar is not soft. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar não está fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist nicht schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "nowSupportive": {
-        "en": "The dollar is now below its 20 week trend.",
-        "pt-BR": "O dólar agora está abaixo da tendência de 20 semanas.",
-        "es": "El dólar ahora está por debajo de su tendencia de 20 semanas.",
-        "de": "Der Dollar liegt jetzt unter seinem 20-Wochen-Trend."
+        "en": "The dollar is now soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar agora está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar ahora está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist jetzt schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       },
       "nowRestrictive": {
-        "en": "The dollar is now above its 20 week trend.",
-        "pt-BR": "O dólar agora está acima da tendência de 20 semanas.",
-        "es": "El dólar ahora está por encima de su tendencia de 20 semanas.",
-        "de": "Der Dollar liegt jetzt über seinem 20-Wochen-Trend."
+        "en": "The dollar is now no longer soft. Our test for soft: below its 20-week average, with a weak strength reading.",
+        "pt-BR": "O dólar agora não está mais fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
+        "es": "El dólar ahora ya no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
+        "de": "Der Dollar ist jetzt nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
       }
     },
     "MAC-02": {
       "movedSupportive": {
-        "en": "Yields eased below their 20 week trend this week.",
-        "pt-BR": "Os juros caíram abaixo da tendência de 20 semanas nesta semana.",
-        "es": "Los rendimientos cayeron por debajo de su tendencia de 20 semanas esta semana.",
-        "de": "Die Renditen sind diese Woche unter ihren 20-Wochen-Trend gefallen."
+        "en": "The cost of money fell below its 20-week average this week.",
+        "pt-BR": "O custo do dinheiro caiu abaixo da média de 20 semanas nesta semana.",
+        "es": "El precio del dinero cayó por debajo de su media de 20 semanas esta semana.",
+        "de": "Der Preis des Geldes ist diese Woche unter seinen 20-Wochen-Durchschnitt gefallen."
       },
       "movedRestrictive": {
-        "en": "Yields pushed back above their 20 week trend this week.",
-        "pt-BR": "Os juros voltaram a superar a tendência de 20 semanas nesta semana.",
-        "es": "Los rendimientos volvieron a superar su tendencia de 20 semanas esta semana.",
-        "de": "Die Renditen sind diese Woche wieder über ihren 20-Wochen-Trend gestiegen."
+        "en": "The cost of money rose above its 20-week average this week.",
+        "pt-BR": "O custo do dinheiro subiu acima da média de 20 semanas nesta semana.",
+        "es": "El precio del dinero superó su media de 20 semanas esta semana.",
+        "de": "Der Preis des Geldes ist diese Woche über seinen 20-Wochen-Durchschnitt gestiegen."
       },
       "holdSupportive": {
-        "en": "Money has been getting cheaper.",
-        "pt-BR": "O dinheiro vem ficando mais barato.",
-        "es": "El dinero se está abaratando.",
-        "de": "Geld wird weiter günstiger."
+        "en": "The cost of money is below its recent average.",
+        "pt-BR": "O custo do dinheiro está abaixo da sua média recente.",
+        "es": "El precio del dinero está por debajo de su media reciente.",
+        "de": "Der Preis des Geldes liegt unter seinem jüngsten Durchschnitt."
       },
       "holdRestrictive": {
-        "en": "Money has not got cheaper.",
-        "pt-BR": "O dinheiro não ficou mais barato.",
-        "es": "El dinero no se ha abaratado.",
-        "de": "Geld ist nicht günstiger geworden."
+        "en": "The cost of money is above its recent average.",
+        "pt-BR": "O custo do dinheiro está acima da sua média recente.",
+        "es": "El precio del dinero está por encima de su media reciente.",
+        "de": "Der Preis des Geldes liegt über seinem jüngsten Durchschnitt."
       },
       "nowSupportive": {
-        "en": "Yields are now below their 20 week trend.",
-        "pt-BR": "Os juros agora estão abaixo da tendência de 20 semanas.",
-        "es": "Los rendimientos ahora están por debajo de su tendencia de 20 semanas.",
-        "de": "Die Renditen liegen jetzt unter ihrem 20-Wochen-Trend."
+        "en": "The cost of money is now below its 20-week average.",
+        "pt-BR": "O custo do dinheiro agora está abaixo da média de 20 semanas.",
+        "es": "El precio del dinero ahora está por debajo de su media de 20 semanas.",
+        "de": "Der Preis des Geldes liegt jetzt unter seinem 20-Wochen-Durchschnitt."
       },
       "nowRestrictive": {
-        "en": "Yields are now above their 20 week trend.",
-        "pt-BR": "Os juros agora estão acima da tendência de 20 semanas.",
-        "es": "Los rendimientos ahora están por encima de su tendencia de 20 semanas.",
-        "de": "Die Renditen liegen jetzt über ihrem 20-Wochen-Trend."
+        "en": "The cost of money is now above its 20-week average.",
+        "pt-BR": "O custo do dinheiro agora está acima da média de 20 semanas.",
+        "es": "El precio del dinero ahora está por encima de su media de 20 semanas.",
+        "de": "Der Preis des Geldes liegt jetzt über seinem 20-Wochen-Durchschnitt."
       }
     },
     "MAC-03": {
       "movedSupportive": {
-        "en": "Liquidity turned back to expanding this week.",
-        "pt-BR": "A liquidez voltou a crescer nesta semana.",
-        "es": "La liquidez volvió a expandirse esta semana.",
-        "de": "Die Liquidität wächst diese Woche wieder."
+        "en": "The money in circulation is growing again this week: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça voltou a crescer nesta semana: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación vuelve a crecer esta semana: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst diese Woche wieder: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "movedRestrictive": {
-        "en": "Liquidity stopped expanding this week.",
-        "pt-BR": "A liquidez parou de crescer nesta semana.",
-        "es": "La liquidez dejó de expandirse esta semana.",
-        "de": "Die Liquidität wächst diese Woche nicht mehr."
+        "en": "The money in circulation stopped growing this week, by our test. The test: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça parou de crescer nesta semana, pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación dejó de crecer esta semana, según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst diese Woche nach unserem Kriterium nicht mehr. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "holdSupportive": {
-        "en": "Liquidity keeps expanding.",
-        "pt-BR": "A liquidez segue em expansão.",
-        "es": "La liquidez sigue en expansión.",
-        "de": "Die Liquidität wächst weiter."
+        "en": "The money in circulation is growing: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça está crescendo: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación está creciendo: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "holdRestrictive": {
-        "en": "Liquidity is still not expanding.",
-        "pt-BR": "A liquidez segue estagnada.",
-        "es": "La liquidez sigue estancada.",
-        "de": "Die Liquidität stockt weiter."
+        "en": "The money in circulation is not growing by our test. The test: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça não está crescendo pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación no está creciendo según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst nach unserem Kriterium nicht. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "nowSupportive": {
-        "en": "Liquidity is expanding again.",
-        "pt-BR": "A liquidez voltou a crescer.",
-        "es": "La liquidez vuelve a expandirse.",
-        "de": "Die Liquidität wächst wieder."
+        "en": "The money in circulation is growing again: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça voltou a crescer: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación vuelve a crecer: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst wieder: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "nowRestrictive": {
-        "en": "Liquidity is no longer expanding.",
-        "pt-BR": "A liquidez parou de crescer.",
-        "es": "La liquidez ya no se expande.",
-        "de": "Die Liquidität wächst nicht mehr."
+        "en": "The money in circulation is no longer growing by our test. The test: up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça não está mais crescendo pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación ya no está creciendo según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf wächst nach unserem Kriterium nicht mehr. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
       }
     }
   },
   "depth": {
     "MAC-01": {
       "supportive": {
-        "en": "The dollar closed at {closePrecise} against a {ema20Precise} trend, {gapAbsPrecise}% below, with a momentum reading of {rsi}.",
-        "pt-BR": "O índice amplo do dólar fechou em {closePrecise} contra uma tendência de {ema20Precise}, {gapAbsPrecise}% abaixo, com uma leitura de momentum de {rsi}.",
-        "es": "El índice amplio del dólar cerró en {closePrecise} frente a una tendencia de {ema20Precise}, un {gapAbsPrecise}% por debajo, con una lectura de momentum de {rsi}.",
-        "de": "Der breite Dollar-Index schloss bei {closePrecise} gegenüber einem Trend von {ema20Precise}, {gapAbsPrecise}% darunter, bei einem Momentum-Wert von {rsi}."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% below its average of {ema20Precise}, with a strength reading (RSI) of {rsi}.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% abaixo da sua média de {ema20Precise}, com o medidor de força (RSI) em {rsi}.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% por debajo de su media de {ema20Precise}, con su indicador de fuerza (RSI) en {rsi}.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}, bei einem Kraft-Messwert (RSI) von {rsi}."
       },
       "restrictive": {
-        "en": "The dollar closed at {closePrecise} against a {ema20Precise} trend, {gapAbsPrecise}% above, with a momentum reading of {rsi}.",
-        "pt-BR": "O índice amplo do dólar fechou em {closePrecise} contra uma tendência de {ema20Precise}, {gapAbsPrecise}% acima, com uma leitura de momentum de {rsi}.",
-        "es": "El índice amplio del dólar cerró en {closePrecise} frente a una tendencia de {ema20Precise}, un {gapAbsPrecise}% por encima, con una lectura de momentum de {rsi}.",
-        "de": "Der breite Dollar-Index schloss bei {closePrecise} gegenüber einem Trend von {ema20Precise}, {gapAbsPrecise}% darüber, bei einem Momentum-Wert von {rsi}."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% away from its average of {ema20Precise}, with a strength reading (RSI) of {rsi}.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, a {gapAbsPrecise}% da sua média de {ema20Precise}, com o medidor de força (RSI) em {rsi}.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, a un {gapAbsPrecise}% de su media de {ema20Precise}, con su indicador de fuerza (RSI) en {rsi}.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% von seinem Durchschnitt von {ema20Precise} entfernt, bei einem Kraft-Messwert (RSI) von {rsi}."
       },
       "freshSupportive": {
-        "en": "The dollar closed at {closePrecise} against a {ema20Precise} trend, {gapAbsPrecise}% below, after sitting {priorGapAbsPrecise}% above it a week earlier. That is a fresh crossing.",
-        "pt-BR": "O índice amplo do dólar fechou em {closePrecise} contra uma tendência de {ema20Precise}, {gapAbsPrecise}% abaixo, depois de estar {priorGapAbsPrecise}% acima uma semana antes. O rompimento é recente.",
-        "es": "El índice amplio del dólar cerró en {closePrecise} frente a una tendencia de {ema20Precise}, un {gapAbsPrecise}% por debajo, tras estar un {priorGapAbsPrecise}% por encima una semana antes. El cruce es reciente.",
-        "de": "Der breite Dollar-Index schloss bei {closePrecise} gegenüber einem Trend von {ema20Precise}, {gapAbsPrecise}% darunter, nachdem er eine Woche zuvor {priorGapAbsPrecise}% darüber lag. Der Trendbruch ist frisch."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% below its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% from it.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% abaixo da sua média de {ema20Precise}; uma semana antes estava a {priorGapAbsPrecise}% dela.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% por debajo de su media de {ema20Precise}; una semana antes estaba a un {priorGapAbsPrecise}% de ella.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}; eine Woche zuvor lag er {priorGapAbsPrecise}% davon entfernt."
       },
       "freshRestrictive": {
-        "en": "The dollar closed at {closePrecise} against a {ema20Precise} trend, {gapAbsPrecise}% above, after sitting {priorGapAbsPrecise}% below it a week earlier. That is a fresh crossing.",
-        "pt-BR": "O índice amplo do dólar fechou em {closePrecise} contra uma tendência de {ema20Precise}, {gapAbsPrecise}% acima, depois de estar {priorGapAbsPrecise}% abaixo uma semana antes. O rompimento é recente.",
-        "es": "El índice amplio del dólar cerró en {closePrecise} frente a una tendencia de {ema20Precise}, un {gapAbsPrecise}% por encima, tras estar un {priorGapAbsPrecise}% por debajo una semana antes. El cruce es reciente.",
-        "de": "Der breite Dollar-Index schloss bei {closePrecise} gegenüber einem Trend von {ema20Precise}, {gapAbsPrecise}% darüber, nachdem er eine Woche zuvor {priorGapAbsPrecise}% darunter lag. Der Trendbruch ist frisch."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% away from its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% below it.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, a {gapAbsPrecise}% da sua média de {ema20Precise}; uma semana antes estava {priorGapAbsPrecise}% abaixo dela.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, a un {gapAbsPrecise}% de su media de {ema20Precise}; una semana antes estaba un {priorGapAbsPrecise}% por debajo de ella.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% von seinem Durchschnitt von {ema20Precise} entfernt; eine Woche zuvor lag er {priorGapAbsPrecise}% darunter."
       }
     },
     "MAC-02": {
       "supportive": {
-        "en": "The US 10 year at {closePrecise}% sits below its own {ema20Precise}% trend.",
-        "pt-BR": "O juro americano de 10 anos, a {closePrecise}%, está abaixo da tendência de 20 semanas ({ema20Precise}%).",
-        "es": "El rendimiento estadounidense a 10 años, en {closePrecise}%, está por debajo de su tendencia de 20 semanas ({ema20Precise}%).",
-        "de": "Die 10-jährige US-Rendite liegt mit {closePrecise}% unter ihrem 20-Wochen-Trend ({ema20Precise}%)."
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, below its 20-week average of {ema20Precise}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}%, abaixo da média de 20 semanas ({ema20Precise}%).",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}%, por debajo de su media de 20 semanas ({ema20Precise}%).",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}%, unter dem 20-Wochen-Durchschnitt ({ema20Precise}%)."
       },
       "restrictive": {
-        "en": "The US 10 year at {closePrecise}% holds above its own {ema20Precise}% trend.",
-        "pt-BR": "O juro americano de 10 anos, a {closePrecise}%, segue acima da tendência de 20 semanas ({ema20Precise}%).",
-        "es": "El rendimiento estadounidense a 10 años, en {closePrecise}%, sigue por encima de su tendencia de 20 semanas ({ema20Precise}%).",
-        "de": "Die 10-jährige US-Rendite hält sich mit {closePrecise}% über ihrem 20-Wochen-Trend ({ema20Precise}%)."
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}%, above its 20-week average of {ema20Precise}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}%, acima da média de 20 semanas ({ema20Precise}%).",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}%, por encima de su media de 20 semanas ({ema20Precise}%).",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}%, über dem 20-Wochen-Durchschnitt ({ema20Precise}%)."
       },
       "freshSupportive": {
-        "en": "The US 10 year at {closePrecise}% dropped below its own {ema20Precise}% trend, after sitting at {priorClosePrecise}% a week earlier.",
-        "pt-BR": "O juro americano de 10 anos, a {closePrecise}%, caiu abaixo da tendência de 20 semanas ({ema20Precise}%), depois de estar em {priorClosePrecise}% uma semana antes.",
-        "es": "El rendimiento estadounidense a 10 años, en {closePrecise}%, cayó por debajo de su tendencia de 20 semanas ({ema20Precise}%), tras estar en {priorClosePrecise}% una semana antes.",
-        "de": "Die 10-jährige US-Rendite fiel mit {closePrecise}% unter ihren 20-Wochen-Trend ({ema20Precise}%), nachdem sie eine Woche zuvor bei {priorClosePrecise}% lag."
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed below its 20-week average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}% e cruzou para baixo da média de 20 semanas ({ema20Precise}%); uma semana antes estava em {priorClosePrecise}%.",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}% y ha cruzado por debajo de su media de 20 semanas ({ema20Precise}%); una semana antes estaba en {priorClosePrecise}%.",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}% und hat den 20-Wochen-Durchschnitt ({ema20Precise}%) unterschritten; eine Woche zuvor waren es {priorClosePrecise}%."
       },
       "freshRestrictive": {
-        "en": "The US 10 year at {closePrecise}% rose back above its own {ema20Precise}% trend, after sitting at {priorClosePrecise}% a week earlier.",
-        "pt-BR": "O juro americano de 10 anos, a {closePrecise}%, voltou a superar a tendência de 20 semanas ({ema20Precise}%), depois de estar em {priorClosePrecise}% uma semana antes.",
-        "es": "El rendimiento estadounidense a 10 años, en {closePrecise}%, volvió a superar su tendencia de 20 semanas ({ema20Precise}%), tras estar en {priorClosePrecise}% una semana antes.",
-        "de": "Die 10-jährige US-Rendite stieg mit {closePrecise}% wieder über ihren 20-Wochen-Trend ({ema20Precise}%), nachdem sie eine Woche zuvor bei {priorClosePrecise}% lag."
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {closePrecise}% and has crossed above its 20-week average of {ema20Precise}%; a week earlier it was {priorClosePrecise}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {closePrecise}% e cruzou para cima da média de 20 semanas ({ema20Precise}%); uma semana antes estava em {priorClosePrecise}%.",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {closePrecise}% y ha cruzado por encima de su media de 20 semanas ({ema20Precise}%); una semana antes estaba en {priorClosePrecise}%.",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {closePrecise}% und hat den 20-Wochen-Durchschnitt ({ema20Precise}%) überschritten; eine Woche zuvor waren es {priorClosePrecise}%."
       }
     },
     "MAC-03": {
       "supportive": {
-        "en": "M2 is up {roc12m}% over the year and added roughly ${mom}bn on the month.",
-        "pt-BR": "A oferta monetária M2 dos EUA cresce {roc12m}% em 12 meses e somou cerca de {mom} bilhões de dólares no mês.",
-        "es": "La masa monetaria M2 de EE. UU. crece un {roc12m}% interanual y sumó cerca de {mom} mil millones de dólares en el mes.",
-        "de": "Die US-Geldmenge M2 wächst im Jahresvergleich um {roc12m}% und legte im Monat um rund {mom} Mrd. US-Dollar zu."
+        "en": "The money in circulation in the US (M2) is up {roc12m}% on the year and grew by about ${mom}bn in the month.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) cresce {roc12m}% em 12 meses e somou cerca de {mom} bilhões de dólares no mês.",
+        "es": "El dinero en circulación en EE. UU. (M2) crece un {roc12m}% interanual y sumó cerca de {mom} mil millones de dólares en el mes.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) wächst im Jahresvergleich um {roc12m}% und legte im Monat um rund {mom} Mrd. US-Dollar zu."
       },
       "restrictive": {
-        "en": "M2 is running at {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
-        "pt-BR": "A oferta monetária M2 dos EUA está em {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
-        "es": "La masa monetaria M2 de EE. UU. está en un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
-        "de": "Die US-Geldmenge M2 liegt bei {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+        "en": "The money in circulation in the US (M2) changed by {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) variou {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
+        "es": "El dinero en circulación en EE. UU. (M2) varió un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) hat sich im Jahresvergleich um {roc12m}% verändert, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
       },
       "freshSupportive": {
-        "en": "M2 turned back to expanding, up {roc12m}% over the year with a monthly change of ${mom}bn.",
-        "pt-BR": "A oferta monetária M2 dos EUA voltou a crescer: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
-        "es": "La masa monetaria M2 de EE. UU. volvió a expandirse: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
-        "de": "Die US-Geldmenge M2 wächst wieder: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+        "en": "The money in circulation in the US (M2) is growing again: up {roc12m}% on the year, with a monthly change of ${mom}bn.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) voltou a crescer: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
+        "es": "El dinero en circulación en EE. UU. (M2) vuelve a crecer: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) wächst wieder: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
       },
       "freshRestrictive": {
-        "en": "M2 stopped expanding, running at {roc12m}% over the year with a monthly change of {momSigned} billion dollars.",
-        "pt-BR": "A oferta monetária M2 dos EUA parou de crescer: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
-        "es": "La masa monetaria M2 de EE. UU. dejó de expandirse: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
-        "de": "Die US-Geldmenge M2 wächst nicht mehr: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+        "en": "The money in circulation in the US (M2) no longer passes our growth test: {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) não passa mais no nosso critério de crescimento: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
+        "es": "El dinero en circulación en EE. UU. (M2) ya no cumple nuestro criterio de crecimiento: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) erfüllt unser Wachstumskriterium nicht mehr: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+      }
+    }
+  },
+  "read": {
+    "MAC-01": {
+      "ACTIVE": {
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}, below its 20-week average of {ema20Precise}, with a weak strength reading (RSI) of {rsi}.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}, abaixo da sua média de 20 semanas ({ema20Precise}), com o medidor de força (RSI) fraco, em {rsi}.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}, por debajo de su media de 20 semanas ({ema20Precise}), con un indicador de fuerza (RSI) débil, en {rsi}.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem schwachen Kraft-Messwert (RSI) von {rsi}."
+      },
+      "INACTIVE": {
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. We call the dollar soft only when it is below that average and its strength reading is under 50; that is not the case.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. Só chamamos o dólar de fraco quando ele está abaixo dessa média e o medidor de força está abaixo de 50; não é o caso.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50; no es el caso.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Kraft-Messwert (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht; das ist nicht der Fall."
+      }
+    },
+    "MAC-02": {
+      "ACTIVE": {
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, below its 20-week average of {ema20}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, abaixo da sua média de 20 semanas ({ema20}%).",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por debajo de su media de 20 semanas ({ema20}%).",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, unter dem 20-Wochen-Durchschnitt von {ema20}%."
+      },
+      "INACTIVE": {
+        "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is {close}%, above its 20-week average of {ema20}%.",
+        "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em {close}%, acima da sua média de 20 semanas ({ema20}%).",
+        "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en {close}%, por encima de su media de 20 semanas ({ema20}%).",
+        "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei {close}%, über dem 20-Wochen-Durchschnitt von {ema20}%."
+      }
+    },
+    "MAC-03": {
+      "ACTIVE": {
+        "en": "The total money circulating in the US economy (M2) is {roc12m}% larger than a year ago and did not shrink from the month before.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) está {roc12m}% maior do que 12 meses atrás e não encolheu em relação ao mês anterior.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un {roc12m}% mayor que hace un año y no se ha reducido respecto al mes anterior.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um {roc12m}% höher und ist gegenüber dem Vormonat nicht geschrumpft."
+      },
+      "INACTIVE": {
+        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. We count it as growing only when it is up on the year and not down from the month before; that is not the case.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. Só contamos que ele está crescendo quando está maior do que 12 meses atrás e não menor do que no mês anterior; não é o caso.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. Solo decimos que crece cuando es mayor que hace un año y no menor que el mes anterior; no es el caso.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Als wachsend zählen wir sie nur, wenn sie über dem Vorjahr und nicht unter dem Vormonat liegt; das ist nicht der Fall."
       }
     }
   }

@@ -83,7 +83,7 @@ describe('beats and depth when the previous run is not a week back', () => {
     };
     const prior = { 'MAC-01': { state: 'INACTIVE' } };
     const lead = composeStateLead(ctx, TEMPLATES, 'en', prior, false);
-    expect(lead).toContain('The dollar is now below its 20 week trend.');
+    expect(lead).toContain(TEMPLATES.beat['MAC-01'].nowSupportive.en);
     expect(lead).not.toMatch(/this week/);
     expect(composeStateLead(ctx, TEMPLATES, 'en', prior, true)).toContain('this week');
   });

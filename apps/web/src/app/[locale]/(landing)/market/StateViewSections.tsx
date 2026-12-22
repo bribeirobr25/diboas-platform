@@ -40,21 +40,21 @@ const FALLBACKS: Record<
     active: 'Softening',
     inactive: 'Firm',
     explainer:
-      'The broad dollar index tracks the US dollar against major currencies. A softer dollar tends to loosen global financial conditions; a firm one keeps them tight.',
+      "This measure follows the US dollar against the world's main currencies (the broad dollar index). When the dollar softens, money around the world tends to get easier to come by; when it stays firm, money stays tight.",
   },
   rates: {
     title: 'Rates',
     active: 'Easing',
     inactive: 'Firm',
     explainer:
-      'The US 10-year Treasury yield is the anchor price of money. Easing yields lower the bar for other assets; firm yields raise it.',
+      'This is the rate the US government pays on money it borrows for 10 years (the 10-year Treasury yield): the base price of money. When it eases, other investments have a lower bar to clear; when it holds firm, the bar goes up.',
   },
   liquidity: {
     title: 'Liquidity',
     active: 'Expanding',
     inactive: 'Contracting',
     explainer:
-      'M2 measures the broad money supply. Expanding liquidity is a supportive backdrop; contraction withdraws it.',
+      'This is the total amount of money circulating in the US economy (M2). When it grows, the markets have a supportive backdrop; when it shrinks, that support is withdrawn.',
   },
 };
 
@@ -126,7 +126,7 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
         <p className={styles.stateExplainer}>
           {t(
             'conditions.sectionExplainer',
-            'Three forces set the weather behind every market: what the dollar is doing, what money costs, and how much of it is moving. No single week decides anything. The direction is what matters.'
+            'Three things shape the climate every market lives in: what the dollar is doing, what money costs, and how much of it is moving around. One week on its own settles nothing; what we watch is the direction.'
           )}
         </p>
       </section>
@@ -162,8 +162,11 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
                   <span className={styles.chevron} aria-hidden="true" />
                 </summary>
                 <div className={styles.conditionBody}>
-                  {/* The weekly generated sentence (drift-gated, CLO-lineage). */}
-                  <p className={styles.conditionRead}>{sig.summary}</p>
+                  {/* The weekly generated sentence without its score clause: `summary`
+                      is the scored view's text and names points (MM-2). */}
+                  {sig.state_view?.read ? (
+                    <p className={styles.conditionRead}>{sig.state_view.read}</p>
+                  ) : null}
                   {/* The static educational explainer — this page's earned
                       differentiator (plan §7 anti-slop resolution). */}
                   <p className={styles.conditionExplainer}>

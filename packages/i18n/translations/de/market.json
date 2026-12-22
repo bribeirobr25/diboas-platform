@@ -19,10 +19,10 @@
     },
     "lowReason": {
       "lead": "Warum die Konfidenz niedrig ist:",
-      "etf": "Für die Bitcoin-ETF-Zuflüsse gibt es seit dem {date} keinen vollständigen Wochenwert. Dieser Indikator ist ausgesetzt und zählt null Punkte, er verändert den Wert selbst also nicht.",
-      "staleOne": "{sources} wurde nicht in der erwarteten Zeit aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
-      "staleOther": "{sources} wurden nicht in der erwarteten Zeit aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
-      "unavailable": "{count} Datenquellen sind gerade nicht verfügbar, diese Einschätzung umfasst also weniger Indikatoren als sonst."
+      "etf": "Für die Kennzahl, die das Geld verfolgt, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), gibt es seit dem {date} keine vollständige Woche an Daten. Wir haben sie pausiert: Sie zählt null Punkte und verändert den Wert selbst also nicht.",
+      "staleOne": "{sources} wurde nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
+      "staleOther": "{sources} wurden nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
+      "unavailable": "{count} unserer Datenquellen antworten gerade nicht, diese Einschätzung schaut also auf weniger Kennzahlen als sonst."
     },
     "regimeLabels": {
       "VERY_FAVORABLE": "Sehr günstig",
@@ -33,13 +33,13 @@
     },
     "signalsSectionTitle": "Signalgruppen",
     "historicalTitle": "Score im Zeitverlauf",
-    "historicalLead": "Wo das Umfeld war, Woche für Woche, seit das Framework live ist.",
+    "historicalLead": "Wie sich der Wert bewegt hat, Woche für Woche, seit wir diese Einschätzung veröffentlichen.",
     "historicalAriaLabel": "Makro-Umfeld-Bewertung für jede Woche, seit das Framework live ist",
     "historicalTableDate": "Datum",
     "historicalTableScore": "Score",
     "historicalTableRegime": "Regime",
     "dataStatusTitle": "Datenquellen",
-    "dataStatusLead": "Live-Konfidenz je Upstream-Feed.",
+    "dataStatusLead": "Wie aktuell jede unserer Datenquellen gerade ist.",
     "freshness": {
       "FRESH": "Aktuell",
       "DELAYED": "Verzögert",
@@ -56,8 +56,8 @@
       "btcEtf": "Bitcoin-ETF-Zuflüsse"
     },
     "memoToggle": "Das vollständige Wochen-Memo lesen",
-    "coverageNote": "Eingeschränkte Abdeckung: Der ETF-Fluss-Indikator ist ausgesetzt, weil sich seine Daten nicht Woche für Woche prüfen lassen. Seine {points} Punkte zählen nicht, der Wert wird weiter auf der {max}-Punkte-Skala gelesen. Eine dadurch verursachte Änderung des Werts ist eine Änderung in unseren Daten, keine Marktbewegung.",
-    "chartCoverageNote": "Ab dem {date} zählen die Werte den ausgesetzten ETF-Fluss-Indikator nicht mehr. Eine Änderung an dieser Stelle kann den Wegfall seiner Punkte mit Bewegungen der übrigen Signale verbinden.",
+    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
+    "chartCoverageNote": "Ab dem {date} lassen die Werte die pausierte Fonds-Kennzahl weg. Eine Änderung an dieser Stelle kann zwei Dinge mischen: den Wegfall ihrer Punkte und Bewegungen der übrigen Kennzahlen.",
     "dataSource": "Alle Daten stammen von diBoaS Analytics."
   },
   "cta": {
@@ -70,9 +70,9 @@
   },
   "fallback": {
     "outageTitle": "Live-Daten vorübergehend nicht verfügbar",
-    "outageBody": "Wir stellen die Verbindung zu unseren Datenquellen wieder her. Das historische Archiv bleibt verfügbar.",
+    "outageBody": "Wir stellen die Verbindung zu unseren Datenquellen wieder her. Frühere Einschätzungen bleiben gespeichert.",
     "partialOutageTitle": "Einige Datenquellen sind verzögert",
-    "partialOutageBody": "Die meisten Signale sind aktuell. Ein oder mehrere Upstream-Feeds holen auf; die Konfidenz kann niedriger sein als gewohnt."
+    "partialOutageBody": "Die meisten Kennzahlen sind aktuell. Eine oder mehrere unserer Quellen hängen hinterher, die Konfidenz kann also niedriger sein als gewohnt."
   },
   "disclaimer": {
     "host": {
@@ -112,7 +112,7 @@
     }
   },
   "conditions": {
-    "sectionExplainer": "Drei Kräfte bestimmen das Wetter hinter allen Märkten: was der Dollar macht, was Geld kostet und wie viel davon in Bewegung ist. Keine einzelne Woche entscheidet etwas. Die Richtung zählt.",
+    "sectionExplainer": "Drei Dinge bestimmen das Klima, in dem jeder Markt steckt: was der Dollar macht, was Geld kostet und wie viel davon unterwegs ist. Eine einzelne Woche entscheidet nichts; wir schauen auf die Richtung.",
     "depthToggle": "Was hinter den drei Bedingungen steht"
   }
 }

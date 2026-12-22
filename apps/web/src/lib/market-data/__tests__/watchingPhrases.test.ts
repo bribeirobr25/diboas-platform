@@ -32,8 +32,10 @@ const PHRASES = JSON.parse(
   )
 ).watching as Record<string, Record<string, Record<string, string>>>;
 
+// 5.1133 build (refactor step): the summary is composed in lib/plain-summary.mjs,
+// which generate.mjs calls; the selector checks below read that module.
 const GENERATE = readFileSync(
-  join(__dirname, '../../../../scripts/market-refresh/generate.mjs'),
+  join(__dirname, '../../../../scripts/market-refresh/lib/plain-summary.mjs'),
   'utf8'
 );
 
@@ -67,6 +69,22 @@ describe('watching phrases are keyed by (signal x state)', () => {
 });
 
 describe('the ACTIVE phrasing cannot presuppose the condition is absent', () => {
+  // The rule stated positively (5.1133): a list of turn words went blind when the phrases were
+  // reworded, a persistence word cannot. ACTIVE says the condition stays; INACTIVE never does.
+  const PERSISTS: Record<string, RegExp> = {
+    en: /\b(?:stays|keeps)\b/i,
+    'pt-BR': /\b(?:continua|se mantém)(?![\p{L}])/iu,
+    es: /\b(?:sigue|se mantiene|continúa)(?![\p{L}])/iu,
+    de: /\b(?:bleibt|weiter)\b/i,
+  };
+
+  it.each(SIGNALS)('%s should say "stays" when ACTIVE and never when INACTIVE', (id) => {
+    for (const l of LOCALES) {
+      expect(PHRASES[id].ACTIVE[l], `${id}/${l} ACTIVE`).toMatch(PERSISTS[l]);
+      expect(PHRASES[id].INACTIVE[l], `${id}/${l} INACTIVE`).not.toMatch(PERSISTS[l]);
+    }
+  });
+
   // The words that made the live sentence self-contradicting: each implies the
   // supportive condition has NOT happened yet. They belong only to INACTIVE.
   const TURN_WORDS: Record<string, RegExp> = {
@@ -90,14 +108,16 @@ describe('the selector reads the state, not just the id', () => {
     // generate.mjs, so the state-aware FALLBACK line satisfied it while the
     // main lookup was sabotaged back to a fixed state — a guard that could not
     // fail. Scope it to the function that actually composes the sentence.
-    const body = GENERATE.slice(
-      GENERATE.indexOf('function plainSummary'),
-      GENERATE.indexOf('function applyOverride')
-    );
-    expect(body.length, 'plainSummary not found — the instrument, not the finding').toBeGreaterThan(
-      200
-    );
-    expect(body, "plainSummary must resolve the phrase by the signal's own state").toMatch(
+    const body = GENERATE.slice(GENERATE.indexOf('function composePlainSummary'));
+    expect(
+      GENERATE.indexOf('function composePlainSummary'),
+      'composePlainSummary not found — the instrument, not the finding'
+    ).toBeGreaterThan(0);
+    expect(
+      body.length,
+      'composePlainSummary not found — the instrument, not the finding'
+    ).toBeGreaterThan(200);
+    expect(body, "composePlainSummary must resolve the phrase by the signal's own state").toMatch(
       /phrases\.watching\[[^\]]+\]\?\.\[[^\]]*\.state\]/
     );
     expect(body, 'a hardcoded state here is the original defect').not.toMatch(
