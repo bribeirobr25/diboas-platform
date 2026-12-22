@@ -5,7 +5,7 @@
     "past_stale": ["Polygon:ETF (shares-outstanding)"],
     "unavailable": ["Polygon:ETF (shares-outstanding)"]
   },
-  "last_successful_update_at": "2026-12-16T02:29:41.545Z",
+  "last_successful_update_at": "2026-12-22T08:45:52.342Z",
   "sources": [
     {
       "source": "in-repo:monthlyPrices.json (BTC)",
@@ -19,20 +19,20 @@
     {
       "source": "FRED:DGS10",
       "status": "FRESH",
-      "last_updated_at": "2026-12-11T00:00:00Z",
-      "expected_next_update_at": "2026-12-18T20:00:00Z",
-      "stale_after": "2026-12-25T20:00:00Z",
-      "delayed_after": "2026-12-25T00:00:00Z",
-      "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+      "last_updated_at": "2026-12-18T00:00:00Z",
+      "expected_next_update_at": "2026-12-25T20:00:00Z",
+      "stale_after": "2027-01-01T20:00:00Z",
+      "delayed_after": "2027-01-01T00:00:00Z",
+      "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
     },
     {
       "source": "FRED:DTWEXBGS",
       "status": "FRESH",
-      "last_updated_at": "2026-12-11T00:00:00Z",
-      "expected_next_update_at": "2026-12-18T20:00:00Z",
-      "stale_after": "2026-12-25T20:00:00Z",
-      "delayed_after": "2026-12-25T00:00:00Z",
-      "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+      "last_updated_at": "2026-12-18T00:00:00Z",
+      "expected_next_update_at": "2026-12-25T20:00:00Z",
+      "stale_after": "2027-01-01T20:00:00Z",
+      "delayed_after": "2027-01-01T00:00:00Z",
+      "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
     },
     {
       "source": "FRED:M2SL",
@@ -46,20 +46,20 @@
     {
       "source": "FRED:NASDAQCOM",
       "status": "FRESH",
-      "last_updated_at": "2026-12-11T00:00:00Z",
-      "expected_next_update_at": "2026-12-18T20:00:00Z",
-      "stale_after": "2026-12-25T20:00:00Z",
-      "delayed_after": "2026-12-25T00:00:00Z",
-      "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-11)."
+      "last_updated_at": "2026-12-18T00:00:00Z",
+      "expected_next_update_at": "2026-12-25T20:00:00Z",
+      "stale_after": "2027-01-01T20:00:00Z",
+      "delayed_after": "2027-01-01T00:00:00Z",
+      "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
     },
     {
       "source": "Yahoo:GC=F",
       "status": "FRESH",
-      "last_updated_at": "2026-12-11T00:00:00Z",
-      "expected_next_update_at": "2026-12-18T20:00:00Z",
-      "stale_after": "2026-12-25T20:00:00Z",
-      "delayed_after": "2026-12-25T00:00:00Z",
-      "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-11."
+      "last_updated_at": "2026-12-18T00:00:00Z",
+      "expected_next_update_at": "2026-12-25T20:00:00Z",
+      "stale_after": "2027-01-01T20:00:00Z",
+      "delayed_after": "2027-01-01T00:00:00Z",
+      "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-18."
     },
     {
       "source": "Polygon:ETF (shares-outstanding)",

@@ -108,13 +108,13 @@
         "de": "Makro-Umfeld"
       },
       "status": "MIXED",
-      "points_awarded": 2,
+      "points_awarded": 1,
       "max_points": 3,
       "summary": {
-        "en": "Macro conditions are mixed: yields and liquidity on the supportive side, the dollar on the restrictive side (2 of 3 points).",
-        "pt-BR": "As condições macro estão mistas: os juros e a liquidez do lado favorável, o dólar do lado restritivo (2 de 3 pontos).",
-        "es": "Las condiciones macro son mixtas: los rendimientos y la liquidez del lado favorable, el dólar del lado restrictivo (2 de 3 puntos).",
-        "de": "Die Makro-Bedingungen sind gemischt: die Renditen und die Liquidität auf der unterstützenden Seite, der Dollar auf der restriktiven Seite (2 von 3 Punkten)."
+        "en": "Macro conditions are mixed: liquidity on the supportive side, the dollar and yields on the restrictive side (1 of 3 points).",
+        "pt-BR": "As condições macro estão mistas: a liquidez do lado favorável, o dólar e os juros do lado restritivo (1 de 3 pontos).",
+        "es": "Las condiciones macro son mixtas: la liquidez del lado favorable, el dólar y los rendimientos del lado restrictivo (1 de 3 puntos).",
+        "de": "Die Makro-Bedingungen sind gemischt: die Liquidität auf der unterstützenden Seite, der Dollar und die Renditen auf der restriktiven Seite (1 von 3 Punkten)."
       },
       "signals": [
         {
@@ -129,12 +129,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The broad dollar index at 125 holds above its 20-week EMA (122) with RSI 76 — a firm dollar keeps the macro backdrop restrictive.",
-            "pt-BR": "O índice amplo do dólar em 125 segue acima da EMA de 20 semanas (122), com RSI 76 — um dólar firme mantém o cenário macro restritivo.",
-            "es": "El índice amplio del dólar en 125 sigue por encima de su EMA de 20 semanas (122), con RSI 76; un dólar firme mantiene restrictivo el entorno macro.",
-            "de": "Der breite Dollar-Index bei 125 hält sich über seinem 20-Wochen-EMA (122), RSI 76 — ein fester Dollar hält das Makro-Umfeld restriktiv."
+            "en": "The broad dollar index at 126 holds above its 20-week EMA (122) with RSI 78 — a firm dollar keeps the macro backdrop restrictive.",
+            "pt-BR": "O índice amplo do dólar em 126 segue acima da EMA de 20 semanas (122), com RSI 78 — um dólar firme mantém o cenário macro restritivo.",
+            "es": "El índice amplio del dólar en 126 sigue por encima de su EMA de 20 semanas (122), con RSI 78; un dólar firme mantiene restrictivo el entorno macro.",
+            "de": "Der breite Dollar-Index bei 126 hält sich über seinem 20-Wochen-EMA (122), RSI 78 — ein fester Dollar hält das Makro-Umfeld restriktiv."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
         {
           "id": "MAC-02",
@@ -144,16 +144,16 @@
             "es": "Relajación del rendimiento de EE. UU. a 10 años",
             "de": "Entspannung der US-10-Jahres-Rendite"
           },
-          "state": "ACTIVE",
-          "points_awarded": 1,
+          "state": "INACTIVE",
+          "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The US 10-year yield at 4.88% sits below its 20-week trend (4.90%) — easing yields loosen financial conditions.",
-            "pt-BR": "O juro americano de 10 anos em 4,88% está abaixo da tendência de 20 semanas (4,90%) — juros em queda afrouxam as condições financeiras.",
-            "es": "El rendimiento estadounidense a 10 años en 4,88% está por debajo de su tendencia de 20 semanas (4,90%); unos rendimientos a la baja relajan las condiciones financieras.",
-            "de": "Die 10-jährige US-Rendite bei 4,88% liegt unter ihrem 20-Wochen-Trend (4,90%) — nachgebende Renditen lockern die Finanzbedingungen."
+            "en": "The US 10-year yield at 4.98% holds above its 20-week trend (4.91%) — yields have not eased yet.",
+            "pt-BR": "O juro americano de 10 anos em 4,98% segue acima da tendência de 20 semanas (4,91%) — os juros ainda não cederam.",
+            "es": "El rendimiento estadounidense a 10 años en 4,98% sigue por encima de su tendencia de 20 semanas (4,91%); los rendimientos aún no ceden.",
+            "de": "Die 10-jährige US-Rendite bei 4,98% hält sich über ihrem 20-Wochen-Trend (4,91%) — die Renditen haben noch nicht nachgegeben."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
         {
           "id": "MAC-03",
@@ -177,16 +177,16 @@
       ],
       "state_view": {
         "lead": {
-          "en": "Macro conditions are mixed: yields and liquidity on the supportive side, the dollar on the restrictive side. The dollar is still above its 20 week trend. Yields eased below their 20 week trend this week. Liquidity keeps expanding.",
-          "pt-BR": "As condições macro estão mistas: os juros e a liquidez do lado favorável, o dólar do lado restritivo. O dólar segue acima da tendência de 20 semanas. Os juros caíram abaixo da tendência de 20 semanas nesta semana. A liquidez segue em expansão.",
-          "es": "Las condiciones macro son mixtas: los rendimientos y la liquidez del lado favorable, el dólar del lado restrictivo. El dólar sigue por encima de su tendencia de 20 semanas. Los rendimientos cayeron por debajo de su tendencia de 20 semanas esta semana. La liquidez sigue en expansión.",
-          "de": "Die Makro-Bedingungen sind gemischt: die Renditen und die Liquidität auf der unterstützenden Seite, der Dollar auf der restriktiven Seite. Der Dollar hält sich weiter über seinem 20-Wochen-Trend. Die Renditen sind diese Woche unter ihren 20-Wochen-Trend gefallen. Die Liquidität wächst weiter."
+          "en": "Macro conditions are mixed: liquidity on the supportive side, the dollar and yields on the restrictive side. The dollar is still above its 20 week trend. Yields pushed back above their 20 week trend this week. Liquidity keeps expanding.",
+          "pt-BR": "As condições macro estão mistas: a liquidez do lado favorável, o dólar e os juros do lado restritivo. O dólar segue acima da tendência de 20 semanas. Os juros voltaram a superar a tendência de 20 semanas nesta semana. A liquidez segue em expansão.",
+          "es": "Las condiciones macro son mixtas: la liquidez del lado favorable, el dólar y los rendimientos del lado restrictivo. El dólar sigue por encima de su tendencia de 20 semanas. Los rendimientos volvieron a superar su tendencia de 20 semanas esta semana. La liquidez sigue en expansión.",
+          "de": "Die Makro-Bedingungen sind gemischt: die Liquidität auf der unterstützenden Seite, der Dollar und die Renditen auf der restriktiven Seite. Der Dollar hält sich weiter über seinem 20-Wochen-Trend. Die Renditen sind diese Woche wieder über ihren 20-Wochen-Trend gestiegen. Die Liquidität wächst weiter."
         },
         "depth": {
-          "en": "The dollar closed at 125.16 against a 121.84 trend, 2.72% above, with a momentum reading of 76. The US 10 year at 4.88% dropped below its own 4.90% trend, after sitting at 5.01% a week earlier. M2 is up 5.9% over the year and added roughly $119bn on the month.",
-          "pt-BR": "O índice amplo do dólar fechou em 125,16 contra uma tendência de 121,84, 2,72% acima, com uma leitura de momentum de 76. O juro americano de 10 anos, a 4,88%, caiu abaixo da tendência de 20 semanas (4,90%), depois de estar em 5,01% uma semana antes. A oferta monetária M2 dos EUA cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
-          "es": "El índice amplio del dólar cerró en 125,16 frente a una tendencia de 121,84, un 2,72% por encima, con una lectura de momentum de 76. El rendimiento estadounidense a 10 años, en 4,88%, cayó por debajo de su tendencia de 20 semanas (4,90%), tras estar en 5,01% una semana antes. La masa monetaria M2 de EE. UU. crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
-          "de": "Der breite Dollar-Index schloss bei 125,16 gegenüber einem Trend von 121,84, 2,72% darüber, bei einem Momentum-Wert von 76. Die 10-jährige US-Rendite fiel mit 4,88% unter ihren 20-Wochen-Trend (4,90%), nachdem sie eine Woche zuvor bei 5,01% lag. Die US-Geldmenge M2 wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
+          "en": "The dollar closed at 125.88 against a 122.22 trend, 2.99% above, with a momentum reading of 78. The US 10 year at 4.98% rose back above its own 4.91% trend, after sitting at 4.88% a week earlier. M2 is up 5.9% over the year and added roughly $119bn on the month.",
+          "pt-BR": "O índice amplo do dólar fechou em 125,88 contra uma tendência de 122,22, 2,99% acima, com uma leitura de momentum de 78. O juro americano de 10 anos, a 4,98%, voltou a superar a tendência de 20 semanas (4,91%), depois de estar em 4,88% uma semana antes. A oferta monetária M2 dos EUA cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
+          "es": "El índice amplio del dólar cerró en 125,88 frente a una tendencia de 122,22, un 2,99% por encima, con una lectura de momentum de 78. El rendimiento estadounidense a 10 años, en 4,98%, volvió a superar su tendencia de 20 semanas (4,91%), tras estar en 4,88% una semana antes. La masa monetaria M2 de EE. UU. crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
+          "de": "Der breite Dollar-Index schloss bei 125,88 gegenüber einem Trend von 122,22, 2,99% darüber, bei einem Momentum-Wert von 78. Die 10-jährige US-Rendite stieg mit 4,98% wieder über ihren 20-Wochen-Trend (4,91%), nachdem sie eine Woche zuvor bei 4,88% lag. Die US-Geldmenge M2 wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
         }
       }
     },
@@ -226,7 +226,7 @@
             "es": "Por ahora, los flujos de ETF no se puntúan: los datos de participaciones disponibles no pueden verificarse semana a semana, así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de salidas ni de menor demanda.",
             "de": "ETF-Flüsse werden vorerst nicht bewertet: Die verfügbaren Anteilsdaten lassen sich nicht Woche für Woche prüfen, deshalb bringt dieser Indikator keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen für Abflüsse oder schwächere Nachfrage."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         }
       ]
     },
@@ -261,12 +261,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The BTC/Gold ratio at 12.536 sits below its 20-week trend (16.617) — the defensive asset is winning this stretch.",
-            "pt-BR": "A razão BTC/Ouro em 12,536 está abaixo da tendência de 20 semanas (16,617) — o ativo defensivo vence este trecho.",
-            "es": "La ratio BTC/Oro en 12,536 está por debajo de su tendencia de 20 semanas (16,617); el activo defensivo gana este tramo.",
-            "de": "Das BTC/Gold-Verhältnis bei 12,536 liegt unter seinem 20-Wochen-Trend (16,617) — das defensive Anlagegut gewinnt diese Phase."
+            "en": "The BTC/Gold ratio at 12.426 sits below its 20-week trend (16.195) — the defensive asset is winning this stretch.",
+            "pt-BR": "A razão BTC/Ouro em 12,426 está abaixo da tendência de 20 semanas (16,195) — o ativo defensivo vence este trecho.",
+            "es": "La ratio BTC/Oro en 12,426 está por debajo de su tendencia de 20 semanas (16,195); el activo defensivo gana este tramo.",
+            "de": "Das BTC/Gold-Verhältnis bei 12,426 liegt unter seinem 20-Wochen-Trend (16,195) — das defensive Anlagegut gewinnt diese Phase."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
         {
           "id": "REL-02",
@@ -280,12 +280,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The BTC/Nasdaq ratio at 1.990 sits below its 20-week trend (2.638) — Bitcoin lags the broader risk complex.",
-            "pt-BR": "A razão BTC/Nasdaq em 1,990 está abaixo da tendência de 20 semanas (2,638) — o Bitcoin fica atrás do complexo de risco.",
-            "es": "La ratio BTC/Nasdaq en 1,990 está por debajo de su tendencia de 20 semanas (2,638); Bitcoin va rezagado frente al complejo de riesgo.",
-            "de": "Das BTC/Nasdaq-Verhältnis bei 1,990 liegt unter seinem 20-Wochen-Trend (2,638) — Bitcoin hinkt dem breiteren Risikokomplex hinterher."
+            "en": "The BTC/Nasdaq ratio at 1.836 sits below its 20-week trend (2.560) — Bitcoin lags the broader risk complex.",
+            "pt-BR": "A razão BTC/Nasdaq em 1,836 está abaixo da tendência de 20 semanas (2,560) — o Bitcoin fica atrás do complexo de risco.",
+            "es": "La ratio BTC/Nasdaq en 1,836 está por debajo de su tendencia de 20 semanas (2,560); Bitcoin va rezagado frente al complejo de riesgo.",
+            "de": "Das BTC/Nasdaq-Verhältnis bei 1,836 liegt unter seinem 20-Wochen-Trend (2,560) — Bitcoin hinkt dem breiteren Risikokomplex hinterher."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
         {
           "id": "REL-03",
@@ -299,12 +299,12 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The Nasdaq at 23,588 sits below its 20-week trend (25,126) — the wider risk market has lost its structural footing.",
-            "pt-BR": "O Nasdaq em 23.588 está abaixo da tendência de 20 semanas (25.126) — o mercado de risco mais amplo perdeu a base estrutural.",
-            "es": "El Nasdaq en 23.588 está por debajo de su tendencia de 20 semanas (25.126); el mercado de riesgo más amplio perdió su base estructural.",
-            "de": "Der Nasdaq bei 23.588 liegt unter seinem 20-Wochen-Trend (25.126) — der breitere Risikomarkt hat seinen strukturellen Halt verloren."
+            "en": "The Nasdaq at 24,888 sits below its 20-week trend (25,104) — the wider risk market has lost its structural footing.",
+            "pt-BR": "O Nasdaq em 24.888 está abaixo da tendência de 20 semanas (25.104) — o mercado de risco mais amplo perdeu a base estrutural.",
+            "es": "El Nasdaq en 24.888 está por debajo de su tendencia de 20 semanas (25.104); el mercado de riesgo más amplio perdió su base estructural.",
+            "de": "Der Nasdaq bei 24.888 liegt unter seinem 20-Wochen-Trend (25.104) — der breitere Risikomarkt hat seinen strukturellen Halt verloren."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-22T08:45:52.342Z"
         }
       ]
     }
