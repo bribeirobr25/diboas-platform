@@ -10,9 +10,9 @@
 | Framework      | Next.js (App Router)                                | 16.2.11          |
 | Language       | TypeScript (strict)                                 | 5.9.x            |
 | UI             | React + Tailwind CSS                                | 18.3.x / 3.4.x   |
-| Monorepo       | Turborepo + pnpm                                    | 2.10.x / 10.33.0 |
+| Monorepo       | Turborepo + pnpm                                    | 2.11.x / 10.33.2 |
 | i18n           | react-intl (en, pt-BR, es, de)                      | 6.4.x            |
-| Testing        | Vitest + @vitest/coverage-v8                        | 4.1.x            |
+| Testing        | Vitest + @vitest/coverage-v8                        | 5.1.x            |
 | Component dev  | Storybook                                           | 10.3.x           |
 | Database       | Neon PostgreSQL (@neondatabase/serverless)          | 1.0.x            |
 | Email          | Resend (@diboas/email)                              | workspace        |
