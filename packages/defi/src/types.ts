@@ -133,8 +133,8 @@ export type EvidenceSourceKind =
 export const EVIDENCE_SOURCES = {
   defillama: { kind: 'provider', label: 'DeFiLlama' },
   coingecko: { kind: 'provider', label: 'CoinGecko' },
-  /* The lending and savings contracts themselves, read on Arbitrum. The label names the
-     network they are read on, so it needs no translation. No adapter reads it yet. */
+  /* The lending and savings contracts themselves, read on Arbitrum. Screens name them in
+     the reader's language (`sourceKindOf` is 'rpc'), not by this label. */
   arbitrum: { kind: 'rpc', label: 'Arbitrum' },
   fixture: { kind: 'fixture', label: 'diBoaS reference values' },
 } as const satisfies Record<string, { kind: EvidenceSourceKind; label: string }>;

@@ -9,6 +9,7 @@
     "optionUnavailable": "Esta opção não está disponível no momento",
     "coingeckoAttribution": "Data provided by CoinGecko",
     "dataLive": "Percentuais anuais via {source}, buscados em {date}",
+    "sourceContracts": "contratos dos próprios protocolos",
     "dataFixture": "Valores de referência documentados ({date}), não são dados de mercado ao vivo.",
     "dataMixed": "Percentuais anuais em parte via {source}, buscados em {date}. Valores de referência ({fixtureDate}) para: {protocols}.",
     "dataPartlyLive": "Percentuais anuais via {source}, buscados em {date}.",

@@ -666,11 +666,12 @@ pinned by a test that was watched failing.
 - **Practice's current rates have two live sources (2026-12-22, `5.1135`, plan P24 batch 2).** DeFiLlama
   first, then the Aave, Compound and Sky contracts on Arbitrum (`providers/arbitrumContracts.ts`), then the
   reference values; `providers/currentRates.ts` holds the order. All steps share ONE limit (8 s) and the
-  first source gets five eighths of it, so a hanging DeFiLlama still leaves time for the contracts. A source
-  that could not be read is not asked again for a minute. Each source has its own switch; past rates still
+  first source gets five eighths of it, so a hanging DeFiLlama still leaves time for the contracts. The shared
+  read itself is never cut short by a caller that stops waiting. What could not be read is not asked for
+  again for a minute, rate by rate, except by the past-rates path. A server more than ten minutes behind is refused. Each source has its own switch; past rates still
   have one source. The contract rate keeps DeFiLlama's meaning (Aave and Compound simple, Sky compounded)
-  and is the base rate, without rewards. Sky's rate is relayed to Arbitrum: after 30 days without an update
-  the app does not use it, and the daily check (`RATE-SOURCE-1`) warns at 25. The screen names every live
+  and is the base rate, without rewards. Sky's rate is relayed to Arbitrum: after 14 days without an update
+  the app does not use it, and the daily check (`RATE-SOURCE-1`) warns at 10. The screen names every live
   source. **Never go back to a build older than the one that introduced the id `arbitrum`** (#1107): its
   open tabs refuse the whole market answer.
 - **Unit tests never reach the network.** The market route tests fake the upstreams at

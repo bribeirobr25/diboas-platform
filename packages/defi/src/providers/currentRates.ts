@@ -21,7 +21,7 @@ export type RateObservation = ProtocolApy | EvidenceReason;
 
 export interface CurrentRateSource {
   readonly source: EvidenceSourceId;
-  /** Never throws. A leg missing from the answer is one this source does not know. */
+  /** Never throws, never takes longer than `timeoutMs`. A leg missing from the answer is one this source does not know. */
   observeCurrent(
     protocolIds: readonly ProtocolId[],
     timeoutMs: number
@@ -69,8 +69,8 @@ export async function serveCurrentRates(
 
 /** The first source gets this much of the time limit, so the next one always has some left. */
 const FIRST_SOURCE_SHARE = 0.625;
-/** After a source could not be read at all, it is not asked again for this long. */
-const PAUSE_MS = 60_000;
+/** What could not be read is not asked for again for this long. */
+export const RETRY_FAILED_SOURCE_MS = 60_000;
 
 /**
  * Current rates from `sources` in order; past rates from `history`, unchanged.
@@ -79,8 +79,6 @@ const PAUSE_MS = 60_000;
  * the second.
  */
 export class MultiSourceApyProvider implements IApyProvider {
-  private readonly pausedUntil = new Map<EvidenceSourceId, number>();
-
   constructor(
     readonly sources: readonly [CurrentRateSource, ...CurrentRateSource[]],
     private readonly history: IApyProvider,
@@ -95,7 +93,6 @@ export class MultiSourceApyProvider implements IApyProvider {
       const wanted = protocolIds.filter((id) => !isObservation(observed.get(id)));
       const left = deadline - Date.now();
       if (wanted.length === 0 || left <= 0) break;
-      if (Date.now() < (this.pausedUntil.get(source.source) ?? 0)) continue;
       const isLast = i === this.sources.length - 1;
       const answer = await source.observeCurrent(
         wanted,
@@ -105,9 +102,6 @@ export class MultiSourceApyProvider implements IApyProvider {
         /* The first reason is kept: it says why the preferred source did not answer. */
         if (isObservation(observation) || !observed.has(id)) observed.set(id, observation);
       }
-      const said = [...answer.values()];
-      if (said.length > 0 && said.every((o) => o === 'FETCH_FAILED'))
-        this.pausedUntil.set(source.source, Date.now() + PAUSE_MS);
     }
     return serveCurrentRates(protocolIds, observed, this.sources[0].source, this.alsoDisabled);
   }

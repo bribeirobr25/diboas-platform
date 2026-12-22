@@ -17,8 +17,14 @@ import { FIXTURE_APYS, fixtureDateSeries } from '../fixtures';
 import type { ApyPoint, IApyProvider, ProtocolApy, ProtocolApyHistory, ProtocolId } from '../types';
 import { evidenceStamp } from '../types';
 import { PROVIDER_FETCH_TIMEOUT_MS, SANDBOX_MARKET_TTL_MS } from '../types';
-import { serveCurrentRates, type CurrentRateSource, type RateObservation } from './currentRates';
+import {
+  RETRY_FAILED_SOURCE_MS,
+  serveCurrentRates,
+  type CurrentRateSource,
+  type RateObservation,
+} from './currentRates';
 import { createRevalidatingCache, type RevalidatedEntry } from './revalidatingCache';
+import { waitAtMost } from './waitAtMost';
 import { permitsUse } from '../providerDisposition';
 import { fallbackFor } from '../fallbackEligibility';
 import { originOf } from '../evidenceOrigin';
@@ -117,17 +123,23 @@ const chartCache = createRevalidatingCache<ApyPoint[]>(CHART_TTL_MS);
 /** Single-entry caches key on a constant; the primitive is keyed for both shapes. */
 const POOLS_KEY = 'pools';
 
+/**
+ * The shared read gets the full `timeoutMs`; the current-rate path may wait less for it and
+ * move on to the next source, without cutting it short for a past-rates caller or the cache.
+ */
 async function fetchPools(
   fetchImpl: typeof fetch,
-  timeoutMs: number
+  timeoutMs: number,
+  retryAfterMs?: number
 ): Promise<RevalidatedEntry<LlamaPool[]>> {
-  return poolsCache.revalidate(POOLS_KEY, async () => {
+  const read = async () => {
     const res = await fetchImpl(POOLS_URL, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`defillama /pools ${res.status}`);
     const body = (await res.json()) as { data?: LlamaPool[] };
     if (!Array.isArray(body.data)) throw new Error('defillama /pools: unexpected shape');
     return body.data;
-  });
+  };
+  return poolsCache.revalidate(POOLS_KEY, read, retryAfterMs);
 }
 
 /**
@@ -299,8 +311,10 @@ export class DefiLlamaApyProvider implements IApyProvider, CurrentRateSource {
     let pools: RevalidatedEntry<LlamaPool[]> | null = null;
     if (permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled)) {
       try {
-        pools = await fetchPools(this.fetchImpl, timeoutMs);
-        recordSourceOutcome(SOURCE, 'SUCCESS');
+        pools = await waitAtMost(
+          fetchPools(this.fetchImpl, this.timeoutMs, RETRY_FAILED_SOURCE_MS),
+          timeoutMs
+        );
       } catch {
         recordSourceOutcome(SOURCE, 'FAILURE');
         pools = null;
@@ -309,7 +323,11 @@ export class DefiLlamaApyProvider implements IApyProvider, CurrentRateSource {
     if (!pools) return new Map(protocolIds.map((id) => [id, 'FETCH_FAILED']));
     const { at, value } = pools;
     const asOf = new Date(at).toISOString(); // when fetched, not when served
-    return new Map(protocolIds.map((id) => [id, this.observeLeg(value, id, asOf)]));
+    const observed = new Map(protocolIds.map((id) => [id, this.observeLeg(value, id, asOf)]));
+    /* Recorded once a value was accepted, never on the answer alone (`5.612`). */
+    const accepted = [...observed.values()].some((o) => typeof o === 'object');
+    recordSourceOutcome(SOURCE, accepted ? 'SUCCESS' : 'FAILURE');
+    return observed;
   }
 
   private observeLeg(pools: LlamaPool[], protocolId: ProtocolId, asOf: string): RateObservation {

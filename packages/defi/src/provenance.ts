@@ -4,7 +4,7 @@
  * `StrategyPicker.isFullyLive` — are deleted in favor of this one).
  *
  * A strategy's displayed return is only as honest as its weakest leg:
- * - `live`    — every allocation leg has a live (DeFiLlama-stamped) APY;
+ * - `live`    — every allocation leg has a live (observed) APY;
  *   the ONLY state allowed to call itself "real".
  * - `mixed`   — at least one leg is live and at least one is a documented
  *   reference value; the render stamp MUST name the reference protocols

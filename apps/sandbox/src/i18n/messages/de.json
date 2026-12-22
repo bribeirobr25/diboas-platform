@@ -9,6 +9,7 @@
     "optionUnavailable": "Diese Option ist derzeit nicht verfügbar",
     "coingeckoAttribution": "Data provided by CoinGecko",
     "dataLive": "Raten von {source}, abgerufen am {date}",
+    "sourceContracts": "den Verträgen der Protokolle selbst",
     "dataFixture": "Dokumentierte Referenzwerte ({date}), keine Live-Marktdaten.",
     "dataMixed": "Raten teils von {source}, abgerufen am {date}. Referenzwerte ({fixtureDate}) für: {protocols}.",
     "dataPartlyLive": "Raten von {source}, abgerufen am {date}.",

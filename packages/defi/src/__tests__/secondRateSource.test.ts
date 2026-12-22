@@ -16,6 +16,7 @@ const RHO = 0x6b22929f;
 const THREE: ProtocolId[] = ['aaveV3', 'compoundV3', 'skySsr'];
 
 const w = (n: bigint) => n.toString(16).padStart(64, '0');
+const hexTime = (ms: number) => `0x${Math.floor(ms / 1000).toString(16)}`;
 const RECORDED: Record<string, unknown> = {
   chain: '0xa4b1',
   // getReserveData: 15 words; the rate suppliers earn is the third.
@@ -27,9 +28,12 @@ const RECORDED: Record<string, unknown> = {
 };
 const [FIRST, SECOND] = ['https://arbitrum-one-rpc.publicnode.com', 'https://arb1.arbitrum.io/rpc'];
 const LLAMA = 'https://yields.llama.fi/pools';
+const LLAMA_CHART = 'https://yields.llama.fi/chart/';
 
 type Server = Record<string, unknown> | 'down' | 'hang' | 'not a batch';
 interface World {
+  /** DeFiLlama's answer takes this long; an abort cuts it, as on a real connection. */
+  llamaTakes?: number;
   llama?: 'down' | 'hang' | { [K in 'aaveV3' | 'compoundV3' | 'skySsr']?: number };
   first?: Server;
   second?: Server;
@@ -40,7 +44,7 @@ const POOL = {
   skySsr: ['sky-lending', 'SUSDS'],
 } as const;
 
-function world({ llama = 'down', first = RECORDED, second = 'down' }: World) {
+function world({ llama = 'down', llamaTakes = 0, first = RECORDED, second = 'down' }: World) {
   const calls: { url: string; data: string[] }[] = [];
   const hang = (signal?: AbortSignal | null) =>
     new Promise<Response>((_, reject) => {
@@ -51,12 +55,18 @@ function world({ llama = 'down', first = RECORDED, second = 'down' }: World) {
     if (url === LLAMA) {
       calls.push({ url, data: [] });
       if (llama === 'hang') return hang(init?.signal);
+      if (llamaTakes > 0)
+        await Promise.race([hang(init?.signal), new Promise((r) => setTimeout(r, llamaTakes))]);
       if (llama === 'down') return new Response('', { status: 503 });
       const data = Object.entries(llama).map(([id, apy]) => {
         const [project, symbol] = POOL[id as keyof typeof POOL];
         return { pool: id, project, symbol, chain: 'Arbitrum', apy, apyBase: apy, tvlUsd: 1e9 };
       });
       return new Response(JSON.stringify({ data }));
+    }
+    if (url.startsWith(LLAMA_CHART)) {
+      calls.push({ url, data: [] });
+      return new Response('', { status: 503 });
     }
     const server = url === FIRST ? first : url === SECOND ? second : null;
     if (server === null) throw new Error(`unknown address ${url}`);
@@ -71,6 +81,12 @@ function world({ llama = 'down', first = RECORDED, second = 'down' }: World) {
     const down = server === 'down';
     const known = down ? RECORDED : server;
     const answers = asked.map((a) => {
+      if (a.method === 'eth_getBlockByNumber')
+        return {
+          jsonrpc: '2.0',
+          id: a.id,
+          result: 'block' in known ? known.block : { timestamp: hexTime(Date.now()) },
+        };
       const key = a.method === 'eth_chainId' ? 'chain' : a.params[0].data.slice(0, 10);
       return known[key] !== undefined
         ? { jsonrpc: '2.0', id: a.id, result: known[key] }
@@ -98,8 +114,8 @@ async function load() {
 type Modules = Awaited<ReturnType<typeof load>>;
 
 function provider(m: Modules, impl: typeof fetch, disabled?: ReadonlySet<string>, limit?: number) {
-  const llama = new m.DefiLlamaApyProvider(impl, undefined, disabled);
-  const contracts = new m.ArbitrumContractRates(impl, disabled);
+  const llama = new m.DefiLlamaApyProvider(impl, limit, disabled);
+  const contracts = new m.ArbitrumContractRates(impl, disabled, limit && limit * 0.3);
   return new m.MultiSourceApyProvider([llama, contracts], llama, disabled, limit);
 }
 const said = (apys: { protocolId: string; stamp: { source: string } }[]) =>
@@ -121,8 +137,8 @@ describe('the contracts, read from real recorded answers', () => {
     expect(rate('aaveV3')).toBeCloseTo(3.0418, 3); // simple
     expect(rate('compoundV3')).toBeCloseTo(1.9695, 4); // simple; DeFiLlama said 1.96949
     expect(rate('skySsr')).toBeCloseTo(3.8, 6); // compounded; DeFiLlama said 3.8
-    // One batch of five, then Compound's rate at the utilization the batch returned.
-    expect(calls.map((c) => c.data.length)).toEqual([5, 1]);
+    // One batch of six, then Compound's rate at the utilization the batch returned.
+    expect(calls.map((c) => c.data.length)).toEqual([6, 1]);
     expect(calls[1].data[0]).toBe(`0xd955759d${w(0x797a94a060fb186n)}`);
   });
 
@@ -164,6 +180,8 @@ describe('a wrong answer is refused, never served', () => {
   const cases: [string, Record<string, unknown>, ProtocolId[]][] = [
     ['another network', { chain: '0x1' }, EVERY],
     ['no network named', { chain: undefined }, EVERY],
+    ['no block', { block: null }, EVERY],
+    ['a server 11 minutes behind', { block: { timestamp: hexTime(NOW - 660_000) } }, EVERY],
     ['Aave: an empty answer (no contract there)', { '0x35ea6a75': '0x' }, ['aaveV3']],
     ['Aave: a refused call', { '0x35ea6a75': undefined }, ['aaveV3']],
     ['Aave: too few words', { '0x35ea6a75': `0x${w(1n)}${w(2n)}` }, ['aaveV3']],
@@ -178,7 +196,7 @@ describe('a wrong answer is refused, never served', () => {
     ['Sky: zero', { '0x5e37e811': `0x${w(0n)}` }, ['skySsr']],
     ['Sky: beyond any number', { '0x5e37e811': `0x${w(2n * 10n ** 27n)}` }, ['skySsr']],
     ['Sky: no date', { '0xb4c7ec78': undefined }, ['skySsr']],
-    ['Sky: 31 days old', { '0xb4c7ec78': `0x${w(BigInt(NOW / 1000 - 31 * 86_400))}` }, ['skySsr']],
+    ['Sky: 15 days old', { '0xb4c7ec78': `0x${w(BigInt(NOW / 1000 - 15 * 86_400))}` }, ['skySsr']],
     ['Sky: from the future', { '0xb4c7ec78': `0x${w(BigInt(NOW / 1000 + 7200))}` }, ['skySsr']],
   ];
   it.each(cases)('%s', async (_, change, refused) => {
@@ -192,9 +210,9 @@ describe('a wrong answer is refused, never served', () => {
     expect(m.sourceHealth('arbitrum').lastOutcome).toBe(refused === EVERY ? 'FAILURE' : 'SUCCESS');
   });
 
-  it('should accept a Sky rate 29 days old: it changes only when Sky votes', async () => {
+  it('should accept a Sky rate 13 days old: it changes only when Sky votes', async () => {
     const m = await load();
-    const rho = `0x${w(BigInt(NOW / 1000 - 29 * 86_400))}`;
+    const rho = `0x${w(BigInt(NOW / 1000 - 13 * 86_400))}`;
     const { impl } = world({ first: { ...RECORDED, '0xb4c7ec78': rho } });
     const got = await new m.ArbitrumContractRates(impl).observeCurrent(['skySsr'], 1000);
     expect(got.get('skySsr')).toMatchObject({ protocolId: 'skySsr' });
@@ -207,7 +225,10 @@ describe('the two servers', () => {
     async (first) => {
       const m = await load();
       const w2 = world({ first, second: RECORDED });
-      const got = await new m.ArbitrumContractRates(w2.impl).observeCurrent(THREE, 200);
+      const got = await new m.ArbitrumContractRates(w2.impl, undefined, 200).observeCurrent(
+        THREE,
+        400
+      );
       for (const leg of THREE) expect(got.get(leg)).toMatchObject({ protocolId: leg });
       expect(w2.asked(FIRST)).toBe(1);
     }
@@ -219,7 +240,8 @@ describe('the two servers', () => {
     const now = `0x${w(BigInt(Math.floor(Date.now() / 1000)))}`;
     const w2 = world({ first: 'hang', second: { ...RECORDED, '0xb4c7ec78': now } });
     const started = performance.now();
-    const got = await new m.ArbitrumContractRates(w2.impl).observeCurrent(THREE, 1000);
+    const reader = new m.ArbitrumContractRates(w2.impl, undefined, 1000);
+    const got = await reader.observeCurrent(THREE, 2000);
     expect(performance.now() - started).toBeLessThan(900);
     for (const leg of THREE) expect(got.get(leg)).toMatchObject({ protocolId: leg });
   });
@@ -233,6 +255,21 @@ describe('the two servers', () => {
     const got = await new m.ArbitrumContractRates(w2.impl).observeCurrent(THREE, 1000);
     expect((got.get('aaveV3') as { apyPercent: number }).apyPercent).toBeCloseTo(3.0418, 3);
     expect(got.get('compoundV3')).toMatchObject({ protocolId: 'compoundV3' });
+  });
+
+  it('should not start a second server once the time is used up', async () => {
+    const m = await load();
+    const w2 = world({ first: 'down', second: RECORDED });
+    const slow = (async (...args: Parameters<typeof fetch>) => {
+      vi.setSystemTime(Date.now() + 1000);
+      return w2.impl(...args);
+    }) as typeof fetch;
+    const got = await new m.ArbitrumContractRates(slow, undefined, 1000).observeCurrent(
+      THREE,
+      1000
+    );
+    expect(got.get('skySsr')).toBe('FETCH_FAILED');
+    expect(w2.asked(SECOND)).toBe(0);
   });
 
   it('should not ask the second server when the first answered everything', async () => {
@@ -349,6 +386,63 @@ describe('one shared limit, a cache, and a short memory of failures', () => {
     expect([w2.asked(LLAMA), w2.asked(FIRST), w2.asked(SECOND)]).toEqual([2, 2, 2]);
   });
 
+  it('should let a slow DeFiLlama answer finish, for past rates and for the next visitor', async () => {
+    // Waiting less for it must not cost anyone the answer: only DeFiLlama has the Solana rates.
+    vi.useRealTimers();
+    const m = await load();
+    const w2 = world({ llama: { aaveV3: 3, compoundV3: 2, skySsr: 4 }, llamaTakes: 450 });
+    const p = provider(m, w2.impl, undefined, 600); // the current-rate path waits 375 ms
+    const [first, past] = await Promise.all([
+      p.getCurrentApys(['aaveV3']),
+      p.getApyHistory('aaveV3', 30),
+    ]);
+    expect(said(first)).toEqual({ aaveV3: 'arbitrum' });
+    expect(w2.asked(`${LLAMA_CHART}aaveV3`)).toBe(1); // the past-rates path got its entry
+    expect(past).not.toBeNull();
+    expect(said(await p.getCurrentApys(['aaveV3']))).toEqual({ aaveV3: 'defillama' });
+    expect(w2.asked(LLAMA)).toBe(1);
+  });
+
+  it('should still reach the contracts when a past-rates request is already waiting', async () => {
+    vi.useRealTimers();
+    const m = await load();
+    const w2 = world({ llama: 'hang' });
+    const p = provider(m, w2.impl, undefined, 400);
+    const past = p.getApyHistory('aaveV3', 30);
+    expect(said(await p.getCurrentApys(['aaveV3']))).toEqual({ aaveV3: 'arbitrum' });
+    await past;
+  });
+
+  it('should hold back only the rate that failed, and serve the others from memory', async () => {
+    const m = await load();
+    const w2 = world({ first: { ...RECORDED, '0xd955759d': undefined } });
+    const p = provider(m, w2.impl);
+    const want = { aaveV3: 'arbitrum', compoundV3: 'fixture', skySsr: 'arbitrum' };
+    expect(said(await p.getCurrentApys(['compoundV3']))).toEqual({ compoundV3: 'fixture' });
+    expect(said(await p.getCurrentApys(THREE))).toEqual(want);
+    const asked = w2.calls.length;
+    vi.setSystemTime(NOW + 30_000);
+    expect(said(await p.getCurrentApys(THREE))).toEqual(want);
+    expect(w2.calls.length).toBe(asked);
+  });
+
+  it('should give one read one time, so its rates never count as different dates', async () => {
+    const m = await load();
+    const w2 = world({});
+    const ticking = (async (...args: Parameters<typeof fetch>) => {
+      vi.setSystemTime(Date.now() + 7);
+      return w2.impl(...args);
+    }) as typeof fetch;
+    const apys = await provider(m, ticking).getCurrentApys(THREE);
+    expect(new Set(apys.map((a) => a.stamp.asOf)).size).toBe(1);
+  });
+
+  it('should record DeFiLlama as healthy only when a value was accepted', async () => {
+    const m = await load();
+    await provider(m, world({ llama: { aaveV3: 54_000 } }).impl).getCurrentApys(['aaveV3']);
+    expect(m.sourceHealth('defillama').lastOutcome).toBe('FAILURE');
+  });
+
   it('should not pause a source that answered but lacked a leg', async () => {
     const m = await load();
     const w2 = world({ llama: { aaveV3: 3 }, first: 'down' });
@@ -366,5 +460,18 @@ describe('one shared limit, a cache, and a short memory of failures', () => {
       contracts.observeCurrent(THREE, 1000),
     ]);
     expect(w2.asked(FIRST)).toBe(2);
+  });
+});
+
+describe('past rates', () => {
+  it('should still come from the one source that has them, whatever serves the current rate', async () => {
+    const m = await load();
+    const contracts = new m.ArbitrumContractRates(world({}).impl);
+    const past = { protocolId: 'skySsr' as const, points: [], stamp: m.FIXTURE_STAMP };
+    const history = { getCurrentApys: vi.fn(), getApyHistory: vi.fn(async () => past) };
+    const p = new m.MultiSourceApyProvider([contracts], history);
+    expect(await p.getApyHistory('skySsr', 90)).toBe(past);
+    expect(history.getApyHistory).toHaveBeenCalledWith('skySsr', 90);
+    expect(history.getCurrentApys).not.toHaveBeenCalled();
   });
 });

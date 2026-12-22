@@ -8,6 +8,7 @@ import {
   isMultiNetworkCandidate,
   strategyProvenance,
   strategyRateAvailability,
+  sourceKindOf,
   sourceLabelOf,
 } from '@diboas/defi';
 import type { GasQuote, ProtocolApy, ProtocolApyHistory, StrategyDef } from '@diboas/defi';
@@ -105,9 +106,14 @@ export function StrategyDetail({
    * looked up from the stamps of the live legs. Non-empty on every branch that renders it:
    * `liveSources` and `newestLiveAsOf` are set together or not at all.
    */
-  const liveSourceLabel = intl.formatList(provenance.liveSources.map(sourceLabelOf), {
-    type: 'conjunction',
-  });
+  const liveSourceLabel = intl.formatList(
+    provenance.liveSources.map((source) =>
+      sourceKindOf(source) === 'rpc'
+        ? intl.formatMessage({ id: 'common.sourceContracts' })
+        : sourceLabelOf(source)
+    ),
+    { type: 'conjunction' }
+  );
 
   /* The chart's series — derived in `view/strategy.ts` (AUD-C02). The selector
      also REFUSES when a leg has no history, rather than blending the rest and

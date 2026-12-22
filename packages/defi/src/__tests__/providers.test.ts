@@ -32,6 +32,8 @@ describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
   });
 
   it('should return live-stamped APYs when the pools feed matches', async () => {
+    // The failure of the test above is remembered for a minute (`5.1135`).
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 61_000 });
     const provider = new DefiLlamaApyProvider(
       jsonFetch({
         data: [
@@ -52,6 +54,7 @@ describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
     expect(aave.stamp.source).toBe('defillama');
     expect(aave.apyPercent).toBe(5.4);
     expect(aave.chain).toBe('Arbitrum');
+    vi.useRealTimers();
   });
 
   it('should produce a flat fixture-stamped history series when the chart endpoint fails', async () => {

@@ -129,10 +129,10 @@ const CALLS = {
   aave: { to: POOL, data: `0x35ea6a75${word(USDC)}` }, // getReserveData(address)
   utilization: { to: COMET, data: '0x7eb71131' }, // getUtilization()
   sky: { to: SKY_ORACLE, data: '0x5e37e811' }, // getSSR()
-  skyDate: { to: SKY_ORACLE, data: '0xb4c7ec78' }, // getRho(): when the rate last reached Arbitrum
+  skyDate: { to: SKY_ORACLE, data: '0xb4c7ec78' }, // getRho(): the date inside the rate Sky last sent
 };
-/** The app stops using Sky's rate from the contract 30 days after it last reached Arbitrum. */
-const SKY_WARN_DAYS = 25;
+/** The app stops using Sky's rate from the contract 14 days after the date Sky sent with it. */
+const SKY_WARN_DAYS = 10;
 const supplyRateCall = (utilization) => ({
   to: COMET,
   data: `0xd955759d${word(utilization)}`, // getSupplyRate(uint256)
@@ -281,7 +281,7 @@ export async function checkRateSources(io) {
     add(
       'WARN',
       'Sky rate on Arbitrum',
-      `last updated ${Math.floor(skyDays)} days ago; the app stops using it after 30`
+      `last updated ${Math.floor(skyDays)} days ago; the app stops using it after 14`
     );
 
   if (pools)

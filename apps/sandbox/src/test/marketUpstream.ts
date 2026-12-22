@@ -30,6 +30,8 @@ function contractsAnswer(body: string, now: number): Response {
   const calls = JSON.parse(body) as { id: number; method: string; params: { data: string }[] }[];
   const answer = (c: (typeof calls)[number]) => {
     if (c.method === 'eth_chainId') return '0xa4b1';
+    if (c.method === 'eth_getBlockByNumber')
+      return { timestamp: `0x${Math.floor(now / 1000).toString(16)}` };
     const selector = c.params[0].data.slice(0, 10);
     if (selector === '0xb4c7ec78') return `0x${hex(BigInt(Math.floor((now - 7 * DAY) / 1000)))}`;
     return CONTRACT_ANSWERS[selector];

@@ -507,12 +507,14 @@ describe('the check watches what the app reads', () => {
           if (c.method === 'eth_call') into.add(`${c.params[0].to}|${c.params[0].data}`);
         return marketUpstream(String(input), NOW, JSON.stringify([body].flat()));
       }) as unknown as typeof fetch;
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW });
     const app = new Set<string>();
     const check = new Set<string>();
     await new ArbitrumContractRates(record(app)).observeCurrent(
       ['aaveV3', 'compoundV3', 'skySsr'],
       1000
     );
+    vi.useRealTimers();
     await checkRateSources({ fetch: record(check), sleep: async () => {}, now: () => NOW });
     expect(app.size).toBe(5);
     expect([...check].sort()).toEqual([...app].sort());
@@ -521,9 +523,9 @@ describe('the check watches what the app reads', () => {
   it("should warn before the app stops using Sky's rate for its age", async () => {
     const about = async (skyDays: number) =>
       (await run({ ...world(), skyDays })).results.filter((r) => r.what.startsWith('Sky rate on'));
-    expect(await about(24)).toEqual([]);
-    expect(await about(26)).toEqual([
-      expect.objectContaining({ level: 'WARN', detail: expect.stringContaining('26 days ago') }),
+    expect(await about(9)).toEqual([]);
+    expect(await about(11)).toEqual([
+      expect.objectContaining({ level: 'WARN', detail: expect.stringContaining('11 days ago') }),
     ]);
   });
 });

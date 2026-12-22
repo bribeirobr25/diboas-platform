@@ -264,6 +264,67 @@ describe('StrategyDetail — the G6 pre-commit read (§4.6, board §3.2)', () =>
     expect(live.textContent).not.toMatch(/from\s*,/);
   });
 
+  it.each([
+    [
+      'en',
+      "Rates from the protocols' own contracts, fetched",
+      "Rates from DeFiLlama and the protocols' own contracts, fetched",
+      "Rates partly from DeFiLlama and the protocols' own contracts, fetched",
+    ],
+    [
+      'de',
+      'Raten von den Verträgen der Protokolle selbst, abgerufen am',
+      'Raten von DeFiLlama und den Verträgen der Protokolle selbst, abgerufen am',
+      'Raten teils von DeFiLlama und den Verträgen der Protokolle selbst, abgerufen am',
+    ],
+    [
+      'es',
+      'Tasas vía los contratos de los propios protocolos, obtenidas el',
+      'Tasas vía DeFiLlama y los contratos de los propios protocolos, obtenidas el',
+      'Tasas en parte vía DeFiLlama y los contratos de los propios protocolos, obtenidas el',
+    ],
+    [
+      'pt-BR',
+      'Percentuais anuais via contratos dos próprios protocolos, buscados em',
+      'Percentuais anuais via DeFiLlama e contratos dos próprios protocolos, buscados em',
+      'Percentuais anuais em parte via DeFiLlama e contratos dos próprios protocolos, buscados em',
+    ],
+  ] as const)('should name every live source in plain words (%s)', (locale, one, both, part) => {
+    const from = (sources: (string | null)[]) =>
+      LIVE.map((a, i) => ({
+        ...a,
+        stamp:
+          sources[i] === null
+            ? FIXTURE_STAMP
+            : observedStamp(sources[i] as 'defillama' | 'arbitrum', OBSERVED_AT),
+      }));
+    const stampOf = (apys: typeof LIVE) => {
+      const view = render(
+        <IntlProvider locale={locale} messages={getMessages(locale)}>
+          <StrategyDetail
+            strategy={safeHarbor}
+            goalName="Future cushion"
+            apys={apys}
+            histories={[]}
+            gas={[]}
+            usdPriceLocal={1}
+            currency="USD"
+            now={new Date().toISOString()}
+          />
+        </IntlProvider>
+      );
+      const text = view.container.querySelector('[data-testid^="provenance-stamp-"]')?.textContent;
+      view.unmount();
+      return text;
+    };
+    expect(LIVE.length).toBeGreaterThanOrEqual(3);
+    expect(stampOf(from(LIVE.map(() => 'arbitrum')))).toContain(one);
+    expect(stampOf(from(LIVE.map((_, i) => (i === 0 ? 'defillama' : 'arbitrum'))))).toContain(both);
+    expect(
+      stampOf(from(LIVE.map((_, i) => (i === 0 ? 'defillama' : i === 1 ? 'arbitrum' : null))))
+    ).toContain(part);
+  });
+
   it('should draw the axed chart over real history with switchable timeframes', () => {
     renderDetail();
     fireEvent.click(screen.getByText('Detailed'));

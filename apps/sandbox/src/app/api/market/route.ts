@@ -8,7 +8,13 @@
  */
 
 import { after, NextRequest, NextResponse } from 'next/server';
-import { PROTOCOL_IDS, type Chain, type DisplayCurrency, type ProtocolId } from '@diboas/defi';
+import {
+  PROTOCOL_IDS,
+  type Chain,
+  type DisplayCurrency,
+  type ProtocolApy,
+  type ProtocolId,
+} from '@diboas/defi';
 import { getApyProvider, getGasProvider, getPriceProvider } from '@/lib/market/factory';
 import { ingestNetworkCosts } from '@/lib/evidence/ingest';
 import { MARKET_CACHE_CONTROL, MARKET_ERROR_CACHE_CONTROL } from '@/lib/marketCacheHeaders';
@@ -27,6 +33,15 @@ const PROTOCOLS: ProtocolId[] = [...PROTOCOL_IDS];
  */
 /** The two networks a Practice entry settles on — not `@diboas/defi`'s `CHAINS` (every chain). */
 const GAS_CHAINS: Chain[] = ['Arbitrum', 'Solana'];
+
+/** The sources of the last answer of this server instance; a change is logged once, no rates. */
+let lastRateSources: string | null = null;
+function noteRateSources(apys: readonly ProtocolApy[]): void {
+  const sources = apys.map((a) => `${a.protocolId}:${a.stamp.source}`).join(' ');
+  if (sources === lastRateSources) return;
+  lastRateSources = sources;
+  Logger.info('market rate sources', { sources });
+}
 
 /* Providers resolve through the `5.243` seam — never constructed here. */
 
@@ -50,6 +65,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       getPriceProvider().getPrices(['USDC'], currency),
       Promise.all(GAS_CHAINS.map((chain) => getGasProvider().getGas(chain))),
     ]);
+    noteRateSources(apys);
     /**
      * ⛑ A REFUSED CHAIN IS OMITTED, NEVER ZERO-FILLED (Block C).
      *
