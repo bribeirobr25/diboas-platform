@@ -12,7 +12,7 @@ import { applyReadTimeFreshness } from '../../analytics-sdk/freshness';
 import type { DataStatus } from '../../analytics-sdk/types';
 import { deriveDataStatus } from '../../../../scripts/market-refresh/lib/data-status.mjs';
 
-const ETF = { id: 'ETF-01', anchor: null };
+const ETF = { id: 'ETF-01', state: 'UNAVAILABLE', anchor: null };
 
 /** A run whose monthly signals anchor `monthYm` and weekly ones the Friday before `runAt`. */
 function computedAt(runAt: string, monthYm: string, m2Ym = monthYm) {
@@ -38,14 +38,14 @@ const fresh = (ds: DataStatus, source: string) =>
 /** Build at `buildAt`, then compare build-time vs page-view freshness at deadline −1/0/+1 ms. */
 function agreeAround(buildAt: string, monthYm: string) {
   const base = computedAt(buildAt, monthYm);
-  const panel = deriveDataStatus(base, []) as DataStatus;
+  const panel = deriveDataStatus(base) as DataStatus;
   const checked: string[] = [];
   for (const src of panel.sources) {
-    if (!src.delayed_after || src.source.startsWith('Polygon')) continue;
+    if (!src.delayed_after || src.source.startsWith('Store:ETF')) continue;
     const t = Date.parse(src.delayed_after);
     for (const offset of [-1, 0, 1]) {
       const at = new Date(t + offset);
-      const built = deriveDataStatus({ ...base, computed_at: at.toISOString() }, []) as DataStatus;
+      const built = deriveDataStatus({ ...base, computed_at: at.toISOString() }) as DataStatus;
       const read = applyReadTimeFreshness(panel, at);
       expect(
         fresh(read, src.source),
@@ -76,10 +76,7 @@ describe('FRESH-BOUNDARY-1 — build time and page view agree at every freshness
   });
 
   it('should keep the monthly-close deadline at the last instant before grace day 4', () => {
-    const panel = deriveDataStatus(
-      computedAt('2026-10-12T06:20:00Z', '2026-09-01'),
-      []
-    ) as DataStatus;
+    const panel = deriveDataStatus(computedAt('2026-10-12T06:20:00Z', '2026-09-01')) as DataStatus;
     const btc = panel.sources.find((s) => s.source === 'in-repo:monthlyPrices.json (BTC)');
     expect(btc?.delayed_after).toBe('2026-11-03T23:59:59.999Z');
   });

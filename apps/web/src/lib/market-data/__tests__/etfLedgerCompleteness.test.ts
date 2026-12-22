@@ -10,11 +10,7 @@
  *      flow;
  *   2. an incomplete collection is refused as ledger data and kept as evidence
  *      apart from the ledger; the ledger is untouched and the same week can be
- *      collected again; existing records (complete or not) are never modified;
- *   3. the panel counts records and complete records apart, never calls a
- *      complete record a usable week, and dates the row by the latest COMPLETE
- *      record, so an incomplete record or a refused attempt cannot make the
- *      source look updated.
+ *      collected again; existing records (complete or not) are never modified.
  * Rules only: synthetic ledgers in throw-away files, no committed data read
  * (this directory is a weekly blocking gate, GATE-BOUND-1).
  */
@@ -34,11 +30,7 @@ import {
   ledgerCoverage,
   missingFields,
 } from '../../../../scripts/market-refresh/lib/etf-coverage.mjs';
-import { suspendedEtfSignal } from '../../../../scripts/market-refresh/lib/etf-suspension.mjs';
-import { deriveDataStatus } from '../../../../scripts/market-refresh/lib/data-status.mjs';
 import * as etfFlows from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
-import { applyReadTimeFreshness } from '../../analytics-sdk/freshness';
-import type { DataStatus } from '../../analytics-sdk/types';
 
 type Fund = { shares: number | null; price: number | null; lastUpdated: string | null };
 const ok = (shares: number, price = 40): Fund => ({ shares, price, lastUpdated: null });
@@ -183,74 +175,6 @@ describe('recording a collection', () => {
   });
 });
 
-describe('the panel row while suspended', () => {
-  const ledger = [
-    complete('2026-09-25', 1000e6),
-    complete('2026-10-02', 1001e6),
-    complete('2026-10-09', 1002e6),
-    noCounts('2026-10-16'),
-  ];
-  const computed = (computedAt: string) => ({
-    computed_at: computedAt,
-    signals: [
-      { id: 'BTC-01', anchor: '2026-09-01' },
-      { id: 'MAC-01', anchor: '2026-10-16' },
-      { id: 'MAC-02', anchor: '2026-10-16' },
-      { id: 'MAC-03', anchor: '2026-09-01' },
-      { id: 'REL-01', anchor: '2026-10-16' },
-      { id: 'REL-03', anchor: '2026-10-16' },
-      suspendedEtfSignal(ledger),
-    ],
-  });
-  const row = (ds: { sources: Array<{ source: string }> }) =>
-    ds.sources.find((s) => s.source.startsWith('Polygon')) as Record<string, string>;
-
-  it('should date the row by the latest COMPLETE record, not the incomplete one', () => {
-    const r = row(deriveDataStatus(computed('2026-10-19T13:16:47Z'), ledger));
-    expect(r.last_updated_at).toBe('2026-10-09T00:00:00Z');
-    expect(r.stale_after).toBe('2026-10-30T00:00:00Z');
-  });
-
-  it('should count records and complete records apart and never call them usable weeks', () => {
-    const msg = row(deriveDataStatus(computed('2026-10-19T13:16:47Z'), ledger)).message;
-    expect(msg).toContain('4 records, 3 complete');
-    expect(msg).toContain('The latest record (anchor 2026-10-16) is incomplete.');
-    expect(msg).toContain('The latest complete record is anchored 2026-10-09.');
-    expect(msg).toMatch(/does not show that the share counts are current/);
-    expect(msg).not.toMatch(/usable|weeks? of flows|still collected \(/i);
-  });
-
-  it('should name a refused attempt without moving the row dates', () => {
-    const attempts = [
-      { anchor: '2026-10-23', attempted_at: '2026-10-26T06:20:00Z', outcome: 'refused-incomplete' },
-    ];
-    const without = row(deriveDataStatus(computed('2026-10-26T06:30:00Z'), ledger));
-    const withAttempt = row(deriveDataStatus(computed('2026-10-26T06:30:00Z'), ledger, attempts));
-    expect(withAttempt.message).toContain(
-      'The latest collection attempt (anchor 2026-10-23, 2026-10-26) returned incomplete data'
-    );
-    expect(withAttempt.last_updated_at).toBe(without.last_updated_at);
-    expect(withAttempt.stale_after).toBe(without.stale_after);
-  });
-
-  it('should leave the confidence rule unchanged: MODERATE before stale_after, LOW after', () => {
-    const ds = deriveDataStatus(computed('2026-10-19T13:16:47Z'), ledger) as unknown as DataStatus;
-    expect(ds.overall_confidence).toBe('MODERATE');
-    expect(applyReadTimeFreshness(ds, new Date('2026-10-29T23:00:00Z')).overall_confidence).toBe(
-      'MODERATE'
-    );
-    expect(applyReadTimeFreshness(ds, new Date('2026-10-30T01:00:00Z')).overall_confidence).toBe(
-      'LOW'
-    );
-  });
-
-  it('should say the same in the suspended record itself: records and complete records', () => {
-    const sig = suspendedEtfSignal(ledger);
-    expect(sig.detail).toContain('4 records, 3 complete');
-    expect(sig.values).toMatchObject({ snapshots: 4, completeRecords: 3, variant: 'suspended' });
-  });
-});
-
 describe('no way around the completeness rule (review 2026-10-19)', () => {
   const SCRIPTS = path.join(__dirname, '../../../../scripts');
   it('should expose no unchecked append, and the weekly run should record through the checked one', () => {
@@ -264,43 +188,5 @@ describe('no way around the completeness rule (review 2026-10-19)', () => {
     const run = fs.readFileSync(path.join(SCRIPTS, 'market-refresh/run.mjs'), 'utf8');
     expect(run).toMatch(/already has an INCOMPLETE ledger record, kept as written/);
     expect(run).toMatch(/only the attempt evidence was written/);
-  });
-});
-
-describe('the panel row at the edges (review 2026-10-19)', () => {
-  const computed = (computedAt: string, ledger: object[]) => ({
-    computed_at: computedAt,
-    signals: [
-      { id: 'BTC-01', anchor: '2026-09-01' },
-      { id: 'MAC-01', anchor: '2026-10-16' },
-      { id: 'MAC-02', anchor: '2026-10-16' },
-      { id: 'MAC-03', anchor: '2026-09-01' },
-      { id: 'REL-01', anchor: '2026-10-16' },
-      { id: 'REL-03', anchor: '2026-10-16' },
-      suspendedEtfSignal(ledger as never),
-    ],
-  });
-  const row = (ds: { sources: Array<{ source: string }> }) =>
-    ds.sources.find((s) => s.source.startsWith('Polygon')) as Record<string, string>;
-
-  it('should date a ledger with NO complete record by its first record, so it ages', () => {
-    const ledger = [noCounts('2026-10-16'), noCounts('2026-10-23')];
-    const r = row(deriveDataStatus(computed('2026-12-28T06:00:00Z', ledger), ledger));
-    expect(r.last_updated_at).toBe('2026-10-16T00:00:00Z');
-    expect(r.message).toContain('No complete record yet.');
-  });
-
-  it('should name the newest refused attempt by anchor and ignore rows without one', () => {
-    const ledger = [complete('2026-10-09', 1000e6)];
-    const attempts = [
-      { anchor: '2026-10-30', attempted_at: '2026-11-02T06:20:00Z', outcome: 'refused-incomplete' },
-      { anchor: '2026-10-23', attempted_at: '2026-10-26T06:20:00Z', outcome: 'refused-incomplete' },
-      { attempted_at: '2026-11-03T06:20:00Z', outcome: 'refused-incomplete' },
-    ];
-    const msg = row(
-      deriveDataStatus(computed('2026-11-02T06:30:00Z', ledger), ledger, attempts)
-    ).message;
-    expect(msg).toContain('(anchor 2026-10-30, 2026-11-02)');
-    expect(msg).not.toContain('undefined');
   });
 });

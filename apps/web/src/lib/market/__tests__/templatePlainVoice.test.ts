@@ -88,7 +88,7 @@ describe('PLAIN-VOICE-1 · what a rewording may not change', () => {
 
   it('should cover exactly the pinned strings, so none is added or lost unseen', () => {
     expect(TEMPLATES.length).toBeGreaterThan(500);
-    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(22);
+    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(23);
     expect([...new Set(ALL.map((s) => s.key))].sort()).toEqual(Object.keys(strings).sort());
     for (const key of Object.keys(strings)) {
       expect(ALL.filter((s) => s.key === key).map((s) => s.locale)).toEqual([...LOCALES]);
@@ -120,7 +120,7 @@ describe('PLAIN-VOICE-1 · what a signal does to the score', () => {
 
   it('should name the signal weight when it scores, and no points otherwise', () => {
     expect(ETF01_WEIGHT).toBe(2);
-    expect(sentences.length).toBe(100);
+    expect(sentences.length).toBe(112);
     for (const s of sentences) {
       const [id, state] = s.key.split(':')[1].split('.');
       const expected = state === 'ACTIVE' ? [WEIGHT_TWO.includes(id) ? 2 : 1] : [];
@@ -217,8 +217,8 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
   const OPENERS = [
     [],
     ...['held', 'moveUp', 'moveDown', 'bandUp', 'bandDown'].map((k) => [k]),
-    ...['suspensionStart', 'suspensionStartNoPoints'].flatMap((start) =>
-      ['othersHeld', 'othersUp', 'othersDown'].map((others) => [start, others])
+    ...['suspensionStart', 'suspensionStartNoPoints', 'pauseEnd', 'pauseEndNoPoints'].flatMap(
+      (start) => ['othersHeld', 'othersUp', 'othersDown'].map((others) => [start, others])
     ),
   ];
   /** The band is named by the monthly sentence alone, never by the opener too. */
@@ -288,11 +288,13 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   const byId = (states: string[]) =>
     Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i] }]));
 
-  it('should say "this week" only where a sentence reports a move of the week', () => {
+  it('should say "this week" only for a move of the week, or a week the ETF record could not give', () => {
     const says = TEMPLATES.filter((s) => THIS_WEEK[s.locale].test(s.text)).map((s) => s.key);
     expect(says.length).toBeGreaterThan(0);
     for (const key of says)
-      expect(key).toMatch(/^(?:weekly-openers|state-beats\.json:beat\..*\.moved)/);
+      expect(key).toMatch(
+        /^(?:weekly-openers|state-beats\.json:beat\..*\.moved|signal-sentences\.json:ETF-01\.UNAVAILABLE)/
+      );
   });
 
   it.each(LOCALES)('should read whole in %s in the depth, for every state and move', (locale) => {

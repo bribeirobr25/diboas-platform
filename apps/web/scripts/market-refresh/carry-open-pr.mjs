@@ -4,8 +4,8 @@
  *
  * WHY. `create-pull-request` rebuilds `editorial/market-refresh-auto` from
  * `main` on every run. Until now a run refused to start while the previous
- * refresh PR was open (5.464), so one unmerged week cost the next week's run,
- * its ETF collection included. Design P: check out `main`, lay the files the
+ * refresh PR was open (5.464), so one unmerged week cost the next week's run.
+ * Design P: check out `main`, lay the files the
  * open PR changed in the DATA paths on top, run, and publish. The PR then
  * carries both weeks, and the founder's memo edits ride along because the memo
  * lives in `regime.json`.
@@ -24,9 +24,7 @@
  *      clears once the fix is on the branch, whatever the PR's title says);
  *   plus: more than one refresh PR open, and a run started from a ref other
  *   than `main`. PRs from forks are ignored (the repo is public).
- * The workflow acts on a refusal only AFTER the ETF leg, so that week's
- * collection is kept as the run artifact (ETF-WEEK-KEEP-1). No remedy ever
- * says to close the PR unmerged: that loses its week.
+ * No remedy ever says to close the PR unmerged: that loses its week.
  *
  *   GITHUB_REF=refs/heads/main \
  *   OPEN_PR_JSON='[{"number":1,"url":"…","title":"…","headRefOid":"…","isCrossRepository":false}]' \
@@ -38,8 +36,7 @@
  *
  * `prepare` prints `key=value` lines (decision, reason, remedy, start_head,
  * pr_number, pr_url, pr_head, carried) and exits 0 for every decision, refusal
- * included. It exits 1 only when it cannot tell (git failed): fail-closed,
- * before the ETF leg, the position the 5.464 guard held. `verify` exits 1 on a
+ * included. It exits 1 only when it cannot tell (git failed): fail-closed. `verify` exits 1 on a
  * refusal, with `::error::` lines stating the reason and the remedy.
  *
  * Git reads go through `origin` anonymously (the checkout keeps no credentials),
@@ -59,7 +56,6 @@ export const MAIN_REF = 'refs/heads/main';
 export const DATA_PATHS = ['apps/web/data/market', 'apps/web/src/lib/market-data/data'];
 
 const RUN_ARCHIVE = 'apps/web/data/market/shared/run-archive.jsonl';
-const ETF_LEDGER = 'apps/web/data/market/shared/etf-shares-weekly.jsonl';
 const NEVER_CLOSE = 'Never close an open refresh PR unmerged: that loses its week.';
 
 const isDataPath = (p) => DATA_PATHS.some((d) => p === d || p.startsWith(`${d}/`));
@@ -235,7 +231,6 @@ export function prepare({ cwd, openPrs, ref = MAIN_REF, remote = 'origin' }) {
     git(cwd, ['restore', `--source=${prHead}`, '--worktree', '--', ...prChanged]);
 
   const runs = addedRows(cwd, RUN_ARCHIVE, base, prHead);
-  const etf = addedRows(cwd, ETF_LEDGER, base, prHead);
   const day = (iso) => (typeof iso === 'string' ? iso.slice(0, 10) : 'unknown');
   return {
     decision: 'carry',
@@ -243,7 +238,6 @@ export function prepare({ cwd, openPrs, ref = MAIN_REF, remote = 'origin' }) {
     ...ids,
     carriedFiles: prChanged,
     carriedRuns: runs === null ? null : runs.map((r) => day(r?.run_at)),
-    carriedEtf: etf === null ? null : etf.map((r) => (r?.anchor ? String(r.anchor) : 'unknown')),
   };
 }
 
@@ -262,7 +256,6 @@ export function carryNote(res) {
       `The previous refresh was still open, so this run started from \`main\` with the data files that PR changed laid on top (head \`${String(res.prHead).slice(0, 8)}\`). Nothing was dropped: the branch changed only data paths, and no file it changed was also changed on \`main\`.`,
       '',
       `- Run days carried from it: ${list(res.carriedRuns)}`,
-      `- ETF-01 snapshot weeks carried from it: ${list(res.carriedEtf)}`,
       '- The memo fields were carried as they stood on that branch. They describe the earlier week: review and rewrite them for this week before merging.',
     ].join('\n');
   }
@@ -273,8 +266,6 @@ export function carryNote(res) {
       `${res.reason}.`,
       '',
       res.remedy ?? NEVER_CLOSE,
-      '',
-      "This week's ETF-01 collection, if any, is kept as the run artifact.",
     ].join('\n');
   }
   return '';
@@ -355,7 +346,7 @@ if (isDirectInvocation(import.meta.url)) {
     if (!res.ok) {
       console.log(`::error::Refusing to publish: ${oneLine(res.reason)}.`);
       console.log(
-        `::error::This week's ETF-01 collection, if any, is kept as the run artifact. Remedy: review the refresh PR as it now stands and run again (the Wednesday attempt or a manual dispatch from main). ${NEVER_CLOSE}`
+        `::error::Remedy: review the refresh PR as it now stands and run again (the Wednesday attempt or a manual dispatch from main). ${NEVER_CLOSE}`
       );
       process.exit(1);
     }

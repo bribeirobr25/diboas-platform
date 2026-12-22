@@ -284,13 +284,19 @@ function prBody(root: string, runnerTemp: string, ledgerStatus: string): string 
  * expression has the shape `cond && 'title' || cond && 'title' || 'title'`;
  * anything else fails the parse, so a reshaped expression cannot pass silently.
  */
-function title(ledgerStatus: string, memoStatus = 'ok', carryDecision = 'fresh'): string {
+function title(
+  ledgerStatus: string,
+  memoStatus = 'ok',
+  carryDecision = 'fresh',
+  etfHold = 'false'
+): string {
   const expr = (/title: >-\n\s*\$\{\{([\s\S]*?)\}\}/.exec(WORKFLOW)?.[1] ?? '').replace(
     /\s+/g,
     ' '
   );
   const values: Record<string, string> = {
     'ledgers.status': ledgerStatus,
+    'etf.hold': etfHold, // plan MP-12: a week the summary asks to be reviewed
     'memo.status': memoStatus,
     'carry.decision': carryDecision, // C1a (2026-10-28): a carried PR is flagged
   };
@@ -366,6 +372,11 @@ describe('ledger check → PR title and body (workflow wiring, executed)', () =>
       expect(title('', 'stale')).toBe(
         'data(market): weekly refresh — LEDGER CHECK FAILED, do not merge as is'
       );
+      // Plan MP-12: a week the ETF summary asks to be reviewed, below the ledger, above the memo.
+      expect(title('ok', 'stale', 'carry', 'true')).toBe(
+        'data(market): weekly refresh — ETF NEEDS REVIEW before merge'
+      );
+      expect(title('damaged', 'ok', 'fresh', 'true')).toContain('LEDGER CHECK FAILED');
       // C1a: a carried PR's memo describes the earlier week; the ledger still outranks it.
       expect(title('ok', 'ok', 'carry')).toBe(
         'data(market): weekly refresh — MEMO REWRITE REQUIRED before merge'

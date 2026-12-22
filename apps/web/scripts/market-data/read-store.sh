@@ -17,7 +17,9 @@
 # The token never reaches a URL, `.git/config`, a command line or the log: git
 # gets it as an HTTP header through GIT_CONFIG_* environment variables, curl
 # through a config read from a pipe, and its encoded form is masked. The
-# checkout is sparse (`market/daily`, `market/derived`, `market/checks`) and
+# checkout is sparse (`market/daily`, `market/derived`, `market/checks`, and
+# `market/etf/summary`: aggregates only, with the run log beside it; never the
+# per-fund ledger or the raw answers) and
 # lives outside the repository.
 # A commit given here must be on the store's `main` (the store cannot be
 # branch-protected, so a force-push could otherwise point a check at history
@@ -57,7 +59,7 @@ fi
 rm -rf "$dir"
 git init -q "$dir"
 git -C "$dir" remote add origin "https://github.com/$repo.git"
-git -C "$dir" sparse-checkout set market/daily market/derived market/checks
+git -C "$dir" sparse-checkout set market/daily market/derived market/checks market/etf/summary
 g -C "$dir" fetch --quiet --depth 1 --filter=blob:none origin "${want:-main}"
 g -C "$dir" checkout --quiet FETCH_HEAD
 git -C "$dir" rev-parse HEAD

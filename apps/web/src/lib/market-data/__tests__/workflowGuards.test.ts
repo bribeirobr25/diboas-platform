@@ -9,10 +9,6 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import {
-  ETF_SHARES_ARCHIVE,
-  ETF_SNAPSHOT_ATTEMPTS,
-} from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
 import { describe, expect, it } from 'vitest';
 import { WEEKLY_BLOCKING_VITEST_ARGS } from '../../../../scripts/market-refresh/simulate-next-week.mjs';
 
@@ -28,6 +24,8 @@ function stepText(yaml: string, name: string): string {
   const next = rest.search(/\n {6}- (name|uses):/);
   return next === -1 ? rest : rest.slice(0, next);
 }
+
+const ETF_STEP = "Copy this week's ETF summary from the store";
 
 describe('weekly refresh — an open refresh PR is carried, never overwritten (5.464 → C1a, CARRY-PR-1)', () => {
   // C1a (5.632, 2026-10-28) replaced the 5.464 rule "refuse to run while a
@@ -53,9 +51,7 @@ describe('weekly refresh — an open refresh PR is carried, never overwritten (5
       at('Carry an open refresh PR, or refuse (5.632)')
     );
     expect(checkout).toMatch(/fetch-depth: 0/);
-    expect(at('Carry an open refresh PR, or refuse (5.632)')).toBeLessThan(
-      at('ETF-01 weekly snapshot (optional leg)')
-    );
+    expect(at('Carry an open refresh PR, or refuse (5.632)')).toBeLessThan(at(ETF_STEP));
     const carry = stepText(weekly, 'Carry an open refresh PR, or refuse (5.632)');
     expect(carry).toContain('id: carry');
     expect(carry).toContain('--head editorial/market-refresh-auto');
@@ -65,14 +61,12 @@ describe('weekly refresh — an open refresh PR is carried, never overwritten (5
     expect(carry).toContain('carry-open-pr.mjs prepare >> "$GITHUB_OUTPUT"');
   });
 
-  it('should act on a refusal only after the ETF leg, so that week is kept, and before any core write', () => {
+  it('should act on a refusal before anything is computed', () => {
     const stop = at('Stop on a carry refusal (5.632)');
-    expect(stop).toBeGreaterThan(at('ETF-01 weekly snapshot (optional leg)'));
     expect(stop).toBeLessThan(at('Refresh pipeline (fetch → gate → compute → archive)'));
     const step = stepText(weekly, 'Stop on a carry refusal (5.632)');
     expect(step).toContain("if: ${{ steps.carry.outputs.decision == 'refuse' }}");
     expect(step).toMatch(/exit 1/);
-    expect(step).toContain('kept as the run artifact');
   });
 
   it('should re-check the branch immediately before publishing', () => {
@@ -134,7 +128,7 @@ describe('weekly refresh — an open refresh PR is carried, never overwritten (5
     expect(publish).toMatch(/\n {10}base: main\n/);
     // The title itself is evaluated in ledgerCheckCommand.test.ts; the labels here.
     expect(publish).toContain(
-      "|| steps.carry.outputs.decision == 'carry'\n            && 'market-refresh,needs-editorial-review,memo-rewrite-required'"
+      "|| steps.carry.outputs.decision == 'carry')\n            && 'market-refresh,needs-editorial-review,memo-rewrite-required'"
     );
   });
 
@@ -153,30 +147,53 @@ describe('weekly refresh — an open refresh PR is carried, never overwritten (5
   });
 });
 
-describe('weekly refresh — the ETF leg cannot hold the job, and a missing key is said (P2, P4)', () => {
-  it('should bound the ETF step and keep it fail-open', () => {
-    const etf = stepText(weekly, 'ETF-01 weekly snapshot (optional leg)');
-    expect(etf).toMatch(/timeout-minutes: 12\n/);
-    expect(etf).toMatch(/continue-on-error: true\n/);
+describe('weekly refresh — ETF-01 comes from the store summary (plan MP-12)', () => {
+  it('should copy the summary after the store is read and before the score is computed', () => {
+    const order = [
+      'Read the market data store (read-only)',
+      ETF_STEP,
+      'Refresh pipeline (fetch → gate → compute → archive)',
+      'Say what ETF-01 reads',
+      'Compose PR body',
+    ].map((name) => weekly.indexOf(`- name: ${name}`));
+    expect(order.every((at) => at > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(stepText(weekly, ETF_STEP)).toContain("if: steps.store.outputs.ok == 'true'");
   });
 
-  it('should report a step that did not finish, and keep what it wrote', () => {
-    expect(stepText(weekly, 'Report an ETF-01 step that did not finish (P2)')).toContain(
-      "if: ${{ steps.etf.outcome == 'failure' }}"
+  it('should stop the run when the note step dies, and tell it of a refused summary', () => {
+    const note = stepText(weekly, 'Say what ETF-01 reads');
+    expect(note).toMatch(/\n {8}id: etf\n/);
+    expect(note).toMatch(/\n {8}shell: bash\n/); // pipefail: tee must not hide a crash
+    expect(note).not.toContain('continue-on-error');
+    expect(note).toContain('ETF_REFUSED: ${{ steps.etfcopy.outputs.refused }}');
+    const copy = stepText(weekly, ETF_STEP);
+    expect(copy).toMatch(/\n {8}id: etfcopy\n/);
+    expect(copy).toContain('echo "refused=true" >> "$GITHUB_OUTPUT"');
+  });
+
+  it('should read only aggregates of the ETF data from the store, never the per-fund files', () => {
+    const script = readFileSync(join(ROOT, 'apps/web/scripts/market-data/read-store.sh'), 'utf8');
+    const sets = script.match(/^.*sparse-checkout set .*$/gm);
+    expect(sets).toEqual([
+      'git -C "$dir" sparse-checkout set market/daily market/derived market/checks market/etf/summary',
+    ]);
+  });
+
+  it('should name a review week in the PR title, after the ledger check and before the memo', () => {
+    const title = weekly.slice(weekly.indexOf('title: >-'), weekly.indexOf('body-path:'));
+    const at = ['steps.ledgers', 'steps.etf.outputs.hold', 'steps.memo'].map((x) =>
+      title.indexOf(x)
     );
-    expect(
-      stepText(weekly, 'Keep the ETF ledger files when the run fails after the ETF leg')
-    ).toContain("steps.etf.outcome == 'failure'");
-    expect(stepText(weekly, 'Compose PR body')).toContain(
-      'ETF_STEP_OUTCOME: ${{ steps.etf.outcome }}'
+    expect(at.every((i) => i > -1)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(weekly.slice(weekly.indexOf('labels: >-'))).toContain(
+      "steps.etf.outputs.hold == 'true' && ',etf-needs-review'"
     );
   });
 
-  it('should announce a missing Polygon key instead of skipping silently', () => {
-    const p4 = stepText(weekly, 'Say so when the Polygon key is missing (P4)');
-    expect(p4).toContain("if: ${{ env.HAS_POLYGON_API_KEY != 'true' }}");
-    expect(p4).toContain('::warning::POLYGON_API_KEY is not set');
-    expect(stepText(weekly, 'Compose PR body')).toContain('POLYGON_API_KEY is not set');
+  it('should hold no trace of the retired share-count collection', () => {
+    expect(weekly).not.toMatch(/polygon|etf-snapshot|etf-shares-weekly/i);
   });
 });
 
@@ -187,33 +204,8 @@ describe('weekly refresh — no silent failure, no racing runs (5.465)', () => {
     );
   });
 
-  it('should keep the ETF leg fail-open for the score but report its failure', () => {
-    const etf = stepText(weekly, 'ETF-01 weekly snapshot (optional leg)');
-    expect(etf).not.toContain('|| true');
-    expect(etf).toContain('status=failed');
-    expect(etf).toContain('::warning::');
-    // Repeated in the PR body, from the step's own outputs (passed as env).
-    expect(weekly).toContain('ETF_STATUS: ${{ steps.etf.outputs.status }}');
-    expect(weekly).toContain(`if [ "$ETF_STATUS" = 'failed' ]; then`);
-  });
-
-  // 2026-10-19: while ETF-01 is suspended a failed or refused collection must
-  // not be reported as "next week's ETF-01 will be gapped" (it is unavailable
-  // either way), and no message may assert that a missed week cannot be
-  // back-filled: that is not established.
-  it('should word the ETF failure by the suspension state, never claiming a week cannot be back-filled', () => {
-    const etf = stepText(weekly, 'ETF-01 weekly snapshot (optional leg)');
-    expect(etf).toContain('ETF01_SUSPENSION');
-    expect(etf).toContain('suspended=$suspended');
-    expect(etf).toMatch(/ETF-01 is suspended, so the score and the other signals are unaffected/);
-    expect(weekly).toContain('ETF_NOTE: ${{ steps.etf.outputs.note }}');
+  it('should never claim that a missed week cannot be back-filled', () => {
     expect(weekly).not.toMatch(/cannot be back-?filled|non-backfillable/i);
-  });
-
-  it('should never let the suspension lookup abort the fail-open ETF step (bash -e)', () => {
-    const etf = stepText(weekly, 'ETF-01 weekly snapshot (optional leg)');
-    expect(etf).toMatch(/suspended=\$\(node [^\n]*\) \|\| suspended=unknown/);
-    expect(etf).toMatch(/\*\) effect="The suspension state could not be read in this run\./);
   });
 
   // The workflow guard above scans only the YAML; the same unproven claim also
@@ -335,10 +327,6 @@ describe('run.mjs --etf-snapshot is snapshot-only', () => {
     const body = run.slice(branch, run.indexOf('}', branch));
     expect(body).toMatch(/await maybeSnapshotEtfShares\(\);\s*return;/);
   });
-
-  it('should run the snapshot step without the core flags', () => {
-    expect(stepText(weekly, 'ETF-01 weekly snapshot')).not.toContain('--append-btc');
-  });
 });
 
 // 2026-10-20: a failed append can leave part of a row in a ledger, and the ETF
@@ -383,7 +371,7 @@ describe('weekly refresh — the PR reports a ledger that was not only appended 
 });
 
 // 2026-10-21 (12-principle review gate of the market lane).
-describe('weekly refresh — supply chain and a recorded ETF week that a later failure would lose', () => {
+describe('weekly refresh — supply chain', () => {
   it('should pin every action to a full commit SHA, never a movable tag', () => {
     const uses = [...weekly.matchAll(/^\s*(?:- )?uses: ([^\s#]+)/gm)].map((m) => m[1]);
     expect(uses.length).toBeGreaterThan(0);
@@ -395,25 +383,5 @@ describe('weekly refresh — supply chain and a recorded ETF week that a later f
     expect(uses.filter((u) => u.startsWith('./'))).toEqual([
       './.github/workflows/market-data-collect.yml',
     ]);
-  });
-
-  it('should keep the ETF files as a run artifact whenever the run fails after the ETF leg wrote them', () => {
-    const step = stepText(weekly, 'Keep the ETF ledger files when the run fails after the ETF leg');
-    expect(weekly.indexOf('- name: Keep the ETF ledger files')).toBeGreaterThan(
-      weekly.indexOf('- name: Open refresh PR')
-    );
-    expect(step).toContain('failure()');
-    for (const outcome of ['ok', 'recorded', 'refused', 'error']) {
-      expect(step).toContain(`steps.etf.outputs.outcome == '${outcome}'`);
-    }
-    // The paths come from the pipeline's own constants (this test never reads them).
-    for (const ledger of [ETF_SHARES_ARCHIVE, ETF_SNAPSHOT_ATTEMPTS]) {
-      expect(step).toContain(relative(ROOT, ledger));
-    }
-    expect(step).toMatch(/retention-days: \d+/);
-  });
-
-  it('should not claim the ETF record "stands" before the PR exists', () => {
-    expect(weekly).not.toContain('the ledger record stands');
   });
 });

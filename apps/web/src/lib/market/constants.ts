@@ -8,7 +8,7 @@
 
 /** The ETF-01 source id in the data-status panel (written by the pipeline's
  *  `data-status.mjs`). One definition for the label map and the LOW reason. */
-export const ETF_FLOW_SOURCE_ID = 'Polygon:ETF (shares-outstanding)';
+export const ETF_FLOW_SOURCE_ID = 'Store:ETF (estimated net flows)';
 
 /**
  * Product events on /market (founder 2026-11-11, DR-2026-11-11-market-cleanup-decisions items 7

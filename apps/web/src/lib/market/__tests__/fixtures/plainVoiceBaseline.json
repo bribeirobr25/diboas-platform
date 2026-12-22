@@ -50,10 +50,10 @@
       "de": "max,points||319d99cbbbf2"
     },
     "group-summaries.json:institutional_demand.weak": {
-      "en": "max,points||55400972fb05",
-      "pt-BR": "max,points||87135298c9ea",
-      "es": "max,points||b5db7ee3c530",
-      "de": "max,points||57d9f6409e55"
+      "en": "max,points||4bf51fa19f98",
+      "pt-BR": "max,points||002793b6fd90",
+      "es": "max,points||08ea5521c2a7",
+      "de": "max,points||e46e296d0dcf"
     },
     "group-summaries.json:institutional_demand.mixed": {
       "en": "max,points||d9bcea38f04f",
@@ -482,34 +482,28 @@
       "de": "roc12m|2|963a36e94138"
     },
     "signal-sentences.json:ETF-01.ACTIVE": {
-      "en": "positives|4|fb27dd416625",
-      "pt-BR": "positives|4|6bc483d27d24",
-      "es": "positives|4|aae6ab3d6cd5",
-      "de": "positives|4|f3c61635ad61"
+      "en": "positives|4|ac62425a430d",
+      "pt-BR": "positives|4|02ab425bc5d6",
+      "es": "positives|4|e5cfb691a8be",
+      "de": "positives|4|8a59b2482d45"
     },
     "signal-sentences.json:ETF-01.INACTIVE": {
-      "en": "positives|4|c1235167b626",
-      "pt-BR": "positives|4|59367b18952a",
-      "es": "positives|4|00f7365fda9d",
-      "de": "positives|4|116a38dc656f"
+      "en": "positives|3,4|a052239b80a9",
+      "pt-BR": "positives|3,4|ac0c52695efc",
+      "es": "positives|3,4|8ed6a1258c07",
+      "de": "positives|3,4|ad821aac7856"
     },
     "signal-sentences.json:ETF-01.UNAVAILABLE": {
-      "en": "snapshots,warmupTarget|four|321633e14641",
-      "pt-BR": "snapshots,warmupTarget|quatro|47de94b58c57",
-      "es": "snapshots,warmupTarget|cuatro|085f91f20b25",
-      "de": "snapshots,warmupTarget|vier|fd68219d8fe6"
-    },
-    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.gapped": {
-      "en": "gapDays|four,four,two|de3a89eb69db",
-      "pt-BR": "gapDays|duas,quatro,quatro|7187e9b1153a",
-      "es": "gapDays|cuatro,cuatro,dos|0f34c3250383",
-      "de": "gapDays|vier,vier,zwei|9218202a5bcd"
+      "en": "||98f623771941",
+      "pt-BR": "||ae93a28d8c56",
+      "es": "||bdbd2f833f3c",
+      "de": "||d3a369d26e61"
     },
     "signal-sentences.json:ETF-01.UNAVAILABLE.variants.suspended": {
-      "en": "||fb22c4ce19b7",
-      "pt-BR": "||b2ffbcc4abe9",
-      "es": "||dc584c40a12d",
-      "de": "||8b0e1db54c0a"
+      "en": "||1b55cd0e8477",
+      "pt-BR": "||9a8359ab36de",
+      "es": "||c23bdbc1ab4d",
+      "de": "||a1cdf82b6174"
     },
     "signal-sentences.json:REL-01.ACTIVE": {
       "en": "ratio,ratioEma|20|e8d2411d51b4",
@@ -860,10 +854,10 @@
       "de": "||bc6940355c1e"
     },
     "market.json:dashboard.lowReason.etf": {
-      "en": "date||8fe32bc14b2b",
-      "pt-BR": "date||a7d755d7a8d1",
-      "es": "date||5a0e34796ce5",
-      "de": "date||3ac121ea2427"
+      "en": "||e2e5922b81e0",
+      "pt-BR": "||0abe46d03376",
+      "es": "||d140d320bce7",
+      "de": "||56c203d5f93e"
     },
     "market.json:dashboard.lowReason.staleOne": {
       "en": "sources||ccb126f058dc",
@@ -978,6 +972,48 @@
       "pt-BR": "|2|0950a8fd6a10",
       "es": "|2|0a5a48c237b8",
       "de": "|2|10d58aeb42f1"
+    },
+    "signal-sentences.json:ETF-01.INACTIVE.variants.none": {
+      "en": "|3,4|8850f6ced74b",
+      "pt-BR": "|3,4|153a590a6a35",
+      "es": "|3,4|f8362ca819fd",
+      "de": "|3,4|d2775c44afa7"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unread": {
+      "en": "||98f623771941",
+      "pt-BR": "||ae93a28d8c56",
+      "es": "||bdbd2f833f3c",
+      "de": "||d3a369d26e61"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unsettled": {
+      "en": "|4|eeb9937b3cd0",
+      "pt-BR": "|4|4693dee1ab74",
+      "es": "|4|0d484010df55",
+      "de": "|4|47f3b308927f"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.disagree": {
+      "en": "|two|b98b58c4e55d",
+      "pt-BR": "|duas|ad1f73bf0412",
+      "es": "|dos|1e17bdbd1fa0",
+      "de": "|zwei|8064cb8b90ae"
+    },
+    "weekly-openers.json:pauseEnd": {
+      "en": "points||9ebd6f718e62",
+      "pt-BR": "points||4793d7eead1a",
+      "es": "points||df125c20ab7b",
+      "de": "points||ea4cfc22b6dc"
+    },
+    "weekly-openers.json:pauseEndNoPoints": {
+      "en": "||a611487f0290",
+      "pt-BR": "||b378a07a6205",
+      "es": "||896003fabb50",
+      "de": "||30b28a7a7fdb"
+    },
+    "market.json:dashboard.chartPauseNote": {
+      "en": "date,since|two|5906f5a7d687",
+      "pt-BR": "date,since|duas,duas|e1aebc1eb7df",
+      "es": "date,since|dos,dos|54ed5be8ebc2",
+      "de": "date,since|zwei|c39999343ed7"
     }
   },
   "termPins": [

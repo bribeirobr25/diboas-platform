@@ -5,7 +5,7 @@
  * beside a stale sources panel).
  *
  * Pure derivation, no I/O (the group-summaries.mjs pattern):
- *   deriveDataStatus(computed, etfSnapshots) → the canonical panel object.
+ *   deriveDataStatus(computed) → the canonical panel object.
  * generate.mjs writes it into BOTH regime.json#data_status and
  * data-status.json — one writer ⇒ F-M6 mirror by construction — and the
  * --check drift gate covers it (a hand-edited panel can never merge).
@@ -38,9 +38,7 @@
 
 import { expectedConfirmedMonthYM, MONTH_APPEND_GRACE_DAYS } from './regime-engine.mjs';
 import { PANEL_SOURCES } from './source-registry.mjs';
-import { WARMUP_SNAPSHOTS } from './etf-flows.mjs';
-import { ledgerCoverage } from './etf-coverage.mjs';
-import { ETF_VARIANT } from './regime-engine.mjs';
+import { freshnessFromReference } from '../etf-daily/window.mjs';
 import { isSuspendedEtf } from './etf-suspension.mjs';
 
 const DAY_MS = 86400000;
@@ -55,7 +53,6 @@ const d = (s) => new Date(`${s.slice(0, 10)}T00:00:00Z`);
 // them would move it to a different instant.
 const iso = (date) => date.toISOString().replace(/\.000Z$/, 'Z');
 const addDays = (date, n) => new Date(date.getTime() + n * DAY_MS);
-const ymd = (date) => date.toISOString().slice(0, 10);
 const monthName = (date) => MONTHS_EN[date.getUTCMonth()];
 
 /** Last day of the month `offset` months after the given date's month, at 00:00Z. */
@@ -179,167 +176,58 @@ function m2Entry(source, anchorStr, run) {
 }
 
 /**
- * The ETF row's dates (2026-10-19) describe the latest COMPLETE ledger record,
- * by its conventional Friday anchor: `last_updated_at` is that anchor,
- * `expected_next_update_at` the next Friday after it, `stale_after` three weeks
- * after it. They are not observation dates (the route provides none for the
- * share counts) and not collection times. An incomplete record or a refused
- * attempt does not move them, so a failing collection cannot make the source
- * look updated: the row ages, and the confidence rule acts on it unchanged.
- *
- * @param signal the ETF-01 signal RECORD (not its id) — see deriveDataStatus.
- * @param attempts refused collection attempts (etf-snapshot-attempts.jsonl)
+ * The ETF row (plan MP-12), read off the ETF-01 record alone, so the panel and the signal cannot
+ * disagree. `reference_week_end` is the Friday the reading describes; `last_updated_at` is the
+ * instant its data were taken, never that Friday. The deadlines are the one freshness rule
+ * (`etf-daily/window.mjs`: 11, 12 and 22 days after the Friday, founder 2026-12-15), not the
+ * dates stored in a summary. Without a reading there is no Friday and no deadline, and
+ * `confidence_effect` carries the LOW that a clock cannot derive.
  */
-function etfLedgerEntry(source, signal, snapshots, run, attempts = []) {
-  const cov = ledgerCoverage(snapshots);
-  const count = cov.complete;
-  // No complete record at all: date the row by the ledger's FIRST record, so
-  // it ages like any failing collection. Today's date is only for an empty
-  // ledger (nothing collected yet), as before.
-  const anchorStr = cov.latestCompleteAnchor ?? snapshots[0]?.anchor ?? ymd(run);
-  const anchor = d(anchorStr);
-  const expectedNext = addDays(anchor, 7);
-  const staleAfter = addDays(anchor, 21);
-  const base =
-    'Spot-ETF net flows derived from the Polygon shares-outstanding weekly ledger ' +
-    '(P4 route, 2026-07-11 — replaces the dead CoinGlass/Farside feeds).';
-  let status;
-  let message;
-  // 5.301: a cadence GAP is neither warm-up nor staleness — the ledger is deep
-  // and its last anchor is recent, so both of those branches read FRESH. Left
-  // alone, the panel would say "Ledger live … ETF-01 scored from the trailing 4
-  // weekly flows" beside a signal that says it could not be scored: two
-  // contradicting statements on one page, which is 5.131 all over again.
-  //
-  // The gap is read off the SIGNAL rather than recomputed here, so the two
-  // surfaces cannot disagree by construction — the panel reports the same fact
-  // the engine acted on.
-  // 2026-10-18 suspension (lib/etf-suspension.mjs). Read off the SIGNAL, like
-  // the gap below, so the panel and the signal cannot disagree. UNAVAILABLE on
-  // purpose: it is the existing precedent (5.301) for an ETF-01 that cannot be
-  // scored, and it caps the headline confidence at MODERATE through the shared
-  // rule (one unavailable source) while leaving every route to LOW intact (a
-  // second unavailable source, or any source past its stale_after). The
-  // stale_after below still applies, so a ledger that stops being collected
-  // degrades exactly as it would without the suspension.
-  if (isSuspendedEtf(signal)) {
-    return {
-      source,
-      status: 'UNAVAILABLE',
-      last_updated_at: iso(anchor),
-      expected_next_update_at: iso(expectedNext),
-      stale_after: iso(staleAfter),
-      delayed_after: null,
-      message:
-        `${base} ETF-01 is suspended from the ${signal.values.suspendedSince} cycle: the ` +
-        `share-count route cannot support a weekly evaluation, so the signal is scored ` +
-        `UNAVAILABLE (0 points), not weak. ${ledgerSentence(cov, attempts)} A successful ` +
-        `collection does not reactivate the signal.`,
-    };
-  }
-  if (signal?.values?.variant === ETF_VARIANT.GAPPED) {
-    return {
-      source,
-      status: 'UNAVAILABLE',
-      last_updated_at: iso(anchor),
-      expected_next_update_at: iso(expectedNext),
-      stale_after: iso(staleAfter),
-      // Count-based, like warm-up: time cannot make a missing snapshot worse.
-      delayed_after: null,
-      message:
-        `${base} Ledger has a ${signal.values.gapDays}-day gap inside the trailing-4 window — ` +
-        `a weekly snapshot is missing, so four weekly flows cannot be measured. UNAVAILABLE ` +
-        `(not weak) rather than counting the gap as one week; resolves once four clean weekly ` +
-        `intervals are recorded.`,
-    };
-  }
-  if (count < WARMUP_SNAPSHOTS) {
-    status = 'UNAVAILABLE';
-    // The run that records the snapshot making the ledger scorable: the
-    // Tuesday after the ((target − count)th) future Friday anchor (the weekly run
-    // moved from Monday to Tuesday with plan MP-3b, so +4, not +3).
-    const scorable = addDays(anchor, 7 * (WARMUP_SNAPSHOTS - count) + 4);
-    message =
-      `${base} Warming up: ${count} of ${WARMUP_SNAPSHOTS} weekly snapshots recorded; ` +
-      `4 weekly flows need ${WARMUP_SNAPSHOTS} snapshots. UNAVAILABLE (not weak), ` +
-      `no guessed backfill; first scorable evaluation expected ~${ymd(scorable)}.`;
-  } else if (run > staleAfter) {
-    // past its stale_after: STALE, as the read-time twin reads it (plan MP-3b)
-    status = 'STALE';
-    message = `${base} Ledger stale: last snapshot ${anchorStr}; weekly snapshots overdue.`;
-  } else {
-    status = 'FRESH';
-    message =
-      `${base} Ledger live: ${count} weekly snapshots; ETF-01 scored from the trailing ` +
-      `4 weekly flows. Weekly anchor ${anchorStr}.`;
-  }
+function etfWeeklyEntry(source, signal) {
+  const v = signal?.values ?? {};
+  const scored = signal?.state === 'ACTIVE' || signal?.state === 'INACTIVE';
+  const f = freshnessFromReference(scored ? signal.anchor : null);
+  const day = (instant) => (instant === null ? null : iso(new Date(instant)));
+  const base = 'Estimated net flows of the US spot Bitcoin ETFs, weekly totals from our own store.';
   return {
     source,
-    status,
-    last_updated_at: iso(anchor),
-    expected_next_update_at: iso(expectedNext),
-    stale_after: iso(staleAfter),
-    // 5.173: while warming up the state is COUNT-based, so time cannot make it
-    // worse — null means "no time-based downgrade applies". Once scorable, the
-    // ledger going stale is the only time-based transition.
-    delayed_after: count < WARMUP_SNAPSHOTS ? null : iso(staleAfter),
-    message,
+    status: scored ? 'FRESH' : 'UNAVAILABLE',
+    last_updated_at: v.cutoff ? iso(new Date(v.cutoff)) : null,
+    reference_week_end: f.reference_week_end,
+    expected_next_update_at: day(f.expected_update_at),
+    stale_after: day(f.stale_after),
+    delayed_after: day(f.delayed_after),
+    confidence_effect: v.confidenceEffect ?? null,
+    message: scored
+      ? `${base} Four full weeks to ${signal.anchor}.`
+      : isSuspendedEtf(signal)
+        ? `${base} ETF-01 is paused: scored UNAVAILABLE (0 points), not weak.`
+        : `${base} No reading this week (${v.reason}): scored UNAVAILABLE (0 points), not weak.`,
   };
 }
 
 /**
- * What the ETF ledger holds, said plainly (2026-10-19). Records, complete
- * records and the latest refused attempt are separate facts; a complete record
- * is never described as a usable week, because completeness does not show
- * that a share count is current.
- */
-function ledgerSentence(cov, attempts) {
-  const parts = [
-    `Collection is still attempted weekly. Ledger: ${cov.records} records, ${cov.complete} ` +
-      `complete (a share count and a price for every fund); completeness does not show ` +
-      `that the share counts are current, and their observation dates are not provided.`,
-  ];
-  if (cov.latestRecordAnchor && !cov.latestRecordComplete) {
-    parts.push(`The latest record (anchor ${cov.latestRecordAnchor}) is incomplete.`);
-  }
-  parts.push(
-    cov.latestCompleteAnchor
-      ? `The latest complete record is anchored ${cov.latestCompleteAnchor}.`
-      : 'No complete record yet.'
-  );
-  const refused = attempts
-    .filter((a) => a.outcome === 'refused-incomplete' && typeof a.anchor === 'string')
-    .filter((a) => a.anchor > (cov.latestRecordAnchor ?? ''))
-    .sort((a, b) => (a.anchor < b.anchor ? -1 : a.anchor > b.anchor ? 1 : 0));
-  const last = refused[refused.length - 1];
-  if (last) {
-    parts.push(
-      `The latest collection attempt (anchor ${last.anchor}, ${String(last.attempted_at).slice(0, 10)}) ` +
-        `returned incomplete data and was not added to the ledger; it is kept as evidence.`
-    );
-  }
-  return parts.join(' ');
-}
-
-/**
  * @param computed  parsed computed.json (anchors + computed_at)
- * @param etfSnapshots  parsed etf-shares-weekly.jsonl rows
- * @param etfAttempts  parsed etf-snapshot-attempts.jsonl rows (refused collections)
  * @returns the canonical data_status object (no `_`-annotations)
  */
 /**
  * The headline confidence from the panel's rows at `run`: LOW when two or more are UNAVAILABLE or
- * any is past its stale_after; MODERATE when any is DELAYED, STALE or UNAVAILABLE; else HIGH.
+ * any is past its stale_after or carries a LOW `confidence_effect`; MODERATE when any is DELAYED, STALE or UNAVAILABLE; else HIGH.
  * Exported so the read-time twin's test compares against THIS rule, not a copy (MP-3b review).
  */
 export function confidenceOf(sources, run) {
   const unavailable = sources.filter((s) => s.status === 'UNAVAILABLE').length;
   const delayed = sources.filter((s) => s.status === 'DELAYED' || s.status === 'STALE').length;
   const pastStale = sources.some((s) => s.stale_after != null && run > new Date(s.stale_after));
-  return unavailable >= 2 || pastStale ? 'LOW' : delayed || unavailable ? 'MODERATE' : 'HIGH';
+  const low = sources.some((s) => s.confidence_effect === 'LOW');
+  return unavailable >= 2 || pastStale || low
+    ? 'LOW'
+    : delayed || unavailable
+      ? 'MODERATE'
+      : 'HIGH';
 }
 
-export function deriveDataStatus(computed, etfSnapshots, etfAttempts = []) {
+export function deriveDataStatus(computed) {
   const run = new Date(computed.computed_at);
   const anchorOf = Object.fromEntries(computed.signals.map((s) => [s.id, s.anchor]));
   // The registry's `signal` is an ID, not a record. The ETF row needs the
@@ -351,7 +239,7 @@ export function deriveDataStatus(computed, etfSnapshots, etfAttempts = []) {
     if (r.kind === 'weekly-friday') return weeklyEntry(r.source, anchorOf[r.signal], run);
     if (r.kind === 'monthly-close') return btcMonthlyEntry(r.source, anchorOf[r.signal], run);
     if (r.kind === 'monthly-print') return m2Entry(r.source, anchorOf[r.signal], run);
-    return etfLedgerEntry(r.source, signalOf[r.signal], etfSnapshots, run, etfAttempts);
+    return etfWeeklyEntry(r.source, signalOf[r.signal]);
   }).map((s) => {
     // The read-time twin's two thresholds (`analytics-sdk/freshness.ts#applyReadTimeFreshness`),
     // applied at the run instant so the panel equals its own read at computed_at in every week,
@@ -384,7 +272,13 @@ export function deriveDataStatus(computed, etfSnapshots, etfAttempts = []) {
     // (`freshness.test.ts`, a weekly blocking test) would have stopped a run on a correct state
     // (found by the week simulator's Bitcoin month-roll, plan MP-3b).
     ...(overall === 'LOW'
-      ? { low_confidence_causes: { past_stale: pastStaleSources, unavailable } }
+      ? {
+          low_confidence_causes: {
+            past_stale: pastStaleSources,
+            unavailable,
+            insufficient: sources.filter((s) => s.confidence_effect === 'LOW').map((s) => s.source),
+          },
+        }
       : {}),
     last_successful_update_at: computed.computed_at,
     sources,
@@ -396,6 +290,6 @@ export function deriveDataStatus(computed, etfSnapshots, etfAttempts = []) {
 /** Generator-owned file-level _comment for data-status.json. */
 export const DATA_STATUS_COMMENT =
   'Per-source freshness map used by DataFreshnessIndicator. Matches doc 07 §26 DataStatus schema. ' +
-  'AUTO-GENERATED by generate.mjs (B3, 2026-08-11) from computed.json anchors + the ETF ledger — ' +
+  'AUTO-GENERATED by generate.mjs (B3, 2026-08-11) from computed.json — ' +
   'do not hand-edit (the --check drift gate enforces parity; version history lives in git). ' +
   'This file and apps/web/data/market/shared/regime.json#data_status MUST list the same source set (audit gate, F-M6).';

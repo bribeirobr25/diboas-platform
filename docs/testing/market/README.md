@@ -16,9 +16,10 @@ Em um checkout próprio, com Node 22 e pnpm 10.33.2:
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm --filter @diboas/i18n --filter @diboas/ui --filter @diboas/email build
 pnpm market:audit
-MARKET_AUDIT_STRICT=1 pnpm market:audit
 pnpm market:audit:experiments
 ```
+
+> **2026-12-22 (MP-12):** não resta nenhum `it.fails`, e o modo estrito (`MARKET_AUDIT_STRICT`) deixou de existir.
 
 **Revalidação após #713:** base `6ebeab2f9497543725101241f4102323b59d6a24`.
 O comando inclui os 32 casos próprios e 41 regressões canônicas já presentes

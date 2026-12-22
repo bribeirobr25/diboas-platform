@@ -10,8 +10,8 @@
     "institutional_demand": 0,
     "relative_strength": 0
   },
-  "anchor_spread_days": 35,
-  "anchor_warning": "weekly anchor spread 35d > 7d — mark the laggards DELAYED in data-status.json instead of silently mixing anchors: ETF-01@2026-11-13",
+  "anchor_spread_days": 0,
+  "anchor_warning": null,
   "btc_append": null,
   "signals": [
     {
@@ -112,18 +112,19 @@
     },
     {
       "id": "ETF-01",
-      "state": "UNAVAILABLE",
+      "state": "INACTIVE",
       "weight": 2,
       "points": 0,
-      "detail": "ETF-01 suspended since the 2026-10-19 cycle (decision 2026-10-18): the share-count route cannot support a weekly evaluation. Scored unavailable (0 points), not weak. Collection is still attempted weekly (18 records, 17 complete); only an explicit decision reactivates it.",
+      "detail": "Estimated spot-ETF net flows (provider calculation, cryptoetf): last 4 full weeks [-$1,643M, -$1,799M, +$571M, -$902M] → 1/4 positive (threshold ≥3); second source: unavailable",
       "values": {
-        "snapshots": 18,
-        "warmupTarget": 5,
-        "completeRecords": 17,
-        "variant": "suspended",
-        "suspendedSince": "2026-10-19"
+        "positives": 1,
+        "weeks": 4,
+        "lastFlowUsd": -902300000,
+        "cutoff": "2026-12-22T07:37:26.971Z",
+        "confidenceEffect": null,
+        "holdForReview": false
       },
-      "anchor": "2026-11-13",
+      "anchor": "2026-12-18",
       "anchorKind": "weekly"
     },
     {

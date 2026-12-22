@@ -80,7 +80,7 @@ export const PRIMARY = roleOf('primary');
 export const SECONDARY = roleOf('backup');
 /** Weekly disagreement threshold, relative to the larger weekly magnitude. */
 const WEEKLY_DISAGREEMENT_SHARE = 0.02;
-const FRESHNESS_DAYS = Object.freeze({ expected: 10, delayed: 11, stale: 21 });
+const FRESHNESS_DAYS = Object.freeze({ expected: 11, delayed: 12, stale: 22 });
 
 /** The Fridays of the scoring window, oldest first. */
 function scoringFridays(cutoffMs) {

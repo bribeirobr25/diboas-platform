@@ -171,16 +171,17 @@ PR, never a direct push (weekly workflow: `.github/workflows/market-refresh-week
 # full pipeline: fetch -> fail-closed quality gate -> engine -> computed.json (+ run archive)
 node apps/web/scripts/market-refresh/run.mjs
 node apps/web/scripts/market-refresh/run.mjs --append-btc    # also append the due monthly BTC candle (dual-source verified)
-node apps/web/scripts/market-refresh/run.mjs --etf-snapshot  # ONLY the weekly ETF-01 shares-outstanding snapshot (needs POLYGON_API_KEY); no core run; refused with --append-btc
+node apps/web/scripts/market-data/publish-etf-weekly.mjs --store <dir>/market --store-commit <sha>   # the public weekly ETF-01 record from the store summary (plan MP-12; aggregates only)
+node apps/web/scripts/market-refresh/run.mjs --correct-etf   # re-score ETF-01 alone on the published run from etf01-weekly.json, then run generate.mjs
 node apps/web/scripts/market-refresh/generate.mjs            # render editorial JSONs from the template library + auto-write the data_status panel (B3 2026-08-11; overrides need a _cycle stamp)
 node apps/web/scripts/market-refresh/generate.mjs --check    # reconcile committed JSONs vs the generator (CI drift gate)
 TOKEN=<read-only> bash apps/web/scripts/market-data/read-store.sh <dir>   # read the market data store (sparse, outside the repo; prints the commit)
 node apps/web/scripts/market-data/publish.mjs --store <dir>/market --store-commit <sha>   # Money Tools series (all but BTC) + FX from the store
 node apps/web/scripts/market-data/publish.mjs --check --store <dir>/market   # PUBLISH-1 drift: rebuild and compare by hash
-gh workflow run market-refresh-weekly.yml --ref <branch> -f rehearsal=true   # rehearse the weekly run: no carry, no ETF leg, no PR
+gh workflow run market-refresh-weekly.yml --ref <branch> -f rehearsal=true   # rehearse the weekly run: no carry, no PR
 node apps/web/scripts/market-data/publish.mjs --verify-manifest              # PUBLISH-1: committed series match store-manifest.json (CI)
 node apps/web/scripts/data-fetchers/compute-regime.mjs       # thin CLI over the shared engine (manual score check)
-node apps/web/scripts/market-refresh/simulate-next-week.mjs [--scenario=X] [--store=<dir>/market]   # rehearse next week through the blocking gate (A-I; G reads the store at the next Tuesday clock)
+node apps/web/scripts/market-refresh/simulate-next-week.mjs [--scenario=X] [--store=<dir>/market]   # rehearse next week through the blocking gate (A-Q; G reads the store at the next Tuesday clock)
 node apps/web/scripts/market-data/topup-series.mjs --store <dir>/market   # the series the Tuesday top-up would collect (--blocked: only the blocked ones)
 ```
 

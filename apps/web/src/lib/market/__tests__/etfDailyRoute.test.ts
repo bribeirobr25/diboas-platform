@@ -416,7 +416,7 @@ describe('decision — insufficient or unreadable history is LOW, never adverse,
       reason: 'history-unreadable',
       confidenceEffect: 'LOW',
       reference_week_end: '2026-09-25',
-      stale_after: '2026-10-16T00:00:00.000Z',
+      stale_after: '2026-10-17T00:00:00.000Z',
     });
     expect(isPastDeadline(CUTOFF, d.stale_after)).toBe(true); // aged, not renewed
     expect(decideEtf01({ cutoffMs: CUTOFF, ledger: null }).reference_week_end).toBeNull();
@@ -821,7 +821,7 @@ describe('integrated — what a provider sends reaches the decision', () => {
       state: 'ACTIVE',
       points: 2,
       reference_week_end: '2026-10-16',
-      stale_after: '2026-11-06T00:00:00.000Z',
+      stale_after: '2026-11-07T00:00:00.000Z',
     });
   });
 
@@ -845,21 +845,21 @@ describe('integrated — what a provider sends reaches the decision', () => {
   });
 });
 
-describe('freshness — R + 10 / R + 11 / R + 21 at 00:00 UTC, compared strictly', () => {
+describe('freshness — R + 11 / R + 12 / R + 22 at 00:00 UTC, compared strictly', () => {
   const f = freshnessFromReference('2026-10-16');
 
   it('should derive the three instants from the calendar Friday', () => {
     expect(f).toEqual({
       reference_week_end: '2026-10-16',
-      expected_update_at: '2026-10-26T00:00:00.000Z',
-      delayed_after: '2026-10-27T00:00:00.000Z',
-      stale_after: '2026-11-06T00:00:00.000Z',
+      expected_update_at: '2026-10-27T00:00:00.000Z',
+      delayed_after: '2026-10-28T00:00:00.000Z',
+      stale_after: '2026-11-07T00:00:00.000Z',
     });
   });
 
   it.each([
-    ['delayed_after', '2026-10-27T00:00:00.000Z'],
-    ['stale_after', '2026-11-06T00:00:00.000Z'],
+    ['delayed_after', '2026-10-28T00:00:00.000Z'],
+    ['stale_after', '2026-11-07T00:00:00.000Z'],
   ])('should not be past %s at the instant, and be past 1 ms later', (_name, instant) => {
     const t = Date.parse(instant);
     expect(isPastDeadline(t - 1, instant)).toBe(false);

@@ -254,7 +254,18 @@ export const ETF01_WEIGHT = 2;
  * and its own data-status row; a misspelt literal would silently fall through
  * to a different branch.
  */
-export const ETF_VARIANT = Object.freeze({ GAPPED: 'gapped', SUSPENDED: 'suspended' });
+export const ETF_VARIANT = Object.freeze({
+  GAPPED: 'gapped',
+  SUSPENDED: 'suspended',
+  /** MP-12: no summary, or one that cannot be used. */
+  UNREAD: 'unread',
+  /** MP-12: fund-days missing or still being corrected. */
+  UNSETTLED: 'unsettled',
+  /** MP-12: the two providers give different results. */
+  DISAGREE: 'disagree',
+  /** MP-12, INACTIVE: none of the four weeks was positive. */
+  NONE: 'none',
+});
 const WARMUP_TARGET_FOR_MANUAL = WARMUP_SNAPSHOTS;
 
 /**

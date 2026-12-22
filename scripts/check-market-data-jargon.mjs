@@ -38,9 +38,9 @@ const CARVEOUT_FILENAME_REGEX = /disclosure|disclaimer/i;
 
 // 5.327: BOTH the generated output AND the templates it is generated FROM.
 // Scanning only the output means a banned term in a sentence that has not yet
-// rendered is invisible until the cycle that renders it — the ETF-01 gapped
-// sentence added 2026-09-13 would have had its first jargon check on the
-// Monday a weekly snapshot went missing, in production. The templates are the
+// rendered is invisible until the cycle that renders it — an ETF-01
+// sentence for a week without data would get its first jargon check in the week
+// that data goes missing, in production. The templates are the
 // INPUT; checking them is checking before the fact rather than after.
 const TARGET_DIRS = [
   resolve('apps/web/data/market'),

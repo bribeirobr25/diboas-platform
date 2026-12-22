@@ -1,14 +1,12 @@
 /**
- * coverage.mjs — which signals this cycle could not assess, and since when.
+ * coverage.mjs: when ETF-01 was paused, and when it came back.
  *
- * Written to `regime.json#coverage` by the generator so the page can say, next
- * to the score and the chart, that coverage is reduced and that a score change
- * caused by it is not a market change. It is a statement about THIS cycle and
- * the run days the archive already holds; it never rewrites an earlier record.
+ * Written to `regime.json#coverage` by the generator so the page can say, next to the score and
+ * the chart, that a score change caused by a pause, or by its end, is not a market change. It
+ * reads the run days the archive holds and never rewrites one.
  *
- * `since` is the first archived run day computed under the suspension, read
- * from the archive rather than from the constant, so a cycle that slips (or a
- * contingency re-run) dates the note to the run that actually applied it.
+ * Every date is a run day from the archive, not a constant, so a new pause is dated to itself and
+ * never to an earlier one.
  */
 import { isSuspendedEtf } from './etf-suspension.mjs';
 import { readArchiveRows, runDayIndex } from './archive.mjs';
@@ -17,22 +15,41 @@ import { readArchiveRows, runDayIndex } from './archive.mjs';
  * @param {Array<object>} signals — this run's computed signals
  * @param {string} archiveText — raw run-archive.jsonl ('' if absent)
  * @param {string} computedAt — this run's ISO timestamp
- * @returns {{suspended: Array<{signal_id: string, points: number, since: string}>}}
+ * @param {string} [chartFrom] — the chart's first day; a pause that ended before it is left out
+ * @returns {{suspended: Array<{signal_id: string, points: number, since: string}>,
+ *   past_pauses: Array<{signal_id: string, since: string, until: string, returned_on: string|null}>}}
+ *   `until` is the last run day without the measure; `returned_on` the first with a reading again,
+ *   null while the switch is off and no reading has come yet.
  */
-export function cycleCoverage(signals, archiveText, computedAt) {
-  const etf = signals.find((s) => s.id === 'ETF-01');
-  if (!isSuspendedEtf(etf)) return { suspended: [] };
-
-  const byDay = runDayIndex(readArchiveRows(archiveText));
+export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '') {
   const today = String(computedAt).slice(0, 10);
-  const suspendedDays = [...byDay.entries()]
-    .filter(([, row]) => (row.signals ?? []).some((s) => isSuspendedEtf(s)))
-    .map(([day]) => day);
+  const etfByDay = new Map(
+    [...runDayIndex(readArchiveRows(archiveText))]
+      .filter(([day]) => day < today)
+      .map(([day, row]) => [day, (row.signals ?? []).find((s) => s.id === 'ETF-01')])
+  );
   // This run counts even if its archive line was skipped (--no-archive).
-  if (!suspendedDays.includes(today)) suspendedDays.push(today);
-  suspendedDays.sort();
-
-  return {
-    suspended: [{ signal_id: 'ETF-01', points: etf.weight, since: suspendedDays[0] }],
-  };
+  etfByDay.set(
+    today,
+    signals.find((s) => s.id === 'ETF-01')
+  );
+  const past = [];
+  let since = null;
+  let previous = null;
+  for (const [day, etf] of [...etfByDay].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (isSuspendedEtf(etf)) since ??= day;
+    else if (since && (etf?.state === 'ACTIVE' || etf?.state === 'INACTIVE')) {
+      past.push({ signal_id: 'ETF-01', since, until: previous, returned_on: day });
+      since = null;
+    }
+    previous = day;
+  }
+  const current = etfByDay.get(today);
+  const suspended = isSuspendedEtf(current)
+    ? [{ signal_id: 'ETF-01', points: current.weight, since }]
+    : [];
+  // The switch is off but no reading has come yet: the scores still leave the measure out.
+  if (since && !suspended.length)
+    past.push({ signal_id: 'ETF-01', since, until: today, returned_on: null });
+  return { suspended, past_pauses: past.filter((p) => p.until >= chartFrom) };
 }

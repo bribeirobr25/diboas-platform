@@ -17,6 +17,8 @@
  *   node apps/web/scripts/market-refresh/run.mjs --etf-snapshot # ONLY append this week's ETF-01
  *                                                               # snapshot (POLYGON_API_KEY); no core run;
  *                                                               # refused together with --append-btc
+ *   node apps/web/scripts/market-refresh/run.mjs --correct-etf  # ONLY re-score ETF-01 on the published run,
+ *                                                               # from etf01-weekly.json; no fetch
  *
  * Fail-closed: any QualityGateError or STALE INPUT exits non-zero and writes
  * NOTHING — the last-good committed data keeps serving.
@@ -49,6 +51,8 @@ import {
   etfSnapshotAnchor,
 } from './lib/etf-flows.mjs';
 import { archiveSignals, archiveLine, publishRun } from './lib/archive.mjs';
+import { readEtfWeekly } from './lib/etf-weekly.mjs';
+import { correctEtf } from './lib/etf-correction.mjs';
 import { isCompleteSnapshot, ledgerCoverage } from './lib/etf-coverage.mjs';
 import { fetchYahooDaily, fetchYahooMonthlyBars } from './providers/yahoo.mjs';
 import { fetchBtcMonthCloseVerifier } from './providers/coingecko.mjs';
@@ -60,7 +64,6 @@ import { MONTHLY_PRICES_PATH, REPO_ROOT, RUN_ARCHIVE_PATH, SHARED_DIR } from './
 const COMPUTED_PATH = path.join(SHARED_DIR, 'computed.json');
 const REGIME_PATH = path.join(SHARED_DIR, 'regime.json');
 const ARCHIVE_PATH = RUN_ARCHIVE_PATH;
-const ETF_MANUAL_PATH = path.join(SHARED_DIR, 'etf01-manual.json');
 
 const TODAY = new Date();
 
@@ -184,16 +187,67 @@ async function maybeSnapshotEtfShares() {
  * workflow passes it with `--etf-snapshot`, where it has no effect.
  */
 function assertCompatibleArgs(argv) {
+  if (argv.includes('--correct-etf') && argv.length > 3) {
+    throw new Error(
+      '--correct-etf re-scores ETF-01 on the published run and takes no other option.'
+    );
+  }
   if (argv.includes('--etf-snapshot') && argv.includes('--append-btc')) {
     throw new Error(
       '--etf-snapshot runs ONLY the ETF-01 snapshot and cannot be combined with --append-btc. ' +
-        'Run them as two invocations, as the weekly workflow does.'
+        'Run them as two invocations.'
     );
   }
 }
 
+/**
+ * `--correct-etf` (plan MP-12 §5): the published run, with ETF-01 re-scored from the weekly
+ * record. No fetch, same instant; the archive keeps the first line and gains a marked second one
+ * (the later line of a day stands, `archive.mjs#runDayIndex`).
+ */
+function correctPublishedRun() {
+  const before = JSON.parse(fs.readFileSync(COMPUTED_PATH, 'utf8'));
+  const after = correctEtf(before, readEtfWeekly());
+  const line = archiveLine({
+    runAt: after.computed_at,
+    pipeline: 'market-refresh/run.mjs --correct-etf',
+    score: after.score,
+    regimeCode: after.regime_code,
+    groupTotals: after.group_totals,
+    published: { score: before.score, regime_code: before.regime_code },
+    anchorSpreadDays: after.anchor_spread_days,
+    anchorWarning: after.anchor_warning,
+    btcAppend: after.btc_append,
+    signals: after.signals,
+    correction: { corrected_at: TODAY.toISOString(), what: 'ETF-01' },
+  });
+  publishRun({
+    computedPath: COMPUTED_PATH,
+    computedText: JSON.stringify(after, null, 2) + '\n',
+    archivePath: ARCHIVE_PATH,
+    archiveText: JSON.stringify(line) + '\n',
+    writeFile: (p, t) => {
+      writeFileAtomic(p, t);
+      written.push(path.relative(REPO_ROOT, p));
+    },
+    appendFile: (p, t) => {
+      appendJsonlLine(p, t);
+      written.push(path.relative(REPO_ROOT, p));
+    },
+  });
+  const etf = after.signals.find((s) => s.id === 'ETF-01');
+  console.log(
+    `[correct-etf] run ${after.computed_at}: ${before.score}/${before.regime_code} → ` +
+      `${after.score}/${after.regime_code}; ETF-01 ${etf.state} (${etf.detail})`
+  );
+}
+
 async function main() {
   assertCompatibleArgs(process.argv);
+  if (process.argv.includes('--correct-etf')) {
+    correctPublishedRun();
+    return;
+  }
   const appendRequested = process.argv.includes('--append-btc');
   const appendResult = appendRequested ? await maybeAppendBtc() : null;
   // `--etf-snapshot` is SNAPSHOT-ONLY (2026-10-18 compliance pass). The weekly
@@ -213,20 +267,13 @@ async function main() {
   console.log('[fetch] pulling sources…');
   const sources = await fetchMarketSources();
   const { dxy, us10y, m2, nasdaq, btc, gold } = sources;
-  const etfManual = fs.existsSync(ETF_MANUAL_PATH)
-    ? JSON.parse(fs.readFileSync(ETF_MANUAL_PATH, 'utf8'))
-    : null;
   console.log('[gate] running quality checks…');
   assertMarketSourcesQuality(sources, TODAY);
   console.log('[gate] all schema/outlier/recency checks passed.');
-  // ETF-01 goes through the single route decision (`resolveEtfSignals`): the
-  // 2026-10-18 suspension, then the Polygon ledger, then the manual fallback.
-  const etfSnapshots = readSnapshots();
   const { all, groupTotals, score, band, spreadDays, warning } = evaluateMarketSignals({
     sources,
     btcMonths: btcMonths(),
-    etfSnapshots,
-    etfManual,
+    etfWeekly: readEtfWeekly(),
     today: TODAY,
   });
 
@@ -286,7 +333,7 @@ async function main() {
       : null,
     // 5.187a: one producer for the signal record, shared with the manual CLI so
     // the two archive writers cannot drift apart again.
-    signals: archiveSignals(all, { etfSnapshotCount: ledgerCoverage(etfSnapshots).complete }),
+    signals: archiveSignals(all),
     sources: [dxy, us10y, m2, nasdaq, btc, gold].map((s) => s.provenance),
   };
   // ── publish ──────────────────────────────────────────────────────────────

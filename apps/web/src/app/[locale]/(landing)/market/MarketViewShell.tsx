@@ -196,7 +196,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
       lead: t('dashboard.lowReason.lead', 'Why confidence is low:'),
       etf: t(
         'dashboard.lowReason.etf',
-        'the measure that follows money going into and out of the big Bitcoin funds (ETF flows) has had no complete week of data since {date}. We have paused it: it counts for zero points, so it does not change the score itself.'
+        'we do not have complete, settled figures for money going into and out of the big Bitcoin funds (ETF flows). This measure counts for zero points until we do.'
       ),
       staleOne: t(
         'dashboard.lowReason.staleOne',
@@ -213,8 +213,8 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
     }
   );
   // 2026-10-18: reduced coverage while a signal is suspended (regime.coverage,
-  // generator-written). Read from the data, never inferred here, so the notes
-  // appear exactly on the cycles computed under the suspension.
+  // generator-written). Read from the data, never inferred here: the score note shows on the
+  // cycles computed under it, the chart note for as long as the chart holds a paused week.
   const { score: coverageNote, chart: chartCoverageNote } = coverageNotes(
     regime?.coverage,
     // The notes appear only with a regime; they name the scale the score is read on (as before).
@@ -224,6 +224,10 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
       score: t(
         'dashboard.coverageNote',
         'Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.'
+      ),
+      pause: t(
+        'dashboard.chartPauseNote',
+        'From {since} to {date}, the scores leave out the fund-flow measure, which was paused. A change at either end can mix two things: that measure leaving or returning, and moves in the other measures.'
       ),
       chart: t(
         'dashboard.chartCoverageNote',

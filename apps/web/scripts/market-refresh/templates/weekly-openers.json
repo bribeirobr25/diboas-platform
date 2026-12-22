@@ -42,6 +42,18 @@
     "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), porque no podemos comprobar sus datos semana a semana. No sumaba puntos, así que esto no cambia la puntuación.",
     "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Sie brachte keine Punkte, daher ändert das den Wert nicht."
   },
+  "pauseEnd": {
+    "en": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds {points} points: that is a change in our data, not in the market.",
+    "pt-BR": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Ele soma {points} pontos: é uma mudança nos nossos dados, não no mercado.",
+    "es": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Suma {points} puntos: es un cambio en nuestros datos, no en el mercado.",
+    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), wieder mit, auf Basis neuer Daten. Sie bringt {points} Punkte: Das ist eine Änderung in unseren Daten, nicht im Markt."
+  },
+  "pauseEndNoPoints": {
+    "en": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score.",
+    "pt-BR": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota.",
+    "es": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación.",
+    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht."
+  },
   "othersHeld": {
     "en": "Counting only the other measures, the score is unchanged at {score} of {max}.",
     "pt-BR": "Contando só os outros medidores, a nota ficou igual, em {score} de {max}.",
