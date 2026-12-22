@@ -335,7 +335,7 @@ test('RATE-AGE-1: a 9-day-old live rate reads as over a week old, never current'
     await expect(line).not.toContainText(/current/i);
   }
   const stamp = detail.getByTestId('provenance-stamp-partly-live');
-  await expect(stamp).toContainText(`Pool rates from DeFiLlama, fetched ${date}.`);
+  await expect(stamp).toContainText(`Rates from DeFiLlama, fetched ${date}.`);
   await expect(stamp).not.toContainText(/live from/i);
 });
 

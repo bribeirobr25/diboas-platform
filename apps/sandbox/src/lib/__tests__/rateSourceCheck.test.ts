@@ -10,6 +10,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  ARBITRUM_SERVERS,
+  ArbitrumContractRates,
   CURRENT_CATALOG_PROTOCOL_NETWORK,
   DefiLlamaApyProvider,
   POOL_MATCHERS,
@@ -47,6 +49,7 @@ const CONTRACTS: Record<string, string> = {
   '0x7eb71131': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getUtilization
   '0xd955759d': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getSupplyRate
   '0x5e37e811': '0xEE2816c1E1eed14d444552654Ed3027abC033A36', // Sky on Arbitrum, getSSR
+  '0xb4c7ec78': '0xEE2816c1E1eed14d444552654Ed3027abC033A36', // Sky on Arbitrum, getRho
 };
 
 const hex = (v: bigint) => v.toString(16).padStart(64, '0');
@@ -94,6 +97,7 @@ function world() {
     protocols: [{ slug: 'aave-v3', tvl: 1 }] as unknown,
     chainId: '0xa4b1',
     sky: SKY_FACTOR,
+    skyDays: 7,
     /** How long an address takes to answer, in milliseconds. */
     takes: (() => 0) as (url: string) => number,
     /** Return a response to replace the healthy answer of a URL, or nothing. */
@@ -132,6 +136,8 @@ function run(w = world()) {
         if (data === '0x7eb71131') return `0x${hex(UTILIZATION)}`;
         if (data === `0xd955759d${hex(UTILIZATION)}`) return `0x${hex(COMPOUND_PER_SECOND)}`;
         if (data === '0x5e37e811') return `0x${hex(w.sky)}`;
+        if (data === '0xb4c7ec78')
+          return `0x${hex(BigInt(Math.floor((NOW - w.skyDays * DAY) / 1000)))}`;
         throw new Error(`unexpected contract call ${data}`);
       };
       // Answers may arrive in any order; the ids decide.
@@ -485,5 +491,39 @@ describe('RATE-SOURCE-1: the workflow', () => {
     expect(workflow).toMatch(/run: node apps\/sandbox\/scripts\/rate-sources\/check\.mjs$/m);
     expect(workflow).toMatch(/permissions:\n {2}contents: read\n\n/);
     expect(workflow).not.toMatch(/secrets\.|continue-on-error|pull_request/);
+  });
+});
+
+describe('the check watches what the app reads', () => {
+  it('should ask the same servers for the same contract calls', async () => {
+    expect(RPC_URLS).toEqual([...ARBITRUM_SERVERS]);
+    const { marketUpstream } = await import('@/test/marketUpstream');
+    type Asked = { method: string; params: { to: string; data: string }[] };
+    const record = (into: Set<string>) =>
+      vi.fn(async (input: unknown, init?: RequestInit) => {
+        if (!RPC_URLS.includes(String(input))) return new Response('', { status: 503 });
+        const body = JSON.parse(String(init?.body)) as Asked | Asked[];
+        for (const c of [body].flat())
+          if (c.method === 'eth_call') into.add(`${c.params[0].to}|${c.params[0].data}`);
+        return marketUpstream(String(input), NOW, JSON.stringify([body].flat()));
+      }) as unknown as typeof fetch;
+    const app = new Set<string>();
+    const check = new Set<string>();
+    await new ArbitrumContractRates(record(app)).observeCurrent(
+      ['aaveV3', 'compoundV3', 'skySsr'],
+      1000
+    );
+    await checkRateSources({ fetch: record(check), sleep: async () => {}, now: () => NOW });
+    expect(app.size).toBe(5);
+    expect([...check].sort()).toEqual([...app].sort());
+  });
+
+  it("should warn before the app stops using Sky's rate for its age", async () => {
+    const about = async (skyDays: number) =>
+      (await run({ ...world(), skyDays })).results.filter((r) => r.what.startsWith('Sky rate on'));
+    expect(await about(24)).toEqual([]);
+    expect(await about(26)).toEqual([
+      expect.objectContaining({ level: 'WARN', detail: expect.stringContaining('26 days ago') }),
+    ]);
   });
 });

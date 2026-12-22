@@ -54,7 +54,7 @@ describe('5.814 · an inconsistent provenance answer withholds the rate', () => 
   });
 
   it('should withhold a dated line when there is no live date to state', () => {
-    provenance.override = { newestLiveAsOf: null, newestLiveSource: null };
+    provenance.override = { newestLiveAsOf: null, liveSources: [] };
     expect(strategyRateDisplay(SAFE, LIVE, NOW)).toEqual(WITHHELD);
   });
 });

@@ -17,6 +17,7 @@ import { FIXTURE_APYS, fixtureDateSeries } from '../fixtures';
 import type { ApyPoint, IApyProvider, ProtocolApy, ProtocolApyHistory, ProtocolId } from '../types';
 import { evidenceStamp } from '../types';
 import { PROVIDER_FETCH_TIMEOUT_MS, SANDBOX_MARKET_TTL_MS } from '../types';
+import { serveCurrentRates, type CurrentRateSource, type RateObservation } from './currentRates';
 import { createRevalidatingCache, type RevalidatedEntry } from './revalidatingCache';
 import { permitsUse } from '../providerDisposition';
 import { fallbackFor } from '../fallbackEligibility';
@@ -26,7 +27,6 @@ import { recordSourceOutcome } from '../sourceHealth';
 import type { EvidenceReason } from '../evidenceObservability';
 import { domainIdentityOf, rateComposition, symbolSatisfies } from '../domainIdentity';
 import { buildHistoricalSeries } from '../historicalEvidence';
-import { recordEvidenceEvent } from '../evidenceObservability';
 
 const POOLS_URL = 'https://yields.llama.fi/pools';
 const CHART_URL = 'https://yields.llama.fi/chart/';
@@ -247,7 +247,9 @@ function acceptedPool(
     : { match: null, refused: identityRefusal(protocolId, best) };
 }
 
-export class DefiLlamaApyProvider implements IApyProvider {
+export class DefiLlamaApyProvider implements IApyProvider, CurrentRateSource {
+  readonly source = SOURCE;
+
   constructor(
     private readonly fetchImpl: typeof fetch = fetch,
     private readonly timeoutMs: number = PROVIDER_FETCH_TIMEOUT_MS,
@@ -273,7 +275,20 @@ export class DefiLlamaApyProvider implements IApyProvider {
     return decision.eligible && decision.source === 'fixture';
   }
 
+  /** The declared fallback fills every leg this source could not observe. */
   async getCurrentApys(protocolIds: ProtocolId[]): Promise<ProtocolApy[]> {
+    const observed = await this.observeCurrent(protocolIds, this.timeoutMs);
+    return serveCurrentRates(protocolIds, observed, SOURCE, this.alsoDisabled);
+  }
+
+  /**
+   * What this source observes for each leg, or the reason it does not (`5.1135`).
+   * No fallback here: another live source may still answer for the leg.
+   */
+  async observeCurrent(
+    protocolIds: readonly ProtocolId[],
+    timeoutMs: number
+  ): Promise<Map<ProtocolId, RateObservation>> {
     /**
      * ⚑ THE KILL SWITCH, AT THE POINT OF COLLECTION. A source without
      * `NEW_COLLECTION` never reaches `fetchPools`, so no request is issued —
@@ -284,90 +299,60 @@ export class DefiLlamaApyProvider implements IApyProvider {
     let pools: RevalidatedEntry<LlamaPool[]> | null = null;
     if (permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled)) {
       try {
-        pools = await fetchPools(this.fetchImpl, this.timeoutMs);
+        pools = await fetchPools(this.fetchImpl, timeoutMs);
         recordSourceOutcome(SOURCE, 'SUCCESS');
       } catch {
         recordSourceOutcome(SOURCE, 'FAILURE');
         pools = null;
       }
     }
-    /* Decided ONCE per call, not per leg: eligibility is a property of the
-       subject and the sources, never of how many protocols were asked for. */
-    const fixtureMayServe = this.mayServeFixture('APY_CURRENT');
-    /**
-     * ⛑ A DEGRADATION IS NOW VISIBLE (Block G).
-     *
-     * Every path into `degrade` is an honest one — a chain mismatch, a symbol
-     * the declared identity does not accept, an undeterminable composition, a
-     * failed fetch. Each was also SILENT: the leg simply came back on its
-     * fixture and nothing said so. Reporting changes no decision; it removes
-     * the silence.
-     */
-    const degrade = (protocolId: ProtocolId, reason: EvidenceReason): ProtocolApy | null => {
-      recordEvidenceEvent({
-        subject: 'APY_CURRENT',
-        source: SOURCE,
-        /* Which leg degraded (`5.444` §16) — this used to be dropped (lane audit 2026-10-20). */
-        leg: protocolId,
-        outcome: fixtureMayServe ? 'SERVED_FALLBACK' : 'REFUSED',
-        reason,
-      });
-      return fixtureMayServe ? fixtureFor(protocolId) : null;
-    };
+    if (!pools) return new Map(protocolIds.map((id) => [id, 'FETCH_FAILED']));
+    const { at, value } = pools;
+    const asOf = new Date(at).toISOString(); // when fetched, not when served
+    return new Map(protocolIds.map((id) => [id, this.observeLeg(value, id, asOf)]));
+  }
 
-    if (!pools) {
-      return protocolIds
-        .map((id) => degrade(id, 'FETCH_FAILED'))
-        .filter((a): a is ProtocolApy => a !== null);
-    }
-    const asOf = new Date(pools.at).toISOString(); // when fetched, not when served
-    const resolved = protocolIds.map((protocolId) => {
-      const { match, refused } = acceptedPool(pools.value, protocolId);
-      if (refused !== null) return degrade(protocolId, refused);
-      if (!match) return degrade(protocolId, 'NO_OBSERVATION');
-      /**
-       * `5.406`/`5.407` §3 · THE OBSERVATION MUST AGREE WITH PRODUCT IDENTITY.
-       *
-       * `chain` previously read `(match.chain as …) ?? 'Solana'`, so an absent
-       * chain became a real, named network — and `ProtocolApy.chain` was never
-       * compared to the leg's intended network anywhere in app code, so the
-       * invariant held by luck. §3's rule: expected network + matching
-       * observation may be used; a MISMATCHED or UNKNOWN network is UNAVAILABLE.
-       *
-       * Unavailable here means the LIVE OBSERVATION is refused and the leg falls
-       * back to its own documented fixture — never another network's data.
-       * Making the rate itself null is §8.5 consumer enforcement, i.e. H, which
-       * sits behind F/G (`5.355`); this containment must not pull it forward.
-       */
-      const observed = match.chain as ProtocolApy['chain'];
-      /* §10 validation · plausible domain bounds. A rate outside them is a
-         payload defect, so the LIVE observation is refused and the leg takes
-         the same documented-fixture path a chain mismatch already takes. It is
-         never clamped into range: a clamped rate is a fabricated rate. */
-      const apyPercent = match.apy as number;
-      const refusal = boundsRefusal('APY_CURRENT', apyPercent);
-      if (refusal !== null) return degrade(protocolId, refusal);
-      recordEvidenceEvent({ subject: 'APY_CURRENT', source: SOURCE, outcome: 'SERVED_PRIMARY' });
-      return {
-        protocolId,
-        apyPercent,
-        /* `null` when the source omits or garbles it (2026-10-19 review): an UNKNOWN TVL is
-           `null` by contract, never a missing key the client has to guess about, and
-           never a zero. Display-only; no consumer prices with it. */
-        tvlUsd:
-          typeof match.tvlUsd === 'number' && Number.isFinite(match.tvlUsd) ? match.tvlUsd : null,
-        chain: observed,
-        /* Determined, not typed — see `evidenceOrigin.ts`. That entry also
-           records that this subject's SEMANTICS (supply/borrow, base/incentive,
-           native/bridged) remain undetermined until Block B; origin and
-           semantics are separate questions and only the first is answered. */
-        stamp: evidenceStamp({ source: SOURCE, origin: originOf(SOURCE, 'APY_CURRENT'), asOf }),
-      };
-    });
-    /* A refused leg is OMITTED, never zero-filled: an absent observation is
-       what `strategyRateAvailability` already turns into NO_OBSERVATION, i.e.
-       the existing controlled-unavailable path. No new Product semantics. */
-    return resolved.filter((a): a is ProtocolApy => a !== null);
+  private observeLeg(pools: LlamaPool[], protocolId: ProtocolId, asOf: string): RateObservation {
+    const { match, refused } = acceptedPool(pools, protocolId);
+    if (refused !== null) return refused;
+    if (!match) return 'NO_OBSERVATION';
+    /**
+     * `5.406`/`5.407` §3 · THE OBSERVATION MUST AGREE WITH PRODUCT IDENTITY.
+     *
+     * `chain` previously read `(match.chain as …) ?? 'Solana'`, so an absent
+     * chain became a real, named network — and `ProtocolApy.chain` was never
+     * compared to the leg's intended network anywhere in app code, so the
+     * invariant held by luck. §3's rule: expected network + matching
+     * observation may be used; a MISMATCHED or UNKNOWN network is UNAVAILABLE.
+     *
+     * Unavailable here means the LIVE OBSERVATION is refused and the leg falls
+     * back to its own documented fixture — never another network's data.
+     * Making the rate itself null is §8.5 consumer enforcement, i.e. H, which
+     * sits behind F/G (`5.355`); this containment must not pull it forward.
+     */
+    const observed = match.chain as ProtocolApy['chain'];
+    /* §10 validation · plausible domain bounds. A rate outside them is a
+       payload defect, so the LIVE observation is refused and the leg takes
+       the same documented-fixture path a chain mismatch already takes. It is
+       never clamped into range: a clamped rate is a fabricated rate. */
+    const apyPercent = match.apy as number;
+    const refusal = boundsRefusal('APY_CURRENT', apyPercent);
+    if (refusal !== null) return refusal;
+    return {
+      protocolId,
+      apyPercent,
+      /* `null` when the source omits or garbles it (2026-10-19 review): an UNKNOWN TVL is
+         `null` by contract, never a missing key the client has to guess about, and
+         never a zero. Display-only; no consumer prices with it. */
+      tvlUsd:
+        typeof match.tvlUsd === 'number' && Number.isFinite(match.tvlUsd) ? match.tvlUsd : null,
+      chain: observed,
+      /* Determined, not typed — see `evidenceOrigin.ts`. That entry also
+         records that this subject's SEMANTICS (supply/borrow, base/incentive,
+         native/bridged) remain undetermined until Block B; origin and
+         semantics are separate questions and only the first is answered. */
+      stamp: evidenceStamp({ source: SOURCE, origin: originOf(SOURCE, 'APY_CURRENT'), asOf }),
+    };
   }
 
   async getApyHistory(protocolId: ProtocolId, days: number): Promise<ProtocolApyHistory | null> {

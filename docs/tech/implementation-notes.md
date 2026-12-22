@@ -515,7 +515,8 @@ Register: `5.527` (closed), `5.528` (open). Gate: `HARNESS-1`. Code: `apps/sandb
   already has, empty included, so every key the app reads is pinned. The market kill switch takes
   SOURCE IDS — `MARKET_SOURCES_DISABLED=defillama,coingecko,arbitrum`; the value `true` disables nothing
   (an independent review caught exactly that). A new source id ships one release before the first stamp
-  that carries it: a tab opened earlier refuses the whole market answer over one unknown id (`5.1135`). A self-test asserts every `/api/market` stamp is `fixture`.
+  that carries it: a tab opened earlier refuses the whole market answer over one unknown id (`5.1135`).
+  Every live source must be in this list, or the harness reads the network. A self-test asserts every `/api/market` stamp is `fixture`.
   One case (`RATE-AGE-1`, `5.814`) rewrites each APY stamp in the real answer into a live observation
   of a chosen age with `page.route`, so the age-aware rate line is read on a production build; it
   checks the rewritten answer still passes the app's own `marketResponseIssue`.
@@ -662,6 +663,16 @@ pinned by a test that was watched failing.
 - **Small device-storage stores read storage ∪ their memory fallback** (`5.580`), through the
   one `lib/deviceStorage.ts` probe: a record whose save failed must stay on record for the
   session. These stores are NOT money guards — the ledger's `resolvedEventInstances` is.
+- **Practice's current rates have two live sources (2026-12-22, `5.1135`, plan P24 batch 2).** DeFiLlama
+  first, then the Aave, Compound and Sky contracts on Arbitrum (`providers/arbitrumContracts.ts`), then the
+  reference values; `providers/currentRates.ts` holds the order. All steps share ONE limit (8 s) and the
+  first source gets five eighths of it, so a hanging DeFiLlama still leaves time for the contracts. A source
+  that could not be read is not asked again for a minute. Each source has its own switch; past rates still
+  have one source. The contract rate keeps DeFiLlama's meaning (Aave and Compound simple, Sky compounded)
+  and is the base rate, without rewards. Sky's rate is relayed to Arbitrum: after 30 days without an update
+  the app does not use it, and the daily check (`RATE-SOURCE-1`) warns at 25. The screen names every live
+  source. **Never go back to a build older than the one that introduced the id `arbitrum`** (#1107): its
+  open tabs refuse the whole market answer.
 - **Unit tests never reach the network.** The market route tests fake the upstreams at
   `fetch` with `src/test/marketUpstream.ts` (DeFiLlama/CoinGecko wire shapes; an unknown URL
   answers 404), so the route, the factory and the adapters still run for real. Before

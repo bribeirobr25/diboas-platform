@@ -20,12 +20,14 @@
  */
 
 import {
+  ArbitrumContractRates,
   CoinGeckoPriceProvider,
   DefiLlamaApyProvider,
   FallbackOnlyApyProvider,
   FallbackOnlyPriceProvider,
   FixtureGasProvider,
   isSourceUsable,
+  MultiSourceApyProvider,
   type IApyProvider,
   type IGasProvider,
   type IPriceProvider,
@@ -39,6 +41,9 @@ let gas: IGasProvider | null = null;
 /**
  * APY evidence. One instance per process, so the ruled 6 h cache is shared.
  *
+ * Current rates come from DeFiLlama, then from the contracts on Arbitrum (`5.1135`); each has
+ * its own switch. Past rates come from DeFiLlama alone.
+ *
  * ⚑ THE KILL SWITCH IS ENFORCED BY NOT BUILDING THE ADAPTER. A source that may
  * not be used never reaches `new DefiLlamaApyProvider()`, so the object holding
  * the endpoint, the fetch implementation and the timeout is never created —
@@ -49,9 +54,15 @@ let gas: IGasProvider | null = null;
 export function getApyProvider(): IApyProvider {
   if (!apy) {
     const disabled = disabledSources();
-    apy = isSourceUsable('defillama', disabled)
+    const llama = isSourceUsable('defillama', disabled)
       ? new DefiLlamaApyProvider(undefined, undefined, disabled)
-      : new FallbackOnlyApyProvider(disabled);
+      : null;
+    const contracts = isSourceUsable('arbitrum', disabled)
+      ? new ArbitrumContractRates(undefined, disabled)
+      : null;
+    const [first, ...rest] = [llama, contracts].filter((s): s is NonNullable<typeof s> => !!s);
+    const past = llama ?? new FallbackOnlyApyProvider(disabled);
+    apy = first ? new MultiSourceApyProvider([first, ...rest], past, disabled) : past;
   }
   return apy;
 }

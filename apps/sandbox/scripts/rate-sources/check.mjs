@@ -129,7 +129,10 @@ const CALLS = {
   aave: { to: POOL, data: `0x35ea6a75${word(USDC)}` }, // getReserveData(address)
   utilization: { to: COMET, data: '0x7eb71131' }, // getUtilization()
   sky: { to: SKY_ORACLE, data: '0x5e37e811' }, // getSSR()
+  skyDate: { to: SKY_ORACLE, data: '0xb4c7ec78' }, // getRho(): when the rate last reached Arbitrum
 };
+/** The app stops using Sky's rate from the contract 30 days after it last reached Arbitrum. */
+const SKY_WARN_DAYS = 25;
 const supplyRateCall = (utilization) => ({
   to: COMET,
   data: `0xd955759d${word(utilization)}`, // getSupplyRate(uint256)
@@ -206,11 +209,12 @@ const ethCall = (call) => ({ method: 'eth_call', params: [call, 'latest'] });
 
 /** The three rates as one server reports them. */
 async function readContracts(io, url) {
-  const [chainId, aave, utilization, sky] = await callServer(io, url, [
+  const [chainId, aave, utilization, sky, skyDate] = await callServer(io, url, [
     { method: 'eth_chainId', params: [] },
     ethCall(CALLS.aave),
     ethCall(CALLS.utilization),
     ethCall(CALLS.sky),
+    ethCall(CALLS.skyDate),
   ]);
   if (Number(chainId) !== ARBITRUM_CHAIN_ID) throw new Error('the server is on another network');
   readWord(utilization, 0); // refuse a malformed answer before asking with it
@@ -222,7 +226,8 @@ async function readContracts(io, url) {
   };
   for (const [leg, rate] of Object.entries(rates))
     if (!plausible(rate)) throw new Error(`${leg}: implausible rate`);
-  return rates;
+  const skyDays = (io.now() / 1000 - Number(readWord(skyDate, 0))) / 86_400;
+  return { ...rates, skyDays };
 }
 
 /**
@@ -271,6 +276,13 @@ export async function checkRateSources(io) {
   ]);
   if (servers.every((s) => s === null))
     add('FAIL', 'Contracts', 'no public server answered: the second source is down');
+  const skyDays = Math.min(...servers.map((s) => s?.skyDays ?? Infinity));
+  if (Number.isFinite(skyDays) && skyDays > SKY_WARN_DAYS)
+    add(
+      'WARN',
+      'Sky rate on Arbitrum',
+      `last updated ${Math.floor(skyDays)} days ago; the app stops using it after 30`
+    );
 
   if (pools)
     await Promise.all(

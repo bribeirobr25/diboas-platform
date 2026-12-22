@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CoinGeckoPriceProvider,
-  DefiLlamaApyProvider,
   FallbackOnlyApyProvider,
   FallbackOnlyPriceProvider,
   FixtureGasProvider,
+  MultiSourceApyProvider,
 } from '@diboas/defi';
 import {
   __resetMarketProviders,
@@ -54,6 +54,12 @@ import { stripComments } from '@diboas/test-support';
  * constructors have empty bodies and default every parameter.
  */
 
+/** The live sources of current rates, in the order they are asked; none = nothing was built. */
+const liveRateSources = (): string[] => {
+  const provider = getApyProvider();
+  return provider instanceof MultiSourceApyProvider ? provider.sources.map((s) => s.source) : [];
+};
+
 const FACTORY = join(__dirname, '..', 'factory.ts');
 
 /** Strip comments, so vocabulary quoted in prose is never read as code. */
@@ -70,7 +76,7 @@ describe('market provider factory — the selection seam (`5.243`)', () => {
     /* Sabotage: rewire any port to a different class and this fails. The seam
        exists so that swapping a provider is an edit HERE and nowhere else —
        which is only true if what it returns is actually pinned. */
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
     expect(getPriceProvider()).toBeInstanceOf(CoinGeckoPriceProvider);
     expect(getGasProvider()).toBeInstanceOf(FixtureGasProvider);
   });
@@ -102,7 +108,7 @@ describe('market provider factory — the selection seam (`5.243`)', () => {
 
   it('should still return the right implementations after a reset', () => {
     __resetMarketProviders();
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
     expect(getPriceProvider()).toBeInstanceOf(CoinGeckoPriceProvider);
     expect(getGasProvider()).toBeInstanceOf(FixtureGasProvider);
   });
@@ -156,7 +162,7 @@ describe('provider kill switch', () => {
   });
 
   it('should build the real adapters when nothing is disabled', () => {
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
     expect(getPriceProvider()).toBeInstanceOf(CoinGeckoPriceProvider);
   });
 
@@ -165,26 +171,28 @@ describe('provider kill switch', () => {
     // never created — a structural guarantee, not a behavioural promise.
     process.env[ENV] = 'defillama';
     __resetMarketProviders();
-    expect(getApyProvider()).not.toBeInstanceOf(DefiLlamaApyProvider);
-    expect(getApyProvider()).toBeInstanceOf(FallbackOnlyApyProvider);
+    expect(liveRateSources()).toEqual(['arbitrum']);
+    process.env[ENV] = 'arbitrum';
+    __resetMarketProviders();
+    expect(liveRateSources()).toEqual(['defillama']);
   });
 
   it('should disable each source INDEPENDENTLY', () => {
     process.env[ENV] = 'coingecko';
     __resetMarketProviders();
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
     expect(getPriceProvider()).toBeInstanceOf(FallbackOnlyPriceProvider);
   });
 
-  it('should disable both when both are named', () => {
-    process.env[ENV] = 'defillama,coingecko';
+  it('should build nothing live when every source is named', () => {
+    process.env[ENV] = 'defillama,coingecko,arbitrum';
     __resetMarketProviders();
     expect(getApyProvider()).toBeInstanceOf(FallbackOnlyApyProvider);
     expect(getPriceProvider()).toBeInstanceOf(FallbackOnlyPriceProvider);
   });
 
   it('should tolerate whitespace and empty entries', () => {
-    process.env[ENV] = ' defillama , , ';
+    process.env[ENV] = ' defillama , , arbitrum ';
     __resetMarketProviders();
     expect(getApyProvider()).toBeInstanceOf(FallbackOnlyApyProvider);
     expect(getPriceProvider()).toBeInstanceOf(CoinGeckoPriceProvider);
@@ -193,7 +201,7 @@ describe('provider kill switch', () => {
   it('should make a typo INERT rather than disabling something by accident', () => {
     process.env[ENV] = 'defilama';
     __resetMarketProviders();
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
   });
 
   it('should never let configuration ENABLE a source', () => {
@@ -202,7 +210,7 @@ describe('provider kill switch', () => {
        "enable" spelling is simply an unmatched id, i.e. inert. */
     process.env[ENV] = '!defillama';
     __resetMarketProviders();
-    expect(getApyProvider()).toBeInstanceOf(DefiLlamaApyProvider);
+    expect(liveRateSources()).toEqual(['defillama', 'arbitrum']);
     expect(getApyProvider()).not.toBeInstanceOf(FallbackOnlyApyProvider);
   });
 

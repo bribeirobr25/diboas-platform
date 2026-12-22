@@ -16,7 +16,13 @@
  */
 
 import type { Actionability, Availability, CostCoverage, UnavailableReason } from './evidence';
-import type { DataStamp, EvidenceOrigin, ProtocolApy, StrategyDef } from './types';
+import type {
+  EvidenceSourceId,
+  DataStamp,
+  EvidenceOrigin,
+  ProtocolApy,
+  StrategyDef,
+} from './types';
 import { isLiveObservation } from './types';
 import { legRequiresCurrentRate } from './catalogueEvidence';
 
@@ -104,15 +110,14 @@ export interface StrategyProvenance {
    */
   newestLiveAsOf: string | null;
   /**
-   * WHICH source the newest live observation came from (`5.440`).
+   * EVERY source a live leg came from, once each, in allocation order (`5.440`, `5.1135`).
    *
-   * The rendered attribution used to be the literal `'DeFiLlama'`, written at
-   * the call site. It is now looked up from this id via `sourceLabelOf`, so a
-   * substituted provider attributes itself and Product carries no provider
-   * name. `null` exactly when `newestLiveAsOf` is null — the two are set
-   * together, from the same leg, and a test pins that they cannot disagree.
+   * The rendered attribution is looked up from these ids via `sourceLabelOf`, so Product
+   * carries no provider name. All of them are named: with two live sources, crediting only
+   * the newest would attribute one source's rate to the other. Empty exactly when
+   * `newestLiveAsOf` is null, and a test pins that the two cannot disagree.
    */
-  newestLiveSource: import('./types').EvidenceSourceId | null;
+  liveSources: EvidenceSourceId[];
 }
 
 export function strategyProvenance(
@@ -182,7 +187,6 @@ export function strategyProvenance(
    * and a fixture is MODELLED by construction. Reading `stamp.origin` is what
    * makes that true here rather than merely intended.
    */
-  /* ONE leg wins both fields, so they can never disagree. */
   const newestLive = liveObservations.reduce<DataStamp | null>(
     (best, stamp) => (best === null || stamp.asOf > best.asOf ? stamp : best),
     null
@@ -232,10 +236,8 @@ export function strategyProvenance(
     // Index access, not `.at(-1)`: the domain packages target ES2020 by
     // config, and `.at` is ES2022 (the workspace type-check catches it even
     // though vitest/tsup strip types without checking).
-    /* Newest by RETRIEVAL time, and the source id travels WITH it: picking the
-       timestamp from one leg and the name from another is exactly the kind of
-       split that let "Live from DeFiLlama" sit above a fixture fee (GAS-1). */
+    /* Newest by RETRIEVAL time. Both fields come from the same live legs. */
     newestLiveAsOf: newestLive?.asOf ?? null,
-    newestLiveSource: newestLive?.source ?? null,
+    liveSources: [...new Set(liveObservations.map((stamp) => stamp.source))],
   };
 }
