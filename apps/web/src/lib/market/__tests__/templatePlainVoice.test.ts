@@ -276,6 +276,17 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   const byId = (states: string[]) =>
     Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i] }]));
 
+  it('should name no score or points in any Backdrop string (MM-2)', () => {
+    const SCORE_WORD =
+      /(?<!\p{L})(?:scores?|points?(?! the same way)|nota|pontos?|puntuación|puntos?|Wert|Punkte?n?)(?!\p{L})/iu;
+    const strings = TEMPLATES.filter((s) => s.key.startsWith('state-beats.json:'));
+    expect(strings.filter((s) => s.key.includes(':read.'))).toHaveLength(24);
+    for (const s of strings) expect(s.text, label(s)).not.toMatch(SCORE_WORD);
+    // Control: the scored sentences do name it, in every language.
+    const scored = TEMPLATES.filter((s) => s.key === 'signal-sentences.json:MAC-01.ACTIVE');
+    for (const s of scored) expect(s.text, label(s)).toMatch(SCORE_WORD);
+  });
+
   it.each(LOCALES)('should read whole in %s for every state and every move', (locale) => {
     for (const now of combos) {
       for (const before of [null, ...combos]) {

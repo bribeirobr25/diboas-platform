@@ -57,6 +57,8 @@ export interface Signal {
   points_awarded: number;
   max_points: number;
   summary: string;
+  /** The same reading with no score clause, for state views (MM-2). Macro signals only. */
+  state_view?: { read: string };
   last_updated_at: string;
 }
 

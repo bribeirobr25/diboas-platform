@@ -73,7 +73,12 @@ import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
 import { readAttempts, readSnapshots } from './lib/etf-flows.mjs';
-import { priorRun, composeStateLead, composeStateDepth } from './lib/state-lead.mjs';
+import {
+  priorRun,
+  composeStateLead,
+  composeStateDepth,
+  STATE_BEAT_ORDER,
+} from './lib/state-lead.mjs';
 import { selectSignalTemplate } from './lib/template-select.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
 import { cycleCoverage } from './lib/coverage.mjs';
@@ -174,6 +179,19 @@ function signalSentence(id, locale) {
   const context = `signal ${id} (${sig.state}${variant ? `/${variant}` : ''}, ${locale})`;
   const template = selectSignalTemplate(set, variant, locale, context);
   return renderTemplate(template, signalSlots(sig, locale), context);
+}
+
+/** A condition row on /market/backdrop: the signal sentence without its score
+ *  clause, because a state view carries no score (MM-2). */
+function stateRead(id, locale) {
+  const context = `state read ${id} (${byId[id].state}, ${locale})`;
+  const template = selectSignalTemplate(
+    stateTpl.read[id]?.[byId[id].state],
+    undefined,
+    locale,
+    context
+  );
+  return renderTemplate(template, signalSlots(byId[id], locale), context);
 }
 
 // ── plain (grandmother) summary ─────────────────────────────────────────────
@@ -286,6 +304,12 @@ function generate() {
       depth: applyOverride(
         `stateView.depth.${loc}`,
         composeStateDepth(copyCtx, stateTpl, loc, priorById, renderDepth, weekly)
+      ),
+      reads: Object.fromEntries(
+        STATE_BEAT_ORDER.map((id) => [
+          id,
+          applyOverride(`stateView.read.${id}.${loc}`, stateRead(id, loc)),
+        ])
       ),
     };
   }
@@ -450,6 +474,12 @@ async function patchEditorial(gen, write) {
         if (sw && s.summary[loc] !== sw) {
           drift.push(`signals.${s.id}.summary.${loc}`);
           s.summary[loc] = sw;
+        }
+        const read = gen.stateView[loc]?.reads[s.id];
+        if (read && s.state_view?.read[loc] !== read) {
+          drift.push(`signals.${s.id}.state_view.read.${loc}`);
+          s.state_view = s.state_view ?? { read: {} };
+          s.state_view.read[loc] = read;
         }
       }
     }

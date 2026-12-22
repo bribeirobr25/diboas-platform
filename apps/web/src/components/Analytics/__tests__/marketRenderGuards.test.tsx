@@ -89,4 +89,25 @@ describe('Backdrop lead fallback', () => {
     );
     expect(container.textContent).toContain('Macro conditions are mixed.');
   });
+
+  it('should show the points-free reading in a condition row, never the scored sentence', () => {
+    const signal = {
+      id: 'MAC-01',
+      state: 'ACTIVE',
+      summary: 'The dollar is soft, so this adds one point to the score.',
+    };
+    const show = (extra: object) =>
+      render(
+        <StateViewSections
+          viewSlug="backdrop"
+          signalGroups={group({ signals: [{ ...signal, ...extra }] as never })}
+          t={t}
+        />
+      ).container.textContent;
+    const text = show({ state_view: { read: 'The dollar is soft.' } });
+    expect(text).toContain('The dollar is soft.');
+    expect(text).not.toMatch(/point|score/);
+    cleanup();
+    expect(show({})).not.toMatch(/point|score/);
+  });
 });

@@ -162,8 +162,11 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
                   <span className={styles.chevron} aria-hidden="true" />
                 </summary>
                 <div className={styles.conditionBody}>
-                  {/* The weekly generated sentence (drift-gated, CLO-lineage). */}
-                  <p className={styles.conditionRead}>{sig.summary}</p>
+                  {/* The weekly generated sentence without its score clause: `summary`
+                      is the scored view's text and names points (MM-2). */}
+                  {sig.state_view?.read ? (
+                    <p className={styles.conditionRead}>{sig.state_view.read}</p>
+                  ) : null}
                   {/* The static educational explainer — this page's earned
                       differentiator (plan §7 anti-slop resolution). */}
                   <p className={styles.conditionExplainer}>

@@ -134,7 +134,15 @@
             "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125; su media de 20 semanas es 122 y su indicador de fuerza (RSI) está en 76. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando está por debajo de esa media y perdiendo fuerza. No es el caso, así que no suma nada.",
             "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125; sein 20-Wochen-Durchschnitt liegt bei 122 und sein Kraft-Messwert (RSI) bei 76. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn er unter diesem Durchschnitt liegt und an Kraft verliert. Das ist nicht der Fall; deshalb bringt das keinen Punkt."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-16T02:29:41.545Z",
+          "state_view": {
+            "read": {
+              "en": "The dollar against the world's main currencies (the broad dollar index) is at 125; its 20-week average is 122 and its strength reading (RSI) is 76.",
+              "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125; a sua média de 20 semanas é 122 e o medidor de força (RSI) está em 76.",
+              "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125; su media de 20 semanas es 122 y su indicador de fuerza (RSI) está en 76.",
+              "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125; sein 20-Wochen-Durchschnitt liegt bei 122 und sein Kraft-Messwert (RSI) bei 76."
+            }
+          }
         },
         {
           "id": "MAC-02",
@@ -153,7 +161,15 @@
             "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,88%, por debajo de su media de 20 semanas (4,90%). La puntuación cuenta el dinero más barato como unas condiciones más holgadas, así que suma un punto.",
             "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,88%, unter dem 20-Wochen-Durchschnitt von 4,90%. Der Wert zählt billigeres Geld als lockerere Bedingungen; deshalb bringt das einen Punkt."
           },
-          "last_updated_at": "2026-12-16T02:29:41.545Z"
+          "last_updated_at": "2026-12-16T02:29:41.545Z",
+          "state_view": {
+            "read": {
+              "en": "What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is 4.88%, below its 20-week average of 4.90%.",
+              "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em 4,88%, abaixo da sua média de 20 semanas (4,90%).",
+              "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,88%, por debajo de su media de 20 semanas (4,90%).",
+              "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,88%, unter dem 20-Wochen-Durchschnitt von 4,90%."
+            }
+          }
         },
         {
           "id": "MAC-03",
@@ -172,7 +188,15 @@
             "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un 5,9% mayor que hace un año y no se ha reducido respecto al mes anterior, así que suma un punto a la puntuación.",
             "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um 5,9% höher und ist gegenüber dem Vormonat nicht geschrumpft; deshalb bringt das dem Wert einen Punkt."
           },
-          "last_updated_at": "2026-10-31T00:00:00Z"
+          "last_updated_at": "2026-10-31T00:00:00Z",
+          "state_view": {
+            "read": {
+              "en": "The total money circulating in the US economy (M2) is 5.9% larger than a year ago and did not shrink from the month before.",
+              "pt-BR": "O total de dinheiro rodando na economia americana (M2) está 5,9% maior do que 12 meses atrás e não encolheu em relação ao mês anterior.",
+              "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un 5,9% mayor que hace un año y no se ha reducido respecto al mes anterior.",
+              "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um 5,9% höher und ist gegenüber dem Vormonat nicht geschrumpft."
+            }
+          }
         }
       ],
       "state_view": {

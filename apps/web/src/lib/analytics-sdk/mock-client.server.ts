@@ -72,9 +72,10 @@ type LocalizedRegimeSummary = Record<SupportedLocale, RegimeSummary>;
 type LocalizedText = Record<SupportedLocale, string>;
 
 type RawRegimeFixture = Omit<RegimeData, 'summary'> & { summary: LocalizedRegimeSummary };
-type RawSignal = Omit<Signal, 'summary' | 'title'> & {
+type RawSignal = Omit<Signal, 'summary' | 'title' | 'state_view'> & {
   title: LocalizedText | string;
   summary: LocalizedText;
+  state_view?: { read: LocalizedText };
 };
 type RawSignalGroup = Omit<SignalGroup, 'signals' | 'title' | 'summary' | 'state_view'> & {
   title: LocalizedText;
@@ -96,11 +97,12 @@ function pickLocale<T>(map: Record<SupportedLocale, T> | T, locale: SupportedLoc
 }
 
 function localizeSignal(raw: RawSignal, locale: SupportedLocale): Signal {
-  const { title, summary, ...rest } = raw;
+  const { title, summary, state_view, ...rest } = raw;
   return {
     ...rest,
     title: pickLocale(title, locale),
     summary: pickLocale(summary, locale),
+    ...(state_view ? { state_view: { read: pickLocale(state_view.read, locale) } } : {}),
   };
 }
 

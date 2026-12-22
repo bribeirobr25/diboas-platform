@@ -942,6 +942,42 @@
       "pt-BR": "|2",
       "es": "|2",
       "de": "|2"
+    },
+    "state-beats.json:read.MAC-01.ACTIVE": {
+      "en": "close,ema20,rsi|20",
+      "pt-BR": "close,ema20,rsi|20",
+      "es": "close,ema20,rsi|20",
+      "de": "close,ema20,rsi|20"
+    },
+    "state-beats.json:read.MAC-01.INACTIVE": {
+      "en": "close,ema20,rsi|20",
+      "pt-BR": "close,ema20,rsi|20",
+      "es": "close,ema20,rsi|20",
+      "de": "close,ema20,rsi|20"
+    },
+    "state-beats.json:read.MAC-02.ACTIVE": {
+      "en": "close,ema20|10,10,20",
+      "pt-BR": "close,ema20|10,10,20",
+      "es": "close,ema20|10,10,20",
+      "de": "close,ema20|10,10,20"
+    },
+    "state-beats.json:read.MAC-02.INACTIVE": {
+      "en": "close,ema20|10,10,20",
+      "pt-BR": "close,ema20|10,10,20",
+      "es": "close,ema20|10,10,20",
+      "de": "close,ema20|10,10,20"
+    },
+    "state-beats.json:read.MAC-03.ACTIVE": {
+      "en": "roc12m|2",
+      "pt-BR": "roc12m|12,2",
+      "es": "roc12m|2",
+      "de": "roc12m|2"
+    },
+    "state-beats.json:read.MAC-03.INACTIVE": {
+      "en": "roc12m|2",
+      "pt-BR": "roc12m|12,2",
+      "es": "roc12m|2",
+      "de": "roc12m|2"
     }
   },
   "termPins": [
