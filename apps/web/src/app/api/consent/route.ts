@@ -96,7 +96,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ConsentRe
       },
     });
 
-    // Audit trail (written after the answer; the server waits for it)
+    // Audit trail (started here, not awaited; the server stays up until it ends)
     recordAuditEvent({
       eventType: body.analytics ? 'consent.given' : 'consent.withdrawn',
       entityType: 'consent',

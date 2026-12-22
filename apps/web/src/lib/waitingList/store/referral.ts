@@ -68,7 +68,7 @@ export async function processReferral(
     metadata: { referrerId: referralEntry.id, referralCount: referralEntry.referralCount },
   });
 
-  // Audit trail (written after the answer; the server waits for it)
+  // Audit trail (started here, not awaited; the server stays up until it ends)
   recordAuditEvent({
     eventType: 'waitlist.referral.processed',
     entityType: 'waitlist_entry',

@@ -207,8 +207,8 @@ export class WaitlistApplicationService {
       // --- Referrer credit + notification --------------------------------
       // Inline-awaited to preserve the original route's behaviour. The
       // outer try/catch funnels any failure here into SERVER_ERROR — same
-      // as before the M4 refactor. `sendEmailAsync` finishes after
-      // the answer, so the email send never blocks the response.
+      // as before the M4 refactor. `sendEmailAsync` is not
+      // awaited, so the email send never blocks the response.
       if (referredBy) {
         await this.creditReferrer(referredBy, locale);
       }
@@ -217,7 +217,7 @@ export class WaitlistApplicationService {
 
       // --- Welcome email (opt-out aware, awaited check) ------------------
       // Same pattern as the original route: opt-out check is awaited
-      // inline; the email itself is sent after the answer.
+      // inline; the email itself is started and not awaited.
       const welcomeName = input.name ? sanitizeUserName(input.name) : undefined;
       const emailHash = hashEmailAddress(input.email);
       const isOptedOut = emailHash ? await checkEmailOptOut(emailHash) : false;
@@ -508,7 +508,7 @@ export class WaitlistApplicationService {
    * Look up the referrer, increment their invite count, and queue the
    * referral-success email. Awaited by `submitSignup()` so any failure
    * surfaces through the outer try/catch — matches the pre-M4 route's
-   * behaviour exactly. The email itself is sent after the answer.
+   * behaviour exactly. The email itself is started and not awaited.
    */
   private async creditReferrer(referredBy: string, locale: string): Promise<void> {
     const referrer = await getByReferralCode(referredBy);

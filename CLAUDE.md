@@ -409,7 +409,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 - Use refs (not state) for values that should not trigger re-renders
 - Service classes with global listeners → store bound references, remove in `destroy()`
 - Never include state-setter output in same effect's dependency array if the effect sets that state
-- Server work that outlives the answer (email, audit row) → `runAfterResponse` in `apps/web` (`after()` in `apps/sandbox`), never a bare, `void` or `.catch()` call: Vercel may freeze it (gate `AFTER-RESPONSE-1`)
+- Server work that outlives the answer (email, audit row) → `runAfterResponse` in `apps/web` (`after()` in `apps/sandbox`), never a bare, `void` or `.catch()` call: Vercel may freeze it (gate `AFTER-RESPONSE-1`, `apps/web` only)
 
 ## Accessibility Standards
 

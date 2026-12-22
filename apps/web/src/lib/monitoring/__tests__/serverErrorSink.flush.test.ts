@@ -41,10 +41,14 @@ describe('serverErrorSink · the flush', () => {
     expect(await scope.pending()).toBe(0);
   });
 
-  it('should not loop or throw when the request cannot wait', () => {
+  it('should say so once, without a loop, when the request cannot wait', () => {
     flush.mockReset().mockResolvedValue(true);
     const scope = createRequestScope({ withoutWaitUntil: true });
     expect(() => scope.run(() => Logger.error('insert failed', {}))).not.toThrow();
     expect(captureException).toHaveBeenCalledTimes(1);
+    expect(console.error).toHaveBeenCalledWith(
+      '[ServerErrorSink] The server was not asked to wait',
+      expect.any(Error)
+    );
   });
 });

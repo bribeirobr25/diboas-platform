@@ -3,7 +3,7 @@
  *
  * The recipient's address is stored only encrypted, with its blind index. With no usable key
  * (production misconfiguration) the row is skipped and the failure logged; the address is
- * never written in clear, and the logger never throws (fire-and-forget).
+ * never written in clear, and the logger never throws.
  *
  * ⛑ RETENTION-1 guard 6 (P14, E5; register `5.863`): a row holds no free text. A failed send
  * stores `provider_rejected`, the subject comes from the pinned set, and no metadata is written.

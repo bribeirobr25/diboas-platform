@@ -44,7 +44,9 @@ export function sendLogEntryToSentry(entry: LogEntry): void {
     tags: tagsOf(entry),
     extra: { logMessage: entry.message, context: entry.context, callSite: entry.source },
   });
-  keepAlive(Sentry.flush(FLUSH_TIMEOUT_MS));
+  const notKept = keepAlive(Sentry.flush(FLUSH_TIMEOUT_MS));
+  // The console, not the Logger: the Logger would call this function again.
+  if (notKept) console.error('[ServerErrorSink] The server was not asked to wait', notKept);
 }
 
 export function connectServerErrorSink(): void {
