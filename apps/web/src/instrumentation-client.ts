@@ -19,6 +19,7 @@
  */
 
 import * as Sentry from '@sentry/nextjs';
+import { SENTRY_ENVIRONMENT_LABEL } from '@/lib/monitoring/sentryEnvironment';
 import { scrubSentryEvent } from '@/lib/monitoring/sentryScrub';
 import { initBotId } from 'botid/client/core';
 import { traceConsentSampler, withTraceConsent } from '@/lib/monitoring/sentryTraceConsent';
@@ -29,12 +30,11 @@ if (SENTRY_DSN) {
   Sentry.init({
     dsn: SENTRY_DSN,
 
-    // Environment and release tracking
-    environment: process.env.NODE_ENV,
-    // Fallback aligned with apps/web/package.json#version. In production, the
-    // @sentry/nextjs build plugin overrides this with the Vercel commit SHA
-    // (when SENTRY_AUTH_TOKEN + SENTRY_ORG + SENTRY_PROJECT are all set).
-    release: process.env.NEXT_PUBLIC_APP_VERSION || '0.1.0',
+    // Where the build runs, fixed at build time. No release option here: the SDK puts in the
+    // commit the build was made from, and an option of ours, even an undefined one, overrides it.
+    environment: SENTRY_ENVIRONMENT_LABEL,
+    // A local production build initialises here too: the relay drops its events, and a local
+    // performance or browser check then measures the page production serves.
 
     // Performance traces only with a consent that names them (P15 B1c, D-C4): the sampler
     // returns the rate itself, never the parent's (the server's) decision, and the transport

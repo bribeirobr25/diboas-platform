@@ -4,9 +4,17 @@ const { withSentryConfig } = require('@sentry/nextjs');
 // strip the challenge. Composed INSIDE withSentryConfig; the middleware matcher
 // excludes the proxy prefix (see middleware.ts). Rules: docs/tech/implementation-notes.md § BotID
 const { withBotId } = require('botid/next/config');
+const {
+  buildWarnings,
+  deployEnvironment,
+  reportUploadError,
+} = require('./scripts/sentry-build-env.cjs');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Sentry's environment label, one value for the browser, Node and Edge (register 5.1043).
+  env: { SENTRY_DEPLOY_ENVIRONMENT: deployEnvironment(process.env) },
+
   // Dev-only: allow the local network IP origin so the dev client (HMR socket,
   // Server Actions) bootstraps when the page is opened over the LAN IP instead
   // of localhost — e.g. the Docker-hosted Playwright browser used for visual
@@ -262,13 +270,10 @@ const sentryWebpackPluginOptions = {
   // (2026-05-31).
   silent: true,
 
-  // Upload source maps for better error debugging
-  // Only upload in production builds with SENTRY_AUTH_TOKEN set
-  disableServerWebpackPlugin: !process.env.SENTRY_AUTH_TOKEN,
-  disableClientWebpackPlugin: !process.env.SENTRY_AUTH_TOKEN,
-
-  // Hide source maps from browser devtools in production
-  hideSourceMaps: process.env.NODE_ENV === 'production',
+  // A failed release or upload is named in the build log and never fails the deploy. Without
+  // SENTRY_AUTH_TOKEN nothing is uploaded; `buildWarnings` below names what is missing.
+  // Source maps are deleted after the build, uploaded or not, so none is served.
+  errorHandler: (error) => reportUploadError(error),
 
   // Widens the scope of the SDK to capture more errors
   widenClientFileUpload: true,
@@ -294,3 +299,7 @@ const sentryWebpackPluginOptions = {
 module.exports = process.env.NEXT_PUBLIC_SENTRY_DSN
   ? withSentryConfig(withBotId(nextConfig), sentryWebpackPluginOptions)
   : withBotId(nextConfig);
+
+for (const warning of buildWarnings(process.env, module.exports.env?._sentryRelease)) {
+  console.warn(warning);
+}

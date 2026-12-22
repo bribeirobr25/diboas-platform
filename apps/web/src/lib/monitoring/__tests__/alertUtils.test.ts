@@ -52,7 +52,8 @@ describe('generateActionUrl (5.30 — generic, client-bundle-safe console links)
   it('falls back to generic roots when env is unset (not the dead route)', () => {
     delete process.env.NEXT_PUBLIC_SENTRY_ORG;
     delete process.env.NEXT_PUBLIC_POSTHOG_HOST;
-    expect(generateActionUrl('error', {})).toBe('https://diboas.sentry.io/');
+    // No organization name in the fallback: the old one was deleted on 2026-12-22 (5.1019).
+    expect(generateActionUrl('error', {})).toBe('https://sentry.io/');
     expect(generateActionUrl('business', {})).toBe('https://us.posthog.com/');
   });
 });

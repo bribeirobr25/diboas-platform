@@ -344,7 +344,7 @@ invariants exist because each one has already failed silently here once.
 
 Two that bite immediately: **analytics libraries are never imported at module level** (dynamic
 `import()` after consent), and **Sentry build secrets must be listed in `turbo.json#env`** or
-Turborepo scrubs them and source-map upload is skipped with no error.
+Turborepo scrubs them and source-map upload is skipped (the build log names it; the build passes).
 
 ⚑ `apps/sandbox` has **no external error sink** — it reports through one local seam
 (`lib/monitoring/reportError.ts`). Attaching a third-party processor is a Legal decision
