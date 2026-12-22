@@ -1,0 +1,37 @@
+# RATE-SOURCE-1 · do the free addresses Practice reads its interest rates from still work?
+# (register 5.1135, batch 1)
+#
+# WHY THIS EXISTS: DeFiLlama marks the two addresses Practice uses as closing soon, without a
+# date. Without them nobody can start a strategy, and earnings are calculated from the app's own
+# reference rates with no sign of it. This job accepts the same answers as the app, and compares
+# DeFiLlama with the protocols' own contracts. It FAILS when something the app needs is broken, and a failed scheduled run emails
+# the repository owner. Read-only: no secret, no data written, no PR.
+#
+# Its results table also shows, day by day, how far the two sources differ. Differences only: the
+# rates themselves are never printed, because these logs are public.
+#
+# Remedy: re-run once. If it fails again, tell the webapp lane.
+
+name: Practice Rate Sources (RATE-SOURCE-1)
+
+on:
+  schedule:
+    - cron: '41 5 * * *' # daily, away from the full hour and from the Tuesday /market run
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Fail when a source Practice needs is broken
+        run: node apps/sandbox/scripts/rate-sources/check.mjs
