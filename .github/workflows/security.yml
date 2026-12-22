@@ -51,8 +51,10 @@ jobs:
           #
           # Known findings with no runtime exposure (dev/build-time transitive only,
           # tracked in docs/audit/SECURITY_FINDINGS_2026-05.md § F21/F23/F24):
-          #   - uuid (moderate) — via @lhci/cli (dev-only)
           #   - elliptic (low) — via @storybook node-polyfill (dev-only, no fix exists)
+          #   - webpack-dev-middleware (high) — via @storybook builder-webpack5 (dev-only)
+          #   - basic-ftp (1 high, 2 moderate) — via @lhci/cli (dev-only)
+          #   The last three leave with Storybook 11 and Lighthouse CI 0.18 (register 5.737).
           #
           # Defanged via pnpm.overrides at root (update SECURITY_FINDINGS when lifted):
           #   - fast-uri — overridden to >=4.1.1 (F21→2026-07-27: raised from >=3.1.2 to
@@ -61,11 +63,13 @@ jobs:
           #     clear SNYK-JS-POSTCSS-18313038 loadMap traversal; build-time, our own CSS)
           #   - dompurify — overridden to 3.5.0 (2026-12-01: 3.5.0's security fixes; 2026-11-24 3.4.18; 2026-10-27 3.4.17 for CRITICAL GHSA-cg2g-xh64-v4q7,
           #     SAFE_FOR_TEMPLATES unused; earlier 3.4.12 for CVE-2026-66010 low)
-          #   - brace-expansion 5.x <5.0.8 — overridden to 5.0.8 (2026-07-27: DoS, build-time
-          #     via @sentry webpack>glob>minimatch; pnpm audit misreports it as still-high)
+          #   - vite, ws, zod, smol-toml, glob, minimatch, brace-expansion, semver, terser, pbkdf2,
+          #     postcss-selector-parser, css-what, serialize-javascript, tmp — floors raised
+          #     2026-12-22 (register 5.1053, plan P23; 30 advisories, one CRITICAL in the vite dev
+          #     server). The ranges are in lockfileInvariants.test.ts, which fails if one comes back.
           #   - cross-spawn 7.0.x — overridden to 7.1.2 (2026-12-01, register 5.1053: CRITICAL
-          #     GHSA-ghv9-86vm-4v8m + high GHSA-w3gc-668g-rf8f, Windows batch files only; build-time
-          #     via @sentry/nextjs>@sentry/bundler-plugins>glob>foreground-child). Installed inside
+          #     GHSA-ghv9-86vm-4v8m + high GHSA-w3gc-668g-rf8f, Windows batch files only; since
+          #     2026-12-22 only dev tools bring it). Installed inside
           #     the 3-day minimumReleaseAge window by the founder's override for this run
           #     (DR-2026-12-01-release-age-override); same publisher, code diff reviewed.
           # Batch note (2026-07-27, Snyk app report): next 16.2.6→16.2.11 cleared the
@@ -100,6 +104,37 @@ jobs:
             fi
           fi
         continue-on-error: true
+
+      # Development packages too, as a warning only (founder, 2026-12-22): a visitor never runs them,
+      # so this step never fails the job. Before it, a critical in the vite dev server showed nowhere.
+      - name: Warn about critical problems in development tools
+        id: devaudit
+        run: |
+          set +e
+          OUTPUT=$(pnpm audit --audit-level=critical 2>&1)
+          CODE=$?
+          set -e
+          echo "$OUTPUT" | tail -n 40
+          if echo "$OUTPUT" | grep -q "ERR_PNPM_AUDIT_BAD_RESPONSE"; then
+            echo "::warning title=npm audit endpoint retired::The development-tools audit did not run (npm endpoint error)."
+          elif [ $CODE -ne 0 ]; then
+            COUNTS=$(echo "$OUTPUT" | grep '^Severity:' || echo 'no severity line: the audit itself may have failed')
+            echo "::warning title=Critical problem in the development tools::$COUNTS. The required check covers production packages only; read this step's log."
+            echo "critical=true" >> $GITHUB_OUTPUT
+          fi
+
+      # Weekly only: a pull request shows the warning, a scheduled run would be read by nobody.
+      - name: Notify Slack about development tools (weekly run)
+        if: github.event_name == 'schedule' && steps.devaudit.outputs.critical == 'true'
+        continue-on-error: true
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_ALERT }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": "Critical problem in a diBoaS development tool (no visitor is exposed): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }
 
       - name: Notify Slack on Failure
         if: steps.audit.outputs.failed == 'true'

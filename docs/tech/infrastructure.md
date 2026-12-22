@@ -156,7 +156,7 @@ Eight workflows in `.github/workflows/`. Five run on push/PR (`ci.yml`, `securit
 - **Triggers:** Push to `main`, PRs targeting `main`, weekly cron (Monday 00:00 UTC).
 - **Jobs:**
   1. **gitleaks** — secret-scanning over full history (`fetch-depth: 0`), configured by `.gitleaks.toml`; hard-fails on any unallowlisted secret.
-  2. **Dependency audit** — `pnpm audit --prod --audit-level=critical`. On a real finding: Slack notification via `slackapi/slack-github-action@v3`, then the job fails.
+  2. **Dependency audit** — `pnpm audit --prod --audit-level=critical`. On a real finding: Slack notification via `slackapi/slack-github-action`, then the job fails. A second step runs `pnpm audit --audit-level=critical` over development packages too and only warns (`::warning`; Slack on the weekly run): it never fails the job (founder, 2026-12-22).
 - **Endpoint-outage-aware (since PR #428):** npm retired the bulk-advisory endpoints pnpm 10.33 calls (HTTP 410 → `ERR_PNPM_AUDIT_BAD_RESPONSE`). That specific error is treated as an **infrastructure warning, not a finding**, so an npm outage no longer reddens every PR; any other audit failure still fails the job. Dependency coverage during the outage leans on the Snyk PR checks + the quarterly scan. Remove the outage branch when pnpm ships the endpoint fix.
 
 ### `accessibility.yml` — pa11y WCAG2AA

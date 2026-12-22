@@ -229,7 +229,8 @@ CSP is nonce-based with `frame-ancestors 'none'` (clickjacking defense), `object
 ### 4.4 Build + supply chain
 
 - `pnpm install --frozen-lockfile` in CI (locked dependency graph)
-- `pnpm audit --prod --audit-level=critical` weekly (via `.github/workflows/security.yml`)
+- `pnpm audit --prod --audit-level=critical` on every PR and weekly (`.github/workflows/security.yml`), blocking; the same over development packages as a warning only
+- Versions with a known fixed vulnerability cannot come back unseen: `lockfileInvariants.test.ts` (gate `VULN-FLOOR-1`)
 - **Known blind spot (F24, 2026-07-17):** `pnpm audit` reads the npm/GHSA DB only — advisories with a Snyk-only ID and no CVE never appear in it. Coverage for those: Snyk PR checks + the secret-gated `snyk test` step in `security-scan-quarterly.yml` (`SNYK_TOKEN` repo secret, armed 2026-07-17)
 - Gitleaks pre-commit hook (added 2026-05-27) — scans staged diffs for secret-shaped strings
 - Gitleaks CI job — scans every PR for secret regressions

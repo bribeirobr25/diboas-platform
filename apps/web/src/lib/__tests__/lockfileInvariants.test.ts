@@ -1,5 +1,7 @@
 /**
- * Runtime singletons resolve once (register `5.1083`, plan P16-2).
+ * Two promises the lockfile keeps: runtime singletons resolve once (register `5.1083`, plan P16-2),
+ * and no version with a known fixed vulnerability comes back (gate `VULN-FLOOR-1`, `5.1053`, plan
+ * P23; see `KNOWN_VULNERABLE` below).
  *
  * Dependabot's #1002 re-resolved a dev tree and the lockfile ended with two `@opentelemetry/api`
  * (1.9.1 and 1.10.0) and extra `next` variants, with every check green. Some packages must exist
@@ -53,6 +55,38 @@ const WEB_RUNTIME_SINGLETONS = [
  * places), semantic-conventions the documented leftover pin (implementation-notes.md).
  */
 const ALLOWED_SINGLETON_OVERRIDES = ['next', '@opentelemetry/semantic-conventions'];
+
+/**
+ * Ranges with a public advisory that the root overrides lift us out of (2026-12-22). An installed
+ * version inside one, or an override whose lowest allowed version is inside one, fails. Three of
+ * our own pins had become the reason a vulnerable version stayed (`glob` 10.5.0, `minimatch`
+ * 10.2.3, `brace-expansion` 5.0.8), so an override is checked too, even when nothing matches it.
+ * Limit: this list knows no advisory published after its last edit; the audit job finds those.
+ */
+const KNOWN_VULNERABLE: ReadonlyArray<readonly [name: string, range: string, advisories: string]> =
+  [
+    ['vite', '>=8.0.0 <8.1.7', 'GHSA-p4f5-76q4-ffq7 (critical), GHSA-587h-7wmj-h5pm and four more'],
+    ['ws', '>=8.0.0 <8.23.0', 'GHSA-37g9-w4hg-h9qr'],
+    ['zod', '<4.6.6', 'GHSA-mrhx-c7xc-m3w5'],
+    ['smol-toml', '<1.9.0', 'GHSA-7w5x-hrqm-74c2, GHSA-r4xh-jqrq-34v2'],
+    ['glob', '>=9.0.0 <13.0.7', 'GHSA-3g3m-2fjr-6pw4'],
+    ['glob', '>=13.0.5 <14.0.6', 'GHSA-qxr8-q827-836c'],
+    [
+      'minimatch',
+      '>=7.0.0 <11.0.10',
+      'GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w',
+    ],
+    ['brace-expansion', '>=4.0.0 <5.0.12', 'GHSA-rgw5-rvv9-x895, GHSA-q2hr-2g5m-vwhr and two more'],
+    ['semver', '>=6.0.0 <6.3.2', 'GHSA-rfgr-cjwv-66j6'],
+    ['semver', '>=7.0.0 <7.8.6', 'GHSA-rfgr-cjwv-66j6'],
+    ['terser', '>=5.0.0 <5.51.3', 'GHSA-6jpm-p5cq-9q44'],
+    ['pbkdf2', '<3.1.7', 'GHSA-477h-4r7f-fvrx'],
+    ['postcss-selector-parser', '<6.1.5', 'GHSA-rj75-hqrm-r3gf'],
+    ['postcss-selector-parser', '>=7.0.0 <7.1.6', 'GHSA-rj75-hqrm-r3gf'],
+    ['css-what', '>=2.0.0 <8.1.0', 'GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff'],
+    ['serialize-javascript', '<7.1.3', 'GHSA-qj8w-gfj5-8c6v, GHSA-m5mm-p8h7-m29v'],
+    ['tmp', '<0.2.7', 'GHSA-7c78-jf6q-g5cm'],
+  ];
 
 interface Snapshot {
   dependencies?: Record<string, string>;
@@ -185,6 +219,37 @@ function overrideProblems(lock: Lockfile): string[] {
       return RUNTIME_SINGLETONS.includes(target) && !ALLOWED_SINGLETON_OVERRIDES.includes(target);
     })
     .map((selector) => `override "${selector}" forces a runtime singleton`);
+}
+
+/** The lowest version an override's target allows: `^1.2.3`, `>=1.2.3` and `1.2.3` → `1.2.3`. */
+function lowestAllowed(selector: string, target: string): string {
+  const m = /^(?:\^|~|>=)?(\d+\.\d+\.\d+)$/.exec(target.trim());
+  if (!m) throw new Error(`unreadable override target "${target}" for ${selector}`);
+  return m[1];
+}
+
+/** (e) Installed versions, and override targets, inside a known-vulnerable range. */
+function vulnerableProblems(lock: Lockfile): string[] {
+  const candidates = [
+    ...Object.keys(lock.packages)
+      .map(splitKey)
+      .map(({ name, version }) => ({ name, version, what: `${name}@${version} is installed` })),
+    ...Object.entries(lock.overrides ?? {}).map(([selector, target]) => {
+      const name = overrideTarget(selector);
+      const version = lowestAllowed(selector, target);
+      return { name, version, what: `override "${selector}" allows ${name}@${version}` };
+    }),
+  ];
+  return candidates.flatMap(({ name, version, what }) =>
+    KNOWN_VULNERABLE.filter(([n, range]) => n === name && satisfies(version, range)).map(
+      ([, range, advisories]) => `${what}, inside ${range} (${advisories})`
+    )
+  );
+}
+
+/** (f) webpack's peer variants: two graphs break `build-storybook` (`5.734`). */
+function webpackVariants(lock: Lockfile): string[] {
+  return Object.keys(lock.snapshots).filter((key) => splitKey(key).name === 'webpack');
 }
 
 /**
@@ -364,5 +429,65 @@ describe('lockfile runtime singletons (5.1083)', () => {
     expect(() => satisfies('1.9.1', '1.x', 'pkg@1.0.0')).toThrow(
       'unreadable range "1.x" in pkg@1.0.0'
     );
+  });
+});
+
+describe('lockfile known-vulnerable versions (VULN-FLOOR-1, 5.1053)', () => {
+  it('should install no version, and allow none by override, inside a known-vulnerable range', () => {
+    expect(vulnerableProblems(lockfile)).toEqual([]);
+  });
+
+  it('should install most of the listed packages (the list is not about packages we lack)', () => {
+    const installed = new Set(Object.keys(lockfile.packages).map((key) => splitKey(key).name));
+    const listed = [...new Set(KNOWN_VULNERABLE.map(([name]) => name))];
+    expect(listed.filter((name) => installed.has(name)).length).toBeGreaterThan(8);
+  });
+
+  it('should fail a vulnerable version that comes back, naming its advisory', () => {
+    const planted: Lockfile = {
+      ...lockfile,
+      packages: { ...lockfile.packages, 'minimatch@9.0.9': {}, 'vite@8.1.6': {} },
+    };
+    expect(vulnerableProblems(planted)).toEqual([
+      expect.stringMatching(/^minimatch@9\.0\.9 is installed, inside .*GHSA-g3hv-75wg-m249/),
+      expect.stringMatching(/^vite@8\.1\.6 is installed, inside .*GHSA-p4f5-76q4-ffq7/),
+    ]);
+  });
+
+  it('should fail an old pin that holds a vulnerable version, even when nothing matches it', () => {
+    const oldPins: Lockfile = {
+      ...lockfile,
+      overrides: { ...lockfile.overrides, glob: '^10.5.0', 'a>tmp@<1.0.0': '>=0.2.6' },
+    };
+    expect(vulnerableProblems(oldPins)).toEqual([
+      expect.stringMatching(/^override "glob" allows glob@10\.5\.0/),
+      expect.stringMatching(/^override "a>tmp@<1\.0\.0" allows tmp@0\.2\.6/),
+    ]);
+  });
+
+  it('should accept the first fixed version of every range (the bounds are not too wide)', () => {
+    const fixed = KNOWN_VULNERABLE.map(([name, range]) => `${name}@${range.split('<')[1]}`);
+    const problems = vulnerableProblems({
+      ...lockfile,
+      overrides: {},
+      packages: Object.fromEntries(fixed.map((key) => [key, {}])),
+    });
+    // glob 13.0.7 fixes one advisory and sits inside the next; every other bound is clean.
+    expect(problems).toEqual([expect.stringMatching(/^glob@13\.0\.7 .*GHSA-qxr8-q827-836c/)]);
+  });
+
+  it('should refuse an override target it cannot read', () => {
+    const unreadable: Lockfile = { ...lockfile, overrides: { glob: 'latest' } };
+    expect(() => vulnerableProblems(unreadable)).toThrow('unreadable override target "latest"');
+  });
+
+  it('should keep one webpack variant (5.734), and see a second', () => {
+    expect(webpackVariants(lockfile)).toHaveLength(1);
+    const [only] = webpackVariants(lockfile);
+    const split = {
+      ...lockfile,
+      snapshots: { ...lockfile.snapshots, [`${only}(@x/y@1.0.0)`]: {} },
+    };
+    expect(webpackVariants(split)).toHaveLength(2);
   });
 });
