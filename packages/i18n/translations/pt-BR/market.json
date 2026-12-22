@@ -56,7 +56,7 @@
       "btcEtf": "Fluxos de ETFs de Bitcoin"
     },
     "memoToggle": "Ler o memorando completo da semana",
-    "coverageNote": "Menos medidores que o normal: pausamos o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), porque não conseguimos conferir os dados dele semana a semana. Os {points} pontos dele não contam, e a nota continua sendo lida sobre {max}. Se a nota mudar por causa disso, é uma mudança nos nossos dados, não um movimento do mercado.",
+    "coverageNote": "Menos medidores que o normal: pausamos o medidor que acompanha o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) enquanto conferimos os dados dele. Os {points} pontos dele não contam, e a nota continua sendo lida sobre {max}. Se a nota mudar por causa disso, é uma mudança nos nossos dados, não um movimento do mercado.",
     "chartCoverageNote": "A partir de {date}, as notas deixam de fora o medidor de fluxos dos fundos, que está pausado. Uma mudança nesse ponto pode misturar duas coisas: a saída dos pontos dele e os movimentos dos outros medidores.",
     "chartPauseNote": "De {since} a {date}, as notas deixam de fora o medidor de fluxos dos fundos, que estava pausado. Uma mudança em qualquer das duas pontas pode misturar duas coisas: a saída ou a volta desse medidor e os movimentos dos outros.",
     "dataSource": "Todos os dados vêm do diBoaS Analytics."

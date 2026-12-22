@@ -166,6 +166,8 @@ export interface RegimeCoverage {
    * without the measure, `returned_on` the first with a reading again (null: none yet).
    */
   past_pauses?: { signal_id: string; since: string; until: string; returned_on: string | null }[];
+  /** Only on the run where a reading worth points went missing, or came back (5.1150). */
+  reading_gap?: { signal_id: string; change: 'missing' | 'back'; points: number };
 }
 
 export interface RegimeData {

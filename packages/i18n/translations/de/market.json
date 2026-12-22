@@ -56,9 +56,9 @@
       "btcEtf": "Bitcoin-ETF-Zuflüsse"
     },
     "memoToggle": "Das vollständige Wochen-Memo lesen",
-    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), weil wir ihre Daten nicht Woche für Woche prüfen können. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
+    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
     "chartCoverageNote": "Ab dem {date} lassen die Werte die pausierte Fonds-Kennzahl weg. Eine Änderung an dieser Stelle kann zwei Dinge mischen: den Wegfall ihrer Punkte und Bewegungen der übrigen Kennzahlen.",
-    "chartPauseNote": "Vom {since} bis zum {date} lassen die Werte die Fonds-Kennzahl weg, die pausiert war. Eine Änderung an beiden Enden kann zwei Dinge mischen: den Wegfall oder die Rückkehr dieser Kennzahl und Bewegungen der übrigen.",
+    "chartPauseNote": "Vom {since} bis zum {date} lassen die Werte die Fonds-Kennzahl weg, die pausiert war. Eine Änderung an einem der beiden Enden kann zwei Dinge mischen: den Wegfall oder die Rückkehr dieser Kennzahl und Bewegungen der übrigen.",
     "dataSource": "Alle Daten stammen von diBoaS Analytics."
   },
   "cta": {

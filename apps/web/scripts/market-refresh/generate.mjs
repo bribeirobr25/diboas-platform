@@ -231,6 +231,7 @@ function weeklyOpener(locale) {
     priorEtf: lastRun?.signals['ETF-01'],
     etfReturns: coverage.past_pauses.some((p) => p.returned_on === today),
     etfPauseStarts: coverage.suspended.some((p) => p.since === today),
+    etfGap: coverage.reading_gap,
     // 2026-10-21: the ordinary openers say "this week"; with no snapshot 7±1
     // days back (a missed or extra run) the monthly standing read stands alone.
     weekly: isWeekApart(priorSnap?.date, computed.computed_at),
@@ -271,7 +272,13 @@ function previousRun() {
 /** This run's pauses and returns, over the days the chart will show. */
 function cycleCoverageNow() {
   const chartFrom = nextHistorical(realSnapshotCount()).snapshots[0].date.slice(0, 10);
-  return cycleCoverage(computed.signals, readArchiveText(), computed.computed_at, chartFrom);
+  return cycleCoverage(
+    computed.signals,
+    readArchiveText(),
+    computed.computed_at,
+    chartFrom,
+    priorSnapshot()?.date.slice(0, 10)
+  );
 }
 
 function generate() {

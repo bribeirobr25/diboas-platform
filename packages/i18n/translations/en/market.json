@@ -56,7 +56,7 @@
       "btcEtf": "Bitcoin ETF flows"
     },
     "memoToggle": "Read the full weekly memo",
-    "coverageNote": "Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows), because we cannot check its data week by week. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.",
+    "coverageNote": "Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows) while we check its data. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.",
     "chartCoverageNote": "From {date}, the scores leave out the paused fund-flow measure. A change at that point can mix two things: its points coming out, and moves in the other measures.",
     "chartPauseNote": "From {since} to {date}, the scores leave out the fund-flow measure, which was paused. A change at either end can mix two things: that measure leaving or returning, and moves in the other measures.",
     "dataSource": "All data comes from diBoaS Analytics."

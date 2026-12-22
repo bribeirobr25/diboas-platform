@@ -181,7 +181,7 @@ node apps/web/scripts/market-data/publish.mjs --check --store <dir>/market   # P
 gh workflow run market-refresh-weekly.yml --ref <branch> -f rehearsal=true   # rehearse the weekly run: no carry, no PR
 node apps/web/scripts/market-data/publish.mjs --verify-manifest              # PUBLISH-1: committed series match store-manifest.json (CI)
 node apps/web/scripts/data-fetchers/compute-regime.mjs       # thin CLI over the shared engine (manual score check)
-node apps/web/scripts/market-refresh/simulate-next-week.mjs [--scenario=X] [--store=<dir>/market]   # rehearse next week through the blocking gate (A-Q; G reads the store at the next Tuesday clock)
+node apps/web/scripts/market-refresh/simulate-next-week.mjs [--scenario=X] [--store=<dir>/market]   # rehearse next week through the blocking gate (A-S; G reads the store at the next Tuesday clock)
 node apps/web/scripts/market-data/topup-series.mjs --store <dir>/market   # the series the Tuesday top-up would collect (--blocked: only the blocked ones)
 ```
 

@@ -31,9 +31,10 @@
  * a failure mode that HAPPENED or is PREDICTED, and each must PASS the blocking
  * gate, because each is a legitimate state of the world the pipeline must be able
  * to publish honestly:
- *   A, B, C, E, K to Q   the ETF weeks (plan MP-12): worth points, worth none, no summary, still
+ *   A, B, C, E, K to S   the ETF weeks (plan MP-12): worth points, worth none, no summary, still
  *                        changing, two providers that disagree, both down, damaged data, a new
- *                        pause, and a pause that ends worth 2 or 0 points. B is also the skip week
+ *                        pause, a pause that ends worth 2 or 0 points, and a reading worth
+ *                        points that goes missing or comes back without a pause. B is also the skip week
  *                        (2026-09-28): the previous refresh PR never merged
  *   F                    two unmerged weeks in one run (C1a, 5.632). It does NOT call
  *                        carry-open-pr.mjs or git (carryOpenPr.test.ts does)
@@ -573,6 +574,13 @@ const SCENARIOS = [
   { key: 'N', name: 'a new pause', days: 7, etf: ['paused'] },
   { key: 'O', name: 'a pause, then a return worth 2', days: 7, etf: ['paused', 'positive'] },
   { key: 'P', name: 'a pause, then a return worth 0', days: 7, etf: ['paused', 'none'] },
+  { key: 'R', name: 'no reading after a week worth 2', days: 7, etf: ['positive', 'absent'] },
+  {
+    key: 'S',
+    name: 'a week without a reading between two worth 2',
+    days: 7,
+    etf: ['positive', 'absent', 'positive'],
+  },
   {
     key: 'Q',
     name: 'a pause, a week without data, then a return worth 2',
@@ -680,11 +688,22 @@ function assertEtfPublished(modes, days) {
     !starts &&
     want.state !== 'UNAVAILABLE' &&
     modes.slice(pausedAt + 1, -1).every((m) => ETF_MODES[m].state === 'UNAVAILABLE');
+  // 5.1150: a reading worth points goes missing, or comes back worth points after a gap.
+  const before = modes.slice(0, -1);
+  const lastRead = before.filter((m) => ETF_MODES[m].state !== 'UNAVAILABLE').at(-1);
+  const unread = (m) => ETF_MODES[m]?.state === 'UNAVAILABLE' && m !== 'paused';
+  const missing = unread(modes.at(-1)) && ETF_MODES[modes.at(-2)]?.state === 'ACTIVE';
+  const back =
+    !returns && points > 0 && unread(modes.at(-2)) && ETF_MODES[lastRead]?.state === 'ACTIVE';
   const openerKey = starts
     ? ['suspensionStart', 'suspensionStartNoPoints']
     : returns
       ? [points ? 'pauseEnd' : 'pauseEndNoPoints']
-      : [];
+      : missing
+        ? ['readingMissing']
+        : back
+          ? ['readingBack']
+          : [];
   for (const locale of ['en', 'pt-BR', 'es', 'de']) {
     const sentence = (variant ? set.variants[variant] : set)[locale].replace(
       '{positives}',
@@ -695,9 +714,16 @@ function assertEtfPublished(modes, days) {
     const plain = regime.summary[locale].plain;
     const says = (keys) => keys.some((k) => plain.startsWith(openers[k][locale].split('{')[0]));
     if (openerKey.length && !says(openerKey)) fail(`${locale} does not open with ${openerKey}`);
-    const others = ['suspensionStart', 'suspensionStartNoPoints', 'pauseEnd', 'pauseEndNoPoints'];
+    const others = [
+      'suspensionStart',
+      'suspensionStartNoPoints',
+      'pauseEnd',
+      'pauseEndNoPoints',
+      'readingMissing',
+      'readingBack',
+    ];
     if (!openerKey.length && says(others))
-      fail(`${locale} announces a pause or a return: ${plain}`);
+      fail(`${locale} announces a pause, a return or a gap: ${plain}`);
   }
 
   const status = read('data-status.json');
@@ -710,7 +736,10 @@ function assertEtfPublished(modes, days) {
   if (named !== low || (low && status.overall_confidence !== 'LOW'))
     fail(`confidence ${status.overall_confidence}, ETF named as its cause: ${named}`);
 
-  const { suspended, past_pauses: past } = regime.coverage;
+  const { suspended, past_pauses: past, reading_gap: gap } = regime.coverage;
+  const change = missing ? 'missing' : back ? 'back' : undefined;
+  if (gap?.change !== change || (gap && gap.points !== 2))
+    fail(`the reading gap is ${JSON.stringify(gap)}, expected ${change}`);
   if (starts && suspended[0]?.since !== days.at(-1))
     fail(`the new pause is dated ${suspended[0]?.since}, not ${days.at(-1)}`);
   if (!starts && suspended.length) fail('a pause is reported while the switch is off');

@@ -78,10 +78,10 @@
       "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), ließ sich in diesem Zyklus nicht messen: Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     },
     "suspended": {
-      "en": "Money going into and out of the big Bitcoin funds (ETF flows) is not scored while we have that measure paused, because its data cannot be checked week by week. The reading is missing, not weak ({points} of {max} points).",
-      "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não entra na nota enquanto esse medidor está pausado, porque os seus dados não podem ser conferidos semana a semana. A leitura está faltando, não está fraca ({points} de {max} pontos).",
-      "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no entra en la puntuación mientras ese indicador esté pausado, porque sus datos no pueden comprobarse semana a semana. La lectura falta, no es débil ({points} de {max} puntos).",
-      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, weil sich ihre Daten nicht Woche für Woche prüfen lassen. Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
+      "en": "Money going into and out of the big Bitcoin funds (ETF flows) is not scored while we have that measure paused to check its data. The reading is missing, not weak ({points} of {max} points).",
+      "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não entra na nota enquanto esse medidor está pausado para conferirmos os dados dele. A leitura está faltando, não está fraca ({points} de {max} pontos).",
+      "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no entra en la puntuación mientras ese indicador esté pausado para comprobar sus datos. La lectura falta, no es débil ({points} de {max} puntos).",
+      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, damit wir ihre Daten prüfen können. Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     }
   },
   "relative_strength": {
