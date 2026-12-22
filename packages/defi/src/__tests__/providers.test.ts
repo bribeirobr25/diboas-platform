@@ -21,6 +21,8 @@ function jsonFetch(body: unknown): typeof fetch {
 }
 
 describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
+  afterEach(() => void vi.useRealTimers());
+
   it('should degrade to fixture APYs with an honest fixture stamp when the network fails', async () => {
     const provider = new DefiLlamaApyProvider(failingFetch);
     const apys = await provider.getCurrentApys(['skySsr', 'jito']);
@@ -32,6 +34,8 @@ describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
   });
 
   it('should return live-stamped APYs when the pools feed matches', async () => {
+    // The failure of the test above is remembered for a minute (`5.1135`).
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 61_000 });
     const provider = new DefiLlamaApyProvider(
       jsonFetch({
         data: [

@@ -56,8 +56,16 @@ export interface RevalidatingCache<T> {
    * decides what a failure means. The provider's own fallback path stays
    * authoritative, which is what keeps `MISSING != 0` a property of the
    * adapter layer rather than something this module could quietly break.
+   *
+   * With `retryAfterMs`, a key whose last fetch failed less than that long ago is refused at
+   * once, so a dead address is not asked on every request. It never hides a value that is
+   * still cached, and it is per call: a caller that must try again simply does not pass it.
    */
-  revalidate(key: string, fetch: () => Promise<T>): Promise<RevalidatedEntry<T>>;
+  revalidate(
+    key: string,
+    fetch: () => Promise<T>,
+    retryAfterMs?: number
+  ): Promise<RevalidatedEntry<T>>;
 }
 
 /**
@@ -79,19 +87,24 @@ export interface RevalidatingCache<T> {
  * one would do.
  *
  * A rejected in-flight promise is cleared rather than retained, so a failure
- * never becomes a cached failure that starves later callers of a retry.
+ * never becomes a cached failure that starves later callers of a retry — unless a caller
+ * asks for exactly that, for a stated time (`retryAfterMs`).
  */
 export function createRevalidatingCache<T>(ttlMs: number): RevalidatingCache<T> {
   const entries = new Map<string, RevalidatedEntry<T>>();
   const inFlight = new Map<string, Promise<RevalidatedEntry<T>>>();
+  const failedAt = new Map<string, number>();
 
   return {
-    async revalidate(key, fetch) {
+    async revalidate(key, fetch, retryAfterMs = 0) {
       const cached = entries.get(key);
       if (cached && Date.now() - cached.at < ttlMs) return cached;
 
       const existing = inFlight.get(key);
       if (existing) return existing;
+
+      if (Date.now() - (failedAt.get(key) ?? -Infinity) < retryAfterMs)
+        throw new Error('failed a moment ago');
 
       const pending = (async () => {
         const value = await fetch();
@@ -108,6 +121,9 @@ export function createRevalidatingCache<T>(ttlMs: number): RevalidatingCache<T> 
       inFlight.set(key, pending);
       try {
         return await pending;
+      } catch (error) {
+        failedAt.set(key, Date.now());
+        throw error;
       } finally {
         /* Cleared on BOTH paths: a retained rejection would make one failed
            fetch permanent for every later caller. */

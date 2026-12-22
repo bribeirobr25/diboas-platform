@@ -418,10 +418,36 @@ describe('5.440 — liveness is a property of the stamp, not the provider name',
     const provenance = strategyProvenance(strategy, substituted);
     expect(provenance.apyProvenance).toBe('live');
     expect(provenance.fixtureProtocolIds).toEqual([]);
-    expect(provenance.newestLiveSource).toBe('coingecko');
+    expect(provenance.liveSources).toEqual(['coingecko']);
   });
 
-  it('should keep newestLiveSource and newestLiveAsOf set together', () => {
+  it('should name every live source once, and never the reference values', () => {
+    const strategy = getStrategy('safeHarbor')!;
+    const at = (asOf: string, source: 'defillama' | 'arbitrum') =>
+      evidenceStamp({ source, origin: 'OBSERVED', asOf });
+    const stamps = [
+      at('2026-12-22T10:00:00.000Z', 'defillama'),
+      at('2026-12-22T09:00:00.000Z', 'arbitrum'),
+    ];
+    const apys: ProtocolApy[] = strategy.allocation.map((leg, i) => ({
+      protocolId: leg.protocolId,
+      apyPercent: 4,
+      tvlUsd: null,
+      chain: 'Arbitrum',
+      stamp: stamps[i % 2],
+    }));
+    expect(strategy.allocation.length).toBeGreaterThan(2);
+    const p = strategyProvenance(strategy, apys);
+    expect(p.liveSources).toEqual(['defillama', 'arbitrum']);
+    // The same order when the other source served the first leg.
+    const swapped = apys.map((a, i) => ({ ...a, stamp: stamps[(i + 1) % 2] }));
+    expect(strategyProvenance(strategy, swapped).liveSources).toEqual(['defillama', 'arbitrum']);
+    expect(p.newestLiveAsOf).toBe('2026-12-22T10:00:00.000Z');
+    apys[1] = { ...apys[1], stamp: FIXTURE_STAMP };
+    expect(strategyProvenance(strategy, apys).liveSources).toEqual(['defillama']);
+  });
+
+  it('should keep liveSources and newestLiveAsOf set together', () => {
     const strategy = getStrategy('safeHarbor')!;
     const allFixture: ProtocolApy[] = strategy.allocation.map((leg) => ({
       protocolId: leg.protocolId,
@@ -432,7 +458,7 @@ describe('5.440 — liveness is a property of the stamp, not the provider name',
     }));
     const p = strategyProvenance(strategy, allFixture);
     expect(p.newestLiveAsOf).toBeNull();
-    expect(p.newestLiveSource).toBeNull();
+    expect(p.liveSources).toEqual([]);
   });
 
   it('should attribute a source by its registry label, not a hardcoded string', () => {

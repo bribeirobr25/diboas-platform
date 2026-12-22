@@ -5,7 +5,7 @@ import {
   __resetRateLimiter,
   checkMarketRateLimit,
 } from '@/lib/security/rateLimiter';
-import { marketUpstream } from '@/test/marketUpstream';
+import { marketUpstream, unknownUpstreams } from '@/test/marketUpstream';
 import { MARKET_CACHE_CONTROL } from '@/lib/marketCacheHeaders';
 import { rateRangesResponseIssue } from '@/lib/market/responseShape';
 
@@ -74,12 +74,15 @@ beforeEach(() => {
   /* `5.578`: the upstreams are faked; the factory is still the real one, wrapped to count. */
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (input: unknown) => marketUpstream(String(input), Date.now()))
+    vi.fn(async (input: unknown, init?: RequestInit) =>
+      marketUpstream(String(input), Date.now(), init?.body)
+    )
   );
 });
 afterEach(() => {
   __resetRateLimiter();
   vi.unstubAllGlobals();
+  expect(unknownUpstreams.splice(0)).toEqual([]);
 });
 
 describe('GET /api/market — 5.213 rate limit', () => {

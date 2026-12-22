@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PROTOCOL_IDS, legRequiresCurrentRate } from '@diboas/defi';
 import { historyResponseIssue, marketResponseIssue } from '@/lib/market/responseShape';
-import { marketUpstream } from '@/test/marketUpstream';
+import { marketUpstream, unknownUpstreams } from '@/test/marketUpstream';
 
 /**
  * `5.353` — REQUIREMENT: the completed browser-side checks ACCEPT what the real routes
@@ -27,7 +27,7 @@ vi.mock('next/server', async (importOriginal) => {
 });
 
 const NOW = new Date('2026-10-19T12:00:00Z');
-type Mode = 'answer' | 'fail' | 'offline';
+type Mode = 'answer' | 'fail' | 'offline' | 'llama-down';
 async function runCase(env: Record<string, string>, mode: Mode) {
   vi.resetModules();
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -36,12 +36,14 @@ async function runCase(env: Record<string, string>, mode: Mode) {
   const calls: string[] = [];
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (input: unknown) => {
+    vi.fn(async (input: unknown, init?: RequestInit) => {
       const url = String(input);
       calls.push(url);
       if (mode === 'offline') throw new Error('this case must never reach the network');
       if (mode === 'fail') return new Response('upstream down', { status: 503 });
-      return marketUpstream(url, NOW.getTime());
+      if (mode === 'llama-down' && url.includes('llama.fi'))
+        return new Response('', { status: 503 });
+      return marketUpstream(url, NOW.getTime(), init?.body);
     })
   );
   const { NextRequest } = await import('next/server');
@@ -67,6 +69,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  expect(unknownUpstreams.splice(0)).toEqual([]);
 });
 
 const ENABLED = {
@@ -107,6 +110,41 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
     expect(historyResponseIssue(r.hBody)).toBeNull();
   });
 
+  it.each([
+    ['closed', ENABLED, 'llama-down'],
+    ['switched off', { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama' }, 'answer'],
+  ] as const)(
+    'second source: with DeFiLlama %s the three rates stay live and no rate blocks a strategy',
+    async (_, env, mode) => {
+      const r = await runCase(env, mode);
+      const live = r.mBody.apys.filter((a: any) => a.stamp.source === 'arbitrum');
+      expect(live.map((a: any) => a.protocolId).sort()).toEqual(['aaveV3', 'compoundV3', 'skySsr']);
+      for (const a of live)
+        expect([a.stamp.origin, a.stamp.fallbackUsed]).toEqual(['OBSERVED', false]);
+      expect(marketResponseIssue(r.mBody, 'USD')).toBeNull();
+      const { getStrategy, strategyRateAvailability } = await import('@diboas/defi');
+      const rate = strategyRateAvailability(
+        getStrategy('safeHarbor')!,
+        r.mBody.apys,
+        NOW.toISOString()
+      );
+      expect(rate).toEqual({ available: true });
+    }
+  );
+
+  it('should say once, without rates, which source serves each rate when that changes', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await runCase({ ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama' }, 'answer');
+    const { GET } = await import('../route');
+    const { NextRequest } = await import('next/server');
+    await GET(new NextRequest('http://localhost/api/market?currency=USD'));
+    const lines = info.mock.calls.filter(([m]) => String(m).includes('market rate sources'));
+    info.mockRestore();
+    expect(lines).toHaveLength(1);
+    expect(lines[0][1]).toMatchObject({ sources: expect.stringContaining('skySsr:arbitrum') });
+    expect(JSON.stringify(lines[0])).not.toMatch(/3\.8|apyPercent/);
+  });
+
   it('fallback: upstream failing, documented fallback stamps, both responses accepted', async () => {
     const r = await runCase(ENABLED, 'fail');
     expect([r.mStatus, r.hStatus]).toEqual([200, 200]);
@@ -121,7 +159,7 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
 
   it('reference: sources switched off, upstream never called, day-only stamps accepted', async () => {
     const r = await runCase(
-      { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama,coingecko' },
+      { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama,coingecko,arbitrum' },
       'offline'
     );
     expect([r.mStatus, r.hStatus]).toEqual([200, 200]);
@@ -134,9 +172,15 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
     expect(historyResponseIssue(r.hBody)).toBeNull();
   });
 
+  it('should serve no reference rate when the reference values are switched off too', async () => {
+    const r = await runCase({ ...ENABLED, MARKET_SOURCES_DISABLED: 'fixture' }, 'fail');
+    expect(r.calls.length).toBeGreaterThan(0);
+    expect(r.mBody.apys).toEqual([]);
+  });
+
   it('should still refuse the same bytes for a currency that was not asked for', async () => {
     const r = await runCase(
-      { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama,coingecko' },
+      { ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama,coingecko,arbitrum' },
       'offline'
     );
     expect(marketResponseIssue(r.mBody, 'EUR')).toBe('currency');

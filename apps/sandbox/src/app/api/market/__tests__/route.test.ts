@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { marketUpstream } from '@/test/marketUpstream';
+import { marketUpstream, unknownUpstreams } from '@/test/marketUpstream';
 
 /**
  * `/api/market` — the Product response is UNCHANGED by F-A.
@@ -51,12 +51,15 @@ describe('GET /api/market — unchanged by evidence persistence', () => {
     /* `5.578`: the upstreams are faked; the route, factory and adapters run for real. */
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input: unknown) => marketUpstream(String(input), Date.now()))
+      vi.fn(async (input: unknown, init?: RequestInit) =>
+        marketUpstream(String(input), Date.now(), init?.body)
+      )
     );
   });
   afterEach(() => {
     hoisted.ingestResolve?.();
     vi.unstubAllGlobals();
+    expect(unknownUpstreams.splice(0)).toEqual([]);
   });
 
   it('should answer 200 with the documented shape and the market cache header', async () => {

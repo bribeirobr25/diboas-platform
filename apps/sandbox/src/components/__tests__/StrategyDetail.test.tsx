@@ -205,7 +205,7 @@ describe('StrategyDetail — the G6 pre-commit read (§4.6, board §3.2)', () =>
      * follows it.
      */
     const stamp = screen.getByTestId('provenance-stamp-partly-live');
-    expect(stamp.textContent).toContain('Pool rates from DeFiLlama, fetched');
+    expect(stamp.textContent).toContain('Rates from DeFiLlama, fetched');
     // the reference-backed input is IDENTIFIED as the network fee (Legal wording)
     expect(stamp.textContent).toContain('network fee (gas) used in this simulation');
     // and never an empty `for:` clause, in any locale
@@ -214,7 +214,7 @@ describe('StrategyDetail — the G6 pre-commit read (§4.6, board §3.2)', () =>
 
     const mixed = renderDetail(MIXED);
     const mixedStamp = screen.getByTestId('provenance-stamp-mixed');
-    expect(mixedStamp.textContent).toContain('Pool rates partly from DeFiLlama');
+    expect(mixedStamp.textContent).toContain('Rates partly from DeFiLlama');
     expect(mixedStamp.textContent).toContain('Aave V3');
     mixed.unmount();
 
@@ -233,8 +233,8 @@ describe('StrategyDetail — the G6 pre-commit read (§4.6, board §3.2)', () =>
      * be, while the network fee sits on reference values — GAS-1). So when the
      * four hardcoded `'DeFiLlama'` message values became registry lookups, the
      * `state === 'live'` branch had NO positive coverage at all: had
-     * `newestLiveSource` been null there, the surface would have rendered
-     * "Pool rates from , ..." — an empty source name — and nothing would have caught
+     * `liveSources` been empty there, the surface would have rendered
+     * "Rates from , ..." — an empty source name — and nothing would have caught
      * it. Reaching the branch needs a LIVE gas stamp, which the shared harness
      * deliberately does not supply.
      */
@@ -259,9 +259,70 @@ describe('StrategyDetail — the G6 pre-commit read (§4.6, board §3.2)', () =>
       </IntlProvider>
     );
     const live = screen.getByTestId('provenance-stamp-live');
-    expect(live.textContent).toContain('Pool rates from DeFiLlama');
+    expect(live.textContent).toContain('Rates from DeFiLlama');
     // The precise failure the registry lookup could introduce: an empty name.
     expect(live.textContent).not.toMatch(/from\s*,/);
+  });
+
+  it.each([
+    [
+      'en',
+      "Rates from the protocols' own contracts, fetched",
+      "Rates from DeFiLlama and the protocols' own contracts, fetched",
+      "Rates partly from DeFiLlama and the protocols' own contracts, fetched",
+    ],
+    [
+      'de',
+      'Raten von den Verträgen der Protokolle selbst, abgerufen am',
+      'Raten von DeFiLlama und den Verträgen der Protokolle selbst, abgerufen am',
+      'Raten teils von DeFiLlama und den Verträgen der Protokolle selbst, abgerufen am',
+    ],
+    [
+      'es',
+      'Tasas vía los contratos de los propios protocolos, obtenidas el',
+      'Tasas vía DeFiLlama y los contratos de los propios protocolos, obtenidas el',
+      'Tasas en parte vía DeFiLlama y los contratos de los propios protocolos, obtenidas el',
+    ],
+    [
+      'pt-BR',
+      'Percentuais anuais via contratos dos próprios protocolos, buscados em',
+      'Percentuais anuais via DeFiLlama e contratos dos próprios protocolos, buscados em',
+      'Percentuais anuais em parte via DeFiLlama e contratos dos próprios protocolos, buscados em',
+    ],
+  ] as const)('should name every live source in plain words (%s)', (locale, one, both, part) => {
+    const from = (sources: (string | null)[]) =>
+      LIVE.map((a, i) => ({
+        ...a,
+        stamp:
+          sources[i] === null
+            ? FIXTURE_STAMP
+            : observedStamp(sources[i] as 'defillama' | 'arbitrum', OBSERVED_AT),
+      }));
+    const stampOf = (apys: typeof LIVE) => {
+      const view = render(
+        <IntlProvider locale={locale} messages={getMessages(locale)}>
+          <StrategyDetail
+            strategy={safeHarbor}
+            goalName="Future cushion"
+            apys={apys}
+            histories={[]}
+            gas={[]}
+            usdPriceLocal={1}
+            currency="USD"
+            now={new Date().toISOString()}
+          />
+        </IntlProvider>
+      );
+      const text = view.container.querySelector('[data-testid^="provenance-stamp-"]')?.textContent;
+      view.unmount();
+      return text;
+    };
+    expect(LIVE.length).toBeGreaterThanOrEqual(3);
+    expect(stampOf(from(LIVE.map(() => 'arbitrum')))).toContain(one);
+    expect(stampOf(from(LIVE.map((_, i) => (i === 0 ? 'defillama' : 'arbitrum'))))).toContain(both);
+    expect(
+      stampOf(from(LIVE.map((_, i) => (i === 0 ? 'defillama' : i === 1 ? 'arbitrum' : null))))
+    ).toContain(part);
   });
 
   it('should draw the axed chart over real history with switchable timeframes', () => {

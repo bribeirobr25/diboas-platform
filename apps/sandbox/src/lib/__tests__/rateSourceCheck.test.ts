@@ -10,13 +10,18 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  ARBITRUM_SERVERS,
+  ArbitrumContractRates,
   CURRENT_CATALOG_PROTOCOL_NETWORK,
   DefiLlamaApyProvider,
+  FIRST_SOURCE_WAIT_MS,
+  MAX_SKY_AGE_MS,
   POOL_MATCHERS,
   PROVIDER_FETCH_TIMEOUT_MS,
   type ProtocolId,
 } from '@diboas/defi';
 import {
+  APP_CURRENT_WAIT_MS,
   APP_TIMEOUT_MS,
   checkRateSources,
   historyProblem,
@@ -28,6 +33,7 @@ import {
   readWord,
   report,
   RPC_URLS,
+  SKY_MAX_DAYS,
   toPercent,
 } from '../../../scripts/rate-sources/check.mjs';
 
@@ -47,6 +53,7 @@ const CONTRACTS: Record<string, string> = {
   '0x7eb71131': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getUtilization
   '0xd955759d': '0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf', // Compound, getSupplyRate
   '0x5e37e811': '0xEE2816c1E1eed14d444552654Ed3027abC033A36', // Sky on Arbitrum, getSSR
+  '0xb4c7ec78': '0xEE2816c1E1eed14d444552654Ed3027abC033A36', // Sky on Arbitrum, getRho
 };
 
 const hex = (v: bigint) => v.toString(16).padStart(64, '0');
@@ -94,6 +101,8 @@ function world() {
     protocols: [{ slug: 'aave-v3', tvl: 1 }] as unknown,
     chainId: '0xa4b1',
     sky: SKY_FACTOR,
+    skyDays: 7 as number | null,
+    skyDaysAt: undefined as ((url: string) => number) | undefined,
     /** How long an address takes to answer, in milliseconds. */
     takes: (() => 0) as (url: string) => number,
     /** Return a response to replace the healthy answer of a URL, or nothing. */
@@ -132,6 +141,10 @@ function run(w = world()) {
         if (data === '0x7eb71131') return `0x${hex(UTILIZATION)}`;
         if (data === `0xd955759d${hex(UTILIZATION)}`) return `0x${hex(COMPOUND_PER_SECOND)}`;
         if (data === '0x5e37e811') return `0x${hex(w.sky)}`;
+        if (data === '0xb4c7ec78') {
+          const days = w.skyDaysAt?.(input) ?? w.skyDays;
+          return days === null ? '0x' : `0x${hex(BigInt(Math.floor((NOW - days * DAY) / 1000)))}`;
+        }
         throw new Error(`unexpected contract call ${data}`);
       };
       // Answers may arrive in any order; the ids decide.
@@ -331,6 +344,13 @@ describe('RATE-SOURCE-1: the run', () => {
     const { failed, warned } = await run(w);
     expect(failed).toEqual([]);
     expect(warned).toContain('Slow answer from api.llama.fi/protocols: 15 s; the app waits 8 s');
+
+    expect(APP_CURRENT_WAIT_MS).toBe(FIRST_SOURCE_WAIT_MS);
+    const slow = world();
+    slow.takes = (url) => (url === POOLS_URL ? 6_000 : 0);
+    expect((await run(slow)).warned).toContain(
+      'Slow answer from yields.llama.fi/pools: 6 s; the app waits 5 s'
+    );
   });
 
   it('should fail when a leg disappears or its value is impossible', async () => {
@@ -485,5 +505,56 @@ describe('RATE-SOURCE-1: the workflow', () => {
     expect(workflow).toMatch(/run: node apps\/sandbox\/scripts\/rate-sources\/check\.mjs$/m);
     expect(workflow).toMatch(/permissions:\n {2}contents: read\n\n/);
     expect(workflow).not.toMatch(/secrets\.|continue-on-error|pull_request/);
+  });
+});
+
+describe('the check watches what the app reads', () => {
+  it('should ask the same servers for the same contract calls', async () => {
+    expect(RPC_URLS).toEqual([...ARBITRUM_SERVERS]);
+    const { marketUpstream } = await import('@/test/marketUpstream');
+    type Asked = { method: string; params: [{ to: string; data: string }, string] };
+    const record = (into: Set<string>) =>
+      vi.fn(async (input: unknown, init?: RequestInit) => {
+        if (!RPC_URLS.includes(String(input))) return new Response('', { status: 503 });
+        const body = JSON.parse(String(init?.body)) as Asked | Asked[];
+        for (const c of [body].flat())
+          if (c.method === 'eth_call')
+            into.add(`${c.params[0].to}|${c.params[0].data}|${c.params[1]}`);
+        return marketUpstream(String(input), NOW, JSON.stringify([body].flat()));
+      }) as unknown as typeof fetch;
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW });
+    const app = new Set<string>();
+    const check = new Set<string>();
+    await new ArbitrumContractRates(record(app)).observeCurrent(
+      ['aaveV3', 'compoundV3', 'skySsr'],
+      1000
+    );
+    vi.useRealTimers();
+    await checkRateSources({ fetch: record(check), sleep: async () => {}, now: () => NOW });
+    expect(app.size).toBe(5);
+    expect([...check].sort()).toEqual([...app].sort());
+  });
+
+  it("should warn before the app stops using Sky's rate for its age", async () => {
+    const about = async (skyDays: number | null) =>
+      (await run({ ...world(), skyDays })).results.filter((r) => r.what.startsWith('Sky rate on'));
+    expect(await about(9)).toEqual([]);
+    expect(await about(11)).toEqual([
+      expect.objectContaining({ level: 'WARN', detail: expect.stringContaining('11 days ago') }),
+    ]);
+    // Once the app has stopped using it, or cannot, the owner gets the email.
+    expect(SKY_MAX_DAYS * DAY).toBe(MAX_SKY_AGE_MS);
+    for (const days of [15, -1, null])
+      expect(await about(days), String(days)).toEqual([expect.objectContaining({ level: 'FAIL' })]);
+  });
+
+  it('should judge the newest date the servers give, and keep the other rates without one', async () => {
+    const w = world();
+    w.skyDays = null;
+    const { failed } = await run(w);
+    expect(failed).toEqual(['Sky rate on Arbitrum: no readable date']);
+    const two = world();
+    two.skyDaysAt = (url) => (url === RPC_URLS[0] ? 20 : 2);
+    expect((await run(two)).failed).toEqual([]);
   });
 });

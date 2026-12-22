@@ -552,7 +552,7 @@ describe('DeFiLlama current rates — an out-of-bounds APY is refused, never cla
       expect(m.sourceHealth('defillama').lastOutcome).toBe('SUCCESS');
       expect(m.evidenceEvents().map((e) => [e.leg, e.outcome, e.reason])).toEqual([
         ['aaveV3', 'SERVED_FALLBACK', 'ABOVE_MAXIMUM'],
-        [null, 'SERVED_PRIMARY', null],
+        ['skySsr', 'SERVED_PRIMARY', null],
       ]);
     }
   });

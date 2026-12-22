@@ -19,7 +19,7 @@
  * that property is sabotage-proven.
  *
  * ```text
- * MARKET_SOURCES_DISABLED = defillama,coingecko
+ * MARKET_SOURCES_DISABLED = defillama,coingecko,arbitrum
  * ```
  *
  * PRODUCTION POLICY: allowed in every deployment. Turning a source OFF is

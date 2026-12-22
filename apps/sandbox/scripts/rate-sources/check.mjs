@@ -9,7 +9,7 @@
  * (`practice-rate-sources.yml`); a failed run emails the owner.
  *
  * It accepts the same answers as the app, and compares DeFiLlama with the protocols' own
- * contracts (the planned second source). It uses the app's selection rules, copied here because
+ * contracts (the app's second source). It uses the app's selection rules, copied here because
  * the workflow installs nothing; `rateSourceCheck.test.ts` fails when the copy drifts.
  *
  * ⚑ It prints DIFFERENCES, never the rates: run logs of this repository are public and
@@ -24,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 export const POOLS_URL = 'https://yields.llama.fi/pools';
 export const CHART_URL = 'https://yields.llama.fi/chart/';
 export const PROTOCOLS_URL = 'https://api.llama.fi/protocols';
-/** Public Arbitrum servers without a key, in the order the app is planned to ask them. */
+/** Public Arbitrum servers without a key, in the order the app asks them. */
 export const RPC_URLS = ['https://arbitrum-one-rpc.publicnode.com', 'https://arb1.arbitrum.io/rpc'];
 const ARBITRUM_CHAIN_ID = 42161;
 
@@ -64,6 +64,8 @@ export const HISTORY_DAYS = 366;
 export const MIN_HISTORY_DAYS = 300;
 /** The app waits this long for a source; a slower answer is no answer to a user. */
 export const APP_TIMEOUT_MS = 8_000;
+/** For the current rates it waits less, then asks the contracts; Jito and INF have none. */
+export const APP_CURRENT_WAIT_MS = 5_000;
 /** The newest daily point may be this old before the history counts as stopped. */
 const MAX_HISTORY_AGE_DAYS = 2;
 
@@ -129,7 +131,11 @@ const CALLS = {
   aave: { to: POOL, data: `0x35ea6a75${word(USDC)}` }, // getReserveData(address)
   utilization: { to: COMET, data: '0x7eb71131' }, // getUtilization()
   sky: { to: SKY_ORACLE, data: '0x5e37e811' }, // getSSR()
+  skyDate: { to: SKY_ORACLE, data: '0xb4c7ec78' }, // getRho(): the date inside the rate Sky last sent
 };
+/** The app stops using Sky's rate from the contract this long after the date Sky sent with it. */
+export const SKY_MAX_DAYS = 14;
+const SKY_WARN_DAYS = 10;
 const supplyRateCall = (utilization) => ({
   to: COMET,
   data: `0xd955759d${word(utilization)}`, // getSupplyRate(uint256)
@@ -206,11 +212,12 @@ const ethCall = (call) => ({ method: 'eth_call', params: [call, 'latest'] });
 
 /** The three rates as one server reports them. */
 async function readContracts(io, url) {
-  const [chainId, aave, utilization, sky] = await callServer(io, url, [
+  const [chainId, aave, utilization, sky, skyDate] = await callServer(io, url, [
     { method: 'eth_chainId', params: [] },
     ethCall(CALLS.aave),
     ethCall(CALLS.utilization),
     ethCall(CALLS.sky),
+    ethCall(CALLS.skyDate),
   ]);
   if (Number(chainId) !== ARBITRUM_CHAIN_ID) throw new Error('the server is on another network');
   readWord(utilization, 0); // refuse a malformed answer before asking with it
@@ -222,7 +229,14 @@ async function readContracts(io, url) {
   };
   for (const [leg, rate] of Object.entries(rates))
     if (!plausible(rate)) throw new Error(`${leg}: implausible rate`);
-  return rates;
+  /* Judged apart from the rates: without a date the app loses Sky only, not the other two. */
+  let skyDays = null;
+  try {
+    skyDays = (io.now() / 1000 - Number(readWord(skyDate, 0))) / 86_400;
+  } catch {
+    /* Reported below. */
+  }
+  return { ...rates, skyDays };
 }
 
 /**
@@ -246,8 +260,13 @@ export async function checkRateSources(io) {
     const { host, pathname } = new URL(url);
     const address = `${host}/${pathname.split('/')[1]}`;
     if (closing) add('FAIL', `Closing notice from ${address}`, closing.slice(0, 80));
-    if (ms > APP_TIMEOUT_MS)
-      add('WARN', `Slow answer from ${address}`, `${Math.round(ms / 1000)} s; the app waits 8 s`);
+    const waits = url === POOLS_URL ? APP_CURRENT_WAIT_MS : APP_TIMEOUT_MS;
+    if (ms > waits)
+      add(
+        'WARN',
+        `Slow answer from ${address}`,
+        `${Math.round(ms / 1000)} s; the app waits ${waits / 1000} s`
+      );
     return json;
   };
 
@@ -271,6 +290,19 @@ export async function checkRateSources(io) {
   ]);
   if (servers.every((s) => s === null))
     add('FAIL', 'Contracts', 'no public server answered: the second source is down');
+  else {
+    /* The newest date any server gives: the app too asks the next server when one is behind. */
+    const dates = servers.flatMap((s) => (s && s.skyDays !== null ? [s.skyDays] : []));
+    const days = Math.min(...dates);
+    if (dates.length === 0) add('FAIL', 'Sky rate on Arbitrum', 'no readable date');
+    else if (days < -1 / 24) add('FAIL', 'Sky rate on Arbitrum', 'its date is in the future');
+    else if (days > SKY_WARN_DAYS)
+      add(
+        days > SKY_MAX_DAYS ? 'FAIL' : 'WARN',
+        'Sky rate on Arbitrum',
+        `last updated ${Math.floor(days)} days ago; the app does not use it after ${SKY_MAX_DAYS}`
+      );
+  }
 
   if (pools)
     await Promise.all(
