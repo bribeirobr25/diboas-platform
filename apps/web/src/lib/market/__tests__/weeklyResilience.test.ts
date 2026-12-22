@@ -355,7 +355,7 @@ describe('C1 wiring in the weekly workflow', () => {
       /node apps\/web\/scripts\/market-refresh\/retry-decision\.mjs >> "\$GITHUB_OUTPUT"/
     );
     expect(wf).toMatch(
-      /refresh:\n\s+needs: \[decide, topup\]\n(?:\s*#.*\n)*\s+if: \$\{\{ !cancelled\(\) && needs\.decide\.outputs\.run == 'true' \}\}/
+      /refresh:\n\s+needs: \[decide, topup, etf\]\n(?:\s*#.*\n)*\s+if: \$\{\{ !cancelled\(\) && needs\.decide\.outputs\.run == 'true' \}\}/
     );
   });
 

@@ -377,11 +377,12 @@ describe('weekly refresh — supply chain', () => {
     expect(uses.length).toBeGreaterThan(0);
     // A reusable workflow of THIS repository (`./.github/workflows/<file>.yml`) is versioned with
     // the commit that calls it, so it cannot move; anything else must be pinned (plan MP-3b: the
-    // top-up calls the collection workflow).
+    // top-up calls the collection workflow; plan MP-12 A2: the ETF summary).
     const LOCAL_WORKFLOW = /^\.\/\.github\/workflows\/[a-z0-9-]+\.yml$/;
     expect(uses.filter((u) => !/@[0-9a-f]{40}$/.test(u) && !LOCAL_WORKFLOW.test(u))).toEqual([]);
     expect(uses.filter((u) => u.startsWith('./'))).toEqual([
       './.github/workflows/market-data-collect.yml',
+      './.github/workflows/market-etf-collect.yml',
     ]);
   });
 });

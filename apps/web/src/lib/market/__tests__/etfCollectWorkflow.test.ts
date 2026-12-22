@@ -46,6 +46,7 @@ type Step = {
 };
 type Job = {
   steps: Step[];
+  outputs?: Record<string, string>;
   environment?: string;
   concurrency?: { group: string; 'cancel-in-progress': boolean; queue?: string };
   'timeout-minutes'?: number;
@@ -63,7 +64,7 @@ const step = (name: string) => {
   return s!;
 };
 const CRONS = WF.on.schedule.map((s) => s.cron);
-// the weekly refresh's own schedule (it calls this workflow from MP-12)
+// the weekly refresh's own schedule (its `etf` job calls this workflow, plan MP-12 A2)
 const REFRESH_CRONS = (
   yaml.load(
     fs.readFileSync(path.join(REPO, '.github/workflows/market-refresh-weekly.yml'), 'utf8')
@@ -130,12 +131,27 @@ describe('ETF-COLLECT-1: triggers, secrets and the public log', () => {
       ['CRYPTOETF_API_KEY', { required: true }],
       ['SOSOVALUE_API_KEY', { required: true }],
     ]);
-    expect(Object.keys(call.outputs).sort()).toEqual([
-      'eligible',
-      'ledger_commit',
-      'status',
-      'summary_path',
-    ]);
+    // each output from its own source: a swapped one would be told wrongly in the refresh PR
+    expect(
+      Object.fromEntries(
+        Object.entries(call.outputs).map(([k, v]) => [k, (v as { value: string }).value])
+      )
+    ).toEqual(
+      Object.fromEntries(
+        ['status', 'summary_path', 'ledger_commit', 'eligible', 'health'].map((k) => [
+          k,
+          `\${{ jobs.collect.outputs.${k} }}`,
+        ])
+      )
+    );
+    expect(JOB.outputs).toEqual({
+      status: '${{ steps.report.outputs.status }}',
+      summary_path: '${{ steps.report.outputs.summary_path }}',
+      ledger_commit: '${{ steps.report.outputs.ledger_commit }}',
+      eligible: '${{ steps.report.outputs.eligible }}',
+      health: '${{ steps.health.outcome }}',
+    });
+    expect(step("Health of the week's collection").id).toBe('health');
   });
 
   it('should read the main-only environment, one run at a time, with read-only repository access', () => {
@@ -668,6 +684,11 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
     const r = etfCollectWatch({ runs: weekendOnly, now: WEDNESDAY_NIGHT });
     expect(r.ok).toBe(false);
     expect(r.reason).toMatch(/no final or fallback run/);
+    // true even when the refresh's own call wrote one: it says where to look, never "no summary"
+    expect(r.reason).toMatch(
+      /no scheduled run wrote .* see the "Weekly ETF summary" line of its PR/
+    );
+    expect(r.reason).not.toMatch(/this week has no summary/);
     expect(r.reason).toMatch(/nothing is dispatched/);
   });
 
@@ -701,7 +722,7 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
         now: WEDNESDAY_NIGHT,
       }).ok
     ).toBe(false);
-    // a run the weekly refresh called counts only from MP-12: today every ETF run is scheduled
+    // only scheduled runs count: the weekly refresh's own call is listed under the refresh
     expect(
       etfCollectWatch({
         runs: [base, run('2026-12-15T14:00:00Z', ETF_SUMMARY_SLOTS[0], 'success', 'push')],

@@ -23,8 +23,9 @@
 #     The honesty guarantee is unchanged: a stale memo still cannot MERGE,
 #     because memoFigureReconciliation runs in the PR's full CI battery.
 #
-# ETF-01 is read from the weekly summary in the market data store (plan MP-12). Without one it
-# publishes "no reading" and 0 points, and the run still succeeds.
+# ETF-01 is read from the weekly summary in the market data store (plan MP-12). The `etf` job asks
+# for that summary first. Without one ETF-01 publishes "no reading" and 0 points, and the run
+# still succeeds.
 #
 # AN OPEN REFRESH PR IS CARRIED, NOT REFUSED (C1a, 5.632, 2026-10-28). The run
 # starts from `main` with the open PR's data paths laid on top
@@ -165,9 +166,33 @@ jobs:
     secrets:
       MARKET_DATA_TOKEN: ${{ secrets.MARKET_DATA_TOKEN }}
 
+  # ETF-STEP-1 (plan MP-12 A2): ask for the week's ETF summary before the refresh reads the store.
+  # The ETF collection has its own schedule fifty minutes earlier, but GitHub starts both hours
+  # late in no fixed order, and a summary written second left ETF-01 without a reading.
+  # `fallback` writes the summary only: it downloads nothing, so a late figure can never replace a
+  # settled one, and it writes no new summary when the newest one stands (only its run rows).
+  # FAIL-OPEN, on the SCHEDULE from main only (decision A-5), like the top-up; off when the
+  # repository variable MARKET_ETF_CALL is 'off'. The collection's own slots stay as a backup.
+  etf:
+    needs: decide
+    if: >-
+      needs.decide.outputs.run == 'true' && github.event_name == 'schedule' &&
+      github.ref == 'refs/heads/main' && vars.MARKET_ETF_CALL != 'off'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/market-etf-collect.yml
+    with:
+      mode: fallback
+    # The three secrets the collection requires of every caller, by name (5.1030).
+    secrets:
+      MARKET_DATA_TOKEN: ${{ secrets.MARKET_DATA_TOKEN }}
+      CRYPTOETF_API_KEY: ${{ secrets.CRYPTOETF_API_KEY }}
+      SOSOVALUE_API_KEY: ${{ secrets.SOSOVALUE_API_KEY }}
+
   refresh:
-    needs: [decide, topup]
-    # `!cancelled()`, not the default: a failed or skipped top-up must not stop the refresh.
+    needs: [decide, topup, etf]
+    # `!cancelled()`, not the default: a failed or skipped top-up or ETF call must not stop the
+    # refresh.
     if: ${{ !cancelled() && needs.decide.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -379,6 +404,10 @@ jobs:
           TOPUP_SERIES: ${{ needs.topup.outputs.series }}
           TOPUP_BLOCKED: ${{ needs.topup.outputs.blocked }}
           TOPUP_BEHIND: ${{ needs.topup.outputs.behind }}
+          ETF_CALL_RESULT: ${{ needs.etf.result }}
+          ETF_CALL_STATUS: ${{ needs.etf.outputs.status }}
+          ETF_CALL_SUMMARY: ${{ needs.etf.outputs.summary_path }}
+          ETF_CALL_HEALTH: ${{ needs.etf.outputs.health }}
         run: |
           BODY="$RUNNER_TEMP/pr-body.md"
           {
@@ -458,6 +487,26 @@ jobs:
               TOPUP_LINE="$TOPUP_LINE Still a week behind after the top-up (the source had not published Monday's values when the top-up ran, as after a US holiday Monday): ${TOPUP_BEHIND//,/, }."
             fi
             { echo; echo '## Market data store top-up'; echo; echo "$TOPUP_LINE"; } >> "$BODY"
+          fi
+          # ETF-STEP-1: what the request for the ETF summary did. Read from its report, never from
+          # the job's colour: it is fail-open, and a failed job can still have written a summary.
+          if [ -n "${ETF_CALL_RESULT:-}" ]; then
+            if [ "$ETF_CALL_RESULT" = 'skipped' ]; then
+              ETF_CALL_LINE='The refresh did not ask for a new ETF summary (it asks only on the scheduled runs from main, and not when MARKET_ETF_CALL is off).'
+            elif [ -n "${ETF_CALL_SUMMARY:-}" ]; then
+              ETF_CALL_LINE="The refresh asked for the week's ETF summary, and a new one was written."
+            elif [ "${ETF_CALL_STATUS:-}" = 'complete' ]; then
+              ETF_CALL_LINE="The refresh asked for the week's ETF summary; the one already in the store stands."
+            else
+              ETF_CALL_LINE="The request for the week's ETF summary did not finish (${ETF_CALL_STATUS:-no report}). No new summary is confirmed. See the etf job's log."
+            fi
+            # The call is fail-open, so its red "too few pulls" step would otherwise go unseen, and
+            # Wednesday's run finds a summary that stands and does not check again. Anything but a
+            # passed check of a new summary is told.
+            if [ -n "${ETF_CALL_SUMMARY:-}" ] && [ "${ETF_CALL_HEALTH:-}" != 'success' ]; then
+              ETF_CALL_LINE="$ETF_CALL_LINE **Check the collection:** too few pulls were stored before this week's cutoff, or the check did not finish. See the etf job's log."
+            fi
+            { echo; echo '## Weekly ETF summary'; echo; echo "$ETF_CALL_LINE"; } >> "$BODY"
           fi
           if [ -s "$RUNNER_TEMP/tools-note.md" ]; then
             {

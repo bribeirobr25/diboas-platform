@@ -47,6 +47,16 @@ function callerJobs(text: string, callee: string): string[] {
     .filter((job) => job.includes(`uses: ./.github/workflows/${callee}`));
 }
 
+/** A workflow's text without the `secrets:` block of its calls to the two writers. */
+function outsideCalls(text: string): string {
+  return Object.keys(WRITERS)
+    .flatMap((callee) => callerJobs(text, callee))
+    .reduce(
+      (rest, job) => rest.replace(job, job.replace(/\n {4}secrets:\n(?: {6}.*\n?)+/, '\n')),
+      text
+    );
+}
+
 /** The secret names a `workflow_call` block declares, in order. */
 function declaredSecrets(text: string): string[] {
   const call = text.slice(text.indexOf('\n  workflow_call:'), text.indexOf('\npermissions:'));
@@ -79,9 +89,10 @@ describe('STORE-ENV-1: the store writer token is bound to the main-only environm
         callerJobs(read(f), callee).map((job) => ({ f, callee, job }))
       )
     );
-    // the weekly refresh calls the store collection (its top-up); MP-12 adds the ETF call
+    // the weekly refresh calls both: its top-up, and the week's ETF summary (plan MP-12 A2)
     expect(callers.map(({ f, callee }) => `${f} -> ${callee}`)).toEqual([
       `market-refresh-weekly.yml -> ${COLLECT}`,
+      `market-refresh-weekly.yml -> ${ETF}`,
     ]);
     for (const { job, callee } of callers) {
       expect(job).not.toMatch(/secrets:\s*inherit/);
@@ -100,17 +111,27 @@ describe('STORE-ENV-1: the store writer token is bound to the main-only environm
     const named = workflowFiles().filter((f) => /secrets\.MARKET_DATA_TOKEN\b/.test(read(f)));
     expect(named.sort()).toEqual([COLLECT, ETF, 'market-refresh-weekly.yml'].sort());
     const weekly = read('market-refresh-weekly.yml');
-    const outsideCalls = callerJobs(weekly, COLLECT).reduce(
-      (rest, job) => rest.replace(job, ''),
-      weekly
-    );
-    expect(outsideCalls).not.toMatch(/secrets\.MARKET_DATA_TOKEN\b/);
+    expect(outsideCalls(weekly)).not.toMatch(/secrets\.MARKET_DATA_TOKEN\b/);
   });
 
-  it('should name the ETF provider keys in the ETF collection only (plan MP-5)', () => {
+  it('should name the ETF provider keys in the ETF collection, and in the caller only inside the call', () => {
     const named = workflowFiles().filter((f) =>
       /secrets\.(CRYPTOETF|SOSOVALUE)_API_KEY\b/.test(read(f))
     );
-    expect(named).toEqual([ETF]);
+    expect(named.sort()).toEqual([ETF, 'market-refresh-weekly.yml'].sort());
+    expect(outsideCalls(read('market-refresh-weekly.yml'))).not.toMatch(
+      /(CRYPTOETF|SOSOVALUE)_API_KEY/
+    );
+  });
+
+  it('should read every secret by its plain name, so the checks above can see it', () => {
+    for (const f of workflowFiles()) {
+      expect(read(f), f).not.toMatch(/toJSON\(\s*secrets|secrets\s*\[/i);
+      const names = [...read(f).matchAll(/\bsecrets\.([A-Za-z0-9_]+)/g)].map((m) => m[1]);
+      expect(
+        names.filter((n) => n !== n.toUpperCase()),
+        f
+      ).toEqual([]);
+    }
   });
 });
