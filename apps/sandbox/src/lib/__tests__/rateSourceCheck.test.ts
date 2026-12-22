@@ -1,0 +1,356 @@
+/**
+ * RATE-SOURCE-1 · the daily check of Practice's rate sources (register 5.1135, batch 1).
+ *
+ * Requirement: a source that closes, changes shape, stops updating or disagrees with the
+ * protocol's own contract fails the run; one lost request or one public server down does not;
+ * and no rate is ever printed. Every answer is faked: no test here reaches the network.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  CURRENT_CATALOG_PROTOCOL_NETWORK,
+  DefiLlamaApyProvider,
+  POOL_MATCHERS,
+  type ProtocolId,
+} from '@diboas/defi';
+import {
+  checkRateSources,
+  historyProblem,
+  LEGS,
+  MIN_HISTORY_DAYS,
+  pickPool,
+  POOLS_URL,
+  PROTOCOLS_URL,
+  readWord,
+  report,
+  RPC_URLS,
+  toPercent,
+} from '../../../scripts/rate-sources/check.mjs';
+
+const NOW = Date.parse('2026-12-22T21:00:00Z');
+const DAY = 86_400_000;
+
+/* Contract answers recorded on 2026-12-22 from Arbitrum; the rates they mean are asserted below. */
+const AAVE_LIQUIDITY_RATE = 0x18cc528cc5a7d4bdd08002n;
+const COMPOUND_PER_SECOND = 624_521_816n;
+const SKY_FACTOR = 0x33b2e3cb03a167c715dfc4fn;
+const UTILIZATION = 0x797a2e8ec8075e3n;
+
+const hex = (v: bigint) => v.toString(16).padStart(64, '0');
+
+interface Pool {
+  pool: string;
+  project: string;
+  chain: string;
+  symbol: string;
+  apy: number | null;
+  apyBase: number | null;
+  tvlUsd: number | null;
+}
+
+const pool = (project: string, chain: string, symbol: string, apy: number): Pool => ({
+  pool: `${project}-id`,
+  project,
+  chain,
+  symbol,
+  apy,
+  apyBase: apy,
+  tvlUsd: 1_000_000,
+});
+
+const history = (days = 400, end = NOW) => ({
+  data: Array.from({ length: days }, (_, i) => ({
+    timestamp: new Date(end - (days - 1 - i) * DAY).toISOString(),
+    apy: 4,
+  })),
+});
+
+/** A healthy world; each test breaks one thing in it. */
+function world() {
+  return {
+    pools: [
+      pool('sky-lending', 'Arbitrum', 'SUSDS', 3.8),
+      pool('aave-v3', 'Arbitrum', 'USDC', 2.998),
+      pool('compound-v3', 'Arbitrum', 'USDC', 1.969),
+      pool('sanctum-infinity', 'Solana', 'INF', 5.514),
+      pool('jito-liquid-staking', 'Solana', 'JITOSOL', 4.88),
+    ] as unknown,
+    chart: (() => history()) as (id: string) => unknown,
+    protocols: [{ slug: 'aave-v3', tvl: 1 }] as unknown,
+    chainId: '0xa4b1',
+    sky: SKY_FACTOR,
+    /** Return a response to replace the healthy answer of a URL, or nothing. */
+    override: (() => undefined) as (url: string, attempt: number) => Response | undefined,
+  };
+}
+
+function run(w = world()) {
+  const attempts = new Map<string, number>();
+  const fetchFake = vi.fn(async (input: string, init?: { body?: string }) => {
+    const attempt = (attempts.get(input) ?? 0) + 1;
+    attempts.set(input, attempt);
+    const replaced = w.override(input, attempt);
+    if (replaced) return replaced;
+    const json = (body: unknown) => new Response(JSON.stringify(body));
+    if (input === POOLS_URL) return json({ data: w.pools });
+    if (input === PROTOCOLS_URL) return json(w.protocols);
+    if (input.startsWith('https://yields.llama.fi/chart/'))
+      return json(w.chart(input.split('/').at(-1) as string));
+    if (RPC_URLS.includes(input)) {
+      const calls = JSON.parse(init?.body ?? '[]') as {
+        id: number;
+        method: string;
+        params: [{ data: string }];
+      }[];
+      const answer = (c: (typeof calls)[number]) => {
+        if (c.method === 'eth_chainId') return w.chainId;
+        const data = c.params[0].data;
+        if (data.startsWith('0x35ea6a75'))
+          return `0x${hex(1n)}${hex(2n)}${hex(AAVE_LIQUIDITY_RATE)}${hex(3n)}`;
+        if (data === '0x7eb71131') return `0x${hex(UTILIZATION)}`;
+        if (data === `0xd955759d${hex(UTILIZATION)}`) return `0x${hex(COMPOUND_PER_SECOND)}`;
+        if (data === '0x5e37e811') return `0x${hex(w.sky)}`;
+        throw new Error(`unexpected contract call ${data}`);
+      };
+      // Answers may arrive in any order; the ids decide.
+      return json(calls.map((c) => ({ jsonrpc: '2.0', id: c.id, result: answer(c) })).reverse());
+    }
+    throw new Error(`unexpected address ${input}`);
+  });
+  const io = {
+    fetch: fetchFake as unknown as typeof fetch,
+    sleep: async () => {},
+    now: () => NOW,
+  };
+  return checkRateSources(io).then((results) => ({
+    results,
+    failed: results.filter((r) => r.level === 'FAIL').map((r) => `${r.what}: ${r.detail}`),
+    warned: results.filter((r) => r.level === 'WARN').map((r) => `${r.what}: ${r.detail}`),
+    calls: fetchFake.mock.calls.length,
+  }));
+}
+
+describe('RATE-SOURCE-1: the copy of the app’s selection rules', () => {
+  it('should name every leg of the app except JLP, which has no live rate', () => {
+    expect(Object.keys(LEGS).sort()).toEqual(
+      Object.keys(POOL_MATCHERS)
+        .filter((id) => id !== 'jupiterJlp')
+        .sort()
+    );
+  });
+
+  it('should look for the same projects and network as the app', () => {
+    for (const [id, leg] of Object.entries(LEGS)) {
+      expect(leg.projects, id).toEqual(POOL_MATCHERS[id as ProtocolId].projects);
+      expect(leg.chain, id).toBe(CURRENT_CATALOG_PROTOCOL_NETWORK[id as ProtocolId]);
+    }
+  });
+
+  it('should pick the pool the app itself picks, for every leg, among near misses', async () => {
+    const ids = Object.keys(LEGS) as (keyof typeof LEGS)[];
+    // Every symbol the app looks at, wrong ones with more money in them; then the usual traps.
+    const feed = [
+      null,
+      ...ids.flatMap((id, i) => {
+        const { projects, symbols } = POOL_MATCHERS[id];
+        const { chain, symbol } = LEGS[id];
+        const entry = (on: string, name: string, apy: number, tvlUsd: number | null) => ({
+          ...pool(projects[0], on, name, apy),
+          tvlUsd,
+        });
+        return [
+          ...symbols.filter((s) => s !== symbol).map((s) => entry(chain, s, 20, 8e9)),
+          entry('Base', symbol, 21, 9e9),
+          entry(chain, symbol, 0, 7e9),
+          entry(chain, symbol, 22, null),
+          entry(chain, symbol, 3 + i, 2e6),
+          entry(chain, symbol, 23, 1e6),
+        ];
+      }),
+    ];
+    const fetchFeed = async () => new Response(JSON.stringify({ data: feed }));
+    const app = await new DefiLlamaApyProvider(fetchFeed as unknown as typeof fetch).getCurrentApys(
+      ids
+    );
+    ids.forEach((id, i) => {
+      const served = app.find((a) => a.protocolId === id);
+      expect(served?.stamp.source, id).toBe('defillama');
+      expect(served?.apyPercent, id).toBe(3 + i);
+      expect(pickPool(feed, LEGS[id])?.apy, id).toBe(3 + i);
+    });
+  });
+});
+
+describe('RATE-SOURCE-1: reading the contracts', () => {
+  it('should turn recorded answers into the rates measured that day', () => {
+    expect(toPercent.aaveV3(AAVE_LIQUIDITY_RATE)).toBeCloseTo(2.998, 3);
+    expect(toPercent.compoundV3(COMPOUND_PER_SECOND)).toBeCloseTo(1.9695, 4);
+    expect(toPercent.skySsr(SKY_FACTOR)).toBeCloseTo(3.8, 4);
+  });
+
+  it('should refuse an empty or short answer instead of reading it as zero', () => {
+    for (const bad of ['0x', '', `0x${hex(1n).slice(1)}`, undefined])
+      expect(() => readWord(bad, 0)).toThrow(/unexpected shape/);
+    expect(() => readWord(`0x${hex(1n)}`, 1)).toThrow(/unexpected shape/);
+  });
+});
+
+describe('RATE-SOURCE-1: past rates', () => {
+  it('should accept an unbroken history that reaches yesterday', () => {
+    expect(historyProblem(history(400, NOW - DAY), NOW)).toBeNull();
+    expect(historyProblem(history(MIN_HISTORY_DAYS), NOW)).toBeNull();
+  });
+
+  it('should name what is wrong', () => {
+    const gap = history();
+    gap.data.splice(390, 1);
+    const twice = history();
+    twice.data.splice(390, 0, twice.data[390]);
+    const wild = history();
+    wild.data[390].apy = 5000;
+    expect(historyProblem({}, NOW)).toBe('unexpected shape');
+    expect(historyProblem(null, NOW)).toBe('unexpected shape');
+    expect(historyProblem(history(MIN_HISTORY_DAYS - 1), NOW)).toMatch(/^only 299 days/);
+    expect(historyProblem(gap, NOW)).toMatch(/^not one point a day around 2026-12-/);
+    expect(historyProblem(twice, NOW)).toMatch(/^not one point a day/);
+    expect(historyProblem(wild, NOW)).toBe('a value outside the limits');
+    expect(historyProblem(history(400, NOW - 5 * DAY), NOW)).toBe('last point is 5 days old');
+  });
+
+  it('should ignore a gap older than the days the app reads', () => {
+    const old = history();
+    old.data.splice(5, 2);
+    expect(historyProblem(old, NOW)).toBeNull();
+  });
+});
+
+describe('RATE-SOURCE-1: the run', () => {
+  it('should pass when everything answers and agrees', async () => {
+    const { results, failed, warned } = await run();
+    expect(failed).toEqual([]);
+    expect(warned).toEqual([]);
+    // 5 current + 5 past + 3 rates × 2 servers + the website's figures
+    expect(results).toHaveLength(17);
+  });
+
+  it('should fail when the current-rate address closes, and still check the rest', async () => {
+    const w = world();
+    w.override = (url) => (url === POOLS_URL ? new Response('', { status: 402 }) : undefined);
+    const { failed, results } = await run(w);
+    expect(failed).toEqual(['DeFiLlama current rates: answered 402']);
+    expect(results.some((r) => r.what === 'DeFiLlama website figures' && r.level === 'OK')).toBe(
+      true
+    );
+  });
+
+  it('should fail for each past-rate address that closes', async () => {
+    const w = world();
+    w.override = (url) => (url.includes('/chart/') ? new Response('', { status: 410 }) : undefined);
+    expect((await run(w)).failed).toHaveLength(5);
+  });
+
+  it('should fail when an address answers with something else than data', async () => {
+    const w = world();
+    w.override = (url) =>
+      url === POOLS_URL || url === PROTOCOLS_URL
+        ? new Response(JSON.stringify({ message: 'moved to the paid API' }))
+        : undefined;
+    expect((await run(w)).failed).toEqual([
+      'DeFiLlama current rates: unexpected shape',
+      'DeFiLlama website figures: unexpected shape',
+    ]);
+  });
+
+  it('should fail when the website figures come back without the figures', async () => {
+    for (const protocols of [[], [{ slug: 'aave-v3', tvl: null }], [{ slug: 'other', tvl: 1 }]]) {
+      const w = world();
+      w.protocols = protocols;
+      expect((await run(w)).failed).toEqual(['DeFiLlama website figures: unexpected shape']);
+    }
+  });
+
+  it('should fail on a closing notice while the address still works', async () => {
+    const w = world();
+    w.override = (url) =>
+      url === POOLS_URL
+        ? new Response(JSON.stringify({ data: w.pools }), {
+            headers: { sunset: 'Fri, 01 Jan 2027 00:00:00 GMT' },
+          })
+        : undefined;
+    expect((await run(w)).failed).toEqual([
+      'Closing notice from yields.llama.fi: Fri, 01 Jan 2027 00:00:00 GMT',
+    ]);
+  });
+
+  it('should fail when a leg disappears or its value is impossible', async () => {
+    const w = world();
+    const pools = w.pools as Pool[];
+    pools[4].symbol = 'JITO';
+    pools[3].apy = 5140;
+    expect((await run(w)).failed).toEqual([
+      'sanctumInf current rate: implausible value',
+      'jito current rate: no matching entry',
+    ]);
+  });
+
+  it('should fail when DeFiLlama and the contract drift apart', async () => {
+    const w = world();
+    (w.pools as Pool[])[0].apyBase = 4.1;
+    const { failed } = await run(w);
+    expect(failed).toHaveLength(2); // once per server
+    expect(failed[0]).toMatch(/^skySsr against its contract .*0\.300 points apart, limit 0\.25$/);
+  });
+
+  it('should not ring for one lost request', async () => {
+    const w = world();
+    w.override = (url, attempt) =>
+      attempt === 1 && !RPC_URLS.includes(url) ? new Response('', { status: 503 }) : undefined;
+    const { failed, warned } = await run(w);
+    expect([...failed, ...warned]).toEqual([]);
+  });
+
+  it('should warn for one public server down, and fail when both are', async () => {
+    const w = world();
+    w.override = (url) => (url === RPC_URLS[0] ? new Response('', { status: 429 }) : undefined);
+    const one = await run(w);
+    expect(one.failed).toEqual([]);
+    expect(one.warned).toEqual(['Contracts via arbitrum-one-rpc.publicnode.com: answered 429']);
+
+    w.override = (url) => (RPC_URLS.includes(url) ? new Response('', { status: 429 }) : undefined);
+    expect((await run(w)).failed).toEqual([
+      'Contracts: no public server answered: the second source is down',
+    ]);
+  });
+
+  it('should refuse a server on another network, and an impossible contract rate', async () => {
+    const other = world();
+    other.chainId = '0x1';
+    expect((await run(other)).warned[0]).toMatch(/the server is on another network$/);
+    const zero = world();
+    zero.sky = 10n ** 27n; // a growth factor of exactly 1: no interest at all
+    expect((await run(zero)).warned[0]).toMatch(/skySsr: implausible rate$/);
+  });
+
+  it('should never print a rate', async () => {
+    const w = world();
+    const text = report((await run(w)).results);
+    for (const p of w.pools as Pool[]) expect(text).not.toContain(String(p.apy));
+    expect(text).not.toMatch(/2\.99|1\.96|3\.80/);
+  });
+});
+
+describe('RATE-SOURCE-1: the workflow', () => {
+  const root = resolve(__dirname, '../../../../..');
+  const workflow = readFileSync(
+    resolve(root, '.github/workflows/practice-rate-sources.yml'),
+    'utf8'
+  );
+
+  it('should run this check every day, read-only and without a secret', () => {
+    expect(workflow).toMatch(/- cron: '\d+ \d+ \* \* \*'/);
+    expect(workflow).toMatch(/run: node apps\/sandbox\/scripts\/rate-sources\/check\.mjs$/m);
+    expect(workflow).toMatch(/permissions:\n {2}contents: read\n\n/);
+    expect(workflow).not.toMatch(/secrets\.|continue-on-error|pull_request/);
+  });
+});
