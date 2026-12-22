@@ -259,18 +259,27 @@ export async function collectProvider(
   for (const t of tickers)
     for (const name of fundNames(t).slice(1)) asks.push({ t, name, older: true });
   const funds = new Map(
-    tickers.map((t) => [t, { answers: [], candidates: [], problems: [], unknown: null }])
+    tickers.map((t) => [
+      t,
+      { answers: [], candidates: [], problems: [], unknown: null, unread: false },
+    ])
   );
   let cutShort = false;
+  /** A name whose answer is not known: the collection is incomplete, whatever else it holds. */
+  const markUnread = (t) => {
+    funds.get(t).unread = true;
+    cutShort = true;
+  };
   const clock = () => (now ? now() : new Date()).getTime();
   for (const [i, { t, name, older }] of asks.entries()) {
     const fund = funds.get(t);
     // A time budget (MP-5): past it, no new request starts, so the step's timeout never kills a
     // run half-written. The funds not asked are listed; the window stays ineligible.
     if (deadlineMs !== undefined && clock() >= deadlineMs) {
-      for (const rest of asks.slice(i))
+      for (const rest of asks.slice(i)) {
         funds.get(rest.t).problems.push({ kind: 'deadline', ticker: rest.t });
-      cutShort = true;
+        markUnread(rest.t);
+      }
       break;
     }
     if (i > 0) await pace(p.paceMs);
@@ -280,6 +289,7 @@ export async function collectProvider(
       fund.answers.push(res.evidence);
       fund.candidates.push(...c.candidates);
       fund.problems.push(...c.problems);
+      if (c.problems.some((x) => x.kind === 'bad-payload')) markUnread(t);
     } catch (err) {
       // A stop (401/403/429) or a storage failure ends the collection. Any other
       // failure loses only this fund: the funds already collected keep their
@@ -288,14 +298,15 @@ export async function collectProvider(
       if (err instanceof ProviderStopped) {
         if (!older) throw err;
         // every fund has been asked by now: no further request, and what was collected stays
+        // the names after this one are not asked either
+        for (const rest of asks.slice(i)) markUnread(rest.t);
         fund.problems.push({ kind: 'stopped', ticker: t });
-        cutShort = true;
         break;
       }
       if (UNKNOWN_NAME.includes(err.status)) fund.unknown = err;
       else {
         fund.problems.push({ kind: 'request-failed', ticker: t, message: err.message });
-        cutShort = true;
+        markUnread(t);
       }
     }
   }
@@ -305,7 +316,12 @@ export async function collectProvider(
   const ev = [];
   const groups = [];
   for (const [t, fund] of funds) {
-    const n = collect(fund.candidates);
+    // A zero may be a placeholder. When another name of the fund could not be read, nothing can
+    // say so, and the day stays pending until a pull reads every name.
+    const doubtful = fund.unread && fundNames(t).length > 1;
+    const n = collect(
+      fund.candidates.map((c) => (doubtful && c.netFlowUsd === 0 ? { ...c, netFlowUsd: null } : c))
+    );
     problems.push(...fund.problems, ...n.problems);
     if (n.rows.length === 0 && fund.problems.length === 0) {
       problems.push(

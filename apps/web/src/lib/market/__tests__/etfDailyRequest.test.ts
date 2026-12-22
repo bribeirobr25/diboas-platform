@@ -493,6 +493,24 @@ describe('a fund that changed its ticker', () => {
     }
   });
 
+  it('should not count a zero while another name of the fund could not be read', async () => {
+    const zero = { [DAY]: 0 };
+    const cases: [Record<string, Reply>, { deadlineMs?: number }?][] = [
+      [{ TBIT: 500, ARKB: zero }],
+      [{ TBIT: 'refused', ARKB: zero }],
+      [{ TBIT: zero, ARKB: 429 }],
+      [{ TBIT: zero }, { deadlineMs: 1_000 }],
+    ];
+    for (const [byName, options] of cases)
+      expect((await run(byName, options)).figures).toEqual({ [DAY]: null });
+    // an unknown name hides nothing, and a fund with one name is not in doubt
+    expect((await run({ TBIT: zero, ARKB: 404 })).figures).toEqual({ [DAY]: 0 });
+    const other = await run({ IBIT: zero, ARKB: 500 }, { tickers: ['IBIT', 'ARKB'] });
+    expect(other.out.rows).toContainEqual(
+      expect.objectContaining({ ticker: 'IBIT', netFlowUsd: 0 })
+    );
+  });
+
   it('should join two answers whose rows carry the same name', async () => {
     const r = await run({ TBIT: { [DAY]: null }, ARKB: { [DAY]: 5 } }, { rowName: 'TBIT' });
     expect(r.figures).toEqual({ [DAY]: 5 });
@@ -516,7 +534,10 @@ describe('a fund that changed its ticker', () => {
       expect(outage.kinds).toEqual(['request-failed']);
       expect(outage.out.incomplete).toBe(true); // never green: days may be missing
     }
-    expect((await run({ TBIT: 'refused' })).kinds).toEqual(['bad-payload']);
+    const refused = await run({ TBIT: 'refused' });
+    expect(refused.figures).toEqual({ [DAY]: 1 });
+    expect(refused.kinds).toEqual(['bad-payload']);
+    expect(refused.out.incomplete).toBe(true);
   });
 
   it('should be incomplete, with a reason, when no name gives a row', async () => {
