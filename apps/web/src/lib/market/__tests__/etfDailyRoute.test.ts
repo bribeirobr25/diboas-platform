@@ -18,6 +18,8 @@ import {
 } from '../../../../scripts/market-refresh/etf-daily/calendar.mjs';
 import {
   ETF_UNIVERSE,
+  fundId,
+  fundNames,
   requiredFunds,
 } from '../../../../scripts/market-refresh/etf-daily/universe.mjs';
 import {
@@ -151,6 +153,105 @@ describe('universe — explicit, versioned, membership by date', () => {
     expect(requiredFunds('2026-04-07')).not.toContain('MSBT');
     expect(requiredFunds('2026-04-08')).toContain('MSBT');
     expect(requiredFunds('2026-10-16')).toHaveLength(12);
+  });
+
+  it('should keep one permanent id for a renamed fund, on both sides of the change', () => {
+    expect(fundId('TBIT')).toBe('ARKB');
+    expect(fundId('ARKB')).toBe('ARKB');
+    expect(fundId('IBIT')).toBe('IBIT');
+    expect(fundNames('ARKB')).toEqual(['TBIT', 'ARKB']); // newest first
+    expect(fundNames('IBIT')).toEqual(['IBIT']);
+    for (const day of ['2026-12-11', '2026-12-14', '2026-12-21', '2027-01-15']) {
+      expect(requiredFunds(day)).toContain('ARKB');
+      expect(requiredFunds(day)).not.toContain('TBIT');
+      expect(requiredFunds(day)).toHaveLength(12);
+    }
+  });
+
+  it('should record the rename as a new version with its date', () => {
+    expect(ETF_UNIVERSE.version).toBe('2026-12-22.1');
+    expect(ETF_UNIVERSE.changes.at(-1)).toMatchObject({
+      version: ETF_UNIVERSE.version,
+      effectiveFrom: '2026-12-14',
+    });
+  });
+
+  it('should give no name to two funds', () => {
+    const names = ETF_UNIVERSE.funds.flatMap((f) => fundNames(f.ticker));
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
+
+describe('normalisation — a fund that changed its ticker', () => {
+  const day = (funds: { ticker: string; netFlowUsdM: number | null }[]) =>
+    normalizeCryptoEtf({ days: [{ date: '2026-12-21', funds }] });
+  const row = (observation: string, netFlowUsd: number | null, issue: string | null = null) => [
+    { session: '2026-12-21', ticker: 'ARKB', observation, netFlowUsd, issue },
+  ];
+
+  it('should store either name, or both with the same figure, as the one fund', () => {
+    const old = { ticker: 'ARKB', netFlowUsdM: 2 };
+    const renamed = { ticker: 'TBIT', netFlowUsdM: 2 };
+    for (const funds of [[old], [renamed], [old, renamed]]) {
+      const out = day(funds);
+      expect(out.rows).toEqual(row('value', 2_000_000));
+      expect(out.problems).toEqual([]);
+    }
+  });
+
+  it('should call two different figures contradictory, a zero included', () => {
+    for (const other of [3, 0]) {
+      const out = day([
+        { ticker: 'ARKB', netFlowUsdM: other },
+        { ticker: 'TBIT', netFlowUsdM: 2 },
+      ]);
+      expect(out.rows).toEqual(row('invalid', null, 'contradictory'));
+    }
+  });
+
+  it('should let the figure stand when the other name is listed empty, in either order', () => {
+    const empty = (ticker: string) => ({ ticker, netFlowUsdM: null });
+    expect(day([empty('ARKB'), { ticker: 'TBIT', netFlowUsdM: 2 }]).rows).toEqual(
+      row('value', 2_000_000)
+    );
+    expect(day([{ ticker: 'ARKB', netFlowUsdM: 2 }, empty('TBIT')]).rows).toEqual(
+      row('value', 2_000_000)
+    );
+    expect(day([empty('ARKB'), empty('TBIT')]).rows).toEqual(row('pending', null));
+  });
+
+  it('should join a day the provider lists twice, once per name', () => {
+    const out = normalizeCryptoEtf({
+      days: [
+        { date: '2026-12-21', funds: [{ ticker: 'TBIT', netFlowUsdM: null }] },
+        { date: '2026-12-21', funds: [{ ticker: 'ARKB', netFlowUsdM: 2 }] },
+      ],
+    });
+    expect(out.rows).toEqual(row('value', 2_000_000));
+  });
+
+  it('should keep an empty and a figure under the SAME name contradictory', () => {
+    const out = day([
+      { ticker: 'TBIT', netFlowUsdM: null },
+      { ticker: 'TBIT', netFlowUsdM: 2 },
+    ]);
+    expect(out.rows).toEqual(row('invalid', null, 'contradictory'));
+  });
+
+  it('should accept a SoSoValue row under either name, and still refuse another fund', () => {
+    const out = normalizeSosoValue('ARKB', {
+      code: 0,
+      data: [
+        { date: '2026-12-21', ticker: 'TBIT', net_inflow: 5 },
+        { date: '2026-12-18', ticker: 'ARKB', net_inflow: 6 },
+        { date: '2026-12-17', ticker: 'IBIT', net_inflow: 7 },
+      ],
+    });
+    expect(out.rows.map((r) => [r.session, r.ticker, r.netFlowUsd, r.issue])).toEqual([
+      ['2026-12-21', 'ARKB', 5, null],
+      ['2026-12-18', 'ARKB', 6, null],
+      ['2026-12-17', 'ARKB', null, 'wrong-ticker'],
+    ]);
   });
 });
 

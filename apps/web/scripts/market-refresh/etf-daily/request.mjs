@@ -218,7 +218,10 @@ export async function fetchProviderJson({
       await retry(new Error(`${provider}: HTTP ${res.status}`));
       continue;
     }
-    if (res.status !== 200) throw new Error(`${provider}: HTTP ${res.status}`);
+    if (res.status !== 200) {
+      // the status travels with the error: a 4xx is how a provider says it does not know a name
+      throw Object.assign(new Error(`${provider}: HTTP ${res.status}`), { status: res.status });
+    }
     try {
       return { json: JSON.parse(body), evidence: row };
     } catch {

@@ -30,6 +30,7 @@
 import { EvidenceStorageError, ProviderStopped, fetchProviderJson } from './request.mjs';
 import { isCovered, isRealDay, isSession } from './calendar.mjs';
 import { ISO_DAY_PATTERN, TICKER_PATTERN, isValidFlowUsd } from './formats.mjs';
+import { fundId, fundNames } from './universe.mjs';
 
 export const ETF_PROVIDERS = Object.freeze({
   cryptoetf: Object.freeze({
@@ -62,6 +63,13 @@ export const ETF_PROVIDERS = Object.freeze({
  * non-finite value, a contradictory duplicate, a row naming another fund).
  * Only rows with no usable session or fund, or a day that is not a session,
  * are left out, and they are reported in `problems`.
+ *
+ * A candidate may carry the `name` its provider used and `from`, the number of the answer it came
+ * in. A renamed fund can be listed under two names (universe.mjs): an empty row under one name
+ * then says nothing against a figure under the other. Two different figures in ONE answer are
+ * contradictory; in two answers the first one stands (the newer name, the one a provider keeps
+ * up to date) and the difference is reported.
+ * `from[i]` of the result is the answer `rows[i]` came in.
  */
 function collect(candidates) {
   const problems = [];
@@ -104,25 +112,39 @@ function collect(candidates) {
       row = { ...base, observation: 'value', netFlowUsd: c.netFlowUsd, issue: null };
     }
     const key = `${c.session}|${c.ticker}`;
-    const prior = byKey.get(key);
-    if (!prior) {
-      byKey.set(key, row);
+    const kept = byKey.get(key);
+    if (!kept) {
+      byKey.set(key, { row, name: c.name, from: c.from });
       continue;
+    }
+    const prior = kept.row;
+    if (c.name !== kept.name) {
+      if (row.observation === 'pending') continue;
+      if (prior.observation === 'pending') {
+        byKey.set(key, { row, name: c.name, from: c.from });
+        continue;
+      }
     }
     const same =
       prior.observation === row.observation &&
       prior.netFlowUsd === row.netFlowUsd &&
       prior.issue === row.issue;
     if (same) continue; // an identical repeat says nothing new
+    if (c.from !== kept.from) {
+      problems.push({ kind: 'names-differ', ...base });
+      continue; // the answer under the newer name, asked first, stands
+    }
     problems.push({ kind: 'duplicate-conflict', ...base });
-    byKey.set(key, { ...base, observation: 'invalid', netFlowUsd: null, issue: 'contradictory' });
+    kept.row = { ...base, observation: 'invalid', netFlowUsd: null, issue: 'contradictory' };
   }
-  return { rows: [...byKey.values()], problems };
+  const all = [...byKey.values()];
+  return { rows: all.map((k) => k.row), problems, from: all.map((k) => k.from) };
 }
 
 /**
  * CryptoETF `/flows/btc/funds`: { days: [{ date, funds: [{ ticker, netFlowUsdM }] }] }.
- * A missing or null `netFlowUsdM` is pending, not zero.
+ * A missing or null `netFlowUsdM` is pending, not zero. A renamed fund is stored under its
+ * permanent id (universe.mjs).
  */
 export function normalizeCryptoEtf(payload) {
   if (!payload || !Array.isArray(payload.days)) {
@@ -134,43 +156,51 @@ export function normalizeCryptoEtf(payload) {
       const m = f?.netFlowUsdM;
       candidates.push({
         session: day?.date,
-        ticker: f?.ticker,
+        ticker: fundId(f?.ticker),
+        name: f?.ticker,
         netFlowUsd:
           m === null || m === undefined ? null : typeof m === 'number' ? Math.round(m * 1e6) : NaN,
       });
     }
   }
-  return collect(candidates);
+  const { rows, problems } = collect(candidates);
+  return { rows, problems };
 }
 
 /**
  * SoSoValue `/etfs/{ticker}/history`: { code, data: [{ date, ticker, net_inflow }] }.
- * `code` must be 0; a row's own ticker must be the one requested.
+ * `code` must be 0; a row's own ticker must be a name of the fund requested. Rows carry the
+ * fund's permanent id.
  */
 export function normalizeSosoValue(ticker, payload) {
+  const { candidates, problems } = sosoCandidates(ticker, payload);
+  const out = collect(candidates);
+  return { rows: out.rows, problems: [...problems, ...out.problems] };
+}
+
+function sosoCandidates(ticker, payload, from = 0) {
   if (!payload || payload.code !== 0 || !Array.isArray(payload.data)) {
-    return { rows: [], problems: [{ kind: 'bad-payload', ticker }] };
+    return { candidates: [], problems: [{ kind: 'bad-payload', ticker }] };
   }
   const problems = [];
   const candidates = [];
   for (const r of payload.data) {
-    if (r?.ticker !== ticker) {
+    const base = { session: r?.date, ticker, name: r?.ticker, from };
+    if (fundId(r?.ticker) !== ticker) {
       // The response for `ticker` contains a row naming another fund: an
       // invalid observation for the requested fund on that day, not a skip.
       problems.push({ kind: 'wrong-ticker', session: r?.date, ticker: r?.ticker });
-      candidates.push({ session: r?.date, ticker, netFlowUsd: null, issue: 'wrong-ticker' });
+      candidates.push({ ...base, netFlowUsd: null, issue: 'wrong-ticker' });
       continue;
     }
     const v = r.net_inflow;
     candidates.push({
-      session: r.date,
-      ticker,
+      ...base,
       netFlowUsd:
         v === null || v === undefined ? null : typeof v === 'number' ? Math.round(v) : NaN,
     });
   }
-  const out = collect(candidates);
-  return { rows: out.rows, problems: [...problems, ...out.problems] };
+  return { candidates, problems };
 }
 
 /**
@@ -183,9 +213,9 @@ export function normalizeSosoValue(ticker, payload) {
  *   tickers: string[], fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>,
  *   now?: () => Date, deadlineMs?: number}} options — `now` stamps each attempt's retrieval
  *   time (tests inject it); past `deadlineMs` no new SoSoValue request starts. The result's
- *   `incomplete` is true when a fund got no response (SoSoValue answers one per fund).
+ *   `incomplete` is true when a fund of `tickers` gave no row.
  * @returns {Promise<{rows: object[], problems: object[], evidence: object[],
- *   groups: {evidence: object, rows: object[]}[]}>}
+ *   groups: {evidence: object, rows: object[]}[], incomplete?: boolean}>}
  *   `groups` pairs each response's manifest row with the rows normalised from
  *   THAT response, so a ledger row can carry its own response's attempt id,
  *   hash and retrieval time (MP-5, 2026-12-03). `rows` and `evidence` are the
@@ -211,10 +241,17 @@ export async function collectProvider(
       ...(now ? { now } : {}),
     });
   const pace = sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  // counted in funds, never in requests or answers: an empty answer is no record of a fund
+  const lacksAFund = (rows) => tickers.some((t) => !rows.some((r) => r.ticker === t));
   if (p.id === 'cryptoetf') {
     const { json, evidence: ev } = await request('/flows/btc/funds');
     const n = normalizeCryptoEtf(json);
-    return { ...n, evidence: [ev], groups: [{ evidence: ev, rows: n.rows }] };
+    return {
+      ...n,
+      evidence: [ev],
+      groups: [{ evidence: ev, rows: n.rows }],
+      incomplete: lacksAFund(n.rows),
+    };
   }
   const rows = [];
   const problems = [];
@@ -229,22 +266,53 @@ export async function collectProvider(
       return { rows, problems, evidence: ev, groups, incomplete: true };
     }
     if (i > 0) await pace(p.paceMs);
-    let res;
-    try {
-      res = await request(`/etfs/${encodeURIComponent(t)}/history`);
-    } catch (err) {
-      // A stop (401/403/429) or a storage failure ends the collection. Any other
-      // failure loses only this fund: the funds already collected keep their
-      // rows, and this one is simply absent (so its window stays ineligible).
-      if (err instanceof ProviderStopped || err instanceof EvidenceStorageError) throw err;
-      problems.push({ kind: 'request-failed', ticker: t, message: err.message });
-      continue;
+    // A renamed fund is asked for under each of its names, newest first: a provider may hold the
+    // days before the change under the old name only. The answers are joined day by day, and each
+    // row keeps the evidence of the answer it came in.
+    const answers = [];
+    const heard = []; // what the answers and failures said, reported below
+    const candidates = [];
+    let failure = null;
+    let outOfTime = false;
+    for (const [j, name] of fundNames(t).entries()) {
+      if (j > 0) {
+        outOfTime = deadlineMs !== undefined && clock() >= deadlineMs;
+        if (outOfTime) break;
+        await pace(p.paceMs);
+      }
+      try {
+        const res = await request(`/etfs/${encodeURIComponent(name)}/history`);
+        const c = sosoCandidates(t, res.json, answers.length);
+        answers.push(res.evidence);
+        candidates.push(...c.candidates);
+        heard.push(...c.problems);
+      } catch (err) {
+        // A stop (401/403/429) or a storage failure ends the collection. Any other
+        // failure loses only this fund: the funds already collected keep their
+        // rows, and this one is simply absent (so its window stays ineligible).
+        if (err instanceof ProviderStopped || err instanceof EvidenceStorageError) throw err;
+        // a 4xx is a name the provider does not know: a failure only if no other name gives a row
+        if (!(err.status >= 400 && err.status < 500)) {
+          heard.push({ kind: 'request-failed', ticker: t, message: err.message });
+        } else failure = err;
+      }
     }
-    const n = normalizeSosoValue(t, res.json);
+    const n = collect(candidates);
+    problems.push(...heard, ...n.problems);
+    if (outOfTime) problems.push({ kind: 'deadline', ticker: t });
+    else if (n.rows.length === 0 && heard.length === 0) {
+      problems.push(
+        failure
+          ? { kind: 'request-failed', ticker: t, message: failure.message }
+          : { kind: 'no-rows', ticker: t }
+      );
+    }
     rows.push(...n.rows);
-    problems.push(...n.problems);
-    ev.push(res.evidence);
-    groups.push({ evidence: res.evidence, rows: n.rows });
+    for (const [k, evidenceRow] of answers.entries()) {
+      ev.push(evidenceRow);
+      const own = n.rows.filter((_, r) => n.from[r] === k);
+      if (own.length > 0) groups.push({ evidence: evidenceRow, rows: own });
+    }
   }
-  return { rows, problems, evidence: ev, groups, incomplete: groups.length < tickers.length };
+  return { rows, problems, evidence: ev, groups, incomplete: lacksAFund(rows) };
 }
