@@ -274,6 +274,8 @@ jobs:
 
       - name: Say what ETF-01 reads
         id: etf
+        # `bash` adds pipefail: if this step dies, a review week must not lose its warning.
+        shell: bash
         run: node apps/web/scripts/market-refresh/etf-note.mjs | tee -a "$GITHUB_OUTPUT"
 
       - name: Publish the Money Tools series from the store

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * etf-note.mjs: what the refresh PR says about ETF-01 (plan MP-12), read from the computed run.
- * Prints step outputs (`hold`, `note`) for the weekly workflow; never fails the run.
+ * Prints step outputs (`hold`, `note`) for the weekly workflow, and stops the run when it cannot read it.
  *
- *   node etf-note.mjs >> "$GITHUB_OUTPUT"
+ *   node etf-note.mjs | tee -a "$GITHUB_OUTPUT"   (under `shell: bash`, for pipefail)
  *
  * `hold` is true when the summary asked for a person to look first (damaged data, a calendar that
  * does not cover the week, or two sources that disagree): the PR is then titled and labelled so.
