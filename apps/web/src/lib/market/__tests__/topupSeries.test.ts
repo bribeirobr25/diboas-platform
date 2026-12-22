@@ -152,7 +152,7 @@ describe('TOPUP-1 wiring', () => {
   const collect = WREPO('market-data-collect.yml');
 
   it('should call the collection workflow before the refresh, only on the schedule from main', () => {
-    const job = weekly.slice(weekly.indexOf('\n  topup:'), weekly.indexOf('\n  refresh:'));
+    const job = weekly.slice(weekly.indexOf('\n  topup:'), weekly.indexOf('\n  etf:'));
     expect(job).toMatch(/uses: \.\/\.github\/workflows\/market-data-collect\.yml/);
     expect(job).toMatch(/topup: true/);
     // only on the schedule (decision A-5): never a rehearsal, never a manual dispatch; the whole
@@ -164,7 +164,7 @@ describe('TOPUP-1 wiring', () => {
   });
 
   it('should refresh whatever the top-up concludes (fail-open) and say so in the PR', () => {
-    expect(weekly).toMatch(/needs: \[decide, topup\]/);
+    expect(weekly).toMatch(/needs: \[decide, topup, etf\]/);
     expect(weekly).toMatch(
       /if: \$\{\{ !cancelled\(\) && needs\.decide\.outputs\.run == 'true' \}\}/
     );

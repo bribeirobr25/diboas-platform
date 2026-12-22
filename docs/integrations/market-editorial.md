@@ -438,6 +438,14 @@ Before the Tuesday refresh reads the store, a **top-up** job collects the series
 - **stopped before reporting**: read the top-up job's log; the store was read as it stood;
 - **skipped**: a rehearsal, a run from a branch, or the repository variable `MARKET_TOPUP` is `off` (the kill switch: set it to `off` to stop the top-up without a code change).
 
+### The ETF summary was not written before the refresh (plan MP-12 A2)
+
+Before it reads the store, the refresh asks for the week's ETF summary. It never stops the refresh. The PR's **Weekly ETF summary** section says what happened:
+
+- **a new one was written**, or **the one already in the store stands**: nothing to do; the ETF-01 line of the PR says what was read;
+- **the request failed**: read the `etf` job's log. The store was read as it stood, so ETF-01 may have no reading this week. If it waits behind another ETF collection, cancel that one: each can take up to 30 minutes;
+- **did not ask**: a rehearsal, a run from a branch, or the repository variable `MARKET_ETF_CALL` is `off` (the kill switch).
+
 ### The Saturday collection did not run (COLLECT-WATCH-1)
 
 A watchdog runs on **Sunday at 23:00 UTC** and fails when no scheduled store collection started since Saturday 00:00 UTC (GitHub drops or delays scheduled runs). The remedy is in its log: a person dispatches **Market data collection** from `main` in the Actions tab (CC never dispatches a collection), then checks that the next refresh reads the new store commit.

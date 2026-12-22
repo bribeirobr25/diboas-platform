@@ -63,7 +63,7 @@ const step = (name: string) => {
   return s!;
 };
 const CRONS = WF.on.schedule.map((s) => s.cron);
-// the weekly refresh's own schedule (it calls this workflow from MP-12)
+// the weekly refresh's own schedule (its `etf` job calls this workflow, plan MP-12 A2)
 const REFRESH_CRONS = (
   yaml.load(
     fs.readFileSync(path.join(REPO, '.github/workflows/market-refresh-weekly.yml'), 'utf8')
@@ -668,6 +668,11 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
     const r = etfCollectWatch({ runs: weekendOnly, now: WEDNESDAY_NIGHT });
     expect(r.ok).toBe(false);
     expect(r.reason).toMatch(/no final or fallback run/);
+    // true even when the refresh's own call wrote one: it says where to look, never "no summary"
+    expect(r.reason).toMatch(
+      /no scheduled run wrote .* see the "Weekly ETF summary" line of its PR/
+    );
+    expect(r.reason).not.toMatch(/this week has no summary/);
     expect(r.reason).toMatch(/nothing is dispatched/);
   });
 
@@ -701,7 +706,7 @@ describe('COLLECT-WATCH-1: the ETF collection ran this week (plan MP-5 §3.5)', 
         now: WEDNESDAY_NIGHT,
       }).ok
     ).toBe(false);
-    // a run the weekly refresh called counts only from MP-12: today every ETF run is scheduled
+    // only scheduled runs count: the weekly refresh's own call is listed under the refresh
     expect(
       etfCollectWatch({
         runs: [base, run('2026-12-15T14:00:00Z', ETF_SUMMARY_SLOTS[0], 'success', 'push')],

@@ -2,7 +2,7 @@
 #
 # Pulls the two providers' daily per-fund flows of the US spot-Bitcoin ETFs a few times each
 # weekend into the PRIVATE store bribeirobr25/diboas-analytics under `market/etf/` only, and
-# once a week writes an aggregate-only summary that the weekly refresh will read from MP-12.
+# once a week writes an aggregate-only summary, which the weekly refresh reads (plan MP-12).
 # Plan: diboas-docs `lanes/market/plans/MARKET_MP5_ETF_WEEKLY_COLLECTION_PLAN_2026-12-03.md`.
 #
 # PUBLIC LOG: this repository's Actions logs are public. Steps print counts, statuses and fixed
@@ -11,7 +11,7 @@
 # step's env only; the store's writer token (environment `market-data`, main only) appears in
 # the clone and commit steps only. The collector never runs git.
 # NO MANUAL TRIGGER: CC never dispatches a collection (decision A-5); store writes happen only
-# on schedule from main, or from the weekly refresh's call once MP-12 adds it.
+# on schedule from main, or from the weekly refresh's scheduled call (its `etf` job).
 
 name: Market ETF collection
 # A called run carries its CALLER's github context (its schedule too), so the input decides first.
@@ -21,7 +21,8 @@ on:
   schedule:
     # Slots (UTC), plan 5.1122 §2.2: F is scheduled before the weekly refresh (Tuesday 02:07);
     # GitHub starts both hours late. Re-set from the first two weekends' ledger in a follow-up
-    # PR (MP-5 §2.3); MP-12 replaces F and F'. These strings must match the mode `case` below
+    # PR (MP-5 §2.3). F and F' stay as the backup of the refresh's own call (plan MP-12 A2).
+    # These strings must match the mode `case` below
     # and ETF_SUMMARY_SLOTS (collect-watch.mjs); etfCollectWorkflow.test.ts checks all three.
     - cron: '41 22 * * 6' # P1 pull, Saturday night (after the providers' Saturday evening calculation)
     - cron: '11 0 * * 1' # P2 pull, Monday 00:11
@@ -64,6 +65,9 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    # Fail-open for the weekly refresh's call only: its failure is told in the refresh PR and never
+    # marks the weekly run failed. A scheduled collection still fails visibly.
+    continue-on-error: ${{ inputs.mode != '' }}
     # The pull is bounded at about 11 min (its 9-min budget, step limit 13); the rest is git.
     timeout-minutes: 30
     # One ETF run at a time; the store collection has its own group and never writes market/etf/.

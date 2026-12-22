@@ -60,7 +60,8 @@ export const ETF_SUMMARY_SLOTS = ['17 1 * * 2', '17 1 * * 3'];
 /**
  * Did this week's ETF collection run? (plan MP-5 §3.5, COLLECT-WATCH-1's ETF job, Wednesday
  * night.) It catches what the collection's own health check cannot see: the runs themselves
- * dropped, or cancelled in the concurrency queue. A run that started counts, as for the store
+ * dropped, or cancelled in the concurrency queue. It lists scheduled runs only: the weekly
+ * refresh's own call (its `etf` job) belongs to the refresh's run and is told in its PR. A run that started counts, as for the store
  * collection: its own failure is visible on its own run.
  *
  * @param {{ runs: { createdAt: string, event?: string, displayTitle?: string,
@@ -85,12 +86,12 @@ export function etfCollectWatch({ runs, now }) {
   if (!started.length)
     return {
       ok: false,
-      reason: `no ETF collection ran since ${new Date(saturday).toISOString()}: GitHub most likely dropped this weekend's runs. CC reports it to the founder; nothing is dispatched (decision A-5), and this week's ETF reading is whatever a summary says, or absent.`,
+      reason: `no ETF collection ran since ${new Date(saturday).toISOString()}: GitHub most likely dropped this weekend's runs. CC reports it to the founder; nothing is dispatched (decision A-5), and this week's ETF reading is whatever the refresh's own request found in the store, or absent.`,
     };
   if (!summaryRun)
     return {
       ok: false,
-      reason: `ETF collection: ${started.length} run(s) since Saturday, but no final or fallback run since ${new Date(tuesday).toISOString()}, so this week has no summary. CC reports it to the founder; nothing is dispatched (decision A-5).`,
+      reason: `ETF collection: ${started.length} run(s) since Saturday, but no final or fallback run since ${new Date(tuesday).toISOString()}, so no scheduled run wrote this week's summary. The weekly refresh asks for one itself: see the "Weekly ETF summary" line of its PR. CC reports it to the founder; nothing is dispatched (decision A-5).`,
     };
   return {
     ok: true,
