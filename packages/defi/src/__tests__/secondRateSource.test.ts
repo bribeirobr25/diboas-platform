@@ -131,9 +131,16 @@ afterEach(() => {
 describe('the contracts, read from real recorded answers', () => {
   it('should give the three rates, on the same basis as DeFiLlama', async () => {
     const m = await load();
-    const { impl, calls } = world({});
+    const { impl: answers, calls } = world({});
+    const inits: (RequestInit | undefined)[] = [];
+    const impl = ((url: string, init?: RequestInit) => {
+      inits.push(init);
+      return answers(url, init);
+    }) as typeof fetch;
     const got = await new m.ArbitrumContractRates(impl).observeCurrent(THREE, 1000);
     const rate = (id: ProtocolId) => (got.get(id) as { apyPercent: number }).apyPercent;
+    for (const id of THREE) expect(got.get(id)).toMatchObject({ chain: 'Arbitrum', tvlUsd: null });
+    expect(inits.every((i) => i?.redirect === 'error')).toBe(true);
     expect(rate('aaveV3')).toBeCloseTo(3.0418, 3); // simple
     expect(rate('compoundV3')).toBeCloseTo(1.9695, 4); // simple; DeFiLlama said 1.96949
     expect(rate('skySsr')).toBeCloseTo(3.8, 6); // compounded; DeFiLlama said 3.8
@@ -208,6 +215,15 @@ describe('a wrong answer is refused, never served', () => {
       else expect(got.get(leg), leg).toMatchObject({ protocolId: leg });
     }
     expect(m.sourceHealth('arbitrum').lastOutcome).toBe(refused === EVERY ? 'FAILURE' : 'SUCCESS');
+  });
+
+  it('should accept a server 9 minutes behind', async () => {
+    const m = await load();
+    const { impl } = world({
+      first: { ...RECORDED, block: { timestamp: hexTime(NOW - 540_000) } },
+    });
+    const got = await new m.ArbitrumContractRates(impl).observeCurrent(THREE, 1000);
+    expect(got.get('aaveV3')).toMatchObject({ protocolId: 'aaveV3' });
   });
 
   it('should accept a Sky rate 13 days old: it changes only when Sky votes', async () => {
@@ -302,6 +318,11 @@ describe('the order: DeFiLlama, then the contracts, then the reference values', 
       ['compoundV3', 'arbitrum'],
       ['skySsr', 'defillama'],
     ]);
+    expect(m.evidenceEvents().map((e) => [e.leg, e.source, e.outcome])).toEqual([
+      ['aaveV3', 'defillama', 'SERVED_PRIMARY'],
+      ['compoundV3', 'arbitrum', 'SERVED_PRIMARY'],
+      ['skySsr', 'defillama', 'SERVED_PRIMARY'],
+    ]);
   });
 
   it('should replace a DeFiLlama rate outside the limits with the contract, not the reference', async () => {
@@ -338,6 +359,61 @@ describe('the order: DeFiLlama, then the contracts, then the reference values', 
     const m = await load();
     const apys = await provider(m, world({}).impl).getCurrentApys(['jupiterJlp', 'skySsr']);
     expect(said(apys)).toEqual({ jupiterJlp: 'fixture', skySsr: 'arbitrum' });
+  });
+});
+
+describe('the real time limits', () => {
+  const recorder = (source: 'defillama' | 'arbitrum', takes: number, got: number[]) => ({
+    source,
+    observeCurrent: async (_: readonly ProtocolId[], timeoutMs: number) => {
+      got.push(timeoutMs);
+      vi.setSystemTime(Date.now() + takes);
+      return new Map();
+    },
+  });
+
+  it('should give DeFiLlama 5 of the 8 seconds, and the contracts only what is left', async () => {
+    const m = await load();
+    const got: number[] = [];
+    const sources = [recorder('defillama', 4_800, got), recorder('arbitrum', 0, got)] as const;
+    const none = { getCurrentApys: vi.fn(), getApyHistory: vi.fn() };
+    await new m.MultiSourceApyProvider(sources, none).getCurrentApys(THREE);
+    expect(got).toEqual([5_000, 3_200]);
+    expect(m.FIRST_SOURCE_WAIT_MS).toBe(5_000);
+  });
+
+  it('should let one read of both servers end within what DeFiLlama leaves', async () => {
+    const m = await load();
+    expect(m.CONTRACT_READ_LIMIT_MS).toBeLessThan(8_000 - m.FIRST_SOURCE_WAIT_MS);
+    expect(m.CONTRACT_READ_LIMIT_MS).toBeGreaterThanOrEqual(2_000);
+  });
+
+  it('should hold a caller to its own limit, whatever the shared read still does', async () => {
+    vi.useRealTimers();
+    const m = await load();
+    const reader = new m.ArbitrumContractRates(world({ first: 'hang' }).impl, undefined, 1500);
+    const started = performance.now();
+    const got = await reader.observeCurrent(THREE, 100);
+    expect(performance.now() - started).toBeLessThan(600);
+    expect(got.get('skySsr')).toBe('FETCH_FAILED');
+  });
+
+  it("should hold Compound's second call to the same limit", async () => {
+    vi.useRealTimers();
+    const m = await load();
+    const now = { '0xb4c7ec78': `0x${w(BigInt(Math.floor(Date.now() / 1000)))}` };
+    const w2 = world({ first: { ...RECORDED, ...now } });
+    const impl = ((url: string, init: RequestInit) =>
+      String(init.body).includes('0xd955759d')
+        ? new Promise((_, no) =>
+            init.signal?.addEventListener('abort', () => no(new Error('late')))
+          )
+        : w2.impl(url, init)) as unknown as typeof fetch;
+    const started = performance.now();
+    const got = await new m.ArbitrumContractRates(impl, undefined, 400).observeCurrent(THREE, 3000);
+    expect(performance.now() - started).toBeLessThan(1500);
+    expect(got.get('compoundV3')).toBe('FETCH_FAILED');
+    expect(got.get('skySsr')).toMatchObject({ protocolId: 'skySsr' });
   });
 });
 
@@ -401,6 +477,15 @@ describe('one shared limit, a cache, and a short memory of failures', () => {
     expect(past).not.toBeNull();
     expect(said(await p.getCurrentApys(['aaveV3']))).toEqual({ aaveV3: 'defillama' });
     expect(w2.asked(LLAMA)).toBe(1);
+  });
+
+  it('should let past rates try again at once after a failure', async () => {
+    const m = await load();
+    const w2 = world({});
+    const p = provider(m, w2.impl);
+    await p.getCurrentApys(THREE);
+    await p.getApyHistory('aaveV3', 30);
+    expect(w2.asked(LLAMA)).toBe(2);
   });
 
   it('should still reach the contracts when a past-rates request is already waiting', async () => {

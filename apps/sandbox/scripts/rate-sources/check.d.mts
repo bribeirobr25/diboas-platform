@@ -16,6 +16,8 @@ export const PROTOCOLS_URL: string;
 export const RPC_URLS: string[];
 export const MIN_HISTORY_DAYS: number;
 export const APP_TIMEOUT_MS: number;
+export const APP_CURRENT_WAIT_MS: number;
+export const SKY_MAX_DAYS: number;
 export const LEGS: Record<'skySsr' | 'aaveV3' | 'compoundV3' | 'sanctumInf' | 'jito', RateLeg>;
 export const toPercent: Record<'skySsr' | 'aaveV3' | 'compoundV3', (raw: bigint) => number>;
 export function pickPool(pools: readonly unknown[], leg: RateLeg): { apy: number } | null;

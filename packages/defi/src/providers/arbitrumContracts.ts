@@ -65,11 +65,11 @@ const supplyRateAt = (utilization: bigint) =>
  * age at which the app treats any value as missing, an unrenewed rate is not used; the daily
  * check `rate-sources/check.mjs` warns four days earlier.
  */
-const MAX_SKY_AGE_MS = 14 * 86_400_000;
+export const MAX_SKY_AGE_MS = 14 * 86_400_000;
 /** A server further behind than this would give an old rate as a new one. */
 const MAX_BLOCK_AGE_MS = 10 * 60_000;
 /** One read of all three rates, both servers included. Shorter than what DeFiLlama leaves. */
-const READ_LIMIT_MS = 2_500;
+export const CONTRACT_READ_LIMIT_MS = 2_500;
 
 type ContractLeg = 'aaveV3' | 'compoundV3' | 'skySsr';
 const LEGS: readonly ContractLeg[] = ['aaveV3', 'compoundV3', 'skySsr'];
@@ -110,7 +110,7 @@ export class ArbitrumContractRates implements CurrentRateSource {
   constructor(
     private readonly fetchImpl: typeof fetch = fetch,
     private readonly alsoDisabled?: ReadonlySet<string>,
-    private readonly readLimitMs: number = READ_LIMIT_MS
+    private readonly readLimitMs: number = CONTRACT_READ_LIMIT_MS
   ) {}
 
   async observeCurrent(

@@ -21,6 +21,8 @@ function jsonFetch(body: unknown): typeof fetch {
 }
 
 describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
+  afterEach(() => void vi.useRealTimers());
+
   it('should degrade to fixture APYs with an honest fixture stamp when the network fails', async () => {
     const provider = new DefiLlamaApyProvider(failingFetch);
     const apys = await provider.getCurrentApys(['skySsr', 'jito']);
@@ -54,7 +56,6 @@ describe('DefiLlamaApyProvider (fail-open contract, Principle 7)', () => {
     expect(aave.stamp.source).toBe('defillama');
     expect(aave.apyPercent).toBe(5.4);
     expect(aave.chain).toBe('Arbitrum');
-    vi.useRealTimers();
   });
 
   it('should produce a flat fixture-stamped history series when the chart endpoint fails', async () => {

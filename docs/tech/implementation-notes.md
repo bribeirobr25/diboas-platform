@@ -671,12 +671,12 @@ pinned by a test that was watched failing.
   again for a minute, rate by rate, except by the past-rates path. A server more than ten minutes behind is refused. Each source has its own switch; past rates still
   have one source. The contract rate keeps DeFiLlama's meaning (Aave and Compound simple, Sky compounded)
   and is the base rate, without rewards. Sky's rate is relayed to Arbitrum: after 14 days without an update
-  the app does not use it, and the daily check (`RATE-SOURCE-1`) warns at 10. The screen names every live
+  the app does not use it, and the daily check (`RATE-SOURCE-1`) warns at 10 and fails at 14. The screen names every live
   source. **Never go back to a build older than the one that introduced the id `arbitrum`** (#1107): its
   open tabs refuse the whole market answer.
 - **Unit tests never reach the network.** The market route tests fake the upstreams at
-  `fetch` with `src/test/marketUpstream.ts` (DeFiLlama/CoinGecko wire shapes; an unknown URL
-  answers 404), so the route, the factory and the adapters still run for real. Before
+  `fetch` with `src/test/marketUpstream.ts` (DeFiLlama, CoinGecko and Arbitrum contract
+  answers; an unknown URL answers 404 and fails the test), so the route, the factory and the adapters still run for real. Before
   `5.578` they sent 11 live requests per run.
 - **Provider attribution follows the value, never the provider (Product/Brand + Legal rulings
   2026-09-22).** "Data provided by CoinGecko" renders, unlocalized and linked, once per coherent

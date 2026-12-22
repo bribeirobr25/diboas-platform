@@ -25,8 +25,12 @@ export * from './rateAvailability';
 export * from './methodology';
 export * from './fixtures';
 export { DefiLlamaApyProvider, POOL_MATCHERS, matchPool } from './providers/defillama';
-export { ArbitrumContractRates, ARBITRUM_SERVERS } from './providers/arbitrumContracts';
-export { MultiSourceApyProvider } from './providers/currentRates';
+export {
+  ArbitrumContractRates,
+  ARBITRUM_SERVERS,
+  MAX_SKY_AGE_MS,
+} from './providers/arbitrumContracts';
+export { FIRST_SOURCE_WAIT_MS, MultiSourceApyProvider } from './providers/currentRates';
 export { CoinGeckoPriceProvider, COINGECKO_IDS } from './providers/coingecko';
 /**
  * ⚑ EXACTLY WHAT CROSSES THE PACKAGE BOUNDARY, AND NOTHING ELSE.

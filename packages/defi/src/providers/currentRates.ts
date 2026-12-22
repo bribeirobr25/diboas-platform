@@ -67,8 +67,10 @@ export async function serveCurrentRates(
   return served;
 }
 
-/** The first source gets this much of the time limit, so the next one always has some left. */
+/** A source gets this much of the time left, so the next one always has some. */
 const FIRST_SOURCE_SHARE = 0.625;
+/** How long a visitor waits for DeFiLlama's current rates before the contracts are asked. */
+export const FIRST_SOURCE_WAIT_MS = PROVIDER_FETCH_TIMEOUT_MS * FIRST_SOURCE_SHARE;
 /** What could not be read is not asked for again for this long. */
 export const RETRY_FAILED_SOURCE_MS = 60_000;
 

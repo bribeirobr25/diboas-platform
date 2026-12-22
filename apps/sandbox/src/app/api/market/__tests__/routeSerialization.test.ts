@@ -66,10 +66,10 @@ async function runCase(env: Record<string, string>, mode: Mode) {
 }
 
 afterEach(() => {
-  expect(unknownUpstreams).toEqual([]);
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  expect(unknownUpstreams.splice(0)).toEqual([]);
 });
 
 const ENABLED = {
@@ -132,6 +132,19 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
     }
   );
 
+  it('should say once, without rates, which source serves each rate when that changes', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await runCase({ ...ENABLED, MARKET_SOURCES_DISABLED: 'defillama' }, 'answer');
+    const { GET } = await import('../route');
+    const { NextRequest } = await import('next/server');
+    await GET(new NextRequest('http://localhost/api/market?currency=USD'));
+    const lines = info.mock.calls.filter(([m]) => String(m).includes('market rate sources'));
+    info.mockRestore();
+    expect(lines).toHaveLength(1);
+    expect(lines[0][1]).toMatchObject({ sources: expect.stringContaining('skySsr:arbitrum') });
+    expect(JSON.stringify(lines[0])).not.toMatch(/3\.8|apyPercent/);
+  });
+
   it('fallback: upstream failing, documented fallback stamps, both responses accepted', async () => {
     const r = await runCase(ENABLED, 'fail');
     expect([r.mStatus, r.hStatus]).toEqual([200, 200]);
@@ -157,6 +170,12 @@ describe('the browser-side checks accept what the real routes serialize (5.353)'
     expect(r.hBody.priceHistories.length).toBeGreaterThan(0);
     expect(marketResponseIssue(r.mBody, 'USD')).toBeNull();
     expect(historyResponseIssue(r.hBody)).toBeNull();
+  });
+
+  it('should serve no reference rate when the reference values are switched off too', async () => {
+    const r = await runCase({ ...ENABLED, MARKET_SOURCES_DISABLED: 'fixture' }, 'fail');
+    expect(r.calls.length).toBeGreaterThan(0);
+    expect(r.mBody.apys).toEqual([]);
   });
 
   it('should still refuse the same bytes for a currency that was not asked for', async () => {
