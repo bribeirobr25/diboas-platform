@@ -428,7 +428,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
             <StateViewSections viewSlug={view.slug} signalGroups={signals.signal_groups} t={t} />
           ) : null}
 
-          {view.grammar === 'scored' && signals && signals.signal_groups.length > 0 ? (
+          {view.grammar === 'scored' && (signals?.signal_groups.length || regime) ? (
             <SectionErrorBoundary
               sectionId="market-signals"
               sectionType="dashboard"
@@ -443,13 +443,15 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                 </div>
                 {/* The rows render their own disclosure (M3.5); the grid takes no label props
                       (the unused ones were removed in C2-S G1). */}
-                <SignalCardsGrid
-                  groups={groupsInReadingOrder(signals.signal_groups)}
-                  unavailableLabel={freshnessLabels.UNAVAILABLE}
-                  signalContent={
-                    etfWeek ? { 'ETF-01': <EtfWeekChart chart={etfWeek} /> } : undefined
-                  }
-                />
+                {signals?.signal_groups.length ? (
+                  <SignalCardsGrid
+                    groups={groupsInReadingOrder(signals.signal_groups)}
+                    unavailableLabel={freshnessLabels.UNAVAILABLE}
+                    signalContent={
+                      etfWeek ? { 'ETF-01': <EtfWeekChart chart={etfWeek} /> } : undefined
+                    }
+                  />
+                ) : null}
                 {/* The analyst memo, unchanged, behind a native <details> (no JS needed). Its measure
                       belongs to CalmSummary (52ch): no className here (5.373). */}
                 {regime ? (

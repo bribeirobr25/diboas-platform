@@ -100,6 +100,8 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     const memo = c.querySelector('details[data-market-event="market_memo_opened"]');
     expect(isBefore(step(c, 'life'), groups)).toBe(true);
     expect(isBefore(groups, memo)).toBe(true);
+    const order = [...c.querySelectorAll('[data-market-event="market_signal_group_opened"]')];
+    expect(order.at(-1)?.getAttribute('data-market-value')).toBe('institutional_demand');
     expect(c.querySelectorAll('details details')).toHaveLength(0);
   });
 
@@ -121,6 +123,8 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     const links = cards.map((card) => card.querySelector('a')?.textContent ?? '');
     expect(new Set(links).size).toBe(2);
     for (const text of links) expect(text.length).toBeLessThan(60);
+    const [date, line] = [c.querySelector('time'), c.querySelector('[class*="standfirst"]')];
+    expect(isBefore(date, line)).toBe(true);
   });
 
   it('should give each page its own name', async () => {
@@ -193,9 +197,10 @@ describe('MARKET-ORDER-1: other weeks', () => {
     cleanup();
     expect((await show('bitcoin', 'en', noRegime)).textContent).toContain(outage);
     cleanup();
-    expect((await show('bitcoin', 'en', noSignals)).textContent).toContain(
-      'Some data sources are delayed'
-    );
+    const partial = await show('bitcoin', 'en', noSignals);
+    expect(partial.textContent).toContain('Some data sources are delayed');
+    // The memo comes with the score, not with the measures.
+    expect(partial.querySelector('[data-market-event="market_memo_opened"]')).not.toBeNull();
   });
 });
 
