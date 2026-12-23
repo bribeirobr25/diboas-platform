@@ -74,7 +74,7 @@ const SOURCE_DISPOSITIONS: Record<EvidenceSourceId, SourceDisposition> = {
   defillama: {
     state: 'ACTIVE',
     because:
-      'Current Practice use (unauthenticated reference reads, 6 h cadence, not persisted) is the use in place when the provider-safety architecture was ratified 2026-09-22. This declaration RECORDS that status; it does not grant it. A narrowing by Legal is applied by editing this entry — which is the point of the entry existing.',
+      'Current Practice use (unauthenticated reference reads, 6 h cadence, not persisted at that time) is the use in place when the provider-safety architecture was ratified 2026-09-22. This declaration RECORDS that status; it does not grant it. A narrowing by Legal is applied by editing this entry — which is the point of the entry existing.',
   },
   coingecko: {
     state: 'ACTIVE',
@@ -84,7 +84,7 @@ const SOURCE_DISPOSITIONS: Record<EvidenceSourceId, SourceDisposition> = {
   arbitrum: {
     state: 'ACTIVE',
     because:
-      'Public contract state, read without an account or key from public servers, under the same 6 h cadence and not persisted. Reading free public sources for Practice is authorized (recorded privately); storing them is a separate decision, see sourcePersistenceRights.ts.',
+      'Public contract state, read without an account or key from public servers, under the same 6 h cadence. Reading free public sources for Practice is authorized (recorded privately); what may be stored is declared in sourcePersistenceRights.ts.',
   },
   fixture: {
     state: 'ACTIVE',

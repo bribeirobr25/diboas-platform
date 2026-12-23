@@ -9,7 +9,8 @@
  * (`practice-rate-sources.yml`); a failed run emails the owner.
  *
  * It accepts the same answers as the app, and compares DeFiLlama with the protocols' own
- * contracts (the app's second source). It uses the app's selection rules, copied here because
+ * contracts (the app's second source). It also sees when Practice stops saving its own copy of
+ * past rates: while DeFiLlama answers, nothing else would show that. It uses the app's selection rules, copied here because
  * the workflow installs nothing; `rateSourceCheck.test.ts` fails when the copy drifts.
  *
  * ⚑ It prints DIFFERENCES, never the rates: run logs of this repository are public and
@@ -24,6 +25,8 @@ import { pathToFileURL } from 'node:url';
 export const POOLS_URL = 'https://yields.llama.fi/pools';
 export const CHART_URL = 'https://yields.llama.fi/chart/';
 export const PROTOCOLS_URL = 'https://api.llama.fi/protocols';
+/** The newest day Practice's own copy of past rates holds, per rate and source. Dates only. */
+export const STORED_DAYS_URL = 'https://app.diboas.com/api/market/rate-history';
 /** Public Arbitrum servers without a key, in the order the app asks them. */
 export const RPC_URLS = ['https://arbitrum-one-rpc.publicnode.com', 'https://arb1.arbitrum.io/rpc'];
 const ARBITRUM_CHAIN_ID = 42161;
@@ -119,6 +122,27 @@ export function historyProblem(body, now, needsBase = false) {
   if (gap !== -1) return `not one point a day around ${recent[gap].timestamp.slice(0, 10)}`;
   const age = Math.floor((now - days.at(-1)) / DAY_MS);
   return age > MAX_HISTORY_AGE_DAYS ? `last point is ${age} days old` : null;
+}
+
+/**
+ * What is wrong with Practice's own copy of past rates, or `null`. The job writes once a day at
+ * 23:15 UTC: a contract rate must be there for yesterday, or that day is lost. DeFiLlama's value
+ * may be a day older, because its answer can lag and its next one repairs the past.
+ */
+export function storedDaysProblem(body, now) {
+  if (!Array.isArray(body?.newest)) return 'unexpected shape';
+  const problems = [];
+  for (const id of Object.keys(LEGS).filter((leg) => 'limit' in LEGS[leg]))
+    for (const [source, daysBack] of [
+      ['arbitrum', 1],
+      ['defillama', 2],
+    ]) {
+      const due = new Date(now - daysBack * DAY_MS).toISOString().slice(0, 10);
+      const row = body.newest.find((r) => r?.protocolId === id && r.source === source);
+      if (typeof row?.day !== 'string') problems.push(`${id} from ${source}: nothing stored`);
+      else if (row.day < due) problems.push(`${id} from ${source}: newest day ${row.day}`);
+    }
+  return problems.length > 0 ? problems.join('; ') : null;
 }
 
 const POOL = '0x794a61358D6845594F94dc1DB02A252b5b4814aD'; // Aave v3 pool
@@ -286,6 +310,12 @@ export async function checkRateSources(io) {
       if (!Array.isArray(body) || !body.some((p) => p?.slug === 'aave-v3' && isNumber(p.tvl)))
         throw new Error('unexpected shape');
       add('OK', 'DeFiLlama website figures', 'answers');
+    }),
+    step("Practice's own copy of past rates", 'FAIL', async () => {
+      const { json } = await readJson(io, STORED_DAYS_URL);
+      const problem = storedDaysProblem(json, io.now());
+      if (problem) throw new Error(problem);
+      add('OK', "Practice's own copy of past rates", 'saved yesterday');
     }),
   ]);
   if (servers.every((s) => s === null))

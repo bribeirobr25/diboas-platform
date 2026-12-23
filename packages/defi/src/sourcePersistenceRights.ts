@@ -12,10 +12,10 @@
  * owner named — so widening it is a data change made by whoever actually holds
  * the authority, not a refactor.
  *
- * **No source's effective state changes here.** The fixture lane persists as
- * before; the two providers do not, and flipping either is a Legal/Founder
- * decision (an explicit review trigger, recorded privately). Engineering
- * declares the shape; it does not grant the right.
+ * **The evidence store stays as it was:** the fixture lane persists, no provider does.
+ * Since 2026-12-23 (`5.1135`) the daily rates of two sources may be kept in their own table,
+ * by the founder's decision. Widening either is a Legal/Founder decision (an explicit review
+ * trigger, recorded privately). Engineering declares the shape; it does not grant the right.
  */
 
 import type { EvidenceSourceId } from './types';
@@ -29,6 +29,15 @@ export interface PersistenceRight {
    * longer Product requirement.
    */
   readonly permittedCeilingDays: number | null;
+  /**
+   * May this source's DAILY RATES be kept in Practice's own copy (`rate_history`, `5.1135`)?
+   * Separate from `mayPersistNormalized`, which opens the evidence store: that stays shut.
+   * The basis is stated because no legal clearance exists or is claimed.
+   */
+  readonly rateHistory: {
+    readonly basis: 'FOUNDER_RISK_ACCEPTANCE';
+    readonly legalClearance: false;
+  } | null;
   /** Who decides, and on what basis. */
   readonly because: string;
 }
@@ -37,25 +46,30 @@ const PERSISTENCE_RIGHTS: Record<EvidenceSourceId, PersistenceRight> = {
   fixture: {
     mayPersistNormalized: true,
     permittedCeilingDays: null,
+    rateHistory: null,
     because:
       'diBoaS-authored reference values. No third-party rights attach, so nothing external constrains storage or retention; the applicable limits are our own purpose-bounding and privacy obligations.',
   },
   coingecko: {
     mayPersistNormalized: false,
     permittedCeilingDays: null,
+    rateHistory: null,
     because:
       'Not persisted: the per-source persistence decision (LC-LIC-01, recorded privately) has not opened this source. Opening it is a Legal/Founder decision, not an Engineering one.',
   },
   defillama: {
     mayPersistNormalized: false,
     permittedCeilingDays: null,
-    because: 'As coingecko: not opened by the per-source persistence decision (LC-LIC-01).',
+    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: false },
+    because:
+      'As coingecko for the evidence store (LC-LIC-01). Its daily rates may be kept two years for the past-rates reads of the app (founder, 2026-12-23, recorded privately); no public redistribution.',
   },
   arbitrum: {
     mayPersistNormalized: false,
     permittedCeilingDays: null,
+    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: false },
     because:
-      'Not persisted: no decision covers storing rates read from the contracts in Practice. Opening it is a Founder decision.',
+      'Public contract state. Its daily rates may be kept two years for the past-rates reads of the app (founder, 2026-12-23, recorded privately); the evidence store stays shut.',
   },
 };
 
@@ -66,4 +80,9 @@ export function persistenceRightFor(source: EvidenceSourceId): PersistenceRight 
 /** May normalized evidence from this source be stored at rest? Fail-closed by declaration. */
 export function mayPersistNormalized(source: EvidenceSourceId): boolean {
   return PERSISTENCE_RIGHTS[source].mayPersistNormalized;
+}
+
+/** May this source's daily rates be kept in Practice's own copy of past rates? */
+export function mayKeepRateHistory(source: EvidenceSourceId): boolean {
+  return PERSISTENCE_RIGHTS[source].rateHistory !== null;
 }

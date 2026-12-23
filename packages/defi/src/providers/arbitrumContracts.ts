@@ -71,8 +71,9 @@ const MAX_BLOCK_AGE_MS = 10 * 60_000;
 /** One read of all three rates, both servers included. Shorter than what DeFiLlama leaves. */
 export const CONTRACT_READ_LIMIT_MS = 2_500;
 
-type ContractLeg = 'aaveV3' | 'compoundV3' | 'skySsr';
-const LEGS: readonly ContractLeg[] = ['aaveV3', 'compoundV3', 'skySsr'];
+export type ContractLeg = 'aaveV3' | 'compoundV3' | 'skySsr';
+/** The rates that can be read from their own contracts. */
+export const CONTRACT_LEGS: readonly ContractLeg[] = ['aaveV3', 'compoundV3', 'skySsr'];
 interface ContractRate {
   readonly percent: number;
   /** When the source itself recorded the value, where it says so. */
@@ -118,7 +119,7 @@ export class ArbitrumContractRates implements CurrentRateSource {
     timeoutMs: number
   ): Promise<Map<ProtocolId, RateObservation>> {
     const answer = new Map<ProtocolId, RateObservation>();
-    const legs = LEGS.filter((leg) => protocolIds.includes(leg));
+    const legs = CONTRACT_LEGS.filter((leg) => protocolIds.includes(leg));
     if (legs.length === 0 || !permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled))
       return answer;
 
@@ -158,6 +159,14 @@ export class ArbitrumContractRates implements CurrentRateSource {
     return answer;
   }
 
+  /**
+   * The rates read NOW, for our own copy (`5.1135`, batch 3): never from the cache, so `readAt`
+   * says which day a rate belongs to. A rate that cannot be read is absent.
+   */
+  async readNow(): Promise<ContractRates> {
+    return permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled) ? this.readAll() : {};
+  }
+
   /** Ask the servers in turn until every rate is known. Never throws. */
   private async readAll(): Promise<ContractRates> {
     const deadline = Date.now() + this.readLimitMs;
@@ -171,10 +180,10 @@ export class ArbitrumContractRates implements CurrentRateSource {
       } catch {
         /* This server is of no use now; the next one is asked. */
       }
-      if (LEGS.every((leg) => rates[leg])) break;
+      if (CONTRACT_LEGS.every((leg) => rates[leg])) break;
     }
     /* Recorded after the values were accepted, not after the request succeeded. */
-    recordSourceOutcome(SOURCE, LEGS.some((leg) => rates[leg]) ? 'SUCCESS' : 'FAILURE');
+    recordSourceOutcome(SOURCE, CONTRACT_LEGS.some((leg) => rates[leg]) ? 'SUCCESS' : 'FAILURE');
     return rates;
   }
 

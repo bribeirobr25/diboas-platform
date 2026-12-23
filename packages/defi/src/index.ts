@@ -28,7 +28,9 @@ export { DefiLlamaApyProvider, POOL_MATCHERS, matchPool } from './providers/defi
 export {
   ArbitrumContractRates,
   ARBITRUM_SERVERS,
+  CONTRACT_LEGS,
   MAX_SKY_AGE_MS,
+  type ContractLeg,
 } from './providers/arbitrumContracts';
 export { FIRST_SOURCE_WAIT_MS, MultiSourceApyProvider } from './providers/currentRates';
 export { CoinGeckoPriceProvider, COINGECKO_IDS } from './providers/coingecko';
@@ -53,10 +55,10 @@ export { isSourceUsable } from './providerDisposition';
 /**
  * Block D · the persistable lane is a DECLARED RIGHT, and `apps/sandbox`'s
  * ingestion eligibility is its one consumer outside this package. Only the
- * predicate crosses — the rights table and its rationale stay internal, the
+ * predicates cross — the rights table and its rationale stay internal, the
  * same discipline the provider-safety modules follow.
  */
-export { mayPersistNormalized } from './sourcePersistenceRights';
+export { mayKeepRateHistory, mayPersistNormalized } from './sourcePersistenceRights';
 /**
  * `5.444` · the catalogue's evidence question. `apps/sandbox`'s rate blend is its
  * consumer outside this package; the requirement TYPE and the resolver stay internal,

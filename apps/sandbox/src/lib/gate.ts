@@ -80,7 +80,7 @@ export function isGateConfigured(): boolean {
  * right-length one, so the password's length was measurable. Both sides are hashed to
  * fixed-size digests first, then compared in constant time.
  */
-function timingSafeEqualStr(a: string, b: string): boolean {
+export function timingSafeEqualStr(a: string, b: string): boolean {
   const da = crypto.createHash('sha256').update(a, 'utf8').digest();
   const db = crypto.createHash('sha256').update(b, 'utf8').digest();
   return crypto.timingSafeEqual(da, db);
