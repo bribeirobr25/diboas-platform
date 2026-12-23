@@ -38,7 +38,7 @@
     "@diboas/test-support": "workspace:*",
     "@electric-sql/pglite": "^0.6.1",
     "@formatjs/icu-messageformat-parser": "2.9.4",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
     "@storybook/nextjs": "^10.6.7",
