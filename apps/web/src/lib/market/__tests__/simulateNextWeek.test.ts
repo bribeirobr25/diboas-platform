@@ -1,11 +1,9 @@
 /**
  * The next-week simulator's clock, arguments and lock (register 5.1094, plan v2 §2.7).
  *
- * The simulator placed next week's ETF data at the ledger's last anchor plus a week, while the
- * weekly run uses the most recent Friday on or before its own clock. With real refused weeks above
- * the ledger (2026-11-20 and 11-27) it re-played 11-20, and scenario E went red on a correct
- * pipeline. These tests hold the one shared Friday rule, the scenario anchor built on it, the
- * argument check, and the lock that makes a killed run visible and undoable.
+ * The simulator once placed next week's ETF data by its own rule and went red on a correct pipeline.
+ * These tests hold the one shared week rule, the scenario weeks built on it, the argument check, and
+ * the lock that makes a killed run visible and undoable.
  *
  * Lives OUTSIDE `src/lib/market-data` and `src/lib/analytics-sdk` (the weekly workflow's blocking
  * step): it checks code, never this week's data, so it runs in every PR's CI and not in the
@@ -19,12 +17,13 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stripComments } from '@diboas/test-support';
-import { toEtfWeekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
-import { etfSnapshotAnchor } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
+import {
+  expectedReference,
+  toEtfWeekly,
+} from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
 import {
   MONTHLY_PRICES_PATH,
   REPO_ROOT,
@@ -53,8 +52,7 @@ import {
 
 const SCRIPTS = path.resolve(__dirname, '../../../../scripts/market-refresh');
 const SIMULATOR = path.join(SCRIPTS, 'simulate-next-week.mjs');
-const RUN = path.join(SCRIPTS, 'run.mjs');
-const ETF_FLOWS = path.join(SCRIPTS, 'lib/etf-flows.mjs');
+const ETF_WEEKLY = path.join(SCRIPTS, 'lib/etf-weekly.mjs');
 const KEYS = ['A', 'B', 'C', 'E', 'F', 'H', 'I', 'J', 'G', 'D'];
 /** Every child here is bounded well inside its test's own limit (the 5.741 rule). */
 const CHILD_MS = 25_000;
@@ -68,16 +66,16 @@ const NO_NETWORK = [
 ].join('\n');
 const NO_NETWORK_IMPORT = `data:text/javascript,${encodeURIComponent(NO_NETWORK)}`;
 
-/** One week, Monday 2026-11-30 to Sunday 2026-12-06, and the Friday each day belongs to. */
+/** Eight instants from Monday 2026-11-30, and the week a run then must have (its Friday). */
 const WEEK: Array<[string, string]> = [
-  ['2026-11-30T12:00:00Z', '2026-11-27'],
-  ['2026-12-01T12:00:00Z', '2026-11-27'],
+  ['2026-11-30T23:59:59.999Z', '2026-11-20'],
+  ['2026-12-01T00:00:00Z', '2026-11-27'],
   ['2026-12-02T02:52:00Z', '2026-11-27'],
-  ['2026-12-03T23:59:59.999Z', '2026-11-27'],
-  ['2026-12-04T00:00:00Z', '2026-12-04'],
-  ['2026-12-04T23:59:59.999Z', '2026-12-04'],
-  ['2026-12-05T06:00:00Z', '2026-12-04'],
-  ['2026-12-06T18:00:00Z', '2026-12-04'],
+  ['2026-12-04T23:59:59.999Z', '2026-11-27'],
+  ['2026-12-05T06:00:00Z', '2026-11-27'],
+  ['2026-12-07T23:59:59.999Z', '2026-11-27'],
+  ['2026-12-08T00:00:00Z', '2026-12-04'],
+  ['2027-01-01T09:00:00Z', '2026-12-25'],
 ];
 
 /** The body of a top-level function, comments stripped. */
@@ -89,19 +87,9 @@ function functionBody(file: string, name: string): string {
   return src.slice(start, end);
 }
 
-describe('etfSnapshotAnchor: the most recent Friday on or before the clock, in UTC', () => {
-  it.each(WEEK)('should give %s the Friday %s', (now, friday) => {
-    expect(etfSnapshotAnchor(new Date(now))).toBe(friday);
-  });
-
-  it('should cross a month and a year end when the 1st is a Thursday', () => {
-    expect(etfSnapshotAnchor(new Date('2026-10-01T09:00:00Z'))).toBe('2026-09-25');
-    expect(etfSnapshotAnchor(new Date('2026-01-01T09:00:00Z'))).toBe('2025-12-26');
-  });
-
-  it('should throw instead of never ending when the date is invalid', () => {
-    expect(() => etfSnapshotAnchor(new Date('not a date'))).toThrow(TypeError);
-    expect(() => etfSnapshotAnchor('2026-12-04' as unknown as Date)).toThrow(TypeError);
+describe('expectedReference: the week a run must have, in UTC', () => {
+  it.each(WEEK)('should give a run at %s the week to %s', (now, friday) => {
+    expect(expectedReference(Date.parse(now))).toBe(friday);
   });
 
   it(
@@ -109,9 +97,9 @@ describe('etfSnapshotAnchor: the most recent Friday on or before the clock, in U
     () => {
       // getDay in place of getUTCDay passes on a UTC machine: run the week in two zones far from it.
       const code = [
-        `const { etfSnapshotAnchor } = await import(${JSON.stringify(pathToFileURL(ETF_FLOWS).href)});`,
+        `const { expectedReference } = await import(${JSON.stringify(pathToFileURL(ETF_WEEKLY).href)});`,
         `const week = ${JSON.stringify(WEEK.map(([now]) => now))};`,
-        'console.log(JSON.stringify(week.map((n) => etfSnapshotAnchor(new Date(n)))));',
+        'console.log(JSON.stringify(week.map((n) => expectedReference(Date.parse(n)))));',
       ].join('\n');
       for (const tz of ['Pacific/Kiritimati', 'America/Sao_Paulo']) {
         const started = Date.now();
@@ -133,21 +121,6 @@ describe('etfSnapshotAnchor: the most recent Friday on or before the clock, in U
     },
     TEST_MS
   );
-
-  it('should take a Date from another realm and refuse anything that is not a date', () => {
-    expect(etfSnapshotAnchor(vm.runInNewContext('new Date("2026-12-09T02:52:00Z")'))).toBe(
-      '2026-12-04'
-    );
-    expect(() => etfSnapshotAnchor(Date.parse('2026-12-04') as unknown as Date)).toThrow(TypeError);
-  });
-
-  it("should be the weekly run's rule: run.mjs calls it and keeps no Friday arithmetic of its own", () => {
-    const body = functionBody(RUN, 'maybeSnapshotEtfShares');
-    expect(body).toContain('etfSnapshotAnchor(TODAY)');
-    expect(body).not.toMatch(/getUTCDay|getDay\(|%\s*7/);
-    const src = stripComments(fs.readFileSync(RUN, 'utf8'), 'x.js');
-    expect(src).not.toMatch(/while\s*\([^)]*getUTCDay\(\)\s*!==\s*5/);
-  });
 });
 
 describe('the ETF week a scenario finds in the store', () => {
@@ -329,13 +302,12 @@ describe('the lock: a killed run is found, and undone only on --recover', () => 
     const { root, lockFile, io, lock } = repoFixture();
     fs.writeFileSync(path.join(root, 'shared/computed.json'), '{"computed_at":"simulated"}\n');
     fs.writeFileSync(path.join(root, 'published/prices.json'), '{"m":2}\n');
-    fs.writeFileSync(path.join(root, 'shared/etf-snapshot-attempts.jsonl'), '{}\n');
     fs.writeFileSync(path.join(root, 'shared/.signals.json.4242.tmp'), 'half');
     const res = recoverFromLock({ ...io, lock });
     expect(res).toEqual({
       ok: true,
       rewritten: ['published/prices.json', 'shared/computed.json'],
-      removed: ['shared/.signals.json.4242.tmp', 'shared/etf-snapshot-attempts.jsonl'].sort(),
+      removed: ['shared/.signals.json.4242.tmp'],
     });
     expect(fs.readFileSync(path.join(root, 'shared/computed.json'), 'utf8')).toBe(
       '{"computed_at":"a"}\n'
@@ -398,13 +370,15 @@ describe('the lock: a killed run is found, and undone only on --recover', () => 
   });
 
   it('should name only what a run creates as removable', () => {
-    for (const ok of [
-      'etf-snapshot-attempts.jsonl',
-      '.signals.json.4242.tmp',
-      'computed.json.recover.tmp',
-    ])
+    for (const ok of ['.signals.json.4242.tmp', 'computed.json.recover.tmp'])
       expect(isRunCreated(ok), ok).toBe(true);
-    for (const no of ['new-series.json', '.DS_Store', 'signals.json.tmp', 'notes.txt'])
+    for (const no of [
+      'new-series.json',
+      'new-ledger.jsonl',
+      '.DS_Store',
+      'signals.json.tmp',
+      'notes.txt',
+    ])
       expect(isRunCreated(no), no).toBe(false);
   });
 
@@ -449,7 +423,7 @@ describe('the lock: a killed run is found, and undone only on --recover', () => 
     const rel = (abs: string) => path.relative(REPO_ROOT, abs);
     const shared = rel(SHARED_DIR);
     expect(writableRel(`${shared}/computed.json`)).toBe(true);
-    expect(writableRel(`${shared}/etf-snapshot-attempts.jsonl`)).toBe(true);
+    expect(writableRel(`${shared}/run-archive.jsonl`)).toBe(true);
     expect(writableRel(rel(MONTHLY_PRICES_PATH))).toBe(true);
     expect(writableRel(`${shared}/archive/x.json`)).toBe(false);
     expect(writableRel(`${path.dirname(shared)}/computed.json`)).toBe(false);

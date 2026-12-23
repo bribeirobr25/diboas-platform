@@ -1,5 +1,5 @@
 {
-  "_comment": "P3 Stage-4 signal sentence templates — one per (signal × state) ×4 locales. Slots: {close} {ema20} {sma50} {gapAbs} (absolute % gap, no sign) {rsiCur} {rsiPrev} {stochK} {rsi} {roc12m} {momAbs} {ratio} {ratioEma} {monthName} (anchor month, localized) {positives} {snapshots} {warmupTarget}. Filled from computed.json values by generate.mjs; numbers arrive pre-formatted per locale. Voice: plain words first, the technical name once in parentheses. Plain voice since 5.1133, held by PLAIN-VOICE-1 (templatePlainVoice.test.ts): change a sentence only with its approved text in all four languages. CLO-reviewed as a finite set (founder GO 2026-07-11).",
+  "_comment": "P3 Stage-4 signal sentence templates — one per (signal × state) ×4 locales. Slots: {close} {ema20} {sma50} {gapAbs} (absolute % gap, no sign) {rsiCur} {rsiPrev} {stochK} {rsi} {roc12m} {momAbs} {ratio} {ratioEma} {monthName} (anchor month, localized) {positives}. Filled from computed.json values by generate.mjs; numbers arrive pre-formatted per locale. Voice: plain words first, the technical name once in parentheses. Plain voice since 5.1133, held by PLAIN-VOICE-1 (templatePlainVoice.test.ts): change a sentence only with its approved text in all four languages. CLO-reviewed as a finite set (founder GO 2026-07-11).",
   "BTC-01": {
     "ACTIVE": {
       "en": "Bitcoin closed {monthName} at ${close}, about {gapAbs}% above its average price of the last 20 months (${ema20}, the 20-month EMA), so this adds two points to the score.",
@@ -61,13 +61,13 @@
       "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}, below its 20-week average of {ema20Precise}, with a weak strength reading (RSI) of {rsi}. The score counts a softer dollar as help for riskier assets, so this adds one point.",
       "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}, abaixo da sua média de 20 semanas ({ema20Precise}), com o medidor de força (RSI) fraco, em {rsi}. A nota conta um dólar mais fraco como ajuda para os ativos de mais risco, por isso soma um ponto.",
       "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}, por debajo de su media de 20 semanas ({ema20Precise}), con un indicador de fuerza (RSI) débil, en {rsi}. La puntuación cuenta un dólar más débil como una ayuda para los activos de más riesgo, así que suma un punto.",
-      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem schwachen Kraft-Messwert (RSI) von {rsi}. Der Wert zählt einen schwächeren Dollar als Hilfe für riskantere Anlagen; deshalb bringt das einen Punkt."
+      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem niedrigen Stärkeindikator (RSI) von {rsi}. Der Wert zählt einen schwächeren Dollar als Hilfe für riskantere Anlagen; deshalb bringt das einen Punkt."
     },
     "INACTIVE": {
-      "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. The score counts the dollar as help for riskier assets only when it is below that average and its strength reading is under 50. That is not the case, so this adds nothing.",
-      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. A nota só conta o dólar como ajuda para os ativos de mais risco quando ele está abaixo dessa média e o medidor de força está abaixo de 50. Não é o caso, por isso não soma nada.",
-      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50. No es el caso, así que no suma nada.",
-      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Kraft-Messwert (RSI) bei {rsi}. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht. Das ist nicht der Fall; deshalb bringt das keinen Punkt."
+      "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {averageLevel} and its strength reading (RSI) is {rsi}. The score counts the dollar as help for riskier assets only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met, so it adds nothing to the score.",
+      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {averageLevel} e o medidor de força (RSI) está em {rsi}. A nota só conta o dólar como ajuda para os ativos de mais risco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu, por isso o dólar não soma nada à nota.",
+      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {averageLevel} y su indicador de fuerza (RSI) está en {rsi}. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones, así que el dólar no suma nada a la puntuación.",
+      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt {averageLevel} und sein Stärkeindikator (RSI) bei {rsi}. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt; deshalb bringt das dem Wert keinen Punkt."
     }
   },
   "MAC-02": {
@@ -86,16 +86,16 @@
   },
   "MAC-03": {
     "ACTIVE": {
-      "en": "The total money circulating in the US economy (M2) is {roc12m}% larger than a year ago and did not shrink from the month before, so this adds one point to the score.",
-      "pt-BR": "O total de dinheiro rodando na economia americana (M2) está {roc12m}% maior do que 12 meses atrás e não encolheu em relação ao mês anterior, por isso soma um ponto à nota.",
-      "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un {roc12m}% mayor que hace un año y no se ha reducido respecto al mes anterior, así que suma un punto a la puntuación.",
-      "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um {roc12m}% höher und ist gegenüber dem Vormonat nicht geschrumpft; deshalb bringt das dem Wert einen Punkt."
+      "en": "The total money circulating in the US economy (M2) is {yearLarger} than a year ago and did not shrink from the month before, so this adds one point to the score.",
+      "pt-BR": "O total de dinheiro rodando na economia americana (M2) está {yearLarger} do que 12 meses atrás e não encolheu em relação ao mês anterior, por isso soma um ponto à nota.",
+      "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es {yearLarger} que hace un año y no se ha reducido respecto al mes anterior, así que suma un punto a la puntuación.",
+      "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich {yearLarger} und ist gegenüber dem Vormonat nicht geschrumpft; deshalb bringt das dem Wert einen Punkt."
     },
     "INACTIVE": {
-      "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. The score counts it only when it is up on the year and not down from the month before; that is not the case, so this adds nothing.",
-      "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. A nota só conta esse dinheiro quando ele está maior do que 12 meses atrás e não menor do que no mês anterior; não é o caso, por isso não soma nada.",
-      "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. La puntuación solo lo cuenta cuando es mayor que hace un año y no menor que el mes anterior; no es el caso, así que no suma nada.",
-      "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Der Wert zählt sie nur, wenn sie über dem Vorjahr und nicht unter dem Vormonat liegt; das ist nicht der Fall, deshalb bringt das keinen Punkt."
+      "en": "The total money circulating in the US economy (M2) {yearChange} in a year. The score counts it only when two things are true together: it is larger than a year ago, and it did not shrink from the month before. This time at least one of these conditions is not met, so it adds nothing to the score.",
+      "pt-BR": "O total de dinheiro rodando na economia americana (M2) {yearChange} em 12 meses. A nota só conta esse dinheiro quando duas coisas acontecem juntas: ser maior do que 12 meses atrás e não encolher em relação ao mês anterior. Desta vez, pelo menos uma dessas condições não se cumpriu, por isso esse dinheiro não soma nada à nota.",
+      "es": "El total de dinero que circula en la economía de Estados Unidos (M2) {yearChange}. La puntuación solo lo cuenta cuando se dan dos cosas a la vez: ser mayor que hace un año y no haber bajado respecto al mes anterior. Esta vez no se cumple al menos una de esas condiciones, así que ese dinero no suma nada a la puntuación.",
+      "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), {yearChange}. Der Wert zählt sie nur, wenn zwei Dinge zusammenkommen: Sie ist größer als vor einem Jahr und gegenüber dem Vormonat nicht geschrumpft. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt; deshalb bringt das dem Wert keinen Punkt."
     }
   },
   "ETF-01": {
@@ -103,19 +103,19 @@
       "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in {positives} of the last 4 full weeks, so this adds two points to the score.",
       "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em {positives} das últimas 4 semanas completas, por isso soma dois pontos à nota.",
       "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en {positives} de las últimas 4 semanas completas, así que suma dos puntos a la puntuación.",
-      "de": "In {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter); deshalb bringt das dem Wert zwei Punkte."
+      "de": "In {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse, geschätzt von unserem Datenanbieter); deshalb bringt das dem Wert zwei Punkte."
     },
     "INACTIVE": {
       "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in only {positives} of the last 4 full weeks. It takes at least 3, so this adds nothing to the score.",
       "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em apenas {positives} das últimas 4 semanas completas. São necessárias pelo menos 3, por isso não soma nada à nota.",
       "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en solo {positives} de las últimas 4 semanas completas. Hacen falta al menos 3, así que no suma nada a la puntuación.",
-      "de": "Nur in {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt.",
+      "de": "Nur in {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt.",
       "variants": {
         "none": {
           "en": "In none of the last 4 full weeks did more money go into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider). It takes at least 3, so this adds nothing to the score.",
           "pt-BR": "Em nenhuma das últimas 4 semanas completas entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados). São necessárias pelo menos 3, por isso não soma nada à nota.",
           "es": "En ninguna de las últimas 4 semanas completas entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos). Hacen falta al menos 3, así que no suma nada a la puntuación.",
-          "de": "In keiner der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
+          "de": "In keiner der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
         }
       }
     },
@@ -123,61 +123,61 @@
       "en": "We could not read this week's figures for money going into and out of the big Bitcoin funds (ETF flows), so this measure adds no points. That is a gap in our data, not a sign that money is leaving.",
       "pt-BR": "Não conseguimos ler os números desta semana do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então este medidor não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
       "es": "No hemos podido leer las cifras de esta semana del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
-      "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt.",
+      "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt.",
       "variants": {
         "unread": {
           "en": "We could not read this week's figures for money going into and out of the big Bitcoin funds (ETF flows), so this measure adds no points. That is a gap in our data, not a sign that money is leaving.",
           "pt-BR": "Não conseguimos ler os números desta semana do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então este medidor não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
           "es": "No hemos podido leer las cifras de esta semana del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que este indicador no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
-          "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
+          "de": "Wir konnten die Zahlen dieser Woche zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), nicht lesen, deshalb bringt diese Kennzahl keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
         },
         "unsettled": {
           "en": "The figures for money going into and out of the big Bitcoin funds (ETF flows) are not complete, or are still being corrected, for the last 4 full weeks. We do not use them until they settle, so this measure adds no points this week.",
           "pt-BR": "Os números do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) nas últimas 4 semanas completas não estão completos ou ainda estão sendo corrigidos. Não os usamos até que se estabilizem, então este medidor não soma pontos nesta semana.",
           "es": "Las cifras del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) en las últimas 4 semanas completas no están completas o todavía se están corrigiendo. No las usamos hasta que se estabilicen, así que este indicador no suma puntos esta semana.",
-          "de": "Die Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), sind für die letzten 4 vollen Wochen nicht vollständig oder werden noch korrigiert. Wir verwenden sie erst, wenn sie feststehen; deshalb bringt diese Kennzahl diese Woche keine Punkte."
+          "de": "Die Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), sind für die letzten 4 vollen Wochen nicht vollständig oder werden noch korrigiert. Wir verwenden sie erst, wenn sie feststehen; deshalb bringt diese Kennzahl diese Woche keine Punkte."
         },
         "disagree": {
           "en": "Our two sources for money going into and out of the big Bitcoin funds (ETF flows) give different answers this week. We do not pick one, so this measure adds no points.",
           "pt-BR": "As nossas duas fontes para o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) dão respostas diferentes nesta semana. Não escolhemos uma delas, então este medidor não soma pontos.",
           "es": "Nuestras dos fuentes para el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) dan respuestas distintas esta semana. No elegimos una, así que este indicador no suma puntos.",
-          "de": "Unsere zwei Quellen für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), geben diese Woche unterschiedliche Antworten. Wir wählen keine davon aus, deshalb bringt diese Kennzahl keine Punkte."
+          "de": "Unsere zwei Quellen für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), geben diese Woche unterschiedliche Antworten. Wir wählen keine davon aus, deshalb bringt diese Kennzahl keine Punkte."
         },
         "suspended": {
           "en": "We have paused the measure of money going into and out of the big Bitcoin funds (ETF flows) while we check its data, so it adds no points. That is a gap in our data, not a sign that money is leaving.",
           "pt-BR": "Pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) enquanto conferimos os dados dele, então ele não soma pontos. É uma lacuna nos nossos dados, não um sinal de que o dinheiro está saindo.",
           "es": "Hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos, así que no suma puntos. Es una carencia de nuestros datos, no una señal de que el dinero esté saliendo.",
-          "de": "Wir haben die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), pausiert, während wir ihre Daten prüfen, deshalb bringt sie keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
+          "de": "Wir haben die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), pausiert, während wir ihre Daten prüfen, deshalb bringt sie keine Punkte. Das ist eine Lücke in unseren Daten, kein Zeichen dafür, dass Geld abfließt."
         }
       }
     }
   },
   "REL-01": {
     "ACTIVE": {
-      "en": "Bitcoin measured in gold (the BTC/gold ratio) is at {ratio}, above its 20-week average of {ratioEma}: Bitcoin is doing better than gold, so this adds one point to the score.",
-      "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em {ratio}, acima da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo melhor que o ouro, por isso soma um ponto à nota.",
-      "es": "Bitcoin medido en oro (la ratio BTC/oro) está en {ratio}, por encima de su media de 20 semanas ({ratioEma}): a Bitcoin le va mejor que al oro, así que suma un punto a la puntuación.",
-      "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich besser als Gold; deshalb bringt das dem Wert einen Punkt."
+      "en": "Bitcoin measured in gold (the BTC/gold ratio) is at {ratio}, above its 20-week average of {ratioEma}. Compared with gold, Bitcoin is above its own recent trend, so this adds one point to the score.",
+      "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em {ratio}, acima da sua média de 20 semanas ({ratioEma}). Em relação ao ouro, o Bitcoin está acima da própria tendência recente, por isso soma um ponto à nota.",
+      "es": "Bitcoin medido en oro (la ratio BTC/oro) está en {ratio}, por encima de su media de 20 semanas ({ratioEma}). Frente al oro, Bitcoin está por encima de su propia tendencia reciente, así que suma un punto a la puntuación.",
+      "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}. Gegenüber Gold liegt Bitcoin über seinem eigenen jüngsten Trend; deshalb bringt das dem Wert einen Punkt."
     },
     "INACTIVE": {
-      "en": "Bitcoin measured in gold (the BTC/gold ratio) is at {ratio}, below its 20-week average of {ratioEma}: gold is doing better than Bitcoin, so this adds nothing to the score.",
-      "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}): o ouro está indo melhor que o Bitcoin, por isso não soma nada à nota.",
-      "es": "Bitcoin medido en oro (la ratio BTC/oro) está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}): al oro le va mejor que a Bitcoin, así que no suma nada a la puntuación.",
-      "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}: Gold schlägt sich besser als Bitcoin; deshalb bringt das dem Wert keinen Punkt."
+      "en": "Bitcoin measured in gold (the BTC/gold ratio) is at {ratio}, below its 20-week average of {ratioEma}. Compared with gold, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+      "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}). Em relação ao ouro, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+      "es": "Bitcoin medido en oro (la ratio BTC/oro) está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}). Frente al oro, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+      "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}. Gegenüber Gold liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
     }
   },
   "REL-02": {
     "ACTIVE": {
-      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, above its 20-week average of {ratioEma}: Bitcoin is doing better than the Nasdaq, so this adds one point to the score.",
-      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, acima da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo melhor que a Nasdaq, por isso soma um ponto à nota.",
-      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por encima de su media de 20 semanas ({ratioEma}): a Bitcoin le va mejor que al Nasdaq, así que suma un punto a la puntuación.",
-      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich besser als der Nasdaq; deshalb bringt das dem Wert einen Punkt."
+      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, above its 20-week average of {ratioEma}. Compared with the Nasdaq, Bitcoin is above its own recent trend, so this adds one point to the score.",
+      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, acima da sua média de 20 semanas ({ratioEma}). Em relação à Nasdaq, o Bitcoin está acima da própria tendência recente, por isso soma um ponto à nota.",
+      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por encima de su media de 20 semanas ({ratioEma}). Frente al Nasdaq, Bitcoin está por encima de su propia tendencia reciente, así que suma un punto a la puntuación.",
+      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, über seinem 20-Wochen-Durchschnitt von {ratioEma}. Gegenüber dem Nasdaq liegt Bitcoin über seinem eigenen jüngsten Trend; deshalb bringt das dem Wert einen Punkt."
     },
     "INACTIVE": {
-      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, below its 20-week average of {ratioEma}: Bitcoin is doing worse than the Nasdaq, so this adds nothing to the score.",
-      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}): o Bitcoin está indo pior que a Nasdaq, por isso não soma nada à nota.",
-      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}): a Bitcoin le va peor que al Nasdaq, así que no suma nada a la puntuación.",
-      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}: Bitcoin schlägt sich schlechter als der Nasdaq; deshalb bringt das dem Wert keinen Punkt."
+      "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at {ratio}, below its 20-week average of {ratioEma}. Compared with the Nasdaq, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+      "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em {ratio}, abaixo da sua média de 20 semanas ({ratioEma}). Em relação à Nasdaq, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+      "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en {ratio}, por debajo de su media de 20 semanas ({ratioEma}). Frente al Nasdaq, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+      "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei {ratio}, unter seinem 20-Wochen-Durchschnitt von {ratioEma}. Gegenüber dem Nasdaq liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
     }
   },
   "REL-03": {

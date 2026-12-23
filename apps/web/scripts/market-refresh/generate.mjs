@@ -28,6 +28,7 @@
  *                    signal_groups[].{points_awarded,status}
  *       signals.json groups[].{points_awarded,status} +
  *                    groups[].signals[].{state,points_awarded,max_points,last_updated_at}
+ *       signals.json ETF-01's week_flows: the last week's days, from etf01-weekly.json (MP-12)
  *     All are pure deterministic transcriptions of computed.json — no editorial
  *     judgment. Group status comes from the SAME decision that selects the
  *     group summary copy (`groupStatus`; UNAVAILABLE when nothing in the group
@@ -69,6 +70,7 @@ import { fileURLToPath } from 'node:url';
 import { isDirectInvocation } from './lib/invocation.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { readArchiveRows, runDayIndex } from './lib/archive.mjs';
+import { signalSentence, stateReadSentence } from './lib/card-sentences.mjs';
 import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
@@ -78,9 +80,9 @@ import {
   composeStateDepth,
   STATE_BEAT_ORDER,
 } from './lib/state-lead.mjs';
-import { selectSignalTemplate } from './lib/template-select.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
 import { cycleCoverage } from './lib/coverage.mjs';
+import { readEtfWeekly, weekFlows } from './lib/etf-weekly.mjs';
 import { BANDS } from './lib/regime-engine.mjs';
 import { gapDigits, renderTemplate, signalSlots } from './lib/signal-slots.mjs';
 export { gapDigits };
@@ -103,6 +105,7 @@ const computed = read(path.join(SHARED_DIR, 'computed.json'));
 const signalTpl = read(path.join(TPL_DIR, 'signal-sentences.json'));
 const groupTpl = read(path.join(TPL_DIR, 'group-summaries.json'));
 const signalLabels = read(path.join(TPL_DIR, 'signal-labels.json'));
+const edgeTpl = read(path.join(TPL_DIR, 'edge-sentences.json'));
 const weeklyTpl = read(path.join(TPL_DIR, 'weekly-openers.json'));
 const plainTpl = read(path.join(TPL_DIR, 'plain-summaries.json'));
 const phrases = read(path.join(TPL_DIR, 'plain-phrases.json'));
@@ -129,6 +132,7 @@ const copyCtx = {
   groupTotals: computed.group_totals,
   groupTpl,
   signalLabels,
+  edgeTpl,
 };
 
 // ── numeric engine-mirror maps (root-cause-B fix, 2026-07-27) ───────────────
@@ -155,42 +159,6 @@ function monthEnd(anchor) {
  *  end; weekly signals date to the refresh moment. */
 function signalUpdatedAt(sig) {
   return sig.anchorKind === 'monthly' ? monthEnd(sig.anchor) : computed.computed_at;
-}
-
-function signalSentence(id, locale) {
-  const sig = byId[id];
-  const set = signalTpl[id]?.[sig.state];
-  // 2026-10-18 compliance pass: a state with no template used to return null,
-  // and the patch step then silently KEPT last cycle's sentence beside this
-  // cycle's state (and `--check` could not see it). Same rule as a declared
-  // variant missing a locale: stop the generator.
-  if (!set) {
-    throw new Error(
-      `generate: signal ${id} is ${sig.state} but templates/signal-sentences.json has no ` +
-        `${sig.state} entry for it — add the wording ×4 locales before publishing.`
-    );
-  }
-  // 5.301: one STATE can have more than one reason (warm-up, a gapped ledger,
-  // the 2026-10-18 suspension). A variant named in `values.variant` selects its
-  // own wording, and a variant missing a locale now THROWS instead of falling
-  // back to the warm-up sentence (lib/template-select.mjs).
-  const variant = sig.values?.variant;
-  const context = `signal ${id} (${sig.state}${variant ? `/${variant}` : ''}, ${locale})`;
-  const template = selectSignalTemplate(set, variant, locale, context);
-  return renderTemplate(template, signalSlots(sig, locale), context);
-}
-
-/** A condition row on /market/backdrop: the signal sentence without its score
- *  clause, because a state view carries no score (MM-2). */
-function stateRead(id, locale) {
-  const context = `state read ${id} (${byId[id].state}, ${locale})`;
-  const template = selectSignalTemplate(
-    stateTpl.read[id]?.[byId[id].state],
-    undefined,
-    locale,
-    context
-  );
-  return renderTemplate(template, signalSlots(byId[id], locale), context);
 }
 
 // ── plain (grandmother) summary ─────────────────────────────────────────────
@@ -271,12 +239,12 @@ function previousRun() {
 
 /** This run's pauses and returns, over the days the chart will show. */
 function cycleCoverageNow() {
-  const chartFrom = nextHistorical(realSnapshotCount()).snapshots[0].date.slice(0, 10);
+  const chartDays = nextHistorical(realSnapshotCount()).snapshots.map((s) => s.date.slice(0, 10));
   return cycleCoverage(
     computed.signals,
     readArchiveText(),
     computed.computed_at,
-    chartFrom,
+    chartDays,
     priorSnapshot()?.date.slice(0, 10)
   );
 }
@@ -299,7 +267,7 @@ function generate() {
       out.signalSummaries[s.id] = out.signalSummaries[s.id] ?? {};
       out.signalSummaries[s.id][loc] = applyOverride(
         `signal.${s.id}.${loc}`,
-        signalSentence(s.id, loc)
+        signalSentence(s, loc, { signalTpl, edgeTpl })
       );
     }
     for (const g of Object.keys(computed.group_totals)) {
@@ -324,7 +292,10 @@ function generate() {
       reads: Object.fromEntries(
         STATE_BEAT_ORDER.map((id) => [
           id,
-          applyOverride(`stateView.read.${id}.${loc}`, stateRead(id, loc)),
+          applyOverride(
+            `stateView.read.${id}.${loc}`,
+            stateReadSentence(byId[id], loc, { stateTpl, edgeTpl })
+          ),
         ])
       ),
     };
@@ -375,6 +346,15 @@ async function writeJsonFormatted(p, obj) {
   // 5.302: temp + rename. These four files are read by the site build; a
   // truncated regime.json is a broken page, not a missing one.
   writeFileAtomic(p, text);
+}
+
+/** The bars' figures: there only with a reading, and never another week's (`weekFlows` throws). */
+function setWeekFlows(shown, computedSignal, drift) {
+  const flows = weekFlows(computedSignal, readEtfWeekly);
+  if (JSON.stringify(shown.week_flows ?? null) === JSON.stringify(flows)) return;
+  drift.push(`signals.${shown.id}.week_flows`);
+  if (flows) shown.week_flows = flows;
+  else delete shown.week_flows;
 }
 
 async function patchEditorial(gen, write) {
@@ -443,6 +423,7 @@ async function patchEditorial(gen, write) {
       setField(s, 'points_awarded', c.points, `signals.${s.id}.points_awarded`);
       setField(s, 'max_points', c.weight, `signals.${s.id}.max_points`);
       setField(s, 'last_updated_at', signalUpdatedAt(c), `signals.${s.id}.last_updated_at`);
+      if (s.id === 'ETF-01') setWeekFlows(s, c, drift);
     }
   }
 

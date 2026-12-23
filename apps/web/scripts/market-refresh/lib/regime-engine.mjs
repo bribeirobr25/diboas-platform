@@ -229,33 +229,19 @@ export function assertSeriesDepth(label, length, required, metric) {
 }
 
 /**
- * Weekly snapshots needed before ETF-01 can compute 4 weekly flows.
- *
- * Defined HERE (the pure engine) rather than in `etf-flows.mjs` so there is one
- * definition: `etf-flows.mjs` imports from this module, so it can re-export
- * this, whereas this module importing from it would create a cycle. A second
- * hardcoded `5` in the manual path is exactly the drift Principle 4 forbids.
- */
-export const WARMUP_SNAPSHOTS = 5;
-
-/**
- * ETF-01's ratified weight, for every route that builds an ETF-01 record OUTSIDE
- * this file (the flow ledger, its gap/warm-up records, the 2026-10-18 suspension).
- * The manual route below keeps its literal because METH-1 reads the engine's
- * `weight: N` literals from source; `methodologyAttestation.test.ts` pins this
- * constant and every route's emitted weight to the ratified value, so the two
- * cannot drift (2026-10-18 compliance pass: the flow route was unpinned).
+ * ETF-01's ratified weight. The other ten signals are evaluated in this file and carry their weight
+ * as a literal; ETF-01 records are built in `etf-weekly.mjs` and `etf-suspension.mjs`, which take it
+ * from here. `methodologyAttestation.test.ts` pins this constant and the weight each route emits.
  */
 export const ETF01_WEIGHT = 2;
 
 /**
- * The reasons an ETF-01 record can be UNAVAILABLE besides warm-up, named once.
+ * The reasons an ETF-01 record can carry, named once.
  * Each selects its own four-locale sentence (`signal-sentences.json` variants)
  * and its own data-status row; a misspelt literal would silently fall through
  * to a different branch.
  */
 export const ETF_VARIANT = Object.freeze({
-  GAPPED: 'gapped',
   SUSPENDED: 'suspended',
   /** MP-12: no summary, or one that cannot be used. */
   UNREAD: 'unread',
@@ -266,29 +252,6 @@ export const ETF_VARIANT = Object.freeze({
   /** MP-12, INACTIVE: none of the four weeks was positive. */
   NONE: 'none',
 });
-const WARMUP_TARGET_FOR_MANUAL = WARMUP_SNAPSHOTS;
-
-/**
- * A manual ETF-01 verdict of ACTIVE/INACTIVE is a claim about how many of the
- * trailing 4 weekly aggregates were positive — doc 02 §8.3 scores on exactly
- * that count. The manual file has no such field, so if an operator states a
- * verdict without it we refuse the run rather than render "in n/a of the last
- * 4 weeks". UNAVAILABLE needs no count (its templates use {snapshots}).
- */
-export function assertManualPositives(state, manual) {
-  if (state !== 'ACTIVE' && state !== 'INACTIVE') return 0;
-  const p = manual?.positives;
-  if (!Number.isInteger(p) || p < 0 || p > 4) {
-    throw new Error(
-      `ETF-01 manual entry declares state ${state} but no valid \`positives\` ` +
-        `(got ${JSON.stringify(p)}). doc 02 §8.3 scores on how many of the trailing 4 ` +
-        `weekly aggregates were positive, so an ACTIVE/INACTIVE verdict must state it as ` +
-        `an integer 0-4 in etf01-manual.json. Refusing to publish an unsupported count.`
-    );
-  }
-  return p;
-}
-
 // ===========================================================================
 // Signal evaluations (pure — series injected)
 // ===========================================================================
@@ -532,63 +495,6 @@ export function evaluateRelativeStrength({ btcDaily, goldDaily, nasdaqDaily }, t
       },
       anchor: anchorOf(nasdaqWeekly),
       anchorKind: 'weekly',
-    },
-  ];
-}
-
-/**
- * ETF-01 from the manual input file (Stage 1: "the pipeline consumes it and
- * marks it UNAVAILABLE automatically when expired").
- *
- * @param {{state:string, detail:string, expires_at:string}|null} manual
- * @param {Date} today
- */
-export function evaluateEtfManual(manual, today) {
-  // No ledger AND no manual file = nothing was measured. INACTIVE would be a
-  // CLAIM ("flows were positive in only N of 4 weeks"), and its template says
-  // exactly that; UNAVAILABLE is what doc 02 §10.1 defines for "cannot
-  // confirm". Score-neutral either way — `scoreSignals` only awards points for
-  // ACTIVE — so this changes the published SENTENCE, not the number
-  // (self-audit 2026-08-24, same honesty rule as 5.127).
-  let state = 'UNAVAILABLE';
-  let detail =
-    'No ETF flow ledger and no manual entry — scored unavailable per doc 02 §10.1 rather than reported as a measured miss.';
-  if (manual) {
-    const expired = new Date(manual.expires_at) < today;
-    state = expired ? 'UNAVAILABLE' : manual.state;
-    detail = expired
-      ? `Manual entry expired ${manual.expires_at} → UNAVAILABLE per doc 02 §10.1 (was: ${manual.detail})`
-      : manual.detail;
-  }
-  return [
-    {
-      id: 'ETF-01',
-      state,
-      weight: 2,
-      detail,
-      // 5.133 (audit 2026-08-24): the ETF-01 sentence templates reference
-      // {positives} (ACTIVE/INACTIVE) and {snapshots}/{warmupTarget}
-      // (UNAVAILABLE). This legacy manual path emitted none, so if it were ever
-      // taken the generator's empty-slot guard would throw and stop the weekly
-      // automation.
-      //
-      // CORRECTED same day (self-audit): the first fix filled {positives} with
-      // `manual?.positives ?? 'n/a'`. The manual schema has NO `positives`
-      // field, so an unexpired ACTIVE/INACTIVE entry would have rendered
-      // "creations outpaced redemptions in n/a of the last 4 weeks" in four
-      // languages — the empty-slot guard only catches '', not 'n/a'. That
-      // swapped a fail-closed stop for a published sentence the data does not
-      // support, which is the opposite of what 5.133 asked for. A manual
-      // ACTIVE/INACTIVE verdict is a claim about the trailing-4 count, so it
-      // must SHOW that count: `assertManualPositives` refuses the run with an
-      // actionable message instead.
-      values: {
-        positives: assertManualPositives(state, manual),
-        snapshots: 0,
-        warmupTarget: WARMUP_TARGET_FOR_MANUAL,
-      },
-      anchor: manual ? manual.entered_at?.slice(0, 10) : null,
-      anchorKind: 'manual',
     },
   ];
 }

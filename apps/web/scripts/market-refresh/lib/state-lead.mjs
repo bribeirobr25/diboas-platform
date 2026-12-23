@@ -30,7 +30,17 @@
  */
 
 import { readArchiveRows, runDayIndex } from './archive.mjs';
-import { fill, groupLevel, MAX_BY_GROUP, composeMixed } from './group-summaries.mjs';
+import {
+  fill,
+  groupLevel,
+  MAX_BY_GROUP,
+  composeMixed,
+  missingMacroSentence,
+} from './group-summaries.mjs';
+import { edgeSentence } from './card-sentences.mjs';
+import { isYearInWords, num, readLine, stateDepthEdgeKey } from './line-reading.mjs';
+import { gapAbsOf } from './signal-slots.mjs';
+import { isWeekApart } from './weekly-opener.mjs';
 
 /** The three macro conditions, in the order the page always reads them. */
 export const STATE_BEAT_ORDER = ['MAC-01', 'MAC-02', 'MAC-03'];
@@ -75,6 +85,41 @@ export function priorRun(archiveText, currentRunAt) {
   return { day, signals: Object.fromEntries(signals.map((s) => [s.id, s])) };
 }
 
+const isRead = (signal) => signal?.state === 'ACTIVE' || signal?.state === 'INACTIVE';
+
+/**
+ * Whether the state changed since the previous run. An earlier run without a reading is not a
+ * change: nothing is known to have been different (docs #368, PR T).
+ */
+const hasMoved = (signal, priorSignal) => isRead(priorSignal) && priorSignal.state !== signal.state;
+
+/**
+ * The cost of money "rose above" or "fell below" its average only if the figure itself moved that
+ * way. When the average did the moving, the page says where the figure is now, not that it moved.
+ */
+function averageDidTheMoving(signal, priorSignal) {
+  if (signal.id !== 'MAC-02') return false;
+  const now = signal.values?.close;
+  const before = priorSignal?.values?.close;
+  if (!Number.isFinite(now) || !Number.isFinite(before)) return false;
+  return signal.state === 'ACTIVE' ? now >= before : now <= before;
+}
+
+/**
+ * Whether the two READINGS are a week apart, not only the two runs: after a late or missing figure
+ * the runs can be 7 days apart and their readings 14 (it happened between the runs of 2026-09-21
+ * and 2026-09-29). M2 is monthly and its sentences name no week. A reading without a valid date is
+ * no evidence of a week.
+ */
+function readingsAreAWeekApart(signal, priorSignal) {
+  if (signal.anchorKind === 'monthly') return true;
+  return isWeekApart(priorSignal?.anchor, signal.anchor);
+}
+
+/** The earlier reading may be called "a week earlier", and the change "this week". */
+const isWeeklyMove = (signal, priorSignal, weekly) =>
+  weekly && readingsAreAWeekApart(signal, priorSignal) && !averageDidTheMoving(signal, priorSignal);
+
 /**
  * Which beat variant a condition gets: moved|hold x Supportive|Restrictive.
  * ACTIVE means supportive for all three macro signals (softer dollar, easing
@@ -89,18 +134,48 @@ export function beatKey(signal, priorSignal, weekly = true) {
   // which is exactly when a guard is cheap.
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
   const supportive = signal.state === 'ACTIVE';
-  const moved = Boolean(priorSignal) && priorSignal.state !== signal.state;
-  const kind = !moved ? 'hold' : weekly ? 'moved' : 'now';
+  const moved = hasMoved(signal, priorSignal);
+  const kind = !moved ? 'hold' : isWeeklyMove(signal, priorSignal, weekly) ? 'moved' : 'now';
   return `${kind}${supportive ? 'Supportive' : 'Restrictive'}`;
+}
+
+/**
+ * The earlier figure would print like today's: quoting it as "a week earlier" would show a move the
+ * digits deny. For the cost of money also like today's average, though it was on the other side; for
+ * the dollar it is the gap that is quoted, so the same gap on the same side.
+ */
+function earlierLooksTheSame(signal, priorSignal) {
+  const shown = (v) => num(v, 'en-US', 2);
+  const [now, before] = [signal.values, priorSignal.values];
+  if (signal.id === 'MAC-02')
+    return [now?.close, now?.ema20].map(shown).includes(shown(before?.close));
+  if (signal.id !== 'MAC-01') return false;
+  const side = readLine(signal)?.side;
+  return (
+    side != null &&
+    side === readLine(priorSignal)?.side &&
+    shown(gapAbsOf(now)) === shown(gapAbsOf(before))
+  );
 }
 
 /** Depth variant: the condition that moved gets the 'fresh' framing. */
 export function depthKey(signal, priorSignal, weekly = true) {
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
+  // The neutral sentence is the one with words for a year without change, or one too small to print.
+  if (isYearInWords(signal)) return 'restrictive';
   const supportive = signal.state === 'ACTIVE';
-  const moved = Boolean(priorSignal) && priorSignal.state !== signal.state;
-  // The fresh sentences quote "a week earlier": only for a week-apart prior.
-  if (!moved || !weekly) return supportive ? 'supportive' : 'restrictive';
+  const moved = hasMoved(signal, priorSignal);
+  // The fresh sentences quote "a week earlier": only for a week-apart prior. The dollar's also say
+  // on which side of its average it was, so that side has to be known and visible.
+  const priorSideUnclear =
+    signal.id === 'MAC-01' && ['exact', 'close'].includes(readLine(priorSignal)?.kind);
+  if (
+    !moved ||
+    !isWeeklyMove(signal, priorSignal, weekly) ||
+    priorSideUnclear ||
+    earlierLooksTheSame(signal, priorSignal)
+  )
+    return supportive ? 'supportive' : 'restrictive';
   return supportive ? 'freshSupportive' : 'freshRestrictive';
 }
 
@@ -117,6 +192,8 @@ export function stateOpening(ctx, stateTpl, locale) {
   const points = ctx.groupTotals[STATE_GROUP_ID];
   const max = MAX_BY_GROUP[STATE_GROUP_ID];
   const shim = { ...ctx, groupTpl: { [STATE_GROUP_ID]: stateTpl.opening } };
+  const missing = missingMacroSentence(ctx, locale);
+  if (missing) return missing;
   const level = groupLevel(points, max);
   if (level === 'mixed') {
     const composed = composeMixed(shim, STATE_GROUP_ID, locale, points, max);
@@ -128,11 +205,15 @@ export function stateOpening(ctx, stateTpl, locale) {
 /**
  * lead = opening + one beat per condition, joined by single spaces.
  * A missing signal drops its beat rather than emitting an empty sentence.
+ * The cost of money exactly on its average is neither above nor below it, so it gets its edge
+ * sentence from `ctx.edgeTpl` (lib/line-reading.mjs).
  */
 export function composeStateLead(ctx, stateTpl, locale, priorById, weekly = true) {
   const beats = STATE_BEAT_ORDER.map((id) => {
     const sig = ctx.byId[id];
     if (!sig) return null;
+    if (id === 'MAC-02' && readLine(sig)?.kind === 'exact')
+      return edgeSentence(sig, 'exact.MAC-02.state', locale, ctx.edgeTpl);
     const key = beatKey(sig, priorById?.[id], weekly);
     return key ? (stateTpl.beat[id]?.[key]?.[locale] ?? null) : null;
   }).filter(Boolean);
@@ -159,6 +240,8 @@ export function composeStateDepth(
     const sig = ctx.byId[id];
     if (!sig) return null;
     const key = depthKey(sig, priorById?.[id], weekly);
+    const edge = key && stateDepthEdgeKey(sig);
+    if (edge) return edgeSentence(sig, edge, locale, ctx.edgeTpl);
     const template = key ? stateTpl.depth[id]?.[key]?.[locale] : null;
     if (!template) return null;
     return renderDepthSentence(id, locale, template, priorById?.[id]);

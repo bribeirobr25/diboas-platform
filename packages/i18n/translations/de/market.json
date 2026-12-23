@@ -19,7 +19,7 @@
     },
     "lowReason": {
       "lead": "Warum die Konfidenz niedrig ist:",
-      "etf": "Uns fehlen vollständige, feststehende Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse). Bis wir sie haben, zählt diese Kennzahl null Punkte.",
+      "etf": "Uns fehlen vollständige, feststehende Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse). Bis wir sie haben, zählt diese Kennzahl null Punkte.",
       "staleOne": "{sources} wurde nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "staleOther": "{sources} wurden nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "unavailable": "{count} unserer Datenquellen antworten gerade nicht, diese Einschätzung schaut also auf weniger Kennzahlen als sonst."
@@ -53,12 +53,29 @@
       "m2": "US-Geldmenge (M2)",
       "nasdaq": "Nasdaq Composite",
       "gold": "Goldpreis",
-      "btcEtf": "Bitcoin-ETF-Zuflüsse"
+      "btcEtf": "Bitcoin-ETF-Zu- und -Abflüsse"
     },
     "memoToggle": "Das vollständige Wochen-Memo lesen",
-    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
+    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zu- und -Abflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
     "chartCoverageNote": "Ab dem {date} lassen die Werte die pausierte Fonds-Kennzahl weg. Eine Änderung an dieser Stelle kann zwei Dinge mischen: den Wegfall ihrer Punkte und Bewegungen der übrigen Kennzahlen.",
     "chartPauseNote": "Vom {since} bis zum {date} lassen die Werte die Fonds-Kennzahl weg, die pausiert war. Eine Änderung an einem der beiden Enden kann zwei Dinge mischen: den Wegfall oder die Rückkehr dieser Kennzahl und Bewegungen der übrigen.",
+    "chartGapNote": "Am {dates} hatten wir keine Messung für die Fonds-Kennzahl, deshalb zählt sie dort nicht mit.",
+    "chartGapMovesNote": "Änderungen des Werts rund um diese Datenlücke ({dates}) können von ihr kommen, nicht nur von den übrigen Kennzahlen.",
+    "etfWeek": {
+      "title": "Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfloss, Tag für Tag: {range}",
+      "amount": "{value} Mio. US-Dollar",
+      "amountOne": "{value} Mio. US-Dollar",
+      "totalOut": "In der Woche floss unterm Strich mehr Geld heraus als hinein: {amount}.",
+      "totalIn": "In der Woche floss unterm Strich mehr Geld hinein als heraus: {amount}.",
+      "totalEven": "In der Woche floss etwa gleich viel hinein wie heraus.",
+      "day": "Tag",
+      "moreOut": "Mehr heraus",
+      "moreIn": "Mehr hinein",
+      "difference": "Differenz, in Mio. US-Dollar",
+      "shortWeek": "Die US-Börse war am {days} geschlossen, deshalb hatte die Woche {count} Handelstage.",
+      "source": "Quelle: {provider}.",
+      "sourceEstimates": "Quelle: {provider}. Das sind Schätzungen des Anbieters, keine von den Fonds veröffentlichten Zahlen."
+    },
     "dataSource": "Alle Daten stammen von diBoaS Analytics."
   },
   "cta": {

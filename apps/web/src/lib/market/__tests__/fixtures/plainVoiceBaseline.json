@@ -1,11 +1,113 @@
 {
   "$comment": "One pin per /market string and language: `values|figures|hash of the text`. Values are the distinct slots; figures count every mention. Taken from the founder-approved text. Change a pin only together with approved text. `termPins` are short hashes of every banned term: add one per new term, never remove one.",
   "strings": {
+    "edge-sentences.json:sentences.exact.average": {
+      "en": "side,value||249769d04720",
+      "pt-BR": "side,value||aeabaeef26b4",
+      "es": "side,value||7b61bbc1a7e3",
+      "de": "side,value||27a63f1235d9"
+    },
+    "edge-sentences.json:sentences.exact.BTC-03": {
+      "en": "rsiCur||ef4415c32f23",
+      "pt-BR": "rsiCur||faa622091e46",
+      "es": "rsiCur||c13c135e4197",
+      "de": "rsiCur||a2ef1a3d0dbd"
+    },
+    "edge-sentences.json:sentences.exact.BTC-04": {
+      "en": "|10|6e4ebbaa507b",
+      "pt-BR": "|10|0d28d1b98d63",
+      "es": "|10|714a0627030b",
+      "de": "|10|058da530278c"
+    },
+    "edge-sentences.json:sentences.exact.MAC-02.state": {
+      "en": "ema20Precise|20|f1bfbdbe033d",
+      "pt-BR": "ema20Precise|20|b3a9d19046dc",
+      "es": "ema20Precise|20|0141daae5272",
+      "de": "ema20Precise|20|da64db6aea42"
+    },
+    "edge-sentences.json:sentences.exact.MAC-01.state": {
+      "en": "closePrecise,rsi|20|f7cb5823816e",
+      "pt-BR": "closePrecise,rsi|20|a75adc86d13d",
+      "es": "closePrecise,rsi|20|22f2de52abb7",
+      "de": "closePrecise,rsi|20|4f52d4cac7ff"
+    },
+    "edge-sentences.json:sentences.exact.MAC-03.state": {
+      "en": "roc12m|2|78739d13ec3e",
+      "pt-BR": "roc12m|12,2|98905a5eacd8",
+      "es": "roc12m|2|8f7851a7c748",
+      "de": "roc12m|2|2b4a2e15b9df"
+    },
+    "edge-sentences.json:sentences.close.counts": {
+      "en": "side,value||0aa200931e3e",
+      "pt-BR": "side,value||1ec05f5f04e5",
+      "es": "side,value||6e081be59ebf",
+      "de": "side,value||791f90c8e04a"
+    },
+    "edge-sentences.json:sentences.close.adds_nothing": {
+      "en": "side,value||507799bb0efc",
+      "pt-BR": "side,value||15bc8e194441",
+      "es": "side,value||95e171a694af",
+      "de": "side,value||f84896366637"
+    },
+    "edge-sentences.json:sentences.close.BTC-03.counts": {
+      "en": "rsiCur||45f47d5751ab",
+      "pt-BR": "rsiCur||bd559f57bf03",
+      "es": "rsiCur||4734ec6d7d49",
+      "de": "rsiCur||6b2860adc4f4"
+    },
+    "edge-sentences.json:sentences.close.BTC-03.adds_nothing": {
+      "en": "rsiCur||6477b02eb151",
+      "pt-BR": "rsiCur||8be4bd397de7",
+      "es": "rsiCur||bcb2cee2cb1f",
+      "de": "rsiCur||09e17908738d"
+    },
+    "edge-sentences.json:sentences.close.MAC-01.counts": {
+      "en": "closePrecise,rsi|20|f5bab5e25b48",
+      "pt-BR": "closePrecise,rsi|20|94f7fe4ead3f",
+      "es": "closePrecise,rsi|20|ca05bc139629",
+      "de": "closePrecise,rsi|20|f81be519ee50"
+    },
+    "edge-sentences.json:sentences.close.MAC-01.state": {
+      "en": "closePrecise,rsi,side|20|786bc8546671",
+      "pt-BR": "closePrecise,rsi,side|20|e8327e60b53a",
+      "es": "closePrecise,rsi,side|20|44e8a6da3954",
+      "de": "closePrecise,rsi,side|20|4b028279771e"
+    },
+    "edge-sentences.json:sentences.close.MAC-02.state": {
+      "en": "closePrecise,side|20|2e7d816776fc",
+      "pt-BR": "closePrecise,side|20|01cc0a562375",
+      "es": "closePrecise,side|20|49a8181402cc",
+      "de": "closePrecise,side|20|c19c48203a3f"
+    },
+    "edge-sentences.json:sentences.close.MAC-03.state": {
+      "en": "yearChange|2|0e632e3f650e",
+      "pt-BR": "yearChange|12,2|1e02be4c6c57",
+      "es": "yearChange|2|ec91050ecc09",
+      "de": "yearChange|2|1371aa0c377e"
+    },
+    "edge-sentences.json:sentences.missing.macro": {
+      "en": "missing||dfd57012a9c7",
+      "pt-BR": "missing||cb791342f616",
+      "es": "missing||18e0c69e4f19",
+      "de": "missing||d41bfb176839"
+    },
+    "edge-sentences.json:sentences.missing.macro.some": {
+      "en": "missing,supportive||7880a4f34c80",
+      "pt-BR": "missing,supportive||3dc3884dbf7b",
+      "es": "missing,supportive||1d69c4756ad6",
+      "de": "missing,supportive||5756ad47800b"
+    },
+    "edge-sentences.json:sentences.missing.comparisons": {
+      "en": "max,points|20|5dfe0a2686f1",
+      "pt-BR": "max,points|20|f52e526dfd67",
+      "es": "max,points|20|6e6720571993",
+      "de": "max,points|20|5bed4eca3ad4"
+    },
     "group-summaries.json:btc_structure.weak": {
-      "en": "max,points||da2e794743d4",
-      "pt-BR": "max,points||e81360da203c",
-      "es": "max,points||39ad329b24e6",
-      "de": "max,points||45c8b790129b"
+      "en": "max,points||aaf5d76f07c6",
+      "pt-BR": "max,points||586ae9d80006",
+      "es": "max,points||c1789215863a",
+      "de": "max,points||ad957b1d7733"
     },
     "group-summaries.json:btc_structure.mixed": {
       "en": "max,points||3e826192242a",
@@ -38,10 +140,10 @@
       "de": "max,points||4a7cfdb78bba"
     },
     "group-summaries.json:macro_environment.mixedComposed": {
-      "en": "against,max,points,supportive||b303793b0943",
-      "pt-BR": "against,max,points,supportive||cc87fd146b89",
-      "es": "against,max,points,supportive||6ff9fafdd5e6",
-      "de": "against,max,points,supportive||821fe5229703"
+      "en": "against,max,points,supportive||57379d42d886",
+      "pt-BR": "against,max,points,supportive||3a8736d44291",
+      "es": "against,max,points,supportive||3fb4a1b3394a",
+      "de": "against,max,points,supportive||c891fcedc219"
     },
     "group-summaries.json:macro_environment.strong": {
       "en": "max,points||d4cb497ddd77",
@@ -71,49 +173,49 @@
       "en": "max,points||33db520130a6",
       "pt-BR": "max,points||b8e07e2ef142",
       "es": "max,points||4489ea12edc5",
-      "de": "max,points||ae0b44101350"
+      "de": "max,points||d0f65062351e"
     },
     "group-summaries.json:institutional_demand.suspended": {
       "en": "max,points||5d2a5b0b2d57",
       "pt-BR": "max,points||bdc911f69936",
       "es": "max,points||7fd7c772976e",
-      "de": "max,points||8282720e23b3"
+      "de": "max,points||88b1b49167f5"
     },
     "group-summaries.json:relative_strength.weak": {
-      "en": "max,points||ef31212acc69",
-      "pt-BR": "max,points||a075639431fd",
-      "es": "max,points||79faffec6c50",
-      "de": "max,points||1e1fa1dd54c6"
+      "en": "max,points|20|8cd41f804e80",
+      "pt-BR": "max,points|20|156310edd05f",
+      "es": "max,points|20|bbe9de5e81b2",
+      "de": "max,points|20|3181f84fb464"
     },
     "group-summaries.json:relative_strength.mixed": {
-      "en": "max,points||e0705d0a740a",
-      "pt-BR": "max,points||a471c6097c91",
-      "es": "max,points||593fcecc31ba",
-      "de": "max,points||c89164ba7b3f"
+      "en": "max,points|20|909f3968a247",
+      "pt-BR": "max,points|20|34bf598dcad1",
+      "es": "max,points|20|aac47fc22958",
+      "de": "max,points|20|7fc8e8a1bce0"
     },
     "group-summaries.json:relative_strength.mixedComposed": {
-      "en": "against,max,points,supportive||52e6b40f10f9",
-      "pt-BR": "against,max,points,supportive||e01b57b80ed9",
-      "es": "against,max,points,supportive||89badc7e4699",
-      "de": "against,max,points,supportive||4322dd1d4767"
+      "en": "against,max,points,supportive|20|122bdabc9853",
+      "pt-BR": "against,max,points,supportive|20|52c6d6ada05c",
+      "es": "against,max,points,supportive|20|16396eec38a9",
+      "de": "against,max,points,supportive|20|81e01537fae2"
     },
     "group-summaries.json:relative_strength.mixedBackdropOnly": {
-      "en": "max,points||43eac3ec2582",
-      "pt-BR": "max,points||cdff456bd4d5",
-      "es": "max,points||9ceaadbcd164",
-      "de": "max,points||14c7ae40ec5a"
+      "en": "max,points||b5be45fbba0e",
+      "pt-BR": "max,points||7ae06daff708",
+      "es": "max,points||4984bca95dff",
+      "de": "max,points||72761738c848"
     },
     "group-summaries.json:relative_strength.mixedLeadsBoth": {
-      "en": "max,points||debd0f394479",
-      "pt-BR": "max,points||b93dc7f349cb",
-      "es": "max,points||f21dd6fee0fe",
-      "de": "max,points||a1f02699f69b"
+      "en": "max,points||ab9da5b7e5d1",
+      "pt-BR": "max,points||998ab55d939c",
+      "es": "max,points||b928d8a31e9f",
+      "de": "max,points||3eaef87355b7"
     },
     "group-summaries.json:relative_strength.strong": {
-      "en": "max,points||637ab01e7929",
-      "pt-BR": "max,points||4a7e45368ae1",
-      "es": "max,points||7e624c66df11",
-      "de": "max,points||0e1fb41270b9"
+      "en": "max,points|20|023319e5cf10",
+      "pt-BR": "max,points|20|9747fb347599",
+      "es": "max,points|20|0a956a75120b",
+      "de": "max,points|20|96858a0c7f01"
     },
     "plain-phrases.json:watching.BTC-01.ACTIVE": {
       "en": "||aef1a7540a4b",
@@ -194,148 +296,148 @@
       "de": "||f4d5e8a80e0d"
     },
     "plain-phrases.json:watching.MAC-03.INACTIVE": {
-      "en": "||643b5ed4bb2e",
-      "pt-BR": "||390dadfd41fb",
-      "es": "||7d39091f600d",
-      "de": "||053f999a40a4"
+      "en": "||3e514c5411a6",
+      "pt-BR": "||b3bf6f6c196a",
+      "es": "||d2348d09ce9b",
+      "de": "||ebfe1a27f4cf"
     },
     "plain-phrases.json:watching.ETF-01.ACTIVE": {
-      "en": "||2b009969385d",
-      "pt-BR": "||cbfe4c7a60d4",
-      "es": "||1d3ae75ff2f2",
-      "de": "||bd9bc08b4fe6"
+      "en": "||3fb86e33bafa",
+      "pt-BR": "||648dbfc9b7e5",
+      "es": "||8a238958d2f1",
+      "de": "||1225806105f4"
     },
     "plain-phrases.json:watching.ETF-01.INACTIVE": {
-      "en": "||f4d38d20034c",
-      "pt-BR": "||f2f7b68591da",
-      "es": "||7a3457372de6",
-      "de": "||b9e5709ca99d"
+      "en": "||64754954f727",
+      "pt-BR": "||029c616d4de8",
+      "es": "||0c6659c8bb60",
+      "de": "||7311e452ec21"
     },
     "plain-phrases.json:watching.REL-01.ACTIVE": {
-      "en": "||4772c69e9d18",
-      "pt-BR": "||70434be68959",
-      "es": "||b36c59ed496f",
-      "de": "||88b57bb417c1"
+      "en": "||30e59729713c",
+      "pt-BR": "||e3fb3faae7b5",
+      "es": "||1ce5ba395440",
+      "de": "||8f9110b7bc37"
     },
     "plain-phrases.json:watching.REL-01.INACTIVE": {
-      "en": "||75467e088a4d",
-      "pt-BR": "||d983449bc407",
-      "es": "||97d419cad7dd",
-      "de": "||e04b0adaf3c6"
+      "en": "||01b92b6e212a",
+      "pt-BR": "||d0c4cf785fbc",
+      "es": "||ab6f27dee4a9",
+      "de": "||bde897e97ef0"
     },
     "plain-phrases.json:watching.REL-02.ACTIVE": {
-      "en": "||ee58f4ca37e2",
-      "pt-BR": "||dc6c54d80d3e",
-      "es": "||33f9b4f51756",
-      "de": "||6db713a5f365"
+      "en": "||61c7b216100c",
+      "pt-BR": "||498a6394dc34",
+      "es": "||ed28260052c2",
+      "de": "||55938f03fbe1"
     },
     "plain-phrases.json:watching.REL-02.INACTIVE": {
-      "en": "||66745f8375ef",
-      "pt-BR": "||6f6d8a8093d7",
-      "es": "||514ac4e6938d",
-      "de": "||35ab23478652"
+      "en": "||dd5edff72577",
+      "pt-BR": "||0161f89333d9",
+      "es": "||580258b8f8b7",
+      "de": "||0ca35cc4359f"
     },
     "plain-phrases.json:watching.REL-03.ACTIVE": {
-      "en": "||019832249ea1",
-      "pt-BR": "||f94b4e24a11e",
-      "es": "||968fc7fcb9f2",
-      "de": "||5fed183eada3"
+      "en": "||0aabb28de952",
+      "pt-BR": "||7bc1782954f7",
+      "es": "||0597c9144730",
+      "de": "||161d04f2a1af"
     },
     "plain-phrases.json:watching.REL-03.INACTIVE": {
-      "en": "||86d5ebc13768",
-      "pt-BR": "||9f178c311954",
-      "es": "||8582e1469502",
-      "de": "||140c3330a287"
+      "en": "||89e22e4d8ed6",
+      "pt-BR": "||ae0707130ef9",
+      "es": "||08ba237f9c04",
+      "de": "||6f04421c9fc1"
     },
     "plain-summaries.json:HOSTILE.standing.0": {
-      "en": "watching||c351a1204bde",
-      "pt-BR": "watching||dc7054a00cb2",
-      "es": "watching||af87e1b860c9",
-      "de": "watching||02e234dc5498"
+      "en": "watching||cea223639c45",
+      "pt-BR": "watching||a6b000285ed2",
+      "es": "watching||57830ae43cb8",
+      "de": "watching||23882403a9cd"
     },
     "plain-summaries.json:HOSTILE.standing.1": {
-      "en": "watching||93e5f4de59fa",
-      "pt-BR": "watching||d1c2d5522f15",
-      "es": "watching||cb04e7cc1b09",
-      "de": "watching||fce07fe2fe2f"
+      "en": "watching||c55a33e7f9cc",
+      "pt-BR": "watching||bbd44bfa069a",
+      "es": "watching||7f6858d7f72c",
+      "de": "watching||6ecb34a1fc24"
     },
     "plain-summaries.json:HOSTILE.standing.2": {
-      "en": "watching||8b154f34017e",
-      "pt-BR": "watching||b66501b4cc24",
-      "es": "watching||70f1eb121306",
-      "de": "watching||7548d7069e4f"
+      "en": "watching||06ddb99d3be5",
+      "pt-BR": "watching||d943023b748e",
+      "es": "watching||10930ac02387",
+      "de": "watching||984f9464784e"
     },
     "plain-summaries.json:DEFENSIVE.standing.0": {
-      "en": "watching||f7a4ad94366e",
-      "pt-BR": "watching||da82cda39944",
-      "es": "watching||6035e9d8c1bd",
-      "de": "watching||88924f34888e"
+      "en": "watching||901e50af4a36",
+      "pt-BR": "watching||b8cb02638b73",
+      "es": "watching||6f87b2b7857b",
+      "de": "watching||e05198bf57a2"
     },
     "plain-summaries.json:DEFENSIVE.standing.1": {
-      "en": "watching||77dfbf9c752d",
-      "pt-BR": "watching||c349f4ef28ad",
-      "es": "watching||61bbd62c5f7d",
-      "de": "watching||7f6542e04506"
+      "en": "watching||2269310a7fdd",
+      "pt-BR": "watching||11eff0bcea74",
+      "es": "watching||086bea90dda8",
+      "de": "watching||73d452fa5e9a"
     },
     "plain-summaries.json:DEFENSIVE.standing.2": {
-      "en": "watching||7cdee92d8346",
-      "pt-BR": "watching||275b0837a68b",
-      "es": "watching||5272c605948b",
-      "de": "watching||e736eb3de39c"
+      "en": "watching||1ae445af26e8",
+      "pt-BR": "watching||15d484d1321f",
+      "es": "watching||c504bae35a2d",
+      "de": "watching||82ab0c2ed486"
     },
     "plain-summaries.json:NEUTRAL_MIXED.standing.0": {
-      "en": "watching||8623a97c6773",
-      "pt-BR": "watching||1f56bbe0bce9",
-      "es": "watching||6d6e6ed79157",
-      "de": "watching||a8b3444770f6"
+      "en": "watching||471359c57271",
+      "pt-BR": "watching||849e0986bf0d",
+      "es": "watching||0ef4e614f1a6",
+      "de": "watching||3ad27c980fa6"
     },
     "plain-summaries.json:NEUTRAL_MIXED.standing.1": {
-      "en": "watching|half,half|a87b9c0baf8b",
-      "pt-BR": "watching|metade,metade|7646dd58f22a",
-      "es": "watching|mitad,mitad|8267d831c29c",
-      "de": "watching|hälfte,hälfte|fc9c5874154a"
+      "en": "watching||bfb14878335a",
+      "pt-BR": "watching||7cdc919e055d",
+      "es": "watching||9ae069d10c27",
+      "de": "watching||f7d041faa5ed"
     },
     "plain-summaries.json:NEUTRAL_MIXED.standing.2": {
-      "en": "watching||4a979e95bbea",
-      "pt-BR": "watching||09b59b085a81",
-      "es": "watching||92504d746dd1",
-      "de": "watching||0b6c3b80fc11"
+      "en": "watching||9804f72dbd35",
+      "pt-BR": "watching||6654cb67e7f7",
+      "es": "watching||b0b37ac03e06",
+      "de": "watching||9dc21efb0a9b"
     },
     "plain-summaries.json:CONSTRUCTIVE.standing.0": {
-      "en": "watching||f40b3cd3115d",
-      "pt-BR": "watching||7a7ae894389b",
-      "es": "watching||7de320ea64b2",
-      "de": "watching||aa5b0c262db6"
+      "en": "watching||2bbe56b98580",
+      "pt-BR": "watching||45029bbe81a2",
+      "es": "watching||e77fe46294ff",
+      "de": "watching||f17d0f8c0cd8"
     },
     "plain-summaries.json:CONSTRUCTIVE.standing.1": {
-      "en": "watching||1b6e54c22aee",
-      "pt-BR": "watching||86c0dbf6d367",
-      "es": "watching||ecb01c04a75d",
-      "de": "watching||bcd9db3450de"
+      "en": "watching||9584e229c26f",
+      "pt-BR": "watching||8da6b8f638d0",
+      "es": "watching||95181c9b9940",
+      "de": "watching||760ae6ff9d08"
     },
     "plain-summaries.json:CONSTRUCTIVE.standing.2": {
-      "en": "watching||25db2143bf54",
-      "pt-BR": "watching||175dc4ef280d",
-      "es": "watching||fdc70e53b9a9",
-      "de": "watching||1fdd69740b5a"
+      "en": "watching||2a3f7146ce61",
+      "pt-BR": "watching||571bcdd8585a",
+      "es": "watching||5b1302fb34bc",
+      "de": "watching||45d1826b6f63"
     },
     "plain-summaries.json:VERY_FAVORABLE.standing.0": {
-      "en": "watching||cbb09bba6def",
-      "pt-BR": "watching||183590c69abb",
-      "es": "watching||3666992e1939",
-      "de": "watching||bb84963252fe"
+      "en": "watching||9c4fa7e6703a",
+      "pt-BR": "watching||fc70b0a802e9",
+      "es": "watching||78a514ade997",
+      "de": "watching||79d00c9ec624"
     },
     "plain-summaries.json:VERY_FAVORABLE.standing.1": {
-      "en": "watching||c0580cb6ac3c",
-      "pt-BR": "watching||cd4a25a18d7c",
-      "es": "watching||af42994c9ce4",
-      "de": "watching||e3cf078ab9ee"
+      "en": "watching||dc6536afebab",
+      "pt-BR": "watching||03d0f1802a5a",
+      "es": "watching||e545a20f878d",
+      "de": "watching||858d92f03c62"
     },
     "plain-summaries.json:VERY_FAVORABLE.standing.2": {
-      "en": "watching||6cd1123849f5",
-      "pt-BR": "watching||c2f22ad668c6",
-      "es": "watching||c30ec643fe2d",
-      "de": "watching||6783040f1d14"
+      "en": "watching||9bb92e888e09",
+      "pt-BR": "watching||3abc16538db3",
+      "es": "watching||0c5bb4fffb5b",
+      "de": "watching||69469dfa0e6f"
     },
     "signal-labels.json:BTC-01": {
       "en": "||a73c59cb0ae7",
@@ -449,13 +551,13 @@
       "en": "closePrecise,ema20Precise,rsi|20|3a64344250ec",
       "pt-BR": "closePrecise,ema20Precise,rsi|20|61b8ad2479f2",
       "es": "closePrecise,ema20Precise,rsi|20|11d790ec3154",
-      "de": "closePrecise,ema20Precise,rsi|20|46d0d5918c69"
+      "de": "closePrecise,ema20Precise,rsi|20|8c48d8f44ea5"
     },
     "signal-sentences.json:MAC-01.INACTIVE": {
-      "en": "closePrecise,ema20Precise,rsi|20,50|6973888ceca7",
-      "pt-BR": "closePrecise,ema20Precise,rsi|20,50|1ffec780126e",
-      "es": "closePrecise,ema20Precise,rsi|20,50|19c3c2abb320",
-      "de": "closePrecise,ema20Precise,rsi|20,50|ada4be3e5e91"
+      "en": "averageLevel,closePrecise,rsi|20,50,two|6850c3d09626",
+      "pt-BR": "averageLevel,closePrecise,rsi|20,50,duas|66be93773e6a",
+      "es": "averageLevel,closePrecise,rsi|20,50,dos|52bc0d49bbea",
+      "de": "averageLevel,closePrecise,rsi|20,50,zwei|21fcdf8230a7"
     },
     "signal-sentences.json:MAC-02.ACTIVE": {
       "en": "close,ema20|10,10,20|ac35b8bb7ef4",
@@ -470,64 +572,88 @@
       "de": "close,ema20|10,10,20|92180fb7d0ff"
     },
     "signal-sentences.json:MAC-03.ACTIVE": {
-      "en": "roc12m|2|07f920baf396",
-      "pt-BR": "roc12m|12,2|3007661e0b6e",
-      "es": "roc12m|2|e935af004c76",
-      "de": "roc12m|2|e1b79f563f81"
+      "en": "yearLarger|2|7458036486d1",
+      "pt-BR": "yearLarger|12,2|d59714fa055a",
+      "es": "yearLarger|2|e3a4d5035bdf",
+      "de": "yearLarger|2|04cb4b4751f3"
     },
     "signal-sentences.json:MAC-03.INACTIVE": {
-      "en": "roc12m|2|009e57b1a73a",
-      "pt-BR": "roc12m|12,12,2|53d304c591d0",
-      "es": "roc12m|2|bd89677c5d00",
-      "de": "roc12m|2|963a36e94138"
+      "en": "yearChange|2,two|2f5ba323081f",
+      "pt-BR": "yearChange|12,12,2,duas|d20769cfde90",
+      "es": "yearChange|2,dos|9157cdb6153b",
+      "de": "yearChange|2,zwei|93d293a11c20"
     },
     "signal-sentences.json:ETF-01.ACTIVE": {
       "en": "positives|4|ac62425a430d",
       "pt-BR": "positives|4|02ab425bc5d6",
       "es": "positives|4|e5cfb691a8be",
-      "de": "positives|4|8a59b2482d45"
+      "de": "positives|4|068d84f4e1f1"
     },
     "signal-sentences.json:ETF-01.INACTIVE": {
       "en": "positives|3,4|a052239b80a9",
       "pt-BR": "positives|3,4|ac0c52695efc",
       "es": "positives|3,4|8ed6a1258c07",
-      "de": "positives|3,4|ad821aac7856"
+      "de": "positives|3,4|8e1c02fd0996"
+    },
+    "signal-sentences.json:ETF-01.INACTIVE.variants.none": {
+      "en": "|3,4|8850f6ced74b",
+      "pt-BR": "|3,4|153a590a6a35",
+      "es": "|3,4|f8362ca819fd",
+      "de": "|3,4|c50f26c34eca"
     },
     "signal-sentences.json:ETF-01.UNAVAILABLE": {
       "en": "||98f623771941",
       "pt-BR": "||ae93a28d8c56",
       "es": "||bdbd2f833f3c",
-      "de": "||d3a369d26e61"
+      "de": "||7bac73895ea5"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unread": {
+      "en": "||98f623771941",
+      "pt-BR": "||ae93a28d8c56",
+      "es": "||bdbd2f833f3c",
+      "de": "||7bac73895ea5"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unsettled": {
+      "en": "|4|eeb9937b3cd0",
+      "pt-BR": "|4|4693dee1ab74",
+      "es": "|4|0d484010df55",
+      "de": "|4|00ff966524b0"
+    },
+    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.disagree": {
+      "en": "|two|b98b58c4e55d",
+      "pt-BR": "|duas|ad1f73bf0412",
+      "es": "|dos|1e17bdbd1fa0",
+      "de": "|zwei|d2c9bf05c690"
     },
     "signal-sentences.json:ETF-01.UNAVAILABLE.variants.suspended": {
       "en": "||1b55cd0e8477",
       "pt-BR": "||9a8359ab36de",
       "es": "||c23bdbc1ab4d",
-      "de": "||a1cdf82b6174"
+      "de": "||3eaed5d2806e"
     },
     "signal-sentences.json:REL-01.ACTIVE": {
-      "en": "ratio,ratioEma|20|e8d2411d51b4",
-      "pt-BR": "ratio,ratioEma|20|ebd63a4b546e",
-      "es": "ratio,ratioEma|20|66e1c7ed5be5",
-      "de": "ratio,ratioEma|20|5d96b8d8bba3"
+      "en": "ratio,ratioEma|20|da6f94a931a7",
+      "pt-BR": "ratio,ratioEma|20|47cef8135341",
+      "es": "ratio,ratioEma|20|73739466a274",
+      "de": "ratio,ratioEma|20|da4ea4041d5f"
     },
     "signal-sentences.json:REL-01.INACTIVE": {
-      "en": "ratio,ratioEma|20|58758a522ac1",
-      "pt-BR": "ratio,ratioEma|20|c10c155f69c7",
-      "es": "ratio,ratioEma|20|f1c9bafe26d6",
-      "de": "ratio,ratioEma|20|a02fc159d5f1"
+      "en": "ratio,ratioEma|20|ddbfe82a9bb7",
+      "pt-BR": "ratio,ratioEma|20|3da6fa8174b0",
+      "es": "ratio,ratioEma|20|afefaa16dd89",
+      "de": "ratio,ratioEma|20|ac80281edeac"
     },
     "signal-sentences.json:REL-02.ACTIVE": {
-      "en": "ratio,ratioEma|20|b6182a0d82ab",
-      "pt-BR": "ratio,ratioEma|20|f3489c2ef89b",
-      "es": "ratio,ratioEma|20|5607f11fece6",
-      "de": "ratio,ratioEma|20|ca0a47cfc3ae"
+      "en": "ratio,ratioEma|20|ab5f63c2fab0",
+      "pt-BR": "ratio,ratioEma|20|9dc7a20b6228",
+      "es": "ratio,ratioEma|20|0cb30265f902",
+      "de": "ratio,ratioEma|20|6aef6830b005"
     },
     "signal-sentences.json:REL-02.INACTIVE": {
-      "en": "ratio,ratioEma|20|023aaf8edd24",
-      "pt-BR": "ratio,ratioEma|20|d9d9d09e8fd2",
-      "es": "ratio,ratioEma|20|ba2ee924a336",
-      "de": "ratio,ratioEma|20|53d9a3f82600"
+      "en": "ratio,ratioEma|20|3c6ed1975ac4",
+      "pt-BR": "ratio,ratioEma|20|c43d6b081359",
+      "es": "ratio,ratioEma|20|2ae8de4bbfdc",
+      "de": "ratio,ratioEma|20|64aec92068e0"
     },
     "signal-sentences.json:REL-03.ACTIVE": {
       "en": "close,ema20|20|4e8df7b2be5f",
@@ -554,10 +680,10 @@
       "de": "||d974b445754a"
     },
     "state-beats.json:opening.mixedComposed": {
-      "en": "against,supportive||6b0c68f2c5a9",
-      "pt-BR": "against,supportive||d8769f4e4b3d",
-      "es": "against,supportive||adcade02db52",
-      "de": "against,supportive||99aa68a35443"
+      "en": "against,supportive||e792a2ca6e67",
+      "pt-BR": "against,supportive||6d94c22f6fef",
+      "es": "against,supportive||7bce1e6230fa",
+      "de": "against,supportive||abe4830f1326"
     },
     "state-beats.json:opening.strong": {
       "en": "||15dce6d1b70f",
@@ -569,37 +695,37 @@
       "en": "|20|1b3a8da30690",
       "pt-BR": "|20|0293c74b34cc",
       "es": "|20|fdd59be68d16",
-      "de": "|20|118f002ed690"
+      "de": "|20|551aab36e177"
     },
     "state-beats.json:beat.MAC-01.movedRestrictive": {
-      "en": "|20|6b9cdb5c24f6",
-      "pt-BR": "|20|b7cb212b0070",
-      "es": "|20|c6fa4230f597",
-      "de": "|20|5ae0a5841d49"
+      "en": "|20|4825b545e0c1",
+      "pt-BR": "|20|c5d7625299ef",
+      "es": "|20|88ff8362f3b5",
+      "de": "|20|30fc5da92afa"
     },
     "state-beats.json:beat.MAC-01.holdSupportive": {
       "en": "|20|91a1e48c6477",
       "pt-BR": "|20|7d8449528b23",
       "es": "|20|8df396244837",
-      "de": "|20|6c008a9cf866"
+      "de": "|20|a006b6f628fe"
     },
     "state-beats.json:beat.MAC-01.holdRestrictive": {
-      "en": "|20|baec9dff0b2b",
-      "pt-BR": "|20|91b931605a5f",
-      "es": "|20|f70ad78b66c4",
-      "de": "|20|05a288e7dd90"
+      "en": "|20|66680db0a75c",
+      "pt-BR": "|20|bc54439ae9ae",
+      "es": "|20|3d4f66c5b036",
+      "de": "|20|9339231a174a"
     },
     "state-beats.json:beat.MAC-01.nowSupportive": {
       "en": "|20|a502205b84c8",
       "pt-BR": "|20|94fa9e13b6c0",
       "es": "|20|718eae3caf34",
-      "de": "|20|2d96e1f478b7"
+      "de": "|20|ec7c82ba203b"
     },
     "state-beats.json:beat.MAC-01.nowRestrictive": {
-      "en": "|20|75d991b47c2e",
-      "pt-BR": "|20|9adb9eb878e6",
-      "es": "|20|0c76b167b22e",
-      "de": "|20|7ca458eb6ad6"
+      "en": "|20|1fa448b892fb",
+      "pt-BR": "|20|d97e9958c7f3",
+      "es": "|20|3bcf6c569ecc",
+      "de": "|20|b247abdcaf94"
     },
     "state-beats.json:beat.MAC-02.movedSupportive": {
       "en": "|20|0202a078d119",
@@ -638,16 +764,16 @@
       "de": "|20|d5692204ee28"
     },
     "state-beats.json:beat.MAC-03.movedSupportive": {
-      "en": "||e8028326d00c",
-      "pt-BR": "||de6808faa0ba",
-      "es": "||d39e704c884b",
-      "de": "||49a6442054e5"
+      "en": "||82c32f3ed82e",
+      "pt-BR": "||3bc92f6f1a6c",
+      "es": "||8578e797983d",
+      "de": "||bae27497d893"
     },
     "state-beats.json:beat.MAC-03.movedRestrictive": {
-      "en": "||481663b49591",
-      "pt-BR": "||9e420e88cc2a",
-      "es": "||ca6b6aba71b0",
-      "de": "||6ecc3edab7df"
+      "en": "||d1272d19d3ef",
+      "pt-BR": "||d124649027bf",
+      "es": "||299697a1ca20",
+      "de": "||231c78442e94"
     },
     "state-beats.json:beat.MAC-03.holdSupportive": {
       "en": "||045ef6f37cd5",
@@ -656,10 +782,10 @@
       "de": "||09fd89a0ca2e"
     },
     "state-beats.json:beat.MAC-03.holdRestrictive": {
-      "en": "||4d1ea6db291c",
-      "pt-BR": "||f120f40e5dad",
-      "es": "||ce5b2162ba81",
-      "de": "||48244325c276"
+      "en": "||dfef95c8e078",
+      "pt-BR": "||2dd295c87417",
+      "es": "||5e1443f9bf8f",
+      "de": "||9d66b6655fd1"
     },
     "state-beats.json:beat.MAC-03.nowSupportive": {
       "en": "||8212e5a3b82e",
@@ -668,34 +794,34 @@
       "de": "||3775738c3244"
     },
     "state-beats.json:beat.MAC-03.nowRestrictive": {
-      "en": "||d8b9272855c8",
-      "pt-BR": "||0c0fd6ce6382",
-      "es": "||c95f8a1391ab",
-      "de": "||dad632585e36"
+      "en": "||58c02371b831",
+      "pt-BR": "||beb1b901bcfb",
+      "es": "||c5fa962ec5ca",
+      "de": "||4e4f468ff18f"
     },
     "state-beats.json:depth.MAC-01.supportive": {
       "en": "closePrecise,ema20Precise,gapAbsPrecise,rsi||711ecad0ffa1",
       "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,rsi||276899c80123",
       "es": "closePrecise,ema20Precise,gapAbsPrecise,rsi||ef685891031f",
-      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi||fe8eb17b3785"
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi||900b733a8615"
     },
     "state-beats.json:depth.MAC-01.restrictive": {
-      "en": "closePrecise,ema20Precise,gapAbsPrecise,rsi||e4d99f8ddb57",
-      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,rsi||88a9250d1c93",
-      "es": "closePrecise,ema20Precise,gapAbsPrecise,rsi||5ed2a3098ee2",
-      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi||60ffc2973b74"
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,rsi,side||dcb62fe6dc12",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,rsi,side||0cfc101c3bb8",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,rsi,side||b9284be9c672",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,rsi,side||8e79b83f5712"
     },
     "state-beats.json:depth.MAC-01.freshSupportive": {
-      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||5de25496f978",
-      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||d13d0d3e2675",
-      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||aadeccee9590",
-      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||eaef416e1e85"
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,priorSide||a05251a5f3f1",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,priorSide||87699e416aeb",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,priorSide||864d381f7679",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,priorSide||b2b577b8219c"
     },
     "state-beats.json:depth.MAC-01.freshRestrictive": {
-      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||8bfffc29ea96",
-      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||12629c123d01",
-      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||6f666dd7e14f",
-      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise||842cec74774d"
+      "en": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,side||3e6f131f5046",
+      "pt-BR": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,side||5e1e03ffa859",
+      "es": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,side||63d0ad45d3e4",
+      "de": "closePrecise,ema20Precise,gapAbsPrecise,priorGapAbsPrecise,side||255a642207bd"
     },
     "state-beats.json:depth.MAC-02.supportive": {
       "en": "closePrecise,ema20Precise|10,10,20|b3490fab6db4",
@@ -728,10 +854,10 @@
       "de": "mom,roc12m|2|9c979243cec5"
     },
     "state-beats.json:depth.MAC-03.restrictive": {
-      "en": "momSigned,roc12m|2|feb4671656a6",
-      "pt-BR": "momSigned,roc12m|12,2|f1fe4d417ef6",
-      "es": "momSigned,roc12m|2|9ef51a6e7ec2",
-      "de": "momSigned,roc12m|2|8858f195523f"
+      "en": "momSigned,yearChange|2|4f9a08d53c99",
+      "pt-BR": "momSigned,yearChange|12,2|2da7160eb08d",
+      "es": "momSigned,yearChange|2|6f79f02a58cd",
+      "de": "momSigned,yearChange|2|3a263cb972d4"
     },
     "state-beats.json:depth.MAC-03.freshSupportive": {
       "en": "mom,roc12m|2|9ce69aaa9c97",
@@ -740,22 +866,22 @@
       "de": "momSigned,roc12m|2|a8861137b4b3"
     },
     "state-beats.json:depth.MAC-03.freshRestrictive": {
-      "en": "momSigned,roc12m|2|3eb86a8492d4",
-      "pt-BR": "momSigned,roc12m|12,2|cfef5771af1a",
-      "es": "momSigned,roc12m|2|071d67df715a",
-      "de": "momSigned,roc12m|2|e5daad128bd5"
+      "en": "momSigned,roc12m|2|47d65cd6fa0b",
+      "pt-BR": "momSigned,roc12m|12,2|0cc4f51b2bf6",
+      "es": "momSigned,roc12m|2|e5d3e4179457",
+      "de": "momSigned,roc12m|2|c1561b6d958b"
     },
     "state-beats.json:read.MAC-01.ACTIVE": {
       "en": "closePrecise,ema20Precise,rsi|20|1e1abe493f69",
       "pt-BR": "closePrecise,ema20Precise,rsi|20|382e1ba29869",
       "es": "closePrecise,ema20Precise,rsi|20|b26f474dadeb",
-      "de": "closePrecise,ema20Precise,rsi|20|039a309078c3"
+      "de": "closePrecise,ema20Precise,rsi|20|26d2a9500f77"
     },
     "state-beats.json:read.MAC-01.INACTIVE": {
-      "en": "closePrecise,ema20Precise,rsi|20,50|06bf3fb0d0e5",
-      "pt-BR": "closePrecise,ema20Precise,rsi|20,50|1a86be9c602f",
-      "es": "closePrecise,ema20Precise,rsi|20,50|8f58894927e9",
-      "de": "closePrecise,ema20Precise,rsi|20,50|fd4d6fb4bf87"
+      "en": "averageLevel,closePrecise,rsi|20,50,two|4344bda8dc67",
+      "pt-BR": "averageLevel,closePrecise,rsi|20,50,duas|d20f2cf4afc4",
+      "es": "averageLevel,closePrecise,rsi|20,50,dos|66e0215d531f",
+      "de": "averageLevel,closePrecise,rsi|20,50,zwei|7a33bf383021"
     },
     "state-beats.json:read.MAC-02.ACTIVE": {
       "en": "close,ema20|10,10,20|461540d88b7e",
@@ -770,22 +896,22 @@
       "de": "close,ema20|10,10,20|91daf88790b8"
     },
     "state-beats.json:read.MAC-03.ACTIVE": {
-      "en": "roc12m|2|1fca40058a1f",
-      "pt-BR": "roc12m|12,2|47dd85215927",
-      "es": "roc12m|2|5b36ccb64914",
-      "de": "roc12m|2|be3ad76af2f9"
+      "en": "yearLarger|2|56d895d54b3c",
+      "pt-BR": "yearLarger|12,2|8f16549a2004",
+      "es": "yearLarger|2|1e6c6b6867b0",
+      "de": "yearLarger|2|043e53dfedb2"
     },
     "state-beats.json:read.MAC-03.INACTIVE": {
-      "en": "roc12m|2|33c546f64c99",
-      "pt-BR": "roc12m|12,12,2|592bcfabbbba",
-      "es": "roc12m|2|f627f6b0bec4",
-      "de": "roc12m|2|a960243cebb9"
+      "en": "yearChange|2,two|d2abdeffe572",
+      "pt-BR": "yearChange|12,12,2,duas|0846f08c3cf0",
+      "es": "yearChange|2,dos|49fa267c34e8",
+      "de": "yearChange|2,zwei|2e975248d2df"
     },
     "weekly-openers.json:held": {
-      "en": "max,score||f500c796fa59",
-      "pt-BR": "max,score||b999e481c60c",
-      "es": "max,score||2adc075244a4",
-      "de": "max,score||e367d4fb0cb5"
+      "en": "max,score||94b3fa6691d3",
+      "pt-BR": "max,score||97d10d458237",
+      "es": "max,score||f9f9ccc73c6e",
+      "de": "max,score||770f6928902d"
     },
     "weekly-openers.json:moveUp": {
       "en": "max,prior,score||6fca9ac967b9",
@@ -815,13 +941,25 @@
       "en": "points||58a87a6f2693",
       "pt-BR": "points||f4b09ad2a5f7",
       "es": "points||db0b95edba23",
-      "de": "points||08dcd9629146"
+      "de": "points||b2471295b419"
     },
     "weekly-openers.json:suspensionStartNoPoints": {
       "en": "||20a85b5f148d",
       "pt-BR": "||d92af56b481c",
       "es": "||1e956d679164",
-      "de": "||3c7ab9c821c0"
+      "de": "||8894e4781601"
+    },
+    "weekly-openers.json:pauseEnd": {
+      "en": "points||9ebd6f718e62",
+      "pt-BR": "points||4793d7eead1a",
+      "es": "points||df125c20ab7b",
+      "de": "points||cabe7eaf2319"
+    },
+    "weekly-openers.json:pauseEndNoPoints": {
+      "en": "||a611487f0290",
+      "pt-BR": "||b378a07a6205",
+      "es": "||896003fabb50",
+      "de": "||546939b43f0e"
     },
     "weekly-openers.json:othersHeld": {
       "en": "max,score||e55a33a9ed82",
@@ -841,6 +979,30 @@
       "es": "max,prior,score||ee6f78912daa",
       "de": "max,prior,score||299a1e2d9f58"
     },
+    "weekly-openers.json:readingMissing": {
+      "en": "points||720f85bdabf8",
+      "pt-BR": "points||1c016438c21a",
+      "es": "points||d3baed5de98d",
+      "de": "points||1129018b872a"
+    },
+    "weekly-openers.json:readingBack": {
+      "en": "points||241fa943564d",
+      "pt-BR": "points||d61179b1946d",
+      "es": "points||65fd5708e08f",
+      "de": "points||e786998e95ab"
+    },
+    "weekly-openers.json:gapBandDown": {
+      "en": "||212a65ed498e",
+      "pt-BR": "||3e6d73f22de8",
+      "es": "||c64c2f8edcdd",
+      "de": "||f90b8002aa09"
+    },
+    "weekly-openers.json:gapBandUp": {
+      "en": "||121333d193ac",
+      "pt-BR": "||282d5e804580",
+      "es": "||291c2f860f41",
+      "de": "||efd133d3cd8b"
+    },
     "market.json:hero.subtitle": {
       "en": "||6af4bfa874f0",
       "pt-BR": "||8af80dc369ba",
@@ -857,7 +1019,7 @@
       "en": "||e2e5922b81e0",
       "pt-BR": "||0abe46d03376",
       "es": "||d140d320bce7",
-      "de": "||56c203d5f93e"
+      "de": "||18aa078d1e94"
     },
     "market.json:dashboard.lowReason.staleOne": {
       "en": "sources||ccb126f058dc",
@@ -893,13 +1055,109 @@
       "en": "max,points||b57b4f491477",
       "pt-BR": "max,points||035144426c90",
       "es": "max,points||6d9356de10ca",
-      "de": "max,points||c8ff133b7ec5"
+      "de": "max,points||f25543cd63e9"
     },
     "market.json:dashboard.chartCoverageNote": {
       "en": "date|two|76302519fbe3",
       "pt-BR": "date|duas|7852385c73b6",
       "es": "date|dos|b9372641355e",
       "de": "date|zwei|fe53642723bf"
+    },
+    "market.json:dashboard.chartPauseNote": {
+      "en": "date,since|two|5906f5a7d687",
+      "pt-BR": "date,since|duas,duas|e1aebc1eb7df",
+      "es": "date,since|dos,dos|54ed5be8ebc2",
+      "de": "date,since|zwei|63050fc9b1ce"
+    },
+    "market.json:dashboard.chartGapNote": {
+      "en": "dates||27230525cc04",
+      "pt-BR": "dates||ecbbb815ea87",
+      "es": "dates||b8ef098a7826",
+      "de": "dates||807f8b41570c"
+    },
+    "market.json:dashboard.chartGapMovesNote": {
+      "en": "dates||fb4a002865b8",
+      "pt-BR": "dates||6e69ab483d06",
+      "es": "dates||bfdbf472b33f",
+      "de": "dates||e240591e0690"
+    },
+    "market.json:dashboard.etfWeek.title": {
+      "en": "range||9e1adb55b249",
+      "pt-BR": "range||3ee048d6b13c",
+      "es": "range||343cba00494c",
+      "de": "range||7aa1154bffa9"
+    },
+    "market.json:dashboard.etfWeek.amount": {
+      "en": "value||67c651752376",
+      "pt-BR": "value||f5ab51939a35",
+      "es": "value||af55e1533d14",
+      "de": "value||65bc64487717"
+    },
+    "market.json:dashboard.etfWeek.amountOne": {
+      "en": "value||67c651752376",
+      "pt-BR": "value||50f3c74e10bb",
+      "es": "value||4b5ae7fb903e",
+      "de": "value||65bc64487717"
+    },
+    "market.json:dashboard.etfWeek.totalOut": {
+      "en": "amount||2578e433edc8",
+      "pt-BR": "amount||a890d69e7fd9",
+      "es": "amount||5a4422d32cfe",
+      "de": "amount||468d80bc1675"
+    },
+    "market.json:dashboard.etfWeek.totalIn": {
+      "en": "amount||a8a1dcc0b914",
+      "pt-BR": "amount||c5568e16a9c7",
+      "es": "amount||faaba2515045",
+      "de": "amount||bdd21c8bc1f0"
+    },
+    "market.json:dashboard.etfWeek.totalEven": {
+      "en": "||876c9399cb3d",
+      "pt-BR": "||35c24fadbe37",
+      "es": "||80ec16cb5eed",
+      "de": "||d85f478e84d3"
+    },
+    "market.json:dashboard.etfWeek.day": {
+      "en": "||8f2364e11b8b",
+      "pt-BR": "||8ed570950d83",
+      "es": "||ffd6f24b18b1",
+      "de": "||1503916a2ab2"
+    },
+    "market.json:dashboard.etfWeek.moreOut": {
+      "en": "||42489f7a1936",
+      "pt-BR": "||1d0926412b05",
+      "es": "||7068bd3ee703",
+      "de": "||2734993298d3"
+    },
+    "market.json:dashboard.etfWeek.moreIn": {
+      "en": "||a19f53f950a2",
+      "pt-BR": "||5177dfe49707",
+      "es": "||85095bdb5fc0",
+      "de": "||61a5d2eda392"
+    },
+    "market.json:dashboard.etfWeek.difference": {
+      "en": "||d6ac6857035b",
+      "pt-BR": "||67f7271bad50",
+      "es": "||19e007743f1b",
+      "de": "||779bff6f1fd5"
+    },
+    "market.json:dashboard.etfWeek.shortWeek": {
+      "en": "count,days||3bcbd122bea3",
+      "pt-BR": "count,days||f6190ef3e8fa",
+      "es": "count,days||f463fe752cc8",
+      "de": "count,days||9c19bc010bfe"
+    },
+    "market.json:dashboard.etfWeek.source": {
+      "en": "provider||2cee86609c16",
+      "pt-BR": "provider||66de88f74de2",
+      "es": "provider||453b6a691aae",
+      "de": "provider||824ca0d2f824"
+    },
+    "market.json:dashboard.etfWeek.sourceEstimates": {
+      "en": "provider||0f060ae5a10b",
+      "pt-BR": "provider||b0e3ec65f7a5",
+      "es": "provider||064d66eaa141",
+      "de": "provider||da7e212be426"
     },
     "market.json:dashboard.dataSource": {
       "en": "||36996c09ed8d",
@@ -949,6 +1207,12 @@
       "es": "||15ab8882d511",
       "de": "||d936eafe40c1"
     },
+    "market-bitcoin.json:dashboard.dataSource": {
+      "en": "||399774e4bebd",
+      "pt-BR": "||3b41d5cea7f9",
+      "es": "||eb0fd17e05d7",
+      "de": "||28b564d878d6"
+    },
     "market-backdrop.json:hero.subtitle": {
       "en": "||87b1af1fddd6",
       "pt-BR": "||e895d8679882",
@@ -972,72 +1236,6 @@
       "pt-BR": "|2|0950a8fd6a10",
       "es": "|2|0a5a48c237b8",
       "de": "|2|10d58aeb42f1"
-    },
-    "signal-sentences.json:ETF-01.INACTIVE.variants.none": {
-      "en": "|3,4|8850f6ced74b",
-      "pt-BR": "|3,4|153a590a6a35",
-      "es": "|3,4|f8362ca819fd",
-      "de": "|3,4|d2775c44afa7"
-    },
-    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unread": {
-      "en": "||98f623771941",
-      "pt-BR": "||ae93a28d8c56",
-      "es": "||bdbd2f833f3c",
-      "de": "||d3a369d26e61"
-    },
-    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.unsettled": {
-      "en": "|4|eeb9937b3cd0",
-      "pt-BR": "|4|4693dee1ab74",
-      "es": "|4|0d484010df55",
-      "de": "|4|47f3b308927f"
-    },
-    "signal-sentences.json:ETF-01.UNAVAILABLE.variants.disagree": {
-      "en": "|two|b98b58c4e55d",
-      "pt-BR": "|duas|ad1f73bf0412",
-      "es": "|dos|1e17bdbd1fa0",
-      "de": "|zwei|8064cb8b90ae"
-    },
-    "weekly-openers.json:pauseEnd": {
-      "en": "points||9ebd6f718e62",
-      "pt-BR": "points||4793d7eead1a",
-      "es": "points||df125c20ab7b",
-      "de": "points||ea4cfc22b6dc"
-    },
-    "weekly-openers.json:readingMissing": {
-      "en": "points||720f85bdabf8",
-      "pt-BR": "points||1c016438c21a",
-      "es": "points||d3baed5de98d",
-      "de": "points||e1b47be21f9a"
-    },
-    "weekly-openers.json:readingBack": {
-      "en": "points||241fa943564d",
-      "pt-BR": "points||d61179b1946d",
-      "es": "points||65fd5708e08f",
-      "de": "points||8ce72c915a58"
-    },
-    "weekly-openers.json:gapBandDown": {
-      "en": "||212a65ed498e",
-      "pt-BR": "||3e6d73f22de8",
-      "es": "||c64c2f8edcdd",
-      "de": "||f90b8002aa09"
-    },
-    "weekly-openers.json:gapBandUp": {
-      "en": "||121333d193ac",
-      "pt-BR": "||282d5e804580",
-      "es": "||291c2f860f41",
-      "de": "||efd133d3cd8b"
-    },
-    "weekly-openers.json:pauseEndNoPoints": {
-      "en": "||a611487f0290",
-      "pt-BR": "||b378a07a6205",
-      "es": "||896003fabb50",
-      "de": "||30b28a7a7fdb"
-    },
-    "market.json:dashboard.chartPauseNote": {
-      "en": "date,since|two|5906f5a7d687",
-      "pt-BR": "date,since|duas,duas|e1aebc1eb7df",
-      "es": "date,since|dos,dos|54ed5be8ebc2",
-      "de": "date,since|zwei|63050fc9b1ce"
     }
   },
   "termPins": [

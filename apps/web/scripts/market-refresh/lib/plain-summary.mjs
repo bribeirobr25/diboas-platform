@@ -79,7 +79,10 @@ export function composePlainSummary(ctx, locale) {
     locale === 'de' ? ` ${LOCALE_AND[locale]} ` : `, ${LOCALE_AND[locale] ?? LOCALE_AND.en} `;
   const watching =
     watchParts.length === 2 ? `${watchParts[0]}${sep}${watchParts[1]}` : (watchParts[0] ?? '');
-  const body = fill(standing, { watching });
+  // With nothing left to watch, its sentence goes too, instead of ending in an empty gap.
+  const body = watching
+    ? fill(standing, { watching })
+    : standing.replace(/[^.]*\{watching\}\.$/, '').trim();
   // Prepend the week-over-week lead-in (empty while the ledger is seed-only).
   return opener ? `${opener} ${body}` : body;
 }
