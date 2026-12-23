@@ -33,8 +33,8 @@
  * Sources the deployment has switched off.
  *
  * ⚑ WHEN A CHANGE TAKES EFFECT (corrected, lane audit 2026-10-20). This function
- * itself reads the variable on every call, but its only callers are the provider
- * factory's memoised getters, which build each provider ONCE per server instance and
+ * itself reads the variable on every call, but outside the daily
+ * past-rates job (`lib/rateHistory`) its only callers are the provider factory's memoised getters, which build each provider ONCE per server instance and
  * capture the set at that moment. So a changed value applies to a NEW instance — on
  * Vercel, where an environment change reaches only new deployments anyway, that means
  * the next deployment. The earlier text promised "without a deploy"; an operator waiting

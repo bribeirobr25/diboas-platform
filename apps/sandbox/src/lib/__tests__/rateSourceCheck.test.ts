@@ -34,6 +34,8 @@ import {
   report,
   RPC_URLS,
   SKY_MAX_DAYS,
+  STORED_DAYS_URL,
+  storedDaysProblem,
   toPercent,
 } from '../../../scripts/rate-sources/check.mjs';
 
@@ -87,6 +89,14 @@ const history = (days = 400, end = NOW) => ({
   })),
 });
 
+/** Practice's own copy as its public address reports it, with this newest day. */
+const storedDays = (arbitrum = '2026-12-21', defillama = '2026-12-21') => ({
+  newest: ['aaveV3', 'compoundV3', 'skySsr'].flatMap((protocolId) => [
+    { protocolId, source: 'arbitrum', day: arbitrum },
+    { protocolId, source: 'defillama', day: defillama },
+  ]),
+});
+
 /** A healthy world; each test breaks one thing in it. */
 function world() {
   return {
@@ -99,6 +109,7 @@ function world() {
     ] as unknown,
     chart: (() => history()) as (id: string) => unknown,
     protocols: [{ slug: 'aave-v3', tvl: 1 }] as unknown,
+    stored: storedDays() as unknown,
     chainId: '0xa4b1',
     sky: SKY_FACTOR,
     skyDays: 7 as number | null,
@@ -123,6 +134,7 @@ function run(w = world()) {
     const json = (body: unknown) => new Response(JSON.stringify(body));
     if (input === POOLS_URL) return json({ data: w.pools });
     if (input === PROTOCOLS_URL) return json(w.protocols);
+    if (input === STORED_DAYS_URL) return json(w.stored);
     if (input.startsWith('https://yields.llama.fi/chart/'))
       return json(w.chart(input.split('/').at(-1) as string));
     if (RPC_URLS.includes(input)) {
@@ -219,6 +231,45 @@ describe('RATE-SOURCE-1: the copy of the app’s selection rules', () => {
   });
 });
 
+describe('RATE-SOURCE-1: Practice’s own copy of past rates', () => {
+  it('should fail when the saving job stopped, although every source still answers', async () => {
+    const w = world();
+    w.stored = storedDays('2026-12-20', '2026-12-20');
+    const { failed } = await run(w);
+    expect(failed).toHaveLength(1);
+    expect(failed[0]).toContain('aaveV3 from arbitrum: newest day 2026-12-20');
+  });
+
+  it('should fail when nothing is stored, one rate is missing or the address does not answer', async () => {
+    const without = storedDays();
+    without.newest.splice(2, 1);
+    for (const stored of [{ newest: [] }, without, { error: 'rate_history_unavailable' }]) {
+      const w = world();
+      w.stored = stored;
+      expect((await run(w)).failed, JSON.stringify(stored).slice(0, 60)).toHaveLength(1);
+    }
+    const w = world();
+    w.override = (url) => (url === STORED_DAYS_URL ? new Response('', { status: 503 }) : undefined);
+    expect((await run(w)).failed).toHaveLength(1);
+    w.override = (url) =>
+      url === STORED_DAYS_URL
+        ? new Response('', { status: 403, headers: { 'x-vercel-mitigated': 'challenge' } })
+        : undefined;
+    expect((await run(w)).failed[0]).toContain('its state is unknown');
+  });
+
+  it('should name what was never stored', () => {
+    expect(storedDaysProblem({ newest: [] }, NOW)).toContain(
+      'skySsr from arbitrum: nothing stored'
+    );
+  });
+
+  it('should give DeFiLlama one day more, because its next answer repairs the past', () => {
+    expect(storedDaysProblem(storedDays('2026-12-21', '2026-12-20'), NOW)).toBeNull();
+    expect(storedDaysProblem(storedDays('2026-12-21', '2026-12-19'), NOW)).toContain('defillama');
+  });
+});
+
 describe('RATE-SOURCE-1: reading the contracts', () => {
   it('should turn recorded answers into the rates measured that day', () => {
     expect(toPercent.aaveV3(AAVE_LIQUIDITY_RATE)).toBeCloseTo(2.998, 3);
@@ -275,8 +326,8 @@ describe('RATE-SOURCE-1: the run', () => {
     const { results, failed, warned } = await run();
     expect(failed).toEqual([]);
     expect(warned).toEqual([]);
-    // 5 current + 5 past + 3 rates × 2 servers + the website's figures
-    expect(results).toHaveLength(17);
+    // 5 current + 5 past + 3 rates × 2 servers + the website's figures + our own copy
+    expect(results).toHaveLength(18);
   });
 
   it('should fail when the current-rate address closes, and still check the rest', async () => {

@@ -8,5 +8,11 @@
       "dependabot/**": false,
       "dependabot/npm_and_yarn/**": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/rate-history",
+      "schedule": "15 23 * * *"
+    }
+  ]
 }

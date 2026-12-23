@@ -123,6 +123,66 @@ const chartCache = createRevalidatingCache<ApyPoint[]>(CHART_TTL_MS);
 /** Single-entry caches key on a constant; the primitive is keyed for both shapes. */
 const POOLS_KEY = 'pools';
 
+/** One request for the pools, no cache. */
+async function requestPools(fetchImpl: typeof fetch, timeoutMs: number): Promise<LlamaPool[]> {
+  const res = await fetchImpl(POOLS_URL, { signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) throw new Error(`defillama /pools ${res.status}`);
+  const body = (await res.json()) as { data?: LlamaPool[] };
+  if (!Array.isArray(body.data)) throw new Error('defillama /pools: unexpected shape');
+  return body.data;
+}
+
+/** One request for a pool's whole daily history, no cache; its values validated. */
+async function requestChart(
+  fetchImpl: typeof fetch,
+  pool: string,
+  timeoutMs: number
+): Promise<ApyPoint[]> {
+  const res = await fetchImpl(`${CHART_URL}${pool}`, {
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`defillama /chart ${res.status}`);
+  const body = (await res.json()) as {
+    data?: Array<{
+      timestamp: string;
+      apy: number | null;
+      apyBase?: number | null;
+      apyReward?: number | null;
+    }>;
+  };
+  if (!Array.isArray(body.data)) throw new Error('defillama /chart: unexpected shape');
+  const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  const points: ApyPoint[] = body.data
+    .filter((d) => typeof d.apy === 'number')
+    .map((d) => ({
+      date: d.timestamp.slice(0, 10),
+      apyPercent: d.apy as number,
+      /* PR 2 (Q5): the base rate, resolved HERE — `apyBase` when supplied; else the
+         total when the reward is null or 0; else null (a reward without a base split
+         is unusable for the projection, never guessed). */
+      apyBasePercent: finite(d.apyBase)
+        ? d.apyBase
+        : d.apyReward === null || d.apyReward === undefined || d.apyReward === 0
+          ? (d.apy as number)
+          : null,
+    }))
+    /* The base is held to the same bounds as the total, but ONLY the base pays for a bad
+       base (7th audit): an implausible base becomes null — the projection then says the
+       rates can't be read (BASE_SPLIT_MISSING) — and the total series, which the replay,
+       the strategy chart and /api/market/history read, stays observed. */
+    .map((pt) =>
+      pt.apyBasePercent != null && boundsRefusal('APY_HISTORY', pt.apyBasePercent) !== null
+        ? { ...pt, apyBasePercent: null }
+        : pt
+    );
+  /* §10 bounds, ALL-OR-NOTHING for a series (`5.105`): one corrupt TOTAL makes the
+     series unavailable rather than a silent hole. */
+  if (points.some((pt) => boundsRefusal('APY_HISTORY', pt.apyPercent) !== null)) {
+    throw new Error('defillama /chart: point outside plausible bounds');
+  }
+  return points;
+}
+
 /**
  * The shared read gets the full `timeoutMs`; the current-rate path may wait less for it and
  * move on to the next source, without cutting it short for a past-rates caller or the cache.
@@ -132,14 +192,7 @@ async function fetchPools(
   timeoutMs: number,
   retryAfterMs?: number
 ): Promise<RevalidatedEntry<LlamaPool[]>> {
-  const read = async () => {
-    const res = await fetchImpl(POOLS_URL, { signal: AbortSignal.timeout(timeoutMs) });
-    if (!res.ok) throw new Error(`defillama /pools ${res.status}`);
-    const body = (await res.json()) as { data?: LlamaPool[] };
-    if (!Array.isArray(body.data)) throw new Error('defillama /pools: unexpected shape');
-    return body.data;
-  };
-  return poolsCache.revalidate(POOLS_KEY, read, retryAfterMs);
+  return poolsCache.revalidate(POOLS_KEY, () => requestPools(fetchImpl, timeoutMs), retryAfterMs);
 }
 
 /**
@@ -373,6 +426,40 @@ export class DefiLlamaApyProvider implements IApyProvider, CurrentRateSource {
     };
   }
 
+  /**
+   * The whole daily history of each rate, asked NOW, for our own copy (`5.1135`, batch 3).
+   *
+   * ⚑ NEVER FROM THE CACHE AND NEVER A REFERENCE VALUE. A value cached before midnight would be
+   * stored as the finished day's; `readAt` is taken BEFORE the request for the same reason. A
+   * rate that cannot be read is absent from the answer.
+   */
+  async readPastRatesNow(
+    protocolIds: readonly ProtocolId[]
+  ): Promise<Map<ProtocolId, { readonly points: readonly ApyPoint[]; readonly readAt: string }>> {
+    const answer = new Map<ProtocolId, { points: ApyPoint[]; readAt: string }>();
+    if (!permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled)) return answer;
+    let pools: LlamaPool[];
+    try {
+      pools = await requestPools(this.fetchImpl, this.timeoutMs);
+    } catch {
+      return answer;
+    }
+    await Promise.all(
+      protocolIds.map(async (id) => {
+        const { match } = acceptedPool(pools, id);
+        if (!match) return;
+        try {
+          const readAt = new Date().toISOString();
+          const points = await requestChart(this.fetchImpl, match.pool, this.timeoutMs);
+          answer.set(id, { points, readAt });
+        } catch {
+          /* Absent: the caller asks again or reports it. */
+        }
+      })
+    );
+    return answer;
+  }
+
   async getApyHistory(protocolId: ProtocolId, days: number): Promise<ProtocolApyHistory | null> {
     try {
       if (!permitsUse(SOURCE, 'NEW_COLLECTION', this.alsoDisabled)) {
@@ -390,51 +477,13 @@ export class DefiLlamaApyProvider implements IApyProvider, CurrentRateSource {
       if (refused !== null) throw new Error(`pool refused: ${refused}`);
       if (!match) throw new Error('no pool match');
 
-      const entry = await chartCache.revalidate(match.pool, async () => {
-        const res = await this.fetchImpl(`${CHART_URL}${match.pool}`, {
-          signal: AbortSignal.timeout(Math.max(1, this.timeoutMs - (Date.now() - started))),
-        });
-        if (!res.ok) throw new Error(`defillama /chart ${res.status}`);
-        const body = (await res.json()) as {
-          data?: Array<{
-            timestamp: string;
-            apy: number | null;
-            apyBase?: number | null;
-            apyReward?: number | null;
-          }>;
-        };
-        if (!Array.isArray(body.data)) throw new Error('defillama /chart: unexpected shape');
-        const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-        const points: ApyPoint[] = body.data
-          .filter((d) => typeof d.apy === 'number')
-          .map((d) => ({
-            date: d.timestamp.slice(0, 10),
-            apyPercent: d.apy as number,
-            /* PR 2 (Q5): the base rate, resolved HERE — `apyBase` when supplied; else the
-               total when the reward is null or 0; else null (a reward without a base split
-               is unusable for the projection, never guessed). */
-            apyBasePercent: finite(d.apyBase)
-              ? d.apyBase
-              : d.apyReward === null || d.apyReward === undefined || d.apyReward === 0
-                ? (d.apy as number)
-                : null,
-          }))
-          /* The base is held to the same bounds as the total, but ONLY the base pays for a bad
-             base (7th audit): an implausible base becomes null — the projection then says the
-             rates can't be read (BASE_SPLIT_MISSING) — and the total series, which the replay,
-             the strategy chart and /api/market/history read, stays observed. */
-          .map((pt) =>
-            pt.apyBasePercent != null && boundsRefusal('APY_HISTORY', pt.apyBasePercent) !== null
-              ? { ...pt, apyBasePercent: null }
-              : pt
-          );
-        /* §10 bounds, ALL-OR-NOTHING for a series (`5.105`): one corrupt TOTAL makes the
-           series unavailable rather than a silent hole. */
-        if (points.some((pt) => boundsRefusal('APY_HISTORY', pt.apyPercent) !== null)) {
-          throw new Error('defillama /chart: point outside plausible bounds');
-        }
-        return points;
-      });
+      const entry = await chartCache.revalidate(match.pool, () =>
+        requestChart(
+          this.fetchImpl,
+          match.pool,
+          Math.max(1, this.timeoutMs - (Date.now() - started))
+        )
+      );
       /**
        * ⛑ BUILT THROUGH THE NEUTRAL CONTRACT (Block C).
        *

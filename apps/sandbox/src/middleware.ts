@@ -128,7 +128,7 @@ function missingResponse(req: NextRequest, requestHeaders: Headers): NextRespons
  * - **`connect-src 'self'`** — the market providers (`DefiLlamaApyProvider`,
  *   `CoinGeckoPriceProvider`) are instantiated ONLY in `app/api/market/route.ts`,
  *   `app/api/market/history/route.ts` and `app/api/market/rate-ranges/route.ts`
- *   (PR 2). Every external call is server-side, so
+ *   (PR 2), and in the daily job behind `app/api/cron/rate-history`. Every external call is server-side, so
  *   the browser never contacts `yields.llama.fi` or `api.coingecko.com`. Granting
  *   them would widen the policy for traffic that does not exist.
  * - **`font-src 'self'`** — `next/font/google` self-hosts `Fraunces` at build

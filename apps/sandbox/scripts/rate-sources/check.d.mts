@@ -13,6 +13,7 @@ export interface CheckResult {
 }
 export const POOLS_URL: string;
 export const PROTOCOLS_URL: string;
+export const STORED_DAYS_URL: string;
 export const RPC_URLS: string[];
 export const MIN_HISTORY_DAYS: number;
 export const APP_TIMEOUT_MS: number;
@@ -22,6 +23,7 @@ export const LEGS: Record<'skySsr' | 'aaveV3' | 'compoundV3' | 'sanctumInf' | 'j
 export const toPercent: Record<'skySsr' | 'aaveV3' | 'compoundV3', (raw: bigint) => number>;
 export function pickPool(pools: readonly unknown[], leg: RateLeg): { apy: number } | null;
 export function historyProblem(body: unknown, now: number, needsBase?: boolean): string | null;
+export function storedDaysProblem(body: unknown, now: number): string | null;
 export function readWord(hex: unknown, n: number): bigint;
 export function checkRateSources(io: {
   fetch: typeof fetch;

@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { isEvidenceExpired, isRecordExpired } from '../evidenceRetention';
 import { reconcileRetention, retentionFor, type RetentionClass } from '../retentionPolicy';
-import { mayPersistNormalized, persistenceRightFor } from '../sourcePersistenceRights';
+import {
+  mayKeepRateHistory,
+  mayPersistNormalized,
+  persistenceRightFor,
+} from '../sourcePersistenceRights';
 import { EVIDENCE_SOURCES, type EvidenceSourceId } from '../types';
 
 const CLASSES: RetentionClass[] = [
@@ -121,8 +125,17 @@ describe('Block D · persistence is a declared right, not a hard-coded set', () 
     expect(mayPersistNormalized('fixture')).toBe(true);
     expect(mayPersistNormalized('coingecko')).toBe(false);
     expect(mayPersistNormalized('defillama')).toBe(false);
-    // Storing rates read from the contracts is the founder's open question (P24 batch 3).
     expect(mayPersistNormalized('arbitrum')).toBe(false);
+  });
+
+  it('should let only two sources keep daily rates, on the stated basis and without a legal claim', () => {
+    // Founder, 2026-12-23. It opens the past-rates copy only; the evidence store stays shut above.
+    expect(SOURCES.filter(mayKeepRateHistory).sort()).toEqual(['arbitrum', 'defillama']);
+    for (const source of ['arbitrum', 'defillama'] as const)
+      expect(persistenceRightFor(source).rateHistory).toEqual({
+        basis: 'FOUNDER_RISK_ACCEPTANCE',
+        legalClearance: 'NOT_CLAIMED',
+      });
   });
 
   it('should name LC-LIC-01 as the basis wherever a provider is withheld', () => {
