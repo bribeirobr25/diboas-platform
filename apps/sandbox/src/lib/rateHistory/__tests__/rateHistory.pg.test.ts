@@ -15,7 +15,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import type { SqlExecutor } from '@diboas/banking';
 import { expectedLogs } from '@/test/expectedLogs';
 import { marketUpstream, unknownUpstreams } from '@/test/marketUpstream';
-import { collectRateHistory, readAggregator, readContracts } from '../collect';
+import { collectRateHistory } from '../collect';
 import { RateHistoryStore, type StoredRate } from '../RateHistoryStore';
 
 expectedLogs({
@@ -26,6 +26,7 @@ expectedLogs({
     'market route failed',
   ],
   warn: [
+    'rate history: a side step failed',
     'rate history: trying again',
     'rate history: a source changed finished days; ours are kept',
   ],
@@ -45,6 +46,27 @@ const sql: SqlExecutor = async (strings, ...values) => {
 vi.mock('@/lib/database/client', () => ({
   sql: (strings: TemplateStringsArray, ...values: unknown[]) => sql(strings, ...values),
 }));
+
+/** Next's shared cache, as far as this file needs it: one answer per key, errors not kept. */
+const nextCache = new Map<string, unknown>();
+vi.mock('next/cache', () => ({
+  unstable_cache:
+    (read: (...a: string[]) => Promise<unknown>) =>
+    async (...args: string[]) => {
+      const key = args.join();
+      if (!nextCache.has(key)) nextCache.set(key, await read(...args));
+      return nextCache.get(key);
+    },
+}));
+const withdrawn = new Set<string>();
+vi.mock('@diboas/defi', async (original) => {
+  const defi = await original<typeof import('@diboas/defi')>();
+  return {
+    ...defi,
+    mayKeepRateHistory: (s: Parameters<typeof defi.mayKeepRateHistory>[0]) =>
+      !withdrawn.has(s) && defi.mayKeepRateHistory(s),
+  };
+});
 
 const store = new RateHistoryStore(sql);
 const noWait = async () => {};
@@ -78,6 +100,8 @@ beforeAll(async () => {
 afterAll(() => db.close());
 beforeEach(async () => {
   failing = { word: '', times: 0 };
+  nextCache.clear();
+  withdrawn.clear();
   await db.exec('TRUNCATE rate_history');
 });
 
@@ -90,6 +114,11 @@ describe('RATE-HISTORY-1: what a stored day may become', () => {
     const later = [aave(day, 'defillama', 9, '2026-12-23T23:15:00Z')];
     expect(await store.countChangedAfterFinal(later)).toBe(1);
     expect(await store.save(later)).toBe(0);
+    // The base alone counts too: the projection reads it.
+    const total = { ...later[0], totalPercent: 3.04 };
+    expect(await store.countChangedAfterFinal([{ ...total, basePercent: 2 }])).toBe(1);
+    expect(await store.countChangedAfterFinal([{ ...total, basePercent: null }])).toBe(1);
+    expect(await store.countChangedAfterFinal([{ ...total, basePercent: 3.04 }])).toBe(0);
     expect(await stored()).toEqual(['2026-12-22 defillama 3.04']);
   });
 
@@ -157,8 +186,7 @@ describe('RATE-HISTORY-1: the daily run', () => {
     expect(unknownUpstreams.splice(0)).toEqual([]);
   });
 
-  const run = () =>
-    collectRateHistory(store, { defillama: readAggregator, arbitrum: readContracts }, noWait);
+  const run = () => collectRateHistory(store, noWait);
   const callJob = async (authorization?: string) => {
     const { GET } = await import('@/app/api/cron/rate-history/route');
     return GET(
@@ -191,6 +219,72 @@ describe('RATE-HISTORY-1: the daily run', () => {
         { protocol_id, source: 'defillama', days: 400, newest: '2026-12-22', no_total: false },
       ])
     );
+  });
+
+  it('should store the very numbers the sources gave, each in its own column', async () => {
+    await run();
+    const { rows } = await db.query(
+      `SELECT protocol_id, source, total_percent::float AS total, round(base_percent, 3)::float AS base
+       FROM rate_history WHERE day = '2026-12-22' ORDER BY 1, 2`
+    );
+    const llama = { source: 'defillama', total: 5, base: 4.59 }; // the 400th point of the fake
+    const contract = (base: number) => ({ source: 'arbitrum', total: null, base });
+    expect(rows).toEqual([
+      { protocol_id: 'aaveV3', ...contract(3.042) },
+      { protocol_id: 'aaveV3', ...llama },
+      { protocol_id: 'compoundV3', ...contract(1.97) },
+      { protocol_id: 'compoundV3', ...llama },
+      { protocol_id: 'skySsr', ...contract(3.8) },
+      { protocol_id: 'skySsr', ...llama },
+    ]);
+  });
+
+  it('should have saved the contract rates while DeFiLlama is still being asked', async () => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const answer = vi.mocked(fetch).getMockImplementation() as typeof fetch;
+    vi.stubGlobal('fetch', async (input: string, init?: RequestInit) => {
+      if (String(input).endsWith('/pools')) await held;
+      return answer(input, init);
+    });
+    const running = run();
+    await vi.waitFor(async () => expect(await stored()).toHaveLength(3));
+    release();
+    expect((await running).written).toBe(3 * 400 + 3);
+  });
+
+  it('should not lose the run when only counting or removing fails', async () => {
+    for (const word of ['SELECT', 'DELETE']) {
+      failing = { word, times: 99 };
+      expect((await run()).complete, word).toBe(true);
+    }
+    expect(await stored()).toHaveLength(3 * 400 + 3);
+  });
+
+  it('should report a contract rate read after midnight as missing, not store it as another day', async () => {
+    upstream = (url) => {
+      if (url.includes('arb')) vi.setSystemTime(Date.parse('2026-12-23T00:00:06Z'));
+      return undefined;
+    };
+    expect((await run()).missing).toEqual([
+      'aaveV3:arbitrum',
+      'compoundV3:arbitrum',
+      'skySsr:arbitrum',
+    ]);
+  });
+
+  it('should not ask a source again after two minutes, so that saving still fits', async () => {
+    upstream = (url) => (url.includes('llama') ? new Response('', { status: 503 }) : undefined);
+    await collectRateHistory(store, async () => void vi.setSystemTime(Date.now() + 121_000));
+    const pools = vi.mocked(fetch).mock.calls.filter(([u]) => String(u).endsWith('/pools'));
+    expect(pools).toHaveLength(1);
+  });
+
+  it('should store nothing from a source whose right was withdrawn, and report it', async () => {
+    withdrawn.add('defillama');
+    const result = await run();
+    expect(result).toMatchObject({ complete: false, written: 3 });
+    expect(result.missing).toHaveLength(3);
   });
 
   it('should ask the sources again an hour later, not reuse what the app remembers for six', async () => {
@@ -267,19 +361,21 @@ describe('RATE-HISTORY-1: the daily run', () => {
             })
           )
         : undefined;
-    const rows = (await readAggregator(['aaveV3'])).get('aaveV3');
-    expect(rows?.map((r) => [r.day, r.totalPercent])).toEqual([
-      ['2024-12-22', 2],
-      ['2026-12-21', 5],
+    await run();
+    const { rows } = await db.query(
+      `SELECT day::text, total_percent::float AS total FROM rate_history
+       WHERE protocol_id = 'aaveV3' AND source = 'defillama' ORDER BY day`
+    );
+    expect(rows).toEqual([
+      { day: '2024-12-22', total: 2 },
+      { day: '2026-12-21', total: 5 },
     ]);
   });
 
   it('should try the database again when it is asleep, and fail when it stays down', async () => {
-    for (const word of ['SELECT', 'INSERT', 'DELETE']) {
-      failing = { word, times: 2 };
-      expect((await run()).complete, word).toBe(true);
-    }
-    failing = { word: 'INSERT', times: 3 };
+    failing = { word: 'INSERT', times: 2 };
+    expect((await run()).written).toBe(3 * 400 + 3);
+    failing = { word: 'INSERT', times: 99 };
     await expect(run()).rejects.toThrow('database asleep');
   });
 
@@ -305,6 +401,8 @@ describe('RATE-HISTORY-1: the daily run', () => {
       ),
     });
     failing = { word: 'SELECT', times: 1 };
+    expect((await ask()).status).toBe(200); // the same hour: the database is not asked again
+    vi.setSystemTime(NOW + 3_600_000);
     const down = await ask();
     expect([down.status, down.headers.get('Cache-Control')]).toEqual([503, 'no-store']);
   });

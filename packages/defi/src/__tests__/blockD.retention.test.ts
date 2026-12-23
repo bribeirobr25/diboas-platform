@@ -134,7 +134,7 @@ describe('Block D · persistence is a declared right, not a hard-coded set', () 
     for (const source of ['arbitrum', 'defillama'] as const)
       expect(persistenceRightFor(source).rateHistory).toEqual({
         basis: 'FOUNDER_RISK_ACCEPTANCE',
-        legalClearance: false,
+        legalClearance: 'NOT_CLAIMED',
       });
   });
 

@@ -199,6 +199,8 @@ async function readJson(io, url, body, read = (json) => json) {
             }
           : {}),
       });
+      if (res.headers.get('x-vercel-mitigated'))
+        throw new Error("blocked by Vercel's firewall, so its state is unknown");
       if (!res.ok) throw new Error(`answered ${res.status}`);
       const closing = res.headers.get('sunset') ?? res.headers.get('deprecation');
       // A parse error quotes the answer; the log is public, so say only what is wrong.

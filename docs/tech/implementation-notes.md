@@ -676,14 +676,17 @@ pinned by a test that was watched failing.
   open tabs refuse the whole market answer.
 - **Practice keeps its own copy of past rates (2026-12-23, `5.1135`, plan P24 batch 3, release 1).** Once a day at
   23:15 UTC `/api/cron/rate-history` saves the rates of Sky, Aave and Compound in the table `rate_history`, from
-  DeFiLlama's daily history and from the contracts, side by side (`lib/rateHistory/`). **Nothing in the app reads
+  DeFiLlama's daily history and from the contracts, side by side (`lib/rateHistory/`). The contract rates are
+  saved first and never wait for DeFiLlama. **Nothing in the app reads
   them yet.** The job never uses the app's six-hour cache nor the path that can answer with reference values: a
   value cached before midnight would become the finished day's. The rules are in the SQL: a row read after its day
   ended is final, an older reading never wins, and an aggregator value more than 48 hours late never joins a day the
   contract already has. A contract knows only the present: a day on which the whole run fails is lost once DeFiLlama
   has closed. `/api/market/rate-history` publishes the newest stored DATES, never a rate, so `RATE-SOURCE-1` can see a
-  stopped job. Rights: `mayKeepRateHistory` (founder's decision, no legal clearance claimed); the evidence store
-  stays shut. Apply migration `007` and set `CRON_SECRET` before deploying. Gate `RATE-HISTORY-1`.
+  stopped job; it reads the database once an hour whoever asks (`unstable_cache`), because a query string passes
+  the CDN and the free database has limited hours. Rights: `mayKeepRateHistory` (founder's decision, no legal clearance claimed); the evidence store
+  stays shut. Apply migration `007` and set `CRON_SECRET` before deploying,
+  then run the job once by hand. Gate `RATE-HISTORY-1`.
 - **Unit tests never reach the network.** The market route tests fake the upstreams at
   `fetch` with `src/test/marketUpstream.ts` (DeFiLlama, CoinGecko and Arbitrum contract
   answers; an unknown URL answers 404 and fails the test), so the route, the factory and the adapters still run for real. Before
@@ -920,8 +923,8 @@ pinned by a test that was watched failing.
     contract are implemented; real provider history is **not** persisted in the evidence store (daily rates
     have their own table since 2026-12-23, `5.1135`) and **F-B**, the
     first real replay consumer, is **not built** (`5.447`) — and is **blocked on a per-source
-    persistence decision (LC-LIC-01, recorded privately), not on engineering**: no provider history
-    is persisted today. **Being able to fetch a source never makes it persistable.**
+    persistence decision (LC-LIC-01, recorded privately), not on engineering**: apart from
+    those daily rates no provider history is persisted. **Being able to fetch a source never makes it persistable.**
 - **Fixture-lane F-B is WITHDRAWN and MUST NOT be implemented** (`5.447`, 2026-09-24). The fixture
   series is authored (no truth value), always regenerable (no durability value), and rolls with the
   clock — persisting it would MANUFACTURE a staleness defect. **No workaround** through hidden cache

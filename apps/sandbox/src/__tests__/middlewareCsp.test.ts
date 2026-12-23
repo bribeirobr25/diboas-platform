@@ -12,7 +12,8 @@ import { middleware } from '../middleware';
  *
  *   connect-src 'self'  — the market providers are instantiated ONLY in
  *                         `app/api/market/route.ts`, `.../history/route.ts` and
- *                         `.../rate-ranges/route.ts` (PR 2),
+ *                         `.../rate-ranges/route.ts` (PR 2), and in the daily
+ *                         job behind `app/api/cron/rate-history`,
  *                         so every external call is server-side and the browser
  *                         never contacts yields.llama.fi or api.coingecko.com.
  *   font-src 'self'     — `next/font/google` self-hosts Fraunces at build time;

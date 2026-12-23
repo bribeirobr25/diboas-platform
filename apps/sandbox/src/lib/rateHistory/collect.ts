@@ -2,7 +2,7 @@
  * The daily run that fills `rate_history` (`5.1135`, plan P24 batch 3).
  *
  * Once a day at 23:15 UTC (founder, 2026-12-23: one write a day, always at the same time). It
- * reads both sources fresh, asks again for what is missing, then writes once. While DeFiLlama is
+ * reads both sources fresh, asks again for what is missing, and saves each as soon as it is read. While DeFiLlama is
  * open its answer holds the whole past, so the next run repairs a missed day; a contract knows
  * only the present, so a day nobody read is lost.
  */
@@ -27,11 +27,12 @@ const DAY_MS = 86_400_000;
 const REQUEST_TIMEOUT_MS = 20_000;
 /** Pauses before the second and third try. */
 const PAUSES_MS = [15_000, 45_000] as const;
+/** No source is asked again after this long, so that saving still fits in the route's 300 s. */
+const LAST_TRY_MS = 120_000;
 
 const utcDay = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
 
 type Reading = Map<ContractLeg, StoredRate[]>;
-export type RateHistoryReader = (missing: readonly ContractLeg[]) => Promise<Reading>;
 
 export interface CollectionResult {
   /** Every rate was read from both sources. */
@@ -44,7 +45,7 @@ export interface CollectionResult {
 }
 
 /** DeFiLlama's whole past, limited to the days we keep; one value a day. */
-export async function readAggregator(missing: readonly ContractLeg[]): Promise<Reading> {
+async function readAggregator(missing: readonly ContractLeg[]): Promise<Reading> {
   const provider = new DefiLlamaApyProvider(undefined, REQUEST_TIMEOUT_MS, disabledSources());
   const answers = await provider.readPastRatesNow(missing);
   const reading: Reading = new Map();
@@ -69,8 +70,11 @@ export async function readAggregator(missing: readonly ContractLeg[]): Promise<R
   return reading;
 }
 
-/** The three contracts, now. The rate belongs to the day it was read. */
-export async function readContracts(missing: readonly ContractLeg[]): Promise<Reading> {
+/**
+ * The three contracts, now. A rate belongs to the day it was read: read after midnight, it is no
+ * answer for the `day` of this run, and must be reported as missing.
+ */
+async function readContracts(missing: readonly ContractLeg[], day: string): Promise<Reading> {
   const rates = await new ArbitrumContractRates(
     undefined,
     disabledSources(),
@@ -79,11 +83,11 @@ export async function readContracts(missing: readonly ContractLeg[]): Promise<Re
   const reading: Reading = new Map();
   for (const id of missing) {
     const rate = rates[id];
-    if (!rate) continue;
+    if (rate?.readAt.slice(0, 10) !== day) continue;
     reading.set(id, [
       {
         protocolId: id,
-        day: rate.readAt.slice(0, 10),
+        day,
         source: 'arbitrum',
         totalPercent: null,
         basePercent: rate.percent,
@@ -97,10 +101,13 @@ export async function readContracts(missing: readonly ContractLeg[]): Promise<Re
 const isUtcDay = (d: string): boolean =>
   /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && utcDay(Date.parse(d)) === d;
 
-/** Try, and try again after each pause. The last failure is the caller's. */
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Try, and try again after each pause while `mayRetry`. The last failure is the caller's. */
 async function withRetries<T>(
   attempt: () => Promise<T>,
-  sleep: (ms: number) => Promise<void>
+  sleep: (ms: number) => Promise<void>,
+  mayRetry: () => boolean = () => true
 ): Promise<T> {
   for (const pause of PAUSES_MS) {
     try {
@@ -108,58 +115,74 @@ async function withRetries<T>(
     } catch (error) {
       Logger.warn('rate history: trying again', { pauseMs: pause }, error);
       await sleep(pause);
+      if (!mayRetry()) throw error;
     }
   }
   return attempt();
 }
 
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+/** For what is useful but not worth losing a run for. */
+async function orZero(what: string, attempt: () => Promise<number>): Promise<number> {
+  try {
+    return await attempt();
+  } catch (error) {
+    Logger.warn('rate history: a side step failed', { what }, error);
+    return 0;
+  }
+}
 
 /**
- * One run. Throws only when the database refuses to save after every try; a source that gives
- * nothing is reported, and what the other one gave is still saved.
+ * One run. Each source is read and saved on its own, so the contract rates, which nobody can read
+ * again tomorrow, never wait for DeFiLlama. A source that gives nothing is reported and the other
+ * is still saved. Throws, after both are done, when the database refused to save.
  */
 export async function collectRateHistory(
   store: RateHistoryStore,
-  sources: Readonly<Record<RateHistorySource, RateHistoryReader>> = {
-    defillama: readAggregator,
-    arbitrum: readContracts,
-  },
   sleep: (ms: number) => Promise<void> = wait
 ): Promise<CollectionResult> {
+  const started = Date.now();
+  const day = utcDay(started);
   const missing: string[] = [];
-  const readAll = async (source: RateHistorySource): Promise<StoredRate[]> => {
-    if (!mayKeepRateHistory(source)) return [];
+
+  const readAndSave = async (
+    source: RateHistorySource,
+    read: (missing: readonly ContractLeg[], day: string) => Promise<Reading>
+  ) => {
     const got: Reading = new Map();
     const lacking = () => CONTRACT_LEGS.filter((id) => !got.has(id));
-    await withRetries(async () => {
-      for (const [id, rows] of await sources[source](lacking())) got.set(id, rows);
-      if (lacking().length > 0) throw new Error(`${source}: no answer for ${lacking().join(', ')}`);
-    }, sleep).catch(() => missing.push(...lacking().map((id) => `${id}:${source}`)));
-    return [...got.values()].flat();
+    if (mayKeepRateHistory(source)) {
+      const ask = async () => {
+        for (const [id, rows] of await read(lacking(), day)) got.set(id, rows);
+        if (lacking().length > 0) throw new Error(`${source}: nothing for ${lacking().join(', ')}`);
+      };
+      const mayRetry = () => Date.now() - started < LAST_TRY_MS;
+      await withRetries(ask, sleep, mayRetry).catch(() => undefined); // reported just below
+    }
+    missing.push(...lacking().map((id) => `${id}:${source}`));
+    const rows = [...got.values()].flat();
+    return { rows, written: await withRetries(() => store.save(rows), sleep) };
   };
-  const [aggregator, contracts] = await Promise.all([readAll('defillama'), readAll('arbitrum')]);
-  const rows = [...aggregator, ...contracts];
 
-  const changedAfterFinal = await withRetries(
-    () => store.countChangedAfterFinal(aggregator),
-    sleep
+  const [contracts, aggregator] = await Promise.allSettled([
+    readAndSave('arbitrum', readContracts),
+    readAndSave('defillama', readAggregator),
+  ]);
+  if (contracts.status === 'rejected') throw contracts.reason;
+  if (aggregator.status === 'rejected') throw aggregator.reason;
+
+  // `save` never changes a finished day, so counting afterwards counts the same.
+  const changedAfterFinal = await orZero('count', () =>
+    store.countChangedAfterFinal(aggregator.value.rows)
   );
-  const written = await withRetries(() => store.save(rows), sleep);
-  const removed = await withRetries(() => store.removeOld(), sleep);
+  const removed = await orZero('remove', () => store.removeOld());
 
-  const result = {
-    complete: missing.length === 0,
-    missing,
-    written,
-    removed,
-    changedAfterFinal,
-  };
+  const written = contracts.value.written + aggregator.value.written;
+  const complete = missing.length === 0;
   if (changedAfterFinal > 0)
     Logger.warn('rate history: a source changed finished days; ours are kept', {
       days: changedAfterFinal,
     });
-  if (result.complete) Logger.info('rate history: saved', { written, removed });
+  if (complete) Logger.info('rate history: saved', { written, removed });
   else Logger.error('rate history: incomplete', { missing: missing.join(','), written });
-  return result;
+  return { complete, missing, written, removed, changedAfterFinal };
 }

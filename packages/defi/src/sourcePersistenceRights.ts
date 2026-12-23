@@ -36,7 +36,7 @@ export interface PersistenceRight {
    */
   readonly rateHistory: {
     readonly basis: 'FOUNDER_RISK_ACCEPTANCE';
-    readonly legalClearance: false;
+    readonly legalClearance: 'NOT_CLAIMED';
   } | null;
   /** Who decides, and on what basis. */
   readonly because: string;
@@ -60,14 +60,14 @@ const PERSISTENCE_RIGHTS: Record<EvidenceSourceId, PersistenceRight> = {
   defillama: {
     mayPersistNormalized: false,
     permittedCeilingDays: null,
-    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: false },
+    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: 'NOT_CLAIMED' },
     because:
       'As coingecko for the evidence store (LC-LIC-01). Its daily rates may be kept two years for the past-rates reads of the app (founder, 2026-12-23, recorded privately); no public redistribution.',
   },
   arbitrum: {
     mayPersistNormalized: false,
     permittedCeilingDays: null,
-    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: false },
+    rateHistory: { basis: 'FOUNDER_RISK_ACCEPTANCE', legalClearance: 'NOT_CLAIMED' },
     because:
       'Public contract state. Its daily rates may be kept two years for the past-rates reads of the app (founder, 2026-12-23, recorded privately); the evidence store stays shut.',
   },

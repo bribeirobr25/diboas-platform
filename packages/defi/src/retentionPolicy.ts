@@ -79,7 +79,7 @@ const RETENTION_POLICIES: Record<RetentionClass, RetentionRule> = {
     replayDays: 365,
     boundaryObservations: 1,
     because:
-      'Retain enough normalized evidence to reproduce the complete authorized replay window without interpolation, fabricated continuity or loss of required boundary state. A COVERAGE requirement, not a 366-day TTL.',
+      'Retain enough normalized evidence to reproduce the complete authorized replay window without interpolation, fabricated continuity or loss of required boundary state. A COVERAGE requirement, not a 366-day TTL. Practice’s own copy of past rates (rate_history, 5.1135) keeps the newest 731 days per rate, by the founder’s decision of 2026-12-23.',
   },
   PROVENANCE: {
     kind: 'AT_LEAST_AS_LONG_AS',

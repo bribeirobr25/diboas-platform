@@ -24,7 +24,7 @@ export interface StoredRate {
   /** The aggregator's total rate; `null` for a contract, which knows only its base rate. */
   readonly totalPercent: number | null;
   readonly basePercent: number | null;
-  /** When it was asked for, ISO. Decides whether the row is final. */
+  /** When it was read, ISO; never later than the value. Decides whether the row is final. */
   readonly readAt: string;
 }
 
@@ -63,6 +63,7 @@ export class RateHistoryStore {
           SELECT 1 FROM rate_history c
           WHERE c.protocol_id = v.protocol_id AND c.day = v.day AND c.source = 'arbitrum'
         )
+      ORDER BY v.protocol_id, v.day, v.source -- one lock order: two runs at once cannot deadlock
       ON CONFLICT (protocol_id, day, source) DO UPDATE
       SET total_percent = EXCLUDED.total_percent,
           base_percent = EXCLUDED.base_percent,
@@ -82,7 +83,9 @@ export class RateHistoryStore {
         AS v(protocol_id text, day date, source text, total numeric, base numeric, read_at timestamptz)
       JOIN rate_history s USING (protocol_id, day, source)
       WHERE s.read_at >= (s.day + 1)::timestamp AT TIME ZONE 'UTC'
-        AND abs(s.total_percent - v.total) > ${NOTABLE_DIFFERENCE_POINTS}::numeric`;
+        AND (abs(s.total_percent - v.total) > ${NOTABLE_DIFFERENCE_POINTS}::numeric
+          OR abs(s.base_percent - v.base) > ${NOTABLE_DIFFERENCE_POINTS}::numeric
+          OR (s.base_percent IS NULL) <> (v.base IS NULL))`;
     return Number(row?.changed ?? 0);
   }
 

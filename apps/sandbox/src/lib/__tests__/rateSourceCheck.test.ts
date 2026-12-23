@@ -251,6 +251,11 @@ describe('RATE-SOURCE-1: Practice’s own copy of past rates', () => {
     const w = world();
     w.override = (url) => (url === STORED_DAYS_URL ? new Response('', { status: 503 }) : undefined);
     expect((await run(w)).failed).toHaveLength(1);
+    w.override = (url) =>
+      url === STORED_DAYS_URL
+        ? new Response('', { status: 403, headers: { 'x-vercel-mitigated': 'challenge' } })
+        : undefined;
+    expect((await run(w)).failed[0]).toContain('its state is unknown');
   });
 
   it('should name what was never stored', () => {
