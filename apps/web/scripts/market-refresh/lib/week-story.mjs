@@ -15,7 +15,14 @@
  */
 import { edgeSentence } from './card-sentences.mjs';
 import { addDays, isRealDay } from '../etf-daily/calendar.mjs';
-import { num, readLine, scoredEdgeKey } from './line-reading.mjs';
+import {
+  digitsApart,
+  isYearInWords,
+  num,
+  readLine,
+  scoredEdgeKey,
+  stateDepthEdgeKey,
+} from './line-reading.mjs';
 import { ema, nextMonthYM, sma, stochRsiK } from './regime-engine.mjs';
 import { renderTemplate, signalSlots } from './signal-slots.mjs';
 import { STATE_BEAT_ORDER } from './state-lead.mjs';
@@ -155,10 +162,13 @@ function pointsSentence(signal, prior, ctx, locale, also) {
     way = signal.values.close > before ? 'up' : 'down';
   } else if (signal.id === 'BTC-04') {
     const before = ctx.monthBefore?.['BTC-04']?.stochK;
-    if (!Number.isFinite(before)) return null;
-    const line = readLine(signal);
-    slots.priorStochK = num(before, locale, line?.kind === 'apart' ? line.digits : 0);
-    if (slots.priorStochK === slots.stochK) return edgeOf(signal, locale, ctx);
+    // The month before must stand, and print, on the other side of the floor; a revised history can
+    // put it on this month's side.
+    const digits = Number.isFinite(before) ? digitsApart(before, STOCH_FLOOR, 0) : null;
+    if (digits === null || before > STOCH_FLOOR === begins) return null;
+    slots.priorStochK = num(before, locale, digits);
+  } else if (signal.id === 'MAC-03') {
+    if (!moneyPrints(signal)) return null;
   } else if (signal.id === 'ETF-01') {
     if (!Number.isFinite(prior.values?.positives)) return null;
     slots.priorPositives = String(prior.values.positives);
@@ -166,16 +176,24 @@ function pointsSentence(signal, prior, ctx, locale, also) {
   // A figure crosses its average by moving that way itself. If it did the opposite, its earlier
   // data changed, and the sentence would tell a move that did not make the difference.
   if (expected && way !== 'flat' && way !== expected) return null;
-  // "Is now above its average" beside two equal figures: the approved "only just" sentence.
-  return (
-    (needsEdge(signal, begins) ? edgeOf(signal, locale, ctx) : null) ??
-    slotText(tpl, locale, slots, `points.${signal.id}.${key}`)
-  );
+  if (needsEdge(signal, begins)) return edgeOf(signal, locale, ctx);
+  return slotText(tpl, locale, slots, `points.${signal.id}.${key}`);
 }
+/** The floor of the fastest monthly gauge, as its sentences write it. */
+const STOCH_FLOOR = 10;
+/** Whether the changes in the money in circulation print as more than zero. */
+const moneyPrints = (signal) =>
+  !isYearInWords(signal) &&
+  (signal.state === 'ACTIVE' || stateDepthEdgeKey(signal) !== 'close.MAC-03.state');
 const opposite = (id) => (BEGINS_BY[id] === 'up' ? 'down' : 'up');
+/**
+ * "Is now above its average" beside two equal figures would read as false. The approved "only just"
+ * sentence is used where it names its measure; the general one says "this measure", which only its
+ * own titled row makes clear, so here that change is left to the row.
+ */
 const edgeOf = (signal, locale, ctx) => {
   const key = scoredEdgeKey(signal);
-  return key ? edgeSentence(signal, key, locale, ctx.edgeTpl) : null;
+  return key?.includes(signal.id) ? edgeSentence(signal, key, locale, ctx.edgeTpl) : null;
 };
 // "No longer above" stays true on the line itself; the monthly pace compares two printed figures.
 const needsEdge = (signal, begins) => {
@@ -199,23 +217,20 @@ function whatMoved(ctx, locale) {
   for (const { signal, prior } of changes) {
     if (told.length === 2) break;
     const also =
-      signal.id === 'BTC-02' &&
-      told.some((t) => t.id === 'BTC-01' && t.state === signal.state && !t.edge);
+      signal.id === 'BTC-02' && told.some((t) => t.id === 'BTC-01' && t.state === signal.state);
     const text = pointsSentence(signal, prior, ctx, locale, also);
     if (text) told.push({ id: signal.id, state: signal.state, text });
   }
-  if (told.length) {
-    const sentences = told.map((t) => t.text);
-    if (changes.length > told.length)
-      sentences.push(slotText(ctx.storyTpl.join.others, locale, {}, 'join.others'));
-    return sentences.join(' ');
-  }
   // Nothing to name: always the same two figures, never the most striking ones.
   const byId = Object.fromEntries(ctx.signals.map((s) => [s.id, s]));
-  return ['REL-03', 'MAC-02']
-    .map((id) => movedSentence(byId[id], ctx.priorById?.[id], ctx.storyTpl, locale))
-    .filter(Boolean)
-    .join(' ');
+  if (!told.length)
+    for (const id of ['REL-03', 'MAC-02']) {
+      const text = movedSentence(byId[id], ctx.priorById?.[id], ctx.storyTpl, locale);
+      if (text) told.push({ id, text });
+    }
+  if (told.length && changes.some(({ signal }) => !told.some((t) => t.id === signal.id)))
+    told.push({ text: slotText(ctx.storyTpl.join.others, locale, {}, 'join.others') });
+  return told.map((t) => t.text).join(' ');
 }
 
 // ── the two stories ─────────────────────────────────────────────────────────
@@ -228,8 +243,9 @@ function watching(phrases, storyTpl, locale) {
     slotText(storyTpl.join.unknown, locale, {}, 'join.unknown'),
   ].join(' ');
 }
-const cardWatching = ([phrase], storyTpl, locale) =>
-  phrase ? slotText(storyTpl.card.watching, locale, { phrase }, 'card.watching') : null;
+// The page and its card watch together, or neither does.
+const cardWatching = ([phrase, second], storyTpl, locale) =>
+  phrase && second ? slotText(storyTpl.card.watching, locale, { phrase }, 'card.watching') : null;
 const present = (parts) => parts.filter(Boolean);
 
 /**
@@ -287,7 +303,7 @@ export function conditionsStory(ctx, read, locale) {
 
 /** The key figure beside a condition's state word, or null without a reading. */
 export function conditionFigure(signal, storyTpl, locale) {
-  if (!isRead(signal)) return null;
+  if (!isRead(signal) || (signal.id === 'MAC-03' && !moneyPrints(signal))) return null;
   const slots = signalSlots(signal, locale);
   if (signal.id === 'MAC-03')
     return slotText(
@@ -303,4 +319,25 @@ export function conditionFigure(signal, storyTpl, locale) {
     { now: `${slots.closePrecise}${unit}`, average: `${slots.ema20Precise}${unit}` },
     'figure.average'
   );
+}
+
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+const isTexts = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
+const isStory = (v) =>
+  isTexts(v?.happened) && isTexts(v.card) && (v.watching === null || isText(v.watching));
+
+/**
+ * Hand-written corrections: a story must be whole, and correcting the text a story is made from
+ * without correcting the story would leave the old sentence on the page. Stops the generator.
+ */
+export function checkStoryOverrides(overrides) {
+  for (const [key, value] of Object.entries(overrides)) {
+    if (/^(stateView\.)?story\./.test(key) && !isStory(value))
+      throw new Error(`override ${key}: needs happened and card (lists of texts) and watching`);
+    const source = key.match(/^(summary\.plain|stateView\.lead)\.(.+)$/);
+    if (!source) continue;
+    const story = `${source[1] === 'summary.plain' ? 'story' : 'stateView.story'}.${source[2]}`;
+    if (!(story in overrides))
+      throw new Error(`override ${key}: the page shows ${story}, so correct that one too`);
+  }
 }

@@ -88,6 +88,10 @@ const FAMILIES: ReadonlyArray<{ family: RegExp; files: readonly string[] }> = [
  */
 const INJECTED: ReadonlyArray<{ file: string; namespaces: readonly string[] }> = [
   { file: 'apps/web/src/lib/market/presentationState.ts', namespaces: ['market'] },
+  {
+    file: 'apps/web/src/app/[locale]/(landing)/market/PriceSource.tsx',
+    namespaces: ['market'],
+  },
   { file: 'apps/web/src/lib/market/viewRegistry.ts', namespaces: ['market'] },
   {
     file: 'apps/web/src/components/WaitingList/hooks/useWaitlistForm.ts',

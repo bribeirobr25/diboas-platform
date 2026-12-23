@@ -34,9 +34,10 @@ import { fetchInitialAnalyticsData } from '@/lib/analytics-sdk/mock-client.serve
 import { marketCollectionSchema } from '@/lib/market/structuredData';
 import { umbrellaCardModel, type UmbrellaCardModel } from '@/lib/market/umbrellaModel';
 import { switcherDestinations, viewPath } from '@/lib/market/viewRegistry';
-import { BACKDROP_CONDITIONS, regimeLabelMap } from '@/lib/market/presentationState';
+import { BACKDROP_CONDITIONS, regimeLabelMap, editionDate } from '@/lib/market/presentationState';
 import { MarketHero } from './MarketHero';
 import { MarketViewSwitcher } from './MarketViewSwitcher';
+import { PriceSource } from './PriceSource';
 import { TextSection } from './TextSection';
 import styles from './page.module.css';
 
@@ -207,6 +208,10 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
                   </li>
                 ))}
               </ul>
+              <PriceSource
+                t={t}
+                date={editionDate(sharedRegime?.summary.story?.price_day ?? undefined, locale)}
+              />
             </section>
           </SectionErrorBoundary>
           <TextSection

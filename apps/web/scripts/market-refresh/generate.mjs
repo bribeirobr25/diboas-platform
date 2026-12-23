@@ -97,7 +97,13 @@ import {
   renderWeeklyOpener,
 } from './lib/plain-summary.mjs';
 import { BTC_WEEK_PATH, weekPriceFor } from './lib/btc-week.mjs';
-import { bitcoinStory, conditionFigure, conditionsStory, monthBefore } from './lib/week-story.mjs';
+import {
+  checkStoryOverrides,
+  bitcoinStory,
+  conditionFigure,
+  conditionsStory,
+  monthBefore,
+} from './lib/week-story.mjs';
 import { btcMonths } from './providers/inrepo.mjs';
 import { RUN_ARCHIVE_PATH, SHARED_DIR } from './lib/paths.mjs'; // 5.92: run-shared outputs
 
@@ -132,6 +138,7 @@ const overrides = activeOverrides(
   readIfExists(path.join(SHARED_DIR, 'editorial-override.json')),
   computed.computed_at
 );
+checkStoryOverrides(overrides);
 
 // ── locale number formatting (Intl, matches the rest of the site) ──────────
 // ── signal sentences ───────────────────────────────────────────────────────

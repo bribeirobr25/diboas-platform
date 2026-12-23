@@ -276,7 +276,9 @@ export function outageKind(
 ): 'full' | 'partial' | null {
   if (grammar === 'state') {
     const macro = data.signalGroups?.find((g) => g.id === 'macro_environment');
-    return macro?.signals?.length ? null : 'full';
+    const measured = BACKDROP_CONDITIONS.filter((c) => macro?.signals?.some((s) => s.id === c.id));
+    if (measured.length === BACKDROP_CONDITIONS.length) return null;
+    return measured.length ? 'partial' : 'full';
   }
   if (!data.hasRegime) return 'full';
   return data.signalGroups ? null : 'partial';

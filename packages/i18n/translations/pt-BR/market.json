@@ -75,7 +75,8 @@
       "source": "Fonte: {provider}.",
       "sourceEstimates": "Fonte: {provider}. São estimativas do provedor, não números publicados pelos fundos."
     },
-    "dataSource": "Todos os dados vêm do diBoaS Analytics."
+    "dataSource": "Todos os dados vêm do diBoaS Analytics.",
+    "priceSource": "Preço semanal do Bitcoin: preço de referência da Coin Metrics em dólares americanos, sexta-feira, {fridayDate}"
   },
   "cta": {
     "headline": "O que você quer conquistar?",

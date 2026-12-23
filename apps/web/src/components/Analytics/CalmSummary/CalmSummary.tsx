@@ -3,7 +3,7 @@ import styles from './CalmSummary.module.css';
 
 interface CalmSummaryProps {
   data: RegimeSummary;
-  length?: 'short' | 'detailed' | 'plain';
+  length?: 'short' | 'detailed';
   className?: string;
 }
 
@@ -31,19 +31,12 @@ function paragraphsOf(text: string): string[] {
 }
 
 export function CalmSummary({ data, length = 'detailed', className }: CalmSummaryProps) {
-  // Plain (grandmother) layer is optional/back-compat — render nothing if a
-  // cycle predates it (P3, 2026-07-11).
-  if (length === 'plain') {
-    if (!data.plain) return null;
-    return <p className={`${styles.summary} ${styles.plain} ${className ?? ''}`}>{data.plain}</p>;
-  }
-
   const text = length === 'short' ? data.short : data.detailed;
   const paragraphs = paragraphsOf(text ?? '');
   const classes = `${styles.summary} ${styles[length]} ${className ?? ''}`;
 
-  // Single-paragraph content keeps TODAY'S EXACT DOM — a bare <p>. `short` and
-  // `plain` are always one sentence, and a one-paragraph memo should not gain a
+  // Single-paragraph content keeps TODAY'S EXACT DOM — a bare <p>. `short` is
+  // always one sentence, and a one-paragraph memo should not gain a
   // wrapper just because the code can now handle two. The wrapper appears only
   // when there is genuinely something to separate.
   if (paragraphs.length <= 1) return <p className={classes}>{text}</p>;

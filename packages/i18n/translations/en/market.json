@@ -75,7 +75,8 @@
       "source": "Source: {provider}.",
       "sourceEstimates": "Source: {provider}. These are the provider's estimates, not figures published by the funds."
     },
-    "dataSource": "All data comes from diBoaS Analytics."
+    "dataSource": "All data comes from diBoaS Analytics.",
+    "priceSource": "Bitcoin's weekly price: Coin Metrics reference price in US dollars, Friday, {fridayDate}"
   },
   "cta": {
     "headline": "What do you want to achieve?",

@@ -29,10 +29,10 @@ const en = (ns: string) => flatten(JSON.parse(readFileSync(join(I18N, `${ns}.jso
 /** Every `t('key', 'literal')` call in a file (whitespace and line breaks tolerated). */
 export function inlineFallbacks(source: string): Array<{ key: string; fallback: string }> {
   const flat = source.replace(/\s+/g, ' ');
-  const re = /\bt\(\s*(['`])([a-zA-Z0-9_.]+)\1\s*,\s*'((?:[^'\\]|\\.)*)'/g;
+  const re = /\bt\(\s*(['`])([a-zA-Z0-9_.]+)\1\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g;
   const found: Array<{ key: string; fallback: string }> = [];
   for (let m = re.exec(flat); m; m = re.exec(flat)) {
-    found.push({ key: m[2], fallback: m[3].replace(/\\'/g, "'") });
+    found.push({ key: m[2], fallback: (m[3] ?? m[4]).replace(/\\(['"])/g, '$1') });
   }
   return found;
 }
@@ -45,6 +45,7 @@ export function inlineFallbacks(source: string): Array<{ key: string; fallback: 
 const FILES: Array<[file: string, chain: string[], minCalls: number]> = [
   ['MarketViewShell.tsx', ['market', 'market-bitcoin'], 40], // `why`, `life`: Bitcoin's own
   ['UmbrellaView.tsx', ['market'], 19], // 19 since P19 B2 dropped the band's waitlist label
+  ['PriceSource.tsx', ['market'], 1],
   ['StateViewSections.tsx', ['market-backdrop', 'market'], 4],
 ];
 
@@ -76,6 +77,9 @@ describe('/market inline fallbacks equal the approved en copy', () => {
   it('should extract a call split across lines', () => {
     const src = "t(\n  'a.b',\n  'It\\'s here'\n)";
     expect(inlineFallbacks(src)).toEqual([{ key: 'a.b', fallback: "It's here" }]);
+    expect(inlineFallbacks("t('a.b', \"It's here\")")).toEqual([
+      { key: 'a.b', fallback: "It's here" },
+    ]);
   });
 });
 

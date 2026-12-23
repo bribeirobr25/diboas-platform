@@ -102,7 +102,7 @@
 .stateDepthBody {
   /* The backdrop depth paragraph is prose with its own measure. It never
      carried CalmSummary's typography — only the dead override above — so it sat
-     at 103 characters per line. 62ch matches its sibling `.stateExplainer`. */
+     at 103 characters per line. 62ch is the measure of the page's text. */
   max-width: 62ch;
   margin: 0;
 }
@@ -113,7 +113,7 @@
   justify-content: center;
 }
 /* 2026-10-21: why a LOW badge is low, directly under the pills. */
-.confidenceReason {
+.textBody .confidenceReason {
   max-width: 42ch;
   margin: var(--spacing-sm-plus) auto 0;
   color: var(--editorial-ink-soft);

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   bitcoinStory,
+  checkStoryOverrides,
   conditionFigure,
   conditionsStory,
   monthBefore,
@@ -237,7 +238,39 @@ const WEEKS: [week: string, input: Week, expected: string[]][] = [
   [
     'a figure only just past its average',
     { now: { 'REL-03': { state: 'ACTIVE', values: { close: 25100.004, ema20: 25100 } } } },
-    ['edge.close.counts'],
+    ['moved.market.up', 'moved.money.flat'],
+  ],
+  [
+    'an unnamed near tie beside another change: left to its row, and said to have changed',
+    {
+      now: {
+        'BTC-01': { state: 'ACTIVE', values: { close: 80001, ema20: 80000 } },
+        'BTC-02': { state: 'ACTIVE', values: { close: 80001 } },
+      },
+      before: { 'BTC-01': december, 'BTC-02': december },
+    },
+    ['points.BTC-02.begins', 'others'],
+  ],
+  [
+    'only an unnamed near tie, of a measure the steady figures do not show',
+    { now: { 'REL-01': { state: 'ACTIVE', values: { ratio: 16.2001 } } } },
+    ['moved.market.down', 'moved.money.flat', 'others'],
+  ],
+  [
+    'the fastest gauge stops, but the revised month before is on the same side of its floor',
+    {
+      now: { 'BTC-04': { state: 'INACTIVE', values: { stochK: 8 } } },
+      before: { 'BTC-04': { state: 'ACTIVE', ...december } },
+    },
+    ['moved.market.down', 'moved.money.flat', 'others'],
+  ],
+  [
+    'money in circulation begins to grow by less than can be shown',
+    {
+      now: { 'MAC-03': { values: { roc12m: 0.004, mom: 3 } } },
+      before: { 'MAC-03': { state: 'INACTIVE', anchor: '2026-10-01' } },
+    },
+    ['moved.market.down', 'moved.money.flat', 'others'],
   ],
   [
     'a figure that stops counting a hair above its average: "no longer below" is still true',
@@ -340,6 +373,25 @@ describe('WEEK-STORY-1: what moved, for every kind of week', () => {
     expect(small).toContain('is still at 4.90%, as it was a week earlier.');
   });
 
+  it('should print the month before on its own side of the floor of 10', () => {
+    const week = {
+      now: { 'BTC-04': { state: 'INACTIVE', values: { stochK: 5 } } },
+      before: { 'BTC-04': { state: 'ACTIVE', ...december } },
+    };
+    const ctx = { ...context(week), monthBefore: { 'BTC-04': { stochK: 10.3 } } };
+    expect(bitcoinStory(ctx, READ, 'en').happened[2]).toContain('is at 5, after 10.3 the month');
+  });
+
+  it('should never print a sentence that says "this measure" without naming it', () => {
+    const generic = ['close.counts', 'close.adds_nothing', 'exact.average'];
+    for (const locale of LOCALES)
+      for (const [, week] of WEEKS)
+        for (const key of generic)
+          expect(bitcoin(week, locale).happened.join(' ')).not.toContain(
+            edgeTpl.sentences[key][locale].split('{')[0]
+          );
+  });
+
   it('should name the changes heaviest first, and none while our ETF data changed', () => {
     const week = { now: { ...toMac02Off.now, 'ETF-01': { state: 'ACTIVE' } } };
     const ids = (w: Week) => pointChanges(context(w)).map((c: { signal: Signal }) => c.signal.id);
@@ -408,7 +460,9 @@ describe('WEEK-STORY-1: the rest of the story', () => {
       'We are keeping an eye on whether A, and whether B. We do not know what will happen.'
     );
     expect(bitcoinStory(context(), { ...READ, phrases: [] }, 'en').watching).toBeNull();
-    expect(bitcoinStory(context(), { ...READ, phrases: ['whether A'] }, 'en').watching).toBeNull();
+    const one = bitcoinStory(context(), { ...READ, phrases: ['whether A'] }, 'en');
+    expect(one.watching).toBeNull();
+    expect(one.card.join(' ')).not.toContain('whether A'); // the page and its card, or neither
   });
 
   it('should carry no score number on a card, and say when our own data changed', () => {
@@ -464,6 +518,31 @@ describe('WEEK-STORY-1: the rest of the story', () => {
       '5.1% over the year, -20 billion dollars in the month (November)'
     );
     expect(conditionFigure({ ...by['MAC-01'], state: 'UNAVAILABLE' }, storyTpl, 'en')).toBeNull();
+    const still = { ...by['MAC-03'], values: { roc12m: 0.004, mom: 3 } };
+    expect(conditionFigure(still, storyTpl, 'en')).toBeNull(); // never "0.00% over the year"
+  });
+});
+
+describe('WEEK-STORY-1: corrections by hand', () => {
+  const story = { happened: ['A.'], card: ['B.'], watching: null };
+  it('should accept a whole story, alone or with the text it is made from', () => {
+    checkStoryOverrides({
+      'story.en': story,
+      'stateView.story.de': story,
+      'signal.MAC-01.en': 'x',
+    });
+    checkStoryOverrides({ 'summary.plain.en': 'x', 'story.en': story });
+    checkStoryOverrides({ 'stateView.lead.es': 'x', 'stateView.story.es': story });
+  });
+  it.each([
+    [{ 'story.en': 'a text' }],
+    [{ 'story.en': { ...story, card: [] } }],
+    [{ 'stateView.story.en': { ...story, watching: 1 } }],
+    [{ 'summary.plain.en': 'x' }],
+    [{ 'summary.plain.en': 'x', 'story.de': story }],
+    [{ 'stateView.lead.pt-BR': 'x', 'story.pt-BR': story }],
+  ])('should stop at %j', (overrides) => {
+    expect(() => checkStoryOverrides(overrides)).toThrow(/override/);
   });
 });
 

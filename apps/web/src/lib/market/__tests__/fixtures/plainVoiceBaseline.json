@@ -1633,7 +1633,7 @@
       "es": "||1353e4a86bab",
       "de": "||f6967ee6c969"
     },
-    "market-bitcoin.json:dashboard.priceSource": {
+    "market.json:dashboard.priceSource": {
       "en": "fridayDate||7a390cacb4ee",
       "pt-BR": "fridayDate||6d3a2e3ea584",
       "es": "fridayDate||dce34e6aa63a",

@@ -242,7 +242,6 @@ describe('(e) the market writes no fluid size as a literal (5.914)', () => {
       'font-size-score': 'clamp(3.5rem, 10vw, 6rem)',
       'font-size-summary': 'clamp(1.1rem, 1.6vw, 1.3rem)',
       'font-size-summary-sm': 'clamp(1.02rem, 1.4vw, 1.2rem)',
-      'font-size-summary-lg': 'clamp(1.15rem, 1.7vw, 1.4rem)',
     };
     for (const [name, value] of Object.entries(PINNED)) {
       const defs = [...tokens.matchAll(new RegExp(`--editorial-${name}:\\s*([^;]+);`, 'g'))];

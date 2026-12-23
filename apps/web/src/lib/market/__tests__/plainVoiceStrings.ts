@@ -47,6 +47,7 @@ export const PAGE_KEYS: Record<string, readonly string[]> = {
     'fallback.partialOutageBody',
     'conditions.sectionExplainer',
     'dashboard.signalsSectionTitle',
+    'dashboard.priceSource',
     'steps.happened',
     'steps.reading',
     'steps.why',
@@ -57,14 +58,7 @@ export const PAGE_KEYS: Record<string, readonly string[]> = {
     'umbrella.links.backdrop',
     'umbrella.conditions.liquidity.inactive',
   ],
-  'market-bitcoin.json': [
-    'hero.title',
-    'hero.subtitle',
-    'why',
-    'life',
-    'dashboard.dataSource',
-    'dashboard.priceSource',
-  ],
+  'market-bitcoin.json': ['hero.title', 'hero.subtitle', 'why', 'life', 'dashboard.dataSource'],
   'market-backdrop.json': [
     'hero.title',
     'hero.subtitle',

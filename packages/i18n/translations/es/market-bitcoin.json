@@ -10,8 +10,7 @@
     "title": "Adelaide Market: Bitcoin"
   },
   "dashboard": {
-    "dataSource": "Las puntuaciones de esta página las calcula diBoaS Analytics.",
-    "priceSource": "Precio semanal de Bitcoin: precio de referencia de Coin Metrics en dólares estadounidenses, viernes, {fridayDate}"
+    "dataSource": "Las puntuaciones de esta página las calcula diBoaS Analytics."
   },
   "why": "El precio de Bitcoin puede cambiar mucho en pocos días, y el precio por sí solo cuenta poco de lo que pasa a su alrededor. Por eso, cada semana miramos cuatro cosas: la tendencia del propio Bitcoin, las condiciones del dinero, el dinero que entra y sale de los grandes fondos, y cómo está Bitcoin frente al oro y al índice bursátil Nasdaq, además de cómo va ese índice. Eso da contexto. No dice nada sobre hacia dónde irá el precio.",
   "life": "Piensa en algo que quieres para una fecha concreta: un viaje, un curso, una casa nueva. Si el dinero para eso está en algo que cambia mucho de valor, como Bitcoin, hoy no puedes saber cuánto habrá ese día. Nuestra lectura tampoco lo sabe: describe las condiciones de ahora, no tu meta ni el futuro."

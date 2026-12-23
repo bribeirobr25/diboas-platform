@@ -74,7 +74,7 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
   // `stateCardLine` (2026-10-18 compliance pass).
   const fallback = macro.summary && !MM2_SCORE_FRAGMENT.test(macro.summary) ? macro.summary : '';
   const story = macro.state_view?.story;
-  const happened = story?.happened ?? [macro.state_view?.lead ?? fallback];
+  const happened = story?.happened.length ? story.happened : [macro.state_view?.lead ?? fallback];
   const depth = macro.state_view?.depth;
 
   return (

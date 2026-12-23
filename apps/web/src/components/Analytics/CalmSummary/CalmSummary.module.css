@@ -26,11 +26,3 @@
   font-size: var(--editorial-font-size-summary-sm);
   line-height: 1.7;
 }
-
-/* Plain (grandmother) layer — larger, warmer, the first thing read (P3). */
-.plain {
-  font-size: var(--editorial-font-size-summary-lg);
-  line-height: 1.65;
-  color: var(--editorial-ink);
-  font-weight: 450;
-}

@@ -204,6 +204,18 @@ describe('MARKET-ORDER-1: other weeks', () => {
     );
     cleanup();
     expect((await show('bitcoin', 'en', withDay(null))).textContent).not.toContain('Coin Metrics');
+    cleanup();
+    // Also where the panel of sources is missing, and on the overview, whose card tells the price.
+    const noPanel = (d: AnalyticsInitialData) => {
+      withDay('2026-12-18')(d);
+      d.dataStatus = null;
+    };
+    expect((await show('bitcoin', 'en', noPanel)).textContent).toContain('Coin Metrics');
+    cleanup();
+    const overview = await show('overview', 'en', withDay('2026-12-18'));
+    expect(overview.textContent).toContain('Coin Metrics reference price');
+    cleanup();
+    expect((await show('overview', 'en', withDay(null))).textContent).not.toContain('Coin Metrics');
   });
 
   it('should say so when a page has none of the data it is made of (5.684)', async () => {
@@ -212,7 +224,9 @@ describe('MARKET-ORDER-1: other weeks', () => {
     const noRegime = (d: AnalyticsInitialData) => void (d.regime = null);
     expect((await show('backdrop', 'en', noSignals)).textContent).toContain(outage);
     cleanup();
-    expect((await show('backdrop', 'en', noRegime)).textContent).not.toContain(outage);
+    const undated = await show('backdrop', 'en', noRegime);
+    expect(undated.textContent).not.toContain(outage);
+    expect(undated.querySelector('time')).not.toBeNull(); // the date does not hang on the score
     cleanup();
     expect((await show('bitcoin', 'en', noRegime)).textContent).toContain(outage);
     cleanup();
@@ -231,10 +245,20 @@ describe('MM2_SCORE_FRAGMENT finds the total without its noun (5.634)', () => {
     '2/14',
     '{score} of {max}',
     '2 of 3 points',
+    '12 out of 14',
+    '2 de los 14',
+    '2 von insgesamt 14',
+    '2 dos 14 pontos',
+    '1 de 1 punto',
+    '1 von 3 Punkte',
   ])('should find it in "%s"', (text) => expect(text).toMatch(MM2_SCORE_FRAGMENT));
   it.each([
     '1 of the last 4 full weeks',
     '18 de dezembro',
+    '3 of 14 trading days',
+    '3 von 14 Tagen',
+    '10 de 14 de noviembre',
+    '11/14/2026',
     'cayó un 3%, de 14.500 a 14.000',
     '10%, von 14.000',
   ])('should leave "%s" alone', (text) => expect(text).not.toMatch(MM2_SCORE_FRAGMENT));

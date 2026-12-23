@@ -283,7 +283,6 @@
   --editorial-font-size-score: clamp(3.5rem, 10vw, 6rem);
   --editorial-font-size-summary: clamp(1.1rem, 1.6vw, 1.3rem);
   --editorial-font-size-summary-sm: clamp(1.02rem, 1.4vw, 1.2rem);
-  --editorial-font-size-summary-lg: clamp(1.15rem, 1.7vw, 1.4rem);
 
   /* ===================================================================
      REDESIGN SEMANTIC ROLES ("Adelaide's World") — additive aliases only.

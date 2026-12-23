@@ -222,7 +222,11 @@ describe('the page header and order (docs #368)', () => {
   });
 
   it('should judge each page by the data it is made of (5.684)', () => {
-    const macro = [{ id: 'macro_environment', signals: [{ id: 'MAC-01' }] }] as never;
+    const measured = (...ids: string[]) =>
+      [{ id: 'macro_environment', signals: ids.map((id) => ({ id })) }] as never;
+    const macro = measured('MAC-01', 'MAC-02', 'MAC-03');
+    const two = measured('MAC-01', 'MAC-03');
+    expect(outageKind('state', { hasRegime: true, signalGroups: two })).toBe('partial');
     const empty = [{ id: 'macro_environment', signals: [] }] as never;
     expect(outageKind('state', { hasRegime: false, signalGroups: macro })).toBeNull();
     expect(outageKind('state', { hasRegime: true, signalGroups: undefined })).toBe('full');

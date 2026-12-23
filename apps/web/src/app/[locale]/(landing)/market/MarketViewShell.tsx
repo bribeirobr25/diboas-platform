@@ -57,6 +57,7 @@ import { viewPath, type MarketViewDef } from '@/lib/market/viewRegistry';
 import { MarketViewSwitcher } from './MarketViewSwitcher';
 import { StateViewSections } from './StateViewSections';
 import { MarketHero } from './MarketHero';
+import { PriceSource } from './PriceSource';
 import { TextSection } from './TextSection';
 import styles from './page.module.css';
 
@@ -308,7 +309,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
         <MarketHero
           title={heroTitle}
           line={heroSubtitle}
-          updatedAt={regime?.last_updated_at}
+          updatedAt={regime?.last_updated_at ?? dataStatus?.last_successful_update_at ?? undefined}
           locale={locale}
         />
 
@@ -351,7 +352,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
               <TextSection
                 step="happened"
                 title={t('steps.happened', 'What happened')}
-                paragraphs={story?.happened ?? [regime.summary.plain]}
+                paragraphs={story?.happened.length ? story.happened : [regime.summary.plain]}
               />
               {/* The score is never behind a fold and never before the story (gate MARKET-ORDER-1). */}
               <TextSection step="reading" title={t('steps.reading', 'Our reading')}>
@@ -554,17 +555,11 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                     </li>
                   ))}
                 </ul>
-                {view.grammar === 'scored' && priceDate ? (
-                  <p className={styles.priceSource}>
-                    {t(
-                      'dashboard.priceSource',
-                      "Bitcoin's weekly price: Coin Metrics reference price in US dollars, Friday, {fridayDate}"
-                    ).replace('{fridayDate}', priceDate)}
-                  </p>
-                ) : null}
               </section>
             </SectionErrorBoundary>
           ) : null}
+          {/* Tied to the price, not to the panel above: a price is never shown without its source. */}
+          {view.grammar === 'scored' ? <PriceSource t={t} date={priceDate} /> : null}
         </Container>
 
         {/* The invitation to Practice, after everything about the market, and share. */}

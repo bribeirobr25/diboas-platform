@@ -32,7 +32,7 @@ export function SignalCard({ data, unavailableLabel, signalContent, className }:
   const startsOpen = Boolean(data.signals?.some((sig) => signalContent?.[sig.id]));
   const pct = data.max_points > 0 ? Math.round((data.points_awarded / data.max_points) * 100) : 0;
   const [width, setWidth] = useState(pct);
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const ran = useRef(false);
 
   useEffect(() => {
@@ -79,30 +79,26 @@ export function SignalCard({ data, unavailableLabel, signalContent, className }:
       open={startsOpen || undefined}
       data-market-starts-open={startsOpen || undefined}
     >
-      {/* Spec note: <summary> permits phrasing content and headings: every other
-          child is a <span> (display set in CSS), never a <div>. */}
-      <summary className={styles.rowSummary}>
-        <span ref={ref} className={styles.rowHead}>
-          {/* Unavailable: "0/2" stays in the accessible name (WCAG 2.5.3, the
+      {/* Spec note: <summary> permits phrasing content and headings as its own children, so the
+          heading is a direct child and the rest are <span>s placed by the summary's grid. */}
+      <summary ref={ref} className={styles.rowSummary}>
+        {/* Unavailable: "0/2" stays in the accessible name (WCAG 2.5.3, the
               name contains the visible label) and is never alone in it: the
               Unavailable word and the summary line follow it. */}
-          <span className={styles.value}>
-            {data.points_awarded}
-            <span className={styles.valueMax}>/{data.max_points}</span>
-          </span>
-          <span className={styles.body}>
-            <h3 className={styles.name}>{data.title}</h3>
-            {unavailable ? (
-              <span className={styles.unavailable}>{unavailableLabel}</span>
-            ) : (
-              <span className={styles.bar}>
-                <span className={styles.barFill} style={{ width: `${width}%` }} />
-              </span>
-            )}
-            <span className={styles.desc}>{data.summary}</span>
-          </span>
-          <span className={styles.chevron} aria-hidden="true" />
+        <span className={styles.value}>
+          {data.points_awarded}
+          <span className={styles.valueMax}>/{data.max_points}</span>
         </span>
+        <h3 className={styles.name}>{data.title}</h3>
+        {unavailable ? (
+          <span className={styles.unavailable}>{unavailableLabel}</span>
+        ) : (
+          <span className={styles.bar}>
+            <span className={styles.barFill} style={{ width: `${width}%` }} />
+          </span>
+        )}
+        <span className={styles.desc}>{data.summary}</span>
+        <span className={styles.chevron} aria-hidden="true" />
       </summary>
       <div className={styles.detailBody}>
         {data.signals && data.signals.length > 0 ? (
