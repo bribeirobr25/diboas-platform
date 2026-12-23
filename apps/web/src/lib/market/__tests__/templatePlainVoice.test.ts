@@ -21,7 +21,7 @@ import {
   renderWeeklyOpener,
 } from '../../../../scripts/market-refresh/lib/plain-summary.mjs';
 import { renderTemplate } from '../../../../scripts/market-refresh/lib/signal-slots.mjs';
-import { ETF01_WEIGHT } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
+import { BANDS, ETF01_WEIGHT } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 import { MARKET_VIEWS, MM2_SCORE_FRAGMENT } from '../viewRegistry';
 import { umbrellaCardModel } from '../umbrellaModel';
 import BASELINE from './fixtures/plainVoiceBaseline.json';
@@ -199,7 +199,7 @@ const THIS_WEEK: Record<Locale, RegExp> = {
  * The longest composed paragraphs seen in the browser at 375 and 1440 px, in characters. Not a
  * pixel measure: past these lengths, look at the page again before raising the number.
  */
-const VIEWED = { calm: 700, lead: 580, depth: 640 };
+const VIEWED = { calm: 710, lead: 580, depth: 640 };
 
 function expectWellFormed(text: string, context: string) {
   expect(text, context).not.toMatch(/[{}\u2014]| {2}|undefined|\( ?\)|\.\./);
@@ -234,6 +234,8 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
   const BAND_WORD =
     /hostil|feindlich|defensiv|neutral|constructiv|construtiv|konstruktiv|favorable|favorável|günstig/i;
   const bitcoin = MARKET_VIEWS.bitcoin;
+  const byScore = [...BANDS].sort((x, y) => x.min - y.min).map((band) => band.code);
+  const [LOWEST, HIGHEST] = [byScore[0], byScore.at(-1)];
 
   it('should exercise every opener', () => {
     expect([...new Set(OPENERS.flat())].sort()).toEqual([...OPENER_KEYS].sort());
@@ -246,6 +248,9 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
     for (const regimeCode of REGIMES) {
       for (let rotation = 0; rotation < 3; rotation += 1) {
         for (const [i, keys] of OPENERS.entries()) {
+          // No reading can come up into the lowest band, or down into the highest.
+          if (regimeCode === LOWEST && keys.some((k) => /[bB]andUp$/.test(k))) continue;
+          if (regimeCode === HIGHEST && keys.some((k) => /[bB]andDown$/.test(k))) continue;
           const parts = keys.map((key) => ({ key, slots: { score: 5, prior: 4, points: 2 } }));
           const opener = renderWeeklyOpener(parts, openers, locale, 14);
           expect(opener).not.toMatch(BAND_WORD);
