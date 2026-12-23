@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { etfWeek } from '../../market/__tests__/fixtures/experimentalAudit';
 import { BANDS } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 
 const ROOT = path.resolve(__dirname, '../../../../../..');
@@ -19,7 +20,7 @@ type Signal = { id: string; state: string; points: number; values: object };
 const bandOf = (score: number) => BANDS.find((b) => score >= b.min && score <= b.max)!.code;
 
 /** The regime the generator writes one week on, ETF-01 going from `before` to `now`. */
-function nextWeek(before: object[], now: object) {
+function nextWeek(before: object[], now: object, publishFile = true) {
   copy = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'generator-gap-')));
   for (const dir of ['apps/web/scripts', 'apps/web/data/market', 'apps/web/src/lib/market-data'])
     fs.cpSync(path.join(ROOT, dir), path.join(copy, dir), { recursive: true });
@@ -62,17 +63,29 @@ function nextWeek(before: object[], now: object) {
       regime_code: bandOf(score),
     })
   );
+  if (publishFile) fs.writeFileSync(file('etf01-weekly.json'), JSON.stringify(WEEK));
   execFileSync('node', ['apps/web/scripts/market-refresh/generate.mjs'], {
     cwd: copy,
     stdio: 'pipe',
   });
-  return { regime: read('regime.json'), base };
+  const signals: { groups: { signals: { id: string; week_flows?: object }[] }[] } =
+    read('signals.json');
+  const shown = signals.groups.flatMap((g) => g.signals).find((s) => s.id === 'ETF-01')!;
+  return { regime: read('regime.json'), base, bars: shown.week_flows };
 }
 
-const on = { state: 'ACTIVE', points: 2, values: { positives: 4 } };
+// The public file behind the reading: its Friday and its total are the reading's own.
+const WEEK = etfWeek('2026-11-06', [1, 1, 1, 7]);
+const on = {
+  state: 'ACTIVE',
+  points: 2,
+  anchor: '2026-11-06',
+  values: { positives: 4, lastFlowUsd: 7 },
+};
 const unread = {
   state: 'UNAVAILABLE',
   points: 0,
+  anchor: null,
   values: { variant: 'unread', reason: 'no-summary' },
 };
 
@@ -83,7 +96,7 @@ describe('generate.mjs — a reading that goes missing and comes back', () => {
   ] as const)(
     'should open with our data, not the market, when it is %s',
     (change, before, now, words) => {
-      const { regime, base } = nextWeek([...before], now);
+      const { regime, base, bars } = nextWeek([...before], now);
       expect(regime.coverage.reading_gap).toEqual({ signal_id: 'ETF-01', change, points: 2 });
       const plain: string = regime.summary.en.plain;
       expect(plain.startsWith(words), plain).toBe(true);
@@ -91,7 +104,19 @@ describe('generate.mjs — a reading that goes missing and comes back', () => {
         `Counting only the other measures, the score is unchanged at ${base} of 14.`
       );
       expect(plain).not.toMatch(/The score (rose|fell)/);
+      // The bars are there with a reading and gone without one; the chart's note names the week.
+      if (change === 'missing') expect(bars).toBeUndefined();
+      else expect(bars).toMatchObject({ week_end: '2026-11-06', net_usd: 7 });
+      expect(regime.coverage.unread_weeks).toEqual([
+        { signal_id: 'ETF-01', day: expect.any(String), moves_score: true },
+      ]);
     },
     30_000
   );
+
+  it('should stop, and change nothing, when the file is not the one behind the reading', () => {
+    expect(() => nextWeek([on], on, false)).toThrow(/not the published reading/);
+    const shown = fs.readFileSync(path.join(copy, SHARED, 'signals.json'), 'utf8');
+    expect(shown).toBe(fs.readFileSync(path.join(ROOT, SHARED, 'signals.json'), 'utf8'));
+  }, 30_000);
 });

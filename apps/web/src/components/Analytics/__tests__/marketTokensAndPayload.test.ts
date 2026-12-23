@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stripComments } from '@diboas/test-support';
+import { fetchInitialAnalyticsData } from '@/lib/analytics-sdk/mock-client.server';
 
 const SRC = path.resolve(__dirname, '../../..');
 const read = (rel: string) => fs.readFileSync(path.join(SRC, rel), 'utf8');
@@ -37,12 +38,13 @@ describe('(c) the badge/card modules use tokens for text, spacing and radii', ()
     'RegimeScore/RegimeScore.module.css',
     'ConfidenceBadge/ConfidenceBadge.module.css',
     'RegimeLabel/RegimeLabel.module.css',
+    'EtfWeekChart/EtfWeekChart.module.css',
   ];
   // A declaration whose value has a px/rem literal (no clamp() exemption since 5.914).
   const LITERAL =
     /^\s*(font-size|padding(-[a-z]+)?|margin(-[a-z]+)?|gap|row-gap|column-gap|border-radius|min-height)\s*:\s*[^;]*\b\d+(\.\d+)?(px|rem)\b/m;
 
-  it('should have no literal sizes in any of the five modules', () => {
+  it('should have no literal sizes in any of these modules', () => {
     for (const m of MODULES) {
       const css = read(`components/Analytics/${m}`).replace(/\/\*[\s\S]*?\*\//g, '');
       expect(css.match(LITERAL)?.[0] ?? null, m).toBeNull();
@@ -99,6 +101,17 @@ describe('(d) a client component on the market views gets only the fields it dec
   });
 });
 
+describe('(g) the ETF bars reach the browser as finished rows, never as their record (MP-12)', () => {
+  it.each(['en', 'pt-BR', 'es', 'de'] as const)(
+    'should keep it out of the signals in %s',
+    async (l) => {
+      const data = await fetchInitialAnalyticsData(l);
+      expect(JSON.stringify(data.signals)).not.toContain('week_flows');
+      expect(JSON.stringify(data.regime)).not.toContain('week_flows');
+    }
+  );
+});
+
 describe('(e) every date the market views format is formatted in UTC (5.631)', () => {
   it('should pass timeZone UTC to every date format in the market views', () => {
     // presentationState.ts formats the history chart's day and month labels on
@@ -108,6 +121,7 @@ describe('(e) every date the market views format is formatted in UTC (5.631)', (
       'app/[locale]/(landing)/market/UmbrellaView.tsx',
       'app/[locale]/(landing)/market/StateViewSections.tsx',
       'lib/market/presentationState.ts',
+      'lib/market/etfWeekChart.ts',
     ];
     const missing: string[] = [];
     for (const f of files) {

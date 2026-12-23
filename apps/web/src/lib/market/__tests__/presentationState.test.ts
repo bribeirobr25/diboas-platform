@@ -43,11 +43,13 @@ describe('conditionWordSuffix', () => {
   });
 });
 
+const NO_GAP = { gap: '', gapMoves: '' };
+
 describe('coverageNotes', () => {
   const coverage = { suspended: [{ signal_id: 'ETF-01', points: 2, since: '2026-10-19' }] };
 
   it('should return no notes when nothing is suspended, or when the field is absent', () => {
-    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}', ...NO_GAP };
     expect(coverageNotes({ suspended: [] }, 14, 'en', t)).toEqual({ score: null, chart: null });
     expect(coverageNotes(undefined, 14, 'en', t)).toEqual({ score: null, chart: null });
   });
@@ -58,6 +60,8 @@ describe('coverageNotes', () => {
       score: d.coverageNote,
       chart: d.chartCoverageNote,
       pause: d.chartPauseNote,
+      gap: d.chartGapNote,
+      gapMoves: d.chartGapMovesNote,
     });
     expect(notes.score).toContain('2');
     expect(notes.score).toContain('14');
@@ -69,7 +73,7 @@ describe('coverageNotes', () => {
   });
 
   it('should date the chart note in the reader’s locale, from UTC', () => {
-    const t = { score: '', chart: '{date}', pause: '' };
+    const t = { score: '', chart: '{date}', pause: '', ...NO_GAP };
     expect(coverageNotes(coverage, 14, 'en', t).chart).toBe('October 19, 2026');
     expect(coverageNotes(coverage, 14, 'de', t).chart).toBe('19. Oktober 2026');
   });
@@ -84,6 +88,8 @@ describe('coverageNotes: a pause that ended (plan MP-12)', () => {
       score: d.coverageNote,
       chart: d.chartCoverageNote,
       pause: d.chartPauseNote,
+      gap: d.chartGapNote,
+      gapMoves: d.chartGapMovesNote,
     });
     expect(notes.score).toBeNull();
     expect(notes.chart).toMatch(/19[^{}]*16/);
@@ -91,7 +97,7 @@ describe('coverageNotes: a pause that ended (plan MP-12)', () => {
   });
 
   it('should name an earlier pause and the current one, each with its own dates', () => {
-    const t = { score: 's', chart: 'now {date}.', pause: 'then {since} to {date}.' };
+    const t = { score: 's', chart: 'now {date}.', pause: 'then {since} to {date}.', ...NO_GAP };
     const both = {
       suspended: [{ signal_id: 'ETF-01', points: 2, since: '2027-01-05' }],
       past_pauses: [past],
@@ -104,13 +110,13 @@ describe('coverageNotes: a pause that ended (plan MP-12)', () => {
 
 describe('coverageNotes — scoped to the ETF flow indicator (2026-10-18)', () => {
   it('should not lend the ETF sentences to another suspended signal', () => {
-    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}', ...NO_GAP };
     const other = { suspended: [{ signal_id: 'MAC-03', points: 1, since: '2026-11-02' }] };
     expect(coverageNotes(other, 14, 'en', t)).toEqual({ score: null, chart: null });
   });
 
   it('should find the ETF-01 entry wherever it sits in the list', () => {
-    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}' };
+    const t = { score: 'x {points}', chart: 'y {date}', pause: 'z {since} {date}', ...NO_GAP };
     const both = {
       suspended: [
         { signal_id: 'MAC-03', points: 1, since: '2026-11-02' },
@@ -133,5 +139,43 @@ describe('regimeLabelMap', () => {
       expect(label).not.toBe(code);
       expect(label).toBe(labels[code]);
     }
+  });
+});
+
+describe('coverageNotes: a run without a reading (plan MP-12)', () => {
+  const week = (day: string, moves_score: boolean) => ({ signal_id: 'ETF-01', day, moves_score });
+  const notes = (l: (typeof LOCALES)[number], ...unread_weeks: ReturnType<typeof week>[]) => {
+    const d = market(l).dashboard;
+    return coverageNotes({ suspended: [], unread_weeks }, 14, l, {
+      score: d.coverageNote,
+      chart: d.chartCoverageNote,
+      pause: d.chartPauseNote,
+      gap: d.chartGapNote,
+      gapMoves: d.chartGapMovesNote,
+    });
+  };
+
+  it('should name the day, and never blame a gap that could not move the score', () => {
+    expect(notes('en', week('2026-12-29', false))).toEqual({
+      score: null,
+      chart:
+        'On December 29, 2026, we had no reading for the fund-flow measure, so it is not part of the score there.',
+    });
+  });
+
+  it('should add the second sentence only for the gaps that can move the score', () => {
+    const { chart } = notes('en', week('2026-12-29', false), week('2027-01-12', true));
+    expect(chart).toContain('On December 29, 2026 and January 12, 2027, we had');
+    expect(chart).toContain('around this gap (January 12, 2027) can come');
+  });
+
+  it('should give each Spanish date its article and open with a capital', () => {
+    expect(notes('es', week('2026-12-29', false), week('2027-01-05', false)).chart).toMatch(
+      /^El 29 de diciembre de 2026 y el 5 de enero de 2027 no tuvimos/
+    );
+  });
+
+  it.each(LOCALES)('should leave no slot open in %s', (l) => {
+    expect(notes(l, week('2026-12-29', true)).chart).not.toMatch(/\{\w+\}/);
   });
 });

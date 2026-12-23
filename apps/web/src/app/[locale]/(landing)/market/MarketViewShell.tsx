@@ -38,6 +38,7 @@ import {
   RegimeLabel,
   ConfidenceBadge,
   CalmSummary,
+  EtfWeekChart,
   SignalCardsGrid,
   DataFreshnessBadge,
   ProductDisclaimer,
@@ -64,6 +65,7 @@ import {
   regimeLabelMap,
   lowConfidenceReason,
 } from '@/lib/market/presentationState';
+import { etfWeekChartModel } from '@/lib/market/etfWeekChart';
 import { historyChartMax } from '@/lib/market/historyAxis';
 
 interface MarketViewShellProps {
@@ -229,12 +231,56 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
         'dashboard.chartPauseNote',
         'From {since} to {date}, the scores leave out the fund-flow measure, which was paused. A change at either end can mix two things: that measure leaving or returning, and moves in the other measures.'
       ),
+      gap: t(
+        'dashboard.chartGapNote',
+        'On {dates}, we had no reading for the fund-flow measure, so it is not part of the score there.'
+      ),
+      gapMoves: t(
+        'dashboard.chartGapMovesNote',
+        'Changes in the score around this gap ({dates}) can come from the gap itself, not only from the other measures.'
+      ),
       chart: t(
         'dashboard.chartCoverageNote',
         'From {date}, the scores leave out the paused fund-flow measure. A change at that point can mix two things: its points coming out, and moves in the other measures.'
       ),
     }
   );
+  // The ETF bars (plan MP-12): finished rows, or null when ETF-01 has no reading this week.
+  const etfWeek = initialData.etfWeekFlows
+    ? etfWeekChartModel(initialData.etfWeekFlows, locale, {
+        title: t(
+          'dashboard.etfWeek.title',
+          'Money in and out of the big Bitcoin funds, day by day: {range}'
+        ),
+        amount: t('dashboard.etfWeek.amount', '${value} million'),
+        amountOne: t('dashboard.etfWeek.amountOne', '${value} million'),
+        totalOut: t(
+          'dashboard.etfWeek.totalOut',
+          'Over the week, {amount} more came out than went in.'
+        ),
+        totalIn: t(
+          'dashboard.etfWeek.totalIn',
+          'Over the week, {amount} more went in than came out.'
+        ),
+        totalEven: t(
+          'dashboard.etfWeek.totalEven',
+          'Over the week, about as much went in as came out.'
+        ),
+        day: t('dashboard.etfWeek.day', 'Day'),
+        moreOut: t('dashboard.etfWeek.moreOut', 'More out'),
+        moreIn: t('dashboard.etfWeek.moreIn', 'More in'),
+        difference: t('dashboard.etfWeek.difference', 'Difference, in millions of US dollars'),
+        shortWeek: t(
+          'dashboard.etfWeek.shortWeek',
+          'The US stock market was closed on {days}, so that week had {count} trading days.'
+        ),
+        source: t('dashboard.etfWeek.source', 'Source: {provider}.'),
+        sourceEstimates: t(
+          'dashboard.etfWeek.sourceEstimates',
+          "Source: {provider}. These are the provider's estimates, not figures published by the funds."
+        ),
+      })
+    : null;
   const productDisclaimer = initialData.productDisclaimer;
 
   return (
@@ -415,6 +461,9 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                 <SignalCardsGrid
                   groups={signals.signal_groups}
                   unavailableLabel={freshnessLabels.UNAVAILABLE}
+                  signalContent={
+                    etfWeek ? { 'ETF-01': <EtfWeekChart chart={etfWeek} /> } : undefined
+                  }
                 />
               </section>
             </SectionErrorBoundary>
@@ -539,7 +588,8 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           <Container size="md">
             {/* The source note (founder 2026-11-11, DR-2026-11-11-market-cleanup-decisions item 5):
                 one plain sentence replaces the methodology heading, lead, "coming soon" link and
-                "Powered by" line; the two regulatory disclaimers below stay. */}
+                "Powered by" line; the two regulatory disclaimers below stay. The Bitcoin view names the ETF source, so its own
+                namespace says who calculates the scores instead (founder 2026-12-23). */}
             <p className={styles.dataSource}>
               {t('dashboard.dataSource', 'All data comes from diBoaS Analytics.')}
             </p>

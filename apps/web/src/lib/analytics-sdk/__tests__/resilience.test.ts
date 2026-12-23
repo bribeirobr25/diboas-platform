@@ -223,6 +223,39 @@ describe('analytics-sdk — a degraded endpoint is reported (5.299)', () => {
     spy.mockRestore();
   });
 
+  // Plan MP-12: malformed bars cost the page the bars alone, never the four signal rows.
+  it.each([
+    ['days that do not add up', { net_usd: 5 }],
+    ['an unknown provider', { provider: 'someone' }],
+    ['a day that is no date', { days: [{ session: 'Monday', net_usd: 1 }] }],
+    ['no days at all', { days: undefined }],
+  ])('should drop and report the ETF bars alone when they hold %s', async (_name, spoil) => {
+    const spy = vi.spyOn(Logger, 'error').mockImplementation(() => {});
+    const good = {
+      week_end: '2026-11-06',
+      provider: 'cryptoetf',
+      net_usd: 1,
+      days: [{ session: '2026-11-06', net_usd: 1 }],
+    };
+    const signals = (week_flows: object) => ({
+      groups: [{ id: 'g', title: {}, summary: {}, signals: [{ id: 'ETF-01', week_flows }] }],
+    });
+    const load = async (week_flows: object) => {
+      vi.resetModules();
+      vi.doMock('@/../data/market/shared/signals.json', () => ({ default: signals(week_flows) }));
+      return (await loadFreshModule()).fetchInitialAnalyticsData('en');
+    };
+    expect((await load(good)).etfWeekFlows).toEqual(good); // the control
+    expect(spy).not.toHaveBeenCalled();
+    const result = await load({ ...good, ...spoil });
+    expect(result.etfWeekFlows).toBeNull();
+    expect(result.signals?.signal_groups).toHaveLength(1);
+    expect(spy.mock.calls.map((c) => (c[1] as { endpoint: string }).endpoint)).toEqual([
+      'etf-week-flows',
+    ]);
+    spy.mockRestore();
+  });
+
   it('should NOT report when every endpoint is healthy', async () => {
     const spy = vi.spyOn(Logger, 'error').mockImplementation(() => {});
     const mod = await loadFreshModule();

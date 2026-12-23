@@ -15,18 +15,23 @@ import { readArchiveRows, runDayIndex } from './archive.mjs';
  * @param {Array<object>} signals — this run's computed signals
  * @param {string} archiveText — raw run-archive.jsonl ('' if absent)
  * @param {string} computedAt — this run's ISO timestamp
- * @param {string} [chartFrom] — the chart's first day; a pause that ended before it is left out
+ * @param {string[]} [chartDays] — the run days the chart shows, oldest first; a pause that ended
+ *   before the first is left out, and only these days can be named as unread
  * @param {string} [priorDay] — run day of the chart point this run is compared with; the archive
  *   can hold a later run that was never published, and the gap must be told against the same week
  * @returns {{suspended: Array<{signal_id: string, points: number, since: string}>,
  *   past_pauses: Array<{signal_id: string, since: string, until: string, returned_on: string|null}>,
- *   reading_gap?: {signal_id: string, change: 'missing'|'back', points: number}}}
+ *   reading_gap?: {signal_id: string, change: 'missing'|'back', points: number},
+ *   unread_weeks?: Array<{signal_id: string, day: string, moves_score: boolean}>}}
  *   `until` is the last run day without the measure; `returned_on` the first with a reading again,
  *   null while the switch is off and no reading has come yet.
  *   `reading_gap` is there only on a run where a reading worth points went missing (`missing`), or
  *   came back worth points as before the gap (`back`): the score then moves without the market.
+ *   `unread_weeks` is there only when the chart shows a run without a usable reading outside a
+ *   pause; `moves_score` is true when the measure was worth points just before or just after.
  */
-export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '', priorDay = '') {
+export function cycleCoverage(signals, archiveText, computedAt, chartDays = [], priorDay = '') {
+  const chartFrom = chartDays[0] ?? '';
   const today = String(computedAt).slice(0, 10);
   const etfByDay = new Map(
     [...runDayIndex(readArchiveRows(archiveText))]
@@ -59,11 +64,35 @@ export function cycleCoverage(signals, archiveText, computedAt, chartFrom = '', 
   const gap = past.some((p) => p.returned_on === today)
     ? null
     : readingGap(etfByDay, today, priorDay);
+  const pauses = [...past, ...suspended.map((s) => ({ since: s.since, until: today }))];
+  const unread = unreadWeeks(etfByDay, chartDays, pauses);
   return {
     suspended,
     past_pauses: past.filter((p) => p.until >= chartFrom),
     ...(gap && { reading_gap: gap }),
+    ...(unread.length && { unread_weeks: unread }),
   };
+}
+
+/**
+ * The chart's runs without a usable reading. Only a run whose record says why (`values.reason`)
+ * counts: the first months had no reading because the measure was still warming up, which is no
+ * gap in the data. A day inside a pause is told by the pause's own note.
+ */
+function unreadWeeks(etfByDay, chartDays, pauses) {
+  const days = [...etfByDay.keys()].sort();
+  const isGap = (day) => isUnread(etfByDay.get(day)) && Boolean(etfByDay.get(day).values?.reason);
+  const paused = (day) => pauses.some((p) => p.since <= day && day <= p.until);
+  const worthPoints = (list) => (etfByDay.get(list.find((d) => !isGap(d)))?.points ?? 0) > 0;
+  return chartDays
+    .filter((day) => isGap(day) && !paused(day))
+    .map((day) => ({
+      signal_id: 'ETF-01',
+      day,
+      moves_score:
+        worthPoints(days.filter((d) => d < day).reverse()) ||
+        worthPoints(days.filter((d) => d > day)),
+    }));
 }
 
 const isReading = (etf) => etf?.state === 'ACTIVE' || etf?.state === 'INACTIVE';

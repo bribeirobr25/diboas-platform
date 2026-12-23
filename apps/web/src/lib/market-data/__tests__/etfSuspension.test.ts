@@ -416,7 +416,7 @@ describe('ETF-01 suspension — coverage record', () => {
           '\n'
         ),
         '2026-11-10T03:00:00Z',
-        '',
+        [],
         priorDay
       ).reading_gap;
     expect(gap(on, unread, on)).toBeUndefined();
@@ -490,8 +490,48 @@ describe('ETF-01 suspension — coverage record', () => {
     expect(cov.past_pauses).toEqual([{ ...first, returned_on: '2026-12-22' }]);
   });
 
+  it('should name the runs without a reading the chart shows, and whether they can move the score', () => {
+    const none = (reason?: string) => ({
+      id: 'ETF-01',
+      state: 'UNAVAILABLE',
+      points: 0,
+      values: { variant: 'unread', ...(reason && { reason }) },
+    });
+    const days = ['2027-02-02', '2027-02-09', '2027-02-16', '2027-02-23', '2027-03-02'];
+    const unread = (weeks: object[], chartDays = days.slice(0, weeks.length)) =>
+      cycleCoverage(
+        weeks.slice(-1),
+        weeks
+          .map((s, i) => JSON.stringify({ run_at: `${days[i]}T03:00:00Z`, signals: [s] }))
+          .join('\n'),
+        `${days[weeks.length - 1]}T03:00:00Z`,
+        chartDays
+      ).unread_weeks;
+    const gap = (day: string, moves_score: boolean) => ({ signal_id: 'ETF-01', day, moves_score });
+    const on = { ...active, points: 2 };
+    const off = { ...inactive, points: 0 };
+    // No gap, no field; a gap between two zeros cannot move the score.
+    expect(unread([on, off])).toBeUndefined();
+    expect(unread([off, none('no-summary'), off])).toEqual([gap(days[1], false)]);
+    // Worth points before, after, or on the far side of a longer gap.
+    expect(unread([on, none('no-summary')])).toEqual([gap(days[1], true)]);
+    expect(unread([off, none('ledger-damaged'), on])).toEqual([gap(days[1], true)]);
+    expect(unread([on, none('no-summary'), none('no-summary'), off])).toEqual([
+      gap(days[1], true),
+      gap(days[2], true),
+    ]);
+    // The warm-up months carry no reason: no gap. A day the chart does not show is not named.
+    expect(unread([none(), on])).toBeUndefined();
+    expect(unread([on, none('no-summary'), on], [days[0], days[2]])).toBeUndefined();
+    // A run inside a pause, before a reading came back, is told by the pause's own note.
+    expect(unread([on, susp, none('no-summary'), on])).toBeUndefined();
+    expect(unread([on, susp, none('no-summary')])).toBeUndefined();
+    // After a pause whose reading came back, a new gap is its own.
+    expect(unread([susp, off, none('no-summary'), susp])).toEqual([gap(days[2], false)]);
+  });
+
   it('should drop a pause that ended before the chart begins', () => {
-    const cov = cycleCoverage([active], pausedRuns, '2026-12-22T09:00:00Z', '2026-12-20');
+    const cov = cycleCoverage([active], pausedRuns, '2026-12-22T09:00:00Z', ['2026-12-20']);
     expect(cov.past_pauses).toEqual([]);
   });
 });
@@ -615,6 +655,8 @@ describe('ETF-01 suspension — reader text in the two audited scenarios', () =>
           score: d.coverageNote,
           chart: d.chartCoverageNote,
           pause: d.chartPauseNote,
+          gap: d.chartGapNote,
+          gapMoves: d.chartGapMovesNote,
         });
         expect(chart).not.toMatch(ALL_ATTRIBUTED_TO_DATA[locale]);
         expect(chart).not.toMatch(/\{\w+\}/);

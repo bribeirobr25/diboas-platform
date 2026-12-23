@@ -28,6 +28,7 @@
  *                    signal_groups[].{points_awarded,status}
  *       signals.json groups[].{points_awarded,status} +
  *                    groups[].signals[].{state,points_awarded,max_points,last_updated_at}
+ *       signals.json ETF-01's week_flows: the last week's days, from etf01-weekly.json (MP-12)
  *     All are pure deterministic transcriptions of computed.json — no editorial
  *     judgment. Group status comes from the SAME decision that selects the
  *     group summary copy (`groupStatus`; UNAVAILABLE when nothing in the group
@@ -81,6 +82,7 @@ import {
 import { selectSignalTemplate } from './lib/template-select.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
 import { cycleCoverage } from './lib/coverage.mjs';
+import { readEtfWeekly, weekFlows } from './lib/etf-weekly.mjs';
 import { BANDS } from './lib/regime-engine.mjs';
 import { gapDigits, renderTemplate, signalSlots } from './lib/signal-slots.mjs';
 export { gapDigits };
@@ -271,12 +273,12 @@ function previousRun() {
 
 /** This run's pauses and returns, over the days the chart will show. */
 function cycleCoverageNow() {
-  const chartFrom = nextHistorical(realSnapshotCount()).snapshots[0].date.slice(0, 10);
+  const chartDays = nextHistorical(realSnapshotCount()).snapshots.map((s) => s.date.slice(0, 10));
   return cycleCoverage(
     computed.signals,
     readArchiveText(),
     computed.computed_at,
-    chartFrom,
+    chartDays,
     priorSnapshot()?.date.slice(0, 10)
   );
 }
@@ -377,6 +379,15 @@ async function writeJsonFormatted(p, obj) {
   writeFileAtomic(p, text);
 }
 
+/** The bars' figures: there only with a reading, and never another week's (`weekFlows` throws). */
+function setWeekFlows(shown, computedSignal, drift) {
+  const flows = weekFlows(computedSignal, readEtfWeekly());
+  if (JSON.stringify(shown.week_flows ?? null) === JSON.stringify(flows)) return;
+  drift.push(`signals.${shown.id}.week_flows`);
+  if (flows) shown.week_flows = flows;
+  else delete shown.week_flows;
+}
+
 async function patchEditorial(gen, write) {
   const regimePath = path.join(SHARED_DIR, 'regime.json');
   const signalsPath = path.join(SHARED_DIR, 'signals.json');
@@ -443,6 +454,7 @@ async function patchEditorial(gen, write) {
       setField(s, 'points_awarded', c.points, `signals.${s.id}.points_awarded`);
       setField(s, 'max_points', c.weight, `signals.${s.id}.max_points`);
       setField(s, 'last_updated_at', signalUpdatedAt(c), `signals.${s.id}.last_updated_at`);
+      if (s.id === 'ETF-01') setWeekFlows(s, c, drift);
     }
   }
 

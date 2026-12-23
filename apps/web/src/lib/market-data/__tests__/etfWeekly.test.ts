@@ -19,6 +19,7 @@ import {
   expectedReference,
   NO_READING,
   toEtfWeekly,
+  weekFlows,
 } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
 import { correctEtf } from '../../../../scripts/market-refresh/lib/etf-correction.mjs';
 import { deriveDataStatus } from '../../../../scripts/market-refresh/lib/data-status.mjs';
@@ -36,6 +37,11 @@ const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const M = 1_000_000;
 const RUN = new Date('2026-11-10T08:00:00Z'); // a Tuesday; the week to 11-06 is due
 const FRIDAYS = ['2026-10-16', '2026-10-23', '2026-10-30', '2026-11-06'];
+
+const DAYS = ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06'];
+/** Five days that add up to `total`, one of them against its direction. */
+const daily = (total: number) =>
+  DAYS.map((session, i) => ({ session, net_usd: i === 0 ? -M : i === 4 ? total + M : 0 }));
 
 /** A store summary, written out by hand. */
 function summary(nets: number[] | null, decision: Record<string, unknown> = {}) {
@@ -56,6 +62,7 @@ function summary(nets: number[] | null, decision: Record<string, unknown> = {}) 
       ...decision,
     },
     weeks: nets && nets.map((net_usd, i) => ({ friday: FRIDAYS[i], sessions: 5, net_usd })),
+    last_week_daily: nets && daily(nets[3]),
   };
 }
 const record = (nets: number[] | null, decision = {}) => toEtfWeekly(summary(nets, decision), SHA);
@@ -83,16 +90,19 @@ describe('the allow-list: aggregates only, each of its type', () => {
       'cross_check',
       'hold_for_review',
       'weeks',
+      'last_week_daily',
       'universe_version',
       'store_commit',
     ]);
     expect(Object.keys(r.weeks[0])).toEqual(['friday', 'sessions', 'net_usd']);
+    expect(Object.keys(r.last_week_daily[0])).toEqual(['session', 'net_usd']);
   });
 
   it('should drop what the summary holds besides, and refuse it in the file itself', () => {
     const s = summary([M, M, M, M]);
     Object.assign(s, { ledger_commit: 'x', not_stable: { AAA: 1 } });
     Object.assign(s.weeks![0], { funds: { AAA: 1 } });
+    Object.assign(s.last_week_daily![0], { funds: { AAA: 1 } });
     const r = toEtfWeekly(s, SHA);
     expect(JSON.stringify(r)).not.toContain('AAA');
     expect(() => assertEtfWeekly({ ...r, funds: { AAA: 1 } })).toThrow(/allow-list: funds/);
@@ -100,6 +110,10 @@ describe('the allow-list: aggregates only, each of its type', () => {
     expect(() => assertEtfWeekly({ ...r, weeks: [week, ...r.weeks.slice(1)] })).toThrow(
       /allow-list: AAA/
     );
+    const day = { ...r.last_week_daily[0], AAA: 1 };
+    expect(() =>
+      assertEtfWeekly({ ...r, last_week_daily: [day, ...r.last_week_daily.slice(1)] })
+    ).toThrow(/allow-list: AAA/);
   });
 
   it.each([
@@ -113,7 +127,8 @@ describe('the allow-list: aggregates only, each of its type', () => {
     ['a net that is not a number', (r: Rec) => withNet(r, null)],
     ['an unknown provider', (r: Rec) => ({ ...r, provider: 'someone' })],
     ['an unknown state', (r: Rec) => ({ ...r, state: 'STRONG' })],
-    ['another schema', (r: Rec) => ({ ...r, schema: 2 })],
+    ['the schema before the days', (r: Rec) => ({ ...r, schema: 1 })],
+    ['a schema to come', (r: Rec) => ({ ...r, schema: 3 })],
     ['a Friday that is not one', (r: Rec) => ({ ...r, reference_week_end: '2026-11-05' })],
     ['a cutoff on another day', (r: Rec) => ({ ...r, cutoff: '2026-11-11T05:00:00.000Z' })],
     ['a short window', (r: Rec) => ({ ...r, weeks: r.weeks.slice(1) })],
@@ -123,6 +138,25 @@ describe('the allow-list: aggregates only, each of its type', () => {
     ['a reason beside a reading', (r: Rec) => ({ ...r, reason: 'ledger-damaged' })],
     ['a reading from no provider', (r: Rec) => ({ ...r, provider: null })],
     ['no reading without a reason', () => ({ ...noReading('ledger-damaged'), reason: null })],
+    ['a reading without its days', (r: Rec) => ({ ...r, last_week_daily: null })],
+    ['a missing day', (r: Rec) => withDays(r, (d) => d.slice(1))],
+    ['days out of order', (r: Rec) => withDays(r, (d) => [...d].reverse())],
+    [
+      'a day of another week',
+      (r: Rec) => withDays(r, (d) => [{ ...d[0], session: '2026-10-30' }, ...d.slice(1)]),
+    ],
+    [
+      'a day that is not a whole number',
+      (r: Rec) => withDays(r, (d) => [{ ...d[0], net_usd: 0.5 }, ...d.slice(1)]),
+    ],
+    [
+      'days that do not add up to the week',
+      (r: Rec) => withDays(r, (d) => [{ ...d[0], net_usd: 5 }, ...d.slice(1)]),
+    ],
+    [
+      'days beside no reading',
+      (r: Rec) => ({ ...noReading('ledger-damaged'), last_week_daily: r.last_week_daily }),
+    ],
     ['weeks beside no reading', (r: Rec) => ({ ...noReading('ledger-damaged'), weeks: r.weeks })],
   ])('should refuse %s', (_name, spoil) => {
     expect(() => assertEtfWeekly(spoil(record([M, M, M, M])))).toThrow(/etf01-weekly/);
@@ -132,9 +166,70 @@ describe('the allow-list: aggregates only, each of its type', () => {
     ...r,
     weeks: [{ ...r.weeks[0], net_usd }, ...r.weeks.slice(1)],
   });
+  type Days = ReturnType<typeof daily>;
+  const withDays = (r: Rec, change: (d: Days) => Days) => ({
+    ...r,
+    last_week_daily: change(r.last_week_daily),
+  });
   const withFriday = (r: Rec, friday: string) => ({
     ...r,
     weeks: [{ ...r.weeks[0], friday }, ...r.weeks.slice(1)],
+  });
+});
+
+describe('the days, on a short week and over New Year', () => {
+  // Fixed weeks: the simulated one depends on the date it runs (plan MP-12 part B, section 3.6).
+  it.each([
+    ['2026-12-25', ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24']],
+    ['2027-01-01', ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']],
+  ])('should want exactly the trading days of the week to %s', (friday, sessions) => {
+    const back = (n: number) =>
+      new Date(Date.parse(friday) - n * 7 * 86_400_000).toISOString().slice(0, 10);
+    const tuesday = new Date(Date.parse(friday) + 4 * 86_400_000).toISOString();
+    const week = (days: string[]) => ({
+      ...summary([M, M, M, days.length * M]),
+      reference_week_end: friday,
+      cutoff: tuesday,
+      computed_at: tuesday,
+      weeks: [M, M, M, days.length * M].map((net_usd, i) => ({
+        friday: back(3 - i),
+        sessions: 4,
+        net_usd,
+      })),
+      last_week_daily: days.map((session) => ({ session, net_usd: M })),
+    });
+    expect(toEtfWeekly(week(sessions), SHA).last_week_daily).toHaveLength(4);
+    expect(() => toEtfWeekly(week([...sessions, friday]), SHA)).toThrow(/the days are/);
+  });
+});
+
+describe('the bars: this very reading, or nothing', () => {
+  const r = record([M, M, M, -3 * M]);
+  const signal = evaluateEtf01Weekly(r, RUN);
+
+  it('should hand over the week, its provider, its total and its days', () => {
+    expect(weekFlows(signal, r)).toEqual({
+      week_end: '2026-11-06',
+      provider: 'cryptoetf',
+      net_usd: -3 * M,
+      days: daily(-3 * M),
+    });
+  });
+
+  it('should hand over nothing without a reading, whatever file is there', () => {
+    expect(weekFlows(evaluateEtf01Weekly(noReading('ledger-damaged'), RUN), r)).toBeNull();
+    expect(weekFlows(evaluateEtf01Weekly(null, RUN), null)).toBeNull();
+  });
+
+  it('should stop when the file is not the one behind the reading', () => {
+    expect(() => weekFlows(signal, null)).toThrow(/not the published reading/);
+    expect(() => weekFlows(signal, record([M, M, M, 2 * M]))).toThrow(/not the published reading/);
+    expect(() => weekFlows({ ...signal, anchor: '2026-10-30' }, r)).toThrow(
+      /not the published reading/
+    );
+    expect(() => weekFlows(signal, noReading('ledger-damaged'))).toThrow(
+      /not the published reading/
+    );
   });
 });
 
