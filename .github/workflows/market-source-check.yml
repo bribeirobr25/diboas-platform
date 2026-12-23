@@ -1,0 +1,39 @@
+# Which free sources answer GitHub's servers? (register 5.1147, step J0) TEMPORARY.
+#
+# WHY THIS EXISTS: a site can answer a home computer and refuse GitHub. The job that will collect
+# the catalogue's monthly data has to know which sources it can read itself. This asks each source
+# one question a day, from the place where that job will run.
+#
+# Read-only: no secret, nothing stored, no PR. Its log is public, so it prints a short name, a fixed
+# phrase and the HTTP status, never an address or a value.
+#
+# REMOVE it, with its script, its test and its line in pipelineInvocation.test.ts, once every source has three results. After the script's
+# LAST_DAY it asks nothing.
+
+name: Market Source Check (temporary)
+
+on:
+  schedule:
+    - cron: '37 10 * * *' # daily, away from the full hour and from the other market runs
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: market-source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Ask each source once
+        run: node apps/web/scripts/market-catalogue/source-check.mjs
