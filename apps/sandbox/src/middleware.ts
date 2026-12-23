@@ -120,8 +120,15 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
  * gets neither the page nor its program file. Returns null for a request V20 does not own.
  */
 function practiceV20Response(req: NextRequest, requestHeaders: Headers): NextResponse | null {
-  const { pathname } = req.nextUrl;
   const on = isPracticeV20On();
+  // Next decodes the address after the middleware, so `/%65n` and `/%70ractice-v20/…` must be read
+  // decoded here too, or they would slip past the rules below.
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(req.nextUrl.pathname);
+  } catch {
+    return missingResponse(req, requestHeaders);
+  }
 
   if (pathname === PRACTICE_V20_DIR || pathname.startsWith(`${PRACTICE_V20_DIR}/`)) {
     // Only the program file is an address of its own, and only while V20 is on.

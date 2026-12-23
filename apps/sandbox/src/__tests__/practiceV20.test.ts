@@ -113,6 +113,7 @@ describe('the off switch', () => {
     expect(isPracticeV20On({ SANDBOX_PUBLIC_ACCESS: 'true' })).toBe(true);
     expect(isPracticeV20On({ SANDBOX_PUBLIC_ACCESS: 'true', PRACTICE_V20: '' })).toBe(true);
     expect(isPracticeV20On({ SANDBOX_PUBLIC_ACCESS: 'true', PRACTICE_V20: 'off' })).toBe(false);
+    expect(isPracticeV20On({ SANDBOX_PUBLIC_ACCESS: 'true', PRACTICE_V20: ' OFF ' })).toBe(false);
     expect(isPracticeV20On({})).toBe(false);
   });
 
@@ -124,6 +125,8 @@ describe('the off switch', () => {
       expect(rewrite(res), path).toBeNull();
     }
     expect(ask(PROGRAM).status).toBe(404);
+    expect(ask(PROGRAM.replace('/p', '/%70')).status).toBe(404);
+    expect(ask('/%70ractice-v20/index.html').status).toBe(404);
   });
 });
 
@@ -151,6 +154,13 @@ describe('what visitors get while it is on', () => {
       expect(ask(path).status, path).toBe(404);
     }
     expect(isPracticeV20Program('/practice-v20/app.0123456789abcdef.js/x')).toBe(false);
+  });
+
+  it('should read an encoded address like the plain one', () => {
+    expect(rewrite(ask('/%65n'))).toBe('/practice-v20/index.html');
+    expect(ask('/%65n/goals').headers.get('location')).toBe(`${BASE}/en`);
+    expect(ask('/%70ractice-v20/index.html').status).toBe(404);
+    expect(ask('/en/%E0%A4%A').status).toBe(404);
   });
 
   it('should refuse a server action from a tab of the earlier app', () => {
@@ -198,6 +208,18 @@ describe('the published files', () => {
     const actions = writtenActions(program.slice(0, start));
     expect(actions.length).toBeGreaterThan(60);
     const read = actionReader(program.slice(start));
+    // The listed sentences do not start with a function name. Each must still be written somewhere:
+    // changed on one side only, its control would stop working.
+    const plain = (text: string) => text.replace(/\\/g, '');
+    const sentences = [...program.slice(start).matchAll(/^ {4}(['"])(.+?)\1: /gm)].map((m) => m[2]);
+    expect(sentences.length).toBeGreaterThan(11);
+    const source = plain(page + program.slice(0, start)).replace(/&quot;/g, '"');
+    expect(
+      sentences.filter(
+        (s) => !/^this\.value$|^\w+(\.\w+)?(\(\))?$/.test(s) && !source.includes(plain(s))
+      )
+    ).toEqual([]);
+    expect(sentences).toContain('history.back()');
     const refused = actions.filter((action) => {
       try {
         read(action);
