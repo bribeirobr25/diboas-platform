@@ -16,13 +16,20 @@ afterEach(() => {
 describe('RegimeScore count-up', () => {
   it('should start at zero, with an empty arc, when the first frame is older than the start', () => {
     let scrollIn = () => {};
-    let frame: FrameRequestCallback = () => {};
+    let asked: FrameRequestCallback | null = null;
     vi.stubGlobal('performance', { now: () => 1000 });
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
-      frame = cb;
+      asked = cb;
       return 1;
     });
+    /** Runs the frame the component asked for; it has to ask again for the next one. */
+    const frame = (time: number) => {
+      const run = asked;
+      asked = null;
+      expect(run).not.toBeNull();
+      act(() => run?.(time));
+    };
     vi.stubGlobal('cancelAnimationFrame', () => {});
     vi.stubGlobal(
       'IntersectionObserver',
@@ -35,24 +42,25 @@ describe('RegimeScore count-up', () => {
       }
     );
     const { container } = render(
-      <RegimeScore
-        data={{ score: 2, max_score: 14, regime_code: 'hostile' } as never}
-        ariaLabel="Score"
-      />
+      <RegimeScore data={{ score: 2, max_score: 14, regime_code: 'HOSTILE' }} ariaLabel="Score" />
     );
-    const text = () => container.textContent ?? '';
-    const needle = () => container.querySelector('g')?.getAttribute('transform');
-    const final = text();
+    const gauge = () => ({
+      text: container.textContent,
+      pointer: container.querySelector('g')?.getAttribute('transform'),
+      arc: container.querySelector('[stroke-dashoffset]')?.getAttribute('stroke-dashoffset'),
+    });
+    const final = gauge();
     act(() => scrollIn());
-    const atStart = text();
-    expect(atStart).not.toBe(final);
+    const atStart = gauge();
+    expect(atStart.text).not.toBe(final.text);
+    expect(atStart.pointer).toBe('rotate(-90 200 200)');
+    expect(Number(atStart.arc)).toBeCloseTo(Math.PI * 160); // the whole arc is hidden
 
-    act(() => frame(200)); // 800 ms before the start
-    expect(text()).toBe(atStart);
-    expect(text()).not.toMatch(/[-\u2212]\d/);
-    expect(needle()).toBe('rotate(-90 200 200)');
+    frame(200); // 800 ms before the start
+    expect(gauge()).toEqual(atStart);
 
-    act(() => frame(2400));
-    expect(text()).toBe(final);
+    frame(5000); // well past the end: it must not count too far
+    expect(gauge()).toEqual(final);
+    expect(asked).toBeNull(); // and it stops
   });
 });
