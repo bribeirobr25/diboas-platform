@@ -198,10 +198,12 @@ export function readEtfWeekly(file = ETF_WEEKLY_PATH) {
  * another week beside this week's sentence would be false.
  *
  * @param {object} signal — ETF-01 as computed.json holds it
- * @param {object|null} record — the committed public record
+ * @param {() => object|null} readRecord — reads the public record; called only for a reading, so a
+ *   damaged file never stops a week that has none
  */
-export function weekFlows(signal, record) {
+export function weekFlows(signal, readRecord) {
   if (signal.state !== 'ACTIVE' && signal.state !== 'INACTIVE') return null;
+  const record = readRecord();
   const total = record?.weeks?.at(-1).net_usd;
   if (record?.reference_week_end !== signal.anchor || total !== signal.values.lastFlowUsd)
     throw new Error(

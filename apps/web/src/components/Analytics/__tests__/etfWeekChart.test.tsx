@@ -43,6 +43,15 @@ describe('EtfWeekChart', () => {
     expect(cells).toEqual(['More out: -10.0', 'More in: +5.0', '0.0']);
   });
 
+  it('should keep the bars out of the accessibility tree, and show the two notes', () => {
+    const { container } = render(<EtfWeekChart chart={chart} />);
+    const halves = [...container.querySelectorAll('[data-side]')];
+    expect(halves).toHaveLength(6);
+    expect(halves.every((h) => h.closest('[aria-hidden="true"]'))).toBe(true);
+    expect(screen.getByText('Short')).toBeTruthy();
+    expect(screen.getByText('Source')).toBeTruthy();
+  });
+
   it('should draw each bar on its own side at its width, and none for zero', () => {
     const { container } = render(<EtfWeekChart chart={chart} />);
     const bars = [...container.querySelectorAll('td')].map((td) =>

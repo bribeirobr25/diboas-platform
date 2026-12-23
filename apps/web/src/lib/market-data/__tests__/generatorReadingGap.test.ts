@@ -3,7 +3,7 @@
  * goes missing, then comes back (5.1150). The unit tests check the gap and the opener apart; only
  * this sees `generate.mjs` hand one to the other, on every run of the suite.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -118,6 +118,26 @@ describe('generate.mjs — a reading that goes missing and comes back', () => {
     },
     30_000
   );
+
+  it('should have --check name bars edited by hand, even when they still add up', () => {
+    nextWeek([on], on);
+    const file = path.join(copy, SHARED, 'signals.json');
+    const check = () =>
+      spawnSync('node', ['apps/web/scripts/market-refresh/generate.mjs', '--check'], {
+        cwd: copy,
+        encoding: 'utf8',
+      });
+    expect(check().status).toBe(0);
+    const signals = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const { week_flows } = signals.groups
+      .flatMap((g: { signals: Signal[] }) => g.signals)
+      .find((s: Signal) => s.id === 'ETF-01');
+    week_flows.days[0].net_usd += 1;
+    week_flows.days[1].net_usd -= 1;
+    fs.writeFileSync(file, JSON.stringify(signals));
+    const { status, stderr } = check();
+    expect([status, stderr]).toEqual([1, expect.stringContaining('signals.ETF-01.week_flows')]);
+  }, 30_000);
 
   it('should stop, and change nothing, when the file is not the one behind the reading', () => {
     expect(() => nextWeek([on], on, false)).toThrow(/not the published reading/);

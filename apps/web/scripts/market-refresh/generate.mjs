@@ -381,7 +381,7 @@ async function writeJsonFormatted(p, obj) {
 
 /** The bars' figures: there only with a reading, and never another week's (`weekFlows` throws). */
 function setWeekFlows(shown, computedSignal, drift) {
-  const flows = weekFlows(computedSignal, readEtfWeekly());
+  const flows = weekFlows(computedSignal, readEtfWeekly);
   if (JSON.stringify(shown.week_flows ?? null) === JSON.stringify(flows)) return;
   drift.push(`signals.${shown.id}.week_flows`);
   if (flows) shown.week_flows = flows;

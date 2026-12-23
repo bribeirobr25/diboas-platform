@@ -147,7 +147,10 @@ describe('the allow-list: aggregates only, each of its type', () => {
     ],
     [
       'a day that is not a whole number',
-      (r: Rec) => withDays(r, (d) => [{ ...d[0], net_usd: 0.5 }, ...d.slice(1)]),
+      (r: Rec) =>
+        withDays(r, (d) =>
+          d.map((x, i) => ({ ...x, net_usd: x.net_usd + [0.5, -0.5, 0, 0, 0][i] }))
+        ),
     ],
     [
       'days that do not add up to the week',
@@ -206,9 +209,16 @@ describe('the days, on a short week and over New Year', () => {
 describe('the bars: this very reading, or nothing', () => {
   const r = record([M, M, M, -3 * M]);
   const signal = evaluateEtf01Weekly(r, RUN);
+  const bars = (sig: object, file: object | null) => weekFlows(sig, () => file);
 
-  it('should hand over the week, its provider, its total and its days', () => {
-    expect(weekFlows(signal, r)).toEqual({
+  it.each([
+    ['worth points', [M, M, M, -3 * M], 'ACTIVE'],
+    ['worth none', [M, -M, -M, -3 * M], 'INACTIVE'],
+  ])('should hand over the week, its provider, its total and its days: %s', (_n, nets, state) => {
+    const file = record(nets);
+    const sig = evaluateEtf01Weekly(file, RUN);
+    expect(sig.state).toBe(state);
+    expect(bars(sig, file)).toEqual({
       week_end: '2026-11-06',
       provider: 'cryptoetf',
       net_usd: -3 * M,
@@ -216,20 +226,18 @@ describe('the bars: this very reading, or nothing', () => {
     });
   });
 
-  it('should hand over nothing without a reading, whatever file is there', () => {
-    expect(weekFlows(evaluateEtf01Weekly(noReading('ledger-damaged'), RUN), r)).toBeNull();
-    expect(weekFlows(evaluateEtf01Weekly(null, RUN), null)).toBeNull();
+  it('should hand over nothing without a reading, and not even open the file', () => {
+    const closed = () => {
+      throw new Error('read');
+    };
+    expect(weekFlows(evaluateEtf01Weekly(noReading('ledger-damaged'), RUN), closed)).toBeNull();
+    expect(weekFlows(evaluateEtf01Weekly(null, RUN), closed)).toBeNull();
   });
 
   it('should stop when the file is not the one behind the reading', () => {
-    expect(() => weekFlows(signal, null)).toThrow(/not the published reading/);
-    expect(() => weekFlows(signal, record([M, M, M, 2 * M]))).toThrow(/not the published reading/);
-    expect(() => weekFlows({ ...signal, anchor: '2026-10-30' }, r)).toThrow(
-      /not the published reading/
-    );
-    expect(() => weekFlows(signal, noReading('ledger-damaged'))).toThrow(
-      /not the published reading/
-    );
+    for (const file of [null, record([M, M, M, 2 * M]), noReading('ledger-damaged')])
+      expect(() => bars(signal, file)).toThrow(/not the published reading/);
+    expect(() => bars({ ...signal, anchor: '2026-10-30' }, r)).toThrow(/not the published reading/);
   });
 });
 

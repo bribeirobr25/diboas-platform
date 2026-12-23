@@ -588,8 +588,9 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           <Container size="md">
             {/* The source note (founder 2026-11-11, DR-2026-11-11-market-cleanup-decisions item 5):
                 one plain sentence replaces the methodology heading, lead, "coming soon" link and
-                "Powered by" line; the two regulatory disclaimers below stay. The Bitcoin view names the ETF source, so its own
-                namespace says who calculates the scores instead (founder 2026-12-23). */}
+                "Powered by" line; the two regulatory disclaimers below stay. The Bitcoin view
+                names the ETF source, so its own namespace says who calculates the scores
+                instead (founder 2026-12-23). */}
             <p className={styles.dataSource}>
               {t('dashboard.dataSource', 'All data comes from diBoaS Analytics.')}
             </p>

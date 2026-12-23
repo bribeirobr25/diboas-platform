@@ -526,6 +526,7 @@ describe('ETF-01 suspension — coverage record', () => {
     // A run inside a pause, before a reading came back, is told by the pause's own note.
     expect(unread([on, susp, none('no-summary'), on])).toBeUndefined();
     expect(unread([on, susp, none('no-summary')])).toBeUndefined();
+    expect(unread([on, susp, none('no-summary'), susp])).toBeUndefined();
     // After a pause whose reading came back, a new gap is its own.
     expect(unread([susp, off, none('no-summary'), susp])).toEqual([gap(days[2], false)]);
   });

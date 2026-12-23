@@ -57,6 +57,19 @@ describe('the rows', () => {
     expect(total).toBe('Over the week, about as much went in as came out.');
   });
 
+  it('should measure the bars from the displayed values, not the raw ones', () => {
+    const { rows } = model('en', weekTo('2026-11-06', [0.14, 0.26, 0, 0, 0]));
+    expect(rows.slice(0, 2).map((r) => [r.amount, r.width])).toEqual([
+      ['+0.1', 33.3],
+      ['+0.3', 100],
+    ]);
+  });
+
+  it('should round a half the same way on both sides', () => {
+    const { rows } = model('en', weekTo('2026-11-06', [0.05, -0.05, 0, 0, 0]));
+    expect(rows.slice(0, 2).map((r) => r.amount)).toEqual(['+0.1', '-0.1']);
+  });
+
   it('should show days that add up to the total shown', () => {
     const flows = weekTo('2026-11-06', [-293.2, -250.7, -281.6, -89.4, 12.6]);
     const { rows, total } = model('en', flows);

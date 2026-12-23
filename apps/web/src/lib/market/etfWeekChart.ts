@@ -48,8 +48,8 @@ export interface EtfWeekChartModel {
 
 const DAY_MS = 86_400_000;
 const fill = (text: string, slot: string, value: string) => text.replace(`{${slot}}`, () => value);
-/** Millions to one decimal, as displayed; never negative zero. */
-const tenths = (usd: number) => Math.round(usd / 100_000) / 10 || 0;
+/** Millions to one decimal, as displayed; a half rounds the same way in and out. */
+const tenths = (usd: number) => (Math.sign(usd) * Math.round(Math.abs(usd) / 100_000)) / 10;
 
 export function etfWeekChartModel(
   flows: EtfWeekFlows,

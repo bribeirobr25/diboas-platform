@@ -36,7 +36,7 @@
   justify-content: space-between;
   gap: var(--spacing-sm);
   margin-top: var(--spacing-xs);
-  padding-right: calc(4.5em + var(--spacing-sm));
+  padding-right: calc(5em + var(--spacing-sm));
 }
 .day {
   width: 1%;
@@ -75,7 +75,7 @@
   background: var(--editorial-teal);
 }
 .amount {
-  min-width: 4.5em;
+  min-width: 5em;
   text-align: right;
   white-space: nowrap;
   font-family: var(--font-ibm-plex-mono), monospace;

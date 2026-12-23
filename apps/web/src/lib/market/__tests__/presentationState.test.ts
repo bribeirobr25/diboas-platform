@@ -163,6 +163,11 @@ describe('coverageNotes: a run without a reading (plan MP-12)', () => {
     });
   });
 
+  it('should read ETF-01’s runs only', () => {
+    const other = { ...week('2026-12-29', true), signal_id: 'BTC-01' };
+    expect(notes('en', other).chart).toBeNull();
+  });
+
   it('should add the second sentence only for the gaps that can move the score', () => {
     const { chart } = notes('en', week('2026-12-29', false), week('2027-01-12', true));
     expect(chart).toContain('On December 29, 2026 and January 12, 2027, we had');

@@ -229,6 +229,11 @@ describe('analytics-sdk — a degraded endpoint is reported (5.299)', () => {
     ['an unknown provider', { provider: 'someone' }],
     ['a day that is no date', { days: [{ session: 'Monday', net_usd: 1 }] }],
     ['no days at all', { days: undefined }],
+    ['a day of another week', { days: [{ session: '2026-10-05', net_usd: 1 }] }],
+    [
+      'one day twice',
+      { net_usd: 2, days: ['06', '06'].map((d) => ({ session: `2026-11-${d}`, net_usd: 1 })) },
+    ],
   ])('should drop and report the ETF bars alone when they hold %s', async (_name, spoil) => {
     const spy = vi.spyOn(Logger, 'error').mockImplementation(() => {});
     const good = {

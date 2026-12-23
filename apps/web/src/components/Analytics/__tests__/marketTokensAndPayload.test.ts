@@ -112,6 +112,35 @@ describe('(g) the ETF bars reach the browser as finished rows, never as their re
   );
 });
 
+describe('(h) the Bitcoin view hands the ETF bars the right texts, in the right place (MP-12)', () => {
+  const shell = stripComments(read('app/[locale]/(landing)/market/MarketViewShell.tsx'), 'x.tsx');
+
+  it('should fill each text from the catalogue key of the same name', () => {
+    const pairs = [...shell.matchAll(/(\w+):\s*t\(\s*'dashboard\.etfWeek\.(\w+)'/g)];
+    expect(pairs).toHaveLength(13);
+    for (const [, field, key] of pairs) expect(field).toBe(key);
+  });
+
+  it('should mount the bars under ETF-01 and use their record for nothing else', () => {
+    expect(shell.match(/<EtfWeekChart\b/g)).toHaveLength(1);
+    expect(shell).toMatch(/signalContent=\{\s*etfWeek \? \{ 'ETF-01': <EtfWeekChart chart=/);
+    // Once in the guard, once in the call that turns it into finished rows.
+    expect(shell.match(/etfWeekFlows/g)).toHaveLength(2);
+    expect(shell).toMatch(/etfWeekChartModel\(initialData\.etfWeekFlows, locale,/);
+  });
+
+  it('should draw both sides in the one neutral colour, visible in forced colours', () => {
+    const css = read('components/Analytics/EtfWeekChart/EtfWeekChart.module.css');
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i);
+    expect([...css.matchAll(/background:\s*([^;]+);/g)].map((m) => m[1])).toEqual([
+      'var(--editorial-teal)',
+      'CanvasText',
+    ]);
+    expect(css).toMatch(/\.half\[data-side='out'\] \{[^}]*justify-content: flex-end/);
+    expect(css).toMatch(/@media \(forced-colors: active\) \{\s*\.bar/);
+  });
+});
+
 describe('(e) every date the market views format is formatted in UTC (5.631)', () => {
   it('should pass timeZone UTC to every date format in the market views', () => {
     // presentationState.ts formats the history chart's day and month labels on

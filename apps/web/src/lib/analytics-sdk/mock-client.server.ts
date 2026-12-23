@@ -175,19 +175,24 @@ export async function fetchSignals(
 export async function fetchEtfWeekFlows(view: string = DEFAULT_VIEW): Promise<EtfWeekFlows | null> {
   const data = await loadViewData(view);
   const { groups } = data.signals as unknown as { groups: RawSignalGroup[] | null };
-  const flows = groups?.flatMap((g) => g.signals ?? []).find((s) => s.week_flows)?.week_flows;
+  const flows = groups?.flatMap((g) => g.signals ?? []).find((s) => s.id === 'ETF-01')?.week_flows;
   if (!flows) return null;
   const isDay = (v: unknown) =>
     typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v));
-  const sum = flows.days.reduce((total, d) => total + d.net_usd, 0);
+  const dayAfter = (day: string, n: number) =>
+    new Date(Date.parse(day) + n * 86_400_000).toISOString().slice(0, 10);
+  const { week_end, provider, days, net_usd } = flows;
   if (
-    !isDay(flows.week_end) ||
-    !Object.hasOwn(ETF_FLOW_PROVIDERS, flows.provider) ||
-    !flows.days.length ||
-    !flows.days.every((d) => isDay(d.session) && Number.isInteger(d.net_usd)) ||
-    sum !== flows.net_usd
+    !isDay(week_end) ||
+    !Object.hasOwn(ETF_FLOW_PROVIDERS, provider) ||
+    !days?.length ||
+    !days.every((d) => isDay(d.session) && Number.isInteger(d.net_usd)) ||
+    // Each day once, in order, inside the week the chart names.
+    !days.every((d, i) => d.session >= dayAfter(days[i - 1]?.session ?? week_end, i ? 1 : -4)) ||
+    days.at(-1)!.session > week_end ||
+    days.reduce((sum, d) => sum + d.net_usd, 0) !== net_usd
   )
-    throw new Error(`malformed week_flows for the week to ${flows.week_end}`);
+    throw new Error(`malformed week_flows for the week to ${week_end}`);
   return flows;
 }
 
