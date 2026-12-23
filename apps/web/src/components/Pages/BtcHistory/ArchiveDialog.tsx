@@ -1,5 +1,5 @@
 'use client';
-/** "Find a story": every record, searchable and filterable by reading path, record type, year and theme. */
+/** "Explore all stories": every record, searchable and filterable by reading path, record type, year and theme. */
 import { useEffect, useMemo, useRef } from 'react';
 import { ArrowUpRight, BookOpen, Search, X } from '@/components/UI/LucideIcon';
 import { historical, milestones, proposals, timeline, years } from '@/lib/btc-history/data';
