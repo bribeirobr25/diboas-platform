@@ -274,6 +274,21 @@ jobs:
             || { echo "refused=true" >> "$GITHUB_OUTPUT"
               echo "::warning::the newest ETF summary was refused (see this step's log); the committed record is kept, and counts only if it is this week's"; }
 
+      # docs #368: Bitcoin's price on the last two finished Fridays, for the page's opening. It feeds
+      # no score. Fail-open: without both prices nothing is written, and the committed file, then of
+      # an older week, is never shown.
+      - name: Copy Bitcoin's weekly price from the store
+        id: btcweek
+        if: steps.store.outputs.ok == 'true'
+        env:
+          STORE_COMMIT: ${{ steps.store.outputs.commit }}
+        run: |
+          if note=$(node apps/web/scripts/market-data/publish-btc-week.mjs --store "$RUNNER_TEMP/analytics/market" --store-commit "$STORE_COMMIT"); then
+            echo "note=$note" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::no confirmed weekly Bitcoin price this run (see this step's log); nothing was written"
+          fi
+
       - name: Install dependencies (frozen)
         run: pnpm install --frozen-lockfile
 
@@ -396,6 +411,7 @@ jobs:
         env:
           ETF_HOLD: ${{ steps.etf.outputs.hold }}
           ETF_NOTE: ${{ steps.etf.outputs.note }}
+          BTC_WEEK_NOTE: ${{ steps.btcweek.outputs.note }}
           LEDGER_STATUS: ${{ steps.ledgers.outputs.status }}
           CARRY_DECISION: ${{ steps.carry.outputs.decision }}
           REHEARSAL: ${{ inputs.rehearsal }}
@@ -540,6 +556,7 @@ jobs:
           else
             echo "- ${ETF_NOTE:-ETF-01: see the run log}" >> "$BODY"
           fi
+          { echo; echo "- ${BTC_WEEK_NOTE:-No confirmed weekly Bitcoin price this run: no new file was written.}"; } >> "$BODY"
           {
             echo
             echo '**Review the plain-language summary and per-signal copy before merging.**'
