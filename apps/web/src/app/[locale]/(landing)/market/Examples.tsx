@@ -20,7 +20,8 @@ const Paragraphs = ({ text }: { text: string }) => (
   </>
 );
 
-/** Bitcoin, below "What it has to do with your life": closed until the reader asks. */
+/** Bitcoin, below "What it has to do with your life": closed until the reader asks. It sends no
+ *  product event: the events count the week's evidence, and no measurement was asked for this. */
 export function GoalExample({ t }: { t: MarketTranslate }) {
   return (
     <details className={styles.example} data-market-example="goal">

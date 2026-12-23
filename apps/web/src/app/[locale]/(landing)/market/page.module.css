@@ -317,7 +317,8 @@ div.example,
 .example .exampleTitle:not(:first-child) {
   margin-top: var(--spacing-md);
 }
-.exampleTitle {
+/* Two classes: the page's own h1-h3 rule would otherwise give the h3 its serif. */
+.example .exampleTitle {
   margin: 0;
   font-family: inherit;
   font-size: var(--font-size-md);

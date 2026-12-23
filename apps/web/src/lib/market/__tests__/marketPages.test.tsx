@@ -236,6 +236,15 @@ describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) =
         const text = flat(found[i].textContent);
         const at = keys.map((k) => text.indexOf(flat(word(locale, file, `examples.${k}`))));
         expect(at, id).not.toContain(-1);
+        // Each paragraph on its own, under a real heading.
+        const paragraphs = keys
+          .filter((k) => !k.endsWith('Title'))
+          .flatMap((k) => word(locale, file, `examples.${k}`).split('\n\n').map(flat));
+        expect(
+          [...found[i].querySelectorAll('p')].map((p) => flat(p.textContent)),
+          id
+        ).toEqual(paragraphs);
+        expect(found[i].querySelectorAll('h3, h4'), id).toHaveLength(id === 'rates' ? 2 : 1);
         // The rates note says "neither of the two": it only makes sense after both.
         expect(at, id).toEqual([...at].sort((a, b) => a - b));
         // "R$" and its amount stay on one line.
@@ -249,12 +258,16 @@ describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) =
     const bitcoin = await show('bitcoin', locale);
     const goal = bitcoin.querySelector('details[data-market-example="goal"]');
     expect(goal?.hasAttribute('open')).toBe(false);
+    expect(goal?.hasAttribute('data-market-event')).toBe(false);
     expect(step(bitcoin, 'life')?.contains(goal)).toBe(true);
     const fund = bitcoin.querySelector('[data-market-example="fund"]');
     const row = fund?.closest('details');
     expect(row?.getAttribute('data-market-value')).toBe('institutional_demand');
     const bars = row!.querySelector('[data-market-etf-week]');
     if (bars) expect(isBefore(fund!, bars)).toBe(true);
+    // The row starts open exactly when it holds the bars, and says so to the event tracker.
+    expect(row!.hasAttribute('open')).toBe(Boolean(bars));
+    expect(row!.hasAttribute('data-market-starts-open')).toBe(Boolean(bars));
     cleanup();
     const backdrop = await show('backdrop', locale);
     for (const [id, key] of Object.entries(CONDITIONS)) {
