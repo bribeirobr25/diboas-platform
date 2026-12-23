@@ -31,6 +31,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { checkLedgerAppend } from '../../../../scripts/market-refresh/check-ledgers.mjs';
+import { toEtfWeekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
 import {
   MONTHLY_PRICES_PATH,
   REPO_ROOT as INREPO_REPO_ROOT,
@@ -50,6 +51,36 @@ const COMPUTED_REL = `${SHARED_REL}/computed.json`;
 // From the pipeline's own constant, so the test follows the file if it moves.
 const MONTHLY_REL = path.relative(INREPO_REPO_ROOT, MONTHLY_PRICES_PATH);
 const TIMEOUT_MS = 40_000;
+
+/** The weekly ETF record due at NOW, worth points (invented figures). */
+const M = 1_000_000;
+const WEEKLY = toEtfWeekly(
+  {
+    schema: 1,
+    reference_week_end: '2026-10-09',
+    cutoff: '2026-10-13T05:00:00.000Z',
+    computed_at: '2026-10-13T05:01:00.000Z',
+    universe_version: '2026-01-01.1',
+    decision: {
+      state: 'ACTIVE',
+      reason: null,
+      selected: 'cryptoetf',
+      cross_check: 'unavailable',
+      hold_for_review: false,
+      positives: 4,
+    },
+    weeks: ['2026-09-18', '2026-09-25', '2026-10-02', '2026-10-09'].map((friday) => ({
+      friday,
+      sessions: 5,
+      net_usd: 5 * M,
+    })),
+    last_week_daily: ['05', '06', '07', '08', '09'].map((d) => ({
+      session: `2026-10-${d}`,
+      net_usd: M,
+    })),
+  },
+  'b'.repeat(40)
+);
 
 const roots: string[] = [];
 afterEach(() => {
@@ -135,6 +166,8 @@ function run(root: string, args: string[], fault: Fault) {
         FAULT_TARGET: fault.target,
         CORE_STUB_NOW: NOW,
         CORE_STUB_LOG: log,
+        // The stub knows the exact address: a key put in it is an unexpected request.
+        COINGECKO_API_KEY: 'fake',
       },
     }
   );
@@ -183,6 +216,48 @@ describe('a partial append is reported, never "nothing written" (real run.mjs en
       expect(r.output).toContain('unknown option: --etf-snapshot');
       expect(r.requests).toBe('');
       expect(changedFiles(before, fingerprint(root))).toEqual([]);
+    },
+    TIMEOUT_MS
+  );
+
+  const NO_FAULT = { kind: 'append-none', target: 'none' };
+
+  it(
+    'should publish without an archive line when run with --no-archive',
+    () => {
+      const root = makeTree();
+      const before = fingerprint(root);
+      const r = run(root, ['--no-archive'], NO_FAULT);
+
+      expect(r.status, r.output).toBe(0);
+      expect(changedFiles(before, fingerprint(root))).toEqual([COMPUTED_REL]);
+    },
+    TIMEOUT_MS
+  );
+
+  it(
+    'should re-score ETF-01 and nothing else when run with --correct-etf, and refuse it combined',
+    () => {
+      const root = makeTree();
+      expect(run(root, [], NO_FAULT).status).toBe(0);
+      const published = JSON.parse(read(root, COMPUTED_REL));
+      fs.writeFileSync(path.join(root, SHARED_REL, 'etf01-weekly.json'), JSON.stringify(WEEKLY));
+      const before = fingerprint(root);
+
+      const both = run(root, ['--correct-etf', '--append-btc'], NO_FAULT);
+      expect(both.status, both.output).toBe(1);
+      expect(both.output).toContain('takes no other option');
+      expect(both.requests).toBe('');
+      expect(changedFiles(before, fingerprint(root))).toEqual([]);
+
+      const r = run(root, ['--correct-etf'], NO_FAULT);
+      expect(r.status, r.output).toBe(0);
+      expect(r.requests).toBe('');
+      expect(changedFiles(before, fingerprint(root))).toEqual([COMPUTED_REL, ARCHIVE_REL]);
+      const corrected = JSON.parse(read(root, COMPUTED_REL));
+      expect(corrected.computed_at).toBe(published.computed_at);
+      expect(corrected.score).toBe(published.score + 2);
+      expect(read(root, ARCHIVE_REL).trim().split('\n')).toHaveLength(3);
     },
     TIMEOUT_MS
   );

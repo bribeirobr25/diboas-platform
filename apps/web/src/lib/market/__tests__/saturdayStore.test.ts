@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
   asCollectedOnSaturday,
   completedWeek,
+  movedAWeek,
 } from '../../../../scripts/market-refresh/lib/saturday-store.mjs';
 
 const csv = (...days: string[]) =>
@@ -62,8 +63,24 @@ describe('asCollectedOnSaturday', () => {
     expect(days(toppedUp.csvById.dollar_broad).at(-1)).toBe('2026-12-11');
   });
 
-  it('should not take the week from Bitcoin, which trades every day', () => {
-    expect(asCollectedOnSaturday(store({ btc: csv('2026-12-28') })).saturday).toBe('2026-12-19');
+  it('should keep the week when one series, or all but Bitcoin, stopped weeks ago', () => {
+    const old = csv('2026-11-13', '2026-11-20');
+    const btc = csv('2026-12-18', '2026-12-21');
+    const cases: Record<string, string>[] = [
+      { us10y: old },
+      { us10y: old, nasdaq_composite: old, gold_spot: old, btc },
+    ];
+    for (const stopped of cases) {
+      const read = asCollectedOnSaturday(store(stopped));
+      expect(read.saturday).toBe('2026-12-19');
+      expect(days(read.csvById.us10y).at(-1)).toBe('2026-11-20');
+    }
+  });
+
+  it('should name the newest stored day, so the rows it drops can be checked first', () => {
+    const read = asCollectedOnSaturday(store({ gold_spot: csv('2026-12-18', '2026-12-21') }));
+    expect(read.newest).toBe('2026-12-21');
+    expect(days(read.csvById.gold_spot)).toEqual(['2026-12-18']);
   });
 
   it('should drop the one top-up row of a series that stopped weeks ago', () => {
@@ -71,10 +88,21 @@ describe('asCollectedOnSaturday', () => {
     expect(days(csvById.us10y)).toEqual(['2026-11-27']);
   });
 
-  it('should refuse a store whose weekday series hold no dated row', () => {
+  it('should refuse a store whose series that name the week hold no dated row', () => {
     const none = csv();
     expect(() =>
-      asCollectedOnSaturday(store({ us10y: none, nasdaq_composite: none, gold_spot: none }))
+      asCollectedOnSaturday(
+        store({ us10y: none, nasdaq_composite: none, gold_spot: none, btc: none })
+      )
     ).toThrow(/no dated row/);
+  });
+});
+
+describe('movedAWeek', () => {
+  it('should move every series seven days, the monthly one too, and nothing but its dates', () => {
+    const moved = movedAWeek(store());
+    expect(days(moved.us10y)).toEqual(['2026-12-18', '2026-12-25']);
+    expect(days(moved.us_m2)).toEqual(['2026-10-08', '2026-11-08']);
+    expect(moved.us_m2).toBe(csv('2026-10-08', '2026-11-08'));
   });
 });

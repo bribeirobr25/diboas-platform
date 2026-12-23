@@ -55,6 +55,7 @@ const DAY_MS = 86_400_000;
  * written from the Tuesday after it, `etf-summary.mjs#summaryCutoff`).
  */
 export function expectedReference(nowMs) {
+  if (!Number.isFinite(nowMs)) throw new TypeError(`not an instant in milliseconds: ${nowMs}`);
   const friday = latestFridayBefore(nowMs);
   return nowMs >= dayMs(addDays(friday, 4)) ? friday : addDays(friday, -7);
 }

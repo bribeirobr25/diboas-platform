@@ -138,14 +138,14 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     expect(occurrences(accessibleText(details), reason)).toBe(1);
   });
 
-  it('should not call a warm-up "suspended": the accessible text follows the cause', () => {
-    const warmUp = group(
+  it('should not call a missing week "suspended": the accessible text follows the cause', () => {
+    const missingWeek = group(
       'UNAVAILABLE',
       'UNAVAILABLE',
       groupTpl.unavailable[locale],
       signalTpl.UNAVAILABLE[locale]
     );
-    const { container } = render(<SignalCard data={warmUp} unavailableLabel={word} />);
+    const { container } = render(<SignalCard data={missingWeek} unavailableLabel={word} />);
     const text = accessibleRowText(container);
     expect(text).toContain(fill(groupTpl.unavailable[locale]));
     expect(text).not.toMatch(SUSPENDED_WORD[locale]);

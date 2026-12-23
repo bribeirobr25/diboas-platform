@@ -269,6 +269,13 @@ describe('the reading', () => {
     expect(evaluateEtf01Weekly(null, RUN).values).toHaveProperty('reason', 'no-summary');
   });
 
+  it.each([NaN, '2026-12-04'])(
+    'should refuse %s as an instant, never pick a week for it',
+    (now) => {
+      expect(() => expectedReference(now as number)).toThrow(TypeError);
+    }
+  );
+
   it('should never score a malformed record that skipped the loader', () => {
     expect(() => evaluateEtf01Weekly({ ...record([M, M, M, M]), positives: 2 }, RUN)).toThrow();
   });

@@ -81,7 +81,7 @@ import {
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
 import { readStoreInputs } from './lib/store-inputs.mjs';
-import { asCollectedOnSaturday } from './lib/saturday-store.mjs';
+import { asCollectedOnSaturday, movedAWeek } from './lib/saturday-store.mjs';
 import { FETCHED_SOURCES, SCORE_SOURCES } from './lib/source-registry.mjs';
 import { assertMarketSourcesQuality, resolveEtfSignals } from './lib/market-sources.mjs';
 import {
@@ -843,8 +843,11 @@ function daysToBtcRoll() {
  *     (lib/saturday-store.mjs). It is not read at the Tuesday clock because the real store may
  *     hold no top-up days: read there, its Bitcoin (Friday's) is past the score's 3-day limit,
  *     which is why the top-up collects Bitcoin (TOPUP-1).
- * The Saturday view itself is rehearsed on two synthetic stores that hold a top-up day: one on
- * time must pass, one whose 10-year yield stopped weeks ago must stop (5.983, 5.1157).
+ * A store is first checked whole, at the day after its newest row, because the Saturday view drops
+ * its last rows. The view itself is rehearsed on synthetic stores that hold a top-up day (5.983,
+ * 5.1157): one on time, and one whose dollar index has a holiday on its last Friday, must pass;
+ * a yield that stopped weeks ago, the yield, Nasdaq and gold stopping together, and a damaged
+ * top-up row must stop.
  */
 function storeBackedWeek(storeArg) {
   const computed = JSON.parse(fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8'));
@@ -879,10 +882,12 @@ function storeBackedWeek(storeArg) {
     }
     assertMarketSourcesQuality(sources, at);
     const friday = strictFridayCloses(sources.dxy.series, at).at(-1)?.[0];
-    // the dollar index's own limit from the source list (the Fed publishes it a week late)
-    const limit = FETCHED_SOURCES.find((s) => s.key === 'dxy').recencyMaxDays;
-    if (!friday || at - friday > limit * DAY_MS)
-      fail(`${label}: no dollar-index Friday close within ${limit} days`);
+    // The Friday closes must reach the series' own last week. How late that week may be is the
+    // recency check's (above): a holiday Friday has no row, so its close is counted only once the
+    // next week's rows are in, and an age limit here called an on-time store late.
+    const lastRow = sources.dxy.series.at(-1)[0];
+    if (!friday || lastRow - friday >= 7 * DAY_MS)
+      fail(`${label}: the dollar index has no Friday close in the week before its last row`);
     const expected = expectedConfirmedMonthYM(at);
     if (!btcMonths.some((m) => m.ym === expected)) fail(`${label}: Bitcoin lacks ${expected}`);
     console.log(
@@ -897,7 +902,7 @@ function storeBackedWeek(storeArg) {
     // FRED posted Friday's on Monday at 21:16 UTC, plan 5.1122 §1)
     const monday = shiftDay(today.toISOString().slice(0, 10), -1);
     const friday = shiftDay(today.toISOString().slice(0, 10), -4);
-    const writeStore = (name, endOf, topUps = {}) => {
+    const writeStore = (name, endOf, { topUps = {}, holidays = {} } = {}) => {
       const daily = path.join(tmp, name, 'daily');
       fs.mkdirSync(daily, { recursive: true });
       for (const id of series) {
@@ -917,10 +922,11 @@ function storeBackedWeek(storeArg) {
             const day = shiftDay(end, -i);
             const dow = new Date(`${day}T00:00:00Z`).getUTCDay();
             if (id !== 'btc' && (dow === 0 || dow === 6)) continue;
+            if (holidays[id] === day) continue;
             rows.push(`${day},,,,${v.toFixed(4)},simulator`);
           }
         }
-        if (topUps[id]) rows.push(`${topUps[id]},,,,138.0000,simulator`);
+        if (topUps[id]) rows.push(`${topUps[id].day},,,,${topUps[id].close},simulator`);
         fs.writeFileSync(
           path.join(daily, `${id}.csv`),
           `date,open,high,low,close,source\n${rows.join('\n')}\n`
@@ -966,57 +972,69 @@ function storeBackedWeek(storeArg) {
       `  ✓ without the top-up the score stops on Bitcoin's recency (decision B-2), as ruled`
     );
     /** A store's daily files, moved a week on, checked as that week's Saturday collection. */
-    const checkOnSaturday = (label, dailyDir, name) => {
-      const { saturday, csvById } = asCollectedOnSaturday(
+    const checkOnSaturday = (label, root, name) => {
+      const dailyDir = path.join(root, 'daily');
+      const { newest, saturday, csvById } = asCollectedOnSaturday(
         Object.fromEntries(
           series.map((id) => [id, fs.readFileSync(path.join(dailyDir, `${id}.csv`), 'utf8')])
         )
       );
+      check(`${label}: as stored`, root, new Date(`${shiftDay(newest, 1)}T00:00:00Z`));
       const moved = path.join(tmp, name, 'daily');
       fs.mkdirSync(moved, { recursive: true });
-      for (const [id, csv] of Object.entries(csvById))
-        fs.writeFileSync(
-          path.join(moved, `${id}.csv`),
-          // M2's too: the 1st becomes the 8th, the same month at the same age
-          csv.replace(/^(\d{4}-\d{2}-\d{2})(?=,)/gm, (d) => shiftDay(d, 7))
-        );
+      for (const [id, csv] of Object.entries(movedAWeek(csvById)))
+        fs.writeFileSync(path.join(moved, `${id}.csv`), csv);
       // 16:00 UTC: the collection starts 09:23 and has run hours late
       check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));
     };
-    const toppedUp = { nasdaq_composite: monday };
-    writeStore(
-      'topped-up',
-      (id) => (id === 'btc' || id === 'gold_spot' ? monday : friday),
-      toppedUp
-    );
-    checkOnSaturday(
-      'a store with a top-up day, moved a week, read as its Saturday collection leaves it',
-      path.join(tmp, 'topped-up', 'daily'),
-      'topped-up-moved'
-    );
-    writeStore(
+    const onTime = (id) => (id === 'btc' || id === 'gold_spot' ? monday : friday);
+    const row = (day, close = '138.0000') => ({ day, close });
+    const topUps = { nasdaq_composite: row(monday) };
+    const rehearse = (name, label, endOf, options) => {
+      writeStore(name, endOf, options);
+      checkOnSaturday(label, path.join(tmp, name), `${name}-moved`);
+    };
+    rehearse('topped-up', 'a store with a top-up day, moved a week', onTime, { topUps });
+    rehearse('holiday', "a holiday on the dollar index's last Friday", onTime, {
+      topUps,
+      holidays: { dollar_broad: shiftDay(friday, -7) },
+    });
+    const mustStop = (name, label, reason, endOf, options) => {
+      let stop = null;
+      try {
+        rehearse(name, label, endOf, options);
+      } catch (e) {
+        stop = String(e.message);
+      }
+      if (!stop || !reason.test(stop)) fail(`${label} was not stopped: ${stop ?? 'no stop'}`);
+      console.log(`  ✓ stopped, as it must be: ${label}`);
+    };
+    const threeWeeksAgo = shiftDay(friday, -21);
+    mustStop(
       'stopped',
-      (id) => (id === 'us10y' ? shiftDay(friday, -21) : id === 'btc' ? monday : friday),
-      { ...toppedUp, us10y: monday }
+      'a yield that stopped three weeks ago, with one top-up row',
+      /DGS10|10-year|us10y/i,
+      (id) => (id === 'us10y' ? threeWeeksAgo : onTime(id)),
+      { topUps: { ...topUps, us10y: row(monday) } }
     );
-    let stale = null;
-    try {
-      checkOnSaturday(
-        'a yield that stopped three weeks ago, with one top-up row',
-        path.join(tmp, 'stopped', 'daily'),
-        'stopped-moved'
-      );
-    } catch (e) {
-      stale = String(e.message);
-    }
-    if (!stale || !/DGS10|10-year|us10y/i.test(stale))
-      fail(`one top-up row hid a yield that stopped three weeks ago: ${stale ?? 'no stop'}`);
-    console.log('  ✓ one top-up row does not hide a yield that stopped three weeks ago');
+    mustStop(
+      'stopped-together',
+      'the yield, Nasdaq and gold, all stopped three weeks ago',
+      /\dd old \(max/,
+      (id) => (['us10y', 'nasdaq_composite', 'gold_spot'].includes(id) ? threeWeeksAgo : onTime(id))
+    );
+    mustStop(
+      'damaged',
+      'a top-up row with no close',
+      /nasdaq_composite\.csv row \d+ .* no plain decimal close/,
+      onTime,
+      { topUps: { nasdaq_composite: row(monday, '') } }
+    );
     const real = storeArg ?? process.env.SIM_STORE;
     if (real) {
       checkOnSaturday(
         'real store moved a week, read as its Saturday collection leaves it',
-        path.join(real, 'daily'),
+        real,
         'real'
       );
     } else console.log('  (no --store given: the real store was not read; the synthetic one was)');

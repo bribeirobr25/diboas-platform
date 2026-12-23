@@ -36,11 +36,9 @@ reproduzindo defeitos. O modo padrão mostra 73 aprovações do runner porque us
 As contagens 45/26/19 pertencem exclusivamente à rodada original. Seu relatório
 e JSON permanecem intactos; não representam resultados desta reexecução.
 
-O comando de experimentos executa controles e seis sabotagens em cópias
+O comando de experimentos executa controles e três sabotagens em cópias
 descartáveis, além do controle existente do memo contra quatro entradas
-sintéticas. M06 remove o retorno snapshot-only apenas na cópia e verifica
-que A03 detecta a busca indevida de fontes. Não simula um código 22 para
-alegar uma falha real após gravação na implementação atual.
+sintéticas.
 Emite JSON em stdout; pode ser redirecionado para um arquivo local.
 Não depende de chaves nem consulta fornecedores.
 

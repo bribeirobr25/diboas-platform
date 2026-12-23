@@ -86,6 +86,9 @@ const ENGINE = readFileSync(
  * records are built outside the engine from its one constant.
  */
 function declaredWeights(): Record<string, number> {
+  expect(ENGINE, 'an ETF-01 record in the engine would escape this check').not.toMatch(
+    /id:\s*['"`]ETF-01/
+  );
   const out: Record<string, number> = { 'ETF-01': ETF01_WEIGHT };
   for (const m of ENGINE.matchAll(/id:\s*'([A-Z]{3}-\d{2})'[\s\S]{0,400}?weight:\s*(\d+)/g)) {
     out[m[1]] = out[m[1]] ?? Number(m[2]);
