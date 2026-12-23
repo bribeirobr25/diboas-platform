@@ -1,6 +1,6 @@
 {
   "_comment": "Weekly ETF-01 input: aggregate estimated net flows, never per fund. Written ONLY by scripts/market-data/publish-etf-weekly.mjs from the market data store; do not hand-edit.",
-  "schema": 1,
+  "schema": 2,
   "reference_week_end": "2026-12-18",
   "cutoff": "2026-12-22T07:37:26.971Z",
   "computed_at": "2026-12-22T07:37:26.971Z",
@@ -30,6 +30,28 @@
       "friday": "2026-12-18",
       "sessions": 5,
       "net_usd": -902300000
+    }
+  ],
+  "last_week_daily": [
+    {
+      "session": "2026-12-14",
+      "net_usd": -293200000
+    },
+    {
+      "session": "2026-12-15",
+      "net_usd": -250700000
+    },
+    {
+      "session": "2026-12-16",
+      "net_usd": -281600000
+    },
+    {
+      "session": "2026-12-17",
+      "net_usd": -89400000
+    },
+    {
+      "session": "2026-12-18",
+      "net_usd": 12600000
     }
   ],
   "universe_version": "2026-10-20.1",

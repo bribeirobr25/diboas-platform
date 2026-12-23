@@ -24,10 +24,12 @@
 
 import type { SupportedLocale } from '@diboas/i18n/server';
 import { Logger } from '@/lib/monitoring/Logger';
+import { ETF_FLOW_PROVIDERS } from '@/lib/market/constants';
 import { applyReadTimeFreshness } from './freshness';
 import type {
   AnalyticsInitialData,
   DataStatus,
+  EtfWeekFlows,
   HistoricalRegimes,
   MethodologyData,
   ProductDisclaimerData,
@@ -76,6 +78,7 @@ type RawSignal = Omit<Signal, 'summary' | 'title' | 'state_view'> & {
   title: LocalizedText | string;
   summary: LocalizedText;
   state_view?: { read: LocalizedText };
+  week_flows?: EtfWeekFlows;
 };
 type RawSignalGroup = Omit<SignalGroup, 'signals' | 'title' | 'summary' | 'state_view'> & {
   title: LocalizedText;
@@ -97,7 +100,8 @@ function pickLocale<T>(map: Record<SupportedLocale, T> | T, locale: SupportedLoc
 }
 
 function localizeSignal(raw: RawSignal, locale: SupportedLocale): Signal {
-  const { title, summary, state_view, ...rest } = raw;
+  // `week_flows` stays on the server (`fetchEtfWeekFlows`): signals reach a client component.
+  const { title, summary, state_view, week_flows: _serverOnly, ...rest } = raw;
   return {
     ...rest,
     title: pickLocale(title, locale),
@@ -165,6 +169,34 @@ export async function fetchSignals(
 }
 
 /**
+ * The figures behind the ETF bars, or null when there is no reading. Checked here so that bad data
+ * is reported like any failed read and costs the page the bars alone, not the signal rows.
+ */
+export async function fetchEtfWeekFlows(view: string = DEFAULT_VIEW): Promise<EtfWeekFlows | null> {
+  const data = await loadViewData(view);
+  const { groups } = data.signals as unknown as { groups: RawSignalGroup[] | null };
+  const flows = groups?.flatMap((g) => g.signals ?? []).find((s) => s.id === 'ETF-01')?.week_flows;
+  if (!flows) return null;
+  const isDay = (v: unknown) =>
+    typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v));
+  const dayAfter = (day: string, n: number) =>
+    new Date(Date.parse(day) + n * 86_400_000).toISOString().slice(0, 10);
+  const { week_end, provider, days, net_usd } = flows;
+  if (
+    !isDay(week_end) ||
+    !Object.hasOwn(ETF_FLOW_PROVIDERS, provider) ||
+    !days?.length ||
+    !days.every((d) => isDay(d.session) && Number.isInteger(d.net_usd)) ||
+    // Each day once, in order, inside the week the chart names.
+    !days.every((d, i) => d.session >= dayAfter(days[i - 1]?.session ?? week_end, i ? 1 : -4)) ||
+    days.at(-1)!.session > week_end ||
+    days.reduce((sum, d) => sum + d.net_usd, 0) !== net_usd
+  )
+    throw new Error(`malformed week_flows for the week to ${week_end}`);
+  return flows;
+}
+
+/**
  * 5.173: the ONLY fetcher that is not a pass-through, and deliberately so.
  * The generated panel is a snapshot of freshness at `computed_at`; this
  * endpoint's job is to answer "how fresh is this **now**", so the clock is
@@ -192,11 +224,12 @@ export async function fetchProductDisclaimer(
   return data.productDisclaimer as unknown as ProductDisclaimerData;
 }
 
-/** The six reads — used as the report tag. */
+/** The reads — used as the report tag. */
 type AnalyticsEndpoint =
   | 'current-regime'
   | 'historical-regimes'
   | 'signals'
+  | 'etf-week-flows'
   | 'data-status'
   | 'methodology'
   | 'product-disclaimer';
@@ -273,15 +306,24 @@ export async function fetchInitialAnalyticsData(
   const onFail = (endpoint: AnalyticsEndpoint) => (e: unknown) =>
     reportFetchFailure(endpoint, view, e, correlationId);
 
-  const [regime, historical, signals, dataStatus, methodology, productDisclaimer] =
+  const [regime, historical, signals, etfWeekFlows, dataStatus, methodology, productDisclaimer] =
     await Promise.all([
       fetchRegime(locale, view).catch(onFail('current-regime')),
       fetchHistoricalRegimes(view).catch(onFail('historical-regimes')),
       fetchSignals(locale, view).catch(onFail('signals')),
+      fetchEtfWeekFlows(view).catch(onFail('etf-week-flows')),
       fetchDataStatus(view, now).catch(onFail('data-status')),
       fetchMethodology(view).catch(onFail('methodology')),
       fetchProductDisclaimer(view).catch(onFail('product-disclaimer')),
     ]);
 
-  return { regime, historical, signals, dataStatus, methodology, productDisclaimer };
+  return {
+    regime,
+    historical,
+    signals,
+    etfWeekFlows,
+    dataStatus,
+    methodology,
+    productDisclaimer,
+  };
 }

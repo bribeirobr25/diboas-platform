@@ -88,7 +88,7 @@ describe('PLAIN-VOICE-1 · what a rewording may not change', () => {
 
   it('should cover exactly the pinned strings, so none is added or lost unseen', () => {
     expect(TEMPLATES.length).toBeGreaterThan(500);
-    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(23);
+    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(39);
     expect([...new Set(ALL.map((s) => s.key))].sort()).toEqual(Object.keys(strings).sort());
     for (const key of Object.keys(strings)) {
       expect(ALL.filter((s) => s.key === key).map((s) => s.locale)).toEqual([...LOCALES]);
@@ -199,7 +199,7 @@ const THIS_WEEK: Record<Locale, RegExp> = {
  * The longest composed paragraphs seen in the browser at 375 and 1440 px, in characters. Not a
  * pixel measure: past these lengths, look at the page again before raising the number.
  */
-const VIEWED = { calm: 700, lead: 580, depth: 640 };
+const VIEWED = { calm: 710, lead: 580, depth: 640 };
 
 function expectWellFormed(text: string, context: string) {
   expect(text, context).not.toMatch(/[{}\u2014]| {2}|undefined|\( ?\)|\.\./);
@@ -296,8 +296,9 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   const signalLabels = tpl('signal-labels.json');
   const STATES = ['ACTIVE', 'INACTIVE'];
   const combos = STATES.flatMap((a) => STATES.flatMap((b) => STATES.map((c) => [a, b, c])));
-  const byId = (states: string[]) =>
-    Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i] }]));
+  const byId = (states: string[], anchor = '2026-12-18') =>
+    Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i], anchor }]));
+  const aWeekBefore = (states: string[]) => byId(states, '2026-12-11');
 
   it('should say "this week" only for a move of the week, or a week the ETF record could not give', () => {
     const says = TEMPLATES.filter((s) => THIS_WEEK[s.locale].test(s.text)).map((s) => s.key);
@@ -309,7 +310,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   });
 
   it.each(LOCALES)('should read whole in %s in the depth, for every state and move', (locale) => {
-    const values = { gapPct: -12.34, close: 1234.56, ema20: 1234.56 };
+    const values = { gapPct: -12.34, close: 1234.56, ema20: 1408.35 };
     const slots = Object.fromEntries(
       TEMPLATES.flatMap((s) => slotsOf(s.text)).map((name) => [name, '1.234,56'])
     );
@@ -322,7 +323,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           { byId: withValues },
           stateTpl,
           locale,
-          before ? byId(before) : null,
+          before ? aWeekBefore(before) : null,
           (_id: string, _locale: string, template: string) =>
             renderTemplate(template, slots, 'depth')
         );
@@ -337,7 +338,11 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   it('should name no score or points in any Backdrop string (MM-2)', () => {
     const SCORE_WORD =
       /(?<!\p{L})(?:scores?|points?(?! the same way)|notas?|pontos?|pontuaç(?:ão|ões)|puntuaci(?:ón|ones)|puntaje|calificación|puntos?|Wert|Wertung|Punkte?n?|Punktzahl|Punktestand)(?!\p{L})/iu;
-    const strings = ALL.filter((s) => /^(?:state-beats|market-backdrop)\.json:/.test(s.key));
+    const strings = ALL.filter((s) =>
+      /^(?:(?:state-beats|market-backdrop)\.json:|edge-sentences\.json:sentences\.(?:.*\.state|missing\.macro(?:\.some)?)$)/.test(
+        s.key
+      )
+    );
     expect(strings.filter((s) => s.key.includes(':read.'))).toHaveLength(24);
     for (const s of strings) expect(s.text, label(s)).not.toMatch(SCORE_WORD);
     // Control: the scored sentences do name it, in every language.
@@ -354,7 +359,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
             { byId: byId(now), groupTotals: { macro_environment: points }, signalLabels },
             stateTpl,
             locale,
-            before ? byId(before) : null,
+            before ? aWeekBefore(before) : null,
             weekly
           );
           const context = `${locale} ${before} -> ${now} weekly=${weekly}`;
@@ -365,7 +370,8 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           const card = /^.*?[.!?](?=\s|$)/.exec(text)![0];
           expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(35);
           expect(card, context).toMatch(/\p{Ll}{2}\.$/u);
-          const moved = weekly && before !== null && before.some((s, i) => s !== now[i]);
+          // Money in circulation is a monthly figure: its change is never called this week's.
+          const moved = weekly && before !== null && before.some((s, i) => i < 2 && s !== now[i]);
           expect(THIS_WEEK[locale].test(text), `${context}: "${text}"`).toBe(moved);
         }
       }

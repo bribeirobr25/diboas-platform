@@ -172,6 +172,7 @@ PR, never a direct push (weekly workflow: `.github/workflows/market-refresh-week
 node apps/web/scripts/market-refresh/run.mjs
 node apps/web/scripts/market-refresh/run.mjs --append-btc    # also append the due monthly BTC candle (dual-source verified)
 node apps/web/scripts/market-data/publish-etf-weekly.mjs --store <dir>/market --store-commit <sha>   # the public weekly ETF-01 record from the store summary (plan MP-12; aggregates only)
+node apps/web/scripts/market-data/publish-btc-week.mjs --store <dir>/market --store-commit <sha>     # Bitcoin's price on the last two finished Fridays, from the store (docs #368; feeds no score)
 node apps/web/scripts/market-refresh/run.mjs --correct-etf   # re-score ETF-01 alone on the published run from etf01-weekly.json, then run generate.mjs
 node apps/web/scripts/market-refresh/generate.mjs            # render editorial JSONs from the template library + auto-write the data_status panel (B3 2026-08-11; overrides need a _cycle stamp)
 node apps/web/scripts/market-refresh/generate.mjs --check    # reconcile committed JSONs vs the generator (CI drift gate)

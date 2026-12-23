@@ -59,14 +59,16 @@ describe('priorRunSignals — the previous RUN DAY, not the previous line', () =
 });
 
 describe('beatKey — reports CHANGE, and fails safe to hold', () => {
-  const active = { state: 'ACTIVE' };
-  const inactive = { state: 'INACTIVE' };
+  const active = { state: 'ACTIVE', anchor: '2026-08-14' };
+  const inactive = { state: 'INACTIVE', anchor: '2026-08-14' };
+  const wasActive = { state: 'ACTIVE', anchor: '2026-08-07' };
+  const wasInactive = { state: 'INACTIVE', anchor: '2026-08-07' };
 
   it('should say moved only when the prior state differs', () => {
-    expect(beatKey(active, inactive)).toBe('movedSupportive');
-    expect(beatKey(inactive, active)).toBe('movedRestrictive');
-    expect(beatKey(active, active)).toBe('holdSupportive');
-    expect(beatKey(inactive, inactive)).toBe('holdRestrictive');
+    expect(beatKey(active, wasInactive)).toBe('movedSupportive');
+    expect(beatKey(inactive, wasActive)).toBe('movedRestrictive');
+    expect(beatKey(active, wasActive)).toBe('holdSupportive');
+    expect(beatKey(inactive, wasInactive)).toBe('holdRestrictive');
   });
 
   it('should NEVER claim a move when there is no prior run', () => {
@@ -86,9 +88,9 @@ describe('beatKey — reports CHANGE, and fails safe to hold', () => {
   });
 
   it('should give the moved condition the fresh depth framing, others the plain one', () => {
-    expect(depthKey(active, inactive)).toBe('freshSupportive');
-    expect(depthKey(active, active)).toBe('supportive');
-    expect(depthKey(inactive, inactive)).toBe('restrictive');
+    expect(depthKey(active, wasInactive)).toBe('freshSupportive');
+    expect(depthKey(active, wasActive)).toBe('supportive');
+    expect(depthKey(inactive, wasInactive)).toBe('restrictive');
     expect(depthKey(inactive, undefined)).toBe('restrictive');
   });
 });
@@ -116,7 +118,9 @@ describe('composeStateLead — opening plus one beat per condition, fixed order'
   };
 
   const ctx = (states: Record<string, string>) => ({
-    byId: Object.fromEntries(Object.entries(states).map(([id, state]) => [id, { id, state }])),
+    byId: Object.fromEntries(
+      Object.entries(states).map(([id, state]) => [id, { id, state, anchor: '2026-08-14' }])
+    ),
     groupTotals: { macro_environment: Object.values(states).filter((s) => s === 'ACTIVE').length },
     signalLabels: {
       'MAC-01': { en: 'the dollar' },
@@ -146,9 +150,9 @@ describe('composeStateLead — opening plus one beat per condition, fixed order'
   it('should mark only the condition that actually moved', () => {
     const states = { 'MAC-01': 'ACTIVE', 'MAC-02': 'INACTIVE', 'MAC-03': 'ACTIVE' };
     const prior = {
-      'MAC-01': { state: 'INACTIVE' },
-      'MAC-02': { state: 'INACTIVE' },
-      'MAC-03': { state: 'ACTIVE' },
+      'MAC-01': { state: 'INACTIVE', anchor: '2026-08-07' },
+      'MAC-02': { state: 'INACTIVE', anchor: '2026-08-07' },
+      'MAC-03': { state: 'ACTIVE', anchor: '2026-08-07' },
     };
     const out = composeStateLead(ctx(states), tpl, 'en', prior);
     expect(out).toContain('MAC-01-MOVED-SUP.');
