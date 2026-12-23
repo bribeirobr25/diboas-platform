@@ -13,9 +13,9 @@ import { addDays, isRealDay, latestFridayBefore } from '../etf-daily/calendar.mj
 import { SHARED_DIR } from './paths.mjs';
 
 export const BTC_WEEK_PATH = path.join(SHARED_DIR, 'btc-week.json');
-export const BTC_WEEK_SCHEMA = 1;
-export const BTC_WEEK_SOURCE = 'coinmetrics';
-export const BTC_WEEK_COMMENT =
+const BTC_WEEK_SCHEMA = 1;
+const BTC_WEEK_SOURCE = 'coinmetrics';
+const BTC_WEEK_COMMENT =
   "Bitcoin's reference price in US dollars on the last two finished Fridays (UTC). Written ONLY by " +
   'scripts/market-data/publish-btc-week.mjs from the market data store; do not hand-edit.';
 

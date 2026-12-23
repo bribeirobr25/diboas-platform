@@ -275,8 +275,8 @@ jobs:
               echo "::warning::the newest ETF summary was refused (see this step's log); the committed record is kept, and counts only if it is this week's"; }
 
       # docs #368: Bitcoin's price on the last two finished Fridays, for the page's opening. It feeds
-      # no score. Fail-open: without both prices nothing is written, and the committed file, then of
-      # an older week, is never shown.
+      # no score. Fail-open: without both prices nothing is written, and the file already committed
+      # is shown only if it is of the edition's own week (`weekPriceFor`).
       - name: Copy Bitcoin's weekly price from the store
         id: btcweek
         if: steps.store.outputs.ok == 'true'
@@ -286,7 +286,7 @@ jobs:
           if note=$(node apps/web/scripts/market-data/publish-btc-week.mjs --store "$RUNNER_TEMP/analytics/market" --store-commit "$STORE_COMMIT"); then
             echo "note=$note" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::no confirmed weekly Bitcoin price this run (see this step's log); nothing was written"
+            echo "::warning::no confirmed weekly Bitcoin price this run (see this step's log); the committed file is kept, and is shown only if it is this week's"
           fi
 
       - name: Install dependencies (frozen)
@@ -546,6 +546,7 @@ jobs:
               echo 'A rehearsal skips the carry step and the PR.'
             } >> "$BODY"
           fi
+          { echo; echo "- ${BTC_WEEK_NOTE:-No weekly Bitcoin price was copied this run. The file already here is shown only if it is of this week.}"; } >> "$BODY"
           if [ "$ETF_HOLD" = 'true' ]; then
             {
               echo
@@ -556,7 +557,6 @@ jobs:
           else
             echo "- ${ETF_NOTE:-ETF-01: see the run log}" >> "$BODY"
           fi
-          { echo; echo "- ${BTC_WEEK_NOTE:-No confirmed weekly Bitcoin price this run: no new file was written.}"; } >> "$BODY"
           {
             echo
             echo '**Review the plain-language summary and per-signal copy before merging.**'

@@ -78,6 +78,7 @@ describe('BTC-WEEK-1: the record', () => {
     ['a price is negative', swap('2027-01-01', [row('2027-01-01', '-5')])],
     ['a price is not a number', swap('2027-01-01', [row('2027-01-01', 'n/a')])],
     ['a price is infinite', swap('2027-01-01', [row('2027-01-01', 'Infinity')])],
+    ['no source is named', swap('2027-01-08', [row('2027-01-08', '45000', '')])],
     ['another source gave it', swap('2027-01-08', [row('2027-01-08', '45000', 'yahoo')])],
   ])('should refuse, never fill in, when %s', (_, rows) => {
     expect(() => build(rows as typeof ROWS)).toThrow(/btc-week/);
@@ -110,6 +111,11 @@ describe('BTC-WEEK-1: which edition may show it', () => {
     ['a list', [good]],
     ['of another schema', { ...good, schema: 2 }],
     ['carrying an unknown field', { ...good, note: 'x' }],
+    ['from another source', { ...good, source: 'yahoo' }],
+    ['without a full store commit', { ...good, store_commit: 'abc' }],
+    ['with another comment', { ...good, _comment: 'x' }],
+    ['with a field too many in a price', { ...good, to: { ...good.to, open: 1 } }],
+    ['with a price not in cents', { ...good, to: { ...good.to, usd: 45000.126 } }],
     ['lacking a price', { ...good, from: { date: '2027-01-01' } }],
     ['with a price of zero', { ...good, to: { date: '2027-01-08', usd: 0 } }],
     ['with a price as text', { ...good, to: { date: '2027-01-08', usd: '45000' } }],
@@ -161,12 +167,53 @@ describe('BTC-WEEK-1: the file', () => {
   });
 });
 
+describe('BTC-WEEK-1: the command', () => {
+  // A copy of the scripts, so that the command's own default path is under the copy.
+  const root = tmp();
+  fs.cpSync(SCRIPTS, path.join(root, 'apps/web/scripts'), { recursive: true });
+  const out = path.join(root, 'apps/web/data/market/shared/btc-week.json');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const command = (...args: string[]) =>
+    spawnSync(
+      process.execPath,
+      [path.join(root, 'apps/web/scripts/market-data/publish-btc-week.mjs'), ...args],
+      { encoding: 'utf8' }
+    );
+  // One price a day up to yesterday, each different.
+  const today = Math.floor(Date.now() / 86_400_000);
+  const recent = Array.from({ length: 20 }, (_, i) =>
+    row(new Date((today - 20 + i) * 86_400_000).toISOString().slice(0, 10), String(40_000 + i))
+  );
+
+  it('should write the last two finished Fridays of today, and say them in order', () => {
+    const r = command('--store', storeWith(recent), '--store-commit', COMMIT);
+    expect(r.status).toBe(0);
+    const record = JSON.parse(fs.readFileSync(out, 'utf8'));
+    expect(weekPriceFor(record, Date.now())).not.toBeNull();
+    expect(record.store_commit).toBe(COMMIT);
+    const { from, to } = record;
+    expect(r.stdout).toBe(
+      `Bitcoin's weekly price in US dollars: ${from.usd} (${from.date}) to ${to.usd} (${to.date}).\n`
+    );
+  });
+
+  it('should exit 1 and keep the file when a price or an argument is missing', () => {
+    fs.writeFileSync(out, 'before');
+    const refused = command('--store', storeWith(ROWS.slice(0, 1)), '--store-commit', COMMIT);
+    expect([refused.status, refused.stdout]).toEqual([1, '']);
+    expect(refused.stderr).toContain('nothing written');
+    expect(command('--store', storeWith(recent)).status).toBe(1);
+    expect(fs.readFileSync(out, 'utf8')).toBe('before');
+  });
+});
+
 describe('BTC-WEEK-1: the weekly run', () => {
   const NAME = "Copy Bitcoin's weekly price from the store";
   const step = (name: string) => {
     const start = WORKFLOW.indexOf(`- name: ${name}`);
     expect(start, `step "${name}" not found`).toBeGreaterThan(-1);
     const rest = WORKFLOW.slice(start);
+    // A step ends at the next step or at a comment between steps.
     const next = rest.slice(1).search(/\n {6}(- (name|uses):|#)/);
     return next === -1 ? rest : rest.slice(0, next + 1);
   };
@@ -193,8 +240,14 @@ describe('BTC-WEEK-1: the weekly run', () => {
     return { status: r.status, stdout: r.stdout, output: fs.readFileSync(out, 'utf8') };
   };
 
-  it('should run only when the store was read, before the refresh computes anything', () => {
-    expect(step(NAME)).toContain("if: steps.store.outputs.ok == 'true'");
+  it('should run whenever the store was read, before the refresh computes anything', () => {
+    const lines = step(NAME)
+      .split('\n')
+      .map((l) => l.trim());
+    // The whole lines: a renamed id or an added condition would silence every note.
+    expect(lines).toContain('id: btcweek');
+    expect(lines).toContain("if: steps.store.outputs.ok == 'true'");
+    expect(lines).toContain('STORE_COMMIT: ${{ steps.store.outputs.commit }}');
     expect(WORKFLOW.indexOf(`- name: ${NAME}`)).toBeLessThan(
       WORKFLOW.indexOf('- name: Refresh pipeline')
     );
@@ -228,6 +281,6 @@ describe('BTC-WEEK-1: the weekly run', () => {
       return fs.readFileSync(file, 'utf8').trim();
     };
     expect(say("Bitcoin's weekly price: 1 to 2.")).toBe("- Bitcoin's weekly price: 1 to 2.");
-    expect(say('')).toMatch(/^- No confirmed weekly Bitcoin price this run/);
+    expect(say('')).toMatch(/^- No weekly Bitcoin price was copied this run\. .* only if it is of this week/);
   });
 });
