@@ -49,6 +49,21 @@ describe('scored cards', () => {
     expect(m).toMatchObject({ available: true, bandCode: 'NEUTRAL_MIXED', direction: 'down' });
   });
 
+  it('should refuse a story line that carries the score', () => {
+    const m = umbrellaCardModel(
+      bitcoin,
+      scoredData({
+        regime: {
+          regime_code: 'NEUTRAL_MIXED',
+          summary: {
+            story: { happened: ['A.'], watching: null, card: ['Fine.', 'It is 3 of 14.'] },
+          },
+        } as unknown as AnalyticsInitialData['regime'],
+      })
+    );
+    expect(m.lines).toEqual(['Fine.']);
+  });
+
   it('should report up and held directions', () => {
     const up = umbrellaCardModel(
       bitcoin,

@@ -35,12 +35,17 @@ vi.mock('@/lib/analytics-sdk/mock-client.server', async (original) => {
 import { LocaleProvider } from '@/components/Providers';
 import { MarketViewShell } from '@/app/[locale]/(landing)/market/MarketViewShell';
 import { UmbrellaView } from '@/app/[locale]/(landing)/market/UmbrellaView';
+import { conditionWordSuffix, regimeLabelMap } from '../presentationState';
 import { MARKET_VIEWS, MM2_SCORE_FRAGMENT } from '../viewRegistry';
 
 const LOCALES: SupportedLocale[] = ['en', 'pt-BR', 'es', 'de'];
 type Page = 'overview' | 'bitcoin' | 'backdrop';
 const PAGES: Page[] = ['overview', 'bitcoin', 'backdrop'];
 
+/** The data the last page was made from. */
+let shown: AnalyticsInitialData;
+/** Its structured page trail (Home, Adelaide Market, ...). */
+let crumbs = '';
 const same = (d: unknown) => d;
 afterEach(() => {
   cleanup();
@@ -55,6 +60,7 @@ async function show(
   change.data = (d) => {
     const copy = structuredClone(d) as AnalyticsInitialData;
     edit?.(copy);
+    shown = copy;
     return copy;
   };
   const element =
@@ -69,9 +75,25 @@ async function show(
   );
   // A copy: React still owns the rendered nodes.
   const copy = container.cloneNode(true) as HTMLElement;
+  crumbs = [...copy.querySelectorAll('script')]
+    .map((s) => s.textContent ?? '')
+    .filter((s) => s.includes('BreadcrumbList'))
+    .join();
   copy.querySelectorAll('script, footer').forEach((n) => n.remove());
   return copy;
 }
+/** A text of the catalogue, read from the file itself. */
+function word(locale: SupportedLocale, file: string, key: string): string {
+  const dir = join(__dirname, '../../../../../../packages/i18n/translations', locale);
+  const json = JSON.parse(readFileSync(join(dir, `${file}.json`), 'utf8'));
+  const found = key.split('.').reduce((node, k) => node?.[k], json);
+  expect(typeof found, `${locale}/${file}:${key}`).toBe('string');
+  return found;
+}
+/** In the page for everybody: in no fold, not hidden, and with something to read. */
+const inSight = (el: Element | null | undefined) =>
+  Boolean(el?.textContent?.trim() && !el.closest('details, [hidden], [aria-hidden="true"]'));
+const CONDITIONS = { 'MAC-01': 'dollar', 'MAC-02': 'rates', 'MAC-03': 'liquidity' } as const;
 /** The card sentences of the published edition, read from the files themselves. */
 function publishedCards(locale: SupportedLocale) {
   const read = (f: string) =>
@@ -110,6 +132,11 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     expect(gauge(reading)).not.toBeNull();
     expect(reading.closest('details')).toBeNull();
     expect(gauge(reading)!.closest('details')).toBeNull();
+    // The word of the score and how sure we are of it, as in sight as the number.
+    const band = regimeLabelMap((k) => word(locale, 'market', k))[shown.regime!.regime_code];
+    const pills = [...reading.querySelectorAll('[class*="pills"] > *')];
+    expect(pills.some((p) => inSight(p) && p.textContent === band)).toBe(true);
+    expect(inSight(reading.querySelector('[data-confidence]'))).toBe(true);
     const groups = c.querySelector('details[data-market-value="btc_structure"]');
     const memo = c.querySelector('details[data-market-event="market_memo_opened"]');
     expect(isBefore(step(c, 'life'), groups)).toBe(true);
@@ -125,6 +152,19 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     expect(isBefore(step(c, 'life'), c.querySelector('[data-backdrop-conditions]'))).toBe(true);
     expect(c.textContent).not.toMatch(MM2_SCORE_FRAGMENT);
     expect(c.querySelectorAll('details details')).toHaveLength(0);
+    // Each closed row gives the condition's own word and its figure.
+    const macro = shown.signals!.signal_groups.find((g) => g.id === 'macro_environment')!;
+    for (const [id, key] of Object.entries(CONDITIONS)) {
+      const sig = macro.signals!.find((s) => s.id === id)!;
+      const row = c.querySelector(`details[data-market-value="${id}"] > summary`)!;
+      const suffix = conditionWordSuffix(sig.state);
+      const at = suffix === 'unavailable' ? suffix : `${key}.${suffix}`;
+      expect(row.querySelector('[class*="conditionState"]')?.textContent).toBe(
+        word(locale, 'market-backdrop', `conditions.${at}`)
+      );
+      const figure = sig.state_view?.figure ?? undefined;
+      expect(row.querySelector('[class*="conditionFigure"]')?.textContent).toBe(figure);
+    }
   });
 
   it('should open the overview with the two cards, without a score number', async () => {
@@ -139,17 +179,33 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     for (const line of stories.bitcoin) expect(bitcoin).toContain(line);
     for (const line of stories.backdrop) expect(backdrop).toContain(line);
     // Each link says where it goes, in its own few words.
-    const links = cards.map((card) => card.querySelector('a')?.textContent ?? '');
-    expect(new Set(links).size).toBe(2);
-    for (const text of links) expect(text.length).toBeLessThan(60);
+    for (const [i, slug] of (['bitcoin', 'backdrop'] as const).entries()) {
+      const link = cards[i].querySelector('a')!;
+      expect(link.getAttribute('href')).toMatch(new RegExp(`/market/${slug}$`));
+      expect(link.textContent).toBe(word(locale, 'market', `umbrella.links.${slug}`));
+    }
+    // Under the words: the band and its direction, and the three conditions.
+    const band = regimeLabelMap((k) => word(locale, 'market', k))[shown.regime!.regime_code];
+    const metas = cards.map((card) => card.querySelector('[class*="CardMeta"]')?.textContent);
+    expect(metas[0]?.startsWith(band)).toBe(true);
+    expect(metas[1]?.split(' · ')).toHaveLength(3);
     const [date, line] = [c.querySelector('time'), c.querySelector('[class*="standfirst"]')];
     expect(isBefore(date, line)).toBe(true);
   });
 
-  it('should give each page its own name', async () => {
+  it('should give each page its own name, its date, the legal note and a trail in its language', async () => {
     const names = [];
     for (const page of PAGES) {
-      names.push((await show(page, locale)).querySelector('h1')?.textContent);
+      const c = await show(page, locale);
+      names.push(c.querySelector('h1')?.textContent);
+      expect(inSight(c.querySelector('time'))).toBe(true);
+      const note = shown.productDisclaimer!.text;
+      const legal = [...c.querySelectorAll('p, div, aside')].filter(
+        (e) => e.textContent?.trim() === (note[locale] ?? note.en).trim()
+      );
+      expect(legal.some(inSight)).toBe(true);
+      const home = word(locale, 'landing-b2c', 'seo.jsonLd.breadcrumbHome');
+      expect(crumbs).toContain(`"name":"${home}"`);
       cleanup();
     }
     expect(names[0]).toBe('Adelaide Market');
@@ -170,6 +226,38 @@ describe('MARKET-ORDER-1: other weeks', () => {
     expect(texts[0]).not.toMatch(/score|bitcoin|hostile|favorable|points/i);
   });
 
+  it('should say beside the score how sure we are now, and why when we are not', async () => {
+    const c = await show('bitcoin', 'en', (d) => {
+      d.regime!.summary.confidence_level = 'HIGH'; // what the edition said when it was made
+      Object.assign(d.dataStatus!, {
+        overall_confidence: 'LOW',
+        low_confidence_causes: { past_stale: [], unavailable: ['FRED:DGS10', 'FRED:M2SL'] },
+      });
+    });
+    const reading = step(c, 'reading')!;
+    expect(reading.querySelector('[data-confidence]')?.getAttribute('data-confidence')).toBe('low');
+    expect(inSight(reading.querySelector('[data-market-low-reason]'))).toBe(true);
+  });
+
+  it('should tell the direction of the week on the overview, without a number', async () => {
+    const at = (last: number) => (d: AnalyticsInitialData) => {
+      d.regime!.coverage = { suspended: [], past_pauses: [] } as never;
+      const [a, b] = d.historical!.snapshots.slice(-2);
+      Object.assign(d.historical!, { synthetic_seed: false });
+      d.historical!.snapshots = [
+        { ...a, score: 5 },
+        { ...b, score: last },
+      ];
+    };
+    for (const [last, words] of [
+      [7, 'improved this week'],
+      [3, 'eased this week'],
+    ] as const) {
+      expect((await show('overview', 'en', at(last))).textContent).toContain(words);
+      cleanup();
+    }
+  });
+
   it('should keep the missing-data note beside the score', async () => {
     const c = await show('bitcoin', 'en', (d) => {
       d.regime!.coverage = {
@@ -177,7 +265,7 @@ describe('MARKET-ORDER-1: other weeks', () => {
         past_pauses: [],
       } as never;
     });
-    expect(step(c, 'reading')?.querySelector('[data-market-coverage-note]')).not.toBeNull();
+    expect(inSight(step(c, 'reading')?.querySelector('[data-market-coverage-note]'))).toBe(true);
   });
 
   it('should show the summary, and no empty section, for an edition from before the story', async () => {
@@ -229,6 +317,9 @@ describe('MARKET-ORDER-1: other weeks', () => {
     expect(undated.querySelector('time')).not.toBeNull(); // the date does not hang on the score
     cleanup();
     expect((await show('bitcoin', 'en', noRegime)).textContent).toContain(outage);
+    cleanup();
+    const both = (d: AnalyticsInitialData) => (noRegime(d), noSignals(d));
+    expect((await show('overview', 'en', both)).textContent).toContain(outage);
     cleanup();
     const partial = await show('bitcoin', 'en', noSignals);
     expect(partial.textContent).toContain('Some data sources are delayed');

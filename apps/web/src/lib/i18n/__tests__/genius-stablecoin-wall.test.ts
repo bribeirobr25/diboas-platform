@@ -737,7 +737,10 @@ describe('5.1054 — the wall reads the /market text a person writes', () => {
       (t) => t.path.startsWith(`regime.json::summary.${locale}.`) && !ofStory(t.path)
     );
     expect(ofMemo.length).toBe(4 + memo.key_supportive_factors.length + memo.key_headwinds.length);
-    const story = [...memo.story.happened, ...memo.story.card];
+    // A new field in the story fails here on purpose too, until it is known to be read.
+    expect(Object.keys(memo.story).sort()).toEqual(['card', 'happened', 'price_day', 'watching']);
+    const { happened, card, watching } = memo.story;
+    const story = [...happened, ...card, ...(watching ? [watching] : [])];
     expect(story.length).toBeGreaterThanOrEqual(5);
     const readStory = new Set(texts.filter((t) => ofStory(t.path)).map((t) => t.text));
     expect(story.filter((text: string) => !readStory.has(text))).toEqual([]);

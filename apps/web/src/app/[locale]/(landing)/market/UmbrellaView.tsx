@@ -1,8 +1,7 @@
 /**
  * The /market umbrella (M3 — plan v3 D-M3-3). Renders when the registry has
  * zero 'live-at-root' views and ≥1 'live' view (resolveRootRendering mode
- * 'umbrella' — the M3c activation state). UNREACHABLE until then: built
- * inert in M3a per the plan.
+ * 'umbrella'), as it has since M3c.
  *
  * One card per switcher destination in SPINE order (R-4: no sorting exists
  * here to get wrong). Band WORDS + direction only — no numbers (MM-2).
@@ -85,7 +84,7 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
 
   const breadcrumbData = SEOMetadataFactory.generateBreadcrumbs(
     [
-      { name: 'Home', url: '/' },
+      { name: pageMessages['landing-b2c.seo.jsonLd.breadcrumbHome'] ?? 'Home', url: '/' },
       { name: heroTitle, url: '/market' },
     ],
     locale

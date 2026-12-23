@@ -176,3 +176,29 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     ).toBe(1);
   });
 });
+
+/** Bars belong in sight: the row that carries them starts open, and says so to the tracker, which
+ *  would otherwise count it as opened by the reader (MKT-EVENT-1). */
+describe('SignalCard: the row with the bars', () => {
+  const row = (signalContent?: Record<string, string>) =>
+    render(
+      <SignalCard
+        data={group('WEAK', 'INACTIVE', 'Weak.', 'Weak.')}
+        unavailableLabel="Unavailable"
+        signalContent={signalContent}
+      />
+    ).container.querySelector('details')!;
+  it('should start open, and be marked so, only when it carries content', () => {
+    const open = row({ 'ETF-01': 'bars' });
+    expect([open.open, open.hasAttribute('data-market-starts-open')]).toEqual([true, true]);
+    const closed = row();
+    expect([closed.open, closed.hasAttribute('data-market-starts-open')]).toEqual([false, false]);
+  });
+  it('should have its heading as a direct child of the summary, and no block beside it', () => {
+    const summary = row().querySelector('summary')!;
+    expect(summary.querySelector('h3')?.parentElement).toBe(summary);
+    expect([...summary.children].map((e) => e.tagName).sort()).toEqual(
+      ['H3', 'SPAN', 'SPAN', 'SPAN', 'SPAN'].sort()
+    );
+  });
+});

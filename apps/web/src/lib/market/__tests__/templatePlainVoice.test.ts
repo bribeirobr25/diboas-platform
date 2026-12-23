@@ -381,7 +381,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           expectWellFormed(text, context);
           expect(text, context).not.toMatch(MM2_SCORE_FRAGMENT);
           expect(text.length, context).toBeLessThanOrEqual(VIEWED.lead);
-          // The /market card shows the first sentence alone.
+          // For an edition without a story, the /market card shows the first sentence alone.
           const card = /^.*?[.!?](?=\s|$)/.exec(text)![0];
           expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(35);
           expect(card, context).toMatch(/\p{Ll}{2}\.$/u);

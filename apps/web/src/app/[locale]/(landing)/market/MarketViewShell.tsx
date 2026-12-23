@@ -6,13 +6,10 @@
  * single-market couplings parameterized through the view registry:
  * namespace, data loader, source-label map, canonical/share path, breadcrumb,
  * article schema inputs, metadata (in `viewMetadata.ts`), and the hero copy
- * prefix. Rendering is byte-equivalent for the Bitcoin root view — proven by
- * the M2 parity pass.
+ * prefix.
  *
- * Grammar seam (D-M2-5): only the 'scored' composition exists. The 'state'
- * branch ships with M3 (macro backdrop) — a state-grammar view reaching this
- * shell before then fails loudly via `notFound()` rather than rendering the
- * wrong UI.
+ * Grammar seam (D-M2-5): a 'scored' view (Bitcoin) is composed here, with the score in sight;
+ * a 'state' view (the Backdrop) carries no score and is composed by StateViewSections.
  */
 
 import { headers } from 'next/headers';
@@ -115,14 +112,15 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
   // 3-level breadcrumbs for subpath views (M3b): Home → Adelaide Market →
   // the view; the root view keeps the 2-level trail.
   const marketPageName = pageMessages['market.hero.title'] ?? 'Adelaide Market';
+  const home = pageMessages['landing-b2c.seo.jsonLd.breadcrumbHome'] ?? 'Home';
   const breadcrumbData = SEOMetadataFactory.generateBreadcrumbs(
     view.status === 'live-at-root'
       ? [
-          { name: 'Home', url: '/' },
+          { name: home, url: '/' },
           { name: marketPageName, url: path },
         ]
       : [
-          { name: 'Home', url: '/' },
+          { name: home, url: '/' },
           { name: marketPageName, url: '/market' },
           {
             name: pageMessages[`market.views.${view.slug}`] ?? t('hero.title', 'Adelaide Market'),

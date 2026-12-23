@@ -334,6 +334,11 @@ export function checkStoryOverrides(overrides) {
   for (const [key, value] of Object.entries(overrides)) {
     if (/^(stateView\.)?story\./.test(key) && !isStory(value))
       throw new Error(`override ${key}: needs happened and card (lists of texts) and watching`);
+    // Without it the page would tell a price and not name its source.
+    if (key.startsWith('story.') && value.price_day === undefined)
+      throw new Error(
+        `override ${key}: needs price_day, the Friday of the price it tells, or null`
+      );
     const source = key.match(/^(summary\.plain|stateView\.lead)\.(.+)$/);
     if (!source) continue;
     const story = `${source[1] === 'summary.plain' ? 'story' : 'stateView.story'}.${source[2]}`;

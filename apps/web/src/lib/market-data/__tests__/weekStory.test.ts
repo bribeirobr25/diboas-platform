@@ -185,6 +185,17 @@ const WEEKS: [week: string, input: Week, expected: string[]][] = [
     ['points.BTC-01.begins', 'points.BTC-02.beginsAlso'],
   ],
   [
+    'a new month, both long averages lost at once',
+    {
+      now: { 'BTC-01': { values: { ema20: 46000 } }, 'BTC-02': { values: { sma50: 46000 } } },
+      before: {
+        'BTC-01': { state: 'ACTIVE', ...december },
+        'BTC-02': { state: 'ACTIVE', ...december },
+      },
+    },
+    ['points.BTC-01.stops', 'points.BTC-02.stopsAlso'],
+  ],
+  [
     'a new month, the pace stops rising',
     { before: { 'BTC-03': { state: 'ACTIVE', anchor: '2026-11-01' } } },
     ['points.BTC-03.stops'],
@@ -392,6 +403,14 @@ describe('WEEK-STORY-1: what moved, for every kind of week', () => {
           );
   });
 
+  it('should give the ETF count of a week earlier, not of now', () => {
+    const { happened } = bitcoin({
+      now: { 'ETF-01': { state: 'ACTIVE', values: { positives: 3 } } },
+      before: { 'ETF-01': { values: { positives: 2 } } },
+    });
+    expect(happened[2]).toContain('in 3 of the last 4 full weeks; a week earlier it was 2.');
+  });
+
   it('should name the changes heaviest first, and none while our ETF data changed', () => {
     const week = { now: { ...toMac02Off.now, 'ETF-01': { state: 'ACTIVE' } } };
     const ids = (w: Week) => pointChanges(context(w)).map((c: { signal: Signal }) => c.signal.id);
@@ -524,7 +543,7 @@ describe('WEEK-STORY-1: the rest of the story', () => {
 });
 
 describe('WEEK-STORY-1: corrections by hand', () => {
-  const story = { happened: ['A.'], card: ['B.'], watching: null };
+  const story = { happened: ['A.'], card: ['B.'], watching: null, price_day: null };
   it('should accept a whole story, alone or with the text it is made from', () => {
     checkStoryOverrides({
       'story.en': story,
@@ -537,6 +556,7 @@ describe('WEEK-STORY-1: corrections by hand', () => {
   it.each([
     [{ 'story.en': 'a text' }],
     [{ 'story.en': { ...story, card: [] } }],
+    [{ 'story.en': { ...story, price_day: undefined } }],
     [{ 'stateView.story.en': { ...story, watching: 1 } }],
     [{ 'summary.plain.en': 'x' }],
     [{ 'summary.plain.en': 'x', 'story.de': story }],
