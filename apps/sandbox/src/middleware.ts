@@ -1,16 +1,18 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { can, type Capability } from '@/lib/capabilities';
 import { shouldBlock, localeFromPathname } from '@/config/geofence';
-import { detectSandboxLocale, LOCALE_COOKIE } from '@/i18n/config';
+import { detectSandboxLocale, isSandboxLocale, LOCALE_COOKIE } from '@/i18n/config';
+import { isPracticeV20On, isPracticeV20Program, PRACTICE_V20_DIR } from '@/lib/practiceV20';
 
 /**
- * Sandbox edge middleware. Two duties, in this order:
+ * Sandbox edge middleware. Its duties, in this order:
  *
  * 1. **Geofence (M1)** — runs before routing/auth, so a blocked country
  *    (CN/RU/KP) never reaches the gate page, the interior, or the API.
  * 2. **Bare-path locale entry (`1c`, `5.203`)** — `/` picks a language and
  *    redirects into it.
- * 3. **Capability refusal (`5.270`)** — a route whose capability is off is
+ * 3. **Practice V20 (`5.1165`)** — while it is on, `/{locale}` is the V20 page.
+ * 4. **Capability refusal (`5.270`)** — a route whose capability is off is
  *    refused HERE, before anything renders.
  *
  * The order is load-bearing: the geofence must decide first, or a blocked
@@ -108,6 +110,52 @@ function missingResponse(req: NextRequest, requestHeaders: Headers): NextRespons
   // The request headers ride along so the rewritten DOCUMENT can read `x-nonce`
   // — this surface renders a real page, theme script and all.
   return NextResponse.rewrite(url, { status: 404, request: { headers: requestHeaders } });
+}
+
+const NO_STORE = { 'Cache-Control': 'no-store' };
+
+/**
+ * Practice V20 (register `5.1165`): one static page in `public/practice-v20/`, shown at
+ * `/{locale}` in place of the React screens. Called after the geofence, so a refused country
+ * gets neither the page nor its program file. Returns null for a request V20 does not own.
+ */
+function practiceV20Response(req: NextRequest, requestHeaders: Headers): NextResponse | null {
+  const on = isPracticeV20On();
+  // Next decodes the address after the middleware, so `/%65n` and `/%70ractice-v20/…` must be read
+  // decoded here too, or they would slip past the rules below.
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(req.nextUrl.pathname);
+  } catch {
+    return missingResponse(req, requestHeaders);
+  }
+
+  if (pathname === PRACTICE_V20_DIR || pathname.startsWith(`${PRACTICE_V20_DIR}/`)) {
+    // Only the program file is an address of its own, and only while V20 is on.
+    if (!on || !isPracticeV20Program(pathname)) return missingResponse(req, requestHeaders);
+    // The long cache is set HERE, on a delivered file, never in `next.config`: there it would
+    // also mark the geofence's 451 as cacheable, for a year.
+    const res = NextResponse.next({ request: { headers: requestHeaders } });
+    res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    return res;
+  }
+
+  if (!on) return null;
+  const [locale, first] = pathname.split('/').filter(Boolean);
+  if (!isSandboxLocale(locale) || first === MISSING_SEGMENT || first === 'unavailable') return null;
+
+  // A tab still open on the earlier app may send a server action. V20 has none.
+  if (isActionOrMutation(req)) return new NextResponse(null, { status: 405, headers: NO_STORE });
+
+  const url = req.nextUrl.clone();
+  if (first !== undefined) {
+    // An address of the earlier app. Temporary and never stored, so switching back works.
+    url.pathname = `/${locale}`;
+    url.search = '';
+    return NextResponse.redirect(url, { status: 307, headers: NO_STORE });
+  }
+  url.pathname = `${PRACTICE_V20_DIR}/index.html`;
+  return NextResponse.rewrite(url, { request: { headers: requestHeaders }, headers: NO_STORE });
 }
 
 /**
@@ -256,6 +304,9 @@ export function middleware(req: NextRequest): NextResponse {
   // An API path is a data contract: refuse it as data, never as a rendered page.
   if (isApiPath(req.nextUrl.pathname))
     return secured(NextResponse.next({ request: { headers: requestHeaders } }));
+
+  const v20 = practiceV20Response(req, requestHeaders);
+  if (v20) return secured(v20);
 
   const segment = lastSegment(req.nextUrl.pathname);
 

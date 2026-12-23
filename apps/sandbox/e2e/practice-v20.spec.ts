@@ -1,0 +1,71 @@
+import { expect, test } from './harness';
+
+/**
+ * Practice V20 (register `5.1165`) on the production build, under the live security policy:
+ * the page opens, its controls work, a goal survives a reload, and a refused country gets
+ * neither the page nor its program.
+ */
+test.beforeAll(async ({ server }) => {
+  await server.stop();
+  await server.start({ PRACTICE_V20: '' });
+});
+test.afterAll(async ({ server }) => {
+  await server.stop();
+  await server.start();
+});
+
+test('a visitor creates a goal, reloads and finds it', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+
+  // An address of the earlier app leads to V20 in the same language.
+  await page.goto('/en/goals');
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  await page.getByRole('button', { name: /create my first goal/i }).click();
+  await page.locator('#label').fill('Lisbon trip');
+  await page.locator('#amount').fill('5000');
+  await page.locator('#m').fill('300');
+  // Filled by the page itself while typing: the form's input action ran.
+  await expect(page.locator('#preview')).toContainText('5,000');
+  await page.locator('#app [data-click="submitGoal()"]').click();
+  await expect(page.locator('#app')).toContainText('Lisbon trip');
+
+  await page.reload();
+  await page.locator('#nav [data-click^="go(\'goals\'"]').click();
+  await expect(page.locator('#app')).toContainText('Lisbon trip');
+  expect(problems).toEqual([]);
+});
+
+test('the language of the address is the language of the page', async ({ browser, server }) => {
+  for (const lang of ['pt-BR', 'es', 'de']) {
+    const context = await browser.newContext({ locale: 'en-US' });
+    const page = await context.newPage();
+    await page.goto(`${server.origin}/${lang}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await context.close();
+  }
+});
+
+test('delivery: headers, caching and the refused countries', async ({ request }) => {
+  const page = await request.get('/en');
+  expect(page.status()).toBe(200);
+  expect(page.headers()['cache-control']).toContain('no-store');
+  expect(page.headers()['x-robots-tag']).toContain('noindex');
+  expect(page.headers()['content-security-policy']).not.toContain("script-src 'self' 'unsafe");
+  const program =
+    /src="(\/practice-v20\/app\.[0-9a-f]{16}\.js)"/.exec(await page.text())?.[1] ?? '';
+
+  const file = await request.get(program);
+  expect(file.status()).toBe(200);
+  expect(file.headers()['cache-control']).toContain('immutable');
+  expect((await request.get('/practice-v20/index.html')).status()).toBe(404);
+
+  for (const path of ['/en', program]) {
+    const refused = await request.get(path, { headers: { 'x-vercel-ip-country': 'CN' } });
+    expect(refused.status(), path).toBe(451);
+    expect(refused.headers()['cache-control'] ?? '', path).not.toContain('immutable');
+  }
+});
