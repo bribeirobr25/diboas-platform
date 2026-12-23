@@ -2,8 +2,9 @@
  * The ETF bars' finished rows (plan MP-12, part B): every date and amount formatted once, on the
  * server and in UTC, so the browser receives text and widths and never the figures' record.
  *
- * Amounts are always millions of US dollars with one decimal, the provider's own precision, so the
- * days shown add up to the total shown. Each bar follows the displayed value, not the raw one.
+ * Amounts are always millions of US dollars with one decimal. That is the main provider's own
+ * precision, so its days add up to the total shown; the backup's finer figures can differ from it by
+ * rounding. Each bar follows the displayed value, not the raw one.
  */
 import type { EtfWeekFlows } from '@/lib/analytics-sdk/types';
 import { ETF_FLOW_PROVIDERS } from './constants';

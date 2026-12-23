@@ -101,7 +101,7 @@ apps/web/data/market/shared/
 | `signals.json` → ETF-01's `week_flows`                  | **Generator-owned, never hand-edit** (2026-12-23). The last full week's estimated money in and out of the Bitcoin funds, day by day, from `etf01-weekly.json`. Drives the bars under the ETF-01 sentence on `/market/bitcoin`; absent when ETF-01 has no reading.           |
 | `data-status.json`                                      | The "Data sources" pill row (CoinGecko · FRESH, FRED:M2SL · DELAYED, etc.).                                                                                                                                                                                                 |
 | `methodology.json`                                      | The scale metadata (max score, score-band ranges); no link since 2026-11-11.                                                                                                                                                                                                |
-| `product-disclaimer.json`                               | The educational disclaimer, after the "All data comes from diBoaS Analytics." note and above the host's regulatory disclaimer.                                                                                                                                              |
+| `product-disclaimer.json`                               | The educational disclaimer, after the source note (on the Bitcoin page, the note on who calculates the scores) and above the host's regulatory disclaimer.                                                                                                                  |
 
 ### Intentional divergence from `apps/web/src/lib/analytics-sdk/fixtures/` (L5 round-3)
 

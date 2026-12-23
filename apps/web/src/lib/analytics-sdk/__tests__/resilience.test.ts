@@ -250,7 +250,11 @@ describe('analytics-sdk — a degraded endpoint is reported (5.299)', () => {
       vi.doMock('@/../data/market/shared/signals.json', () => ({ default: signals(week_flows) }));
       return (await loadFreshModule()).fetchInitialAnalyticsData('en');
     };
-    expect((await load(good)).etfWeekFlows).toEqual(good); // the control
+    const healthy = await load(good); // the control
+    expect(healthy.etfWeekFlows).toEqual(good);
+    // The record never travels with the signals, whose cards feed the browser.
+    expect(healthy.signals?.signal_groups).toHaveLength(1);
+    expect(JSON.stringify(healthy.signals)).not.toContain('week_flows');
     expect(spy).not.toHaveBeenCalled();
     const result = await load({ ...good, ...spoil });
     expect(result.etfWeekFlows).toBeNull();
