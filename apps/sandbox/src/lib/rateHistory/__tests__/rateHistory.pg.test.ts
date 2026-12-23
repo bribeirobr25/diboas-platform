@@ -361,7 +361,7 @@ describe('RATE-HISTORY-1: the daily run', () => {
             })
           )
         : undefined;
-    await run();
+    expect((await run()).written).toBe(3 * 2 + 3); // too old is not even written
     const { rows } = await db.query(
       `SELECT day::text, total_percent::float AS total FROM rate_history
        WHERE protocol_id = 'aaveV3' AND source = 'defillama' ORDER BY day`
@@ -401,6 +401,7 @@ describe('RATE-HISTORY-1: the daily run', () => {
       ),
     });
     failing = { word: 'SELECT', times: 1 };
+    vi.setSystemTime(NOW + 60_000);
     expect((await ask()).status).toBe(200); // the same hour: the database is not asked again
     vi.setSystemTime(NOW + 3_600_000);
     const down = await ask();
