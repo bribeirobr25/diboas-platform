@@ -253,6 +253,12 @@ describe('RATE-SOURCE-1: Practice’s own copy of past rates', () => {
     expect((await run(w)).failed).toHaveLength(1);
   });
 
+  it('should name what was never stored', () => {
+    expect(storedDaysProblem({ newest: [] }, NOW)).toContain(
+      'skySsr from arbitrum: nothing stored'
+    );
+  });
+
   it('should give DeFiLlama one day more, because its next answer repairs the past', () => {
     expect(storedDaysProblem(storedDays('2026-12-21', '2026-12-20'), NOW)).toBeNull();
     expect(storedDaysProblem(storedDays('2026-12-21', '2026-12-19'), NOW)).toContain('defillama');

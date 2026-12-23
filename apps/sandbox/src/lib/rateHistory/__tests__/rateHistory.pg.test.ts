@@ -32,13 +32,14 @@ expectedLogs({
 });
 
 let db: PGlite;
-let databaseDown = 0;
+/** Statements that start with this word fail this many times. */
+let failing = { word: '', times: 0 };
 const sql: SqlExecutor = async (strings, ...values) => {
-  if (databaseDown > 0) {
-    databaseDown -= 1;
+  const text = strings.reduce((acc, part, i) => `${acc}$${i}${part}`);
+  if (failing.times > 0 && text.trim().startsWith(failing.word)) {
+    failing.times -= 1;
     throw new Error('database asleep');
   }
-  const text = strings.reduce((acc, part, i) => `${acc}$${i}${part}`);
   return (await db.query<Record<string, unknown>>(text, values)).rows;
 };
 vi.mock('@/lib/database/client', () => ({
@@ -76,7 +77,7 @@ beforeAll(async () => {
 }, 120_000);
 afterAll(() => db.close());
 beforeEach(async () => {
-  databaseDown = 0;
+  failing = { word: '', times: 0 };
   await db.exec('TRUNCATE rate_history');
 });
 
@@ -108,6 +109,12 @@ describe('RATE-HISTORY-1: what a stored day may become', () => {
       '2026-12-11 arbitrum 2',
       '2026-12-11 defillama 2.2', // in time
     ]);
+  });
+
+  it('should still finish the aggregator’s own unfinished day days later when no contract has it', async () => {
+    await store.save([aave('2026-12-10', 'defillama', 2, '2026-12-10T23:15:00Z')]);
+    await store.save([aave('2026-12-10', 'defillama', 2.2, '2026-12-20T23:15:00Z')]);
+    expect(await stored()).toEqual(['2026-12-10 defillama 2.2']);
   });
 
   it('should keep the newest 731 days, counted from the newest day and not from the clock', async () => {
@@ -192,6 +199,8 @@ describe('RATE-HISTORY-1: the daily run', () => {
     const second = await run();
     // Yesterday becomes final (3), today is new (3), and today's contract rates (3).
     expect(second).toMatchObject({ complete: true, written: 9 });
+    const pools = vi.mocked(fetch).mock.calls.filter(([u]) => String(u).endsWith('/pools'));
+    expect(pools).toHaveLength(2);
   });
 
   it('should save one source and report the other when DeFiLlama is gone', async () => {
@@ -202,6 +211,14 @@ describe('RATE-HISTORY-1: the daily run', () => {
       missing: ['aaveV3:defillama', 'compoundV3:defillama', 'skySsr:defillama'],
       written: 3,
     });
+  });
+
+  it('should answer 500 when a source gave nothing, so the run counts as failed', async () => {
+    upstream = (url) => (url.includes('/chart/') ? new Response('', { status: 410 }) : undefined);
+    vi.stubGlobal('setTimeout', (then: () => void) => setImmediate(then)); // the pauses
+    const res = await callJob('Bearer a-secret');
+    expect(res.status).toBe(500);
+    expect(await res.json()).toMatchObject({ ok: false, written: 3 });
   });
 
   it('should ask again only for what is missing, and count as complete when it then answers', async () => {
@@ -221,10 +238,16 @@ describe('RATE-HISTORY-1: the daily run', () => {
   });
 
   it('should store nothing from a source that is switched off, and say so', async () => {
-    vi.stubEnv('MARKET_SOURCES_DISABLED', 'arbitrum');
-    expect((await run()).missing).toHaveLength(3);
-    const { rows } = await db.query(`SELECT DISTINCT source FROM rate_history`);
-    expect(rows).toEqual([{ source: 'defillama' }]);
+    for (const [off, on] of [
+      ['arbitrum', 'defillama'],
+      ['defillama', 'arbitrum'],
+    ]) {
+      await db.exec('TRUNCATE rate_history');
+      vi.stubEnv('MARKET_SOURCES_DISABLED', off);
+      expect((await run()).missing, off).toHaveLength(3);
+      const { rows } = await db.query(`SELECT DISTINCT source FROM rate_history`);
+      expect(rows, off).toEqual([{ source: on }]);
+    }
   });
 
   it('should skip a repeated, impossible, future or too old day instead of losing the run', async () => {
@@ -252,9 +275,11 @@ describe('RATE-HISTORY-1: the daily run', () => {
   });
 
   it('should try the database again when it is asleep, and fail when it stays down', async () => {
-    databaseDown = 2;
-    expect((await run()).complete).toBe(true);
-    databaseDown = 99;
+    for (const word of ['SELECT', 'INSERT', 'DELETE']) {
+      failing = { word, times: 2 };
+      expect((await run()).complete, word).toBe(true);
+    }
+    failing = { word: 'INSERT', times: 3 };
     await expect(run()).rejects.toThrow('database asleep');
   });
 
@@ -279,7 +304,7 @@ describe('RATE-HISTORY-1: the daily run', () => {
         ['arbitrum', 'defillama'].map((source) => ({ protocolId, source, day: '2026-12-22' }))
       ),
     });
-    databaseDown = 1;
+    failing = { word: 'SELECT', times: 1 };
     const down = await ask();
     expect([down.status, down.headers.get('Cache-Control')]).toEqual([503, 'no-store']);
   });
