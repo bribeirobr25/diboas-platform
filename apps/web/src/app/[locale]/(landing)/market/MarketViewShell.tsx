@@ -293,6 +293,11 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
   const story = regime?.summary.story;
   const priceDate = editionDate(story?.price_day ?? undefined, locale);
 
+  const sources = dataStatus?.sources ?? [];
+  const shownSources =
+    view.grammar === 'state' ? sources.filter((src) => view.sourceLabelKeys[src.source]) : sources;
+  const priceSource = view.grammar === 'scored' ? <PriceSource t={t} date={priceDate} /> : null;
+
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData
@@ -514,10 +519,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
             </SectionErrorBoundary>
           ) : null}
 
-          {dataStatus &&
-          (view.grammar === 'state'
-            ? dataStatus.sources.some((src) => view.sourceLabelKeys[src.source])
-            : dataStatus.sources.length > 0) ? (
+          {dataStatus && shownSources.length > 0 ? (
             <SectionErrorBoundary
               sectionId="market-data-status"
               sectionType="dashboard"
@@ -535,10 +537,7 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                   </p>
                 </div>
                 <ul className={styles.srcPills}>
-                  {(view.grammar === 'state'
-                    ? dataStatus.sources.filter((src) => view.sourceLabelKeys[src.source])
-                    : dataStatus.sources
-                  ).map((src) => (
+                  {shownSources.map((src) => (
                     <li key={src.source}>
                       <DataFreshnessBadge
                         source={src.source}
@@ -553,11 +552,13 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                     </li>
                   ))}
                 </ul>
+                {priceSource}
               </section>
             </SectionErrorBoundary>
-          ) : null}
-          {/* Tied to the price, not to the panel above: a price is never shown without its source. */}
-          {view.grammar === 'scored' ? <PriceSource t={t} date={priceDate} /> : null}
+          ) : (
+            // Tied to the price, not to the panel: a price is never shown without its source.
+            priceSource
+          )}
         </Container>
 
         {/* The invitation to Practice, after everything about the market, and share. */}

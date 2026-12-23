@@ -287,9 +287,13 @@ describe('MARKET-ORDER-1: other weeks', () => {
     const withDay = (price_day: string | null) => (d: AnalyticsInitialData) => {
       d.regime!.summary.story!.price_day = price_day;
     };
-    expect((await show('bitcoin', 'en', withDay('2026-12-18'))).textContent).toContain(
+    const line = (c: Element) => [...c.querySelectorAll('[data-market-price-source]')];
+    const [told, ...more] = line(await show('bitcoin', 'en', withDay('2026-12-18')));
+    expect(told.textContent).toContain(
       'Coin Metrics reference price in US dollars, Friday, December 18, 2026'
     );
+    expect(more).toEqual([]);
+    expect(told.closest('section')?.textContent).toContain('Data sources'); // with the others
     cleanup();
     expect((await show('bitcoin', 'en', withDay(null))).textContent).not.toContain('Coin Metrics');
     cleanup();
