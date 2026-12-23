@@ -1,7 +1,8 @@
 /**
  * BTC-WEEK-1 · Bitcoin's weekly price is two finished Fridays from our own store, or nothing
  * (docs #368, PR W). The workflow's own `run:` scripts are executed under GitHub's shell flags;
- * nothing under apps/web/data is written.
+ * nothing under apps/web/data is read or
+ * written: the committed file has its own test, outside the weekly run (`btcWeekFile.test.ts`).
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -136,15 +137,6 @@ describe('BTC-WEEK-1: which edition may show it', () => {
 });
 
 describe('BTC-WEEK-1: the file', () => {
-  it('should be valid as committed, and belong to a week no later than the edition', () => {
-    const record = JSON.parse(fs.readFileSync(BTC_WEEK_PATH, 'utf8'));
-    expect(() => assertBtcWeek(record)).not.toThrow();
-    const computed = JSON.parse(
-      fs.readFileSync(path.join(path.dirname(BTC_WEEK_PATH), 'computed.json'), 'utf8')
-    );
-    expect(Date.parse(record.to.date)).toBeLessThan(Date.parse(computed.computed_at));
-  });
-
   it('should leave an existing file untouched when a price is missing', () => {
     const out = path.join(tmp(), 'btc-week.json');
     fs.writeFileSync(out, 'before');
@@ -171,7 +163,7 @@ describe('BTC-WEEK-1: the command', () => {
   // A copy of the scripts, so that the command's own default path is under the copy.
   const root = tmp();
   fs.cpSync(SCRIPTS, path.join(root, 'apps/web/scripts'), { recursive: true });
-  const out = path.join(root, 'apps/web/data/market/shared/btc-week.json');
+  const out = path.join(root, path.relative(REPO, BTC_WEEK_PATH));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const command = (...args: string[]) =>
     spawnSync(
@@ -281,6 +273,8 @@ describe('BTC-WEEK-1: the weekly run', () => {
       return fs.readFileSync(file, 'utf8').trim();
     };
     expect(say("Bitcoin's weekly price: 1 to 2.")).toBe("- Bitcoin's weekly price: 1 to 2.");
-    expect(say('')).toMatch(/^- No weekly Bitcoin price was copied this run\. .* only if it is of this week/);
+    expect(say('')).toMatch(
+      /^- No weekly Bitcoin price was copied this run\. .* only if it is of this week/
+    );
   });
 });
