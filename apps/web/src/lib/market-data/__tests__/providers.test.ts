@@ -147,7 +147,7 @@ describe('yahoo — chart parsing and refusal', () => {
 });
 
 describe('every provider goes through the timeout wrapper (structural)', () => {
-  const FILES = ['fred.mjs', 'yahoo.mjs', 'coingecko.mjs', 'polygon.mjs'];
+  const FILES = ['fred.mjs', 'yahoo.mjs', 'coingecko.mjs'];
   it.each(FILES)('%s should not call bare fetch()', async (name) => {
     const { readFileSync } = await import('node:fs');
     const { join } = await import('node:path');

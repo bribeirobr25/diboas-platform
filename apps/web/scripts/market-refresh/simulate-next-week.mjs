@@ -50,7 +50,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { REPO_ROOT, SHARED_DIR, MONTHLY_PRICES_PATH } from './lib/paths.mjs';
 import { isDirectInvocation } from './lib/invocation.mjs';
-import { ETF01_RULE } from './lib/etf-flows.mjs';
+import { ETF01_RULE } from './lib/etf-rule.mjs';
 import {
   ETF_WEEKLY_PATH,
   NO_READING,
@@ -81,6 +81,7 @@ import {
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
 import { readStoreInputs } from './lib/store-inputs.mjs';
+import { asCollectedOnSaturday } from './lib/saturday-store.mjs';
 import { FETCHED_SOURCES, SCORE_SOURCES } from './lib/source-registry.mjs';
 import { assertMarketSourcesQuality, resolveEtfSignals } from './lib/market-sources.mjs';
 import {
@@ -329,7 +330,7 @@ const snapshot = () => ({
 });
 
 const restore = (snap) => {
-  // A scenario may CREATE a file (E writes the attempts ledger): remove what
+  // A scenario may CREATE a file: remove what
   // was not there, or it leaks into the next scenario and dirties the tree.
   for (const f of fs.readdirSync(SHARED)) if (!(f in snap)) fs.rmSync(path.join(SHARED, f));
   for (const [f, buf] of Object.entries(snap))
@@ -838,9 +839,12 @@ function daysToBtcRoll() {
  *   - synthetic, as the Tuesday top-up leaves it (weekday series to the day before, Bitcoin to
  *     Monday), read at the Tuesday clock;
  *   - with `--store=<path>/market` (or SIM_STORE), the REAL store moved one week on, read at
- *     the moment that week's Saturday collection would finish. It is not read at the Tuesday
- *     clock because the real store holds no top-up days: read there, its Bitcoin (Friday's) is
- *     past the score's 3-day limit, which is why the top-up collects Bitcoin (TOPUP-1).
+ *     the moment that week's Saturday collection would finish, cut to what that collection leaves
+ *     (lib/saturday-store.mjs). It is not read at the Tuesday clock because the real store may
+ *     hold no top-up days: read there, its Bitcoin (Friday's) is past the score's 3-day limit,
+ *     which is why the top-up collects Bitcoin (TOPUP-1).
+ * The Saturday view itself is rehearsed on two synthetic stores that hold a top-up day: one on
+ * time must pass, one whose 10-year yield stopped weeks ago must stop (5.983, 5.1157).
  */
 function storeBackedWeek(storeArg) {
   const computed = JSON.parse(fs.readFileSync(path.join(SHARED, 'computed.json'), 'utf8'));
@@ -893,7 +897,7 @@ function storeBackedWeek(storeArg) {
     // FRED posted Friday's on Monday at 21:16 UTC, plan 5.1122 §1)
     const monday = shiftDay(today.toISOString().slice(0, 10), -1);
     const friday = shiftDay(today.toISOString().slice(0, 10), -4);
-    const writeStore = (name, endOf) => {
+    const writeStore = (name, endOf, topUps = {}) => {
       const daily = path.join(tmp, name, 'daily');
       fs.mkdirSync(daily, { recursive: true });
       for (const id of series) {
@@ -914,6 +918,7 @@ function storeBackedWeek(storeArg) {
             rows.push(`${day},,,,${v.toFixed(4)},simulator`);
           }
         }
+        if (topUps[id]) rows.push(`${topUps[id]},,,,138.0000,simulator`);
         fs.writeFileSync(
           path.join(daily, `${id}.csv`),
           `date,open,high,low,close,source\n${rows.join('\n')}\n`
@@ -958,40 +963,59 @@ function storeBackedWeek(storeArg) {
     console.log(
       `  ✓ without the top-up the score stops on Bitcoin's recency (decision B-2), as ruled`
     );
+    /** A store's daily files, moved a week on, checked as that week's Saturday collection. */
+    const checkOnSaturday = (label, dailyDir, name) => {
+      const { saturday, csvById } = asCollectedOnSaturday(
+        Object.fromEntries(
+          series.map((id) => [id, fs.readFileSync(path.join(dailyDir, `${id}.csv`), 'utf8')])
+        )
+      );
+      const moved = path.join(tmp, name, 'daily');
+      fs.mkdirSync(moved, { recursive: true });
+      for (const [id, csv] of Object.entries(csvById))
+        fs.writeFileSync(
+          path.join(moved, `${id}.csv`),
+          // M2 keeps its months
+          id === 'us_m2' ? csv : csv.replace(/^(\d{4}-\d{2}-\d{2})(?=,)/gm, (d) => shiftDay(d, 7))
+        );
+      // 16:00 UTC: the collection starts 09:23 and has run hours late
+      check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));
+    };
+    const toppedUp = { nasdaq_composite: monday };
+    writeStore(
+      'topped-up',
+      (id) => (id === 'btc' || id === 'gold_spot' ? monday : friday),
+      toppedUp
+    );
+    checkOnSaturday(
+      'a store with a top-up day, moved a week, read as its Saturday collection leaves it',
+      path.join(tmp, 'topped-up', 'daily'),
+      'topped-up-moved'
+    );
+    writeStore(
+      'stopped',
+      (id) => (id === 'us10y' ? shiftDay(friday, -21) : id === 'btc' ? monday : friday),
+      { ...toppedUp, us10y: monday }
+    );
+    let stale = null;
+    try {
+      checkOnSaturday(
+        'a yield that stopped three weeks ago, with one top-up row',
+        path.join(tmp, 'stopped', 'daily'),
+        'stopped-moved'
+      );
+    } catch (e) {
+      stale = String(e.message);
+    }
+    if (!stale || !/DGS10|10-year|us10y/i.test(stale))
+      fail(`one top-up row hid a yield that stopped three weeks ago: ${stale ?? 'no stop'}`);
+    console.log('  ✓ one top-up row does not hide a yield that stopped three weeks ago');
     const real = storeArg ?? process.env.SIM_STORE;
     if (real) {
-      // the real store, every daily row moved seven days on (M2 keeps its months)
-      const moved = path.join(tmp, 'real', 'daily');
-      fs.mkdirSync(moved, { recursive: true });
-      for (const id of series) {
-        const text = fs.readFileSync(path.join(real, 'daily', `${id}.csv`), 'utf8');
-        const out =
-          id === 'us_m2'
-            ? text
-            : text.replace(/^(\d{4}-\d{2}-\d{2})(?=,)/gm, (d) => shiftDay(d, 7));
-        fs.writeFileSync(path.join(moved, `${id}.csv`), out);
-      }
-      // the moment the moved Saturday collection would finish: the Saturday after its newest
-      // weekday close, 16:00 UTC (the collection starts 09:23 and has run hours late)
-      // the newest day of any moved series (the Fed's series are a week late; Bitcoin is not)
-      const newest = series
-        .filter((id) => id !== 'us_m2')
-        .map((id) =>
-          fs
-            .readFileSync(path.join(moved, `${id}.csv`), 'utf8')
-            .trim()
-            .split('\n')
-            .at(-1)
-            .slice(0, 10)
-        )
-        .sort()
-        .at(-1);
-      const toSaturday = (6 - new Date(`${newest}T00:00:00Z`).getUTCDay() + 7) % 7 || 7;
-      const saturday = new Date(`${shiftDay(newest, toSaturday)}T16:00:00Z`);
-      check(
+      checkOnSaturday(
         'real store moved a week, read as its Saturday collection leaves it',
-        path.join(tmp, 'real'),
-        saturday
+        path.join(real, 'daily'),
+        'real'
       );
     } else console.log('  (no --store given: the real store was not read; the synthetic one was)');
   } finally {

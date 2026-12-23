@@ -61,7 +61,7 @@
  * Wiring this into the published score (and the confidence consumers) is E3.
  */
 
-import { ETF01_RULE, isPositiveWeek } from '../lib/etf-flows.mjs';
+import { ETF01_RULE, isPositiveWeek } from '../lib/etf-rule.mjs';
 import { ETF01_WEIGHT } from '../lib/regime-engine.mjs';
 import {
   addDays,

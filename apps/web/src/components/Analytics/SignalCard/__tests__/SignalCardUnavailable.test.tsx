@@ -38,12 +38,7 @@ const unavailableWord = (locale: Locale): string =>
   ).dashboard.freshness.UNAVAILABLE;
 
 const fill = (t: string) =>
-  t
-    .replace('{points}', '0')
-    .replace('{max}', '2')
-    .replace('{snapshots}', '3')
-    .replace('{warmupTarget}', '5')
-    .replace('{positives}', '1');
+  t.replace('{points}', '0').replace('{max}', '2').replace('{positives}', '1');
 
 function group(
   status: SignalGroup['status'],

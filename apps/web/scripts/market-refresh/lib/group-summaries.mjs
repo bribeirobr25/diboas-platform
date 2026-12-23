@@ -56,7 +56,7 @@ const GROUP_STATUS = {
 
 /**
  * True when NOTHING in the group was evaluated: every one of its signals is
- * UNAVAILABLE (warm-up, a missing week, an expired manual entry or the ETF-01
+ * UNAVAILABLE (a week without a reading, or the ETF-01
  * suspension). A group with some signals evaluated keeps its scored status: its
  * points are a real read of those signals.
  */

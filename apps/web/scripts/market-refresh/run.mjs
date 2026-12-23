@@ -14,9 +14,6 @@
  *   node apps/web/scripts/market-refresh/run.mjs --append-btc   # also append the due BTC candle
  *                                                               # (dual-source verified, gated)
  *   node apps/web/scripts/market-refresh/run.mjs --no-archive   # skip the run-archive line
- *   node apps/web/scripts/market-refresh/run.mjs --etf-snapshot # ONLY append this week's ETF-01
- *                                                               # snapshot (POLYGON_API_KEY); no core run;
- *                                                               # refused together with --append-btc
  *   node apps/web/scripts/market-refresh/run.mjs --correct-etf  # ONLY re-score ETF-01 on the published run,
  *                                                               # from etf01-weekly.json; no fetch
  *
@@ -42,19 +39,10 @@ import {
   assertMarketSourcesQuality,
   evaluateMarketSignals,
 } from './lib/market-sources.mjs';
-import { fetchEtfSharesOutstanding, SPOT_BTC_ETFS } from './providers/polygon.mjs';
-import {
-  readSnapshots,
-  recordEtfSnapshot,
-  WARMUP_SNAPSHOTS,
-  ETF_SNAPSHOT_EXIT,
-  etfSnapshotAnchor,
-} from './lib/etf-flows.mjs';
 import { archiveSignals, archiveLine, publishRun } from './lib/archive.mjs';
 import { readEtfWeekly } from './lib/etf-weekly.mjs';
 import { correctEtf } from './lib/etf-correction.mjs';
-import { isCompleteSnapshot, ledgerCoverage } from './lib/etf-coverage.mjs';
-import { fetchYahooDaily, fetchYahooMonthlyBars } from './providers/yahoo.mjs';
+import { fetchYahooMonthlyBars } from './providers/yahoo.mjs';
 import { fetchBtcMonthCloseVerifier } from './providers/coingecko.mjs';
 import { btcMonths, appendBtcMonth } from './providers/inrepo.mjs';
 import { MONTHLY_PRICES_PATH, REPO_ROOT, RUN_ARCHIVE_PATH, SHARED_DIR } from './lib/paths.mjs';
@@ -89,113 +77,13 @@ async function maybeAppendBtc() {
   return { ym: expectedYm, row, verifier: verifier.price, divergencePct };
 }
 
-/**
- * Weekly ETF-01 leg (P4, Polygon route): snapshot per-fund shares outstanding
- * + NAV proxy (Yahoo close), append to the append-only ledger. Idempotent per
- * Friday anchor. Paced for the free tier (~2.4 min for 11 tickers).
- */
-/** The week's ETF snapshot was not added to the ledger (2026-10-19). */
-class EtfSnapshotNotRecorded extends Error {
-  /** @param {string} message @param {{kind: 'refused' | 'incompleteRecord'}} opts */
-  constructor(message, { kind }) {
-    super(message);
-    this.kind = kind;
-  }
-}
-
-/** Set once this week's COMPLETE snapshot is in the ledger (recorded now or earlier). */
-let etfWeekRecorded = false;
-
 /** Files this run has already written, so a later failure never claims "nothing written". */
 const written = [];
 
-async function maybeSnapshotEtfShares() {
-  // Anchor = the most recent Friday on or before today (strict-Friday spirit; the snapshot
-  // describes the week that closed on that Friday). One rule with the simulator (5.1094).
-  const anchor = etfSnapshotAnchor(TODAY);
-  const existing = readSnapshots().find((snap) => snap.anchor === anchor);
-  if (existing && isCompleteSnapshot(existing)) {
-    console.log(`[etf-snapshot] ${anchor} already recorded — nothing to do.`);
-    etfWeekRecorded = true;
-    return;
-  }
-  if (existing) {
-    // A record written before the completeness rule (2026-10-16 is one). It is
-    // kept as written and never collected over, so this week has no complete
-    // record: report it as such, not as success.
-    throw new EtfSnapshotNotRecorded(
-      `[etf-snapshot] ${anchor} already has an INCOMPLETE ledger record, kept as written and ` +
-        `not collected again; this week has no complete record.`,
-      { kind: 'incompleteRecord' }
-    );
-  }
-  console.log(`[etf-snapshot] fetching ${SPOT_BTC_ETFS.length} funds (paced, ~2.4 min)…`);
-  const { funds } = await fetchEtfSharesOutstanding();
-  const snap = { anchor, funds: {} };
-  for (const t of SPOT_BTC_ETFS) {
-    let price = null;
-    try {
-      const { series } = await fetchYahooDaily(t, '5d');
-      price = series.length ? series[series.length - 1][1] : null;
-    } catch (e) {
-      console.log(`[etf-snapshot] NAV proxy fetch failed for ${t}: ${e.message}`);
-    }
-    snap.funds[t] = { shares: funds[t].shares, price, lastUpdated: funds[t].lastUpdated };
-  }
-  // 2026-10-19: only a COMPLETE snapshot enters the ledger. An incomplete one
-  // is refused as ledger data and kept, with what came back, in
-  // etf-snapshot-attempts.jsonl; the ledger is untouched, so this week can be
-  // collected again. The step then fails, which the weekly workflow reports
-  // without stopping the core refresh (the ETF step is fail-open).
-  const res = recordEtfSnapshot(snap, {
-    attemptedAt: new Date().toISOString(),
-    source: 'Polygon:/v3/reference/tickers + Yahoo daily close',
-  });
-  if (res.outcome === 'refused') {
-    throw new EtfSnapshotNotRecorded(
-      `[etf-snapshot] ${anchor} NOT added to the ledger: incomplete data (no usable share count ` +
-        `for ${res.missing.shares.length} fund(s), no usable price for ${res.missing.price.length}). ` +
-        `The attempt is kept in etf-snapshot-attempts.jsonl; a later complete collection for ` +
-        `this week is still accepted.`,
-      { kind: 'refused' }
-    );
-  }
-  // `already-recorded` only says a record with this anchor exists (another
-  // writer appended it during the fetch): trust it only if it is COMPLETE.
-  if (res.outcome !== 'recorded') {
-    const now = readSnapshots().find((snap) => snap.anchor === anchor);
-    if (!now || !isCompleteSnapshot(now)) {
-      throw new EtfSnapshotNotRecorded(
-        `[etf-snapshot] ${anchor} was written by another run while this one collected, and that ` +
-          `record is not complete; it is kept as written and not collected again.`,
-        { kind: 'incompleteRecord' }
-      );
-    }
-  }
-  etfWeekRecorded = true; // this week's record is in the ledger and complete
-  console.log(
-    res.outcome === 'recorded'
-      ? `[etf-snapshot] recorded ${anchor} (${ledgerCoverage(readSnapshots()).complete}/${WARMUP_SNAPSHOTS} complete toward ETF-01 warm-up)`
-      : `[etf-snapshot] ${anchor} already recorded`
-  );
-}
-
-/**
- * `--etf-snapshot` is snapshot-only, so combining it with `--append-btc` would
- * append the BTC candle and then stop without computing anything. Refused
- * before any request or write. `--no-archive` stays allowed: the weekly
- * workflow passes it with `--etf-snapshot`, where it has no effect.
- */
 function assertCompatibleArgs(argv) {
   if (argv.includes('--correct-etf') && argv.length > 3) {
     throw new Error(
       '--correct-etf re-scores ETF-01 on the published run and takes no other option.'
-    );
-  }
-  if (argv.includes('--etf-snapshot') && argv.includes('--append-btc')) {
-    throw new Error(
-      '--etf-snapshot runs ONLY the ETF-01 snapshot and cannot be combined with --append-btc. ' +
-        'Run them as two invocations.'
     );
   }
 }
@@ -250,16 +138,6 @@ async function main() {
   }
   const appendRequested = process.argv.includes('--append-btc');
   const appendResult = appendRequested ? await maybeAppendBtc() : null;
-  // `--etf-snapshot` is SNAPSHOT-ONLY (2026-10-18 compliance pass). The weekly
-  // workflow runs it as its own fail-open step WITHOUT `--append-btc`; carrying
-  // on into the full pipeline made that step fetch every source a second time
-  // and, on a month-roll Monday past the grace period, throw STALE INPUT AFTER
-  // the snapshot had been appended — so the step reported "snapshot FAILED"
-  // for a snapshot that was saved. The core run is the next workflow step.
-  if (process.argv.includes('--etf-snapshot')) {
-    await maybeSnapshotEtfShares();
-    return;
-  }
 
   // ── Stages 1-3: FETCH → QUALITY GATE (fail-closed) → ANALYZE ────────────
   // One definition shared with the manual CLI (lib/market-sources.mjs): the
@@ -389,28 +267,18 @@ async function main() {
 }
 
 /**
- * The first line of a failed run's report. It states only what this run
- * established: refusal evidence, a recorded ETF week, the files already
- * written before the failure (2026-10-20: a failure after the BTC append or
- * after `computed.json` used to say "nothing written beyond the log"), and an
- * append that failed part-way (2026-10-20, the same day: a failed ETF-ledger or
- * refusal-evidence append could leave part of a row on disk while the report
- * said "nothing written").
+ * The first line of a failed run's report. It states only what this run established: the files
+ * already written before the failure, and an append that failed part-way (2026-10-20: both cases
+ * used to be reported as "nothing written beyond the log").
  *
  * `written` lists COMPLETED writes only. `partial` is the one append that
  * failed (`appendJsonlLine`'s `partialAppend`, path made repository-relative):
  * `bytesAdded` 0 means the file is unchanged, null that its size could not be
  * read again, so either way the report cannot claim it is untouched.
  *
- * @param {{notRecorded: boolean, kind?: string, etfWeekRecorded: boolean, written: string[],
- *   partial?: {file: string, bytesAdded: number|null} | null}} state
+ * @param {{written: string[], partial?: {file: string, bytesAdded: number|null} | null}} state
  */
-export function failureHeadline({ notRecorded, kind, etfWeekRecorded, written, partial = null }) {
-  if (notRecorded) {
-    return kind === 'refused'
-      ? 'ETF snapshot NOT added to the ledger — only the attempt evidence was written'
-      : 'ETF snapshot NOT added to the ledger — nothing written beyond the log';
-  }
+export function failureHeadline({ written, partial = null }) {
   // No trailing period: the caller appends ':' and the error message.
   const files = written.length
     ? `; already written by this run (review before committing anything): ${written.join(', ')}`
@@ -424,9 +292,6 @@ export function failureHeadline({ notRecorded, kind, etfWeekRecorded, written, p
   const partialNote = maybePartial
     ? `; ${partial.file} may now end in a partial line (${growth}, left as written)`
     : '';
-  if (etfWeekRecorded) {
-    return `market-refresh failed closed AFTER this week’s ETF snapshot was recorded — the ledger line stands${files}${partialNote}`;
-  }
   if (files) return `market-refresh failed closed AFTER writing files${files}${partialNote}`;
   if (maybePartial) {
     return (
@@ -441,22 +306,14 @@ export function failureHeadline({ notRecorded, kind, etfWeekRecorded, written, p
 // Why, and the two footguns in the obvious implementation: lib/invocation.mjs.
 if (isDirectInvocation(import.meta.url)) {
   main().catch((e) => {
-    // A week not added to the ledger exits with its own code, so the weekly
-    // workflow can word the two cases differently (ETF_SNAPSHOT_EXIT).
-    const notRecorded = e instanceof EtfSnapshotNotRecorded;
     const partial = e?.partialAppend
       ? {
           file: path.relative(REPO_ROOT, e.partialAppend.path),
           bytesAdded: e.partialAppend.bytesAdded,
         }
       : null;
-    const head = failureHeadline({ notRecorded, kind: e.kind, etfWeekRecorded, written, partial });
+    const head = failureHeadline({ written, partial });
     console.error(`\n✖ ${head}:\n  ${e.message}`);
-    const code = notRecorded
-      ? (ETF_SNAPSHOT_EXIT[e.kind] ?? 1)
-      : etfWeekRecorded
-        ? ETF_SNAPSHOT_EXIT.recordedThenFailed
-        : 1;
-    process.exit(code);
+    process.exit(1);
   });
 }

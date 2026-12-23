@@ -23,7 +23,7 @@ import {
   sessionsInWeek,
 } from '../etf-daily/calendar.mjs';
 import { ETF_PROVIDERS } from '../etf-daily/providers.mjs';
-import { ETF01_RULE, isPositiveWeek } from './etf-flows.mjs';
+import { ETF01_RULE, isPositiveWeek } from './etf-rule.mjs';
 import { ETF01_WEIGHT, ETF_VARIANT } from './regime-engine.mjs';
 import { SHARED_DIR } from './paths.mjs';
 
