@@ -233,10 +233,11 @@ describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) =
         here.map(([id]) => id)
       );
       for (const [i, [id, [, file, keys]]] of here.entries()) {
-        for (const k of keys)
-          expect(flat(found[i].textContent), id).toContain(
-            flat(word(locale, file, `examples.${k}`))
-          );
+        const text = flat(found[i].textContent);
+        const at = keys.map((k) => text.indexOf(flat(word(locale, file, `examples.${k}`))));
+        expect(at, id).not.toContain(-1);
+        // The rates note says "neither of the two": it only makes sense after both.
+        expect(at, id).toEqual([...at].sort((a, b) => a - b));
         // "R$" and its amount stay on one line.
         expect(found[i].textContent, id).not.toMatch(/[$€] \d|\d €/);
       }
@@ -261,6 +262,8 @@ describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) =
       const fold = example?.closest('details');
       expect(fold?.getAttribute('data-market-value')).toBe(id);
       expect(fold?.hasAttribute('open')).toBe(false);
+      // The week's reading and what the measure is come first.
+      expect(example!.nextElementSibling).toBeNull();
       // Three equal headings: a screen reader hears whose each one is.
       expect(example?.querySelector('h4 .sr-only')?.textContent).toContain(
         word(locale, 'market-backdrop', `conditions.${key}.title`)

@@ -11,7 +11,7 @@ interface SignalCardProps {
   /** The approved "Unavailable" word in the page locale (catalogue
    *  `dashboard.freshness.UNAVAILABLE`), shown on a group with nothing evaluated. */
   unavailableLabel: string;
-  /** Finished content shown under a signal's sentence, by signal id (the ETF bars). */
+  /** Finished content shown under a signal's sentence, by signal id (the fund example, the ETF bars). */
   signalContent?: Record<string, ReactNode>;
   /** Signals whose content belongs in sight: the row that holds one starts open (docs #368). */
   openSignals?: readonly string[];
