@@ -12,7 +12,7 @@
  *    otherwise the backup (SoSoValue) as a whole window; never a mix by day or
  *    week.
  * 2. THE RULE IS UNCHANGED: ≥3 of the 4 weekly nets strictly positive
- *    (`ETF01_RULE` / `isPositiveWeek`, shared with the share-count route).
+ *    (`ETF01_RULE` / `isPositiveWeek`, shared with the published reading).
  * 3. CROSS-CHECK. When both are eligible they are compared:
  *    * a fund-day is FLAGGED when the providers differ by more than their
  *      declared rounding can explain (CryptoETF ±US$50,000, SoSoValue ±US$1);

@@ -904,7 +904,9 @@ function storeBackedWeek(storeArg) {
         const end = endOf(id);
         const rows = [];
         if (id === 'us_m2') {
-          for (let m = 30; m >= 2; m--) {
+          // a month's M2 is out by the 28th of the next one
+          const newest = today.getUTCDate() >= 28 ? 1 : 2;
+          for (let m = 30; m >= newest; m--) {
             const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - m, 1));
             rows.push(
               `${d.toISOString().slice(0, 10)},,,,${(21000 + (30 - m) * 40).toFixed(1)},simulator`
@@ -975,8 +977,8 @@ function storeBackedWeek(storeArg) {
       for (const [id, csv] of Object.entries(csvById))
         fs.writeFileSync(
           path.join(moved, `${id}.csv`),
-          // M2 keeps its months
-          id === 'us_m2' ? csv : csv.replace(/^(\d{4}-\d{2}-\d{2})(?=,)/gm, (d) => shiftDay(d, 7))
+          // M2's too: the 1st becomes the 8th, the same month at the same age
+          csv.replace(/^(\d{4}-\d{2}-\d{2})(?=,)/gm, (d) => shiftDay(d, 7))
         );
       // 16:00 UTC: the collection starts 09:23 and has run hours late
       check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));

@@ -31,6 +31,8 @@ reproduzindo defeitos. O modo padrão mostra 73 aprovações do runner porque us
 > Não há casos ignorados. K02/K06/K07/K08 são cobertos pelos testes normais do #713,
 > sem manter cópias equivalentes. Consulte a atualização da matriz para o mapa.
 
+> **Atualização 2026-12-23 (plano MP-12, parte B):** a coleta semanal por número de cotas foi retirada do código. Com ela saíram os casos A01 a A06 e K06 e as sabotagens M01, M04 e M06; a regra de K01/N01 (uma linha nova nunca se perde depois de uma cauda interrompida) continua provada sobre o arquivo de execuções. Restam três sabotagens (M02, M03, M05). Os textos e os JSON das rodadas anteriores não foram reescritos.
+
 As contagens 45/26/19 pertencem exclusivamente à rodada original. Seu relatório
 e JSON permanecem intactos; não representam resultados desta reexecução.
 

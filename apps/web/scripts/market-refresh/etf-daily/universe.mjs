@@ -14,7 +14,7 @@
  * Verification is recorded per fund. MSBT (owner decision 2026-10-20: include
  * subject to verification) is verified against the trust's SEC Form 10-Q,
  * which states the shares were listed on NYSE Arca on 2026-04-08. The legacy
- * eleven are the set the retired share-count route used; their listing dates come from the provider directory and all
+ * eleven listed before 2026; their listing dates come from the provider directory and all
  * precede any window this route can evaluate, so their exact day cannot change
  * a result.
  */

@@ -65,8 +65,8 @@ async function main() {
   const sources = await fetchMarketSources();
   assertMarketSourcesQuality(sources, TODAY);
   // 5.136 (audit 2026-08-24): ETF-01 goes through the SAME resolver the
-  // pipeline uses (now inside evaluateMarketSignals). This CLI once called
-  // evaluateEtfManual directly against an expired file and printed 8/14
+  // pipeline uses (now inside evaluateMarketSignals). This CLI once scored
+  // it by its own route and printed 8/14
   // against a published 10/14 — the verification tool contradicting the
   // thing it verifies.
   const { all, groupTotals, score, band, spreadDays, warning } = evaluateMarketSignals({
