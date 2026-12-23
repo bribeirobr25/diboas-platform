@@ -4,7 +4,8 @@
  *
  * The REAL figures decide, never the printed ones:
  *   - `exact`  the two are equal, so neither "above" nor "below" is true;
- *   - `close`  they differ, but still print the same with MAX_DIGITS decimals;
+ *   - `close`  they differ, but still print the same with MAX_DIGITS decimals, or the gap in
+ *              percent that the sentence quotes would print as zero;
  *   - `apart`  they print differently, with the decimals named in `digits`.
  *
  * Nothing here changes a state or a point: it reads the engine's record and picks words.
@@ -18,13 +19,16 @@ export const MAX_DIGITS = 4;
 /** Sub-100 values are rates and read with two decimals; prices and indices read whole. */
 const scaleDigits = (v) => (Math.abs(v) < 100 ? 2 : 0);
 
-/** Per measure: its figure, its line, the usual decimals, and the side that adds points. */
+/**
+ * Per measure: its figure, its line, the usual decimals, the side that adds points, and whether its
+ * sentences quote the gap between the two in percent.
+ */
 const LINES = {
-  'BTC-01': { value: 'close', line: 'ema20', counts: 'above', unit: 'usd' },
-  'BTC-02': { value: 'close', line: 'sma50', counts: 'above', unit: 'usd' },
+  'BTC-01': { value: 'close', line: 'ema20', counts: 'above', unit: 'usd', gap: true },
+  'BTC-02': { value: 'close', line: 'sma50', counts: 'above', unit: 'usd', gap: true },
   'BTC-03': { value: 'rsiCurrent', line: 'rsiPrev', counts: 'above', digits: 0 },
   'BTC-04': { value: 'stochK', line: 'threshold', counts: 'above', digits: 0, lineDefault: 10 },
-  'MAC-01': { value: 'close', line: 'ema20', counts: 'below', digits: 2 },
+  'MAC-01': { value: 'close', line: 'ema20', counts: 'below', digits: 2, gap: true },
   'MAC-02': { value: 'close', line: 'ema20', counts: 'below', unit: '%' },
   'REL-01': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
   'REL-02': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
@@ -76,9 +80,15 @@ export function readLine(sig) {
   if (value === line) return { ...common, kind: 'exact', side: null, digits: base };
   const side = value > line ? 'above' : 'below';
   const digits = digitsApart(value, line, base);
-  return digits === null
-    ? { ...common, kind: 'close', side, digits: base }
-    : { ...common, kind: 'apart', side, digits };
+  const gapHidden = spec.gap && digitsApart(((value - line) / line) * 100, 0, 0) === null;
+  if (digits === null || gapHidden) return { ...common, kind: 'close', side, digits: base };
+  // Money has cents or none: never "$60,000.5".
+  return {
+    ...common,
+    kind: 'apart',
+    side,
+    digits: spec.unit === 'usd' && digits === 1 ? 2 : digits,
+  };
 }
 
 /** The month's change in M2: exactly none, too small to show, or shown. */

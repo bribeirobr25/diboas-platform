@@ -66,6 +66,8 @@ export function signalSlots(sig, locale, prior) {
   const apart = (x) =>
     line?.kind === 'apart' ? Math.max(line.digits, scaleDigits(x)) : scaleDigits(x);
   const precise = Math.max(2, line?.kind === 'apart' ? line.digits : 0);
+  // The earlier level is read against today's two figures, so it never shows fewer decimals.
+  const priorPrecise = Math.max(precise, priorLine?.kind === 'apart' ? priorLine.digits : 0);
   const pace = line?.kind === 'apart' ? line.digits : 0;
   const slots = {
     monthName: monthName(sig.anchor, locale),
@@ -109,7 +111,8 @@ export function signalSlots(sig, locale, prior) {
     // as a third level. The level itself is unambiguous and directly
     // comparable. Found by simulating a MAC-02 flip, which today's all-holding
     // data never exercises (self-audit 2026-08-24).
-    priorClosePrecise: prior?.values?.close != null ? num(prior.values.close, locale, 2) : '',
+    priorClosePrecise:
+      prior?.values?.close != null ? num(prior.values.close, locale, priorPrecise) : '',
     rsiCur: v.rsiCurrent != null ? num(v.rsiCurrent, locale, pace) : '',
     rsiPrev: v.rsiPrev != null ? num(v.rsiPrev, locale, pace) : '',
     stochK: v.stochK != null ? num(v.stochK, locale, pace) : '',

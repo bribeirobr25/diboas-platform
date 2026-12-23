@@ -24,6 +24,11 @@ import {
   composeStateLead,
   depthKey,
 } from '../../../../scripts/market-refresh/lib/state-lead.mjs';
+import {
+  edgeSentence,
+  signalSentence,
+  stateReadSentence,
+} from '../../../../scripts/market-refresh/lib/card-sentences.mjs';
 import { groupSummary } from '../../../../scripts/market-refresh/lib/group-summaries.mjs';
 import { composePlainSummary } from '../../../../scripts/market-refresh/lib/plain-summary.mjs';
 
@@ -145,10 +150,10 @@ describe('edge sentences', () => {
       if (!key) continue;
       seen.add(key);
       for (const locale of LOCALES) {
-        const slots = signalSlots(s, locale);
-        if (key === 'exact.average') slots.side = slots.countsSide;
-        const text = renderTemplate(edgeTpl.sentences[key][locale], slots, key);
+        const text = signalSentence(s, locale, { signalTpl, edgeTpl });
         expect(text).not.toMatch(/[{}]|undefined| {2}/);
+        // The row really shows the edge sentence: its words, up to the first figure.
+        expect(text.startsWith(edgeTpl.sentences[key][locale].split('{')[0])).toBe(true);
       }
       // Picking a sentence reads the engine's record; it never writes a state or a point.
       expect(JSON.stringify(s)).toBe(before);
@@ -175,14 +180,8 @@ describe('edge sentences', () => {
   });
 
   it('should name the side that adds points in the exact sentence', () => {
-    const text = (id: string, values: Values) => {
-      const slots = signalSlots(sig(id, 'INACTIVE', values), 'en');
-      return renderTemplate(
-        edgeTpl.sentences['exact.average'].en,
-        { ...slots, side: slots.countsSide },
-        id
-      );
-    };
+    const text = (id: string, values: Values) =>
+      signalSentence(sig(id, 'INACTIVE', values), 'en', { signalTpl, edgeTpl });
     expect(text('MAC-02', { close: 4.9, ema20: 4.9 })).toContain('at 4.90%');
     expect(text('MAC-02', { close: 4.9, ema20: 4.9 })).toContain('only below that average');
     expect(text('BTC-01', { close: 60000, ema20: 60000 })).toContain('at $60,000');
@@ -211,6 +210,7 @@ describe('what may be called a move', () => {
     expect(beatKey(now, priced('MAC-02', 'ACTIVE', 4.99, 5.1))).toBe('nowRestrictive');
     expect(depthKey(now, priced('MAC-02', 'ACTIVE', 4.99, 5.1))).toBe('restrictive');
     const eased = priced('MAC-02', 'ACTIVE', 4.8, 4.9);
+    expect(beatKey(eased, priced('MAC-02', 'INACTIVE', 5, 4.9))).toBe('movedSupportive');
     expect(beatKey(eased, priced('MAC-02', 'INACTIVE', 4.8, 4.7))).toBe('nowSupportive');
   });
 
@@ -235,8 +235,6 @@ describe('the market conditions, whole', () => {
     signalLabels,
     edgeTpl,
   });
-  const edge = (signals: Record<string, any>, locale: string) => (key: string, id: string) =>
-    renderTemplate(edgeTpl.sentences[key][locale], signalSlots(signals[id], locale), key);
 
   it('should name what could not be measured instead of calling conditions tight or mixed', () => {
     const gone = (id: string) => sig(id, 'UNAVAILABLE');
@@ -252,13 +250,13 @@ describe('the market conditions, whole', () => {
       },
     ];
     for (const { s, says } of cases) {
-      const lead = composeStateLead(ctx(s), stateTpl, 'en', null, true, edge(s, 'en'));
+      const lead = composeStateLead(ctx(s), stateTpl, 'en', null, true);
       expect(lead).toContain('This time we could not measure');
       expect(lead).toContain(says);
       expect(lead).not.toMatch(/tight|mixed|point the same way/);
       expect(groupSummary(ctx(s), 'macro_environment', 'en')).toContain(says);
       for (const locale of LOCALES)
-        expect(composeStateLead(ctx(s), stateTpl, locale, null, true, edge(s, locale))).not.toMatch(
+        expect(composeStateLead(ctx(s), stateTpl, locale, null, true)).not.toMatch(
           /[{}]|undefined/
         );
     }
@@ -269,8 +267,8 @@ describe('the market conditions, whole', () => {
     const exact = 'The cost of money is exactly at its 20-week average of 4.90%.';
     const render = (id: string, locale: string, template: string, prior: any) =>
       renderTemplate(template, signalSlots((s as any)[id], locale, prior), id);
-    const lead = composeStateLead(ctx(s), stateTpl, 'en', null, true, edge(s, 'en'));
-    const depth = composeStateDepth(ctx(s), stateTpl, 'en', null, render, true, edge(s, 'en'));
+    const lead = composeStateLead(ctx(s), stateTpl, 'en', null, true);
+    const depth = composeStateDepth(ctx(s), stateTpl, 'en', null, render, true);
     for (const text of [lead, depth]) expect(text.split(exact)).toHaveLength(2);
     expect(lead).not.toContain('above its');
     expect(depth).toContain('2.99% above its average');
@@ -280,7 +278,7 @@ describe('the market conditions, whole', () => {
     const s = byId(priced('MAC-01', 'INACTIVE', 121, 122, { rsi: 61 }), money, m2);
     const render = (id: string, locale: string, template: string, prior: any) =>
       renderTemplate(template, signalSlots((s as any)[id], locale, prior), id);
-    const text = composeStateDepth(ctx(s), stateTpl, 'en', null, render, true, edge(s, 'en'));
+    const text = composeStateDepth(ctx(s), stateTpl, 'en', null, render, true);
     expect(text).toContain('0.82% below its average');
   });
 
@@ -321,5 +319,127 @@ describe('nothing left to watch', () => {
         expect(text).not.toMatch(/[{}]|:\s*\.|watching|observando|Lo que observamos|achten/);
       }
     }
+  });
+});
+
+describe('the row a reader sees', () => {
+  const ABOVE = { en: 'above', 'pt-BR': 'acima', es: 'por encima', de: 'über' } as const;
+  const BELOW = { en: 'below', 'pt-BR': 'abaixo', es: 'por debajo', de: 'unter' } as const;
+  const has = (text: string, word: string) =>
+    new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'u').test(text);
+
+  // Written by hand from the scoring rules: seven measures add points above their line, two below.
+  it.each([
+    ['BTC-01', ABOVE],
+    ['BTC-02', ABOVE],
+    ['REL-01', ABOVE],
+    ['REL-02', ABOVE],
+    ['REL-03', ABOVE],
+    ['MAC-02', BELOW],
+  ])('%s, exactly on its line, should name the side that adds points', (id, words) => {
+    const values = { close: 50, ema20: 50, sma50: 50, ratio: 50 };
+    for (const locale of LOCALES) {
+      const text = signalSentence(sig(id, 'INACTIVE', values), locale, { signalTpl, edgeTpl });
+      const other = words === ABOVE ? BELOW : ABOVE;
+      expect(has(text, words[locale]), `${id} ${locale}: ${text}`).toBe(true);
+      expect(has(text, other[locale]), `${id} ${locale}: ${text}`).toBe(false);
+    }
+  });
+
+  it("should write a Bitcoin price in each language's dollar format", () => {
+    const s = sig('BTC-01', 'INACTIVE', { close: 60000, ema20: 60000 });
+    const text = (l: string) => signalSentence(s, l, { signalTpl, edgeTpl });
+    expect(text('en')).toContain('$60,000');
+    expect(text('pt-BR')).toContain('US$ 60.000');
+    for (const l of ['es', 'de']) expect(text(l)).toContain('60.000 $');
+  });
+
+  it('should use the "only just" sentence on the soft dollar\'s row, and the exact one for money', () => {
+    const row = (s: any) => stateReadSentence(s, 'en', { stateTpl, edgeTpl });
+    const soft = priced('MAC-01', 'ACTIVE', 122.20001, 122.20002, { rsi: 41 });
+    expect(row(soft)).toBe(edgeSentence(soft, 'close.MAC-01.state', 'en', edgeTpl));
+    expect(row(priced('MAC-02', 'INACTIVE', 4.9, 4.9))).toContain('exactly at its 20-week average');
+    expect(row(priced('MAC-02', 'INACTIVE', 4.98, 4.91))).toContain('above its 20-week average');
+  });
+
+  it('should show decimals when the short-term pace is close to its floor', () => {
+    const s = sig('BTC-04', 'ACTIVE', { stochK: 10.3, threshold: 10 });
+    expect(signalSentence(s, 'en', { signalTpl, edgeTpl })).toContain('at 10.3, above its floor');
+  });
+
+  it.each([
+    ['BTC-01', { close: 60000, ema20: 60000.02 }],
+    ['BTC-02', { close: 58000.123446, sma50: 58000.123456 }],
+    ['MAC-01', { close: 120.00004, ema20: 120.00007, rsi: 41 }],
+  ])("should quote no gap when %s's would print as zero", (id, values) => {
+    const state = id === 'MAC-01' ? 'ACTIVE' : 'INACTIVE';
+    const s = sig(id, state, values);
+    expect(readLine(s)?.kind).toBe('close');
+    expect(signalSentence(s, 'en', { signalTpl, edgeTpl })).not.toMatch(/0\.0+%/);
+  });
+
+  it('should show money with two decimals or none', () => {
+    const s = { ...priced('BTC-01', 'ACTIVE', 60000.3, 60000.1), anchor: '2026-11' };
+    expect(signalSentence(s, 'en', { signalTpl, edgeTpl })).toMatch(/\$60,000\.30.*\$60,000\.10/);
+  });
+});
+
+describe('the detail paragraph in a week the dollar turned', () => {
+  const at = (s: object, anchor: string, anchorKind = 'weekly') => ({ ...s, anchor, anchorKind });
+  const depth = (now: any, prior: any, locale = 'en') =>
+    composeStateDepth(
+      { byId: { [now.id]: now }, edgeTpl },
+      stateTpl,
+      locale,
+      { [now.id]: prior },
+      (id: string, l: string, template: string, before: any) =>
+        renderTemplate(template, signalSlots(now, l, before), id),
+      true
+    );
+  const soft = priced('MAC-01', 'ACTIVE', 121.99, 122, { rsi: 41 });
+  const before = priced('MAC-01', 'INACTIVE', 122.005, 122, { rsi: 61 });
+
+  it('should give each week its own side and its own gap, in every language', () => {
+    const sides = {
+      en: ['below', 'above'],
+      'pt-BR': ['abaixo', 'acima'],
+      es: ['por debajo', 'por encima'],
+      de: ['unter', 'über'],
+    };
+    for (const locale of LOCALES) {
+      const text = depth(at(soft, '2026-12-18'), at(before, '2026-12-11'), locale);
+      const [now, then] = sides[locale].map((w) =>
+        text.search(new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'u'))
+      );
+      expect(now, `${locale}: ${text}`).toBeGreaterThan(-1);
+      expect(then, `${locale}: ${text}`).toBeGreaterThan(now);
+    }
+    expect(depth(at(soft, '2026-12-18'), at(before, '2026-12-11'))).toContain('a week earlier');
+  });
+
+  it('should keep a very small gap from printing as 0.00', () => {
+    const near = priced('MAC-01', 'INACTIVE', 122.004, 122, { rsi: 61 });
+    expect(depth(near, null)).toContain('0.003% above');
+  });
+
+  it('should say "a week earlier" and "this week" only when the READINGS are a week apart', () => {
+    const now = at(soft, '2026-09-25');
+    const old = at(before, '2026-09-11');
+    expect(beatKey(now, old)).toBe('nowSupportive');
+    expect(depthKey(now, old)).toBe('supportive');
+    expect(depth(now, old)).not.toContain('a week earlier');
+    // An earlier reading without its date is no evidence of a week either.
+    expect(beatKey(now, before)).toBe('nowSupportive');
+    expect(beatKey(now, at(before, '2026-09-18'))).toBe('movedSupportive');
+    // M2 is monthly: two different months may lie between two runs, and its words name no week.
+    const m2 = (state: string, day: string) => at(sig('MAC-03', state), day, 'monthly');
+    expect(beatKey(m2('ACTIVE', '2026-11'), m2('INACTIVE', '2026-10'))).toBe('movedSupportive');
+  });
+
+  it("should show the earlier interest rate with today's decimals", () => {
+    const now = priced('MAC-02', 'ACTIVE', 4.1231, 4.1232);
+    const text = depth(now, priced('MAC-02', 'INACTIVE', 4.1233, 4.1232));
+    expect(text).toContain('4.1231%');
+    expect(text).toContain('a week earlier it was 4.1233%');
   });
 });

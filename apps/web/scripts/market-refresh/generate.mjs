@@ -70,8 +70,8 @@ import { fileURLToPath } from 'node:url';
 import { isDirectInvocation } from './lib/invocation.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { readArchiveRows, runDayIndex } from './lib/archive.mjs';
-import { edgeTemplate, groupStatus, groupSummary } from './lib/group-summaries.mjs';
-import { scoredEdgeKey, stateReadEdgeKey } from './lib/line-reading.mjs';
+import { signalSentence, stateReadSentence } from './lib/card-sentences.mjs';
+import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
 import {
@@ -80,7 +80,6 @@ import {
   composeStateDepth,
   STATE_BEAT_ORDER,
 } from './lib/state-lead.mjs';
-import { selectSignalTemplate } from './lib/template-select.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
 import { cycleCoverage } from './lib/coverage.mjs';
 import { readEtfWeekly, weekFlows } from './lib/etf-weekly.mjs';
@@ -160,57 +159,6 @@ function monthEnd(anchor) {
  *  end; weekly signals date to the refresh moment. */
 function signalUpdatedAt(sig) {
   return sig.anchorKind === 'monthly' ? monthEnd(sig.anchor) : computed.computed_at;
-}
-
-/** A sentence for a week in which the ordinary one would be wrong (lib/line-reading.mjs). */
-function edgeSentence(key, id, locale) {
-  const slots = signalSlots(byId[id], locale);
-  if (key === 'exact.average') slots.side = slots.countsSide;
-  return renderTemplate(
-    edgeTemplate(edgeTpl, key, locale),
-    slots,
-    `edge ${key} for ${id} (${locale})`
-  );
-}
-
-function signalSentence(id, locale) {
-  const sig = byId[id];
-  const edge = scoredEdgeKey(sig);
-  if (edge) return edgeSentence(edge, id, locale);
-  const set = signalTpl[id]?.[sig.state];
-  // 2026-10-18 compliance pass: a state with no template used to return null,
-  // and the patch step then silently KEPT last cycle's sentence beside this
-  // cycle's state (and `--check` could not see it). Same rule as a declared
-  // variant missing a locale: stop the generator.
-  if (!set) {
-    throw new Error(
-      `generate: signal ${id} is ${sig.state} but templates/signal-sentences.json has no ` +
-        `${sig.state} entry for it — add the wording ×4 locales before publishing.`
-    );
-  }
-  // 5.301: one STATE can have more than one reason (no usable reading,
-  // the 2026-10-18 suspension). A variant named in `values.variant` selects its
-  // own wording, and a variant missing a locale now THROWS instead of falling
-  // back to the default sentence (lib/template-select.mjs).
-  const variant = sig.values?.variant;
-  const context = `signal ${id} (${sig.state}${variant ? `/${variant}` : ''}, ${locale})`;
-  const template = selectSignalTemplate(set, variant, locale, context);
-  return renderTemplate(template, signalSlots(sig, locale), context);
-}
-
-/** A condition row on /market/backdrop: the signal sentence without its score
- *  clause, because a state view carries no score (MM-2). */
-function stateRead(id, locale) {
-  const edge = stateReadEdgeKey(byId[id]);
-  if (edge) return edgeSentence(edge, id, locale);
-  const context = `state read ${id} (${byId[id].state}, ${locale})`;
-  const template = selectSignalTemplate(
-    stateTpl.read[id]?.[byId[id].state],
-    undefined,
-    locale,
-    context
-  );
-  return renderTemplate(template, signalSlots(byId[id], locale), context);
 }
 
 // ── plain (grandmother) summary ─────────────────────────────────────────────
@@ -319,7 +267,7 @@ function generate() {
       out.signalSummaries[s.id] = out.signalSummaries[s.id] ?? {};
       out.signalSummaries[s.id][loc] = applyOverride(
         `signal.${s.id}.${loc}`,
-        signalSentence(s.id, loc)
+        signalSentence(s, loc, { signalTpl, edgeTpl })
       );
     }
     for (const g of Object.keys(computed.group_totals)) {
@@ -335,20 +283,19 @@ function generate() {
     out.stateView[loc] = {
       lead: applyOverride(
         `stateView.lead.${loc}`,
-        composeStateLead(copyCtx, stateTpl, loc, priorById, weekly, (key, id) =>
-          edgeSentence(key, id, loc)
-        )
+        composeStateLead(copyCtx, stateTpl, loc, priorById, weekly)
       ),
       depth: applyOverride(
         `stateView.depth.${loc}`,
-        composeStateDepth(copyCtx, stateTpl, loc, priorById, renderDepth, weekly, (key, id) =>
-          edgeSentence(key, id, loc)
-        )
+        composeStateDepth(copyCtx, stateTpl, loc, priorById, renderDepth, weekly)
       ),
       reads: Object.fromEntries(
         STATE_BEAT_ORDER.map((id) => [
           id,
-          applyOverride(`stateView.read.${id}.${loc}`, stateRead(id, loc)),
+          applyOverride(
+            `stateView.read.${id}.${loc}`,
+            stateReadSentence(byId[id], loc, { stateTpl, edgeTpl })
+          ),
         ])
       ),
     };

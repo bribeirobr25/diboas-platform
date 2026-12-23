@@ -43,8 +43,10 @@ export const GROUP_SIGNALS = {
 export const LOCALE_AND = { en: 'and', 'pt-BR': 'e', es: 'y', de: 'und' };
 
 // Group status chip ← the SAME decision that selects the group summary copy
-// (groupStatus / groupSummary below), so the chip and the sentence can never
-// disagree. UNAVAILABLE (2026-10-19): a group none of whose signals could be
+// (groupStatus / groupSummary below), so the chip and the sentence agree. One
+// known gap, not reachable today (the engine stops when a macro or comparison
+// series is missing): with SOME of a group missing the sentence says so, while
+// the chip still shows the level of the points counted (docs #368, PR T). UNAVAILABLE (2026-10-19): a group none of whose signals could be
 // evaluated was published as WEAK beside a sentence saying "unavailable, not
 // weak" from the 2026-07-11 honesty override until this pass.
 const GROUP_STATUS = {

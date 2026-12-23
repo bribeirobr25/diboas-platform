@@ -21,7 +21,7 @@ import {
   renderWeeklyOpener,
 } from '../../../../scripts/market-refresh/lib/plain-summary.mjs';
 import { renderTemplate } from '../../../../scripts/market-refresh/lib/signal-slots.mjs';
-import { BANDS, ETF01_WEIGHT } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
+import { ETF01_WEIGHT } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
 import { MARKET_VIEWS, MM2_SCORE_FRAGMENT } from '../viewRegistry';
 import { umbrellaCardModel } from '../umbrellaModel';
 import BASELINE from './fixtures/plainVoiceBaseline.json';
@@ -234,8 +234,6 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
   const BAND_WORD =
     /hostil|feindlich|defensiv|neutral|constructiv|construtiv|konstruktiv|favorable|favorável|günstig/i;
   const bitcoin = MARKET_VIEWS.bitcoin;
-  const byScore = [...BANDS].sort((x, y) => x.min - y.min).map((band) => band.code);
-  const [LOWEST, HIGHEST] = [byScore[0], byScore.at(-1)];
 
   it('should exercise every opener', () => {
     expect([...new Set(OPENERS.flat())].sort()).toEqual([...OPENER_KEYS].sort());
@@ -248,9 +246,6 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
     for (const regimeCode of REGIMES) {
       for (let rotation = 0; rotation < 3; rotation += 1) {
         for (const [i, keys] of OPENERS.entries()) {
-          // No reading can come up into the lowest band, or down into the highest.
-          if (regimeCode === LOWEST && keys.some((k) => /[bB]andUp$/.test(k))) continue;
-          if (regimeCode === HIGHEST && keys.some((k) => /[bB]andDown$/.test(k))) continue;
           const parts = keys.map((key) => ({ key, slots: { score: 5, prior: 4, points: 2 } }));
           const opener = renderWeeklyOpener(parts, openers, locale, 14);
           expect(opener).not.toMatch(BAND_WORD);
@@ -343,7 +338,9 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
     const SCORE_WORD =
       /(?<!\p{L})(?:scores?|points?(?! the same way)|notas?|pontos?|pontuaç(?:ão|ões)|puntuaci(?:ón|ones)|puntaje|calificación|puntos?|Wert|Wertung|Punkte?n?|Punktzahl|Punktestand)(?!\p{L})/iu;
     const strings = ALL.filter((s) =>
-      /^(?:(?:state-beats|market-backdrop)\.json:|edge-sentences\.json:.*\.state$)/.test(s.key)
+      /^(?:(?:state-beats|market-backdrop)\.json:|edge-sentences\.json:sentences\.(?:.*\.state|missing\.macro(?:\.some)?)$)/.test(
+        s.key
+      )
     );
     expect(strings.filter((s) => s.key.includes(':read.'))).toHaveLength(24);
     for (const s of strings) expect(s.text, label(s)).not.toMatch(SCORE_WORD);

@@ -37,7 +37,9 @@ import {
   composeMixed,
   missingMacroSentence,
 } from './group-summaries.mjs';
+import { edgeSentence } from './card-sentences.mjs';
 import { readLine, stateDepthEdgeKey } from './line-reading.mjs';
+import { isWeekApart } from './weekly-opener.mjs';
 
 /** The three macro conditions, in the order the page always reads them. */
 export const STATE_BEAT_ORDER = ['MAC-01', 'MAC-02', 'MAC-03'];
@@ -103,6 +105,20 @@ function averageDidTheMoving(signal, priorSignal) {
 }
 
 /**
+ * Whether the two READINGS are a week apart, not only the two runs: after a late or missing figure
+ * the runs can be 7 days apart and their readings 14 (it happened between the runs of 2026-09-21
+ * and 2026-09-29). M2 is monthly and its sentences name no week.
+ */
+function readingsAreAWeekApart(signal, priorSignal) {
+  if (signal.anchorKind === 'monthly' || !signal.anchor) return true;
+  return isWeekApart(priorSignal?.anchor, signal.anchor);
+}
+
+/** The earlier reading may be called "a week earlier", and the change "this week". */
+const isWeeklyMove = (signal, priorSignal, weekly) =>
+  weekly && readingsAreAWeekApart(signal, priorSignal) && !averageDidTheMoving(signal, priorSignal);
+
+/**
  * Which beat variant a condition gets: moved|hold x Supportive|Restrictive.
  * ACTIVE means supportive for all three macro signals (softer dollar, easing
  * yields, expanding liquidity).
@@ -117,11 +133,7 @@ export function beatKey(signal, priorSignal, weekly = true) {
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
   const supportive = signal.state === 'ACTIVE';
   const moved = hasMoved(signal, priorSignal);
-  const kind = !moved
-    ? 'hold'
-    : weekly && !averageDidTheMoving(signal, priorSignal)
-      ? 'moved'
-      : 'now';
+  const kind = !moved ? 'hold' : isWeeklyMove(signal, priorSignal, weekly) ? 'moved' : 'now';
   return `${kind}${supportive ? 'Supportive' : 'Restrictive'}`;
 }
 
@@ -134,7 +146,7 @@ export function depthKey(signal, priorSignal, weekly = true) {
   // on which side of its average it was, so that side has to be known and visible.
   const priorSideUnclear =
     signal.id === 'MAC-01' && ['exact', 'close'].includes(readLine(priorSignal)?.kind);
-  if (!moved || !weekly || averageDidTheMoving(signal, priorSignal) || priorSideUnclear)
+  if (!moved || !isWeeklyMove(signal, priorSignal, weekly) || priorSideUnclear)
     return supportive ? 'supportive' : 'restrictive';
   return supportive ? 'freshSupportive' : 'freshRestrictive';
 }
@@ -165,15 +177,15 @@ export function stateOpening(ctx, stateTpl, locale) {
 /**
  * lead = opening + one beat per condition, joined by single spaces.
  * A missing signal drops its beat rather than emitting an empty sentence.
- * `renderEdge(key, id)` renders an edge sentence (lib/line-reading.mjs): the cost of money exactly
- * on its average is neither above nor below it.
+ * The cost of money exactly on its average is neither above nor below it, so it gets its edge
+ * sentence from `ctx.edgeTpl` (lib/line-reading.mjs).
  */
-export function composeStateLead(ctx, stateTpl, locale, priorById, weekly = true, renderEdge) {
+export function composeStateLead(ctx, stateTpl, locale, priorById, weekly = true) {
   const beats = STATE_BEAT_ORDER.map((id) => {
     const sig = ctx.byId[id];
     if (!sig) return null;
     if (id === 'MAC-02' && readLine(sig)?.kind === 'exact')
-      return renderEdge('exact.MAC-02.state', id);
+      return edgeSentence(sig, 'exact.MAC-02.state', locale, ctx.edgeTpl);
     const key = beatKey(sig, priorById?.[id], weekly);
     return key ? (stateTpl.beat[id]?.[key]?.[locale] ?? null) : null;
   }).filter(Boolean);
@@ -194,15 +206,14 @@ export function composeStateDepth(
   locale,
   priorById,
   renderDepthSentence,
-  weekly = true,
-  renderEdge
+  weekly = true
 ) {
   return STATE_BEAT_ORDER.map((id) => {
     const sig = ctx.byId[id];
     if (!sig) return null;
     const key = depthKey(sig, priorById?.[id], weekly);
     const edge = key && stateDepthEdgeKey(sig);
-    if (edge) return renderEdge(edge, id);
+    if (edge) return edgeSentence(sig, edge, locale, ctx.edgeTpl);
     const template = key ? stateTpl.depth[id]?.[key]?.[locale] : null;
     if (!template) return null;
     return renderDepthSentence(id, locale, template, priorById?.[id]);
