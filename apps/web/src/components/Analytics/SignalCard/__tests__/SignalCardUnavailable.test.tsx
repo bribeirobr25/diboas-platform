@@ -58,7 +58,7 @@ function group(
       {
         id: 'ETF-01',
         category: 'INSTITUTIONAL_DEMAND',
-        title: 'Positive ETF Flows',
+        title: 'ETF Flows',
         state,
         points_awarded: 0,
         max_points: 2,
