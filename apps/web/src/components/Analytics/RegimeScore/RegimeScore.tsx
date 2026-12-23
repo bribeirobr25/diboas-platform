@@ -47,7 +47,8 @@ export function RegimeScore({ data, ariaLabel, className }: RegimeScoreProps) {
         const start = performance.now();
         const DUR = 1400;
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / DUR);
+          // never below 0: on a slow device the first frame can be older than start (5.1163)
+          const t = Math.max(0, Math.min(1, (now - start) / DUR));
           const e = 1 - Math.pow(1 - t, 3); // easeOutCubic
           setShown(frac * e);
           setNum(Math.round(score * e));

@@ -80,7 +80,8 @@ export function useCountUp<T extends HTMLElement = HTMLSpanElement>({
         const t0 = performance.now();
         setValue(start);
         const tick = (now: number) => {
-          const t = Math.min(1, (now - t0) / duration);
+          // never below 0: on a slow device the first frame can be older than t0 (5.1163)
+          const t = Math.max(0, Math.min(1, (now - t0) / duration));
           const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
           setValue(start + (end - start) * eased);
           if (t < 1) rafId = requestAnimationFrame(tick);

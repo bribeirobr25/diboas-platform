@@ -7,6 +7,7 @@
  *   - Under prefers-reduced-motion the value stays at `end` (no animation)
  *   - `enabled: false` short-circuits before the observer is created
  *   - On first scroll-in the value animates and LANDS exactly on `end`
+ *   - A first frame older than the start shows the start value, never less
  *   - It does not re-run if the element scrolls out and back in (ran guard)
  *
  * @vitest-environment happy-dom
@@ -135,6 +136,23 @@ describe('useCountUp', () => {
     act(() => lastObserver?.fire(true));
     expect(view.result.current.value).toBe(500);
     expect(lastObserver?.disconnect).toHaveBeenCalled();
+  });
+
+  it('should show the start value, never less, when the first frame is older than the start (5.1163)', () => {
+    let frame: FrameRequestCallback = () => {};
+    vi.stubGlobal('performance', { now: () => 1000 });
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      frame = cb;
+      return 1;
+    });
+    const { view } = renderCountUp({ end: 50, start: 10, duration: 1400 });
+    act(() => lastObserver?.fire(true));
+    act(() => frame(200)); // 800 ms before the start
+    expect(view.result.current.value).toBe(10);
+    act(() => frame(1700)); // halfway
+    expect(view.result.current.value).toBeGreaterThan(10);
+    act(() => frame(2400));
+    expect(view.result.current.value).toBe(50);
   });
 
   it('does not re-run when the element scrolls out and back in', () => {
