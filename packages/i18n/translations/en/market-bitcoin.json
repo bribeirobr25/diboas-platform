@@ -7,5 +7,8 @@
   },
   "hero": {
     "subtitle": "A calm read on Bitcoin, without the noise."
+  },
+  "dashboard": {
+    "dataSource": "The scores on this page are calculated by diBoaS Analytics."
   }
 }

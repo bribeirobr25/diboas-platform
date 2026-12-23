@@ -61,6 +61,18 @@ describe('/market inline fallbacks equal the approved en copy', () => {
     }
   });
 
+  // The shell serves two views, so its fallbacks are the shared texts; a view's own text comes
+  // first. These are the only fallbacks a view replaces: each is pinned in its own catalogue test.
+  it.each([
+    ['market-bitcoin', ['dashboard.dataSource', 'hero.subtitle', 'seo.description']],
+    ['market-backdrop', ['hero.kicker', 'hero.subtitle', 'seo.description']],
+  ])('should know which shared fallbacks %s replaces with its own text', (ns, expected) => {
+    const own = en(ns);
+    const calls = inlineFallbacks(readFileSync(join(VIEWS, 'MarketViewShell.tsx'), 'utf8'));
+    const replaced = calls.filter((c) => c.key in own && own[c.key] !== c.fallback);
+    expect([...new Set(replaced.map((c) => c.key))].sort()).toEqual(expected);
+  });
+
   it('should extract a call split across lines', () => {
     const src = "t(\n  'a.b',\n  'It\\'s here'\n)";
     expect(inlineFallbacks(src)).toEqual([{ key: 'a.b', fallback: "It's here" }]);

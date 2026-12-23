@@ -59,6 +59,23 @@
     "coverageNote": "Menos indicadores de lo habitual: hemos pausado el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos. Sus {points} puntos no cuentan, y la puntuación se sigue leyendo sobre {max}. Si la puntuación cambia por esto, es un cambio en nuestros datos, no un movimiento del mercado.",
     "chartCoverageNote": "Desde el {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que está pausado. Un cambio en ese punto puede mezclar dos cosas: la salida de sus puntos y los movimientos de los demás indicadores.",
     "chartPauseNote": "Del {since} al {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que estaba pausado. Un cambio en cualquiera de los dos extremos puede mezclar dos cosas: la salida o el regreso de ese indicador y los movimientos de los demás.",
+    "chartGapNote": "{dates} no tuvimos lectura del indicador de flujos de los fondos, así que no entra en la puntuación.",
+    "chartGapMovesNote": "Los cambios de la puntuación cerca de esta falta de datos ({dates}) pueden venir de ella, y no solo de los demás indicadores.",
+    "etfWeek": {
+      "title": "Dinero que entra y sale de los grandes fondos de Bitcoin, día a día: {range}",
+      "amount": "{value} millones de dólares",
+      "amountOne": "{value} millón de dólares",
+      "totalOut": "En la semana salieron {amount} más de los que entraron.",
+      "totalIn": "En la semana entraron {amount} más de los que salieron.",
+      "totalEven": "En la semana entró más o menos lo mismo que salió.",
+      "day": "Día",
+      "moreOut": "Salió más",
+      "moreIn": "Entró más",
+      "difference": "Diferencia, en millones de dólares",
+      "shortWeek": "La bolsa de EE. UU. estuvo cerrada {days}, así que esa semana tuvo {count} días de negociación.",
+      "source": "Fuente: {provider}.",
+      "sourceEstimates": "Fuente: {provider}. Son estimaciones del proveedor, no cifras publicadas por los fondos."
+    },
     "dataSource": "Todos los datos provienen de diBoaS Analytics."
   },
   "cta": {
