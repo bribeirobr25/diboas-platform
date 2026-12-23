@@ -237,6 +237,8 @@ describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) =
           expect(flat(found[i].textContent), id).toContain(
             flat(word(locale, file, `examples.${k}`))
           );
+        // "R$" and its amount stay on one line.
+        expect(found[i].textContent, id).not.toMatch(/[$€] \d|\d €/);
       }
       cleanup();
     }

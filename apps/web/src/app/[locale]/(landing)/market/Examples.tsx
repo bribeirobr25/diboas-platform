@@ -5,12 +5,18 @@
 import type { MarketTranslate } from '@/lib/market/presentationState';
 import styles from './page.module.css';
 
+/** A currency sign and its amount never part at the end of a line. */
+const keepMoneyWhole = (text: string) =>
+  text.replace(/([$€]) (?=\d)/g, '$1\u00A0').replace(/(\d) (?=€)/g, '$1\u00A0');
+
 /** An approved text separates its paragraphs with an empty line. */
 const Paragraphs = ({ text }: { text: string }) => (
   <>
-    {text.split('\n\n').map((p) => (
-      <p key={p}>{p}</p>
-    ))}
+    {keepMoneyWhole(text)
+      .split('\n\n')
+      .map((p) => (
+        <p key={p}>{p}</p>
+      ))}
   </>
 );
 

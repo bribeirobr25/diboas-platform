@@ -313,12 +313,11 @@
 .example p {
   margin: var(--spacing-sm) 0 0;
 }
-.conditionBody .example,
+div.example,
 .example .exampleTitle:not(:first-child) {
   margin-top: var(--spacing-md);
 }
 .exampleTitle {
-  display: inline;
   margin: 0;
   font-family: inherit;
   font-size: var(--font-size-md);
@@ -326,10 +325,11 @@
   line-height: var(--line-height-text);
   color: var(--editorial-ink);
 }
-.exampleTitle:is(h4) {
-  display: block;
-}
 .exampleToggle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  list-style: none;
   cursor: pointer;
   padding: var(--spacing-xs) 0;
 }
@@ -386,10 +386,12 @@ details[open] > summary .chevron {
   align-items: center;
   gap: var(--spacing-sm);
 }
-.memoToggle::-webkit-details-marker {
+.memoToggle::-webkit-details-marker,
+.exampleToggle::-webkit-details-marker {
   display: none;
 }
-.memoToggle::after {
+.memoToggle::after,
+.exampleToggle::after {
   content: '';
   width: 0.5em;
   height: 0.5em;
@@ -398,7 +400,8 @@ details[open] > summary .chevron {
   transform: rotate(45deg);
   transition: transform 0.2s ease;
 }
-details[open] > .memoToggle::after {
+details[open] > .memoToggle::after,
+details[open] > .exampleToggle::after {
   transform: rotate(-135deg);
 }
 .memoToggle:focus-visible {
@@ -406,7 +409,8 @@ details[open] > .memoToggle::after {
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .memoToggle::after {
+  .memoToggle::after,
+  .exampleToggle::after {
     transition: none;
   }
 }
