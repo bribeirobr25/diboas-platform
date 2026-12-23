@@ -39,6 +39,7 @@ import {
 } from './group-summaries.mjs';
 import { edgeSentence } from './card-sentences.mjs';
 import { isYearInWords, num, readLine, stateDepthEdgeKey } from './line-reading.mjs';
+import { gapAbsOf } from './signal-slots.mjs';
 import { isWeekApart } from './weekly-opener.mjs';
 
 /** The three macro conditions, in the order the page always reads them. */
@@ -139,14 +140,22 @@ export function beatKey(signal, priorSignal, weekly = true) {
 }
 
 /**
- * The earlier rate would print like today's, or like today's average, though it was on the other
- * side: quoting it beside "has crossed" would show a move the digits deny.
+ * The earlier figure would print like today's: quoting it as "a week earlier" would show a move the
+ * digits deny. For the cost of money also like today's average, though it was on the other side; for
+ * the dollar it is the gap that is quoted, so the same gap on the same side.
  */
-function priorRateLooksTheSame(signal, priorSignal) {
-  if (signal.id !== 'MAC-02') return false;
+function earlierLooksTheSame(signal, priorSignal) {
   const shown = (v) => num(v, 'en-US', 2);
-  const before = shown(priorSignal.values?.close);
-  return before === shown(signal.values?.close) || before === shown(signal.values?.ema20);
+  const [now, before] = [signal.values, priorSignal.values];
+  if (signal.id === 'MAC-02')
+    return [now?.close, now?.ema20].map(shown).includes(shown(before?.close));
+  if (signal.id !== 'MAC-01') return false;
+  const side = readLine(signal)?.side;
+  return (
+    side != null &&
+    side === readLine(priorSignal)?.side &&
+    shown(gapAbsOf(now)) === shown(gapAbsOf(before))
+  );
 }
 
 /** Depth variant: the condition that moved gets the 'fresh' framing. */
@@ -164,7 +173,7 @@ export function depthKey(signal, priorSignal, weekly = true) {
     !moved ||
     !isWeeklyMove(signal, priorSignal, weekly) ||
     priorSideUnclear ||
-    priorRateLooksTheSame(signal, priorSignal)
+    earlierLooksTheSame(signal, priorSignal)
   )
     return supportive ? 'supportive' : 'restrictive';
   return supportive ? 'freshSupportive' : 'freshRestrictive';

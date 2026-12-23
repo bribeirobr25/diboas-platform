@@ -57,15 +57,15 @@ const NEAR_FIFTY = {
 /** Keyed by the side the PRICE is on, so the average is on the other one. */
 const NEAR_AVERAGE = {
   above: {
-    en: 'only just lower',
+    en: 'very slightly lower',
     'pt-BR': 'só um pouquinho menor',
-    es: 'apenas menor',
+    es: 'muy ligeramente menor',
     de: 'nur ganz knapp darunter',
   },
   below: {
-    en: 'only just higher',
+    en: 'very slightly higher',
     'pt-BR': 'só um pouquinho maior',
-    es: 'apenas mayor',
+    es: 'muy ligeramente mayor',
     de: 'nur ganz knapp darüber',
   },
 };
@@ -79,8 +79,8 @@ const YEAR_LARGER = {
   near: {
     en: 'very slightly larger',
     'pt-BR': 'só um pouquinho maior',
-    es: 'apenas mayor',
-    de: 'nur ganz knapp höher',
+    es: 'muy ligeramente mayor',
+    de: 'nur minimal höher',
   },
 };
 const YEAR_CHANGE = {
@@ -244,7 +244,7 @@ export function gapDigits(gap) {
   return 1;
 }
 
-function gapAbsOf(v) {
+export function gapAbsOf(v) {
   if (v?.gapPct != null) return Math.abs(v.gapPct);
   if (v?.close != null && v?.ema20) return Math.abs(((v.close - v.ema20) / v.ema20) * 100);
   return null;

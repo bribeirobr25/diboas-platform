@@ -72,6 +72,11 @@ describe('beats and depth when the previous run is not a week back', () => {
     ['today has a date that is none', { ...active, anchor: 'soon' }, wasInactive],
     ['the earlier one has no date', active, { ...wasInactive, anchor: undefined }],
     ['the earlier one has a date that is none', active, { ...wasInactive, anchor: '' }],
+    [
+      'the earlier one is no real day',
+      { ...active, anchor: '2026-03-09' },
+      { ...wasInactive, anchor: '2026-02-30' },
+    ],
     ['neither has one', { state: 'ACTIVE' }, { state: 'INACTIVE' }],
     ['the readings are 14 days apart', active, { ...wasInactive, anchor: '2026-10-02' }],
   ])('should name no week when %s, though the runs are a week apart', (_, today, earlier) => {

@@ -499,8 +499,8 @@ describe('two decimals at most, then words', () => {
       {
         en: 'is very slightly larger than a year ago',
         'pt-BR': 'está só um pouquinho maior do que 12 meses atrás',
-        es: 'es apenas mayor que hace un año',
-        de: 'liegt im Jahresvergleich nur ganz knapp höher',
+        es: 'es muy ligeramente mayor que hace un año',
+        de: 'liegt im Jahresvergleich nur minimal höher',
       },
       [row, read]
     );
@@ -541,21 +541,37 @@ describe('two decimals at most, then words', () => {
     expect(detail(money(5.9, 0), 'en')).toContain('unchanged in the month');
   });
 
+  it("should not quote last week's dollar gap when it prints like today's on the same side", () => {
+    // The strength turned, not the side: 0.301% and 0.304% below both print as 0.30%.
+    const now = dated(priced('MAC-01', 'INACTIVE', 121.6328, 122, { rsi: 50.4 }));
+    const then = (close: number) => earlier(priced('MAC-01', 'ACTIVE', close, 122, { rsi: 49 }));
+    expect(detail(now, 'en', then(121.629))).not.toContain('earlier');
+    expect(detail(now, 'en', then(121.5))).toContain('a week earlier it was 0.41% below it');
+    const above = earlier(priced('MAC-01', 'INACTIVE', 122.3672, 122, { rsi: 61 }));
+    const soft = dated(priced('MAC-01', 'ACTIVE', 121.6328, 122, { rsi: 41 }));
+    expect(detail(soft, 'en', above)).toContain('a week earlier it was 0.30% above it');
+  });
+
   it("should not print the dollar's average as its price when they differ", () => {
     const flat = (close: number) => priced('MAC-01', 'INACTIVE', close, 122.2, { rsi: 61 });
     inAll(
       flat(122.2001),
       {
-        en: 'average is only just lower and its strength',
+        en: 'average is very slightly lower and its strength',
         'pt-BR': 'semanas é só um pouquinho menor e o medidor',
-        es: 'semanas es apenas menor y su indicador',
+        es: 'semanas es muy ligeramente menor y su indicador',
         de: 'Durchschnitt liegt nur ganz knapp darunter und sein',
       },
       [row, read]
     );
     inAll(
       flat(122.1999),
-      { en: 'only just higher', 'pt-BR': 'pouquinho maior', es: 'apenas mayor', de: 'darüber' },
+      {
+        en: 'very slightly higher',
+        'pt-BR': 'pouquinho maior',
+        es: 'muy ligeramente mayor',
+        de: 'darüber',
+      },
       [row, read]
     );
     expect(row(flat(122.2), 'en')).toContain('is at 122.20; its 20-week average is 122.20 and');
@@ -589,6 +605,10 @@ describe('two decimals at most, then words', () => {
             const at = `${id} ${state} ${d} ${l}: ${text}`;
             expect(text, at).not.toMatch(l === 'en' ? /\.\d{3}/ : /,\d{3}/);
             expect(text, at).not.toMatch(/(?<![\d.,])-?0(?:[.,]0+)?%/);
+            // Below: the ratio beside its average, and the month's change in M2.
+            const [, a, b] = /([\d.,]+)[^\d]+20[^\d]+([\d.,]+)\./.exec(text) ?? [];
+            if (id.startsWith('REL-0') && a && d) expect(a, at).not.toBe(b);
+            if (d) expect(text, at).not.toMatch(/(?<![\d.,])-?0 (?:billion|bilh|mil mill|Mrd)/);
             seen += 1;
           }
         }
