@@ -58,7 +58,7 @@ export interface Signal {
   max_points: number;
   summary: string;
   /** The same reading with no score clause, for state views (MM-2). Macro signals only. */
-  state_view?: { read: string };
+  state_view?: { read: string; figure?: string | null };
   last_updated_at: string;
 }
 
@@ -88,8 +88,23 @@ export interface SignalGroup {
    * which is what /market/backdrop renders; the scored views ignore it.
    * Generated weekly and guarded by `generate.mjs --check` (5.140 + 5.141).
    */
-  state_view?: { lead: string; depth: string };
+  state_view?: { lead: string; depth: string; story?: WeekStory };
   signals?: Signal[];
+}
+
+/**
+ * The week told as a story (docs #368, PR L), written by `generate.mjs` per language. An edition
+ * from before it has none, and the pages then show that edition's summary.
+ */
+export interface WeekStory {
+  /** The paragraphs of "What happened". */
+  happened: string[];
+  /** "What we are watching", or null when there is nothing to name. */
+  watching: string | null;
+  /** The same story in card size, for the overview. */
+  card: string[];
+  /** Bitcoin only: the Friday (`YYYY-MM-DD`) of the weekly price, null when none is told. */
+  price_day?: string | null;
 }
 
 export interface RegimeSummary {
@@ -103,6 +118,7 @@ export interface RegimeSummary {
    * doc 13 §23 drift-log.
    */
   plain?: string;
+  story?: WeekStory;
   confidence_level: ConfidenceLevel;
   mixed_signals: boolean;
   key_supportive_factors: string[];

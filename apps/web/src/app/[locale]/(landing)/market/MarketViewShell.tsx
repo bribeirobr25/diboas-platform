@@ -24,7 +24,7 @@ import { PageI18nProvider } from '@/components/Providers';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
-import { MarketHeroCanvas, MarketCtaBand, MarketInteractionTracker } from '@/components/Market';
+import { MarketCtaBand, MarketInteractionTracker } from '@/components/Market';
 import { MARKET_EVENTS } from '@/lib/market/constants';
 import { Container } from '@/components/UI/Container';
 import {
@@ -56,6 +56,8 @@ import { marketArticleSchema } from '@/lib/market/structuredData';
 import { viewPath, type MarketViewDef } from '@/lib/market/viewRegistry';
 import { MarketViewSwitcher } from './MarketViewSwitcher';
 import { StateViewSections } from './StateViewSections';
+import { MarketHero } from './MarketHero';
+import { TextSection } from './TextSection';
 import styles from './page.module.css';
 
 import {
@@ -64,6 +66,9 @@ import {
   historicalMonthLabels,
   regimeLabelMap,
   lowConfidenceReason,
+  editionDate,
+  groupsInReadingOrder,
+  outageKind,
 } from '@/lib/market/presentationState';
 import { etfWeekChartModel } from '@/lib/market/etfWeekChart';
 import { historyChartMax } from '@/lib/market/historyAxis';
@@ -146,11 +151,10 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
     path,
   });
 
-  const heroKicker = t('hero.kicker', 'Bitcoin macro environment score');
   const heroTitle = t('hero.title', 'Adelaide Market');
   const heroSubtitle = t(
     'hero.subtitle',
-    'A calm read on the financial markets, without the noise.'
+    'A conversation about what happened in the markets, what we are watching this week, and how understanding all of it can help you reach your goals.'
   );
 
   const confidenceLabels = {
@@ -282,6 +286,13 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
       })
     : null;
   const productDisclaimer = initialData.productDisclaimer;
+  const outage = outageKind(view.grammar, {
+    hasRegime: Boolean(regime),
+    signalGroups: signals?.signal_groups,
+  });
+  // An edition from before the story shows its summary under the same heading.
+  const story = regime?.summary.story;
+  const priceDate = editionDate(story?.price_day ?? undefined, locale);
 
   return (
     <PageI18nProvider pageMessages={pageMessages}>
@@ -294,40 +305,12 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           every section renders on the server from `initialData`, read by the server
           fetchers in `mock-client.server.ts`. */}
       <div className={`main-page-wrapper ${styles.editorial}`}>
-        {/* Editorial masthead hero (replicates 02-editorial-motion). A
-              decorative teal particle canvas + grain sit behind the real,
-              SSR-rendered masthead / h1 / standfirst (LCP + SEO unaffected). */}
-        <section className={styles.hero} id="market-top">
-          <MarketHeroCanvas />
-          <div className={styles.grain} aria-hidden="true" />
-          <Container size="md">
-            <div className={styles.heroInner}>
-              <div className={styles.masthead}>
-                <span className={styles.eyebrow}>{heroKicker}</span>
-                {(() => {
-                  const d = regime?.last_updated_at ? new Date(regime.last_updated_at) : null;
-                  return d && !Number.isNaN(d.getTime()) ? (
-                    <span className={styles.heroDate}>
-                      {d.toLocaleDateString(locale, {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                        // UTC, like the chart's dates: the run day must not move
-                        // with the server's timezone (5.631).
-                        timeZone: 'UTC',
-                      })}
-                    </span>
-                  ) : null;
-                })()}
-              </div>
-              <h1 className={styles.heroTitle} id="hero-market-title">
-                {heroTitle.split(' ').slice(0, -1).join(' ')}{' '}
-                <em className={styles.heroTitleAccent}>{heroTitle.split(' ').slice(-1)}</em>
-              </h1>
-              <p className={styles.standfirst}>{heroSubtitle}</p>
-            </div>
-          </Container>
-        </section>
+        <MarketHero
+          title={heroTitle}
+          line={heroSubtitle}
+          updatedAt={regime?.last_updated_at}
+          locale={locale}
+        />
 
         {/* View switcher (D-M2-6): renders null until the registry exposes a
               second destination — invisible in M2 by design. */}
@@ -337,19 +320,18 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
           navLabel={pageMessages['market.umbrella.switcherAriaLabel'] ?? 'Market views'}
         />
 
-        {/* Outage banner (B-2, robustness / Principle-7 fix): when the core
-              reading is null the page body silently collapsed; now it says so
-              honestly instead. Fires only on a genuine null feed — the normal
-              per-source DELAYED/UNAVAILABLE states stay handled by the freshness
+        {/* Outage banner (B-2, robustness / Principle-7 fix): without the data the page is made of
+              it says so instead of collapsing in silence. Which data that is depends on the page
+              (`outageKind`). The per-source DELAYED/UNAVAILABLE states stay with the freshness
               badges, so this never noises on ordinary lag. */}
-        {!regime ? (
+        {outage === 'full' ? (
           <Container size="md">
             <div className={styles.outageBanner} role="status">
               <strong>{fallbackMessages.outageTitle}</strong>
               <span>{fallbackMessages.outageBody}</span>
             </div>
           </Container>
-        ) : !signals ? (
+        ) : outage === 'partial' ? (
           <Container size="md">
             <div className={styles.outageBanner} role="status">
               <strong>{fallbackMessages.partialOutageTitle}</strong>
@@ -366,73 +348,79 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
               enableReporting
               context={{ page: 'market', section: 'regime', view: view.slug }}
             >
-              <section className={styles.scoreSec}>
-                <div className={styles.scoreGrid}>
-                  <div className={styles.gaugeWrap}>
-                    <RegimeScore
-                      // 5.390: a client component receives only the fields its
-                      // props declare. Passing the whole loaded JSON serialised
-                      // its internal `_comment` / `_translation_status` notes
-                      // into every page's payload.
-                      data={{
-                        score: regime.score,
-                        max_score: regime.max_score,
-                        regime_code: regime.regime_code,
-                      }}
-                      ariaLabel={t('dashboard.scoreAriaLabel', 'Current macro environment score')}
+              <TextSection
+                step="happened"
+                title={t('steps.happened', 'What happened')}
+                paragraphs={story?.happened ?? [regime.summary.plain]}
+              />
+              {/* The score is never behind a fold and never before the story (gate MARKET-ORDER-1). */}
+              <TextSection step="reading" title={t('steps.reading', 'Our reading')}>
+                <div className={styles.gaugeWrap}>
+                  <RegimeScore
+                    // 5.390: a client component receives only the fields its
+                    // props declare. Passing the whole loaded JSON serialised
+                    // its internal `_comment` / `_translation_status` notes
+                    // into every page's payload.
+                    data={{
+                      score: regime.score,
+                      max_score: regime.max_score,
+                      regime_code: regime.regime_code,
+                    }}
+                    ariaLabel={t('dashboard.scoreAriaLabel', 'Current macro environment score')}
+                  />
+                  <div className={styles.pills}>
+                    <RegimeLabel data={regime} labels={regimeLabels} />
+                    <ConfidenceBadge
+                      // 5.173 rider: the badge and the panel below it are ONE
+                      // concept (doc-07 §21.1) — 5.131 exists because they
+                      // disagreed once already. `summary.confidence_level` is
+                      // the BUILD-time twin, frozen at `computed_at`; once the
+                      // panel re-evaluates freshness at read time, reading the
+                      // frozen field here would reinstate 5.131 in the opposite
+                      // direction: a HIGH badge above two DELAYED sources.
+                      // Take the live value, and fall back to the frozen one
+                      // only when the panel itself failed to load.
+                      level={dataStatus?.overall_confidence ?? regime.summary.confidence_level}
+                      labels={confidenceLabels}
                     />
-                    <div className={styles.pills}>
-                      <RegimeLabel data={regime} labels={regimeLabels} />
-                      <ConfidenceBadge
-                        // 5.173 rider: the badge and the panel below it are ONE
-                        // concept (doc-07 §21.1) — 5.131 exists because they
-                        // disagreed once already. `summary.confidence_level` is
-                        // the BUILD-time twin, frozen at `computed_at`; once the
-                        // panel re-evaluates freshness at read time, reading the
-                        // frozen field here would reinstate 5.131 in the opposite
-                        // direction: a HIGH badge above two DELAYED sources.
-                        // Take the live value, and fall back to the frozen one
-                        // only when the panel itself failed to load.
-                        level={dataStatus?.overall_confidence ?? regime.summary.confidence_level}
-                        labels={confidenceLabels}
-                      />
-                    </div>
-                    {lowReason ? (
-                      <p className={styles.confidenceReason} data-market-low-reason>
-                        <strong>{lowReason.lead}</strong> {lowReason.sentences.join(' ')}
-                      </p>
-                    ) : null}
-                  </div>
-                  <div className={styles.scoreCopy}>
-                    {regime.summary.plain ? (
-                      <CalmSummary data={regime.summary} length="plain" />
-                    ) : null}
-                    {coverageNote ? (
-                      <p className={styles.coverageNote} data-market-coverage-note>
-                        {coverageNote}
-                      </p>
-                    ) : null}
                   </div>
                 </div>
-                {/* View-voice wave (2026-08-14, founder feedback): the plain
-                      grandmother lead above stays the visible voice; the full
-                      analyst memo collapses behind a native <details> (server-
-                      rendered, keyboard/screen-reader native, no JS needed).
-                      The memo text itself is UNCHANGED — progressive disclosure,
-                      not deletion. */}
-                <details
-                  className={styles.scoreDetail}
-                  data-market-event={MARKET_EVENTS.MEMO_OPENED}
-                >
-                  <summary className={styles.memoToggle}>
-                    {t('dashboard.memoToggle', 'Read the full weekly memo')}
-                  </summary>
-                  {/* No className: the measure belongs to CalmSummary (52ch).
-                        A page-level override here is what produced ~100
-                        characters per line (5.373). */}
-                  <CalmSummary data={regime.summary} length="detailed" />
-                </details>
-              </section>
+                {lowReason ? (
+                  <p className={styles.confidenceReason} data-market-low-reason>
+                    <strong>{lowReason.lead}</strong> {lowReason.sentences.join(' ')}
+                  </p>
+                ) : null}
+                {coverageNote ? (
+                  <p className={styles.coverageNote} data-market-coverage-note>
+                    {coverageNote}
+                  </p>
+                ) : null}
+              </TextSection>
+              <TextSection
+                step="why"
+                title={t('steps.why', 'Why it matters')}
+                paragraphs={[
+                  t(
+                    'why',
+                    "Bitcoin's price can change a lot in a few days, and the price alone does not tell you much about what is going on around it. So every week we look at four things: Bitcoin's own trend, money conditions, the money going into and out of the big funds, and how Bitcoin compares with gold and the Nasdaq stock index, along with how that index is doing. That gives you context. It says nothing about where the price goes next."
+                  ),
+                ]}
+              />
+              <TextSection
+                step="watching"
+                title={t('steps.watching', 'What we are watching')}
+                paragraphs={[story?.watching]}
+              />
+              <TextSection
+                step="life"
+                title={t('steps.life', 'What it has to do with your life')}
+                paragraphs={[
+                  t(
+                    'life',
+                    'Think of something you want by a certain date: a trip, a course, a new home. If the money for it is in something whose value changes a lot, like Bitcoin, you cannot know today how much there will be on that day. Our reading cannot tell you either: it describes the conditions now, not your goal and not the future.'
+                  ),
+                ]}
+              />
             </SectionErrorBoundary>
           ) : null}
 
@@ -448,23 +436,33 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
               context={{ page: 'market', section: 'signals', view: view.slug }}
             >
               <section className={styles.section}>
-                {/* The editorial table is flat (no per-card expand), so we show
-                      the section title as the heading rather than the lead, whose
-                      copy references "expand a card". */}
                 <div className={styles.secHead}>
                   <h2 className={styles.h2}>
-                    {t('dashboard.signalsSectionTitle', 'Signal groups')}
+                    {t('dashboard.signalsSectionTitle', 'How we reached this reading')}
                   </h2>
                 </div>
                 {/* The rows render their own disclosure (M3.5); the grid takes no label props
                       (the unused ones were removed in C2-S G1). */}
                 <SignalCardsGrid
-                  groups={signals.signal_groups}
+                  groups={groupsInReadingOrder(signals.signal_groups)}
                   unavailableLabel={freshnessLabels.UNAVAILABLE}
                   signalContent={
                     etfWeek ? { 'ETF-01': <EtfWeekChart chart={etfWeek} /> } : undefined
                   }
                 />
+                {/* The analyst memo, unchanged, behind a native <details> (no JS needed). Its measure
+                      belongs to CalmSummary (52ch): no className here (5.373). */}
+                {regime ? (
+                  <details
+                    className={styles.memoFold}
+                    data-market-event={MARKET_EVENTS.MEMO_OPENED}
+                  >
+                    <summary className={styles.memoToggle}>
+                      {t('dashboard.memoToggle', 'Read the full weekly memo')}
+                    </summary>
+                    <CalmSummary data={regime.summary} length="detailed" />
+                  </details>
+                ) : null}
               </section>
             </SectionErrorBoundary>
           ) : null}
@@ -481,15 +479,13 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
             >
               <section className={styles.section}>
                 <div className={styles.secHead}>
-                  <span className={styles.eyebrow}>
-                    {t('dashboard.historicalTitle', 'Score over time')}
-                  </span>
-                  <h2 className={styles.h2}>
+                  <h2 className={styles.h2}>{t('dashboard.historicalTitle', 'Score over time')}</h2>
+                  <p className={styles.secLead}>
                     {t(
                       'dashboard.historicalLead',
                       'How the score has moved, week by week, since we started publishing this reading.'
                     )}
-                  </h2>
+                  </p>
                 </div>
                 <HistoricalRegimeChart
                   data={{ snapshots: historical.snapshots }}
@@ -529,15 +525,13 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
             >
               <section className={styles.section}>
                 <div className={styles.secHead}>
-                  <span className={styles.eyebrow}>
-                    {t('dashboard.dataStatusTitle', 'Data sources')}
-                  </span>
-                  <h2 className={styles.h2}>
+                  <h2 className={styles.h2}>{t('dashboard.dataStatusTitle', 'Data sources')}</h2>
+                  <p className={styles.secLead}>
                     {t(
                       'dashboard.dataStatusLead',
                       'How up to date each of our data sources is right now.'
                     )}
-                  </h2>
+                  </p>
                 </div>
                 <ul className={styles.srcPills}>
                   {(view.grammar === 'state'
@@ -558,20 +552,27 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                     </li>
                   ))}
                 </ul>
+                {view.grammar === 'scored' && priceDate ? (
+                  <p className={styles.priceSource}>
+                    {t(
+                      'dashboard.priceSource',
+                      "Bitcoin's weekly price: Coin Metrics reference price in US dollars, Friday, {fridayDate}"
+                    ).replace('{fridayDate}', priceDate)}
+                  </p>
+                ) : null}
               </section>
             </SectionErrorBoundary>
           ) : null}
         </Container>
 
-        {/* Closing band — weekly cadence + open the App + share (Phase 5; P19 B2). */}
+        {/* The invitation to Practice, after everything about the market, and share. */}
         <MarketInteractionTracker key={view.slug} view={view.slug} />
         <MarketCtaBand
           locale={locale}
-          cadence={t('cta.cadence', 'Updated weekly')}
-          headline={t('cta.headline', 'A calm read, every week.')}
+          headline={t('cta.headline', 'What do you want to achieve?')}
           body={t(
             'cta.body',
-            'Adelaide Market is free and refreshed every week. To try a plan of your own, open the App: it runs on play money.'
+            'Try giving your money a goal in Practice, our App. It runs on play money, so no real money moves.'
           )}
           shareLabel={t('cta.share', 'Share')}
           shareCopied={t('cta.shareCopied', 'Link copied')}

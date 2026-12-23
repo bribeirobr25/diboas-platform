@@ -88,7 +88,7 @@ describe('PLAIN-VOICE-1 · what a rewording may not change', () => {
 
   it('should cover exactly the pinned strings, so none is added or lost unseen', () => {
     expect(TEMPLATES.length).toBeGreaterThan(500);
-    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(39);
+    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(56);
     expect([...new Set(ALL.map((s) => s.key))].sort()).toEqual(Object.keys(strings).sort());
     for (const key of Object.keys(strings)) {
       expect(ALL.filter((s) => s.key === key).map((s) => s.locale)).toEqual([...LOCALES]);
@@ -125,6 +125,21 @@ describe('PLAIN-VOICE-1 · what a signal does to the score', () => {
       const [id, state] = s.key.split(':')[1].split('.');
       const expected = state === 'ACTIVE' ? [WEIGHT_TWO.includes(id) ? 2 : 1] : [];
       expect(scoreEffects(s.text, s.locale), label(s)).toEqual(expected);
+    }
+  });
+
+  it('should name the signal weight when a measure begins or stops adding points', () => {
+    const changes = TEMPLATES.filter((s) => s.key.startsWith('week-story.json:points.'));
+    expect(changes.length).toBe(24 * LOCALES.length); // 11 measures, both ways, and the short pair
+    for (const s of changes) {
+      const id = s.key.split('.')[2];
+      const weight = WEIGHT_TWO.includes(id) ? 2 : 1;
+      const named = scoreEffects(s.text, s.locale);
+      expect(
+        named.filter((n) => n !== weight),
+        label(s)
+      ).toEqual([]);
+      if (weight === 2) expect(named, label(s)).toEqual([2]);
     }
   });
 });
@@ -279,7 +294,7 @@ describe('PLAIN-VOICE-1 · the calm summary, composed', () => {
                 // The card of a week whose reading went missing or came back shows two sentences.
                 ...(keys[0]?.startsWith('reading') && { coverage: { reading_gap: {} } }),
               },
-            } as never).plainLine!;
+            } as never).lines.join(' ');
             expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(
               25
             );

@@ -735,6 +735,31 @@ function assertEtfPublished(modes, days) {
       fail(`${locale} announces a pause, a return or a gap: ${plain}`);
   }
 
+  // The story (docs #368): whole sentences, its own data change named, never told as a market move.
+  const change = starts ? 'pause' : returns ? 'return' : missing ? 'gap' : back ? 'back' : null;
+  const story = template('week-story.json');
+  const macro = signals.groups.find((g) => g.id === 'macro_environment').state_view;
+  for (const locale of ['en', 'pt-BR', 'es', 'de']) {
+    const { happened, card, watching } = regime.summary[locale].story;
+    const conditions = macro.story[locale];
+    const told = [...happened, ...card, watching, ...conditions.happened, ...conditions.card];
+    if (happened.length < 3 || card.length < 3 || conditions.happened.length < 1)
+      fail(`the ${locale} story is too short: ${JSON.stringify(regime.summary[locale].story)}`);
+    if (
+      told.some(
+        (t) => typeof t !== 'string' || !/^\p{Lu}.*\.$/u.test(t) || /[{}]|NaN|undefined/.test(t)
+      )
+    )
+      fail(`a ${locale} story sentence is not whole: ${JSON.stringify(told)}`);
+    const named = Object.keys(story.card).filter(
+      (k) => k !== 'watching' && card.includes(story.card[k][locale])
+    );
+    if (named.join() !== (change ?? '')) fail(`the ${locale} card names ${named}, not ${change}`);
+    const etfMove = Object.values(story.points['ETF-01']).map((t) => t[locale].split('{')[0]);
+    if (change && happened.some((t) => etfMove.some((start) => t.includes(start))))
+      fail(`${locale} tells our own data change as a market move: ${happened.join(' ')}`);
+  }
+
   // The bars: this reading's week with its days, or nothing at all.
   const flows = shown.week_flows;
   if (want.state === 'UNAVAILABLE') {
@@ -766,9 +791,9 @@ function assertEtfPublished(modes, days) {
   const gaps = modes.flatMap((m, i) => (unread(m) && !inPause(i) ? [days[i]] : []));
   const named = unread_weeks.map((w) => w.day).filter((d) => days.includes(d));
   if (named.join() !== gaps.join()) fail(`unread weeks ${named.join()}, expected ${gaps.join()}`);
-  const change = missing ? 'missing' : back ? 'back' : undefined;
-  if (gap?.change !== change || (gap && gap.points !== 2))
-    fail(`the reading gap is ${JSON.stringify(gap)}, expected ${change}`);
+  const gapChange = missing ? 'missing' : back ? 'back' : undefined;
+  if (gap?.change !== gapChange || (gap && gap.points !== 2))
+    fail(`the reading gap is ${JSON.stringify(gap)}, expected ${gapChange}`);
   if (starts && suspended[0]?.since !== days.at(-1))
     fail(`the new pause is dated ${suspended[0]?.since}, not ${days.at(-1)}`);
   if (!starts && suspended.length) fail('a pause is reported while the switch is off');
@@ -782,7 +807,7 @@ function assertEtfPublished(modes, days) {
       fail(`the ended pause reads ${JSON.stringify(last)}, days ${days.join(', ')}`);
   }
   console.log(
-    `  ✓ ETF-01 ${modes.join(' → ')}: sentence ×4, bars, panel, confidence, dates and opening`
+    `  ✓ ETF-01 ${modes.join(' → ')}: sentence and story ×4, bars, panel, confidence, dates and opening`
   );
 }
 

@@ -19,6 +19,8 @@
  *   - signals.json groups[].signals[].summary  (per-signal sentences)
  *   - signals.json groups[].summary            (per-group summaries)
  *   - regime.signal_groups[].summary           (group summary mirror)
+ *   - regime.summary.<locale>.story, signals.json macro state_view.{story,figure}
+ *                                              (the week told as a story, docs #368)
  *   - historical.json                          (append + 52-cap prune + seed flip)
  *   - NUMERIC ENGINE-MIRRORS (added 2026-07-27 — the weekly-workflow root-cause-B
  *     fix: these were hand-transcribed before, so any week the engine's result
@@ -78,6 +80,8 @@ import {
   priorRun,
   composeStateLead,
   composeStateDepth,
+  stateDepthSentence,
+  stateOpening,
   STATE_BEAT_ORDER,
 } from './lib/state-lead.mjs';
 import { isWeekApart, planWeeklyOpener } from './lib/weekly-opener.mjs';
@@ -86,7 +90,15 @@ import { readEtfWeekly, weekFlows } from './lib/etf-weekly.mjs';
 import { BANDS } from './lib/regime-engine.mjs';
 import { gapDigits, renderTemplate, signalSlots } from './lib/signal-slots.mjs';
 export { gapDigits };
-import { composePlainSummary, isoWeek, renderWeeklyOpener } from './lib/plain-summary.mjs';
+import {
+  composePlainSummary,
+  isoWeek,
+  plainParts,
+  renderWeeklyOpener,
+} from './lib/plain-summary.mjs';
+import { BTC_WEEK_PATH, weekPriceFor } from './lib/btc-week.mjs';
+import { bitcoinStory, conditionFigure, conditionsStory, monthBefore } from './lib/week-story.mjs';
+import { btcMonths } from './providers/inrepo.mjs';
 import { RUN_ARCHIVE_PATH, SHARED_DIR } from './lib/paths.mjs'; // 5.92: run-shared outputs
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -109,6 +121,7 @@ const edgeTpl = read(path.join(TPL_DIR, 'edge-sentences.json'));
 const weeklyTpl = read(path.join(TPL_DIR, 'weekly-openers.json'));
 const plainTpl = read(path.join(TPL_DIR, 'plain-summaries.json'));
 const phrases = read(path.join(TPL_DIR, 'plain-phrases.json'));
+const storyTpl = read(path.join(TPL_DIR, 'week-story.json')); // docs #368, PR L
 // State-grammar copy for /market/backdrop (5.140 + 5.141). Kept OUT of
 // group-summaries.json so the scored Bitcoin view's points parenthetical is
 // untouched — see that file's _comment.
@@ -206,18 +219,46 @@ function weeklyOpener(locale) {
   });
   return renderWeeklyOpener(parts, weeklyTpl, locale, computed.max_score);
 }
-function plainSummary(locale) {
-  return composePlainSummary(
-    {
-      plainTpl,
-      phrases,
-      regimeCode: computed.regime_code,
-      computedAt: computed.computed_at,
-      signals: computed.signals,
-      opener: weeklyOpener(locale),
-    },
-    locale
-  );
+const plainCtx = (locale, signals = computed.signals) => ({
+  plainTpl,
+  phrases,
+  regimeCode: computed.regime_code,
+  computedAt: computed.computed_at,
+  signals,
+  opener: weeklyOpener(locale),
+});
+const plainSummary = (locale) => composePlainSummary(plainCtx(locale), locale);
+
+/** What happened to our own ETF data this run, if anything: never told as a market move. */
+function etfDataChange(coverage) {
+  const today = computed.computed_at.slice(0, 10);
+  if (coverage.suspended.some((p) => p.since === today)) return 'pause';
+  if (coverage.past_pauses.some((p) => p.returned_on === today)) return 'return';
+  if (coverage.reading_gap) return coverage.reading_gap.change === 'back' ? 'back' : 'gap';
+  return null;
+}
+
+/**
+ * The run the score is compared with, for the story: the previous run day of the archive, and only
+ * if it is also the previous point of the score history. Otherwise nothing is told as a change.
+ */
+function comparedRun() {
+  const run = previousRun();
+  return run && run.day === priorSnapshot()?.date.slice(0, 10) ? run.signals : null;
+}
+
+/** This cycle's inputs of the two stories (lib/week-story.mjs). */
+function storyContext() {
+  const months = btcMonths();
+  return {
+    signals: computed.signals,
+    priorById: comparedRun(),
+    storyTpl,
+    edgeTpl,
+    weekPrice: weekPriceFor(readIfExists(BTC_WEEK_PATH), Date.parse(computed.computed_at)),
+    monthBefore: monthBefore(months, byId['BTC-01']),
+    etfDataChange: etfDataChange(cycleCoverageNow()),
+  };
 }
 
 // ── assemble the generated object per locale ────────────────────────────────
@@ -250,7 +291,9 @@ function cycleCoverageNow() {
 }
 
 function generate() {
-  const out = { plain: {}, signalSummaries: {}, groupSummaries: {}, stateView: {} };
+  const out = { plain: {}, signalSummaries: {}, groupSummaries: {}, stateView: {}, story: {} };
+  const story = storyContext();
+  const macroSignals = computed.signals.filter((s) => STATE_BEAT_ORDER.includes(s.id));
   const lastRun = previousRun();
   const priorById = lastRun?.signals ?? null;
   // "this week" wording only against a run 7±1 days back (2026-10-21).
@@ -298,7 +341,28 @@ function generate() {
           ),
         ])
       ),
+      figures: Object.fromEntries(
+        STATE_BEAT_ORDER.map((id) => [id, conditionFigure(byId[id], storyTpl, loc)])
+      ),
     };
+    out.story[loc] = applyOverride(
+      `story.${loc}`,
+      bitcoinStory(story, plainParts(plainCtx(loc), loc), loc)
+    );
+    out.stateView[loc].story = applyOverride(
+      `stateView.story.${loc}`,
+      conditionsStory(
+        story,
+        {
+          lead: out.stateView[loc].lead,
+          opening: stateOpening(copyCtx, stateTpl, loc),
+          phrases: plainParts(plainCtx(loc, macroSignals), loc).phrases,
+          depth: (id) =>
+            stateDepthSentence(copyCtx, stateTpl, loc, id, priorById, renderDepth, weekly),
+        },
+        loc
+      )
+    );
   }
   return out;
 }
@@ -370,6 +434,13 @@ async function patchEditorial(gen, write) {
     }
   };
 
+  const setJson = (obj, key, want, label) => {
+    if (JSON.stringify(obj[key]) !== JSON.stringify(want)) {
+      drift.push(label);
+      obj[key] = want;
+    }
+  };
+
   // ── numeric engine-mirrors (root-cause-B fix): pure transcription of
   //    computed.json. Before 2026-07-27 these had NO automated writer, so any
   //    week the engine's result changed, the F-M4 reconcile gate failed the
@@ -428,6 +499,7 @@ async function patchEditorial(gen, write) {
   }
 
   for (const loc of LOCALES) {
+    setJson(regime.summary[loc], 'story', gen.story[loc], `regime.summary.${loc}.story`);
     if (regime.summary[loc].plain !== gen.plain[loc]) {
       drift.push(`regime.summary.${loc}.plain`);
       regime.summary[loc].plain = gen.plain[loc];
@@ -463,6 +535,13 @@ async function patchEditorial(gen, write) {
             g.state_view[field][loc] = want;
           }
         }
+        g.state_view.story = g.state_view.story ?? {};
+        setJson(
+          g.state_view.story,
+          loc,
+          gen.stateView[loc].story,
+          `signals.${g.id}.state_view.story.${loc}`
+        );
       }
     }
     for (const s of g.signals) {
@@ -477,6 +556,11 @@ async function patchEditorial(gen, write) {
           drift.push(`signals.${s.id}.state_view.read.${loc}`);
           s.state_view = s.state_view ?? { read: {} };
           s.state_view.read[loc] = read;
+        }
+        const figure = gen.stateView[loc]?.figures[s.id];
+        if (figure !== undefined) {
+          s.state_view.figure = s.state_view.figure ?? {};
+          setJson(s.state_view.figure, loc, figure, `signals.${s.id}.state_view.figure.${loc}`);
         }
       }
     }

@@ -200,7 +200,6 @@ describe('market page layout and links', () => {
     const { container } = render(
       <MarketCtaBand
         locale="en"
-        cadence="c"
         headline="h"
         body="b"
         shareLabel="s"

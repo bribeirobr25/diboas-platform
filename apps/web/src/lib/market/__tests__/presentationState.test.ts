@@ -7,7 +7,15 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { conditionWordSuffix, coverageNotes, regimeLabelMap } from '../presentationState';
+import {
+  conditionWordSuffix,
+  coverageNotes,
+  editionDate,
+  groupsInReadingOrder,
+  outageKind,
+  regimeLabelMap,
+  splitPageName,
+} from '../presentationState';
 
 const I18N = join(__dirname, '../../../../../../packages/i18n/translations');
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
@@ -182,5 +190,45 @@ describe('coverageNotes: a run without a reading (plan MP-12)', () => {
 
   it.each(LOCALES)('should leave no slot open in %s', (l) => {
     expect(notes(l, week('2026-12-29', true)).chart).not.toMatch(/\{\w+\}/);
+  });
+});
+
+describe('the page header and order (docs #368)', () => {
+  it('should write the edition date in words, in UTC, or nothing', () => {
+    expect(editionDate('2026-12-22T23:59:00Z', 'en')).toBe('December 22, 2026');
+    expect(editionDate('2026-12-22T00:01:00Z', 'de')).toBe('22. Dezember 2026');
+    expect(editionDate(undefined, 'en')).toBeNull();
+    expect(editionDate('not a date', 'en')).toBeNull();
+  });
+
+  it('should accent what the page is about, and lose no character of its name', () => {
+    expect(splitPageName('Adelaide Market: Makro-Umfeld')).toEqual({
+      start: 'Adelaide Market:',
+      accent: 'Makro-Umfeld',
+    });
+    expect(splitPageName('Adelaide Market')).toEqual({ start: 'Adelaide', accent: 'Market' });
+    expect(splitPageName('Market')).toEqual({ start: '', accent: 'Market' });
+  });
+
+  it('should put the big funds last and keep the other groups in order', () => {
+    const groups = ['btc_structure', 'institutional_demand', 'macro_environment'].map((id) => ({
+      id,
+    }));
+    expect(groupsInReadingOrder(groups as never).map((g) => g.id)).toEqual([
+      'btc_structure',
+      'macro_environment',
+      'institutional_demand',
+    ]);
+  });
+
+  it('should judge each page by the data it is made of (5.684)', () => {
+    const macro = [{ id: 'macro_environment', signals: [{ id: 'MAC-01' }] }] as never;
+    const empty = [{ id: 'macro_environment', signals: [] }] as never;
+    expect(outageKind('state', { hasRegime: false, signalGroups: macro })).toBeNull();
+    expect(outageKind('state', { hasRegime: true, signalGroups: undefined })).toBe('full');
+    expect(outageKind('state', { hasRegime: true, signalGroups: empty })).toBe('full');
+    expect(outageKind('scored', { hasRegime: false, signalGroups: macro })).toBe('full');
+    expect(outageKind('scored', { hasRegime: true, signalGroups: undefined })).toBe('partial');
+    expect(outageKind('scored', { hasRegime: true, signalGroups: macro })).toBeNull();
   });
 });

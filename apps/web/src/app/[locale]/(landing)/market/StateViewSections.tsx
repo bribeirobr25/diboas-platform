@@ -3,14 +3,9 @@
  * view-voice wave (2026-08-14, founder feedback): the cross-view standard is
  * now "plain lead → diBoaS explanation → expandable depth" —
  *
- *   1. the macro group's generated sentence renders as the BIG lead (its
- *      opening clause bolded when the template carries a colon; graceful
- *      whole-sentence lead when it doesn't — never string-dependent),
- *   2. a static diBoaS-voice explainer says why these three conditions
- *      matter (market.conditions.sectionExplainer ×4 locales),
- *   3. the three condition rows collapse to "title · state word" and expand
- *      (native <details>) to the weekly generated sentence + the educational
- *      explainer — mirroring the scored views' signal-group rows.
+ * the week as a story (what happened, why it matters, what we are watching, what it has to do with
+ * your life; docs #368, PR L), then the three conditions with their state and key figure visible and
+ * the evidence behind a native fold, then all the figures behind one more.
  *
  * NO score, NO band words, NO gauge (MM-2: those belong to scored views).
  * Hero/outage/data-status/CTA/methodology/footer stay shared shell chrome.
@@ -24,6 +19,7 @@
 import { MARKET_EVENTS } from '@/lib/market/constants';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import type { SignalGroup } from '@/lib/analytics-sdk/types';
+import { TextSection } from './TextSection';
 import styles from './page.module.css';
 import { BACKDROP_CONDITIONS, conditionWordSuffix } from '@/lib/market/presentationState';
 import { MM2_SCORE_FRAGMENT } from '@/lib/market/viewRegistry';
@@ -52,23 +48,11 @@ const FALLBACKS: Record<
   liquidity: {
     title: 'Liquidity',
     active: 'Expanding',
-    inactive: 'Contracting',
+    inactive: 'Not growing',
     explainer:
       'This is the total amount of money circulating in the US economy (M2). When it grows, the markets have a supportive backdrop; when it shrinks, that support is withdrawn.',
   },
 };
-
-/** Colon-split for the bold lead: templates in the macro family open with
- *  "Macro conditions are X: …". When a variant carries no colon the whole
- *  sentence renders as the lead — the split is a presentation preference,
- *  never a parsing dependency. */
-function splitLead(sentence: string): { lead: string; rest: string | null } {
-  const idx = sentence.indexOf(': ');
-  if (idx > 0 && idx < 80) {
-    return { lead: sentence.slice(0, idx + 1), rest: sentence.slice(idx + 2) };
-  }
-  return { lead: sentence, rest: null };
-}
 
 interface StateViewSectionsProps {
   viewSlug: string;
@@ -89,7 +73,8 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
   // score fragment is not used at all, the same rule as the umbrella card's
   // `stateCardLine` (2026-10-18 compliance pass).
   const fallback = macro.summary && !MM2_SCORE_FRAGMENT.test(macro.summary) ? macro.summary : '';
-  const { lead, rest } = splitLead(macro.state_view?.lead ?? fallback);
+  const story = macro.state_view?.story;
+  const happened = story?.happened ?? [macro.state_view?.lead ?? fallback];
   const depth = macro.state_view?.depth;
 
   return (
@@ -99,37 +84,36 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
       enableReporting
       context={{ page: 'market', section: 'conditions', view: viewSlug }}
     >
-      <section className={styles.scoreSec}>
-        {/* The weekly generated read as the BIG lead (view-voice standard). */}
-        {lead ? (
-          <p className={styles.stateLead}>
-            <strong className={styles.stateLeadStrong}>{lead}</strong>
-            {rest ? <span className={styles.stateLeadRest}> {rest}</span> : null}
-          </p>
-        ) : null}
-        {/* The numbers behind the three beats, one expandable step down. Native
-            <details>, no JS, matching the scored view's memo affordance. */}
-        {depth ? (
-          <details
-            className={`${styles.scoreDetail} ${styles.stateDepth}`}
-            data-market-event={MARKET_EVENTS.MEMO_OPENED}
-          >
-            {/* Same classes as the scored view's memo toggle rather than a
-                parallel set: identical affordance, one place to restyle. */}
-            <summary className={styles.memoToggle}>
-              {t('conditions.depthToggle', 'What is behind the three conditions')}
-            </summary>
-            <p className={styles.stateDepthBody}>{depth}</p>
-          </details>
-        ) : null}
-        {/* Why these three matter — static diBoaS voice, the page's context. */}
-        <p className={styles.stateExplainer}>
-          {t(
+      <TextSection
+        step="happened"
+        title={t('steps.happened', 'What happened')}
+        paragraphs={happened}
+      />
+      <TextSection
+        step="why"
+        title={t('steps.why', 'Why it matters')}
+        paragraphs={[
+          t(
             'conditions.sectionExplainer',
             'Three things shape the climate every market lives in: what the dollar is doing, what money costs, and how much of it is moving around. One week on its own settles nothing; what we watch is the direction.'
-          )}
-        </p>
-      </section>
+          ),
+        ]}
+      />
+      <TextSection
+        step="watching"
+        title={t('steps.watching', 'What we are watching')}
+        paragraphs={[story?.watching]}
+      />
+      <TextSection
+        step="life"
+        title={t('steps.life', 'What it has to do with your life')}
+        paragraphs={[
+          t(
+            'life',
+            'A trip paid in another currency can end up costing more or less when exchange rates move, and the terms of a new loan can change when the cost of money does. The figures here come from the US and from a broad average of currencies: they are not the exchange rate for your trip, nor the rate your bank offers you.'
+          ),
+        ]}
+      />
 
       <section className={styles.section}>
         <div className={styles.secHead}>
@@ -155,10 +139,13 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
                 data-market-value={id}
               >
                 <summary className={styles.conditionSummary}>
-                  <span className={styles.conditionTitle}>
+                  <h3 className={styles.conditionTitle}>
                     {t(`conditions.${key}.title`, fb.title)}
-                  </span>
+                  </h3>
                   <span className={styles.conditionState}>{stateWord}</span>
+                  {sig.state_view?.figure ? (
+                    <span className={styles.conditionFigure}>{sig.state_view.figure}</span>
+                  ) : null}
                   <span className={styles.chevron} aria-hidden="true" />
                 </summary>
                 <div className={styles.conditionBody}>
@@ -177,6 +164,15 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
             );
           })}
         </div>
+        {/* All the numbers behind the three conditions, one step down. */}
+        {depth ? (
+          <details className={styles.memoFold} data-market-event={MARKET_EVENTS.MEMO_OPENED}>
+            <summary className={styles.memoToggle}>
+              {t('conditions.depthToggle', 'What is behind the three conditions')}
+            </summary>
+            <p className={styles.stateDepthBody}>{depth}</p>
+          </details>
+        ) : null}
       </section>
     </SectionErrorBoundary>
   );

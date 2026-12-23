@@ -6,8 +6,8 @@
     "ogDescription": "Dollar, Renditen und Liquidität: die Bedingungen hinter den Märkten, jede Woche ruhig eingeordnet."
   },
   "hero": {
-    "kicker": "Das Makro-Umfeld",
-    "subtitle": "Der Dollar, der Preis des Geldes und wie viel Geld unterwegs ist: die Bedingungen hinter den Märkten."
+    "subtitle": "Der Dollar, der Preis des Geldes und wie viel Geld unterwegs ist: die Bedingungen hinter den Märkten.",
+    "title": "Adelaide Market: Makro-Umfeld"
   },
   "conditions": {
     "title": "Die drei Bedingungen",
@@ -24,7 +24,7 @@
     "liquidity": {
       "title": "Die Liquidität",
       "active": "Wachsend",
-      "inactive": "Schrumpfend"
+      "inactive": "Nicht wachsend"
     },
     "unavailable": "Nicht verfügbar"
   },
@@ -32,5 +32,6 @@
     "dollar": "Diese Kennzahl verfolgt den US-Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index). Wird der Dollar schwächer, kommt man weltweit tendenziell leichter an Geld; bleibt er fest, bleibt Geld knapp.",
     "rates": "Das ist, was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen): der Grundpreis des Geldes. Gibt sie nach, liegt die Messlatte für andere Anlagen niedriger; bleibt sie fest, steigt die Messlatte.",
     "liquidity": "Das ist die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2). Wächst sie, haben die Märkte ein unterstützendes Umfeld; schrumpft sie, wird diese Unterstützung entzogen."
-  }
+  },
+  "life": "Bezahlst du eine Reise in einer anderen Währung, kann sie je nach Wechselkurs mehr oder weniger kosten. Und mit dem Preis des Geldes können sich auch die Bedingungen für neue Kredite ändern. Die Zahlen hier kommen aus den USA und aus einem breiten Durchschnitt von Währungen: Sie sind weder der Wechselkurs für deine Reise noch der Zins, den dir deine Bank anbietet."
 }

@@ -124,7 +124,7 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     );
   });
 
-  it('should show both sentences in the open body, and give assistive tech the reason once', () => {
+  it('should give the reason once, on the row itself, and the sentence of the measure in the open body', () => {
     // happy-dom does not apply the closed <details> hiding, so this asserts the
     // CONTENT of the open state; the open/closed rendering itself is checked in
     // a real browser (the PR's visual pass).
@@ -133,7 +133,7 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     details.open = true;
     const reason = fill(groupTpl.suspended[locale]);
     const body = details.querySelector('summary + div');
-    expect(body?.textContent).toContain(reason);
+    expect(details.querySelector('summary')?.textContent).toContain(reason);
     expect(body?.textContent).toContain(fill(signalTpl.UNAVAILABLE.variants.suspended[locale]));
     expect(occurrences(accessibleText(details), reason)).toBe(1);
   });
@@ -167,8 +167,10 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     expect(container.querySelector('details')?.getAttribute('data-status')).toBe('WEAK');
     expect(container.querySelector('summary')?.textContent).not.toContain(word);
     expect(bar(container)).not.toBeNull();
-    expect(squash(accessibleRowText(container))).toBe(squash('0/2 Institutional Demand'));
-    // An evaluated group's sentence is read in its open body, as before.
+    // The group's sentence stands on the closed row (docs #368), and only there.
+    expect(squash(accessibleRowText(container))).toBe(
+      squash(`0/2 Institutional Demand ${fill(groupTpl.weak[locale])}`)
+    );
     expect(
       occurrences(accessibleText(container.querySelector('details')), fill(groupTpl.weak[locale]))
     ).toBe(1);

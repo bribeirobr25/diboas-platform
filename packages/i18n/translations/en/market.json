@@ -7,8 +7,7 @@
   },
   "hero": {
     "title": "Adelaide Market",
-    "subtitle": "A calm read on the financial markets, without the noise.",
-    "kicker": "Bitcoin macro environment score"
+    "subtitle": "A conversation about what happened in the markets, what we are watching this week, and how understanding all of it can help you reach your goals."
   },
   "dashboard": {
     "scoreAriaLabel": "Current macro environment score",
@@ -31,7 +30,7 @@
       "DEFENSIVE": "Defensive",
       "HOSTILE": "Hostile"
     },
-    "signalsSectionTitle": "Signal groups",
+    "signalsSectionTitle": "How we reached this reading",
     "historicalTitle": "Score over time",
     "historicalLead": "How the score has moved, week by week, since we started publishing this reading.",
     "historicalAriaLabel": "Macro environment score for each week since the framework went live",
@@ -79,9 +78,8 @@
     "dataSource": "All data comes from diBoaS Analytics."
   },
   "cta": {
-    "cadence": "Updated weekly",
-    "headline": "A calm read, every week.",
-    "body": "Adelaide Market is free and refreshed every week. To try a plan of your own, open the App: it runs on play money.",
+    "headline": "What do you want to achieve?",
+    "body": "Try giving your money a goal in Practice, our App. It runs on play money, so no real money moves.",
     "share": "Share",
     "shareCopied": "Link copied",
     "shareText": "Adelaide Market: a calm read on the financial markets, without the noise."
@@ -102,7 +100,6 @@
     "backdrop": "Macro backdrop"
   },
   "umbrella": {
-    "kicker": "Weekly macro reads",
     "switcherAriaLabel": "Market views",
     "direction": {
       "up": "improved this week",
@@ -110,7 +107,6 @@
       "held": "held this week"
     },
     "cardUnavailable": "This read is temporarily unavailable.",
-    "cardCta": "Read the full view",
     "conditions": {
       "dollar": {
         "active": "Dollar softening",
@@ -124,13 +120,25 @@
       },
       "liquidity": {
         "active": "Liquidity expanding",
-        "inactive": "Liquidity contracting",
+        "inactive": "Liquidity not growing",
         "unavailable": "Liquidity not available"
       }
+    },
+    "why": "The dollar, interest rates and the markets can seem far away, but they touch everyday things: what a trip costs, the terms of a loan, what your savings can buy. Here we tell you what happened, in plain words. What you do with it is up to you.",
+    "links": {
+      "bitcoin": "Understand what happened with Bitcoin",
+      "backdrop": "Understand the conditions behind the markets"
     }
   },
   "conditions": {
     "sectionExplainer": "Three things shape the climate every market lives in: what the dollar is doing, what money costs, and how much of it is moving around. One week on its own settles nothing; what we watch is the direction.",
     "depthToggle": "What is behind the three conditions"
+  },
+  "steps": {
+    "happened": "What happened",
+    "reading": "Our reading",
+    "why": "Why it matters",
+    "watching": "What we are watching",
+    "life": "What it has to do with your life"
   }
 }

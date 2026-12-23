@@ -1,0 +1,217 @@
+/**
+ * MARKET-ORDER-1: the three /market pages, rendered whole from the published data, keep the order
+ * the founder approved (docs #368, PR L; plan §5.1): the story first, then the score in sight, then
+ * why, what we watch, your life, and only then the evidence. It checks the page a reader gets, not
+ * the source: one main heading, no skipped level, the notes beside the score, no score number where
+ * the view has none, and the invitation the same every week.
+ *
+ * @vitest-environment happy-dom
+ */
+import { IntlProvider } from 'react-intl';
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { SupportedLocale } from '@diboas/i18n/server';
+import type { AnalyticsInitialData } from '@/lib/analytics-sdk/types';
+
+vi.mock('next/headers', () => ({ headers: async () => new Headers() }));
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: () => {}, replace: () => {}, prefetch: () => {} }),
+  usePathname: () => '/en/market',
+  useSearchParams: () => new URLSearchParams(),
+  useParams: () => ({}),
+}));
+const change = vi.hoisted(() => ({ data: (d: unknown) => d }));
+vi.mock('@/lib/analytics-sdk/mock-client.server', async (original) => {
+  const real = await original<typeof import('@/lib/analytics-sdk/mock-client.server')>();
+  return {
+    ...real,
+    fetchInitialAnalyticsData: async (...args: Parameters<typeof real.fetchInitialAnalyticsData>) =>
+      change.data(await real.fetchInitialAnalyticsData(...args)),
+  };
+});
+
+import { LocaleProvider } from '@/components/Providers';
+import { MarketViewShell } from '@/app/[locale]/(landing)/market/MarketViewShell';
+import { UmbrellaView } from '@/app/[locale]/(landing)/market/UmbrellaView';
+import { MARKET_VIEWS, MM2_SCORE_FRAGMENT } from '../viewRegistry';
+
+const LOCALES: SupportedLocale[] = ['en', 'pt-BR', 'es', 'de'];
+type Page = 'overview' | 'bitcoin' | 'backdrop';
+const PAGES: Page[] = ['overview', 'bitcoin', 'backdrop'];
+
+const same = (d: unknown) => d;
+afterEach(() => {
+  cleanup();
+  change.data = same;
+});
+
+async function show(
+  page: Page,
+  locale: SupportedLocale = 'en',
+  edit?: (d: AnalyticsInitialData) => void
+) {
+  change.data = (d) => {
+    const copy = structuredClone(d) as AnalyticsInitialData;
+    edit?.(copy);
+    return copy;
+  };
+  const element =
+    page === 'overview'
+      ? await UmbrellaView({ locale })
+      : await MarketViewShell({ locale, view: MARKET_VIEWS[page] });
+  // The site's layout supplies the shared words (the App button); here their keys are enough.
+  const { container } = render(
+    <IntlProvider locale={locale} messages={{}} onError={() => {}}>
+      <LocaleProvider initialLocale={locale}>{element}</LocaleProvider>
+    </IntlProvider>
+  );
+  // A copy: React still owns the rendered nodes.
+  const copy = container.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('script, footer').forEach((n) => n.remove());
+  return copy;
+}
+const steps = (c: Element) =>
+  [...c.querySelectorAll('[data-market-step]')].map((s) => s.getAttribute('data-market-step'));
+const step = (c: Element, name: string) => c.querySelector(`[data-market-step="${name}"]`);
+const isBefore = (a: Element | null, b: Element | null) =>
+  Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+const gauge = (c: Element) => c.querySelector('[role="img"], [role="meter"], svg[aria-label]');
+
+describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
+  it.each(PAGES)('should have one main heading and skip no level on %s', async (page) => {
+    const c = await show(page, locale);
+    const levels = [...c.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((h) =>
+      Number(h.tagName[1])
+    );
+    expect(levels.filter((l) => l === 1)).toHaveLength(1);
+    expect(levels[0]).toBe(1);
+    levels.slice(1).forEach((l, i) => expect(l - levels[i]).toBeLessThanOrEqual(1));
+    for (const h of c.querySelectorAll('h1, h2, h3')) expect(h.textContent?.trim()).not.toBe('');
+  });
+
+  it('should tell Bitcoin in the approved order, with the score in sight', async () => {
+    const c = await show('bitcoin', locale);
+    expect(steps(c)).toEqual(['happened', 'reading', 'why', 'watching', 'life']);
+    const reading = step(c, 'reading')!;
+    expect(gauge(reading)).not.toBeNull();
+    expect(reading.closest('details')).toBeNull();
+    expect(gauge(reading)!.closest('details')).toBeNull();
+    const groups = c.querySelector('details[data-market-value="btc_structure"]');
+    const memo = c.querySelector('details[data-market-event="market_memo_opened"]');
+    expect(isBefore(step(c, 'life'), groups)).toBe(true);
+    expect(isBefore(groups, memo)).toBe(true);
+    expect(c.querySelectorAll('details details')).toHaveLength(0);
+  });
+
+  it('should tell the market conditions in the approved order, without a score', async () => {
+    const c = await show('backdrop', locale);
+    expect(steps(c)).toEqual(['happened', 'why', 'watching', 'life']);
+    expect(isBefore(step(c, 'life'), c.querySelector('[data-backdrop-conditions]'))).toBe(true);
+    expect(c.textContent).not.toMatch(MM2_SCORE_FRAGMENT);
+    expect(c.querySelectorAll('details details')).toHaveLength(0);
+  });
+
+  it('should open the overview with the two cards, without a score number', async () => {
+    const c = await show('overview', locale);
+    const cards = [...c.querySelectorAll('li[class*="umbrellaCard"]')];
+    expect(cards).toHaveLength(2);
+    expect(isBefore(cards[1], step(c, 'why'))).toBe(true);
+    expect(c.textContent).not.toMatch(MM2_SCORE_FRAGMENT);
+    // Each link says where it goes, in its own few words.
+    const links = cards.map((card) => card.querySelector('a')?.textContent ?? '');
+    expect(new Set(links).size).toBe(2);
+    for (const text of links) expect(text.length).toBeLessThan(60);
+  });
+
+  it('should give each page its own name', async () => {
+    const names = [];
+    for (const page of PAGES) {
+      names.push((await show(page, locale)).querySelector('h1')?.textContent);
+      cleanup();
+    }
+    expect(names[0]).toBe('Adelaide Market');
+    expect(new Set(names).size).toBe(3);
+  });
+});
+
+describe('MARKET-ORDER-1: other weeks', () => {
+  it('should keep the invitation the same, and silent about the score, whatever the week says', async () => {
+    const texts = [];
+    for (const code of ['HOSTILE', 'VERY_FAVORABLE']) {
+      const c = await show('bitcoin', 'en', (d) => Object.assign(d.regime!, { regime_code: code }));
+      texts.push(c.querySelector('[data-section-id="market-cta"]')?.textContent);
+      cleanup();
+    }
+    expect(texts[0]).toBe(texts[1]);
+    expect(texts[0]).toContain('no real money moves');
+    expect(texts[0]).not.toMatch(/score|bitcoin|hostile|favorable|points/i);
+  });
+
+  it('should keep the missing-data note beside the score', async () => {
+    const c = await show('bitcoin', 'en', (d) => {
+      d.regime!.coverage = {
+        suspended: [{ signal_id: 'ETF-01', points: 2, since: '2026-10-19' }],
+        past_pauses: [],
+      } as never;
+    });
+    expect(step(c, 'reading')?.querySelector('[data-market-coverage-note]')).not.toBeNull();
+  });
+
+  it('should show the summary, and no empty section, for an edition from before the story', async () => {
+    const old = (d: AnalyticsInitialData) => {
+      if (d.regime) delete d.regime.summary.story;
+      for (const g of d.signals?.signal_groups ?? []) delete g.state_view?.story;
+    };
+    const bitcoin = await show('bitcoin', 'en', old);
+    expect(steps(bitcoin)).toEqual(['happened', 'reading', 'why', 'life']);
+    expect(step(bitcoin, 'happened')?.querySelectorAll('p')).toHaveLength(1);
+    expect(bitcoin.textContent).not.toContain('Coin Metrics reference price');
+    cleanup();
+    expect(steps(await show('backdrop', 'en', old))).toEqual(['happened', 'why', 'life']);
+    cleanup();
+    expect((await show('overview', 'en', old)).textContent).not.toMatch(MM2_SCORE_FRAGMENT);
+  });
+
+  it('should name the source of the price exactly when a price is told', async () => {
+    const withDay = (price_day: string | null) => (d: AnalyticsInitialData) => {
+      d.regime!.summary.story!.price_day = price_day;
+    };
+    expect((await show('bitcoin', 'en', withDay('2026-12-18'))).textContent).toContain(
+      'Coin Metrics reference price in US dollars, Friday, December 18, 2026'
+    );
+    cleanup();
+    expect((await show('bitcoin', 'en', withDay(null))).textContent).not.toContain('Coin Metrics');
+  });
+
+  it('should say so when a page has none of the data it is made of (5.684)', async () => {
+    const outage = 'Live data is temporarily unavailable';
+    const noSignals = (d: AnalyticsInitialData) => void (d.signals = null);
+    const noRegime = (d: AnalyticsInitialData) => void (d.regime = null);
+    expect((await show('backdrop', 'en', noSignals)).textContent).toContain(outage);
+    cleanup();
+    expect((await show('backdrop', 'en', noRegime)).textContent).not.toContain(outage);
+    cleanup();
+    expect((await show('bitcoin', 'en', noRegime)).textContent).toContain(outage);
+    cleanup();
+    expect((await show('bitcoin', 'en', noSignals)).textContent).toContain(
+      'Some data sources are delayed'
+    );
+  });
+});
+
+describe('MM2_SCORE_FRAGMENT finds the total without its noun (5.634)', () => {
+  it.each([
+    '12 of 14',
+    'de 3 para 2 de 14',
+    'von 3 auf 2 von 14',
+    '2/14',
+    '{score} of {max}',
+    '2 of 3 points',
+  ])('should find it in "%s"', (text) => expect(text).toMatch(MM2_SCORE_FRAGMENT));
+  it.each([
+    '1 of the last 4 full weeks',
+    '18 de dezembro',
+    'cayó un 3%, de 14.500 a 14.000',
+    '10%, von 14.000',
+  ])('should leave "%s" alone', (text) => expect(text).not.toMatch(MM2_SCORE_FRAGMENT));
+});

@@ -6,9 +6,13 @@
     "ogDescription": "O ambiente macro do Bitcoin, lido com serenidade: um score semanal a partir de onze sinais."
   },
   "hero": {
-    "subtitle": "Uma leitura calma do Bitcoin, sem o barulho de sempre."
+    "subtitle": "Uma leitura calma do Bitcoin, sem o barulho de sempre.",
+    "title": "Adelaide Market: Bitcoin"
   },
   "dashboard": {
-    "dataSource": "As notas desta página são calculadas pelo diBoaS Analytics."
-  }
+    "dataSource": "As notas desta página são calculadas pelo diBoaS Analytics.",
+    "priceSource": "Preço semanal do Bitcoin: preço de referência da Coin Metrics em dólares americanos, sexta-feira, {fridayDate}"
+  },
+  "why": "O preço do Bitcoin pode mudar muito em poucos dias, e o preço sozinho conta pouco sobre o que está acontecendo em volta. Por isso, toda semana olhamos para quatro coisas: a tendência do próprio Bitcoin, as condições do dinheiro, o dinheiro entrando e saindo dos grandes fundos, e como o Bitcoin está em comparação com o ouro e o índice de ações Nasdaq, além de como vai esse índice. Isso dá contexto. Não diz nada sobre para onde o preço vai.",
+  "life": "Pensa em algo que você quer até uma certa data: uma viagem, um curso, uma casa nova. Se o dinheiro para isso está em algo que muda muito de valor, como o Bitcoin, não dá para saber hoje quanto você vai ter naquele dia. A nossa leitura também não sabe: ela descreve as condições de agora, não a sua meta nem o futuro."
 }

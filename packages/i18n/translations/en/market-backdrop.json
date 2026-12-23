@@ -6,8 +6,8 @@
     "ogDescription": "Dollar, rates and liquidity: the conditions behind the markets, read calmly every week."
   },
   "hero": {
-    "kicker": "The macro backdrop",
-    "subtitle": "The dollar, the cost of money and how much money is moving: the conditions behind the markets."
+    "subtitle": "The dollar, the cost of money and how much money is moving: the conditions behind the markets.",
+    "title": "Adelaide Market: macro backdrop"
   },
   "conditions": {
     "title": "The three conditions",
@@ -24,7 +24,7 @@
     "liquidity": {
       "title": "Liquidity",
       "active": "Expanding",
-      "inactive": "Contracting"
+      "inactive": "Not growing"
     },
     "unavailable": "Not available"
   },
@@ -32,5 +32,6 @@
     "dollar": "This measure follows the US dollar against the world's main currencies (the broad dollar index). When the dollar softens, money around the world tends to get easier to come by; when it stays firm, money stays tight.",
     "rates": "This is the rate the US government pays on money it borrows for 10 years (the 10-year Treasury yield): the base price of money. When it eases, other investments have a lower bar to clear; when it holds firm, the bar goes up.",
     "liquidity": "This is the total amount of money circulating in the US economy (M2). When it grows, the markets have a supportive backdrop; when it shrinks, that support is withdrawn."
-  }
+  },
+  "life": "A trip paid in another currency can end up costing more or less when exchange rates move, and the terms of a new loan can change when the cost of money does. The figures here come from the US and from a broad average of currencies: they are not the exchange rate for your trip, nor the rate your bank offers you."
 }

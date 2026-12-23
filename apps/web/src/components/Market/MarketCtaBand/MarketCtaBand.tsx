@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * MarketCtaBand — the Adelaide Market closing band (Phase 5 redesign).
+ * MarketCtaBand — the invitation to Practice that closes the /market pages (docs #368, PR L).
  *
- * A calm "weekly cadence" frame + two CTAs: open the App (P19 B2, founder 2026-12-15: the home
+ * One question, one sentence, the same every week and never about the score, plus two CTAs: open the App (P19 B2, founder 2026-12-15: the home
  * waitlist it used to send people to is hidden; the App runs on play money) and a one-tap share
  * of the (OG-card-backed) /market page.
  * Editorial language (Fraunces / IBM Plex Mono / cream paper), reduced-motion-safe.
@@ -21,7 +21,6 @@ import styles from './MarketCtaBand.module.css';
 interface MarketCtaBandProps {
   /** Active locale — included in the share analytics for funnel segmentation. */
   locale: string;
-  cadence: string;
   headline: string;
   body: string;
   shareLabel: string;
@@ -34,7 +33,6 @@ interface MarketCtaBandProps {
 
 export function MarketCtaBand({
   locale,
-  cadence,
   headline,
   body,
   shareLabel,
@@ -64,7 +62,6 @@ export function MarketCtaBand({
   return (
     <section className={styles.band} data-section-id="market-cta">
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>{cadence}</p>
         <h2 className={styles.headline}>{headline}</h2>
         <p className={styles.body}>{body}</p>
         <div className={styles.actions}>

@@ -37,6 +37,7 @@ import type {
   RegimeSummary,
   Signal,
   SignalGroup,
+  WeekStory,
 } from './types';
 
 import type { RawViewData } from './loaders/bitcoin.server';
@@ -77,13 +78,17 @@ type RawRegimeFixture = Omit<RegimeData, 'summary'> & { summary: LocalizedRegime
 type RawSignal = Omit<Signal, 'summary' | 'title' | 'state_view'> & {
   title: LocalizedText | string;
   summary: LocalizedText;
-  state_view?: { read: LocalizedText };
+  state_view?: { read: LocalizedText; figure?: Record<SupportedLocale, string | null> };
   week_flows?: EtfWeekFlows;
 };
 type RawSignalGroup = Omit<SignalGroup, 'signals' | 'title' | 'summary' | 'state_view'> & {
   title: LocalizedText;
   summary: LocalizedText;
-  state_view?: { lead: LocalizedText; depth: LocalizedText };
+  state_view?: {
+    lead: LocalizedText;
+    depth: LocalizedText;
+    story?: Record<SupportedLocale, WeekStory>;
+  };
   signals?: RawSignal[];
 };
 
@@ -106,7 +111,14 @@ function localizeSignal(raw: RawSignal, locale: SupportedLocale): Signal {
     ...rest,
     title: pickLocale(title, locale),
     summary: pickLocale(summary, locale),
-    ...(state_view ? { state_view: { read: pickLocale(state_view.read, locale) } } : {}),
+    ...(state_view
+      ? {
+          state_view: {
+            read: pickLocale(state_view.read, locale),
+            ...(state_view.figure ? { figure: pickLocale(state_view.figure, locale) } : {}),
+          },
+        }
+      : {}),
   };
 }
 
@@ -123,6 +135,7 @@ function localizeSignalGroup(raw: RawSignalGroup, locale: SupportedLocale): Sign
           state_view: {
             lead: pickLocale(state_view.lead, locale),
             depth: pickLocale(state_view.depth, locale),
+            ...(state_view.story ? { story: pickLocale(state_view.story, locale) } : {}),
           },
         }
       : {}),

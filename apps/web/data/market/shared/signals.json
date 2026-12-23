@@ -141,6 +141,12 @@
               "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125,88; a sua média de 20 semanas é 122,22 e o medidor de força (RSI) está em 78. Só dizemos que o dólar está fraco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu.",
               "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125,88; su media de 20 semanas es 122,22 y su indicador de fuerza (RSI) está en 78. Solo decimos que el dólar está débil cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones.",
               "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125,88; sein 20-Wochen-Durchschnitt liegt bei 122,22 und sein Stärkeindikator (RSI) bei 78. Schwach nennen wir den Dollar nur, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
+            },
+            "figure": {
+              "en": "125.88 (20-week average: 122.22)",
+              "pt-BR": "125,88 (média de 20 semanas: 122,22)",
+              "es": "125,88 (media de 20 semanas: 122,22)",
+              "de": "125,88 (20-Wochen-Durchschnitt: 122,22)"
             }
           }
         },
@@ -168,6 +174,12 @@
               "pt-BR": "O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em 4,98%, acima da sua média de 20 semanas (4,91%).",
               "es": "Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,98%, por encima de su media de 20 semanas (4,91%).",
               "de": "Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,98%, über dem 20-Wochen-Durchschnitt von 4,91%."
+            },
+            "figure": {
+              "en": "4.98% (20-week average: 4.91%)",
+              "pt-BR": "4,98% (média de 20 semanas: 4,91%)",
+              "es": "4,98% (media de 20 semanas: 4,91%)",
+              "de": "4,98% (20-Wochen-Durchschnitt: 4,91%)"
             }
           }
         },
@@ -195,6 +207,12 @@
               "pt-BR": "O total de dinheiro rodando na economia americana (M2) está 5,9% maior do que 12 meses atrás e não encolheu em relação ao mês anterior.",
               "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un 5,9% mayor que hace un año y no se ha reducido respecto al mes anterior.",
               "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um 5,9% höher und ist gegenüber dem Vormonat nicht geschrumpft."
+            },
+            "figure": {
+              "en": "5.9% over the year (October)",
+              "pt-BR": "5,9% em 12 meses (outubro)",
+              "es": "5,9% en un año (octubre)",
+              "de": "5,9% im Jahresvergleich (Oktober)"
             }
           }
         }
@@ -211,6 +229,56 @@
           "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em 125,88, 2,99% acima da sua média de 122,22, com o medidor de força (RSI) em 78. O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em 4,98% e cruzou para cima da média de 20 semanas (4,91%); uma semana antes estava em 4,88%. O dinheiro na praça nos EUA (M2) cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
           "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en 125,88, un 2,99% por encima de su media de 122,22, con su indicador de fuerza (RSI) en 78. Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,98% y ha cruzado por encima de su media de 20 semanas (4,91%); una semana antes estaba en 4,88%. El dinero en circulación en EE. UU. (M2) crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
           "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei 125,88, 2,99% über seinem Durchschnitt von 122,22, bei einem Stärkeindikator (RSI) von 78. Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,98% und hat den 20-Wochen-Durchschnitt (4,91%) überschritten; eine Woche zuvor waren es 4,88%. Die Geldmenge im Umlauf in den USA (M2) wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
+        },
+        "story": {
+          "en": {
+            "happened": [
+              "Our reading of money conditions is mixed: on the favorable side we count the money in circulation; on the other, the dollar and the cost of money. The dollar is not soft: for that, it would need to be below its 20-week average and also have a weak strength reading. The cost of money rose above its 20-week average this week. The money in circulation is growing: up on the year and not down on the month.",
+              "The cost of money in the US rose from 4.88% to 4.98% in a week."
+            ],
+            "watching": "We are keeping an eye on whether the dollar turns soft, and whether the cost of money falls below its average. We do not know what will happen.",
+            "card": [
+              "Our reading of money conditions is mixed: on the favorable side we count the money in circulation; on the other, the dollar and the cost of money.",
+              "The cost of money in the US rose from 4.88% to 4.98% in a week.",
+              "What we are watching: whether the dollar turns soft."
+            ]
+          },
+          "pt-BR": {
+            "happened": [
+              "Nossa leitura das condições do dinheiro é mista: do lado favorável, o dinheiro na praça; do outro, o dólar e o custo do dinheiro. O dólar não está fraco: para isso, precisaria estar abaixo da média de 20 semanas e também ter o medidor de força fraco. O custo do dinheiro subiu acima da média de 20 semanas nesta semana. O dinheiro na praça está crescendo: maior que um ano antes e não menor que no mês anterior.",
+              "O custo do dinheiro nos Estados Unidos subiu de 4,88% para 4,98% em uma semana."
+            ],
+            "watching": "Vamos observar se o dólar fica fraco, e se o custo do dinheiro cai abaixo da sua média. Não sabemos o que vai acontecer.",
+            "card": [
+              "Nossa leitura das condições do dinheiro é mista: do lado favorável, o dinheiro na praça; do outro, o dólar e o custo do dinheiro.",
+              "O custo do dinheiro nos Estados Unidos subiu de 4,88% para 4,98% em uma semana.",
+              "O que estamos acompanhando: se o dólar fica fraco."
+            ]
+          },
+          "es": {
+            "happened": [
+              "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, el dinero en circulación; del otro, el dólar y el precio del dinero. El dólar no está débil: para eso tendría que estar por debajo de su media de 20 semanas y también tener un indicador de fuerza débil. El precio del dinero superó su media de 20 semanas esta semana. El dinero en circulación está creciendo: mayor que hace un año y no menor que el mes anterior.",
+              "El precio del dinero en Estados Unidos subió de 4,88% a 4,98% en una semana."
+            ],
+            "watching": "Vamos a observar si el dólar pasa a estar débil, y si el precio del dinero cae por debajo de su media. No sabemos qué va a pasar.",
+            "card": [
+              "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, el dinero en circulación; del otro, el dólar y el precio del dinero.",
+              "El precio del dinero en Estados Unidos subió de 4,88% a 4,98% en una semana.",
+              "Lo que seguimos de cerca: si el dólar pasa a estar débil."
+            ]
+          },
+          "de": {
+            "happened": [
+              "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite die Geldmenge im Umlauf, auf der anderen der Dollar und der Preis des Geldes. Der Dollar ist nicht schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt liegen und zugleich einen niedrigen Stärkeindikator haben. Der Preis des Geldes ist diese Woche über seinen 20-Wochen-Durchschnitt gestiegen. Die Geldmenge im Umlauf wächst: über dem Vorjahr und nicht unter dem Vormonat.",
+              "Der Preis des Geldes in den USA ist in einer Woche von 4,88% auf 4,98% gestiegen."
+            ],
+            "watching": "Wir behalten im Blick, ob der Dollar schwach wird und ob der Preis des Geldes unter seinen Durchschnitt fällt. Was passieren wird, wissen wir nicht.",
+            "card": [
+              "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite die Geldmenge im Umlauf, auf der anderen der Dollar und der Preis des Geldes.",
+              "Der Preis des Geldes in den USA ist in einer Woche von 4,88% auf 4,98% gestiegen.",
+              "Worauf wir achten: ob der Dollar schwach wird."
+            ]
+          }
         }
       }
     },

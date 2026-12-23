@@ -236,16 +236,29 @@ export function composeStateDepth(
   renderDepthSentence,
   weekly = true
 ) {
-  return STATE_BEAT_ORDER.map((id) => {
-    const sig = ctx.byId[id];
-    if (!sig) return null;
-    const key = depthKey(sig, priorById?.[id], weekly);
-    const edge = key && stateDepthEdgeKey(sig);
-    if (edge) return edgeSentence(sig, edge, locale, ctx.edgeTpl);
-    const template = key ? stateTpl.depth[id]?.[key]?.[locale] : null;
-    if (!template) return null;
-    return renderDepthSentence(id, locale, template, priorById?.[id]);
-  })
+  return STATE_BEAT_ORDER.map((id) =>
+    stateDepthSentence(ctx, stateTpl, locale, id, priorById, renderDepthSentence, weekly)
+  )
     .filter(Boolean)
     .join(' ');
+}
+
+/** One condition's numeric sentence, or null without a reading. */
+export function stateDepthSentence(
+  ctx,
+  stateTpl,
+  locale,
+  id,
+  priorById,
+  renderDepthSentence,
+  weekly = true
+) {
+  const sig = ctx.byId[id];
+  if (!sig) return null;
+  const key = depthKey(sig, priorById?.[id], weekly);
+  const edge = key && stateDepthEdgeKey(sig);
+  if (edge) return edgeSentence(sig, edge, locale, ctx.edgeTpl);
+  const template = key ? stateTpl.depth[id]?.[key]?.[locale] : null;
+  if (!template) return null;
+  return renderDepthSentence(id, locale, template, priorById?.[id]);
 }

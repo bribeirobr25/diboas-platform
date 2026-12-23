@@ -6,8 +6,8 @@
     "ogDescription": "Dólar, juros e liquidez: as condições por trás dos mercados, lidas com serenidade toda semana."
   },
   "hero": {
-    "kicker": "O cenário macro",
-    "subtitle": "O dólar, o custo do dinheiro e o dinheiro na praça: as condições por trás dos mercados."
+    "subtitle": "O dólar, o custo do dinheiro e o dinheiro na praça: as condições por trás dos mercados.",
+    "title": "Adelaide Market: cenário macro"
   },
   "conditions": {
     "title": "As três condições",
@@ -24,7 +24,7 @@
     "liquidity": {
       "title": "A liquidez",
       "active": "Em expansão",
-      "inactive": "Em contração"
+      "inactive": "Sem crescer"
     },
     "unavailable": "Indisponível"
   },
@@ -32,5 +32,6 @@
     "dollar": "Este medidor acompanha o dólar americano frente às principais moedas do mundo (o índice amplo do dólar). Quando o dólar enfraquece, o dinheiro no mundo tende a ficar mais fácil de conseguir; quando ele segue firme, o dinheiro continua apertado.",
     "rates": "É quanto o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos): o preço base do dinheiro. Quando ele cede, os outros investimentos têm uma régua mais baixa para passar; quando ele se mantém firme, a régua sobe.",
     "liquidity": "É o total de dinheiro rodando na economia americana (M2). Quando ele cresce, os mercados têm um pano de fundo favorável; quando encolhe, esse apoio é retirado."
-  }
+  },
+  "life": "Uma viagem paga em outra moeda pode acabar custando mais ou menos, dependendo do câmbio, e as condições de um empréstimo novo podem mudar quando o custo do dinheiro muda. Os números daqui vêm dos Estados Unidos e de uma média ampla de moedas: não são a cotação da sua viagem nem os juros que o seu banco oferece."
 }

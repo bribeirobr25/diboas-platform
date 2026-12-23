@@ -6,8 +6,8 @@
     "ogDescription": "Dólar, rendimientos y liquidez: las condiciones detrás de los mercados, leídas con serenidad cada semana."
   },
   "hero": {
-    "kicker": "El entorno macro",
-    "subtitle": "El dólar, el precio del dinero y cuánto dinero circula: las condiciones detrás de los mercados."
+    "subtitle": "El dólar, el precio del dinero y cuánto dinero circula: las condiciones detrás de los mercados.",
+    "title": "Adelaide Market: entorno macro"
   },
   "conditions": {
     "title": "Las tres condiciones",
@@ -24,7 +24,7 @@
     "liquidity": {
       "title": "La liquidez",
       "active": "En expansión",
-      "inactive": "En contracción"
+      "inactive": "Sin crecer"
     },
     "unavailable": "No disponible"
   },
@@ -32,5 +32,6 @@
     "dollar": "Este indicador sigue al dólar estadounidense frente a las principales monedas del mundo (el índice amplio del dólar). Cuando el dólar se debilita, el dinero en el mundo tiende a conseguirse con más facilidad; cuando se mantiene firme, el dinero sigue difícil de conseguir.",
     "rates": "Es lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años): el precio base del dinero. Cuando cede, las demás inversiones tienen un listón más bajo que superar; cuando se mantiene firme, el listón sube.",
     "liquidity": "Es el total de dinero que circula en la economía de Estados Unidos (M2). Cuando crece, los mercados tienen un trasfondo favorable; cuando se encoge, ese apoyo se retira."
-  }
+  },
+  "life": "Un viaje que se paga en otra moneda puede acabar costando más o menos según el tipo de cambio, y las condiciones de un préstamo nuevo pueden variar cuando varía el precio del dinero. Las cifras de esta página vienen de Estados Unidos y de una media amplia de monedas: no son el tipo de cambio de tu viaje ni el interés que te ofrece tu banco."
 }

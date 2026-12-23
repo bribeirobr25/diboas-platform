@@ -1004,10 +1004,10 @@
       "de": "||efd133d3cd8b"
     },
     "market.json:hero.subtitle": {
-      "en": "||6af4bfa874f0",
-      "pt-BR": "||8af80dc369ba",
-      "es": "||718126dc550b",
-      "de": "||6e9b9cc1d28d"
+      "en": "||122ed2e59c33",
+      "pt-BR": "||1231f4467e2f",
+      "es": "||1ac90371abb6",
+      "de": "||6da6d1fd977b"
     },
     "market.json:dashboard.lowReason.lead": {
       "en": "||79880a178ce3",
@@ -1166,16 +1166,16 @@
       "de": "||a975b3c70456"
     },
     "market.json:cta.headline": {
-      "en": "||9818491192c1",
-      "pt-BR": "||b0bff6d1ee9c",
-      "es": "||884661f59ad3",
-      "de": "||04923b656d11"
+      "en": "||f70a141422d4",
+      "pt-BR": "||a54d9b4f75d7",
+      "es": "||7a04176ba3e9",
+      "de": "||d16f41f24b5b"
     },
     "market.json:cta.body": {
-      "en": "||96defb1a1136",
-      "pt-BR": "||0f0c5eb452f5",
-      "es": "||9d21ba737df6",
-      "de": "||24a4dd1b7a60"
+      "en": "||f9633790f979",
+      "pt-BR": "||4f43deeae7c8",
+      "es": "||09c94e37941d",
+      "de": "||cecb72b11777"
     },
     "market.json:cta.shareText": {
       "en": "||4e46f454b2b0",
@@ -1236,6 +1236,426 @@
       "pt-BR": "|2|0950a8fd6a10",
       "es": "|2|0a5a48c237b8",
       "de": "|2|10d58aeb42f1"
+    },
+    "week-story.json:price.up": {
+      "en": "fromDate,fromPrice,pct,toDate,toPrice||629320f38dab",
+      "pt-BR": "fromDate,fromPrice,pct,toDate,toPrice||df503224a383",
+      "es": "fromDate,fromPrice,pct,toDate,toPrice||dc6cdce85a76",
+      "de": "fromDate,fromPrice,pct,toDate,toPrice||ff006fe0c29b"
+    },
+    "week-story.json:price.down": {
+      "en": "fromDate,fromPrice,pct,toDate,toPrice||33ef756541c8",
+      "pt-BR": "fromDate,fromPrice,pct,toDate,toPrice||b5735361aa90",
+      "es": "fromDate,fromPrice,pct,toDate,toPrice||0b4c10013355",
+      "de": "fromDate,fromPrice,pct,toDate,toPrice||c1aca1cd3d7e"
+    },
+    "week-story.json:price.flat": {
+      "en": "fromDate,fromPrice,toDate,toPrice||c55ec48cf1fa",
+      "pt-BR": "fromDate,fromPrice,toDate,toPrice||ef8730f9d8f7",
+      "es": "fromDate,fromPrice,toDate,toPrice||b19b0d580a14",
+      "de": "fromDate,fromPrice,toDate,toPrice||4c9e1cc59a02"
+    },
+    "week-story.json:price.flatOne": {
+      "en": "fromDate,toDate,toPrice||7cfa2f80cf66",
+      "pt-BR": "fromDate,toDate,toPrice||28034a63d241",
+      "es": "fromDate,toDate,toPrice||1ec5352b7091",
+      "de": "fromDate,toDate,toPrice||680e43768c2f"
+    },
+    "week-story.json:price.none": {
+      "en": "||b28b655b92a5",
+      "pt-BR": "||cf76294796ff",
+      "es": "||1c9b48526484",
+      "de": "||334d9dcbfdaa"
+    },
+    "week-story.json:price.apart": {
+      "en": "||3543e19a2292",
+      "pt-BR": "||04b63977dacf",
+      "es": "||94a5e99de2c9",
+      "de": "||fa08a3f696c6"
+    },
+    "week-story.json:change.up": {
+      "en": "now,prior||0580c9848112",
+      "pt-BR": "now,prior||a8ba892438d0",
+      "es": "now,prior||710f3a05fae1",
+      "de": "now,prior||f016b78e72db"
+    },
+    "week-story.json:change.down": {
+      "en": "now,prior||c47b9a52ee68",
+      "pt-BR": "now,prior||fea733554054",
+      "es": "now,prior||37879ae12906",
+      "de": "now,prior||078f8d9a3477"
+    },
+    "week-story.json:change.flat": {
+      "en": "now||c260e92968f2",
+      "pt-BR": "now||b862202c3b53",
+      "es": "now||eeb455d0305f",
+      "de": "now||724cbc4bf36c"
+    },
+    "week-story.json:moved.market.up": {
+      "en": "now,prior||24dba20e090e",
+      "pt-BR": "now,prior||bbb3117713c4",
+      "es": "now,prior||0a1ccfba36ab",
+      "de": "now,prior||532fb7fc9917"
+    },
+    "week-story.json:moved.market.down": {
+      "en": "now,prior||f520ddc68331",
+      "pt-BR": "now,prior||6eaba538ca0d",
+      "es": "now,prior||e10bbfc61672",
+      "de": "now,prior||c7e3283f9b95"
+    },
+    "week-story.json:moved.market.flat": {
+      "en": "now||4669f716102c",
+      "pt-BR": "now||57e71cedeab3",
+      "es": "now||a647f5ec96f7",
+      "de": "now||c31b1da41bf5"
+    },
+    "week-story.json:moved.money.up": {
+      "en": "now,prior||0a1a90012dfa",
+      "pt-BR": "now,prior||7286a680d55e",
+      "es": "now,prior||d46846369295",
+      "de": "now,prior||f68e360ff4ac"
+    },
+    "week-story.json:moved.money.down": {
+      "en": "now,prior||56232dcc459e",
+      "pt-BR": "now,prior||2239fb11978e",
+      "es": "now,prior||414beb7aa837",
+      "de": "now,prior||1e98a246f409"
+    },
+    "week-story.json:moved.money.flat": {
+      "en": "now||fca65d1ae874",
+      "pt-BR": "now||99edd0be3d0f",
+      "es": "now||00e9809f4ef5",
+      "de": "now||5d1182accc9b"
+    },
+    "week-story.json:moved.dollar.up": {
+      "en": "now,prior||3765c717ba43",
+      "pt-BR": "now,prior||1ac79b16bb4a",
+      "es": "now,prior||d7511501a821",
+      "de": "now,prior||b97409f4519a"
+    },
+    "week-story.json:moved.dollar.down": {
+      "en": "now,prior||40ac1aa5aabc",
+      "pt-BR": "now,prior||f59e58c264d0",
+      "es": "now,prior||74cbff0589a5",
+      "de": "now,prior||3aadf4236b77"
+    },
+    "week-story.json:moved.dollar.flat": {
+      "en": "now||35864d318b14",
+      "pt-BR": "now||a1c235b091fd",
+      "es": "now||7c1d75a79bb6",
+      "de": "now||049cc7600c2a"
+    },
+    "week-story.json:points.BTC-01.begins": {
+      "en": "close,ema20,monthName,priorClose|20|f4c0ef8c0034",
+      "pt-BR": "close,ema20,monthName,priorClose|20|f887dc7926d7",
+      "es": "close,ema20,monthName,priorClose|20|816c4dfdd2da",
+      "de": "close,ema20,monthName,priorClose|20|1235aad06ca8"
+    },
+    "week-story.json:points.BTC-01.stops": {
+      "en": "close,ema20,monthName,priorClose|20|5b61e1db537e",
+      "pt-BR": "close,ema20,monthName,priorClose|20|5f582ed60a8d",
+      "es": "close,ema20,monthName,priorClose|20|68f0eba3d7d8",
+      "de": "close,ema20,monthName,priorClose|20|9f15d5fabe9d"
+    },
+    "week-story.json:points.BTC-02.beginsAlso": {
+      "en": "sma50|50|2aef7be0113f",
+      "pt-BR": "sma50|50|e1f8e5395da1",
+      "es": "sma50|50|7fe165d6b26d",
+      "de": "sma50|50|aa981cf98f08"
+    },
+    "week-story.json:points.BTC-02.stopsAlso": {
+      "en": "sma50|50|5afd6a6230ae",
+      "pt-BR": "sma50|50|db50c81dc97f",
+      "es": "sma50|50|bd71f6ea7bbe",
+      "de": "sma50|50|960462e9d7fd"
+    },
+    "week-story.json:points.BTC-02.begins": {
+      "en": "close,monthName,priorClose,sma50|50|740ac615d47a",
+      "pt-BR": "close,monthName,priorClose,sma50|50|e2f07d417ce6",
+      "es": "close,monthName,priorClose,sma50|50|98e52790617a",
+      "de": "close,monthName,priorClose,sma50|50|7fb0606d0516"
+    },
+    "week-story.json:points.BTC-02.stops": {
+      "en": "close,monthName,priorClose,sma50|50|eb7878fb9df0",
+      "pt-BR": "close,monthName,priorClose,sma50|50|5bd02e76ef4b",
+      "es": "close,monthName,priorClose,sma50|50|57e5ad13eef9",
+      "de": "close,monthName,priorClose,sma50|50|83f87bebb40a"
+    },
+    "week-story.json:points.BTC-03.begins": {
+      "en": "monthName,rsiCur,rsiPrev||efcffb943156",
+      "pt-BR": "monthName,rsiCur,rsiPrev||c0c63bc928c3",
+      "es": "monthName,rsiCur,rsiPrev||170e5bdbb577",
+      "de": "monthName,rsiCur,rsiPrev||460243ddc804"
+    },
+    "week-story.json:points.BTC-03.stops": {
+      "en": "monthName,rsiCur,rsiPrev||a4423c1d110e",
+      "pt-BR": "monthName,rsiCur,rsiPrev||dbe9c6e86d72",
+      "es": "monthName,rsiCur,rsiPrev||5d1acd6bc3a2",
+      "de": "monthName,rsiCur,rsiPrev||a58245c8883c"
+    },
+    "week-story.json:points.BTC-04.begins": {
+      "en": "monthName,priorStochK,stochK|10|d3e552a65844",
+      "pt-BR": "monthName,priorStochK,stochK|10|f3e239c7aabd",
+      "es": "monthName,priorStochK,stochK|10|47cf3444fad7",
+      "de": "monthName,priorStochK,stochK|10|7ce860ffbfc1"
+    },
+    "week-story.json:points.BTC-04.stops": {
+      "en": "monthName,priorStochK,stochK|10|423bd2d52c22",
+      "pt-BR": "monthName,priorStochK,stochK|10|f8a04d732b42",
+      "es": "monthName,priorStochK,stochK|10|849be5458706",
+      "de": "monthName,priorStochK,stochK|10|3af53b1d8b8b"
+    },
+    "week-story.json:points.MAC-01.begins": {
+      "en": "change,ema20Precise|20,50|3c4134944e0f",
+      "pt-BR": "change,ema20Precise|20,50|b334b99b4610",
+      "es": "change,ema20Precise|20,50|d1e811106161",
+      "de": "change,ema20Precise|20,50|2a3320799b28"
+    },
+    "week-story.json:points.MAC-01.stops": {
+      "en": "change,ema20Precise,rsi|20,50|a7d09b2be749",
+      "pt-BR": "change,ema20Precise,rsi|20,50|ac0f8bdc5ece",
+      "es": "change,ema20Precise,rsi|20,50|165618c1b979",
+      "de": "change,ema20Precise,rsi|20,50|e0f518b7f58d"
+    },
+    "week-story.json:points.MAC-02.begins": {
+      "en": "change,ema20|20|e0ab405da315",
+      "pt-BR": "change,ema20|20|b2f02ac1552b",
+      "es": "change,ema20|20|9208a1912412",
+      "de": "change,ema20|20|161d40e3388a"
+    },
+    "week-story.json:points.MAC-02.stops": {
+      "en": "change,ema20|20|c2ce9b58a7eb",
+      "pt-BR": "change,ema20|20|31ee279a56d1",
+      "es": "change,ema20|20|5c59c3c3d502",
+      "de": "change,ema20|20|e86a223e8e77"
+    },
+    "week-story.json:points.MAC-03.begins": {
+      "en": "monthName,roc12m|2|9b45c058607b",
+      "pt-BR": "monthName,roc12m|2|1ca61d6b08a7",
+      "es": "monthName,roc12m|2|22268fcaf002",
+      "de": "monthName,roc12m|2|3b0dade39cbe"
+    },
+    "week-story.json:points.MAC-03.stops": {
+      "en": "momSigned,monthName,roc12m|2|b77f41a08df9",
+      "pt-BR": "momSigned,monthName,roc12m|12,2|0a51ecf40cb1",
+      "es": "momSigned,monthName,roc12m|2|d50516ab9e28",
+      "de": "momSigned,monthName,roc12m|2|15c7a90e08fc"
+    },
+    "week-story.json:points.ETF-01.begins": {
+      "en": "positives,priorPositives|3,4|3e2e01215dcc",
+      "pt-BR": "positives,priorPositives|3,4|ce728c7c808a",
+      "es": "positives,priorPositives|3,4|7dcb9e4a7925",
+      "de": "positives,priorPositives|3,4|5a8c8daa1435"
+    },
+    "week-story.json:points.ETF-01.stops": {
+      "en": "positives,priorPositives|3,4|e3937d6d84b1",
+      "pt-BR": "positives,priorPositives|3,4|7ad61edbb60a",
+      "es": "positives,priorPositives|3,4|678e41af1fde",
+      "de": "positives,priorPositives|3,4|6fc61830c538"
+    },
+    "week-story.json:points.REL-01.begins": {
+      "en": "change,ratioEma|20|f469f51af8d2",
+      "pt-BR": "change,ratioEma|20|25088019ab27",
+      "es": "change,ratioEma|20|012e68a843d3",
+      "de": "change,ratioEma|20|d7d4d60de99d"
+    },
+    "week-story.json:points.REL-01.stops": {
+      "en": "change,ratioEma|20|8dd407c36d7b",
+      "pt-BR": "change,ratioEma|20|f55812d8f15d",
+      "es": "change,ratioEma|20|2db18215d76c",
+      "de": "change,ratioEma|20|ea78dbedb007"
+    },
+    "week-story.json:points.REL-02.begins": {
+      "en": "change,ratioEma|20|22e2626921e4",
+      "pt-BR": "change,ratioEma|20|084d042afa08",
+      "es": "change,ratioEma|20|d592c7164ce7",
+      "de": "change,ratioEma|20|78361aca73c7"
+    },
+    "week-story.json:points.REL-02.stops": {
+      "en": "change,ratioEma|20|c6968f5c459b",
+      "pt-BR": "change,ratioEma|20|ebc6ce2c9ed9",
+      "es": "change,ratioEma|20|3ed394bd168b",
+      "de": "change,ratioEma|20|a25915517526"
+    },
+    "week-story.json:points.REL-03.begins": {
+      "en": "change,ema20|20|b41ff49fa5aa",
+      "pt-BR": "change,ema20|20|8f57880c0ceb",
+      "es": "change,ema20|20|8dfdcb9faa1e",
+      "de": "change,ema20|20|712f08f5fdd8"
+    },
+    "week-story.json:points.REL-03.stops": {
+      "en": "change,ema20|20|ea11034360f8",
+      "pt-BR": "change,ema20|20|f168dcd07145",
+      "es": "change,ema20|20|f7e934721658",
+      "de": "change,ema20|20|8fa78b8f4db7"
+    },
+    "week-story.json:join.others": {
+      "en": "||9eb737953527",
+      "pt-BR": "||9c55393b14ad",
+      "es": "||eb3f98e5aec6",
+      "de": "||8cf3445f5cc8"
+    },
+    "week-story.json:join.watch": {
+      "en": "a,b||10f2aaad603f",
+      "pt-BR": "a,b||cc863d99801d",
+      "es": "a,b||4005f62ddfea",
+      "de": "a,b||f30cc0fb6d16"
+    },
+    "week-story.json:join.unknown": {
+      "en": "||1b9e771463ec",
+      "pt-BR": "||f2d424e7de14",
+      "es": "||1366f84c1b32",
+      "de": "||1f33953c5501"
+    },
+    "week-story.json:card.pause": {
+      "en": "||9da193542f9d",
+      "pt-BR": "||913fafc242fe",
+      "es": "||5aef9528579d",
+      "de": "||0c788cb2c1e6"
+    },
+    "week-story.json:card.return": {
+      "en": "||9ff5d7827f5b",
+      "pt-BR": "||0d17989b7d8a",
+      "es": "||d9d8f41ebf9a",
+      "de": "||c2df2e21cf90"
+    },
+    "week-story.json:card.gap": {
+      "en": "||6b57c613095f",
+      "pt-BR": "||fe6af1bdc28c",
+      "es": "||a79f3d9d79d6",
+      "de": "||fd8f431dcaec"
+    },
+    "week-story.json:card.back": {
+      "en": "||9b70f461c77d",
+      "pt-BR": "||cb808425a507",
+      "es": "||10c35efb7879",
+      "de": "||e88ea1027e9b"
+    },
+    "week-story.json:card.watching": {
+      "en": "phrase||c335117b26c6",
+      "pt-BR": "phrase||2db7f1a1c096",
+      "es": "phrase||618c281d0a01",
+      "de": "phrase||57f377251b8a"
+    },
+    "week-story.json:figure.average": {
+      "en": "average,now|20|f7abc4e27ac5",
+      "pt-BR": "average,now|20|aeaa175c78fe",
+      "es": "average,now|20|af43018e9d5c",
+      "de": "average,now|20|1060a8851f99"
+    },
+    "week-story.json:figure.year": {
+      "en": "monthName,roc12m||761bc339a9f4",
+      "pt-BR": "monthName,roc12m|12|a1f6051dd8b7",
+      "es": "monthName,roc12m||881dbf504246",
+      "de": "monthName,roc12m||02ee7cd24e18"
+    },
+    "week-story.json:figure.yearNot": {
+      "en": "momSigned,monthName,roc12m||ac9885cabac3",
+      "pt-BR": "momSigned,monthName,roc12m|12|52200dd1fcff",
+      "es": "momSigned,monthName,roc12m||b6ceb23323f4",
+      "de": "momSigned,monthName,roc12m||4159ac6bcf6a"
+    },
+    "market.json:dashboard.signalsSectionTitle": {
+      "en": "||fbdf1077f5d9",
+      "pt-BR": "||7de7b32f61ce",
+      "es": "||c6f7689da81b",
+      "de": "||56b9d7bf0eff"
+    },
+    "market.json:steps.happened": {
+      "en": "||483bd49023ae",
+      "pt-BR": "||c18c46e8b873",
+      "es": "||9a6034297db0",
+      "de": "||2c553445fc2a"
+    },
+    "market.json:steps.reading": {
+      "en": "||f7be5c1997e0",
+      "pt-BR": "||89128b6faefc",
+      "es": "||9f7aee9a3ed0",
+      "de": "||bb49e342e62f"
+    },
+    "market.json:steps.why": {
+      "en": "||b8bda68d8574",
+      "pt-BR": "||5c13a7b3e479",
+      "es": "||040639931b77",
+      "de": "||d2c12d82b201"
+    },
+    "market.json:steps.watching": {
+      "en": "||649e2adef146",
+      "pt-BR": "||d4d25479130e",
+      "es": "||fd2dafce2fbc",
+      "de": "||44292a125830"
+    },
+    "market.json:steps.life": {
+      "en": "||112547cb9f4e",
+      "pt-BR": "||99ba6a8b0f1b",
+      "es": "||9be8d8b373e7",
+      "de": "||cfa8f9e3d718"
+    },
+    "market.json:umbrella.why": {
+      "en": "||c9c6bb5c844a",
+      "pt-BR": "||8b1484e39fd5",
+      "es": "||ae684f66c549",
+      "de": "||6272ab64c529"
+    },
+    "market.json:umbrella.links.bitcoin": {
+      "en": "||2c52ab02b841",
+      "pt-BR": "||e7f456de8da6",
+      "es": "||e1361ef11939",
+      "de": "||c266406379a1"
+    },
+    "market.json:umbrella.links.backdrop": {
+      "en": "||d35c3b5f962c",
+      "pt-BR": "||b821e25799f4",
+      "es": "||109775e28e74",
+      "de": "||fd8db65bf628"
+    },
+    "market.json:umbrella.conditions.liquidity.inactive": {
+      "en": "||368662ffde45",
+      "pt-BR": "||f0fc9b7cfbd6",
+      "es": "||e17b3d70d05a",
+      "de": "||0ac5120e2929"
+    },
+    "market-bitcoin.json:hero.title": {
+      "en": "||5b1294dbdbfe",
+      "pt-BR": "||5b1294dbdbfe",
+      "es": "||5b1294dbdbfe",
+      "de": "||5b1294dbdbfe"
+    },
+    "market-bitcoin.json:why": {
+      "en": "|four|4407cec713bf",
+      "pt-BR": "|quatro|efde28a75e31",
+      "es": "|cuatro|94566f581d1d",
+      "de": "|vier|09f7414fdf63"
+    },
+    "market-bitcoin.json:life": {
+      "en": "||368b16948b3b",
+      "pt-BR": "||d15f8ac59aec",
+      "es": "||1353e4a86bab",
+      "de": "||f6967ee6c969"
+    },
+    "market-bitcoin.json:dashboard.priceSource": {
+      "en": "fridayDate||7a390cacb4ee",
+      "pt-BR": "fridayDate||6d3a2e3ea584",
+      "es": "fridayDate||dce34e6aa63a",
+      "de": "fridayDate||ce308d6526f3"
+    },
+    "market-backdrop.json:hero.title": {
+      "en": "||8015940f9160",
+      "pt-BR": "||8b756cd5006c",
+      "es": "||4df931e3dd0b",
+      "de": "||721f046111fe"
+    },
+    "market-backdrop.json:life": {
+      "en": "||841b8b9e3fec",
+      "pt-BR": "||c9f3cef7a60d",
+      "es": "||8a1e13033bc6",
+      "de": "||faed3c6a26f5"
+    },
+    "market-backdrop.json:conditions.liquidity.inactive": {
+      "en": "||87b35521db0f",
+      "pt-BR": "||576dca4ebcff",
+      "es": "||319bacd98b19",
+      "de": "||35ef2164e548"
     }
   },
   "termPins": [

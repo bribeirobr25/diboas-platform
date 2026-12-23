@@ -92,6 +92,7 @@
 }
 .name {
   display: block;
+  margin: 0;
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: var(--editorial-font-size-signal-figure);
   font-weight: 400;
@@ -99,6 +100,7 @@
   color: var(--editorial-ink);
 }
 .desc {
+  display: block;
   color: var(--editorial-ink-soft);
   font-size: var(--font-size-sm);
   line-height: 1.55;

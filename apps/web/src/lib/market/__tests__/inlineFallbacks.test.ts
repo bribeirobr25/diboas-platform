@@ -43,7 +43,7 @@ export function inlineFallbacks(source: string): Array<{ key: string; fallback: 
  * view's namespace before the shared `market` one.
  */
 const FILES: Array<[file: string, chain: string[], minCalls: number]> = [
-  ['MarketViewShell.tsx', ['market'], 40],
+  ['MarketViewShell.tsx', ['market', 'market-bitcoin'], 40], // `why`, `life`: Bitcoin's own
   ['UmbrellaView.tsx', ['market'], 19], // 19 since P19 B2 dropped the band's waitlist label
   ['StateViewSections.tsx', ['market-backdrop', 'market'], 4],
 ];
@@ -64,8 +64,8 @@ describe('/market inline fallbacks equal the approved en copy', () => {
   // The shell serves two views, so its fallbacks are the shared texts; a view's own text comes
   // first. These are the only fallbacks a view replaces: each is pinned in its own catalogue test.
   it.each([
-    ['market-bitcoin', ['dashboard.dataSource', 'hero.subtitle', 'seo.description']],
-    ['market-backdrop', ['hero.kicker', 'hero.subtitle', 'seo.description']],
+    ['market-bitcoin', ['dashboard.dataSource', 'hero.subtitle', 'hero.title', 'seo.description']],
+    ['market-backdrop', ['hero.subtitle', 'hero.title', 'life', 'seo.description']],
   ])('should know which shared fallbacks %s replaces with its own text', (ns, expected) => {
     const own = en(ns);
     const calls = inlineFallbacks(readFileSync(join(VIEWS, 'MarketViewShell.tsx'), 'utf8'));

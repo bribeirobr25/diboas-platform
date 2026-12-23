@@ -154,6 +154,7 @@ describe('BTC-WEEK-1: the file', () => {
       .filter((f) => /btc-week/.test(fs.readFileSync(path.join(SCRIPTS, f), 'utf8')));
     expect(readers.sort()).toEqual([
       'market-data/publish-btc-week.mjs',
+      'market-refresh/generate.mjs', // tells the week (docs #368); it writes words, never a score
       'market-refresh/lib/btc-week.mjs',
     ]);
   });

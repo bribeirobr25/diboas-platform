@@ -25,7 +25,23 @@
         "Bitcoin lost ground to the Nasdaq: it sits 28.3% below its 20-week trend (1.84 against 2.56), a wider gap than a week ago, so it adds no point",
         "The Nasdaq rose to 24,888 but is still about 0.9% below its own 20-week trend of 25,104, so it adds no point"
       ],
-      "plain": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score. Counting only the other measures, the score fell from 3 to 2 of 14. Taken together, our reading is hostile: almost none of the conditions we track are favorable. What we're watching: whether the Nasdaq stock index rises above its own trend, and whether the dollar turns soft."
+      "plain": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score. Counting only the other measures, the score fell from 3 to 2 of 14. Taken together, our reading is hostile: almost none of the conditions we track are favorable. What we're watching: whether the Nasdaq stock index rises above its own trend, and whether the dollar turns soft.",
+      "story": {
+        "happened": [
+          "Between December 11 and 18, Bitcoin fell 2.5%, from US$46,900 to US$45,730.",
+          "One week's price is one thing. Our reading is another: it looks at Bitcoin's longer trend and at the conditions around it, and gives points for what is favorable.",
+          "The cost of money in the US rose from 4.88% to 4.98% in a week and is no longer below its 20-week average (4.91%). That is why it no longer adds its point.",
+          "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score. Counting only the other measures, the score fell from 3 to 2 of 14. Taken together, our reading is hostile: almost none of the conditions we track are favorable."
+        ],
+        "watching": "We are keeping an eye on whether the Nasdaq stock index rises above its own trend, and whether the dollar turns soft. We do not know what will happen.",
+        "card": [
+          "Between December 11 and 18, Bitcoin fell 2.5%, from US$46,900 to US$45,730.",
+          "Taken together, our reading is hostile: almost none of the conditions we track are favorable.",
+          "Our measure of the big Bitcoin funds counts again, with new data. That is about our data, not about the market.",
+          "What we are watching: whether the Nasdaq stock index rises above its own trend."
+        ],
+        "price_day": "2026-12-18"
+      }
     },
     "pt-BR": {
       "short": "A nota caiu de 3 para 2 de 14 nesta semana. Esse ponto a menos tira a leitura de Defensivo e a coloca em Hostil, o mais baixo dos nossos níveis. A mudança veio dos juros americanos: a taxa de 10 anos subiu para 4,98%, logo acima da sua tendência de 20 semanas, de 4,91%, e por isso deixou de somar o seu ponto. Restam dois pontos: o dinheiro na praça, ainda com o dado de outubro, e o mais rápido dos medidores mensais do Bitcoin. O quadro mensal do próprio Bitcoin é o mesmo de uma semana atrás, porque ainda lê o fechamento de 30 de novembro. O dólar ficou um pouco mais acima da sua tendência, e o Bitcoin perdeu terreno para o ouro e para a Nasdaq. Já a Nasdaq subiu e está cerca de 0,9% abaixo da sua tendência.",
@@ -45,7 +61,23 @@
         "O Bitcoin perdeu terreno para a Nasdaq: está 28,3% abaixo da sua tendência de 20 semanas (1,84 contra 2,56), uma distância maior do que há uma semana, então não soma ponto",
         "A Nasdaq subiu para 24.888, mas ainda está cerca de 0,9% abaixo da sua própria tendência de 20 semanas, de 25.104, então não soma ponto"
       ],
-      "plain": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota. Contando só os outros medidores, a nota caiu de 3 para 2 de 14. No conjunto, nossa leitura é hostil: quase nenhuma das condições que acompanhamos é favorável. O que estamos observando: se o índice de ações Nasdaq passa para cima da própria tendência, e se o dólar fica fraco."
+      "plain": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota. Contando só os outros medidores, a nota caiu de 3 para 2 de 14. No conjunto, nossa leitura é hostil: quase nenhuma das condições que acompanhamos é favorável. O que estamos observando: se o índice de ações Nasdaq passa para cima da própria tendência, e se o dólar fica fraco.",
+      "story": {
+        "happened": [
+          "Entre 11 e 18 de dezembro, o Bitcoin caiu 2,5%, de US$ 46.900 para US$ 45.730.",
+          "O preço de uma semana é uma coisa. A nossa leitura é outra: ela olha para a tendência mais longa do Bitcoin e para as condições em volta dele, e dá pontos para o que é favorável.",
+          "O custo do dinheiro nos Estados Unidos subiu de 4,88% para 4,98% em uma semana e já não está abaixo da sua média de 20 semanas (4,91%). Por isso, deixou de somar o seu ponto.",
+          "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota. Contando só os outros medidores, a nota caiu de 3 para 2 de 14. No conjunto, nossa leitura é hostil: quase nenhuma das condições que acompanhamos é favorável."
+        ],
+        "watching": "Vamos observar se o índice de ações Nasdaq passa para cima da própria tendência, e se o dólar fica fraco. Não sabemos o que vai acontecer.",
+        "card": [
+          "Entre 11 e 18 de dezembro, o Bitcoin caiu 2,5%, de US$ 46.900 para US$ 45.730.",
+          "No conjunto, nossa leitura é hostil: quase nenhuma das condições que acompanhamos é favorável.",
+          "O nosso medidor dos grandes fundos de Bitcoin voltou a contar, com dados novos. É uma mudança nos nossos dados, não um movimento do mercado.",
+          "O que estamos acompanhando: se o índice de ações Nasdaq passa para cima da própria tendência."
+        ],
+        "price_day": "2026-12-18"
+      }
     },
     "es": {
       "short": "La puntuación bajó de 3 a 2 de 14 esta semana. Ese punto de menos lleva la lectura de Defensivo a Hostil, el más bajo de nuestros niveles. El cambio vino de los intereses en Estados Unidos: el tipo a 10 años subió al 4,98%, justo por encima de su tendencia de 20 semanas, del 4,91%, y por eso ya no suma su punto. Quedan dos puntos: el dinero en circulación, todavía con el dato de octubre, y el más rápido de los medidores mensuales de Bitcoin. El panorama mensual del propio Bitcoin es el mismo que hace una semana, porque todavía lee el cierre del 30 de noviembre. El dólar se alejó un poco más por encima de su tendencia, y Bitcoin perdió terreno frente al oro y frente al Nasdaq. El Nasdaq, en cambio, subió y está alrededor de un 0,9% por debajo de su tendencia.",
@@ -65,7 +97,23 @@
         "Bitcoin perdió terreno frente al Nasdaq: está un 28,3% por debajo de su tendencia de 20 semanas (1,84 frente a 2,56), una distancia mayor que hace una semana, así que no suma ningún punto",
         "El Nasdaq subió a 24.888, pero todavía está alrededor de un 0,9% por debajo de su propia tendencia de 20 semanas, de 25.104, así que no suma ningún punto"
       ],
-      "plain": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación. Contando solo los demás indicadores, la puntuación bajó de 3 a 2 de 14. En conjunto, nuestra lectura es hostil: casi ninguna de las condiciones que seguimos es favorable. Lo que observamos: si el índice bursátil Nasdaq sube por encima de su propia tendencia, y si el dólar pasa a estar débil."
+      "plain": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación. Contando solo los demás indicadores, la puntuación bajó de 3 a 2 de 14. En conjunto, nuestra lectura es hostil: casi ninguna de las condiciones que seguimos es favorable. Lo que observamos: si el índice bursátil Nasdaq sube por encima de su propia tendencia, y si el dólar pasa a estar débil.",
+      "story": {
+        "happened": [
+          "Entre el 11 y el 18 de diciembre, Bitcoin bajó un 2,5%, de 46.900 a 45.730 dólares estadounidenses.",
+          "El precio de Bitcoin en una semana es una cosa. Nuestra lectura es otra: mira su tendencia más larga y las condiciones que lo rodean, y da puntos a lo que es favorable.",
+          "El precio del dinero en Estados Unidos subió de 4,88% a 4,98% en una semana y ya no está por debajo de su media de 20 semanas (4,91%). Por eso, deja de sumar su punto.",
+          "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación. Contando solo los demás indicadores, la puntuación bajó de 3 a 2 de 14. En conjunto, nuestra lectura es hostil: casi ninguna de las condiciones que seguimos es favorable."
+        ],
+        "watching": "Vamos a observar si el índice bursátil Nasdaq sube por encima de su propia tendencia, y si el dólar pasa a estar débil. No sabemos qué va a pasar.",
+        "card": [
+          "Entre el 11 y el 18 de diciembre, Bitcoin bajó un 2,5%, de 46.900 a 45.730 dólares estadounidenses.",
+          "En conjunto, nuestra lectura es hostil: casi ninguna de las condiciones que seguimos es favorable.",
+          "Nuestro indicador de los grandes fondos de Bitcoin vuelve a contar, con datos nuevos. Eso tiene que ver con nuestros datos, no con el mercado.",
+          "Lo que seguimos de cerca: si el índice bursátil Nasdaq sube por encima de su propia tendencia."
+        ],
+        "price_day": "2026-12-18"
+      }
     },
     "de": {
       "short": "Der Wert ist diese Woche von 3 auf 2 von 14 gefallen. Dieser eine Punkt verschiebt die Einordnung von Defensiv zu Ungünstig, der niedrigsten unserer Stufen. Der Grund sind die US-Zinsen: Der Zehnjahreszins stieg auf 4,98% und liegt knapp über seinem 20-Wochen-Trend von 4,91%, deshalb bringt er seinen Punkt nicht mehr. Zwei Punkte bleiben: das Geld im Umlauf, weiterhin mit dem Oktober-Wert, und der schnellste der monatlichen Messwerte von Bitcoin. Das Monatsbild von Bitcoin selbst ist dasselbe wie vor einer Woche, weil es weiterhin den Schluss vom 30. November liest. Der Dollar hat sich noch etwas weiter nach oben von seinem Trend entfernt, und Bitcoin hat gegenüber Gold und dem Nasdaq an Boden verloren. Der Nasdaq selbst ist gestiegen und liegt rund 0,9% unter seinem Trend.",
@@ -85,7 +133,23 @@
         "Bitcoin hat gegenüber dem Nasdaq an Boden verloren: Er liegt 28,3% unter seinem 20-Wochen-Trend (1,84 gegenüber 2,56), ein größerer Abstand als vor einer Woche; das bringt keinen Punkt",
         "Der Nasdaq stieg auf 24.888, liegt aber noch rund 0,9% unter seinem eigenen 20-Wochen-Trend von 25.104; er bringt keinen Punkt"
       ],
-      "plain": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht. Nur die übrigen Kennzahlen gezählt, sank der Wert von 3 auf 2 von 14. Insgesamt ist unsere Einschätzung ungünstig: Kaum eine der Bedingungen, die wir verfolgen, ist günstig. Worauf wir achten: ob der Aktienindex Nasdaq über seinen eigenen Trend steigt und ob der Dollar schwach wird."
+      "plain": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht. Nur die übrigen Kennzahlen gezählt, sank der Wert von 3 auf 2 von 14. Insgesamt ist unsere Einschätzung ungünstig: Kaum eine der Bedingungen, die wir verfolgen, ist günstig. Worauf wir achten: ob der Aktienindex Nasdaq über seinen eigenen Trend steigt und ob der Dollar schwach wird.",
+      "story": {
+        "happened": [
+          "Zwischen dem 11. und dem 18. Dezember ist Bitcoin um 2,5% gefallen, von 46.900 auf 45.730 US-Dollar.",
+          "Der Bitcoin-Preis einer Woche ist das eine, unsere Einschätzung das andere: Sie schaut auf den längeren Trend von Bitcoin und auf die Bedingungen rundherum und gibt Punkte für das, was günstig ist.",
+          "Der Preis des Geldes in den USA ist in einer Woche von 4,88% auf 4,98% gestiegen und liegt nicht mehr unter seinem 20-Wochen-Durchschnitt (4,91%). Deshalb gibt es dafür keinen Punkt mehr.",
+          "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht. Nur die übrigen Kennzahlen gezählt, sank der Wert von 3 auf 2 von 14. Insgesamt ist unsere Einschätzung ungünstig: Kaum eine der Bedingungen, die wir verfolgen, ist günstig."
+        ],
+        "watching": "Wir behalten im Blick, ob der Aktienindex Nasdaq über seinen eigenen Trend steigt und ob der Dollar schwach wird. Was passieren wird, wissen wir nicht.",
+        "card": [
+          "Zwischen dem 11. und dem 18. Dezember ist Bitcoin um 2,5% gefallen, von 46.900 auf 45.730 US-Dollar.",
+          "Insgesamt ist unsere Einschätzung ungünstig: Kaum eine der Bedingungen, die wir verfolgen, ist günstig.",
+          "Unsere Kennzahl zu den großen Bitcoin-Fonds zählt wieder mit, auf Basis neuer Daten. Das betrifft unsere Daten, nicht den Markt.",
+          "Worauf wir achten: ob der Aktienindex Nasdaq über seinen eigenen Trend steigt."
+        ],
+        "price_day": "2026-12-18"
+      }
     }
   },
   "signal_groups": [

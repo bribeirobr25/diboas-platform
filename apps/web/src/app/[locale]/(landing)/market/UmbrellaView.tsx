@@ -19,7 +19,7 @@ import { PageI18nProvider } from '@/components/Providers';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
-import { MarketHeroCanvas, MarketCtaBand, MarketInteractionTracker } from '@/components/Market';
+import { MarketCtaBand, MarketInteractionTracker } from '@/components/Market';
 import { MARKET_EVENTS } from '@/lib/market/constants';
 import { Container } from '@/components/UI/Container';
 import { LocaleLink } from '@/components/UI/LocaleLink';
@@ -35,6 +35,9 @@ import { marketCollectionSchema } from '@/lib/market/structuredData';
 import { umbrellaCardModel, type UmbrellaCardModel } from '@/lib/market/umbrellaModel';
 import { switcherDestinations, viewPath } from '@/lib/market/viewRegistry';
 import { BACKDROP_CONDITIONS, regimeLabelMap } from '@/lib/market/presentationState';
+import { MarketHero } from './MarketHero';
+import { MarketViewSwitcher } from './MarketViewSwitcher';
+import { TextSection } from './TextSection';
 import styles from './page.module.css';
 
 const CONDITION_LABEL_KEYS: Record<string, string> = Object.fromEntries(
@@ -76,7 +79,7 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
   const heroTitle = t('hero.title', 'Adelaide Market');
   const heroSubtitle = t(
     'hero.subtitle',
-    'A calm read on the financial markets, without the noise.'
+    'A conversation about what happened in the markets, what we are watching this week, and how understanding all of it can help you reach your goals.'
   );
 
   const breadcrumbData = SEOMetadataFactory.generateBreadcrumbs(
@@ -106,6 +109,13 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
         ? t('umbrella.direction.down', 'eased this week')
         : t('umbrella.direction.held', 'held this week');
 
+  const linkText = (slug: string, label: string) =>
+    slug === 'bitcoin'
+      ? t('umbrella.links.bitcoin', 'Understand what happened with Bitcoin')
+      : slug === 'backdrop'
+        ? t('umbrella.links.backdrop', 'Understand the conditions behind the markets')
+        : label;
+
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData
@@ -113,39 +123,19 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
       />
 
       <div className={`main-page-wrapper ${styles.editorial}`}>
-        <section className={styles.hero} id="market-top">
-          <MarketHeroCanvas />
-          <div className={styles.grain} aria-hidden="true" />
-          <Container size="md">
-            <div className={styles.heroInner}>
-              <div className={styles.masthead}>
-                <span className={styles.eyebrow}>{t('umbrella.kicker', 'Weekly macro reads')}</span>
-                {(() => {
-                  const d = sharedRegime?.last_updated_at
-                    ? new Date(sharedRegime.last_updated_at)
-                    : null;
-                  return d && !Number.isNaN(d.getTime()) ? (
-                    <span className={styles.heroDate}>
-                      {d.toLocaleDateString(locale, {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                        // UTC, like the chart's dates: the run day must not move with the
-                        // server's timezone (2026-10-18 compliance pass).
-                        timeZone: 'UTC',
-                      })}
-                    </span>
-                  ) : null;
-                })()}
-              </div>
-              <h1 className={styles.heroTitle} id="hero-market-title">
-                {heroTitle.split(' ').slice(0, -1).join(' ')}{' '}
-                <em className={styles.heroTitleAccent}>{heroTitle.split(' ').slice(-1)}</em>
-              </h1>
-              <p className={styles.standfirst}>{heroSubtitle}</p>
-            </div>
-          </Container>
-        </section>
+        <MarketHero
+          title={heroTitle}
+          line={heroSubtitle}
+          updatedAt={sharedRegime?.last_updated_at}
+          locale={locale}
+          dateFirst
+        />
+
+        <MarketViewSwitcher
+          activeSlug="umbrella"
+          labelFor={(v) => pageMessages[`market.views.${v.slug}`] ?? v.slug}
+          navLabel={t('umbrella.switcherAriaLabel', 'Market views')}
+        />
 
         {allDegraded ? (
           <Container size="md">
@@ -172,6 +162,39 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
               <ul className={styles.umbrellaGrid}>
                 {cards.map(({ model, label }) => (
                   <li key={model.slug} className={styles.umbrellaCard}>
+                    <h2 className={styles.umbrellaCardTitle}>{label}</h2>
+                    {/* Someone telling you the week, then the state in small words. No score
+                        number (MM-2). An edition without lines shows the state row alone. */}
+                    {!model.available ? (
+                      <p className={styles.umbrellaCardRead}>
+                        {t('umbrella.cardUnavailable', 'This read is temporarily unavailable.')}
+                      </p>
+                    ) : (
+                      <>
+                        {model.lines.map((line) => (
+                          <p key={line} className={styles.umbrellaCardPlain}>
+                            {line}
+                          </p>
+                        ))}
+                        {model.grammar === 'scored' && model.bandCode ? (
+                          <p className={styles.umbrellaCardMeta} data-band={model.bandCode}>
+                            <strong>{regimeLabels[model.bandCode] ?? model.bandCode}</strong>
+                            {model.direction ? <> · {directionLabel(model.direction)}</> : null}
+                          </p>
+                        ) : model.conditions ? (
+                          <p className={styles.umbrellaCardMeta}>
+                            {model.conditions
+                              .map((c) => {
+                                const key = CONDITION_LABEL_KEYS[c.id];
+                                return t(`umbrella.conditions.${key}.${c.word}`, key);
+                              })
+                              .join(' · ')}
+                          </p>
+                        ) : null}
+                      </>
+                    )}
+                    {/* The link is its own few words, so a screen reader hears where it goes and
+                        not the whole card; CSS stretches it over the card. */}
                     <LocaleLink
                       href={model.path}
                       prefetch={false}
@@ -179,57 +202,32 @@ export async function UmbrellaView({ locale }: UmbrellaViewProps) {
                       data-market-event={MARKET_EVENTS.VIEW_SWITCHED}
                       data-market-value={model.slug}
                     >
-                      <h2 className={styles.umbrellaCardTitle}>{label}</h2>
-                      {/* View-voice wave (2026-08-14): the PLAIN line is the
-                          card's message; band/condition words demote to a small
-                          meta row (the shared grammar stays, the jargon stops
-                          leading). Cycles without a plain layer render the meta
-                          row alone — never blank. */}
-                      {!model.available ? (
-                        <p className={styles.umbrellaCardRead}>
-                          {t('umbrella.cardUnavailable', 'This read is temporarily unavailable.')}
-                        </p>
-                      ) : (
-                        <>
-                          {model.plainLine ? (
-                            <p className={styles.umbrellaCardPlain}>{model.plainLine}</p>
-                          ) : null}
-                          {model.grammar === 'scored' && model.bandCode ? (
-                            <p className={styles.umbrellaCardMeta} data-band={model.bandCode}>
-                              <strong>{regimeLabels[model.bandCode] ?? model.bandCode}</strong>
-                              {model.direction ? <> · {directionLabel(model.direction)}</> : null}
-                            </p>
-                          ) : model.conditions ? (
-                            <p className={styles.umbrellaCardMeta}>
-                              {model.conditions
-                                .map((c) => {
-                                  const key = CONDITION_LABEL_KEYS[c.id];
-                                  return t(`umbrella.conditions.${key}.${c.word}`, key);
-                                })
-                                .join(' · ')}
-                            </p>
-                          ) : null}
-                        </>
-                      )}
-                      <span className={styles.umbrellaCardCta}>
-                        {t('umbrella.cardCta', 'Read the full view')}
-                      </span>
+                      {linkText(model.slug, label)}
                     </LocaleLink>
                   </li>
                 ))}
               </ul>
             </section>
           </SectionErrorBoundary>
+          <TextSection
+            step="why"
+            title={t('steps.why', 'Why it matters')}
+            paragraphs={[
+              t(
+                'umbrella.why',
+                'The dollar, interest rates and the markets can seem far away, but they touch everyday things: what a trip costs, the terms of a loan, what your savings can buy. Here we tell you what happened, in plain words. What you do with it is up to you.'
+              ),
+            ]}
+          />
         </Container>
 
         <MarketInteractionTracker view="umbrella" />
         <MarketCtaBand
           locale={locale}
-          cadence={t('cta.cadence', 'Updated weekly')}
-          headline={t('cta.headline', 'A calm read, every week.')}
+          headline={t('cta.headline', 'What do you want to achieve?')}
           body={t(
             'cta.body',
-            'Adelaide Market is free and refreshed every week. To try a plan of your own, open the App: it runs on play money.'
+            'Try giving your money a goal in Practice, our App. It runs on play money, so no real money moves.'
           )}
           shareLabel={t('cta.share', 'Share')}
           shareCopied={t('cta.shareCopied', 'Link copied')}

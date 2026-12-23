@@ -60,29 +60,37 @@ function watchingIds(signals, phrases) {
   return two;
 }
 
-export function composePlainSummary(ctx, locale) {
+/** The parts of the plain read: the score sentence, the standing read, the phrases to watch. */
+export function plainParts(ctx, locale) {
   const { plainTpl, phrases, regimeCode, computedAt, signals, opener } = ctx;
   // Monthly "standing" read (transition-agnostic: state + why), rotated weekly.
   const variants = plainTpl[regimeCode].standing;
   const week = isoWeek(computedAt.slice(0, 10));
-  const standing = variants[week % variants.length][locale];
+  const template = variants[week % variants.length][locale];
   // 5.192: the phrase must match the state the signal is ACTUALLY in. Keying by
-  // id alone emitted a phrase written for the opposite state — production read
+  // id alone emitted a phrase written for the opposite state: production read
   // "nearly all of what we track is aligned toward the price. What we're
   // watching: whether the price can climb back above its long middle line"
   // while BTC-01 was ACTIVE and already above that line.
-  const picks = watchingIds(signals, phrases);
-  const watchParts = picks.map((p) => phrases.watching[p.id]?.[p.state]?.[locale]).filter(Boolean);
+  return {
+    opener,
+    template,
+    // With nothing left to watch, its sentence goes too, instead of ending in an empty gap.
+    standing: template.replace(/[^.]*\{watching\}\.$/, '').trim(),
+    phrases: watchingIds(signals, phrases)
+      .map((p) => phrases.watching[p.id]?.[p.state]?.[locale])
+      .filter(Boolean),
+  };
+}
+
+export function composePlainSummary(ctx, locale) {
+  const { opener, template, standing, phrases } = plainParts(ctx, locale);
   // Localize the joining conjunction (F-2, 2026-07-12). German joins two
   // "ob"-clauses without a comma ("ob A und ob B"); es/pt keep the comma.
   const sep =
     locale === 'de' ? ` ${LOCALE_AND[locale]} ` : `, ${LOCALE_AND[locale] ?? LOCALE_AND.en} `;
-  const watching =
-    watchParts.length === 2 ? `${watchParts[0]}${sep}${watchParts[1]}` : (watchParts[0] ?? '');
-  // With nothing left to watch, its sentence goes too, instead of ending in an empty gap.
-  const body = watching
-    ? fill(standing, { watching })
-    : standing.replace(/[^.]*\{watching\}\.$/, '').trim();
+  const watching = phrases.length === 2 ? `${phrases[0]}${sep}${phrases[1]}` : (phrases[0] ?? '');
+  const body = watching ? fill(template, { watching }) : standing;
   // Prepend the week-over-week lead-in (empty while the ledger is seed-only).
   return opener ? `${opener} ${body}` : body;
 }

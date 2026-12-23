@@ -1,0 +1,363 @@
+{
+  "_comment": "docs #368, PR L: the week told as a story (lib/week-story.mjs). Every text is the founder's approved packet 2 (2026-12-23), word for word; change one only with approval in the four languages. `points` is for the Bitcoin view only: the market-conditions view never shows a score or points.",
+  "price": {
+    "up": {
+      "en": "Between {fromDate} and {toDate}, Bitcoin rose {pct}%, from US${fromPrice} to US${toPrice}.",
+      "pt-BR": "Entre {fromDate} e {toDate}, o Bitcoin subiu {pct}%, de US$ {fromPrice} para US$ {toPrice}.",
+      "es": "Entre el {fromDate} y el {toDate}, Bitcoin subió un {pct}%, de {fromPrice} a {toPrice} dólares estadounidenses.",
+      "de": "Zwischen dem {fromDate} und dem {toDate} ist Bitcoin um {pct}% gestiegen, von {fromPrice} auf {toPrice} US-Dollar."
+    },
+    "down": {
+      "en": "Between {fromDate} and {toDate}, Bitcoin fell {pct}%, from US${fromPrice} to US${toPrice}.",
+      "pt-BR": "Entre {fromDate} e {toDate}, o Bitcoin caiu {pct}%, de US$ {fromPrice} para US$ {toPrice}.",
+      "es": "Entre el {fromDate} y el {toDate}, Bitcoin bajó un {pct}%, de {fromPrice} a {toPrice} dólares estadounidenses.",
+      "de": "Zwischen dem {fromDate} und dem {toDate} ist Bitcoin um {pct}% gefallen, von {fromPrice} auf {toPrice} US-Dollar."
+    },
+    "flat": {
+      "en": "Between {fromDate} and {toDate}, the price of Bitcoin hardly changed: it went from US${fromPrice} to US${toPrice}.",
+      "pt-BR": "Entre {fromDate} e {toDate}, o preço do Bitcoin quase não mudou: foi de US$ {fromPrice} para US$ {toPrice}.",
+      "es": "Entre el {fromDate} y el {toDate}, el precio de Bitcoin casi no cambió: pasó de {fromPrice} a {toPrice} dólares estadounidenses.",
+      "de": "Zwischen dem {fromDate} und dem {toDate} hat sich der Bitcoin-Preis kaum verändert: Er ging von {fromPrice} auf {toPrice} US-Dollar."
+    },
+    "flatOne": {
+      "en": "Between {fromDate} and {toDate}, the price of Bitcoin hardly changed: US${toPrice}.",
+      "pt-BR": "Entre {fromDate} e {toDate}, o preço do Bitcoin quase não mudou: US$ {toPrice}.",
+      "es": "Entre el {fromDate} y el {toDate}, el precio de Bitcoin casi no cambió: {toPrice} dólares estadounidenses.",
+      "de": "Zwischen dem {fromDate} und dem {toDate} hat sich der Bitcoin-Preis kaum verändert: {toPrice} US-Dollar."
+    },
+    "none": {
+      "en": "This time we have no confirmed weekly price for Bitcoin, so we do not say here how it moved.",
+      "pt-BR": "Desta vez não temos um preço semanal confirmado do Bitcoin, por isso não dizemos aqui como ele se moveu.",
+      "es": "Esta vez no tenemos un precio semanal confirmado de Bitcoin, así que no decimos aquí cómo se movió.",
+      "de": "Diesmal haben wir keinen bestätigten Wochenpreis für Bitcoin, deshalb sagen wir hier nicht, wie er sich bewegt hat."
+    },
+    "apart": {
+      "en": "One week's price is one thing. Our reading is another: it looks at Bitcoin's longer trend and at the conditions around it, and gives points for what is favorable.",
+      "pt-BR": "O preço de uma semana é uma coisa. A nossa leitura é outra: ela olha para a tendência mais longa do Bitcoin e para as condições em volta dele, e dá pontos para o que é favorável.",
+      "es": "El precio de Bitcoin en una semana es una cosa. Nuestra lectura es otra: mira su tendencia más larga y las condiciones que lo rodean, y da puntos a lo que es favorable.",
+      "de": "Der Bitcoin-Preis einer Woche ist das eine, unsere Einschätzung das andere: Sie schaut auf den längeren Trend von Bitcoin und auf die Bedingungen rundherum und gibt Punkte für das, was günstig ist."
+    }
+  },
+  "change": {
+    "up": {
+      "en": "rose from {prior} to {now} in a week",
+      "pt-BR": "subiu de {prior} para {now} em uma semana",
+      "es": "subió de {prior} a {now} en una semana",
+      "de": "ist in einer Woche von {prior} auf {now} gestiegen"
+    },
+    "down": {
+      "en": "fell from {prior} to {now} in a week",
+      "pt-BR": "caiu de {prior} para {now} em uma semana",
+      "es": "bajó de {prior} a {now} en una semana",
+      "de": "ist in einer Woche von {prior} auf {now} gefallen"
+    },
+    "flat": {
+      "en": "is still at {now}, as it was a week earlier,",
+      "pt-BR": "continua em {now}, como uma semana antes,",
+      "es": "sigue en {now}, como una semana antes,",
+      "de": "liegt wie eine Woche zuvor bei {now}"
+    }
+  },
+  "moved": {
+    "market": {
+      "up": {
+        "en": "The Nasdaq stock index rose from {prior} to {now} in a week.",
+        "pt-BR": "O índice de ações Nasdaq subiu de {prior} para {now} em uma semana.",
+        "es": "El índice bursátil Nasdaq subió de {prior} a {now} en una semana.",
+        "de": "Der Aktienindex Nasdaq ist in einer Woche von {prior} auf {now} gestiegen."
+      },
+      "down": {
+        "en": "The Nasdaq stock index fell from {prior} to {now} in a week.",
+        "pt-BR": "O índice de ações Nasdaq caiu de {prior} para {now} em uma semana.",
+        "es": "El índice bursátil Nasdaq bajó de {prior} a {now} en una semana.",
+        "de": "Der Aktienindex Nasdaq ist in einer Woche von {prior} auf {now} gefallen."
+      },
+      "flat": {
+        "en": "The Nasdaq stock index is still at {now}, as it was a week earlier.",
+        "pt-BR": "O índice de ações Nasdaq continua em {now}, como uma semana antes.",
+        "es": "El índice bursátil Nasdaq sigue en {now}, como una semana antes.",
+        "de": "Der Aktienindex Nasdaq liegt wie eine Woche zuvor bei {now}."
+      }
+    },
+    "money": {
+      "up": {
+        "en": "The cost of money in the US rose from {prior} to {now} in a week.",
+        "pt-BR": "O custo do dinheiro nos Estados Unidos subiu de {prior} para {now} em uma semana.",
+        "es": "El precio del dinero en Estados Unidos subió de {prior} a {now} en una semana.",
+        "de": "Der Preis des Geldes in den USA ist in einer Woche von {prior} auf {now} gestiegen."
+      },
+      "down": {
+        "en": "The cost of money in the US fell from {prior} to {now} in a week.",
+        "pt-BR": "O custo do dinheiro nos Estados Unidos caiu de {prior} para {now} em uma semana.",
+        "es": "El precio del dinero en Estados Unidos bajó de {prior} a {now} en una semana.",
+        "de": "Der Preis des Geldes in den USA ist in einer Woche von {prior} auf {now} gefallen."
+      },
+      "flat": {
+        "en": "The cost of money in the US is still at {now}, as it was a week earlier.",
+        "pt-BR": "O custo do dinheiro nos Estados Unidos continua em {now}, como uma semana antes.",
+        "es": "El precio del dinero en Estados Unidos sigue en {now}, como una semana antes.",
+        "de": "Der Preis des Geldes in den USA liegt wie eine Woche zuvor bei {now}."
+      }
+    },
+    "dollar": {
+      "up": {
+        "en": "The dollar against the world's main currencies (the broad dollar index) rose from {prior} to {now} in a week.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) subiu de {prior} para {now} em uma semana.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) subió de {prior} a {now} en una semana.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) ist in einer Woche von {prior} auf {now} gestiegen."
+      },
+      "down": {
+        "en": "The dollar against the world's main currencies (the broad dollar index) fell from {prior} to {now} in a week.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) caiu de {prior} para {now} em uma semana.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) bajó de {prior} a {now} en una semana.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) ist in einer Woche von {prior} auf {now} gefallen."
+      },
+      "flat": {
+        "en": "The dollar against the world's main currencies (the broad dollar index) is still at {now}, as it was a week earlier.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) continua em {now}, como uma semana antes.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) sigue en {now}, como una semana antes.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) liegt wie eine Woche zuvor bei {now}."
+      }
+    }
+  },
+  "points": {
+    "BTC-01": {
+      "begins": {
+        "en": "Bitcoin closed {monthName} at US${close}, after US${priorClose} the month before. That is above its 20-month trend average (US${ema20}), so this measure now adds two points.",
+        "pt-BR": "O Bitcoin fechou {monthName} em US$ {close}, depois de US$ {priorClose} no mês anterior. Isso fica acima da sua média de tendência de 20 meses (US$ {ema20}), e por isso este medidor passou a somar dois pontos.",
+        "es": "Bitcoin cerró {monthName} en {close} dólares estadounidenses, tras los {priorClose} del mes anterior. Eso está por encima de su media de tendencia de 20 meses ({ema20} dólares), y por eso este indicador ahora suma dos puntos.",
+        "de": "Bitcoin beendete den {monthName} bei {close} US-Dollar, nach {priorClose} US-Dollar im Monat davor. Das liegt über seinem 20-Monats-Trenddurchschnitt ({ema20} US-Dollar), deshalb bringt diese Kennzahl jetzt zwei Punkte."
+      },
+      "stops": {
+        "en": "Bitcoin closed {monthName} at US${close}, after US${priorClose} the month before. That is no longer above its 20-month trend average (US${ema20}), so this measure no longer adds its two points.",
+        "pt-BR": "O Bitcoin fechou {monthName} em US$ {close}, depois de US$ {priorClose} no mês anterior. Já não está acima da sua média de tendência de 20 meses (US$ {ema20}), e por isso este medidor deixou de somar os seus dois pontos.",
+        "es": "Bitcoin cerró {monthName} en {close} dólares estadounidenses, tras los {priorClose} del mes anterior. Ya no está por encima de su media de tendencia de 20 meses ({ema20} dólares), y por eso este indicador deja de sumar sus dos puntos.",
+        "de": "Bitcoin beendete den {monthName} bei {close} US-Dollar, nach {priorClose} US-Dollar im Monat davor. Das liegt nicht mehr über seinem 20-Monats-Trenddurchschnitt ({ema20} US-Dollar), deshalb bringt diese Kennzahl ihre zwei Punkte nicht mehr."
+      }
+    },
+    "BTC-02": {
+      "beginsAlso": {
+        "en": "That is also above its average price of the last 50 months (US${sma50}), so that measure now adds two points too.",
+        "pt-BR": "Isso também fica acima do seu preço médio dos últimos 50 meses (US$ {sma50}), e por isso esse medidor também passou a somar dois pontos.",
+        "es": "Eso también está por encima de su precio medio de los últimos 50 meses ({sma50} dólares), y por eso ese indicador ahora también suma dos puntos.",
+        "de": "Das liegt auch über seinem Durchschnittspreis der letzten 50 Monate ({sma50} US-Dollar), deshalb bringt auch diese Kennzahl jetzt zwei Punkte."
+      },
+      "stopsAlso": {
+        "en": "It is also no longer above its average price of the last 50 months (US${sma50}), so that measure no longer adds its two points either.",
+        "pt-BR": "Também já não está acima do seu preço médio dos últimos 50 meses (US$ {sma50}), e por isso esse medidor também deixou de somar os seus dois pontos.",
+        "es": "Tampoco está ya por encima de su precio medio de los últimos 50 meses ({sma50} dólares), y por eso ese indicador también deja de sumar sus dos puntos.",
+        "de": "Das liegt auch nicht mehr über seinem Durchschnittspreis der letzten 50 Monate ({sma50} US-Dollar), deshalb bringt auch diese Kennzahl ihre zwei Punkte nicht mehr."
+      },
+      "begins": {
+        "en": "Bitcoin closed {monthName} at US${close}, after US${priorClose} the month before. That is above its average price of the last 50 months (US${sma50}), so this measure now adds two points.",
+        "pt-BR": "O Bitcoin fechou {monthName} em US$ {close}, depois de US$ {priorClose} no mês anterior. Isso fica acima do seu preço médio dos últimos 50 meses (US$ {sma50}), e por isso este medidor passou a somar dois pontos.",
+        "es": "Bitcoin cerró {monthName} en {close} dólares estadounidenses, tras los {priorClose} del mes anterior. Eso está por encima de su precio medio de los últimos 50 meses ({sma50} dólares), y por eso este indicador ahora suma dos puntos.",
+        "de": "Bitcoin beendete den {monthName} bei {close} US-Dollar, nach {priorClose} US-Dollar im Monat davor. Das liegt über seinem Durchschnittspreis der letzten 50 Monate ({sma50} US-Dollar), deshalb bringt diese Kennzahl jetzt zwei Punkte."
+      },
+      "stops": {
+        "en": "Bitcoin closed {monthName} at US${close}, after US${priorClose} the month before. That is no longer above its average price of the last 50 months (US${sma50}), so this measure no longer adds its two points.",
+        "pt-BR": "O Bitcoin fechou {monthName} em US$ {close}, depois de US$ {priorClose} no mês anterior. Já não está acima do seu preço médio dos últimos 50 meses (US$ {sma50}), e por isso este medidor deixou de somar os seus dois pontos.",
+        "es": "Bitcoin cerró {monthName} en {close} dólares estadounidenses, tras los {priorClose} del mes anterior. Ya no está por encima de su precio medio de los últimos 50 meses ({sma50} dólares), y por eso este indicador deja de sumar sus dos puntos.",
+        "de": "Bitcoin beendete den {monthName} bei {close} US-Dollar, nach {priorClose} US-Dollar im Monat davor. Das liegt nicht mehr über seinem Durchschnittspreis der letzten 50 Monate ({sma50} US-Dollar), deshalb bringt diese Kennzahl ihre zwei Punkte nicht mehr."
+      }
+    },
+    "BTC-03": {
+      "begins": {
+        "en": "With {monthName}'s figures, Bitcoin's monthly pace (RSI) rose from {rsiPrev} to {rsiCur}, so this measure now adds a point.",
+        "pt-BR": "Com os números de {monthName}, o ritmo mensal do Bitcoin (RSI) subiu de {rsiPrev} para {rsiCur}, e por isso este medidor passou a somar um ponto.",
+        "es": "Con las cifras de {monthName}, el ritmo mensual de Bitcoin (RSI) subió de {rsiPrev} a {rsiCur}, y por eso este indicador ahora suma un punto.",
+        "de": "Mit den Zahlen für {monthName} ist Bitcoins monatliches Tempo (RSI) von {rsiPrev} auf {rsiCur} gestiegen, deshalb bringt diese Kennzahl jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "With {monthName}'s figures, Bitcoin's monthly pace (RSI) is no longer rising: it is at {rsiCur}, after {rsiPrev} the month before. So this measure no longer adds its point.",
+        "pt-BR": "Com os números de {monthName}, o ritmo mensal do Bitcoin (RSI) já não está subindo: está em {rsiCur}, depois de {rsiPrev} no mês anterior. Por isso, este medidor deixou de somar o seu ponto.",
+        "es": "Con las cifras de {monthName}, el ritmo mensual de Bitcoin (RSI) ya no sube: está en {rsiCur}, tras {rsiPrev} el mes anterior. Por eso, este indicador deja de sumar su punto.",
+        "de": "Mit den Zahlen für {monthName} steigt Bitcoins monatliches Tempo (RSI) nicht mehr: Es liegt bei {rsiCur}, nach {rsiPrev} im Monat davor. Deshalb bringt diese Kennzahl ihren Punkt nicht mehr."
+      }
+    },
+    "BTC-04": {
+      "begins": {
+        "en": "With {monthName}'s figures, the monthly gauge that reacts fastest to short-term moves (Stoch-RSI) is at {stochK}, after {priorStochK} the month before. That is above its floor of 10, so it now adds a point.",
+        "pt-BR": "Com os números de {monthName}, o medidor mensal que reage mais rápido aos movimentos de curto prazo (Stoch-RSI) está em {stochK}, depois de {priorStochK} no mês anterior. Isso fica acima do piso de 10, e por isso ele passou a somar um ponto.",
+        "es": "Con las cifras de {monthName}, el medidor mensual que reacciona más rápido a los movimientos de corto plazo (Stoch-RSI) está en {stochK}, tras {priorStochK} el mes anterior. Eso está por encima de su suelo de 10, y por eso ahora suma un punto.",
+        "de": "Mit den Zahlen für {monthName} liegt der monatliche Messwert, der am schnellsten auf kurzfristige Bewegungen reagiert (Stoch-RSI), bei {stochK}, nach {priorStochK} im Monat davor. Das ist über seiner Untergrenze von 10, deshalb bringt er jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "With {monthName}'s figures, the monthly gauge that reacts fastest to short-term moves (Stoch-RSI) is at {stochK}, after {priorStochK} the month before. That is no longer above its floor of 10, so it no longer adds its point.",
+        "pt-BR": "Com os números de {monthName}, o medidor mensal que reage mais rápido aos movimentos de curto prazo (Stoch-RSI) está em {stochK}, depois de {priorStochK} no mês anterior. Já não está acima do piso de 10, e por isso deixou de somar o seu ponto.",
+        "es": "Con las cifras de {monthName}, el medidor mensual que reacciona más rápido a los movimientos de corto plazo (Stoch-RSI) está en {stochK}, tras {priorStochK} el mes anterior. Ya no está por encima de su suelo de 10, y por eso deja de sumar su punto.",
+        "de": "Mit den Zahlen für {monthName} liegt der monatliche Messwert, der am schnellsten auf kurzfristige Bewegungen reagiert (Stoch-RSI), bei {stochK}, nach {priorStochK} im Monat davor. Das ist nicht mehr über seiner Untergrenze von 10, deshalb bringt er seinen Punkt nicht mehr."
+      }
+    },
+    "MAC-01": {
+      "begins": {
+        "en": "The dollar against the world's main currencies {change} and now counts as soft: it is below its 20-week average ({ema20Precise}), and its strength reading (RSI) is under 50. That is why it now adds a point.",
+        "pt-BR": "O dólar frente às principais moedas do mundo {change} e agora conta como fraco: está abaixo da sua média de 20 semanas ({ema20Precise}) e com o medidor de força (RSI) abaixo de 50. Por isso, passou a somar um ponto.",
+        "es": "El dólar frente a las principales monedas del mundo {change} y ahora cuenta como débil: está por debajo de su media de 20 semanas ({ema20Precise}) y con su indicador de fuerza (RSI) por debajo de 50. Por eso, ahora suma un punto.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt {change} und gilt jetzt als schwach: Er liegt unter seinem 20-Wochen-Durchschnitt ({ema20Precise}), und sein Stärkeindikator (RSI) steht unter 50. Deshalb bringt er jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "The dollar against the world's main currencies {change} and no longer counts as soft: for that, it would need to be below its 20-week average ({ema20Precise}) and also have a strength reading (RSI) under 50; that reading is now {rsi}. That is why it no longer adds its point.",
+        "pt-BR": "O dólar frente às principais moedas do mundo {change} e já não conta como fraco: para isso, precisaria estar abaixo da sua média de 20 semanas ({ema20Precise}) e também ter o medidor de força (RSI) abaixo de 50; ele está agora em {rsi}. Por isso, deixou de somar o seu ponto.",
+        "es": "El dólar frente a las principales monedas del mundo {change} y ya no cuenta como débil: para eso, tendría que estar por debajo de su media de 20 semanas ({ema20Precise}) y además tener su indicador de fuerza (RSI) por debajo de 50; ahora está en {rsi}. Por eso, deja de sumar su punto.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt {change} und gilt nicht mehr als schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt ({ema20Precise}) liegen und zugleich einen Stärkeindikator (RSI) unter 50 haben; dieser steht jetzt bei {rsi}. Deshalb bringt er seinen Punkt nicht mehr."
+      }
+    },
+    "MAC-02": {
+      "begins": {
+        "en": "The cost of money in the US {change} and is now below its 20-week average ({ema20}%). That is why it now adds a point.",
+        "pt-BR": "O custo do dinheiro nos Estados Unidos {change} e agora está abaixo da sua média de 20 semanas ({ema20}%). Por isso, passou a somar um ponto.",
+        "es": "El precio del dinero en Estados Unidos {change} y ahora está por debajo de su media de 20 semanas ({ema20}%). Por eso, ahora suma un punto.",
+        "de": "Der Preis des Geldes in den USA {change} und liegt jetzt unter seinem 20-Wochen-Durchschnitt ({ema20}%). Deshalb gibt es dafür jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "The cost of money in the US {change} and is no longer below its 20-week average ({ema20}%). That is why it no longer adds its point.",
+        "pt-BR": "O custo do dinheiro nos Estados Unidos {change} e já não está abaixo da sua média de 20 semanas ({ema20}%). Por isso, deixou de somar o seu ponto.",
+        "es": "El precio del dinero en Estados Unidos {change} y ya no está por debajo de su media de 20 semanas ({ema20}%). Por eso, deja de sumar su punto.",
+        "de": "Der Preis des Geldes in den USA {change} und liegt nicht mehr unter seinem 20-Wochen-Durchschnitt ({ema20}%). Deshalb gibt es dafür keinen Punkt mehr."
+      }
+    },
+    "MAC-03": {
+      "begins": {
+        "en": "With {monthName}'s figures, the money in circulation in the US (M2) counts as growing: it is {roc12m}% larger than a year before and not smaller than the month before. That is why it now adds a point.",
+        "pt-BR": "Com os números de {monthName}, o dinheiro na praça nos EUA (M2) conta como crescendo: está {roc12m}% maior que um ano antes e não menor que no mês anterior. Por isso, passou a somar um ponto.",
+        "es": "Con las cifras de {monthName}, el dinero en circulación en EE. UU. (M2) cuenta como creciente: es un {roc12m}% mayor que un año antes y no menor que el mes anterior. Por eso, ahora suma un punto.",
+        "de": "Mit den Zahlen für {monthName} gilt die Geldmenge im Umlauf in den USA (M2) als wachsend: Sie liegt {roc12m}% über dem Vorjahr und nicht unter dem Vormonat. Deshalb bringt sie jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "With {monthName}'s figures, the money in circulation in the US (M2) no longer counts as growing: for that, it would need to be up on the year and not down on the month. It changed by {roc12m}% over the year and by {momSigned} billion dollars in the month, so it no longer adds its point.",
+        "pt-BR": "Com os números de {monthName}, o dinheiro na praça nos EUA (M2) já não conta como crescendo: para isso, precisaria ser maior que um ano antes e não menor que no mês anterior. Ele variou {roc12m}% em 12 meses e {momSigned} bilhões de dólares no mês, e por isso deixou de somar o seu ponto.",
+        "es": "Con las cifras de {monthName}, el dinero en circulación en EE. UU. (M2) ya no cuenta como creciente: para eso, tendría que ser mayor que un año antes y no menor que el mes anterior. Varió un {roc12m}% en un año y {momSigned} mil millones de dólares en el mes, y por eso deja de sumar su punto.",
+        "de": "Mit den Zahlen für {monthName} gilt die Geldmenge im Umlauf in den USA (M2) nicht mehr als wachsend: Dafür müsste sie über dem Vorjahr und nicht unter dem Vormonat liegen. Sie veränderte sich im Jahresvergleich um {roc12m}% und im Monat um {momSigned} Mrd. US-Dollar, deshalb bringt sie ihren Punkt nicht mehr."
+      }
+    },
+    "ETF-01": {
+      "begins": {
+        "en": "More money went into the big Bitcoin funds than came out (ETF flows) in {positives} of the last 4 full weeks; a week earlier it was {priorPositives}. It takes at least 3, so this measure now adds two points.",
+        "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF) em {positives} das últimas 4 semanas completas; uma semana antes, eram {priorPositives}. São necessárias pelo menos 3, e por isso este medidor passou a somar dois pontos.",
+        "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF) en {positives} de las últimas 4 semanas completas; una semana antes eran {priorPositives}. Hacen falta al menos 3, y por eso este indicador ahora suma dos puntos.",
+        "de": "In {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse); eine Woche zuvor waren es {priorPositives}. Nötig sind mindestens 3, deshalb bringt diese Kennzahl jetzt zwei Punkte."
+      },
+      "stops": {
+        "en": "More money went into the big Bitcoin funds than came out (ETF flows) in only {positives} of the last 4 full weeks; a week earlier it was {priorPositives}. It takes at least 3, so this measure no longer adds its two points.",
+        "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF) em apenas {positives} das últimas 4 semanas completas; uma semana antes, eram {priorPositives}. São necessárias pelo menos 3, e por isso este medidor deixou de somar os seus dois pontos.",
+        "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF) en solo {positives} de las últimas 4 semanas completas; una semana antes eran {priorPositives}. Hacen falta al menos 3, y por eso este indicador deja de sumar sus dos puntos.",
+        "de": "In nur {positives} der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse); eine Woche zuvor waren es {priorPositives}. Nötig sind mindestens 3, deshalb bringt diese Kennzahl ihre zwei Punkte nicht mehr."
+      }
+    },
+    "REL-01": {
+      "begins": {
+        "en": "Bitcoin measured in ounces of gold {change} and is now above its 20-week average ({ratioEma}). That is why it now adds a point.",
+        "pt-BR": "O Bitcoin medido em onças de ouro {change} e agora está acima da sua média de 20 semanas ({ratioEma}). Por isso, passou a somar um ponto.",
+        "es": "Bitcoin medido en onzas de oro {change} y ahora está por encima de su media de 20 semanas ({ratioEma}). Por eso, ahora suma un punto.",
+        "de": "Bitcoin, in Unzen Gold gemessen, {change} und liegt jetzt über seinem 20-Wochen-Durchschnitt ({ratioEma}). Deshalb gibt es dafür jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "Bitcoin measured in ounces of gold {change} and is no longer above its 20-week average ({ratioEma}). That is why it no longer adds its point.",
+        "pt-BR": "O Bitcoin medido em onças de ouro {change} e já não está acima da sua média de 20 semanas ({ratioEma}). Por isso, deixou de somar o seu ponto.",
+        "es": "Bitcoin medido en onzas de oro {change} y ya no está por encima de su media de 20 semanas ({ratioEma}). Por eso, deja de sumar su punto.",
+        "de": "Bitcoin, in Unzen Gold gemessen, {change} und liegt nicht mehr über seinem 20-Wochen-Durchschnitt ({ratioEma}). Deshalb gibt es dafür keinen Punkt mehr."
+      }
+    },
+    "REL-02": {
+      "begins": {
+        "en": "Bitcoin measured against the Nasdaq {change} and is now above its 20-week average ({ratioEma}). That is why it now adds a point.",
+        "pt-BR": "O Bitcoin medido em relação à Nasdaq {change} e agora está acima da sua média de 20 semanas ({ratioEma}). Por isso, passou a somar um ponto.",
+        "es": "Bitcoin medido frente al Nasdaq {change} y ahora está por encima de su media de 20 semanas ({ratioEma}). Por eso, ahora suma un punto.",
+        "de": "Bitcoin, am Nasdaq gemessen, {change} und liegt jetzt über seinem 20-Wochen-Durchschnitt ({ratioEma}). Deshalb gibt es dafür jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "Bitcoin measured against the Nasdaq {change} and is no longer above its 20-week average ({ratioEma}). That is why it no longer adds its point.",
+        "pt-BR": "O Bitcoin medido em relação à Nasdaq {change} e já não está acima da sua média de 20 semanas ({ratioEma}). Por isso, deixou de somar o seu ponto.",
+        "es": "Bitcoin medido frente al Nasdaq {change} y ya no está por encima de su media de 20 semanas ({ratioEma}). Por eso, deja de sumar su punto.",
+        "de": "Bitcoin, am Nasdaq gemessen, {change} und liegt nicht mehr über seinem 20-Wochen-Durchschnitt ({ratioEma}). Deshalb gibt es dafür keinen Punkt mehr."
+      }
+    },
+    "REL-03": {
+      "begins": {
+        "en": "The Nasdaq stock index {change} and is now above its 20-week average ({ema20}). That is why it now adds a point.",
+        "pt-BR": "O índice de ações Nasdaq {change} e agora está acima da sua média de 20 semanas ({ema20}). Por isso, passou a somar um ponto.",
+        "es": "El índice bursátil Nasdaq {change} y ahora está por encima de su media de 20 semanas ({ema20}). Por eso, ahora suma un punto.",
+        "de": "Der Aktienindex Nasdaq {change} und liegt jetzt über seinem 20-Wochen-Durchschnitt ({ema20}). Deshalb gibt es dafür jetzt einen Punkt."
+      },
+      "stops": {
+        "en": "The Nasdaq stock index {change} and is no longer above its 20-week average ({ema20}). That is why it no longer adds its point.",
+        "pt-BR": "O índice de ações Nasdaq {change} e já não está acima da sua média de 20 semanas ({ema20}). Por isso, deixou de somar o seu ponto.",
+        "es": "El índice bursátil Nasdaq {change} y ya no está por encima de su media de 20 semanas ({ema20}). Por eso, deja de sumar su punto.",
+        "de": "Der Aktienindex Nasdaq {change} und liegt nicht mehr über seinem 20-Wochen-Durchschnitt ({ema20}). Deshalb gibt es dafür keinen Punkt mehr."
+      }
+    }
+  },
+  "join": {
+    "others": {
+      "en": "Other measures changed too; the current reading of each one is further down.",
+      "pt-BR": "Outros medidores também mudaram; a leitura atual de cada um está mais abaixo.",
+      "es": "También cambiaron otros indicadores; la lectura actual de cada uno está más abajo.",
+      "de": "Auch andere Kennzahlen haben sich geändert; den aktuellen Stand jeder einzelnen findest du weiter unten."
+    },
+    "watch": {
+      "en": "We are keeping an eye on {a}, and {b}.",
+      "pt-BR": "Vamos observar {a}, e {b}.",
+      "es": "Vamos a observar {a}, y {b}.",
+      "de": "Wir behalten im Blick, {a} und {b}."
+    },
+    "unknown": {
+      "en": "We do not know what will happen.",
+      "pt-BR": "Não sabemos o que vai acontecer.",
+      "es": "No sabemos qué va a pasar.",
+      "de": "Was passieren wird, wissen wir nicht."
+    }
+  },
+  "card": {
+    "pause": {
+      "en": "We have paused our measure of the big Bitcoin funds while we check its data. That is about our data, not about the market.",
+      "pt-BR": "Pausamos o nosso medidor dos grandes fundos de Bitcoin enquanto conferimos os dados dele. É uma mudança nos nossos dados, não um movimento do mercado.",
+      "es": "Hemos pausado nuestro indicador de los grandes fondos de Bitcoin mientras comprobamos sus datos. Eso tiene que ver con nuestros datos, no con el mercado.",
+      "de": "Wir haben unsere Kennzahl zu den großen Bitcoin-Fonds pausiert, während wir ihre Daten prüfen. Das betrifft unsere Daten, nicht den Markt."
+    },
+    "return": {
+      "en": "Our measure of the big Bitcoin funds counts again, with new data. That is about our data, not about the market.",
+      "pt-BR": "O nosso medidor dos grandes fundos de Bitcoin voltou a contar, com dados novos. É uma mudança nos nossos dados, não um movimento do mercado.",
+      "es": "Nuestro indicador de los grandes fondos de Bitcoin vuelve a contar, con datos nuevos. Eso tiene que ver con nuestros datos, no con el mercado.",
+      "de": "Unsere Kennzahl zu den großen Bitcoin-Fonds zählt wieder mit, auf Basis neuer Daten. Das betrifft unsere Daten, nicht den Markt."
+    },
+    "gap": {
+      "en": "This time we have no usable figures for the big Bitcoin funds. That is a gap in our data, not a move in the market.",
+      "pt-BR": "Desta vez não temos números que possamos usar sobre os grandes fundos de Bitcoin. É uma lacuna nos nossos dados, não um movimento do mercado.",
+      "es": "Esta vez no tenemos cifras que podamos usar sobre los grandes fondos de Bitcoin. Es una carencia de nuestros datos, no un movimiento del mercado.",
+      "de": "Diesmal haben wir keine brauchbaren Zahlen zu den großen Bitcoin-Fonds. Das ist eine Lücke in unseren Daten, keine Marktbewegung."
+    },
+    "back": {
+      "en": "We have usable figures for the big Bitcoin funds again. That is our data coming back, not a move in the market.",
+      "pt-BR": "Voltamos a ter números que podemos usar sobre os grandes fundos de Bitcoin. São os nossos dados que voltaram, não um movimento do mercado.",
+      "es": "Volvemos a tener cifras que podemos usar sobre los grandes fondos de Bitcoin. Son nuestros datos los que han vuelto, no un movimiento del mercado.",
+      "de": "Wir haben wieder brauchbare Zahlen zu den großen Bitcoin-Fonds. Unsere Daten sind zurück, das ist keine Marktbewegung."
+    },
+    "watching": {
+      "en": "What we are watching: {phrase}.",
+      "pt-BR": "O que estamos acompanhando: {phrase}.",
+      "es": "Lo que seguimos de cerca: {phrase}.",
+      "de": "Worauf wir achten: {phrase}."
+    }
+  },
+  "figure": {
+    "average": {
+      "en": "{now} (20-week average: {average})",
+      "pt-BR": "{now} (média de 20 semanas: {average})",
+      "es": "{now} (media de 20 semanas: {average})",
+      "de": "{now} (20-Wochen-Durchschnitt: {average})"
+    },
+    "year": {
+      "en": "{roc12m}% over the year ({monthName})",
+      "pt-BR": "{roc12m}% em 12 meses ({monthName})",
+      "es": "{roc12m}% en un año ({monthName})",
+      "de": "{roc12m}% im Jahresvergleich ({monthName})"
+    },
+    "yearNot": {
+      "en": "{roc12m}% over the year, {momSigned} billion dollars in the month ({monthName})",
+      "pt-BR": "{roc12m}% em 12 meses, {momSigned} bilhões de dólares no mês ({monthName})",
+      "es": "{roc12m}% en un año, {momSigned} mil millones de dólares en el mes ({monthName})",
+      "de": "{roc12m}% im Jahresvergleich, {momSigned} Mrd. US-Dollar im Monat ({monthName})"
+    }
+  }
+}

@@ -7,8 +7,7 @@
   },
   "hero": {
     "title": "Adelaide Market",
-    "subtitle": "Una lectura serena de los mercados, sin el ruido de siempre.",
-    "kicker": "Score del entorno macro de Bitcoin"
+    "subtitle": "Una conversación sobre lo que ha pasado en los mercados, lo que seguimos de cerca esta semana y cómo entender todo esto puede ayudarte a alcanzar tus metas."
   },
   "dashboard": {
     "scoreAriaLabel": "Score actual del entorno macro",
@@ -31,7 +30,7 @@
       "DEFENSIVE": "Defensivo",
       "HOSTILE": "Hostil"
     },
-    "signalsSectionTitle": "Grupos de señales",
+    "signalsSectionTitle": "Cómo llegamos a esta lectura",
     "historicalTitle": "Score a lo largo del tiempo",
     "historicalLead": "Cómo se ha movido la puntuación, semana a semana, desde que empezamos a publicar esta lectura.",
     "historicalAriaLabel": "Puntuación del entorno macro en cada semana desde que el framework entró en funcionamiento",
@@ -79,9 +78,8 @@
     "dataSource": "Todos los datos provienen de diBoaS Analytics."
   },
   "cta": {
-    "cadence": "Actualizado cada semana",
-    "headline": "Una lectura serena, cada semana.",
-    "body": "Adelaide Market es gratis y se actualiza cada semana. Para probar un plan propio, abre la App: funciona con dinero de juguete.",
+    "headline": "¿Qué quieres conseguir?",
+    "body": "Prueba a ponerle una meta a tu dinero en Practice, nuestra App. Funciona con dinero de práctica: no se mueve dinero real.",
     "share": "Compartir",
     "shareCopied": "Enlace copiado",
     "shareText": "Adelaide Market: una lectura serena de los mercados, sin el ruido de siempre."
@@ -102,7 +100,6 @@
     "backdrop": "Entorno macro"
   },
   "umbrella": {
-    "kicker": "Lecturas macro semanales",
     "switcherAriaLabel": "Vistas del mercado",
     "direction": {
       "up": "mejoró esta semana",
@@ -110,7 +107,6 @@
       "held": "se mantuvo esta semana"
     },
     "cardUnavailable": "Esta lectura no está disponible temporalmente.",
-    "cardCta": "Ver la lectura completa",
     "conditions": {
       "dollar": {
         "active": "Dólar cediendo",
@@ -124,13 +120,25 @@
       },
       "liquidity": {
         "active": "Liquidez en expansión",
-        "inactive": "Liquidez en contracción",
+        "inactive": "Liquidez sin crecer",
         "unavailable": "Liquidez no disponible"
       }
+    },
+    "why": "El dólar, los intereses y los mercados parecen lejanos, pero se notan en cosas del día a día: cuánto cuesta un viaje, las condiciones de un préstamo, hasta dónde llegan tus ahorros. Aquí te contamos qué ha pasado, con palabras sencillas. Tú decides qué hacer con esta información.",
+    "links": {
+      "bitcoin": "Entiende qué ha pasado con Bitcoin",
+      "backdrop": "Entiende las condiciones detrás de los mercados"
     }
   },
   "conditions": {
     "sectionExplainer": "Tres cosas marcan el clima en el que vive cualquier mercado: qué hace el dólar, cuánto cuesta el dinero y cuánto dinero está circulando. Una semana sola no decide nada; lo que miramos es la dirección.",
     "depthToggle": "Qué hay detrás de las tres condiciones"
+  },
+  "steps": {
+    "happened": "Qué ha pasado",
+    "reading": "Nuestra lectura",
+    "why": "Por qué importa",
+    "watching": "Lo que seguimos de cerca",
+    "life": "Qué tiene que ver con tu vida"
   }
 }

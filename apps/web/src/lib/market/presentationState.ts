@@ -248,3 +248,42 @@ export function lowConfidenceReason(
   }
   return sentences.length ? { lead: templates.lead, sentences } : null;
 }
+
+/** The edition's date in words ("December 22, 2026"), UTC so the run day never moves (5.631). */
+export function editionDate(timestamp: string | undefined, locale: string): string | null {
+  const date = timestamp ? new Date(timestamp) : null;
+  if (!date || Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+}
+
+/** A page's name in two parts: the family name, and what this page is about ("Adelaide Market" alone accents its last word). */
+export function splitPageName(title: string): { start: string; accent: string } {
+  const colon = title.indexOf(': ');
+  const at = colon > 0 ? colon + 1 : title.lastIndexOf(' ');
+  return at > 0
+    ? { start: title.slice(0, at), accent: title.slice(at + 1) }
+    : { start: '', accent: title };
+}
+
+/**
+ * Which outage notice a page needs. Each page asks for the data it is made of: the market-conditions
+ * page has no score, so without its three conditions it has nothing to show, whatever the score's
+ * feed says (5.684).
+ */
+export function outageKind(
+  grammar: 'scored' | 'state',
+  data: { hasRegime: boolean; signalGroups: SignalGroup[] | undefined }
+): 'full' | 'partial' | null {
+  if (grammar === 'state') {
+    const macro = data.signalGroups?.find((g) => g.id === 'macro_environment');
+    return macro?.signals?.length ? null : 'full';
+  }
+  if (!data.hasRegime) return 'full';
+  return data.signalGroups ? null : 'partial';
+}
+
+/** The four groups in reading order: the big funds last, where their bars stand open. */
+export function groupsInReadingOrder(groups: SignalGroup[]): SignalGroup[] {
+  const last = (g: SignalGroup) => (g.id === 'institutional_demand' ? 1 : 0);
+  return [...groups].sort((a, b) => last(a) - last(b));
+}
