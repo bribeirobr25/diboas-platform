@@ -113,10 +113,9 @@ describe('the selector reads the state, not just the id', () => {
       GENERATE.indexOf('function plainParts'),
       'plainParts not found — the instrument, not the finding'
     ).toBeGreaterThan(0);
-    expect(
-      body.length,
-      'plainParts not found — the instrument, not the finding'
-    ).toBeGreaterThan(200);
+    expect(body.length, 'plainParts not found — the instrument, not the finding').toBeGreaterThan(
+      200
+    );
     expect(body, "plainParts must resolve the phrase by the signal's own state").toMatch(
       /phrases\.watching\[[^\]]+\]\?\.\[[^\]]*\.state\]/
     );

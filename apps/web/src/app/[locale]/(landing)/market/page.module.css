@@ -292,6 +292,13 @@
   font-size: var(--font-size-sm);
   color: var(--editorial-ink-soft);
 }
+/* On a phone the figure takes the line below, so the arrow stays beside the name. */
+@media (max-width: 480px) {
+  .conditionFigure {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
 .conditionBody {
   padding: 0 0 var(--spacing-md);
 }
