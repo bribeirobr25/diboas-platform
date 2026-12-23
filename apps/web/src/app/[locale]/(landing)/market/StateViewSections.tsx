@@ -19,6 +19,7 @@
 import { MARKET_EVENTS } from '@/lib/market/constants';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import type { SignalGroup } from '@/lib/analytics-sdk/types';
+import { ConditionExample } from './Examples';
 import { TextSection } from './TextSection';
 import styles from './page.module.css';
 import { BACKDROP_CONDITIONS, conditionWordSuffix } from '@/lib/market/presentationState';
@@ -159,6 +160,7 @@ export function StateViewSections({ viewSlug, signalGroups, t }: StateViewSectio
                   <p className={styles.conditionExplainer}>
                     {t(`explainers.${key}`, fb.explainer)}
                   </p>
+                  <ConditionExample id={key} name={t(`conditions.${key}.title`, fb.title)} t={t} />
                 </div>
               </details>
             );

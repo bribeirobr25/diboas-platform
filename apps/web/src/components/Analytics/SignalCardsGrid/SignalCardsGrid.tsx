@@ -9,6 +9,7 @@ interface SignalCardsGridProps {
   unavailableLabel: string;
   /** Passed to every row (see SignalCard). */
   signalContent?: Record<string, ReactNode>;
+  openSignals?: readonly string[];
   className?: string;
 }
 
@@ -16,6 +17,7 @@ export function SignalCardsGrid({
   groups,
   unavailableLabel,
   signalContent,
+  openSignals,
   className,
 }: SignalCardsGridProps) {
   return (
@@ -26,6 +28,7 @@ export function SignalCardsGrid({
           data={g}
           unavailableLabel={unavailableLabel}
           signalContent={signalContent}
+          openSignals={openSignals}
         />
       ))}
     </div>

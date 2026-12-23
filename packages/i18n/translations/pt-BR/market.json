@@ -141,5 +141,8 @@
     "why": "Por que isso importa",
     "watching": "O que estamos acompanhando",
     "life": "O que isso tem a ver com a sua vida"
+  },
+  "examples": {
+    "label": "E na minha vida, o que isso significa?"
   }
 }

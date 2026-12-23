@@ -13,5 +13,11 @@
     "dataSource": "As notas desta página são calculadas pelo diBoaS Analytics."
   },
   "why": "O preço do Bitcoin pode mudar muito em poucos dias, e o preço sozinho conta pouco sobre o que está acontecendo em volta. Por isso, toda semana olhamos para quatro coisas: a tendência do próprio Bitcoin, as condições do dinheiro, o dinheiro entrando e saindo dos grandes fundos, e como o Bitcoin está em comparação com o ouro e o índice de ações Nasdaq, além de como vai esse índice. Isso dá contexto. Não diz nada sobre para onde o preço vai.",
-  "life": "Pensa em algo que você quer até uma certa data: uma viagem, um curso, uma casa nova. Se o dinheiro para isso está em algo que muda muito de valor, como o Bitcoin, não dá para saber hoje quanto você vai ter naquele dia. A nossa leitura também não sabe: ela descreve as condições de agora, não a sua meta nem o futuro."
+  "life": "Pensa em algo que você quer até uma certa data: uma viagem, um curso, uma casa nova. Se o dinheiro para isso está em algo que muda muito de valor, como o Bitcoin, não dá para saber hoje quanto você vai ter naquele dia. A nossa leitura também não sabe: ela descreve as condições de agora, não a sua meta nem o futuro.",
+  "examples": {
+    "goalTitle": "Por que o preço do Bitcoin importa para a minha meta?",
+    "goal": "Imagina que você separou R$ 1.000 para uma viagem e colocou esse dinheiro em Bitcoin. Se o valor cair 10%, você passa a ter R$ 900. Se subir 10%, passa a ter R$ 1.100. A viagem continua sendo a mesma, mas o dinheiro que você tem para realizá-la pode mudar.\n\nOs números são inventados, antes de custos e impostos. Não é uma sugestão de colocar o dinheiro da viagem em Bitcoin, e não diz nada sobre para onde o preço vai.",
+    "fundTitle": "O que significa o dinheiro entrando e saindo dos fundos de Bitcoin?",
+    "fund": "Pensa num fundo como uma cesta que guarda Bitcoin. As pessoas podem ter uma fatia dessa cesta sem precisar ter Bitcoin diretamente.\n\nEm algumas semanas, entra mais dinheiro nesses fundos do que sai. Em outras, acontece o contrário. A gente acompanha esse movimento para entender o interesse nesses fundos, mas isso não significa que o preço do Bitcoin tenha que ir na mesma direção."
+  }
 }

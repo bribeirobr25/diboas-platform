@@ -54,6 +54,7 @@ import { viewPath, type MarketViewDef } from '@/lib/market/viewRegistry';
 import { MarketViewSwitcher } from './MarketViewSwitcher';
 import { StateViewSections } from './StateViewSections';
 import { MarketHero } from './MarketHero';
+import { FundExample, GoalExample } from './Examples';
 import { PriceSource } from './PriceSource';
 import { TextSection } from './TextSection';
 import styles from './page.module.css';
@@ -424,7 +425,9 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                     'Think of something you want by a certain date: a trip, a course, a new home. If the money for it is in something whose value changes a lot, like Bitcoin, you cannot know today how much there will be on that day. Our reading cannot tell you either: it describes the conditions now, not your goal and not the future.'
                   ),
                 ]}
-              />
+              >
+                <GoalExample t={t} />
+              </TextSection>
             </SectionErrorBoundary>
           ) : null}
 
@@ -451,9 +454,15 @@ export async function MarketViewShell({ locale, view }: MarketViewShellProps) {
                   <SignalCardsGrid
                     groups={groupsInReadingOrder(signals.signal_groups)}
                     unavailableLabel={freshnessLabels.UNAVAILABLE}
-                    signalContent={
-                      etfWeek ? { 'ETF-01': <EtfWeekChart chart={etfWeek} /> } : undefined
-                    }
+                    signalContent={{
+                      'ETF-01': (
+                        <>
+                          <FundExample t={t} />
+                          {etfWeek ? <EtfWeekChart chart={etfWeek} /> : null}
+                        </>
+                      ),
+                    }}
+                    openSignals={etfWeek ? ['ETF-01'] : undefined}
                   />
                 ) : null}
                 {/* The analyst memo, unchanged, behind a native <details> (no JS needed). Its measure

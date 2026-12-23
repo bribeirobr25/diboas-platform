@@ -32,7 +32,10 @@ export function inlineFallbacks(source: string): Array<{ key: string; fallback: 
   const re = /\bt\(\s*(['`])([a-zA-Z0-9_.]+)\1\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g;
   const found: Array<{ key: string; fallback: string }> = [];
   for (let m = re.exec(flat); m; m = re.exec(flat)) {
-    found.push({ key: m[2], fallback: (m[3] ?? m[4]).replace(/\\(['"])/g, '$1') });
+    found.push({
+      key: m[2],
+      fallback: (m[3] ?? m[4]).replace(/\\(['"])/g, '$1').replaceAll('\\n', '\n'),
+    });
   }
   return found;
 }
@@ -46,6 +49,7 @@ const FILES: Array<[file: string, chain: string[], minCalls: number]> = [
   ['MarketViewShell.tsx', ['market', 'market-bitcoin'], 40], // `why`, `life`: Bitcoin's own
   ['UmbrellaView.tsx', ['market'], 19], // 19 since P19 B2 dropped the band's waitlist label
   ['PriceSource.tsx', ['market'], 1],
+  ['Examples.tsx', ['market-backdrop', 'market-bitcoin', 'market'], 11],
   ['StateViewSections.tsx', ['market-backdrop', 'market'], 4],
 ];
 

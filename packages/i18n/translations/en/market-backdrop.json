@@ -33,5 +33,13 @@
     "rates": "This is the rate the US government pays on money it borrows for 10 years (the 10-year Treasury yield): the base price of money. When it eases, other investments have a lower bar to clear; when it holds firm, the bar goes up.",
     "liquidity": "This is the total amount of money circulating in the US economy (M2). When it grows, the markets have a supportive backdrop; when it shrinks, that support is withdrawn."
   },
-  "life": "A trip paid in another currency can end up costing more or less when exchange rates move, and the terms of a new loan can change when the cost of money does. The figures here come from the US and from a broad average of currencies: they are not the exchange rate for your trip, nor the rate your bank offers you."
+  "life": "A trip paid in another currency can end up costing more or less when exchange rates move, and the terms of a new loan can change when the cost of money does. The figures here come from the US and from a broad average of currencies: they are not the exchange rate for your trip, nor the rate your bank offers you.",
+  "examples": {
+    "dollar": "Think of a trip that costs 1,000 euros. If a euro costs 1.10 US dollars, the trip costs 1,100 US dollars. If a euro goes to 1.20, the same trip costs 1,200, before fees.\n\nThe trip is the same. What changed is how much it costs in US dollars. These numbers are made up to show how exchange rates work; they are not today's rate.",
+    "loan": "Interest is the price of using borrowed money. When that price changes, the terms of new loans can change too. It does not necessarily mean that the payments on a loan you already have will be different: that depends on what was agreed.",
+    "bankTitle": "Why isn't the central bank's rate the same as my bank's?",
+    "bank": "The central bank sets a reference rate that influences the economy. The bank where you have your account offers loans on its own terms, with its own costs. So when the reference rate changes, it does not mean that every loan changes by the same amount.",
+    "ratesNote": "The figure in this row is neither of the two. It is the market yield on 10-year US government bonds: one way of looking at the cost of money.",
+    "money": "Think of a farmers market near you. When people have more money in their pockets and in their accounts, some of them spend a little more there. That can mean a better day for the stalls. Others would rather keep that money.\n\nSo knowing that there is more money in the economy helps us understand the setting, but it does not tell us what people will do with it."
+  }
 }

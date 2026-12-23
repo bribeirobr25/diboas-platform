@@ -213,7 +213,83 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
   });
 });
 
+/** Where each everyday example stands, and its catalogue text (docs #368, PR E). */
+const EXAMPLES = {
+  goal: ['bitcoin', 'market-bitcoin', ['goalTitle', 'goal']],
+  fund: ['bitcoin', 'market-bitcoin', ['fundTitle', 'fund']],
+  dollar: ['backdrop', 'market-backdrop', ['dollar']],
+  rates: ['backdrop', 'market-backdrop', ['loan', 'bankTitle', 'bank', 'ratesNote']],
+  liquidity: ['backdrop', 'market-backdrop', ['money']],
+} as const;
+const flat = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, '');
+
+describe.each(LOCALES)('MARKET-ORDER-1: the everyday examples in %s', (locale) => {
+  it('should stand whole in their own place, once, and on one page only', async () => {
+    for (const page of PAGES) {
+      const c = await show(page, locale);
+      const here = Object.entries(EXAMPLES).filter(([, [on]]) => on === page);
+      const found = [...c.querySelectorAll('[data-market-example]')];
+      expect(found.map((e) => e.getAttribute('data-market-example'))).toEqual(
+        here.map(([id]) => id)
+      );
+      for (const [i, [id, [, file, keys]]] of here.entries()) {
+        for (const k of keys)
+          expect(flat(found[i].textContent), id).toContain(
+            flat(word(locale, file, `examples.${k}`))
+          );
+      }
+      cleanup();
+    }
+  });
+
+  it('should be closed at first, with no fold inside a fold', async () => {
+    const bitcoin = await show('bitcoin', locale);
+    const goal = bitcoin.querySelector('details[data-market-example="goal"]');
+    expect(goal?.hasAttribute('open')).toBe(false);
+    expect(step(bitcoin, 'life')?.contains(goal)).toBe(true);
+    const fund = bitcoin.querySelector('[data-market-example="fund"]');
+    const row = fund?.closest('details');
+    expect(row?.getAttribute('data-market-value')).toBe('institutional_demand');
+    const bars = row!.querySelector('[data-market-etf-week]');
+    if (bars) expect(isBefore(fund!, bars)).toBe(true);
+    cleanup();
+    const backdrop = await show('backdrop', locale);
+    for (const [id, key] of Object.entries(CONDITIONS)) {
+      const example = backdrop.querySelector(`[data-market-example="${key}"]`);
+      const fold = example?.closest('details');
+      expect(fold?.getAttribute('data-market-value')).toBe(id);
+      expect(fold?.hasAttribute('open')).toBe(false);
+      // Three equal headings: a screen reader hears whose each one is.
+      expect(example?.querySelector('h4 .sr-only')?.textContent).toContain(
+        word(locale, 'market-backdrop', `conditions.${key}.title`)
+      );
+    }
+  });
+
+  it('should say that its numbers are made up, wherever it has any', () => {
+    const invented = { en: 'made up', 'pt-BR': 'inventados', es: 'inventadas', de: 'erfunden' };
+    for (const [, file, keys] of Object.values(EXAMPLES))
+      for (const k of keys) {
+        const text = word(locale, file, `examples.${k}`);
+        if (/[€$]|dólar|Dollar|euros?\b/.test(text) && /\d/.test(text))
+          expect(text, k).toContain(invented[locale as keyof typeof invented]);
+      }
+    expect(word(locale, 'market-bitcoin', 'examples.goal')).toMatch(
+      /not a suggestion|Não é uma sugestão|No es una sugerencia|kein Vorschlag/
+    );
+  });
+});
+
 describe('MARKET-ORDER-1: other weeks', () => {
+  it('should keep the fund example, and the row closed, in a week without the bars', async () => {
+    const c = await show('bitcoin', 'en', (d) => {
+      delete d.etfWeekFlows;
+    });
+    const row = c.querySelector('[data-market-example="fund"]')!.closest('details')!;
+    expect(row.querySelector('[data-market-etf-week]')).toBeNull();
+    expect(row.hasAttribute('open')).toBe(false);
+  });
+
   it('should keep the invitation the same, and silent about the score, whatever the week says', async () => {
     const texts = [];
     for (const code of ['HOSTILE', 'VERY_FAVORABLE']) {

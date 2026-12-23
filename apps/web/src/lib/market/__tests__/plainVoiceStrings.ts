@@ -57,8 +57,19 @@ export const PAGE_KEYS: Record<string, readonly string[]> = {
     'umbrella.links.bitcoin',
     'umbrella.links.backdrop',
     'umbrella.conditions.liquidity.inactive',
+    'examples.label',
   ],
-  'market-bitcoin.json': ['hero.title', 'hero.subtitle', 'why', 'life', 'dashboard.dataSource'],
+  'market-bitcoin.json': [
+    'hero.title',
+    'hero.subtitle',
+    'why',
+    'life',
+    'dashboard.dataSource',
+    'examples.goalTitle',
+    'examples.goal',
+    'examples.fundTitle',
+    'examples.fund',
+  ],
   'market-backdrop.json': [
     'hero.title',
     'hero.subtitle',
@@ -67,6 +78,12 @@ export const PAGE_KEYS: Record<string, readonly string[]> = {
     'explainers.dollar',
     'explainers.rates',
     'explainers.liquidity',
+    'examples.dollar',
+    'examples.loan',
+    'examples.bankTitle',
+    'examples.bank',
+    'examples.ratesNote',
+    'examples.money',
   ],
 };
 

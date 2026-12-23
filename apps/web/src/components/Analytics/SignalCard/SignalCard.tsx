@@ -13,6 +13,8 @@ interface SignalCardProps {
   unavailableLabel: string;
   /** Finished content shown under a signal's sentence, by signal id (the ETF bars). */
   signalContent?: Record<string, ReactNode>;
+  /** Signals whose content belongs in sight: the row that holds one starts open (docs #368). */
+  openSignals?: readonly string[];
   className?: string;
 }
 
@@ -26,10 +28,15 @@ interface SignalCardProps {
  *  row keeps its "0/2" but shows the "Unavailable" word where the bar was, in a
  *  neutral colour, so it never reads as a weak score. The summary
  *  line, worded per cause by the generator (pause, warm-up, missing week), says why. */
-export function SignalCard({ data, unavailableLabel, signalContent, className }: SignalCardProps) {
+export function SignalCard({
+  data,
+  unavailableLabel,
+  signalContent,
+  openSignals,
+  className,
+}: SignalCardProps) {
   const unavailable = isSignalGroupUnavailable(data);
-  // Bars belong in sight: the row that carries them starts open (docs #368).
-  const startsOpen = Boolean(data.signals?.some((sig) => signalContent?.[sig.id]));
+  const startsOpen = Boolean(data.signals?.some((sig) => openSignals?.includes(sig.id)));
   const pct = data.max_points > 0 ? Math.round((data.points_awarded / data.max_points) * 100) : 0;
   const [width, setWidth] = useState(pct);
   const ref = useRef<HTMLElement>(null);

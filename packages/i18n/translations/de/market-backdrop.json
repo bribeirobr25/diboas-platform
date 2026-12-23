@@ -33,5 +33,13 @@
     "rates": "Das ist, was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen): der Grundpreis des Geldes. Gibt sie nach, liegt die Messlatte für andere Anlagen niedriger; bleibt sie fest, steigt die Messlatte.",
     "liquidity": "Das ist die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2). Wächst sie, haben die Märkte ein unterstützendes Umfeld; schrumpft sie, wird diese Unterstützung entzogen."
   },
-  "life": "Bezahlst du eine Reise in einer anderen Währung, kann sie je nach Wechselkurs mehr oder weniger kosten. Und mit dem Preis des Geldes können sich auch die Bedingungen für neue Kredite ändern. Die Zahlen hier kommen aus den USA und aus einem breiten Durchschnitt von Währungen: Sie sind weder der Wechselkurs für deine Reise noch der Zins, den dir deine Bank anbietet."
+  "life": "Bezahlst du eine Reise in einer anderen Währung, kann sie je nach Wechselkurs mehr oder weniger kosten. Und mit dem Preis des Geldes können sich auch die Bedingungen für neue Kredite ändern. Die Zahlen hier kommen aus den USA und aus einem breiten Durchschnitt von Währungen: Sie sind weder der Wechselkurs für deine Reise noch der Zins, den dir deine Bank anbietet.",
+  "examples": {
+    "dollar": "Denk an eine Reise, die 1.000 US-Dollar kostet. Bekommst du einen Dollar für 0,85 €, zahlst du für die Reise 850 €. Kostet er 0,95 €, zahlst du für dieselbe Reise 950 €, Gebühren nicht mitgerechnet.\n\nDie Reise ist dieselbe. Geändert hat sich, was sie in Euro kostet. Die Zahlen sind erfunden und zeigen nur, wie Wechselkurse funktionieren; sie sind nicht der Kurs von heute.",
+    "loan": "Zinsen sind der Preis dafür, geliehenes Geld zu nutzen. Ändert sich dieser Preis, können sich auch die Bedingungen für neue Kredite ändern. Das heißt nicht unbedingt, dass sich die Raten eines Kredits ändern, den du schon hast. Es kommt darauf an, was vereinbart wurde.",
+    "bankTitle": "Warum ist der Zins der Zentralbank nicht derselbe wie bei meiner Bank?",
+    "bank": "Die Zentralbank legt einen Leitzins fest, der die Wirtschaft beeinflusst. Die Bank, bei der du dein Konto hast, vergibt Kredite aber zu ihren eigenen Bedingungen und mit ihren eigenen Kosten. Ändert sich der Leitzins, heißt das deshalb nicht, dass sich alle Kredite im gleichen Maß ändern.",
+    "ratesNote": "Die Zahl in dieser Zeile ist keiner der beiden Zinsen. Sie zeigt die Marktrendite zehnjähriger US-Staatsanleihen: eine Möglichkeit, den Preis des Geldes zu betrachten.",
+    "money": "Denk an den Wochenmarkt bei dir um die Ecke. Wenn die Leute mehr Geld in der Tasche und auf dem Konto haben, kaufen manche mehr ein. Das kann den Ständen mehr Umsatz bringen. Andere legen das Geld lieber zurück.\n\nZu wissen, dass mehr Geld in der Wirtschaft ist, hilft uns also, die Lage zu verstehen. Was die Leute damit machen, sagt es uns nicht."
+  }
 }

@@ -13,5 +13,11 @@
     "dataSource": "The scores on this page are calculated by diBoaS Analytics."
   },
   "why": "Bitcoin's price can change a lot in a few days, and the price alone does not tell you much about what is going on around it. So every week we look at four things: Bitcoin's own trend, money conditions, the money going into and out of the big funds, and how Bitcoin compares with gold and the Nasdaq stock index, along with how that index is doing. That gives you context. It says nothing about where the price goes next.",
-  "life": "Think of something you want by a certain date: a trip, a course, a new home. If the money for it is in something whose value changes a lot, like Bitcoin, you cannot know today how much there will be on that day. Our reading cannot tell you either: it describes the conditions now, not your goal and not the future."
+  "life": "Think of something you want by a certain date: a trip, a course, a new home. If the money for it is in something whose value changes a lot, like Bitcoin, you cannot know today how much there will be on that day. Our reading cannot tell you either: it describes the conditions now, not your goal and not the future.",
+  "examples": {
+    "goalTitle": "Why does Bitcoin's price matter for my goal?",
+    "goal": "Imagine you set aside US$1,000 for a trip and put that money in Bitcoin. If its value falls 10%, you have US$900. If it rises 10%, you have US$1,100. The trip is still the same, but the money you have for it can change.\n\nThe numbers are made up, before costs and taxes. This is not a suggestion to put the trip money in Bitcoin, and it says nothing about where the price goes next.",
+    "fundTitle": "What does money going into and out of the Bitcoin funds mean?",
+    "fund": "Think of a fund as a basket that holds Bitcoin. People can own a slice of that basket without having to hold Bitcoin themselves.\n\nIn some weeks more money goes into these funds than comes out. In others it is the other way around. We follow this movement to understand how much interest there is in these funds. It does not mean that Bitcoin's price has to move the same way."
+  }
 }

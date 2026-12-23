@@ -123,7 +123,11 @@ describe('(h) the Bitcoin view hands the ETF bars the right texts, in the right 
 
   it('should mount the bars under ETF-01 and use their record for nothing else', () => {
     expect(shell.match(/<EtfWeekChart\b/g)).toHaveLength(1);
-    expect(shell).toMatch(/signalContent=\{\s*etfWeek \? \{ 'ETF-01': <EtfWeekChart chart=/);
+    // Under the fund example, and only with a reading; the row starts open only then.
+    expect(shell).toMatch(
+      /'ETF-01': \(\s*<>\s*<FundExample t=\{t\} \/>\s*\{etfWeek \? <EtfWeekChart chart=/
+    );
+    expect(shell).toMatch(/openSignals=\{etfWeek \? \['ETF-01'\] : undefined\}/);
     // Once in the guard, once in the call that turns it into finished rows.
     expect(shell.match(/etfWeekFlows/g)).toHaveLength(2);
     expect(shell).toMatch(/etfWeekChartModel\(initialData\.etfWeekFlows, locale,/);

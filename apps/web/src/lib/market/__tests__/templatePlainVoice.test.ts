@@ -88,7 +88,7 @@ describe('PLAIN-VOICE-1 · what a rewording may not change', () => {
 
   it('should cover exactly the pinned strings, so none is added or lost unseen', () => {
     expect(TEMPLATES.length).toBeGreaterThan(500);
-    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(56);
+    expect(Object.values(PAGE_KEYS).flat()).toHaveLength(67);
     expect([...new Set(ALL.map((s) => s.key))].sort()).toEqual(Object.keys(strings).sort());
     for (const key of Object.keys(strings)) {
       expect(ALL.filter((s) => s.key === key).map((s) => s.locale)).toEqual([...LOCALES]);

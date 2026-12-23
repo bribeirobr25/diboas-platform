@@ -180,16 +180,17 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
 /** Bars belong in sight: the row that carries them starts open, and says so to the tracker, which
  *  would otherwise count it as opened by the reader (MKT-EVENT-1). */
 describe('SignalCard: the row with the bars', () => {
-  const row = (signalContent?: Record<string, string>) =>
+  const row = (openSignals?: string[]) =>
     render(
       <SignalCard
         data={group('WEAK', 'INACTIVE', 'Weak.', 'Weak.')}
         unavailableLabel="Unavailable"
-        signalContent={signalContent}
+        signalContent={{ 'ETF-01': 'content' }}
+        openSignals={openSignals}
       />
     ).container.querySelector('details')!;
-  it('should start open, and be marked so, only when it carries content', () => {
-    const open = row({ 'ETF-01': 'bars' });
+  it('should start open, and be marked so, only when its content belongs in sight', () => {
+    const open = row(['ETF-01']);
     expect([open.open, open.hasAttribute('data-market-starts-open')]).toEqual([true, true]);
     const closed = row();
     expect([closed.open, closed.hasAttribute('data-market-starts-open')]).toEqual([false, false]);

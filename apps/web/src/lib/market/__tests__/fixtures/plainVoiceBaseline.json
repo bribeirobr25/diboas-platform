@@ -1656,6 +1656,72 @@
       "pt-BR": "||576dca4ebcff",
       "es": "||319bacd98b19",
       "de": "||35ef2164e548"
+    },
+    "market.json:examples.label": {
+      "en": "||5f3cb0ae4dae",
+      "pt-BR": "||e62405ee72d9",
+      "es": "||a592acdb0031",
+      "de": "||b99a92d1dde7"
+    },
+    "market-bitcoin.json:examples.goalTitle": {
+      "en": "||74ac50d8fe27",
+      "pt-BR": "||1c0afc0763c1",
+      "es": "||d5763586557b",
+      "de": "||11659e29744a"
+    },
+    "market-bitcoin.json:examples.goal": {
+      "en": "|1,000,1,100,10,10,900|2c074eefef5c",
+      "pt-BR": "|1.000,1.100,10,10,900|f2cafb4c1d26",
+      "es": "|1.000,1.100,10,10,900|a398df91935f",
+      "de": "|1.000,1.100,10,10,900|b577d1877a58"
+    },
+    "market-bitcoin.json:examples.fundTitle": {
+      "en": "||2b0d01b4b4a8",
+      "pt-BR": "||837365f84923",
+      "es": "||9c9120d3be2d",
+      "de": "||de8aaf015d29"
+    },
+    "market-bitcoin.json:examples.fund": {
+      "en": "||d99810d8d9a3",
+      "pt-BR": "||3000211d15e9",
+      "es": "||e1fbdb0edc1b",
+      "de": "||ec252a761b38"
+    },
+    "market-backdrop.json:examples.dollar": {
+      "en": "|1,000,1,100,1,200,1.10,1.20|2d26b311217e",
+      "pt-BR": "|5,5,50,5.000,5.500|7dc79c7978ca",
+      "es": "|0,85,0,95,1.000,850,950|5bbd6f9052b2",
+      "de": "|0,85,0,95,1.000,850,950|7490cb3e7cf2"
+    },
+    "market-backdrop.json:examples.loan": {
+      "en": "||296f2523146e",
+      "pt-BR": "||a35a1ead198f",
+      "es": "||a4f3da963ca5",
+      "de": "||c135fac0bcc6"
+    },
+    "market-backdrop.json:examples.bankTitle": {
+      "en": "||21948d1eead2",
+      "pt-BR": "||3c195fe607e7",
+      "es": "||0a7e6188f21d",
+      "de": "||f52beea659b7"
+    },
+    "market-backdrop.json:examples.bank": {
+      "en": "||0b9218cd2eab",
+      "pt-BR": "||1204f306dc46",
+      "es": "||db24636a26a7",
+      "de": "||9a6758e137fc"
+    },
+    "market-backdrop.json:examples.ratesNote": {
+      "en": "|10,two|1592e38f2222",
+      "pt-BR": "|10,dois|ba8adefe5134",
+      "es": "|diez,dos|113b707eeb19",
+      "de": "||022447d80008"
+    },
+    "market-backdrop.json:examples.money": {
+      "en": "||6471cad9f023",
+      "pt-BR": "||38d2b915a102",
+      "es": "||5dc154eef7ed",
+      "de": "||947aab5c40ca"
     }
   },
   "termPins": [
