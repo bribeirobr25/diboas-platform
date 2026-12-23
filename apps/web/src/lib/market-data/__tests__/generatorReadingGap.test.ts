@@ -71,7 +71,8 @@ function nextWeek(before: object[], now: object, publishFile = true) {
   const signals: { groups: { signals: { id: string; week_flows?: object }[] }[] } =
     read('signals.json');
   const shown = signals.groups.flatMap((g) => g.signals).find((s) => s.id === 'ETF-01')!;
-  return { regime: read('regime.json'), base, bars: shown.week_flows };
+  const days = [...before, now].map((_, i) => day(i + 1).slice(0, 10));
+  return { regime: read('regime.json'), base, bars: shown.week_flows, days };
 }
 
 // The public file behind the reading: its Friday and its total are the reading's own.
@@ -96,7 +97,8 @@ describe('generate.mjs — a reading that goes missing and comes back', () => {
   ] as const)(
     'should open with our data, not the market, when it is %s',
     (change, before, now, words) => {
-      const { regime, base, bars } = nextWeek([...before], now);
+      const { regime, base, bars, days } = nextWeek([...before], now);
+      const unreadDay = days[[...before, now].indexOf(unread)];
       expect(regime.coverage.reading_gap).toEqual({ signal_id: 'ETF-01', change, points: 2 });
       const plain: string = regime.summary.en.plain;
       expect(plain.startsWith(words), plain).toBe(true);
@@ -107,9 +109,12 @@ describe('generate.mjs — a reading that goes missing and comes back', () => {
       // The bars are there with a reading and gone without one; the chart's note names the week.
       if (change === 'missing') expect(bars).toBeUndefined();
       else expect(bars).toMatchObject({ week_end: '2026-11-06', net_usd: 7 });
-      expect(regime.coverage.unread_weeks).toEqual([
-        { signal_id: 'ETF-01', day: expect.any(String), moves_score: true },
-      ]);
+      // The planted week only: the committed history may hold unread weeks of its own.
+      expect(regime.coverage.unread_weeks.at(-1)).toEqual({
+        signal_id: 'ETF-01',
+        day: unreadDay,
+        moves_score: true,
+      });
     },
     30_000
   );
