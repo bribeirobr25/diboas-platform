@@ -13,3 +13,6 @@ apps/sandbox/src/lib/ledger/decide/__tests__/characterization/goldens/
 # btc-history (plan P18): written byte for byte by apps/web/scripts/btc-history/sync.mjs and re-hashed by BTC-SYNC-1,
 # and the image sizes written by measure-image-sizes.mjs; formatting them would break the recorded hashes.
 apps/web/src/lib/btc-history/data/
+
+# Practice V20: the program file is named by the hash of its bytes (practiceV20.test.ts); formatting it would break that
+apps/sandbox/public/practice-v20/

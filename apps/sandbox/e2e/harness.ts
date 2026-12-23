@@ -53,6 +53,8 @@ const HERMETIC_ENV: Record<string, string> = {
   UPSTASH_REDIS_REST_URL: '',
   UPSTASH_REDIS_REST_TOKEN: '',
   SANDBOX_EVIDENCE_PERSISTENCE: '',
+  // The harness drives the React screens; Practice V20 has its own spec (practice-v20.spec.ts).
+  PRACTICE_V20: 'off',
   PRACTICE_ACCOUNTS_ENABLED: '',
   REAL_PARITY_INTERNAL: '',
   SANDBOX_MODE_PALETTE: '',
@@ -173,7 +175,9 @@ function spawnGroup(command: string, args: string[], options: Parameters<typeof 
 }
 
 class SandboxServer {
-  readonly origin = `http://127.0.0.1:${PORT}`;
+  // `localhost`, the name Next gives its own origin. Under `-H 127.0.0.1` the two differ, Next takes
+  // every middleware rewrite (404, 451, Practice V20) for another site and proxies it: a 500.
+  readonly origin = `http://localhost:${PORT}`;
   /** BUILD_ID of the build currently served — read from disk at each start. */
   buildId = '';
   /** How many times this server has started, and the pid of the current process. */
@@ -204,7 +208,8 @@ class SandboxServer {
     }
   }
 
-  async start(): Promise<void> {
+  /** `extraEnv` lasts for this start only: the next one is hermetic again. */
+  async start(extraEnv: Record<string, string> = {}): Promise<void> {
     // Fail closed: never test whatever happens to be listening on the port.
     if (await this.isUp())
       throw new Error(`port ${PORT} already answers — refusing to test an unknown server`);
@@ -216,8 +221,12 @@ class SandboxServer {
     this.output = '';
     const proc = spawnGroup(
       process.execPath,
-      [NEXT_BIN, 'start', '-p', String(PORT), '-H', '127.0.0.1'],
-      { cwd: APP_DIR, env: { ...process.env, ...HERMETIC_ENV }, stdio: ['ignore', 'pipe', 'pipe'] }
+      [NEXT_BIN, 'start', '-p', String(PORT), '-H', 'localhost'],
+      {
+        cwd: APP_DIR,
+        env: { ...process.env, ...HERMETIC_ENV, ...extraEnv },
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }
     );
     this.proc = proc;
     const keep = (chunk: Buffer) => {
@@ -347,7 +356,7 @@ const CHROME_SWITCHES = [
   '--password-store=basic',
   '--use-mock-keychain',
   // Playwright's own default (`chromiumSandbox: false`); this browser only ever loads
-  // the harness's 127.0.0.1 server.
+  // the harness's own local server.
   '--no-sandbox',
 ];
 
