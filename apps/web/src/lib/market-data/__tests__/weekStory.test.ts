@@ -240,6 +240,11 @@ const WEEKS: [week: string, input: Week, expected: string[]][] = [
     ['edge.close.counts'],
   ],
   [
+    'a figure that stops counting a hair above its average: "no longer below" is still true',
+    { now: { 'MAC-02': { state: 'INACTIVE', values: { close: 4.950001, ema20: 4.95 } } } },
+    ['points.MAC-02.stops'],
+  ],
+  [
     'a figure exactly on its average stops counting',
     { now: { 'MAC-02': { state: 'INACTIVE', values: { close: 4.95, ema20: 4.95 } } } },
     ['points.MAC-02.stops'],
@@ -403,6 +408,7 @@ describe('WEEK-STORY-1: the rest of the story', () => {
       'We are keeping an eye on whether A, and whether B. We do not know what will happen.'
     );
     expect(bitcoinStory(context(), { ...READ, phrases: [] }, 'en').watching).toBeNull();
+    expect(bitcoinStory(context(), { ...READ, phrases: ['whether A'] }, 'en').watching).toBeNull();
   });
 
   it('should carry no score number on a card, and say when our own data changed', () => {

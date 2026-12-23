@@ -7,6 +7,8 @@
  *
  * @vitest-environment happy-dom
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { IntlProvider } from 'react-intl';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -70,6 +72,18 @@ async function show(
   copy.querySelectorAll('script, footer').forEach((n) => n.remove());
   return copy;
 }
+/** The card sentences of the published edition, read from the files themselves. */
+function publishedCards(locale: SupportedLocale) {
+  const read = (f: string) =>
+    JSON.parse(readFileSync(join(__dirname, '../../../../data/market/shared', f), 'utf8'));
+  const macro = read('signals.json').groups.find(
+    (g: { id: string }) => g.id === 'macro_environment'
+  );
+  return {
+    bitcoin: read('regime.json').summary[locale].story.card as string[],
+    backdrop: macro.state_view.story[locale].card as string[],
+  };
+}
 const steps = (c: Element) =>
   [...c.querySelectorAll('[data-market-step]')].map((s) => s.getAttribute('data-market-step'));
 const step = (c: Element, name: string) => c.querySelector(`[data-market-step="${name}"]`);
@@ -119,6 +133,11 @@ describe.each(LOCALES)('MARKET-ORDER-1 in %s', (locale) => {
     expect(cards).toHaveLength(2);
     expect(isBefore(cards[1], step(c, 'why'))).toBe(true);
     expect(c.textContent).not.toMatch(MM2_SCORE_FRAGMENT);
+    // Each card tells the week of its own page, whole.
+    const [bitcoin, backdrop] = cards.map((card) => card.textContent ?? '');
+    const stories = publishedCards(locale);
+    for (const line of stories.bitcoin) expect(bitcoin).toContain(line);
+    for (const line of stories.backdrop) expect(backdrop).toContain(line);
     // Each link says where it goes, in its own few words.
     const links = cards.map((card) => card.querySelector('a')?.textContent ?? '');
     expect(new Set(links).size).toBe(2);
