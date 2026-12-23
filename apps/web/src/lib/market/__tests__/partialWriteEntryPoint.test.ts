@@ -140,8 +140,9 @@ function run(root: string, args: string[], fault: Fault) {
   );
   const output = `${res.stdout}\n${res.stderr}`;
   const headline = output.split('\n').find((l) => l.startsWith('✖ ')) ?? '';
-  const unexpected = fs.readFileSync(log, 'utf8').includes('"kind":"unexpected"');
-  return { status: res.status, output, headline, unexpected };
+  const requests = fs.readFileSync(log, 'utf8');
+  const unexpected = requests.includes('"kind":"unexpected"');
+  return { status: res.status, output, headline, requests, unexpected };
 }
 
 describe('a partial append is reported, never "nothing written" (real run.mjs entry point)', () => {
@@ -167,6 +168,21 @@ describe('a partial append is reported, never "nothing written" (real run.mjs en
       expect(JSON.parse(read(root, COMPUTED_REL)).regime_code).toBeTruthy();
       expect(changedFiles(before, fingerprint(root))).toEqual([COMPUTED_REL, ARCHIVE_REL]);
       expect(checkLedgerAppend(archiveBefore, archiveAfter).ok).toBe(false);
+    },
+    TIMEOUT_MS
+  );
+
+  it(
+    'should refuse an option it does not know before any request or write (a retired one)',
+    () => {
+      const root = makeTree();
+      const before = fingerprint(root);
+      const r = run(root, ['--etf-snapshot'], { kind: 'append-none', target: 'none' });
+
+      expect(r.status, r.output).toBe(1);
+      expect(r.output).toContain('unknown option: --etf-snapshot');
+      expect(r.requests).toBe('');
+      expect(changedFiles(before, fingerprint(root))).toEqual([]);
     },
     TIMEOUT_MS
   );

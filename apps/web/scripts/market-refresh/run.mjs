@@ -80,7 +80,14 @@ async function maybeAppendBtc() {
 /** Files this run has already written, so a later failure never claims "nothing written". */
 const written = [];
 
+const OPTIONS = ['--append-btc', '--no-archive', '--correct-etf'];
+
+/** An unknown option stops the run: ignored, a retired one would start a full refresh. */
 function assertCompatibleArgs(argv) {
+  const unknown = argv.slice(2).filter((arg) => !OPTIONS.includes(arg));
+  if (unknown.length) {
+    throw new Error(`unknown option: ${unknown.join(', ')}. Known: ${OPTIONS.join(', ')}.`);
+  }
   if (argv.includes('--correct-etf') && argv.length > 3) {
     throw new Error(
       '--correct-etf re-scores ETF-01 on the published run and takes no other option.'
