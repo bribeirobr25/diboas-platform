@@ -25,7 +25,7 @@ const LINES = {
   'BTC-03': { value: 'rsiCurrent', line: 'rsiPrev', counts: 'above', digits: 0 },
   'BTC-04': { value: 'stochK', line: 'threshold', counts: 'above', digits: 0, lineDefault: 10 },
   'MAC-01': { value: 'close', line: 'ema20', counts: 'below', digits: 2 },
-  'MAC-02': { value: 'close', line: 'ema20', counts: 'below', unit: 'percent' },
+  'MAC-02': { value: 'close', line: 'ema20', counts: 'below', unit: '%' },
   'REL-01': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
   'REL-02': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
   'REL-03': { value: 'close', line: 'ema20', counts: 'above' },

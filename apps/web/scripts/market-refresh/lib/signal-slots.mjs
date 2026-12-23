@@ -38,7 +38,7 @@ const SIDE = {
 
 /** A figure with its unit, as the measure cards write it (5.858 for the dollar sign). */
 function withUnit(text, unit, locale) {
-  if (unit === 'percent') return `${text}%`;
+  if (unit === '%') return `${text}%`;
   if (unit !== 'usd') return text;
   if (locale === 'en') return `$${text}`;
   return locale === 'pt-BR' ? `US$ ${text}` : `${text} $`;
