@@ -14,10 +14,10 @@
       "points_awarded": 1,
       "max_points": 6,
       "summary": {
-        "en": "Bitcoin's own picture is weak: the price is below its monthly trend lines, and its pace readings add little (1 of 6 points).",
-        "pt-BR": "O quadro do próprio Bitcoin está fraco: o preço está abaixo das suas linhas de tendência mensais, e os medidores de ritmo somam pouco (1 de 6 pontos).",
-        "es": "El panorama propio de Bitcoin es débil: el precio está por debajo de sus líneas de tendencia mensuales y sus indicadores de ritmo suman poco (1 de 6 puntos).",
-        "de": "Bitcoins eigenes Bild ist schwach: Der Preis liegt unter seinen monatlichen Trendlinien, und die Tempo-Messwerte tragen wenig bei (1 von 6 Punkten)."
+        "en": "Bitcoin's own picture is weak: the price is not above either of its monthly trend lines, and its pace readings add little (1 of 6 points).",
+        "pt-BR": "O quadro do próprio Bitcoin está fraco: o preço não está acima de nenhuma das suas linhas de tendência mensais, e os medidores de ritmo somam pouco (1 de 6 pontos).",
+        "es": "El panorama propio de Bitcoin es débil: el precio no está por encima de ninguna de sus líneas de tendencia mensuales y sus indicadores de ritmo suman poco (1 de 6 puntos).",
+        "de": "Bitcoins eigenes Bild ist schwach: Der Preis liegt über keiner seiner monatlichen Trendlinien, und die Tempo-Messwerte tragen wenig bei (1 von 6 Punkten)."
       },
       "signals": [
         {
@@ -111,10 +111,10 @@
       "points_awarded": 1,
       "max_points": 3,
       "summary": {
-        "en": "Money conditions are mixed: the money in circulation helping, the dollar and the cost of money not (1 of 3 points).",
-        "pt-BR": "As condições do dinheiro estão mistas: o dinheiro na praça ajudando, o dólar e o custo do dinheiro não (1 de 3 pontos).",
-        "es": "Las condiciones del dinero son mixtas: el dinero en circulación a favor, el dólar y el precio del dinero en contra (1 de 3 puntos).",
-        "de": "Die Geldbedingungen sind gemischt: die Geldmenge im Umlauf auf der helfenden Seite, der Dollar und der Preis des Geldes auf der bremsenden Seite (1 von 3 Punkten)."
+        "en": "Our reading of money conditions is mixed: on the favorable side we count the money in circulation; on the other, the dollar and the cost of money (1 of 3 points).",
+        "pt-BR": "Nossa leitura das condições do dinheiro é mista: do lado favorável, o dinheiro na praça; do outro, o dólar e o custo do dinheiro (1 de 3 pontos).",
+        "es": "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, el dinero en circulación; del otro, el dólar y el precio del dinero (1 de 3 puntos).",
+        "de": "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite die Geldmenge im Umlauf, auf der anderen der Dollar und der Preis des Geldes (1 von 3 Punkten)."
       },
       "signals": [
         {
@@ -129,18 +129,18 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "The dollar against the world's main currencies (the broad dollar index) is at 125.88; its 20-week average is 122.22 and its strength reading (RSI) is 78. The score counts the dollar as help for riskier assets only when it is below that average and its strength reading is under 50. That is not the case, so this adds nothing.",
-            "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125,88; a sua média de 20 semanas é 122,22 e o medidor de força (RSI) está em 78. A nota só conta o dólar como ajuda para os ativos de mais risco quando ele está abaixo dessa média e o medidor de força está abaixo de 50. Não é o caso, por isso não soma nada.",
-            "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125,88; su media de 20 semanas es 122,22 y su indicador de fuerza (RSI) está en 78. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50. No es el caso, así que no suma nada.",
-            "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125,88; sein 20-Wochen-Durchschnitt liegt bei 122,22 und sein Kraft-Messwert (RSI) bei 78. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht. Das ist nicht der Fall; deshalb bringt das keinen Punkt."
+            "en": "The dollar against the world's main currencies (the broad dollar index) is at 125.88; its 20-week average is 122.22 and its strength reading (RSI) is 78. The score counts the dollar as help for riskier assets only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met, so it adds nothing to the score.",
+            "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125,88; a sua média de 20 semanas é 122,22 e o medidor de força (RSI) está em 78. A nota só conta o dólar como ajuda para os ativos de mais risco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu, por isso o dólar não soma nada à nota.",
+            "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125,88; su media de 20 semanas es 122,22 y su indicador de fuerza (RSI) está en 78. La puntuación solo cuenta el dólar como una ayuda para los activos de más riesgo cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones, así que el dólar no suma nada a la puntuación.",
+            "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125,88; sein 20-Wochen-Durchschnitt liegt bei 122,22 und sein Stärkeindikator (RSI) bei 78. Der Wert zählt den Dollar nur dann als Hilfe für riskantere Anlagen, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z",
           "state_view": {
             "read": {
-              "en": "The dollar against the world's main currencies (the broad dollar index) is at 125.88; its 20-week average is 122.22 and its strength reading (RSI) is 78. We call the dollar soft only when it is below that average and its strength reading is under 50; that is not the case.",
-              "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125,88; a sua média de 20 semanas é 122,22 e o medidor de força (RSI) está em 78. Só chamamos o dólar de fraco quando ele está abaixo dessa média e o medidor de força está abaixo de 50; não é o caso.",
-              "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125,88; su media de 20 semanas es 122,22 y su indicador de fuerza (RSI) está en 78. Solo decimos que el dólar está débil cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50; no es el caso.",
-              "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125,88; sein 20-Wochen-Durchschnitt liegt bei 122,22 und sein Kraft-Messwert (RSI) bei 78. Schwach nennen wir den Dollar nur, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht; das ist nicht der Fall."
+              "en": "The dollar against the world's main currencies (the broad dollar index) is at 125.88; its 20-week average is 122.22 and its strength reading (RSI) is 78. We call the dollar soft only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met.",
+              "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em 125,88; a sua média de 20 semanas é 122,22 e o medidor de força (RSI) está em 78. Só dizemos que o dólar está fraco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu.",
+              "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en 125,88; su media de 20 semanas es 122,22 y su indicador de fuerza (RSI) está en 78. Solo decimos que el dólar está débil cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones.",
+              "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei 125,88; sein 20-Wochen-Durchschnitt liegt bei 122,22 und sein Stärkeindikator (RSI) bei 78. Schwach nennen wir den Dollar nur, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
             }
           }
         },
@@ -201,16 +201,16 @@
       ],
       "state_view": {
         "lead": {
-          "en": "Money conditions are mixed: the money in circulation helping, the dollar and the cost of money not. The dollar is not soft. Our test for soft: below its 20-week average, with a weak strength reading. The cost of money rose above its 20-week average this week. The money in circulation is growing: up on the year and not down on the month.",
-          "pt-BR": "As condições do dinheiro estão mistas: o dinheiro na praça ajudando, o dólar e o custo do dinheiro não. O dólar não está fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco. O custo do dinheiro subiu acima da média de 20 semanas nesta semana. O dinheiro na praça está crescendo: maior que um ano antes e não menor que no mês anterior.",
-          "es": "Las condiciones del dinero son mixtas: el dinero en circulación a favor, el dólar y el precio del dinero en contra. El dólar no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil. El precio del dinero superó su media de 20 semanas esta semana. El dinero en circulación está creciendo: mayor que hace un año y no menor que el mes anterior.",
-          "de": "Die Geldbedingungen sind gemischt: die Geldmenge im Umlauf auf der helfenden Seite, der Dollar und der Preis des Geldes auf der bremsenden Seite. Der Dollar ist nicht schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert. Der Preis des Geldes ist diese Woche über seinen 20-Wochen-Durchschnitt gestiegen. Die Geldmenge im Umlauf wächst: über dem Vorjahr und nicht unter dem Vormonat."
+          "en": "Our reading of money conditions is mixed: on the favorable side we count the money in circulation; on the other, the dollar and the cost of money. The dollar is not soft: for that, it would need to be below its 20-week average and also have a weak strength reading. The cost of money rose above its 20-week average this week. The money in circulation is growing: up on the year and not down on the month.",
+          "pt-BR": "Nossa leitura das condições do dinheiro é mista: do lado favorável, o dinheiro na praça; do outro, o dólar e o custo do dinheiro. O dólar não está fraco: para isso, precisaria estar abaixo da média de 20 semanas e também ter o medidor de força fraco. O custo do dinheiro subiu acima da média de 20 semanas nesta semana. O dinheiro na praça está crescendo: maior que um ano antes e não menor que no mês anterior.",
+          "es": "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, el dinero en circulación; del otro, el dólar y el precio del dinero. El dólar no está débil: para eso tendría que estar por debajo de su media de 20 semanas y también tener un indicador de fuerza débil. El precio del dinero superó su media de 20 semanas esta semana. El dinero en circulación está creciendo: mayor que hace un año y no menor que el mes anterior.",
+          "de": "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite die Geldmenge im Umlauf, auf der anderen der Dollar und der Preis des Geldes. Der Dollar ist nicht schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt liegen und zugleich einen niedrigen Stärkeindikator haben. Der Preis des Geldes ist diese Woche über seinen 20-Wochen-Durchschnitt gestiegen. Die Geldmenge im Umlauf wächst: über dem Vorjahr und nicht unter dem Vormonat."
         },
         "depth": {
-          "en": "The dollar against the world's main currencies (the broad dollar index) closed at 125.88, 2.99% away from its average of 122.22, with a strength reading (RSI) of 78. What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is 4.98% and has crossed above its 20-week average of 4.91%; a week earlier it was 4.88%. The money in circulation in the US (M2) is up 5.9% on the year and grew by about $119bn in the month.",
-          "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em 125,88, a 2,99% da sua média de 122,22, com o medidor de força (RSI) em 78. O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em 4,98% e cruzou para cima da média de 20 semanas (4,91%); uma semana antes estava em 4,88%. O dinheiro na praça nos EUA (M2) cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
-          "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en 125,88, a un 2,99% de su media de 122,22, con su indicador de fuerza (RSI) en 78. Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,98% y ha cruzado por encima de su media de 20 semanas (4,91%); una semana antes estaba en 4,88%. El dinero en circulación en EE. UU. (M2) crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
-          "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei 125,88, 2,99% von seinem Durchschnitt von 122,22 entfernt, bei einem Kraft-Messwert (RSI) von 78. Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,98% und hat den 20-Wochen-Durchschnitt (4,91%) überschritten; eine Woche zuvor waren es 4,88%. Die Geldmenge im Umlauf in den USA (M2) wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
+          "en": "The dollar against the world's main currencies (the broad dollar index) closed at 125.88, 2.99% above its average of 122.22, with a strength reading (RSI) of 78. What the US government pays on money it borrows for 10 years (the 10-year Treasury yield) is 4.98% and has crossed above its 20-week average of 4.91%; a week earlier it was 4.88%. The money in circulation in the US (M2) is up 5.9% on the year and grew by about $119bn in the month.",
+          "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em 125,88, 2,99% acima da sua média de 122,22, com o medidor de força (RSI) em 78. O que o governo americano paga para pegar dinheiro emprestado por 10 anos (o juro do Treasury de 10 anos) está em 4,98% e cruzou para cima da média de 20 semanas (4,91%); uma semana antes estava em 4,88%. O dinheiro na praça nos EUA (M2) cresce 5,9% em 12 meses e somou cerca de 119 bilhões de dólares no mês.",
+          "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en 125,88, un 2,99% por encima de su media de 122,22, con su indicador de fuerza (RSI) en 78. Lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años) está en 4,98% y ha cruzado por encima de su media de 20 semanas (4,91%); una semana antes estaba en 4,88%. El dinero en circulación en EE. UU. (M2) crece un 5,9% interanual y sumó cerca de 119 mil millones de dólares en el mes.",
+          "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei 125,88, 2,99% über seinem Durchschnitt von 122,22, bei einem Stärkeindikator (RSI) von 78. Was der US-Staat zahlt, um sich für 10 Jahre Geld zu leihen (die Rendite 10-jähriger US-Staatsanleihen), liegt bei 4,98% und hat den 20-Wochen-Durchschnitt (4,91%) überschritten; eine Woche zuvor waren es 4,88%. Die Geldmenge im Umlauf in den USA (M2) wächst im Jahresvergleich um 5,9% und legte im Monat um rund 119 Mrd. US-Dollar zu."
         }
       }
     },
@@ -248,7 +248,7 @@
             "en": "More money went into the big Bitcoin funds than came out (ETF flows, as estimated by our data provider) in only 1 of the last 4 full weeks. It takes at least 3, so this adds nothing to the score.",
             "pt-BR": "Entrou mais dinheiro do que saiu dos grandes fundos de Bitcoin (fluxos de ETF, segundo a estimativa do nosso provedor de dados) em apenas 1 das últimas 4 semanas completas. São necessárias pelo menos 3, por isso não soma nada à nota.",
             "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en solo 1 de las últimas 4 semanas completas. Hacen falta al menos 3, así que no suma nada a la puntuación.",
-            "de": "Nur in 1 der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
+            "de": "Nur in 1 der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zu- und -Abflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z",
           "week_flows": {
@@ -294,10 +294,10 @@
       "points_awarded": 0,
       "max_points": 3,
       "summary": {
-        "en": "Bitcoin is behind in its comparisons: it is doing worse than gold and the Nasdaq on the weekly trend (0 of 3 points).",
-        "pt-BR": "O Bitcoin está atrás nas suas comparações: vai pior que o ouro e a Nasdaq na tendência semanal (0 de 3 pontos).",
-        "es": "Bitcoin va por detrás en sus comparaciones: le va peor que al oro y al Nasdaq en la tendencia semanal (0 de 3 puntos).",
-        "de": "Bitcoin liegt in seinen Vergleichen zurück: Im Wochentrend schlägt es sich schlechter als Gold und der Nasdaq (0 von 3 Punkten)."
+        "en": "Bitcoin's comparisons are weak: measured against gold and against the Nasdaq, it is not above its own trend of the last 20 weeks (0 of 3 points).",
+        "pt-BR": "As comparações do Bitcoin estão fracas: medido em relação ao ouro e à Nasdaq, ele não está acima da própria tendência das últimas 20 semanas (0 de 3 pontos).",
+        "es": "Las comparaciones de Bitcoin son débiles: medido frente al oro y al Nasdaq, no está por encima de su propia tendencia de las últimas 20 semanas (0 de 3 puntos).",
+        "de": "Bitcoins Vergleiche fallen schwach aus: Gegenüber Gold und dem Nasdaq liegt Bitcoin nicht über seinem eigenen Trend der letzten 20 Wochen (0 von 3 Punkten)."
       },
       "signals": [
         {
@@ -312,10 +312,10 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "Bitcoin measured in gold (the BTC/gold ratio) is at 12.426, below its 20-week average of 16.195: gold is doing better than Bitcoin, so this adds nothing to the score.",
-            "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em 12,426, abaixo da sua média de 20 semanas (16,195): o ouro está indo melhor que o Bitcoin, por isso não soma nada à nota.",
-            "es": "Bitcoin medido en oro (la ratio BTC/oro) está en 12,426, por debajo de su media de 20 semanas (16,195): al oro le va mejor que a Bitcoin, así que no suma nada a la puntuación.",
-            "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei 12,426, unter seinem 20-Wochen-Durchschnitt von 16,195: Gold schlägt sich besser als Bitcoin; deshalb bringt das dem Wert keinen Punkt."
+            "en": "Bitcoin measured in gold (the BTC/gold ratio) is at 12.426, below its 20-week average of 16.195. Compared with gold, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+            "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em 12,426, abaixo da sua média de 20 semanas (16,195). Em relação ao ouro, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+            "es": "Bitcoin medido en oro (la ratio BTC/oro) está en 12,426, por debajo de su media de 20 semanas (16,195). Frente al oro, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+            "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei 12,426, unter seinem 20-Wochen-Durchschnitt von 16,195. Gegenüber Gold liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
@@ -331,10 +331,10 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at 1.836, below its 20-week average of 2.560: Bitcoin is doing worse than the Nasdaq, so this adds nothing to the score.",
-            "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em 1,836, abaixo da sua média de 20 semanas (2,560): o Bitcoin está indo pior que a Nasdaq, por isso não soma nada à nota.",
-            "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en 1,836, por debajo de su media de 20 semanas (2,560): a Bitcoin le va peor que al Nasdaq, así que no suma nada a la puntuación.",
-            "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei 1,836, unter seinem 20-Wochen-Durchschnitt von 2,560: Bitcoin schlägt sich schlechter als der Nasdaq; deshalb bringt das dem Wert keinen Punkt."
+            "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at 1.836, below its 20-week average of 2.560. Compared with the Nasdaq, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+            "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em 1,836, abaixo da sua média de 20 semanas (2,560). Em relação à Nasdaq, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+            "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en 1,836, por debajo de su media de 20 semanas (2,560). Frente al Nasdaq, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+            "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei 1,836, unter seinem 20-Wochen-Durchschnitt von 2,560. Gegenüber dem Nasdaq liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z"
         },

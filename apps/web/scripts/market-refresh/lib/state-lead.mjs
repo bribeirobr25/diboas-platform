@@ -30,7 +30,14 @@
  */
 
 import { readArchiveRows, runDayIndex } from './archive.mjs';
-import { fill, groupLevel, MAX_BY_GROUP, composeMixed } from './group-summaries.mjs';
+import {
+  fill,
+  groupLevel,
+  MAX_BY_GROUP,
+  composeMixed,
+  missingMacroSentence,
+} from './group-summaries.mjs';
+import { readLine, stateDepthEdgeKey } from './line-reading.mjs';
 
 /** The three macro conditions, in the order the page always reads them. */
 export const STATE_BEAT_ORDER = ['MAC-01', 'MAC-02', 'MAC-03'];
@@ -75,6 +82,26 @@ export function priorRun(archiveText, currentRunAt) {
   return { day, signals: Object.fromEntries(signals.map((s) => [s.id, s])) };
 }
 
+const isRead = (signal) => signal?.state === 'ACTIVE' || signal?.state === 'INACTIVE';
+
+/**
+ * Whether the state changed since the previous run. An earlier run without a reading is not a
+ * change: nothing is known to have been different (docs #368, PR T).
+ */
+const hasMoved = (signal, priorSignal) => isRead(priorSignal) && priorSignal.state !== signal.state;
+
+/**
+ * The cost of money "rose above" or "fell below" its average only if the figure itself moved that
+ * way. When the average did the moving, the page says where the figure is now, not that it moved.
+ */
+function averageDidTheMoving(signal, priorSignal) {
+  if (signal.id !== 'MAC-02') return false;
+  const now = signal.values?.close;
+  const before = priorSignal?.values?.close;
+  if (!Number.isFinite(now) || !Number.isFinite(before)) return false;
+  return signal.state === 'ACTIVE' ? now >= before : now <= before;
+}
+
 /**
  * Which beat variant a condition gets: moved|hold x Supportive|Restrictive.
  * ACTIVE means supportive for all three macro signals (softer dollar, easing
@@ -89,8 +116,12 @@ export function beatKey(signal, priorSignal, weekly = true) {
   // which is exactly when a guard is cheap.
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
   const supportive = signal.state === 'ACTIVE';
-  const moved = Boolean(priorSignal) && priorSignal.state !== signal.state;
-  const kind = !moved ? 'hold' : weekly ? 'moved' : 'now';
+  const moved = hasMoved(signal, priorSignal);
+  const kind = !moved
+    ? 'hold'
+    : weekly && !averageDidTheMoving(signal, priorSignal)
+      ? 'moved'
+      : 'now';
   return `${kind}${supportive ? 'Supportive' : 'Restrictive'}`;
 }
 
@@ -98,9 +129,13 @@ export function beatKey(signal, priorSignal, weekly = true) {
 export function depthKey(signal, priorSignal, weekly = true) {
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
   const supportive = signal.state === 'ACTIVE';
-  const moved = Boolean(priorSignal) && priorSignal.state !== signal.state;
-  // The fresh sentences quote "a week earlier": only for a week-apart prior.
-  if (!moved || !weekly) return supportive ? 'supportive' : 'restrictive';
+  const moved = hasMoved(signal, priorSignal);
+  // The fresh sentences quote "a week earlier": only for a week-apart prior. The dollar's also say
+  // on which side of its average it was, so that side has to be known and visible.
+  const priorSideUnclear =
+    signal.id === 'MAC-01' && ['exact', 'close'].includes(readLine(priorSignal)?.kind);
+  if (!moved || !weekly || averageDidTheMoving(signal, priorSignal) || priorSideUnclear)
+    return supportive ? 'supportive' : 'restrictive';
   return supportive ? 'freshSupportive' : 'freshRestrictive';
 }
 
@@ -117,6 +152,8 @@ export function stateOpening(ctx, stateTpl, locale) {
   const points = ctx.groupTotals[STATE_GROUP_ID];
   const max = MAX_BY_GROUP[STATE_GROUP_ID];
   const shim = { ...ctx, groupTpl: { [STATE_GROUP_ID]: stateTpl.opening } };
+  const missing = missingMacroSentence(ctx, locale);
+  if (missing) return missing;
   const level = groupLevel(points, max);
   if (level === 'mixed') {
     const composed = composeMixed(shim, STATE_GROUP_ID, locale, points, max);
@@ -128,11 +165,15 @@ export function stateOpening(ctx, stateTpl, locale) {
 /**
  * lead = opening + one beat per condition, joined by single spaces.
  * A missing signal drops its beat rather than emitting an empty sentence.
+ * `renderEdge(key, id)` renders an edge sentence (lib/line-reading.mjs): the cost of money exactly
+ * on its average is neither above nor below it.
  */
-export function composeStateLead(ctx, stateTpl, locale, priorById, weekly = true) {
+export function composeStateLead(ctx, stateTpl, locale, priorById, weekly = true, renderEdge) {
   const beats = STATE_BEAT_ORDER.map((id) => {
     const sig = ctx.byId[id];
     if (!sig) return null;
+    if (id === 'MAC-02' && readLine(sig)?.kind === 'exact')
+      return renderEdge('exact.MAC-02.state', id);
     const key = beatKey(sig, priorById?.[id], weekly);
     return key ? (stateTpl.beat[id]?.[key]?.[locale] ?? null) : null;
   }).filter(Boolean);
@@ -153,12 +194,15 @@ export function composeStateDepth(
   locale,
   priorById,
   renderDepthSentence,
-  weekly = true
+  weekly = true,
+  renderEdge
 ) {
   return STATE_BEAT_ORDER.map((id) => {
     const sig = ctx.byId[id];
     if (!sig) return null;
     const key = depthKey(sig, priorById?.[id], weekly);
+    const edge = key && stateDepthEdgeKey(sig);
+    if (edge) return renderEdge(edge, id);
     const template = key ? stateTpl.depth[id]?.[key]?.[locale] : null;
     if (!template) return null;
     return renderDepthSentence(id, locale, template, priorById?.[id]);

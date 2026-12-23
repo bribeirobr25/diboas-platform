@@ -70,7 +70,8 @@ import { fileURLToPath } from 'node:url';
 import { isDirectInvocation } from './lib/invocation.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { readArchiveRows, runDayIndex } from './lib/archive.mjs';
-import { groupStatus, groupSummary } from './lib/group-summaries.mjs';
+import { edgeTemplate, groupStatus, groupSummary } from './lib/group-summaries.mjs';
+import { scoredEdgeKey, stateReadEdgeKey } from './lib/line-reading.mjs';
 import { activeOverrides } from './lib/editorial-overrides.mjs';
 import { deriveDataStatus, DATA_STATUS_COMMENT } from './lib/data-status.mjs';
 import {
@@ -105,6 +106,7 @@ const computed = read(path.join(SHARED_DIR, 'computed.json'));
 const signalTpl = read(path.join(TPL_DIR, 'signal-sentences.json'));
 const groupTpl = read(path.join(TPL_DIR, 'group-summaries.json'));
 const signalLabels = read(path.join(TPL_DIR, 'signal-labels.json'));
+const edgeTpl = read(path.join(TPL_DIR, 'edge-sentences.json'));
 const weeklyTpl = read(path.join(TPL_DIR, 'weekly-openers.json'));
 const plainTpl = read(path.join(TPL_DIR, 'plain-summaries.json'));
 const phrases = read(path.join(TPL_DIR, 'plain-phrases.json'));
@@ -131,6 +133,7 @@ const copyCtx = {
   groupTotals: computed.group_totals,
   groupTpl,
   signalLabels,
+  edgeTpl,
 };
 
 // ── numeric engine-mirror maps (root-cause-B fix, 2026-07-27) ───────────────
@@ -159,8 +162,21 @@ function signalUpdatedAt(sig) {
   return sig.anchorKind === 'monthly' ? monthEnd(sig.anchor) : computed.computed_at;
 }
 
+/** A sentence for a week in which the ordinary one would be wrong (lib/line-reading.mjs). */
+function edgeSentence(key, id, locale) {
+  const slots = signalSlots(byId[id], locale);
+  if (key === 'exact.average') slots.side = slots.countsSide;
+  return renderTemplate(
+    edgeTemplate(edgeTpl, key, locale),
+    slots,
+    `edge ${key} for ${id} (${locale})`
+  );
+}
+
 function signalSentence(id, locale) {
   const sig = byId[id];
+  const edge = scoredEdgeKey(sig);
+  if (edge) return edgeSentence(edge, id, locale);
   const set = signalTpl[id]?.[sig.state];
   // 2026-10-18 compliance pass: a state with no template used to return null,
   // and the patch step then silently KEPT last cycle's sentence beside this
@@ -185,6 +201,8 @@ function signalSentence(id, locale) {
 /** A condition row on /market/backdrop: the signal sentence without its score
  *  clause, because a state view carries no score (MM-2). */
 function stateRead(id, locale) {
+  const edge = stateReadEdgeKey(byId[id]);
+  if (edge) return edgeSentence(edge, id, locale);
   const context = `state read ${id} (${byId[id].state}, ${locale})`;
   const template = selectSignalTemplate(
     stateTpl.read[id]?.[byId[id].state],
@@ -317,11 +335,15 @@ function generate() {
     out.stateView[loc] = {
       lead: applyOverride(
         `stateView.lead.${loc}`,
-        composeStateLead(copyCtx, stateTpl, loc, priorById, weekly)
+        composeStateLead(copyCtx, stateTpl, loc, priorById, weekly, (key, id) =>
+          edgeSentence(key, id, loc)
+        )
       ),
       depth: applyOverride(
         `stateView.depth.${loc}`,
-        composeStateDepth(copyCtx, stateTpl, loc, priorById, renderDepth, weekly)
+        composeStateDepth(copyCtx, stateTpl, loc, priorById, renderDepth, weekly, (key, id) =>
+          edgeSentence(key, id, loc)
+        )
       ),
       reads: Object.fromEntries(
         STATE_BEAT_ORDER.map((id) => [

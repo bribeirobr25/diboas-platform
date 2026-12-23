@@ -309,7 +309,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   });
 
   it.each(LOCALES)('should read whole in %s in the depth, for every state and move', (locale) => {
-    const values = { gapPct: -12.34, close: 1234.56, ema20: 1234.56 };
+    const values = { gapPct: -12.34, close: 1234.56, ema20: 1408.35 };
     const slots = Object.fromEntries(
       TEMPLATES.flatMap((s) => slotsOf(s.text)).map((name) => [name, '1.234,56'])
     );
@@ -337,7 +337,9 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   it('should name no score or points in any Backdrop string (MM-2)', () => {
     const SCORE_WORD =
       /(?<!\p{L})(?:scores?|points?(?! the same way)|notas?|pontos?|pontuaç(?:ão|ões)|puntuaci(?:ón|ones)|puntaje|calificación|puntos?|Wert|Wertung|Punkte?n?|Punktzahl|Punktestand)(?!\p{L})/iu;
-    const strings = ALL.filter((s) => /^(?:state-beats|market-backdrop)\.json:/.test(s.key));
+    const strings = ALL.filter((s) =>
+      /^(?:(?:state-beats|market-backdrop)\.json:|edge-sentences\.json:.*\.state$)/.test(s.key)
+    );
     expect(strings.filter((s) => s.key.includes(':read.'))).toHaveLength(24);
     for (const s of strings) expect(s.text, label(s)).not.toMatch(SCORE_WORD);
     // Control: the scored sentences do name it, in every language.
@@ -365,7 +367,8 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           const card = /^.*?[.!?](?=\s|$)/.exec(text)![0];
           expect(card.length, `${context}: the card is a fragment: "${card}"`).toBeGreaterThan(35);
           expect(card, context).toMatch(/\p{Ll}{2}\.$/u);
-          const moved = weekly && before !== null && before.some((s, i) => s !== now[i]);
+          // Money in circulation is a monthly figure: its change is never called this week's.
+          const moved = weekly && before !== null && before.some((s, i) => i < 2 && s !== now[i]);
           expect(THIS_WEEK[locale].test(text), `${context}: "${text}"`).toBe(moved);
         }
       }

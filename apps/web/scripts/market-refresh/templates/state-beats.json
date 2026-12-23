@@ -14,10 +14,10 @@
       "de": "Die Geldbedingungen sind gemischt: Ein Teil des Bildes hilft, der Rest ist eng."
     },
     "mixedComposed": {
-      "en": "Money conditions are mixed: {supportive} helping, {against} not.",
-      "pt-BR": "As condições do dinheiro estão mistas: {supportive} ajudando, {against} não.",
-      "es": "Las condiciones del dinero son mixtas: {supportive} a favor, {against} en contra.",
-      "de": "Die Geldbedingungen sind gemischt: {supportive} auf der helfenden Seite, {against} auf der bremsenden Seite."
+      "en": "Our reading of money conditions is mixed: on the favorable side we count {supportive}; on the other, {against}.",
+      "pt-BR": "Nossa leitura das condições do dinheiro é mista: do lado favorável, {supportive}; do outro, {against}.",
+      "es": "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, {supportive}; del otro, {against}.",
+      "de": "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite {supportive}, auf der anderen {against}."
     },
     "strong": {
       "en": "Money conditions are helping: a softer dollar, cheaper money and more money in circulation point the same way.",
@@ -32,37 +32,37 @@
         "en": "The dollar turned soft this week: below its 20-week average, with a weak strength reading.",
         "pt-BR": "O dólar ficou fraco nesta semana: abaixo da média de 20 semanas e com o medidor de força fraco.",
         "es": "El dólar se debilitó esta semana: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist diese Woche schwach geworden: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "de": "Der Dollar ist diese Woche schwach geworden: unter seinem 20-Wochen-Durchschnitt und mit niedrigem Stärkeindikator."
       },
       "movedRestrictive": {
-        "en": "The dollar stopped being soft this week. Our test for soft: below its 20-week average, with a weak strength reading.",
-        "pt-BR": "O dólar deixou de estar fraco nesta semana. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
-        "es": "El dólar dejó de estar débil esta semana. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist diese Woche nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "en": "This week, the dollar is no longer soft: for that, it would need to be below its 20-week average and also have a weak strength reading.",
+        "pt-BR": "Nesta semana, o dólar já não está fraco: para isso, precisaria estar abaixo da média de 20 semanas e também ter o medidor de força fraco.",
+        "es": "Esta semana el dólar ya no está débil: para eso tendría que estar por debajo de su media de 20 semanas y también tener un indicador de fuerza débil.",
+        "de": "Der Dollar ist seit dieser Woche nicht mehr schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt liegen und zugleich einen niedrigen Stärkeindikator haben."
       },
       "holdSupportive": {
         "en": "The dollar is soft: below its 20-week average, with a weak strength reading.",
         "pt-BR": "O dólar está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
         "es": "El dólar está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "de": "Der Dollar ist schwach: unter seinem 20-Wochen-Durchschnitt und mit niedrigem Stärkeindikator."
       },
       "holdRestrictive": {
-        "en": "The dollar is not soft. Our test for soft: below its 20-week average, with a weak strength reading.",
-        "pt-BR": "O dólar não está fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
-        "es": "El dólar no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist nicht schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "en": "The dollar is not soft: for that, it would need to be below its 20-week average and also have a weak strength reading.",
+        "pt-BR": "O dólar não está fraco: para isso, precisaria estar abaixo da média de 20 semanas e também ter o medidor de força fraco.",
+        "es": "El dólar no está débil: para eso tendría que estar por debajo de su media de 20 semanas y también tener un indicador de fuerza débil.",
+        "de": "Der Dollar ist nicht schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt liegen und zugleich einen niedrigen Stärkeindikator haben."
       },
       "nowSupportive": {
         "en": "The dollar is now soft: below its 20-week average, with a weak strength reading.",
         "pt-BR": "O dólar agora está fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
         "es": "El dólar ahora está débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist jetzt schwach: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "de": "Der Dollar ist jetzt schwach: unter seinem 20-Wochen-Durchschnitt und mit niedrigem Stärkeindikator."
       },
       "nowRestrictive": {
-        "en": "The dollar is now no longer soft. Our test for soft: below its 20-week average, with a weak strength reading.",
-        "pt-BR": "O dólar agora não está mais fraco. Nosso critério de dólar fraco: abaixo da média de 20 semanas e com o medidor de força fraco.",
-        "es": "El dólar ahora ya no está débil. Nuestro criterio de dólar débil: por debajo de su media de 20 semanas y con un indicador de fuerza débil.",
-        "de": "Der Dollar ist jetzt nicht mehr schwach. Unser Kriterium für einen schwachen Dollar: unter seinem 20-Wochen-Durchschnitt und mit schwachem Kraft-Messwert."
+        "en": "The dollar is no longer soft: for that, it would need to be below its 20-week average and also have a weak strength reading.",
+        "pt-BR": "O dólar já não está fraco: para isso, precisaria estar abaixo da média de 20 semanas e também ter o medidor de força fraco.",
+        "es": "El dólar ya no está débil: para eso tendría que estar por debajo de su media de 20 semanas y también tener un indicador de fuerza débil.",
+        "de": "Der Dollar ist jetzt nicht mehr schwach: Dafür müsste er unter seinem 20-Wochen-Durchschnitt liegen und zugleich einen niedrigen Stärkeindikator haben."
       }
     },
     "MAC-02": {
@@ -105,16 +105,16 @@
     },
     "MAC-03": {
       "movedSupportive": {
-        "en": "The money in circulation is growing again this week: up on the year and not down on the month.",
-        "pt-BR": "O dinheiro na praça voltou a crescer nesta semana: maior que um ano antes e não menor que no mês anterior.",
-        "es": "El dinero en circulación vuelve a crecer esta semana: mayor que hace un año y no menor que el mes anterior.",
-        "de": "Die Geldmenge im Umlauf wächst diese Woche wieder: über dem Vorjahr und nicht unter dem Vormonat."
+        "en": "The latest monthly figures show the money in circulation growing again: up on the year and not down on the month.",
+        "pt-BR": "Os últimos números mensais mostram o dinheiro na praça crescendo de novo: maior que um ano antes e não menor que no mês anterior.",
+        "es": "Las últimas cifras mensuales muestran que el dinero en circulación vuelve a crecer: mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die jüngsten Monatszahlen zeigen, dass die Geldmenge im Umlauf wieder wächst: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "movedRestrictive": {
-        "en": "The money in circulation stopped growing this week, by our test. The test: up on the year and not down on the month.",
-        "pt-BR": "O dinheiro na praça parou de crescer nesta semana, pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
-        "es": "El dinero en circulación dejó de crecer esta semana, según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
-        "de": "Die Geldmenge im Umlauf wächst diese Woche nach unserem Kriterium nicht mehr. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
+        "en": "By the latest monthly figures, the money in circulation no longer counts as growing: for that, it would need to be up on the year and not down on the month.",
+        "pt-BR": "Pelos últimos números mensais, o dinheiro na praça já não conta como crescendo: para isso, precisaria ser maior que um ano antes e não menor que no mês anterior.",
+        "es": "Según las últimas cifras mensuales, el dinero en circulación ya no cuenta como creciente: para eso tendría que ser mayor que hace un año y no menor que el mes anterior.",
+        "de": "Nach den jüngsten Monatszahlen zählt die Geldmenge im Umlauf nicht mehr als wachsend: Dafür müsste sie über dem Vorjahr und nicht unter dem Vormonat liegen."
       },
       "holdSupportive": {
         "en": "The money in circulation is growing: up on the year and not down on the month.",
@@ -123,10 +123,10 @@
         "de": "Die Geldmenge im Umlauf wächst: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "holdRestrictive": {
-        "en": "The money in circulation is not growing by our test. The test: up on the year and not down on the month.",
-        "pt-BR": "O dinheiro na praça não está crescendo pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
-        "es": "El dinero en circulación no está creciendo según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
-        "de": "Die Geldmenge im Umlauf wächst nach unserem Kriterium nicht. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
+        "en": "The money in circulation does not count as growing: for that, it would need to be up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça não conta como crescendo: para isso, precisaria ser maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación no cuenta como creciente: para eso tendría que ser mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf zählt nicht als wachsend: Dafür müsste sie über dem Vorjahr und nicht unter dem Vormonat liegen."
       },
       "nowSupportive": {
         "en": "The money in circulation is growing again: up on the year and not down on the month.",
@@ -135,10 +135,10 @@
         "de": "Die Geldmenge im Umlauf wächst wieder: über dem Vorjahr und nicht unter dem Vormonat."
       },
       "nowRestrictive": {
-        "en": "The money in circulation is no longer growing by our test. The test: up on the year and not down on the month.",
-        "pt-BR": "O dinheiro na praça não está mais crescendo pelo nosso critério. O critério: maior que um ano antes e não menor que no mês anterior.",
-        "es": "El dinero en circulación ya no está creciendo según nuestro criterio. El criterio: mayor que hace un año y no menor que el mes anterior.",
-        "de": "Die Geldmenge im Umlauf wächst nach unserem Kriterium nicht mehr. Das Kriterium: über dem Vorjahr und nicht unter dem Vormonat."
+        "en": "The money in circulation no longer counts as growing: for that, it would need to be up on the year and not down on the month.",
+        "pt-BR": "O dinheiro na praça não conta mais como crescendo: para isso, precisaria ser maior que um ano antes e não menor que no mês anterior.",
+        "es": "El dinero en circulación ya no cuenta como creciente: para eso tendría que ser mayor que hace un año y no menor que el mes anterior.",
+        "de": "Die Geldmenge im Umlauf zählt nicht mehr als wachsend: Dafür müsste sie über dem Vorjahr und nicht unter dem Vormonat liegen."
       }
     }
   },
@@ -148,25 +148,25 @@
         "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% below its average of {ema20Precise}, with a strength reading (RSI) of {rsi}.",
         "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% abaixo da sua média de {ema20Precise}, com o medidor de força (RSI) em {rsi}.",
         "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% por debajo de su media de {ema20Precise}, con su indicador de fuerza (RSI) en {rsi}.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}, bei einem Kraft-Messwert (RSI) von {rsi}."
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}, bei einem Stärkeindikator (RSI) von {rsi}."
       },
       "restrictive": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% away from its average of {ema20Precise}, with a strength reading (RSI) of {rsi}.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, a {gapAbsPrecise}% da sua média de {ema20Precise}, com o medidor de força (RSI) em {rsi}.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, a un {gapAbsPrecise}% de su media de {ema20Precise}, con su indicador de fuerza (RSI) en {rsi}.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% von seinem Durchschnitt von {ema20Precise} entfernt, bei einem Kraft-Messwert (RSI) von {rsi}."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% {side} its average of {ema20Precise}, with a strength reading (RSI) of {rsi}.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% {side} da sua média de {ema20Precise}, com o medidor de força (RSI) em {rsi}.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% {side} de su media de {ema20Precise}, con su indicador de fuerza (RSI) en {rsi}.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% {side} seinem Durchschnitt von {ema20Precise}, bei einem Stärkeindikator (RSI) von {rsi}."
       },
       "freshSupportive": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% below its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% from it.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% abaixo da sua média de {ema20Precise}; uma semana antes estava a {priorGapAbsPrecise}% dela.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% por debajo de su media de {ema20Precise}; una semana antes estaba a un {priorGapAbsPrecise}% de ella.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}; eine Woche zuvor lag er {priorGapAbsPrecise}% davon entfernt."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% below its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% {priorSide} it.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% abaixo da sua média de {ema20Precise}; uma semana antes estava {priorGapAbsPrecise}% {priorSide} dela.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% por debajo de su media de {ema20Precise}; una semana antes estaba un {priorGapAbsPrecise}% {priorSide} de ella.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% unter seinem Durchschnitt von {ema20Precise}; eine Woche zuvor lag er {priorGapAbsPrecise}% {priorSide} dem Durchschnitt."
       },
       "freshRestrictive": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% away from its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% below it.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, a {gapAbsPrecise}% da sua média de {ema20Precise}; uma semana antes estava {priorGapAbsPrecise}% abaixo dela.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, a un {gapAbsPrecise}% de su media de {ema20Precise}; una semana antes estaba un {priorGapAbsPrecise}% por debajo de ella.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% von seinem Durchschnitt von {ema20Precise} entfernt; eine Woche zuvor lag er {priorGapAbsPrecise}% darunter."
+        "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, {gapAbsPrecise}% {side} its average of {ema20Precise}; a week earlier it was {priorGapAbsPrecise}% below it.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, {gapAbsPrecise}% {side} da sua média de {ema20Precise}; uma semana antes estava {priorGapAbsPrecise}% abaixo dela.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, un {gapAbsPrecise}% {side} de su media de {ema20Precise}; una semana antes estaba un {priorGapAbsPrecise}% por debajo de ella.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, {gapAbsPrecise}% {side} seinem Durchschnitt von {ema20Precise}; eine Woche zuvor lag er {priorGapAbsPrecise}% darunter."
       }
     },
     "MAC-02": {
@@ -215,10 +215,10 @@
         "de": "Die Geldmenge im Umlauf in den USA (M2) wächst wieder: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
       },
       "freshRestrictive": {
-        "en": "The money in circulation in the US (M2) no longer passes our growth test: {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
-        "pt-BR": "O dinheiro na praça nos EUA (M2) não passa mais no nosso critério de crescimento: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
-        "es": "El dinero en circulación en EE. UU. (M2) ya no cumple nuestro criterio de crecimiento: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
-        "de": "Die Geldmenge im Umlauf in den USA (M2) erfüllt unser Wachstumskriterium nicht mehr: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+        "en": "The money in circulation in the US (M2) no longer counts as growing: {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) não conta mais como crescendo: {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
+        "es": "El dinero en circulación en EE. UU. (M2) ya no cuenta como creciente: un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) zählt nicht mehr als wachsend: {roc12m}% im Jahresvergleich, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
       }
     }
   },
@@ -228,13 +228,13 @@
         "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}, below its 20-week average of {ema20Precise}, with a weak strength reading (RSI) of {rsi}.",
         "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}, abaixo da sua média de 20 semanas ({ema20Precise}), com o medidor de força (RSI) fraco, em {rsi}.",
         "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}, por debajo de su media de 20 semanas ({ema20Precise}), con un indicador de fuerza (RSI) débil, en {rsi}.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem schwachen Kraft-Messwert (RSI) von {rsi}."
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem niedrigen Stärkeindikator (RSI) von {rsi}."
       },
       "INACTIVE": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. We call the dollar soft only when it is below that average and its strength reading is under 50; that is not the case.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. Só chamamos o dólar de fraco quando ele está abaixo dessa média e o medidor de força está abaixo de 50; não é o caso.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando está por debajo de esa media y su indicador de fuerza está por debajo de 50; no es el caso.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Kraft-Messwert (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn er unter diesem Durchschnitt liegt und sein Kraft-Messwert unter 50 steht; das ist nicht der Fall."
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. We call the dollar soft only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. Só dizemos que o dólar está fraco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Stärkeindikator (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
       }
     },
     "MAC-02": {
@@ -259,10 +259,10 @@
         "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um {roc12m}% höher und ist gegenüber dem Vormonat nicht geschrumpft."
       },
       "INACTIVE": {
-        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. We count it as growing only when it is up on the year and not down from the month before; that is not the case.",
-        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. Só contamos que ele está crescendo quando está maior do que 12 meses atrás e não menor do que no mês anterior; não é o caso.",
-        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. Solo decimos que crece cuando es mayor que hace un año y no menor que el mes anterior; no es el caso.",
-        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Als wachsend zählen wir sie nur, wenn sie über dem Vorjahr und nicht unter dem Vormonat liegt; das ist nicht der Fall."
+        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. We say it is growing only when two things are true together: it is larger than a year ago, and it did not shrink from the month before. This time at least one of these conditions is not met.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. Só dizemos que ele está crescendo quando duas coisas acontecem juntas: ser maior do que 12 meses atrás e não encolher em relação ao mês anterior. Desta vez, pelo menos uma dessas condições não se cumpriu.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. Solo decimos que crece cuando se dan dos cosas a la vez: ser mayor que hace un año y no haber bajado respecto al mes anterior. Esta vez no se cumple al menos una de esas condiciones.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Wachsend nennen wir sie nur, wenn zwei Dinge zusammenkommen: Sie ist größer als vor einem Jahr und gegenüber dem Vormonat nicht geschrumpft. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
       }
     }
   }

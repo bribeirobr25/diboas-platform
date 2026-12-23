@@ -94,66 +94,66 @@
         "de": "ob die Geldmenge im Umlauf weiter wächst"
       },
       "INACTIVE": {
-        "en": "whether the money in circulation starts growing",
-        "pt-BR": "se o dinheiro na praça começa a crescer",
-        "es": "si el dinero en circulación empieza a crecer",
-        "de": "ob die Geldmenge im Umlauf zu wachsen beginnt"
+        "en": "whether there is more money in circulation than a year ago, with no fall in the month",
+        "pt-BR": "se há mais dinheiro na praça do que um ano antes, sem queda no mês",
+        "es": "si circula más dinero que hace un año, sin caída en el mes",
+        "de": "ob mehr Geld im Umlauf ist als vor einem Jahr, ohne Rückgang im Monat"
       }
     },
     "ETF-01": {
       "ACTIVE": {
-        "en": "whether money keeps going into the big Bitcoin funds",
-        "pt-BR": "se continua entrando dinheiro nos grandes fundos de Bitcoin",
-        "es": "si sigue entrando dinero en los grandes fondos de Bitcoin",
-        "de": "ob weiter Geld in die großen Bitcoin-Fonds fließt"
+        "en": "whether more money keeps going into the big Bitcoin funds than coming out in most weeks",
+        "pt-BR": "se nos grandes fundos de Bitcoin continua entrando mais dinheiro do que sai na maioria das semanas",
+        "es": "si en los grandes fondos de Bitcoin sigue entrando más dinero del que sale la mayoría de las semanas",
+        "de": "ob den großen Bitcoin-Fonds in den meisten Wochen weiter netto Geld zufließt"
       },
       "INACTIVE": {
-        "en": "whether money starts going into the big Bitcoin funds",
-        "pt-BR": "se começa a entrar dinheiro nos grandes fundos de Bitcoin",
-        "es": "si empieza a entrar dinero en los grandes fondos de Bitcoin",
-        "de": "ob Geld in die großen Bitcoin-Fonds zu fließen beginnt"
+        "en": "whether more money goes into the big Bitcoin funds than comes out in most weeks",
+        "pt-BR": "se nos grandes fundos de Bitcoin passa a entrar mais dinheiro do que sai na maioria das semanas",
+        "es": "si en los grandes fondos de Bitcoin pasa a entrar más dinero del que sale la mayoría de las semanas",
+        "de": "ob den großen Bitcoin-Fonds in den meisten Wochen netto Geld zufließt"
       }
     },
     "REL-01": {
       "ACTIVE": {
-        "en": "whether Bitcoin stays ahead of gold",
-        "pt-BR": "se o Bitcoin continua à frente do ouro",
-        "es": "si Bitcoin sigue por delante del oro",
-        "de": "ob Bitcoin vor Gold bleibt"
+        "en": "whether Bitcoin stays above its recent trend against gold",
+        "pt-BR": "se o Bitcoin continua acima da sua tendência recente em relação ao ouro",
+        "es": "si Bitcoin sigue por encima de su tendencia reciente frente al oro",
+        "de": "ob Bitcoin gegenüber Gold über seinem jüngsten Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether Bitcoin pulls ahead of gold",
-        "pt-BR": "se o Bitcoin passa à frente do ouro",
-        "es": "si Bitcoin se pone por delante del oro",
-        "de": "ob sich Bitcoin vor Gold schiebt"
+        "en": "whether Bitcoin rises above its recent trend against gold",
+        "pt-BR": "se o Bitcoin passa para cima da sua tendência recente em relação ao ouro",
+        "es": "si Bitcoin supera su tendencia reciente frente al oro",
+        "de": "ob Bitcoin gegenüber Gold über seinen jüngsten Trend steigt"
       }
     },
     "REL-02": {
       "ACTIVE": {
-        "en": "whether Bitcoin stays ahead of the Nasdaq",
-        "pt-BR": "se o Bitcoin continua à frente da Nasdaq",
-        "es": "si Bitcoin sigue por delante del Nasdaq",
-        "de": "ob Bitcoin vor dem Nasdaq bleibt"
+        "en": "whether Bitcoin stays above its recent trend against the Nasdaq",
+        "pt-BR": "se o Bitcoin continua acima da sua tendência recente em relação à Nasdaq",
+        "es": "si Bitcoin sigue por encima de su tendencia reciente frente al Nasdaq",
+        "de": "ob Bitcoin gegenüber dem Nasdaq über seinem jüngsten Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether Bitcoin pulls ahead of the Nasdaq",
-        "pt-BR": "se o Bitcoin passa à frente da Nasdaq",
-        "es": "si Bitcoin se pone por delante del Nasdaq",
-        "de": "ob sich Bitcoin vor den Nasdaq schiebt"
+        "en": "whether Bitcoin rises above its recent trend against the Nasdaq",
+        "pt-BR": "se o Bitcoin passa para cima da sua tendência recente em relação à Nasdaq",
+        "es": "si Bitcoin supera su tendencia reciente frente al Nasdaq",
+        "de": "ob Bitcoin gegenüber dem Nasdaq über seinen jüngsten Trend steigt"
       }
     },
     "REL-03": {
       "ACTIVE": {
-        "en": "whether the wider market stays above its own trend",
-        "pt-BR": "se o mercado amplo se mantém acima da própria tendência",
-        "es": "si el mercado amplio se mantiene por encima de su propia tendencia",
-        "de": "ob der breitere Markt über seinem eigenen Trend bleibt"
+        "en": "whether the Nasdaq stock index stays above its own trend",
+        "pt-BR": "se o índice de ações Nasdaq se mantém acima da própria tendência",
+        "es": "si el índice bursátil Nasdaq se mantiene por encima de su propia tendencia",
+        "de": "ob der Aktienindex Nasdaq über seinem eigenen Trend bleibt"
       },
       "INACTIVE": {
-        "en": "whether the wider market rises above its own trend",
-        "pt-BR": "se o mercado amplo passa para cima da própria tendência",
-        "es": "si el mercado amplio sube por encima de su propia tendencia",
-        "de": "ob der breitere Markt über seinen eigenen Trend steigt"
+        "en": "whether the Nasdaq stock index rises above its own trend",
+        "pt-BR": "se o índice de ações Nasdaq passa para cima da própria tendência",
+        "es": "si el índice bursátil Nasdaq sube por encima de su propia tendencia",
+        "de": "ob der Aktienindex Nasdaq über seinen eigenen Trend steigt"
       }
     }
   }

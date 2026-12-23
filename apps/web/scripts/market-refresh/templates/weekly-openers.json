@@ -1,10 +1,10 @@
 {
   "_comment": "Weekly lead-in for summary.plain (the grandmother layer). generate.mjs weeklyOpener() compares this week's score to the most recent prior snapshot in historical.json and prepends one of these, ahead of the transition-agnostic monthly 'standing' read, which already names the band. Slots: {score} {max} {prior}, plus {points} for the suspension, pause-end and reading keys. Suspension keys (2026-10-18, lib/weekly-opener.mjs): on the cycle where the ETF-01 suspension starts, 'suspensionStart' (or 'suspensionStartNoPoints') states the data effect, then 'othersHeld'/'othersUp'/'othersDown' report the other signals against the prior score minus the removed points ({prior} is that comparable figure). 'pauseEnd' (or 'pauseEndNoPoints') opens the first run with a reading after a pause. 'readingMissing' / 'readingBack' (5.1150) open a run where a reading worth points went missing, or came back, without a pause; an 'others' sentence follows, then 'gapBandDown' / 'gapBandUp' when that alone changed the level. Shown only when a genuine prior snapshot exists. Every key must exist in all four locales: generate.mjs throws on a missing one.",
   "held": {
-    "en": "A steady week: the score is still {score} of {max}.",
-    "pt-BR": "Uma semana estável: a nota continua em {score} de {max}.",
-    "es": "Una semana estable: la puntuación sigue en {score} de {max}.",
-    "de": "Eine ruhige Woche: Der Wert liegt weiterhin bei {score} von {max}."
+    "en": "Our score stays at {score} of {max}.",
+    "pt-BR": "Nossa nota continua em {score} de {max}.",
+    "es": "Nuestra puntuación sigue en {score} de {max}.",
+    "de": "Unser Wert bleibt bei {score} von {max}."
   },
   "moveUp": {
     "en": "The score rose from {prior} to {score} of {max} this week, and the reading stays at the same level.",
@@ -34,25 +34,25 @@
     "en": "With this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows) while we check its data. Its {points} points no longer count: that is a change in our data, not in the market.",
     "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) enquanto conferimos os dados dele. Os {points} pontos dele deixam de contar: é uma mudança nos nossos dados, não no mercado.",
     "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos. Sus {points} puntos dejan de contar: es un cambio en nuestros datos, no en el mercado.",
-    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht mehr: Das ist eine Änderung in unseren Daten, nicht im Markt."
+    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht mehr: Das ist eine Änderung in unseren Daten, nicht im Markt."
   },
   "suspensionStartNoPoints": {
     "en": "With this update, we have paused the measure of money going into and out of the big Bitcoin funds (ETF flows) while we check its data. It was adding no points, so this does not move the score.",
     "pt-BR": "A partir desta atualização, pausamos o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) enquanto conferimos os dados dele. Ele não somava pontos, então isso não muda a nota.",
     "es": "Desde esta actualización, hemos pausado el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos. No sumaba puntos, así que esto no cambia la puntuación.",
-    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), während wir ihre Daten prüfen. Sie brachte keine Punkte, daher ändert das den Wert nicht."
+    "de": "Mit diesem Update haben wir die Kennzahl für das Geld pausiert, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), während wir ihre Daten prüfen. Sie brachte keine Punkte, daher ändert das den Wert nicht."
   },
   "pauseEnd": {
     "en": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds {points} points: that is a change in our data, not in the market.",
     "pt-BR": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Ele soma {points} pontos: é uma mudança nos nossos dados, não no mercado.",
     "es": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Suma {points} puntos: es un cambio en nuestros datos, no en el mercado.",
-    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), wieder mit, auf Basis neuer Daten. Sie bringt {points} Punkte: Das ist eine Änderung in unseren Daten, nicht im Markt."
+    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), wieder mit, auf Basis neuer Daten. Sie bringt {points} Punkte: Das ist eine Änderung in unseren Daten, nicht im Markt."
   },
   "pauseEndNoPoints": {
     "en": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score.",
     "pt-BR": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota.",
     "es": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación.",
-    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht."
+    "de": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht."
   },
   "othersHeld": {
     "en": "Counting only the other measures, the score is unchanged at {score} of {max}.",
@@ -76,13 +76,13 @@
     "en": "We have no usable figures this time for money going into and out of the big Bitcoin funds (ETF flows), so that measure's {points} points do not count: that is a gap in our data, not a move in the market.",
     "pt-BR": "Desta vez não temos números que possamos usar sobre o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então os {points} pontos desse medidor não contam: é uma lacuna nos nossos dados, não um movimento do mercado.",
     "es": "Esta vez no tenemos cifras que podamos usar sobre el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que los {points} puntos de ese indicador no cuentan: es una carencia de nuestros datos, no un movimiento del mercado.",
-    "de": "Diesmal haben wir keine brauchbaren Zahlen zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), deshalb zählen die {points} Punkte dieser Kennzahl nicht: Das ist eine Lücke in unseren Daten, keine Marktbewegung."
+    "de": "Diesmal haben wir keine brauchbaren Zahlen zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), deshalb zählen die {points} Punkte dieser Kennzahl nicht: Das ist eine Lücke in unseren Daten, keine Marktbewegung."
   },
   "readingBack": {
     "en": "We have usable figures again for money going into and out of the big Bitcoin funds (ETF flows), so that measure adds its {points} points: that is our data coming back, not a move in the market.",
     "pt-BR": "Voltamos a ter números que podemos usar sobre o dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF), então esse medidor soma os seus {points} pontos: são os nossos dados que voltaram, não um movimento do mercado.",
     "es": "Volvemos a tener cifras que podemos usar sobre el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF), así que ese indicador suma sus {points} puntos: son nuestros datos los que vuelven, no un movimiento del mercado.",
-    "de": "Zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), haben wir wieder brauchbare Zahlen, deshalb bringt diese Kennzahl ihre {points} Punkte: Unsere Daten sind zurück, der Markt hat sich dadurch nicht bewegt."
+    "de": "Zu dem Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse), haben wir wieder brauchbare Zahlen, deshalb bringt diese Kennzahl ihre {points} Punkte: Unsere Daten sind zurück, der Markt hat sich dadurch nicht bewegt."
   },
   "gapBandDown": {
     "en": "The reading moves to a lower level only because of that gap.",

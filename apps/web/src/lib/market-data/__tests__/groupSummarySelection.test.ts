@@ -44,7 +44,7 @@ describe('relative_strength mixed-state template selection (B1)', () => {
     const ctx = relCtx({ 'REL-01': 'INACTIVE', 'REL-02': 'INACTIVE', 'REL-03': 'ACTIVE' }, 1);
     const en = groupSummary(ctx, 'relative_strength', 'en');
     expect(en).toBe(
-      "Bitcoin's comparisons are split: Bitcoin is behind both gold and the Nasdaq, but the wider market itself is above its own trend (1 of 3 points)."
+      "Bitcoin's comparisons are split: measured against gold and against the Nasdaq, it is not above its own recent trend, but the wider market itself is above its own (1 of 3 points)."
     );
     for (const loc of LOCALES) {
       const out = groupSummary(ctx, 'relative_strength', loc);
@@ -65,21 +65,21 @@ describe('relative_strength mixed-state template selection (B1)', () => {
   it('should compose the actual split when one BTC-relative read is ACTIVE', () => {
     const ctx = relCtx({ 'REL-01': 'ACTIVE', 'REL-02': 'INACTIVE', 'REL-03': 'INACTIVE' }, 1);
     expect(groupSummary(ctx, 'relative_strength', 'en')).toBe(
-      "Bitcoin's comparisons are split: Bitcoin is doing better than gold but worse than the Nasdaq (1 of 3 points)."
+      "Bitcoin's comparisons are split: measured against gold, it is above its own trend of the last 20 weeks; measured against the Nasdaq, it is not (1 of 3 points)."
     );
   });
 
   it('should compose the split when a BTC-relative win pairs with REL-03 for two points', () => {
     const ctx = relCtx({ 'REL-01': 'ACTIVE', 'REL-02': 'INACTIVE', 'REL-03': 'ACTIVE' }, 2);
     expect(groupSummary(ctx, 'relative_strength', 'en')).toBe(
-      "Bitcoin's comparisons are split: Bitcoin is doing better than gold but worse than the Nasdaq (2 of 3 points)."
+      "Bitcoin's comparisons are split: measured against gold, it is above its own trend of the last 20 weeks; measured against the Nasdaq, it is not (2 of 3 points)."
     );
   });
 
   it('should select mixedLeadsBoth when both BTC-relative reads are ACTIVE and REL-03 is INACTIVE', () => {
     const ctx = relCtx({ 'REL-01': 'ACTIVE', 'REL-02': 'ACTIVE', 'REL-03': 'INACTIVE' }, 2);
     expect(groupSummary(ctx, 'relative_strength', 'en')).toBe(
-      "Bitcoin's comparisons are split: Bitcoin is ahead of both gold and the Nasdaq, but the wider market itself is below its own trend (2 of 3 points)."
+      "Bitcoin's comparisons are split: measured against gold and against the Nasdaq, it is above its own recent trend, but the wider market itself is not above its own (2 of 3 points)."
     );
     for (const loc of LOCALES) {
       const out = groupSummary(ctx, 'relative_strength', loc);
