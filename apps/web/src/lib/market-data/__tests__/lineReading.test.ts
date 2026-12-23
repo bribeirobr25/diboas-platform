@@ -43,6 +43,9 @@ const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 
 type Values = Record<string, number>;
 const sig = (id: string, state: string, values: Values = {}) => ({ id, state, values });
+/** A reading with its date, and one of the week before. */
+const dated = (s: ReturnType<typeof sig>) => ({ ...s, anchor: '2026-12-18' });
+const earlier = (s: ReturnType<typeof sig>) => ({ ...s, anchor: '2026-12-11' });
 /** close/ema20 with the gap the engine derives from them. */
 const priced = (id: string, state: string, close: number, ema20: number, more: Values = {}) =>
   sig(id, state, { close, ema20, gapPct: ((close - ema20) / ema20) * 100, ...more });
@@ -57,9 +60,8 @@ describe('readLine: the real figures decide', () => {
 
   it.each([
     ['usual decimals when they already differ', 4.98, 4.907, 'apart', 'above', 2],
-    ['a third decimal when two print the same', 4.903, 4.901, 'apart', 'above', 3],
-    ['a fourth decimal when three print the same', 4.9012, 4.9014, 'apart', 'below', 4],
-    ['"close" when four decimals still print the same', 4.90121, 4.90122, 'close', 'below', 2],
+    ['"close", never a third decimal, when two print the same', 4.903, 4.901, 'close', 'above', 2],
+    ['"close" on the lower side too', 4.9012, 4.9014, 'close', 'below', 2],
   ])('should use %s', (_name, close, ema20, kind, side, digits) => {
     expect(readLine(priced('MAC-02', 'ACTIVE', close, ema20))).toMatchObject({
       kind,
@@ -106,15 +108,15 @@ describe('signalSlots: a printed figure never contradicts its sentence', () => {
       signalSlots(sig('MAC-03', 'INACTIVE', { mom, roc12m }), 'en');
     expect(slots(-0.3, -0.02)).toMatchObject({ momSigned: '-0.3', mom: '0.3', roc12m: '-0.02' });
     expect(slots(118.5, 5.89)).toMatchObject({ momSigned: '119', roc12m: '5.9' });
-    expect(num(-0.00001, 'en-US', 4)).toBe('0.0000');
-    expect(gapDigits(0.003)).toBe(3);
+    expect(num(-0.00001, 'en-US', 2)).toBe('0.00');
+    expect(gapDigits(0.03)).toBe(2);
   });
 
   it('should keep a figure and its average on the same decimals', () => {
     const s = signalSlots(priced('REL-03', 'ACTIVE', 25000.4, 25000.1), 'en');
     expect([s.close, s.ema20]).toEqual(['25,000.4', '25,000.1']);
-    const r = signalSlots(sig('REL-01', 'ACTIVE', { ratio: 16.1951, ema20: 16.1949 }), 'en');
-    expect([r.ratio, r.ratioEma]).toEqual(['16.1951', '16.1949']);
+    const r = signalSlots(sig('REL-01', 'ACTIVE', { ratio: 16.2, ema20: 16.1949 }), 'en');
+    expect([r.ratio, r.ratioEma]).toEqual(['16.20', '16.19']);
   });
 });
 
@@ -206,18 +208,19 @@ describe('what may be called a move', () => {
   });
 
   it('should say "rose" only when the figure rose, not when its average fell', () => {
-    expect(beatKey(now, priced('MAC-02', 'ACTIVE', 4.88, 4.9))).toBe('movedRestrictive');
-    expect(beatKey(now, priced('MAC-02', 'ACTIVE', 4.99, 5.1))).toBe('nowRestrictive');
-    expect(depthKey(now, priced('MAC-02', 'ACTIVE', 4.99, 5.1))).toBe('restrictive');
-    const eased = priced('MAC-02', 'ACTIVE', 4.8, 4.9);
-    expect(beatKey(eased, priced('MAC-02', 'INACTIVE', 5, 4.9))).toBe('movedSupportive');
-    expect(beatKey(eased, priced('MAC-02', 'INACTIVE', 4.8, 4.7))).toBe('nowSupportive');
+    const today = dated(now);
+    expect(beatKey(today, earlier(priced('MAC-02', 'ACTIVE', 4.88, 4.9)))).toBe('movedRestrictive');
+    expect(beatKey(today, earlier(priced('MAC-02', 'ACTIVE', 4.99, 5.1)))).toBe('nowRestrictive');
+    expect(depthKey(today, earlier(priced('MAC-02', 'ACTIVE', 4.99, 5.1)))).toBe('restrictive');
+    const eased = dated(priced('MAC-02', 'ACTIVE', 4.8, 4.9));
+    expect(beatKey(eased, earlier(priced('MAC-02', 'INACTIVE', 5, 4.9)))).toBe('movedSupportive');
+    expect(beatKey(eased, earlier(priced('MAC-02', 'INACTIVE', 4.8, 4.7)))).toBe('nowSupportive');
   });
 
   it('should leave out the earlier week of a dollar that stood on its average', () => {
-    const soft = priced('MAC-01', 'ACTIVE', 121, 122, { rsi: 41 });
-    expect(depthKey(soft, priced('MAC-01', 'INACTIVE', 122, 122))).toBe('supportive');
-    expect(depthKey(soft, priced('MAC-01', 'INACTIVE', 123, 122))).toBe('freshSupportive');
+    const soft = dated(priced('MAC-01', 'ACTIVE', 121, 122, { rsi: 41 }));
+    expect(depthKey(soft, earlier(priced('MAC-01', 'INACTIVE', 122, 122)))).toBe('supportive');
+    expect(depthKey(soft, earlier(priced('MAC-01', 'INACTIVE', 123, 122)))).toBe('freshSupportive');
   });
 });
 
@@ -379,8 +382,8 @@ describe('the row a reader sees', () => {
   });
 
   it('should show money with two decimals or none', () => {
-    const s = { ...priced('BTC-01', 'ACTIVE', 60000.3, 60000.1), anchor: '2026-11' };
-    expect(signalSentence(s, 'en', { signalTpl, edgeTpl })).toMatch(/\$60,000\.30.*\$60,000\.10/);
+    const s = { ...priced('BTC-01', 'ACTIVE', 9000.4, 8999.6), anchor: '2026-11' };
+    expect(signalSentence(s, 'en', { signalTpl, edgeTpl })).toMatch(/\$9,000\.40.*\$8,999\.60/);
   });
 });
 
@@ -396,8 +399,8 @@ describe('the detail paragraph in a week the dollar turned', () => {
         renderTemplate(template, signalSlots(now, l, before), id),
       true
     );
-  const soft = priced('MAC-01', 'ACTIVE', 121.99, 122, { rsi: 41 });
-  const before = priced('MAC-01', 'INACTIVE', 122.005, 122, { rsi: 61 });
+  const soft = priced('MAC-01', 'ACTIVE', 121.5, 122, { rsi: 41 });
+  const before = priced('MAC-01', 'INACTIVE', 122.5, 122, { rsi: 61 });
 
   it('should give each week its own side and its own gap, in every language', () => {
     const sides = {
@@ -417,9 +420,9 @@ describe('the detail paragraph in a week the dollar turned', () => {
     expect(depth(at(soft, '2026-12-18'), at(before, '2026-12-11'))).toContain('a week earlier');
   });
 
-  it('should keep a very small gap from printing as 0.00', () => {
+  it('should say "only just" instead of a gap of 0.00', () => {
     const near = priced('MAC-01', 'INACTIVE', 122.004, 122, { rsi: 61 });
-    expect(depth(near, null)).toContain('0.003% above');
+    expect(depth(near, null)).toContain('only just above its 20-week average');
   });
 
   it('should say "a week earlier" and "this week" only when the READINGS are a week apart', () => {
@@ -436,10 +439,161 @@ describe('the detail paragraph in a week the dollar turned', () => {
     expect(beatKey(m2('ACTIVE', '2026-11'), m2('INACTIVE', '2026-10'))).toBe('movedSupportive');
   });
 
-  it("should show the earlier interest rate with today's decimals", () => {
-    const now = priced('MAC-02', 'ACTIVE', 4.1231, 4.1232);
-    const text = depth(now, priced('MAC-02', 'INACTIVE', 4.1233, 4.1232));
-    expect(text).toContain('4.1231%');
-    expect(text).toContain('a week earlier it was 4.1233%');
+  it('should quote the earlier interest rate only when two decimals tell it apart', () => {
+    const then = (close: number) => earlier(priced('MAC-02', 'INACTIVE', close, close - 0.001));
+    const now = dated(priced('MAC-02', 'ACTIVE', 4.1, 4.12));
+    expect(depth(now, then(4.15))).toContain('a week earlier it was 4.15%');
+    // 4.104 prints like today's 4.10, and 4.121 like today's average of 4.12.
+    for (const same of [4.104, 4.121]) expect(depth(now, then(same))).not.toContain('earlier');
+  });
+});
+
+/**
+ * Two decimals at most, and words where they would show an equality that is not there
+ * (founder, 2026-12-23, #1114).
+ */
+describe('two decimals at most, then words', () => {
+  const row = (s: any, l: string) => signalSentence(s, l, { signalTpl, edgeTpl });
+  const read = (s: any, l: string) => stateReadSentence(s, l, { stateTpl, edgeTpl });
+  const detail = (s: any, l: string, prior: any = null) =>
+    composeStateDepth(
+      { byId: { [s.id]: s }, edgeTpl },
+      stateTpl,
+      l,
+      prior && { [s.id]: prior },
+      (id: string, locale: string, template: string, before: any) =>
+        renderTemplate(template, signalSlots(s, locale, before), id),
+      true
+    );
+  const inAll = (s: any, words: Record<string, string>, texts = [row, read, detail]) => {
+    for (const l of LOCALES)
+      for (const say of texts) expect(say(s, l), `${s.id} ${l}`).toContain(words[l]);
+  };
+  const dollar = (rsi: number, state = 'ACTIVE') => priced('MAC-01', state, 99, 100, { rsi });
+  const money = (roc12m: number, mom = 0.1, state = 'ACTIVE') =>
+    sig('MAC-03', state, { roc12m, mom });
+
+  it("should put the dollar's strength beside 50 in words, on both sides, and 50 as 50", () => {
+    inAll(dollar(49.99999), {
+      en: '(RSI) of just under 50',
+      'pt-BR': 'em pouco menos de 50',
+      es: 'en poco menos de 50',
+      de: 'von knapp unter 50',
+    });
+    inAll(dollar(50.00001, 'INACTIVE'), {
+      en: 'just over 50',
+      'pt-BR': 'em pouco mais de 50',
+      es: 'en poco más de 50',
+      de: 'knapp über 50',
+    });
+    for (const l of LOCALES) {
+      expect(detail(dollar(50, 'INACTIVE'), l)).toMatch(/ 50\.$/);
+      expect(detail(dollar(50, 'INACTIVE'), l)).not.toMatch(/just|pouco|poco|knapp/);
+      expect(detail(dollar(49.97), l)).toMatch(/49[.,]97/);
+    }
+  });
+
+  it('should say in words that the money in circulation grew very little in a year', () => {
+    inAll(
+      money(0.00001),
+      {
+        en: 'is very slightly larger than a year ago',
+        'pt-BR': 'está só um pouquinho maior do que 12 meses atrás',
+        es: 'es apenas mayor que hace un año',
+        de: 'liegt im Jahresvergleich nur ganz knapp höher',
+      },
+      [row, read]
+    );
+    const grew = {
+      en: 'grew very slightly',
+      'pt-BR': 'cresceu muito pouco em 12 meses',
+      es: 'creció muy poco en un año',
+      de: 'ist im Jahresvergleich nur minimal gewachsen',
+    };
+    inAll(money(0.00001), grew, [detail]);
+    inAll(money(0.00001, -0.1, 'INACTIVE'), grew);
+    inAll(money(0.00001, 0.00001), grew, [detail]);
+  });
+
+  it('should tell a very small fall from a rise, and from no change at all', () => {
+    inAll(money(-0.00001, 0.1, 'INACTIVE'), {
+      en: 'shrank very slightly',
+      'pt-BR': 'encolheu muito pouco em 12 meses',
+      es: 'bajó muy poco en un año',
+      de: 'ist im Jahresvergleich nur minimal geschrumpft',
+    });
+    inAll(money(0, 0.1, 'INACTIVE'), {
+      en: 'did not change',
+      'pt-BR': 'não mudou em 12 meses',
+      es: 'no cambió en un año',
+      de: 'hat sich im Jahresvergleich nicht verändert',
+    });
+    inAll(money(-0.02, 0.1, 'INACTIVE'), {
+      en: '-0.02%',
+      'pt-BR': '-0,02%',
+      es: '-0,02%',
+      de: '-0,02%',
+    });
+  });
+
+  it('should keep a month without change in a year too small to print', () => {
+    expect(detail(money(0.00001, 0), 'en')).toMatch(/grew very slightly .* change of 0 billion/);
+    expect(detail(money(5.9, 0), 'en')).toContain('unchanged in the month');
+  });
+
+  it("should not print the dollar's average as its price when they differ", () => {
+    const flat = (close: number) => priced('MAC-01', 'INACTIVE', close, 122.2, { rsi: 61 });
+    inAll(
+      flat(122.2001),
+      {
+        en: 'average is only just lower and its strength',
+        'pt-BR': 'semanas é só um pouquinho menor e o medidor',
+        es: 'semanas es apenas menor y su indicador',
+        de: 'Durchschnitt liegt nur ganz knapp darunter und sein',
+      },
+      [row, read]
+    );
+    inAll(
+      flat(122.1999),
+      { en: 'only just higher', 'pt-BR': 'pouquinho maior', es: 'apenas mayor', de: 'darüber' },
+      [row, read]
+    );
+    expect(row(flat(122.2), 'en')).toContain('is at 122.20; its 20-week average is 122.20 and');
+    expect(row(flat(125), 'de')).toContain('Durchschnitt liegt bei 122,20 und');
+  });
+
+  it('should never print a third decimal or a false zero, near any line, on either side', () => {
+    const steps = [1e-7, 0.0001, 0.003, 0.0049, 0.0051, 0.02, 0.4, 0.6, 3];
+    const moves = [0, ...steps, ...steps.map((d) => -d)];
+    const near = (id: string, state: string, d: number): Values => {
+      if (id === 'BTC-02') return { close: 60000 + d, sma50: 60000, gapPct: d / 600 };
+      if (id === 'BTC-03') return { rsiCurrent: 43 + d, rsiPrev: 43 };
+      if (id === 'BTC-04') return { stochK: 10 + d, threshold: 10 };
+      if (id === 'MAC-03') return { roc12m: d, mom: state === 'ACTIVE' ? Math.abs(d) : d };
+      if (id.startsWith('REL-0') && id !== 'REL-03') return { ratio: 2 + d, ema20: 2 };
+      const line = { 'BTC-01': 60000, 'MAC-01': 122, 'MAC-02': 4.9, 'REL-03': 25000 }[id]!;
+      return { close: line + d, ema20: line, rsi: 50 + d };
+    };
+    let seen = 0;
+    for (const id of Object.keys(signalTpl).filter((k) => !['_comment', 'ETF-01'].includes(k))) {
+      const below = ['MAC-01', 'MAC-02'].includes(id);
+      for (const d of moves) {
+        const state = (below ? d < 0 : d > 0) ? 'ACTIVE' : 'INACTIVE';
+        const s = { ...dated(sig(id, state, near(id, state, d))), anchorKind: 'weekly' };
+        const back = state === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
+        const prior = earlier(sig(id, back, near(id, back, -d || 0.7)));
+        for (const l of LOCALES) {
+          const texts = [row(s, l)];
+          if (id.startsWith('MAC-')) texts.push(read(s, l), detail(s, l), detail(s, l, prior));
+          for (const text of texts) {
+            const at = `${id} ${state} ${d} ${l}: ${text}`;
+            expect(text, at).not.toMatch(l === 'en' ? /\.\d{3}/ : /,\d{3}/);
+            expect(text, at).not.toMatch(/(?<![\d.,])-?0(?:[.,]0+)?%/);
+            seen += 1;
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(1000);
   });
 });

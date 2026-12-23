@@ -38,7 +38,7 @@ import {
   missingMacroSentence,
 } from './group-summaries.mjs';
 import { edgeSentence } from './card-sentences.mjs';
-import { readLine, stateDepthEdgeKey } from './line-reading.mjs';
+import { isYearInWords, num, readLine, stateDepthEdgeKey } from './line-reading.mjs';
 import { isWeekApart } from './weekly-opener.mjs';
 
 /** The three macro conditions, in the order the page always reads them. */
@@ -107,10 +107,11 @@ function averageDidTheMoving(signal, priorSignal) {
 /**
  * Whether the two READINGS are a week apart, not only the two runs: after a late or missing figure
  * the runs can be 7 days apart and their readings 14 (it happened between the runs of 2026-09-21
- * and 2026-09-29). M2 is monthly and its sentences name no week.
+ * and 2026-09-29). M2 is monthly and its sentences name no week. A reading without a valid date is
+ * no evidence of a week.
  */
 function readingsAreAWeekApart(signal, priorSignal) {
-  if (signal.anchorKind === 'monthly' || !signal.anchor) return true;
+  if (signal.anchorKind === 'monthly') return true;
   return isWeekApart(priorSignal?.anchor, signal.anchor);
 }
 
@@ -137,16 +138,34 @@ export function beatKey(signal, priorSignal, weekly = true) {
   return `${kind}${supportive ? 'Supportive' : 'Restrictive'}`;
 }
 
+/**
+ * The earlier rate would print like today's, or like today's average, though it was on the other
+ * side: quoting it beside "has crossed" would show a move the digits deny.
+ */
+function priorRateLooksTheSame(signal, priorSignal) {
+  if (signal.id !== 'MAC-02') return false;
+  const shown = (v) => num(v, 'en-US', 2);
+  const before = shown(priorSignal.values?.close);
+  return before === shown(signal.values?.close) || before === shown(signal.values?.ema20);
+}
+
 /** Depth variant: the condition that moved gets the 'fresh' framing. */
 export function depthKey(signal, priorSignal, weekly = true) {
   if (signal?.state !== 'ACTIVE' && signal?.state !== 'INACTIVE') return null;
+  // The neutral sentence is the one with words for a year without change, or one too small to print.
+  if (isYearInWords(signal)) return 'restrictive';
   const supportive = signal.state === 'ACTIVE';
   const moved = hasMoved(signal, priorSignal);
   // The fresh sentences quote "a week earlier": only for a week-apart prior. The dollar's also say
   // on which side of its average it was, so that side has to be known and visible.
   const priorSideUnclear =
     signal.id === 'MAC-01' && ['exact', 'close'].includes(readLine(priorSignal)?.kind);
-  if (!moved || !isWeeklyMove(signal, priorSignal, weekly) || priorSideUnclear)
+  if (
+    !moved ||
+    !isWeeklyMove(signal, priorSignal, weekly) ||
+    priorSideUnclear ||
+    priorRateLooksTheSame(signal, priorSignal)
+  )
     return supportive ? 'supportive' : 'restrictive';
   return supportive ? 'freshSupportive' : 'freshRestrictive';
 }

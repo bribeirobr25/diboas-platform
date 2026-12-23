@@ -27,8 +27,13 @@ const TEMPLATES = JSON.parse(
   )
 );
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
-const active = { state: 'ACTIVE' };
-const inactive = { state: 'INACTIVE' };
+// Weekly readings carry their date: without one nothing may be called a week (#1114).
+const THIS_FRIDAY = '2026-10-16';
+const LAST_FRIDAY = '2026-10-09';
+const now = (state: string) => ({ state, anchor: THIS_FRIDAY, anchorKind: 'weekly' });
+const before = (state: string) => ({ state, anchor: LAST_FRIDAY, anchorKind: 'weekly' });
+const [active, inactive] = [now('ACTIVE'), now('INACTIVE')];
+const [wasActive, wasInactive] = [before('ACTIVE'), before('INACTIVE')];
 
 describe('isWeekApart — 7±1 days', () => {
   it('should accept 6, 7 and 8 days and refuse 5 and 9', () => {
@@ -50,16 +55,29 @@ describe('isWeekApart — 7±1 days', () => {
 
 describe('beats and depth when the previous run is not a week back', () => {
   it('should give a changed condition the NOW beat, an unchanged one HOLD', () => {
-    expect(beatKey(active, inactive, false)).toBe('nowSupportive');
-    expect(beatKey(inactive, active, false)).toBe('nowRestrictive');
-    expect(beatKey(active, active, false)).toBe('holdSupportive');
-    expect(beatKey(active, inactive)).toBe('movedSupportive'); // weekly by default
+    expect(beatKey(active, wasInactive, false)).toBe('nowSupportive');
+    expect(beatKey(inactive, wasActive, false)).toBe('nowRestrictive');
+    expect(beatKey(active, wasActive, false)).toBe('holdSupportive');
+    expect(beatKey(active, wasInactive)).toBe('movedSupportive'); // weekly by default
   });
 
   it('should never use the fresh depth sentence ("a week earlier")', () => {
-    expect(depthKey(active, inactive, false)).toBe('supportive');
-    expect(depthKey(inactive, active, false)).toBe('restrictive');
-    expect(depthKey(active, inactive, true)).toBe('freshSupportive');
+    expect(depthKey(active, wasInactive, false)).toBe('supportive');
+    expect(depthKey(inactive, wasActive, false)).toBe('restrictive');
+    expect(depthKey(active, wasInactive, true)).toBe('freshSupportive');
+  });
+
+  it.each([
+    ['today has no date', { ...active, anchor: null }, wasInactive],
+    ['today has a date that is none', { ...active, anchor: 'soon' }, wasInactive],
+    ['the earlier one has no date', active, { ...wasInactive, anchor: undefined }],
+    ['the earlier one has a date that is none', active, { ...wasInactive, anchor: '' }],
+    ['neither has one', { state: 'ACTIVE' }, { state: 'INACTIVE' }],
+    ['the readings are 14 days apart', active, { ...wasInactive, anchor: '2026-10-02' }],
+  ])('should name no week when %s, though the runs are a week apart', (_, today, earlier) => {
+    expect(beatKey(today, earlier, true)).toBe('nowSupportive');
+    expect(depthKey(today, earlier, true)).toBe('supportive');
+    expect(beatKey(today, { ...earlier, state: 'ACTIVE' }, true)).toBe('holdSupportive');
   });
 
   it('should have a NOW beat for every condition in all four locales, with no time claim', () => {
@@ -76,12 +94,12 @@ describe('beats and depth when the previous run is not a week back', () => {
 
   it('should render the NOW beat into the lead for a changed condition', () => {
     const ctx = {
-      byId: { 'MAC-01': { id: 'MAC-01', state: 'ACTIVE' } },
+      byId: { 'MAC-01': { id: 'MAC-01', ...active } },
       groupTotals: { macro_environment: 1 },
       signalLabels: {},
       groupTpl: {},
     };
-    const prior = { 'MAC-01': { state: 'INACTIVE' } };
+    const prior = { 'MAC-01': wasInactive };
     const lead = composeStateLead(ctx, TEMPLATES, 'en', prior, false);
     expect(lead).toContain(TEMPLATES.beat['MAC-01'].nowSupportive.en);
     expect(lead).not.toMatch(/this week/);

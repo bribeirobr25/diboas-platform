@@ -203,10 +203,10 @@
         "de": "Die Geldmenge im Umlauf in den USA (M2) wächst im Jahresvergleich um {roc12m}% und legte im Monat um rund {mom} Mrd. US-Dollar zu."
       },
       "restrictive": {
-        "en": "The money in circulation in the US (M2) changed by {roc12m}% over the year, with a monthly change of {momSigned} billion dollars.",
-        "pt-BR": "O dinheiro na praça nos EUA (M2) variou {roc12m}% em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
-        "es": "El dinero en circulación en EE. UU. (M2) varió un {roc12m}% interanual, con una variación mensual de {momSigned} mil millones de dólares.",
-        "de": "Die Geldmenge im Umlauf in den USA (M2) hat sich im Jahresvergleich um {roc12m}% verändert, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
+        "en": "The money in circulation in the US (M2) {yearChange} over the year, with a monthly change of {momSigned} billion dollars.",
+        "pt-BR": "O dinheiro na praça nos EUA (M2) {yearChange} em 12 meses, com variação mensal de {momSigned} bilhões de dólares.",
+        "es": "El dinero en circulación en EE. UU. (M2) {yearChange}, con una variación mensual de {momSigned} mil millones de dólares.",
+        "de": "Die Geldmenge im Umlauf in den USA (M2) {yearChange}, bei einer Monatsveränderung von {momSigned} Mrd. US-Dollar."
       },
       "freshSupportive": {
         "en": "The money in circulation in the US (M2) is growing again: up {roc12m}% on the year, with a monthly change of ${mom}bn.",
@@ -231,10 +231,10 @@
         "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}, unter seinem 20-Wochen-Durchschnitt von {ema20Precise}, bei einem niedrigen Stärkeindikator (RSI) von {rsi}."
       },
       "INACTIVE": {
-        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {ema20Precise} and its strength reading (RSI) is {rsi}. We call the dollar soft only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met.",
-        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {ema20Precise} e o medidor de força (RSI) está em {rsi}. Só dizemos que o dólar está fraco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu.",
-        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {ema20Precise} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones.",
-        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt bei {ema20Precise} und sein Stärkeindikator (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
+        "en": "The dollar against the world's main currencies (the broad dollar index) is at {closePrecise}; its 20-week average is {averageLevel} and its strength reading (RSI) is {rsi}. We call the dollar soft only when two things are true together: it is below that average, and its strength reading is under 50. This time at least one of these conditions is not met.",
+        "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) está em {closePrecise}; a sua média de 20 semanas é {averageLevel} e o medidor de força (RSI) está em {rsi}. Só dizemos que o dólar está fraco quando duas coisas acontecem juntas: estar abaixo dessa média e ter o medidor de força abaixo de 50. Desta vez, pelo menos uma dessas condições não se cumpriu.",
+        "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) está en {closePrecise}; su media de 20 semanas es {averageLevel} y su indicador de fuerza (RSI) está en {rsi}. Solo decimos que el dólar está débil cuando se dan dos cosas a la vez: estar por debajo de esa media y tener el indicador de fuerza por debajo de 50. Esta vez no se cumple al menos una de esas condiciones.",
+        "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) steht bei {closePrecise}; sein 20-Wochen-Durchschnitt liegt {averageLevel} und sein Stärkeindikator (RSI) bei {rsi}. Schwach nennen wir den Dollar nur, wenn zwei Dinge zusammenkommen: Der Dollar liegt unter diesem Durchschnitt, und sein Stärkeindikator steht unter 50. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
       }
     },
     "MAC-02": {
@@ -253,16 +253,16 @@
     },
     "MAC-03": {
       "ACTIVE": {
-        "en": "The total money circulating in the US economy (M2) is {roc12m}% larger than a year ago and did not shrink from the month before.",
-        "pt-BR": "O total de dinheiro rodando na economia americana (M2) está {roc12m}% maior do que 12 meses atrás e não encolheu em relação ao mês anterior.",
-        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es un {roc12m}% mayor que hace un año y no se ha reducido respecto al mes anterior.",
-        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich um {roc12m}% höher und ist gegenüber dem Vormonat nicht geschrumpft."
+        "en": "The total money circulating in the US economy (M2) is {yearLarger} than a year ago and did not shrink from the month before.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) está {yearLarger} do que 12 meses atrás e não encolheu em relação ao mês anterior.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) es {yearLarger} que hace un año y no se ha reducido respecto al mes anterior.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), liegt im Jahresvergleich {yearLarger} und ist gegenüber dem Vormonat nicht geschrumpft."
       },
       "INACTIVE": {
-        "en": "The total money circulating in the US economy (M2) changed by {roc12m}% in a year. We say it is growing only when two things are true together: it is larger than a year ago, and it did not shrink from the month before. This time at least one of these conditions is not met.",
-        "pt-BR": "O total de dinheiro rodando na economia americana (M2) variou {roc12m}% em 12 meses. Só dizemos que ele está crescendo quando duas coisas acontecem juntas: ser maior do que 12 meses atrás e não encolher em relação ao mês anterior. Desta vez, pelo menos uma dessas condições não se cumpriu.",
-        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) varió un {roc12m}% interanual. Solo decimos que crece cuando se dan dos cosas a la vez: ser mayor que hace un año y no haber bajado respecto al mes anterior. Esta vez no se cumple al menos una de esas condiciones.",
-        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), hat sich im Jahresvergleich um {roc12m}% verändert. Wachsend nennen wir sie nur, wenn zwei Dinge zusammenkommen: Sie ist größer als vor einem Jahr und gegenüber dem Vormonat nicht geschrumpft. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
+        "en": "The total money circulating in the US economy (M2) {yearChange} in a year. We say it is growing only when two things are true together: it is larger than a year ago, and it did not shrink from the month before. This time at least one of these conditions is not met.",
+        "pt-BR": "O total de dinheiro rodando na economia americana (M2) {yearChange} em 12 meses. Só dizemos que ele está crescendo quando duas coisas acontecem juntas: ser maior do que 12 meses atrás e não encolher em relação ao mês anterior. Desta vez, pelo menos uma dessas condições não se cumpriu.",
+        "es": "El total de dinero que circula en la economía de Estados Unidos (M2) {yearChange}. Solo decimos que crece cuando se dan dos cosas a la vez: ser mayor que hace un año y no haber bajado respecto al mes anterior. Esta vez no se cumple al menos una de esas condiciones.",
+        "de": "Die gesamte Geldmenge, die in der US-Wirtschaft im Umlauf ist (M2), {yearChange}. Wachsend nennen wir sie nur, wenn zwei Dinge zusammenkommen: Sie ist größer als vor einem Jahr und gegenüber dem Vormonat nicht geschrumpft. Diesmal ist mindestens eine dieser Bedingungen nicht erfüllt."
       }
     }
   }

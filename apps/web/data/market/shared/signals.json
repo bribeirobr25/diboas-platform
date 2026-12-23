@@ -239,7 +239,7 @@
             "en": "Positive ETF Flows",
             "pt-BR": "Fluxos positivos para ETFs",
             "es": "Flujos positivos hacia ETFs",
-            "de": "Positive ETF-Zuflüsse"
+            "de": "ETF-Zu- und -Abflüsse"
           },
           "state": "INACTIVE",
           "points_awarded": 0,
@@ -312,10 +312,10 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "Bitcoin measured in gold (the BTC/gold ratio) is at 12.426, below its 20-week average of 16.195. Compared with gold, Bitcoin is below its own recent trend, so this adds nothing to the score.",
-            "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em 12,426, abaixo da sua média de 20 semanas (16,195). Em relação ao ouro, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
-            "es": "Bitcoin medido en oro (la ratio BTC/oro) está en 12,426, por debajo de su media de 20 semanas (16,195). Frente al oro, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
-            "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei 12,426, unter seinem 20-Wochen-Durchschnitt von 16,195. Gegenüber Gold liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
+            "en": "Bitcoin measured in gold (the BTC/gold ratio) is at 12.43, below its 20-week average of 16.19. Compared with gold, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+            "pt-BR": "O Bitcoin medido em ouro (a razão BTC/ouro) está em 12,43, abaixo da sua média de 20 semanas (16,19). Em relação ao ouro, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+            "es": "Bitcoin medido en oro (la ratio BTC/oro) está en 12,43, por debajo de su media de 20 semanas (16,19). Frente al oro, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+            "de": "Bitcoin in Gold gemessen (das BTC/Gold-Verhältnis) steht bei 12,43, unter seinem 20-Wochen-Durchschnitt von 16,19. Gegenüber Gold liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z"
         },
@@ -331,10 +331,10 @@
           "points_awarded": 0,
           "max_points": 1,
           "summary": {
-            "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at 1.836, below its 20-week average of 2.560. Compared with the Nasdaq, Bitcoin is below its own recent trend, so this adds nothing to the score.",
-            "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em 1,836, abaixo da sua média de 20 semanas (2,560). Em relação à Nasdaq, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
-            "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en 1,836, por debajo de su media de 20 semanas (2,560). Frente al Nasdaq, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
-            "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei 1,836, unter seinem 20-Wochen-Durchschnitt von 2,560. Gegenüber dem Nasdaq liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
+            "en": "Bitcoin measured against the Nasdaq, a broad US stock index led by the big tech companies (the BTC/Nasdaq ratio), is at 1.84, below its 20-week average of 2.56. Compared with the Nasdaq, Bitcoin is below its own recent trend, so this adds nothing to the score.",
+            "pt-BR": "O Bitcoin medido contra a Nasdaq, um índice amplo de ações dos EUA puxado pelas grandes empresas de tecnologia (a razão BTC/Nasdaq), está em 1,84, abaixo da sua média de 20 semanas (2,56). Em relação à Nasdaq, o Bitcoin está abaixo da própria tendência recente, por isso não soma nada à nota.",
+            "es": "Bitcoin medido frente al Nasdaq, un índice amplio de la bolsa de Estados Unidos en el que pesan más las grandes tecnológicas (la ratio BTC/Nasdaq), está en 1,84, por debajo de su media de 20 semanas (2,56). Frente al Nasdaq, Bitcoin está por debajo de su propia tendencia reciente, así que no suma nada a la puntuación.",
+            "de": "Bitcoin gegenüber dem Nasdaq gemessen, einem breiten US-Aktienindex, in dem die großen Technologiekonzerne am meisten wiegen (das BTC/Nasdaq-Verhältnis), steht bei 1,84, unter seinem 20-Wochen-Durchschnitt von 2,56. Gegenüber dem Nasdaq liegt Bitcoin unter seinem eigenen jüngsten Trend; deshalb bringt das dem Wert keinen Punkt."
           },
           "last_updated_at": "2026-12-22T08:45:52.342Z"
         },

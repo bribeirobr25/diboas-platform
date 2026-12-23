@@ -296,8 +296,9 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
   const signalLabels = tpl('signal-labels.json');
   const STATES = ['ACTIVE', 'INACTIVE'];
   const combos = STATES.flatMap((a) => STATES.flatMap((b) => STATES.map((c) => [a, b, c])));
-  const byId = (states: string[]) =>
-    Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i] }]));
+  const byId = (states: string[], anchor = '2026-12-18') =>
+    Object.fromEntries(STATE_BEAT_ORDER.map((id, i) => [id, { id, state: states[i], anchor }]));
+  const aWeekBefore = (states: string[]) => byId(states, '2026-12-11');
 
   it('should say "this week" only for a move of the week, or a week the ETF record could not give', () => {
     const says = TEMPLATES.filter((s) => THIS_WEEK[s.locale].test(s.text)).map((s) => s.key);
@@ -322,7 +323,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
           { byId: withValues },
           stateTpl,
           locale,
-          before ? byId(before) : null,
+          before ? aWeekBefore(before) : null,
           (_id: string, _locale: string, template: string) =>
             renderTemplate(template, slots, 'depth')
         );
@@ -358,7 +359,7 @@ describe('PLAIN-VOICE-1 · the Backdrop lead, composed', () => {
             { byId: byId(now), groupTotals: { macro_environment: points }, signalLabels },
             stateTpl,
             locale,
-            before ? byId(before) : null,
+            before ? aWeekBefore(before) : null,
             weekly
           );
           const context = `${locale} ${before} -> ${now} weekly=${weekly}`;

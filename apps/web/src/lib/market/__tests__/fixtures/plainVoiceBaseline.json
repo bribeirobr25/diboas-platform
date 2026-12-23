@@ -80,10 +80,10 @@
       "de": "closePrecise,side|20|c19c48203a3f"
     },
     "edge-sentences.json:sentences.close.MAC-03.state": {
-      "en": "roc12m|2|e919701a367a",
-      "pt-BR": "roc12m|12,2|9f1d3b0181a2",
-      "es": "roc12m|2|8cd37cb8dd6d",
-      "de": "roc12m|2|420e42bb173e"
+      "en": "yearChange|2|0e632e3f650e",
+      "pt-BR": "yearChange|12,2|1e02be4c6c57",
+      "es": "yearChange|2|ec91050ecc09",
+      "de": "yearChange|2|1371aa0c377e"
     },
     "edge-sentences.json:sentences.missing.macro": {
       "en": "missing||dfd57012a9c7",
@@ -554,10 +554,10 @@
       "de": "closePrecise,ema20Precise,rsi|20|8c48d8f44ea5"
     },
     "signal-sentences.json:MAC-01.INACTIVE": {
-      "en": "closePrecise,ema20Precise,rsi|20,50,two|b031688e186a",
-      "pt-BR": "closePrecise,ema20Precise,rsi|20,50,duas|85963e5fb69b",
-      "es": "closePrecise,ema20Precise,rsi|20,50,dos|1eef6bd9a7c1",
-      "de": "closePrecise,ema20Precise,rsi|20,50,zwei|3c0526e840df"
+      "en": "averageLevel,closePrecise,rsi|20,50,two|6850c3d09626",
+      "pt-BR": "averageLevel,closePrecise,rsi|20,50,duas|66be93773e6a",
+      "es": "averageLevel,closePrecise,rsi|20,50,dos|52bc0d49bbea",
+      "de": "averageLevel,closePrecise,rsi|20,50,zwei|21fcdf8230a7"
     },
     "signal-sentences.json:MAC-02.ACTIVE": {
       "en": "close,ema20|10,10,20|ac35b8bb7ef4",
@@ -572,16 +572,16 @@
       "de": "close,ema20|10,10,20|92180fb7d0ff"
     },
     "signal-sentences.json:MAC-03.ACTIVE": {
-      "en": "roc12m|2|07f920baf396",
-      "pt-BR": "roc12m|12,2|3007661e0b6e",
-      "es": "roc12m|2|e935af004c76",
-      "de": "roc12m|2|e1b79f563f81"
+      "en": "yearLarger|2|7458036486d1",
+      "pt-BR": "yearLarger|12,2|d59714fa055a",
+      "es": "yearLarger|2|e3a4d5035bdf",
+      "de": "yearLarger|2|04cb4b4751f3"
     },
     "signal-sentences.json:MAC-03.INACTIVE": {
-      "en": "roc12m|2,two|08937585ac59",
-      "pt-BR": "roc12m|12,12,2,duas|2055a1d5299c",
-      "es": "roc12m|2,dos|e8d7af0e206f",
-      "de": "roc12m|2,zwei|6d2b3fb56666"
+      "en": "yearChange|2,two|2f5ba323081f",
+      "pt-BR": "yearChange|12,12,2,duas|d20769cfde90",
+      "es": "yearChange|2,dos|9157cdb6153b",
+      "de": "yearChange|2,zwei|93d293a11c20"
     },
     "signal-sentences.json:ETF-01.ACTIVE": {
       "en": "positives|4|ac62425a430d",
@@ -854,10 +854,10 @@
       "de": "mom,roc12m|2|9c979243cec5"
     },
     "state-beats.json:depth.MAC-03.restrictive": {
-      "en": "momSigned,roc12m|2|feb4671656a6",
-      "pt-BR": "momSigned,roc12m|12,2|f1fe4d417ef6",
-      "es": "momSigned,roc12m|2|9ef51a6e7ec2",
-      "de": "momSigned,roc12m|2|8858f195523f"
+      "en": "momSigned,yearChange|2|4f9a08d53c99",
+      "pt-BR": "momSigned,yearChange|12,2|2da7160eb08d",
+      "es": "momSigned,yearChange|2|6f79f02a58cd",
+      "de": "momSigned,yearChange|2|3a263cb972d4"
     },
     "state-beats.json:depth.MAC-03.freshSupportive": {
       "en": "mom,roc12m|2|9ce69aaa9c97",
@@ -878,10 +878,10 @@
       "de": "closePrecise,ema20Precise,rsi|20|26d2a9500f77"
     },
     "state-beats.json:read.MAC-01.INACTIVE": {
-      "en": "closePrecise,ema20Precise,rsi|20,50,two|42ef4562c3f3",
-      "pt-BR": "closePrecise,ema20Precise,rsi|20,50,duas|a4b70ccde7c0",
-      "es": "closePrecise,ema20Precise,rsi|20,50,dos|7ebc1481f94e",
-      "de": "closePrecise,ema20Precise,rsi|20,50,zwei|8a103c01240c"
+      "en": "averageLevel,closePrecise,rsi|20,50,two|4344bda8dc67",
+      "pt-BR": "averageLevel,closePrecise,rsi|20,50,duas|d20f2cf4afc4",
+      "es": "averageLevel,closePrecise,rsi|20,50,dos|66e0215d531f",
+      "de": "averageLevel,closePrecise,rsi|20,50,zwei|7a33bf383021"
     },
     "state-beats.json:read.MAC-02.ACTIVE": {
       "en": "close,ema20|10,10,20|461540d88b7e",
@@ -896,16 +896,16 @@
       "de": "close,ema20|10,10,20|91daf88790b8"
     },
     "state-beats.json:read.MAC-03.ACTIVE": {
-      "en": "roc12m|2|1fca40058a1f",
-      "pt-BR": "roc12m|12,2|47dd85215927",
-      "es": "roc12m|2|5b36ccb64914",
-      "de": "roc12m|2|be3ad76af2f9"
+      "en": "yearLarger|2|56d895d54b3c",
+      "pt-BR": "yearLarger|12,2|8f16549a2004",
+      "es": "yearLarger|2|1e6c6b6867b0",
+      "de": "yearLarger|2|043e53dfedb2"
     },
     "state-beats.json:read.MAC-03.INACTIVE": {
-      "en": "roc12m|2,two|c663308da79c",
-      "pt-BR": "roc12m|12,12,2,duas|762f4f4a0bf6",
-      "es": "roc12m|2,dos|d5a955da9866",
-      "de": "roc12m|2,zwei|3afe9285cadf"
+      "en": "yearChange|2,two|d2abdeffe572",
+      "pt-BR": "yearChange|12,12,2,duas|0846f08c3cf0",
+      "es": "yearChange|2,dos|49fa267c34e8",
+      "de": "yearChange|2,zwei|2e975248d2df"
     },
     "weekly-openers.json:held": {
       "en": "max,score||94b3fa6691d3",

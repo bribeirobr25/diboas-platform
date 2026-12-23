@@ -13,8 +13,8 @@
  * PURE: no network, no filesystem.
  */
 
-/** Past four decimals a reader learns nothing more, so the "only just" sentence takes over. */
-export const MAX_DIGITS = 4;
+/** Two decimals at most (founder, 2026-12-23, #1114): past that, words say it, never more digits. */
+export const MAX_DIGITS = 2;
 
 /** Sub-100 values are rates and read with two decimals; prices and indices read whole. */
 const scaleDigits = (v) => (Math.abs(v) < 100 ? 2 : 0);
@@ -30,8 +30,8 @@ const LINES = {
   'BTC-04': { value: 'stochK', line: 'threshold', counts: 'above', digits: 0, lineDefault: 10 },
   'MAC-01': { value: 'close', line: 'ema20', counts: 'below', digits: 2, gap: true },
   'MAC-02': { value: 'close', line: 'ema20', counts: 'below', unit: '%' },
-  'REL-01': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
-  'REL-02': { value: 'ratio', line: 'ema20', counts: 'above', digits: 3 },
+  'REL-01': { value: 'ratio', line: 'ema20', counts: 'above', digits: 2 },
+  'REL-02': { value: 'ratio', line: 'ema20', counts: 'above', digits: 2 },
   'REL-03': { value: 'close', line: 'ema20', counts: 'above' },
 };
 
@@ -60,9 +60,22 @@ export function digitsApart(a, b, from) {
   return null;
 }
 
-/** The fewest decimals with which a change that is not zero does not print as zero. */
-export const digitsNotZero = (v, from) =>
-  v === 0 ? from : (digitsApart(v, 0, from) ?? MAX_DIGITS);
+/**
+ * How a figure stands to a plain number the sentence names (0, or 50 for the dollar's strength):
+ * `above` or `below` when it differs but would print as that number, so words must say it; null
+ * when its digits say it, with `digits` the fewest that do.
+ */
+export function readNear(value, mark, from) {
+  const digits = value === mark ? from : digitsApart(value, mark, from);
+  if (digits !== null) return { near: null, digits };
+  return { near: value > mark ? 'above' : 'below', digits: MAX_DIGITS };
+}
+
+/** The year's change in M2 is none, or real but would print as zero: words say it, not "0.0%". */
+export const isYearInWords = (sig) =>
+  sig?.id === 'MAC-03' &&
+  Number.isFinite(sig.values?.roc12m) &&
+  (sig.values.roc12m === 0 || readNear(sig.values.roc12m, 0, 1).near !== null);
 
 /**
  * @param {{id: string, values?: Record<string, any>}|undefined|null} sig
@@ -126,7 +139,9 @@ export function stateReadEdgeKey(sig) {
 export function stateDepthEdgeKey(sig) {
   if (sig?.id === 'MAC-03') {
     const kind = monthlyChangeKind(sig);
-    if (kind === 'exact') return sig.state === 'ACTIVE' ? 'exact.MAC-03.state' : null;
+    // A year too small to print has words of its own in the ordinary neutral sentence.
+    if (kind === 'exact')
+      return sig.state === 'ACTIVE' && !isYearInWords(sig) ? 'exact.MAC-03.state' : null;
     return kind === 'close' ? 'close.MAC-03.state' : null;
   }
   const kind = readLine(sig)?.kind;

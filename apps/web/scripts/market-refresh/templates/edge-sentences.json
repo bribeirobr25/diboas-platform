@@ -80,10 +80,10 @@
       "de": "Der Preis des Geldes liegt nur ganz knapp {side} seinem 20-Wochen-Durchschnitt, bei {closePrecise}%. Der Unterschied ist zu klein, um hier sichtbar zu sein."
     },
     "close.MAC-03.state": {
-      "en": "The money in circulation in the US (M2) changed by {roc12m}% over the year and is almost unchanged in the month. The monthly difference is too small to show here.",
-      "pt-BR": "O dinheiro na praça nos EUA (M2) variou {roc12m}% em 12 meses e ficou quase igual no mês. A diferença do mês é pequena demais para aparecer aqui.",
-      "es": "El dinero en circulación en EE. UU. (M2) varió un {roc12m}% interanual y apenas cambió en el mes. La diferencia del mes es demasiado pequeña para verse aquí.",
-      "de": "Die Geldmenge im Umlauf in den USA (M2) hat sich im Jahresvergleich um {roc12m}% verändert und ist im Monat fast gleich geblieben. Der Unterschied im Monat ist zu klein, um hier sichtbar zu sein."
+      "en": "The money in circulation in the US (M2) {yearChange} over the year and is almost unchanged in the month. The monthly difference is too small to show here.",
+      "pt-BR": "O dinheiro na praça nos EUA (M2) {yearChange} em 12 meses e ficou quase igual no mês. A diferença do mês é pequena demais para aparecer aqui.",
+      "es": "El dinero en circulación en EE. UU. (M2) {yearChange} y apenas cambió en el mes. La diferencia del mes es demasiado pequeña para verse aquí.",
+      "de": "Die Geldmenge im Umlauf in den USA (M2) {yearChange} und ist im Monat fast gleich geblieben. Der Unterschied im Monat ist zu klein, um hier sichtbar zu sein."
     },
     "missing.macro": {
       "en": "This time we could not measure {missing}. So we do not say here whether money conditions are helping.",
