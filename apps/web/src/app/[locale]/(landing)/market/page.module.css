@@ -393,6 +393,7 @@ details[open] > summary .chevron {
 .memoToggle::after,
 .exampleToggle::after {
   content: '';
+  flex-shrink: 0;
   width: 0.5em;
   height: 0.5em;
   border-right: 1.5px solid currentColor;
