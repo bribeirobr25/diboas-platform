@@ -160,15 +160,15 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     },
   'en:btc-history-stories:events.japan-regime.summary': {
     why: 'regulatory fact: consumer-protection rules placed around exchanges, no claim about a currency',
-    sha: '87898b9b3060453f',
+    sha: 'cba74babc9d605c4',
   },
   'en:btc-history-stories:events.japan-regime.lead': {
     why: 'regulatory fact: consumer-protection rules placed around exchanges, no claim about a currency',
-    sha: '87898b9b3060453f',
+    sha: 'cba74babc9d605c4',
   },
   'en:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: 'fdef64ad6b6f1f63',
+    sha: '13ad69bbce63e100',
   },
   'en:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -176,7 +176,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'pt-BR:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: '943e002ae1c9f202',
+    sha: '696a40e5ae2401f1',
   },
   'pt-BR:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -184,7 +184,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'es:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: 'da610fe765a0fe16',
+    sha: '045b7afb3543c03d',
   },
   'es:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -192,7 +192,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'de:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: '3285a4f73073c486',
+    sha: '5675c0bd83984276',
   },
   'de:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
