@@ -246,6 +246,7 @@ describe('MM2_SCORE_FRAGMENT finds the total without its noun (5.634)', () => {
     '{score} of {max}',
     '2 of 3 points',
     '12 out of 14',
+    '2 of 3 pointsThe dollar', // a page's text runs its blocks together
     '2 de los 14',
     '2 von insgesamt 14',
     '2 dos 14 pontos',

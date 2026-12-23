@@ -43,7 +43,7 @@
  * (5.634). A count of days or weeks, or a date, is not a score.
  */
 export const MM2_SCORE_FRAGMENT =
-  /(\d+|\{\w+\})\s*(?:(?:out )?of|de(?: los)?|dos|von(?: insgesamt)?|\/)\s*(?:(?:\d+|\{max\})\s*(?:points?|pontos?|puntos?|Punkte?n?)\b|14(?![\d.,]*\d|\/\d|\s+(?:trading |full )?(?:days|weeks|Tagen|Wochen|dias|días|semanas)|\s+de\s+[a-zç]+)|\{max\})/i;
+  /(\d+|\{\w+\})\s*(?:(?:out )?of|de(?: los)?|dos|von(?: insgesamt)?|\/)\s*(?:(?:\d+|\{max\})\s*(?:points?|pontos?|puntos?|Punkte?n?)|14(?![\d.,]*\d|\/\d|\s+(?:trading |full )?(?:days|weeks|Tagen|Wochen|dias|días|semanas)|\s+de\s+[a-zç]+)|\{max\})/i;
 
 /** MM-2 (2026-08-12): scored views share the five band words; state views use
  *  qualitative vocabularies (e.g. Steady/Watch/Stressed) and carry no score. */
