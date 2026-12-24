@@ -39,6 +39,16 @@ describe('JumpLinkHistory', () => {
     expect(known).toBe(1);
   });
 
+  it('should not write again when the event of the jump comes after the click', () => {
+    render(<JumpLinkHistory />);
+    const write = arrive(null, 'click');
+    window.dispatchEvent(new Event('hashchange'));
+    expect(write).toHaveBeenCalledTimes(1);
+    // The next jump is written again.
+    window.dispatchEvent(new Event('hashchange'));
+    expect(write).toHaveBeenCalledTimes(2);
+  });
+
   it("should leave the router's own entries alone", () => {
     render(<JumpLinkHistory />);
     expect(arrive({ __NA: true })).not.toHaveBeenCalled();

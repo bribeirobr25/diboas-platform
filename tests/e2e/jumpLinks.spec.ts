@@ -55,3 +55,21 @@ for (const j of JOURNEYS)
     await expect(page.locator('h1')).toHaveText(j.other);
     expect(loads).toBe(0);
   });
+
+test('should name the page it shows when a second click follows a jump at once', async ({
+  page,
+}) => {
+  // Arrive as a reader does, from inside the site: the first click moves a card under the pointer.
+  await page.goto('/en/learn/money-objective');
+  await settled(page);
+  await page.locator('a[href$="/en/learn"]').last().click();
+  await expect(page).toHaveURL(/\/en\/learn$/);
+  await expect(page.locator('#conversations')).toBeVisible();
+  await page.evaluate(() => scrollTo(0, 0));
+  const box = (await page.locator('a[href="#conversations"]').boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.click(x, y);
+  await page.mouse.click(x, y);
+  await expect(page.locator('h1')).toHaveText('How money can grow');
+  await expect(page).toHaveURL(/\/en\/learn\/compound-interest$/);
+});

@@ -9,19 +9,29 @@ import { managedByNext, safeWrite } from '@/lib/btc-history/history';
  * the other page stayed on screen (register 5.1176). Writing the entry once more, unchanged, lets the router add its
  * own state, so Back shows the page the address names. Only the fragment is written, never the full address (5.864).
  * `click` as well: a second tap on the same link replaces the entry, and Firefox sends no event for that. The check then
- * runs before the link that leaves the page is followed.
+ * runs before the link that leaves the page is followed. The event of a jump may come only after such a click; it is then
+ * passed over, or it would put the old address back over the new page.
  */
 export function JumpLinkHistory() {
   useEffect(() => {
+    let written: string | null = null;
     const adopt = () => {
-      if (!managedByNext(window.history.state))
-        safeWrite(window.history, 'replaceState', null, window.location.hash || '#');
+      if (managedByNext(window.history.state)) return false;
+      const { hash } = window.location;
+      return safeWrite(window.history, 'replaceState', null, hash || '#');
     };
-    window.addEventListener('hashchange', adopt);
-    window.addEventListener('click', adopt, true);
+    const onClick = () => {
+      if (adopt()) written = window.location.hash;
+    };
+    const onJump = () => {
+      if (window.location.hash !== written) adopt();
+      written = null;
+    };
+    window.addEventListener('hashchange', onJump);
+    window.addEventListener('click', onClick, true);
     return () => {
-      window.removeEventListener('hashchange', adopt);
-      window.removeEventListener('click', adopt, true);
+      window.removeEventListener('hashchange', onJump);
+      window.removeEventListener('click', onClick, true);
     };
   }, []);
 
