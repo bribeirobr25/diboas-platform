@@ -78,6 +78,7 @@ export function GoldArchiveDialog({
       <h2 id="gold-archive-title" className={styles.storyTitle}>
         {t('gold-history.ui.explore')}
       </h2>
+      <p className={styles.note}>{t('gold-history.ui.archiveSelectionHint')}</p>
       <div className={styles.filters}>
         <label className={styles.filterSearch}>
           <span>{t('gold-history.ui.search')}</span>

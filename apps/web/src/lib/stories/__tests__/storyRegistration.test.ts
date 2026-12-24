@@ -19,6 +19,37 @@ const CTA = {
   es: 'Leer la historia',
   de: 'Geschichte lesen',
 };
+/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany. */
+const SEARCH_TITLES = {
+  en: [
+    "Gold history: from an ancient necklace to today's markets",
+    'Currency reforms: what happens when countries change their money?',
+    'Benjamin Franklin and compound interest: a 200-year gift',
+    'Why a 20% gain does not undo a 20% loss',
+    "Germany's 1923 hyperinflation: what happened to purchasing power?",
+  ],
+  'pt-BR': [
+    'História do ouro: de uma joia antiga aos mercados de hoje',
+    'Reformas monetárias: o que acontece quando os países mudam o dinheiro?',
+    'Benjamin Franklin e os juros compostos: um plano de 200 anos',
+    'Por que uma alta de 20% não compensa uma queda de 20%',
+    'Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?',
+  ],
+  es: [
+    'Historia del oro: de una joya antigua a los mercados de hoy',
+    'Reformas monetarias: ¿qué pasa cuando los países cambian su dinero?',
+    'Benjamin Franklin y el interés compuesto: un plan de 200 años',
+    'Por qué una subida del 20% no compensa una caída del 20%',
+    'Hiperinflación alemana de 1923: ¿qué pasó con el poder adquisitivo?',
+  ],
+  de: [
+    'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
+    'Währungsreformen: Was passiert, wenn Länder ihr Geld verändern?',
+    'Benjamin Franklin und der Zinseszins: ein Plan für 200 Jahre',
+    'Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht',
+    'Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?',
+  ],
+};
 /** The llms.txt line: an English text outside the catalogue. */
 const LLMS_LINE: Record<StoryId, string> = {
   'monetary-reforms':
@@ -36,6 +67,16 @@ const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
 );
 
 describe('the set of stories', () => {
+  it.each(SUPPORTED_LOCALES)(
+    'should have five search titles that say what each page has in %s',
+    (l) => {
+      const { ui: _ui, ...stories } = texts(l, 'stories');
+      const own = Object.values(stories as Record<string, { searchTitle: string }>);
+      const titles = [texts(l, 'gold-history').page.searchTitle, ...own.map((s) => s.searchTitle)];
+      expect(titles).toEqual(SEARCH_TITLES[l]);
+    }
+  );
+
   it('should be the same in the registry, the Learn cards and the routes', () => {
     const ids = Object.keys(STORIES);
     expect(STORY_CARDS.map((c) => c.id)).toEqual(ids);
@@ -79,12 +120,17 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
   });
 
   it.each(SUPPORTED_LOCALES)('should publish its own search and share texts in %s', async (l) => {
-    const { title, description } = texts(l, 'stories')[id];
+    const { title, searchTitle, description } = texts(l, 'stories')[id];
     expect(title.length).toBeLessThanOrEqual(65);
+    expect(searchTitle.length).toBeGreaterThanOrEqual(15);
+    expect(searchTitle.length).toBeLessThanOrEqual(l === 'en' ? 65 : 80);
+    expect(searchTitle).not.toBe(title);
     expect(description.length).toBeGreaterThanOrEqual(50);
     expect(description.length).toBeLessThanOrEqual(170);
     const meta = await generateStoryMetadata(id, l);
-    expect(JSON.stringify(meta.title)).toContain(title);
+    expect(meta.title).toBe(searchTitle);
+    // The shared link keeps the story's own title.
+    expect([meta.openGraph?.title, meta.twitter?.title]).toEqual([title, title]);
     expect(meta.description).toBe(description);
     expect(JSON.stringify(meta.openGraph)).toContain(`/api/og/${story.ogType}?locale=${l}`);
     expect(String(meta.alternates?.canonical)).toMatch(new RegExp(`/${l}${story.path}$`));
@@ -101,7 +147,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
   it('should be in the English fallback, the share card, the sitemap and llms.txt', () => {
     const en = texts('en', 'stories')[id];
     const seo = PAGE_SEO_CONFIG[`learn/${id}`];
-    expect([seo.title, seo.description]).toEqual([en.title, en.description]);
+    expect([seo.title, seo.description]).toEqual([en.searchTitle, en.description]);
     const sitemap = read('apps/web/src/app/sitemap.ts');
     expect(sitemap).toContain(`'${story.path}': '${story.ogType}'`);
     expect(sitemap).toMatch(new RegExp(`'${story.path}': 0\\.\\d`));

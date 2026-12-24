@@ -1,4 +1,4 @@
-/** Search and share texts of a story: its own `title` and `description`, with `PAGE_SEO_CONFIG` as the English fallback. */
+/** Search and share texts of a story: its `searchTitle`, `title` and `description`, with `PAGE_SEO_CONFIG` as the English fallback. */
 import type { Metadata } from 'next';
 import type { SupportedLocale } from '@diboas/i18n/server';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
@@ -20,7 +20,9 @@ export async function generateStoryMetadata(
     fallbackTitle: fallback.title,
     fallbackDescription: fallback.description,
     seo: {
-      title: messages[`${story.messages}.title`],
+      // Written for search; card, picture and shared link keep the story's own title.
+      title: messages[`${story.messages}.searchTitle`],
+      ogTitle: messages[`${story.messages}.title`],
       description: messages[`${story.messages}.description`],
     },
   });

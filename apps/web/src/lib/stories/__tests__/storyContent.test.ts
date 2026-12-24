@@ -150,7 +150,7 @@ describe.each(ids)('story %s', (id) => {
           // A bare year or years are the same in every language.
           !/^[\d–]+$/.test(text) &&
           !(locale === 'de' && SAME_IN_GERMAN.includes(text)) &&
-          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
+          /\.(body|title|searchTitle|baselineLabel|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
             key
           )
         )

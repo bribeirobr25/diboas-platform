@@ -81,7 +81,7 @@ test.describe('When countries change their money', () => {
       await expect(source).toBeInViewport({ ratio: 1 });
       await expect.poll(() => top(page, '#source-conversion')).toBeGreaterThanOrEqual(HEADER);
       await expect(source).toBeFocused();
-      await source.getByRole('link', { name: 'Back to the text, source 6' }).click();
+      await source.getByRole('link', { name: 'Back to the text, source 6, passage 1' }).click();
       await expect(number).toBeInViewport({ ratio: 1 });
       // The paragraph above the number is in view, not only the number.
       await expect
@@ -94,7 +94,7 @@ test.describe('When countries change their money', () => {
     const gold = read('en', 'gold-history').stories;
     for (const [name, id] of [
       ['the story of the ZiG', 'zimbabwe-zig'],
-      ['A separate story', 'gold-window-1971'],
+      ['The official promise about gold ends', 'gold-window-1971'],
     ]) {
       await page.goto(`/en${REFORMS}`);
       await settled(page);
@@ -122,6 +122,42 @@ test.describe('When countries change their money', () => {
     await page.keyboard.press('Enter');
     await expect(text).toBeVisible();
   });
+});
+
+test.describe('The way back from a source', () => {
+  for (const id of Object.keys(STORIES))
+    test(`should lead from every numbered arrow to its own passage: ${id}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/de/learn/${id}`);
+      await settled(page);
+      const arrows = page.locator('li[id^="source-"] a[href^="#cite-"]');
+      const targets = await arrows.evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+      expect(targets.length).toBeGreaterThan(3);
+      expect(new Set(targets).size).toBe(targets.length);
+      // Large enough for a finger, whole on a small phone, and none on top of another.
+      const boxes = await arrows.evaluateAll((els) =>
+        els.map((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return { left, right, top, bottom };
+        })
+      );
+      boxes.forEach((a, i) => {
+        expect(a.right - a.left).toBeGreaterThanOrEqual(24);
+        expect(a.bottom - a.top).toBeGreaterThanOrEqual(24);
+        expect(a.left).toBeGreaterThanOrEqual(0);
+        expect(a.right).toBeLessThanOrEqual(320);
+        for (const b of boxes.slice(i + 1))
+          expect(
+            a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top
+          ).toBe(true);
+      });
+      for (const [i, target] of targets.entries()) {
+        await arrows.nth(i).click();
+        const passage = page.locator(target);
+        await expect(passage).toBeInViewport({ ratio: 1 });
+        await expect(passage).toBeFocused();
+      }
+    });
 });
 
 test.describe('A gift designed to outlive its giver', () => {
@@ -207,7 +243,7 @@ test.describe('Growth is not a straight line', () => {
     await expect(inside).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(inside).toBeHidden();
-    await page.getByRole('link', { name: 'Back to the text, source 5' }).click();
+    await page.getByRole('link', { name: 'Back to the text, source 5, passage 1' }).click();
     await expect(fold).toHaveAttribute('open', '');
     await expect(page.locator('#cite-dividend-detail-1')).toBeInViewport({ ratio: 1 });
   });

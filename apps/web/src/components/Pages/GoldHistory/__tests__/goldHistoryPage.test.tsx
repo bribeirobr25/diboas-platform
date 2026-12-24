@@ -22,17 +22,22 @@ import { GoldPicture } from '../GoldPicture';
 import type { GoldStory } from '../useGoldText';
 
 const messages = (locale: string) =>
-  flattenMessages(
-    JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          `../../../../../../../packages/i18n/translations/${locale}/gold-history.json`
+  Object.assign(
+    {},
+    ...['gold-history', 'learn'].map((ns) =>
+      flattenMessages(
+        JSON.parse(
+          readFileSync(
+            path.resolve(
+              __dirname,
+              `../../../../../../../packages/i18n/translations/${locale}/${ns}.json`
+            ),
+            'utf8'
+          )
         ),
-        'utf8'
+        ns
       )
-    ),
-    'gold-history'
+    )
   ) as Record<string, string>;
 const en = messages('en');
 const open = (hash = '') => history.replaceState(null, '', `/en/learn/gold-history${hash}`);
@@ -278,6 +283,59 @@ describe('GoldHistoryPage', () => {
     expect(tab().id).toBe('gold-tab-lydia-gold-coin');
     fireEvent.keyDown(tab(), { key: 'ArrowLeft' });
     expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+  });
+
+  it.each([
+    ['en', 'Back to Learn', 'When countries change their money'],
+    ['pt-BR', 'Voltar para a área de aprendizado', 'Quando os países mudam o dinheiro'],
+    ['es', 'Volver a la sección de aprendizaje', 'Cuando los países cambian su dinero'],
+    ['de', 'Zurück zur Lernübersicht', 'Wenn Länder ihr Geld verändern'],
+  ])(
+    'should lead back to Learn, and from two stories to the article, in %s',
+    async (l, back, name) => {
+      renderPage(l);
+      const link = screen.getByRole('link', { name: back });
+      expect(link.getAttribute('href')).toBe('/learn');
+      expect(
+        link.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      cleanup();
+      const leading: string[] = [];
+      for (const e of goldEvents) {
+        open(`#story-${e.id}`);
+        renderPage(l);
+        const article = within(await screen.findByRole('dialog')).queryByRole('link', { name });
+        if (article) {
+          leading.push(e.id);
+          expect(article.getAttribute('href')).toBe('/learn/monetary-reforms');
+          // Under the heading of the related links, also where it is the only one.
+          const list = article.closest('ul');
+          expect(list?.previousElementSibling?.textContent).toBe(
+            messages(l)['gold-history.ui.related']
+          );
+        }
+        cleanup();
+      }
+      expect(leading).toEqual(['gold-window-1971', 'zimbabwe-zig']);
+    }
+  );
+
+  it('should say what choosing a story does, and count none in the plural', () => {
+    for (const [l, hint, none] of [
+      ['en', 'Choose a story to see it on the timeline.', '0 stories'],
+      ['pt-BR', 'Escolha uma história para vê-la na linha do tempo.', '0 histórias'],
+      ['es', 'Elige una historia para verla en la línea temporal.', '0 historias'],
+      ['de', 'Wähle eine Geschichte aus, um sie auf der Zeitleiste zu sehen.', '0 Geschichten'],
+    ]) {
+      renderPage(l);
+      fireEvent.click(screen.getByRole('button', { name: messages(l)['gold-history.ui.explore'] }));
+      expect(screen.getByText(hint)).toBeTruthy();
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzzzz' } });
+      expect(within(screen.getByRole('dialog')).getAllByRole('status')[0].textContent).toBe(none);
+      cleanup();
+      open();
+    }
   });
 
   it('should link 1944 and 1971 to each other', async () => {

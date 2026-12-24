@@ -8,8 +8,17 @@ import { fragmentFor } from '@/lib/btc-history/navigation';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { GoldDialog } from './GoldDialog';
 import { GoldPicture } from './GoldPicture';
+import type { GoldArticle } from '@/lib/gold-history/types';
 import type { GoldStory, GoldText } from './useGoldText';
 import styles from './GoldHistory.module.css';
+
+/** The article's address, and its title as its card on Learn has it. */
+const ARTICLES: Record<GoldArticle, { href: string; title: string }> = {
+  'monetary-reforms': {
+    href: ROUTES.LEARN_MONETARY_REFORMS,
+    title: 'learn.stories.monetary-reforms.title',
+  },
+};
 
 interface GoldStoryDialogProps {
   story: GoldStory;
@@ -66,6 +75,7 @@ export function GoldStoryDialog({
   }
   const copied = copy?.id === story.id ? copy.ok : null;
   const { image } = story;
+  const article = story.article ? ARTICLES[story.article] : null;
 
   return (
     <GoldDialog
@@ -133,7 +143,7 @@ export function GoldStoryDialog({
           ))}
         </ul>
 
-        {related.length > 0 || story.tool ? (
+        {related.length > 0 || article || story.tool ? (
           <>
             <h3>{t('gold-history.ui.related')}</h3>
             <ul className={styles.links}>
@@ -144,6 +154,13 @@ export function GoldStoryDialog({
                   </button>
                 </li>
               ))}
+              {article ? (
+                <li>
+                  <LocaleLink href={article.href} prefetch={false}>
+                    {t(article.title)}
+                  </LocaleLink>
+                </li>
+              ) : null}
               {story.tool === 'currency' ? (
                 <li>
                   <LocaleLink href={`${ROUTES.TOOLS}/currency-depreciation`} prefetch={false}>

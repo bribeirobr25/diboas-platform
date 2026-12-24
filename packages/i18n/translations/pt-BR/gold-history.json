@@ -5,11 +5,13 @@
   },
   "page": {
     "title": "Ouro: a história de um metal valorizado pelas pessoas",
+    "searchTitle": "História do ouro: de uma joia antiga aos mercados de hoje",
     "description": "De uma joia ao dinheiro, às reservas e aos mercados: 22 histórias curtas sobre o ouro, com fontes. Sem previsões de preço nem recomendações de investimento.",
     "intro": "De uma joia ao dinheiro, às reservas e aos mercados atuais. Vamos entender o que mudou, quem foi afetado e o que essas histórias podem ensinar. Sem previsões de preço nem recomendações de investimento."
   },
   "ui": {
     "explore": "Explore todas as histórias",
+    "archiveSelectionHint": "Escolha uma história para vê-la na linha do tempo.",
     "read": "Ler a história",
     "previous": "História anterior",
     "next": "Próxima história",
@@ -33,7 +35,7 @@
     "allPeriods": "Todos os períodos",
     "allTopics": "Todos os temas",
     "reset": "Limpar filtros",
-    "count": "{count, plural, one {# história} other {# histórias}}",
+    "count": "{count, plural, =0 {# histórias} one {# história} other {# histórias}}",
     "empty": "Nenhuma história encontrada.",
     "emptyHint": "Tente outras palavras ou limpe os filtros.",
     "back": "Voltar para a linha do tempo",
@@ -298,7 +300,7 @@
       "place": "Zimbábue",
       "whatHappened": "Um relatório do FMI descreveu o ZiG como uma moeda ancorada numa cesta de moeda estrangeira e metais preciosos mantidos pelo banco central. A introdução veio com mudanças cambiais e monetárias. Esse desenho monetário específico não equivale a entregar uma moeda de ouro para pagar uma compra.",
       "whyItMatters": "Uma família pode receber numa moeda cujo desenho se refere a reservas. No dia a dia, importa se ela consegue comprar bens, como o poder de compra se comporta e como funcionam as regras de câmbio.",
-      "limits": "O lançamento não garantia estabilidade, resgate em uma barra para todo detentor ou um futuro padrão-ouro em outros países. Em 27 de setembro de 2024, menos de seis meses depois, seu valor em relação ao dólar caiu cerca de 43% em um dia.",
+      "limits": "O lançamento não garantia estabilidade, resgate em uma barra para todo detentor ou um futuro padrão-ouro em outros países. Em 27 de setembro de 2024, menos de seis meses depois, seu valor em relação ao dólar americano caiu cerca de 43% em um dia no câmbio oficial.",
       "imageAlt": "Nova nota acima de uma cesta de moeda estrangeira e ouro em esquema",
       "keywords": "ZiG, Zimbabwe Gold, reservas, moeda"
     },

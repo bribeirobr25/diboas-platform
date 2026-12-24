@@ -3,6 +3,8 @@ export type GoldPeriod = 'ancient' | 'early' | 'mining' | 'monetary' | 'markets'
 export type GoldTopic =
   'culture' | 'money' | 'trade' | 'mining' | 'markets' | 'reserves' | 'industry';
 export type GoldTerm = 'troyOunce' | 'officialReserve' | 'benchmark';
+/** Learn articles a gold story can lead to. */
+export type GoldArticle = 'monetary-reforms';
 export type GoldTool = 'currency' | 'inflation';
 
 interface GoldPicture {
@@ -40,5 +42,7 @@ export interface GoldEvent {
   image: GoldImage;
   /** Ids of related stories on this page. */
   related: string[];
+  /** A Learn article that tells more; `GoldStoryDialog` knows its address and title. */
+  article?: GoldArticle;
   tool: GoldTool | null;
 }

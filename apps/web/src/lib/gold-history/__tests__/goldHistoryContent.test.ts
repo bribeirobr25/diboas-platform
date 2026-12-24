@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { firstOfPeriod, goldEventIds, goldEvents, goldPeriods, goldReviewedAt } from '../data';
 import timeline from '../timeline.json';
-import { APPROVED } from './approved';
+import { APPROVED, APPROVED_TEXTS } from './approved';
 
 const WEB = path.resolve(__dirname, '../../../..');
 const TRANSLATIONS = path.resolve(WEB, '../../packages/i18n/translations');
@@ -70,6 +70,7 @@ describe('gold timeline data', () => {
         e.related.join(' '),
         e.tool ?? '',
         e.sources.map((s) => s.url),
+        ...(e.article ? [e.article] : []),
       ])
     ).toEqual(APPROVED);
   });
@@ -117,6 +118,18 @@ describe('gold timeline data', () => {
 });
 
 describe('gold timeline texts', () => {
+  it.each(SUPPORTED_LOCALES)('should keep every part of the approved text in %s', (locale) => {
+    const { stories, ...rest } = catalogue(locale);
+    const hash = (value: unknown) =>
+      createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
+    expect(
+      Object.fromEntries([
+        ...Object.entries(rest).map(([k, v]) => [k, hash(v)]),
+        ...Object.entries(stories).map(([k, v]) => [`stories.${k}`, hash(v)]),
+      ])
+    ).toEqual(APPROVED_TEXTS[locale]);
+  });
+
   it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
     const c = catalogue(locale);
     const en = catalogue('en');

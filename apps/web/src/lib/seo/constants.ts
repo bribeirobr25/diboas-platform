@@ -189,7 +189,7 @@ export const PAGE_SEO_CONFIG = {
   // Gold history (docs #392). English fallback only: the localized texts are the gold-history catalogue's page.*
   // (goldHistorySeo.test.ts keeps these literals equal to them).
   'learn/gold-history': {
-    title: 'Gold: the story of a metal people value',
+    title: "Gold history: from an ancient necklace to today's markets",
     description:
       'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
     keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
@@ -197,13 +197,13 @@ export const PAGE_SEO_CONFIG = {
   // Learn stories (docs #387). English fallback only: the localized texts are the stories catalogue's
   // (storyRegistration.test.ts keeps these literals equal to them).
   'learn/monetary-reforms': {
-    title: 'When countries change their money',
+    title: 'Currency reforms: what happens when countries change their money?',
     description:
       'Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.',
     keywords: ['currency reform', 'Plano Real', 'corralito', 'Zimbabwe Gold ZiG'],
   },
   'learn/franklin-compound-interest': {
-    title: 'A gift designed to outlive its giver',
+    title: 'Benjamin Franklin and compound interest: a 200-year gift',
     description:
       'In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?',
     keywords: [
@@ -214,7 +214,7 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/growth-is-not-a-straight-line': {
-    title: 'Growth is not a straight line',
+    title: 'Why a 20% gain does not undo a 20% loss',
     description:
       "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
     keywords: [
@@ -225,7 +225,7 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/germany-hyperinflation-1923': {
-    title: "When tomorrow's groceries cost more",
+    title: "Germany's 1923 hyperinflation: what happened to purchasing power?",
     description:
       "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
     keywords: [
