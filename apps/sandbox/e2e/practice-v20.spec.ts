@@ -24,7 +24,7 @@ test('a visitor creates a goal, reloads and finds it', async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-  await page.getByRole('button', { name: /create my first goal/i }).click();
+  await page.getByRole('button', { name: /^plan a goal/i }).click();
   await page.locator('#label').fill('Lisbon trip');
   await page.locator('#amount').fill('5000');
   await page.locator('#m').fill('300');
@@ -44,7 +44,7 @@ test('a refused amount says why, and the header greets by nickname', async ({ pa
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
   await page.goto('/en');
-  await page.getByRole('button', { name: /create my first goal/i }).click();
+  await page.getByRole('button', { name: /^plan a goal/i }).click();
   await page.locator('#label').fill('Lisbon trip');
   await page.locator('#amount').fill('500');
   await page.locator('#p').fill('20000');
@@ -64,6 +64,53 @@ test('a refused amount says why, and the header greets by nickname', async ({ pa
   // The display currency has its own action: chosen, not yet saved.
   await page.locator('[data-change="currency21(this.value)"]').selectOption('EUR');
   await expect(page.locator('#prefs21')).toContainText('Changes not saved');
+  expect(problems).toEqual([]);
+});
+
+test('Home offers three ways in, and each leads somewhere', async ({ page }) => {
+  await page.goto('/en');
+  const ways = page.locator('#ways22 button');
+  await expect(ways).toHaveCount(3);
+  await page.getByRole('button', { name: /^understand my assets/i }).click();
+  await expect(page.locator('#app h1')).toHaveText('Assets');
+  await page.locator('#nav22-home').click();
+  await page.getByRole('button', { name: /^explore possibilities/i }).click();
+  await expect(page.locator('#app h1')).toHaveText('Catalogue');
+});
+
+test('the list is one ranking-free order, and two products compare from its end', async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/en');
+  await page.locator('#nav22-catalog').click();
+  await page.getByRole('button', { name: 'List', exact: true }).click();
+  await page.locator('.head18 button').nth(1).click();
+  await expect(page.locator('#app')).toContainText('Sorting is not an investment ranking.');
+  // One descending order over every kind of product; a missing figure ("—") comes last.
+  const figures = await page.locator('.line18 .columns18').evaluateAll((rows) =>
+    rows.map((row) => {
+      const text = (row.children[2] as HTMLElement).innerText;
+      const figure = /-?[\d,]+(?:\.\d+)?(?=%)/.exec(text);
+      return figure ? Number(figure[0].replace(/,/g, '')) : null;
+    })
+  );
+  const known = figures.filter((v): v is number => v !== null);
+  expect(known.length).toBeGreaterThan(10);
+  expect(known).toEqual([...known].sort((a, b) => b - a));
+  expect(figures.slice(0, known.length)).toEqual(known);
+
+  const boxes = page.locator('.line18 input');
+  await boxes.nth(1).check();
+  await boxes.nth(2).check();
+  await page.locator('.line18').last().scrollIntoViewIfNeeded();
+  await page.locator('#compareBar22').click();
+  await expect(page.locator('.cmp22')).toHaveCount(2);
+  await page.goBack();
+  await expect(boxes.nth(1)).toBeChecked();
   expect(problems).toEqual([]);
 });
 

@@ -196,9 +196,12 @@ describe('the published files', () => {
 
   it('should carry no code in the HTML, which the policy would block', () => {
     expect(page.match(/<script/g)).toHaveLength(1);
-    const inline =
-      /[\s'"`[]on(?:click|change|input|submit|load|error|key\w+|focus|blur)\s*=\s*\\?["']/;
+    // Any handler in any spelling, one set by name, and an address that runs code.
+    const inline = /[\s'"`[]on[a-z]+\s*=\s*\\?["']|["'`]on[a-z]+["'`]\s*,|javascript:/i;
     expect(inline.test(` onclick="x()"`)).toBe(true);
+    for (const bad of [` onToggle="x()"`, ` onscroll='x()'`, `e.setAttribute("onkeydown",1)`]) {
+      expect(inline.test(bad), bad).toBe(true);
+    }
     expect(inline.test(page)).toBe(false);
     expect(program.split('\n').filter((line) => inline.test(line))).toEqual([]);
   });
@@ -229,6 +232,23 @@ describe('the published files', () => {
       }
     });
     expect(refused).toEqual([]);
+    // The same list, read without knowing how a function is written: every "name(" that opens a
+    // string is a listed action, a listed sentence, or part of a drawing.
+    const code = (page + program.slice(0, start))
+      .split('\n')
+      .filter((line) => line.length < 50_000)
+      .join('\n');
+    const listed = new Set(
+      [...program.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1])
+    );
+    const unlisted = (text: string) =>
+      [...text.matchAll(/["'`](\w+)\(/g)]
+        .filter((m) => !listed.has(m[1]) && !['translate', 'url'].includes(m[1]))
+        .map((m) => plain(text.slice(m.index + 1, m.index + 400)).replace(/&quot;/g, '"'))
+        .filter((rest) => !sentences.some((s) => rest.startsWith(plain(s))));
+    expect(listed.size).toBeGreaterThan(40);
+    expect(unlisted(`b('x',"unknown22()")`)).toHaveLength(1);
+    expect(unlisted(code)).toEqual([]);
     // The reader is a closed list: it refuses what it does not know.
     for (const action of ['alert(1)', 'go(location)', "go('a'+'b')", "L='fr';render(false)"]) {
       expect(() => read(action), action).toThrow();
@@ -237,15 +257,22 @@ describe('the published files', () => {
 
   it('should not publish internal notes', () => {
     const words =
-      /\b(?:docs|PR|issue|see|review) #\d|internal review|notForProduction|diboas-(?:docs|media|platform)|\/Users\/|\/private\/(?:tmp|var)|\bPoC\b|founder|\bP2\d\b|\bDR-20\d\d|\bauditor|\bClaude\b|\bstep\d\.mjs/i;
+      /\b(?:docs|PR|issue|see|review) #\d|internal review|notForProduction|diboas-(?:docs|media|platform)|\/Users\/|\/private\/(?:tmp|var)|\bPoC\b|founder|\bP2\d\b|\bDR-20\d\d|\bauditor|\breviewer\b|\bbatch [A-Z]\b|\bClaude\b|\bstep\d\.mjs/i;
     // Register numbers look like exchange rates, so these are read outside the data lines only.
     const numbers =
-      /(?<![\d.])5\.\d{3,4}(?![\d%])|\b[CFU]-\d\d\b|#\d{3,4}\b(?![0-9a-f]*[;,"'}) ])|\bTODO\b|\bFIXME\b/;
+      /(?<![\d.])5\.\d{3,4}(?![\d%])|\b[CFU]-\d\d[a-z]?\b|#\d{3,4}\b(?![0-9a-f]*[;,"'}) ])|\bTODO\b|\bFIXME\b/;
     const found = (text: string) =>
       text
         .split('\n')
         .filter((line) => words.test(line) || (line.length < 50_000 && numbers.test(line)));
-    for (const note of ['from P26', 'founder said', 'docs #1', 'register 5.902', 'finding F-03']) {
+    for (const note of [
+      'from P26',
+      'founder said',
+      'docs #1',
+      'register 5.902',
+      'finding F-03',
+      'U-15a',
+    ]) {
       expect(found(`/* ${note} */`), note).toHaveLength(1);
     }
     expect(found(page)).toEqual([]);
@@ -285,5 +312,28 @@ describe('what the texts may say', () => {
       ['Price change in display currency', 'Return in display currency'],
       ['Price change in original currency', 'Return in original currency'],
     ]);
+  });
+
+  it('should sort by the figure alone, with a missing one last in both directions', () => {
+    const own = /const (byName22=[\s\S]*?),sort22=([^\n]+)\n/.exec(code);
+    const sort = runInNewContext(
+      `const L='en',idOf=()=>0,${own?.[1]};(${own?.[2].replace(/,?$/, '')})`
+    ) as (
+      rows: object[],
+      of: (x: { v: number | null }) => number | null,
+      down: boolean
+    ) => object[];
+    const rows = Object.entries({
+      e: null,
+      b: 0.1,
+      a: 0.1,
+      zero: 0,
+      minus: -0.2,
+      more: 0.10001,
+    }).map(([name, v]) => ({ name, v }));
+    const order = (down: boolean) =>
+      (sort(rows, (x) => x.v, down) as { name: string }[]).map((x) => x.name);
+    expect(order(true)).toEqual(['more', 'a', 'b', 'zero', 'minus', 'e']);
+    expect(order(false)).toEqual(['minus', 'zero', 'a', 'b', 'more', 'e']);
   });
 });
