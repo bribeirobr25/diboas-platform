@@ -25,6 +25,7 @@ import { decodeUnsubToken } from '@/lib/email/unsubscribeToken';
 import { fetchWithRetry } from '@/lib/utils/fetchWithRetry';
 import { CookieSettingsButton } from '@/components/CookieConsent/CookieSettingsButton';
 import styles from './EmailPreferences.module.css';
+import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
 type PageState = 'idle' | 'processing' | 'unsubscribed' | 'invalid' | 'error';
 type NoteState = 'ready' | 'removing' | 'removed' | 'nothing' | 'error';
@@ -115,10 +116,14 @@ export default function EmailPreferencesPage() {
         <>
           <h1 className={styles.title}>{t('heading')}</h1>
           <p className={styles.bodyText}>{t('description')}</p>
-          <button onClick={handleUnsubscribe} className={styles.primaryButton}>
+          <NeedsScripts className={styles.statusText} />
+          <button onClick={handleUnsubscribe} className={`needs-scripts ${styles.primaryButton}`}>
             {t('unsubscribeButton')}
           </button>
-          <button onClick={handleStaySubscribed} className={styles.secondaryButton}>
+          <button
+            onClick={handleStaySubscribed}
+            className={`needs-scripts ${styles.secondaryButton}`}
+          >
             {t('staySubscribedButton')}
           </button>
           {noteState === 'removed' || noteState === 'nothing' ? (
@@ -134,7 +139,7 @@ export default function EmailPreferencesPage() {
               ) : null}
               <button
                 onClick={handleRemoveNote}
-                className={styles.secondaryButton}
+                className={`needs-scripts ${styles.secondaryButton}`}
                 disabled={noteState === 'removing'}
                 aria-busy={noteState === 'removing'}
               >

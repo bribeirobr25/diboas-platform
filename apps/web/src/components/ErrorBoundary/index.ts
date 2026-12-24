@@ -6,4 +6,3 @@
 export { PageErrorBoundary } from './PageErrorBoundary';
 export { RouteGroupError } from './RouteGroupError';
 export type { RouteGroupErrorProps } from './RouteGroupError';
-export { RouteGroupLoading } from './RouteGroupLoading';

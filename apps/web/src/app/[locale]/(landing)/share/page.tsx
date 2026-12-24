@@ -3,7 +3,8 @@
  *
  * This page serves as a landing page for shared content with dynamic OG images.
  * When social platforms crawl the shared URL, they get personalized OG metadata.
- * Users who click through are redirected to the main landing page.
+ * Users who click through are redirected to the main landing page. The answer itself is 200, never a redirect: a social
+ * network that followed one would read the home page and lose the card (NO-SCRIPT-1).
  *
  * Usage:
  * - Waitlist: /share?type=waitlist&position=247&name=John
@@ -12,12 +13,15 @@
  * `type=calculator` link gets the default metadata, as the OG route gives it the default card.
  */
 
+import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { formatResultCurrency, isValidToolResultValue } from '@/app/api/og/share/ogUtils';
 import { SHAREABLE_TOOL_KEYS } from '@/app/api/og/share/ogTypes';
 import type { Metadata } from 'next';
 import { getSafeLocale, loadMessages } from '@diboas/i18n/server';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { LocaleLink } from '@/components/UI/LocaleLink';
+import styles from './share.module.css';
 
 type ShareParam = 'type' | 'position' | 'name' | 'years' | 'tool' | 'value' | 'currency' | 'tone';
 
@@ -225,15 +229,25 @@ export async function generateMetadata({
   };
 }
 
-/**
- * Share page component
- * Redirects to the main landing page after metadata is served
- */
+/** The card for the networks, and a way on for the reader: at once with scripts, after a second or by the link without. */
 export default async function SharePage({ params }: SharePageProps) {
-  const { locale } = await params;
+  const locale = getSafeLocale((await params).locale);
+  const { notFound } = (await loadMessages(locale, 'common')) as { notFound: { goHome: string } };
 
-  // Redirect to main landing page
-  // Note: The redirect happens after metadata generation,
-  // so social crawlers will still get the OG metadata
-  redirect(`/${locale}`);
+  return (
+    <Suspense
+      fallback={
+        <LocaleLink href="/" className={styles.home}>
+          {notFound.goHome}
+        </LocaleLink>
+      }
+    >
+      <ToHome locale={locale} />
+    </Suspense>
+  );
+}
+
+/** Sends the visitor on. Inside the page's `Suspense`, so the page has already been answered with 200 and its card. */
+async function ToHome({ locale }: { locale: string }) {
+  return redirect(`/${locale}`);
 }

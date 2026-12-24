@@ -20,18 +20,8 @@ import type { Metadata } from 'next';
 // separate platform task; keep this until then.)
 export const dynamic = 'force-dynamic';
 
-// 404 handling for unknown/announced slugs, audited on BOTH dev and
-// `next start` (2026-07-15), which behave differently:
-// - dev: dynamicParams=false + the allowlist below gives real router 404s.
-// - production: under force-dynamic, the segment still matches and Next 16
-//   STREAMS metadata, so both the page's and generateMetadata's notFound()
-//   resolve after the 200 shell has started. Result: correct 404 UI, no
-//   content leak, but HTTP 200 (a soft 404). KNOWN LIMITATION, accepted for
-//   now: announced slugs are linked nowhere, and the real-status fix is
-//   either a middleware slug allowlist (touches the CSP-critical middleware;
-//   founder decision) or the D-4 static-rendering rework, where
-//   dynamicParams=false binds. Both layers below stay: dev 404s today,
-//   correct behavior automatically when D-4 lands.
+// Unknown and announced slugs answer 404, in dev and in production (NO-SCRIPT-1 checks the production build). It was a
+// 200 while a `loading.tsx` stood above the pages: the spinner had been sent before `notFound()` was reached (5.1169).
 export const dynamicParams = false;
 
 export function generateStaticParams() {

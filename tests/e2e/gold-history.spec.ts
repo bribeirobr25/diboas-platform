@@ -30,7 +30,7 @@ const story = (page: Page) => page.locator(MODAL);
 const read = (page: Page) => page.locator('.cinema-object.is-current');
 const title = (page: Page) => page.locator('#gold-current-title');
 
-/** One page copy, held: arriving from another page briefly renders the body twice (register 5.1124). */
+/** One page copy, held. Pages no longer arrive twice (5.1124, NO-SCRIPT-1); kept as the wait for a ready page. */
 const settled = (page: Page) =>
   expect
     .poll(

@@ -24,6 +24,7 @@ import { WaitlistNoteFields } from '@/components/WaitingList/WaitlistNoteFields'
 import { POSITION_STORAGE_KEYS } from '@/lib/waitingList/constants';
 import { analyticsService } from '@/lib/analytics';
 import styles from './MoneyJobsCalculator.module.css';
+import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
 interface MoneyJobsGateProps {
   /** Fires when the plan unlocks (fresh signup, ALREADY_REGISTERED, or a
@@ -116,7 +117,12 @@ export function MoneyJobsGate({ onUnlocked, unlocked }: MoneyJobsGateProps) {
         <li>{t('bullets.runway')}</li>
         <li>{t('bullets.nextSteps')}</li>
       </ul>
-      <form className={styles.gateForm} onSubmit={handleSubmit} noValidate>
+      <form
+        method="post"
+        className={`needs-scripts ${styles.gateForm}`}
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <input
           type="email"
           name="email"
@@ -146,6 +152,7 @@ export function MoneyJobsGate({ onUnlocked, unlocked }: MoneyJobsGateProps) {
           {isLoading ? t('ctaLoading') : t('cta')}
         </button>
       </form>
+      <NeedsScripts className={styles.gateFinePrint} />
       <p className={styles.gateFinePrint}>{t('finePrint')}</p>
     </section>
   );

@@ -242,6 +242,7 @@
     "shareVia": "Share via:",
     "download": "Download"
   },
+  "needsScripts": "This part needs JavaScript. You can switch it on in your browser's settings.",
   "notFound": {
     "title": "Page Not Found",
     "message": "Sorry, we couldn't find the page you're looking for.",

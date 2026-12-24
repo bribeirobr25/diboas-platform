@@ -1,0 +1,8 @@
+/* Seen for a moment, or without scripts until the page moves on: below the fixed header. */
+.home {
+  display: block;
+  padding: var(--layout-nav-clearance) var(--spacing-lg) var(--spacing-3xl);
+  text-align: center;
+  text-decoration: underline;
+  color: var(--text-brand-accessible);
+}

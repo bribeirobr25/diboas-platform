@@ -242,6 +242,7 @@
     "shareVia": "Compartilhar via:",
     "download": "Baixar"
   },
+  "needsScripts": "Esta parte precisa de JavaScript. Você pode ativá-lo nas configurações do seu navegador.",
   "notFound": {
     "title": "Página não encontrada",
     "message": "Desculpe, não conseguimos encontrar a página que você está procurando.",

@@ -1409,13 +1409,25 @@ a:focus-visible {
   transition-delay: calc(6 * var(--stagger-step, 80ms));
 }
 
-/* No hidden flash for reduced-motion / no-JS users — force the final state. */
-@media (prefers-reduced-motion: reduce) {
+/* No hidden flash for reduced motion, and never hidden without scripts: force the final state. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .scroll-reveal-base,
   .scroll-reveal-stagger > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* What only scripts can use or take away: a form (`NeedsScripts` speaks in its place), a veil over a loading photo. */
+@media (scripting: none) {
+  .needs-scripts {
+    display: none !important;
+  }
+
+  /* It turns solid by script: without, it stays on the hero it was made for instead of white on white below it. */
+  .minimal-navigation-bar.nav-transparent {
+    position: absolute;
   }
 }
 

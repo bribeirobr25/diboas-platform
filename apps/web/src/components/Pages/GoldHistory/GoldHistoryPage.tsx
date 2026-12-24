@@ -18,6 +18,7 @@ import {
   goldReviewedAt,
 } from '@/lib/gold-history/data';
 import { currentStoryButton, HISTORY_ID } from '../BtcHistory/dom';
+import { useStoryTitle } from '../BtcHistory/useStoryTitle';
 import { useTimelineHistory } from '../BtcHistory/useTimelineHistory';
 import { GoldArchiveDialog, NO_FILTERS, type GoldFilters } from './GoldArchiveDialog';
 import { GoldPicture } from './GoldPicture';
@@ -25,20 +26,6 @@ import { GoldRuler } from './GoldRuler';
 import { GoldStoryDialog } from './GoldStoryDialog';
 import { useGoldText } from './useGoldText';
 import styles from './GoldHistory.module.css';
-
-/** While a story is open the browser tab shows its title; the page's own title comes back afterwards. */
-function useStoryTitle(title: string | null) {
-  useEffect(() => {
-    if (title === null) return;
-    const base = document.title;
-    const shown = `${title} | diBoaS`;
-    document.title = shown;
-    return () => {
-      // After a client navigation the next page owns the title.
-      if (document.title === shown) document.title = base;
-    };
-  }, [title]);
-}
 
 /** Bring the current story back into view, unless its button already is, or the reader has just arrived at the top. */
 function showCurrentStory() {

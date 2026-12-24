@@ -436,7 +436,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 ## Error Handling Patterns
 
 - Error boundaries: 4 layers — Root (`global-error.tsx`) > App (`error.tsx`) > Locale (`[locale]/error.tsx`) > Route group (`(landing)/error.tsx`) + per-section (`SectionErrorBoundary`)
-- Loading states: `loading.tsx` in every route group for Suspense
+- Loading states: a `Suspense` with its own fallback around a part that waits for something slow, never around a page's main text; in the website no `loading.tsx` above pages (`NO-SCRIPT-1`: the text must be readable without scripts). The Practice app keeps its loading screens
 - API calls: use `fetchWithRetry` for user-facing operations (2 retries, exponential backoff)
 - Third-party scripts: always dynamic `import()` with fallback (never static import for analytics)
 - Global error handlers: single coordinator pattern — MonitoringService registers, delegates to ErrorReportingService
