@@ -56,14 +56,14 @@ for (const locale of LOCALES) {
     await page.goto('/robots.txt');
     for (const { image } of [...pictures, { image: '/api/og/default' }]) {
       // The first and last column with ink between the mark and the coloured line.
-      const [left, right, above] = await page.evaluate(async (address) => {
+      const [left, right, above, letters] = await page.evaluate(async (address) => {
         const bitmap = await createImageBitmap(await (await fetch(address)).blob());
         const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
         context.drawImage(bitmap, 0, 0);
         const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
         const dark = (x: number, y: number) => data[(y * width + x) * 4] < 90;
         const mark = Array.from({ length: height }, (_, y) => dark(width / 2, y)).indexOf(true);
-        let [first, last] = [width, -1];
+        let [first, last, ink] = [width, -1, 0];
         for (let y = mark + 124; y < height - 90; y++)
           for (let x = 0; x < width; x++) {
             // The coloured line, 96 wide in the middle, is no part of the title.
@@ -71,9 +71,11 @@ for (const locale of LOCALES) {
             if (!dark(x, y) || Math.max(data[at + 1], data[at + 2]) > 90) continue;
             first = Math.min(first, x);
             last = Math.max(last, x);
+            ink++;
           }
-        return [first, width - 1 - last, mark];
+        return [first, width - 1 - last, mark, ink];
       }, image);
+      expect.soft(letters, `${image}: the title can be read`).toBeGreaterThan(3000);
       expect.soft(Math.min(left, right), `${image}: free at the sides`).toBeGreaterThanOrEqual(50);
       // All stands in the middle of the height: with less above, the end reaches the address below.
       expect.soft(above, `${image}: free above and below`).toBeGreaterThanOrEqual(100);
@@ -94,9 +96,10 @@ test('should draw a different picture for every page and for every language', as
     return createHash('sha256').update(picture).digest('hex');
   };
   const german = entries.filter(({ path }) => /^\/de(\/|$)/.test(path)).map(({ image }) => image);
-  const drawn: string[] = [];
+  // The plain picture counts too: a title that is not found prints only "diBoaS", with status 200.
+  const drawn = [await draw('/api/og/default')];
   for (const address of german) drawn.push(await draw(address));
-  expect(new Set(drawn).size).toBe(german.length);
+  expect(new Set(drawn).size).toBe(german.length + 1);
 
   const talk = '/api/og/learn-ten-percent';
   const languages = await Promise.all(LOCALES.map((l) => draw(`${talk}?locale=${l}`)));

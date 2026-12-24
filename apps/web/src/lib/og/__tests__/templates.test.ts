@@ -263,9 +263,16 @@ describe('the pictures', () => {
   it('should be open to every search engine and network that robots.txt speaks to', () => {
     const groups = readFileSync(path.resolve(__dirname, '../../../../public/robots.txt'), 'utf8')
       .split(/^User-agent: /m)
-      .filter((g) => g.includes('Disallow: /api/'));
-    expect(groups).toHaveLength(3);
-    // First, because some robots obey the first line that fits.
-    for (const g of groups) expect(g).toContain('\nAllow: /api/og/\nDisallow: /api/\n');
+      .slice(1);
+    expect(groups.length).toBeGreaterThanOrEqual(3);
+    for (const group of groups) {
+      const rules = [...group.matchAll(/^(Allow|Disallow): (\/\S*)/gm)].filter(([, , start]) =>
+        '/api/og/learn?locale=de'.startsWith(start)
+      );
+      // Most robots obey the longest rule that fits, some the first: both must find the picture open.
+      const [longest] = [...rules].sort((a, b) => b[2].length - a[2].length);
+      expect(rules[0]?.[1], group).toBe('Allow');
+      expect(longest?.[1], group).toBe('Allow');
+    }
   });
 });

@@ -65,6 +65,8 @@ export default defineConfig({
   // tests doesn't pay the start-up cost every time.
   webServer: {
     command: 'pnpm --filter web start',
+    // sharePicture.spec.ts draws every share picture, more than the 100 a minute one visitor may ask for.
+    env: { RATE_LIMIT_LENIENT_LIMIT: '2000' },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
