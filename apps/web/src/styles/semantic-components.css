@@ -12,8 +12,10 @@
 /* Skip Link - Visible on focus for keyboard navigation */
 .skip-link {
   position: absolute;
-  top: calc(var(--spacing-4xl) * -1);
+  top: 0;
   left: 0;
+  /* Moved by its own height: no edge of it shows at any text size. */
+  transform: translateY(-100%);
   padding: var(--spacing-sm) var(--spacing-lg);
   /* W2 (audit/2026-05-08): theme-status-info is #3b82f6 (blue-500), giving
    * white text only 3.68:1 — fails WCAG AA for normal text (4.5:1). The
@@ -26,11 +28,11 @@
   border-radius: 0 0 var(--radius-md) 0;
   z-index: var(--z-index-dropdown);
   font-weight: var(--font-weight-semibold);
-  transition: top var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
 
 .skip-link:focus {
-  top: 0;
+  transform: none;
   outline: var(--radius-sm) solid var(--theme-status-info);
   outline-offset: var(--radius-sm);
 }
@@ -90,11 +92,11 @@ a:focus-visible {
   @apply min-h-screen bg-gray-50;
 }
 
-/* Offset anchor-scroll targets by the fixed nav height (h-20 = 80px) + breathing room
+/* Offset anchor-scroll targets by the fixed nav height + breathing room
    so scrollIntoView / hash navigation doesn't hide content behind the bar.
    Uses descendant selector (not >) because section IDs are nested inside ScrollReveal wrappers. */
 .main-page-wrapper [id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-md));
 }
 
 .main-content {
@@ -1232,7 +1234,8 @@ a:focus-visible {
 }
 
 .minimal-navigation-content {
-  @apply flex items-center justify-between h-20;
+  @apply flex items-center justify-between;
+  height: var(--nav-height);
   max-width: 100%;
 }
 
@@ -1243,7 +1246,7 @@ a:focus-visible {
 
 /* Landing Page Navigation Links */
 .minimal-nav-links {
-  @apply hidden md:flex items-center gap-1;
+  @apply hidden items-center gap-1;
 }
 
 .minimal-nav-link {
@@ -1262,7 +1265,7 @@ a:focus-visible {
 
 /* Mobile CTA — centered between logo and hamburger on mobile */
 .minimal-nav-mobile-center {
-  @apply flex md:hidden items-center justify-center;
+  @apply flex items-center justify-center;
   flex: 1;
   min-width: 0;
   margin-inline: var(--spacing-xs);
@@ -1276,13 +1279,13 @@ a:focus-visible {
 
 /* Language Switcher — visible in nav bar on desktop only, after CTA */
 .minimal-nav-lang-desktop {
-  @apply hidden md:block;
+  @apply hidden;
   margin-left: var(--spacing-lg);
 }
 
 /* Desktop CTA link — visible on desktop only */
 .minimal-nav-cta-desktop {
-  @apply hidden md:inline-flex;
+  @apply hidden;
   margin-left: var(--spacing-lg);
 }
 
@@ -1301,14 +1304,23 @@ a:focus-visible {
   font-size: var(--font-size-sm);
 }
 
-/* Mobile Hamburger Button */
+/* Mobile Hamburger Button. Sized in px like its icon: with large text the room goes to the App label. */
 .minimal-nav-hamburger {
-  @apply flex md:hidden items-center justify-center w-12 h-12 ml-2 rounded-lg text-slate-600 hover:text-teal-600 hover:bg-slate-50 transition-colors;
+  width: var(--spacing-5xl);
+  height: var(--spacing-5xl);
+  margin-left: var(--spacing-sm);
+  @apply flex items-center justify-center rounded-lg text-slate-600 hover:text-teal-600 hover:bg-slate-50 transition-colors;
 }
 
 /* Mobile Menu Dropdown */
 .minimal-nav-mobile-menu {
-  @apply md:hidden absolute top-20 left-0 right-0 border-t border-slate-100 shadow-lg;
+  @apply absolute left-0 right-0 border-t border-slate-100 shadow-lg;
+  top: var(--nav-height);
+  /* Never taller than the window under the header: the last links are scrolled to. */
+  max-height: calc(100vh - var(--nav-height));
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--color-gray-50);
   animation: slideDown var(--animation-duration-fast) ease-out;
 }
@@ -1355,6 +1367,36 @@ a:focus-visible {
   padding: var(--spacing-xl);
   display: flex;
   justify-content: center;
+}
+
+/* The links in a row need 1024px at the usual text size, and more with larger text: the width is in
+   rem, so the menu button takes over in time. */
+@media (min-width: 64rem) {
+  .minimal-nav-links {
+    display: flex;
+  }
+
+  .minimal-nav-lang-desktop {
+    display: block;
+  }
+
+  .minimal-nav-cta-desktop {
+    display: inline-flex;
+  }
+
+  .minimal-nav-mobile-center,
+  .minimal-nav-hamburger,
+  .minimal-nav-mobile-menu {
+    display: none;
+  }
+}
+
+/* A very low window (400% zoom, a phone held sideways): the header scrolls away with the page instead
+   of covering a third of it. In px on purpose: a rem limit would also free it for large text. */
+@media (max-height: 480px) {
+  .minimal-navigation-bar {
+    position: absolute;
+  }
 }
 
 /* =================================================================== */
@@ -1409,8 +1451,8 @@ a:focus-visible {
   transition-delay: calc(6 * var(--stagger-step, 80ms));
 }
 
-/* No hidden flash for reduced motion, and never hidden without scripts: force the final state. */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+/* No hidden flash for reduced motion, and never hidden without scripts or on paper: force the final state. */
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
   .scroll-reveal-base,
   .scroll-reveal-stagger > * {
     opacity: 1 !important;
@@ -1777,5 +1819,31 @@ a:focus-visible {
   .u-icon-nudge:hover svg,
   .u-icon-nudge:focus-visible svg {
     transform: none;
+  }
+}
+
+/* =================================================================== */
+/* PRINT */
+/* =================================================================== */
+
+/* A fixed element is printed on every sheet, over the text. The header stands once above it, with the
+   dark logo on white and without its controls. The cookie bar hides itself (CookieConsent.module.css). */
+@media print {
+  .minimal-navigation-bar.minimal-navigation-bar {
+    position: static;
+    background: var(--color-white);
+    box-shadow: none;
+  }
+
+  .minimal-navigation-bar.minimal-navigation-bar .brand-wordmark-img--onlight {
+    display: block;
+  }
+
+  .minimal-navigation-bar.minimal-navigation-bar .brand-wordmark-img--ondark,
+  .minimal-nav-links,
+  .minimal-nav-mobile-center,
+  .minimal-nav-actions,
+  .minimal-nav-mobile-menu {
+    display: none;
   }
 }

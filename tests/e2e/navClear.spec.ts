@@ -1,0 +1,223 @@
+/**
+ * NAV-CLEAR-1 (registers 5.1169 points 2 to 4, 5.1067): the header and the cookie bar never hide text, with large text,
+ * in a low window or on paper. Read from the rendered page: two style files of equal weight decide by their order.
+ */
+import { chromium, expect, test, type Page } from '@playwright/test';
+
+const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
+
+const sitemapPaths = async (page: Page, locale: string) => {
+  const xml = await (await page.request.get('/sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>https:\/\/diboas\.com([^<]*)<\/loc>/g)].map(([, p]) => p);
+  return [...new Set(paths)].filter((p) => p === `/${locale}` || p.startsWith(`/${locale}/`));
+};
+
+const measure = (page: Page) =>
+  page.evaluate(() => {
+    const nav = document.querySelector('.minimal-navigation-bar')!;
+    const header = nav.getBoundingClientRect();
+    const main = document.querySelector('#main-content')!;
+    const shown = (el: Element) =>
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    // The first line of text of the page, by its line box: a font's own box is taller than its letters.
+    let first = Infinity;
+    for (const el of main.querySelectorAll('*')) {
+      if (el.closest('footer, script, style, .sr-only') || !shown(el)) continue;
+      for (const node of el.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue!.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const box = range.getClientRects()[0];
+        if (!box || box.height < 3) continue;
+        const line = parseFloat(getComputedStyle(el).lineHeight) || box.height;
+        first = Math.min(first, box.top + (box.height - line) / 2);
+      }
+    }
+    const targets = [...document.querySelectorAll('main a[href^="#"]')]
+      .map((a) => document.getElementById(decodeURIComponent(a.getAttribute('href')!.slice(1))))
+      .filter((el) => el !== null);
+    const logo = nav.querySelector('.brand-logo')!.getBoundingClientRect();
+    return {
+      logoFree: [...nav.querySelectorAll('a:not(.brand-logo), button')]
+        .filter(shown)
+        .every((el) => el.getBoundingClientRect().left >= logo.right + 8),
+      position: getComputedStyle(nav).position,
+      height: header.height,
+      first: Math.round(first),
+      wide: [...nav.querySelectorAll('*')]
+        .filter((el) => shown(el) && el.getBoundingClientRect().right > window.innerWidth + 1)
+        .map((el) => el.className),
+      skipLink: document.querySelector('.skip-link')!.getBoundingClientRect().bottom,
+      hiddenTargets: targets
+        .filter((el) => parseFloat(getComputedStyle(el).scrollMarginTop) < header.height)
+        .map((el) => el.id),
+      targets: targets.length,
+    };
+  });
+
+for (const size of [16, 24, 32]) {
+  test(`should start every page and every jump below the header with text at ${size}`, async ({
+    baseURL,
+  }) => {
+    test.setTimeout(300_000);
+    // The reader's own text size: a browser setting, which only a browser of its own can carry.
+    const browser = await chromium.launch({ args: [`--blink-settings=defaultFontSize=${size}`] });
+    let targets = 0;
+    for (const width of [1280, 375]) {
+      const page = await browser.newPage({
+        baseURL,
+        viewport: { width, height: 1000 },
+        reducedMotion: 'reduce',
+      });
+      const paths = await sitemapPaths(page, 'de');
+      expect(paths.length).toBeGreaterThanOrEqual(35);
+      for (const path of [...paths, '/de/delete-confirm', '/de/email-preferences']) {
+        const where = `${path} at ${width}`;
+        await page.goto(path, { waitUntil: 'load' });
+        // The setting works (control), and the header grows with it.
+        expect((await measure(page)).height, where).toBe(5 * size);
+        await expect.soft
+          .poll(
+            async () => {
+              const { height, first, skipLink, targets: _, ...rest } = await measure(page);
+              return { ...rest, covered: first < height - 2, edge: skipLink > 0 };
+            },
+            { message: where, timeout: 2000 }
+          )
+          .toEqual({
+            position: 'fixed',
+            logoFree: true,
+            covered: false,
+            wide: [],
+            edge: false,
+            hiddenTargets: [],
+          });
+        targets += (await measure(page)).targets;
+      }
+      // A real jump, not only its number.
+      await page.goto('/de/legal/terms', { waitUntil: 'load' });
+      const last = page.locator('main a[href^="#"]:not([href="#top"])').last();
+      const id = (await last.getAttribute('href'))!.slice(1);
+      await last.click();
+      await expect
+        .poll(() =>
+          page.evaluate((to) => document.getElementById(to)!.getBoundingClientRect().top, id)
+        )
+        .toBeGreaterThanOrEqual(5 * size);
+      await page.close();
+    }
+    await browser.close();
+    expect(targets).toBeGreaterThan(50);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`should leave half of a low window free and reach every menu link in ${locale}`, async ({
+    page,
+  }) => {
+    for (const [width, height] of [
+      [320, 256],
+      [667, 330],
+      [375, 553],
+    ]) {
+      const where = `${width} × ${height}`;
+      await page.context().clearCookies();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${locale}/learn`, { waitUntil: 'load' });
+      await page.evaluate(() => window.localStorage.clear());
+      await page.reload({ waitUntil: 'load' });
+      const bar = page.getByRole('dialog');
+      const buttons = bar.getByRole('button');
+      await expect(buttons, where).toHaveCount(2);
+      await expect
+        .poll(async () => (await bar.boundingBox())!.y + (await bar.boundingBox())!.height, where)
+        .toBeCloseTo(height, 0);
+      expect((await bar.boundingBox())!.height, where).toBeLessThanOrEqual(height / 2 + 0.5);
+      const [decline, accept] = [
+        (await buttons.nth(0).boundingBox())!,
+        (await buttons.nth(1).boundingBox())!,
+      ];
+      expect(decline.y, where).toBe(accept.y);
+      expect(decline.height, where).toBe(accept.height);
+      expect(Math.abs(decline.width - accept.width), where).toBeLessThan(8);
+      expect(accept.height, where).toBeGreaterThanOrEqual(44);
+      expect(accept.y + accept.height, where).toBeLessThanOrEqual(height);
+      // Its text scrolls: both links can be brought into view.
+      for (const link of await bar.getByRole('link').all()) {
+        await link.scrollIntoViewIfNeeded();
+        await link.click({ trial: true });
+      }
+      await buttons.nth(0).click();
+      await expect(bar, where).toHaveCount(0);
+
+      await page.locator('.minimal-nav-hamburger').click();
+      const menu = page.locator('#mobile-menu');
+      expect((await menu.boundingBox())!.y, where).toBeCloseTo(80, 0);
+      expect((await menu.boundingBox())!.height, where).toBeLessThanOrEqual(height - 79.5);
+      // Five pages and four languages; the language buttons arrive a moment later.
+      const controls = menu.locator('a, button');
+      await expect(controls, where).toHaveCount(9);
+      for (const control of await controls.all()) await control.click({ trial: true });
+      await expect(page.locator('.minimal-navigation-bar'), where).toHaveCSS(
+        'position',
+        height <= 480 ? 'absolute' : 'fixed'
+      );
+    }
+  });
+}
+
+test('should print every page without a fixed bar over its text and with nothing faded out', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  for (const path of await sitemapPaths(page, 'de')) {
+    await page.emulateMedia({ media: 'screen' });
+    await page.goto(path, { waitUntil: 'load' });
+    // The cookie bar comes after a moment; it is the same on every page, so one wait is enough.
+    if (path === '/de') await expect(page.getByRole('dialog')).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    await expect.soft
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const all = [...document.body.querySelectorAll('*')].filter((el) =>
+              el.checkVisibility()
+            );
+            // The name of the object in Bitcoin History's film: shown by the film, and only there.
+            const NEVER_SHOWN = '.cinema-object-label';
+            const folded = (el: Element) =>
+              getComputedStyle(el).overflow === 'hidden' &&
+              [...el.children].some((child) => child.scrollHeight > child.clientHeight + 1);
+            const nav = document.querySelector('.minimal-navigation-bar')!;
+            const logo = [...nav.querySelectorAll('img')].filter((img) => img.checkVisibility());
+            return {
+              fixed: all
+                .filter((el) => /fixed|sticky/.test(getComputedStyle(el).position))
+                .map((el) => el.className),
+              faded: all
+                // Closed cards and table rows stay closed on paper: folded to nothing, with their content cut off.
+                .filter((el) => el.textContent!.trim() && !folded(el) && !el.matches(NEVER_SHOWN))
+                .filter((el) => getComputedStyle(el).opacity === '0')
+                .map((el) => el.className),
+              logo: logo.map((img) => img.src.split('/').at(-1)),
+              controls: [...nav.querySelectorAll('a, button')].filter((el) => el.checkVisibility())
+                .length,
+              ground: getComputedStyle(nav).backgroundColor,
+              above:
+                nav.getBoundingClientRect().bottom <=
+                document.querySelector('#main-content')!.getBoundingClientRect().top,
+            };
+          }),
+        { message: path, timeout: 2000 }
+      )
+      .toEqual({
+        fixed: [],
+        faded: [],
+        logo: ['logo-wordmark-onlight.webp'],
+        controls: 1,
+        ground: 'rgb(255, 255, 255)',
+        above: true,
+      });
+  }
+});

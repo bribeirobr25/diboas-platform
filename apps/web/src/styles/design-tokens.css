@@ -546,10 +546,10 @@
      ================================ */
 
   /* Navigation CTA Dimensions - Compact for navigation bar */
-  /* P-1 (talk-page polish, 2026-07-16): the fixed .minimal-navigation-bar is
-     h-20 = 80px; content that starts at the top of the page must clear it.
-     Keep in sync with .minimal-navigation-content in semantic-components.css. */
-  --nav-height: 80px;
+  /* The one height of the fixed header: the bar itself, the phone menu under it, the room pages
+     leave for it and the place a link lands all read this token. In rem because the header grows
+     with the reader's text size (80px at the usual 16). Guard: NAV-CLEAR-1. */
+  --nav-height: 5rem;
   --nav-cta-min-width-desktop: 140px;
   --nav-cta-min-width-tablet: 140px;
   --nav-cta-min-width-mobile: 130px;
@@ -1488,12 +1488,11 @@
   --spacing-7xl: 80px;
   --spacing-8xl: 96px;
 
-  /* Fixed-nav clearance — MinimalNavigation is 80px tall (h-20). The shared
+  /* Fixed-nav clearance: the header's height plus breathing room. The shared
      (landing) layout applies .main-content-landing (padding-top: 0) so full-bleed
      cinematic heroes sit behind the transparent nav; light-hero content pages
-     (tools, legal) use this token on their top element to clear the nav
-     plus breathing room instead. */
-  --layout-nav-clearance: calc(var(--spacing-7xl) + var(--spacing-3xl)); /* 112px */
+     (tools, delete-confirm, email-preferences) use this token on their top element. */
+  --layout-nav-clearance: calc(var(--nav-height) + var(--spacing-3xl)); /* 112px */
 
   /* Semantic Spacing Tokens */
   --card-padding-desktop: 64px;

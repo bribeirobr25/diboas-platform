@@ -5,7 +5,7 @@
 
 .container {
   max-width: 480px;
-  margin: var(--spacing-8xl) auto var(--spacing-7xl);
+  margin: var(--layout-nav-clearance) auto var(--spacing-7xl);
   padding: 0 var(--spacing-2xl);
   text-align: center;
 }

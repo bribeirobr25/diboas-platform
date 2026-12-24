@@ -9,24 +9,24 @@
    HERO SECTION - BASE STYLES
    ================================ */
 
-.hero {
+/* The class is doubled on purpose: SectionContainer sets a padding of its own with the same weight,
+   and which file comes last is the bundler's choice. It won, and the title lay under the header (5.1067). */
+.hero.hero {
   background: linear-gradient(to bottom, var(--color-slate-900), var(--color-slate-800));
-  /* Compensate for fixed navigation height (60px mobile, 80px desktop)
-     plus standard section padding for visual breathing room */
-  padding-top: calc(var(--spacing-custom-60) + var(--padding-section-mobile-y));
+  padding-top: calc(var(--nav-height) + var(--padding-section-mobile-y));
   padding-bottom: var(--padding-section-mobile-y);
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-top: calc(var(--spacing-7xl) + var(--padding-section-tablet-y));
+  .hero.hero {
+    padding-top: calc(var(--nav-height) + var(--padding-section-tablet-y));
     padding-bottom: var(--padding-section-tablet-y);
   }
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    padding-top: calc(var(--spacing-7xl) + var(--padding-section-desktop-y));
+  .hero.hero {
+    padding-top: calc(var(--nav-height) + var(--padding-section-desktop-y));
     padding-bottom: var(--padding-section-desktop-y);
   }
 }
