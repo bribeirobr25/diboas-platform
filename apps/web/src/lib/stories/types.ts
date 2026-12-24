@@ -9,7 +9,8 @@ export interface StorySource {
 }
 
 /** Each has its own component in `StoryArticle/figures`. */
-export type StoryFigureId = 'three-changes' | 'growing-balance';
+export type StoryFigureId =
+  'three-changes' | 'growing-balance' | 'changing-value' | 'fixed-interest';
 
 export type StoryBlock =
   | {
@@ -19,6 +20,8 @@ export type StoryBlock =
       figure?: { id: StoryFigureId; after: number };
       /** A small note below the section's text (`sections.<id>.note`). */
       note?: true;
+      /** The paragraphs are closed until the reader opens `sections.<id>.summary`. The heading stays. */
+      folded?: true;
     }
   | { kind: 'figure'; id: StoryFigureId }
   | { kind: 'nextStep' }

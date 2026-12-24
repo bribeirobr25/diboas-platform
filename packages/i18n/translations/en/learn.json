@@ -112,7 +112,7 @@
     },
     "history": {
       "title": "Stories through time",
-      "intro": "Explore real events and what they changed. Historical records are different from forecasts."
+      "intro": "Explore real events and what they changed, plus a conversation with invented numbers. Neither is a forecast."
     },
     "reading": {
       "contents": "In this conversation",
@@ -157,6 +157,12 @@
       "kicker": "Story · 4 min read",
       "title": "A gift designed to outlive its giver",
       "body": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?",
+      "cta": "Read the story"
+    },
+    "growth-is-not-a-straight-line": {
+      "kicker": "Everyday conversation · 4 min read",
+      "title": "Growth is not a straight line",
+      "body": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
       "cta": "Read the story"
     }
   }

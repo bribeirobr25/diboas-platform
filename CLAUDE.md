@@ -102,6 +102,7 @@ apps/web/src/app/
         monetary-reforms/  # "When countries change their money" — the first Learn story on the shared article page
                            #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
         franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page
+        growth-is-not-a-straight-line/  # "Growth is not a straight line" — the third; undated, invented numbers
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy

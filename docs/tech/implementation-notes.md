@@ -1448,8 +1448,11 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   text by grid, never by `order`. Its real width, height and checksum are in the registry with the holder's page, credit
   and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its
   description takes its place, also when the error came before React listened.
-- **A figure with numbers is a table** (`GrowingBalance`), fixed column shares, no colour or curve that could look like a
-  promise. The test calculates the numbers again in each language.
+- **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
+  words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
+  could look like a promise. The test calculates the numbers again in each language.
+- **A folded section** (`folded`) keeps its heading visible and its paragraphs in a native `<details>`. The browser opens
+  it when a source leads back into it (Chromium in CI; WebKit and Firefox checked by hand), so it needs no script. It is printed open.
 - Story reading is not measured, as on the gold and Bitcoin pages.
 - Gates STORY-INVARIANTS-1 and STORY-JOURNEY-1.
 

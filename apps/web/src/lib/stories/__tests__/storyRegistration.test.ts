@@ -30,6 +30,10 @@ const ELSEWHERE: Record<StoryId, [string, string]> = {
     "Benjamin Franklin's two-hundred-year plan",
     "Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources",
   ],
+  'growth-is-not-a-straight-line': [
+    'Down 20%, up 20%. Back to the start?',
+    'Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources',
+  ],
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(

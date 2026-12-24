@@ -52,7 +52,8 @@ export type OGPageType =
   | 'learn-gold-history'
   // Learn stories (docs #387)
   | 'learn-monetary-reforms'
-  | 'learn-franklin-compound-interest';
+  | 'learn-franklin-compound-interest'
+  | 'learn-growth-is-not-a-straight-line';
 
 interface OGTemplateConfig {
   title: string;
@@ -241,6 +242,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
     badge: 'Learn',
     theme: 'teal',
   },
+  'learn-growth-is-not-a-straight-line': {
+    title: 'Growth is not a straight line',
+    subtitle: 'Down 20%, up 20%. Back to the start?',
+    badge: 'Learn',
+    theme: 'teal',
+  },
 };
 
 // Warm editorial brand palette (2026-07-13, F-BRAND / G-3). OG images render
@@ -412,5 +419,6 @@ export function isValidPageType(page: string): page is OGPageType {
     'learn-gold-history',
     'learn-monetary-reforms',
     'learn-franklin-compound-interest',
+    'learn-growth-is-not-a-straight-line',
   ].includes(page);
 }

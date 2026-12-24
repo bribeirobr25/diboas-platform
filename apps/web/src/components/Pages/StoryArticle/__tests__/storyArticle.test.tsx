@@ -245,4 +245,85 @@ describe('Learn story article', () => {
       'An engraving of Benjamin Franklin seated'
     );
   });
+
+  it('should tell the growth conversation in the approved order, its detail closed at first', () => {
+    const page = show('growth-is-not-a-straight-line', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Everyday conversation',
+      'Growth is not a straight line',
+      'a family trip',
+      'Back to the start?',
+      'an increase of 25%',
+      'Same percentages, different starting amounts',
+      'an invented two-year example',
+      'And what about interest?',
+      'If the terms are fulfilled',
+      'An agreed rate, with interest left in the account',
+      'That is compound interest',
+      'Simplified examples only',
+      'the date of your goal',
+      'A little more detail',
+      'How contributions, payments',
+      'Two people can put in',
+      'back to everyday life',
+      'Educational conversation only',
+      'Keep exploring',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const folded = page.querySelectorAll('details');
+    expect(folded).toHaveLength(1);
+    expect(folded[0].open).toBe(false);
+    expect(folded[0].querySelectorAll('p')).toHaveLength(2);
+    expect(folded[0].closest('section')?.querySelector('h2')?.closest('details')).toBeNull();
+  });
+
+  it('should show both diagrams as lists whose bars have the height of their number', () => {
+    show('growth-is-not-a-straight-line', 'de');
+    const [changing, fixed] = screen.getAllByRole('figure');
+    const words = (figure: HTMLElement) =>
+      within(figure)
+        .getAllByRole('listitem')
+        .map((li) => [...li.querySelectorAll('span, strong')].map((e) => e.textContent));
+    expect(words(changing)).toEqual([
+      ['Anfang', '100', ''],
+      ['Jahr 1', '80', '−20%'],
+      ['Jahr 2', '96', '+20%'],
+    ]);
+    expect(words(fixed)).toEqual([
+      ['Anfang', '100', ''],
+      ['Jahr 1', '105', '+5%'],
+      ['Jahr 2', '110,25', '+5%'],
+    ]);
+    for (const [figure, values] of [
+      [changing, [100, 80, 96]],
+      [fixed, [100, 105, 110.25]],
+    ] as const) {
+      // Safari drops a list without markers unless the role is written.
+      expect(figure.querySelector('ol')?.getAttribute('role')).toBe('list');
+      const bars = [...figure.querySelectorAll('rect')];
+      expect(bars.map((b) => Number(b.getAttribute('height')))).toEqual(values);
+      for (const b of bars) {
+        // One scale from zero to 120 for both, standing on the ground line.
+        expect(Number(b.getAttribute('y')) + Number(b.getAttribute('height'))).toBe(120);
+        expect(b.closest('svg')?.getAttribute('viewBox')).toBe('0 0 100 120');
+        expect(b.closest('svg')?.getAttribute('aria-hidden')).toBe('true');
+      }
+      for (const l of figure.querySelectorAll('line'))
+        expect([l.getAttribute('y1'), l.getAttribute('y2')]).toEqual(['20', '20']);
+    }
+  });
+
+  it('should open the talk, the Franklin story and the history tool; Franklin leads back here', () => {
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    show('growth-is-not-a-straight-line', 'en');
+    expect(href('How money can grow')).toBe('/learn/compound-interest');
+    expect(href('A gift designed to outlive its giver')).toBe('/learn/franklin-compound-interest');
+    expect(href('asset history calculator')).toBe('/tools/asset-history');
+    cleanup();
+    show('franklin-compound-interest', 'en');
+    expect(href('Growth is not a straight line')).toBe('/learn/growth-is-not-a-straight-line');
+  });
 });

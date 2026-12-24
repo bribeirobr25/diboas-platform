@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Curious about the arithmetic?",
-      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money."
+      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money. When the change is not fixed, the value can also fall: <growth>Growth is not a straight line</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: official record of Franklin's gift (Executive Order 294, 1990)",
@@ -201,6 +201,109 @@
       "compounding": "Investor.gov: what is compound interest?",
       "unpaid-interest": "US consumer protection office (CFPB): when unpaid interest is added to a loan",
       "exhibition": "Library of Congress exhibition: Philadelphia accepts the legacy from Franklin"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "Growth is not a straight line",
+    "description": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
+    "category": "Saving and investing",
+    "format": "Everyday conversation · 4 min read",
+    "subtitle": "Imagine you've put some money aside for a family trip. You have a date in mind, and you'd like to know how much you'll have when it arrives. But what happens if the value of that money changes along the way? Let's work through a small example together.",
+    "sections": {
+      "percentages": {
+        "title": "Down 20%, up 20%. Back to the start?",
+        "body": [
+          "Say you have 100 units of money in an investment whose market value can change. One year it falls by 20%. What you have is now worth 80. The following year the value rises by 20%. That gain is calculated on 80, not on the original 100. So you gain 16 and end up with 96.",
+          "It's easy to add those percentages and think they cancel out. But the amount each percentage applies to changed. To get from 80 back to 100 takes an increase of 25%."
+        ]
+      },
+      "interest": {
+        "title": "And what about interest?",
+        "body": [
+          "Now picture a different arrangement: an account with an agreed fixed rate of 5% a year, where the interest is credited each year and left in the account. If the terms are fulfilled, 100 becomes 105 in the first year and 110.25 in the second. In year two, the 5% applies to 105, which includes the first year's interest.",
+          "That is compound interest under the assumptions of this example. [compound] In the first example, each change also applies to the latest amount, but the percentages are not fixed or always positive. The two examples show different mechanisms. Neither example tells us which real product is right for any particular person.",
+          "In real life, a deposit can have a fixed or a changing interest rate, access conditions and charges. [interest] The ability to get your money back depends on the product, its terms and the provider; any deposit protection depends on local rules and eligibility. A stated interest rate is not the same thing as a promise about what the money will buy in the future. [deposit]"
+        ],
+        "note": "Simplified examples only. No contributions, withdrawals, costs, taxes, inflation or exchange-rate changes are included. They are not actual offers, historical results or future forecasts."
+      },
+      "date": {
+        "title": "What does the date of your goal have to do with it?",
+        "body": [
+          "Back to our trip. If it costs 100 units and the date arrives when the money is worth 80, there's a gap of 20 units. Even if the value might recover in the future, we don't know when or whether it will. And the trip itself might cost a different amount by then.",
+          "For a goal that's still years away, the same change can be experienced differently. There is more time before the money is needed, but no guarantee that a loss will be recovered. [risk] That's one reason the same percentage on a screen can mean very different things to people with different plans."
+        ]
+      },
+      "detail": {
+        "title": "A little more detail, if you're curious",
+        "body": [
+          "Two people can put in the same amount of money and see different results if they add it at different times. In our example, adding 20 units before the fall gives 120 → 96 → 115.20. Now add the same 20 units just after the fall: 100 falls to 80, the addition makes it 100, and the rise takes it to 120. The figures illustrate when money was exposed to a change in value; they don't tell us when to invest. A different sequence could give a different outcome.",
+          "A market investment may also pay out money. [dividend] Suppose its market value falls from 100 to 95 and it pays you 5 in cash. If you haven't reinvested the 5, you have an investment worth 95 plus the cash of 5, before costs and taxes. Seeing only the price would miss part of the story. Money reinvested can itself rise or fall. Fees and taxes can reduce what you keep, and inflation can change what it buys. [risk,fees] Looking back at past returns can help explain what happened, not what will happen next. [performance]"
+        ],
+        "summary": "How contributions, payments and costs change the numbers"
+      },
+      "everyday": {
+        "title": "Let's bring that back to everyday life",
+        "body": [
+          "When you see a number about money growing, which part comes from money put aside, which part from interest or changes in market value, and which part is still uncertain? Knowing those differences helps you understand the information in front of you. It doesn't tell you what decision to make."
+        ],
+        "note": "Educational conversation only, not financial or investment advice. Market values can fall and money can be lost. Past performance does not predict future results."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Same percentages, different starting amounts",
+        "items": [
+          {
+            "when": "Start",
+            "value": "100"
+          },
+          {
+            "when": "Year 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Year 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. This is an invented two-year example, not the history or forecast of any investment.",
+        "extra": "From 80 back to 100: an increase of 25%."
+      },
+      "fixed-interest": {
+        "title": "An agreed rate, with interest left in the account",
+        "items": [
+          {
+            "when": "Start",
+            "value": "100"
+          },
+          {
+            "when": "Year 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Year 2",
+            "value": "110.25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110.25. Assumes fixed annual interest of 5%, credited once a year and left in the account."
+      }
+    },
+    "nextStep": {
+      "title": "Keep exploring",
+      "body": "Read <talk>How money can grow</talk>, one of our conversations about money, or <franklin>A gift designed to outlive its giver</franklin>, a true story about interest and time. In the <history>asset history calculator</history> you can compare a past starting amount with its value today for some investments. The past helps explain what happened; it does not predict what comes next."
+    },
+    "sources": {
+      "compound": "Investor.gov (US securities regulator, SEC): compound interest",
+      "interest": "Investor.gov: fixed and variable interest",
+      "deposit": "Investor.gov: deposits for a fixed time (United States)",
+      "risk": "Investor.gov: what risk is",
+      "dividend": "Investor.gov: dividends",
+      "fees": "Investor.gov: how fees affect an investment",
+      "performance": "Investor.gov: understanding claims about past results"
     }
   }
 }

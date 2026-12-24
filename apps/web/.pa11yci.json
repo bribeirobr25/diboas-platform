@@ -57,6 +57,14 @@
       "screenCapture": "./pa11y-screenshots/learn-franklin-compound-interest-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/growth-is-not-a-straight-line",
+      "screenCapture": "./pa11y-screenshots/learn-growth-is-not-a-straight-line.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/growth-is-not-a-straight-line",
+      "screenCapture": "./pa11y-screenshots/learn-growth-is-not-a-straight-line-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },
