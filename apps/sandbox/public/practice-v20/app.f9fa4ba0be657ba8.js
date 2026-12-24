@@ -22,7 +22,7 @@ var b=(name,act,cls='')=>`<button type="button" class="${cls}" data-click="${esc
 const item=(name,desc,act,i=3,group=false)=>b(`<span class="chip tone${i}" aria-hidden="true">${group?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"'+([1,7].includes(i)?' stroke-linecap="round" stroke-linejoin="round"':'')+'><path d="'+groupIcon21(i)+'"/></svg>':icons[i]}</span><span>${name}${small(desc)}</span><span class="arrow">›</span>`,act,'item')
 var home=()=>t('Início|Home|Inicio|Start'),goals=()=>t('Minhas metas|My goals|Mis metas|Meine Ziele'),catalog=()=>t('Catálogo|Catalogue|Catálogo|Katalog'),settings=()=>t('Idioma e mercado|Language & market|Idioma y mercado|Sprache & Markt'),cancel=()=>t('Cancelar|Cancel|Cancelar|Abbrechen'),okLabel=()=>t('Confirmar|Confirm|Confirmar|Bestätigen'),monthly=()=>t('Por mês|Per month|Al mes|Pro Monat'),held=()=>t('Guardado|Saved|Ahorrado|Gespart'),target=()=>t('Objetivo|Target|Objetivo|Zielbetrag'),practice=()=>t('Modo prática|Practice mode|Modo práctica|Übungsmodus')
 function marketRows(){
- prefs21()
+ prefs21();$('now22').textContent=country(draft)+' · '+findM(draft).localReferenceCurrency
  $('ml').innerHTML=markets.filter(m=>norm([country(m.key),m.key,m.localReferenceCurrency].join(' ')).includes(norm(query.trim()))).sort((a,b)=>country(a.key).localeCompare(country(b.key),L)).map(m=>`<button aria-pressed="${m.key===draft}" class="${m.key===draft?'selected':''}" data-market="${m.key}" data-click="selectMarket('${m.key}')"><span>${country(m.key)}</span><span>${m.localReferenceCurrency} ${m.key===draft?'✓':''}</span></button>`).join('')||small(t('Nenhum mercado encontrado.|No market found.|No se encontró el mercado.|Kein Markt gefunden.'))
 }
 function resetRoute(){R={s:'home',generation,market:M?.key,cur:C};history.replaceState(R,'');render()}
@@ -133,14 +133,16 @@ function after151(focus){
 }
 function clearance151(){
  const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14;$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
+ document.documentElement.classList.toggle('rows22',innerWidth>760&&innerWidth<Math.max(960,60*textSize22()));place22()
  let h=$('nav').getBoundingClientRect().height
- document.documentElement.style.setProperty('--floor',Math.ceil(h+18)+'px')
+ const bar=$('strip22')?.offsetHeight||0
+ document.documentElement.style.setProperty('--nav22',h+'px');document.documentElement.style.setProperty('--floor',Math.ceil(h+18+bar)+'px')
 }
 new ResizeObserver(clearance151).observe($('nav'))
 document.addEventListener('focusin',()=>requestAnimationFrame(()=>{
  let e=document.activeElement
- if(!e||!e.closest('main')||e.id==='app')return
- let r=e.getBoundingClientRect(),limit=innerHeight-$('nav').getBoundingClientRect().height-9
+ if(!e||!e.closest('main')||e.id==='app'||e.closest('#strip22'))return
+ let r=e.getBoundingClientRect(),limit=innerHeight-$('nav').getBoundingClientRect().height-($('strip22')?.offsetHeight||0)-9
  if(r.bottom>limit)scrollBy(0,r.bottom-limit)
  else if(r.top<6)scrollBy(0,r.top-6)
 }))
@@ -1075,8 +1077,8 @@ function closure5(g,v){
 function archive4(){
  let items=allGoals().filter(g=>g.closed),g=items.find(g=>g.id===R.archive)
  let head=(g?b('← '+t('Todas as metas|All goals|Todas las metas|Alle Ziele'),"go('goals',{global:true})",'text'):back())+title(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf'))
- if(!g)return sheet(head+items.map(x=>b(esc(nameOf(x))+' →',"go('archive',{archive:'"+x.id+"'})",'wide')).join(''))
- return sheet(head+box('<h2>'+esc(nameOf(g))+'</h2>'+small((g.closed==='finish'?t('Meta concluída|Goal completed|Meta completada|Ziel abgeschlossen'):t('Meta encerrada|Goal closed|Meta cerrada|Ziel beendet'))+' · '+new Date(g.closedAt).toLocaleDateString(L))+pair(dueLabel(),date(g.n))+pair(currPlan(),planName(g))+(masked18?'••••':ref4(g)+pair(target(),cash(g.target))+closure5(g,g.returned)+pair(monthly(),per(g.m))+pair(t('Devolvido|Returned|Devuelto|Zurückgegeben'),cash(g.returned))+(g.cycle?journal19(g):""))+(g.events||[]).filter(e=>e.op==='reached').map(e=>small(reachedLabel()+' · '+new Date(e.at).toLocaleDateString(L))).join('')))
+ if(!g)return sheet(head+items.map(x=>item(esc(nameOf(x)),ended22(x),"go('archive',{archive:'"+x.id+"'})",x.id==='lisboa'?0:[1,2,3][x.k])).join(''))
+ return sheet(head+box('<h2>'+esc(nameOf(g))+'</h2>'+small(ended22(g))+pair(dueLabel(),date(g.n))+pair(currPlan(),planName(g))+(masked18?'••••':ref4(g)+pair(target(),cash(g.target))+closure5(g,g.returned)+pair(monthly(),per(g.m))+pair(t('Devolvido|Returned|Devuelto|Zurückgegeben'),cash(g.returned))+(g.cycle?journal19(g):""))+(g.events||[]).filter(e=>e.op==='reached').map(e=>small(reachedLabel()+' · '+new Date(e.at).toLocaleDateString(L))).join('')))
 }
 
 function db(){return allGoals().filter(g=>!g.closed)}
@@ -1088,7 +1090,7 @@ function move17(s,o={}){
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
- history.replaceState({...R,y:scrollY},'')
+ history.replaceState({...R,y:scrollY,open22:open22()},'')
  let uid=['home','goals','prefs'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};history.pushState(R,'');render()
 }
@@ -1114,7 +1116,7 @@ function art(g){
  let src=g.photo
  return '<div class="art '+(g.id==='lisboa'&&!src?'coast':'neutral')+'">'+(src?'<img src="'+esc(src)+'" alt="">':g.id==='lisboa'?$('scene').innerHTML:'<span aria-hidden="true">'+icons[g.k===0?1:g.k===1?2:3]+'</span>')+'</div>'
 }
-const layout=(a,b)=>'<div class="journey"><aside>'+a+'</aside><section>'+b+'</section></div>',neutral=()=>box(art({k:2})+b(t('Criar uma meta|Create a goal|Crear una meta|Ein Ziel erstellen'),"openForm(2)",'wide'))
+const layout=(a,b)=>'<div class="journey"><aside>'+a+'</aside><section>'+b+'</section></div>'
 function goalRow(g,all){
  let x=goal(g.id)
  return '<div class="goal4">'+item(x.label+' '+status(x),masked18?'••••':rail(x)+(g.k!==1&&(all||g.n)?small((g.k===1?first():dueLabel())+' · '+x.due):''),"selectGoal('"+g.id+"')",g.id==='lisboa'?0:[1,2,3][g.k])+bell4(g)+'</div>'
@@ -1123,12 +1125,12 @@ function overview(all=false){
  let list=db(),g=goal(list[0]?.id),show=v=>masked18?'••••':cash(v),v=balance(),delta=list.reduce((s,x)=>s+(x.cycle?(val19(x)??x.p)-x.p:0),0)
   const hero=`<section class="hero">${$('scene').innerHTML}${t('Saldo de prática|Practice balance|Saldo de práctica|Übungsguthaben')} ${b(masked18?t('Mostrar|Show|Mostrar|Zeigen'):t('Ocultar|Hide|Ocultar|Verbergen'),'masked18=!masked18;render()','text').replace('<button','<button aria-pressed="'+masked18+'"')}<strong>${show(practiceTotal4()+delta)}</strong><div class="row"><div>${small(general())}<b>${show(practiceTotal4()-v)}</b></div><div>${small(t('Nas metas|In goals|En metas|In Zielen'))}<b>${show(v+delta)}</b></div></div></section>`
  let pending=starts().map((n,k)=>list.some(x=>x.k===k)?'':item(n,t('Para configurar|Set up|Por configurar|Einrichten'),"openForm("+k+")",k+1)).join('')
- let head='<div class="row goalsHead">'+(all?title(goals()):'<h2>'+goals()+'</h2>')+b('+ '+newName(),'openForm(2)')+'</div>'
- if(all)return head+'<div class="'+(pending?'split':'')+'"><section><h2>'+t('Em andamento|In progress|En curso|In Arbeit')+'</h2>'+(list.length?'':note(t('Nenhuma meta ativa|No active goals|Sin metas activas|Keine aktiven Ziele')))+(allGoals().some(x=>x.closed)?b(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf'),"go('archive')",'wide'):'')+list.map(x=>goalRow(x,true)).join('')+'</section>'+(pending?'<section><h2>'+t('Para configurar|To set up|Por configurar|Einrichten')+'</h2>'+pending+'</section>':'')+'</div>'
- if(!allGoals().length)return '<section class="home4"><h1 class="vis162">'+home()+'</h1>'+hero+box('<h2>'+t('Comece por uma meta|Start with a goal|Empieza por una meta|Beginne mit einem Ziel')+'</h2><p>'+t('Escolha o que você quer alcançar, quanto custa e até quando. Os créditos são de prática, não são dinheiro real.|Choose what you want to reach, what it costs and by when. These are practice credits, not real money.|Elige qué quieres lograr, cuánto cuesta y para cuándo. Los créditos son de práctica, no son dinero real.|Wähle, was du erreichen willst, was es kostet und bis wann. Es sind Übungscredits, kein echtes Geld.')+'</p>'+wide(t('Criar minha primeira meta|Create my first goal|Crear mi primera meta|Mein erstes Ziel erstellen'),'openForm(2)'))+'<h2 class="other20">'+t('Ou comece por aqui|Or start here|O empieza por aquí|Oder beginne hier')+'</h2>'+pending+'</section>'
- let capacity=Math.max(2,3-[0,1].filter(k=>!list.some(x=>x.k===k)).length)
- let cards=list.slice().reverse().slice(0,capacity).map(x=>goalRow(x,false)).join('')+pending+(list.length>capacity?b(t('Ver todas as |View all |Ver las |Alle ')+list.length+t(' metas| goals| metas| Ziele ansehen')+' →',"go('goals')",'text'):allGoals().some(x=>x.closed)?b(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf')+' →',"go('archive')",'text'):'')
- return '<section class="home4">'+'<h1 class="vis162">'+home()+'</h1>'+hero+head+cards+'</section>'
+ let head='<div class="row goalsHead">'+(all?title(goals()):'<h2>'+goals()+'</h2>')+b('+ '+newName(),'openForm(2)').replace('<button','<button id="new22"')+'</div>'
+ if(all)return head+'<div class="'+(pending?'split':'')+'"><section><h2>'+t('Em andamento|In progress|En curso|In Arbeit')+'</h2>'+(list.length?'':note(t('Nenhuma meta ativa|No active goals|Sin metas activas|Keine aktiven Ziele')))+list.map(x=>goalRow(x,true)).join('')+(allGoals().some(x=>x.closed)?history22():'')+'</section>'+(pending?'<section><h2>'+t('Para configurar|To set up|Por configurar|Einrichten')+'</h2>'+pending+'</section>':'')+'</div>'
+ let capacity=3
+ let cards=list.slice().reverse().slice(0,capacity).map(x=>goalRow(x,false)).join('')+pending+(list.length>capacity?b(t('Ver todas as |View all |Ver las |Alle ')+list.length+t(' metas| goals| metas| Ziele ansehen')+' →',"go('goals')",'text'):allGoals().some(x=>x.closed)?history22():'')
+ const mine='<section id="goals22">'+head+cards+'</section>',ways=ways22(!allGoals().length)
+ return '<section class="home4"><h1 class="vis162">'+home()+'</h1>'+hero+'<div id="home22"'+(columns22()?' class="two22"':'')+'>'+(goalsFirst22()?[mine,ways]:[ways,mine]).join('')+'</div></section>'
 
 }
 function detail(){
@@ -1306,9 +1308,12 @@ function searchBox(full){
 function contextHeading(n){return '<div class="row heading">'+title(n)+b('<span class="half21">'+t('Mercado|Market|Mercado|Markt')+': '+country(M.key)+' ·</span> <span class="half21">'+t('Exibição|Display|Visualización|Anzeige')+': '+unit()+'</span>','settingsOpen()','context')+'</div>'}
 function settingsOpen(){if(adopt21())L=pref.l;draft=M.key;query='';choice=pref.c;go('prefs',{base:JSON.stringify(get(space+'prefs15'))})}
 function picker(){
- return sheet('<h2>'+t('Preferências|Preferences|Preferencias|Einstellungen')+'</h2><div id="prefs21" role="status"></div><div class="filters">'+langs.map((l,i)=>b(['Português (Brasil)','English','Español','Deutsch'][i],"L='"+l+"';render(false)",l===L?'selected':'')).join('')+'</div><label>'+t('Mercado|Market|Mercado|Markt')+'<input type="search" value="'+esc(query)+'" data-input="query=this.value;marketRows()"></label><div class="marketlist" id="ml"></div><label>'+t('Moeda de exibição no catálogo|Catalog display currency|Moneda del catálogo|Anzeigewährung im Katalog')+'<select id="currency" data-change="currency21(this.value)">'+codes.map(c=>'<option value="'+c+'" '+(choice===c?'selected':'')+'>'+c+' · '+new Intl.DisplayNames([L],{type:'currency'}).of(c)+'</option>').join('')+'</select></label>'+small(t('Esta escolha não converte créditos nem metas.|This does not convert credits or goals.|No convierte créditos ni metas.|Keine Umrechnung von Credits oder Zielen.'))+wide(t('Salvar preferências|Save preferences|Guardar preferencias|Einstellungen speichern'),'commitPrefs()')+b(cancel(),'L=pref.l;draft=M.key;choice=pref.c;query=String();render(false)','wide'))
+ return sheet('<h2>'+t('Preferências|Preferences|Preferencias|Einstellungen')+'</h2><div id="prefs21" role="status"></div><div class="filters">'+langs.map((l,i)=>b(['Português (Brasil)','English','Español','Deutsch'][i],"L='"+l+"';render(false)",l===L?'selected':'')).join('')+'</div><details id="pick22"><summary><span>'+t('Mercado|Market|Mercado|Markt')+': <b id="now22"></b></span><span class="change22">'+t('Alterar mercado|Change market|Cambiar mercado|Markt ändern')+'</span></summary><label>'+t('Mercado|Market|Mercado|Markt')+'<input type="search" value="'+esc(query)+'" data-input="query=this.value;marketRows()"></label><div class="marketlist" id="ml"></div></details><label>'+t('Moeda de exibição no catálogo|Catalog display currency|Moneda del catálogo|Anzeigewährung im Katalog')+'<select id="currency" data-change="currency21(this.value)">'+codes.map(c=>'<option value="'+c+'" '+(choice===c?'selected':'')+'>'+c+' · '+new Intl.DisplayNames([L],{type:'currency'}).of(c)+'</option>').join('')+'</select></label>'+small(t('Esta escolha não converte créditos nem metas.|This does not convert credits or goals.|No convierte créditos ni metas.|Keine Umrechnung von Credits oder Zielen.'))+wide(t('Salvar preferências|Save preferences|Guardar preferencias|Einstellungen speichern'),'commitPrefs()')+b(cancel(),'L=pref.l;draft=M.key;choice=pref.c;query=String();render(false)','wide'))
 }
-function selectMarket(k){draft=k;marketRows();document.querySelector('[data-market="'+k+'"]')?.focus({preventScroll:true})}
+// a closed list never hides a search
+function clearMarket22(){query='';$('pick22').querySelector('input').value='';marketRows()}
+function selectMarket(k){draft=k;const d=$('pick22');clearMarket22();d.open=false;d.querySelector('summary').focus()}
+document.addEventListener('toggle',e=>{if(e.target.id==='pick22'&&!e.target.open&&query)clearMarket22()},true)
 function commitPrefs(){return serialize161(()=>{if(R.base!==JSON.stringify(get(space+'prefs15')))return conflict();
  let n={c:choice,k:draft,l:L}
  if(!persist151(space+'prefs15',n,commitPrefs))return
@@ -1354,12 +1359,12 @@ function searchMatches17(){
  if(!q&&R.s==='catalog'&&!listMode())return '<div class="grid">'+H.categoryOrder.map((k,i)=>item(lab(k),rows.filter(x=>x.group===k).length+' · '+country(M.key),"go('group',{k:'"+k+"',period:period()})",i,true)).join('')+'</div>'
  let groupKey=R.s==='group'?R.k:R.filter
  rows=rows.filter(x=>(!groupKey||x.group===groupKey)&&hay192(x).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,L))
- if(R.s==='catalog'&&listMode())return pickHint()+'<div class="row">'+small(rows.length+' · '+unit()+' · '+t('Selecione 2 ou 3|Select 2 or 3|Elige 2 o 3|2 oder 3 wählen'))+b(compare20(),"go('compare',context18())",'primary').replace('<button',pick().length<2?'<button disabled':'<button')+'</div>'+columns18(rows)
+ if(R.s==='catalog'&&listMode())return pickHint()+'<div class="row">'+small(rows.length+' · '+unit()+' · '+t('Selecione 2 ou 3|Select 2 or 3|Elige 2 o 3|2 oder 3 wählen'))+b(compare20(),"go('compare',context18())",'primary').replace('<button',pick().length<2?'<button id="compare22" disabled':'<button id="compare22"')+'</div>'+columns18(rows)
  let top=''
  return top+(rows.map(x=>record18(x,active&&listMode())).join('')||(groupKey&&!list18().some(x=>x.group===groupKey)?note(t('Nenhum resultado neste grupo.|No results in this group.|Sin resultados en este grupo.|Keine Treffer in dieser Gruppe.'))+b(t('Voltar ao catálogo|Back to catalogue|Volver al catálogo|Zurück zum Katalog'),"go('catalog',context18())",'wide'):note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+(q?b(t('Limpar busca|Clear search|Borrar búsqueda|Suche löschen'),'clear21()','wide'):'')))
 }
 function catalog18(){
- return (R.uid||R.external?back():'')+contextHeading(catalog())+(R.external?place21():'')+(R.external?'':'<div class="filters">'+toggle18(t('Grupos|Groups|Grupos|Gruppen'),'setList18(false)',!listMode())+toggle18(t('Lista|List|Lista|Liste'),'setList18(true)',listMode())+'</div>')+(listMode()?sel(t('Grupo|Group|Grupo|Gruppe'),'group18',choices([['',t('Todos|All|Todos|Alle')],...H.categoryOrder.map(k=>[k,lab(k)])],R.filter),'patch18({filter:this.value,order:""})'):'')+searchBox(!listMode())
+ return (R.uid||R.external?back():'')+contextHeading(catalog())+(R.external?place21(' · '+t('Testando |Testing |Probando |Testbetrag: ')+protectedMoney(trial.amount/100,trial.c)):'')+(R.external?'':'<div class="filters">'+toggle18(t('Grupos|Groups|Grupos|Gruppen'),'setList18(false)',!listMode())+toggle18(t('Lista|List|Lista|Liste'),'setList18(true)',listMode())+'</div>')+(listMode()?sel(t('Grupo|Group|Grupo|Gruppe'),'group18',choices([['',t('Todos|All|Todos|Alle')],...H.categoryOrder.map(k=>[k,lab(k)])],R.filter),'patch18({filter:this.value,order:""})'):'')+searchBox(!listMode())
 }
 const fold=(n,v)=>'<details><summary>'+n+'</summary>'+v+'</details>'
 function asset18(){
@@ -1392,7 +1397,12 @@ function compare18(){
  if(a.some(o=>o.y!=null)&&g&&g.n&&g.k!==1)a.unshift({name:keep(),y:(g.p+pending4(g))/100})
  let mixed=new Set(a.filter(o=>o.x&&o.y!=null).map(o=>methodGroup18(o.x,period()))).size>1;let bare=mixed||a.filter(o=>o.x&&o.y!=null).length<2,max=Math.max(1,g?.target/100||0,...a.map(o=>o.y||0))
  return title(cmp())+place21()+historicNotice()+b(t('Mudar seleção|Change selection|Cambiar selección|Auswahl ändern'),'history.back()','text')+windowPicker()+(a.every(x=>x.y==null)?note(t('Sem valores comparáveis. Tente outro período ou mude a seleção.|No comparable values. Try another period or selection.|Sin valores comparables. Cambia el período o la selección.|Keine vergleichbaren Werte. Zeitraum oder Auswahl ändern.')):'')+small((g?t('Cenário ilustrativo · taxa mensal equivalente, aportes no fim do mês|Illustration · monthly equivalent, end-of-month deposits|Ejemplo · tasa mensual equivalente, aportes a fin de mes|Szenario · Monatsrate, Einzahlungen zum Monatsende'):R.external?wealthLabel():catalog())+' · '+(g?cash(g.p):personal()?protectedMoney(p,c):money(p,c)))+
- (mixed?note(t('Bases diferentes. Valores separados, sem classificação.|Different bases. Separate values, no ranking.|Bases distintas. Valores separados, sin clasificación.|Verschiedene Grundlagen. Einzelwerte ohne Rangfolge.')):'')+a.map(({name,i,x,y})=>box((x?b(name,'enterAsset('+i+')','text')+small(base18(x)+' · '+lab(x.group))+(win(x)?quote21(x):''):name)+(y==null?small(g?why18(x,period(),g):win(x)?t('Sem base comparável|Not comparable|Sin base comparable|Nicht vergleichbar'):gap192(x)):personal()&&masked18?'••••':(g?pair(projected21(),cash(Math.round(y*100))):pair(exampleLabel21()+' · '+c,money(y,c)))+(bare?'':'<span class="rail" style="position:relative"><i style="width:'+100*y/max+'%"></i>'+(g?.target?'<em style="position:absolute;inset:0 auto 0 '+g.target/max+'%;border-left:2px solid #142e35"></em>':'')+'</span>'))+(x?small(method18(x,period())):''))).join('')
+ (mixed?note(t('Bases diferentes. Valores separados, sem classificação.|Different bases. Separate values, no ranking.|Bases distintas. Valores separados, sin clasificación.|Verschiedene Grundlagen. Einzelwerte ohne Rangfolge.')):'')+'<div class="box cmps22">'+(a.some(o=>o.y!=null)?'<p class="cap22" aria-hidden="true">'+(g?projected21():exampleLabel21()+' · '+c)+'</p>':'')+a.map(({name,i,x,y})=>{
+ const q=x&&win(x)?quotes22(x):[]
+ return '<div class="cmp22"><div class="top22">'+(x?b(name,'enterAsset('+i+')','text'):'<strong>'+name+'</strong>')+(y==null?'':'<span><span class="vis162">'+(g?projected21():exampleLabel21()+' · '+c)+': </span><b>'+(personal()&&masked18?'••••':g?cash(Math.round(y*100)):money(y,c))+'</b></span>')+'</div>'+(q[0]||'')+
+ (y==null?small(g?why18(x,period(),g):win(x)?t('Sem base comparável|Not comparable|Sin base comparable|Nicht vergleichbar'):gap192(x)):bare||personal()&&masked18?'':'<span class="rail" style="position:relative"><i style="width:'+100*y/max+'%"></i>'+(g?.target?'<em style="position:absolute;inset:0 auto 0 '+g.target/max+'%;border-left:2px solid #142e35"></em>':'')+'</span>')+
+ // without a result, the last sentence is the reason, not a method: it stays open
+ (!x?'':!win(x)?small(base18(x)+' · '+lab(x.group))+small(method18(x,period())):fold(t('Método e moeda de origem|Method and original currency|Método y moneda de origen|Methode und Ursprungswährung')+'<span class="vis162"> · '+name+'</span>',small(base18(x)+' · '+lab(x.group))+(q[1]||'')+small(method18(x,period()))))+'</div>'}).join('')+'</div>'
 }
 
 const histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados locais|Clear local data|Borrar datos locales|Lokale Daten löschen'),
@@ -1480,19 +1490,23 @@ unknown18=()=>t('Não informado|Not provided|Sin informar|Keine Angabe'),amount1
 currency18=()=>t('Moeda|Currency|Moneda|Währung'),total18=()=>t('Total informado|Reported total|Total informado|Angegebener Gesamtwert'),
 outside=()=>t('Fora do diBoaS · exemplo fictício|Outside diBoaS · fictional example|Fuera de diBoaS · ejemplo ficticio|Außerhalb von diBoaS · fiktives Beispiel')
 function selectYear18(n){
- const panel=document.querySelector('.outside18'), opened=panel.querySelector('details')?.open
+ const panel=document.querySelector('.outside18'),opened=[...panel.querySelectorAll('details')].map(d=>d.open)
  horizon=n
  panel.outerHTML=snapshot18()
  const next=document.querySelector('.outside18')
- if(opened)next.querySelector('details').open=true
+ next.querySelectorAll('details').forEach((d,j)=>{d.open=opened[j]})
  next.querySelectorAll('.filters button')[n]?.focus({preventScroll:true})
 }
 function snapshot18(){
  let d=new Date(),y=d.getFullYear(),{sums,pays,notes}=wealth192(y+horizon,d)
  let show=(v,c)=>v==null?unknown18():protectedMoney(v/100,c)
- return '<div class="box outside18"><div class="land4"><svg viewBox="0 0 360 70" width="100%" aria-hidden="true"><rect width="360" height="70" fill="#dfebfb"/><circle cx="276" cy="31" r="20" fill="#ffb24c"/><path d="M0 54Q70 -6 157 45T360 27V70H0" fill="#8bbbbb"/><path d="M0 48Q90 90 193 45T360 58V70H0" fill="#436780"/><path d="M190 55V31L210 17L230 31V55" fill="#fff5df"/><path d="M185 32L210 13L235 32" stroke="#ba583c" stroke-width="6" fill="none"/><path d="M207 55V39H216V55" fill="#41746f"/></svg></div><h2>'+t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS')+'</h2>'+small(t('Nada aqui usa ou altera seus créditos de prática.|Nothing here uses or changes your practice credits.|Nada aquí usa ni cambia tus créditos.|Deine Übungscredits bleiben unberührt.'))+(!portrait.some(Boolean)?note(t('Você ainda não informou nenhum valor|No amounts entered yet|Aún no has indicado valores|Noch keine Beträge angegeben')):'')+portrait.filter(v=>v&&['rent','cost'].some(j=>v[j]&&!dates18({payDate:v[j+'Date'],frequency:1},y+horizon,d))).map(()=>small(t('Pagamentos ou recebimentos sem uma próxima data válida até dezembro de |Payments or receipts without a valid next date by December |Los pagos o cobros sin una próxima fecha válida hasta diciembre de |Zahlungen oder Einnahmen ohne gültigen nächsten Termin bis Dezember ')+(y+horizon)+t(' não entram nesta estimativa.| are not included in this estimate.| no se incluyen en esta estimación.| sind in dieser Schätzung nicht enthalten.'))).join('')+''+Object.entries(sums).map(([c,v])=>pair(total18(),show(v.total,c))+pair(general(),show(v.free,c))+pair(t('Estimativa parcial|Partial estimate|Estimación parcial|Teilschätzung')+' · 12/'+(y+horizon),show(v.projected,c))).join('')+notes.map(small).join('')+
- '<div class="filters">'+[0,1].map(n=>toggle18(y+n,'selectYear18('+n+')',horizon===n)).join('')+'</div>'+fold(t('Como calculamos|Calculation|Cómo calculamos|Berechnung'),t('Valores nominais e taxa anual informada, composta pelos dias restantes de cada ano. Taxa contratada vale só até o fim do contrato; depois, o valor fica igual, sem reinvestir. Fluxos sem datas ficam separados.|Nominal values plus annual rate compounded for remaining days in each year. A contracted rate counts only until the contract ends; after that the value stays the same, with no reinvestment. Undated flows shown separately.|Valores nominales y tasa anual compuesta por días restantes. La tasa contratada vale solo hasta el fin del contrato; después el valor no cambia, sin reinversión. Flujos sin fecha aparte.|Nominalwerte und Jahresrate für verbleibende Tage. Vertragszinsen zählen nur bis zum Vertragsende; danach bleibt der Wert gleich, ohne Wiederanlage. Undatierte Zahlungen separat.'))+
- '<details><summary>'+t('Ver detalhes|Details|Ver detalles|Details')+'</summary>'+buckets().map((n,k)=>{let v=portrait[k];return pair(n,v?show(v.total,v.c):unknown18())+(v?.payment!=null?pair(t('Por pagamento|Per payment|Por pago|Je Zahlung'),show(v.payment,v.payC))+(+v.frequency?pair(t('Referência em 12 meses|12-month reference|Referencia en 12 meses|12-Monats-Referenz'),show(v.payment*12/v.frequency,v.payC)):'')+small(t('Pagamentos incluídos na estimativa|Payments included in estimate|Pagos incluidos|Enthaltene Zahlungen')+' · '+(pays[k]?.n||0)+(pays[k]?.why?' · '+flowWhy192(pays[k].why):'')):'')+(v?.rent!=null||v?.cost!=null?pair(t('Renda / custo mensal|Monthly income / cost|Ingreso / coste mensual|Monatliche Einnahmen / Kosten'),show(v.rent,v.c)+' / '+show(v.cost,v.c))+(v.rent!=null&&v.cost!=null?pair(t('Após custos|After costs|Tras costes|Nach Kosten'),show(v.rent-v.cost,v.c)):''):'')}).join('')+'</details></div>'
+ const phone=narrow20.matches,many=phone&&Object.keys(sums).length>1,land='<div class="land4"><svg viewBox="0 0 360 70" width="100%" aria-hidden="true"><rect width="360" height="70" fill="#dfebfb"/><circle cx="276" cy="31" r="20" fill="#ffb24c"/><path d="M0 54Q70 -6 157 45T360 27V70H0" fill="#8bbbbb"/><path d="M0 48Q90 90 193 45T360 58V70H0" fill="#436780"/><path d="M190 55V31L210 17L230 31V55" fill="#fff5df"/><path d="M185 32L210 13L235 32" stroke="#ba583c" stroke-width="6" fill="none"/><path d="M207 55V39H216V55" fill="#41746f"/></svg></div>',
+ rest=(c,v)=>pair(general(),show(v.free,c))+pair(t('Estimativa parcial|Partial estimate|Estimación parcial|Teilschätzung')+' · 12/'+(y+horizon),show(v.projected,c)),
+ late=portrait.filter(v=>v&&['rent','cost'].some(j=>v[j]&&!dates18({payDate:v[j+'Date'],frequency:1},y+horizon,d))).map(()=>small(t('Pagamentos ou recebimentos sem uma próxima data válida até dezembro de |Payments or receipts without a valid next date by December |Los pagos o cobros sin una próxima fecha válida hasta diciembre de |Zahlungen oder Einnahmen ohne gültigen nächsten Termin bis Dezember ')+(y+horizon)+t(' não entram nesta estimativa.| are not included in this estimate.| no se incluyen en esta estimación.| sind in dieser Schätzung nicht enthalten.'))).join(''),limits=notes.map(small).join(''),
+ part=(n,v)=>phone?'<h3>'+n+'</h3>'+v:fold(n,v)
+ return '<div class="box outside18">'+(phone?'':land)+'<h2>'+t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS')+'</h2>'+small(t('Nada aqui usa ou altera seus créditos de prática.|Nothing here uses or changes your practice credits.|Nada aquí usa ni cambia tus créditos.|Deine Übungscredits bleiben unberührt.'))+(!portrait.some(Boolean)?note(t('Você ainda não informou nenhum valor|No amounts entered yet|Aún no has indicado valores|Noch keine Beträge angegeben')):'')+(many?'':late)+''+Object.entries(sums).map(([c,v])=>pair(total18(),show(v.total,c))+(many?'':rest(c,v))).join('')+(many?'':limits)+
+ (phone?'<details id="more22"><summary>'+t('Anos e cálculo|Years and calculation|Años y cálculo|Jahre und Berechnung')+'</summary>'+land+(many?Object.entries(sums).map(([c,v])=>rest(c,v)).join('')+late+limits:''):'')+'<div class="filters">'+[0,1].map(n=>toggle18(y+n,'selectYear18('+n+')',horizon===n)).join('')+'</div>'+part(t('Como calculamos|Calculation|Cómo calculamos|Berechnung'),t('Valores nominais e taxa anual informada, composta pelos dias restantes de cada ano. Taxa contratada vale só até o fim do contrato; depois, o valor fica igual, sem reinvestir. Fluxos sem datas ficam separados.|Nominal values plus annual rate compounded for remaining days in each year. A contracted rate counts only until the contract ends; after that the value stays the same, with no reinvestment. Undated flows shown separately.|Valores nominales y tasa anual compuesta por días restantes. La tasa contratada vale solo hasta el fin del contrato; después el valor no cambia, sin reinversión. Flujos sin fecha aparte.|Nominalwerte und Jahresrate für verbleibende Tage. Vertragszinsen zählen nur bis zum Vertragsende; danach bleibt der Wert gleich, ohne Wiederanlage. Undatierte Zahlungen separat.'))+
+ part(t('Ver detalhes|Details|Ver detalles|Details'),buckets().map((n,k)=>{let v=portrait[k];return pair(n,v?show(v.total,v.c):unknown18())+(v?.payment!=null?pair(t('Por pagamento|Per payment|Por pago|Je Zahlung'),show(v.payment,v.payC))+(+v.frequency?pair(t('Referência em 12 meses|12-month reference|Referencia en 12 meses|12-Monats-Referenz'),show(v.payment*12/v.frequency,v.payC)):'')+small(t('Pagamentos incluídos na estimativa|Payments included in estimate|Pagos incluidos|Enthaltene Zahlungen')+' · '+(pays[k]?.n||0)+(pays[k]?.why?' · '+flowWhy192(pays[k].why):'')):'')+(v?.rent!=null||v?.cost!=null?pair(t('Renda / custo mensal|Monthly income / cost|Ingreso / coste mensual|Monatliche Einnahmen / Kosten'),show(v.rent,v.c)+' / '+show(v.cost,v.c))+(v.rent!=null&&v.cost!=null?pair(t('Após custos|After costs|Tras costes|Nach Kosten'),show(v.rent-v.cost,v.c)):''):'')}).join(''))+(phone?'</details>':'')+'</div>'
 }
 function wealth18(){
  let k=R.step??0,v=portrait[k]||{},input=(id,l)=>field(id,l,amount18((id==='total'&&v.computed||id==='free'&&v.autoFree)?null:v[id]),'autocomplete="off"'),move=t('Continuar|Continue|Continuar|Weiter')
@@ -1535,27 +1549,18 @@ function sortModal(){
 }
 function columns18(rows){
  let w=R.sort?.slice(0,-1),active=!!w
- const key=x=>{let z=x.windows[w];return z&&calc18(x,w)!=null?[x.group,x.scenarioType,methodGroup18(x,w)].join('/'):''}
- let msg=''
+ let notes=''
  if(active){
- let groups=new Map(),rest=[]
- for(let x of rows){let k=key(x);if(!k){rest.push(x);continue}
- if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
- rows=[]
- for(let [k,g] of groups){
- if(g.length<2){rest.push(...g);continue}
- g.sort((x,y)=>(calc18(x,w)-calc18(y,w))*(R.sort.endsWith('d')?-1:1))
- rows.push(...g)}
- rows.push(...rest.sort((x,y)=>x.name.localeCompare(y.name,L)))
- msg=small(t('Ordem por grupo, método e moeda de origem. Itens sem par comparável ficam ao final em A–Z.|Sorted within group, method and original currency. Unmatched items follow A–Z.|Orden por grupo, método y moneda original. Sin comparables al final A–Z.|Sortiert je Gruppe, Methode und Währung. Rest alphabetisch am Ende.'))
+ const value=new Map(rows.map(x=>[x,calc18(x,w)])),none=x=>value.get(x)==null
+ rows=sort22(rows,x=>value.get(x),R.sort.endsWith('d'))
+ const shown=rows.filter(x=>!none(x))
+ if(shown.length)notes=small((new Set(shown.map(x=>basisText(x,w))).size>1?t('Os números históricos foram calculados com métodos diferentes. |Historical figures use different methods. |Las cifras históricas se calculan con métodos distintos. |Die historischen Zahlen beruhen auf verschiedenen Methoden. '):'')+t('A ordem não é um ranking de investimentos.|Sorting is not an investment ranking.|El orden no es una clasificación de inversiones.|Die Sortierung ist keine Rangliste von Anlagen.'))
  }
  let head='<div class="columns18 head18">'+toggle18(orderOptions()[0][1],"patch18({sort:''})",!active)+'<strong>'+t('Tipo|Type|Tipo|Typ')+'</strong>'+windows.map((z,i)=>toggle18((i?t('5 anos|5 years|5 años|5 Jahre'):t('Último ano|Last year|Último año|Vorjahr'))+(z===w?R.sort.endsWith('d')?' ↓':' ↑':'')+small(z),"patch18({sort:'"+z+(R.sort===z+'d'?'a':'d')+"'})",z===w)).join('')+'</div>'
  let cell=(x,z)=>{let r=calc18(x,z);return '<span><small class="mobile18">'+z+'</small>'+(r==null?'<span aria-hidden="true">—</span><span class="vis162">'+t('sem resultado comparável em |no comparable result for |sin resultado comparable en |kein vergleichbares Ergebnis für ')+z+'</span>':pct(100*r))+'</span>'}
- let show=new Map()
- for(let x of rows)show.set(key(x),1+(show.get(key(x))||0))
- return b(orderName()+' · '+sortLabel(),'sortModal()','mobile18')+head+msg+(rows.some(x=>windows.some(z=>calc18(x,z)==null))?'<p id="dash21">'+small(t('Um traço significa que não há resultado histórico comparável nesse período. Não significa 0%.|A dash means there is no comparable historical result for that period. It does not mean 0%.|Un guion indica que no hay un resultado histórico comparable para ese período. No significa 0%.|Ein Strich bedeutet: Für diesen Zeitraum gibt es kein vergleichbares historisches Ergebnis. Er bedeutet nicht 0%.'))+'</p>':'')+rows.map((x,j)=>{
- let i=idOf(x),on=pick().includes(i),k=key(x),label=k&&show.get(k)>1?k:''
- return (active&&label&&(!j||key(rows[j-1])!==k)?small(method18(x,w)):'')+'<div class="line18">'+`<label class="tick18"><input type="checkbox" aria-label="${cmp()} ${esc(x.name)}" ${on?'checked':''} ${!on&&pick().length>=3?'disabled':''} data-change="mark18(${i})"></label>`+b('<span><strong>'+esc(x.name)+'</strong>'+small(esc(code193(x))+show192(x)+(ref192(x)?' · '+refLabel192():''))+(R.s==='results'?small(t('Histórico disponível · sem garantia de recuperação|History available · recovery not guaranteed|Historial disponible · recuperación no garantizada|Historie verfügbar · Erholung ungewiss')+' · '+period()):'')+'</span><span>'+lab(x.group)+'</span>'+windows.map(z=>cell(x,z)).join(''),'enterAsset('+i+')','columns18')+'</div>'
+ return b(orderName()+' · '+sortLabel(),'sortModal()','mobile18')+notes+(rows.some(x=>windows.some(z=>calc18(x,z)==null))?'<p id="dash21">'+small(t('Um traço significa que não há resultado histórico comparável nesse período. Não significa 0%.|A dash means there is no comparable historical result for that period. It does not mean 0%.|Un guion indica que no hay un resultado histórico comparable para ese período. No significa 0%.|Ein Strich bedeutet: Für diesen Zeitraum gibt es kein vergleichbares historisches Ergebnis. Er bedeutet nicht 0%.'))+'</p>':'')+head+rows.map(x=>{
+ let i=idOf(x),on=pick().includes(i)
+ return '<div class="line18">'+`<label class="tick18"><input type="checkbox" aria-label="${cmp()} ${esc(x.name)}" ${on?'checked':''} ${!on&&pick().length>=3?'disabled':''} data-change="mark18(${i})"></label>`+b('<span><strong>'+esc(x.name)+'</strong>'+small(esc(code193(x))+show192(x)+(ref192(x)?' · '+refLabel192():''))+(R.s==='results'?small(t('Histórico disponível · sem garantia de recuperação|History available · recovery not guaranteed|Historial disponible · recuperación no garantizada|Historie verfügbar · Erholung ungewiss')+' · '+period()):'')+'</span><span>'+lab(x.group)+'</span>'+windows.map(z=>cell(x,z)).join(''),'enterAsset('+i+')','columns18')+'</div>'
  }).join('')+(!rows.length?note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+b(t('Limpar filtros|Clear filters|Borrar filtros|Filter löschen'),"patch18({q:'',filter:'',sort:''})"):'')
 }
 
@@ -1772,8 +1777,8 @@ function guide18(){
  const link=candidates.length?b(explore6(),"go('results',{explore:true,period:period(),pick:[]})",'wide').replace('<button','<button id="explore6"'):''
  if(!R.explore&&!pool.length)return {head:'<h2 id="none21">'+t('Nenhuma opção com compatibilidade confirmada para sua meta.|No verified match for your goal.|Ninguna opción con compatibilidad confirmada para tu meta.|Keine bestätigte passende Option für dein Ziel.')+'</h2>'+note((link?t('Você pode comparar e simular exemplos históricos. Não verificamos se eles atendem aos requisitos da sua meta.|You can compare and simulate historical examples. We have not verified that they meet your goal’s requirements.|Puedes comparar y simular ejemplos históricos. No hemos verificado que cumplan los requisitos de tu meta.|Du kannst historische Beispiele vergleichen und simulieren. Ob sie die Bedingungen deines Ziels erfüllen, ist nicht bestätigt.'):t('Não há exemplos históricos para explorar neste período. Experimente outro período ou continue guardando.|There are no historical examples to explore for this period. Try a different period or keep saving.|No hay ejemplos históricos para explorar en este período. Prueba otro período o sigue ahorrando.|Für diesen Zeitraum gibt es keine historischen Beispiele. Probiere einen anderen Zeitraum aus oder spare weiter.'))+' '+advice21()[1])+link,
  rest:windowPicker()+fold(t('Como verificamos suas respostas|How we checked your answers|Cómo comprobamos tus respuestas|Wie wir deine Antworten geprüft haben'),'<p>'+advice21()[0]+'</p>'+intro)+details}
- return (R.explore?'':intro)+windowPicker()+
- (pool.length?pickHint()+b(compare20(),"go('compare',context18())",'primary wide').replace('<button',pick().length<2?'<button disabled':'<button')+columns18(pool):note(noData()))+(R.explore?"":link)+details
+ return (R.explore?'':intro)+windowPicker()+details+
+ (pool.length?pickHint()+b(compare20(),"go('compare',context18())",'primary wide').replace('<button',pick().length<2?'<button id="compare22" disabled':'<button id="compare22"')+columns18(pool):note(noData()))+(R.explore?"":link)
 }
 const target20=()=>t('Objetivo|Target|Objetivo|Zielbetrag');
 function compare20(){const n=pick().length;return n>1?t('Comparar '+n+' opções|Compare '+n+' options|Comparar '+n+' opciones|'+n+' Optionen vergleichen'):n?t('Selecione mais uma para comparar|Select one more to compare|Selecciona una más para comparar|Noch eine zum Vergleichen wählen'):t('Selecione duas para comparar|Select two to compare|Selecciona dos para comparar|Zwei zum Vergleichen wählen')}
@@ -1856,7 +1861,7 @@ function goalPage21(){
 function sumRow21(n,j){
  const v=portrait[j],show=x=>x==null?unknown18():protectedMoney(x/100,v.c)
  const only=(x,n)=>x==null?'':pair(n,show(x)),all=v&&(only(v.total,total18())+(j<2?only(v.free,general()):'')+(v.payment!=null?pair(t('Por pagamento|Per payment|Por pago|Je Zahlung'),protectedMoney(v.payment/100,v.payC)):'')+(v.rent!=null&&v.cost!=null?pair(t('Por mês, após custos|Per month, after costs|Al mes, tras costes|Pro Monat, nach Kosten'),show(v.rent-v.cost)):only(v.rent,t('Renda mensal|Monthly income|Renta mensual|Monatliche Einnahmen'))+only(v.cost,t('Custo mensal|Monthly cost|Coste mensual|Monatliche Kosten'))))
- return '<div class="box sum21"><div class="row"><h3>'+n+'</h3>'+b(editLabel()+' · '+n,"go('wealth',{step:"+j+"})",'text')+'</div>'+(all||small(unknown18()))+'</div>'
+ return '<div class="box sum21"><div class="row"><h3>'+n+'</h3>'+b((v?editLabel():t('Adicionar|Add|Añadir|Hinzufügen'))+' · '+n,"go('wealth',{step:"+j+"})",'text')+'</div>'+(all||small(unknown18()))+'</div>'
 }
 const day21=n=>!n?t('Desligado|Off|Apagado|Aus'):n===29?t('Último dia de cada mês|Last day of each month|Último día de cada mes|Am letzten Tag jedes Monats'):t('Dia |Day |Día |Am ')+n+t(' de cada mês| of each month| de cada mes|. jedes Monats')
 function reminders21(){settingsOpen();const d=$('reminders21');if(!d)return;d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}
@@ -1886,12 +1891,13 @@ addEventListener('storage',e=>{if(!volatile&&(e.key===space+'nick'||e.key===null
 const priceOnly21=(x,w=period())=>inf192(x)?.y==='stable'||methodGroup18(x,w).startsWith('price'),
 exampleLabel21=()=>t('Valor do exemplo histórico|Historical example value|Valor del ejemplo histórico|Wert im historischen Beispiel'),
 projected21=()=>t('Valor projetado (créditos de prática)|Projected value (practice credits)|Valor proyectado (créditos de práctica)|Hochgerechneter Wert (Übungscredits)')
-function quote21(x){
- const v=calc18(x),z=win(x);if(v==null)return quote18(x)
+function quote21(x){return quotes22(x).join('')}
+function quotes22(x){
+ const v=calc18(x),z=win(x);if(v==null)return [quote18(x)]
  const price=priceOnly21(x),row=(label,r,c,more='')=>'<div class="pair"><span>'+label+'</span><b class="'+(r<0?'loss':'good')+'">'+pct(r)+' · '+c+more+'</b></div>'
- if(z.currency===unit())return row(price?t('Variação histórica do preço|Historical price change|Variación histórica del precio|Historische Kursänderung'):t('Retorno histórico|Historical return|Rendimiento histórico|Historische Rendite'),v*100,unit())
- return row(price?t('Variação do preço na moeda de exibição|Price change in display currency|Variación del precio en la moneda de visualización|Kursänderung in Anzeigewährung'):t('Retorno na moeda de exibição|Return in display currency|Rendimiento en la moneda de visualización|Rendite in Anzeigewährung'),v*100,unit())+
- row(price?t('Variação do preço na moeda de origem|Price change in original currency|Variación del precio en la moneda de origen|Kursänderung in Ursprungswährung'):t('Retorno na moeda de origem|Return in original currency|Rendimiento en la moneda de origen|Rendite in Ursprungswährung'),z.returnPercent,z.currency,' · BIS XRU')
+ if(z.currency===unit())return [row(price?t('Variação histórica do preço|Historical price change|Variación histórica del precio|Historische Kursänderung'):t('Retorno histórico|Historical return|Rendimiento histórico|Historische Rendite'),v*100,unit())]
+ return [row(price?t('Variação do preço na moeda de exibição|Price change in display currency|Variación del precio en la moneda de visualización|Kursänderung in Anzeigewährung'):t('Retorno na moeda de exibição|Return in display currency|Rendimiento en la moneda de visualización|Rendite in Anzeigewährung'),v*100,unit()),
+ row(price?t('Variação do preço na moeda de origem|Price change in original currency|Variación del precio en la moneda de origen|Kursänderung in Ursprungswährung'):t('Retorno na moeda de origem|Return in original currency|Rendimiento en la moneda de origen|Rendite in Ursprungswährung'),z.returnPercent,z.currency,' · BIS XRU')]
 }
 const completeNote21=()=>small(t('Ao concluir esta meta, ela será encerrada e os créditos de prática reservados voltarão ao saldo disponível. Projeções futuras não serão acrescentadas.|Completing this goal closes it and returns its reserved practice credits to your available balance. Future projections are not added.|Al completar esta meta, se cerrará y sus créditos de práctica reservados volverán al saldo disponible. Las proyecciones futuras no se sumarán.|Wenn du dieses Ziel abschließt, wird es geschlossen und die reservierten Übungscredits gehen zurück ins verfügbare Guthaben. Künftige Prognosen werden nicht gutgeschrieben.'))
 const upTo21=v=>t('Você pode usar até |You can use up to |Puedes usar hasta |Du kannst bis zu ')+cash(v)+t('.|.|.| verwenden.'),
@@ -1915,7 +1921,40 @@ function adopt21(){const s=get(space+'prefs15');if(s&&(s.k!==pref.k||s.c!==pref.
 addEventListener('storage',e=>{if(!volatile&&e.key===space+'prefs15'&&R.s==='prefs'&&adopt21())prefs21()})
 function currency21(c){choice=c;prefs21()}
 const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,wealth:3})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?3:R.uid?1:2),
-place21=()=>{const g=R.uid&&goal(),s=R.external?t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS'):g?(R.explore?t('Exemplos históricos para |Historical examples for |Ejemplos históricos para |Historische Beispiele für '):t('Meta|Goal|Meta|Ziel')+': ')+g.label:'';return s?'<p class="place21">'+s+'</p>':''}
+place21=(more='')=>{const g=R.uid&&goal(),s=R.external?t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS'):g?(R.explore?t('Exemplos históricos para |Historical examples for |Ejemplos históricos para |Historische Beispiele für '):t('Meta|Goal|Meta|Ziel')+': ')+g.label:'';return s?'<p class="place21">'+s+more+'</p>':''}
+const navIcon22=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1','M3 4H9Q12 4 12 7Q12 4 15 4H21V20H15Q12 20 12 22Q12 20 9 20H3ZM12 7V22',icon21.wallet]
+const way22=(i,name,desc,act)=>b('<span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+navIcon22[i]+'"/></svg></span><span>'+name+small(desc)+'</span><span class="arrow" aria-hidden="true">›</span>',act,'item').replace('<button','<button id="way22-'+i+'"'),
+ways22=first=>'<section id="ways22" aria-labelledby="waysHead22"><h2 id="waysHead22">'+t('O que você quer fazer hoje?|What would you like to do today?|¿Qué quieres hacer hoy?|Was möchtest du heute tun?')+'</h2>'+(first?small(t('Os créditos são de prática, não são dinheiro real.|You use practice credits here, not real money.|Los créditos son de práctica, no son dinero real.|Du nutzt hier Übungscredits, kein echtes Geld.')):'')+
+way22(1,t('Planejar uma meta|Plan a goal|Planear una meta|Ein Ziel planen'),t('Descubra como chegar a um objetivo.|Discover how to reach a goal.|Descubre cómo alcanzar una meta.|Entdecke, wie du ein Ziel erreichen kannst.'),'openForm(2)')+
+way22(3,t('Entender meu patrimônio|Understand my assets|Entender mi patrimonio|Mein Vermögen verstehen'),t('Veja como o dinheiro que você já tem pode se comportar.|See how the money you already have could behave.|Mira cómo podría evolucionar el dinero que ya tienes.|Sieh, wie sich das Geld, das du bereits hast, entwickeln könnte.'),"go('wealth',{global:true})")+
+way22(2,t('Explorar possibilidades|Explore possibilities|Explorar posibilidades|Möglichkeiten entdecken'),t('Conheça opções e simule cenários.|Get to know options and explore scenarios.|Conoce opciones y simula escenarios.|Lerne Möglichkeiten kennen und spiele Szenarien durch.'),"go('catalog',{global:true})")+'</section>'
+const textSize22=()=>parseFloat(getComputedStyle(document.documentElement).fontSize),columns22=()=>innerWidth>=Math.max(900,56*textSize22()),goalsFirst22=()=>columns22()||!!db().length
+function place22(){const box=$('home22');if(!box)return;const a=$('goals22'),z=$('ways22'),[one,other]=goalsFirst22()?[a,z]:[z,a];box.classList.toggle('two22',columns22());if(one.nextElementSibling===other)return;if(one.contains(document.activeElement))one.after(other);else other.before(one)}
+const history22=()=>b(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf')+' →',"go('archive')",'text')
+// an old goal has no closing date of its own; its closing entry has one
+const ended22=g=>(g.closed==='finish'?t('Meta concluída|Goal completed|Meta completada|Ziel abgeschlossen'):t('Meta encerrada|Goal closed|Meta cerrada|Ziel beendet'))+' · '+new Date(g.closedAt??g.events.findLast(e=>e.op===g.closed).at).toLocaleDateString(L)
+let drawn22
+const fold22=d=>d.id||d.querySelector('summary').textContent,open22=()=>[...document.querySelectorAll('#app details[open]')].map(fold22),
+kept22=top=>{const same=drawn22===R.s+R.uid,was=R.open22;drawn22=R.s+R.uid;if(was){delete R.open22;history.replaceState(R,'')}return ['catalog','group','results','compare','wealth','prefs'].includes(R.s)?top?was||[]:same?open22():[]:[]}
+const byName22=(x,y)=>x.name.localeCompare(y.name,L)||idOf(x)-idOf(y),sort22=(rows,of,down)=>rows.slice().sort((x,y)=>{const v=of(x),z=of(y);return v==null||z==null?(v==null)-(z==null)||byName22(x,y):(down?z-v:v-z)||byName22(x,y)})
+let wait22=0
+function strip22(){
+ wait22=0
+ const own=$('compare22'),n=pick().length,on=!!own&&n>1,text=n+L
+ let bar=$('strip22')
+ if(!on){if(bar){const had=bar.contains(document.activeElement);bar.remove();clearance151();if(had)(own&&!own.disabled?own:$('app')).focus({preventScroll:true})}return}
+ if(!bar){bar=Object.assign(document.createElement('div'),{id:'strip22'});$('app').append(bar)}
+ if(bar.dataset.text!==text){bar.innerHTML=b(compare20(),"go('compare',context18())",'primary wide').replace('<button','<button id="compareBar22"');bar.dataset.text=text;clearance151()}
+ const q=own.getBoundingClientRect(),away=q.bottom<=0||q.top>=innerHeight-$('nav').getBoundingClientRect().height
+ if(!away&&bar.contains(document.activeElement))own.focus({preventScroll:true})
+ bar.classList.toggle('show22',away)
+}
+const soon22=()=>{wait22||=requestAnimationFrame(strip22)}
+new MutationObserver(soon22).observe($('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});addEventListener('scroll',soon22,{passive:true});addEventListener('resize',soon22)
+let more22=false
+narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside18');if(!p)return;const at=[...p.querySelectorAll('.filters button')].indexOf(document.activeElement),inside=p.contains(document.activeElement);if(!narrow20.matches)more22=!!$('more22')?.open
+ p.outerHTML=snapshot18();if(narrow20.matches)$('more22').open=more22
+ if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
 const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18}
 function render(top=true,first=false){
  drawn193=now193()
@@ -1928,20 +1967,19 @@ function render(top=true,first=false){
  $('options').innerHTML=who21()+b('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg>' ,'alerts18()','text').replace('<button','<button id="bell18" aria-label="'+remLabel()+'"')
   let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly')
  let content=privateView?maskScreen18():routes[R.s]()
- if(!privateView&&R.uid&&R.s!=='form'){let idx=content.indexOf('</section>');content=R.s==='results'&&idx>=0?layout(panel17(goal()),content.slice(0,idx+10))+content.slice(idx+10):layout(panel17(goal()),content)}
- else if(!R.external&&R.s==='group'&&list18().some(x=>x.group===R.k))content=layout(neutral(),content)
+ if(!privateView&&R.uid&&R.s!=='form'){content=layout(panel17(goal()),content)}
  else if(R.s==='asset')content='<section class="asset5">'+content+'</section>'
- const open21=R.s==='prefs'&&$('reminders21')?.open
+ const keep=kept22(top)
  $('app').innerHTML=content
- if(open21&&$('reminders21'))$('reminders21').open=true
+ document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
   let navNames=[home(),t('Metas|Goals|Metas|Ziele'),catalog(),wealthLabel()]
- $('nav').innerHTML='<div class="shell">'+['home','goals','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1','M3 4H9Q12 4 12 7Q12 4 15 4H21V20H15Q12 20 12 22Q12 20 9 20H3ZM12 7V22',icon21.wallet][i]}"/></svg>`+navNames[i],"go('"+s+"',{global:true})",i===area21()?'on':'')).join('')+'</div>'
+ $('nav').innerHTML='<div class="shell">'+['home','goals','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navIcon22[i]}"/></svg>`+navNames[i],"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
  if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
  limitedNote194()
  if(!privateView&&R.s==='form')setup4()
- after151(focus);clearance151();refresh18()
+ strip22();after151(focus);clearance151();refresh18()
  if(top){say192('');if(!first)$('app').focus({preventScroll:true});scrollTo(0,0)}
 }
 onpopstate=e=>{

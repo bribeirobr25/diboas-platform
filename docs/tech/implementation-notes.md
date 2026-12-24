@@ -261,16 +261,19 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   that the capability is off when unset, and is enabled by configuration only after its release
   blockers clear. This is the existing registry, not a new mechanism. Increments are units of
   review; milestones are units of release — only a milestone merges.
-- **Practice V20 is what `app.diboas.com` serves (`5.1165`, 2026-12-23; V20.1 since 2026-12-24).** The accepted HTML version is two committed files in
+- **Practice V20 is what `app.diboas.com` serves (`5.1165`, 2026-12-23; V20.2 since 2026-12-24).** The accepted HTML version is two committed files in
   `apps/sandbox/public/practice-v20/`: the page and one program file named by the hash of its bytes. The middleware shows the page at
   `/{locale}`, **after** the geofence; earlier addresses lead there with an uncached 307. The React screens stay in the code:
   `PRACTICE_V20=off` in Vercel plus a redeploy brings them back. Rules that must hold:
   - **Never put code in an HTML attribute.** The security policy blocks it. A control carries `data-click`, `data-change` or
-    `data-input`, and the closed list at the end of the program file runs it. A new action needs its name in that list.
+    `data-input`, and the closed list at the end of the program file runs it. A new action needs its name in that list; a listener for
+    another event (`toggle`) is set in the program itself.
   - **Never edit the program without renaming it to its new hash** and updating the page. Browsers keep the file for a year.
   - **The long cache is set in the middleware, only on a delivered file.** In `next.config` it would also mark a refused country's 451.
   - **A figure's label follows its method.** A result without interest, coupons or dividends, and every stablecoin, is a "price change",
     never a "return" (`priceOnly21`).
+  - **The list is one order by the exact figure, never a ranking.** No figure comes last in both directions (`sort22`), and the list says so.
+  - **Without a comparable result, the specific reason stays in the open**, never inside a closed part.
   - V20 saves only in the browser (`db191:*` and its own database). It does not read or remove the earlier app's data.
     Guard: `apps/sandbox/src/__tests__/practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
 
