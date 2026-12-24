@@ -82,6 +82,10 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     await expect(reforms.getByRole('heading', { level: 3 })).toHaveText(
       'When countries change their money'
     );
+    const franklin = page.locator('main a[href$="/en/learn/franklin-compound-interest"]');
+    await expect(franklin.getByRole('heading', { level: 3 })).toHaveText(
+      'A gift designed to outlive its giver'
+    );
 
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);

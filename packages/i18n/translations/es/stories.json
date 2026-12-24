@@ -108,5 +108,99 @@
       "dollar-role": "Banco central de EE. UU.: por qué se usa el dólar en el mundo",
       "dollar-funding": "Banco de Pagos Internacionales: financiación en dólares entre países"
     }
+  },
+  "franklin-compound-interest": {
+    "title": "Una ayuda que pasó de generación en generación",
+    "description": "En 1790, Benjamin Franklin dejó dinero a dos ciudades, con un plan de doscientos años para ayudar a jóvenes artesanos. ¿Qué nos dice sobre los intereses y el tiempo?",
+    "category": "Ahorrar e invertir",
+    "format": "Historia · 4 min de lectura",
+    "period": "De 1789 a la década de 1990 · Estados Unidos",
+    "subtitle": "El plan de doscientos años de Benjamin Franklin",
+    "photos": {
+      "franklin-print": {
+        "alt": "Grabado de Benjamin Franklin sentado ante su escritorio, con unos papeles en la mano y un aparato eléctrico al lado.",
+        "caption": "Benjamin Franklin en su escritorio, en un grabado realizado entre 1763 y 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "Una pequeña ayuda puede abrir una puerta",
+        "body": [
+          "Imagina a alguien que ha aprendido un oficio y quiere abrir su propio taller. Sabe cómo trabajar, pero todavía no tiene dinero para comprar las herramientas. Una ayuda en el momento oportuno puede cambiar muchas cosas.",
+          "Benjamin Franklin sabía lo que era eso. Aprendió el oficio de impresor en Boston y más tarde abrió su negocio en Filadelfia. En el añadido que hizo a su testamento en 1789, recordó los préstamos de dos amigos que le habían ayudado a empezar. Quería dar una oportunidad a otros jóvenes de aquellas ciudades cuando él ya no estuviera. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "Un plan para personas a las que nunca conocería",
+        "body": [
+          "Franklin murió en 1790. Dejó 1.000 libras esterlinas a Boston y la misma cantidad a Filadelfia, para que se administraran en sendos fondos. Según sus instrucciones originales, determinados jóvenes artesanos que habían completado su aprendizaje podían obtener préstamos al 5% de interés. Había limitaciones propias de la época: debían ser hombres casados y menores de 25 años. [order-1990,will]",
+          "El dinero que se devolvía podía prestarse de nuevo. Franklin quería que, al cabo de un siglo, una buena parte se dedicara a una obra de interés público y que el resto siguiera funcionando durante otro siglo. ¿Te imaginas hacer un plan para personas a las que nunca llegarás a conocer? [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "¿De dónde sale el dinero de más?",
+        "body": [
+          "Dejemos un momento las cuentas reales de Franklin y hagamos una cuenta sencilla. Imagina que 100 unidades de dinero generan un 5% de interés una vez al año, siempre al mismo tipo. No contamos nuevos ingresos, retiradas, comisiones, impuestos ni inflación.",
+          "En el segundo año, el 5% se calcula sobre 105, no solo sobre los 100 del principio. Esos 0,25 de más son intereses generados por otros intereses. A eso lo llamamos interés compuesto. [compounding]",
+          "Al cabo de diez años, en estas mismas condiciones imaginarias, el saldo sería de 162,89. Si los intereses se calculan siempre sobre los 100 iniciales, el dinero original más diez años de intereses suman 150,00. La diferencia no aparece por arte de magia. La cantidad sobre la que se calculan los intereses va cambiando.",
+          "Ahora piensa en la otra cara de la moneda. Si, según las condiciones de una deuda, los intereses pendientes se añaden al importe que debes, los siguientes intereses pueden calcularse sobre una cantidad mayor. La misma idea puede encarecer una deuda. No todos los préstamos funcionan así: influyen el contrato, las normas aplicables, los pagos y las comisiones. [unpaid-interest]"
+        ],
+        "note": "Sobre el ejemplo: estas cifras sirven para entender un cálculo. No son las cuentas históricas de Franklin, un tipo de interés ofrecido ni una previsión de lo que ocurrirá con tu dinero."
+      },
+      "outcome": {
+        "title": "¿Y qué pasó con aquel dinero?",
+        "body": [
+          "Los fondos fueron reales, pero sus valores no siguieron una curva matemática perfecta. Hubo personas que los administraron, concedieron préstamos y destinaron dinero a los fines públicos previstos. Las instrucciones originales también indicaban que parte de los fondos debía utilizarse al cabo de los primeros cien años. [order-1990,exhibition]",
+          "La Biblioteca del Congreso de Estados Unidos documenta que las donaciones ayudaron a crear centros de formación profesional y que el dinero restante de ambos fondos, valorado en más de siete millones de dólares estadounidenses, se destinó a centros educativos y becas alrededor de 1990. Los registros de Massachusetts de finales de 1990 señalan que el segundo periodo de cien años del fondo de Boston debía terminar en junio de 1991 y que el estado esperaba recibir la mayor parte de lo que le correspondía a lo largo de los diez años siguientes. [order-1990,exhibition]",
+          "Es una historia de personas que dieron continuidad a un propósito a largo plazo. No demuestra que una inversión pueda generar un tipo fijo durante doscientos años ni que su valor siga el ritmo del coste de la vida."
+        ]
+      },
+      "relevance": {
+        "title": "¿Y eso qué tiene que ver con mis planes?",
+        "body": [
+          "Piensa en algo que te gustaría conseguir, ya sea hacer un curso o realizar un viaje. No es lo mismo apartar dinero, recibir los intereses pactados en unas condiciones concretas o tener una inversión cuyo valor de mercado pueda subir o bajar. Las comisiones y los impuestos pueden reducir lo que te queda. Si suben los precios, con la misma cantidad quizá puedas comprar menos.",
+          "El tiempo influye en el resultado, pero también importa cómo crece el dinero, qué costes hay y si necesitas utilizarlo por el camino. La historia de Franklin ayuda a ver esa diferencia. No te dice qué hacer con tu dinero."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 unidades de dinero al 5% anual",
+        "columns": {
+          "when": "Cuándo",
+          "balance": "Saldo si no se retiran los intereses",
+          "interest": "Intereses de ese año"
+        },
+        "rows": [
+          {
+            "when": "Al empezar",
+            "balance": "100,00",
+            "interest": "todavía ninguno"
+          },
+          {
+            "when": "Después de 1 año",
+            "balance": "105,00",
+            "interest": "5,00"
+          },
+          {
+            "when": "Después de 2 años",
+            "balance": "110,25",
+            "interest": "5,25"
+          }
+        ],
+        "extra": "0,25 son intereses sobre intereses"
+      }
+    },
+    "nextStep": {
+      "title": "¿Te da curiosidad cómo funciona el cálculo?",
+      "body": "Explóralo con cifras imaginarias que tú elijas en la <calculator>calculadora de interés compuesto</calculator>. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: registro oficial de la donación de Franklin (Orden Ejecutiva 294, 1990)",
+      "will": "Una cronología de Franklin, con fragmentos de su testamento (páginas 29 y 30)",
+      "compounding": "Investor.gov: ¿qué es el interés compuesto?",
+      "unpaid-interest": "Oficina de protección al consumidor de EE. UU. (CFPB): cuando los intereses impagados se suman a la deuda",
+      "exhibition": "Exposición de la Biblioteca del Congreso: Filadelfia acepta el legado de Franklin"
+    }
   }
 }

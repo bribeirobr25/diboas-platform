@@ -8,7 +8,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/config';
 
 interface UseLanguageSwitcherReturn {
   isOpen: boolean;

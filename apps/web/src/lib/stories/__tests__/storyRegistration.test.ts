@@ -26,6 +26,10 @@ const ELSEWHERE: Record<StoryId, [string, string]> = {
     'Brazil, Argentina and Zimbabwe: three true stories',
     'Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources',
   ],
+  'franklin-compound-interest': [
+    "Benjamin Franklin's two-hundred-year plan",
+    "Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources",
+  ],
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(

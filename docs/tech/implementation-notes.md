@@ -1431,7 +1431,7 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   `#story-gold-window-1971`. Story ids are public addresses: never rename one.
 - Gates GOLD-INVARIANTS-1 and GOLD-JOURNEY-1.
 
-## Learn stories (`/learn/monetary-reforms` and the stories after it, 2026-12-24 — do not regress)
+## Learn stories (`/learn/monetary-reforms`, `/learn/franklin-compound-interest` and the stories after it, 2026-12-24 — do not regress)
 
 One article page for every written Learn story: data in `apps/web/src/lib/stories/registry.ts` (blocks in order, named
 links, sources), texts in the one `stories` namespace, page in `components/Pages/StoryArticle`.
@@ -1439,12 +1439,17 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **Rendered on the server.** The article adds no script of its own (Next still repeats the
   rendered text in the page's data, as for any server component). Never pass the `stories` catalogue to
   `PageI18nProvider`, and never import the registry from a client component: the Learn page reads `lib/stories/cards.ts`.
-- **One namespace for all stories.** Each namespace costs four browser files, and the file budget has few left. It is not
-  named `learn-…`: that prefix is the talks' family in several checks.
+- **One namespace for all stories,** so one place holds the texts and their approval. It is not named `learn-…`: that prefix is the talks' family in several checks.
 - **Text marks:** `*emphasis*`, `<name>link</name>`, `[source,source]`. They become parts, never HTML. Sources are named
   in the text; the number the reader sees is the position in the registry.
 - **A changed text fails `storyContent.test.ts`** until it has been read again and its hash updated in `approved.ts`.
 - **1944 and 1971 are told only in the gold timeline;** stories link to them.
+- **A picture** (`photo`) comes after the first section in the page's order at every width; from 1100 px it sits beside the
+  text by grid, never by `order`. Its real width, height and checksum are in the registry with the holder's page, credit
+  and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its
+  description takes its place, also when the error came before React listened.
+- **A figure with numbers is a table** (`GrowingBalance`), fixed column shares, no colour or curve that could look like a
+  promise. The test calculates the numbers again in each language.
 - Story reading is not measured, as on the gold and Bitcoin pages.
 - Gates STORY-INVARIANTS-1 and STORY-JOURNEY-1.
 
@@ -1481,6 +1486,6 @@ architecture delegated in `DR-2026-12-15-btc-history-architecture-delegated`).
 - **Image `sizes` are measured, not guessed:** after any change to the files in `apps/web/scripts/btc-history/fingerprint.mjs`
   rebuild, `next start`, and run `node apps/web/scripts/btc-history/measure-image-sizes.mjs`; `images.test.ts` fails
   on a stale fingerprint.
-- **Bundle budget:** the page's catalogues are lazy client chunks (the i18n loader's template import), which raised
-  `check:budget`'s total to 5250 KB; the first-load cost is guarded by BTC-JOURNEY-1's per-language document budget.
+- **Bundle budget:** the page's catalogues are no browser files since 2026-12-24 (gate I18N-CLIENT-1; until then every
+  catalogue was one); the first-load cost is guarded by BTC-JOURNEY-1's per-language document budget.
 - Gates: BTC-SYNC-1, BTC-SCOPE-1, BTC-INVARIANTS-1, BTC-JOURNEY-1 (`engineering-gates.md`).

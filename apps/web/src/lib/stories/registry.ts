@@ -94,6 +94,69 @@ export const STORIES = {
       },
     ],
   },
+  'franklin-compound-interest': {
+    id: 'franklin-compound-interest',
+    path: ROUTES.LEARN_FRANKLIN,
+    messages: 'stories.franklin-compound-interest',
+    ogType: 'learn-franklin-compound-interest',
+    period: true,
+    photo: {
+      id: 'franklin-print',
+      file: '/assets/stories/franklin-print.avif',
+      width: 775,
+      height: 1024,
+      sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+      source: 'https://www.loc.gov/pictures/item/2003674083/',
+      credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
+      rights:
+        'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
+    },
+    blocks: [
+      { kind: 'section', id: 'help' },
+      { kind: 'section', id: 'plan' },
+      {
+        kind: 'section',
+        id: 'example',
+        figure: { id: 'growing-balance', after: 0 },
+        note: true,
+      },
+      { kind: 'section', id: 'outcome' },
+      { kind: 'section', id: 'relevance' },
+      { kind: 'nextStep' },
+    ],
+    links: {
+      calculator: '/tools/compound-interest',
+      talk: ROUTES.LEARN_COMPOUND_INTEREST,
+    },
+    sources: [
+      {
+        id: 'order-1990',
+        url: 'https://www.mass.gov/executive-orders/no-294-governors-commission-on-the-benjamin-franklin-trust-fund',
+        language: 'en',
+      },
+      // Printed page 29 is page 31 of the scan.
+      {
+        id: 'will',
+        url: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/chronologyofbenj00hays/chronologyofbenj00hays.pdf#page=31',
+        language: 'en',
+      },
+      {
+        id: 'compounding',
+        url: 'https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest',
+        language: 'en',
+      },
+      {
+        id: 'unpaid-interest',
+        url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-negative-amortization-en-103/',
+        language: 'en',
+      },
+      {
+        id: 'exhibition',
+        url: 'https://www.loc.gov/exhibits/franklin/franklin-epitaph.html#obj57',
+        language: 'en',
+      },
+    ],
+  },
 } as const satisfies Record<string, Story>;
 
 export type StoryId = keyof typeof STORIES;

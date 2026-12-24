@@ -53,6 +53,8 @@ Assets use **AVIF**, with the two page-only exceptions below. Next.js `<Image>` 
 
 **Exception 2, page-only: the drawings in `public/assets/gold-history/`** (`/learn/gold-history`). Sixteen small SVG files drawn for that page, served as they are (`unoptimized`), with no scripts and no outside references (`goldHistoryContent.test.ts`). The page's six authentic pictures are AVIF.
 
+**Pictures of the Learn stories: `public/assets/stories/`**, AVIF. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
+
 When adding new assets:
 
 - Convert to AVIF before committing (best compression for modern browsers)

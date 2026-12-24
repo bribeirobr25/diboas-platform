@@ -51,7 +51,8 @@ export type OGPageType =
   // /learn/gold-history (docs #392)
   | 'learn-gold-history'
   // Learn stories (docs #387)
-  | 'learn-monetary-reforms';
+  | 'learn-monetary-reforms'
+  | 'learn-franklin-compound-interest';
 
 interface OGTemplateConfig {
   title: string;
@@ -234,6 +235,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
     badge: 'Learn',
     theme: 'teal',
   },
+  'learn-franklin-compound-interest': {
+    title: 'A gift designed to outlive its giver',
+    subtitle: "Benjamin Franklin's two-hundred-year plan",
+    badge: 'Learn',
+    theme: 'teal',
+  },
 };
 
 // Warm editorial brand palette (2026-07-13, F-BRAND / G-3). OG images render
@@ -404,5 +411,6 @@ export function isValidPageType(page: string): page is OGPageType {
     'learn-bitcoin-history',
     'learn-gold-history',
     'learn-monetary-reforms',
+    'learn-franklin-compound-interest',
   ].includes(page);
 }

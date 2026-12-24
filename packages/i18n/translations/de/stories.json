@@ -108,5 +108,99 @@
       "dollar-role": "US-Notenbank: warum der Dollar weltweit genutzt wird",
       "dollar-funding": "Bank für Internationalen Zahlungsausgleich: Dollarfinanzierung über Landesgrenzen hinweg"
     }
+  },
+  "franklin-compound-interest": {
+    "title": "Eine Hilfe, die Generationen erreichte",
+    "description": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?",
+    "category": "Sparen und investieren",
+    "format": "Geschichte · 4 Min. Lesezeit",
+    "period": "1789–1990er-Jahre · Vereinigte Staaten",
+    "subtitle": "Benjamin Franklins Plan für zweihundert Jahre",
+    "photos": {
+      "franklin-print": {
+        "alt": "Druck: Benjamin Franklin sitzt am Schreibtisch und hält Papiere in der Hand. Neben ihm steht ein elektrisches Gerät.",
+        "caption": "Benjamin Franklin an seinem Schreibtisch, auf einem Druck aus der Zeit zwischen 1763 und 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "Eine kleine Hilfe kann Türen öffnen",
+        "body": [
+          "Stell dir jemanden vor, der ein Handwerk gelernt hat und eine eigene Werkstatt eröffnen möchte. Das Können ist da, aber für die Werkzeuge fehlt noch das Geld. Eine kleine Hilfe zur richtigen Zeit kann viel verändern.",
+          "Benjamin Franklin kannte das aus eigener Erfahrung. Er lernte in Boston das Druckerhandwerk und machte sich später in Philadelphia selbstständig. In einem Nachtrag von 1789 zu seinem Testament erinnerte er an die Darlehen von zwei Freunden, die ihm damals den Anfang ermöglicht hatten. Auch andere junge Menschen in diesen beiden Städten sollten eine Chance bekommen, wenn er selbst nicht mehr da war. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "Ein Plan für Menschen, die er nie kennenlernen würde",
+        "body": [
+          "Franklin starb 1790. Er hinterließ Boston und Philadelphia jeweils 1.000 Pfund Sterling, die treuhänderisch verwaltet werden sollten. Nach seinen ursprünglichen Regeln konnten bestimmte junge Handwerker mit abgeschlossener Lehre daraus Darlehen zu 5% Zinsen erhalten. Dabei galten Beschränkungen, die von der damaligen Zeit geprägt waren: Die Darlehensnehmer mussten verheiratete Männer unter 25 Jahren sein. [order-1990,will]",
+          "Das zurückgezahlte Geld konnte erneut verliehen werden. Franklin wollte, dass nach hundert Jahren ein großer Teil einem öffentlichen Vorhaben zugutekam und der Rest ein weiteres Jahrhundert lang im Fonds blieb. Kannst du dir vorstellen, für Menschen zu planen, denen du nie begegnen wirst? [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "Woher kommt das zusätzliche Geld?",
+        "body": [
+          "Lassen wir Franklins tatsächliche Konten einmal beiseite und rechnen mit einem kleinen Beispiel. Stell dir vor, 100 Geldeinheiten werden einmal im Jahr mit 5% verzinst, bei unverändertem Zinssatz. Weitere Einzahlungen, Entnahmen, Gebühren, Steuern und Inflation lassen wir außen vor.",
+          "Im zweiten Jahr werden die 5% auf 105 berechnet, nicht nur auf die ursprünglichen 100. Die zusätzlichen 0,25 sind Zinsen auf bereits erhaltene Zinsen. Daher der Name Zinseszins. [compounding]",
+          "Nach zehn Jahren wären es unter denselben angenommenen Bedingungen 162,89. Würden die Zinsen immer nur auf die ursprünglichen 100 berechnet, ergäben Startbetrag und zehn Jahre Zinsen zusammen 150,00. Das zusätzliche Geld entsteht nicht aus dem Nichts. Der Betrag, auf den die Zinsen berechnet werden, verändert sich.",
+          "Und nun die andere Seite: Werden nach den Bedingungen eines Kredits nicht bezahlte Zinsen zur Restschuld hinzugerechnet, können die nächsten Zinsen auf den höheren Betrag berechnet werden. Dasselbe Prinzip kann einen Kredit also verteuern. Nicht jeder Kredit funktioniert so. Vertrag, geltende Regeln, Zahlungen und Gebühren machen einen Unterschied. [unpaid-interest]"
+        ],
+        "note": "Zu diesem Beispiel: Die Zahlen veranschaulichen eine Rechnung. Sie stammen nicht aus Franklins historischen Konten, sind kein Zinsangebot und keine Prognose für dein Geld."
+      },
+      "outcome": {
+        "title": "Was ist aus der Hilfe geworden?",
+        "body": [
+          "Die Fonds gab es wirklich, doch ihre Werte folgten keiner perfekten mathematischen Kurve. Menschen verwalteten die Fonds, vergaben Darlehen und setzten Geld für die vorgesehenen öffentlichen Zwecke ein. Schon im ursprünglichen Plan war festgelegt, dass nach den ersten hundert Jahren ein Teil ausgegeben werden sollte. [order-1990,exhibition]",
+          "Die amerikanische Library of Congress berichtet, dass die Vermächtnisse zur Gründung von Berufsschulen beitrugen und das restliche Geld aus beiden Fonds im Wert von mehr als sieben Millionen US-Dollar um 1990 an Schulen und Stipendienfonds floss. Aus Unterlagen von Massachusetts von Ende 1990 geht hervor, dass die zweite hundertjährige Laufzeit des Bostoner Fonds im Juni 1991 enden sollte und der Bundesstaat den größten Teil seines Anteils erst in den zehn Jahren danach erwartete. [order-1990,exhibition]",
+          "Das ist die Geschichte von Menschen, die ein langfristiges Vorhaben weitergetragen haben. Sie beweist nicht, dass eine Geldanlage zweihundert Jahre lang einen festen Zins bringt oder mit den Lebenshaltungskosten Schritt hält."
+        ]
+      },
+      "relevance": {
+        "title": "Und was hat das mit meinen Plänen zu tun?",
+        "body": [
+          "Denk an etwas, das du gern verwirklichen möchtest, etwa eine Weiterbildung oder eine Reise. Es macht einen Unterschied, ob du einfach Geld beiseitelegst, Zinsen zu vertraglich vereinbarten Bedingungen erhältst oder eine Anlage besitzt, deren Marktwert steigen oder fallen kann. Gebühren und Steuern können verringern, was dir bleibt. Und wenn die Preise steigen, kannst du dir für denselben Betrag womöglich weniger kaufen.",
+          "Die Zeit kann das Ergebnis eines Plans verändern. Genauso kommt es darauf an, wie das Geld wächst, welche Kosten entstehen und ob du es zwischendurch brauchst. Franklins Geschichte macht das anschaulich. Sie sagt dir nicht, was du mit deinem eigenen Geld tun sollst."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 Geldeinheiten zu 5% im Jahr",
+        "columns": {
+          "when": "Wann",
+          "balance": "Guthaben, wenn die Zinsen darauf bleiben",
+          "interest": "Zinsen in diesem Jahr"
+        },
+        "rows": [
+          {
+            "when": "Am Anfang",
+            "balance": "100,00",
+            "interest": "noch keine"
+          },
+          {
+            "when": "Nach 1 Jahr",
+            "balance": "105,00",
+            "interest": "5,00"
+          },
+          {
+            "when": "Nach 2 Jahren",
+            "balance": "110,25",
+            "interest": "5,25"
+          }
+        ],
+        "extra": "davon 0,25 Zinseszins"
+      }
+    },
+    "nextStep": {
+      "title": "Möchtest du sehen, wie die Rechnung funktioniert?",
+      "body": "Probiere sie mit selbst gewählten Beispielzahlen im <calculator>Zinseszins-Rechner</calculator> aus. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: amtliche Darstellung von Franklins Vermächtnis (Executive Order 294, 1990)",
+      "will": "Eine Chronologie Franklins mit Auszügen aus seinem Testament (Seiten 29 und 30)",
+      "compounding": "Investor.gov: Was ist Zinseszins?",
+      "unpaid-interest": "US-Verbraucherschutzbehörde (CFPB): wenn unbezahlte Zinsen zur Kreditschuld hinzukommen",
+      "exhibition": "Ausstellung der Library of Congress: Philadelphia nimmt Franklins Vermächtnis an"
+    }
   }
 }

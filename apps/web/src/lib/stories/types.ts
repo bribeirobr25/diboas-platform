@@ -9,13 +9,34 @@ export interface StorySource {
 }
 
 /** Each has its own component in `StoryArticle/figures`. */
-export type StoryFigureId = 'three-changes';
+export type StoryFigureId = 'three-changes' | 'growing-balance';
 
 export type StoryBlock =
-  | { kind: 'section'; id: string }
+  | {
+      kind: 'section';
+      id: string;
+      /** A figure placed after the paragraph with this position (0 = the first). */
+      figure?: { id: StoryFigureId; after: number };
+      /** A small note below the section's text (`sections.<id>.note`). */
+      note?: true;
+    }
   | { kind: 'figure'; id: StoryFigureId }
   | { kind: 'nextStep' }
   | { kind: 'details' };
+
+/** An archive picture. Alt text and caption are `photos.<id>.*` in the catalogue. */
+export interface StoryPhotoData {
+  id: string;
+  file: string;
+  width: number;
+  height: number;
+  sha256: string;
+  /** The holder's page for the picture. */
+  source: string;
+  credit: string;
+  /** What the holder says about reuse, and why the picture may be shown. */
+  rights: string;
+}
 
 export interface Story {
   id: string;
@@ -23,6 +44,10 @@ export interface Story {
   /** Where the story's texts start in the flattened catalogue. */
   messages: string;
   ogType: string;
+  /** Where and when, under the title (`period`). */
+  period?: true;
+  /** Beside the opening on a wide screen, after the first section on a narrow one. */
+  photo?: StoryPhotoData;
   blocks: readonly StoryBlock[];
   /** What `<name>…</name>` in the text opens: a site path or the Practice app. */
   links: Readonly<Record<string, string>>;

@@ -7,7 +7,8 @@ import { ToolPage } from '@/components/Sections/ToolPage';
 import { CurrencyDepreciationCalculator } from '@/components/Sections/CurrencyDepreciationCalculator';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
-import { buildToolStructuredData, toolMetadata } from '@/lib/tools';
+import { buildToolStructuredData } from '@/lib/tools';
+import { toolMetadata } from '@/lib/tools/metadata';
 import type { LocalePageProps } from '@/types/page';
 
 export const dynamic = 'force-dynamic';

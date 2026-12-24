@@ -33,8 +33,6 @@ export {
   TOOL_DESCRIPTORS,
 } from './constants';
 
-export { toolMetadata } from './metadata';
-
 export { buildToolStructuredData, buildToolsIndexStructuredData } from './structuredData';
 
 export {

@@ -202,6 +202,17 @@ export const PAGE_SEO_CONFIG = {
       'Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.',
     keywords: ['currency reform', 'Plano Real', 'corralito', 'Zimbabwe Gold ZiG'],
   },
+  'learn/franklin-compound-interest': {
+    title: 'A gift designed to outlive its giver',
+    description:
+      'In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?',
+    keywords: [
+      'Benjamin Franklin',
+      'Franklin trust',
+      'compound interest history',
+      'interest on interest',
+    ],
+  },
   'learn/compound-interest': {
     title: 'How money can grow',
     description:

@@ -3,15 +3,17 @@
  * approved with (docs #387).
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { goldEventIds } from '@/lib/gold-history/data';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
-import { STORIES, type StoryId } from '../registry';
+import { getLessonBySlug } from '@/lib/learn/registry';
+import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
+import type { StoryBlock } from '../types';
 import { APPROVED, APPROVED_UI } from './approved';
 
 const TRANSLATIONS = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
@@ -64,10 +66,24 @@ describe.each(ids)('story %s', (id) => {
 
   it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
     const c = catalogue(locale)[id];
-    const of = (kind: string) =>
-      story.blocks.flatMap((b) => (b.kind === kind && 'id' in b ? [b.id as string] : []));
-    expect(Object.keys(c.sections)).toEqual(of('section'));
-    expect(Object.keys(c.figures)).toEqual(of('figure'));
+    const blocks: readonly StoryBlock[] = getStory(id).blocks;
+    const sections = blocks.filter((b) => b.kind === 'section');
+    expect(Object.keys(c.sections)).toEqual(sections.map((b) => b.id));
+    expect(Object.keys(c.figures ?? {})).toEqual(
+      blocks.flatMap((b) =>
+        b.kind === 'figure' ? [b.id] : b.kind === 'section' && b.figure ? [b.figure.id] : []
+      )
+    );
+    for (const { id: section, note, figure } of sections) {
+      const own = (c.sections as Record<string, Texts>)[section];
+      expect('note' in own, section).toBe(note === true);
+      if (figure) expect(figure.after).toBeLessThan((own.body as string[]).length);
+    }
+    const { photo, period } = getStory(id);
+    expect(Object.keys(c.photos ?? {})).toEqual(photo ? [photo.id] : []);
+    expect('period' in c).toBe(period === true);
+    for (const kind of ['nextStep', 'details'])
+      expect(kind in c, kind).toBe(blocks.some((b) => b.kind === kind));
     expect(Object.keys(c.sources)).toEqual(story.sources.map((s) => s.id));
     expect(Object.keys(flat(locale)).sort()).toEqual(Object.keys(flat('en')).sort());
     for (const s of strings(c)) expect(s.trim().length).toBeGreaterThan(0);
@@ -118,7 +134,11 @@ describe.each(ids)('story %s', (id) => {
       for (const [key, text] of Object.entries(flat('en'))) {
         if (!key.startsWith(`${story.messages}.`)) continue;
         expect(numbers(c[key]), key).toEqual(numbers(text));
-        if (/\.(body|title|subtitle|description|category|caption|what)/.test(key))
+        if (
+          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|extra)/.test(
+            key
+          )
+        )
           expect(c[key], key).not.toBe(text);
       }
     }
@@ -152,14 +172,84 @@ describe('links out of the stories', () => {
       for (const href of Object.values(STORIES[id].links) as string[]) {
         if (href === PRACTICE_APP_URL) continue;
         const [page, hash] = href.split('#');
+        if (getLessonBySlug(page.replace('/learn/', ''))) continue;
         expect(() => readFileSync(path.join(app, page, 'page.tsx')), href).not.toThrow();
         if (hash) expect(goldEventIds, href).toContain(hash.replace(/^story-/, ''));
       }
   });
 
-  it('should say in Practice links and the closing note that nothing here is a prediction', () => {
-    const denial = { en: 'Neither is', 'pt-BR': 'Nenhuma das', es: 'Ninguna de', de: 'Keines der' };
+  it('should say beside its tools that nothing here is a prediction or an offer', () => {
+    const DENIAL: Record<StoryId, [string, Record<string, string>]> = {
+      'monetary-reforms': [
+        'nextStep.body',
+        { en: 'Neither is', 'pt-BR': 'Nenhuma das', es: 'Ninguna de', de: 'Keines der' },
+      ],
+      'franklin-compound-interest': [
+        'sections.example.note',
+        {
+          en: "not Franklin's actual account records, an offered rate or a projection",
+          'pt-BR': 'uma taxa de juros oferecida nem uma projeção',
+          es: 'un tipo de interés ofrecido ni una previsión',
+          de: 'kein Zinsangebot und keine Prognose',
+        },
+      ],
+    };
+    for (const id of ids)
+      for (const l of SUPPORTED_LOCALES)
+        expect(flat(l)[`stories.${id}.${DENIAL[id][0]}`]).toContain(DENIAL[id][1][l]);
+  });
+});
+
+describe('pictures of the stories', () => {
+  const photos = ids.flatMap((id) => getStory(id).photo ?? []);
+  const folder = path.resolve(__dirname, '../../../../public/assets/stories');
+
+  it('should serve the approved files, whole, without personal metadata, and no unused one', () => {
+    expect(readdirSync(folder).sort()).toEqual(photos.map((p) => path.basename(p.file)).sort());
+    for (const photo of photos) {
+      const bytes = readFileSync(path.join(folder, path.basename(photo.file)));
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(photo.sha256);
+      expect(bytes.subarray(4, 12).toString()).toBe('ftypavif');
+      expect(bytes.includes('Exif')).toBe(false);
+      // The size written in the file ("ispe": width and height), so the space reserved is the picture's own.
+      const at = bytes.indexOf('ispe') + 8;
+      expect([bytes.readUInt32BE(at), bytes.readUInt32BE(at + 4)]).toEqual([
+        photo.width,
+        photo.height,
+      ]);
+    }
+  });
+
+  it('should keep the print as its library describes it', () => {
+    const photo = getStory('franklin-compound-interest').photo;
+    expect(photo?.source).toBe('https://www.loc.gov/pictures/item/2003674083/');
+    expect(photo?.credit).toMatch(/Edward Fisher, after Mason Chamberlin.*LC-DIG-ppmsca-10083/);
+    expect(photo?.rights).toContain('No known restrictions on publication');
     for (const l of SUPPORTED_LOCALES)
-      expect(flat(l)['stories.monetary-reforms.nextStep.body']).toContain(denial[l]);
+      expect(flat(l)['stories.franklin-compound-interest.photos.franklin-print.caption']).toMatch(
+        /1763.*1785/
+      );
+  });
+});
+
+describe('the arithmetic of the Franklin story', () => {
+  it.each(SUPPORTED_LOCALES)('should be 100 units at 5%% a year in %s', (locale) => {
+    const number = (n: number) =>
+      new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+        n
+      );
+    const t = (key: string) => flat(locale)[`stories.franklin-compound-interest.${key}`];
+    let balance = 100;
+    expect(t('figures.growing-balance.rows.0.balance')).toBe(number(balance));
+    for (const year of [1, 2]) {
+      const interest = balance * 0.05;
+      balance += interest;
+      expect(t(`figures.growing-balance.rows.${year}.interest`)).toBe(number(interest));
+      expect(t(`figures.growing-balance.rows.${year}.balance`)).toBe(number(balance));
+    }
+    expect(t('figures.growing-balance.extra')).toContain(number(100 * 0.05 * 0.05));
+    expect(t('sections.example.body.1')).toContain(number(100 * 0.05 * 0.05));
+    expect(t('sections.example.body.2')).toContain(number(100 * 1.05 ** 10));
+    expect(t('sections.example.body.2')).toContain(number(100 + 10 * 5));
   });
 });
