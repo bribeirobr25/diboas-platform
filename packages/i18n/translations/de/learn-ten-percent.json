@@ -1,70 +1,66 @@
 {
   "seo": {
-    "title": "Die 10%: der Startpunkt aus Babylon, erklärt",
-    "description": "Klein zum Hergeben, groß, dass es zählt. Woher das Zehntel kommt, warum 1% besser ist als 0%, und wie du deine eigene Zahl siehst."
+    "title": "Was bedeuten die 10%?",
+    "description": "Ein Zehntel ist ein Beispiel, keine Regel. Sehen wir uns den Prozentsatz an."
   },
   "lesson": {
-    "h1": "Die 10%.",
+    "h1": "Was bedeuten die 10%?",
     "readTime": "~5 Min Lesezeit"
   },
   "beat1": {
-    "title": "Wie viel? Ein Zehntel.",
+    "title": "Ein Zehntel wovon?",
     "body": [
-      "Talk 3 sagte: Zahl dich zuerst, und wich der Frage aus: wie viel? Hier ist die berühmte Antwort, und sie klingt fast zu einfach. Zehn Prozent.",
-      "Dasselbe Buch wie letztes Mal. Babylon: \"Ein Teil von allem, was du verdienst, gehört dir zum Behalten, und es sei nicht weniger als ein Zehntel.\" Zehn Prozent.",
-      "Warum sie 4.000 Jahre gehalten hat: klein genug, dass du dich in ein, zwei Monaten daran gewöhnst, ohne sie zu leben, groß genug, dass sie mit der Zeit zu etwas wird, das dein Leben verändert. Klein zum Hergeben, groß zum Bekommen. Deshalb sind es zehn und nicht fünfzig."
+      "Vielleicht hast du davon gehört, ein Zehntel des Geldes zurückzulegen, das hereinkommt. Damit lässt sich eine Summe beschreiben. Es ist kein Gesetz, das jeder befolgen muss.",
+      "Eine bekannte neuzeitliche Quelle der Idee sind die im alten Babylon spielenden Finanzparabeln von George S. Clason, die ab 1926 verbreitet und später als Der reichste Mann von Babylon veröffentlicht wurden. Das sind literarische Geschichten, kein Beleg dafür, dass die Zehn-Prozent-Regel vor viertausend Jahren existierte.",
+      "Bei 3.000 € Nettoeinkommen sind zehn Prozent 300 €. Ein Prozent sind 30 €. Bei anderem Einkommen ändern sich die Beträge. Ein Zehntel kann schwer oder gar nicht möglich sein."
     ]
   },
   "beat2": {
-    "title": "Keine Regel. Ein Startpunkt.",
+    "title": "Dein Alltag ist der Ausgangspunkt",
     "intro": [
-      "Klartext: Vielleicht sind 10% gerade nicht drin. Wenn nicht, dann schlägt ein Prozent, zuerst gezahlt, null Prozent jedes Mal. Die Zahl ist nicht der Punkt, die Gewohnheit ist es. Fang da an, wo du wirklich stehst.",
-      "Ich sage dir nicht, du sollst 10% von einem Geld sparen, das du nicht hast. Zehn Prozent sind ein berühmter *Startpunkt*, kein Gesetz, und ganz sicher nichts, das diBoaS dir vorschreibt. Die Zahl wählst du."
+      "Miete, Essen, Fahrtkosten, Schulden und Unerwartetes können das gesamte Geld eines Monats aufbrauchen. Es ist keine Schande, nichts zurückzulegen. Nur um eine Sparquote zu erreichen Geld zu leihen, ist nicht der Sinn des Beispiels.",
+      "Hilfreich ist die Unterscheidung zwischen dem, was du zurücklegst, und dem Ertrag, den es vielleicht bringt. Ein Prozentsatz vom Einkommen ist kein versprochener Anlageertrag."
     ]
   },
   "beat3": {
-    "title": "Wo die Stücke einrasten.",
+    "title": "Wie sich wiederkehrende Beträge summieren",
     "intro": [
-      "Jetzt rasten drei Sachen zusammen ein: 10% (dieser Talk), zuerst gezahlt (Talk 3), auf ein Ziel gerichtet und wachsen gelassen (Talk 2 und 1).",
-      "Hier eine Illustration, und sie ist nur das. Zehn Prozent von einem Gehalt von 3.000 € (nimm dein eigenes) sind 300 € im Monat. Zuerst gezahlt, zu vorsichtigen {scenarioConservative}, sind zwölf Jahre eine **Schätzung** von rund **{scenarioMonthlyResult}**. Kein Versprechen, eine Schätzung. Die echten Kosten, nicht anzufangen, waren nie die 300 € im Monat, es waren die ~{scenarioMonthlyResult}, die du ausgelassen hast.",
-      "Nimm also nicht meine 300 € und meine 12 Jahre. Setz dein eigenes Gehalt ein, deinen Prozentsatz, deine Jahre, und richte es auf das Ziel, dem du in Talk 2 einen Namen gegeben hast.",
-      "Ich stehe hinter diBoaS, also prüf die Mathematik selbst."
+      "Stell dir jemanden vor, der genug Überschuss hat, um monatlich 300 € zurückzulegen.",
+      "Bei angenommenen konstanten {scenarioConservative} über zwölf Jahre könnten monatliche Einzahlungen von 300 € im Modell etwa {scenarioMonthlyResult} ergeben. Eine gerundete hypothetische Schätzung, kein geschuldeter Betrag. Die Einzahlungen allein ergeben 43.200 €. Der Unterschied ist errechneter Ertrag, kein garantierter Gewinn. Kosten, Steuern, Inflation und Wechselkursänderungen sind nicht berücksichtigt.",
+      "Der separate Rechner erklärt seine eigenen Wechselkursannahmen. Verwende ausgedachte Zahlen oder solche, die zu dem Beispiel passen, das du betrachten möchtest."
     ],
-    "toolTagline": "Klein zum Hergeben, groß, dass es zählt.",
-    "afterTool": "Siehst du deine eigene Zahl?",
-    "toolDeepLink": "Rechne deine eigenen 10%: <link>Zum Zinseszins-Rechner</link>",
+    "toolTagline": "Ein Prozentsatz beschreibt eine Summe. Er verspricht nichts.",
+    "afterTool": "Wäre der Betrag auch bei einem anderen Einkommen möglich?",
+    "toolDeepLink": "Falls du neugierig bist: <link>Zinseszins-Rechner öffnen</link>",
     "wrap": [
-      "Zehn Prozent. Klein genug zum Hergeben, groß genug, dass es zählt. Zuerst gezahlt, auf ein Ziel gerichtet, wachsen gelassen. Das ist der ganze Motor, in Betrieb.",
-      "Aber woher kommen die 10%, wenn dein Geld schon verplant ist? Du machst Platz. Es gibt eine klassische Art, darüber nachzudenken, und das ist Talk 5."
+      "Wie viel zurückgelegt werden kann, hängt davon ab, was verfügbar ist. Als Nächstes sprechen wir über den Unterschied zwischen Einkommen und Ausgaben."
     ],
     "cta": {
-      "primary": "Rechne deine eigenen 10%",
-      "next": "Nächster Talk: {title}",
-      "secondary": "Weitere Talks kommen",
-      "prev": "Zurück zu: {title}",
-      "toolsHub": "Mach mit den Tools weiter"
+      "primary": "Zurück zum Rechner",
+      "next": "Nächstes Gespräch: {title}",
+      "secondary": "Weitere Gespräche sind unterwegs",
+      "prev": "Vorheriges Gespräch: {title}",
+      "toolsHub": "Alle Geld-Rechner entdecken"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Woher kommen die \"10%\" im Talk?",
-      "options": [
-        "eine diBoaS-Regel",
-        "der Babylon-Gedanke, \"nicht weniger als ein Zehntel\"",
-        "eine staatliche Vorgabe"
-      ]
+      "question": "Was sind 10% von 3.000 €?",
+      "options": ["30 €", "300 €", "3.000 €"],
+      "explanation": "3.000 × 0,10 = 300."
     },
     "q2": {
-      "question": "Wenn 10% gerade nicht drin sind, sagt der Talk:",
+      "question": "Muss man 10% sparen?",
       "options": [
-        "lass es bleiben",
-        "1% zuerst gezahlt schlägt 0%",
-        "nimm einen Kredit auf, um auf 10% zu kommen"
-      ]
+        "Ja, unabhängig von den Ausgaben.",
+        "Nein; es kommt darauf an, was bezahlbar ist und welche Verpflichtungen bestehen.",
+        "Ja, selbst wenn man Geld dafür leihen muss."
+      ],
+      "explanation": "Bezahlbarkeit und Verpflichtungen sind wichtiger als eine bestimmte Sparquote."
     },
-    "reflection": "Was sind 10% von deinem monatlichen Netto? Und wenn das gerade zu viel ist, mit welcher Zahl könntest du wirklich anfangen?",
+    "reflection": "Was wären 10%, 1% und 0% eines ausgedachten Einkommens? Was könnte beeinflussen, welcher Betrag möglich ist?",
     "share": {
-      "line": "10% sind keine Regel, sondern ein 4.000 Jahre alter Startpunkt: klein genug zum Hergeben, groß genug, dass es zählt. Hier ist Talk 4."
+      "line": "Zehn Prozent sind ein Beispiel. Es geht darum, den Prozentsatz zu verstehen."
     }
   }
 }

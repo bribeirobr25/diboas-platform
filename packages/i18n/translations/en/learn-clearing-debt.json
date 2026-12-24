@@ -1,68 +1,68 @@
 {
   "seo": {
-    "title": "The other 20%: expensive debt, explained",
-    "description": "High-interest debt is compound interest running against you. Why paying off a 25% card is the interest you stop paying, and where the line sits."
+    "title": "When interest is a cost",
+    "description": "What does paying interest on a debt mean, and what can change the amount owed?"
   },
   "lesson": {
-    "h1": "The other 20%.",
+    "h1": "When interest is a cost",
     "readTime": "~5 min read"
   },
   "beat1": {
-    "title": "The hard part I didn't skip.",
+    "title": "Interest works both ways",
     "body": [
-      "Talk 5 promised the hard part. Here it is: if you carry a credit card at twenty-something percent, everything so far changes order. I won't pretend it doesn't.",
-      "Remember Talk 1's compound interest? It runs both directions. On savings, for you, slowly. On a 25% card, against you, fast. That debt is the same engine, in reverse, pointed at you."
+      "Remember the example of interest growing in an account? On a debt, interest is the cost of money borrowed. If unpaid interest is added to the balance, further interest may be charged on it under the contract.",
+      "A simple example: a balance of $100 at a fixed 25% annual rate, with one interest charge after a full year and no payments or fees, would accrue $25 of interest and reach $125. If the whole $100 were repaid before any interest accrues, under those same hypothetical conditions that $25 would not be owed."
     ]
   },
   "beat2": {
-    "title": "Killing expensive debt is the best \"investment\" you have.",
+    "title": "What you avoid paying is not an investment return",
     "intro": [
-      "One number changes everything: no honest investment reliably earns 25% a year. But a dollar that kills a 25% debt just earned you 25%, guaranteed, zero risk, because it's 25% of interest you'll never pay. Mathematically, paying down expensive debt is the highest-return, lowest-risk use of a dollar you have. That isn't opinion, it's math.",
-      "The classic split puts about 20% toward debt, but forget the number. The nuance that matters: not all debt is the enemy. A 3-4% mortgage or a low-rate student loan is slow debt you can live alongside. Hunt the expensive stuff, the 20%-plus cards. Kill those first."
+      "Real debt can have changing rates, periodic charges, minimum payments, fees and early repayment conditions. The interest avoided depends on timing, balance and terms. It is not a guaranteed 25% investment return and it does not make every repayment decision risk-free.",
+      "Not all debts have the same conditions. Keeping money accessible for essential needs, payment deadlines, consequences of arrears and the contract are all relevant. A lower rate alone doesn't establish that a debt is manageable. The classic 20% budgeting example is just a number, not an obligation."
     ]
   },
   "beat3": {
-    "title": "The boundary, and the tool.",
+    "title": "Understand the amounts",
     "intro": [
-      "Let me be clear: diBoaS does not lend money. No debt consolidation, no loan we're selling you, none of that. This is just the math, so you're not the last to see it.",
-      "I'm not going to tell you which debt or how fast. That's your life. The tool below lets you give the \"debt\" slice a real job. And you can take Talk 1's compound calculator, point it at your card's rate, and see what it's costing you.",
-      "I run diBoaS, so check the math yourself."
+      "Money Jobs lets you explore estimated essentials and the money left over. It is not a debt-payoff calculator and doesn't tell you which loan to repay or how quickly. Required payments are part of the real budget to consider.",
+      "diBoaS does not lend money. Our simple illustration is not a quote for a credit card or a loan. Local terms and rules differ."
     ],
-    "toolTagline": "The interest you stop paying.",
-    "afterTool": "See what the card really costs?",
-    "toolDeepLink": "Give the debt slice a job: <link>Open Money Jobs</link>",
+    "toolTagline": "Avoided interest is a cost avoided.",
+    "afterTool": "Do the terms say when the interest is charged?",
+    "toolDeepLink": "Explore the budget example: <link>Open Money Jobs</link>",
     "wrap": [
-      "Sometimes the highest-return thing to do with your first slice is aim it at the debt eating it. The interest you stop paying is a return almost nothing else in money can match.",
-      "And that's the last piece. All six now: the engine, the destination, the order, the amount, the room, and the debt. Next, we put them together, and you'll see it was never six things."
+      "If a payment is overdue or unaffordable, a trusted local debt-advice service may help explain the choices. Next we put the six ideas together."
     ],
     "cta": {
-      "primary": "Give the debt slice a job",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to Money Jobs",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Why does high-interest debt matter so much?",
+      "question": "Why can a balance grow when interest is unpaid?",
       "options": [
-        "the bank dislikes it",
-        "it's compound interest running against you, fast",
-        "it only affects your credit score"
-      ]
+        "The bank always doubles it.",
+        "Under some contracts unpaid interest adds to the amount on which later interest is charged.",
+        "It affects only the credit score."
+      ],
+      "explanation": "Whether unpaid interest is added depends on the contract."
     },
     "q2": {
-      "question": "Paying off a 25% debt is equivalent to:",
+      "question": "In the simplified example, repaying $100 before interest accrues would mean:",
       "options": [
-        "a guaranteed ~25% return, zero risk (the interest you now avoid)",
-        "a small tax break",
-        "nothing, just being responsible"
-      ]
+        "Avoiding the example's $25 interest cost, not earning an investment return.",
+        "Receiving a guaranteed 25% investment return.",
+        "Eliminating all possible costs and risks in real life."
+      ],
+      "explanation": "Under those assumptions, repayment before accrual avoids the charge; it is not investment income."
     },
-    "reflection": "Do you carry any debt over roughly 15-20%? If so, what's the rate? Just look it up. No pressure.",
+    "reflection": "Where would you find the rate, charges and payment dates of a debt? No personal information is required.",
     "share": {
-      "line": "High-interest debt is compound interest running in reverse, against you. The interest you stop paying is a return almost nothing else in money can match. Here's Talk 6."
+      "line": "A conversation about interest as a cost, and why avoiding it is not the same as an investment return."
     }
   }
 }

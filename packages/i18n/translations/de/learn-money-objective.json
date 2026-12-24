@@ -1,72 +1,64 @@
 {
   "seo": {
-    "title": "Wo bleibt es bloß? Das Geldleck, erklärt",
-    "description": "Die Miete kannst du zeigen. Die Rechnungen auch. Der Rest verschwindet einfach. Warum Geld ohne Namen leckt, und was ein Name ändert."
+    "title": "Wofür ist dieses Geld?",
+    "description": "Ein Name, ein Betrag und ein Termin helfen, ein Ziel greifbar zu machen."
   },
   "lesson": {
-    "h1": "Wo bleibt es bloß?",
+    "h1": "Wofür ist dieses Geld?",
     "readTime": "~5 Min Lesezeit"
   },
   "beat1": {
-    "title": "Wo bleibt es bloß?",
+    "title": "Wo ist das Geld geblieben?",
     "body": [
-      "Du hast vor zwei Wochen Gehalt bekommen. Die Miete, die kannst du benennen. Die Rechnungen, die kannst du benennen. Aber der Rest, der Teil, der einfach deiner war? Versuch mal zu sagen, wo er hin ist. Die meisten von uns können es nicht.",
-      "Das ist das Leck. Und es liegt nicht daran, dass du schlecht mit Geld umgehst.",
-      "Es liegt daran, dass dieses Geld keine Aufgabe hatte. Geld ohne Ziel verhält sich anders als Geld mit Ziel: Es verdunstet, ein bisschen hier, ein bisschen da, und am Monatsende ist es einfach weg.",
-      "Talk 1 endete auf einem Haken: Zinseszins funktioniert nur bei Geld, das irgendwo hin kann. Das hier ist der Grund, warum das meiste Geld nie dort ankommt. Es versickert vorher."
+      "Stell dir vor, du schaust am Monatsende aufs Konto. Miete, Einkäufe und Fahrtkosten sind zu sehen. Bei anderen Ausgaben fällt das Erinnern schwerer. Das kann jedem passieren.",
+      "Es kann auch sein, dass nach dem Nötigsten kaum oder gar nichts übrig ist. Ein knappes Budget ist kein persönliches Versagen. Ein Name fürs Geld schafft kein zusätzliches Einkommen."
     ]
   },
   "beat2": {
-    "title": "Ein Name ist ein Schutz.",
+    "title": "Ein Name macht den Plan sichtbar",
     "intro": [
-      "Denk an das Geld, dem du *doch* einen Namen gegeben hast. Die 200 €, die du \"für die Reise\" zur Seite gelegt hast. Die haben überlebt. Gleiches Konto, gleicher Monat. Der einzige Unterschied ist: Sie hatten eine Aufgabe.",
-      "Meine Oma Adelaide hatte ihre Umschläge, auf jedem stand ein Name. Das war nicht altmodisch. Das war das ganze Geheimnis. Ein Name ist ein Schutz. (Wenn deine Oma ein Haushaltsbuch geführt hat, kennst du dasselbe Prinzip.)",
-      "Und hier der ehrliche Teil: Ich sage dir nicht, wofür dein Geld sein soll. Vielleicht ist es eine Reise. Vielleicht ist es einfach, dieses Monatsende-Ziehen im Bauch nie wieder zu spüren. Das ist deins. Was so oder so stimmt: In dem Moment, in dem Geld ein Ziel hat, fängt es an, sich zu benehmen."
+      "Stell dir vor, du legst 200 € für eine Reise zurück. Wenn du auch eine Reserve für eine unerwartete Rechnung möchtest, hilft die Unterscheidung der beiden Zwecke zu sehen, wie viel für jeden da ist. Das Geld kann auf demselben Konto bleiben.",
+      "Dein Ziel könnte eine Reise sein, ein Kurs, eine Reparatur oder einfach mehr Sicherheit für die Familie. Ein Name, ein ungefährer Betrag und ein Termin helfen, den nötigen Aufwand zu verstehen. Das Leben kann den Plan verändern."
     ]
   },
   "beat3": {
-    "title": "Gib einem Teil davon eine Aufgabe.",
+    "title": "Stellen wir uns ein Ziel vor",
     "intro": [
-      "Ich stehe hinter diBoaS, und ehrlich, genau dafür sind wir gebaut: Geld mit einem Ziel. Glaub mir also kein Wort. Probier es aus.",
-      "Such dir eine Sache aus. Gib einem Teil deines Geldes diese Aufgabe im Tool unten und schau dir den Unterschied an zwischen Geld, das irgendwo hinwill, und Geld, das einfach nur rumliegt.",
-      "Dein Ziel, deine Zahlen. Ich reiche dir nur den Umschlag."
+      "Kostet eine Reise 600 € und du hast bereits 200 €, fehlen 400 €. Auf vier Monate verteilt wären das 100 € pro Monat, wenn der Preis gleich bleibt und es keine Zinsen gibt.",
+      "Im separaten Zielsparen-Rechner kannst du Einzahlungsbeträge, Zeiträume und illustrative Szenarien ausprobieren. Kein Geld wird bewegt, nichts wird versprochen. Die Szenarien können Annahmen zu Wechselkursen enthalten; unser Beispiel ist nur Subtraktion und Division."
     ],
-    "toolTagline": "Ein Name ist ein Schutz.",
-    "afterTool": "Siehst du den Unterschied?",
-    "toolDeepLink": "Willst du den Ziel-Rechner für sich allein? <link>Zum Sparziel-Rechner</link>",
+    "toolTagline": "Dein Ziel, deine Zahlen.",
+    "afterTool": "Ein Ziel hilft, sich einen Plan vorzustellen. Es ist keine Pflicht.",
+    "toolDeepLink": "Wenn du ein Beispiel ausprobieren möchtest: <link>Zielsparen-Rechner öffnen</link>",
     "wrap": [
-      "Geld ohne Ziel ist Geld ohne Schutz. Ein Name ist das Erste, was es zu deinem macht, zu einem, das dir bleibt.",
-      "Genau für diesen Teil deines Geldes ist diBoaS da: den Teil mit einem Ziel. Deine Bank bleibt, wo sie ist, für den Alltag.",
-      "Aber ein Geld mit Namen füllt sich nicht von allein. Das ist Talk 3: Wenn du wartest, was *übrig* ist, bleibt nie etwas übrig. Als Nächstes der älteste Trick, den es gibt."
+      "Ein Name macht sichtbar, was wichtig ist, finanziert das Ziel aber nicht von selbst. Als Nächstes sprechen wir darüber, wann man Geld beiseitelegen kann."
     ],
     "cta": {
-      "primary": "Gib einem Teil davon eine Aufgabe",
-      "next": "Nächster Talk: {title}",
-      "secondary": "Weitere Talks kommen",
-      "prev": "Zurück zu: {title}",
-      "toolsHub": "Mach mit den Tools weiter"
+      "primary": "Zurück zum Zielsparen-Rechner",
+      "next": "Nächstes Gespräch: {title}",
+      "secondary": "Weitere Gespräche sind unterwegs",
+      "prev": "Vorheriges Gespräch: {title}",
+      "toolsHub": "Alle Geld-Rechner entdecken"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Warum verschwindet \"übriges\" Geld meistens?",
+      "question": "Warum kann ein Name für ein Ziel helfen?",
       "options": [
-        "die Inflation frisst es sofort",
-        "Geld ohne Ziel gibt man leicht aus, ohne zu entscheiden",
-        "die Bank nimmt es sich"
-      ]
+        "Der Name lässt die Inflation verschwinden.",
+        "Der Zweck des Geldes wird besser erkennbar.",
+        "Er schafft zusätzliches Einkommen."
+      ],
+      "explanation": "Der Name unterscheidet die Zwecke, schafft aber kein Geld."
     },
     "q2": {
-      "question": "Was hat die \"200 € für die Reise\" im Talk überleben lassen?",
-      "options": [
-        "ein besonderes Konto",
-        "sie hatten einen Namen, eine Aufgabe",
-        "sie haben Zinsen verdient"
-      ]
+      "question": "Bei der Reise für 600 € waren schon 200 € zurückgelegt. Wie viel fehlte?",
+      "options": ["200 €", "400 €", "600 €"],
+      "explanation": "600 − 200 = 400."
     },
-    "reflection": "Nenne eine Sache, für die du einen Teil deines Geldes gern hättest. Kein Druck, sofort anzufangen. Benenn sie einfach nur.",
+    "reflection": "Wofür wäre ein Teil deines Geldes gedacht? Du kannst dem Ziel einen Namen geben, ohne eine Sparsumme festzulegen.",
     "share": {
-      "line": "Das Geld, das jeden Monat verschwindet, ist kein Willensproblem. Es ist ein Namensproblem. Hier ist Talk 2."
+      "line": "Ein Gespräch darüber, wofür Geld da sein kann, ohne dir einen Zweck vorzuschreiben."
     }
   }
 }

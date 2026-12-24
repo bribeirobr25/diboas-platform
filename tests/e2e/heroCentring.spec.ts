@@ -23,7 +23,6 @@ import { test, expect, type Page } from '@playwright/test';
 const CENTRED_HERO_PAGES: ReadonlyArray<readonly [string, number]> = [
   ['/en/protocols', 3],
   ['/en/tools', 3],
-  ['/en/learn', 2],
   ['/en/strategies', 2],
   ['/en/about', 2],
 ];

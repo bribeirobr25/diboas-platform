@@ -49,6 +49,15 @@ const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
       de: 'fcf64d8eabec96bf',
     },
   },
+  'learn-money-objective:quiz.q2.explanation': {
+    why: 'a sum, not punctuation: "600 − 200 = 400." with the real minus sign (docs #393)',
+    texts: {
+      en: '04e3ad42b7673381',
+      'pt-BR': '04e3ad42b7673381',
+      es: '04e3ad42b7673381',
+      de: '04e3ad42b7673381',
+    },
+  },
 };
 /** Legal-owned pages: their wording is Legal's, never reworded for house style. */
 const LEGAL_NAMESPACE = /^legal\//;

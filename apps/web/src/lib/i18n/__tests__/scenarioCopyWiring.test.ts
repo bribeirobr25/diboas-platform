@@ -22,7 +22,7 @@ describe('5.730 · the loader fills the scenario copy from the constant', () => 
     const de = await loadPageNamespaces('de', ['tools-shared', 'learn-compound-interest']);
     expect(de['tools-shared.scenarios.conservative']).toBe('Konservativ (6%)');
     expect(de['learn-compound-interest.calculator.outputOptimistic']).toBe('Optimistisch (13%)');
-    expect(de['learn-compound-interest.beat1.body.2']).toContain('vorsichtigen 6%');
+    expect(de['learn-compound-interest.beat1.body.2']).toContain('konstanten 6%');
     expect(de['learn-compound-interest.beat1.body.2']).not.toContain('2.252');
     for (const [id, text] of Object.entries(de)) expect(text, id).not.toMatch(/\{scenario/);
   });

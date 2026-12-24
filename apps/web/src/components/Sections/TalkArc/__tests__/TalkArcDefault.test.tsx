@@ -84,6 +84,22 @@ describe('TalkArcDefault', () => {
     expect(renderedTitles).toEqual(expectedOrder);
   });
 
+  it('should put each talk under its own topic, numbering on from list to list', () => {
+    render(<TalkArcDefault enableAnalytics={false} />);
+    const lists = screen.getAllByRole('list') as HTMLOListElement[];
+    expect(
+      lists.map((l) => [
+        document.getElementById(l.getAttribute('aria-labelledby') ?? '')?.textContent,
+        l.start,
+        l.children.length,
+      ])
+    ).toEqual([
+      ['learn.redesign.conversations.growth.title', 1, 2],
+      ['learn.redesign.conversations.space.title', 3, 3],
+      ['learn.redesign.conversations.debt.title', 6, 2],
+    ]);
+  });
+
   it('should derive Talk-N numbering from spine position', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const items = screen.getAllByRole('listitem');

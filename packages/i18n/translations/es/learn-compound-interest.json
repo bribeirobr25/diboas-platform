@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Cómo Crece el Dinero de Verdad: El interés compuesto explicado",
-    "description": "Aprende cómo funciona el interés compuesto: las matemáticas que los bancos y Wall Street han usado durante décadas. Introduce tus propios números y mira cómo se ven 12 años."
+    "title": "Cómo puede crecer el dinero",
+    "description": "¿Cómo generan intereses los intereses? Distingamos el dinero ahorrado del rendimiento."
   },
   "lesson": {
-    "h1": "Cómo Crece el Dinero de Verdad",
+    "h1": "Cómo puede crecer el dinero",
     "readTime": "~5 min de lectura",
     "lastUpdated": {
       "label": "Última actualización:",
@@ -12,33 +12,29 @@
     }
   },
   "beat1": {
-    "title": "Ahorrar es solo la mitad de la historia.",
+    "title": "¿Qué son los intereses sobre intereses?",
     "body": [
-      "Metiste 1.000 € en una cuenta de ahorro hace un año, y hoy valen… unos 1.003 €. Ese es el problema entero, y no es culpa tuya. Nadie te enseñó nunca la otra mitad.",
-      "1.000 € ahorrados son 1.000 €. Dentro de seis meses. Dentro de un año. Dentro de cuarenta.",
-      "Pero esos mismos 1.000 €, dejándolos crecer, **aunque sea a un prudente {scenarioConservative}**, podrían convertirse en unos **{scenarioLumpSumResult} en 12 años.** No has añadido ni un céntimo. El crecimiento empezó a generar su propio crecimiento.",
-      "Eso es el interés compuesto, las cuentas que cada banco y cada gran fondo llevan siglos usando.",
-      "No está escondido en ninguna caja fuerte. Es que nadie se sentó nunca a explicártelo. (Mi abuela lo hizo todo bien durante décadas y nadie se lo enseñó.)",
-      "Es la fuerza más potente que existe sobre el dinero, y casi nadie fuera de ese mundo la usa de verdad. Las charlas que vienen van de *por qué*. Esta va de *cómo funciona*."
+      "Imagina que apartas 1.000 € para algo que quieres hacer más adelante. Es dinero que has guardado, en un sobre o en una cuenta. Si no produce intereses y no sacas nada, la cifra sigue siendo de 1.000 €. Lo que puedes comprar con ella sí puede cambiar.",
+      "Ahora imagina una cuenta que abona un 5% cada año y en la que dejas los intereses. El primer año, los 1.000 € se convierten en 1.050 €. El segundo, el interés se calcula sobre 1.050 €, y llegas a 1.102,50 €. En esas condiciones, hablamos de interés compuesto.",
+      "Otro ejemplo hipotético de nuestra calculadora: una aportación única de 1.000 € durante 12 años, a un tipo ilustrativo constante del {scenarioConservative}, podría alcanzar aproximadamente {scenarioLumpSumResult}. Sin añadir más dinero. No es una previsión ni una oferta.",
+      "Los valores de mercado pueden subir o bajar. Los productos reales tienen condiciones, gastos e impuestos distintos. Un tipo de interés en la pantalla no demuestra que el dinero vaya a crecer. También importan cuándo lo necesitarás y qué podrás comprar con él."
     ]
   },
   "beat2": {
-    "title": "No hace falta una fortuna para empezar.",
+    "title": "¿Y si una cantidad pequeña se repite?",
     "intro": [
-      "A lo mejor estás pensando: *¿de dónde saco yo dinero para invertir?*",
-      "Normal. Y no te vamos a dar la charla de la vieja regla del 50/30/20. Esas cuentas daban por hechos unos precios de la vivienda, una compra y una inflación que ya no existen. Ese mundo se acabó. Vivimos en este.",
-      "Así que olvídate de reglas. Piensa en las cosas pequeñas en las que ya gastas sin pensar."
+      "Hay gastos que nos alegran la vida. Otros pasan inadvertidos. No hace falta renunciar a nada para entender las cuentas."
     ],
-    "habitsLine": "El café de cada mañana. La comida a domicilio del viernes. El streaming de cada mes.",
-    "vignettesIntro": "Aquello eran 1.000 € una sola vez. Los hábitos son otra cosa: se *repiten*. Así que imagina redirigir un pequeño hábito, mes tras mes, durante 12 años. Un café de 1,80 € al día son unos 55 € al mes. Invertido a ese mismo prudente {scenarioConservative}, esto es más o menos donde podría acabar cada uno:",
+    "habitsLine": "Piensa en un café, una comida a domicilio o una suscripción.",
+    "vignettesIntro": "Estos son tres gastos anuales inventados. Si esa misma cantidad se apartara en aportaciones mensuales iguales durante 12 años, a un tipo ilustrativo constante del {scenarioConservative}, el modelo daría estas estimaciones.",
     "vignettes": [
       {
-        "habit": "Café cada mañana (1,80 €/día)",
-        "yearly": "650 €",
+        "habit": "Café (cantidad anual aproximada)",
+        "yearly": "Unos 650 €",
         "yearlyAmount": "650"
       },
       {
-        "habit": "Comida a domicilio del viernes (15 €/semana)",
+        "habit": "Comida a domicilio del viernes (15 €; 52 semanas/año)",
         "yearly": "780 €",
         "yearlyAmount": "780"
       },
@@ -49,40 +45,35 @@
       }
     ],
     "vignettesTableHeaders": {
-      "habit": "Hábito",
-      "yearly": "Coste al año",
-      "twelveYear": "Podría convertirse en 12 años (estimación)"
+      "habit": "Ejemplo de hábito",
+      "yearly": "Cantidad anual",
+      "twelveYear": "Estimación tras 12 años"
     },
-    "vignettesOutro": "Mismo dinero. Otro trabajo.",
-    "vignettesDisclaimer": "Cifras ilustrativas: suponen que ese hábito se invierte en cantidades mensuales iguales, mes tras mes, durante 12 años a un prudente {scenarioConservative} de interés compuesto; el {scenarioHistorical} histórico y un {scenarioOptimistic} optimista están en la calculadora de abajo. Rentabilidades pasadas no garantizan resultados futuros. Son escenarios, no promesas.",
-    "habitsRecap": "Nadie te pide que dejes el café, la comida a domicilio ni el streaming. Quédate con lo que te hace la vida buena.",
+    "vignettesOutro": "El mismo dinero, otra finalidad.",
+    "vignettesDisclaimer": "Estimaciones con aportaciones mensuales iguales durante 12 años al {scenarioConservative}. La calculadora también muestra el {scenarioHistorical} y el {scenarioOptimistic}. Son supuestos, no rendimientos garantizados; no incluyen inflación, cambios de divisa, gastos ni impuestos.",
+    "habitsRecap": "Es una forma de visualizar las aportaciones repetidas, no una invitación a eliminar esos gastos o invertir el dinero.",
     "outro": [
-      "Pero si solo uno de ellos, solo uno, se pusiera a trabajar para ti en vez de esfumarse cada mes, esa es la cuenta que acabas de ver.",
-      "Los bancos llevan décadas haciéndolo. A Adelaide nadie se lo enseñó. Ahora ya lo sabes tú."
+      "El dinero aportado y su rendimiento son partes distintas de la cantidad final. En el mercado real, el rendimiento puede ser negativo."
     ]
   },
   "beat3": {
-    "title": "Ahora usa tus propios números.",
+    "title": "Hagamos números, si tienes curiosidad",
     "intro": [
-      "Esos eran mis ejemplos: un café, la comida a domicilio, el streaming. Tu vida es tuya.",
-      "Y aquí va la parte honesta: yo llevo diBoaS, así que tengo un motivo para querer que esto te ilusione. No te fíes de mi palabra.",
-      "Mete abajo tus propios números, lo que gastas de verdad y no echarías de menos. Elige tus años. El gráfico enseña lo que pasa, a tres tipos de interés distintos, al lado de lo que tu banco te paga ahora mismo.",
-      "Que te lo digan tus propias cuentas. Ese es el único número que importa."
+      "Puedes usar cantidades inventadas. Elige la frecuencia y el plazo. El gráfico compara una referencia bancaria estimada en la moneda del idioma seleccionado con tres tipos ilustrativos; no conoce tu cuenta.",
+      "El cálculo supone tipos anuales constantes y aportaciones equivalentes mensuales. No refleja las oscilaciones reales del mercado ni predice el futuro."
     ],
-    "calculatorTagline": "Mismo dinero. Otro trabajo.",
-    "afterCalculator": "¿Te ha cuadrado la cuenta?",
-    "toolDeepLink": "¿Quieres esta calculadora por separado? <link>Abre la calculadora de interés compuesto</link>",
+    "calculatorTagline": "Compara los supuestos.",
+    "afterCalculator": "¿Qué cambia si solo cambia la cantidad o el plazo?",
+    "toolDeepLink": "¿Quieres explorar la calculadora por separado? <link>Abrir la herramienta de interés compuesto</link>",
     "wrap": [
-      "Eso es el interés compuesto. Acabas de aprender la única idea sobre la que funciona todo el sistema financiero, y ahora la ves en tus propios números.",
-      "Esta es la parte de tu dinero para la que está hecho diBoaS: la que puedes apartar, con un objetivo, trabajando a un ritmo que el sistema se venía guardando casi todo para él. Tu banco se queda donde está, para gastos, recibos y el día a día.",
-      "Pero hay una trampa, y es la Charla 2: el interés compuesto solo funciona con dinero que tiene a dónde ir. La mayoría del dinero nunca tiene la oportunidad. Se escapa antes. La próxima vez vemos por qué."
+      "No necesitas una aplicación concreta para entender el interés compuesto. Un objetivo da significado a esa cifra. De eso hablaremos a continuación."
     ],
     "cta": {
-      "primary": "Verlo en tus propios números",
-      "next": "Siguiente charla: {title}",
-      "secondary": "Vendrán más charlas",
-      "prev": "Volver a: {title}",
-      "toolsHub": "Sigue con las herramientas"
+      "primary": "Volver a la calculadora",
+      "next": "Después: {title}",
+      "secondary": "Pronto llegarán más conversaciones",
+      "prev": "Anterior: {title}",
+      "toolsHub": "Explorar todas las herramientas"
     }
   },
   "calculator": {
@@ -112,28 +103,30 @@
     "tableHeaderRate": "Tipo anual",
     "tableHeaderTotal": "Después de {years, plural, one {# año} other {# años}}",
     "loadingState": "Calculando…",
-    "calibrationNote": "Qué significan los tipos. El {scenarioConservative} prudente es el escenario más estable, el {scenarioHistorical} histórico queda en mitad del rango a largo plazo, y el {scenarioOptimistic} optimista es el más movido. Son escenarios, no promesas, y todo tipo de interés conlleva riesgo. Como referencia independiente: el S&P 500 ha rentado de media en torno al 10% anual a largo plazo (nominal, con dividendos reinvertidos; cerca del 7% descontada la inflación), y el oro alrededor del 7% anual. Mientras tanto, lo que paga una cuenta de ahorro o un depósito en euros ha estado años cerca del cero, y la inflación se va comiendo en silencio ese dinero parado (cifras completas en nuestras notas de investigación)."
+    "calibrationNote": "Los escenarios denominados conservador ({scenarioConservative}), histórico ({scenarioHistorical}) y optimista ({scenarioOptimistic}) usan tipos ilustrativos constantes. Los nombres no indican garantías, trayectorias históricas reales ni probabilidades de resultados. La referencia bancaria es una estimación vinculada al idioma, no el tipo de tu propia cuenta. El modelo de la lección excluye inflación, cambio de divisa, gastos e impuestos."
   },
   "quiz": {
     "q1": {
-      "question": "¿Qué hace que el interés compuesto sea distinto de solo ahorrar?",
+      "question": "¿Qué hace que el interés sea compuesto?",
       "options": [
-        "que añades dinero cada mes",
-        "que el crecimiento empieza a generar su propio crecimiento",
-        "que el banco lo garantiza"
-      ]
+        "Es obligatorio aportar dinero cada mes.",
+        "El interés se calcula sobre una cantidad que incluye intereses anteriores.",
+        "Un banco garantiza los rendimientos del mercado."
+      ],
+      "explanation": "Los intereses pueden calcularse sobre intereses anteriores si estos permanecen en la cuenta."
     },
     "q2": {
-      "question": "El ejemplo de 1.000 € a ~{scenarioLumpSumResult}, ¿qué tipo de interés usó?",
+      "question": "En el ejemplo hipotético de 1.000 € a {scenarioLumpSumResult}, ¿qué se supuso?",
       "options": [
-        "un prudente {scenarioConservative}",
-        "un 20% garantizado",
-        "lo que prometa el banco"
-      ]
+        "Un tipo ilustrativo constante del {scenarioConservative}.",
+        "Un rendimiento garantizado del 20%.",
+        "El tipo de tu propia cuenta."
+      ],
+      "explanation": "El tipo y el plazo eran supuestos, no una oferta."
     },
-    "reflection": "Mira el mes pasado y señala un pequeño gasto que no echarías de menos. Sin presión por cambiarlo. Solo fíjate en él.",
+    "reflection": "Piensa en un objetivo o usa una cifra inventada. ¿Qué parte del total futuro vendría del ahorro y qué parte del rendimiento supuesto?",
     "share": {
-      "line": "Resulta que la idea más potente que existe sobre el dinero se entiende en unos 5 minutos. Aquí tienes la Charla 1."
+      "line": "Una conversación sobre lo que significa el interés compuesto y lo que no."
     }
   }
 }

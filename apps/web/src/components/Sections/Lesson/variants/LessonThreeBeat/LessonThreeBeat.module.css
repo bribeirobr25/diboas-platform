@@ -7,7 +7,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  max-width: 720px;
+  /* 760px reading column, shared with LessonHero and LessonProgressBar */
+  max-width: calc(var(--dimension-800) - var(--spacing-4xl));
   margin: 0 auto;
 }
 
@@ -34,7 +35,7 @@
 
 .beatBody {
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   line-height: var(--prose-line-height);
   color: var(--color-slate-700);
   margin: 0;
@@ -91,18 +92,14 @@
 .ctaGroup {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--spacing-sm);
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-md);
-  border-top: 1px solid var(--color-slate-200);
 }
 
 .ctaNote {
   font-size: var(--font-size-xs-plus);
-  color: var(--color-slate-500);
+  color: var(--color-slate-600);
   margin: 0;
-  text-align: center;
 }
 
 /* Phase 2 (F-3 education-first CTA order): pre-drip fallback line when no
@@ -116,12 +113,14 @@
 }
 
 .ctaTertiary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-5xl);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-xs-plus);
   color: var(--color-slate-600);
   text-decoration: underline;
   text-underline-offset: 3px;
-  margin-top: var(--spacing-sm);
 }
 
 .ctaTertiary:hover,
@@ -217,4 +216,90 @@
   gap: var(--spacing-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-teal-700);
+}
+
+/* Conflict of interest and not advice, before every tool. */
+.disclosure {
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-slate-700);
+  border-left: 3px solid var(--color-teal-600);
+  padding-left: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+}
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.closingTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-slate-900);
+  margin: 0;
+}
+
+.closing + .closingTitle {
+  margin-top: var(--spacing-lg);
+}
+
+.sourceNote {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
+.sources {
+  margin: 0;
+  padding-left: var(--spacing-xl);
+  list-style: disc;
+}
+
+.sources li {
+  padding: var(--spacing-xs-plus) 0;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+  color: var(--text-brand-accessible);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.allTalks {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--spacing-xs);
+  min-height: var(--spacing-5xl);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-teal-700);
+}
+
+.allTalks:hover {
+  text-decoration: underline;
+}
+
+.allTalks:focus-visible,
+.sources a:focus-visible {
+  outline: 2px solid var(--color-teal-500);
+  outline-offset: 2px;
+}
+
+/* A long label wraps inside the column instead of running off a small screen. */
+.ctaGroup > a {
+  max-width: 100%;
+}
+
+.ctaPrimary {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
 }

@@ -1,38 +1,44 @@
 .hero {
   display: grid;
-  gap: var(--spacing-3xl);
-  /* V-2 (Phase-3 visual pass, 2026-07-16): the hero sits OUTSIDE any
-   * SectionContainer, so it must pad + cap itself; without this the h1
-   * touched the viewport edge at every width. Mirrors the standard
-   * section tokens. */
-  max-width: var(--container-max-width-standard);
+  gap: var(--spacing-lg);
+  /* The hero sits OUTSIDE any SectionContainer, so it pads and caps itself: the 760px reading
+     column plus the standard section padding. */
+  max-width: calc(var(--dimension-800) - var(--spacing-4xl) + 2 * var(--padding-section-mobile-x));
+  width: 100%;
   margin: 0 auto;
-  /* P-1: clear the fixed nav (the hero is the first element on the page). */
-  padding: calc(var(--nav-height) + var(--spacing-lg)) var(--padding-section-mobile-x)
+  /* Clears the fixed navigation bar (the hero is the first element on the page). */
+  padding: calc(var(--nav-height) + var(--spacing-md)) var(--padding-section-mobile-x)
     var(--spacing-lg);
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-left: var(--padding-section-tablet-x);
-    padding-right: var(--padding-section-tablet-x);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: var(--spacing-5xl);
-    padding: calc(var(--nav-height) + var(--spacing-3xl)) var(--padding-section-desktop-x)
-      var(--spacing-3xl);
+  .hero[data-media='illustration'] {
+    grid-template-columns: 1fr var(--dimension-200);
+    align-items: end;
+    gap: var(--spacing-3xl);
   }
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md-minus);
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
+.badge {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-teal-700);
 }
 
 .title {
@@ -45,21 +51,26 @@
   margin: 0;
 }
 
+/* Small phones: long German words ("zusammenbringen") must fit the column. */
+@media (max-width: 400px) {
+  .title {
+    font-size: var(--font-size-section-title-tablet);
+    hyphens: auto;
+    hyphenate-limit-chars: auto auto 7;
+    overflow-wrap: break-word;
+  }
+}
+
 @media (min-width: 768px) {
   .title {
     font-size: var(--font-size-title-tablet);
   }
 }
-@media (min-width: 1024px) {
-  .title {
-    font-size: var(--font-size-title-desktop);
-  }
-}
 
-.readTime {
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-sm);
-  color: var(--color-slate-500);
+.intro {
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--color-slate-700);
   margin: 0;
 }
 
@@ -67,15 +78,19 @@
   width: 100%;
 }
 
-.illustration {
-  width: 100%;
+/* A small companion to the text, never a banner: the first question stays in view. */
+.illustrationImg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--dimension-150);
+  object-fit: contain;
   border-radius: var(--radius-lg-extra);
-  overflow: hidden;
-  background: var(--color-slate-100);
 }
 
-.illustrationImg {
-  width: 100%;
-  height: auto;
-  display: block;
+@media (min-width: 768px) {
+  .illustrationImg {
+    width: 100%;
+    height: auto;
+  }
 }

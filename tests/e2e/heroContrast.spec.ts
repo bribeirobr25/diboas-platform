@@ -217,7 +217,8 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
 }
 
 // The 1024 px switch to the gradient, a wide screen, and the centred heroes: strategies (the
-// weakest dark one) and learn (light; its title is the thinnest margin), with a landscape phone.
+// weakest dark one) and tools (light; the only page left on the short-screen rule since
+// Learn dropped its hero, docs #393), with a landscape phone.
 const MORE: { path: string; width: number; height: number }[] = [
   ...LOCALES.flatMap((l) => [
     { path: `/${l}`, width: 1024, height: 768 },
@@ -226,11 +227,32 @@ const MORE: { path: string; width: number; height: number }[] = [
   ...['en', 'de'].flatMap((l) => [
     { path: `/${l}/strategies`, width: 375, height: 812 },
     { path: `/${l}/strategies`, width: 1440, height: 900 },
-    { path: `/${l}/learn`, width: 375, height: 812 },
-    { path: `/${l}/learn`, width: 1440, height: 900 },
-    { path: `/${l}/learn`, width: 667, height: 375 },
+    { path: `/${l}/tools`, width: 375, height: 812 },
+    { path: `/${l}/tools`, width: 1440, height: 900 },
+    { path: `/${l}/tools`, width: 667, height: 375 },
   ]),
 ];
+// The even wash on short screens. Its first failure was Learn's title, which no longer sits on a
+// photograph, and the /tools words pass without it today, so the rule is asserted directly: the
+// next light hero with a taller title depends on it.
+test.describe('HERO-CONTRAST-1 · the short-screen wash', () => {
+  for (const [height, gradient] of [
+    [375, false],
+    [900, true],
+  ] as const)
+    test(`should be ${gradient ? 'a gradient' : 'even'} when the screen is ${height}px high`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 667, height });
+      await page.goto('/de/tools');
+      const image = await page
+        .locator('[data-align="center"] [class*="scrim"]')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundImage);
+      expect(image.includes('gradient')).toBe(gradient);
+    });
+});
+
 for (const { path, width, height } of MORE) {
   test.describe(`HERO-CONTRAST-1 · ${path} at ${width}×${height}`, () => {
     test.use({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });

@@ -5,16 +5,20 @@ import { useTranslation } from '@diboas/i18n/client';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
 import { analyticsService } from '@/lib/analytics';
 import { LESSON_EVENTS } from '@/lib/learn';
-import { SectionContainer } from '@/components/Sections/SectionContainer';
-import { CinematicHeroFactory } from '@/components/Sections/CinematicHero';
+import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
 import { BtcHistoryCard } from './BtcHistoryCard';
+import { LearnTools } from './LearnTools';
 import styles from './LearnIndex.module.css';
 
 interface LearnIndexProps {
   enableAnalytics?: boolean;
 }
 
+/**
+ * The Learn page (docs #393): a small library with three ways in — conversations, stories, tools.
+ * Stories come before tools so that, on a phone, Bitcoin History is not below every card.
+ */
 export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
@@ -33,30 +37,53 @@ export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
 
   return (
     <article className={styles.page}>
-      <CinematicHeroFactory
-        scene="fluid"
-        theme="lighter"
-        align="center"
-        sectionId="hero-learn"
-        headline={t('index.h1')}
-        accentHeadline
-        subheadline={t('index.subhead')}
-        priority
-      />
+      <header className={styles.header}>
+        <h1 className={styles.title}>{t('index.h1')}</h1>
+        <p className={styles.intro}>{t('index.subhead')}</p>
+        <ul className={styles.waysIn}>
+          <li>
+            <a href="#conversations">{t('redesign.conversations.title')}</a>
+          </li>
+          <li>
+            <a href="#stories">{t('redesign.history.title')}</a>
+          </li>
+          <li>
+            <a href="#tools">
+              {intl.formatMessage({ id: 'common.navigation.landing.moneyTools' })}
+            </a>
+          </li>
+        </ul>
+      </header>
 
-      {/* Phase 2 (learn redesign plan): the hardcoded Talk-1 card + the legacy
-       * coming-soon roadmap are replaced by the registry-driven TalkArc (live
-       * cards keep the W7 prefetch={false} trade inside the arc). */}
-      <SectionContainer variant="standard" padding="standard" as="section">
-        <div className={styles.arcBlock}>
+      <SectionErrorBoundary sectionId="learn-conversations" sectionType="learn">
+        <section
+          id="conversations"
+          aria-labelledby="conversations-title"
+          className={styles.section}
+        >
+          <h2 id="conversations-title" className={styles.sectionTitle}>
+            {t('redesign.conversations.title')}
+          </h2>
+          <p className={styles.sectionIntro}>{t('redesign.conversations.intro')}</p>
           <TalkArcFactory enableAnalytics={enableAnalytics} />
-        </div>
-        <BtcHistoryCard />
-      </SectionContainer>
+        </section>
+      </SectionErrorBoundary>
 
-      <SectionContainer variant="standard" padding="standard" as="section">
-        <p className={styles.footerLine}>{t('index.footerLine')}</p>
-      </SectionContainer>
+      <SectionErrorBoundary sectionId="learn-stories" sectionType="learn">
+        <section id="stories" aria-labelledby="stories-title" className={styles.section}>
+          <h2 id="stories-title" className={styles.sectionTitle}>
+            {t('redesign.history.title')}
+          </h2>
+          <p className={styles.sectionIntro}>{t('redesign.history.intro')}</p>
+          <BtcHistoryCard />
+        </section>
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary sectionId="learn-tools" sectionType="learn">
+        <LearnTools />
+      </SectionErrorBoundary>
+
+      <p className={styles.footerLine}>{t('index.footerLine')}</p>
     </article>
   );
 }

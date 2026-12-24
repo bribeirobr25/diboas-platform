@@ -1,68 +1,64 @@
 {
   "seo": {
-    "title": "Where does it all go? The money leak, explained",
-    "description": "Rent you can point to. Bills you can point to. The rest just disappears. Why money with no name leaks, and what a name changes."
+    "title": "What is this money for?",
+    "description": "A name, an amount and a date can make a goal easier to picture."
   },
   "lesson": {
-    "h1": "Where does it all go?",
+    "h1": "What is this money for?",
     "readTime": "~5 min read"
   },
   "beat1": {
-    "title": "Where does it all go?",
+    "title": "Where did the money go?",
     "body": [
-      "You got paid two weeks ago. The rent, you can point to. The bills, you can point to. But the rest, the part that was just yours? Try to say where it went. Most of us can't.",
-      "That's the leak. And it isn't because you're bad with money.",
-      "It's because that money had no job. Money with no destination behaves differently from money with one: it evaporates, a little here, a little there, and by the end of the month it's just gone.",
-      "Talk 1 ended on a catch: compound interest only works on money that has somewhere to go. This is why most money never gets there. It leaks out first."
+      "Imagine looking at the end of the month. Rent, groceries and transport show up in the account. Other expenses may be harder to remember. It can happen to any of us.",
+      "There can also be little or nothing left after essentials. A tight budget is not a character flaw. Naming money does not create extra income."
     ]
   },
   "beat2": {
-    "title": "A name is a defense.",
+    "title": "A name can help us see the plan",
     "intro": [
-      "Think about the money you *did* name. The $200 you set aside \"for the trip.\" That one survived. Same account, same month. The only difference is it had a job.",
-      "My grandmother Adelaide kept envelopes, each with a name on it. That wasn't old-fashioned. That was the whole difference. A name is a defense.",
-      "And here's the honest part: I'm not going to tell you what your money should be for. Maybe it's a trip. Maybe it's just never feeling that end-of-month squeeze again. That's yours. What's true either way: the moment money has a destination, it starts behaving."
+      "Imagine setting aside $200 for a trip. If you also want a reserve for an unexpected bill, distinguishing those two purposes helps you see what is available for each. The money may still be in the same account.",
+      "Your goal might be a trip, a course, a repair or more security for your family. Its name, approximate amount and date can help you understand what it would take. Life may change the plan."
     ]
   },
   "beat3": {
-    "title": "Give a piece of it a job.",
+    "title": "Picture a goal",
     "intro": [
-      "I run diBoaS, and honestly, this is the thing we're built for: money with a goal. So don't take my word for it. Try it.",
-      "Pick one thing. Give a piece of your money that job in the tool below, and watch the difference between money that's going somewhere and money that's just around.",
-      "Your goal, your numbers. I'm only handing you the envelope."
+      "Say a trip would cost $600 and you already have $200. The remaining $400 over four months would equal $100 per month, assuming no changes in costs or interest.",
+      "The separate goal-savings tool lets you explore contribution amounts and time horizons and compare illustrative scenarios. Nothing is being moved or promised. The tool explains its own assumptions; the example here is just subtraction and division."
     ],
-    "toolTagline": "A name is a defense.",
-    "afterTool": "See the difference?",
-    "toolDeepLink": "Want the goal tool on its own? <link>Open the Goal-savings calculator</link>",
+    "toolTagline": "Your goal, your numbers.",
+    "afterTool": "A target is a picture of a plan, not an obligation.",
+    "toolDeepLink": "If you want to explore your own example: <link>Open the goal-savings calculator</link>",
     "wrap": [
-      "Money with no objective is money with no defense. A name is the first thing that makes it yours to keep.",
-      "This is the part of your money diBoaS is built for: the part with a destination. Your bank stays where it is, for the day-to-day.",
-      "But a named goal doesn't fund itself. That's Talk 3: if you wait for what's *left*, there's never anything left. Next, the oldest fix there is."
+      "A name helps you see what matters, but it doesn't fund the goal by itself. Next we talk about timing."
     ],
     "cta": {
-      "primary": "Give a piece of it a job",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to the goal tool",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Why does \"leftover\" money tend to disappear?",
+      "question": "Why can naming a goal help?",
       "options": [
-        "inflation eats it instantly",
-        "money with no destination is easy to spend without deciding",
-        "the bank takes it"
-      ]
+        "A name makes inflation disappear.",
+        "It helps distinguish what money is intended for.",
+        "It creates extra income."
+      ],
+      "explanation": "A name distinguishes one purpose from another but does not create money."
     },
     "q2": {
-      "question": "In the talk, what made the \"$200 for the trip\" survive?",
-      "options": ["a special account", "it had a name, a job", "it earned interest"]
+      "question": "In our $600 trip example, $200 was set aside. How much remained?",
+      "options": ["$200", "$400", "$600"],
+      "explanation": "600 − 200 = 400."
     },
-    "reflection": "Name one thing you'd want a piece of your money to be for. No pressure to start. Just name it.",
+    "reflection": "What would you like some money to be for? You can name it without deciding how much to save.",
     "share": {
-      "line": "The money that disappears every month isn't a willpower problem. It's a no-name problem. Here's Talk 2."
+      "line": "A small conversation about finding a purpose for money, without a rule about what that purpose must be."
     }
   }
 }

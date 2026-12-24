@@ -18,9 +18,30 @@ test.describe('Real Talk index (/en/learn)', () => {
   }) => {
     await page.goto('/en/learn');
 
-    // The arc is an ordered list of 7 talks.
+    // Seven talks in three topic lists, numbered on from one list to the next.
     const arcItems = page.locator('ol > li');
     await expect(arcItems).toHaveCount(7);
+    const starts = await page
+      .locator('#conversations ol')
+      .evaluateAll((lists) => lists.map((l) => (l as HTMLOListElement).start));
+    expect(starts).toEqual([1, 3, 6]);
+
+    // The three ways in lead to sections that exist, clear of the fixed header.
+    for (const id of ['conversations', 'stories', 'tools']) {
+      await page.locator(`header a[href="#${id}"]`).click();
+      await expect(page.locator(`#${id} h2`)).toBeInViewport();
+      const top = await page.locator(`#${id} h2`).evaluate((el) => el.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(80);
+    }
+
+    // Heading levels never skip.
+    const levels = await page
+      .locator('main :is(h1,h2,h3,h4,h5,h6):not(footer *)')
+      .evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
+    expect(levels[0]).toBe(1);
+    levels.forEach((level, i) => {
+      if (i > 0) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
+    });
 
     // At least one live talk links into /learn/<slug>.
     const liveLinks = page.locator('ol a[href*="/learn/"]');
@@ -39,7 +60,7 @@ test.describe('Real Talk index (/en/learn)', () => {
 });
 
 test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
-  test('the Learn hub links to the timeline outside the talk arc, and the footer links to Learn', async ({
+  test('the Learn hub links to the timeline outside the talk lists, and the footer links to Learn', async ({
     page,
   }) => {
     await page.goto('/en/learn');
@@ -50,7 +71,7 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     // The footer sits inside <main> on these pages and links to the timeline too (P19 B3).
     const card = page.locator('main a[href$="/learn/bitcoin-history"]:not(footer a)');
     await expect(card).toHaveCount(1);
-    await expect(card.getByRole('heading', { level: 2 })).toHaveText('Bitcoin: The Human Story');
+    await expect(card.getByRole('heading', { level: 3 })).toHaveText('Bitcoin: The Human Story');
 
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
@@ -85,8 +106,22 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     await expect(quiz.locator('fieldset')).toHaveCount(2);
     await expect(quiz.locator('input, textarea, select')).toHaveCount(0);
 
-    // Education-first CTA order: the primary anchors back to the tool.
-    await expect(page.locator('a[href="#beat3"]').first()).toBeAttached();
+    // The quiz and the ending sit outside #beat3, so "back to the tool" lands on the tool.
+    await expect(page.locator('#beat3 fieldset')).toHaveCount(0);
+    await expect(page.locator('a[href="#beat3"]').last()).toBeAttached();
+
+    // A way back to Learn at the top and at the end.
+    await expect(page.locator('main a[href$="/en/learn"]:not(footer a)')).toHaveCount(2);
+  });
+
+  test('names each amount in the habit table by its own column', async ({ page }) => {
+    await page.goto('/en/learn/compound-interest');
+    const table = page.locator('#beat2 table');
+    const columns = await table.locator('thead th').allTextContents();
+    for (const row of await table.locator('tbody tr').all())
+      expect(
+        await row.locator('td').evaluateAll((tds) => tds.map((td) => td.getAttribute('data-label')))
+      ).toEqual(columns.slice(1));
   });
 
   test('quiz gives honest feedback and never gates the result', async ({ page }) => {
@@ -101,8 +136,50 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     await q1Options.nth(0).click(); // wrong (correct is index 1)
     await expect(quiz.locator('[data-state="correct"]').first()).toBeAttached();
     await q2Options.nth(0).click(); // correct
-    await expect(quiz.locator('fieldset').nth(0).locator('button').nth(0)).toBeDisabled();
+    await expect(quiz.locator('fieldset').nth(0).locator('button').nth(0)).toHaveAttribute(
+      'aria-disabled',
+      'true'
+    );
   });
+
+  test('quiz keeps keyboard focus on the chosen answer and ignores a second one', async ({
+    page,
+  }) => {
+    await page.goto('/en/learn/compound-interest');
+    const options = page.locator('fieldset').nth(0).locator('button');
+    // The page may still be hydrating; pressing again is harmless (only the first answer counts).
+    await expect(async () => {
+      await options.nth(0).focus();
+      await page.keyboard.press('Enter');
+      await expect(options.nth(0)).toHaveAttribute('data-state', 'incorrect', { timeout: 500 });
+    }).toPass();
+    await expect(options.nth(0)).toBeFocused();
+    await options.nth(1).focus();
+    await page.keyboard.press('Enter');
+    await expect(options.nth(0)).toHaveAttribute('data-state', 'incorrect');
+  });
+});
+
+test.describe('Small phones', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+  for (const path of ['/de/learn/putting-it-together', '/es/learn/money-objective', '/de/learn'])
+    test(`shows every word of ${path} at 320px`, async ({ page }) => {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      // Measured on the text itself: the page clips sideways overflow, so scroll width hides it.
+      const cut = await page
+        .locator('main :is(h1,h2,h3,h4,p,a,button,li):not(footer *)')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return range.getBoundingClientRect().right > window.innerWidth;
+            })
+            .map((el) => el.textContent?.slice(0, 60))
+        );
+      expect(cut).toEqual([]);
+    });
 });
 
 test.describe('Unknown talk slug', () => {

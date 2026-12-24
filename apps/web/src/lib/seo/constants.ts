@@ -173,10 +173,10 @@ export const PAGE_SEO_CONFIG = {
   // Phase 2 Real Talk rename (RV-1, learn redesign plan): talks register,
   // em-dash-free; "learn" search keywords kept deliberately (D-3).
   learn: {
-    title: 'Learn how money actually works',
+    title: 'Learn how money works in everyday life',
     description:
-      "Honest talks about how money works, written for people the system wasn't built for.",
-    keywords: ['compound interest', 'financial literacy', 'how money grows', 'learn investing'],
+      'Read seven approachable conversations about goals, interest, saving, budgets and debt. Explore practical tools and historical stories at your own pace.',
+    keywords: ['how money works', 'financial literacy', 'budgeting basics', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
   // description are the btc-history-ui catalogue's page.* (btcHistorySeo.test.ts keeps these literals equal to them).
@@ -187,60 +187,56 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['bitcoin history', 'bitcoin timeline', 'history of bitcoin', 'learn bitcoin'],
   },
   'learn/compound-interest': {
-    title: 'How Money Really Grows: Compound Interest Explained',
+    title: 'How money can grow',
     description:
-      'Learn how compound interest works, the math banks and Wall Street have used for decades. Plug in your own numbers and see what 12 years looks like.',
+      'How can interest earn interest? See the difference between money contributed and money generated.',
     keywords: [
-      'compound interest calculator',
+      'compound interest',
+      'interest on interest',
       'how money grows',
-      'compound interest explained',
-      'savings vs investing',
+      'learn about saving',
     ],
   },
   'learn/money-objective': {
-    title: 'Where does it all go? The money leak, explained',
-    description:
-      'Rent you can point to. Bills you can point to. The rest just disappears. Why money with no name leaks, and what a name changes.',
-    keywords: ['money leak', 'where does my money go', 'naming your money', 'learn saving'],
+    title: 'What is this money for?',
+    description: 'A name, an amount and a date can make a goal easier to picture.',
+    keywords: ['savings goal', 'naming your money', 'goal planning', 'learn saving'],
   },
   'learn/pay-yourself-first': {
-    title: 'Pay yourself first: the oldest fix in money, explained',
-    description:
-      "Waiting for what's left over never works, because there's never anything left. The 4,000-year-old order flip: yourself first, then the month.",
-    keywords: ['pay yourself first', 'saving habit', 'richest man in babylon', 'learn saving'],
+    title: 'Making space for a goal',
+    description: 'When can money be put aside without forgetting essential bills?',
+    keywords: ['pay yourself first meaning', 'saving and bills', 'when to save', 'learn saving'],
   },
   'learn/ten-percent': {
-    title: 'The 10%: the Babylon starting point, explained',
-    description:
-      'Small enough to give up, big enough to matter. Where the tenth comes from, why 1% beats 0%, and how to see your own number.',
-    keywords: ['save 10%', 'babylon tenth', 'how much to save', 'learn saving'],
+    title: 'What does 10% mean?',
+    description: "A tenth is an example, not a rule. Let's work out what a percentage means.",
+    keywords: ['save 10%', 'what is a percentage', 'how much to save', 'learn saving'],
   },
   'learn/seventy-percent': {
-    title: 'Living on 70%: the gap is the point, explained',
+    title: 'When income and expenses meet',
     description:
-      "Living on less than you make isn't deprivation. It's the whole trick: the gap between what comes in and what goes out is where everything else lives.",
-    keywords: ['live on less than you make', 'spending gap', 'budget basics', 'learn budgeting'],
+      'See why the gap between income and spending matters, and why 70% is just an example.',
+    keywords: ['income and expenses', 'spending gap', 'budget basics', 'learn budgeting'],
   },
   'learn/clearing-debt': {
-    title: 'The other 20%: expensive debt, explained',
-    description:
-      'High-interest debt is compound interest running against you. Why paying off a 25% card is the interest you stop paying, and where the line sits.',
+    title: 'When interest is a cost',
+    description: 'What does paying interest on a debt mean, and what can change the amount owed?',
     keywords: [
-      'high interest debt',
+      'interest on debt',
       'credit card interest',
-      'pay off debt first',
+      'cost of borrowing',
       'learn debt basics',
     ],
   },
   'learn/putting-it-together': {
-    title: 'Putting it together: the six ideas, explained',
+    title: 'Putting the pieces together',
     description:
-      'Grow, name, first, tenth, gap, debt. The whole Basics series in one picture, with the tools in your hands and the door open.',
+      'Six ideas, one everyday picture. Explore what each one does without a single prescribed plan.',
     keywords: [
       'money basics',
       'personal finance basics',
       'financial literacy series',
-      'learn money',
+      'learn about money',
     ],
   },
   // Phase 6C — Money Tools (Tier 1): purpose-grouped landing + 4 calculators.

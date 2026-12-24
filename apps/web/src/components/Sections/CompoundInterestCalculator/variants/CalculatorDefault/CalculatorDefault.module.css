@@ -327,3 +327,44 @@
 .tooltip svg {
   vertical-align: -0.125em;
 }
+
+/* Narrow screens: one card per row. The header row stays for screen readers only. */
+@media (max-width: 640px) {
+  .vignettesTable,
+  .vignettesTable tbody,
+  .vignettesTable tbody tr,
+  .vignettesTable tbody th,
+  .vignettesTable tbody td {
+    display: block;
+  }
+  .vignettesTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .vignettesTable tbody tr {
+    padding: var(--spacing-md-minus) 0;
+    border-bottom: 1px solid var(--color-slate-200);
+  }
+  .vignettesTable tbody th,
+  .vignettesTable tbody td {
+    padding: var(--spacing-xs) 0;
+    border-bottom: 0;
+  }
+  .vignettesTable tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-xs) var(--spacing-md);
+  }
+  .vignettesTable tbody td::before {
+    content: attr(data-label);
+    /* The column header is already announced; the repeated name is for the eye only. */
+    content: attr(data-label) / '';
+    font-weight: var(--font-weight-normal);
+    color: var(--color-slate-600);
+  }
+}

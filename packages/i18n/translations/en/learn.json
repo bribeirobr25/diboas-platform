@@ -1,56 +1,56 @@
 {
   "seo": {
-    "title": "Learn how money actually works",
-    "description": "Honest talks about how money works, written for people the system wasn't built for. Learn compound interest, saving, and the basics nobody explained."
+    "title": "Learn how money works in everyday life",
+    "description": "Read seven approachable conversations about goals, interest, saving, budgets and debt. Explore practical tools and historical stories at your own pace."
   },
   "nav": {
-    "label": "Real Talk",
+    "label": "Learn",
     "home": "Home"
   },
   "index": {
-    "h1": "Money, made plain.",
-    "subhead": "Honest talks about how money works. No lecture, no jargon, and nobody telling you what to do.",
-    "footerLine": "More talks are coming. Slowly, and written with care."
+    "h1": "Money, in everyday life",
+    "subhead": "Let's talk about how money works and what it can mean for the things you want to do. Explore at your own pace; no one is here to tell you what to do.",
+    "footerLine": "Come back to any conversation whenever it helps. You don't need to finish them in order."
   },
   "arc": {
     "badge": "Talk {n} of 7",
     "readTime": "~{minutes} min read",
-    "cardCta": "Read the talk",
+    "cardCta": "Read the conversation",
     "comingSoon": "Coming soon",
     "compound-interest": {
-      "title": "How Money Really Grows",
-      "line": "Same money. Different job."
+      "title": "How money can grow",
+      "line": "How can interest earn interest? See the difference between money contributed and money generated."
     },
     "money-objective": {
-      "title": "Where does it all go?",
-      "line": "A name is a defense."
+      "title": "What is this money for?",
+      "line": "A name, an amount and a date can make a goal easier to picture."
     },
     "pay-yourself-first": {
-      "title": "Pay yourself first.",
-      "line": "First, not last."
+      "title": "Making space for a goal",
+      "line": "When can money be put aside without forgetting essential bills?"
     },
     "ten-percent": {
-      "title": "The 10%.",
-      "line": "Small to give up, big to matter."
+      "title": "What does 10% mean?",
+      "line": "A tenth is an example, not a rule. Let's work out what a percentage means."
     },
     "seventy-percent": {
-      "title": "Living on 70%.",
-      "line": "The gap is the point."
+      "title": "When income and expenses meet",
+      "line": "See why the gap between income and spending matters, and why 70% is just an example."
     },
     "clearing-debt": {
-      "title": "The other 20%.",
-      "line": "The interest you stop paying."
+      "title": "When interest is a cost",
+      "line": "What does paying interest on a debt mean, and what can change the amount owed?"
     },
     "putting-it-together": {
-      "title": "Putting it together.",
-      "line": "You've got the Basics."
+      "title": "Putting the pieces together",
+      "line": "Six ideas, one everyday picture. Explore what each one does without a single prescribed plan."
     }
   },
   "quiz": {
-    "title": "Quick check",
-    "correct": "That's the one.",
-    "incorrect": "Not quite.",
-    "score": "{count} of {total}",
+    "title": "Let's check together",
+    "correct": "That's it.",
+    "incorrect": "Not quite. Here's why.",
+    "score": "{count} of {total} correct",
     "share": {
       "copied": "Copied",
       "copyFailed": "Couldn't copy"
@@ -62,13 +62,82 @@
     "watchOnYouTube": "Watch on YouTube"
   },
   "talkNav": {
-    "label": "Talk navigation",
-    "allTalks": "All talks"
+    "label": "Conversation navigation"
   },
   "bitcoinHistory": {
     "kicker": "Interactive timeline",
     "title": "Bitcoin: The Human Story",
     "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.",
     "cta": "Explore the timeline"
+  },
+  "redesign": {
+    "conversations": {
+      "title": "Everyday conversations",
+      "intro": "Seven conversations to explore in order or on their own.",
+      "growth": {
+        "title": "Understand growth and goals",
+        "body": "What money is for, how it might change, and what a goal takes."
+      },
+      "space": {
+        "title": "Make room in everyday life",
+        "body": "Timing, percentages and the difference between income and expenses."
+      },
+      "debt": {
+        "title": "Understand debt and bring it together",
+        "body": "What interest costs and how the ideas fit together."
+      }
+    },
+    "tools": {
+      "title": "Try the numbers",
+      "intro": "These educational tools let you explore examples. You can use invented amounts.",
+      "goal": {
+        "title": "Goal savings",
+        "body": "Explore an amount and a time horizon."
+      },
+      "compound": {
+        "title": "Compound interest",
+        "body": "See how the assumptions affect the figures."
+      },
+      "jobs": {
+        "title": "Money Jobs",
+        "body": "Explore income, essentials and what might be left."
+      },
+      "all": "Explore all money tools"
+    },
+    "history": {
+      "title": "Stories through time",
+      "intro": "Explore real events and what they changed. Historical records are different from forecasts."
+    },
+    "reading": {
+      "contents": "In this conversation",
+      "sources": "Sources and further reading",
+      "sourceNote": "Educational references; rules and protections may vary by country.",
+      "back": "Back to all conversations",
+      "practice": "Try Practice (optional)",
+      "practiceNote": "Practice uses fictitious credits, not real money.",
+      "quizNote": "Your answers are for learning, not an assessment of your finances.",
+      "explore": "Keep exploring",
+      "disclosure": "I run diBoaS, so check the math yourself. I'm not going to tell you what to do."
+    },
+    "sourceLabels": {
+      "s1": "How compound interest works",
+      "s2": "What past results tell us",
+      "s3": "Risk and time to a goal",
+      "s4": "Planning income and expenses",
+      "s5": "Saving for unexpected expenses",
+      "s6": "A worksheet for a savings goal",
+      "s7": "How credit card interest can be charged",
+      "s8": "What an annual credit rate means",
+      "s9": "Publisher's biography of George S. Clason"
+    },
+    "lessonCalculator": {
+      "bank": "Bank reference (estimate)",
+      "chartAriaLabel": "Illustrative compound growth using a bank reference and three constant-rate scenarios; not a forecast.",
+      "recurringSummary": "In {years, plural, one {# year} other {# years}}, contributions equivalent to {amount} per month could become…",
+      "conservativeTooltip": "Constant illustrative rate; not a promise or a measure of risk.",
+      "historicalTooltip": "Constant illustrative rate; not the historical path of an asset.",
+      "optimisticTooltip": "Constant illustrative rate; not a prediction or upper limit.",
+      "referenceNote": "The calculator uses the currency of the selected language. It does not retrieve the rate or currency of your own account."
+    }
   }
 }

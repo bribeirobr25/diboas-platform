@@ -1,68 +1,68 @@
 {
   "seo": {
-    "title": "Von 70% leben: die Lücke ist der Punkt, erklärt",
-    "description": "Von weniger zu leben, als du verdienst, ist kein Verzicht. Es ist der ganze Trick: In der Lücke zwischen rein und raus wohnt alles andere."
+    "title": "Wenn Einkommen auf Ausgaben trifft",
+    "description": "Warum der Abstand zwischen Einkommen und Ausgaben zählt, und warum 70% nur ein Beispiel sind."
   },
   "lesson": {
-    "h1": "Von 70% leben.",
+    "h1": "Wenn Einkommen auf Ausgaben trifft",
     "readTime": "~5 Min Lesezeit"
   },
   "beat1": {
-    "title": "Woher die 10% kommen.",
+    "title": "Was bleibt nach den Kosten des Alltags?",
     "body": [
-      "Talk 4 ließ eine Frage offen: Woher kommen die 10%, wenn dein Geld schon verplant ist? Die Antwort ist, dass du Platz machst. Und es gibt eine klassische Zahl, siebzig Prozent.",
-      "Der alte Rahmen: Zahl dich zuerst, kümmere dich um das, was du schuldest, lebe vom Rest (~70%). Aber die Zahl ist nicht die Lektion. Die Lektion ist ein einziger unbequemer Satz: Das \"erste Stück\" überlebt nur, wenn dein Leben weniger kostet, als du verdienst. Mit Absicht."
+      "Stell dir 1.000 € Einkommen vor. In einem ausgedachten Budget decken 70%, also 700 €, die alltäglichen Ausgaben. Die übrigen 300 € werden vielleicht für andere Verpflichtungen, einen Notgroschen oder ein Ziel gebraucht. Viele andere Aufteilungen sind möglich.",
+      "Die 70% sind keine Obergrenze, die jede Familie einhalten muss. Wenn Wohnen, Essen und Betreuung 1.000 € oder mehr kosten, sieht die Lage anders aus."
     ]
   },
   "beat2": {
-    "title": "Der wahre Gegner ist die Lifestyle-Inflation.",
+    "title": "Wenn sich Ausgaben verändern",
     "intro": [
-      "Es ist keine Frage der Willenskraft. Das Leben dehnt sich aus, bis es alles ausfüllt, was du verdienst. Die Gehaltserhöhung letztes Jahr? Weg, und du könntest nicht sagen, wofür. Dein Lebensstandard ist leise mitgewachsen. Das ist es, was die 10% auffrisst.",
-      "Die 70% sind also keine Regel, die ich dir in die Hand drücke. Sie sind eine Obergrenze, die du wählst: Mein Alltag passt in das meiste von dem, was ich verdiene, nicht in alles. Vielleicht sind das für dich 70, vielleicht 90, vielleicht bist du gerade ehrlich über 100 und kommst gerade so durch. Wenn das du bist, dann tue ich nicht so, als würde ein Prozentsatz das lösen.",
-      "Aber wo immer du auch nur eine kleine Lücke zwischen dem, was du verdienst, und dem, was du ausgibst, öffnen kannst, diese Lücke ist kein Geld, das dir entgeht. Sie ist deine Zukunft. Sie ist der einzige Ort, aus dem die 10% kommen."
+      "Steigt das Einkommen, können die Ausgaben ebenfalls steigen. Manchmal entscheidet man sich dafür, manchmal ändern sich Miete, Energie, Kinderbetreuung oder Gesundheitskosten. Der Überschuss kann wachsen, kleiner werden oder verschwinden.",
+      "Eine einfache Rechnung: Bei 1.000 € Einkommen und 900 € notwendigen Ausgaben bleiben 100 €. Steigen die notwendigen Ausgaben auf 1.050 €, fehlen 50 €. Keine Sparregel löst diese Rechnung von selbst."
     ]
   },
   "beat3": {
-    "title": "Finde deine Lücke.",
+    "title": "Schauen wir uns den Unterschied an",
     "intro": [
-      "Das Tool unten zeigt dein Geld in seine Aufgaben aufgeteilt: der Teil, der dein Leben am Laufen hält, und der Teil, der frei ist, zu arbeiten. Verschieb die Linie selbst.",
-      "Dein Leben, deine Zahl. Ich stehe hinter diBoaS, also glaub mir nicht einfach. Verschieb die Linie und schau."
+      "„Geld mit Aufgabe“ veranschaulicht zwei zentrale Beträge: geschätzte notwendige Ausgaben und das Geld, das anschließend verbleibt. Ein Notgroschen ist ein mögliches Ziel innerhalb des verfügbaren Geldes im Modell, nicht Teil einer verpflichtenden 70/20/10-Aufteilung.",
+      "Bei wenig oder keinem Überschuss reagiert die Anwendung anders. Probier unterschiedliche hypothetische Einkommen und notwendige Ausgaben aus. Die voreingestellte Aufteilung und Annahmen über die Reserve sind Modellparameter, keine persönlichen Anweisungen."
     ],
-    "toolTagline": "Die Lücke ist der Punkt.",
-    "afterTool": "Deine Linie gefunden?",
-    "toolDeepLink": "Sieh die Aufgaben deines Geldes: <link>Zu Money Jobs</link>",
+    "toolTagline": "Der Unterschied beschreibt die Lage.",
+    "afterTool": "Was passiert, wenn sich die Ausgaben verändern?",
+    "toolDeepLink": "Wenn du das ausprobieren möchtest: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
-      "Von weniger zu leben, als du verdienst, ist kein Verzicht. Es ist der Trick. Die Lücke zwischen dem, was du verdienst, und dem, was du ausgibst, ist der Ort, an dem alles andere in dieser Reihe lebt.",
-      "Aber was, wenn ein großes Stück deines Einkommens schon für Schulden zur Tür hinaus geht? Dann ändert sich die Rechnung, und es könnte ändern, was du zuerst tust. Das ist Talk 6, der, den niemand führen will."
+      "Mit dem Überschuss müssen vielleicht auch Schuldenzahlungen abgedeckt werden. Als Nächstes geht es darum, was Zinsen auf Schulden bedeuten."
     ],
     "cta": {
-      "primary": "Finde deine Lücke",
-      "next": "Nächster Talk: {title}",
-      "secondary": "Weitere Talks kommen",
-      "prev": "Zurück zu: {title}",
-      "toolsHub": "Mach mit den Tools weiter"
+      "primary": "Zurück zu „Geld mit Aufgabe“",
+      "next": "Nächstes Gespräch: {title}",
+      "secondary": "Weitere Gespräche sind unterwegs",
+      "prev": "Vorheriges Gespräch: {title}",
+      "toolsHub": "Alle Geld-Rechner entdecken"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Was frisst laut Talk wirklich deine 10% auf?",
+      "question": "Was kann geschehen, wenn notwendige Ausgaben steigen?",
       "options": [
-        "zu niedriges Einkommen",
-        "die Lifestyle-Inflation, Ausgaben, die mit dem Einkommen mitwachsen",
-        "allein die Inflation"
-      ]
+        "Das Einkommen steigt automatisch im gleichen Verhältnis.",
+        "Der Überschuss kann kleiner werden oder sich in einen Fehlbetrag verwandeln.",
+        "Das Ersparte wächst immer."
+      ],
+      "explanation": "Bleibt das Einkommen gleich, verringern höhere notwendige Ausgaben den Überschuss."
     },
     "q2": {
-      "question": "Die 70% versteht man am besten als:",
+      "question": "Was bedeuten die 70% hier?",
       "options": [
-        "eine strenge Regel, die jeder erreichen muss",
-        "eine Obergrenze, die du wählst: gib weniger aus, als du verdienst",
-        "das, was die Bank empfiehlt"
-      ]
+        "Eine verpflichtende Ausgabengrenze für alle.",
+        "Ein Beispiel für eine Aufteilung, keine allgemeingültige Regel.",
+        "Ein garantierter Anlageertrag."
+      ],
+      "explanation": "Der Prozentsatz ist ein ausgedachtes Beispiel, kein verpflichtendes Budget."
     },
-    "reflection": "Denk an deine letzte Gehaltserhöhung. Kannst du sagen, wo sie geblieben ist? Kein Urteil, nimm es einfach nur wahr.",
+    "reflection": "Stell dir zwei Monate mit unterschiedlichen Ausgaben vor. Was passiert mit der Differenz zwischen Einnahmen und Ausgaben?",
     "share": {
-      "line": "Was dein Erspartes auffrisst, ist nicht dein Einkommen. Es ist dein Lebensstandard, der leise nachwächst, bis er es eingeholt hat. Hier ist Talk 5."
+      "line": "Siebzig Prozent sind kein verpflichtendes Budget. Es geht um den Unterschied zwischen Einnahmen und Ausgaben."
     }
   }
 }

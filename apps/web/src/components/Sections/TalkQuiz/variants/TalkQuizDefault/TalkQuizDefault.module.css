@@ -22,6 +22,12 @@
   margin: 0;
 }
 
+.note {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
 .question {
   border: 0;
   padding: 0;
@@ -43,6 +49,11 @@
 }
 
 .option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-5xl);
   text-align: left;
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-md);
@@ -55,7 +66,7 @@
   transition: border-color 150ms ease;
 }
 
-.option:hover:not(:disabled),
+.option:hover:not([aria-disabled='true']),
 .option:focus-visible {
   border-color: var(--color-teal-500);
 }
@@ -71,7 +82,7 @@
   }
 }
 
-.option:disabled {
+.option[aria-disabled='true'] {
   cursor: default;
 }
 
@@ -92,7 +103,8 @@
 
 .feedback {
   min-height: var(--spacing-lg);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
   color: var(--color-slate-600);
   margin: var(--spacing-xs) 0 0;
 }
@@ -178,4 +190,9 @@
   color: var(--color-slate-500);
   font-family: var(--font-family-primary);
   margin: 0;
+}
+
+/* The answer mark keeps its size beside a long option. */
+.option svg {
+  flex: 0 0 auto;
 }

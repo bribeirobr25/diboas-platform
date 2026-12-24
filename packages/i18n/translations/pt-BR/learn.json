@@ -1,16 +1,16 @@
 {
   "seo": {
-    "title": "Aprenda como o dinheiro funciona de verdade",
-    "description": "Papos honestos sobre como o dinheiro funciona, feitos pra quem o sistema não foi desenhado. Juros compostos, poupar e o básico que nunca explicaram."
+    "title": "Entenda como o dinheiro funciona no dia a dia",
+    "description": "Sete conversas acessíveis sobre metas, juros, dinheiro guardado, orçamento e dívidas. Explore ferramentas e histórias no seu ritmo."
   },
   "nav": {
-    "label": "Bater um papo",
+    "label": "Aprender",
     "home": "Início"
   },
   "index": {
-    "h1": "Dinheiro, explicado na real.",
-    "subhead": "Papos honestos sobre como o dinheiro funciona. Sem aula, sem jargão e sem ninguém te dizendo o que fazer.",
-    "footerLine": "Mais papos vindo aí. Sem pressa, e escritos com cuidado."
+    "h1": "Dinheiro, na vida real",
+    "subhead": "Vamos conversar sobre como o dinheiro funciona e o que isso tem a ver com os seus planos. Explore no seu ritmo, sem ninguém dizer o que você deve fazer.",
+    "footerLine": "Volte a qualquer conversa quando fizer sentido. Não é preciso terminar os papos na ordem."
   },
   "arc": {
     "badge": "Papo {n} de 7",
@@ -18,39 +18,39 @@
     "cardCta": "Ler o papo",
     "comingSoon": "Em breve",
     "compound-interest": {
-      "title": "Como o Dinheiro Realmente Cresce",
-      "line": "Mesmo dinheiro. Outro trabalho."
+      "title": "Como o dinheiro pode crescer",
+      "line": "Como os juros rendem juros? Veja a diferença entre o dinheiro guardado e o rendimento."
     },
     "money-objective": {
-      "title": "Pra onde é que vai tudo?",
-      "line": "Um nome é uma defesa."
+      "title": "Pra que serve esse dinheiro?",
+      "line": "Um nome, um valor e uma data ajudam a visualizar uma meta."
     },
     "pay-yourself-first": {
-      "title": "Pague-se primeiro.",
-      "line": "Primeiro, não por último."
+      "title": "Abrindo espaço pra uma meta",
+      "line": "Quando dá para separar dinheiro sem esquecer as contas essenciais?"
     },
     "ten-percent": {
-      "title": "Os 10%",
-      "line": "Pequeno pra abrir mão, grande pra importar."
+      "title": "O que significam os 10%?",
+      "line": "Um décimo é um exemplo, não uma regra. Vamos entender a porcentagem."
     },
     "seventy-percent": {
-      "title": "Viver com 70%.",
-      "line": "A folga é o ponto."
+      "title": "Quando a renda encontra as despesas",
+      "line": "Veja por que a diferença entre o que entra e o que sai importa, e por que 70% é só um exemplo."
     },
     "clearing-debt": {
-      "title": "Os outros 20%.",
-      "line": "Os juros que você deixa de pagar."
+      "title": "Quando os juros são um custo",
+      "line": "O que significa pagar juros numa dívida e o que pode mudar o valor devido?"
     },
     "putting-it-together": {
-      "title": "Juntando tudo",
-      "line": "Você tem o Básico."
+      "title": "Juntando as peças",
+      "line": "Seis ideias, uma situação do dia a dia. Explore cada uma sem uma receita única."
     }
   },
   "quiz": {
-    "title": "Bora conferir?",
-    "correct": "É essa mesmo.",
-    "incorrect": "Não é essa.",
-    "score": "{count} de {total}",
+    "title": "Vamos conferir juntos?",
+    "correct": "É isso.",
+    "incorrect": "Não foi dessa vez. Veja por quê.",
+    "score": "{count} de {total} respostas corretas",
     "share": {
       "copied": "Copiado",
       "copyFailed": "Não deu pra copiar"
@@ -62,13 +62,82 @@
     "watchOnYouTube": "Assistir no YouTube"
   },
   "talkNav": {
-    "label": "Navegação dos papos",
-    "allTalks": "Todos os papos"
+    "label": "Navegação dos papos"
   },
   "bitcoinHistory": {
     "kicker": "Linha do tempo interativa",
     "title": "Bitcoin: a história humana",
     "body": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido.",
     "cta": "Explorar a linha do tempo"
+  },
+  "redesign": {
+    "conversations": {
+      "title": "Papos do dia a dia",
+      "intro": "Sete conversas para explorar na ordem ou separadamente.",
+      "growth": {
+        "title": "Entender o crescimento e as metas",
+        "body": "Pra que serve o dinheiro, como ele pode mudar e o que uma meta envolve."
+      },
+      "space": {
+        "title": "Abrir espaço no dia a dia",
+        "body": "O momento, as porcentagens e a diferença entre renda e despesas."
+      },
+      "debt": {
+        "title": "Entender as dívidas e juntar as peças",
+        "body": "O custo dos juros e como as ideias se conectam."
+      }
+    },
+    "tools": {
+      "title": "Vamos fazer as contas?",
+      "intro": "Ferramentas educativas para você explorar exemplos. Pode usar números inventados.",
+      "goal": {
+        "title": "Poupança por metas",
+        "body": "Explore um valor e um prazo."
+      },
+      "compound": {
+        "title": "Juros compostos",
+        "body": "Veja como as hipóteses mudam as cifras."
+      },
+      "jobs": {
+        "title": "Dinheiro com Função",
+        "body": "Explore renda, despesas essenciais e o que pode sobrar."
+      },
+      "all": "Explorar todas as ferramentas"
+    },
+    "history": {
+      "title": "Histórias ao longo do tempo",
+      "intro": "Explore fatos reais e o que eles mudaram. Registros históricos não são previsões."
+    },
+    "reading": {
+      "contents": "Neste papo",
+      "sources": "Fontes e outras leituras",
+      "sourceNote": "Referências educativas; as regras e proteções podem variar de país para país.",
+      "back": "Voltar para todos os papos",
+      "practice": "Experimentar o Modo Prática (opcional)",
+      "practiceNote": "O Modo Prática usa créditos fictícios, não dinheiro real.",
+      "quizNote": "As respostas servem para aprender, não para avaliar suas finanças.",
+      "explore": "Continue explorando",
+      "disclosure": "Eu toco a diBoaS, então confere a conta você mesmo. Eu não vou te dizer o que fazer."
+    },
+    "sourceLabels": {
+      "s1": "Como funcionam os juros compostos",
+      "s2": "O que resultados passados nos dizem",
+      "s3": "Risco e prazo até uma meta",
+      "s4": "Planejando renda e despesas",
+      "s5": "Guardar dinheiro para imprevistos",
+      "s6": "Uma folha para planejar uma meta de economia (PDF)",
+      "s7": "Como podem ser cobrados os juros do cartão",
+      "s8": "O que significa a taxa anual de crédito",
+      "s9": "Biografia de George S. Clason pela editora"
+    },
+    "lessonCalculator": {
+      "bank": "Referência bancária (estimativa)",
+      "chartAriaLabel": "Gráfico de crescimento composto ilustrativo, com uma referência bancária e três cenários de taxa constante; não é uma previsão.",
+      "recurringSummary": "Em {years, plural, one {# ano} other {# anos}}, aportes equivalentes a {amount} por mês poderiam virar…",
+      "conservativeTooltip": "Taxa ilustrativa constante; não é promessa nem medida de risco.",
+      "historicalTooltip": "Taxa ilustrativa constante; não reproduz o histórico de um ativo.",
+      "optimisticTooltip": "Taxa ilustrativa constante; não é previsão nem limite máximo do rendimento.",
+      "referenceNote": "A moeda da calculadora segue o idioma escolhido. Ela não consulta a taxa nem a moeda da sua própria conta."
+    }
   }
 }
