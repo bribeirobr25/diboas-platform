@@ -82,6 +82,8 @@ The `@diboas/i18n` package ships three entry points to keep React out of the ser
 | `@diboas/i18n/client` | ~1.5 KB (+ react-intl) | `I18nProvider`, `useTranslation`, `useMessage`, and the formatting hooks                                                                              |
 | `@diboas/i18n/config` | ~2.7 KB                | Constants only                                                                                                                                        |
 
+Browser code (a `'use client'` file and everything it imports) takes the language list from `@diboas/i18n/config`, never from `@diboas/i18n` or `/server`: those load catalogues, and one such import makes every translation file a browser file (gate I18N-CLIENT-1).
+
 See `packages/i18n/README.md` for the full API reference and usage examples. **Never** use the main entry point in Server Components, and never mix server/client imports.
 
 ## Automatic Locale Detection

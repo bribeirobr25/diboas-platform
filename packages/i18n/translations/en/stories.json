@@ -108,5 +108,99 @@
       "dollar-role": "US Federal Reserve: why dollars are used globally",
       "dollar-funding": "Bank for International Settlements: dollar borrowing across borders"
     }
+  },
+  "franklin-compound-interest": {
+    "title": "A gift designed to outlive its giver",
+    "description": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?",
+    "category": "Saving and investing",
+    "format": "Story · 4 min read",
+    "period": "1789–1990s · United States",
+    "subtitle": "Benjamin Franklin's two-hundred-year plan",
+    "photos": {
+      "franklin-print": {
+        "alt": "An engraving of Benjamin Franklin seated at his desk, holding papers, with an electrical instrument beside him.",
+        "caption": "Benjamin Franklin at his desk, in a print made between 1763 and 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "A little help can open a door",
+        "body": [
+          "Think of someone who knows their trade and wants to open a small workshop. They have the skill, but not enough money for the tools. A bit of help at the right moment can make a world of difference.",
+          "Benjamin Franklin knew something about that. He trained as a printer in Boston and later established his business in Philadelphia. In the addition he made to his will in 1789, he remembered the loans from two friends that had helped him get started. He wanted other young people in those cities to have an opportunity after his death. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "A plan for people he would never meet",
+        "body": [
+          "Franklin died in 1790. He left £1,000 sterling to Boston and the same amount to Philadelphia, to be administered in trust. Under his original instructions, certain young male tradesmen who had completed an apprenticeship could borrow from the fund at 5% interest. The scheme had restrictions that reflected its time: borrowers were to be married and under 25. [order-1990,will]",
+          "The money repaid could be lent again. Franklin intended that, after a century, a substantial portion would support a public project while the rest continued for another century. Two centuries is an astonishing amount of time to plan for people you will never meet! [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "Where the extra money comes from",
+        "body": [
+          "Let's step away from Franklin's actual accounts for a moment and try a tiny example. Suppose 100 units of money earn 5% once a year, at an unchanged rate. No deposits, withdrawals, fees, tax or inflation are included.",
+          "In the second year you earn 5% on 105, not just on the original 100. That extra 0.25 is interest on interest. That's compound interest. [compounding]",
+          "At the end of ten years, under these same imaginary conditions, the balance is 162.89. If the interest is always calculated only on the original 100, the total of the principal and ten years of interest is 150.00. The difference is not a gift that arrives from nowhere. It comes from the changing amount on which interest is calculated.",
+          "Now think about the other side. If the unpaid interest on a debt is added to the amount owed under its terms, future interest may be charged on that larger amount. The same idea can increase the cost of a debt. Not every loan works this way; the agreement, applicable rules, payments and fees matter. [unpaid-interest]"
+        ],
+        "note": "About this example: these numbers illustrate a rule of arithmetic, not Franklin's actual account records, an offered rate or a projection of your money."
+      },
+      "outcome": {
+        "title": "What became of the gift?",
+        "body": [
+          "The funds were real, and real funds are not a table of numbers. People administered the trusts, made loans and allocated money for their public purposes. The original instructions also called for part of the funds to be spent after the first century. [order-1990,exhibition]",
+          "The Library of Congress records that the gifts helped establish vocational schools and that remaining money, valued at more than seven million US dollars across the funds, went to schools and scholarship funds around 1990. Massachusetts records from the end of 1990 show that the Boston trust's second hundred-year period was to end in June 1991, and that the state expected to receive most of its share over the following ten years. [order-1990,exhibition]",
+          "That's a story about people carrying a long-term purpose forward. It isn't proof that an investment can earn a fixed rate for two hundred years, or that its value keeps pace with the cost of living."
+        ]
+      },
+      "relevance": {
+        "title": "And what does that have to do with my plans?",
+        "body": [
+          "Imagine you're saving toward something that matters to you, whether it's a course or a trip. It makes a difference whether you are simply adding money, receiving contracted interest under specified conditions, or holding an investment whose market value can rise or fall. Fees and taxes can reduce what you keep. Rising prices can also mean the same amount buys less.",
+          "Time can change a result, but so can the way the money grows, the costs and whether you need to use it along the way. Franklin's gift makes that idea easier to see. It doesn't tell you what to do with your own money."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 units of money at 5% a year",
+        "columns": {
+          "when": "When",
+          "balance": "Balance if the interest is left in",
+          "interest": "Interest earned in that year"
+        },
+        "rows": [
+          {
+            "when": "At the start",
+            "balance": "100.00",
+            "interest": "none yet"
+          },
+          {
+            "when": "After 1 year",
+            "balance": "105.00",
+            "interest": "5.00"
+          },
+          {
+            "when": "After 2 years",
+            "balance": "110.25",
+            "interest": "5.25"
+          }
+        ],
+        "extra": "0.25 of it is interest on interest"
+      }
+    },
+    "nextStep": {
+      "title": "Curious about the arithmetic?",
+      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: official record of Franklin's gift (Executive Order 294, 1990)",
+      "will": "A chronology of Franklin, with excerpts from his will (pages 29 and 30)",
+      "compounding": "Investor.gov: what is compound interest?",
+      "unpaid-interest": "US consumer protection office (CFPB): when unpaid interest is added to a loan",
+      "exhibition": "Library of Congress exhibition: Philadelphia accepts the legacy from Franklin"
+    }
   }
 }

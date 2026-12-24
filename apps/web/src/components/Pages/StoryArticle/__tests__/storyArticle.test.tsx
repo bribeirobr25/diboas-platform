@@ -6,8 +6,8 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { cleanup, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
@@ -37,7 +37,14 @@ const messages = (locale: string) =>
 const show = (id: StoryId, locale: string) =>
   render(<StoryArticle story={STORIES[id]} messages={messages(locale)} locale={locale} />)
     .container;
-afterEach(cleanup);
+// The test DOM loads no pictures, which looks like a failed one: say they are still loading.
+beforeEach(() => {
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 const CASES = (Object.keys(STORIES) as StoryId[]).flatMap((id) =>
   SUPPORTED_LOCALES.map((l) => [id, l] as const)
@@ -51,12 +58,13 @@ describe('Learn story article', () => {
     // Every text of the story is on the page (compared without spaces, marks, numbers of sources and word joiners).
     const plain = (s: string) => s.replace(/[\s\u2060]/g, '');
     const shown = plain(
-      [...page.querySelectorAll('h1,h2,p,li,summary,figcaption')]
+      [...page.querySelectorAll('h1,h2,p,li,summary,figcaption,caption,th,td')]
         .map((e) => {
           const copy = e.cloneNode(true) as HTMLElement;
           copy.querySelectorAll('a[href^="#"]').forEach((a) => a.remove());
           return copy.textContent;
         })
+        .concat([...page.querySelectorAll('img')].map((img) => img.alt))
         .join('\n')
     );
     const root = `${STORIES[id].messages}.`;
@@ -67,9 +75,9 @@ describe('Learn story article', () => {
         .join('');
       expect(shown, key).toContain(plain(text));
     }
-    expect([...page.querySelectorAll('p, h2, li')].filter((e) => !e.textContent?.trim())).toEqual(
-      []
-    );
+    expect(
+      [...page.querySelectorAll('p, h2, li, th, td')].filter((e) => !e.textContent?.trim())
+    ).toEqual([]);
   });
 
   it.each(CASES)('should have one h1 and only h2 below it: %s in %s', (id, l) => {
@@ -164,5 +172,77 @@ describe('Learn story article', () => {
     expect(href('inflation impact calculator')).toBe('/tools/inflation-impact');
     expect(href('Practice mode')).toBe('https://app.diboas.com');
     expect(screen.getAllByRole('link', { name: 'Back to Learn' })).toHaveLength(2);
+  });
+
+  it('should tell the Franklin story in the approved order, with the print after the first section', () => {
+    const page = show('franklin-compound-interest', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Saving and investing',
+      '1789\u2060–\u20601990s · United States',
+      'A gift designed to outlive its giver',
+      'A little help can open a door',
+      'in a print made between 1763 and 1785',
+      'Edward Fisher, after Mason Chamberlin',
+      'A plan for people he would never meet',
+      'try a tiny example',
+      '100 units of money at 5% a year',
+      'In the second year you earn',
+      'About this example',
+      'What became of the gift?',
+      'my plans?',
+      'Curious about the arithmetic?',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const print = screen.getByRole('img');
+    expect(print.getAttribute('alt')).toContain('An engraving of Benjamin Franklin seated');
+    expect(print.getAttribute('src')).toContain('franklin-print');
+    expect(print.getAttribute('loading')).toBe('eager');
+    expect([print.getAttribute('width'), print.getAttribute('height')]).toEqual(['775', '1024']);
+    expect(page.querySelector('details')).toBeNull();
+  });
+
+  it('should show the example as a table whose cells are read with their headings', () => {
+    show('franklin-compound-interest', 'en');
+    const table = screen.getByRole('table', { name: '100 units of money at 5% a year' });
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(3);
+    expect(
+      within(table)
+        .getAllByRole('row')
+        .map((row) => [...row.children].map((cell) => cell.textContent))
+    ).toEqual([
+      ['When', 'Balance if the interest is left in', 'Interest earned in that year'],
+      ['At the start', '100.00', 'none yet'],
+      ['After 1 year', '105.00', '5.00'],
+      ['After 2 years', '110.25', '5.250.25 of it is interest on interest'],
+    ]);
+    for (const head of within(table).getAllByRole('columnheader'))
+      expect(head.getAttribute('scope')).toBe('col');
+    for (const head of within(table).getAllByRole('rowheader'))
+      expect(head.getAttribute('scope')).toBe('row');
+  });
+
+  it('should open the calculator and the conversation, and the page of the print', () => {
+    show('franklin-compound-interest', 'en');
+    const href = (name: RegExp | string) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(href('compound interest calculator')).toBe('/tools/compound-interest');
+    expect(href('How money can grow')).toBe('/learn/compound-interest');
+    expect(href(/Library of Congress, LC-DIG/)).toBe(
+      'https://www.loc.gov/pictures/item/2003674083/'
+    );
+    const credit = screen.getByRole('link', { name: /LC-DIG/ });
+    expect(credit.getAttribute('rel')).toContain('noopener');
+    expect(credit.getAttribute('lang')).toBe('en');
+  });
+
+  it('should show the description in place of a picture that cannot be loaded', () => {
+    show('franklin-compound-interest', 'en');
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.getByTestId('story-picture-missing').textContent).toContain(
+      'An engraving of Benjamin Franklin seated'
+    );
   });
 });

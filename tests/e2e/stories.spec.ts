@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { settled } from './helpers/settled';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const WIDTHS = [320, 375, 390, 768, 1024, 1363, 1440];
@@ -18,28 +19,25 @@ const read = (locale: string, ns: string) =>
     )
   );
 const REFORMS = '/learn/monetary-reforms';
-/** Compressed document with its payload: the heaviest language, measured 2026-12-24 on the production build, plus 10%. */
-const HTML_BUDGET: Record<string, number> = { [REFORMS]: 33_300 };
+const FRANKLIN = '/learn/franklin-compound-interest';
+/**
+ * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
+ * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
+ */
+const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
+  'monetary-reforms': { links: ['/tools/inflation-impact'], details: true, html: 33_300 },
+  'franklin-compound-interest': {
+    links: ['/tools/compound-interest', '/learn/compound-interest'],
+    details: false,
+    html: 31_400,
+  },
+};
+/** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
+const CATALOGUE = new RegExp(`(?<!learn\\.)\\bstories\\.(ui|${Object.keys(STORIES).join('|')})\\.`);
 const HEADER = 80;
 
 const top = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
-
-/** One page copy, held: arriving from another page briefly renders the body twice (register 5.1124). */
-const settled = (page: Page) =>
-  expect
-    .poll(
-      () =>
-        page.evaluate(async () => {
-          for (let i = 0; i < 6; i += 1) {
-            if (document.querySelectorAll('article h1').length !== 1) return false;
-            await new Promise((resolve) => setTimeout(resolve, 80));
-          }
-          return true;
-        }),
-      { timeout: 15_000 }
-    )
-    .toBe(true);
 
 test.describe('When countries change their money', () => {
   test('should lead by keyboard from a number to its source and back to the same paragraph', async ({
@@ -102,65 +100,137 @@ test.describe('When countries change their money', () => {
   });
 });
 
-for (const locale of LOCALES) {
-  test(`should serve ${REFORMS} in ${locale}: whole, light and accessible at every width`, async ({
+test.describe('A gift designed to outlive its giver', () => {
+  test('should show the whole print beside the text on a wide screen and after the first section on a phone', async ({
     page,
   }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => {
-      // All tests share one address, so late in a full run the consent request can meet its per-address limit.
-      if (/429/.test(m.text()) && m.location().url.endsWith('/api/consent')) return;
-      if (m.type() === 'error') errors.push(m.text());
-    });
-    await page.setViewportSize({ width: 320, height: 700 });
-    const res = await page.goto(`/${locale}${REFORMS}`, { waitUntil: 'networkidle' });
+    await page.goto(`/en${FRANKLIN}`);
     await settled(page);
-    expect(res?.status()).toBe(200);
-    expect((await res!.request().sizes()).responseBodySize).toBeLessThanOrEqual(
-      HTML_BUDGET[REFORMS]
-    );
-    // The stories' catalogue stays on the server, here and on Learn (`learn.stories.*` are the cards' own texts).
-    const catalogue = /(?<!learn\.)\bstories\.(ui|monetary-reforms)\./;
-    expect(await res!.text()).not.toMatch(catalogue);
-    expect(await (await page.request.get(`/${locale}/learn`)).text()).not.toMatch(catalogue);
-    await expect(page.locator('article a[href*="/tools/inflation-impact"]')).toHaveAttribute(
-      'href',
-      `/${locale}/tools/inflation-impact`
-    );
-    await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    const story = read(locale, 'stories')['monetary-reforms'];
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);
-    await page.locator('summary').click();
-    await page.evaluate(() => document.fonts.ready);
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 800 });
-      // Measured on the words: the page clips sideways overflow, so its scroll width hides it.
-      const cut = await page.locator('article :is(h1,h2,p,li,summary,a,span)').evaluateAll((els) =>
-        els
-          .filter((el) => {
+    const print = page.locator('article img');
+    const first = page.locator('article section').first();
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await print.scrollIntoViewIfNeeded();
+      const picture = (await print.boundingBox())!;
+      const text = (await first.boundingBox())!;
+      expect(picture.width / picture.height).toBeCloseTo(775 / 1024, 2);
+      if (width < 1100) expect(picture.y).toBeGreaterThanOrEqual(text.y + text.height);
+      else expect(picture.x).toBeGreaterThanOrEqual(text.x + text.width);
+      expect(text.width).toBeGreaterThan(width < 1100 ? 300 : 560);
+    }
+  });
+
+  test('should show the description when the print cannot be loaded', async ({ page }) => {
+    await page.route(/franklin-print/, (route) => route.abort());
+    await page.goto(`/en${FRANKLIN}`);
+    await settled(page);
+    await page.locator('#photo-franklin-print').scrollIntoViewIfNeeded();
+    await expect(
+      page.locator('article figure p', { hasText: 'An engraving of Benjamin Franklin' })
+    ).toBeVisible();
+    await expect(page.locator('article img')).toHaveCount(0);
+  });
+
+  test('should keep the table whole on a small phone with text half as large again', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const locale of LOCALES) {
+      await page.goto(`/${locale}${FRANKLIN}`);
+      await settled(page);
+      await page.addStyleTag({
+        content: 'article table, article table * { font-size: 24px !important; }',
+      });
+      const cut = await page.locator('article :is(table,th,td)').evaluateAll(
+        (els) =>
+          els.filter((el) => {
             const range = document.createRange();
             range.selectNodeContents(el);
-            const box = range.getBoundingClientRect();
-            return box.right > window.innerWidth || box.left < 0;
-          })
-          .map((el) => el.textContent?.slice(0, 60))
+            return (
+              Math.max(range.getBoundingClientRect().right, el.getBoundingClientRect().right) >
+              window.innerWidth
+            );
+          }).length
       );
-      expect(cut, `${width} px`).toEqual([]);
-      const small = await page
-        .locator('article a[id^="cite-"], article a[href^="#cite-"]')
-        .evaluateAll((els) =>
-          els
-            .map((el) => el.getBoundingClientRect())
-            .filter((box) => box.width < 24 || box.height < 24)
-        );
-      expect(small, `${width} px: targets of at least 24 px`).toEqual([]);
+      expect(cut, locale).toBe(0);
     }
-    const axe = await new AxeBuilder({ page })
-      .include('article')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
-    expect(axe.violations.map((v) => v.id)).toEqual([]);
-    expect(errors).toEqual([]);
   });
-}
+
+  test('should open the calculator and the conversation', async ({ page }) => {
+    for (const [name, path] of [
+      ['compound interest calculator', '/en/tools/compound-interest'],
+      ['How money can grow', '/en/learn/compound-interest'],
+    ]) {
+      await page.goto(`/en${FRANKLIN}`);
+      await settled(page);
+      await page.locator('article').getByRole('link', { name }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+    }
+  });
+});
+
+for (const [id, expected] of Object.entries(STORIES))
+  for (const locale of LOCALES) {
+    test(`should serve ${id} in ${locale}: whole, light and accessible at every width`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => {
+        // All tests share one address, so late in a full run the consent request can meet its per-address limit.
+        if (/429/.test(m.text()) && m.location().url.endsWith('/api/consent')) return;
+        if (m.type() === 'error') errors.push(m.text());
+      });
+      await page.setViewportSize({ width: 320, height: 700 });
+      const res = await page.goto(`/${locale}/learn/${id}`, { waitUntil: 'networkidle' });
+      await settled(page);
+      expect(res?.status()).toBe(200);
+      expect((await res!.request().sizes()).responseBodySize).toBeLessThanOrEqual(expected.html);
+      expect(await res!.text()).not.toMatch(CATALOGUE);
+      expect(await (await page.request.get(`/${locale}/learn`)).text()).not.toMatch(CATALOGUE);
+      for (const link of expected.links)
+        await expect(page.locator(`article a[href="/${locale}${link}"]`)).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      const story = read(locale, 'stories')[id];
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);
+      if (expected.details) await page.locator('summary').click();
+      for (const picture of await page.locator('article img').all()) {
+        await picture.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => picture.evaluate((el: HTMLImageElement) => el.naturalWidth))
+          .toBeGreaterThan(0);
+      }
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 800 });
+        // Measured on the words: the page clips sideways overflow, so its scroll width hides it.
+        const cut = await page
+          .locator('article :is(h1,h2,p,li,summary,a,span,caption,th,td,figcaption,img)')
+          .evaluateAll((els) =>
+            els
+              .filter((el) => {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const box = (el.tagName === 'IMG' ? el : range).getBoundingClientRect();
+                return box.right > window.innerWidth || box.left < 0;
+              })
+              .map((el) => el.textContent?.slice(0, 60))
+          );
+        expect(cut, `${width} px`).toEqual([]);
+        const small = await page
+          .locator('article a[id^="cite-"], article a[href^="#cite-"]')
+          .evaluateAll((els) =>
+            els
+              .map((el) => el.getBoundingClientRect())
+              .filter((box) => box.width < 24 || box.height < 24)
+          );
+        expect(small, `${width} px: targets of at least 24 px`).toEqual([]);
+      }
+      const axe = await new AxeBuilder({ page })
+        .include('article')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      expect(axe.violations.map((v) => v.id)).toEqual([]);
+      expect(errors).toEqual([]);
+    });
+  }

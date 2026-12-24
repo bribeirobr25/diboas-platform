@@ -1,10 +1,13 @@
+import { Fragment } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
 import { citedPlaces, needText, storyParagraphs } from '@/lib/stories/citations';
 import type { Story, StoryBlock, StoryFigureId } from '@/lib/stories/types';
+import { StoryPhoto } from './StoryPhoto';
 import { StorySources } from './StorySources';
 import { StoryText } from './StoryText';
+import { GrowingBalance } from './figures/GrowingBalance';
 import { ThreeChanges } from './figures/ThreeChanges';
 import styles from './StoryArticle.module.css';
 
@@ -18,10 +21,11 @@ interface StoryArticleProps {
 const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => React.JSX.Element> =
   {
     'three-changes': ThreeChanges,
+    'growing-balance': GrowingBalance,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */
-const keepYears = (title: string) => title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+const keepYears = (text: string) => text.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
 
 function BackToLearn({ label }: { label: string }) {
   return (
@@ -41,6 +45,11 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
     <StoryText text={value} place={place} story={story} sourceName={ui('sourceName')} />
   );
 
+  const renderFigure = (id: StoryFigureId) => {
+    const Figure = FIGURES[id];
+    return <Figure key={id} t={(key) => t(`figures.${id}.${key}`)} />;
+  };
+
   const renderBlock = (block: StoryBlock) => {
     switch (block.kind) {
       case 'section':
@@ -51,17 +60,17 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
             </h2>
             {paragraphs
               .filter((p) => p.section === block.id)
-              .map((p) => (
-                <p key={p.place} className={styles.body}>
-                  {text(p.text, p.place)}
-                </p>
+              .map((p, i) => (
+                <Fragment key={p.place}>
+                  <p className={styles.body}>{text(p.text, p.place)}</p>
+                  {block.figure?.after === i ? renderFigure(block.figure.id) : null}
+                </Fragment>
               ))}
+            {block.note ? <p className={styles.note}>{t(`sections.${block.id}.note`)}</p> : null}
           </section>
         );
-      case 'figure': {
-        const Figure = FIGURES[block.id];
-        return <Figure key={block.id} t={(key) => t(`figures.${block.id}.${key}`)} />;
-      }
+      case 'figure':
+        return renderFigure(block.id);
       case 'nextStep':
         return (
           <section key="next-step" aria-labelledby="next-step-title" className={styles.nextStep}>
@@ -81,18 +90,35 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
     }
   };
 
+  const [first, ...rest] = story.blocks;
+  const header = (
+    <header className={styles.header}>
+      <BackToLearn label={ui('back')} />
+      <p className={styles.meta}>
+        <span className={styles.category}>{t('category')}</span>
+        <span>{t('format')}</span>
+        {story.period ? <span>{keepYears(t('period'))}</span> : null}
+      </p>
+      <h1 className={styles.title}>{t('title')}</h1>
+      <p className={styles.subtitle}>{t('subtitle')}</p>
+    </header>
+  );
+
   return (
     <article className={styles.article}>
-      <header className={styles.header}>
-        <BackToLearn label={ui('back')} />
-        <p className={styles.meta}>
-          <span className={styles.category}>{t('category')}</span>
-          <span>{t('format')}</span>
-        </p>
-        <h1 className={styles.title}>{t('title')}</h1>
-        <p className={styles.subtitle}>{t('subtitle')}</p>
-      </header>
-      {story.blocks.map(renderBlock)}
+      {story.photo ? (
+        <div className={styles.opening}>
+          {header}
+          {renderBlock(first)}
+          <StoryPhoto photo={story.photo} t={t} />
+        </div>
+      ) : (
+        <>
+          {header}
+          {renderBlock(first)}
+        </>
+      )}
+      {rest.map(renderBlock)}
       <StorySources
         story={story}
         places={citedPlaces(story, messages)}

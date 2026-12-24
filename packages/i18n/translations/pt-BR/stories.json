@@ -108,5 +108,99 @@
       "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",
       "dollar-funding": "Banco de Compensações Internacionais: empréstimos em dólar entre países"
     }
+  },
+  "franklin-compound-interest": {
+    "title": "Uma ajuda que atravessou gerações",
+    "description": "Em 1790, Benjamin Franklin deixou dinheiro a duas cidades, com um plano de duzentos anos para ajudar jovens artesãos. O que isso ensina sobre juros e tempo?",
+    "category": "Guardar e fazer o dinheiro trabalhar",
+    "format": "História · 4 min de leitura",
+    "period": "De 1789 à década de 1990 · Estados Unidos",
+    "subtitle": "O plano de duzentos anos de Benjamin Franklin",
+    "photos": {
+      "franklin-print": {
+        "alt": "Gravura de Benjamin Franklin sentado à sua mesa, com papéis na mão e um aparelho elétrico ao lado.",
+        "caption": "Benjamin Franklin à sua mesa, em uma gravura produzida entre 1763 e 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "Uma pequena ajuda pode abrir uma porta",
+        "body": [
+          "Imagine alguém que aprendeu um ofício e quer abrir a própria oficina. Sabe trabalhar, mas ainda não tem dinheiro para comprar as ferramentas. Uma ajuda na hora certa pode fazer toda a diferença.",
+          "Benjamin Franklin sabia bem como era isso. Aprendeu o ofício de impressor em Boston e, mais tarde, abriu seu negócio na Filadélfia. No complemento que fez ao testamento, em 1789, recordou os empréstimos de dois amigos que o ajudaram no começo. Queria que outros jovens daquelas cidades também tivessem uma oportunidade depois que ele partisse. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "Um plano para gente que ele nunca conheceria",
+        "body": [
+          "Franklin morreu em 1790. Deixou 1.000 libras esterlinas para Boston e a mesma quantia para a Filadélfia, a serem administradas em fundos. Pelas regras originais, certos jovens artesãos que haviam concluído o aprendizado de um ofício podiam tomar empréstimos a juros de 5%. Havia restrições próprias daquela época: os beneficiários tinham de ser homens casados, menores de 25 anos. [order-1990,will]",
+          "O dinheiro devolvido podia ser emprestado de novo. A ideia de Franklin era que, depois de cem anos, uma boa parte fosse usada em uma obra de interesse público. O restante continuaria por mais cem anos. Já pensou em fazer um plano para pessoas que você nunca vai conhecer? [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "De onde vem esse dinheiro a mais?",
+        "body": [
+          "Vamos deixar de lado as contas reais de Franklin por um instante e fazer um exemplo pequenininho. Imagine que 100 unidades de dinheiro rendam 5% uma vez por ano, sempre à mesma taxa. Aqui não entram novos depósitos, retiradas, taxas, impostos nem inflação.",
+          "No segundo ano, os 5% são calculados sobre 105, e não só sobre os 100 do começo. Esse valor a mais, de 0,25, vem dos juros sobre juros. É isso que chamamos de juros compostos. [compounding]",
+          "Depois de dez anos, nessas mesmas condições imaginárias, o saldo chega a 162,89. Se os juros forem sempre calculados só sobre os 100 iniciais, a soma do dinheiro original com dez anos de juros dá 150,00. A diferença não aparece por mágica. É que a quantia sobre a qual se calculam os juros muda com o tempo.",
+          "Agora pense no outro lado da moeda. Se, pelas condições de uma dívida, os juros não pagos forem acrescentados ao valor devido, os próximos juros poderão ser calculados sobre esse valor maior. A mesma ideia pode deixar uma dívida mais cara. Nem todo empréstimo funciona assim: o contrato, as regras aplicáveis, os pagamentos e as taxas fazem diferença. [unpaid-interest]"
+        ],
+        "note": "Sobre o exemplo: esses números servem para entender uma conta. Não são os registros históricos de Franklin, uma taxa de juros oferecida nem uma projeção do seu dinheiro."
+      },
+      "outcome": {
+        "title": "E o que aconteceu com o dinheiro?",
+        "body": [
+          "Os fundos existiram de verdade, e um fundo real não é uma tabela de números. Houve pessoas administrando, emprestando dinheiro e destinando recursos às finalidades públicas previstas. As regras originais também diziam que parte do dinheiro deveria ser usada depois dos primeiros cem anos. [order-1990,exhibition]",
+          "A Biblioteca do Congresso dos Estados Unidos registra que as doações ajudaram a criar escolas de formação profissional e que o dinheiro restante dos fundos, avaliado em mais de sete milhões de dólares americanos, foi destinado a escolas e bolsas de estudo por volta de 1990. Os registros de Massachusetts do fim de 1990 indicam que o segundo período de cem anos do fundo de Boston deveria terminar em junho de 1991 e que o estado esperava receber a maior parte do que lhe cabia ao longo dos dez anos seguintes. [order-1990,exhibition]",
+          "Essa é uma história de pessoas que deram continuidade a um propósito de longo prazo. Não é uma prova de que um investimento renda uma taxa fixa por duzentos anos, nem de que seu valor acompanhe o custo de vida."
+        ]
+      },
+      "relevance": {
+        "title": "E o que isso tem a ver com os meus planos?",
+        "body": [
+          "Pense em algo que você gostaria de realizar, seja um curso ou uma viagem. Faz diferença se você está apenas juntando dinheiro, recebendo juros contratados sob determinadas condições ou mantendo um investimento cujo valor de mercado pode subir ou cair. Taxas e impostos podem reduzir o que sobra. E os preços podem subir, fazendo o mesmo dinheiro comprar menos.",
+          "O tempo pode mudar o resultado de um plano. Também fazem diferença a forma como o dinheiro cresce, os custos e se você precisa usá-lo no caminho. A história de Franklin ajuda a enxergar isso. Ela não diz o que você deve fazer com o seu dinheiro."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 unidades de dinheiro a 5% ao ano",
+        "columns": {
+          "when": "Quando",
+          "balance": "Saldo se os juros não forem retirados",
+          "interest": "Juros daquele ano"
+        },
+        "rows": [
+          {
+            "when": "No começo",
+            "balance": "100,00",
+            "interest": "ainda nenhum"
+          },
+          {
+            "when": "Depois de 1 ano",
+            "balance": "105,00",
+            "interest": "5,00"
+          },
+          {
+            "when": "Depois de 2 anos",
+            "balance": "110,25",
+            "interest": "5,25"
+          }
+        ],
+        "extra": "0,25 são juros sobre juros"
+      }
+    },
+    "nextStep": {
+      "title": "Ficou com curiosidade sobre a conta?",
+      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",
+      "will": "Uma cronologia de Franklin, com trechos do testamento (páginas 29 e 30)",
+      "compounding": "Investor.gov: o que são juros compostos?",
+      "unpaid-interest": "Órgão de proteção ao consumidor dos EUA (CFPB): quando os juros não pagos são somados à dívida",
+      "exhibition": "Exposição da Biblioteca do Congresso: a Filadélfia aceita o legado de Franklin"
+    }
   }
 }

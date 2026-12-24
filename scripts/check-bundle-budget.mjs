@@ -121,7 +121,11 @@ const BUDGETS = {
   // chunk caps unchanged. 5250 passes the local clean build (~85 KB / 1.6%
   // headroom) and CI (which measures ~190 KB less) while still catching an
   // accidental heavy import.
-  maxTotalJsKB: 5250,
+  // LOWERED 2026-12-24 (docs #389): the sentences above about catalogue chunks were true
+  // because browser code reached the i18n SERVER module (four imports and two index files), which
+  // made every catalogue file a chunk. That is gone (gate I18N-CLIENT-1): a local clean build
+  // measures 3409 KB / 71 files, before 5236 / 239. 3500 leaves ~2%.
+  maxTotalJsKB: 3500,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't
@@ -154,7 +158,8 @@ const BUDGETS = {
   // the dynamic()-everything guard meaningful.
   // LOWERED 2026-10-30 (investor vertical removed, 5.708): CI measures 234
   // chunks, a local clean build 235. 245 = ~4% headroom over either.
-  maxAssetCount: 245,
+  // LOWERED 2026-12-24: 71 files without the catalogue chunks. 80 leaves room for a few real ones.
+  maxAssetCount: 80,
 };
 
 if (!fs.existsSync(CHUNKS_DIR)) {

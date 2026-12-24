@@ -8,12 +8,8 @@ import { SEOMetadataFactory } from '@/lib/seo';
 import { LessonFactory } from '@/components/Sections/Lesson';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { ScrollToHash } from '@/components/Layout/ScrollToHash';
-import {
-  generateLessonMetadata,
-  buildLessonStructuredData,
-  getLessonBySlug,
-  getActiveLessons,
-} from '@/lib/learn';
+import { buildLessonStructuredData, getLessonBySlug, getActiveLessons } from '@/lib/learn';
+import { generateLessonMetadata } from '@/lib/learn/lessonMetadata';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 

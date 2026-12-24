@@ -81,7 +81,7 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── common.json                         # Navigation, buttons, forms
 ├── faq.json                            # FAQ content
 ├── gold-history.json                   # /learn/gold-history: interface, glossary and the 22 stories
-├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms
+├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center
@@ -205,6 +205,8 @@ The package provides separate entry points to optimize bundle size:
 - `@diboas/i18n/server` - ~40KB (no React dependencies)
 - `@diboas/i18n/client` - ~1.5KB (+ react-intl peer dependency)
 - `@diboas/i18n/config` - ~2.7KB (constants only)
+
+Browser code (a `'use client'` file and everything it imports) takes the language list from `@diboas/i18n/config`, never from `@diboas/i18n` or `/server`: those load catalogues, and one such import makes every translation file a browser file (gate I18N-CLIENT-1).
 
 ## Example: Full Implementation
 

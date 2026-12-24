@@ -49,6 +49,14 @@
       "screenCapture": "./pa11y-screenshots/learn-monetary-reforms-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/franklin-compound-interest",
+      "screenCapture": "./pa11y-screenshots/learn-franklin-compound-interest.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/franklin-compound-interest",
+      "screenCapture": "./pa11y-screenshots/learn-franklin-compound-interest-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

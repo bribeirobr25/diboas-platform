@@ -7,12 +7,8 @@ import { SEOMetadataFactory } from '@/lib/seo';
 import { LearnIndex } from '@/components/Sections/LearnIndex';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { ScrollToHash } from '@/components/Layout/ScrollToHash';
-import {
-  generateLearnIndexMetadata,
-  buildLearnIndexStructuredData,
-  getActiveLessons,
-  type LessonId,
-} from '@/lib/learn';
+import { buildLearnIndexStructuredData, getActiveLessons, type LessonId } from '@/lib/learn';
+import { generateLearnIndexMetadata } from '@/lib/learn/lessonMetadata';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';

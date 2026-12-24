@@ -31,6 +31,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/learn/bitcoin-history': 0.7,
   '/learn/gold-history': 0.7,
   '/learn/monetary-reforms': 0.7,
+  '/learn/franklin-compound-interest': 0.7,
   // Phase 6C — Money Tools (Tier 1)
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
@@ -113,6 +114,7 @@ const PATH_TO_OG_KEY: Record<string, string> = {
   '/learn/bitcoin-history': 'learn-bitcoin-history',
   '/learn/gold-history': 'learn-gold-history',
   '/learn/monetary-reforms': 'learn-monetary-reforms',
+  '/learn/franklin-compound-interest': 'learn-franklin-compound-interest',
   // M3c — per-view OG cards.
   '/market/bitcoin': 'market-bitcoin',
   '/market/backdrop': 'market-backdrop',

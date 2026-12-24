@@ -6,6 +6,7 @@ devDependency of `apps/web`, `apps/sandbox`, `packages/banking` and `packages/de
 - `stripComments(text, fileName?)` — removes comments by the TypeScript parser, never by regex: a
   `//` inside a string or a URL is code. Pass the file name for `.tsx` sources.
 - `parseSource(text, fileName)` — a parsed source file with parent pointers.
+- `runtimeImports(text, fileName)` — what a file loads when it runs, in every spelling; types and comments left out.
 - `jsxTexts(text, fileName)` — each JSX element's whole rendered text plus every string attribute,
   read by the parser: own-line text, inline tags, `{' '}` and literal expressions joined, entities
   decoded, an unknown value read as `{x}`. One entry per READING: each way a `? :`, `&&`, `||`,

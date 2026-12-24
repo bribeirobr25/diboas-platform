@@ -26,6 +26,10 @@ const ELSEWHERE: Record<StoryId, [string, string]> = {
     'Brazil, Argentina and Zimbabwe: three true stories',
     'Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources',
   ],
+  'franklin-compound-interest': [
+    "Benjamin Franklin's two-hundred-year plan",
+    "Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources",
+  ],
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
@@ -102,6 +106,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     expect(isValidPageType(story.ogType)).toBe(true);
     expect(PAGE_CONFIGS[story.ogType as OGPageType].title).toBe(en.title);
     expect(PAGE_CONFIGS[story.ogType as OGPageType].subtitle).toBe(ELSEWHERE[id][0]);
+    expect(PAGE_CONFIGS[story.ogType as OGPageType].badge).toBe('Learn');
     const sitemap = read('apps/web/src/app/sitemap.ts');
     expect(sitemap).toContain(`'${story.path}': '${story.ogType}'`);
     expect(sitemap).toMatch(new RegExp(`'${story.path}': 0\\.\\d`));
@@ -115,6 +120,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     for (const file of ['apps/web/.pa11yci.json', 'apps/web/.lighthouserc.json'])
       for (const l of ['en', 'de'])
         expect(read(file), file).toContain(`http://localhost:3000/${l}${story.path}"`);
+    expect(read('tests/e2e/stories.spec.ts')).toContain(`'${id}': {`);
     for (const spec of ['pageTitles', 'breadcrumbs'])
       expect(read(`tests/e2e/${spec}.spec.ts`), spec).toContain(`'${story.path}'`);
   });
