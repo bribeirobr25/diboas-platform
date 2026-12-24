@@ -16,7 +16,8 @@ import { flattenMessages, loadMessages, type SupportedLocale } from '@diboas/i18
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { getLesson } from './registry';
-import { ogImagePath, type OGPageType } from '@/lib/og';
+import type { OGPageType } from '@/lib/og';
+import { shareImages } from '@/lib/og/shareImages';
 
 const SITE_URL = SEO_DEFAULTS.siteUrl;
 // Root layout's `metadata.title.template` already appends ` | diBoaS`
@@ -44,18 +45,18 @@ function buildAlternates(path: string, currentLocale: SupportedLocale) {
   };
 }
 
-export function buildLearnMetadata(args: {
+export async function buildLearnMetadata(args: {
   locale: SupportedLocale;
   path: string;
   ogType: OGPageType;
   fallbackTitle: string;
   fallbackDescription: string;
   seo: LearnSeoFields;
-}): Metadata {
+}): Promise<Metadata> {
   const { locale, path, ogType, fallbackTitle, fallbackDescription, seo } = args;
   const title = seo.title || fallbackTitle;
   const description = seo.description || fallbackDescription;
-  const ogImageUrl = `${SITE_URL}${ogImagePath(ogType, locale)}`;
+  const images = await shareImages(ogType, locale);
   const ogTitle = seo.ogTitle || title;
   const ogDescription = seo.ogDescription || description;
 
@@ -69,7 +70,7 @@ export function buildLearnMetadata(args: {
       type: 'article',
       locale,
       url: `${SITE_URL}/${locale}${path}`,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: ogTitle }],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
@@ -77,7 +78,7 @@ export function buildLearnMetadata(args: {
       creator: '@bribeiro_br',
       title: ogTitle,
       description: ogDescription,
-      images: [ogImageUrl],
+      images: images.twitter,
     },
     alternates: buildAlternates(path, locale),
   };

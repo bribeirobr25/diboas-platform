@@ -40,7 +40,7 @@ export function toolMetadata(toolKey: ToolKey) {
       title,
       description,
       // SEO-6: every tool slug maps to a render-ready `tools-<slug>` OG template.
-      ...socialCardMetadata(`tools-${slug}` as OGPageType, title, description, validLocale),
+      ...(await socialCardMetadata(`tools-${slug}` as OGPageType, title, description, validLocale)),
       alternates: {
         canonical: seoService.generateCanonicalUrl(path, validLocale),
         languages,

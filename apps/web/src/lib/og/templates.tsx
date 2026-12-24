@@ -124,17 +124,20 @@ export function getOGTemplate(pageType: OGPageType, title: string): React.ReactE
       {/* Title */}
       <h1
         style={{
-          fontSize: title.length > 40 ? '60px' : '80px',
+          // Above 38 letters the large size takes three lines and reaches the address below.
+          fontSize: title.length > 38 ? '60px' : '80px',
           fontWeight: 'bold',
           color: OG_WARM.ink,
           margin: 0,
           textAlign: 'center',
           lineHeight: 1.1,
-          // No single word alone on the last line.
-          textWrap: 'balance',
+          // A new line after a sentence or a colon; else no single word alone on the last line. Balancing a title
+          // of one word pushes it to the right, out of the picture when it is long.
+          whiteSpace: 'pre-wrap',
+          ...(/\s/.test(title) ? { textWrap: 'balance' } : {}),
         }}
       >
-        {title}
+        {title.replace(/([.:?!]) /g, '$1\n')}
       </h1>
 
       <div style={{ width: '96px', height: '6px', background: accent, marginTop: '36px' }} />
@@ -151,7 +154,8 @@ export function getOGTemplate(pageType: OGPageType, title: string): React.ReactE
       >
         <span
           style={{
-            fontSize: '20px',
+            // Still readable when a chat shows the picture 300 pixels wide.
+            fontSize: '32px',
             color: OG_WARM.inkMuted,
           }}
         >

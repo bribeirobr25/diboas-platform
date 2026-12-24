@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: ToolsPageProps): Promise<Meta
     title: pageTitle(title),
     description,
     // SEO-6: emit the render-ready `tools` OG template as a social card.
-    ...socialCardMetadata('tools', title, description, validLocale),
+    ...(await socialCardMetadata('tools', title, description, validLocale)),
     alternates: {
       canonical: seoService.generateCanonicalUrl('/tools', validLocale),
       languages,

@@ -26,7 +26,7 @@ export async function generateWorkbookMetadata(locale: SupportedLocale): Promise
       url,
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: getTwitterMeta(title, description, image),
+    twitter: getTwitterMeta(title, description, [{ url: image, alt: title }]),
     alternates: {
       canonical: url,
       languages: {

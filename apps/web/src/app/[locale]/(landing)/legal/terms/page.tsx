@@ -12,7 +12,7 @@ import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
-import { ogImagePath } from '@/lib/og';
+import { shareImages } from '@/lib/og/shareImages';
 
 export const dynamic = 'auto';
 
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     seo.description ||
     'Terms of Use for the diBoaS pre-launch website. Clear rules, serious commitments.';
 
+  const images = await shareImages('legal-terms', locale as SupportedLocale);
   return {
     title: pageTitle(title),
     description,
@@ -51,20 +52,13 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       locale: locale,
       url: `${baseUrl}/${locale}/legal/terms`,
       siteName: 'diBoaS',
-      images: [
-        {
-          url: `${baseUrl}${ogImagePath('legal-terms', locale as SupportedLocale)}`,
-          width: 1200,
-          height: 630,
-          alt: ogTitle,
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description,
-      images: [`${baseUrl}${ogImagePath('legal-terms', locale as SupportedLocale)}`],
+      images: images.twitter,
     },
     robots: {
       index: true,

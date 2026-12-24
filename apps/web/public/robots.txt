@@ -1,15 +1,15 @@
 User-agent: *
-Disallow: /api/
 Allow: /api/og/
+Disallow: /api/
 Disallow: /_next/data/
 Allow: /_next/static/
 
 User-agent: Googlebot
-Disallow: /api/
 Allow: /api/og/
+Disallow: /api/
 
 User-agent: Bingbot
-Disallow: /api/
 Allow: /api/og/
+Disallow: /api/
 
 Sitemap: https://diboas.com/sitemap.xml

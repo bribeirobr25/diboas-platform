@@ -46,7 +46,7 @@ async function buildMarketMetadata(
     // SEO-6 / SEO-1 OG half: emit the render-ready OG template + Twitter card.
     // Social cards matter even while `MARKET_INDEXABLE` is false (shares, not
     // SERP) — same rationale as the noindex share page.
-    ...socialCardMetadata(seoConfigKey, ogTitle, ogDescription, validLocale),
+    ...(await socialCardMetadata(seoConfigKey, ogTitle, ogDescription, validLocale)),
     robots: MARKET_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     // SEO-1 index-flip half (5.38, founder go 2026-07-16 — the professional-translator
     // language gate was collapsed by the founder's native-approval ruling): hreflang

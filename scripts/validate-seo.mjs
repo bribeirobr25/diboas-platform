@@ -11,7 +11,7 @@
  *     routes FAIL — declaring SEO intent is mandatory.
  *  3. Learn flip pairs: live registry talks ↔ config entries (both-or-neither).
  *  4. Share pictures: the title of every row in lib/og/templates.tsx exists in ALL 4
- *     locales (the words themselves are pinned in pageTitle.test.ts).
+ *     locales (the words themselves are pinned in templates.test.ts).
  *  5. Per-locale seo keys: every namespace carrying seo.title/seo.description
  *     has them in ALL 4 locales, within bounds, em-dash-free.
  *

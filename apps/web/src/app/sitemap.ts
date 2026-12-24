@@ -89,10 +89,7 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/legal/terms': 'legal-terms',
   '/legal/privacy': 'legal-privacy',
   '/legal/cookies': 'legal-cookies',
-  // Phase 6C — Money Tools. Each tool gets a dedicated OG image key under
-  // `/api/og/<key>`. v1 falls back to `default` until 6F.2 ships per-tool art;
-  // these stable keys ensure the sitemap is correct now and the renderer can
-  // attach bespoke art later without sitemap churn.
+  // Money Tools: every calculator has a picture of its own.
   '/tools': 'tools',
   // Tool #11 — Money Jobs OG key
   '/tools/money-jobs': 'tools-money-jobs',

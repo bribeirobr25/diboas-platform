@@ -265,6 +265,7 @@ describe('the pictures', () => {
       .split(/^User-agent: /m)
       .filter((g) => g.includes('Disallow: /api/'));
     expect(groups).toHaveLength(3);
-    for (const g of groups) expect(g).toContain('Allow: /api/og/');
+    // First, because some robots obey the first line that fits.
+    for (const g of groups) expect(g).toContain('\nAllow: /api/og/\nDisallow: /api/\n');
   });
 });
