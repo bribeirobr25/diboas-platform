@@ -252,7 +252,7 @@
   background: var(--color-teal-700);
 }
 
-/* The line itself, as drawn in the chart (Talk 1). */
+/* The line's colour and pattern (Talk 1). On a phone the chart is scaled down and this is not. */
 .legendLine {
   width: var(--spacing-3xl);
   height: var(--spacing-sm);

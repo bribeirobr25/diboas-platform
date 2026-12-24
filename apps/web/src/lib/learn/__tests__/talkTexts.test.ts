@@ -1,7 +1,7 @@
 /**
  * The approved texts of the seven talks, pinned per language (docs #413, `LEARN_WORK.md` section 0).
  *
- * A fingerprint of every text a talk's catalogue holds. A swapped, lost, untranslated or edited
+ * A fingerprint of every text in a talk's own catalogue, with its name and line from `learn.json`. A swapped, lost, untranslated or edited
  * text changes it. When a text changes ON PURPOSE (approved), update the line this test prints.
  */
 import { createHash } from 'node:crypto';
@@ -17,12 +17,13 @@ const flat = (node: unknown, path = ''): string[] =>
     ? Object.entries(node).flatMap(([k, v]) => flat(v, path ? `${path}.${k}` : k))
     : [`${path}=${String(node)}`];
 
-const fingerprint = (locale: string, ns: string) =>
+const read = (locale: string, ns: string) =>
+  JSON.parse(readFileSync(join(ROOT, locale, `${ns}.json`), 'utf8'));
+
+const fingerprint = (locale: string, id: string, ns: string) =>
   createHash('sha256')
     .update(
-      flat(JSON.parse(readFileSync(join(ROOT, locale, `${ns}.json`), 'utf8')))
-        .sort()
-        .join('\n')
+      [...flat(read(locale, ns)), ...flat(read(locale, 'learn').arc[id], 'arc')].sort().join('\n')
     )
     .digest('hex')
     .slice(0, 16);
@@ -31,36 +32,36 @@ const fingerprint = (locale: string, ns: string) =>
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const APPROVED: Record<string, readonly [string, string, string, string]> = {
   'compound-interest': [
-    'd41588a6548dc7c4',
-    '761525032a131b20',
-    '66ac00659aebe029',
-    '77fe5b249471c4d0',
+    '2e296a119efdd433',
+    '18ab6b4e3a196e0a',
+    '99cc12e79ab23fa1',
+    'c406be6a28edfd40',
   ],
   'money-objective': [
-    'adefdbed41dfb42a',
-    'b79df05a21fbcd17',
-    '70b8ce38ef28f5aa',
-    '5a39b3507843ce26',
+    '54d5ebcc3288f513',
+    '40a59072722c9bc8',
+    'e74e839009b8da43',
+    'e9b23ddf4cba8278',
   ],
   'pay-yourself-first': [
-    'f70eb73e37e5c05b',
-    '104ae39cb355dc4e',
-    '1b1d572f39add34d',
-    'dc299dfacfba2b5e',
+    '9f81b61b9a974a31',
+    '8a68977236047ef0',
+    'f29a4f4b742e0653',
+    'fc8290977ac30ac6',
   ],
-  'ten-percent': ['39893da97d1fb512', '2723a6afb90d7f2f', 'ba101023f9dbeccb', '2ed4f538cf28a53b'],
+  'ten-percent': ['c363ed67c854772e', '9440b1f16e46e687', 'ae254c60099a7a06', '98a0580e92c563d9'],
   'seventy-percent': [
-    '6712fc39a81a529b',
-    'ddcfa77acd2cda2c',
-    'ef90cff25d61a99d',
-    'c0d74e3440dc36c4',
+    '2bd13971255130b9',
+    '357c50101172c68e',
+    '94186ba12416fcf0',
+    '2628e10556384037',
   ],
-  'clearing-debt': ['efa9515b7dd27b81', 'eef6341926c2b021', 'b7db28f26fc590ac', '713430c2eaf02569'],
+  'clearing-debt': ['8632fae96a9baab3', '493c58e8c256d5d0', 'bc47418726353e35', '413fa891dd0435b8'],
   'putting-it-together': [
-    '9bf17b1b4095f9e4',
-    'b7cdb653a23ab68e',
-    '5c312327a0d5615b',
-    '08d1f92ac2fb4a53',
+    'ac96782f60c01def',
+    '9e35e6e4df052aef',
+    '40bb21f372dbea00',
+    'd23653985065a00f',
   ],
 };
 
@@ -68,7 +69,7 @@ describe('approved talk texts', () => {
   it.each(Object.values(LESSONS).map((t) => [t.id, t.namespace] as const))(
     'should be the approved ones in four languages: %s',
     (id, ns) => {
-      expect(LOCALES.map((l) => fingerprint(l, ns))).toEqual(APPROVED[id]);
+      expect(LOCALES.map((l) => fingerprint(l, id, ns))).toEqual(APPROVED[id]);
     }
   );
 });

@@ -13,7 +13,9 @@ vi.mock('@diboas/i18n/client', () => ({
   useTranslation: () => ({
     locale: 'en',
     messages: stub.messages,
-    formatMessage: ({ id }: { id: string }) => id,
+    // The id, except for a text written with marks.
+    formatMessage: ({ id }: { id: string }) =>
+      stub.messages[id]?.includes('*') ? stub.messages[id] : id,
   }),
 }));
 vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
@@ -36,6 +38,20 @@ vi.mock('@/components/Sections/CompoundInterestCalculator', () => ({
 import { LessonThreeBeat } from '../variants/LessonThreeBeat';
 
 const talks = Object.values(LESSONS);
+/** The order of the series, written out. */
+const SERIES = [
+  'compound-interest',
+  'money-objective',
+  'pay-yourself-first',
+  'ten-percent',
+  'seventy-percent',
+  'clearing-debt',
+  'putting-it-together',
+];
+const paragraphs = (namespace: string) =>
+  ['beat1.body', 'beat2.intro', 'beat2.outro', 'beat3.intro', 'beat3.wrap'].flatMap((list) =>
+    [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`)
+  );
 const track = vi.mocked(analyticsService.track);
 
 describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, lesson) => {
@@ -116,11 +132,7 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
 
   it('should frame only the paragraph the registry names as the worked example', () => {
     // Five paragraphs in every list, so a wrong list or index shows.
-    stub.messages = Object.fromEntries(
-      ['beat1.body', 'beat2.intro', 'beat2.outro', 'beat3.intro', 'beat3.wrap'].flatMap((list) =>
-        [0, 1, 2, 3, 4].map((i) => [`${lesson.namespace}.${list}.${i}`, 'x'])
-      )
-    );
+    stub.messages = Object.fromEntries(paragraphs(lesson.namespace).map((id) => [id, 'x']));
     const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
     stub.messages = {};
     const { example } = lesson.blocks;
@@ -136,6 +148,52 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
         : []
     );
     if (example) expect(frames[0].closest(`#${example.beat}`)).not.toBeNull();
+  });
+
+  it('should show every paragraph once, in order, with bold words and without raw marks', () => {
+    const ids = paragraphs(lesson.namespace);
+    stub.messages = Object.fromEntries(ids.map((id) => [id, 'x']));
+    const plain = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    const shown = [...plain.container.querySelectorAll('p')].map((p) => p.textContent ?? '');
+    expect(shown.filter((text) => ids.includes(text))).toEqual(ids);
+    plain.unmount();
+
+    stub.messages = Object.fromEntries(ids.map((id) => [id, '**bold** and <i>no tag</i>']));
+    const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    stub.messages = {};
+    const marked = [...container.querySelectorAll('p')].filter((p) =>
+      p.textContent?.includes('no tag')
+    );
+    expect(marked.map((p) => p.innerHTML)).toEqual(
+      ids.map(() => '<strong>bold</strong> and &lt;i&gt;no tag&lt;/i&gt;')
+    );
+  });
+
+  it('should lead the end button to the part that holds the tool', () => {
+    const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    const target = screen
+      .getByText(`${lesson.namespace}.beat3.cta.primary`)
+      .closest('a')
+      ?.getAttribute('href');
+    expect(target).toMatch(/^#/);
+    expect(
+      container.querySelector(`${target} [data-testid="calculator"], ${target} a[href*="/tools"]`)
+    ).not.toBeNull();
+  });
+
+  it('should lead back to the talk before and on to the talk after', () => {
+    const { container } = render(<LessonThreeBeat lesson={lesson} />);
+    const at = SERIES.indexOf(lesson.slug);
+    const links = [...container.querySelectorAll('nav[aria-label="learn.talkNav.label"] a')];
+    const expected = [SERIES[at - 1], SERIES[at + 1]].flatMap((s) => (s ? [`/learn/${s}`] : []));
+    if (at === SERIES.length - 1) expected.push('/tools');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(expected);
+    track.mockClear();
+    for (const link of links) fireEvent.click(link);
+    expect(track.mock.calls.map(([event]) => event.parameters?.target)).toEqual([
+      ...(at > 0 ? ['prev-talk'] : []),
+      at === SERIES.length - 1 ? 'tools' : 'next-talk',
+    ]);
   });
 
   it('should watch the block with the end button, after the quiz and sources, for "finished"', () => {
@@ -155,7 +213,7 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     // The link watches itself for prefetching; the page watches the block around it.
     const group = watched.filter((el) => el !== button && el.contains(button));
     expect(group).toHaveLength(1);
-    expect(group[0].querySelector('fieldset')).toBeNull();
+    expect(group[0].querySelector('fieldset, nav')).toBeNull();
     expect(group[0].contains(screen.getByText('learn.redesign.reading.practice'))).toBe(false);
   });
 

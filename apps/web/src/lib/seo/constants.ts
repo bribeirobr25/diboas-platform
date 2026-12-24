@@ -247,7 +247,7 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/money-objective': {
-    title: 'Saving for a goal: how much would it take a month?',
+    title: 'Saving for a goal: how much is that per month?',
     description:
       'A name, an amount and a date make a goal easier to picture. One example: a $600 trip, $200 already saved, and how much the rest would be per month.',
     keywords: ['savings goal', 'naming your money', 'goal planning', 'learn saving'],

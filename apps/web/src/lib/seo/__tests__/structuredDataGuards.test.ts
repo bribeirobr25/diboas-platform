@@ -222,7 +222,7 @@ const FIGURE_CLAIM = [
   new RegExp(String.raw`\b${CAP_WORD}${GAP}(?:${CURRENCY})`, 'iu'),
 ];
 // Read as the visitor reads it: bold marks inside a phrase must not hide it (docs #413).
-const plain = (text: string) => text.replaceAll('**', '');
+const plain = (text: string) => text.replaceAll('*', '');
 const statesFigureClaim = (text: string) => FIGURE_CLAIM.some((r) => r.test(plain(text)));
 
 /** Figures that are examples, rules or limits of other products — named BY KEY with a reason. */
@@ -315,6 +315,7 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
     'Empieza con solo 5 €.',
     'Comece com apenas R$10.',
     'Comece com **apenas R$10**.',
+    'Start with *just $5*.',
     'Começando com R$10.',
     'The minimum is $10',
     'Mindesteinzahlung 10 €',

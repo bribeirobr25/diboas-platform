@@ -136,6 +136,45 @@ const TOOL_SECTION: Record<string, [calculator: string, section: string]> = {
   es: ['Volver a la calculadora', 'Volver a la sección de la herramienta'],
   de: ['Zurück zum Rechner', 'Zurück zum Abschnitt mit dem Rechner'],
 };
+/** Shared labels of `learn.json`: the example's caption, Talk 1's three lines, its date line. */
+const LABELS: Record<string, [caption: string, lines: string[], updated: string]> = {
+  en: [
+    'Worked example',
+    [
+      'Example A ({scenarioConservative})',
+      'Example B ({scenarioHistorical})',
+      'Example C ({scenarioOptimistic})',
+    ],
+    'Calculator assumptions last updated:',
+  ],
+  'pt-BR': [
+    'Exemplo com números fictícios',
+    [
+      'Exemplo A ({scenarioConservative})',
+      'Exemplo B ({scenarioHistorical})',
+      'Exemplo C ({scenarioOptimistic})',
+    ],
+    'Última atualização das premissas da calculadora:',
+  ],
+  es: [
+    'Ejemplo con cifras ficticias',
+    [
+      'Ejemplo A ({scenarioConservative})',
+      'Ejemplo B ({scenarioHistorical})',
+      'Ejemplo C ({scenarioOptimistic})',
+    ],
+    'Última actualización de los supuestos de la calculadora:',
+  ],
+  de: [
+    'Rechenbeispiel',
+    [
+      'Beispiel A ({scenarioConservative})',
+      'Beispiel B ({scenarioHistorical})',
+      'Beispiel C ({scenarioOptimistic})',
+    ],
+    'Annahmen des Rechners zuletzt aktualisiert:',
+  ],
+};
 const LEGAL_LINES: Record<string, [disclosure: string, projection: string]> = {
   en: [
     "I run diBoaS, so check the math yourself. I'm not going to tell you what to do.",
@@ -211,6 +250,16 @@ describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (lo
         expect(card?.description, talk.id).toBe(at(own, 'seo.description'));
       }
     }
+  });
+
+  it('should keep the approved words of the example caption and of the calculator in Talk 1', () => {
+    const own = read(locale, 'learn');
+    const label = (key: string) => at(own, `redesign.lessonCalculator.${key}`);
+    expect([
+      at(own, 'redesign.reading.exampleCaption'),
+      ['outputConservative', 'outputHistorical', 'outputOptimistic'].map(label),
+      label('lastUpdatedLabel'),
+    ]).toEqual(LABELS[locale]);
   });
 
   it('should keep the two texts that wait for the founder as Legal approved them', () => {

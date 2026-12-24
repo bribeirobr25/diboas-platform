@@ -260,6 +260,17 @@ test.describe('Talk layout', () => {
     }
   });
 
+  test('keeps the next talk on its side when there is no talk before it', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/en/learn/compound-interest');
+    await settled(page);
+    const nav = page
+      .locator('main nav')
+      .filter({ has: page.locator('a[href$="money-objective"]') });
+    const [outer, link] = [await nav.boundingBox(), await nav.locator('a').boundingBox()];
+    expect(link!.x).toBeGreaterThan(outer!.x + outer!.width / 2);
+  });
+
   for (const [width, rows] of [
     [320, [4, 3]],
     [1440, [7]],

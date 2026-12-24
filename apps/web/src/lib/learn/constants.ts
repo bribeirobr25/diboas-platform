@@ -24,7 +24,7 @@
  *   still too tall to count on a phone.
  * - LESSON_COMPLETED keeps its definition (>=50% of the end-of-content button group visible). Since
  *   docs #413 (2026-12-24) the optional Practice link stands below that group, so the group is
- *   shorter and the event can fire slightly earlier in the scroll.
+ *   shorter and the event fires about 42px earlier in the scroll.
  * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
  */
 
