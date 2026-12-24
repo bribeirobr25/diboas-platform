@@ -229,6 +229,77 @@ test('should keep an open menu in the window when the phone is turned sideways',
   await page.setViewportSize({ width: 667, height: 375 });
   await expect(page.locator('.minimal-navigation-bar')).toHaveCSS('position', 'fixed');
   expect((await page.locator('#mobile-menu').boundingBox())!.y).toBeCloseTo(80, 0);
+  // Closing it leaves the reader where they were: the header, and the focus, are back at the top.
+  const place = await page.evaluate(() => window.scrollY);
+  expect(place).toBeGreaterThan(300);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#mobile-menu')).toHaveCount(0);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  expect(await page.evaluate(() => window.scrollY)).toBe(place);
+});
+
+for (const locale of LOCALES) {
+  test(`should reach every menu entry while the cookie bar is open in ${locale}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const [width, height] of [
+      [320, 256],
+      [844, 390],
+      [375, 667],
+      [375, 740],
+    ]) {
+      const where = `${width} × ${height}`;
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${locale}/learn`, { waitUntil: 'load' });
+      await expect(page.getByRole('dialog').getByRole('button'), where).toHaveCount(2);
+      await page.locator('.minimal-nav-hamburger').click();
+      const controls = page.locator('#mobile-menu').locator('a, button');
+      await expect(controls, where).toHaveCount(9);
+      for (const control of await controls.all()) {
+        // As the Tab key does: the browser alone brings it into view.
+        await control.focus();
+        const free = await control.evaluate((el) => {
+          const { left, top, width: w, height: h } = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(left + w / 2, top + h / 2));
+        });
+        expect(free, `${where}: ${await control.textContent()}`).toBe(true);
+      }
+    }
+  });
+}
+
+test('should fit the header at every width when the reader chose smaller text', async ({
+  baseURL,
+}) => {
+  const browser = await chromium.launch({ args: ['--blink-settings=defaultFontSize=12'] });
+  for (const width of [770, 1023, 1024]) {
+    const page = await browser.newPage({ baseURL, viewport: { width, height: 900 } });
+    for (const locale of LOCALES) {
+      const where = `${locale} at ${width}`;
+      await page.goto(`/${locale}/learn`, { waitUntil: 'load' });
+      await expect(page.locator('.minimal-nav-hamburger')).toBeVisible({ visible: width < 1024 });
+      const { height, wide, logoFree } = await measure(page);
+      expect({ height, wide, logoFree }, where).toEqual({ height: 60, wide: [], logoFree: true });
+    }
+    await page.close();
+  }
+  await browser.close();
+});
+
+test("should keep the cookie bar opaque and its buttons outlined in the reader's own colours", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/de/learn', { waitUntil: 'load' });
+  const bar = page.getByRole('dialog');
+  await expect(bar.getByRole('button')).toHaveCount(2);
+  expect(await bar.evaluate((el) => getComputedStyle(el).backgroundColor)).toMatch(/^rgb\(/);
+  for (const button of await bar.getByRole('button').all())
+    await expect(button).toHaveCSS('border-top-width', '1px');
+  const text = bar.locator('p').first().locator('..');
+  await expect(text).toHaveCSS('border-bottom-width', '1px');
 });
 
 for (const locale of LOCALES) {

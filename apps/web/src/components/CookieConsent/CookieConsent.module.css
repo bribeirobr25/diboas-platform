@@ -272,6 +272,23 @@
   }
 }
 
+/* The reader's own colours: the browser drops our backgrounds, and the page would show through the bar. */
+@media (forced-colors: active) {
+  .banner {
+    background: Canvas;
+  }
+
+  .button {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (forced-colors: active) and (max-height: 40rem) {
+  .content {
+    border-block: 1px solid CanvasText;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .banner {
