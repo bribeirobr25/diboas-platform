@@ -198,6 +198,8 @@ describe('Learn story article', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
     const print = screen.getByRole('img');
     expect(print.getAttribute('alt')).toContain('An engraving of Benjamin Franklin seated');
+    expect(print.getAttribute('src')).toContain('franklin-print');
+    expect(print.getAttribute('loading')).toBe('eager');
     expect([print.getAttribute('width'), print.getAttribute('height')]).toEqual(['775', '1024']);
     expect(page.querySelector('details')).toBeNull();
   });
@@ -216,6 +218,8 @@ describe('Learn story article', () => {
       ['After 1 year', '105.00', '5.00'],
       ['After 2 years', '110.25', '5.250.25 of it is interest on interest'],
     ]);
+    for (const head of within(table).getAllByRole('columnheader'))
+      expect(head.getAttribute('scope')).toBe('col');
     for (const head of within(table).getAllByRole('rowheader'))
       expect(head.getAttribute('scope')).toBe('row');
   });
@@ -228,6 +232,9 @@ describe('Learn story article', () => {
     expect(href(/Library of Congress, LC-DIG/)).toBe(
       'https://www.loc.gov/pictures/item/2003674083/'
     );
+    const credit = screen.getByRole('link', { name: /LC-DIG/ });
+    expect(credit.getAttribute('rel')).toContain('noopener');
+    expect(credit.getAttribute('lang')).toBe('en');
   });
 
   it('should show the description in place of a picture that cannot be loaded', () => {

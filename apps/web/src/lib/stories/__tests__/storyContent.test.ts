@@ -135,7 +135,7 @@ describe.each(ids)('story %s', (id) => {
         if (!key.startsWith(`${story.messages}.`)) continue;
         expect(numbers(c[key]), key).toEqual(numbers(text));
         if (
-          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|extra)/.test(
+          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|rows\.0\.interest|extra|sources)/.test(
             key
           )
         )
@@ -221,10 +221,18 @@ describe('pictures of the stories', () => {
   });
 
   it('should keep the print as its library describes it', () => {
-    const photo = getStory('franklin-compound-interest').photo;
-    expect(photo?.source).toBe('https://www.loc.gov/pictures/item/2003674083/');
-    expect(photo?.credit).toMatch(/Edward Fisher, after Mason Chamberlin.*LC-DIG-ppmsca-10083/);
-    expect(photo?.rights).toContain('No known restrictions on publication');
+    // Every field: the registry must not be able to approve itself.
+    expect(getStory('franklin-compound-interest').photo).toEqual({
+      id: 'franklin-print',
+      file: '/assets/stories/franklin-print.avif',
+      width: 775,
+      height: 1024,
+      sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+      source: 'https://www.loc.gov/pictures/item/2003674083/',
+      credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
+      rights:
+        'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
+    });
     for (const l of SUPPORTED_LOCALES)
       expect(flat(l)['stories.franklin-compound-interest.photos.franklin-print.caption']).toMatch(
         /1763.*1785/
@@ -233,12 +241,26 @@ describe('pictures of the stories', () => {
 });
 
 describe('the arithmetic of the Franklin story', () => {
-  it.each(SUPPORTED_LOCALES)('should be 100 units at 5%% a year in %s', (locale) => {
+  it.each(SUPPORTED_LOCALES)('should be 100 units at 5 percent a year in %s', (locale) => {
     const number = (n: number) =>
       new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
         n
       );
     const t = (key: string) => flat(locale)[`stories.franklin-compound-interest.${key}`];
+    for (const key of [
+      'figures.growing-balance.title',
+      'sections.example.body.0',
+      'sections.example.body.1',
+    ])
+      expect(t(key)).toMatch(/(?<!\d)5%/);
+    expect(t('sections.example.body.1')).toMatch(/(?<!\d)105(?!\d)/);
+    for (const [key, fact] of [
+      ['help.body.1', '1789'],
+      ['plan.body.0', '1790'],
+      ['plan.body.0', '25'],
+      ['outcome.body.1', '1991'],
+    ])
+      expect(t(`sections.${key}`)).toContain(fact);
     let balance = 100;
     expect(t('figures.growing-balance.rows.0.balance')).toBe(number(balance));
     for (const year of [1, 2]) {

@@ -106,6 +106,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     expect(isValidPageType(story.ogType)).toBe(true);
     expect(PAGE_CONFIGS[story.ogType as OGPageType].title).toBe(en.title);
     expect(PAGE_CONFIGS[story.ogType as OGPageType].subtitle).toBe(ELSEWHERE[id][0]);
+    expect(PAGE_CONFIGS[story.ogType as OGPageType].badge).toBe('Learn');
     const sitemap = read('apps/web/src/app/sitemap.ts');
     expect(sitemap).toContain(`'${story.path}': '${story.ogType}'`);
     expect(sitemap).toMatch(new RegExp(`'${story.path}': 0\\.\\d`));
@@ -119,6 +120,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     for (const file of ['apps/web/.pa11yci.json', 'apps/web/.lighthouserc.json'])
       for (const l of ['en', 'de'])
         expect(read(file), file).toContain(`http://localhost:3000/${l}${story.path}"`);
+    expect(read('tests/e2e/stories.spec.ts')).toContain(`'${id}': {`);
     for (const spec of ['pageTitles', 'breadcrumbs'])
       expect(read(`tests/e2e/${spec}.spec.ts`), spec).toContain(`'${story.path}'`);
   });

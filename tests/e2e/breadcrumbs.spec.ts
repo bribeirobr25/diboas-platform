@@ -62,6 +62,8 @@ for (const locale of LOCALES) {
       const crumbs = objects.find((o) => o?.['@type'] === 'BreadcrumbList');
       expect(crumbs, 'a BreadcrumbList is served').toBeTruthy();
       expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(names);
+      const last = crumbs.itemListElement.at(-1).item;
+      if (last) expect(String(last)).toMatch(new RegExp(`/${locale}${route}$`));
     });
   }
 }

@@ -20,7 +20,7 @@ export function StoryPhoto({ photo, t }: StoryPhotoProps) {
         alt={t(`photos.${photo.id}.alt`)}
         width={photo.width}
         height={photo.height}
-        sizes="(min-width: 1024px) 240px, 280px"
+        sizes="(min-width: 1100px) 250px, 280px"
         eager
       />
       <figcaption className={styles.credit}>

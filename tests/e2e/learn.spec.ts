@@ -11,12 +11,14 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { settled } from './helpers/settled';
 
 test.describe('Real Talk index (/en/learn)', () => {
   test('renders the 7-talk arc with at least one live card and honest announced cards', async ({
     page,
   }) => {
     await page.goto('/en/learn');
+    await settled(page);
 
     // Seven talks in three topic lists, numbered on from one list to the next.
     const arcItems = page.locator('ol > li');
@@ -64,6 +66,7 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     page,
   }) => {
     await page.goto('/en/learn');
+    await settled(page);
 
     // The card sits below the arc, never inside it: the arc stays seven talks.
     await expect(page.locator('ol > li')).toHaveCount(7);
@@ -109,6 +112,7 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
 test.describe('Talk page (/en/learn/compound-interest)', () => {
   test('renders the three beats, the quiz, and the education-first CTA group', async ({ page }) => {
     await page.goto('/en/learn/compound-interest');
+    await settled(page);
 
     // Three beats by their stable section ids (Phase-0 progress-bar contract).
     for (const beat of ['beat1', 'beat2', 'beat3']) {
@@ -132,6 +136,7 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
 
   test('names each amount in the habit table by its own column', async ({ page }) => {
     await page.goto('/en/learn/compound-interest');
+    await settled(page);
     const table = page.locator('#beat2 table');
     const columns = await table.locator('thead th').allTextContents();
     for (const row of await table.locator('tbody tr').all())
@@ -142,6 +147,7 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
 
   test('quiz gives honest feedback and never gates the result', async ({ page }) => {
     await page.goto('/en/learn/compound-interest');
+    await settled(page);
 
     const quiz = page.locator('section[aria-labelledby="talk-quiz-title"]');
     const q1Options = quiz.locator('fieldset').nth(0).locator('button');
@@ -162,6 +168,7 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     page,
   }) => {
     await page.goto('/en/learn/compound-interest');
+    await settled(page);
     const options = page.locator('fieldset').nth(0).locator('button');
     // The page may still be hydrating; pressing again is harmless (only the first answer counts).
     await expect(async () => {

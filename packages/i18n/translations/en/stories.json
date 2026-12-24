@@ -150,7 +150,7 @@
       "outcome": {
         "title": "What became of the gift?",
         "body": [
-          "The funds were real, but they were not a perfectly smooth mathematical curve. People administered the trusts, made loans and allocated money for their public purposes. The original instructions also called for part of the funds to be spent after the first century. [order-1990,exhibition]",
+          "The funds were real, and real funds are not a table of numbers. People administered the trusts, made loans and allocated money for their public purposes. The original instructions also called for part of the funds to be spent after the first century. [order-1990,exhibition]",
           "The Library of Congress records that the gifts helped establish vocational schools and that remaining money, valued at more than seven million US dollars across the funds, went to schools and scholarship funds around 1990. Massachusetts records from the end of 1990 show that the Boston trust's second hundred-year period was to end in June 1991, and that the state expected to receive most of its share over the following ten years. [order-1990,exhibition]",
           "That's a story about people carrying a long-term purpose forward. It isn't proof that an investment can earn a fixed rate for two hundred years, or that its value keeps pace with the cost of living."
         ]
@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Curious about the arithmetic?",
-      "body": "Explore it with your own hypothetical numbers in the <calculator>compound interest calculator</calculator>. Or read <talk>How money can grow</talk>, one of our conversations about money."
+      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money."
     },
     "sources": {
       "order-1990": "Massachusetts: official record of Franklin's gift (Executive Order 294, 1990)",

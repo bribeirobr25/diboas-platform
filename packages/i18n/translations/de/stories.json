@@ -150,7 +150,7 @@
       "outcome": {
         "title": "Was ist aus der Hilfe geworden?",
         "body": [
-          "Die Fonds gab es wirklich, doch ihre Werte folgten keiner perfekten mathematischen Kurve. Menschen verwalteten die Fonds, vergaben Darlehen und setzten Geld für die vorgesehenen öffentlichen Zwecke ein. Schon im ursprünglichen Plan war festgelegt, dass nach den ersten hundert Jahren ein Teil ausgegeben werden sollte. [order-1990,exhibition]",
+          "Die Fonds gab es wirklich, und ein echter Fonds ist keine Zahlentabelle. Menschen verwalteten die Fonds, vergaben Darlehen und setzten Geld für die vorgesehenen öffentlichen Zwecke ein. Schon im ursprünglichen Plan war festgelegt, dass nach den ersten hundert Jahren ein Teil ausgegeben werden sollte. [order-1990,exhibition]",
           "Die amerikanische Library of Congress berichtet, dass die Vermächtnisse zur Gründung von Berufsschulen beitrugen und das restliche Geld aus beiden Fonds im Wert von mehr als sieben Millionen US-Dollar um 1990 an Schulen und Stipendienfonds floss. Aus Unterlagen von Massachusetts von Ende 1990 geht hervor, dass die zweite hundertjährige Laufzeit des Bostoner Fonds im Juni 1991 enden sollte und der Bundesstaat den größten Teil seines Anteils erst in den zehn Jahren danach erwartete. [order-1990,exhibition]",
           "Das ist die Geschichte von Menschen, die ein langfristiges Vorhaben weitergetragen haben. Sie beweist nicht, dass eine Geldanlage zweihundert Jahre lang einen festen Zins bringt oder mit den Lebenshaltungskosten Schritt hält."
         ]
@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Möchtest du sehen, wie die Rechnung funktioniert?",
-      "body": "Probiere sie mit selbst gewählten Beispielzahlen im <calculator>Zinseszins-Rechner</calculator> aus. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld."
+      "body": "Im <calculator>Zinseszins-Rechner</calculator> kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld."
     },
     "sources": {
       "order-1990": "Massachusetts: amtliche Darstellung von Franklins Vermächtnis (Executive Order 294, 1990)",

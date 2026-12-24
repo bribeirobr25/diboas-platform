@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { settled } from './helpers/settled';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const WIDTHS = [320, 375, 390, 768, 1024, 1363, 1440];
@@ -37,22 +38,6 @@ const HEADER = 80;
 
 const top = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
-
-/** One page copy, held: arriving from another page briefly renders the body twice (register 5.1124). */
-const settled = (page: Page) =>
-  expect
-    .poll(
-      () =>
-        page.evaluate(async () => {
-          for (let i = 0; i < 6; i += 1) {
-            if (document.querySelectorAll('article h1').length !== 1) return false;
-            await new Promise((resolve) => setTimeout(resolve, 80));
-          }
-          return true;
-        }),
-      { timeout: 15_000 }
-    )
-    .toBe(true);
 
 test.describe('When countries change their money', () => {
   test('should lead by keyboard from a number to its source and back to the same paragraph', async ({

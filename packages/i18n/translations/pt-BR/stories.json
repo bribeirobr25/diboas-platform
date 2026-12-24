@@ -150,7 +150,7 @@
       "outcome": {
         "title": "E o que aconteceu com o dinheiro?",
         "body": [
-          "Os fundos existiram de verdade, mas os valores não seguiram uma curva matemática perfeita. Houve pessoas administrando, emprestando dinheiro e destinando recursos às finalidades públicas previstas. As regras originais também diziam que parte do dinheiro deveria ser usada depois dos primeiros cem anos. [order-1990,exhibition]",
+          "Os fundos existiram de verdade, e um fundo real não é uma tabela de números. Houve pessoas administrando, emprestando dinheiro e destinando recursos às finalidades públicas previstas. As regras originais também diziam que parte do dinheiro deveria ser usada depois dos primeiros cem anos. [order-1990,exhibition]",
           "A Biblioteca do Congresso dos Estados Unidos registra que as doações ajudaram a criar escolas de formação profissional e que o dinheiro restante dos fundos, avaliado em mais de sete milhões de dólares americanos, foi destinado a escolas e bolsas de estudo por volta de 1990. Os registros de Massachusetts do fim de 1990 indicam que o segundo período de cem anos do fundo de Boston deveria terminar em junho de 1991 e que o estado esperava receber a maior parte do que lhe cabia ao longo dos dez anos seguintes. [order-1990,exhibition]",
           "Essa é uma história de pessoas que deram continuidade a um propósito de longo prazo. Não é uma prova de que um investimento renda uma taxa fixa por duzentos anos, nem de que seu valor acompanhe o custo de vida."
         ]
@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Ficou com curiosidade sobre a conta?",
-      "body": "Explore com números fictícios de sua escolha na <calculator>calculadora de juros compostos</calculator>. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro."
+      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",

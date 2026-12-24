@@ -1014,7 +1014,7 @@ pinned by a test that was watched failing.
     scanner read the rest of the line as a comment and blanked the code after `*/`. A corpus
     test proves every code token survives. The same parser now backs `review-gate.mjs`'s exports
     row, whose regex copy hid a consumer that followed a URL string. CI-N3 and PRU-1 read
-    imports through one shared parser, `apps/sandbox/src/test/importGraph.ts` (static, re-export,
+    imports through one shared parser, `runtimeImports` in `@diboas/test-support`, resolved by `apps/sandbox/src/test/importGraph.ts` (static, re-export,
     `import()`, `require()`, `import = require`, any `.js`/`.ts` suffix); CI-N3 judges REACH
     through the import graph, so a write behind a hook or a barrel is seen.
     ⚑ **Do not go back to a regex stripper.**

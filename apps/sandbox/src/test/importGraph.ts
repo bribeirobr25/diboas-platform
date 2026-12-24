@@ -1,6 +1,4 @@
 import { dirname, join, normalize } from 'node:path';
-import ts from 'typescript';
-import { parseSource } from '@diboas/test-support';
 
 /**
  * Module-import reading shared by the source guards `CI-N3` and `PRU-1`.
@@ -16,49 +14,7 @@ import { parseSource } from '@diboas/test-support';
  * (`import(\`${base}/ledgerClient\`)`) is read by its static head only, and a
  * package specifier (`@diboas/…`) is outside the app and not followed.
  */
-export function runtimeImports(text: string, fileName: string): string[] {
-  const sf = parseSource(text, fileName);
-  const out: string[] = [];
-  const visit = (n: ts.Node): void => {
-    if (ts.isImportDeclaration(n) && ts.isStringLiteral(n.moduleSpecifier)) {
-      const clause = n.importClause;
-      /* `import {} from 'x'` still LOADS x at runtime — only a non-empty all-type list is type-only. */
-      const typeOnly =
-        clause?.isTypeOnly ||
-        (clause && !clause.name && clause.namedBindings && ts.isNamedImports(clause.namedBindings)
-          ? clause.namedBindings.elements.length > 0 &&
-            clause.namedBindings.elements.every((e) => e.isTypeOnly)
-          : false);
-      if (!typeOnly) out.push(n.moduleSpecifier.text);
-    } else if (
-      ts.isExportDeclaration(n) &&
-      n.moduleSpecifier &&
-      ts.isStringLiteral(n.moduleSpecifier)
-    ) {
-      if (!n.isTypeOnly) out.push(n.moduleSpecifier.text);
-    } else if (
-      ts.isImportEqualsDeclaration(n) &&
-      !n.isTypeOnly &&
-      ts.isExternalModuleReference(n.moduleReference) &&
-      ts.isStringLiteral(n.moduleReference.expression)
-    ) {
-      out.push(n.moduleReference.expression.text); /* import x = require('…') */
-    } else if (ts.isCallExpression(n) && n.arguments[0]) {
-      const callee = n.expression;
-      const isLoader =
-        callee.kind === ts.SyntaxKind.ImportKeyword ||
-        (ts.isIdentifier(callee) && callee.text === 'require');
-      const arg = n.arguments[0];
-      if (isLoader && (ts.isStringLiteral(arg) || ts.isNoSubstitutionTemplateLiteral(arg)))
-        out.push(arg.text);
-      else if (isLoader && ts.isTemplateExpression(arg))
-        out.push(arg.head.text); /* best effort: the static head of a computed path */
-    }
-    ts.forEachChild(n, visit);
-  };
-  visit(sf);
-  return out;
-}
+export { runtimeImports } from '@diboas/test-support';
 
 /**
  * The `src/`-relative module a specifier names, WITHOUT an extension — or null

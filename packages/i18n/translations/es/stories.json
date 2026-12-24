@@ -150,7 +150,7 @@
       "outcome": {
         "title": "¿Y qué pasó con aquel dinero?",
         "body": [
-          "Los fondos fueron reales, pero sus valores no siguieron una curva matemática perfecta. Hubo personas que los administraron, concedieron préstamos y destinaron dinero a los fines públicos previstos. Las instrucciones originales también indicaban que parte de los fondos debía utilizarse al cabo de los primeros cien años. [order-1990,exhibition]",
+          "Los fondos fueron reales, y un fondo real no es una tabla de números. Hubo personas que los administraron, concedieron préstamos y destinaron dinero a los fines públicos previstos. Las instrucciones originales también indicaban que parte de los fondos debía utilizarse al cabo de los primeros cien años. [order-1990,exhibition]",
           "La Biblioteca del Congreso de Estados Unidos documenta que las donaciones ayudaron a crear centros de formación profesional y que el dinero restante de ambos fondos, valorado en más de siete millones de dólares estadounidenses, se destinó a centros educativos y becas alrededor de 1990. Los registros de Massachusetts de finales de 1990 señalan que el segundo periodo de cien años del fondo de Boston debía terminar en junio de 1991 y que el estado esperaba recibir la mayor parte de lo que le correspondía a lo largo de los diez años siguientes. [order-1990,exhibition]",
           "Es una historia de personas que dieron continuidad a un propósito a largo plazo. No demuestra que una inversión pueda generar un tipo fijo durante doscientos años ni que su valor siga el ritmo del coste de la vida."
         ]
@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "¿Te da curiosidad cómo funciona el cálculo?",
-      "body": "Explóralo con cifras imaginarias que tú elijas en la <calculator>calculadora de interés compuesto</calculator>. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero."
+      "body": "En la <calculator>calculadora de interés compuesto</calculator> puedes elegir una cantidad y un número de años. Sus tipos de interés son ejemplos ya fijados: no son el 5% de esta historia ni una promesa. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial de la donación de Franklin (Orden Ejecutiva 294, 1990)",

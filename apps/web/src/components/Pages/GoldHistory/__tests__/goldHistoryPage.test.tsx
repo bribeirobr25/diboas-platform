@@ -18,6 +18,8 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 }));
 
 import { GoldHistoryPage } from '../GoldHistoryPage';
+import { GoldPicture } from '../GoldPicture';
+import type { GoldStory } from '../useGoldText';
 
 const messages = (locale: string) =>
   flattenMessages(
@@ -316,6 +318,31 @@ describe('GoldHistoryPage', () => {
     vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('/broken.avif');
     renderPage();
     expect(screen.getByTestId('gold-picture-missing')).toBeTruthy();
+  });
+
+  it('should keep a picture that has not chosen its file yet', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
+    vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('');
+    renderPage();
+    expect(screen.queryByTestId('gold-picture-missing')).toBeNull();
+  });
+
+  it('should load only the first picture at once, resize photographs only, and not announce a small copy', () => {
+    const show = (kind: string, props: object) => {
+      const story = {
+        image: { ...goldEvents[0].image, kind, file: '/assets/x.avif' },
+        imageAlt: 'words',
+      } as unknown as GoldStory;
+      const { container } = render(<GoldPicture story={story} sizes="96px" {...props} />);
+      return container.querySelector('img')!;
+    };
+    const photo = show('photo', { eager: true });
+    expect([photo.getAttribute('loading'), photo.alt]).toEqual(['eager', 'words']);
+    expect(photo.getAttribute('src')).toContain('/_next/image');
+    const drawing = show('drawing', { decorative: true });
+    expect([drawing.getAttribute('loading'), drawing.alt]).toEqual(['lazy', '']);
+    expect(drawing.getAttribute('src')).toMatch(/^(?!.*_next).*\/assets\/x\.avif$/);
   });
 
   it('should show the description in place of a picture that cannot be loaded', () => {
