@@ -47,6 +47,11 @@ export const STORIES = {
         language: 'es',
       },
       {
+        id: 'argentina-review',
+        url: 'https://www.elibrary.imf.org/display/book/9781589063808/ch001.xml',
+        language: 'en',
+      },
+      {
         id: 'exchange-law',
         url: 'https://www.argentina.gob.ar/normativa/nacional/ley-25561-71477/texto',
         language: 'es',
@@ -55,11 +60,6 @@ export const STORIES = {
         id: 'conversion',
         url: 'https://www.argentina.gob.ar/normativa/nacional/decreto-214-2002-72017/texto',
         language: 'es',
-      },
-      {
-        id: 'argentina-review',
-        url: 'https://www.elibrary.imf.org/display/book/9781589063808/ch001.xml',
-        language: 'en',
       },
       // Without "www." the server of the Reserve Bank of Zimbabwe does not answer.
       {

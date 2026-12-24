@@ -28,7 +28,7 @@
       "brazil": {
         "title": "Brasil · Uma nova maneira de entender os preços (1994)",
         "body": [
-          "Antes do real, os preços no Brasil podiam subir tão depressa que muita gente corria para fazer as compras antes de mais um aumento. Já era difícil calcular quanto guardar para o mês seguinte. Imagina para o ano seguinte. [tv-camara]",
+          "Antes do real, os preços no Brasil podiam subir tão depressa que muita gente corria para fazer as compras antes de mais um aumento. [tv-camara] Já era difícil calcular quanto guardar para o mês seguinte. Imagina para o ano seguinte.",
           "Em 1994, o Brasil tentou algo diferente. Além do dinheiro que se usava para pagar, criou uma unidade para expressar os preços, a URV. Pensa nela como uma régua para medir preços. O valor dessa régua na moeda antiga, o cruzeiro real, era atualizado todos os dias. Aos poucos, as pessoas aprenderam a medir os preços pela nova régua, enquanto ainda pagavam com o dinheiro antigo.",
           "Em 1º de julho de 1994, uma URV virou um real. Na troca, 2.750 cruzeiros reais passaram a equivaler a R$ 1. O conjunto de medidas do Plano Real ajudou a reduzir bastante a inflação. Ficou mais fácil comparar preços e fazer planos. Isso não quer dizer que os preços nunca mais subiriam, nem que bastou trocar as cédulas para o plano funcionar. [real-plan]"
         ]
@@ -36,9 +36,9 @@
       "argentina": {
         "title": "Argentina · Quando mudam as regras do dinheiro guardado (2001–02)",
         "body": [
-          "Durante cerca de dez anos, a Argentina teve uma regra que ligava um peso a um dólar americano. Depois de anos de dificuldades econômicas, muita gente tentou retirar o dinheiro dos bancos. Em dezembro de 2001, o governo limitou os saques em dinheiro, medida que ficou conhecida como *corralito*. Muitos pagamentos eletrônicos dentro do país continuaram possíveis, mas o acesso ao dinheiro em espécie mudou.",
-          "Em janeiro de 2002, aquela relação fixa com o dólar foi abandonada. Em fevereiro, regras de emergência converteram muitos depósitos e dívidas em dólares para pesos, com taxas de conversão diferentes. O peso perdeu boa parte do valor em relação ao dólar, e muita gente teve de lidar com uma crise econômica grave e planos interrompidos.",
-          "Pensa numa família que guardava dinheiro para algo cujo preço era em dólares. Mesmo havendo um saldo no extrato, quanto podia usar, em que moeda e o que poderia comprar passaram a ser perguntas diferentes. O tratamento variou conforme a conta, o contrato e as regras posteriores; nem todo mundo teve a mesma perda. Não foi uma simples troca de notas. [cash-limits,exchange-law,conversion,argentina-review]"
+          "Durante cerca de dez anos, a Argentina teve uma regra que ligava um peso a um dólar americano. Depois de anos de dificuldades econômicas, muita gente tentou retirar o dinheiro dos bancos. Em dezembro de 2001, o governo limitou os saques em dinheiro, medida que ficou conhecida como *corralito*. Muitos pagamentos eletrônicos dentro do país continuaram possíveis, mas o acesso ao dinheiro em espécie mudou. [cash-limits,argentina-review]",
+          "Em janeiro de 2002, aquela relação fixa com o dólar foi abandonada. Em fevereiro, regras de emergência converteram muitos depósitos e dívidas em dólares para pesos, com taxas de conversão diferentes. O peso perdeu boa parte do valor em relação ao dólar, e muita gente teve de lidar com uma crise econômica grave e planos interrompidos. [argentina-review,exchange-law,conversion]",
+          "Pensa numa família que guardava dinheiro para algo cujo preço era em dólares. Mesmo havendo um saldo no extrato, quanto podia usar, em que moeda e o que poderia comprar passaram a ser perguntas diferentes. O tratamento variou conforme a conta, o contrato e as regras posteriores; nem todo mundo teve a mesma perda. Não foi uma simples troca de notas."
         ]
       },
       "zimbabwe": {
@@ -95,14 +95,14 @@
       "body": "Aqui, usamos essa expressão para falar de uma alteração importante na moeda ou no sistema monetário, não de um único tipo de acontecimento nem de uma previsão. Trocar a moeda muda a unidade usada; desvalorizar a moeda muda seu valor em relação a outra; restringir o acesso muda quando ou como é possível usar o dinheiro. Essas mudanças podem ocorrer juntas ou separadamente."
     },
     "sources": {
-      "tv-camara": "TV Câmara: a vida com os preços subindo depressa",
+      "tv-camara": "TV Câmara: documentário sobre a vida com os preços subindo depressa",
       "real-plan": "Banco Central do Brasil: Plano Real",
       "cash-limits": "Argentina: regras de saque (Decreto 1570/2001)",
+      "argentina-review": "Escritório de avaliação do FMI: a crise na Argentina",
       "exchange-law": "Argentina: reforma cambial (Lei 25.561)",
       "conversion": "Argentina: conversão bancária (Decreto 214/2002)",
-      "argentina-review": "Escritório de avaliação do FMI: a crise na Argentina",
       "zig-launch": "Banco central do Zimbábue: anúncio da nova moeda",
-      "zig-rate": "Banco central do Zimbábue: relatório anual de 2024, com o câmbio (página 30)",
+      "zig-rate": "Banco central do Zimbábue: relatório anual de 2024, com o câmbio (página 30 do PDF)",
       "zig-imf": "FMI: avaliação do Zimbábue, 2025",
       "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
       "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",

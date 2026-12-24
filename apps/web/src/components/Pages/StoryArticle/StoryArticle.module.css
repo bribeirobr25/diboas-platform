@@ -74,7 +74,7 @@
   .title,
   .heading {
     hyphens: auto;
-    hyphenate-limit-chars: auto auto 7;
+    hyphenate-limit-chars: 9 4 4;
   }
 }
 
@@ -137,12 +137,19 @@
   text-underline-offset: 3px;
 }
 
-/* Small numbers, each a 24px target (WCAG 2.5.8) that does not open up the line. */
 .citations {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2xs);
+  white-space: nowrap;
+}
+
+/* Small numbers, each a 24px target (WCAG 2.5.8) that does not open up the line. */
+.citation {
+  margin-right: var(--spacing-2xs);
   vertical-align: middle;
+}
+
+/* Back from a source, the paragraph above the number is in view too (stronger than the site's [id] offset). */
+.article .citation[id] {
+  scroll-margin-top: 45vh;
 }
 
 .citation,
@@ -169,7 +176,7 @@
 }
 
 .backToText {
-  margin-left: var(--spacing-xs);
+  margin-right: var(--spacing-2xs);
   vertical-align: middle;
 }
 
@@ -242,6 +249,10 @@
   color: var(--color-slate-900);
 }
 
+.summary + .note {
+  margin-top: var(--spacing-sm);
+}
+
 .sources {
   list-style: decimal;
   margin: 0;
@@ -257,6 +268,8 @@
 .source:target,
 .citation:target {
   background: var(--color-teal-50);
+  outline: 2px solid var(--color-teal-700);
+  outline-offset: 2px;
 }
 
 .language {
@@ -266,6 +279,8 @@
 .article a:focus-visible,
 .summary:focus-visible,
 .source:focus-visible {
-  outline: 2px solid var(--color-teal-500);
+  outline: 2px solid var(--color-teal-700);
   outline-offset: 2px;
+  position: relative;
+  z-index: 1;
 }

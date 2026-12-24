@@ -15,6 +15,9 @@ interface StoryArticleProps {
   locale: string;
 }
 
+/** "2001–02" stays on one line (word joiners around the dash). */
+const keepYears = (title: string) => title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+
 function BackToLearn({ label }: { label: string }) {
   return (
     <LocaleLink href={ROUTES.LEARN} className={styles.back} prefetch={false}>
@@ -39,7 +42,7 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
         return (
           <section key={block.id} aria-labelledby={`${block.id}-title`} className={styles.section}>
             <h2 id={`${block.id}-title`} className={styles.heading}>
-              {t(`sections.${block.id}.title`)}
+              {keepYears(t(`sections.${block.id}.title`))}
             </h2>
             {paragraphs
               .filter((p) => p.section === block.id)

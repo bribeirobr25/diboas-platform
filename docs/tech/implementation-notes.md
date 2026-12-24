@@ -1436,7 +1436,8 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 One article page for every written Learn story: data in `apps/web/src/lib/stories/registry.ts` (blocks in order, named
 links, sources), texts in the one `stories` namespace, page in `components/Pages/StoryArticle`.
 
-- **Rendered on the server.** The article's texts reach the browser once, as HTML. Never pass the `stories` catalogue to
+- **Rendered on the server.** The article adds no script of its own (Next still repeats the
+  rendered text in the page's data, as for any server component). Never pass the `stories` catalogue to
   `PageI18nProvider`, and never import the registry from a client component: the Learn page reads `lib/stories/cards.ts`.
 - **One namespace for all stories.** Each namespace costs four browser files, and the file budget has few left. It is not
   named `learn-…`: that prefix is the talks' family in several checks.

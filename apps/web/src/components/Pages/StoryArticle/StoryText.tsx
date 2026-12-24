@@ -16,10 +16,18 @@ interface StoryTextProps {
 
 /** One paragraph of a story: emphasis, links by name, and one small numbered link per cited source. */
 export function StoryText({ text, place, story, sourceName }: StoryTextProps) {
-  return parseStoryText(text).map((part, i) => {
+  const parts = parseStoryText(text);
+  // The last word before a number stays on the number's line: a number alone on a line reads as a mistake.
+  const split = (value: string) => value.match(/^(.*\s)?(\S+\s*)$/s) ?? [value, value, ''];
+  return parts.map((part, i) => {
+    const before = parts[i - 1];
     switch (part.kind) {
       case 'text':
-        return <Fragment key={i}>{part.text}</Fragment>;
+        return (
+          <Fragment key={i}>
+            {parts[i + 1]?.kind === 'sources' ? split(part.text)[1] : part.text}
+          </Fragment>
+        );
       case 'emphasis':
         return <em key={i}>{part.text}</em>;
       case 'link':
@@ -36,6 +44,7 @@ export function StoryText({ text, place, story, sourceName }: StoryTextProps) {
       case 'sources':
         return (
           <span key={i} className={styles.citations}>
+            {before?.kind === 'text' ? split(before.text)[2] : null}
             {part.ids.map((id) => {
               const n = String(story.sources.findIndex((s) => s.id === id) + 1);
               return (

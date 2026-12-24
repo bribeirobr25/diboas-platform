@@ -12,8 +12,8 @@ import { getStory, type StoryId } from '@/lib/stories/registry';
 import { StoryArticle } from './StoryArticle';
 
 /**
- * The page around a Learn story. The article is rendered on the server from its texts, so the browser gets them once,
- * as HTML; only the footer's texts go to the client provider.
+ * The page around a Learn story. The article is rendered on the server from its texts, so its catalogue never goes to
+ * the client provider or the page's scripts; only the footer's texts do.
  */
 export async function StoryPage({ id, locale: localeParam }: { id: StoryId; locale: string }) {
   if (!isValidLocale(localeParam)) notFound();

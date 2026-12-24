@@ -35,18 +35,19 @@ test.describe('When countries change their money', () => {
     ]) {
       await page.setViewportSize({ width, height });
       await page.goto(`/en${REFORMS}`);
-      const number = page.getByRole('link', { name: 'Source 5', exact: true });
+      const number = page.getByRole('link', { name: 'Source 6', exact: true });
       await number.focus();
       await page.keyboard.press('Enter');
       const source = page.locator('#source-conversion');
       await expect(source).toBeInViewport({ ratio: 1 });
       await expect.poll(() => top(page, '#source-conversion')).toBeGreaterThanOrEqual(HEADER);
       await expect(source).toBeFocused();
-      await source.getByRole('link', { name: 'Back to the text, source 5' }).click();
+      await source.getByRole('link', { name: 'Back to the text, source 6' }).click();
       await expect(number).toBeInViewport({ ratio: 1 });
+      // The paragraph above the number is in view, not only the number.
       await expect
-        .poll(() => top(page, '#cite-conversion-argentina-2'))
-        .toBeGreaterThanOrEqual(HEADER);
+        .poll(() => top(page, 'p:has(> * > #cite-conversion-argentina-1)'))
+        .toBeGreaterThan(HEADER);
     }
   });
 

@@ -85,7 +85,8 @@ describe.each(ids)('story %s', (id) => {
     expect(cited).toEqual(approved.citations);
     expect(links).toEqual(approved.links);
     // Numbers in the text count up, and no paragraph cites the same source twice (its id must be unique).
-    expect(Object.values(cited).flat()).toEqual(story.sources.map((s) => s.id));
+    expect([...new Set(Object.values(cited).flat())]).toEqual(story.sources.map((s) => s.id));
+    for (const list of Object.values(cited)) expect(new Set(list).size).toBe(list.length);
     expect(Object.keys(citedPlaces(story, messages)).sort()).toEqual(
       story.sources.map((s) => s.id).sort()
     );

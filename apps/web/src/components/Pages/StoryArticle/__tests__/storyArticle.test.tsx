@@ -17,6 +17,7 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 }));
 
 import { STORIES, type StoryId } from '@/lib/stories/registry';
+import { APPROVED } from '@/lib/stories/__tests__/approved';
 import { StoryArticle } from '../StoryArticle';
 
 const messages = (locale: string) =>
@@ -66,20 +67,26 @@ describe('Learn story article', () => {
     const all = [...page.querySelectorAll('[id]')].map((e) => e.id);
     expect(new Set(all).size).toBe(all.length);
     const citations = [...page.querySelectorAll<HTMLAnchorElement>('a[id^="cite-"]')];
-    expect(citations.map((a) => a.textContent)).toEqual(
-      STORIES[id].sources.map((_, i) => `${i + 1}`)
-    );
-    citations.forEach((a, i) => {
+    const ids = STORIES[id].sources.map((s) => s.id as string);
+    const cited = Object.values(APPROVED[id].citations).flat();
+    expect(citations.map((a) => a.textContent)).toEqual(cited.map((s) => `${ids.indexOf(s) + 1}`));
+    citations.forEach((a, at) => {
+      const i = ids.indexOf(cited[at]);
       expect(a.getAttribute('aria-label')).toBe(
         m['stories.ui.sourceName'].replace('{n}', `${i + 1}`)
       );
       const source = page.querySelector<HTMLElement>(a.getAttribute('href') as string)!;
       expect(source.getAttribute('tabindex')).toBe('-1');
-      expect(source.querySelector('a')?.getAttribute('href')).toBe(STORIES[id].sources[i].url);
-      const back = within(source).getByRole('link', {
-        name: m['stories.ui.backToText'].replace('{n}', `${i + 1}`),
-      });
-      expect(back.getAttribute('href')).toBe(`#${a.id}`);
+      expect(source.querySelector('a[target]')?.getAttribute('href')).toBe(
+        STORIES[id].sources[i].url
+      );
+      const backs = [...source.querySelectorAll<HTMLAnchorElement>('a[href^="#cite-"]')];
+      const name = m['stories.ui.backToText'].replace('{n}', `${i + 1}`);
+      expect(backs.map((b) => b.getAttribute('aria-label'))).toEqual(
+        backs.map((_, k) => (backs.length > 1 ? `${name} (${k + 1})` : name))
+      );
+      expect(backs.map((b) => b.getAttribute('href'))).toContain(`#${a.id}`);
+      expect(backs).toHaveLength(cited.filter((s) => s === cited[at]).length);
     });
   });
 
@@ -88,7 +95,7 @@ describe('Learn story article', () => {
     const items = screen.getAllByRole('listitem').filter((li) => li.id.startsWith('source-'));
     expect(items[1].textContent).not.toContain('em português');
     expect(items[2].textContent).toContain('(em espanhol)');
-    expect(items[5].textContent).toContain('(em inglês)');
+    expect(items[3].textContent).toContain('(em inglês)');
   });
 
   it('should tell the reform story in the approved order, with its figure as a list of three', () => {

@@ -28,7 +28,7 @@
       "brazil": {
         "title": "Brazil · A new way to read prices (1994)",
         "body": [
-          "Before the real, Brazilian prices could rise so quickly that families hurried to shop before another increase. It was hard to know how much money to put aside for something next month, let alone next year. [tv-camara]",
+          "Before the real, Brazilian prices could rise so quickly that families hurried to shop before another increase. [tv-camara] It was hard to know how much money to put aside for something next month, let alone next year.",
           "In 1994, Brazil tried something different. Alongside the money people paid with, it introduced a way to express prices called the URV. Think of it as a ruler for measuring prices. Its value in the old currency, the cruzeiro real, was updated daily. People gradually got used to measuring prices with the new ruler, while still paying with the old money.",
           "On 1 July 1994, one URV became one real. At the changeover, 2,750 cruzeiros reais became R$1. The wider economic plan helped bring inflation down considerably. That made everyday price comparisons and planning easier. It didn't mean prices would never rise again. Nor was changing banknotes, on its own, what made the plan work. [real-plan]"
         ]
@@ -36,9 +36,9 @@
       "argentina": {
         "title": "Argentina · When the rules for money and savings change (2001–02)",
         "body": [
-          "For about a decade, Argentina had a rule linking one peso to one US dollar. After years of economic difficulty, many people tried to take money out of their banks. In December 2001, the government restricted cash withdrawals, a measure known as the *corralito*. Many electronic domestic payments could continue, but access to cash changed.",
-          "In January 2002, the fixed relationship was abandoned. In February, emergency rules converted many dollar-denominated bank deposits and debts into pesos, using different conversion rates. The peso lost much of its value against the dollar. People faced a severe recession and disruptions to their plans.",
-          "Think of a family whose savings were set aside for something priced in dollars. Even with a balance on their statement, the amount they could access, its currency and what it could buy were now different questions. Treatment varied by account, contract and later rules; not everyone experienced the same loss. Argentina did not simply replace its banknotes. [cash-limits,exchange-law,conversion,argentina-review]"
+          "For about a decade, Argentina had a rule linking one peso to one US dollar. After years of economic difficulty, many people tried to take money out of their banks. In December 2001, the government restricted cash withdrawals, a measure known as the *corralito*. Many electronic domestic payments could continue, but access to cash changed. [cash-limits,argentina-review]",
+          "In January 2002, the fixed relationship was abandoned. In February, emergency rules converted many dollar-denominated bank deposits and debts into pesos, using different conversion rates. The peso lost much of its value against the dollar. People faced a severe recession and disruptions to their plans. [argentina-review,exchange-law,conversion]",
+          "Think of a family whose savings were set aside for something priced in dollars. Even with a balance on their statement, the amount they could access, its currency and what it could buy were now different questions. Treatment varied by account, contract and later rules; not everyone experienced the same loss. Argentina did not simply replace its banknotes."
         ]
       },
       "zimbabwe": {
@@ -95,14 +95,14 @@
       "body": "Here, it means a substantial change in currency or monetary arrangements, not a formal single event or a prediction. A currency replacement changes the unit used; devaluation changes its value relative to another currency; access restrictions change when or how a balance can be used. They may occur separately or together."
     },
     "sources": {
-      "tv-camara": "Brazil's lower house of Congress (TV Câmara): life with fast-rising prices",
+      "tv-camara": "Brazil's lower house of Congress (TV Câmara): documentary on life with fast-rising prices",
       "real-plan": "Brazil's central bank: Real Plan",
       "cash-limits": "Argentina: withdrawal rules (Decree 1570/2001)",
+      "argentina-review": "IMF evaluation office: the crisis in Argentina",
       "exchange-law": "Argentina: exchange rule reform (Law 25.561)",
       "conversion": "Argentina: bank conversion rules (Decree 214/2002)",
-      "argentina-review": "IMF evaluation office: the crisis in Argentina",
       "zig-launch": "Zimbabwe's central bank: new currency announcement",
-      "zig-rate": "Zimbabwe's central bank: annual report 2024, with the exchange rate (page 30)",
+      "zig-rate": "Zimbabwe's central bank: annual report 2024, with the exchange rate (page 30 of the PDF)",
       "zig-imf": "IMF: review of Zimbabwe, 2025",
       "gold-window": "Federal Reserve History: gold convertibility ends, 1971",
       "dollar-role": "US Federal Reserve: why dollars are used globally",
