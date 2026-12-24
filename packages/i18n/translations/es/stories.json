@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "¿Te da curiosidad cómo funciona el cálculo?",
-      "body": "En la <calculator>calculadora de interés compuesto</calculator> puedes elegir una cantidad y un número de años. Sus tipos de interés son ejemplos ya fijados: no son el 5% de esta historia ni una promesa. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero."
+      "body": "En la <calculator>calculadora de interés compuesto</calculator> puedes elegir una cantidad y un número de años. Sus tipos de interés son ejemplos ya fijados: no son el 5% de esta historia ni una promesa. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero. Cuando la variación no es fija, el valor también puede bajar: <growth>El dinero no siempre crece en línea recta</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial de la donación de Franklin (Orden Ejecutiva 294, 1990)",
@@ -201,6 +201,109 @@
       "compounding": "Investor.gov: ¿qué es el interés compuesto?",
       "unpaid-interest": "Oficina de protección al consumidor de EE. UU. (CFPB): cuando los intereses impagados se suman a la deuda",
       "exhibition": "Exposición de la Biblioteca del Congreso: Filadelfia acepta el legado de Franklin"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "El dinero no siempre crece en línea recta",
+    "description": "Si el dinero pierde un 20% de su valor y después gana un 20%, ¿vuelve al punto de partida? Hagamos la cuenta juntos.",
+    "category": "Ahorrar e invertir",
+    "format": "Conversación cotidiana · 4 min de lectura",
+    "subtitle": "Imagina que has apartado algo de dinero para hacer un viaje en familia. Tienes una fecha en mente y te gustaría saber con cuánto contarás cuando llegue ese día. Pero ¿qué ocurre si el valor de ese dinero cambia por el camino? Hagamos una cuenta sencilla.",
+    "sections": {
+      "percentages": {
+        "title": "Baja un 20% y sube un 20%. ¿Estamos como al principio?",
+        "body": [
+          "Supongamos que tienes 100 unidades de dinero en una inversión cuyo valor de mercado puede cambiar. Un año baja un 20%. Lo que tienes vale ahora 80. Al año siguiente sube un 20%. Pero esa subida se calcula sobre 80, no sobre los 100 iniciales. Ganas 16 y acabas con 96.",
+          "Es fácil sumar los porcentajes y pensar que uno compensa al otro. Sin embargo, la cantidad sobre la que se calcula cada porcentaje ha cambiado. Para pasar de 80 a 100 hace falta una subida del 25%."
+        ]
+      },
+      "interest": {
+        "title": "¿Y cuando el dinero genera intereses?",
+        "body": [
+          "Pensemos ahora en otra situación: una cuenta con un interés fijo pactado del 5% anual, en la que los intereses que se abonan cada año se quedan en la cuenta. Si se cumplen las condiciones, los 100 pasan a ser 105 el primer año y 110,25 el segundo. En el segundo año, el 5% se calcula sobre 105, incluidos los intereses del primer año.",
+          "Eso es el interés compuesto en las condiciones del ejemplo. [compound] En la primera situación, el valor de mercado también cambia a partir de la última cantidad, pero los porcentajes no son fijos ni siempre positivos. Son dos formas distintas en las que puede variar el valor. Ninguno de los ejemplos indica qué producto real conviene a cada persona.",
+          "En la vida real, un depósito puede tener un interés fijo o variable, gastos y condiciones para retirar el dinero. [interest] Recuperar el dinero depende del producto, sus condiciones y la entidad que lo ofrece; la posible protección de los depósitos depende de las normas y requisitos de cada lugar. Conocer el tipo de interés no equivale a saber qué podremos comprar con ese dinero el día de mañana. [deposit]"
+        ],
+        "note": "Son ejemplos simplificados. No incluyen aportaciones, retiradas, gastos, impuestos, inflación ni cambios en el tipo de cambio. No son ofertas reales, resultados históricos ni previsiones."
+      },
+      "date": {
+        "title": "¿Qué tiene que ver esto con la fecha de tu objetivo?",
+        "body": [
+          "Volvamos al viaje. Si cuesta 100 unidades y, cuando llega la fecha, ese dinero vale 80, faltan 20. Aunque el valor pueda recuperarse más adelante, no sabemos si ocurrirá ni cuándo. Y para entonces, el viaje podría tener otro precio.",
+          "Si todavía faltan varios años para alcanzar un objetivo, la misma variación puede vivirse de otra manera. Hay más tiempo antes de necesitar el dinero, pero no hay garantía de recuperar lo perdido. [risk] Es una de las razones por las que un mismo porcentaje en la pantalla puede tener significados tan distintos para personas que tienen planes distintos."
+        ]
+      },
+      "detail": {
+        "title": "Un poco más de detalle, si tienes curiosidad",
+        "body": [
+          "Dos personas pueden poner la misma cantidad de dinero y acabar con cifras diferentes según cuándo la aporten. En nuestro ejemplo, añadir 20 unidades antes de la caída da 120 → 96 → 115,20. Ahora añade esas mismas 20 justo después de la caída: los 100 bajan a 80, la aportación los lleva a 100 y la subida, a 120. Las cifras muestran cuándo estuvo el dinero expuesto al cambio de valor; no indican cuándo invertir. Otra secuencia de subidas y bajadas podría dar otro resultado.",
+          "Una inversión de mercado también puede hacer pagos. [dividend] Supón que su valor pasa de 100 a 95 y que recibes un pago de 5 en efectivo. Si no has reinvertido esos 5, tienes una inversión que vale 95 más 5 en efectivo, antes de gastos e impuestos. Mirar solo el precio dejaría fuera una parte de la historia. El dinero reinvertido también puede subir o bajar de valor. Los gastos y los impuestos pueden reducir lo que te queda, y la inflación puede cambiar lo que compras con ese dinero. [risk,fees] Los resultados pasados ayudan a entender lo ocurrido, no lo que sucederá después. [performance]"
+        ],
+        "summary": "Cómo las aportaciones, los pagos y los gastos cambian las cuentas"
+      },
+      "everyday": {
+        "title": "Volvamos a nuestra vida cotidiana",
+        "body": [
+          "Cuando ves una cifra sobre el crecimiento del dinero, ¿qué parte viene de lo que se ha ahorrado, cuál de los intereses o los cambios en el valor de mercado, y cuál sigue siendo incierta? Entender esas diferencias ayuda a comprender la información que tienes delante. No te dice qué decisión tomar."
+        ],
+        "note": "Una conversación educativa, no asesoramiento financiero ni de inversión. Los valores de mercado pueden caer y se puede perder dinero. Los resultados pasados no predicen los futuros."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Los mismos porcentajes, distintas cantidades de partida",
+        "items": [
+          {
+            "when": "Inicio",
+            "value": "100"
+          },
+          {
+            "when": "Año 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Año 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. Es un ejemplo inventado de dos años, no el historial ni la previsión de una inversión.",
+        "extra": "De 80 a 100: una subida del 25%."
+      },
+      "fixed-interest": {
+        "title": "Un interés pactado que se queda en la cuenta",
+        "items": [
+          {
+            "when": "Inicio",
+            "value": "100"
+          },
+          {
+            "when": "Año 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Año 2",
+            "value": "110,25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110,25. Se supone un interés fijo del 5% anual, abonado una vez al año y mantenido en la cuenta."
+      }
+    },
+    "nextStep": {
+      "title": "Sigue explorando",
+      "body": "Lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero, o <franklin>Una ayuda que pasó de generación en generación</franklin>, una historia real sobre los intereses y el tiempo. En la <history>calculadora de historial de activos</history> puedes comparar una cantidad inicial del pasado con su valor actual en algunas inversiones. El pasado ayuda a entender lo que ocurrió; no predice lo que vendrá."
+    },
+    "sources": {
+      "compound": "Investor.gov (regulador de los mercados de valores de EE. UU., SEC): interés compuesto",
+      "interest": "Investor.gov: interés fijo y variable",
+      "deposit": "Investor.gov: depósitos a plazo (Estados Unidos)",
+      "risk": "Investor.gov: qué es el riesgo",
+      "dividend": "Investor.gov: dividendos",
+      "fees": "Investor.gov: cómo afectan los gastos a una inversión",
+      "performance": "Investor.gov: cómo entender las afirmaciones sobre resultados pasados"
     }
   }
 }

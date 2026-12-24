@@ -89,6 +89,10 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     await expect(franklin.getByRole('heading', { level: 3 })).toHaveText(
       'A gift designed to outlive its giver'
     );
+    const growth = page.locator('main a[href$="/en/learn/growth-is-not-a-straight-line"]');
+    await expect(growth.getByRole('heading', { level: 3 })).toHaveText(
+      'Growth is not a straight line'
+    );
 
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);

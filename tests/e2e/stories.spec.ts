@@ -20,6 +20,7 @@ const read = (locale: string, ns: string) =>
   );
 const REFORMS = '/learn/monetary-reforms';
 const FRANKLIN = '/learn/franklin-compound-interest';
+const GROWTH = '/learn/growth-is-not-a-straight-line';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
@@ -27,9 +28,22 @@ const FRANKLIN = '/learn/franklin-compound-interest';
 const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
   'monetary-reforms': { links: ['/tools/inflation-impact'], details: true, html: 33_300 },
   'franklin-compound-interest': {
-    links: ['/tools/compound-interest', '/learn/compound-interest'],
+    links: [
+      '/tools/compound-interest',
+      '/learn/compound-interest',
+      '/learn/growth-is-not-a-straight-line',
+    ],
     details: false,
     html: 31_400,
+  },
+  'growth-is-not-a-straight-line': {
+    links: [
+      '/learn/compound-interest',
+      '/learn/franklin-compound-interest',
+      '/tools/asset-history',
+    ],
+    details: true,
+    html: 31_000,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -165,6 +179,65 @@ test.describe('A gift designed to outlive its giver', () => {
       await settled(page);
       await page.locator('article').getByRole('link', { name }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
+    }
+  });
+});
+
+test.describe('Growth is not a straight line', () => {
+  test('should open its detail by keyboard, and again when a source leads back into it', async ({
+    page,
+  }) => {
+    await page.goto(`/en${GROWTH}`);
+    await settled(page);
+    const fold = page.locator('article details');
+    const inside = page.getByText('A market investment may also pay out money');
+    await expect(inside).toBeHidden();
+    await page.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(inside).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(inside).toBeHidden();
+    await page.getByRole('link', { name: 'Back to the text, source 5' }).click();
+    await expect(fold).toHaveAttribute('open', '');
+    await expect(page.locator('#cite-dividend-detail-1')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('should keep every number whole when the text is twice as large', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`/de${GROWTH}`);
+    await settled(page);
+    await page.addStyleTag({ content: 'article figure li * { font-size: 36px !important; }' });
+    await page.addStyleTag({ content: 'article figure ol { font-size: 32px !important; }' });
+    const fits = await page.locator('article figure strong').evaluateAll((els) =>
+      els.every((el) => {
+        const box = el.getBoundingClientRect();
+        return el.getClientRects().length === 1 && box.left >= 0 && box.right <= innerWidth;
+      })
+    );
+    expect(fits).toBe(true);
+  });
+
+  test('should print the closed part', async ({ page }) => {
+    await page.goto(`/en${GROWTH}`);
+    await settled(page);
+    const height = () =>
+      page.locator('article details').evaluate((el) => el.getBoundingClientRect().height);
+    const closed = await height();
+    await page.emulateMedia({ media: 'print' });
+    expect(await height()).toBeGreaterThan(closed * 3);
+  });
+
+  test('should draw every bar on one scale', async ({ page }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/en${GROWTH}`);
+      await settled(page);
+      const bars = await page
+        .locator('article figure rect')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      [100, 80, 96, 100, 105, 110.25].forEach((value, i) =>
+        expect(bars[i] / bars[0]).toBeCloseTo(value / 100, 2)
+      );
     }
   });
 });

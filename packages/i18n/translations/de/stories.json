@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Möchtest du sehen, wie die Rechnung funktioniert?",
-      "body": "Im <calculator>Zinseszins-Rechner</calculator> kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld."
+      "body": "Im <calculator>Zinseszins-Rechner</calculator> kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld. Wenn die Veränderung nicht fest ist, kann der Wert auch fallen: <growth>Geld wächst nicht immer gleichmäßig</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: amtliche Darstellung von Franklins Vermächtnis (Executive Order 294, 1990)",
@@ -201,6 +201,109 @@
       "compounding": "Investor.gov: Was ist Zinseszins?",
       "unpaid-interest": "US-Verbraucherschutzbehörde (CFPB): wenn unbezahlte Zinsen zur Kreditschuld hinzukommen",
       "exhibition": "Ausstellung der Library of Congress: Philadelphia nimmt Franklins Vermächtnis an"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "Geld wächst nicht immer gleichmäßig",
+    "description": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus.",
+    "category": "Sparen und investieren",
+    "format": "Alltagsgespräch · 4 Min. Lesezeit",
+    "subtitle": "Stell dir vor, du hast Geld für eine Reise mit der Familie beiseitegelegt. Du hast einen Termin im Kopf und möchtest wissen, wie viel Geld dir dann zur Verfügung steht. Doch was passiert, wenn sich der Wert unterwegs verändert? Rechnen wir ein kleines Beispiel durch.",
+    "sections": {
+      "percentages": {
+        "title": "Erst 20% runter, dann 20% rauf. Wieder am Anfang?",
+        "body": [
+          "Nehmen wir an, du hast 100 Geldeinheiten in einer Anlage, deren Marktwert sich verändern kann. In einem Jahr fällt der Wert um 20%. Deine Anlage ist jetzt 80 wert. Im nächsten Jahr steigt ihr Wert um 20%. Dieser Anstieg bezieht sich aber auf die 80, nicht auf die ursprünglichen 100. Es kommen 16 dazu, und du landest bei 96.",
+          "Man könnte die beiden Prozentzahlen einfach zusammenzählen und denken, sie gleichen sich aus. Doch der Betrag, auf den wir die Prozente berechnen, hat sich geändert. Um von 80 wieder auf 100 zu kommen, müsste der Wert um 25% steigen."
+        ]
+      },
+      "interest": {
+        "title": "Und wie ist das mit den Zinsen?",
+        "body": [
+          "Stell dir jetzt etwas anderes vor: ein Konto mit einem vereinbarten festen Zinssatz von 5% pro Jahr. Die Zinsen werden jedes Jahr gutgeschrieben und bleiben auf dem Konto. Werden die vereinbarten Bedingungen erfüllt, werden aus 100 zunächst 105 und im zweiten Jahr 110,25. Im zweiten Jahr werden die 5% auf die 105 berechnet, also auch auf die Zinsen aus dem ersten Jahr.",
+          "Das ist der Zinseszinseffekt unter den Bedingungen dieses Beispiels. [compound] Auch beim ersten Beispiel bezieht sich jede Veränderung auf den jeweils letzten Wert. Doch die prozentualen Veränderungen sind weder fest noch immer positiv. Die Beispiele zeigen zwei unterschiedliche Vorgänge. Keines sagt uns, welches tatsächliche Produkt für jemanden passt.",
+          "In der Wirklichkeit kann eine Einlage feste oder variable Zinsen, Kosten und Bedingungen für Auszahlungen haben. [interest] Ob man sein Geld zurückbekommt, hängt vom jeweiligen Produkt, seinen Bedingungen und dem Anbieter ab. Ob eine Einlagensicherung greift, richtet sich nach den Regeln und Voraussetzungen vor Ort. Den Zinssatz zu kennen ist nicht dasselbe wie zu wissen, was man später für das Geld kaufen kann. [deposit]"
+        ],
+        "note": "Vereinfachte Rechenbeispiele ohne weitere Einzahlungen, Auszahlungen, Kosten, Steuern, Inflation oder Wechselkursänderungen. Keine tatsächlichen Angebote, historischen Ergebnisse oder Prognosen."
+      },
+      "date": {
+        "title": "Was hat das mit dem Termin für dein Ziel zu tun?",
+        "body": [
+          "Zurück zu unserer Reise. Wenn die Reise 100 Geldeinheiten kostet und das Geld am Reisetermin nur 80 wert ist, fehlen 20. Vielleicht erholt sich der Wert später. Wir wissen aber nicht, ob oder wann das passiert. Und auch die Reise könnte bis dahin einen anderen Preis haben.",
+          "Liegt ein Ziel noch einige Jahre in der Zukunft, kann sich dieselbe Wertveränderung anders anfühlen. Es bleibt mehr Zeit, bis das Geld gebraucht wird. Eine Garantie, Verluste wieder aufzuholen, gibt es aber nicht. [risk] Auch deshalb kann dieselbe Prozentzahl auf dem Bildschirm für Menschen mit unterschiedlichen Plänen ganz Verschiedenes bedeuten."
+        ]
+      },
+      "detail": {
+        "title": "Ein bisschen mehr darüber, falls du neugierig bist",
+        "body": [
+          "Zwei Menschen können den gleichen Betrag einzahlen und am Ende unterschiedlich viel haben, je nachdem, wann sie das tun. Bei unserem Beispiel ergibt eine zusätzliche Einzahlung von 20 Geldeinheiten vor dem Rückgang: 120 → 96 → 115,20. Nun zahlst du dieselben 20 unmittelbar nach dem Rückgang ein: Aus 100 werden 80, mit der Einzahlung wieder 100 und nach dem Anstieg 120. Die Zahlen zeigen, wann das Geld einer Wertveränderung ausgesetzt war. Sie sagen uns nicht, wann man investieren sollte. Eine andere Abfolge von Anstiegen und Rückgängen könnte anders ausgehen.",
+          "Eine Anlage kann außerdem Erträge auszahlen. [dividend] Stell dir vor, ihr Marktwert geht von 100 auf 95 zurück, und du erhältst eine Auszahlung von 5. Wenn du die 5 nicht wieder angelegt hast, besitzt du eine Anlage im Wert von 95 und dazu die 5 als ausgezahlten Betrag, vor Kosten und Steuern. Nur auf den Kurs zu schauen, würde einen Teil der Geschichte ausblenden. Wieder angelegtes Geld kann ebenfalls an Wert gewinnen oder verlieren. Kosten und Steuern können den Betrag verringern, der dir bleibt, und Inflation kann verändern, was du dafür bekommst. [risk,fees] Ein Blick auf vergangene Ergebnisse hilft uns zu verstehen, was war, nicht was als Nächstes kommt. [performance]"
+        ],
+        "summary": "Wie Einzahlungen, Erträge und Kosten die Rechnung verändern"
+      },
+      "everyday": {
+        "title": "Zurück zu unserem Alltag",
+        "body": [
+          "Wenn du eine Zahl darüber siehst, wie Geld gewachsen ist: Welcher Teil stammt aus dem beiseitegelegten Geld, welcher aus Zinsen oder Veränderungen des Marktwerts, und was ist noch ungewiss? Wer diese Unterschiede versteht, kann die Informationen besser einordnen. Welche Entscheidung man trifft, ergibt sich daraus nicht."
+        ],
+        "note": "Ein Gespräch zum Lernen, keine Finanz- oder Anlageberatung. Marktwerte können fallen, und man kann Geld verlieren. Vergangene Ergebnisse sagen zukünftige Ergebnisse nicht voraus."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Gleiche Prozentsätze, unterschiedliche Ausgangsbeträge",
+        "items": [
+          {
+            "when": "Anfang",
+            "value": "100"
+          },
+          {
+            "when": "Jahr 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Jahr 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. Ein ausgedachtes Beispiel über zwei Jahre, keine historische oder erwartete Wertentwicklung einer Anlage.",
+        "extra": "Von 80 zurück auf 100: ein Anstieg um 25%."
+      },
+      "fixed-interest": {
+        "title": "Vereinbarte Zinsen, die auf dem Konto bleiben",
+        "items": [
+          {
+            "when": "Anfang",
+            "value": "100"
+          },
+          {
+            "when": "Jahr 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Jahr 2",
+            "value": "110,25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110,25. Angenommen werden feste 5% Zinsen pro Jahr, die einmal jährlich gutgeschrieben werden und auf dem Konto bleiben."
+      }
+    },
+    "nextStep": {
+      "title": "Möchtest du mehr entdecken?",
+      "body": "Lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld, oder <franklin>Eine Hilfe, die Generationen erreichte</franklin>, eine wahre Geschichte über Zinsen und Zeit. Im <history>Vermögensverlauf-Rechner</history> kannst du für einige Anlagen einen früheren Startbetrag mit seinem heutigen Wert vergleichen. Die Vergangenheit hilft zu verstehen, was geschehen ist. Sie sagt nicht voraus, was kommt."
+    },
+    "sources": {
+      "compound": "Investor.gov (US-Börsenaufsicht SEC): Zinseszins",
+      "interest": "Investor.gov: feste und variable Zinsen",
+      "deposit": "Investor.gov: Einlagen mit fester Laufzeit (USA)",
+      "risk": "Investor.gov: was Risiko ist",
+      "dividend": "Investor.gov: Dividenden",
+      "fees": "Investor.gov: wie Kosten eine Anlage beeinflussen",
+      "performance": "Investor.gov: Angaben zu früheren Ergebnissen verstehen"
     }
   }
 }

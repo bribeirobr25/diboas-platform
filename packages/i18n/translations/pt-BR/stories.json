@@ -193,7 +193,7 @@
     },
     "nextStep": {
       "title": "Ficou com curiosidade sobre a conta?",
-      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro."
+      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",
@@ -201,6 +201,109 @@
       "compounding": "Investor.gov: o que são juros compostos?",
       "unpaid-interest": "Órgão de proteção ao consumidor dos EUA (CFPB): quando os juros não pagos são somados à dívida",
       "exhibition": "Exposição da Biblioteca do Congresso: a Filadélfia aceita o legado de Franklin"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "O dinheiro nem sempre cresce em linha reta",
+    "description": "Se o dinheiro perde 20% e depois ganha 20%, será que ele volta ao valor de antes? Vamos fazer essa conta juntos.",
+    "category": "Guardar e fazer o dinheiro trabalhar",
+    "format": "Conversa do dia a dia · 4 min de leitura",
+    "subtitle": "Imagina que você separou um dinheiro para viajar com a família. Já tem uma data em mente e quer saber quanto vai ter quando chegar a hora. Mas e se o valor desse dinheiro mudar no meio do caminho? Vamos fazer uma continha juntos.",
+    "sections": {
+      "percentages": {
+        "title": "Caiu 20%, subiu 20%. Voltou ao começo?",
+        "body": [
+          "Vamos imaginar que você tenha 100 unidades de dinheiro em um investimento cujo valor de mercado pode mudar. Num ano, ele cai 20%. O que você tem passa a valer 80. No ano seguinte, sobe 20%. Só que essa alta é calculada em cima dos 80, e não dos 100 de antes. Você ganha 16 e fica com 96.",
+          "É fácil somar as duas porcentagens e achar que uma anula a outra. Mas o valor sobre o qual fazemos cada conta mudou. Para sair de 80 e voltar a 100, é preciso uma alta de 25%."
+        ]
+      },
+      "interest": {
+        "title": "E quando o dinheiro rende juros?",
+        "body": [
+          "Agora pensa em outra situação: uma conta com juros fixos combinados de 5% ao ano, em que os juros são creditados a cada ano e continuam na conta. Se as condições forem cumpridas, os 100 viram 105 no primeiro ano e 110,25 no segundo. No segundo ano, os 5% são calculados sobre 105, incluindo os juros do primeiro ano.",
+          "Esses são os juros compostos nas condições do exemplo. [compound] Na primeira situação, o valor de mercado também muda a partir do valor mais recente, mas as porcentagens não são fixas nem sempre positivas. Os dois exemplos mostram formas diferentes de o valor mudar. Nenhum deles indica qual produto de verdade seria adequado para uma pessoa.",
+          "Na vida real, um depósito pode ter juros fixos ou variáveis, condições de resgate e cobranças. [interest] Receber o dinheiro de volta depende do produto, das condições e de quem oferece o produto; eventuais garantias para depósitos dependem das regras e dos requisitos de cada lugar. Saber a taxa de juros não é o mesmo que saber o que aquele dinheiro poderá comprar lá na frente. [deposit]"
+        ],
+        "note": "São exemplos simplificados. Não consideram aportes, retiradas, custos, impostos, inflação ou variação do câmbio. Não são ofertas reais, resultados históricos nem previsões."
+      },
+      "date": {
+        "title": "O que a data da sua meta tem a ver com isso?",
+        "body": [
+          "Voltando à nossa viagem: se ela custa 100 unidades e, quando chega a data, o dinheiro vale 80, faltam 20. Por mais que o valor possa se recuperar no futuro, ninguém sabe se isso vai acontecer nem quando. E até lá o preço da viagem pode ter mudado.",
+          "Para uma meta que ainda está a alguns anos de distância, a mesma variação pode ser sentida de outro jeito. Tem mais tempo antes de precisar do dinheiro, mas não existe garantia de recuperar uma perda. [risk] É um dos motivos pelos quais a mesma porcentagem na tela pode significar coisas tão diferentes para pessoas com planos diferentes."
+        ]
+      },
+      "detail": {
+        "title": "Um pouquinho mais de detalhe, se você tiver curiosidade",
+        "body": [
+          "Duas pessoas podem colocar o mesmo dinheiro e terminar com valores diferentes, dependendo de quando colocaram. No nosso exemplo, acrescentar 20 unidades antes da queda dá 120 → 96 → 115,20. Agora acrescenta as mesmas 20 logo depois da queda: os 100 caem para 80, o aporte leva a 100 e a alta leva a 120. Os números mostram quando o dinheiro ficou sujeito à mudança de valor; não dizem quando investir. Outra sequência de altas e quedas poderia dar outro resultado.",
+          "Um investimento de mercado também pode pagar algum dinheiro. [dividend] Imagina que o valor dele caia de 100 para 95 e que ele pague 5 em dinheiro. Se você não reaplicou os 5, tem um investimento que vale 95 mais os 5 em dinheiro, antes de custos e impostos. Olhar só o preço deixaria uma parte da história de fora. O dinheiro reaplicado também pode subir ou cair de valor. Custos e impostos podem diminuir o que fica com você, e a inflação pode mudar o que esse dinheiro compra. [risk,fees] Olhar rendimentos passados ajuda a entender o que aconteceu, não o que vai acontecer. [performance]"
+        ],
+        "summary": "Como os aportes, os pagamentos e os custos mudam a conta"
+      },
+      "everyday": {
+        "title": "Vamos trazer isso de volta para o dia a dia?",
+        "body": [
+          "Quando você vê um número sobre o crescimento do dinheiro, qual parte veio do que foi guardado, qual dos juros ou das mudanças do valor de mercado, e qual parte ainda é incerta? Entender essas diferenças ajuda a ler as informações que chegam até você. Não diz que decisão tomar."
+        ],
+        "note": "Uma conversa para aprender, não uma recomendação financeira ou de investimento. Valores de mercado podem cair, e é possível perder dinheiro. Resultados passados não preveem resultados futuros."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Porcentagens iguais, pontos de partida diferentes",
+        "items": [
+          {
+            "when": "Começo",
+            "value": "100"
+          },
+          {
+            "when": "Ano 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Ano 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. Um exemplo inventado de dois anos, não um histórico ou uma previsão de investimento.",
+        "extra": "De 80 de volta a 100: uma alta de 25%."
+      },
+      "fixed-interest": {
+        "title": "Juros combinados, com o rendimento mantido na conta",
+        "items": [
+          {
+            "when": "Começo",
+            "value": "100"
+          },
+          {
+            "when": "Ano 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Ano 2",
+            "value": "110,25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110,25. Supõe juros fixos de 5% ao ano, creditados uma vez por ano e mantidos na conta."
+      }
+    },
+    "nextStep": {
+      "title": "Quer continuar explorando?",
+      "body": "Leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro, ou <franklin>Uma ajuda que atravessou gerações</franklin>, uma história real sobre juros e tempo. Na <history>calculadora de histórico de ativos</history>, você compara um valor inicial no passado com o valor de hoje em alguns investimentos. O passado ajuda a entender o que aconteceu; não prevê o que vem depois."
+    },
+    "sources": {
+      "compound": "Investor.gov (órgão que regula os investimentos nos EUA, SEC): juros compostos",
+      "interest": "Investor.gov: juros fixos e variáveis",
+      "deposit": "Investor.gov: depósitos a prazo (Estados Unidos)",
+      "risk": "Investor.gov: o que é risco",
+      "dividend": "Investor.gov: dividendos",
+      "fees": "Investor.gov: como os custos afetam um investimento",
+      "performance": "Investor.gov: como entender afirmações sobre resultados passados"
     }
   }
 }

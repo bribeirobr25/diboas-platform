@@ -112,7 +112,7 @@
     },
     "history": {
       "title": "Geschichten im Lauf der Zeit",
-      "intro": "Entdecke tatsächliche Ereignisse und was sie verändert haben. Historische Fakten sind keine Prognosen."
+      "intro": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Gespräch mit ausgedachten Zahlen. Nichts davon ist eine Prognose."
     },
     "reading": {
       "contents": "In diesem Gespräch",
@@ -157,6 +157,12 @@
       "kicker": "Geschichte · 4 Min. Lesezeit",
       "title": "Eine Hilfe, die Generationen erreichte",
       "body": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?",
+      "cta": "Geschichte lesen"
+    },
+    "growth-is-not-a-straight-line": {
+      "kicker": "Alltagsgespräch · 4 Min. Lesezeit",
+      "title": "Geld wächst nicht immer gleichmäßig",
+      "body": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus.",
       "cta": "Geschichte lesen"
     }
   }

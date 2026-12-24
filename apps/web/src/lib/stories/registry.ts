@@ -127,6 +127,7 @@ export const STORIES = {
     links: {
       calculator: '/tools/compound-interest',
       talk: ROUTES.LEARN_COMPOUND_INTEREST,
+      growth: ROUTES.LEARN_GROWTH,
     },
     sources: [
       {
@@ -153,6 +154,62 @@ export const STORIES = {
       {
         id: 'exhibition',
         url: 'https://www.loc.gov/exhibits/franklin/franklin-epitaph.html#obj57',
+        language: 'en',
+      },
+    ],
+  },
+  'growth-is-not-a-straight-line': {
+    id: 'growth-is-not-a-straight-line',
+    path: ROUTES.LEARN_GROWTH,
+    messages: 'stories.growth-is-not-a-straight-line',
+    ogType: 'learn-growth-is-not-a-straight-line',
+    blocks: [
+      { kind: 'section', id: 'percentages', figure: { id: 'changing-value', after: 1 } },
+      { kind: 'section', id: 'interest', figure: { id: 'fixed-interest', after: 0 }, note: true },
+      { kind: 'section', id: 'date' },
+      { kind: 'section', id: 'detail', folded: true },
+      { kind: 'section', id: 'everyday', note: true },
+      { kind: 'nextStep' },
+    ],
+    links: {
+      talk: ROUTES.LEARN_COMPOUND_INTEREST,
+      franklin: ROUTES.LEARN_FRANKLIN,
+      history: '/tools/asset-history',
+    },
+    sources: [
+      {
+        id: 'compound',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
+        language: 'en',
+      },
+      {
+        id: 'interest',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/interest',
+        language: 'en',
+      },
+      {
+        id: 'deposit',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/certificates-deposit-cds',
+        language: 'en',
+      },
+      {
+        id: 'risk',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics/what-risk',
+        language: 'en',
+      },
+      {
+        id: 'dividend',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend',
+        language: 'en',
+      },
+      {
+        id: 'fees',
+        url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated',
+        language: 'en',
+      },
+      {
+        id: 'performance',
+        url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47',
         language: 'en',
       },
     ],

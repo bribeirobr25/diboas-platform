@@ -112,7 +112,7 @@
     },
     "history": {
       "title": "Historias a lo largo del tiempo",
-      "intro": "Explora hechos reales y lo que cambiaron. Los registros históricos no son previsiones."
+      "intro": "Explora hechos reales y lo que cambiaron, además de una conversación con cifras inventadas. Nada de esto es una previsión."
     },
     "reading": {
       "contents": "En esta conversación",
@@ -157,6 +157,12 @@
       "kicker": "Historia · 4 min de lectura",
       "title": "Una ayuda que pasó de generación en generación",
       "body": "En 1790, Benjamin Franklin dejó dinero a dos ciudades, con un plan de doscientos años para ayudar a jóvenes artesanos. ¿Qué nos dice sobre los intereses y el tiempo?",
+      "cta": "Leer la historia"
+    },
+    "growth-is-not-a-straight-line": {
+      "kicker": "Conversación cotidiana · 4 min de lectura",
+      "title": "El dinero no siempre crece en línea recta",
+      "body": "Si el dinero pierde un 20% de su valor y después gana un 20%, ¿vuelve al punto de partida? Hagamos la cuenta juntos.",
       "cta": "Leer la historia"
     }
   }

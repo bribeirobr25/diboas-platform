@@ -213,6 +213,17 @@ export const PAGE_SEO_CONFIG = {
       'interest on interest',
     ],
   },
+  'learn/growth-is-not-a-straight-line': {
+    title: 'Growth is not a straight line',
+    description:
+      "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
+    keywords: [
+      'percentage loss and gain',
+      'market value and interest',
+      'why percentages do not cancel out',
+      'learn about saving',
+    ],
+  },
   'learn/compound-interest': {
     title: 'How money can grow',
     description:

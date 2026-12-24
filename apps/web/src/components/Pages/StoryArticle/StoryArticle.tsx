@@ -9,6 +9,7 @@ import { StorySources } from './StorySources';
 import { StoryText } from './StoryText';
 import { GrowingBalance } from './figures/GrowingBalance';
 import { ThreeChanges } from './figures/ThreeChanges';
+import { ChangingValue, FixedInterest } from './figures/ValueBars';
 import styles from './StoryArticle.module.css';
 
 interface StoryArticleProps {
@@ -22,6 +23,8 @@ const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => 
   {
     'three-changes': ThreeChanges,
     'growing-balance': GrowingBalance,
+    'changing-value': ChangingValue,
+    'fixed-interest': FixedInterest,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */
@@ -52,23 +55,32 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
 
   const renderBlock = (block: StoryBlock) => {
     switch (block.kind) {
-      case 'section':
+      case 'section': {
+        const body = paragraphs
+          .filter((p) => p.section === block.id)
+          .map((p, i) => (
+            <Fragment key={p.place}>
+              <p className={styles.body}>{text(p.text, p.place)}</p>
+              {block.figure?.after === i ? renderFigure(block.figure.id) : null}
+            </Fragment>
+          ));
         return (
           <section key={block.id} aria-labelledby={`${block.id}-title`} className={styles.section}>
             <h2 id={`${block.id}-title`} className={styles.heading}>
               {keepYears(t(`sections.${block.id}.title`))}
             </h2>
-            {paragraphs
-              .filter((p) => p.section === block.id)
-              .map((p, i) => (
-                <Fragment key={p.place}>
-                  <p className={styles.body}>{text(p.text, p.place)}</p>
-                  {block.figure?.after === i ? renderFigure(block.figure.id) : null}
-                </Fragment>
-              ))}
+            {block.folded ? (
+              <details className={styles.details}>
+                <summary className={styles.summary}>{t(`sections.${block.id}.summary`)}</summary>
+                <div className={styles.folded}>{body}</div>
+              </details>
+            ) : (
+              body
+            )}
             {block.note ? <p className={styles.note}>{t(`sections.${block.id}.note`)}</p> : null}
           </section>
         );
+      }
       case 'figure':
         return renderFigure(block.id);
       case 'nextStep':

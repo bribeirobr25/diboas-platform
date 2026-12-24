@@ -11,6 +11,7 @@ import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { goldEventIds } from '@/lib/gold-history/data';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { getLessonBySlug } from '@/lib/learn/registry';
+import { VALUE_BARS } from '@/components/Pages/StoryArticle/figures/ValueBars';
 import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
 import type { StoryBlock } from '../types';
@@ -74,9 +75,10 @@ describe.each(ids)('story %s', (id) => {
         b.kind === 'figure' ? [b.id] : b.kind === 'section' && b.figure ? [b.figure.id] : []
       )
     );
-    for (const { id: section, note, figure } of sections) {
+    for (const { id: section, note, folded, figure } of sections) {
       const own = (c.sections as Record<string, Texts>)[section];
       expect('note' in own, section).toBe(note === true);
+      expect('summary' in own, section).toBe(folded === true);
       if (figure) expect(figure.after).toBeLessThan((own.body as string[]).length);
     }
     const { photo, period } = getStory(id);
@@ -135,7 +137,9 @@ describe.each(ids)('story %s', (id) => {
         if (!key.startsWith(`${story.messages}.`)) continue;
         expect(numbers(c[key]), key).toEqual(numbers(text));
         if (
-          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|rows\.0\.interest|extra|sources)/.test(
+          // A bare year or years are the same in every language.
+          !/^[\d–]+$/.test(text) &&
+          /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
             key
           )
         )
@@ -191,6 +195,15 @@ describe('links out of the stories', () => {
           'pt-BR': 'uma taxa de juros oferecida nem uma projeção',
           es: 'un tipo de interés ofrecido ni una previsión',
           de: 'kein Zinsangebot und keine Prognose',
+        },
+      ],
+      'growth-is-not-a-straight-line': [
+        'sections.interest.note',
+        {
+          en: 'not actual offers, historical results or future forecasts',
+          'pt-BR': 'Não são ofertas reais, resultados históricos nem previsões',
+          es: 'No son ofertas reales, resultados históricos ni previsiones',
+          de: 'Keine tatsächlichen Angebote, historischen Ergebnisse oder Prognosen',
         },
       ],
     };
@@ -273,5 +286,65 @@ describe('the arithmetic of the Franklin story', () => {
     expect(t('sections.example.body.1')).toContain(number(100 * 0.05 * 0.05));
     expect(t('sections.example.body.2')).toContain(number(100 * 1.05 ** 10));
     expect(t('sections.example.body.2')).toContain(number(100 + 10 * 5));
+  });
+});
+
+describe('the arithmetic of the growth conversation', () => {
+  const down = 0.8;
+  const up = 1.2;
+  it.each(SUPPORTED_LOCALES)('should add up in %s, in the text and in the diagrams', (locale) => {
+    const t = (key: string) => flat(locale)[`stories.growth-is-not-a-straight-line.${key}`];
+    const number = (n: number) =>
+      new Intl.NumberFormat(locale, {
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2,
+      }).format(n);
+    const round = (n: number) => Math.round(n * 100) / 100;
+    const arrows = (...values: number[]) => values.map((v) => number(round(v))).join(' → ');
+
+    const market = [100, 100 * down, 100 * down * up].map(round);
+    const agreed = [100, 100 * 1.05, 100 * 1.05 ** 2].map(round);
+    expect(VALUE_BARS).toEqual({ 'changing-value': market, 'fixed-interest': agreed });
+    for (const [figure, values, changes] of [
+      ['changing-value', market, ['−20%', '+20%']],
+      ['fixed-interest', agreed, ['+5%', '+5%']],
+    ] as const) {
+      values.forEach((v, i) => expect(t(`figures.${figure}.items.${i}.value`)).toBe(number(v)));
+      changes.forEach((c, i) => expect(t(`figures.${figure}.items.${i + 1}.change`)).toBe(c));
+      expect(t(`figures.${figure}.caption`)).toContain(arrows(...values));
+    }
+    const has = (key: string, ...facts: string[]) => {
+      for (const fact of facts)
+        expect(t(key), `${key}: ${fact}`).toMatch(
+          new RegExp(`(?<![\\d.,])${fact.replace('.', '\\.')}(?!\\d|[.,]\\d)`)
+        );
+    };
+    has('sections.percentages.body.0', '100', '20%', '80', number(80 * 0.2), '96');
+    has('sections.percentages.body.1', '80', '100', `${100 / 0.8 - 100}%`);
+    has('figures.changing-value.extra', '80', '100', '25%');
+    has('sections.interest.body.0', '5%', '105', number(110.25));
+    has('sections.date.body.0', '100', '80', '20');
+    expect(t('sections.detail.body.0')).toContain(arrows(120, 120 * down, 120 * down * up));
+    has('sections.detail.body.0', '20', '100', '80', number((100 * down + 20) * up));
+    has('sections.detail.body.1', '100', '95', '5');
+  });
+});
+
+describe('the shelf the stories stand on', () => {
+  it('should say that one of them uses invented numbers', () => {
+    const INVENTED = {
+      en: 'a conversation with invented numbers',
+      'pt-BR': 'uma conversa com números inventados',
+      es: 'una conversación con cifras inventadas',
+      de: 'ein Gespräch mit ausgedachten Zahlen',
+    };
+    for (const l of SUPPORTED_LOCALES) {
+      const file = path.resolve(
+        __dirname,
+        `../../../../../../packages/i18n/translations/${l}/learn.json`
+      );
+      const learn = JSON.parse(readFileSync(file, 'utf8'));
+      expect(learn.redesign.history.intro).toContain(INVENTED[l]);
+    }
   });
 });

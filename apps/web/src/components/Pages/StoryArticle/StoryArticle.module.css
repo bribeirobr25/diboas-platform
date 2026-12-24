@@ -239,18 +239,17 @@
 .details {
   border-top: 1px solid var(--color-slate-200);
   border-bottom: 1px solid var(--color-slate-200);
-  padding: var(--spacing-sm) 0;
 }
 
 .summary {
   cursor: pointer;
-  padding: var(--spacing-sm) 0;
+  padding: var(--spacing-md) 0;
   font-weight: var(--font-weight-semibold);
   color: var(--color-slate-900);
 }
 
-.summary + .note {
-  margin-top: var(--spacing-sm);
+.summary ~ * {
+  padding-bottom: var(--spacing-md);
 }
 
 .sources {
@@ -384,4 +383,91 @@
   display: block;
   font-size: var(--font-size-sm);
   color: var(--color-slate-600);
+}
+
+.folded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Three values side by side on one scale, stacked when large text needs the room. The dashed line is where they began. */
+.bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5em, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  justify-items: center;
+  text-align: center;
+  color: var(--color-slate-700);
+  white-space: nowrap;
+}
+
+.barValue {
+  font-size: var(--font-size-lg);
+  color: var(--color-slate-900);
+}
+
+.barWhen,
+.barChange {
+  min-height: 1.5em;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.barDrawing {
+  width: 100%;
+  height: var(--dimension-120);
+  margin-top: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-slate-500);
+}
+
+.barStart {
+  fill: var(--color-slate-500);
+}
+
+.barLater {
+  fill: var(--color-slate-700);
+}
+
+.barLine {
+  stroke: var(--color-slate-900);
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The part of the line that crosses a taller bar. */
+.barLineOver {
+  stroke: var(--color-slate-50);
+}
+
+@media (forced-colors: active) {
+  .barStart,
+  .barLater {
+    fill: CanvasText;
+  }
+
+  .barLine {
+    stroke: CanvasText;
+  }
+
+  .barLineOver {
+    stroke: Canvas;
+  }
+}
+
+/* A closed part is printed too: its sources are. */
+@media print {
+  .details::details-content {
+    display: block;
+    height: auto;
+    content-visibility: visible;
+  }
 }

@@ -26,6 +26,7 @@ const ROUTES = [
   '/learn/gold-history',
   '/learn/monetary-reforms',
   '/learn/franklin-compound-interest',
+  '/learn/growth-is-not-a-straight-line',
   '/tools',
   '/tools/money-jobs',
   '/tools/idle-cash',
