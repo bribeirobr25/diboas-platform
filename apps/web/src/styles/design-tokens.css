@@ -285,6 +285,13 @@
   --editorial-font-size-summary-sm: clamp(1.02rem, 1.4vw, 1.2rem);
   --editorial-font-size-summary-lg: clamp(1.15rem, 1.7vw, 1.4rem);
 
+  /* Gold history (/learn/gold-history, docs #392): a calm forest card on the paper page. The ground is the drawings'
+     own background colour, so a drawing has no visible edge. goldHistoryContrast.test.ts holds every text pair. */
+  --gold-history-forest: #213c34;
+  --gold-history-ground: #172f29;
+  --gold-history-line: #608276; /* controls and frames on forest (3:1) */
+  --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
+
   /* ===================================================================
      REDESIGN SEMANTIC ROLES ("Adelaide's World") — additive aliases only.
      Components reference INTENT (surface / text / accent / type), never raw

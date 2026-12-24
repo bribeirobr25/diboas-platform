@@ -1410,6 +1410,24 @@ pinned by a test that was watched failing.
 - **Only `rateLimiter.ts` imports the Upstash packages,** with inline options at every construction. Guard: RL-TIMEOUT-1 (`rateLimiterTimeout.test.ts`, `rateLimitPrivacy.test.ts`, `WaitlistApplicationService.test.ts`).
 - **The browser Sentry SDK does not buffer:** a relay 429 drops envelopes until `Retry-After`.
 
+## Gold history (`/learn/gold-history`, 2026-12-24 — do not regress)
+
+Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing is synced): data in
+`apps/web/src/lib/gold-history/timeline.json`, texts in the `gold-history` namespace under the same story ids.
+
+- **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
+  `components/Pages/BtcHistory`, navigation and search from `lib/btc-history`. They find the page through `#history`,
+  `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay.
+- **Dialogs use the house `useFocusTrap`,** not Bitcoin's native `<dialog>` (that is a page-only exception). They are
+  rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes.
+- **Colours are tokens** (`--gold-history-*`), not literals. The card's ground is the drawings' own background colour.
+- **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
+  sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
+  scene is ever generated. Changing a file means changing its name or its recorded checksum in `timeline.json`.
+- **1944 and 1971 are told only here;** other Learn pages link to `#story-bretton-woods` and
+  `#story-gold-window-1971`. Story ids are public addresses: never rename one.
+- Gates GOLD-INVARIANTS-1 and GOLD-JOURNEY-1.
+
 ## btc-history on diBoaS (`/learn/bitcoin-history`, plan P18, 2026-12-15 — do not regress)
 
 "Bitcoin: The Human Story" is btc-history's interactive timeline, ported into the web app. btc-history stays the

@@ -29,6 +29,11 @@ function expected(locale: string): Record<string, string[]> {
       learn.label,
       read(locale, 'btc-history-ui').page.title as string,
     ],
+    '/learn/gold-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'gold-history').page.title as string,
+    ],
   };
 }
 

@@ -72,6 +72,11 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     const card = page.locator('main a[href$="/learn/bitcoin-history"]:not(footer a)');
     await expect(card).toHaveCount(1);
     await expect(card.getByRole('heading', { level: 3 })).toHaveText('Bitcoin: The Human Story');
+    const gold = page.locator('main a[href$="/en/learn/gold-history"]');
+    await expect(gold).toHaveCount(1);
+    await expect(gold.getByRole('heading', { level: 3 })).toHaveText(
+      'Gold: the story of a metal people value'
+    );
 
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
@@ -86,7 +91,9 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     const res = await request.get('/llms.txt', { maxRedirects: 0 });
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('text/plain');
-    expect(await res.text()).toContain('/en/learn/bitcoin-history');
+    const body = await res.text();
+    expect(body).toContain('/en/learn/bitcoin-history');
+    expect(body).toContain('/en/learn/gold-history');
   });
 });
 

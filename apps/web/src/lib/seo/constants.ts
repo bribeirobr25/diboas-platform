@@ -186,6 +186,14 @@ export const PAGE_SEO_CONFIG = {
       'An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.',
     keywords: ['bitcoin history', 'bitcoin timeline', 'history of bitcoin', 'learn bitcoin'],
   },
+  // Gold history (docs #392). English fallback only: the localized texts are the gold-history catalogue's page.*
+  // (goldHistorySeo.test.ts keeps these literals equal to them).
+  'learn/gold-history': {
+    title: 'Gold: the story of a metal people value',
+    description:
+      'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
+    keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
+  },
   'learn/compound-interest': {
     title: 'How money can grow',
     description:

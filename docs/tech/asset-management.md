@@ -2,7 +2,7 @@
 
 ## Overview
 
-All static assets live in `apps/web/public/assets/` and are served from the `/assets/` URL path. The codebase uses two referencing patterns: a centralized `ASSET_PATHS` config for shared/reusable assets, and direct string paths in page-level configs. All images are AVIF format, optimized via `next/image`.
+All static assets live in `apps/web/public/assets/` and are served from the `/assets/` URL path. The codebase uses two referencing patterns: a centralized `ASSET_PATHS` config for shared/reusable assets, and direct string paths in page-level configs. All images are AVIF format, optimized via `next/image`. Two exceptions: the WebP copies in `btc-history/`, and the drawings in `gold-history/`, which are SVG and served as they are.
 
 ## Directory Structure
 

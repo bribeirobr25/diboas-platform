@@ -1,0 +1,631 @@
+{
+  "reviewedAt": "2026-12-24",
+  "events": [
+    {
+      "id": "egypt-gold-jewellery",
+      "period": "ancient",
+      "topic": "culture",
+      "record": "historical",
+      "year": -1887,
+      "approximate": true,
+      "terms": [],
+      "sources": [
+        {
+          "name": "The Metropolitan Museum of Art: Pectoral and necklace of Sithathoryunet",
+          "url": "https://www.metmuseum.org/art/collection/search/544232"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/egypt-necklace.avif",
+        "width": 1200,
+        "height": 960,
+        "sha256": "fd1c9b5c6888f9b599adaded485ac7d7eba3c5d7bc1e9ce4e7c105e8503f68fe",
+        "source": "https://www.metmuseum.org/art/collection/search/544232",
+        "license": "Public domain, The Met Open Access (CC0)",
+        "credit": "The Metropolitan Museum of Art, 16.1.3a, b. Purchase, Rogers Fund and Henry Walters Gift, 1916"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "lydia-gold-coin",
+      "period": "ancient",
+      "topic": "money",
+      "record": "historical",
+      "year": -560,
+      "approximate": true,
+      "terms": [],
+      "sources": [
+        {
+          "name": "The Metropolitan Museum of Art: Gold stater",
+          "url": "https://www.metmuseum.org/art/collection/search/252457"
+        },
+        {
+          "name": "The Metropolitan Museum of Art: Sardis",
+          "url": "https://www.metmuseum.org/essays/sardis"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/lydia-stater.avif",
+        "width": 1200,
+        "height": 900,
+        "sha256": "2e278552f04703aa1cdfbe390d9157db1af3c68ac0314a93e0d32d5b97f4f22a",
+        "source": "https://www.metmuseum.org/art/collection/search/252457",
+        "license": "Public domain, The Met Open Access (CC0)",
+        "credit": "The Metropolitan Museum of Art, 26.59.5. Gift of The American Society for the Excavation of Sardis, 1926"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "gupta-gold-coin",
+      "period": "ancient",
+      "topic": "culture",
+      "record": "historical",
+      "year": 376,
+      "approximate": true,
+      "terms": [],
+      "sources": [
+        {
+          "name": "The Metropolitan Museum of Art: Gold coin showing King Chandragupta II as an archer",
+          "url": "https://www.metmuseum.org/art/collection/search/39406"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/gupta-coin.avif",
+        "width": 700,
+        "height": 652,
+        "sha256": "014e105203ee2420bfcd3dd841ca097e65a545879ab2cc8f0735496da894f5ba",
+        "source": "https://www.metmuseum.org/art/collection/search/39406",
+        "license": "Public domain, The Met Open Access (CC0)",
+        "credit": "The Metropolitan Museum of Art, 1990.319.2. Gift of Barbara Stoller-Miller, 1990"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "mali-gold-trade",
+      "period": "early",
+      "topic": "trade",
+      "record": "historical",
+      "year": 1324,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "The Metropolitan Museum of Art: The Trans-Saharan Gold Trade",
+          "url": "https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century"
+        },
+        {
+          "name": "The Metropolitan Museum of Art: Western and Central Sudan, 1000 to 1400",
+          "url": "https://artistproject.metmuseum.org/toah/ht/07/afu.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/route.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "08105c3979600e6b25f3228f655e29f508178e67ef70c4e2904ebf1011afba74"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "brazil-minas-gold",
+      "period": "early",
+      "topic": "mining",
+      "record": "historical",
+      "year": 1690,
+      "approximate": true,
+      "terms": [],
+      "sources": [
+        {
+          "name": "IBGE: A descoberta do ouro",
+          "url": "https://brasil500anos.ibge.gov.br/territorio-brasileiro-e-povoamento/construcao-do-territorio/descoberta-do-ouro.html"
+        },
+        {
+          "name": "Arquivo Nacional: Decadência do ouro",
+          "url": "https://historialuso.an.gov.br/index.php/historia-luso-brasileira/assuntos/brasil/85-ouro-e-diamantes-na-colonia-americana/174-sala-de-aula/4707-decadencia-do-ouro"
+        },
+        {
+          "name": "Arquivo Público Mineiro: A exploração de ouro e diamantes",
+          "url": "https://www.secult.mg.gov.br/download/category/22-arquivo-publico-mineiro?download=1571%3A%3Avarias-minas-caderno-atividades-2#page=8"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/mine.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "fafcccea1c3e86f0411591911ad5abac8c4d7132eec2d3e4283177a2ddc5df1f"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "british-convertibility-1821",
+      "period": "mining",
+      "topic": "money",
+      "record": "historical",
+      "year": 1821,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Bank of England: Our history",
+          "url": "https://www.bankofengland.co.uk/about/history"
+        },
+        {
+          "name": "Bank of England: UK monetary regimes and macroeconomic stylised facts",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2006/uk-monetary-regimes-and-macroeconomic-stylised-facts.pdf#page=12"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/exchange.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "646857d0170f97c68c0052394c4c7bf794b8963adc232858742a7484ca703fb0"
+      },
+      "related": ["uk-leaves-gold"],
+      "tool": "inflation"
+    },
+    {
+      "id": "california-gold-rush",
+      "period": "mining",
+      "topic": "mining",
+      "record": "historical",
+      "year": 1848,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "United States Mint: History overview",
+          "url": "https://www.usmint.gov/learn/history/overview"
+        },
+        {
+          "name": "United States Mint: Gold rush knowledge nuggets",
+          "url": "https://kids.usmint.gov/games/gold-rush-knowledge-nuggets"
+        },
+        {
+          "name": "US National Park Service: The California gold rush",
+          "url": "https://home.nps.gov/cali/learn/historyculture/california-gold-rush.htm"
+        },
+        {
+          "name": "US National Park Service: Native Americans and the Yosemite",
+          "url": "https://npgallery.nps.gov/GetAsset/c4bc5ee4-9b2e-40ce-b8a3-1deb1cb44c21#page=16"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/california-miner.avif",
+        "width": 1070,
+        "height": 1200,
+        "sha256": "d58ef7799b5a01f4e478c14674e3a9fd37e9971165880695b8e7e40df46b45e8",
+        "source": "https://www.getty.edu/art/collection/object/104CPR",
+        "license": "CC0, Getty Open Content Program",
+        "credit": "George H. Johnson, J. Paul Getty Museum, 84.XT.1564.13"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "witwatersrand",
+      "period": "mining",
+      "topic": "mining",
+      "record": "historical",
+      "year": 1886,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "South African Government: History",
+          "url": "https://www.gov.za/about-sa/history"
+        },
+        {
+          "name": "South African Government: Centenary of the Institute of Electrical Engineers",
+          "url": "https://www.gov.za/news/media-statements/minister-pandor-speak-centenary-celebration-party-south-african-institute"
+        },
+        {
+          "name": "South African Government: Mine water report",
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/acidreport0.pdf#page=53"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/shaft.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "d2a1fc37a9ea6d79c03e61b02aa151b6eb2bb9e3f4e12f30ca637ebc44de7ab8"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "uk-leaves-gold",
+      "period": "monetary",
+      "topic": "money",
+      "record": "historical",
+      "year": 1931,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Bank of England: Our history",
+          "url": "https://www.bankofengland.co.uk/about/history"
+        },
+        {
+          "name": "Bank of England: The Exchange Equalisation Account",
+          "url": "https://www.bankofengland.co.uk/quarterly-bulletin/1968/q4/the-exchange-equalisation-account---its-origins-and-development"
+        },
+        {
+          "name": "UK legislation: Gold Standard (Amendment) Act 1931",
+          "url": "https://www.legislation.gov.uk/ukpga/Geo5/21-22/46/enacted"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/broken.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "7277b44c25bd76a1ec984f51123ec3b0c087989b9a667a309e557f472c05370e"
+      },
+      "related": ["british-convertibility-1821"],
+      "tool": null
+    },
+    {
+      "id": "us-gold-reserve-act",
+      "period": "monetary",
+      "topic": "money",
+      "record": "historical",
+      "year": 1934,
+      "approximate": false,
+      "terms": ["troyOunce"],
+      "sources": [
+        {
+          "name": "Federal Reserve History: Roosevelt's gold program",
+          "url": "https://www.federalreservehistory.org/essays/roosevelts-gold-program"
+        },
+        {
+          "name": "Federal Reserve History: Gold Reserve Act of 1934",
+          "url": "https://www.federalreservehistory.org/essays/gold-reserve-act"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/vault.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "51704f417051f82b01b9abee62b68937cff3a6ee4f32d7b5cf1d424dd5d32403"
+      },
+      "related": ["bretton-woods", "gold-window-1971"],
+      "tool": null
+    },
+    {
+      "id": "bretton-woods",
+      "period": "monetary",
+      "topic": "money",
+      "record": "historical",
+      "year": 1944,
+      "approximate": false,
+      "terms": ["troyOunce"],
+      "sources": [
+        {
+          "name": "Federal Reserve History: Creation of the Bretton Woods system",
+          "url": "https://www.federalreservehistory.org/essays/bretton-woods-created"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/bretton-woods-final-act.avif",
+        "width": 1380,
+        "height": 948,
+        "sha256": "d9d251020801d630d9be8d0b7eca2efe831ca2a7e396fe894f6cd10aa498f896",
+        "source": "https://fraser.stlouisfed.org/files/docs/historical/eccles/036_17_0004.pdf#page=36",
+        "license": "Public domain, work of the United States government",
+        "credit": "United States Department of State, Publication 2187 (1944). Scan: FRASER, Federal Reserve Bank of St. Louis"
+      },
+      "related": ["gold-window-1971"],
+      "tool": "currency"
+    },
+    {
+      "id": "two-tier-gold-market",
+      "period": "monetary",
+      "topic": "markets",
+      "record": "historical",
+      "year": 1968,
+      "approximate": false,
+      "terms": ["officialReserve"],
+      "sources": [
+        {
+          "name": "Federal Reserve History: Nixon ends convertibility of US dollars to gold",
+          "url": "https://www.federalreservehistory.org/essays/gold-convertibility-ends"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/split.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "285261b62c99ec97407c640fad4d3169c70da7265f378ab34a3a7e8b52825b99"
+      },
+      "related": ["gold-window-1971"],
+      "tool": null
+    },
+    {
+      "id": "gold-window-1971",
+      "period": "monetary",
+      "topic": "money",
+      "record": "historical",
+      "year": 1971,
+      "approximate": false,
+      "terms": ["troyOunce", "officialReserve"],
+      "sources": [
+        {
+          "name": "Federal Reserve History: Nixon ends convertibility of US dollars to gold",
+          "url": "https://www.federalreservehistory.org/essays/gold-convertibility-ends"
+        }
+      ],
+      "image": {
+        "kind": "original",
+        "file": "/assets/gold-history/nixon-speech-page-10.avif",
+        "width": 1440,
+        "height": 1113,
+        "sha256": "a4103920b491db32d7dcc4fa226a2dc33f1aafd829cb5dccbce6a972d658c5bc",
+        "source": "https://catalog.archives.gov/id/567817968",
+        "license": "Unrestricted, US National Archives",
+        "credit": "Richard Nixon Presidential Library, US National Archives, NAID 567817968"
+      },
+      "related": ["bretton-woods"],
+      "tool": "currency"
+    },
+    {
+      "id": "central-bank-gold-agreement",
+      "period": "markets",
+      "topic": "reserves",
+      "record": "historical",
+      "year": 1999,
+      "approximate": false,
+      "terms": ["officialReserve"],
+      "sources": [
+        {
+          "name": "European Central Bank: Joint statement on gold (1999)",
+          "url": "https://www.ecb.europa.eu/press/pr/date/1999/html/pr990926.en.html"
+        },
+        {
+          "name": "European Central Bank: Formal gold agreement no longer necessary (2019)",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.pr190726_1~3eaf64db9d.en.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/agreement.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "2704c784b7fae6f32714d7c2eb47659d576d9f26ffe9fd0382a8ea07f8d47195"
+      },
+      "related": ["gold-agreement-ends"],
+      "tool": null
+    },
+    {
+      "id": "gold-trust-shares",
+      "period": "markets",
+      "topic": "markets",
+      "record": "historical",
+      "year": 2004,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "US SEC EDGAR: SPDR Gold Trust, annual report 2018",
+          "url": "https://www.sec.gov/Archives/edgar/data/1222333/000119312518335261/d635976d10k.htm"
+        },
+        {
+          "name": "US SEC EDGAR: SPDR Gold Trust, prospectus 2009",
+          "url": "https://www.sec.gov/Archives/edgar/data/1222333/000095012309004971/y01161sv3asr.htm"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/shares.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "267f0e438830955d2bb87f7679ff66186652af27b39f50ef5060ebeffd9bc579"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "london-electronic-benchmark",
+      "period": "markets",
+      "topic": "markets",
+      "record": "historical",
+      "year": 2015,
+      "approximate": false,
+      "terms": ["benchmark"],
+      "sources": [
+        {
+          "name": "LBMA: The new LBMA Gold Price launched on 20 March 2015",
+          "url": "https://www.lbma.org.uk/articles/the-new-lbma-gold-price-successfully-launched-on-20th-march-2015"
+        },
+        {
+          "name": "LBMA: Precious metal prices",
+          "url": "https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/auction.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "66dd5fb5548a2d546dd27e2323aeec2d80d979b889e690f934a6790020401422"
+      },
+      "related": ["shanghai-gold-benchmark"],
+      "tool": null
+    },
+    {
+      "id": "india-gold-schemes",
+      "period": "markets",
+      "topic": "markets",
+      "record": "historical",
+      "year": 2015,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Press Information Bureau, Government of India: Launch of three gold schemes",
+          "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=130260"
+        },
+        {
+          "name": "Press Information Bureau, Government of India: Announcement of the launch",
+          "url": "https://www.pib.gov.in/newsite/printrelease.aspx?lang=2&reg=3&relid=130202"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/forms.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "83b75358c68bf00fa39b495d09b00e728d518f10171aff4779ff6763d230b5e8"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "shanghai-gold-benchmark",
+      "period": "markets",
+      "topic": "markets",
+      "record": "historical",
+      "year": 2016,
+      "approximate": false,
+      "terms": ["benchmark"],
+      "sources": [
+        {
+          "name": "Shanghai Gold Exchange: News of the launch",
+          "url": "https://en.sge.com.cn/eng_news_News/537464"
+        },
+        {
+          "name": "Shanghai Gold Exchange: Announcement",
+          "url": "https://en.sge.com.cn/eng_news_Announcement/537284"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/currency.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "9c17a12c3aa883f8fae93d44d2b0bc5fa201b414985062052cb7075db3838de0"
+      },
+      "related": ["london-electronic-benchmark"],
+      "tool": null
+    },
+    {
+      "id": "gold-agreement-ends",
+      "period": "markets",
+      "topic": "reserves",
+      "record": "historical",
+      "year": 2019,
+      "approximate": false,
+      "terms": ["officialReserve"],
+      "sources": [
+        {
+          "name": "European Central Bank: Formal gold agreement no longer necessary (2019)",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.pr190726_1~3eaf64db9d.en.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/expire.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "b06cc6a1351b4fd670927b0f50a21ee4dd7f696409eaad96a3e0ffbf4b05db2e"
+      },
+      "related": ["central-bank-gold-agreement", "gold-reserves-report-2026"],
+      "tool": null
+    },
+    {
+      "id": "zimbabwe-zig",
+      "period": "today",
+      "topic": "money",
+      "record": "historical",
+      "year": 2024,
+      "approximate": false,
+      "terms": ["officialReserve"],
+      "sources": [
+        {
+          "name": "International Monetary Fund: Zimbabwe, country report 2024",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2024/303/article-A001-en.xml"
+        },
+        {
+          "name": "International Monetary Fund: Zimbabwe, technical assistance report 2025",
+          "url": "https://www.imf.org/-/media/Files/Publications/TAR/2025/English/tarea2025076-source-pdf.ashx#page=13"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/basket.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "8b9bf5317c074548f5055df044f8620aa24dd83cabcabed65daaa7b4c778d2ab"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "gold-in-things-2026",
+      "period": "today",
+      "topic": "industry",
+      "record": "report",
+      "year": 2026,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "US Geological Survey: Gold, Mineral Commodity Summaries 2026",
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf"
+        },
+        {
+          "name": "US Geological Survey: Gold statistics and information",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/gold-statistics-and-information"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/uses.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "945a0556f338cb5ff16684b0832b51c20df96539f31b717b00e90eab5eb7480d"
+      },
+      "related": [],
+      "tool": null
+    },
+    {
+      "id": "gold-reserves-report-2026",
+      "period": "today",
+      "topic": "reserves",
+      "record": "report",
+      "year": 2026,
+      "approximate": false,
+      "terms": ["officialReserve"],
+      "sources": [
+        {
+          "name": "European Central Bank: The international role of the euro, June 2026",
+          "url": "https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/gold-history/reserve.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "36bbce935dea263b796a6353a23917a43b9990bf6d8f077c408acc36ebe8809f"
+      },
+      "related": [],
+      "tool": null
+    }
+  ]
+}

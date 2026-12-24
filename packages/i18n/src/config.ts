@@ -29,6 +29,8 @@ export const SUPPORTED_NAMESPACES = [
   'btc-history-ui',
   'common',
   'faq',
+  // /learn/gold-history (docs #392): interface, glossary and the 22 stories
+  'gold-history',
   'landing-b2b',
   'landing-b2c',
   'landing-help',

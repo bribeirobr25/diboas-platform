@@ -8,7 +8,7 @@
 
 The platform supports **4 locales** — English (`en`, reference/source of truth), Brazilian Portuguese (`pt-BR`), Spanish (`es`), German (`de`) — with automatic browser-language detection and a reusable, config-driven translation system.
 
-- **Canonical namespace inventory** (currently **40 namespaces per locale**, measured 2026-12-15, after the three btc-history catalogues were added (plan P18) and, on 2026-11-20, the demo's `preDemo` (P13 PR-1) and Dream Mode's `dreamMode` and `preDream` (P13 PR-2) were removed, from `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts`) + the Phase-7 Q4 banned-term grep gate: **`packages/i18n/README.md`**.
+- **Canonical namespace inventory** (currently **41 namespaces per locale**, measured 2026-12-24, after `gold-history` was added for `/learn/gold-history`; before it the three btc-history catalogues were added (plan P18) and, on 2026-11-20, the demo's `preDemo` (P13 PR-1) and Dream Mode's `dreamMode` and `preDream` (P13 PR-2) were removed, from `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts`) + the Phase-7 Q4 banned-term grep gate: **`packages/i18n/README.md`**.
 - **Translation files:** `packages/i18n/translations/{en,pt-BR,es,de}/<namespace>.json` (+ `legal/` subdirectory).
 - **Parity enforcement:** `pnpm validate:translations` (`packages/i18n/scripts/validate-translations.js`) checks key parity across all 4 locales — required before any PR that touches copy.
 - **All new user-facing strings must be added to all 4 locales.** German text runs ~30% longer than English — verify components handle expansion.

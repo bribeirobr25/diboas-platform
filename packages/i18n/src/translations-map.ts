@@ -46,6 +46,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-btc-history-images" */ '../translations/en/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-en-gold-history" */ '../translations/en/gold-history.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-en-common" */ '../translations/en/common.json').then(
         resolveDefault
@@ -176,6 +180,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'btc-history-images': () =>
       import(
         /* webpackChunkName: "i18n-de-btc-history-images" */ '../translations/de/btc-history-images.json'
+      ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-de-gold-history" */ '../translations/de/gold-history.json'
       ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-de-common" */ '../translations/de/common.json').then(
@@ -308,6 +316,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-btc-history-images" */ '../translations/es/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-es-gold-history" */ '../translations/es/gold-history.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-es-common" */ '../translations/es/common.json').then(
         resolveDefault
@@ -438,6 +450,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'btc-history-images': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-btc-history-images" */ '../translations/pt-BR/btc-history-images.json'
+      ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-gold-history" */ '../translations/pt-BR/gold-history.json'
       ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-pt-BR-common" */ '../translations/pt-BR/common.json').then(

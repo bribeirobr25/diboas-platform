@@ -70,6 +70,12 @@
     "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.",
     "cta": "Explore the timeline"
   },
+  "goldHistory": {
+    "kicker": "Interactive timeline",
+    "title": "Gold: the story of a metal people value",
+    "body": "From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.",
+    "cta": "Explore the timeline"
+  },
   "redesign": {
     "conversations": {
       "title": "Everyday conversations",
