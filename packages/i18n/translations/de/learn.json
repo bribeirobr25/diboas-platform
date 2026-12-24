@@ -70,6 +70,12 @@
     "body": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme.",
     "cta": "Zeitleiste erkunden"
   },
+  "goldHistory": {
+    "kicker": "Interaktive Zeitleiste",
+    "title": "Gold: die Geschichte eines Metalls, dem Menschen Wert geben",
+    "body": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten: 22 kurze Geschichten über Gold, mit Quellen. Keine Kursprognosen oder Anlageempfehlungen.",
+    "cta": "Zeitleiste erkunden"
+  },
   "redesign": {
     "conversations": {
       "title": "Gespräche aus dem Alltag",

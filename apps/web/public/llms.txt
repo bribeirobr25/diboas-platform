@@ -20,6 +20,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [Money Tools](https://diboas.com/en/tools): Free calculators
 - [Learn](https://diboas.com/en/learn): The Real Talk series
 - [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
+- [Gold: the story of a metal people value](https://diboas.com/en/learn/gold-history): 22 short illustrated stories about gold, from ancient objects to today's reserves, with sources
 - [Help](https://diboas.com/en/help): FAQ and support
 - [Security](https://diboas.com/en/security): Security information
 

@@ -70,6 +70,12 @@
     "body": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido.",
     "cta": "Explorar a linha do tempo"
   },
+  "goldHistory": {
+    "kicker": "Linha do tempo interativa",
+    "title": "Ouro: a história de um metal valorizado pelas pessoas",
+    "body": "De uma joia ao dinheiro, às reservas e aos mercados: 22 histórias curtas sobre o ouro, com fontes. Sem previsões de preço nem recomendações de investimento.",
+    "cta": "Explorar a linha do tempo"
+  },
   "redesign": {
     "conversations": {
       "title": "Papos do dia a dia",

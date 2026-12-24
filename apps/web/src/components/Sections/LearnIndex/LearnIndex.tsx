@@ -8,6 +8,7 @@ import { LESSON_EVENTS } from '@/lib/learn';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
 import { BtcHistoryCard } from './BtcHistoryCard';
+import { GoldHistoryCard } from './GoldHistoryCard';
 import { LearnTools } from './LearnTools';
 import styles from './LearnIndex.module.css';
 
@@ -75,7 +76,10 @@ export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
             {t('redesign.history.title')}
           </h2>
           <p className={styles.sectionIntro}>{t('redesign.history.intro')}</p>
-          <BtcHistoryCard />
+          <div className={styles.stories}>
+            <BtcHistoryCard />
+            <GoldHistoryCard />
+          </div>
         </section>
       </SectionErrorBoundary>
 

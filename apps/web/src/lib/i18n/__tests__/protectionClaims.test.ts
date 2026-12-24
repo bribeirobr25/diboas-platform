@@ -142,6 +142,10 @@ const sha = (text: string) => createHash('sha256').update(text).digest('hex').sl
  * until it is read again — a new claim cannot hide inside a reviewed key (8th audit).
  */
 const REVIEWED: Record<string, { why: string; sha: string }> = {
+  'es:gold-history:page.intro': {
+    why: '"Descubre qué cambió" only resembles a claim: "discover what changed", no protection and no currency',
+    sha: 'f6d52d8624be021e',
+  },
   // btc-history (plan P18): each text below DENIES a protection claim or states a regulation; none asserts one.
   'en:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
     {

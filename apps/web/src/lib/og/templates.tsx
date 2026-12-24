@@ -47,7 +47,9 @@ export type OGPageType =
   // CMO iteration; one honest shared template beats seven defaults.
   | 'learn'
   // btc-history (plan P18, D-A11): /learn/bitcoin-history, "Bitcoin: The Human Story".
-  | 'learn-bitcoin-history';
+  | 'learn-bitcoin-history'
+  // /learn/gold-history (docs #392)
+  | 'learn-gold-history';
 
 interface OGTemplateConfig {
   title: string;
@@ -215,6 +217,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
   'learn-bitcoin-history': {
     title: 'Bitcoin: The Human Story',
     subtitle: 'An independent interactive story. No price predictions. No taking sides.',
+    badge: 'Learn',
+    theme: 'teal',
+  },
+  'learn-gold-history': {
+    title: 'Gold: the story of a metal people value',
+    subtitle: '22 short stories, with sources. No price predictions.',
     badge: 'Learn',
     theme: 'teal',
   },
@@ -386,5 +394,6 @@ export function isValidPageType(page: string): page is OGPageType {
     // fails loudly on this class of miss.
     'learn',
     'learn-bitcoin-history',
+    'learn-gold-history',
   ].includes(page);
 }

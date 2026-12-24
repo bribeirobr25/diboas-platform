@@ -177,6 +177,17 @@
 
 /* The Bitcoin timeline card: the talk cards' language (TalkArcDefault), kept separate because the
    talks stay seven. */
+.stories {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .stories {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .moreCard {
   width: 100%;
   display: flex;

@@ -33,6 +33,14 @@
       "screenCapture": "./pa11y-screenshots/learn-bitcoin-history-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/gold-history",
+      "screenCapture": "./pa11y-screenshots/learn-gold-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/gold-history",
+      "screenCapture": "./pa11y-screenshots/learn-gold-history-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

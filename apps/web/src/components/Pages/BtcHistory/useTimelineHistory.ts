@@ -22,7 +22,8 @@ const STEP_THROTTLE_MS = 250;
 const RETRY_MS = 1000;
 const CLOSE_FALLBACK_MS = 1000;
 
-export function useTimelineHistory(ids: readonly string[]) {
+/** `scrollPage` brings the timeline back into view after a load, Back, a close or an archive pick; pass a module constant. */
+export function useTimelineHistory(ids: readonly string[], scrollPage = scrollToHistory) {
   // The server renders the first record with nothing open; the fragment is applied after hydration (D-A10).
   const [selected, setSelected] = useState(ids[0]);
   const [overlay, setOverlay] = useState<Overlay | null>(null);
@@ -118,7 +119,7 @@ export function useTimelineHistory(ids: readonly string[]) {
     if (nav.current.closing) return;
     safeWrite(history, 'replaceState', null, fragmentFor(id, null));
     show(id, null);
-    requestAnimationFrame(scrollToHistory);
+    requestAnimationFrame(scrollPage);
   }
 
   /** Close without going Back. fromFallback: Back was requested but no popstate came; keep the newer story if it does. */
@@ -172,7 +173,7 @@ export function useTimelineHistory(ids: readonly string[]) {
     const scrollWhenReady = () => {
       const ready = document.fonts?.ready ?? Promise.resolve();
       ready.then(() => {
-        if (live) requestAnimationFrame(scrollToHistory);
+        if (live) requestAnimationFrame(scrollPage);
       });
     };
     const sync = () => {
@@ -213,7 +214,7 @@ export function useTimelineHistory(ids: readonly string[]) {
       window.removeEventListener('popstate', sync);
       window.removeEventListener('hashchange', sync);
     };
-  }, [ids]);
+  }, [ids, scrollPage]);
 
   return { selected, overlay, move, openOverlay, closeOverlay, nextInStory, pickFromArchive };
 }
