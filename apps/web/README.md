@@ -76,6 +76,7 @@ Learning surface:
 Money tools (11 calculators):
 
 - `/[locale]/tools` - Tools landing — purpose-grouped (Start / Grow / Protect / Target / Business)
+- `/[locale]/tools/resources/adelaide-money-workbook` - Free workbook (eight PDFs: to fill in or print, four languages)
 - `/[locale]/tools/money-jobs` - Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; suite entry point; email-gated plan)
 - `/[locale]/tools/compound-interest` - Compound interest calculator (currency-hedge for non-USD locales)
 - `/[locale]/tools/retirement` - Retirement planning

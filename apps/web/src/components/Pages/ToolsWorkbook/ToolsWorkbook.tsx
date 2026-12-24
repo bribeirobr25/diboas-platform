@@ -1,0 +1,95 @@
+/**
+ * The page of the free workbook (docs #427): what it is, and two ways to use it. Rendered on the server; the only
+ * browser code is the download link.
+ */
+import Image from 'next/image';
+import type { SupportedLocale } from '@diboas/i18n/server';
+import { LocaleLink } from '@/components/UI/LocaleLink';
+import { LucideIcon, ArrowLeft } from '@/components/UI/LucideIcon';
+import { ROUTES } from '@/config/routes';
+import { RESOURCE_VARIANTS, WORKBOOK } from '@/lib/tools-resources/registry';
+import { DownloadLink } from './DownloadLink';
+import styles from './ToolsWorkbook.module.css';
+
+interface ToolsWorkbookProps {
+  locale: SupportedLocale;
+  messages: Record<string, string>;
+}
+
+export function ToolsWorkbook({ locale, messages }: ToolsWorkbookProps) {
+  const t = (key: string) => messages[`tools-resources.workbook.${key}`];
+  const { cover, files } = WORKBOOK.editions[locale];
+  const [name, subtitle] = t('name').split(': ');
+  const [beforeLink, afterLink] = t('screenReader').split('{learn}');
+
+  return (
+    <article className={styles.page}>
+      <LocaleLink href={ROUTES.TOOLS} className={styles.back} prefetch={false}>
+        <LucideIcon icon={ArrowLeft} size="xs" /> {t('back')}
+      </LocaleLink>
+
+      <div className={styles.layout}>
+        <Image
+          src={cover}
+          alt={t('coverAlt')}
+          width={720}
+          height={1020}
+          sizes="(min-width: 768px) 320px, 104px"
+          priority
+          className={styles.cover}
+        />
+        <header className={styles.header}>
+          <p className={styles.kind}>{t('kind')}</p>
+          <h1 className={styles.title}>
+            {name}: <span className={styles.subtitle}>{subtitle}</span>
+          </h1>
+          <p className={styles.badge}>{t('badge')}</p>
+        </header>
+        <div className={styles.body}>
+          <section aria-labelledby="workbook-formats" className={styles.formats}>
+            <h2 id="workbook-formats" className={styles.heading}>
+              {t('choose')}
+            </h2>
+            <ul className={styles.options}>
+              {RESOURCE_VARIANTS.map((variant) => (
+                <li key={variant} className={styles.option}>
+                  <DownloadLink
+                    href={files[variant].href}
+                    label={t(`${variant}.action`)}
+                    resource={WORKBOOK.id}
+                    resourceLanguage={locale}
+                    variant={variant}
+                    describedBy={`workbook-${variant}-facts workbook-${variant}-help`}
+                    className={styles.download}
+                  />
+                  <p id={`workbook-${variant}-facts`} className={styles.facts}>
+                    PDF · {Math.round(files[variant].bytes / 1000)} KB · {t('language')}
+                  </p>
+                  <p id={`workbook-${variant}-help`} className={styles.help}>
+                    {t(`${variant}.help`)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.inApp}>{t('inApp')}</p>
+          </section>
+          {/* After the buttons, so that a short phone screen shows the first one above the cookie bar. */}
+          <p className={styles.about}>{t('about')}</p>
+          <div className={styles.notes}>
+            <p>
+              {t('free')} {t('personalUse')}
+            </p>
+            <p>
+              {beforeLink}
+              <LocaleLink href={ROUTES.LEARN} prefetch={false}>
+                {messages['common.navigation.landing.learn']}
+              </LocaleLink>
+              {afterLink}
+            </p>
+            <p>{t('education')}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

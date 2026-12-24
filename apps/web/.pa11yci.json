@@ -77,6 +77,22 @@
       "screenCapture": "./pa11y-screenshots/tools.png"
     },
     {
+      "url": "http://localhost:3000/en/tools?view=calculators",
+      "screenCapture": "./pa11y-screenshots/tools-calculators.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools?view=resources",
+      "screenCapture": "./pa11y-screenshots/tools-resources-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/tools/resources/adelaide-money-workbook",
+      "screenCapture": "./pa11y-screenshots/tools-workbook.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/resources/adelaide-money-workbook",
+      "screenCapture": "./pa11y-screenshots/tools-workbook-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools/money-jobs",
       "screenCapture": "./pa11y-screenshots/tools-money-jobs.png"
     },

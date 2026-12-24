@@ -47,6 +47,7 @@ import {
   Search,
   BookOpen,
   Link,
+  Download,
   type LucideIcon as LucideIconType,
 } from 'lucide-react';
 
@@ -102,6 +103,8 @@ export {
   Search,
   BookOpen,
   Link,
+  // The workbook's download buttons (docs #427)
+  Download,
 };
 
 export type { LucideIconType };

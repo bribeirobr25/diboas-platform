@@ -116,6 +116,7 @@ apps/web/src/app/
                            #   (tool #11, "start" section); then compound-interest, retirement,
                            #   goal-savings, emergency-fund, time-to-target, asset-history,
                            #   inflation-impact, currency-depreciation, card-fees, idle-cash
+        resources/adelaide-money-workbook/  # free workbook, eight PDFs in public/assets/downloads (docs #427)
         money-jobs/        #   Money Jobs — give every part of a monthly amount a job (B2C
                            #   split + B2B runway; email-gated plan; ?for=business opens B2B)
   api/                     # API routes
@@ -322,7 +323,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **42 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), and `gold-history`.
+- **43 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), and `gold-history`.
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 
@@ -550,10 +551,11 @@ PR. **The merge is the founder's, with these exceptions.** (1) **Dependabot's PR
 which Claude reviews, impact-analyses and tests, then merges itself when safe, or fixes or closes
 (checklist: `docs/decisions/DR-2026-11-11-dependabot-merge-delegated.md`); a fix that goes beyond
 Dependabot's own change is Claude's PR, and so is a Dependabot PR carrying any non-Dependabot commit
-(PR-RECORD then requires the record). (2) **Two lane delegations**, each limited to the work its record
+(PR-RECORD then requires the record). (2) **Three delegations**, each limited to the work its record
 lists and ending when that work is done: the webapp lane's queue
 (`docs/decisions/DR-2026-11-20-lane-1-9-merge-delegation.md`) and the market lane's pending work
-(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`). Claude merges such a PR only after the
+(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`), and the founder's Learn and Money Tools list
+(`docs/decisions/DR-2026-12-24-learn-lane-build-and-publish-go.md`). Claude merges such a PR only after the
 founder's process and that record's pre-merge checks, with fresh green CI. Production data writes,
 account or dashboard settings, new vendors or keys, Legal, Brand or Product questions with no ruling, and
 I-2 and I-8/Real stay the founder's in every case, with one named exception for production data: the

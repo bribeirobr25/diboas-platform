@@ -1460,6 +1460,21 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - Story reading is not measured, as on the gold and Bitcoin pages.
 - Gates STORY-INVARIANTS-1 and STORY-JOURNEY-1.
 
+## Money Tools: free workbook and the index's three views (docs #427, 2026-12-24 — do not regress)
+
+- **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per language, the two PDFs with size and
+  SHA-256, the cover and the share picture. A new edition replaces files and registry together, with the new approved
+  list in `WORKBOOK-1`. The names are public addresses people have saved: never rename or remove one.
+- **The registry and the `tools-resources` texts stay on the server.** The only browser code of its own is
+  `DownloadLink.tsx`. After an approved change of text or picture, update that language's value in `REVIEWED` (`WORKBOOK-1`).
+- **`/tools` has three views as links:** Overview (no value), `?view=calculators`, `?view=resources`. Unknown values show the
+  Overview. `?for=business` belongs to the calculators and always wins, because it is linked from outside. All views
+  share the canonical address `/tools`; the workbook has its own page and is the one to share.
+- **The workbook is not a calculator:** never a `ToolKey`, never in the "11 calculators" count.
+- **No `Content-Disposition: attachment`:** the link carries `download`; a browser inside another app, which often cannot
+  save files, can then still show the PDF.
+- Guards: `WORKBOOK-1`, `WORKBOOK-JOURNEY-1`; the event's consent in `tests/e2e/withdrawal/`.
+
 ## btc-history on diBoaS (`/learn/bitcoin-history`, plan P18, 2026-12-15 — do not regress)
 
 "Bitcoin: The Human Story" is btc-history's interactive timeline, ported into the web app. btc-history stays the
