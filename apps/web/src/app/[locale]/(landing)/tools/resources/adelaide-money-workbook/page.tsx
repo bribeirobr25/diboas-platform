@@ -29,7 +29,7 @@ export default async function WorkbookPage({ params }: LocalePageProps) {
 
   // Only the footer's texts go to the browser; the page's own are rendered here.
   const [messages, footerMessages] = await Promise.all([
-    loadPageNamespaces(locale, ['tools-resources', 'tools-shared', 'learn']),
+    loadPageNamespaces(locale, ['tools-resources', 'tools-shared', 'learn', 'common']),
     loadPageNamespaces(locale, ['landing-b2c']),
   ]);
   const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(

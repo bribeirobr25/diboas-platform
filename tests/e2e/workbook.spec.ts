@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { inflateSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
 import { settled } from './helpers/settled';
@@ -71,6 +72,20 @@ const open = async (page: Page, url: string) => {
   await settled(page);
   await expect(page.locator('article h1')).toBeVisible();
   return response;
+};
+/** The PDF's own text, its compressed parts opened. */
+const pdfText = (pdf: Buffer) => {
+  const raw = pdf.toString('latin1');
+  const parts = [raw];
+  for (const m of raw.matchAll(/stream\r?\n/g)) {
+    try {
+      const end = raw.indexOf('endstream', m.index);
+      parts.push(inflateSync(pdf.subarray(m.index + m[0].length, end)).toString('latin1'));
+    } catch {
+      // not a compressed part
+    }
+  }
+  return parts.join('\n');
 };
 const views = (page: Page, locale: string) =>
   page.getByRole('navigation', { name: read(locale, 'tools-resources').views.name });
@@ -157,19 +172,25 @@ for (const locale of LOCALES) {
   });
 }
 
-test('should show the first download button on a phone without scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 812 });
+test('should show the first download button above the open cookie bar on a short phone screen', async ({
+  page,
+}) => {
+  // The height a page gets inside Instagram; the bar is measured open, as a first-time visitor meets it.
+  await page.setViewportSize({ width: 390, height: 660 });
   for (const locale of LOCALES) {
     await open(page, `/${locale}${PAGE}`);
-    const link = page.locator('a[download]').first();
-    const box = await link.boundingBox();
-    expect(box!.y + box!.height, locale).toBeLessThan(620); // the open cookie bar begins below
+    const bar = page.getByRole('dialog');
+    await expect(bar).toBeVisible();
+    await expect
+      .poll(async () => {
+        const link = (await page.locator('a[download]').first().boundingBox())!;
+        return (await bar.boundingBox())!.y - (link.y + link.height);
+      }, locale)
+      .toBeGreaterThanOrEqual(0);
   }
 });
 
-test('should switch the three views by link, back and forward, and keep them in another language', async ({
-  page,
-}) => {
+test('should switch the three views by link, back and forward', async ({ page }) => {
   const t = read('en', 'tools-resources');
   const current = () => views(page, 'en').locator('[aria-current="page"]');
   const workbook = page.getByRole('link', { name: t.workbook.open });
@@ -223,6 +244,44 @@ test('should keep the old business link, and treat an unknown view as the overvi
   await expect(views(page, 'en').locator('[aria-current="page"]')).toHaveText(t.views.overview);
 });
 
+test('should keep the view, and the business filter, when the reader changes the language', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const query of ['view=calculators', 'view=resources', 'for=business']) {
+    await open(page, `/en/tools?${query}`);
+    await page
+      .getByRole('button', { name: read('en', 'common').accessibility.toggleLanguage })
+      .first() // the header's; the footer has one too
+      .click();
+    await page.getByRole('menuitem', { name: 'Deutsch' }).click();
+    await expect(page).toHaveURL(new RegExp(`/de/tools\\?${query}$`));
+    const { calculators, materials } = read('de', 'tools-resources').views;
+    await expect(views(page, 'de').locator('[aria-current="page"]')).toHaveText(
+      query === 'view=resources' ? materials : calculators
+    );
+  }
+});
+
+test('should keep the file list and the texts of the workbook out of the scripts', async ({
+  page,
+}) => {
+  const scripts: string[] = [];
+  page.on('response', async (res) => {
+    if (res.request().resourceType() === 'script') scripts.push(await res.text().catch(() => ''));
+  });
+  const { workbook } = read('en', 'tools-resources');
+  for (const url of [`/en${PAGE}`, '/en/tools']) {
+    scripts.length = 0;
+    await open(page, url);
+    await page.waitForLoadState('networkidle');
+    const code = scripts.join('\n');
+    expect(code.length).toBeGreaterThan(100_000);
+    for (const text of [FILES.en[0][1], FILES.en[0][0], workbook.about, workbook.education])
+      expect(code.includes(text), `${url}: ${text}`).toBe(false);
+  }
+});
+
 test('should pass the accessibility check on the page and the three views', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const url of [
@@ -240,6 +299,26 @@ test('should pass the accessibility check on the page and the three views', asyn
     expect(
       violations.map((v) => `${url} ${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)
     ).toEqual([]);
+  }
+});
+
+test('should find every page the files link to, because saved and printed copies cannot be corrected', async ({
+  request,
+}) => {
+  for (const locale of LOCALES) {
+    const links = new Set<string>();
+    for (const [name] of FILES[locale]) {
+      const pdf = await (
+        await request.get(`/assets/downloads/adelaide-money-workbook/${locale}/${name}`)
+      ).body();
+      for (const [, uri] of pdfText(pdf).matchAll(/\/URI\s*\((https:\/\/diboas\.com[^)]*)\)/g))
+        links.add(new URL(uri).pathname);
+    }
+    expect(links.size, locale).toBe(11);
+    for (const link of links) {
+      expect(link.startsWith(`/${locale}/`), link).toBe(true);
+      expect((await request.get(link)).status(), link).toBe(200);
+    }
   }
 });
 

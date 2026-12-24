@@ -19,6 +19,7 @@ interface ToolsWorkbookProps {
 export function ToolsWorkbook({ locale, messages }: ToolsWorkbookProps) {
   const t = (key: string) => messages[`tools-resources.workbook.${key}`];
   const { cover, files } = WORKBOOK.editions[locale];
+  const [name, subtitle] = t('name').split(': ');
   const [beforeLink, afterLink] = t('screenReader').split('{learn}');
 
   return (
@@ -39,11 +40,12 @@ export function ToolsWorkbook({ locale, messages }: ToolsWorkbookProps) {
         />
         <header className={styles.header}>
           <p className={styles.kind}>{t('kind')}</p>
-          <h1 className={styles.title}>{t('name')}</h1>
+          <h1 className={styles.title}>
+            {name}: <span className={styles.subtitle}>{subtitle}</span>
+          </h1>
           <p className={styles.badge}>{t('badge')}</p>
         </header>
         <div className={styles.body}>
-          <p className={styles.about}>{t('about')}</p>
           <section aria-labelledby="workbook-formats" className={styles.formats}>
             <h2 id="workbook-formats" className={styles.heading}>
               {t('choose')}
@@ -71,6 +73,8 @@ export function ToolsWorkbook({ locale, messages }: ToolsWorkbookProps) {
             </ul>
             <p className={styles.inApp}>{t('inApp')}</p>
           </section>
+          {/* After the buttons, so that a short phone screen shows the first one above the cookie bar. */}
+          <p className={styles.about}>{t('about')}</p>
           <div className={styles.notes}>
             <p>
               {t('free')} {t('personalUse')}
@@ -78,7 +82,7 @@ export function ToolsWorkbook({ locale, messages }: ToolsWorkbookProps) {
             <p>
               {beforeLink}
               <LocaleLink href={ROUTES.LEARN} prefetch={false}>
-                {messages['learn.nav.label']}
+                {messages['common.navigation.landing.learn']}
               </LocaleLink>
               {afterLink}
             </p>

@@ -184,7 +184,8 @@ const nextConfig = {
           },
         ],
       },
-      // Free material people download (docs #427): a corrected file reaches them within an hour, and search shows the
+      // Free material people download (docs #427): a corrected PDF or share picture reaches them within an hour (the
+      // cover on a page goes through the image optimiser, with its own hours), and search shows the
       // page, not the PDF. Stands after `/assets/(.*)`: the last matching rule wins. WORKBOOK-JOURNEY-1 reads both.
       {
         source: '/assets/downloads/(.*)',

@@ -478,7 +478,11 @@ Defined in `apps/web/src/lib/tools-resources/events.ts`; sent by the workbook's 
 | --------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
 | `tools_resource_download_clicked` | a download button on `/tools/resources/adelaide-money-workbook` is pressed | `resource`, `resource_language`, `variant` |
 
-A press, not a finished download, and only of readers who accepted analytics: never report it as the number of downloads. `resource_language` is the file's; the service writes the browser's own under `language`. Nothing a reader writes in a file is ever sent. Ops step (founder): register the three parameters as GA4 event-scoped custom dimensions, or GA4 reports will not show them.
+A press, not a finished download, and only of readers who accepted analytics: never report it as the number of downloads. `resource_language` is the file's; the service writes the browser's own under `language`. Nothing a reader writes in a file is ever sent.
+
+**Section views on `/tools`:** `section_viewed` lists the page's sections once, shortly after load. A reader who changes the view (`?view=`) does not reload the page, so sections that appear later are not counted. `tool_cards` and `tool_resources` are therefore lower bounds; do not compare `tool_cards` with the time before 2026-12-24.
+
+Ops step (founder): register the three parameters as GA4 event-scoped custom dimensions, or GA4 reports will not show them.
 
 ### Sending on page hide (2026-11-11)
 

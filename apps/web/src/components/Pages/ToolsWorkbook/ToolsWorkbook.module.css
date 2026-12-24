@@ -2,11 +2,11 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: var(--spacing-md) var(--spacing-md) var(--spacing-4xl);
+  padding: 0 var(--spacing-md) var(--spacing-4xl);
   overflow-wrap: break-word;
 }
 
@@ -31,7 +31,7 @@
   grid-template-areas:
     'cover header'
     'body body';
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm) var(--spacing-md);
   align-items: start;
 }
 
@@ -102,7 +102,7 @@
 .formats {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 
 .options {
@@ -117,7 +117,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm);
   border: 1px solid var(--color-slate-200);
   border-radius: var(--radius-xl);
   background: var(--color-white);
@@ -187,9 +187,35 @@
   text-underline-offset: 3px;
 }
 
+/* Narrow phones, and a wide screen at 400% zoom: the Spanish title would break inside a word, and a longer title would
+   push the first button under the cookie bar. */
+@media (max-width: 389px) {
+  .title {
+    font-size: var(--font-size-xl);
+  }
+}
+
 @media (min-width: 768px) {
   .page {
+    gap: var(--spacing-md);
     padding-top: var(--spacing-3xl);
+  }
+
+  .formats {
+    gap: var(--spacing-md);
+  }
+
+  /* The second half of the title moves to the next line whole. */
+  .subtitle {
+    display: inline-block;
+  }
+
+  .about {
+    order: -1;
+  }
+
+  .option {
+    padding: var(--spacing-md);
   }
 
   .layout {
