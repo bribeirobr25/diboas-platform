@@ -236,8 +236,54 @@ describe('the published files', () => {
   });
 
   it('should not publish internal notes', () => {
-    const notes = /docs #\d|internal review|notForProduction|diboas-docs|\/Users\/|\bPoC\b/;
-    expect(notes.test(page)).toBe(false);
-    expect(program.split('\n').filter((line) => notes.test(line)).length).toBe(0);
+    const words =
+      /\b(?:docs|PR|issue|see|review) #\d|internal review|notForProduction|diboas-(?:docs|media|platform)|\/Users\/|\/private\/(?:tmp|var)|\bPoC\b|founder|\bP2\d\b|\bDR-20\d\d|\bauditor|\bClaude\b|\bstep\d\.mjs/i;
+    // Register numbers look like exchange rates, so these are read outside the data lines only.
+    const numbers =
+      /(?<![\d.])5\.\d{3,4}(?![\d%])|\b[CFU]-\d\d\b|#\d{3,4}\b(?![0-9a-f]*[;,"'}) ])|\bTODO\b|\bFIXME\b/;
+    const found = (text: string) =>
+      text
+        .split('\n')
+        .filter((line) => words.test(line) || (line.length < 50_000 && numbers.test(line)));
+    for (const note of ['from P26', 'founder said', 'docs #1', 'register 5.902', 'finding F-03']) {
+      expect(found(`/* ${note} */`), note).toHaveLength(1);
+    }
+    expect(found(page)).toEqual([]);
+    expect(found(program)).toEqual([]);
+  });
+});
+
+/** A sentence of the program: `Portuguese|English|Spanish|German`, as `t()` reads it. */
+describe('what the texts may say', () => {
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+  const sentences = [...code.matchAll(/\bt\('((?:[^'\\]|\\.)*\|(?:[^'\\]|\\.)*)'\)/g)].map((m) =>
+    m[1].split('|')
+  );
+
+  it('should have every sentence in the four languages', () => {
+    expect(sentences.length).toBeGreaterThan(500);
+    expect(sentences.filter((s) => s.length !== 4 || s.some((x) => x === ''))).toEqual([]);
+  });
+
+  it('should call a stablecoin or price-only result a price change, never a return', () => {
+    const rule = /const priceOnly21=\(x,w=period\(\)\)=>([^\n]+?),?\n/.exec(code)?.[1] ?? '';
+    const priceOnly = runInNewContext(
+      `(x, w) => { const inf192 = (y) => y.info, methodGroup18 = (y) => y.method; return ${rule} }`
+    ) as (x: { info?: { y: string }; method: string }) => boolean;
+    expect(priceOnly({ info: { y: 'stable' }, method: 'cash_distributions' })).toBe(true);
+    expect(priceOnly({ method: 'price · BRL · 2025' })).toBe(true);
+    expect(priceOnly({ method: 'cash_distributions · BRL · 2025' })).toBe(false);
+    // Each figure's label is chosen by that rule: price change first, return second.
+    const pairs = [
+      ...code.matchAll(/price\?t\('[^'|]*\|([^'|]*)[^']*'\):t\('[^'|]*\|([^'|]*)\|/g),
+    ].map((m) => [m[1], m[2]]);
+    expect(pairs).toEqual([
+      ['Historical price change', 'Historical return'],
+      ['Price change in display currency', 'Return in display currency'],
+      ['Price change in original currency', 'Return in original currency'],
+    ]);
   });
 });
