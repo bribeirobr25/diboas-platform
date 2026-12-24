@@ -25,6 +25,22 @@ const HEADER = 80;
 const top = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
 
+/** One page copy, held: arriving from another page briefly renders the body twice (register 5.1124). */
+const settled = (page: Page) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          for (let i = 0; i < 6; i += 1) {
+            if (document.querySelectorAll('article h1').length !== 1) return false;
+            await new Promise((resolve) => setTimeout(resolve, 80));
+          }
+          return true;
+        }),
+      { timeout: 15_000 }
+    )
+    .toBe(true);
+
 test.describe('When countries change their money', () => {
   test('should lead by keyboard from a number to its source and back to the same paragraph', async ({
     page,
@@ -35,6 +51,7 @@ test.describe('When countries change their money', () => {
     ]) {
       await page.setViewportSize({ width, height });
       await page.goto(`/en${REFORMS}`);
+      await settled(page);
       const number = page.getByRole('link', { name: 'Source 6', exact: true });
       await number.focus();
       await page.keyboard.press('Enter');
@@ -58,21 +75,25 @@ test.describe('When countries change their money', () => {
       ['A separate story', 'gold-window-1971'],
     ]) {
       await page.goto(`/en${REFORMS}`);
+      await settled(page);
       await page.getByRole('link', { name }).click();
       await expect(page.locator('[role="dialog"][aria-modal="true"]')).toContainText(
         gold[id].title
       );
     }
     await page.goto(`/en${REFORMS}`);
+    await settled(page);
     await page.getByRole('link', { name: 'inflation impact calculator' }).click();
     await expect(page).toHaveURL(/\/en\/tools\/inflation-impact$/);
     await page.goto(`/en${REFORMS}`);
+    await settled(page);
     await page.getByRole('link', { name: 'Back to Learn' }).last().click();
     await expect(page).toHaveURL(/\/en\/learn$/);
   });
 
   test('should open the explanation by keyboard', async ({ page }) => {
     await page.goto(`/en${REFORMS}`);
+    await settled(page);
     const text = page.getByText('devaluation changes its value relative to another currency');
     await expect(text).toBeHidden();
     await page.locator('summary').focus();
@@ -87,9 +108,14 @@ for (const locale of LOCALES) {
   }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('console', (m) => {
+      // All tests share one address, so late in a full run the consent request can meet its per-address limit.
+      if (/429/.test(m.text()) && m.location().url.endsWith('/api/consent')) return;
+      if (m.type() === 'error') errors.push(m.text());
+    });
     await page.setViewportSize({ width: 320, height: 700 });
     const res = await page.goto(`/${locale}${REFORMS}`, { waitUntil: 'networkidle' });
+    await settled(page);
     expect(res?.status()).toBe(200);
     expect((await res!.request().sizes()).responseBodySize).toBeLessThanOrEqual(
       HTML_BUDGET[REFORMS]
