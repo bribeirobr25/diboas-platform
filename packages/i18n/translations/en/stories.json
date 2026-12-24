@@ -1,0 +1,112 @@
+{
+  "ui": {
+    "back": "Back to Learn",
+    "sources": "Sources",
+    "sourcesNote": "The numbers in the text lead here. The links open the original pages.",
+    "sourceName": "Source {n}",
+    "backToText": "Back to the text, source {n}",
+    "languages": {
+      "en": "in English",
+      "pt": "in Portuguese",
+      "es": "in Spanish"
+    }
+  },
+  "monetary-reforms": {
+    "title": "When countries change their money",
+    "description": "Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.",
+    "category": "Money and purchasing power",
+    "format": "Story · 5 min read",
+    "subtitle": "Brazil, Argentina and Zimbabwe show us three very different ways money can change, and why that matters when we make plans.",
+    "sections": {
+      "opening": {
+        "title": "What changes when money changes?",
+        "body": [
+          "Imagine saving for a family trip. You count up the money you've put aside, only to find that the price of the trip has changed. Or imagine the money is still showing in your account, but you can't withdraw as much as you planned. The number on the screen is only part of the story.",
+          "Countries sometimes change their currency or the rules around it. The reasons and results aren't all the same. Let's look at three real examples."
+        ]
+      },
+      "brazil": {
+        "title": "Brazil · A new way to read prices (1994)",
+        "body": [
+          "Before the real, Brazilian prices could rise so quickly that families hurried to shop before another increase. It was hard to know how much money to put aside for something next month, let alone next year. [tv-camara]",
+          "In 1994, Brazil tried something different. Alongside the money people paid with, it introduced a way to express prices called the URV. Think of it as a ruler for measuring prices. Its value in the old currency, the cruzeiro real, was updated daily. People gradually got used to measuring prices with the new ruler, while still paying with the old money.",
+          "On 1 July 1994, one URV became one real. At the changeover, 2,750 cruzeiros reais became R$1. The wider economic plan helped bring inflation down considerably. That made everyday price comparisons and planning easier. It didn't mean prices would never rise again. Nor was changing banknotes, on its own, what made the plan work. [real-plan]"
+        ]
+      },
+      "argentina": {
+        "title": "Argentina · When the rules for money and savings change (2001–02)",
+        "body": [
+          "For about a decade, Argentina had a rule linking one peso to one US dollar. After years of economic difficulty, many people tried to take money out of their banks. In December 2001, the government restricted cash withdrawals, a measure known as the *corralito*. Many electronic domestic payments could continue, but access to cash changed.",
+          "In January 2002, the fixed relationship was abandoned. In February, emergency rules converted many dollar-denominated bank deposits and debts into pesos, using different conversion rates. The peso lost much of its value against the dollar. People faced a severe recession and disruptions to their plans.",
+          "Think of a family whose savings were set aside for something priced in dollars. Even with a balance on their statement, the amount they could access, its currency and what it could buy were now different questions. Treatment varied by account, contract and later rules; not everyone experienced the same loss. Argentina did not simply replace its banknotes. [cash-limits,exchange-law,conversion,argentina-review]"
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbabwe · A new currency and a question of trust (2024)",
+        "body": [
+          "On 5 April 2024, Zimbabwe introduced a new currency called Zimbabwe Gold, or ZiG. The central bank described it as supported by gold and foreign-currency reserves. Existing local-currency balances were converted; other currencies, including the US dollar, continued to circulate under the multicurrency system. [zig-launch]",
+          "The new name and reserve arrangements were meant to rebuild confidence. But at the end of September 2024 the ZiG lost about 43% of its value against the dollar almost overnight. The central bank responded by raising interest rates and tightening its rules for banks. A year later, the International Monetary Fund (IMF) reported that the exchange rate had largely stabilised. [zig-rate,zig-imf] This is a useful reminder: a currency's stated backing is not a promise that its exchange rate or purchasing power will stay fixed. Our gold timeline also tells <zig>the story of the ZiG</zig>."
+        ]
+      },
+      "abroad": {
+        "title": "Why look beyond our own country?",
+        "body": [
+          "In 1971, the United States stopped allowing foreign official holders to exchange dollars for gold at the official rate. It was a change in international monetary rules, not an overnight cancellation of people's dollar notes. <gold1971>A separate story</gold1971> explains that event in more detail. [gold-window]",
+          "Now for a hypothetical question, not a prediction: what if the dollar's international role were to change substantially one day? Many businesses use dollars to price goods, borrow and pay suppliers, even outside the United States. A change could affect exchange rates, financing and prices in other countries, but the direction and size would depend on the change and local conditions. It would not automatically make cash worthless or erase debts in foreign currencies. There is no claim here that such a change is announced or coming. [dollar-role,dollar-funding]"
+        ]
+      },
+      "plans": {
+        "title": "And what does all this have to do with our plans?",
+        "body": [
+          "Three different stories, three questions worth understanding. What currency is the amount expressed in? What can that amount buy? And can the person actually use the money when they need it?",
+          "A balance tells us how much money is recorded. Prices tell us how far it goes. Access tells us whether it's available for our plans. They are related, but they are not the same thing."
+        ]
+      }
+    },
+    "figures": {
+      "three-changes": {
+        "title": "Three different changes",
+        "items": [
+          {
+            "when": "1994",
+            "where": "Brazil",
+            "what": "Prices measured differently; new currency"
+          },
+          {
+            "when": "2001–02",
+            "where": "Argentina",
+            "what": "Fixed exchange rule ends; access restrictions and conversion"
+          },
+          {
+            "when": "2024",
+            "where": "Zimbabwe",
+            "what": "New currency; sharp fall in value within months"
+          }
+        ],
+        "caption": "Historical examples, not a ranking."
+      }
+    },
+    "nextStep": {
+      "title": "Want to explore this with an example?",
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation."
+    },
+    "details": {
+      "title": "What is a financial reset?",
+      "body": "Here, it means a substantial change in currency or monetary arrangements, not a formal single event or a prediction. A currency replacement changes the unit used; devaluation changes its value relative to another currency; access restrictions change when or how a balance can be used. They may occur separately or together."
+    },
+    "sources": {
+      "tv-camara": "Brazil's lower house of Congress (TV Câmara): life with fast-rising prices",
+      "real-plan": "Brazil's central bank: Real Plan",
+      "cash-limits": "Argentina: withdrawal rules (Decree 1570/2001)",
+      "exchange-law": "Argentina: exchange rule reform (Law 25.561)",
+      "conversion": "Argentina: bank conversion rules (Decree 214/2002)",
+      "argentina-review": "IMF evaluation office: the crisis in Argentina",
+      "zig-launch": "Zimbabwe's central bank: new currency announcement",
+      "zig-rate": "Zimbabwe's central bank: annual report 2024, with the exchange rate (page 30)",
+      "zig-imf": "IMF: review of Zimbabwe, 2025",
+      "gold-window": "Federal Reserve History: gold convertibility ends, 1971",
+      "dollar-role": "US Federal Reserve: why dollars are used globally",
+      "dollar-funding": "Bank for International Settlements: dollar borrowing across borders"
+    }
+  }
+}

@@ -145,5 +145,13 @@
       "optimisticTooltip": "Taxa ilustrativa constante; não é previsão nem limite máximo do rendimento.",
       "referenceNote": "A moeda da calculadora segue o idioma escolhido. Ela não consulta a taxa nem a moeda da sua própria conta."
     }
+  },
+  "stories": {
+    "monetary-reforms": {
+      "kicker": "História · 5 min de leitura",
+      "title": "Quando os países mudam o dinheiro",
+      "body": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões.",
+      "cta": "Ler a história"
+    }
   }
 }

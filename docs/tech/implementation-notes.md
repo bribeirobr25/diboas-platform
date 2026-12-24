@@ -1431,6 +1431,22 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   `#story-gold-window-1971`. Story ids are public addresses: never rename one.
 - Gates GOLD-INVARIANTS-1 and GOLD-JOURNEY-1.
 
+## Learn stories (`/learn/monetary-reforms` and the stories after it, 2026-12-24 — do not regress)
+
+One article page for every written Learn story: data in `apps/web/src/lib/stories/registry.ts` (blocks in order, named
+links, sources), texts in the one `stories` namespace, page in `components/Pages/StoryArticle`.
+
+- **Rendered on the server.** The article's texts reach the browser once, as HTML. Never pass the `stories` catalogue to
+  `PageI18nProvider`, and never import the registry from a client component: the Learn page reads `lib/stories/cards.ts`.
+- **One namespace for all stories.** Each namespace costs four browser files, and the file budget has few left. It is not
+  named `learn-…`: that prefix is the talks' family in several checks.
+- **Text marks:** `*emphasis*`, `<name>link</name>`, `[source,source]`. They become parts, never HTML. Sources are named
+  in the text; the number the reader sees is the position in the registry.
+- **A changed text fails `storyContent.test.ts`** until it has been read again and its hash updated in `approved.ts`.
+- **1944 and 1971 are told only in the gold timeline;** stories link to them.
+- Story reading is not measured, as on the gold and Bitcoin pages.
+- Gates STORY-INVARIANTS-1 and STORY-JOURNEY-1.
+
 ## btc-history on diBoaS (`/learn/bitcoin-history`, plan P18, 2026-12-15 — do not regress)
 
 "Bitcoin: The Human Story" is btc-history's interactive timeline, ported into the web app. btc-history stays the

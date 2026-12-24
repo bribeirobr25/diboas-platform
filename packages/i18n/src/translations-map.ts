@@ -50,6 +50,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-gold-history" */ '../translations/en/gold-history.json'
       ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-en-stories" */ '../translations/en/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-en-common" */ '../translations/en/common.json').then(
         resolveDefault
@@ -185,6 +189,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-de-gold-history" */ '../translations/de/gold-history.json'
       ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-de-stories" */ '../translations/de/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-de-common" */ '../translations/de/common.json').then(
         resolveDefault
@@ -320,6 +328,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-gold-history" */ '../translations/es/gold-history.json'
       ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-es-stories" */ '../translations/es/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-es-common" */ '../translations/es/common.json').then(
         resolveDefault
@@ -454,6 +466,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'gold-history': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-gold-history" */ '../translations/pt-BR/gold-history.json'
+      ).then(resolveDefault),
+    stories: () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-stories" */ '../translations/pt-BR/stories.json'
       ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-pt-BR-common" */ '../translations/pt-BR/common.json').then(

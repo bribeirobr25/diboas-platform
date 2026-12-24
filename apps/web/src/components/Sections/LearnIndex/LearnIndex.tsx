@@ -10,6 +10,7 @@ import { TalkArcFactory } from '@/components/Sections/TalkArc';
 import { BtcHistoryCard } from './BtcHistoryCard';
 import { GoldHistoryCard } from './GoldHistoryCard';
 import { LearnTools } from './LearnTools';
+import { StoryCards } from './StoryCards';
 import styles from './LearnIndex.module.css';
 
 interface LearnIndexProps {
@@ -79,6 +80,7 @@ export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
           <div className={styles.stories}>
             <BtcHistoryCard />
             <GoldHistoryCard />
+            <StoryCards />
           </div>
         </section>
       </SectionErrorBoundary>

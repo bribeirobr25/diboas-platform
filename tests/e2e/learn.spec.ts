@@ -78,6 +78,11 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
       'Gold: the story of a metal people value'
     );
 
+    const reforms = page.locator('main a[href$="/en/learn/monetary-reforms"]');
+    await expect(reforms.getByRole('heading', { level: 3 })).toHaveText(
+      'When countries change their money'
+    );
+
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
     await expect(page.locator('footer a[href$="/en/learn/bitcoin-history"]')).toHaveCount(1);

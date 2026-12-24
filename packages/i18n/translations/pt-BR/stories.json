@@ -1,0 +1,112 @@
+{
+  "ui": {
+    "back": "Voltar para Aprender",
+    "sources": "Fontes",
+    "sourcesNote": "Os números no texto trazem até aqui. Os links abrem as páginas originais.",
+    "sourceName": "Fonte {n}",
+    "backToText": "Voltar ao texto, fonte {n}",
+    "languages": {
+      "en": "em inglês",
+      "pt": "em português",
+      "es": "em espanhol"
+    }
+  },
+  "monetary-reforms": {
+    "title": "Quando os países mudam o dinheiro",
+    "description": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "História · 5 min de leitura",
+    "subtitle": "Brasil, Argentina e Zimbábue mostram três situações bem diferentes. Vamos entender o que elas têm a ver com os planos que fazemos para a vida.",
+    "sections": {
+      "opening": {
+        "title": "O que muda quando o dinheiro muda?",
+        "body": [
+          "Imagina guardar dinheiro para uma viagem em família. Você soma tudo que conseguiu separar e percebe que a viagem já não custa o mesmo. Ou imagina que o dinheiro continua aparecendo no extrato, mas você não consegue sacar o que tinha planejado. O número que está na conta é só uma parte da história.",
+          "De vez em quando, um país muda sua moeda ou as regras que cercam o dinheiro. Nem sempre é pelo mesmo motivo, e nem sempre o resultado é igual. Vamos conhecer três casos reais."
+        ]
+      },
+      "brazil": {
+        "title": "Brasil · Uma nova maneira de entender os preços (1994)",
+        "body": [
+          "Antes do real, os preços no Brasil podiam subir tão depressa que muita gente corria para fazer as compras antes de mais um aumento. Já era difícil calcular quanto guardar para o mês seguinte. Imagina para o ano seguinte. [tv-camara]",
+          "Em 1994, o Brasil tentou algo diferente. Além do dinheiro que se usava para pagar, criou uma unidade para expressar os preços, a URV. Pensa nela como uma régua para medir preços. O valor dessa régua na moeda antiga, o cruzeiro real, era atualizado todos os dias. Aos poucos, as pessoas aprenderam a medir os preços pela nova régua, enquanto ainda pagavam com o dinheiro antigo.",
+          "Em 1º de julho de 1994, uma URV virou um real. Na troca, 2.750 cruzeiros reais passaram a equivaler a R$ 1. O conjunto de medidas do Plano Real ajudou a reduzir bastante a inflação. Ficou mais fácil comparar preços e fazer planos. Isso não quer dizer que os preços nunca mais subiriam, nem que bastou trocar as cédulas para o plano funcionar. [real-plan]"
+        ]
+      },
+      "argentina": {
+        "title": "Argentina · Quando mudam as regras do dinheiro guardado (2001–02)",
+        "body": [
+          "Durante cerca de dez anos, a Argentina teve uma regra que ligava um peso a um dólar americano. Depois de anos de dificuldades econômicas, muita gente tentou retirar o dinheiro dos bancos. Em dezembro de 2001, o governo limitou os saques em dinheiro, medida que ficou conhecida como *corralito*. Muitos pagamentos eletrônicos dentro do país continuaram possíveis, mas o acesso ao dinheiro em espécie mudou.",
+          "Em janeiro de 2002, aquela relação fixa com o dólar foi abandonada. Em fevereiro, regras de emergência converteram muitos depósitos e dívidas em dólares para pesos, com taxas de conversão diferentes. O peso perdeu boa parte do valor em relação ao dólar, e muita gente teve de lidar com uma crise econômica grave e planos interrompidos.",
+          "Pensa numa família que guardava dinheiro para algo cujo preço era em dólares. Mesmo havendo um saldo no extrato, quanto podia usar, em que moeda e o que poderia comprar passaram a ser perguntas diferentes. O tratamento variou conforme a conta, o contrato e as regras posteriores; nem todo mundo teve a mesma perda. Não foi uma simples troca de notas. [cash-limits,exchange-law,conversion,argentina-review]"
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbábue · Uma moeda nova e a questão da confiança (2024)",
+        "body": [
+          "Em 5 de abril de 2024, o Zimbábue introduziu uma moeda chamada Zimbabwe Gold, ou ZiG. O banco central explicou que ela teria respaldo em reservas de ouro e moedas estrangeiras. Os saldos da moeda local anterior foram convertidos; outras moedas, inclusive o dólar americano, continuaram circulando dentro do sistema de várias moedas do país. [zig-launch]",
+          "O novo nome e as reservas faziam parte da tentativa de recuperar a confiança. Mas, no fim de setembro de 2024, o ZiG perdeu cerca de 43% do valor frente ao dólar praticamente da noite para o dia. Em resposta, o banco central subiu os juros e apertou as regras para os bancos. Um ano depois, o Fundo Monetário Internacional (FMI) informou que o câmbio tinha se estabilizado em grande parte. [zig-rate,zig-imf] Isso ajuda a entender uma coisa: ter reservas por trás de uma moeda não é promessa de que seu valor ou poder de compra vai permanecer o mesmo. Nossa linha do tempo do ouro também conta <zig>a história do ZiG</zig>."
+        ]
+      },
+      "abroad": {
+        "title": "E por que olhar para fora do nosso país?",
+        "body": [
+          "Em 1971, os Estados Unidos deixaram de permitir que autoridades estrangeiras trocassem dólares por ouro pela taxa oficial. Mudou uma regra do sistema monetário internacional; as notas de dólar das pessoas não foram canceladas de uma hora para outra. Temos <gold1971>outra história</gold1971> que conta esse episódio com mais calma. [gold-window]",
+          "Agora, uma pergunta hipotética, não uma previsão: e se, algum dia, o papel internacional do dólar mudasse bastante? Muitas empresas, mesmo fora dos Estados Unidos, usam dólares para definir preços, pegar dinheiro emprestado e pagar fornecedores. Uma mudança poderia afetar o câmbio, o financiamento e os preços em outros países, mas o sentido e a intensidade dependeriam do que mudasse e da situação de cada lugar. Isso não tornaria automaticamente o dinheiro em espécie sem valor, nem apagaria as dívidas em moeda estrangeira. Não estamos dizendo que essa mudança foi anunciada ou que vai acontecer. [dollar-role,dollar-funding]"
+        ]
+      },
+      "plans": {
+        "title": "E o que isso tem a ver com os nossos planos?",
+        "body": [
+          "Três histórias bem diferentes, três perguntas que vale a pena entender. Em que moeda está aquele valor? O que aquele dinheiro pode comprar? E a pessoa consegue usá-lo quando precisa?",
+          "O saldo diz quanto dinheiro está registrado. Os preços dizem até onde esse dinheiro vai. O acesso diz se ele está disponível para os nossos planos. São coisas ligadas, mas diferentes."
+        ]
+      }
+    },
+    "figures": {
+      "three-changes": {
+        "title": "Três mudanças diferentes",
+        "items": [
+          {
+            "when": "1994",
+            "where": "Brasil",
+            "what": "Nova medida para os preços; nova moeda"
+          },
+          {
+            "when": "2001–02",
+            "where": "Argentina",
+            "what": "Fim do câmbio fixo; restrições de acesso e conversão"
+          },
+          {
+            "when": "2024",
+            "where": "Zimbábue",
+            "what": "Nova moeda; forte queda de valor em poucos meses"
+          }
+        ],
+        "caption": "Exemplos históricos, não uma classificação."
+      }
+    },
+    "nextStep": {
+      "title": "Quer entender isso com um exemplo?",
+      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira."
+    },
+    "details": {
+      "title": "O que é uma mudança nas regras do dinheiro?",
+      "body": "Aqui, usamos essa expressão para falar de uma alteração importante na moeda ou no sistema monetário, não de um único tipo de acontecimento nem de uma previsão. Trocar a moeda muda a unidade usada; desvalorizar a moeda muda seu valor em relação a outra; restringir o acesso muda quando ou como é possível usar o dinheiro. Essas mudanças podem ocorrer juntas ou separadamente."
+    },
+    "sources": {
+      "tv-camara": "TV Câmara: a vida com os preços subindo depressa",
+      "real-plan": "Banco Central do Brasil: Plano Real",
+      "cash-limits": "Argentina: regras de saque (Decreto 1570/2001)",
+      "exchange-law": "Argentina: reforma cambial (Lei 25.561)",
+      "conversion": "Argentina: conversão bancária (Decreto 214/2002)",
+      "argentina-review": "Escritório de avaliação do FMI: a crise na Argentina",
+      "zig-launch": "Banco central do Zimbábue: anúncio da nova moeda",
+      "zig-rate": "Banco central do Zimbábue: relatório anual de 2024, com o câmbio (página 30)",
+      "zig-imf": "FMI: avaliação do Zimbábue, 2025",
+      "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
+      "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",
+      "dollar-funding": "Banco de Compensações Internacionais: empréstimos em dólar entre países"
+    }
+  }
+}
