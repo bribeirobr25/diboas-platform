@@ -9,10 +9,10 @@ import { describe, expect, it } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { goldEventIds } from '@/lib/gold-history/data';
-import { citedPlaces, storyParagraphs } from '../citations';
+import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
-import { APPROVED } from './approved';
+import { APPROVED, APPROVED_UI } from './approved';
 
 const TRANSLATIONS = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
 interface Texts {
@@ -123,6 +123,26 @@ describe.each(ids)('story %s', (id) => {
       }
     }
   );
+});
+
+describe('words shared by the stories', () => {
+  it.each(SUPPORTED_LOCALES)('should be the approved ones in %s', (locale) => {
+    expect(hash(catalogue(locale).ui)).toBe(APPROVED_UI[locale]);
+    for (const s of strings(catalogue(locale).ui)) {
+      expect(s).not.toMatch(ADVICE);
+      expect(s).not.toMatch(/—|\s–\s/);
+    }
+  });
+
+  it.each(SUPPORTED_LOCALES.filter((l) => l !== 'en'))('should be translated in %s', (locale) => {
+    const [own, en] = [strings(catalogue(locale).ui), strings(catalogue('en').ui)];
+    expect(own.filter((s, i) => s === en[i])).toEqual([]);
+  });
+
+  it('should stop the page on an unknown source or a missing text', () => {
+    expect(() => sourceNumber(STORIES['monetary-reforms'], 'nowhere')).toThrow(/nowhere/);
+    expect(() => needText({}, 'stories.x.title')).toThrow(/stories\.x\.title/);
+  });
 });
 
 describe('links out of the stories', () => {

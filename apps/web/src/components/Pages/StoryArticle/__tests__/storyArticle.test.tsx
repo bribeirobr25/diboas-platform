@@ -16,6 +16,7 @@ vi.mock('@/components/UI/LocaleLink', () => ({
   ),
 }));
 
+import { parseStoryText } from '@/lib/stories/richText';
 import { STORIES, type StoryId } from '@/lib/stories/registry';
 import { APPROVED } from '@/lib/stories/__tests__/approved';
 import { StoryArticle } from '../StoryArticle';
@@ -47,9 +48,25 @@ describe('Learn story article', () => {
     const page = show(id, l);
     const body = page.textContent ?? '';
     expect(body).not.toMatch(/undefined|<\/|\[[a-z]|\{n\}|\*/);
-    const m = messages(l);
-    for (const s of ['title', 'subtitle', 'category', 'nextStep.title', 'details.title'])
-      expect(body.split(m[`${STORIES[id].messages}.${s}`]).length, s).toBe(2);
+    // Every text of the story is on the page (compared without spaces, marks, numbers of sources and word joiners).
+    const plain = (s: string) => s.replace(/[\s\u2060]/g, '');
+    const shown = plain(
+      [...page.querySelectorAll('h1,h2,p,li,summary,figcaption')]
+        .map((e) => {
+          const copy = e.cloneNode(true) as HTMLElement;
+          copy.querySelectorAll('a[href^="#"]').forEach((a) => a.remove());
+          return copy.textContent;
+        })
+        .join('\n')
+    );
+    const root = `${STORIES[id].messages}.`;
+    for (const [key, value] of Object.entries(messages(l))) {
+      if (!key.startsWith(root) || key === `${root}description`) continue; // description: search only
+      const text = parseStoryText(value)
+        .map((part) => ('text' in part ? part.text : ''))
+        .join('');
+      expect(shown, key).toContain(plain(text));
+    }
     expect([...page.querySelectorAll('p, h2, li')].filter((e) => !e.textContent?.trim())).toEqual(
       []
     );
@@ -77,9 +94,11 @@ describe('Learn story article', () => {
       );
       const source = page.querySelector<HTMLElement>(a.getAttribute('href') as string)!;
       expect(source.getAttribute('tabindex')).toBe('-1');
-      expect(source.querySelector('a[target]')?.getAttribute('href')).toBe(
-        STORIES[id].sources[i].url
-      );
+      const link = source.querySelector('a[target]')!;
+      expect(link.getAttribute('href')).toBe(STORIES[id].sources[i].url);
+      expect(link.textContent).toBe(m[`${STORIES[id].messages}.sources.${ids[i]}`]);
+      expect(link.getAttribute('hreflang')).toBe(STORIES[id].sources[i].language);
+      expect(link.getAttribute('rel')).toContain('noopener');
       const backs = [...source.querySelectorAll<HTMLAnchorElement>('a[href^="#cite-"]')];
       const name = m['stories.ui.backToText'].replace('{n}', `${i + 1}`);
       expect(backs.map((b) => b.getAttribute('aria-label'))).toEqual(
@@ -88,6 +107,17 @@ describe('Learn story article', () => {
       expect(backs.map((b) => b.getAttribute('href'))).toContain(`#${a.id}`);
       expect(backs).toHaveLength(cited.filter((s) => s === cited[at]).length);
     });
+  });
+
+  it.each(CASES)('should name every labelled part by a text that exists: %s in %s', (id, l) => {
+    const page = show(id, l);
+    const labelled = [...page.querySelectorAll('[aria-labelledby], section, figure')];
+    expect(labelled.length).toBeGreaterThan(3);
+    for (const e of labelled) {
+      const label = page.querySelector(`#${e.getAttribute('aria-labelledby')}`);
+      expect(label?.textContent, e.outerHTML.slice(0, 80)).toBeTruthy();
+      expect(e.contains(label)).toBe(true);
+    }
   });
 
   it('should name the language of a source only when it is not the language of the page', () => {
@@ -118,7 +148,11 @@ describe('Learn story article', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order).not.toContain(-1);
     const cards = within(screen.getByRole('figure')).getAllByRole('listitem');
-    expect(cards.map((c) => c.firstElementChild?.textContent)).toEqual(['1994', '2001–02', '2024']);
+    expect(cards.map((c) => [...c.children].map((e) => e.textContent))).toEqual([
+      ['1994', 'Brazil', 'Prices measured differently; new currency'],
+      ['2001–02', 'Argentina', 'Fixed exchange rule ends; access restrictions and conversion'],
+      ['2024', 'Zimbabwe', 'New currency; sharp fall in value within months'],
+    ]);
     expect(page.querySelector('details')?.hasAttribute('open')).toBe(false);
   });
 

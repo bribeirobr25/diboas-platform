@@ -8,9 +8,12 @@ export interface StorySource {
   language: StorySourceLanguage;
 }
 
+/** Each has its own component in `StoryArticle/figures`. */
+export type StoryFigureId = 'three-changes';
+
 export type StoryBlock =
   | { kind: 'section'; id: string }
-  | { kind: 'figure'; id: 'three-changes' }
+  | { kind: 'figure'; id: StoryFigureId }
   | { kind: 'nextStep' }
   | { kind: 'details' };
 

@@ -1,8 +1,8 @@
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
-import { citedPlaces, storyParagraphs } from '@/lib/stories/citations';
-import type { Story, StoryBlock } from '@/lib/stories/types';
+import { citedPlaces, needText, storyParagraphs } from '@/lib/stories/citations';
+import type { Story, StoryBlock, StoryFigureId } from '@/lib/stories/types';
 import { StorySources } from './StorySources';
 import { StoryText } from './StoryText';
 import { ThreeChanges } from './figures/ThreeChanges';
@@ -14,6 +14,11 @@ interface StoryArticleProps {
   messages: Record<string, string>;
   locale: string;
 }
+
+const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => React.JSX.Element> =
+  {
+    'three-changes': ThreeChanges,
+  };
 
 /** "2001–02" stays on one line (word joiners around the dash). */
 const keepYears = (title: string) => title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
@@ -29,8 +34,8 @@ function BackToLearn({ label }: { label: string }) {
 
 /** One Learn story: title, blocks in the registry's order, sources. A server component without state. */
 export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
-  const t = (key: string) => messages[`${story.messages}.${key}`];
-  const ui = (key: string) => messages[`stories.ui.${key}`];
+  const t = (key: string) => needText(messages, `${story.messages}.${key}`);
+  const ui = (key: string) => needText(messages, `stories.ui.${key}`);
   const paragraphs = storyParagraphs(story, messages);
   const text = (value: string, place: string) => (
     <StoryText text={value} place={place} story={story} sourceName={ui('sourceName')} />
@@ -53,8 +58,10 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
               ))}
           </section>
         );
-      case 'figure':
-        return <ThreeChanges key={block.id} t={(key) => t(`figures.${block.id}.${key}`)} />;
+      case 'figure': {
+        const Figure = FIGURES[block.id];
+        return <Figure key={block.id} t={(key) => t(`figures.${block.id}.${key}`)} />;
+      }
       case 'nextStep':
         return (
           <section key="next-step" aria-labelledby="next-step-title" className={styles.nextStep}>

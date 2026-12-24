@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
-import { citationId, sourceAnchor } from '@/lib/stories/citations';
+import { citationId, sourceAnchor, sourceNumber } from '@/lib/stories/citations';
 import { parseStoryText } from '@/lib/stories/richText';
 import type { Story } from '@/lib/stories/types';
 import styles from './StoryArticle.module.css';
@@ -46,7 +46,7 @@ export function StoryText({ text, place, story, sourceName }: StoryTextProps) {
           <span key={i} className={styles.citations}>
             {before?.kind === 'text' ? split(before.text)[2] : null}
             {part.ids.map((id) => {
-              const n = String(story.sources.findIndex((s) => s.id === id) + 1);
+              const n = String(sourceNumber(story, id));
               return (
                 <a
                   key={id}

@@ -94,6 +94,14 @@ for (const locale of LOCALES) {
     expect((await res!.request().sizes()).responseBodySize).toBeLessThanOrEqual(
       HTML_BUDGET[REFORMS]
     );
+    // The stories' catalogue stays on the server, here and on Learn (`learn.stories.*` are the cards' own texts).
+    const catalogue = /(?<!learn\.)\bstories\.(ui|monetary-reforms)\./;
+    expect(await res!.text()).not.toMatch(catalogue);
+    expect(await (await page.request.get(`/${locale}/learn`)).text()).not.toMatch(catalogue);
+    await expect(page.locator('article a[href*="/tools/inflation-impact"]')).toHaveAttribute(
+      'href',
+      `/${locale}/tools/inflation-impact`
+    );
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     const story = read(locale, 'stories')['monetary-reforms'];
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);

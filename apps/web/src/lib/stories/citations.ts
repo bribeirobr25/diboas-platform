@@ -27,3 +27,17 @@ export function citedPlaces(story: Story, messages: Record<string, string>) {
       if (part.kind === 'sources') for (const id of part.ids) (places[id] ??= []).push(place);
   return places;
 }
+
+/** The number a reader sees for a source. An unknown name stops the page: a wrong number would mislead. */
+export function sourceNumber(story: Story, id: string): number {
+  const at = story.sources.findIndex((s) => s.id === id);
+  if (at < 0) throw new Error(`Story ${story.id}: unknown source "${id}"`);
+  return at + 1;
+}
+
+/** A story text that must exist. */
+export function needText(messages: Record<string, string>, key: string): string {
+  const text = messages[key];
+  if (!text) throw new Error(`Story text missing: ${key}`);
+  return text;
+}
