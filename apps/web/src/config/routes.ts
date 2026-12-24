@@ -31,6 +31,7 @@ export const ROUTES = {
   LEARN_COMPOUND_INTEREST: '/learn/compound-interest',
   LEARN_BITCOIN_HISTORY: '/learn/bitcoin-history',
   LEARN_GOLD_HISTORY: '/learn/gold-history',
+  LEARN_MONETARY_REFORMS: '/learn/monetary-reforms',
 
   // Legal
   LEGAL: {

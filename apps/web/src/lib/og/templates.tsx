@@ -49,7 +49,9 @@ export type OGPageType =
   // btc-history (plan P18, D-A11): /learn/bitcoin-history, "Bitcoin: The Human Story".
   | 'learn-bitcoin-history'
   // /learn/gold-history (docs #392)
-  | 'learn-gold-history';
+  | 'learn-gold-history'
+  // Learn stories (docs #387)
+  | 'learn-monetary-reforms';
 
 interface OGTemplateConfig {
   title: string;
@@ -226,6 +228,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
     badge: 'Learn',
     theme: 'teal',
   },
+  'learn-monetary-reforms': {
+    title: 'When countries change their money',
+    subtitle: 'Brazil, Argentina and Zimbabwe: three true stories',
+    badge: 'Learn',
+    theme: 'teal',
+  },
 };
 
 // Warm editorial brand palette (2026-07-13, F-BRAND / G-3). OG images render
@@ -395,5 +403,6 @@ export function isValidPageType(page: string): page is OGPageType {
     'learn',
     'learn-bitcoin-history',
     'learn-gold-history',
+    'learn-monetary-reforms',
   ].includes(page);
 }

@@ -194,6 +194,14 @@ export const PAGE_SEO_CONFIG = {
       'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
     keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
   },
+  // Learn stories (docs #387). English fallback only: the localized texts are the stories catalogue's
+  // (storyRegistration.test.ts keeps these literals equal to them).
+  'learn/monetary-reforms': {
+    title: 'When countries change their money',
+    description:
+      'Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.',
+    keywords: ['currency reform', 'Plano Real', 'corralito', 'Zimbabwe Gold ZiG'],
+  },
   'learn/compound-interest': {
     title: 'How money can grow',
     description:

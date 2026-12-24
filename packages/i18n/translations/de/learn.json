@@ -145,5 +145,13 @@
       "optimisticTooltip": "Konstanter Beispielzinssatz; keine Prognose und keine Obergrenze.",
       "referenceNote": "Die im Rechner verwendete Währung richtet sich nach der gewählten Sprachversion. Der Rechner kennt weder den Zinssatz noch die Währung deines eigenen Kontos."
     }
+  },
+  "stories": {
+    "monetary-reforms": {
+      "kicker": "Geschichte · 5 Min. Lesezeit",
+      "title": "Wenn Länder ihr Geld verändern",
+      "body": "Brasilien, Argentinien und Simbabwe: drei wahre Geschichten darüber, wie sich Geld verändern kann und was das für unsere Pläne bedeutet. Mit Quellen, ohne Vorhersagen.",
+      "cta": "Geschichte lesen"
+    }
   }
 }

@@ -99,6 +99,8 @@ apps/web/src/app/
                            #   synced from btc-history by apps/web/scripts/btc-history/sync.mjs, never edited here
         gold-history/      # "Gold: the story of a metal people value" — 22 stories on one timeline; data in
                            #   lib/gold-history, texts in the `gold-history` namespace
+        monetary-reforms/  # "When countries change their money" — the first Learn story on the shared article page
+                           #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy
@@ -317,7 +319,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **41 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), and `gold-history`.
+- **42 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), and `gold-history`.
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 

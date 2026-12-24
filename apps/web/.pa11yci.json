@@ -41,6 +41,14 @@
       "screenCapture": "./pa11y-screenshots/learn-gold-history-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/monetary-reforms",
+      "screenCapture": "./pa11y-screenshots/learn-monetary-reforms.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/monetary-reforms",
+      "screenCapture": "./pa11y-screenshots/learn-monetary-reforms-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

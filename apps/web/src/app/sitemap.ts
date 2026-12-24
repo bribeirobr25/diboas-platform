@@ -30,6 +30,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   // btc-history (plan P18, D-A11)
   '/learn/bitcoin-history': 0.7,
   '/learn/gold-history': 0.7,
+  '/learn/monetary-reforms': 0.7,
   // Phase 6C — Money Tools (Tier 1)
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
@@ -111,6 +112,7 @@ const PATH_TO_OG_KEY: Record<string, string> = {
   // btc-history (plan P18, D-A11): its own card, not the shared Real Talk one.
   '/learn/bitcoin-history': 'learn-bitcoin-history',
   '/learn/gold-history': 'learn-gold-history',
+  '/learn/monetary-reforms': 'learn-monetary-reforms',
   // M3c — per-view OG cards.
   '/market/bitcoin': 'market-bitcoin',
   '/market/backdrop': 'market-backdrop',

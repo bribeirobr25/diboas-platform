@@ -145,5 +145,13 @@
       "optimisticTooltip": "Tipo ilustrativo constante; no es una previsión ni un límite superior.",
       "referenceNote": "La moneda de la calculadora depende del idioma seleccionado. No consulta el tipo ni la moneda de tu propia cuenta."
     }
+  },
+  "stories": {
+    "monetary-reforms": {
+      "kicker": "Historia · 5 min de lectura",
+      "title": "Cuando los países cambian su dinero",
+      "body": "Brasil, Argentina y Zimbabue: tres historias reales de cómo puede cambiar el dinero y qué tiene que ver con nuestros planes. Con fuentes, sin predicciones.",
+      "cta": "Leer la historia"
+    }
   }
 }

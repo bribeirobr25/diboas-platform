@@ -22,6 +22,8 @@
         "http://localhost:3000/de/learn/bitcoin-history",
         "http://localhost:3000/en/learn/gold-history",
         "http://localhost:3000/de/learn/gold-history",
+        "http://localhost:3000/en/learn/monetary-reforms",
+        "http://localhost:3000/de/learn/monetary-reforms",
         "http://localhost:3000/en/about",
         "http://localhost:3000/en/help",
         "http://localhost:3000/en/market",
