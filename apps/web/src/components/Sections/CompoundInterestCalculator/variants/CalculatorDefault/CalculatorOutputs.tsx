@@ -155,7 +155,7 @@ export function CalculatorOutputs({
                     y1="4"
                     y2="4"
                     stroke={LESSON_LINES[s.scenario].stroke}
-                    strokeWidth="3"
+                    strokeWidth={LESSON_LINES[s.scenario].width ?? 3}
                     style={{ strokeDasharray: LESSON_LINES[s.scenario].dash ?? 'none' }}
                   />
                 </svg>

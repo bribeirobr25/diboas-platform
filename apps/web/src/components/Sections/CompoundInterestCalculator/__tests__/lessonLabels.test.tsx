@@ -69,6 +69,22 @@ describe('calculator lines per engine', () => {
       dash: p.style.strokeDasharray,
     }));
 
+  // What the 32-unit sample shows of each pattern. Two unequal dashes for B would look like C.
+  const LEGEND_MARKS: Record<string, number[]> = {
+    bank: [3, 3, 3, 2],
+    conservative: [32],
+    historical: [12, 12],
+    optimistic: [20, 4],
+  };
+  const marks = (dash: string) => {
+    if (dash === 'none') return [32];
+    const steps = dash.split(/[ ,]+/).map(parseFloat);
+    const seen: number[] = [];
+    for (let x = 0, i = 0; x < 32; x += steps[i % steps.length], i += 1)
+      if (i % 2 === 0) seen.push(Math.min(steps[i % steps.length], 32 - x));
+    return seen;
+  };
+
   it('should give each lesson line its own pattern, the same one in the legend', () => {
     const { container } = render(
       <CompoundInterestCalculator engine="lesson" enableAnalytics={false} />
@@ -88,7 +104,11 @@ describe('calculator lines per engine', () => {
         `li[data-scenario="${l.scenario}"] svg line`
       );
       expect(sample?.getAttribute('stroke'), l.scenario).toBe(l.stroke);
+      expect(sample?.getAttribute('stroke-width'), l.scenario).toBe(
+        l.scenario === 'bank' ? '6' : '3'
+      );
       expect(sample?.style.strokeDasharray, l.scenario).toBe(l.dash);
+      expect(marks(l.dash), `${l.scenario} in the legend`).toEqual(LEGEND_MARKS[l.scenario]);
     }
   });
 

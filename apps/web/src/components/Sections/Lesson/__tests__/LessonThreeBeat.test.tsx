@@ -147,7 +147,12 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
           ]
         : []
     );
-    if (example) expect(frames[0].closest(`#${example.beat}`)).not.toBeNull();
+    if (!example) return;
+    expect(frames[0].closest(`#${example.beat}`)).not.toBeNull();
+    // Named by its caption, so a screen reader says where the example begins and ends.
+    expect(screen.getByRole('group', { name: 'learn.redesign.reading.exampleCaption' })).toBe(
+      frames[0]
+    );
   });
 
   it('should show every paragraph once, in order, with bold words and without raw marks', () => {
@@ -158,14 +163,16 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     expect(shown.filter((text) => ids.includes(text))).toEqual(ids);
     plain.unmount();
 
-    stub.messages = Object.fromEntries(ids.map((id) => [id, '**bold** and <i>no tag</i>']));
+    stub.messages = Object.fromEntries(
+      ids.map((id) => [id, '**faltam R$ 400** <i>no tag</i> 50 €'])
+    );
     const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
     stub.messages = {};
     const marked = [...container.querySelectorAll('p')].filter((p) =>
       p.textContent?.includes('no tag')
     );
     expect(marked.map((p) => p.innerHTML)).toEqual(
-      ids.map(() => '<strong>bold</strong> and &lt;i&gt;no tag&lt;/i&gt;')
+      ids.map(() => '<strong>faltam R$&nbsp;400</strong> &lt;i&gt;no tag&lt;/i&gt; 50&nbsp;€')
     );
   });
 

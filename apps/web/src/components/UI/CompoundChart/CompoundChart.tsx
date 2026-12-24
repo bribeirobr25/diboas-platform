@@ -16,6 +16,8 @@ import styles from './CompoundChart.module.css';
 export interface ChartLineStyle {
   stroke: string;
   dash?: string;
+  /** In viewBox units; the chart's own width without it. */
+  width?: number;
 }
 
 interface CompoundChartProps {
@@ -161,7 +163,9 @@ export function CompoundChart({
               d={buildPath(s)}
               fill="none"
               stroke={line?.stroke ?? STROKE_TOKEN[s.scenario]}
-              strokeWidth={isHighlighted ? STROKE_WIDTH_HIGHLIGHTED : STROKE_WIDTH_DEFAULT}
+              strokeWidth={
+                line?.width ?? (isHighlighted ? STROKE_WIDTH_HIGHLIGHTED : STROKE_WIDTH_DEFAULT)
+              }
               strokeLinecap={line ? 'butt' : 'round'}
               strokeLinejoin="round"
               className={

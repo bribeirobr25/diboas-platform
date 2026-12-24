@@ -210,7 +210,7 @@ test.describe('Talk layout', () => {
       expect(lines).toEqual([
         '3px, 7px | 0px | none',
         'none | 0px | none',
-        '16px, 8px | 0px | none',
+        '12px, 8px | 0px | none',
         '20px, 6px, 4px, 6px | 0px | none',
       ]);
     });
@@ -257,6 +257,35 @@ test.describe('Talk layout', () => {
           )
           .toBe(true);
       }
+    }
+  });
+
+  test('keeps the arrows of previous and next whole, whatever the title', async ({ page }) => {
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/de/learn/clearing-debt');
+      await settled(page);
+      const sizes = await page
+        .locator('main nav a[href*="/learn/"] svg')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+      expect(sizes.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(sizes), `${width}px`).toEqual(new Set([12]));
+    }
+  });
+
+  test('keeps the calculator names and figures inside their boxes at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const locale of ['pt-BR', 'de']) {
+      await page.goto(`/${locale}/learn/compound-interest`);
+      await settled(page);
+      const out = await page.locator('li[data-scenario]').evaluateAll((items) =>
+        items.map((item) => {
+          const list = (item.parentElement as Element).getBoundingClientRect();
+          return item.getBoundingClientRect().right - list.right;
+        })
+      );
+      expect(out).toHaveLength(4);
+      for (const px of out) expect(px, locale).toBeLessThanOrEqual(0.5);
     }
   });
 
