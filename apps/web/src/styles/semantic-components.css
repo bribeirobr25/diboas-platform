@@ -1378,7 +1378,7 @@ body:has([data-cookie-bar]) .minimal-nav-mobile-menu {
   justify-content: center;
 }
 
-/* The links in a row need 1024px at the usual text size, and more with larger text: the width is in
+/* The links stand in a row from 1024px at the usual text size, and later with larger text: the width is in
    rem, so the menu button takes over in time. Smaller text does not make the row fit earlier: hence both. */
 @media (min-width: 64rem) and (min-width: 1024px) {
   .minimal-nav-links {

@@ -112,13 +112,13 @@ Tracked via `WebVitalsTracker` and `MonitoringInit` components.
 
 ### Breakpoints (from `design-tokens.css`)
 
-| Token                  | Width  | Usage                           |
-| ---------------------- | ------ | ------------------------------- |
-| `--breakpoint-mobile`  | 480px  | Small phones                    |
-| `--breakpoint-tablet`  | 768px  | Tablets                         |
-| `--breakpoint-desktop` | 1024px | Laptops (navigation breakpoint) |
-| `--breakpoint-wide`    | 1280px | Desktop                         |
-| `--breakpoint-ultra`   | 1440px | Large displays                  |
+| Token                  | Width  | Usage                                                                     |
+| ---------------------- | ------ | ------------------------------------------------------------------------- |
+| `--breakpoint-mobile`  | 480px  | Small phones                                                              |
+| `--breakpoint-tablet`  | 768px  | Tablets                                                                   |
+| `--breakpoint-desktop` | 1024px | Laptops (navigation breakpoint; with larger browser text later, at 64rem) |
+| `--breakpoint-wide`    | 1280px | Desktop                                                                   |
+| `--breakpoint-ultra`   | 1440px | Large displays                                                            |
 
 ### Approach
 

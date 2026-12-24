@@ -12,6 +12,37 @@ const sitemapPaths = async (page: Page, locale: string) => {
   return [...new Set(paths)].filter((p) => p === `/${locale}` || p.startsWith(`/${locale}/`));
 };
 
+/** A fault of the shared layout is on every page: five are enough, and CI's time limit is not used up by waiting. */
+const enough = () => expect(test.info().errors.length, 'five pages failed').toBeLessThan(5);
+
+/** Letters of the main area that are really shown: not hidden, not faded, not folded to nothing. */
+const words = (page: Page) =>
+  page.evaluate(() => {
+    let sum = 0;
+    const all = document.querySelectorAll('#main-content *:not(script, style)');
+    for (const el of all) {
+      // Navigation and buttons are left off the paper on purpose.
+      if (el.closest('nav, button, a[href="#top"]')) continue;
+      if (!el.checkVisibility({ visibilityProperty: true })) continue;
+      const text = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue!.trim());
+      if (!text.length) continue;
+      const box = el.getBoundingClientRect();
+      let seen = true;
+      let opacity = 1;
+      for (let up: Element | null = el; up && seen; up = up.parentElement) {
+        const style = getComputedStyle(up);
+        opacity *= Number(style.opacity);
+        if (up === el || style.overflowY === 'visible') continue;
+        const edge = up.getBoundingClientRect();
+        // Sideways scrollers may hide their right half; above and below, nothing may be cut whole.
+        if (edge.height < 2 || (style.overflowY === 'hidden' && box.top >= edge.bottom))
+          seen = false;
+      }
+      if (seen && opacity > 0.1) sum += text.reduce((n, t) => n + t.nodeValue!.trim().length, 0);
+    }
+    return sum;
+  });
+
 const measure = (page: Page) =>
   page.evaluate(() => {
     const nav = document.querySelector('.minimal-navigation-bar')!;
@@ -33,9 +64,14 @@ const measure = (page: Page) =>
         first = Math.min(first, box.top + (box.height - line) / 2);
       }
     }
-    const targets = [...document.querySelectorAll('main a[href^="#"]')]
-      .map((a) => document.getElementById(decodeURIComponent(a.getAttribute('href')!.slice(1))))
-      .filter((el) => el !== null);
+    const jumps = [...document.querySelectorAll('main a[href^="#"]')].map((a) =>
+      decodeURIComponent(a.getAttribute('href')!.slice(1))
+    );
+    // Buttons and links from other pages jump too, so every section with a name counts.
+    const targets = [
+      ...jumps.map((id) => document.getElementById(id)).filter((el) => el !== null),
+      ...document.querySelectorAll('main :is(section, div)[id]'),
+    ];
     const logo = nav.querySelector('.brand-logo')!.getBoundingClientRect();
     return {
       logoFree: [...nav.querySelectorAll('a:not(.brand-logo), button')]
@@ -43,7 +79,15 @@ const measure = (page: Page) =>
         .every((el) => el.getBoundingClientRect().left >= logo.right + 8),
       position: getComputedStyle(nav).position,
       height: header.height,
-      first: Math.round(first),
+      // Where the header ends: a strip above it moves it down without making it higher.
+      bottom: header.bottom,
+      // JSON-safe: a page without any text would otherwise count as "nothing covered".
+      first: Number.isFinite(first) ? Math.round(first) : null,
+      // Anything else that stays on the screen, apart from the cookie bar.
+      fixed: [...document.body.querySelectorAll('*')]
+        .filter((el) => el !== nav && shown(el) && !el.closest('[role="dialog"]'))
+        .filter((el) => getComputedStyle(el).position === 'fixed')
+        .map((el) => el.className),
       wide: [...nav.querySelectorAll('*')]
         .filter((el) => shown(el) && el.getBoundingClientRect().right > window.innerWidth + 1)
         .map((el) => el.className),
@@ -51,6 +95,7 @@ const measure = (page: Page) =>
       hiddenTargets: targets
         .filter((el) => parseFloat(getComputedStyle(el).scrollMarginTop) < header.height)
         .map((el) => el.id),
+      lostTargets: jumps.filter((id) => !document.getElementById(id)),
       targets: targets.length,
     };
   });
@@ -63,7 +108,8 @@ for (const size of [16, 24, 32]) {
     // The reader's own text size: a browser setting, which only a browser of its own can carry.
     const browser = await chromium.launch({ args: [`--blink-settings=defaultFontSize=${size}`] });
     let targets = 0;
-    for (const width of [1280, 375]) {
+    // 800: the paddings between phone and desktop are a rule of their own.
+    for (const width of [1280, 800, 375]) {
       const page = await browser.newPage({
         baseURL,
         viewport: { width, height: 1000 },
@@ -73,21 +119,31 @@ for (const size of [16, 24, 32]) {
       expect(paths.length).toBeGreaterThanOrEqual(35);
       for (const path of [...paths, '/de/delete-confirm', '/de/email-preferences']) {
         const where = `${path} at ${width}`;
+        enough();
         await page.goto(path, { waitUntil: 'load' });
         // The setting works (control), and the header grows with it.
         expect((await measure(page)).height, where).toBe(5 * size);
         await expect.soft
           .poll(
             async () => {
-              const { height, first, skipLink, targets: _, ...rest } = await measure(page);
-              return { ...rest, covered: first < height - 2, edge: skipLink > 0 };
+              const {
+                height: _h,
+                bottom,
+                first,
+                skipLink,
+                targets: _,
+                ...rest
+              } = await measure(page);
+              return { ...rest, clear: first !== null && first >= bottom - 2, edge: skipLink > 0 };
             },
             { message: where, timeout: 2000 }
           )
           .toEqual({
             position: 'fixed',
             logoFree: true,
-            covered: false,
+            clear: true,
+            fixed: [],
+            lostTargets: [],
             wide: [],
             edge: false,
             hiddenTargets: [],
@@ -339,6 +395,24 @@ for (const locale of LOCALES) {
         await link.scrollIntoViewIfNeeded();
         await link.click({ trial: true });
       }
+      for (const button of await buttons.all()) {
+        await button.click({ trial: true });
+        // Nothing lies on it, not even on its edge: a trial click asks for the middle only.
+        const free = await button.evaluate((el) => {
+          const { left, top, width, height } = el.getBoundingClientRect();
+          return [0.1, 0.5, 0.9].every((part) =>
+            el.contains(document.elementFromPoint(left + width * part, top + height / 2))
+          );
+        });
+        expect(free, where).toBe(true);
+        expect(await button.evaluate((el) => el.scrollWidth - el.clientWidth), where).toBeLessThan(
+          2
+        );
+      }
+      const looks = await buttons.evaluateAll((all) =>
+        all.map((el) => [getComputedStyle(el).fontSize, getComputedStyle(el).opacity].join())
+      );
+      expect(looks[0], where).toBe(looks[1]);
       await buttons.nth(0).click();
       await expect(bar, where).toHaveCount(0);
 
@@ -362,12 +436,25 @@ test('should print every page without a fixed bar over its text and with nothing
   page,
 }) => {
   test.setTimeout(180_000);
-  for (const path of await sitemapPaths(page, 'de')) {
-    await page.emulateMedia({ media: 'screen' });
+  const paths = await sitemapPaths(page, 'de');
+  expect(paths.length).toBeGreaterThanOrEqual(35);
+  // The width of an A4 sheet between its margins: rules by width look at the sheet, not at the window.
+  await page.setViewportSize({ width: 718, height: 1000 });
+  for (const path of [...paths, '/de/delete-confirm', '/de/email-preferences']) {
+    enough();
+    await page.emulateMedia({ media: 'screen', reducedMotion: 'reduce' });
     await page.goto(path, { waitUntil: 'load' });
     // The cookie bar comes after a moment; it is the same on every page, so one wait is enough.
     if (path === '/de') await expect(page.getByRole('dialog')).toBeVisible();
+    const onScreen = await words(page);
+    expect.soft(onScreen, path).toBeGreaterThan(0);
     await page.emulateMedia({ media: 'print' });
+    // A poll takes the first good answer: read only when what the change of medium started has ended.
+    await page.evaluate(async () => {
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const changes = document.getAnimations().filter((a) => a instanceof CSSTransition);
+      await Promise.all(changes.map((a) => a.finished.catch(() => null)));
+    });
     await expect.soft
       .poll(
         () =>
@@ -389,7 +476,7 @@ test('should print every page without a fixed bar over its text and with nothing
               faded: all
                 // Closed cards and table rows stay closed on paper: folded to nothing, with their content cut off.
                 .filter((el) => el.textContent!.trim() && !folded(el) && !el.matches(NEVER_SHOWN))
-                .filter((el) => getComputedStyle(el).opacity === '0')
+                .filter((el) => Number(getComputedStyle(el).opacity) < 0.05)
                 .map((el) => el.className),
               logo: logo.map((img) => img.src.split('/').at(-1)),
               controls: [...nav.querySelectorAll('a, button')].filter((el) => el.checkVisibility())
@@ -400,7 +487,7 @@ test('should print every page without a fixed bar over its text and with nothing
                 document.querySelector('#main-content')!.getBoundingClientRect().top,
             };
           }),
-        { message: path, timeout: 2000 }
+        { message: path, timeout: 5000 }
       )
       .toEqual({
         fixed: [],
@@ -410,5 +497,9 @@ test('should print every page without a fixed bar over its text and with nothing
         ground: 'rgb(255, 255, 255)',
         above: true,
       });
+    // Whatever way a section is hidden: the paper holds the words of the screen.
+    await expect.soft
+      .poll(() => words(page), { message: `${path}: text on paper`, timeout: 5000 })
+      .toBeGreaterThanOrEqual(onScreen);
   }
 });
