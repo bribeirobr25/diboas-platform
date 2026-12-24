@@ -147,7 +147,11 @@ export default function MinimalNavigation() {
 
   // The close button sits outside the trapped menu, so Escape is the keyboard's way out; focus
   // then returns to the menu button (visual pass 2026-11-11, WCAG 2.1.2).
-  useFocusTrap(mobileMenuRef, isMobileMenuOpen, { returnFocus: true, onEscape: handleLinkClick });
+  useFocusTrap(mobileMenuRef, isMobileMenuOpen, {
+    returnFocus: true,
+    onEscape: handleLinkClick,
+    keepScroll: true,
+  });
 
   return (
     <nav

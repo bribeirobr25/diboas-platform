@@ -1337,6 +1337,14 @@ a:focus-visible {
   }
 }
 
+/* The cookie bar lies on the lower half at most: the last links can be scrolled above it. */
+body:has([data-cookie-bar]) .minimal-nav-mobile-menu {
+  padding-bottom: 50vh;
+  padding-bottom: 50dvh;
+  scroll-padding-bottom: 50vh;
+  scroll-padding-bottom: 50dvh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .minimal-nav-mobile-menu {
     animation: none;
@@ -1370,9 +1378,9 @@ a:focus-visible {
   justify-content: center;
 }
 
-/* The links in a row need 1024px at the usual text size, and more with larger text: the width is in
-   rem, so the menu button takes over in time. */
-@media (min-width: 64rem) {
+/* The links stand in a row from 1024px at the usual text size, and later with larger text: the width is in
+   rem, so the menu button takes over in time. Smaller text does not make the row fit earlier: hence both. */
+@media (min-width: 64rem) and (min-width: 1024px) {
   .minimal-nav-links {
     display: flex;
   }
@@ -1398,6 +1406,11 @@ a:focus-visible {
 @media (max-height: 480px) {
   .minimal-navigation-bar:not(:has(.minimal-nav-mobile-menu)) {
     position: absolute;
+  }
+
+  /* No header stays above the place a link jumps to. */
+  .main-page-wrapper [id] {
+    scroll-margin-top: var(--spacing-md);
   }
 }
 
