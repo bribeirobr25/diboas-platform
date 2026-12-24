@@ -47,13 +47,13 @@ apps/web/public/assets/
 
 ## Image Formats
 
-Assets use **AVIF**, with the two page-only exceptions below. Next.js `<Image>` handles format negotiation and responsive sizing at build time. The `next.config.js` image optimization is configured for AVIF and WebP output formats.
+Assets use **AVIF**, with the three page-only exceptions below. Next.js `<Image>` handles format negotiation and responsive sizing at build time. The `next.config.js` image optimization is configured for AVIF and WebP output formats.
 
 **Exception 1, page-only: `public/assets/btc-history/`** (plan P18, `/learn/bitcoin-history`). Its 980 WebP files are btc-history's own pre-sized variants, copied only by `apps/web/scripts/btc-history/sync.mjs`, served as plain `<img srcset>` with measured `sizes`, never through `next/image`, and never edited by hand (gate `BTC-SYNC-1` re-hashes every file). The sync strips each file's EXIF and XMP metadata, which the source agencies' photos carry (names, contacts, camera serials); `images.test.ts` fails on any shipped file that still has it or whose real width differs from its name. Do not add other assets to that folder or convert its files to AVIF.
 
 **Exception 2, page-only: the drawings in `public/assets/gold-history/`** (`/learn/gold-history`). Sixteen small SVG files drawn for that page, served as they are (`unoptimized`), with no scripts and no outside references (`goldHistoryContent.test.ts`). The page's six authentic pictures are AVIF.
 
-**Pictures of the Learn stories: `public/assets/stories/`**, AVIF. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
+**Pictures of the Learn stories: `public/assets/stories/`**, AVIF. **Exception 3:** a Creative Commons picture stays in its original JPEG, served as it is (`unoptimized`), because the page says we did not change it. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
 
 When adding new assets:
 

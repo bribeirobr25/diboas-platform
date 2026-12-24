@@ -21,12 +21,17 @@ const read = (locale: string, ns: string) =>
 const REFORMS = '/learn/monetary-reforms';
 const FRANKLIN = '/learn/franklin-compound-interest';
 const GROWTH = '/learn/growth-is-not-a-straight-line';
+const GERMANY = '/learn/germany-hyperinflation-1923';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
  */
 const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
-  'monetary-reforms': { links: ['/tools/inflation-impact'], details: true, html: 33_300 },
+  'monetary-reforms': {
+    links: ['/tools/inflation-impact', '/learn/germany-hyperinflation-1923'],
+    details: true,
+    html: 33_300,
+  },
   'franklin-compound-interest': {
     links: [
       '/tools/compound-interest',
@@ -44,6 +49,11 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     ],
     details: true,
     html: 31_000,
+  },
+  'germany-hyperinflation-1923': {
+    links: ['/tools/inflation-impact', '/learn/monetary-reforms'],
+    details: false,
+    html: 31_100,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -238,6 +248,57 @@ test.describe('Growth is not a straight line', () => {
       [100, 80, 96, 100, 105, 110.25].forEach((value, i) =>
         expect(bars[i] / bars[0]).toBeCloseTo(value / 100, 2)
       );
+    }
+  });
+});
+
+test.describe("When tomorrow's groceries cost more", () => {
+  test('should show both photographs whole, from their original files, inside the text column', async ({
+    page,
+  }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/en${GERMANY}`);
+      await settled(page);
+      const text = (await page.locator('article p').last().boundingBox())!;
+      for (const [file, w, h] of [
+        ['million-mark-pad', 792, 544],
+        ['rentenmark-queue', 799, 524],
+      ] as const) {
+        const photo = page.locator(`article img[src$="/assets/stories/${file}.jpg"]`);
+        await photo.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBe(w);
+        const box = (await photo.boundingBox())!;
+        expect(box.width / box.height).toBeCloseTo(w / h, 2);
+        expect(box.width).toBeLessThanOrEqual(w);
+        expect(box.x).toBeCloseTo(text.x, 0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  test('should keep the two prices readable when the text is twice as large', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const locale of ['de', 'es']) {
+      await page.goto(`/${locale}${GERMANY}`);
+      await settled(page);
+      await page.addStyleTag({
+        content: 'article figure ul, article figure li * { font-size: 32px !important; }',
+      });
+      const boxes = await page.locator('article figure li').evaluateAll((els) =>
+        els.map((el) => {
+          const { left, right, top } = el.getBoundingClientRect();
+          return { left, right, top, cut: el.scrollWidth > el.clientWidth };
+        })
+      );
+      expect(boxes).toHaveLength(2);
+      expect(boxes[1].top).toBeGreaterThan(boxes[0].top);
+      for (const b of boxes) {
+        expect(b.cut).toBe(false);
+        expect(b.right).toBeLessThanOrEqual(320);
+      }
     }
   });
 });

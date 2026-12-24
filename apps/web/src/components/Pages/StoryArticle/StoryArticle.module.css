@@ -295,8 +295,17 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  max-width: var(--dimension-280);
   margin: 0;
+}
+
+.photoOpening {
+  max-width: var(--dimension-280);
+}
+
+/* The whole text column, never larger than the file itself. */
+.photoWide .picture {
+  max-width: 100%;
+  width: auto;
 }
 
 .picture {
@@ -336,7 +345,7 @@
     margin-right: calc(-1 * var(--dimension-120));
   }
 
-  .photo {
+  .photoOpening {
     grid-column: 2;
     grid-row: 1 / span 2;
     padding-top: var(--spacing-5xl);
@@ -446,6 +455,16 @@
 /* The part of the line that crosses a taller bar. */
 .barLineOver {
   stroke: var(--color-slate-50);
+}
+
+/* Two equal boxes, stacked when the words need the room. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (forced-colors: active) {

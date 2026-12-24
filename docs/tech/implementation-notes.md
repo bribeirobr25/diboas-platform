@@ -1444,10 +1444,12 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   in the text; the number the reader sees is the position in the registry.
 - **A changed text fails `storyContent.test.ts`** until it has been read again and its hash updated in `approved.ts`.
 - **1944 and 1971 are told only in the gold timeline;** stories link to them.
-- **A picture** (`photo`) comes after the first section in the page's order at every width; from 1100 px it sits beside the
-  text by grid, never by `order`. Its real width, height and checksum are in the registry with the holder's page, credit
+- **Pictures** (`photos`) have a place. `opening`: after the first section in the page's order at every width; from 1100 px
+  it sits beside the text by grid, never by `order`. `lead`: after the title. Or after a paragraph of a section. Its real width, height and checksum are in the registry with the holder's page, credit
   and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its
   description takes its place, also when the error came before React listened.
+- **A Creative Commons picture** (`licence`) is served as its original file (`unoptimized`, no AVIF), so "not changed by
+  us" is true. Under it: the credit the holder asks for, the licence link, and what others changed.
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.

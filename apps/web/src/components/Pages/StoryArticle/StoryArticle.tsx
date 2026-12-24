@@ -3,12 +3,13 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
 import { citedPlaces, needText, storyParagraphs } from '@/lib/stories/citations';
-import type { Story, StoryBlock, StoryFigureId } from '@/lib/stories/types';
+import type { Story, StoryBlock, StoryFigureId, StoryPhotoData } from '@/lib/stories/types';
 import { StoryPhoto } from './StoryPhoto';
 import { StorySources } from './StorySources';
 import { StoryText } from './StoryText';
 import { GrowingBalance } from './figures/GrowingBalance';
 import { ThreeChanges } from './figures/ThreeChanges';
+import { BreadPrice } from './figures/BreadPrice';
 import { ChangingValue, FixedInterest } from './figures/ValueBars';
 import styles from './StoryArticle.module.css';
 
@@ -25,6 +26,7 @@ const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => 
     'growing-balance': GrowingBalance,
     'changing-value': ChangingValue,
     'fixed-interest': FixedInterest,
+    'bread-price': BreadPrice,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */
@@ -53,6 +55,12 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
     return <Figure key={id} t={(key) => t(`figures.${id}.${key}`)} />;
   };
 
+  const photosAt = (fits: (place: StoryPhotoData['place']) => boolean) =>
+    (story.photos ?? [])
+      .filter((photo) => fits(photo.place))
+      .map((photo) => <StoryPhoto key={photo.id} photo={photo} t={t} ui={ui} />);
+  const opening = photosAt((place) => place === 'opening');
+
   const renderBlock = (block: StoryBlock) => {
     switch (block.kind) {
       case 'section': {
@@ -62,6 +70,10 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
             <Fragment key={p.place}>
               <p className={styles.body}>{text(p.text, p.place)}</p>
               {block.figure?.after === i ? renderFigure(block.figure.id) : null}
+              {photosAt(
+                (place) =>
+                  typeof place === 'object' && place.section === block.id && place.after === i
+              )}
             </Fragment>
           ));
         return (
@@ -118,15 +130,16 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
 
   return (
     <article className={styles.article}>
-      {story.photo ? (
+      {opening.length > 0 ? (
         <div className={styles.opening}>
           {header}
           {renderBlock(first)}
-          <StoryPhoto photo={story.photo} t={t} />
+          {opening}
         </div>
       ) : (
         <>
           {header}
+          {photosAt((place) => place === 'lead')}
           {renderBlock(first)}
         </>
       )}

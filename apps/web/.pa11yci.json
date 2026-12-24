@@ -65,6 +65,14 @@
       "screenCapture": "./pa11y-screenshots/learn-growth-is-not-a-straight-line-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/germany-hyperinflation-1923",
+      "screenCapture": "./pa11y-screenshots/learn-germany-hyperinflation-1923.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/germany-hyperinflation-1923",
+      "screenCapture": "./pa11y-screenshots/learn-germany-hyperinflation-1923-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

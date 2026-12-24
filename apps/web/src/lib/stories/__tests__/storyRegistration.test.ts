@@ -34,6 +34,10 @@ const ELSEWHERE: Record<StoryId, [string, string]> = {
     'Down 20%, up 20%. Back to the start?',
     'Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources',
   ],
+  'germany-hyperinflation-1923': [
+    'Germany, 1914–1923',
+    'Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs',
+  ],
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(

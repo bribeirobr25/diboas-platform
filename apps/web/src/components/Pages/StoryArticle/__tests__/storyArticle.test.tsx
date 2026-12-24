@@ -326,4 +326,73 @@ describe('Learn story article', () => {
     show('franklin-compound-interest', 'en');
     expect(href('Growth is not a straight line')).toBe('/learn/growth-is-not-a-straight-line');
   });
+
+  it('should tell the story of Germany in the approved order, with its two photographs', () => {
+    const page = show('germany-hyperinflation-1923', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Germany · 1914',
+      "When tomorrow's groceries cost more",
+      'Have you ever taken',
+      'October 1923. According to the archive',
+      'How did it get to this point?',
+      'The government kept borrowing',
+      'A shopping list that changed every day',
+      'not a bigger loaf',
+      'The same kilo of bread',
+      'Around 69,000 marks',
+      'More than 200 billion marks',
+      'not a national price index',
+      'paid daily',
+      'A new currency',
+      'for one trillion old marks',
+      'November 1923, Berlin.',
+      'Being able to compare prices',
+      'what does this have to do',
+      'example is invented',
+      'Keep exploring',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(text).not.toMatch(/→|times (more|as)|×/);
+  });
+
+  it('should show a licensed photograph from its original file, with credit, licence and changes', () => {
+    show('germany-hyperinflation-1923', 'de');
+    const [pad, bread, queue] = screen.getAllByRole('figure');
+    expect(within(bread).getAllByRole('listitem')).toHaveLength(2);
+    expect(bread.querySelector('ul')?.getAttribute('role')).toBe('list');
+    for (const [figure, file, credit, loading, priority] of [
+      [pad, 'million-mark-pad', 'Bild 102-00193', 'eager', 'high'],
+      [queue, 'rentenmark-queue', 'Bild 183-H29263', 'lazy', null],
+    ] as const) {
+      const img = within(figure).getByRole('img');
+      expect(new URL(img.getAttribute('src')!, 'http://x').pathname).toBe(
+        `/assets/stories/${file}.jpg`
+      );
+      expect(img.getAttribute('srcset')).toBeNull();
+      expect(img.getAttribute('loading')).toBe(loading);
+      expect(img.getAttribute('fetchpriority')).toBe(priority);
+      const [source, licence] = within(figure).getAllByRole('link');
+      expect(source.textContent).toBe(`Bundesarchiv, ${credit} / CC-BY-SA 3.0`);
+      expect(source.getAttribute('lang')).toBe('de');
+      expect(source.getAttribute('href')).toContain('commons.wikimedia.org/wiki/File:Bundesarchiv');
+      expect(licence.textContent).toBe('Lizenz: CC BY-SA 3.0 Deutschland');
+      expect(licence.getAttribute('href')).toBe(
+        'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en'
+      );
+      expect(figure.textContent).toContain('von uns nicht verändert');
+    }
+  });
+
+  it('should lead between the story of Germany and the story of new currencies', () => {
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    show('germany-hyperinflation-1923', 'en');
+    expect(href('When countries change their money')).toBe('/learn/monetary-reforms');
+    expect(href('inflation impact calculator')).toBe('/tools/inflation-impact');
+    cleanup();
+    show('monetary-reforms', 'en');
+    expect(href("When tomorrow's groceries cost more")).toBe('/learn/germany-hyperinflation-1923');
+  });
 });

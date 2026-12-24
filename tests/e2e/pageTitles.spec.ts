@@ -27,6 +27,7 @@ const ROUTES = [
   '/learn/monetary-reforms',
   '/learn/franklin-compound-interest',
   '/learn/growth-is-not-a-straight-line',
+  '/learn/germany-hyperinflation-1923',
   '/tools',
   '/tools/money-jobs',
   '/tools/idle-cash',

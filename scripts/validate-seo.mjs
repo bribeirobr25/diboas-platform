@@ -55,7 +55,7 @@ const KEY_TO_ROUTE = {
 // ---------- parse PAGE_SEO_CONFIG (source-level) ----------
 const seoSrc = read('apps/web/src/lib/seo/constants.ts');
 const entryRe =
-  /^  '?([a-z/-]+)'?: \{\s*\n\s*title: (['"])([\s\S]*?)\2,\s*\n\s*description:\s*\n?\s*(['"])([\s\S]*?)\4,/gm;
+  /^  '?([a-z0-9/-]+)'?: \{\s*\n\s*title: (['"])([\s\S]*?)\2,\s*\n\s*description:\s*\n?\s*(['"])([\s\S]*?)\4,/gm;
 const entries = {};
 let m;
 while ((m = entryRe.exec(seoSrc))) entries[m[1]] = { title: m[3], description: m[5] };
@@ -114,7 +114,7 @@ for (const r of routes) {
 
 // ---------- learn flip pairs ----------
 const registry = read('apps/web/src/lib/learn/registry.ts');
-const talkRe = /'([a-z-]+)': \{[\s\S]*?slug: '([a-z-]+)'[\s\S]*?status: '(\w+)'/g;
+const talkRe = /'([a-z0-9-]+)': \{[\s\S]*?slug: '([a-z0-9-]+)'[\s\S]*?status: '(\w+)'/g;
 while ((m = talkRe.exec(registry))) {
   const [, , slug, status] = m;
   const hasEntry = `learn/${slug}` in entries;

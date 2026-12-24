@@ -24,6 +24,7 @@ export const STORIES = {
       { kind: 'details' },
     ],
     links: {
+      germany: ROUTES.LEARN_GERMANY_1923,
       zig: `${ROUTES.LEARN_GOLD_HISTORY}#story-zimbabwe-zig`,
       gold1971: `${ROUTES.LEARN_GOLD_HISTORY}#story-gold-window-1971`,
       inflation: '/tools/inflation-impact',
@@ -100,17 +101,21 @@ export const STORIES = {
     messages: 'stories.franklin-compound-interest',
     ogType: 'learn-franklin-compound-interest',
     period: true,
-    photo: {
-      id: 'franklin-print',
-      file: '/assets/stories/franklin-print.avif',
-      width: 775,
-      height: 1024,
-      sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
-      source: 'https://www.loc.gov/pictures/item/2003674083/',
-      credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
-      rights:
-        'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
-    },
+    photos: [
+      {
+        id: 'franklin-print',
+        place: 'opening',
+        file: '/assets/stories/franklin-print.avif',
+        width: 775,
+        height: 1024,
+        sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+        source: 'https://www.loc.gov/pictures/item/2003674083/',
+        credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
+        language: 'en',
+        rights:
+          'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'help' },
       { kind: 'section', id: 'plan' },
@@ -211,6 +216,80 @@ export const STORIES = {
         id: 'performance',
         url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47',
         language: 'en',
+      },
+    ],
+  },
+  'germany-hyperinflation-1923': {
+    id: 'germany-hyperinflation-1923',
+    path: ROUTES.LEARN_GERMANY_1923,
+    messages: 'stories.germany-hyperinflation-1923',
+    ogType: 'learn-germany-hyperinflation-1923',
+    period: true,
+    photos: [
+      {
+        id: 'million-mark-pad',
+        place: 'lead',
+        file: '/assets/stories/million-mark-pad.jpg',
+        width: 792,
+        height: 544,
+        sha256: '471fa9b5a60d879408f34258ac3d6a68f1e38cd827c703662f27256d08d680e7',
+        source:
+          'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00193,_Inflation,_Ein-Millionen-Markschein.jpg',
+        credit: 'Bundesarchiv, Bild 102-00193 / CC-BY-SA 3.0',
+        language: 'de',
+        licence: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
+        rights:
+          'CC BY-SA 3.0 Germany, given to Wikimedia Commons by the German Federal Archives. Unknown photographer, October 1923. The original file of the Commons page, unchanged.',
+      },
+      {
+        id: 'rentenmark-queue',
+        place: { section: 'currency-reform', after: 0 },
+        file: '/assets/stories/rentenmark-queue.jpg',
+        width: 799,
+        height: 524,
+        sha256: '36f164bcbd691b2d89a1b6e74e9d9d2c9c5778a5db44cf8507861f10758b9d50',
+        source:
+          'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H29263,_Berlin,_Ausgabe_der_neuen_Rentenmark.jpg',
+        credit: 'Bundesarchiv, Bild 183-H29263 / CC-BY-SA 3.0',
+        language: 'de',
+        licence: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
+        rights:
+          'CC BY-SA 3.0 Germany, given to Wikimedia Commons by the German Federal Archives. Unknown photographer, November 1923. The original file of the Commons page, unchanged.',
+      },
+    ],
+    blocks: [
+      { kind: 'section', id: 'origins' },
+      { kind: 'section', id: 'daily-life', figure: { id: 'bread-price', after: 0 } },
+      { kind: 'section', id: 'currency-reform' },
+      { kind: 'section', id: 'your-life', note: true },
+      { kind: 'nextStep' },
+    ],
+    links: { inflation: '/tools/inflation-impact', reforms: ROUTES.LEARN_MONETARY_REFORMS },
+    sources: [
+      {
+        id: 'war',
+        url: 'https://www.bundesbank.de/en/tasks/topics/inflation-lessons-learnt-from-history-666006',
+        language: 'en',
+      },
+      {
+        id: 'bread',
+        url: 'https://www.dhm.de/lemo/bestand/objekt/ba103373',
+        language: 'de',
+      },
+      {
+        id: 'rentenmark',
+        url: 'https://www.bundesbank.de/resource/blob/607868/195d1b540a2053d42fe9f2b735835115/mL/das-papiergeld-im-deutschen-reich-data.pdf#page=47',
+        language: 'de',
+      },
+      {
+        id: 'old-notes',
+        url: 'https://www.bundesbank.de/resource/blob/607316/a59d865e30ec35e44bf8bbed551dbcb4/472B63F073F071307366337C94F8C870/glanzstuecke-2014-data.pdf#page=25',
+        language: 'de',
+      },
+      {
+        id: 'meaning',
+        url: 'https://www.bundesbank.de/resource/blob/606038/e237b812d7c3ecd355228f6b38050d3f/472B63F073F071307366337C94F8C870/geld-und-geldpolitik-data.pdf#page=117',
+        language: 'de',
       },
     ],
   },
