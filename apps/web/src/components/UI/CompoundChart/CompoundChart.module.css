@@ -71,6 +71,13 @@
   stroke-dasharray: none;
 }
 
+/* Lines with their own patterns: the pattern alone tells them apart in forced colours. */
+@media (forced-colors: active) {
+  .pathPatterned {
+    stroke: CanvasText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pathAnimated {
     animation: none;

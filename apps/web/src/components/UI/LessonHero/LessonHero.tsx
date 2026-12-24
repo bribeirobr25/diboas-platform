@@ -106,7 +106,7 @@ export function LessonHero({
             height={675}
             // A small decorative picture (docs #393): its real size, and no preload ahead of the title.
             loading="eager"
-            sizes="(max-width: 767px) 267px, 200px"
+            sizes="(max-width: 480px) 214px, (max-width: 767px) 267px, 200px"
             className={styles.illustrationImg}
           />
         )}

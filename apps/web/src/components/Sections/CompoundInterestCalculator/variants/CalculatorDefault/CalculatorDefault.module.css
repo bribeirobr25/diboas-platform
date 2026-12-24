@@ -252,7 +252,30 @@
   background: var(--color-teal-700);
 }
 
+/* The line's colour and pattern (Talk 1). On a phone the chart is scaled down and this is not. */
+.legendLine {
+  width: var(--spacing-3xl);
+  height: var(--spacing-sm);
+}
+
+/* Smaller on a phone, so that the name keeps its line. */
+@media (max-width: 479px) {
+  .legendItem:has(.legendLine) {
+    column-gap: var(--spacing-sm);
+  }
+  .legendLine {
+    width: var(--spacing-2xl);
+  }
+}
+
+@media (forced-colors: active) {
+  .legendLine line {
+    stroke: CanvasText;
+  }
+}
+
 .legendLabel {
+  min-width: 0;
   color: var(--color-slate-700);
 }
 

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "When income and expenses meet",
-    "description": "See why the gap between income and spending matters, and why 70% is just an example."
+    "title": "Income and expenses: understanding your budget",
+    "description": "What is left when required expenses are paid, and what happens when they rise? Two small calculations, and why 70% is an example and not a limit."
   },
   "lesson": {
     "h1": "When income and expenses meet",
@@ -18,7 +18,7 @@
     "title": "When expenses change",
     "intro": [
       "If income rises, expenses may rise as well. Sometimes that is a choice, and sometimes it is rent, energy, childcare or a health expense that changes. The gap may grow, shrink or vanish.",
-      "A simple example: income of $1,000 with $900 of required expenses leaves $100. If required expenses increase to $1,050, there is a shortfall of $50. No saving rule fixes that arithmetic on its own."
+      "A simple example: income of $1,000 with $900 of required expenses **leaves $100**. If required expenses increase to $1,050, there is **a shortfall of $50**. No saving rule fixes that arithmetic on its own."
     ]
   },
   "beat3": {
@@ -34,7 +34,7 @@
       "The gap may also have to cover debt payments. Let's talk next about what interest on debt means."
     ],
     "cta": {
-      "primary": "Back to Money Jobs",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",

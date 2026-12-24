@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "What does 10% mean?",
-    "description": "A tenth is an example, not a rule. Let's work out what a percentage means."
+    "title": "Saving 10%: what does it mean in practice?",
+    "description": "One well-known source of the idea of saving a tenth, what 10% is in real amounts, and why it is an example and not a rule that everyone must follow."
   },
   "lesson": {
     "h1": "What does 10% mean?",
@@ -26,7 +26,7 @@
     "title": "See how repeated amounts add up",
     "intro": [
       "Suppose a person has enough surplus to put $300 aside each month.",
-      "At a constant illustrative {scenarioConservative} rate over twelve years, $300 monthly contributions could reach about {scenarioMonthlyResult}. This is a rounded hypothetical estimate, not the money anyone is owed. Contributions alone total $43,200. The difference is modeled growth, not guaranteed income. Costs, taxes, inflation and currency changes are excluded in this illustration.",
+      "At a constant illustrative {scenarioConservative} rate over twelve years, $300 monthly contributions could reach **about {scenarioMonthlyResult}**. **Contributions alone total $43,200.** The difference is modeled growth; the approximate total is not guaranteed. Costs, taxes, inflation and currency changes are excluded in this illustration.",
       "The standalone calculator explains its own assumptions. Enter an invented number or one that makes sense for the example you want to explore."
     ],
     "toolTagline": "A percentage is a description, not a promise.",
@@ -36,7 +36,7 @@
       "How much depends on the money available. The next conversation looks at the difference between income and spending."
     ],
     "cta": {
-      "primary": "Back to the calculator",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",

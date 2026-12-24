@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/config';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { LESSONS, LESSON_SOURCES, getSeriesLessons } from '@/lib/learn';
+import { generateLessonMetadata } from '@/lib/learn/lessonMetadata';
 
 const ROOT = join(__dirname, '../../../../../../packages/i18n/translations');
 type Json = Record<string, unknown>;
@@ -113,7 +114,7 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
       'clearing-debt',
       'putting-it-together',
     ])
-      expect(at(read(locale, `learn-${ns}`), 'beat3.cta.primary'), ns).toContain(jobs);
+      expect(at(read(locale, `learn-${ns}`), 'beat3.toolDeepLink'), ns).toContain(jobs);
   });
 
   it('should name Talk 1 by its current title wherever a tool page links to it', () => {
@@ -125,6 +126,147 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
       .filter((link) => (link.href ?? '/learn/compound-interest') !== '/business');
     expect(links).toHaveLength(9);
     for (const link of links) expect(link.linkText).toContain(title);
+  });
+});
+
+// Docs #413. Written by hand, never read from the catalogue under test.
+const TOOL_SECTION: Record<string, [calculator: string, section: string]> = {
+  en: ['Back to the calculator', 'Back to the tool section'],
+  'pt-BR': ['Voltar à calculadora', 'Voltar à seção da ferramenta'],
+  es: ['Volver a la calculadora', 'Volver a la sección de la herramienta'],
+  de: ['Zurück zum Rechner', 'Zurück zum Abschnitt mit dem Rechner'],
+};
+/** Shared labels of `learn.json`: the example's caption, Talk 1's three lines, its date line. */
+const LABELS: Record<string, [caption: string, lines: string[], updated: string]> = {
+  en: [
+    'Worked example',
+    [
+      'Example A ({scenarioConservative})',
+      'Example B ({scenarioHistorical})',
+      'Example C ({scenarioOptimistic})',
+    ],
+    'Calculator assumptions last updated:',
+  ],
+  'pt-BR': [
+    'Exemplo com números fictícios',
+    [
+      'Exemplo A ({scenarioConservative})',
+      'Exemplo B ({scenarioHistorical})',
+      'Exemplo C ({scenarioOptimistic})',
+    ],
+    'Última atualização das premissas da calculadora:',
+  ],
+  es: [
+    'Ejemplo con cifras ficticias',
+    [
+      'Ejemplo A ({scenarioConservative})',
+      'Ejemplo B ({scenarioHistorical})',
+      'Ejemplo C ({scenarioOptimistic})',
+    ],
+    'Última actualización de los supuestos de la calculadora:',
+  ],
+  de: [
+    'Rechenbeispiel',
+    [
+      'Beispiel A ({scenarioConservative})',
+      'Beispiel B ({scenarioHistorical})',
+      'Beispiel C ({scenarioOptimistic})',
+    ],
+    'Annahmen des Rechners zuletzt aktualisiert:',
+  ],
+};
+const LEGAL_LINES: Record<string, [disclosure: string, projection: string]> = {
+  en: [
+    "I run diBoaS, so check the math yourself. I'm not going to tell you what to do.",
+    'Illustrative figures based on historical compound interest assumptions. Past performance does not guarantee future results. Use only money you can afford to lose. diBoaS is not a bank and your funds are not insured.',
+  ],
+  'pt-BR': [
+    'Eu toco a diBoaS, então confere a conta você mesmo. Eu não vou te dizer o que fazer.',
+    'Valores ilustrativos baseados em premissas históricas de juros compostos. Desempenho passado não garante resultados futuros. Use apenas dinheiro que você pode perder. O diBoaS não é um banco e seus fundos não são segurados.',
+  ],
+  es: [
+    'Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer.',
+    'Cifras ilustrativas basadas en supuestos históricos de interés compuesto. Rentabilidades pasadas no garantizan resultados futuros. Usa solo dinero que puedas permitirte perder. diBoaS no es un banco y tus fondos no están asegurados.',
+  ],
+  de: [
+    'Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst.',
+    'Veranschaulichende Zahlen basierend auf historischen Annahmen zum Zinseszins. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Verwende nur Geld, das du verlieren kannst. diBoaS ist keine Bank und deine Gelder sind nicht versichert.',
+  ],
+};
+
+describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (locale) => {
+  const talks = Object.values(LESSONS);
+
+  it('should name the part the end button leads to: the calculator in Talk 1, else the tool section', () => {
+    for (const talk of talks)
+      expect(at(read(locale, talk.namespace), 'beat3.cta.primary'), talk.id).toBe(
+        TOOL_SECTION[locale][talk.blocks.beat3Tool.kind === 'embeddedCalculator' ? 0 : 1]
+      );
+  });
+
+  it('should frame a paragraph with real amounts as the worked example, with a result in bold', () => {
+    for (const talk of talks) {
+      const { example, beat3Tool } = talk.blocks;
+      expect(Boolean(example), talk.id).toBe(beat3Tool.kind === 'toolCard');
+      if (!example) continue;
+      const text = at(
+        read(locale, talk.namespace),
+        `${example.beat}.${example.list}.${example.index}`
+      );
+      expect(text.match(/\d/g)?.length ?? 0, talk.id).toBeGreaterThanOrEqual(6);
+      const bold = text.match(/\*\*[^*]+\*\*/g) ?? [];
+      expect(bold.length, talk.id).toBeGreaterThanOrEqual(1);
+      expect(text.replace(/\*\*[^*]+\*\*/g, ''), `${talk.id}: unpaired mark`).not.toContain('*');
+    }
+  });
+
+  it('should have a closing heading of its own exactly where the registry says so', () => {
+    for (const talk of talks)
+      expect(Boolean(at(read(locale, talk.namespace), 'beat3.closingTitle')), talk.id).toBe(
+        Boolean(talk.blocks.ownClosingTitle)
+      );
+    expect(talks.filter((t) => t.blocks.ownClosingTitle).map((t) => t.id)).toEqual([
+      'putting-it-together',
+    ]);
+  });
+
+  it('should give every talk its own search title and description, and one name everywhere else', () => {
+    const seo = talks.map((t) => read(locale, t.namespace).seo as Json);
+    for (const field of ['title', 'description'])
+      expect(new Set(seo.map((s) => s[field])).size, field).toBe(talks.length);
+    for (const talk of talks)
+      expect(at(read(locale, 'learn'), `arc.${talk.id}.title`), talk.id).toBe(
+        at(read(locale, talk.namespace), 'lesson.h1')
+      );
+  });
+
+  it('should say the search title in the tab and the name of the talk on a shared link', async () => {
+    for (const talk of talks) {
+      const own = read(locale, talk.namespace);
+      const meta = await generateLessonMetadata(talk.id, locale);
+      expect(meta.title, talk.id).toBe(at(own, 'seo.title'));
+      for (const card of [meta.openGraph, meta.twitter]) {
+        expect(card?.title, talk.id).toBe(at(own, 'lesson.h1'));
+        expect(card?.description, talk.id).toBe(at(own, 'seo.description'));
+      }
+    }
+  });
+
+  it('should keep the approved words of the example caption and of the calculator in Talk 1', () => {
+    const own = read(locale, 'learn');
+    const label = (key: string) => at(own, `redesign.lessonCalculator.${key}`);
+    expect([
+      at(own, 'redesign.reading.exampleCaption'),
+      ['outputConservative', 'outputHistorical', 'outputOptimistic'].map(label),
+      label('lastUpdatedLabel'),
+    ]).toEqual(LABELS[locale]);
+  });
+
+  it('should keep the two texts that wait for the founder as Legal approved them', () => {
+    expect(at(read(locale, 'learn'), 'redesign.reading.disclosure')).toBe(LEGAL_LINES[locale][0]);
+    expect(at(read(locale, 'common'), 'disclaimers.educationalProjection')).toBe(
+      LEGAL_LINES[locale][1]
+    );
   });
 });
 

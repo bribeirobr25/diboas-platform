@@ -120,9 +120,12 @@ const CURRENCY = new RegExp(
   'u'
 );
 
-/** Accent-free and lower-case: "Protégete" → "protegete", "geschützt" → "geschutzt". */
+/** Accent-free, lower-case and without emphasis marks: "Protégete" → "protegete", "**real**" → "real". */
 function normalize(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return text
+    .normalize('NFD')
+    .replace(/[\p{M}*]/gu, '')
+    .toLowerCase();
 }
 
 /** Sentences: split at . ! ? ; or a line break followed by space or the end (so a thousands separator never splits). */
@@ -316,6 +319,7 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'Tus ahorros, a salvo de la inflación.',
       'Protégete de la devaluación del peso.',
       'A hedge against inflation.',
+      'Your savings, inflation-**proof**.',
       'Your savings, inflation-proof.',
       'Dein Geld ist gegen Inflation abgesichert.',
       'Inflationsschutz für deine Ersparnisse in Euro.',

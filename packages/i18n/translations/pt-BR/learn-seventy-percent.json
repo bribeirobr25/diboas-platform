@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Quando a renda encontra as despesas",
-    "description": "Veja por que a diferença entre o que entra e o que sai importa, e por que 70% é só um exemplo."
+    "title": "Renda e despesas: como entender o orçamento",
+    "description": "O que sobra depois das despesas obrigatórias, e o que muda quando elas sobem? Duas contas simples, e por que 70% é um exemplo, não um limite."
   },
   "lesson": {
     "h1": "Quando a renda encontra as despesas",
@@ -18,7 +18,7 @@
     "title": "Quando os gastos mudam",
     "intro": [
       "Se a renda aumenta, os gastos também podem aumentar. Às vezes é uma escolha; outras vezes mudam o aluguel, a luz, o cuidado com as crianças ou uma despesa de saúde. A sobra pode aumentar, diminuir ou desaparecer.",
-      "Uma conta simples: renda de R$ 1.000 e despesas obrigatórias de R$ 900 deixam R$ 100. Se os gastos obrigatórios sobem para R$ 1.050, faltam R$ 50. Nenhuma regra de poupança resolve essa conta sozinha."
+      "Uma conta simples: renda de R$ 1.000 e despesas obrigatórias de R$ 900 **deixam R$ 100**. Se os gastos obrigatórios sobem para R$ 1.050, **faltam R$ 50**. Nenhuma regra de poupança resolve essa conta sozinha."
     ]
   },
   "beat3": {
@@ -34,7 +34,7 @@
       "A sobra também pode precisar cobrir pagamentos de dívidas. No próximo papo, vamos falar do que significam os juros de uma dívida."
     ],
     "cta": {
-      "primary": "Voltar ao Dinheiro com Função",
+      "primary": "Voltar à seção da ferramenta",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

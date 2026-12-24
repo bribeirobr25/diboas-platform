@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Wie Geld wachsen kann",
-    "description": "Wie können Zinsen selbst Zinsen bringen? Unterscheiden wir Einzahlungen und Erträge."
+    "title": "Wie Zinseszins funktioniert: ein Beispiel",
+    "description": "Was passiert, wenn Zinsen selbst Zinsen bringen? Ein einfaches Beispiel mit 1.000 € und ein Rechner für eigene Zahlen. Beispielzinssätze, keine Prognose."
   },
   "lesson": {
     "h1": "Wie Geld wachsen kann",
@@ -103,7 +103,7 @@
     "tableHeaderRate": "Jahreszins",
     "tableHeaderTotal": "Nach {years, plural, one {# Jahr} other {# Jahren}}",
     "loadingState": "Wird berechnet…",
-    "calibrationNote": "Die als konservativ ({scenarioConservative}), historisch ({scenarioHistorical}) und optimistisch ({scenarioOptimistic}) bezeichneten Szenarien nutzen konstante Beispielzinssätze. Die Namen stehen weder für Garantien noch für tatsächliche historische Verläufe oder Wahrscheinlichkeiten. Der Bank-Referenzwert ist eine sprachversionsbezogene Schätzung, nicht der Zinssatz deines eigenen Kontos. Inflation, Wechselkursänderungen, Kosten und Steuern sind in der Lernrechnung nicht berücksichtigt."
+    "calibrationNote": "Die drei Beispiele verwenden konstante Jahreszinssätze: {scenarioConservative}, {scenarioHistorical} und {scenarioOptimistic}. Sie stehen weder für Garantien noch für tatsächliche historische Verläufe oder Wahrscheinlichkeiten. Der Bank-Referenzwert ist eine sprachversionsbezogene Schätzung, nicht der Zinssatz deines eigenen Kontos. Inflation, Wechselkursänderungen, Kosten und Steuern sind in der Lernrechnung nicht berücksichtigt."
   },
   "quiz": {
     "q1": {

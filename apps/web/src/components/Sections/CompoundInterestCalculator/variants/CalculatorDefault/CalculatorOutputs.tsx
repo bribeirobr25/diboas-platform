@@ -10,6 +10,7 @@ import {
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { CompoundChart } from '@/components/UI/CompoundChart';
 import { LucideIcon, Info } from '@/components/UI/LucideIcon';
+import { LESSON_LINES } from './lessonLines';
 import styles from './CalculatorDefault.module.css';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 
@@ -65,6 +66,7 @@ export function CalculatorOutputs({
     engine === 'tool' && isHedgedCurrency(LOCALE_CURRENCY[inputEcho.locale])
       ? intl.formatMessage({ id: 'tools-shared.scenarios.usdSuffix' })
       : '';
+  // The lesson calls the three rates examples A, B and C (docs #413); the tools keep their names.
   const scenarioLabels: Readonly<Record<SeriesKey, string>> = {
     bank: intl.formatMessage({
       id: isLesson
@@ -72,12 +74,23 @@ export function CalculatorOutputs({
         : 'learn-compound-interest.calculator.outputBank',
     }),
     conservative:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputConservative' }) +
-      usdSuffix,
+      intl.formatMessage({
+        id: isLesson
+          ? 'learn.redesign.lessonCalculator.outputConservative'
+          : 'learn-compound-interest.calculator.outputConservative',
+      }) + usdSuffix,
     historical:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputHistorical' }) + usdSuffix,
+      intl.formatMessage({
+        id: isLesson
+          ? 'learn.redesign.lessonCalculator.outputHistorical'
+          : 'learn-compound-interest.calculator.outputHistorical',
+      }) + usdSuffix,
     optimistic:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputOptimistic' }) + usdSuffix,
+      intl.formatMessage({
+        id: isLesson
+          ? 'learn.redesign.lessonCalculator.outputOptimistic'
+          : 'learn-compound-interest.calculator.outputOptimistic',
+      }) + usdSuffix,
   };
 
   // Phase I.4 (2026-05-23): scenario rate tooltips. Bank scenario has no
@@ -115,6 +128,7 @@ export function CalculatorOutputs({
         reducedMotion={reducedMotion}
         ariaLabel={chartAriaLabel}
         scenarioLabels={scenarioLabels}
+        lineStyles={isLesson ? LESSON_LINES : undefined}
         tableLabels={{
           scenario: intl.formatMessage({
             id: 'learn-compound-interest.calculator.tableHeaderScenario',
@@ -133,7 +147,25 @@ export function CalculatorOutputs({
           const tip = scenarioTooltips[s.scenario];
           return (
             <li key={s.scenario} className={styles.legendItem} data-scenario={s.scenario}>
-              <span className={styles.legendSwatch} data-scenario={s.scenario} aria-hidden="true" />
+              {isLesson ? (
+                <svg className={styles.legendLine} viewBox="0 0 32 8" aria-hidden="true">
+                  <line
+                    x1="0"
+                    x2="32"
+                    y1="4"
+                    y2="4"
+                    stroke={LESSON_LINES[s.scenario].stroke}
+                    strokeWidth={LESSON_LINES[s.scenario].width ?? 3}
+                    style={{ strokeDasharray: LESSON_LINES[s.scenario].dash ?? 'none' }}
+                  />
+                </svg>
+              ) : (
+                <span
+                  className={styles.legendSwatch}
+                  data-scenario={s.scenario}
+                  aria-hidden="true"
+                />
+              )}
               <span className={styles.legendLabel}>
                 {scenarioLabels[s.scenario]}
                 {tip && (

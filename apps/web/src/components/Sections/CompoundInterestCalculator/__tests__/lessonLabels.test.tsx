@@ -5,6 +5,8 @@
  *
  * @vitest-environment happy-dom
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
 
@@ -27,6 +29,10 @@ const PAIRS: [lesson: string, tool: string][] = [
   ['bank', 'learn-compound-interest.calculator.outputBank'],
   ['chartAriaLabel', 'learn-compound-interest.calculator.chartAriaLabel'],
   ['recurringSummary', 'learn-compound-interest.calculator.summaryHeader'],
+  ['outputConservative', 'learn-compound-interest.calculator.outputConservative'],
+  ['outputHistorical', 'learn-compound-interest.calculator.outputHistorical'],
+  ['outputOptimistic', 'learn-compound-interest.calculator.outputOptimistic'],
+  ['lastUpdatedLabel', 'learn-compound-interest.lesson.lastUpdated.label'],
   ['conservativeTooltip', 'tools-shared.scenarios.conservativeTooltip'],
   ['historicalTooltip', 'tools-shared.scenarios.historicalTooltip'],
   ['optimisticTooltip', 'tools-shared.scenarios.optimisticTooltip'],
@@ -51,5 +57,89 @@ describe('calculator labels per engine', () => {
     render(<CompoundInterestCalculator engine="tool" enableAnalytics={false} />);
     for (const [, tool] of PAIRS) expect(asked, tool).toContain(tool);
     expect([...asked].filter((id) => id.startsWith('learn.'))).toEqual([]);
+  });
+});
+
+/** The four lines of Talk 1 (docs #413): apart without colour, and each one visible on white. */
+describe('calculator lines per engine', () => {
+  const lines = (root: Element) =>
+    [...root.querySelectorAll<SVGPathElement>('path[data-scenario]')].map((p) => ({
+      scenario: p.getAttribute('data-scenario') as string,
+      stroke: p.getAttribute('stroke') as string,
+      dash: p.style.strokeDasharray,
+    }));
+
+  // What the 32-unit sample shows of each pattern. Two unequal dashes for B would look like C.
+  const LEGEND_MARKS: Record<string, number[]> = {
+    bank: [3, 3, 3, 2],
+    conservative: [32],
+    historical: [12, 12],
+    optimistic: [20, 4],
+  };
+  const marks = (dash: string) => {
+    if (dash === 'none') return [32];
+    const steps = dash.split(/[ ,]+/).map(parseFloat);
+    const seen: number[] = [];
+    for (let x = 0, i = 0; x < 32; x += steps[i % steps.length], i += 1)
+      if (i % 2 === 0) seen.push(Math.min(steps[i % steps.length], 32 - x));
+    return seen;
+  };
+
+  it('should give each lesson line its own pattern, the same one in the legend', () => {
+    const { container } = render(
+      <CompoundInterestCalculator engine="lesson" enableAnalytics={false} />
+    );
+    const drawn = lines(container);
+    expect(drawn.map((l) => l.scenario).sort()).toEqual([
+      'bank',
+      'conservative',
+      'historical',
+      'optimistic',
+    ]);
+    // Also under `none`: an empty inline style would leave the pattern to the stylesheet.
+    for (const l of drawn) expect(l.dash, l.scenario).not.toBe('');
+    expect(new Set(drawn.map((l) => l.dash)).size).toBe(4);
+    for (const l of drawn) {
+      const sample = container.querySelector<SVGLineElement>(
+        `li[data-scenario="${l.scenario}"] svg line`
+      );
+      expect(sample?.getAttribute('stroke'), l.scenario).toBe(l.stroke);
+      expect(sample?.getAttribute('stroke-width'), l.scenario).toBe(
+        l.scenario === 'bank' ? '6' : '3'
+      );
+      expect(sample?.style.strokeDasharray, l.scenario).toBe(l.dash);
+      expect(marks(l.dash), `${l.scenario} in the legend`).toEqual(LEGEND_MARKS[l.scenario]);
+    }
+  });
+
+  it('should give each lesson line at least 3:1 on white', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/design-tokens.css'), 'utf8');
+    const luminance = (hex: string) =>
+      [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const { container } = render(
+      <CompoundInterestCalculator engine="lesson" enableAnalytics={false} />
+    );
+    for (const { scenario, stroke } of lines(container)) {
+      const token = stroke.match(/^var\((--color-[\w-]+)\)$/)?.[1];
+      const hex = css.match(new RegExp(`^\\s*${token}: (#[0-9a-f]{6});`, 'm'))?.[1];
+      expect(hex, `${scenario}: ${stroke}`).toBeDefined();
+      expect(1.05 / (luminance(hex as string) + 0.05), scenario).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('should leave the lines and the legend of a tool page as they are', () => {
+    const { container } = render(
+      <CompoundInterestCalculator engine="tool" enableAnalytics={false} />
+    );
+    expect(lines(container)).toEqual([
+      { scenario: 'bank', stroke: 'var(--color-slate-500)', dash: '' },
+      { scenario: 'conservative', stroke: 'var(--color-teal-300)', dash: '' },
+      { scenario: 'historical', stroke: 'var(--color-teal-500)', dash: '' },
+      { scenario: 'optimistic', stroke: 'var(--color-teal-700)', dash: '' },
+    ]);
+    expect(container.querySelectorAll('li[data-scenario] svg line')).toHaveLength(0);
   });
 });

@@ -42,7 +42,7 @@
       "line": "¿Qué significa pagar intereses de una deuda y qué puede cambiar lo que debemos?"
     },
     "putting-it-together": {
-      "title": "Poniendo las piezas juntas",
+      "title": "Unimos las piezas",
       "line": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
     }
   },
@@ -123,7 +123,8 @@
       "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
       "quizNote": "Las respuestas sirven para aprender, no para evaluar tus finanzas.",
       "explore": "Sigue explorando",
-      "disclosure": "Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer."
+      "disclosure": "Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer.",
+      "exampleCaption": "Ejemplo con cifras ficticias"
     },
     "sourceLabels": {
       "s1": "Cómo funciona el interés compuesto",
@@ -143,7 +144,11 @@
       "conservativeTooltip": "Tipo ilustrativo constante; no es una promesa ni una medida del riesgo.",
       "historicalTooltip": "Tipo ilustrativo constante; no reproduce el historial de un activo.",
       "optimisticTooltip": "Tipo ilustrativo constante; no es una previsión ni un límite superior.",
-      "referenceNote": "La moneda de la calculadora depende del idioma seleccionado. No consulta el tipo ni la moneda de tu propia cuenta."
+      "referenceNote": "La moneda de la calculadora depende del idioma seleccionado. No consulta el tipo ni la moneda de tu propia cuenta.",
+      "outputConservative": "Ejemplo A ({scenarioConservative})",
+      "outputHistorical": "Ejemplo B ({scenarioHistorical})",
+      "outputOptimistic": "Ejemplo C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Última actualización de los supuestos de la calculadora:"
     }
   },
   "stories": {

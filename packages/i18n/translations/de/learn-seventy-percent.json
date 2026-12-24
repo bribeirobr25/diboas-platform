@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Wenn Einkommen auf Ausgaben trifft",
-    "description": "Warum der Abstand zwischen Einkommen und Ausgaben zählt, und warum 70% nur ein Beispiel sind."
+    "title": "Einnahmen und Ausgaben: das Budget verstehen",
+    "description": "Was bleibt nach den notwendigen Ausgaben, und was ändert sich, wenn sie steigen? Zwei kleine Rechnungen, und warum 70% nur ein Beispiel sind und keine Grenze."
   },
   "lesson": {
     "h1": "Wenn Einkommen auf Ausgaben trifft",
@@ -18,7 +18,7 @@
     "title": "Wenn sich Ausgaben verändern",
     "intro": [
       "Steigt das Einkommen, können die Ausgaben ebenfalls steigen. Manchmal entscheidet man sich dafür, manchmal ändern sich Miete, Energie, Kinderbetreuung oder Gesundheitskosten. Der Überschuss kann wachsen, kleiner werden oder verschwinden.",
-      "Eine einfache Rechnung: Bei 1.000 € Einkommen und 900 € notwendigen Ausgaben bleiben 100 €. Steigen die notwendigen Ausgaben auf 1.050 €, fehlen 50 €. Keine Sparregel löst diese Rechnung von selbst."
+      "Eine einfache Rechnung: Bei 1.000 € Einkommen und 900 € notwendigen Ausgaben **bleiben 100 €**. Steigen die notwendigen Ausgaben auf 1.050 €, **fehlen 50 €**. Keine Sparregel löst diese Rechnung von selbst."
     ]
   },
   "beat3": {
@@ -34,7 +34,7 @@
       "Mit dem Überschuss müssen vielleicht auch Schuldenzahlungen abgedeckt werden. Als Nächstes geht es darum, was Zinsen auf Schulden bedeuten."
     ],
     "cta": {
-      "primary": "Zurück zu „Geld mit Aufgabe“",
+      "primary": "Zurück zum Abschnitt mit dem Rechner",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

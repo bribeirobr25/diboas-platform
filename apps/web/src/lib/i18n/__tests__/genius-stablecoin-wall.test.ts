@@ -61,6 +61,8 @@ function normalise(s: string): string {
       // Invisible format characters (zero-width space/joiners, word joiner, soft hyphen, BOM) split
       // a word for the regex but not for the reader (C2-S G7 audit).
       .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+      // Emphasis marks are not shown: `digital **dollars** earn` is read as one sentence (docs #413).
+      .replace(/\*+/g, '')
       // Any run of white space is one space: `digital <b>dollar</b>` with its tags stripped, a template
       // wrapped across lines, a thin space (5.1060; three no-break spaces only until 2026-12-01).
       .replace(/\s+/g, ' ')
@@ -916,6 +918,12 @@ describe('B2-5 — the wall still catches every known breach (positive controls)
     }
   });
 
+  it('should read through emphasis marks, which the reader does not see', () => {
+    expect(pairs('Your digital **dollars** earn 5% a year.')).toBe(true);
+    expect(pairs('Your *digital dollars* **earn** 5% a year.')).toBe(true);
+    expect(pairs('Seus dólares **digitais** rendem 5% ao ano.')).toBe(true);
+  });
+
   it('should keep every look-alike out of the earn forms when the fixture is read', () => {
     const earn = new Set(CONTROLS.earnForms.map((x) => x.toLowerCase()));
     expect(CONTROLS.nonEarnForms.filter((x) => earn.has(x.toLowerCase()))).toEqual([]);
@@ -1090,10 +1098,12 @@ describe('GENIUS-COMBO-1 — strings rendered together carry no earn/stablecoin 
         file: 'CompoundInterestCalculator/variants/CalculatorDefault/CalculatorOutputs.tsx',
         uses: [
           `learn-compound-interest.calculator.output${cap(s)}`,
+          `learn.redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared.scenarios.${s}Tooltip`,
         ],
         ids: [
           `learn-compound-interest:calculator.output${cap(s)}`,
+          `learn:redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared:scenarios.${s}Tooltip`,
         ],
       },

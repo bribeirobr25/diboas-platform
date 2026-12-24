@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Alles zusammenbringen",
-    "description": "Sechs Ideen, eine alltägliche Situation. Ohne ein vorgeschriebenes Rezept."
+    "title": "Geld verstehen: Sparen, Ziele und Schulden",
+    "description": "Sechs Ideen über Geld und ein erfundener Monat: 1.000 € Einkommen, 850 € notwendige Ausgaben, dann 150 € unerwartet. Die eine richtige Aufteilung gibt es nicht."
   },
   "lesson": {
-    "h1": "Alles zusammenbringen",
+    "h1": "Alles zusammen",
     "readTime": "~5 Min Lesezeit"
   },
   "beat1": {
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "Ein Beispiel, viele Blickwinkel",
     "intro": [
-      "Stell dir einen Haushalt mit 1.000 € Einkommen und 850 € notwendigen Ausgaben und Pflichtzahlungen vor. In diesem ausgedachten Monat bleiben 150 €. Kommt eine unerwartete Ausgabe von 150 € hinzu, bleibt nichts. Im nächsten Monat können die Kosten anders aussehen.",
+      "Stell dir einen Haushalt mit 1.000 € Einkommen und 850 € notwendigen Ausgaben und Pflichtzahlungen vor. In diesem ausgedachten Monat **bleiben 150 €**. Kommt eine unerwartete Ausgabe von 150 € hinzu, **bleibt nichts**. Im nächsten Monat können die Kosten anders aussehen.",
       "Ein Sparziel, eine Reserve und Schulden haben unterschiedliche Zwecke. Mit einem Umschlag, einem Notizbuch, einem Rechner oder ganz ohne diese Dinge lassen sich Zahlen einordnen. Eine einzige richtige Aufteilung für alle gibt es nicht.",
       "Die Gespräche sind von Adelaide inspiriert, die sich mit Sorgfalt darum kümmerte, Geld zurückzulegen. Sie verbinden diese Sorgfalt mit dem Verständnis dafür, wie Geld funktioniert, ohne zu behaupten, dass alle auf dieselbe Weise sparen können."
     ]
@@ -35,12 +35,13 @@
       "Du kannst jedes Gespräch erneut lesen, wenn es für dich hilfreich ist. Es geht ums Verstehen, nicht darum, heute eine bestimmte Entscheidung zu treffen."
     ],
     "cta": {
-      "primary": "Zurück zu „Geld mit Aufgabe“",
+      "primary": "Zurück zum Abschnitt mit dem Rechner",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",
       "toolsHub": "Alle Geld-Rechner entdecken"
-    }
+    },
+    "closingTitle": "Was möchtest du jetzt entdecken?"
   },
   "quiz": {
     "q1": {

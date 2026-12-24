@@ -182,8 +182,8 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
   'learn-putting-it-together': [
     'Putting the pieces together',
     'Juntando as peças',
-    'Poniendo las piezas juntas',
-    'Alles zusammenbringen',
+    'Unimos las piezas',
+    'Alles zusammen',
   ],
   'learn-bitcoin-history': [
     'Bitcoin: The Human Story',

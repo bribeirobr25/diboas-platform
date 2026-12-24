@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Wofür ist dieses Geld?",
-    "description": "Ein Name, ein Betrag und ein Termin helfen, ein Ziel greifbar zu machen."
+    "title": "Sparen für ein Ziel: Wie viel wäre das im Monat?",
+    "description": "Ein Name, ein Betrag und ein Termin machen ein Ziel greifbar. Ein Beispiel: eine Reise für 600 €, 200 € sind schon da, und wie viel der Rest pro Monat wäre."
   },
   "lesson": {
     "h1": "Wofür ist dieses Geld?",
@@ -24,7 +24,7 @@
   "beat3": {
     "title": "Stellen wir uns ein Ziel vor",
     "intro": [
-      "Kostet eine Reise 600 € und du hast bereits 200 €, fehlen 400 €. Auf vier Monate verteilt wären das 100 € pro Monat, wenn der Preis gleich bleibt und es keine Zinsen gibt.",
+      "Kostet eine Reise 600 € und du hast bereits 200 €, **fehlen 400 €**. Auf vier Monate verteilt wären das **100 € pro Monat**, wenn der Preis gleich bleibt und es keine Zinsen gibt.",
       "Im separaten Zielsparen-Rechner kannst du Einzahlungsbeträge, Zeiträume und illustrative Szenarien ausprobieren. Kein Geld wird bewegt, nichts wird versprochen. Die Szenarien können Annahmen zu Wechselkursen enthalten; unser Beispiel ist nur Subtraktion und Division."
     ],
     "toolTagline": "Dein Ziel, deine Zahlen.",
@@ -34,7 +34,7 @@
       "Ein Name macht sichtbar, was wichtig ist, finanziert das Ziel aber nicht von selbst. Als Nächstes sprechen wir darüber, wann man Geld beiseitelegen kann."
     ],
     "cta": {
-      "primary": "Zurück zum Zielsparen-Rechner",
+      "primary": "Zurück zum Abschnitt mit dem Rechner",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

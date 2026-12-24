@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "When interest is a cost",
-    "description": "What does paying interest on a debt mean, and what can change the amount owed?"
+    "title": "How interest affects the cost of debt",
+    "description": "How interest makes a debt grow, shown with $100 at a fixed 25% a year, and why interest you avoid is a lower cost and not a return."
   },
   "lesson": {
     "h1": "When interest is a cost",
@@ -11,11 +11,11 @@
     "title": "Interest works both ways",
     "body": [
       "Remember the example of interest growing in an account? On a debt, interest is the cost of money borrowed. If unpaid interest is added to the balance, further interest may be charged on it under the contract.",
-      "A simple example: a balance of $100 at a fixed 25% annual rate, with one interest charge after a full year and no payments or fees, would accrue $25 of interest and reach $125. If the whole $100 were repaid before any interest accrues, under those same hypothetical conditions that $25 would not be owed."
+      "A simple example: a balance of $100 at a fixed 25% annual rate, with one interest charge after a full year and no payments or fees, would accrue $25 of interest and **reach $125**. If the whole $100 were repaid before any interest accrues, under those same hypothetical conditions **that $25 would not be owed**."
     ]
   },
   "beat2": {
-    "title": "What you avoid paying is not an investment return",
+    "title": "Avoiding interest is not earning a return",
     "intro": [
       "Real debt can have changing rates, periodic charges, minimum payments, fees and early repayment conditions. The interest avoided depends on timing, balance and terms. It is not a guaranteed 25% investment return and it does not make every repayment decision risk-free.",
       "Not all debts have the same conditions. Keeping money accessible for essential needs, payment deadlines, consequences of arrears and the contract are all relevant. A lower rate alone doesn't establish that a debt is manageable. The classic 20% budgeting example is just a number, not an obligation."
@@ -27,14 +27,14 @@
       "Money Jobs lets you explore estimated essentials and the money left over. It is not a debt-payoff calculator and doesn't tell you which loan to repay or how quickly. Required payments are part of the real budget to consider.",
       "diBoaS does not lend money. Our simple illustration is not a quote for a credit card or a loan. Local terms and rules differ."
     ],
-    "toolTagline": "Avoided interest is a cost avoided.",
+    "toolTagline": "Paying less interest reduces a cost; it does not earn an investment return.",
     "afterTool": "Do the terms say when the interest is charged?",
     "toolDeepLink": "Explore the budget example: <link>Open Money Jobs</link>",
     "wrap": [
       "If a payment is overdue or unaffordable, a trusted local debt-advice service may help explain the choices. Next we put the six ideas together."
     ],
     "cta": {
-      "primary": "Back to Money Jobs",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",

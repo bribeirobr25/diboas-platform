@@ -191,6 +191,138 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
   });
 });
 
+// Docs #413: what only a browser can show, on the page as a visitor gets it.
+test.describe('Talk layout', () => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const)
+    test(`draws four different lines at once in Talk 1 (motion: ${reducedMotion})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/en/learn/compound-interest');
+      await settled(page);
+      const lines = await page.locator('path[data-scenario]').evaluateAll((paths) =>
+        paths.map((p) => {
+          const style = getComputedStyle(p);
+          return `${style.strokeDasharray} | ${style.strokeDashoffset} | ${style.animationName}`;
+        })
+      );
+      // The computed pattern, not the attribute: a stylesheet rule can switch it off.
+      expect(lines).toEqual([
+        '3px, 7px | 0px | none',
+        'none | 0px | none',
+        '12px, 8px | 0px | none',
+        '20px, 6px, 4px, 6px | 0px | none',
+      ]);
+    });
+
+  for (const [width, between] of [
+    [1440, 40],
+    [390, 32],
+  ])
+    test(`keeps the parts close together at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      for (const talk of ['compound-interest', 'clearing-debt']) {
+        await page.goto(`/en/learn/${talk}`);
+        await settled(page);
+        const gaps = await page.evaluate(() => {
+          const box = (selector: string) =>
+            (document.querySelector(selector) as Element).getBoundingClientRect();
+          const parts = ['#beat1', '#beat2', '#beat3', '[aria-labelledby="talk-quiz-title"]'];
+          return parts.slice(1).map((s, i) => Math.round(box(s).top - box(parts[i]).bottom));
+        });
+        expect(gaps, talk).toEqual([between, between, 48]);
+      }
+    });
+
+  test('shows the heading of a part below the header after its link is used', async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto('/de/learn/clearing-debt');
+      await settled(page);
+      for (const part of ['beat2', 'beat3']) {
+        await page.locator(`main a[href="#${part}"]`).first().click();
+        await expect
+          .poll(() =>
+            page.evaluate((id) => {
+              const top = (document.querySelector(`#${id} h2`) as Element).getBoundingClientRect()
+                .top;
+              const header = Math.max(
+                0,
+                ...[...document.querySelectorAll('header')]
+                  .filter((h) => /fixed|sticky/.test(getComputedStyle(h).position))
+                  .map((h) => h.getBoundingClientRect().bottom)
+              );
+              return top >= header && top < window.innerHeight / 2;
+            }, part)
+          )
+          .toBe(true);
+      }
+    }
+  });
+
+  test('keeps the arrows of previous and next whole, whatever the title', async ({ page }) => {
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/de/learn/clearing-debt');
+      await settled(page);
+      const sizes = await page
+        .locator('main nav a[href*="/learn/"] svg')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+      expect(sizes.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(sizes), `${width}px`).toEqual(new Set([12]));
+    }
+  });
+
+  test('keeps the calculator names and figures inside their boxes at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const locale of ['pt-BR', 'de']) {
+      await page.goto(`/${locale}/learn/compound-interest`);
+      await settled(page);
+      const out = await page.locator('li[data-scenario]').evaluateAll((items) =>
+        items.map((item) => {
+          const list = (item.parentElement as Element).getBoundingClientRect();
+          return item.getBoundingClientRect().right - list.right;
+        })
+      );
+      expect(out).toHaveLength(4);
+      for (const px of out) expect(px, locale).toBeLessThanOrEqual(0.5);
+    }
+  });
+
+  test('keeps the next talk on its side when there is no talk before it', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/en/learn/compound-interest');
+    await settled(page);
+    const nav = page
+      .locator('main nav')
+      .filter({ has: page.locator('a[href$="money-objective"]') });
+    const [outer, link] = [await nav.boundingBox(), await nav.locator('a').boundingBox()];
+    expect(link!.x).toBeGreaterThan(outer!.x + outer!.width / 2);
+  });
+
+  for (const [width, rows] of [
+    [320, [4, 3]],
+    [1440, [7]],
+  ] as const)
+    test(`offers seven full-size share buttons in tidy rows at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/de/learn/ten-percent');
+      await settled(page);
+      const boxes = await page
+        .locator('[class*="shareIconButton"]')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+      for (const box of boxes) {
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.right).toBeLessThanOrEqual(width);
+      }
+      const tops = [...new Set(boxes.map((box) => Math.round(box.top)))];
+      expect(tops.map((top) => boxes.filter((b) => Math.round(b.top) === top).length)).toEqual([
+        ...rows,
+      ]);
+    });
+});
+
 test.describe('Small phones', () => {
   test.use({ viewport: { width: 320, height: 640 } });
   for (const path of ['/de/learn/putting-it-together', '/es/learn/money-objective', '/de/learn'])

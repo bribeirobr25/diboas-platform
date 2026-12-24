@@ -42,7 +42,7 @@
       "line": "Was bedeuten Zinsen auf Schulden und was kann die geschuldete Summe verändern?"
     },
     "putting-it-together": {
-      "title": "Alles zusammenbringen",
+      "title": "Alles zusammen",
       "line": "Sechs Ideen, eine alltägliche Situation. Ohne ein vorgeschriebenes Rezept."
     }
   },
@@ -123,7 +123,8 @@
       "practiceNote": "Der Übungsmodus verwendet fiktive Guthaben, kein echtes Geld.",
       "quizNote": "Die Antworten helfen beim Lernen. Sie bewerten nicht deine Finanzen.",
       "explore": "Mehr entdecken",
-      "disclosure": "Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst."
+      "disclosure": "Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst.",
+      "exampleCaption": "Rechenbeispiel"
     },
     "sourceLabels": {
       "s1": "Wie Zinseszinsen funktionieren",
@@ -143,7 +144,11 @@
       "conservativeTooltip": "Konstanter Beispielzinssatz; kein Versprechen und kein Risikomaß.",
       "historicalTooltip": "Konstanter Beispielzinssatz; bildet nicht die tatsächliche Historie einer Anlage ab.",
       "optimisticTooltip": "Konstanter Beispielzinssatz; keine Prognose und keine Obergrenze.",
-      "referenceNote": "Die im Rechner verwendete Währung richtet sich nach der gewählten Sprachversion. Der Rechner kennt weder den Zinssatz noch die Währung deines eigenen Kontos."
+      "referenceNote": "Die im Rechner verwendete Währung richtet sich nach der gewählten Sprachversion. Der Rechner kennt weder den Zinssatz noch die Währung deines eigenen Kontos.",
+      "outputConservative": "Beispiel A ({scenarioConservative})",
+      "outputHistorical": "Beispiel B ({scenarioHistorical})",
+      "outputOptimistic": "Beispiel C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Annahmen des Rechners zuletzt aktualisiert:"
     }
   },
   "stories": {

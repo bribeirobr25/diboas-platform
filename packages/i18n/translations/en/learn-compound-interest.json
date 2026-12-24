@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "How money can grow",
-    "description": "How can interest earn interest? See the difference between money contributed and money generated."
+    "title": "How compound interest works, with an example",
+    "description": "What happens when interest earns interest? A plain example with $1,000, and a calculator to try your own numbers. Illustrative rates, not a forecast."
   },
   "lesson": {
     "h1": "How money can grow",
@@ -103,7 +103,7 @@
     "tableHeaderRate": "Annual rate",
     "tableHeaderTotal": "After {years, plural, one {# year} other {# years}}",
     "loadingState": "Calculating…",
-    "calibrationNote": "The scenarios called conservative ({scenarioConservative}), historical ({scenarioHistorical}) and optimistic ({scenarioOptimistic}) use constant illustrative rates. These names do not indicate guarantees, actual past paths or the chance of a result. The bank reference is a locale-based estimate, not the rate of your own account. The lesson model excludes inflation, exchange-rate changes, costs and taxes."
+    "calibrationNote": "The three examples use constant annual rates: {scenarioConservative}, {scenarioHistorical} and {scenarioOptimistic}. They do not represent guarantees, actual past paths or the chance of a result. The bank reference is a locale-based estimate, not the rate of your own account. The lesson model excludes inflation, exchange-rate changes, costs and taxes."
   },
   "quiz": {
     "q1": {

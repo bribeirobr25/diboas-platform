@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Quando os juros são um custo",
-    "description": "O que significa pagar juros numa dívida e o que pode mudar o valor devido?"
+    "title": "Como os juros afetam o custo das dívidas",
+    "description": "Como os juros fazem uma dívida crescer, com um exemplo de R$ 100 a 25% fixos ao ano, e por que juros evitados são um custo menor, não um rendimento."
   },
   "lesson": {
     "h1": "Quando os juros são um custo",
@@ -11,11 +11,11 @@
     "title": "Os juros funcionam dos dois lados",
     "body": [
       "Lembra do exemplo dos juros crescendo numa conta? Numa dívida, os juros são o custo de pegar dinheiro emprestado. Dependendo do contrato, juros não pagos podem ser acrescentados ao saldo, e novos juros podem incidir sobre eles.",
-      "Uma conta simplificada: uma dívida de R$ 100 a uma taxa anual fixa de 25%, com uma cobrança de juros ao fim de um ano e sem pagamentos nem taxas, teria R$ 25 de juros e chegaria a R$ 125. Se os R$ 100 fossem pagos antes de correr qualquer juro, nas mesmas condições hipotéticas, esses R$ 25 não seriam devidos."
+      "Uma conta simplificada: uma dívida de R$ 100 a uma taxa anual fixa de 25%, com uma cobrança de juros ao fim de um ano e sem pagamentos nem taxas, teria R$ 25 de juros e **chegaria a R$ 125**. Se os R$ 100 fossem pagos antes de correr qualquer juro, nas mesmas condições hipotéticas, **esses R$ 25 não seriam devidos**."
     ]
   },
   "beat2": {
-    "title": "Deixar de pagar juros não é receber rendimento de investimento",
+    "title": "Evitar juros não é receber rendimento",
     "intro": [
       "Dívidas de verdade podem ter juros variáveis, cobranças periódicas, parcelas mínimas, tarifas e condições para quitar antes do prazo. Os juros que deixam de ser pagos dependem do momento, do saldo e do contrato. Não são um retorno garantido de 25%, nem fazem com que toda decisão de quitar dívida seja livre de risco.",
       "Nem todas as dívidas têm as mesmas condições. Contam o dinheiro disponível para necessidades essenciais, as datas das parcelas, as consequências do atraso e o contrato. Uma taxa menor não prova que uma dívida cabe no orçamento. O exemplo clássico de 20% é só um número, não uma obrigação."
@@ -27,14 +27,14 @@
       "O Dinheiro com Função permite explorar estimativas de gastos essenciais e da sobra. Não é uma calculadora de quitação de dívidas e não diz qual dívida pagar ou com que rapidez. Pagamentos obrigatórios fazem parte da realidade do orçamento.",
       "A diBoaS não empresta dinheiro. O exemplo não é uma oferta de cartão ou empréstimo. As condições e as regras de cada lugar são diferentes."
     ],
-    "toolTagline": "Juros que você evita pagar são custos evitados.",
+    "toolTagline": "Pagar menos juros diminui um custo; não cria rendimento.",
     "afterTool": "O contrato diz quando os juros são cobrados?",
     "toolDeepLink": "Explore o exemplo do orçamento: <link>Abrir o Dinheiro com Função</link>",
     "wrap": [
       "Se uma prestação estiver atrasada ou não couber no orçamento, um serviço confiável de orientação sobre dívidas da sua região pode ajudar a entender as possibilidades. No próximo papo, juntamos as seis ideias."
     ],
     "cta": {
-      "primary": "Voltar ao Dinheiro com Função",
+      "primary": "Voltar à seção da ferramenta",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

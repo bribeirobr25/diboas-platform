@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Hacer espacio para un objetivo",
-    "description": "¿Cuándo se puede apartar dinero sin olvidar las obligaciones esenciales?"
+    "title": "¿Qué significa «págate primero»?",
+    "description": "Cuándo ayuda la expresión y cuándo no: los gastos esenciales van antes, y algunos meses no queda nada. Con un ejemplo sencillo."
   },
   "lesson": {
     "h1": "Hacer espacio para un objetivo",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "El orden puede marcar la diferencia",
     "intro": [
-      "Imagina que entran 1.000 € y los gastos esenciales y pagos obligatorios suman 900 €. Quedan 100 €. Una persona podría apartar 30 € de ese excedente previsto al principio y dejar 70 € para otras cosas.",
+      "Imagina que entran 1.000 € y los gastos esenciales y pagos obligatorios suman 900 €. **Quedan 100 €**. Una persona podría apartar **30 € de ese excedente previsto** al principio y dejar **70 € para otras cosas**.",
       "Si aparece un gasto imprevisto que agota el excedente, el plan cambia. Con ingresos irregulares, el momento y la cantidad pueden cambiar cada mes. Cero puede ser una cifra razonable cuando lo esencial se lleva todo."
     ]
   },
@@ -34,7 +34,7 @@
       "Hemos hablado del momento de apartar una cantidad, no de ahorrar antes de pagar las facturas. Ahora vamos a ver qué significa un porcentaje."
     ],
     "cta": {
-      "primary": "Volver a Dinero con Función",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

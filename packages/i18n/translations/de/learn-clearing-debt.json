@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Wenn Zinsen Geld kosten",
-    "description": "Was bedeuten Zinsen auf Schulden und was kann die geschuldete Summe verändern?"
+    "title": "Wie Zinsen die Kosten von Schulden beeinflussen",
+    "description": "Wie Zinsen eine Schuld wachsen lassen, gezeigt an 100 € zu festen 25% im Jahr, und warum vermiedene Zinsen geringere Kosten sind und kein Ertrag."
   },
   "lesson": {
     "h1": "Wenn Zinsen Geld kosten",
@@ -11,11 +11,11 @@
     "title": "Zinsen wirken in beide Richtungen",
     "body": [
       "Erinnerst du dich an die Zinsen, die sich auf einem Konto ansammeln? Bei Schulden sind Zinsen der Preis für geliehenes Geld. Je nach Vertrag können nicht gezahlte Zinsen zum Schuldbetrag hinzukommen, auf den dann weitere Zinsen berechnet werden.",
-      "Ein vereinfachtes Beispiel: Eine Schuld von 100 € bei einem festen Jahreszins von 25%, mit einer Zinsbelastung nach einem vollen Jahr und ohne Zahlungen oder Gebühren, würde 25 € Zinsen verursachen und auf 125 € steigen. Würden die ganzen 100 € vor dem Anfall von Zinsen zurückgezahlt, wären diese 25 € unter denselben hypothetischen Bedingungen nicht geschuldet."
+      "Ein vereinfachtes Beispiel: Eine Schuld von 100 € bei einem festen Jahreszins von 25%, mit einer Zinsbelastung nach einem vollen Jahr und ohne Zahlungen oder Gebühren, würde 25 € Zinsen verursachen und **auf 125 € steigen**. Würden die ganzen 100 € vor dem Anfall von Zinsen zurückgezahlt, wären **diese 25 €** unter denselben hypothetischen Bedingungen **nicht geschuldet**."
     ]
   },
   "beat2": {
-    "title": "Nicht gezahlte Zinsen sind kein Anlageertrag",
+    "title": "Vermiedene Zinsen sind kein Anlageertrag",
     "intro": [
       "Tatsächliche Schulden können variable Zinsen, regelmäßige Belastungen, Mindestraten, Gebühren und Bedingungen für eine vorzeitige Tilgung haben. Welche Zinsen entfallen, hängt vom Zeitpunkt, dem Schuldbetrag und dem Vertrag ab. Das ist kein garantierter Anlageertrag von 25% und nicht jede Entscheidung zur Tilgung ist risikolos.",
       "Schulden haben unterschiedliche Bedingungen. Verfügbares Geld für notwendige Ausgaben, Zahlungsfristen, Folgen eines Rückstands und der Vertrag spielen eine Rolle. Ein niedrigerer Zinssatz allein beweist nicht, dass eine Schuld tragbar ist. Das bekannte Beispiel von 20% ist nur eine Zahl, keine Pflicht."
@@ -27,14 +27,14 @@
       "Mit dem Rechner „Geld mit Aufgabe“ lassen sich geschätzte notwendige Ausgaben und der Restbetrag betrachten. Es ist kein Schuldentilgungs-Rechner, der dir sagt, welchen Kredit du wie schnell abbezahlen sollst. Pflichtzahlungen gehören zum tatsächlichen Budget.",
       "diBoaS vergibt keine Kredite. Das Beispiel ist kein Kreditkarten- oder Darlehensangebot. Bedingungen und Vorschriften sind je nach Land verschieden."
     ],
-    "toolTagline": "Entfallene Zinsen sind vermiedene Kosten.",
+    "toolTagline": "Weniger Zinsen zu zahlen senkt Kosten; es entsteht dadurch kein Anlageertrag.",
     "afterTool": "Steht im Vertrag, wann Zinsen anfallen?",
     "toolDeepLink": "Das Budget-Beispiel erkunden: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
       "Wenn eine Zahlung überfällig ist oder nicht ins Budget passt, kann eine vertrauenswürdige Schuldnerberatung vor Ort helfen, die Möglichkeiten zu verstehen. Gleich bringen wir die sechs Ideen zusammen."
     ],
     "cta": {
-      "primary": "Zurück zu „Geld mit Aufgabe“",
+      "primary": "Zurück zum Abschnitt mit dem Rechner",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

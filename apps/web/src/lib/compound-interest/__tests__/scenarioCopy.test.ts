@@ -57,6 +57,9 @@ function catalogue(locale: string): Record<string, string> {
 
 /** Every key that states a scenario rate or a figure derived from one (design review §4). */
 const AFFECTED = [
+  'learn.redesign.lessonCalculator.outputConservative',
+  'learn.redesign.lessonCalculator.outputHistorical',
+  'learn.redesign.lessonCalculator.outputOptimistic',
   'learn-compound-interest.beat1.body.2',
   'learn-compound-interest.beat2.vignettesIntro',
   'learn-compound-interest.beat2.vignettesDisclaimer',

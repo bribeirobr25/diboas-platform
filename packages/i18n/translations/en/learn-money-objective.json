@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "What is this money for?",
-    "description": "A name, an amount and a date can make a goal easier to picture."
+    "title": "Saving for a goal: how much is that per month?",
+    "description": "A name, an amount and a date make a goal easier to picture. One example: a $600 trip, $200 already saved, and how much the rest would be per month."
   },
   "lesson": {
     "h1": "What is this money for?",
@@ -24,7 +24,7 @@
   "beat3": {
     "title": "Picture a goal",
     "intro": [
-      "Say a trip would cost $600 and you already have $200. The remaining $400 over four months would equal $100 per month, assuming no changes in costs or interest.",
+      "Say a trip would cost $600 and you already have $200. The **remaining $400** over four months would equal **$100 per month**, assuming no changes in costs or interest.",
       "The separate goal-savings tool lets you explore contribution amounts and time horizons and compare illustrative scenarios. Nothing is being moved or promised. The tool explains its own assumptions; the example here is just subtraction and division."
     ],
     "toolTagline": "Your goal, your numbers.",
@@ -34,7 +34,7 @@
       "A name helps you see what matters, but it doesn't fund the goal by itself. Next we talk about timing."
     ],
     "cta": {
-      "primary": "Back to the goal tool",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",
