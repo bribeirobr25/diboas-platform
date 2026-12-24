@@ -39,6 +39,34 @@ test('a visitor creates a goal, reloads and finds it', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test('a refused amount says why, and the header greets by nickname', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  await page.goto('/en');
+  await page.getByRole('button', { name: /create my first goal/i }).click();
+  await page.locator('#label').fill('Lisbon trip');
+  await page.locator('#amount').fill('500');
+  await page.locator('#p').fill('20000');
+  await page.locator('#m').fill('10');
+  await page.locator('#app [data-click="submitGoal()"]').click();
+  // The goal takes 500, which is less than the 10,000 free credits: the smaller limit is the true one.
+  await expect(page.locator('.fieldErr')).toContainText('You can use up to 500 credits.');
+  await page.locator('#p').fill('500');
+  await page.locator('#app [data-click="submitGoal()"]').click();
+  await expect(page.locator('#app h1')).toHaveText('Goal reached');
+
+  await page.locator('#who21').click();
+  await page.locator('[data-click="saveNick18()"]').waitFor();
+  await page.getByLabel(/optional nickname/i).fill('<b>Ana</b>');
+  await page.locator('[data-click="saveNick18()"]').click();
+  await expect(page.locator('#who21')).toHaveText('Hi, <b>Ana</b>');
+  // The display currency has its own action: chosen, not yet saved.
+  await page.locator('[data-change="currency21(this.value)"]').selectOption('EUR');
+  await expect(page.locator('#prefs21')).toContainText('Changes not saved');
+  expect(problems).toEqual([]);
+});
+
 test('the language of the address is the language of the page', async ({ browser, server }) => {
   for (const lang of ['pt-BR', 'es', 'de']) {
     const context = await browser.newContext({ locale: 'en-US' });
