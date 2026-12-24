@@ -10,7 +10,7 @@
  */
 
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
-import { socialCardMetadata } from '@/lib/seo';
+import { socialCardMetadata } from '@/lib/seo/socialCard';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { viewPath, type MarketViewDef } from '@/lib/market/viewRegistry';
 import type { OGPageType } from '@/lib/og/templates';
