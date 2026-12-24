@@ -84,6 +84,30 @@ test.describe('Gold history journeys', () => {
     await expect(page).toHaveURL(/\/en\/learn$/);
   });
 
+  test('should lead from a story to the article and back into the open story', async ({ page }) => {
+    for (const id of ['gold-window-1971', 'zimbabwe-zig']) {
+      await page.goto(`/en${PATH}#story-${id}`);
+      await settled(page);
+      await story(page).getByRole('link', { name: 'When countries change their money' }).click();
+      await expect(page).toHaveURL(/\/en\/learn\/monetary-reforms$/);
+      await expect(page.locator('h1')).toHaveText('When countries change their money');
+      await page.goBack();
+      await expect(story(page)).toContainText(en.stories[id].title);
+      await page.keyboard.press('Escape');
+      await expect(story(page)).toHaveCount(0);
+      await expect(title(page)).toHaveText(en.stories[id].title);
+    }
+  });
+
+  test('should lead back to Learn', async ({ page }) => {
+    await page.goto(`/en${PATH}`);
+    await settled(page);
+    const link = page.locator('#history').getByRole('link', { name: 'Back to Learn' });
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+    await link.click();
+    await expect(page).toHaveURL(/\/en\/learn$/);
+  });
+
   test('should keep focus and scrolling inside an open story', async ({ page }) => {
     await page.goto(`/en${PATH}`);
     await settled(page);
@@ -244,6 +268,10 @@ for (const locale of LOCALES) {
     await check('story', MODAL);
     await page.keyboard.press('Escape');
     await expect(story(page)).toHaveCount(0);
+    // The two ways off the page stay in the reader's language, without help from a redirect.
+    await expect(page.locator(`#history a[href="/${locale}/learn"]`)).toHaveCount(1);
+    await page.evaluate(() => (location.hash = '#story-zimbabwe-zig'));
+    await expect(story(page).locator(`a[href="/${locale}/learn/monetary-reforms"]`)).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 }

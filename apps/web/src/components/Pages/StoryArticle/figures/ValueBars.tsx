@@ -21,6 +21,10 @@ function ValueBars({ id, t }: ValueBarsProps) {
       <p id={title} className={styles.figureTitle}>
         {t('title')}
       </p>
+      <p className={styles.baseline}>
+        <span aria-hidden="true" className={styles.baselineSample} />
+        {t('baselineLabel')}
+      </p>
       {/* role="list": Safari drops the list from a list without markers. */}
       <ol role="list" className={styles.bars}>
         {VALUE_BARS[id].map((value, i) => (

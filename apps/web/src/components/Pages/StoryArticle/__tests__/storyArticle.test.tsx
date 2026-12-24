@@ -22,17 +22,22 @@ import { APPROVED } from '@/lib/stories/__tests__/approved';
 import { StoryArticle } from '../StoryArticle';
 
 const messages = (locale: string) =>
-  flattenMessages(
-    JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          `../../../../../../../packages/i18n/translations/${locale}/stories.json`
+  Object.assign(
+    {},
+    ...['stories', 'learn'].map((ns) =>
+      flattenMessages(
+        JSON.parse(
+          readFileSync(
+            path.resolve(
+              __dirname,
+              `../../../../../../../packages/i18n/translations/${locale}/${ns}.json`
+            ),
+            'utf8'
+          )
         ),
-        'utf8'
+        ns
       )
-    ),
-    'stories'
+    )
   ) as Record<string, string>;
 const show = (id: StoryId, locale: string) =>
   render(<StoryArticle story={STORIES[id]} messages={messages(locale)} locale={locale} />)
@@ -50,11 +55,31 @@ const CASES = (Object.keys(STORIES) as StoryId[]).flatMap((id) =>
   SUPPORTED_LOCALES.map((l) => [id, l] as const)
 );
 
+/** S: the source's number, P: the passage's. */
+const BACK: Record<string, string> = {
+  en: 'Back to the text, source S, passage P',
+  'pt-BR': 'Voltar ao texto, fonte S, trecho P',
+  es: 'Volver al texto, fuente S, pasaje P',
+  de: 'Zurück zum Text, Quelle S, Textstelle P',
+};
+const BACK_TO_LEARN: Record<string, string> = {
+  en: 'Back to Learn',
+  'pt-BR': 'Voltar para a área de aprendizado',
+  es: 'Volver a la sección de aprendizaje',
+  de: 'Zurück zur Lernübersicht',
+};
+
 describe('Learn story article', () => {
+  it.each(CASES)('should lead back to Learn at the top and at the end: %s in %s', (id, l) => {
+    show(id, l);
+    const links = screen.getAllByRole('link', { name: BACK_TO_LEARN[l] });
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/learn', '/learn']);
+  });
+
   it.each(CASES)('should show every text once and no raw mark: %s in %s', (id, l) => {
     const page = show(id, l);
     const body = page.textContent ?? '';
-    expect(body).not.toMatch(/undefined|<\/|\[[a-z]|\{n\}|\*/);
+    expect(body).not.toMatch(/undefined|<\/|\[[a-z]|\{[a-z]+\}|\*/);
     // Every text of the story is on the page (compared without spaces, marks, numbers of sources and word joiners).
     const plain = (s: string) => s.replace(/[\s\u2060]/g, '');
     const shown = plain(
@@ -69,7 +94,7 @@ describe('Learn story article', () => {
     );
     const root = `${STORIES[id].messages}.`;
     for (const [key, value] of Object.entries(messages(l))) {
-      if (!key.startsWith(root) || key === `${root}description`) continue; // description: search only
+      if (!key.startsWith(root) || /\.(description|searchTitle)$/.test(key)) continue; // search only
       const text = parseStoryText(value)
         .map((part) => ('text' in part ? part.text : ''))
         .join('');
@@ -95,8 +120,8 @@ describe('Learn story article', () => {
     const ids = STORIES[id].sources.map((s) => s.id as string);
     const cited = Object.values(APPROVED[id].citations).flat();
     expect(citations.map((a) => a.textContent)).toEqual(cited.map((s) => `${ids.indexOf(s) + 1}`));
-    citations.forEach((a, at) => {
-      const i = ids.indexOf(cited[at]);
+    citations.forEach((a, nth) => {
+      const i = ids.indexOf(cited[nth]);
       expect(a.getAttribute('aria-label')).toBe(
         m['stories.ui.sourceName'].replace('{n}', `${i + 1}`)
       );
@@ -108,12 +133,19 @@ describe('Learn story article', () => {
       expect(link.getAttribute('hreflang')).toBe(STORIES[id].sources[i].language);
       expect(link.getAttribute('rel')).toContain('noopener');
       const backs = [...source.querySelectorAll<HTMLAnchorElement>('a[href^="#cite-"]')];
-      const name = m['stories.ui.backToText'].replace('{n}', `${i + 1}`);
+      // Each arrow shows its number and says it, also a single one.
+      expect(backs.map((b) => b.textContent)).toEqual(backs.map((_, k) => `${k + 1}`));
+      const name = BACK[l];
       expect(backs.map((b) => b.getAttribute('aria-label'))).toEqual(
-        backs.map((_, k) => (backs.length > 1 ? `${name} (${k + 1})` : name))
+        backs.map((_, k) => name.replace('S', `${i + 1}`).replace('P', `${k + 1}`))
       );
+      // They come first and in reading order.
+      expect([...source.children].slice(0, backs.length)).toEqual(backs);
+      const order = citations.map((c) => `#${c.id}`);
+      const at = backs.map((b) => order.indexOf(b.getAttribute('href') as string));
+      expect(at).toEqual([...at].sort((x, y) => x - y));
       expect(backs.map((b) => b.getAttribute('href'))).toContain(`#${a.id}`);
-      expect(backs).toHaveLength(cited.filter((s) => s === cited[at]).length);
+      expect(backs).toHaveLength(cited.filter((s) => s === cited[nth]).length);
     });
   });
 
@@ -168,7 +200,9 @@ describe('Learn story article', () => {
     show('monetary-reforms', 'en');
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
     expect(href('the story of the ZiG')).toBe('/learn/gold-history#story-zimbabwe-zig');
-    expect(href('A separate story')).toBe('/learn/gold-history#story-gold-window-1971');
+    expect(href('The official promise about gold ends')).toBe(
+      '/learn/gold-history#story-gold-window-1971'
+    );
     expect(href('inflation impact calculator')).toBe('/tools/inflation-impact');
     expect(href('Practice mode')).toBe('https://app.diboas.com');
     expect(screen.getAllByRole('link', { name: 'Back to Learn' })).toHaveLength(2);
@@ -204,6 +238,20 @@ describe('Learn story article', () => {
     expect(page.querySelector('details')).toBeNull();
   });
 
+  it.each([
+    ['en', 'Balance (interest kept)', 'Interest that year', 'Starting value: 100'],
+    ['pt-BR', 'Saldo (juros mantidos)', 'Juros do ano', 'Valor inicial: 100'],
+    ['es', 'Saldo (sin retirar intereses)', 'Intereses del año', 'Valor inicial: 100'],
+    ['de', 'Guthaben (Zinsen bleiben)', 'Zinsen des Jahres', 'Ausgangswert: 100'],
+  ])('should name columns and dashed lines rightly in %s', (l, balance, interest, start) => {
+    show('franklin-compound-interest', l);
+    const heads = screen.getAllByRole('columnheader').map((head) => head.textContent);
+    expect(heads.slice(1)).toEqual([balance, interest]);
+    // Both charts of the growth story start at the same value.
+    show('growth-is-not-a-straight-line', l);
+    expect(screen.getAllByText(start)).toHaveLength(2);
+  });
+
   it('should show the example as a table whose cells are read with their headings', () => {
     show('franklin-compound-interest', 'en');
     const table = screen.getByRole('table', { name: '100 units of money at 5% a year' });
@@ -213,7 +261,7 @@ describe('Learn story article', () => {
         .getAllByRole('row')
         .map((row) => [...row.children].map((cell) => cell.textContent))
     ).toEqual([
-      ['When', 'Balance if the interest is left in', 'Interest earned in that year'],
+      ['When', 'Balance (interest kept)', 'Interest that year'],
       ['At the start', '100.00', 'none yet'],
       ['After 1 year', '105.00', '5.00'],
       ['After 2 years', '110.25', '5.250.25 of it is interest on interest'],
@@ -311,6 +359,13 @@ describe('Learn story article', () => {
         expect(b.closest('svg')?.getAttribute('viewBox')).toBe('0 0 100 120');
         expect(b.closest('svg')?.getAttribute('aria-hidden')).toBe('true');
       }
+      // The dashed line is explained in words, before the bars; its sample is not a line of the drawing.
+      const legend = within(figure).getByText('Ausgangswert: 100');
+      expect(legend.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      expect(
+        legend.compareDocumentPosition(figure.querySelector('ol') as Element) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
       for (const l of figure.querySelectorAll('line'))
         expect([l.getAttribute('y1'), l.getAttribute('y2')]).toEqual(['20', '20']);
     }

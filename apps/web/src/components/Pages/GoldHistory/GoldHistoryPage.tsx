@@ -7,7 +7,9 @@
  * here, not styles; goldHistoryPage.test.tsx fails if either side drops one.
  */
 import { useEffect, useRef, useState } from 'react';
+import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, ArrowRight, BookOpen, LucideIcon } from '@/components/UI/LucideIcon';
+import { ROUTES } from '@/config/routes';
 import type { MoveSource } from '@/lib/btc-history/navigation';
 import { createSearch, numberMarks } from '@/lib/btc-history/search';
 import {
@@ -94,6 +96,10 @@ export function GoldHistoryPage() {
       <section id={HISTORY_ID} className={styles.page} aria-labelledby="gold-title">
         <header className={styles.header}>
           <div>
+            <LocaleLink href={ROUTES.LEARN} className={styles.back} prefetch={false}>
+              <LucideIcon icon={ArrowLeft} size="xs" />
+              {t('learn.redesign.reading.backToLearn')}
+            </LocaleLink>
             <h1 id="gold-title">{t('gold-history.page.title')}</h1>
             <p>{t('gold-history.page.intro')}</p>
           </div>

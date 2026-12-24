@@ -180,6 +180,11 @@
   vertical-align: middle;
 }
 
+/* The last number does not touch the source's name. */
+.backToText + .textLink {
+  margin-left: var(--spacing-2xs);
+}
+
 .figure {
   display: flex;
   flex-direction: column;
@@ -452,6 +457,22 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* What the dashed line stands for, beside a piece of it. */
+.baseline {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+}
+
+.baselineSample {
+  flex-shrink: 0;
+  width: var(--spacing-3xl);
+  border-top: 1px dashed var(--color-slate-900);
+}
+
 /* The part of the line that crosses a taller bar. */
 .barLineOver {
   stroke: var(--color-slate-50);
@@ -479,6 +500,10 @@
 
   .barLineOver {
     stroke: Canvas;
+  }
+
+  .baselineSample {
+    border-color: CanvasText;
   }
 }
 

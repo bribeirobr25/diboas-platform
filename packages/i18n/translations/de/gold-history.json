@@ -5,11 +5,13 @@
   },
   "page": {
     "title": "Gold: die Geschichte eines Metalls, dem Menschen Wert geben",
+    "searchTitle": "Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten",
     "description": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten: 22 kurze Geschichten über Gold, mit Quellen. Keine Kursprognosen oder Anlageempfehlungen.",
     "intro": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten. Entdecke, was sich veränderte, wen es betraf und was wir daraus lernen können. Keine Kursprognosen oder Anlageempfehlungen."
   },
   "ui": {
     "explore": "Alle Geschichten entdecken",
+    "archiveSelectionHint": "Wähle eine Geschichte aus, um sie auf der Zeitleiste zu sehen.",
     "read": "Geschichte lesen",
     "previous": "Vorherige Geschichte",
     "next": "Nächste Geschichte",
@@ -33,7 +35,7 @@
     "allPeriods": "Alle Zeiträume",
     "allTopics": "Alle Themen",
     "reset": "Filter zurücksetzen",
-    "count": "{count, plural, one {# Geschichte} other {# Geschichten}}",
+    "count": "{count, plural, =0 {# Geschichten} one {# Geschichte} other {# Geschichten}}",
     "empty": "Keine passende Geschichte gefunden.",
     "emptyHint": "Versuche andere Suchbegriffe oder setze die Filter zurück.",
     "back": "Zurück zur Zeitleiste",
@@ -298,7 +300,7 @@
       "place": "Simbabwe",
       "whatHappened": "In einem Bericht des IWF wurde der ZiG als Währung beschrieben, die durch einen Korb aus Fremdwährungen und Edelmetallen bei der Zentralbank verankert ist. Seine Einführung ging mit Änderungen der Wechselkurs- und Geldpolitik einher. Diese Währungsregelung ist nicht dasselbe wie die Bezahlung eines Einkaufs mit einer Goldmünze.",
       "whyItMatters": "Eine Familie kann in einer Währung bezahlt werden, deren Konzept sich auf Reserven stützt. Im Alltag zählt, was sie damit kaufen kann und wie Kaufkraft und Wechselkursregeln tatsächlich funktionieren.",
-      "limits": "Die Einführung garantierte weder Stabilität noch die Einlösung in einen physischen Goldbarren für jeden Inhaber oder einen künftigen Goldstandard in anderen Ländern. Am 27. September 2024, weniger als sechs Monate später, verlor er gegenüber dem US-Dollar an einem Tag rund 43% an Wert.",
+      "limits": "Die Einführung garantierte weder Stabilität noch die Einlösung in einen physischen Goldbarren für jeden Inhaber oder einen künftigen Goldstandard in anderen Ländern. Am 27. September 2024, weniger als sechs Monate später, verlor der ZiG zum offiziellen Wechselkurs gegenüber dem US-Dollar an einem Tag rund 43% an Wert.",
       "imageAlt": "Schematische neue Banknote über einem Korb aus Fremdwährungen und Gold",
       "keywords": "ZiG, Zimbabwe Gold, Reserven, Währung"
     },

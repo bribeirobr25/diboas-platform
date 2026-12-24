@@ -1,10 +1,9 @@
 {
   "ui": {
-    "back": "Zurück zu Lernen",
     "sources": "Quellen",
-    "sourcesNote": "Die Zahlen im Text führen hierher. Die Links öffnen die Originalseiten.",
+    "sourcesNote": "Die Zahlen im Text führen hierher. Mit den nummerierten Pfeilen kommst du zu jeder Textstelle zurück, die die Quelle nennt. Die Quellenlinks öffnen die Originalseiten.",
+    "backToTextOccurrence": "Zurück zum Text, Quelle {n}, Textstelle {occurrence}",
     "sourceName": "Quelle {n}",
-    "backToText": "Zurück zum Text, Quelle {n}",
     "languages": {
       "en": "auf Englisch",
       "pt": "auf Portugiesisch",
@@ -15,6 +14,7 @@
   },
   "monetary-reforms": {
     "title": "Wenn Länder ihr Geld verändern",
+    "searchTitle": "Währungsreformen: Was passiert, wenn Länder ihr Geld verändern?",
     "description": "Brasilien, Argentinien und Simbabwe: drei wahre Geschichten darüber, wie sich Geld verändern kann und was das für unsere Pläne bedeutet. Mit Quellen, ohne Vorhersagen.",
     "category": "Geld und was wir dafür bekommen",
     "format": "Geschichte · 5 Min. Lesezeit",
@@ -31,7 +31,7 @@
         "title": "Brasilien · Preise neu verstehen (1994)",
         "body": [
           "Vor der Einführung des Real konnten die Preise in Brasilien so schnell steigen, dass viele Familien noch vor der nächsten Preiserhöhung einkaufen wollten. [tv-camara] Schon für den nächsten Monat zu planen war schwierig. Wie sollte das erst für das nächste Jahr gehen?",
-          "1994 versuchte Brasilien etwas anderes. Neben dem Geld, mit dem die Menschen bezahlten, wurde eine Recheneinheit für Preise eingeführt: die URV. Stell sie dir wie einen Maßstab vor, mit dem man Preise misst. Ihr Gegenwert in der alten Währung, dem Cruzeiro Real, wurde täglich angepasst. Nach und nach gewöhnten sich die Menschen daran, Preise mit dem neuen Maßstab zu vergleichen, während sie noch mit dem alten Geld bezahlten.",
+          "1994 versuchte Brasilien etwas anderes. Neben dem Geld, mit dem die Menschen bezahlten, wurde eine Recheneinheit für Preise eingeführt: die URV (Unidade Real de Valor, etwa: reale Werteinheit). Stell sie dir wie einen Maßstab vor, mit dem man Preise misst. Ihr Gegenwert in der alten Währung, dem Cruzeiro Real, wurde täglich angepasst. Nach und nach gewöhnten sich die Menschen daran, Preise mit dem neuen Maßstab zu vergleichen, während sie noch mit dem alten Geld bezahlten.",
           "Am 1. Juli 1994 wurde aus einer URV ein Real. Bei der Umstellung entsprachen 2.750 Cruzeiros Reais einem brasilianischen Real (R$ 1). Das gesamte Maßnahmenpaket des Plano Real trug dazu bei, die Inflation deutlich zu senken. Damit wurde es leichter, Preise zu vergleichen und zu planen. Das bedeutete weder, dass die Preise nie wieder steigen würden, noch dass der bloße Austausch von Geldscheinen ausreichte. [real-plan]"
         ]
       },
@@ -47,13 +47,13 @@
         "title": "Simbabwe · Eine neue Währung und die Frage des Vertrauens (2024)",
         "body": [
           "Am 5. April 2024 führte Simbabwe eine Währung namens Zimbabwe Gold, kurz ZiG, ein. Laut Zentralbank sollte die neue Währung durch Gold- und Devisenreserven gestützt werden. Guthaben in der bisherigen Landeswährung wurden umgerechnet. Andere Währungen, darunter der US-Dollar, blieben im Mehrwährungssystem des Landes im Umlauf. [zig-launch]",
-          "Der neue Name und die Reserven waren Teil des Versuchs, Vertrauen zurückzugewinnen. Doch Ende September 2024 verlor der ZiG fast über Nacht rund 43% seines Werts gegenüber dem Dollar. Die Zentralbank erhöhte daraufhin die Zinsen und verschärfte die Regeln für Banken. Ein Jahr später berichtete der Internationale Währungsfonds (IWF), dass sich der Wechselkurs weitgehend stabilisiert hatte. [zig-rate,zig-imf] Das zeigt uns: Die angegebenen Reserven einer Währung sind keine Garantie dafür, dass ihr Wechselkurs oder ihre Kaufkraft gleich bleibt. Unsere Gold-Zeitleiste erzählt auch <zig>die Geschichte des ZiG</zig>."
+          "Der neue Name und die Reserven waren Teil des Versuchs, Vertrauen zurückzugewinnen. Doch am 27. September 2024 verlor der ZiG zum offiziellen Wechselkurs fast über Nacht rund 43% seines Werts gegenüber dem US-Dollar. Die Zentralbank erhöhte daraufhin die Zinsen und verschärfte die Regeln für Banken. Ein Jahr später berichtete der Internationale Währungsfonds (IWF), dass sich der Wechselkurs weitgehend stabilisiert hatte. [zig-rate,zig-imf] Das zeigt uns: Die angegebenen Reserven einer Währung sind keine Garantie dafür, dass ihr Wechselkurs oder ihre Kaufkraft gleich bleibt. Unsere Gold-Zeitleiste erzählt auch <zig>die Geschichte des ZiG</zig>."
         ]
       },
       "abroad": {
         "title": "Warum lohnt sich ein Blick über das eigene Land hinaus?",
         "body": [
-          "1971 beendeten die USA die Möglichkeit für ausländische staatliche Stellen, Dollar zum offiziellen Kurs gegen Gold einzutauschen. Damit änderte sich eine Regel des internationalen Währungssystems. Die Dollar-Geldscheine der Menschen wurden nicht plötzlich ungültig. <gold1971>Eine eigene Geschichte</gold1971> erklärt dieses Ereignis genauer. [gold-window]",
+          "1971 beendeten die USA die Möglichkeit für ausländische staatliche Stellen, Dollar zum offiziellen Kurs gegen Gold einzutauschen. Damit änderte sich eine Regel des internationalen Währungssystems. Die Dollar-Geldscheine der Menschen wurden nicht plötzlich ungültig. Unsere Gold-Zeitleiste erzählt mehr über dieses Ereignis: <gold1971>Das amtliche Goldversprechen endet</gold1971>. [gold-window]",
           "Eine gedachte Situation, keine Vorhersage: Was wäre, wenn sich die internationale Rolle des Dollars eines Tages stark verändern würde? Viele Unternehmen bezahlen Lieferanten in Dollar, nehmen Kredite in Dollar auf oder geben Preise in Dollar an, selbst außerhalb der USA. Eine Veränderung könnte Wechselkurse, Finanzierung und Preise in anderen Ländern beeinflussen. Welche Folgen sie hätte, hinge aber von der Art der Veränderung und der jeweiligen Lage vor Ort ab. Bargeld würde dadurch nicht automatisch wertlos, und Schulden in Fremdwährung würden nicht einfach verschwinden. Hier wird weder behauptet, dass ein solcher Wandel angekündigt wurde, noch dass er bevorsteht. [dollar-role,dollar-funding]"
         ]
       },
@@ -105,7 +105,7 @@
       "conversion": "Argentinien: Umstellung von Bankguthaben (Dekret 214/2002)",
       "zig-launch": "Simbabwes Zentralbank: Einführung der neuen Währung",
       "zig-rate": "Simbabwes Zentralbank: Jahresbericht 2024 mit dem Wechselkurs (Seite 30 der PDF-Datei)",
-      "zig-imf": "IWF: Mitteilung zur Wirtschaftslage in Simbabwe, 2025",
+      "zig-imf": "IWF: Bericht zur Wirtschaftslage in Simbabwe, 2025",
       "gold-window": "Federal Reserve History: Ende der Einlösbarkeit in Gold, 1971",
       "dollar-role": "US-Notenbank: warum der Dollar weltweit genutzt wird",
       "dollar-funding": "Bank für Internationalen Zahlungsausgleich: Dollarfinanzierung über Landesgrenzen hinweg"
@@ -113,6 +113,7 @@
   },
   "franklin-compound-interest": {
     "title": "Eine Hilfe, die Generationen erreichte",
+    "searchTitle": "Benjamin Franklin und der Zinseszins: ein Plan für 200 Jahre",
     "description": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?",
     "category": "Sparen und investieren",
     "format": "Geschichte · 4 Min. Lesezeit",
@@ -170,8 +171,8 @@
         "title": "100 Geldeinheiten zu 5% im Jahr",
         "columns": {
           "when": "Wann",
-          "balance": "Guthaben, wenn die Zinsen darauf bleiben",
-          "interest": "Zinsen in diesem Jahr"
+          "balance": "Guthaben (Zinsen bleiben)",
+          "interest": "Zinsen des Jahres"
         },
         "rows": [
           {
@@ -207,6 +208,7 @@
   },
   "growth-is-not-a-straight-line": {
     "title": "Geld wächst nicht immer gleichmäßig",
+    "searchTitle": "Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht",
     "description": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus.",
     "category": "Sparen und investieren",
     "format": "Alltagsgespräch · 4 Min. Lesezeit",
@@ -215,7 +217,7 @@
       "percentages": {
         "title": "Erst 20% runter, dann 20% rauf. Wieder am Anfang?",
         "body": [
-          "Nehmen wir an, du hast 100 Geldeinheiten in einer Anlage, deren Marktwert sich verändern kann. In einem Jahr fällt der Wert um 20%. Deine Anlage ist jetzt 80 wert. Im nächsten Jahr steigt ihr Wert um 20%. Dieser Anstieg bezieht sich aber auf die 80, nicht auf die ursprünglichen 100. Es kommen 16 dazu, und du landest bei 96.",
+          "Nehmen wir an, du hast 100 Geldeinheiten in einer Anlage, deren Marktwert sich verändern kann. In einem Jahr fällt der Wert um 20%. Deine Anlage ist jetzt 80 wert. Im nächsten Jahr steigt ihr Wert um 20%. Dieser Anstieg bezieht sich aber auf die 80, nicht auf die ursprünglichen 100. Der Wert der Anlage steigt also um 16 auf 96.",
           "Man könnte die beiden Prozentzahlen einfach zusammenzählen und denken, sie gleichen sich aus. Doch der Betrag, auf den wir die Prozente berechnen, hat sich geändert. Um von 80 wieder auf 100 zu kommen, müsste der Wert um 25% steigen."
         ]
       },
@@ -254,6 +256,7 @@
     "figures": {
       "changing-value": {
         "title": "Gleiche Prozentsätze, unterschiedliche Ausgangsbeträge",
+        "baselineLabel": "Ausgangswert: 100",
         "items": [
           {
             "when": "Anfang",
@@ -275,6 +278,7 @@
       },
       "fixed-interest": {
         "title": "Vereinbarte Zinsen, die auf dem Konto bleiben",
+        "baselineLabel": "Ausgangswert: 100",
         "items": [
           {
             "when": "Anfang",
@@ -310,6 +314,7 @@
   },
   "germany-hyperinflation-1923": {
     "title": "Wenn der Einkauf morgen mehr kostet",
+    "searchTitle": "Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?",
     "description": "1923 war der Lohn in Deutschland oft schon am nächsten Tag weniger wert. Was geschah damals, und warum ist es so wichtig, dass Geld seinen Wert behält?",
     "category": "Geld und was wir dafür bekommen",
     "format": "Geschichte · 3 Min. Lesezeit",

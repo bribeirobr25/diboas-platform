@@ -75,7 +75,7 @@ export const STORIES = {
       },
       {
         id: 'zig-imf',
-        url: 'https://www.imf.org/en/news/articles/2025/10/02/pr-25323-zimbabwe-imf-executive-board-concludes-2025-article-iv-consultation',
+        url: 'https://www.imf.org/en/-/media/files/publications/cr/2025/english/1zweea2025001-source-pdf.pdf',
         language: 'en',
       },
       {

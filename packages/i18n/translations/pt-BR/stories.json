@@ -1,10 +1,9 @@
 {
   "ui": {
-    "back": "Voltar para Aprender",
     "sources": "Fontes",
-    "sourcesNote": "Os números no texto trazem até aqui. Os links abrem as páginas originais.",
+    "sourcesNote": "Os números no texto trazem até aqui. As setas numeradas levam de volta a cada trecho que cita a fonte. Os links das fontes abrem as páginas originais.",
+    "backToTextOccurrence": "Voltar ao texto, fonte {n}, trecho {occurrence}",
     "sourceName": "Fonte {n}",
-    "backToText": "Voltar ao texto, fonte {n}",
     "languages": {
       "en": "em inglês",
       "pt": "em português",
@@ -15,6 +14,7 @@
   },
   "monetary-reforms": {
     "title": "Quando os países mudam o dinheiro",
+    "searchTitle": "Reformas monetárias: o que acontece quando os países mudam o dinheiro?",
     "description": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões.",
     "category": "O dinheiro e o que ele pode comprar",
     "format": "História · 5 min de leitura",
@@ -31,7 +31,7 @@
         "title": "Brasil · Uma nova maneira de entender os preços (1994)",
         "body": [
           "Antes do real, os preços no Brasil podiam subir tão depressa que muita gente corria para fazer as compras antes de mais um aumento. [tv-camara] Já era difícil calcular quanto guardar para o mês seguinte. Imagina para o ano seguinte.",
-          "Em 1994, o Brasil tentou algo diferente. Além do dinheiro que se usava para pagar, criou uma unidade para expressar os preços, a URV. Pensa nela como uma régua para medir preços. O valor dessa régua na moeda antiga, o cruzeiro real, era atualizado todos os dias. Aos poucos, as pessoas aprenderam a medir os preços pela nova régua, enquanto ainda pagavam com o dinheiro antigo.",
+          "Em 1994, o Brasil tentou algo diferente. Além do dinheiro que se usava para pagar, criou uma unidade para expressar os preços, a Unidade Real de Valor (URV). Pensa nela como uma régua para medir preços. O valor dessa régua na moeda antiga, o cruzeiro real, era atualizado todos os dias. Aos poucos, as pessoas aprenderam a medir os preços pela nova régua, enquanto ainda pagavam com o dinheiro antigo.",
           "Em 1º de julho de 1994, uma URV virou um real. Na troca, 2.750 cruzeiros reais passaram a equivaler a R$ 1. O conjunto de medidas do Plano Real ajudou a reduzir bastante a inflação. Ficou mais fácil comparar preços e fazer planos. Isso não quer dizer que os preços nunca mais subiriam, nem que bastou trocar as cédulas para o plano funcionar. [real-plan]"
         ]
       },
@@ -47,13 +47,13 @@
         "title": "Zimbábue · Uma moeda nova e a questão da confiança (2024)",
         "body": [
           "Em 5 de abril de 2024, o Zimbábue introduziu uma moeda chamada Zimbabwe Gold, ou ZiG. O banco central explicou que ela teria respaldo em reservas de ouro e moedas estrangeiras. Os saldos da moeda local anterior foram convertidos; outras moedas, inclusive o dólar americano, continuaram circulando dentro do sistema de várias moedas do país. [zig-launch]",
-          "O novo nome e as reservas faziam parte da tentativa de recuperar a confiança. Mas, no fim de setembro de 2024, o ZiG perdeu cerca de 43% do valor frente ao dólar praticamente da noite para o dia. Em resposta, o banco central subiu os juros e apertou as regras para os bancos. Um ano depois, o Fundo Monetário Internacional (FMI) informou que o câmbio tinha se estabilizado em grande parte. [zig-rate,zig-imf] Isso ajuda a entender uma coisa: ter reservas por trás de uma moeda não é promessa de que seu valor ou poder de compra vai permanecer o mesmo. Nossa linha do tempo do ouro também conta <zig>a história do ZiG</zig>."
+          "O novo nome e as reservas faziam parte da tentativa de recuperar a confiança. Mas, em 27 de setembro de 2024, o ZiG perdeu cerca de 43% do valor frente ao dólar americano no câmbio oficial, praticamente da noite para o dia. Em resposta, o banco central subiu os juros e apertou as regras para os bancos. Um ano depois, o Fundo Monetário Internacional (FMI) informou que o câmbio tinha se estabilizado em grande parte. [zig-rate,zig-imf] Isso ajuda a entender uma coisa: ter reservas por trás de uma moeda não é promessa de que seu valor ou poder de compra vai permanecer o mesmo. Nossa linha do tempo do ouro também conta <zig>a história do ZiG</zig>."
         ]
       },
       "abroad": {
         "title": "E por que olhar para fora do nosso país?",
         "body": [
-          "Em 1971, os Estados Unidos deixaram de permitir que autoridades estrangeiras trocassem dólares por ouro pela taxa oficial. Mudou uma regra do sistema monetário internacional; as notas de dólar das pessoas não foram canceladas de uma hora para outra. Temos <gold1971>outra história</gold1971> que conta esse episódio com mais calma. [gold-window]",
+          "Em 1971, os Estados Unidos deixaram de permitir que autoridades estrangeiras trocassem dólares por ouro pela taxa oficial. Mudou uma regra do sistema monetário internacional; as notas de dólar das pessoas não foram canceladas de uma hora para outra. Nossa linha do tempo do ouro conta esse episódio com mais calma: <gold1971>A promessa oficial ligada ao ouro chega ao fim</gold1971>. [gold-window]",
           "Agora, uma pergunta hipotética, não uma previsão: e se, algum dia, o papel internacional do dólar mudasse bastante? Muitas empresas, mesmo fora dos Estados Unidos, usam dólares para definir preços, pegar dinheiro emprestado e pagar fornecedores. Uma mudança poderia afetar o câmbio, o financiamento e os preços em outros países, mas o sentido e a intensidade dependeriam do que mudasse e da situação de cada lugar. Isso não tornaria automaticamente o dinheiro em espécie sem valor, nem apagaria as dívidas em moeda estrangeira. Não estamos dizendo que essa mudança foi anunciada ou que vai acontecer. [dollar-role,dollar-funding]"
         ]
       },
@@ -105,7 +105,7 @@
       "conversion": "Argentina: conversão bancária (Decreto 214/2002)",
       "zig-launch": "Banco central do Zimbábue: anúncio da nova moeda",
       "zig-rate": "Banco central do Zimbábue: relatório anual de 2024, com o câmbio (página 30 do PDF)",
-      "zig-imf": "FMI: avaliação do Zimbábue, 2025",
+      "zig-imf": "FMI: avaliação do Zimbábue, 2025, relatório completo",
       "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
       "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",
       "dollar-funding": "Banco de Compensações Internacionais: empréstimos em dólar entre países"
@@ -113,6 +113,7 @@
   },
   "franklin-compound-interest": {
     "title": "Uma ajuda que atravessou gerações",
+    "searchTitle": "Benjamin Franklin e os juros compostos: um plano de 200 anos",
     "description": "Em 1790, Benjamin Franklin deixou dinheiro a duas cidades, com um plano de duzentos anos para ajudar jovens artesãos. O que isso ensina sobre juros e tempo?",
     "category": "Guardar e fazer o dinheiro trabalhar",
     "format": "História · 4 min de leitura",
@@ -170,8 +171,8 @@
         "title": "100 unidades de dinheiro a 5% ao ano",
         "columns": {
           "when": "Quando",
-          "balance": "Saldo se os juros não forem retirados",
-          "interest": "Juros daquele ano"
+          "balance": "Saldo (juros mantidos)",
+          "interest": "Juros do ano"
         },
         "rows": [
           {
@@ -207,6 +208,7 @@
   },
   "growth-is-not-a-straight-line": {
     "title": "O dinheiro nem sempre cresce em linha reta",
+    "searchTitle": "Por que uma alta de 20% não compensa uma queda de 20%",
     "description": "Se o dinheiro perde 20% e depois ganha 20%, será que ele volta ao valor de antes? Vamos fazer essa conta juntos.",
     "category": "Guardar e fazer o dinheiro trabalhar",
     "format": "Conversa do dia a dia · 4 min de leitura",
@@ -215,7 +217,7 @@
       "percentages": {
         "title": "Caiu 20%, subiu 20%. Voltou ao começo?",
         "body": [
-          "Vamos imaginar que você tenha 100 unidades de dinheiro em um investimento cujo valor de mercado pode mudar. Num ano, ele cai 20%. O que você tem passa a valer 80. No ano seguinte, sobe 20%. Só que essa alta é calculada em cima dos 80, e não dos 100 de antes. Você ganha 16 e fica com 96.",
+          "Vamos imaginar que você tenha 100 unidades de dinheiro em um investimento cujo valor de mercado pode mudar. Num ano, ele cai 20%. O que você tem passa a valer 80. No ano seguinte, sobe 20%. Só que essa alta é calculada em cima dos 80, e não dos 100 de antes. Então, o valor do investimento aumenta 16 e chega a 96.",
           "É fácil somar as duas porcentagens e achar que uma anula a outra. Mas o valor sobre o qual fazemos cada conta mudou. Para sair de 80 e voltar a 100, é preciso uma alta de 25%."
         ]
       },
@@ -254,6 +256,7 @@
     "figures": {
       "changing-value": {
         "title": "Porcentagens iguais, pontos de partida diferentes",
+        "baselineLabel": "Valor inicial: 100",
         "items": [
           {
             "when": "Começo",
@@ -275,6 +278,7 @@
       },
       "fixed-interest": {
         "title": "Juros combinados, com o rendimento mantido na conta",
+        "baselineLabel": "Valor inicial: 100",
         "items": [
           {
             "when": "Começo",
@@ -310,6 +314,7 @@
   },
   "germany-hyperinflation-1923": {
     "title": "Quando a compra de amanhã sai mais cara",
+    "searchTitle": "Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?",
     "description": "Na Alemanha de 1923, o salário recebido num dia já podia comprar menos no dia seguinte. Vamos entender o que aconteceu e por que é importante o dinheiro manter seu valor.",
     "category": "O dinheiro e o que ele pode comprar",
     "format": "História · 3 min de leitura",

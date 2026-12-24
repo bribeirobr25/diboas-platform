@@ -1,10 +1,9 @@
 {
   "ui": {
-    "back": "Back to Learn",
     "sources": "Sources",
-    "sourcesNote": "The numbers in the text lead here. The links open the original pages.",
+    "sourcesNote": "The numbers in the text lead here. The numbered arrows take you back to each passage that cites the source. The source links open the original pages.",
+    "backToTextOccurrence": "Back to the text, source {n}, passage {occurrence}",
     "sourceName": "Source {n}",
-    "backToText": "Back to the text, source {n}",
     "languages": {
       "en": "in English",
       "pt": "in Portuguese",
@@ -15,6 +14,7 @@
   },
   "monetary-reforms": {
     "title": "When countries change their money",
+    "searchTitle": "Currency reforms: what happens when countries change their money?",
     "description": "Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.",
     "category": "Money and purchasing power",
     "format": "Story · 5 min read",
@@ -31,7 +31,7 @@
         "title": "Brazil · A new way to read prices (1994)",
         "body": [
           "Before the real, Brazilian prices could rise so quickly that families hurried to shop before another increase. [tv-camara] It was hard to know how much money to put aside for something next month, let alone next year.",
-          "In 1994, Brazil tried something different. Alongside the money people paid with, it introduced a way to express prices called the URV. Think of it as a ruler for measuring prices. Its value in the old currency, the cruzeiro real, was updated daily. People gradually got used to measuring prices with the new ruler, while still paying with the old money.",
+          "In 1994, Brazil tried something different. Alongside the money people paid with, it introduced a way to express prices called the URV (Unidade Real de Valor, or Real Unit of Value). Think of it as a ruler for measuring prices. Its value in the old currency, the cruzeiro real, was updated daily. People gradually got used to measuring prices with the new ruler, while still paying with the old money.",
           "On 1 July 1994, one URV became one real. At the changeover, 2,750 cruzeiros reais became R$1. The wider economic plan helped bring inflation down considerably. That made everyday price comparisons and planning easier. It didn't mean prices would never rise again. Nor was changing banknotes, on its own, what made the plan work. [real-plan]"
         ]
       },
@@ -47,13 +47,13 @@
         "title": "Zimbabwe · A new currency and a question of trust (2024)",
         "body": [
           "On 5 April 2024, Zimbabwe introduced a new currency called Zimbabwe Gold, or ZiG. The central bank described it as supported by gold and foreign-currency reserves. Existing local-currency balances were converted; other currencies, including the US dollar, continued to circulate under the multicurrency system. [zig-launch]",
-          "The new name and reserve arrangements were meant to rebuild confidence. But at the end of September 2024 the ZiG lost about 43% of its value against the dollar almost overnight. The central bank responded by raising interest rates and tightening its rules for banks. A year later, the International Monetary Fund (IMF) reported that the exchange rate had largely stabilised. [zig-rate,zig-imf] This is a useful reminder: a currency's stated backing is not a promise that its exchange rate or purchasing power will stay fixed. Our gold timeline also tells <zig>the story of the ZiG</zig>."
+          "The new name and reserve arrangements were meant to rebuild confidence. But on 27 September 2024, the ZiG lost about 43% of its value against the US dollar at the official exchange rate, almost overnight. The central bank responded by raising interest rates and tightening its rules for banks. A year later, the International Monetary Fund (IMF) reported that the exchange rate had largely stabilised. [zig-rate,zig-imf] This is a useful reminder: a currency's stated backing is not a promise that its exchange rate or purchasing power will stay fixed. Our gold timeline also tells <zig>the story of the ZiG</zig>."
         ]
       },
       "abroad": {
         "title": "Why look beyond our own country?",
         "body": [
-          "In 1971, the United States stopped allowing foreign official holders to exchange dollars for gold at the official rate. It was a change in international monetary rules, not an overnight cancellation of people's dollar notes. <gold1971>A separate story</gold1971> explains that event in more detail. [gold-window]",
+          "In 1971, the United States stopped allowing foreign official holders to exchange dollars for gold at the official rate. It was a change in international monetary rules, not an overnight cancellation of people's dollar notes. Our gold timeline tells this story in more detail: <gold1971>The official promise about gold ends</gold1971>. [gold-window]",
           "Now for a hypothetical question, not a prediction: what if the dollar's international role were to change substantially one day? Many businesses use dollars to price goods, borrow and pay suppliers, even outside the United States. A change could affect exchange rates, financing and prices in other countries, but the direction and size would depend on the change and local conditions. It would not automatically make cash worthless or erase debts in foreign currencies. There is no claim here that such a change is announced or coming. [dollar-role,dollar-funding]"
         ]
       },
@@ -105,7 +105,7 @@
       "conversion": "Argentina: bank conversion rules (Decree 214/2002)",
       "zig-launch": "Zimbabwe's central bank: new currency announcement",
       "zig-rate": "Zimbabwe's central bank: annual report 2024, with the exchange rate (page 30 of the PDF)",
-      "zig-imf": "IMF: review of Zimbabwe, 2025",
+      "zig-imf": "IMF: review of Zimbabwe, 2025, full report",
       "gold-window": "Federal Reserve History: gold convertibility ends, 1971",
       "dollar-role": "US Federal Reserve: why dollars are used globally",
       "dollar-funding": "Bank for International Settlements: dollar borrowing across borders"
@@ -113,6 +113,7 @@
   },
   "franklin-compound-interest": {
     "title": "A gift designed to outlive its giver",
+    "searchTitle": "Benjamin Franklin and compound interest: a 200-year gift",
     "description": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?",
     "category": "Saving and investing",
     "format": "Story · 4 min read",
@@ -170,8 +171,8 @@
         "title": "100 units of money at 5% a year",
         "columns": {
           "when": "When",
-          "balance": "Balance if the interest is left in",
-          "interest": "Interest earned in that year"
+          "balance": "Balance (interest kept)",
+          "interest": "Interest that year"
         },
         "rows": [
           {
@@ -207,6 +208,7 @@
   },
   "growth-is-not-a-straight-line": {
     "title": "Growth is not a straight line",
+    "searchTitle": "Why a 20% gain does not undo a 20% loss",
     "description": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
     "category": "Saving and investing",
     "format": "Everyday conversation · 4 min read",
@@ -215,7 +217,7 @@
       "percentages": {
         "title": "Down 20%, up 20%. Back to the start?",
         "body": [
-          "Say you have 100 units of money in an investment whose market value can change. One year it falls by 20%. What you have is now worth 80. The following year the value rises by 20%. That gain is calculated on 80, not on the original 100. So you gain 16 and end up with 96.",
+          "Say you have 100 units of money in an investment whose market value can change. One year it falls by 20%. What you have is now worth 80. The following year the value rises by 20%. That gain is calculated on 80, not on the original 100. So the investment's value rises by 16, to 96.",
           "It's easy to add those percentages and think they cancel out. But the amount each percentage applies to changed. To get from 80 back to 100 takes an increase of 25%."
         ]
       },
@@ -254,6 +256,7 @@
     "figures": {
       "changing-value": {
         "title": "Same percentages, different starting amounts",
+        "baselineLabel": "Starting value: 100",
         "items": [
           {
             "when": "Start",
@@ -275,6 +278,7 @@
       },
       "fixed-interest": {
         "title": "An agreed rate, with interest left in the account",
+        "baselineLabel": "Starting value: 100",
         "items": [
           {
             "when": "Start",
@@ -310,6 +314,7 @@
   },
   "germany-hyperinflation-1923": {
     "title": "When tomorrow's groceries cost more",
+    "searchTitle": "Germany's 1923 hyperinflation: what happened to purchasing power?",
     "description": "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
     "category": "Money and purchasing power",
     "format": "Story · 3 min read",

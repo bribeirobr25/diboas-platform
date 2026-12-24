@@ -1449,6 +1449,7 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **One namespace for all stories,** so one place holds the texts and their approval. It is not named `learn-…`: that prefix is the talks' family in several checks.
 - **Text marks:** `*emphasis*`, `<name>link</name>`, `[source,source]`. They become parts, never HTML. Sources are named
   in the text; the number the reader sees is the position in the registry.
+- **Two titles:** `searchTitle` is for the tab and search only; heading, card, picture, shared link and breadcrumb keep `title`. Gold history does the same.
 - **A changed text fails `storyContent.test.ts`** until it has been read again and its hash updated in `approved.ts`.
 - **1944 and 1971 are told only in the gold timeline;** stories link to them.
 - **Pictures** (`photos`) have a place. `opening`: after the first section in the page's order at every width; from 1100 px

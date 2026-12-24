@@ -5,11 +5,13 @@
   },
   "page": {
     "title": "Oro: la historia de un metal que valoramos",
+    "searchTitle": "Historia del oro: de una joya antigua a los mercados de hoy",
     "description": "De una joya al dinero, las reservas y los mercados: 22 historias breves sobre el oro, con fuentes. Sin previsiones de precios ni recomendaciones de inversión.",
     "intro": "De una joya al dinero, las reservas y los mercados actuales. Descubre qué cambió, a quién afectó y qué podemos aprender de estas historias. Sin previsiones de precios ni recomendaciones de inversión."
   },
   "ui": {
     "explore": "Explora todas las historias",
+    "archiveSelectionHint": "Elige una historia para verla en la línea temporal.",
     "read": "Leer la historia",
     "previous": "Historia anterior",
     "next": "Siguiente historia",
@@ -33,7 +35,7 @@
     "allPeriods": "Todos los períodos",
     "allTopics": "Todos los temas",
     "reset": "Borrar filtros",
-    "count": "{count, plural, one {# historia} other {# historias}}",
+    "count": "{count, plural, =0 {# historias} one {# historia} other {# historias}}",
     "empty": "No hay historias que coincidan.",
     "emptyHint": "Prueba otras palabras o borra los filtros.",
     "back": "Volver a la línea temporal",
@@ -298,7 +300,7 @@
       "place": "Zimbabue",
       "whatHappened": "Un informe del FMI describió el ZiG como una moneda anclada a una cesta de divisas y metales preciosos mantenidos por el banco central. Su introducción vino acompañada de cambios en la política cambiaria y monetaria. Ese diseño específico no equivale a entregar una moneda de oro para pagar una compra.",
       "whyItMatters": "Una familia puede cobrar en una moneda cuyo diseño hace referencia a reservas. En el día a día importa si puede comprar bienes, cómo cambia su poder adquisitivo y cómo funcionan las reglas de cambio.",
-      "limits": "El lanzamiento no garantizaba estabilidad, canje por un lingote físico para todos ni un futuro patrón oro en otros países. El 27 de septiembre de 2024, menos de seis meses después, su valor frente al dólar cayó alrededor de un 43% en un día.",
+      "limits": "El lanzamiento no garantizaba estabilidad, canje por un lingote físico para todos ni un futuro patrón oro en otros países. El 27 de septiembre de 2024, menos de seis meses después, su valor frente al dólar estadounidense cayó alrededor de un 43% en un día al tipo de cambio oficial.",
       "imageAlt": "Nuevo billete sobre una cesta de divisas y oro en esquema",
       "keywords": "ZiG, Zimbabwe Gold, reservas, moneda"
     },

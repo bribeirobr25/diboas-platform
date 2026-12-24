@@ -5,74 +5,27 @@
  * happened until 2026-12-24: 239 files and 5,236 KB instead of 71 and 3,409. Browser code takes the language list from
  * `@diboas/i18n/config` and texts from `@diboas/i18n/client`.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runtimeImports } from '@diboas/test-support';
+import {
+  BROWSER_ENTRY,
+  leaks as follow,
+  PACKAGES,
+  readSource,
+  sourceFiles as files,
+  SRC,
+} from '@/test/browserImports';
 
-const SRC = path.resolve(__dirname, '../../..');
 const SERVER = new Set(['@diboas/i18n', '@diboas/i18n/server']);
-/** Next sends this file to every visitor; it carries no 'use client'. */
-const BROWSER_ENTRY = path.join(SRC, 'instrumentation-client.ts');
-const PACKAGES = path.resolve(SRC, '../../../packages');
 /** Files that load catalogues, however they are reached. */
 const isCatalogue = (f: string) =>
   /packages\/i18n\/(translations\/|src\/(server|index|utils|translations-map)\.ts$)/.test(f);
-
-function resolve(from: string, spec: string): string | undefined {
-  const base = spec.startsWith('@/')
-    ? path.join(SRC, spec.slice(2))
-    : spec.startsWith('.')
-      ? path.resolve(path.dirname(from), spec)
-      : /^@diboas\//.test(spec)
-        ? path.join(PACKAGES, spec.slice(8).replace(/^([^/]+)/, '$1/src'))
-        : undefined;
-  if (!base) return undefined;
-  const bare = base.replace(/\.[cm]?jsx?$/, '');
-  return [
-    `${bare}.ts`,
-    `${bare}.tsx`,
-    `${base}.js`,
-    `${base}.ts`,
-    `${base}.tsx`,
-    `${base}/index.ts`,
-    `${base}/index.tsx`,
-    base,
-  ].find((f) => existsSync(f) && statSync(f).isFile());
-}
-
-/** Every way from a 'use client' file to a server module, as a readable path. */
-export function leaks(files: string[], read: (file: string) => string): string[] {
-  const from = new Map<string, string | null>();
-  for (const f of files)
-    if (f === BROWSER_ENTRY || /^\s*['"]use client['"]/m.test(read(f))) from.set(f, null);
-  const roots = from.size;
-  const found: string[] = [];
-  for (const f of from.keys()) {
-    // A server action stays on the server; the browser gets a reference to it.
-    if (f.endsWith('.json') || /^\s*['"]use server['"]/m.test(read(f))) continue;
-    for (const spec of runtimeImports(read(f), f)) {
-      const next = resolve(f, spec);
-      if (SERVER.has(spec) || (next && isCatalogue(next))) {
-        const way = [spec];
-        for (let at: string | null | undefined = f; at; at = from.get(at))
-          way.unshift(path.relative(SRC, at));
-        found.push(way.join(' > '));
-      }
-      if (next && !from.has(next)) from.set(next, f);
-    }
-  }
-  if (roots === 0) throw new Error('no client file found: the scan is broken');
-  return found;
-}
-
-const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' })
-  .filter((f) => /\.tsx?$/.test(f) && !/__tests__|\.(test|stories)\./.test(f))
-  .map((f) => path.join(SRC, f));
+const leaks = (from: string[], read: (file: string) => string) =>
+  follow(from, read, (spec, f) => SERVER.has(spec) || (!!f && isCatalogue(f)));
 
 describe('browser code and the i18n server module', () => {
   it('should never meet (the way is printed when they do)', () => {
-    expect(leaks(files, (f) => readFileSync(f, 'utf8'))).toEqual([]);
+    expect(leaks(files, readSource)).toEqual([]);
   });
 
   it('should see a direct import, one through an index file and a dynamic one, but not a type', () => {

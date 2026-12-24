@@ -15,7 +15,7 @@ import styles from './StoryArticle.module.css';
 
 interface StoryArticleProps {
   story: Story;
-  /** The flattened `stories` catalogue of the page's language. */
+  /** The flattened `stories` and `learn` catalogues of the page's language. */
   messages: Record<string, string>;
   locale: string;
 }
@@ -45,6 +45,7 @@ function BackToLearn({ label }: { label: string }) {
 export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
   const t = (key: string) => needText(messages, `${story.messages}.${key}`);
   const ui = (key: string) => needText(messages, `stories.ui.${key}`);
+  const backToLearn = needText(messages, 'learn.redesign.reading.backToLearn');
   const paragraphs = storyParagraphs(story, messages);
   const text = (value: string, place: string) => (
     <StoryText text={value} place={place} story={story} sourceName={ui('sourceName')} />
@@ -117,7 +118,7 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
   const [first, ...rest] = story.blocks;
   const header = (
     <header className={styles.header}>
-      <BackToLearn label={ui('back')} />
+      <BackToLearn label={backToLearn} />
       <p className={styles.meta}>
         <span className={styles.category}>{t('category')}</span>
         <span>{t('format')}</span>
@@ -151,7 +152,7 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
         ui={ui}
         locale={locale}
       />
-      <BackToLearn label={ui('back')} />
+      <BackToLearn label={backToLearn} />
     </article>
   );
 }

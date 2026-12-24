@@ -11,7 +11,7 @@ interface StorySourcesProps {
   locale: string;
 }
 
-/** The numbered sources, always visible (docs #393), each starting with a way back to every place that cites it. */
+/** The numbered sources, always visible (docs #393), each starting with a numbered way back to every place that cites it. */
 export function StorySources({ story, places, t, ui, locale }: StorySourcesProps) {
   return (
     <section aria-labelledby="story-sources-title" className={styles.section}>
@@ -22,14 +22,17 @@ export function StorySources({ story, places, t, ui, locale }: StorySourcesProps
       <ol className={styles.sources}>
         {story.sources.map((source, i) => (
           <li key={source.id} id={sourceAnchor(source.id)} tabIndex={-1} className={styles.source}>
-            {(places[source.id] ?? []).map((place, k, all) => (
+            {(places[source.id] ?? []).map((place, k) => (
               <a
                 key={place}
                 href={`#${citationId(source.id, place)}`}
                 className={styles.backToText}
-                aria-label={`${ui('backToText').replace('{n}', String(i + 1))}${all.length > 1 ? ` (${k + 1})` : ''}`}
+                aria-label={ui('backToTextOccurrence')
+                  .replace('{n}', String(i + 1))
+                  .replace('{occurrence}', String(k + 1))}
               >
-                <LucideIcon icon={ChevronUp} size="sm" />
+                <LucideIcon icon={ChevronUp} size="xs" />
+                {k + 1}
               </a>
             ))}
             <a

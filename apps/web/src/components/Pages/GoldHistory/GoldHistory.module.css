@@ -42,6 +42,20 @@
 }
 
 /* Header */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--consent-settings-min-target);
+  color: var(--accent-action-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
 .header h1 {
   margin: 0;
   font-family: var(--font-family-heading);
@@ -517,6 +531,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.note + .rows {
+  margin-top: var(--spacing-sm);
 }
 
 .row {
