@@ -59,20 +59,34 @@ export function CalculatorVignettes() {
   });
 
   return (
-    <table className={styles.vignettesTable}>
-      <thead>
-        <tr>
-          <th scope="col">{headers.habit}</th>
-          <th scope="col">{headers.yearly}</th>
-          <th scope="col">{headers.twelveYear}</th>
+    // Explicit roles: on narrow screens the rows are laid out as cards (`display: block`), which
+    // makes some browsers drop the table semantics. `data-label` repeats the column name there.
+    <table className={styles.vignettesTable} role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">
+            {headers.habit}
+          </th>
+          <th scope="col" role="columnheader">
+            {headers.yearly}
+          </th>
+          <th scope="col" role="columnheader">
+            {headers.twelveYear}
+          </th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {rows.map((row) => (
-          <tr key={row.habit}>
-            <th scope="row">{row.habit}</th>
-            <td>{row.yearly}</td>
-            <td className={styles.vignetteHighlight}>{row.twelveYear}</td>
+          <tr key={row.habit} role="row">
+            <th scope="row" role="rowheader">
+              {row.habit}
+            </th>
+            <td role="cell" data-label={headers.yearly}>
+              {row.yearly}
+            </td>
+            <td role="cell" data-label={headers.twelveYear} className={styles.vignetteHighlight}>
+              {row.twelveYear}
+            </td>
           </tr>
         ))}
       </tbody>

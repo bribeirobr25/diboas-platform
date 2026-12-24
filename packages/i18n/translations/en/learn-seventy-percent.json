@@ -1,68 +1,68 @@
 {
   "seo": {
-    "title": "Living on 70%: the gap is the point, explained",
-    "description": "Living on less than you make isn't deprivation. It's the whole trick: the gap between what comes in and what goes out is where everything else lives."
+    "title": "When income and expenses meet",
+    "description": "See why the gap between income and spending matters, and why 70% is just an example."
   },
   "lesson": {
-    "h1": "Living on 70%.",
+    "h1": "When income and expenses meet",
     "readTime": "~5 min read"
   },
   "beat1": {
-    "title": "Where the 10% comes from.",
+    "title": "What is left after life's costs?",
     "body": [
-      "Talk 4 left a question: where does the 10% come from if your money is already spoken for? The answer is that you make room. And there's a classic number, seventy percent.",
-      "The old frame: pay yourself first, handle what you owe, live on the rest (~70%). But the number isn't the lesson. The lesson is one uncomfortable sentence: the \"first slice\" only survives if your life costs less than you earn. On purpose."
+      "Imagine an income of $1,000. In an invented budget, 70% or $700 covers day-to-day costs. The remaining $300 may need to cover other obligations, a reserve or a goal. There are many other possible splits.",
+      "The 70% example is not a cap a family is expected to meet. If housing, food or caring costs $1,000 or more, the picture is different."
     ]
   },
   "beat2": {
-    "title": "The real enemy is lifestyle creep.",
+    "title": "When expenses change",
     "intro": [
-      "It isn't willpower. Life expands to fill whatever you make. That raise last year? Gone, and you couldn't say where. Your lifestyle quietly grew to match. That's what eats the 10%.",
-      "So the 70% isn't a rule I'm handing you. It's a cap you choose: my day-to-day fits inside most of what I make, not all of it. Maybe that's 70 for you, maybe 90, maybe right now it's honestly over 100 and you're just surviving. If that's you, I'm not going to pretend a percentage fixes it.",
-      "But wherever you can open even a small gap between what you make and what you spend, that gap isn't money you're missing. It's your future. It's the only place the 10% comes from."
+      "If income rises, expenses may rise as well. Sometimes that is a choice, and sometimes it is rent, energy, childcare or a health expense that changes. The gap may grow, shrink or vanish.",
+      "A simple example: income of $1,000 with $900 of required expenses leaves $100. If required expenses increase to $1,050, there is a shortfall of $50. No saving rule fixes that arithmetic on its own."
     ]
   },
   "beat3": {
-    "title": "Find your gap.",
+    "title": "Explore the gap",
     "intro": [
-      "The tool below shows your money split into its jobs: the part that keeps your life running, and the part that's free to work. Move the line yourself.",
-      "Your life, your number. I run diBoaS, so don't take my word. Move the line and see."
+      "Money Jobs illustrates two main amounts: estimated essentials and the money remaining after them. An emergency reserve is one possible goal within the tool's modeled working money; there is no separate mandatory 70/20/10 division.",
+      "The tool handles little or no surplus differently. Try different hypothetical essentials and income; its default split and reserve assumptions are model settings, not personal instructions."
     ],
-    "toolTagline": "The gap is the point.",
-    "afterTool": "Found your line?",
-    "toolDeepLink": "See your money's jobs: <link>Open Money Jobs</link>",
+    "toolTagline": "The gap describes the situation.",
+    "afterTool": "What changes when the costs change?",
+    "toolDeepLink": "If you want to explore: <link>Open Money Jobs</link>",
     "wrap": [
-      "Living on less than you make isn't deprivation. It's the trick. The gap between what you earn and what you spend is where everything else in this series lives.",
-      "But what if a big piece of your income is already going out to debt? Then the math changes, and it might change what you do first. That's Talk 6, the one nobody wants to have."
+      "The gap may also have to cover debt payments. Let's talk next about what interest on debt means."
     ],
     "cta": {
-      "primary": "Find your gap",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to Money Jobs",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "quiz": {
     "q1": {
-      "question": "According to the talk, what really eats your 10%?",
+      "question": "What can happen when required expenses rise?",
       "options": [
-        "low income",
-        "lifestyle creep, spending rising to match income",
-        "inflation alone"
-      ]
+        "Income automatically rises by the same amount.",
+        "The surplus can shrink or turn into a shortfall.",
+        "Savings always increase."
+      ],
+      "explanation": "With unchanged income, higher necessary expenses reduce the amount remaining."
     },
     "q2": {
-      "question": "The 70% is best understood as:",
+      "question": "What does 70% represent here?",
       "options": [
-        "a strict rule everyone must hit",
-        "a cap you choose, spend less than you earn",
-        "what the bank recommends"
-      ]
+        "A required spending cap for everyone.",
+        "One illustrative split, not a universal rule.",
+        "A guaranteed investment return."
+      ],
+      "explanation": "The percentage is a fictional example, not a required budget."
     },
-    "reflection": "Think of your last raise. Can you say where it went? No judgment, just notice.",
+    "reflection": "Picture two invented months with different expenses. What happens to the difference between income and spending?",
     "share": {
-      "line": "The thing eating your savings isn't your income. It's your lifestyle quietly rising to meet it. Here's Talk 5."
+      "line": "Seventy percent is not a required budget. This conversation is about the gap."
     }
   }
 }

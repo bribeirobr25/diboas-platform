@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Como o Dinheiro Realmente Cresce: Juros compostos explicados",
-    "description": "Entenda como os juros compostos funcionam: a matemática que bancos e Wall Street usam há décadas. Coloque seus próprios números e veja como ficam 12 anos."
+    "title": "Como o dinheiro pode crescer",
+    "description": "Como os juros rendem juros? Veja a diferença entre o dinheiro guardado e o rendimento."
   },
   "lesson": {
-    "h1": "Como o Dinheiro Realmente Cresce",
+    "h1": "Como o dinheiro pode crescer",
     "readTime": "~5 min de leitura",
     "lastUpdated": {
       "label": "Última atualização:",
@@ -12,77 +12,68 @@
     }
   },
   "beat1": {
-    "title": "Poupar é só metade da história.",
+    "title": "O que significa juros sobre juros?",
     "body": [
-      "Você deixou R$ 1.000 na poupança um ano atrás. Hoje rendeu... um pouquinho. Mas o aluguel subiu, o mercado subiu, o dólar subiu. Na prática, seu dinheiro mal saiu do lugar. Esse é o problema todo, e a culpa não é sua. Ninguém nunca te mostrou a outra metade.",
-      "R$ 1.000 guardados continuam sendo R$ 1.000. Daqui a seis meses. Daqui a um ano. Daqui a quarenta anos. E, enquanto isso, a vida vai ficando mais cara em volta deles.",
-      "Mas esses mesmos R$ 1.000, deixados pra crescer, mesmo num ritmo cauteloso de {scenarioConservative}, poderiam virar uns **{scenarioLumpSumResult} em 12 anos.** Você não botou nem um centavo. O crescimento começou a render em cima do próprio crescimento. Não é promessa, é cenário.",
-      "Isso são juros compostos, a conta que todo banco e todo fundo usam há séculos.",
-      "Não está escondido num cofre. Só que ninguém nunca sentou e explicou. (A minha avó fez tudo certo por décadas e nunca uma vez mostraram isso pra ela.)",
-      "É a força mais poderosa que existe sobre dinheiro, e quase ninguém fora desse mundo usa de verdade. Os próximos papos são sobre o *porquê*. Esse aqui é sobre *como funciona*."
+      "Imagina que você separou R$ 1.000 para algo lá na frente. É o dinheiro que você guardou, seja num envelope ou numa conta. Se não render nada e você não tirar nada, o número continua R$ 1.000. O que ele compra pode mudar.",
+      "Agora imagina uma conta que paga 5% ao ano, com os juros creditados e mantidos lá. No primeiro ano, R$ 1.000 viram R$ 1.050. No segundo, os juros são calculados sobre R$ 1.050: o valor chega a R$ 1.102,50. São os juros compostos, nessas condições.",
+      "Outro exemplo hipotético da calculadora: R$ 1.000 colocados uma única vez, por 12 anos, a uma taxa ilustrativa constante de {scenarioConservative}, poderiam chegar a cerca de {scenarioLumpSumResult}. Sem colocar mais dinheiro. Não é uma previsão nem uma oferta.",
+      "Valores de mercado podem subir ou cair, e produtos reais têm condições, custos e impostos diferentes. Uma taxa na tela não é prova de que o dinheiro vai crescer. A data em que você precisa dele e o que ele compra também importam."
     ]
   },
   "beat2": {
-    "title": "Você não precisa de uma fortuna pra começar.",
+    "title": "E se um valor pequeno se repetir?",
     "intro": [
-      "Você deve estar pensando: *e de onde eu vou tirar dinheiro pra investir?*",
-      "Justo. E a gente não vai vir com a velha regra dos 50/30/20. Aquela conta pressupunha aluguel, mercado e inflação que não existem mais. Aquele mundo já era. A gente vive nesse aqui.",
-      "Então esquece regra. Pensa nas coisinhas que você já gasta sem nem pensar."
+      "Tem gastos que fazem a vida boa. Outros passam despercebidos. Não é preciso abrir mão de nada para entender a conta."
     ],
-    "habitsLine": "O cafezinho de todo dia. A comida por app na sexta. O combo de streaming todo mês.",
-    "vignettesIntro": "Aquilo foram R$ 1.000 de uma vez só. Hábito é diferente: ele se repete. Então imagina redirecionar um hábito pequeno, mês após mês, por 12 anos. Um cafezinho de uns R$ 10 por dia dá uns R$ 200 por mês. Investido naquele mesmo ritmo cauteloso de {scenarioConservative}, olha onde cada um poderia chegar:",
+    "habitsLine": "Pensa num cafezinho, numa comida por aplicativo ou numa assinatura.",
+    "vignettesIntro": "Aqui estão três custos anuais inventados. Se o mesmo valor fosse separado em aportes mensais iguais por 12 anos, a uma taxa ilustrativa constante de {scenarioConservative}, o modelo daria estas estimativas.",
     "vignettes": [
       {
-        "habit": "Cafezinho de todo dia (R$ 10/dia útil)",
+        "habit": "Cafezinho (R$ 10; 20 dias úteis/mês)",
         "yearly": "R$ 2.400",
         "yearlyAmount": "2400"
       },
       {
-        "habit": "Comida por app na sexta (R$ 50/semana)",
+        "habit": "Comida por app na sexta (R$ 50; 52 semanas/ano)",
         "yearly": "R$ 2.600",
         "yearlyAmount": "2600"
       },
       {
-        "habit": "Combo de streaming (R$ 60/mês)",
+        "habit": "Streaming (R$ 60/mês)",
         "yearly": "R$ 720",
         "yearlyAmount": "720"
       }
     ],
     "vignettesTableHeaders": {
-      "habit": "Hábito",
-      "yearly": "Custo por ano",
-      "twelveYear": "Poderia virar em 12 anos (estimativa)"
+      "habit": "Exemplo de hábito",
+      "yearly": "Valor anual",
+      "twelveYear": "Estimativa após 12 anos"
     },
-    "vignettesOutro": "Mesmo dinheiro. Outro trabalho.",
-    "vignettesDisclaimer": "Valores ilustrativos, considerando que o hábito é investido em parcelas mensais iguais, mês após mês, por 12 anos, a um ritmo cauteloso de {scenarioConservative} de juros compostos. Os {scenarioHistorical} históricos e os {scenarioOptimistic} otimistas estão na calculadora aqui embaixo. São cenários, não promessas, e desempenho passado não garante resultado futuro.",
-    "habitsRecap": "Ninguém está te pedindo pra cortar o cafezinho, a comida por app ou o streaming. Fica com o que faz a vida valer a pena.",
+    "vignettesOutro": "Mesmo dinheiro, outra finalidade.",
+    "vignettesDisclaimer": "Estimativas com aportes mensais iguais por 12 anos a {scenarioConservative}. A calculadora também mostra {scenarioHistorical} e {scenarioOptimistic}. São hipóteses, não rendimentos garantidos; a conta não inclui inflação, câmbio, custos ou impostos.",
+    "habitsRecap": "É uma forma de visualizar aportes repetidos, não uma sugestão para cortar esses gastos ou investir o dinheiro.",
     "outro": [
-      "Mas se só um deles, só um, fosse trabalhar pra você em vez de sumir todo mês, é a conta que você acabou de ver ali em cima.",
-      "Os bancos fazem isso há décadas. A minha avó nunca teve quem sentasse e explicasse. Agora você teve."
+      "O dinheiro colocado e o rendimento são partes diferentes do valor final. E o rendimento pode ser negativo no mercado real."
     ]
   },
   "beat3": {
-    "title": "Agora, com os seus números.",
+    "title": "Vamos testar os números, se tiver curiosidade?",
     "intro": [
-      "Aqueles eram os meus exemplos: cafezinho, comida por app, streaming. A sua vida é sua.",
-      "E aqui vai a parte honesta: eu toco a diBoaS, então eu tenho um motivo pra querer você animado com isso. Não acredita em mim de boca.",
-      "Coloca os seus próprios números aqui embaixo, o que você de fato gasta e não sentiria falta. Escolhe os anos. O gráfico mostra o que acontece, em três cenários diferentes, do lado do que o seu banco te paga agora.",
-      "Deixa a sua própria conta te dizer. É o único número que importa."
+      "Pode usar valores inventados. Escolha com que frequência e por quanto tempo. O gráfico compara uma referência bancária estimada na moeda do idioma selecionado com três taxas ilustrativas; ele não conhece a sua conta.",
+      "A conta supõe taxas anuais constantes e aportes equivalentes mensais. Não representa as oscilações reais do mercado nem prevê o futuro."
     ],
-    "calculatorTagline": "Mesmo dinheiro. Outro trabalho.",
-    "afterCalculator": "As contas fizeram sentido?",
-    "toolDeepLink": "Quer essa calculadora separada? <link>Abrir a calculadora de juros compostos</link>",
+    "calculatorTagline": "Compare as hipóteses.",
+    "afterCalculator": "O que muda quando só o valor ou o prazo muda?",
+    "toolDeepLink": "Quer explorar a calculadora separadamente? <link>Abrir a ferramenta de juros compostos</link>",
     "wrap": [
-      "É isso, juros compostos. Você acabou de aprender a única ideia em que o sistema financeiro inteiro se apoia, e agora consegue ver ela nos seus próprios números.",
-      "É essa a parte do seu dinheiro pra qual a diBoaS foi feita: a parte que você pode separar, com um objetivo, trabalhando num ritmo que o sistema mais guardou pra ele mesmo. O seu banco continua onde está, pra gastos, contas e o dia a dia.",
-      "Mas tem uma pegadinha, e é o Papo 2: juros compostos só funcionam com dinheiro que tem pra onde ir. A maioria do dinheiro nunca tem essa chance. Ele vaza antes. A seguir, a gente olha o porquê."
+      "Você não precisa de um aplicativo específico para entender os juros compostos. Uma meta dá sentido àquele número. É o assunto da próxima conversa."
     ],
     "cta": {
-      "primary": "Ver nos seus próprios números",
+      "primary": "Voltar à calculadora",
       "next": "Próximo papo: {title}",
-      "secondary": "Mais papos vindo aí",
-      "prev": "Voltar pro: {title}",
-      "toolsHub": "Continue com as ferramentas"
+      "secondary": "Mais papos estão a caminho",
+      "prev": "Papo anterior: {title}",
+      "toolsHub": "Explorar todas as ferramentas"
     }
   },
   "calculator": {
@@ -112,24 +103,30 @@
     "tableHeaderRate": "Taxa anual",
     "tableHeaderTotal": "Após {years, plural, one {# ano} other {# anos}}",
     "loadingState": "Calculando…",
-    "calibrationNote": "O que as taxas significam. Os {scenarioConservative} conservadores são o cenário mais estável, os {scenarioHistorical} históricos ficam no meio da faixa de longo prazo, e os {scenarioOptimistic} otimistas são o cenário mais ativo. São cenários, não promessas, e toda taxa tem risco. De forma independente: o S&P 500 rendeu, em média, cerca de 10% ao ano no longo prazo (nominal, com dividendos reinvestidos; cerca de 7% após a inflação), e o ouro cerca de 7% ao ano (números completos nas nossas notas de pesquisa)."
+    "calibrationNote": "Os cenários chamados conservador ({scenarioConservative}), histórico ({scenarioHistorical}) e otimista ({scenarioOptimistic}) usam taxas ilustrativas constantes. Os nomes não indicam garantias, trajetórias passadas reais nem probabilidades de resultado. A referência bancária é uma estimativa da região associada ao idioma, não a taxa da sua própria conta. O modelo da aula não inclui inflação, câmbio, custos ou impostos."
   },
   "quiz": {
     "q1": {
-      "question": "O que torna os juros compostos diferentes de simplesmente poupar?",
+      "question": "O que faz os juros serem compostos?",
       "options": [
-        "você adiciona dinheiro todo mês",
-        "o crescimento começa a render em cima do próprio crescimento",
-        "o banco garante"
-      ]
+        "É obrigatório colocar dinheiro todo mês.",
+        "Os juros são calculados sobre um valor que inclui juros anteriores.",
+        "Um banco garante os rendimentos do mercado."
+      ],
+      "explanation": "Os juros podem incidir sobre os juros anteriores quando eles permanecem no saldo."
     },
     "q2": {
-      "question": "O exemplo dos R$ 1.000 para ~{scenarioLumpSumResult} usou qual taxa?",
-      "options": ["{scenarioConservative} cauteloso", "20% garantido", "o que o banco prometer"]
+      "question": "No exemplo hipotético de R$ 1.000 chegando a {scenarioLumpSumResult}, qual foi a hipótese?",
+      "options": [
+        "Uma taxa ilustrativa constante de {scenarioConservative}.",
+        "Um rendimento garantido de 20%.",
+        "A taxa da sua própria conta."
+      ],
+      "explanation": "A taxa e o prazo eram hipóteses, não uma oferta."
     },
-    "reflection": "Olha o mês passado e escolhe um gasto pequeno que você não sentiria falta. Sem pressão pra mudar nada. Só repara nele.",
+    "reflection": "Pense numa meta ou use um valor inventado. Que parte do valor futuro viria do dinheiro guardado e que parte do rendimento suposto?",
     "share": {
-      "line": "No fim, a ideia mais poderosa que existe sobre dinheiro leva uns 5 minutos pra entender. Esse é o Papo 1."
+      "line": "Um papo sobre o que os juros compostos significam e o que não significam."
     }
   }
 }

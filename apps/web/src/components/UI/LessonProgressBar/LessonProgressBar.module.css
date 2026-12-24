@@ -1,49 +1,40 @@
 .bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--color-white);
-  border-bottom: 1px solid var(--color-slate-200);
-  padding: var(--spacing-sm) 0;
+  /* Same 760px column and padding as LessonHero. */
+  max-width: calc(var(--dimension-800) - var(--spacing-4xl) + 2 * var(--padding-section-mobile-x));
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--padding-section-mobile-x);
+  font-family: var(--font-family-primary);
+}
+
+.heading {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-900);
+  margin: 0;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-slate-200);
 }
 
 .segments {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  gap: var(--spacing-xs);
-  justify-content: center;
-  align-items: center;
-}
-
-.segment {
-  display: flex;
-  align-items: center;
+  padding: 0 0 var(--spacing-sm);
+  border-bottom: 1px solid var(--color-slate-200);
 }
 
 .anchor {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-xs-plus) var(--spacing-sm-plus);
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-xs-plus);
-  color: var(--color-slate-500);
-  transition:
-    color 200ms ease,
-    background 200ms ease;
-}
-
-.segment[data-active='true'] .anchor {
-  color: var(--color-slate-700);
-}
-
-.segment[data-current='true'] .anchor {
+  gap: var(--spacing-md-minus);
+  min-height: var(--spacing-5xl);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
   color: var(--color-teal-700);
-  background: var(--color-teal-50);
+}
+
+.anchor:hover .label {
+  text-decoration: underline;
 }
 
 .anchor:focus-visible {
@@ -52,8 +43,8 @@
 }
 
 .dot {
-  width: 22px;
-  height: 22px;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
   border-radius: var(--radius-full);
   background: var(--color-slate-200);
   color: var(--color-slate-700);
@@ -67,25 +58,4 @@
 .segment[data-active='true'] .dot {
   background: var(--color-teal-300);
   color: var(--color-slate-900);
-}
-
-.segment[data-current='true'] .dot {
-  background: var(--color-teal-500);
-  color: var(--color-white);
-}
-
-.label {
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-  .label {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anchor {
-    transition: none;
-  }
 }

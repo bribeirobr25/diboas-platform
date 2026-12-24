@@ -1,70 +1,69 @@
 {
   "seo": {
-    "title": "Juntándolo todo: las seis ideas, explicadas",
-    "description": "Crecer, nombrar, primero, décimo, hueco, deuda. Toda la serie de Lo básico en un solo cuadro, con las herramientas en tu mano y la puerta abierta."
+    "title": "Poniendo las piezas juntas",
+    "description": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
   },
   "lesson": {
-    "h1": "Juntándolo todo",
+    "h1": "Poniendo las piezas juntas",
     "readTime": "~5 min de lectura"
   },
   "beat1": {
-    "title": "Nunca fueron seis cosas.",
+    "title": "¿Qué hemos aprendido juntos?",
     "body": [
-      "Seis charlas: el motor, el destino, el orden, la cantidad, el sitio y la deuda. Y te dije que nunca fueron seis cosas. Aquí está la única.",
-      "Cada una era el mismo instinto con un sombrero distinto: ser deliberado con tu dinero, en vez de dejarlo al azar.",
-      "Interés compuesto = dinero que dejas crecer, a propósito. Un objetivo = dinero con un nombre, a propósito. Pagarte a ti primero = proteger una parte, a propósito. El diez por ciento = una cantidad de verdad, a propósito. Vivir con el 70 = hacerle sitio, a propósito. Quitarte la deuda = matar lo que se lo come, a propósito. Seis sombreros. Una cabeza. Ser deliberado."
+      "El dinero que apartamos y el que genera son cosas distintas. El interés puede acumularse sobre otros intereses en ciertas condiciones; los valores de mercado pueden bajar. Un objetivo da significado a una cantidad y una fecha.",
+      "Pensar pronto en una cantidad asequible ayuda a entender lo posible. Un diez por ciento es un ejemplo, no un deber. Importa la diferencia entre ingresos y gastos. Los intereses de las deudas son un coste cuyas condiciones conviene entender."
     ]
   },
   "beat2": {
-    "title": "El dinero que diriges se porta bien.",
+    "title": "Un ejemplo, muchas formas de verlo",
     "intro": [
-      "Esto es lo que es cierto, y casi nadie lo dice así de claro: el dinero que diriges se porta bien; el dinero que no diriges, se escapa. Esa es la lección entera. Todo lo demás son detalles.",
-      "La gente que parece que se le da bien el dinero no es más lista, y muchos no ganan más. Solo decidieron para qué era su dinero, antes de que el dinero lo decidiera por ellos.",
-      "Mi abuela Adelaide lo hizo todo bien y nunca le enseñaron ni una de las seis. Por eso existe diBoaS, y por eso hice estas charlas. Esta era la conversación que ella nunca tuvo. Ahora tú ya la has tenido."
+      "Imagina un hogar que recibe 1.000 €, con 850 € de gastos esenciales y pagos obligatorios. Quedan 150 € en este mes inventado. Si surge un gasto imprevisto de 150 €, no queda nada. En otro mes los gastos pueden ser otros.",
+      "Un objetivo con nombre, una reserva y una deuda son finalidades diferentes. Se pueden entender las cifras con un sobre, un cuaderno, una calculadora o sin nada de eso. No hay un único reparto correcto para todo el mundo.",
+      "Estas conversaciones están inspiradas en Adelaide y el cuidado con el que apartaba dinero. Unen ese cuidado con aprender cómo funciona el dinero, sin afirmar que todo el mundo pueda ahorrar de la misma manera."
     ]
   },
   "beat3": {
-    "title": "La puerta está abierta.",
+    "title": "Sigue explorando a tu ritmo",
     "intro": [
-      "Fíjate en lo que no hice ni una vez: nunca te dije qué hacer. Te enseñé cómo funciona y te puse las herramientas delante, y cada vez, el número era tuyo. Eso no cambia ahora.",
-      "No voy a terminar diciéndote que corras, ni que te apuntes, ni que te estás perdiendo nada. No te lo pierdes. Las cuentas seguirán siendo verdad mañana.",
-      "Lo hagas con diBoaS o con una caja de zapatos debajo de la cama, estas seis ideas ya son tuyas. Gratis. Las herramientas están aquí mismo si quieres pasar toda tu vida por ellas, junta. Yo llevo diBoaS y me encantaría que lo usaras, pero el objetivo nunca fue la app. Era la puerta. Y está abierta."
+      "Money Jobs es una manera de explorar el modelo disponible y sus supuestos sobre gastos esenciales y reserva. El modelo nunca conoce toda la vida de alguien.",
+      "Las otras herramientas y las historias de aprendizaje también están aquí si quieres explorar. El Modo Práctica usa créditos ficticios, no dinero real. Es opcional. Nadie necesita registrarse ni invertir para terminar la conversación."
     ],
-    "toolTagline": "Ya tienes Lo básico.",
-    "afterTool": "¿Juntas todo tu plan?",
-    "toolDeepLink": "Ponlo todo junto: <link>Abre Money Jobs</link>",
+    "toolTagline": "Tú eliges para qué sirve el dinero.",
+    "afterTool": "Las preguntas son tuyas, y también las decisiones.",
+    "toolDeepLink": "Si te apetece explorar: <link>Abrir Money Jobs</link>",
     "wrap": [
-      "Eso es Lo básico. Seis ideas que a casi nadie le cuentan, ahora contadas. Lo que hagas con ellas es, y siempre fue, solo cosa tuya.",
-      "Vendrán más charlas cuando las quieras. Pero la parte que importa ya la tienes."
+      "Puedes volver a cualquier conversación cuando te resulte útil. La idea es entender, no tomar una decisión concreta hoy."
     ],
     "cta": {
-      "primary": "Junta todo tu plan",
-      "next": "Siguiente charla: {title}",
-      "secondary": "Vendrán más charlas",
-      "prev": "Volver a: {title}",
-      "toolsHub": "Sigue con las herramientas"
+      "primary": "Volver a Money Jobs",
+      "next": "Después: {title}",
+      "secondary": "Pronto llegarán más conversaciones",
+      "prev": "Anterior: {title}",
+      "toolsHub": "Explorar todas las herramientas"
     }
   },
   "quiz": {
     "q1": {
-      "question": "¿Cuál es la única idea que hay debajo de las seis charlas?",
+      "question": "¿Qué conecta las seis ideas?",
       "options": [
-        "ganar más dinero",
-        "ser deliberado con tu dinero en vez de dejarlo al azar",
-        "usar una app concreta"
-      ]
+        "Todo el mundo debe aplicar los mismos porcentajes.",
+        "Entender para qué sirve el dinero, cómo cambia y qué es incierto.",
+        "Es obligatorio usar una aplicación concreta."
+      ],
+      "explanation": "Las seis ideas explican mecanismos y diferencias, no imponen un reparto."
     },
     "q2": {
-      "question": "Según la charla, la gente que parece que \"se le da bien el dinero\":",
+      "question": "¿Qué pasa en un mes en que los gastos obligatorios consumen todos los ingresos?",
       "options": [
-        "es más lista y gana más",
-        "decidió para qué era su dinero, antes de que el dinero lo decidiera por ella",
-        "solo tuvo suerte"
-      ]
+        "Todo el mundo debe pedir prestado para ahorrar.",
+        "Puede que no quede nada para apartar, y el plan puede cambiar.",
+        "La persona ha fracasado."
+      ],
+      "explanation": "Quizá no quede nada para apartar. Las limitaciones financieras no son un fracaso personal."
     },
-    "reflection": "De las seis, ¿cuál vas a probar tú primero de verdad? No hay respuesta mala. Solo elige una.",
+    "reflection": "¿A cuál de las conversaciones te gustaría volver? No hay una respuesta correcta.",
     "share": {
-      "line": "Seis ideas sobre el dinero, y en realidad son solo una: el dinero que diriges se porta bien, el que no diriges se escapa. Eso es todo. Aquí tienes la última de Lo básico."
+      "line": "Seis conversaciones sencillas sobre el dinero, la vida cotidiana y cómo entender nuestras propias decisiones."
     }
   }
 }

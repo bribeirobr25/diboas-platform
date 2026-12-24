@@ -32,8 +32,14 @@ export function CalculatorOutputs({
   const intl = useTranslation();
   const { series, highlightedScenario, monthlyEquivalent, inputEcho } = output;
 
+  // Talk 1 names the bank line and the three rates as references (docs #393). The tool pages keep
+  // their shared labels, and never load the `learn` catalogue these keys live in.
+  const isLesson = engine === 'lesson';
+
   const chartAriaLabel = intl.formatMessage({
-    id: 'learn-compound-interest.calculator.chartAriaLabel',
+    id: isLesson
+      ? 'learn.redesign.lessonCalculator.chartAriaLabel'
+      : 'learn-compound-interest.calculator.chartAriaLabel',
   });
 
   const oneTime = isOneTime(inputEcho.cadence);
@@ -41,7 +47,9 @@ export function CalculatorOutputs({
     {
       id: oneTime
         ? 'learn-compound-interest.calculator.oneTimeSummaryHeader'
-        : 'learn-compound-interest.calculator.summaryHeader',
+        : isLesson
+          ? 'learn.redesign.lessonCalculator.recurringSummary'
+          : 'learn-compound-interest.calculator.summaryHeader',
     },
     {
       years: inputEcho.years,
@@ -58,7 +66,11 @@ export function CalculatorOutputs({
       ? intl.formatMessage({ id: 'tools-shared.scenarios.usdSuffix' })
       : '';
   const scenarioLabels: Readonly<Record<SeriesKey, string>> = {
-    bank: intl.formatMessage({ id: 'learn-compound-interest.calculator.outputBank' }),
+    bank: intl.formatMessage({
+      id: isLesson
+        ? 'learn.redesign.lessonCalculator.bank'
+        : 'learn-compound-interest.calculator.outputBank',
+    }),
     conservative:
       intl.formatMessage({ id: 'learn-compound-interest.calculator.outputConservative' }) +
       usdSuffix,
@@ -73,9 +85,21 @@ export function CalculatorOutputs({
   // diBoaS scenario envelope). Tooltips render only on the visible legend
   // (chart's internal table consumes scenarioLabels as plain strings).
   const scenarioTooltips: Partial<Record<SeriesKey, string>> = {
-    conservative: intl.formatMessage({ id: 'tools-shared.scenarios.conservativeTooltip' }),
-    historical: intl.formatMessage({ id: 'tools-shared.scenarios.historicalTooltip' }),
-    optimistic: intl.formatMessage({ id: 'tools-shared.scenarios.optimisticTooltip' }),
+    conservative: intl.formatMessage({
+      id: isLesson
+        ? 'learn.redesign.lessonCalculator.conservativeTooltip'
+        : 'tools-shared.scenarios.conservativeTooltip',
+    }),
+    historical: intl.formatMessage({
+      id: isLesson
+        ? 'learn.redesign.lessonCalculator.historicalTooltip'
+        : 'tools-shared.scenarios.historicalTooltip',
+    }),
+    optimistic: intl.formatMessage({
+      id: isLesson
+        ? 'learn.redesign.lessonCalculator.optimisticTooltip'
+        : 'tools-shared.scenarios.optimisticTooltip',
+    }),
   };
 
   return (

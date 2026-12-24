@@ -51,7 +51,7 @@ const talk1 = LESSONS['compound-interest'];
 const CORRECT = talk1.blocks.quiz!.correctIndexes; // [1, 0]
 
 function optionButton(label: string): HTMLButtonElement {
-  return screen.getByText(label) as HTMLButtonElement;
+  return screen.getByText(label).closest('button') as HTMLButtonElement;
 }
 
 describe('TalkQuizDefault', () => {
@@ -70,10 +70,14 @@ describe('TalkQuizDefault', () => {
   it('should give correct feedback and reveal the right option, one answer per question', () => {
     render(<TalkQuizDefault lesson={talk1} enableAnalytics={false} />);
     fireEvent.click(optionButton('q1-opt-b')); // correct (index 1)
-    expect(screen.getByText('learn.quiz.correct')).toBeTruthy();
+    expect(
+      screen.getByText(/^learn\.quiz\.correct learn-compound-interest\.quiz\.q1\.explanation$/)
+    ).toBeTruthy();
     expect(optionButton('q1-opt-b').dataset.state).toBe('correct');
-    expect(optionButton('q1-opt-a').disabled).toBe(true);
-    // Second click on the same question is a no-op (buttons disabled).
+    // Closed, but still focusable: `disabled` would throw keyboard focus back to the page.
+    expect(optionButton('q1-opt-a').getAttribute('aria-disabled')).toBe('true');
+    expect(optionButton('q1-opt-a').disabled).toBe(false);
+    // Second click on the same question is a no-op.
     fireEvent.click(optionButton('q1-opt-a'));
     expect(optionButton('q1-opt-a').dataset.state).toBe('muted');
   });
@@ -81,7 +85,9 @@ describe('TalkQuizDefault', () => {
   it('should mark a wrong choice incorrect AND still reveal the correct option', () => {
     render(<TalkQuizDefault lesson={talk1} enableAnalytics={false} />);
     fireEvent.click(optionButton('q1-opt-c')); // wrong
-    expect(screen.getByText('learn.quiz.incorrect')).toBeTruthy();
+    expect(
+      screen.getByText(/^learn\.quiz\.incorrect learn-compound-interest\.quiz\.q1\.explanation$/)
+    ).toBeTruthy();
     expect(optionButton('q1-opt-c').dataset.state).toBe('incorrect');
     expect(optionButton('q1-opt-b').dataset.state).toBe('correct');
   });
@@ -98,6 +104,12 @@ describe('TalkQuizDefault', () => {
     const calls = mockTrack.mock.calls.filter(([e]) => e.name === LESSON_EVENTS.QUIZ_SUBMITTED);
     expect(calls).toHaveLength(1);
     expect(calls[0][0].parameters?.correctCount).toBe(expected);
+    // The options stay clickable elements, so a late click must neither re-score nor re-send.
+    fireEvent.click(optionButton('q1-opt-c'));
+    fireEvent.click(optionButton('q2-opt-b'));
+    expect(
+      mockTrack.mock.calls.filter(([e]) => e.name === LESSON_EVENTS.QUIZ_SUBMITTED)
+    ).toHaveLength(1);
     // Score line renders with registry-driven total.
     expect(
       screen.getByText(`learn.quiz.score {"count":${expected},"total":${CORRECT.length}}`)

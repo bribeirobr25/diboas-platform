@@ -8,6 +8,7 @@
  */
 
 import type { SupportedLocale } from '@diboas/i18n/config';
+import type { LessonSourceId } from './sources';
 
 export type LessonId =
   | 'compound-interest'
@@ -35,6 +36,9 @@ export interface VideoSourceConfig {
     label: string;
   }>;
 }
+
+/** The three topics the Learn page groups its conversations by (docs #393). */
+export type LessonGroup = 'growth' | 'space' | 'debt';
 
 /** What the threeBeat variant composes for a given talk. */
 export interface LessonBlocks {
@@ -65,6 +69,10 @@ export interface LessonMetadata {
   status: LessonStatus;
   /** Lesson template variant. */
   variant: 'threeBeat';
+  /** Topic group on the Learn page; groups are contiguous along the spine. */
+  group: LessonGroup;
+  /** "Sources and further reading", in display order. */
+  sources: readonly LessonSourceId[];
   /** Read-time estimate; feeds analytics + schema.org timeRequired. */
   readTimeMinutes: number;
   /**

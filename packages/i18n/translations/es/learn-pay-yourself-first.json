@@ -1,67 +1,68 @@
 {
   "seo": {
-    "title": "Págate a ti primero: el arreglo más antiguo del dinero, explicado",
-    "description": "Esperar a lo que sobra nunca funciona, porque nunca sobra nada. El giro de hace 4.000 años: tú primero, después el mes."
+    "title": "Hacer espacio para un objetivo",
+    "description": "¿Cuándo se puede apartar dinero sin olvidar las obligaciones esenciales?"
   },
   "lesson": {
-    "h1": "Págate a ti primero.",
+    "h1": "Hacer espacio para un objetivo",
     "readTime": "~5 min de lectura"
   },
   "beat1": {
-    "title": "Págate a ti primero.",
+    "title": "¿Cuándo empieza el mes?",
     "body": [
-      "La Charla 2 dejó un problema: un objetivo con nombre no se financia solo, y si esperas a lo que *sobra* a final de mes, nunca sobra nada.",
-      "El arreglo tiene unos 4.000 años. \"El hombre más rico de Babilonia\" se resume en una frase: una parte de todo lo que ganas es tuya para guardar. No lo que sobra. Una parte, apartada la primera.",
-      "Casi todos pagamos primero a los demás: el alquiler, los recibos, la tarjeta, la compra. Lo que sobrevive a todo eso es lo que \"ahorramos\", que es nada, porque nada sobrevive a todo eso.",
-      "Pagarte a ti primero le da la vuelta al orden: antes que a ninguno de ellos, apartas un trozo por arriba y lo pones fuera de tu alcance. Y luego vives con el resto. El mismo sueldo, la misma vida, otro orden. El orden es el truco entero."
+      "Un objetivo no se llena solo. Hay meses en los que llegan todos los gastos y no queda nada. En otros queda algo.",
+      "La expresión 'págate primero' describe la idea de decidir una cantidad asequible para un objetivo al principio de la planificación del presupuesto, en vez de dejarlo para final de mes. No significa dejar de pagar el alquiler, la comida, las cuotas obligatorias ni otras facturas."
     ]
   },
   "beat2": {
-    "title": "No es fuerza de voluntad. Es el orden.",
+    "title": "El orden puede marcar la diferencia",
     "intro": [
-      "Esto no va de ganar más, y no va de disciplina. Va de no dejar el pago más importante para el final, que es donde siempre se muere.",
-      "Mi abuela Adelaide hacía esto sin ningún libro. El sobre se llenaba al principio del mes, no al final. Ese era el sistema.",
-      "Y la parte honesta: no te voy a decir cuánto (eso es la Charla 4), y no te digo que tengas que hacerlo. Te enseño que \"primero\" y \"último\" son dos finales completamente distintos para exactamente el mismo dinero."
+      "Imagina que entran 1.000 € y los gastos esenciales y pagos obligatorios suman 900 €. Quedan 100 €. Una persona podría apartar 30 € de ese excedente previsto al principio y dejar 70 € para otras cosas.",
+      "Si aparece un gasto imprevisto que agota el excedente, el plan cambia. Con ingresos irregulares, el momento y la cantidad pueden cambiar cada mes. Cero puede ser una cifra razonable cuando lo esencial se lleva todo."
     ]
   },
   "beat3": {
-    "title": "Dale una función a ese trozo \"primero\".",
+    "title": "Veamos las distintas funciones del dinero",
     "intro": [
-      "Yo llevo diBoaS, así que no te fíes de mi palabra. La herramienta de abajo te deja darle una función a ese trozo \"primero\", antes de que nada más toque tu dinero.",
-      "Configúralo, y mira cómo deja de ser eso que nunca pasa. Tu trozo, tú decides."
+      "Money Jobs usa un modelo de ingresos, gastos esenciales y dinero disponible. Su reparto estimado no es una regla universal y los supuestos iniciales pueden no encajar con tu vida.",
+      "Puedes usar cifras inventadas. Observa qué cambia si suben los gastos esenciales y qué sucede cuando no queda nada. La herramienta no mueve tu dinero."
     ],
-    "toolTagline": "Primero, no lo último.",
-    "afterTool": "¿Notas la diferencia que hace el orden?",
-    "toolDeepLink": "¿Quieres darle una función a cada parte? <link>Abre Money Jobs</link>",
+    "toolTagline": "El momento es una parte de la historia.",
+    "afterTool": "¿Qué le ocurre al excedente si cambian los gastos esenciales?",
+    "toolDeepLink": "Explorar un ejemplo: <link>Abrir Money Jobs</link>",
     "wrap": [
-      "Págate a ti primero. Ni más dinero, ni más fuerza de voluntad. Otro orden.",
-      "Esta es la parte de tu dinero para la que está hecho diBoaS: el trozo que mueves el primero, antes de que el mes se lo coma. Tu banco se queda donde está, para el resto.",
-      "Pero \"primero\" necesita un número. ¿Cómo de grande es el trozo? Lo bastante pequeño para no notarlo, lo bastante grande para que importe. Eso es la Charla 4."
+      "Hemos hablado del momento de apartar una cantidad, no de ahorrar antes de pagar las facturas. Ahora vamos a ver qué significa un porcentaje."
     ],
     "cta": {
-      "primary": "Dale una función a tu trozo \"primero\"",
-      "next": "Siguiente charla: {title}",
-      "secondary": "Vendrán más charlas",
-      "prev": "Volver a: {title}",
-      "toolsHub": "Sigue con las herramientas"
+      "primary": "Volver a Money Jobs",
+      "next": "Después: {title}",
+      "secondary": "Pronto llegarán más conversaciones",
+      "prev": "Anterior: {title}",
+      "toolsHub": "Explorar todas las herramientas"
     }
   },
   "quiz": {
     "q1": {
-      "question": "¿Cuál es la idea de fondo de \"págate a ti primero\"?",
+      "question": "¿Qué significa aquí 'págate primero'?",
       "options": [
-        "ganar más para poder ahorrar más",
-        "apartar un trozo por arriba antes de pagar nada más",
-        "ahorrar lo que quede a final de mes"
-      ]
+        "Dejar sin pagar los gastos esenciales.",
+        "Prever pronto una cantidad asequible para un objetivo, teniendo en cuenta las obligaciones.",
+        "Esperar siempre al final del mes."
+      ],
+      "explanation": "Prever una cantidad pronto no significa dejar obligaciones sin pagar."
     },
     "q2": {
-      "question": "Según la charla, ¿qué marca la diferencia?",
-      "options": ["más disciplina", "el orden: primero frente a último", "un sueldo más alto"]
+      "question": "Si los gastos esenciales y pagos obligatorios consumen todos los ingresos disponibles, ¿qué puede ser realista?",
+      "options": [
+        "Pedir prestado para cumplir el objetivo de ahorro.",
+        "No apartar nada por ahora; quizá haya que cambiar el plan.",
+        "Apartar siempre lo mismo, pase lo que pase."
+      ],
+      "explanation": "Sin excedente, quizá no sea posible apartar nada."
     },
-    "reflection": "Si este mes te pagaras a ti primero, ¿a dónde iría ese trozo para que no pudieras gastarlo? Solo imagínalo.",
+    "reflection": "¿Qué haría realista un objetivo en un mes con ingresos o gastos distintos? No hace falta anotar la respuesta.",
     "share": {
-      "line": "La gente que construye algo no tenía más disciplina. Se pagaban a sí mismos primero. Una idea de hace 4.000 años, aquí tienes la Charla 3."
+      "line": "Una conversación sobre el momento de apartar dinero, sin olvidar las necesidades del día a día."
     }
   }
 }

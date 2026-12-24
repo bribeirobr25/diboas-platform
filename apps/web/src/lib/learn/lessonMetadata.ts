@@ -125,9 +125,8 @@ export async function generateLearnIndexMetadata(locale: SupportedLocale): Promi
     locale,
     path: '/learn',
     ogImagePath: '/api/og/learn',
-    fallbackTitle: 'Learn how money actually works',
-    fallbackDescription:
-      "Short, honest lessons on the financial system, written for people the system wasn't built for.",
+    fallbackTitle: PAGE_SEO_CONFIG.learn.title,
+    fallbackDescription: PAGE_SEO_CONFIG.learn.description,
     seo,
   });
 }

@@ -16,6 +16,12 @@
  * Phase 1: READ_TIME_MINUTES moved into the lesson registry entries
  * (lesson.readTimeMinutes); BEAT_PARAGRAPH_COUNTS retired in favor of
  * until-exhausted array reading (lib/learn/i18nArrays.ts).
+ *
+ * Redesign (docs #393, 2026-12-24):
+ * - BEAT_VIEWED keeps its definition (>=50% of the part visible), but `beat3` no longer holds the
+ *   quiz, sources and ending, so it can now reach 50% on a phone. Expect a step up from that date;
+ *   it is not a change in reading.
+ * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
  */
 
 export const LESSON_EVENTS = {

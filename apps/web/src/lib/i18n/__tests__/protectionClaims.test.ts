@@ -234,6 +234,10 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     why: 'register 5.807: "Milliarden von Euro gesichert", owed to the founder',
     sha: '297a3c8330bf12a8',
   },
+  'es:learn-seventy-percent:beat1.body.0': {
+    why: 'arithmetic: "700 €, cubre los gastos cotidianos" means the share pays for daily costs',
+    sha: 'a900f528ce3ea419',
+  },
   'pt-BR:landing-b2c:ptbr.hero.subtitle': {
     why: 'register 5.806: approved Brand hero copy ("Uma proteção" … "dólar digital"), owed to the founder',
     sha: 'a36f6956b3bb6d62',

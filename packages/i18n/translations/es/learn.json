@@ -1,56 +1,56 @@
 {
   "seo": {
-    "title": "Aprende cómo funciona el dinero de verdad",
-    "description": "Charlas honestas sobre cómo funciona el dinero, para la gente para la que el sistema no fue diseñado. Interés compuesto, ahorro y lo básico que nadie explicó."
+    "title": "Aprende cómo funciona el dinero en la vida cotidiana",
+    "description": "Siete conversaciones accesibles sobre objetivos, intereses, ahorro, presupuesto y deudas, con herramientas prácticas e historias para explorar a tu ritmo."
   },
   "nav": {
-    "label": "Hablando claro",
+    "label": "Aprender",
     "home": "Inicio"
   },
   "index": {
-    "h1": "El dinero, hablando claro.",
-    "subhead": "Charlas honestas sobre cómo funciona el dinero. Sin clases, sin jerga y sin nadie diciéndote qué hacer.",
-    "footerLine": "Vendrán más charlas. Sin prisa, y escritas con cuidado."
+    "h1": "El dinero, en la vida cotidiana",
+    "subhead": "Hablemos de cómo funciona el dinero y de lo que tiene que ver con tus planes. Explora a tu ritmo, sin que nadie te diga qué hacer.",
+    "footerLine": "Vuelve a cualquier conversación cuando te resulte útil. No hace falta seguirlas en orden."
   },
   "arc": {
     "badge": "Charla {n} de 7",
     "readTime": "~{minutes} min de lectura",
-    "cardCta": "Leer la charla",
+    "cardCta": "Leer la conversación",
     "comingSoon": "Próximamente",
     "compound-interest": {
-      "title": "Cómo Crece el Dinero de Verdad",
-      "line": "Mismo dinero. Otro trabajo."
+      "title": "Cómo puede crecer el dinero",
+      "line": "¿Cómo generan intereses los intereses? Distingamos el dinero ahorrado del rendimiento."
     },
     "money-objective": {
-      "title": "¿A dónde se va todo?",
-      "line": "Un nombre es una defensa."
+      "title": "¿Para qué es este dinero?",
+      "line": "Un nombre, una cantidad y una fecha ayudan a visualizar un objetivo."
     },
     "pay-yourself-first": {
-      "title": "Págate a ti primero.",
-      "line": "Primero, no lo último."
+      "title": "Hacer espacio para un objetivo",
+      "line": "¿Cuándo se puede apartar dinero sin olvidar las obligaciones esenciales?"
     },
     "ten-percent": {
-      "title": "El 10%",
-      "line": "Poco que ceder, mucho que ganar."
+      "title": "¿Qué significa el 10%?",
+      "line": "Una décima parte es un ejemplo, no una regla. Entendamos el porcentaje."
     },
     "seventy-percent": {
-      "title": "Vivir con el 70%",
-      "line": "El hueco es lo que cuenta."
+      "title": "Cuando los ingresos y los gastos se encuentran",
+      "line": "La diferencia entre ingresos y gastos importa; el 70% es solo un ejemplo."
     },
     "clearing-debt": {
-      "title": "El otro 20%",
-      "line": "Los intereses que dejas de pagar."
+      "title": "Cuando los intereses son un coste",
+      "line": "¿Qué significa pagar intereses de una deuda y qué puede cambiar lo que debemos?"
     },
     "putting-it-together": {
-      "title": "Juntándolo todo",
-      "line": "Ya tienes Lo básico."
+      "title": "Poniendo las piezas juntas",
+      "line": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
     }
   },
   "quiz": {
-    "title": "Un repaso rápido",
-    "correct": "Esa es.",
-    "incorrect": "Esa no es.",
-    "score": "{count} de {total}",
+    "title": "Repasemos juntos",
+    "correct": "Eso es.",
+    "incorrect": "No exactamente. Veamos por qué.",
+    "score": "{count} de {total} respuestas correctas",
     "share": {
       "copied": "Copiado",
       "copyFailed": "No se pudo copiar"
@@ -62,13 +62,82 @@
     "watchOnYouTube": "Ver en YouTube"
   },
   "talkNav": {
-    "label": "Navegación de las charlas",
-    "allTalks": "Todas las charlas"
+    "label": "Navegación entre conversaciones"
   },
   "bitcoinHistory": {
     "kicker": "Línea temporal interactiva",
     "title": "Bitcoin: la historia humana",
     "body": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido.",
     "cta": "Explorar la línea temporal"
+  },
+  "redesign": {
+    "conversations": {
+      "title": "Conversaciones cotidianas",
+      "intro": "Siete conversaciones que puedes leer en orden o por separado.",
+      "growth": {
+        "title": "Entender el crecimiento y los objetivos",
+        "body": "Para qué sirve el dinero, cómo puede cambiar y qué implica un objetivo."
+      },
+      "space": {
+        "title": "Hacer espacio en el día a día",
+        "body": "El momento, los porcentajes y la diferencia entre ingresos y gastos."
+      },
+      "debt": {
+        "title": "Entender las deudas y unir las piezas",
+        "body": "El coste de los intereses y cómo se relacionan las ideas."
+      }
+    },
+    "tools": {
+      "title": "Hagamos números",
+      "intro": "Herramientas educativas para explorar ejemplos. Puedes usar cifras inventadas.",
+      "goal": {
+        "title": "Ahorro para objetivos",
+        "body": "Explora una cantidad y un plazo."
+      },
+      "compound": {
+        "title": "Interés compuesto",
+        "body": "Comprueba cómo cambian las cifras con los supuestos."
+      },
+      "jobs": {
+        "title": "Money Jobs",
+        "body": "Explora ingresos, gastos esenciales y lo que podría quedar."
+      },
+      "all": "Explorar todas las herramientas"
+    },
+    "history": {
+      "title": "Historias a lo largo del tiempo",
+      "intro": "Explora hechos reales y lo que cambiaron. Los registros históricos no son previsiones."
+    },
+    "reading": {
+      "contents": "En esta conversación",
+      "sources": "Fuentes y otras lecturas",
+      "sourceNote": "Referencias educativas; las normas y protecciones pueden variar entre países.",
+      "back": "Volver a todas las conversaciones",
+      "practice": "Probar el Modo Práctica (opcional)",
+      "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
+      "quizNote": "Las respuestas sirven para aprender, no para evaluar tus finanzas.",
+      "explore": "Sigue explorando",
+      "disclosure": "Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer."
+    },
+    "sourceLabels": {
+      "s1": "Cómo funciona el interés compuesto",
+      "s2": "Qué nos dicen los resultados pasados",
+      "s3": "Riesgo y plazo hasta un objetivo",
+      "s4": "Planificar ingresos y gastos",
+      "s5": "Ahorrar para gastos imprevistos",
+      "s6": "Una hoja de trabajo para un objetivo de ahorro",
+      "s7": "Cómo se pueden cobrar los intereses de una tarjeta",
+      "s8": "Qué significa el tipo anual de un crédito",
+      "s9": "Biografía de George S. Clason publicada por su editorial"
+    },
+    "lessonCalculator": {
+      "bank": "Referencia bancaria (estimación)",
+      "chartAriaLabel": "Gráfico de crecimiento compuesto ilustrativo que compara una referencia bancaria con tres escenarios de tipos constantes; no es una previsión.",
+      "recurringSummary": "En {years, plural, one {# año} other {# años}}, aportaciones equivalentes a {amount} al mes podrían convertirse en…",
+      "conservativeTooltip": "Tipo ilustrativo constante; no es una promesa ni una medida del riesgo.",
+      "historicalTooltip": "Tipo ilustrativo constante; no reproduce el historial de un activo.",
+      "optimisticTooltip": "Tipo ilustrativo constante; no es una previsión ni un límite superior.",
+      "referenceNote": "La moneda de la calculadora depende del idioma seleccionado. No consulta el tipo ni la moneda de tu propia cuenta."
+    }
   }
 }

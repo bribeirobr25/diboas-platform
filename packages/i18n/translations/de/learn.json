@@ -1,56 +1,56 @@
 {
   "seo": {
-    "title": "Lerne, wie Geld wirklich funktioniert",
-    "description": "Ehrliche Talks darüber, wie Geld funktioniert, für Menschen, für die das System nicht gebaut wurde. Zinseszins, Sparen und die Grundlagen, die nie jemand erklärt hat."
+    "title": "Verstehen, wie Geld im Alltag funktioniert",
+    "description": "Sieben verständliche Gespräche über Ziele, Zinsen, Sparen, Haushaltsbudget und Schulden. Entdecke praktische Rechner und Geschichten in deinem eigenen Tempo."
   },
   "nav": {
-    "label": "Klartext",
+    "label": "Lernen",
     "home": "Startseite"
   },
   "index": {
-    "h1": "Geld, im Klartext.",
-    "subhead": "Ehrliche Talks darüber, wie Geld funktioniert. Kein Unterricht, kein Fachjargon, und niemand sagt dir, was du tun sollst.",
-    "footerLine": "Es kommen weitere Talks. In Ruhe, und mit Sorgfalt geschrieben."
+    "h1": "Geld im Alltag",
+    "subhead": "Sprechen wir darüber, wie Geld funktioniert und was das mit deinen Plänen zu tun hat. In deinem eigenen Tempo, ohne dass dir jemand sagt, was du tun sollst.",
+    "footerLine": "Du kannst jedes Gespräch wieder aufrufen, wenn es dir hilft. Eine feste Reihenfolge ist nicht nötig."
   },
   "arc": {
     "badge": "Talk {n} von 7",
     "readTime": "~{minutes} Min Lesezeit",
-    "cardCta": "Zum Talk",
+    "cardCta": "Gespräch lesen",
     "comingSoon": "Demnächst",
     "compound-interest": {
-      "title": "Wie Geld wirklich wächst",
-      "line": "Dasselbe Geld. Andere Aufgabe."
+      "title": "Wie Geld wachsen kann",
+      "line": "Wie können Zinsen selbst Zinsen bringen? Unterscheiden wir Einzahlungen und Erträge."
     },
     "money-objective": {
-      "title": "Wo bleibt es bloß?",
-      "line": "Ein Name ist ein Schutz."
+      "title": "Wofür ist dieses Geld?",
+      "line": "Ein Name, ein Betrag und ein Termin helfen, ein Ziel greifbar zu machen."
     },
     "pay-yourself-first": {
-      "title": "Zahl dich zuerst.",
-      "line": "Zuerst, nicht zuletzt."
+      "title": "Platz für ein Ziel schaffen",
+      "line": "Wann lässt sich etwas zurücklegen, ohne wichtige Rechnungen zu vergessen?"
     },
     "ten-percent": {
-      "title": "Die 10%.",
-      "line": "Klein zum Hergeben, groß, dass es zählt."
+      "title": "Was bedeuten die 10%?",
+      "line": "Ein Zehntel ist ein Beispiel, keine Regel. Sehen wir uns den Prozentsatz an."
     },
     "seventy-percent": {
-      "title": "Von 70% leben.",
-      "line": "Die Lücke ist der Punkt."
+      "title": "Wenn Einkommen auf Ausgaben trifft",
+      "line": "Warum der Abstand zwischen Einkommen und Ausgaben zählt, und warum 70% nur ein Beispiel sind."
     },
     "clearing-debt": {
-      "title": "Die anderen 20%.",
-      "line": "Die Zinsen, die du nicht mehr zahlst."
+      "title": "Wenn Zinsen Geld kosten",
+      "line": "Was bedeuten Zinsen auf Schulden und was kann die geschuldete Summe verändern?"
     },
     "putting-it-together": {
-      "title": "Alles zusammen.",
-      "line": "Du hast die Grundlagen."
+      "title": "Alles zusammenbringen",
+      "line": "Sechs Ideen, eine alltägliche Situation. Ohne ein vorgeschriebenes Rezept."
     }
   },
   "quiz": {
-    "title": "Kurz nachgehakt",
-    "correct": "Genau die.",
-    "incorrect": "Nicht ganz.",
-    "score": "{count} von {total}",
+    "title": "Schauen wir gemeinsam nach",
+    "correct": "Genau.",
+    "incorrect": "Nicht ganz. Schauen wir, warum.",
+    "score": "{count} von {total} richtig",
     "share": {
       "copied": "Kopiert",
       "copyFailed": "Kopieren ging nicht"
@@ -62,13 +62,82 @@
     "watchOnYouTube": "Auf YouTube ansehen"
   },
   "talkNav": {
-    "label": "Talk-Navigation",
-    "allTalks": "Alle Talks"
+    "label": "Navigation zwischen Gesprächen"
   },
   "bitcoinHistory": {
     "kicker": "Interaktive Zeitleiste",
     "title": "Bitcoin: Die menschliche Geschichte",
     "body": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme.",
     "cta": "Zeitleiste erkunden"
+  },
+  "redesign": {
+    "conversations": {
+      "title": "Gespräche aus dem Alltag",
+      "intro": "Sieben Gespräche zum Lesen in Reihenfolge oder einzeln.",
+      "growth": {
+        "title": "Wachstum und Ziele verstehen",
+        "body": "Wofür Geld da ist, wie es sich verändern kann und was ein Ziel bedeutet."
+      },
+      "space": {
+        "title": "Platz im Alltag schaffen",
+        "body": "Der Zeitpunkt, Prozentsätze und der Unterschied zwischen Einkommen und Ausgaben."
+      },
+      "debt": {
+        "title": "Schulden verstehen und alles zusammenbringen",
+        "body": "Was Zinsen kosten und wie die Ideen zusammenhängen."
+      }
+    },
+    "tools": {
+      "title": "Rechnen wir ein bisschen",
+      "intro": "Mit diesen Lernrechnern kannst du Beispiele betrachten. Ausgedachte Beträge genügen.",
+      "goal": {
+        "title": "Sparziel",
+        "body": "Entdecke einen Betrag und einen Zeitraum."
+      },
+      "compound": {
+        "title": "Zinseszins",
+        "body": "Sieh, wie Annahmen die Zahlen verändern."
+      },
+      "jobs": {
+        "title": "Money Jobs",
+        "body": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte."
+      },
+      "all": "Alle Geld-Rechner entdecken"
+    },
+    "history": {
+      "title": "Geschichten im Lauf der Zeit",
+      "intro": "Entdecke tatsächliche Ereignisse und was sie verändert haben. Historische Fakten sind keine Prognosen."
+    },
+    "reading": {
+      "contents": "In diesem Gespräch",
+      "sources": "Quellen und weitere Informationen",
+      "sourceNote": "Bildungsquellen; Vorschriften und Schutzmechanismen können je nach Land verschieden sein.",
+      "back": "Zurück zu allen Gesprächen",
+      "practice": "Übungsmodus ausprobieren (freiwillig)",
+      "practiceNote": "Der Übungsmodus verwendet fiktive Guthaben, kein echtes Geld.",
+      "quizNote": "Die Antworten helfen beim Lernen. Sie bewerten nicht deine Finanzen.",
+      "explore": "Mehr entdecken",
+      "disclosure": "Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst."
+    },
+    "sourceLabels": {
+      "s1": "Wie Zinseszinsen funktionieren",
+      "s2": "Was vergangene Ergebnisse aussagen",
+      "s3": "Risiko und Zeit bis zum Ziel",
+      "s4": "Einkommen und Ausgaben planen",
+      "s5": "Geld für Unerwartetes zurücklegen",
+      "s6": "Arbeitsblatt für ein Sparziel",
+      "s7": "Wie Kreditkartenzinsen berechnet werden können",
+      "s8": "Was ein jährlicher Kreditzinssatz bedeutet",
+      "s9": "Verlagsbiografie von George S. Clason"
+    },
+    "lessonCalculator": {
+      "bank": "Bank-Referenzwert (geschätzt)",
+      "chartAriaLabel": "Grafik zur beispielhaften Zinseszinsentwicklung mit einem Bank-Referenzwert und drei konstanten Zinssätzen; keine Prognose.",
+      "recurringSummary": "Aus Einzahlungen, die {amount} pro Monat entsprechen, könnten in {years, plural, one {# Jahr} other {# Jahren}} werden…",
+      "conservativeTooltip": "Konstanter Beispielzinssatz; kein Versprechen und kein Risikomaß.",
+      "historicalTooltip": "Konstanter Beispielzinssatz; bildet nicht die tatsächliche Historie einer Anlage ab.",
+      "optimisticTooltip": "Konstanter Beispielzinssatz; keine Prognose und keine Obergrenze.",
+      "referenceNote": "Die im Rechner verwendete Währung richtet sich nach der gewählten Sprachversion. Der Rechner kennt weder den Zinssatz noch die Währung deines eigenen Kontos."
+    }
   }
 }

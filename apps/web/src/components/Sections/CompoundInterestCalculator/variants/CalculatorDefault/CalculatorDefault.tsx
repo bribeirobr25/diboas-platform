@@ -210,6 +210,11 @@ export function CalculatorDefault({
         recurringSliderMax={recurringSliderMax}
       />
       <CalculatorOutputs output={displayedOutput} reducedMotion={reducedMotion} engine={engine} />
+      {engine === 'lesson' ? (
+        <p className={styles.calibrationNote}>
+          {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
+        </p>
+      ) : null}
       {calibrationNote && <p className={styles.calibrationNote}>{calibrationNote}</p>}
       <p className={styles.disclaimer}>
         {disclaimer}{' '}

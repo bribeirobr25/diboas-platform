@@ -1,68 +1,68 @@
 {
   "seo": {
-    "title": "El otro 20%: la deuda cara, explicada",
-    "description": "La deuda con intereses altos es interés compuesto corriendo en tu contra. Por qué pagar una tarjeta al 25% son los intereses que dejas de pagar, y dónde está la línea."
+    "title": "Cuando los intereses son un coste",
+    "description": "¿Qué significa pagar intereses de una deuda y qué puede cambiar lo que debemos?"
   },
   "lesson": {
-    "h1": "El otro 20%",
+    "h1": "Cuando los intereses son un coste",
     "readTime": "~5 min de lectura"
   },
   "beat1": {
-    "title": "La parte difícil que no me salté.",
+    "title": "Los intereses funcionan en los dos sentidos",
     "body": [
-      "La Charla 5 prometía la parte difícil. Aquí está: si arrastras una tarjeta al veintitantos por ciento, todo lo de antes cambia de orden. No voy a fingir que no.",
-      "¿Te acuerdas del interés compuesto de la Charla 1? Funciona en las dos direcciones. Sobre tus ahorros, para ti, despacio. Sobre una tarjeta al 25%, contra ti, rápido. Esa deuda es el mismo motor, del revés, apuntándote a ti."
+      "¿Recuerdas los intereses que se acumulan en una cuenta? En una deuda, los intereses son el precio del dinero prestado. Según el contrato, se pueden sumar los intereses impagados al saldo y cobrar más intereses sobre ellos.",
+      "Pongamos un ejemplo simplificado: una deuda de 100 € a un tipo anual fijo del 25%, con un cargo de intereses al cabo de un año completo y sin pagos ni gastos, acumularía 25 € de intereses y llegaría a 125 €. Si se devolvieran los 100 € antes de que se generase ningún interés, bajo esas mismas condiciones hipotéticas, no se deberían esos 25 €."
     ]
   },
   "beat2": {
-    "title": "Matar la deuda cara es la mejor \"inversión\" que tienes.",
+    "title": "Evitar un coste no es obtener una rentabilidad",
     "intro": [
-      "Un solo número lo cambia todo: ninguna inversión honesta te da de forma fiable un 25% al año. Pero un euro que mata una deuda al 25% acaba de ganarte un 25%, garantizado, riesgo cero, porque es un 25% de intereses que ya nunca vas a pagar. Matemáticamente, quitarte de encima la deuda cara es el uso de mayor rentabilidad y menor riesgo que puedes darle a un euro. Eso no es opinión, son cuentas.",
-      "El reparto clásico pone más o menos un 20% a las deudas, pero olvídate del número. El matiz que importa: no toda deuda es el enemigo. Una hipoteca al 3 o 4%, o un préstamo a tipo bajo, es deuda lenta con la que puedes convivir. Caza lo caro: las tarjetas y el revolving del veintitantos por ciento. A eso dale caza primero."
+      "Las deudas reales pueden tener tipos variables, cargos periódicos, pagos mínimos, gastos y condiciones de amortización anticipada. Los intereses que se evitan dependen del momento, el saldo y el contrato. No son un rendimiento garantizado del 25% ni convierten cualquier decisión de amortizar deuda en una decisión sin riesgo.",
+      "No todas las deudas tienen las mismas condiciones. Importan la disponibilidad para gastos esenciales, los plazos, las consecuencias de retrasarse y el contrato. Un tipo más bajo por sí solo no demuestra que una deuda sea asequible. El ejemplo clásico del 20% es solo una cifra, no una obligación."
     ]
   },
   "beat3": {
-    "title": "El límite, y la herramienta.",
+    "title": "Entendamos las cantidades",
     "intro": [
-      "Déjame ser claro: diBoaS no presta dinero. Nada de reunificación de deudas, ni préstamo que te vendamos, ni pago aplazado, nada de eso. Esto son solo las cuentas, para que no seas el último en verlas.",
-      "No te voy a decir qué deuda ni a qué ritmo. Esa es tu vida. La herramienta de abajo te deja darle a la parte de \"deuda\" una tarea de verdad. Y puedes coger la calculadora de interés compuesto de la Charla 1, apuntarla al tipo de tu tarjeta, y ver lo que te está costando.",
-      "Yo llevo diBoaS, así que compruébate las cuentas tú mismo."
+      "Money Jobs permite explorar gastos esenciales estimados y el dinero que queda. No es una calculadora para liquidar deudas ni dice cuál pagar o a qué velocidad. Los pagos obligatorios forman parte del presupuesto real.",
+      "diBoaS no presta dinero. El ejemplo no es una oferta de tarjeta ni de préstamo. Las condiciones y normas varían según el lugar."
     ],
-    "toolTagline": "Los intereses que dejas de pagar.",
-    "afterTool": "¿Ya ves lo que te cuesta de verdad la tarjeta?",
-    "toolDeepLink": "Dale una tarea a la parte de deuda: <link>Abre Money Jobs</link>",
+    "toolTagline": "El interés que no pagas es un coste evitado.",
+    "afterTool": "¿El contrato explica cuándo se cobran los intereses?",
+    "toolDeepLink": "Explorar el presupuesto: <link>Abrir Money Jobs</link>",
     "wrap": [
-      "A veces el uso de mayor rentabilidad para tu primera parte es apuntarla a la deuda que se la está comiendo. Los intereses que dejas de pagar son una rentabilidad que casi nada más en el dinero puede igualar.",
-      "Y esa es la última pieza. Ya las seis: el motor, el destino, el orden, la cantidad, el sitio y la deuda. La próxima las juntamos, y vas a ver que nunca fueron seis cosas."
+      "Si un pago está atrasado o no resulta asequible, un servicio local fiable de orientación sobre deudas puede ayudar a entender las opciones. Después reuniremos las seis ideas."
     ],
     "cta": {
-      "primary": "Dale una tarea a la parte de deuda",
-      "next": "Siguiente charla: {title}",
-      "secondary": "Vendrán más charlas",
-      "prev": "Volver a: {title}",
-      "toolsHub": "Sigue con las herramientas"
+      "primary": "Volver a Money Jobs",
+      "next": "Después: {title}",
+      "secondary": "Pronto llegarán más conversaciones",
+      "prev": "Anterior: {title}",
+      "toolsHub": "Explorar todas las herramientas"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Según la charla, ¿por qué importa tanto la deuda cara?",
+      "question": "¿Por qué puede crecer un saldo si los intereses no se pagan?",
       "options": [
-        "porque al banco no le gusta",
-        "porque es interés compuesto corriendo contra ti, rápido",
-        "porque solo afecta a tu historial de crédito"
-      ]
+        "El banco siempre lo duplica.",
+        "En algunos contratos, los intereses impagados se suman a la cantidad sobre la que se calculan los siguientes.",
+        "Solo afecta a la puntuación crediticia."
+      ],
+      "explanation": "Sumar intereses impagados al saldo depende del contrato."
     },
     "q2": {
-      "question": "Pagar una deuda al 25% equivale a:",
+      "question": "En el ejemplo simplificado, devolver los 100 € antes de que se generen intereses significaría:",
       "options": [
-        "una rentabilidad garantizada de ~25%, riesgo cero (los intereses que ahora te ahorras)",
-        "una pequeña desgravación",
-        "nada, solo ser responsable"
-      ]
+        "Evitar los 25 € de coste por intereses del ejemplo, no obtener una rentabilidad.",
+        "Obtener un rendimiento garantizado del 25%.",
+        "Eliminar todos los gastos y riesgos de la vida real."
+      ],
+      "explanation": "Con esos supuestos, devolver antes del devengo evita el coste; no genera rentabilidad."
     },
-    "reflection": "¿Arrastras alguna deuda por encima de un 15-20% más o menos? Si es así, ¿a qué tipo está? Solo míralo. Sin presión.",
+    "reflection": "¿Dónde encontrarías el tipo, los gastos y las fechas de pago de una deuda? No hace falta dar ningún dato personal.",
     "share": {
-      "line": "La deuda cara es interés compuesto corriendo del revés, contra ti. Los intereses que dejas de pagar son una rentabilidad que casi nada más en el dinero puede igualar. Aquí tienes la Charla 6."
+      "line": "Una conversación sobre los intereses como coste y por qué evitarlos no equivale a ganar una rentabilidad."
     }
   }
 }

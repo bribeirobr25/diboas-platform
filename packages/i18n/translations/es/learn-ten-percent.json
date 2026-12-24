@@ -1,70 +1,66 @@
 {
   "seo": {
-    "title": "El 10%: el punto de partida de Babilonia, explicado",
-    "description": "Poco que ceder, mucho que ganar. De dónde viene el décimo, por qué el 1% gana al 0%, y cómo ver tu propio número."
+    "title": "¿Qué significa el 10%?",
+    "description": "Una décima parte es un ejemplo, no una regla. Entendamos el porcentaje."
   },
   "lesson": {
-    "h1": "El 10%",
+    "h1": "¿Qué significa el 10%?",
     "readTime": "~5 min de lectura"
   },
   "beat1": {
-    "title": "¿Cuánto? Una décima parte.",
+    "title": "¿Una décima parte de qué?",
     "body": [
-      "La Charla 3 dijo págate a ti primero, y esquivó la pregunta: ¿cuánto? Aquí está la respuesta famosa, y suena casi demasiado simple. Un diez por ciento.",
-      "El mismo libro de la vez pasada. Babilonia: \"una parte de todo lo que ganas es tuya para guardar, y que no sea menos de una décima parte.\" Un diez por ciento.",
-      "Por qué ha durado 4.000 años: lo bastante pequeño como para que te acostumbras a vivir sin él en un mes o dos, lo bastante grande como para que, con tiempo, se convierta en algo que te cambia la vida. Poco que ceder, mucho que recibir. Por eso es un diez y no un cincuenta."
+      "Tal vez hayas oído hablar de guardar una décima parte de lo que recibes. Es una forma de expresar una cantidad, no una ley que todo el mundo deba seguir.",
+      "Una fuente moderna conocida de esta idea son las parábolas financieras de George S. Clason, ambientadas en la antigua Babilonia, que empezaron a circular en 1926 y después se publicaron como El hombre más rico de Babilonia. Son relatos literarios, no pruebas de que la regla del diez por ciento existiera hace cuatro mil años.",
+      "Si tus ingresos netos son 3.000 €, el 10% son 300 €. El 1% son 30 €. Con otros ingresos las cantidades cambian. Apartar una décima parte puede ser difícil o imposible."
     ]
   },
   "beat2": {
-    "title": "No es una regla. Es un punto de partida.",
+    "title": "Partamos de tu situación",
     "intro": [
-      "Hablando claro: a lo mejor un 10% no te es posible ahora mismo. Si no lo es, un uno por ciento pagado el primero le gana a un cero por ciento todas las veces. El número no es lo importante, el hábito sí. Empieza donde estás de verdad.",
-      "No te voy a decir que ahorres el 10% de un dinero que no tienes. El diez por ciento es un *punto de partida* famoso, no una ley, y desde luego no algo que diBoaS te esté diciendo que hagas. El número lo eliges tú."
+      "El alquiler, la comida, el transporte, las deudas y los imprevistos pueden consumir todo el dinero del mes. No hay nada de malo en ahorrar cero. Pedir prestado solo para alcanzar un porcentaje no es el sentido del ejemplo.",
+      "Lo útil es distinguir lo que apartas del rendimiento que podría generar. Un porcentaje de los ingresos no es una rentabilidad prometida."
     ]
   },
   "beat3": {
-    "title": "Donde encajan las piezas.",
+    "title": "Cómo se suman las cantidades repetidas",
     "intro": [
-      "Ahora tres cosas encajan a la vez: el 10% (esta charla), pagado el primero (Charla 3), apuntado a un objetivo y dejado componer (Charlas 2 y 1).",
-      "Aquí va una ilustración, y no es más que eso. El diez por ciento de un sueldo de 3.000 € (usa el tuyo) son 300 € al mes. Pagado el primero, a un prudente {scenarioConservative}, doce años son una **estimación** de en torno a **{scenarioMonthlyResult}**. No una promesa, una estimación. El coste real de no empezar nunca fueron los 300 € al mes, fueron esos ~{scenarioMonthlyResult} que te saltaste.",
-      "Así que no te quedes con mis 300 € y mis 12 años. Mete tu propio sueldo, tu porcentaje, tus años, y apúntalo al objetivo que le pusiste nombre en la Charla 2.",
-      "Yo llevo diBoaS, así que compruébame las cuentas tú mismo."
+      "Imagina a una persona a la que le sobra lo suficiente para apartar 300 € al mes.",
+      "A un tipo ilustrativo constante del {scenarioConservative} durante doce años, las aportaciones de 300 € al mes podrían alcanzar aproximadamente {scenarioMonthlyResult}. Es una estimación hipotética redondeada, no dinero que nadie esté obligado a pagar. Las aportaciones suman 43.200 €. La diferencia es el rendimiento calculado en el modelo, no una ganancia garantizada. El ejemplo no incluye gastos, impuestos, inflación ni cambio de divisa.",
+      "La calculadora por separado explica sus propios supuestos sobre divisas. Usa números inventados o los que tengan sentido para el ejemplo que quieras explorar."
     ],
-    "toolTagline": "Poco que ceder, mucho que ganar.",
-    "afterTool": "¿Ya ves tu propio número?",
-    "toolDeepLink": "Saca tu propio 10%: <link>Abre la calculadora de interés compuesto</link>",
+    "toolTagline": "Un porcentaje describe una cantidad, no es una promesa.",
+    "afterTool": "¿Seguiría siendo posible si cambiaran los ingresos?",
+    "toolDeepLink": "Si tienes curiosidad: <link>Abrir la calculadora de interés compuesto</link>",
     "wrap": [
-      "Un diez por ciento. Lo bastante pequeño para cederlo, lo bastante grande para que importe. Pagado el primero, apuntado a un objetivo, dejado crecer. Ese es el motor entero, en marcha.",
-      "Pero ¿de dónde sale ese 10% si tu dinero ya está todo pillado? Le haces sitio. Hay una forma clásica de pensar en eso, y es la Charla 5."
+      "Cuánto se puede ahorrar depende de lo que quede disponible. En la siguiente conversación veremos la diferencia entre ingresos y gastos."
     ],
     "cta": {
-      "primary": "Saca tu propio 10%",
-      "next": "Siguiente charla: {title}",
-      "secondary": "Vendrán más charlas",
-      "prev": "Volver a: {title}",
-      "toolsHub": "Sigue con las herramientas"
+      "primary": "Volver a la calculadora",
+      "next": "Después: {title}",
+      "secondary": "Pronto llegarán más conversaciones",
+      "prev": "Anterior: {title}",
+      "toolsHub": "Explorar todas las herramientas"
     }
   },
   "quiz": {
     "q1": {
-      "question": "¿De dónde sale el \"10%\" en la charla?",
-      "options": [
-        "una regla de diBoaS",
-        "la idea de Babilonia, \"que no sea menos de una décima parte\"",
-        "una directriz del Gobierno"
-      ]
+      "question": "¿Cuánto es el 10% de 3.000 €?",
+      "options": ["30 €", "300 €", "3.000 €"],
+      "explanation": "3.000 × 0,10 = 300."
     },
     "q2": {
-      "question": "Si un 10% no te es posible ahora mismo, la charla dice:",
+      "question": "¿Es obligatorio ahorrar un 10%?",
       "options": [
-        "no te molestes",
-        "un 1% pagado el primero le gana a un 0%",
-        "pide prestado para llegar al 10%"
-      ]
+        "Sí, sean cuales sean los gastos.",
+        "No; importa lo que se pueda afrontar y las obligaciones.",
+        "Sí, aunque haya que pedir prestado."
+      ],
+      "explanation": "Lo que se puede afrontar y las obligaciones importan más que cumplir un porcentaje."
     },
-    "reflection": "¿Cuánto es el 10% de lo que te llevas a casa cada mes? Y si eso es demasiado ahora mismo, ¿qué número podrías empezar de verdad?",
+    "reflection": "¿Cuánto serían el 10%, el 1% y el 0% de unos ingresos imaginarios? ¿Qué podría cambiar la cantidad posible?",
     "share": {
-      "line": "El 10% no es una regla, es un punto de partida de hace 4.000 años: lo bastante pequeño para cederlo, lo bastante grande para que importe. Aquí tienes la Charla 4."
+      "line": "El 10% es un ejemplo. Lo importante es entender el porcentaje."
     }
   }
 }

@@ -1,66 +1,66 @@
 {
   "seo": {
-    "title": "The 10%: the Babylon starting point, explained",
-    "description": "Small enough to give up, big enough to matter. Where the tenth comes from, why 1% beats 0%, and how to see your own number."
+    "title": "What does 10% mean?",
+    "description": "A tenth is an example, not a rule. Let's work out what a percentage means."
   },
   "lesson": {
-    "h1": "The 10%.",
+    "h1": "What does 10% mean?",
     "readTime": "~5 min read"
   },
   "beat1": {
-    "title": "How much? A tenth.",
+    "title": "A tenth of what?",
     "body": [
-      "Talk 3 said pay yourself first, and dodged the question: how much? Here's the famous answer, and it sounds almost too simple. Ten percent.",
-      "Same book as last time. Babylon: \"a part of all you earn is yours to keep, and let it be not less than a tenth.\" Ten percent.",
-      "Why it lasted 4,000 years: small enough that you adapt to living without it in a month or two, big enough that, given time, it becomes something that changes your life. Small to give up, big to receive. That's why it's ten and not fifty."
+      "You may have heard the idea of putting aside a tenth of what you receive. It's a way to talk about a number, not a law that everyone must follow.",
+      "One well-known modern source of the idea is George S. Clason's financial parables set in ancient Babylon, first circulated in 1926 and later published as The Richest Man in Babylon. These are literary stories, not evidence that the ten-percent rule existed four thousand years ago.",
+      "If net income is $3,000, ten percent is $300. One percent is $30. On a different income, those amounts change. A tenth might be impractical, or even impossible."
     ]
   },
   "beat2": {
-    "title": "Not a rule. A starting point.",
+    "title": "Start with your own situation",
     "intro": [
-      "Real talk: maybe 10% isn't possible right now. If it isn't, one percent paid first beats zero percent every time. The number isn't the point, the habit is. Start where you actually are.",
-      "I'm not going to tell you to save 10% of money you don't have. Ten percent is a famous *starting point*, not a law, and definitely not something diBoaS is telling you to do. You pick the number."
+      "Rent, food, transport, debt and unexpected expenses can take all the money in a month. There is no shame in an amount of zero. Borrowing just to meet a saving percentage is not what the example means.",
+      "The useful distinction is between an amount you put aside and the growth it might generate. A percentage of income isn't a promised investment return."
     ]
   },
   "beat3": {
-    "title": "Where the pieces click.",
+    "title": "See how repeated amounts add up",
     "intro": [
-      "Now three things click together: 10% (this talk), paid first (Talk 3), pointed at a goal and left to compound (Talks 2 and 1).",
-      "Here's an illustration, and it is only that. Ten percent of a $3,000 paycheck (use your own) is $300 a month. Paid first, at a careful {scenarioConservative}, twelve years is an **estimate** of around **{scenarioMonthlyResult}**. Not a promise, an estimate. The real cost of not starting was never the $300 a month, it was the ~{scenarioMonthlyResult} you skipped.",
-      "So don't take my $300 and my 12 years. Put in your own paycheck, your percentage, your years, and point it at the goal you named in Talk 2.",
-      "I run diBoaS, so check the math yourself."
+      "Suppose a person has enough surplus to put $300 aside each month.",
+      "At a constant illustrative {scenarioConservative} rate over twelve years, $300 monthly contributions could reach about {scenarioMonthlyResult}. This is a rounded hypothetical estimate, not the money anyone is owed. Contributions alone total $43,200. The difference is modeled growth, not guaranteed income. Costs, taxes, inflation and currency changes are excluded in this illustration.",
+      "The standalone calculator explains its own assumptions. Enter an invented number or one that makes sense for the example you want to explore."
     ],
-    "toolTagline": "Small to give up, big to matter.",
-    "afterTool": "See your own number?",
-    "toolDeepLink": "Run your own 10%: <link>Open the Compound Interest calculator</link>",
+    "toolTagline": "A percentage is a description, not a promise.",
+    "afterTool": "Does the amount still fit if the income changes?",
+    "toolDeepLink": "If you're curious: <link>Open the compound interest calculator</link>",
     "wrap": [
-      "Ten percent. Small enough to give up, big enough to matter. Paid first, pointed at a goal, left to grow. That's the whole engine, running.",
-      "But where does the 10% come from if your money is already spoken for? You make room. There's a classic way to think about that, and it's Talk 5."
+      "How much depends on the money available. The next conversation looks at the difference between income and spending."
     ],
     "cta": {
-      "primary": "Run your own 10%",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to the calculator",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "quiz": {
     "q1": {
-      "question": "Where does the \"10%\" come from in the talk?",
-      "options": [
-        "a diBoaS rule",
-        "the Babylon idea, \"not less than a tenth\"",
-        "a government guideline"
-      ]
+      "question": "What is 10% of $3,000?",
+      "options": ["$30", "$300", "$3,000"],
+      "explanation": "3,000 × 0.10 = 300."
     },
     "q2": {
-      "question": "If 10% isn't possible right now, the talk says:",
-      "options": ["don't bother", "1% paid first beats 0%", "borrow to hit 10%"]
+      "question": "Is 10% a required amount to save?",
+      "options": [
+        "Yes, no matter what the expenses are.",
+        "No; affordability and obligations matter.",
+        "Yes, even if it means borrowing."
+      ],
+      "explanation": "Affordability and obligations matter more than matching a percentage."
     },
-    "reflection": "What's 10% of your monthly take-home? And if that's too much right now, what's a number you could actually start with?",
+    "reflection": "What would 10%, 1% and 0% of an invented income be? What might change which amount is possible?",
     "share": {
-      "line": "10% isn't a rule, it's a 4,000-year-old starting point: small enough to give up, big enough to matter. Here's Talk 4."
+      "line": "Ten percent is an example. Understanding the percentage is the point."
     }
   }
 }

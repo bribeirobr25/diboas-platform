@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { VideoFacadeFactory } from '@/components/UI/VideoFacade';
@@ -10,6 +11,12 @@ import styles from './LessonHero.module.css';
 interface LessonHeroProps {
   /** Lesson H1 — already translated by the caller. */
   title: string;
+  /** Way back to the list, above everything else. */
+  back?: ReactNode;
+  /** "Talk n of 7" (already translated). */
+  badge?: string;
+  /** One-sentence summary (already translated). */
+  intro?: string;
   /** Read-time estimate (already translated). */
   readTime?: string;
   /** Pulled from the lesson registry; if undefined, hero falls back to text + illustration. */
@@ -38,6 +45,9 @@ const DEFAULT_ILLUSTRATION = '/assets/navigation/learn-banner.avif';
 
 export function LessonHero({
   title,
+  back,
+  badge,
+  intro,
   readTime,
   video,
   locale,
@@ -53,10 +63,15 @@ export function LessonHero({
   const hasYoutube = Boolean(youtubeVideoId && youtubeLessonId);
 
   return (
-    <header className={styles.hero}>
+    <header className={styles.hero} data-media={hasVideo || hasYoutube ? 'video' : 'illustration'}>
       <div className={styles.text}>
+        {back}
+        <p className={styles.meta}>
+          {badge ? <span className={styles.badge}>{badge}</span> : null}
+          {readTime ? <span>{readTime}</span> : null}
+        </p>
         <h1 className={styles.title}>{title}</h1>
-        {readTime && <p className={styles.readTime}>{readTime}</p>}
+        {intro ? <p className={styles.intro}>{intro}</p> : null}
       </div>
       <div className={styles.media}>
         {hasVideo ? (
@@ -84,17 +99,16 @@ export function LessonHero({
             enableAnalytics={enableAnalytics}
           />
         ) : (
-          <div className={styles.illustration}>
-            <Image
-              src={illustrationSrc}
-              alt={illustrationAlt}
-              width={1200}
-              height={675}
-              priority
-              sizes="(max-width: 768px) 100vw, 1200px"
-              className={styles.illustrationImg}
-            />
-          </div>
+          <Image
+            src={illustrationSrc}
+            alt={illustrationAlt}
+            width={1200}
+            height={675}
+            // A small decorative picture (docs #393): its real size, and no preload ahead of the title.
+            loading="eager"
+            sizes="(max-width: 767px) 267px, 200px"
+            className={styles.illustrationImg}
+          />
         )}
       </div>
     </header>

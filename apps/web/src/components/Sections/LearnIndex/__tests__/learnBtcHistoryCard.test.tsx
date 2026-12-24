@@ -2,8 +2,8 @@
  * P18 B3 (D-A13): the ways into "Bitcoin: The Human Story" from surfaces
  * visitors already use — the Learn hub card and the footer's Learn entry.
  *
- * - The card links to /learn/bitcoin-history and its title is an h2 (the hub's
- *   h1 is the hero; no level skipped).
+ * - The card links to /learn/bitcoin-history and its title is an h3 (the
+ *   section "Stories through time" above it holds the h2; no level skipped).
  * - The card's title and body are copies of the page's own texts
  *   (`btc-history-ui` page.*), kept in `learn` so /learn never loads the
  *   timeline catalogues; this file fails the moment a sync changes one side.
@@ -46,14 +46,13 @@ const at = (obj: Json, path: string): unknown =>
   path.split('.').reduce<unknown>((o, k) => (o as Json | undefined)?.[k], obj);
 
 describe('Learn hub card for Bitcoin: The Human Story', () => {
-  it('should link to the timeline page with an h2 title when rendered', () => {
+  it('should link to the timeline page with an h3 title when rendered', () => {
     render(<BtcHistoryCard />);
     const link = screen.getByRole('link');
     expect(link.getAttribute('href')).toBe('/learn/bitcoin-history');
     expect(ROUTES.LEARN_BITCOIN_HISTORY).toBe('/learn/bitcoin-history');
-    const heading = screen.getByRole('heading', { level: 2 });
+    const heading = screen.getByRole('heading', { level: 3 });
     expect(heading.textContent).toBe('learn.bitcoinHistory.title');
-    expect(screen.getByRole('region').getAttribute('aria-labelledby')).toBe(heading.id);
     for (const key of ['kicker', 'body', 'cta']) {
       expect(link.textContent).toContain(`learn.bitcoinHistory.${key}`);
     }

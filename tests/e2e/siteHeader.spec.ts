@@ -24,7 +24,7 @@ const PRACTICE = 'https://app.diboas.com';
 const LOCALES = ['en', 'de', 'es', 'pt-BR'] as const;
 const NAV_ORDER = ['market', 'learn/bitcoin-history', 'learn', 'tools', 'about'] as const;
 const DARK_HERO = '/en';
-const LIGHT_HERO = '/en/learn';
+const LIGHT_HERO = '/en/tools';
 
 /** Wait until every running animation or transition on the element has finished. */
 async function settle(locator: Locator): Promise<void> {

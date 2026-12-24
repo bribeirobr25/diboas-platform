@@ -8,6 +8,7 @@ import {
   LESSON_EVENTS,
   getNextLiveLesson,
   getPrevLiveLesson,
+  getSeriesLessons,
   readMessageArray,
   type LessonMetadata,
 } from '@/lib/learn';
@@ -15,6 +16,8 @@ import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { LessonHero } from '@/components/UI/LessonHero';
 import { LessonProgressBar } from '@/components/UI/LessonProgressBar';
+import { AllTalksLink } from './AllTalksLink';
+import { LessonSources } from './LessonSources';
 import { DisclaimerNote } from '@/components/UI/DisclaimerNote';
 import { CTAButtonLink } from '@/components/UI/CTAButtonLink';
 import { LocaleLink } from '@/components/UI/LocaleLink';
@@ -136,14 +139,15 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
     });
   };
 
-  const handleAllTalksCta = () => {
+  const handleAllTalksCta = (position: 'top' | 'end') => {
     if (!enableAnalytics) return;
     analyticsService.track({
       name: LESSON_EVENTS.CTA_SECONDARY_CLICKED,
-      parameters: { lessonId, locale, target: 'all-talks', timestamp: Date.now() },
+      parameters: { lessonId, locale, target: 'all-talks', position, timestamp: Date.now() },
     });
   };
 
+  const talkNumber = getSeriesLessons().findIndex((talk) => talk.id === lessonId) + 1;
   const nextTalk = getNextLiveLesson(lesson);
   const prevTalk = getPrevLiveLesson(lesson);
 
@@ -208,6 +212,9 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
     <article className={styles.lesson}>
       <LessonHero
         title={t('lesson.h1')}
+        back={<AllTalksLink onClick={() => handleAllTalksCta('top')} />}
+        badge={intl.formatMessage({ id: 'learn.arc.badge' }, { n: talkNumber })}
+        intro={intl.formatMessage({ id: `learn.arc.${lessonId}.line` })}
         readTime={t('lesson.readTime')}
         video={lesson.video}
         locale={locale}
@@ -224,6 +231,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
         lessonId={lessonId}
         beatIds={BEAT_IDS}
         beatLabels={beatLabels}
+        heading={intl.formatMessage({ id: 'learn.redesign.reading.contents' })}
         progressLabel={intl.formatMessage({ id: 'common.accessibility.lessonProgress' })}
         locale={locale}
         enableAnalytics={enableAnalytics}
@@ -299,6 +307,12 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               />
             ))}
 
+            {/* Every talk names the conflict of interest and that it is not advice
+             * (REAL_TALK.md section 10; founder 2026-12-24). One shared line, so no talk can lose it. */}
+            <p className={styles.disclosure}>
+              {intl.formatMessage({ id: 'learn.redesign.reading.disclosure' })}
+            </p>
+
             {embedsCalculator ? (
               <>
                 <CompoundInterestCalculator variant="default" enableAnalytics={enableAnalytics} />
@@ -362,13 +376,25 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                 dangerouslySetInnerHTML={renderInlineEmphasis(p)}
               />
             ))}
+          </div>
+        </SectionContainer>
+      </SectionErrorBoundary>
 
-            {/* Phase 3 quiz (registry-gated). Placed BEFORE the CTA group so
-             * the LESSON_COMPLETED sentinel keeps meaning "reached the end". */}
+      {/* Outside #beat3, so "back to the calculator" lands on the tool, not on a part that also
+       * holds the ending. Quiz and sources come BEFORE the CTA group: the LESSON_COMPLETED
+       * sentinel keeps meaning "reached the end". */}
+      <SectionErrorBoundary sectionId="lesson-closing" sectionType="lesson">
+        <SectionContainer variant="standard" padding="standard" as="section">
+          <div className={styles.beat}>
             {lesson.blocks.quiz ? (
               <TalkQuizFactory lesson={lesson} enableAnalytics={enableAnalytics} />
             ) : null}
 
+            <LessonSources sources={lesson.sources} />
+
+            <h2 className={styles.closingTitle}>
+              {intl.formatMessage({ id: 'learn.redesign.reading.explore' })}
+            </h2>
             <div className={styles.ctaGroup} ref={ctaGroupRef}>
               {/* Hash-only href: CTAButtonLink wraps internal hrefs in plain
                * next/link, so `#beat3` scrolls same-page natively without
@@ -385,15 +411,15 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                 onClick={handleAppCta}
                 prefetch={false}
               >
-                {intl.formatMessage({ id: 'common.navigation.openApp' })}
+                {intl.formatMessage({ id: 'learn.redesign.reading.practice' })}
               </LocaleLink>
               <p className={styles.ctaNote}>
-                {intl.formatMessage({ id: 'common.navigation.appPlayMoney' })}
+                {intl.formatMessage({ id: 'learn.redesign.reading.practiceNote' })}
               </p>
             </div>
 
             {/* P-3 (talk-page polish): the two-slot spine navigation. Left =
-             * previous live talk, or the Real Talk index on the first talk.
+             * previous live talk (the first talk has none).
              * Right = next live talk (drip-gated), or the tools hub on the
              * last talk (D-P3-1). Sits BELOW the CTA group so the
              * education-first hierarchy is untouched. */}
@@ -415,15 +441,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                   )}
                 </LocaleLink>
               ) : (
-                <LocaleLink
-                  href="/learn"
-                  className={styles.talkNavLink}
-                  onClick={handleAllTalksCta}
-                  prefetch={false}
-                >
-                  <LucideIcon icon={ArrowLeft} size="xs" />
-                  {intl.formatMessage({ id: 'learn.talkNav.allTalks' })}
-                </LocaleLink>
+                <span aria-hidden="true" />
               )}
               {nextTalk ? (
                 <LocaleLink
@@ -452,6 +470,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                 <span aria-hidden="true" />
               )}
             </nav>
+            <AllTalksLink onClick={() => handleAllTalksCta('end')} />
           </div>
         </SectionContainer>
       </SectionErrorBoundary>

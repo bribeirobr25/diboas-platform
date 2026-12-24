@@ -1,70 +1,69 @@
 {
   "seo": {
-    "title": "Putting it together: the six ideas, explained",
-    "description": "Grow, name, first, tenth, gap, debt. The whole Basics series in one picture, with the tools in your hands and the door open."
+    "title": "Putting the pieces together",
+    "description": "Six ideas, one everyday picture. Explore what each one does without a single prescribed plan."
   },
   "lesson": {
-    "h1": "Putting it together.",
+    "h1": "Putting the pieces together",
     "readTime": "~5 min read"
   },
   "beat1": {
-    "title": "It was never six things.",
+    "title": "What did we learn together?",
     "body": [
-      "Six talks: the engine, the destination, the order, the amount, the room, and the debt. And I said it was never six things. Here's the one thing.",
-      "Every one was the same instinct in a different hat: being on purpose with your money instead of leaving it to chance.",
-      "Compound interest = money left to grow, on purpose. A goal = money with a name, on purpose. Pay yourself first = protecting a slice, on purpose. Ten percent = a real amount, on purpose. Living on 70 = making room, on purpose. Clearing debt = killing what eats it, on purpose. Six hats. One head. Being deliberate."
+      "Money put aside and money generated are different. Interest can compound under specific conditions; market values can fall. A goal gives an amount and a date a meaning.",
+      "Timing may help us see an affordable amount early. Ten percent is an example, not a duty. The gap between income and expenses matters. Interest on debt is a cost whose terms matter."
     ]
   },
   "beat2": {
-    "title": "Money you direct behaves.",
+    "title": "One example, many ways to think",
     "intro": [
-      "Here's what's true, and almost nobody says it plainly: money you direct behaves; money you don't, leaks. That's the whole lesson. Everything else is detail.",
-      "The people who seem good with money aren't smarter, and plenty don't earn more. They decided what their money was for, before it decided for them.",
-      "My grandmother Adelaide did everything right and was never shown one of the six. That's why diBoaS exists, and why I made these. This was the conversation she never got. Now you've had it."
+      "Imagine a household receiving $1,000, with $850 in essentials and required payments. That leaves $150 in this simple month. If an unexpected cost of $150 arrives, there is no surplus. In another month the costs might be different.",
+      "A named goal, a reserve and a debt are different purposes. A person might use an envelope, a notebook, a calculator or nothing at all to understand the numbers. There is no single correct split for everybody.",
+      "These conversations are inspired by Adelaide and the care she took putting money aside. They connect that care with learning how money works, without claiming everyone can save in the same way."
     ]
   },
   "beat3": {
-    "title": "The door is open.",
+    "title": "Keep exploring, at your pace",
     "intro": [
-      "Notice what I never did: I never told you what to do. I showed you how it works and handed you the tools, and every time, the number was yours. That doesn't change now.",
-      "I'm not going to end by telling you to hurry, or sign up, or that you're missing out. You're not. The math will still be true tomorrow.",
-      "Whether you do this with diBoaS or a shoebox, these six ideas are yours now. Free. The tools are right here if you want to run your whole life through them, together. I run diBoaS and I'd love you to use it, but the point was never the app. It was the door. And it's open."
+      "Money Jobs is one way to explore the existing model, including its assumptions about essentials and reserves. The model never knows everything about a person's life.",
+      "The other tools and Learn's historical stories are here if you want to explore. Practice mode uses fictitious credits, not real money; opening it is optional. Nobody has to sign up or make an investment to finish this conversation."
     ],
-    "toolTagline": "You've got the Basics.",
-    "afterTool": "Run your whole plan?",
-    "toolDeepLink": "Put it all together: <link>Open Money Jobs</link>",
+    "toolTagline": "The money has a purpose you choose.",
+    "afterTool": "The questions are yours, and so are the decisions.",
+    "toolDeepLink": "If you'd like to explore: <link>Open Money Jobs</link>",
     "wrap": [
-      "That's the Basics. Six ideas most people are never told, now told. What you do with them is, and always was, completely up to you.",
-      "More talks are coming when you want them. But you already have the part that matters."
+      "You can revisit any conversation when it matters to you. Understanding is the aim, not making a particular decision today."
     ],
     "cta": {
-      "primary": "Run your whole plan",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to Money Jobs",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "quiz": {
     "q1": {
-      "question": "What's the single idea underneath all six talks?",
+      "question": "What connects the six ideas?",
       "options": [
-        "earn more money",
-        "be on purpose with your money instead of leaving it to chance",
-        "use one specific app"
-      ]
+        "Everyone must use the same percentages.",
+        "Understanding what the money is for, how it changes and what is uncertain.",
+        "A specific app is required."
+      ],
+      "explanation": "The six ideas explain mechanisms and trade-offs, not a prescribed allocation."
     },
     "q2": {
-      "question": "The talk says people who seem \"good with money\":",
+      "question": "What happens in a month when required expenses use all income?",
       "options": [
-        "are smarter and earn more",
-        "decided what their money was for, before it decided for them",
-        "just got lucky"
-      ]
+        "Everybody should borrow to save.",
+        "There may be nothing available to set aside, and the plan can change.",
+        "The person has failed."
+      ],
+      "explanation": "There may be nothing left to set aside. Financial constraints are not a personal failure."
     },
-    "reflection": "Of the six, which one will you actually try first? No wrong answer. Just pick one.",
+    "reflection": "Which of the conversations would you like to explore again? There is no right answer.",
     "share": {
-      "line": "Six money ideas, and they're really just one: money you direct behaves, money you don't, leaks. That's the whole thing. Here's the last of the Basics."
+      "line": "Six simple conversations about money, ordinary life and understanding your own choices."
     }
   }
 }

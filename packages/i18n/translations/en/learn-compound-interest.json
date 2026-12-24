@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "How Money Really Grows: Compound Interest Explained",
-    "description": "Learn how compound interest works: the math banks and Wall Street have used for decades. Plug in your own numbers and see what 12 years looks like."
+    "title": "How money can grow",
+    "description": "How can interest earn interest? See the difference between money contributed and money generated."
   },
   "lesson": {
-    "h1": "How Money Really Grows",
+    "h1": "How money can grow",
     "readTime": "~5 min read",
     "lastUpdated": {
       "label": "Last updated:",
@@ -12,77 +12,68 @@
     }
   },
   "beat1": {
-    "title": "Saving is only half the story.",
+    "title": "What does it mean for interest to earn interest?",
     "body": [
-      "Put $1,000 in a savings account a year ago, and today it's worth about… $1,003. That's the whole problem, and it isn't your fault. Nobody ever showed you the other half.",
-      "$1,000 saved is $1,000. In six months. In a year. In forty years.",
-      "But that same $1,000, left to grow, **even at a careful {scenarioConservative}**, could become about **{scenarioLumpSumResult} in 12 years.** You didn't add a cent. The growth started earning its own growth.",
-      "That's compound interest, the math every bank and every Wall Street firm has used for centuries.",
-      "It isn't hidden in a vault. Nobody just ever sat you down and explained it. (My grandmother did everything right for decades and was never shown this.)",
-      "It's the most powerful force in money, and almost nobody outside that world actually uses it. The talks ahead are about *why*. This one is about *how it works*."
+      "Imagine putting $1,000 aside for something in the future. It's the money you saved, whether you put it in an envelope or an account. If it earns nothing and you take nothing out, the number stays at $1,000. What it buys can still change.",
+      "Now imagine a different account: it pays 5% each year, the interest is credited and stays there. After one year, $1,000 becomes $1,050. In the second year the interest is calculated on $1,050, so the amount becomes $1,102.50. That's compound interest, under those conditions.",
+      "Here is another hypothetical example from our calculator: a single $1,000 over 12 years, at a constant illustrative {scenarioConservative} rate, could reach about {scenarioLumpSumResult}. No further money added. The amount is not a forecast or an offer.",
+      "Market values may rise or fall, and real products have different terms, fees and taxes. A rate on a screen isn't proof that money will grow. The date when you need it and what it buys also matter."
     ]
   },
   "beat2": {
-    "title": "You don't need a fortune to start.",
+    "title": "What if a small amount repeats?",
     "intro": [
-      "You might be thinking, *where am I supposed to find money to invest?*",
-      "Fair. And we won't lecture you about the old 50/30/20 rule. That math assumed housing prices, groceries, and inflation that don't exist anymore. That world is gone. We live in this one.",
-      "So forget rules. Think about the small stuff you already spend on without thinking."
+      "Some expenses make life good. Others are easy to overlook. There's no need to give anything up to understand the arithmetic."
     ],
-    "habitsLine": "Your daily latte. Your Friday takeout. Your monthly streaming bundle.",
-    "vignettesIntro": "That was a one-time $1,000. Habits are different: they *repeat*. So picture redirecting one small habit, month after month, for 12 years. A $5-a-day coffee is about $150 a month. Kept invested at that same careful {scenarioConservative}, here's where each one could land:",
+    "habitsLine": "Think about a coffee, a meal or a subscription.",
+    "vignettesIntro": "Here are three invented yearly costs. If the same amount were put aside in equal monthly contributions for 12 years at an illustrative constant {scenarioConservative}, the model gives these estimates.",
     "vignettes": [
       {
-        "habit": "Daily latte ($5)",
-        "yearly": "$1,800",
+        "habit": "Daily coffee ($5; 30 days/month)",
+        "yearly": "About $1,800",
         "yearlyAmount": "1800"
       },
       {
-        "habit": "Friday takeout ($40)",
+        "habit": "Friday takeout ($40; 52 weeks/year)",
         "yearly": "$2,080",
         "yearlyAmount": "2080"
       },
       {
-        "habit": "Streaming bundle ($25/mo)",
+        "habit": "Streaming ($25/month)",
         "yearly": "$300",
         "yearlyAmount": "300"
       }
     ],
     "vignettesTableHeaders": {
-      "habit": "Habit",
-      "yearly": "Yearly cost",
-      "twelveYear": "Could become in 12 years (estimate)"
+      "habit": "Habit example",
+      "yearly": "Annual amount",
+      "twelveYear": "Estimated after 12 years"
     },
-    "vignettesOutro": "Same money. Different job.",
-    "vignettesDisclaimer": "Illustrative figures assume that habit is invested in equal monthly amounts, month after month, for 12 years at a careful {scenarioConservative} compound rate; the historical {scenarioHistorical} and an optimistic {scenarioOptimistic} are in the calculator below. Past performance does not guarantee future results.",
-    "habitsRecap": "Nobody's asking you to give up your latte, your takeout, or your streaming. Keep what makes life good.",
+    "vignettesOutro": "Same amount, a different purpose.",
+    "vignettesDisclaimer": "Estimates assume equal monthly contributions for 12 years at {scenarioConservative}. The calculator also shows {scenarioHistorical} and {scenarioOptimistic}. These rates are assumptions, not guaranteed returns; the estimates exclude inflation, currency changes, costs and taxes.",
+    "habitsRecap": "This is a way to picture repeat contributions, not a suggestion to cut these expenses or invest the money.",
     "outro": [
-      "But if even one of them, just one, went to work for you instead of vanishing every month, that's the math you just saw.",
-      "The banks have done this for decades. Adelaide never got shown it. Now you have."
+      "The money put in and any growth are different parts of the final amount. And growth can be negative in real markets."
     ]
   },
   "beat3": {
-    "title": "Now use your own numbers.",
+    "title": "Try the numbers, if you're curious",
     "intro": [
-      "Those were my examples: a latte, takeout, streaming. Your life is yours.",
-      "And here's the honest part: I run diBoaS, so I've got a reason to want you excited about this. Don't take my word for it.",
-      "Plug in your own numbers below, whatever you actually spend and wouldn't really miss. Pick your years. The chart shows what happens, at three different rates, next to what your bank pays you right now.",
-      "Let your own math tell you. That's the only number that matters."
+      "Use any invented amount if you prefer. Choose how often and how long. The chart compares an estimated bank reference for the selected language's currency with three illustrative rates; it does not know your own account.",
+      "The calculation assumes constant annual rates and monthly-equivalent contributions. It does not show real market swings or predict the future."
     ],
-    "calculatorTagline": "Same money. Different job.",
-    "afterCalculator": "Numbers landed?",
-    "toolDeepLink": "Want this calculator on its own? <link>Open the standalone Compound Interest tool</link>",
+    "calculatorTagline": "Compare the assumptions.",
+    "afterCalculator": "What changes when only the amount or time changes?",
+    "toolDeepLink": "Want to explore this calculator on its own? <link>Open the compound interest tool</link>",
     "wrap": [
-      "That's compound interest. You just learned the single idea the whole financial system runs on, and now you can see it in your own numbers.",
-      "This is the part of your money diBoaS is built for: the part you can set aside, with a goal, working at a rate the system mostly kept for itself. Your bank stays where it is, for spending, bills, and daily life.",
-      "But there's a catch, and it's Talk 2: compound interest only works on money that has somewhere to go. Most money never gets the chance. It leaks out first. Next, we'll look at why."
+      "You don't need a particular app to understand how compounding works. A goal gives the number a meaning; that is our next conversation."
     ],
     "cta": {
-      "primary": "See it in your own numbers",
-      "next": "Next talk: {title}",
-      "secondary": "More talks are on the way",
-      "prev": "Back to: {title}",
-      "toolsHub": "Keep going with the tools"
+      "primary": "Back to the calculator",
+      "next": "Next: {title}",
+      "secondary": "More conversations are on the way",
+      "prev": "Previous: {title}",
+      "toolsHub": "Explore all money tools"
     }
   },
   "calculator": {
@@ -112,28 +103,30 @@
     "tableHeaderRate": "Annual rate",
     "tableHeaderTotal": "After {years, plural, one {# year} other {# years}}",
     "loadingState": "Calculating…",
-    "calibrationNote": "What the rates mean. The {scenarioConservative} conservative rate is the steadier scenario, {scenarioHistorical} historical is the mid-range, and {scenarioOptimistic} optimistic is the more active one. These are scenarios, not promises, and every rate carries risk. Independently: the S&P 500 total return has averaged about 10% a year over the long run (nominal, with dividends reinvested; roughly 7% after inflation), and gold about 7% a year (full numbers in our research notes)."
+    "calibrationNote": "The scenarios called conservative ({scenarioConservative}), historical ({scenarioHistorical}) and optimistic ({scenarioOptimistic}) use constant illustrative rates. These names do not indicate guarantees, actual past paths or the chance of a result. The bank reference is a locale-based estimate, not the rate of your own account. The lesson model excludes inflation, exchange-rate changes, costs and taxes."
   },
   "quiz": {
     "q1": {
-      "question": "What makes compound interest different from just saving?",
+      "question": "What makes interest compound?",
       "options": [
-        "you add money each month",
-        "the growth starts earning its own growth",
-        "the bank guarantees it"
-      ]
+        "Adding money every month is required.",
+        "Interest is calculated on an amount that includes earlier interest.",
+        "A bank guarantees market returns."
+      ],
+      "explanation": "Interest can be credited on accumulated interest when it is retained."
     },
     "q2": {
-      "question": "The $1,000 to ~{scenarioLumpSumResult} example used which rate?",
+      "question": "In the hypothetical $1,000-to-{scenarioLumpSumResult} example, which assumption was used?",
       "options": [
-        "a careful {scenarioConservative}",
-        "a guaranteed 20%",
-        "whatever the bank promises"
-      ]
+        "A constant illustrative {scenarioConservative} rate.",
+        "A guaranteed return of 20%.",
+        "The rate of your own account."
+      ],
+      "explanation": "The rate and period were assumptions, not an actual offer."
     },
-    "reflection": "Look at last month and name one small spend you wouldn't really miss. No pressure to change it. Just notice it.",
+    "reflection": "Think of a goal or even use an invented amount. What part of a future total would come from money put aside, and what part from the assumed growth?",
     "share": {
-      "line": "Turns out the most powerful idea in money takes about 5 minutes to get. Here's Talk 1."
+      "line": "A little conversation about what compound interest means and what it doesn't mean."
     }
   }
 }

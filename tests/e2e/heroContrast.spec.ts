@@ -217,7 +217,8 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
 }
 
 // The 1024 px switch to the gradient, a wide screen, and the centred heroes: strategies (the
-// weakest dark one) and learn (light; its title is the thinnest margin), with a landscape phone.
+// weakest dark one) and tools (light; the only page left on the short-screen rule since
+// Learn dropped its hero, docs #393), with a landscape phone.
 const MORE: { path: string; width: number; height: number }[] = [
   ...LOCALES.flatMap((l) => [
     { path: `/${l}`, width: 1024, height: 768 },
@@ -226,9 +227,9 @@ const MORE: { path: string; width: number; height: number }[] = [
   ...['en', 'de'].flatMap((l) => [
     { path: `/${l}/strategies`, width: 375, height: 812 },
     { path: `/${l}/strategies`, width: 1440, height: 900 },
-    { path: `/${l}/learn`, width: 375, height: 812 },
-    { path: `/${l}/learn`, width: 1440, height: 900 },
-    { path: `/${l}/learn`, width: 667, height: 375 },
+    { path: `/${l}/tools`, width: 375, height: 812 },
+    { path: `/${l}/tools`, width: 1440, height: 900 },
+    { path: `/${l}/tools`, width: 667, height: 375 },
   ]),
 ];
 for (const { path, width, height } of MORE) {
