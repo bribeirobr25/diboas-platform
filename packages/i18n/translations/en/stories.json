@@ -8,8 +8,10 @@
     "languages": {
       "en": "in English",
       "pt": "in Portuguese",
-      "es": "in Spanish"
-    }
+      "es": "in Spanish",
+      "de": "in German"
+    },
+    "licence": "Licence: CC BY-SA 3.0 Germany"
   },
   "monetary-reforms": {
     "title": "When countries change their money",
@@ -88,7 +90,7 @@
     },
     "nextStep": {
       "title": "Want to explore this with an example?",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation."
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation. You can also read <germany>When tomorrow's groceries cost more</germany>, about daily life in Germany in 1923."
     },
     "details": {
       "title": "What is a financial reset?",
@@ -304,6 +306,86 @@
       "dividend": "Investor.gov: dividends",
       "fees": "Investor.gov: how fees affect an investment",
       "performance": "Investor.gov: understanding claims about past results"
+    }
+  },
+  "germany-hyperinflation-1923": {
+    "title": "When tomorrow's groceries cost more",
+    "description": "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
+    "category": "Money and purchasing power",
+    "format": "Story · 3 min read",
+    "period": "Germany · 1914–1923",
+    "subtitle": "Have you ever taken the usual amount of money to the shop and realised it no longer covers everything on your list? Now imagine meeting that problem again tomorrow. In Germany in 1923, that was a reality for many people. The number printed on their money kept getting larger, yet it bought less.",
+    "sections": {
+      "origins": {
+        "title": "1914–1922 · How did it get to this point?",
+        "body": [
+          "During the First World War, Germany borrowed heavily to pay for the war, including from its central bank, the Reichsbank. The link that allowed banknotes to be exchanged for gold was suspended in 1914. When the war ended in 1918, the country was left with war debts. It also faced demands for large reparations and pressure to help people through difficult times. [war]",
+          "The government kept borrowing from the Reichsbank. More and more money went into circulation, but the supply of things to buy did not grow to match it. Prices rose. That combination of circumstances helps explain how years of inflation became a much more severe crisis. [war]"
+        ]
+      },
+      "daily-life": {
+        "title": "1923 · A shopping list that changed every day",
+        "body": [
+          "The German Historical Museum documents that a kilo of bread cost around 69,000 marks in August 1923. In November it cost more than 200 billion marks. That is the same quantity of bread, not a bigger loaf. [bread]",
+          "In many places people were paid daily. They hurried to exchange their wages for goods before those wages lost more buying power. Many shops would sell only in exchange for food or coal; others shut. [war]",
+          "Think of a person who has spent years putting a little money aside. Having the same number in their savings account is not much comfort if that money can no longer pay for the things they were saving for. Many financial assets denominated in marks lost almost all their value in this crisis. [war] That is what we mean when we say money has lost purchasing power."
+        ]
+      },
+      "currency-reform": {
+        "title": "15 November 1923 · A new currency",
+        "body": [
+          "The Rentenmark was introduced at the rate of one Rentenmark for one trillion old marks. [rentenmark] The reform helped stabilise the currency. Old banknotes still circulated for a while, so this was a transition rather than every note being replaced on one day. [old-notes]",
+          "Being able to compare prices again mattered for ordinary plans. But a new currency could not magically restore the purchasing power that people's savings had already lost."
+        ]
+      },
+      "your-life": {
+        "title": "And what does this have to do with my life?",
+        "body": [
+          "Let's use much smaller numbers, just to understand the idea. If your usual groceries cost 100 units of money and later cost 110, the price has risen by 10%. The same 100 units no longer cover the whole bill. You don't need a crisis on the scale of 1923 to notice a difference.",
+          "Inflation is a broader rise in prices over time, not just one item becoming more expensive. Hyperinflation is an extremely rapid, sustained rise in prices that can disrupt money itself. [meaning] What happened in Germany was an exceptional historical event. It does not tell us that a similar crisis is coming, how prices will change next, or what anyone should buy.",
+          "The next time you're thinking about a goal, here's a useful question to understand: what can the amount you've put aside actually pay for?"
+        ],
+        "note": "The 100-to-110 example is invented to explain the idea. It is neither a historical German price nor an estimate of today's inflation."
+      }
+    },
+    "figures": {
+      "bread-price": {
+        "title": "The same kilo of bread",
+        "items": [
+          {
+            "when": "August 1923",
+            "value": "Around 69,000 marks"
+          },
+          {
+            "when": "November 1923",
+            "value": "More than 200 billion marks"
+          }
+        ],
+        "caption": "Historical figures reported by the German Historical Museum. These approximate prices are not a national price index or a forecast."
+      }
+    },
+    "photos": {
+      "million-mark-pad": {
+        "alt": "Black-and-white photograph: a hand does sums in pencil on a pad made of banknotes. The printed side of one note is folded back and reads “Million Mark”.",
+        "caption": "October 1923. According to the archive, resourceful people wrote on the backs of one-million-mark notes, because a new notepad would have cost billions.",
+        "changes": "Slightly trimmed at the edges on Wikimedia Commons; not changed by us."
+      },
+      "rentenmark-queue": {
+        "alt": "Black-and-white photograph of people waiting outside a building in Berlin.",
+        "caption": "November 1923, Berlin. People waiting at a Rentenmark distribution point, according to the archive.",
+        "changes": "Slightly trimmed at the edges on Wikimedia Commons; not changed by us."
+      }
+    },
+    "nextStep": {
+      "title": "Keep exploring",
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation. You can also read <reforms>When countries change their money</reforms>, three true stories from Brazil, Argentina and Zimbabwe."
+    },
+    "sources": {
+      "war": "Germany's central bank (Bundesbank): inflation, lessons from history",
+      "bread": "German Historical Museum: goods and repairs in exchange for food, 1923",
+      "rentenmark": "Bundesbank: paper money in the German Reich, 1871–1948 (page 43)",
+      "old-notes": "Bundesbank: treasures of its money collection, old notes stay in use (page 25 of the file)",
+      "meaning": "Bundesbank: the value of stable money (page 115)"
     }
   }
 }

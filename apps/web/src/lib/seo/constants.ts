@@ -224,6 +224,17 @@ export const PAGE_SEO_CONFIG = {
       'learn about saving',
     ],
   },
+  'learn/germany-hyperinflation-1923': {
+    title: "When tomorrow's groceries cost more",
+    description:
+      "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
+    keywords: [
+      'Germany hyperinflation 1923',
+      'Rentenmark',
+      'purchasing power',
+      'price of bread 1923',
+    ],
+  },
   'learn/compound-interest': {
     title: 'How money can grow',
     description:

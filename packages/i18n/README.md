@@ -81,7 +81,7 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── common.json                         # Navigation, buttons, forms
 ├── faq.json                            # FAQ content
 ├── gold-history.json                   # /learn/gold-history: interface, glossary and the 22 stories
-├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line
+├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center

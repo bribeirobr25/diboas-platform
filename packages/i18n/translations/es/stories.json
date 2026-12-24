@@ -8,8 +8,10 @@
     "languages": {
       "en": "en inglés",
       "pt": "en portugués",
-      "es": "en español"
-    }
+      "es": "en español",
+      "de": "en alemán"
+    },
+    "licence": "Licencia: CC BY-SA 3.0 Alemania"
   },
   "monetary-reforms": {
     "title": "Cuando los países cambian su dinero",
@@ -88,7 +90,7 @@
     },
     "nextStep": {
       "title": "¿Quieres verlo con un ejemplo?",
-      "body": "La <inflation>calculadora de impacto de la inflación</inflation> utiliza tasas de inflación publicadas para mostrar cómo la subida de los precios cambia lo que se puede comprar con la cantidad que elijas. En el <practice>Modo Práctica</practice> puedes explorar tus metas con créditos ficticios, sin mover dinero real. Ninguna de las dos experiencias es una predicción ni una recomendación financiera."
+      "body": "La <inflation>calculadora de impacto de la inflación</inflation> utiliza tasas de inflación publicadas para mostrar cómo la subida de los precios cambia lo que se puede comprar con la cantidad que elijas. En el <practice>Modo Práctica</practice> puedes explorar tus metas con créditos ficticios, sin mover dinero real. Ninguna de las dos experiencias es una predicción ni una recomendación financiera. También puedes leer <germany>Cuando la compra de mañana cuesta más</germany>, sobre la vida diaria en la Alemania de 1923."
     },
     "details": {
       "title": "¿Qué significa un cambio en las reglas del dinero?",
@@ -304,6 +306,86 @@
       "dividend": "Investor.gov: dividendos",
       "fees": "Investor.gov: cómo afectan los gastos a una inversión",
       "performance": "Investor.gov: cómo entender las afirmaciones sobre resultados pasados"
+    }
+  },
+  "germany-hyperinflation-1923": {
+    "title": "Cuando la compra de mañana cuesta más",
+    "description": "En la Alemania de 1923, hasta el sueldo cobrado hoy podía comprar menos al día siguiente. Veamos qué ocurrió y por qué importa que el dinero conserve su valor.",
+    "category": "El dinero y lo que podemos comprar con él",
+    "format": "Historia · 3 min de lectura",
+    "period": "Alemania · 1914–1923",
+    "subtitle": "¿Alguna vez has ido a hacer la compra con el dinero de siempre y te has dado cuenta de que ya no te llega para todo lo de la lista? Imagina que mañana te vuelve a pasar. En la Alemania de 1923, muchas personas vivían algo así. Las cifras de los billetes eran cada vez mayores, pero con ellos se podía comprar cada vez menos.",
+    "sections": {
+      "origins": {
+        "title": "1914–1922 · ¿Cómo se llegó hasta aquí?",
+        "body": [
+          "Durante la Primera Guerra Mundial, Alemania se endeudó mucho para cubrir los gastos de la guerra, también con su banco central, el Reichsbank. En 1914 se suspendió la posibilidad de cambiar los billetes por oro. Al acabar la guerra en 1918, el país seguía teniendo deudas de guerra. A ellas se sumaron las reparaciones que exigían los vencedores y la necesidad de ayudar a la población en unos años difíciles. [war]",
+          "El Gobierno siguió pidiendo préstamos al Reichsbank. Entraba cada vez más dinero en circulación, pero la cantidad de productos disponibles no crecía al mismo ritmo. Los precios subían. Este conjunto de circunstancias nos ayuda a entender cómo años de inflación desembocaron en una crisis mucho más grave. [war]"
+        ]
+      },
+      "daily-life": {
+        "title": "1923 · Una lista de la compra que cambiaba a diario",
+        "body": [
+          "Según el Museo Histórico Alemán, un kilo de pan costaba unos 69.000 marcos en agosto de 1923. En noviembre costaba más de 200.000 millones de marcos. Hablamos de la misma cantidad de pan, no de una pieza más grande. [bread]",
+          "En muchos lugares se cobraba el sueldo a diario. La gente se apresuraba a cambiar ese dinero por productos antes de que perdiera más valor. Muchos comerciantes solo aceptaban alimentos o carbón a cambio de lo que vendían; otros cerraron sus negocios. [war]",
+          "Piensa en alguien que llevaba años apartando un poco de dinero. ¿De qué le sirve ver la misma cantidad en sus ahorros si ya no alcanza para aquello que quería pagar? En esa crisis, muchos activos financieros denominados en marcos perdieron casi todo su valor. [war] A eso nos referimos cuando hablamos de una pérdida de poder adquisitivo."
+        ]
+      },
+      "currency-reform": {
+        "title": "15 de noviembre de 1923 · Una nueva moneda",
+        "body": [
+          "El Rentenmark se introdujo a razón de un Rentenmark por cada billón de marcos antiguos (un millón de millones). [rentenmark] La reforma contribuyó a estabilizar la moneda. Los billetes antiguos siguieron circulando durante un tiempo: no fue un cambio completo de un día para otro. [old-notes]",
+          "Volver a poder comparar precios marcó una diferencia a la hora de hacer planes. Pero la nueva moneda no podía devolver por arte de magia el poder adquisitivo que los ahorros ya habían perdido."
+        ]
+      },
+      "your-life": {
+        "title": "¿Y qué tiene que ver esto con mi vida?",
+        "body": [
+          "Vamos a usar cifras mucho menores para entender la idea. Si tu compra habitual cuesta 100 unidades de dinero y más adelante cuesta 110, el precio ha subido un 10%. Con las mismas 100 unidades ya no puedes pagar toda la compra. No hace falta una crisis como la de 1923 para notar la diferencia.",
+          "La inflación es una subida de precios más general a lo largo del tiempo, no solo el encarecimiento de un producto. La hiperinflación es una subida extremadamente rápida y sostenida que puede alterar el propio funcionamiento del dinero. [meaning] La experiencia alemana fue un episodio histórico excepcional. No nos dice que vaya a repetirse, cómo cambiarán los precios ni qué debería comprar nadie.",
+          "La próxima vez que pienses en una meta, hay una pregunta que merece la pena entender: ¿qué puedes pagar realmente con el dinero que has apartado?"
+        ],
+        "note": "El ejemplo de 100 a 110 es inventado y sirve para explicar la idea. No es un precio histórico alemán ni una estimación de la inflación actual."
+      }
+    },
+    "figures": {
+      "bread-price": {
+        "title": "El mismo kilo de pan",
+        "items": [
+          {
+            "when": "Agosto de 1923",
+            "value": "Unos 69.000 marcos"
+          },
+          {
+            "when": "Noviembre de 1923",
+            "value": "Más de 200.000 millones de marcos"
+          }
+        ],
+        "caption": "Cifras históricas recogidas por el Museo Histórico Alemán. Estos precios aproximados no son un índice nacional de precios ni una previsión."
+      }
+    },
+    "photos": {
+      "million-mark-pad": {
+        "alt": "Fotografía en blanco y negro: una mano hace cuentas a lápiz en un bloc hecho de billetes. La cara impresa de uno está doblada hacia atrás y muestra “Million Mark”.",
+        "caption": "Octubre de 1923. Según el archivo, la gente ingeniosa escribía en el reverso de billetes de un millón de marcos, porque un bloc nuevo habría costado miles de millones.",
+        "changes": "Bordes ligeramente recortados en Wikimedia Commons; no hemos hecho ningún cambio."
+      },
+      "rentenmark-queue": {
+        "alt": "Fotografía en blanco y negro de personas que esperan frente a un edificio de Berlín.",
+        "caption": "Noviembre de 1923, Berlín. Según el archivo, unas personas esperan en un punto de distribución del Rentenmark.",
+        "changes": "Bordes ligeramente recortados en Wikimedia Commons; no hemos hecho ningún cambio."
+      }
+    },
+    "nextStep": {
+      "title": "Sigue explorando",
+      "body": "La <inflation>calculadora de impacto de la inflación</inflation> utiliza tasas de inflación publicadas para mostrar cómo la subida de los precios cambia lo que se puede comprar con la cantidad que elijas. También muestra un ejemplo con una tasa de crecimiento supuesta. Nada de esto es una predicción ni una recomendación financiera. También puedes leer <reforms>Cuando los países cambian su dinero</reforms>, tres historias reales de Brasil, Argentina y Zimbabue."
+    },
+    "sources": {
+      "war": "Banco central de Alemania (Bundesbank): inflación, lecciones de la historia",
+      "bread": "Museo Histórico Alemán: mercancías y reparaciones a cambio de alimentos, 1923",
+      "rentenmark": "Bundesbank: el papel moneda en el Reich alemán, 1871–1948 (página 43)",
+      "old-notes": "Bundesbank: tesoros de su colección de dinero, los billetes antiguos siguen en uso (página 25 del archivo)",
+      "meaning": "Bundesbank: el valor de un dinero estable (página 115)"
     }
   }
 }

@@ -53,7 +53,8 @@ export type OGPageType =
   // Learn stories (docs #387)
   | 'learn-monetary-reforms'
   | 'learn-franklin-compound-interest'
-  | 'learn-growth-is-not-a-straight-line';
+  | 'learn-growth-is-not-a-straight-line'
+  | 'learn-germany-hyperinflation-1923';
 
 interface OGTemplateConfig {
   title: string;
@@ -248,6 +249,12 @@ export const PAGE_CONFIGS: Record<OGPageType, OGTemplateConfig> = {
     badge: 'Learn',
     theme: 'teal',
   },
+  'learn-germany-hyperinflation-1923': {
+    title: "When tomorrow's groceries cost more",
+    subtitle: 'Germany, 1914–1923',
+    badge: 'Learn',
+    theme: 'teal',
+  },
 };
 
 // Warm editorial brand palette (2026-07-13, F-BRAND / G-3). OG images render
@@ -420,5 +427,6 @@ export function isValidPageType(page: string): page is OGPageType {
     'learn-monetary-reforms',
     'learn-franklin-compound-interest',
     'learn-growth-is-not-a-straight-line',
+    'learn-germany-hyperinflation-1923',
   ].includes(page);
 }

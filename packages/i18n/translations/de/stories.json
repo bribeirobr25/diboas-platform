@@ -8,8 +8,10 @@
     "languages": {
       "en": "auf Englisch",
       "pt": "auf Portugiesisch",
-      "es": "auf Spanisch"
-    }
+      "es": "auf Spanisch",
+      "de": "auf Deutsch"
+    },
+    "licence": "Lizenz: CC BY-SA 3.0 Deutschland"
   },
   "monetary-reforms": {
     "title": "Wenn Länder ihr Geld verändern",
@@ -88,7 +90,7 @@
     },
     "nextStep": {
       "title": "Möchtest du es an einem Beispiel ausprobieren?",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung."
+      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923."
     },
     "details": {
       "title": "Was heißt es, wenn sich Geldregeln ändern?",
@@ -304,6 +306,86 @@
       "dividend": "Investor.gov: Dividenden",
       "fees": "Investor.gov: wie Kosten eine Anlage beeinflussen",
       "performance": "Investor.gov: Angaben zu früheren Ergebnissen verstehen"
+    }
+  },
+  "germany-hyperinflation-1923": {
+    "title": "Wenn der Einkauf morgen mehr kostet",
+    "description": "1923 war der Lohn in Deutschland oft schon am nächsten Tag weniger wert. Was geschah damals, und warum ist es so wichtig, dass Geld seinen Wert behält?",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Geschichte · 3 Min. Lesezeit",
+    "period": "Deutschland · 1914–1923",
+    "subtitle": "Kennst du das? Du gehst mit demselben Betrag wie sonst einkaufen und merkst an der Kasse, dass er nicht mehr für alles auf deinem Einkaufszettel reicht. Stell dir vor, morgen würde dir das schon wieder passieren. In Deutschland war das 1923 für viele Menschen Alltag. Die Zahlen auf den Geldscheinen wurden immer größer, aber man konnte dafür immer weniger kaufen.",
+    "sections": {
+      "origins": {
+        "title": "1914–1922 · Wie konnte es so weit kommen?",
+        "body": [
+          "Im Ersten Weltkrieg nahm Deutschland hohe Schulden auf, um die Kriegsausgaben zu bezahlen, auch bei seiner Zentralbank, der Reichsbank. 1914 wurde der Umtausch von Banknoten in Gold ausgesetzt. Als der Krieg 1918 endete, waren die Kriegsschulden noch da. Dazu kamen Reparationszahlungen und die Aufgabe, der Bevölkerung durch eine schwere Zeit zu helfen. [war]",
+          "Die Regierung lieh sich weiter Geld bei der Reichsbank. Immer mehr Geld kam in Umlauf, aber das Angebot an Waren wuchs nicht entsprechend mit. Die Preise stiegen. Dieses Zusammenspiel erklärt mit, warum aus jahrelanger Inflation eine noch viel schwerere Krise wurde. [war]"
+        ]
+      },
+      "daily-life": {
+        "title": "1923 · Ein Einkaufszettel, der sich täglich änderte",
+        "body": [
+          "Das Deutsche Historische Museum berichtet, dass ein Kilogramm Brot im August 1923 rund 69.000 Mark kostete. Im November waren es über 200 Milliarden Mark. Es geht um dieselbe Menge Brot, nicht um ein größeres Brot. [bread]",
+          "An vielen Orten bekamen die Menschen ihren Lohn täglich. Sie beeilten sich, dafür Waren zu kaufen, bevor das Geld noch mehr an Wert verlor. Viele Händler verkauften nur noch im Tausch gegen Lebensmittel oder Kohle; andere schlossen ihr Geschäft. [war]",
+          "Denk an jemanden, der jahrelang immer ein bisschen Geld zurückgelegt hat. Was hilft einem der gleiche Betrag auf dem Sparkonto, wenn er nicht mehr für das reicht, wofür man gespart hat? Viele auf Mark lautende Geldvermögen verloren in dieser Krise fast ihren gesamten Wert. [war] Genau das ist gemeint, wenn man sagt, dass Geld an Kaufkraft verliert."
+        ]
+      },
+      "currency-reform": {
+        "title": "15. November 1923 · Eine neue Währung",
+        "body": [
+          "Die Rentenmark wurde im Verhältnis von einer Rentenmark zu einer Billion alter Papiermark eingeführt. [rentenmark] Die Reform trug zur Stabilisierung der Währung bei. Alte Geldscheine blieben noch eine Weile im Umlauf. Die Umstellung war also nicht an einem einzigen Tag abgeschlossen. [old-notes]",
+          "Wieder Preise vergleichen zu können, machte einen Unterschied, wenn man etwas planen wollte. Doch das neue Geld konnte die bereits verlorene Kaufkraft der Ersparnisse nicht einfach zurückbringen."
+        ]
+      },
+      "your-life": {
+        "title": "Und was hat das mit meinem Leben zu tun?",
+        "body": [
+          "Zum Verständnis nehmen wir viel kleinere Zahlen. Kostet dein üblicher Einkauf zuerst 100 Geldeinheiten und später 110, ist der Preis um 10% gestiegen. Mit denselben 100 Einheiten kannst du nicht mehr den ganzen Einkauf bezahlen. Das spüren wir auch ohne eine Krise wie 1923.",
+          "Inflation bedeutet, dass die Preise insgesamt über eine gewisse Zeit steigen, nicht bloß ein einzelnes Produkt teurer wird. Bei einer Hyperinflation steigen die Preise extrem schnell und anhaltend; das Geld kann seine Funktionen als Zahlungsmittel und Wertaufbewahrungsmittel verlieren. [meaning] Was damals in Deutschland geschah, war ein außergewöhnliches historisches Ereignis. Es verrät uns weder, dass eine solche Krise bevorsteht, noch wie sich Preise entwickeln oder was jemand kaufen sollte.",
+          "Wenn du das nächste Mal über ein Ziel nachdenkst, lohnt sich eine Frage zum Verständnis: Was kannst du dir von dem zurückgelegten Geld tatsächlich leisten?"
+        ],
+        "note": "Das Beispiel von 100 auf 110 ist ausgedacht, um die Idee zu erklären. Es ist weder ein historischer deutscher Preis noch eine Schätzung der heutigen Inflation."
+      }
+    },
+    "figures": {
+      "bread-price": {
+        "title": "Dasselbe Kilogramm Brot",
+        "items": [
+          {
+            "when": "August 1923",
+            "value": "Rund 69.000 Mark"
+          },
+          {
+            "when": "November 1923",
+            "value": "Über 200 Milliarden Mark"
+          }
+        ],
+        "caption": "Historische Angaben des Deutschen Historischen Museums. Die ungefähren Preise sind kein landesweiter Preisindex und keine Prognose."
+      }
+    },
+    "photos": {
+      "million-mark-pad": {
+        "alt": "Schwarz-Weiß-Foto: Eine Hand rechnet mit Bleistift auf einem Block aus Geldscheinen. Die bedruckte Seite eines Scheins ist zurückgeschlagen und zeigt „Million Mark“.",
+        "caption": "Oktober 1923. Laut Archiv schrieben findige Leute auf der Rückseite von Ein-Million-Mark-Scheinen, weil ein neuer Block Milliarden gekostet hätte.",
+        "changes": "Auf Wikimedia Commons an den Rändern leicht beschnitten; von uns nicht verändert."
+      },
+      "rentenmark-queue": {
+        "alt": "Schwarz-Weiß-Foto von Menschen, die vor einem Gebäude in Berlin warten.",
+        "caption": "November 1923, Berlin. Laut Archiv warten Menschen vor einer Ausgabestelle für Rentenmark.",
+        "changes": "Auf Wikimedia Commons an den Rändern leicht beschnitten; von uns nicht verändert."
+      }
+    },
+    "nextStep": {
+      "title": "Weiter entdecken",
+      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe."
+    },
+    "sources": {
+      "war": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
+      "bread": "Deutsches Historisches Museum: Verkauf und Reparaturen im Tausch gegen Lebensmittel, 1923",
+      "rentenmark": "Deutsche Bundesbank: Das Papiergeld im Deutschen Reich, 1871–1948 (Seite 43)",
+      "old-notes": "Deutsche Bundesbank: Glanzstücke der Münz- und Geldscheinsammlung, alte Scheine bleiben im Umlauf (Seite 25 der Datei)",
+      "meaning": "Deutsche Bundesbank: Der Wert stabilen Geldes (Seite 115)"
     }
   }
 }

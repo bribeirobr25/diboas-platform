@@ -103,6 +103,7 @@ apps/web/src/app/
                            #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
         franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page
         growth-is-not-a-straight-line/  # "Growth is not a straight line" — the third; undated, invented numbers
+        germany-hyperinflation-1923/  # "When tomorrow's groceries cost more" — the fourth; two archive photographs (CC BY-SA)
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy

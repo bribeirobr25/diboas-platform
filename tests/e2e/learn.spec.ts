@@ -93,6 +93,10 @@ test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
     await expect(growth.getByRole('heading', { level: 3 })).toHaveText(
       'Growth is not a straight line'
     );
+    const germany = page.locator('main a[href$="/en/learn/germany-hyperinflation-1923"]');
+    await expect(germany.getByRole('heading', { level: 3 })).toHaveText(
+      "When tomorrow's groceries cost more"
+    );
 
     // Every page with the B2C footer now reaches /learn and the timeline in one click.
     await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);

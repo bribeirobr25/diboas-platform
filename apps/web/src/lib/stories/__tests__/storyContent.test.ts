@@ -34,6 +34,10 @@ const numbers = (text: string) =>
   (text.replace(/<\/?[a-z0-9]+>|\[[a-z0-9,-]+\]/g, '').match(/\d+(?:[.,]\d+)*/g) ?? [])
     .map((n) => n.replace(/[.,]/g, ''))
     .sort();
+const MILLIONS = ['sections.daily-life.body.0', 'figures.bread-price.items.1.value'].map(
+  (key) => `stories.germany-hyperinflation-1923.${key}`
+);
+const SAME_IN_GERMAN = ['August 1923', 'November 1923'];
 /** Advice and promises in the four languages. Denials ("not a prediction") pass. */
 const ADVICE = new RegExp(
   [
@@ -81,8 +85,10 @@ describe.each(ids)('story %s', (id) => {
       expect('summary' in own, section).toBe(folded === true);
       if (figure) expect(figure.after).toBeLessThan((own.body as string[]).length);
     }
-    const { photo, period } = getStory(id);
-    expect(Object.keys(c.photos ?? {})).toEqual(photo ? [photo.id] : []);
+    const { photos = [], period } = getStory(id);
+    expect(Object.keys(c.photos ?? {})).toEqual(photos.map((p) => p.id));
+    for (const p of photos)
+      expect('changes' in (c.photos as Record<string, Texts>)[p.id], p.id).toBe('licence' in p);
     expect('period' in c).toBe(period === true);
     for (const kind of ['nextStep', 'details'])
       expect(kind in c, kind).toBe(blocks.some((b) => b.kind === kind));
@@ -135,10 +141,15 @@ describe.each(ids)('story %s', (id) => {
       const c = flat(locale);
       for (const [key, text] of Object.entries(flat('en'))) {
         if (!key.startsWith(`${story.messages}.`)) continue;
-        expect(numbers(c[key]), key).toEqual(numbers(text));
+        // Spanish counts 200 billion as "200.000 millones": these two texts only.
+        const own = numbers(c[key]).map((n) =>
+          locale === 'es' && MILLIONS.includes(key) && n === '200000' ? '200' : n
+        );
+        expect(own.sort(), key).toEqual(numbers(text));
         if (
           // A bare year or years are the same in every language.
           !/^[\d–]+$/.test(text) &&
+          !(locale === 'de' && SAME_IN_GERMAN.includes(text)) &&
           /\.(body|title|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
             key
           )
@@ -206,6 +217,15 @@ describe('links out of the stories', () => {
           de: 'Keine tatsächlichen Angebote, historischen Ergebnisse oder Prognosen',
         },
       ],
+      'germany-hyperinflation-1923': [
+        'nextStep.body',
+        {
+          en: 'Neither is a prediction or financial recommendation',
+          'pt-BR': 'Nada disso é previsão nem recomendação financeira',
+          es: 'Nada de esto es una predicción ni una recomendación financiera',
+          de: 'Beides ist weder eine Vorhersage noch eine Finanzempfehlung',
+        },
+      ],
     };
     for (const id of ids)
       for (const l of SUPPORTED_LOCALES)
@@ -214,42 +234,128 @@ describe('links out of the stories', () => {
 });
 
 describe('pictures of the stories', () => {
-  const photos = ids.flatMap((id) => getStory(id).photo ?? []);
+  const photos = ids.flatMap((id) => getStory(id).photos ?? []);
   const folder = path.resolve(__dirname, '../../../../public/assets/stories');
+
+  /** Width and height as written in the file, so the space reserved is the picture's own. */
+  const realSize = (bytes: Buffer) => {
+    if (bytes.subarray(4, 12).toString() === 'ftypavif') {
+      const at = bytes.indexOf('ispe') + 8;
+      return [bytes.readUInt32BE(at), bytes.readUInt32BE(at + 4)];
+    }
+    expect(bytes.readUInt16BE(0)).toBe(0xffd8);
+    let at = 2;
+    // The frame header (SOF0 to SOF2) follows the other JPEG segments.
+    while (bytes[at] === 0xff && !(bytes[at + 1] >= 0xc0 && bytes[at + 1] <= 0xc2))
+      at += 2 + bytes.readUInt16BE(at + 2);
+    return [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)];
+  };
 
   it('should serve the approved files, whole, without personal metadata, and no unused one', () => {
     expect(readdirSync(folder).sort()).toEqual(photos.map((p) => path.basename(p.file)).sort());
     for (const photo of photos) {
       const bytes = readFileSync(path.join(folder, path.basename(photo.file)));
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(photo.sha256);
-      expect(bytes.subarray(4, 12).toString()).toBe('ftypavif');
-      expect(bytes.includes('Exif')).toBe(false);
-      // The size written in the file ("ispe": width and height), so the space reserved is the picture's own.
-      const at = bytes.indexOf('ispe') + 8;
-      expect([bytes.readUInt32BE(at), bytes.readUInt32BE(at + 4)]).toEqual([
-        photo.width,
-        photo.height,
-      ]);
+      for (const tag of ['Exif', 'http://ns.adobe.com/xap', '<x:xmpmeta'])
+        expect(bytes.includes(tag), `${photo.id}: ${tag}`).toBe(false);
+      expect(realSize(bytes)).toEqual([photo.width, photo.height]);
+      // A licensed picture is its original JPEG, because the page says we did not change it.
+      expect(path.extname(photo.file)).toBe(photo.licence ? '.jpg' : '.avif');
     }
   });
 
   it('should keep the print as its library describes it', () => {
     // Every field: the registry must not be able to approve itself.
-    expect(getStory('franklin-compound-interest').photo).toEqual({
-      id: 'franklin-print',
-      file: '/assets/stories/franklin-print.avif',
-      width: 775,
-      height: 1024,
-      sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
-      source: 'https://www.loc.gov/pictures/item/2003674083/',
-      credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
-      rights:
-        'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
-    });
+    expect(getStory('franklin-compound-interest').photos).toEqual([
+      {
+        id: 'franklin-print',
+        place: 'opening',
+        file: '/assets/stories/franklin-print.avif',
+        width: 775,
+        height: 1024,
+        sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+        source: 'https://www.loc.gov/pictures/item/2003674083/',
+        credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
+        language: 'en',
+        rights:
+          'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
+      },
+    ]);
     for (const l of SUPPORTED_LOCALES)
       expect(flat(l)['stories.franklin-compound-interest.photos.franklin-print.caption']).toMatch(
         /1763.*1785/
       );
+  });
+});
+
+describe('the two photographs of Germany in 1923', () => {
+  it('should keep credit, licence and source as the archive asks', () => {
+    const licence = 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en';
+    const commons = 'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_';
+    expect(getStory('germany-hyperinflation-1923').photos).toMatchObject([
+      {
+        id: 'million-mark-pad',
+        place: 'lead',
+        file: '/assets/stories/million-mark-pad.jpg',
+        width: 792,
+        height: 544,
+        sha256: '471fa9b5a60d879408f34258ac3d6a68f1e38cd827c703662f27256d08d680e7',
+        source: `${commons}102-00193,_Inflation,_Ein-Millionen-Markschein.jpg`,
+        credit: 'Bundesarchiv, Bild 102-00193 / CC-BY-SA 3.0',
+        language: 'de',
+        licence,
+      },
+      {
+        id: 'rentenmark-queue',
+        place: { section: 'currency-reform', after: 0 },
+        file: '/assets/stories/rentenmark-queue.jpg',
+        width: 799,
+        height: 524,
+        sha256: '36f164bcbd691b2d89a1b6e74e9d9d2c9c5778a5db44cf8507861f10758b9d50',
+        source: `${commons}183-H29263,_Berlin,_Ausgabe_der_neuen_Rentenmark.jpg`,
+        credit: 'Bundesarchiv, Bild 183-H29263 / CC-BY-SA 3.0',
+        language: 'de',
+        licence,
+      },
+    ]);
+  });
+});
+
+describe('the large numbers of Germany in 1923', () => {
+  // The long and the short scale: 200 x 10^9 marks and 10^12 marks, in the words of each language.
+  const WORDS = {
+    en: ['69,000 marks', '200 billion marks', 'one trillion old marks', '15 November 1923'],
+    'pt-BR': [
+      '69.000 marcos',
+      '200 bilhões de marcos',
+      'um trilhão de marcos',
+      '15 de novembro de 1923',
+    ],
+    es: [
+      '69.000 marcos',
+      '200.000 millones de marcos',
+      'cada billón de marcos antiguos (un millón de millones)',
+      '15 de noviembre de 1923',
+    ],
+    de: [
+      '69.000 Mark',
+      '200 Milliarden Mark',
+      'einer Billion alter Papiermark',
+      '15. November 1923',
+    ],
+  };
+  it.each(SUPPORTED_LOCALES)('should be right in %s', (locale) => {
+    const t = (key: string) => flat(locale)[`stories.germany-hyperinflation-1923.${key}`];
+    const [august, november, rate, day] = WORDS[locale];
+    expect(t('sections.daily-life.body.0')).toContain(august);
+    expect(t('sections.daily-life.body.0')).toContain(november);
+    expect(t('figures.bread-price.items.0.value')).toContain(august);
+    expect(t('figures.bread-price.items.1.value')).toContain(november);
+    expect(t('sections.currency-reform.body.0')).toContain(rate);
+    expect(t('sections.currency-reform.title')).toContain(day);
+    // 100 to 110 is 10% more.
+    for (const n of ['100', '110', `${110 - 100}%`])
+      expect(t('sections.your-life.body.0')).toContain(n);
   });
 });
 

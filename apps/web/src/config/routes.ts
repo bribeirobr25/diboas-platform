@@ -34,6 +34,7 @@ export const ROUTES = {
   LEARN_MONETARY_REFORMS: '/learn/monetary-reforms',
   LEARN_FRANKLIN: '/learn/franklin-compound-interest',
   LEARN_GROWTH: '/learn/growth-is-not-a-straight-line',
+  LEARN_GERMANY_1923: '/learn/germany-hyperinflation-1923',
 
   // Legal
   LEGAL: {

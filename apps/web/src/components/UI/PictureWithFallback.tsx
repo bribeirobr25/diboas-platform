@@ -14,6 +14,7 @@ interface PictureWithFallbackProps {
   missingClassName: string;
   missingTestId: string;
   eager?: boolean;
+  fetchPriority?: 'high';
   /** Small vector files are served as they are. */
   unoptimized?: boolean;
 }
