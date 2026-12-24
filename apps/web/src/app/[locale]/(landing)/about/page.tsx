@@ -22,6 +22,7 @@ import { ROUTES } from '@/config/routes';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { ogImagePath } from '@/lib/og';
 
 export const dynamic = 'auto';
 
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       locale: validLocale,
       images: [
         {
-          url: `${siteUrl}/api/og/about`,
+          url: `${siteUrl}${ogImagePath('about', validLocale)}`,
           width: 1200,
           height: 630,
           alt: title,
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: seo.ogTitle || title,
       description: seo.ogDescription || description,
-      images: [`${siteUrl}/api/og/about`],
+      images: [`${siteUrl}${ogImagePath('about', validLocale)}`],
     },
     alternates: {
       canonical: `${siteUrl}/${validLocale}/about`,

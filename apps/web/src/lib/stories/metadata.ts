@@ -16,7 +16,7 @@ export async function generateStoryMetadata(
   return buildLearnMetadata({
     locale,
     path: story.path,
-    ogImagePath: `/api/og/${story.ogType}`,
+    ogType: story.ogType,
     fallbackTitle: fallback.title,
     fallbackDescription: fallback.description,
     seo: {

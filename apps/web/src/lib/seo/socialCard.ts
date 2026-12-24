@@ -10,7 +10,8 @@
  */
 
 import type { Metadata } from 'next';
-import type { OGPageType } from '@/lib/og';
+import type { SupportedLocale } from '@diboas/i18n/server';
+import { ogImagePath, type OGPageType } from '@/lib/og';
 import { SEO_DEFAULTS } from './constants';
 import { getTwitterMeta } from './twitter';
 
@@ -18,9 +19,9 @@ export function socialCardMetadata(
   ogKey: OGPageType,
   title: string,
   description: string,
-  locale: string
+  locale: SupportedLocale
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = `${SEO_DEFAULTS.siteUrl}/api/og/${ogKey}`;
+  const image = `${SEO_DEFAULTS.siteUrl}${ogImagePath(ogKey, locale)}`;
   return {
     openGraph: {
       title,

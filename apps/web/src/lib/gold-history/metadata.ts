@@ -18,7 +18,7 @@ export async function generateGoldHistoryMetadata(locale: SupportedLocale): Prom
   return buildLearnMetadata({
     locale,
     path: GOLD_HISTORY_PATH,
-    ogImagePath: `/api/og/${GOLD_HISTORY_OG_TYPE}`,
+    ogType: GOLD_HISTORY_OG_TYPE,
     fallbackTitle: fallback.title,
     fallbackDescription: fallback.description,
     seo: { title: page.title, description: page.description },

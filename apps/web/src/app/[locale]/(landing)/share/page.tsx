@@ -22,6 +22,7 @@ import { getSafeLocale, loadMessages } from '@diboas/i18n/server';
 import { pageTitle } from '@/lib/seo/pageTitle';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import styles from './share.module.css';
+import { ogImagePath } from '@/lib/og';
 
 type ShareParam = 'type' | 'position' | 'name' | 'years' | 'tool' | 'value' | 'currency' | 'tone';
 
@@ -219,7 +220,7 @@ export async function generateMetadata({
       siteName: 'diBoaS',
       images: [
         {
-          url: `${baseUrl}/api/og/default`,
+          url: `${baseUrl}${ogImagePath('default', getSafeLocale(locale))}`,
           width: 1200,
           height: 630,
           alt: title,

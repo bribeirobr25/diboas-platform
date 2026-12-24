@@ -13,6 +13,7 @@ import { FAQ_TOPICS, buildFAQStructuredData } from '@/config/faqRegistry';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { ogImagePath } from '@/lib/og';
 
 export const dynamic = 'auto';
 
@@ -49,7 +50,14 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       title: ogTitle,
       description,
       type: 'website',
-      images: [{ url: `${siteUrl}/api/og/help`, width: 1200, height: 630, alt: ogTitle }],
+      images: [
+        {
+          url: `${siteUrl}${ogImagePath('help', validLocale)}`,
+          width: 1200,
+          height: 630,
+          alt: ogTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
@@ -57,7 +65,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: ogTitle,
       description,
-      images: [`${siteUrl}/api/og/help`],
+      images: [`${siteUrl}${ogImagePath('help', validLocale)}`],
     },
     robots: {
       index: true,

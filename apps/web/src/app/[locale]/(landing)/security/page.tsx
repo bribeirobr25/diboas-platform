@@ -19,6 +19,7 @@ import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { ogImagePath } from '@/lib/og';
 
 export const dynamic = 'auto';
 
@@ -48,7 +49,12 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       type: 'website',
       locale: validLocale,
       images: [
-        { url: `${siteUrl}/api/og/security`, width: 1200, height: 630, alt: seo.ogTitle || title },
+        {
+          url: `${siteUrl}${ogImagePath('security', validLocale)}`,
+          width: 1200,
+          height: 630,
+          alt: seo.ogTitle || title,
+        },
       ],
     },
     twitter: {
@@ -57,7 +63,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: seo.ogTitle || title,
       description: seo.ogDescription || description,
-      images: [`${siteUrl}/api/og/security`],
+      images: [`${siteUrl}${ogImagePath('security', validLocale)}`],
     },
     alternates: {
       canonical: `${siteUrl}/${validLocale}/security`,

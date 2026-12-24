@@ -51,6 +51,7 @@ import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { ogImagePath } from '@/lib/og';
 
 export const dynamic = 'auto';
 
@@ -101,7 +102,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       siteName: 'diBoaS',
       images: [
         {
-          url: `${baseUrl}/api/og/b2b`,
+          url: `${baseUrl}${ogImagePath('b2b', locale as SupportedLocale)}`,
           width: 1200,
           height: 630,
           alt: title,
@@ -114,7 +115,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: ogTitle,
       description: ogDescription,
-      images: [`${baseUrl}/api/og/b2b`],
+      images: [`${baseUrl}${ogImagePath('b2b', locale as SupportedLocale)}`],
     },
     robots: {
       index: true,

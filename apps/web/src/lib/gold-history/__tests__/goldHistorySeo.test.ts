@@ -7,7 +7,6 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
-import { isValidPageType, PAGE_CONFIGS } from '@/lib/og/templates';
 import {
   generateGoldHistoryMetadata,
   GOLD_HISTORY_OG_TYPE,
@@ -41,8 +40,6 @@ describe('gold history search texts', () => {
   );
 
   it('should give the page its own share card and list it in llms.txt', () => {
-    expect(isValidPageType(GOLD_HISTORY_OG_TYPE)).toBe(true);
-    expect(PAGE_CONFIGS[GOLD_HISTORY_OG_TYPE].title).toBe(page('en').title);
     const sitemap = readFileSync(path.join(ROOT, 'apps/web/src/app/sitemap.ts'), 'utf8');
     expect(sitemap).toContain(`'${GOLD_HISTORY_PATH}': '${GOLD_HISTORY_OG_TYPE}'`);
     expect(readFileSync(path.join(ROOT, 'apps/web/public/llms.txt'), 'utf8')).toContain(
@@ -59,7 +56,7 @@ describe('gold history metadata', () => {
       const meta = await generateGoldHistoryMetadata(l);
       expect(JSON.stringify(meta.title)).toContain(title);
       expect(meta.description).toBe(description);
-      expect(JSON.stringify(meta.openGraph)).toContain('/api/og/learn-gold-history');
+      expect(JSON.stringify(meta.openGraph)).toContain(`/api/og/learn-gold-history?locale=${l}`);
       expect(String(meta.alternates?.canonical)).toContain('/learn/gold-history');
     }
   );

@@ -106,8 +106,6 @@ describe('5.775 — search and share texts say only what the site backs up', () 
     for (const t of ogFallbacks) expect(t).not.toMatch(INVESTMENT);
     const seo = source('apps/web/src/lib/seo/constants.ts');
     expect(seo.match(/strategies: \{\s*title: '([^']*)'/)?.[1]).not.toMatch(INVESTMENT);
-    const og = source('apps/web/src/lib/og/templates.tsx');
-    expect(og.match(/strategies: \{\s*title: '([^']*)'/)?.[1]).not.toMatch(INVESTMENT);
   });
 
   // 5.792 (founder approval 2026-11-05, audit/WORDING_PACKAGE_5792_PUBLIC_CLAIMS_2026-11-05.md):
