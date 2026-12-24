@@ -1465,7 +1465,8 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per language, the two PDFs with size and
   SHA-256, the cover and the share picture. A new edition replaces files and registry together, with the new approved
   list in `WORKBOOK-1`. The names are public addresses people have saved: never rename or remove one.
-- **The registry and the `tools-resources` texts stay on the server.** The only browser code is `DownloadLink.tsx`.
+- **The registry and the `tools-resources` texts stay on the server.** The only browser code of its own is
+  `DownloadLink.tsx`. After an approved change of text or picture, update that language's value in `REVIEWED` (`WORKBOOK-1`).
 - **`/tools` has three views as links:** Overview (no value), `?view=calculators`, `?view=resources`. Unknown values show the
   Overview. `?for=business` belongs to the calculators and always wins, because it is linked from outside. All views
   share the canonical address `/tools`; the workbook has its own page and is the one to share.

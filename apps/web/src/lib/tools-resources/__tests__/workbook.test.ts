@@ -40,6 +40,34 @@ const APPROVED: Record<SupportedLocale, Record<ResourceVariant, [number, string]
     print: [107360, 'c451625f833272b7143b0d214ca054c451110749894ae17ecb24181b22b4cd8e'],
   },
 };
+/**
+ * The texts and pictures as they were read and looked at in each language. The page and its catalogue cannot confirm each
+ * other: two swapped help lines, or an English one on the German page, agree with themselves. After an approved change,
+ * update the value here, on purpose and only for that language.
+ */
+const REVIEWED: Record<SupportedLocale, { texts: string; cover: string; shareImage: string }> = {
+  en: {
+    texts: '9248d462869e8986007e8df193b5ceb55269e3b7807402c080207a5267117140',
+    cover: 'bfcdff79d5c942978bdc0bc676508cd89670f18383b0f76f1d3c096fe3d086cd',
+    shareImage: 'a90ca70fc31f12cf4b27bfa2596222a75ee1d17a6a084a801f200e38984cabc8',
+  },
+  'pt-BR': {
+    texts: '90b8d120c2a3952e09edec6165aeac9b66837478548a928c0033dee64992015e',
+    cover: '6263a3c10326afb70e2b03a0988dc7c1922162e7d9d8db2d72ac49de468adfd9',
+    shareImage: '23d2a7586edf4a998ed7c13f7e1510e50f5effe0779069c5a42f0762aa275274',
+  },
+  es: {
+    texts: '145dde5f2b07b8443df1694f054bc080c7882f3cdf24bc77301d17a643c13db2',
+    cover: '8d61038dcc76000476f51e5cb74fb3c1854a320cfaf90b0c81b05057f5e4a0bd',
+    shareImage: 'd851dc0eb162cb886b79f857e78d2123895d867e10905627d794f42f86e6f31b',
+  },
+  de: {
+    texts: '306901ec8cae36d8548ea8ccfe99eb58a96ece145142b05d51a9708038cd7010',
+    cover: '9c9db6901ffff7800763f05703de10428e45d624434824f75883aba8eafa5870',
+    shareImage: '55c0e75e1ff8dfbe521f6abb5318b4f19b3766fd480760691da3568fd5113489',
+  },
+};
+const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
 /** The words on each cover. */
 const COVER: Record<SupportedLocale, string> = {
   en: 'Conversations with Adelaide: Money in everyday life',
@@ -64,7 +92,9 @@ function pdfFacts(bytes: Buffer) {
   return {
     pages: count(/\/Type\s*\/Page(?![A-Za-z])/g),
     fields: count(/\/FT\s*\/(Tx|Btn|Ch|Sig)\b/g),
-    active: count(/\/(JavaScript|JS|Launch|SubmitForm|OpenAction)\s*[(<[/\d]|\/AA\s*<</g),
+    active: count(
+      /\/S\s*\/(JavaScript|Launch|SubmitForm|ImportData)\b|\/(JS|OpenAction)(?=[\s(<[/\d])|\/AA\s*(<<|\d+ \d+ R)/g
+    ),
   };
 }
 
@@ -74,8 +104,7 @@ describe('the eight files', () => {
   it.each(every)('should be the approved file in %s, %s', (l, v) => {
     const file = WORKBOOK.editions[l].files[v];
     const bytes = readFileSync(path.join(PUBLIC, file.href));
-    const sha256 = createHash('sha256').update(bytes).digest('hex');
-    expect([bytes.length, sha256]).toEqual(APPROVED[l][v]);
+    expect([bytes.length, sha256(bytes)]).toEqual(APPROVED[l][v]);
     expect([file.bytes, file.sha256]).toEqual(APPROVED[l][v]);
     expect(file.href).toMatch(new RegExp(`/${l}/[a-z0-9-]+\\.pdf$`));
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
@@ -86,9 +115,11 @@ describe('the eight files', () => {
     const { href } = WORKBOOK.editions.en.files.print;
     const planted = Buffer.concat([
       readFileSync(path.join(PUBLIC, href)),
-      Buffer.from('<</Type /Page>><</FT /Tx>><</S /JavaScript /JS (x)>><</AA <<>>'),
+      Buffer.from(
+        '<</Type /Page>><</FT /Tx>><</S /JavaScript /JS (x)>><</S /Launch >><</S /SubmitForm >><</AA 12 0 R>><</AA <<>>'
+      ),
     ]);
-    expect(pdfFacts(planted)).toEqual({ pages: 13, fields: 1, active: 2 });
+    expect(pdfFacts(planted)).toEqual({ pages: 13, fields: 1, active: 6 });
   });
 
   it('should be the only files in the folder, with a cover and a share picture per language', () => {
@@ -118,6 +149,16 @@ describe.each(SUPPORTED_LOCALES)('the texts in %s', (l) => {
     else Object.values(o as object).forEach(walk);
   })(t);
 
+  it('should be the reviewed texts and pictures', () => {
+    const { cover, shareImage } = WORKBOOK.editions[l];
+    const file = (href: string) => sha256(readFileSync(path.join(PUBLIC, href)));
+    expect({
+      texts: sha256(JSON.stringify(t)),
+      cover: file(cover),
+      shareImage: file(shareImage),
+    }).toEqual(REVIEWED[l]);
+  });
+
   it('should carry the title of the cover and follow the house rules', () => {
     expect(t.workbook.name).toBe(COVER[l]);
     expect(t.workbook.screenReader.split('{learn}')).toHaveLength(2);
@@ -134,9 +175,17 @@ describe.each(SUPPORTED_LOCALES)('the texts in %s', (l) => {
     expect(JSON.stringify(meta.openGraph)).toContain(picture);
     expect(JSON.stringify(meta.twitter)).toContain(picture);
     expect(meta.alternates?.canonical).toBe(`https://diboas.com/${l}${WORKBOOK.path}`);
-    expect(Object.keys(meta.alternates?.languages ?? {}).sort()).toEqual(
-      [...SUPPORTED_LOCALES, 'x-default'].sort()
-    );
+    const address = (x: string) => `https://diboas.com/${x}${WORKBOOK.path}`;
+    expect(meta.alternates?.languages).toEqual({
+      ...Object.fromEntries(SUPPORTED_LOCALES.map((x) => [x, address(x)])),
+      'x-default': address('en'),
+    });
+    expect(meta.openGraph).toMatchObject({
+      title: t.seo.title,
+      description: t.seo.description,
+      locale: l,
+      images: [{ width: 1200, height: 630 }],
+    });
     const entry = sitemap().find((e) => e.url === `https://diboas.com/${l}${WORKBOOK.path}`);
     expect(entry?.images).toEqual([picture]);
     expect(entry?.priority).toBe(0.8);

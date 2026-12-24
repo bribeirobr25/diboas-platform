@@ -62,6 +62,24 @@ const FILES: Record<(typeof LOCALES)[number], Array<[name: string, sha256: strin
     ],
   ],
 };
+/** Written by hand: the page and its texts cannot confirm each other. */
+const FACTS: Record<(typeof LOCALES)[number], [digital: string, print: string]> = {
+  en: ['PDF · 574 KB · English', 'PDF · 525 KB · English'],
+  'pt-BR': ['PDF · 512 KB · Português (Brasil)', 'PDF · 108 KB · Português (Brasil)'],
+  es: ['PDF · 564 KB · Español', 'PDF · 513 KB · Español'],
+  de: ['PDF · 133 KB · Deutsch', 'PDF · 107 KB · Deutsch'],
+};
+const expectCover = async (page: Page, locale: string) => {
+  const cover = page.locator('article img[src*="cover"]');
+  await expect(cover).toHaveAttribute(
+    'src',
+    new RegExp(encodeURIComponent(`/${locale}/cover.avif`))
+  );
+  await cover.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+};
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 /**
  * Opens a page and waits for its real content: it arrives hidden behind the loading screen, which has an h1 of its own,
@@ -115,8 +133,54 @@ for (const locale of LOCALES) {
       expect(res.headers()['content-type']).toBe('application/pdf');
       expect(res.headers()['x-robots-tag']).toBe('noindex');
       expect(res.headers()['cache-control']).toBe('public, max-age=3600');
+      expect(res.headers()['content-disposition']).toBeUndefined();
       expect(sha(await res.body())).toBe(hash);
     }
+  });
+
+  test(`should say everything a reader needs, on the right button, in ${locale}`, async ({
+    page,
+  }) => {
+    await open(page, `/${locale}${PAGE}`);
+    const w = t.workbook;
+    for (const [i, variant] of (['digital', 'print'] as const).entries()) {
+      const link = page.locator('a[download]').nth(i);
+      await expect(link).toHaveAccessibleName(w[variant].action);
+      await expect(link).toHaveAccessibleDescription(`${FACTS[locale][i]} ${w[variant].help}`);
+      await expect(link).toHaveAttribute('href', new RegExp(`/${FILES[locale][i][0]}$`));
+    }
+    for (const text of [w.about, w.badge, w.choose, w.inApp, w.free, w.personalUse, w.education])
+      await expect(page.locator('article')).toContainText(text);
+    await expect(page.locator(`article a[href="/${locale}/learn"]`)).toHaveText(
+      read(locale, 'common').navigation.landing.learn
+    );
+    await expect(page.locator(`article a[href="/${locale}/tools"]`)).toHaveText(w.back);
+    await expectCover(page, locale);
+
+    // Reached with the Tab key alone.
+    const first = page.locator('a[download]').first();
+    const focused = () => first.evaluate((el) => el === document.activeElement);
+    for (let i = 0; i < 40 && !(await focused()); i += 1) await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
+  });
+
+  test(`should show the workbook and all eleven calculators on Money Tools in ${locale}`, async ({
+    page,
+  }) => {
+    await open(page, `/${locale}/tools`);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.locator('main')).toHaveCount(1);
+    await expect(page.locator('[data-section] a')).toHaveCount(11);
+    await expect(page.locator(`article a[href="/${locale}${PAGE}"]`)).toHaveText(t.workbook.open);
+    const links = views(page, locale).getByRole('link');
+    expect(
+      await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))
+    ).toEqual([
+      [t.views.overview, `/${locale}/tools`],
+      [t.views.calculators, `/${locale}/tools?view=calculators`],
+      [t.views.materials, `/${locale}/tools?view=resources`],
+    ]);
+    await expectCover(page, locale);
   });
 
   test(`should share in the reader's language, with a picture that opens, in ${locale}`, async ({
@@ -131,10 +195,20 @@ for (const locale of LOCALES) {
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
       `https://diboas.com/${locale}${PAGE}`
     );
+    const crumbs = await page.evaluate(() =>
+      [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .flatMap((s) => JSON.parse(s.textContent ?? 'null'))
+        .filter((o) => o?.['@type'] === 'BreadcrumbList')
+        .map((o) => JSON.stringify(o.itemListElement[1]))
+    );
+    expect(crumbs).toHaveLength(1);
+    expect(crumbs[0]).toContain(`/${locale}/tools"`);
     const picture = new URL((await meta('og:image'))!).pathname;
     expect(picture).toContain(`/${locale}/`);
     const jpeg = await request.get(picture);
     expect(jpeg.headers()['content-type']).toBe('image/jpeg');
+    expect(jpeg.headers()['x-robots-tag']).toBeUndefined();
+    expect(jpeg.headers()['cache-control']).toBe('public, max-age=3600');
     const size = await page.evaluate(async (src) => {
       const img = new Image();
       img.src = src;
@@ -160,6 +234,13 @@ for (const locale of LOCALES) {
             .map((el) => `${el.tagName}.${el.className}`)
         );
         expect(cut, `${route} at ${width}`).toEqual([]);
+        const wider = await page.evaluate(() =>
+          [...document.querySelectorAll('article :is(h1, h2, h3, p, a, li)')]
+            .filter((el) => getComputedStyle(el).display !== 'inline')
+            .filter((el) => el.scrollWidth > el.clientWidth + 1)
+            .map((el) => `${el.tagName} ${el.textContent}`)
+        );
+        expect(wider, `${route} at ${width}`).toEqual([]);
         const small = await page.evaluate(() =>
           [...document.querySelectorAll('article a')]
             .filter((a) => getComputedStyle(a).display !== 'inline')
@@ -191,6 +272,7 @@ test('should show the first download button above the open cookie bar on a short
 });
 
 test('should switch the three views by link, back and forward', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 660 });
   const t = read('en', 'tools-resources');
   const current = () => views(page, 'en').locator('[aria-current="page"]');
   const workbook = page.getByRole('link', { name: t.workbook.open });
@@ -206,6 +288,8 @@ test('should switch the three views by link, back and forward', async ({ page })
   await expect(workbook).toHaveCount(0);
   await expect(calculators).toHaveCount(5);
   await expect(page.getByText('11 calculators', { exact: true })).toBeVisible();
+  // The reader stays where the views are; the page does not jump back to its top.
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
   await views(page, 'en').getByRole('link', { name: t.views.materials }).click();
   await expect(current()).toHaveText(t.views.materials);
@@ -230,11 +314,22 @@ test('should keep the old business link, and treat an unknown view as the overvi
 }) => {
   const { filterChip } = read('en', 'tools-shared').landing;
   const t = read('en', 'tools-resources');
-  for (const query of ['?for=business', '?for=business&view=resources']) {
+  for (const query of [
+    '?for=business',
+    '?for=business&view=calculators',
+    '?for=business&view=resources',
+  ]) {
     await open(page, `/en/tools${query}`);
     await expect(page.locator('[data-section]')).toHaveCount(1);
     await expect(page.locator('[data-section="business"]')).toBeVisible();
     await expect(page.getByRole('link', { name: t.workbook.open })).toHaveCount(0);
+    await expect(page.getByText('11 calculators', { exact: true })).toHaveCount(0);
+    const chips = page.getByRole('navigation', { name: filterChip.ariaLabel });
+    await expect(chips.locator('[aria-current="page"]')).toHaveText(filterChip.business);
+    await expect(chips.getByRole('link', { name: filterChip.business })).toHaveAttribute(
+      'href',
+      '/en/tools?for=business'
+    );
   }
   await page.getByRole('link', { name: filterChip.all, exact: true }).click();
   await expect(page).toHaveURL(/\/en\/tools\?view=calculators$/);
@@ -326,7 +421,10 @@ test('should find every page the files link to, because saved and printed copies
 test('should carry the links to its own language only in the page the server sends', async ({
   request,
 }) => {
+  // Nor does the index carry them in its data.
+  expect(await (await request.get('/de/tools')).text()).not.toContain('tools-resources.workbook');
   const html = await (await request.get(`/de${PAGE}`)).text();
+  expect(html).not.toContain('tools-resources.workbook'); // no catalogue in the page's data
   for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
   for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv']) expect(html).not.toContain(other);
 });

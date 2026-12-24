@@ -125,17 +125,33 @@ test('a workbook download is reported after Accept, with the file and nothing pe
   await expectPostHogStarted(page);
   await pressDownload(page);
   await expect.poll(async () => (await sentDownloads(page)).length).toBe(1);
-  expect((await sentDownloads(page))[0]).toMatchObject({
+  const [sent] = await sentDownloads(page);
+  expect(sent).toMatchObject({
     resource: 'adelaide-money-workbook',
     resource_language: 'de',
     variant: 'digital',
   });
+  // Every field, so that one added anywhere on the way is noticed.
+  expect(Object.keys(sent).sort()).toEqual([
+    'language',
+    'locale',
+    'resource',
+    'resource_language',
+    'user_agent',
+    'variant',
+    'viewport',
+  ]);
 });
 
 test('a workbook download is not reported after Decline', async ({ page }) => {
+  const toPostHog: string[] = [];
+  page.on('request', (req) => {
+    if (/posthog\.com/.test(req.url())) toPostHog.push(req.url());
+  });
   await page.goto('/en/tools/resources/adelaide-money-workbook');
   await page.getByRole('dialog').getByRole('button', { name: 'Decline cookies' }).click();
   await pressDownload(page);
   await page.waitForTimeout(500);
   expect(await sentDownloads(page)).toEqual([]);
+  expect(toPostHog).toEqual([]);
 });
