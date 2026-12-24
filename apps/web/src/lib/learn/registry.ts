@@ -52,6 +52,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'pay-yourself-first',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/goal-savings' },
+      example: { beat: 'beat3', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -70,6 +71,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'ten-percent',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -88,6 +90,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'seventy-percent',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/compound-interest' },
+      example: { beat: 'beat3', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -106,6 +109,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'clearing-debt',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      example: { beat: 'beat2', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -124,6 +128,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'putting-it-together',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      example: { beat: 'beat1', list: 'body', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 0] },
     },
@@ -141,6 +146,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'clearing-debt',
     blocks: {
       beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      example: { beat: 'beat2', list: 'intro', index: 0 },
+      ownClosingTitle: true,
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },

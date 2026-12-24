@@ -88,6 +88,12 @@
   border-radius: var(--radius-lg-extra);
 }
 
+@media (max-width: 480px) {
+  .illustrationImg {
+    height: var(--dimension-120);
+  }
+}
+
 @media (min-width: 768px) {
   .illustrationImg {
     width: 100%;

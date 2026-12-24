@@ -221,7 +221,9 @@ const FIGURE_CLAIM = [
   new RegExp(String.raw`(?:${CURRENCY})${GAP}(?:you\s+can\s+|du\s+)?${START_AFTER}\b`, 'iu'),
   new RegExp(String.raw`\b${CAP_WORD}${GAP}(?:${CURRENCY})`, 'iu'),
 ];
-const statesFigureClaim = (text: string) => FIGURE_CLAIM.some((r) => r.test(text));
+// Read as the visitor reads it: bold marks inside a phrase must not hide it (docs #413).
+const plain = (text: string) => text.replaceAll('**', '');
+const statesFigureClaim = (text: string) => FIGURE_CLAIM.some((r) => r.test(plain(text)));
 
 /** Figures that are examples, rules or limits of other products — named BY KEY with a reason. */
 const FIGURE_ALLOW: ReadonlySet<string> = new Set([
@@ -293,7 +295,9 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
       catalogue('pt-BR' as Locale, 'learn-pay-yourself-first'),
       'beat2.intro.0'
     ) as string;
-    expect(createHash('sha256').update(text).digest('hex').slice(0, 16)).toBe('7a89e2998fa2683a');
+    expect(createHash('sha256').update(plain(text)).digest('hex').slice(0, 16)).toBe(
+      '7a89e2998fa2683a'
+    );
   });
 
   it('should keep every named example a real example (no stale allow entry)', () => {
@@ -310,6 +314,7 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
     'Starte mit nur 5 €.',
     'Empieza con solo 5 €.',
     'Comece com apenas R$10.',
+    'Comece com **apenas R$10**.',
     'Começando com R$10.',
     'The minimum is $10',
     'Mindesteinzahlung 10 €',

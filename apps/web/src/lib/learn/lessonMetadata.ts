@@ -114,7 +114,9 @@ export async function generateLessonMetadata(
     ogType: `learn-${lesson.slug}` as OGPageType,
     fallbackTitle: seoConfig?.title ?? 'Real Talk',
     fallbackDescription: seoConfig?.description ?? '',
-    seo,
+    // `seo.title` says what people search for; a shared link keeps the talk's own title, the one on
+    // its picture (docs #413).
+    seo: { ...seo, ogTitle: messages?.lesson?.h1 ?? seo.title },
   });
 }
 

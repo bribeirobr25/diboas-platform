@@ -252,6 +252,18 @@
   background: var(--color-teal-700);
 }
 
+/* The line itself, as drawn in the chart (Talk 1). */
+.legendLine {
+  width: var(--spacing-3xl);
+  height: var(--spacing-sm);
+}
+
+@media (forced-colors: active) {
+  .legendLine line {
+    stroke: CanvasText;
+  }
+}
+
 .legendLabel {
   color: var(--color-slate-700);
 }

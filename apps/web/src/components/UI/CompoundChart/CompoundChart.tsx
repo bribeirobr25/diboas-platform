@@ -12,6 +12,12 @@ import { compoundXTicks, compoundYTicks } from '@/lib/compound-interest/chartAxi
 import type { SupportedLocale } from '@diboas/i18n/config';
 import styles from './CompoundChart.module.css';
 
+/** How one line is drawn. `dash` is in viewBox units; none = a solid line. */
+export interface ChartLineStyle {
+  stroke: string;
+  dash?: string;
+}
+
 interface CompoundChartProps {
   series: ScenarioSeries[];
   highlightedScenario: SeriesKey;
@@ -25,6 +31,11 @@ interface CompoundChartProps {
     total: string;
   };
   scenarioLabels: Readonly<Record<SeriesKey, string>>;
+  /**
+   * Own colours and patterns per line, for a chart that must be readable without colour (Talk 1,
+   * docs #413). The lines then stand at once: the draw-on movement animates the same dash property.
+   */
+  lineStyles?: Readonly<Record<SeriesKey, ChartLineStyle>>;
   className?: string;
 }
 
@@ -59,6 +70,7 @@ export function CompoundChart({
   ariaLabel,
   tableLabels,
   scenarioLabels,
+  lineStyles,
   className,
 }: CompoundChartProps) {
   const tableId = useId();
@@ -142,16 +154,25 @@ export function CompoundChart({
         {/* Polylines (scenarios) */}
         {series.map((s) => {
           const isHighlighted = s.scenario === highlightedScenario;
+          const line = lineStyles?.[s.scenario];
           return (
             <path
               key={s.scenario}
               d={buildPath(s)}
               fill="none"
-              stroke={STROKE_TOKEN[s.scenario]}
+              stroke={line?.stroke ?? STROKE_TOKEN[s.scenario]}
               strokeWidth={isHighlighted ? STROKE_WIDTH_HIGHLIGHTED : STROKE_WIDTH_DEFAULT}
-              strokeLinecap="round"
+              strokeLinecap={line ? 'butt' : 'round'}
               strokeLinejoin="round"
-              className={reducedMotion ? styles.pathStatic : styles.pathAnimated}
+              className={
+                line
+                  ? styles.pathPatterned
+                  : reducedMotion
+                    ? styles.pathStatic
+                    : styles.pathAnimated
+              }
+              // Inline, so no class can reset the pattern (`.pathStatic` sets `none`).
+              style={line ? { strokeDasharray: line.dash ?? 'none' } : undefined}
               data-scenario={s.scenario}
               data-highlighted={isHighlighted ? 'true' : 'false'}
             />

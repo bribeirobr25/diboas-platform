@@ -123,7 +123,8 @@
       "practiceNote": "Practice uses fictitious credits, not real money.",
       "quizNote": "Your answers are for learning, not an assessment of your finances.",
       "explore": "Keep exploring",
-      "disclosure": "I run diBoaS, so check the math yourself. I'm not going to tell you what to do."
+      "disclosure": "I run diBoaS, so check the math yourself. I'm not going to tell you what to do.",
+      "exampleCaption": "Worked example"
     },
     "sourceLabels": {
       "s1": "How compound interest works",
@@ -143,7 +144,11 @@
       "conservativeTooltip": "Constant illustrative rate; not a promise or a measure of risk.",
       "historicalTooltip": "Constant illustrative rate; not the historical path of an asset.",
       "optimisticTooltip": "Constant illustrative rate; not a prediction or upper limit.",
-      "referenceNote": "The calculator uses the currency of the selected language. It does not retrieve the rate or currency of your own account."
+      "referenceNote": "The calculator uses the currency of the selected language. It does not retrieve the rate or currency of your own account.",
+      "outputConservative": "Example A ({scenarioConservative})",
+      "outputHistorical": "Example B ({scenarioHistorical})",
+      "outputOptimistic": "Example C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Calculator assumptions last updated:"
     }
   },
   "stories": {

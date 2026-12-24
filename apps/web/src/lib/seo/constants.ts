@@ -236,9 +236,9 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/compound-interest': {
-    title: 'How money can grow',
+    title: 'How compound interest works, with an example',
     description:
-      'How can interest earn interest? See the difference between money contributed and money generated.',
+      'What happens when interest earns interest? A plain example with $1,000, and a calculator to try your own numbers. Illustrative rates, not a forecast.',
     keywords: [
       'compound interest',
       'interest on interest',
@@ -247,29 +247,33 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/money-objective': {
-    title: 'What is this money for?',
-    description: 'A name, an amount and a date can make a goal easier to picture.',
+    title: 'Saving for a goal: how much would it take a month?',
+    description:
+      'A name, an amount and a date make a goal easier to picture. One example: a $600 trip, $200 already saved, and how much the rest would be per month.',
     keywords: ['savings goal', 'naming your money', 'goal planning', 'learn saving'],
   },
   'learn/pay-yourself-first': {
-    title: 'Making space for a goal',
-    description: 'When can money be put aside without forgetting essential bills?',
+    title: 'What does “pay yourself first” mean?',
+    description:
+      'Where the expression helps and where it does not: essential bills come first, and in some months there is nothing left to put aside. With a simple example.',
     keywords: ['pay yourself first meaning', 'saving and bills', 'when to save', 'learn saving'],
   },
   'learn/ten-percent': {
-    title: 'What does 10% mean?',
-    description: "A tenth is an example, not a rule. Let's work out what a percentage means.",
+    title: 'Saving 10%: what does it mean in practice?',
+    description:
+      'One well-known source of the idea of saving a tenth, what 10% is in real amounts, and why it is an example and not a rule that everyone must follow.',
     keywords: ['save 10%', 'what is a percentage', 'how much to save', 'learn saving'],
   },
   'learn/seventy-percent': {
-    title: 'When income and expenses meet',
+    title: 'Income and expenses: understanding your budget',
     description:
-      'See why the gap between income and spending matters, and why 70% is just an example.',
+      'What is left when required expenses are paid, and what happens when they rise? Two small calculations, and why 70% is an example and not a limit.',
     keywords: ['income and expenses', 'spending gap', 'budget basics', 'learn budgeting'],
   },
   'learn/clearing-debt': {
-    title: 'When interest is a cost',
-    description: 'What does paying interest on a debt mean, and what can change the amount owed?',
+    title: 'How interest affects the cost of debt',
+    description:
+      'How interest makes a debt grow, shown with $100 at a fixed 25% a year, and why interest you avoid is a lower cost and not a return.',
     keywords: [
       'interest on debt',
       'credit card interest',
@@ -278,9 +282,9 @@ export const PAGE_SEO_CONFIG = {
     ],
   },
   'learn/putting-it-together': {
-    title: 'Putting the pieces together',
+    title: 'Money basics: savings, goals and debt',
     description:
-      'Six ideas, one everyday picture. Explore what each one does without a single prescribed plan.',
+      'Six ideas about money and one made-up month: $1,000 comes in, $850 is needed, then a $150 bill arrives. There is no single right way to split it.',
     keywords: [
       'money basics',
       'personal finance basics',

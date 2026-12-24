@@ -3,6 +3,26 @@
   flex-direction: column;
 }
 
+/* The talk sets its own vertical rhythm (docs #413): the shared section padding, above and below
+   every part, left 128px between two of them on a desktop. Two classes, so this holds whatever
+   order the stylesheets load in. Only the vertical padding: the sides stay the section's. */
+.lesson .part {
+  padding-top: var(--spacing-3xl);
+  padding-bottom: 0;
+}
+
+/* With the quiz's own top margin: 48px before it. */
+.lesson .part:last-child {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-5xl);
+}
+
+@media (min-width: 768px) {
+  .lesson .part {
+    padding-top: var(--spacing-4xl);
+  }
+}
+
 .beat {
   display: flex;
   flex-direction: column;
@@ -48,6 +68,24 @@
 
 .beatBody em {
   font-style: italic;
+}
+
+/* The worked example: a quiet frame around the paragraph that already says it. */
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-slate-300);
+  border-radius: var(--radius-lg-extra);
+}
+
+.exampleCaption {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-600);
+  margin: 0;
 }
 
 .habitsLine {
@@ -130,20 +168,35 @@
 
 /* P-3 (talk-page polish): two-slot spine navigation below the CTA group. */
 .talkNav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-md);
-  flex-wrap: wrap;
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-slate-200);
 }
 
+.talkNavNext {
+  justify-content: space-between;
+}
+
+/* Two equal halves; without a previous talk the next one keeps its side. */
+@media (min-width: 768px) {
+  .talkNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .talkNavNext {
+    grid-column: 2;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
 .talkNavLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--spacing-2xs);
+  min-height: var(--spacing-5xl);
+  gap: var(--spacing-xs);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-slate-300);

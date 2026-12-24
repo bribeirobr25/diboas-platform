@@ -156,7 +156,10 @@ export function CalculatorDefault({
 
   const disclaimer = intl.formatMessage({ id: 'common.disclaimers.educationalProjection' });
   const lastUpdatedLabel = intl.formatMessage({
-    id: 'learn-compound-interest.lesson.lastUpdated.label',
+    id:
+      engine === 'lesson'
+        ? 'learn.redesign.lessonCalculator.lastUpdatedLabel'
+        : 'learn-compound-interest.lesson.lastUpdated.label',
   });
   const lastUpdatedDate = intl.formatMessage({
     id: 'learn-compound-interest.lesson.lastUpdated.date',

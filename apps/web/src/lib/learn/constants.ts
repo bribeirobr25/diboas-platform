@@ -22,6 +22,9 @@
  *   quiz, sources and ending, so in most talks it can now reach 50% on a phone. Expect a step up
  *   from that date; it is not a change in reading. Talk 1's `beat3` holds the calculator and is
  *   still too tall to count on a phone.
+ * - LESSON_COMPLETED keeps its definition (>=50% of the end-of-content button group visible). Since
+ *   docs #413 (2026-12-24) the optional Practice link stands below that group, so the group is
+ *   shorter and the event can fire slightly earlier in the scroll.
  * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
  */
 

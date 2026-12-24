@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Poniendo las piezas juntas",
-    "description": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
+    "title": "Finanzas personales: ahorro, objetivos y deudas",
+    "description": "Seis ideas sobre el dinero y un mes inventado: entran 1.000 €, 850 € ya tienen destino y surge un gasto de 150 €. No hay un único reparto correcto."
   },
   "lesson": {
-    "h1": "Poniendo las piezas juntas",
+    "h1": "Unimos las piezas",
     "readTime": "~5 min de lectura"
   },
   "beat1": {
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "Un ejemplo, muchas formas de verlo",
     "intro": [
-      "Imagina un hogar que recibe 1.000 €, con 850 € de gastos esenciales y pagos obligatorios. Quedan 150 € en este mes inventado. Si surge un gasto imprevisto de 150 €, no queda nada. En otro mes los gastos pueden ser otros.",
+      "Imagina un hogar que recibe 1.000 €, con 850 € de gastos esenciales y pagos obligatorios. **Quedan 150 €** en este mes inventado. Si surge un gasto imprevisto de 150 €, **no queda nada**. En otro mes los gastos pueden ser otros.",
       "Un objetivo con nombre, una reserva y una deuda son finalidades diferentes. Se pueden entender las cifras con un sobre, un cuaderno, una calculadora o sin nada de eso. No hay un único reparto correcto para todo el mundo.",
       "Estas conversaciones están inspiradas en Adelaide y el cuidado con el que apartaba dinero. Unen ese cuidado con aprender cómo funciona el dinero, sin afirmar que todo el mundo pueda ahorrar de la misma manera."
     ]
@@ -35,12 +35,13 @@
       "Puedes volver a cualquier conversación cuando te resulte útil. La idea es entender, no tomar una decisión concreta hoy."
     ],
     "cta": {
-      "primary": "Volver a Dinero con Función",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
       "toolsHub": "Explorar todas las herramientas"
-    }
+    },
+    "closingTitle": "¿Qué quieres explorar ahora?"
   },
   "quiz": {
     "q1": {

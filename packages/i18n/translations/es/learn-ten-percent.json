@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "¿Qué significa el 10%?",
-    "description": "Una décima parte es un ejemplo, no una regla. Entendamos el porcentaje."
+    "title": "Ahorrar el 10%: ¿qué significa en la práctica?",
+    "description": "Una fuente conocida de la idea de guardar una décima parte, cuánto es el 10% en cifras y por qué es un ejemplo, no una regla para todo el mundo."
   },
   "lesson": {
     "h1": "¿Qué significa el 10%?",
@@ -26,7 +26,7 @@
     "title": "Cómo se suman las cantidades repetidas",
     "intro": [
       "Imagina a una persona a la que le sobra lo suficiente para apartar 300 € al mes.",
-      "A un tipo ilustrativo constante del {scenarioConservative} durante doce años, las aportaciones de 300 € al mes podrían alcanzar aproximadamente {scenarioMonthlyResult}. Es una estimación hipotética redondeada, no dinero que nadie esté obligado a pagar. Las aportaciones suman 43.200 €. La diferencia es el rendimiento calculado en el modelo, no una ganancia garantizada. El ejemplo no incluye gastos, impuestos, inflación ni cambio de divisa.",
+      "A un tipo ilustrativo constante del {scenarioConservative} durante doce años, las aportaciones de 300 € al mes podrían alcanzar **aproximadamente {scenarioMonthlyResult}**. **Las aportaciones suman 43.200 €.** La diferencia es el rendimiento calculado en el modelo; el total aproximado no está garantizado. El ejemplo no incluye gastos, impuestos, inflación ni cambio de divisa.",
       "La calculadora por separado explica sus propios supuestos sobre divisas. Usa números inventados o los que tengan sentido para el ejemplo que quieras explorar."
     ],
     "toolTagline": "Un porcentaje describe una cantidad, no es una promesa.",
@@ -36,7 +36,7 @@
       "Cuánto se puede ahorrar depende de lo que quede disponible. En la siguiente conversación veremos la diferencia entre ingresos y gastos."
     ],
     "cta": {
-      "primary": "Volver a la calculadora",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

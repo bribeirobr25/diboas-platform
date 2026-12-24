@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Juntando as peças",
-    "description": "Seis ideias, uma situação do dia a dia. Explore cada uma sem uma receita única."
+    "title": "Educação financeira: poupança, metas e dívidas",
+    "description": "Seis ideias sobre dinheiro e um mês inventado: entram R$ 1.000, R$ 850 já têm destino e surge um gasto de R$ 150. Não existe uma divisão certa para todos."
   },
   "lesson": {
     "h1": "Juntando as peças",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "Um exemplo, muitos jeitos de olhar",
     "intro": [
-      "Imagina uma família que recebe R$ 1.000, com R$ 850 de gastos essenciais e pagamentos obrigatórios. Sobram R$ 150 nesse mês inventado. Se aparecer um gasto inesperado de R$ 150, não sobra nada. Em outro mês, os custos podem ser diferentes.",
+      "Imagina uma família que recebe R$ 1.000, com R$ 850 de gastos essenciais e pagamentos obrigatórios. **Sobram R$ 150** nesse mês inventado. Se aparecer um gasto inesperado de R$ 150, **não sobra nada**. Em outro mês, os custos podem ser diferentes.",
       "Uma meta com nome, uma reserva e uma dívida são finalidades diferentes. Dá pra entender os números com um envelope, um caderno, uma calculadora ou sem nada disso. Não existe divisão única certa para todo mundo.",
       "Essas conversas foram inspiradas na Adelaide, no cuidado que ela tinha de guardar dinheiro. Juntam esse cuidado com o aprendizado de como o dinheiro funciona, sem dizer que todo mundo consegue guardar do mesmo jeito."
     ]
@@ -35,12 +35,13 @@
       "Você pode voltar a qualquer papo quando ele fizer sentido pra você. A ideia é entender, não tomar uma decisão específica hoje."
     ],
     "cta": {
-      "primary": "Voltar ao Dinheiro com Função",
+      "primary": "Voltar à seção da ferramenta",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",
       "toolsHub": "Explorar todas as ferramentas"
-    }
+    },
+    "closingTitle": "O que você quer explorar agora?"
   },
   "quiz": {
     "q1": {

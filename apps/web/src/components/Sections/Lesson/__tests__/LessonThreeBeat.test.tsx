@@ -8,10 +8,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { analyticsService } from '@/lib/analytics';
 import { LESSONS, LESSON_SOURCES } from '@/lib/learn';
 
+const { stub } = vi.hoisted(() => ({ stub: { messages: {} as Record<string, string> } }));
 vi.mock('@diboas/i18n/client', () => ({
   useTranslation: () => ({
     locale: 'en',
-    messages: {},
+    messages: stub.messages,
     formatMessage: ({ id }: { id: string }) => id,
   }),
 }));
@@ -70,8 +71,17 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     const beat3 = container.querySelector('#beat3') as Element;
     const quiz = container.querySelector('fieldset') as Element;
     const sources = screen.getByText('learn.redesign.reading.sources');
-    const explore = screen.getByText('learn.redesign.reading.explore');
-    const order = [beat3, quiz, sources, explore];
+    const explore = screen.getByText(
+      lesson.id === 'putting-it-together'
+        ? 'learn-putting-it-together.beat3.closingTitle'
+        : 'learn.redesign.reading.explore'
+    );
+    const button = screen.getByText(`${lesson.namespace}.beat3.cta.primary`);
+    const nav = container.querySelector('nav[aria-label="learn.talkNav.label"]') as Element;
+    const practice = screen.getByText('learn.redesign.reading.practice');
+    const back = screen.getAllByText('learn.redesign.reading.back')[1];
+    // The optional Practice link is the last thing (docs #413).
+    const order = [beat3, quiz, sources, explore, button, nav, back, practice];
     for (const el of order.slice(1)) expect(beat3.contains(el)).toBe(false);
     for (let i = 1; i < order.length; i += 1)
       expect(
@@ -102,6 +112,51 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
     const link = screen.getByText('learn.redesign.reading.practice');
     expect(link.nextElementSibling?.textContent).toBe('learn.redesign.reading.practiceNote');
+  });
+
+  it('should frame only the paragraph the registry names as the worked example', () => {
+    // Five paragraphs in every list, so a wrong list or index shows.
+    stub.messages = Object.fromEntries(
+      ['beat1.body', 'beat2.intro', 'beat2.outro', 'beat3.intro', 'beat3.wrap'].flatMap((list) =>
+        [0, 1, 2, 3, 4].map((i) => [`${lesson.namespace}.${list}.${i}`, 'x'])
+      )
+    );
+    const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    stub.messages = {};
+    const { example } = lesson.blocks;
+    const frames = [...container.querySelectorAll('[data-lesson-example]')];
+    expect(frames.map((f) => [...f.querySelectorAll('p')].map((p) => p.textContent))).toEqual(
+      example
+        ? [
+            [
+              'learn.redesign.reading.exampleCaption',
+              `${lesson.namespace}.${example.beat}.${example.list}.${example.index}`,
+            ],
+          ]
+        : []
+    );
+    if (example) expect(frames[0].closest(`#${example.beat}`)).not.toBeNull();
+  });
+
+  it('should watch the block with the end button, after the quiz and sources, for "finished"', () => {
+    const watched: Element[] = [];
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe(el: Element) {
+          watched.push(el);
+        }
+        disconnect() {}
+        unobserve() {}
+      }
+    );
+    render(<LessonThreeBeat lesson={lesson} />);
+    const button = screen.getByText(`${lesson.namespace}.beat3.cta.primary`).closest('a');
+    // The link watches itself for prefetching; the page watches the block around it.
+    const group = watched.filter((el) => el !== button && el.contains(button));
+    expect(group).toHaveLength(1);
+    expect(group[0].querySelector('fieldset')).toBeNull();
+    expect(group[0].contains(screen.getByText('learn.redesign.reading.practice'))).toBe(false);
   });
 
   it('should give only the last talk the link to every tool', () => {

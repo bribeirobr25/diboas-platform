@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Platz für ein Ziel schaffen",
-    "description": "Wann lässt sich etwas zurücklegen, ohne wichtige Rechnungen zu vergessen?"
+    "title": "Was bedeutet „Zahl dich zuerst“?",
+    "description": "Wann die Redewendung hilft und wann nicht: Notwendige Ausgaben kommen zuerst, und in manchen Monaten bleibt nichts übrig. Mit einem einfachen Beispiel."
   },
   "lesson": {
     "h1": "Platz für ein Ziel schaffen",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "Die Reihenfolge kann einen Unterschied machen",
     "intro": [
-      "Stell dir vor, es kommen 1.000 € herein, und notwendige Ausgaben und Pflichtzahlungen ergeben 900 €. In diesem Beispiel bleiben 100 €. Jemand könnte von diesem geplanten Überschuss früh 30 € beiseitelegen und die übrigen 70 € für andere Zwecke verfügbar halten.",
+      "Stell dir vor, es kommen 1.000 € herein, und notwendige Ausgaben und Pflichtzahlungen ergeben 900 €. In diesem Beispiel **bleiben 100 €**. Jemand könnte von diesem geplanten Überschuss früh **30 € beiseitelegen** und die **übrigen 70 €** für andere Zwecke verfügbar halten.",
       "Wenn eine unerwartete Rechnung den Überschuss aufbraucht, ändert sich der Plan. Bei unregelmäßigem Einkommen können Zeitpunkt und Betrag von Monat zu Monat wechseln. Wenn das Nötigste alles aufbraucht, können null Euro eine vernünftige Zahl sein."
     ]
   },
@@ -34,7 +34,7 @@
       "Wir haben über den Zeitpunkt gesprochen, nicht darüber, vor dem Bezahlen von Rechnungen zu sparen. Im nächsten Gespräch geht es darum, was ein Prozentsatz beschreibt."
     ],
     "cta": {
-      "primary": "Zurück zu „Geld mit Aufgabe“",
+      "primary": "Zurück zum Abschnitt mit dem Rechner",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

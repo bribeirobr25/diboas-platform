@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Pra que serve esse dinheiro?",
-    "description": "Um nome, um valor e uma data ajudam a visualizar uma meta."
+    "title": "Guardar dinheiro para uma meta: quanto seria por mês?",
+    "description": "Um nome, um valor e uma data ajudam a visualizar uma meta. Um exemplo: uma viagem de R$ 600, R$ 200 já guardados e quanto o resto daria por mês."
   },
   "lesson": {
     "h1": "Pra que serve esse dinheiro?",
@@ -24,7 +24,7 @@
   "beat3": {
     "title": "Vamos imaginar uma meta?",
     "intro": [
-      "Se uma viagem custa R$ 600 e você já tem R$ 200, faltam R$ 400. Em quatro meses, seriam R$ 100 por mês, supondo que o preço não mude e não haja juros.",
+      "Se uma viagem custa R$ 600 e você já tem R$ 200, **faltam R$ 400**. Em quatro meses, seriam **R$ 100 por mês**, supondo que o preço não mude e não haja juros.",
       "A ferramenta de metas separada permite explorar valores de aporte e prazos e comparar cenários ilustrativos. Nada está sendo movimentado ou prometido. Os cenários podem incluir hipóteses cambiais; o exemplo acima é só uma conta de subtração e divisão."
     ],
     "toolTagline": "Sua meta, seus números.",
@@ -34,7 +34,7 @@
       "Dar um nome ajuda a enxergar o que importa, mas não financia a meta por si só. No próximo papo, vamos falar de quando separar o dinheiro."
     ],
     "cta": {
-      "primary": "Voltar à poupança por metas",
+      "primary": "Voltar à seção da ferramenta",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

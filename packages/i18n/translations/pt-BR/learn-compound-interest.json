@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Como o dinheiro pode crescer",
-    "description": "Como os juros rendem juros? Veja a diferença entre o dinheiro guardado e o rendimento."
+    "title": "Como funcionam os juros compostos, com exemplo",
+    "description": "O que acontece quando os juros rendem juros? Um exemplo simples com R$ 1.000 e uma calculadora para testar outros números. Taxas ilustrativas, não uma previsão."
   },
   "lesson": {
     "h1": "Como o dinheiro pode crescer",
@@ -25,7 +25,7 @@
     "intro": [
       "Tem gastos que fazem a vida boa. Outros passam despercebidos. Não é preciso abrir mão de nada para entender a conta."
     ],
-    "habitsLine": "Pensa num cafezinho, numa comida por aplicativo ou numa assinatura.",
+    "habitsLine": "Pense num cafezinho, numa comida por aplicativo ou numa assinatura.",
     "vignettesIntro": "Aqui estão três custos anuais inventados. Se o mesmo valor fosse separado em aportes mensais iguais por 12 anos, a uma taxa ilustrativa constante de {scenarioConservative}, o modelo daria estas estimativas.",
     "vignettes": [
       {
@@ -103,7 +103,7 @@
     "tableHeaderRate": "Taxa anual",
     "tableHeaderTotal": "Após {years, plural, one {# ano} other {# anos}}",
     "loadingState": "Calculando…",
-    "calibrationNote": "Os cenários chamados conservador ({scenarioConservative}), histórico ({scenarioHistorical}) e otimista ({scenarioOptimistic}) usam taxas ilustrativas constantes. Os nomes não indicam garantias, trajetórias passadas reais nem probabilidades de resultado. A referência bancária é uma estimativa da região associada ao idioma, não a taxa da sua própria conta. O modelo da aula não inclui inflação, câmbio, custos ou impostos."
+    "calibrationNote": "Os três exemplos usam taxas anuais constantes: {scenarioConservative}, {scenarioHistorical} e {scenarioOptimistic}. Não representam garantias, trajetórias passadas reais nem probabilidades de resultado. A referência bancária é uma estimativa da região associada ao idioma, não a taxa da sua própria conta. O modelo da aula não inclui inflação, câmbio, custos ou impostos."
   },
   "quiz": {
     "q1": {

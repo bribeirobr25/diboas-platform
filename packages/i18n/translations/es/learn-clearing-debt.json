@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Cuando los intereses son un coste",
-    "description": "¿Qué significa pagar intereses de una deuda y qué puede cambiar lo que debemos?"
+    "title": "Cómo afectan los intereses al coste de las deudas",
+    "description": "Cómo los intereses hacen crecer una deuda, con un ejemplo de 100 € al 25% fijo anual, y por qué evitarlos es un coste menor y no una rentabilidad."
   },
   "lesson": {
     "h1": "Cuando los intereses son un coste",
@@ -11,11 +11,11 @@
     "title": "Los intereses funcionan en los dos sentidos",
     "body": [
       "¿Recuerdas los intereses que se acumulan en una cuenta? En una deuda, los intereses son el precio del dinero prestado. Según el contrato, se pueden sumar los intereses impagados al saldo y cobrar más intereses sobre ellos.",
-      "Pongamos un ejemplo simplificado: una deuda de 100 € a un tipo anual fijo del 25%, con un cargo de intereses al cabo de un año completo y sin pagos ni gastos, acumularía 25 € de intereses y llegaría a 125 €. Si se devolvieran los 100 € antes de que se generase ningún interés, bajo esas mismas condiciones hipotéticas, no se deberían esos 25 €."
+      "Pongamos un ejemplo simplificado: una deuda de 100 € a un tipo anual fijo del 25%, con un cargo de intereses al cabo de un año completo y sin pagos ni gastos, acumularía 25 € de intereses y **llegaría a 125 €**. Si se devolvieran los 100 € antes de que se generase ningún interés, bajo esas mismas condiciones hipotéticas, **no se deberían esos 25 €**."
     ]
   },
   "beat2": {
-    "title": "Evitar un coste no es obtener una rentabilidad",
+    "title": "Evitar intereses no es obtener rentabilidad",
     "intro": [
       "Las deudas reales pueden tener tipos variables, cargos periódicos, pagos mínimos, gastos y condiciones de amortización anticipada. Los intereses que se evitan dependen del momento, el saldo y el contrato. No son un rendimiento garantizado del 25% ni convierten cualquier decisión de amortizar deuda en una decisión sin riesgo.",
       "No todas las deudas tienen las mismas condiciones. Importan la disponibilidad para gastos esenciales, los plazos, las consecuencias de retrasarse y el contrato. Un tipo más bajo por sí solo no demuestra que una deuda sea asequible. El ejemplo clásico del 20% es solo una cifra, no una obligación."
@@ -27,14 +27,14 @@
       "Dinero con Función permite explorar gastos esenciales estimados y el dinero que queda. No es una calculadora para liquidar deudas ni dice cuál pagar o a qué velocidad. Los pagos obligatorios forman parte del presupuesto real.",
       "diBoaS no presta dinero. El ejemplo no es una oferta de tarjeta ni de préstamo. Las condiciones y normas varían según el lugar."
     ],
-    "toolTagline": "El interés que no pagas es un coste evitado.",
+    "toolTagline": "Pagar menos intereses reduce un coste; no genera una rentabilidad de inversión.",
     "afterTool": "¿El contrato explica cuándo se cobran los intereses?",
     "toolDeepLink": "Explorar el presupuesto: <link>Abrir Dinero con Función</link>",
     "wrap": [
       "Si un pago está atrasado o no resulta asequible, un servicio local fiable de orientación sobre deudas puede ayudar a entender las opciones. Después reuniremos las seis ideas."
     ],
     "cta": {
-      "primary": "Volver a Dinero con Función",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

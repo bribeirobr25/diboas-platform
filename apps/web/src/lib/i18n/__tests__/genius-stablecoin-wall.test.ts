@@ -1090,10 +1090,12 @@ describe('GENIUS-COMBO-1 — strings rendered together carry no earn/stablecoin 
         file: 'CompoundInterestCalculator/variants/CalculatorDefault/CalculatorOutputs.tsx',
         uses: [
           `learn-compound-interest.calculator.output${cap(s)}`,
+          `learn.redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared.scenarios.${s}Tooltip`,
         ],
         ids: [
           `learn-compound-interest:calculator.output${cap(s)}`,
+          `learn:redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared:scenarios.${s}Tooltip`,
         ],
       },

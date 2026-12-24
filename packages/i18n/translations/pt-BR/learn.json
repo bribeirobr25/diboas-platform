@@ -123,7 +123,8 @@
       "practiceNote": "O Modo Prática usa créditos fictícios, não dinheiro real.",
       "quizNote": "As respostas servem para aprender, não para avaliar suas finanças.",
       "explore": "Continue explorando",
-      "disclosure": "Eu toco a diBoaS, então confere a conta você mesmo. Eu não vou te dizer o que fazer."
+      "disclosure": "Eu toco a diBoaS, então confere a conta você mesmo. Eu não vou te dizer o que fazer.",
+      "exampleCaption": "Exemplo com números fictícios"
     },
     "sourceLabels": {
       "s1": "Como funcionam os juros compostos",
@@ -143,7 +144,11 @@
       "conservativeTooltip": "Taxa ilustrativa constante; não é promessa nem medida de risco.",
       "historicalTooltip": "Taxa ilustrativa constante; não reproduz o histórico de um ativo.",
       "optimisticTooltip": "Taxa ilustrativa constante; não é previsão nem limite máximo do rendimento.",
-      "referenceNote": "A moeda da calculadora segue o idioma escolhido. Ela não consulta a taxa nem a moeda da sua própria conta."
+      "referenceNote": "A moeda da calculadora segue o idioma escolhido. Ela não consulta a taxa nem a moeda da sua própria conta.",
+      "outputConservative": "Exemplo A ({scenarioConservative})",
+      "outputHistorical": "Exemplo B ({scenarioHistorical})",
+      "outputOptimistic": "Exemplo C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Última atualização das premissas da calculadora:"
     }
   },
   "stories": {

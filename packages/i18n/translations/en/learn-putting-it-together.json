@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Putting the pieces together",
-    "description": "Six ideas, one everyday picture. Explore what each one does without a single prescribed plan."
+    "title": "Money basics: savings, goals and debt",
+    "description": "Six ideas about money and one made-up month: $1,000 comes in, $850 is needed, then a $150 bill arrives. There is no single right way to split it."
   },
   "lesson": {
     "h1": "Putting the pieces together",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "One example, many ways to think",
     "intro": [
-      "Imagine a household receiving $1,000, with $850 in essentials and required payments. That leaves $150 in this simple month. If an unexpected cost of $150 arrives, there is no surplus. In another month the costs might be different.",
+      "Imagine a household receiving $1,000, with $850 in essentials and required payments. That **leaves $150** in this simple month. If an unexpected cost of $150 arrives, **there is no surplus**. In another month the costs might be different.",
       "A named goal, a reserve and a debt are different purposes. A person might use an envelope, a notebook, a calculator or nothing at all to understand the numbers. There is no single correct split for everybody.",
       "These conversations are inspired by Adelaide and the care she took putting money aside. They connect that care with learning how money works, without claiming everyone can save in the same way."
     ]
@@ -35,12 +35,13 @@
       "You can revisit any conversation when it matters to you. Understanding is the aim, not making a particular decision today."
     ],
     "cta": {
-      "primary": "Back to Money Jobs",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",
       "toolsHub": "Explore all money tools"
-    }
+    },
+    "closingTitle": "What would you like to explore now?"
   },
   "quiz": {
     "q1": {

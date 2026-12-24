@@ -3,6 +3,7 @@ export type {
   LessonStatus,
   LessonMetadata,
   LessonBlocks,
+  LessonExample,
   LessonGroup,
   VideoSourceConfig,
 } from './types';

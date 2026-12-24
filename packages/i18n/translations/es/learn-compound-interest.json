@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Cómo puede crecer el dinero",
-    "description": "¿Cómo generan intereses los intereses? Distingamos el dinero ahorrado del rendimiento."
+    "title": "Cómo funciona el interés compuesto, con un ejemplo",
+    "description": "¿Qué pasa cuando los intereses generan intereses? Un ejemplo sencillo con 1.000 € y una calculadora para probar otras cifras. Tipos ilustrativos, no una previsión."
   },
   "lesson": {
     "h1": "Cómo puede crecer el dinero",
@@ -103,7 +103,7 @@
     "tableHeaderRate": "Tipo anual",
     "tableHeaderTotal": "Después de {years, plural, one {# año} other {# años}}",
     "loadingState": "Calculando…",
-    "calibrationNote": "Los escenarios denominados conservador ({scenarioConservative}), histórico ({scenarioHistorical}) y optimista ({scenarioOptimistic}) usan tipos ilustrativos constantes. Los nombres no indican garantías, trayectorias históricas reales ni probabilidades de resultados. La referencia bancaria es una estimación vinculada al idioma, no el tipo de tu propia cuenta. El modelo de la lección excluye inflación, cambio de divisa, gastos e impuestos."
+    "calibrationNote": "Los tres ejemplos usan tipos anuales constantes: {scenarioConservative}, {scenarioHistorical} y {scenarioOptimistic}. No representan garantías, trayectorias históricas reales ni probabilidades de resultados. La referencia bancaria es una estimación vinculada al idioma, no el tipo de tu propia cuenta. El modelo de la lección excluye inflación, cambio de divisa, gastos e impuestos."
   },
   "quiz": {
     "q1": {

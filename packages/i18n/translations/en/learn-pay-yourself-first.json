@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Making space for a goal",
-    "description": "When can money be put aside without forgetting essential bills?"
+    "title": "What does “pay yourself first” mean?",
+    "description": "Where the expression helps and where it does not: essential bills come first, and in some months there is nothing left to put aside. With a simple example."
   },
   "lesson": {
     "h1": "Making space for a goal",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "The order can make a difference",
     "intro": [
-      "Imagine $1,000 comes in and essential expenses and required payments total $900. There is $100 left in this simplified example. Someone might set aside $30 of that planned surplus early and keep $70 available for other purposes.",
+      "Imagine $1,000 comes in and essential expenses and required payments total $900. There is **$100 left** in this simplified example. Someone might set aside **$30 of that planned surplus** early and keep **$70 available** for other purposes.",
       "If an unexpected bill takes the surplus, the plan changes. For an irregular income, the right time or amount may be different each month. Zero can be a reasonable amount when essentials take everything."
     ]
   },
@@ -34,7 +34,7 @@
       "We've looked at timing, not told anyone to save before paying bills. In the next conversation, we look at how percentages describe a possible amount."
     ],
     "cta": {
-      "primary": "Back to Money Jobs",
+      "primary": "Back to the tool section",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",

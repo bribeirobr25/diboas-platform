@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Abrindo espaço pra uma meta",
-    "description": "Quando dá para separar dinheiro sem esquecer as contas essenciais?"
+    "title": "O que significa “pague-se primeiro”?",
+    "description": "Quando a expressão ajuda e quando não ajuda: as contas essenciais vêm antes, e em alguns meses não sobra nada. Com um exemplo simples."
   },
   "lesson": {
     "h1": "Abrindo espaço pra uma meta",
@@ -17,7 +17,7 @@
   "beat2": {
     "title": "A ordem pode fazer diferença",
     "intro": [
-      "Imagina que entram R$ 1.000 e que as despesas essenciais e pagamentos obrigatórios somam R$ 900. Sobram R$ 100 nesse exemplo. Uma pessoa pode separar R$ 30 dessa sobra prevista logo no começo e deixar R$ 70 disponíveis para outros fins.",
+      "Imagina que entram R$ 1.000 e que as despesas essenciais e pagamentos obrigatórios somam R$ 900. **Sobram R$ 100** nesse exemplo. Uma pessoa pode separar **R$ 30 dessa sobra prevista** logo no começo e deixar **R$ 70 disponíveis** para outros fins.",
       "Se aparecer uma conta inesperada que consome a sobra, o plano muda. Pra quem tem renda variável, o momento e o valor podem mudar todo mês. Zero pode ser um valor razoável quando o essencial leva tudo."
     ]
   },
@@ -34,7 +34,7 @@
       "Falamos de quando separar, não de guardar antes de pagar as contas. No próximo papo, vamos entender o que uma porcentagem representa."
     ],
     "cta": {
-      "primary": "Voltar ao Dinheiro com Função",
+      "primary": "Voltar à seção da ferramenta",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

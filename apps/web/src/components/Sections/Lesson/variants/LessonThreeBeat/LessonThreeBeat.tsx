@@ -10,6 +10,7 @@ import {
   getPrevLiveLesson,
   getSeriesLessons,
   readMessageArray,
+  type LessonExample,
   type LessonMetadata,
 } from '@/lib/learn';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
@@ -17,6 +18,7 @@ import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { LessonHero } from '@/components/UI/LessonHero';
 import { LessonProgressBar } from '@/components/UI/LessonProgressBar';
 import { AllTalksLink } from './AllTalksLink';
+import { LessonParagraphs, renderInlineEmphasis } from './LessonParagraphs';
 import { LessonSources } from './LessonSources';
 import { DisclaimerNote } from '@/components/UI/DisclaimerNote';
 import { CTAButtonLink } from '@/components/UI/CTAButtonLink';
@@ -208,6 +210,10 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const showVignettes = lesson.blocks.beat2Media === 'calculatorVignettes';
   const embedsCalculator = lesson.blocks.beat3Tool.kind === 'embeddedCalculator';
 
+  const { example, ownClosingTitle } = lesson.blocks;
+  const exampleAt = (beat: LessonExample['beat'], list: LessonExample['list']) =>
+    example?.beat === beat && example.list === list ? example.index : undefined;
+
   return (
     <article className={styles.lesson}>
       <LessonHero
@@ -239,32 +245,30 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
 
       {/* BEAT 1 */}
       <SectionErrorBoundary sectionId="lesson-beat-1" sectionType="lesson">
-        <SectionContainer variant="standard" padding="standard" as="section">
+        <SectionContainer
+          variant="standard"
+          padding="standard"
+          as="section"
+          className={styles.part}
+        >
           <div id="beat1" className={styles.beat}>
             <h2 className={styles.beatTitle}>{t('beat1.title')}</h2>
-            {beat1Body.map((p) => (
-              <p
-                key={p}
-                className={styles.beatBody}
-                dangerouslySetInnerHTML={renderInlineEmphasis(p)}
-              />
-            ))}
+            <LessonParagraphs paragraphs={beat1Body} exampleIndex={exampleAt('beat1', 'body')} />
           </div>
         </SectionContainer>
       </SectionErrorBoundary>
 
       {/* BEAT 2 */}
       <SectionErrorBoundary sectionId="lesson-beat-2" sectionType="lesson">
-        <SectionContainer variant="standard" padding="standard" as="section">
+        <SectionContainer
+          variant="standard"
+          padding="standard"
+          as="section"
+          className={styles.part}
+        >
           <div id="beat2" className={styles.beat}>
             <h2 className={styles.beatTitle}>{t('beat2.title')}</h2>
-            {beat2Intro.map((p) => (
-              <p
-                key={p}
-                className={styles.beatBody}
-                dangerouslySetInnerHTML={renderInlineEmphasis(p)}
-              />
-            ))}
+            <LessonParagraphs paragraphs={beat2Intro} exampleIndex={exampleAt('beat2', 'intro')} />
             {showVignettes && (
               <>
                 <p className={styles.habitsLine}>{t('beat2.habitsLine')}</p>
@@ -283,29 +287,22 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                 <p className={styles.beatBody}>{t('beat2.habitsRecap')}</p>
               </>
             )}
-            {beat2Outro.map((p) => (
-              <p
-                key={p}
-                className={styles.beatBody}
-                dangerouslySetInnerHTML={renderInlineEmphasis(p)}
-              />
-            ))}
+            <LessonParagraphs paragraphs={beat2Outro} />
           </div>
         </SectionContainer>
       </SectionErrorBoundary>
 
       {/* BEAT 3 */}
       <SectionErrorBoundary sectionId="lesson-beat-3" sectionType="lesson">
-        <SectionContainer variant="standard" padding="standard" as="section">
+        <SectionContainer
+          variant="standard"
+          padding="standard"
+          as="section"
+          className={styles.part}
+        >
           <div id="beat3" className={styles.beat}>
             <h2 className={styles.beatTitle}>{t('beat3.title')}</h2>
-            {beat3Intro.map((p) => (
-              <p
-                key={p}
-                className={styles.beatBody}
-                dangerouslySetInnerHTML={renderInlineEmphasis(p)}
-              />
-            ))}
+            <LessonParagraphs paragraphs={beat3Intro} exampleIndex={exampleAt('beat3', 'intro')} />
 
             {/* Every talk names the conflict of interest and that it is not advice
              * (REAL_TALK.md section 10; founder 2026-12-24). One shared line, so no talk can lose it. */}
@@ -369,13 +366,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               </>
             )}
 
-            {beat3Wrap.map((p) => (
-              <p
-                key={p}
-                className={styles.beatBody}
-                dangerouslySetInnerHTML={renderInlineEmphasis(p)}
-              />
-            ))}
+            <LessonParagraphs paragraphs={beat3Wrap} />
           </div>
         </SectionContainer>
       </SectionErrorBoundary>
@@ -384,7 +375,12 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
        * which no longer holds the ending too. Quiz and sources come BEFORE the CTA group: the LESSON_COMPLETED
        * sentinel keeps meaning "reached the end". */}
       <SectionErrorBoundary sectionId="lesson-closing" sectionType="lesson">
-        <SectionContainer variant="standard" padding="standard" as="section">
+        <SectionContainer
+          variant="standard"
+          padding="standard"
+          as="section"
+          className={styles.part}
+        >
           <div className={styles.beat}>
             {lesson.blocks.quiz ? (
               <TalkQuizFactory lesson={lesson} enableAnalytics={enableAnalytics} />
@@ -393,7 +389,9 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
             <LessonSources sources={lesson.sources} />
 
             <h2 className={styles.closingTitle}>
-              {intl.formatMessage({ id: 'learn.redesign.reading.explore' })}
+              {ownClosingTitle
+                ? t('beat3.closingTitle')
+                : intl.formatMessage({ id: 'learn.redesign.reading.explore' })}
             </h2>
             <div className={styles.ctaGroup} ref={ctaGroupRef}>
               {/* Hash-only href: CTAButtonLink wraps internal hrefs in plain
@@ -410,17 +408,6 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               {!nextTalk && lesson.next ? (
                 <p className={styles.ctaFallback}>{t('beat3.cta.secondary')}</p>
               ) : null}
-              <LocaleLink
-                href={PRACTICE_APP_URL}
-                className={styles.ctaTertiary}
-                onClick={handleAppCta}
-                prefetch={false}
-              >
-                {intl.formatMessage({ id: 'learn.redesign.reading.practice' })}
-              </LocaleLink>
-              <p className={styles.ctaNote}>
-                {intl.formatMessage({ id: 'learn.redesign.reading.practiceNote' })}
-              </p>
             </div>
 
             {/* P-3 (talk-page polish): the two-slot spine navigation. Left =
@@ -445,13 +432,11 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                     { title: intl.formatMessage({ id: `learn.arc.${prevTalk.id}.title` }) }
                   )}
                 </LocaleLink>
-              ) : (
-                <span aria-hidden="true" />
-              )}
+              ) : null}
               {nextTalk ? (
                 <LocaleLink
                   href={`/learn/${nextTalk.slug}`}
-                  className={styles.talkNavLink}
+                  className={`${styles.talkNavLink} ${styles.talkNavNext}`}
                   onClick={handleNextTalkCta}
                   prefetch={false}
                 >
@@ -464,40 +449,34 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               ) : !lesson.next ? (
                 <LocaleLink
                   href="/tools"
-                  className={styles.talkNavLink}
+                  className={`${styles.talkNavLink} ${styles.talkNavNext}`}
                   onClick={handleToolsHubCta}
                   prefetch={false}
                 >
                   {t('beat3.cta.toolsHub')}
                   <LucideIcon icon={ArrowRight} size="xs" />
                 </LocaleLink>
-              ) : (
-                <span aria-hidden="true" />
-              )}
+              ) : null}
             </nav>
             <AllTalksLink onClick={() => handleAllTalksCta('end')} />
+
+            {/* Optional and last (docs #413): the way on through the talks comes first. */}
+            <div>
+              <LocaleLink
+                href={PRACTICE_APP_URL}
+                className={styles.ctaTertiary}
+                onClick={handleAppCta}
+                prefetch={false}
+              >
+                {intl.formatMessage({ id: 'learn.redesign.reading.practice' })}
+              </LocaleLink>
+              <p className={styles.ctaNote}>
+                {intl.formatMessage({ id: 'learn.redesign.reading.practiceNote' })}
+              </p>
+            </div>
           </div>
         </SectionContainer>
       </SectionErrorBoundary>
     </article>
   );
-}
-
-/**
- * Tiny helper to render `**bold**` markers inline.
- * Beat 1 uses one bold span ("~$2,252 in 12 years."); we accept the markdown-y
- * marker in the translation file so translators can preserve emphasis without
- * having to know the styling.
- */
-function renderInlineEmphasis(text: string): { __html: string } {
-  const escaped = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-  const html = escaped
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>');
-  return { __html: html };
 }

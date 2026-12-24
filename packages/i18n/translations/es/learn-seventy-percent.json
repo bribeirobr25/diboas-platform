@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Cuando los ingresos y los gastos se encuentran",
-    "description": "La diferencia entre ingresos y gastos importa; el 70% es solo un ejemplo."
+    "title": "Ingresos y gastos: cómo entender el presupuesto",
+    "description": "¿Qué queda después de los gastos obligatorios y qué cambia cuando suben? Dos cuentas sencillas, y por qué el 70% es un ejemplo y no un límite."
   },
   "lesson": {
     "h1": "Cuando los ingresos y los gastos se encuentran",
@@ -18,7 +18,7 @@
     "title": "Cuando los gastos cambian",
     "intro": [
       "Si suben los ingresos, los gastos también pueden aumentar. A veces es una elección; otras cambian el alquiler, la energía, el cuidado de los niños o un gasto de salud. La diferencia puede crecer, reducirse o desaparecer.",
-      "Una cuenta sencilla: con ingresos de 1.000 € y gastos obligatorios de 900 €, quedan 100 €. Si esos gastos suben a 1.050 €, faltan 50 €. Ninguna regla de ahorro corrige esa cuenta por sí sola."
+      "Una cuenta sencilla: con ingresos de 1.000 € y gastos obligatorios de 900 €, **quedan 100 €**. Si esos gastos suben a 1.050 €, **faltan 50 €**. Ninguna regla de ahorro corrige esa cuenta por sí sola."
     ]
   },
   "beat3": {
@@ -34,7 +34,7 @@
       "Lo que queda también puede tener que cubrir pagos de deudas. Ahora hablemos de lo que significa el interés de una deuda."
     ],
     "cta": {
-      "primary": "Volver a Dinero con Función",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

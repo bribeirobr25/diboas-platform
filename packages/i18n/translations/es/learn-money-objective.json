@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "¿Para qué es este dinero?",
-    "description": "Un nombre, una cantidad y una fecha ayudan a visualizar un objetivo."
+    "title": "Ahorrar para un objetivo: ¿cuánto sería al mes?",
+    "description": "Un nombre, una cantidad y una fecha ayudan a visualizar un objetivo. Un ejemplo: un viaje de 600 €, 200 € ya ahorrados y cuánto sería el resto al mes."
   },
   "lesson": {
     "h1": "¿Para qué es este dinero?",
@@ -24,7 +24,7 @@
   "beat3": {
     "title": "Pongamos un objetivo imaginario",
     "intro": [
-      "Si el viaje cuesta 600 € y ya tienes 200 €, faltan 400 €. Repartidos en cuatro meses serían 100 € al mes, suponiendo que el precio no cambie y que no haya intereses.",
+      "Si el viaje cuesta 600 € y ya tienes 200 €, **faltan 400 €**. Repartidos en cuatro meses serían **100 € al mes**, suponiendo que el precio no cambie y que no haya intereses.",
       "La herramienta de objetivos por separado permite explorar cantidades de aportación, plazos y escenarios ilustrativos. No mueve dinero ni promete resultados. Puede incorporar supuestos de cambio de divisa; el ejemplo anterior solo resta y divide."
     ],
     "toolTagline": "Tu objetivo, tus números.",
@@ -34,7 +34,7 @@
       "Un nombre ayuda a ver lo que importa, pero no financia el objetivo por sí solo. En la próxima conversación hablaremos de cuándo apartar dinero."
     ],
     "cta": {
-      "primary": "Volver a Ahorro por metas",
+      "primary": "Volver a la sección de la herramienta",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
