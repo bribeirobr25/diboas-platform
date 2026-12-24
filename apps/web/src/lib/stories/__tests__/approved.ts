@@ -250,7 +250,7 @@ export const APPROVED: Record<
         period: 'f64648e8d144d543',
         subtitle: '0992f18f719eea4c',
         photos: '27b767b8591e2ab5',
-        figures: '7d121a864fc2c941',
+        figures: '458514fca900333d',
         nextStep: '568b19dfc455f864',
         sources: 'f748add8b0985b7f',
         'sections.help': '14d6a88ef83f209b',

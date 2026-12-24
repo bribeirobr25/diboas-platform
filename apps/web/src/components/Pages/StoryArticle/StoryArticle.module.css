@@ -180,6 +180,11 @@
   vertical-align: middle;
 }
 
+/* The last number does not touch the source's name. */
+.backToText + .textLink {
+  margin-left: var(--spacing-2xs);
+}
+
 .figure {
   display: flex;
   flex-direction: column;

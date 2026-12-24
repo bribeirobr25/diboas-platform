@@ -78,7 +78,6 @@ export function GoldArchiveDialog({
       <h2 id="gold-archive-title" className={styles.storyTitle}>
         {t('gold-history.ui.explore')}
       </h2>
-      <p className={styles.note}>{t('gold-history.ui.archiveSelectionHint')}</p>
       <div className={styles.filters}>
         <label className={styles.filterSearch}>
           <span>{t('gold-history.ui.search')}</span>
@@ -130,33 +129,36 @@ export function GoldArchiveDialog({
           <p>{t('gold-history.ui.emptyHint')}</p>
         </div>
       ) : (
-        <ul className={styles.rows}>
-          {found.map((s) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                className={styles.row}
-                data-id={s.id}
-                aria-current={s.id === selected ? 'true' : undefined}
-                onClick={() => onSelect(s.id)}
-              >
-                <span className={styles.thumb}>
-                  <GoldPicture story={s} sizes="96px" decorative />
-                </span>
-                <span className={styles.rowText}>
-                  <span className={styles.rowMeta}>
-                    {s.dateLabel} · {s.topicName}
+        <>
+          <p className={styles.note}>{t('gold-history.ui.archiveSelectionHint')}</p>
+          <ul className={styles.rows}>
+            {found.map((s) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  className={styles.row}
+                  data-id={s.id}
+                  aria-current={s.id === selected ? 'true' : undefined}
+                  onClick={() => onSelect(s.id)}
+                >
+                  <span className={styles.thumb}>
+                    <GoldPicture story={s} sizes="96px" decorative />
                   </span>
-                  <span className={styles.rowTitle}>{s.title}</span>
-                  <span className={styles.rowLead}>{s.lead}</span>
-                  {s.image.kind === 'drawing' ? (
-                    <span className={styles.rowMeta}>{t('gold-history.ui.illustration')}</span>
-                  ) : null}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+                  <span className={styles.rowText}>
+                    <span className={styles.rowMeta}>
+                      {s.dateLabel} · {s.topicName}
+                    </span>
+                    <span className={styles.rowTitle}>{s.title}</span>
+                    <span className={styles.rowLead}>{s.lead}</span>
+                    {s.image.kind === 'drawing' ? (
+                      <span className={styles.rowMeta}>{t('gold-history.ui.illustration')}</span>
+                    ) : null}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </GoldDialog>
   );

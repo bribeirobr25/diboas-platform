@@ -496,10 +496,6 @@
 }
 
 /* Archive */
-.note + .filters {
-  margin-top: var(--spacing-md);
-}
-
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -535,6 +531,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.note + .rows {
+  margin-top: var(--spacing-sm);
 }
 
 .row {

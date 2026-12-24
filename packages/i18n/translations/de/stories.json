@@ -172,7 +172,7 @@
         "columns": {
           "when": "Wann",
           "balance": "Guthaben (Zinsen bleiben)",
-          "interest": "Zinsen dieses Jahres"
+          "interest": "Zinsen des Jahres"
         },
         "rows": [
           {

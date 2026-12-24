@@ -193,6 +193,16 @@ describe('links out of the stories', () => {
       }
   });
 
+  it.each(SUPPORTED_LOCALES)(
+    'should call the gold story of 1971 by its own title in %s',
+    (locale) => {
+      const read = (ns: string) =>
+        readFileSync(path.join(TRANSLATIONS, locale, `${ns}.json`), 'utf8');
+      const name = /<gold1971>(.+?)<\/gold1971>/.exec(read('stories'))?.[1];
+      expect(name).toBe(JSON.parse(read('gold-history')).stories['gold-window-1971'].title);
+    }
+  );
+
   it('should say beside its tools that nothing here is a prediction or an offer', () => {
     const DENIAL: Record<StoryId, [string, Record<string, string>]> = {
       'monetary-reforms': [

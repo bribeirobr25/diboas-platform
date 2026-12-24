@@ -330,9 +330,13 @@ describe('GoldHistoryPage', () => {
     ]) {
       renderPage(l);
       fireEvent.click(screen.getByRole('button', { name: messages(l)['gold-history.ui.explore'] }));
-      expect(screen.getByText(hint)).toBeTruthy();
+      // Between the count and the stories it speaks of.
+      const said = screen.getByText(hint);
+      expect(said.nextElementSibling?.tagName).toBe('UL');
+      expect(said.previousElementSibling?.querySelector('[role="status"]')).not.toBeNull();
       fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzzzz' } });
       expect(within(screen.getByRole('dialog')).getAllByRole('status')[0].textContent).toBe(none);
+      expect(screen.queryByText(hint)).toBeNull();
       cleanup();
       open();
     }
