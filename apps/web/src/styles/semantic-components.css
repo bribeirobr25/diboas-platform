@@ -1419,6 +1419,18 @@ a:focus-visible {
   }
 }
 
+/* What only scripts can use or take away: a form (`NeedsScripts` speaks in its place), a veil over a loading photo. */
+@media (scripting: none) {
+  .needs-scripts {
+    display: none !important;
+  }
+
+  /* It turns solid by script: without, it stays on the hero it was made for instead of white on white below it. */
+  .minimal-navigation-bar.nav-transparent {
+    position: absolute;
+  }
+}
+
 /* =================================================================== */
 /* NAVIGATION — TRANSPARENT VARIANT (Landing Pages) */
 /* =================================================================== */

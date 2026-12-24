@@ -4,5 +4,5 @@
   padding: var(--layout-nav-clearance) var(--spacing-lg) var(--spacing-3xl);
   text-align: center;
   text-decoration: underline;
-  color: var(--brand-primary-dark);
+  color: var(--text-brand-accessible);
 }

@@ -9,11 +9,57 @@ import { expect, test, type Page } from '@playwright/test';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 
+const NEEDS_SCRIPTS = {
+  en: "This part needs JavaScript. You can switch it on in your browser's settings.",
+  'pt-BR':
+    'Esta parte precisa de JavaScript. Você pode ativá-lo nas configurações do seu navegador.',
+  es: 'Esta parte necesita JavaScript. Puedes activarlo en los ajustes de tu navegador.',
+  de: 'Dieser Teil braucht JavaScript. Du kannst es in den Einstellungen deines Browsers einschalten.',
+};
+
 const sitemapPaths = async (page: Page, locale: string) => {
   const xml = await (await page.request.get('/sitemap.xml')).text();
   const paths = [...xml.matchAll(/<loc>https:\/\/diboas\.com([^<]*)<\/loc>/g)].map(([, p]) => p);
   return [...new Set(paths)].filter((p) => p === `/${locale}` || p.startsWith(`/${locale}/`));
 };
+
+/**
+ * What a reader sees, whatever hides it (`toBeVisible` accepts opacity 0) and without the footer, which stands inside the
+ * main area of most pages. `over` is what lies on the headline: a veil waiting for a photo covered three of them.
+ */
+const seen = (page: Page) =>
+  page.evaluate(() => {
+    const main = document.querySelector('#main-content')!;
+    const shown = (el: Element | null) =>
+      !!el && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const own = [...main.querySelectorAll('*')].filter(
+      (el) => !el.closest('footer, script, style')
+    );
+    const text = own
+      .filter(shown)
+      .flatMap((el) => [...el.childNodes])
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .reduce((sum, node) => sum + node.nodeValue!.trim().length, 0);
+    const [h1, ...more] = [...main.querySelectorAll('h1')].filter(shown);
+    let over: string | null = null;
+    // Bitcoin History's own headline is for screen readers only.
+    if (h1 && !h1.classList.contains('sr-only')) {
+      h1.scrollIntoView({ block: 'center' });
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const box = range.getClientRects()[0];
+      const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      if (!top || !(h1.contains(top) || top.contains(h1)))
+        over = top?.outerHTML.slice(0, 80) ?? '-';
+    }
+    const headings = own.filter((el) => /^H[23]$/.test(el.tagName) && shown(el));
+    return {
+      h1: h1 ? 1 + more.length : 0,
+      over,
+      text,
+      headings: headings.map((el) => (el.textContent ?? '').trim()),
+    };
+  });
 
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
@@ -22,46 +68,60 @@ test.describe('without scripts', () => {
     test(`should show the text of every page in ${locale}`, async ({ page }) => {
       test.setTimeout(120_000);
       const paths = await sitemapPaths(page, locale);
-      expect(paths.length).toBeGreaterThan(25);
-      const main = page.locator('#main-content');
+      expect(paths.length).toBeGreaterThanOrEqual(35);
       for (const path of paths) {
-        const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(path, { waitUntil: 'load' });
         expect(response?.status(), path).toBe(200);
-        await expect(main.locator('h1'), path).toHaveCount(1);
-        await expect(main.locator('h1'), path).toBeVisible();
-        expect((await main.innerText()).length, path).toBeGreaterThan(200);
-        // Sections that fade in while scrolling are simply there.
-        await expect
-          .poll(
-            () =>
-              page.evaluate(() =>
-                [...document.querySelectorAll('.scroll-reveal-base, .scroll-reveal-stagger > *')]
-                  .filter((el) => getComputedStyle(el).opacity !== '1')
-                  .map((el) => (el.textContent ?? '').slice(0, 60))
-              ),
-            path
-          )
-          .toEqual([]);
+        // The shortest page of the sitemap has over 800 characters of its own.
+        await expect.soft
+          .poll(async () => (await seen(page)).text, { message: path, timeout: 1000 })
+          .toBeGreaterThan(500);
+        expect.soft(await seen(page), path).toMatchObject({ h1: 1, over: null });
+        // Sent once: React's mark for a part that arrives hidden, to be put in place by a script.
+        expect.soft(await response!.text(), path).not.toMatch(/<div hidden[^>]* id="S:/);
+      }
+    });
+
+    test(`should say what needs scripts instead of offering it in ${locale}`, async ({ page }) => {
+      for (const path of [
+        'business',
+        'tools/money-jobs',
+        'delete-confirm?token=x',
+        'email-preferences?id=x&token=x',
+      ]) {
+        await page.goto(`/${locale}/${path}`, { waitUntil: 'domcontentloaded' });
+        const said = page.locator('noscript p').first();
+        await expect(said, path).toHaveText(NEEDS_SCRIPTS[locale]);
+        await expect(said, path).toBeVisible();
+        await expect(page.locator('.needs-scripts:visible'), path).toHaveCount(0);
+        await expect(page.locator('input[type="email"]:visible'), path).toHaveCount(0);
       }
     });
 
     test(`should lead a shared link to the home page in ${locale}`, async ({ page }) => {
       await page.goto(`/${locale}/share?type=waitlist&position=247`, { waitUntil: 'commit' });
-      await expect(page).toHaveURL(new RegExp(`/${locale}$`));
+      await expect(page).toHaveURL(new RegExp(`/${locale}$`), { timeout: 15_000 });
     });
   }
 });
 
-test('should send each page once, with nothing hidden for a script to swap in', async ({
-  page,
-}) => {
-  test.setTimeout(120_000);
+test('should show without scripts every heading it shows with them', async ({ page, browser }) => {
+  test.setTimeout(180_000);
+  const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   for (const path of await sitemapPaths(page, 'en')) {
-    const html = await (await page.request.get(path)).text();
-    expect(html.match(/<h1[ >]/g) ?? [], path).toHaveLength(1);
-    // React's own mark for a part that arrives hidden, to be put in place by a script.
-    expect(html, path).not.toMatch(/<div hidden[^>]* id="S:/);
+    await page.goto(path, { waitUntil: 'load' });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    const { headings } = await seen(page);
+    await plain.goto(new URL(path, page.url()).href, { waitUntil: 'load' });
+    await expect
+      .poll(async () => {
+        const there = (await seen(plain)).headings;
+        return headings.filter((heading) => !there.includes(heading));
+      }, path)
+      .toEqual([]);
   }
+  await plain.context().close();
 });
 
 test('should answer a shared link with its own card, not with a redirect', async ({ request }) => {

@@ -82,8 +82,8 @@ const expectCover = async (page: Page, locale: string) => {
 };
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 /**
- * Opens a page and waits for its real content: it arrives hidden behind the loading screen, which has an h1 of its own,
- * and measured before it is shown everything is 0 wide, so nothing would ever be cut.
+ * Opens a page and waits for its real content: measured before it is shown, everything is 0 wide, so nothing would ever
+ * be cut.
  */
 const open = async (page: Page, url: string) => {
   const response = await page.goto(url);
@@ -417,7 +417,6 @@ test('should find every page the files link to, because saved and printed copies
   }
 });
 
-/** Without scripts the site's loading screen still covers the content of every page: register 5.1169, its own work. */
 test('should carry the links to its own language only in the page the server sends', async ({
   request,
 }) => {

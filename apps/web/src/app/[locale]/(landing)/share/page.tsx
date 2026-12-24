@@ -247,7 +247,7 @@ export default async function SharePage({ params }: SharePageProps) {
   );
 }
 
-/** Sends the visitor on. Inside the `Suspense` below, so the page has already been answered with 200 and its card. */
+/** Sends the visitor on. Inside the page's `Suspense`, so the page has already been answered with 200 and its card. */
 async function ToHome({ locale }: { locale: string }) {
   return redirect(`/${locale}`);
 }

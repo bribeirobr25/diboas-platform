@@ -175,7 +175,7 @@ export function HeroDefault({
 
       {/* Loading State */}
       {!isImagesLoaded && (
-        <div className={styles.loadingOverlay} aria-hidden="true">
+        <div className={`needs-scripts ${styles.loadingOverlay}`} aria-hidden="true">
           <div className={styles.loadingSpinner} />
         </div>
       )}
