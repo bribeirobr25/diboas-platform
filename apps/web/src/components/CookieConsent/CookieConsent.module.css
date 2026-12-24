@@ -24,7 +24,13 @@
     transform var(--animation-duration-normal) ease-out,
     opacity var(--animation-duration-normal) ease-out;
   opacity: 0;
-  padding: var(--spacing-lg);
+  --air: var(--spacing-lg);
+  padding: var(--air);
+  /* At most half the window, whatever the zoom or the text size: the text scrolls, both buttons stay. */
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  max-height: 50dvh;
 }
 
 .banner.visible {
@@ -35,6 +41,8 @@
 }
 
 .container {
+  width: 100%;
+  min-height: 0;
   max-width: var(--dimension-1200);
   margin: 0 auto;
   display: flex;
@@ -49,13 +57,43 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-2xl);
-    flex-wrap: wrap;
   }
 }
 
 .content {
+  /* Room for the links' focus ring, which a scrolling box would cut off. */
+  --ring: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  margin: calc(-1 * var(--ring));
+  padding: var(--ring);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Beside the buttons the bar's limit does not reach the text by itself. */
+@media (min-width: 769px) {
+  .content {
+    max-height: calc(50vh - 2 * var(--air) - 1px + 2 * var(--ring));
+    max-height: calc(50dvh - 2 * var(--air) - 1px + 2 * var(--ring));
+  }
+}
+
+/* Where the text may not fit: a light line at the edge that hides more of it. The two covers move with
+   the text (`local`) and hide the line once the first or the last line is reached. */
+@media (max-height: 40rem) {
+  .content {
+    --cover: var(--color-slate-800);
+    --more: var(--color-teal-400);
+
+    background:
+      linear-gradient(var(--cover), var(--cover)) top / 100% var(--spacing-xs) no-repeat local,
+      linear-gradient(var(--cover), var(--cover)) bottom / 100% var(--spacing-xs) no-repeat local,
+      linear-gradient(var(--more), var(--more)) top / 100% 2px no-repeat scroll,
+      linear-gradient(var(--more), var(--more)) bottom / 100% 2px no-repeat scroll;
+  }
 }
 
 .text {
@@ -109,6 +147,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
+  min-height: var(--consent-settings-min-target);
   padding: var(--spacing-md) var(--spacing-lg);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -125,6 +164,22 @@
     flex: none;
     min-width: var(--dimension-100);
     padding: var(--spacing-md) var(--spacing-2xl);
+  }
+}
+
+/* A very low window (400% zoom, a phone held sideways): less air, so more of the text shows. */
+@media (max-height: 480px) {
+  .banner {
+    --air: var(--spacing-sm);
+    padding-inline: var(--spacing-lg);
+  }
+
+  .button {
+    padding-block: var(--spacing-sm);
+  }
+
+  .container {
+    gap: var(--spacing-sm);
   }
 }
 
@@ -217,6 +272,23 @@
   }
 }
 
+/* The reader's own colours: the browser drops our backgrounds, and the page would show through the bar. */
+@media (forced-colors: active) {
+  .banner {
+    background: Canvas;
+  }
+
+  .button {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (forced-colors: active) and (max-height: 40rem) {
+  .content {
+    border-block: 1px solid CanvasText;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .banner {
@@ -225,5 +297,12 @@
 
   .button:hover {
     transform: none;
+  }
+}
+
+/* On paper there is nothing to choose, and a fixed bar is printed over every sheet. */
+@media print {
+  .banner {
+    display: none;
   }
 }

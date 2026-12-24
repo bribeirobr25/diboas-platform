@@ -1,5 +1,5 @@
 .attributionStrip {
-  /* Push the strip (and all tools content below it) clear of the 80px fixed nav —
+  /* Push the strip (and all tools content below it) clear of the fixed nav —
      .main-content-landing zeroes the layout's top padding for full-bleed heroes. */
   margin-top: var(--layout-nav-clearance);
   background: var(--color-teal-50);

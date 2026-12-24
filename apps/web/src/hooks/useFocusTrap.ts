@@ -71,6 +71,11 @@ interface UseFocusTrapOptions {
    * from its event (Safari leaves `document.activeElement` on `body` after a mouse click).
    */
   returnFocusTo?: () => HTMLElement | null;
+  /**
+   * Return the focus without scrolling to it. For a control in the page's header, which in a low window is
+   * back at the top of the page the moment its menu closes: the reader would lose their place.
+   */
+  keepScroll?: boolean;
 }
 
 /**
@@ -92,6 +97,7 @@ export function useFocusTrap(
     onEscape,
     focusContainer = false,
     returnFocusTo,
+    keepScroll = false,
   } = options;
   const previousActiveElement = useRef<HTMLElement | null>(null);
   // The latest callbacks, read when used, so a new callback identity does not re-run the trap.
@@ -209,8 +215,10 @@ export function useFocusTrap(
       // Return focus to the named control, else to the element focused before the trap
       if (returnFocus) {
         const target = returnFocusToRef.current?.() ?? previousActiveElement.current;
-        if (target && target.isConnected !== false) target.focus();
+        if (target && target.isConnected !== false) {
+          target.focus({ preventScroll: keepScroll });
+        }
       }
     };
-  }, [isActive, containerRef, autoFocus, returnFocus, initialFocus, focusContainer]);
+  }, [isActive, containerRef, autoFocus, returnFocus, initialFocus, focusContainer, keepScroll]);
 }
