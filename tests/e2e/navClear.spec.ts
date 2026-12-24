@@ -111,6 +111,126 @@ for (const size of [16, 24, 32]) {
   });
 }
 
+test('should keep the buttons of the cookie bar in the window when a wide, low window meets doubled text', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [
+    [844, 390],
+    [800, 600],
+    [1024, 600],
+  ]) {
+    const where = `${width} × ${height}`;
+    await page.context().clearCookies();
+    await page.setViewportSize({ width, height });
+    await page.goto('/de/learn', { waitUntil: 'load' });
+    await page.evaluate(() => window.localStorage.clear());
+    await page.reload({ waitUntil: 'load' });
+    // A browser that enlarges only the text (Firefox): the sizes of the text double, the window does not change.
+    await page.evaluate(() => {
+      for (const [name, size] of [
+        ['--font-size-xs', '24px'],
+        ['--font-size-sm', '28px'],
+      ])
+        document.documentElement.style.setProperty(name, size);
+    });
+    const bar = page.getByRole('dialog');
+    await expect(bar.getByRole('button'), where).toHaveCount(2);
+    await expect
+      .poll(async () => (await bar.boundingBox())!.y + (await bar.boundingBox())!.height, where)
+      .toBeCloseTo(height, 0);
+    expect(
+      await bar
+        .locator('p')
+        .first()
+        .evaluate((p) => getComputedStyle(p).fontSize)
+    ).toBe('28px');
+    const box = (await bar.boundingBox())!;
+    expect(box.height, where).toBeLessThanOrEqual(height / 2 + 0.5);
+    for (const button of await bar.getByRole('button').all()) {
+      const { y, height: tall } = (await button.boundingBox())!;
+      expect(y, where).toBeGreaterThanOrEqual(box.y);
+      expect(y + tall, where).toBeLessThanOrEqual(height);
+    }
+    // The text scrolls inside the bar and does not run out of the window.
+    const text = await bar
+      .locator('p')
+      .first()
+      .evaluate((p) => {
+        const content = p.parentElement!;
+        return {
+          bottom: content.getBoundingClientRect().bottom,
+          cut: content.scrollHeight - content.clientHeight,
+        };
+      });
+    expect(text.bottom, where).toBeLessThanOrEqual(height);
+    expect(text.cut, where).toBeGreaterThan(0);
+  }
+});
+
+test('should show the whole focus ring of the cookie links and the skip link above the header', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [
+    [1440, 900],
+    [375, 812],
+    [320, 256],
+  ]) {
+    const where = `${width} × ${height}`;
+    await page.setViewportSize({ width, height });
+    await page.goto('/de/learn', { waitUntil: 'load' });
+    const bar = page.getByRole('dialog');
+    await expect(bar.getByRole('button'), where).toHaveCount(2);
+    for (const link of await bar.getByRole('link').all()) {
+      await link.focus();
+      const cut = await link.evaluate((a) => {
+        const ring =
+          parseFloat(getComputedStyle(a).outlineWidth) +
+          parseFloat(getComputedStyle(a).outlineOffset);
+        const box = a.closest('p')!.parentElement!.getBoundingClientRect();
+        const rects = [...a.getClientRects()];
+        return {
+          ring,
+          left: Math.min(...rects.map((r) => r.left)) - ring < box.left - 0.5,
+          right: Math.max(...rects.map((r) => r.right)) + ring > box.right + 0.5,
+          top: Math.min(...rects.map((r) => r.top)) - ring < box.top - 0.5,
+          bottom: Math.max(...rects.map((r) => r.bottom)) + ring > box.bottom + 0.5,
+        };
+      });
+      expect(cut, where).toEqual({ ring: 4, left: false, right: false, top: false, bottom: false });
+    }
+    const skip = page.locator('.skip-link');
+    await skip.focus();
+    // It slides in; at rest it is whole and nothing lies on it.
+    await expect
+      .poll(
+        () =>
+          skip.evaluate((a) => {
+            const { left, top, width, height } = a.getBoundingClientRect();
+            return top === 0 && document.elementFromPoint(left + width / 2, height / 2) === a;
+          }),
+        where
+      )
+      .toBe(true);
+  }
+});
+
+test('should keep an open menu in the window when the phone is turned sideways', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/de/learn', { waitUntil: 'load' });
+  await page.getByRole('dialog').getByRole('button').first().click();
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.locator('.minimal-nav-hamburger').click();
+  await expect(page.locator('#mobile-menu')).toBeVisible();
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(page.locator('.minimal-navigation-bar')).toHaveCSS('position', 'fixed');
+  expect((await page.locator('#mobile-menu').boundingBox())!.y).toBeCloseTo(80, 0);
+});
+
 for (const locale of LOCALES) {
   test(`should leave half of a low window free and reach every menu link in ${locale}`, async ({
     page,
@@ -151,6 +271,10 @@ for (const locale of LOCALES) {
       await buttons.nth(0).click();
       await expect(bar, where).toHaveCount(0);
 
+      await expect(page.locator('.minimal-navigation-bar'), where).toHaveCSS(
+        'position',
+        height <= 480 ? 'absolute' : 'fixed'
+      );
       await page.locator('.minimal-nav-hamburger').click();
       const menu = page.locator('#mobile-menu');
       expect((await menu.boundingBox())!.y, where).toBeCloseTo(80, 0);
@@ -159,10 +283,6 @@ for (const locale of LOCALES) {
       const controls = menu.locator('a, button');
       await expect(controls, where).toHaveCount(9);
       for (const control of await controls.all()) await control.click({ trial: true });
-      await expect(page.locator('.minimal-navigation-bar'), where).toHaveCSS(
-        'position',
-        height <= 480 ? 'absolute' : 'fixed'
-      );
     }
   });
 }
