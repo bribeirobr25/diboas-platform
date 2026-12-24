@@ -43,6 +43,19 @@ const words = (page: Page) =>
     return sum;
   });
 
+/** Every page asks for the cookie choice, and the server answers a hundred times a minute. These tests open more
+ *  pages than that: they repeat the server's first answer, so that later tests are not refused. */
+const askConsentOnce = async (page: Page) => {
+  const answer = await page.request.get('/api/consent');
+  expect(answer.status()).toBe(200);
+  const body = await answer.body();
+  await page.route('**/api/consent', (route) =>
+    route.request().method() === 'GET'
+      ? route.fulfill({ body, contentType: 'application/json' })
+      : route.fallback()
+  );
+};
+
 const measure = (page: Page) =>
   page.evaluate(() => {
     const nav = document.querySelector('.minimal-navigation-bar')!;
@@ -115,6 +128,7 @@ for (const size of [16, 24, 32]) {
         viewport: { width, height: 1000 },
         reducedMotion: 'reduce',
       });
+      await askConsentOnce(page);
       const paths = await sitemapPaths(page, 'de');
       expect(paths.length).toBeGreaterThanOrEqual(35);
       for (const path of [...paths, '/de/delete-confirm', '/de/email-preferences']) {
@@ -436,6 +450,7 @@ test('should print every page without a fixed bar over its text and with nothing
   page,
 }) => {
   test.setTimeout(180_000);
+  await askConsentOnce(page);
   const paths = await sitemapPaths(page, 'de');
   expect(paths.length).toBeGreaterThanOrEqual(35);
   // The width of an A4 sheet between its margins: rules by width look at the sheet, not at the window.
