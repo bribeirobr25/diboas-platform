@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-/** One page copy, held for half a second: just after arrival some pages hold their body twice (register 5.1124). */
+/** One page copy, held for half a second. Pages no longer arrive twice (5.1124, NO-SCRIPT-1); kept as the wait for a ready page. */
 export const settled = (page: Page) =>
   expect
     .poll(

@@ -12,10 +12,7 @@ import type { Metadata } from 'next';
 // generateStaticParams produced) 500s with DYNAMIC_SERVER_USAGE when an
 // unknown slug triggers on-demand static rendering of the headers()-bound
 // layout chain. force-dynamic matches the site's actual rendering reality;
-// notFound() for non-live slugs then renders the not-found boundary as a
-// SOFT 404 (correct content, HTTP 200) — the SAME accepted limitation as
-// /learn/[lesson] under V3 (PENDING_ALL 5.67 retires both with static
-// locale rendering; these URLs are never linked while non-live).
+// notFound() for non-live slugs answers a real 404 (NO-SCRIPT-1).
 // generateStaticParams intentionally ABSENT until 5.67 makes SSG real — the
 // registry's routableViewSlugs() is the single source a future
 // implementation maps over, drift-asserted in viewRegistry.test.ts.

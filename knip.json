@@ -8,7 +8,6 @@
         "src/app/**/page.tsx",
         "src/app/**/layout.tsx",
         "src/app/**/route.ts",
-        "src/app/**/loading.tsx",
         "src/app/**/error.tsx",
         "src/app/**/not-found.tsx",
         "src/app/**/global-error.tsx",

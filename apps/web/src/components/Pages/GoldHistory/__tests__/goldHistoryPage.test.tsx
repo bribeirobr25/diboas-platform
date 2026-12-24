@@ -140,6 +140,21 @@ describe('GoldHistoryPage', () => {
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(title(goldEvents[0].id));
   });
 
+  it("should keep a story's title in the tab when the page writes its own later", async () => {
+    document.title = '';
+    open(`#story-${goldEvents[0].id}`);
+    renderPage();
+    const shown = `${title(goldEvents[0].id)} | diBoaS`;
+    expect(document.title).toBe(shown);
+    // React takes over the page's head after a shared link has opened its story.
+    document.title = 'Page';
+    await waitFor(() => expect(document.title).toBe(shown));
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    await waitFor(() => expect(document.title).toBe('Page'));
+  });
+
   it('should open a story, move inside it, name it in the tab and return focus when closed', async () => {
     document.title = 'Page';
     renderPage();

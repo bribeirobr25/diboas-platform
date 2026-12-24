@@ -40,15 +40,7 @@ const IMAGE_BUDGET = { desktop: 157_400, mobile: 109_100 };
 
 const title = (page: Page) => page.locator('#history-title');
 const story = (page: Page) => page.locator('dialog.evidence-room[open]');
-/**
- * After arriving from another page the site briefly renders the page body twice (seen on /en/tools and /en/about too,
- * ~200 ms, a site-wide behaviour registered separately); journeys start once one copy remains.
- */
-/**
- * Waits out the site-wide transient double render after arriving from another page (register 5.1124):
- * one page copy and one current story, held across six samples ~80 ms apart. A single count can be
- * read before the second copy appears, which made the Back journeys flaky under parallel load.
- */
+/** One page copy and one current story, held. Pages no longer arrive twice (5.1124, NO-SCRIPT-1); kept as the wait for a ready page. */
 const settled = (page: Page) =>
   expect
     .poll(
@@ -92,7 +84,9 @@ test.describe('btc-history · core journeys (English)', () => {
     await settled(page);
     const dialog = page.locator('dialog.evidence-room[open]');
     await expect(dialog).toBeVisible();
-    await expect(page).toHaveTitle(/\| diBoaS$/);
+    // The story's own title, not the page's: React writes the page's after a shared link has opened its story.
+    const heading = await dialog.locator('h2').first().innerText();
+    await expect(page).toHaveTitle(`${heading} | diBoaS`);
     // btc-history's rule: a link the page did not push adds no entry; it closes in place (Back leaves the page).
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);

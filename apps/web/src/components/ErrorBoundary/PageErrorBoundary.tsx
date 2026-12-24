@@ -8,6 +8,7 @@
  */
 
 import React, { Component, ReactNode } from 'react';
+import { unstable_rethrow } from 'next/navigation';
 import { Button } from '@diboas/ui';
 import { monitoringService } from '@/lib/monitoring';
 import { Logger } from '@/lib/monitoring/Logger';
@@ -51,6 +52,9 @@ export class PageErrorBoundary extends Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
+    // `notFound()` and `redirect()` travel as errors. They belong to Next.js: caught here, an unknown address said
+    // "Something went wrong" and was reported as a crash.
+    unstable_rethrow(error);
     return { hasError: true, error };
   }
 

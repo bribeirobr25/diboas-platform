@@ -1,6 +1,6 @@
 'use client';
 /** The timeline: toolbar, heading, carousel, navigation, ruler and the two dialogs. */
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Plus } from '@/components/UI/LucideIcon';
 import { eventIds, events, milestones, timeline } from '@/lib/btc-history/data';
 import { createSearch, numberMarks, type SearchText } from '@/lib/btc-history/search';
@@ -11,6 +11,7 @@ import { Ruler } from './Ruler';
 import { StoryDialog } from './StoryDialog';
 import { HISTORY_ID } from './dom';
 import { useArchiveFilters } from './useArchiveFilters';
+import { useStoryTitle } from './useStoryTitle';
 import { useTimelineHistory } from './useTimelineHistory';
 import type { BtcText } from './useBtcText';
 
@@ -43,27 +44,8 @@ export function Timeline({ text }: TimelineProps) {
   const e = stories[index];
   const reviewed = text.formatDate(timeline.metadata.reviewedAt);
 
-  // While a story is open the tab shows its title (D-A12). The title in place when it opened comes back on close or
-  // unmount, and only while the tab still shows the story's title: after a client navigation the next page owns it.
-  const storyTitle = useRef<{ base: string; shown: string } | null>(null);
-  useEffect(() => {
-    const open = storyTitle.current;
-    if (overlay === 'story') {
-      const shown = `${e.title} | diBoaS`;
-      storyTitle.current = { base: open ? open.base : document.title, shown };
-      document.title = shown;
-    } else if (open) {
-      if (document.title === open.shown) document.title = open.base;
-      storyTitle.current = null;
-    }
-  }, [overlay, e.title]);
-  useEffect(
-    () => () => {
-      const open = storyTitle.current;
-      if (open && document.title === open.shown) document.title = open.base;
-    },
-    []
-  );
+  // D-A12.
+  useStoryTitle(overlay === 'story' ? e.title : null);
 
   return (
     <section

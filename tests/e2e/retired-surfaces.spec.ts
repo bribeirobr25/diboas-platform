@@ -66,7 +66,6 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
           '[data-section-id^="picture-future-section"], [data-section-id="imagine-section-ptbr"]'
         )
         .first();
-      // The body is briefly rendered twice after arrival (register 5.1124): find the section again if its copy went.
       await expect(() => future.scrollIntoViewIfNeeded({ timeout: 2000 })).toPass({
         timeout: 15_000,
       });
