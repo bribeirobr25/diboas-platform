@@ -18,6 +18,7 @@ import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { shareImages } from '@/lib/og/shareImages';
 
 export const dynamic = 'auto';
 
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 
   const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://diboas.com';
 
+  const images = await shareImages('strategies', validLocale);
   return {
     title: pageTitle(title),
     description,
@@ -48,14 +50,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       description: seo.ogDescription || description,
       type: 'website',
       locale: validLocale,
-      images: [
-        {
-          url: `${siteUrl}/api/og/strategies`,
-          width: 1200,
-          height: 630,
-          alt: seo.ogTitle || 'Find the Strategy That Fits Your Life | diBoaS',
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
@@ -63,7 +58,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: seo.ogTitle || 'Find the Strategy That Fits Your Life | diBoaS',
       description: seo.ogDescription || description,
-      images: [`${siteUrl}/api/og/strategies`],
+      images: images.twitter,
     },
     alternates: {
       canonical: `${siteUrl}/${validLocale}/strategies`,

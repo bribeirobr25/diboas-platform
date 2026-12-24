@@ -3,7 +3,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
-import { isValidPageType, PAGE_CONFIGS, type OGPageType } from '@/lib/og/templates';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { STORY_CARDS } from '../cards';
 import { generateStoryMetadata } from '../metadata';
@@ -20,24 +19,16 @@ const CTA = {
   es: 'Leer la historia',
   de: 'Geschichte lesen',
 };
-/** The share card's second line and the llms.txt line: English texts outside the catalogue. */
-const ELSEWHERE: Record<StoryId, [string, string]> = {
-  'monetary-reforms': [
-    'Brazil, Argentina and Zimbabwe: three true stories',
+/** The llms.txt line: an English text outside the catalogue. */
+const LLMS_LINE: Record<StoryId, string> = {
+  'monetary-reforms':
     'Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources',
-  ],
-  'franklin-compound-interest': [
-    "Benjamin Franklin's two-hundred-year plan",
+  'franklin-compound-interest':
     "Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources",
-  ],
-  'growth-is-not-a-straight-line': [
-    'Down 20%, up 20%. Back to the start?',
+  'growth-is-not-a-straight-line':
     'Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources',
-  ],
-  'germany-hyperinflation-1923': [
-    'Germany, 1914–1923',
+  'germany-hyperinflation-1923':
     'Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs',
-  ],
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
@@ -95,7 +86,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     const meta = await generateStoryMetadata(id, l);
     expect(JSON.stringify(meta.title)).toContain(title);
     expect(meta.description).toBe(description);
-    expect(JSON.stringify(meta.openGraph)).toContain(`/api/og/${story.ogType}`);
+    expect(JSON.stringify(meta.openGraph)).toContain(`/api/og/${story.ogType}?locale=${l}`);
     expect(String(meta.alternates?.canonical)).toMatch(new RegExp(`/${l}${story.path}$`));
   });
 
@@ -111,15 +102,11 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     const en = texts('en', 'stories')[id];
     const seo = PAGE_SEO_CONFIG[`learn/${id}`];
     expect([seo.title, seo.description]).toEqual([en.title, en.description]);
-    expect(isValidPageType(story.ogType)).toBe(true);
-    expect(PAGE_CONFIGS[story.ogType as OGPageType].title).toBe(en.title);
-    expect(PAGE_CONFIGS[story.ogType as OGPageType].subtitle).toBe(ELSEWHERE[id][0]);
-    expect(PAGE_CONFIGS[story.ogType as OGPageType].badge).toBe('Learn');
     const sitemap = read('apps/web/src/app/sitemap.ts');
     expect(sitemap).toContain(`'${story.path}': '${story.ogType}'`);
     expect(sitemap).toMatch(new RegExp(`'${story.path}': 0\\.\\d`));
     expect(read('apps/web/public/llms.txt')).toContain(
-      `[${en.title}](https://diboas.com/en${story.path}): ${ELSEWHERE[id][1]}
+      `[${en.title}](https://diboas.com/en${story.path}): ${LLMS_LINE[id]}
 `
     );
   });

@@ -8,7 +8,6 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
-import { isValidPageType, PAGE_CONFIGS } from '@/lib/og/templates';
 import { BTC_HISTORY_OG_TYPE, BTC_HISTORY_PATH, BTC_HISTORY_SEO_KEY } from '../metadata';
 
 const ROOT = path.resolve(__dirname, '../../../../../..');
@@ -40,8 +39,6 @@ describe('btc-history search texts', () => {
   );
 
   it('should give the page its own share card and list it in llms.txt', () => {
-    expect(isValidPageType(BTC_HISTORY_OG_TYPE)).toBe(true);
-    expect(PAGE_CONFIGS[BTC_HISTORY_OG_TYPE].title).toBe(page('en').title);
     const sitemap = readFileSync(path.join(ROOT, 'apps/web/src/app/sitemap.ts'), 'utf8');
     expect(sitemap).toContain(`'${BTC_HISTORY_PATH}': '${BTC_HISTORY_OG_TYPE}'`);
     expect(readFileSync(path.join(ROOT, 'apps/web/public/llms.txt'), 'utf8')).toContain(

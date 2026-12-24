@@ -1,4 +1,6 @@
 /** The data of a Learn story (docs #387). Texts live in the `stories` namespace under the same ids. */
+import type { OGPageType } from '@/lib/og';
+
 export type StorySourceLanguage = 'en' | 'pt' | 'es' | 'de';
 
 export interface StorySource {
@@ -58,7 +60,7 @@ export interface Story {
   path: string;
   /** Where the story's texts start in the flattened catalogue. */
   messages: string;
-  ogType: string;
+  ogType: OGPageType;
   /** Where and when, under the title (`period`). */
   period?: true;
   photos?: readonly StoryPhotoData[];

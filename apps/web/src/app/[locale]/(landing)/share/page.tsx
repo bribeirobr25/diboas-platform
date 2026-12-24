@@ -22,6 +22,7 @@ import { getSafeLocale, loadMessages } from '@diboas/i18n/server';
 import { pageTitle } from '@/lib/seo/pageTitle';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import styles from './share.module.css';
+import { shareImages } from '@/lib/og/shareImages';
 
 type ShareParam = 'type' | 'position' | 'name' | 'years' | 'tool' | 'value' | 'currency' | 'tone';
 
@@ -208,6 +209,7 @@ export async function generateMetadata({
   // Default metadata (I-2: was English-only for every locale; now localised)
   const title = og.default.title;
   const description = og.default.description;
+  const images = await shareImages('default', getSafeLocale(locale));
   return {
     title: pageTitle(title),
     description,
@@ -217,14 +219,7 @@ export async function generateMetadata({
       type: 'website',
       url: `${baseUrl}/${locale}`,
       siteName: 'diBoaS',
-      images: [
-        {
-          url: `${baseUrl}/api/og/default`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
+      images: images.openGraph,
     },
   };
 }

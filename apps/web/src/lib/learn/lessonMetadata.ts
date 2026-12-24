@@ -7,7 +7,7 @@
  * locale). Pattern matches `apps/web/src/app/[locale]/(landing)/security/page.tsx`
  * and the other locale-aware pages.
  *
- * The page-level OG image still comes from `/api/og/<key>`; canonical +
+ * The page-level OG image comes from `/api/og/<key>?locale=<locale>`; canonical +
  * hreflang alternates are computed from the URL.
  */
 
@@ -16,6 +16,8 @@ import { flattenMessages, loadMessages, type SupportedLocale } from '@diboas/i18
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { getLesson } from './registry';
+import type { OGPageType } from '@/lib/og';
+import { shareImages } from '@/lib/og/shareImages';
 
 const SITE_URL = SEO_DEFAULTS.siteUrl;
 // Root layout's `metadata.title.template` already appends ` | diBoaS`
@@ -43,18 +45,18 @@ function buildAlternates(path: string, currentLocale: SupportedLocale) {
   };
 }
 
-export function buildLearnMetadata(args: {
+export async function buildLearnMetadata(args: {
   locale: SupportedLocale;
   path: string;
-  ogImagePath: string;
+  ogType: OGPageType;
   fallbackTitle: string;
   fallbackDescription: string;
   seo: LearnSeoFields;
-}): Metadata {
-  const { locale, path, ogImagePath, fallbackTitle, fallbackDescription, seo } = args;
+}): Promise<Metadata> {
+  const { locale, path, ogType, fallbackTitle, fallbackDescription, seo } = args;
   const title = seo.title || fallbackTitle;
   const description = seo.description || fallbackDescription;
-  const ogImageUrl = `${SITE_URL}${ogImagePath}`;
+  const images = await shareImages(ogType, locale);
   const ogTitle = seo.ogTitle || title;
   const ogDescription = seo.ogDescription || description;
 
@@ -68,7 +70,7 @@ export function buildLearnMetadata(args: {
       type: 'article',
       locale,
       url: `${SITE_URL}/${locale}${path}`,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: ogTitle }],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
@@ -76,7 +78,7 @@ export function buildLearnMetadata(args: {
       creator: '@bribeiro_br',
       title: ogTitle,
       description: ogDescription,
-      images: [ogImageUrl],
+      images: images.twitter,
     },
     alternates: buildAlternates(path, locale),
   };
@@ -101,8 +103,7 @@ export async function generateLessonMetadata(
 
   // Phase 1: fallbacks come from the lesson's own PAGE_SEO_CONFIG entry
   // (registry invariant: every live lesson has one), never from hardcoded
-  // lesson-01 strings. Shared learn OG template registered in
-  // lib/og/templates.tsx; bespoke per-talk art is a later CMO iteration.
+  // lesson-01 strings. Each talk has its own picture (lib/og/templates.tsx).
   const seoConfig = (PAGE_SEO_CONFIG as Record<string, { title?: string; description?: string }>)[
     `learn/${lesson.slug}`
   ];
@@ -110,7 +111,7 @@ export async function generateLessonMetadata(
   return buildLearnMetadata({
     locale,
     path: `/learn/${lesson.slug}`,
-    ogImagePath: '/api/og/learn',
+    ogType: `learn-${lesson.slug}` as OGPageType,
     fallbackTitle: seoConfig?.title ?? 'Real Talk',
     fallbackDescription: seoConfig?.description ?? '',
     seo,
@@ -124,7 +125,7 @@ export async function generateLearnIndexMetadata(locale: SupportedLocale): Promi
   return buildLearnMetadata({
     locale,
     path: '/learn',
-    ogImagePath: '/api/og/learn',
+    ogType: 'learn',
     fallbackTitle: PAGE_SEO_CONFIG.learn.title,
     fallbackDescription: PAGE_SEO_CONFIG.learn.description,
     seo,

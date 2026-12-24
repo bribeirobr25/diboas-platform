@@ -1,27 +1,278 @@
 /**
- * OG template registry drift guard (learn redesign Phase 2, 2026-07-15).
- *
- * `isValidPageType` is a hand-maintained allowlist next to the PAGE_CONFIGS
- * record: Phase 1 added the 'learn' config but missed the allowlist, so
- * /api/og/learn silently served the default template (HTTP 200, wrong image;
- * invisible to status-code smokes). This guard makes the two sync points one:
- * every configured page type must validate, and validation must reject
- * unknown types.
+ * The words on every share picture, in every language, written here by hand (register 5.1169, lesson 5.1170: a test that
+ * reads its expected words from the page's own catalogue cannot notice a wrong one). They are the first thing a person
+ * sees of a shared page, so a new title is read here before it goes out.
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { getActiveLessons } from '@/lib/learn/registry';
+import sitemap from '@/app/sitemap';
+import { WORKBOOK } from '@/lib/tools-resources/registry';
+import { getPictureTitle } from '../pageTitle';
+import { isValidPageType, PAGE_PICTURES, type OGPageType } from '../templates';
 
-import { describe, it, expect } from 'vitest';
-import { PAGE_CONFIGS, isValidPageType } from '../templates';
+/** In the order of `LOCALES`. */
+const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
+const TITLES: Record<OGPageType, [string, string, string, string]> = {
+  default: ['diBoaS', 'diBoaS', 'diBoaS', 'diBoaS'],
+  b2c: [
+    'Money works better when it has a job.',
+    'Você não guarda dinheiro. Você guarda futuro.',
+    'Tu dinero necesita un plan. No otra promesa.',
+    'Geld braucht einen Plan. Nicht nur ein Konto.',
+  ],
+  b2b: [
+    'Cash needs a job.',
+    'Caixa precisa ter função.',
+    'Cada euro necesita una función.',
+    'Jeder Euro braucht eine Aufgabe.',
+  ],
+  strategies: [
+    'Find the Strategy That Fits Your Life',
+    'Encontre a estratégia que combina com a sua vida',
+    'Encuentra la estrategia que encaja con tu vida',
+    'Finde die Strategie, die zu deinem Leben passt',
+  ],
+  about: ['About diBoaS', 'Sobre o diBoaS', 'Sobre diBoaS', 'Über diBoaS'],
+  protocols: [
+    'Where Your Money Works',
+    'Onde seu dinheiro trabalha',
+    'Donde trabaja tu dinero',
+    'Wo dein Geld arbeitet',
+  ],
+  help: ['Help Center', 'Central de Ajuda', 'Centro de Ayuda', 'Hilfe-Center'],
+  security: ['Security', 'Segurança', 'Seguridad', 'Sicherheit'],
+  'legal-terms': ['Terms of Use', 'Termos de Uso', 'Términos de Uso', 'Nutzungsbedingungen'],
+  'legal-privacy': [
+    'Privacy Policy',
+    'Política de Privacidade',
+    'Política de Privacidad',
+    'Datenschutzerklärung',
+  ],
+  'legal-cookies': [
+    'Cookie Policy',
+    'Política de Cookies',
+    'Política de Cookies',
+    'Cookie-Richtlinie',
+  ],
+  tools: [
+    'Money Tools: free calculators and free workbook',
+    'Ferramentas financeiras: calculadoras e e-book grátis',
+    'Herramientas financieras: calculadoras y cuaderno gratis',
+    'Geld-Tools: kostenlose Rechner und Arbeitsheft',
+  ],
+  'tools-money-jobs': [
+    'Money Jobs Calculator',
+    'Calculadora Dinheiro com Função',
+    'Calculadora Dinero con Función',
+    'Geld mit Aufgabe Rechner',
+  ],
+  'tools-compound-interest': [
+    'Compound Interest Calculator',
+    'Calculadora de juros compostos',
+    'Calculadora de interés compuesto',
+    'Zinseszins-Rechner',
+  ],
+  'tools-retirement': [
+    'Retirement Calculator',
+    'Calculadora de aposentadoria',
+    'Calculadora de jubilación',
+    'Rentenrechner',
+  ],
+  'tools-emergency-fund': [
+    'Emergency Fund Calculator',
+    'Calculadora de reserva de emergência',
+    'Calculadora de fondo de emergencia',
+    'Notgroschen-Rechner',
+  ],
+  'tools-goal-savings': [
+    'Goal-Based Savings Calculator',
+    'Calculadora de poupança por metas',
+    'Calculadora de ahorro por metas',
+    'Zielsparen-Rechner',
+  ],
+  'tools-inflation-impact': [
+    'Inflation Impact Calculator',
+    'Calculadora de impacto da inflação',
+    'Calculadora de impacto de la inflación',
+    'Inflations-Rechner',
+  ],
+  'tools-time-to-target': [
+    'Time-to-Target Calculator',
+    'Calculadora de tempo até a meta',
+    'Calculadora de tiempo a la meta',
+    'Zielerreichungs-Rechner',
+  ],
+  'tools-currency-depreciation': [
+    'Currency Depreciation Calculator',
+    'Calculadora de desvalorização cambial',
+    'Calculadora de depreciación monetaria',
+    'Währungs-Wertverlust-Rechner',
+  ],
+  'tools-asset-history': [
+    'Asset History Calculator',
+    'Histórico de ativos',
+    'Historial de activos',
+    'Vermögensverlauf-Rechner',
+  ],
+  'tools-card-fees': [
+    'Card Fee Savings Calculator',
+    'Calculadora de taxas de cartão',
+    'Calculadora de comisiones de tarjeta',
+    'Kartengebühren-Rechner',
+  ],
+  'tools-idle-cash': [
+    'Idle Cash Yield Calculator',
+    'Calculadora de rendimento de caixa ocioso',
+    'Calculadora de rendimiento de efectivo ocioso',
+    'Liquiditäts-Rendite-Rechner',
+  ],
+  market: ['Adelaide Market', 'Adelaide Market', 'Adelaide Market', 'Adelaide Market'],
+  'market-bitcoin': [
+    'Adelaide Market: Bitcoin Macro Environment',
+    'Adelaide Market: Ambiente Macro do Bitcoin',
+    'Adelaide Market: Entorno Macro de Bitcoin',
+    'Adelaide Market: Bitcoin-Makro-Umfeld',
+  ],
+  'market-backdrop': [
+    'Adelaide Market: Macro Backdrop',
+    'Adelaide Market: Cenário Macro',
+    'Adelaide Market: Entorno Macro',
+    'Adelaide Market: Makro-Umfeld',
+  ],
+  learn: ['Real Talk', 'Bater um papo', 'Hablando claro', 'Klartext'],
+  'learn-compound-interest': [
+    'How money can grow',
+    'Como o dinheiro pode crescer',
+    'Cómo puede crecer el dinero',
+    'Wie Geld wachsen kann',
+  ],
+  'learn-money-objective': [
+    'What is this money for?',
+    'Pra que serve esse dinheiro?',
+    '¿Para qué es este dinero?',
+    'Wofür ist dieses Geld?',
+  ],
+  'learn-pay-yourself-first': [
+    'Making space for a goal',
+    'Abrindo espaço pra uma meta',
+    'Hacer espacio para un objetivo',
+    'Platz für ein Ziel schaffen',
+  ],
+  'learn-ten-percent': [
+    'What does 10% mean?',
+    'O que significam os 10%?',
+    '¿Qué significa el 10%?',
+    'Was bedeuten die 10%?',
+  ],
+  'learn-seventy-percent': [
+    'When income and expenses meet',
+    'Quando a renda encontra as despesas',
+    'Cuando los ingresos y los gastos se encuentran',
+    'Wenn Einkommen auf Ausgaben trifft',
+  ],
+  'learn-clearing-debt': [
+    'When interest is a cost',
+    'Quando os juros são um custo',
+    'Cuando los intereses son un coste',
+    'Wenn Zinsen Geld kosten',
+  ],
+  'learn-putting-it-together': [
+    'Putting the pieces together',
+    'Juntando as peças',
+    'Poniendo las piezas juntas',
+    'Alles zusammenbringen',
+  ],
+  'learn-bitcoin-history': [
+    'Bitcoin: The Human Story',
+    'Bitcoin: a história humana',
+    'Bitcoin: la historia humana',
+    'Bitcoin: Die menschliche Geschichte',
+  ],
+  'learn-gold-history': [
+    'Gold: the story of a metal people value',
+    'Ouro: a história de um metal valorizado pelas pessoas',
+    'Oro: la historia de un metal que valoramos',
+    'Gold: die Geschichte eines Metalls, dem Menschen Wert geben',
+  ],
+  'learn-monetary-reforms': [
+    'When countries change their money',
+    'Quando os países mudam o dinheiro',
+    'Cuando los países cambian su dinero',
+    'Wenn Länder ihr Geld verändern',
+  ],
+  'learn-franklin-compound-interest': [
+    'A gift designed to outlive its giver',
+    'Uma ajuda que atravessou gerações',
+    'Una ayuda que pasó de generación en generación',
+    'Eine Hilfe, die Generationen erreichte',
+  ],
+  'learn-growth-is-not-a-straight-line': [
+    'Growth is not a straight line',
+    'O dinheiro nem sempre cresce em linha reta',
+    'El dinero no siempre crece en línea recta',
+    'Geld wächst nicht immer gleichmäßig',
+  ],
+  'learn-germany-hyperinflation-1923': [
+    "When tomorrow's groceries cost more",
+    'Quando a compra de amanhã sai mais cara',
+    'Cuando la compra de mañana cuesta más',
+    'Wenn der Einkauf morgen mehr kostet',
+  ],
+};
 
-describe('OG page-type registry', () => {
-  it.each(Object.keys(PAGE_CONFIGS))(
-    'isValidPageType accepts configured page type "%s"',
-    (pageType) => {
-      expect(isValidPageType(pageType)).toBe(true);
+describe('the words on the share pictures', () => {
+  it('should cover every language', () => {
+    expect([...LOCALES].sort()).toEqual([...SUPPORTED_LOCALES].sort());
+  });
+
+  it.each(Object.entries(TITLES))('should be the approved ones on "%s"', async (page, titles) => {
+    const shown = await Promise.all(LOCALES.map((l) => getPictureTitle(page as OGPageType, l)));
+    expect(shown).toEqual(titles);
+  });
+
+  it('should be listed here for every picture', () => {
+    expect(Object.keys(TITLES).sort()).toEqual(Object.keys(PAGE_PICTURES).sort());
+  });
+});
+
+describe('the pictures', () => {
+  it('should reject a page that does not exist, also one named like a part of every object', () => {
+    for (const page of ['not-a-page', '', 'toString', 'constructor', '__proto__'])
+      expect(isValidPageType(page), page).toBe(false);
+  });
+
+  it('should exist for every talk', () => {
+    const talks = getActiveLessons();
+    expect(talks).toHaveLength(7);
+    for (const { slug } of talks) expect(isValidPageType(`learn-${slug}`), slug).toBe(true);
+  });
+
+  it('should be named in the sitemap in the language of the page, each with a title of its own', () => {
+    const images = sitemap().flatMap(({ url, images = [] }) => images.map((i) => ({ url, i })));
+    expect(images.length).toBeGreaterThan(100);
+    for (const { url, i } of images) {
+      const locale = new URL(url).pathname.split('/')[1];
+      if (url.endsWith(WORKBOOK.path)) continue; // one file per language (workbook.test.ts)
+      expect(i, url).toMatch(new RegExp(`/api/og/(?!default)[a-z0-9-]+\\?locale=${locale}$`));
     }
-  );
+  });
 
-  it('should reject unknown page types (default-template fallback stays intentional)', () => {
-    expect(isValidPageType('not-a-page')).toBe(false);
-    expect(isValidPageType('')).toBe(false);
+  it('should be open to every search engine and network that robots.txt speaks to', () => {
+    const groups = readFileSync(path.resolve(__dirname, '../../../../public/robots.txt'), 'utf8')
+      .split(/^User-agent: /m)
+      .slice(1);
+    expect(groups.length).toBeGreaterThanOrEqual(3);
+    for (const group of groups) {
+      const rules = [...group.matchAll(/^(Allow|Disallow): (\/\S*)/gm)].filter(([, , start]) =>
+        '/api/og/learn?locale=de'.startsWith(start)
+      );
+      // Most robots obey the longest rule that fits, some the first: both must find the picture open.
+      const [longest] = [...rules].sort((a, b) => b[2].length - a[2].length);
+      expect(rules[0]?.[1], group).toBe('Allow');
+      expect(longest?.[1], group).toBe('Allow');
+    }
   });
 });

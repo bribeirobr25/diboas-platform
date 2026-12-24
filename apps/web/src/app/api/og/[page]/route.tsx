@@ -1,24 +1,21 @@
 /**
  * Dynamic OG Image Generation API
  *
- * Generates Open Graph images for social sharing
- * Uses Next.js ImageResponse for server-side image generation
- *
- * Usage: /api/og/[page]
- * - /api/og/default - Default diBoaS branding
- * - /api/og/b2c - B2C landing page
- * - /api/og/b2b - B2B landing page
- * - /api/og/strategies - Strategies page
- * - /api/og/future-you - Future You calculator
+ * The picture a shared page shows, with the page's own title: /api/og/<page>?locale=de.
+ * The pages are listed in lib/og/templates.tsx. An address without a language (shared before
+ * 5.1169) or with an unknown one speaks English; an unknown page gets the plain diBoaS picture.
  */
 
 import { ImageResponse } from 'next/og';
+import { isValidLocale } from '@diboas/i18n/server';
 import { getOGTemplate, isValidPageType } from '@/lib/og';
+import { getPictureTitle } from '@/lib/og/pageTitle';
 import { checkRateLimit, getClientIP, createRateLimitHeaders } from '@/lib/security/rateLimiter';
 import { RATE_LIMIT_CONFIG } from '@/config/env';
 import { Logger } from '@/lib/monitoring/Logger';
 
-export const runtime = 'edge';
+// Not on the edge: the title is read from the page's catalogue, which does not belong in an edge bundle.
+export const runtime = 'nodejs';
 
 export async function GET(request: Request, { params }: { params: Promise<{ page: string }> }) {
   try {
@@ -42,8 +39,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ page
     // Validate page type
     const pageType = isValidPageType(page) ? page : 'default';
 
-    // Generate the OG image template
-    const template = getOGTemplate(pageType);
+    const language = new URL(request.url).searchParams.get('locale') ?? '';
+    const locale = isValidLocale(language) ? language : 'en';
+    const template = getOGTemplate(pageType, await getPictureTitle(pageType, locale));
 
     return new ImageResponse(template, {
       width: 1200,

@@ -6,7 +6,8 @@ import { StructuredData } from '@/components/SEO/StructuredData';
 import { ToolsIndex, TOOLS_VIEWS, type ToolsView } from '@/components/Sections/ToolsIndex';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
-import { seoService, socialCardMetadata } from '@/lib/seo';
+import { seoService } from '@/lib/seo';
+import { socialCardMetadata } from '@/lib/seo/socialCard';
 import {
   buildToolsIndexStructuredData,
   SHIPPED_TOOLS,
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: ToolsPageProps): Promise<Meta
     title: pageTitle(title),
     description,
     // SEO-6: emit the render-ready `tools` OG template as a social card.
-    ...socialCardMetadata('tools', title, description, validLocale),
+    ...(await socialCardMetadata('tools', title, description, validLocale)),
     alternates: {
       canonical: seoService.generateCanonicalUrl('/tools', validLocale),
       languages,

@@ -10,8 +10,8 @@
  *     that own their metadata or are deliberately unindexed). Unknown new
  *     routes FAIL — declaring SEO intent is mandatory.
  *  3. Learn flip pairs: live registry talks ↔ config entries (both-or-neither).
- *  4. OG parity: every PAGE_CONFIGS key is accepted by isValidPageType
- *     (source-level; the Phase-1 /api/og/learn silent-default class).
+ *  4. Share pictures: the title of every row in lib/og/templates.tsx exists in ALL 4
+ *     locales (the words themselves are pinned in templates.test.ts).
  *  5. Per-locale seo keys: every namespace carrying seo.title/seo.description
  *     has them in ALL 4 locales, within bounds, em-dash-free.
  *
@@ -124,31 +124,28 @@ while ((m = talkRe.exec(registry))) {
     errors.push(`announced talk "${slug}" must NOT have a PAGE_SEO_CONFIG entry (sitemap leak)`);
 }
 
-// ---------- OG parity ----------
+// ---------- share pictures ----------
+// Every row of the picture table names a catalogue and a key: the words exist in all four languages.
+const LOCALES = ['en', 'pt-BR', 'es', 'de'];
 const og = read('apps/web/src/lib/og/templates.tsx');
-// Parse the WHOLE PAGE_CONFIGS block (comment-robust: keys may have comment
-// lines between the key and its first prop).
-const cfgStart = og.indexOf('PAGE_CONFIGS');
-const cfgBlock = og.slice(cfgStart, og.indexOf('} as const', cfgStart));
-const ogKeys = [...cfgBlock.matchAll(/^  '?([a-z][a-z0-9-]*)'?: \{/gm)].map((x) => x[1]);
-if (ogKeys.length < 20)
+const table = og.slice(og.indexOf('const PICTURES'), og.indexOf('} as const satisfies'));
+const ogKeys = [...table.matchAll(/^  '?([a-z][a-z0-9-]*)'?: \{/gm)].map((x) => x[1]);
+const titles = [...table.matchAll(/title: \['([^']+)', '([^']+)'\]/g)];
+// All but the plain picture have a title of their own.
+if (ogKeys.length < 40 || titles.length !== ogKeys.length - 1)
   errors.push(
-    `parser sanity: only ${ogKeys.length} OG PAGE_CONFIGS keys parsed (expected 20+) — source format changed; update this script`
+    `parser sanity: ${ogKeys.length} share pictures and ${titles.length} titles parsed (expected 40+ and one title less) — source format changed; update this script`
   );
-// Bound the allowlist to the array literal and STRIP COMMENTS before
-// matching — a comment mentioning a key must never satisfy the check
-// (mutation-audit finding, 2026-07-17).
-const fnStart = og.indexOf('function isValidPageType');
-const validBlock = og.slice(fnStart, og.indexOf('].includes', fnStart)).replace(/\/\/[^\n]*/g, '');
-for (const k of ogKeys) {
-  if (!validBlock.includes(`'${k}'`))
-    errors.push(
-      `OG page type "${k}" is in PAGE_CONFIGS but NOT in isValidPageType — /api/og/${k} silently serves the default template`
-    );
+for (const [, namespace, key] of titles) {
+  for (const loc of LOCALES) {
+    const catalogue = JSON.parse(read(`packages/i18n/translations/${loc}/${namespace}.json`));
+    const title = key.split('.').reduce((at, part) => at?.[part], catalogue);
+    if (typeof title !== 'string' || !title.trim())
+      errors.push(`share picture: ${loc}/${namespace}.json has no "${key}"`);
+  }
 }
 
 // ---------- per-locale seo keys ----------
-const LOCALES = ['en', 'pt-BR', 'es', 'de'];
 const enDir = path.join(ROOT, 'packages/i18n/translations/en');
 const nsWithSeo = fs.readdirSync(enDir).filter((f) => {
   if (!f.endsWith('.json')) return false;
