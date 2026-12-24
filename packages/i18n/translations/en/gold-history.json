@@ -19,7 +19,7 @@
     "readName": "Read the story: {title}",
     "periods": "Timeline periods",
     "historical": "Historical record",
-    "report": "Dated report",
+    "report": "Report from a specific date",
     "approximate": "Approximate date",
     "whatHappened": "What happened",
     "whyItMatters": "Why it matters",
@@ -40,7 +40,7 @@
     "copy": "Copy story link",
     "copied": "Link copied",
     "copyError": "Could not copy the link. Copy the address from your browser.",
-    "end": "The history is still being written. This collection ends with dated evidence, not predictions.",
+    "end": "The history is still being written. This collection ends with evidence from specific dates, not predictions.",
     "related": "Related stories",
     "inflation": "Explore the impact of inflation",
     "currency": "Explore currency changes",
@@ -55,7 +55,7 @@
   },
   "periods": {
     "ancient": "Ancient objects",
-    "early": "Trade and early mining",
+    "early": "Trade and colonial mining",
     "mining": "Mining and monetary links",
     "monetary": "International monetary arrangements",
     "markets": "Modern markets",
@@ -78,7 +78,7 @@
   "stories": {
     "egypt-gold-jewellery": {
       "title": "A necklace that meant more than wealth",
-      "lead": "In ancient Egypt, gold belonged to stories of power, belief and craftsmanship, not just money.",
+      "lead": "In ancient Egypt, gold belonged to stories of power, belief and craftsmanship, not only wealth.",
       "dateLabel": "c. 1887–1878 BCE",
       "place": "Egypt",
       "whatHappened": "The necklace and pendant associated with Princess Sithathoryunet date to about 1887–1878 BCE. Their gold and coloured stones carry royal and religious imagery. The object was found among her jewellery at Lahun.",
@@ -93,7 +93,7 @@
       "lead": "A stamped coin made it easier to recognise a piece of metal as something intended for payment.",
       "dateLabel": "c. 560–546 BCE",
       "place": "Lydia (present-day Türkiye)",
-      "whatHappened": "The Metropolitan Museum holds a Lydian gold stater dating to about 560–546 BCE, from the time of Croesus. The faces of a lion and bull are visible on it. It is an example of a ruler putting an identifiable design on a precious-metal coin.",
+      "whatHappened": "The Metropolitan Museum holds a Lydian gold stater dating to about 560–546 BCE, from the time of Croesus. The front halves of a lion and a bull face each other on it. It is an example of a ruler putting an identifiable design on a precious-metal coin.",
       "whyItMatters": "Imagine having to weigh and test every piece of metal at a market stall. A recognisable piece of coinage can make that exchange simpler, although trust in its issuer still matters.",
       "limits": "This specific coin does not establish that Lydia invented money, that every coin was genuine or that all transactions used gold.",
       "imageAlt": "Lydian gold coin with a lion and bull facing each other",
@@ -120,7 +120,7 @@
       "whatHappened": "Gold from West Africa was exchanged across Saharan routes. When Mansa Musa travelled on pilgrimage to Mecca, accounts of his stop in Cairo describe a remarkable distribution of gold and a fall in the local value of the metal.",
       "whyItMatters": "Even a scarce material has a market price. When much more of something reaches a particular market, its value there can change; travel and trade can connect distant communities.",
       "limits": "Historical accounts cannot establish an exact quantity or price path. This episode does not prove that more gold always produces the same effect everywhere.",
-      "imageAlt": "Original schematic route between three points, with gold circles; not geographical map",
+      "imageAlt": "Drawing of a dotted route between three gold circles; not a map",
       "keywords": "Mansa Musa, Sahara, Cairo, pilgrimage"
     },
     "brazil-minas-gold": {
@@ -128,10 +128,10 @@
       "lead": "In colonial Brazil, discoveries in the late seventeenth century drew people to the region now called Minas Gerais. Gold changed towns, trade and people's lives.",
       "dateLabel": "Late 17th to 18th centuries",
       "place": "Colonial Brazil · Minas Gerais",
-      "whatHappened": "Mining expanded quickly in the first half of the eighteenth century and later declined. It generated wealth and tax revenue for the Portuguese crown. The industry also intensified the forced transportation and enslavement of African people. Settlements expanded around the extraction economy.",
+      "whatHappened": "Mining expanded quickly in the first half of the eighteenth century and later declined. It generated wealth and tax revenue for the Portuguese crown. The industry also intensified the forced transportation and enslavement of African people. Settlements expanded around the extraction economy. Enslaved Black and mixed-race people came to be more than half of the population of Minas Gerais.",
       "whyItMatters": "A valuable material does not automatically make life better for everyone who produces it. It matters who does the work, who controls the resource and who receives its proceeds.",
       "limits": "This history is not a celebration of the gold rush, a present-day judgement about every mine, or a numerical comparison of gold prices.",
-      "imageAlt": "Schematic mine and unequal flow of gold",
+      "imageAlt": "Drawing of a mine from which gold flows in unequal parts",
       "keywords": "Minas Gerais, mining, slavery"
     },
     "british-convertibility-1821": {
@@ -142,7 +142,7 @@
       "whatHappened": "Between 1797 and 1821 the Bank of England was temporarily relieved of its obligation to exchange banknotes for gold. The Coinage Act of 1816 legally established the gold standard, and convertibility was restored in 1821.",
       "whyItMatters": "Think of a written receipt that can be exchanged for a particular material under specific rules. Such a promise changes how people and institutions can use the note, but the institution must be able to honour it.",
       "limits": "Gold convertibility did not guarantee stable prices, equal access or freedom from financial crises. These dates concern Britain, not all countries.",
-      "imageAlt": "Schematic paper note linked to gold bars",
+      "imageAlt": "Drawing of a paper note and gold bars exchanged in both directions",
       "keywords": "Bank of England, gold standard, convertibility"
     },
     "california-gold-rush": {
@@ -150,7 +150,7 @@
       "lead": "In January 1848, gold was discovered at Sutter's Mill in California. People travelled from far away hoping to change their lives.",
       "dateLabel": "January 1848",
       "place": "California · United States",
-      "whatHappened": "Gold seekers arrived in large numbers in 1849. The US Mint began making new gold denominations and in 1854 opened its San Francisco branch to turn mined gold into coins. The rush also brought harm to Indigenous communities and environmental disturbance.",
+      "whatHappened": "Gold seekers arrived in large numbers in 1849. The US Mint began making new gold denominations and in 1854 opened its San Francisco branch to turn mined gold into coins. The rush was devastating for Indigenous peoples: land was taken, diseases spread and many people were killed. Mining also damaged the environment.",
       "whyItMatters": "Even after somebody finds gold, it must be recognised, processed and exchanged before it pays for daily needs. Extraction and the surrounding services can change an economy, with benefits and costs distributed unevenly.",
       "limits": "The discovery did not make every miner rich, and historic gold coins do not establish future returns. This chapter is not a celebration of displacement or exploitation.",
       "imageAlt": "Old photograph in an ornate case: a bearded man in a wide-brimmed hat and dark shirt looks at the camera",
@@ -162,10 +162,10 @@
       "lead": "The discovery of goldfields in the Witwatersrand in 1886 transformed the region around what became Johannesburg.",
       "dateLabel": "1886",
       "place": "Witwatersrand · South Africa",
-      "whatHappened": "Extracting gold from progressively deeper deposits required capital, labour, machinery and ventilation. Mining changed migration, industry and infrastructure, while the history of South African mining is intertwined with unequal rights and later environmental costs.",
+      "whatHappened": "Extracting gold from progressively deeper deposits required capital, labour, machinery and ventilation. Mining changed migration, industry and infrastructure. The mines relied on Black migrant workers, who were kept on very low wages, and left lasting environmental costs.",
       "whyItMatters": "Gold in a vault has a material history. Its price does not show the lives of the people who mined it or the cost of managing the land and water afterwards.",
       "limits": "A discovery date does not describe every mine or all labour conditions, and it does not prove that more extraction benefits everyone.",
-      "imageAlt": "Schematic city above a deep mining shaft and water",
+      "imageAlt": "Drawing of a city above a deep mining shaft and water",
       "keywords": "Johannesburg, goldfield, mine"
     },
     "uk-leaves-gold": {
@@ -176,7 +176,7 @@
       "whatHappened": "The British system linked sterling to gold bullion at a fixed price. Maintaining that link became increasingly difficult, and Britain suspended it in September 1931. Banknotes continued to be used, but the terms of their connection to gold had changed.",
       "whyItMatters": "A promise to exchange money for gold is a rule maintained by institutions; it depends on their capacity to meet it. Money can continue to serve daily transactions when the monetary arrangement changes.",
       "limits": "The episode does not establish that one monetary system is always better than another, or that everyone's savings changed in the same way.",
-      "imageAlt": "Schematic banknote with a broken link to gold",
+      "imageAlt": "Drawing of a banknote with a broken link to gold",
       "keywords": "sterling, gold standard, 1931"
     },
     "us-gold-reserve-act": {
@@ -187,7 +187,7 @@
       "whatHappened": "The 1933 measures ended domestic conversion and restricted private holdings of many forms of monetary gold, subject to exceptions. The Gold Reserve Act of 1934 transferred monetary gold from the Federal Reserve to the US Treasury. The official price became $35 per fine troy ounce, up from $20.67.",
       "whyItMatters": "Rules about possession, conversion and official prices can be different from the market value of an object. Knowing those differences helps explain what monetary decisions meant to households and institutions.",
       "limits": "This was a specific US historical policy with exemptions, not a worldwide rule, not current legal advice, and not evidence that a comparable decision is imminent.",
-      "imageAlt": "Schematic institutional transfer of gold between vaults",
+      "imageAlt": "Drawing of gold being transferred from one vault to another",
       "keywords": "Gold Reserve Act, Roosevelt, Treasury"
     },
     "bretton-woods": {
@@ -210,7 +210,7 @@
       "whatHappened": "The London Gold Pool had used official reserves to support gold's official dollar price. After its collapse, the seven remaining members agreed on a two-tier arrangement: official monetary transactions could continue under the official price while the private market could set its own price.",
       "whyItMatters": "Think of an official accounting rule and the amount someone actually offers at a shop. Both may refer to gold, but they describe different kinds of transactions. A label alone is not enough to compare the numbers.",
       "limits": "The two-tier system did not make gold prices uniform or remove pressure on the official arrangement. It does not show how a private person could exchange dollars at the official price.",
-      "imageAlt": "Schematic gold bar branching into an official and a private transaction path",
+      "imageAlt": "Drawing of a gold bar with two separate paths, one official and one private",
       "keywords": "London Gold Pool, two-tier, price"
     },
     "gold-window-1971": {
@@ -233,7 +233,7 @@
       "whatHappened": "Their joint statement confirmed that gold remained part of monetary reserves and set a framework for planned sales and related activities. The agreement was intended to reduce uncertainty around uncoordinated official sales; it did not set a private person's gold price.",
       "whyItMatters": "When a large holder changes how it buys or sells, other participants may pay attention. Understanding who is trading and why is different from assuming that the price must go in a particular direction.",
       "limits": "The statement covered its signatories and a defined period. It was not a global ban on gold sales or a guarantee of prices or returns.",
-      "imageAlt": "Schematic several bank vaults linked by an agreement document",
+      "imageAlt": "Drawing of several bank vaults linked by an agreement",
       "keywords": "Central Bank Gold Agreement, ECB, sales"
     },
     "gold-trust-shares": {
@@ -241,10 +241,10 @@
       "lead": "A gold investment trust formed in the United States in November 2004 illustrates how a person can obtain exposure to a metal's price without keeping a physical bar at home.",
       "dateLabel": "November 2004",
       "place": "United States",
-      "whatHappened": "The trust later known as SPDR Gold Trust held metal and issued shares representing a beneficial interest in the trust. Its filings explain that its objective is to follow bullion's price, less expenses, and that large authorised participants handle certain creation and redemption mechanisms.",
+      "whatHappened": "The trust later known as SPDR Gold Trust held metal and issued shares, each standing for a small part of the trust. Its filings explain that it aims to follow bullion's price, less expenses, and that only large approved firms can have shares created or hand them back to the trust.",
       "whyItMatters": "A paper or digital record of a share is not the same as a ring or a bar in one's own possession. The share's value depends on gold prices, product costs, legal terms and market conditions. Different forms of ownership have different practical implications.",
       "limits": "This one historical product is not a recommendation, not a claim that every gold fund has the same structure, and not a guarantee of access to the underlying bars, gains or safety.",
-      "imageAlt": "Schematic vaulted gold and three separate share records",
+      "imageAlt": "Drawing of a vault linked to three separate share records",
       "keywords": "SPDR Gold Trust, shares, gold fund"
     },
     "london-electronic-benchmark": {
@@ -252,10 +252,10 @@
       "lead": "On 20 March 2015, the new LBMA Gold Price auction replaced the earlier London Gold Fixing with an electronically administered process.",
       "dateLabel": "20 March 2015",
       "place": "London · United Kingdom",
-      "whatHappened": "The independent administrator used an auction to bring eligible buy and sell interest together and establish a benchmark for London-deliverable gold. The benchmark is a specified reference used in markets, not the price of every jewellery purchase or sale.",
+      "whatHappened": "The independent administrator used an auction to match buyers and sellers and set a reference price for gold delivered in London. Markets use this benchmark, but it is not the price of every jewellery purchase or sale.",
       "whyItMatters": "If a person asks what a ring is worth, the reference price of fine gold is only one part of the answer. Weight, purity, craftsmanship, fees and the price a buyer offers may differ.",
       "limits": "A benchmark is not a guaranteed dealing price, a profit forecast or free redistributable historical data. This story reports a dated change, not present live pricing.",
-      "imageAlt": "Schematic buy and sell offers coming together around gold",
+      "imageAlt": "Drawing of buy and sell offers coming together around gold",
       "keywords": "LBMA, London Gold Fixing, benchmark"
     },
     "india-gold-schemes": {
@@ -266,7 +266,7 @@
       "whatHappened": "The government launched a Gold Monetisation Scheme, Sovereign Gold Bond Scheme and Indian Gold Coin programme. These were different arrangements: deposits of eligible metal, a government-issued financial claim linked to gold, and coins. The stated policy sought to mobilise domestic holdings and reduce reliance on gold imports.",
       "whyItMatters": "A family jewel, a deposit agreement and a bond are not interchangeable. One may carry sentimental value; others are contracts with terms about payments, costs, maturity and redemption.",
       "limits": "The announcement describes the 2015 launch, not today's availability or suitability. It does not show that every household participated, that gold always earns interest, or that a family should give up jewellery.",
-      "imageAlt": "Three separate schematic objects: jewellery, a deposit record and a bond",
+      "imageAlt": "Drawing of three separate objects: jewellery, a deposit record and a bond",
       "keywords": "Gold Monetisation, sovereign gold bonds, jewellery"
     },
     "shanghai-gold-benchmark": {
@@ -277,7 +277,7 @@
       "whatHappened": "The exchange introduced a process in which eligible participants' buy and sell interest was brought towards balance in several rounds. The price was expressed in Chinese yuan, creating a different reference context from London's dollar-denominated benchmark.",
       "whyItMatters": "Imagine two receipts for gold, one in yuan and one in dollars. Before comparing them, you have to know the unit of weight, currency conversion, timing and market terms. A difference may reflect more than the metal itself.",
       "limits": "The exchange's launch is not an independent judgment of its superiority, not proof all prices are interchangeable and not evidence that one currency will replace another.",
-      "imageAlt": "Two schematic market receipts connected to a gold bar",
+      "imageAlt": "Drawing of two notes connected to a gold bar",
       "keywords": "Shanghai Gold Exchange, yuan, benchmark"
     },
     "gold-agreement-ends": {
@@ -288,7 +288,7 @@
       "whatHappened": "They described a market that had developed since the first agreement in 1999, including improved liquidity and a wider investor base. The signatories stated that gold remained an important reserve asset while no longer renewing the formal coordination framework.",
       "whyItMatters": "An institution can change the way it manages an asset without declaring the asset irrelevant. It helps to distinguish the asset, the institution's holdings, and the particular agreement used to manage them.",
       "limits": "The decision did not mean all central banks stopped holding or trading gold, nor did it establish a single future policy or price.",
-      "imageAlt": "Schematic agreement page ending while gold remains in vault",
+      "imageAlt": "Drawing of a crossed-out agreement beside a vault",
       "keywords": "ECB, Central Bank Gold Agreement, expiry"
     },
     "zimbabwe-zig": {
@@ -296,10 +296,10 @@
       "lead": "On 5 April 2024, Zimbabwe introduced the currency Zimbabwe Gold, or ZiG. Its name drew attention to the gold held among the country's reserves.",
       "dateLabel": "5 April 2024",
       "place": "Zimbabwe",
-      "whatHappened": "The country's report to the IMF described the ZiG as anchored by a basket of foreign currency and precious metals held by its central bank. It was introduced alongside changes to exchange-rate and monetary arrangements. That is a specific currency design, not the same thing as handing over a gold coin for a purchase.",
+      "whatHappened": "An IMF report described the ZiG as anchored by a basket of foreign currency and precious metals held by its central bank. It was introduced alongside changes to exchange-rate and monetary arrangements. That is a specific currency design, not the same thing as handing over a gold coin for a purchase.",
       "whyItMatters": "A family may be paid in a currency whose stated design refers to reserves. What matters in daily life is whether it can be used to buy goods and how its purchasing power and exchange arrangements work in practice.",
-      "limits": "The launch did not guarantee stability, convertibility into a physical gold bar for every holder or a future gold standard elsewhere.",
-      "imageAlt": "Schematic new currency note above a basket of foreign currency and gold",
+      "limits": "The launch did not guarantee stability, convertibility into a physical gold bar for every holder or a future gold standard elsewhere. On 27 September 2024, less than six months later, its value against the US dollar fell by about 43% in a day.",
+      "imageAlt": "Drawing of a banknote above a basket of foreign currency and gold",
       "keywords": "ZiG, Zimbabwe Gold, reserves, currency"
     },
     "gold-in-things-2026": {
@@ -310,7 +310,7 @@
       "whatHappened": "Gold's conductivity and resistance to corrosion make it useful in manufacturing. The report distinguishes global uses and notes that electronics consumption was unchanged in the first nine months of 2025 compared with the same period of 2024, while jewellery consumption decreased. Mining, refining and recycling also shape supply.",
       "whyItMatters": "A ring, an electronic component and a gold bar may contain the same metal for different reasons. Demand for gold is not solely about governments or investors; different uses and supply decisions matter.",
       "limits": "These are estimates for specified periods, not live demand, a forecast of the price, or a recommendation about holding gold.",
-      "imageAlt": "Schematic ring, circuit board and gold bar",
+      "imageAlt": "Drawing of a ring, a circuit board and a gold bar",
       "keywords": "USGS, electronics, jewellery, recycling"
     },
     "gold-reserves-report-2026": {
@@ -321,7 +321,7 @@
       "whatHappened": "The ECB estimated that gold accounted for 27% of total official foreign reserves, defined in this measure to include foreign-exchange and gold holdings, at end-2025. The market value of existing gold holdings changes when prices change; purchases and sales can also alter the share. The ECB says much of the increase came from valuation; holding the gold price at its end-2023 level, its estimated gold share was 16%.",
       "whyItMatters": "A household balance can look larger when the price of an existing asset rises, even without adding to it. A central bank reserve is different from household money, but the distinction between quantity and market value helps to read both figures carefully.",
       "limits": "The dated report is not a forecast of the gold price, a claim that the dollar is about to disappear, or evidence that household saving decisions should copy central banks. Official reserves and currency use measure different things. Physical gold does not pay interest by itself and can be costly to store.",
-      "imageAlt": "Schematic balance of reserve gold and currency; not a quantitative chart",
+      "imageAlt": "Drawing of a balance with gold on one side and currency on the other; not a chart of amounts",
       "keywords": "ECB, official reserves, valuation, 2025"
     }
   }

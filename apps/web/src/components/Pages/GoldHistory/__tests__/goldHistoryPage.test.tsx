@@ -4,7 +4,7 @@
  * labels drawings and real pictures honestly, and its dialogs open, move and close with focus where it belongs.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -82,9 +82,14 @@ describe('GoldHistoryPage', () => {
           expect(text).not.toContain(drawn);
           expect(text).toContain(m[`gold-history.stories.${e.id}.caption`]);
           expect(text).toContain(e.image.credit);
+          expect(text).toContain(e.image.license);
         }
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`gold-history.stories.${e.id}.imageAlt`]
+        );
+        // The card behind the dialog carries the same label or caption.
+        expect(document.querySelector('#gold-current figcaption')?.textContent).toBe(
+          e.image.kind === 'drawing' ? drawn : m[`gold-history.stories.${e.id}.caption`]
         );
         cleanup();
       }
@@ -154,6 +159,110 @@ describe('GoldHistoryPage', () => {
     expect(document.activeElement).toBe(read());
   });
 
+  it('should copy an address that opens the same story', async () => {
+    open('#story-witwatersrand');
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderPage();
+    fireEvent.click(await screen.findByText(en['gold-history.ui.copy']));
+    await screen.findAllByText(en['gold-history.ui.copied']);
+    const url = new URL(writeText.mock.calls[0][0]);
+    cleanup();
+    open(url.hash);
+    renderPage();
+    expect((await screen.findByRole('dialog')).textContent).toContain(title('witwatersrand'));
+    expect(url.pathname).toBe('/en/learn/gold-history');
+  });
+
+  it('should count the stories from one', () => {
+    renderPage();
+    const counter = () => document.querySelector('.cinema-navigation p')?.textContent;
+    expect(counter()).toBe('Story 1 of 22');
+    fireEvent.click(document.querySelectorAll('.cinema-navigation button')[1]);
+    expect(counter()).toBe('Story 2 of 22');
+  });
+
+  it('should start another story at its top', () => {
+    renderPage();
+    fireEvent.click(read());
+    const body = document.querySelector('[role="dialog"] article')?.parentElement as HTMLElement;
+    body.scrollTop = 400;
+    fireEvent.click(within(screen.getByRole('dialog')).getByText(title(goldEvents[1].id)));
+    expect(body.scrollTop).toBe(0);
+  });
+
+  it('should link to tools that exist', async () => {
+    const tools = { currency: 'currency-depreciation', inflation: 'inflation-impact' };
+    for (const e of goldEvents.filter((x) => x.tool)) {
+      open(`#story-${e.id}`);
+      renderPage();
+      const slug = tools[e.tool as keyof typeof tools];
+      const links = [...(await screen.findByRole('dialog')).querySelectorAll('a')];
+      expect(links.map((a) => a.getAttribute('href'))).toContain(`/tools/${slug}`);
+      expect(
+        existsSync(
+          path.resolve(__dirname, `../../../../app/[locale]/(landing)/tools/${slug}/page.tsx`)
+        )
+      ).toBe(true);
+      cleanup();
+    }
+  });
+
+  it('should filter the archive by period and label its drawings', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: en['gold-history.ui.explore'] }));
+    const drawn = goldEvents.filter((e) => e.image.kind === 'drawing');
+    expect(screen.getAllByText(en['gold-history.ui.illustration'])).toHaveLength(drawn.length);
+    fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'ancient' } });
+    expect(
+      [...document.querySelectorAll('[data-id]')].map((r) => r.getAttribute('data-id'))
+    ).toEqual(goldEvents.filter((e) => e.period === 'ancient').map((e) => e.id));
+  });
+
+  it.each([
+    [true, 'instant'],
+    [false, 'smooth'],
+  ])('should move the ruler without animation for less motion: %s', (reduce, behavior) => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: reduce } as MediaQueryList);
+    renderPage();
+    fireEvent.click(document.querySelectorAll('.cinema-navigation button')[1]);
+    expect(Element.prototype.scrollTo).toHaveBeenLastCalledWith(
+      expect.objectContaining({ behavior })
+    );
+  });
+
+  it('should make the page behind an open dialog inert, and only then', () => {
+    const { container } = renderPage();
+    fireEvent.click(read());
+    expect(container.inert).toBe(true);
+    const backdrop = screen.getByRole('dialog').parentElement as HTMLElement;
+    expect(backdrop.inert).toBeFalsy();
+    // A press that began on the text and ended outside is a selection, not a wish to close.
+    fireEvent.mouseDown(screen.getByRole('dialog'));
+    fireEvent.click(backdrop);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    cleanup();
+    expect(container.inert).toBe(false);
+  });
+
+  it('should keep focus on the control used, where the browser does not focus a clicked button', () => {
+    renderPage();
+    const next = document.querySelectorAll<HTMLElement>('.cinema-navigation button')[1];
+    fireEvent.click(next);
+    expect(document.activeElement).toBe(next);
+  });
+
+  it('should leave the browser its own shortcuts on the ruler', () => {
+    renderPage();
+    const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as Element;
+    fireEvent.keyDown(tab(), { key: 'ArrowRight', altKey: true });
+    expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+    fireEvent.keyDown(tab(), { key: 'ArrowRight' });
+    expect(tab().id).toBe('gold-tab-lydia-gold-coin');
+    fireEvent.keyDown(tab(), { key: 'ArrowLeft' });
+    expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+  });
+
   it('should link 1944 and 1971 to each other', async () => {
     open('#story-bretton-woods');
     renderPage();
@@ -186,6 +295,9 @@ describe('GoldHistoryPage', () => {
     const box = screen.getByRole('searchbox');
     fireEvent.change(box, { target: { value: 'Mansa Musa' } });
     expect([...rows()].map((r) => r.getAttribute('data-id'))).toEqual(['mali-gold-trade']);
+    // What the story does not tell, and a picture's caption, are searchable too.
+    fireEvent.change(box, { target: { value: 'exploitation' } });
+    expect([...rows()].map((r) => r.getAttribute('data-id'))).toContain('california-gold-rush');
     fireEvent.change(box, { target: { value: 'zzzz' } });
     expect(rows()).toHaveLength(0);
     expect(screen.getByText(en['gold-history.ui.emptyHint'])).toBeTruthy();

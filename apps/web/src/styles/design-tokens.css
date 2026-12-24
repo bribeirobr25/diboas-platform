@@ -289,7 +289,7 @@
      own background colour, so a drawing has no visible edge. goldHistoryContrast.test.ts holds every text pair. */
   --gold-history-forest: #213c34;
   --gold-history-ground: #172f29;
-  --gold-history-line: #608276; /* controls and frames on forest (3:1) */
+  --gold-history-line: #668a7c; /* control borders on forest, chronology on paper (3:1 on both) */
   --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
 
   /* ===================================================================

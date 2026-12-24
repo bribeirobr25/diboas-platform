@@ -128,8 +128,8 @@
           "url": "https://brasil500anos.ibge.gov.br/territorio-brasileiro-e-povoamento/construcao-do-territorio/descoberta-do-ouro.html"
         },
         {
-          "name": "Arquivo Nacional: Decadência do ouro",
-          "url": "https://historialuso.an.gov.br/index.php/historia-luso-brasileira/assuntos/brasil/85-ouro-e-diamantes-na-colonia-americana/174-sala-de-aula/4707-decadencia-do-ouro"
+          "name": "Governo de Minas Gerais: Conheça a história do Estado de Minas Gerais",
+          "url": "https://www.mg.gov.br/pagina/historia"
         },
         {
           "name": "Arquivo Público Mineiro: A exploração de ouro e diamantes",
@@ -193,7 +193,7 @@
         },
         {
           "name": "US National Park Service: The California gold rush",
-          "url": "https://home.nps.gov/cali/learn/historyculture/california-gold-rush.htm"
+          "url": "https://www.nps.gov/cali/learn/historyculture/california-gold-rush.htm"
         },
         {
           "name": "US National Park Service: Native Americans and the Yosemite",
@@ -233,6 +233,10 @@
         {
           "name": "South African Government: Mine water report",
           "url": "https://www.gov.za/sites/default/files/gcis_document/201409/acidreport0.pdf#page=53"
+        },
+        {
+          "name": "South African History Online: The history of Migrant Labour in South Africa",
+          "url": "https://sahistory.org.za/article/history-migrant-labour-south-africa"
         }
       ],
       "image": {
@@ -344,6 +348,10 @@
         {
           "name": "Federal Reserve History: Nixon ends convertibility of US dollars to gold",
           "url": "https://www.federalreservehistory.org/essays/gold-convertibility-ends"
+        },
+        {
+          "name": "US Department of State, Office of the Historian: Foreign Relations 1969–1976, volume III, document 145",
+          "url": "https://history.state.gov/historicaldocuments/frus1969-76v03/d145"
         }
       ],
       "image": {
@@ -455,6 +463,10 @@
         {
           "name": "LBMA: Precious metal prices",
           "url": "https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices"
+        },
+        {
+          "name": "LBMA: LBMA Gold Price FAQs",
+          "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price/lbma-gold-price"
         }
       ],
       "image": {
@@ -563,6 +575,10 @@
         {
           "name": "International Monetary Fund: Zimbabwe, technical assistance report 2025",
           "url": "https://www.imf.org/-/media/Files/Publications/TAR/2025/English/tarea2025076-source-pdf.ashx#page=13"
+        },
+        {
+          "name": "International Monetary Fund: Zimbabwe, 2025 Article IV Consultation",
+          "url": "https://www.imf.org/en/-/media/files/publications/cr/2025/english/1zweea2025001-source-pdf.pdf"
         }
       ],
       "image": {

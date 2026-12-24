@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { firstOfPeriod, goldEventIds, goldEvents, goldPeriods, goldReviewedAt } from '../data';
 import timeline from '../timeline.json';
+import { APPROVED } from './approved';
 
 const WEB = path.resolve(__dirname, '../../../..');
 const TRANSLATIONS = path.resolve(WEB, '../../packages/i18n/translations');
@@ -38,9 +39,41 @@ const FIELDS = [
 ];
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Object.values(value as object).flatMap(strings);
-const numbers = (text: string) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
+const numbers = (text: string) =>
+  (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(',', '.')).sort();
+/** Interface texts that are rightly the same as in English. */
+const SAME_WORD = ['approxYear', 'credit'];
+/** Advice and price promises in the four languages. Denials ("did not guarantee", "no predictions") pass. */
+const ADVICE = new RegExp(
+  [
+    'safe (choice|investment|haven)|guaranteed (return|profit|gain|growth)|(price|value) will (rise|increase|grow|go up)|you should (buy|sell|invest)|buy(ing)? gold now|good time to (buy|invest)|risk-free',
+    'retornos? garantidos?|investimento seguro|porto seguro|(preço|valor) vai (subir|aumentar)|você deve(ria)? (comprar|vender|investir)|compre ouro|sem risco',
+    'rentabilidad garantizada|rendimientos? garantizados?|inversión segura|valor refugio|(precio|valor) (subirá|aumentará|va a subir)|deberías (comprar|vender|invertir)|compra oro|sin riesgo',
+    'garantierte[nrs]? (Rendite|Ertr|Gewinn)|sichere (Anlage|Investition|Wahl)|sicherer Hafen|(Preis|Wert) wird (steigen|zunehmen)|du solltest (kaufen|verkaufen|investieren)|kaufe? (jetzt )?Gold|risikofrei',
+  ].join('|'),
+  'i'
+);
 
 describe('gold timeline data', () => {
+  it('should keep every story as approved', () => {
+    expect(
+      goldEvents.map((e) => [
+        e.id,
+        e.year,
+        e.approximate ? 'approximate' : 'exact',
+        e.record,
+        e.period,
+        e.topic,
+        path.basename(e.image.file),
+        `${e.image.width}x${e.image.height}`,
+        e.terms.join(' '),
+        e.related.join(' '),
+        e.tool ?? '',
+        e.sources.map((s) => s.url),
+      ])
+    ).toEqual(APPROVED);
+  });
+
   it('should hold the 22 approved stories in chronological order', () => {
     expect(goldEventIds).toHaveLength(22);
     expect(new Set(goldEventIds).size).toBe(22);
@@ -78,7 +111,8 @@ describe('gold timeline data', () => {
 
   it('should carry no internal planning id and a real review date', () => {
     expect(JSON.stringify(timeline)).not.toMatch(/GOLD-\d|MON-\d|SAV-\d|#\d{3}"|maintenanceId/);
-    expect(Number.isNaN(Date.parse(goldReviewedAt))).toBe(false);
+    expect(Date.parse(goldReviewedAt)).toBeGreaterThanOrEqual(Date.parse('2026-12-24'));
+    expect(Date.parse(goldReviewedAt)).toBeLessThanOrEqual(Date.now() + 86_400_000);
   });
 });
 
@@ -113,14 +147,31 @@ describe('gold timeline texts', () => {
       for (const id of goldEventIds) {
         for (const field of ['title', 'lead', 'whatHappened', 'whyItMatters', 'limits'])
           expect(c.stories[id][field], `${id}.${field}`).not.toBe(en.stories[id][field]);
-        const facts = (x: Texts) =>
-          numbers(`${x.lead} ${x.whatHappened} ${x.limits}`)
-            .map((n) => n.replace(',', '.'))
-            .filter((n) => /^(1[0-9]{3}|20[0-9]{2}|\d+\.\d+|16|27|35)$/.test(n));
-        expect(new Set(facts(c.stories[id])), id).toEqual(new Set(facts(en.stories[id])));
+        for (const field of [...FIELDS, 'caption'].filter((f) => f !== 'keywords')) {
+          // "eighteenth century" is "século XVIII" and "18. Jahrhundert": words in one language, digits in another.
+          if (id === 'brazil-minas-gold' && field !== 'limits' && field !== 'whyItMatters')
+            continue;
+          expect(numbers(c.stories[id][field] ?? ''), `${id}.${field}`).toEqual(
+            numbers(en.stories[id][field] ?? '')
+          );
+        }
       }
+      for (const term of Object.keys(en.glossary))
+        expect(numbers(c.glossary[term]), term).toEqual(numbers(en.glossary[term]));
+      // Names that are the same word in both languages.
+      const same = Object.entries(c.ui).filter(([k, v]) => v === en.ui[k]);
+      expect(same.map(([k]) => k).filter((k) => !SAME_WORD.includes(k))).toEqual([]);
+      for (const id of goldEventIds)
+        expect(c.stories[id].imageAlt, id).not.toBe(en.stories[id].imageAlt);
+      expect(Object.values(c.periods).filter((v) => Object.values(en.periods).includes(v))).toEqual(
+        []
+      );
     }
   );
+
+  it.each(SUPPORTED_LOCALES)('should give no advice and promise nothing about gold in %s', (l) => {
+    for (const s of strings(catalogue(l))) expect(s).not.toMatch(ADVICE);
+  });
 
   it('should explain a term once: in the note, not again in the story', () => {
     for (const locale of SUPPORTED_LOCALES) {
@@ -161,9 +212,17 @@ describe('gold timeline pictures', () => {
     ]);
     // The picture's own date, which is not always the story's.
     const years = ['1887', '560', '376', '1850', '1944', '1971'];
+    const holders = [
+      'Metropolitan Museum',
+      'Metropolitan Museum',
+      'Metropolitan Museum',
+      'Getty',
+      'FRASER',
+      'Nixon Presidential Library',
+    ];
     originals.forEach((e, i) => {
       if (e.image.kind !== 'original') return;
-      expect(e.image.credit.length, e.id).toBeGreaterThan(20);
+      expect(e.image.credit, e.id).toContain(holders[i]);
       expect(e.image.license, e.id).toMatch(/^(CC0|Public domain|Unrestricted)/);
       expect(new URL(e.image.source).protocol).toBe('https:');
       for (const locale of SUPPORTED_LOCALES)

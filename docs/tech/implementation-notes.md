@@ -1417,13 +1417,16 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 
 - **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
   `components/Pages/BtcHistory`, navigation and search from `lib/btc-history`. They find the page through `#history`,
-  `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay.
+  `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay. The hook's
+  optional second argument is how this page scrolls back to its card; Bitcoin keeps the default.
 - **Dialogs use the house `useFocusTrap`,** not Bitcoin's native `<dialog>` (that is a page-only exception). They are
-  rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes.
+  rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes. The rest of the page is `inert`
+  meanwhile (Safari's Tab skips buttons, so the trap alone let focus out), and the backdrop's grid row is bounded, or the
+  dialog grows to its content and nothing scrolls on a phone.
 - **Colours are tokens** (`--gold-history-*`), not literals. The card's ground is the drawings' own background colour.
 - **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
   sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
-  scene is ever generated. Changing a file means changing its name or its recorded checksum in `timeline.json`.
+  scene is ever generated. A changed picture gets a new file name (`/assets/` is cached for a year) and a new checksum in `timeline.json`.
 - **1944 and 1971 are told only here;** other Learn pages link to `#story-bretton-woods` and
   `#story-gold-window-1971`. Story ids are public addresses: never rename one.
 - Gates GOLD-INVARIANTS-1 and GOLD-JOURNEY-1.

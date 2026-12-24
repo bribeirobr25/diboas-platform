@@ -36,10 +36,14 @@ describe('gold history colours', () => {
     ['editorial-muted', 'surface-paper', 3],
     ['gold-history-forest', 'surface-paper', 3],
     ['gold-history-line', 'surface-paper', 3],
-    ['gold-history-line', 'gold-history-forest', 2.5],
+    ['gold-history-line', 'gold-history-forest', 3],
   ])('should give %s on %s at least %s:1', (front, back, least) => {
     expect(colour(front)).toMatch(/^#[0-9a-f]{6}$/i);
     expect(ratio(front, back)).toBeGreaterThanOrEqual(least);
+  });
+
+  it('should show pictures whole', () => {
+    expect(css).toMatch(/\.picture \{[^}]*object-fit: contain;/);
   });
 
   it('should take every colour from a token', () => {

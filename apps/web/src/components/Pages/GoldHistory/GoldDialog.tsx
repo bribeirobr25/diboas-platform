@@ -1,7 +1,8 @@
 'use client';
 /**
  * The shell of the page's two dialogs. Focus stays inside and returns to the control that opened it (`useFocusTrap`,
- * the house rule for modals); Escape, the close button and a click on the backdrop close it. Rendered at the end of
+ * the house rule for modals). The rest of the page is `inert` meanwhile: the trap alone acts only on the first and last
+ * control, and Safari's Tab skips buttons, so there it walked out into the page behind. Escape, the close button and a click on the backdrop close it. Rendered at the end of
  * `body` so the site header cannot cover it.
  */
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
@@ -32,6 +33,21 @@ export function GoldDialog({
   children,
 }: GoldDialogProps) {
   const box = useRef<HTMLDivElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const pressedBackdrop = useRef(false);
+  // Before the trap: cleanups run in this order, and focus cannot return to a control that is still inert.
+  useEffect(() => {
+    const behind = [...document.body.children].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== backdrop.current && !el.inert
+    );
+    behind.forEach((el) => {
+      el.inert = true;
+    });
+    return () =>
+      behind.forEach((el) => {
+        el.inert = false;
+      });
+  }, []);
   useFocusTrap(box as RefObject<HTMLElement>, true, { onEscape: onClose, returnFocusTo });
   useEffect(() => {
     const overflow = document.body.style.overflow;
@@ -43,9 +59,14 @@ export function GoldDialog({
 
   return createPortal(
     <div
+      ref={backdrop}
       className={styles.backdrop}
+      // A press that starts and ends on the backdrop closes: not a text selection dragged out of the dialog.
       onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) onClose();
+        pressedBackdrop.current = ev.target === ev.currentTarget;
+      }}
+      onClick={(ev) => {
+        if (pressedBackdrop.current && ev.target === ev.currentTarget) onClose();
       }}
     >
       <div

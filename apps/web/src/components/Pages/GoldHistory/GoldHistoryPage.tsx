@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, LucideIcon } from '@/components/UI/LucideIcon';
+import type { MoveSource } from '@/lib/btc-history/navigation';
 import { createSearch, numberMarks } from '@/lib/btc-history/search';
 import {
   firstOfPeriod,
@@ -39,6 +40,17 @@ function useStoryTitle(title: string | null) {
   }, [title]);
 }
 
+/** Bring the current story back into view, unless its button already is, or the reader has just arrived at the top. */
+function showCurrentStory() {
+  const button = currentStoryButton();
+  const card = document.getElementById('gold-current');
+  if (!button || !card || (window.scrollY === 0 && !location.hash)) return;
+  const header = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+  const { top, bottom } = button.getBoundingClientRect();
+  if (top >= header && bottom <= window.innerHeight) return;
+  card.scrollIntoView({ behavior: 'instant' });
+}
+
 export function GoldHistoryPage() {
   const text = useGoldText();
   const { t } = text;
@@ -58,7 +70,7 @@ export function GoldHistoryPage() {
             date: st.dateLabel,
             topic: `${st.topicName} ${st.periodName}`,
             yearText: st.yearLabel,
-            sections: [st.place, st.whatHappened, st.whyItMatters],
+            sections: [st.place, st.whatHappened, st.whyItMatters, st.limits, st.caption ?? ''],
             keywords: st.keywords,
           }),
         ])
@@ -70,22 +82,24 @@ export function GoldHistoryPage() {
   const archiveButton = useRef<HTMLButtonElement>(null);
   const picked = useRef(false);
   const { selected, overlay, move, openOverlay, closeOverlay, nextInStory, pickFromArchive } =
-    useTimelineHistory(goldEventIds);
+    useTimelineHistory(goldEventIds, showCurrentStory);
   const index = Math.max(0, goldEventIds.indexOf(selected));
   const story = stories[index];
   useStoryTitle(overlay === 'story' ? story.title : null);
 
-  // A story picked in the archive: show its card, not the top of the page. The shared hook scrolls to the top one frame
-  // after the pick, so this runs in the frame after that.
+  /** Safari does not focus a clicked button; without focus the shared hook takes the reader to the card's top. */
+  function moveFrom(control: HTMLButtonElement, to: number, source: MoveSource) {
+    control.focus({ preventScroll: true });
+    move(to, source);
+  }
+
   function pick(id: string) {
+    // Read when the archive unmounts, before the next frame.
     picked.current = true;
     pickFromArchive(id);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        picked.current = false;
-        document.getElementById('gold-current')?.scrollIntoView({ behavior: 'instant' });
-      })
-    );
+    requestAnimationFrame(() => {
+      picked.current = false;
+    });
   }
 
   return (
@@ -114,7 +128,7 @@ export function GoldHistoryPage() {
               key={p}
               type="button"
               aria-current={story.period === p ? 'true' : undefined}
-              onClick={() => move(firstOfPeriod(p), 'jump')}
+              onClick={(ev) => moveFrom(ev.currentTarget, firstOfPeriod(p), 'jump')}
             >
               {t(`gold-history.periods.${p}`)}
             </button>
@@ -154,7 +168,11 @@ export function GoldHistoryPage() {
           </div>
 
           <div className={`cinema-navigation ${styles.steps}`}>
-            <button type="button" disabled={index === 0} onClick={() => move(index - 1, 'step')}>
+            <button
+              type="button"
+              disabled={index === 0}
+              onClick={(ev) => moveFrom(ev.currentTarget, index - 1, 'step')}
+            >
               <LucideIcon icon={ArrowLeft} size="md" />
               <span>{t('gold-history.ui.previous')}</span>
             </button>
@@ -164,7 +182,7 @@ export function GoldHistoryPage() {
             <button
               type="button"
               disabled={index === stories.length - 1}
-              onClick={() => move(index + 1, 'step')}
+              onClick={(ev) => moveFrom(ev.currentTarget, index + 1, 'step')}
             >
               <span>{t('gold-history.ui.next')}</span>
               <LucideIcon icon={ArrowRight} size="md" />

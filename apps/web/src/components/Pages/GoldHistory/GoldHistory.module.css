@@ -307,6 +307,8 @@
   inset: 0;
   z-index: var(--z-index-consent-settings);
   display: grid;
+  /* a bounded row: with the default one the dialog grows to its content and its body never scrolls */
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   background: var(--gold-history-ground);
 }
@@ -385,7 +387,6 @@
   line-height: var(--line-height-snug);
 }
 
-.story .figcaption,
 .story figcaption {
   color: var(--text-on-paper-muted);
 }

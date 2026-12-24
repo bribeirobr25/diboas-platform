@@ -1,6 +1,6 @@
 'use client';
 /** The chronology: one tab per story, moved with the arrow keys, Home and End. It scrolls inside itself. */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import type { MoveSource } from '@/lib/btc-history/navigation';
 import { prefersReducedMotion } from '../BtcHistory/dom';
 import type { GoldStory, GoldText } from './useGoldText';
@@ -27,7 +27,10 @@ export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
     });
   }, [selectedId]);
 
-  const target = (key: string, from: number) => {
+  const target = (ev: KeyboardEvent, from: number) => {
+    // Alt+Left and the like belong to the browser.
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return null;
+    const { key } = ev;
     if (key === 'Home') return 0;
     if (key === 'End') return stories.length - 1;
     if (key === 'ArrowLeft') return Math.max(0, from - 1);
@@ -54,7 +57,7 @@ export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
           tabIndex={i === index ? 0 : -1}
           onClick={() => onMove(i, 'ruler')}
           onKeyDown={(ev) => {
-            const to = target(ev.key, i);
+            const to = target(ev, i);
             if (to === null) return;
             ev.preventDefault();
             onMove(to, 'ruler');

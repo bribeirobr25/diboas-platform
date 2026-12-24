@@ -148,6 +148,9 @@ export function GoldArchiveDialog({
                   </span>
                   <span className={styles.rowTitle}>{s.title}</span>
                   <span className={styles.rowLead}>{s.lead}</span>
+                  {s.image.kind === 'drawing' ? (
+                    <span className={styles.rowMeta}>{t('gold-history.ui.illustration')}</span>
+                  ) : null}
                 </span>
               </button>
             </li>

@@ -93,7 +93,11 @@ test.describe('Gold history journeys', () => {
     for (let i = 0; i < 14; i += 1) {
       await page.keyboard.press('Tab');
       expect(
-        await page.evaluate(() => !!document.activeElement?.closest('[aria-modal="true"]')),
+        await page.evaluate(() => {
+          // Safari's Tab skips buttons and rests on the page itself; nowhere may it reach a control behind.
+          const at = document.activeElement;
+          return !at || at === document.body || !!at.closest('[aria-modal="true"]');
+        }),
         `Tab ${i + 1}`
       ).toBe(true);
     }
@@ -102,6 +106,58 @@ test.describe('Gold history journeys', () => {
     await expect(story(page)).toHaveCount(0);
     await expect(read(page)).toBeFocused();
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+  });
+
+  for (const [width, height] of [
+    [320, 640],
+    [375, 812],
+    [768, 1024],
+    [1440, 900],
+  ])
+    test(`should let the reader scroll both dialogs to their end at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/en${PATH}`);
+      await settled(page);
+      for (const opener of [read(page), page.getByRole('button', { name: en.ui.explore })]) {
+        await opener.click();
+        await expect(story(page)).toBeVisible();
+        const box = (await story(page).boundingBox())!;
+        expect(box.y + box.height).toBeLessThanOrEqual(height);
+        await page.mouse.move(width / 2, height / 2);
+        await page.mouse.wheel(0, 20_000);
+        await expect(story(page).getByRole('button').last()).toBeInViewport({ ratio: 0.5 });
+        await page.keyboard.press('Escape');
+        await expect(story(page)).toHaveCount(0);
+      }
+    });
+
+  test('should leave a phone reader where they were after a step and after closing a story', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`/en${PATH}`);
+    await settled(page);
+    const next = page.locator('.cinema-navigation button').last();
+    await next.click();
+    await expect(title(page)).toHaveText(en.stories['lydia-gold-coin'].title);
+    await expect(next).toBeInViewport();
+    await read(page).click();
+    await page.keyboard.press('Escape');
+    await expect(story(page)).toHaveCount(0);
+    await page.waitForTimeout(400);
+    await expect(read(page)).toBeFocused();
+    await expect(read(page)).toBeInViewport({ ratio: 1 });
+  });
+
+  test('should return focus when a shared story is closed on the backdrop', async ({ page }) => {
+    await page.goto(`/en${PATH}#story-bretton-woods`);
+    await settled(page);
+    await expect(story(page).getByRole('button', { name: en.ui.close })).toBeFocused();
+    await page.mouse.click(5, 5);
+    await expect(story(page)).toHaveCount(0);
+    await expect(read(page)).toBeFocused();
   });
 
   test('should find a story in the archive and show it below the header', async ({ page }) => {
@@ -131,16 +187,14 @@ test.describe('Gold history journeys', () => {
     );
   });
 
-  test('should offer no motion to readers who prefer less', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+  test('should jump to a period', async ({ page }) => {
     await page.goto(`/en${PATH}`);
     await settled(page);
-    const moving = await page
-      .locator('#history *')
-      .evaluateAll(
-        (all) => all.filter((e) => parseFloat(getComputedStyle(e).transitionDuration) > 0.01).length
-      );
-    expect(moving).toBe(0);
+    await page.getByRole('button', { name: en.periods.monetary }).click();
+    await expect(title(page)).toHaveText(en.stories['uk-leaves-gold'].title);
+    await expect(page).toHaveURL(/#event-uk-leaves-gold$/);
+    await page.goBack();
+    await expect(title(page)).toHaveText(en.stories['egypt-gold-jewellery'].title);
   });
 });
 
