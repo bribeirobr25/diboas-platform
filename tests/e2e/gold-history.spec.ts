@@ -268,6 +268,10 @@ for (const locale of LOCALES) {
     await check('story', MODAL);
     await page.keyboard.press('Escape');
     await expect(story(page)).toHaveCount(0);
+    // The two ways off the page stay in the reader's language, without help from a redirect.
+    await expect(page.locator(`#history a[href="/${locale}/learn"]`)).toHaveCount(1);
+    await page.evaluate(() => (location.hash = '#story-zimbabwe-zig'));
+    await expect(story(page).locator(`a[href="/${locale}/learn/monetary-reforms"]`)).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 }

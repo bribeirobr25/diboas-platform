@@ -203,6 +203,26 @@ describe('links out of the stories', () => {
     }
   );
 
+  it.each([
+    ['en', 'on 27 september 2024'],
+    ['pt-BR', 'em 27 de setembro de 2024'],
+    ['es', 'el 27 de septiembre de 2024'],
+    ['de', 'am 27. september 2024'],
+  ])('should tell the fall of the ZiG as the gold timeline does in %s', (locale, date) => {
+    const gold = JSON.parse(
+      readFileSync(path.join(TRANSLATIONS, locale, 'gold-history.json'), 'utf8')
+    );
+    const article = strings(catalogue(locale)['monetary-reforms']);
+    for (const text of [
+      gold.stories['zimbabwe-zig'].limits as string,
+      article.find((x) => x.toLowerCase().includes(date)) ?? '',
+    ]) {
+      const told = text.slice(text.toLowerCase().indexOf(date));
+      expect(told.toLowerCase().startsWith(date)).toBe(true);
+      expect(told.match(/\d+%/)?.[0]).toBe('43%');
+    }
+  });
+
   it('should say beside its tools that nothing here is a prediction or an offer', () => {
     const DENIAL: Record<StoryId, [string, Record<string, string>]> = {
       'monetary-reforms': [

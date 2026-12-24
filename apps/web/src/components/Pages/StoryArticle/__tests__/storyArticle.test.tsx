@@ -238,6 +238,20 @@ describe('Learn story article', () => {
     expect(page.querySelector('details')).toBeNull();
   });
 
+  it.each([
+    ['en', 'Balance (interest kept)', 'Interest that year', 'Starting value: 100'],
+    ['pt-BR', 'Saldo (juros mantidos)', 'Juros do ano', 'Valor inicial: 100'],
+    ['es', 'Saldo (sin retirar intereses)', 'Intereses del año', 'Valor inicial: 100'],
+    ['de', 'Guthaben (Zinsen bleiben)', 'Zinsen des Jahres', 'Ausgangswert: 100'],
+  ])('should name columns and dashed lines rightly in %s', (l, balance, interest, start) => {
+    show('franklin-compound-interest', l);
+    const heads = screen.getAllByRole('columnheader').map((head) => head.textContent);
+    expect(heads.slice(1)).toEqual([balance, interest]);
+    // Both charts of the growth story start at the same value.
+    show('growth-is-not-a-straight-line', l);
+    expect(screen.getAllByText(start)).toHaveLength(2);
+  });
+
   it('should show the example as a table whose cells are read with their headings', () => {
     show('franklin-compound-interest', 'en');
     const table = screen.getByRole('table', { name: '100 units of money at 5% a year' });

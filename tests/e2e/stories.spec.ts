@@ -132,6 +132,13 @@ test.describe('The way back from a source', () => {
       await settled(page);
       const arrows = page.locator('li[id^="source-"] a[href^="#cite-"]');
       const targets = await arrows.evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+      // The number of the source each arrow stands beside: the passage it leads to carries the same one.
+      const numbers = await arrows.evaluateAll((els) =>
+        els.map((el) => {
+          const source = el.closest('li')!;
+          return String([...source.parentElement!.children].indexOf(source) + 1);
+        })
+      );
       expect(targets.length).toBeGreaterThan(3);
       expect(new Set(targets).size).toBe(targets.length);
       // Large enough for a finger, whole on a small phone, and none on top of another.
@@ -156,6 +163,7 @@ test.describe('The way back from a source', () => {
         const passage = page.locator(target);
         await expect(passage).toBeInViewport({ ratio: 1 });
         await expect(passage).toBeFocused();
+        await expect(passage).toHaveText(numbers[i]);
       }
     });
 });

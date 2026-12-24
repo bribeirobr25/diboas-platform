@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { leaks, readSource, sourceFiles } from '@/test/browserImports';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { STORY_CARDS } from '../cards';
@@ -102,10 +103,22 @@ describe('the set of stories', () => {
     expect(
       sources.filter((f) => f.startsWith('components/Pages/StoryArticle/')).filter(client)
     ).toEqual([]);
-    expect(
-      sources.filter(client).filter((f) => read(`apps/web/src/${f}`).includes('stories/registry'))
-    ).toEqual([]);
   });
+
+  it('should not reach browser code through another file either (the way is printed)', () => {
+    const registry = (_: string, f?: string) => !!f && /lib\/stories\/registry\.ts$/.test(f);
+    expect(leaks(sourceFiles, readSource, registry)).toEqual([]);
+    // It sees one planted two files away from Gold's page.
+    const page = path.join(SRC, 'components/Pages/GoldHistory/GoldHistoryPage.tsx');
+    const data = path.join(SRC, 'lib/gold-history/data.ts');
+    const planted = (f: string) =>
+      f === page
+        ? "'use client';\nimport { goldEvents } from '@/lib/gold-history/data';"
+        : f === data
+          ? "import { STORIES } from '@/lib/stories/registry';"
+          : '';
+    expect(leaks([page], planted, registry)).toHaveLength(1);
+  }, 20_000);
 });
 
 describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {

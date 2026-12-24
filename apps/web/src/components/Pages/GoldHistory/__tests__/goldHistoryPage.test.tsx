@@ -342,6 +342,18 @@ describe('GoldHistoryPage', () => {
     }
   });
 
+  it.each([
+    ['en', 'Zimbabwe', '1 story'],
+    ['pt-BR', 'Zimbábue', '1 história'],
+    ['es', 'Zimbabue', '1 historia'],
+    ['de', 'Simbabwe', '1 Geschichte'],
+  ])('should count one story in the singular in %s', (l, query, one) => {
+    renderPage(l);
+    fireEvent.click(screen.getByRole('button', { name: messages(l)['gold-history.ui.explore'] }));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: query } });
+    expect(within(screen.getByRole('dialog')).getAllByRole('status')[0].textContent).toBe(one);
+  });
+
   it('should link 1944 and 1971 to each other', async () => {
     open('#story-bretton-woods');
     renderPage();
