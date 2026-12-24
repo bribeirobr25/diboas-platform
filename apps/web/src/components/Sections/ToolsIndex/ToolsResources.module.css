@@ -1,0 +1,122 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-heading);
+}
+
+.intro {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* On a phone the small cover stands beside the name; text and link follow in full width. */
+.card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas:
+    'cover text'
+    'more more';
+  gap: var(--spacing-md);
+  align-items: start;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-teal-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-teal-50);
+  overflow-wrap: break-word;
+}
+
+.cover {
+  grid-area: cover;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.more {
+  grid-area: more;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.kind,
+.badge {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.kind {
+  color: var(--color-teal-700);
+}
+
+.badge {
+  color: var(--color-slate-600);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-slate-900);
+}
+
+.about {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-slate-700);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--spacing-5xl);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.open:focus-visible {
+  outline: 2px solid var(--color-teal-700);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-areas:
+      'cover text'
+      'cover more';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+  }
+}

@@ -8,8 +8,9 @@
  */
 
 import { MetadataRoute } from 'next';
-import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
+import { WORKBOOK } from '@/lib/tools-resources/registry';
 
 // Iteration 4 §3.6 (2026-05-15): `'market'` removed. Companion edits made
 // below in PAGE_PRIORITIES + PATH_TO_OG_KEY. Page-level `noindex` meta is
@@ -38,6 +39,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
   '/tools/money-jobs': 0.8,
+  '/tools/resources/adelaide-money-workbook': 0.8,
   '/tools/compound-interest': 0.8,
   '/tools/retirement': 0.8,
   '/tools/emergency-fund': 0.8,
@@ -164,7 +166,9 @@ function buildLocalizedUrl(baseUrl: string, locale: string, path: string): strin
   return `${baseUrl}${localeSegment}${normalizedPath}` || baseUrl;
 }
 
-function getOgImageUrl(baseUrl: string, path: string): string {
+function getOgImageUrl(baseUrl: string, path: string, locale: SupportedLocale): string {
+  // The workbook has one picture per language, a normal file (docs #427).
+  if (path === WORKBOOK.path) return `${baseUrl}${WORKBOOK.editions[locale].shareImage}`;
   // '/learn' itself has an exact entry above; the prefix branch covers only
   // lesson sub-paths ('/learn/...'), so an unrelated future '/learn-x' page
   // can never inherit the learn template by accident.
@@ -180,8 +184,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   urls.forEach((url) => {
-    const ogImageUrl = getOgImageUrl(baseUrl, url);
-
     SUPPORTED_LOCALES.forEach((locale) => {
       const fullUrl = buildLocalizedUrl(baseUrl, locale, url);
 
@@ -190,9 +192,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: currentDate,
         changeFrequency: url === '/' ? 'daily' : 'weekly',
         priority: PAGE_PRIORITIES[url] ?? 0.5,
-        // OG image URL is locale-agnostic (the templates render English copy
-        // currently); per-locale OG variants would be a future enhancement.
-        images: [ogImageUrl],
+        // The templates render English copy in every locale; only a page with its own files
+        // (the workbook) has a picture per language.
+        images: [getOgImageUrl(baseUrl, url, locale)],
         alternates: {
           languages: SUPPORTED_LOCALES.reduce(
             (acc, lang) => {

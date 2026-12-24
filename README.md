@@ -39,7 +39,7 @@ flowchart TD
   end
 
   subgraph Packages["Monorepo packages (Turborepo + pnpm)"]
-    I18N["@diboas/i18n<br/>42 namespaces × 4 locales (lazy)"]
+    I18N["@diboas/i18n<br/>43 namespaces × 4 locales (lazy)"]
     UI["@diboas/ui — design system"]
     EMAIL["@diboas/email — Resend + retry/backoff"]
   end
@@ -65,7 +65,7 @@ flowchart TD
 
 - **Testing & CI:** strict TypeScript, **6,375 tests / 449 files (Vitest), measured 2026-11-12 on `main` `135f7de3`** across the workspace (web 3,519/241 · sandbox 1,998/154 · banking 181/7 · investing 102/6 · defi 509/40 · format 66/1 — tests/files per package, six per-package runs, none carried; both columns sum to the totals, checked by `review:counts`), Lighthouse CI + a Playwright/axe-core accessibility audit (WCAG 2.1 AA), and 13 GitHub Actions workflows: seven on every pull request (CI, security audit, accessibility, E2E, Lighthouse, the PR record, the market publish-drift check) and six on a schedule (the quarterly security scan, data freshness, and the /market lane's data collection, weekly refresh and their two watchdogs).
 - **Security:** per-request **nonce-based CSP** (`'unsafe-inline'` prohibited for scripts), **AES-256-GCM** encryption for PII at rest, **HMAC blind indexing**, Upstash rate limiting, DOMPurify sanitization, and CSRF protection on mutation endpoints.
-- **i18n:** 42 namespaces × 4 locales, lazy-loaded per locale × namespace, drift-guarded by a parity test.
+- **i18n:** 43 namespaces × 4 locales, lazy-loaded per locale × namespace, drift-guarded by a parity test.
 - **Monitoring:** Sentry, PostHog, and GA4 — all consent-gated and lazy-loaded behind a cookie-consent check.
 
 > **Product architecture is Phase 2+, not in this build.** The money product's design — non-custodial by design (users hold their own funds; diBoaS holds no key shares, and recovery runs through an integrated third-party provider), embedded wallets (Turnkey — secure enclaves with policy-controlled signing), multi-chain DeFi (stable strategies on Arbitrum, growth on Solana) — is roadmap. Those decisions live in [`CLAUDE.md`](./CLAUDE.md).
@@ -169,33 +169,34 @@ Full reference: `docs/monitoring/INFRASTRUCTURE_GUIDE.md`.
 
 ## Pages
 
-| Route                          | Description                                                                                                                                                          |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                            | B2C landing page (waitlist, comparison table, goals)                                                                                                                 |
-| `/business`                    | B2B landing page (Payment Fees + Idle Cash goal cards)                                                                                                               |
-| `/about`                       | About page (founder story, mission, beliefs)                                                                                                                         |
-| `/strategies`                  | Investment strategies                                                                                                                                                |
-| `/protocols`                   | Protocol transparency                                                                                                                                                |
-| `/help`                        | Help center (6 FAQ topics)                                                                                                                                           |
-| `/security`                    | Security information                                                                                                                                                 |
-| `/learn/<talk>`                | Real Talk — the 7-talk Money Basics series (3-beat talks + quiz + tool moment; Talk 1 embeds the calculator)                                                         |
-| `/tools`                       | Money tools landing — purpose-grouped calculators (11 tools)                                                                                                         |
-| `/tools/money-jobs`            | Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; the suite's entry point)                                                             |
-| `/tools/compound-interest`     | Compound interest calculator (tool variant — currency-hedge for non-USD)                                                                                             |
-| `/tools/retirement`            | Retirement planning calculator                                                                                                                                       |
-| `/tools/goal-savings`          | Goal savings calculator                                                                                                                                              |
-| `/tools/emergency-fund`        | Emergency fund time-to-target calculator                                                                                                                             |
-| `/tools/inflation-impact`      | Inflation impact calculator                                                                                                                                          |
-| `/tools/time-to-target`        | Time-to-target calculator                                                                                                                                            |
-| `/tools/currency-depreciation` | Currency depreciation calculator (with hedge math)                                                                                                                   |
-| `/tools/asset-history`         | Retrospective asset DCA replay (8 assets, monthly-precision FX path for cross-currency)                                                                              |
-| `/tools/card-fees`             | B2B card fee savings calculator                                                                                                                                      |
-| `/tools/idle-cash`             | B2B idle cash yield calculator                                                                                                                                       |
-| `/market`                      | Adelaide Market — multi-view macro family (umbrella + `/market/bitcoin` + `/market/backdrop`; weekly refresh pipeline; data from the private diBoaS Analytics store) |
-| `/email-preferences`           | Email unsubscribe / notification preferences                                                                                                                         |
-| `/delete-confirm`              | GDPR account/waitlist deletion confirmation                                                                                                                          |
-| `/share`                       | Social sharing redirect (OG metadata)                                                                                                                                |
-| `/legal/*`                     | Terms, Privacy, Cookies                                                                                                                                              |
+| Route                                      | Description                                                                                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                        | B2C landing page (waitlist, comparison table, goals)                                                                                                                 |
+| `/business`                                | B2B landing page (Payment Fees + Idle Cash goal cards)                                                                                                               |
+| `/about`                                   | About page (founder story, mission, beliefs)                                                                                                                         |
+| `/strategies`                              | Investment strategies                                                                                                                                                |
+| `/protocols`                               | Protocol transparency                                                                                                                                                |
+| `/help`                                    | Help center (6 FAQ topics)                                                                                                                                           |
+| `/security`                                | Security information                                                                                                                                                 |
+| `/learn/<talk>`                            | Real Talk — the 7-talk Money Basics series (3-beat talks + quiz + tool moment; Talk 1 embeds the calculator)                                                         |
+| `/tools`                                   | Money tools landing — purpose-grouped calculators (11 tools)                                                                                                         |
+| `/tools/money-jobs`                        | Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; the suite's entry point)                                                             |
+| `/tools/resources/adelaide-money-workbook` | Free 12-page workbook, to fill in or print, in four languages                                                                                                        |
+| `/tools/compound-interest`                 | Compound interest calculator (tool variant — currency-hedge for non-USD)                                                                                             |
+| `/tools/retirement`                        | Retirement planning calculator                                                                                                                                       |
+| `/tools/goal-savings`                      | Goal savings calculator                                                                                                                                              |
+| `/tools/emergency-fund`                    | Emergency fund time-to-target calculator                                                                                                                             |
+| `/tools/inflation-impact`                  | Inflation impact calculator                                                                                                                                          |
+| `/tools/time-to-target`                    | Time-to-target calculator                                                                                                                                            |
+| `/tools/currency-depreciation`             | Currency depreciation calculator (with hedge math)                                                                                                                   |
+| `/tools/asset-history`                     | Retrospective asset DCA replay (8 assets, monthly-precision FX path for cross-currency)                                                                              |
+| `/tools/card-fees`                         | B2B card fee savings calculator                                                                                                                                      |
+| `/tools/idle-cash`                         | B2B idle cash yield calculator                                                                                                                                       |
+| `/market`                                  | Adelaide Market — multi-view macro family (umbrella + `/market/bitcoin` + `/market/backdrop`; weekly refresh pipeline; data from the private diBoaS Analytics store) |
+| `/email-preferences`                       | Email unsubscribe / notification preferences                                                                                                                         |
+| `/delete-confirm`                          | GDPR account/waitlist deletion confirmation                                                                                                                          |
+| `/share`                                   | Social sharing redirect (OG metadata)                                                                                                                                |
+| `/legal/*`                                 | Terms, Privacy, Cookies                                                                                                                                              |
 
 All pages available in `/en`, `/pt-BR`, `/es`, `/de`.
 

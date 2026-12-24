@@ -1,0 +1,253 @@
+/**
+ * Gate WORKBOOK-JOURNEY-1: the free workbook (docs #427) on the production build. A first-time visitor, without an
+ * account or a cookie choice, gets the approved file in their language; the index leads there and keeps its old links.
+ */
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect, type Page } from '@playwright/test';
+import { settled } from './helpers/settled';
+
+const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
+const PAGE = '/tools/resources/adelaide-money-workbook';
+const read = (locale: string, ns: string) =>
+  JSON.parse(
+    fs.readFileSync(
+      path.resolve(__dirname, `../../packages/i18n/translations/${locale}/${ns}.json`),
+      'utf8'
+    )
+  );
+/** Docs #427 §4, and the name each reader's copy gets. */
+const FILES: Record<(typeof LOCALES)[number], Array<[name: string, sha256: string]>> = {
+  en: [
+    [
+      'conversations-with-adelaide-fillable.pdf',
+      '219c6d8ebeba1b1b538b6bbd9462176fe5170e4c97b6c39ff7fc73350544dcbf',
+    ],
+    [
+      'conversations-with-adelaide-print-a4.pdf',
+      'ce9e38717cac80d825945b0628df95fe792ce5db0a677883794600804e5c3e50',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'conversas-com-adelaide-preencher.pdf',
+      '0b3d96de551dea01cb65943d58dbca070bf7d1a4eb82b02d2f65b4c7fbdc6af0',
+    ],
+    [
+      'conversas-com-adelaide-imprimir-a4.pdf',
+      '9d90683893cff4d8c8cd4a23d1683d758e258694bfa42afd7abb206913813711',
+    ],
+  ],
+  es: [
+    [
+      'conversaciones-con-adelaide-rellenar.pdf',
+      '0a156aa23de78078dcb33b939006c3f9399dc8ec381b75393afafa872e53ef5a',
+    ],
+    [
+      'conversaciones-con-adelaide-imprimir-a4.pdf',
+      '25c2c1ee2293b78b52274474a696a4c53c796fa6a23c186410dd7e7e61d11975',
+    ],
+  ],
+  de: [
+    [
+      'gespraeche-mit-adelaide-ausfuellen.pdf',
+      'da6cacf8845d211c670309f8f8ec5c28a81f9ee3171c1be8a83abb61fe18c95b',
+    ],
+    [
+      'gespraeche-mit-adelaide-drucken-a4.pdf',
+      'c451625f833272b7143b0d214ca054c451110749894ae17ecb24181b22b4cd8e',
+    ],
+  ],
+};
+const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+/**
+ * Opens a page and waits for its real content: it arrives hidden behind the loading screen, which has an h1 of its own,
+ * and measured before it is shown everything is 0 wide, so nothing would ever be cut.
+ */
+const open = async (page: Page, url: string) => {
+  const response = await page.goto(url);
+  await settled(page);
+  await expect(page.locator('article h1')).toBeVisible();
+  return response;
+};
+const views = (page: Page, locale: string) =>
+  page.getByRole('navigation', { name: read(locale, 'tools-resources').views.name });
+
+for (const locale of LOCALES) {
+  const t = read(locale, 'tools-resources');
+
+  test(`should give a first-time visitor both files in ${locale}`, async ({ page, request }) => {
+    await open(page, `/${locale}${PAGE}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t.workbook.name);
+    await expect(page.locator('main')).toHaveCount(1);
+    for (const [i, variant] of (['digital', 'print'] as const).entries()) {
+      const link = page.getByRole('link', { name: t.workbook[variant].action, exact: true });
+      // Pressed from the keyboard: the cookie question may still be open, and must not be needed.
+      await link.focus();
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.keyboard.press('Enter'),
+      ]);
+      const [name, hash] = FILES[locale][i];
+      expect(download.suggestedFilename()).toBe(name);
+      expect(sha(fs.readFileSync(await download.path()))).toBe(hash);
+
+      const res = await request.get((await link.getAttribute('href'))!);
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toBe('application/pdf');
+      expect(res.headers()['x-robots-tag']).toBe('noindex');
+      expect(res.headers()['cache-control']).toBe('public, max-age=3600');
+      expect(sha(await res.body())).toBe(hash);
+    }
+  });
+
+  test(`should share in the reader's language, with a picture that opens, in ${locale}`, async ({
+    page,
+    request,
+  }) => {
+    const res = await open(page, `/${locale}${PAGE}`);
+    expect(res?.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    const meta = (p: string) => page.locator(`meta[property="${p}"]`).getAttribute('content');
+    expect(await meta('og:title')).toBe(t.seo.title);
+    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
+      `https://diboas.com/${locale}${PAGE}`
+    );
+    const picture = new URL((await meta('og:image'))!).pathname;
+    expect(picture).toContain(`/${locale}/`);
+    const jpeg = await request.get(picture);
+    expect(jpeg.headers()['content-type']).toBe('image/jpeg');
+    const size = await page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    }, picture);
+    expect(size).toEqual([1200, 630]);
+  });
+
+  test(`should fit narrow and wide screens in ${locale}`, async ({ page }) => {
+    for (const route of [PAGE, '/tools', '/tools?view=calculators', '/tools?view=resources']) {
+      await open(page, `/${locale}${route}`);
+      // 640 is a 1280 screen at 200% zoom.
+      for (const width of [320, 390, 640, 768, 1440]) {
+        await page.setViewportSize({ width, height: 812 });
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll('article *')]
+            .filter((el) => {
+              const box = el.getBoundingClientRect();
+              return box.width > 1 && (box.right > innerWidth + 1 || box.left < -1);
+            })
+            .filter((el) => !el.closest('[data-hero], [aria-hidden="true"], canvas'))
+            .map((el) => `${el.tagName}.${el.className}`)
+        );
+        expect(cut, `${route} at ${width}`).toEqual([]);
+        const small = await page.evaluate(() =>
+          [...document.querySelectorAll('article a')]
+            .filter((a) => getComputedStyle(a).display !== 'inline')
+            .filter((a) => a.getBoundingClientRect().height < 24)
+            .map((a) => a.textContent)
+        );
+        expect(small, `${route} at ${width}`).toEqual([]);
+      }
+    }
+  });
+}
+
+test('should show the first download button on a phone without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 812 });
+  for (const locale of LOCALES) {
+    await open(page, `/${locale}${PAGE}`);
+    const link = page.locator('a[download]').first();
+    const box = await link.boundingBox();
+    expect(box!.y + box!.height, locale).toBeLessThan(620); // the open cookie bar begins below
+  }
+});
+
+test('should switch the three views by link, back and forward, and keep them in another language', async ({
+  page,
+}) => {
+  const t = read('en', 'tools-resources');
+  const current = () => views(page, 'en').locator('[aria-current="page"]');
+  const workbook = page.getByRole('link', { name: t.workbook.open });
+  const calculators = page.locator('[data-section]');
+
+  await open(page, '/en/tools');
+  await expect(current()).toHaveText(t.views.overview);
+  await expect(workbook).toHaveAttribute('href', `/en${PAGE}`);
+  await expect(calculators).toHaveCount(5);
+
+  await views(page, 'en').getByRole('link', { name: t.views.calculators }).click();
+  await expect(current()).toHaveText(t.views.calculators);
+  await expect(workbook).toHaveCount(0);
+  await expect(calculators).toHaveCount(5);
+  await expect(page.getByText('11 calculators', { exact: true })).toBeVisible();
+
+  await views(page, 'en').getByRole('link', { name: t.views.materials }).click();
+  await expect(current()).toHaveText(t.views.materials);
+  await expect(calculators).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://diboas.com/en/tools'
+  );
+
+  await page.goBack();
+  await expect(current()).toHaveText(t.views.calculators);
+  await page.goForward();
+  await expect(current()).toHaveText(t.views.materials);
+  await workbook.click();
+  await expect(page).toHaveURL(new RegExp(`/en${PAGE}$`));
+  await page.getByRole('link', { name: t.workbook.back }).click();
+  await expect(page).toHaveURL(/\/en\/tools$/);
+});
+
+test('should keep the old business link, and treat an unknown view as the overview', async ({
+  page,
+}) => {
+  const { filterChip } = read('en', 'tools-shared').landing;
+  const t = read('en', 'tools-resources');
+  for (const query of ['?for=business', '?for=business&view=resources']) {
+    await open(page, `/en/tools${query}`);
+    await expect(page.locator('[data-section]')).toHaveCount(1);
+    await expect(page.locator('[data-section="business"]')).toBeVisible();
+    await expect(page.getByRole('link', { name: t.workbook.open })).toHaveCount(0);
+  }
+  await page.getByRole('link', { name: filterChip.all, exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/tools\?view=calculators$/);
+  await expect(page.locator('[data-section]')).toHaveCount(5);
+
+  await open(page, '/en/tools?view=nothing');
+  await expect(views(page, 'en').locator('[aria-current="page"]')).toHaveText(t.views.overview);
+});
+
+test('should pass the accessibility check on the page and the three views', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const url of [
+    `/pt-BR${PAGE}`,
+    `/de${PAGE}`,
+    '/en/tools',
+    '/de/tools?view=calculators',
+    '/es/tools?view=resources',
+  ]) {
+    await open(page, url);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+      .include('article')
+      .analyze();
+    expect(
+      violations.map((v) => `${url} ${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)
+    ).toEqual([]);
+  }
+});
+
+/** Without scripts the site's loading screen still covers the content of every page: register 5.1169, its own work. */
+test('should carry the links to its own language only in the page the server sends', async ({
+  request,
+}) => {
+  const html = await (await request.get(`/de${PAGE}`)).text();
+  for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
+  for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv']) expect(html).not.toContain(other);
+});

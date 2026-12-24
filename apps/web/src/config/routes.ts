@@ -15,6 +15,7 @@ export const ROUTES = {
   STRATEGIES: '/strategies',
   MARKET: '/market',
   TOOLS: '/tools',
+  TOOLS_WORKBOOK: '/tools/resources/adelaide-money-workbook',
 
   // Landing Page Links
   BUSINESS_LANDING: '/business',

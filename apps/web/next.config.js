@@ -184,6 +184,16 @@ const nextConfig = {
           },
         ],
       },
+      // Free material people download (docs #427): a corrected file reaches them within an hour, and search shows the
+      // page, not the PDF. Stands after `/assets/(.*)`: the last matching rule wins. WORKBOOK-JOURNEY-1 reads both.
+      {
+        source: '/assets/downloads/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
+      },
+      {
+        source: '/assets/downloads/(.*)\\.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       {
         source: '/fonts/(.*)',
         headers: [

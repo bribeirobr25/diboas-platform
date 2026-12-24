@@ -126,6 +126,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-learn-putting-it-together" */ '../translations/en/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-en-tools-resources" */ '../translations/en/tools-resources.json'
+      ).then(resolveDefault),
     'tools-shared': () =>
       import(
         /* webpackChunkName: "i18n-en-tools-shared" */ '../translations/en/tools-shared.json'
@@ -264,6 +268,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-de-learn-putting-it-together" */ '../translations/de/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-de-tools-resources" */ '../translations/de/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(
@@ -404,6 +412,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-learn-putting-it-together" */ '../translations/es/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-es-tools-resources" */ '../translations/es/tools-resources.json'
+      ).then(resolveDefault),
     'tools-shared': () =>
       import(
         /* webpackChunkName: "i18n-es-tools-shared" */ '../translations/es/tools-shared.json'
@@ -542,6 +554,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-learn-putting-it-together" */ '../translations/pt-BR/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-tools-resources" */ '../translations/pt-BR/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(

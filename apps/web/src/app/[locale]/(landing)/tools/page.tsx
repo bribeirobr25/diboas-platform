@@ -3,7 +3,7 @@ import { isValidLocale, SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/
 import { PageI18nProvider } from '@/components/Providers';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { StructuredData } from '@/components/SEO/StructuredData';
-import { ToolsIndex } from '@/components/Sections/ToolsIndex';
+import { ToolsIndex, TOOLS_VIEWS, type ToolsView } from '@/components/Sections/ToolsIndex';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import { seoService, socialCardMetadata } from '@/lib/seo';
@@ -17,11 +17,12 @@ import {
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { WORKBOOK } from '@/lib/tools-resources/registry';
 
 export const dynamic = 'force-dynamic';
 
 interface ToolsPageProps extends LocalePageProps {
-  searchParams?: Promise<{ for?: string }>;
+  searchParams?: Promise<{ for?: string; view?: string }>;
 }
 
 const SECTIONS: ReadonlyArray<ToolSectionKey> = ['start', 'grow', 'protect', 'target', 'business'];
@@ -72,16 +73,28 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
       ? (sp.for as AudienceFilter)
       : null;
 
+  // Docs #427: `?view=`, same allowlist rule. The business filter belongs to the calculators, so it wins.
+  const view: ToolsView =
+    audienceFilter !== null
+      ? 'calculators'
+      : (((TOOLS_VIEWS as readonly string[]).find((v) => v === sp.view) as ToolsView | undefined) ??
+        'overview');
+
   // Load every shipped tool's namespace so the cards on the landing render
   // their titles + taglines. Forgetting one here yields icon-only cards on
   // the landing — verified during 6D audit.
-  const pageMessages = await loadPageNamespaces(locale, [
-    'tools-shared',
-    ...SHIPPED_TOOLS.map((toolKey) => `tools-${toolKey}`),
-    'landing-b2c',
+  const [pageMessages, resourceMessages] = await Promise.all([
+    loadPageNamespaces(locale, [
+      'tools-shared',
+      ...SHIPPED_TOOLS.map((toolKey) => `tools-${toolKey}`),
+      'landing-b2c',
+    ]),
+    // Rendered here and never sent to the browser as a catalogue.
+    loadPageNamespaces(locale, ['tools-resources']),
   ]);
 
   const get = (k: string, fallback = ''): string => pageMessages[k] ?? fallback;
+  const resource = (k: string): string => resourceMessages[`tools-resources.${k}`];
 
   // UX-15 (F-7 upgrade, founder-approved 2026-07-11): each section states its
   // real calculator count — a verifiable number, resolved server-side because
@@ -131,6 +144,7 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
       <ToolsIndex
         locale={locale}
         shippedTools={SHIPPED_TOOLS}
+        view={view}
         audienceFilter={audienceFilter}
         copy={{
           heroKicker: get('tools-shared.landing.hero.kicker'),
@@ -142,6 +156,24 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
             all: get('tools-shared.landing.filterChip.all'),
             business: get('tools-shared.landing.filterChip.business'),
             ariaLabel: get('tools-shared.landing.filterChip.ariaLabel'),
+          },
+          views: {
+            name: resource('views.name'),
+            overview: resource('views.overview'),
+            calculators: resource('views.calculators'),
+            resources: resource('views.materials'),
+          },
+          totalCount: countFor(SHIPPED_TOOLS.length),
+          resources: {
+            title: resource('views.materials'),
+            intro: resource('intro'),
+            cover: WORKBOOK.editions[locale].cover,
+            coverAlt: resource('workbook.coverAlt'),
+            kind: resource('workbook.kind'),
+            name: resource('workbook.name'),
+            about: resource('workbook.about'),
+            badge: resource('workbook.badge'),
+            open: resource('workbook.open'),
           },
         }}
       />

@@ -93,3 +93,49 @@ test('Accept, reload, then Decline stops them too (consent present at load)', as
   await declineFromSettings(page);
   await expectStopped(page);
 });
+
+/**
+ * The workbook's download (docs #427): the press reaches the analytics SDK only after Accept. Here, because this is the only
+ * build with analytics keys; in the others nothing is ever sent, so a test there would prove nothing.
+ */
+const DOWNLOAD_EVENT = 'tools_resource_download_clicked';
+
+async function pressDownload(page: Page) {
+  await Promise.all([page.waitForEvent('download'), page.locator('a[download]').first().click()]);
+  // The service sends its queue when the page is left.
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+}
+
+const sentDownloads = (page: Page) =>
+  page.evaluate(
+    (name) =>
+      (((window as never)['dataLayer'] ?? []) as ArrayLike<unknown>[])
+        .filter((entry) => entry[0] === 'event' && entry[1] === name)
+        .map((entry) => entry[2] as Record<string, unknown>),
+    DOWNLOAD_EVENT
+  );
+
+test('a workbook download is reported after Accept, with the file and nothing personal', async ({
+  page,
+}) => {
+  await page.goto('/de/tools/resources/adelaide-money-workbook');
+  const banner = page.getByRole('dialog');
+  await banner.getByRole('button').last().click();
+  await expect(banner).toBeHidden();
+  await expectPostHogStarted(page);
+  await pressDownload(page);
+  await expect.poll(async () => (await sentDownloads(page)).length).toBe(1);
+  expect((await sentDownloads(page))[0]).toMatchObject({
+    resource: 'adelaide-money-workbook',
+    resource_language: 'de',
+    variant: 'digital',
+  });
+});
+
+test('a workbook download is not reported after Decline', async ({ page }) => {
+  await page.goto('/en/tools/resources/adelaide-money-workbook');
+  await page.getByRole('dialog').getByRole('button', { name: 'Decline cookies' }).click();
+  await pressDownload(page);
+  await page.waitForTimeout(500);
+  expect(await sentDownloads(page)).toEqual([]);
+});

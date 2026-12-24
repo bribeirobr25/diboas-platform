@@ -6,6 +6,8 @@
         "http://localhost:3000/en/business",
         "http://localhost:3000/en/learn/compound-interest",
         "http://localhost:3000/en/tools",
+        "http://localhost:3000/en/tools/resources/adelaide-money-workbook",
+        "http://localhost:3000/de/tools/resources/adelaide-money-workbook",
         "http://localhost:3000/en/tools/compound-interest",
         "http://localhost:3000/en/tools/retirement",
         "http://localhost:3000/en/tools/emergency-fund",

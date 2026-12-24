@@ -470,6 +470,16 @@ Once per element per page view; never on close; never for the current view; a mo
 
 **Signup source (`cta_source`) and campaign values (W-D1):** the waitlist row's tags `cta_source:<label>` and `utm_<key>:<value>` exist ONLY when the signup ticked the note box (with the server's evidence tag `consent:<text>:v<n>:<date>`), so their share of signups is the opt-in rate, not every signup. The `waiting_list_submission_success` event carries `cta_source` and the shaped campaign values under analytics consent only. Breakdowns by either are valid within their own population; neither is a census.
 
+### Free material (`RESOURCE_EVENTS`, 2026-12-24)
+
+Defined in `apps/web/src/lib/tools-resources/events.ts`; sent by the workbook's download links (`components/Pages/ToolsWorkbook/DownloadLink.tsx`). Consent-gated through this service.
+
+| Event                             | Fires when                                                                 | Caller parameters                          |
+| --------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| `tools_resource_download_clicked` | a download button on `/tools/resources/adelaide-money-workbook` is pressed | `resource`, `resource_language`, `variant` |
+
+A press, not a finished download, and only of readers who accepted analytics: never report it as the number of downloads. `resource_language` is the file's; the service writes the browser's own under `language`. Nothing a reader writes in a file is ever sent. Ops step (founder): register the three parameters as GA4 event-scoped custom dimensions, or GA4 reports will not show them.
+
 ### Sending on page hide (2026-11-11)
 
 The service hands its queue to GA4 and PostHog when the page is hidden or closed (`pagehide`, `visibilitychange: hidden`), instead of waiting for the 30-second batch. PostHog receives the events synchronously from the cached client with `{ transport: 'sendBeacon', send_instantly: true }`; its `before_send` scrubbers still apply. There is no custom endpoint any more (`NEXT_PUBLIC_ANALYTICS_ENDPOINT` was deleted with the analytics product, decision G-2). Gate: `ANALYTICS-FLUSH-1`.
@@ -526,6 +536,7 @@ track(event: AnalyticsEvent): void {
 | Calculator | `src/lib/compound-interest/constants.ts` | `CALCULATOR_EVENTS`   |
 | Lesson     | `src/lib/learn/constants.ts`             | `LESSON_EVENTS`       |
 | Market     | `src/lib/market/constants.ts`            | `MARKET_EVENTS`       |
+| Resources  | `src/lib/tools-resources/events.ts`      | `RESOURCE_EVENTS`     |
 
 ---
 
