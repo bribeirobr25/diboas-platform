@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Veamos las distintas funciones del dinero",
     "intro": [
-      "Money Jobs usa un modelo de ingresos, gastos esenciales y dinero disponible. Su reparto estimado no es una regla universal y los supuestos iniciales pueden no encajar con tu vida.",
+      "Dinero con Función usa un modelo de ingresos, gastos esenciales y dinero disponible. Su reparto estimado no es una regla universal y los supuestos iniciales pueden no encajar con tu vida.",
       "Puedes usar cifras inventadas. Observa qué cambia si suben los gastos esenciales y qué sucede cuando no queda nada. La herramienta no mueve tu dinero."
     ],
     "toolTagline": "El momento es una parte de la historia.",
     "afterTool": "¿Qué le ocurre al excedente si cambian los gastos esenciales?",
-    "toolDeepLink": "Explorar un ejemplo: <link>Abrir Money Jobs</link>",
+    "toolDeepLink": "Explorar un ejemplo: <link>Abrir Dinero con Función</link>",
     "wrap": [
       "Hemos hablado del momento de apartar una cantidad, no de ahorrar antes de pagar las facturas. Ahora vamos a ver qué significa un porcentaje."
     ],
     "cta": {
-      "primary": "Volver a Money Jobs",
+      "primary": "Volver a Dinero con Función",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

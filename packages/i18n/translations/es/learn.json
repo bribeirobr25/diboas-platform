@@ -91,7 +91,7 @@
       "title": "Hagamos números",
       "intro": "Herramientas educativas para explorar ejemplos. Puedes usar cifras inventadas.",
       "goal": {
-        "title": "Ahorro para objetivos",
+        "title": "Ahorro por metas",
         "body": "Explora una cantidad y un plazo."
       },
       "compound": {
@@ -99,7 +99,7 @@
         "body": "Comprueba cómo cambian las cifras con los supuestos."
       },
       "jobs": {
-        "title": "Money Jobs",
+        "title": "Dinero con Función",
         "body": "Explora ingresos, gastos esenciales y lo que podría quedar."
       },
       "all": "Explorar todas las herramientas"

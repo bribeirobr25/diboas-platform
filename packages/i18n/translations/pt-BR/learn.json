@@ -91,7 +91,7 @@
       "title": "Vamos fazer as contas?",
       "intro": "Ferramentas educativas para você explorar exemplos. Pode usar números inventados.",
       "goal": {
-        "title": "Metas de economia",
+        "title": "Poupança por metas",
         "body": "Explore um valor e um prazo."
       },
       "compound": {
@@ -99,7 +99,7 @@
         "body": "Veja como as hipóteses mudam as cifras."
       },
       "jobs": {
-        "title": "Money Jobs",
+        "title": "Dinheiro com Função",
         "body": "Explore renda, despesas essenciais e o que pode sobrar."
       },
       "all": "Explorar todas as ferramentas"
@@ -125,7 +125,7 @@
       "s3": "Risco e prazo até uma meta",
       "s4": "Planejando renda e despesas",
       "s5": "Guardar dinheiro para imprevistos",
-      "s6": "Uma planilha para uma meta de economia",
+      "s6": "Uma folha para planejar uma meta de economia (PDF)",
       "s7": "Como podem ser cobrados os juros do cartão",
       "s8": "O que significa a taxa anual de crédito",
       "s9": "Biografia de George S. Clason pela editora"

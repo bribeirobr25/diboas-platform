@@ -25,17 +25,17 @@
   "beat3": {
     "title": "Sigue explorando a tu ritmo",
     "intro": [
-      "Money Jobs es una manera de explorar el modelo disponible y sus supuestos sobre gastos esenciales y reserva. El modelo nunca conoce toda la vida de alguien.",
+      "Dinero con Función es una manera de explorar el modelo disponible y sus supuestos sobre gastos esenciales y reserva. El modelo nunca conoce toda la vida de alguien.",
       "Las otras herramientas y las historias de aprendizaje también están aquí si quieres explorar. El Modo Práctica usa créditos ficticios, no dinero real. Es opcional. Nadie necesita registrarse ni invertir para terminar la conversación."
     ],
     "toolTagline": "Tú eliges para qué sirve el dinero.",
     "afterTool": "Las preguntas son tuyas, y también las decisiones.",
-    "toolDeepLink": "Si te apetece explorar: <link>Abrir Money Jobs</link>",
+    "toolDeepLink": "Si te apetece explorar: <link>Abrir Dinero con Función</link>",
     "wrap": [
       "Puedes volver a cualquier conversación cuando te resulte útil. La idea es entender, no tomar una decisión concreta hoy."
     ],
     "cta": {
-      "primary": "Volver a Money Jobs",
+      "primary": "Volver a Dinero con Función",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
@@ -63,7 +63,7 @@
     },
     "reflection": "¿A cuál de las conversaciones te gustaría volver? No hay una respuesta correcta.",
     "share": {
-      "line": "Seis conversaciones sencillas sobre el dinero, la vida cotidiana y cómo entender nuestras propias decisiones."
+      "line": "Seis ideas sencillas sobre el dinero, la vida cotidiana y cómo entender nuestras propias decisiones."
     }
   }
 }

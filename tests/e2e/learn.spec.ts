@@ -114,6 +114,16 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     await expect(page.locator('main a[href$="/en/learn"]:not(footer a)')).toHaveCount(2);
   });
 
+  test('names each amount in the habit table by its own column', async ({ page }) => {
+    await page.goto('/en/learn/compound-interest');
+    const table = page.locator('#beat2 table');
+    const columns = await table.locator('thead th').allTextContents();
+    for (const row of await table.locator('tbody tr').all())
+      expect(
+        await row.locator('td').evaluateAll((tds) => tds.map((td) => td.getAttribute('data-label')))
+      ).toEqual(columns.slice(1));
+  });
+
   test('quiz gives honest feedback and never gates the result', async ({ page }) => {
     await page.goto('/en/learn/compound-interest');
 
@@ -137,14 +147,39 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
   }) => {
     await page.goto('/en/learn/compound-interest');
     const options = page.locator('fieldset').nth(0).locator('button');
-    await options.nth(0).focus();
-    await page.keyboard.press('Enter');
-    await expect(options.nth(0)).toHaveAttribute('data-state', 'incorrect');
+    // The page may still be hydrating; pressing again is harmless (only the first answer counts).
+    await expect(async () => {
+      await options.nth(0).focus();
+      await page.keyboard.press('Enter');
+      await expect(options.nth(0)).toHaveAttribute('data-state', 'incorrect', { timeout: 500 });
+    }).toPass();
     await expect(options.nth(0)).toBeFocused();
     await options.nth(1).focus();
     await page.keyboard.press('Enter');
     await expect(options.nth(0)).toHaveAttribute('data-state', 'incorrect');
   });
+});
+
+test.describe('Small phones', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+  for (const path of ['/de/learn/putting-it-together', '/es/learn/money-objective', '/de/learn'])
+    test(`shows every word of ${path} at 320px`, async ({ page }) => {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      // Measured on the text itself: the page clips sideways overflow, so scroll width hides it.
+      const cut = await page
+        .locator('main :is(h1,h2,h3,h4,p,a,button,li):not(footer *)')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return range.getBoundingClientRect().right > window.innerWidth;
+            })
+            .map((el) => el.textContent?.slice(0, 60))
+        );
+      expect(cut).toEqual([]);
+    });
 });
 
 test.describe('Unknown talk slug', () => {

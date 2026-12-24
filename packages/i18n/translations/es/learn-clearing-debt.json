@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Entendamos las cantidades",
     "intro": [
-      "Money Jobs permite explorar gastos esenciales estimados y el dinero que queda. No es una calculadora para liquidar deudas ni dice cuál pagar o a qué velocidad. Los pagos obligatorios forman parte del presupuesto real.",
+      "Dinero con Función permite explorar gastos esenciales estimados y el dinero que queda. No es una calculadora para liquidar deudas ni dice cuál pagar o a qué velocidad. Los pagos obligatorios forman parte del presupuesto real.",
       "diBoaS no presta dinero. El ejemplo no es una oferta de tarjeta ni de préstamo. Las condiciones y normas varían según el lugar."
     ],
     "toolTagline": "El interés que no pagas es un coste evitado.",
     "afterTool": "¿El contrato explica cuándo se cobran los intereses?",
-    "toolDeepLink": "Explorar el presupuesto: <link>Abrir Money Jobs</link>",
+    "toolDeepLink": "Explorar el presupuesto: <link>Abrir Dinero con Función</link>",
     "wrap": [
       "Si un pago está atrasado o no resulta asequible, un servicio local fiable de orientación sobre deudas puede ayudar a entender las opciones. Después reuniremos las seis ideas."
     ],
     "cta": {
-      "primary": "Volver a Money Jobs",
+      "primary": "Volver a Dinero con Función",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

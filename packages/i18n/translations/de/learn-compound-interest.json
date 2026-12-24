@@ -60,7 +60,7 @@
     "title": "Rechnen wir ein bisschen, wenn du neugierig bist",
     "intro": [
       "Du kannst ausgedachte Beträge verwenden. Wähle, wie oft und wie lange. Die Grafik vergleicht einen geschätzten Bank-Referenzwert in der Währung der gewählten Sprachversion mit drei Beispielzinssätzen. Sie kennt dein Konto nicht.",
-      "Die Rechnung geht von konstanten Jahresraten und auf den Monat umgerechneten Einzahlungen aus. Sie zeigt keine tatsächlichen Marktschwankungen und sagt die Zukunft nicht voraus."
+      "Die Rechnung geht von konstanten Jahreszinssätzen und auf den Monat umgerechneten Einzahlungen aus. Sie zeigt keine tatsächlichen Marktschwankungen und sagt die Zukunft nicht voraus."
     ],
     "calculatorTagline": "Vergleiche die Annahmen.",
     "afterCalculator": "Was ändert sich, wenn nur der Betrag oder die Laufzeit anders ist?",

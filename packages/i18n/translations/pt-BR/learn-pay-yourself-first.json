@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Vamos ver os diferentes papéis do dinheiro",
     "intro": [
-      "O Money Jobs usa um modelo de renda, despesas essenciais e dinheiro disponível para outros fins. A divisão estimada não é uma regra para todo mundo, e as hipóteses iniciais podem não corresponder à sua realidade.",
+      "O Dinheiro com Função usa um modelo de renda, despesas essenciais e dinheiro disponível para outros fins. A divisão estimada não é uma regra para todo mundo, e as hipóteses iniciais podem não corresponder à sua realidade.",
       "Pode usar números inventados. Veja o que muda quando o essencial aumenta e o que acontece quando não sobra nada. A ferramenta não movimenta seu dinheiro."
     ],
     "toolTagline": "O momento é uma parte da história.",
     "afterTool": "O que acontece com a sobra se o essencial muda?",
-    "toolDeepLink": "Se quiser explorar um exemplo: <link>Abrir o Money Jobs</link>",
+    "toolDeepLink": "Se quiser explorar um exemplo: <link>Abrir o Dinheiro com Função</link>",
     "wrap": [
       "Falamos de quando separar, não de guardar antes de pagar as contas. No próximo papo, vamos entender o que uma porcentagem representa."
     ],
     "cta": {
-      "primary": "Voltar ao Money Jobs",
+      "primary": "Voltar ao Dinheiro com Função",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

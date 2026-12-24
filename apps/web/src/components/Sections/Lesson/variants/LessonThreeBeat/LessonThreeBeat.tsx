@@ -380,8 +380,8 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
         </SectionContainer>
       </SectionErrorBoundary>
 
-      {/* Outside #beat3, so "back to the calculator" lands on the tool, not on a part that also
-       * holds the ending. Quiz and sources come BEFORE the CTA group: the LESSON_COMPLETED
+      {/* Outside #beat3, so "back to the calculator" lands on the part that holds the tool,
+       * which no longer holds the ending too. Quiz and sources come BEFORE the CTA group: the LESSON_COMPLETED
        * sentinel keeps meaning "reached the end". */}
       <SectionErrorBoundary sectionId="lesson-closing" sectionType="lesson">
         <SectionContainer variant="standard" padding="standard" as="section">
@@ -399,7 +399,12 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               {/* Hash-only href: CTAButtonLink wraps internal hrefs in plain
                * next/link, so `#beat3` scrolls same-page natively without
                * locale-prefix mangling (verified in the Phase-2 spec). */}
-              <CTAButtonLink href="#beat3" variant="primary" onClick={handlePrimaryCta}>
+              <CTAButtonLink
+                href="#beat3"
+                variant="primary"
+                className={styles.ctaPrimary}
+                onClick={handlePrimaryCta}
+              >
                 {t('beat3.cta.primary')}
               </CTAButtonLink>
               {!nextTalk && lesson.next ? (

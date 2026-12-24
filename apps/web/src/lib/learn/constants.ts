@@ -19,8 +19,9 @@
  *
  * Redesign (docs #393, 2026-12-24):
  * - BEAT_VIEWED keeps its definition (>=50% of the part visible), but `beat3` no longer holds the
- *   quiz, sources and ending, so it can now reach 50% on a phone. Expect a step up from that date;
- *   it is not a change in reading.
+ *   quiz, sources and ending, so in most talks it can now reach 50% on a phone. Expect a step up
+ *   from that date; it is not a change in reading. Talk 1's `beat3` holds the calculator and is
+ *   still too tall to count on a phone.
  * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
  */
 

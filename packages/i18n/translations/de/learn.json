@@ -76,7 +76,7 @@
       "intro": "Sieben Gespräche zum Lesen in Reihenfolge oder einzeln.",
       "growth": {
         "title": "Wachstum und Ziele verstehen",
-        "body": "Wofür Geld da ist, wie es sich verändern kann und was ein Ziel bedeutet."
+        "body": "Wofür Geld da ist, wie es sich verändern kann und was ein Ziel braucht."
       },
       "space": {
         "title": "Platz im Alltag schaffen",
@@ -91,7 +91,7 @@
       "title": "Rechnen wir ein bisschen",
       "intro": "Mit diesen Lernrechnern kannst du Beispiele betrachten. Ausgedachte Beträge genügen.",
       "goal": {
-        "title": "Sparziel",
+        "title": "Zielsparen",
         "body": "Entdecke einen Betrag und einen Zeitraum."
       },
       "compound": {
@@ -99,7 +99,7 @@
         "body": "Sieh, wie Annahmen die Zahlen verändern."
       },
       "jobs": {
-        "title": "Money Jobs",
+        "title": "Geld mit Aufgabe",
         "body": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte."
       },
       "all": "Alle Geld-Rechner entdecken"

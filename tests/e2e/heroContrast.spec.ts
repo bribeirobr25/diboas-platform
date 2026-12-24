@@ -232,6 +232,27 @@ const MORE: { path: string; width: number; height: number }[] = [
     { path: `/${l}/tools`, width: 667, height: 375 },
   ]),
 ];
+// The even wash on short screens. Its first failure was Learn's title, which no longer sits on a
+// photograph, and the /tools words pass without it today, so the rule is asserted directly: the
+// next light hero with a taller title depends on it.
+test.describe('HERO-CONTRAST-1 · the short-screen wash', () => {
+  for (const [height, gradient] of [
+    [375, false],
+    [900, true],
+  ] as const)
+    test(`should be ${gradient ? 'a gradient' : 'even'} when the screen is ${height}px high`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 667, height });
+      await page.goto('/de/tools');
+      const image = await page
+        .locator('[data-align="center"] [class*="scrim"]')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundImage);
+      expect(image.includes('gradient')).toBe(gradient);
+    });
+});
+
 for (const { path, width, height } of MORE) {
   test.describe(`HERO-CONTRAST-1 · ${path} at ${width}×${height}`, () => {
     test.use({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });

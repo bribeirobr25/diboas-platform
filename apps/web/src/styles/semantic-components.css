@@ -1500,7 +1500,7 @@ a:focus-visible {
 }
 
 /* Cinematic redesign — transparent nav over a LIGHT hero (About/Strategies/
-   Tools/Learn). The default nav-transparent uses white links (over-dark heroes);
+   Tools). The default nav-transparent uses white links (over-dark heroes);
    on a light hero we need dark links. Slate-800 is AA on light; the white
    text-shadow preserves legibility over any darker pockets of the hero. */
 .minimal-navigation-bar.nav-transparent.nav-transparent--on-light .minimal-nav-link,

@@ -51,6 +51,16 @@
   margin: 0;
 }
 
+/* Small phones: long German words ("zusammenbringen") must fit the column. */
+@media (max-width: 400px) {
+  .title {
+    font-size: var(--font-size-section-title-tablet);
+    hyphens: auto;
+    hyphenate-limit-chars: auto auto 7;
+    overflow-wrap: break-word;
+  }
+}
+
 @media (min-width: 768px) {
   .title {
     font-size: var(--font-size-title-tablet);

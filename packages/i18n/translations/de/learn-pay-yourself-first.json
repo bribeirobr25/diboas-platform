@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Sehen wir uns die verschiedenen Aufgaben des Geldes an",
     "intro": [
-      "Money Jobs nutzt ein Modell aus Einkommen, notwendigen Ausgaben und anschließend verfügbarem Geld. Die geschätzte Aufteilung ist keine allgemeingültige Regel, und die voreingestellten Annahmen können von deinem Alltag abweichen.",
+      "„Geld mit Aufgabe“ nutzt ein Modell aus Einkommen, notwendigen Ausgaben und anschließend verfügbarem Geld. Die geschätzte Aufteilung ist keine allgemeingültige Regel, und die voreingestellten Annahmen können von deinem Alltag abweichen.",
       "Du kannst ausgedachte Zahlen eingeben. Was ändert sich, wenn die notwendigen Ausgaben steigen oder nichts übrig bleibt? Die Anwendung bewegt kein Geld."
     ],
     "toolTagline": "Der Zeitpunkt ist ein Teil der Geschichte.",
     "afterTool": "Was passiert mit dem Überschuss, wenn sich das Nötigste verteuert?",
-    "toolDeepLink": "Ein Beispiel erkunden: <link>Money Jobs öffnen</link>",
+    "toolDeepLink": "Ein Beispiel erkunden: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
       "Wir haben über den Zeitpunkt gesprochen, nicht darüber, vor dem Bezahlen von Rechnungen zu sparen. Im nächsten Gespräch geht es darum, was ein Prozentsatz beschreibt."
     ],
     "cta": {
-      "primary": "Zurück zu Money Jobs",
+      "primary": "Zurück zu „Geld mit Aufgabe“",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

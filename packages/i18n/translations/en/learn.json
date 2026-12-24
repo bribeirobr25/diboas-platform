@@ -137,7 +137,7 @@
       "conservativeTooltip": "Constant illustrative rate; not a promise or a measure of risk.",
       "historicalTooltip": "Constant illustrative rate; not the historical path of an asset.",
       "optimisticTooltip": "Constant illustrative rate; not a prediction or upper limit.",
-      "referenceNote": "The calculator also shows a currency reference determined by the selected language. It does not retrieve the rate or currency of your own account."
+      "referenceNote": "The calculator uses the currency of the selected language. It does not retrieve the rate or currency of your own account."
     }
   }
 }

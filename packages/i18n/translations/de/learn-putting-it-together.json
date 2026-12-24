@@ -25,17 +25,17 @@
   "beat3": {
     "title": "Entdecke mehr in deinem eigenen Tempo",
     "intro": [
-      "Money Jobs ist eine Möglichkeit, das bestehende Modell mit seinen Annahmen zu notwendigen Ausgaben und Rücklagen kennenzulernen. Das Modell kennt nie das ganze Leben eines Menschen.",
+      "„Geld mit Aufgabe“ ist eine Möglichkeit, das bestehende Modell mit seinen Annahmen zu notwendigen Ausgaben und Rücklagen kennenzulernen. Das Modell kennt nie das ganze Leben eines Menschen.",
       "Auch die anderen Rechner und Lerngeschichten sind da, wenn du weiterstöbern möchtest. Der Übungsmodus verwendet fiktive Guthaben, kein echtes Geld. Er ist freiwillig. Um dieses Gespräch zu beenden, muss niemand ein Konto eröffnen oder Geld anlegen."
     ],
     "toolTagline": "Du entscheidest, wofür das Geld da ist.",
     "afterTool": "Die Fragen sind deine, und die Entscheidungen auch.",
-    "toolDeepLink": "Wenn du weiterstöbern willst: <link>Money Jobs öffnen</link>",
+    "toolDeepLink": "Wenn du weiterstöbern willst: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
       "Du kannst jedes Gespräch erneut lesen, wenn es für dich hilfreich ist. Es geht ums Verstehen, nicht darum, heute eine bestimmte Entscheidung zu treffen."
     ],
     "cta": {
-      "primary": "Zurück zu Money Jobs",
+      "primary": "Zurück zu „Geld mit Aufgabe“",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",
@@ -63,7 +63,7 @@
     },
     "reflection": "Welches Gespräch möchtest du noch einmal ansehen? Es gibt keine richtige Antwort.",
     "share": {
-      "line": "Sechs einfache Gespräche über Geld, Alltag und das Verstehen der eigenen Möglichkeiten."
+      "line": "Sechs einfache Ideen zu Geld, zum Alltag und zum Verstehen der eigenen Möglichkeiten."
     }
   }
 }

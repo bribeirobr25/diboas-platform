@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Exploremos lo que queda",
     "intro": [
-      "Money Jobs ilustra dos cantidades principales: los gastos esenciales estimados y el dinero restante. Una reserva para imprevistos es un posible objetivo dentro del dinero disponible del modelo; no hay una división obligatoria de 70/20/10.",
+      "Dinero con Función ilustra dos cantidades principales: los gastos esenciales estimados y el dinero restante. Una reserva para imprevistos es un posible objetivo dentro del dinero disponible del modelo; no hay una división obligatoria de 70/20/10.",
       "La herramienta trata de otra forma las situaciones en las que sobra muy poco o nada. Prueba con ingresos y gastos esenciales hipotéticos. El reparto inicial y los supuestos sobre la reserva son parámetros del modelo, no instrucciones personales."
     ],
     "toolTagline": "La diferencia describe la situación.",
     "afterTool": "¿Qué cambia si cambian los gastos?",
-    "toolDeepLink": "Si quieres explorar: <link>Abrir Money Jobs</link>",
+    "toolDeepLink": "Si quieres explorar: <link>Abrir Dinero con Función</link>",
     "wrap": [
       "Lo que queda también puede tener que cubrir pagos de deudas. Ahora hablemos de lo que significa el interés de una deuda."
     ],
     "cta": {
-      "primary": "Volver a Money Jobs",
+      "primary": "Volver a Dinero con Función",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

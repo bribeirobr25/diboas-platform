@@ -55,6 +55,14 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     const line = screen.getAllByText('learn.redesign.reading.disclosure');
     expect(line).toHaveLength(1);
     expect(container.querySelector('#beat3')?.contains(line[0])).toBe(true);
+    // Before the tool, not after it.
+    const tool =
+      container.querySelector('[data-testid="calculator"]') ??
+      container.querySelector('#beat3 a[href*="/tools"]');
+    expect(tool).not.toBeNull();
+    expect(
+      line[0].compareDocumentPosition(tool as Element) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 
   it('should keep the quiz, sources and ending outside the tool part, in that order', () => {
@@ -88,6 +96,12 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       .filter((p) => p?.target === 'all-talks')
       .map((p) => p?.position);
     expect(sent).toEqual(['top', 'end']);
+  });
+
+  it('should say beside the Practice link that it uses play money', () => {
+    render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    const link = screen.getByText('learn.redesign.reading.practice');
+    expect(link.nextElementSibling?.textContent).toBe('learn.redesign.reading.practiceNote');
   });
 
   it('should give only the last talk the link to every tool', () => {

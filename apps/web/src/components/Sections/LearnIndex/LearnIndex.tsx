@@ -5,6 +5,7 @@ import { useTranslation } from '@diboas/i18n/client';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
 import { analyticsService } from '@/lib/analytics';
 import { LESSON_EVENTS } from '@/lib/learn';
+import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
 import { BtcHistoryCard } from './BtcHistoryCard';
 import { LearnTools } from './LearnTools';
@@ -54,23 +55,33 @@ export function LearnIndex({ enableAnalytics = true }: LearnIndexProps) {
         </ul>
       </header>
 
-      <section id="conversations" aria-labelledby="conversations-title" className={styles.section}>
-        <h2 id="conversations-title" className={styles.sectionTitle}>
-          {t('redesign.conversations.title')}
-        </h2>
-        <p className={styles.sectionIntro}>{t('redesign.conversations.intro')}</p>
-        <TalkArcFactory enableAnalytics={enableAnalytics} />
-      </section>
+      <SectionErrorBoundary sectionId="learn-conversations" sectionType="learn">
+        <section
+          id="conversations"
+          aria-labelledby="conversations-title"
+          className={styles.section}
+        >
+          <h2 id="conversations-title" className={styles.sectionTitle}>
+            {t('redesign.conversations.title')}
+          </h2>
+          <p className={styles.sectionIntro}>{t('redesign.conversations.intro')}</p>
+          <TalkArcFactory enableAnalytics={enableAnalytics} />
+        </section>
+      </SectionErrorBoundary>
 
-      <section id="stories" aria-labelledby="stories-title" className={styles.section}>
-        <h2 id="stories-title" className={styles.sectionTitle}>
-          {t('redesign.history.title')}
-        </h2>
-        <p className={styles.sectionIntro}>{t('redesign.history.intro')}</p>
-        <BtcHistoryCard />
-      </section>
+      <SectionErrorBoundary sectionId="learn-stories" sectionType="learn">
+        <section id="stories" aria-labelledby="stories-title" className={styles.section}>
+          <h2 id="stories-title" className={styles.sectionTitle}>
+            {t('redesign.history.title')}
+          </h2>
+          <p className={styles.sectionIntro}>{t('redesign.history.intro')}</p>
+          <BtcHistoryCard />
+        </section>
+      </SectionErrorBoundary>
 
-      <LearnTools />
+      <SectionErrorBoundary sectionId="learn-tools" sectionType="learn">
+        <LearnTools />
+      </SectionErrorBoundary>
 
       <p className={styles.footerLine}>{t('index.footerLine')}</p>
     </article>

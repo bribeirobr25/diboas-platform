@@ -113,12 +113,14 @@
 }
 
 .ctaTertiary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-5xl);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-xs-plus);
   color: var(--color-slate-600);
   text-decoration: underline;
   text-underline-offset: 3px;
-  margin-top: var(--spacing-sm);
 }
 
 .ctaTertiary:hover,
@@ -258,9 +260,12 @@
   list-style: disc;
 }
 
-.sources a {
-  display: inline-block;
+.sources li {
   padding: var(--spacing-xs-plus) 0;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
   color: var(--text-brand-accessible);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -286,4 +291,15 @@
 .sources a:focus-visible {
   outline: 2px solid var(--color-teal-500);
   outline-offset: 2px;
+}
+
+/* A long label wraps inside the column instead of running off a small screen. */
+.ctaGroup > a {
+  max-width: 100%;
+}
+
+.ctaPrimary {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
 }

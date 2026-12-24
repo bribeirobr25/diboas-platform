@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Schauen wir uns den Unterschied an",
     "intro": [
-      "Money Jobs veranschaulicht zwei zentrale Beträge: geschätzte notwendige Ausgaben und das Geld, das anschließend verbleibt. Ein Notgroschen ist ein mögliches Ziel innerhalb des verfügbaren Geldes im Modell, nicht Teil einer verpflichtenden 70/20/10-Aufteilung.",
+      "„Geld mit Aufgabe“ veranschaulicht zwei zentrale Beträge: geschätzte notwendige Ausgaben und das Geld, das anschließend verbleibt. Ein Notgroschen ist ein mögliches Ziel innerhalb des verfügbaren Geldes im Modell, nicht Teil einer verpflichtenden 70/20/10-Aufteilung.",
       "Bei wenig oder keinem Überschuss reagiert die Anwendung anders. Probier unterschiedliche hypothetische Einkommen und notwendige Ausgaben aus. Die voreingestellte Aufteilung und Annahmen über die Reserve sind Modellparameter, keine persönlichen Anweisungen."
     ],
     "toolTagline": "Der Unterschied beschreibt die Lage.",
     "afterTool": "Was passiert, wenn sich die Ausgaben verändern?",
-    "toolDeepLink": "Wenn du das ausprobieren möchtest: <link>Money Jobs öffnen</link>",
+    "toolDeepLink": "Wenn du das ausprobieren möchtest: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
       "Mit dem Überschuss müssen vielleicht auch Schuldenzahlungen abgedeckt werden. Als Nächstes geht es darum, was Zinsen auf Schulden bedeuten."
     ],
     "cta": {
-      "primary": "Zurück zu Money Jobs",
+      "primary": "Zurück zu „Geld mit Aufgabe“",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

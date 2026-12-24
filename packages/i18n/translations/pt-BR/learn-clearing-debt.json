@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Vamos entender os valores",
     "intro": [
-      "O Money Jobs permite explorar estimativas de gastos essenciais e da sobra. Não é uma calculadora de quitação de dívidas e não diz qual dívida pagar ou com que rapidez. Pagamentos obrigatórios fazem parte da realidade do orçamento.",
+      "O Dinheiro com Função permite explorar estimativas de gastos essenciais e da sobra. Não é uma calculadora de quitação de dívidas e não diz qual dívida pagar ou com que rapidez. Pagamentos obrigatórios fazem parte da realidade do orçamento.",
       "A diBoaS não empresta dinheiro. O exemplo não é uma oferta de cartão ou empréstimo. As condições e as regras de cada lugar são diferentes."
     ],
     "toolTagline": "Juros que você evita pagar são custos evitados.",
     "afterTool": "O contrato diz quando os juros são cobrados?",
-    "toolDeepLink": "Explore o exemplo do orçamento: <link>Abrir o Money Jobs</link>",
+    "toolDeepLink": "Explore o exemplo do orçamento: <link>Abrir o Dinheiro com Função</link>",
     "wrap": [
       "Se uma prestação estiver atrasada ou não couber no orçamento, um serviço confiável de orientação sobre dívidas da sua região pode ajudar a entender as possibilidades. No próximo papo, juntamos as seis ideias."
     ],
     "cta": {
-      "primary": "Voltar ao Money Jobs",
+      "primary": "Voltar ao Dinheiro com Função",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",
@@ -58,7 +58,7 @@
         "Receber um retorno garantido de 25% de um investimento.",
         "Eliminar todos os custos e riscos da vida real."
       ],
-      "explanation": "Nessas hipóteses, quitar antes da cobrança evita o custo; não gera rendimento de investimento."
+      "explanation": "Nessas hipóteses, quitar antes de correr qualquer juro evita o custo; não gera rendimento de investimento."
     },
     "reflection": "Onde encontrar a taxa, os encargos e as datas de pagamento de uma dívida? Não precisa informar dados pessoais.",
     "share": {

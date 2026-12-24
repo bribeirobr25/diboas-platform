@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Die Beträge verstehen",
     "intro": [
-      "Mit Money Jobs lassen sich geschätzte notwendige Ausgaben und der Restbetrag betrachten. Es ist kein Schuldentilgungs-Rechner, der dir sagt, welchen Kredit du wie schnell abbezahlen sollst. Pflichtzahlungen gehören zum tatsächlichen Budget.",
+      "Mit dem Rechner „Geld mit Aufgabe“ lassen sich geschätzte notwendige Ausgaben und der Restbetrag betrachten. Es ist kein Schuldentilgungs-Rechner, der dir sagt, welchen Kredit du wie schnell abbezahlen sollst. Pflichtzahlungen gehören zum tatsächlichen Budget.",
       "diBoaS vergibt keine Kredite. Das Beispiel ist kein Kreditkarten- oder Darlehensangebot. Bedingungen und Vorschriften sind je nach Land verschieden."
     ],
     "toolTagline": "Entfallene Zinsen sind vermiedene Kosten.",
     "afterTool": "Steht im Vertrag, wann Zinsen anfallen?",
-    "toolDeepLink": "Das Budget-Beispiel erkunden: <link>Money Jobs öffnen</link>",
+    "toolDeepLink": "Das Budget-Beispiel erkunden: <link>„Geld mit Aufgabe“ öffnen</link>",
     "wrap": [
       "Wenn eine Zahlung überfällig ist oder nicht ins Budget passt, kann eine vertrauenswürdige Schuldnerberatung vor Ort helfen, die Möglichkeiten zu verstehen. Gleich bringen wir die sechs Ideen zusammen."
     ],
     "cta": {
-      "primary": "Zurück zu Money Jobs",
+      "primary": "Zurück zu „Geld mit Aufgabe“",
       "next": "Nächstes Gespräch: {title}",
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",

@@ -16,6 +16,7 @@
  * amount exists); the founder's Q2 "remove the figure"; DR-2026-11-05-step2-wording-approval.
  * Served HTML is checked end to end by `tests/e2e/structuredData.spec.ts`.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -285,6 +286,14 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
       for (const m of fs.readFileSync(path.join(WEB_SRC, f), 'utf8').matchAll(LITERAL))
         if (statesFigureClaim(m[0])) found.push(`${f} — ${m[0].slice(0, 120)}`);
     expect(found).toEqual([]);
+  });
+
+  it('should allow the pay-yourself-first example by its exact text, not by its key', () => {
+    const text = at(
+      catalogue('pt-BR' as Locale, 'learn-pay-yourself-first'),
+      'beat2.intro.0'
+    ) as string;
+    expect(createHash('sha256').update(text).digest('hex').slice(0, 16)).toBe('7a89e2998fa2683a');
   });
 
   it('should keep every named example a real example (no stale allow entry)', () => {

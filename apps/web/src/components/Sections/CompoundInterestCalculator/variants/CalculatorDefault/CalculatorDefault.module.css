@@ -362,6 +362,8 @@
   }
   .vignettesTable tbody td::before {
     content: attr(data-label);
+    /* The column header is already announced; the repeated name is for the eye only. */
+    content: attr(data-label) / '';
     font-weight: var(--font-weight-normal);
     color: var(--color-slate-600);
   }

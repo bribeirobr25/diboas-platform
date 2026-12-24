@@ -24,17 +24,17 @@
   "beat3": {
     "title": "Vamos explorar essa diferença?",
     "intro": [
-      "O Money Jobs ilustra dois valores principais: despesas essenciais estimadas e dinheiro que resta depois delas. Uma reserva de emergência é uma possível meta dentro do dinheiro disponível no modelo; não existe divisão obrigatória de 70/20/10.",
+      "O Dinheiro com Função ilustra dois valores principais: despesas essenciais estimadas e dinheiro que resta depois delas. Uma reserva de emergência é uma possível meta dentro do dinheiro disponível no modelo; não existe divisão obrigatória de 70/20/10.",
       "A ferramenta trata de outra forma os casos em que quase nada ou nada sobra. Experimente rendas e despesas essenciais inventadas. A divisão inicial e as hipóteses de reserva são parâmetros do modelo, não instruções pessoais."
     ],
     "toolTagline": "A diferença mostra a situação.",
     "afterTool": "O que muda quando as despesas mudam?",
-    "toolDeepLink": "Se quiser explorar: <link>Abrir o Money Jobs</link>",
+    "toolDeepLink": "Se quiser explorar: <link>Abrir o Dinheiro com Função</link>",
     "wrap": [
       "A sobra também pode precisar cobrir pagamentos de dívidas. No próximo papo, vamos falar do que significam os juros de uma dívida."
     ],
     "cta": {
-      "primary": "Voltar ao Money Jobs",
+      "primary": "Voltar ao Dinheiro com Função",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",

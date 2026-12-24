@@ -31,6 +31,35 @@ describe('topics and sources', () => {
     ]);
   });
 
+  // Written out, not derived: a talk citing the wrong page must fail here.
+  it('should cite exactly the approved pages, in order, for each talk', () => {
+    const lists = Object.fromEntries(
+      Object.values(LESSONS).map((talk) => [talk.id, talk.sources.join(' ')])
+    );
+    expect(lists).toEqual({
+      'compound-interest': 's1 s2 s3',
+      'money-objective': 's4 s6',
+      'pay-yourself-first': 's4 s5 s6',
+      'ten-percent': 's9 s1 s6 s2',
+      'seventy-percent': 's4 s5',
+      'clearing-debt': 's7 s8 s4',
+      'putting-it-together': 's1 s2 s4 s5',
+    });
+    const pages: Record<keyof typeof LESSON_SOURCES, RegExp> = {
+      s1: /investor\.gov\/.*\/glossary\/compound-interest$/,
+      s2: /investor\.gov\/.*\/investor-bulletins-47$/,
+      s3: /investor\.gov\/.*\/asset-allocation\?view=full$/,
+      s4: /consumerfinance\.gov\/.*\/assess-your-spending\/$/,
+      s5: /consumerfinance\.gov\/.*emergency-fund\/$/,
+      s6: /consumerfinance\.gov\/.*goal-planning_worksheet\.pdf$/,
+      s7: /consumerfinance\.gov\/.*pay-off-my-credit-card-balance.*-en-48\/$/,
+      s8: /consumerfinance\.gov\/.*what-does-apr-mean-en-44\/$/,
+      s9: /penguinrandomhouse\.com\/authors\/233902\/george-s-clason\/$/,
+    };
+    for (const [id, pattern] of Object.entries(pages))
+      expect(LESSON_SOURCES[id as keyof typeof LESSON_SOURCES], id).toMatch(pattern);
+  });
+
   it('should list known sources for every talk, use every source, and link over https', () => {
     const used = new Set(Object.values(LESSONS).flatMap((talk) => talk.sources));
     for (const talk of Object.values(LESSONS)) expect(talk.sources.length).toBeGreaterThan(0);
@@ -67,6 +96,24 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
       de: 'diBoaS vergibt keine Kredite.',
     };
     expect(text).toContain(says[locale]);
+    // "…through this tool" would imply it lends elsewhere (founder 2026-12-24).
+    expect(text).not.toMatch(/through this|por ess[ae]|a través de|über dieses/i);
+  });
+
+  it('should call the Money Jobs and goal tools by the names on their own pages', () => {
+    const jobs = at(read(locale, 'tools-money-jobs'), 'landing.cardTitle');
+    expect(at(learn, 'redesign.tools.jobs.title')).toBe(jobs);
+    if (locale !== 'en')
+      expect(at(learn, 'redesign.tools.goal.title')).toBe(
+        at(read(locale, 'tools-goal-savings'), 'landing.cardTitle')
+      );
+    for (const ns of [
+      'pay-yourself-first',
+      'seventy-percent',
+      'clearing-debt',
+      'putting-it-together',
+    ])
+      expect(at(read(locale, `learn-${ns}`), 'beat3.cta.primary'), ns).toContain(jobs);
   });
 
   it('should name Talk 1 by its current title wherever a tool page links to it', () => {

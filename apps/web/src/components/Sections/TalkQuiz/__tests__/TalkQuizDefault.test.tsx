@@ -67,6 +67,19 @@ describe('TalkQuizDefault', () => {
     expect(container.querySelectorAll('input, textarea, select')).toHaveLength(0);
   });
 
+  it('should show the learning note, and no explanation before an answer', () => {
+    render(<TalkQuizDefault lesson={talk1} enableAnalytics={false} />);
+    expect(screen.getByText('learn.redesign.reading.quizNote')).toBeTruthy();
+    expect(screen.queryByText(/\.explanation/)).toBeNull();
+    // Each question explains itself, and marks right and wrong with an icon, not colour alone.
+    fireEvent.click(optionButton('q2-opt-c'));
+    expect(screen.getByText(/quiz\.q2\.explanation$/)).toBeTruthy();
+    expect(screen.queryByText(/quiz\.q1\.explanation/)).toBeNull();
+    expect(optionButton('q2-opt-c').querySelector('svg')).not.toBeNull();
+    expect(optionButton('q2-opt-a').querySelector('svg')).not.toBeNull();
+    expect(optionButton('q2-opt-b').querySelector('svg')).toBeNull();
+  });
+
   it('should give correct feedback and reveal the right option, one answer per question', () => {
     render(<TalkQuizDefault lesson={talk1} enableAnalytics={false} />);
     fireEvent.click(optionButton('q1-opt-b')); // correct (index 1)
