@@ -91,11 +91,6 @@
    ACCESSIBILITY
    ================================ */
 
-/* Ensure smooth scrolling for anchor links */
-.section {
-  scroll-margin-top: var(--nav-height);
-}
-
 /* High Contrast Mode Support */
 @media (prefers-contrast: high) {
   .section {

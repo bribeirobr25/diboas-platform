@@ -1481,7 +1481,6 @@
   /* A13 (2026-06-11): exact tokens for the 56/60px section-spacing values used
      in component CSS (between 5xl=48 and 6xl=64) — preserves rendering exactly. */
   --spacing-custom-56: 56px;
-  --spacing-custom-60: 60px;
   --spacing-4xl: 40px;
   --spacing-5xl: 48px;
   --spacing-6xl: 64px;
@@ -1491,7 +1490,7 @@
   /* Fixed-nav clearance: the header's height plus breathing room. The shared
      (landing) layout applies .main-content-landing (padding-top: 0) so full-bleed
      cinematic heroes sit behind the transparent nav; light-hero content pages
-     (tools, delete-confirm, email-preferences) use this token on their top element. */
+     (tools, delete-confirm, email-preferences, share) use this token on their top element. */
   --layout-nav-clearance: calc(var(--nav-height) + var(--spacing-3xl)); /* 112px */
 
   /* Semantic Spacing Tokens */

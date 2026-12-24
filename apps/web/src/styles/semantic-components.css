@@ -26,7 +26,8 @@
   color: var(--color-white);
   text-decoration: none;
   border-radius: 0 0 var(--radius-md) 0;
-  z-index: var(--z-index-dropdown);
+  /* Above the header, which it is shown on. */
+  z-index: var(--z-index-fixed);
   font-weight: var(--font-weight-semibold);
   transition: transform var(--transition-fast);
 }
@@ -1392,9 +1393,10 @@ a:focus-visible {
 }
 
 /* A very low window (400% zoom, a phone held sideways): the header scrolls away with the page instead
-   of covering a third of it. In px on purpose: a rem limit would also free it for large text. */
+   of covering a third of it. In px on purpose: a rem limit would also free it for large text. With its menu
+   open it stays: a phone turned sideways would otherwise lose the menu above the window. */
 @media (max-height: 480px) {
-  .minimal-navigation-bar {
+  .minimal-navigation-bar:not(:has(.minimal-nav-mobile-menu)) {
     position: absolute;
   }
 }
