@@ -5,16 +5,15 @@ const unique = (values: string[]) => [...new Set(values)];
 
 export function defineTimeline(
   namespace: TimelineNamespace,
-  data: { reviewedAt: string; events: unknown }
+  { reviewedAt, events }: { reviewedAt: string; events: readonly TimelineEvent[] }
 ): TimelineDefinition {
-  const events = data.events as TimelineEvent[];
   return {
     namespace,
     events,
     eventIds: events.map((e) => e.id),
     periods: unique(events.map((e) => e.period)),
     topics: unique(events.map((e) => e.topic)),
-    reviewedAt: data.reviewedAt,
+    reviewedAt,
   };
 }
 

@@ -330,7 +330,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **45 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), and `gold-history`.
+- **45 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history`, and `story-timeline` (the buttons and labels every story timeline shares).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 

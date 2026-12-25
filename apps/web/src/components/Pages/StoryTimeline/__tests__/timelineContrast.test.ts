@@ -56,7 +56,11 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
     ['editorial-muted', 'surface-paper', 3],
     ['timeline-panel', 'surface-paper', 3],
     ['timeline-line', 'timeline-ground', 3],
-    ['timeline-mark', 'timeline-ground', 3],
+    // The current mark on the chronology stands on the panel, inside a ring; as the notes' border on paper it is
+    // decoration beside a heading, and only has to be seen.
+    ['timeline-mark', 'timeline-panel', 3],
+    ['timeline-mark', 'text-on-ink', 1.5],
+    ['timeline-mark', 'surface-paper', 1.5],
   ])('should give %s on %s at least %s:1', (front, back, least) => {
     const [a, b] = [front, back].map((name) => own.get(name) ?? name);
     expect(colour(a)).toMatch(/^#[0-9a-f]{6}$/i);
@@ -113,7 +117,7 @@ describe('the style of a story timeline', () => {
 
   it('should take every colour from a token', () => {
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
-    // The place of a picture on the stage is a number of its own, set in GoldStage.tsx.
+    // The place of a picture on the stage is a number of its own, set in TimelineStage.tsx.
     const own = ['offset', 'distance', ...PALETTE.map((name) => `timeline-${name}`)];
     for (const [, name] of rules.matchAll(/var\(--([\w-]+)/g))
       if (!own.includes(name)) expect(tokens, name).toMatch(new RegExp(`--${name}:`));

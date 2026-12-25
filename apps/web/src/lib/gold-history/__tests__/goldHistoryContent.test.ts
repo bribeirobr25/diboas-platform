@@ -9,7 +9,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { firstOfPeriod } from '@/lib/timelines/define';
-import { goldEventIds, goldEvents, goldTimeline } from '../data';
+import { goldEvents, goldTimeline } from '../data';
 import timeline from '../timeline.json';
 import { APPROVED, APPROVED_TEXTS } from './approved';
 
@@ -26,7 +26,7 @@ interface Catalogue {
 }
 const catalogue = (locale: string): Catalogue =>
   JSON.parse(readFileSync(path.join(TRANSLATIONS, locale, 'gold-history.json'), 'utf8'));
-const { periods: goldPeriods, reviewedAt: goldReviewedAt } = goldTimeline;
+const { eventIds: goldEventIds, periods: goldPeriods, reviewedAt: goldReviewedAt } = goldTimeline;
 const FIELDS = [
   'title',
   'lead',
