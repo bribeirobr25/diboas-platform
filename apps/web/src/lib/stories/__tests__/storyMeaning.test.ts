@@ -10,7 +10,7 @@ import { STORIES, type StoryId } from '../registry';
 import { hyperinflation } from './meaning/hyperinflation';
 import { phoneBanking } from './meaning/phoneBanking';
 import { stablecoins } from './meaning/stablecoins';
-import type { Meaning } from './meaning/types';
+import { SAFE, type Meaning } from './meaning/types';
 
 const TRANSLATIONS = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
 /** Older than this rule; each keeps its facts in `storyContent.test.ts`. */
@@ -36,6 +36,20 @@ it('should guard the meaning of every story since the stablecoins', () => {
       .filter((id) => !EARLIER.includes(id))
       .sort()
   );
+});
+
+it('should tell praise from an insurance', () => {
+  const left = (text: string) => text.replace(SAFE.allowed, '');
+  for (const praise of [
+    'a safe app',
+    'um app seguro',
+    'É tão seguro quanto dinheiro no banco',
+    'una app segura',
+    'eine sichere App',
+  ])
+    expect(left(praise)).toMatch(SAFE.words);
+  for (const insurance of ['um seguro de depósitos', 'O seguro só ajuda', 'ese seguro solo ayuda'])
+    expect(left(insurance)).not.toMatch(SAFE.words);
 });
 
 describe.each(Object.entries(MEANING))('the meaning of %s', (id, { titles, must, never }) => {
