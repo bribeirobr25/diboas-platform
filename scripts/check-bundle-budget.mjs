@@ -130,7 +130,10 @@ const BUDGETS = {
   // bundler's own copies of the shared footer (26 KB each, one per new kind of page). A reader
   // loads 25 KB more on /learn (1145 -> 1170 KB, before compression) and no more than before on the
   // area pages. No new library; peak asset and chunk caps unchanged. 3590 leaves ~2%.
-  maxTotalJsKB: 3590,
+  // Recalibrated 2026-12-25 (docs #415; was 3590, a local clean build hit 3588 / 81 files): the
+  // calculators that open inside talks and stories, each a file fetched at the first click (Money
+  // Jobs 10.5 KB; the plan and the business side stay on its tool page). 3660 leaves ~2%.
+  maxTotalJsKB: 3660,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't
@@ -164,7 +167,8 @@ const BUDGETS = {
   // LOWERED 2026-10-30 (investor vertical removed, 5.708): CI measures 234
   // chunks, a local clean build 235. 245 = ~4% headroom over either.
   // LOWERED 2026-12-24: 71 files without the catalogue chunks. 80 leaves room for a few real ones.
-  maxAssetCount: 80,
+  // Recalibrated 2026-12-25 (docs #415; was 80, hit 81): one file per calculator opened in place.
+  maxAssetCount: 86,
 };
 
 if (!fs.existsSync(CHUNKS_DIR)) {
