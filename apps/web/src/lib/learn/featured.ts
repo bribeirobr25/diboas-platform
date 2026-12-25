@@ -1,0 +1,82 @@
+/**
+ * The featured stories of the Learn start page (docs #412): up to five, chosen by hand, the same in every language.
+ * To renew them, add a list on top with its first day; how and when: private docs, lanes/webapp/LEARN_WORK.md.
+ * Server only.
+ */
+import { goldEvents } from '@/lib/gold-history/data';
+import { getStory } from '@/lib/stories/registry';
+import type { LibraryStoryId } from './library';
+
+export interface FeaturedList {
+  /** First day, in UTC. */
+  from: string;
+  stories: readonly LibraryStoryId[];
+}
+
+export const FEATURED: readonly FeaturedList[] = [
+  {
+    from: '2026-12-25',
+    stories: [
+      'gold-history',
+      'monetary-reforms',
+      'franklin-compound-interest',
+      'growth-is-not-a-straight-line',
+      'germany-hyperinflation-1923',
+    ],
+  },
+];
+
+const MOST = 5;
+
+/** The newest list whose first day has come; none before the first. */
+export function featuredFor(now: Date, lists = FEATURED): readonly LibraryStoryId[] {
+  const today = now.toISOString().slice(0, 10);
+  const due = lists.filter((list) => list.from <= today);
+  const newest = due.reduce<FeaturedList | undefined>(
+    (best, list) => (!best || list.from > best.from ? list : best),
+    undefined
+  );
+  return [...new Set(newest?.stories ?? [])].slice(0, MOST);
+}
+
+export interface FeaturedPicture {
+  file: string;
+  width: number;
+  height: number;
+  /** The holder's own wording. */
+  credit: string;
+  /** Its language, where the wording is not English. */
+  language?: string;
+  licence?: string;
+  /** Keys of its description, and of its licence's name and the note on changes. */
+  alt: string;
+  licenceName?: string;
+  changes?: string;
+}
+
+/** The picture a story already shows, or none. */
+export function featuredPicture(id: LibraryStoryId): FeaturedPicture | null {
+  if (id === 'gold-history') {
+    const event = goldEvents.find((e) => e.id === 'egypt-gold-jewellery');
+    if (event?.image.kind !== 'original') return null;
+    const { file, width, height, credit } = event.image;
+    return { file, width, height, credit, alt: `gold-history.stories.${event.id}.imageAlt` };
+  }
+  if (id === 'bitcoin-history') return null;
+  const story = getStory(id);
+  const photo = story.photos?.find((p) => typeof p.place === 'string');
+  if (!photo) return null;
+  const { file, width, height, credit, language, licence } = photo;
+  const texts = `${story.messages}.photos.${photo.id}`;
+  return {
+    file,
+    width,
+    height,
+    credit,
+    language,
+    alt: `${texts}.alt`,
+    ...(licence
+      ? { licence, licenceName: 'stories.ui.licence', changes: `${texts}.changes` }
+      : null),
+  };
+}

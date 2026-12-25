@@ -7,7 +7,7 @@
  * 1. the wordmark is not clipped (before P19 a `rounded-full` rule cut the "d" and the "S"):
  *    the image and every wrapper up to the logo link have no clip-path, and none of them both
  *    rounds a corner and hides overflow;
- * 2. the links are Market, BTC History, Real Talk, Money Tools, About, in that order, and they
+ * 2. the links are Market, BTC History, Learn, Money Tools, About, in that order, and they
  *    fit on one line beside the logo and the actions from 1024 px (64rem, at the usual text size) to
  *    1440 px in all four languages, and below 1024 px the menu button takes over;
  * 3. nothing in the header is gold, in any state (rest, hover, keyboard focus, over a dark hero,
@@ -204,7 +204,7 @@ for (const width of [1440, 375] as const) {
 test.describe('the site header at 1440px', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('should list Market, BTC History, Real Talk, Money Tools and About in order', async ({
+  test('should list Market, BTC History, Learn, Money Tools and About in order', async ({
     page,
   }) => {
     await page.goto('/en');

@@ -3,13 +3,12 @@
  *
  * Phase 3 L4 (audit/2026-05-08): standalone helper so future lessons can opt
  * in via a single import. Lesson pages emit a LearningResource record (which
- * extends CreativeWork) and the index page emits an ItemList of all live
- * lessons.
+ * extends CreativeWork); the two area pages emit an ItemList of what they show.
  */
 
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { seoService } from '@/lib/seo';
-import { LESSONS, getActiveLessons } from './registry';
+import { LESSONS } from './registry';
 
 const ORGANIZATION = {
   '@type': 'Organization',
@@ -81,32 +80,22 @@ export function buildLessonStructuredData(args: {
   };
 }
 
-/**
- * ItemList of all live lessons for the /learn index page.
- *
- * Search engines treat ItemList as an entity carousel; including it improves
- * the chance of rich-results display when the index page is indexed.
- */
-export function buildLearnIndexStructuredData(args: {
+/** The list of one Learn area (`/learn/conversations`, `/learn/stories`), in the order of its page. */
+export function buildLearnListStructuredData(args: {
   locale: SupportedLocale;
-  lessonTitles: Partial<Record<keyof typeof LESSONS, string>>;
+  name: string;
+  items: readonly { href: string; title: string }[];
 }) {
-  const lessons = getActiveLessons();
-  if (lessons.length === 0) return null;
-
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'diBoaS Real Talk',
+    name: args.name,
     inLanguage: args.locale,
-    itemListElement: lessons.map((lesson, index) => {
-      const path = `/learn/${lesson.slug}`;
-      return {
-        '@type': 'ListItem',
-        position: index + 1,
-        url: seoService.generateCanonicalUrl(path, args.locale),
-        name: args.lessonTitles[lesson.id] ?? lesson.id,
-      };
-    }),
+    itemListElement: args.items.map(({ href, title }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: seoService.generateCanonicalUrl(href, args.locale),
+      name: title,
+    })),
   };
 }

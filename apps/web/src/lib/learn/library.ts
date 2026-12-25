@@ -1,0 +1,89 @@
+/**
+ * Everything the Learn area leads to (docs #412): the talks, all stories and the tools, in display order, each with its
+ * topic. The one list behind the start page, its search, `/learn/stories` and the featured stories; library.test.ts
+ * compares it with the talks, the tools and the page folders. Server only: it is not in the `lib/learn` barrel, which
+ * browser code reads.
+ */
+import { ROUTES } from '@/config/routes';
+import { STORY_CARDS } from '@/lib/stories/cards';
+import { SHIPPED_TOOLS } from '@/lib/tools';
+import type { LibraryTopic } from './find';
+import { getSeriesLessons } from './registry';
+
+export type LibraryKind = 'talk' | 'story' | 'tool';
+type LessonOrToolId = string;
+
+const TALK_TOPICS: Record<ReturnType<typeof getSeriesLessons>[number]['id'], LibraryTopic> = {
+  'compound-interest': 'debt',
+  'money-objective': 'planning',
+  'pay-yourself-first': 'saving',
+  'ten-percent': 'planning',
+  'seventy-percent': 'planning',
+  'clearing-debt': 'debt',
+  'putting-it-together': 'planning',
+};
+const TOOL_TOPICS: Record<(typeof SHIPPED_TOOLS)[number], LibraryTopic> = {
+  'money-jobs': 'planning',
+  'compound-interest': 'debt',
+  retirement: 'saving',
+  'goal-savings': 'planning',
+  'inflation-impact': 'buying',
+  'currency-depreciation': 'buying',
+  'emergency-fund': 'saving',
+  'time-to-target': 'planning',
+  'card-fees': 'payments',
+  'idle-cash': 'saving',
+  'asset-history': 'saving',
+};
+const STORY_TOPICS = {
+  'bitcoin-history': 'digital',
+  'gold-history': 'buying',
+  'monetary-reforms': 'buying',
+  'franklin-compound-interest': 'debt',
+  'growth-is-not-a-straight-line': 'saving',
+  'germany-hyperinflation-1923': 'buying',
+} as const satisfies Record<string, LibraryTopic>;
+
+export type LibraryStoryId = keyof typeof STORY_TOPICS;
+
+export interface LibraryItem {
+  kind: LibraryKind;
+  id: LessonOrToolId;
+  href: string;
+  topic: LibraryTopic;
+}
+export interface LibraryStory extends LibraryItem {
+  kind: 'story';
+  id: LibraryStoryId;
+  /** Where its card texts are in the `learn` catalogue. */
+  texts: string;
+}
+
+/** The two timelines first, then the articles. */
+export const LIBRARY_STORIES: readonly LibraryStory[] = [
+  {
+    id: 'bitcoin-history' as const,
+    href: ROUTES.LEARN_BITCOIN_HISTORY,
+    texts: 'learn.bitcoinHistory',
+  },
+  { id: 'gold-history' as const, href: ROUTES.LEARN_GOLD_HISTORY, texts: 'learn.goldHistory' },
+  ...STORY_CARDS.map(({ id, href }) => ({ id, href, texts: `learn.stories.${id}` })),
+].map((story) => ({ ...story, kind: 'story', topic: STORY_TOPICS[story.id] }));
+
+export const LIBRARY: readonly LibraryItem[] = [
+  ...getSeriesLessons()
+    .filter((talk) => talk.status === 'live')
+    .map((talk) => ({
+      kind: 'talk' as const,
+      id: talk.id,
+      href: `/learn/${talk.slug}`,
+      topic: TALK_TOPICS[talk.id],
+    })),
+  ...LIBRARY_STORIES,
+  ...SHIPPED_TOOLS.map((id) => ({
+    kind: 'tool' as const,
+    id,
+    href: `/tools/${id}`,
+    topic: TOOL_TOPICS[id],
+  })),
+];

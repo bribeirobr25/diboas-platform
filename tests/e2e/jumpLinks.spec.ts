@@ -59,17 +59,18 @@ for (const j of JOURNEYS)
 test('should name the page it shows when a second click follows a jump at once', async ({
   page,
 }) => {
-  // Arrive as a reader does, from inside the site: the first click moves a card under the pointer.
-  await page.goto('/en/learn/money-objective');
+  // Arrive as a reader does, from inside the site.
+  await page.goto('/en/learn/stories');
   await settled(page);
-  await page.locator('a[href$="/en/learn"]').last().click();
-  await expect(page).toHaveURL(/\/en\/learn$/);
-  await expect(page.locator('#conversations')).toBeVisible();
-  await page.evaluate(() => scrollTo(0, 0));
-  const box = (await page.locator('a[href="#conversations"]').boundingBox())!;
-  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-  await page.mouse.click(x, y);
-  await page.mouse.click(x, y);
-  await expect(page.locator('h1')).toHaveText('How money can grow');
-  await expect(page).toHaveURL(/\/en\/learn\/compound-interest$/);
+  await page.locator('main a[href$="/en/learn/monetary-reforms"]').click();
+  await expect(page.locator('h1')).toHaveText('When countries change their money');
+  // The jump's own event comes only after the second click.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('a[id^="cite-tv-camara"]')!.click();
+    document
+      .querySelector<HTMLElement>('article a[href$="/learn/germany-hyperinflation-1923"]')!
+      .click();
+  });
+  await expect(page.locator('h1')).toHaveText("When tomorrow's groceries cost more");
+  await expect(page).toHaveURL(/\/en\/learn\/germany-hyperinflation-1923$/);
 });

@@ -177,6 +177,12 @@
       "screenCapture": "./pa11y-screenshots/strategies.png"
     },
     "http://localhost:3000/en/learn",
+    "http://localhost:3000/en/learn/conversations",
+    "http://localhost:3000/de/learn/conversations",
+    "http://localhost:3000/en/learn/stories",
+    "http://localhost:3000/de/learn/stories",
+    "http://localhost:3000/de/learn",
+    "http://localhost:3000/en/learn?q=saving",
     "http://localhost:3000/en/learn/money-objective",
     "http://localhost:3000/en/learn/pay-yourself-first",
     "http://localhost:3000/en/learn/ten-percent",

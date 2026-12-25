@@ -15,7 +15,7 @@ vi.mock('@/lib/seo', () => ({
   },
 }));
 
-import { buildLessonStructuredData, buildLearnIndexStructuredData } from '../structuredData';
+import { buildLessonStructuredData, buildLearnListStructuredData } from '../structuredData';
 import { LESSONS, getActiveLessons } from '../registry';
 
 describe('buildLessonStructuredData', () => {
@@ -69,21 +69,21 @@ describe('buildLessonStructuredData', () => {
   });
 });
 
-describe('buildLearnIndexStructuredData', () => {
-  it('should emit an ItemList with one positioned entry per active lesson', () => {
-    const data = buildLearnIndexStructuredData({
-      locale: 'en',
-      lessonTitles: { 'compound-interest': 'How Money Really Grows' },
+describe('buildLearnListStructuredData', () => {
+  it('should list the items in their order, with addresses in the page language', () => {
+    const data = buildLearnListStructuredData({
+      locale: 'de',
+      name: 'Geschichten',
+      items: [
+        { href: '/learn/gold-history', title: 'Gold' },
+        { href: '/learn/monetary-reforms', title: 'Reformen' },
+      ],
     });
-
-    expect(data).not.toBeNull();
-    expect(data!['@type']).toBe('ItemList');
-    expect(data!.itemListElement).toHaveLength(getActiveLessons().length);
-    expect(data!.itemListElement[0]).toMatchObject({
-      '@type': 'ListItem',
-      position: 1,
-      name: 'How Money Really Grows',
-    });
+    expect([data['@type'], data.name, data.inLanguage]).toEqual(['ItemList', 'Geschichten', 'de']);
+    expect(data.itemListElement.map((i) => [i.position, i.name, i.url])).toEqual([
+      [1, 'Gold', 'https://diboas.com/de/learn/gold-history'],
+      [2, 'Reformen', 'https://diboas.com/de/learn/monetary-reforms'],
+    ]);
   });
 });
 

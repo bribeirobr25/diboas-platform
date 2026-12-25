@@ -5,7 +5,7 @@
  * In all four locales, on a standard page (/about):
  * 1. the footer's text paragraphs are exactly the hero sentence, then the educational-purposes
  *    paragraph, then the AI paragraph — no other notice;
- * 2. the links read, in order: For You, Market, Money Tools, BTC History, Real Talk, About,
+ * 2. the links read, in order: For You, Market, Money Tools, BTC History, Learn, About,
  *    Protocols, Help, each to its page;
  * 3. there is no "Cookie settings" button in the footer, and its "Cookies" link opens the policy,
  *    with the 44 px target the button had.

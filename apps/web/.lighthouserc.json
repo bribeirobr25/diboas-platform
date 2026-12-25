@@ -18,6 +18,8 @@
         "http://localhost:3000/en/tools/card-fees",
         "http://localhost:3000/en/tools/idle-cash",
         "http://localhost:3000/en/learn",
+        "http://localhost:3000/en/learn/conversations",
+        "http://localhost:3000/en/learn/stories",
         "http://localhost:3000/en/learn/money-objective",
         "http://localhost:3000/en/learn/putting-it-together",
         "http://localhost:3000/en/learn/bitcoin-history",

@@ -2,13 +2,13 @@
 
 > Goal-driven wealth building. Pre-launch: a waitlist, a play-money Practice app, free money tools and a money-basics series. No real-money features are live.
 
-diBoaS is building a goal-driven way to give money a job. Today, diboas.com offers a waitlist for businesses, the Money Tools calculators and the Real Talk learning series; the Practice app at app.diboas.com uses play money only.
+diBoaS is building a goal-driven way to give money a job. Today, diboas.com offers a waitlist for businesses, the Money Tools calculators and Learn: conversations and stories about money; the Practice app at app.diboas.com uses play money only.
 
 ## Available today
 
 - Practice app with play money only (app.diboas.com)
 - Money Tools: 11 free calculators
-- Real Talk: a 7-talk money-basics series
+- Learn: seven conversations about money basics and six stories from money's history
 - A waitlist for businesses (diboas.com/en/business)
 
 ## Pages
@@ -19,7 +19,9 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, and the ones its strategies use
 - [Money Tools](https://diboas.com/en/tools): Free calculators
 - [Conversations with Adelaide: Money in everyday life](https://diboas.com/en/tools/resources/adelaide-money-workbook): Free 12-page PDF workbook with ten conversations and exercises, to fill in or print, in English, Portuguese, Spanish and German
-- [Learn](https://diboas.com/en/learn): The Real Talk series
+- [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them
+- [Conversations](https://diboas.com/en/learn/conversations): Seven short conversations about interest, goals, saving, budgets and debt
+- [Stories](https://diboas.com/en/learn/stories): Six stories: two timelines and four articles, with sources
 - [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
 - [Gold: the story of a metal people value](https://diboas.com/en/learn/gold-history): 22 short illustrated stories about gold, from ancient objects to today's reserves, with sources
 - [When countries change their money](https://diboas.com/en/learn/monetary-reforms): Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources

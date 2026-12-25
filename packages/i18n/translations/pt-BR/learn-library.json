@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "label": "Seções da área de aprendizado",
+    "overview": "Visão geral"
+  },
+  "title": {
+    "conversations": "Bate-papos",
+    "stories": "Histórias",
+    "tools": "Ferramentas"
+  },
+  "intro": {
+    "conversations": "Papos simples sobre o dinheiro no dia a dia.",
+    "stories": "Descubra o que aconteceu e o que isso pode nos ensinar.",
+    "tools": "Faça as contas e entenda o que elas significam. Pode usar números inventados."
+  },
+  "all": {
+    "conversations": "Ver todos os papos",
+    "stories": "Ver todas as histórias",
+    "tools": "Ver todas as ferramentas"
+  },
+  "count": {
+    "conversations": "{count, plural, one {# papo} other {# papos}}",
+    "stories": "{count, plural, one {# história} other {# histórias}}",
+    "tools": "{count, plural, one {# calculadora} other {# calculadoras}}"
+  },
+  "pageIntro": {
+    "conversations": "Sete papos para explorar. Não é preciso terminar na ordem.",
+    "stories": "Explore fatos reais e o que eles mudaram, além de um exemplo com números inventados. Nada disso é previsão."
+  },
+  "seo": {
+    "conversations": {
+      "title": "Sete papos sobre dinheiro no dia a dia",
+      "description": "Papos curtos e simples sobre metas, juros, dinheiro guardado, orçamento e dívidas. Leia na ordem que quiser, com exemplos e ferramentas educativas gratuitas."
+    },
+    "stories": {
+      "title": "Histórias do dinheiro: fatos reais e o que eles mudaram",
+      "description": "Histórias reais sobre ouro, Bitcoin, reformas monetárias, hiperinflação e juros compostos, com fontes, e um exemplo com números inventados."
+    }
+  },
+  "search": {
+    "label": "Buscar conteúdos",
+    "submit": "Buscar",
+    "topic": "Assunto",
+    "allTopics": "Todos os assuntos",
+    "results": "Resultados",
+    "count": "{count, plural, one {# resultado} other {# resultados}}",
+    "none": "Nenhum resultado. Tente outra palavra ou assunto.",
+    "clear": "Limpar filtros"
+  },
+  "pages": {
+    "position": "Página {current} de {total}",
+    "previous": "Página anterior",
+    "next": "Próxima página"
+  },
+  "topics": {
+    "planning": "Planejamento e metas",
+    "saving": "Guardar e investir",
+    "debt": "Dívidas e juros",
+    "buying": "Poder de compra",
+    "payments": "Pagamentos",
+    "digital": "Dinheiro digital"
+  },
+  "featured": {
+    "title": "Histórias em destaque",
+    "read": "Ler a história",
+    "explore": "Explorar a linha do tempo",
+    "previous": "História anterior",
+    "next": "Próxima história",
+    "position": "História {current} de {total}",
+    "status": "História {current} de {total}: {title}",
+    "credit": "Imagem: {credit}"
+  },
+  "toolLines": {
+    "money-jobs": "Explore renda, despesas essenciais e o que pode sobrar.",
+    "compound-interest": "Veja como as hipóteses mudam os números.",
+    "goal-savings": "Explore um valor e um prazo.",
+    "retirement": "Explore um exemplo de guardar dinheiro por muitos anos.",
+    "inflation-impact": "Veja como a alta dos preços muda o que o dinheiro compra.",
+    "currency-depreciation": "Compare como as moedas mudaram ao longo do tempo.",
+    "emergency-fund": "Calcule um exemplo de dinheiro para imprevistos.",
+    "time-to-target": "Calcule quanto tempo uma meta de exemplo poderia levar.",
+    "card-fees": "Veja quanto os pagamentos com cartão custam a um negócio.",
+    "idle-cash": "Compare exemplos para o dinheiro que um negócio ainda não está usando.",
+    "asset-history": "Veja como os preços de diferentes ativos se moveram no passado."
+  },
+  "words": {
+    "talk": {
+      "pay-yourself-first": "guardar economizar poupar dinheiro",
+      "ten-percent": "guardar economizar orçamento porcentagem",
+      "seventy-percent": "orçamento gastos despesas guardar",
+      "clearing-debt": "empréstimo cartão de crédito",
+      "compound-interest": "crescimento juros compostos"
+    },
+    "tool": {
+      "money-jobs": "orçamento gastos despesas guardar",
+      "compound-interest": "crescimento",
+      "inflation-impact": "preços",
+      "currency-depreciation": "dólar câmbio",
+      "card-fees": "taxas de cartão",
+      "retirement": "previdência",
+      "emergency-fund": "guardar",
+      "goal-savings": "guardar"
+    },
+    "story": {
+      "growth-is-not-a-straight-line": "exemplo crescimento perda ganho porcentagem",
+      "franklin-compound-interest": "juros compostos",
+      "germany-hyperinflation-1923": "inflação hiperinflação preços",
+      "monetary-reforms": "inflação preços moeda real",
+      "gold-history": "inflação preços",
+      "bitcoin-history": "cripto criptomoeda"
+    }
+  },
+  "kindWords": {
+    "talk": "papo papos conversa conversas",
+    "story": "história histórias",
+    "tool": "ferramenta ferramentas calculadora"
+  },
+  "smallWords": "o a os as de da do das dos sobre para pra com um uma meu minha e em"
+}

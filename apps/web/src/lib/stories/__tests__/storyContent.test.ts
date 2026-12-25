@@ -469,18 +469,18 @@ describe('the arithmetic of the growth conversation', () => {
 describe('the shelf the stories stand on', () => {
   it('should say that one of them uses invented numbers', () => {
     const INVENTED = {
-      en: 'a conversation with invented numbers',
-      'pt-BR': 'uma conversa com números inventados',
-      es: 'una conversación con cifras inventadas',
-      de: 'ein Gespräch mit ausgedachten Zahlen',
+      en: 'an example with invented numbers',
+      'pt-BR': 'um exemplo com números inventados',
+      es: 'un ejemplo con cifras inventadas',
+      de: 'ein Beispiel mit ausgedachten Zahlen',
     };
     for (const l of SUPPORTED_LOCALES) {
       const file = path.resolve(
         __dirname,
-        `../../../../../../packages/i18n/translations/${l}/learn.json`
+        `../../../../../../packages/i18n/translations/${l}/learn-library.json`
       );
-      const learn = JSON.parse(readFileSync(file, 'utf8'));
-      expect(learn.redesign.history.intro).toContain(INVENTED[l]);
+      const { pageIntro } = JSON.parse(readFileSync(file, 'utf8'));
+      expect(pageIntro.stories).toContain(INVENTED[l]);
     }
   });
 });

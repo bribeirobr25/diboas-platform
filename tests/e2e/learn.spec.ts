@@ -1,110 +1,26 @@
 /**
- * Learn / Real Talk — smoke E2E (Phase 3 Slice A, RV-9).
+ * The Learn talks — smoke E2E (Phase 3 Slice A, RV-9).
  *
  * Runs against the production build (`pnpm --filter web start`, see
  * playwright.config.ts webServer) with no external services: the learn pages
  * read only the registry + i18n, so nothing needs stubbing.
  *
- * Assertions are DRIP-STABLE by design: flipping a talk from announced to
- * live must never break this spec. Counts come from structure (7 arc items),
- * not from which talks happen to be live this week.
+ * The start page and its search: learnLibrary.spec.ts.
  */
 
 import { test, expect } from '@playwright/test';
 import { settled } from './helpers/settled';
 
-test.describe('Real Talk index (/en/learn)', () => {
-  test('renders the 7-talk arc with at least one live card and honest announced cards', async ({
-    page,
-  }) => {
-    await page.goto('/en/learn');
+test.describe('All conversations (/en/learn/conversations)', () => {
+  test('renders the seven talks in three numbered lists', async ({ page }) => {
+    await page.goto('/en/learn/conversations');
     await settled(page);
-
-    // Seven talks in three topic lists, numbered on from one list to the next.
-    const arcItems = page.locator('ol > li');
-    await expect(arcItems).toHaveCount(7);
+    await expect(page.locator('ol > li')).toHaveCount(7);
     const starts = await page
-      .locator('#conversations ol')
+      .locator('main ol')
       .evaluateAll((lists) => lists.map((l) => (l as HTMLOListElement).start));
     expect(starts).toEqual([1, 3, 6]);
-
-    // The three ways in lead to sections that exist, clear of the fixed header.
-    for (const id of ['conversations', 'stories', 'tools']) {
-      await page.locator(`header a[href="#${id}"]`).click();
-      await expect(page.locator(`#${id} h2`)).toBeInViewport();
-      const top = await page.locator(`#${id} h2`).evaluate((el) => el.getBoundingClientRect().top);
-      expect(top).toBeGreaterThanOrEqual(80);
-    }
-
-    // Heading levels never skip.
-    const levels = await page
-      .locator('main :is(h1,h2,h3,h4,h5,h6):not(footer *)')
-      .evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
-    expect(levels[0]).toBe(1);
-    levels.forEach((level, i) => {
-      if (i > 0) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
-    });
-
-    // At least one live talk links into /learn/<slug>.
-    const liveLinks = page.locator('ol a[href*="/learn/"]');
-    expect(await liveLinks.count()).toBeGreaterThanOrEqual(1);
-
-    // Announced cards are non-interactive articles (no role, no tabindex),
-    // marked with the availability badge. Adapt this block when all 7 are
-    // live (there will be no announced cards left).
-    const announced = page.locator('[data-status="announced"]');
-    if ((await announced.count()) > 0) {
-      await expect(announced.first()).toContainText(/Coming soon/i);
-      await expect(announced.first()).not.toHaveAttribute('role', /.+/);
-      await expect(announced.first()).not.toHaveAttribute('tabindex', /.+/);
-    }
-  });
-});
-
-test.describe('Ways into Bitcoin: The Human Story (P18 B3)', () => {
-  test('the Learn hub links to the timeline outside the talk lists, and the footer links to Learn', async ({
-    page,
-  }) => {
-    await page.goto('/en/learn');
-    await settled(page);
-
-    // The card sits below the arc, never inside it: the arc stays seven talks.
-    await expect(page.locator('ol > li')).toHaveCount(7);
-    await expect(page.locator('ol a[href$="/learn/bitcoin-history"]')).toHaveCount(0);
-    // The footer sits inside <main> on these pages and links to the timeline too (P19 B3).
-    const card = page.locator('main a[href$="/learn/bitcoin-history"]:not(footer a)');
-    await expect(card).toHaveCount(1);
-    await expect(card.getByRole('heading', { level: 3 })).toHaveText('Bitcoin: The Human Story');
-    const gold = page.locator('main a[href$="/en/learn/gold-history"]');
-    await expect(gold).toHaveCount(1);
-    await expect(gold.getByRole('heading', { level: 3 })).toHaveText(
-      'Gold: the story of a metal people value'
-    );
-
-    const reforms = page.locator('main a[href$="/en/learn/monetary-reforms"]');
-    await expect(reforms.getByRole('heading', { level: 3 })).toHaveText(
-      'When countries change their money'
-    );
-    const franklin = page.locator('main a[href$="/en/learn/franklin-compound-interest"]');
-    await expect(franklin.getByRole('heading', { level: 3 })).toHaveText(
-      'A gift designed to outlive its giver'
-    );
-    const growth = page.locator('main a[href$="/en/learn/growth-is-not-a-straight-line"]');
-    await expect(growth.getByRole('heading', { level: 3 })).toHaveText(
-      'Growth is not a straight line'
-    );
-    const germany = page.locator('main a[href$="/en/learn/germany-hyperinflation-1923"]');
-    await expect(germany.getByRole('heading', { level: 3 })).toHaveText(
-      "When tomorrow's groceries cost more"
-    );
-
-    // Every page with the B2C footer now reaches /learn and the timeline in one click.
-    await expect(page.locator('footer a[href$="/en/learn"]')).toHaveCount(1);
-    await expect(page.locator('footer a[href$="/en/learn/bitcoin-history"]')).toHaveCount(1);
-
-    await card.click();
-    await expect(page).toHaveURL(/\/en\/learn\/bitcoin-history$/);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('ol a[href*="/en/learn/"]')).toHaveCount(7);
   });
 
   test('serves llms.txt at the root, unredirected, listing the timeline', async ({ request }) => {
@@ -139,7 +55,7 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     await expect(page.locator('a[href="#beat3"]').last()).toBeAttached();
 
     // A way back to Learn at the top and at the end.
-    await expect(page.locator('main a[href$="/en/learn"]:not(footer a)')).toHaveCount(2);
+    await expect(page.locator('main a[href$="/en/learn/conversations"]')).toHaveCount(2);
   });
 
   test('names each amount in the habit table by its own column', async ({ page }) => {
@@ -325,7 +241,11 @@ test.describe('Talk layout', () => {
 
 test.describe('Small phones', () => {
   test.use({ viewport: { width: 320, height: 640 } });
-  for (const path of ['/de/learn/putting-it-together', '/es/learn/money-objective', '/de/learn'])
+  for (const path of [
+    '/de/learn/putting-it-together',
+    '/es/learn/money-objective',
+    '/de/learn/conversations',
+  ])
     test(`shows every word of ${path} at 320px`, async ({ page }) => {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);

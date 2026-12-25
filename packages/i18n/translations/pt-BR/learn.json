@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Entenda como o dinheiro funciona no dia a dia",
-    "description": "Sete conversas acessíveis sobre metas, juros, dinheiro guardado, orçamento e dívidas. Explore ferramentas e histórias no seu ritmo."
+    "title": "Aprenda sobre dinheiro: papos, histórias e ferramentas",
+    "description": "Entenda o dinheiro no dia a dia com papos simples, histórias da economia e ferramentas educativas sobre poupança, poder de compra e risco."
   },
   "nav": {
     "label": "Aprender",
@@ -9,8 +9,7 @@
   },
   "index": {
     "h1": "Dinheiro, na vida real",
-    "subhead": "Vamos conversar sobre como o dinheiro funciona e o que isso tem a ver com os seus planos. Explore no seu ritmo, sem ninguém dizer o que você deve fazer.",
-    "footerLine": "Volte a qualquer conversa quando fizer sentido. Não é preciso terminar os papos na ordem."
+    "subhead": "Vamos conversar sobre como o dinheiro funciona e o que isso tem a ver com os seus planos. Explore no seu ritmo, sem ninguém dizer o que você deve fazer."
   },
   "arc": {
     "badge": "Papo {n} de 7",
@@ -67,19 +66,15 @@
   "bitcoinHistory": {
     "kicker": "Linha do tempo interativa",
     "title": "Bitcoin: a história humana",
-    "body": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido.",
-    "cta": "Explorar a linha do tempo"
+    "body": "Uma história interativa e independente do Bitcoin e de seus efeitos na sociedade. Sem previsões de preço. Sem tomar partido."
   },
   "goldHistory": {
     "kicker": "Linha do tempo interativa",
     "title": "Ouro: a história de um metal valorizado pelas pessoas",
-    "body": "De uma joia ao dinheiro, às reservas e aos mercados: 22 histórias curtas sobre o ouro, com fontes. Sem previsões de preço nem recomendações de investimento.",
-    "cta": "Explorar a linha do tempo"
+    "body": "De uma joia ao dinheiro, às reservas e aos mercados: 22 histórias curtas sobre o ouro, com fontes. Sem previsões de preço nem recomendações de investimento."
   },
   "redesign": {
     "conversations": {
-      "title": "Papos do dia a dia",
-      "intro": "Sete conversas para explorar na ordem ou separadamente.",
       "growth": {
         "title": "Entender o crescimento e as metas",
         "body": "Pra que serve o dinheiro, como ele pode mudar e o que uma meta envolve."
@@ -92,27 +87,6 @@
         "title": "Entender as dívidas e juntar as peças",
         "body": "O custo dos juros e como as ideias se conectam."
       }
-    },
-    "tools": {
-      "title": "Vamos fazer as contas?",
-      "intro": "Ferramentas educativas para você explorar exemplos. Pode usar números inventados.",
-      "goal": {
-        "title": "Poupança por metas",
-        "body": "Explore um valor e um prazo."
-      },
-      "compound": {
-        "title": "Juros compostos",
-        "body": "Veja como as hipóteses mudam as cifras."
-      },
-      "jobs": {
-        "title": "Dinheiro com Função",
-        "body": "Explore renda, despesas essenciais e o que pode sobrar."
-      },
-      "all": "Explorar todas as ferramentas"
-    },
-    "history": {
-      "title": "Histórias ao longo do tempo",
-      "intro": "Explore fatos reais e o que eles mudaram, além de uma conversa com números inventados. Nada disso é previsão."
     },
     "reading": {
       "contents": "Neste papo",
@@ -157,26 +131,22 @@
     "monetary-reforms": {
       "kicker": "História · 5 min de leitura",
       "title": "Quando os países mudam o dinheiro",
-      "body": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões.",
-      "cta": "Ler a história"
+      "body": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões."
     },
     "franklin-compound-interest": {
       "kicker": "História · 4 min de leitura",
       "title": "Uma ajuda que atravessou gerações",
-      "body": "Em 1790, Benjamin Franklin deixou dinheiro a duas cidades, com um plano de duzentos anos para ajudar jovens artesãos. O que isso ensina sobre juros e tempo?",
-      "cta": "Ler a história"
+      "body": "Em 1790, Benjamin Franklin deixou dinheiro a duas cidades, com um plano de duzentos anos para ajudar jovens artesãos. O que isso ensina sobre juros e tempo?"
     },
     "growth-is-not-a-straight-line": {
-      "kicker": "Conversa do dia a dia · 4 min de leitura",
+      "kicker": "Exemplo com números inventados · 4 min de leitura",
       "title": "O dinheiro nem sempre cresce em linha reta",
-      "body": "Se o dinheiro perde 20% e depois ganha 20%, será que ele volta ao valor de antes? Vamos fazer essa conta juntos.",
-      "cta": "Ler a história"
+      "body": "Se o dinheiro perde 20% e depois ganha 20%, será que ele volta ao valor de antes? Vamos fazer essa conta juntos."
     },
     "germany-hyperinflation-1923": {
       "kicker": "História · 3 min de leitura",
       "title": "Quando a compra de amanhã sai mais cara",
-      "body": "Na Alemanha de 1923, o salário recebido num dia já podia comprar menos no dia seguinte. Vamos entender o que aconteceu e por que é importante o dinheiro manter seu valor.",
-      "cta": "Ler a história"
+      "body": "Na Alemanha de 1923, o salário recebido num dia já podia comprar menos no dia seguinte. Vamos entender o que aconteceu e por que é importante o dinheiro manter seu valor."
     }
   }
 }

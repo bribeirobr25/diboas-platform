@@ -292,6 +292,20 @@
   --gold-history-line: #668a7c; /* control borders on forest, chronology on paper (3:1 on both) */
   --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
 
+  /* Learn (/learn, docs #412): a quiet tint per area, its icon and links in the area's own ink. The name always stands
+     beside the colour. learnLibraryContrast.test.ts holds every text pair. */
+  --learn-conversations-ground: var(--color-teal-50);
+  --learn-conversations-line: var(--color-teal-200);
+  --learn-conversations-ink: var(--color-teal-700);
+  --learn-stories-ground: #eef3fc;
+  --learn-stories-line: #c3d2ef;
+  --learn-stories-ink: #34508f;
+  --learn-tools-ground: var(--color-amber-50);
+  --learn-tools-line: var(--color-amber-200);
+  --learn-tools-ink: var(--color-amber-800);
+  --learn-picture-height: 230px;
+  --learn-mark-size: 64px;
+
   /* ===================================================================
      REDESIGN SEMANTIC ROLES ("Adelaide's World") — additive aliases only.
      Components reference INTENT (surface / text / accent / type), never raw

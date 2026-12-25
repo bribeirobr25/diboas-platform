@@ -14,12 +14,6 @@ const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const texts = (locale: string, ns: string) =>
   JSON.parse(read(`packages/i18n/translations/${locale}/${ns}.json`));
 
-const CTA = {
-  en: 'Read the story',
-  'pt-BR': 'Ler a história',
-  es: 'Leer la historia',
-  de: 'Geschichte lesen',
-};
 /** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany. */
 const SEARCH_TITLES = {
   en: [
@@ -85,9 +79,6 @@ describe('the set of stories', () => {
       .filter((f) => f.endsWith('page.tsx'))
       .flatMap((f) => read(`apps/web/src/${f}`).match(/<StoryPage id="([^"]+)"/)?.[1] ?? []);
     expect(routes.sort()).toEqual([...ids].sort());
-    expect(read('apps/web/src/components/Sections/LearnIndex/LearnIndex.tsx')).toContain(
-      '<StoryCards />'
-    );
   });
 
   it('should stay on the server: no browser code reads the registry, and the article is not browser code', () => {
@@ -153,7 +144,6 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     const card = texts(l, 'learn').stories[id];
     const own = texts(l, 'stories')[id];
     expect([card.title, card.body, card.kicker]).toEqual([own.title, own.description, own.format]);
-    expect(card.cta).toBe(CTA[l]);
     expect(STORY_CARDS.find((c) => c.id === id)?.href).toBe(story.path);
   });
 

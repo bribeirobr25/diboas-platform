@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "label": "Learn sections",
+    "overview": "Overview"
+  },
+  "title": {
+    "conversations": "Conversations",
+    "stories": "Stories",
+    "tools": "Money Tools"
+  },
+  "intro": {
+    "conversations": "Simple conversations about money in everyday life.",
+    "stories": "Discover what happened, and what it can teach us.",
+    "tools": "Try the numbers and understand what they mean. You can use invented amounts."
+  },
+  "all": {
+    "conversations": "Explore all conversations",
+    "stories": "Explore all stories",
+    "tools": "Explore all tools"
+  },
+  "count": {
+    "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+    "stories": "{count, plural, one {# story} other {# stories}}",
+    "tools": "{count, plural, one {# calculator} other {# calculators}}"
+  },
+  "pageIntro": {
+    "conversations": "Seven conversations to explore. You don't need to finish them in order.",
+    "stories": "Explore real events and what they changed, plus an example with invented numbers. None of this is a forecast."
+  },
+  "seo": {
+    "conversations": {
+      "title": "Seven conversations about money in everyday life",
+      "description": "Short, plain conversations about goals, interest, saving, budgets and debt. Read them in any order, with examples and free educational tools."
+    },
+    "stories": {
+      "title": "Money stories: real events and what they changed",
+      "description": "Real stories about gold, Bitcoin, currency reforms, hyperinflation and compound interest, with sources, plus one example with invented numbers."
+    }
+  },
+  "search": {
+    "label": "Search Learn",
+    "submit": "Search",
+    "topic": "Topic",
+    "allTopics": "All topics",
+    "results": "Results",
+    "count": "{count, plural, one {# result} other {# results}}",
+    "none": "No results found. Try another word or topic.",
+    "clear": "Clear filters"
+  },
+  "pages": {
+    "position": "Page {current} of {total}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "topics": {
+    "planning": "Planning and goals",
+    "saving": "Saving and investing",
+    "debt": "Debt and interest",
+    "buying": "Purchasing power",
+    "payments": "Payments",
+    "digital": "Digital money"
+  },
+  "featured": {
+    "title": "Featured stories",
+    "read": "Read the story",
+    "explore": "Explore the timeline",
+    "previous": "Previous story",
+    "next": "Next story",
+    "position": "Story {current} of {total}",
+    "status": "Story {current} of {total}: {title}",
+    "credit": "Image: {credit}"
+  },
+  "toolLines": {
+    "money-jobs": "Explore income, essentials and what might be left.",
+    "compound-interest": "See how the assumptions affect the figures.",
+    "goal-savings": "Explore an amount and a time horizon.",
+    "retirement": "Explore an example of saving over many years.",
+    "inflation-impact": "See how rising prices change what money can buy.",
+    "currency-depreciation": "Compare how currencies have changed over time.",
+    "emergency-fund": "Work out an example of money for unexpected expenses.",
+    "time-to-target": "Work out how long an example goal could take.",
+    "card-fees": "See what card payments cost a business.",
+    "idle-cash": "Compare examples for money a business is not using yet.",
+    "asset-history": "Look at how prices of different assets moved in the past."
+  },
+  "words": {
+    "talk": {
+      "pay-yourself-first": "save saving money set aside",
+      "ten-percent": "save saving percent budget",
+      "seventy-percent": "budget spending save",
+      "clearing-debt": "loan credit card borrow",
+      "compound-interest": "growth compound"
+    },
+    "tool": {
+      "money-jobs": "budget expenses save",
+      "compound-interest": "growth",
+      "inflation-impact": "prices",
+      "currency-depreciation": "dollar exchange rate inflation",
+      "card-fees": "card fees credit card",
+      "retirement": "pension",
+      "emergency-fund": "emergency savings save",
+      "goal-savings": "save goal"
+    },
+    "story": {
+      "growth-is-not-a-straight-line": "growth example invented numbers loss gain percent",
+      "franklin-compound-interest": "compound",
+      "germany-hyperinflation-1923": "inflation hyperinflation prices",
+      "monetary-reforms": "inflation prices currency",
+      "gold-history": "inflation prices",
+      "bitcoin-history": "crypto cryptocurrency"
+    }
+  },
+  "kindWords": {
+    "talk": "conversation conversations talk",
+    "story": "story stories",
+    "tool": "tool tools calculator"
+  },
+  "smallWords": "a an the of on in for to about with my is and i"
+}

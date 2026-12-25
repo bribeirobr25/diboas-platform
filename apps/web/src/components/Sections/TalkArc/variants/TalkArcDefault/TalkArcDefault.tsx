@@ -20,7 +20,7 @@ interface TalkArcDefaultProps {
 const GROUPS: readonly LessonGroup[] = ['growth', 'space', 'debt'];
 
 /**
- * The 7 talks in series (spine) order, under the three topics of the Learn page (docs #393). One
+ * The 7 talks in series (spine) order, under three topics (docs #393). One
  * ordered list per topic, its `start` continuing the count: a list cannot hold headings between
  * its items. The registry invariants keep each topic contiguous along the spine.
  *
@@ -47,9 +47,9 @@ export function TalkArcDefault({ enableAnalytics = true }: TalkArcDefaultProps) 
         const headingId = `learn-group-${group}`;
         return (
           <div key={group}>
-            <h3 id={headingId} className={styles.groupTitle}>
+            <h2 id={headingId} className={styles.groupTitle}>
               {intl.formatMessage({ id: `learn.redesign.conversations.${group}.title` })}
-            </h3>
+            </h2>
             <p className={styles.groupBody}>
               {intl.formatMessage({ id: `learn.redesign.conversations.${group}.body` })}
             </p>
@@ -82,7 +82,7 @@ export function TalkArcDefault({ enableAnalytics = true }: TalkArcDefaultProps) 
                             )}
                           </span>
                         </span>
-                        <h4 className={styles.liveTitle}>{title}</h4>
+                        <h3 className={styles.liveTitle}>{title}</h3>
                         <span className={styles.line}>{line}</span>
                         <span className={styles.liveCta}>
                           {intl.formatMessage({ id: 'learn.arc.cardCta' })}{' '}
@@ -156,7 +156,7 @@ function AnnouncedCard({ talk, badge, title, line, enableAnalytics }: AnnouncedC
           {intl.formatMessage({ id: 'learn.arc.comingSoon' })}
         </span>
       </span>
-      <h4 className={styles.announcedTitle}>{title}</h4>
+      <h3 className={styles.announcedTitle}>{title}</h3>
       <p className={styles.line}>{line}</p>
     </article>
   );
