@@ -794,7 +794,7 @@ User-override reduces the en delta because HYSA closes the gap to diBoaS Conserv
 
 ### Edge: zero idle / negative idle × 4 locales
 
-All return null/blank. UI clamps negative input to 0 via `handleChange`; engine returns 0 FV on `idleCash <= 0`.
+All return null/blank. The field shows a message for a negative amount and no result; engine returns 0 FV on `idleCash <= 0`.
 
 ---
 
@@ -869,8 +869,8 @@ The discontinuity at Selic=8.5% boundary is documented and intentional (it's the
 | Input                                  | Expected behavior                                                                       | Verified |
 | -------------------------------------- | --------------------------------------------------------------------------------------- | -------- |
 | amount = 0                             | Engine returns 0 FV; UI gates render                                                    | ✅       |
-| amount < 0                             | UI clamps to 0 via `handleChange`                                                       | ✅       |
-| amount = NaN                           | Number() returns NaN; UI clamps to min                                                  | ✅       |
+| amount < 0                             | The field explains it, no result                                                        | ✅       |
+| amount = NaN                           | No number: message, no result                                                           | ✅       |
 | years = 0                              | UI `min={1}`; engine validates >0                                                       | ✅       |
 | Unknown asset code                     | `AssetHistoryDataError` thrown; component catches and renders null                      | ✅       |
 | Selic = negative                       | `derivePoupancaRate` returns 0 sentinel                                                 | ✅       |
