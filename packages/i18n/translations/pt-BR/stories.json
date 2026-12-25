@@ -552,7 +552,7 @@
         "title": "O que há por trás desse dólar?",
         "body": [
           "No modelo mais comum, uma empresa emite os tokens. Ela recebe dólares dos clientes e mantém reservas, por exemplo depósitos em bancos e títulos públicos de curto prazo. O cliente que devolve tokens recebe dólares por eles. Isso se chama resgate. [bis-2025]",
-          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026] Quem não tem acesso direto precisa encontrar um comprador.",
+          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026,boe-2026] Quem não tem acesso direto precisa encontrar um comprador.",
           "A promessa vale tanto quanto as reservas e a empresa que cuida delas. Um relatório sobre as reservas não garante que todos serão pagos. Outras stablecoins se apoiam em outras moedas digitais ou em regras de computador no lugar dessas reservas. A palavra “stablecoin” não diz qual é o tipo nem se ele funciona bem. [bis-2025]"
         ]
       },
@@ -576,7 +576,7 @@
         "title": "O que pode atrapalhar?",
         "body": [
           "A empresa ou um intermediário pode não conseguir pagar. As reservas podem perder valor. Muitas pessoas podem querer seus dólares de volta no mesmo dia. [bis-2025]",
-          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2026]",
+          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2025,bis-2026]",
           "Nada disso desaparece porque o nome fala em “estável”."
         ]
       },
@@ -598,7 +598,7 @@
           "Quem tem os tokens os devolve ou encontra um comprador",
           "O dinheiro é trocado e chega até você: agora dá para gastar"
         ],
-        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token muda de carteira, ninguém recebe dólares por isso."
+        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token só passa de uma carteira para outra, a empresa não paga dólares a ninguém."
       },
       "token-example": {
         "title": "Dois exemplos inventados com 100 tokens",
@@ -634,6 +634,7 @@
     "sources": {
       "bis-2025": "Banco de Compensações Internacionais (BIS): o sistema monetário e financeiro da próxima geração (junho de 2025)",
       "bis-2026": "Banco de Compensações Internacionais (BIS): a confiança no dinheiro e a inovação além das stablecoins (junho de 2026)",
+      "boe-2026": "Banco da Inglaterra: regras finais para stablecoins sistêmicas em libras (18 de dezembro de 2026)",
       "fdic-2026": "FDIC, que garante os depósitos nos Estados Unidos: regra final sobre stablecoins de pagamento (10 de dezembro de 2026)",
       "stripe-2025": "Stripe: anúncio sobre lojas da Shopify (12 de junho de 2025)",
       "shopify-help": "Página de ajuda da Shopify: pagamentos em USDC (lida em dezembro de 2026)",

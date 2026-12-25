@@ -610,7 +610,7 @@ describe('Learn story article', () => {
       'What are stablecoins?',
       'Money for the groceries',
       'What does “stable” mean here?',
-      'What stands behind the dollar?',
+      'What stands behind that dollar?',
       'This is called redemption',
       'The promise and the payment are two things',
       'One common design, simplified',
