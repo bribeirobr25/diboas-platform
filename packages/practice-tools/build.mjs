@@ -201,7 +201,9 @@ function styles(css) {
   // Fields as in the Practice form: an outline of 3:1, and 16px, below which an iPhone zooms the page.
   const fields =
     'input[type][id]{border-color:var(--color-slate-500);font-size:max(16px,1rem)}' +
-    'input[type=range]{min-height:44px}';
+    'input[type=range]{min-height:44px}' +
+    // The website leaves the slider to the browser; the fields around it have a green outline.
+    'input[type=range]:focus-visible{outline:2px solid var(--text-brand-accessible);outline-offset:2px}';
   // A choice of up to four: whole rows, and the chosen one marked with an outline of 3:1 as well.
   const choices =
     '[role=group]{display:grid;grid-template-columns:minmax(0,1fr)}' +
