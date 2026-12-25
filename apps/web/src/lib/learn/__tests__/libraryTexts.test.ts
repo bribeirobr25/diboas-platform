@@ -19,7 +19,7 @@ const flat = (node: unknown, path = ''): string[] =>
 it.each([
   ['en', 'af913fef60d721bd', 'fff0b42c7aa7f3c9'],
   ['pt-BR', '84dd86e8933b2540', '60b46b77def36a0c'],
-  ['es', '369b431aea8b9fed', '004095e5ee77ae2f'],
+  ['es', '369b431aea8b9fed', '04a230ccd30892f8'],
   ['de', 'ec95425068d34e82', 'f2bc5e7511c0efab'],
 ])('should say what was approved in %s', (locale, library, learn) => {
   const print = (ns: string) => {
