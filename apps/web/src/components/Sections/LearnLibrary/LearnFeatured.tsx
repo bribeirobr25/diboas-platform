@@ -81,7 +81,7 @@ export function LearnFeatured({ entries, featured }: LearnFeaturedProps) {
                 height={picture.height}
                 sizes="(min-width: 768px) 420px, 90vw"
                 eager
-                unoptimized={picture.licence || picture.label ? true : undefined}
+                unoptimized={picture.licence ? true : undefined}
               />
             </figure>
           ) : (

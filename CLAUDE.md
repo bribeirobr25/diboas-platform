@@ -106,6 +106,8 @@ apps/web/src/app/
         gold-history/      # "Gold: the story of a metal people value" — 22 stories on the shared
                            #   components/Pages/StoryTimeline; data in lib/gold-history, texts in the
                            #   `gold-history` namespace, buttons and labels in `story-timeline`
+        payment-history/   # "How money began to arrive in seconds" — nine stories of instant payments on the same
+                           #   StoryTimeline; data in lib/payment-history, texts in `payment-history`
         monetary-reforms/  # "When countries change their money" — the first Learn story on the shared article page
                            #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
         franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page

@@ -1485,6 +1485,19 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   `#story-gold-window-1971`. Story ids are public addresses: never rename one.
 - Gates GOLD-INVARIANTS-1, GOLD-JOURNEY-1 and TIMELINES-1.
 
+### Payment history (`/learn/payment-history`, 2026-12-25, docs #421)
+
+Nine stories on the same `StoryTimeline`, drawings only, in the blue of the drawings (`--payment-history-*`).
+
+- **A new timeline page is a definition and four lists:** `lib/<name>/timeline.json` + `data.ts`, the catalogue `<name>`,
+  its small client component, its route on `TimelineRoute`, and the `TimelineNamespace` union, which makes the compiler
+  ask for its sharing picture. `timelineContent`, `timelineContrast` and `timelineSeo` fail until the timeline is in them.
+- **SPEI was not the first and did not run day and night in 2004;** Faster Payments and UPI settle between banks
+  afterwards. These are corrections of the brief, read at the sources; `paymentHistoryContent.test.ts` holds them.
+- **No story praises or promises.** The one sentence with "free" denies it.
+- **The square pattern in the Pix drawing has no corner markers,** so no camera reads it as a code.
+- **A featured story may show a drawing:** it carries the "not a historical image" label where a picture has its credit.
+
 ## Learn stories (`/learn/monetary-reforms`, `/learn/franklin-compound-interest` and the stories after it, 2026-12-24 — do not regress)
 
 One article page for every written Learn story: data in `apps/web/src/lib/stories/registry.ts` (blocks in order, named
