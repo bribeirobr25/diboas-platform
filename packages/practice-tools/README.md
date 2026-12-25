@@ -15,6 +15,9 @@ formulas, same rates, same texts.
   **stops** if code of those kinds ends up in the file.
 - `turbo.json` builds the three packages it needs, not the whole website.
 
+- `OWN_TEXTS` in `build.mjs` holds the few sentences that Practice says differently, in four
+  languages. A key that no longer exists on the website stops the build.
+
 **To add a calculator:** give it `presentation="contextual"` on the website, add it to `TOOLS` in
 `src/entry.tsx` and its texts to `TEXTS` in `build.mjs`, and its id and states to
 `apps/sandbox/src/__tests__/practiceTools.test.ts`, which draws it in four languages.

@@ -37,10 +37,13 @@ async function show(id: string, locale: string, country?: string | false) {
   const box = host.shadowRoot!.lastElementChild as HTMLElement;
   const type = async (...values: string[]) => {
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
-    [...box.querySelectorAll('input')].slice(0, values.length).forEach((input, i) => {
-      setter.call(input, values[i]);
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    // The fields in their order; the slider beside one of them is no field of its own.
+    [...box.querySelectorAll('input:not([type=range])')]
+      .slice(0, values.length)
+      .forEach((input, i) => {
+        setter.call(input, values[i]);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
     await new Promise((done) => setTimeout(done, 20));
   };
   /** Leaving a field shows its message, which needs a text of its own. */
@@ -64,7 +67,7 @@ describe('the packed calculators', () => {
       `apps/sandbox/public${/src="(\/practice-v20\/app\.\w+\.js)"/.exec(read('apps/sandbox/public/practice-v20/index.html'))![1]}`
     );
     const opened = [...program.matchAll(/tool23\('([\w-]+)'/g)].map((m) => m[1]);
-    expect([...opened].sort()).toEqual(['emergency-fund', 'inflation-impact']);
+    expect([...opened].sort()).toEqual(['emergency-fund', 'inflation-impact', 'money-jobs']);
     expect([...tools().ids].sort()).toEqual([...opened].sort());
   });
 
@@ -82,6 +85,12 @@ describe('the packed calculators', () => {
       ['90000000', '40'],
       ['0', '5'],
       ['2.70x', '5'],
+    ],
+    'money-jobs': [
+      ['2000', '1000', '0'],
+      ['2000', '1000', '900000'],
+      ['2000', '2000', '0'],
+      ['2000', '2.70x', '0'],
     ],
   };
   it.each(LOCALES.flatMap((locale) => Object.keys(STATES).map((id) => [id, locale] as const)))(
@@ -128,6 +137,58 @@ describe('the packed calculators', () => {
       const page = await show('inflation-impact', locale);
       expect(page.text()).not.toMatch(/invest|diBoaS|2010/i);
     }
+  });
+
+  /** Beside a 10% rule another share of the income, or "working money", would read as advice (plan P33). */
+  it.each([
+    ['en', 'Left after essentials', 'Estimated for this example'],
+    ['pt-BR', 'Sobra depois dos essenciais', 'Estimado para este exemplo'],
+    ['es', 'Queda tras lo esencial', 'Estimado para este ejemplo'],
+    ['de', 'Rest nach dem Essenziellen', 'Für dieses Beispiel geschätzt'],
+  ])(
+    'should show Money Jobs in %s without its bar and in the words of Practice',
+    async (l, ...words) => {
+      const page = await show('money-jobs', l);
+      await page.type('2000', '1000', '0');
+      const file = json(`packages/i18n/translations/${l}/tools-money-jobs.json`);
+      const fund = file.contextual.emergencyFund.split('.')[0];
+      for (const word of [...words, fund]) expect(page.text()).toContain(word);
+      for (const gone of [
+        file.jobs.working.label,
+        file.inputs.essentialsHelp,
+        file.band.explainer,
+        file.contextual.modelled,
+        file.contextual.maximum,
+      ])
+        expect(page.text()).not.toContain(gone);
+      // A full fund: no card that sends 0 somewhere, and nothing about it for a screen reader.
+      await page.type('2000', '1000', '900000');
+      expect(page.text()).toContain(words[0]);
+      expect(page.text()).not.toContain(fund);
+    }
+  );
+
+  it('should pack the Money Jobs texts the talks use, without the bar and the business side', () => {
+    const list = (source: string) =>
+      [
+        ...source.matchAll(
+          /'((?:contextual|inputs|headline|jobs|band|dignity|disclaimer)[\w.]*)'/g
+        ),
+      ].map((m) => m[1]);
+    const panels = read('apps/web/src/lib/tools/panels.ts');
+    const talks = list(
+      panels.slice(
+        panels.indexOf('MONEY_JOBS_TEXTS = '),
+        panels.indexOf('`tools-money-jobs.${key}`')
+      )
+    );
+    const build = read('packages/practice-tools/build.mjs');
+    const packed = list(
+      build.slice(build.indexOf("'tools-money-jobs': ["), build.indexOf("'tools-shared':"))
+    );
+    expect(packed.length).toBeGreaterThan(10);
+    expect([...packed, 'band.explainer'].sort()).toEqual([...talks].sort());
+    expect(code).not.toMatch(/tools-money-jobs\.(gate|plan|share|runway|costLine|landing)/);
   });
 
   it('should refuse what it does not have, so the page can say so', async () => {
