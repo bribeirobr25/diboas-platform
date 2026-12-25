@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Cuatro funciones que puede cumplir una moneda",
-        "items": [
-          "Precios",
-          "Pagos",
-          "Préstamos",
-          "Reservas oficiales"
-        ],
+        "items": ["Precios", "Pagos", "Préstamos", "Reservas oficiales"],
         "caption": "Una moneda puede cumplir distintas funciones. El orden y el tamaño no dicen nada sobre su importancia."
       },
       "exchange-example": {

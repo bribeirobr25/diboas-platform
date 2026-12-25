@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Four jobs a currency can do",
-        "items": [
-          "Prices",
-          "Payments",
-          "Borrowing",
-          "Official reserves"
-        ],
+        "items": ["Prices", "Payments", "Borrowing", "Official reserves"],
         "caption": "One currency can do different jobs. The order and the size say nothing about their importance."
       },
       "exchange-example": {

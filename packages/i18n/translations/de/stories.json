@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Vier Aufgaben, die eine Währung haben kann",
-        "items": [
-          "Preise",
-          "Zahlungen",
-          "Kredite",
-          "Amtliche Reserven"
-        ],
+        "items": ["Preise", "Zahlungen", "Kredite", "Amtliche Reserven"],
         "caption": "Eine Währung kann unterschiedliche Aufgaben erfüllen. Reihenfolge und Größe sagen nichts über ihre Bedeutung."
       },
       "exchange-example": {
