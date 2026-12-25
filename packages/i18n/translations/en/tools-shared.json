@@ -108,7 +108,9 @@
     "open": {
       "compound-lesson": "Try the compound interest example",
       "compound-interest": "Try: Compound Interest",
-      "goal-savings": "Try: Goal-Based Savings"
+      "goal-savings": "Try: Goal-Based Savings",
+      "money-jobs": "Try: Money Jobs",
+      "budget-example": "Try a budget example"
     },
     "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
     "close": "Close calculator",

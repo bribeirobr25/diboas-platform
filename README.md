@@ -180,7 +180,7 @@ Full reference: `docs/monitoring/INFRASTRUCTURE_GUIDE.md`.
 | `/security`                                | Security information                                                                                                                                                 |
 | `/learn`                                   | Learn start page: featured stories, one search over talks, stories and tools, three areas                                                                            |
 | `/learn/conversations`, `/learn/stories`   | Everything in one area                                                                                                                                               |
-| `/learn/<talk>`                            | The seven talks (3-beat talks + quiz + tool moment; talks 1, 2 and 4 open a calculator in place)                                                                     |
+| `/learn/<talk>`                            | The seven talks (3-beat talks + quiz + tool moment; each opens a calculator in place)                                                                                |
 | `/tools`                                   | Money tools landing — purpose-grouped calculators (11 tools)                                                                                                         |
 | `/tools/money-jobs`                        | Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; the suite's entry point)                                                             |
 | `/tools/resources/adelaide-money-workbook` | Free 12-page workbook, to fill in or print, in four languages                                                                                                        |

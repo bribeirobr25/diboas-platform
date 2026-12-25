@@ -16,16 +16,12 @@ import {
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
-import { useTypedNumber } from '@/lib/tools/useTypedNumber';
+import { useControlledAmount, useTypedNumber } from '@/lib/tools/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
-import { parseAmountInput } from '@/lib/tools/amountInput';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
-
-/** Ten digits or more, grouped or not: past the limit in every language, so the field shows the limit. */
-const TOO_LONG = /^(\d{10,}|\d{1,3}([.,]\d{3}){3,})$/;
 
 interface CalculatorDefaultProps {
   /** Optional override for the initial state — useful for Storybook. */
@@ -162,13 +158,11 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
-  const amount = useTypedNumber({
+  const amount = useControlledAmount({
     value: input.amount,
     ...INPUT_BOUNDS.amount,
-    read: (text) => (TOO_LONG.test(text.trim()) ? Infinity : parseAmountInput(text, locale)),
-    format: (value) => (locale === 'en' ? String(value) : String(value).replace('.', ',')),
+    locale,
     onValue: (value) => setInputClamped((prev) => ({ ...prev, amount: value })),
-    onLeave: 'explain',
   });
   const years = useTypedNumber({
     value: input.years,
