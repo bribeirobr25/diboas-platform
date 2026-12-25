@@ -163,6 +163,26 @@ describe('useControlledAmount', () => {
     expect(read('2 700,50 €', 'es')).toBe(2700.5);
   });
 
+  it.each([
+    ['en', '1234.5'],
+    ['pt-BR', '1234,5'],
+    ['es', '1234,5'],
+    ['de', '1234,5'],
+  ] as const)(
+    'should show cents as the language writes them, and read them back: %s',
+    (locale, shown) => {
+      const onValue = vi.fn();
+      function Amount() {
+        const amount = useControlledAmount({ value: 1234.5, min: 0, max: 9000, locale, onValue });
+        return <input aria-label="field" {...amount.field} />;
+      }
+      render(<Amount />);
+      expect(screen.getByLabelText<HTMLInputElement>('field').value).toBe(shown);
+      type(shown.replace(/5$/, '7'));
+      expect(onValue).toHaveBeenLastCalledWith(1234.7);
+    }
+  );
+
   it('should guess no amount from what is not one', () => {
     for (const text of ['27 00', '2 7', '€', '$$5', '2.700 € 3', '-5', '5 %', '2,700'])
       expect(read(text, 'de'), text).toBe(null);
