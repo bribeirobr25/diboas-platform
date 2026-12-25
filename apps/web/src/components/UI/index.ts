@@ -31,7 +31,6 @@ export { InstagramIcon, XIcon, YoutubeIcon, LinkedinIcon } from './SocialIcons';
 export type { LucideIconType } from './LucideIcon';
 export { LocaleLink } from './LocaleLink';
 export { CTAButtonLink, DEFAULT_CTA_PROPS, type CTAButtonLinkProps } from './CTAButtonLink';
-export { CurrencyInput, type CurrencyInputProps } from './CurrencyInput';
 export { CarouselDots, type CarouselDotsProps } from './CarouselDots';
 export { ContentCard, type ContentCardProps } from './ContentCard';
 export { ScrollReveal } from './ScrollReveal';
