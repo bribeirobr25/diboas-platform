@@ -16,6 +16,7 @@
 // identical to the pre-split file.
 export {
   annualToMonthlyRate,
+  RECENT_INFLATION_MAX_MONTHS,
   selectInflationRate,
   calculateLumpSum,
   calculateMonthlyContributions,

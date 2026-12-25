@@ -63,6 +63,9 @@
     "optimisticTooltip": "diBoaS Multi-Asset-Strategiebandbreite der letzten 10 Jahre unter Berücksichtigung der Marktbedingungen nach 2014.",
     "tooltipLabel": "Mehr Infos"
   },
+  "inputs": {
+    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
+  },
   "labels": {
     "initialDeposit": "Einmalige Einlage",
     "monthlyContribution": "Monatlicher Beitrag",
@@ -130,8 +133,5 @@
       "disclaimer": "Nur eine Beispielrechnung zum Lernen. Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren. diBoaS ist keine Bank.",
       "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"
     }
-  },
-  "inputs": {
-    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
   }
 }

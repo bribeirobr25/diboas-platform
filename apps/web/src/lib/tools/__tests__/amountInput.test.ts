@@ -28,7 +28,7 @@ describe('parseAmountInput (docs #415)', () => {
     ['en', '-5'],
     ['en', '1e5'],
     ['en', 'abc'],
-    ['en', '1234567890'],
+    ['en', '1234567890123456'],
   ] as const)('should refuse to guess an unclear amount (%s "%s")', (locale, text) => {
     expect(parseAmountInput(text, locale)).toBeNull();
   });

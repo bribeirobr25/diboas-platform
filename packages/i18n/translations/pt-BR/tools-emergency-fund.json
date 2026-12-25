@@ -14,8 +14,7 @@
     "monthlySavingsLabel": "Poupança mensal",
     "monthlySavingsHelp": "O que você consegue guardar por mês",
     "targetMultiplierLabel": "Meses de gastos para guardar",
-    "targetMultiplierHelp": "6 meses é uma meta comum",
-    "amountInvalid": "Digite um valor como 1.500 ou 1.500,50."
+    "targetMultiplierHelp": "6 meses é uma meta comum"
   },
   "output": {
     "withDiboas": "Com o diBoaS",

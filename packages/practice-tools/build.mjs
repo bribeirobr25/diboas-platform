@@ -10,7 +10,7 @@ const TRANSLATIONS = join(HERE, '../i18n/translations');
 /** Whole blocks of a catalogue, never single keys: a new key inside them is packed by itself. */
 const TEXTS = {
   'tools-emergency-fund': ['inputs', 'output', 'contextual'],
-  'tools-shared': ['scenarios', 'labels', 'warnings'],
+  'tools-shared': ['inputs', 'scenarios', 'labels', 'warnings'],
 };
 const STAND_INS = new Set([
   '@/components/Providers',

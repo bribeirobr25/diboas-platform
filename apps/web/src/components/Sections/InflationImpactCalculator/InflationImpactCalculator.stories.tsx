@@ -87,3 +87,6 @@ export const NonUSDRetrospective: Story = {
   },
   globals: { locale: 'pt-BR' },
 };
+
+/** As a lesson or the Practice app shows it: rising prices only, nothing about investing. */
+export const Contextual: Story = { args: { presentation: 'contextual' } };

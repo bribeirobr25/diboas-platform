@@ -63,6 +63,9 @@
     "optimisticTooltip": "Trailing 10-year multi-asset strategy envelope reflecting post-2014 market conditions.",
     "tooltipLabel": "More info"
   },
+  "inputs": {
+    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
+  },
   "labels": {
     "initialDeposit": "Initial deposit",
     "monthlyContribution": "Monthly contribution",
@@ -130,8 +133,5 @@
       "disclaimer": "Educational projection only. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a bank.",
       "lastUpdated": "Calculator assumptions last updated:"
     }
-  },
-  "inputs": {
-    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
   }
 }
