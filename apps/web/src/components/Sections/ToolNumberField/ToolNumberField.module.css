@@ -1,0 +1,14 @@
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* No box of its own: the calculator's gaps stay as they are. */
+.results,
+.waiting {
+  display: contents;
+}
+
+.waiting {
+  visibility: hidden;
+}

@@ -17,7 +17,8 @@ export function parseAmountInput(text: string, locale: SupportedLocale): number 
   const [group, decimal] = locale === 'en' ? [',', '.'] : ['.', ','];
   const [whole, cents, ...rest] = value.split(decimal);
   if (rest.length > 0 || (cents !== undefined && !/^\d{1,2}$/.test(cents))) return null;
-  const [first, ...next] = whole.split(group);
+  // ".50" is half a unit; a separator alone is no number.
+  const [first, ...next] = (whole === '' ? '0' : whole).split(group);
   if (next.length > 0 && !(FIRST_GROUP.test(first) && next.every((part) => NEXT_GROUP.test(part))))
     return null;
   const digits = [first, ...next].join('');
