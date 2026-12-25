@@ -101,7 +101,6 @@
     "tableHeaderScenario": "Cenário",
     "tableHeaderRate": "Taxa anual",
     "tableHeaderTotal": "Após {years, plural, one {# ano} other {# anos}}",
-    "loadingState": "Calculando…",
     "calibrationNote": "Os três exemplos usam taxas anuais constantes: {scenarioConservative}, {scenarioHistorical} e {scenarioOptimistic}. Não representam garantias, trajetórias passadas reais nem probabilidades de resultado. A referência bancária é uma estimativa da região associada ao idioma, não a taxa da sua própria conta. O modelo da aula não inclui inflação, câmbio, custos ou impostos."
   },
   "quiz": {

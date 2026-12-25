@@ -101,7 +101,6 @@
     "tableHeaderScenario": "Escenario",
     "tableHeaderRate": "Tipo anual",
     "tableHeaderTotal": "Después de {years, plural, one {# año} other {# años}}",
-    "loadingState": "Calculando…",
     "calibrationNote": "Los tres ejemplos usan tipos anuales constantes: {scenarioConservative}, {scenarioHistorical} y {scenarioOptimistic}. No representan garantías, trayectorias históricas reales ni probabilidades de resultados. La referencia bancaria es una estimación vinculada al idioma, no el tipo de tu propia cuenta. El modelo de la lección excluye inflación, cambio de divisa, gastos e impuestos."
   },
   "quiz": {

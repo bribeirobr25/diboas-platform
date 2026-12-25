@@ -101,7 +101,6 @@
     "tableHeaderScenario": "Scenario",
     "tableHeaderRate": "Annual rate",
     "tableHeaderTotal": "After {years, plural, one {# year} other {# years}}",
-    "loadingState": "Calculating…",
     "calibrationNote": "The three examples use constant annual rates: {scenarioConservative}, {scenarioHistorical} and {scenarioOptimistic}. They do not represent guarantees, actual past paths or the chance of a result. The bank reference is a locale-based estimate, not the rate of your own account. The lesson model excludes inflation, exchange-rate changes, costs and taxes."
   },
   "quiz": {

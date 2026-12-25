@@ -101,7 +101,6 @@
     "tableHeaderScenario": "Szenario",
     "tableHeaderRate": "Jahreszins",
     "tableHeaderTotal": "Nach {years, plural, one {# Jahr} other {# Jahren}}",
-    "loadingState": "Wird berechnet…",
     "calibrationNote": "Die drei Beispiele verwenden konstante Jahreszinssätze: {scenarioConservative}, {scenarioHistorical} und {scenarioOptimistic}. Sie stehen weder für Garantien noch für tatsächliche historische Verläufe oder Wahrscheinlichkeiten. Der Bank-Referenzwert ist eine sprachversionsbezogene Schätzung, nicht der Zinssatz deines eigenen Kontos. Inflation, Wechselkursänderungen, Kosten und Steuern sind in der Lernrechnung nicht berücksichtigt."
   },
   "quiz": {
