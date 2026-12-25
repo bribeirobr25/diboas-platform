@@ -683,7 +683,7 @@
   font-size: var(--font-size-sm);
 }
 
-.filters :is(input, select) {
+.filters input {
   width: 100%;
   min-height: var(--consent-settings-min-target);
   padding: var(--spacing-sm) var(--spacing-md-minus);
@@ -691,6 +691,12 @@
   border-radius: var(--radius-lg);
   background: var(--color-white);
   font-size: var(--font-size-md);
+}
+
+/* The site's own menu (`select-base`): Safari draws a native one 25 px high whatever its `min-height`. */
+.filters select,
+.filters select:hover {
+  border-color: var(--editorial-muted);
 }
 
 .resultLine {

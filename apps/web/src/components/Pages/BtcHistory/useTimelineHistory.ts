@@ -21,6 +21,7 @@ import { keepFocusInView, scrollToHistory } from './dom';
 const STEP_THROTTLE_MS = 250;
 const RETRY_MS = 1000;
 const CLOSE_FALLBACK_MS = 1000;
+const READING = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
 
 /** `scrollPage` brings the timeline back into view after a load, Back, a close or an archive pick; pass a module constant. */
 export function useTimelineHistory(ids: readonly string[], scrollPage = scrollToHistory) {
@@ -167,13 +168,19 @@ export function useTimelineHistory(ids: readonly string[], scrollPage = scrollTo
 
   useEffect(() => {
     const n = nav.current;
-    const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
     let live = true;
+    // A slow font must not pull back a reader who has begun to read (scrolled, tapped or typed) meanwhile.
+    let reading = false;
+    const markReading = () => {
+      reading = true;
+    };
+    READING.forEach((type) => window.addEventListener(type, markReading, { passive: true }));
     const scrollWhenReady = () => {
+      reading = false;
       const ready = document.fonts?.ready ?? Promise.resolve();
       ready.then(() => {
-        if (live) requestAnimationFrame(scrollPage);
+        if (live && !reading) requestAnimationFrame(scrollPage);
       });
     };
     const sync = () => {
@@ -208,7 +215,10 @@ export function useTimelineHistory(ids: readonly string[], scrollPage = scrollTo
     window.addEventListener('hashchange', sync);
     return () => {
       live = false;
-      history.scrollRestoration = previousRestoration;
+      // Always 'auto', the browser's own: after Back this page's entry still says 'manual', and handing that on made the
+      // next page open where the timeline had been.
+      history.scrollRestoration = 'auto';
+      READING.forEach((type) => window.removeEventListener(type, markReading));
       window.clearTimeout(n.timer);
       window.clearTimeout(n.stepTimer);
       window.removeEventListener('popstate', sync);

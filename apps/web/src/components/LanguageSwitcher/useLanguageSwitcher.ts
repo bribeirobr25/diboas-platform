@@ -67,9 +67,10 @@ export function useLanguageSwitcher(): UseLanguageSwitcherReturn {
       segments.shift();
     }
 
-    // Build new path with new locale, preserving query params (ref, UTM, etc.)
-    const search = typeof window !== 'undefined' ? window.location.search : '';
-    const newPath = `/${newLocale}${segments.length > 0 ? `/${segments.join('/')}` : ''}${search}`;
+    // The same address in the new language, with its query (ref, UTM) and its part of the page (`#event-…`): ids are the
+    // same in every language, so a reader of a timeline stays at their story.
+    const { search, hash } = window.location;
+    const newPath = `/${newLocale}${segments.length > 0 ? `/${segments.join('/')}` : ''}${search}${hash}`;
 
     setIsOpen(false);
     router.push(newPath);
