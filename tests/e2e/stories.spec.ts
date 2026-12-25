@@ -30,7 +30,11 @@ const HYPERINFLATION = '/learn/hyperinflation-history';
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured on the production build when the story was published, plus 10%).
  */
-const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
+/** `again`: links the closing names a second time. */
+const STORIES: Record<
+  string,
+  { links: string[]; again?: string[]; details: boolean; html: number }
+> = {
   'monetary-reforms': {
     links: [
       '/tools/inflation-impact',
@@ -80,6 +84,7 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
       '/learn/monetary-reforms',
       '/tools/inflation-impact',
     ],
+    again: ['/learn/germany-hyperinflation-1923', '/learn/monetary-reforms'],
     details: false,
     html: 32_500,
   },
@@ -545,7 +550,9 @@ for (const [id, expected] of Object.entries(STORIES))
       expect(await res!.text()).not.toMatch(CATALOGUE);
       expect(await (await page.request.get(`/${locale}/learn`)).text()).not.toMatch(CATALOGUE);
       for (const link of expected.links)
-        await expect(page.locator(`article a[href="/${locale}${link}"]`)).toHaveCount(1);
+        await expect(page.locator(`article a[href="/${locale}${link}"]`)).toHaveCount(
+          expected.again?.includes(link) ? 2 : 1
+        );
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       const story = read(locale, 'stories')[id];
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);
