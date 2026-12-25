@@ -6,32 +6,71 @@ import type { SupportedLocale } from '@diboas/i18n/config';
 import type { CalculatorInput } from '@/lib/compound-interest';
 import { COMPOUND_TOOL_DEFAULTS, type CompoundToolKey } from './constants';
 
-/** `compound-lesson` is Talk 1's own form of the calculator: no exchange rates, its own names for the lines. */
-export type PanelTool = 'compound-lesson' | 'compound-interest' | 'goal-savings';
+/**
+ * `compound-lesson` is Talk 1's own form of the calculator: no exchange rates, its own names for the lines.
+ * `budget-example` is Money Jobs under the name that Talk 6, about debt, gives it.
+ */
+export type PanelTool =
+  'compound-lesson' | 'compound-interest' | 'goal-savings' | 'money-jobs' | 'budget-example';
 
 interface Panel {
   /** The tool page behind it. */
-  href: `/tools/${CompoundToolKey}`;
+  href: `/tools/${CompoundToolKey | 'money-jobs'}`;
   /** The texts and text blocks its words come from: only these go to the browser. */
   texts: readonly string[];
+  /** The calculator reads rates: its page brings them along. */
+  needsMarketData: boolean;
 }
 
+/** The panel's own words, whatever opens in it. */
+const PANEL_TEXTS = ['open', 'lead', 'close', 'loading', 'error', 'retry', 'fullTool'].map(
+  (key) => `tools-shared.contextual.${key}`
+);
 const COMPOUND_TEXTS = [
-  'tools-shared.contextual',
+  ...PANEL_TEXTS,
+  'tools-shared.contextual.lessonDiffers',
+  'tools-shared.contextual.compound',
   'tools-shared.inputs',
   'tools-shared.labels.usdEquivalent',
   'tools-shared.scenarios.usdSuffix',
   'learn-compound-interest.calculator',
   'learn-compound-interest.lesson.lastUpdated',
-] as const;
+];
+const MONEY_JOBS_TEXTS = [
+  ...PANEL_TEXTS,
+  'tools-shared.inputs.amountInvalid',
+  ...[
+    'contextual',
+    'inputs.incomeLabel',
+    'inputs.essentialsLabel',
+    'inputs.essentialsHelp',
+    'inputs.savingsLabel',
+    'inputs.savingsHelp',
+    'headline.kicker',
+    'jobs.essentials.label',
+    'jobs.working.label',
+    'jobs.emergencyFund.label',
+    'band.explainer',
+    'dignity.headline',
+    'dignity.body',
+    'disclaimer',
+  ].map((key) => `tools-money-jobs.${key}`),
+];
 
 export const PANELS: Readonly<Record<PanelTool, Panel>> = {
   'compound-lesson': {
     href: '/tools/compound-interest',
     texts: [...COMPOUND_TEXTS, 'learn.redesign.lessonCalculator'],
+    needsMarketData: true,
   },
-  'compound-interest': { href: '/tools/compound-interest', texts: COMPOUND_TEXTS },
-  'goal-savings': { href: '/tools/goal-savings', texts: COMPOUND_TEXTS },
+  'compound-interest': {
+    href: '/tools/compound-interest',
+    texts: COMPOUND_TEXTS,
+    needsMarketData: true,
+  },
+  'goal-savings': { href: '/tools/goal-savings', texts: COMPOUND_TEXTS, needsMarketData: true },
+  'money-jobs': { href: '/tools/money-jobs', texts: MONEY_JOBS_TEXTS, needsMarketData: false },
+  'budget-example': { href: '/tools/money-jobs', texts: MONEY_JOBS_TEXTS, needsMarketData: false },
 };
 
 export interface CompoundToolSettings {

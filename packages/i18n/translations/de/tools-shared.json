@@ -105,7 +105,9 @@
     "open": {
       "compound-lesson": "Zinseszins-Beispiel ausprobieren",
       "compound-interest": "Ausprobieren: Zinseszins",
-      "goal-savings": "Ausprobieren: Zielsparen"
+      "goal-savings": "Ausprobieren: Zielsparen",
+      "money-jobs": "Ausprobieren: Geld mit Aufgabe",
+      "budget-example": "Ein Haushaltsbeispiel ausprobieren"
     },
     "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
     "close": "Rechner schließen",

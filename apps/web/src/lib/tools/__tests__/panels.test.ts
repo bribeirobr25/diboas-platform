@@ -7,18 +7,15 @@ import { PANELS } from '../panels';
 
 describe('calculators inside talks and stories', () => {
   it('should open the approved one in each talk', () => {
-    const inTalks = Object.values(LESSONS).map(({ id, blocks: { beat3Tool } }) => [
-      id,
-      beat3Tool.kind === 'toolPanel' ? beat3Tool.tool : beat3Tool.href,
-    ]);
+    const inTalks = Object.values(LESSONS).map(({ id, blocks }) => [id, blocks.beat3Tool]);
     expect(Object.fromEntries(inTalks)).toEqual({
       'compound-interest': 'compound-lesson',
       'money-objective': 'goal-savings',
-      'pay-yourself-first': '/tools/money-jobs',
+      'pay-yourself-first': 'money-jobs',
       'ten-percent': 'compound-interest',
-      'seventy-percent': '/tools/money-jobs',
-      'clearing-debt': '/tools/money-jobs',
-      'putting-it-together': '/tools/money-jobs',
+      'seventy-percent': 'money-jobs',
+      'clearing-debt': 'budget-example',
+      'putting-it-together': 'money-jobs',
     });
   });
 
@@ -37,6 +34,8 @@ describe('calculators inside talks and stories', () => {
       ['compound-lesson', '/tools/compound-interest'],
       ['compound-interest', '/tools/compound-interest'],
       ['goal-savings', '/tools/goal-savings'],
+      ['money-jobs', '/tools/money-jobs'],
+      ['budget-example', '/tools/money-jobs'],
     ]);
   });
 });

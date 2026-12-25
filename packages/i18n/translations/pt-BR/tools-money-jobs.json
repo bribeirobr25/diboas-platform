@@ -130,5 +130,13 @@
   "lessonLink": {
     "label": "Quer entender o porquê primeiro?",
     "linkText": "Como o dinheiro pode crescer: o papo dos 12 anos"
+  },
+  "contextual": {
+    "headline": "{amount} sobram depois das despesas essenciais estimadas neste exemplo.",
+    "essentials": "Despesas essenciais deste exemplo: aluguel, alimentação e contas.",
+    "working": "Valor estimado que sobra depois das despesas essenciais; ainda pode haver outras obrigações a pagar.",
+    "emergencyFund": "Neste exemplo, esta parte vai primeiro para uma reserva de emergência. Meta do exemplo: {target}. Já guardado: {current}.",
+    "modelled": "Valor do modelo",
+    "maximum": "Máximo nestas hipóteses"
   }
 }

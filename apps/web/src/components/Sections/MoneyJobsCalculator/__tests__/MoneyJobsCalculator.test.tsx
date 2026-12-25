@@ -69,7 +69,7 @@ function setEssentials(value: number) {
   const inputs = screen.getAllByLabelText(
     'tools-money-jobs.inputs.essentialsLabel'
   ) as HTMLInputElement[];
-  const numberInput = inputs.find((el) => el.type === 'number');
+  const numberInput = inputs.find((el) => el.type === 'text');
   fireEvent.change(numberInput as HTMLInputElement, { target: { value: String(value) } });
 }
 

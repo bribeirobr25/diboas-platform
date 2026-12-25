@@ -105,7 +105,9 @@
     "open": {
       "compound-lesson": "Experimentar o exemplo de juros compostos",
       "compound-interest": "Experimentar: Juros compostos",
-      "goal-savings": "Experimentar: Poupança por metas"
+      "goal-savings": "Experimentar: Poupança por metas",
+      "money-jobs": "Experimentar: Dinheiro com Função",
+      "budget-example": "Experimentar um exemplo de orçamento"
     },
     "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
     "close": "Fechar ferramenta",

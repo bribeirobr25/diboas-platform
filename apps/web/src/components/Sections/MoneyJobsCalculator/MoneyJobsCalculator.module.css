@@ -12,16 +12,11 @@
   border-radius: var(--radius-xl);
 }
 
+/* As many columns as fit: inside a talk the column is narrower than the tool page. */
 .inputsRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
   gap: var(--spacing-md);
-}
-
-@media (max-width: 640px) {
-  .inputsRow {
-    grid-template-columns: 1fr;
-  }
 }
 
 .field {
@@ -37,6 +32,7 @@
 }
 
 .numberInput {
+  min-width: 0;
   padding: var(--spacing-sm-plus) var(--spacing-md-plus);
   border: 1px solid var(--color-slate-300);
   border-radius: var(--radius-lg);
@@ -54,12 +50,19 @@
 /* A1 (UX-16): essentials = number field + dual-bound slider, amount-field pattern */
 .sliderRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-sm);
 }
 
+.sliderRow .numberInput {
+  flex: 1 1 5em;
+}
+
 .range {
-  flex: 1;
+  flex: 1 1 5em;
+  min-width: 0;
+  min-height: 24px;
   accent-color: var(--cta-bg-primary);
 }
 
@@ -68,7 +71,23 @@
   color: var(--color-slate-500);
 }
 
+.fieldError {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
 /* ---- Free summary ---- */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* While an amount is half typed the results keep their height, so the page does not jump. */
+.waiting {
+  visibility: hidden;
+}
 
 .headlineBlock {
   display: flex;
@@ -115,14 +134,8 @@
 
 .jobsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
   gap: var(--spacing-md);
-}
-
-@media (max-width: 640px) {
-  .jobsGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .jobCard {
@@ -202,6 +215,8 @@
 
 .bandLegend {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
   justify-content: space-between;
   font-size: var(--font-size-xs);
   color: var(--color-slate-600);

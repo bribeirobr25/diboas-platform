@@ -4,8 +4,7 @@
  *
  * @vitest-environment happy-dom
  */
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { IntlProvider } from 'react-intl';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 
@@ -22,53 +21,14 @@ import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import { compoundToolSettings, PANELS, type PanelTool } from '@/lib/tools/panels';
 import { ToolPanel } from '..';
+import { AMOUNT_ERROR, EVERYWHERE, NEVER, OPEN, withTexts, words } from './panelSupport';
 
-const TOOLS = Object.keys(PANELS) as PanelTool[];
+/** Money Jobs has its own words and figures: `moneyJobsWords.test.tsx`. */
+const TOOLS = (Object.keys(PANELS) as PanelTool[]).filter(
+  (tool) => PANELS[tool].href !== '/tools/money-jobs'
+);
 const CASES = TOOLS.flatMap((tool) => SUPPORTED_LOCALES.map((l) => [tool, l] as const));
 
-/** By hand, as the founder approved them on 2026-12-25 (L13_TEXTS_415). */
-const OPEN: Record<PanelTool, Record<string, string>> = {
-  'compound-lesson': {
-    en: 'Try the compound interest example',
-    'pt-BR': 'Experimentar o exemplo de juros compostos',
-    es: 'Probar el ejemplo de interés compuesto',
-    de: 'Zinseszins-Beispiel ausprobieren',
-  },
-  'compound-interest': {
-    en: 'Try: Compound Interest',
-    'pt-BR': 'Experimentar: Juros compostos',
-    es: 'Probar: Interés compuesto',
-    de: 'Ausprobieren: Zinseszins',
-  },
-  'goal-savings': {
-    en: 'Try: Goal-Based Savings',
-    'pt-BR': 'Experimentar: Poupança por metas',
-    es: 'Probar: Ahorro por metas',
-    de: 'Ausprobieren: Zielsparen',
-  },
-};
-const EVERYWHERE: Record<string, string[]> = {
-  en: [
-    "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
-    'Close calculator',
-    'Open the complete tool on the website',
-  ],
-  'pt-BR': [
-    'Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.',
-    'Fechar ferramenta',
-    'Abrir a ferramenta completa no site',
-  ],
-  es: [
-    'Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.',
-    'Cerrar herramienta',
-    'Abrir la herramienta completa en la web',
-  ],
-  de: [
-    'Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.',
-    'Rechner schließen',
-    'Vollständigen Rechner auf der Website öffnen',
-  ],
-};
 /** Bank line, the three scenario lines, then the assumptions. The last one only where the rate is a dollar rate. */
 const COMPOUND: Record<string, { lines: string[]; notes: string[]; currency: string }> = {
   en: {
@@ -128,16 +88,6 @@ const COMPOUND: Record<string, { lines: string[]; notes: string[]; currency: str
     currency: 'Die Zinssätze der drei Beispiele gelten in US-Dollar.',
   },
 };
-/** Strategy names of the tool pages, promises, advice, pressure, sign-up. "Optimistic" names a hope, "your bank" a judgement. */
-const NEVER =
-  /strateg|estrat[eé]gi|envelope|conservative|conservador|konservativ|optimis|otimis|optimist|your bank|(seu|tu) banco|deine bank|guaranteed|garantid[oa]\b|garantizad|garantiert(?!e)|you should|voc[eê] dever?ia|deber[ií]as|du solltest|e-?mail|sign up|cadastr|reg[ií]strate|anmeld|share|compartilh|compart[ie]|teilen/i;
-const AMOUNT_ERROR: Record<string, string> = {
-  en: 'Enter an amount like 1,500 or 1,500.50.',
-  'pt-BR': 'Digite um valor como 1.500 ou 1.500,50.',
-  es: 'Escribe un importe como 1.500 o 1.500,50.',
-  de: 'Gib einen Betrag wie 1.500 oder 1.500,50 ein.',
-};
-
 /** The visible name of the amount: for repeated amounts, for one deposit. */
 const FIELD: Record<string, [string, string]> = {
   en: ['Amount', 'Initial deposit'],
@@ -168,23 +118,6 @@ beforeAll(async () => {
 });
 afterEach(cleanup);
 
-/** A text that is asked for and missing stops the test, also one nobody sees. */
-const withTexts = (
-  locale: SupportedLocale,
-  messages: Record<string, string>,
-  ui: React.ReactNode
-) =>
-  render(
-    <IntlProvider
-      locale={locale}
-      messages={messages}
-      onError={(err) => {
-        throw err;
-      }}
-    >
-      {ui}
-    </IntlProvider>
-  );
 const openPanel = async (tool: PanelTool, locale: SupportedLocale) => {
   withTexts(locale, texts[`${tool} ${locale}`], <ToolPanel tool={tool} />);
   fireEvent.click(screen.getByRole('button', { name: OPEN[tool][locale] }));
@@ -192,16 +125,6 @@ const openPanel = async (tool: PanelTool, locale: SupportedLocale) => {
   await within(region).findByRole('table');
   return region;
 };
-/** Everything read or heard: texts, names and explanations. */
-const words = (root: Element) =>
-  [
-    ...[...root.querySelectorAll('*')].flatMap((el) => [
-      ...[...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent ?? ''),
-      ...['aria-label', 'title', 'alt', 'aria-valuetext', 'placeholder'].map(
-        (name) => el.getAttribute(name) ?? ''
-      ),
-    ]),
-  ].filter((text) => text.trim() !== '');
 const amount = (root: HTMLElement) =>
   root.querySelector<HTMLInputElement>('input[inputmode="decimal"]')!;
 const cells = (root: Element) =>

@@ -4,7 +4,7 @@
  * the page does not move under the reader, nothing typed leaves the page, and slow or missing scripts do no harm.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { settled } from './helpers/settled';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
@@ -12,7 +12,11 @@ const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const PLACES = [
   ['/learn/compound-interest', '/tools/compound-interest'],
   ['/learn/money-objective', '/tools/goal-savings'],
+  ['/learn/pay-yourself-first', '/tools/money-jobs'],
   ['/learn/ten-percent', '/tools/compound-interest'],
+  ['/learn/seventy-percent', '/tools/money-jobs'],
+  ['/learn/clearing-debt', '/tools/money-jobs'],
+  ['/learn/putting-it-together', '/tools/money-jobs'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
 ] as const;
 /** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). */
@@ -20,7 +24,7 @@ const HTML_LIMIT = 145_000;
 
 const toggle = (page: Page) => page.locator('main button[aria-expanded][class*="toggle"]');
 const panel = (page: Page) => page.locator('main [role="region"][class*="region"]');
-const amount = (page: Page) => panel(page).locator('input[inputmode="decimal"]');
+const amount = (page: Page) => panel(page).locator('input[inputmode="decimal"]').first();
 const goTo = async (page: Page, path: string) => {
   await page.goto(path);
   await settled(page);
@@ -33,7 +37,7 @@ const open = async (page: Page) => {
   }).toPass();
 };
 const topOf = (page: Page) => toggle(page).evaluate((el) => el.getBoundingClientRect().top);
-/** The code of the calculator: the file that knows how the chart is drawn. */
+/** The code of a calculator: the file that asks for the words of its result. */
 const calculatorCode = (page: Page) => {
   const files: Promise<string | null>[] = [];
   page.on('response', (res) => {
@@ -41,15 +45,33 @@ const calculatorCode = (page: Page) => {
     files.push(
       res
         .text()
-        .then((code) => (code.includes('chartAriaLabel') ? res.url() : null))
+        .then((code) => (/chartAriaLabel|contextual\.headline/.test(code) ? res.url() : null))
         .catch(() => null)
     );
   });
   return async () => [...new Set((await Promise.all(files)).filter(Boolean))];
 };
 
+/** Fills in an example, and reads what the calculator makes of it. */
+const figures = async (part: Locator, jobs: boolean) => {
+  const amounts = part.locator('input[inputmode="decimal"]');
+  await amounts.first().fill('1234');
+  if (jobs) {
+    await amounts.nth(1).fill('700');
+    await amounts.nth(2).fill('50');
+    const results = part.locator('[class*="jobValue"], [class*="bandLegend"]');
+    await expect(results.first()).toContainText('700');
+    return results.allTextContents().then((all) => all.map((text) => text.replace(/[^\d.,]/g, '')));
+  }
+  await part.locator('input[inputmode="numeric"]').first().fill('17');
+  await part.locator('select').first().selectOption('monthly');
+  await expect(part.locator('table').first()).toContainText('17');
+  return part.locator('table tbody td').allTextContents();
+};
+
 for (const [path, tool] of PLACES)
   test.describe(path, () => {
+    const jobs = tool === '/tools/money-jobs';
     test('should fetch the calculator at the first click, and move nothing above it', async ({
       page,
     }) => {
@@ -109,8 +131,11 @@ for (const [path, tool] of PLACES)
         if (!ahead) sent.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`);
       });
       await amount(page).fill('4321');
-      await panel(page).locator('input[inputmode="numeric"]').fill('23');
-      await panel(page).locator('select').selectOption('yearly');
+      if (jobs) await panel(page).locator('input[inputmode="decimal"]').nth(2).fill('23');
+      else {
+        await panel(page).locator('input[inputmode="numeric"]').fill('23');
+        await panel(page).locator('select').selectOption('yearly');
+      }
       // Longer than the wait of the calculator's own measurement (1 s).
       await page.waitForTimeout(1500);
       expect(await kept()).toEqual(before);
@@ -128,23 +153,15 @@ for (const [path, tool] of PLACES)
     test('should show the figures of the tool page for the same numbers', async ({ page }) => {
       // Talk 1 leaves exchange rates out on purpose; in English there are none.
       const locales = path === '/learn/compound-interest' ? (['en'] as const) : LOCALES;
-      const figures = async (root: string) => {
-        const part = page.locator(root);
-        await part.locator('input[inputmode="decimal"]').first().fill('1234');
-        await part.locator('input[inputmode="numeric"]').first().fill('17');
-        await part.locator('select').first().selectOption('monthly');
-        await expect(part.locator('table').first()).toContainText('17');
-        return part.locator('table tbody td').allTextContents();
-      };
       for (const locale of locales) {
         await goTo(page, `/${locale}${path}`);
         await open(page);
-        const here = await figures('main [role="region"][class*="region"]');
+        const here = await figures(panel(page), jobs);
         const link = panel(page).locator('a[href*="/tools/"]');
         await expect(link).toHaveAttribute('href', `/${locale}${tool}`);
         await goTo(page, `/${locale}${tool}`);
         expect(here.length).toBeGreaterThan(3);
-        expect(await figures('main'), locale).toEqual(here);
+        expect(await figures(page.locator('main'), jobs), locale).toEqual(here);
       }
     });
 
@@ -277,6 +294,24 @@ test('should not move the page when the link becomes the button', async ({ page 
   await expect(toggle(page)).toBeVisible();
   const after = await size(toggle(page));
   expect([after!.width, after!.height]).toEqual([before!.width, before!.height]);
+});
+
+test('should read an amount on the Money Jobs page as the page writes it', async ({ page }) => {
+  for (const [locale, typed] of [
+    ['en', '2,700'],
+    ['de', '2.700'],
+  ] as const) {
+    await goTo(page, `/${locale}/tools/money-jobs`);
+    const essentials = page.locator('main input[inputmode="decimal"]').nth(1);
+    await essentials.fill(typed);
+    await expect(page.locator('main [class*="jobValue"]').first()).toContainText(typed);
+    // Half typed: no result for it, and the page keeps its height.
+    const height = () => page.locator('main [class*="results"]').first().boundingBox();
+    const before = (await height())!.height;
+    await essentials.fill(`${typed}${locale === 'en' ? ',' : '.'}`);
+    await expect(page.locator('main [class*="jobValue"]').first()).toBeHidden();
+    expect((await height())!.height).toBe(before);
+  }
 });
 
 test('should keep a result clear of its name when the text is twice as large', async ({ page }) => {

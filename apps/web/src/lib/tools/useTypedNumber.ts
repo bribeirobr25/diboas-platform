@@ -1,4 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
+import type { SupportedLocale } from '@diboas/i18n/config';
+import { parseAmountInput } from './amountInput';
 
 interface TypedNumberOptions {
   value: number;
@@ -65,4 +67,22 @@ export function useTypedNumber(options: TypedNumberOptions): TypedNumber {
       },
     },
   };
+}
+
+/** Ten digits or more, grouped or not: past the limit in every language, so the field shows the limit. */
+const TOO_LONG = /^(\d{10,}|\d{1,3}([.,]\d{3}){3,})$/;
+
+/** An amount of money, read and shown with the separators of the page's language. */
+export function useTypedAmount({
+  locale,
+  ...options
+}: Pick<TypedNumberOptions, 'value' | 'min' | 'max' | 'onValue'> & {
+  locale: SupportedLocale;
+}): TypedNumber {
+  return useTypedNumber({
+    ...options,
+    read: (text) => (TOO_LONG.test(text.trim()) ? Infinity : parseAmountInput(text, locale)),
+    format: (value) => (locale === 'en' ? String(value) : String(value).replace('.', ',')),
+    onLeave: 'explain',
+  });
 }

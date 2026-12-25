@@ -47,7 +47,7 @@ const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
  * registry entry: copy is read from `lesson.namespace` with until-exhausted
  * arrays (the JSON is the single source of truth for paragraph counts), and
  * `lesson.blocks` decides whether Beat 2 shows the vignette cluster and
- * whether Beat 3 opens a calculator in place or links out to a tool (docs #415).
+ * which calculator Beat 3 opens in place (docs #415).
  */
 export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeBeatProps) {
   const intl = useTranslation();
@@ -142,7 +142,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
 
   // B-4a: the lesson -> tool funnel edge.
   const { beat3Tool } = lesson.blocks;
-  const toolHref = beat3Tool.kind === 'toolCard' ? beat3Tool.href : PANELS[beat3Tool.tool].href;
+  const toolHref = PANELS[beat3Tool].href;
   const trackTool = (inline?: true) => {
     if (!enableAnalytics) return;
     analyticsService.track({
@@ -303,33 +303,9 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               {intl.formatMessage({ id: 'learn.redesign.reading.disclosure' })}
             </p>
 
-            {/* The tool moment: the panel opens in place (docs #415); the card leads to the tool's page.
-             * Below it the brand callback and a question, the same in every talk. */}
-            {beat3Tool.kind === 'toolPanel' ? (
-              <ToolPanel
-                tool={beat3Tool.tool}
-                onOpen={handlePanelOpen}
-                onLeave={handleToolDeepLink}
-              />
-            ) : (
-              <LocaleLink
-                className={styles.toolCard}
-                href={toolHref}
-                prefetch={false}
-                onClick={handleToolDeepLink}
-              >
-                {intl.formatMessage(
-                  { id: `${ns}.beat3.toolDeepLink` },
-                  {
-                    link: (chunks: React.ReactNode) => (
-                      <span key="tool-card-cta" className={styles.toolCardCta}>
-                        {chunks} <LucideIcon icon={ArrowRight} size="xs" />
-                      </span>
-                    ),
-                  }
-                )}
-              </LocaleLink>
-            )}
+            {/* The tool moment: the panel opens in place (docs #415). Below it the brand callback and a question, the
+             * same in every talk. */}
+            <ToolPanel tool={beat3Tool} onOpen={handlePanelOpen} onLeave={handleToolDeepLink} />
             <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
             <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
 

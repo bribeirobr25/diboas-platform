@@ -6,11 +6,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  MONEY_JOBS_MODEL,
-  calculateMoneyJobsPersonal,
-  calculateMoneyJobsBusiness,
-} from '../calculator';
+import { MONEY_JOBS_MODEL } from '../personalSplit';
+import { calculateMoneyJobsPersonal, calculateMoneyJobsBusiness } from '../calculator';
 import { FALLBACK_MARKET_DATA } from '@/lib/market-data/constants';
 import type { SupportedLocale } from '@diboas/i18n/config';
 
