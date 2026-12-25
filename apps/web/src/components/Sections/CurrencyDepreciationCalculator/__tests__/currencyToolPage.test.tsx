@@ -8,7 +8,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { where, shared, counted } = vi.hoisted(() => ({
+const { where, shared, counted, moment } = vi.hoisted(() => ({
+  moment: vi.fn(),
   where: { locale: 'en' },
   shared: vi.fn(),
   counted: vi.fn(),
@@ -22,7 +23,10 @@ vi.mock('@/hooks/useResultShare', () => ({
 }));
 vi.mock('@/hooks/useCalculatorAnalytics', () => ({ useCalculatorAnalytics: counted }));
 vi.mock('@/components/Sections/ResultMoment', () => ({
-  ResultMoment: () => <div data-testid="result" />,
+  ResultMoment: (props: unknown) => {
+    moment(props);
+    return <div data-testid="result" />;
+  },
 }));
 
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
@@ -39,6 +43,7 @@ beforeAll(async () => {
 beforeEach(() => {
   shared.mockClear();
   counted.mockClear();
+  moment.mockClear();
   where.locale = 'pt-BR';
 });
 afterEach(cleanup);
@@ -71,12 +76,50 @@ const last = (mock: typeof shared) => mock.mock.lastCall!;
 describe('the page of Currency Depreciation', () => {
   it('should share the dollar example in the chosen currency, with its years', () => {
     const page = open();
-    // 50,000 at 6.21% a year for the dollar and 10% on top: worked out apart, 50,000 × (1.0621 × 1.1)^5.
+    // Its value in dollars at today's exchange rate, worked out apart: 50,000 × 1.1^5 (`5.1185`).
     const { value, ...rest } = last(shared)[0];
     expect(rest).toMatchObject({ toolKey: 'currency-depreciation', currency: 'BRL', years: 5 });
-    expect(Math.round(value)).toBe(108833);
+    expect(Math.round(value)).toBe(80526);
     page.choose('JPY');
     expect(last(shared)[0].currency).toBe('JPY');
+  });
+
+  it('should measure cash, bank and dollar alike, and say how (5.1185)', () => {
+    const page = open();
+    const plain = (text: unknown) => String(text).replace(/\u00a0/g, ' ');
+    const shown = () => {
+      const { headlineValue, headlineFormatter, supportingPoints, chart } = last(moment)[0];
+      const ends = chart.series.map((line: { values: number[] }) =>
+        Math.round(line.values.at(-1)!)
+      );
+      return {
+        headline: plain(headlineFormatter(headlineValue)),
+        points: supportingPoints.map((point: { value: string }) => plain(point.value)),
+        ends,
+      };
+    };
+    // By hand: 50,000 ÷ 1.0621^5 · 50,000 × (1.0683 ÷ 1.0621)^5 · 50,000 × 1.1^5, the figures inside a story too.
+    expect(shown()).toEqual({
+      headline: 'R$ 80.526',
+      points: ['R$ 36.995', 'R$ 51.477'],
+      ends: [36995, 51477, 80526],
+    });
+    const measure = (currency: string) =>
+      `Cada valor é o equivalente em dólares, escrito em ${currency} pela cotação de hoje. Assim dá para comparar.`;
+    expect(screen.getByText(measure('BRL'))).toBeDefined();
+    // Without a bank reference there is no bank figure, and never a zero.
+    page.choose('CHF');
+    fireEvent.change(page.fields()[0], { target: { value: '10000' } });
+    expect(shown().ends).toEqual([10945, 16105]);
+    expect(screen.getByText(measure('CHF'))).toBeDefined();
+    // With the dollar itself nothing is converted, so nothing is said.
+    page.choose('USD');
+    expect(shown().ends.at(-1)).toBe(16105);
+    expect(screen.queryByText(measure('USD'))).toBeNull();
+    fireEvent.click(page.since2010);
+    page.choose('EUR');
+    fireEvent.click(page.since2010);
+    expect(screen.queryByText(measure('EUR'))).toBeNull();
   });
 
   it('should count what was worked out, in the view it was worked out in', () => {

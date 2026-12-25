@@ -65,7 +65,6 @@
   "contextual": {
     "heading": "{count, plural, =2 {Zwei} other {Drei}} Beispiele mit demselben Ausgangsbetrag",
     "measure": "Jeder Betrag zeigt den Wert in US-Dollar, geschrieben in {currency} zum heutigen Wechselkurs. So lassen sie sich vergleichen.",
-    "differs": "{count, plural, =2 {Der vollständige Rechner rechnet das Dollar-Beispiel nicht so um. Deshalb steht dort eine andere Zahl.} other {Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.}}",
     "cashNote": "{move, select, up {Wert in US-Dollar, wenn ein US-Dollar jedes Jahr {rate} mehr in {currency} kostet. Der Wechselkurs kann sich in beide Richtungen verändern.} down {Wert in US-Dollar, wenn ein US-Dollar jedes Jahr {rate} weniger in {currency} kostet. Der Wechselkurs kann sich in beide Richtungen verändern.} other {Wert in US-Dollar, wenn der Wechselkurs gleich bleibt.}}",
     "bankLabel": "Geschätzter Bankzins als Referenz",
     "bankNote": "{rate} lokaler Bankzins",
