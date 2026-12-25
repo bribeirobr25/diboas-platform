@@ -17,13 +17,14 @@ const BACK_TO_LEARN = {
   de: 'Zurück zur Lernübersicht',
 };
 const ROOT = path.resolve(__dirname, '../..');
-const catalogue = (locale: string) =>
-  JSON.parse(
-    fs.readFileSync(
-      path.join(ROOT, `packages/i18n/translations/${locale}/gold-history.json`),
-      'utf8'
+const catalogue = (locale: string) => {
+  const [own, shared] = ['gold-history', 'story-timeline'].map((ns) =>
+    JSON.parse(
+      fs.readFileSync(path.join(ROOT, `packages/i18n/translations/${locale}/${ns}.json`), 'utf8')
     )
   );
+  return { ...own, ui: shared.ui };
+};
 const en = catalogue('en');
 
 /** Compressed document with its payload (measured 2026-12-24), and pictures (2026-12-25: 37,100 bytes at 320 px,
@@ -36,7 +37,7 @@ const MODAL = '[role="dialog"][aria-modal="true"]';
 const story = (page: Page) => page.locator(MODAL);
 const read = (page: Page) => page.locator('.cinema-object.is-current');
 const label = (page: Page) => read(page).locator('[data-read]');
-const title = (page: Page) => page.locator('#gold-current-title');
+const title = (page: Page) => page.locator('#timeline-current-title');
 const nextArrow = (page: Page) => page.locator('.cinema-navigation button').last();
 /** After a step the pictures glide for half a second. */
 const still = (page: Page) => page.waitForTimeout(700);
@@ -48,7 +49,7 @@ const settled = (page: Page) =>
       () =>
         page.evaluate(async () => {
           for (let i = 0; i < 6; i += 1) {
-            if (document.querySelectorAll('#gold-current-title').length !== 1) return false;
+            if (document.querySelectorAll('#timeline-current-title').length !== 1) return false;
             await new Promise((resolve) => setTimeout(resolve, 80));
           }
           return true;
@@ -100,7 +101,7 @@ test.describe('Gold history journeys', () => {
     await page.evaluate(() => ((window as unknown as { kept: number }).kept = 1));
     await read(page).click();
     await story(page).getByRole('button', { name: en.stories['lydia-gold-coin'].title }).click();
-    await expect(page.locator('#gold-story-title')).toBeFocused();
+    await expect(page.locator('#timeline-story-title')).toBeFocused();
     await page.goBack();
     await expect(story(page)).toHaveCount(0);
     await expect(title(page)).toHaveText(en.stories['lydia-gold-coin'].title);
@@ -225,11 +226,11 @@ test.describe('Gold history journeys', () => {
       });
       const place = () =>
         page.evaluate(() => {
-          const art = document.getElementById('gold-art')!.getBoundingClientRect();
+          const art = document.getElementById('timeline-art')!.getBoundingClientRect();
           return {
             top: Math.round(art.top),
             middle: Math.round(art.left + art.width / 2),
-            aside: document.getElementById('gold-stage')!.scrollLeft,
+            aside: document.getElementById('timeline-stage')!.scrollLeft,
           };
         });
       const before = await place();
@@ -281,7 +282,7 @@ test.describe('Gold history journeys', () => {
     await settled(page);
     const mali = en.stories['mali-gold-trade'].title;
     await expect(title(page)).toHaveText(mali);
-    const box = (await page.locator('#gold-art').boundingBox())!;
+    const box = (await page.locator('#timeline-art').boundingBox())!;
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     const touch = await context.newCDPSession(page);
     // Two real fingers, spread sideways: a synthesized pinch would not ask the page whether it may.
@@ -396,7 +397,7 @@ test.describe('Gold history journeys', () => {
   test('should open the story shown with Enter after a drag with the mouse', async ({ page }) => {
     await page.goto(`/en${PATH}`);
     await settled(page);
-    const box = (await page.locator('#gold-art').boundingBox())!;
+    const box = (await page.locator('#timeline-art').boundingBox())!;
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + 200, y);
     await page.mouse.down();
@@ -424,9 +425,9 @@ test.describe('Gold history journeys', () => {
       for (let i = 0; i < 22; i += 1) {
         await page.waitForTimeout(60);
         const { gap, shown, strip } = await page.evaluate(() => {
-          const now = document.getElementById('gold-art')!.getBoundingClientRect();
+          const now = document.getElementById('timeline-art')!.getBoundingClientRect();
           const others = [
-            ...document.querySelectorAll('#gold-stage .cinema-object:not(.is-current)'),
+            ...document.querySelectorAll('#timeline-stage .cinema-object:not(.is-current)'),
           ]
             .map((el) => el.getBoundingClientRect())
             .filter((box) => box.width > 0);
@@ -459,7 +460,7 @@ test.describe('Gold history journeys', () => {
         for (let node = walk.nextNode(); node; node = walk.nextNode()) {
           const el = node.parentElement!;
           // The large year is decoration.
-          if (!node.textContent!.trim() || el.closest('#gold-stage > [aria-hidden="true"]'))
+          if (!node.textContent!.trim() || el.closest('#timeline-stage > [aria-hidden="true"]'))
             continue;
           const drawn = el.getBoundingClientRect().height / ((el as HTMLElement).offsetHeight || 1);
           if (parseFloat(getComputedStyle(el).fontSize) * Math.min(1, drawn) < 13.9)
@@ -521,7 +522,7 @@ test.describe('Gold history journeys', () => {
     expect(cut).toEqual([]);
     // The stage grew with its button.
     const inside = await page.evaluate(() => {
-      const stage = document.getElementById('gold-stage')!.getBoundingClientRect();
+      const stage = document.getElementById('timeline-stage')!.getBoundingClientRect();
       return document.querySelector('[data-read]')!.getBoundingClientRect().bottom <= stage.bottom;
     });
     expect(inside).toBe(true);
@@ -543,7 +544,7 @@ test.describe('Gold history journeys', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(`/de${PATH}#story-gold-window-1971`);
     await settled(page);
-    const heading = page.locator('#gold-story-title');
+    const heading = page.locator('#timeline-story-title');
     await expect(heading).toBeInViewport({ ratio: 1 });
     const de = catalogue('de');
     const { title: name } = de.stories['central-bank-gold-agreement'];
@@ -654,7 +655,7 @@ test.describe('Gold history journeys', () => {
     expect.soft(await style(read(page), 'mix-blend-mode')).toBe('lighten');
     await page.emulateMedia({ forcedColors: 'active' });
     expect.soft(await style(read(page), 'mix-blend-mode')).toBe('normal');
-    const year = page.locator('#gold-stage > [aria-hidden="true"]');
+    const year = page.locator('#timeline-stage > [aria-hidden="true"]');
     await expect.soft(year).toBeHidden();
     await page.emulateMedia({ forcedColors: 'none', media: 'print' });
     await expect.soft(year).toBeHidden();
@@ -710,7 +711,7 @@ for (const locale of LOCALES) {
     expect(bytes).toBeLessThanOrEqual(HTML_BUDGET);
     expect(await pictures.bytes()).toBeLessThanOrEqual(IMAGE_BUDGET);
     // No outer neighbour's picture (the third story's) is loaded on a narrow screen.
-    expect(await page.locator('#gold-stage .cinema-object').count()).toBe(3);
+    expect(await page.locator('#timeline-stage .cinema-object').count()).toBe(3);
     expect(pictures.files.filter((f) => f.includes('gupta'))).toEqual([]);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.page.title);
@@ -723,7 +724,7 @@ for (const locale of LOCALES) {
               e.scrollWidth > e.clientWidth + 1 &&
               e.getAttribute('role') !== 'tablist' &&
               // The stage reaches both edges of the screen, and its neighbours run out of it on purpose.
-              !['gold-stage', 'gold-current'].includes(e.id) &&
+              !['timeline-stage', 'timeline-current'].includes(e.id) &&
               getComputedStyle(e).display !== 'inline'
           ).length,
         scope

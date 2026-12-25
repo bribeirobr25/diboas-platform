@@ -8,7 +8,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
-import { goldEventIds } from '@/lib/gold-history/data';
+import { goldTimeline } from '@/lib/gold-history/data';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { getLessonBySlug } from '@/lib/learn/registry';
 import { VALUE_BARS } from '@/components/Pages/StoryArticle/figures/ValueBars';
@@ -189,7 +189,7 @@ describe('links out of the stories', () => {
         const [page, hash] = href.split('#');
         if (getLessonBySlug(page.replace('/learn/', ''))) continue;
         expect(() => readFileSync(path.join(app, page, 'page.tsx')), href).not.toThrow();
-        if (hash) expect(goldEventIds, href).toContain(hash.replace(/^story-/, ''));
+        if (hash) expect(goldTimeline.eventIds, href).toContain(hash.replace(/^story-/, ''));
       }
   });
 

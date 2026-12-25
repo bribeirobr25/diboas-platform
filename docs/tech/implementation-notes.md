@@ -1440,6 +1440,14 @@ pinned by a test that was watched failing.
 Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing is synced): data in
 `apps/web/src/lib/gold-history/timeline.json`, texts in the `gold-history` namespace under the same story ids.
 
+- **The page is a shared one (2026-12-25, docs #421):** `components/Pages/StoryTimeline` knows no story. A timeline is a
+  definition (`lib/timelines/define.ts`) built once in its own `data.ts`; the page passes it. Its own texts are one
+  catalogue named like the definition's `namespace`; buttons and labels are shared (`story-timeline`). Element ids are the
+  same on every timeline (`timeline-…`), story addresses are not touched. A new timeline needs: data, catalogue
+  (registered in `@diboas/i18n`), its name in `TimelineNamespace`, a route that also loads `story-timeline` and `learn`
+  (only a browser test sees a forgotten one), a palette class of the same name in `StoryTimeline.module.css`, its row in `timelineContrast.test.ts` and `storyWays.test.tsx` and in the catalogue
+  reachability families, and tests of its own texts and facts.
+
 - **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
   `components/Pages/BtcHistory`, navigation and search from `lib/btc-history`. They find the page through `#history`,
   `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay. The hook's
@@ -1448,7 +1456,7 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes. The rest of the page is `inert`
   meanwhile (Safari's Tab skips buttons, so the trap alone let focus out), and the backdrop's grid row is bounded, or the
   dialog grows to its content and nothing scrolls on a phone.
-- **The stage (`GoldStage.tsx`, 2026-12-25) looks like Bitcoin's and is built differently.** Here the current picture and at most two
+- **The stage (`TimelineStage.tsx`, 2026-12-25) looks like Bitcoin's and is built differently.** Here the current picture and at most two
   on each side stand in one grid cell, moved by `transform`; the stage is `overflow: clip`, so nothing can scroll it. A
   neighbour keeps 4 px or more from the current picture at every width. A step first gives the new button the focus with
   `preventScroll` and then changes the story: the other way round the focused button leaves the page and the browser
@@ -1464,12 +1472,14 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   Ask the header where it ends instead of deriving it from a margin.
 - **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
   the full name. `usePeriodBar.ts` marks the side on which the period bar hides more.
-- **Colours are tokens** (`--gold-history-*`), not literals. The section's ground is the drawings' own background colour;
+- **Colours are tokens** (`--gold-history-*`, given to the parts as `--timeline-*` by the palette class `.gold-history`), not
+  literals. The class stands on the page and on the dialogs' backdrop, which is outside the page: without it a dialog has no
+  colours. The section's ground is the drawings' own background colour;
   in forced colours the large year is left out, or it would show through the drawing.
 - **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
   sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
   scene is ever generated. A changed picture gets a new file name (`/assets/` is cached for a year) and a new checksum in `timeline.json`.
-- **Back into an open story returns to the line the reader left** (`GoldStoryDialog`, only on the same history entry).
+- **Back into an open story returns to the line the reader left** (`TimelineStoryDialog`, only on the same history entry).
 - **What both timelines share lives in Bitcoin's folder:** the focus of a step (`focusPicture`), the mark of an enlarged page
   (`useZoomedMark`), the drag and the history hook. A change there is a change to both; gate TIMELINES-1 runs on both.
 - **1944 and 1971 are told only here;** other Learn pages link to `#story-bretton-woods` and

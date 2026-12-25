@@ -4,39 +4,54 @@ import { useEffect, useRef, useState } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowRight, ArrowUpRight, Check, Link, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
-import { goldReviewedAt } from '@/lib/gold-history/data';
-import { readState } from '@/lib/btc-history/history';
+import { managedByNext, newEntryKey, readState } from '@/lib/btc-history/history';
 import { fragmentFor } from '@/lib/btc-history/navigation';
 import { currentStoryButton } from '../BtcHistory/dom';
-import { GoldDialog } from './GoldDialog';
-import { GoldPicture } from './GoldPicture';
-import type { GoldArticle } from '@/lib/gold-history/types';
-import type { GoldStory, GoldText } from './useGoldText';
-import styles from './GoldHistory.module.css';
+import { TimelineDialog } from './TimelineDialog';
+import { TimelinePicture } from './TimelinePicture';
+import type { TimelineArticle } from '@/lib/timelines/types';
+import type { TimelineStory, TimelineText } from './useTimelineText';
+import styles from './StoryTimeline.module.css';
 
 /** The article's address, and its title as its card on Learn has it. */
-const ARTICLES: Record<GoldArticle, { href: string; title: string }> = {
+const ARTICLES: Record<TimelineArticle, { href: string; title: string }> = {
   'monetary-reforms': {
     href: ROUTES.LEARN_MONETARY_REFORMS,
     title: 'learn.stories.monetary-reforms.title',
   },
 };
 
-/** Where the reader followed a link out of a story: its history entry's key and the line. Back returns there. */
-let left: { id: string; key: string | undefined; top: number } | null = null;
-const entryKey = () => readState(history.state)?.key;
+/** Where the reader followed a link out of a story: its history entry's mark and the line. Back returns there. */
+let left: { id: string; mark: string; top: number } | null = null;
+/** An entry this page pushed has a key; one reached by a link has none until the reader leaves it. */
+const MARK = 'leftAt';
+const markOf = (): string | undefined =>
+  readState(history.state)?.key ??
+  (history.state as Record<string, string | undefined> | null)?.[MARK];
+/** With Next's own fields, or Back would load the page anew. A browser may refuse: then the story opens at its top. */
+function markEntry(): string | undefined {
+  const known = markOf();
+  if (known || !managedByNext(history.state)) return known;
+  const mark = newEntryKey();
+  try {
+    history.replaceState({ ...history.state, [MARK]: mark }, '');
+    return mark;
+  } catch {
+    return undefined;
+  }
+}
 
-interface GoldStoryDialogProps {
-  story: GoldStory;
-  previous: GoldStory | undefined;
-  next: GoldStory | undefined;
-  related: GoldStory[];
-  text: GoldText;
+interface TimelineStoryDialogProps {
+  story: TimelineStory;
+  previous: TimelineStory | undefined;
+  next: TimelineStory | undefined;
+  related: TimelineStory[];
+  text: TimelineText;
   onClose: () => void;
   onSelect: (id: string) => void;
 }
 
-export function GoldStoryDialog({
+export function TimelineStoryDialog({
   story,
   previous,
   next,
@@ -44,8 +59,9 @@ export function GoldStoryDialog({
   text,
   onClose,
   onSelect,
-}: GoldStoryDialogProps) {
-  const { t } = text;
+}: TimelineStoryDialogProps) {
+  const { t, timeline } = text;
+  const { namespace } = timeline;
   const scroll = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const shown = useRef(story.id);
@@ -61,7 +77,7 @@ export function GoldStoryDialog({
 
   // Back from a page the story led to: on the same line again. Only on the entry it was left from.
   useEffect(() => {
-    if (left && left.id === shown.current && left.key === entryKey() && scroll.current)
+    if (left && left.id === shown.current && left.mark === markOf() && scroll.current)
       scroll.current.scrollTop = left.top;
   }, []);
 
@@ -74,7 +90,8 @@ export function GoldStoryDialog({
   }, [story.id]);
 
   const keepPlace = () => {
-    left = { id: story.id, key: entryKey(), top: scroll.current?.scrollTop ?? 0 };
+    const mark = markEntry();
+    left = mark ? { id: story.id, mark, top: scroll.current?.scrollTop ?? 0 } : null;
   };
 
   async function copyLink() {
@@ -94,9 +111,10 @@ export function GoldStoryDialog({
   const article = story.article ? ARTICLES[story.article] : null;
 
   return (
-    <GoldDialog
-      titleId="gold-story-title"
-      closeLabel={t('gold-history.ui.close')}
+    <TimelineDialog
+      timeline={timeline}
+      titleId="timeline-story-title"
+      closeLabel={t('story-timeline.ui.close')}
       bar={story.dateLabel}
       scrollRef={scroll}
       wide
@@ -108,49 +126,49 @@ export function GoldStoryDialog({
           <p className={styles.meta}>
             {story.place} · {story.status}
           </p>
-          <h2 id="gold-story-title" ref={heading} tabIndex={-1} className={styles.storyTitle}>
+          <h2 id="timeline-story-title" ref={heading} tabIndex={-1} className={styles.storyTitle}>
             {story.title}
           </h2>
           <p className={styles.storyLead}>{story.lead}</p>
         </header>
         <figure className={styles.figure}>
           <div className={`${styles.frame} ${image.kind === 'drawing' ? styles.frameDrawing : ''}`}>
-            <GoldPicture story={story} sizes="(min-width: 1000px) 520px, 100vw" />
+            <TimelinePicture story={story} sizes="(min-width: 1000px) 520px, 100vw" />
           </div>
           <figcaption>
             {image.kind === 'original' ? (
               <>
                 <span>{story.caption}</span>{' '}
                 <span>
-                  {t('gold-history.ui.credit', { credit: image.credit, license: image.license })}
+                  {t('story-timeline.ui.credit', { credit: image.credit, license: image.license })}
                 </span>{' '}
                 <a href={image.source} target="_blank" rel="noopener noreferrer">
-                  {t('gold-history.ui.viewOriginal')}
+                  {t('story-timeline.ui.viewOriginal')}
                   <LucideIcon icon={ArrowUpRight} size="xs" />
                 </a>
               </>
             ) : (
-              t('gold-history.ui.illustration')
+              t('story-timeline.ui.illustration')
             )}
           </figcaption>
         </figure>
         <div className={styles.main}>
-          <h3>{t('gold-history.ui.whatHappened')}</h3>
+          <h3>{t('story-timeline.ui.whatHappened')}</h3>
           <p>{story.whatHappened}</p>
           {story.terms.length > 0 ? (
-            <aside className={styles.terms} aria-label={t('gold-history.ui.termsTitle')}>
-              <p className={styles.termsTitle}>{t('gold-history.ui.termsTitle')}</p>
+            <aside className={styles.terms} aria-label={t('story-timeline.ui.termsTitle')}>
+              <p className={styles.termsTitle}>{t('story-timeline.ui.termsTitle')}</p>
               {story.terms.map((term) => (
-                <p key={term}>{t(`gold-history.glossary.${term}`)}</p>
+                <p key={term}>{t(`${namespace}.glossary.${term}`)}</p>
               ))}
             </aside>
           ) : null}
-          <h3>{t('gold-history.ui.whyItMatters')}</h3>
+          <h3>{t('story-timeline.ui.whyItMatters')}</h3>
           <p>{story.whyItMatters}</p>
-          <h3>{t('gold-history.ui.limits')}</h3>
+          <h3>{t('story-timeline.ui.limits')}</h3>
           <p>{story.limits}</p>
 
-          <h3>{t('gold-history.ui.sources')}</h3>
+          <h3>{t('story-timeline.ui.sources')}</h3>
           <ul className={styles.links}>
             {story.sources.map((s) => (
               <li key={s.url}>
@@ -164,7 +182,7 @@ export function GoldStoryDialog({
 
           {related.length > 0 || article || story.tool ? (
             <>
-              <h3>{t('gold-history.ui.related')}</h3>
+              <h3>{t('story-timeline.ui.related')}</h3>
               <ul className={styles.links}>
                 {related.map((r) => (
                   <li key={r.id}>
@@ -187,7 +205,7 @@ export function GoldStoryDialog({
                       prefetch={false}
                       onClick={keepPlace}
                     >
-                      {t('gold-history.ui.currency')}
+                      {t('story-timeline.ui.currency')}
                     </LocaleLink>
                   </li>
                 ) : null}
@@ -198,7 +216,7 @@ export function GoldStoryDialog({
                       prefetch={false}
                       onClick={keepPlace}
                     >
-                      {t('gold-history.ui.inflation')}
+                      {t('story-timeline.ui.inflation')}
                     </LocaleLink>
                   </li>
                 ) : null}
@@ -209,24 +227,24 @@ export function GoldStoryDialog({
           <p className={styles.sideNote}>
             {story.topicName} · {story.periodName}
             <br />
-            {t('gold-history.ui.reviewed', { date: text.formatDate(goldReviewedAt) })}
+            {t('story-timeline.ui.reviewed', { date: text.formatDate(timeline.reviewedAt) })}
           </p>
           <button type="button" className={styles.quietButton} onClick={copyLink}>
             <LucideIcon icon={copied ? Check : Link} size="sm" />
-            {copied ? t('gold-history.ui.copied') : t('gold-history.ui.copy')}
+            {copied ? t('story-timeline.ui.copied') : t('story-timeline.ui.copy')}
           </button>
           <p role="status" className={copied === false ? styles.copyError : 'sr-only'}>
             {copied === null
               ? ''
               : copied
-                ? t('gold-history.ui.copied')
-                : t('gold-history.ui.copyError')}
+                ? t('story-timeline.ui.copied')
+                : t('story-timeline.ui.copyError')}
           </p>
 
           <div className={styles.storyNav}>
             {previous ? (
               <button type="button" onClick={() => onSelect(previous.id)}>
-                <small>{t('gold-history.ui.previous')}</small>
+                <small>{t('story-timeline.ui.previous')}</small>
                 <span>{previous.title}</span>
               </button>
             ) : null}
@@ -237,16 +255,16 @@ export function GoldStoryDialog({
                 onClick={() => onSelect(next.id)}
               >
                 <small>
-                  {t('gold-history.ui.next')} <LucideIcon icon={ArrowRight} size="xs" />
+                  {t('story-timeline.ui.next')} <LucideIcon icon={ArrowRight} size="xs" />
                 </small>
                 <span>{next.title}</span>
               </button>
             ) : (
-              <p>{t('gold-history.ui.end')}</p>
+              <p>{t(`${namespace}.page.end`)}</p>
             )}
           </div>
         </div>
       </article>
-    </GoldDialog>
+    </TimelineDialog>
   );
 }

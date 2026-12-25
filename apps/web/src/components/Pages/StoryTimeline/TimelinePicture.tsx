@@ -1,10 +1,10 @@
 'use client';
 import { PictureWithFallback } from '@/components/UI/PictureWithFallback';
-import type { GoldStory } from './useGoldText';
-import styles from './GoldHistory.module.css';
+import type { TimelineStory } from './useTimelineText';
+import styles from './StoryTimeline.module.css';
 
-interface GoldPictureProps {
-  story: GoldStory;
+interface TimelinePictureProps {
+  story: TimelineStory;
   sizes: string;
   /** The archive's small pictures sit beside the title they repeat, so they are not announced. */
   decorative?: boolean;
@@ -12,13 +12,18 @@ interface GoldPictureProps {
 }
 
 /** A story's picture, always whole. */
-export function GoldPicture({ story, sizes, decorative = false, eager = false }: GoldPictureProps) {
+export function TimelinePicture({
+  story,
+  sizes,
+  decorative = false,
+  eager = false,
+}: TimelinePictureProps) {
   const { image, imageAlt } = story;
   return (
     <PictureWithFallback
       className={styles.picture}
       missingClassName={styles.pictureMissing}
-      missingTestId="gold-picture-missing"
+      missingTestId="timeline-picture-missing"
       src={image.file}
       alt={decorative ? '' : imageAlt}
       width={image.width}

@@ -28,7 +28,12 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
   if (!isValidLocale(localeParam)) notFound();
   const locale = localeParam as SupportedLocale;
-  const pageMessages = await loadPageNamespaces(locale, ['gold-history', 'learn', 'landing-b2c']);
+  const pageMessages = await loadPageNamespaces(locale, [
+    'gold-history',
+    'story-timeline',
+    'learn',
+    'landing-b2c',
+  ]);
   const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(
     [
       { name: pageMessages['learn.nav.home'] ?? 'Home', url: '/' },

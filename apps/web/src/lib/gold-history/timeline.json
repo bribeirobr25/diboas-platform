@@ -25,8 +25,7 @@
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 16.1.3a, b. Purchase, Rogers Fund and Henry Walters Gift, 1916"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "lydia-gold-coin",
@@ -56,8 +55,7 @@
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 26.59.5. Gift of The American Society for the Excavation of Sardis, 1926"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "gupta-gold-coin",
@@ -83,8 +81,7 @@
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 1990.319.2. Gift of Barbara Stoller-Miller, 1990"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "mali-gold-trade",
@@ -111,8 +108,7 @@
         "height": 810,
         "sha256": "08105c3979600e6b25f3228f655e29f508178e67ef70c4e2904ebf1011afba74"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "brazil-minas-gold",
@@ -143,8 +139,7 @@
         "height": 810,
         "sha256": "fafcccea1c3e86f0411591911ad5abac8c4d7132eec2d3e4283177a2ddc5df1f"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "british-convertibility-1821",
@@ -210,8 +205,7 @@
         "license": "CC0, Getty Open Content Program",
         "credit": "George H. Johnson, J. Paul Getty Museum, 84.XT.1564.13"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "witwatersrand",
@@ -246,8 +240,7 @@
         "height": 810,
         "sha256": "d2a1fc37a9ea6d79c03e61b02aa151b6eb2bb9e3f4e12f30ca637ebc44de7ab8"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "uk-leaves-gold",
@@ -278,8 +271,7 @@
         "height": 810,
         "sha256": "7277b44c25bd76a1ec984f51123ec3b0c087989b9a667a309e557f472c05370e"
       },
-      "related": ["british-convertibility-1821"],
-      "tool": null
+      "related": ["british-convertibility-1821"]
     },
     {
       "id": "us-gold-reserve-act",
@@ -306,8 +298,7 @@
         "height": 810,
         "sha256": "51704f417051f82b01b9abee62b68937cff3a6ee4f32d7b5cf1d424dd5d32403"
       },
-      "related": ["bretton-woods", "gold-window-1971"],
-      "tool": null
+      "related": ["bretton-woods", "gold-window-1971"]
     },
     {
       "id": "bretton-woods",
@@ -361,8 +352,7 @@
         "height": 810,
         "sha256": "285261b62c99ec97407c640fad4d3169c70da7265f378ab34a3a7e8b52825b99"
       },
-      "related": ["gold-window-1971"],
-      "tool": null
+      "related": ["gold-window-1971"]
     },
     {
       "id": "gold-window-1971",
@@ -417,8 +407,7 @@
         "height": 810,
         "sha256": "2704c784b7fae6f32714d7c2eb47659d576d9f26ffe9fd0382a8ea07f8d47195"
       },
-      "related": ["gold-agreement-ends"],
-      "tool": null
+      "related": ["gold-agreement-ends"]
     },
     {
       "id": "gold-trust-shares",
@@ -445,8 +434,7 @@
         "height": 810,
         "sha256": "267f0e438830955d2bb87f7679ff66186652af27b39f50ef5060ebeffd9bc579"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "london-electronic-benchmark",
@@ -477,8 +465,7 @@
         "height": 810,
         "sha256": "66dd5fb5548a2d546dd27e2323aeec2d80d979b889e690f934a6790020401422"
       },
-      "related": ["shanghai-gold-benchmark"],
-      "tool": null
+      "related": ["shanghai-gold-benchmark"]
     },
     {
       "id": "india-gold-schemes",
@@ -505,8 +492,7 @@
         "height": 810,
         "sha256": "83b75358c68bf00fa39b495d09b00e728d518f10171aff4779ff6763d230b5e8"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "shanghai-gold-benchmark",
@@ -533,8 +519,7 @@
         "height": 810,
         "sha256": "9c17a12c3aa883f8fae93d44d2b0bc5fa201b414985062052cb7075db3838de0"
       },
-      "related": ["london-electronic-benchmark"],
-      "tool": null
+      "related": ["london-electronic-benchmark"]
     },
     {
       "id": "gold-agreement-ends",
@@ -557,8 +542,7 @@
         "height": 810,
         "sha256": "b06cc6a1351b4fd670927b0f50a21ee4dd7f696409eaad96a3e0ffbf4b05db2e"
       },
-      "related": ["central-bank-gold-agreement", "gold-reserves-report-2026"],
-      "tool": null
+      "related": ["central-bank-gold-agreement", "gold-reserves-report-2026"]
     },
     {
       "id": "zimbabwe-zig",
@@ -590,8 +574,7 @@
         "sha256": "8b9bf5317c074548f5055df044f8620aa24dd83cabcabed65daaa7b4c778d2ab"
       },
       "related": [],
-      "article": "monetary-reforms",
-      "tool": null
+      "article": "monetary-reforms"
     },
     {
       "id": "gold-in-things-2026",
@@ -618,8 +601,7 @@
         "height": 810,
         "sha256": "945a0556f338cb5ff16684b0832b51c20df96539f31b717b00e90eab5eb7480d"
       },
-      "related": [],
-      "tool": null
+      "related": []
     },
     {
       "id": "gold-reserves-report-2026",
@@ -642,8 +624,7 @@
         "height": 810,
         "sha256": "36bbce935dea263b796a6353a23917a43b9990bf6d8f077c408acc36ebe8809f"
       },
-      "related": [],
-      "tool": null
+      "related": []
     }
   ]
 }
