@@ -45,6 +45,7 @@ const STORY_TOPICS = {
   'germany-hyperinflation-1923': 'buying',
   'dollar-role-scenarios': 'buying',
   stablecoins: 'digital',
+  'phone-banking': 'payments',
 } as const satisfies Record<string, LibraryTopic>;
 
 export type LibraryStoryId = keyof typeof STORY_TOPICS;

@@ -729,4 +729,162 @@ describe('Learn story article', () => {
       '/learn/dollar-role-scenarios',
     ]);
   });
+
+  it('should tell the story of the bank in the phone in the approved order, nothing folded away', () => {
+    const page = show('phone-banking', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Everyday conversation',
+      'When the bank fit in your phone',
+      'A whole morning in a few minutes',
+      'Things that look alike',
+      'Another road to an account',
+      'What if the company fails?',
+      'Imagine two people who both see 100',
+      'The same number, two promises',
+      'not every balance is covered',
+      'Many countries have a deposit guarantee',
+      'Free to open, not always free to use',
+      'Here are two invented services',
+      'Cost of one month',
+      'not a recommendation',
+      'Neither is better for everyone',
+      'When something goes wrong',
+      'Questions behind the small screen',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(page.querySelector('img, details')).toBeNull();
+  });
+
+  it.each([
+    [
+      'en',
+      [
+        'The same number, two promises What stands behind 100',
+        'Two invented services Cost of one month, in units of money',
+      ],
+      [
+        ['Bank deposit', 'Balance at a payment company'],
+        ['Who owes you the money'],
+        ['The bank', 'The payment company'],
+        ['If it fails'],
+        [
+          'A deposit guarantee can pay, up to a limit',
+          'If it was kept apart, it can be paid back, perhaps later and not in full',
+        ],
+      ],
+      [
+        ['Service A', 'Service B'],
+        ['How it charges'],
+        ['2 for each withdrawal', '5 a month, four withdrawals included'],
+        ['No withdrawal'],
+        ['0', '5'],
+        ['Four withdrawals'],
+        ['8', '5'],
+      ],
+    ],
+    [
+      'pt-BR',
+      [
+        'O mesmo número, duas promessas O que há por trás de 100',
+        'Dois serviços inventados Custo de um mês, em unidades de dinheiro',
+      ],
+      [
+        ['Depósito bancário', 'Saldo em empresa de pagamentos'],
+        ['Quem deve o dinheiro a você'],
+        ['O banco', 'A empresa de pagamentos'],
+        ['Se quebrar'],
+        [
+          'Uma garantia de depósitos pode pagar, até um limite',
+          'Se estava separado, pode ser devolvido, talvez mais tarde e não por inteiro',
+        ],
+      ],
+      [
+        ['Serviço A', 'Serviço B'],
+        ['Como cobra'],
+        ['2 por saque', '5 por mês, quatro saques incluídos'],
+        ['Nenhum saque'],
+        ['0', '5'],
+        ['Quatro saques'],
+        ['8', '5'],
+      ],
+    ],
+    [
+      'es',
+      [
+        'El mismo número, dos promesas Qué hay detrás de 100',
+        'Dos servicios inventados Coste de un mes, en unidades de dinero',
+      ],
+      [
+        ['Depósito bancario', 'Saldo en una empresa de pagos'],
+        ['Quién te debe el dinero'],
+        ['El banco', 'La empresa de pagos'],
+        ['Si quiebra'],
+        [
+          'Una garantía de depósitos puede pagar, hasta un límite',
+          'Si estaba separado, puede devolverse, quizá más tarde y no completo',
+        ],
+      ],
+      [
+        ['Servicio A', 'Servicio B'],
+        ['Cómo cobra'],
+        ['2 por cada retirada', '5 al mes, cuatro retiradas incluidas'],
+        ['Ninguna retirada'],
+        ['0', '5'],
+        ['Cuatro retiradas'],
+        ['8', '5'],
+      ],
+    ],
+    [
+      'de',
+      [
+        'Dieselbe Zahl, zwei Versprechen Was hinter 100 steht',
+        'Zwei erfundene Dienste Kosten in einem Monat, in Geldeinheiten',
+      ],
+      [
+        ['Bankeinlage', 'Guthaben bei einem Zahlungsdienst'],
+        ['Wer dir das Geld schuldet'],
+        ['Die Bank', 'Der Zahlungsdienst'],
+        ['Bei einer Pleite'],
+        [
+          'Eine Einlagensicherung kann zahlen, bis zu einer Obergrenze',
+          'Wurde es getrennt gehalten, kann es zurückkommen, vielleicht später und nicht ganz',
+        ],
+      ],
+      [
+        ['Dienst A', 'Dienst B'],
+        ['So wird berechnet'],
+        ['2 je Abhebung', '5 im Monat, vier Abhebungen inklusive'],
+        ['Keine Abhebung'],
+        ['0', '5'],
+        ['Vier Abhebungen'],
+        ['8', '5'],
+      ],
+    ],
+  ] as [string, string[], string[][], string[][]][])(
+    'should show its two tables cell by cell, each named by its title, in %s',
+    (l, names, promises, services) => {
+      show('phone-banking', l);
+      const cells = (name: string) =>
+        [...screen.getByRole<HTMLTableElement>('table', { name }).rows].map((row) =>
+          [...row.cells].map((cell) => cell.textContent)
+        );
+      expect(screen.getAllByRole('table')).toHaveLength(2);
+      expect(cells(names[0])).toEqual(promises);
+      expect(cells(names[1])).toEqual(services);
+    }
+  );
+
+  it.each([
+    ['en', 'How money began to arrive in seconds', 'What are stablecoins?'],
+    ['pt-BR', 'Como o dinheiro passou a chegar em segundos', 'O que são stablecoins?'],
+    ['es', 'Cómo el dinero empezó a llegar en segundos', '¿Qué son las stablecoins?'],
+    ['de', 'Wie Geld lernte, in Sekunden anzukommen', 'Was sind Stablecoins?'],
+  ])('should lead from the bank in the phone to the stories it names in %s', (l, ...names) => {
+    show('phone-banking', l);
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(names.map(href)).toEqual(['/learn/payment-history', '/learn/stablecoins']);
+  });
 });

@@ -303,6 +303,48 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:stablecoins'],
   },
   {
+    en: 'fintech vs bank',
+    'pt-BR': 'banco digital ou fintech',
+    es: 'banco digital o fintech',
+    de: 'Fintech oder Bank',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'is my payment app balance insured',
+    'pt-BR': 'conta de pagamento tem FGC',
+    es: 'garantía de depósitos cuenta de pago',
+    de: 'Einlagensicherung Zahlungskonto',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'is my money safe in a bank app',
+    'pt-BR': 'meu dinheiro está seguro no aplicativo do banco',
+    es: 'está seguro mi dinero en la aplicación del banco',
+    de: 'ist mein Geld in der Banking-App sicher',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'difference between bank and fintech',
+    'pt-BR': 'diferença entre banco e fintech',
+    es: 'diferencia entre banco y fintech',
+    de: 'Unterschied zwischen Bank und Fintech',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'digital wallet',
+    'pt-BR': 'carteira digital',
+    es: 'billetera digital',
+    de: 'Direktbank',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'talks',
+    'pt-BR': 'bate-papos',
+    es: 'conversaciones',
+    de: 'Talk',
+    must: ['talk:money-objective', 'talk:putting-it-together'],
+  },
+  {
     en: 'what is USDT',
     'pt-BR': 'o que é USDT',
     es: 'qué es USDT',
@@ -322,13 +364,6 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     es: 'qué pasa si una stablecoin falla',
     de: 'was passiert, wenn ein Stablecoin scheitert',
     must: ['story:stablecoins'],
-  },
-  {
-    en: 'talks',
-    'pt-BR': 'bate-papos',
-    es: 'conversaciones',
-    de: 'Talk',
-    must: ['talk:money-objective', 'talk:putting-it-together'],
   },
 ];
 

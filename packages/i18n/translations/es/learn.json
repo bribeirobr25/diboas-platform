@@ -162,6 +162,11 @@
       "kicker": "Conversación cotidiana · 6 min de lectura",
       "title": "¿Qué son las stablecoins?",
       "body": "Un token que busca valer un dólar no es un dólar en el banco. Mira qué hay detrás, quién puede cambiarlo por dinero y qué puede salir mal."
+    },
+    "phone-banking": {
+      "kicker": "Conversación cotidiana · 6 min de lectura",
+      "title": "Cuando el banco empezó a caber en el móvil",
+      "body": "Dos aplicaciones pueden mostrar el mismo saldo y tener promesas distintas. Mira quién guarda el dinero, cuánto cuesta y qué pasa si la empresa quiebra."
     }
   }
 }

@@ -156,6 +156,7 @@ describe('what each entry says of itself', () => {
       'germany-hyperinflation-1923: buying',
       'dollar-role-scenarios: buying',
       'stablecoins: digital',
+      'phone-banking: payments',
       'money-jobs: planning',
       'compound-interest: debt',
       'retirement: saving',

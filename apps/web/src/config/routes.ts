@@ -42,6 +42,7 @@ export const ROUTES = {
   LEARN_GERMANY_1923: '/learn/germany-hyperinflation-1923',
   LEARN_DOLLAR_ROLE: '/learn/dollar-role-scenarios',
   LEARN_STABLECOINS: '/learn/stablecoins',
+  LEARN_PHONE_BANKING: '/learn/phone-banking',
 
   // Legal
   LEGAL: {

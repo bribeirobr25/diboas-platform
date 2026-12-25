@@ -640,5 +640,141 @@
       "shopify-help": "Shopify help page: payments in USDC (read in December 2026)",
       "visa-2025": "Visa: settlement in USDC in the United States (16 December 2025)"
     }
+  },
+  "phone-banking": {
+    "title": "When the bank fit in your phone",
+    "searchTitle": "Digital bank, fintech or payment app: the difference",
+    "description": "Two apps can show the same balance and stand for different promises. See who holds the money, what it costs and what happens if the company fails.",
+    "category": "Banking",
+    "format": "Everyday conversation · 6 min read",
+    "subtitle": "The screen has changed. What about the money behind it?",
+    "sections": {
+      "morning": {
+        "title": "A whole morning in a few minutes",
+        "body": [
+          "Imagine someone who used to leave work early to go to the bank. Today the same person may open an account, see that the salary has arrived and pay the electricity bill, all from the kitchen. What took a morning can take a few minutes. The money is not inside the phone. The screen shows records that are kept somewhere else.",
+          "Two apps can look almost the same and still stand for quite different things. Let's look behind the screen."
+        ]
+      },
+      "four-things": {
+        "title": "Things that look alike",
+        "body": [
+          "A bank's app is a door to a bank that already exists. In the strict sense, a digital bank is a bank too: it has a licence and takes deposits, but works online, without a network of branches. The balance of your account there is a bank deposit: money the bank owes you. At the end of 2024 the European Central Bank counted about 60 banks in the euro area that work only online. Seven of them belonged to traditional banks. [ecb-2025] The name alone does not tell you everything. In Brazil, a rule from 2025 limits who may call itself a bank, but an account in a group that includes a bank can still be a payment account. [bcb-names,bcb-payment]",
+          "Fintech is a word for companies that use technology to offer financial services in new ways. It describes how a company works, not which licence it has. Some arrange loans, some handle payments, some help you to keep track of your money. [bcb-fintechs]",
+          "Then there are accounts at payment companies and digital wallets. You can keep a balance there, receive money and pay, although the balance is often not a bank deposit of your own. [bcb-accounts,fca] Other apps hold no money at all. They only start a payment from an account you have elsewhere."
+        ]
+      },
+      "access": {
+        "title": "Another road to an account",
+        "body": [
+          "In March 2007 the phone company Safaricom started M-PESA in Kenya. People handed cash to a local shop and sent the value by mobile phone. The other person collected cash at another shop. No bank branch was needed. The shops were not a leftover from the past. They were what made it work. [wb-mpesa]",
+          "In 2024, 79% of adults in the world had an account at a bank or a similar institution, at a mobile money service, or both. In 2011 it was 51%. About 1.3 billion adults still had none. [findex-2025] Around 900 million of them had a mobile phone. [findex-phones] Having a phone is not the same as having an account.",
+          "For someone who lives far from a branch, a phone can save time and the bus fare. For someone without reliable internet, without an accepted identity document or with a screen they cannot read, it can be one more closed door. A lost phone or a network failure can block the way to the money, even though the balance is still recorded. That is why cash, the shop around the corner and a person who helps still matter."
+        ]
+      },
+      "protection": {
+        "title": "What if the company fails?",
+        "body": [
+          "Imagine two people who both see 100 on their phone. One has a bank deposit. The other has a balance at a payment company that is not a bank. The number is the same. The promise behind it is not.",
+          "Many countries have a deposit guarantee. If a bank fails, it pays customers back, up to a limit and under certain conditions. In the European Union it covers bank deposits that meet the conditions, not everything a banking app shows. [ec-deposits]",
+          "Payment companies often have a different duty: to keep their customers' money apart from their own, or to secure it in another way. In the United Kingdom this applies to authorised payment companies and to companies that issue electronic money, but not to small payment companies. If any of these companies fails, the British deposit guarantee does not pay. Where money was kept apart, customers should get most of it back, but it can take time and costs may be taken from it. [fca]",
+          "In Brazil the guarantee fund FGC covers bank deposits within its rules. It does not cover the balance in a payment account, but the law keeps that balance apart from the company's own assets. The same company can offer both. [bcb-accounts,bcb-payment]",
+          "In the United States an app can place its customers' money in an insured bank. Not every app does this. [cfpb-2023] Whether the insurance reaches the customer depends on conditions, for example on who owns the money and how the records are kept. [fdic-2024]",
+          "The insurance helps only if the bank fails. It does not help if the company behind the app fails. [cfpb-2023]",
+          "So it depends on the country, the company, the type of account and the terms. What you can ask for after fraud or a mistaken payment is a separate question."
+        ],
+        "heads": {
+          "1": "Banks in the European Union",
+          "2": "Payment companies in the United Kingdom",
+          "3": "Both kinds in Brazil",
+          "4": "Apps in the United States",
+          "6": "What it depends on"
+        }
+      },
+      "fees": {
+        "title": "Free to open, not always free to use",
+        "body": [
+          "An account that costs nothing to open can still cost something to use: getting cash, replacing a card, sending money faster, exchanging currencies or borrowing. Some services are paid by the shops or charge for extra features. [cfpb-2023,cfpb-fees] Here are two invented services.",
+          "Neither is better for everyone. With four withdrawals the second one costs less. With none, the first one does. Other fees, taxes and exchange rates are left out."
+        ]
+      },
+      "when-things-go-wrong": {
+        "title": "When something goes wrong",
+        "body": [
+          "Imagine a message: your account is blocked, please send the code you have just received. The logo looks right. But a logo does not prove who is writing. The FTC, the consumer protection agency of the United States, describes how fraudsters ask for payments and for such codes. It says to keep a code to yourself if you did not make the contact, and to check the recipient before sending money. [ftc-scams,ftc-codes]",
+          "Anyone who doubts a message can reach the company in a way they already know, for example with the number on their card. Fraud can be reported there too. Nobody can promise that the money will come back."
+        ]
+      }
+    },
+    "figures": {
+      "two-promises": {
+        "title": "The same number, two promises",
+        "columns": {
+          "what": "What stands behind 100",
+          "a": "Bank deposit",
+          "b": "Balance at a payment company"
+        },
+        "rows": [
+          {
+            "what": "Who owes you the money",
+            "a": "The bank",
+            "b": "The payment company"
+          },
+          {
+            "what": "If it fails",
+            "a": "A deposit guarantee can pay, up to a limit",
+            "b": "If it was kept apart, it can be paid back, perhaps later and not in full"
+          }
+        ],
+        "caption": "Simplified. The rules differ from country to country, and not every balance is covered."
+      },
+      "two-services": {
+        "title": "Two invented services",
+        "columns": {
+          "what": "Cost of one month, in units of money",
+          "a": "Service A",
+          "b": "Service B"
+        },
+        "rows": [
+          {
+            "what": "How it charges",
+            "a": "2 for each withdrawal",
+            "b": "5 a month, four withdrawals included"
+          },
+          {
+            "what": "No withdrawal",
+            "a": "0",
+            "b": "5"
+          },
+          {
+            "what": "Four withdrawals",
+            "a": "8",
+            "b": "5"
+          }
+        ],
+        "caption": "Invented numbers. They are not usual fees and not a recommendation."
+      }
+    },
+    "nextStep": {
+      "title": "Questions behind the small screen",
+      "body": "Which company is behind the app, and where can its licence be checked? Is the balance a bank deposit, money at a payment company or money kept somewhere else? What happens if the company fails? What does an ordinary month cost? And if the phone is lost, how do you get back in, and is there a person to talk to? These questions help you to understand a service. They do not tell you which one to choose. Keep exploring: <payments>How money began to arrive in seconds</payments>, <stablecoins>What are stablecoins?</stablecoins>"
+    },
+    "sources": {
+      "ecb-2025": "European Central Bank: digital banks and their business models (May 2025)",
+      "bcb-names": "Brazil, official gazette: rule on the names of financial institutions (28 November 2025)",
+      "bcb-payment": "Central Bank of Brazil: questions about payment accounts",
+      "bcb-fintechs": "Central Bank of Brazil: what fintechs are",
+      "bcb-accounts": "Central Bank of Brazil: bank accounts and prepaid payment accounts",
+      "fca": "FCA, the UK financial regulator: using payment service providers",
+      "wb-mpesa": "M-PESA in Kenya, by two authors of the Gates Foundation (World Bank archive, 2010)",
+      "findex-2025": "World Bank: Global Findex 2025, accounts and digital technology",
+      "findex-phones": "World Bank: Global Findex 2025, mobile phones and saving (16 July 2025)",
+      "ec-deposits": "European Commission: deposit guarantee schemes",
+      "cfpb-2023": "CFPB, the US consumer finance agency: deposit insurance and payment apps (2023)",
+      "fdic-2024": "FDIC, the US deposit insurer: when insurance passes through to the customer (2024)",
+      "cfpb-fees": "CFPB, the US consumer finance agency: fees of prepaid cards (2024)",
+      "ftc-scams": "FTC, the US consumer protection agency: scams with payment apps",
+      "ftc-codes": "FTC, the US consumer protection agency: verification codes"
+    }
   }
 }

@@ -40,6 +40,8 @@
         "http://localhost:3000/de/learn/dollar-role-scenarios",
         "http://localhost:3000/en/learn/stablecoins",
         "http://localhost:3000/de/learn/stablecoins",
+        "http://localhost:3000/en/learn/phone-banking",
+        "http://localhost:3000/de/learn/phone-banking",
         "http://localhost:3000/en/about",
         "http://localhost:3000/en/help",
         "http://localhost:3000/en/market",

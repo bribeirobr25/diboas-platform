@@ -7,6 +7,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { STORIES, type StoryId } from '../registry';
+import { phoneBanking } from './meaning/phoneBanking';
 import { stablecoins } from './meaning/stablecoins';
 import { SAFE, type Meaning } from './meaning/types';
 
@@ -21,6 +22,7 @@ const EARLIER = [
 ];
 const MEANING: Partial<Record<StoryId, Meaning>> = {
   stablecoins,
+  'phone-banking': phoneBanking,
 };
 
 const read = (locale: string, id: string) =>

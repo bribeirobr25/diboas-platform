@@ -432,6 +432,104 @@ export const STORIES = {
       },
     ],
   },
+  'phone-banking': {
+    id: 'phone-banking',
+    path: ROUTES.LEARN_PHONE_BANKING,
+    messages: 'stories.phone-banking',
+    ogType: 'learn-phone-banking',
+    blocks: [
+      { kind: 'section', id: 'morning' },
+      { kind: 'section', id: 'four-things' },
+      { kind: 'section', id: 'access' },
+      {
+        kind: 'section',
+        id: 'protection',
+        heads: [1, 2, 3, 4, 6],
+        figure: { id: 'two-promises', after: 0 },
+      },
+      { kind: 'section', id: 'fees', figure: { id: 'two-services', after: 0 } },
+      { kind: 'section', id: 'when-things-go-wrong' },
+      { kind: 'nextStep' },
+    ],
+    links: { payments: ROUTES.LEARN_PAYMENT_HISTORY, stablecoins: ROUTES.LEARN_STABLECOINS },
+    sources: [
+      {
+        id: 'ecb-2025',
+        url: 'https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2025/html/ecb.fsrbox202505_04~17b39a3c1a.en.html',
+        language: 'en',
+      },
+      {
+        id: 'bcb-names',
+        url: 'https://www.in.gov.br/web/dou/-/resolucao-conjunta-n-17-de-28-de-novembro-de-2025-672011317',
+        language: 'pt',
+      },
+      {
+        id: 'bcb-payment',
+        url: 'https://www.bcb.gov.br/meubc/faqs/s/contas-de-pagamento',
+        language: 'pt',
+      },
+      {
+        id: 'bcb-fintechs',
+        url: 'https://www.bcb.gov.br/estabilidadefinanceira/fintechs',
+        language: 'pt',
+      },
+      {
+        id: 'bcb-accounts',
+        url: 'https://www.bcb.gov.br/meubc/faqs/p/qual-e-a-diferenca-entre-conta-bancaria-e-conta-de-pagamento-pre-paga',
+        language: 'pt',
+      },
+      {
+        id: 'fca',
+        url: 'https://www.fca.org.uk/consumers/using-payment-service-providers',
+        language: 'en',
+      },
+      {
+        id: 'wb-mpesa',
+        url: 'https://documents1.worldbank.org/curated/en/638851468048259219/pdf/543380WP0M1PES1BOX0349405B01PUBLIC1.pdf',
+        language: 'en',
+      },
+      {
+        id: 'findex-2025',
+        url: 'https://blogs.worldbank.org/en/allaboutfinance/digital-technology-is-unlocking-financial-inclusion',
+        language: 'en',
+      },
+      {
+        id: 'findex-phones',
+        url: 'https://www.worldbank.org/en/news/press-release/2025/07/16/mobile-phone-technology-powers-saving-surge-in-developing-economies',
+        language: 'en',
+      },
+      {
+        id: 'ec-deposits',
+        url: 'https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en',
+        language: 'en',
+      },
+      {
+        id: 'cfpb-2023',
+        url: 'https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-analysis-of-deposit-insurance-coverage-on-funds-stored-through-payment-apps/full-report/',
+        language: 'en',
+      },
+      {
+        id: 'fdic-2024',
+        url: 'https://www.fdic.gov/system/files/2024-05/pass-through.pdf',
+        language: 'en',
+      },
+      {
+        id: 'cfpb-fees',
+        url: 'https://www.consumerfinance.gov/ask-cfpb/what-types-of-fees-do-prepaid-cards-typically-charge-en-2053/',
+        language: 'en',
+      },
+      {
+        id: 'ftc-scams',
+        url: 'https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one',
+        language: 'en',
+      },
+      {
+        id: 'ftc-codes',
+        url: 'https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts',
+        language: 'en',
+      },
+    ],
+  },
 } as const satisfies Record<string, Story>;
 
 export type StoryId = keyof typeof STORIES;
