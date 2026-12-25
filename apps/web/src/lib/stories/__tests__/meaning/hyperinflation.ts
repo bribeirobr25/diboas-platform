@@ -73,10 +73,10 @@ export const hyperinflation: Meaning = {
       'keine Rangliste',
     ],
     'nextStep.body': [
-      'Neither is a prediction or financial recommendation',
+      'This is not a prediction or financial recommendation',
       'Nada disso é previsão nem recomendação financeira',
       'Nada de esto es una predicción ni una recomendación financiera',
-      'Beides ist weder eine Vorhersage noch eine Finanzempfehlung',
+      'Das ist weder eine Vorhersage noch eine Finanzempfehlung',
     ],
   },
   never: [

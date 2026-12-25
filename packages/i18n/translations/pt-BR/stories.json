@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Quer entender isso com um exemplo?",
-      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira. Você também pode ler <germany>Quando a compra de amanhã sai mais cara</germany>, sobre o dia a dia na Alemanha de 1923. <hyperinflation>Quando os preços sobem rápido demais</hyperinflation> conta como os preços dispararam no Zimbábue antes disso, ao lado da Alemanha e da Hungria."
+      "body": "A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira. Você também pode ler <germany>Quando a compra de amanhã sai mais cara</germany>, sobre o dia a dia na Alemanha de 1923. <hyperinflation>Quando os preços sobem rápido demais</hyperinflation> conta como os preços dispararam no Zimbábue antes disso, ao lado da Alemanha e da Hungria."
     },
     "details": {
       "title": "O que é uma mudança nas regras do dinheiro?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Continue explorando",
-      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira. Você também pode ler <reforms>Quando os países mudam o dinheiro</reforms>, três histórias reais do Brasil, da Argentina e do Zimbábue. A comparação com a Hungria e o Zimbábue está em <hyperinflation>Quando os preços sobem rápido demais</hyperinflation>."
+      "body": "A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Nada disso é previsão nem recomendação financeira. Você também pode ler <reforms>Quando os países mudam o dinheiro</reforms>, três histórias reais do Brasil, da Argentina e do Zimbábue. A comparação com a Hungria e o Zimbábue está em <hyperinflation>Quando os preços sobem rápido demais</hyperinflation>."
     },
     "sources": {
       "war": "Banco central da Alemanha (Bundesbank): inflação, lições da história",
@@ -782,7 +782,7 @@
     "searchTitle": "O que é hiperinflação? Hungria, Zimbábue e Alemanha",
     "description": "O que acontece quando os preços disparam e o salário fica para trás? Três histórias reais: como as pessoas viveram e como tudo acabou. Sem previsões.",
     "category": "O dinheiro e o que ele pode comprar",
-    "format": "História · 6 min de leitura",
+    "format": "História · 5 min de leitura",
     "subtitle": "Alemanha, Hungria e Zimbábue: três momentos em que o dinheiro deixou de cumprir o seu papel, e o que as pessoas fizeram.",
     "sections": {
       "opening": {
@@ -884,7 +884,7 @@
     },
     "nextStep": {
       "title": "Continue explorando",
-      "body": "Duas histórias vão mais longe: <germany>Quando a compra de amanhã sai mais cara</germany> e <reforms>Quando os países mudam o dinheiro</reforms>. A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira."
+      "body": "Duas histórias vão mais longe: <germany>Quando a compra de amanhã sai mais cara</germany> e <reforms>Quando os países mudam o dinheiro</reforms>. A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Nada disso é previsão nem recomendação financeira."
     },
     "sources": {
       "definition": "FMI: hiperinflações e inflações altas modernas (2002)",

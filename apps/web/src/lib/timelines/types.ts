@@ -44,7 +44,7 @@ export interface TimelineEvent {
   related: string[];
   /** A Learn article that tells more; `TimelineStoryDialog` knows its address and title. */
   article?: TimelineArticle;
-  /** A Money Tool that belongs to it; `TimelineStoryDialog` knows its address. */
+  /** A Money Tool that belongs to it; it opens inside the story (`TIMELINE_PANELS`). */
   tool?: TimelineTool;
 }
 

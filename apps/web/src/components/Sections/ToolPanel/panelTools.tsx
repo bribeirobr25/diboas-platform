@@ -1,6 +1,9 @@
 import type { ComponentType } from 'react';
+import { useTranslation } from '@diboas/i18n/client';
 import type { SupportedLocale } from '@diboas/i18n/config';
+import { INFLATION_IMPACT_DEFAULTS } from '@/lib/tools/constants';
 import { compoundToolSettings, type PanelTool } from '@/lib/tools/panels';
+import styles from './ToolPanel.module.css';
 
 export interface PanelToolProps {
   locale: SupportedLocale;
@@ -49,6 +52,25 @@ export const PANEL_TOOLS: Readonly<Record<PanelTool, LoadPanelTool>> = {
     (
       await import('@/components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationContextual')
     ).CurrencyDepreciationContextual,
+  'inflation-impact': async () => {
+    const { InflationImpactCalculator } =
+      await import('@/components/Sections/InflationImpactCalculator');
+    return function InflationImpactPanel() {
+      const intl = useTranslation();
+      return (
+        <>
+          {/* It starts with the country of the page's language, which is not always the reader's. */}
+          <p className={styles.note}>
+            {intl.formatMessage({ id: 'tools-shared.contextual.followsChoice' })}
+          </p>
+          <InflationImpactCalculator
+            presentation="contextual"
+            initialYears={INFLATION_IMPACT_DEFAULTS.years}
+          />
+        </>
+      );
+    };
+  },
   'asset-history': async () =>
     (await import('@/components/Sections/AssetHistoryCalculator/AssetHistoryContextual'))
       .AssetHistoryContextual,

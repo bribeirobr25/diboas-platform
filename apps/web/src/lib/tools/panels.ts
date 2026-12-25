@@ -17,11 +17,15 @@ export type PanelTool =
   | 'money-jobs'
   | 'budget-example'
   | 'currency-depreciation'
+  | 'inflation-impact'
   | 'asset-history';
+
+/** The year of a history story, or the several cases it tells. */
+export type NotCalculated = number | 'cases';
 
 interface Panel {
   /** The tool page behind it. */
-  href: `/tools/${CompoundToolKey | 'money-jobs' | 'currency-depreciation' | 'asset-history'}`;
+  href: `/tools/${CompoundToolKey | 'money-jobs' | 'currency-depreciation' | 'inflation-impact' | 'asset-history'}`;
   /** The texts and text blocks its words come from: only these go to the browser. */
   texts: readonly string[];
   /** The calculator reads rates: its page brings them along. */
@@ -83,17 +87,33 @@ const CURRENCY_TEXTS = [
     'output.depSourcePeg',
   ].map((key) => `tools-currency-depreciation.${key}`),
 ];
+const INFLATION_TEXTS = [
+  ...PANEL_TEXTS,
+  'tools-shared.inputs.amountInvalid',
+  ...['followsChoice', 'recentData', 'recentDataCases'].map(
+    (key) => `tools-shared.contextual.${key}`
+  ),
+  ...[
+    'contextual',
+    'inputs.amountLabel',
+    'inputs.yearsLabel',
+    'inputs.countryLabel',
+    'inputs.countryHelp',
+    'inputs.countryOptions',
+  ].map((key) => `tools-inflation-impact.${key}`),
+];
 const ASSET_HISTORY_TEXTS = [
   ...PANEL_TEXTS,
   'tools-shared.inputs.amountInvalid',
   'tools-shared.confidence',
   'tools-shared.contextual.compound.costNote',
+  // In full: Inflation Impact has an unread text of the same short name.
+  'tools-asset-history.output.uncertaintyLow',
   ...[
     'contextual',
     'inputs',
     'output.startMonth',
     'output.uncertaintyMedium',
-    'output.uncertaintyLow',
     'output.uncertaintyMediumOnce',
     'output.uncertaintyLowOnce',
     'resultMoment.eyebrow',
@@ -123,6 +143,11 @@ export const PANELS: Readonly<Record<PanelTool, Panel>> = {
   'currency-depreciation': {
     href: '/tools/currency-depreciation',
     texts: CURRENCY_TEXTS,
+    needsMarketData: true,
+  },
+  'inflation-impact': {
+    href: '/tools/inflation-impact',
+    texts: INFLATION_TEXTS,
     needsMarketData: true,
   },
   // Its prices are fetched when it opens: no page carries them along.

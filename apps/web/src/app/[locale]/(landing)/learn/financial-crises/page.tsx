@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
 import { FinancialCrisesPage } from '@/components/Pages/FinancialCrises';
 import { TimelineRoute } from '@/components/Pages/StoryTimeline/TimelineRoute';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import { generateTimelineMetadata } from '@/lib/timelines/metadata';
 import type { LocalePageProps } from '@/types/page';
 
@@ -22,7 +23,7 @@ export default async function FinancialCrisesRoute({ params }: LocalePageProps) 
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   return (
-    <TimelineRoute locale={locale as SupportedLocale} namespace="financial-crises">
+    <TimelineRoute locale={locale as SupportedLocale} timeline={crisesTimeline}>
       <FinancialCrisesPage />
     </TimelineRoute>
   );

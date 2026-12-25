@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Want to explore this with an example?",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation. You can also read <germany>When tomorrow's groceries cost more</germany>, about daily life in Germany in 1923. <hyperinflation>When prices rise too fast</hyperinflation> tells how Zimbabwe's prices ran away before that, beside Germany and Hungary."
+      "body": "The inflation impact calculator uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation. You can also read <germany>When tomorrow's groceries cost more</germany>, about daily life in Germany in 1923. <hyperinflation>When prices rise too fast</hyperinflation> tells how Zimbabwe's prices ran away before that, beside Germany and Hungary."
     },
     "details": {
       "title": "What is a financial reset?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Keep exploring",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation. You can also read <reforms>When countries change their money</reforms>, three true stories from Brazil, Argentina and Zimbabwe. The comparison with Hungary and Zimbabwe is in <hyperinflation>When prices rise too fast</hyperinflation>."
+      "body": "The inflation impact calculator uses published inflation rates to show how rising prices change what an amount you choose can buy. This is not a prediction or financial recommendation. You can also read <reforms>When countries change their money</reforms>, three true stories from Brazil, Argentina and Zimbabwe. The comparison with Hungary and Zimbabwe is in <hyperinflation>When prices rise too fast</hyperinflation>."
     },
     "sources": {
       "war": "Germany's central bank (Bundesbank): inflation, lessons from history",
@@ -782,7 +782,7 @@
     "searchTitle": "Hyperinflation explained: Germany, Hungary and Zimbabwe",
     "description": "What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions.",
     "category": "Money and purchasing power",
-    "format": "Story · 6 min read",
+    "format": "Story · 5 min read",
     "subtitle": "Germany, Hungary and Zimbabwe: three times when money stopped doing its job, and what people did then.",
     "sections": {
       "opening": {
@@ -884,7 +884,7 @@
     },
     "nextStep": {
       "title": "Keep exploring",
-      "body": "Two stories go further: <germany>When tomorrow's groceries cost more</germany> and <reforms>When countries change their money</reforms>. The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation."
+      "body": "Two stories go further: <germany>When tomorrow's groceries cost more</germany> and <reforms>When countries change their money</reforms>. The inflation impact calculator uses published inflation rates to show how rising prices change what an amount you choose can buy. This is not a prediction or financial recommendation."
     },
     "sources": {
       "definition": "IMF: modern hyper- and high inflations (2002)",

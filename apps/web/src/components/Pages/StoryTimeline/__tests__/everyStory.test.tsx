@@ -24,23 +24,29 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 
 import { FinancialCrisesPage } from '../../FinancialCrises/FinancialCrisesPage';
 import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
+import { TimelineRoute } from '../TimelineRoute';
 import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
 
-/** `panel`: the calculator inside its stories, whose words the page brings along; none for a timeline without one. */
+/** By hand, `panels`: the calculators inside its stories, whose words the page brings along. */
 const TIMELINES: {
   namespace: string;
   timeline: typeof goldTimeline;
   Page: ComponentType;
-  panel?: PanelTool;
+  panels: PanelTool[];
 }[] = [
-  { namespace: 'financial-crises', timeline: crisesTimeline, Page: FinancialCrisesPage },
+  {
+    namespace: 'financial-crises',
+    timeline: crisesTimeline,
+    Page: FinancialCrisesPage,
+    panels: [],
+  },
   {
     namespace: 'gold-history',
     timeline: goldTimeline,
     Page: GoldHistoryPage,
-    panel: 'currency-depreciation',
+    panels: ['inflation-impact', 'currency-depreciation'],
   },
-  { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage },
+  { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage, panels: [] },
 ];
 /** By hand: the address and the title a reader must be given. */
 const ARTICLES = {
@@ -100,12 +106,26 @@ it('should know every timeline there is', () => {
   ).toEqual(TIMELINES.map((t) => t.namespace));
 });
 
-describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panel }) => {
+describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) => {
+  it('should send exactly the words of the calculators in its stories, in every language', async () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      const { props } = await TimelineRoute({ locale, timeline, children: null });
+      const sent = Object.keys(props.pageMessages).filter((id) => id.startsWith('tools-'));
+      const needed = await Promise.all(panels.map((panel) => loadPanelMessages(locale, panel)));
+      expect(sent.sort(), locale).toEqual(Object.keys(Object.assign({}, ...needed)).sort());
+    }
+  });
+
   it.each(SUPPORTED_LOCALES)(
     `should render every story of ${namespace} and its ways on without a broken message in %s`,
     async (locale) => {
       const m = messages(namespace, locale);
-      const words = panel ? await loadPanelMessages(locale as SupportedLocale, panel) : {};
+      const words = Object.assign(
+        {},
+        ...(await Promise.all(
+          panels.map((panel) => loadPanelMessages(locale as SupportedLocale, panel))
+        ))
+      );
       for (const e of timeline.events) {
         open(namespace, `#story-${e.id}`);
         renderPage(Page, locale, { ...m, ...words });

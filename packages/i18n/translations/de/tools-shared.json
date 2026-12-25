@@ -112,6 +112,7 @@
       "money-jobs": "Ausprobieren: Geld mit Aufgabe",
       "budget-example": "Ein Haushaltsbeispiel ausprobieren",
       "currency-depreciation": "Ausprobieren: Währungs-Wertverlust",
+      "inflation-impact": "Ausprobieren: Inflations-Impact",
       "asset-history": "Ausprobieren: Vermögensverlauf"
     },
     "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
@@ -138,6 +139,7 @@
       "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"
     },
     "followsChoice": "Die Berechnung richtet sich nach dem im Rechner ausgewählten Land oder der Währung, nicht automatisch nach deinem Wohnort.",
-    "recentData": "Dieser Rechner nutzt aktuelle Daten. Er berechnet nicht das Jahr {year}."
+    "recentData": "Dieser Rechner nutzt aktuelle Daten. Er berechnet nicht das Jahr {year}.",
+    "recentDataCases": "Dieser Rechner nutzt aktuelle Daten. Die Fälle aus dieser Geschichte berechnet er nicht."
   }
 }

@@ -262,7 +262,7 @@ const openPanel = async (tool: Tool, l: SupportedLocale) => {
   withTexts(
     l,
     texts[`${tool} ${l}`],
-    <ToolPanel tool={tool} storyYear={tool === 'currency-depreciation' ? 1944 : undefined} />
+    <ToolPanel tool={tool} notCalculated={tool === 'currency-depreciation' ? 1944 : undefined} />
   );
   fireEvent.click(screen.getByRole('button', { name: OPEN[tool][l] }));
   const region = await screen.findByRole('region', { name: OPEN[tool][l] });

@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Möchtest du es an einem Beispiel ausprobieren?",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923. <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation> erzählt, wie in Simbabwe zuvor die Preise davonliefen, neben Deutschland und Ungarn."
+      "body": "Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923. <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation> erzählt, wie in Simbabwe zuvor die Preise davonliefen, neben Deutschland und Ungarn."
     },
     "details": {
       "title": "Was heißt es, wenn sich Geldregeln ändern?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Weiter entdecken",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe. Den Vergleich mit Ungarn und Simbabwe findest du in <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation>."
+      "body": "Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Das ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe. Den Vergleich mit Ungarn und Simbabwe findest du in <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation>."
     },
     "sources": {
       "war": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
@@ -782,7 +782,7 @@
     "searchTitle": "Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland",
     "description": "Was passiert, wenn die Preise den Löhnen davonlaufen? Drei wahre Geschichten: wie die Menschen damit lebten und wie es endete. Ohne Prognosen.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Geschichte · 6 Min. Lesezeit",
+    "format": "Geschichte · 5 Min. Lesezeit",
     "subtitle": "Deutschland, Ungarn und Simbabwe: dreimal erfüllte Geld seine Aufgabe nicht mehr. Was taten die Menschen?",
     "sections": {
       "opening": {
@@ -884,7 +884,7 @@
     },
     "nextStep": {
       "title": "Weiter entdecken",
-      "body": "Zwei Geschichten erzählen mehr: <germany>Wenn der Einkauf morgen mehr kostet</germany> und <reforms>Wenn Länder ihr Geld verändern</reforms>. Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
+      "body": "Zwei Geschichten erzählen mehr: <germany>Wenn der Einkauf morgen mehr kostet</germany> und <reforms>Wenn Länder ihr Geld verändern</reforms>. Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Das ist weder eine Vorhersage noch eine Finanzempfehlung."
     },
     "sources": {
       "definition": "IWF: moderne Hyper- und Hochinflationen (2002)",

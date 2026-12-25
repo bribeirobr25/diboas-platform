@@ -57,6 +57,11 @@
   margin-top: var(--spacing-md);
 }
 
+/* The place for messages stays for screen readers; empty, it takes no second gap. */
+.region > :empty {
+  margin-top: calc(-1 * var(--spacing-md));
+}
+
 /* The calculator is about a screen high: what stands below it moves away at the click, not under a finger later. */
 .loading {
   min-height: 100vh;
