@@ -304,7 +304,8 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - **A merge to the website is a release of Practice.** A text or a component moved on the website must be packed in the same pull
     request (`TEXTS` in `build.mjs`); a missing text empties the open calculator. The test leaves every field, so that messages count too.
   - **Money Jobs has `isShort` there, off everywhere else.** Without its bar (19 to 34% of an income beside "10% is a suggestion" reads as
-    advice) and without an emergency fund card that would say 0. Two sentences differ from the website (`OWN_TEXTS` in `build.mjs`).
+    advice) and without an emergency fund card that would say 0. Its labels and the sentence on the emergency fund differ from the
+    website (`OWN_TEXTS` in `build.mjs`): that part comes out of the amount left, not on top of it.
   - The calculator lives in a shadow root and writes nothing: no goal, no plan, no credits, no storage.
   - Opening and closing move the page, so for 0.35 s, and for the later clicks of a multiple click, a click does nothing (`hold23`).
     Without it, a double click on "Close calculator" pressed "Save fund".

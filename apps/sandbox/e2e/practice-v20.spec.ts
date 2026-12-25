@@ -318,7 +318,7 @@ test('Money Jobs opens in the form of a new 10% rule and leaves the rule as it w
   await expect(panel.locator('input')).toHaveCount(4);
   await panel.getByRole('textbox').nth(0).fill('2.000');
   await panel.getByRole('textbox').nth(1).fill('1.300');
-  await expect(panel).toContainText('Sobra depois dos essenciais');
+  await expect(panel).toContainText('Sobra após as despesas essenciais');
   await expect(panel).toContainText('R$ 700');
   // Only a finger's width for the slider, and a line that is heard but not seen.
   expect((await panel.getByRole('slider').boundingBox())!.height).toBeGreaterThanOrEqual(44);

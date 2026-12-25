@@ -141,20 +141,49 @@ describe('the packed calculators', () => {
 
   /** Beside a 10% rule another share of the income, or "working money", would read as advice (plan P33). */
   it.each([
-    ['en', 'Left after essentials', 'Estimated for this example'],
-    ['pt-BR', 'Sobra depois dos essenciais', 'Estimado para este exemplo'],
-    ['es', 'Queda tras lo esencial', 'Estimado para este ejemplo'],
-    ['de', 'Rest nach dem Essenziellen', 'Für dieses Beispiel geschätzt'],
+    [
+      'en',
+      'Left after essential expenses',
+      'Estimated for this example',
+      'Essential expenses',
+      'Monthly essential expenses',
+      'Comes out of the amount left, not on top of it',
+    ],
+    [
+      'pt-BR',
+      'Sobra após as despesas essenciais',
+      'Estimado para este exemplo',
+      'Despesas essenciais',
+      'Despesas essenciais do mês',
+      'Sai do valor que sobra, não é um valor a mais',
+    ],
+    [
+      'es',
+      'Lo que queda tras los gastos esenciales',
+      'Estimado para este ejemplo',
+      'Gastos esenciales',
+      'Gastos esenciales del mes',
+      'Sale del importe que queda, no se suma a él',
+    ],
+    [
+      'de',
+      'Übrig nach den notwendigen Ausgaben',
+      'Für dieses Beispiel geschätzt',
+      'Notwendige Ausgaben',
+      'Notwendige Ausgaben im Monat',
+      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu',
+    ],
   ])(
     'should show Money Jobs in %s without its bar and in the words of Practice',
     async (l, ...words) => {
       const page = await show('money-jobs', l);
       await page.type('2000', '1000', '0');
       const file = json(`packages/i18n/translations/${l}/tools-money-jobs.json`);
-      const fund = file.contextual.emergencyFund.split('.')[0];
-      for (const word of [...words, fund]) expect(page.text()).toContain(word);
+      const fund = words[4];
+      for (const word of words) expect(page.text()).toContain(word);
       for (const gone of [
         file.jobs.working.label,
+        file.contextual.emergencyFund.split('.')[0],
         file.inputs.essentialsHelp,
         file.band.explainer,
         file.contextual.modelled,

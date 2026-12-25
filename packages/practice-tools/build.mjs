@@ -34,25 +34,42 @@ const TEXTS = {
 };
 /**
  * Said differently in Practice. "Working money" reads as "invest it" beside a catalogue of products, and the example
- * follows the language, not the country of the person.
+ * follows the language, not the country of the person; and the part for
+ * the emergency fund comes out of the amount left. Approved by hand: change them only with a new yes.
  */
 const OWN_TEXTS = {
   en: {
-    'tools-money-jobs.jobs.working.label': 'Left after essentials',
+    'tools-money-jobs.inputs.essentialsLabel': 'Monthly essential expenses',
+    'tools-money-jobs.jobs.essentials.label': 'Essential expenses',
+    'tools-money-jobs.jobs.working.label': 'Left after essential expenses',
     'tools-money-jobs.inputs.essentialsHelp': 'Estimated for this example. Adjust to your reality.',
+    'tools-money-jobs.contextual.emergencyFund':
+      'Comes out of the amount left, not on top of it. In this example it goes to an emergency fund first. Example target: {target}. Already there: {current}.',
   },
   'pt-BR': {
-    'tools-money-jobs.jobs.working.label': 'Sobra depois dos essenciais',
+    'tools-money-jobs.inputs.essentialsLabel': 'Despesas essenciais do mês',
+    'tools-money-jobs.jobs.essentials.label': 'Despesas essenciais',
+    'tools-money-jobs.jobs.working.label': 'Sobra após as despesas essenciais',
     'tools-money-jobs.inputs.essentialsHelp': 'Estimado para este exemplo. Ajuste à sua realidade.',
+    'tools-money-jobs.contextual.emergencyFund':
+      'Sai do valor que sobra, não é um valor a mais. Neste exemplo, vai primeiro para uma reserva de emergência. Meta do exemplo: {target}. Já guardado: {current}.',
   },
   es: {
-    'tools-money-jobs.jobs.working.label': 'Queda tras lo esencial',
+    'tools-money-jobs.inputs.essentialsLabel': 'Gastos esenciales del mes',
+    'tools-money-jobs.jobs.essentials.label': 'Gastos esenciales',
+    'tools-money-jobs.jobs.working.label': 'Lo que queda tras los gastos esenciales',
     'tools-money-jobs.inputs.essentialsHelp': 'Estimado para este ejemplo. Ajústalo a tu realidad.',
+    'tools-money-jobs.contextual.emergencyFund':
+      'Sale del importe que queda, no se suma a él. En este ejemplo, va primero a un fondo de emergencia. Objetivo del ejemplo: {target}. Ya ahorrado: {current}.',
   },
   de: {
-    'tools-money-jobs.jobs.working.label': 'Rest nach dem Essenziellen',
+    'tools-money-jobs.inputs.essentialsLabel': 'Notwendige Ausgaben im Monat',
+    'tools-money-jobs.jobs.essentials.label': 'Notwendige Ausgaben',
+    'tools-money-jobs.jobs.working.label': 'Übrig nach den notwendigen Ausgaben',
     'tools-money-jobs.inputs.essentialsHelp':
       'Für dieses Beispiel geschätzt. Passe es an deine Realität an.',
+    'tools-money-jobs.contextual.emergencyFund':
+      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu. In diesem Beispiel geht er zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.',
   },
 };
 const STAND_INS = new Set([
