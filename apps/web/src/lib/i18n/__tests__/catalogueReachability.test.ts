@@ -79,6 +79,7 @@ const FAMILIES: ReadonlyArray<{ family: RegExp; files: readonly string[] }> = [
       'apps/web/src/components/Pages/StoryTimeline/StoryTimeline.tsx',
       'apps/web/src/components/Pages/StoryTimeline/TimelineStoryDialog.tsx',
       'apps/web/src/components/Pages/StoryTimeline/useTimelineText.ts',
+      'apps/web/src/lib/timelines/metadata.ts',
     ],
   },
   {

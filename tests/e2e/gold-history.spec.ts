@@ -3,82 +3,29 @@
  * between stories, the archive, focus, narrow phones, and per language the page weight and accessibility with each
  * dialog open. The unit tests cover every story's texts; this covers what only a browser can show.
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import {
+  catalogue,
+  checkEveryLanguage,
+  label,
+  LOCALES,
+  MODAL,
+  nextArrow,
+  read,
+  settled,
+  still,
+  story,
+  title,
+  weighPictures,
+} from './helpers/storyTimeline';
 
-const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const PATH = '/learn/gold-history';
-const BACK_TO_LEARN = {
-  en: 'Back to Learn',
-  'pt-BR': 'Voltar para a área de aprendizado',
-  es: 'Volver a la sección de aprendizaje',
-  de: 'Zurück zur Lernübersicht',
-};
-const ROOT = path.resolve(__dirname, '../..');
-const catalogue = (locale: string) => {
-  const [own, shared] = ['gold-history', 'story-timeline'].map((ns) =>
-    JSON.parse(
-      fs.readFileSync(path.join(ROOT, `packages/i18n/translations/${locale}/${ns}.json`), 'utf8')
-    )
-  );
-  return { ...own, ui: shared.ui };
-};
-const en = catalogue('en');
+const en = catalogue('gold-history', 'en');
 
 /** Compressed document with its payload (measured 2026-12-24), and pictures (2026-12-25: 37,100 bytes at 320 px,
     the same at 768), on the production build, plus 10%. */
 const HTML_BUDGET = 39_600;
 const IMAGE_BUDGET = 40_800;
-
-/** The page's own dialogs are modal; the cookie banner is a dialog too, but not a modal one. */
-const MODAL = '[role="dialog"][aria-modal="true"]';
-const story = (page: Page) => page.locator(MODAL);
-const read = (page: Page) => page.locator('.cinema-object.is-current');
-const label = (page: Page) => read(page).locator('[data-read]');
-const title = (page: Page) => page.locator('#timeline-current-title');
-const nextArrow = (page: Page) => page.locator('.cinema-navigation button').last();
-/** After a step the pictures glide for half a second. */
-const still = (page: Page) => page.waitForTimeout(700);
-
-/** One page copy, held. Pages no longer arrive twice (5.1124, NO-SCRIPT-1); kept as the wait for a ready page. */
-const settled = (page: Page) =>
-  expect
-    .poll(
-      () =>
-        page.evaluate(async () => {
-          for (let i = 0; i < 6; i += 1) {
-            if (document.querySelectorAll('#timeline-current-title').length !== 1) return false;
-            await new Promise((resolve) => setTimeout(resolve, 80));
-          }
-          return true;
-        }),
-      { timeout: 15_000 }
-    )
-    .toBe(true);
-
-/** What the pictures weigh, every answer waited for. */
-function weighPictures(page: Page) {
-  const files: string[] = [];
-  const weights: Promise<number>[] = [];
-  page.on('requestfinished', (r) => {
-    if (r.resourceType() !== 'image') return;
-    files.push(r.url());
-    weights.push(r.sizes().then((size) => size.responseBodySize));
-  });
-  return {
-    files,
-    bytes: async () => (await Promise.all(weights)).reduce((sum, w) => sum + w, 0),
-  };
-}
-
-function collectErrors(page: Page) {
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  return errors;
-}
 
 test.describe('Gold history journeys', () => {
   test('should open a shared story link and close it in place', async ({ page }) => {
@@ -546,7 +493,7 @@ test.describe('Gold history journeys', () => {
     await settled(page);
     const heading = page.locator('#timeline-story-title');
     await expect(heading).toBeInViewport({ ratio: 1 });
-    const de = catalogue('de');
+    const de = catalogue('gold-history', 'de');
     const { title: name } = de.stories['central-bank-gold-agreement'];
     await story(page).getByRole('button', { name }).last().click();
     await expect(heading).toHaveText(name);
@@ -696,61 +643,11 @@ test('should stay light on a tablet', async ({ page }) => {
   expect(bytes).toBeLessThanOrEqual(IMAGE_BUDGET);
 });
 
-for (const locale of LOCALES) {
-  test(`should serve /${locale}${PATH} in its language, light, narrow and accessible`, async ({
-    page,
-  }) => {
-    const texts = catalogue(locale);
-    const errors = collectErrors(page);
-    const pictures = weighPictures(page);
-    await page.setViewportSize({ width: 320, height: 700 });
-    const res = await page.goto(`/${locale}${PATH}`, { waitUntil: 'networkidle' });
-    await settled(page);
-    expect(res?.status()).toBe(200);
-    const bytes = (await res!.request().sizes()).responseBodySize;
-    expect(bytes).toBeLessThanOrEqual(HTML_BUDGET);
-    expect(await pictures.bytes()).toBeLessThanOrEqual(IMAGE_BUDGET);
-    // No outer neighbour's picture (the third story's) is loaded on a narrow screen.
-    expect(await page.locator('#timeline-stage .cinema-object').count()).toBe(3);
-    expect(pictures.files.filter((f) => f.includes('gupta'))).toEqual([]);
-    await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.page.title);
-
-    const check = async (where: string, scope: string) => {
-      const wide = await page.evaluate(
-        (s) =>
-          [document.documentElement, ...document.querySelectorAll(`${s} div`)].filter(
-            (e) =>
-              e.scrollWidth > e.clientWidth + 1 &&
-              e.getAttribute('role') !== 'tablist' &&
-              // The stage reaches both edges of the screen, and its neighbours run out of it on purpose.
-              !['timeline-stage', 'timeline-current'].includes(e.id) &&
-              getComputedStyle(e).display !== 'inline'
-          ).length,
-        scope
-      );
-      expect(wide, `${where}: nothing wider than the screen`).toBe(0);
-      const axe = await new AxeBuilder({ page })
-        .include(scope)
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      expect(axe.violations.map((v) => `${where}: ${v.id}`)).toEqual([]);
-    };
-    await check('page', 'main');
-    await page.getByRole('button', { name: texts.ui.explore }).click();
-    await check('archive', MODAL);
-    await page.keyboard.press('Escape');
-    await read(page).click();
-    await check('story', MODAL);
-    await page.keyboard.press('Escape');
-    await expect(story(page)).toHaveCount(0);
-    // The two ways off the page stay in the reader's language, without help from a redirect.
-    await expect(page.getByRole('link', { name: BACK_TO_LEARN[locale] })).toHaveAttribute(
-      'href',
-      `/${locale}/learn`
-    );
-    await page.evaluate(() => (location.hash = '#story-zimbabwe-zig'));
-    await expect(story(page).locator(`a[href="/${locale}/learn/monetary-reforms"]`)).toHaveCount(1);
-    expect(errors).toEqual([]);
-  });
-}
+checkEveryLanguage({
+  namespace: 'gold-history',
+  html: HTML_BUDGET,
+  images: IMAGE_BUDGET,
+  outer: 'gupta',
+  from: 'zimbabwe-zig',
+  article: 'monetary-reforms',
+});

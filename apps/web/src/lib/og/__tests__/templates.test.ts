@@ -199,6 +199,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Oro: la historia de un metal que valoramos',
     'Gold: die Geschichte eines Metalls, dem Menschen Wert geben',
   ],
+  'learn-payment-history': [
+    'How money began to arrive in seconds',
+    'Como o dinheiro passou a chegar em segundos',
+    'Cómo empezó el dinero a llegar en segundos',
+    'Wie Geld lernte, in Sekunden anzukommen',
+  ],
   'learn-monetary-reforms': [
     'When countries change their money',
     'Quando os países mudam o dinheiro',

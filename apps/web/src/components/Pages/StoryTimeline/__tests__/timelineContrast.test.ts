@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { goldTimeline } from '@/lib/gold-history/data';
+import { paymentTimeline } from '@/lib/payment-history/data';
 import type { TimelineDefinition } from '@/lib/timelines/types';
 
 const css = readFileSync(path.resolve(__dirname, '../StoryTimeline.module.css'), 'utf8');
@@ -15,7 +16,7 @@ const tokens = readFileSync(
   'utf8'
 );
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
-const TIMELINES: readonly TimelineDefinition[] = [goldTimeline];
+const TIMELINES: readonly TimelineDefinition[] = [goldTimeline, paymentTimeline];
 const PALETTE = ['accent', 'ground', 'line', 'mark', 'panel'];
 /** What a palette class sets: `--timeline-ground` to the token it names. */
 const palette = (namespace: string) =>

@@ -8,9 +8,7 @@
       "record": "historical",
       "year": 2004,
       "approximate": false,
-      "terms": [
-        "centralBankMoney"
-      ],
+      "terms": ["centralBankMoney"],
       "sources": [
         {
           "name": "Banco de México: Información sobre el SPEI",
@@ -32,9 +30,7 @@
         "height": 810,
         "sha256": "f37f6ec024705e1fd6cdd2e8a339b608b82cf60bf7e224d8dda135dff91de30d"
       },
-      "related": [
-        "npp"
-      ],
+      "related": ["npp"],
       "tool": null
     },
     {
@@ -44,9 +40,7 @@
       "record": "historical",
       "year": 2007,
       "approximate": false,
-      "terms": [
-        "access"
-      ],
+      "terms": ["access"],
       "sources": [
         {
           "name": "World Bank: Mobile Payments go Viral, M-PESA in Kenya (2010)",
@@ -60,9 +54,7 @@
         "height": 810,
         "sha256": "1dedce130ed41a6f19ea5cc798bdc7f2a09c21efc31b448a2958a2d3103bec7e"
       },
-      "related": [
-        "upi"
-      ],
+      "related": ["upi"],
       "tool": null
     },
     {
@@ -72,9 +64,7 @@
       "record": "historical",
       "year": 2008,
       "approximate": false,
-      "terms": [
-        "settlement"
-      ],
+      "terms": ["settlement"],
       "sources": [
         {
           "name": "Bank of England: Payment Systems Oversight Report 2010",
@@ -92,10 +82,7 @@
         "height": 810,
         "sha256": "901b4edcb942fe10613ebfa9ea6e98a7d4306d670823845646d7d021dcb271b9"
       },
-      "related": [
-        "npp",
-        "tips"
-      ],
+      "related": ["npp", "tips"],
       "tool": null
     },
     {
@@ -105,9 +92,7 @@
       "record": "historical",
       "year": 2016,
       "approximate": false,
-      "terms": [
-        "settlement"
-      ],
+      "terms": ["settlement"],
       "sources": [
         {
           "name": "Reserve Bank of India: Cash Usage Indicator for India, note 1 on the start of UPI (2024)",
@@ -129,10 +114,7 @@
         "height": 810,
         "sha256": "418ebf6c3bf309b1300eb8fa2a1c99a95358244ecf3a8522f2333551fbba8c1e"
       },
-      "related": [
-        "mpesa",
-        "pix"
-      ],
+      "related": ["mpesa", "pix"],
       "tool": null
     },
     {
@@ -142,9 +124,7 @@
       "record": "historical",
       "year": 2018,
       "approximate": false,
-      "terms": [
-        "centralBankMoney"
-      ],
+      "terms": ["centralBankMoney"],
       "sources": [
         {
           "name": "Reserve Bank of Australia: The New Payments Platform and Fast Settlement Service (2018)",
@@ -158,9 +138,7 @@
         "height": 810,
         "sha256": "2409487e2091ca68025b2588bc0508f050baf3c7f8e2367f88a847678745e033"
       },
-      "related": [
-        "fps"
-      ],
+      "related": ["fps"],
       "tool": null
     },
     {
@@ -170,9 +148,7 @@
       "record": "historical",
       "year": 2018,
       "approximate": false,
-      "terms": [
-        "centralBankMoney"
-      ],
+      "terms": ["centralBankMoney"],
       "sources": [
         {
           "name": "European Central Bank: ECB goes live with pan-European instant payments (2018)",
@@ -186,9 +162,7 @@
         "height": 810,
         "sha256": "d2ec862ce0bc9c04d9e8a9c0f0a515d720703ad21a5c76bea747a5eac6c97140"
       },
-      "related": [
-        "fps"
-      ],
+      "related": ["fps"],
       "tool": null
     },
     {
@@ -198,9 +172,7 @@
       "record": "historical",
       "year": 2020,
       "approximate": false,
-      "terms": [
-        "access"
-      ],
+      "terms": ["access"],
       "sources": [
         {
           "name": "Banco Central do Brasil: Resolution BCB 1, the Pix rules (2020, later amended)",
@@ -218,9 +190,7 @@
         "height": 810,
         "sha256": "6a8906c33c803cfb25135433eec3d1970c7990b53ebd9d28009126c7d22f3691"
       },
-      "related": [
-        "upi"
-      ],
+      "related": ["upi"],
       "article": "bitcoin-history",
       "tool": null
     },
@@ -245,9 +215,7 @@
         "height": 810,
         "sha256": "cb64c4d7f1f6152a4ade6099b84687d395265be0437db083db20d70040b22124"
       },
-      "related": [
-        "tips"
-      ],
+      "related": ["tips"],
       "article": "monetary-reforms",
       "tool": null
     },
@@ -258,9 +226,7 @@
       "record": "historical",
       "year": 2023,
       "approximate": false,
-      "terms": [
-        "settlement"
-      ],
+      "terms": ["settlement"],
       "sources": [
         {
           "name": "Federal Reserve: The FedNow Service is now live (2023)",
@@ -282,9 +248,7 @@
         "height": 810,
         "sha256": "f55f78a9278117deab9bcc94989fc652cb2dc3e4b75b9dc7e715ba009f402c89"
       },
-      "related": [
-        "fps"
-      ],
+      "related": ["fps"],
       "tool": null
     }
   ]

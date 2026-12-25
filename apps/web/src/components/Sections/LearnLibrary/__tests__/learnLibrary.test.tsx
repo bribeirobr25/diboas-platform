@@ -89,10 +89,10 @@ describe('the start page', () => {
         '/learn/conversations',
       ],
       [
-        '7 stories',
+        '8 stories',
         '/learn/bitcoin-history',
         '/learn/gold-history',
-        '/learn/monetary-reforms',
+        '/learn/payment-history',
         '/learn/stories',
       ],
       [
@@ -113,7 +113,7 @@ describe('the start page', () => {
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
     render(start(featured, [...talks, ...stories, ...tools]));
-    for (const text of ['6 conversations', '5 stories', '11 calculators'])
+    for (const text of ['6 conversations', '6 stories', '11 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
 
@@ -177,6 +177,22 @@ describe('the featured stories', () => {
       .getAllByRole('button')
       .filter((b) => b.getAttribute('aria-current') === 'true');
     expect(current.map((b) => b.textContent)).toEqual(['A gift designed to outlive its giver']);
+  });
+
+  it('should call a drawing a drawing, and serve it as it is', async () => {
+    const { featured: later } = await loadLibrary('en', new Date('2027-01-13'));
+    render(start(later));
+    expect(heading()).toBe('How money began to arrive in seconds');
+    const named = show().querySelector('figure')?.getAttribute('aria-describedby');
+    expect(document.getElementById(String(named))?.textContent).toBe(
+      'Original editorial illustration (not a historical image)'
+    );
+    // The image service refuses SVG files.
+    expect(within(show()).getByRole('img').getAttribute('src')).toMatch(
+      /^[^?]*\/assets\/payment-history\/spei\.svg$/
+    );
+    // "Explore the timeline", as for Gold.
+    expect(within(show()).getAllByText('Explore the timeline').length).toBeGreaterThan(0);
   });
 
   it('should credit every picture and name the licence and the changes where there is one', () => {
@@ -421,11 +437,11 @@ describe('the search', () => {
   });
 
   it('should pass over a topic it does not offer', () => {
-    visit('?topic=payments');
+    visit('?topic=digital');
     render(start());
     expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
     // Also after Back, where the form was drawn before the topic came.
-    window.history.replaceState({ learnQuestion: 'topic=payments', __NA: true }, '');
+    window.history.replaceState({ learnQuestion: 'topic=digital', __NA: true }, '');
     fireEvent.popState(window);
     expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
   });
@@ -453,7 +469,7 @@ describe('the two areas', () => {
     expect(list.map((a) => a.getAttribute('href'))).toEqual(stories.map((s) => s.href));
     expect(
       list.map((a) => a.textContent!.match(/(Explore the timeline|Read the story) $/)?.[1])
-    ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(5).fill('Read the story')]);
+    ).toEqual([...Array(3).fill('Explore the timeline'), ...Array(5).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
 });
