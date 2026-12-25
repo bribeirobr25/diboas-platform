@@ -406,6 +406,11 @@ export const STORIES = {
         language: 'en',
       },
       {
+        id: 'boe-2026',
+        url: 'https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-policy-statement-and-code-of-practice',
+        language: 'en',
+      },
+      {
         id: 'fdic-2026',
         url: 'https://www.federalregister.gov/d/2026-25361',
         language: 'en',

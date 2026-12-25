@@ -549,10 +549,10 @@
         ]
       },
       "behind": {
-        "title": "What stands behind the dollar?",
+        "title": "What stands behind that dollar?",
         "body": [
           "In the most common design, a company issues the tokens. It receives dollars from customers and keeps reserves, for example bank deposits and short-term government debt. A customer who gives tokens back receives dollars for them. This is called redemption. [bis-2025]",
-          "Who may ask the company directly, how fast it must pay and what it may charge depends on its terms and on the law. The European Union, Hong Kong, Japan, Singapore, the United Kingdom and the United States have written rules that aim at redemption at full value. Deadlines and fees differ, the rules do not cover every token, and not all of them are in force yet. [bis-2026] Someone without direct access has to find a buyer.",
+          "Who may ask the company directly, how fast it must pay and what it may charge depends on its terms and on the law. The European Union, Hong Kong, Japan, Singapore, the United Kingdom and the United States have written rules that aim at redemption at full value. Deadlines and fees differ, the rules do not cover every token, and not all of them are in force yet. [bis-2026,boe-2026] Someone without direct access has to find a buyer.",
           "The promise is only as good as the reserves and the company that holds them. A report about reserves is not a guarantee that everyone will be paid. Other stablecoins rely on other digital coins or on computer rules instead of such reserves. The word “stablecoin” does not tell you which kind you are looking at, or how well it works. [bis-2025]"
         ]
       },
@@ -576,7 +576,7 @@
         "title": "What could get in the way?",
         "body": [
           "The company or a go-between might not be able to pay. The reserves might lose value. Many people might want their dollars back on the same day. [bis-2025]",
-          "The network or the wallet could have a technical fault, and the company behind a token can freeze it in certain cases. If you look after the wallet yourself, losing the access codes can mean losing the tokens. If a company looks after it, you depend on that company. A transfer to a wrong address is often impossible to undo. [bis-2026]",
+          "The network or the wallet could have a technical fault, and the company behind a token can freeze it in certain cases. If you look after the wallet yourself, losing the access codes can mean losing the tokens. If a company looks after it, you depend on that company. A transfer to a wrong address is often impossible to undo. [bis-2025,bis-2026]",
           "None of this disappears because the name contains the word “stable”."
         ]
       },
@@ -598,7 +598,7 @@
           "A holder gives tokens back or finds a buyer",
           "The money is exchanged and reaches you: now you can spend it"
         ],
-        "caption": "One common design, simplified. The reserves are not an account in your name. When a token changes wallets, nobody receives dollars for it."
+        "caption": "One common design, simplified. The reserves are not an account in your name. When a token only moves from one wallet to another, the company hands out no dollars."
       },
       "token-example": {
         "title": "Two invented examples with 100 tokens",
@@ -634,6 +634,7 @@
     "sources": {
       "bis-2025": "Bank for International Settlements: the next-generation monetary and financial system (June 2025)",
       "bis-2026": "Bank for International Settlements: anchoring trust in money, innovation beyond stablecoins (June 2026)",
+      "boe-2026": "Bank of England: final rules for systemic stablecoins in sterling (18 December 2026)",
       "fdic-2026": "FDIC, the US deposit insurer: final rule on payment stablecoins (10 December 2026)",
       "stripe-2025": "Stripe: announcement on Shopify shops (12 June 2025)",
       "shopify-help": "Shopify help page: payments in USDC (read in December 2026)",

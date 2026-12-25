@@ -704,6 +704,7 @@ describe('the story of the stablecoins', () => {
         'these tokens are not insured',
         'not passed on to the people who hold the tokens',
       ],
+      'deposit.body.2': ['may buy fewer groceries'],
       'groceries.body.2': [
         '2024 by Chainalysis',
         '200 dollars from Sub-Saharan Africa cost less on average',
@@ -738,6 +739,7 @@ describe('the story of the stablecoins', () => {
         'não têm essa garantia',
         'não passa para quem tem os tokens',
       ],
+      'deposit.body.2': ['pode comprar menos comida'],
       'groceries.body.2': [
         '2024 da Chainalysis',
         '200 dólares a partir da África Subsaariana custava, em média, menos',
@@ -776,6 +778,7 @@ describe('the story of the stablecoins', () => {
         'estos tokens no están asegurados',
         'no pasa a quienes tienen los tokens',
       ],
+      'deposit.body.2': ['puede comprar menos comida'],
       'groceries.body.2': [
         '2024 de Chainalysis',
         '200 dólares desde el África subsahariana costaba, de media, menos',
@@ -814,6 +817,7 @@ describe('the story of the stablecoins', () => {
         'diese Token nicht versichert sind',
         'geht nicht auf die Menschen über',
       ],
+      'deposit.body.2': ['kann mit der Zeit an Kaufkraft verlieren'],
       'groceries.body.2': [
         'von 2024',
         'Chainalysis',
