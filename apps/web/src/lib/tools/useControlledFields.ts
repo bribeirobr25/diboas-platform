@@ -13,8 +13,8 @@ interface ControlledNumber {
   onValue: (value: number) => void;
 }
 
-/** A rate has no thousands, so a comma and a dot are both its decimal sign in every language. */
-const PERCENT = /^(\d{1,3})(?:[.,](\d{0,4}))?\s*%?$/;
+/** A rate has no thousands, so a comma and a dot are both its decimal sign in every language; ".5" is 0.5. */
+const PERCENT = /^(?=[.,]?\d)(\d{0,3})(?:[.,](\d{0,4}))?\s*%?$/;
 
 export function useControlledPercent({
   value,
@@ -28,7 +28,7 @@ export function useControlledPercent({
     max: bounds.max,
     read: (text) => {
       const match = PERCENT.exec(text.trim());
-      return match ? Number(`${match[1]}.${match[2] || '0'}`) : null;
+      return match ? Number(`${match[1] || '0'}.${match[2] || '0'}`) : null;
     },
     format: (rate) => (locale === 'en' ? String(rate) : String(rate).replace('.', ',')),
     onValue,

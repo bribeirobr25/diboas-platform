@@ -197,6 +197,21 @@ describe('percentages and years', () => {
     }
   });
 
+  it.each(PERCENT)('should read a $tool rate without its leading zero', async (field) => {
+    const page = await show(field.tool, 'de');
+    for (const typed of ['.5', ',5']) {
+      page.type(field.index, '1');
+      page.type(field.index, typed);
+      expect(signature()).toMatchObject({ [field.key]: 0.5 });
+      page.leave(field.index);
+      expect(page.fields()[field.index].value).toBe(typed);
+    }
+    for (const typed of ['.', ',', '%']) {
+      page.type(field.index, typed);
+      expect(signature()).toBeNull();
+    }
+  });
+
   it.each(PERCENT)('should bring the last $tool rate back when left empty', async (field) => {
     const page = await show(field.tool, 'de');
     page.type(field.index, '1,25');
