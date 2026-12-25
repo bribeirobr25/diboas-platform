@@ -117,6 +117,20 @@ describe('EMAIL-RETRY-1 · sendEmailAsync leaves the tries to the provider', () 
     expect(logEmailDelivery).toHaveBeenCalledTimes(5);
   });
 
+  it.each([
+    [1, 0],
+    [3, 1],
+  ])(
+    'should leave a trace without the address when %i tries were needed',
+    async (tries, traces) => {
+      send.mockResolvedValue({ success: true, messageId: 'm1', tries });
+      sendEmailAsync({ ...BASE, recordDelivery: false });
+      await settle();
+      expect(Logger.warn).toHaveBeenCalledTimes(traces);
+      if (traces) expect(vi.mocked(Logger.warn).mock.lastCall?.[1]).toEqual({ tries });
+    }
+  );
+
   it('should send without the extra data when it cannot be read', async () => {
     send.mockResolvedValue({ success: true, messageId: 'm1' });
     const enrichData = () => Promise.reject(new Error('database away'));

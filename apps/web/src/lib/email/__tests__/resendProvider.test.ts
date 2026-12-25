@@ -7,6 +7,7 @@
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SLOW_WORK_MS } from '@/lib/api/runAfterResponse';
 
 type Answer = (res: http.ServerResponse) => void;
 const json =
@@ -28,7 +29,7 @@ const server = http.createServer((req, res) => {
 });
 
 const PAYLOAD = { to: 'ana@example.com', subject: 'Hello', html: '<p>Hello</p>' };
-const FAST = { tryMs: 250, waitsMs: [5, 5] };
+const FAST = { tryMs: 250, waitsMs: [5, 5, 5], totalMs: 5000 };
 type Provider = typeof import('../../../../../../packages/email/src/providers/ResendProvider');
 let sendViaResend: Provider['sendViaResend'];
 
@@ -63,9 +64,14 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     ['our last try is still in work', refusal(409, 'concurrent_idempotent_requests')],
     ['the answer carries no id', json(200, {})],
     ['the answer is empty', json(500, null)],
+    ['the error has no readable name', json(500, { statusCode: 500, name: { odd: 1 } })],
   ])('should send on the third try, with one key, when %s twice', async (_name, answer) => {
     answers = [answer, answer, SENT];
-    expect(await sendViaResend(PAYLOAD, FAST)).toEqual({ success: true, messageId: 'mail-1' });
+    expect(await sendViaResend(PAYLOAD, FAST)).toEqual({
+      success: true,
+      messageId: 'mail-1',
+      tries: 3,
+    });
     expect(keys).toHaveLength(3);
     expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/);
     expect(new Set(keys).size).toBe(1);
@@ -84,16 +90,17 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     expect(await sendViaResend(PAYLOAD, FAST)).toEqual({
       success: false,
       error: `${name} (${status}): about ${name}`,
+      tries: 1,
     });
     expect(keys).toHaveLength(1);
   });
 
-  it('should stop after three tries and name the last failure', async () => {
-    answers = [HTML_502, HTML_502, DROPPED, SENT];
+  it('should stop after four tries and name the last failure', async () => {
+    answers = [HTML_502, HTML_502, HTML_502, DROPPED, SENT];
     const result = await sendViaResend(PAYLOAD, FAST);
     expect(result.success).toBe(false);
-    expect(result.error).toMatch(/^application_error \(no answer\)/);
-    expect(keys).toHaveLength(3);
+    expect(result.error).toMatch(/^application_error \(no status\)/);
+    expect(keys).toHaveLength(4);
   });
 
   it('should use a new key when it sends the next email', async () => {
@@ -102,25 +109,43 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     expect(new Set(keys).size).toBe(2);
   });
 
-  it('should fit three silent tries into 15 seconds when nobody sets the times', async () => {
-    const limits: number[] = [];
-    const timeout = vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
-      limits.push(ms);
-      return AbortSignal.abort();
-    });
+  /** The real times, without waiting for them: what each try may take, and when it starts. */
+  async function schedule(answersAt: (limit: number) => number) {
+    const tries: { at: number; limit: number }[] = [];
     vi.useFakeTimers();
     const started = Date.now();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockImplementation((limit) => {
+      tries.push({ at: Date.now() - started, limit });
+      vi.setSystemTime(Date.now() + answersAt(limit));
+      return AbortSignal.abort();
+    });
     try {
       const done = sendViaResend(PAYLOAD);
       await vi.runAllTimersAsync();
       expect((await done).success).toBe(false);
-      const pauses = Date.now() - started;
-      expect(limits).toHaveLength(3);
-      expect(pauses + limits.reduce((sum, ms) => sum + ms, 0)).toBeLessThanOrEqual(15_000);
+      return { tries, ended: Date.now() - started };
     } finally {
       vi.useRealTimers();
       timeout.mockRestore();
     }
+  }
+
+  it('should keep trying for ten seconds when the failures come at once', async () => {
+    const { tries } = await schedule(() => 0);
+    expect(tries).toHaveLength(4);
+    expect(tries[3].at).toBeGreaterThanOrEqual(10_000);
+    expect(tries[3].limit).toBeGreaterThanOrEqual(3000);
+  });
+
+  it.each([
+    ['nothing answers', (limit: number) => limit],
+    ['every failure takes 2 s', () => 2000],
+    ['every failure takes 4 s', () => 4000],
+  ])('should end before the work counts as stuck when %s', async (_name, answersAt) => {
+    const { tries, ended } = await schedule(answersAt);
+    expect(tries.length).toBeGreaterThanOrEqual(2);
+    expect(ended).toBeLessThan(SLOW_WORK_MS);
+    for (const { at, limit } of tries) expect(at + limit).toBeLessThan(SLOW_WORK_MS);
   });
 
   it('should fail at once and ask nobody when the key is missing', async () => {

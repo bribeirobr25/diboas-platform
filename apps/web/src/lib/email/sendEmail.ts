@@ -22,7 +22,7 @@ type EmailServiceMethod =
 type EmailSendFn = (
   email: string,
   payload: Record<string, unknown>
-) => Promise<{ success: boolean; messageId?: string; error?: string }>;
+) => Promise<{ success: boolean; messageId?: string; error?: string; tries?: number }>;
 
 /** An email never waits longer for its optional extra data, and is never lost for want of it. */
 const EXTRA_DATA_MS = 2000;
@@ -94,8 +94,15 @@ export function sendEmailAsync(options: SendEmailOptions): void {
 
     if (result.success) {
       Logger.info(`[Email] ${template} email sent`, { email: recipient });
+      // The only trace of a mail service in trouble before emails are lost.
+      if ((result.tries ?? 1) > 1)
+        Logger.warn(`[Email] ${template} email needed more than one try`, { tries: result.tries });
     } else {
-      Logger.error(`[Email] ${template} email failed`, { email: recipient, error: result.error });
+      Logger.error(`[Email] ${template} email failed`, {
+        email: recipient,
+        error: result.error,
+        tries: result.tries,
+      });
     }
 
     if (recordDelivery) {
