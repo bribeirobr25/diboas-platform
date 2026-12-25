@@ -18,6 +18,7 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 
 import { parseStoryText } from '@/lib/stories/richText';
 import { STORIES, type StoryId } from '@/lib/stories/registry';
+import type { StoryBlock } from '@/lib/stories/types';
 import { APPROVED } from '@/lib/stories/__tests__/approved';
 import { StoryArticle } from '../StoryArticle';
 
@@ -83,7 +84,7 @@ describe('Learn story article', () => {
     // Every text of the story is on the page (compared without spaces, marks, numbers of sources and word joiners).
     const plain = (s: string) => s.replace(/[\s\u2060]/g, '');
     const shown = plain(
-      [...page.querySelectorAll('h1,h2,p,li,summary,figcaption,caption,th,td')]
+      [...page.querySelectorAll('h1,h2,h3,p,li,summary,figcaption,caption,th,td')]
         .map((e) => {
           const copy = e.cloneNode(true) as HTMLElement;
           copy.querySelectorAll('a[href^="#"]').forEach((a) => a.remove());
@@ -101,15 +102,22 @@ describe('Learn story article', () => {
       expect(shown, key).toContain(plain(text));
     }
     expect(
-      [...page.querySelectorAll('p, h2, li, th, td')].filter((e) => !e.textContent?.trim())
+      [...page.querySelectorAll('p, h2, h3, li, th, td')].filter((e) => !e.textContent?.trim())
     ).toEqual([]);
   });
 
-  it.each(CASES)('should have one h1 and only h2 below it: %s in %s', (id, l) => {
-    const levels = [...show(id, l).querySelectorAll('h1,h2,h3,h4')].map((h) => h.tagName);
-    expect(levels[0]).toBe('H1');
-    expect(new Set(levels.slice(1))).toEqual(new Set(['H2']));
-  });
+  it.each(CASES)(
+    'should have one h1, h2 below it, and h3 only where it is planned: %s in %s',
+    (id, l) => {
+      const page = show(id, l);
+      const levels = [...page.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
+      expect(levels.slice(0, 2)).toEqual(['H1', 'H2']);
+      expect(levels.filter((h) => h === 'H1')).toHaveLength(1);
+      const blocks: readonly StoryBlock[] = STORIES[id].blocks;
+      const planned = blocks.flatMap((b) => (b.kind === 'section' ? (b.heads ?? []) : []));
+      expect(levels.filter((h) => h !== 'H1' && h !== 'H2')).toEqual(planned.map(() => 'H3'));
+    }
+  );
 
   it.each(CASES)('should lead from each number to its source and back: %s in %s', (id, l) => {
     const page = show(id, l);
@@ -449,5 +457,111 @@ describe('Learn story article', () => {
     cleanup();
     show('monetary-reforms', 'en');
     expect(href("When tomorrow's groceries cost more")).toBe('/learn/germany-hyperinflation-1923');
+  });
+
+  it('should tell the story of the dollar in the approved order, its possibilities without a rank', () => {
+    const page = show('dollar-role-scenarios', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Hypothetical scenarios',
+      "What if the dollar's role in the world changed?",
+      'A question at the kitchen table',
+      'One currency, several jobs',
+      'Four jobs a currency can do',
+      'say nothing about their importance',
+      'A change in one job',
+      'What has actually happened?',
+      'A change that took place: 1971',
+      'A proposal: 2009',
+      'What the figures show: 2024 to 2026',
+      '56.33%',
+      'Talks that continue: 2025 and 2026',
+      'An alternative that already exists',
+      'What experts discuss: 2026',
+      'Four possibilities, not four steps',
+      'has a date',
+      'imaginary',
+      'The dollar remains widely used',
+      'Diversification happens gradually',
+      'Several currencies share a larger role',
+      'A sudden disruption occurs',
+      'What could this mean for a household?',
+      'Imagine a trip costing',
+      'Two imaginary exchange rates',
+      'Conversions before fees',
+      'In example B',
+      'Groceries and energy',
+      'Wages and borrowing',
+      'Three questions worth keeping',
+      'not a forecast',
+      'Keep exploring',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // Each small heading stands directly above its own paragraph.
+    for (const h of page.querySelectorAll('h3')) expect(h.nextElementSibling?.tagName).toBe('P');
+    // No arrow, no numbered list and no picture that would make the possibilities a sequence.
+    expect([...page.querySelectorAll('ol')].map((ol) => ol.children[0].id)).toEqual([
+      'source-dollar-role',
+    ]);
+    expect(text).not.toMatch(/→|⇒/);
+    expect(page.querySelector('img, details')).toBeNull();
+  });
+
+  it.each([
+    ['en', ['Prices', 'Payments', 'Borrowing', 'Official reserves']],
+    ['pt-BR', ['Preços', 'Pagamentos', 'Empréstimos', 'Reservas oficiais']],
+    ['es', ['Precios', 'Pagos', 'Préstamos', 'Reservas oficiales']],
+    ['de', ['Preise', 'Zahlungen', 'Kredite', 'Offizielle Reserven']],
+  ])(
+    'should show the four jobs of a currency as a list, each with its own icon, in %s',
+    (l, jobs) => {
+      show('dollar-role-scenarios', l);
+      const list = within(screen.getAllByRole('figure')[0]).getByRole('list');
+      const items = within(list).getAllByRole('listitem');
+      expect(items.map((li) => li.textContent)).toEqual(jobs);
+      const icons = items.map((li) => li.querySelector('svg')!);
+      expect(icons.every((svg) => svg.getAttribute('aria-hidden') === 'true')).toBe(true);
+      // Price tag, arrows both ways, paper, bank building: an icon must not stand beside another word.
+      expect(icons.map((svg) => /lucide-([a-z-]+)/.exec(svg.getAttribute('class')!)?.[1])).toEqual([
+        'tag',
+        'arrow-left-right',
+        'file-text',
+        'landmark',
+      ]);
+    }
+  );
+
+  it('should show the two invented exchange rates as a table read with its headings', () => {
+    show('dollar-role-scenarios', 'en');
+    const table = screen.getByRole('table', { name: 'Two imaginary exchange rates' });
+    expect(
+      within(table)
+        .getAllByRole('row')
+        .map((row) => [...row.children].map((cell) => cell.textContent))
+    ).toEqual([
+      ['Amount or rate', 'Example A', 'Example B'],
+      ['Local units for US$1', '30', '34'],
+      ['Trip costing US$1,000', '30,000 local units', '34,000 local units'],
+      ['Instalment of US$100 on a loan', '3,000 local units', '3,400 local units'],
+    ]);
+    for (const head of within(table).getAllByRole('columnheader'))
+      expect(head.getAttribute('scope')).toBe('col');
+    for (const head of within(table).getAllByRole('rowheader'))
+      expect(head.getAttribute('scope')).toBe('row');
+    expect(table.closest('figure')?.querySelector('figcaption')?.textContent).toContain(
+      'not a real exchange rate'
+    );
+  });
+
+  it('should lead from the dollar to the gold timeline and to the currency reforms', () => {
+    show('dollar-role-scenarios', 'en');
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(href('The official promise about gold ends')).toBe(
+      '/learn/gold-history#story-gold-window-1971'
+    );
+    expect(href('When countries change their money')).toBe('/learn/monetary-reforms');
+    expect(href('Gold: the story of a metal people value')).toBe('/learn/gold-history');
   });
 });

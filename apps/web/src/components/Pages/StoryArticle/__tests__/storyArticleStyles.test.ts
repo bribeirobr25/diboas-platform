@@ -1,5 +1,5 @@
 /** What the article's styles must keep: values from tokens, and a dashed sample like the dashed line it explains. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -27,8 +27,14 @@ describe('story article styles', () => {
   });
 
   it('should define every class the article asks for', () => {
-    const asked = ['StoryArticle', 'StorySources', 'StoryText', 'figures/ValueBars'].flatMap((f) =>
-      [...read(`../${f}.tsx`).matchAll(/styles\.(\w+)/g)].map(([, name]) => name)
+    const files = ['..', '../figures'].flatMap((folder) =>
+      readdirSync(path.resolve(__dirname, folder))
+        .filter((f) => f.endsWith('.tsx'))
+        .map((f) => `${folder}/${f}`)
+    );
+    expect(files.length).toBeGreaterThan(8);
+    const asked = files.flatMap((f) =>
+      [...read(f).matchAll(/styles\.(\w+)/g)].map(([, name]) => name)
     );
     expect(asked.length).toBeGreaterThan(20);
     for (const name of asked) expect(rules, name).toMatch(new RegExp(`\\.${name}\\b`));

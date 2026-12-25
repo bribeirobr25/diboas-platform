@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Sieben Gespräche zum Entdecken. Eine feste Reihenfolge ist nicht nötig.",
-    "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Beispiel mit ausgedachten Zahlen. Nichts davon ist eine Prognose."
+    "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Beispiel mit ausgedachten Zahlen und ausgedachte Szenarien zum Dollar. Nichts davon ist eine Prognose."
   },
   "seo": {
     "conversations": {
@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Geschichten über Geld: wahre Ereignisse und ihre Folgen",
-      "description": "Wahre Geschichten über Gold, Bitcoin, Währungsreformen, Hyperinflation und Zinseszins, mit Quellen, dazu ein Beispiel mit ausgedachten Zahlen."
+      "description": "Wahre Geschichten über Gold, Bitcoin, Währungsreformen, Hyperinflation und Zinsen, mit Quellen, dazu erfundene Beispiele und ausgedachte Szenarien zum Dollar."
     }
   },
   "search": {
@@ -110,7 +110,8 @@
       "germany-hyperinflation-1923": "Inflation Hyperinflation Preise teurer Teuerung Lebenshaltungskosten",
       "monetary-reforms": "Inflation Preise Teuerung Währung Währungsreform",
       "gold-history": "Inflation Preise Teuerung",
-      "bitcoin-history": "Krypto Kryptowährung Kryptowährungen"
+      "bitcoin-history": "Krypto Kryptowährung Kryptowährungen",
+      "dollar-role-scenarios": "Leitwährung Reservewährung Währung Währungen Wechselkurs Wechselkurse BRICS Szenarien Zukunft Handel"
     }
   },
   "kindWords": {

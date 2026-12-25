@@ -50,6 +50,20 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     ],
   },
   {
+    en: 'dollar',
+    'pt-BR': 'dólar',
+    es: 'dólar',
+    de: 'Dollar',
+    must: ['story:dollar-role-scenarios'],
+  },
+  {
+    en: 'exchange rate',
+    'pt-BR': 'câmbio',
+    es: 'tipo de cambio',
+    de: 'Wechselkurs',
+    must: ['story:dollar-role-scenarios'],
+  },
+  {
     en: 'debt',
     'pt-BR': 'dívida',
     es: 'deudas',

@@ -12,7 +12,13 @@ export interface StorySource {
 
 /** Each has its own component in `StoryArticle/figures`. */
 export type StoryFigureId =
-  'three-changes' | 'growing-balance' | 'changing-value' | 'fixed-interest' | 'bread-price';
+  | 'three-changes'
+  | 'growing-balance'
+  | 'changing-value'
+  | 'fixed-interest'
+  | 'bread-price'
+  | 'currency-jobs'
+  | 'exchange-example';
 
 export type StoryBlock =
   | {
@@ -20,6 +26,8 @@ export type StoryBlock =
       id: string;
       /** A figure placed after the paragraph with this position (0 = the first). */
       figure?: { id: StoryFigureId; after: number };
+      /** The paragraphs that have a small heading above them, by position (`sections.<id>.heads.<position>`). */
+      heads?: readonly number[];
       /** A small note below the section's text (`sections.<id>.note`). */
       note?: true;
       /** The paragraphs are closed until the reader opens `sections.<id>.summary`. The heading stays. */

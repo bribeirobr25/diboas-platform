@@ -22,6 +22,7 @@ const REFORMS = '/learn/monetary-reforms';
 const FRANKLIN = '/learn/franklin-compound-interest';
 const GROWTH = '/learn/growth-is-not-a-straight-line';
 const GERMANY = '/learn/germany-hyperinflation-1923';
+const DOLLAR = '/learn/dollar-role-scenarios';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
@@ -54,6 +55,15 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     links: ['/tools/inflation-impact', '/learn/monetary-reforms'],
     details: false,
     html: 31_100,
+  },
+  'dollar-role-scenarios': {
+    links: [
+      '/learn/gold-history#story-gold-window-1971',
+      '/learn/monetary-reforms',
+      '/learn/gold-history',
+    ],
+    details: false,
+    html: 36_700,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -203,8 +213,10 @@ test.describe('A gift designed to outlive its giver', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const locale of LOCALES) {
-      await page.goto(`/${locale}${FRANKLIN}`);
+    for (const [story, locale] of [FRANKLIN, DOLLAR].flatMap((s) =>
+      LOCALES.map((l) => [s, l] as const)
+    )) {
+      await page.goto(`/${locale}${story}`);
       await settled(page);
       await page.addStyleTag({
         content: 'article table, article table * { font-size: 24px !important; }',
@@ -220,7 +232,7 @@ test.describe('A gift designed to outlive its giver', () => {
             );
           }).length
       );
-      expect(cut, locale).toBe(0);
+      expect(cut, `${story} ${locale}`).toBe(0);
     }
   });
 
@@ -347,6 +359,73 @@ test.describe("When tomorrow's groceries cost more", () => {
   });
 });
 
+test.describe("What if the dollar's role in the world changed?", () => {
+  test('should show the four jobs as equal cards, two by two on a phone and in one row on a computer', async ({
+    page,
+  }) => {
+    for (const [width, columns] of [
+      [320, 2],
+      [390, 2],
+      [1440, 4],
+    ])
+      for (const locale of ['de', 'pt-BR']) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}${DOLLAR}`);
+        await settled(page);
+        const boxes = await page.locator('article figure li').evaluateAll((els) =>
+          els.map((el) => {
+            const { left, top, width: w, height } = el.getBoundingClientRect();
+            return { left, top, w, height, cut: el.scrollWidth > el.clientWidth };
+          })
+        );
+        expect(boxes).toHaveLength(4);
+        expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(columns);
+        for (const b of boxes) {
+          expect(b.cut).toBe(false);
+          expect(b.w).toBeCloseTo(boxes[0].w, 0);
+        }
+        for (const i of [0, 2]) expect(boxes[i].height).toBeCloseTo(boxes[i + 1].height, 0);
+      }
+  });
+
+  test('should place each small heading nearer to its own paragraph than to the one before', async ({
+    page,
+  }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/de${DOLLAR}`);
+      await settled(page);
+      const gaps = await page.locator('article h3').evaluateAll((els) =>
+        els.map((el) => {
+          const box = (e: Element) => e.getBoundingClientRect();
+          return [
+            box(el).top - box(el.previousElementSibling!).bottom,
+            box(el.nextElementSibling!).top - box(el).bottom,
+          ];
+        })
+      );
+      expect(gaps).toHaveLength(12);
+      for (const [before, after] of gaps) {
+        expect(after).toBeGreaterThan(0);
+        expect(before).toBeGreaterThan(after * 2);
+      }
+    }
+  });
+
+  test('should open the gold story of 1971 and the currency reforms', async ({ page }) => {
+    await page.goto(`/en${DOLLAR}`);
+    await settled(page);
+    await page.getByRole('link', { name: 'The official promise about gold ends' }).click();
+    await expect(page.locator('[role="dialog"][aria-modal="true"]')).toContainText(
+      read('en', 'gold-history').stories['gold-window-1971'].title
+    );
+    await page.goto(`/en${DOLLAR}`);
+    await settled(page);
+    await page.locator('article').getByRole('link', { name: 'When countries change' }).click();
+    await expect(page).toHaveURL(/\/en\/learn\/monetary-reforms$/);
+  });
+});
+
 for (const [id, expected] of Object.entries(STORIES))
   for (const locale of LOCALES) {
     test(`should serve ${id} in ${locale}: whole, light and accessible at every width`, async ({
@@ -383,7 +462,7 @@ for (const [id, expected] of Object.entries(STORIES))
         await page.setViewportSize({ width, height: 800 });
         // Measured on the words: the page clips sideways overflow, so its scroll width hides it.
         const cut = await page
-          .locator('article :is(h1,h2,p,li,summary,a,span,caption,th,td,figcaption,img)')
+          .locator('article :is(h1,h2,h3,p,li,summary,a,span,caption,th,td,figcaption,img)')
           .evaluateAll((els) =>
             els
               .filter((el) => {

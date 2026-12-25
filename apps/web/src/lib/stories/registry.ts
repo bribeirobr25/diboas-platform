@@ -293,6 +293,88 @@ export const STORIES = {
       },
     ],
   },
+  'dollar-role-scenarios': {
+    id: 'dollar-role-scenarios',
+    path: ROUTES.LEARN_DOLLAR_ROLE,
+    messages: 'stories.dollar-role-scenarios',
+    ogType: 'learn-dollar-role-scenarios',
+    blocks: [
+      { kind: 'section', id: 'opening' },
+      { kind: 'section', id: 'jobs', figure: { id: 'currency-jobs', after: 0 } },
+      { kind: 'section', id: 'events', heads: [0, 1, 2, 4, 5, 6] },
+      { kind: 'section', id: 'scenarios', heads: [2, 3, 4, 5] },
+      {
+        kind: 'section',
+        id: 'household',
+        heads: [2, 3],
+        figure: { id: 'exchange-example', after: 0 },
+      },
+      { kind: 'section', id: 'questions', note: true },
+      { kind: 'nextStep' },
+    ],
+    links: {
+      gold1971: `${ROUTES.LEARN_GOLD_HISTORY}#story-gold-window-1971`,
+      reforms: ROUTES.LEARN_MONETARY_REFORMS,
+      gold: ROUTES.LEARN_GOLD_HISTORY,
+    },
+    sources: [
+      {
+        id: 'dollar-role',
+        url: 'https://www.federalreserve.gov/econres/notes/feds-notes/the-international-role-of-the-u-s-dollar-2025-edition-20250718.html',
+        language: 'en',
+      },
+      {
+        id: 'gold-window',
+        url: 'https://www.federalreservehistory.org/essays/gold-convertibility-ends',
+        language: 'en',
+      },
+      {
+        id: 'reserve-proposal',
+        url: 'https://www.bis.org/speeches/20090402-reform-international-monetary-system',
+        language: 'en',
+      },
+      {
+        id: 'reserve-shift',
+        url: 'https://www.imf.org/en/blogs/articles/2024/06/11/dollar-dominance-in-the-international-reserve-system-an-update',
+        language: 'en',
+      },
+      {
+        id: 'reserve-data',
+        url: 'https://data.imf.org/en/news/imf%20data%20brief%20december%2021',
+        language: 'en',
+      },
+      {
+        id: 'brics-currency',
+        url: 'https://agenciabrasil.ebc.com.br/en/economia/noticia/2025-02/brics-should-enhance-use-local-currencies-among-member-countries',
+        language: 'en',
+      },
+      {
+        id: 'brics-rio',
+        url: 'https://dirco.gov.za/wp-content/uploads/2025/07/2025.07.05.-BRICS-Leaders-Declaration.pdf',
+        language: 'en',
+      },
+      {
+        id: 'brics-delhi',
+        url: 'https://www.pmindia.gov.in/en/news_updates/brics-new-delhi-declaration-building-for-resilience-innovation-cooperation-and-sustainability-september-12-2026',
+        language: 'en',
+      },
+      {
+        id: 'local-currency',
+        url: 'https://www.bcb.gov.br/estabilidadefinanceira/sml',
+        language: 'pt',
+      },
+      {
+        id: 'conference',
+        url: 'https://www.federalreserve.gov/econres/notes/feds-notes/fifth-conference-on-the-international-roles-of-the-u-s-dollar-stablecoins-digital-payments-and-the-ir-of-the-usd-20260716.html',
+        language: 'en',
+      },
+      {
+        id: 'dominant-currencies',
+        url: 'https://www.imf.org/en/publications/staff-discussion-notes/issues/2020/07/16/dominant-currencies-and-external-adjustment-48618',
+        language: 'en',
+      },
+    ],
+  },
 } as const satisfies Record<string, Story>;
 
 export type StoryId = keyof typeof STORIES;

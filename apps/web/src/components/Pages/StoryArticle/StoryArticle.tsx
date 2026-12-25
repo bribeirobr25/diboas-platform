@@ -10,6 +10,8 @@ import { StoryText } from './StoryText';
 import { GrowingBalance } from './figures/GrowingBalance';
 import { ThreeChanges } from './figures/ThreeChanges';
 import { BreadPrice } from './figures/BreadPrice';
+import { CurrencyJobs } from './figures/CurrencyJobs';
+import { ExchangeExample } from './figures/ExchangeExample';
 import { ChangingValue, FixedInterest } from './figures/ValueBars';
 import styles from './StoryArticle.module.css';
 
@@ -27,6 +29,8 @@ const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => 
     'changing-value': ChangingValue,
     'fixed-interest': FixedInterest,
     'bread-price': BreadPrice,
+    'currency-jobs': CurrencyJobs,
+    'exchange-example': ExchangeExample,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */
@@ -69,6 +73,9 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
           .filter((p) => p.section === block.id)
           .map((p, i) => (
             <Fragment key={p.place}>
+              {block.heads?.includes(i) ? (
+                <h3 className={styles.subheading}>{t(`sections.${block.id}.heads.${i}`)}</h3>
+              ) : null}
               <p className={styles.body}>{text(p.text, p.place)}</p>
               {block.figure?.after === i ? renderFigure(block.figure.id) : null}
               {photosAt(

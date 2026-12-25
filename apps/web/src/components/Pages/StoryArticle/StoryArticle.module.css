@@ -72,7 +72,8 @@
   }
 
   .title,
-  .heading {
+  .heading,
+  .subheading {
     hyphens: auto;
     hyphenate-limit-chars: 9 4 4;
   }
@@ -115,6 +116,17 @@
   line-height: 1.3;
   color: var(--color-slate-900);
   margin: 0;
+}
+
+/* A small heading inside a section: closer to its own paragraph than to the one before. */
+.subheading {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  color: var(--color-slate-900);
+  margin: var(--spacing-md) 0 calc(-1 * var(--spacing-xs));
+  break-after: avoid;
 }
 
 .body {
@@ -239,6 +251,41 @@
   font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--color-slate-700);
+}
+
+/* Four equal cards: two by two, side by side when the column has the room. */
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .jobs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-900);
+  hyphens: auto;
+}
+
+.job svg {
+  color: var(--color-teal-700);
 }
 
 .details {
@@ -391,6 +438,11 @@
   width: 27%;
   padding-left: 0;
   text-align: left;
+}
+
+/* Long names in the first column, short values beside them. */
+.tableWide th:first-child {
+  width: 42%;
 }
 
 .extra {

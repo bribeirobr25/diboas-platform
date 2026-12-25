@@ -134,6 +134,7 @@ describe('what each entry says of itself', () => {
       'franklin-compound-interest: debt',
       'growth-is-not-a-straight-line: saving',
       'germany-hyperinflation-1923: buying',
+      'dollar-role-scenarios: buying',
       'money-jobs: planning',
       'compound-interest: debt',
       'retirement: saving',

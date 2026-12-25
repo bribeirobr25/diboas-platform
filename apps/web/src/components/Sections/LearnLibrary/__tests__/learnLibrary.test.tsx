@@ -89,7 +89,7 @@ describe('the start page', () => {
         '/learn/conversations',
       ],
       [
-        '6 stories',
+        '7 stories',
         '/learn/bitcoin-history',
         '/learn/gold-history',
         '/learn/monetary-reforms',
@@ -444,7 +444,7 @@ describe('the two areas', () => {
     expect(list.map((a) => a.getAttribute('href'))).toEqual(stories.map((s) => s.href));
     expect(
       list.map((a) => a.textContent!.match(/(Explore the timeline|Read the story) $/)?.[1])
-    ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(4).fill('Read the story')]);
+    ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(5).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
 });

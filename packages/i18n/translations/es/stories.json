@@ -392,5 +392,137 @@
       "old-notes": "Bundesbank: tesoros de su colección de dinero, los billetes antiguos siguen en uso (página 25 del archivo)",
       "meaning": "Bundesbank: el valor de un dinero estable (página 115)"
     }
+  },
+  "dollar-role-scenarios": {
+    "title": "¿Y si cambiara el papel del dólar en el mundo?",
+    "searchTitle": "¿Y si cambiara el papel del dólar en la economía mundial?",
+    "description": "Entiende el papel del dólar en el comercio, las reservas y las deudas, qué ha cambiado y cuatro escenarios posibles para los precios y los préstamos.",
+    "category": "El dinero y lo que podemos comprar con él",
+    "format": "Escenarios hipotéticos · 8 min de lectura",
+    "subtitle": "Desde el precio de un viaje hasta el coste de un préstamo, mira cómo influyen las monedas internacionales en la vida cotidiana y qué podría pasar si su papel cambiara.",
+    "sections": {
+      "opening": {
+        "title": "Una pregunta en la mesa de casa",
+        "body": [
+          "Imagina que estás ahorrando para viajar al extranjero. Ya sabes cuánto cuesta el hotel en dólares estadounidenses. Pero ¿cuánto supondrá eso en la moneda en la que cobras tu sueldo? Piensa también en el café de la despensa, en el combustible de una furgoneta de reparto o en un negocio familiar que compra equipos de otro país. La moneda en la que se fija un precio puede importar aunque Estados Unidos no intervenga en la transacción.",
+          "Veamos para qué se utiliza el dólar en el mundo, qué ha cambiado realmente y qué cambios podemos imaginar. No estamos poniendo fecha al futuro."
+        ]
+      },
+      "jobs": {
+        "title": "Una moneda, varias funciones",
+        "body": [
+          "En Estados Unidos, la gente usa el dólar para expresar precios, pagar y llevar las cuentas. En el resto del mundo suele cumplir también otras funciones: las empresas fijan precios en dólares; bancos y empresas se financian y liquidan pagos en dólares; los bancos centrales mantienen parte de sus reservas de divisas en dólares. Las reservas son activos que los bancos centrales guardan para fines como hacer pagos a otros países. [dollar-role]",
+          "Un cambio en una función no tiene por qué cambiar las demás. Un banco puede liquidar pagos por otra red aunque la factura siga en dólares. Un banco central puede tener más euros mientras los importadores locales siguen debiendo dólares. Y el tipo de cambio, el precio de una moneda en otra, no mide qué parte del comercio mundial utiliza esa moneda."
+        ]
+      },
+      "events": {
+        "title": "¿Qué ha ocurrido realmente?",
+        "body": [
+          "En agosto de 1971, Estados Unidos dejó de cambiar dólares por oro al tipo oficial para las autoridades monetarias extranjeras. Cambió así un acuerdo internacional importante. Los billetes de dólar dentro del país no fueron suprimidos. [gold-window] Nuestra línea temporal del oro cuenta la historia completa: <gold1971>Termina la promesa oficial ligada al oro</gold1971>.",
+          "El 23 de marzo de 2009, Zhou Xiaochuan, entonces gobernador del banco central de China, propuso crear una moneda de reserva internacional que no dependiera de un solo país. Los Derechos Especiales de Giro (DEG) del Fondo Monetario Internacional (FMI) tendrían un papel mayor. Un DEG es un activo para las reservas oficiales, no el dinero en efectivo de tu cartera. Una propuesta no significa que los países hayan acordado sustituir al dólar. [reserve-proposal]",
+          "Un análisis del FMI de junio de 2024 describió un paso gradual de las reservas hacia una variedad mayor de monedas, mientras el dólar seguía siendo la principal moneda de reserva. Un análisis de julio de 2025 de la Reserva Federal, el banco central estadounidense, observó que su indicador combinado del uso internacional del dólar apenas había cambiado en los cinco años anteriores. Ambas cosas pueden ser ciertas a la vez: las reservas son solo una parte del uso internacional de una moneda. [dollar-role,reserve-shift]",
+          "En la publicación del FMI del 21 de diciembre de 2026, el dólar representaba el 56,33% de las reservas oficiales de divisas del mundo en el tercer trimestre de 2026, frente al 56,82% del trimestre anterior. El valor de las monedas también influye en estas participaciones. Esa cifra no es la proporción de todo el dinero, las compras o los ahorros del mundo. [reserve-data]",
+          "Los BRICS son un grupo de países que incluye a Brasil, Rusia, India, China y Sudáfrica. En 2025, cuando Brasil presidía el grupo, el negociador jefe de Brasil explicó que el grupo trabajaba para abaratar los pagos entre países y que en ese momento no hablaba de una moneda común. [brics-currency] En julio, la declaración de Río pidió a ministros y bancos centrales que siguieran hablando sobre la conexión de sistemas de pago y acogió con satisfacción el trabajo sobre financiación en monedas locales. [brics-rio] En septiembre de 2026, la declaración de Nueva Delhi animó a seguir hablando sobre soluciones prácticas de pago y dijo que no hay un modelo único para todos. [brics-delhi]",
+          "Algunas alternativas ya funcionan: el banco central de Brasil mantiene con Argentina, Uruguay y Paraguay un sistema que permite a los comerciantes que cumplen las condiciones pagar en su propia moneda. No sustituye al dólar en el mundo. [local-currency]",
+          "En una conferencia de la Reserva Federal, varios ponentes sostuvieron que nuevos medios digitales de pago vinculados al dólar podrían reforzar su uso. Es una opinión sobre lo que podría causar la tecnología, no un resultado que sepamos que va a producirse. [conference]"
+        ],
+        "heads": {
+          "0": "Un cambio que se produjo: 1971",
+          "1": "Una propuesta: 2009",
+          "2": "Lo que muestran las cifras: de 2024 a 2026",
+          "4": "Conversaciones que continúan: 2025 y 2026",
+          "5": "Una alternativa que ya existe",
+          "6": "Lo que debaten los especialistas: 2026"
+        }
+      },
+      "scenarios": {
+        "title": "Cuatro posibilidades, no cuatro etapas",
+        "body": [
+          "Ninguna de estas observaciones o propuestas demuestra que un cambio mundial del dinero sea inevitable, ocurra en todas partes a la vez o tenga fecha.",
+          "Las situaciones siguientes son imaginarias. Son alternativas que pueden coincidir, y no les asignamos probabilidades ni calendario.",
+          "Los contratos comerciales vigentes, la financiación disponible y los mercados conocidos pueden sostener el papel del dólar. Los nuevos medios de pago pueden seguir moviendo dólares. Una tienda que importa equipos puede continuar usando la misma moneda. El tipo de cambio y los precios pueden variar igualmente.",
+          "Los bancos centrales podrían mantener una combinación más variada de monedas y algunas empresas podrían firmar nuevos contratos en otras monedas. Un importador podría disponer de otras opciones para su próximo pedido, pero una deuda existente en dólares no cambia solo porque otra moneda se utilice más. El tipo de cambio depende de muchos factores, no solo de las reservas.",
+          "El comercio podría utilizar distintas monedas según la región o el tipo de transacción, sin una única sucesora del dólar. Quien recibe dinero del extranjero podría encontrarse con otro proceso de conversión o pago. Los costes, la facilidad para cambiar el dinero, tus derechos y la moneda del contrato seguirían siendo importantes.",
+          "Una crisis financiera grave o un cambio importante de política podría provocar fuertes fluctuaciones en los tipos de cambio, la financiación y los costes de importación. En ciertas circunstancias, las normas o las dificultades de un proveedor de pagos podrían afectar al acceso al dinero. El dólar podría ganar valor frente a unas monedas y perderlo frente a otras. Eso no cancelaría automáticamente las deudas, no borraría saldos ni suprimiría la moneda; importan los contratos, las leyes y la situación de cada institución."
+        ],
+        "heads": {
+          "2": "El dólar sigue utilizándose ampliamente",
+          "3": "La diversificación avanza poco a poco",
+          "4": "Varias monedas comparten un papel mayor",
+          "5": "Se produce una alteración repentina"
+        }
+      },
+      "household": {
+        "title": "¿Qué podría significar para una familia?",
+        "body": [
+          "Imagina un viaje de 1.000 dólares. Para simplificar, supongamos que un dólar cuesta 30 o 34 unidades de tu moneda local.",
+          "En el ejemplo B, el viaje cuesta 4.000 unidades locales más y la misma cuota en dólares cuesta 400 más. Los importes en dólares no han cambiado. Si el tipo de cambio se moviera en sentido contrario, el coste en moneda local bajaría, si todo lo demás se mantuviera igual. No damos por hecho cuál es tu moneda.",
+          "Si la moneda local compra menos dólares y el proveedor cobra en dólares, los ingredientes importados o el combustible pueden costar más en moneda local. [dominant-currencies] Pero también importan el transporte, los impuestos, los contratos, las existencias ya compradas y los precios que decide el vendedor. No todos los precios de la tienda cambian a la vez ni en la misma proporción.",
+          "Un sueldo en moneda local puede seguir igual cuando cambia el coste de una factura en dólares. Un sueldo cobrado en dólares y cambiado a moneda local puede dar más o menos unidades. En las deudas en moneda extranjera importan tanto las condiciones del préstamo como el tipo de cambio; en nuestro ejemplo, la cuota en dólares es fija. Lo que las empresas venden, pagan y piden prestado también puede afectar al trabajo y a los ingresos, pero no de la misma manera en todas partes. Quien gana y gasta dólares, por ejemplo en Estados Unidos o en Ecuador, no afronta la misma conversión en sus compras dentro del país; los precios y la financiación pueden cambiar de todos modos."
+        ],
+        "heads": {
+          "2": "La compra y la energía",
+          "3": "Sueldos y préstamos"
+        }
+      },
+      "questions": {
+        "title": "Tres preguntas para recordar",
+        "body": [
+          "¿En qué moneda está expresada la cantidad? ¿Qué permite comprar? ¿Y cuándo, y en qué condiciones, puedo utilizar ese dinero?",
+          "Son preguntas distintas. Que cambie el papel internacional del dólar no significa necesariamente que cambie la cifra de tu cuenta, y que esa cifra siga igual no dice qué podrás comprar con ella. Entender la diferencia ayuda a interpretar las noticias sin tener que predecir el futuro."
+        ],
+        "note": "Esta es una conversación educativa, no una previsión ni una recomendación financiera personal."
+      }
+    },
+    "figures": {
+      "currency-jobs": {
+        "title": "Cuatro funciones que puede cumplir una moneda",
+        "items": ["Precios", "Pagos", "Préstamos", "Reservas oficiales"],
+        "caption": "Una moneda puede cumplir distintas funciones. El orden y el tamaño no dicen nada sobre su importancia."
+      },
+      "exchange-example": {
+        "title": "Dos tipos de cambio imaginarios",
+        "columns": {
+          "what": "Importe o tipo de cambio",
+          "a": "Ejemplo A",
+          "b": "Ejemplo B"
+        },
+        "rows": [
+          {
+            "what": "Unidades locales por 1 dólar",
+            "a": "30",
+            "b": "34"
+          },
+          {
+            "what": "Viaje de 1.000 dólares",
+            "a": "30.000 unidades locales",
+            "b": "34.000 unidades locales"
+          },
+          {
+            "what": "Cuota de 100 dólares de un préstamo",
+            "a": "3.000 unidades locales",
+            "b": "3.400 unidades locales"
+          }
+        ],
+        "caption": "Ejemplo imaginario, no una cotización real. Conversiones antes de comisiones."
+      }
+    },
+    "nextStep": {
+      "title": "Sigue explorando",
+      "body": "Lee <reforms>Cuando los países cambian su dinero</reforms>, sobre cambios reales en Brasil, Argentina y Zimbabue, o <gold>Oro: la historia de un metal que valoramos</gold>, sobre el oro y el dinero a lo largo del tiempo."
+    },
+    "sources": {
+      "dollar-role": "Reserva Federal: papel internacional del dólar, 18 de julio de 2025",
+      "gold-window": "Federal Reserve History: el fin del cambio por oro, agosto de 1971",
+      "reserve-proposal": "BIS: propuesta de reforma de Zhou Xiaochuan, 23 de marzo de 2009",
+      "reserve-shift": "FMI: cómo cambia la composición de las monedas de reserva, 11 de junio de 2024",
+      "reserve-data": "FMI: datos de reservas, 21 de diciembre de 2026",
+      "brics-currency": "Agência Brasil: los BRICS y el uso de monedas locales, 24 de febrero de 2025",
+      "brics-rio": "BRICS: declaración de Río de Janeiro, julio de 2025, párrafos 49 y 50",
+      "brics-delhi": "BRICS: declaración de Nueva Delhi, 12 de septiembre de 2026, párrafo 90",
+      "local-currency": "Banco Central do Brasil: sistema de pagos en moneda local",
+      "conference": "Reserva Federal: informe de una conferencia sobre los papeles internacionales del dólar, 16 de julio de 2026",
+      "dominant-currencies": "FMI: monedas dominantes y precios en el comercio, julio de 2020"
+    }
   }
 }

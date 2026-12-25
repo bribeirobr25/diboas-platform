@@ -186,7 +186,7 @@ export const PAGE_SEO_CONFIG = {
   'learn/stories': {
     title: 'Money stories: real events and what they changed',
     description:
-      'Real stories about gold, Bitcoin, currency reforms, hyperinflation and compound interest, with sources, plus one example with invented numbers.',
+      'Real stories about gold, Bitcoin, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined scenarios for the dollar.',
     keywords: ['money stories', 'history of money', 'inflation stories', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
@@ -244,6 +244,17 @@ export const PAGE_SEO_CONFIG = {
       'Rentenmark',
       'purchasing power',
       'price of bread 1923',
+    ],
+  },
+  'learn/dollar-role-scenarios': {
+    title: "What if the US dollar's global role changed?",
+    description:
+      "Understand the dollar's role in trade, reserves and debt, what has actually changed, and four possible scenarios for everyday prices and borrowing.",
+    keywords: [
+      'role of the US dollar',
+      'reserve currency',
+      'exchange rates and prices',
+      'dollar scenarios',
     ],
   },
   'learn/compound-interest': {

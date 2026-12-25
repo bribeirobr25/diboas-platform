@@ -50,6 +50,10 @@ import {
   Download,
   Calculator,
   MessageCircle,
+  Tag,
+  ArrowLeftRight,
+  FileText,
+  Landmark,
   type LucideIcon as LucideIconType,
 } from 'lucide-react';
 
@@ -110,6 +114,11 @@ export {
   // The areas of the Learn start page (docs #412)
   Calculator,
   MessageCircle,
+  // The four jobs of a currency (docs #419)
+  Tag,
+  ArrowLeftRight,
+  FileText,
+  Landmark,
 };
 
 export type { LucideIconType };

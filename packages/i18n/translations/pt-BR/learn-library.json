@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Sete papos para explorar. Não é preciso terminar na ordem.",
-    "stories": "Explore fatos reais e o que eles mudaram, além de um exemplo com números inventados. Nada disso é previsão."
+    "stories": "Explore fatos reais e o que eles mudaram, além de um exemplo com números inventados e de cenários imaginados para o dólar. Nada disso é previsão."
   },
   "seo": {
     "conversations": {
@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Histórias do dinheiro: fatos reais e o que eles mudaram",
-      "description": "Histórias reais sobre ouro, Bitcoin, reformas monetárias, hiperinflação e juros compostos, com fontes, e um exemplo com números inventados."
+      "description": "Histórias reais sobre ouro, Bitcoin, reformas monetárias, hiperinflação e juros, com fontes, além de exemplos inventados e cenários imaginados para o dólar."
     }
   },
   "search": {
@@ -110,7 +110,8 @@
       "germany-hyperinflation-1923": "inflação hiperinflação preços sobem subir custo de vida",
       "monetary-reforms": "inflação preços moeda real",
       "gold-history": "inflação preços",
-      "bitcoin-history": "cripto criptomoeda criptomoedas"
+      "bitcoin-history": "cripto criptomoeda criptomoedas",
+      "dollar-role-scenarios": "moeda de reserva moedas câmbio BRICS cenários futuro comércio"
     }
   },
   "kindWords": {

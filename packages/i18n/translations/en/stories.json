@@ -392,5 +392,137 @@
       "old-notes": "Bundesbank: treasures of its money collection, old notes stay in use (page 25 of the file)",
       "meaning": "Bundesbank: the value of stable money (page 115)"
     }
+  },
+  "dollar-role-scenarios": {
+    "title": "What if the dollar's role in the world changed?",
+    "searchTitle": "What if the US dollar's global role changed?",
+    "description": "Understand the dollar's role in trade, reserves and debt, what has actually changed, and four possible scenarios for everyday prices and borrowing.",
+    "category": "Money and purchasing power",
+    "format": "Hypothetical scenarios · 8 min read",
+    "subtitle": "From the price of a trip to the cost of borrowing, explore how international currencies touch everyday life, and what might happen if their roles shifted.",
+    "sections": {
+      "opening": {
+        "title": "A question at the kitchen table",
+        "body": [
+          "Imagine you are saving for a trip abroad. You already know how much the hotel costs in US dollars. But what will that price mean in the currency in which you earn your salary? Or think about the coffee in the cupboard, the fuel in a delivery van, or a family business buying equipment abroad. The currency behind a price can matter even when the United States is not on either side of the transaction.",
+          "Let's look at what the dollar does around the world, what has really changed, and what kinds of changes we can imagine. We are not setting a date for the future."
+        ]
+      },
+      "jobs": {
+        "title": "One currency, several jobs",
+        "body": [
+          "In the United States, people use the dollar to state prices, to pay and to keep accounts. Around the world it often does other jobs too: companies quote prices in dollars; banks and businesses borrow and settle payments in dollars; central banks hold part of their foreign exchange reserves in dollars. Reserves are assets that central banks keep for purposes such as meeting payments to other countries. [dollar-role]",
+          "A change in one job need not change the others. A bank might settle payments using a different network while the invoice is still in dollars. A central bank might hold more euros even while local importers still owe dollars. And an exchange rate, the price of one currency in another, does not measure how much of the world's trade uses that currency."
+        ]
+      },
+      "events": {
+        "title": "What has actually happened?",
+        "body": [
+          "In August 1971 the United States stopped exchanging dollars for gold at the official rate for foreign monetary authorities. An important international arrangement changed. Dollar notes at home were not abolished. [gold-window] Our gold timeline tells the whole story: <gold1971>The official promise about gold ends</gold1971>.",
+          "On 23 March 2009 Zhou Xiaochuan, then governor of China's central bank, proposed creating an international reserve currency that would not depend on any one country. The Special Drawing Rights (SDRs) of the International Monetary Fund (IMF) would play a larger part. An SDR is an asset for official reserves, not the banknotes in your wallet. A proposal does not mean that countries agreed to replace the dollar. [reserve-proposal]",
+          "An IMF analysis in June 2024 described a gradual shift of reserves into a wider range of currencies, while the dollar remained the leading reserve currency. A July 2025 analysis by the Federal Reserve, the US central bank, found that its combined measure of international dollar use had changed little over the previous five years. Both can be true together: reserves are just one part of how a currency is used internationally. [dollar-role,reserve-shift]",
+          "In the IMF release of 21 December 2026, dollars made up 56.33% of the world's official foreign exchange reserves in the third quarter of 2026, compared with 56.82% in the quarter before. Changes in the value of currencies also affect these shares. That number is not the share of all money, purchases or savings in the world. [reserve-data]",
+          "BRICS is a group of countries that includes Brazil, Russia, India, China and South Africa. In 2025, when Brazil chaired it, Brazil's chief negotiator explained that the group was working on cheaper payments between countries and was not discussing a common currency at that time. [brics-currency] In July, the group's Rio declaration asked ministers and central banks to keep discussing how payment systems could be connected, and welcomed work on financing in local currencies. [brics-rio] In September 2026, the New Delhi declaration encouraged further talks on practical payment solutions and said that no single approach fits all. [brics-delhi]",
+          "Some alternatives already operate: Brazil's central bank runs a system with Argentina, Uruguay and Paraguay that lets eligible traders pay in their own currencies. It does not replace the dollar worldwide. [local-currency]",
+          "At a Federal Reserve conference, several speakers argued that new digital means of payment linked to the dollar could strengthen its use. That is a view about what technology might do, not an outcome we know will occur. [conference]"
+        ],
+        "heads": {
+          "0": "A change that took place: 1971",
+          "1": "A proposal: 2009",
+          "2": "What the figures show: 2024 to 2026",
+          "4": "Talks that continue: 2025 and 2026",
+          "5": "An alternative that already exists",
+          "6": "What experts discuss: 2026"
+        }
+      },
+      "scenarios": {
+        "title": "Four possibilities, not four steps",
+        "body": [
+          "None of these observations or proposals shows that a worldwide change of money is inevitable, happens everywhere at once, or has a date.",
+          "The following situations are imaginary. They are alternatives, they may overlap, and we give them no probabilities and no timetable.",
+          "Existing trade contracts, available financing and familiar markets can sustain the dollar's role. New payment methods can still carry dollar payments. A shop importing equipment may keep using the same currency as before. Exchange rates and prices can still move.",
+          "Central banks could hold a wider mix of currencies, and some businesses might write new contracts in other currencies. An importer might have different choices for the next order, but an existing dollar debt does not change just because another currency becomes more popular. What happens to exchange rates depends on many factors, not only on reserves.",
+          "Trade might use different currencies in different regions or for different kinds of transactions, without a single successor to the dollar. Someone receiving money from abroad may see a different conversion or payment process. Costs, how easily money can be exchanged, your rights and the currency named in a contract would still matter.",
+          "A severe financial shock or a major policy change could make exchange rates, financing and imported costs swing sharply. In some circumstances, rules or difficulties at a payment provider could affect access to money. The dollar could gain value against some currencies and lose value against others. This would not automatically cancel debts, wipe out balances or abolish the currency; contracts, laws and the situation of each institution matter."
+        ],
+        "heads": {
+          "2": "The dollar remains widely used",
+          "3": "Diversification happens gradually",
+          "4": "Several currencies share a larger role",
+          "5": "A sudden disruption occurs"
+        }
+      },
+      "household": {
+        "title": "What could this mean for a household?",
+        "body": [
+          "Imagine a trip costing US$1,000. For simplicity, suppose that a dollar costs either 30 or 34 units of your local currency.",
+          "In example B, the trip costs 4,000 more local units, and the same dollar instalment costs 400 more. The dollar amounts have not changed. If the exchange rate moved in the opposite direction, the local cost would fall instead, all else being equal. We are not assuming which currency is yours.",
+          "If the local currency buys fewer dollars and the supplier charges in dollars, imported ingredients or fuel can cost more locally. [dominant-currencies] But transport, taxes, contracts, stock already on hand and the seller's own pricing also matter. Not every shelf price changes at once or by the same proportion.",
+          "A salary in local currency may stay the same when the cost of a bill in dollars changes. A wage paid in dollars and exchanged into local money might turn into more or fewer units. For debts in a foreign currency, both the loan terms and the exchange rate matter; our example keeps the dollar instalment fixed. What businesses sell, pay and borrow may also affect work and income, but not in the same way everywhere. Someone who earns and spends dollars, for example in the United States or Ecuador, does not face the same conversion when buying at home; prices and financing can still change."
+        ],
+        "heads": {
+          "2": "Groceries and energy",
+          "3": "Wages and borrowing"
+        }
+      },
+      "questions": {
+        "title": "Three questions worth keeping",
+        "body": [
+          "What currency is the amount stated in? What will it buy? And when, and under what conditions, can I use it?",
+          "Those are different questions. A different international role for the dollar does not necessarily change the number in your account, and a number that stays the same doesn't tell you what it will buy. Understanding the difference helps make sense of the news without having to predict the future."
+        ],
+        "note": "This is an educational conversation, not a forecast or a personal financial recommendation."
+      }
+    },
+    "figures": {
+      "currency-jobs": {
+        "title": "Four jobs a currency can do",
+        "items": ["Prices", "Payments", "Borrowing", "Official reserves"],
+        "caption": "One currency can do different jobs. The order and the size say nothing about their importance."
+      },
+      "exchange-example": {
+        "title": "Two imaginary exchange rates",
+        "columns": {
+          "what": "Amount or rate",
+          "a": "Example A",
+          "b": "Example B"
+        },
+        "rows": [
+          {
+            "what": "Local units for US$1",
+            "a": "30",
+            "b": "34"
+          },
+          {
+            "what": "Trip costing US$1,000",
+            "a": "30,000 local units",
+            "b": "34,000 local units"
+          },
+          {
+            "what": "Instalment of US$100 on a loan",
+            "a": "3,000 local units",
+            "b": "3,400 local units"
+          }
+        ],
+        "caption": "Imaginary example, not a real exchange rate. Conversions before fees."
+      }
+    },
+    "nextStep": {
+      "title": "Keep exploring",
+      "body": "Read <reforms>When countries change their money</reforms>, about real changes in Brazil, Argentina and Zimbabwe, or <gold>Gold: the story of a metal people value</gold>, about gold and money over time."
+    },
+    "sources": {
+      "dollar-role": "Federal Reserve: international role of the dollar, 18 July 2025",
+      "gold-window": "Federal Reserve History: the end of the exchange into gold, August 1971",
+      "reserve-proposal": "BIS: Zhou Xiaochuan's reform proposal, 23 March 2009",
+      "reserve-shift": "IMF: how the mix of reserve currencies is changing, 11 June 2024",
+      "reserve-data": "IMF: reserve data, 21 December 2026",
+      "brics-currency": "Agência Brasil: BRICS and the use of local currencies, 24 February 2025",
+      "brics-rio": "BRICS: Rio de Janeiro declaration, July 2025, paragraphs 49 and 50",
+      "brics-delhi": "BRICS: New Delhi declaration, 12 September 2026, paragraph 90",
+      "local-currency": "Banco Central do Brasil: payment system in local currency",
+      "conference": "Federal Reserve: report on a conference about the dollar's international roles, 16 July 2026",
+      "dominant-currencies": "IMF: dominant currencies and prices in trade, July 2020"
+    }
   }
 }
