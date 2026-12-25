@@ -27,6 +27,7 @@ import {
   CalculatorVignettes,
   CompoundInterestCalculator,
 } from '@/components/Sections/CompoundInterestCalculator';
+import { ToolPanel } from '@/components/Sections/ToolPanel';
 import { TalkQuizFactory } from '@/components/Sections/TalkQuiz';
 import { LucideIcon, ArrowLeft, ArrowRight } from '@/components/UI/LucideIcon';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
@@ -154,10 +155,13 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const prevTalk = getPrevLiveLesson(lesson);
 
   // B-4a: the lesson -> tool funnel edge.
+  const { beat3Tool } = lesson.blocks;
   const toolHref =
-    lesson.blocks.beat3Tool.kind === 'toolCard'
-      ? lesson.blocks.beat3Tool.href
-      : '/tools/compound-interest';
+    beat3Tool.kind === 'toolCard'
+      ? beat3Tool.href
+      : beat3Tool.kind === 'toolPanel'
+        ? `/tools/${beat3Tool.tool}`
+        : '/tools/compound-interest';
   const handleToolDeepLink = () => {
     if (!enableAnalytics) return;
     analyticsService.track({
@@ -208,7 +212,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const beatLabels = [t('beat1.title'), t('beat2.title'), t('beat3.title')];
 
   const showVignettes = lesson.blocks.beat2Media === 'calculatorVignettes';
-  const embedsCalculator = lesson.blocks.beat3Tool.kind === 'embeddedCalculator';
+  const embedsCalculator = beat3Tool.kind === 'embeddedCalculator';
 
   const { example, ownClosingTitle } = lesson.blocks;
   const exampleAt = (beat: LessonExample['beat'], list: LessonExample['list']) =>
@@ -344,23 +348,31 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                * callback), and afterTool; the card is the C5 payoff so it
                * gets the prominent treatment. Same TOOL_DEEPLINK wire name. */
               <>
-                <LocaleLink
-                  className={styles.toolCard}
-                  href={toolHref}
-                  prefetch={false}
-                  onClick={handleToolDeepLink}
-                >
-                  {intl.formatMessage(
-                    { id: `${ns}.beat3.toolDeepLink` },
-                    {
-                      link: (chunks: React.ReactNode) => (
-                        <span key="tool-card-cta" className={styles.toolCardCta}>
-                          {chunks} <LucideIcon icon={ArrowRight} size="xs" />
-                        </span>
-                      ),
-                    }
-                  )}
-                </LocaleLink>
+                {beat3Tool.kind === 'toolPanel' ? (
+                  <ToolPanel
+                    tool={beat3Tool.tool}
+                    label={t('beat3.toolToggle')}
+                    onOpen={handleToolDeepLink}
+                  />
+                ) : (
+                  <LocaleLink
+                    className={styles.toolCard}
+                    href={toolHref}
+                    prefetch={false}
+                    onClick={handleToolDeepLink}
+                  >
+                    {intl.formatMessage(
+                      { id: `${ns}.beat3.toolDeepLink` },
+                      {
+                        link: (chunks: React.ReactNode) => (
+                          <span key="tool-card-cta" className={styles.toolCardCta}>
+                            {chunks} <LucideIcon icon={ArrowRight} size="xs" />
+                          </span>
+                        ),
+                      }
+                    )}
+                  </LocaleLink>
+                )}
                 <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
                 <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
               </>

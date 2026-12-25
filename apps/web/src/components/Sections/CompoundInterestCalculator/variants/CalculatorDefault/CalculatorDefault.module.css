@@ -285,6 +285,20 @@
   color: var(--color-slate-900);
 }
 
+.assumptionsTitle {
+  margin: 0 0 var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-800);
+}
+
+.assumptions {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding-left: var(--spacing-md);
+  list-style: disc;
+}
+
 .disclaimer {
   font-size: var(--font-size-xs);
   color: var(--color-slate-500);

@@ -100,5 +100,29 @@
     "appCtaHeadline": "Tu plan, con dinero de juguete.",
     "appCtaBody": "Crea tu propio plan en la App. No se mueve dinero real.",
     "ctaLabel": "Unirme a la lista de espera"
+  },
+  "contextual": {
+    "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
+    "close": "Cerrar herramienta",
+    "loading": "Cargando la herramienta…",
+    "error": "La herramienta no se ha cargado. Lo que estabas haciendo en esta página no ha cambiado.",
+    "retry": "Intentar de nuevo",
+    "fullTool": "Abrir la herramienta completa en la web",
+    "compound": {
+      "bank": "Referencia bancaria estimada",
+      "conservative": "Escenario ilustrativo ({scenarioConservative})",
+      "historical": "Escenario ilustrativo ({scenarioHistorical})",
+      "optimistic": "Escenario ilustrativo ({scenarioOptimistic})",
+      "recurringSummary": "En {years, plural, one {# año} other {# años}}, aportaciones equivalentes a {amount} al mes podrían convertirse en…",
+      "oneTimeSummary": "En {years, plural, one {# año} other {# años}}, un depósito único de {amount} podría convertirse en…",
+      "chartAriaLabel": "Gráfico de crecimiento compuesto ilustrativo que compara una referencia bancaria con tres escenarios de tipos constantes; no es una previsión.",
+      "assumptionsTitle": "Qué supone este ejemplo",
+      "rateNote": "Cada ejemplo usa el mismo tipo todos los años. Los resultados reales cambian de un año a otro y pueden ser negativos.",
+      "bankNote": "La referencia bancaria es una estimación para el idioma de esta página, no el tipo de tu cuenta.",
+      "currencyNote": "Los tipos de los tres escenarios están en dólares. Los resultados también incluyen una variación anual supuesta del tipo de cambio, basada en años pasados. Puede ser distinta.",
+      "costNote": "No se incluyen gastos, impuestos ni la subida de precios.",
+      "disclaimer": "Proyección solo educativa. No es asesoramiento financiero. Rentabilidades pasadas no garantizan resultados futuros. Toda inversión implica riesgo; puedes perder dinero. diBoaS no es un banco.",
+      "lastUpdated": "Última actualización de los supuestos de la calculadora:"
+    }
   }
 }

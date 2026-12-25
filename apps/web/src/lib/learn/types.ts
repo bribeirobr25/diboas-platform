@@ -7,6 +7,7 @@
  * it goes live); the invariants test makes every sync point fail loudly.
  */
 
+import type { PanelTool } from '@/lib/tools/panels';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import type { LessonSourceId } from './sources';
 
@@ -52,7 +53,10 @@ export interface LessonBlocks {
   /** Beat-2 media: Talk 1 renders the CalculatorVignettes table. */
   beat2Media?: 'calculatorVignettes';
   /** Beat-3 tool: Talk 1 embeds the calculator; other talks link out. */
-  beat3Tool: { kind: 'embeddedCalculator' } | { kind: 'toolCard'; href: string };
+  beat3Tool:
+    | { kind: 'embeddedCalculator' }
+    | { kind: 'toolCard'; href: string }
+    | { kind: 'toolPanel'; tool: PanelTool };
   /** Extra i18n namespaces this lesson's page must load (Talk 1: tools-shared). */
   extraNamespaces?: string[];
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */

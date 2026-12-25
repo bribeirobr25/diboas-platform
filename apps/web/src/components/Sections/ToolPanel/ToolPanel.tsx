@@ -1,0 +1,183 @@
+'use client';
+
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
+import { useTranslation } from '@diboas/i18n/client';
+import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
+import { LocaleLink } from '@/components/UI/LocaleLink';
+import { LucideIcon, ChevronDown } from '@/components/UI/LucideIcon';
+import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
+import type { PanelTool } from '@/lib/tools/panels';
+import { PANEL_TOOLS, type PanelToolProps } from './panelTools';
+import styles from './ToolPanel.module.css';
+
+const NO_ANSWER_MS = 15_000;
+/** The second click of a double click on "Close" lands on what moved up in its place. */
+const DOUBLE_CLICK_MS = 350;
+
+type PanelState = 'closed' | 'loading' | 'failed' | 'open';
+
+interface ToolPanelProps {
+  tool: PanelTool;
+  /** The words on the button. */
+  label: string;
+  onOpen?: () => void;
+}
+
+/** A calculator that opens right below its button, and closes again (docs #415). */
+export function ToolPanel({ tool, label, onOpen }: ToolPanelProps) {
+  const intl = useTranslation();
+  const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
+  const t = (key: string) => intl.formatMessage({ id: `tools-shared.contextual.${key}` });
+
+  const regionId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [state, setState] = useState<PanelState>('closed');
+  const [Tool, setTool] = useState<ComponentType<PanelToolProps> | null>(null);
+  const request = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const openedAtTop = useRef(0);
+  const stopSwallowing = useRef<(() => void) | undefined>(undefined);
+  const returnToToggle = useRef(false);
+
+  const forget = () => {
+    request.current += 1;
+    clearTimeout(timer.current);
+  };
+  useEffect(
+    () => () => {
+      forget();
+      stopSwallowing.current?.();
+    },
+    []
+  );
+
+  const load = () => {
+    forget();
+    const mine = request.current;
+    const settle = (next: PanelState) => {
+      if (mine !== request.current) return;
+      forget();
+      setState(next);
+    };
+    setState('loading');
+    timer.current = setTimeout(() => settle('failed'), NO_ANSWER_MS);
+    PANEL_TOOLS[tool]().then(
+      (component) => {
+        if (mine === request.current) setTool(() => component);
+        settle('open');
+      },
+      () => settle('failed')
+    );
+  };
+
+  const toggle = () => {
+    if (state !== 'closed') {
+      forget();
+      setState('closed');
+      return;
+    }
+    openedAtTop.current = toggleRef.current?.getBoundingClientRect().top ?? 0;
+    onOpen?.();
+    load();
+  };
+
+  const closeFromEnd = () => {
+    stopSwallowing.current?.();
+    stopSwallowing.current = swallowClicks(DOUBLE_CLICK_MS);
+    returnToToggle.current = true;
+    forget();
+    setState('closed');
+  };
+
+  // From the end of the panel, the reader goes back to the button, at the height where they pressed it.
+  useLayoutEffect(() => {
+    if (state !== 'closed' || !returnToToggle.current) return;
+    returnToToggle.current = false;
+    const button = toggleRef.current;
+    if (!button) return;
+    button.focus({ preventScroll: true });
+    scrollerOf(button).scrollBy({
+      top: button.getBoundingClientRect().top - openedAtTop.current,
+      behavior: 'instant',
+    });
+  }, [state]);
+
+  const isOpen = state !== 'closed';
+  const href = `/tools/${tool}`;
+
+  return (
+    <div className={styles.panel}>
+      <button
+        ref={toggleRef}
+        type="button"
+        className={`${styles.toggle} needs-scripts`}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? regionId : undefined}
+        onClick={toggle}
+      >
+        {label}
+        <LucideIcon icon={ChevronDown} size="sm" className={styles.arrow} />
+      </button>
+      <noscript>
+        <LocaleLink href={href} className={styles.fullTool} prefetch={false}>
+          {t('fullTool')}
+        </LocaleLink>
+      </noscript>
+
+      {isOpen ? (
+        <div id={regionId} role="region" aria-label={label} className={styles.region}>
+          <p className={styles.lead}>{t('lead')}</p>
+          <div role="status">
+            {state === 'loading' ? <p className={styles.note}>{t('loading')}</p> : null}
+            {state === 'failed' ? <p className={styles.note}>{t('error')}</p> : null}
+          </div>
+          {state === 'failed' ? (
+            <button type="button" className={styles.toggle} onClick={load}>
+              {t('retry')}
+            </button>
+          ) : null}
+          {state === 'open' && Tool ? (
+            <SectionErrorBoundary sectionId={`tool-panel-${tool}`} sectionType="lesson">
+              <Tool locale={locale} />
+            </SectionErrorBoundary>
+          ) : null}
+          <div className={styles.end}>
+            <LocaleLink href={href} className={styles.fullTool} prefetch={false}>
+              {t('fullTool')}
+            </LocaleLink>
+            <button type="button" className={styles.toggle} onClick={closeFromEnd}>
+              {t('close')}
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** For a moment a click does nothing, wherever it lands: no link followed, no focus taken away. */
+function swallowClicks(ms: number): () => void {
+  const swallow = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  const stop = () => {
+    clearTimeout(timer);
+    document.removeEventListener('mousedown', swallow, true);
+    document.removeEventListener('click', swallow, true);
+  };
+  const timer = setTimeout(stop, ms);
+  document.addEventListener('mousedown', swallow, true);
+  document.addEventListener('click', swallow, true);
+  return stop;
+}
+
+/** The part of the page that scrolls around an element: a story window's own, or the page. */
+function scrollerOf(element: HTMLElement): Element {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight)
+      return node;
+  }
+  return document.scrollingElement ?? document.documentElement;
+}

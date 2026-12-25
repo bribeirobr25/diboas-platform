@@ -100,5 +100,29 @@
     "appCtaHeadline": "Dein Plan, mit Spielgeld.",
     "appCtaBody": "Richte in der App einen eigenen Plan ein. Es fließt kein echtes Geld.",
     "ctaLabel": "Auf die Warteliste"
+  },
+  "contextual": {
+    "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
+    "close": "Rechner schließen",
+    "loading": "Rechner wird geladen…",
+    "error": "Der Rechner konnte nicht geladen werden. Deine Angaben auf dieser Seite sind unverändert.",
+    "retry": "Erneut versuchen",
+    "fullTool": "Vollständigen Rechner auf der Website öffnen",
+    "compound": {
+      "bank": "Geschätzter Bankzins als Referenz",
+      "conservative": "Beispielannahme ({scenarioConservative})",
+      "historical": "Beispielannahme ({scenarioHistorical})",
+      "optimistic": "Beispielannahme ({scenarioOptimistic})",
+      "recurringSummary": "Aus Einzahlungen, die {amount} pro Monat entsprechen, könnten in {years, plural, one {# Jahr} other {# Jahren}} werden…",
+      "oneTimeSummary": "Aus einer einmaligen Einlage von {amount} könnten in {years, plural, one {# Jahr} other {# Jahren}} werden…",
+      "chartAriaLabel": "Grafik zur beispielhaften Zinseszinsentwicklung mit einem Bank-Referenzwert und drei konstanten Zinssätzen; keine Prognose.",
+      "assumptionsTitle": "Was dieses Beispiel annimmt",
+      "rateNote": "Jedes Beispiel rechnet jedes Jahr mit demselben Zinssatz. Echte Ergebnisse ändern sich von Jahr zu Jahr und können negativ sein.",
+      "bankNote": "Der Bankzins ist eine Schätzung für die Sprache dieser Seite, nicht der Zinssatz deines Kontos.",
+      "currencyNote": "Die Zinssätze der drei Beispiele gelten in US-Dollar. In den Ergebnissen steckt auch eine angenommene jährliche Änderung des Wechselkurses, die auf vergangenen Jahren beruht. Sie kann anders ausfallen.",
+      "costNote": "Kosten, Steuern und steigende Preise sind nicht enthalten.",
+      "disclaimer": "Nur eine Beispielrechnung zum Lernen. Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren. diBoaS ist keine Bank.",
+      "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"
+    }
   }
 }

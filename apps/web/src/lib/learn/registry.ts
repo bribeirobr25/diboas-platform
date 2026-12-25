@@ -51,7 +51,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'compound-interest',
     next: 'pay-yourself-first',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/goal-savings' },
+      beat3Tool: { kind: 'toolPanel', tool: 'goal-savings' },
+      extraNamespaces: ['tools-shared', 'learn-compound-interest'], // the words of the calculator in the panel
       example: { beat: 'beat3', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },

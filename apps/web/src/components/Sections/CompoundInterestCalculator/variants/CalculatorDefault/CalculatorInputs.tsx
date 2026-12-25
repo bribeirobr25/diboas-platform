@@ -34,6 +34,8 @@ interface CalculatorInputsProps {
    * Undefined → use module-level `RANGE_MAX_RECURRING` (250) fallback.
    */
   recurringSliderMax?: number;
+  /** The caller shows the explanation of the years as text; no mouse needed. */
+  hideYearsTooltip?: boolean;
 }
 
 const CADENCE_OPTIONS: readonly Cadence[] = [
@@ -54,6 +56,7 @@ export function CalculatorInputs({
   onChange,
   maxYearsOverride,
   recurringSliderMax,
+  hideYearsTooltip = false,
 }: CalculatorInputsProps) {
   const intl = useTranslation();
   const baseId = useId();
@@ -160,9 +163,11 @@ export function CalculatorInputs({
       <div className={styles.field}>
         <label htmlFor={`${baseId}-years`} className={styles.label}>
           {labelYears}
-          <span className={styles.tooltip} title={yearsTooltip}>
-            <LucideIcon icon={Info} size="xs" />
-          </span>
+          {hideYearsTooltip ? null : (
+            <span className={styles.tooltip} title={yearsTooltip}>
+              <LucideIcon icon={Info} size="xs" />
+            </span>
+          )}
         </label>
         {/* UX-16 (F7-F11 review P2-a, 2026-07-10): typed entry beside the slider —
             same dual-bound pattern as the amount field above. */}

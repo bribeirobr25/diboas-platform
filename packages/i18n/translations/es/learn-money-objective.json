@@ -25,7 +25,7 @@
     "title": "Pongamos un objetivo imaginario",
     "intro": [
       "Si el viaje cuesta 600 € y ya tienes 200 €, **faltan 400 €**. Repartidos en cuatro meses serían **100 € al mes**, suponiendo que el precio no cambie y que no haya intereses.",
-      "La herramienta de objetivos por separado permite explorar cantidades de aportación, plazos y escenarios ilustrativos. No mueve dinero ni promete resultados. Puede incorporar supuestos de cambio de divisa; el ejemplo anterior solo resta y divide."
+      "La herramienta de abajo permite explorar cantidades de aportación, plazos y escenarios ilustrativos. No mueve dinero ni promete resultados. Puede incorporar supuestos de cambio de divisa; el ejemplo anterior solo resta y divide."
     ],
     "toolTagline": "Tu objetivo, tus números.",
     "afterTool": "Un objetivo ayuda a visualizar un plan; no es una obligación.",
@@ -39,7 +39,8 @@
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
       "toolsHub": "Explorar todas las herramientas"
-    }
+    },
+    "toolToggle": "Probar: Ahorro por metas"
   },
   "quiz": {
     "q1": {

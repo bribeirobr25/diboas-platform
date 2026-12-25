@@ -25,7 +25,7 @@
     "title": "Vamos imaginar uma meta?",
     "intro": [
       "Se uma viagem custa R$ 600 e você já tem R$ 200, **faltam R$ 400**. Em quatro meses, seriam **R$ 100 por mês**, supondo que o preço não mude e não haja juros.",
-      "A ferramenta de metas separada permite explorar valores de aporte e prazos e comparar cenários ilustrativos. Nada está sendo movimentado ou prometido. Os cenários podem incluir hipóteses cambiais; o exemplo acima é só uma conta de subtração e divisão."
+      "A ferramenta abaixo permite explorar valores de aporte e prazos e comparar cenários ilustrativos. Nada está sendo movimentado ou prometido. Os cenários podem incluir hipóteses cambiais; o exemplo acima é só uma conta de subtração e divisão."
     ],
     "toolTagline": "Sua meta, seus números.",
     "afterTool": "Uma meta ajuda a visualizar um plano; não é uma obrigação.",
@@ -39,7 +39,8 @@
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",
       "toolsHub": "Explorar todas as ferramentas"
-    }
+    },
+    "toolToggle": "Experimentar: Poupança por metas"
   },
   "quiz": {
     "q1": {

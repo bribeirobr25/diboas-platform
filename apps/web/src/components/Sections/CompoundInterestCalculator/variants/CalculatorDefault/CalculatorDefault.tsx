@@ -15,6 +15,8 @@ import {
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
+import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
+import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
@@ -44,6 +46,11 @@ interface CalculatorDefaultProps {
    * C6 close (TOOLS_41_DEFECTS_FIX_PLAN.md §4.5, 2026-05-26): see factory prop.
    */
   recurringSliderMax?: number;
+  /**
+   * `contextual` is the calculator inside a talk or story (docs #415): same inputs, same math, but neutral words,
+   * four equal lines and the assumptions in plain sight.
+   */
+  presentation?: 'standard' | 'contextual';
 }
 
 export function CalculatorDefault({
@@ -54,6 +61,7 @@ export function CalculatorDefault({
   engine = 'lesson',
   enablePathDependent = false,
   recurringSliderMax,
+  presentation = 'standard',
 }: CalculatorDefaultProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
@@ -154,15 +162,20 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
+  const isContextual = presentation === 'contextual';
+  const contextual = (key: string) =>
+    intl.formatMessage({ id: `tools-shared.contextual.compound.${key}` });
   const disclaimer = intl.formatMessage({
-    id:
-      engine === 'lesson'
+    id: isContextual
+      ? 'tools-shared.contextual.compound.disclaimer'
+      : engine === 'lesson'
         ? 'learn.redesign.lessonCalculator.disclaimer'
         : 'common.disclaimers.educationalProjection',
   });
   const lastUpdatedLabel = intl.formatMessage({
-    id:
-      engine === 'lesson'
+    id: isContextual
+      ? 'tools-shared.contextual.compound.lastUpdated'
+      : engine === 'lesson'
         ? 'learn.redesign.lessonCalculator.lastUpdatedLabel'
         : 'learn-compound-interest.lesson.lastUpdated.label',
   });
@@ -216,8 +229,30 @@ export function CalculatorDefault({
         onChange={setInputClamped}
         maxYearsOverride={retrospective ? MAX_RETROSPECTIVE_YEARS : undefined}
         recurringSliderMax={recurringSliderMax}
+        hideYearsTooltip={isContextual}
       />
-      <CalculatorOutputs output={displayedOutput} reducedMotion={reducedMotion} engine={engine} />
+      <CalculatorOutputs
+        output={displayedOutput}
+        reducedMotion={reducedMotion}
+        engine={engine}
+        presentation={presentation}
+      />
+      {isContextual ? (
+        <div className={styles.calibrationNote}>
+          <p className={styles.assumptionsTitle}>{contextual('assumptionsTitle')}</p>
+          <ul className={styles.assumptions}>
+            <li>{contextual('rateNote')}</li>
+            <li>{contextual('bankNote')}</li>
+            {engine === 'tool' && isHedgedCurrency(LOCALE_CURRENCY[input.locale]) ? (
+              <li>{contextual('currencyNote')}</li>
+            ) : null}
+            <li>{contextual('costNote')}</li>
+            <li>
+              {intl.formatMessage({ id: 'learn-compound-interest.calculator.yearsTooltip' })}
+            </li>
+          </ul>
+        </div>
+      ) : null}
       {engine === 'lesson' ? (
         <p className={styles.calibrationNote}>
           {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
