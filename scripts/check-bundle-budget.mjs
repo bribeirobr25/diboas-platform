@@ -133,7 +133,11 @@ const BUDGETS = {
   // Recalibrated 2026-12-25 (docs #415; was 3590, a local clean build hit 3588 / 81 files): the
   // calculators that open inside talks and stories, each a file fetched at the first click (Money
   // Jobs 10.5 KB; the plan and the business side stay on its tool page). 3660 leaves ~2%.
-  maxTotalJsKB: 3660,
+  // Recalibrated 2026-12-25 (docs #415, second time; was 3660, a local clean build hit 3717 / 86 files, main 3588 / 81):
+  // Currency Depreciation and Asset History open in their stories. Most of the growth is the bundler's own copies of the
+  // click-loaded calculators for one more kind of page (Gold); a reader loads 7 to 8 KB more at first on the two stories
+  // (Gold 1185 -> 1193 KB, before compression). No new library; peak asset cap unchanged. 3790 leaves ~2%.
+  maxTotalJsKB: 3790,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't
@@ -168,7 +172,8 @@ const BUDGETS = {
   // chunks, a local clean build 235. 245 = ~4% headroom over either.
   // LOWERED 2026-12-24: 71 files without the catalogue chunks. 80 leaves room for a few real ones.
   // Recalibrated 2026-12-25 (docs #415; was 80, hit 81): one file per calculator opened in place.
-  maxAssetCount: 86,
+  // And again the same day (was 86, hit 86): the two history calculators, and the copies named above.
+  maxAssetCount: 90,
 };
 
 if (!fs.existsSync(CHUNKS_DIR)) {

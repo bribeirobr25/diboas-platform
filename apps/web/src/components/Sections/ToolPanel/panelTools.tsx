@@ -41,4 +41,11 @@ export const PANEL_TOOLS: Readonly<Record<PanelTool, LoadPanelTool>> = {
   'goal-savings': compoundTool('goal-savings'),
   'money-jobs': moneyJobs,
   'budget-example': moneyJobs,
+  'currency-depreciation': async () =>
+    (
+      await import('@/components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationContextual')
+    ).CurrencyDepreciationContextual,
+  'asset-history': async () =>
+    (await import('@/components/Sections/AssetHistoryCalculator/AssetHistoryContextual'))
+      .AssetHistoryContextual,
 };

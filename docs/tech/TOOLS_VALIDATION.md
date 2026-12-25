@@ -10,7 +10,7 @@
 ## TL;DR
 
 - **Input data:** all 4 locales' FALLBACK_MARKET_DATA constants verified against May 2026 live sources (FDIC, BCB SGS, ECB MIR, BLS, IBGE, Eurostat, Destatis). Monthly OHLC time-series (8 assets × 142–192 months, 8 of 12 currency pairs × 191 months) refreshed via the K.3 weekly runbook.
-- **Formulas:** annuity FV, lump-sum FV, monthly-iterative time-to-target, purchasing power, horizon-matched currency-hedge CAGR, path-dependent FX walk, BTC DCA monthly replay, poupança regime-switch. All math reproduces the existing test suite (971/971 passing as of 2026-05-30; was 969/969 at the 2026-05-26 audit-bundle v1.9 baseline after the tools-defects fix plan v1.4 execution + CTO-board v3 audit fixes + FX-16 D1 adoption + post-FX-16 audit-pass priority-inversion tests + §6.1 cashUsdEquivalent clamp regression tests; +2 from Phase 0-2 security work 2026-05-30 — both middleware regression guards, NOT tools-domain tests, so the tools-subset count is unchanged at 969; was 868 pre-FX-16) and the live production renders.
+- **Formulas:** annuity FV, lump-sum FV, monthly-iterative time-to-target, purchasing power, currency hedge with one calibrated yearly change per currency, path-dependent FX walk, BTC DCA monthly replay, poupança regime-switch. All math reproduces the existing test suite (971/971 passing as of 2026-05-30; was 969/969 at the 2026-05-26 audit-bundle v1.9 baseline after the tools-defects fix plan v1.4 execution + CTO-board v3 audit fixes + FX-16 D1 adoption + post-FX-16 audit-pass priority-inversion tests + §6.1 cashUsdEquivalent clamp regression tests; +2 from Phase 0-2 security work 2026-05-30 — both middleware regression guards, NOT tools-domain tests, so the tools-subset count is unchanged at 969; was 868 pre-FX-16) and the live production renders.
 - **Results:** verified against Bar-signed product-truth gates (PT1 R$7,336,100 reproduces exactly; PT2 toggle delta 18.33% for S&P 2010 DCA — within PT2 ±2pp gate; **PT3' €541,891** reproduces exactly — re-signed 2026-05-26 per FX-16 adoption D1+D2, retired prior PT3 €608,815 which reflected the now-corrected EUR field-placement error (`annualDepreciation` was carrying a retrospective endpoint-pair CAGR; now carries the locked forward calibration assumption 0.55%); BTC_RECON $261,202 — updated from $254,188 after F1 dedup fix). Edge cases produce expected behavior (1200-month cap → Infinity for unreachable targets; sentinel 0 on insufficient data; calm-framing range display for high-volatility BTC paths).
 - **Negative scenarios:** zero / negative / NaN inputs handled per Phase D §P7 graceful-fallback contract (sentinel return, no throws inside render).
 - **One real defect surfaced (RESOLVED v1.4):** Asset History UI hardcoded start-month to July-for-2010 / January-otherwise, but BTC Yahoo data only started September 2014, causing BTC + 2010-2014 to throw `AssetHistoryDataError`. Resolved by the audit-bundle v1.4 CoinMetrics community-tier backfill (daily `PriceUSD` 2010-07 → 2014-08, aggregated to monthly OHLC, spliced with Yahoo 2014-09 onwards). BTC 2010 DCA $100/mo now produces ~$534M LOW-confidence result, INSIDE the research-anchored $500M-$1.5B legacy range. See §6 finding D-1 (closed).
@@ -74,7 +74,7 @@ The copy states these through `lib/compound-interest/scenarioCopy.ts` (catalogue
 | de     | 2.9% (Destatis HICP) |      4.1% |               41.0% |      2.12% |
 | es     | 3.5% (Eurostat HICP) |      4.1% |               41.0% |      2.12% |
 
-### FX depreciation (live horizon-matched CAGRs from `monthlyFx.json`)
+### FX depreciation (one calibrated yearly change per currency; live CAGRs from `monthlyFx.json` for comparison)
 
 As of 2026-05 (the card itself computes its yearly rate from its two anchors since 2026-11-10: EUR 1.22%, BRL 6.19%, `5.854`):
 
@@ -142,7 +142,7 @@ The "5y / 10y / full-series CAGR" columns are the live retrospective values deri
 
 ```
 monthlyEquivalent = cadenceToMonthly(amount, cadence)
-depreciation = currency === 'USD' ? 0 : deriveHorizonMatchedCAGR(monthlySeries.fx[currency], years)
+depreciation = currency === 'USD' ? 0 : resolveHorizonMatchedDepreciation(currency, years)  // the calibrated change; the CAGR only without one
 effectiveAPY(usdPct) = (1 + usdPct/100) × (1 + depreciation) − 1
 
 if oneTime:  FV = amount × (1 + r)^years
@@ -181,7 +181,7 @@ otherwise:    FV = monthlyEquivalent × ((1+i)^n − 1)/i   where i = (1+r)^(1/1
 | es     |                                                                                                    5.62% | $0.12 |
 | de     |                                                                                                    5.62% | $0.12 |
 
-_Note: the pt-BR 0.29% effective rate at 1-year horizon is a sign of the horizon-matched-CAGR formula returning a near-zero BRL CAGR for the trailing 12 months (May 2025 → May 2026 USD/BRL was approximately flat). For longer horizons (25y), it correctly returns the 6.21% CAGR. **This is the documented "1-year window gets the most recent 12 months only" behavior** and is mathematically correct per the v1.1 §6.1 lock._
+_Note (before FX-16, 2026-05-26; today every horizon uses 6.21%): the pt-BR 0.29% effective rate at 1-year horizon is a sign of the horizon-matched-CAGR formula returning a near-zero BRL CAGR for the trailing 12 months (May 2025 → May 2026 USD/BRL was approximately flat). For longer horizons (25y), it correctly returns the 6.21% CAGR. **This is the documented "1-year window gets the most recent 12 months only" behavior** and is mathematically correct per the v1.1 §6.1 lock._
 
 ### Edge case: INPUT_BOUNDS.amount.max × 14% × 40y oneTime × 4 locales
 
@@ -604,15 +604,15 @@ Brazil's 5.9% inflation rate compounds the most over 30 years.
 
 **Objective:** Compare 3 outcomes for holding cash in a non-USD currency: cash idle, bank yield, a diBoaS strategy (an illustrative scenario based on the long-run S&P 500, W-D2 `5.931`).
 **Value to users:** Demonstrates the dual cost of local currency depreciation + inflation. For Brazilian users, the BRL depreciation case is particularly material.
-**Tool purpose:** Forward mode uses `calculateWithCurrencyHedge` with horizon-matched CAGR. Retrospective mode uses `calculateCurrencyDepreciationRetrospective` (then and now, no scenario figure). The path-dependent hedge (`calculateMonthlyPathDependentHedge`, hand-typed per-period FX averages) is used only by goal savings' "Since 2010" mode, through `calculateCompoundProjectionPathDependent` (W-D2 correction).
+**Tool purpose:** Forward mode uses `calculateWithCurrencyHedge` with the calibrated yearly change of the currency (the same for every horizon; the page calls it an assumption since docs #415). Retrospective mode uses `calculateCurrencyDepreciationRetrospective` (then and now, no scenario figure). The path-dependent hedge (`calculateMonthlyPathDependentHedge`, hand-typed per-period FX averages) is used only by goal savings' "Since 2010" mode, through `calculateCompoundProjectionPathDependent` (W-D2 correction).
 
 ## 8.2 Input data from system
 
-| Field                                 | Source    | Use                                                                                                                                        |
-| ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `bankRates[bankSourceLocale].savings` | FALLBACK  | Bank yield in local currency                                                                                                               |
-| `monthlySeries.fx[currency]`          | Data file | Horizon-matched depreciation (forward); the retrospective mode uses the fixed Jan-2010 → anchor pair, not a monthly walk (W-D2 correction) |
-| `scenarioRates.historical` (10%)      | FALLBACK  | diBoaS USD nominal rate                                                                                                                    |
+| Field                                 | Source    | Use                                                                                                                                                                       |
+| ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bankRates[bankSourceLocale].savings` | FALLBACK  | Bank yield in local currency                                                                                                                                              |
+| `monthlySeries.fx[currency]`          | Data file | Fallback only, for a currency without a calibrated constant (forward); the retrospective mode uses the fixed Jan-2010 → anchor pair, not a monthly walk (W-D2 correction) |
+| `scenarioRates.historical` (10%)      | FALLBACK  | diBoaS USD nominal rate                                                                                                                                                   |
 
 ## 8.3 Input data from user
 
@@ -651,6 +651,8 @@ diboasFV = amount × (1 + effectiveAPY)^years
 | ------- | ----------------: | ---------------------------------------------------: |
 | 5y      |             0.05% |                                             R$80,719 |
 | **10y** |         **4.60%** | **R$203,358** (2.5× the 5y FV — long-horizon weight) |
+
+> Before FX-16 (2026-05-26). Today every horizon uses the same calibrated change (BRL 6.21%), so these two rows no longer occur.
 
 This is the "horizon-matched window saturation" behavior — longer horizons pull in the 2014–2016 + 2020–2022 BRL collapses, dramatically lifting the effective rate.
 
@@ -885,6 +887,8 @@ The discontinuity at Selic=8.5% boundary is documented and intentional (it's the
 **Fix applied:** CoinMetrics community-tier `PriceUSD` daily 2010-07 → 2014-08 aggregated to monthly OHLC and spliced with Yahoo BTC-USD 2014-09 onwards. Splice point validated at 2014-08-31 → 2014-09-01 (2.6% day-to-day drop, within normal BTC volatility). BTC 2010 DCA $100/mo now produces ~$534M LOW-confidence result, INSIDE the research-anchored $500M-$1.5B legacy envelope. Also resolved by audit finding A2 (data-driven first-month lookup replacing the July-for-2010 hardcode). Fetcher: `apps/web/scripts/data-fetchers/fetch-btc-coinmetrics.mjs` (reproducibility script).
 
 ### D-2 [Low] — Compound Interest 1-year horizon for non-USD locales reads near-zero CAGR
+
+> Closed by FX-16 (2026-05-26): the calibrated change is used at every horizon.
 
 **Tools affected:** `/tools/compound-interest`, retirement, goal-savings, etc. — anywhere with very short horizon and non-USD locale.
 **Symptom:** A 1-year horizon pulls only the trailing 12 months of FX data. For BRL, May 2025 → May 2026 was approximately flat (USD/BRL stayed near 5.0). The horizon-matched CAGR returns ~0.05% — a faithful reflection of the data but counter-intuitive given the 16-year trend.

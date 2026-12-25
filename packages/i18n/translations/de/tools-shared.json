@@ -110,7 +110,9 @@
       "compound-interest": "Ausprobieren: Zinseszins",
       "goal-savings": "Ausprobieren: Zielsparen",
       "money-jobs": "Ausprobieren: Geld mit Aufgabe",
-      "budget-example": "Ein Haushaltsbeispiel ausprobieren"
+      "budget-example": "Ein Haushaltsbeispiel ausprobieren",
+      "currency-depreciation": "Ausprobieren: Währungs-Wertverlust",
+      "asset-history": "Ausprobieren: Vermögensverlauf"
     },
     "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
     "close": "Rechner schließen",
@@ -134,6 +136,8 @@
       "costNote": "Kosten, Steuern und steigende Preise sind nicht enthalten.",
       "disclaimer": "Nur eine Beispielrechnung zum Lernen. Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren. diBoaS ist keine Bank.",
       "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"
-    }
+    },
+    "followsChoice": "Die Berechnung richtet sich nach dem im Rechner ausgewählten Land oder der Währung, nicht automatisch nach deinem Wohnort.",
+    "recentData": "Dieser Rechner nutzt aktuelle Daten. Er berechnet nicht das Jahr {year}."
   }
 }

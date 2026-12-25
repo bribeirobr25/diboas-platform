@@ -23,9 +23,9 @@ import { compoundToolSettings, PANELS, type PanelTool } from '@/lib/tools/panels
 import { ToolPanel } from '..';
 import { AMOUNT_ERROR, EVERYWHERE, NEVER, OPEN, withTexts, words } from './panelSupport';
 
-/** Money Jobs has its own words and figures: `moneyJobsWords.test.tsx`. */
-const TOOLS = (Object.keys(PANELS) as PanelTool[]).filter(
-  (tool) => PANELS[tool].href !== '/tools/money-jobs'
+/** The others have their own words and figures: `moneyJobsWords.test.tsx`, `historyToolsWords.test.tsx`. */
+const TOOLS = (Object.keys(PANELS) as PanelTool[]).filter((tool) =>
+  ['/tools/compound-interest', '/tools/goal-savings'].includes(PANELS[tool].href)
 );
 const CASES = TOOLS.flatMap((tool) => SUPPORTED_LOCALES.map((l) => [tool, l] as const));
 

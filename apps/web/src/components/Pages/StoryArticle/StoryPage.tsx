@@ -12,20 +12,25 @@ import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { SEOMetadataFactory } from '@/lib/seo';
 import { getStory, storyTool, type StoryId } from '@/lib/stories/registry';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
-import type { PanelTool } from '@/lib/tools/panels';
+import { PANELS, type PanelTool } from '@/lib/tools/panels';
 import { StoryArticle } from './StoryArticle';
 
 /** A story sends no texts to the browser; its calculator brings its own, and the market data it starts with. */
 async function StoryToolPanel({ tool, locale }: { tool: PanelTool; locale: SupportedLocale }) {
   const [messages, snapshot] = await Promise.all([
     loadPanelMessages(locale, tool),
-    marketDataService.get(),
+    PANELS[tool].needsMarketData ? marketDataService.get() : null,
   ]);
+  const panel = <ToolPanel tool={tool} />;
   return (
     <PageI18nProvider pageMessages={messages}>
-      <MarketDataContextProvider initialSnapshot={toClientSnapshot(snapshot)}>
-        <ToolPanel tool={tool} />
-      </MarketDataContextProvider>
+      {snapshot ? (
+        <MarketDataContextProvider initialSnapshot={toClientSnapshot(snapshot)}>
+          {panel}
+        </MarketDataContextProvider>
+      ) : (
+        panel
+      )}
     </PageI18nProvider>
   );
 }
