@@ -2,7 +2,7 @@ import { cn } from '@diboas/ui';
 import styles from '../StoryArticle.module.css';
 
 interface TwoExamplesProps {
-  id: 'exchange-example' | 'token-example' | 'two-promises' | 'two-services';
+  id: 'exchange-example' | 'token-example' | 'two-promises' | 'two-services' | 'two-speeds';
   rows?: number;
   /** Its cells hold sentences, which may wrap; an amount never does. */
   words?: boolean;
@@ -57,3 +57,4 @@ export const TwoPromises = ({ t }: FigureProps) => (
   <TwoExamples id="two-promises" rows={2} words t={t} />
 );
 export const TwoServices = ({ t }: FigureProps) => <TwoExamples id="two-services" words t={t} />;
+export const TwoSpeeds = ({ t }: FigureProps) => <TwoExamples id="two-speeds" words t={t} />;

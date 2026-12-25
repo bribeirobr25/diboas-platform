@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Want to explore this with an example?",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation. You can also read <germany>When tomorrow's groceries cost more</germany>, about daily life in Germany in 1923."
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. <practice>Practice mode</practice> lets you explore goals using fictitious credits, without moving real money. Neither is a prediction or financial recommendation. You can also read <germany>When tomorrow's groceries cost more</germany>, about daily life in Germany in 1923. <hyperinflation>When prices rise too fast</hyperinflation> tells how Zimbabwe's prices ran away before that, beside Germany and Hungary."
     },
     "details": {
       "title": "What is a financial reset?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Keep exploring",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation. You can also read <reforms>When countries change their money</reforms>, three true stories from Brazil, Argentina and Zimbabwe."
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation. You can also read <reforms>When countries change their money</reforms>, three true stories from Brazil, Argentina and Zimbabwe. The comparison with Hungary and Zimbabwe is in <hyperinflation>When prices rise too fast</hyperinflation>."
     },
     "sources": {
       "war": "Germany's central bank (Bundesbank): inflation, lessons from history",
@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Four jobs a currency can do",
-        "items": [
-          "Prices",
-          "Payments",
-          "Borrowing",
-          "Official reserves"
-        ],
+        "items": ["Prices", "Payments", "Borrowing", "Official reserves"],
         "caption": "One currency can do different jobs. The order and the size say nothing about their importance."
       },
       "exchange-example": {
@@ -770,6 +765,127 @@
       "fdic-2024": "FDIC, the US deposit insurer: when insurance passes through to the customer (2024)",
       "ftc-scams": "FTC, the US consumer protection agency: scams with payment apps",
       "ftc-codes": "FTC, the US consumer protection agency: verification codes"
+    }
+  },
+  "hyperinflation-history": {
+    "title": "When prices rise too fast",
+    "searchTitle": "Hyperinflation explained: Germany, Hungary and Zimbabwe",
+    "description": "What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions.",
+    "category": "Money and purchasing power",
+    "format": "Story · 8 min read",
+    "subtitle": "Germany, Hungary and Zimbabwe: three times when money stopped doing its job, and what people did then.",
+    "sections": {
+      "opening": {
+        "title": "When does a price rise become something bigger?",
+        "body": [
+          "Imagine you are paid on Friday and go shopping on Saturday. Your list is the same as last week, but every price on it has gone up. Your wage has not. Now imagine that it happens again on Monday.",
+          "One expensive tomato does not tell us much. Inflation is a broad rise in prices, measured with a whole basket of goods and services. Economists usually speak of hyperinflation when prices rise by more than 50% in a single month. It counts as over when the monthly rise falls below that line and stays there for at least a year. [definition] An economist drew this line, not the law, and a household can be in trouble long before it is reached.",
+          "More than 50% in a month is something quite different from 50% in a year. The table uses exactly 50%, the edge of that line."
+        ]
+      },
+      "germany": {
+        "title": "Germany · Paid every day (1923)",
+        "body": [
+          "The German state had paid for the First World War mostly with borrowed money, and more and more of it came from the central bank, which printed the notes. After the war there were debts, reparations and a shattered economy. In 1923 the mark lost value almost by the day. In many places wages were paid daily, and people hurried to turn them into goods. In November 1923 the Rentenmark began to replace the mark. [germany-history] The old notes stayed in use for a while.",
+          "What a kilo of bread cost, and how people got through it, is a story of its own: <germany>When tomorrow's groceries cost more</germany>."
+        ]
+      },
+      "hungary": {
+        "title": "Hungary · Counting in coal and cooking oil (1945–46)",
+        "body": [
+          "In 1945–46, by estimates, Hungary's national income was less than half of what it had been before the war. More and more banknotes were printed, and the pengő, the currency of the time, lost value faster and faster. In the end the amounts on the notes were so hard to follow that customers could tell them apart only by their colour. [hungary-forint]",
+          "Long before that, people had begun looking for another measure. They counted in gold, in foreign money or in ordinary goods. Around New Year 1946, 100 kilos of good coal could be exchanged for one litre of cooking oil. [hungary-forint] Imagine doing your weekly shopping like that. You have coal and need oil, so first you have to find somebody who has oil and needs coal.",
+          "On 1 August 1946 a new currency arrived, the forint. It was one part of a larger plan. The state put its budget in order, prices were set anew, and goods were stored beforehand so that there was something to buy. Wages were set far below their pre-war level. [hungary-forint] Together these steps ended the chaos. They did not give people back what they had lost."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbabwe · When people left their own money behind (2007–09)",
+        "body": [
+          "Zimbabwe's economy had been shrinking for years, and the central bank paid more and more of the state's bills with new money. In April 2007 prices doubled within a single month for the first time, and from October they did so month after month. [zimbabwe-prices] By November 2008, according to later research, they doubled almost every day. [zimbabwe-history]",
+          "By then the whole country was in crisis. At the end of 2008 most schools and many hospitals had closed. [zimbabwe-services] People had already turned to foreign money or to bartering. In early 2009 the authorities officially accepted several foreign currencies, among them the US dollar, and prices stabilised. [zimbabwe-history]",
+          "A different currency did not solve every problem, and the story did not end there. Zimbabwe has changed its money more than once since then. You can read about 2024 in <reforms>When countries change their money</reforms>."
+        ]
+      },
+      "in-common": {
+        "title": "What the three have in common",
+        "body": [
+          "Each story began differently: a lost war, a country in ruins, a long decline. In all three, a great deal of new money met too few goods. [germany-history,hungary-forint,zimbabwe-history] And once people expect their money to be worth less tomorrow, they spend it today, which pushes prices up even more.",
+          "The endings have something in common too. A new currency, or a foreign one, came together with changes to the state's budget. Research on such endings points the same way: new banknotes alone are not enough. [hungary-forint,zimbabwe-history,endings]",
+          "Three things are easily mixed up. Hyperinflation is an extremely fast rise in prices in general. A currency reform changes the money itself, as Brazil did in 1994 with the real, after years of very fast price rises. [real-plan] A financial crisis hits banks, loans and jobs, as in the United States and many other countries from 2007 to 2009. [great-recession] They can come together, but they are not the same: that crisis did not bring hyperinflation to the world."
+        ]
+      },
+      "basket": {
+        "title": "And what does this have to do with my shopping?",
+        "body": [
+          "Let's take small, invented numbers. A basket of groceries costs 100, and later 110. You still have 100. The price has gone up by 10%, and your money now pays for about 91% of the basket. That is about 9% less, not 10%. In real life prices do not all rise alike, and how much it hurts depends on what you have and what you need.",
+          "One more thing that is easy to miss: when inflation falls, prices usually keep rising, only more slowly. Lower inflation does not mean lower prices.",
+          "None of this says that such a crisis is coming. It shows why it helps to look beyond the number and ask what it is enough for: a meal today, or something planned for next year."
+        ]
+      }
+    },
+    "figures": {
+      "two-speeds": {
+        "title": "What the same basket costs",
+        "columns": {
+          "what": "A basket that costs 100 today",
+          "a": "50% a year",
+          "b": "50% a month"
+        },
+        "rows": [
+          {
+            "what": "After 1 month",
+            "a": "103",
+            "b": "150"
+          },
+          {
+            "what": "After 3 months",
+            "a": "111",
+            "b": "338"
+          },
+          {
+            "what": "After 12 months",
+            "a": "150",
+            "b": "12,975"
+          }
+        ],
+        "caption": "Invented example, rounded, with the same rise all the time. Real prices do not move this evenly. These are not historical prices and not a forecast."
+      },
+      "three-cases": {
+        "title": "Three cases, three endings",
+        "items": [
+          {
+            "when": "1923",
+            "where": "Germany",
+            "what": "Wages paid daily; a new currency in November"
+          },
+          {
+            "when": "1945–46",
+            "where": "Hungary",
+            "what": "People counted in gold, foreign money and goods; a new currency in August 1946"
+          },
+          {
+            "when": "2007–09",
+            "where": "Zimbabwe",
+            "what": "People left their own currency; foreign money officially accepted in early 2009"
+          }
+        ],
+        "caption": "Historical examples, not a ranking."
+      }
+    },
+    "nextStep": {
+      "title": "Keep exploring",
+      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation."
+    },
+    "sources": {
+      "definition": "IMF: modern hyper- and high inflations (2002)",
+      "germany-history": "Germany's central bank (Bundesbank): inflation, lessons from history",
+      "hungary-forint": "Hungary's central bank: 70 years of the forint (2016)",
+      "zimbabwe-prices": "Cato Journal: measuring Zimbabwe's hyperinflation (2009)",
+      "zimbabwe-history": "IMF: a brief monetary history of Zimbabwe (2020)",
+      "zimbabwe-services": "IMF: Zimbabwe after hyperinflation (2010)",
+      "endings": "Thomas Sargent: the ends of four big inflations (1982)",
+      "real-plan": "Brazil's central bank: Real Plan",
+      "great-recession": "Federal Reserve History: the Great Recession, 2007–09"
     }
   }
 }

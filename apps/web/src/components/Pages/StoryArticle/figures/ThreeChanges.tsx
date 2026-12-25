@@ -1,10 +1,16 @@
 import styles from '../StoryArticle.module.css';
 
+interface ThreeCardsProps {
+  id: 'three-changes' | 'three-cases';
+  t: (key: string) => string;
+}
+
 /** Three equal cards, in the order of the story. No arrows: the cases are examples, not steps or a ranking. */
-export function ThreeChanges({ t }: { t: (key: string) => string }) {
+function ThreeCards({ id, t }: ThreeCardsProps) {
+  const title = `${id}-title`;
   return (
-    <figure aria-labelledby="three-changes-title" className={styles.figure}>
-      <p id="three-changes-title" className={styles.figureTitle}>
+    <figure aria-labelledby={title} className={styles.figure}>
+      <p id={title} className={styles.figureTitle}>
         {t('title')}
       </p>
       {/* role="list": Safari drops the list from a list without markers. */}
@@ -21,3 +27,7 @@ export function ThreeChanges({ t }: { t: (key: string) => string }) {
     </figure>
   );
 }
+
+type FigureProps = Pick<ThreeCardsProps, 't'>;
+export const ThreeChanges = ({ t }: FigureProps) => <ThreeCards id="three-changes" t={t} />;
+export const ThreeCases = ({ t }: FigureProps) => <ThreeCards id="three-cases" t={t} />;

@@ -7,6 +7,7 @@ export const STORY_CARDS = [
   { id: 'franklin-compound-interest', href: ROUTES.LEARN_FRANKLIN },
   { id: 'growth-is-not-a-straight-line', href: ROUTES.LEARN_GROWTH },
   { id: 'germany-hyperinflation-1923', href: ROUTES.LEARN_GERMANY_1923 },
+  { id: 'hyperinflation-history', href: ROUTES.LEARN_HYPERINFLATION_HISTORY },
   { id: 'dollar-role-scenarios', href: ROUTES.LEARN_DOLLAR_ROLE },
   { id: 'stablecoins', href: ROUTES.LEARN_STABLECOINS },
   { id: 'phone-banking', href: ROUTES.LEARN_PHONE_BANKING },

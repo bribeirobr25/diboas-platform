@@ -43,6 +43,7 @@ export const ROUTES = {
   LEARN_DOLLAR_ROLE: '/learn/dollar-role-scenarios',
   LEARN_STABLECOINS: '/learn/stablecoins',
   LEARN_PHONE_BANKING: '/learn/phone-banking',
+  LEARN_HYPERINFLATION_HISTORY: '/learn/hyperinflation-history',
 
   // Legal
   LEGAL: {

@@ -85,6 +85,11 @@ function expected(locale: string): Record<string, string[]> {
       learn.label,
       read(locale, 'stories')['phone-banking'].title as string,
     ],
+    '/learn/hyperinflation-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['hyperinflation-history'].title as string,
+    ],
   };
 }
 

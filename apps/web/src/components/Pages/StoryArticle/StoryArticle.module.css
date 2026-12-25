@@ -634,8 +634,13 @@
   }
 }
 
-/* A closed part is printed too: its sources are. */
+/* A closed part is printed too: its sources are. A way back leads nowhere on paper. */
 @media print {
+  .back,
+  .backToText {
+    display: none;
+  }
+
   .details::details-content {
     display: block;
     height: auto;

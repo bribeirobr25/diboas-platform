@@ -15,7 +15,7 @@ const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const texts = (locale: string, ns: string) =>
   JSON.parse(read(`packages/i18n/translations/${locale}/${ns}.json`));
 
-/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins, phone banking. */
+/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins, phone banking, the three hyperinflations. */
 const SEARCH_TITLES = {
   en: [
     "Gold history: from an ancient necklace to today's markets",
@@ -27,6 +27,7 @@ const SEARCH_TITLES = {
     "What if the US dollar's global role changed?",
     'What are stablecoins? How they work and their risks',
     'Digital bank, fintech or payment app: the difference',
+    'Hyperinflation explained: Germany, Hungary and Zimbabwe',
   ],
   'pt-BR': [
     'História do ouro: de uma joia antiga aos mercados de hoje',
@@ -38,6 +39,7 @@ const SEARCH_TITLES = {
     'E se o papel do dólar na economia mundial mudasse?',
     'O que são stablecoins? Como funcionam e os riscos',
     'Banco digital, fintech ou app de pagamento: a diferença',
+    'O que é hiperinflação? Hungria, Zimbábue e Alemanha',
   ],
   es: [
     'Historia del oro: de una joya antigua a los mercados de hoy',
@@ -49,6 +51,7 @@ const SEARCH_TITLES = {
     '¿Y si cambiara el papel del dólar en la economía mundial?',
     '¿Qué son las stablecoins? Cómo funcionan y sus riesgos',
     'Banco digital, fintech o app de pago: la diferencia',
+    '¿Qué es la hiperinflación? Hungría, Zimbabue y Alemania',
   ],
   de: [
     'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
@@ -60,6 +63,7 @@ const SEARCH_TITLES = {
     'Was wäre, wenn sich die Rolle des US-Dollars ändern würde?',
     'Was sind Stablecoins? Funktion und Risiken einfach erklärt',
     'Digitalbank, Fintech oder Bezahl-App: der Unterschied',
+    'Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland',
   ],
 };
 /** The llms.txt line: an English text outside the catalogue. */
@@ -78,6 +82,8 @@ const LLMS_LINE: Record<StoryId, string> = {
     'What stands behind a token that aims to be worth a dollar, who can exchange it, what it can cost and what can go wrong, with invented examples and sources',
   'phone-banking':
     'What stands behind the balance in a bank app, a digital bank, a fintech and a payment account, what it can cost and what happens if the company fails, with invented examples and sources',
+  'hyperinflation-history':
+    'Hyperinflation in Germany (1923), Hungary (1945–46) and Zimbabwe (2007–09), how people coped, how each one ended, and how it differs from a currency reform or a financial crisis, with sources',
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(

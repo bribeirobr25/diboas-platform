@@ -25,13 +25,18 @@ const GERMANY = '/learn/germany-hyperinflation-1923';
 const DOLLAR = '/learn/dollar-role-scenarios';
 const STABLECOINS = '/learn/stablecoins';
 const PHONE_BANKING = '/learn/phone-banking';
+const HYPERINFLATION = '/learn/hyperinflation-history';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured on the production build when the story was published, plus 10%).
  */
 const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
   'monetary-reforms': {
-    links: ['/tools/inflation-impact', '/learn/germany-hyperinflation-1923'],
+    links: [
+      '/tools/inflation-impact',
+      '/learn/germany-hyperinflation-1923',
+      '/learn/hyperinflation-history',
+    ],
     details: true,
     html: 33_300,
   },
@@ -46,7 +51,7 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     html: 31_000,
   },
   'germany-hyperinflation-1923': {
-    links: ['/tools/inflation-impact', '/learn/monetary-reforms'],
+    links: ['/tools/inflation-impact', '/learn/monetary-reforms', '/learn/hyperinflation-history'],
     details: false,
     html: 31_100,
   },
@@ -68,6 +73,15 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     links: ['/learn/payment-history', '/learn/stablecoins'],
     details: false,
     html: 33_800,
+  },
+  'hyperinflation-history': {
+    links: [
+      '/learn/germany-hyperinflation-1923',
+      '/learn/monetary-reforms',
+      '/tools/inflation-impact',
+    ],
+    details: false,
+    html: 32_500,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -593,44 +607,60 @@ test.describe('What are stablecoins?', () => {
   });
 });
 
-test.describe('When the bank fit in your phone', () => {
-  test('should keep both tables whole, words apart and amounts in one line, on a small phone with text twice as large', async ({
-    page,
-  }) => {
-    for (const width of [320, 390])
-      for (const locale of LOCALES) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(`/${locale}${PHONE_BANKING}`);
-        await settled(page);
-        await page.addStyleTag({
-          content: 'article figure :is(span, table, th, td) { font-size: 32px !important; }',
-        });
-        const where = `${locale} ${width}`;
-        const cells = await page.locator('article figure :is(td, th)').evaluateAll((els) =>
-          els.map((el) => {
-            const range = document.createRange();
-            range.selectNodeContents(el);
-            const text = range.getBoundingClientRect();
-            const box = el.getBoundingClientRect();
-            const next = el.nextElementSibling?.getBoundingClientRect();
-            return {
-              text: el.textContent,
-              cut: text.left < box.left - 1 || text.right > box.right + 1 || box.right > innerWidth,
-              gap: next ? next.left - text.right : null,
-              lines: range.getClientRects().length,
-            };
-          })
-        );
-        expect(cells.length, where).toBe(2 + 2 * 3 + 2 + 3 * 3);
-        expect(
-          cells.filter((c) => c.cut),
-          where
-        ).toEqual([]);
-        // The end of one sentence never reads into the other column.
-        for (const c of cells)
-          if (c.gap !== null) expect(c.gap, `${where} ${c.text}`).toBeGreaterThan(8);
-        for (const c of cells)
-          if (/^\d+$/.test(c.text!)) expect(c.lines, `${where} ${c.text}`).toBe(1);
-      }
-  });
+/** The tables with two columns: how many cells each story has in them. */
+for (const [path, count] of [
+  [PHONE_BANKING, 2 + 2 * 3 + 2 + 3 * 3],
+  [HYPERINFLATION, 2 + 3 * 3],
+] as const)
+  for (const size of [24, 32])
+    test(`should keep the tables of ${path} whole on a small phone with text of ${size} pixels`, async ({
+      page,
+    }) => {
+      for (const width of [320, 390])
+        for (const locale of LOCALES) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.goto(`/${locale}${path}`);
+          await settled(page);
+          await page.addStyleTag({
+            content: `article figure :is(span, table, th, td) { font-size: ${size}px !important; }`,
+          });
+          const where = `${locale} ${width}`;
+          const cells = await page.locator('article figure :is(td, th)').evaluateAll((els) =>
+            els.map((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              const text = range.getBoundingClientRect();
+              const box = el.getBoundingClientRect();
+              const next = el.nextElementSibling?.getBoundingClientRect();
+              return {
+                text: el.textContent,
+                cut:
+                  text.left < box.left - 1 || text.right > box.right + 1 || box.right > innerWidth,
+                gap: next ? next.left - text.right : null,
+                lines: range.getClientRects().length,
+              };
+            })
+          );
+          expect(cells.length, where).toBe(count);
+          expect(
+            cells.filter((c) => c.cut),
+            where
+          ).toEqual([]);
+          // The end of one cell never reads into the other column, and an amount is never divided.
+          for (const c of cells) {
+            if (c.gap !== null) expect(c.gap, `${where} ${c.text}`).toBeGreaterThan(8);
+            if (/^[\d.,]+$/.test(c.text!)) expect(c.lines, `${where} ${c.text}`).toBe(1);
+          }
+        }
+    });
+
+test('should print every section and both figures of the three hyperinflations', async ({
+  page,
+}) => {
+  await page.goto(`/de${HYPERINFLATION}`);
+  await settled(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('article h2:visible')).toHaveCount(8);
+  await expect(page.locator('article figure:visible')).toHaveCount(2);
+  await expect(page.locator('article a:visible', { hasText: 'Zurück' })).toHaveCount(0);
 });

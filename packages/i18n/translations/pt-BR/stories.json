@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Quer entender isso com um exemplo?",
-      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira. Você também pode ler <germany>Quando a compra de amanhã sai mais cara</germany>, sobre o dia a dia na Alemanha de 1923."
+      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira. Você também pode ler <germany>Quando a compra de amanhã sai mais cara</germany>, sobre o dia a dia na Alemanha de 1923. <hyperinflation>Quando os preços sobem rápido demais</hyperinflation> conta como os preços dispararam no Zimbábue antes disso, ao lado da Alemanha e da Hungria."
     },
     "details": {
       "title": "O que é uma mudança nas regras do dinheiro?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Continue explorando",
-      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira. Você também pode ler <reforms>Quando os países mudam o dinheiro</reforms>, três histórias reais do Brasil, da Argentina e do Zimbábue."
+      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira. Você também pode ler <reforms>Quando os países mudam o dinheiro</reforms>, três histórias reais do Brasil, da Argentina e do Zimbábue. A comparação com a Hungria e o Zimbábue está em <hyperinflation>Quando os preços sobem rápido demais</hyperinflation>."
     },
     "sources": {
       "war": "Banco central da Alemanha (Bundesbank): inflação, lições da história",
@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Quatro funções que uma moeda pode ter",
-        "items": [
-          "Preços",
-          "Pagamentos",
-          "Empréstimos",
-          "Reservas oficiais"
-        ],
+        "items": ["Preços", "Pagamentos", "Empréstimos", "Reservas oficiais"],
         "caption": "Uma moeda pode exercer funções diferentes. A ordem e o tamanho não dizem nada sobre a importância de cada uma."
       },
       "exchange-example": {
@@ -770,6 +765,127 @@
       "fdic-2024": "FDIC, o seguro de depósitos dos EUA: quando o seguro chega ao cliente (2024)",
       "ftc-scams": "FTC, a agência de defesa do consumidor dos EUA: golpes com aplicativos de pagamento",
       "ftc-codes": "FTC, a agência de defesa do consumidor dos EUA: códigos de verificação"
+    }
+  },
+  "hyperinflation-history": {
+    "title": "Quando os preços sobem rápido demais",
+    "searchTitle": "O que é hiperinflação? Hungria, Zimbábue e Alemanha",
+    "description": "O que acontece quando os preços disparam e o salário fica para trás? Três histórias reais: como as pessoas viveram e como tudo acabou. Sem previsões.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "História · 8 min de leitura",
+    "subtitle": "Alemanha, Hungria e Zimbábue: três momentos em que o dinheiro deixou de cumprir o seu papel, e o que as pessoas fizeram.",
+    "sections": {
+      "opening": {
+        "title": "Quando a alta de preços vira algo maior?",
+        "body": [
+          "Imagine que você recebe na sexta e faz compras no sábado. A lista é a mesma da semana passada, mas todos os preços subiram. O seu salário, não. Agora imagine que na segunda acontece de novo.",
+          "Um tomate caro não diz muita coisa. Inflação é uma alta geral dos preços, medida com uma cesta inteira de produtos e serviços. Os economistas costumam falar em hiperinflação quando os preços sobem mais de 50% em um único mês. Ela é considerada encerrada quando a alta mensal cai abaixo dessa linha e fica assim por pelo menos um ano. [definition] Quem traçou essa linha foi um economista, não a lei, e uma família pode passar aperto muito antes dela.",
+          "Mais de 50% em um mês é bem diferente de 50% em um ano. A tabela usa exatamente 50%, o limite dessa linha."
+        ]
+      },
+      "germany": {
+        "title": "Alemanha · Salário pago todos os dias (1923)",
+        "body": [
+          "O Estado alemão pagou a Primeira Guerra Mundial principalmente com dinheiro emprestado, e uma parte cada vez maior vinha do banco central, que imprimia as cédulas. Depois da guerra, restaram dívidas, reparações e uma economia abalada. Em 1923, o marco perdia valor quase todos os dias. Em muitos lugares, o salário era pago diariamente, e as pessoas corriam para trocá-lo por mercadorias. Em novembro de 1923, o Rentenmark começou a substituir o marco. [germany-history] As cédulas antigas ainda circularam por algum tempo.",
+          "Quanto custava um quilo de pão, e como as pessoas atravessaram aquilo, é uma história à parte: <germany>Quando a compra de amanhã sai mais cara</germany>."
+        ]
+      },
+      "hungary": {
+        "title": "Hungria · Fazer contas em carvão e óleo de cozinha (1945–46)",
+        "body": [
+          "Em 1945–46, segundo estimativas, a renda nacional da Hungria era menos da metade da de antes da guerra. Cada vez mais cédulas eram impressas, e o pengő, a moeda da época, perdia valor cada vez mais rápido. No fim, era tão difícil acompanhar os valores das cédulas que os clientes só conseguiam distingui-las pela cor. [hungary-forint]",
+          "Muito antes disso, as pessoas já procuravam outra medida. Faziam contas em ouro, em moeda estrangeira ou em mercadorias comuns. Por volta do Ano-Novo de 1946, 100 quilos de bom carvão podiam ser trocados por um litro de óleo de cozinha. [hungary-forint] Imagine fazer as compras da semana assim. Você tem carvão e precisa de óleo, então primeiro precisa encontrar alguém que tenha óleo e precise de carvão.",
+          "Em 1º de agosto de 1946, chegou uma nova moeda, o forint. Ela era parte de um plano maior. O Estado organizou as suas contas, os preços foram definidos de novo, e mercadorias foram estocadas antes, para que houvesse o que comprar. Os salários foram fixados muito abaixo do nível de antes da guerra. [hungary-forint] Juntas, essas medidas acabaram com o caos. Não devolveram às pessoas o que elas tinham perdido."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbábue · Quando as pessoas abandonaram a própria moeda (2007–09)",
+        "body": [
+          "A economia do Zimbábue encolhia havia anos, e o banco central pagava uma parte cada vez maior das contas do Estado com dinheiro novo. Em abril de 2007, os preços dobraram pela primeira vez em um único mês e, a partir de outubro, isso se repetiu mês após mês. [zimbabwe-prices] Em novembro de 2008, segundo pesquisas posteriores, dobravam quase todos os dias. [zimbabwe-history]",
+          "Àquela altura, o país inteiro estava em crise. No fim de 2008, a maioria das escolas e muitos hospitais tinham fechado. [zimbabwe-services] As pessoas já recorriam a moedas estrangeiras ou à troca direta. No início de 2009, as autoridades aceitaram oficialmente várias moedas estrangeiras, entre elas o dólar americano, e os preços se estabilizaram. [zimbabwe-history]",
+          "Outra moeda não resolveu todos os problemas, e a história não parou aí. Desde então, o Zimbábue mudou de moeda mais de uma vez. Você pode ler sobre 2024 em <reforms>Quando os países mudam o dinheiro</reforms>."
+        ]
+      },
+      "in-common": {
+        "title": "O que os três casos têm em comum",
+        "body": [
+          "Cada história começou de um jeito: uma guerra perdida, um país em ruínas, um longo declínio. Nas três, muito dinheiro novo encontrou poucas mercadorias. [germany-history,hungary-forint,zimbabwe-history] E, quando as pessoas esperam que o dinheiro valha menos amanhã, elas o gastam hoje, o que empurra os preços ainda mais para cima.",
+          "Os finais também têm algo em comum. Uma nova moeda, ou uma estrangeira, veio junto com mudanças nas contas do Estado. Pesquisas sobre esses finais apontam na mesma direção: só trocar as cédulas não basta. [hungary-forint,zimbabwe-history,endings]",
+          "Três coisas são fáceis de confundir. Hiperinflação é uma alta extremamente rápida dos preços em geral. Uma reforma monetária muda o próprio dinheiro, como o Brasil fez em 1994 com o real, depois de anos de preços subindo muito rápido. [real-plan] Uma crise financeira atinge bancos, empréstimos e empregos, como nos Estados Unidos e em muitos outros países de 2007 a 2009. [great-recession] Elas podem vir juntas, mas não são a mesma coisa: aquela crise não levou hiperinflação ao mundo."
+        ]
+      },
+      "basket": {
+        "title": "E o que isso tem a ver com as minhas compras?",
+        "body": [
+          "Vamos usar números pequenos e inventados. Uma cesta de compras custa 100 e depois 110. Você continua com 100. O preço subiu 10%, e o seu dinheiro agora paga cerca de 91% da cesta. São cerca de 9% a menos, não 10%. Na vida real, os preços não sobem todos iguais, e o peso disso depende do que você tem e do que precisa.",
+          "Mais uma coisa que passa despercebida: quando a inflação cai, os preços em geral continuam subindo, só que mais devagar. Inflação menor não quer dizer preços menores.",
+          "Nada disso diz que uma crise assim está chegando. Mostra por que ajuda olhar além do número e perguntar para que ele é suficiente: uma refeição hoje ou algo planejado para o ano que vem."
+        ]
+      }
+    },
+    "figures": {
+      "two-speeds": {
+        "title": "Quanto custa a mesma cesta",
+        "columns": {
+          "what": "Uma cesta que hoje custa 100",
+          "a": "50% ao ano",
+          "b": "50% ao mês"
+        },
+        "rows": [
+          {
+            "what": "Depois de 1 mês",
+            "a": "103",
+            "b": "150"
+          },
+          {
+            "what": "Depois de 3 meses",
+            "a": "111",
+            "b": "338"
+          },
+          {
+            "what": "Depois de 12 meses",
+            "a": "150",
+            "b": "12.975"
+          }
+        ],
+        "caption": "Exemplo inventado, arredondado, sempre com a mesma alta. Na vida real, os preços não andam de forma tão regular. Não são preços históricos nem uma previsão."
+      },
+      "three-cases": {
+        "title": "Três casos, três finais",
+        "items": [
+          {
+            "when": "1923",
+            "where": "Alemanha",
+            "what": "Salário pago todos os dias; nova moeda em novembro"
+          },
+          {
+            "when": "1945–46",
+            "where": "Hungria",
+            "what": "Contas feitas em ouro, moeda estrangeira e mercadorias; nova moeda em agosto de 1946"
+          },
+          {
+            "when": "2007–09",
+            "where": "Zimbábue",
+            "what": "As pessoas abandonaram a própria moeda; moedas estrangeiras aceitas oficialmente no início de 2009"
+          }
+        ],
+        "caption": "Exemplos históricos, não um ranking."
+      }
+    },
+    "nextStep": {
+      "title": "Continue explorando",
+      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira."
+    },
+    "sources": {
+      "definition": "FMI: hiperinflações e inflações altas modernas (2002)",
+      "germany-history": "Banco central da Alemanha (Bundesbank): inflação, lições da história",
+      "hungary-forint": "Banco central da Hungria: 70 anos do forint (2016)",
+      "zimbabwe-prices": "Cato Journal: medindo a hiperinflação do Zimbábue (2009)",
+      "zimbabwe-history": "FMI: breve história monetária do Zimbábue (2020)",
+      "zimbabwe-services": "FMI: o Zimbábue depois da hiperinflação (2010)",
+      "endings": "Thomas Sargent: o fim de quatro grandes inflações (1982)",
+      "real-plan": "Banco Central do Brasil: Plano Real",
+      "great-recession": "Federal Reserve History: a Grande Recessão, 2007–09"
     }
   }
 }

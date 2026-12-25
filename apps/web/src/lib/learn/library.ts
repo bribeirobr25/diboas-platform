@@ -43,6 +43,7 @@ const STORY_TOPICS = {
   'franklin-compound-interest': 'debt',
   'growth-is-not-a-straight-line': 'saving',
   'germany-hyperinflation-1923': 'buying',
+  'hyperinflation-history': 'buying',
   'dollar-role-scenarios': 'buying',
   stablecoins: 'digital',
   'phone-banking': 'payments',

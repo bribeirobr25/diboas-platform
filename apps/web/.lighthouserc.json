@@ -42,6 +42,8 @@
         "http://localhost:3000/de/learn/stablecoins",
         "http://localhost:3000/en/learn/phone-banking",
         "http://localhost:3000/de/learn/phone-banking",
+        "http://localhost:3000/en/learn/hyperinflation-history",
+        "http://localhost:3000/de/learn/hyperinflation-history",
         "http://localhost:3000/en/about",
         "http://localhost:3000/en/help",
         "http://localhost:3000/en/market",

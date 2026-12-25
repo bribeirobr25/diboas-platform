@@ -247,6 +247,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Cuando el banco empezó a caber en el móvil',
     'Als die Bank ins Handy passte',
   ],
+  'learn-hyperinflation-history': [
+    'When prices rise too fast',
+    'Quando os preços sobem rápido demais',
+    'Cuando los precios suben demasiado rápido',
+    'Wenn Preise zu schnell steigen',
+  ],
 };
 
 describe('the words on the share pictures', () => {

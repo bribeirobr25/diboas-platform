@@ -1550,6 +1550,9 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   A table whose cells hold sentences sets `words`: only there may a cell wrap, with a gap between the columns.
 - **The phone banking story** names no amount of any deposit guarantee (they change), says in each paragraph whose country's
   rule it tells, and praises no service as safe (`storyContent.test.ts`).
+- **The hyperinflation story** adds `two-speeds` (`TwoExamples`) and `three-cases` (the cards of `ThreeChanges`). Its links to other
+  Learn pages stand inside sections, so the link-name test reads every paragraph. When inflation falls, prices keep rising more
+  slowly: no text there may say they fall.
 - **`TokenPath`** shows four numbered steps as words only: a drawn coin could look like an offer. **The stablecoins story**
   holds no earning word anywhere, not only near the token's name (`storyContent.test.ts` uses the GENIUS wall's own list),
   never names diBoaS, and names a company only as a dated report.

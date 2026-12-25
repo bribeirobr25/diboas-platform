@@ -34,6 +34,7 @@ const ROUTES = [
   '/learn/dollar-role-scenarios',
   '/learn/stablecoins',
   '/learn/phone-banking',
+  '/learn/hyperinflation-history',
   '/tools',
   '/tools/money-jobs',
   '/tools/resources/adelaide-money-workbook',

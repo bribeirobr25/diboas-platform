@@ -90,7 +90,7 @@
     },
     "nextStep": {
       "title": "Möchtest du es an einem Beispiel ausprobieren?",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923."
+      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923. <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation> erzählt, wie in Simbabwe zuvor die Preise davonliefen, neben Deutschland und Ungarn."
     },
     "details": {
       "title": "Was heißt es, wenn sich Geldregeln ändern?",
@@ -383,7 +383,7 @@
     },
     "nextStep": {
       "title": "Weiter entdecken",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe."
+      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe. Den Vergleich mit Ungarn und Simbabwe findest du in <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation>."
     },
     "sources": {
       "war": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
@@ -479,12 +479,7 @@
     "figures": {
       "currency-jobs": {
         "title": "Vier Aufgaben, die eine Währung haben kann",
-        "items": [
-          "Preise",
-          "Zahlungen",
-          "Kredite",
-          "Amtliche Reserven"
-        ],
+        "items": ["Preise", "Zahlungen", "Kredite", "Amtliche Reserven"],
         "caption": "Eine Währung kann unterschiedliche Aufgaben erfüllen. Reihenfolge und Größe sagen nichts über ihre Bedeutung."
       },
       "exchange-example": {
@@ -770,6 +765,127 @@
       "fdic-2024": "FDIC, die Einlagensicherung der USA: wann die Versicherung beim Kunden ankommt (2024)",
       "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
       "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
+    }
+  },
+  "hyperinflation-history": {
+    "title": "Wenn Preise zu schnell steigen",
+    "searchTitle": "Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland",
+    "description": "Was passiert, wenn die Preise den Löhnen davonlaufen? Drei wahre Geschichten: wie die Menschen damit lebten und wie es endete. Ohne Prognosen.",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Geschichte · 8 Min. Lesezeit",
+    "subtitle": "Deutschland, Ungarn und Simbabwe: dreimal erfüllte Geld seine Aufgabe nicht mehr. Was taten die Menschen?",
+    "sections": {
+      "opening": {
+        "title": "Wann wird aus steigenden Preisen etwas Größeres?",
+        "body": [
+          "Stell dir vor, du bekommst am Freitag deinen Lohn und gehst am Samstag einkaufen. Die Liste ist dieselbe wie letzte Woche, aber jeder Preis ist gestiegen. Dein Lohn nicht. Und jetzt stell dir vor, dass es am Montag wieder passiert.",
+          "Eine teure Tomate sagt noch nicht viel. Inflation heißt, dass die Preise insgesamt steigen, gemessen an einem ganzen Korb von Waren und Dienstleistungen. Von Hyperinflation sprechen Fachleute meist, wenn die Preise in einem einzigen Monat um mehr als 50% steigen. Als beendet gilt sie, wenn der monatliche Anstieg unter diese Grenze fällt und mindestens ein Jahr dort bleibt. [definition] Diese Grenze hat ein Ökonom gezogen, nicht das Gesetz, und ein Haushalt kann schon lange vorher in Not geraten.",
+          "Mehr als 50% in einem Monat sind etwas ganz anderes als 50% in einem Jahr. Die Tabelle rechnet mit genau 50%, also mit der Grenze selbst."
+        ]
+      },
+      "germany": {
+        "title": "Deutschland · Jeden Tag Lohn (1923)",
+        "body": [
+          "Den Ersten Weltkrieg hatte der deutsche Staat vor allem mit geliehenem Geld bezahlt, und immer mehr davon kam von der Reichsbank, die die Scheine druckte. Nach dem Krieg blieben Schulden, Reparationen und eine zerrüttete Wirtschaft. 1923 verlor die Mark fast täglich an Wert. Vielerorts wurde der Lohn jeden Tag ausgezahlt, und die Menschen beeilten sich, ihn in Waren umzutauschen. Im November 1923 begann die Rentenmark, die Mark abzulösen. [germany-history] Die alten Scheine blieben noch eine Weile im Umlauf.",
+          "Was ein Kilo Brot kostete und wie die Menschen damit lebten, ist eine eigene Geschichte: <germany>Wenn der Einkauf morgen mehr kostet</germany>."
+        ]
+      },
+      "hungary": {
+        "title": "Ungarn · Rechnen in Kohle und Speiseöl (1945–46)",
+        "body": [
+          "1945–46 lag das Nationaleinkommen Ungarns Schätzungen zufolge bei weniger als der Hälfte des Vorkriegsniveaus. Immer mehr Geldscheine wurden gedruckt, und der Pengő, die damalige Währung, verlor immer schneller an Wert. Am Ende waren die Beträge auf den Scheinen so schwer zu überblicken, dass die Kunden sie nur noch an der Farbe unterscheiden konnten. [hungary-forint]",
+          "Schon lange vorher hatten die Menschen nach einem anderen Maß gesucht. Sie rechneten in Gold, in fremdem Geld oder in alltäglichen Waren. Um Neujahr 1946 konnte man 100 Kilo gute Kohle gegen einen Liter Speiseöl tauschen. [hungary-forint] Stell dir deinen Wocheneinkauf so vor. Du hast Kohle und brauchst Öl, also musst du erst jemanden finden, der Öl hat und Kohle braucht.",
+          "Am 1. August 1946 kam eine neue Währung, der Forint. Er war Teil eines größeren Plans. Der Staat ordnete seinen Haushalt, die Preise wurden neu festgelegt, und vorher wurden Waren eingelagert, damit es etwas zu kaufen gab. Die Löhne wurden weit unter dem Vorkriegsniveau festgelegt. [hungary-forint] Zusammen beendeten diese Schritte das Chaos. Was die Menschen verloren hatten, gaben sie ihnen nicht zurück."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Simbabwe · Als die Menschen ihr eigenes Geld aufgaben (2007–09)",
+        "body": [
+          "Simbabwes Wirtschaft schrumpfte seit Jahren, und die Zentralbank bezahlte immer mehr Rechnungen des Staates mit neuem Geld. Im April 2007 verdoppelten sich die Preise zum ersten Mal innerhalb eines Monats, ab Oktober dann Monat für Monat. [zimbabwe-prices] Im November 2008 verdoppelten sie sich nach späteren Untersuchungen fast jeden Tag. [zimbabwe-history]",
+          "Da steckte längst das ganze Land in der Krise. Ende 2008 waren die meisten Schulen und viele Krankenhäuser geschlossen. [zimbabwe-services] Die Menschen nutzten bereits fremdes Geld oder tauschten Waren. Anfang 2009 ließen die Behörden offiziell mehrere fremde Währungen zu, darunter den US-Dollar, und die Preise stabilisierten sich. [zimbabwe-history]",
+          "Eine andere Währung löste nicht alle Probleme, und die Geschichte war damit nicht zu Ende. Seitdem hat Simbabwe sein Geld mehr als einmal geändert. Was 2024 geschah, liest du in <reforms>Wenn Länder ihr Geld verändern</reforms>."
+        ]
+      },
+      "in-common": {
+        "title": "Was die drei gemeinsam haben",
+        "body": [
+          "Jede Geschichte begann anders: ein verlorener Krieg, ein Land in Trümmern, ein langer Niedergang. In allen dreien traf sehr viel neues Geld auf zu wenige Waren. [germany-history,hungary-forint,zimbabwe-history] Und wer erwartet, dass sein Geld morgen weniger wert ist, gibt es heute aus. Das treibt die Preise noch weiter nach oben.",
+          "Auch die Auswege haben etwas gemeinsam. Eine neue oder eine fremde Währung kam zusammen mit Änderungen im Staatshaushalt. Untersuchungen zu solchen Fällen zeigen in dieselbe Richtung: Neue Scheine allein reichen nicht. [hungary-forint,zimbabwe-history,endings]",
+          "Drei Dinge werden leicht verwechselt. Hyperinflation ist ein extrem schneller Anstieg der Preise insgesamt. Eine Währungsreform ändert das Geld selbst, wie Brasilien 1994 mit dem Real, nach Jahren sehr schnell steigender Preise. [real-plan] Eine Finanzkrise trifft Banken, Kredite und Arbeitsplätze, wie von 2007 bis 2009 in den USA und vielen anderen Ländern. [great-recession] Sie können zusammen auftreten, sind aber nicht dasselbe: Jene Krise brachte der Welt keine Hyperinflation."
+        ]
+      },
+      "basket": {
+        "title": "Und was hat das mit meinem Einkauf zu tun?",
+        "body": [
+          "Nehmen wir kleine, ausgedachte Zahlen. Ein Einkauf kostet 100 und später 110. Du hast weiterhin 100. Der Preis ist um 10% gestiegen, und dein Geld reicht jetzt für rund 91% des Einkaufs. Das sind rund 9% weniger, nicht 10%. In Wirklichkeit steigen nicht alle Preise gleich, und wie schwer das wiegt, hängt davon ab, was du hast und was du brauchst.",
+          "Noch etwas wird leicht übersehen: Wenn die Inflation sinkt, steigen die Preise meist weiter, nur langsamer. Weniger Inflation heißt nicht niedrigere Preise.",
+          "Nichts davon sagt, dass eine solche Krise kommt. Es zeigt, warum es hilft, über die Zahl hinauszuschauen und zu fragen, wofür sie reicht: für eine Mahlzeit heute oder für etwas, das du nächstes Jahr vorhast."
+        ]
+      }
+    },
+    "figures": {
+      "two-speeds": {
+        "title": "Was derselbe Einkauf kostet",
+        "columns": {
+          "what": "Ein Einkauf, der heute 100 kostet",
+          "a": "50% im Jahr",
+          "b": "50% im Monat"
+        },
+        "rows": [
+          {
+            "what": "Nach 1 Monat",
+            "a": "103",
+            "b": "150"
+          },
+          {
+            "what": "Nach 3 Monaten",
+            "a": "111",
+            "b": "338"
+          },
+          {
+            "what": "Nach 12 Monaten",
+            "a": "150",
+            "b": "12.975"
+          }
+        ],
+        "caption": "Ausgedachtes Beispiel, gerundet, immer mit demselben Anstieg. In Wirklichkeit bewegen sich Preise nicht so gleichmäßig. Das sind keine historischen Preise und keine Prognose."
+      },
+      "three-cases": {
+        "title": "Drei Fälle, drei Ausgänge",
+        "items": [
+          {
+            "when": "1923",
+            "where": "Deutschland",
+            "what": "Täglich ausgezahlter Lohn; neue Währung im November"
+          },
+          {
+            "when": "1945–46",
+            "where": "Ungarn",
+            "what": "Rechnen in Gold, fremdem Geld und Waren; neue Währung im August 1946"
+          },
+          {
+            "when": "2007–09",
+            "where": "Simbabwe",
+            "what": "Die Menschen geben ihr Geld auf; fremde Währungen Anfang 2009 offiziell zugelassen"
+          }
+        ],
+        "caption": "Historische Beispiele, keine Rangliste."
+      }
+    },
+    "nextStep": {
+      "title": "Weiter entdecken",
+      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
+    },
+    "sources": {
+      "definition": "IWF: moderne Hyper- und Hochinflationen (2002)",
+      "germany-history": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
+      "hungary-forint": "Ungarische Zentralbank: 70 Jahre Forint (2016)",
+      "zimbabwe-prices": "Cato Journal: Simbabwes Hyperinflation gemessen (2009)",
+      "zimbabwe-history": "IWF: kurze Geldgeschichte Simbabwes (2020)",
+      "zimbabwe-services": "IWF: Simbabwe nach der Hyperinflation (2010)",
+      "endings": "Thomas Sargent: das Ende von vier großen Inflationen (1982)",
+      "real-plan": "Brasilianische Zentralbank: Plano Real",
+      "great-recession": "Federal Reserve History: die Große Rezession, 2007–09"
     }
   }
 }
