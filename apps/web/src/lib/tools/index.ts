@@ -53,3 +53,4 @@ export {
   type NumberInputBounds,
   type SoftMaxWarning,
 } from './clampInput';
+export { parseAmountInput } from './amountInput';

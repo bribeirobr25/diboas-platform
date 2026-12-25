@@ -189,3 +189,52 @@
 .tooltip svg {
   vertical-align: -0.125em;
 }
+
+.fieldError {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* The contextual presentation (docs #415): both results look the same, nothing wins. */
+.contextual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.contextualCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+}
+
+.contextualLabel {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-700);
+}
+
+.contextualValue {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-slate-900);
+}
+
+.contextualNote,
+.contextualNotes {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}
+
+.contextualNotes {
+  padding-left: var(--spacing-md);
+  list-style: disc;
+}

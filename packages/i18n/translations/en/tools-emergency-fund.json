@@ -14,17 +14,33 @@
     "monthlySavingsLabel": "Monthly savings",
     "monthlySavingsHelp": "What you can set aside each month",
     "targetMultiplierLabel": "Months of expenses to save",
-    "targetMultiplierHelp": "6 months is a common target"
+    "targetMultiplierHelp": "6 months is a common target",
+    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
   },
   "output": {
     "withDiboas": "With diBoaS",
     "withBank": "With your bank",
-    "monthsLabel": "{months} months",
+    "monthsLabel": "{months, plural, one {# month} other {# months}}",
     "yearsLabel": "{years} years",
     "saved": "Time saved",
     "targetLabel": "Target: {amount}",
     "noResult": "At this savings rate, the goal stays out of reach. A higher monthly amount changes that.",
     "unreachable": "At this savings rate, inflation outpaces your bank's return."
+  },
+  "contextual": {
+    "returnLabel": "Illustrative return scenario",
+    "returnRate": "Assumed rate: {rate} a year",
+    "returnRateUsd": "Assumed rate: {rate} a year, in US dollars",
+    "bankLabel": "Estimated bank-rate reference",
+    "bankRate": "{rate} APY",
+    "difference": "Difference in modelled time",
+    "noResult": "With these assumptions, the model does not reach the target within the period it can estimate.",
+    "over30Years": "In this example, reaching the target takes more than 30 years.",
+    "assumptionsTitle": "What this example assumes",
+    "inflationNote": "Prices rise {inflation} a year, and the target rises with them. That is why it can take longer than saving for a fixed amount.",
+    "currencyNote": "The US dollar gains {change} a year against the local currency. This is part of the first result only.",
+    "rateNote": "Both rates are assumptions, not a forecast.",
+    "disclaimer": "Educational projection only. Annual percentage yield (APY) shown for deposit accounts. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a registered investment adviser."
   },
   "vignette": {
     "bankHeadline": "vs {bankTime} with your bank",

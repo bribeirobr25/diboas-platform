@@ -14,17 +14,33 @@
     "monthlySavingsLabel": "Poupança mensal",
     "monthlySavingsHelp": "O que você consegue guardar por mês",
     "targetMultiplierLabel": "Meses de gastos para guardar",
-    "targetMultiplierHelp": "6 meses é uma meta comum"
+    "targetMultiplierHelp": "6 meses é uma meta comum",
+    "amountInvalid": "Digite um valor como 1.500 ou 1.500,50."
   },
   "output": {
     "withDiboas": "Com o diBoaS",
     "withBank": "Com seu banco",
-    "monthsLabel": "{months} meses",
+    "monthsLabel": "{months, plural, one {# mês} other {# meses}}",
     "yearsLabel": "{years} anos",
     "saved": "Tempo economizado",
     "targetLabel": "Meta: {amount}",
     "noResult": "Neste ritmo, a meta fica fora de alcance. Um valor mensal maior muda isso.",
     "unreachable": "Neste ritmo de poupança, a inflação supera o retorno do seu banco."
+  },
+  "contextual": {
+    "returnLabel": "Cenário de rendimento ilustrativo",
+    "returnRate": "Taxa suposta: {rate} ao ano",
+    "returnRateUsd": "Taxa suposta: {rate} ao ano, em dólares",
+    "bankLabel": "Referência bancária estimada",
+    "bankRate": "{rate} ao ano",
+    "difference": "Diferença no tempo estimado",
+    "noResult": "Com estas hipóteses, o modelo não alcança a meta no período que consegue estimar.",
+    "over30Years": "Neste exemplo, chegar à meta leva mais de 30 anos.",
+    "assumptionsTitle": "O que este exemplo supõe",
+    "inflationNote": "Os preços sobem {inflation} ao ano, e a meta sobe junto. Por isso pode levar mais tempo do que juntar um valor fixo.",
+    "currencyNote": "O dólar sobe {change} ao ano frente ao real. Isso entra só no primeiro resultado.",
+    "rateNote": "As duas taxas são hipóteses, não uma previsão.",
+    "disclaimer": "Apenas projeção educativa. Não é orientação financeira. Rentabilidade passada não é garantia de rentabilidade futura. Investimentos envolvem riscos e você pode perder dinheiro. diBoaS não é um produto de investimento registrado na CVM."
   },
   "vignette": {
     "bankHeadline": "vs {bankTime} com seu banco",

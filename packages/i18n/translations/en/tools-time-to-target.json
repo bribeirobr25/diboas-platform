@@ -14,7 +14,7 @@
   },
   "output": {
     "targetLine": "Reaching {target}…",
-    "monthsLabel": "{months} months",
+    "monthsLabel": "{months, plural, one {# month} other {# months}}",
     "yearsLabel": "{years} years",
     "cannotReach": "Out of reach at this contribution. A larger monthly amount or a smaller target would bring it within range."
   },
