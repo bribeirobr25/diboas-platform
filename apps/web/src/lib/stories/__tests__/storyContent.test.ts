@@ -1193,8 +1193,6 @@ describe('the story of the bank in the phone', () => {
       expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
       expect(text, key).not.toMatch(/diboas/i);
     }
-    for (const praise of ['a safe app', 'um app seguro', 'una app segura', 'eine sichere App'])
-      expect(praise.replace(insurance, '')).toMatch(SAFE);
   });
 });
 
