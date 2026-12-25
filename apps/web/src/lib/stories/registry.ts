@@ -349,7 +349,7 @@ export const STORIES = {
       },
       {
         id: 'endings',
-        url: 'https://www.nber.org/books-and-chapters/inflation-causes-and-effects/ends-four-big-inflations',
+        url: 'https://www.nber.org/system/files/chapters/c11452/c11452.pdf',
         language: 'en',
       },
       { id: 'real-plan', url: 'https://www.bcb.gov.br/controleinflacao/planoreal', language: 'pt' },

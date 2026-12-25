@@ -888,11 +888,7 @@ export const APPROVED: Record<
         'https://www.elibrary.imf.org/view/journals/087/2010/006/article-A001-en.xml',
         'en',
       ],
-      [
-        'endings',
-        'https://www.nber.org/books-and-chapters/inflation-causes-and-effects/ends-four-big-inflations',
-        'en',
-      ],
+      ['endings', 'https://www.nber.org/system/files/chapters/c11452/c11452.pdf', 'en'],
       ['real-plan', 'https://www.bcb.gov.br/controleinflacao/planoreal', 'pt'],
       [
         'great-recession',
@@ -943,10 +939,10 @@ export const APPROVED: Record<
         sources: 'eaaacefaddae85ef',
         'sections.opening': '039debf6a19f36db',
         'sections.germany': 'aeec388ec36b3131',
-        'sections.hungary': '18901560b9abd7f6',
+        'sections.hungary': 'f9ec8e61ff12fbf1',
         'sections.zimbabwe': '121cf1c089f499e7',
         'sections.in-common': '9fb039fea286c651',
-        'sections.basket': '78137b91e98875d6',
+        'sections.basket': '2b57d20123a98bd9',
       },
       es: {
         title: '577f33d5686a8ddf',

@@ -1254,7 +1254,7 @@ describe('the story of the three hyperinflations', () => {
       ],
       'hungary.body.0': [
         'Em 1945–46, segundo estimativas',
-        'menos da metade da de antes da guerra',
+        'menos da metade do que tinha sido antes da guerra',
         'só conseguiam distingui-las pela cor',
       ],
       'hungary.body.1': [
