@@ -19,3 +19,6 @@ export const PRACTICE_V20_DIR = '/practice-v20';
 export function isPracticeV20Program(pathname: string): boolean {
   return /^\/practice-v20\/app\.[0-9a-f]{16}\.js$/.test(pathname);
 }
+
+/** The website's calculators (`packages/practice-tools`), loaded when somebody opens one. */
+export const PRACTICE_V20_TOOLS = `${PRACTICE_V20_DIR}/tools.js`;

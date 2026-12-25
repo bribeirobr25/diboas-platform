@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": { "dependsOn": [] },
+    "lint": { "dependsOn": [] },
+    "test": { "dependsOn": [] },
+    "test:coverage": { "dependsOn": [] },
+    "build": {
+      "dependsOn": ["@diboas/format#build", "@diboas/i18n#build", "@diboas/ui#build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/web/src/**",
+        "$TURBO_ROOT$/packages/i18n/translations/**",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
+    },
+    "type-check": {
+      "dependsOn": ["@diboas/format#build", "@diboas/i18n#build", "@diboas/ui#build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/web/src/**"]
+    }
+  }
+}

@@ -97,7 +97,7 @@ describe('LEDGER-CHAR-1 · the workflow restores and verifies the base judge', (
   it('should install and build, restore, verify, record and verify again, in that order, when it records the PR', () => {
     const steps = wf.jobs['record-head']!.steps;
     const at = (needle: string) => steps.findIndex((s) => s.run?.includes(needle));
-    const build = at("pnpm --filter 'sandbox^...' build");
+    const build = at("pnpm --filter 'sandbox^...' --filter '!web' build");
     const restore = at('git restore --source="$BASE_SHA" --staged --worktree -- $JUDGE');
     const record = at(RECORD);
     const verifies = steps
@@ -212,7 +212,7 @@ describe('LEDGER-CHAR-1 · the workflow as a whole', () => {
       )
     ) as unknown;
     const digest = createHash('sha256').update(JSON.stringify(withoutVersions)).digest('hex');
-    expect(digest).toBe('a0026fd7791cb7c2af8fc4695b1b81d1ebf57406df6ccfaa4e0cb14dc64ca3ff');
+    expect(digest).toBe('3b89eb7679cb03caf35c8f395c7c5375c57edc9edb213ba798aa4937ebd0ea83');
   });
 
   it("should name every package of the judge's runtime when the lockfile moves it (P12b B10)", () => {

@@ -134,7 +134,7 @@ export const FALLBACK_MARKET_DATA: MarketDataSnapshot = {
         annualDepreciation: 0.0055,
         rateDate: '2026-06-26',
         depreciationBasis:
-          'Bar-signed forward calibration assumption (NOT a literal series CAGR). FRED AEXUSEU annual series 2010→2025 endpoint-pair CAGR is ~1.07%; 2005→2025 annual-average CAGR is ~0.48%. The 0.55% value is calibrated between those frames as a smoothed long-horizon projection assumption — see decision register D1 (2026-05-26) for the reasoning, and `docs/tech/audit-bundle/GLOSSARY_AND_LIMITATIONS.md` §"FX-16 forward calibration provenance" for the auditor-facing disclosure.',
+          'Bar-signed forward calibration assumption (NOT a literal series CAGR). FRED AEXUSEU annual series 2010→2025 endpoint-pair CAGR is ~1.07%; 2005→2025 annual-average CAGR is ~0.48%. The 0.55% value is calibrated between those frames as a smoothed long-horizon projection assumption (decision register D1, 2026-05-26).',
         historicalAnchorStart: '2010-01-01',
         historicalAnchorEnd: '2026-04-30',
         // EUR per USD (the Jan-2010 and Apr-2026 averages were 1.4272 and 1.1706 USD per EUR;
