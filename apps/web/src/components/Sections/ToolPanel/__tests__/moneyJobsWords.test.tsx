@@ -12,7 +12,8 @@ const { where } = vi.hoisted(() => ({ where: { locale: 'en' } }));
 vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
 vi.mock('@/components/Providers', () => ({ useLocale: () => where }));
 vi.mock('@/components/Sections/MoneyJobsCalculator/MoneyJobsGate', () => ({
-  MoneyJobsGate: () => null,
+  // Drawn as a form, so that a form inside a talk is seen.
+  MoneyJobsGate: () => <form aria-label="gate" />,
 }));
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
@@ -41,6 +42,7 @@ const SAYS: Record<string, string[]> = {
   en: [
     'THE SPLIT',
     '$2,280 remains after estimated essentials in this example.',
+    'Emergency Fund: $798',
     'Essentials$3,720Essential expenses in this example: rent, food and bills.',
     'Working money$2,280Estimated amount left after essential expenses; other obligations may still need to be covered.',
     'Emergency Fund$798In this example, this part goes to an emergency fund first. Example target: $22,320. Already there: $0.',
@@ -52,6 +54,7 @@ const SAYS: Record<string, string[]> = {
   'pt-BR': [
     'A DIVISÃO',
     'R$ 2.340 sobram depois das despesas essenciais estimadas neste exemplo.',
+    'Reserva de Emergência: R$ 819',
     'EssenciaisR$ 3.660Despesas essenciais deste exemplo: aluguel, alimentação e contas.',
     'Dinheiro que trabalhaR$ 2.340Valor estimado que sobra depois das despesas essenciais; ainda pode haver outras obrigações a pagar.',
     'Reserva de EmergênciaR$ 819Neste exemplo, esta parte vai primeiro para uma reserva de emergência. Meta do exemplo: R$ 21.960. Já guardado: R$ 0.',
@@ -63,6 +66,7 @@ const SAYS: Record<string, string[]> = {
   es: [
     'EL REPARTO',
     '1232 € quedan tras los gastos esenciales estimados en este ejemplo.',
+    'Fondo de emergencia: 431 €',
     'Esenciales1568 €Gastos esenciales de este ejemplo: vivienda, alimentación y facturas.',
     'Dinero que trabaja1232 €Importe estimado que queda tras los gastos esenciales; puede haber otras obligaciones pendientes.',
     'Fondo de emergencia431 €En este ejemplo, esta parte va primero a un fondo de emergencia. Objetivo del ejemplo: 9408 €. Ya ahorrado: 0 €.',
@@ -74,6 +78,7 @@ const SAYS: Record<string, string[]> = {
   de: [
     'DIE AUFTEILUNG',
     '1.696 € bleiben in diesem Beispiel nach den geschätzten notwendigen Ausgaben übrig.',
+    'Notgroschen: 594 €',
     'Essenzielles1.504 €Notwendige Ausgaben in diesem Beispiel: Miete, Essen und Rechnungen.',
     'Arbeitendes Geld1.696 €Geschätzter Rest nach den notwendigen Ausgaben; weitere Verpflichtungen können noch offen sein.',
     'Notgroschen594 €In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: 9.024 €. Schon vorhanden: 0 €.',
@@ -167,6 +172,16 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
       expect(within(region).queryByRole('alert')).toBeNull();
       expect(results(region).className).not.toContain('waiting');
     }
+  });
+
+  it('should tell a screen reader what a full reserve changes', async () => {
+    const region = await openPanel(tool, l);
+    const heard = () => plain([...region.querySelectorAll('[role="status"]')].at(-1)!.textContent);
+    const before = heard();
+    type(amounts(region)[2], '30000');
+    expect(heard()).not.toBe(before);
+    const none = { en: '$0', 'pt-BR': 'R$ 0', es: '0 €', de: '0 €' }[l];
+    expect(heard().endsWith(`: ${none}`)).toBe(true);
   });
 
   it('should send no event of its own', async () => {

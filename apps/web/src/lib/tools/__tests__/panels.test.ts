@@ -38,4 +38,13 @@ describe('calculators inside talks and stories', () => {
       ['budget-example', '/tools/money-jobs'],
     ]);
   });
+
+  it('should bring market data only to the calculators that read it', () => {
+    const asks = Object.entries(PANELS).filter(([, { needsMarketData }]) => needsMarketData);
+    expect(asks.map(([name]) => name)).toEqual([
+      'compound-lesson',
+      'compound-interest',
+      'goal-savings',
+    ]);
+  });
 });

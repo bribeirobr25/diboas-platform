@@ -12,7 +12,7 @@
  *
  * Unit convention (CLAUDE.md "Inflation/depreciation rate unit convention"):
  *   - `inflationRates.*` is DECIMAL → used directly (via inflation-impact).
- * All model constants below are ratios/months — no percent/decimal mixing.
+ * All model constants (`personalSplit.ts`) are ratios/months — no percent/decimal mixing.
  *
  * SDK readiness (§6.10): consumes a `MarketDataSnapshot` argument for the
  * cost line — no direct `FALLBACK_MARKET_DATA` reads.

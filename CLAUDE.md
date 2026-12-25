@@ -99,8 +99,8 @@ apps/web/src/app/
         conversations/     # Everything in one area: the seven talks …
         stories/           # … and all stories
         [lesson]/          # The seven talks (all live 2026-07-16; registry-driven at lib/learn/registry.ts:
-                           #   3-beat talks + quiz + tool moment; talks 1, 2 and 4
-                           #   open a calculator in place; YouTube facade ships dark until recordings)
+                           #   3-beat talks + quiz + tool moment; each
+                           #   opens a calculator in place; YouTube facade ships dark until recordings)
         bitcoin-history/   # "Bitcoin: The Human Story" — btc-history's timeline (plan P18); its content is
                            #   synced from btc-history by apps/web/scripts/btc-history/sync.mjs, never edited here
         gold-history/      # "Gold: the story of a metal people value" — 22 stories on the shared

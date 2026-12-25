@@ -276,6 +276,32 @@ test('should give a sliding hand whole amounts', async ({ page }) => {
   await expect(amount(page)).toHaveValue('6');
 });
 
+for (const [path, control] of [
+  ['/learn/seventy-percent', 'button'],
+  ['/learn/ten-percent', 'button'],
+  ['/learn/seventy-percent', 'link'],
+] as const)
+  test(`should obey the first press after an unreadable amount: ${control} on ${path}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await goTo(page, `/en${path}`);
+    await open(page);
+    // Everything in sight, so that the browser does not make up for the moved page by scrolling.
+    await toggle(page).evaluate((el) =>
+      window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100)
+    );
+    await amount(page).fill('x');
+    const target = panel(page).getByRole(control).last();
+    const { x, y, width, height } = (await target.boundingBox())!;
+    await page.mouse.move(x + width / 2, y + height - 4);
+    await page.mouse.down();
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    if (control === 'button') await expect(panel(page)).toHaveCount(0);
+    else await expect(page).toHaveURL(/\/en\/tools\/money-jobs$/);
+  });
+
 /** Before the scripts run, and without them, the same words are a link: nothing on the page is dead. */
 const link = (page: Page) => page.locator('main a[class*="toggle"]');
 

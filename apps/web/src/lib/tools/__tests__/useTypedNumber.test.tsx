@@ -4,10 +4,11 @@
  * @vitest-environment happy-dom
  */
 import { useState } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { SupportedLocale } from '@diboas/i18n/config';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { parseAmountInput } from '@/lib/tools/amountInput';
-import { useTypedNumber } from '../useTypedNumber';
+import { useTypedAmount, useTypedNumber } from '../useTypedNumber';
 
 function Field({ onLeave, max = 40 }: { onLeave: 'explain' | 'restore'; max?: number }) {
   const [value, setValue] = useState(12);
@@ -90,5 +91,80 @@ describe('useTypedNumber', () => {
     type('30');
     rerender(<Field onLeave="explain" max={16} />);
     expect(state()).toBe('16 · 16 false false');
+  });
+
+  it('should explain only when a press has ended: the message moves what is pressed', () => {
+    vi.useFakeTimers();
+    render(<Field onLeave="explain" max={9000} />);
+    const button = screen.getByRole('button');
+    type('2.70');
+    fireEvent.mouseDown(button);
+    fireEvent.blur(field());
+    expect(state()).toBe('2.70 · 12 true false');
+    fireEvent.mouseUp(button);
+    // The click comes now, before anything has moved.
+    expect(state()).toBe('2.70 · 12 true false');
+    act(() => void vi.runAllTimers());
+    expect(state()).toBe('2.70 · 12 true true');
+    vi.useRealTimers();
+  });
+
+  it('should not call the next number wrong when the press has set one with the slider', () => {
+    vi.useFakeTimers();
+    render(<Field onLeave="explain" max={9000} />);
+    type('2.70');
+    fireEvent.mouseDown(screen.getByRole('button'));
+    fireEvent.blur(field());
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.mouseUp(screen.getByRole('button'));
+    act(() => void vi.runAllTimers());
+    type('2.70');
+    expect(state()).toBe('2.70 · 7 true false');
+    vi.useRealTimers();
+  });
+
+  it('should explain at once when the keyboard leads away, also after a press outside the window', () => {
+    render(<Field onLeave="explain" max={9000} />);
+    type('2.70');
+    fireEvent.mouseDown(field());
+    fireEvent.keyDown(field(), { key: 'Tab' });
+    fireEvent.blur(field());
+    expect(state()).toBe('2.70 · 12 true true');
+  });
+});
+
+describe('useTypedAmount', () => {
+  const read = (text: string, locale: SupportedLocale) => {
+    const heard: number[] = [];
+    function Amount() {
+      const onValue = (value: number) => heard.push(value);
+      const amount = useTypedAmount({ value: 1, min: 0, max: 1_000_000, locale, onValue });
+      return <input aria-label="field" {...amount.field} />;
+    }
+    render(<Amount />);
+    type(text);
+    cleanup();
+    return heard[0] ?? null;
+  };
+
+  it('should read an amount copied with its currency sign and its spaces', () => {
+    for (const text of [
+      '€ 2.700',
+      '2.700 €',
+      '2.700\u00a0€',
+      '2 700',
+      '2\u202f700',
+      'R$ 2.700',
+      '2700',
+    ])
+      expect(read(text, 'de'), text).toBe(2700);
+    for (const text of ['$2,700', '$ 2 700', '2,700']) expect(read(text, 'en'), text).toBe(2700);
+    expect(read('1 234 567,50', 'es')).toBe(1_000_000);
+    expect(read('2 700,50 €', 'es')).toBe(2700.5);
+  });
+
+  it('should guess no amount from what is not one', () => {
+    for (const text of ['27 00', '2 7', '€', '$$5', '2.700 € 3', '-5', '5 %', '2,700'])
+      expect(read(text, 'de'), text).toBe(null);
   });
 });

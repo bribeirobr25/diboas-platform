@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { formatCurrency } from '@/lib/compound-interest';
-import { MONEY_JOBS_MODEL, type MoneyJobsPersonalInput } from '@/lib/money-jobs';
+import { MONEY_JOBS_MODEL, type MoneyJobsPersonalInput } from '@/lib/money-jobs/personalSplit';
 import {
   MONEY_JOBS_DEFAULTS,
   MONEY_JOBS_ESSENTIALS_BOUNDS,

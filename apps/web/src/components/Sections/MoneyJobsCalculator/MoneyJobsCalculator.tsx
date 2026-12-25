@@ -195,6 +195,11 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
     enabled: headlineValue > 0,
   });
 
+  // One form for both sides: the key keeps the typed address, and the answer after signing up, when the side changes.
+  const gate = (
+    <MoneyJobsGate key="gate" unlocked={unlocked} onUnlocked={() => setUnlocked(true)} />
+  );
+
   const jobsBand = (ideal: number, max: number) => (
     <JobsBand
       ideal={ideal}
@@ -280,7 +285,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   </div>
                 ) : null}
 
-                <MoneyJobsGate unlocked={unlocked} onUnlocked={() => setUnlocked(true)} />
+                {gate}
 
                 {unlocked ? (
                   <section className={styles.planSection} data-testid="personal-plan">
@@ -455,7 +460,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                 </div>
               ) : null}
 
-              <MoneyJobsGate unlocked={unlocked} onUnlocked={() => setUnlocked(true)} />
+              {gate}
 
               {unlocked ? (
                 <section className={styles.planSection} data-testid="business-plan">

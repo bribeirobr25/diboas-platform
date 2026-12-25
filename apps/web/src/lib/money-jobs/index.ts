@@ -1,4 +1,3 @@
-export { MONEY_JOBS_MODEL, splitPersonalMonth, type MoneyJobsPersonalInput } from './personalSplit';
 export {
   MONEY_JOBS_COST_LINE_YEARS,
   calculateMoneyJobsPersonal,

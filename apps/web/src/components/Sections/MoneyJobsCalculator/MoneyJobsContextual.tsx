@@ -1,16 +1,16 @@
 'use client';
 
 /**
- * Money Jobs inside a talk or the Practice app (docs #415): the free personal split in neutral words. No business
+ * Money Jobs inside a talk (docs #415): the free personal split in neutral words. No business
  * side, sign-up form, sharing, statistics or cost of waiting, and nothing that stands behind the form of the tool
- * page. It needs no market data.
+ * page: it reads `personalSplit`, never the barrel, which brings those calculations along. It needs no market data.
  */
 
 import { useTranslation } from '@diboas/i18n/client';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { useLocale } from '@/components/Providers';
 import { formatCurrency } from '@/lib/compound-interest';
-import { splitPersonalMonth } from '@/lib/money-jobs';
+import { splitPersonalMonth } from '@/lib/money-jobs/personalSplit';
 import { PersonalInputs, usePersonalMonth } from './MoneyJobsFields';
 import { PersonalSplit } from './MoneyJobsSplit';
 import styles from './MoneyJobsCalculator.module.css';
@@ -53,6 +53,10 @@ export function MoneyJobsContextual() {
                       ),
                     }
                   )}
+                </p>
+                {/* Savings change the reserve and not the headline: heard too. */}
+                <p className="sr-only">
+                  {`${t('jobs.emergencyFund.label')}: ${fmt(split.emergencyFundContribution)}`}
                 </p>
               </div>
             )}

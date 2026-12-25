@@ -1,6 +1,5 @@
 /**
- * How a month divides (Money Jobs, for a person). Without market data, so that it also opens inside a talk and in
- * the Practice app (docs #415); `calculator.ts` adds what rising prices cost.
+ * How a month divides (Money Jobs, for a person). Without market data, so that it also opens inside a talk (docs #415); `calculator.ts` adds what rising prices cost.
  */
 import type { SupportedLocale } from '@diboas/i18n/config';
 

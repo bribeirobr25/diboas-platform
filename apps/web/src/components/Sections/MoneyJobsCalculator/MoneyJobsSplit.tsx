@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from '@diboas/i18n/client';
-import type { splitPersonalMonth } from '@/lib/money-jobs';
+import type { MoneyJobsPersonalSplit } from '@/lib/money-jobs/personalSplit';
 import styles from './MoneyJobsCalculator.module.css';
 
 type Format = (amount: number) => string;
@@ -58,7 +58,7 @@ export function JobCard({
 }
 
 interface PersonalSplitProps {
-  split: NonNullable<ReturnType<typeof splitPersonalMonth>>;
+  split: MoneyJobsPersonalSplit;
   fmt: Format;
   /** What each part means: the tool page and a talk say it in their own words. */
   meaning: { essentials: string; working: string; emergencyFund: string };

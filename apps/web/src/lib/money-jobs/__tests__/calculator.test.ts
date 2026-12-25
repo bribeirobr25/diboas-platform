@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { MONEY_JOBS_MODEL } from '../personalSplit';
+import { MONEY_JOBS_MODEL, splitPersonalMonth } from '../personalSplit';
 import { calculateMoneyJobsPersonal, calculateMoneyJobsBusiness } from '../calculator';
 import { FALLBACK_MARKET_DATA } from '@/lib/market-data/constants';
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -206,5 +206,24 @@ describe('calculateMoneyJobsBusiness — golden paths and branches', () => {
         snapshot
       )
     ).toBeNull();
+  });
+});
+
+describe('splitPersonalMonth at its edges, by hand', () => {
+  const month = (monthlyIncome: number, monthlyEssentials: number, currentSavings = 0) =>
+    splitPersonalMonth({ monthlyIncome, monthlyEssentials, currentSavings, locale: 'en' })!;
+
+  it('should show no split when exactly 5% is left, and one when a little more is left', () => {
+    expect(month(1000, 950).dignityState).toBe(true);
+    expect(month(1000, 949).dignityState).toBe(false);
+  });
+
+  it('should put nothing aside for essentials of 0: the reserve they ask for is full', () => {
+    expect(month(1000, 0)).toMatchObject({
+      emergencyFundTarget: 0,
+      emergencyFundContribution: 0,
+      workingForGoals: 1000,
+      workingForGoalsIdeal: 750,
+    });
   });
 });
