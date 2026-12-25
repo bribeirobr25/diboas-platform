@@ -72,7 +72,8 @@ const translationsDir = findTranslationsDir();
 
 function learnFiles(locale: string): string[] {
   return readdirSync(join(translationsDir, locale)).filter(
-    (name) => name.startsWith('learn-') && name.endsWith('.json')
+    // The start page's texts (`learn-library`) are not a talk.
+    (name) => /^learn-(?!library\b).*\.json$/.test(name)
   );
 }
 

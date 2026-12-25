@@ -21,6 +21,8 @@ const ROUTES = [
   '/security',
   '/help',
   '/learn',
+  '/learn/conversations',
+  '/learn/stories',
   '/learn/compound-interest',
   '/learn/bitcoin-history',
   '/learn/gold-history',

@@ -28,6 +28,8 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/about': 0.8,
   '/protocols': 0.8,
   '/learn': 0.8,
+  '/learn/conversations': 0.8,
+  '/learn/stories': 0.8,
   '/learn/compound-interest': 0.8,
   // btc-history (plan P18, D-A11)
   '/learn/bitcoin-history': 0.7,
@@ -112,7 +114,9 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/market': 'market',
   // The index; the talks (/learn/<slug>) resolve in getOgImageUrl.
   '/learn': 'learn',
-  // btc-history (plan P18, D-A11): its own card, not the shared Real Talk one.
+  '/learn/conversations': 'learn-conversations',
+  '/learn/stories': 'learn-stories',
+  // btc-history (plan P18, D-A11): its own card.
   '/learn/bitcoin-history': 'learn-bitcoin-history',
   '/learn/gold-history': 'learn-gold-history',
   '/learn/monetary-reforms': 'learn-monetary-reforms',

@@ -70,7 +70,8 @@ Main pages:
 
 Learning surface:
 
-- `/[locale]/learn` - "Real Talk" landing — the 7-talk Money Basics series (all live 2026-07-16, registry-driven at `lib/learn/registry.ts`)
+- `/[locale]/learn` - Learn start page — featured stories, one search over talks, stories and tools, three areas (`lib/learn/library.ts`)
+- `/[locale]/learn/conversations`, `/[locale]/learn/stories` - Everything in one area
 - `/[locale]/learn/[lesson]` - Individual talk — 3-beat talk + quiz + tool moment; Talk 1 (compound-interest) embeds the calculator (YouTube facade ships dark until recordings)
 
 Money tools (11 calculators):

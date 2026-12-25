@@ -15,6 +15,7 @@ export const ROUTES = {
   STRATEGIES: '/strategies',
   MARKET: '/market',
   TOOLS: '/tools',
+  TOOLS_CALCULATORS: '/tools?view=calculators',
   TOOLS_WORKBOOK: '/tools/resources/adelaide-money-workbook',
 
   // Landing Page Links
@@ -29,6 +30,8 @@ export const ROUTES = {
 
   // Learn Center
   LEARN: '/learn',
+  LEARN_CONVERSATIONS: '/learn/conversations',
+  LEARN_STORIES: '/learn/stories',
   LEARN_COMPOUND_INTEREST: '/learn/compound-interest',
   LEARN_BITCOIN_HISTORY: '/learn/bitcoin-history',
   LEARN_GOLD_HISTORY: '/learn/gold-history',

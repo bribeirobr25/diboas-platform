@@ -112,7 +112,7 @@ export async function generateLessonMetadata(
     locale,
     path: `/learn/${lesson.slug}`,
     ogType: `learn-${lesson.slug}` as OGPageType,
-    fallbackTitle: seoConfig?.title ?? 'Real Talk',
+    fallbackTitle: seoConfig?.title ?? 'Learn',
     fallbackDescription: seoConfig?.description ?? '',
     // `seo.title` is written for search; a shared link keeps the talk's own title, the one on
     // its picture (docs #413).
@@ -131,5 +131,29 @@ export async function generateLearnIndexMetadata(locale: SupportedLocale): Promi
     fallbackTitle: PAGE_SEO_CONFIG.learn.title,
     fallbackDescription: PAGE_SEO_CONFIG.learn.description,
     seo,
+  });
+}
+
+/** The two area pages (docs #412). The shared link says the area's name, as its picture does. */
+export async function generateLearnAreaMetadata(
+  area: 'conversations' | 'stories',
+  locale: SupportedLocale
+): Promise<Metadata> {
+  const own = flattenMessages(await loadMessages(locale, 'learn-library')) as Record<
+    string,
+    string
+  >;
+  const fallback = PAGE_SEO_CONFIG[`learn/${area}`];
+  return buildLearnMetadata({
+    locale,
+    path: `/learn/${area}`,
+    ogType: `learn-${area}`,
+    fallbackTitle: fallback.title,
+    fallbackDescription: fallback.description,
+    seo: {
+      title: own[`seo.${area}.title`],
+      description: own[`seo.${area}.description`],
+      ogTitle: own[`title.${area}`],
+    },
   });
 }

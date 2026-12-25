@@ -170,13 +170,24 @@ export const PAGE_SEO_CONFIG = {
   // `... | diBoaS | diBoaS` in the rendered <title>. These English
   // strings act as the fallback only — V2 wires per-locale lookups in
   // `lib/learn/lessonMetadata.ts` that take precedence.
-  // Phase 2 Real Talk rename (RV-1, learn redesign plan): talks register,
-  // em-dash-free; "learn" search keywords kept deliberately (D-3).
+  // English fallbacks of learn.json `seo.*` and learn-library.json `seo.<area>.*` (docs #412).
   learn: {
-    title: 'Learn how money works in everyday life',
+    title: 'Learn about money: conversations, stories and tools',
     description:
-      'Read seven approachable conversations about goals, interest, saving, budgets and debt. Explore practical tools and historical stories at your own pace.',
+      'Explore simple conversations about money, real financial history and educational tools to understand saving, purchasing power and risk.',
     keywords: ['how money works', 'financial literacy', 'budgeting basics', 'learn about money'],
+  },
+  'learn/conversations': {
+    title: 'Seven conversations about money in everyday life',
+    description:
+      'Short, plain conversations about goals, interest, saving, budgets and debt. Read them in any order, with examples and free educational tools.',
+    keywords: ['money conversations', 'money basics', 'saving and debt', 'learn about money'],
+  },
+  'learn/stories': {
+    title: 'Money stories: real events and what they changed',
+    description:
+      'Real stories about gold, Bitcoin, currency reforms, hyperinflation and compound interest, with sources, plus one example with invented numbers.',
+    keywords: ['money stories', 'history of money', 'inflation stories', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
   // description are the btc-history-ui catalogue's page.* (btcHistorySeo.test.ts keeps these literals equal to them).

@@ -298,7 +298,7 @@ describe('Learn story article', () => {
     const page = show('growth-is-not-a-straight-line', 'en');
     const text = page.textContent ?? '';
     const order = [
-      'Everyday conversation',
+      'Example with invented numbers',
       'Growth is not a straight line',
       'a family trip',
       'Back to the start?',

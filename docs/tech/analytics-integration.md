@@ -176,11 +176,11 @@ The two layers are NOT mirrors of each other — a single user action may emit o
 
 Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table drifted from the constants — corrected 2026-07-17).
 
-### Learn / Real Talk Events (`LESSON_EVENTS`, `apps/web/src/lib/learn/constants.ts`)
+### Learn Events (`LESSON_EVENTS`, `apps/web/src/lib/learn/constants.ts`)
 
 | Event Name                    | Fired when                                                                                                                                                |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `learn_index_viewed`          | The Real Talk index mounts (once per mount)                                                                                                               |
+| `learn_index_viewed`          | The Learn start page mounts (once per mount)                                                                                                              |
 | `learn_lesson_viewed`         | A talk page mounts (`lessonId` + `readTimeMinutes` params)                                                                                                |
 | `learn_beat_viewed`           | A beat becomes ≥50% visible (per beat, once). Part 3 counts more often since 2026-12-24 (it no longer holds the quiz and ending); not a change in reading |
 | `learn_lesson_completed`      | The CTA group becomes ≥50% visible, once — THE completion KPI; do not change                                                                              |

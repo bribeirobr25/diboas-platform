@@ -142,7 +142,9 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Adelaide Market: Entorno Macro',
     'Adelaide Market: Makro-Umfeld',
   ],
-  learn: ['Real Talk', 'Bater um papo', 'Hablando claro', 'Klartext'],
+  learn: ['Learn', 'Aprender', 'Aprender', 'Lernen'],
+  'learn-conversations': ['Conversations', 'Bate-papos', 'Charlas', 'Gespräche'],
+  'learn-stories': ['Stories', 'Histórias', 'Historias', 'Geschichten'],
   'learn-compound-interest': [
     'How money can grow',
     'Como o dinheiro pode crescer',

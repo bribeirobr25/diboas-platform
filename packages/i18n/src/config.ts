@@ -37,6 +37,8 @@ export const SUPPORTED_NAMESPACES = [
   'landing-b2c',
   'landing-help',
   'learn',
+  // The Learn start page, its two areas and its search (docs #412): read on the server
+  'learn-library',
   'learn-compound-interest',
   'learn-money-objective',
   'learn-pay-yourself-first',

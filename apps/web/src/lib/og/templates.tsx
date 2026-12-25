@@ -42,6 +42,8 @@ const PICTURES = {
   'market-backdrop': { title: ['market-backdrop', 'seo.ogTitle'], theme: 'teal' },
   // The name of the section, as the menu says it.
   learn: { title: ['common', 'navigation.landing.learn'], theme: 'teal' },
+  'learn-conversations': { title: ['learn-library', 'title.conversations'], theme: 'teal' },
+  'learn-stories': { title: ['learn-library', 'title.stories'], theme: 'teal' },
   'learn-compound-interest': { title: ['learn-compound-interest', 'lesson.h1'], theme: 'teal' },
   'learn-money-objective': { title: ['learn-money-objective', 'lesson.h1'], theme: 'teal' },
   'learn-pay-yourself-first': { title: ['learn-pay-yourself-first', 'lesson.h1'], theme: 'teal' },

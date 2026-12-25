@@ -1,9 +1,9 @@
 /**
  * SITE-FOOTER-1 (P19 B3, 5.1127; DR-2026-12-16) · the website footer the founder asked for.
  *
- * - Links, in his order: For You, Market, Money Tools, BTC History, Real Talk, About, Protocols,
+ * - Links, in his order: For You, Market, Money Tools, BTC History, Learn, About, Protocols,
  *   Help. For Business and Strategies are gone from the footer (their pages stay live).
- * - Every link the header also carries (Market, BTC History, Real Talk, Money Tools, About,
+ * - Every link the header also carries (Market, BTC History, Learn, Money Tools, About,
  *   Protocols) has the header's own label in every locale, so one destination keeps one name.
  * - The sentence is each language's hero sentence: en, es and de read the EU hero's headline,
  *   pt-BR its own hero's. Changing a hero without the footer, or the reverse, fails here.

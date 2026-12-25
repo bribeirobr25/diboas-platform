@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Verstehen, wie Geld im Alltag funktioniert",
-    "description": "Sieben verständliche Gespräche über Ziele, Zinsen, Sparen, Haushaltsbudget und Schulden. Entdecke praktische Rechner und Geschichten in deinem eigenen Tempo."
+    "title": "Geld verstehen: Gespräche, Geschichten und Rechner",
+    "description": "Entdecke einfache Gespräche, Geschichten rund ums Geld und Rechner zu Sparen, Kaufkraft und Risiko."
   },
   "nav": {
     "label": "Lernen",
@@ -9,11 +9,10 @@
   },
   "index": {
     "h1": "Geld im Alltag",
-    "subhead": "Sprechen wir darüber, wie Geld funktioniert und was das mit deinen Plänen zu tun hat. In deinem eigenen Tempo, ohne dass dir jemand sagt, was du tun sollst.",
-    "footerLine": "Du kannst jedes Gespräch wieder aufrufen, wenn es dir hilft. Eine feste Reihenfolge ist nicht nötig."
+    "subhead": "Sprechen wir darüber, wie Geld funktioniert und was das mit deinen Plänen zu tun hat. In deinem eigenen Tempo, ohne dass dir jemand sagt, was du tun sollst."
   },
   "arc": {
-    "badge": "Talk {n} von 7",
+    "badge": "Gespräch {n} von 7",
     "readTime": "~{minutes} Min Lesezeit",
     "cardCta": "Gespräch lesen",
     "comingSoon": "Demnächst",
@@ -57,7 +56,7 @@
     }
   },
   "video": {
-    "playLabel": "Talk abspielen",
+    "playLabel": "Gespräch abspielen",
     "privacyNote": "Läuft über YouTubes datenschutzfreundlicheren Player.",
     "watchOnYouTube": "Auf YouTube ansehen"
   },
@@ -67,19 +66,15 @@
   "bitcoinHistory": {
     "kicker": "Interaktive Zeitleiste",
     "title": "Bitcoin: Die menschliche Geschichte",
-    "body": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme.",
-    "cta": "Zeitleiste erkunden"
+    "body": "Eine unabhängige, interaktive Geschichte von Bitcoin und seinen Folgen für die Gesellschaft. Keine Kursprognosen. Keine Parteinahme."
   },
   "goldHistory": {
     "kicker": "Interaktive Zeitleiste",
     "title": "Gold: die Geschichte eines Metalls, dem Menschen Wert geben",
-    "body": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten: 22 kurze Geschichten über Gold, mit Quellen. Keine Kursprognosen oder Anlageempfehlungen.",
-    "cta": "Zeitleiste erkunden"
+    "body": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten: 22 kurze Geschichten über Gold, mit Quellen. Keine Kursprognosen oder Anlageempfehlungen."
   },
   "redesign": {
     "conversations": {
-      "title": "Gespräche aus dem Alltag",
-      "intro": "Sieben Gespräche zum Lesen in Reihenfolge oder einzeln.",
       "growth": {
         "title": "Wachstum und Ziele verstehen",
         "body": "Wofür Geld da ist, wie es sich verändern kann und was ein Ziel braucht."
@@ -92,27 +87,6 @@
         "title": "Schulden verstehen und alles zusammenbringen",
         "body": "Was Zinsen kosten und wie die Ideen zusammenhängen."
       }
-    },
-    "tools": {
-      "title": "Rechnen wir ein bisschen",
-      "intro": "Mit diesen Lernrechnern kannst du Beispiele betrachten. Ausgedachte Beträge genügen.",
-      "goal": {
-        "title": "Zielsparen",
-        "body": "Entdecke einen Betrag und einen Zeitraum."
-      },
-      "compound": {
-        "title": "Zinseszins",
-        "body": "Sieh, wie Annahmen die Zahlen verändern."
-      },
-      "jobs": {
-        "title": "Geld mit Aufgabe",
-        "body": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte."
-      },
-      "all": "Alle Geld-Rechner entdecken"
-    },
-    "history": {
-      "title": "Geschichten im Lauf der Zeit",
-      "intro": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Gespräch mit ausgedachten Zahlen. Nichts davon ist eine Prognose."
     },
     "reading": {
       "contents": "In diesem Gespräch",
@@ -157,26 +131,22 @@
     "monetary-reforms": {
       "kicker": "Geschichte · 5 Min. Lesezeit",
       "title": "Wenn Länder ihr Geld verändern",
-      "body": "Brasilien, Argentinien und Simbabwe: drei wahre Geschichten darüber, wie sich Geld verändern kann und was das für unsere Pläne bedeutet. Mit Quellen, ohne Vorhersagen.",
-      "cta": "Geschichte lesen"
+      "body": "Brasilien, Argentinien und Simbabwe: drei wahre Geschichten darüber, wie sich Geld verändern kann und was das für unsere Pläne bedeutet. Mit Quellen, ohne Vorhersagen."
     },
     "franklin-compound-interest": {
       "kicker": "Geschichte · 4 Min. Lesezeit",
       "title": "Eine Hilfe, die Generationen erreichte",
-      "body": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?",
-      "cta": "Geschichte lesen"
+      "body": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?"
     },
     "growth-is-not-a-straight-line": {
-      "kicker": "Alltagsgespräch · 4 Min. Lesezeit",
+      "kicker": "Beispiel mit ausgedachten Zahlen · 4 Min. Lesezeit",
       "title": "Geld wächst nicht immer gleichmäßig",
-      "body": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus.",
-      "cta": "Geschichte lesen"
+      "body": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus."
     },
     "germany-hyperinflation-1923": {
       "kicker": "Geschichte · 3 Min. Lesezeit",
       "title": "Wenn der Einkauf morgen mehr kostet",
-      "body": "1923 war der Lohn in Deutschland oft schon am nächsten Tag weniger wert. Was geschah damals, und warum ist es so wichtig, dass Geld seinen Wert behält?",
-      "cta": "Geschichte lesen"
+      "body": "1923 war der Lohn in Deutschland oft schon am nächsten Tag weniger wert. Was geschah damals, und warum ist es so wichtig, dass Geld seinen Wert behält?"
     }
   }
 }

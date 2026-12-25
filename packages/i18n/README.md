@@ -2,7 +2,7 @@
 
 Complete internationalization solution for the diBoaS platform with support for 4 locales.
 
-> **Scope:** This README is the canonical **namespace registry** (the 43-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
+> **Scope:** This README is the canonical **namespace registry** (the 44-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
 
 ## Supported Locales
 
@@ -14,7 +14,7 @@ Complete internationalization solution for the diBoaS platform with support for 
 ## Features
 
 ✅ **Automatic Locale Detection** - Browser language detection with fallback to English
-✅ **Complete Translation Coverage** - 43 namespaces per locale across all 4 locales (see Translation Files below)
+✅ **Complete Translation Coverage** - 44 namespaces per locale across all 4 locales (see Translation Files below)
 ✅ **Server & Client Support** - Separate entry points for optimal bundle size
 ✅ **Type-Safe** - Full TypeScript support
 ✅ **Zero Hardcoded Values** - All text externalized to JSON files
@@ -70,7 +70,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@diboas/i18n/config';
 
 ## Translation Files
 
-Translation files are organized by locale × namespace (43 namespaces per locale — most recently `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
+Translation files are organized by locale × namespace (44 namespaces per locale — most recently `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
 
 ```
 packages/i18n/translations/{en, pt-BR, es, de}/
@@ -85,7 +85,8 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center
-├── learn.json                          # Learn center landing
+├── learn.json                          # Shared Learn texts: start page title, talk list, story cards, reading page
+├── learn-library.json                  # /learn, /learn/conversations, /learn/stories: areas, search, topics, featured, search words (never shown)
 ├── learn-compound-interest.json        # Lesson 01 + Beat 2 vignettes + calculator
 ├── learn-money-objective.json          # Talk 2 (live 2026-07-16)
 ├── learn-pay-yourself-first.json       # Talk 3 (live 2026-07-16)

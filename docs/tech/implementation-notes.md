@@ -14,7 +14,7 @@
 
 - **Bundle optimization:** `experimental.optimizePackageImports` for 14 packages in `next.config.js` (Turbopack-aware tree-shaking).
 - **Bundler:** `next build` uses Turbopack by default in Next.js 16 (do not pass `--webpack` — silently drops middleware, see B1 audit fix). The webpack `splitChunks` config + `WebpackPerformancePlugin` were removed in F1 audit (2026-05-08) — they were dead code under Turbopack. Restore from git history if you ever flip back to webpack mode.
-- **Prefetch hygiene (W7 audit/2026-05-08):** Secondary `<LocaleLink>` / `<Link>` to other top-level routes use `prefetch={false}` to avoid the "preloaded but not used" browser warning. The pattern is: high-intent CTAs (the business waitlist, brand-logo home; the "App" button is an external link) prefetch by default; secondary nav (Market / BTC History / Real Talk / Money Tools / About, P19) and exploratory cards (LessonRoadmap active card → lesson page) opt out. Trade: marginally slower navigation on those clicks; gain: clean console + ~2.5KB less wasted bandwidth per page.
+- **Prefetch hygiene (W7 audit/2026-05-08):** Secondary `<LocaleLink>` / `<Link>` to other top-level routes use `prefetch={false}` to avoid the "preloaded but not used" browser warning. The pattern is: high-intent CTAs (the business waitlist, brand-logo home; the "App" button is an external link) prefetch by default; secondary nav (Market / BTC History / Learn / Money Tools / About, P19) and exploratory cards (LessonRoadmap active card → lesson page) opt out. Trade: marginally slower navigation on those clicks; gain: clean console + ~2.5KB less wasted bandwidth per page.
 - **Color contrast (W2 audit/2026-05-08):** All clickable brand-colored text uses `--text-brand-accessible` (teal-700, 4.85:1 on white) NOT `--color-teal-600`. Success-tinted text uses `--text-success-accessible` (emerald-700, 5.53:1) NOT `--color-emerald-600`. Muted-on-light text uses `--color-slate-600` (7.55:1) NOT `--color-slate-400` (2.56:1, fails AA). Muted-on-dark uses `--color-text-on-dark-muted` at 0.95 alpha (was 0.85). Verified across 263 axe runs (static + `:hover` + `:focus-visible` + `:disabled` + mobile + demo flow), 0 violations.
 - **Analytics deferral:** GA4 `afterInteractive`, PostHog consent-gated lazy init, web-vitals dynamic `import()` with sample rate. (See also `CLAUDE.md` § Monitoring for the live invariants.)
 - **Carousel CTA navigation + fire-and-forget handlers (PERF-1/2026-06-07):** In `AppFeaturesCarouselFactory.tsx` the CTA is owned by the variant's native `<Link>` (internal) / `<a target="_blank" rel="noopener noreferrer">` (external) — the factory's `onCTAClick` handler **only records analytics; it must NOT call `window.location.href` / `window.open`** (that double-navigated: a hard reload over the `<Link>`'s SPA push, or a second tab over `<a target="_blank">`). All four factory handlers (`onNavigate`/`onSlideChange`/`onCTAClick`/`onPlayPause`) are fire-and-forget — `void analyticsService.trackEvent(...).catch(() => {})`, never `async`/`await` — so carousel interaction never blocks on the analytics round-trip. Note: the live B2C/B2B "How It Works" carousels (`B2C_HOW_IT_WORKS_CONFIG`, `B2B_HOW_IT_WORKS_CONFIG`) intentionally define cards **without** `ctaText`/`ctaHref`, so no CTA renders there — the CTA path is exercised only by the `default` config (Storybook). Also (RC-5): `useCarousel`'s unmount effect clears the transition `timerRef` (`timerRef.current?.clear()`) — `goToSlide` reassigns it per navigation and the `CleanupManager` doesn't own it, so without the clear an in-flight transition timer could `setIsTransitioning` after unmount.
@@ -1501,6 +1501,32 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   it when a source leads back into it (Chromium in CI; WebKit and Firefox checked by hand), so it needs no script. It is printed open.
 - Story reading is not measured, as on the gold and Bitcoin pages.
 - Gates STORY-INVARIANTS-1 and STORY-JOURNEY-1.
+
+## Learn start page (`/learn`, `/learn/conversations`, `/learn/stories`, docs #412, 2026-12-25 — do not regress)
+
+One list of everything Learn holds, `lib/learn/library.ts`, read from the three registries (talks, stories, tools). A new
+talk, story or tool needs a topic there and, if readers use other words for it, `words` in `learn-library.json`.
+
+- **The server builds the entries** (`libraryTexts.ts`) and hands the page only the texts it shows, so the catalogues do
+  not travel. The browser filters that list itself (`find.ts`); typing asks no server and is not measured.
+- **A search is kept in the page's history entry, never in the address** (`useQuestion.ts`, field `learnQuestion`): with the
+  reader's consent Google Analytics reports every change of the address, also of its query only, past our own cleaning
+  (`scrubUrl`). Written after a pause and at once before a link, Enter or leaving; reload and Back read it again. A write
+  repeats Next's own fields of the entry (without `__NA` Back reloads the page) and waits for them after a jump inside the
+  page (`JumpLinkHistory`). A link to the page itself, such as "Learn" in the menu, begins anew.
+- **The search is a normal form** (`get`), the only one: it works without scripts, and `noLoadingScreen.test.ts` lets
+  exactly this form pass. Sent like that, `q`, `topic`, `page` and `clear` stand in the address; scripts that arrive after
+  all move them out before the first paint, and take over a word typed before they were ready.
+- **What stands above the field stays while the reader types,** or Safari lets the field jump off the screen. The form moves
+  up only when the answer would appear below the edge. Scrolling to the results is done by hand: Safari scrolls to a
+  focused element later, and now and then not at all.
+- **Featured stories** (`featured.ts`): dated lists, the newest whose day has come (UTC), the same in every language. They
+  change by hand only, and the arrows go round, so an arrow never vanishes under the keyboard. All texts lie on one place
+  of a grid, and so do the credits: the box keeps its height. `visibility: hidden` keeps the others out of reach. No browser test may know
+  which stories a list holds, or it fails on the day the next one begins.
+- **`#conversations`, `#stories` and `#tools`** on `/learn` are public addresses.
+- The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
+- Gates LEARN-LIBRARY-1 and LEARN-START-1.
 
 ## Money Tools: free workbook and the index's three views (docs #427, 2026-12-24 — do not regress)
 

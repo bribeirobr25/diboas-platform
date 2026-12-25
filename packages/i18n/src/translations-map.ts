@@ -126,6 +126,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-learn-putting-it-together" */ '../translations/en/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-library" */ '../translations/en/learn-library.json'
+      ).then(resolveDefault),
     'tools-resources': () =>
       import(
         /* webpackChunkName: "i18n-en-tools-resources" */ '../translations/en/tools-resources.json'
@@ -268,6 +272,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-de-learn-putting-it-together" */ '../translations/de/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-library" */ '../translations/de/learn-library.json'
       ).then(resolveDefault),
     'tools-resources': () =>
       import(
@@ -412,6 +420,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-learn-putting-it-together" */ '../translations/es/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-library" */ '../translations/es/learn-library.json'
+      ).then(resolveDefault),
     'tools-resources': () =>
       import(
         /* webpackChunkName: "i18n-es-tools-resources" */ '../translations/es/tools-resources.json'
@@ -554,6 +566,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-learn-putting-it-together" */ '../translations/pt-BR/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-library" */ '../translations/pt-BR/learn-library.json'
       ).then(resolveDefault),
     'tools-resources': () =>
       import(

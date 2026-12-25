@@ -41,8 +41,28 @@ describe('NO-SCRIPT-1: a form sent before its scripts are ready', () => {
     expect(forms.length).toBeGreaterThanOrEqual(2);
   });
 
-  it.each(forms)('should never put the email in the address: %s', (_file, tag) => {
-    expect(tag).toContain('method="post"');
-    expect(tag).toContain('needs-scripts');
+  // The search of the Learn area (docs #412) asks for no personal data, and works without scripts because of its address.
+  // With scripts nothing of it stands there (LEARN-START-1).
+  const search = forms.filter(([file]) => file.endsWith('/LearnLibrary/LearnFinder.tsx'));
+  it('should let one form, a search with two harmless fields, write its fields in the address', () => {
+    expect(search).toHaveLength(1);
+    expect(search[0][1]).toContain('method="get"');
+    expect(search[0][1]).toContain('role="search"');
+    const source = readFileSync(join(WEB, search[0][0]), 'utf8');
+    expect([...source.matchAll(/ name="([^"]*)"/g)].map((m) => m[1])).toEqual([
+      'page',
+      'q',
+      'topic',
+      'clear',
+    ]);
+    expect(source.match(/<(input|select|textarea)\b/g)).toEqual(['<input', '<select']);
   });
+
+  it.each(forms.filter((form) => !search.includes(form)))(
+    'should never put the email in the address: %s',
+    (_file, tag) => {
+      expect(tag).toContain('method="post"');
+      expect(tag).toContain('needs-scripts');
+    }
+  );
 });

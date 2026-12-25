@@ -4,11 +4,11 @@ import { PageI18nProvider } from '@/components/Providers';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { StructuredData } from '@/components/SEO/StructuredData';
 import { SEOMetadataFactory } from '@/lib/seo';
-import { LearnIndex } from '@/components/Sections/LearnIndex';
+import { LearnStart } from '@/components/Sections/LearnLibrary';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { ScrollToHash } from '@/components/Layout/ScrollToHash';
-import { buildLearnIndexStructuredData, getActiveLessons, type LessonId } from '@/lib/learn';
 import { generateLearnIndexMetadata } from '@/lib/learn/lessonMetadata';
+import { loadLibrary } from '@/lib/learn/libraryTexts';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   return generateLearnIndexMetadata(validLocale);
 }
 
-export default async function LearnIndexPage({ params }: LocalePageProps) {
+export default async function LearnPage({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
   const locale = localeParam as SupportedLocale;
 
@@ -33,47 +33,31 @@ export default async function LearnIndexPage({ params }: LocalePageProps) {
     notFound();
   }
 
-  // V1 (audit/2026-05-08 visual review): include 'landing-b2c' so the
-  // shared MinimalFooter's `landing-b2c.footer.*` keys resolve.
-  const pageMessages = await loadPageNamespaces(locale, ['learn', 'landing-b2c']);
-
-  // B-3 (learn redesign plan, 2026-07-15): breadcrumb names are localized via
-  // the learn namespace (this also wires the previously-dead `learn.nav.label`
-  // key, gate-audit F-8). Fallbacks keep the JSON-LD valid if a key is absent.
-  const breadcrumbData = SEOMetadataFactory.generateBreadcrumbs(
+  // 'landing-b2c' for the shared MinimalFooter's texts. The other catalogues stay on the server (docs #412).
+  const [{ messages, browserMessages, entries, featured }, footerMessages] = await Promise.all([
+    loadLibrary(locale),
+    loadPageNamespaces(locale, ['landing-b2c']),
+  ]);
+  const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(
     [
-      { name: pageMessages['learn.nav.home'] ?? 'Home', url: '/' },
-      { name: pageMessages['learn.nav.label'] ?? 'Learn', url: '/learn' },
+      { name: messages['learn.nav.home'], url: '/' },
+      { name: messages['learn.nav.label'], url: '/learn' },
     ],
     locale
   );
 
-  // Phase 2: titles resolve from the arc block (learn.arc.<id>.title, the
-  // approved talk titles), which ships in the already-loaded learn namespace
-  // for every talk. Registry-driven so new live talks appear automatically.
-  const lessonTitles = Object.fromEntries(
-    getActiveLessons().map((lesson) => [
-      lesson.id,
-      pageMessages[`learn.arc.${lesson.id}.title`] ?? lesson.slug,
-    ])
-  ) as Partial<Record<LessonId, string>>;
-
-  const indexStructuredData = buildLearnIndexStructuredData({
-    locale,
-    lessonTitles,
-  });
-
-  const structuredDataItems = indexStructuredData
-    ? [breadcrumbData, indexStructuredData]
-    : [breadcrumbData];
-
   return (
-    <PageI18nProvider pageMessages={pageMessages}>
-      <StructuredData data={structuredDataItems} />
+    <PageI18nProvider pageMessages={{ ...footerMessages, ...browserMessages }}>
+      <StructuredData data={[breadcrumbs]} />
       <ScrollToHash />
 
       <div className="main-page-wrapper">
-        <LearnIndex />
+        <LearnStart
+          title={messages['learn.index.h1']}
+          intro={messages['learn.index.subhead']}
+          entries={entries}
+          featured={featured}
+        />
 
         <MinimalFooter
           taglineKey="landing-b2c.footer.tagline"

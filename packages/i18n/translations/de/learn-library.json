@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Lernbereiche",
+    "overview": "Überblick"
+  },
+  "title": {
+    "conversations": "Gespräche",
+    "stories": "Geschichten",
+    "tools": "Rechner"
+  },
+  "intro": {
+    "conversations": "Einfache Gespräche über Geld im Alltag.",
+    "stories": "Entdecke, was passiert ist und was wir daraus lernen können.",
+    "tools": "Rechne selbst nach und verstehe, was die Zahlen bedeuten. Ausgedachte Beträge genügen."
+  },
+  "all": {
+    "conversations": "Alle Gespräche ansehen",
+    "stories": "Alle Geschichten ansehen",
+    "tools": "Alle Rechner ansehen"
+  },
+  "count": {
+    "conversations": "{count, plural, one {# Gespräch} other {# Gespräche}}",
+    "stories": "{count, plural, one {# Geschichte} other {# Geschichten}}",
+    "tools": "{count, plural, one {# Rechner} other {# Rechner}}"
+  },
+  "pageIntro": {
+    "conversations": "Sieben Gespräche zum Entdecken. Eine feste Reihenfolge ist nicht nötig.",
+    "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Beispiel mit ausgedachten Zahlen. Nichts davon ist eine Prognose."
+  },
+  "seo": {
+    "conversations": {
+      "title": "Sieben Gespräche über Geld im Alltag",
+      "description": "Kurze, einfache Gespräche über Ziele, Zinsen, Sparen, Budget und Schulden. In beliebiger Reihenfolge, mit Beispielen und kostenlosen Lernrechnern."
+    },
+    "stories": {
+      "title": "Geschichten über Geld: wahre Ereignisse und ihre Folgen",
+      "description": "Wahre Geschichten über Gold, Bitcoin, Währungsreformen, Hyperinflation und Zinseszins, mit Quellen, dazu ein Beispiel mit ausgedachten Zahlen."
+    }
+  },
+  "search": {
+    "label": "Lerninhalte suchen",
+    "submit": "Suchen",
+    "topic": "Thema",
+    "allTopics": "Alle Themen",
+    "results": "Ergebnisse",
+    "count": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
+    "none": "Keine Ergebnisse. Versuch es mit einem anderen Wort oder Thema.",
+    "clear": "Filter zurücksetzen"
+  },
+  "pages": {
+    "position": "Seite {current} von {total}",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite"
+  },
+  "topics": {
+    "planning": "Planung und Ziele",
+    "saving": "Sparen und Investieren",
+    "debt": "Schulden und Zinsen",
+    "buying": "Kaufkraft",
+    "payments": "Bezahlen",
+    "digital": "Digitales Geld"
+  },
+  "featured": {
+    "title": "Geschichten im Fokus",
+    "read": "Geschichte lesen",
+    "explore": "Zeitleiste erkunden",
+    "previous": "Vorherige Geschichte",
+    "next": "Nächste Geschichte",
+    "position": "Geschichte {current} von {total}",
+    "status": "Geschichte {current} von {total}: {title}",
+    "credit": "Bild: {credit}"
+  },
+  "toolLines": {
+    "money-jobs": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte.",
+    "compound-interest": "Sieh, wie Annahmen die Zahlen verändern.",
+    "goal-savings": "Entdecke einen Betrag und einen Zeitraum.",
+    "retirement": "Betrachte ein Beispiel für langes Sparen.",
+    "inflation-impact": "Sieh, wie steigende Preise verändern, was Geld kaufen kann.",
+    "currency-depreciation": "Vergleiche, wie sich Währungen im Lauf der Zeit verändert haben.",
+    "emergency-fund": "Rechne ein Beispiel für unerwartete Ausgaben durch.",
+    "time-to-target": "Rechne aus, wie lange der Weg zu einem Beispielziel dauern könnte.",
+    "card-fees": "Sieh, was Kartenzahlungen ein Unternehmen kosten.",
+    "idle-cash": "Vergleiche Beispiele für Geld, das ein Unternehmen gerade nicht braucht.",
+    "asset-history": "Sieh dir an, wie sich Preise verschiedener Anlagen früher bewegt haben."
+  },
+  "words": {
+    "talk": {
+      "money-objective": "Sparziel Zweck Plan planen",
+      "pay-yourself-first": "sparen Ersparnisse Geld zurücklegen",
+      "ten-percent": "sparen Ersparnisse Budget Prozent Prozente",
+      "seventy-percent": "Budget Haushalt Haushaltsbudget Haushaltsplan Monat monatlich Gehalt Lohn Lebenshaltungskosten sparen",
+      "clearing-debt": "abbezahlen zurückzahlen tilgen Kredit Kredite Kreditkarte Kreditkarten Darlehen Zinssatz Hypothek Dispo",
+      "compound-interest": "Wachstum Zinseszins Zinssatz"
+    },
+    "tool": {
+      "money-jobs": "Budget Haushalt Haushaltsplan Monat monatlich Gehalt Lohn sparen Unternehmen Firma",
+      "compound-interest": "Zinsen Zinssatz Wachstum Geld anlegen",
+      "inflation-impact": "Inflationsrechner Preise teurer Teuerung Lebenshaltungskosten",
+      "currency-depreciation": "Dollar Wechselkurs Wechselkurse Euro",
+      "card-fees": "Kartengebühren Kreditkarten Unternehmen Firma Laden",
+      "retirement": "Rente Altersvorsorge vorsorgen",
+      "emergency-fund": "Rücklage Notfall Ersparnisse sparen",
+      "goal-savings": "Sparziel Ersparnisse sparen",
+      "idle-cash": "Unternehmen Firma",
+      "asset-history": "Aktien Börse Geld anlegen investieren Risiko Verlust Gewinn Bitcoin Gold"
+    },
+    "story": {
+      "growth-is-not-a-straight-line": "Beispiel Rechenbeispiel Wachstum Risiko Verlust Gewinn Prozent Geld anlegen",
+      "franklin-compound-interest": "Zinseszins Zinssatz Erbe",
+      "germany-hyperinflation-1923": "Inflation Hyperinflation Preise teurer Teuerung Lebenshaltungskosten",
+      "monetary-reforms": "Inflation Preise Teuerung Währung Währungsreform",
+      "gold-history": "Inflation Preise Teuerung",
+      "bitcoin-history": "Krypto Kryptowährung Kryptowährungen"
+    }
+  },
+  "kindWords": {
+    "talk": "Gespräch Gespräche Talk Talks",
+    "story": "Geschichte Geschichten",
+    "tool": "Tool Tools Rechner Taschenrechner"
+  },
+  "smallWords": "der die das den dem ein eine einen über zu zum zur für mit mein meine mir und oder im in von ist sind wird werden wie was warum wann welche wer ich man kann soll muss viel brauche möchte es am lernen anfänger"
+}

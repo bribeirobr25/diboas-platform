@@ -180,6 +180,23 @@ for (const f of nsWithSeo) {
   }
 }
 
+// ---------- the two Learn area pages (their texts sit one level deeper, docs #412) ----------
+for (const loc of LOCALES) {
+  const library = JSON.parse(read(`packages/i18n/translations/${loc}/learn-library.json`));
+  for (const area of ['conversations', 'stories']) {
+    const at = `${loc}/learn-library.json ${area}`;
+    const { title = '', description = '' } = library.seo?.[area] ?? {};
+    if (title.length < TITLE_MIN || title.length > 80)
+      errors.push(`${at}: seo.title length ${title.length} outside ${TITLE_MIN}–80`);
+    if (description.length < DESC_MIN || description.length > 210)
+      errors.push(`${at}: seo.description length ${description.length} outside ${DESC_MIN}–210`);
+    if (title.includes('—') || description.includes('—')) errors.push(`${at}: em-dash`);
+    const fallback = entries[`learn/${area}`];
+    if (loc === 'en' && (fallback?.title !== title || fallback?.description !== description))
+      errors.push(`${at}: differs from its PAGE_SEO_CONFIG entry`);
+  }
+}
+
 // ---------- report ----------
 if (errors.length) {
   console.error(`✖ validate:seo — ${errors.length} finding(s):`);

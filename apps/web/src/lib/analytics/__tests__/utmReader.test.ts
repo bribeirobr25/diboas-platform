@@ -87,13 +87,14 @@ describe('UTM-READER-1: one reader for campaign values', () => {
   });
 
   it('should read the query string only through the shared readers', () => {
-    // a module reading `location.search` with URLSearchParams would be a second reader; the two
-    // that do read only the invite code (`ref`), never a campaign name (the test above)
+    // a module reading `location.search` with URLSearchParams would be a second reader; the
+    // two forms read only the invite code (`ref`), the Learn search only its own words; none a campaign name (the test above)
     const readers = sources()
       .filter(({ text }) => /new URLSearchParams\(\s*(?:window\.)?location\.search/.test(text))
       .map(({ file }) => file)
       .sort();
     expect(readers).toEqual([
+      'src/components/Sections/LearnLibrary/useQuestion.ts',
       'src/components/WaitingList/ReferralCapture.tsx',
       'src/components/WaitingList/hooks/useWaitlistForm.ts',
     ]);

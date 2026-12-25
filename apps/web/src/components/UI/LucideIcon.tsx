@@ -48,6 +48,8 @@ import {
   BookOpen,
   Link,
   Download,
+  Calculator,
+  MessageCircle,
   type LucideIcon as LucideIconType,
 } from 'lucide-react';
 
@@ -105,6 +107,9 @@ export {
   Link,
   // The workbook's download buttons (docs #427)
   Download,
+  // The areas of the Learn start page (docs #412)
+  Calculator,
+  MessageCircle,
 };
 
 export type { LucideIconType };

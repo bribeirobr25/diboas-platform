@@ -24,6 +24,12 @@ function expected(locale: string): Record<string, string[]> {
     '/legal/privacy': [home, read(locale, 'legal/privacy').seo.title],
     '/legal/cookies': [home, read(locale, 'legal/cookies').seo.title],
     '/learn': [learn.home, learn.label],
+    '/learn/conversations': [
+      learn.home,
+      learn.label,
+      read(locale, 'learn-library').title.conversations,
+    ],
+    '/learn/stories': [learn.home, learn.label, read(locale, 'learn-library').title.stories],
     '/tools/resources/adelaide-money-workbook': [
       learn.home,
       read(locale, 'tools-shared').landing.hero.kicker as string,

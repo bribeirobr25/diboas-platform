@@ -101,13 +101,8 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
     expect(text).not.toMatch(/through this|por ess[ae]|a través de|über dieses/i);
   });
 
-  it('should call the Money Jobs and goal tools by the names on their own pages', () => {
+  it('should call the Money Jobs tool by the name on its own page', () => {
     const jobs = at(read(locale, 'tools-money-jobs'), 'landing.cardTitle');
-    expect(at(learn, 'redesign.tools.jobs.title')).toBe(jobs);
-    if (locale !== 'en')
-      expect(at(learn, 'redesign.tools.goal.title')).toBe(
-        at(read(locale, 'tools-goal-savings'), 'landing.cardTitle')
-      );
     for (const ns of [
       'pay-yourself-first',
       'seventy-percent',

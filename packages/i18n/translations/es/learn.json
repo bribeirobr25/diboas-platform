@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Aprende cómo funciona el dinero en la vida cotidiana",
-    "description": "Siete conversaciones accesibles sobre objetivos, intereses, ahorro, presupuesto y deudas, con herramientas prácticas e historias para explorar a tu ritmo."
+    "title": "Aprende sobre dinero: charlas, historias y herramientas",
+    "description": "Explora charlas sobre dinero, historias de la economía y herramientas educativas para entender el ahorro, el poder adquisitivo y el riesgo."
   },
   "nav": {
     "label": "Aprender",
@@ -9,13 +9,12 @@
   },
   "index": {
     "h1": "El dinero, en la vida cotidiana",
-    "subhead": "Hablemos de cómo funciona el dinero y de lo que tiene que ver con tus planes. Explora a tu ritmo, sin que nadie te diga qué hacer.",
-    "footerLine": "Vuelve a cualquier conversación cuando te resulte útil. No hace falta seguirlas en orden."
+    "subhead": "Hablemos de cómo funciona el dinero y de lo que tiene que ver con tus planes. Explora a tu ritmo, sin que nadie te diga qué hacer."
   },
   "arc": {
     "badge": "Charla {n} de 7",
     "readTime": "~{minutes} min de lectura",
-    "cardCta": "Leer la conversación",
+    "cardCta": "Leer la charla",
     "comingSoon": "Próximamente",
     "compound-interest": {
       "title": "Cómo puede crecer el dinero",
@@ -62,24 +61,20 @@
     "watchOnYouTube": "Ver en YouTube"
   },
   "talkNav": {
-    "label": "Navegación entre conversaciones"
+    "label": "Navegación entre charlas"
   },
   "bitcoinHistory": {
     "kicker": "Línea temporal interactiva",
     "title": "Bitcoin: la historia humana",
-    "body": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido.",
-    "cta": "Explorar la línea temporal"
+    "body": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido."
   },
   "goldHistory": {
     "kicker": "Línea temporal interactiva",
     "title": "Oro: la historia de un metal que valoramos",
-    "body": "De una joya al dinero, las reservas y los mercados: 22 historias breves sobre el oro, con fuentes. Sin previsiones de precios ni recomendaciones de inversión.",
-    "cta": "Explorar la línea temporal"
+    "body": "De una joya al dinero, las reservas y los mercados: 22 historias breves sobre el oro, con fuentes. Sin previsiones de precios ni recomendaciones de inversión."
   },
   "redesign": {
     "conversations": {
-      "title": "Conversaciones cotidianas",
-      "intro": "Siete conversaciones que puedes leer en orden o por separado.",
       "growth": {
         "title": "Entender el crecimiento y los objetivos",
         "body": "Para qué sirve el dinero, cómo puede cambiar y qué implica un objetivo."
@@ -93,32 +88,11 @@
         "body": "El coste de los intereses y cómo se relacionan las ideas."
       }
     },
-    "tools": {
-      "title": "Hagamos números",
-      "intro": "Herramientas educativas para explorar ejemplos. Puedes usar cifras inventadas.",
-      "goal": {
-        "title": "Ahorro por metas",
-        "body": "Explora una cantidad y un plazo."
-      },
-      "compound": {
-        "title": "Interés compuesto",
-        "body": "Comprueba cómo cambian las cifras con los supuestos."
-      },
-      "jobs": {
-        "title": "Dinero con Función",
-        "body": "Explora ingresos, gastos esenciales y lo que podría quedar."
-      },
-      "all": "Explorar todas las herramientas"
-    },
-    "history": {
-      "title": "Historias a lo largo del tiempo",
-      "intro": "Explora hechos reales y lo que cambiaron, además de una conversación con cifras inventadas. Nada de esto es una previsión."
-    },
     "reading": {
-      "contents": "En esta conversación",
+      "contents": "En esta charla",
       "sources": "Fuentes y otras lecturas",
       "sourceNote": "Referencias educativas; las normas y protecciones pueden variar entre países.",
-      "back": "Volver a todas las conversaciones",
+      "back": "Volver a todas las charlas",
       "backToLearn": "Volver a la sección de aprendizaje",
       "practice": "Probar el Modo Práctica (opcional)",
       "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
@@ -157,26 +131,22 @@
     "monetary-reforms": {
       "kicker": "Historia · 5 min de lectura",
       "title": "Cuando los países cambian su dinero",
-      "body": "Brasil, Argentina y Zimbabue: tres historias reales de cómo puede cambiar el dinero y qué tiene que ver con nuestros planes. Con fuentes, sin predicciones.",
-      "cta": "Leer la historia"
+      "body": "Brasil, Argentina y Zimbabue: tres historias reales de cómo puede cambiar el dinero y qué tiene que ver con nuestros planes. Con fuentes, sin predicciones."
     },
     "franklin-compound-interest": {
       "kicker": "Historia · 4 min de lectura",
       "title": "Una ayuda que pasó de generación en generación",
-      "body": "En 1790, Benjamin Franklin dejó dinero a dos ciudades, con un plan de doscientos años para ayudar a jóvenes artesanos. ¿Qué nos dice sobre los intereses y el tiempo?",
-      "cta": "Leer la historia"
+      "body": "En 1790, Benjamin Franklin dejó dinero a dos ciudades, con un plan de doscientos años para ayudar a jóvenes artesanos. ¿Qué nos dice sobre los intereses y el tiempo?"
     },
     "growth-is-not-a-straight-line": {
-      "kicker": "Conversación cotidiana · 4 min de lectura",
+      "kicker": "Ejemplo con cifras inventadas · 4 min de lectura",
       "title": "El dinero no siempre crece en línea recta",
-      "body": "Si el dinero pierde un 20% de su valor y después gana un 20%, ¿vuelve al punto de partida? Hagamos la cuenta juntos.",
-      "cta": "Leer la historia"
+      "body": "Si el dinero pierde un 20% de su valor y después gana un 20%, ¿vuelve al punto de partida? Hagamos la cuenta juntos."
     },
     "germany-hyperinflation-1923": {
       "kicker": "Historia · 3 min de lectura",
       "title": "Cuando la compra de mañana cuesta más",
-      "body": "En la Alemania de 1923, hasta el sueldo cobrado hoy podía comprar menos al día siguiente. Veamos qué ocurrió y por qué importa que el dinero conserve su valor.",
-      "cta": "Leer la historia"
+      "body": "En la Alemania de 1923, hasta el sueldo cobrado hoy podía comprar menos al día siguiente. Veamos qué ocurrió y por qué importa que el dinero conserve su valor."
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Learn how money works in everyday life",
-    "description": "Read seven approachable conversations about goals, interest, saving, budgets and debt. Explore practical tools and historical stories at your own pace."
+    "title": "Learn about money: conversations, stories and tools",
+    "description": "Explore simple conversations about money, real financial history and educational tools to understand saving, purchasing power and risk."
   },
   "nav": {
     "label": "Learn",
@@ -9,8 +9,7 @@
   },
   "index": {
     "h1": "Money, in everyday life",
-    "subhead": "Let's talk about how money works and what it can mean for the things you want to do. Explore at your own pace; no one is here to tell you what to do.",
-    "footerLine": "Come back to any conversation whenever it helps. You don't need to finish them in order."
+    "subhead": "Let's talk about how money works and what it can mean for the things you want to do. Explore at your own pace; no one is here to tell you what to do."
   },
   "arc": {
     "badge": "Talk {n} of 7",
@@ -67,19 +66,15 @@
   "bitcoinHistory": {
     "kicker": "Interactive timeline",
     "title": "Bitcoin: The Human Story",
-    "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.",
-    "cta": "Explore the timeline"
+    "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides."
   },
   "goldHistory": {
     "kicker": "Interactive timeline",
     "title": "Gold: the story of a metal people value",
-    "body": "From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.",
-    "cta": "Explore the timeline"
+    "body": "From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations."
   },
   "redesign": {
     "conversations": {
-      "title": "Everyday conversations",
-      "intro": "Seven conversations to explore in order or on their own.",
       "growth": {
         "title": "Understand growth and goals",
         "body": "What money is for, how it might change, and what a goal takes."
@@ -92,27 +87,6 @@
         "title": "Understand debt and bring it together",
         "body": "What interest costs and how the ideas fit together."
       }
-    },
-    "tools": {
-      "title": "Try the numbers",
-      "intro": "These educational tools let you explore examples. You can use invented amounts.",
-      "goal": {
-        "title": "Goal savings",
-        "body": "Explore an amount and a time horizon."
-      },
-      "compound": {
-        "title": "Compound interest",
-        "body": "See how the assumptions affect the figures."
-      },
-      "jobs": {
-        "title": "Money Jobs",
-        "body": "Explore income, essentials and what might be left."
-      },
-      "all": "Explore all money tools"
-    },
-    "history": {
-      "title": "Stories through time",
-      "intro": "Explore real events and what they changed, plus a conversation with invented numbers. Neither is a forecast."
     },
     "reading": {
       "contents": "In this conversation",
@@ -157,26 +131,22 @@
     "monetary-reforms": {
       "kicker": "Story · 5 min read",
       "title": "When countries change their money",
-      "body": "Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.",
-      "cta": "Read the story"
+      "body": "Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions."
     },
     "franklin-compound-interest": {
       "kicker": "Story · 4 min read",
       "title": "A gift designed to outlive its giver",
-      "body": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?",
-      "cta": "Read the story"
+      "body": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?"
     },
     "growth-is-not-a-straight-line": {
-      "kicker": "Everyday conversation · 4 min read",
+      "kicker": "Example with invented numbers · 4 min read",
       "title": "Growth is not a straight line",
-      "body": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
-      "cta": "Read the story"
+      "body": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together."
     },
     "germany-hyperinflation-1923": {
       "kicker": "Story · 3 min read",
       "title": "When tomorrow's groceries cost more",
-      "body": "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
-      "cta": "Read the story"
+      "body": "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value."
     }
   }
 }

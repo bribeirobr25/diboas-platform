@@ -37,7 +37,7 @@ export interface VideoSourceConfig {
   }>;
 }
 
-/** The three topics the Learn page groups its conversations by (docs #393). */
+/** The three topics the area "Conversations" groups its talks by (docs #393). */
 export type LessonGroup = 'growth' | 'space' | 'debt';
 
 /** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
@@ -80,7 +80,7 @@ export interface LessonMetadata {
   status: LessonStatus;
   /** Lesson template variant. */
   variant: 'threeBeat';
-  /** Topic group on the Learn page; groups are contiguous along the spine. */
+  /** Topic group in the area "Conversations"; groups are contiguous along the spine. */
   group: LessonGroup;
   /** "Sources and further reading", in display order. */
   sources: readonly LessonSourceId[];

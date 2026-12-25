@@ -17,6 +17,8 @@ const inline = runInNewContext(`(${SCRUB_URL_INLINE_JS_SHAPED})`, { URL, URLSear
 
 /** [input, expected] — the default: no campaign value, whatever its shape (W-D1, spec §3.10). */
 const CASES: Array<[string, string]> = [
+  // what a reader types into the Learn search (docs #412)
+  ['https://diboas.com/en/learn?q=my+debt&topic=debt&page=2', 'https://diboas.com/en/learn'],
   // the two bearer tokens the site puts in page addresses (5.864)
   ['https://diboas.com/en/delete-confirm?token=abc123', 'https://diboas.com/en/delete-confirm'],
   [
