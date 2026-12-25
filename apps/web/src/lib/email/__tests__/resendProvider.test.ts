@@ -135,6 +135,8 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     expect(tries).toHaveLength(4);
     expect(tries[3].at).toBeGreaterThanOrEqual(10_000);
     expect(tries[3].limit).toBeGreaterThanOrEqual(3000);
+    // Silence on the last try must not carry the send past its end.
+    expect(tries[3].at + tries[3].limit).toBeLessThan(SLOW_WORK_MS);
   });
 
   it.each([
