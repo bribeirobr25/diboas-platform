@@ -552,7 +552,7 @@
         "title": "Was steckt hinter diesem Dollar?",
         "body": [
           "Im häufigsten Modell gibt ein Unternehmen die Token aus. Es bekommt Dollar von seinen Kunden und hält Reserven, zum Beispiel Bankguthaben und kurzfristige Staatsanleihen. Wer Token zurückgibt, bekommt dafür Dollar. Das heißt Rücktausch. [bis-2025]",
-          "Wer den Rücktausch direkt beim Unternehmen verlangen darf, wie schnell es zahlen muss und was es dafür berechnen darf, hängt von seinen Bedingungen und vom Gesetz ab. Die Europäische Union, Hongkong, Japan, Singapur, Großbritannien und die USA haben Regeln geschaffen, die auf den Rücktausch zum vollen Wert zielen. Fristen und Gebühren unterscheiden sich, die Regeln gelten nicht für jeden Token, und noch sind nicht alle in Kraft. [bis-2026] Wer keinen direkten Zugang hat, muss einen Käufer finden.",
+          "Wer den Rücktausch direkt beim Unternehmen verlangen darf, wie schnell es zahlen muss und was es dafür berechnen darf, hängt von seinen Bedingungen und vom Gesetz ab. Die Europäische Union, Hongkong, Japan, Singapur, Großbritannien und die USA haben Regeln geschaffen, die auf den Rücktausch zum vollen Wert zielen. Fristen und Gebühren unterscheiden sich, die Regeln gelten nicht für jeden Token, und noch sind nicht alle in Kraft. [bis-2026,boe-2026] Wer keinen direkten Zugang hat, muss einen Käufer finden.",
           "Das Versprechen ist nur so gut wie die Reserven und das Unternehmen, das sie hält. Ein Bericht über die Reserven garantiert nicht, dass alle ihr Geld bekommen. Andere Stablecoins stützen sich statt auf solche Reserven auf andere digitale Münzen oder auf Computerregeln. Das Wort „Stablecoin“ verrät nicht, um welche Art es geht und wie gut sie funktioniert. [bis-2025]"
         ]
       },
@@ -561,7 +561,7 @@
         "body": [
           "Das Guthaben auf deinem Konto ist Geld, das deine Bank dir schuldet. In vielen Ländern springt eine Einlagensicherung bis zu einer Obergrenze ein, wenn eine Bank pleitegeht. Ein Stablecoin ist ein anderes Versprechen, von einem anderen Unternehmen, mit anderen Regeln.",
           "Die USA sind ein Beispiel. Im Dezember 2026 hat die dortige Einlagensicherung FDIC in einer neuen Regel, die ab dem 18. Januar 2027 gilt, festgehalten, dass diese Token nicht versichert sind. Das gilt auch, wenn das Unternehmen seine Reserven bei einer versicherten Bank hat: Die Versicherung geht nicht auf die Menschen über, die die Token besitzen. Andere Länder haben eigene Regeln. [fdic-2026]",
-          "Und selbst ein Token, der einen Dollar wert bleibt, folgt nur dem Dollar. Für den Dollar selbst kann man mit der Zeit weniger Lebensmittel kaufen, und er kann gegenüber dem Geld, das du jeden Tag benutzt, steigen oder fallen."
+          "Und selbst ein Token, der einen Dollar wert bleibt, folgt nur dem Dollar. Auch der Dollar selbst kann mit der Zeit an Kaufkraft verlieren, und er kann gegenüber dem Geld, das du jeden Tag benutzt, steigen oder fallen."
         ]
       },
       "groceries": {
@@ -576,8 +576,8 @@
         "title": "Was kann dazwischenkommen?",
         "body": [
           "Das Unternehmen oder ein Vermittler könnte zahlungsunfähig werden. Die Reserven könnten an Wert verlieren. Viele Menschen könnten am selben Tag ihre Dollar zurückhaben wollen. [bis-2025]",
-          "Das Netzwerk oder die Wallet kann eine technische Störung haben, und das Unternehmen hinter einem Token kann ihn in bestimmten Fällen sperren. Wenn du dich selbst um die Wallet kümmerst, kann der Verlust der Zugangscodes den Verlust der Token bedeuten. Kümmert sich ein Unternehmen darum, bist du von diesem Unternehmen abhängig. Ein Transfer an die falsche Adresse lässt sich oft nicht rückgängig machen. [bis-2026]",
-          "Nichts davon verschwindet, weil im Namen das Wort „stabil“ steckt."
+          "Das Netzwerk oder die Wallet kann eine technische Störung haben, und das Unternehmen hinter einem Token kann ihn in bestimmten Fällen sperren. Wenn du dich selbst um die Wallet kümmerst, kann der Verlust der Zugangscodes den Verlust der Token bedeuten. Kümmert sich ein Unternehmen darum, bist du von diesem Unternehmen abhängig. Ein Transfer an die falsche Adresse lässt sich oft nicht rückgängig machen. [bis-2025,bis-2026]",
+          "Nichts davon verschwindet, nur weil der Name nach „stabil“ klingt."
         ]
       },
       "payments": {
@@ -598,7 +598,7 @@
           "Wer Token hat, gibt sie zurück oder findet einen Käufer",
           "Das Geld wird umgetauscht und kommt bei dir an: Jetzt kannst du es ausgeben"
         ],
-        "caption": "Ein häufiges Modell, vereinfacht. Die Reserven sind kein Konto auf deinen Namen. Wechselt ein Token die Wallet, bekommt dafür niemand Dollar."
+        "caption": "Ein häufiges Modell, vereinfacht. Die Reserven sind kein Konto auf deinen Namen. Wandert ein Token nur von einer Wallet zur anderen, zahlt das Unternehmen keine Dollar aus."
       },
       "token-example": {
         "title": "Zwei erfundene Beispiele mit 100 Token",
@@ -634,6 +634,7 @@
     "sources": {
       "bis-2025": "Bank für Internationalen Zahlungsausgleich (BIZ): das Geld- und Finanzsystem der nächsten Generation (Juni 2025)",
       "bis-2026": "Bank für Internationalen Zahlungsausgleich (BIZ): Vertrauen in Geld und Neuerungen jenseits von Stablecoins (Juni 2026)",
+      "boe-2026": "Bank of England: endgültige Regeln für systemrelevante Stablecoins in Pfund (18. Dezember 2026)",
       "fdic-2026": "FDIC, die Einlagensicherung der USA: endgültige Regel zu Stablecoins für Zahlungen (10. Dezember 2026)",
       "stripe-2025": "Stripe: Ankündigung zu Läden mit Shopify (12. Juni 2025)",
       "shopify-help": "Hilfeseite von Shopify: Zahlungen in USDC (gelesen im Dezember 2026)",
@@ -658,9 +659,9 @@
       "four-things": {
         "title": "Vier Dinge, die sich ähneln",
         "body": [
-          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein beweist nichts. In Brasilien kann ein Konto bei einer „Digitalbank“ ein Zahlungskonto sein. [bcb-payment]",
+          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein sagt nicht alles. In Brasilien begrenzt eine Regel von 2025, wer sich Bank nennen darf. Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein. [bcb-names,bcb-payment]",
           "Fintech nennt man Unternehmen, die mit Technik Finanzdienste auf neue Weise anbieten. Das Wort beschreibt, wie ein Unternehmen arbeitet, nicht, welche Zulassung es hat. Manche vermitteln Kredite, manche wickeln Zahlungen ab, manche helfen, den Überblick über das eigene Geld zu behalten. [bcb-fintechs]",
-          "Dann gibt es Zahlungskonten und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben keine Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
+          "Dann gibt es Konten bei Zahlungsunternehmen und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben oft keine eigene Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
         ]
       },
       "access": {
@@ -686,7 +687,7 @@
       "fees": {
         "title": "Kostenlos eröffnet, nicht immer kostenlos genutzt",
         "body": [
-          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023] Hier sind zwei erfundene Dienste.",
+          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023,cfpb-fees] Hier sind zwei erfundene Dienste.",
           "Keiner ist für alle besser. Bei vier Abhebungen kostet der zweite weniger. Ohne Abhebung ist es der erste. Andere Gebühren, Steuern und Wechselkurse sind nicht mitgerechnet."
         ]
       },
@@ -753,6 +754,7 @@
     },
     "sources": {
       "ecb-2025": "Europäische Zentralbank: Digitalbanken und ihre Geschäftsmodelle (Mai 2025)",
+      "bcb-names": "Brasilien, Amtsblatt: Regel zu den Namen von Banken und Finanzunternehmen (28. November 2025)",
       "bcb-payment": "Brasilianische Zentralbank: Fragen zu Zahlungskonten",
       "bcb-fintechs": "Brasilianische Zentralbank: was Fintechs sind",
       "bcb-accounts": "Brasilianische Zentralbank: Bankkonten und aufladbare Zahlungskonten",
@@ -763,6 +765,7 @@
       "ec-deposits": "Europäische Kommission: Einlagensicherungssysteme",
       "cfpb-2023": "CFPB, die US-Behörde für Verbraucherfinanzen: Einlagensicherung und Bezahl-Apps (2023)",
       "fdic-2024": "FDIC, die Einlagensicherung der USA: wann die Versicherung beim Kunden ankommt (2024)",
+      "cfpb-fees": "CFPB, die US-Behörde für Verbraucherfinanzen: Gebühren von Prepaidkarten (2024)",
       "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
       "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
     }

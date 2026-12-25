@@ -474,6 +474,11 @@ export const STORIES = {
         language: 'en',
       },
       {
+        id: 'boe-2026',
+        url: 'https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-policy-statement-and-code-of-practice',
+        language: 'en',
+      },
+      {
         id: 'fdic-2026',
         url: 'https://www.federalregister.gov/d/2026-25361',
         language: 'en',
@@ -515,6 +520,11 @@ export const STORIES = {
         id: 'ecb-2025',
         url: 'https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2025/html/ecb.fsrbox202505_04~17b39a3c1a.en.html',
         language: 'en',
+      },
+      {
+        id: 'bcb-names',
+        url: 'https://www.in.gov.br/web/dou/-/resolucao-conjunta-n-17-de-28-de-novembro-de-2025-672011317',
+        language: 'pt',
       },
       {
         id: 'bcb-payment',
@@ -564,6 +574,11 @@ export const STORIES = {
       {
         id: 'fdic-2024',
         url: 'https://www.fdic.gov/system/files/2024-05/pass-through.pdf',
+        language: 'en',
+      },
+      {
+        id: 'cfpb-fees',
+        url: 'https://www.consumerfinance.gov/ask-cfpb/what-types-of-fees-do-prepaid-cards-typically-charge-en-2053/',
         language: 'en',
       },
       {
