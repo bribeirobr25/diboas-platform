@@ -18,7 +18,7 @@ export function StorySources({ story, places, t, ui, locale }: StorySourcesProps
       <h2 id="story-sources-title" className={styles.smallHeading}>
         {ui('sources')}
       </h2>
-      <p className={styles.note}>{ui('sourcesNote')}</p>
+      <p className={`${styles.note} ${styles.sourcesNote}`}>{ui('sourcesNote')}</p>
       <ol className={styles.sources}>
         {story.sources.map((source, i) => (
           <li key={source.id} id={sourceAnchor(source.id)} tabIndex={-1} className={styles.source}>
