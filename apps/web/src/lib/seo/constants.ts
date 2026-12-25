@@ -265,6 +265,12 @@ export const PAGE_SEO_CONFIG = {
       'dollar scenarios',
     ],
   },
+  'learn/stablecoins': {
+    title: 'What are stablecoins? How they work and their risks',
+    description:
+      'A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.',
+    keywords: ['what is a stablecoin', 'stablecoin risks', 'what is USDC', 'digital dollar token'],
+  },
   'learn/compound-interest': {
     title: 'How compound interest works, with an example',
     description:

@@ -1,17 +1,23 @@
 import { cn } from '@diboas/ui';
 import styles from '../StoryArticle.module.css';
 
+interface TwoExamplesProps {
+  id: 'exchange-example' | 'token-example';
+  t: (key: string) => string;
+}
+
 /**
- * Two invented exchange rates; storyContent.test.ts calculates every product again in each language. A plain table: no
+ * Two invented cases, three rows; storyContent.test.ts calculates every amount again in each language. A plain table: no
  * colour and no arrow says that one of the two cases is better or comes later. Each case has a line of its own above its
  * two amounts, so that words and amounts stay whole on a narrow phone with large text.
  */
-export function ExchangeExample({ t }: { t: (key: string) => string }) {
+function TwoExamples({ id, t }: TwoExamplesProps) {
+  const title = `${id}-title`;
   return (
-    <figure aria-labelledby="exchange-example-title" className={styles.figure}>
+    <figure aria-labelledby={title} className={styles.figure}>
       <table className={cn(styles.table, styles.tableGroups)}>
         <caption>
-          <span id="exchange-example-title" className={styles.figureTitle}>
+          <span id={title} className={styles.figureTitle}>
             {t('title')}
           </span>{' '}
           <span className={styles.note}>{t('columns.what')}</span>
@@ -40,3 +46,7 @@ export function ExchangeExample({ t }: { t: (key: string) => string }) {
     </figure>
   );
 }
+
+type FigureProps = Pick<TwoExamplesProps, 't'>;
+export const ExchangeExample = ({ t }: FigureProps) => <TwoExamples id="exchange-example" t={t} />;
+export const TokenExample = ({ t }: FigureProps) => <TwoExamples id="token-example" t={t} />;

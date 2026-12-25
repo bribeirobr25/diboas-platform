@@ -15,7 +15,7 @@ const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const texts = (locale: string, ns: string) =>
   JSON.parse(read(`packages/i18n/translations/${locale}/${ns}.json`));
 
-/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar. */
+/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins. */
 const SEARCH_TITLES = {
   en: [
     "Gold history: from an ancient necklace to today's markets",
@@ -25,6 +25,7 @@ const SEARCH_TITLES = {
     'Why a 20% gain does not undo a 20% loss',
     "Germany's 1923 hyperinflation: what happened to purchasing power?",
     "What if the US dollar's global role changed?",
+    'What are stablecoins? How they work and their risks',
   ],
   'pt-BR': [
     'História do ouro: de uma joia antiga aos mercados de hoje',
@@ -34,6 +35,7 @@ const SEARCH_TITLES = {
     'Por que uma alta de 20% não compensa uma queda de 20%',
     'Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?',
     'E se o papel do dólar na economia mundial mudasse?',
+    'O que são stablecoins? Como funcionam e os riscos',
   ],
   es: [
     'Historia del oro: de una joya antigua a los mercados de hoy',
@@ -43,6 +45,7 @@ const SEARCH_TITLES = {
     'Por qué una subida del 20% no compensa una caída del 20%',
     'Hiperinflación alemana de 1923: ¿qué pasó con el poder adquisitivo?',
     '¿Y si cambiara el papel del dólar en la economía mundial?',
+    '¿Qué son las stablecoins? Cómo funcionan y sus riesgos',
   ],
   de: [
     'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
@@ -52,6 +55,7 @@ const SEARCH_TITLES = {
     'Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht',
     'Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?',
     'Was wäre, wenn sich die Rolle des US-Dollars ändern würde?',
+    'Was sind Stablecoins? Funktion und Risiken einfach erklärt',
   ],
 };
 /** The llms.txt line: an English text outside the catalogue. */
@@ -66,6 +70,8 @@ const LLMS_LINE: Record<StoryId, string> = {
     'Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs',
   'dollar-role-scenarios':
     'What the dollar does in the world, what has changed since 1971, and four imagined possibilities without dates or a forecast, with sources',
+  stablecoins:
+    'What stands behind a token that aims to be worth a dollar, who can exchange it, what it can cost and what can go wrong, with invented examples and sources',
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
@@ -193,7 +199,7 @@ describe.each(Object.keys(STORIES) as StoryId[])('story page %s', (id) => {
     for (const file of ['apps/web/.pa11yci.json', 'apps/web/.lighthouserc.json'])
       for (const l of ['en', 'de'])
         expect(read(file), file).toContain(`http://localhost:3000/${l}${story.path}"`);
-    expect(read('tests/e2e/stories.spec.ts')).toContain(`'${id}': {`);
+    expect(read('tests/e2e/stories.spec.ts')).toMatch(new RegExp(`^  '?${id}'?: \\{$`, 'm'));
     for (const spec of ['pageTitles', 'breadcrumbs'])
       expect(read(`tests/e2e/${spec}.spec.ts`), spec).toContain(`'${story.path}'`);
   });

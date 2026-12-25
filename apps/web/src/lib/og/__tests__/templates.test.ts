@@ -235,6 +235,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     '¿Y si cambiara el papel del dólar en el mundo?',
     'Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?',
   ],
+  'learn-stablecoins': [
+    'What are stablecoins?',
+    'O que são stablecoins?',
+    '¿Qué son las stablecoins?',
+    'Was sind Stablecoins?',
+  ],
 };
 
 describe('the words on the share pictures', () => {

@@ -1527,9 +1527,12 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **Small headings** (`heads`): an `h3` before the paragraphs whose positions the registry lists, never in a folded
   section. Splitting a paragraph moves the positions; the tests compare them with the texts in every language.
 - **`CurrencyJobs`** shows four jobs as a list of equal cards, fewer in a row when large text needs the room.
-  **`ExchangeExample`** is a table of invented numbers: each case has a line of its own above its two amounts, so words
+  **`TwoExamples`** (`exchange-example`, `token-example`) is a table of invented numbers: each case has a line of its own above its two amounts, so words
   and amounts stay whole on a 320 px phone with doubled text (three columns do not fit there). Its example rates must stay
   far from any real rate of a country that speaks one of the four languages.
+- **`TokenPath`** shows four numbered steps as words only: a drawn coin could look like an offer. **The stablecoins story**
+  holds no earning word anywhere, not only near the token's name (`storyContent.test.ts` uses the GENIUS wall's own list),
+  never names diBoaS, and names a company only as a dated report.
 - **A folded section** (`folded`) keeps its heading visible and its paragraphs in a native `<details>`. The browser opens
   it when a source leads back into it (Chromium in CI; WebKit and Firefox checked by hand), so it needs no script. It is printed open.
 - Story reading is not measured, as on the gold and Bitcoin pages.

@@ -23,6 +23,7 @@ const FRANKLIN = '/learn/franklin-compound-interest';
 const GROWTH = '/learn/growth-is-not-a-straight-line';
 const GERMANY = '/learn/germany-hyperinflation-1923';
 const DOLLAR = '/learn/dollar-role-scenarios';
+const STABLECOINS = '/learn/stablecoins';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
  * (the heaviest language, measured on the production build when the story was published, plus 10%).
@@ -62,6 +63,11 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
       '/learn/monetary-reforms',
       '/learn/gold-history',
     ],
+    details: false,
+    html: 36_700,
+  },
+  stablecoins: {
+    links: ['/learn/monetary-reforms', '/learn/payment-history', '/learn/dollar-role-scenarios'],
     details: false,
     html: 36_700,
   },
@@ -531,3 +537,64 @@ for (const [id, expected] of Object.entries(STORIES))
       expect(errors).toEqual([]);
     });
   }
+
+test.describe('What are stablecoins?', () => {
+  test('should keep its steps and amounts whole on a small phone with text twice as large', async ({
+    page,
+  }) => {
+    for (const width of [320, 390])
+      for (const locale of LOCALES) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}${STABLECOINS}`);
+        await settled(page);
+        await page.addStyleTag({
+          content:
+            'article figure :is(ol, li, span, table, th, td) { font-size: 32px !important; }',
+        });
+        const where = `${locale} ${width}`;
+        const cut = await page.locator('article figure :is(li > span, td, th)').evaluateAll((els) =>
+          els
+            .filter((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              const text = range.getBoundingClientRect();
+              const box = el.closest('li, td, th')!.getBoundingClientRect();
+              return (
+                text.left < box.left - 1 || text.right > box.right + 1 || box.right > innerWidth
+              );
+            })
+            .map((el) => el.textContent)
+        );
+        expect(cut, where).toEqual([]);
+        // An amount broken in two lines reads as another amount.
+        const lines = await page.locator('article td').evaluateAll((els) =>
+          els.map((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects().length;
+          })
+        );
+        expect(lines, where).toEqual(Array(6).fill(1));
+      }
+  });
+
+  test('should show the four steps one below the other, each number beside its words', async ({
+    page,
+  }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/de${STABLECOINS}`);
+      await settled(page);
+      const steps = await page.locator('article figure ol > li').evaluateAll((els) =>
+        els.map((el) => {
+          const [number, words] = [...el.children].map((c) => c.getBoundingClientRect());
+          return { top: el.getBoundingClientRect().top, beside: number.right < words.left };
+        })
+      );
+      expect(steps).toHaveLength(4);
+      expect(steps.every((s) => s.beside)).toBe(true);
+      expect(steps.map((s) => s.top)).toEqual(steps.map((s) => s.top).sort((a, b) => a - b));
+      expect(new Set(steps.map((s) => s.top)).size).toBe(4);
+    }
+  });
+});

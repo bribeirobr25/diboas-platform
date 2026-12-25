@@ -526,5 +526,118 @@
       "conference": "Federal Reserve: relato de uma conferência sobre os papéis internacionais do dólar, 16 de julho de 2026",
       "dominant-currencies": "FMI: moedas dominantes e preços no comércio, julho de 2020"
     }
+  },
+  "stablecoins": {
+    "title": "O que são stablecoins?",
+    "searchTitle": "O que são stablecoins? Como funcionam e os riscos",
+    "description": "Um token que busca valer um dólar não é um dólar no banco. Veja o que há por trás dele, quem pode trocá-lo por dinheiro e o que pode dar errado.",
+    "category": "Dinheiro digital",
+    "format": "Conversa do dia a dia · 8 min de leitura",
+    "subtitle": "Um token que busca valer um dólar não é o mesmo que um dólar no banco. Acompanhe o dinheiro da carteira digital até a cesta de compras.",
+    "sections": {
+      "opening": {
+        "title": "Dinheiro para as compras",
+        "body": [
+          "Imagine que sua irmã mora fora do país e quer mandar dinheiro para as compras do mês. Ela ouviu falar de um token digital que deveria valer um dólar americano. Se você receber 100 desses tokens, terá 100 dólares para gastar? Não necessariamente. Vamos ver o que precisa acontecer no meio do caminho."
+        ]
+      },
+      "stable": {
+        "title": "O que quer dizer “estável” aqui?",
+        "body": [
+          "Uma stablecoin é um token digital: uma anotação em um registro compartilhado que uma pessoa pode passar para outra. Esse registro muitas vezes é uma blockchain, uma lista que muitos computadores mantêm juntos. O token é feito para acompanhar o valor de outra coisa. Quase todas as grandes acompanham o dólar americano, por isso vamos olhar para uma delas. [bis-2025]",
+          "Um token, um dólar: isso é uma meta, não uma lei da natureza. Quando compradores e vendedores duvidam dela, o preço no mercado pode se afastar de um dólar. O Banco de Compensações Internacionais (BIS), que trabalha para os bancos centrais do mundo, já registrou desvios assim: a maioria moderada, alguns grandes. [bis-2025,bis-2026]"
+        ]
+      },
+      "behind": {
+        "title": "O que há por trás desse dólar?",
+        "body": [
+          "No modelo mais comum, uma empresa emite os tokens. Ela recebe dólares dos clientes e mantém reservas, por exemplo depósitos em bancos e títulos públicos de curto prazo. O cliente que devolve tokens recebe dólares por eles. Isso se chama resgate. [bis-2025]",
+          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026] Quem não tem acesso direto precisa encontrar um comprador.",
+          "A promessa vale tanto quanto as reservas e a empresa que cuida delas. Um relatório sobre as reservas não garante que todos serão pagos. Outras stablecoins se apoiam em outras moedas digitais ou em regras de computador no lugar dessas reservas. A palavra “stablecoin” não diz qual é o tipo nem se ele funciona bem. [bis-2025]"
+        ]
+      },
+      "deposit": {
+        "title": "É o mesmo que dinheiro no banco?",
+        "body": [
+          "O saldo da sua conta é dinheiro que o banco deve a você. Em muitos países, se um banco quebra, um fundo garantidor devolve os depósitos até um limite. Uma stablecoin é outra promessa, de outra empresa, com outras regras.",
+          "Os Estados Unidos são um exemplo. Em dezembro de 2026, o FDIC, que garante os depósitos por lá, deixou claro em uma nova regra, que vale a partir de 18 de janeiro de 2027, que esses tokens não têm essa garantia. Isso vale mesmo quando a empresa guarda as reservas em um banco com essa garantia: ela não passa para quem tem os tokens. Outros países têm suas próprias regras. [fdic-2026]",
+          "E mesmo um token que continua valendo um dólar só acompanha o dólar. O próprio dólar pode comprar menos comida com o tempo e pode subir ou cair em relação ao dinheiro que você usa todos os dias."
+        ]
+      },
+      "groceries": {
+        "title": "De volta às compras",
+        "body": [
+          "Sua carteira, o aplicativo em que você vê e envia seus tokens, mostra 100 deles. O mercadinho da esquina não aceita tokens, então eles precisam virar dinheiro local primeiro. Veja dois exemplos inventados.",
+          "Entre a carteira e a cesta de compras pode haver uma tarifa da rede, um câmbio um pouco pior do que o do noticiário, uma tarifa de quem troca os tokens e outra para sacar. Em alguns países há um imposto. Pode haver uma verificação de identidade ou uma espera. Quando a rede confirma a transferência, o dinheiro local ainda não chegou.",
+          "Sai mais barato do que outras formas de enviar dinheiro? Depende do caminho. O BIS cita uma estimativa de 2024 da Chainalysis, empresa que analisa blockchains: enviar 200 dólares a partir da África Subsaariana custava, em média, menos do que pelos serviços de remessa habituais. [bis-2025] Em 2026, o BIS escreveu que o caminho inteiro, com a troca nas duas pontas, pode custar tanto quanto uma transferência bancária ou mais. [bis-2026] O que conta é quanto chega em uma forma que você consegue gastar, e quando."
+        ]
+      },
+      "obstacles": {
+        "title": "O que pode atrapalhar?",
+        "body": [
+          "A empresa ou um intermediário pode não conseguir pagar. As reservas podem perder valor. Muitas pessoas podem querer seus dólares de volta no mesmo dia. [bis-2025]",
+          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2026]",
+          "Nada disso desaparece porque o nome fala em “estável”."
+        ]
+      },
+      "payments": {
+        "title": "Onde elas aparecem nos pagamentos?",
+        "body": [
+          "Em junho de 2025, a empresa de pagamentos Stripe anunciou que lojas da plataforma Shopify em 34 países poderiam aceitar USDC, um token que acompanha o dólar. Quem compra paga com tokens; a loja recebe dinheiro local na conta bancária, a não ser que escolha outra coisa. O comunicado diz o que as lojas poderiam fazer, não quantas usam o serviço. [stripe-2025] A página de ajuda da Shopify informa que o cliente não pode abrir uma contestação sobre um pedido pago assim. [shopify-help]",
+          "Em dezembro de 2025, a Visa informou que dois bancos americanos, Cross River Bank e Lead Bank, tinham começado a fazer a liquidação com a Visa em USDC. Liquidação é quando as empresas pagam umas às outras o que devem. Quem paga com cartão não percebe nada e não precisa de token. [visa-2025]",
+          "Os dois são comunicados das empresas sobre os próprios serviços naquelas datas. Eles mostram dois lugares diferentes: o caixa da loja e os pagamentos entre empresas por trás dele."
+        ]
+      }
+    },
+    "figures": {
+      "token-path": {
+        "title": "A promessa e o pagamento são duas coisas",
+        "steps": [
+          "A empresa emite os tokens e guarda as reservas",
+          "Os tokens vão de uma carteira para outra",
+          "Quem tem os tokens os devolve ou encontra um comprador",
+          "O dinheiro é trocado e chega até você: agora dá para gastar"
+        ],
+        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token muda de carteira, ninguém recebe dólares por isso."
+      },
+      "token-example": {
+        "title": "Dois exemplos inventados com 100 tokens",
+        "columns": {
+          "what": "Valores em dólares americanos",
+          "a": "Exemplo A",
+          "b": "Exemplo B"
+        },
+        "rows": [
+          {
+            "what": "Um token no mercado",
+            "a": "1,00",
+            "b": "0,95"
+          },
+          {
+            "what": "100 tokens no mercado",
+            "a": "100",
+            "b": "95"
+          },
+          {
+            "what": "Depois de 3 dólares em tarifas",
+            "a": "97",
+            "b": "92"
+          }
+        ],
+        "caption": "Números inventados. Não são preços nem tarifas comuns, e não são uma previsão."
+      }
+    },
+    "nextStep": {
+      "title": "Perguntas que vale a pena fazer",
+      "body": "Se alguém oferecer mandar 100 tokens para você: quanto cada token deveria valer? Quem promete isso? Quem pode trocá-lo por dinheiro, e em que condições? Quanto custa até o dinheiro estar na sua conta, e o que acontece se algo der errado? Essas perguntas ajudam a entender um pagamento. Elas não dizem qual serviço usar. Continue explorando: <reforms>Quando os países mudam o dinheiro</reforms>, <payments>Como o dinheiro passou a chegar em segundos</payments>, <dollar>E se o papel do dólar no mundo mudasse?</dollar>."
+    },
+    "sources": {
+      "bis-2025": "Banco de Compensações Internacionais (BIS): o sistema monetário e financeiro da próxima geração (junho de 2025)",
+      "bis-2026": "Banco de Compensações Internacionais (BIS): a confiança no dinheiro e a inovação além das stablecoins (junho de 2026)",
+      "fdic-2026": "FDIC, que garante os depósitos nos Estados Unidos: regra final sobre stablecoins de pagamento (10 de dezembro de 2026)",
+      "stripe-2025": "Stripe: anúncio sobre lojas da Shopify (12 de junho de 2025)",
+      "shopify-help": "Página de ajuda da Shopify: pagamentos em USDC (lida em dezembro de 2026)",
+      "visa-2025": "Visa: liquidação em USDC nos Estados Unidos (16 de dezembro de 2025)"
+    }
   }
 }

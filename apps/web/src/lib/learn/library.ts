@@ -44,6 +44,7 @@ const STORY_TOPICS = {
   'growth-is-not-a-straight-line': 'saving',
   'germany-hyperinflation-1923': 'buying',
   'dollar-role-scenarios': 'buying',
+  stablecoins: 'digital',
 } as const satisfies Record<string, LibraryTopic>;
 
 export type LibraryStoryId = keyof typeof STORY_TOPICS;

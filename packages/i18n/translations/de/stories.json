@@ -526,5 +526,118 @@
       "conference": "Federal Reserve: Bericht über eine Konferenz zu den internationalen Rollen des Dollars, 16. Juli 2026",
       "dominant-currencies": "IWF: dominierende Währungen und Preise im Handel, Juli 2020"
     }
+  },
+  "stablecoins": {
+    "title": "Was sind Stablecoins?",
+    "searchTitle": "Was sind Stablecoins? Funktion und Risiken einfach erklärt",
+    "description": "Ein Token, der einen Dollar wert sein soll, ist kein Dollar auf der Bank. Was steckt dahinter, wer kann ihn in Geld umtauschen und was kann schiefgehen?",
+    "category": "Digitales Geld",
+    "format": "Gespräch für den Alltag · 8 Min. Lesezeit",
+    "subtitle": "Ein Token, der einen Dollar wert sein soll, ist nicht dasselbe wie ein Dollar auf der Bank. Begleite das Geld von der digitalen Wallet bis in den Einkaufskorb.",
+    "sections": {
+      "opening": {
+        "title": "Geld für den Einkauf",
+        "body": [
+          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn du 100 davon bekommst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
+        ]
+      },
+      "stable": {
+        "title": "Was heißt hier „stabil“?",
+        "body": [
+          "Ein Stablecoin ist ein digitaler Token: ein Eintrag in einem gemeinsamen Verzeichnis, den man an andere weitergeben kann. Das Verzeichnis ist oft eine Blockchain, eine Liste, die viele Computer zusammen führen. Der Token soll dem Wert von etwas anderem folgen. Fast alle großen folgen dem US-Dollar, deshalb sehen wir uns einen davon an. [bis-2025]",
+          "Ein Token, ein Dollar: Das ist ein Ziel, kein Naturgesetz. Wenn Käufer und Verkäufer daran zweifeln, kann sich der Preis am Markt von einem Dollar entfernen. Die Bank für Internationalen Zahlungsausgleich (BIZ), die für die Zentralbanken der Welt arbeitet, hat solche Abweichungen festgehalten: die meisten mäßig, einige groß. [bis-2025,bis-2026]"
+        ]
+      },
+      "behind": {
+        "title": "Was steckt hinter diesem Dollar?",
+        "body": [
+          "Im häufigsten Modell gibt ein Unternehmen die Token aus. Es bekommt Dollar von seinen Kunden und hält Reserven, zum Beispiel Bankguthaben und kurzfristige Staatsanleihen. Wer Token zurückgibt, bekommt dafür Dollar. Das heißt Rücktausch. [bis-2025]",
+          "Wer den Rücktausch direkt beim Unternehmen verlangen darf, wie schnell es zahlen muss und was es dafür berechnen darf, hängt von seinen Bedingungen und vom Gesetz ab. Die Europäische Union, Hongkong, Japan, Singapur, Großbritannien und die USA haben Regeln geschaffen, die auf den Rücktausch zum vollen Wert zielen. Fristen und Gebühren unterscheiden sich, die Regeln gelten nicht für jeden Token, und noch sind nicht alle in Kraft. [bis-2026] Wer keinen direkten Zugang hat, muss einen Käufer finden.",
+          "Das Versprechen ist nur so gut wie die Reserven und das Unternehmen, das sie hält. Ein Bericht über die Reserven garantiert nicht, dass alle ihr Geld bekommen. Andere Stablecoins stützen sich statt auf solche Reserven auf andere digitale Münzen oder auf Computerregeln. Das Wort „Stablecoin“ verrät nicht, um welche Art es geht und wie gut sie funktioniert. [bis-2025]"
+        ]
+      },
+      "deposit": {
+        "title": "Ist das dasselbe wie Geld auf der Bank?",
+        "body": [
+          "Das Guthaben auf deinem Konto ist Geld, das deine Bank dir schuldet. In vielen Ländern springt eine Einlagensicherung bis zu einer Obergrenze ein, wenn eine Bank pleitegeht. Ein Stablecoin ist ein anderes Versprechen, von einem anderen Unternehmen, mit anderen Regeln.",
+          "Die USA sind ein Beispiel. Im Dezember 2026 hat die dortige Einlagensicherung FDIC in einer neuen Regel, die ab dem 18. Januar 2027 gilt, festgehalten, dass diese Token nicht versichert sind. Das gilt auch, wenn das Unternehmen seine Reserven bei einer versicherten Bank hat: Die Versicherung geht nicht auf die Menschen über, die die Token besitzen. Andere Länder haben eigene Regeln. [fdic-2026]",
+          "Und selbst ein Token, der einen Dollar wert bleibt, folgt nur dem Dollar. Für den Dollar selbst kann man mit der Zeit weniger Lebensmittel kaufen, und er kann gegenüber dem Geld, das du jeden Tag benutzt, steigen oder fallen."
+        ]
+      },
+      "groceries": {
+        "title": "Zurück zum Einkauf",
+        "body": [
+          "Deine Wallet, die App, in der du deine Token siehst und verschickst, zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
+          "Zwischen der Wallet und dem Einkaufskorb können eine Netzwerkgebühr liegen, ein Wechselkurs, der etwas schlechter ist als der in den Nachrichten, eine Gebühr für den Umtausch der Token und eine für die Auszahlung. In manchen Ländern kommt eine Steuer dazu. Vielleicht wird deine Identität geprüft, oder du musst warten. Wenn das Netzwerk den Transfer bestätigt, ist das Geld in deiner Landeswährung noch nicht da.",
+          "Ist das billiger als andere Wege, Geld zu schicken? Das kommt auf die Strecke an. Die BIZ führt eine Schätzung von 2024 an. Sie stammt von Chainalysis, einem Unternehmen, das Blockchains auswertet: 200 Dollar aus Afrika südlich der Sahara zu schicken, kostete im Schnitt weniger als mit den üblichen Geldtransferdiensten. [bis-2025] 2026 schrieb die BIZ, dass der ganze Weg mit dem Umtausch an beiden Enden so viel kosten kann wie eine Banküberweisung oder mehr. [bis-2026] Entscheidend ist, wie viel in einer Form ankommt, die du ausgeben kannst, und wann."
+        ]
+      },
+      "obstacles": {
+        "title": "Was kann dazwischenkommen?",
+        "body": [
+          "Das Unternehmen oder ein Vermittler könnte zahlungsunfähig werden. Die Reserven könnten an Wert verlieren. Viele Menschen könnten am selben Tag ihre Dollar zurückhaben wollen. [bis-2025]",
+          "Das Netzwerk oder die Wallet kann eine technische Störung haben, und das Unternehmen hinter einem Token kann ihn in bestimmten Fällen sperren. Wenn du dich selbst um die Wallet kümmerst, kann der Verlust der Zugangscodes den Verlust der Token bedeuten. Kümmert sich ein Unternehmen darum, bist du von diesem Unternehmen abhängig. Ein Transfer an die falsche Adresse lässt sich oft nicht rückgängig machen. [bis-2026]",
+          "Nichts davon verschwindet, weil im Namen das Wort „stabil“ steckt."
+        ]
+      },
+      "payments": {
+        "title": "Wo tauchen sie beim Bezahlen auf?",
+        "body": [
+          "Im Juni 2025 kündigte der Zahlungsanbieter Stripe an, dass Läden mit Shopify in 34 Ländern bald USDC annehmen könnten, einen Token, der dem Dollar folgt. Die Kundschaft zahlt mit Token; der Laden bekommt Geld in seiner Landeswährung aufs Bankkonto, wenn er nichts anderes wählt. Die Meldung sagt, was Läden tun können sollten, nicht wie viele es nutzen. [stripe-2025] Auf der Hilfeseite von Shopify steht, dass die Kundschaft bei einer so bezahlten Bestellung kein Streitverfahren eröffnen kann. [shopify-help]",
+          "Im Dezember 2025 berichtete Visa, dass zwei US-Banken, Cross River Bank und Lead Bank, begonnen hatten, mit Visa in USDC abzurechnen. Dabei zahlen sich Unternehmen gegenseitig, was sie einander schulden. Wer mit Karte zahlt, merkt davon nichts und braucht keinen Token. [visa-2025]",
+          "Beides sind Meldungen der Unternehmen über ihre eigenen Dienste zum jeweiligen Zeitpunkt. Sie zeigen zwei verschiedene Orte: die Kasse und die Zahlungen zwischen Unternehmen dahinter."
+        ]
+      }
+    },
+    "figures": {
+      "token-path": {
+        "title": "Versprechen und Zahlung sind zweierlei",
+        "steps": [
+          "Das Unternehmen gibt die Token aus und hält die Reserven",
+          "Die Token wandern von Wallet zu Wallet",
+          "Wer Token hat, gibt sie zurück oder findet einen Käufer",
+          "Das Geld wird umgetauscht und kommt bei dir an: Jetzt kannst du es ausgeben"
+        ],
+        "caption": "Ein häufiges Modell, vereinfacht. Die Reserven sind kein Konto auf deinen Namen. Wechselt ein Token die Wallet, bekommt dafür niemand Dollar."
+      },
+      "token-example": {
+        "title": "Zwei erfundene Beispiele mit 100 Token",
+        "columns": {
+          "what": "Beträge in US-Dollar",
+          "a": "Beispiel A",
+          "b": "Beispiel B"
+        },
+        "rows": [
+          {
+            "what": "Ein Token am Markt",
+            "a": "1,00",
+            "b": "0,95"
+          },
+          {
+            "what": "100 Token am Markt",
+            "a": "100",
+            "b": "95"
+          },
+          {
+            "what": "Nach 3 Dollar Gebühren",
+            "a": "97",
+            "b": "92"
+          }
+        ],
+        "caption": "Erfundene Zahlen. Sie sind weder Preise noch übliche Gebühren und keine Prognose."
+      }
+    },
+    "nextStep": {
+      "title": "Fragen, die sich lohnen",
+      "body": "Wenn dir jemand 100 Token schicken möchte: Was soll ein Token wert sein? Wer verspricht das? Wer kann ihn in Geld umtauschen, und zu welchen Bedingungen? Was kostet es, bis das Geld auf deinem Konto ist, und was passiert, wenn etwas schiefgeht? Diese Fragen helfen dir, eine Zahlung zu verstehen. Sie sagen dir nicht, welchen Dienst du nutzen sollst. Weiter entdecken: <reforms>Wenn Länder ihr Geld verändern</reforms>, <payments>Wie Geld lernte, in Sekunden anzukommen</payments>, <dollar>Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?</dollar>."
+    },
+    "sources": {
+      "bis-2025": "Bank für Internationalen Zahlungsausgleich (BIZ): das Geld- und Finanzsystem der nächsten Generation (Juni 2025)",
+      "bis-2026": "Bank für Internationalen Zahlungsausgleich (BIZ): Vertrauen in Geld und Neuerungen jenseits von Stablecoins (Juni 2026)",
+      "fdic-2026": "FDIC, die Einlagensicherung der USA: endgültige Regel zu Stablecoins für Zahlungen (10. Dezember 2026)",
+      "stripe-2025": "Stripe: Ankündigung zu Läden mit Shopify (12. Juni 2025)",
+      "shopify-help": "Hilfeseite von Shopify: Zahlungen in USDC (gelesen im Dezember 2026)",
+      "visa-2025": "Visa: Abrechnung in USDC in den USA (16. Dezember 2025)"
+    }
   }
 }

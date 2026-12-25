@@ -269,6 +269,15 @@ describe('links out of the stories', () => {
           de: 'keine Prognose und keine persönliche Finanzempfehlung',
         },
       ],
+      stablecoins: [
+        'figures.token-example.caption',
+        {
+          en: 'neither prices nor usual fees, and not a forecast',
+          'pt-BR': 'Não são preços nem tarifas comuns, e não são uma previsão',
+          es: 'No son precios ni comisiones habituales, y no son una previsión',
+          de: 'weder Preise noch übliche Gebühren und keine Prognose',
+        },
+      ],
     };
     for (const id of ids)
       for (const l of SUPPORTED_LOCALES)
@@ -610,13 +619,221 @@ describe('the story of the dollar', () => {
   });
 });
 
+describe('the story of the stablecoins', () => {
+  const t = (locale: string, key: string) => flat(locale)[`stories.stablecoins.${key}`];
+
+  it.each(SUPPORTED_LOCALES)('should calculate its examples rightly in %s', (l) => {
+    const whole = new Intl.NumberFormat(l);
+    const price = new Intl.NumberFormat(l, { minimumFractionDigits: 2 });
+    const tokens = 100;
+    const fee = 3;
+    const numbersIn = (key: string) => t(l, key).match(/\d+(?:[.,]\d+)*/g) ?? [];
+    const row = 'figures.token-example.rows';
+    // 1.00 and 0.95 dollars a token, in whole cents.
+    for (const [column, cents] of [
+      ['a', 100],
+      ['b', 95],
+    ] as const) {
+      const market = (tokens * cents) / 100;
+      expect(t(l, `${row}.0.${column}`)).toBe(price.format(cents / 100));
+      expect(t(l, `${row}.1.${column}`)).toBe(whole.format(market));
+      expect(t(l, `${row}.2.${column}`)).toBe(whole.format(market - fee));
+    }
+    expect([0, 1, 2].map((i) => numbersIn(`${row}.${i}.what`))).toEqual([
+      [],
+      [`${tokens}`],
+      [`${fee}`],
+    ]);
+    for (const key of ['figures.token-example.title', 'sections.groceries.body.0'])
+      expect(numbersIn(key), key).toEqual([`${tokens}`]);
+  });
+
+  /** Who, where, when and with which limit, paragraph by paragraph, by hand. */
+  const FACTS: Record<string, Record<string, string[]>> = {
+    en: {
+      'opening.body.0': ['100 dollars to spend? Not necessarily'],
+      'stable.body.0': ['Almost all of the large ones follow the US dollar'],
+      'stable.body.1': ['a target, not a law', 'most were moderate, some were large'],
+      'behind.body.1': [
+        'European Union, Hong Kong, Japan, Singapore, the United Kingdom and the United States',
+        'do not cover every token, and not all of them are in force yet',
+        'has to find a buyer',
+      ],
+      'behind.body.2': ['not a guarantee that everyone will be paid'],
+      'deposit.body.1': [
+        'December 2026',
+        'FDIC',
+        'from 18 January 2027',
+        'these tokens are not insured',
+        'not passed on to the people who hold the tokens',
+      ],
+      'groceries.body.2': [
+        '2024 by Chainalysis',
+        '200 dollars from Sub-Saharan Africa cost less on average',
+        'In 2026 the BIS',
+        'as much as a bank transfer or more',
+      ],
+      'obstacles.body.1': ['can freeze it', 'losing the tokens', 'often impossible to undo'],
+      'payments.body.0': [
+        'June 2025',
+        'Stripe',
+        'Shopify in 34 countries would be able to',
+        'not how many of them use it',
+        'cannot open a dispute',
+      ],
+      'payments.body.1': ['December 2025 Visa', 'Cross River Bank and Lead Bank', 'needs no token'],
+      'payments.body.2': ['reports by the companies about their own services'],
+    },
+    'pt-BR': {
+      'opening.body.0': ['100 dólares para gastar? Não necessariamente'],
+      'stable.body.0': ['Quase todas as grandes acompanham o dólar americano'],
+      'stable.body.1': ['uma meta, não uma lei', 'a maioria moderada, alguns grandes'],
+      'behind.body.1': [
+        'União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos',
+        'não valem para todos os tokens e nem todas já estão em vigor',
+        'precisa encontrar um comprador',
+      ],
+      'behind.body.2': ['garant'],
+      'deposit.body.1': [
+        'dezembro de 2026',
+        'FDIC',
+        'a partir de 18 de janeiro de 2027',
+        'não têm essa garantia',
+        'não passa para quem tem os tokens',
+      ],
+      'groceries.body.2': [
+        '2024 da Chainalysis',
+        '200 dólares a partir da África Subsaariana custava, em média, menos',
+        'Em 2026, o BIS',
+        'tanto quanto uma transferência bancária ou mais',
+      ],
+      'obstacles.body.1': ['pode bloqueá-lo', 'perder os tokens', 'não pode ser desfeita'],
+      'payments.body.0': [
+        'junho de 2025',
+        'Stripe',
+        'Shopify em 34 países poderiam aceitar',
+        'não quantas usam o serviço',
+        'não pode abrir uma contestação',
+      ],
+      'payments.body.1': [
+        'dezembro de 2025, a Visa',
+        'Cross River Bank e Lead Bank',
+        'não precisa de token',
+      ],
+      'payments.body.2': ['comunicados das empresas sobre os próprios serviços'],
+    },
+    es: {
+      'opening.body.0': ['100 dólares para gastar? No necesariamente'],
+      'stable.body.0': ['Casi todas las grandes siguen al dólar estadounidense'],
+      'stable.body.1': ['un objetivo, no una ley', 'la mayoría moderadas, algunas grandes'],
+      'behind.body.1': [
+        'Unión Europea, Hong Kong, Japón, Singapur, el Reino Unido y Estados Unidos',
+        'no valen para todos los tokens y no todas están ya en vigor',
+        'debe encontrar un comprador',
+      ],
+      'behind.body.2': ['garant'],
+      'deposit.body.1': [
+        'diciembre de 2026',
+        'FDIC',
+        'desde el 18 de enero de 2027',
+        'estos tokens no están asegurados',
+        'no pasa a quienes tienen los tokens',
+      ],
+      'groceries.body.2': [
+        '2024 de Chainalysis',
+        '200 dólares desde el África subsahariana costaba, de media, menos',
+        'En 2026, el BPI',
+        'tanto como una transferencia bancaria o más',
+      ],
+      'obstacles.body.1': ['puede bloquearlo', 'perder los tokens', 'no se puede deshacer'],
+      'payments.body.0': [
+        'junio de 2025',
+        'Stripe',
+        'Shopify en 34 países podrían aceptar',
+        'no cuántas usan el servicio',
+        'no puede abrir una disputa',
+      ],
+      'payments.body.1': [
+        'diciembre de 2025, Visa',
+        'Cross River Bank y Lead Bank',
+        'no necesita ningún token',
+      ],
+      'payments.body.2': ['comunicados de las empresas sobre sus propios servicios'],
+    },
+    de: {
+      'opening.body.0': ['100 Dollar zum Ausgeben? Nicht unbedingt'],
+      'stable.body.0': ['Fast alle großen folgen dem US-Dollar'],
+      'stable.body.1': ['ein Ziel, kein Naturgesetz', 'die meisten mäßig, einige groß'],
+      'behind.body.1': [
+        'Europäische Union, Hongkong, Japan, Singapur, Großbritannien und die USA',
+        'gelten nicht für jeden Token, und noch sind nicht alle in Kraft',
+        'muss einen Käufer finden',
+      ],
+      'behind.body.2': ['arant'],
+      'deposit.body.1': [
+        'Dezember 2026',
+        'FDIC',
+        'ab dem 18. Januar 2027',
+        'diese Token nicht versichert sind',
+        'geht nicht auf die Menschen über',
+      ],
+      'groceries.body.2': [
+        'von 2024',
+        'Chainalysis',
+        '200 Dollar aus Afrika südlich der Sahara zu schicken, kostete im Schnitt weniger',
+        '2026 schrieb die BIZ',
+        'so viel kosten kann wie eine Banküberweisung oder mehr',
+      ],
+      'obstacles.body.1': ['sperren', 'Verlust der Token', 'oft nicht rückgängig'],
+      'payments.body.0': [
+        'Juni 2025',
+        'Stripe',
+        'Shopify in 34 Ländern bald USDC annehmen könnten',
+        'nicht wie viele es nutzen',
+        'kein Streitverfahren eröffnen kann',
+      ],
+      'payments.body.1': [
+        'Dezember 2025 berichtete Visa',
+        'Cross River Bank und Lead Bank',
+        'braucht keinen Token',
+      ],
+      'payments.body.2': ['Meldungen der Unternehmen über ihre eigenen Dienste'],
+    },
+  };
+
+  it.each(SUPPORTED_LOCALES)('should keep every fact with its limit in %s', (l) => {
+    expect(Object.keys(FACTS[l])).toEqual(Object.keys(FACTS.en));
+    for (const [key, words] of Object.entries(FACTS[l]))
+      for (const word of words) expect(t(l, `sections.${key}`), key).toContain(word);
+  });
+
+  it.each(SUPPORTED_LOCALES)(
+    'should never speak of earning, nor of diBoaS as a service, in %s',
+    (l) => {
+      // The wall finds an earning word only near the word "stablecoin"; on this page none may stand anywhere.
+      const { earn, earnNear } = JSON.parse(
+        readFileSync(path.join(TRANSLATIONS, '../../../config/genius-wall-patterns.json'), 'utf8')
+      );
+      const page = Object.entries(flat(l)).filter(([key]) =>
+        key.startsWith('stories.stablecoins.')
+      );
+      expect(page.length).toBeGreaterThan(50);
+      for (const [key, text] of page) {
+        expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
+        expect(text, key).not.toMatch(/diboas/i);
+      }
+      expect('you earn on it').toMatch(new RegExp(earn, 'i'));
+    }
+  );
+});
+
 describe('the shelf the stories stand on', () => {
-  it('should say that one of them uses invented numbers', () => {
+  it('should say that some of them use invented numbers', () => {
     const INVENTED = {
-      en: 'an example with invented numbers',
-      'pt-BR': 'um exemplo com números inventados',
-      es: 'un ejemplo con cifras inventadas',
-      de: 'ein Beispiel mit ausgedachten Zahlen',
+      en: 'examples with invented numbers',
+      'pt-BR': 'exemplos com números inventados',
+      es: 'ejemplos con cifras inventadas',
+      de: 'Beispiele mit ausgedachten Zahlen',
     };
     for (const l of SUPPORTED_LOCALES) {
       const file = path.resolve(

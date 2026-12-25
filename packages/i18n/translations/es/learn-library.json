@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Siete charlas que puedes explorar. No hace falta seguirlas en orden.",
-    "stories": "Explora hechos reales y lo que cambiaron, además de un ejemplo con cifras inventadas y de escenarios imaginados para el dólar. Nada de esto es una previsión."
+    "stories": "Explora hechos reales y lo que cambiaron, además de ejemplos con cifras inventadas y de escenarios imaginados para el dólar. Nada de esto es una previsión."
   },
   "seo": {
     "conversations": {
@@ -112,7 +112,8 @@
       "gold-history": "inflación precios",
       "bitcoin-history": "cripto criptomoneda criptomonedas",
       "dollar-role-scenarios": "moneda de reserva monedas divisa divisas tipo de cambio tasa cotización BRICS escenarios futuro comercio fin caída subida colapso digital desdolarización FMI Fed banco central bancos centrales",
-      "payment-history": "pago instantáneo transferencia inmediata rápida dinero móvil enviar dinero extranjero código QR M-PESA mpesa"
+      "payment-history": "pago instantáneo transferencia inmediata rápida dinero móvil enviar dinero extranjero código QR M-PESA mpesa",
+      "stablecoins": "USDC moneda estable monedas estables cripto blockchain token cartera seguro segura riesgo riesgos digital enviar dinero extranjero remesa"
     }
   },
   "kindWords": {

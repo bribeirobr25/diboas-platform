@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Seven conversations to explore. You don't need to finish them in order.",
-    "stories": "Explore real events and what they changed, plus an example with invented numbers and imagined scenarios for the dollar. None of this is a forecast."
+    "stories": "Explore real events and what they changed, plus examples with invented numbers and imagined scenarios for the dollar. None of this is a forecast."
   },
   "seo": {
     "conversations": {
@@ -112,7 +112,8 @@
       "gold-history": "inflation prices",
       "bitcoin-history": "crypto cryptocurrency cryptocurrencies",
       "dollar-role-scenarios": "reserve currency currencies exchange rate rates BRICS reset scenarios future trade US USA end fall collapse weaker stronger digital de-dollarization dedollarization IMF Fed central bank banks",
-      "payment-history": "instant payment fast transfer mobile money send money abroad QR code bank transfer M-PESA mpesa"
+      "payment-history": "instant payment fast transfer mobile money send money abroad QR code bank transfer M-PESA mpesa",
+      "stablecoins": "USDC crypto blockchain token wallet safe risk risks digital send money abroad remittance"
     }
   },
   "kindWords": {

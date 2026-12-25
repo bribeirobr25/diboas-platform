@@ -132,6 +132,7 @@ describe('the search', () => {
       'debt',
       'buying',
       'payments',
+      'digital',
     ]);
   });
 });
@@ -154,6 +155,7 @@ describe('what each entry says of itself', () => {
       'growth-is-not-a-straight-line: saving',
       'germany-hyperinflation-1923: buying',
       'dollar-role-scenarios: buying',
+      'stablecoins: digital',
       'money-jobs: planning',
       'compound-interest: debt',
       'retirement: saving',

@@ -375,6 +375,59 @@ export const STORIES = {
       },
     ],
   },
+  stablecoins: {
+    id: 'stablecoins',
+    path: ROUTES.LEARN_STABLECOINS,
+    messages: 'stories.stablecoins',
+    ogType: 'learn-stablecoins',
+    blocks: [
+      { kind: 'section', id: 'opening' },
+      { kind: 'section', id: 'stable' },
+      { kind: 'section', id: 'behind', figure: { id: 'token-path', after: 0 } },
+      { kind: 'section', id: 'deposit' },
+      { kind: 'section', id: 'groceries', figure: { id: 'token-example', after: 0 } },
+      { kind: 'section', id: 'obstacles' },
+      { kind: 'section', id: 'payments' },
+      { kind: 'nextStep' },
+    ],
+    links: {
+      reforms: ROUTES.LEARN_MONETARY_REFORMS,
+      payments: ROUTES.LEARN_PAYMENT_HISTORY,
+      dollar: ROUTES.LEARN_DOLLAR_ROLE,
+    },
+    sources: [
+      {
+        id: 'bis-2025',
+        url: 'https://www.bis.org/publications/aer-2025/next-generation-monetary-financial-system',
+        language: 'en',
+      },
+      {
+        id: 'bis-2026',
+        url: 'https://www.bis.org/publications/aer-2026/anchoring-trust-money',
+        language: 'en',
+      },
+      {
+        id: 'fdic-2026',
+        url: 'https://www.federalregister.gov/d/2026-25361',
+        language: 'en',
+      },
+      {
+        id: 'stripe-2025',
+        url: 'https://stripe.com/newsroom/news/shopify-stripe-stablecoin-payments',
+        language: 'en',
+      },
+      {
+        id: 'shopify-help',
+        url: 'https://help.shopify.com/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments',
+        language: 'en',
+      },
+      {
+        id: 'visa-2025',
+        url: 'https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-launches-stablecoin-settlement-in-the-united-states.html',
+        language: 'en',
+      },
+    ],
+  },
 } as const satisfies Record<string, Story>;
 
 export type StoryId = keyof typeof STORIES;

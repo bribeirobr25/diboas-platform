@@ -138,7 +138,7 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     'pt-BR': 'enviar dinheiro para o exterior',
     es: 'enviar dinero al extranjero',
     de: 'Geld ins Ausland senden',
-    must: ['story:payment-history'],
+    must: ['story:payment-history', 'story:stablecoins'],
   },
   {
     en: 'Pix',
@@ -280,6 +280,27 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     es: 'calculadoras',
     de: 'Taschenrechner',
     must: ['tool:retirement', 'tool:card-fees', 'tool:asset-history'],
+  },
+  {
+    en: 'what is USDC',
+    'pt-BR': 'o que é USDC',
+    es: 'qué es USDC',
+    de: 'was ist USDC',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'is a stablecoin safe',
+    'pt-BR': 'stablecoin é segura',
+    es: 'es segura una stablecoin',
+    de: 'ist ein Stablecoin sicher',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'stablecoins',
+    'pt-BR': 'moedas estáveis',
+    es: 'monedas estables',
+    de: 'Stablecoins',
+    must: ['story:stablecoins'],
   },
   {
     en: 'talks',

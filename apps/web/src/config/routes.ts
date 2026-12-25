@@ -41,6 +41,7 @@ export const ROUTES = {
   LEARN_GROWTH: '/learn/growth-is-not-a-straight-line',
   LEARN_GERMANY_1923: '/learn/germany-hyperinflation-1923',
   LEARN_DOLLAR_ROLE: '/learn/dollar-role-scenarios',
+  LEARN_STABLECOINS: '/learn/stablecoins',
 
   // Legal
   LEGAL: {

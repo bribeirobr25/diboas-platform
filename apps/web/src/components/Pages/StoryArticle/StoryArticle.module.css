@@ -303,6 +303,33 @@
   color: var(--color-teal-700);
 }
 
+.steps {
+  display: grid;
+  gap: var(--spacing-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-slate-900);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-teal-700);
+}
+
 .details {
   border-top: 1px solid var(--color-slate-200);
   border-bottom: 1px solid var(--color-slate-200);

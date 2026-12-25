@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Sete papos para explorar. Não é preciso terminar na ordem.",
-    "stories": "Explore fatos reais e o que eles mudaram, além de um exemplo com números inventados e de cenários imaginados para o dólar. Nada disso é previsão."
+    "stories": "Explore fatos reais e o que eles mudaram, além de exemplos com números inventados e de cenários imaginados para o dólar. Nada disso é previsão."
   },
   "seo": {
     "conversations": {
@@ -112,7 +112,8 @@
       "gold-history": "inflação preços",
       "bitcoin-history": "cripto criptomoeda criptomoedas",
       "dollar-role-scenarios": "moeda de reserva moedas câmbio taxa cotação BRICS cenários futuro comércio fim queda alta colapso digital desdolarização FMI Fed banco central bancos centrais",
-      "payment-history": "pagamento instantâneo transferência rápida dinheiro pelo celular enviar dinheiro exterior QR Code M-PESA mpesa"
+      "payment-history": "pagamento instantâneo transferência rápida dinheiro pelo celular enviar dinheiro exterior QR Code M-PESA mpesa",
+      "stablecoins": "USDC moeda estável moedas estáveis cripto blockchain token carteira seguro segura risco riscos digital enviar dinheiro exterior remessa"
     }
   },
   "kindWords": {
