@@ -173,7 +173,17 @@ _The investor vertical and its room were removed on 2026-10-30 (founder, registe
 - **Stage 1 is LOG-ONLY and fail-open.** Routes call `classifyRequest()` in
   `lib/security/verifyHuman.ts` (the P3 wrapper; the vendor is never called directly), AFTER the
   free Upstash rate limit, and never reject on its result. Enforcement (403 on `isBot`, Stage 2) and
-  Deep Analysis (Stage 3) are open founder decisions under `5.22`; rollback = remove the checks.
+  Deep Analysis (Stage 3) are not built; their status is register `5.22`; rollback = remove the checks.
+- **The check never holds a signup back (`5.1182`, gate HUMAN-CHECK-1).** BotID waits for its script
+  inside `window.fetch`; when the script does not load, every try after the first waits for ever.
+  `initBotId` therefore runs only inside `installHumanCheck` (`lib/security/humanCheckFetch.ts`):
+  BotID gets a stand-in without a body, and one line of ours sends the real request, with BotID's
+  headers or, after 3 s or a failure, without them. The log says `challenge: 'missing'` for those;
+  never count them as bots. **Before Stage 2 or Stage 3:** decide what happens to people whose script
+  did not load, and test the stand-in against Deep Analysis' second script (`p.js`), also when other
+  code puts an older `fetch` back during the wait. After an unanswered try the next one waits only
+  0.5 s. The module never throws: it runs before the page starts, so an error there (an extension that
+  locks `fetch`) would leave every button dead.
 - **CSP:** the proxy makes the challenge same-origin, so `'self'` covers it; any CSP change for it
   needs a browser-console check.
 - **E2E:** BotID blocks automation on protected routes in production-like environments; tests
