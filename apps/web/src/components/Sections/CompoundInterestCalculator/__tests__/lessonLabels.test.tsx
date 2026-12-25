@@ -33,6 +33,7 @@ const PAIRS: [lesson: string, tool: string][] = [
   ['outputHistorical', 'learn-compound-interest.calculator.outputHistorical'],
   ['outputOptimistic', 'learn-compound-interest.calculator.outputOptimistic'],
   ['lastUpdatedLabel', 'learn-compound-interest.lesson.lastUpdated.label'],
+  ['disclaimer', 'common.disclaimers.educationalProjection'],
   ['conservativeTooltip', 'tools-shared.scenarios.conservativeTooltip'],
   ['historicalTooltip', 'tools-shared.scenarios.historicalTooltip'],
   ['optimisticTooltip', 'tools-shared.scenarios.optimisticTooltip'],
@@ -49,13 +50,17 @@ describe('calculator labels per engine', () => {
       expect(asked, lesson).toContain(lessonKey(lesson));
       expect(asked, tool).not.toContain(tool);
     }
-    expect(container.textContent).toContain(lessonKey('referenceNote'));
+    for (const shown of ['referenceNote', 'disclaimer'])
+      expect(container.textContent).toContain(lessonKey(shown));
   });
 
   it('should ask for no Learn label on a tool page', () => {
     asked.clear();
-    render(<CompoundInterestCalculator engine="tool" enableAnalytics={false} />);
+    const { container } = render(
+      <CompoundInterestCalculator engine="tool" enableAnalytics={false} />
+    );
     for (const [, tool] of PAIRS) expect(asked, tool).toContain(tool);
+    expect(container.textContent).toContain('common.disclaimers.educationalProjection');
     expect([...asked].filter((id) => id.startsWith('learn.'))).toEqual([]);
   });
 });
