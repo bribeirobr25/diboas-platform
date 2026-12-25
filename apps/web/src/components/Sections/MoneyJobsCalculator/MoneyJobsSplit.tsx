@@ -60,11 +60,14 @@ export function JobCard({
 interface PersonalSplitProps {
   split: MoneyJobsPersonalSplit;
   fmt: Format;
-  /** What each part means: the tool page and a talk say it in their own words. */
-  meaning: { essentials: string; working: string; emergencyFund: string };
+  /**
+   * What each part means: the tool page and a talk say it in their own words. Without words for the emergency fund
+   * its card is left out: no essentials, no target.
+   */
+  meaning: { essentials: string; working: string; emergencyFund: string | null };
   idealLabel: string;
   maximumLabel: string;
-  /** Without the bar, and without an emergency fund card that would say 0 (the Practice app). */
+  /** Without the bar (the Practice app). */
   isShort?: boolean;
 }
 
@@ -92,7 +95,7 @@ export function PersonalSplit({
           meaning={meaning.essentials}
         />
         <JobCard label={label('working')} value={fmt(split.working)} meaning={meaning.working} />
-        {isShort && Math.round(split.emergencyFundContribution) === 0 ? null : (
+        {meaning.emergencyFund === null ? null : (
           <JobCard
             label={label('emergencyFund')}
             value={fmt(split.emergencyFundContribution)}
