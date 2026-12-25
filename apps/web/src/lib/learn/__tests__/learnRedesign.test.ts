@@ -103,13 +103,7 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
 
   it('should call the Money Jobs tool by the name on its own page', () => {
     const jobs = at(read(locale, 'tools-money-jobs'), 'landing.cardTitle');
-    for (const ns of [
-      'pay-yourself-first',
-      'seventy-percent',
-      'clearing-debt',
-      'putting-it-together',
-    ])
-      expect(at(read(locale, `learn-${ns}`), 'beat3.toolDeepLink'), ns).toContain(jobs);
+    expect(at(read(locale, 'tools-shared'), 'contextual.open.money-jobs')).toContain(jobs);
   });
 
   it('should name Talk 1 by its current title wherever a tool page links to it', () => {

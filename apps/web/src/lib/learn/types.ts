@@ -52,8 +52,8 @@ export interface LessonExample {
 export interface LessonBlocks {
   /** Beat-2 media: Talk 1 renders the CalculatorVignettes table. */
   beat2Media?: 'calculatorVignettes';
-  /** Beat-3 tool: opens in place (docs #415), or a link to its page. */
-  beat3Tool: { kind: 'toolCard'; href: string } | { kind: 'toolPanel'; tool: PanelTool };
+  /** Beat-3 tool, which opens in place (docs #415). */
+  beat3Tool: PanelTool;
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
   example?: LessonExample;
   /** The talk brings its own closing heading (`beat3.closingTitle`) instead of the shared one. */

@@ -34,6 +34,9 @@ vi.mock(
   '@/components/Sections/CompoundInterestCalculator/variants/CalculatorDefault/CalculatorVignettes',
   () => ({ CalculatorVignettes: () => null })
 );
+vi.mock('@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual', () => ({
+  MoneyJobsContextual: () => <div data-testid="calculator" />,
+}));
 vi.mock('@/components/Sections/CompoundInterestCalculator', () => ({
   CompoundInterestCalculator: () => <div data-testid="calculator" />,
 }));
@@ -56,13 +59,18 @@ const paragraphs = (namespace: string) =>
     [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`)
   );
 const track = vi.mocked(analyticsService.track);
-/** The button that opens the calculator, or the card that leads to its page. */
-const TOOL = '#beat3 button[aria-expanded], #beat3 a[href*="/tools"]';
+/** The button that opens the calculator. */
+const TOOL = '#beat3 button[aria-expanded]';
 /** By hand: the calculator that opens inside a talk, and its page (docs #415). */
 const PANELS: Record<string, [button: string, href: string]> = {
   'compound-interest': ['compound-lesson', '/tools/compound-interest'],
   'money-objective': ['goal-savings', '/tools/goal-savings'],
+  'pay-yourself-first': ['money-jobs', '/tools/money-jobs'],
   'ten-percent': ['compound-interest', '/tools/compound-interest'],
+  'seventy-percent': ['money-jobs', '/tools/money-jobs'],
+  // The talk about debt calls it a budget example (docs #415).
+  'clearing-debt': ['budget-example', '/tools/money-jobs'],
+  'putting-it-together': ['money-jobs', '/tools/money-jobs'],
 };
 
 describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, lesson) => {
@@ -200,10 +208,6 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
   it('should open its calculator in place, count that once, and count leaving for the tool page', async () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} />);
     const button = container.querySelector('#beat3 button[aria-expanded]');
-    if (!PANELS[lesson.id]) {
-      expect(button).toBeNull();
-      return;
-    }
     const [name, href] = PANELS[lesson.id];
     expect(button?.textContent).toBe(`tools-shared.contextual.open.${name}`);
     expect(screen.queryByTestId('calculator')).toBeNull();

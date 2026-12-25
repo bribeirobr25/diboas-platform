@@ -11,6 +11,7 @@ import { ScrollToHash } from '@/components/Layout/ScrollToHash';
 import { buildLessonStructuredData, getLessonBySlug, getActiveLessons } from '@/lib/learn';
 import { generateLessonMetadata } from '@/lib/learn/lessonMetadata';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
+import { PANELS } from '@/lib/tools/panels';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 
@@ -75,12 +76,11 @@ export default async function LessonPage({ params }: LessonPageProps) {
     // render raw key ids.
     'share',
   ];
-  const { beat3Tool } = lesson.blocks;
-  const panel = beat3Tool.kind === 'toolPanel' ? beat3Tool.tool : null;
+  const tool = lesson.blocks.beat3Tool;
   const [ownMessages, panelMessages, snapshot] = await Promise.all([
     loadPageNamespaces(locale, namespaces),
-    panel ? loadPanelMessages(locale, panel) : null,
-    panel ? marketDataService.get() : null,
+    loadPanelMessages(locale, tool),
+    PANELS[tool].needsMarketData ? marketDataService.get() : null,
   ]);
   const pageMessages = { ...ownMessages, ...panelMessages };
 

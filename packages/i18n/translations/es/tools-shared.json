@@ -108,7 +108,9 @@
     "open": {
       "compound-lesson": "Probar el ejemplo de interés compuesto",
       "compound-interest": "Probar: Interés compuesto",
-      "goal-savings": "Probar: Ahorro por metas"
+      "goal-savings": "Probar: Ahorro por metas",
+      "money-jobs": "Probar: Dinero con Función",
+      "budget-example": "Probar un ejemplo de presupuesto"
     },
     "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
     "close": "Cerrar herramienta",
