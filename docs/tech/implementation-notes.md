@@ -1525,7 +1525,7 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
   of a grid, and so do the credits: the box keeps its height. `visibility: hidden` keeps the others out of reach. No browser test may know
   which stories a list holds, or it fails on the day the next one begins.
 - **`#conversations`, `#stories` and `#tools`** on `/learn` are public addresses.
-- The two areas have no search while they hold twelve entries or fewer.
+- The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.
 
 ## Money Tools: free workbook and the index's three views (docs #427, 2026-12-24 — do not regress)

@@ -125,7 +125,12 @@ const BUDGETS = {
   // because browser code reached the i18n SERVER module (four imports and two index files), which
   // made every catalogue file a chunk. That is gone (gate I18N-CLIENT-1): a local clean build
   // measures 3409 KB / 71 files, before 5236 / 239. 3500 leaves ~2%.
-  maxTotalJsKB: 3500,
+  // Recalibrated 2026-12-25 (docs #412; was 3500, a local clean build hit 3507 / 76 files, main
+  // 3452 / 73): the Learn start page and its two area pages. About half of the growth is the
+  // bundler's own copies of the shared footer (26 KB each, one per new kind of page). A reader
+  // loads 25 KB more on /learn (1145 -> 1170 KB, before compression) and no more than before on the
+  // area pages. No new library; peak asset and chunk caps unchanged. 3590 leaves ~2%.
+  maxTotalJsKB: 3590,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't

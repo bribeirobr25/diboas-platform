@@ -26,7 +26,8 @@ const leaks = (from: string[], read: (file: string) => string) =>
 describe('browser code and the i18n server module', () => {
   it('should never meet (the way is printed when they do)', () => {
     expect(leaks(files, readSource)).toEqual([]);
-  });
+    // It reads every source file: more than the usual 5 seconds on a busy machine.
+  }, 30_000);
 
   it('should see a direct import, one through an index file and a dynamic one, but not a type', () => {
     const link = path.join(SRC, 'components/UI/LocaleLink.tsx');

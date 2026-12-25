@@ -447,12 +447,4 @@ describe('the two areas', () => {
     ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(4).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
-
-  it('should get a search of its own when it holds more than twelve', () => {
-    render(page(<LearnArea view="stories" entries={many} />));
-    expect(screen.getByRole('search')).toBeTruthy();
-    expect(cards()).toHaveLength(12);
-    expect(screen.queryByRole('button', { name: 'Clear filters' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
-  });
 });

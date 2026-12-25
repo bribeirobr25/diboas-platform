@@ -66,6 +66,12 @@ describe('the list', () => {
       !!f && /lib\/learn\/(library|libraryTexts|featured)\.ts$/.test(f);
     expect(leaks(sourceFiles, readSource, server)).toEqual([]);
   }, 20_000);
+
+  // The area pages have no search. With a thirteenth talk or story, give that page `LearnFinder` (plan L12, docs #412).
+  it('should hold no more talks or stories than their pages show without a search', () => {
+    expect(getSeriesLessons().length).toBeLessThanOrEqual(12);
+    expect(LIBRARY_STORIES.length).toBeLessThanOrEqual(12);
+  });
 });
 
 describe('the search', () => {

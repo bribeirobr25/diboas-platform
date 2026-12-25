@@ -21,12 +21,9 @@ const FORM_ID = 'learn-search';
 interface LearnFinderProps {
   entries: readonly LibraryEntry[];
   /** Shown above the search. */
-  above?: ReactNode;
-  /**
-   * Shown below it while nothing is asked, and again under a search without results. Without it all entries are the
-   * answer to the empty question.
-   */
-  children?: ReactNode;
+  above: ReactNode;
+  /** Shown below it while nothing is asked, and again under a search without results. */
+  children: ReactNode;
 }
 
 /**
@@ -49,8 +46,7 @@ export function LearnFinder({ entries, above, children }: LearnFinderProps) {
   const topics = offeredTopics(entries);
   const question = { ...read, topic: topics.find((topic) => topic === read.topic) ?? '' } as const;
   const asked = question.q.trim() !== '' || question.topic !== '';
-  const answering = asked || !children;
-  const found = answering ? findEntries(entries, question, topicNames, t('smallWords')) : [];
+  const found = asked ? findEntries(entries, question, topicNames, t('smallWords')) : [];
   const pages = Math.max(1, Math.ceil(found.length / RESULTS_PER_PAGE));
   const page = Math.min(question.page, pages);
   const shown = found.slice((page - 1) * RESULTS_PER_PAGE, page * RESULTS_PER_PAGE);
@@ -160,29 +156,27 @@ export function LearnFinder({ entries, above, children }: LearnFinderProps) {
       <p className="sr-only" role="status">
         {said}
       </p>
-      {answering ? (
+      {asked ? (
         <section className={styles.results} aria-labelledby="results-title">
           <div className={styles.resultsHead}>
             <h2 id="results-title" ref={heading} tabIndex={-1}>
               {t('search.results')}
             </h2>
             <p>{answer}</p>
-            {asked ? (
-              <button
-                type="submit"
-                form={FORM_ID}
-                name="clear"
-                value="1"
-                onClick={(event) => {
-                  event.preventDefault();
-                  // First what this changes on the page, then to the field where it now is.
-                  flushSync(() => ask({ q: '', topic: '', page: 1 }));
-                  field.current?.focus();
-                }}
-              >
-                {t('search.clear')}
-              </button>
-            ) : null}
+            <button
+              type="submit"
+              form={FORM_ID}
+              name="clear"
+              value="1"
+              onClick={(event) => {
+                event.preventDefault();
+                // First what this changes on the page, then to the field where it now is.
+                flushSync(() => ask({ q: '', topic: '', page: 1 }));
+                field.current?.focus();
+              }}
+            >
+              {t('search.clear')}
+            </button>
           </div>
           <div className={styles.cards}>
             {shown.map((entry) => (

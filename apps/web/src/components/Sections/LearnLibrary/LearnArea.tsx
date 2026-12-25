@@ -2,9 +2,8 @@
 import { useTranslation } from '@diboas/i18n/client';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
-import { RESULTS_PER_PAGE, type LibraryEntry } from '@/lib/learn/find';
+import type { LibraryEntry } from '@/lib/learn/find';
 import { LearnCard } from './LearnCard';
-import { LearnFinder } from './LearnFinder';
 import { LearnHeader } from './LearnHeader';
 import styles from './LearnLibrary.module.css';
 
@@ -14,15 +13,13 @@ interface LearnAreaProps {
   entries: readonly LibraryEntry[];
 }
 
-/** One area with everything in it. The stories get a search of their own once they are more than one page of results. */
+/** One area with everything in it, without a search: `library.test.ts` says when an area has outgrown that. */
 export function LearnArea({ view, entries }: LearnAreaProps) {
   const intl = useTranslation();
   const t = (key: string) => intl.formatMessage({ id: `learn-library.${key}` });
   const list =
     view === 'conversations' ? (
       <TalkArcFactory />
-    ) : entries.length > RESULTS_PER_PAGE ? (
-      <LearnFinder entries={entries} />
     ) : (
       <div className={styles.cards}>
         {entries.map((entry) => (
