@@ -658,9 +658,9 @@
       "four-things": {
         "title": "Vier Dinge, die sich ähneln",
         "body": [
-          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein beweist nichts. In Brasilien kann ein Konto bei einer „Digitalbank“ ein Zahlungskonto sein. [bcb-payment]",
+          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein sagt nicht alles. In Brasilien begrenzt eine Regel von 2025, wer sich Bank nennen darf. Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein. [bcb-names,bcb-payment]",
           "Fintech nennt man Unternehmen, die mit Technik Finanzdienste auf neue Weise anbieten. Das Wort beschreibt, wie ein Unternehmen arbeitet, nicht, welche Zulassung es hat. Manche vermitteln Kredite, manche wickeln Zahlungen ab, manche helfen, den Überblick über das eigene Geld zu behalten. [bcb-fintechs]",
-          "Dann gibt es Zahlungskonten und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben keine Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
+          "Dann gibt es Konten bei Zahlungsunternehmen und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben oft keine eigene Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
         ]
       },
       "access": {
@@ -686,7 +686,7 @@
       "fees": {
         "title": "Kostenlos eröffnet, nicht immer kostenlos genutzt",
         "body": [
-          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023] Hier sind zwei erfundene Dienste.",
+          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023,cfpb-fees] Hier sind zwei erfundene Dienste.",
           "Keiner ist für alle besser. Bei vier Abhebungen kostet der zweite weniger. Ohne Abhebung ist es der erste. Andere Gebühren, Steuern und Wechselkurse sind nicht mitgerechnet."
         ]
       },
@@ -753,6 +753,7 @@
     },
     "sources": {
       "ecb-2025": "Europäische Zentralbank: Digitalbanken und ihre Geschäftsmodelle (Mai 2025)",
+      "bcb-names": "Brasilien, Amtsblatt: Regel zu den Namen von Banken und Finanzunternehmen (28. November 2025)",
       "bcb-payment": "Brasilianische Zentralbank: Fragen zu Zahlungskonten",
       "bcb-fintechs": "Brasilianische Zentralbank: was Fintechs sind",
       "bcb-accounts": "Brasilianische Zentralbank: Bankkonten und aufladbare Zahlungskonten",
@@ -763,6 +764,7 @@
       "ec-deposits": "Europäische Kommission: Einlagensicherungssysteme",
       "cfpb-2023": "CFPB, die US-Behörde für Verbraucherfinanzen: Einlagensicherung und Bezahl-Apps (2023)",
       "fdic-2024": "FDIC, die Einlagensicherung der USA: wann die Versicherung beim Kunden ankommt (2024)",
+      "cfpb-fees": "CFPB, die US-Behörde für Verbraucherfinanzen: Gebühren von Prepaidkarten (2024)",
       "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
       "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
     }

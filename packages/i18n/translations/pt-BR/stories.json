@@ -658,9 +658,9 @@
       "four-things": {
         "title": "Quatro coisas que se parecem",
         "body": [
-          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não prova nada. No Brasil, a conta em um “banco digital” pode ser uma conta de pagamento. [bcb-payment]",
+          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não diz tudo. No Brasil, uma regra de 2025 limita quem pode se chamar de banco, mas a conta em um grupo que inclui um banco ainda pode ser uma conta de pagamento. [bcb-names,bcb-payment]",
           "Fintech é o nome dado a empresas que usam tecnologia para oferecer serviços financeiros de novas maneiras. A palavra diz como a empresa trabalha, não que autorização ela tem. Algumas intermedeiam empréstimos, outras cuidam de pagamentos, outras ajudam a organizar o dinheiro. [bcb-fintechs]",
-          "Existem ainda as contas de pagamento e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora esse saldo não seja um depósito bancário. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
+          "Existem ainda as contas em empresas de pagamento e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora muitas vezes esse saldo não seja um depósito bancário seu. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
         ]
       },
       "access": {
@@ -686,7 +686,7 @@
       "fees": {
         "title": "Abrir de graça, nem sempre usar de graça",
         "body": [
-          "Uma conta que não custa nada para abrir ainda pode ter custos no uso: sacar, pedir a segunda via do cartão, enviar dinheiro mais rápido, trocar moeda ou pegar dinheiro emprestado. Alguns serviços são pagos pelas lojas ou cobram por funções extras. [cfpb-2023] Aqui estão dois serviços inventados.",
+          "Uma conta que não custa nada para abrir ainda pode ter custos no uso: sacar, pedir a segunda via do cartão, enviar dinheiro mais rápido, trocar moeda ou pegar dinheiro emprestado. Alguns serviços são pagos pelas lojas ou cobram por funções extras. [cfpb-2023,cfpb-fees] Aqui estão dois serviços inventados.",
           "Nenhum dos dois é melhor para todo mundo. Com quatro saques, o segundo custa menos. Sem saques, o primeiro. Outras tarifas, impostos e câmbio ficaram de fora."
         ]
       },
@@ -753,6 +753,7 @@
     },
     "sources": {
       "ecb-2025": "Banco Central Europeu: bancos digitais e seus modelos de negócio (maio de 2025)",
+      "bcb-names": "Diário Oficial da União: resolução sobre os nomes das instituições financeiras (28 de novembro de 2025)",
       "bcb-payment": "Banco Central do Brasil: perguntas sobre contas de pagamento",
       "bcb-fintechs": "Banco Central do Brasil: o que são fintechs",
       "bcb-accounts": "Banco Central do Brasil: conta bancária e conta de pagamento pré-paga",
@@ -763,6 +764,7 @@
       "ec-deposits": "Comissão Europeia: sistemas de garantia de depósitos",
       "cfpb-2023": "CFPB, a agência de finanças do consumidor dos EUA: seguro de depósitos e aplicativos de pagamento (2023)",
       "fdic-2024": "FDIC, o seguro de depósitos dos EUA: quando o seguro chega ao cliente (2024)",
+      "cfpb-fees": "CFPB, a agência dos EUA para o consumidor financeiro: tarifas de cartões pré-pagos (2024)",
       "ftc-scams": "FTC, a agência de defesa do consumidor dos EUA: golpes com aplicativos de pagamento",
       "ftc-codes": "FTC, a agência de defesa do consumidor dos EUA: códigos de verificação"
     }

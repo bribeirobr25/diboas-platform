@@ -658,9 +658,9 @@
       "four-things": {
         "title": "Four things that look alike",
         "body": [
-          "A bank's app is a door to a bank that already exists. In the strict sense, a digital bank is a bank too: it has a licence and takes deposits, but works online, without a network of branches. At the end of 2024 the European Central Bank counted about 60 banks in the euro area that work only online. Seven of them belonged to traditional banks. [ecb-2025] The name alone proves nothing. In Brazil, an account at a “digital bank” can be a payment account. [bcb-payment]",
+          "A bank's app is a door to a bank that already exists. In the strict sense, a digital bank is a bank too: it has a licence and takes deposits, but works online, without a network of branches. At the end of 2024 the European Central Bank counted about 60 banks in the euro area that work only online. Seven of them belonged to traditional banks. [ecb-2025] The name alone does not tell you everything. In Brazil, a rule from 2025 limits who may call itself a bank, but an account in a group that includes a bank can still be a payment account. [bcb-names,bcb-payment]",
           "Fintech is a word for companies that use technology to offer financial services in new ways. It describes how a company works, not which licence it has. Some arrange loans, some handle payments, some help you to keep track of your money. [bcb-fintechs]",
-          "Then there are payment accounts and digital wallets. You can keep a balance there, receive money and pay, although the balance is not a bank deposit. [bcb-accounts,fca] Other apps hold no money at all. They only start a payment from an account you have elsewhere."
+          "Then there are accounts at payment companies and digital wallets. You can keep a balance there, receive money and pay, although the balance is often not a bank deposit of your own. [bcb-accounts,fca] Other apps hold no money at all. They only start a payment from an account you have elsewhere."
         ]
       },
       "access": {
@@ -686,7 +686,7 @@
       "fees": {
         "title": "Free to open, not always free to use",
         "body": [
-          "An account that costs nothing to open can still cost something to use: getting cash, replacing a card, sending money faster, exchanging currencies or borrowing. Some services are paid by the shops or charge for extra features. [cfpb-2023] Here are two invented services.",
+          "An account that costs nothing to open can still cost something to use: getting cash, replacing a card, sending money faster, exchanging currencies or borrowing. Some services are paid by the shops or charge for extra features. [cfpb-2023,cfpb-fees] Here are two invented services.",
           "Neither is better for everyone. With four withdrawals the second one costs less. With none, the first one does. Other fees, taxes and exchange rates are left out."
         ]
       },
@@ -753,6 +753,7 @@
     },
     "sources": {
       "ecb-2025": "European Central Bank: digital banks and their business models (May 2025)",
+      "bcb-names": "Brazil, official gazette: rule on the names of financial institutions (28 November 2025)",
       "bcb-payment": "Central Bank of Brazil: questions about payment accounts",
       "bcb-fintechs": "Central Bank of Brazil: what fintechs are",
       "bcb-accounts": "Central Bank of Brazil: bank accounts and prepaid payment accounts",
@@ -763,6 +764,7 @@
       "ec-deposits": "European Commission: deposit guarantee schemes",
       "cfpb-2023": "CFPB, the US consumer finance agency: deposit insurance and payment apps (2023)",
       "fdic-2024": "FDIC, the US deposit insurer: when insurance passes through to the customer (2024)",
+      "cfpb-fees": "CFPB, the US consumer finance agency: fees of prepaid cards (2024)",
       "ftc-scams": "FTC, the US consumer protection agency: scams with payment apps",
       "ftc-codes": "FTC, the US consumer protection agency: verification codes"
     }

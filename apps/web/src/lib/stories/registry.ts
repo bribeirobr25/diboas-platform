@@ -449,6 +449,11 @@ export const STORIES = {
         language: 'en',
       },
       {
+        id: 'bcb-names',
+        url: 'https://www.in.gov.br/web/dou/-/resolucao-conjunta-n-17-de-28-de-novembro-de-2025-672011317',
+        language: 'pt',
+      },
+      {
         id: 'bcb-payment',
         url: 'https://www.bcb.gov.br/meubc/faqs/s/contas-de-pagamento',
         language: 'pt',
@@ -496,6 +501,11 @@ export const STORIES = {
       {
         id: 'fdic-2024',
         url: 'https://www.fdic.gov/system/files/2024-05/pass-through.pdf',
+        language: 'en',
+      },
+      {
+        id: 'cfpb-fees',
+        url: 'https://www.consumerfinance.gov/ask-cfpb/what-types-of-fees-do-prepaid-cards-typically-charge-en-2053/',
         language: 'en',
       },
       {
