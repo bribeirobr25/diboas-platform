@@ -21,6 +21,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -54,6 +55,11 @@
   flex-direction: column;
   gap: var(--spacing-md);
   margin-top: var(--spacing-md);
+}
+
+/* The calculator is about a screen high: what stands below it moves away at the click, not under a finger later. */
+.loading {
+  min-height: 100vh;
 }
 
 .lead,

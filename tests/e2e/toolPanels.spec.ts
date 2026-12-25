@@ -250,14 +250,67 @@ test('should give a sliding hand whole amounts', async ({ page }) => {
   await expect(amount(page)).toHaveValue('6');
 });
 
+/** Before the scripts run, and without them, the same words are a link: nothing on the page is dead. */
+const link = (page: Page) => page.locator('main a[class*="toggle"]');
+
+test('should lead to the tool page while the scripts are still on their way', async ({ page }) => {
+  await page.route('**/_next/static/**/*.js*', () => {});
+  await page.goto('/en/learn/ten-percent', { waitUntil: 'commit' });
+  await expect(link(page)).toHaveText('Try: Compound Interest');
+  await expect(toggle(page)).toHaveCount(0);
+  await link(page).click({ noWaitAfter: true });
+  await expect(page).toHaveURL(/\/en\/tools\/compound-interest$/, { timeout: 15_000 });
+});
+
+test('should not move the page when the link becomes the button', async ({ page }) => {
+  const size = (locator: ReturnType<typeof link>) => locator.boundingBox();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.route('**/_next/static/**/*.js*', () => {});
+  await page.goto('/de/learn/ten-percent', { waitUntil: 'commit' });
+  await expect(link(page)).toBeVisible();
+  const before = await size(link(page));
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await goTo(page, '/de/learn/ten-percent');
+  await expect(toggle(page)).toBeVisible();
+  const after = await size(toggle(page));
+  expect([after!.width, after!.height]).toEqual([before!.width, before!.height]);
+});
+
+test('should keep a result clear of its name when the text is twice as large', async ({ page }) => {
+  for (const [path, width] of [
+    ['/de/learn/money-objective', 768],
+    ['/de/learn/compound-interest', 320],
+    ['/pt-BR/learn/money-objective', 768],
+    ['/de/tools/compound-interest', 320],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await goTo(page, path);
+    if (path.includes('/learn/')) await open(page);
+    await page.addStyleTag({ content: 'li[data-scenario] * { font-size: 28px !important; }' });
+    await page.addStyleTag({ content: 'li[data-scenario] { font-size: 28px !important; }' });
+    const clear = await page.locator('main li[data-scenario]').evaluateAll((items) =>
+      items.map((item) => {
+        const box = (part: string) => {
+          const range = document.createRange();
+          range.selectNodeContents(item.querySelector(part)!);
+          return range.getBoundingClientRect();
+        };
+        const [name, value] = [box('[class*="legendLabel"]'), box('[class*="legendValue"]')];
+        const beside = name.right <= value.left + 1 || name.bottom <= value.top + 1;
+        return beside && value.right <= innerWidth;
+      })
+    );
+    expect(clear, `${path} ${width}`).toEqual([true, true, true, true]);
+  }
+});
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
   for (const [path, tool] of PLACES)
     test(`should lead from ${path} to the tool page instead of a dead button`, async ({ page }) => {
       await page.goto(`/en${path}`);
-      await expect(toggle(page)).toBeHidden();
-      const link = page.getByRole('link', { name: 'Open the complete tool on the website' });
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('href', `/en${tool}`);
+      await expect(toggle(page)).toHaveCount(0);
+      await expect(link(page)).toBeVisible();
+      await expect(link(page)).toHaveAttribute('href', `/en${tool}`);
     });
 });

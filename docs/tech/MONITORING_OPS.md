@@ -576,15 +576,15 @@ An older newest release is normal when the latest commits did not touch the webs
 
 ### F.6. Calculators on the server-rendered page
 
-Per § E.5. A tool page sends its calculator with the page; a talk or story sends only the button that opens it (docs #415).
+Per § E.5. A tool page sends its calculator with the page; a talk or story sends only a link that becomes the button when the scripts run (docs #415).
 
 ```bash
 # Calculator labels MUST be present in the tool page's initial HTML (server-rendered):
 curl -s https://diboas.com/en/tools/compound-interest | grep -c '<label[^>]*for="[^"]*-amount"'
 # Expect: 1 or more
 
-# The button MUST be present, closed, in the talk:
-curl -s https://diboas.com/en/learn/compound-interest | grep -c 'aria-expanded="false">Try the compound interest example'
+# That link MUST be present in the talk:
+curl -s https://diboas.com/en/learn/compound-interest | grep -c 'href="/en/tools/compound-interest">Try the compound interest example'
 # Expect: 1 or more
 
 # BAILOUT marker MUST NOT be present:

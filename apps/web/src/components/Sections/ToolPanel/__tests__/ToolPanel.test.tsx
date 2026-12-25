@@ -4,6 +4,8 @@
  * @vitest-environment happy-dom
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { load, broken } = vi.hoisted(() => ({ load: vi.fn(), broken: { now: false } }));
@@ -58,13 +60,27 @@ afterEach(() => {
 });
 
 describe('ToolPanel', () => {
-  it('should stay closed, ask for no code, and lead to the tool page without scripts', () => {
-    const { container } = render(<ToolPanel tool="goal-savings" />);
+  it('should be a link to the tool page until the scripts run, with the same words', () => {
+    const html = document.createElement('div');
+    html.innerHTML = renderToString(<ToolPanel tool="goal-savings" />);
+    expect(html.querySelector('button')).toBeNull();
+    const link = html.querySelector('a')!;
+    expect(link.getAttribute('href')).toBe('/tools/goal-savings');
+    expect(link.textContent).toBe('open.goal-savings');
+    // A reader who already stands on it stays there when it becomes the button.
+    document.body.append(html);
+    link.focus();
+    act(() => void hydrateRoot(html, <ToolPanel tool="goal-savings" />));
+    expect(document.activeElement).toBe(button());
+    expect(html.querySelector('a')).toBeNull();
+    html.remove();
+  });
+
+  it('should stay closed and ask for no code', () => {
+    render(<ToolPanel tool="goal-savings" />);
+    expect(document.activeElement).toBe(document.body);
     expect(button().getAttribute('aria-expanded')).toBe('false');
     expect(button().hasAttribute('aria-controls')).toBe(false);
-    // Hidden by the site's own rule for controls that do nothing without scripts.
-    expect(button().className).toContain('needs-scripts');
-    expect(container.querySelector('noscript')).not.toBeNull();
     expect(screen.queryByRole('region')).toBeNull();
     expect(load).not.toHaveBeenCalled();
   });

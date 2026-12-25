@@ -33,6 +33,18 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
   const regionId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const retryRef = useRef<HTMLButtonElement>(null);
+  // A button is dead until the scripts run, which takes seconds on a slow phone, and for ever without them. Until
+  // then the same words are a link to the tool page.
+  const [isReady, setIsReady] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const linkHadFocus = useRef(false);
+  useEffect(() => {
+    linkHadFocus.current = panelRef.current?.contains(document.activeElement) ?? false;
+    setIsReady(true);
+  }, []);
+  useLayoutEffect(() => {
+    if (isReady && linkHadFocus.current) toggleRef.current?.focus({ preventScroll: true });
+  }, [isReady]);
   const [state, setState] = useState<PanelState>('closed');
   const [Tool, setTool] = useState<ComponentType<PanelToolProps> | null>(null);
   const request = useRef(0);
@@ -130,31 +142,37 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
 
   const isOpen = state !== 'closed';
   const { href } = PANELS[tool];
+  const words = (
+    <>
+      {label}
+      <LucideIcon icon={ChevronDown} size="sm" className={styles.arrow} />
+    </>
+  );
 
   return (
-    <div className={styles.panel}>
-      <button
-        ref={toggleRef}
-        type="button"
-        className={`${styles.toggle} needs-scripts`}
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? regionId : undefined}
-        // The second click of a double click would close what the first one opened.
-        onClick={(event) => (event.detail > 1 ? undefined : toggle())}
-      >
-        {label}
-        <LucideIcon icon={ChevronDown} size="sm" className={styles.arrow} />
-      </button>
-      <noscript>
-        <LocaleLink href={href} className={styles.fullTool} prefetch={false}>
-          {t('fullTool')}
+    <div ref={panelRef} className={styles.panel}>
+      {isReady ? (
+        <button
+          ref={toggleRef}
+          type="button"
+          className={styles.toggle}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? regionId : undefined}
+          // The second click of a double click would close what the first one opened.
+          onClick={(event) => (event.detail > 1 ? undefined : toggle())}
+        >
+          {words}
+        </button>
+      ) : (
+        <LocaleLink href={href} className={styles.toggle} prefetch={false}>
+          {words}
         </LocaleLink>
-      </noscript>
+      )}
 
       {isOpen ? (
         <div id={regionId} role="region" aria-label={label} className={styles.region}>
           <p className={styles.lead}>{t('lead')}</p>
-          <div role="status">
+          <div role="status" className={state === 'loading' ? styles.loading : undefined}>
             {state === 'loading' ? <p className={styles.note}>{t('loading')}</p> : null}
             {state === 'failed' ? <p className={styles.note}>{t('error')}</p> : null}
           </div>
