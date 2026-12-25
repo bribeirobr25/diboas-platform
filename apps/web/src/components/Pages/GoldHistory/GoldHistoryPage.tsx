@@ -26,7 +26,7 @@ import { GoldArchiveDialog, NO_FILTERS, type GoldFilters } from './GoldArchiveDi
 import { GoldRuler } from './GoldRuler';
 import { GoldStage } from './GoldStage';
 import { GoldStoryDialog } from './GoldStoryDialog';
-import { useEdgeFade } from './useEdgeFade';
+import { usePeriodBar } from './usePeriodBar';
 import { useGoldText } from './useGoldText';
 import styles from './GoldHistory.module.css';
 
@@ -79,16 +79,7 @@ export function GoldHistoryPage() {
   const story = stories[index];
   useStoryTitle(overlay === 'story' ? story.title : null);
 
-  // The chosen period stays in sight inside its bar (the page itself never moves).
-  const bar = useRef<HTMLElement>(null);
-  useEdgeFade(bar);
-  useEffect(() => {
-    const el = bar.current;
-    const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (el && active)
-      el.scrollLeft =
-        active.offsetLeft - el.offsetLeft - el.clientWidth / 2 + active.clientWidth / 2;
-  }, [story.period]);
+  const bar = usePeriodBar(story.period);
 
   /** Safari does not focus a clicked button; without focus the shared hook takes the reader to the card's top. */
   function moveFrom(control: HTMLButtonElement, to: number, source: MoveSource) {

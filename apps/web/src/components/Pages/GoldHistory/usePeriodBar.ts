@@ -1,11 +1,20 @@
 'use client';
 /**
- * Marks which edges of a sideways-scrolling bar hide something, so that the style can fade them: whole names inside a
- * closed frame look like all there is. Written on the element, not in state: scrolling renders nothing.
+ * The sideways-scrolling bar of periods: it keeps the chosen name in sight (the page itself never moves) and marks which
+ * edges hide something, so that the style can fade them: whole names inside a closed frame look like all there is.
+ * Written on the element, not in state: scrolling renders nothing.
  */
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef } from 'react';
 
-export function useEdgeFade(bar: RefObject<HTMLElement>) {
+export function usePeriodBar(period: string) {
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = bar.current;
+    const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (el && active)
+      el.scrollLeft =
+        active.offsetLeft - el.offsetLeft - el.clientWidth / 2 + active.clientWidth / 2;
+  }, [period]);
   useEffect(() => {
     const el = bar.current;
     if (!el) return;
@@ -26,5 +35,6 @@ export function useEdgeFade(bar: RefObject<HTMLElement>) {
       el.removeEventListener('scroll', mark);
       window.removeEventListener('resize', mark);
     };
-  }, [bar]);
+  }, []);
+  return bar;
 }

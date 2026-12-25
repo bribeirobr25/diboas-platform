@@ -1441,7 +1441,7 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   `focus()` moved the page by 162 px. It showed only when the focus had really moved into the dialog, so a test that
   closes at once passes by luck.
 - **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
-  the full name. `useEdgeFade.ts` marks the side on which the period bar hides more.
+  the full name. `usePeriodBar.ts` marks the side on which the period bar hides more.
 - **Colours are tokens** (`--gold-history-*`), not literals. The section's ground is the drawings' own background colour;
   in forced colours the large year is left out, or it would show through the drawing.
 - **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
