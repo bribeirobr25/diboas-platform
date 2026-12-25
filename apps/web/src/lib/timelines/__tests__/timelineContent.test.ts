@@ -13,6 +13,7 @@ import { goldTimeline } from '@/lib/gold-history/data';
 import * as payment from '@/lib/payment-history/__tests__/approved';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { catalogue, FIELDS, pictureFile, strings, WEB } from './catalogue';
+import { ADVICE } from './textRules';
 
 const TIMELINES = [
   { namespace: 'gold-history', timeline: goldTimeline, ...gold },
@@ -35,16 +36,6 @@ const CENTURIES = [
   'brazil-minas-gold.imageAlt',
   'brazil-minas-gold.place',
 ];
-/** Advice and price promises in the four languages. Denials ("did not guarantee", "no predictions") pass. */
-const ADVICE = new RegExp(
-  [
-    'safe (choice|investment|haven)|guaranteed (return|profit|gain|growth)|(price|value) will (rise|increase|grow|go up)|you should (buy|sell|invest)|buy(ing)? gold now|good time to (buy|invest)|risk-free',
-    'retornos? garantidos?|investimento seguro|porto seguro|(preço|valor) vai (subir|aumentar)|você deve(ria)? (comprar|vender|investir)|compre ouro|sem risco',
-    'rentabilidad garantizada|rendimientos? garantizados?|inversión segura|valor refugio|(precio|valor) (subirá|aumentará|va a subir)|deberías (comprar|vender|invertir)|compra oro|sin riesgo',
-    'garantierte[nrs]? (Rendite|Ertr|Gewinn)|sichere (Anlage|Investition|Wahl)|sicherer Hafen|(Preis|Wert) wird (steigen|zunehmen)|du solltest (kaufen|verkaufen|investieren)|kaufe? (jetzt )?Gold|risikofrei',
-  ].join('|'),
-  'i'
-);
 
 it('should know every timeline there is', () => {
   const lib = path.join(WEB, 'src/lib');

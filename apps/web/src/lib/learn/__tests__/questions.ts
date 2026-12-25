@@ -148,6 +148,20 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:payment-history'],
   },
   {
+    en: 'M-PESA',
+    'pt-BR': 'mpesa',
+    es: 'mpesa',
+    de: 'M-PESA',
+    must: ['story:payment-history'],
+  },
+  {
+    en: 'fast transfer',
+    'pt-BR': 'transferência rápida',
+    es: 'transferencia inmediata',
+    de: 'Echtzeitüberweisung',
+    must: ['story:payment-history'],
+  },
+  {
     en: 'mobile money',
     'pt-BR': 'dinheiro pelo celular',
     es: 'dinero móvil',

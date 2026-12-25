@@ -36,7 +36,7 @@
       "whyItMatters": "Stell dir vor, du bezahlst eine Werkstatt, die ihr Konto bei einer anderen Bank hat. Wenn das Geld schneller von Bank zu Bank kommt, wartest du vielleicht kürzer, bis du dein Auto zurückbekommst.",
       "limits": "SPEI war nicht das erste schnelle System: Japan hatte schon seit 1973 eines, das zu den Geschäftszeiten der Banken lief, und Südkorea startete seines 2001. Es lief auch nicht von Anfang an Tag und Nacht. Einige kleinere Zahlungen gingen ab November 2015 rund um die Uhr, und die Banco de México plante, das ab November 2016 auszuweiten. Heute gibt sie an, dass SPEI Tag und Nacht läuft.",
       "imageAlt": "Zeichnung: zwei Bankgebäude, verbunden durch eine Linie mit einer Uhr in der Mitte",
-      "keywords": "Banxico, Banco de México, Überweisung, Pesos, Zengin, Japan, Südkorea"
+      "keywords": "Banxico, Banco de México, Überweisung, Pesos, Zengin, Japan, Südkorea, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "mpesa": {
       "title": "M-PESA: Geld reist per Handy",
@@ -47,7 +47,7 @@
       "whyItMatters": "Jemand arbeitet in der Stadt und unterstützt die Familie, die weit weg in einem Dorf lebt. Ein einfaches Handy und ein Laden in der Nähe können eine lange Reise ersparen, nur um Bargeld zu bringen.",
       "limits": "Das ist mobiles Geld und kein System, in dem Banken Zahlungen untereinander verrechnen. Der Laden braucht Bargeld und elektronisches Guthaben, um Kunden bedienen zu können. Zur Anmeldung brauchte man einen Ausweis, und angemeldete Kunden zahlten eine Gebühr, wenn sie Geld sendeten oder sich auszahlen ließen.",
       "imageAlt": "Zeichnung: ein einfaches Handy neben einem kleinen Laden und Geldscheinen",
-      "keywords": "Safaricom, Vodafone, mobiles Geld, Agent, Bargeld, Afrika, SMS"
+      "keywords": "Safaricom, Vodafone, mobiles Geld, Agent, Bargeld, Afrika, SMS, MPESA, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "fps": {
       "title": "Faster Payments: erst die Menschen, dann die Banken",
@@ -58,7 +58,7 @@
       "whyItMatters": "Freunde teilen sich am Samstag die Rechnung im Restaurant. Wer bezahlt hat, kann das Geld noch am selben Abend haben, obwohl die Banken die Zahlungen erst am Montag verrechnen.",
       "limits": "Dass Geld schnell ankommt und dass die Banken es schon verrechnet haben, sind zwei verschiedene Dinge. Diese Beschreibung stammt von 2024. Sie verspricht nicht, wie das System künftig arbeitet oder wie lange eine einzelne Zahlung dauert.",
       "imageAlt": "Zeichnung: zwei Kontokarten, verbunden durch eine Uhr, darunter ein eigener Stapel Zettel",
-      "keywords": "FPS, Bank of England, Onlinebanking, Telefonbanking, Verrechnung"
+      "keywords": "FPS, Bank of England, Onlinebanking, Telefonbanking, Verrechnung, UK, Großbritannien, England, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "upi": {
       "title": "UPI: verschiedene Apps, eine Zahlungssprache",
@@ -69,7 +69,7 @@
       "whyItMatters": "Ein Kunde und eine Markthändlerin nutzen zwei verschiedene Apps. Wenn beide Apps dieselbe Sprache sprechen, kann der Kunde direkt bezahlen, und niemand muss sich beim Dienst des anderen anmelden.",
       "limits": "Apps, die sich verstehen, erreichen noch nicht alle. Anfangs brauchte man ein Konto bei einer teilnehmenden Bank. Spätere Angebote für einfache Handys öffneten den Zugang weiter, ohne jede Hürde zu beseitigen. Und die Banken hinter UPI verrechnen die Zahlungen erst später, nicht jede einzeln.",
       "imageAlt": "Zeichnung: zwei verschiedene Handybildschirme, verbunden durch ein gemeinsames Netz",
-      "keywords": "NPCI, Unified Payments Interface, QR-Code, App, Zahlungsadresse, Reserve Bank of India, indische Zentralbank"
+      "keywords": "NPCI, Unified Payments Interface, QR-Code, App, Zahlungsadresse, Reserve Bank of India, indische Zentralbank, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "npp": {
       "title": "NPP: im selben Moment bezahlt und verrechnet",
@@ -80,7 +80,7 @@
       "whyItMatters": "Du bezahlst am Sonntagabend eine Elektrikerin. Kommt das Geld sofort an, kann sie es sehen, bevor sie Material für den nächsten Auftrag kauft.",
       "limits": "Der Zugang kam Schritt für Schritt. Am ersten Tag waren nicht alle Institute und Konten angeschlossen. PayID zeigt vorher den Namen des Kontoinhabers. Das hilft gegen Verwechslungen, schließt Fehler und Betrug aber nicht aus.",
       "imageAlt": "Zeichnung: ein Konto und eine Zentralbank, verbunden durch eine durchgehende Schleife",
-      "keywords": "New Payments Platform, PayID, Osko, Reserve Bank of Australia, Fast Settlement Service, australische Zentralbank"
+      "keywords": "New Payments Platform, PayID, Osko, Reserve Bank of Australia, Fast Settlement Service, australische Zentralbank, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "tips": {
       "title": "TIPS: die Arbeit hinter der Zahlung",
@@ -91,7 +91,7 @@
       "whyItMatters": "Jemand in einem Euroland bezahlt nachts einen Nachbarn, der gleich hinter der Grenze wohnt. Wenn beide Banken mitmachen, arbeitet die Technik hinter der Zahlung, auch wenn die Filialen geschlossen sind.",
       "limits": "TIPS ist keine App für Bankkunden und keine neue Art von Geld. Der Start verband nicht auf einen Schlag alle europäischen Banken. Und eine verrechnete Zahlung löst keinen Streit und holt kein Geld zurück, das versehentlich gesendet wurde.",
       "imageAlt": "Zeichnung: zwei Banken, verbunden über einen Punkt in der Mitte, an dem Zahlungen verrechnet werden",
-      "keywords": "EZB, Europäische Zentralbank, TARGET, Euro, SEPA, Echtzeitüberweisung, Instant-Überweisung, Europa"
+      "keywords": "EZB, Europäische Zentralbank, TARGET, Euro, SEPA, Echtzeitüberweisung, Instant-Überweisung, Europa, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "pix": {
       "title": "Pix: ein gemeinsamer Weg zu bezahlen",
@@ -102,7 +102,7 @@
       "whyItMatters": "Du kaufst Obst auf dem Wochenmarkt. Der Verkäufer kann auf seinem eigenen Konto nachsehen, ob das Geld da ist, und muss keinem Bild auf deinem Handy vertrauen. Bezahlen kannst du auch ohne eigenen Pix-Schlüssel.",
       "limits": "Pix ist kein Konto, keine Kryptowährung und kein Versprechen, dass jede Überweisung kostenlos ist. Gebühren hängen von den Regeln und von der Nutzung ab. Man braucht ein passendes Konto und einen Weg, es zu nutzen. Geld, das an die falsche Person ging, kommt nicht von selbst zurück.",
       "imageAlt": "Zeichnung: ein abstraktes Muster aus Quadraten zwischen Marktstand und Handy; es ist kein Code, den man scannen kann",
-      "keywords": "Banco Central do Brasil, Pix-Schlüssel, SPI, QR-Code, Überweisung"
+      "keywords": "Banco Central do Brasil, Pix-Schlüssel, SPI, QR-Code, Überweisung, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "paynow-promptpay": {
       "title": "PayNow trifft PromptPay: über die Grenze",
@@ -113,7 +113,7 @@
       "whyItMatters": "Jemand arbeitet in Singapur und schickt der Mutter in Thailand Geld. Eine vertraute Banking-App und eine Handynummer können einfacher sein als eine klassische Auslandsüberweisung, die oft ein bis zwei Arbeitstage dauerte.",
       "limits": "Es war eine Verbindung zwischen zwei Ländern, für Kunden teilnehmender Banken. Zum Start konnte man bis zu 1.000 Singapur-Dollar oder 25.000 Baht am Tag senden. In Minuten ist nicht dasselbe wie in Sekunden, und der Tausch der Währung kann Geld kosten.",
       "imageAlt": "Zeichnung: zwei getrennte Zahlungsnetze, verbunden durch eine einzige Brücke",
-      "keywords": "MAS, Bank of Thailand, Auslandsüberweisung, Ausland, Wechselkurs, Asien, Baht, Singapur-Dollar"
+      "keywords": "MAS, Bank of Thailand, Auslandsüberweisung, Ausland, Wechselkurs, Asien, Baht, Singapur-Dollar, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     },
     "fednow": {
       "title": "FedNow: ein weiterer Weg für Dollar",
@@ -124,7 +124,7 @@
       "whyItMatters": "Eine kleine Werkstatt wartet darauf, dass ein Kunde seine Rechnung bezahlt, und die eigene Miete wird fällig. Wenn beide Konten den Dienst nutzen können, kann das Geld rechtzeitig da sein, auch an einem Feiertag.",
       "limits": "FedNow ist Technik im Hintergrund. Es gibt keine FedNow-App, und es ist kein digitaler Dollar. Jedes Institut entscheidet, was es anbietet, und wer mitmacht, kann zunächst auch nur Zahlungen empfangen. Der Start hieß nicht, dass nun jedes Gehalt oder jede bezahlte Rechnung sofort ankommt.",
       "imageAlt": "Zeichnung: zwei Bankgebäude und eine Uhr, die halb Tag und halb Nacht zeigt",
-      "keywords": "Federal Reserve, Fed, Kreditgenossenschaft, Fedwire, FedACH, Dollar"
+      "keywords": "Federal Reserve, Fed, Kreditgenossenschaft, Fedwire, FedACH, Dollar, USA, Amerika, Echtzeitzahlung, Echtzeitzahlungen, Sofortüberweisung"
     }
   }
 }

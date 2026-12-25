@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { createSearch } from '@/lib/btc-history/search';
 import { catalogue, pictureFile, strings } from '@/lib/timelines/__tests__/catalogue';
 import { firstOfPeriod } from '@/lib/timelines/define';
 import { paymentTimeline } from '../data';
@@ -208,6 +209,34 @@ const DENIED: Record<string, string> = {
   de: 'kein Versprechen, dass jede Überweisung kostenlos ist',
 };
 
+/** What a reader types in the timeline's own search: the subject, which every story is about, and usual country names. */
+const ASKED: Record<string, { all: string[]; fps: string[]; fednow: string[]; mpesa: string[] }> = {
+  en: {
+    all: ['instant payment', 'instant payments'],
+    fps: ['UK', 'Great Britain', 'England', 'United Kingdom'],
+    fednow: ['USA', 'America', 'United States'],
+    mpesa: ['M-PESA', 'mpesa', 'Kenya'],
+  },
+  'pt-BR': {
+    all: ['pagamento instantâneo', 'pagamentos instantaneos', 'instantâneo'],
+    fps: ['Grã-Bretanha', 'Inglaterra', 'Reino Unido'],
+    fednow: ['EUA', 'Estados Unidos'],
+    mpesa: ['M-PESA', 'mpesa', 'Quênia'],
+  },
+  es: {
+    all: ['pago instantáneo', 'pagos instantaneos', 'instantáneo'],
+    fps: ['Gran Bretaña', 'Inglaterra', 'Reino Unido'],
+    fednow: ['EE. UU.', 'EEUU', 'Estados Unidos'],
+    mpesa: ['M-PESA', 'mpesa', 'Kenia'],
+  },
+  de: {
+    all: ['Echtzeitzahlung', 'Echtzeitzahlungen', 'Sofortüberweisung'],
+    fps: ['UK', 'Großbritannien', 'England', 'Vereinigtes Königreich'],
+    fednow: ['USA', 'Amerika', 'Vereinigte Staaten'],
+    mpesa: ['M-PESA', 'mpesa', 'Kenia'],
+  },
+};
+
 describe('payment timeline', () => {
   it('should hold nine stories in three periods of three', () => {
     expect(paymentTimeline.eventIds).toEqual([
@@ -256,6 +285,24 @@ describe('payment timeline', () => {
         .filter((sentence) => CLAIMS.test(sentence));
       expect(said).toHaveLength(1);
       expect(said[0]).toContain(DENIED[locale]);
+    }
+  );
+
+  it.each(SUPPORTED_LOCALES)(
+    'should be found by its subject and by usual names in %s',
+    (locale) => {
+      const { stories } = catalogue('payment-history', locale);
+      const search = createSearch({ locale });
+      const found = (query: string) =>
+        paymentTimeline.eventIds.filter((id) => {
+          const { title, lead, dateLabel, place, keywords } = stories[id];
+          const text = { id, title, summary: lead, date: dateLabel, topic: '', yearText: '' };
+          return search.matcher(query)(search.searchText({ ...text, sections: [place], keywords }));
+        });
+      const { all, ...names } = ASKED[locale];
+      for (const query of all) expect(found(query), query).toEqual(paymentTimeline.eventIds);
+      for (const [id, queries] of Object.entries(names))
+        for (const query of queries) expect(found(query), query).toContain(id);
     }
   );
 

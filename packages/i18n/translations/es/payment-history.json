@@ -36,7 +36,7 @@
       "whyItMatters": "Imagina pagar a un taller que tiene la cuenta en otro banco. Si el dinero va más rápido de un banco a otro, la espera hasta que te entreguen el coche puede ser más corta.",
       "limits": "El SPEI no fue el primer sistema rápido: Japón tenía uno que funcionaba en horario bancario desde 1973, y Corea del Sur puso en marcha el suyo en 2001. Tampoco funcionaba día y noche desde el principio. Algunos pagos pequeños pudieron hacerse a cualquier hora desde noviembre de 2015, y el Banco de México previó ampliarlo a partir de noviembre de 2016. Hoy indica que el SPEI funciona de día y de noche.",
       "imageAlt": "Dibujo: dos edificios de banco unidos por una línea con un reloj en el centro",
-      "keywords": "Banxico, Banco de México, transferencia bancaria, pesos, Zengin, Japón, Corea del Sur"
+      "keywords": "Banxico, Banco de México, transferencia bancaria, pesos, Zengin, Japón, Corea del Sur, pago instantáneo, pagos instantáneos"
     },
     "mpesa": {
       "title": "M-PESA: el dinero viaja por teléfono",
@@ -47,7 +47,7 @@
       "whyItMatters": "Alguien trabaja en la ciudad y ayuda a su familia, que vive lejos, en un pueblo. Un teléfono básico y un agente cercano pueden ahorrar un viaje largo solo para entregar efectivo.",
       "limits": "Esto es dinero móvil, no un sistema en el que los bancos liquidan entre sí. El agente necesita efectivo y saldo electrónico para atender a la gente. Para registrarse hacía falta un documento de identidad, y los clientes registrados pagaban una comisión por enviar dinero o retirar efectivo.",
       "imageAlt": "Dibujo: un teléfono móvil básico junto a una tienda pequeña y unos billetes",
-      "keywords": "Safaricom, Vodafone, dinero móvil, agente, efectivo, África, SMS"
+      "keywords": "Safaricom, Vodafone, dinero móvil, agente, efectivo, África, SMS, MPESA, pago instantáneo, pagos instantáneos"
     },
     "fps": {
       "title": "Faster Payments: primero las personas, después los bancos",
@@ -58,7 +58,7 @@
       "whyItMatters": "Unos amigos reparten la cuenta de una cena el sábado. Quien pagó puede tener el dinero esa misma noche, aunque los bancos no liquiden hasta el lunes.",
       "limits": "Que el dinero llegue rápido y que los bancos ya hayan liquidado son dos cosas distintas. Esta descripción es de 2024. No promete cómo funcionará el sistema en el futuro ni cuánto tardará cada pago.",
       "imageAlt": "Dibujo: dos tarjetas de cuenta unidas por un reloj y, debajo, un fajo aparte de papeles",
-      "keywords": "FPS, Banco de Inglaterra, banca por internet, banca telefónica, liquidación"
+      "keywords": "FPS, Banco de Inglaterra, banca por internet, banca telefónica, liquidación, UK, Gran Bretaña, Inglaterra, pago instantáneo, pagos instantáneos"
     },
     "upi": {
       "title": "UPI: aplicaciones distintas, un mismo idioma de pago",
@@ -69,7 +69,7 @@
       "whyItMatters": "Un cliente y una vendedora del mercado usan dos aplicaciones distintas. Con un idioma común entre ellas, el cliente paga directamente a la vendedora y nadie tiene que darse de alta en el servicio del otro.",
       "limits": "Que las aplicaciones se entiendan no significa que lleguen a todos. Al principio hacía falta una cuenta en un banco participante. Las opciones posteriores para teléfonos básicos ampliaron el acceso sin eliminar todos los obstáculos. Y los bancos que hay detrás de UPI liquidan entre sí más tarde, no pago a pago.",
       "imageAlt": "Dibujo: dos pantallas de móvil distintas unidas por una misma red",
-      "keywords": "NPCI, Unified Payments Interface, código QR, aplicación, dirección virtual, Banco de la Reserva de la India"
+      "keywords": "NPCI, Unified Payments Interface, código QR, aplicación, dirección virtual, Banco de la Reserva de la India, pago instantáneo, pagos instantáneos"
     },
     "npp": {
       "title": "NPP: pagado y liquidado en el mismo momento",
@@ -80,7 +80,7 @@
       "whyItMatters": "Pagas a un electricista un domingo por la noche. Si el dinero llega al momento, puede verlo antes de comprar material para el siguiente trabajo.",
       "limits": "Los clientes tuvieron acceso poco a poco. No todas las entidades ni todas las cuentas estaban conectadas el primer día. PayID muestra antes el nombre del titular de la cuenta, lo que ayuda a evitar equivocaciones, pero no elimina los errores ni las estafas.",
       "imageAlt": "Dibujo: una cuenta y un banco central unidos por un lazo continuo",
-      "keywords": "New Payments Platform, PayID, Osko, Banco de la Reserva de Australia, Fast Settlement Service"
+      "keywords": "New Payments Platform, PayID, Osko, Banco de la Reserva de Australia, Fast Settlement Service, pago instantáneo, pagos instantáneos"
     },
     "tips": {
       "title": "TIPS: el trabajo detrás del pago",
@@ -91,7 +91,7 @@
       "whyItMatters": "Alguien en un país del euro paga de noche a un vecino que vive justo al otro lado de la frontera. Si los dos bancos participan, lo que hay detrás del pago funciona aunque las oficinas estén cerradas.",
       "limits": "TIPS no es una aplicación para particulares ni un nuevo tipo de dinero. Su lanzamiento no conectó de golpe a todos los bancos europeos. Y un pago liquidado no resuelve una disputa ni devuelve un dinero enviado por error.",
       "imageAlt": "Dibujo: dos bancos unidos por un punto central donde se liquidan los pagos",
-      "keywords": "BCE, Banco Central Europeo, TARGET, euro, SEPA, transferencia inmediata, Europa"
+      "keywords": "BCE, Banco Central Europeo, TARGET, euro, SEPA, transferencia inmediata, Europa, pago instantáneo, pagos instantáneos"
     },
     "pix": {
       "title": "Pix: una misma forma de pagar entre bancos distintos",
@@ -102,7 +102,7 @@
       "whyItMatters": "Compras fruta en un mercado. El vendedor puede mirar su propia cuenta para ver si el dinero está ahí y no tiene que fiarse de una imagen en tu móvil. Se puede pagar sin tener una clave Pix.",
       "limits": "Pix no es una cuenta, no es una criptomoneda y no promete que toda transferencia sea gratis. Las comisiones dependen de las reglas y del uso. Hace falta una cuenta adecuada y un medio para acceder a ella. El dinero enviado a la persona equivocada no vuelve solo.",
       "imageAlt": "Dibujo: un patrón abstracto de cuadrados entre un puesto de mercado y un móvil; no es un código que se pueda escanear",
-      "keywords": "Banco Central do Brasil, clave Pix, SPI, código QR, transferencia"
+      "keywords": "Banco Central do Brasil, clave Pix, SPI, código QR, transferencia, pago instantáneo, pagos instantáneos"
     },
     "paynow-promptpay": {
       "title": "PayNow se conecta con PromptPay: al otro lado de la frontera",
@@ -113,7 +113,7 @@
       "whyItMatters": "Alguien trabaja en Singapur y envía dinero a su madre en Tailandia. Una aplicación bancaria conocida y un número de móvil pueden ser más sencillos que una remesa tradicional, que solía tardar uno o dos días hábiles.",
       "limits": "Era una conexión entre dos países, para clientes de bancos participantes. En el lanzamiento, cada cliente podía enviar hasta 1.000 dólares de Singapur o 25.000 bahts al día. Llegar en minutos no es lo mismo que llegar en segundos, y cambiar de moneda puede costar dinero.",
       "imageAlt": "Dibujo: dos redes de pago separadas, unidas por un solo puente",
-      "keywords": "MAS, Banco de Tailandia, remesa, extranjero, tipo de cambio, Asia, baht, dólar de Singapur"
+      "keywords": "MAS, Banco de Tailandia, remesa, extranjero, tipo de cambio, Asia, baht, dólar de Singapur, pago instantáneo, pagos instantáneos"
     },
     "fednow": {
       "title": "FedNow: otra vía para mover dólares",
@@ -124,7 +124,7 @@
       "whyItMatters": "Un pequeño taller espera que un cliente pague una factura, y le vence el alquiler. Si las dos cuentas pueden usar el servicio, el dinero puede llegar a tiempo, incluso en un día festivo.",
       "limits": "FedNow es infraestructura. No existe una aplicación FedNow y no es un dólar digital. Cada entidad decide qué ofrece, y algunas pueden empezar solo recibiendo pagos. El lanzamiento no significó que todos los sueldos o los pagos de facturas llegaran al momento.",
       "imageAlt": "Dibujo: dos edificios de banco y un reloj mitad día, mitad noche",
-      "keywords": "Reserva Federal, Fed, cooperativa de crédito, Fedwire, FedACH, dólar"
+      "keywords": "Reserva Federal, Fed, cooperativa de crédito, Fedwire, FedACH, dólar, EE. UU., EEUU, USA, pago instantáneo, pagos instantáneos"
     }
   }
 }

@@ -18,6 +18,23 @@ const tokens = readFileSync(
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const TIMELINES: readonly TimelineDefinition[] = [goldTimeline, paymentTimeline];
 const PALETTE = ['accent', 'ground', 'line', 'mark', 'panel'];
+/** By hand: a colour that is merely readable is not yet the approved one. */
+const APPROVED: Record<string, Record<string, string>> = {
+  'gold-history': {
+    'timeline-panel': 'gold-history-forest',
+    'timeline-ground': 'gold-history-ground',
+    'timeline-line': 'gold-history-line',
+    'timeline-accent': 'gold-history-accent',
+    'timeline-mark': 'accent-gold',
+  },
+  'payment-history': {
+    'timeline-panel': 'payment-history-panel',
+    'timeline-ground': 'payment-history-ground',
+    'timeline-line': 'payment-history-line',
+    'timeline-accent': 'payment-history-accent',
+    'timeline-mark': 'payment-history-mark',
+  },
+};
 /** What a palette class sets: `--timeline-ground` to the token it names. */
 const palette = (namespace: string) =>
   new Map(
@@ -54,7 +71,8 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
     ['text-on-ink', 'timeline-panel', 4.5],
     ['text-on-ink', 'timeline-ground', 4.5],
     ['timeline-accent', 'timeline-ground', 4.5],
-    ['editorial-muted', 'surface-paper', 3],
+    // Also the hint in the archive's search field.
+    ['editorial-muted', 'surface-paper', 4.5],
     ['timeline-panel', 'surface-paper', 3],
     ['timeline-line', 'timeline-ground', 3],
     // The current mark on the chronology stands on the panel, inside a ring; as the notes' border on paper it is
@@ -70,6 +88,11 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
 
   it('should set every colour a timeline has, on the page and on its dialogs', () => {
     expect([...own.keys()].sort()).toEqual(PALETTE.map((name) => `timeline-${name}`));
+    expect(Object.fromEntries(own)).toEqual(APPROVED[namespace]);
+    // Once: a second block, for example inside a media query, would change the colours unseen.
+    expect(rules.match(new RegExp(`\\.${namespace}(?![\\w-])`, 'g'))).toHaveLength(1);
+    for (const name of PALETTE)
+      expect(rules.match(new RegExp(`--timeline-${name}:`, 'g'))).toHaveLength(TIMELINES.length);
     const source = (file: string) => readFileSync(path.resolve(__dirname, '..', file), 'utf8');
     expect(source('StoryTimeline.tsx')).toContain('`${styles.root} ${styles[namespace]}`');
     expect(source('TimelineDialog.tsx')).toContain(
