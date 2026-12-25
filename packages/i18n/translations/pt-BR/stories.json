@@ -552,7 +552,7 @@
         "title": "O que há por trás desse dólar?",
         "body": [
           "No modelo mais comum, uma empresa emite os tokens. Ela recebe dólares dos clientes e mantém reservas, por exemplo depósitos em bancos e títulos públicos de curto prazo. O cliente que devolve tokens recebe dólares por eles. Isso se chama resgate. [bis-2025]",
-          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026] Quem não tem acesso direto precisa encontrar um comprador.",
+          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026,boe-2026] Quem não tem acesso direto precisa encontrar um comprador.",
           "A promessa vale tanto quanto as reservas e a empresa que cuida delas. Um relatório sobre as reservas não garante que todos serão pagos. Outras stablecoins se apoiam em outras moedas digitais ou em regras de computador no lugar dessas reservas. A palavra “stablecoin” não diz qual é o tipo nem se ele funciona bem. [bis-2025]"
         ]
       },
@@ -576,7 +576,7 @@
         "title": "O que pode atrapalhar?",
         "body": [
           "A empresa ou um intermediário pode não conseguir pagar. As reservas podem perder valor. Muitas pessoas podem querer seus dólares de volta no mesmo dia. [bis-2025]",
-          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2026]",
+          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2025,bis-2026]",
           "Nada disso desaparece porque o nome fala em “estável”."
         ]
       },
@@ -598,7 +598,7 @@
           "Quem tem os tokens os devolve ou encontra um comprador",
           "O dinheiro é trocado e chega até você: agora dá para gastar"
         ],
-        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token muda de carteira, ninguém recebe dólares por isso."
+        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token só passa de uma carteira para outra, a empresa não paga dólares a ninguém."
       },
       "token-example": {
         "title": "Dois exemplos inventados com 100 tokens",
@@ -634,6 +634,7 @@
     "sources": {
       "bis-2025": "Banco de Compensações Internacionais (BIS): o sistema monetário e financeiro da próxima geração (junho de 2025)",
       "bis-2026": "Banco de Compensações Internacionais (BIS): a confiança no dinheiro e a inovação além das stablecoins (junho de 2026)",
+      "boe-2026": "Banco da Inglaterra: regras finais para stablecoins sistêmicas em libras (18 de dezembro de 2026)",
       "fdic-2026": "FDIC, que garante os depósitos nos Estados Unidos: regra final sobre stablecoins de pagamento (10 de dezembro de 2026)",
       "stripe-2025": "Stripe: anúncio sobre lojas da Shopify (12 de junho de 2025)",
       "shopify-help": "Página de ajuda da Shopify: pagamentos em USDC (lida em dezembro de 2026)",
@@ -658,9 +659,9 @@
       "four-things": {
         "title": "Quatro coisas que se parecem",
         "body": [
-          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não prova nada. No Brasil, a conta em um “banco digital” pode ser uma conta de pagamento. [bcb-payment]",
+          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não diz tudo. No Brasil, uma regra de 2025 limita quem pode se chamar de banco, mas a conta em um grupo que inclui um banco ainda pode ser uma conta de pagamento. [bcb-names,bcb-payment]",
           "Fintech é o nome dado a empresas que usam tecnologia para oferecer serviços financeiros de novas maneiras. A palavra diz como a empresa trabalha, não que autorização ela tem. Algumas intermedeiam empréstimos, outras cuidam de pagamentos, outras ajudam a organizar o dinheiro. [bcb-fintechs]",
-          "Existem ainda as contas de pagamento e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora esse saldo não seja um depósito bancário. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
+          "Existem ainda as contas em empresas de pagamento e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora muitas vezes esse saldo não seja um depósito bancário seu. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
         ]
       },
       "access": {
@@ -686,7 +687,7 @@
       "fees": {
         "title": "Abrir de graça, nem sempre usar de graça",
         "body": [
-          "Uma conta que não custa nada para abrir ainda pode ter custos no uso: sacar, pedir a segunda via do cartão, enviar dinheiro mais rápido, trocar moeda ou pegar dinheiro emprestado. Alguns serviços são pagos pelas lojas ou cobram por funções extras. [cfpb-2023] Aqui estão dois serviços inventados.",
+          "Uma conta que não custa nada para abrir ainda pode ter custos no uso: sacar, pedir a segunda via do cartão, enviar dinheiro mais rápido, trocar moeda ou pegar dinheiro emprestado. Alguns serviços são pagos pelas lojas ou cobram por funções extras. [cfpb-2023,cfpb-fees] Aqui estão dois serviços inventados.",
           "Nenhum dos dois é melhor para todo mundo. Com quatro saques, o segundo custa menos. Sem saques, o primeiro. Outras tarifas, impostos e câmbio ficaram de fora."
         ]
       },
@@ -753,6 +754,7 @@
     },
     "sources": {
       "ecb-2025": "Banco Central Europeu: bancos digitais e seus modelos de negócio (maio de 2025)",
+      "bcb-names": "Diário Oficial da União: resolução sobre os nomes das instituições financeiras (28 de novembro de 2025)",
       "bcb-payment": "Banco Central do Brasil: perguntas sobre contas de pagamento",
       "bcb-fintechs": "Banco Central do Brasil: o que são fintechs",
       "bcb-accounts": "Banco Central do Brasil: conta bancária e conta de pagamento pré-paga",
@@ -763,6 +765,7 @@
       "ec-deposits": "Comissão Europeia: sistemas de garantia de depósitos",
       "cfpb-2023": "CFPB, a agência de finanças do consumidor dos EUA: seguro de depósitos e aplicativos de pagamento (2023)",
       "fdic-2024": "FDIC, o seguro de depósitos dos EUA: quando o seguro chega ao cliente (2024)",
+      "cfpb-fees": "CFPB, a agência dos EUA para o consumidor financeiro: tarifas de cartões pré-pagos (2024)",
       "ftc-scams": "FTC, a agência de defesa do consumidor dos EUA: golpes com aplicativos de pagamento",
       "ftc-codes": "FTC, a agência de defesa do consumidor dos EUA: códigos de verificação"
     }
@@ -793,7 +796,7 @@
       "hungary": {
         "title": "Hungria · Fazer contas em carvão e óleo de cozinha (1945–46)",
         "body": [
-          "Em 1945–46, segundo estimativas, a renda nacional da Hungria era menos da metade da de antes da guerra. Cada vez mais cédulas eram impressas, e o pengő, a moeda da época, perdia valor cada vez mais rápido. No fim, era tão difícil acompanhar os valores das cédulas que os clientes só conseguiam distingui-las pela cor. [hungary-forint]",
+          "Em 1945–46, segundo estimativas, a renda nacional da Hungria era menos da metade do que tinha sido antes da guerra. Cada vez mais cédulas eram impressas, e o pengő, a moeda da época, perdia valor cada vez mais rápido. No fim, era tão difícil acompanhar os valores das cédulas que os clientes só conseguiam distingui-las pela cor. [hungary-forint]",
           "Muito antes disso, as pessoas já procuravam outra medida. Faziam contas em ouro, em moeda estrangeira ou em mercadorias comuns. Por volta do Ano-Novo de 1946, 100 quilos de bom carvão podiam ser trocados por um litro de óleo de cozinha. [hungary-forint] Imagine fazer as compras da semana assim. Você tem carvão e precisa de óleo, então primeiro precisa encontrar alguém que tenha óleo e precise de carvão.",
           "Em 1º de agosto de 1946, chegou uma nova moeda, o forint. Ela era parte de um plano maior. O Estado organizou as suas contas, os preços foram definidos de novo, e mercadorias foram estocadas antes, para que houvesse o que comprar. Os salários foram fixados muito abaixo do nível de antes da guerra. [hungary-forint] Juntas, essas medidas acabaram com o caos. Não devolveram às pessoas o que elas tinham perdido."
         ]
@@ -819,7 +822,7 @@
         "body": [
           "Vamos usar números pequenos e inventados. Uma cesta de compras custa 100 e depois 110. Você continua com 100. O preço subiu 10%, e o seu dinheiro agora paga cerca de 91% da cesta. São cerca de 9% a menos, não 10%. Na vida real, os preços não sobem todos iguais, e o peso disso depende do que você tem e do que precisa.",
           "Mais uma coisa que passa despercebida: quando a inflação cai, os preços em geral continuam subindo, só que mais devagar. Inflação menor não quer dizer preços menores.",
-          "Nada disso diz que uma crise assim está chegando. Mostra por que ajuda olhar além do número e perguntar para que ele é suficiente: uma refeição hoje ou algo planejado para o ano que vem."
+          "Nada disso diz que uma crise assim está chegando. Mostra por que ajuda olhar além do número e perguntar o que ele consegue pagar: uma refeição hoje ou algo planejado para o ano que vem."
         ]
       }
     },
