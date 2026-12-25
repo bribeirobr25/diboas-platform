@@ -8,7 +8,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
-import { firstOfPeriod, goldEventIds, goldEvents, goldPeriods, goldReviewedAt } from '../data';
+import { firstOfPeriod } from '@/lib/timelines/define';
+import { goldEventIds, goldEvents, goldTimeline } from '../data';
 import timeline from '../timeline.json';
 import { APPROVED, APPROVED_TEXTS } from './approved';
 
@@ -16,16 +17,16 @@ const WEB = path.resolve(__dirname, '../../../..');
 const TRANSLATIONS = path.resolve(WEB, '../../packages/i18n/translations');
 type Texts = Record<string, string>;
 interface Catalogue {
-  formats: Texts;
   page: Texts;
-  ui: Texts;
   periods: Texts;
+  periodsShort: Texts;
   topics: Texts;
   glossary: Texts;
   stories: Record<string, Texts>;
 }
 const catalogue = (locale: string): Catalogue =>
   JSON.parse(readFileSync(path.join(TRANSLATIONS, locale, 'gold-history.json'), 'utf8'));
+const { periods: goldPeriods, reviewedAt: goldReviewedAt } = goldTimeline;
 const FIELDS = [
   'title',
   'lead',
@@ -41,8 +42,6 @@ const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Object.values(value as object).flatMap(strings);
 const numbers = (text: string) =>
   (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(',', '.')).sort();
-/** Interface texts that are rightly the same as in English. */
-const SAME_WORD = ['approxYear', 'credit'];
 /** Advice and price promises in the four languages. Denials ("did not guarantee", "no predictions") pass. */
 const ADVICE = new RegExp(
   [
@@ -88,7 +87,7 @@ describe('gold timeline data', () => {
     expect(goldPeriods).toHaveLength(6);
     const runs = goldEvents.filter((e, i) => e.period !== goldEvents[i - 1]?.period);
     expect(runs).toHaveLength(6);
-    expect(firstOfPeriod('today')).toBe(goldEventIds.indexOf('zimbabwe-zig'));
+    expect(firstOfPeriod(goldTimeline, 'today')).toBe(goldEventIds.indexOf('zimbabwe-zig'));
   });
 
   it('should name at least one https source per story and link only to stories that exist', () => {
@@ -138,9 +137,14 @@ describe('gold timeline texts', () => {
       const expected = e.image.kind === 'original' ? [...FIELDS, 'caption'] : FIELDS;
       expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
     }
-    for (const group of ['formats', 'page', 'ui', 'periods', 'topics', 'glossary'] as const)
+    for (const group of ['page', 'periods', 'periodsShort', 'topics', 'glossary'] as const)
       expect(Object.keys(c[group]).sort(), group).toEqual(Object.keys(en[group]).sort());
     expect(Object.keys(c.periods).sort()).toEqual([...goldPeriods].sort());
+    expect(Object.keys(c.periodsShort).sort()).toEqual([...goldPeriods].sort());
+    expect(Object.keys(c.topics).sort()).toEqual([...goldTimeline.topics].sort());
+    expect(Object.keys(c.glossary).sort()).toEqual(
+      [...new Set(goldEvents.flatMap((e) => e.terms))].sort()
+    );
     for (const s of strings(c)) expect(s.trim().length).toBeGreaterThan(0);
   });
 
@@ -171,9 +175,7 @@ describe('gold timeline texts', () => {
       }
       for (const term of Object.keys(en.glossary))
         expect(numbers(c.glossary[term]), term).toEqual(numbers(en.glossary[term]));
-      // Names that are the same word in both languages.
-      const same = Object.entries(c.ui).filter(([k, v]) => v === en.ui[k]);
-      expect(same.map(([k]) => k).filter((k) => !SAME_WORD.includes(k))).toEqual([]);
+      for (const key of Object.keys(en.page)) expect(c.page[key], key).not.toBe(en.page[key]);
       for (const id of goldEventIds)
         expect(c.stories[id].imageAlt, id).not.toBe(en.stories[id].imageAlt);
       expect(Object.values(c.periods).filter((v) => Object.values(en.periods).includes(v))).toEqual(
