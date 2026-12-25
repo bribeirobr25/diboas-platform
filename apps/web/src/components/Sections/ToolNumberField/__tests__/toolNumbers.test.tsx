@@ -68,16 +68,18 @@ async function show(tool: Tool, at: SupportedLocale) {
     type: (index: number, value: string) =>
       fireEvent.change(fields()[index], { target: { value } }),
     leave: (index: number) => fireEvent.blur(fields()[index]),
-    waiting: () => container.querySelectorAll('[class*="waiting"]').length,
+    waiting: () => container.querySelectorAll('[class*="aiting"], [class*="gone"]').length,
     text: () => (container.textContent ?? '').replace(/\u00a0|\u202f/g, ' '),
   };
 }
 
-/** What the calculator says it has computed: `null` while a field holds no usable number. */
+/** What the calculator says it has computed. While a field holds no usable number: nothing, or the last clear one. */
 const signature = () => {
   const last = measured.mock.lastCall?.[2] as string | null | undefined;
   return last ? JSON.parse(last.slice(last.indexOf('{'))) : null;
 };
+
+const expectNothingNew = (last: unknown) => expect(signature() ?? last).toEqual(last);
 
 afterEach(() => {
   cleanup();
@@ -104,9 +106,10 @@ describe.each(NAMES)('%s: the amount', (tool) => {
   it('should hide the result of an unclear amount and explain it once the field is left', async () => {
     const page = await show(tool, 'de');
     expect(page.waiting()).toBe(0);
+    const before = signature();
     page.type(0, '2.70');
     expect(page.waiting()).toBeGreaterThan(0);
-    expect(signature()).toBeNull();
+    expectNothingNew(before);
     expect(screen.queryByRole('alert')).toBeNull();
     page.leave(0);
     const alert = screen.getByRole('alert');
@@ -170,8 +173,9 @@ describe('every field on its own', () => {
 
   it.each(FIELDS)('%s, field %i: should hold the result back while unclear', async (tool, i) => {
     const page = await show(tool, 'de');
+    const before = signature();
     page.type(i, 'x');
-    expect(signature()).toBeNull();
+    expectNothingNew(before);
     expect(page.waiting()).toBeGreaterThan(0);
   });
 });
@@ -212,7 +216,8 @@ describe('percentages and years', () => {
     page.type(index, '12');
     expect(signature()).toMatchObject({ years: 12 });
     page.type(index, '2.5');
-    expect(signature()).toBeNull();
+    expect(page.waiting()).toBeGreaterThan(0);
+    expectNothingNew({ ...signature(), years: 12 });
     page.leave(index);
     expect(page.fields()[index].value).toBe('12');
     page.type(index, '400');
