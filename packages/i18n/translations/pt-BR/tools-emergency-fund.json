@@ -19,7 +19,7 @@
   "output": {
     "withDiboas": "Com o diBoaS",
     "withBank": "Com seu banco",
-    "monthsLabel": "{months, plural, one {# mês} other {# meses}}",
+    "monthsLabel": "{months, plural, =0 {# meses} one {# mês} other {# meses}}",
     "yearsLabel": "{years} anos",
     "saved": "Tempo economizado",
     "targetLabel": "Meta: {amount}",

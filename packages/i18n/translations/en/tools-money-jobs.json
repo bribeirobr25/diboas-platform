@@ -110,7 +110,7 @@
   "plan": {
     "title": "Your plan",
     "cushionFunded": "Your emergency fund is fully funded. All your working money is free for other goals.",
-    "cushionTimeline": "At this month's suggestion, your emergency fund reaches its target in about {months} months.",
+    "cushionTimeline": "At this month's suggestion, your emergency fund reaches its target in about {months, plural, one {# month} other {# months}}.",
     "cushionUnreachable": "At the current numbers the emergency-fund target isn't reachable. Adjust essentials or income to see a path.",
     "projectionsIntro": "What the ideal working amount could become, added monthly, under three scenarios:",
     "scenarioColumn": "Scenario",

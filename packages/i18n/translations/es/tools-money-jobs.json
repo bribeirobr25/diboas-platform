@@ -110,7 +110,7 @@
   "plan": {
     "title": "Tu plan",
     "cushionFunded": "Tu fondo de emergencia está completo. Todo tu dinero que trabaja queda libre para otros objetivos.",
-    "cushionTimeline": "Con la sugerencia de este mes, tu fondo de emergencia llega a su meta en unos {months} meses.",
+    "cushionTimeline": "Con la sugerencia de este mes, tu fondo de emergencia llega a su meta en {months, plural, one {alrededor de # mes} other {unos # meses}}.",
     "cushionUnreachable": "Con los números actuales, la meta del fondo de emergencia no es alcanzable. Ajusta esenciales o ingresos para ver un camino.",
     "projectionsIntro": "En qué podría convertirse la cantidad ideal de trabajo, aportada cada mes, en tres escenarios:",
     "scenarioColumn": "Escenario",

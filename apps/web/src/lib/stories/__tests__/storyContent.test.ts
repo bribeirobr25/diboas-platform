@@ -74,6 +74,18 @@ describe.each(ids)('story %s', (id) => {
     expect(parts).toEqual(approved.texts[locale]);
   });
 
+  // Read at the source: the Bank's page says 15 December, its list of other papers 18 (docs #452).
+  it.runIf(id === 'stablecoins')("should give the day of the Bank of England's rules", () => {
+    const days = {
+      en: '15 December 2026',
+      'pt-BR': '15 de dezembro de 2026',
+      es: '15 de diciembre de 2026',
+      de: '15. Dezember 2026',
+    };
+    for (const locale of SUPPORTED_LOCALES)
+      expect((catalogue(locale)[id].sources as Texts)['boe-2026']).toContain(`(${days[locale]})`);
+  });
+
   it('should tell the same reading time in every language: 200 words a minute, counted in English', () => {
     const { title, subtitle, sections, figures, nextStep } = catalogue('en')[id];
     const words = strings({ title, subtitle, sections, figures, nextStep })

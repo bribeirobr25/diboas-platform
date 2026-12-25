@@ -110,7 +110,7 @@
   "plan": {
     "title": "Dein Plan",
     "cushionFunded": "Dein Notgroschen ist voll. Dein gesamtes arbeitendes Geld ist frei für andere Ziele.",
-    "cushionTimeline": "Mit dem Vorschlag dieses Monats erreicht dein Notgroschen sein Ziel in rund {months} Monaten.",
+    "cushionTimeline": "Mit dem Vorschlag dieses Monats erreicht dein Notgroschen sein Ziel in rund {months, plural, one {# Monat} other {# Monaten}}.",
     "cushionUnreachable": "Mit den aktuellen Zahlen ist das Notgroschen-Ziel nicht erreichbar. Passe Essenzielles oder Einkommen an, um einen Weg zu sehen.",
     "projectionsIntro": "Was der ideale Arbeitsbetrag, monatlich eingezahlt, in drei Szenarien werden könnte:",
     "scenarioColumn": "Szenario",

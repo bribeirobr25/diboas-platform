@@ -28,6 +28,7 @@ vi.mock('@/components/Providers', () => ({ useLocale: () => ({ locale: 'en' }) }
 vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
 vi.mock('@/lib/utils/fetchWithRetry', () => ({ fetchWithRetry: vi.fn() }));
 
+const BRINGS = ['timeline', 'projections', 'nextSteps'] as const;
 const mockFetch = vi.mocked(fetchWithRetry);
 
 function jsonResponse(body: Record<string, unknown>, ok = true): Response {
@@ -47,10 +48,14 @@ describe('MoneyJobsGate', () => {
     window.localStorage.clear();
   });
 
-  it('renders locked: title, 4 bullets, the join notice, an unticked note box, single submit CTA', () => {
-    const { container } = render(<MoneyJobsGate unlocked={false} onUnlocked={vi.fn()} />);
+  it('renders locked: title, the lines it is given, the join notice, an unticked note box, single submit CTA', () => {
+    const { container } = render(
+      <MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={vi.fn()} />
+    );
     expect(screen.getByText('tools-money-jobs.gate.title')).toBeTruthy();
-    expect(screen.getAllByRole('listitem').length).toBe(4);
+    expect(screen.getAllByRole('listitem').map((line) => line.textContent)).toEqual(
+      BRINGS.map((line) => `tools-money-jobs.gate.bullets.${line}`)
+    );
     expect(screen.getByText(/^waitlist\.form\.joinNotice/)).toBeTruthy();
     const checkbox = screen.getByRole('checkbox') as HTMLInputElement;
     expect(checkbox.name).toBe('noteConsent');
@@ -66,7 +71,7 @@ describe('MoneyJobsGate', () => {
       jsonResponse({ position: 1, referralCode: 'R', referralUrl: 'https://diboas.com/?ref=R' })
     );
     const onUnlocked = vi.fn();
-    render(<MoneyJobsGate unlocked={false} onUnlocked={onUnlocked} />);
+    render(<MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={onUnlocked} />);
     fillAndSubmit();
     await waitFor(() => expect(onUnlocked).toHaveBeenCalled());
     const body = JSON.parse((mockFetch.mock.calls[0]?.[1]?.body as string) ?? '{}');
@@ -78,7 +83,7 @@ describe('MoneyJobsGate', () => {
   it('unlocks silently on mount when a waitlist email is already persisted (decision 5)', () => {
     window.localStorage.setItem(POSITION_STORAGE_KEYS.email, 'member@example.com');
     const onUnlocked = vi.fn();
-    render(<MoneyJobsGate unlocked={false} onUnlocked={onUnlocked} />);
+    render(<MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={onUnlocked} />);
     expect(onUnlocked).toHaveBeenCalledWith(null);
     expect(mockFetch).not.toHaveBeenCalled();
   });
@@ -92,7 +97,7 @@ describe('MoneyJobsGate', () => {
       })
     );
     const onUnlocked = vi.fn();
-    render(<MoneyJobsGate unlocked={false} onUnlocked={onUnlocked} />);
+    render(<MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={onUnlocked} />);
     fillAndSubmit('Gate-Test@Example.com');
     await waitFor(() => expect(onUnlocked).toHaveBeenCalled());
     expect(onUnlocked.mock.calls[0]?.[0]).toMatchObject({ position: 1234 });
@@ -116,7 +121,7 @@ describe('MoneyJobsGate', () => {
       )
     );
     const onUnlocked = vi.fn();
-    render(<MoneyJobsGate unlocked={false} onUnlocked={onUnlocked} />);
+    render(<MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={onUnlocked} />);
     fillAndSubmit();
     await waitFor(() => expect(onUnlocked).toHaveBeenCalled());
     expect(onUnlocked.mock.calls[0]?.[0]).toMatchObject({ position: 77 });
@@ -125,7 +130,7 @@ describe('MoneyJobsGate', () => {
   it('generic API error → role=alert error, stays locked, nothing persisted', async () => {
     mockFetch.mockResolvedValueOnce(jsonResponse({ errorCode: 'RATE_LIMITED' }, false));
     const onUnlocked = vi.fn();
-    render(<MoneyJobsGate unlocked={false} onUnlocked={onUnlocked} />);
+    render(<MoneyJobsGate brings={BRINGS} unlocked={false} onUnlocked={onUnlocked} />);
     fillAndSubmit();
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
     // 5.1005: a real `waitlist` message id, which the page loads (never `common.waitingList.*`)
@@ -136,7 +141,9 @@ describe('MoneyJobsGate', () => {
   });
 
   it('unlocked without a fresh signup renders nothing (success line only after signup)', () => {
-    const { container } = render(<MoneyJobsGate unlocked={true} onUnlocked={vi.fn()} />);
+    const { container } = render(
+      <MoneyJobsGate brings={BRINGS} unlocked={true} onUnlocked={vi.fn()} />
+    );
     expect(container.textContent).toBe('');
   });
 
