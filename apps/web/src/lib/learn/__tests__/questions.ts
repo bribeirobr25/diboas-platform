@@ -317,11 +317,53 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:phone-banking'],
   },
   {
+    en: 'is my money safe in a bank app',
+    'pt-BR': 'meu dinheiro está seguro no aplicativo do banco',
+    es: 'está seguro mi dinero en la aplicación del banco',
+    de: 'ist mein Geld in der Banking-App sicher',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'difference between bank and fintech',
+    'pt-BR': 'diferença entre banco e fintech',
+    es: 'diferencia entre banco y fintech',
+    de: 'Unterschied zwischen Bank und Fintech',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'digital wallet',
+    'pt-BR': 'carteira digital',
+    es: 'billetera digital',
+    de: 'Direktbank',
+    must: ['story:phone-banking'],
+  },
+  {
     en: 'talks',
     'pt-BR': 'bate-papos',
     es: 'conversaciones',
     de: 'Talk',
     must: ['talk:money-objective', 'talk:putting-it-together'],
+  },
+  {
+    en: 'what is USDT',
+    'pt-BR': 'o que é USDT',
+    es: 'qué es USDT',
+    de: 'was ist USDT',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'can Tether fail',
+    'pt-BR': 'Tether pode quebrar',
+    es: 'puede quebrar Tether',
+    de: 'kann Tether scheitern',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'what happens if a stablecoin fails',
+    'pt-BR': 'o que acontece se uma stablecoin quebrar',
+    es: 'qué pasa si una stablecoin falla',
+    de: 'was passiert, wenn ein Stablecoin scheitert',
+    must: ['story:stablecoins'],
   },
 ];
 

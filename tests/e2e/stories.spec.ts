@@ -182,6 +182,41 @@ test.describe('The way back from a source', () => {
     });
 });
 
+test.describe('A story on paper and in large letters', () => {
+  for (const id of Object.keys(STORIES))
+    test(`should keep every source number in sight with letters twice as large, and no heading alone in print: ${id}`, async ({
+      page,
+    }) => {
+      for (const locale of ['de', 'pt-BR']) {
+        await page.setViewportSize({ width: 320, height: 900 });
+        await page.goto(`/${locale}/learn/${id}`);
+        await settled(page);
+        await page.locator('article').evaluate((article) => {
+          const all = [article, ...article.querySelectorAll<HTMLElement>('*')] as HTMLElement[];
+          const sizes = all.map((el) => parseFloat(getComputedStyle(el).fontSize));
+          all.forEach((el, i) =>
+            el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important')
+          );
+        });
+        const numbers = page.locator('article p a[href^="#"]');
+        expect(await numbers.count(), locale).toBeGreaterThan(0);
+        const right = await numbers.evaluateAll((els) =>
+          Math.max(...els.map((el) => el.getBoundingClientRect().right))
+        );
+        expect(right, locale).toBeLessThanOrEqual(320);
+      }
+      await page.emulateMedia({ media: 'print' });
+      const alone = await page
+        .locator('article :is(h2, h3)')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => getComputedStyle(el).breakAfter !== 'avoid')
+            .map((el) => el.textContent)
+        );
+      expect(alone).toEqual([]);
+    });
+});
+
 test.describe('A gift designed to outlive its giver', () => {
   test('should show the whole print beside the text on a wide screen and after the first section on a phone', async ({
     page,

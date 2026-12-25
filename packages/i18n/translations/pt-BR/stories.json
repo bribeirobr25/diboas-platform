@@ -398,7 +398,7 @@
     "searchTitle": "E se o papel do dólar na economia mundial mudasse?",
     "description": "Entenda o papel do dólar no comércio, nas reservas e nas dívidas, o que de fato mudou, quatro cenários possíveis e o que podem significar para preços e empréstimos.",
     "category": "O dinheiro e o que ele pode comprar",
-    "format": "Cenários hipotéticos · 9 min de leitura",
+    "format": "Cenários hipotéticos · 7 min de leitura",
     "subtitle": "Do preço de uma viagem ao custo de um empréstimo, veja como as moedas internacionais fazem parte do nosso dia a dia e o que poderia acontecer se seus papéis mudassem.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "O que são stablecoins? Como funcionam e os riscos",
     "description": "Um token que busca valer um dólar não é um dólar no banco. Veja o que há por trás dele, quem pode trocá-lo por dinheiro e o que pode dar errado.",
     "category": "Dinheiro digital",
-    "format": "Conversa do dia a dia · 8 min de leitura",
+    "format": "Conversa do dia a dia · 6 min de leitura",
     "subtitle": "Um token que busca valer um dólar não é o mesmo que um dólar no banco. Acompanhe o dinheiro da carteira digital até a cesta de compras.",
     "sections": {
       "opening": {
         "title": "Dinheiro para as compras",
         "body": [
-          "Imagine que sua irmã mora fora do país e quer mandar dinheiro para as compras do mês. Ela ouviu falar de um token digital que deveria valer um dólar americano. Se você receber 100 desses tokens, terá 100 dólares para gastar? Não necessariamente. Vamos ver o que precisa acontecer no meio do caminho."
+          "Imagine que sua irmã mora fora do país e quer mandar dinheiro para as compras do mês. Ela ouviu falar de um token digital que deveria valer um dólar americano. Se 100 desses tokens chegarem à sua carteira, o aplicativo em que você os vê e envia, você terá 100 dólares para gastar? Não necessariamente. Vamos ver o que precisa acontecer no meio do caminho."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "De volta às compras",
         "body": [
-          "Sua carteira, o aplicativo em que você vê e envia seus tokens, mostra 100 deles. O mercadinho da esquina não aceita tokens, então eles precisam virar dinheiro local primeiro. Veja dois exemplos inventados.",
+          "Sua carteira mostra 100 tokens. O mercadinho da esquina não aceita tokens, então eles precisam virar dinheiro local primeiro. Veja dois exemplos inventados.",
           "Entre a carteira e a cesta de compras pode haver uma tarifa da rede, um câmbio um pouco pior do que o do noticiário, uma tarifa de quem troca os tokens e outra para sacar. Em alguns países há um imposto. Pode haver uma verificação de identidade ou uma espera. Quando a rede confirma a transferência, o dinheiro local ainda não chegou.",
           "Sai mais barato do que outras formas de enviar dinheiro? Depende do caminho. O BIS cita uma estimativa de 2024 da Chainalysis, empresa que analisa blockchains: enviar 200 dólares a partir da África Subsaariana custava, em média, menos do que pelos serviços de remessa habituais. [bis-2025] Em 2026, o BIS escreveu que o caminho inteiro, com a troca nas duas pontas, pode custar tanto quanto uma transferência bancária ou mais. [bis-2026] O que conta é quanto chega em uma forma que você consegue gastar, e quando."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "A promessa e o pagamento são duas coisas",
+        "title": "Como um token vira dinheiro para gastar",
         "steps": [
           "A empresa emite os tokens e guarda as reservas",
           "Os tokens vão de uma carteira para outra",
@@ -646,7 +646,7 @@
     "searchTitle": "Banco digital, fintech ou app de pagamento: a diferença",
     "description": "Dois aplicativos podem mostrar o mesmo saldo e ter promessas diferentes. Veja quem guarda o dinheiro, quanto custa e o que acontece se a empresa quebrar.",
     "category": "Bancos",
-    "format": "Conversa do dia a dia · 8 min de leitura",
+    "format": "Conversa do dia a dia · 6 min de leitura",
     "subtitle": "A tela mudou. E o dinheiro por trás dela?",
     "sections": {
       "morning": {
@@ -657,11 +657,11 @@
         ]
       },
       "four-things": {
-        "title": "Quatro coisas que se parecem",
+        "title": "Coisas que se parecem",
         "body": [
-          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não diz tudo. No Brasil, uma regra de 2025 limita quem pode se chamar de banco, mas a conta em um grupo que inclui um banco ainda pode ser uma conta de pagamento. [bcb-names,bcb-payment]",
+          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. O saldo da sua conta ali é um depósito bancário: dinheiro que o banco deve a você. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não diz tudo. No Brasil, uma regra de 2025 limita quem pode se chamar de banco, mas a conta em um grupo que inclui um banco ainda pode ser uma conta de pagamento. [bcb-names,bcb-payment]",
           "Fintech é o nome dado a empresas que usam tecnologia para oferecer serviços financeiros de novas maneiras. A palavra diz como a empresa trabalha, não que autorização ela tem. Algumas intermedeiam empréstimos, outras cuidam de pagamentos, outras ajudam a organizar o dinheiro. [bcb-fintechs]",
-          "Existem ainda as contas em empresas de pagamento e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora muitas vezes esse saldo não seja um depósito bancário seu. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
+          "Existem ainda as contas em empresas de pagamentos e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora muitas vezes esse saldo não seja um depósito bancário seu. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
         ]
       },
       "access": {
@@ -682,7 +682,14 @@
           "Nos Estados Unidos, um aplicativo pode colocar o dinheiro dos clientes em um banco com seguro de depósitos. Nem todo aplicativo faz isso. [cfpb-2023] O seguro só chega até o cliente sob certas condições, que envolvem, por exemplo, quem é o dono do dinheiro e como os registros são feitos. [fdic-2024]",
           "O seguro só ajuda se o banco quebrar, não se quebrar a empresa por trás do aplicativo. [cfpb-2023]",
           "Então tudo depende do país, da empresa, do tipo de conta e das condições. O que dá para pedir depois de um golpe ou de um pagamento errado é outra questão."
-        ]
+        ],
+        "heads": {
+          "1": "Bancos na União Europeia",
+          "2": "Empresas de pagamentos no Reino Unido",
+          "3": "Os dois casos no Brasil",
+          "4": "Aplicativos nos Estados Unidos",
+          "6": "Do que depende"
+        }
       },
       "fees": {
         "title": "Abrir de graça, nem sempre usar de graça",

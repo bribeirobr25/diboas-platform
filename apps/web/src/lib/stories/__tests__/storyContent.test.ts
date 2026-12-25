@@ -74,6 +74,19 @@ describe.each(ids)('story %s', (id) => {
     expect(parts).toEqual(approved.texts[locale]);
   });
 
+  it('should tell the same reading time in every language: 200 words a minute, counted in English', () => {
+    const { title, subtitle, sections, figures, nextStep } = catalogue('en')[id];
+    const words = strings({ title, subtitle, sections, figures, nextStep })
+      .join(' ')
+      .replace(/<[^>]+>|\[[a-z0-9,-]+\]/g, '')
+      .split(/\s+/)
+      .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+    for (const locale of SUPPORTED_LOCALES)
+      expect(String(catalogue(locale)[id].format), locale).toMatch(
+        new RegExp(` · ${Math.round(words / 200)} min\\b`, 'i')
+      );
+  });
+
   it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
     const c = catalogue(locale)[id];
     const blocks: readonly StoryBlock[] = getStory(id).blocks;
@@ -879,6 +892,7 @@ describe('the story of the bank in the phone', () => {
         'has a licence and takes deposits',
         'At the end of 2024 the European Central Bank counted about 60 banks in the euro area',
         'Seven of them belonged to traditional banks',
+        'The balance of your account there is a bank deposit',
         'a rule from 2025 limits who may call itself a bank',
         'can still be a payment account',
       ],
@@ -943,12 +957,13 @@ describe('the story of the bank in the phone', () => {
         'tem autorização e recebe depósitos',
         'No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro',
         'Sete deles pertenciam a bancos tradicionais',
+        'O saldo da sua conta ali é um depósito bancário',
         'uma regra de 2025 limita quem pode se chamar de banco',
         'ainda pode ser uma conta de pagamento',
       ],
       'four-things.body.1': ['não que autorização ela tem'],
       'four-things.body.2': [
-        'contas em empresas de pagamento',
+        'contas em empresas de pagamentos',
         'muitas vezes esse saldo não seja um depósito bancário seu',
       ],
       'access.body.0': [
@@ -1006,12 +1021,13 @@ describe('the story of the bank in the phone', () => {
         'tiene licencia y acepta depósitos',
         'A finales de 2024, el Banco Central Europeo contó unos 60 bancos en la zona del euro',
         'Siete de ellos pertenecían a bancos tradicionales',
+        'El saldo de tu cuenta allí es un depósito bancario',
         'una norma de 2025 limita quién puede llamarse banco',
         'todavía puede ser una cuenta de pago',
       ],
       'four-things.body.1': ['no qué licencia tiene'],
       'four-things.body.2': [
-        'cuentas en empresas de pago',
+        'cuentas en empresas de pagos',
         'muchas veces ese saldo no es un depósito bancario tuyo',
       ],
       'access.body.0': [
@@ -1069,12 +1085,13 @@ describe('the story of the bank in the phone', () => {
         'hat eine Zulassung und nimmt Einlagen an',
         'Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken',
         'Sieben davon gehörten zu traditionellen Banken',
+        'Das Guthaben auf deinem Konto dort ist eine Bankeinlage',
         'begrenzt eine Regel von 2025, wer sich Bank nennen darf',
         'Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein',
       ],
       'four-things.body.1': ['nicht, welche Zulassung es hat'],
       'four-things.body.2': [
-        'Konten bei Zahlungsunternehmen',
+        'Konten bei Zahlungsdiensten',
         'das Guthaben oft keine eigene Bankeinlage ist',
       ],
       'access.body.0': [
@@ -1157,7 +1174,7 @@ describe('the story of the bank in the phone', () => {
     const failing = Object.entries(flat(l)).filter(([key]) =>
       /^stories\.phone-banking\.(sections\.protection|figures\.two-promises)\./.test(key)
     );
-    expect(failing).toHaveLength(8 + 11);
+    expect(failing).toHaveLength(8 + 5 + 11);
     const found = failing.flatMap(
       ([, text]) => text.replace(/\[[^\]]+\]/g, '').match(/\d+/g) ?? []
     );
