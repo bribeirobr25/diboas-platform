@@ -155,19 +155,26 @@ describe('EmergencyFundCalculator: months of expenses', () => {
     expect(page.text()).toContain('Target: $12,000');
   });
 
-  it.each([
-    ['99', '24'],
-    ['0', '1'],
-    ['', '6'],
-  ])('should settle on a possible number when the field is left (%j)', async (typed, settled) => {
+  it.each(['0', '', '4.5'])(
+    'should go back to the last number when the field is left (%j)',
+    async (typed) => {
+      const page = await show('en');
+      page.type('1000', '400');
+      fireEvent.change(page.months, { target: { value: typed } });
+      expect(page.output()!.className).toMatch(/waiting/i);
+      fireEvent.blur(page.months);
+      expect(page.months.value).toBe('6');
+      expect(page.text()).toContain('Target: $6,000');
+      expect(page.output()!.className).not.toMatch(/waiting/i);
+    }
+  );
+
+  it('should show the highest number for a larger one', async () => {
     const page = await show('en');
     page.type('1000', '400');
-    fireEvent.change(page.months, { target: { value: typed } });
-    expect(page.output()!.className).toMatch(/waiting/i);
-    fireEvent.blur(page.months);
-    expect(page.months.value).toBe(settled);
-    expect(page.text()).toContain(`Target: $${settled},000`);
-    expect(page.output()!.className).not.toMatch(/waiting/i);
+    fireEvent.change(page.months, { target: { value: '99' } });
+    expect(page.months.value).toBe('24');
+    expect(page.text()).toContain('Target: $24,000');
   });
 
   it('should not turn with the mouse wheel, as a number field does', async () => {

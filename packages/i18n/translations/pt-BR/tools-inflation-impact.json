@@ -40,6 +40,21 @@
     "uncertaintyMedium": "A inflação no Brasil foi variável nesta janela. A perda real de poder de compra para uma cesta específica pode divergir do IPCA em 1–3 pontos percentuais por ano.",
     "uncertaintyLow": "O regime inflacionário argentino nesta janela é estruturalmente volátil. Estimativas pontuais são ilustrativas; a experiência real pode diferir materialmente."
   },
+  "contextual": {
+    "amountHelp": "O valor que você quiser, por exemplo quanto algo custa hoje",
+    "yearsHelp": "De {min} a {max} anos",
+    "priceLabel": "A mesma compra daqui a {years, plural, one {# ano} other {# anos}}",
+    "priceNote": "Hoje custa {amount}.",
+    "valueLabel": "Esse valor de {amount} daqui a {years, plural, one {# ano} other {# anos}}",
+    "valueNote": "Quanto compraria, a preços de hoje.",
+    "assumptionsTitle": "O que este exemplo supõe",
+    "rateRecent": "Os preços sobem {rate} ao ano: a taxa de 12 meses {place}, até {month}.",
+    "rateAverage": "Os preços sobem {rate} ao ano: a média de 5 anos {place}, até {month}.",
+    "place": "{country, select, en {nos Estados Unidos} es {na Espanha} de {na Alemanha} other {no Brasil}}",
+    "constantNote": "O exemplo usa a mesma taxa todos os anos. Na realidade, os preços podem subir mais ou menos, e um item pode fugir da média.",
+    "rateNote": "É uma hipótese, não uma previsão.",
+    "disclaimer": "Apenas projeção educativa. Não é orientação financeira."
+  },
   "vignette": {
     "subtitle": "Mesmo dinheiro. Outro final. Você escolhe."
   },

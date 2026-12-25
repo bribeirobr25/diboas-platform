@@ -63,6 +63,9 @@
     "optimisticTooltip": "diBoaS Multi-Asset-Strategiebandbreite der letzten 10 Jahre unter Berücksichtigung der Marktbedingungen nach 2014.",
     "tooltipLabel": "Mehr Infos"
   },
+  "inputs": {
+    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
+  },
   "labels": {
     "initialDeposit": "Einmalige Einlage",
     "monthlyContribution": "Monatlicher Beitrag",

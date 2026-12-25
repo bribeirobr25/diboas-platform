@@ -63,6 +63,9 @@
     "optimisticTooltip": "Rango de la estrategia diBoaS multi-activos de los últimos 10 años, reflejando las condiciones del mercado posteriores a 2014.",
     "tooltipLabel": "Más información"
   },
+  "inputs": {
+    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
+  },
   "labels": {
     "initialDeposit": "Depósito inicial",
     "monthlyContribution": "Aportación mensual",

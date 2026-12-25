@@ -36,6 +36,12 @@ import {
 import { derivePoupancaRate } from './formulas/brazilPoupanca';
 import PROTOCOLS_TVL from './data/protocolsTvl.json';
 
+/**
+ * The month the inflation rates below stand for: the 12-month rates end with it, and so do the
+ * 5-year averages. Shown to the reader, so it moves together with `inflationRates` (5.789).
+ */
+export const INFLATION_RATES_MONTH = '2026-04';
+
 export const FALLBACK_MARKET_DATA: MarketDataSnapshot = {
   rates: {
     // Phase C (TOOLS_IMPROVEMENT.md, 2026-05-23): per Decision C1/C2/C3, en/pt-BR
@@ -264,8 +270,9 @@ export const FALLBACK_MARKET_DATA: MarketDataSnapshot = {
   // April 2026 YoY prints — BLS CPI-U 3.8% (en), IBGE IPCA 4.39% (pt-BR),
   // Destatis HICP 2.9% (de), Eurostat HICP 3.5% (es). The Iran-war energy
   // shock in April 2026 elevated all four readings vs pre-shock January
-  // values; `average5y` stays at the prior 5y rolling-mean per Decision F2
-  // (quarterly refresh cadence per Decision X1).
+  // values. `average5y` is the yearly rate over the five years to the same month
+  // (Decision F2; quarterly refresh cadence per Decision X1), checked on
+  // 2026-12-25 against the official indices.
   inflationRates: {
     rates: {
       en: { current: 0.038, average5y: 0.045, cumulativeSince2010: 0.523, average16y: 0.0262 },
@@ -524,7 +531,7 @@ export const FALLBACK_MARKET_DATA_METADATA = {
         last_verified: '2026-05-22',
         source: 'BLS USDL-26-0721 (April 2026 CPI-U, released May 12)',
       },
-      average5y: { last_verified: '2026-Q2', source: 'Quarterly refresh per Decision X1' },
+      average5y: { last_verified: '2026-12-25', source: 'BLS CPI-U, April 2021 to April 2026' },
       cumulativeSince2010: {
         last_verified: '2026-05-16',
         source: 'Phase A research stamp (Hardcoded; annual refresh)',
@@ -536,14 +543,25 @@ export const FALLBACK_MARKET_DATA_METADATA = {
         last_verified: '2026-05-22',
         source: 'IBGE press release May 12, 2026 (April 2026 IPCA)',
       },
+      average5y: { last_verified: '2026-12-25', source: 'IBGE IPCA, April 2021 to April 2026' },
     },
     de: {
       current: {
         last_verified: '2026-05-22',
         source: 'Destatis PE26_161 / Eurostat flash April 2026',
       },
+      average5y: {
+        last_verified: '2026-12-25',
+        source: 'Destatis national CPI, April 2021 to April 2026',
+      },
     },
-    es: { current: { last_verified: '2026-05-22', source: 'INE / Eurostat flash April 2026' } },
+    es: {
+      current: { last_verified: '2026-05-22', source: 'INE / Eurostat flash April 2026' },
+      average5y: {
+        last_verified: '2026-12-25',
+        source: 'INE CPI, April 2021 to April 2026 (4.2%; 4.1% until the next refresh)',
+      },
+    },
   },
   platformFees: {
     last_verified: '2026-04-10',
