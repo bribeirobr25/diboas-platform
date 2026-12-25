@@ -172,8 +172,8 @@ _The investor vertical and its room were removed on 2026-10-30 (founder, registe
   existing redirects/headers rather than replacing them.
 - **Stage 1 is LOG-ONLY and fail-open.** Routes call `classifyRequest()` in
   `lib/security/verifyHuman.ts` (the P3 wrapper; the vendor is never called directly), AFTER the
-  free Upstash rate limit, and never reject on its result. Enforcement (403 on `isBot`, Stage 2) is
-  decided but not built (`5.22`); Deep Analysis (Stage 3) is open; rollback = remove the checks.
+  free Upstash rate limit, and never reject on its result. Enforcement (403 on `isBot`, Stage 2) and
+  Deep Analysis (Stage 3) are not built; their status is register `5.22`; rollback = remove the checks.
 - **The check never holds a signup back (`5.1182`, gate HUMAN-CHECK-1).** BotID waits for its script
   inside `window.fetch`; when the script does not load, every try after the first waits for ever.
   `initBotId` therefore runs only inside `installHumanCheck` (`lib/security/humanCheckFetch.ts`):

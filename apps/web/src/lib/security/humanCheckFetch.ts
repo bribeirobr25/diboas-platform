@@ -8,7 +8,7 @@
  *
  * BotID therefore never holds the real request. It gets a stand-in without a body; the gate under it
  * hands the headers BotID added back to us, and ONE line here sends the real request, with those
- * headers or, after `waitMs` or a failure, without them. A late answer finds nobody waiting, so a
+ * headers or, after `WAIT_MS` or a failure, without them. A late answer finds nobody waiting, so a
  * request can never leave twice.
  *
  * ⚑ If the check ever refuses people (BotID stage 2, register 5.22), a request without the headers
@@ -17,7 +17,7 @@
  */
 
 const STAND_IN = 'x-human-check-stand-in';
-const DEFAULT_WAIT_MS = 3000;
+const WAIT_MS = 3000;
 
 export interface ProtectedRequest {
   path: string;
@@ -42,22 +42,18 @@ function isProtected(input: Input, init: RequestInit | undefined, target: Protec
 }
 
 /**
- * Runs `install` (which wraps `window.fetch`) so that it can delay `target` by at most `waitMs`.
- * When `install` throws or wraps nothing (development), the browser's own `fetch` is put back.
+ * Runs `install` (which wraps `window.fetch`) so that it can delay `target` by at most `WAIT_MS`.
+ * When `install` throws or wraps nothing (development), the `fetch` that was there before is put back.
  */
-export function installHumanCheck(
-  install: () => void,
-  target: ProtectedRequest,
-  waitMs = DEFAULT_WAIT_MS
-): void {
-  const native = window.fetch;
+export function installHumanCheck(install: () => void, target: ProtectedRequest): void {
+  const previousFetch = window.fetch;
   const waiting = new Map<string, (answer: Headers) => void>();
   let lastId = 0;
 
   const gate: Fetch = (input, init) => {
     const headers = headersOf(input, init);
     const id = headers.get(STAND_IN);
-    if (id === null) return native.call(window, input, init);
+    if (id === null) return previousFetch.call(window, input, init);
     headers.delete(STAND_IN);
     waiting.get(id)?.(headers);
     return Promise.resolve(new Response(null, { status: 204 }));
@@ -67,12 +63,12 @@ export function installHumanCheck(
   try {
     install();
   } catch {
-    window.fetch = native;
+    window.fetch = previousFetch;
     return;
   }
   const checked = window.fetch;
   if (checked === gate) {
-    window.fetch = native;
+    window.fetch = previousFetch;
     return;
   }
 
@@ -87,7 +83,7 @@ export function installHumanCheck(
         settle();
       };
       const onAbort = () => finish(() => reject(signal?.reason));
-      const timer = setTimeout(() => finish(() => resolve(null)), waitMs);
+      const timer = setTimeout(() => finish(() => resolve(null)), WAIT_MS);
       if (signal?.aborted) {
         onAbort();
         return;
@@ -108,6 +104,6 @@ export function installHumanCheck(
     const answer = await askCheck(signal);
     const headers = headersOf(input, init);
     answer?.forEach((value, name) => headers.set(name, value));
-    return native.call(window, input, { ...init, headers });
+    return previousFetch.call(window, input, { ...init, headers });
   };
 }

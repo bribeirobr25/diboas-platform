@@ -77,9 +77,16 @@ describe('the defect, in BotID alone', () => {
 describe('installHumanCheck', () => {
   it("should send the request with the check's headers when the script works", async () => {
     installHumanCheck(install, SIGNUP);
-    const response = await window.fetch(SIGNUP.path, POST);
+    const { signal } = new AbortController();
+    const stopListening = vi.spyOn(signal, 'removeEventListener');
+    const response = await window.fetch(SIGNUP.path, { ...POST, signal });
     expect(response.status).toBe(200);
     expect(sent).toHaveBeenCalledTimes(1);
+    // the form can still give up while its request is on the way
+    expect(sent.mock.calls[0]?.[1]?.signal).toBe(signal);
+    // nothing is left behind
+    expect(stopListening).toHaveBeenCalledWith('abort', expect.any(Function));
+    expect(vi.getTimerCount()).toBe(0);
     expect(sent.mock.calls[0]?.[1]?.body).toBe(POST.body);
     expect([...headersSent().keys()].sort()).toEqual([
       'content-type',
@@ -168,6 +175,16 @@ describe('installHumanCheck', () => {
     expect(sent.mock.calls.map((call) => call[1]?.body).sort()).toEqual(['a', 'b']);
   });
 
+  it('should give each of two requests its own check headers', async () => {
+    installHumanCheck(install, SIGNUP);
+    await Promise.all([
+      window.fetch(SIGNUP.path, { ...POST, body: 'a' }),
+      window.fetch(SIGNUP.path, { ...POST, body: 'b' }),
+    ]);
+    expect(sent).toHaveBeenCalledTimes(2);
+    expect([0, 1].map((call) => headersSent(call).has('x-is-human'))).toEqual([true, true]);
+  });
+
   it('should pass an error of the network on and not send again', async () => {
     sent.mockRejectedValue(new TypeError('network'));
     installHumanCheck(install, SIGNUP);
@@ -222,7 +239,7 @@ describe('installHumanCheck', () => {
         throw new Error('init');
       },
     ],
-  ])("should put the browser's own fetch back when the check %s", (_, init) => {
+  ])('should put the fetch that was there before back when the check %s', (_, init) => {
     installHumanCheck(init, SIGNUP);
     expect(window.fetch).toBe(sent);
   });
