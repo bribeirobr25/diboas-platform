@@ -195,6 +195,18 @@
   color: var(--color-error);
 }
 
+.output,
+.outputWaiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Half-typed numbers: the results keep their height, so the page does not jump. */
+.outputWaiting {
+  visibility: hidden;
+}
+
 /* The contextual presentation (docs #415): both results look the same, nothing wins. */
 .contextual {
   display: flex;
