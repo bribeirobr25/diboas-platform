@@ -1188,6 +1188,9 @@ describe('the story of the three hyperinflations', () => {
   /** Who, where, when and with which limit, paragraph by paragraph, by hand. */
   const FACTS: Record<string, Record<string, string[]>> = {
     en: {
+      'germany.title': ['Germany · Paid every day (1923)'],
+      'hungary.title': ['Hungary · Counting in coal and cooking oil (1945–46)'],
+      'zimbabwe.title': ['Zimbabwe · When people left their own money behind (2007–09)'],
       'opening.body.1': [
         'more than 50% in a single month',
         'stays there for at least a year',
@@ -1234,6 +1237,9 @@ describe('the story of the three hyperinflations', () => {
       'basket.body.2': ['None of this says that such a crisis is coming'],
     },
     'pt-BR': {
+      'germany.title': ['Alemanha · Salário pago todos os dias (1923)'],
+      'hungary.title': ['Hungria · Fazer contas em carvão e óleo de cozinha (1945–46)'],
+      'zimbabwe.title': ['Zimbábue · Quando as pessoas abandonaram a própria moeda (2007–09)'],
       'opening.body.1': [
         'mais de 50% em um único mês',
         'fica assim por pelo menos um ano',
@@ -1284,6 +1290,9 @@ describe('the story of the three hyperinflations', () => {
       'basket.body.2': ['Nada disso diz que uma crise assim está chegando'],
     },
     es: {
+      'germany.title': ['Alemania · El sueldo, cada día (1923)'],
+      'hungary.title': ['Hungría · Contar en carbón y aceite de cocina (1945–46)'],
+      'zimbabwe.title': ['Zimbabue · Cuando la gente dejó atrás su propia moneda (2007–09)'],
       'opening.body.1': [
         'más de un 50% en un solo mes',
         'se queda por debajo al menos un año',
@@ -1334,6 +1343,9 @@ describe('the story of the three hyperinflations', () => {
       'basket.body.2': ['Nada de esto dice que venga una crisis así'],
     },
     de: {
+      'germany.title': ['Deutschland · Jeden Tag Lohn (1923)'],
+      'hungary.title': ['Ungarn · Rechnen in Kohle und Speiseöl (1945–46)'],
+      'zimbabwe.title': ['Simbabwe · Als die Menschen ihr eigenes Geld aufgaben (2007–09)'],
       'opening.body.1': [
         'in einem einzigen Monat um mehr als 50%',
         'mindestens ein Jahr dort bleibt',
