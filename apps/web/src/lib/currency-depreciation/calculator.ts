@@ -195,8 +195,9 @@ export interface CurrencyDollarComparison {
 
 /**
  * The same amount in each example, all measured alike: its value in US dollars, written in the local currency at
- * today's exchange rate. In the forward result only the cash figure is measured so; the other two are future local
- * money, which a falling currency makes larger without anybody owning more.
+ * today's exchange rate. Both the tool page and the version inside a story show these (`5.1185`). In the forward result
+ * only the cash figure is measured so; the other two are future local money, which a falling currency makes larger
+ * without anybody owning more.
  */
 export function compareInDollars(
   input: CurrencyDepreciationForwardInput,

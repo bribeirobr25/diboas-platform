@@ -103,9 +103,6 @@ export function CurrencyDepreciationContextual() {
                 : t('output.depSourceForward'),
               shared('compound.rateNote'),
               shared('compound.costNote'),
-              ...(result.depreciation === 0
-                ? []
-                : [t('contextual.differs', { count: cards.length })]),
               shared('compound.disclaimer'),
             ]}
           />
