@@ -154,7 +154,12 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
-  const disclaimer = intl.formatMessage({ id: 'common.disclaimers.educationalProjection' });
+  const disclaimer = intl.formatMessage({
+    id:
+      engine === 'lesson'
+        ? 'learn.redesign.lessonCalculator.disclaimer'
+        : 'common.disclaimers.educationalProjection',
+  });
   const lastUpdatedLabel = intl.formatMessage({
     id:
       engine === 'lesson'

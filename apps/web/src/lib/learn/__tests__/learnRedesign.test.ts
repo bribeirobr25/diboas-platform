@@ -80,10 +80,10 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
   it('should name the conflict of interest and that it is not advice in the shared line', () => {
     const line = at(learn, 'redesign.reading.disclosure');
     const says: Record<string, [RegExp, RegExp]> = {
-      en: [/I run diBoaS/, /not going to tell you what to do/],
-      'pt-BR': [/Eu toco a diBoaS/, /não vou te dizer o que fazer/],
-      es: [/Yo llevo diBoaS/, /No te voy a decir qué hacer/],
-      de: [/Ich stehe hinter diBoaS/, /sage dir nicht, was du tun sollst/],
+      en: [/I run diBoaS/, /educational, not financial advice/],
+      'pt-BR': [/Eu sou responsável pela diBoaS/, /educativo, não uma recomendação financeira/],
+      es: [/Soy responsable de diBoaS/, /educativa, no una recomendación financiera/],
+      de: [/Ich stehe hinter diBoaS/, /dient dem Lernen und ist keine Finanzberatung/],
     };
     for (const pattern of says[locale]) expect(line).toMatch(pattern);
   });
@@ -175,21 +175,26 @@ const LABELS: Record<string, [caption: string, lines: string[], updated: string]
     'Annahmen des Rechners zuletzt aktualisiert:',
   ],
 };
-const LEGAL_LINES: Record<string, [disclosure: string, projection: string]> = {
+/** The founder's yes of 2026-12-25 to the first two; the third is the tool pages' own and did not change. */
+const LEGAL_LINES: Record<string, [disclosure: string, lesson: string, toolPages: string]> = {
   en: [
-    "I run diBoaS, so check the math yourself. I'm not going to tell you what to do.",
+    'I run diBoaS. Check the math yourself; this conversation is educational, not financial advice.',
+    'This calculator is an educational example using assumed constant annual rates. No real money is moved. Real investments can involve risk, costs and taxes, and past results do not guarantee future results. Use only money you can afford to lose for real investments. diBoaS is not a bank and your funds are not insured.',
     'Illustrative figures based on historical compound interest assumptions. Past performance does not guarantee future results. Use only money you can afford to lose. diBoaS is not a bank and your funds are not insured.',
   ],
   'pt-BR': [
-    'Eu toco a diBoaS, então confere a conta você mesmo. Eu não vou te dizer o que fazer.',
+    'Eu sou responsável pela diBoaS. Confira as contas por conta própria; este papo é educativo, não uma recomendação financeira.',
+    'Esta calculadora é um exemplo educativo com taxas anuais constantes hipotéticas. Nenhum dinheiro real é movimentado. Investimentos reais podem envolver riscos, custos e impostos, e resultados passados não garantem resultados futuros. Em investimentos reais, use apenas dinheiro que você pode perder. O diBoaS não é um banco e seus fundos não são segurados.',
     'Valores ilustrativos baseados em premissas históricas de juros compostos. Desempenho passado não garante resultados futuros. Use apenas dinheiro que você pode perder. O diBoaS não é um banco e seus fundos não são segurados.',
   ],
   es: [
-    'Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer.',
+    'Soy responsable de diBoaS. Comprueba las cuentas por tu cuenta; esta conversación es educativa, no una recomendación financiera.',
+    'Esta calculadora es un ejemplo educativo con tipos anuales constantes hipotéticos. No se mueve dinero real. Las inversiones reales pueden implicar riesgos, gastos e impuestos, y los resultados pasados no garantizan resultados futuros. En inversiones reales, usa solo dinero que puedas permitirte perder. diBoaS no es un banco y tus fondos no están asegurados.',
     'Cifras ilustrativas basadas en supuestos históricos de interés compuesto. Rentabilidades pasadas no garantizan resultados futuros. Usa solo dinero que puedas permitirte perder. diBoaS no es un banco y tus fondos no están asegurados.',
   ],
   de: [
-    'Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst.',
+    'Ich stehe hinter diBoaS. Prüfe die Rechnung selbst; dieses Gespräch dient dem Lernen und ist keine Finanzberatung.',
+    'Dieser Rechner ist ein Lernbeispiel mit angenommenen konstanten Jahreszinssätzen. Es wird kein echtes Geld bewegt. Echte Anlagen können Risiken, Kosten und Steuern mit sich bringen. Vergangene Ergebnisse garantieren keine zukünftigen Ergebnisse. Verwende bei echten Anlagen nur Geld, das du verlieren kannst. diBoaS ist keine Bank und deine Gelder sind nicht versichert.',
     'Veranschaulichende Zahlen basierend auf historischen Annahmen zum Zinseszins. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Verwende nur Geld, das du verlieren kannst. diBoaS ist keine Bank und deine Gelder sind nicht versichert.',
   ],
 };
@@ -262,11 +267,12 @@ describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (lo
     ]).toEqual(LABELS[locale]);
   });
 
-  it('should keep the two texts that wait for the founder as Legal approved them', () => {
-    expect(at(read(locale, 'learn'), 'redesign.reading.disclosure')).toBe(LEGAL_LINES[locale][0]);
-    expect(at(read(locale, 'common'), 'disclaimers.educationalProjection')).toBe(
-      LEGAL_LINES[locale][1]
-    );
+  it('should say the legal texts word for word as they were approved', () => {
+    expect([
+      at(read(locale, 'learn'), 'redesign.reading.disclosure'),
+      at(read(locale, 'learn'), 'redesign.lessonCalculator.disclaimer'),
+      at(read(locale, 'common'), 'disclaimers.educationalProjection'),
+    ]).toEqual(LEGAL_LINES[locale]);
   });
 });
 

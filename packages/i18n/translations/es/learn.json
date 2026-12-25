@@ -124,7 +124,7 @@
       "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
       "quizNote": "Las respuestas sirven para aprender, no para evaluar tus finanzas.",
       "explore": "Sigue explorando",
-      "disclosure": "Yo llevo diBoaS, así que comprueba tú las cuentas. No te voy a decir qué hacer.",
+      "disclosure": "Soy responsable de diBoaS. Comprueba las cuentas por tu cuenta; esta conversación es educativa, no una recomendación financiera.",
       "exampleCaption": "Ejemplo con cifras ficticias"
     },
     "sourceLabels": {
@@ -149,7 +149,8 @@
       "outputConservative": "Ejemplo A ({scenarioConservative})",
       "outputHistorical": "Ejemplo B ({scenarioHistorical})",
       "outputOptimistic": "Ejemplo C ({scenarioOptimistic})",
-      "lastUpdatedLabel": "Última actualización de los supuestos de la calculadora:"
+      "lastUpdatedLabel": "Última actualización de los supuestos de la calculadora:",
+      "disclaimer": "Esta calculadora es un ejemplo educativo con tipos anuales constantes hipotéticos. No se mueve dinero real. Las inversiones reales pueden implicar riesgos, gastos e impuestos, y los resultados pasados no garantizan resultados futuros. En inversiones reales, usa solo dinero que puedas permitirte perder. diBoaS no es un banco y tus fondos no están asegurados."
     }
   },
   "stories": {
