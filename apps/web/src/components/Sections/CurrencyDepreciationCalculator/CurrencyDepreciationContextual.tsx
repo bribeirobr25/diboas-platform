@@ -39,6 +39,8 @@ export function CurrencyDepreciationContextual() {
     formatCurrency(value, localeKey, { currency, maximumFractionDigits: 0 });
   const percent = (value: number) => formatPercent(value, localeKey);
 
+  // An emptied field asks for an amount, like Asset History; one being typed does not yet.
+  const isEmpty = currency !== 'USD' && amount.value <= 0 && !amount.isOpen && !amount.isInvalid;
   const result = currency === 'USD' ? null : compareInDollars(input, marketDataService.getSync());
   const cards: ExampleCard[] = result
     ? [
@@ -82,6 +84,9 @@ export function CurrencyDepreciationContextual() {
         currencyHelp={shared('followsChoice')}
       />
       {currency === 'USD' ? <ExampleNote>{t('contextual.usd')}</ExampleNote> : null}
+      <div role="status" className={styles.message}>
+        {isEmpty ? <ExampleNote>{t('contextual.empty')}</ExampleNote> : null}
+      </div>
       {result && !amount.isInvalid ? (
         <div className={amount.isOpen || years.isOpen ? styles.outputWaiting : undefined}>
           <ToolExample

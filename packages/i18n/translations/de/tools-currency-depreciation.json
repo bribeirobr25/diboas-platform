@@ -71,6 +71,7 @@
     "bankNote": "{rate} lokaler Bankzins",
     "dollarLabel": "Beispiel mit angenommener USD-Rendite",
     "dollarNote": "Angenommener Zins: {rate} pro Jahr in US-Dollar, auf Basis der langfristigen Gesamtrendite des S&P 500 (1928–2024). Keine Prognose; der Wert kann fallen, auch unter das Eingezahlte.",
-    "usd": "Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine andere Währung, um die Beispiele zu sehen."
+    "usd": "Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine andere Währung, um die Beispiele zu sehen.",
+    "empty": "Gib einen Betrag ein, um die Beispiele zu sehen."
   }
 }

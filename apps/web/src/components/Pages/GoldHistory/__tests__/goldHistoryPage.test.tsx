@@ -9,9 +9,11 @@ import path from 'node:path';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { analyticsService } from '@/lib/analytics';
 import { goldEvents, goldTimeline } from '@/lib/gold-history/data';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 
+vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
     <a href={href}>{children}</a>
@@ -279,6 +281,43 @@ describe('GoldHistoryPage', () => {
       ).toBe(true);
       cleanup();
     }
+  });
+
+  it('should name the year of its own story beside the calculator, and count nobody who opens it', async () => {
+    const withCalculator = goldEvents.filter((e) => e.tool === 'currency');
+    expect(withCalculator.map((e) => e.id)).toEqual(['bretton-woods', 'gold-window-1971']);
+    for (const [i, year] of ['1944', '1971'].entries()) {
+      open(`#story-${withCalculator[i].id}`);
+      renderPage();
+      const dialog = await screen.findByRole('dialog');
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
+      const region = within(dialog).getByRole('region', { name: 'Try: Currency Depreciation' });
+      expect(region.textContent).toContain(
+        `This tool uses recent data. It does not calculate ${year}.`
+      );
+      cleanup();
+    }
+    expect(analyticsService.track).not.toHaveBeenCalled();
+  });
+
+  it('should close the calculator with its story', async () => {
+    open('#story-bretton-woods');
+    renderPage();
+    const dialog = await screen.findByRole('dialog');
+    const tryIt = () =>
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'Try: Currency Depreciation',
+      });
+    fireEvent.click(tryIt());
+    expect(tryIt().getAttribute('aria-expanded')).toBe('true');
+    // From one story with a calculator straight to the other.
+    fireEvent.click(
+      within(dialog)
+        .getAllByRole('button')
+        .find((b) => b.textContent?.includes(title('gold-window-1971')))!
+    );
+    await screen.findByRole('dialog', { name: title('gold-window-1971') });
+    expect(tryIt().getAttribute('aria-expanded')).toBe('false');
   });
 
   it('should filter the archive by period and label its drawings', () => {

@@ -71,6 +71,7 @@
     "bankNote": "tipo bancario local del {rate}",
     "dollarLabel": "Escenario ilustrativo de rendimiento en USD",
     "dollarNote": "Tipo supuesto: {rate} al año en dólares, basado en la rentabilidad total a largo plazo del S&P 500 (1928–2024). No es una previsión; el valor puede bajar, incluso por debajo de lo aportado.",
-    "usd": "El dólar estadounidense se usa mucho a nivel internacional. Los tipos de cambio pueden variar en ambos sentidos. Elige otra moneda para ver los ejemplos."
+    "usd": "El dólar estadounidense se usa mucho a nivel internacional. Los tipos de cambio pueden variar en ambos sentidos. Elige otra moneda para ver los ejemplos.",
+    "empty": "Escribe un importe para ver los ejemplos."
   }
 }

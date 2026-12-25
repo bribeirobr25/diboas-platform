@@ -478,6 +478,31 @@ test('should bring the reader back to the calculator’s place in the story', as
   await expect(toggle(page)).toBeInViewport();
 });
 
+/** The calculator is closed on the way back and the page shorter: the browser's own memory ends in the footer. */
+for (const path of ['/en/learn/growth-is-not-a-straight-line', '/de/learn/compound-interest'])
+  for (const width of [390, 1280])
+    test(`should bring the reader back to the calculator on ${path} at ${width}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await goTo(page, path);
+      await open(page);
+      const away = panel(page).locator('a[href*="/tools/"]');
+      await away.scrollIntoViewIfNeeded();
+      await away.click();
+      await expect(page).toHaveURL(/\/tools\/[a-z-]+$/);
+      await page.goBack();
+      await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+      const top = async () => Math.round((await toggle(page).boundingBox())!.y);
+      await expect.poll(top).toBeGreaterThan(200);
+      await expect.poll(top).toBeLessThan(340);
+      // It stays there, and the reader can go on from there.
+      await page.waitForTimeout(600);
+      expect(await top()).toBeLessThan(340);
+      await page.mouse.wheel(0, 300);
+      await expect.poll(top).toBeLessThan(40);
+    });
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
   // The stories of a timeline open with scripts only; its page is read by noScripts.spec.ts.

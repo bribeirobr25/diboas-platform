@@ -150,6 +150,11 @@
   gap: var(--spacing-lg);
 }
 
+/* Waits for its words without a gap of its own. */
+.message:empty {
+  position: absolute;
+}
+
 /* Keeps its height, so nothing jumps while somebody types. */
 .outputWaiting {
   visibility: hidden;

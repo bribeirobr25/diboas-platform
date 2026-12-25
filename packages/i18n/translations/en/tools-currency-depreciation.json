@@ -71,6 +71,7 @@
     "bankNote": "{rate} local bank rate",
     "dollarLabel": "Illustrative USD-return scenario",
     "dollarNote": "Assumed rate: {rate} a year in US dollars, based on the long-run total return of the S&P 500 (1928–2024). Not a forecast; the value can fall, including below what was put in.",
-    "usd": "The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples."
+    "usd": "The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples.",
+    "empty": "Enter an amount to see the examples."
   }
 }

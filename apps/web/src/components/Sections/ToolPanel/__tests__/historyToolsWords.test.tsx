@@ -24,7 +24,7 @@ import { CurrencyDepreciationCalculator } from '@/components/Sections/CurrencyDe
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import { ToolPanel } from '..';
-import { AMOUNT_ERROR, EVERYWHERE, NEVER, OPEN, withTexts, words } from './panelSupport';
+import { AMOUNT_ERROR, EVERYWHERE, NEVER, OPEN, SHELTER, withTexts, words } from './panelSupport';
 
 type Tool = 'currency-depreciation' | 'asset-history';
 const TOOLS: Tool[] = ['currency-depreciation', 'asset-history'];
@@ -240,6 +240,21 @@ const ONCE: Record<string, [medium: string, low: string]> = {
   ],
 };
 
+/** Instead of the examples, when the amount is empty. */
+const EMPTY: Record<string, string> = {
+  en: 'Enter an amount to see the examples.',
+  'pt-BR': 'Digite um valor para ver os exemplos.',
+  es: 'Escribe un importe para ver los ejemplos.',
+  de: 'Gib einen Betrag ein, um die Beispiele zu sehen.',
+};
+/** The month the German index starts in, 2010. */
+const JUNE: Record<string, RegExp> = {
+  en: /^DAX.* since June 2010/,
+  'pt-BR': /^DAX.* desde junho 2010/,
+  es: /^DAX.* desde junio 2010/,
+  de: /^DAX.* seit Juni 2010/,
+};
+
 const plain = (text: string | null | undefined) => (text ?? '').replace(/[\u00a0\u202f]/g, ' ');
 const texts: Record<string, Record<string, string>> = {};
 beforeAll(async () => {
@@ -270,6 +285,13 @@ const cards = (root: Element) =>
   [...root.querySelectorAll('[class*="cards"] > *')].map((card) => plain(card.textContent));
 const amount = (root: Element) =>
   root.querySelector<HTMLInputElement>('input[inputmode="decimal"]')!;
+/** How each card is drawn: its elements with their classes and styles, without the words. */
+const looks = (root: Element) =>
+  [...root.querySelectorAll('[class*="cards"] > *')].map((card) =>
+    [card, ...card.querySelectorAll('*')]
+      .map((el) => `${el.tagName}.${el.className}[${el.getAttribute('style') ?? ''}]`)
+      .join()
+  );
 const type = (field: Element, value: string) => fireEvent.change(field, { target: { value } });
 const choose = (root: Element, value: string) => {
   const select = [...root.querySelectorAll('select')].find((el) =>
@@ -295,8 +317,8 @@ describe.each(SUPPORTED_LOCALES)('Currency Depreciation inside a story, in %s', 
     expect(at).toEqual([...at].sort((a, b) => a - b));
     for (const text of EVERYWHERE[l]) expect(said).toContain(text);
     expect(cards(region)).toEqual(expected);
-    const looks = [...region.querySelectorAll('[class*="cards"] > *')].map((c) => c.className);
-    expect(new Set(looks).size).toBe(1);
+    expect(looks(region)).toHaveLength(3);
+    expect(new Set(looks(region)).size).toBe(1);
   });
 
   it('should count its examples, and say only what is true of the chosen currency', async () => {
@@ -337,6 +359,23 @@ describe.each(SUPPORTED_LOCALES)('Currency Depreciation inside a story, in %s', 
     expect(figures(region).map((f) => f.replace(/\D/g, ''))).toEqual(['1310', '2895', '8474']);
   });
 
+  it('should ask for an amount when there is none, and hide what half-typed years would give', async () => {
+    const region = await openPanel(tool, l);
+    type(amount(region), '');
+    fireEvent.blur(amount(region));
+    expect(cards(region)).toEqual([]);
+    const said = within(region).getByText(EMPTY[l]);
+    expect(said.closest('[role="status"]')).not.toBeNull();
+    type(amount(region), '300');
+    expect(cards(region)).toHaveLength(3);
+    expect(within(region).queryByText(EMPTY[l])).toBeNull();
+    const years = region.querySelector('input[inputmode="numeric"]')!;
+    type(years, '');
+    expect(region.querySelector('[class*="cards"]')!.closest('[class*="aiting"]')).not.toBeNull();
+    type(years, '7');
+    expect(region.querySelector('[class*="cards"]')!.closest('[class*="aiting"]')).toBeNull();
+  });
+
   it('should show the cash figure of the tool page, which measures it the same way', async () => {
     const region = await openPanel(tool, l);
     const page = withTexts(l, texts[l], <CurrencyDepreciationCalculator />).container;
@@ -370,6 +409,15 @@ describe.each(SUPPORTED_LOCALES)('Asset History inside a story, in %s', (l) => {
     expect(second).toMatch(today);
     expect(more).toEqual([]);
     for (const note of notes) expect(region.textContent).toContain(note);
+    // A card without a note has one paragraph less; the rest is drawn alike.
+    const drawn = [...region.querySelectorAll('[class*="cards"] > *')].map((card) =>
+      [card, ...card.children].slice(0, 3).map((el) => [el.className, el.getAttribute('style')])
+    );
+    expect(drawn[0]).toHaveLength(3);
+    expect(drawn[1]).toEqual(drawn[0]);
+    choose(region, 'DAX');
+    choose(region, '2010');
+    expect(cards(region)[1]).toMatch(JUNE[l]);
     expect(region.querySelectorAll('svg:not([class*="lucide"]), canvas, figure')).toHaveLength(0);
   });
 
@@ -449,6 +497,7 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
       choose(region, pick);
       for (const text of words(region)) {
         expect(text).not.toMatch(NEVER);
+        expect(text).not.toMatch(SHELTER);
         expect(text).not.toMatch(/\{\w+\}|^tools-[a-z]|\d\s+%/);
       }
     }
@@ -459,11 +508,15 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
   it('should hide the result of a half-typed amount, and explain it once left', async () => {
     const region = await openPanel(tool, l);
     const shown = region.querySelector('[class*="cards"]')!;
+    expect(shown.getAttribute('role')).toBe('status');
     type(amount(region), l === 'en' ? '1,50' : '1.50');
     expect(shown.closest('[class*="aiting"]')).not.toBeNull();
     expect(within(region).queryByRole('alert')).toBeNull();
     fireEvent.blur(amount(region));
     expect(within(region).getByRole('alert').textContent).toBe(AMOUNT_ERROR[l]);
+    // No old result beside an amount nobody can read.
+    const old = region.querySelector('[class*="cards"]');
+    expect(old === null || old.closest('[class*="gone"]') !== null).toBe(true);
     expect(amount(region).getAttribute('aria-describedby')).toBe(
       within(region).getByRole('alert').id
     );
@@ -475,11 +528,15 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
       expect(document.getElementById(el.getAttribute('aria-describedby')!)).not.toBeNull();
   });
 
-  it('should send no event of its own', async () => {
+  it('should send no event of its own, and remember nothing that was typed', async () => {
     vi.mocked(analyticsService.track).mockClear();
+    localStorage.clear();
+    sessionStorage.clear();
     const region = await openPanel(tool, l);
     type(amount(region), '77');
     await new Promise((r) => setTimeout(r, 1200));
     expect(analyticsService.track).not.toHaveBeenCalled();
+    expect([localStorage.length, sessionStorage.length]).toEqual([0, 0]);
+    expect(document.cookie).toBe('');
   });
 });

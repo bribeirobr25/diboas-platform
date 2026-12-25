@@ -71,6 +71,7 @@
     "bankNote": "taxa bancária local de {rate}",
     "dollarLabel": "Cenário ilustrativo de rendimento em USD",
     "dollarNote": "Taxa suposta: {rate} ao ano em dólares, com base no retorno total de longo prazo do S&P 500 (1928–2024). Não é uma previsão; o valor pode cair, inclusive abaixo do que foi aplicado.",
-    "usd": "O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos."
+    "usd": "O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos.",
+    "empty": "Digite um valor para ver os exemplos."
   }
 }

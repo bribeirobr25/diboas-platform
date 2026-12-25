@@ -237,4 +237,49 @@ describe('ToolPanel', () => {
     expect(below).toHaveBeenCalledTimes(1);
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  describe('on the way back from the complete tool', () => {
+    /** The button is found 900 px down; the page is moved so that it stands a third down the window. */
+    const comeBack = async () => {
+      cleanup();
+      const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => undefined);
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ top: 900 } as DOMRect);
+      render(<ToolPanel tool="goal-savings" />);
+      await settle(() => vi.advanceTimersByTime(50));
+      const moves = scrollBy.mock.calls.map(([to]) => to);
+      vi.restoreAllMocks();
+      return moves;
+    };
+    const there = { top: 900 - window.innerHeight / 3, behavior: 'instant' };
+    const leaveFor = (inside?: 'dialog') => {
+      cleanup();
+      history.replaceState({ __NA: true }, '');
+      render(
+        <div role={inside}>
+          <ToolPanel tool="goal-savings" />
+        </div>
+      );
+      fireEvent.click(button());
+      fireEvent.click(screen.getByRole('link', { name: 'fullTool' }));
+    };
+    afterEach(() => history.replaceState(null, ''));
+
+    it('should put the button in sight, once, also after the browser moved the page itself', async () => {
+      leaveFor();
+      expect(history.state).toMatchObject({ __NA: true });
+      expect(await comeBack()).toEqual([there, there]);
+      expect(await comeBack()).toEqual([]);
+    });
+
+    it('should not move a page the reader did not leave there', async () => {
+      leaveFor();
+      history.replaceState({ __NA: true }, '');
+      expect(await comeBack()).toEqual([]);
+    });
+
+    it('should leave a story window alone, which keeps its own place', async () => {
+      leaveFor('dialog');
+      expect(await comeBack()).toEqual([]);
+    });
+  });
 });

@@ -74,6 +74,9 @@ export const EVERYWHERE: Record<string, string[]> = {
 /** Strategy names of the tool pages, promises, advice, pressure, sign-up. "Optimistic" names a hope, "your bank" a judgement. */
 export const NEVER =
   /strateg|estrat[eé]gi|envelope|conservative|conservador|konservativ|optimis|otimis|optimist|your bank|(seu|tu) banco|deine bank|guaranteed|garantid[oa]\b|garantizad|garantiert(?!e)|you should|voc[eê] dever?ia|deber[ií]as|du solltest|e-?mail|sign up|cadastr|reg[ií]strate|anmeld|share|compartilh|compart[ie]|teilen/i;
+/** No asset and no currency is praised as a shelter. */
+export const SHELTER =
+  /protect|proteg|prote[cç]|schütz|schutz|safe|segur[oa]|(?<!un)sicher|haven|refúgio|refugio|hafen/i;
 export const AMOUNT_ERROR: Record<string, string> = {
   en: 'Enter an amount like 1,500 or 1,500.50.',
   'pt-BR': 'Digite um valor como 1.500 ou 1.500,50.',
