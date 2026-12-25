@@ -20,14 +20,20 @@ const code = read(FILE);
 
 type Tools = {
   ids: string[];
-  open: (host: HTMLElement, id: string, locale: string) => Promise<() => void>;
+  open: (
+    host: HTMLElement,
+    id: string,
+    locale: string,
+    onLater?: () => void,
+    country?: string | false
+  ) => Promise<() => void>;
 };
 const tools = () => (globalThis as unknown as { diboasTools: Tools }).diboasTools;
 const LOCALES = ['en', 'pt-BR', 'es', 'de'];
 
-async function show(id: string, locale: string) {
+async function show(id: string, locale: string, country?: string | false) {
   const host = document.body.appendChild(document.createElement('div'));
-  const remove = await tools().open(host, id, locale);
+  const remove = await tools().open(host, id, locale, undefined, country);
   const box = host.shadowRoot!.lastElementChild as HTMLElement;
   const type = async (...values: string[]) => {
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
@@ -58,8 +64,8 @@ describe('the packed calculators', () => {
       `apps/sandbox/public${/src="(\/practice-v20\/app\.\w+\.js)"/.exec(read('apps/sandbox/public/practice-v20/index.html'))![1]}`
     );
     const opened = [...program.matchAll(/tool23\('([\w-]+)'/g)].map((m) => m[1]);
-    expect(opened).toEqual(['emergency-fund']);
-    expect(tools().ids).toEqual(opened);
+    expect([...opened].sort()).toEqual(['emergency-fund', 'inflation-impact']);
+    expect([...tools().ids].sort()).toEqual([...opened].sort());
   });
 
   const STATES = {
@@ -69,6 +75,13 @@ describe('the packed calculators', () => {
       ['900000', '1'],
       ['1500', '0'],
       ['2.70x', '270'],
+    ],
+    'inflation-impact': [
+      ['1500', '1'],
+      ['3000', '3'],
+      ['90000000', '40'],
+      ['0', '5'],
+      ['2.70x', '5'],
     ],
   };
   it.each(LOCALES.flatMap((locale) => Object.keys(STATES).map((id) => [id, locale] as const)))(
@@ -97,6 +110,24 @@ describe('the packed calculators', () => {
     const page = await show('emergency-fund', 'pt-BR');
     await page.type('2.700', '270');
     expect(page.text()).toContain('16.200');
+  });
+
+  it('should begin with the country the page names, or with the one of the language', async () => {
+    const chosen = async (locale: string, country?: string | false) => {
+      const page = await show('inflation-impact', locale, country);
+      return page.box.querySelector('[aria-pressed="true"]')?.textContent;
+    };
+    expect(await chosen('en', 'de')).toBe('Germany (EUR)');
+    // An older page names none; a market without data here gives `undefined`, no choice `false`.
+    for (const none of [undefined, false, 'fr', 'constructor'] as const)
+      expect(await chosen('es', none)).toBe('España (EUR)');
+  });
+
+  it('should say nothing about investing beside a goal', async () => {
+    for (const locale of LOCALES) {
+      const page = await show('inflation-impact', locale);
+      expect(page.text()).not.toMatch(/invest|diBoaS|2010/i);
+    }
   });
 
   it('should refuse what it does not have, so the page can say so', async () => {

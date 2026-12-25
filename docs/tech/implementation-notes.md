@@ -265,7 +265,7 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   that the capability is off when unset, and is enabled by configuration only after its release
   blockers clear. This is the existing registry, not a new mechanism. Increments are units of
   review; milestones are units of release — only a milestone merges.
-- **Practice V20 is what `app.diboas.com` serves (`5.1165`, 2026-12-23; V20.2 since 2026-12-24).** The accepted HTML version is two committed files in
+- **Practice V20 is what `app.diboas.com` serves (`5.1165`, since 2026-12-23).** The accepted HTML version is two committed files in
   `apps/sandbox/public/practice-v20/`: the page and one program file named by the hash of its bytes. The middleware shows the page at
   `/{locale}`, **after** the geofence; earlier addresses lead there with an uncached 307. The React screens stay in the code:
   `PRACTICE_V20=off` in Vercel plus a redeploy brings them back. Rules that must hold:
@@ -280,7 +280,7 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - **Without a comparable result, the specific reason stays in the open**, never inside a closed part.
   - V20 saves only in the browser (`db191:*` and its own database). It does not read or remove the earlier app's data.
     Guard: `apps/sandbox/src/__tests__/practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
-- **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25).** It is the website's own component, never a copy:
+- **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25; the second one, rising prices, for an own goal).** It is the website's own component, never a copy:
   `packages/practice-tools` packs it into `dist/tools.js`, and every sandbox build and dev start copies that file to
   `public/practice-v20/tools.js` (not committed; a missing file stops the build).
   - **Keep `web` in the package's `devDependencies`, and the website's source and texts in its `turbo.json` inputs.** The hosting skips a
@@ -289,8 +289,10 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
     `dev:sandbox`), it is excluded by name.
   - **`apps/sandbox/turbo.json` names the copied file as an output**, or a reused build comes back without it.
   - **`/practice-v20/tools.js` has no hash in its name**, so it is served with `must-revalidate`, never `immutable`. An open tab may load a
-    newer file than its page: `diboasTools.open(host, id, locale, onLater)` keeps its meaning.
+    newer file than its page: `diboasTools.open(host, id, locale, onLater, country)` keeps its meaning, and `country` stays optional.
   - The packing stops on code for logging, statistics, events, page metadata or `next`, and on the monthly market series.
+  - **A merge to the website is a release of Practice.** A text or a component moved on the website must be packed in the same pull
+    request (`TEXTS` in `build.mjs`); a missing text empties the open calculator. The test leaves every field, so that messages count too.
   - The calculator lives in a shadow root and writes nothing: no goal, no plan, no credits, no storage.
   - Opening and closing move the page, so for 0.35 s, and for the later clicks of a multiple click, a click does nothing (`hold23`).
     Without it, a double click on "Close calculator" pressed "Save fund".
@@ -1469,6 +1471,10 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 - **Two fingers and one:** `touch-action: pan-y` alone also forbids pinch zoom, so the stage says `pan-y pinch-zoom`, and
   `[data-zoomed]` gives an enlarged page back to one finger. A synthesized pinch in a test ignores `touch-action`; two
   dispatched touches at least 170 px apart do not.
+- **A sideways swipe is taken from the browser** (`useCarouselDrag`, both timelines, register `5.1181`): a `touchmove`
+  listener that is not passive refuses it once the drag has begun. `touch-action` alone is not enough: Chrome still glides
+  after the swipe and spends the next tap on stopping the glide, so the page gets the touch and no click. React's own
+  `onTouchMove` is passive and cannot do this. Two fingers and an enlarged page stay with the browser.
 - **`scroll-margin-top` on an element with an id is the site's** (`.main-page-wrapper [id]`), whatever its own class says.
   Ask the header where it ends instead of deriving it from a margin.
 - **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
