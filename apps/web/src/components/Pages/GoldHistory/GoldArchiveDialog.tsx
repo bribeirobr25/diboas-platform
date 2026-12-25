@@ -91,6 +91,7 @@ export function GoldArchiveDialog({
         <label>
           <span>{t('gold-history.ui.filterPeriod')}</span>
           <select
+            className="select-base select-outline select-lg"
             value={filters.period}
             onChange={(ev) => onFilter({ ...filters, period: ev.target.value as GoldPeriod | '' })}
           >
@@ -105,6 +106,7 @@ export function GoldArchiveDialog({
         <label>
           <span>{t('gold-history.ui.filterTopic')}</span>
           <select
+            className="select-base select-outline select-lg"
             value={filters.topic}
             onChange={(ev) => onFilter({ ...filters, topic: ev.target.value as GoldTopic | '' })}
           >

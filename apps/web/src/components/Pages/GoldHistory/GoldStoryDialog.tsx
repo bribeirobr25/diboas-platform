@@ -5,6 +5,7 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowRight, ArrowUpRight, Check, Link, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
 import { goldReviewedAt } from '@/lib/gold-history/data';
+import { readState } from '@/lib/btc-history/history';
 import { fragmentFor } from '@/lib/btc-history/navigation';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { GoldDialog } from './GoldDialog';
@@ -20,6 +21,10 @@ const ARTICLES: Record<GoldArticle, { href: string; title: string }> = {
     title: 'learn.stories.monetary-reforms.title',
   },
 };
+
+/** Where the reader followed a link out of a story: its history entry's key and the line. Back returns there. */
+let left: { id: string; key: string | undefined; top: number } | null = null;
+const entryKey = () => readState(history.state)?.key;
 
 interface GoldStoryDialogProps {
   story: GoldStory;
@@ -54,6 +59,12 @@ export function GoldStoryDialog({
     };
   }, []);
 
+  // Back from a page the story led to: on the same line again. Only on the entry it was left from.
+  useEffect(() => {
+    if (left && left.id === shown.current && left.key === entryKey() && scroll.current)
+      scroll.current.scrollTop = left.top;
+  }, []);
+
   // Another story in the open dialog: start at its top, with focus on its title.
   useEffect(() => {
     if (shown.current === story.id) return;
@@ -61,6 +72,10 @@ export function GoldStoryDialog({
     if (scroll.current) scroll.current.scrollTop = 0;
     heading.current?.focus({ preventScroll: true });
   }, [story.id]);
+
+  const keepPlace = () => {
+    left = { id: story.id, key: entryKey(), top: scroll.current?.scrollTop ?? 0 };
+  };
 
   async function copyLink() {
     const { id } = story;
@@ -160,21 +175,29 @@ export function GoldStoryDialog({
                 ))}
                 {article ? (
                   <li>
-                    <LocaleLink href={article.href} prefetch={false}>
+                    <LocaleLink href={article.href} prefetch={false} onClick={keepPlace}>
                       {t(article.title)}
                     </LocaleLink>
                   </li>
                 ) : null}
                 {story.tool === 'currency' ? (
                   <li>
-                    <LocaleLink href={`${ROUTES.TOOLS}/currency-depreciation`} prefetch={false}>
+                    <LocaleLink
+                      href={`${ROUTES.TOOLS}/currency-depreciation`}
+                      prefetch={false}
+                      onClick={keepPlace}
+                    >
                       {t('gold-history.ui.currency')}
                     </LocaleLink>
                   </li>
                 ) : null}
                 {story.tool === 'inflation' ? (
                   <li>
-                    <LocaleLink href={`${ROUTES.TOOLS}/inflation-impact`} prefetch={false}>
+                    <LocaleLink
+                      href={`${ROUTES.TOOLS}/inflation-impact`}
+                      prefetch={false}
+                      onClick={keepPlace}
+                    >
                       {t('gold-history.ui.inflation')}
                     </LocaleLink>
                   </li>

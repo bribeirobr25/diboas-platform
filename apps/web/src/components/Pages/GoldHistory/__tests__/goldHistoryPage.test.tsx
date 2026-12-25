@@ -410,6 +410,9 @@ describe('GoldHistoryPage', () => {
     fireEvent.click(explore);
     const rows = () => document.querySelectorAll('[data-id]');
     expect(rows()).toHaveLength(22);
+    // Safari ignores a height on its own menus; only the site's menu style gives a finger enough. CI has no Safari.
+    for (const menu of screen.getAllByRole('combobox'))
+      expect(menu.className).toBe('select-base select-outline select-lg');
     const box = screen.getByRole('searchbox');
     fireEvent.change(box, { target: { value: 'Mansa Musa' } });
     expect([...rows()].map((r) => r.getAttribute('data-id'))).toEqual(['mali-gold-trade']);

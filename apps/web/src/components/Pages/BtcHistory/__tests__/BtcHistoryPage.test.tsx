@@ -65,6 +65,9 @@ describe('BtcHistoryPage', () => {
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.length).toBeLessThan(events.length);
     expect(document.querySelectorAll('.archive-row h3')).toHaveLength(0);
+    // Safari draws its own menus 25 px high whatever their `min-height`; CI has no Safari.
+    const menus = [...document.querySelectorAll('.archive-filters select')];
+    expect(menus.map((menu) => menu.className)).toEqual(['select-base', 'select-base']);
   });
 
   it('should open the current story and close it again', () => {

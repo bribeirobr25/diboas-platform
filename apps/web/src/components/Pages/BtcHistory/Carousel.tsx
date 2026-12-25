@@ -1,7 +1,9 @@
 'use client';
 /** The stage: the current story and up to two neighbours on each side, draggable, keyboard-reachable. */
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
+import { focusPicture } from './dom';
 import { useCarouselDrag } from './useCarouselDrag';
+import { useZoomedMark } from './useZoomedMark';
 import { TimelineImage } from './TimelineImage';
 import type { BtcText, StoryView } from './useBtcText';
 
@@ -33,12 +35,19 @@ interface CarouselProps {
 }
 
 export function Carousel({ stories, index, text, onStep, onOpen }: CarouselProps) {
+  const stage = useRef<HTMLDivElement>(null);
+  useZoomedMark(stage);
+  function step(to: number) {
+    if (to < 0 || to >= stories.length) return;
+    focusPicture(stories[to].id);
+    onStep(to);
+  }
   const { drag, handlers, consumeDragClick } = useCarouselDrag((direction) =>
-    onStep(index + direction)
+    step(index + direction)
   );
   const current = stories[index];
   return (
-    <div className={`cinema-stage ${drag ? 'is-dragging' : ''}`} {...handlers}>
+    <div ref={stage} className={`cinema-stage ${drag ? 'is-dragging' : ''}`} {...handlers}>
       <span className="cinema-year" aria-hidden="true">
         {current.kind === 'proposal' ? '?' : text.yearLabel(current.year)}
       </span>
@@ -58,6 +67,7 @@ export function Carousel({ stories, index, text, onStep, onOpen }: CarouselProps
             key={story.id}
             className={`cinema-object ${isCurrent ? 'is-current' : ''}`}
             style={style}
+            data-story={story.id}
             tabIndex={isCurrent ? 0 : -1}
             aria-label={
               isCurrent
@@ -67,7 +77,7 @@ export function Carousel({ stories, index, text, onStep, onOpen }: CarouselProps
             onClick={(ev) => {
               if (consumeDragClick(ev.detail)) return;
               if (isCurrent) onOpen();
-              else onStep(i);
+              else step(i);
             }}
           >
             <div className="cinema-object-art">

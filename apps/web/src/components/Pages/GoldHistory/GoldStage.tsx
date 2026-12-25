@@ -1,13 +1,13 @@
 'use client';
 /**
  * The stage: the current story's picture whole, its neighbours beside it, smaller and never over or behind it (a real
- * object must not show through a drawing that says it is not historical). The drag comes from the Bitcoin timeline and
- * is used as it is. It focuses nothing after a swipe, and leaves a dragged mouse's focus on the old picture, so every
- * step here first focuses the picture it goes to, without scrolling: then the page stays where it is (`keepFocusInView`
- * would otherwise go to the timeline's top) and Enter opens the story that is shown.
+ * object must not show through a drawing that says it is not historical). The drag, the focus and the zoom come from the
+ * Bitcoin timeline.
  */
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { focusPicture } from '../BtcHistory/dom';
 import { useCarouselDrag } from '../BtcHistory/useCarouselDrag';
+import { useZoomedMark } from '../BtcHistory/useZoomedMark';
 import { GoldPicture } from './GoldPicture';
 import type { GoldStory, GoldText } from './useGoldText';
 import styles from './GoldHistory.module.css';
@@ -36,23 +36,13 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
   const focused = useRef<Element | null>(null);
   function step(to: number) {
     if (to < 0 || to >= stories.length) return;
-    stage.current
-      ?.querySelector<HTMLElement>(`[data-story="${stories[to].id}"]`)
-      ?.focus({ preventScroll: true });
+    focusPicture(stories[to].id);
     onStep(to);
   }
   const { drag, handlers, consumeDragClick } = useCarouselDrag((d) => step(index + d));
   const story = stories[index];
 
-  // On an enlarged page one finger moves the page, not the story (see `[data-zoomed]`).
-  useEffect(() => {
-    const view = window.visualViewport;
-    if (!view) return;
-    const mark = () => stage.current?.toggleAttribute('data-zoomed', view.scale > 1.01);
-    mark();
-    view.addEventListener('resize', mark);
-    return () => view.removeEventListener('resize', mark);
-  }, []);
+  useZoomedMark(stage);
 
   // Back can take the focused picture off the stage; the focus then goes to the one that is shown.
   useEffect(() => {

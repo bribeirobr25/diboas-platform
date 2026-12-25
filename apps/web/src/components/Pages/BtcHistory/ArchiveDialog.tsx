@@ -194,6 +194,7 @@ export function ArchiveDialog(props: ArchiveDialogProps) {
         <label>
           <span>{t('archive.year')}</span>
           <select
+            className="select-base"
             aria-label={t('archive.yearLabel')}
             value={year}
             onChange={(ev) => setYear(ev.target.value)}
@@ -209,6 +210,7 @@ export function ArchiveDialog(props: ArchiveDialogProps) {
         <label>
           <span>{t('archive.theme')}</span>
           <select
+            className="select-base"
             aria-label={t('archive.themeLabel')}
             value={topic}
             onChange={(ev) => setTopic(ev.target.value)}
