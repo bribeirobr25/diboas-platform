@@ -102,7 +102,9 @@ export async function POST(request: NextRequest): Promise<NextResponse<SignupRes
     // BotID Stage 1 (5.22): LOG-ONLY classification — placed AFTER the rate-limit
     // early-return so rate-limited requests never trigger the (billed) check.
     // Never awaited: the answer does not depend on it (fail-open, unit-proven).
-    runAfterResponse('botid:waitlist-signup', () => classifyRequest('waitlist-signup'));
+    runAfterResponse('botid:waitlist-signup', () =>
+      classifyRequest('waitlist-signup', request.headers)
+    );
 
     const body = await readJsonObject<WaitlistSignupBody>(request);
 
