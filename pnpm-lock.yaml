@@ -18,7 +18,7 @@ overrides:
   body-parser@>=1.20.0 <1.20.9: 1.20.9
   ip-address@<10.7.4: 10.7.6
   tmp: '>=0.2.7'
-  dompurify: 3.5.0
+  dompurify: 3.5.2
   '@opentelemetry/semantic-conventions': 1.40.0
   postcss@<8.5.23: 8.5.23
   brace-expansion@<1.1.21: 1.1.21
@@ -125,8 +125,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/test-support
       '@electric-sql/pglite':
-        specifier: ^0.6.1
-        version: 0.6.1
+        specifier: ^0.6.4
+        version: 0.6.4
       '@formatjs/icu-messageformat-parser':
         specifier: 2.9.4
         version: 2.9.4
@@ -209,11 +209,11 @@ importers:
         specifier: ^1.41.1
         version: 1.41.1
       botid:
-        specifier: ^1.5.13
-        version: 1.5.13(next@16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@25.9.13)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+        specifier: ^1.5.17
+        version: 1.5.17(next@16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@25.9.13)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       dompurify:
-        specifier: 3.5.0
-        version: 3.5.0
+        specifier: 3.5.2
+        version: 3.5.2
       gsap:
         specifier: ^3.15.1
         version: 3.15.1
@@ -246,8 +246,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/test-support
       '@electric-sql/pglite':
-        specifier: ^0.6.1
-        version: 0.6.1
+        specifier: ^0.6.4
+        version: 0.6.4
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
@@ -367,8 +367,8 @@ importers:
         specifier: ^18.0.0
         version: 18.3.1
       resend:
-        specifier: ^6.41.0
-        version: 6.41.0(@react-email/render@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        specifier: ^6.50.1
+        version: 6.50.1(@react-email/render@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
     devDependencies:
       tsup:
         specifier: ^9.0.0
@@ -1124,8 +1124,8 @@ packages:
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
 
-  '@electric-sql/pglite@0.6.1':
-    resolution: {integrity: sha512-vdKk6mgzw8uqouCyPa20eNhPafF1OI5LXTvdWBj2plJhDHT2j5ohDdVdZUClJrWwU5MZZB018z68qZec/JmjRw==}
+  '@electric-sql/pglite@0.6.4':
+    resolution: {integrity: sha512-iRuBmkwJ0/vjJ9YQDJC1kk5s1eZI+hiNE9bvLXF7FaO0nvLyYc31l4sek+oDmBkBYz8rJp/XK6gg3SnTdNs0vQ==}
 
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
@@ -3750,8 +3750,8 @@ packages:
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
 
-  botid@1.5.13:
-    resolution: {integrity: sha512-bd1oGgunQXOXQOctgLm/XuJKji5E8EUJdHYQAHJhJPgFeBo/mLQMeEsokO9nbrjjOZsSoKZfGHRfM/VAux44GA==}
+  botid@1.5.17:
+    resolution: {integrity: sha512-XvSYmBfGeXMTAeExtSjypT+K1pE2WPyqaJ8U4XsuXfhGwt9YT0xbbuvWYO8JUkB8VVyKkhNFzxxXpJfIuYlDKA==}
     peerDependencies:
       next: 16.5.3
       react: ^18.0.0 || ^19.0.0
@@ -4308,8 +4308,8 @@ packages:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
-  dompurify@3.5.0:
-    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -6389,8 +6389,8 @@ packages:
   require-main-filename@2.0.0:
     resolution: {integrity: sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg==}
 
-  resend@6.41.0:
-    resolution: {integrity: sha512-9IjKh49JeICVsb3gd2YstwtBsfLHmWgmNh0uIRPJdT+qyGwyfbF/TiR8ce1w4ucPwh3iEeAUD29zjGr5tdJ0TQ==}
+  resend@6.50.1:
+    resolution: {integrity: sha512-y5wL+8GbC6cMWps9UmUCDunYOW9RP2WD3Zefz/s4aH4CcN4HdybhbF1+QvKOcI0VlIg/edBZpV0/ey5r8XC1XQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -8265,7 +8265,7 @@ snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
 
-  '@electric-sql/pglite@0.6.1': {}
+  '@electric-sql/pglite@0.6.4': {}
 
   '@emnapi/core@1.10.0':
     dependencies:
@@ -9179,7 +9179,7 @@ snapshots:
     dependencies:
       '@posthog/core': 1.69.2
       '@posthog/types': 1.427.2
-      dompurify: 3.5.0
+      dompurify: 3.5.2
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
@@ -10665,7 +10665,7 @@ snapshots:
 
   boolbase@1.0.0: {}
 
-  botid@1.5.13(next@16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@25.9.13)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
+  botid@1.5.17(next@16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@25.9.13)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
     optionalDependencies:
       next: 16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@25.9.13)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
@@ -11260,7 +11260,7 @@ snapshots:
       domelementtype: 2.3.0
     optional: true
 
-  dompurify@3.5.0:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -13460,7 +13460,7 @@ snapshots:
       '@posthog/core': 1.69.2
       '@posthog/types': 1.427.2
       core-js: 3.51.0
-      dompurify: 3.5.0
+      dompurify: 3.5.2
       fflate: 0.4.9
       preact: 10.29.8
       query-selector-shadow-dom: 1.0.1
@@ -13763,7 +13763,7 @@ snapshots:
 
   require-main-filename@2.0.0: {}
 
-  resend@6.41.0(@react-email/render@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
+  resend@6.50.1(@react-email/render@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
