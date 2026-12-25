@@ -4,6 +4,7 @@
  * crisis was the worst, or when the next one comes. The rules it shares with the other timelines are in
  * `lib/timelines/__tests__/timelineContent.test.ts`.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -12,6 +13,7 @@ import { createSearch } from '@/lib/btc-history/search';
 import { catalogue, pictureFile, strings, WEB } from '@/lib/timelines/__tests__/catalogue';
 import { firstOfPeriod } from '@/lib/timelines/define';
 import { crisesTimeline } from '../data';
+import { DRAWINGS_AND_SOURCES } from './approved';
 
 /** Story, year, period, topic, notes, related stories, and the Learn article it leads to. */
 const TABLE = [
@@ -187,15 +189,13 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'Between 2010 and 2012 Greece, Ireland, Portugal and Cyprus asked for help',
         'mostly from the other euro countries and the IMF',
-      ],
-      ['A euro country cannot'],
-      [
         'In Cyprus, customers of two large banks lost a large part of their deposits above 100,000 euros in 2013',
         'Deposits up to that amount were protected',
         'all banks stayed closed for almost two weeks',
         'no more than 300 euros a day per bank',
-        'The euro stayed',
       ],
+      ['A euro country cannot'],
+      ['The euro stayed'],
     ],
     ghana: [
       [
@@ -325,15 +325,13 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'Entre 2010 e 2012, Grécia, Irlanda, Portugal e Chipre pediram ajuda',
         'na maior parte dos outros países do euro e do FMI',
-      ],
-      ['Um país do euro não pode'],
-      [
         'No Chipre, em 2013, clientes de dois grandes bancos perderam grande parte dos depósitos acima de 100.000 euros',
         'Os depósitos até esse valor foram protegidos',
         'todos os bancos ficaram fechados por quase duas semanas',
         'só podia sacar 300 euros por dia em cada banco',
-        'O euro ficou',
       ],
+      ['Um país do euro não pode'],
+      ['O euro ficou'],
     ],
     ghana: [
       [
@@ -470,15 +468,13 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'Entre 2010 y 2012 Grecia, Irlanda, Portugal y Chipre pidieron ayuda',
         'en su mayoría de los demás países del euro y del FMI',
-      ],
-      ['Un país del euro no puede'],
-      [
         'En Chipre, en 2013, clientes de dos grandes bancos perdieron gran parte de sus depósitos por encima de 100.000 euros',
         'Los depósitos hasta esa cantidad quedaron protegidos',
         'todos los bancos estuvieron cerrados casi dos semanas',
         'solo podía sacar 300 euros al día en cada banco',
-        'El euro se mantuvo',
       ],
+      ['Un país del euro no puede'],
+      ['El euro se mantuvo'],
     ],
     ghana: [
       [
@@ -614,15 +610,13 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'Zwischen 2010 und 2012 baten Griechenland, Irland, Portugal und Zypern um Hilfe',
         'vor allem von den anderen Euroländern und dem IWF',
-      ],
-      ['Ein Euroland kann das nicht'],
-      [
         'In Zypern verloren 2013 Kunden von zwei großen Banken einen großen Teil ihrer Einlagen über 100.000 Euro',
         'Einlagen bis zu diesem Betrag waren geschützt',
         'alle Banken blieben fast zwei Wochen geschlossen',
         'nur 300 Euro am Tag je Bank',
-        'Der Euro blieb',
       ],
+      ['Ein Euroland kann das nicht'],
+      ['Der Euro blieb'],
     ],
     ghana: [
       [
@@ -667,6 +661,284 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       ],
     ],
   },
+};
+
+/** Sentences a reader would take the wrong way if one word were turned round: per story, note and closing line. */
+const MEANS: Record<string, Record<string, string[]>> = {
+  en: {
+    page: ['They are a selection, not a ranking, and they predict nothing'],
+    'glossary.run': ['No bank keeps all of it in cash'],
+    'glossary.liquidity': [
+      'A bank can own enough and still not have the cash it needs today',
+      'Those are two different problems',
+    ],
+    'glossary.systemic': [
+      'trouble across the banking system',
+      'One failed bank is usually not enough',
+    ],
+    'london-1866': ['But the Bank did lend to other firms that were still sound'],
+    'latin-america': ['Then interest rates rose around the world'],
+    'mexico-1994': ['Interest rates shot up', 'prices were 52% higher than a year before'],
+    'japan-1997': ['Banks suddenly lent far less'],
+    'euro-area': [
+      'One currency did not mean the same conditions for everyone',
+      'A country with its own currency can let it fall',
+    ],
+    ghana: ['Investors abroad stopped lending', 'prices rose faster and faster'],
+    svb: [
+      'most of their money was above the limit',
+      'lose value when interest rates rise',
+      'faster than the bank could find cash',
+    ],
+    'credit-suisse': [
+      'A bank can still be solvent and run out of cash',
+      'The supervisor saw a risk that the bank would run out of cash',
+    ],
+  },
+  'pt-BR': {
+    page: ['São uma seleção, não um ranking, e não preveem nada'],
+    'glossary.run': ['Nenhum banco guarda tudo em caixa'],
+    'glossary.liquidity': [
+      'pode ter bens suficientes e mesmo assim não ter o dinheiro de que precisa hoje',
+      'São dois problemas diferentes',
+    ],
+    'glossary.systemic': [
+      'problemas em todo o sistema bancário',
+      'Um único banco que quebra normalmente não basta',
+    ],
+    'london-1866': ['Mas o Banco emprestou a outras empresas que ainda estavam saudáveis'],
+    'latin-america': ['Depois, os juros subiram no mundo todo'],
+    'mexico-1994': ['Os juros dispararam', 'os preços estavam 52% mais altos do que um ano antes'],
+    'japan-1997': ['os bancos passaram a emprestar muito menos'],
+    'euro-area': [
+      'Uma moeda só não significava as mesmas condições para todos',
+      'Um país com moeda própria pode deixá-la cair',
+    ],
+    ghana: [
+      'Investidores do exterior pararam de emprestar',
+      'os preços subiram cada vez mais rápido',
+    ],
+    svb: [
+      'a maior parte do dinheiro delas estava acima do limite',
+      'perdem valor quando os juros sobem',
+      'mais rápido do que o banco conseguia levantá-lo',
+    ],
+    'credit-suisse': [
+      'Um banco pode ainda ser solvente e ficar sem dinheiro em caixa',
+      'O órgão supervisor viu o risco de o banco ficar sem caixa',
+    ],
+  },
+  es: {
+    page: ['Son una selección, no una clasificación, y no predicen nada'],
+    'glossary.run': ['Ningún banco lo guarda todo en efectivo'],
+    'glossary.liquidity': [
+      'puede tener suficiente y aun así no disponer del efectivo que necesita hoy',
+      'Son dos problemas distintos',
+    ],
+    'glossary.systemic': [
+      'problemas en todo el sistema bancario',
+      'Un solo banco que quiebra normalmente no basta',
+    ],
+    'london-1866': ['Pero el Banco sí prestó a otras empresas que seguían sanas'],
+    'latin-america': ['Después subieron los tipos de interés en todo el mundo'],
+    'mexico-1994': [
+      'Los tipos de interés se dispararon',
+      'los precios eran un 52% más altos que un año antes',
+    ],
+    'japan-1997': ['los bancos prestaron mucho menos'],
+    'euro-area': [
+      'Una sola moneda no significaba las mismas condiciones para todos',
+      'Un país con moneda propia puede dejarla caer',
+    ],
+    ghana: [
+      'Los inversores extranjeros dejaron de prestar',
+      'los precios subieron cada vez más deprisa',
+    ],
+    svb: [
+      'la mayor parte de su dinero superaba el límite',
+      'pierden valor cuando suben los tipos de interés',
+      'más deprisa de lo que el banco podía conseguirlo',
+    ],
+    'credit-suisse': [
+      'Un banco puede seguir siendo solvente y quedarse sin efectivo',
+      'vio el riesgo de que el banco se quedara sin efectivo',
+    ],
+  },
+  de: {
+    page: ['Sie sind eine Auswahl, keine Rangliste, und sie sagen nichts voraus'],
+    'glossary.run': ['Keine Bank hat alles bar da'],
+    'glossary.liquidity': [
+      'kann genug besitzen und trotzdem heute nicht das Geld haben, das sie braucht',
+      'Das sind zwei verschiedene Probleme',
+    ],
+    'glossary.systemic': [
+      'Probleme im ganzen Bankensystem',
+      'Eine einzelne gescheiterte Bank reicht dafür meist nicht',
+    ],
+    'london-1866': ['Anderen Firmen, die noch gesund waren, lieh die Bank aber Geld'],
+    'latin-america': ['Dann stiegen weltweit die Zinsen'],
+    'mexico-1994': [
+      'Die Zinsen schossen in die Höhe',
+      'lagen die Preise 52% höher als ein Jahr zuvor',
+    ],
+    'japan-1997': ['Plötzlich verliehen die Banken viel weniger'],
+    'euro-area': [
+      'Eine Währung hieß nicht gleiche Bedingungen für alle',
+      'Ein Land mit eigener Währung kann sie fallen lassen',
+    ],
+    ghana: ['Anleger im Ausland verliehen nichts mehr', 'die Preise stiegen immer schneller'],
+    svb: [
+      'der größte Teil ihres Geldes lag über der Grenze',
+      'verlieren an Wert, wenn die Zinsen steigen',
+      'schneller ab, als die Bank welches auftreiben konnte',
+    ],
+    'credit-suisse': [
+      'Eine Bank kann noch solvent sein und trotzdem kein flüssiges Geld mehr haben',
+      'Die Aufsicht sah die Gefahr, dass der Bank das Geld ausgehen könnte',
+    ],
+  },
+};
+
+/** In the order of the timeline: how the title begins, and what is to be seen in the picture. */
+const NAMED: Record<string, string[][]> = {
+  en: [
+    ['Overend Gurney', 'long line of people'],
+    ['Australia', 'calendar'],
+    ['The Great Depression', 'bank doors'],
+    ['Latin America', 'roll of paper'],
+    ['Mexico', 'coin rolling'],
+    ['Asia', 'islands'],
+    ['Japan', 'tower of papers'],
+    ['Lehman Brothers', 'string of parcels'],
+    ['Euro area', 'rope'],
+    ['Ghana', 'market stall'],
+    ['Silicon Valley Bank', 'a phone'],
+    ['Credit Suisse', 'leaning on the other'],
+  ],
+  'pt-BR': [
+    ['Overend Gurney', 'fila de pessoas'],
+    ['Austrália', 'calendário'],
+    ['A Grande Depressão', 'portas de banco'],
+    ['América Latina', 'rolo de papel'],
+    ['México', 'moeda rolando'],
+    ['Ásia', 'ilhas'],
+    ['Japão', 'torre de papéis'],
+    ['Lehman Brothers', 'fila de pacotes'],
+    ['Zona do euro', 'corda'],
+    ['Gana', 'barraca de feira'],
+    ['Silicon Valley Bank', 'celular'],
+    ['Credit Suisse', 'apoiado no outro'],
+  ],
+  es: [
+    ['Overend Gurney', 'cola de personas'],
+    ['Australia', 'calendario'],
+    ['La Gran Depresión', 'puertas de banco'],
+    ['América Latina', 'rollo de papel'],
+    ['México', 'moneda que rueda'],
+    ['Asia', 'islas'],
+    ['Japón', 'torre de papeles'],
+    ['Lehman Brothers', 'fila de paquetes'],
+    ['Zona euro', 'cuerda'],
+    ['Ghana', 'puesto de mercado'],
+    ['Silicon Valley Bank', 'un teléfono'],
+    ['Credit Suisse', 'apoyado en el otro'],
+  ],
+  de: [
+    ['Overend Gurney', 'Menschenschlange'],
+    ['Australien', 'Kalender'],
+    ['Die Weltwirtschaftskrise', 'Banktüren'],
+    ['Lateinamerika', 'Papierrolle'],
+    ['Mexiko', 'Münze'],
+    ['Asien', 'Inseln'],
+    ['Japan', 'Turm aus Papieren'],
+    ['Lehman Brothers', 'Kette von Paketen'],
+    ['Euroraum', 'Seil'],
+    ['Ghana', 'Marktstand'],
+    ['Silicon Valley Bank', 'ein Handy'],
+    ['Credit Suisse', 'lehnt sich an das andere'],
+  ],
+};
+
+/** The periods with their years, and their short names. */
+const PERIODS: Record<string, string[][]> = {
+  en: [
+    ['Runs on the bank, 1866 to 1933', 'Bank runs'],
+    ['Debts and currencies, 1982 to 1998', 'Debts'],
+    ['One pulls the other, 2008 to 2013', 'Linked'],
+    ['Recent cases, 2022 to 2023', 'Recent'],
+  ],
+  'pt-BR': [
+    ['Corridas aos bancos, 1866 a 1933', 'Corridas'],
+    ['Dívidas e moedas, 1982 a 1998', 'Dívidas'],
+    ['Um puxa o outro, 2008 a 2013', 'Ligados'],
+    ['Casos recentes, 2022 a 2023', 'Recentes'],
+  ],
+  es: [
+    ['Corridas bancarias, 1866 a 1933', 'Corridas'],
+    ['Deudas y monedas, 1982 a 1998', 'Deudas'],
+    ['Uno arrastra al otro, 2008 a 2013', 'Encadenados'],
+    ['Casos recientes, 2022 a 2023', 'Recientes'],
+  ],
+  de: [
+    ['Ansturm auf die Banken, 1866 bis 1933', 'Ansturm'],
+    ['Schulden und Währungen, 1982 bis 1998', 'Schulden'],
+    ['Einer zieht den anderen mit, 2008 bis 2013', 'Verflochten'],
+    ['Neuere Fälle, 2022 bis 2023', 'Neuere'],
+  ],
+};
+const TOPICS: Record<string, Record<string, string>> = {
+  en: { bank: 'Banks and loans', debt: 'Debts of states', currency: 'Currencies' },
+  'pt-BR': { bank: 'Bancos e empréstimos', debt: 'Dívidas de governos', currency: 'Moedas' },
+  es: { bank: 'Bancos y préstamos', debt: 'Deudas de los Estados', currency: 'Monedas' },
+  de: { bank: 'Banken und Kredite', debt: 'Schulden von Staaten', currency: 'Währungen' },
+};
+
+/** Advice, comfort and forecast in plain words. No list catches every wording: a person reads each change as well. */
+const NEVER: Record<string, string[]> = {
+  en: [
+    'your bank',
+    'your own bank',
+    'your money',
+    'your savings',
+    'wiser',
+    'more than one bank',
+    'will happen again',
+    'the next crisis',
+    'you should',
+  ],
+  'pt-BR': [
+    'seu banco(?! central)',
+    'seu próprio banco',
+    'suas economias',
+    'é melhor',
+    'mais de um banco',
+    'vai acontecer de novo',
+    'próxima crise',
+    'você deve',
+  ],
+  es: [
+    'tu banco',
+    'tu propio banco',
+    'tu dinero',
+    'tus ahorros',
+    'es mejor',
+    'más de un banco',
+    'volverá a ocurrir',
+    'próxima crisis',
+    'debes',
+  ],
+  de: [
+    'deine Bank',
+    'deine eigene Bank',
+    'dein Geld',
+    'deine Ersparnisse',
+    'klüger',
+    'mehr als eine Bank',
+    'mehreren Banken',
+    'wird wieder passieren',
+    'nächste Krise',
+    'du solltest',
+  ],
 };
 
 /** Shelter, promise, ranking and forecast. */
@@ -734,6 +1006,12 @@ const ASKED: Record<string, Record<string, string[]>> = {
     'euro-area': ['euro crisis', 'Greece'],
     svb: ['SVB', 'bank failure'],
     'credit-suisse': ['UBS', 'Swiss National Bank'],
+    'australia-1893': ['Commercial Bank of Australia'],
+    'latin-america': ['lost decade', 'Brady plan'],
+    'mexico-1994': ['tequila crisis'],
+    'japan-1997': ['Yamaichi', 'bad loans'],
+    'global-2008': ['subprime', '2008 financial crisis'],
+    ghana: ['cedi', 'food prices'],
   },
   'pt-BR': {
     'london-1866': ['Inglaterra', 'Reino Unido'],
@@ -742,22 +1020,40 @@ const ASKED: Record<string, Record<string, string[]>> = {
     'euro-area': ['crise do euro', 'Grécia'],
     svb: ['SVB', 'falência de banco'],
     'credit-suisse': ['UBS', 'Suíça'],
+    'australia-1893': ['depósitos congelados'],
+    'latin-america': ['moratória', 'calote'],
+    'mexico-1994': ['crise tequila'],
+    'japan-1997': ['Yamaichi', 'bolha'],
+    'global-2008': ['subprime', 'crise de 2008'],
+    ghana: ['cedi', 'preço dos alimentos'],
   },
   es: {
     'london-1866': ['Inglaterra', 'Reino Unido'],
     'asia-1997': ['crisis asiática', 'Tailandia'],
-    depression: ['crisis de 1929', 'Wall Street'],
+    depression: ['EEUU', 'crisis de 1929', 'Wall Street'],
     'euro-area': ['crisis del euro', 'Grecia'],
     svb: ['SVB', 'California'],
     'credit-suisse': ['UBS', 'Suiza'],
+    'australia-1893': ['burbuja inmobiliaria'],
+    'latin-america': ['década perdida', 'impago'],
+    'mexico-1994': ['efecto tequila', 'error de diciembre'],
+    'japan-1997': ['Yamaichi', 'burbuja'],
+    'global-2008': ['hipoteca', 'crisis de 2008', 'EEUU'],
+    ghana: ['cedi', 'precio de los alimentos'],
   },
   de: {
-    'london-1866': ['England', 'Bankenpleite'],
+    'london-1866': ['Bankrun', 'England', 'Bankenpleite'],
     'asia-1997': ['Asienkrise', 'Thailand'],
     depression: ['1929', 'USA'],
     'euro-area': ['Eurokrise', 'Griechenland'],
-    svb: ['SVB', 'Bankenpleite'],
+    svb: ['Bank Run', 'SVB', 'Bankenpleite'],
     'credit-suisse': ['UBS', 'Schweiz'],
+    'australia-1893': ['Immobilienblase'],
+    'latin-america': ['Schuldenkrise', 'Brady-Plan'],
+    'mexico-1994': ['Tequila-Krise'],
+    'japan-1997': ['Yamaichi', 'faule Kredite'],
+    'global-2008': ['Lehman-Pleite', 'Krise von 2008'],
+    ghana: ['Cedi', 'Lebensmittelpreise'],
   },
 };
 
@@ -798,6 +1094,56 @@ describe('timeline of financial crises', () => {
     }
   });
 
+  it.each(SUPPORTED_LOCALES)('should keep the sense of its key sentences in %s', (locale) => {
+    const { page, glossary, stories } = catalogue('financial-crises', locale);
+    const notes = Object.entries(glossary).map(([id, text]) => [`glossary.${id}`, text]);
+    const parts: Record<string, unknown> = {
+      page: page.end,
+      ...Object.fromEntries(notes),
+      ...stories,
+    };
+    for (const [part, sentences] of Object.entries(MEANS[locale]))
+      for (const sentence of sentences)
+        expect(strings(parts[part]).join('\n'), part).toContain(sentence);
+  });
+
+  it.each(SUPPORTED_LOCALES)(
+    'should name stories, pictures, periods and topics in %s',
+    (locale) => {
+      const { periods, periodsShort, topics, stories } = catalogue('financial-crises', locale);
+      crisesTimeline.eventIds.forEach((id, i) => {
+        const [title, seen] = NAMED[locale][i];
+        expect(stories[id].title.startsWith(`${title}:`), id).toBe(true);
+        expect(stories[id].imageAlt, id).toContain(seen);
+      });
+      expect(crisesTimeline.periods.map((p) => [periods[p], periodsShort[p]])).toEqual(
+        PERIODS[locale]
+      );
+      expect(topics).toEqual(TOPICS[locale]);
+    }
+  );
+
+  it.each(SUPPORTED_LOCALES)('should give no advice, comfort or forecast in %s', (locale) => {
+    const all = strings(catalogue('financial-crises', locale)).join('\n').toLowerCase();
+    for (const words of NEVER[locale]) {
+      const whole = new RegExp(`(?<!\\p{L})${words.toLowerCase()}(?!\\p{L})`, 'u');
+      expect(all.match(whole)?.[0], words).toBeUndefined();
+    }
+  });
+
+  it('should show the drawing that was approved, and name each source beside its address', () => {
+    expect(
+      crisesTimeline.events.map((e) => [
+        e.id,
+        createHash('sha256')
+          .update(readFileSync(pictureFile(e)))
+          .digest('hex')
+          .slice(0, 12),
+        ...e.sources.map((s) => `${s.name} | ${s.url}`),
+      ])
+    ).toEqual(DRAWINGS_AND_SOURCES);
+  });
+
   it.each(SUPPORTED_LOCALES)(
     'should offer no shelter, rank no crisis and foretell none in %s',
     (locale) => {
@@ -809,6 +1155,7 @@ describe('timeline of financial crises', () => {
   );
 
   it.each(SUPPORTED_LOCALES)('should be found by what people type in %s', (locale) => {
+    expect(Object.keys(ASKED[locale]).sort()).toEqual([...crisesTimeline.eventIds].sort());
     const { stories } = catalogue('financial-crises', locale);
     const search = createSearch({ locale });
     const found = (query: string) =>

@@ -60,7 +60,7 @@
       "whyItMatters": "Una familia podía perder el sueldo y el acceso a sus ahorros en el mismo mes. Los precios también bajaron, pero una deuda de 100 seguía siendo de 100 y, con menos ingresos, pesaba más.",
       "limits": "La Depresión tuvo varias causas y no terminó en 1933. Otros países siguieron su propio curso. El seguro de depósitos, donde existe, tiene límites, y varían de un país a otro.",
       "imageAlt": "Dibujo: una hilera de puertas de banco, todas cerradas",
-      "keywords": "crac de 1929, crac del 29, crisis de 1929, Wall Street, Roosevelt, vacaciones bancarias, feriado bancario, FDIC, seguro de depósitos, corrida bancaria, pánico bancario, EE. UU., crisis financiera"
+      "keywords": "crac de 1929, crac del 29, crisis de 1929, Wall Street, Roosevelt, vacaciones bancarias, feriado bancario, FDIC, seguro de depósitos, corrida bancaria, pánico bancario, EE. UU., EEUU, crisis financiera"
     },
     "latin-america": {
       "title": "América Latina: la década de la deuda externa",
@@ -115,16 +115,16 @@
       "whyItMatters": "Una familia podía perder su casa. También podía perder el empleo en una empresa que no tenía nada que ver con las hipotecas. Y una casa que vale menos no hace más pequeña la deuda. En Estados Unidos el desempleo llegó al 10% en octubre de 2009.",
       "limits": "Empezó por la vivienda, pero no fue la única causa. No quebraron todos los bancos, no todas las casas perdieron valor y no todos los países sufrieron por igual.",
       "imageAlt": "Dibujo: una casa atada a una fila de paquetes que lleva a un banco y a una tienda",
-      "keywords": "Lehman Brothers, subprime, hipoteca, Gran Recesión, crisis de 2008, Basilea III, crisis inmobiliaria, rescate, quiebra, crisis financiera"
+      "keywords": "Lehman Brothers, subprime, hipoteca, Gran Recesión, crisis de 2008, Basilea III, crisis inmobiliaria, rescate, quiebra, EE. UU., EEUU, crisis financiera"
     },
     "euro-area": {
       "title": "Zona euro: cuando Estados y bancos se arrastran unos a otros",
       "lead": "Una sola moneda no significaba las mismas condiciones para todos.",
       "dateLabel": "2010 a 2013",
       "place": "Grecia, Irlanda, Portugal, Chipre",
-      "whatHappened": "Algunos países del euro tenían que pagar cada vez más por pedir prestado. Los bancos y los Estados estaban muy ligados entre sí, y uno podía arrastrar al otro. Entre 2010 y 2012 Grecia, Irlanda, Portugal y Chipre pidieron ayuda. Recibieron préstamos, en su mayoría de los demás países del euro y del FMI, y a cambio tuvieron que hacer muchas reformas.",
+      "whatHappened": "Algunos países del euro tenían que pagar cada vez más por pedir prestado. Los bancos y los Estados estaban muy ligados entre sí, y uno podía arrastrar al otro. Entre 2010 y 2012 Grecia, Irlanda, Portugal y Chipre pidieron ayuda. Recibieron préstamos, en su mayoría de los demás países del euro y del FMI, y a cambio tuvieron que hacer muchas reformas. En Chipre, en 2013, clientes de dos grandes bancos perdieron gran parte de sus depósitos por encima de 100.000 euros. Los depósitos hasta esa cantidad quedaron protegidos. Pero todos los bancos estuvieron cerrados casi dos semanas y, al principio, cada persona solo podía sacar 300 euros al día en cada banco.",
       "whyItMatters": "Para la gente podía significar un sueldo menor o un empleo perdido. Un país con moneda propia puede dejarla caer para vender más fuera. Un país del euro no puede.",
-      "limits": "En Chipre, en 2013, clientes de dos grandes bancos perdieron gran parte de sus depósitos por encima de 100.000 euros. Los depósitos hasta esa cantidad quedaron protegidos. Pero todos los bancos estuvieron cerrados casi dos semanas y, al principio, cada persona solo podía sacar 300 euros al día en cada banco. Las dificultades empezaron antes de los préstamos y siguieron en los años posteriores. Cada uno de los cuatro países tuvo su propia historia. El euro se mantuvo.",
+      "limits": "Las dificultades empezaron antes de los préstamos y siguieron en los años posteriores. Cada uno de los cuatro países tuvo su propia historia. El euro se mantuvo.",
       "imageAlt": "Dibujo: un edificio del gobierno y un banco atados con una cuerda",
       "keywords": "Grecia, Irlanda, Portugal, Chipre, España, deuda soberana, troika, MEDE, ESM, austeridad, crisis del euro, FMI, crisis financiera"
     },
@@ -148,7 +148,7 @@
       "whyItMatters": "Una empresa tiene en el banco los sueldos de la semana que viene. El negocio va bien y, aun así, no puede pagar a nadie mientras la cuenta esté fuera de su alcance.",
       "limits": "Fue una excepción para dos bancos, no una promesa para otros. No se protegió a los accionistas ni a algunos acreedores de los bancos. Investigadores del FMI no cuentan marzo de 2023 como una crisis bancaria sistémica.",
       "imageAlt": "Dibujo: un teléfono y un banco con la caja fuerte vacía",
-      "keywords": "SVB, Signature Bank, California, empresas emergentes, depósitos no asegurados, FDIC, corrida bancaria, quiebra bancaria, tipos de interés, crisis financiera"
+      "keywords": "SVB, Signature Bank, California, empresas emergentes, depósitos no asegurados, FDIC, corrida bancaria, quiebra bancaria, tipos de interés, EE. UU., EEUU, crisis financiera"
     },
     "credit-suisse": {
       "title": "Credit Suisse: cuando se acaba la confianza",

@@ -204,6 +204,13 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:financial-crises'],
   },
   {
+    en: 'Credit Suisse',
+    'pt-BR': 'Credit Suisse',
+    es: 'Credit Suisse',
+    de: 'Credit Suisse',
+    must: ['story:financial-crises'],
+  },
+  {
     en: 'Lehman',
     'pt-BR': 'Lehman',
     es: 'Lehman',
