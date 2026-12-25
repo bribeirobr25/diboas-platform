@@ -8,6 +8,7 @@ export {
   calculateAssetHistoryLumpSum,
   assetCurrency,
   gainPercent,
+  isLoss,
   assetHistoryStartYears,
   assetHistoryFirstPartialMonth,
   type AssetHistoryDcaReplayArgs,

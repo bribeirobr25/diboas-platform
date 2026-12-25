@@ -161,8 +161,9 @@ export function AssetHistoryTool({
   );
   const amountField = amount.inputProps(amountId);
   // An emptied field asks for an amount (5.855); it is not a misspelt one.
-  const isEmpty = amount.value <= 0 || amountField.value.trim() === '';
-  const isMisspelt = amount.isInvalid && !isEmpty;
+  const hasAmount = amount.value > 0;
+  const isEmpty = !hasAmount && !amount.isOpen;
+  const isMisspelt = amount.isInvalid;
 
   // Phase E v2: monthlySeries lazy-loads via the async path. Trigger the load
   // on mount so subsequent sync getSync() inside the calculator has data.
@@ -244,7 +245,8 @@ export function AssetHistoryTool({
     dataError: AssetHistoryDataError | null;
     unexpectedError: Error | null;
   }>(() => {
-    if (!seriesLoaded || isEmpty) return { result: null, dataError: null, unexpectedError: null };
+    if (!seriesLoaded || !hasAmount)
+      return { result: null, dataError: null, unexpectedError: null };
     try {
       const args = {
         asset: form.asset,
@@ -268,7 +270,7 @@ export function AssetHistoryTool({
       };
     }
     // A retry recomputes through `seriesLoaded` (false while it reloads, true when it settles).
-  }, [form, amount.value, isEmpty, startYear, seriesLoaded, displayCurrency]);
+  }, [form, amount.value, hasAmount, startYear, seriesLoaded, displayCurrency]);
 
   const result = computed.result;
 
@@ -562,7 +564,7 @@ export function AssetHistoryTool({
         tabIndex={-1}
         role="region"
         aria-label={t('resultMoment.eyebrow')}
-        className={`${styles.resultRegion} ${isMisspelt ? styles.gone : amount.isOpen && !isEmpty ? styles.waiting : ''}`}
+        className={`${styles.resultRegion} ${isMisspelt ? styles.gone : amount.isOpen ? styles.waiting : ''}`}
       >
         {view.kind === 'empty' ? (
           <p id={`${baseId}-empty`} className={styles.stateBody}>

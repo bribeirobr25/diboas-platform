@@ -58,7 +58,7 @@ function ContextualResult({
               asset: assetName,
               startMonth,
               startYear,
-              gain: `${gain >= 0 ? '+' : ''}${formatPercent(gain, locale)}`,
+              gain: `${gain > 0 ? '+' : ''}${formatPercent(gain, locale)}`,
             }),
             value: money(result.terminalValue),
           },

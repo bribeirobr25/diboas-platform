@@ -13,7 +13,7 @@ import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sec
 import type { DivergenceSeries } from '@/components/UI/DivergenceChart';
 import { useResultShare } from '@/hooks/useResultShare';
 import { formatPercent } from '@/lib/compound-interest';
-import { gainPercent } from '@/lib/asset-history';
+import { gainPercent, isLoss } from '@/lib/asset-history';
 import { AssetHistoryTool, type AssetResultProps } from '../../AssetHistoryTool';
 import { uncertaintyKey } from '../../uncertainty';
 
@@ -38,7 +38,7 @@ function StandardResult({
   const contributed = result.totalContributed;
   const gain = gainPercent(result);
   const isLowConfidence = result.confidence === 'LOW';
-  const tone: Tone = isLowConfidence ? 'neutral' : gain >= 0 ? 'positive' : 'negative';
+  const tone: Tone = isLowConfidence ? 'neutral' : isLoss(result) ? 'negative' : 'positive';
   const range =
     'rangeLow' in result && result.rangeLow !== undefined && result.rangeHigh !== undefined
       ? `${money(result.rangeLow)} – ${money(result.rangeHigh)}`
@@ -125,7 +125,7 @@ function StandardResult({
         asset: assetName,
         startMonth,
         startYear,
-        gain: `${gain >= 0 ? '+' : ''}${formatPercent(gain, locale)}`,
+        gain: `${gain > 0 ? '+' : ''}${formatPercent(gain, locale)}`,
       })}
       chart={{
         series,
