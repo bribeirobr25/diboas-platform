@@ -67,6 +67,14 @@ const HELD_BY_OVERRIDE = 'esbuild';
 /** Never inside the general group: its update can fail alone (5.1152). */
 const ALONE = ['@playwright/test'];
 const MAJOR = 'version-update:semver-major';
+/** Every name the file may ignore: a new one is a decision, so it is added here with its reason there. */
+const MAY_BE_IGNORED = [
+  ...HAND_BUMPED,
+  ...MAJORS_BY_HAND,
+  ...['typescript', 'react', 'react-dom', 'next', 'react-intl', 'knip'],
+  HELD_BY_OVERRIDE,
+  ...['storybook', '@storybook/*', 'eslint-plugin-storybook'],
+];
 const MIN_LIMIT = 15;
 
 /** A Dependabot glob (`*` only) as a test. */
@@ -209,8 +217,12 @@ function violations(config: { updates?: Entry[] }, zeroMajor: string[]): string[
   }
   const held = ignored(HELD_BY_OVERRIDE);
   const heldTypes = [MAJOR, 'version-update:semver-minor'].join();
-  if (held.length !== 1 || held[0].versions || held[0]['update-types']?.join() !== heldTypes)
+  const types = held.flatMap((i) => i['update-types'] ?? ['everything']);
+  if (held.some((i) => i.versions) || types.sort().join() !== heldTypes)
     out.push(`${HELD_BY_OVERRIDE} is not ignored for exactly majors and minors`);
+  for (const rule of ignores)
+    if (!MAY_BE_IGNORED.includes(rule['dependency-name']))
+      out.push(`${rule['dependency-name']} is ignored without being on the list`);
   for (const rule of ignored('next')) {
     const types = rule['update-types'];
     if (rule.versions || !types || types.join() !== 'version-update:semver-major')
@@ -227,6 +239,13 @@ const read = () =>
 describe('dependabot.yml, parsed', () => {
   it('should configure the npm side exactly as its header says', () => {
     expect(violations(read(), zeroMajorDevDependencies())).toEqual([]);
+  });
+
+  it('should hold esbuild back only while a root override holds it', () => {
+    const root = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8')) as {
+      pnpm: { overrides: Record<string, string> };
+    };
+    expect(root.pnpm.overrides[HELD_BY_OVERRIDE]).toBeDefined();
   });
 
   it('should find the 0.x dev dependencies it has to exclude (the reader is not blind)', () => {
@@ -255,6 +274,12 @@ describe('dependabot.yml, parsed', () => {
   /* Each planted config is a change the fourteenth audit showed the text reader passed, or a
    * realistic mistake; each must produce its own violation. */
   const base = () => read();
+  /* Written out, not read from the file: the day Storybook moves, the file drops these rules. */
+  const storybookWaits = (): Ignore[] =>
+    ['storybook', '@storybook/*', 'eslint-plugin-storybook'].map((name) => ({
+      'dependency-name': name,
+      'update-types': [MAJOR],
+    }));
   const npmOf = (c: { updates?: Entry[] }) =>
     (c.updates ?? []).find((u) => u['package-ecosystem'] === 'npm') as Entry;
   it.each<[string, (c: { updates?: Entry[] }) => void, RegExp]>([
@@ -398,16 +423,16 @@ describe('dependabot.yml, parsed', () => {
     [
       'Storybook majors waiting for one partner only',
       (c) => {
-        const e = npmOf(c);
-        e.ignore = e.ignore!.filter((i) => i['dependency-name'] !== '@storybook/*');
+        npmOf(c).ignore = storybookWaits().filter((i) => i['dependency-name'] !== '@storybook/*');
       },
       /partner storybook has an ignore rule/,
     ],
     [
       'Storybook minors ignored too',
       (c) => {
-        const rule = npmOf(c).ignore!.find((i) => i['dependency-name'] === '@storybook/*')!;
-        delete rule['update-types'];
+        const rules = storybookWaits();
+        delete rules[1]['update-types'];
+        npmOf(c).ignore = rules;
       },
       /partner @storybook\/react has an ignore rule/,
     ],
@@ -442,6 +467,13 @@ describe('dependabot.yml, parsed', () => {
         e.ignore = e.ignore!.filter((i) => i['dependency-name'] !== 'esbuild');
       },
       /esbuild is not ignored for exactly/,
+    ],
+    [
+      'a package silenced without a decision',
+      (c) => {
+        npmOf(c).ignore!.push({ 'dependency-name': 'resend' });
+      },
+      /resend is ignored without being on the list/,
     ],
     [
       '@playwright/test back in the general group',
