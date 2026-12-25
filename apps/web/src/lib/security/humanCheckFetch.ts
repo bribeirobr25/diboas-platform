@@ -18,6 +18,8 @@
 
 const STAND_IN = 'x-human-check-stand-in';
 const WAIT_MS = 3000;
+/** After a try the check did not answer: the form retries by itself, so waits must not add up. */
+const WAIT_AGAIN_MS = 500;
 
 export interface ProtectedRequest {
   path: string;
@@ -44,13 +46,17 @@ function isProtected(input: Input, init: RequestInit | undefined, target: Protec
 /**
  * Runs `install` (which wraps `window.fetch`) so that it can delay `target` by at most `WAIT_MS`.
  * When `install` throws or wraps nothing (development), the `fetch` that was there before is put back.
+ * It never throws: this runs before the page starts, and an error here would leave every button dead.
  */
 export function installHumanCheck(install: () => void, target: ProtectedRequest): void {
   const previousFetch = window.fetch;
   const waiting = new Map<string, (answer: Headers) => void>();
   let lastId = 0;
+  let wait = WAIT_MS;
 
   const gate: Fetch = (input, init) => {
+    // Address first: reading the headers of a request that is not ours could use them up.
+    if (!isProtected(input, init, target)) return previousFetch.call(window, input, init);
     const headers = headersOf(input, init);
     const id = headers.get(STAND_IN);
     if (id === null) return previousFetch.call(window, input, init);
@@ -59,11 +65,11 @@ export function installHumanCheck(install: () => void, target: ProtectedRequest)
     return Promise.resolve(new Response(null, { status: 204 }));
   };
 
-  window.fetch = gate;
   try {
+    window.fetch = gate; // throws when a browser extension has locked `fetch`
     install();
   } catch {
-    window.fetch = previousFetch;
+    if (window.fetch !== previousFetch) window.fetch = previousFetch;
     return;
   }
   const checked = window.fetch;
@@ -83,7 +89,7 @@ export function installHumanCheck(install: () => void, target: ProtectedRequest)
         settle();
       };
       const onAbort = () => finish(() => reject(signal?.reason));
-      const timer = setTimeout(() => finish(() => resolve(null)), WAIT_MS);
+      const timer = setTimeout(() => finish(() => resolve(null)), wait);
       if (signal?.aborted) {
         onAbort();
         return;
@@ -97,12 +103,13 @@ export function installHumanCheck(install: () => void, target: ProtectedRequest)
 
   window.fetch = async (input, init) => {
     // A stand-in comes back through here when BotID loads its second script: not a new request.
-    if (headersOf(input, init).has(STAND_IN) || !isProtected(input, init, target)) {
-      return checked.call(window, input, init);
-    }
-    const signal = init?.signal ?? (input instanceof Request ? input.signal : undefined);
+    if (!isProtected(input, init, target)) return checked.call(window, input, init);
+    const headers = headersOf(input, init); // read once: some can be read only once
+    if (headers.has(STAND_IN)) return checked.call(window, input, init);
+    const ownSignal = input instanceof Request ? input.signal : null;
+    const signal = init?.signal === undefined ? ownSignal : init.signal; // null means "no signal"
     const answer = await askCheck(signal);
-    const headers = headersOf(input, init);
+    wait = answer ? WAIT_MS : WAIT_AGAIN_MS;
     answer?.forEach((value, name) => headers.set(name, value));
     return previousFetch.call(window, input, { ...init, headers });
   };

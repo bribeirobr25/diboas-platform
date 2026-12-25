@@ -102,7 +102,9 @@ describe('installHumanCheck', () => {
     await window.fetch(SIGNUP.path, POST);
     expect(sent).toHaveBeenCalledTimes(1);
     const second = window.fetch(SIGNUP.path, POST);
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(499);
+    expect(sent).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
     expect((await second).status).toBe(200);
     expect(sent).toHaveBeenCalledTimes(2);
     expect([...headersSent(1).keys()]).toEqual(['content-type']);
@@ -121,6 +123,24 @@ describe('installHumanCheck', () => {
     await vi.advanceTimersByTimeAsync(1);
     expect((await request).status).toBe(200);
     expect(sent).toHaveBeenCalledTimes(1);
+  });
+
+  it('should wait the full time again once the check has answered', async () => {
+    challenge = blocked;
+    installHumanCheck(install, SIGNUP);
+    await window.fetch(SIGNUP.path, POST);
+    challenge = works;
+    window.dispatchEvent(new Event('online')); // BotID forgets its dead script
+    await window.fetch(SIGNUP.path, POST);
+    expect(headersSent(1).has('x-is-human')).toBe(true);
+    challenge = loads;
+    window.dispatchEvent(new Event('online'));
+    const third = window.fetch(SIGNUP.path, POST);
+    await vi.advanceTimersByTimeAsync(2999);
+    expect(sent).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(1);
+    await third;
+    expect(sent).toHaveBeenCalledTimes(3);
   });
 
   it('should drop an answer that comes after the request has left', async () => {
@@ -231,6 +251,15 @@ describe('installHumanCheck', () => {
     ]);
   });
 
+  it('should not read the headers of another request (some can be read only once)', async () => {
+    installHumanCheck(install, SIGNUP);
+    const headers = vi.fn(() => ({ 'x-a': '1' }));
+    const init = Object.defineProperty({}, 'headers', { get: headers, enumerable: true });
+    await window.fetch('/probe', init);
+    expect(sent.mock.calls[0]?.[1]).toBe(init);
+    expect(headers).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['wraps nothing (development)', () => {}],
     [
@@ -242,5 +271,70 @@ describe('installHumanCheck', () => {
   ])('should put the fetch that was there before back when the check %s', (_, init) => {
     installHumanCheck(init, SIGNUP);
     expect(window.fetch).toBe(sent);
+  });
+
+  it("should replace a Request's headers with init.headers, as the browser does", async () => {
+    installHumanCheck(install, SIGNUP);
+    const request = new Request(new URL(SIGNUP.path, window.location.href), POST);
+    await window.fetch(request, { headers: { 'x-b': '2' } });
+    expect(headersSent().get('content-type')).toBeNull();
+    expect(headersSent().get('x-b')).toBe('2');
+  });
+
+  it("should keep every option of the form's request and its signal", async () => {
+    installHumanCheck(install, SIGNUP);
+    const { signal } = new AbortController();
+    const off = vi.spyOn(signal, 'removeEventListener');
+    const options = { ...POST, credentials: 'omit', keepalive: true, signal } as const;
+    await window.fetch(SIGNUP.path, options);
+    expect(sent.mock.calls[0]?.[1]).toMatchObject({ ...options, headers: expect.anything() });
+    expect(off).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('should stop waiting when the signal of a Request object ends', async () => {
+    challenge = loads;
+    installHumanCheck(install, SIGNUP);
+    const controller = new AbortController();
+    const url = new URL(SIGNUP.path, window.location.href);
+    const outcome = expect(
+      window.fetch(new Request(url, { ...POST, signal: controller.signal }))
+    ).rejects.toBeDefined();
+    controller.abort(new Error('left'));
+    await outcome;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it('should not throw when the browser has locked fetch', () => {
+    Object.defineProperty(window, 'fetch', { value: sent, writable: false, configurable: true });
+    try {
+      expect(() => installHumanCheck(install, SIGNUP)).not.toThrow();
+      expect(window.fetch).toBe(sent);
+    } finally {
+      Object.defineProperty(window, 'fetch', { value: sent, writable: true, configurable: true });
+    }
+  });
+
+  it('should ignore the signal of a Request object when the call says there is none', async () => {
+    challenge = loads;
+    installHumanCheck(install, SIGNUP);
+    const controller = new AbortController();
+    const url = new URL(SIGNUP.path, window.location.href);
+    const request = new Request(url, { ...POST, signal: controller.signal });
+    const outcome = window.fetch(request, { signal: null });
+    controller.abort(new Error('left'));
+    await vi.advanceTimersByTimeAsync(3000);
+    await outcome;
+    expect(sent).toHaveBeenCalledTimes(1);
+  });
+
+  it('should read the headers of the request once (some can be read only once)', async () => {
+    installHumanCheck(install, SIGNUP);
+    const headers = vi.fn(() => ({ 'x-a': '1' }));
+    const init = Object.defineProperty({ method: 'POST' }, 'headers', { get: headers });
+    await window.fetch(SIGNUP.path, init);
+    expect(headersSent().get('x-a')).toBe('1');
+    expect(headers).toHaveBeenCalledTimes(1);
   });
 });

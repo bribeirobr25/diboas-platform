@@ -180,7 +180,10 @@ _The investor vertical and its room were removed on 2026-10-30 (founder, registe
   BotID gets a stand-in without a body, and one line of ours sends the real request, with BotID's
   headers or, after 3 s or a failure, without them. The log says `challenge: 'missing'` for those;
   never count them as bots. **Before Stage 2 or Stage 3:** decide what happens to people whose script
-  did not load, and test the stand-in against Deep Analysis' second script (`p.js`).
+  did not load, and test the stand-in against Deep Analysis' second script (`p.js`), also when other
+  code puts an older `fetch` back during the wait. After an unanswered try the next one waits only
+  0.5 s. The module never throws: it runs before the page starts, so an error there (an extension that
+  locks `fetch`) would leave every button dead.
 - **CSP:** the proxy makes the challenge same-origin, so `'self'` covers it; any CSP change for it
   needs a browser-console check.
 - **E2E:** BotID blocks automation on protected routes in production-like environments; tests
