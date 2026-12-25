@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "Möchtest du sehen, wie die Rechnung funktioniert?",
-      "body": "Im <calculator>Zinseszins-Rechner</calculator> kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld. Wenn die Veränderung nicht fest ist, kann der Wert auch fallen: <growth>Geld wächst nicht immer gleichmäßig</growth>."
+      "body": "Im Zinseszins-Rechner kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld. Wenn die Veränderung nicht fest ist, kann der Wert auch fallen: <growth>Geld wächst nicht immer gleichmäßig</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: amtliche Darstellung von Franklins Vermächtnis (Executive Order 294, 1990)",

@@ -31,9 +31,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'money-objective',
     blocks: {
       beat2Media: 'calculatorVignettes',
-      beat3Tool: { kind: 'embeddedCalculator' },
-      extraNamespaces: ['tools-shared'], // UsdEquivalentBadge inside the embedded calculator
-      needsMarketData: true, // A8: prime the market snapshot before render
+      beat3Tool: { kind: 'toolPanel', tool: 'compound-lesson' },
       // Approved Talk-1 quiz (docs §5): Q1 correct = (b), Q2 correct = (a).
       quiz: { correctIndexes: [1, 0] },
     },
@@ -51,7 +49,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'compound-interest',
     next: 'pay-yourself-first',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/goal-savings' },
+      beat3Tool: { kind: 'toolPanel', tool: 'goal-savings' },
       example: { beat: 'beat3', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
@@ -89,7 +87,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'pay-yourself-first',
     next: 'seventy-percent',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/compound-interest' },
+      beat3Tool: { kind: 'toolPanel', tool: 'compound-interest' },
       example: { beat: 'beat3', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },

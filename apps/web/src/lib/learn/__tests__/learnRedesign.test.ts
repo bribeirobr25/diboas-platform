@@ -125,11 +125,11 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
 });
 
 // Docs #413. Written by hand, never read from the catalogue under test.
-const TOOL_SECTION: Record<string, [calculator: string, section: string]> = {
-  en: ['Back to the calculator', 'Back to the tool section'],
-  'pt-BR': ['Voltar à calculadora', 'Voltar à seção da ferramenta'],
-  es: ['Volver a la calculadora', 'Volver a la sección de la herramienta'],
-  de: ['Zurück zum Rechner', 'Zurück zum Abschnitt mit dem Rechner'],
+const TOOL_SECTION: Record<string, [talk1: string, others: string]> = {
+  en: ['Back to the example', 'Back to the tool section'],
+  'pt-BR': ['Voltar ao exemplo', 'Voltar à seção da ferramenta'],
+  es: ['Volver al ejemplo', 'Volver a la sección de la herramienta'],
+  de: ['Zurück zum Beispiel', 'Zurück zum Abschnitt mit dem Rechner'],
 };
 /** Shared labels of `learn.json`: the example's caption, Talk 1's three lines, its date line. */
 const LABELS: Record<string, [caption: string, lines: string[], updated: string]> = {
@@ -197,17 +197,18 @@ const LEGAL_LINES: Record<string, [disclosure: string, lesson: string, toolPages
 describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (locale) => {
   const talks = Object.values(LESSONS);
 
-  it('should name the part the end button leads to: the calculator in Talk 1, else the tool section', () => {
+  it('should name the part the end button leads to: the example in Talk 1, else the tool section', () => {
     for (const talk of talks)
       expect(at(read(locale, talk.namespace), 'beat3.cta.primary'), talk.id).toBe(
-        TOOL_SECTION[locale][talk.blocks.beat3Tool.kind === 'embeddedCalculator' ? 0 : 1]
+        TOOL_SECTION[locale][talk.id === 'compound-interest' ? 0 : 1]
       );
   });
 
   it('should frame a paragraph with real amounts as the worked example, with a result in bold', () => {
     for (const talk of talks) {
-      const { example, beat3Tool } = talk.blocks;
-      expect(Boolean(example), talk.id).toBe(beat3Tool.kind === 'toolCard');
+      const { example } = talk.blocks;
+      // Talk 1's table and calculator are its example.
+      expect(Boolean(example), talk.id).toBe(talk.id !== 'compound-interest');
       if (!example) continue;
       const text = at(
         read(locale, talk.namespace),

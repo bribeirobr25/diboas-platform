@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "Ficou com curiosidade sobre a conta?",
-      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
+      "body": "Na calculadora de juros compostos, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",

@@ -8,7 +8,8 @@
  * Phase 0 (learn redesign plan, 2026-07-15):
  * - ROADMAP_CARD_VIEWED replaced ROADMAP_CARD_CLICKED (impression, not a fake
  *   button; a11y fix B-2).
- * - TOOL_DEEPLINK_CLICKED: the lesson -> tool edge of the funnel (B-4).
+ * - TOOL_DEEPLINK_CLICKED: the lesson -> tool edge of the funnel (B-4): the first opening of the
+ *   calculator in the talk (`inline: true`), or a link to a tool's page (docs #415).
  * - LESSON_COMPLETED KPI definition: the lesson counts as completed when the
  *   end-of-content CTA group becomes >=50% visible, once per mount.
  *   Dashboards depend on this definition staying stable.

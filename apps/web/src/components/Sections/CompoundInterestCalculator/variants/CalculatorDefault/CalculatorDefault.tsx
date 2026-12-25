@@ -9,15 +9,23 @@ import {
   calculateCompoundProjectionPathDependent,
   CALCULATOR_EVENTS,
   DEBOUNCE_MS,
+  INPUT_BOUNDS,
   LESSON_DEFAULT_INPUT_BY_LOCALE,
   MAX_RETROSPECTIVE_YEARS,
   type CalculatorInput,
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
+import { useTypedNumber } from '@/lib/tools/useTypedNumber';
+import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
+import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
+import { parseAmountInput } from '@/lib/tools/amountInput';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
+
+/** Ten digits or more, grouped or not: past the limit in every language, so the field shows the limit. */
+const TOO_LONG = /^(\d{10,}|\d{1,3}([.,]\d{3}){3,})$/;
 
 interface CalculatorDefaultProps {
   /** Optional override for the initial state — useful for Storybook. */
@@ -44,6 +52,11 @@ interface CalculatorDefaultProps {
    * C6 close (TOOLS_41_DEFECTS_FIX_PLAN.md §4.5, 2026-05-26): see factory prop.
    */
   recurringSliderMax?: number;
+  /**
+   * `contextual` is the calculator inside a talk or story (docs #415): same inputs, same math, but neutral words,
+   * four equal lines and the assumptions in plain sight.
+   */
+  presentation?: 'standard' | 'contextual';
 }
 
 export function CalculatorDefault({
@@ -54,6 +67,7 @@ export function CalculatorDefault({
   engine = 'lesson',
   enablePathDependent = false,
   recurringSliderMax,
+  presentation = 'standard',
 }: CalculatorDefaultProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
@@ -110,12 +124,6 @@ export function CalculatorDefault({
   // slider drag without holding back the chart's underlying data.
   const [displayedOutput, setDisplayedOutput] = useState<CalculatorOutput>(liveOutput);
 
-  // Debounced display update
-  useEffect(() => {
-    const t = setTimeout(() => setDisplayedOutput(liveOutput), DEBOUNCE_MS.display);
-    return () => clearTimeout(t);
-  }, [liveOutput]);
-
   // Debounced analytics — fires only after user has stopped interacting
   const analyticsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastReportedRef = useRef<string>('');
@@ -154,15 +162,54 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
+  const amount = useTypedNumber({
+    value: input.amount,
+    ...INPUT_BOUNDS.amount,
+    read: (text) => (TOO_LONG.test(text.trim()) ? Infinity : parseAmountInput(text, locale)),
+    format: (value) => (locale === 'en' ? String(value) : String(value).replace('.', ',')),
+    onValue: (value) => setInputClamped((prev) => ({ ...prev, amount: value })),
+    onLeave: 'explain',
+  });
+  const years = useTypedNumber({
+    value: input.years,
+    min: INPUT_BOUNDS.years.min,
+    max: retrospective ? MAX_RETROSPECTIVE_YEARS : INPUT_BOUNDS.years.max,
+    read: (text) => (/^\d{1,3}$/.test(text.trim()) ? Number(text) : null),
+    format: String,
+    onValue: (value) => setInputClamped((prev) => ({ ...prev, years: value })),
+    onLeave: 'restore',
+  });
+  const isWaiting = amount.isWaiting || years.isWaiting;
+
+  // Debounced display update. After a half-typed number the results come back with the new figures, never the old ones.
+  const [isStale, setIsStale] = useState(false);
+  if (isWaiting && !isStale) setIsStale(true);
+  useEffect(() => {
+    if (isWaiting) return undefined;
+    const t = setTimeout(() => {
+      setDisplayedOutput(liveOutput);
+      setIsStale(false);
+    }, DEBOUNCE_MS.display);
+    return () => clearTimeout(t);
+  }, [liveOutput, isWaiting]);
+
+  const isContextual = presentation === 'contextual';
+  // Inside a talk or story the explanation of the years is text: a mark that needs a mouse helps nobody on a phone.
+  const yearsInText = isContextual || engine === 'lesson';
+  const yearsNote = intl.formatMessage({ id: 'learn-compound-interest.calculator.yearsTooltip' });
+  const contextual = (key: string) =>
+    intl.formatMessage({ id: `tools-shared.contextual.compound.${key}` });
   const disclaimer = intl.formatMessage({
-    id:
-      engine === 'lesson'
+    id: isContextual
+      ? 'tools-shared.contextual.compound.disclaimer'
+      : engine === 'lesson'
         ? 'learn.redesign.lessonCalculator.disclaimer'
         : 'common.disclaimers.educationalProjection',
   });
   const lastUpdatedLabel = intl.formatMessage({
-    id:
-      engine === 'lesson'
+    id: isContextual
+      ? 'tools-shared.contextual.compound.lastUpdated'
+      : engine === 'lesson'
         ? 'learn.redesign.lessonCalculator.lastUpdatedLabel'
         : 'learn-compound-interest.lesson.lastUpdated.label',
   });
@@ -174,21 +221,18 @@ export function CalculatorDefault({
       ? intl.formatMessage({ id: 'learn-compound-interest.calculator.calibrationNote' })
       : '';
 
-  const modeForwardLabel = intl.formatMessage({ id: 'tools-shared.calculatorMode.forward' });
-  const modeRetrospectiveLabel = intl.formatMessage({
-    id: 'tools-shared.calculatorMode.retrospective',
-  });
-  const modeAriaLabel = intl.formatMessage({ id: 'tools-shared.calculatorMode.ariaLabel' });
-  const modeRetrospectiveHint = intl.formatMessage(
-    { id: 'tools-shared.calculatorMode.retrospectiveHint' },
-    { years: MAX_RETROSPECTIVE_YEARS }
-  );
+  // Asked for only where the switch is shown: the panels send no texts for it.
+  const mode = (key: string) =>
+    intl.formatMessage(
+      { id: `tools-shared.calculatorMode.${key}` },
+      { years: MAX_RETROSPECTIVE_YEARS }
+    );
 
   return (
     <div className={`${styles.calculator} ${className ?? ''}`}>
       {enablePathDependent && (
         <>
-          <div className={styles.modeToggle} role="tablist" aria-label={modeAriaLabel}>
+          <div className={styles.modeToggle} role="tablist" aria-label={mode('ariaLabel')}>
             <button
               type="button"
               role="tab"
@@ -196,7 +240,7 @@ export function CalculatorDefault({
               className={`${styles.modeButton} ${!retrospective ? styles.modeButtonActive : ''}`}
               onClick={() => handleSetRetrospective(false)}
             >
-              {modeForwardLabel}
+              {mode('forward')}
             </button>
             <button
               type="button"
@@ -205,10 +249,10 @@ export function CalculatorDefault({
               className={`${styles.modeButton} ${retrospective ? styles.modeButtonActive : ''}`}
               onClick={() => handleSetRetrospective(true)}
             >
-              {modeRetrospectiveLabel}
+              {mode('retrospective')}
             </button>
           </div>
-          {retrospective && <p className={styles.modeHint}>{modeRetrospectiveHint}</p>}
+          {retrospective && <p className={styles.modeHint}>{mode('retrospectiveHint')}</p>}
         </>
       )}
       <CalculatorInputs
@@ -216,12 +260,44 @@ export function CalculatorDefault({
         onChange={setInputClamped}
         maxYearsOverride={retrospective ? MAX_RETROSPECTIVE_YEARS : undefined}
         recurringSliderMax={recurringSliderMax}
+        hideYearsTooltip={yearsInText}
+        amount={amount}
+        years={years}
       />
-      <CalculatorOutputs output={displayedOutput} reducedMotion={reducedMotion} engine={engine} />
+      <div className={isWaiting || isStale ? styles.waiting : undefined}>
+        <CalculatorOutputs
+          output={displayedOutput}
+          reducedMotion={reducedMotion}
+          engine={engine}
+          presentation={presentation}
+        />
+      </div>
+      {isContextual ? (
+        <div className={styles.calibrationNote}>
+          <p className={styles.assumptionsTitle}>{contextual('assumptionsTitle')}</p>
+          <ul className={styles.assumptions}>
+            <li>{contextual('rateNote')}</li>
+            <li>{contextual('bankNote')}</li>
+            {engine === 'tool' && isHedgedCurrency(LOCALE_CURRENCY[input.locale]) ? (
+              <li>{contextual('currencyNote')}</li>
+            ) : null}
+            <li>{contextual('costNote')}</li>
+            <li>{yearsNote}</li>
+          </ul>
+        </div>
+      ) : null}
       {engine === 'lesson' ? (
-        <p className={styles.calibrationNote}>
-          {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
-        </p>
+        <>
+          <p className={styles.calibrationNote}>{yearsNote}</p>
+          <p className={styles.calibrationNote}>
+            {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
+          </p>
+          {isHedgedCurrency(LOCALE_CURRENCY[input.locale]) ? (
+            <p className={styles.calibrationNote}>
+              {intl.formatMessage({ id: 'tools-shared.contextual.lessonDiffers' })}
+            </p>
+          ) : null}
+        </>
       ) : null}
       {calibrationNote && <p className={styles.calibrationNote}>{calibrationNote}</p>}
       <p className={styles.disclaimer}>

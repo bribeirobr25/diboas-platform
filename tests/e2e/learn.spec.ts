@@ -8,8 +8,16 @@
  * The start page and its search: learnLibrary.spec.ts.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { settled } from './helpers/settled';
+
+/** Talk 1's calculator starts closed (docs #415). The page may still be starting, so a lost click is made again. */
+const openCalculator = (page: Page) =>
+  expect(async () => {
+    const button = page.locator('#beat3 button[aria-expanded]');
+    if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+    await expect(page.locator('li[data-scenario]')).toHaveCount(4, { timeout: 3000 });
+  }).toPass();
 
 test.describe('All conversations (/en/learn/conversations)', () => {
   test('renders the seven talks in three numbered lists', async ({ page }) => {
@@ -116,6 +124,7 @@ test.describe('Talk layout', () => {
       await page.emulateMedia({ reducedMotion });
       await page.goto('/en/learn/compound-interest');
       await settled(page);
+      await openCalculator(page);
       const lines = await page.locator('path[data-scenario]').evaluateAll((paths) =>
         paths.map((p) => {
           const style = getComputedStyle(p);
@@ -194,6 +203,7 @@ test.describe('Talk layout', () => {
     for (const locale of ['pt-BR', 'de']) {
       await page.goto(`/${locale}/learn/compound-interest`);
       await settled(page);
+      await openCalculator(page);
       const out = await page.locator('li[data-scenario]').evaluateAll((items) =>
         items.map((item) => {
           const list = (item.parentElement as Element).getBoundingClientRect();

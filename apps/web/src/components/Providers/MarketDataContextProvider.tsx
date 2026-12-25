@@ -27,7 +27,8 @@ import { marketDataService, type MarketDataSnapshot } from '@/lib/market-data';
 interface MarketDataContextProviderProps {
   /**
    * The server's snapshot. The tools layout sends it without the monthly series
-   * (`toClientSnapshot`, C2-S G4); the home, business and Learn pages still send the full one
+   * (`toClientSnapshot`, C2-S G4); the Learn pages do the same (docs #415); the home and business
+   * pages still send the full one
    * (their half is the webapp lane's).
    */
   initialSnapshot: Omit<MarketDataSnapshot, 'monthlySeries'>;

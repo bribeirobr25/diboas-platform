@@ -1,5 +1,6 @@
 /** The data of a Learn story (docs #387). Texts live in the `stories` namespace under the same ids. */
 import type { OGPageType } from '@/lib/og';
+import type { PanelTool } from '@/lib/tools/panels';
 
 export type StorySourceLanguage = 'en' | 'pt' | 'es' | 'de';
 
@@ -26,7 +27,8 @@ export type StoryBlock =
       folded?: true;
     }
   | { kind: 'figure'; id: StoryFigureId }
-  | { kind: 'nextStep' }
+  /** `tool`: the calculator its text names, to open right below it (docs #415). One per story. */
+  | { kind: 'nextStep'; tool?: PanelTool }
   | { kind: 'details' };
 
 /** An archive picture. Alt text and caption are `photos.<id>.*` in the catalogue. */

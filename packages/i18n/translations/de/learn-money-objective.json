@@ -25,11 +25,10 @@
     "title": "Stellen wir uns ein Ziel vor",
     "intro": [
       "Kostet eine Reise 600 € und du hast bereits 200 €, **fehlen 400 €**. Auf vier Monate verteilt wären das **100 € pro Monat**, wenn der Preis gleich bleibt und es keine Zinsen gibt.",
-      "Im separaten Zielsparen-Rechner kannst du Einzahlungsbeträge, Zeiträume und illustrative Szenarien ausprobieren. Kein Geld wird bewegt, nichts wird versprochen. Die Szenarien können Annahmen zu Wechselkursen enthalten; unser Beispiel ist nur Subtraktion und Division."
+      "Im Rechner unten kannst du Einzahlungsbeträge, Zeiträume und illustrative Szenarien ausprobieren. Kein Geld wird bewegt, nichts wird versprochen. Die Szenarien können Annahmen zu Wechselkursen enthalten; unser Beispiel ist nur Subtraktion und Division."
     ],
     "toolTagline": "Dein Ziel, deine Zahlen.",
     "afterTool": "Ein Ziel hilft, sich einen Plan vorzustellen. Es ist keine Pflicht.",
-    "toolDeepLink": "Wenn du ein Beispiel ausprobieren möchtest: <link>Zielsparen-Rechner öffnen</link>",
     "wrap": [
       "Ein Name macht sichtbar, was wichtig ist, finanziert das Ziel aber nicht von selbst. Als Nächstes sprechen wir darüber, wann man Geld beiseitelegen kann."
     ],

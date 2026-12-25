@@ -103,5 +103,35 @@
     "appCtaHeadline": "Seu plano, com dinheiro de teste.",
     "appCtaBody": "Monte seu próprio plano no App. Não envolve dinheiro real.",
     "ctaLabel": "Entrar na lista de espera"
+  },
+  "contextual": {
+    "open": {
+      "compound-lesson": "Experimentar o exemplo de juros compostos",
+      "compound-interest": "Experimentar: Juros compostos",
+      "goal-savings": "Experimentar: Poupança por metas"
+    },
+    "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
+    "close": "Fechar ferramenta",
+    "loading": "Carregando a ferramenta…",
+    "error": "A ferramenta não carregou. O que você estava fazendo nesta tela continua como estava.",
+    "retry": "Tentar novamente",
+    "fullTool": "Abrir a ferramenta completa no site",
+    "lessonDiffers": "A ferramenta completa também inclui uma variação suposta do câmbio. Por isso, os resultados dela são diferentes.",
+    "compound": {
+      "bank": "Referência bancária estimada",
+      "conservative": "Cenário ilustrativo ({scenarioConservative})",
+      "historical": "Cenário ilustrativo ({scenarioHistorical})",
+      "optimistic": "Cenário ilustrativo ({scenarioOptimistic})",
+      "recurringSummary": "Em {years, plural, one {# ano} other {# anos}}, aportes equivalentes a {amount} por mês poderiam virar…",
+      "oneTimeSummary": "Em {years, plural, one {# ano} other {# anos}}, um depósito único de {amount} poderia virar…",
+      "chartAriaLabel": "Gráfico de crescimento composto ilustrativo, com uma referência bancária e três cenários de taxa constante; não é uma previsão.",
+      "assumptionsTitle": "O que este exemplo supõe",
+      "rateNote": "Cada exemplo usa a mesma taxa todos os anos. Os resultados reais mudam de um ano para outro e podem ser negativos.",
+      "bankNote": "A referência bancária é uma estimativa para o idioma desta página, não a taxa da sua conta.",
+      "currencyNote": "As taxas dos três cenários são em dólar. Os resultados também incluem uma variação anual suposta do câmbio, baseada em anos passados. Ela pode ser diferente.",
+      "costNote": "Custos, impostos e aumento de preços não estão incluídos.",
+      "disclaimer": "Projeção apenas educativa. Não é recomendação financeira. Desempenho passado não garante resultados futuros. Todo investimento envolve risco; você pode perder dinheiro. O diBoaS não é um banco.",
+      "lastUpdated": "Última atualização das premissas da calculadora:"
+    }
   }
 }

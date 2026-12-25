@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "Curious about the arithmetic?",
-      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money. When the change is not fixed, the value can also fall: <growth>Growth is not a straight line</growth>."
+      "body": "In the compound interest calculator you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money. When the change is not fixed, the value can also fall: <growth>Growth is not a straight line</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: official record of Franklin's gift (Executive Order 294, 1990)",

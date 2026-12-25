@@ -1,15 +1,34 @@
 import { notFound } from 'next/navigation';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
-import { PageI18nProvider } from '@/components/Providers';
+import { MarketDataContextProvider, PageI18nProvider } from '@/components/Providers';
+import { ToolPanel } from '@/components/Sections/ToolPanel';
 import { StructuredData } from '@/components/SEO/StructuredData';
 import { B2C_FOOTER_DISCLOSURES, B2C_FOOTER_NAV } from '@/config/landing-b2c';
 import { ROUTES } from '@/config/routes';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
+import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { SEOMetadataFactory } from '@/lib/seo';
-import { getStory, type StoryId } from '@/lib/stories/registry';
+import { getStory, storyTool, type StoryId } from '@/lib/stories/registry';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
+import type { PanelTool } from '@/lib/tools/panels';
 import { StoryArticle } from './StoryArticle';
+
+/** A story sends no texts to the browser; its calculator brings its own, and the market data it starts with. */
+async function StoryToolPanel({ tool, locale }: { tool: PanelTool; locale: SupportedLocale }) {
+  const [messages, snapshot] = await Promise.all([
+    loadPanelMessages(locale, tool),
+    marketDataService.get(),
+  ]);
+  return (
+    <PageI18nProvider pageMessages={messages}>
+      <MarketDataContextProvider initialSnapshot={toClientSnapshot(snapshot)}>
+        <ToolPanel tool={tool} />
+      </MarketDataContextProvider>
+    </PageI18nProvider>
+  );
+}
 
 /**
  * The page around a Learn story. The article is rendered on the server from its texts, so its catalogue never goes to
@@ -19,6 +38,7 @@ export async function StoryPage({ id, locale: localeParam }: { id: StoryId; loca
   if (!isValidLocale(localeParam)) notFound();
   const locale = localeParam as SupportedLocale;
   const story = getStory(id);
+  const tool = storyTool(story);
   const [messages, footerMessages] = await Promise.all([
     loadPageNamespaces(locale, ['stories', 'learn']),
     loadPageNamespaces(locale, ['landing-b2c']),
@@ -41,7 +61,12 @@ export async function StoryPage({ id, locale: localeParam }: { id: StoryId; loca
           enableReporting
           context={{ page: story.path }}
         >
-          <StoryArticle story={story} messages={messages} locale={locale} />
+          <StoryArticle
+            story={story}
+            messages={messages}
+            locale={locale}
+            toolPanel={tool ? <StoryToolPanel tool={tool} locale={locale} /> : null}
+          />
         </SectionErrorBoundary>
         <MinimalFooter
           taglineKey="landing-b2c.footer.tagline"

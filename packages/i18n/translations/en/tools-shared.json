@@ -103,5 +103,35 @@
     "appCtaHeadline": "Your plan, in play money.",
     "appCtaBody": "Set up a plan of your own in the App. No real money moves.",
     "ctaLabel": "Join the waitlist"
+  },
+  "contextual": {
+    "open": {
+      "compound-lesson": "Try the compound interest example",
+      "compound-interest": "Try: Compound Interest",
+      "goal-savings": "Try: Goal-Based Savings"
+    },
+    "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
+    "close": "Close calculator",
+    "loading": "Loading the calculator…",
+    "error": "The calculator did not load. Your work on this page is unchanged.",
+    "retry": "Try again",
+    "fullTool": "Open the complete tool on the website",
+    "lessonDiffers": "The complete tool also includes an assumed change of the exchange rate, so its results differ.",
+    "compound": {
+      "bank": "Estimated bank-rate reference",
+      "conservative": "Illustrative scenario ({scenarioConservative})",
+      "historical": "Illustrative scenario ({scenarioHistorical})",
+      "optimistic": "Illustrative scenario ({scenarioOptimistic})",
+      "recurringSummary": "In {years, plural, one {# year} other {# years}}, contributions equivalent to {amount} per month could become…",
+      "oneTimeSummary": "In {years, plural, one {# year} other {# years}}, one deposit of {amount} could become…",
+      "chartAriaLabel": "Illustrative compound growth using a bank reference and three constant-rate scenarios; not a forecast.",
+      "assumptionsTitle": "What this example assumes",
+      "rateNote": "Each example uses the same rate every year. Real results change from year to year and can be negative.",
+      "bankNote": "The bank reference is an estimate for the language of this page, not the rate of your account.",
+      "currencyNote": "The three scenario rates are in US dollars. Their results also include an assumed yearly change of the exchange rate, based on past years. It can turn out differently.",
+      "costNote": "Costs, taxes and rising prices are not included.",
+      "disclaimer": "Educational projection only. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a bank.",
+      "lastUpdated": "Calculator assumptions last updated:"
+    }
   }
 }

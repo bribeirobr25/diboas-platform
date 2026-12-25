@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "¿Te da curiosidad cómo funciona el cálculo?",
-      "body": "En la <calculator>calculadora de interés compuesto</calculator> puedes elegir una cantidad y un número de años. Sus tipos de interés son ejemplos ya fijados: no son el 5% de esta historia ni una promesa. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero. Cuando la variación no es fija, el valor también puede bajar: <growth>El dinero no siempre crece en línea recta</growth>."
+      "body": "En la calculadora de interés compuesto puedes elegir una cantidad y un número de años. Sus tipos de interés son ejemplos ya fijados: no son el 5% de esta historia ni una promesa. O lee <talk>Cómo puede crecer el dinero</talk>, una de nuestras conversaciones sobre el dinero. Cuando la variación no es fija, el valor también puede bajar: <growth>El dinero no siempre crece en línea recta</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial de la donación de Franklin (Orden Ejecutiva 294, 1990)",

@@ -62,14 +62,13 @@
       "Pode usar valores inventados. Escolha com que frequência e por quanto tempo. O gráfico compara uma referência bancária estimada na moeda do idioma selecionado com três taxas ilustrativas; ele não conhece a sua conta.",
       "A conta supõe taxas anuais constantes e aportes equivalentes mensais. Não representa as oscilações reais do mercado nem prevê o futuro."
     ],
-    "calculatorTagline": "Compare as hipóteses.",
-    "afterCalculator": "O que muda quando só o valor ou o prazo muda?",
-    "toolDeepLink": "Quer explorar a calculadora separadamente? <link>Abrir a ferramenta de juros compostos</link>",
+    "toolTagline": "Compare as hipóteses.",
+    "afterTool": "O que muda quando só o valor ou o prazo muda?",
     "wrap": [
       "Você não precisa de um aplicativo específico para entender os juros compostos. Uma meta dá sentido àquele número. É o assunto da próxima conversa."
     ],
     "cta": {
-      "primary": "Voltar à calculadora",
+      "primary": "Voltar ao exemplo",
       "next": "Próximo papo: {title}",
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",
@@ -79,7 +78,6 @@
   "calculator": {
     "amountLabel": "Valor",
     "oneTimeAmountLabel": "Depósito inicial",
-    "amountAriaLabel": "Valor por período",
     "cadenceLabel": "Com que frequência",
     "cadenceOptions": {
       "oneTime": "Uma vez",
@@ -91,7 +89,7 @@
       "yearly": "Uma vez por ano"
     },
     "yearsLabel": "Anos",
-    "yearsTooltip": "Uma vez = depósito único no início. Diário usa 365 dias; semanal 52; mensal 12; trimestral 4; semestral 2; anual 1.",
+    "yearsTooltip": "Uma vez = depósito único no início. Diário usa 365 dias; semanal 52; mensal 12; a cada 3 meses 4; a cada 6 meses 2; uma vez por ano 1.",
     "outputBank": "Seu banco",
     "outputConservative": "Conservador ({scenarioConservative})",
     "outputHistorical": "Histórico ({scenarioHistorical})",
@@ -102,7 +100,6 @@
     "tableHeaderScenario": "Cenário",
     "tableHeaderRate": "Taxa anual",
     "tableHeaderTotal": "Após {years, plural, one {# ano} other {# anos}}",
-    "loadingState": "Calculando…",
     "calibrationNote": "Os três exemplos usam taxas anuais constantes: {scenarioConservative}, {scenarioHistorical} e {scenarioOptimistic}. Não representam garantias, trajetórias passadas reais nem probabilidades de resultado. A referência bancária é uma estimativa da região associada ao idioma, não a taxa da sua própria conta. O modelo da aula não inclui inflação, câmbio, custos ou impostos."
   },
   "quiz": {
