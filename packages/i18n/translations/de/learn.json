@@ -124,7 +124,7 @@
       "practiceNote": "Der Übungsmodus verwendet fiktive Guthaben, kein echtes Geld.",
       "quizNote": "Die Antworten helfen beim Lernen. Sie bewerten nicht deine Finanzen.",
       "explore": "Mehr entdecken",
-      "disclosure": "Ich stehe hinter diBoaS, also prüf die Rechnung selbst. Ich sage dir nicht, was du tun sollst.",
+      "disclosure": "Ich stehe hinter diBoaS. Prüfe die Rechnung selbst; dieses Gespräch dient dem Lernen und ist keine Finanzberatung.",
       "exampleCaption": "Rechenbeispiel"
     },
     "sourceLabels": {
@@ -149,7 +149,8 @@
       "outputConservative": "Beispiel A ({scenarioConservative})",
       "outputHistorical": "Beispiel B ({scenarioHistorical})",
       "outputOptimistic": "Beispiel C ({scenarioOptimistic})",
-      "lastUpdatedLabel": "Annahmen des Rechners zuletzt aktualisiert:"
+      "lastUpdatedLabel": "Annahmen des Rechners zuletzt aktualisiert:",
+      "disclaimer": "Dieser Rechner ist ein Lernbeispiel mit angenommenen konstanten Jahreszinssätzen. Es wird kein echtes Geld bewegt. Echte Anlagen können Risiken, Kosten und Steuern mit sich bringen. Vergangene Ergebnisse garantieren keine zukünftigen Ergebnisse. Verwende bei echten Anlagen nur Geld, das du verlieren kannst. diBoaS ist keine Bank und deine Gelder sind nicht versichert."
     }
   },
   "stories": {

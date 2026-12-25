@@ -124,7 +124,7 @@
       "practiceNote": "Practice uses fictitious credits, not real money.",
       "quizNote": "Your answers are for learning, not an assessment of your finances.",
       "explore": "Keep exploring",
-      "disclosure": "I run diBoaS, so check the math yourself. I'm not going to tell you what to do.",
+      "disclosure": "I run diBoaS. Check the math yourself; this conversation is educational, not financial advice.",
       "exampleCaption": "Worked example"
     },
     "sourceLabels": {
@@ -149,7 +149,8 @@
       "outputConservative": "Example A ({scenarioConservative})",
       "outputHistorical": "Example B ({scenarioHistorical})",
       "outputOptimistic": "Example C ({scenarioOptimistic})",
-      "lastUpdatedLabel": "Calculator assumptions last updated:"
+      "lastUpdatedLabel": "Calculator assumptions last updated:",
+      "disclaimer": "This calculator is an educational example using assumed constant annual rates. No real money is moved. Real investments can involve risk, costs and taxes, and past results do not guarantee future results. Use only money you can afford to lose for real investments. diBoaS is not a bank and your funds are not insured."
     }
   },
   "stories": {
