@@ -7,13 +7,14 @@
  * Usage:
  *   sendEmailAsync('welcome', recipientEmail, data, locale);
  *
- * One place for the retry, the delivery row and `runAfterResponse`, instead of one per route.
+ * One place for the delivery row and `runAfterResponse`, instead of one per route. Trying again is
+ * the provider's work (`packages/email/src/providers/ResendProvider.ts`, 5.1184).
  */
 
 import { runAfterResponse } from '@/lib/api/runAfterResponse';
 import { Logger } from '@/lib/monitoring/Logger';
 import { logEmailDelivery, type DeliveryTemplate } from '@/lib/email/deliveryLogger';
-import { CircuitBreaker } from '@/lib/utils/CircuitBreaker';
+
 type EmailServiceMethod =
   'sendWelcome' | 'sendReferralSuccess' | 'sendDeletionConfirmation' | 'sendDeletionComplete';
 
@@ -21,45 +22,29 @@ type EmailServiceMethod =
 type EmailSendFn = (
   email: string,
   payload: Record<string, unknown>
-) => Promise<{ success: boolean; messageId?: string; error?: string }>;
+) => Promise<{ success: boolean; messageId?: string; error?: string; tries?: number }>;
 
-/** Circuit breaker for the Resend API — opens after 3 consecutive failures, resets after 60s */
-const resendCircuit = new CircuitBreaker({ failureThreshold: 3, resetTimeout: 60_000 });
+/** An email never waits longer for its optional extra data, and is never lost for want of it. */
+const EXTRA_DATA_MS = 2000;
 
-/**
- * Determine whether an email service error is a client error (4xx) that should NOT be retried.
- * Network errors and 5xx server errors are retryable.
- */
-function isClientError(error: unknown): boolean {
-  if (error instanceof Error) {
-    // Resend SDK and fetch errors often include status codes in the message
-    const match = error.message.match(/\b(4\d{2})\b/);
-    if (match) return true;
+async function readExtraData(
+  read: () => Promise<Record<string, unknown>>,
+  template: DeliveryTemplate
+): Promise<Record<string, unknown>> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const tooLate = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('no answer in time')), EXTRA_DATA_MS);
+    });
+    return await Promise.race([read(), tooLate]);
+  } catch (error) {
+    Logger.warn(`[Email] ${template} email goes out without its extra data`, {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return {};
+  } finally {
+    clearTimeout(timer);
   }
-  return false;
-}
-
-/**
- * Call an async function with exponential-backoff retry.
- * Retries on 5xx / network errors only; 4xx errors are thrown immediately.
- */
-async function callWithRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    try {
-      return await fn();
-    } catch (error) {
-      // Don't retry client errors (4xx)
-      if (isClientError(error)) throw error;
-
-      if (attempt === maxAttempts) throw error;
-      const delay = Math.pow(2, attempt - 1) * 1000; // 1s, 2s, 4s
-      Logger.warn(`[Email] Attempt ${attempt}/${maxAttempts} failed, retrying in ${delay}ms`, {
-        error: error instanceof Error ? error.message : String(error),
-      });
-      await new Promise((resolve) => setTimeout(resolve, delay));
-    }
-  }
-  throw new Error('Unreachable');
 }
 
 interface SendEmailOptions {
@@ -78,7 +63,7 @@ interface SendEmailOptions {
   recordDelivery: boolean;
   /** Data payload passed to the email service method */
   data: Record<string, unknown>;
-  /** Optional: additional setup before calling the method (e.g., fetching founding member count) */
+  /** Data the email can do without (the founding-member count); it goes out even if this fails. */
   enrichData?: () => Promise<Record<string, unknown>>;
 }
 
@@ -93,11 +78,9 @@ export function sendEmailAsync(options: SendEmailOptions): void {
   const execute = async (): Promise<void> => {
     const { createEmailService, sendViaResend } = await import('@diboas/email');
 
-    let finalData = data;
-    if (enrichData) {
-      const extra = await enrichData();
-      finalData = { ...data, ...extra };
-    }
+    const finalData = enrichData
+      ? { ...data, ...(await readExtraData(enrichData, template)) }
+      : data;
 
     const emailService = createEmailService({ send: sendViaResend });
     const serviceFn = emailService[method] as unknown as EmailSendFn | undefined;
@@ -107,14 +90,19 @@ export function sendEmailAsync(options: SendEmailOptions): void {
       return;
     }
 
-    const result = await resendCircuit.execute(() =>
-      callWithRetry(() => serviceFn.call(emailService, recipient, finalData))
-    );
+    const result = await serviceFn.call(emailService, recipient, finalData);
 
     if (result.success) {
       Logger.info(`[Email] ${template} email sent`, { email: recipient });
+      // The only trace of a mail service in trouble before emails are lost.
+      if ((result.tries ?? 1) > 1)
+        Logger.warn(`[Email] ${template} email needed more than one try`, { tries: result.tries });
     } else {
-      Logger.error(`[Email] ${template} email failed`, { email: recipient, error: result.error });
+      Logger.error(`[Email] ${template} email failed`, {
+        email: recipient,
+        error: result.error,
+        tries: result.tries,
+      });
     }
 
     if (recordDelivery) {

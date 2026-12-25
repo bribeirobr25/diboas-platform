@@ -18,7 +18,7 @@ diBoaS is a pre-launch marketing site with waitlist functionality, the Money Too
 - **Testing:** Vitest 5.1.2, @vitest/coverage-v8, Lighthouse CI, Playwright + axe-core (accessibility)
 - **Monitoring:** Sentry 10.78.x (errors; browser traces only after a consent that names them, none yet), PostHog (product analytics), GA4 (traffic), web-vitals
 - **Security:** DOMPurify 3.5.2, Upstash Redis (rate limiting), AES-256-GCM encryption, HMAC blind indexing
-- **Email:** Resend (transactional email with circuit breaker)
+- **Email:** Resend (transactional email, up to four tries)
 - **Database:** Neon PostgreSQL (serverless)
 - **Component dev:** Storybook 10.5.x
 - **Hosting:** Vercel (auto-deploy from main branch)
@@ -210,7 +210,7 @@ All pages available in `/en`, `/pt-BR`, `/es`, `/de`.
 - **GDPR consent-gated analytics:** GA4 + PostHog only after "Accept"
 - **PII encryption:** AES-256-GCM with HMAC blind indexing
 - **Distributed rate limiting:** Upstash Redis with in-memory fallback
-- **Email circuit breaker:** 3-layer resilience (retry + client error detection + circuit breaker)
+- **Email:** up to four tries with one key, so Resend does not send it twice
 - **Database query timeouts:** 8s timeout prevents hung serverless functions
 - **11-calculator tool suite** (money-jobs entry point + 8 forward + asset-history retrospective + tools landing) with split engine (lesson non-hedged vs tools currency-hedged for non-USD locales); canonical effective-rate model `(1 + usdYield)(1 + localDep) − 1`
 - **Service-agnostic numeric data:** all rates, inflation, depreciation, fees flow through `marketDataService.getSync()` (provider-swap-ready for live API)

@@ -5,7 +5,7 @@
  * required, so every call site states it. The deletion-complete email goes to a person already
  * erased and passes `false` (pinned in WaitlistApplicationService.test.ts).
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const send = vi.fn();
 vi.mock('@diboas/email', () => ({
@@ -98,5 +98,95 @@ describe('AFTER-RESPONSE-1 · an email and its delivery row are one kept piece o
       {},
       expect.any(Error)
     );
+  });
+});
+
+describe('EMAIL-RETRY-1 · sendEmailAsync leaves the tries to the provider', () => {
+  beforeEach(() => {
+    send.mockReset();
+    logEmailDelivery.mockReset();
+    vi.mocked(Logger.warn).mockClear();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('should call the provider for every email, also after many failures', async () => {
+    send.mockResolvedValue({ success: false, error: 'application_error (500): x' });
+    for (let i = 0; i < 5; i++) sendEmailAsync({ ...BASE, recordDelivery: true });
+    await settle();
+    expect(send).toHaveBeenCalledTimes(5);
+    expect(logEmailDelivery).toHaveBeenCalledTimes(5);
+  });
+
+  it('should call the provider once per email when it throws every time', async () => {
+    vi.useFakeTimers();
+    send.mockRejectedValue(new Error('away'));
+    for (let i = 0; i < 5; i++) {
+      sendEmailAsync({ ...BASE, recordDelivery: true });
+      await vi.advanceTimersByTimeAsync(20_000);
+    }
+    expect(send).toHaveBeenCalledTimes(5);
+  });
+
+  it('should log why an email was lost, after how many tries', async () => {
+    const error = 'application_error (500): x';
+    send.mockResolvedValue({ success: false, error, tries: 4 });
+    sendEmailAsync({ ...BASE, recordDelivery: false });
+    await settle();
+    expect(Logger.error).toHaveBeenCalledWith(
+      '[Email] welcome email failed',
+      expect.objectContaining({ error, tries: 4 })
+    );
+  });
+
+  it("should keep the provider's id in the delivery row", async () => {
+    send.mockResolvedValue({ success: true, messageId: 'm1', tries: 2 });
+    sendEmailAsync({ ...BASE, recordDelivery: true });
+    await settle();
+    expect(logEmailDelivery).toHaveBeenCalledWith(
+      expect.objectContaining({ providerId: 'm1', status: 'sent' })
+    );
+  });
+
+  it.each([
+    [1, 0],
+    [3, 1],
+  ])(
+    'should leave a trace without the address when %i tries were needed',
+    async (tries, traces) => {
+      send.mockResolvedValue({ success: true, messageId: 'm1', tries });
+      sendEmailAsync({ ...BASE, recordDelivery: false });
+      await settle();
+      expect(Logger.warn).toHaveBeenCalledTimes(traces);
+      if (traces) expect(vi.mocked(Logger.warn).mock.lastCall?.[1]).toEqual({ tries });
+    }
+  );
+
+  it('should send without the extra data when it cannot be read', async () => {
+    send.mockResolvedValue({ success: true, messageId: 'm1' });
+    const enrichData = () => Promise.reject(new Error('database away'));
+    sendEmailAsync({ ...BASE, data: { position: 7 }, recordDelivery: false, enrichData });
+    await settle();
+    expect(send).toHaveBeenCalledWith(BASE.recipient, { position: 7 });
+    expect(Logger.warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('should wait no more than two seconds for the extra data', async () => {
+    vi.useFakeTimers();
+    send.mockResolvedValue({ success: true, messageId: 'm1' });
+    const enrichData = () => new Promise<never>(() => undefined);
+    sendEmailAsync({ ...BASE, data: { position: 7 }, recordDelivery: false, enrichData });
+    await vi.advanceTimersByTimeAsync(1_900);
+    expect(send).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(200);
+    expect(send).toHaveBeenCalledWith(BASE.recipient, { position: 7 });
+  });
+
+  it('should send with the extra data when it is there', async () => {
+    send.mockResolvedValue({ success: true, messageId: 'm1' });
+    const enrichData = async () => ({ spots: 3 });
+    sendEmailAsync({ ...BASE, data: { position: 7 }, recordDelivery: false, enrichData });
+    await settle();
+    expect(send).toHaveBeenCalledWith(BASE.recipient, { position: 7, spots: 3 });
+    expect(Logger.warn).not.toHaveBeenCalled();
   });
 });
