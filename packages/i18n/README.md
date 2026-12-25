@@ -2,7 +2,7 @@
 
 Complete internationalization solution for the diBoaS platform with support for 4 locales.
 
-> **Scope:** This README is the canonical **namespace registry** (the 44-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
+> **Scope:** This README is the canonical **namespace registry** (the 45-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
 
 ## Supported Locales
 
@@ -82,7 +82,7 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── faq.json                            # FAQ content
 ├── gold-history.json                   # /learn/gold-history: glossary and the 22 stories
 ├── story-timeline.json                 # Interface texts of every story timeline (buttons, labels, search, credits)
-├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923
+├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923, /learn/dollar-role-scenarios
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center

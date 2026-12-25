@@ -240,8 +240,6 @@ test('rising prices: the second calculator opens in the form of a new own goal o
         ),
       [kind, id] as const
     );
-  await openForm(1);
-  await expect(page.locator('#open23')).toHaveCount(0);
   await openForm(2);
   await page.locator('#label').fill('Bicicleta');
   await page.locator('#amount').fill('2700');
@@ -292,6 +290,60 @@ test('rising prices: the calculator begins with the chosen market, not with the 
     if (market === 'MX') await expect(note).toContainText(elsewhere);
     else await expect(note).not.toContainText(elsewhere);
   }
+});
+
+test('Money Jobs opens in the form of a new 10% rule and leaves the rule as it was', async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pt-BR');
+  const openForm = (id?: string) =>
+    page.evaluate(
+      (i) =>
+        (globalThis as unknown as { openForm(k: number, i?: string): void }).openForm(
+          1,
+          i ?? undefined
+        ),
+      id
+    );
+  await openForm();
+  await page.locator('#amount').fill('2700');
+  await expect(page.locator('#m')).toHaveValue('270');
+  const preview = await page.locator('#preview').innerText();
+  await page.locator('#open23').click();
+  const panel = page.locator('#host23');
+  await expect(panel.locator('input')).toHaveCount(4);
+  await panel.getByRole('textbox').nth(0).fill('2.000');
+  await panel.getByRole('textbox').nth(1).fill('1.300');
+  await expect(panel).toContainText('Sobra após as despesas essenciais');
+  await expect(panel).toContainText('R$ 700');
+  // Only a finger's width for the slider, and a line that is heard but not seen.
+  expect((await panel.getByRole('slider').boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const heard = (await panel.locator('.sr-only').boundingBox())!;
+  expect(Math.max(heard.width, heard.height)).toBeLessThanOrEqual(1);
+  await expect(page.locator('#amount')).toHaveValue('2700');
+  await expect(page.locator('#m')).toHaveValue('270');
+  expect(await page.locator('#preview').innerText()).toBe(preview);
+
+  await afterDoubleClickPause(page);
+  await page.locator('#app [data-click="submitGoal()"]').click();
+  await expect(page.locator('#editor')).toHaveCount(0);
+  // Not when the rule is changed later.
+  const id = await page.evaluate(() => {
+    const g = globalThis as unknown as {
+      get(key: string, none: unknown[]): { id: string; k: number }[];
+      root(): string;
+    };
+    return g.get(`${g.root()}goals`, []).find((goal) => goal.k === 1)?.id;
+  });
+  expect(id).toBeTruthy();
+  await openForm(id);
+  await expect(page.locator('#m')).toHaveValue('270');
+  await expect(page.locator('#open23')).toHaveCount(0);
+  expect(problems).toEqual([]);
 });
 
 test('the language of the address is the language of the page', async ({ browser, server }) => {

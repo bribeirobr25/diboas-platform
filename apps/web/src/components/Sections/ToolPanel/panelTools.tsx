@@ -24,9 +24,13 @@ const compoundTool =
   };
 
 // From its own file: the tool page's calculator, with its sign-up form, stays out.
-const moneyJobs: LoadPanelTool = async () =>
-  (await import('@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual'))
-    .MoneyJobsContextual;
+const moneyJobs: LoadPanelTool = async () => {
+  const { MoneyJobsContextual } =
+    await import('@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual');
+  return function MoneyJobsPanel() {
+    return <MoneyJobsContextual />;
+  };
+};
 
 /** Fetched at the first opening. A plain `import()`: unlike `React.lazy`, it can be asked again after a failure. */
 export const PANEL_TOOLS: Readonly<Record<PanelTool, LoadPanelTool>> = {

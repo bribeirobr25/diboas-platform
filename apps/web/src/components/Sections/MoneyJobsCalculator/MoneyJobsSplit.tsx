@@ -67,6 +67,8 @@ interface PersonalSplitProps {
   meaning: { essentials: string; working: string; emergencyFund: string | null };
   idealLabel: string;
   maximumLabel: string;
+  /** Without the bar (the Practice app). */
+  isShort?: boolean;
 }
 
 /**
@@ -79,6 +81,7 @@ export function PersonalSplit({
   meaning,
   idealLabel,
   maximumLabel,
+  isShort = false,
 }: PersonalSplitProps) {
   const intl = useTranslation();
   const label = (job: keyof typeof meaning) =>
@@ -100,13 +103,15 @@ export function PersonalSplit({
           />
         )}
       </div>
-      <JobsBand
-        ideal={split.workingForGoalsIdeal}
-        max={split.workingForGoals}
-        idealLabel={idealLabel}
-        maximumLabel={maximumLabel}
-        fmt={fmt}
-      />
+      {isShort ? null : (
+        <JobsBand
+          ideal={split.workingForGoalsIdeal}
+          max={split.workingForGoals}
+          idealLabel={idealLabel}
+          maximumLabel={maximumLabel}
+          fmt={fmt}
+        />
+      )}
     </>
   );
 }

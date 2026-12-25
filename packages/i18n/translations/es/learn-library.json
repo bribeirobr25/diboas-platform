@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Siete charlas que puedes explorar. No hace falta seguirlas en orden.",
-    "stories": "Explora hechos reales y lo que cambiaron, además de un ejemplo con cifras inventadas. Nada de esto es una previsión."
+    "stories": "Explora hechos reales y lo que cambiaron, además de un ejemplo con cifras inventadas y de escenarios imaginados para el dólar. Nada de esto es una previsión."
   },
   "seo": {
     "conversations": {
@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Historias del dinero: hechos reales y lo que cambiaron",
-      "description": "Historias reales sobre el oro, Bitcoin, reformas monetarias, hiperinflación e interés compuesto, con fuentes, y un ejemplo con cifras inventadas."
+      "description": "Historias reales sobre el oro, Bitcoin, reformas monetarias, hiperinflación e intereses, con fuentes, además de ejemplos inventados y escenarios imaginados para el dólar."
     }
   },
   "search": {
@@ -110,7 +110,8 @@
       "germany-hyperinflation-1923": "inflación hiperinflación precios suben subir coste costo de la vida",
       "monetary-reforms": "inflación precios moneda",
       "gold-history": "inflación precios",
-      "bitcoin-history": "cripto criptomoneda criptomonedas"
+      "bitcoin-history": "cripto criptomoneda criptomonedas",
+      "dollar-role-scenarios": "moneda de reserva monedas divisa divisas tipo de cambio tasa cotización BRICS escenarios futuro comercio fin caída subida colapso digital desdolarización FMI Fed banco central bancos centrales"
     }
   },
   "kindWords": {

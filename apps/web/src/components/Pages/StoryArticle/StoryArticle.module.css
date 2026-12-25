@@ -62,6 +62,7 @@
 }
 
 .heading {
+  break-after: avoid;
   font-size: var(--font-size-section-title-mobile);
 }
 
@@ -72,9 +73,15 @@
   }
 
   .title,
-  .heading {
+  .heading,
+  .subheading {
     hyphens: auto;
     hyphenate-limit-chars: 9 4 4;
+  }
+
+  /* Smaller letters: fewer words need a break. */
+  .subheading {
+    hyphenate-limit-chars: 16 6 6;
   }
 }
 
@@ -109,12 +116,24 @@
 }
 
 .smallHeading {
+  break-after: avoid;
   font-family: var(--font-family-display);
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
   line-height: 1.3;
   color: var(--color-slate-900);
   margin: 0;
+}
+
+/* A small heading inside a section: closer to its own paragraph than to the one before. */
+.subheading {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  color: var(--color-slate-900);
+  margin: var(--spacing-md) 0 calc(-1 * var(--spacing-xs));
+  break-after: avoid;
 }
 
 .body {
@@ -137,8 +156,10 @@
   text-underline-offset: 3px;
 }
 
+/* The numbers stay with the last word, and wrap only where that word fills the line (text made larger). */
 .citations {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
 }
 
 /* Small numbers, each a 24px target (WCAG 2.5.8) that does not open up the line. */
@@ -186,6 +207,7 @@
 }
 
 .figure {
+  break-inside: avoid;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -193,6 +215,7 @@
 }
 
 .figureTitle {
+  break-after: avoid;
   font-family: var(--font-family-display);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
@@ -239,6 +262,49 @@
   font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--color-slate-700);
+}
+
+/* Four equal cards: two by two, or four in a row on a wide screen. Fewer when large text needs the room. */
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(8em, (100% - var(--spacing-md)) / 2)), 1fr)
+  );
+  gap: var(--spacing-md);
+  font-size: var(--font-size-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .jobs {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(8em, (100% - 3 * var(--spacing-md)) / 4)), 1fr)
+    );
+  }
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-900);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.job svg {
+  color: var(--color-teal-700);
 }
 
 .details {
@@ -393,6 +459,31 @@
   text-align: left;
 }
 
+/* Two equal columns of short amounts; what they belong to stands on a line above them. */
+.tableGroups caption span {
+  display: block;
+}
+
+.tableGroups th,
+.tableGroups td {
+  padding-inline: 0;
+  text-align: left;
+  hyphens: manual;
+}
+
+.tableGroups th:first-child {
+  width: 50%;
+}
+
+.tableGroups tbody th {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tableGroups td {
+  white-space: nowrap;
+}
+
 .extra {
   display: block;
   font-size: var(--font-size-sm);
@@ -507,8 +598,19 @@
   }
 }
 
-/* A closed part is printed too: its sources are. */
+/* A closed part is printed too: its sources are. A way back leads nowhere on paper, and an address must be readable. */
 @media print {
+  .back,
+  .backToText,
+  .sourcesNote {
+    display: none;
+  }
+
+  .source .textLink::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+
   .details::details-content {
     display: block;
     height: auto;

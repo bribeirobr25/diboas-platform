@@ -111,6 +111,7 @@ apps/web/src/app/
         franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page
         growth-is-not-a-straight-line/  # "Growth is not a straight line" — the third; undated, invented numbers
         germany-hyperinflation-1923/  # "When tomorrow's groceries cost more" — the fourth; two archive photographs (CC BY-SA)
+        dollar-role-scenarios/  # "What if the dollar's role in the world changed?" — the fifth; undated, imagined scenarios
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy

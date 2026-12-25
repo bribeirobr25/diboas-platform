@@ -69,6 +69,19 @@ describe.each(ids)('story %s', (id) => {
     expect(parts).toEqual(approved.texts[locale]);
   });
 
+  it('should tell the same reading time in every language: 200 words a minute, counted in English', () => {
+    const { title, subtitle, sections, figures, nextStep } = catalogue('en')[id];
+    const words = strings({ title, subtitle, sections, figures, nextStep })
+      .join(' ')
+      .replace(/<[^>]+>|\[[a-z0-9,-]+\]/g, '')
+      .split(/\s+/)
+      .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+    for (const locale of SUPPORTED_LOCALES)
+      expect(String(catalogue(locale)[id].format), locale).toMatch(
+        new RegExp(` · ${Math.round(words / 200)} min\\b`, 'i')
+      );
+  });
+
   it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
     const c = catalogue(locale)[id];
     const blocks: readonly StoryBlock[] = getStory(id).blocks;
@@ -79,10 +92,12 @@ describe.each(ids)('story %s', (id) => {
         b.kind === 'figure' ? [b.id] : b.kind === 'section' && b.figure ? [b.figure.id] : []
       )
     );
-    for (const { id: section, note, folded, figure } of sections) {
+    for (const { id: section, note, folded, figure, heads = [] } of sections) {
       const own = (c.sections as Record<string, Texts>)[section];
       expect('note' in own, section).toBe(note === true);
       expect('summary' in own, section).toBe(folded === true);
+      expect(Object.keys(own.heads ?? {}), section).toEqual(heads.map(String));
+      for (const h of heads) expect(h).toBeLessThan((own.body as string[]).length);
       if (figure) expect(figure.after).toBeLessThan((own.body as string[]).length);
     }
     const { photos = [], period } = getStory(id);
@@ -150,7 +165,7 @@ describe.each(ids)('story %s', (id) => {
           // A bare year or years are the same in every language.
           !/^[\d–]+$/.test(text) &&
           !(locale === 'de' && SAME_IN_GERMAN.includes(text)) &&
-          /\.(body|title|searchTitle|baselineLabel|subtitle|description|category|caption|what|alt|note|period|columns|rows\.\d\.when|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
+          /\.(body|title|searchTitle|baselineLabel|subtitle|description|category|format|caption|what|alt|note|period|columns|heads|rows\.\d\.when|items\.\d$|items\.\d\.when|summary|rows\.0\.interest|extra|sources)/.test(
             key
           )
         )
@@ -198,8 +213,10 @@ describe('links out of the stories', () => {
     (locale) => {
       const read = (ns: string) =>
         readFileSync(path.join(TRANSLATIONS, locale, `${ns}.json`), 'utf8');
-      const name = /<gold1971>(.+?)<\/gold1971>/.exec(read('stories'))?.[1];
-      expect(name).toBe(JSON.parse(read('gold-history')).stories['gold-window-1971'].title);
+      const names = [...read('stories').matchAll(/<gold1971>(.+?)<\/gold1971>/g)].map((m) => m[1]);
+      const { title } = JSON.parse(read('gold-history')).stories['gold-window-1971'];
+      // The stories of the currency reforms and of the dollar.
+      expect(names).toEqual([title, title]);
     }
   );
 
@@ -254,6 +271,15 @@ describe('links out of the stories', () => {
           'pt-BR': 'Nada disso é previsão nem recomendação financeira',
           es: 'Nada de esto es una predicción ni una recomendación financiera',
           de: 'Beides ist weder eine Vorhersage noch eine Finanzempfehlung',
+        },
+      ],
+      'dollar-role-scenarios': [
+        'sections.questions.note',
+        {
+          en: 'not a forecast or a personal financial recommendation',
+          'pt-BR': 'não uma previsão nem uma recomendação financeira pessoal',
+          es: 'no una previsión ni una recomendación financiera personal',
+          de: 'keine Prognose und keine persönliche Finanzempfehlung',
         },
       ],
     };
@@ -463,6 +489,137 @@ describe('the arithmetic of the growth conversation', () => {
     expect(t('sections.detail.body.0')).toContain(arrows(120, 120 * down, 120 * down * up));
     has('sections.detail.body.0', '20', '100', '80', number((100 * down + 20) * up));
     has('sections.detail.body.1', '100', '95', '5');
+  });
+});
+
+describe('the story of the dollar', () => {
+  const t = (locale: string, key: string) => flat(locale)[`stories.dollar-role-scenarios.${key}`];
+
+  it.each(SUPPORTED_LOCALES)('should calculate its example rightly in %s', (locale) => {
+    const number = (n: number) =>
+      new Intl.NumberFormat(locale, { useGrouping: 'always' } as never).format(n);
+    // Between 30 and 34 lies no price of a dollar in a country that speaks one of these languages.
+    const trip = 1000;
+    const instalment = 100;
+    const rates = [30, 34];
+    const only = (key: string) => t(locale, key).match(/\d+(?:[.,]\d+)*/g);
+    const row = 'figures.exchange-example.rows';
+    for (const [i, amount] of [1, trip, instalment].entries()) {
+      expect(only(`${row}.${i}.what`)).toEqual([number(amount)]);
+      // The number alone, so that it never breaks in large text; the head of the table says what it counts.
+      expect(t(locale, `${row}.${i}.a`)).toBe(number(amount * rates[0]));
+      expect(t(locale, `${row}.${i}.b`)).toBe(number(amount * rates[1]));
+    }
+    expect(only('sections.household.body.0')).toEqual([number(trip), '30', '34']);
+    const more = rates[1] - rates[0];
+    expect(only('sections.household.body.1')).toEqual([
+      number(trip * more),
+      `${instalment * more}`,
+    ]);
+  });
+
+  it.each([
+    ['en', 'August 1971', '23 March 2009', '56.33%', '56.82%', '21 December 2026'],
+    [
+      'pt-BR',
+      'agosto de 1971',
+      '23 de março de 2009',
+      '56,33%',
+      '56,82%',
+      '21 de dezembro de 2026',
+    ],
+    ['es', 'agosto de 1971', '23 de marzo de 2009', '56,33%', '56,82%', '21 de diciembre de 2026'],
+    ['de', 'August 1971', '23. März 2009', '56,33%', '56,82%', '21. Dezember 2026'],
+  ])(
+    'should date what happened in %s, and nothing that is imagined',
+    (l, end, plan, now, before, on) => {
+      expect(t(l, 'sections.events.body.0')).toContain(end);
+      expect(t(l, 'sections.events.body.1')).toContain(plan);
+      const share = t(l, 'sections.events.body.3');
+      // The newer share comes first.
+      expect(share.indexOf(now)).toBeGreaterThan(0);
+      expect(share.indexOf(before)).toBeGreaterThan(share.indexOf(now));
+      expect(share).toContain(on);
+      // The possibilities carry no year, no share and no number that could be read as a probability or a step.
+      for (const [key, text] of Object.entries(flat(l)))
+        if (key.startsWith('stories.dollar-role-scenarios.sections.scenarios.'))
+          expect(text, key).not.toMatch(/\d/);
+    }
+  );
+
+  /** Who, where and when, paragraph by paragraph, by hand: a wrong month or a lost country must not pass again. */
+  const FACTS: Record<string, string[][]> = {
+    en: [
+      ['Zhou Xiaochuan', 'China', 'SDR', 'IMF'],
+      ['June 2024', 'July 2025', 'Federal Reserve', 'could not yet show'],
+      ['about two thirds', 'Japan', 'a smaller part'],
+      [
+        'Brazil, Russia, India, China and South Africa',
+        '2025',
+        'was not discussing a common currency',
+      ],
+      ['July 2025', 'Rio', 'September 2026', 'New Delhi'],
+      [
+        'Argentina, Uruguay and Paraguay',
+        'agreements with Argentina and Uruguay',
+        'in dollars',
+        'does not replace',
+      ],
+      ['Federal Reserve', 'not an outcome we know'],
+    ],
+    'pt-BR': [
+      ['Zhou Xiaochuan', 'China', 'DES', 'FMI'],
+      ['junho de 2024', 'julho de 2025', 'Federal Reserve', 'ainda não podia mostrar'],
+      ['cerca de dois terços', 'Japão', 'uma parte menor'],
+      ['Brasil, Rússia, Índia, China e África do Sul', '2025', 'não discutia uma moeda comum'],
+      ['julho de 2025', 'Rio', 'setembro de 2026', 'Nova Délhi'],
+      [
+        'Argentina, Uruguai e Paraguai',
+        'acordos com Argentina e Uruguai',
+        'em dólares',
+        'não substitui',
+      ],
+      ['Federal Reserve', 'não um resultado que sabemos'],
+    ],
+    es: [
+      ['Zhou Xiaochuan', 'China', 'DEG', 'FMI'],
+      ['junio de 2024', 'julio de 2025', 'Reserva Federal', 'Todavía no podía mostrar'],
+      ['unos dos tercios', 'Japón', 'una parte menor'],
+      ['Brasil, Rusia, India, China y Sudáfrica', '2025', 'no hablaba de una moneda común'],
+      ['julio de 2025', 'Río', 'septiembre de 2026', 'Nueva Delhi'],
+      [
+        'Argentina, Uruguay y Paraguay',
+        'acuerdos con Argentina y Uruguay',
+        'en dólares',
+        'no sustituye',
+      ],
+      ['Reserva Federal', 'no un resultado que sepamos'],
+    ],
+    de: [
+      ['Zhou Xiaochuan', 'chinesischen', 'SZR', 'IWF'],
+      ['Juni 2024', 'Juli 2025', 'Federal Reserve', 'noch nicht zeigen'],
+      ['zwei Drittel', 'Japans', 'einen kleineren Teil'],
+      [
+        'Brasilien, Russland, Indien, China und Südafrika',
+        '2025',
+        'nicht über eine gemeinsame Währung',
+      ],
+      ['Juli 2025', 'Rio', 'September 2026', 'Neu-Delhi'],
+      [
+        'Argentinien, Uruguay und Paraguay',
+        'Abkommen mit Argentinien und Uruguay',
+        'in Dollar',
+        'ersetzt das System den Dollar nicht',
+      ],
+      ['Federal Reserve', 'kein Ergebnis, von dem wir wissen'],
+    ],
+  };
+
+  it.each(SUPPORTED_LOCALES)('should name who, where and when in %s', (l) => {
+    expect(FACTS[l]).toHaveLength(7);
+    FACTS[l].forEach((words, i) => {
+      for (const word of words) expect(t(l, `sections.events.body.${i + 1}`)).toContain(word);
+    });
   });
 });
 

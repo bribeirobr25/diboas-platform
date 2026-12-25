@@ -42,6 +42,7 @@ const STORY_TOPICS = {
   'franklin-compound-interest': 'debt',
   'growth-is-not-a-straight-line': 'saving',
   'germany-hyperinflation-1923': 'buying',
+  'dollar-role-scenarios': 'buying',
 } as const satisfies Record<string, LibraryTopic>;
 
 export type LibraryStoryId = keyof typeof STORY_TOPICS;

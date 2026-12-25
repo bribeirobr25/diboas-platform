@@ -39,6 +39,7 @@ export const ROUTES = {
   LEARN_FRANKLIN: '/learn/franklin-compound-interest',
   LEARN_GROWTH: '/learn/growth-is-not-a-straight-line',
   LEARN_GERMANY_1923: '/learn/germany-hyperinflation-1923',
+  LEARN_DOLLAR_ROLE: '/learn/dollar-role-scenarios',
 
   // Legal
   LEGAL: {

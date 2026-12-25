@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { leaks, readSource, sourceFiles } from '@/test/browserImports';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { LIBRARY_STORIES } from '@/lib/learn/library';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { STORY_CARDS } from '../cards';
 import { generateStoryMetadata } from '../metadata';
@@ -14,7 +15,7 @@ const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const texts = (locale: string, ns: string) =>
   JSON.parse(read(`packages/i18n/translations/${locale}/${ns}.json`));
 
-/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany. */
+/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar. */
 const SEARCH_TITLES = {
   en: [
     "Gold history: from an ancient necklace to today's markets",
@@ -22,6 +23,7 @@ const SEARCH_TITLES = {
     'Benjamin Franklin and compound interest: a 200-year gift',
     'Why a 20% gain does not undo a 20% loss',
     "Germany's 1923 hyperinflation: what happened to purchasing power?",
+    "What if the US dollar's global role changed?",
   ],
   'pt-BR': [
     'História do ouro: de uma joia antiga aos mercados de hoje',
@@ -29,6 +31,7 @@ const SEARCH_TITLES = {
     'Benjamin Franklin e os juros compostos: um plano de 200 anos',
     'Por que uma alta de 20% não compensa uma queda de 20%',
     'Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?',
+    'E se o papel do dólar na economia mundial mudasse?',
   ],
   es: [
     'Historia del oro: de una joya antigua a los mercados de hoy',
@@ -36,6 +39,7 @@ const SEARCH_TITLES = {
     'Benjamin Franklin y el interés compuesto: un plan de 200 años',
     'Por qué una subida del 20% no compensa una caída del 20%',
     'Hiperinflación alemana de 1923: ¿qué pasó con el poder adquisitivo?',
+    '¿Y si cambiara el papel del dólar en la economía mundial?',
   ],
   de: [
     'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
@@ -43,6 +47,7 @@ const SEARCH_TITLES = {
     'Benjamin Franklin und der Zinseszins: ein Plan für 200 Jahre',
     'Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht',
     'Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?',
+    'Was wäre, wenn sich die Rolle des US-Dollars ändern würde?',
   ],
 };
 /** The llms.txt line: an English text outside the catalogue. */
@@ -55,6 +60,8 @@ const LLMS_LINE: Record<StoryId, string> = {
     'Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources',
   'germany-hyperinflation-1923':
     'Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs',
+  'dollar-role-scenarios':
+    'What the dollar does in the world, what has changed since 1971, and four imagined possibilities without dates or a forecast, with sources',
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
@@ -63,7 +70,7 @@ const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(
 
 describe('the set of stories', () => {
   it.each(SUPPORTED_LOCALES)(
-    'should have five search titles that say what each page has in %s',
+    'should have six search titles that say what each page has in %s',
     (l) => {
       const { ui: _ui, ...stories } = texts(l, 'stories');
       const own = Object.values(stories as Record<string, { searchTitle: string }>);
@@ -71,6 +78,18 @@ describe('the set of stories', () => {
       expect(titles).toEqual(SEARCH_TITLES[l]);
     }
   );
+
+  it('should be counted rightly where the site describes itself', () => {
+    const words = ['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    const count = (n: number) => words[n - 5];
+    const timelines = LIBRARY_STORIES.length - STORY_CARDS.length;
+    expect(timelines).toBe(2);
+    const llms = read('apps/web/public/llms.txt').toLowerCase();
+    expect(llms).toContain(`and ${count(LIBRARY_STORIES.length)} stories about`);
+    expect(llms).toContain(
+      `${count(LIBRARY_STORIES.length)} stories: two timelines and ${count(STORY_CARDS.length)} articles`
+    );
+  });
 
   it('should be the same in the registry, the Learn cards and the routes', () => {
     const ids = Object.keys(STORIES);

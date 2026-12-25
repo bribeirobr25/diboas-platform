@@ -30,6 +30,7 @@ const ROUTES = [
   '/learn/franklin-compound-interest',
   '/learn/growth-is-not-a-straight-line',
   '/learn/germany-hyperinflation-1923',
+  '/learn/dollar-role-scenarios',
   '/tools',
   '/tools/money-jobs',
   '/tools/resources/adelaide-money-workbook',

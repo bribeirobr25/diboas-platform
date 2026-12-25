@@ -290,7 +290,7 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - **Without a comparable result, the specific reason stays in the open**, never inside a closed part.
   - V20 saves only in the browser (`db191:*` and its own database). It does not read or remove the earlier app's data.
     Guard: `apps/sandbox/src/__tests__/practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
-- **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25; the second one, rising prices, for an own goal).** It is the website's own component, never a copy:
+- **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25; the second one, rising prices, for an own goal; the third, Money Jobs, for a new 10% rule).** It is the website's own component, never a copy:
   `packages/practice-tools` packs it into `dist/tools.js`, and every sandbox build and dev start copies that file to
   `public/practice-v20/tools.js` (not committed; a missing file stops the build).
   - **Keep `web` in the package's `devDependencies`, and the website's source and texts in its `turbo.json` inputs.** The hosting skips a
@@ -303,6 +303,9 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - The packing stops on code for logging, statistics, events, page metadata or `next`, and on the monthly market series.
   - **A merge to the website is a release of Practice.** A text or a component moved on the website must be packed in the same pull
     request (`TEXTS` in `build.mjs`); a missing text empties the open calculator. The test leaves every field, so that messages count too.
+  - **Money Jobs has `isShort` there, off everywhere else.** Without its bar (19 to 34% of an income beside "10% is a suggestion" reads as
+    advice) and without an emergency fund card that would say 0. Its labels and the sentence on the emergency fund differ from the
+    website (`OWN_TEXTS` in `build.mjs`): that part comes out of the amount left, not on top of it.
   - The calculator lives in a shadow root and writes nothing: no goal, no plan, no credits, no storage.
   - Opening and closing move the page, so for 0.35 s, and for the later clicks of a multiple click, a click does nothing (`hold23`).
     Without it, a double click on "Close calculator" pressed "Save fund".
@@ -1526,6 +1529,12 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.
+- **Small headings** (`heads`): an `h3` before the paragraphs whose positions the registry lists, never in a folded
+  section. Splitting a paragraph moves the positions; the tests compare them with the texts in every language.
+- **`CurrencyJobs`** shows four jobs as a list of equal cards, fewer in a row when large text needs the room.
+  **`ExchangeExample`** is a table of invented numbers: each case has a line of its own above its two amounts, so words
+  and amounts stay whole on a 320 px phone with doubled text (three columns do not fit there). Its example rates must stay
+  far from any real rate of a country that speaks one of the four languages.
 - **A folded section** (`folded`) keeps its heading visible and its paragraphs in a native `<details>`. The browser opens
   it when a source leads back into it (Chromium in CI; WebKit and Firefox checked by hand), so it needs no script. It is printed open.
 - Story reading is not measured, as on the gold and Bitcoin pages.

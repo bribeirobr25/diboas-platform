@@ -89,7 +89,7 @@ describe('the start page', () => {
         '/learn/conversations',
       ],
       [
-        '6 stories',
+        '7 stories',
         '/learn/bitcoin-history',
         '/learn/gold-history',
         '/learn/monetary-reforms',
@@ -106,6 +106,15 @@ describe('the start page', () => {
     // Public addresses: other sites link to them.
     for (const id of ['conversations', 'stories', 'tools'])
       expect(document.getElementById(id)?.tagName).toBe('SECTION');
+  });
+
+  it('should count each kind by itself', () => {
+    const talks = entries.filter((e) => e.kind === 'talk').slice(1);
+    const stories = entries.filter((e) => e.kind === 'story').slice(2);
+    const tools = entries.filter((e) => e.kind === 'tool');
+    render(start(featured, [...talks, ...stories, ...tools]));
+    for (const text of ['6 conversations', '5 stories', '11 calculators'])
+      expect(screen.getByText(text)).toBeTruthy();
   });
 
   it('should join the areas with one row that says where the reader is', () => {
@@ -444,7 +453,7 @@ describe('the two areas', () => {
     expect(list.map((a) => a.getAttribute('href'))).toEqual(stories.map((s) => s.href));
     expect(
       list.map((a) => a.textContent!.match(/(Explore the timeline|Read the story) $/)?.[1])
-    ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(4).fill('Read the story')]);
+    ).toEqual([...Array(2).fill('Explore the timeline'), ...Array(5).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
 });

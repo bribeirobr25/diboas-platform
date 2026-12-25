@@ -223,6 +223,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Cuando la compra de mañana cuesta más',
     'Wenn der Einkauf morgen mehr kostet',
   ],
+  'learn-dollar-role-scenarios': [
+    "What if the dollar's role in the world changed?",
+    'E se o papel do dólar no mundo mudasse?',
+    '¿Y si cambiara el papel del dólar en el mundo?',
+    'Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?',
+  ],
 };
 
 describe('the words on the share pictures', () => {

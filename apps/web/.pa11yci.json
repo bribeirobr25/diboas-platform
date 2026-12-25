@@ -73,6 +73,14 @@
       "screenCapture": "./pa11y-screenshots/learn-germany-hyperinflation-1923-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/dollar-role-scenarios",
+      "screenCapture": "./pa11y-screenshots/learn-dollar-role-scenarios.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/dollar-role-scenarios",
+      "screenCapture": "./pa11y-screenshots/learn-dollar-role-scenarios-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

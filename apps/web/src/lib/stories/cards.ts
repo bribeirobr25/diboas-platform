@@ -7,4 +7,5 @@ export const STORY_CARDS = [
   { id: 'franklin-compound-interest', href: ROUTES.LEARN_FRANKLIN },
   { id: 'growth-is-not-a-straight-line', href: ROUTES.LEARN_GROWTH },
   { id: 'germany-hyperinflation-1923', href: ROUTES.LEARN_GERMANY_1923 },
+  { id: 'dollar-role-scenarios', href: ROUTES.LEARN_DOLLAR_ROLE },
 ] as const satisfies readonly { id: StoryId; href: string }[];
