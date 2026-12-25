@@ -106,6 +106,7 @@ const RESULT = {
   totalContributed: 1000,
   confidence: 'HIGH',
   startYm: '2016-01-01',
+  endYm: '2026-11',
   months: 10,
   rangeLow: 4000,
   rangeHigh: 4500,

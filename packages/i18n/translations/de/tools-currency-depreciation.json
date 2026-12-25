@@ -65,12 +65,12 @@
   "contextual": {
     "heading": "{count, plural, =2 {Zwei} other {Drei}} Beispiele mit demselben Ausgangsbetrag",
     "measure": "Jeder Betrag zeigt den Wert in US-Dollar, geschrieben in {currency} zum heutigen Wechselkurs. So lassen sie sich vergleichen.",
-    "differs": "Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.",
-    "cashNote": "Wert in US-Dollar, wenn sich {currency} um {rate} pro Jahr gegenüber dem Dollar verändert. Die Veränderung kann in beide Richtungen gehen.",
+    "differs": "{count, plural, =2 {Der vollständige Rechner rechnet das Dollar-Beispiel nicht so um. Deshalb steht dort eine andere Zahl.} other {Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.}}",
+    "cashNote": "{move, select, up {Wert in US-Dollar, wenn ein US-Dollar jedes Jahr {rate} mehr in {currency} kostet. Der Wechselkurs kann sich in beide Richtungen verändern.} down {Wert in US-Dollar, wenn ein US-Dollar jedes Jahr {rate} weniger in {currency} kostet. Der Wechselkurs kann sich in beide Richtungen verändern.} other {Wert in US-Dollar, wenn der Wechselkurs gleich bleibt.}}",
     "bankLabel": "Geschätzter Bankzins als Referenz",
-    "bankNote": "{rate} lokale Bankrate",
+    "bankNote": "{rate} lokaler Bankzins",
     "dollarLabel": "Beispiel mit angenommener USD-Rendite",
     "dollarNote": "Angenommener Zins: {rate} pro Jahr in US-Dollar, auf Basis der langfristigen Gesamtrendite des S&P 500 (1928–2024). Keine Prognose; der Wert kann fallen, auch unter das Eingezahlte.",
-    "usd": "Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine verfügbare Währung, um das Beispiel für den angegebenen Zeitraum anzusehen."
+    "usd": "Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine andere Währung, um die Beispiele zu sehen."
   }
 }

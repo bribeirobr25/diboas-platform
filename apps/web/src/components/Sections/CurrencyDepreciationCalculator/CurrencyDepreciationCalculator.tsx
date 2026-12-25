@@ -196,7 +196,7 @@ export function CurrencyDepreciationCalculator() {
   // FX directions (positive-FX/erosion, negative-FX/strengthening, peg/no-drift).
   // The bucket informs the dep-source note framing; the cash card uses one key.
   // Pegs don't need the depreciation-source explainer (FX = 0 by policy is
-  // simpler to state than horizon-matched-vs-anchor-pair distinction).
+  // simpler to state than the difference between an assumed change and an anchor pair).
   const showDepSourceNote = !isUsd && !isPeg;
 
   return (
@@ -239,7 +239,7 @@ export function CurrencyDepreciationCalculator() {
       )}
 
       {/* C28 close (TOOLS_41_DEFECTS_FIX_PLAN.md §5.5, 2026-05-26): forward
-          mode uses a horizon-matched CAGR from recent FX data; retrospective
+          mode uses one calibrated yearly change per currency; retrospective
           uses the locked 2010→2026 anchor pair. The two numbers can disagree
           for the same currency — this note tells the user the math reason
           rather than letting them silently see different stories. */}

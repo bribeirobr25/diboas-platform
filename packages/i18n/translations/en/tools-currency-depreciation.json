@@ -65,12 +65,12 @@
   "contextual": {
     "heading": "{count, plural, =2 {Two} other {Three}} examples with the same starting amount",
     "measure": "Every amount is its value in US dollars, written in {currency} at today’s exchange rate. That way they can be compared.",
-    "differs": "The complete tool does not convert the bank and dollar examples this way, so those figures differ there.",
-    "cashNote": "Value in US dollars if {currency} changes {rate} a year against the dollar. The change can go in either direction.",
+    "differs": "{count, plural, =2 {The complete tool does not convert the dollar example this way, so that figure differs there.} other {The complete tool does not convert the bank and dollar examples this way, so those figures differ there.}}",
+    "cashNote": "{move, select, up {Value in US dollars if one US dollar costs {rate} more in {currency} every year. The exchange rate can go in either direction.} down {Value in US dollars if one US dollar costs {rate} less in {currency} every year. The exchange rate can go in either direction.} other {Value in US dollars if the exchange rate stays the same.}}",
     "bankLabel": "Estimated bank-rate reference",
     "bankNote": "{rate} local bank rate",
     "dollarLabel": "Illustrative USD-return scenario",
     "dollarNote": "Assumed rate: {rate} a year in US dollars, based on the long-run total return of the S&P 500 (1928–2024). Not a forecast; the value can fall, including below what was put in.",
-    "usd": "The US dollar is widely used internationally. Exchange rates can change in either direction. Choose a supported currency to explore the dated example."
+    "usd": "The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples."
   }
 }

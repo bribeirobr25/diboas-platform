@@ -65,12 +65,12 @@
   "contextual": {
     "heading": "{count, plural, =2 {Dois} other {Três}} exemplos com o mesmo valor inicial",
     "measure": "Cada valor é o equivalente em dólares, escrito em {currency} pela cotação de hoje. Assim dá para comparar.",
-    "differs": "A ferramenta completa não converte assim os exemplos do banco e do dólar. Por isso, esses números são diferentes lá.",
-    "cashNote": "Valor em dólares se {currency} variar {rate} ao ano frente ao dólar. A variação pode ir nos dois sentidos.",
+    "differs": "{count, plural, =2 {A ferramenta completa não converte assim o exemplo do dólar. Por isso, esse número é diferente lá.} other {A ferramenta completa não converte assim os exemplos do banco e do dólar. Por isso, esses números são diferentes lá.}}",
+    "cashNote": "{move, select, up {Valor em dólares se o dólar ficar {rate} mais caro em {currency} a cada ano. O câmbio pode ir nos dois sentidos.} down {Valor em dólares se o dólar ficar {rate} mais barato em {currency} a cada ano. O câmbio pode ir nos dois sentidos.} other {Valor em dólares se o câmbio ficar igual.}}",
     "bankLabel": "Referência bancária estimada",
-    "bankNote": "{rate} taxa local",
+    "bankNote": "taxa bancária local de {rate}",
     "dollarLabel": "Cenário ilustrativo de rendimento em USD",
     "dollarNote": "Taxa suposta: {rate} ao ano em dólares, com base no retorno total de longo prazo do S&P 500 (1928–2024). Não é uma previsão; o valor pode cair, inclusive abaixo do que foi aplicado.",
-    "usd": "O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha uma moeda disponível para explorar o exemplo com as datas indicadas."
+    "usd": "O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos."
   }
 }

@@ -45,7 +45,7 @@ const CURRENCY: Record<
     measure:
       'Every amount is its value in US dollars, written in EUR at today’s exchange rate. That way they can be compared.',
     cards: [
-      'If kept in cash€9,729Value in US dollars if EUR changes 0.55% a year against the dollar. The change can go in either direction.',
+      'If kept in cash€9,729Value in US dollars if one US dollar costs 0.55% more in EUR every year. The exchange rate can go in either direction.',
       'Estimated bank-rate reference€10,9012.3% local bank rate',
       'Illustrative USD-return scenario€16,105Assumed rate: 10% a year in US dollars, based on the long-run total return of the S&P 500 (1928–2024). Not a forecast; the value can fall, including below what was put in.',
     ],
@@ -56,7 +56,7 @@ const CURRENCY: Record<
       'The complete tool does not convert the bank and dollar examples this way, so those figures differ there.',
       'Not financial advice.',
     ],
-    usd: 'The US dollar is widely used internationally. Exchange rates can change in either direction. Choose a supported currency to explore the dated example.',
+    usd: 'The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples.',
   },
   'pt-BR': {
     heading: 'Três exemplos com o mesmo valor inicial',
@@ -64,8 +64,8 @@ const CURRENCY: Record<
     measure:
       'Cada valor é o equivalente em dólares, escrito em BRL pela cotação de hoje. Assim dá para comparar.',
     cards: [
-      'Se ficar em dinheiroR$ 36.995Valor em dólares se BRL variar 6,21% ao ano frente ao dólar. A variação pode ir nos dois sentidos.',
-      'Referência bancária estimadaR$ 51.4776,83% taxa local',
+      'Se ficar em dinheiroR$ 36.995Valor em dólares se o dólar ficar 6,21% mais caro em BRL a cada ano. O câmbio pode ir nos dois sentidos.',
+      'Referência bancária estimadaR$ 51.477taxa bancária local de 6,83%',
       'Cenário ilustrativo de rendimento em USDR$ 80.526Taxa suposta: 10% ao ano em dólares, com base no retorno total de longo prazo do S&P 500 (1928–2024). Não é uma previsão; o valor pode cair, inclusive abaixo do que foi aplicado.',
     ],
     notes: [
@@ -75,7 +75,7 @@ const CURRENCY: Record<
       'A ferramenta completa não converte assim os exemplos do banco e do dólar. Por isso, esses números são diferentes lá.',
       'Não é recomendação financeira.',
     ],
-    usd: 'O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha uma moeda disponível para explorar o exemplo com as datas indicadas.',
+    usd: 'O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos.',
   },
   es: {
     heading: 'Tres ejemplos con el mismo importe inicial',
@@ -83,8 +83,8 @@ const CURRENCY: Record<
     measure:
       'Cada importe es su valor en dólares, escrito en EUR al tipo de cambio de hoy. Así se pueden comparar.',
     cards: [
-      'Si lo dejas en efectivo9729 €Valor en dólares si EUR varía un 0,55% al año frente al dólar. La variación puede ir en ambos sentidos.',
-      'Referencia bancaria estimada10.901 €2,3% tipo local',
+      'Si lo dejas en efectivo9729 €Valor en dólares si el dólar cuesta un 0,55% más en EUR cada año. El tipo de cambio puede ir en ambos sentidos.',
+      'Referencia bancaria estimada10.901 €tipo bancario local del 2,3%',
       'Escenario ilustrativo de rendimiento en USD16.105 €Tipo supuesto: 10% al año en dólares, basado en la rentabilidad total a largo plazo del S&P 500 (1928–2024). No es una previsión; el valor puede bajar, incluso por debajo de lo aportado.',
     ],
     notes: [
@@ -94,7 +94,7 @@ const CURRENCY: Record<
       'La herramienta completa no convierte así los ejemplos del banco y del dólar. Por eso, esas cifras son distintas allí.',
       'No es asesoramiento financiero.',
     ],
-    usd: 'El dólar estadounidense se usa mucho a nivel internacional. Los tipos de cambio pueden variar en ambos sentidos. Elige una moneda disponible para explorar el ejemplo con sus fechas.',
+    usd: 'El dólar estadounidense se usa mucho a nivel internacional. Los tipos de cambio pueden variar en ambos sentidos. Elige otra moneda para ver los ejemplos.',
   },
   de: {
     heading: 'Drei Beispiele mit demselben Ausgangsbetrag',
@@ -102,8 +102,8 @@ const CURRENCY: Record<
     measure:
       'Jeder Betrag zeigt den Wert in US-Dollar, geschrieben in EUR zum heutigen Wechselkurs. So lassen sie sich vergleichen.',
     cards: [
-      'Wenn bar gehalten9.729 €Wert in US-Dollar, wenn sich EUR um 0,55% pro Jahr gegenüber dem Dollar verändert. Die Veränderung kann in beide Richtungen gehen.',
-      'Geschätzter Bankzins als Referenz10.901 €2,3% lokale Bankrate',
+      'Wenn bar gehalten9.729 €Wert in US-Dollar, wenn ein US-Dollar jedes Jahr 0,55% mehr in EUR kostet. Der Wechselkurs kann sich in beide Richtungen verändern.',
+      'Geschätzter Bankzins als Referenz10.901 €2,3% lokaler Bankzins',
       'Beispiel mit angenommener USD-Rendite16.105 €Angenommener Zins: 10% pro Jahr in US-Dollar, auf Basis der langfristigen Gesamtrendite des S&P 500 (1928–2024). Keine Prognose; der Wert kann fallen, auch unter das Eingezahlte.',
     ],
     notes: [
@@ -113,7 +113,38 @@ const CURRENCY: Record<
       'Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.',
       'Keine Finanzberatung.',
     ],
-    usd: 'Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine verfügbare Währung, um das Beispiel für den angegebenen Zeitraum anzusehen.',
+    usd: 'Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine andere Währung, um die Beispiele zu sehen.',
+  },
+};
+/** The cash card of a currency that rose (CHF, 1.79% a year) and of one held to the dollar; the note for two examples. */
+const DIRECTION: Record<string, { falls: string; same: string; differs: string }> = {
+  en: {
+    falls:
+      'Value in US dollars if one US dollar costs 1.79% less in CHF every year. The exchange rate can go in either direction.',
+    same: 'Value in US dollars if the exchange rate stays the same.',
+    differs:
+      'The complete tool does not convert the dollar example this way, so that figure differs there.',
+  },
+  'pt-BR': {
+    falls:
+      'Valor em dólares se o dólar ficar 1,79% mais barato em CHF a cada ano. O câmbio pode ir nos dois sentidos.',
+    same: 'Valor em dólares se o câmbio ficar igual.',
+    differs:
+      'A ferramenta completa não converte assim o exemplo do dólar. Por isso, esse número é diferente lá.',
+  },
+  es: {
+    falls:
+      'Valor en dólares si el dólar cuesta un 1,79% menos en CHF cada año. El tipo de cambio puede ir en ambos sentidos.',
+    same: 'Valor en dólares si el tipo de cambio no varía.',
+    differs:
+      'La herramienta completa no convierte así el ejemplo del dólar. Por eso, esa cifra es distinta allí.',
+  },
+  de: {
+    falls:
+      'Wert in US-Dollar, wenn ein US-Dollar jedes Jahr 1,79% weniger in CHF kostet. Der Wechselkurs kann sich in beide Richtungen verändern.',
+    same: 'Wert in US-Dollar, wenn der Wechselkurs gleich bleibt.',
+    differs:
+      'Der vollständige Rechner rechnet das Dollar-Beispiel nicht so um. Deshalb steht dort eine andere Zahl.',
   },
 };
 const PLACE: Record<string, [follows: string, year: string]> = {
@@ -160,6 +191,53 @@ const ASSETS: Record<string, { past: string; put: string; today: RegExp; notes: 
     today: /^S&P 500 seit Januar 2016 · \+\d+(,\d)?%\d+ €$/,
     notes: ['reinvestierte Dividenden', 'Vergangene Wertentwicklung, keine Prognose.'],
   },
+};
+
+/** Shares priced in dollars, the German index in euros and the Brazilian one in reais, beside figures in another currency or not. */
+const BASIS: Record<string, { own: string; basis: string; exchange: string; ends: RegExp }> = {
+  en: {
+    own: 'SP500',
+    basis: 'The figures are in USD.',
+    exchange: 'The figures are in USD, so changes in the exchange rate are included.',
+    ends: /The data end in [A-Z][a-z]+ 20\d\d\. ?Costs, taxes and rising prices are not included\./,
+  },
+  'pt-BR': {
+    own: 'IBOVESPA',
+    basis: 'Os números estão em BRL.',
+    exchange: 'Os números estão em BRL, por isso incluem a variação do câmbio.',
+    ends: /Os dados vão até [a-zç]+ de 20\d\d\. ?Custos, impostos e aumento de preços não estão incluídos\./,
+  },
+  es: {
+    own: 'DAX',
+    basis: 'Las cifras están en EUR.',
+    exchange: 'Las cifras están en EUR, así que incluyen las variaciones del tipo de cambio.',
+    ends: /Los datos llegan hasta [a-z]+ de 20\d\d\. ?No se incluyen gastos, impuestos ni la subida de precios\./,
+  },
+  de: {
+    own: 'DAX',
+    basis: 'Die Zahlen sind in EUR.',
+    exchange: 'Die Zahlen sind in EUR, deshalb sind Veränderungen des Wechselkurses enthalten.',
+    ends: /Die Daten reichen bis [A-Zä][a-zä]+ 20\d\d\. ?Kosten, Steuern und steigende Preise sind nicht enthalten\./,
+  },
+};
+/** One amount in Bitcoin: the notes of 2016 and of 2010. Neither may speak of a range or of monthly amounts. */
+const ONCE: Record<string, [medium: string, low: string]> = {
+  en: [
+    'The price of this asset moved strongly in these years. Another starting month can give a very different result.',
+    'Bitcoin’s price moved so strongly in its early years that another day or another place of purchase could have given a very different result. Read this as a rough figure.',
+  ],
+  'pt-BR': [
+    'O preço deste ativo variou muito nesses anos. Outro mês inicial pode dar um resultado bem diferente.',
+    'O preço do Bitcoin variou tanto nos primeiros anos que outro dia ou outro lugar de compra poderia ter dado um resultado bem diferente. Leia este número como aproximado.',
+  ],
+  es: [
+    'El precio de este activo varió mucho en estos años. Otro mes inicial puede dar un resultado muy distinto.',
+    'El precio de Bitcoin varió tanto en sus primeros años que otro día u otro lugar de compra podría haber dado un resultado muy distinto. Léelo como una cifra aproximada.',
+  ],
+  de: [
+    'Der Preis dieses Werts hat sich in diesen Jahren stark verändert. Ein anderer Startmonat kann zu einem ganz anderen Ergebnis führen.',
+    'Der Bitcoin-Preis schwankte in den ersten Jahren so stark, dass ein anderer Tag oder ein anderer Ort des Kaufs zu einem ganz anderen Ergebnis hätte führen können. Lies die Zahl als groben Wert.',
+  ],
 };
 
 const plain = (text: string | null | undefined) => (text ?? '').replace(/[\u00a0\u202f]/g, ' ');
@@ -230,11 +308,17 @@ describe.each(SUPPORTED_LOCALES)('Currency Depreciation inside a story, in %s', 
     expect(figures(region).map((f) => f.replace(/\D/g, ''))).toEqual(['10945', '16105']);
     expect(region.textContent).toContain(two);
     expect(region.textContent).not.toContain(heading);
+    // The words go the way of the figure: more Swiss francs than at the start, because the dollar gets cheaper.
+    expect(cards(region)[0]).toContain(DIRECTION[l].falls);
+    expect(region.textContent).toContain(DIRECTION[l].differs);
+    expect(region.textContent).not.toContain(notes[3]);
     // One held to the dollar by its central bank: nothing is assumed from past years, and nothing is converted.
     choose(region, 'HKD');
     expect(figures(region).map((f) => f.replace(/\D/g, ''))).toEqual(['10000', '16105']);
     expect(region.textContent).not.toContain(notes[0]);
     expect(region.textContent).not.toContain(notes[3]);
+    expect(region.textContent).not.toContain(DIRECTION[l].differs);
+    expect(cards(region)[0].endsWith(DIRECTION[l].same)).toBe(true);
     expect(region.textContent).toContain(
       texts[l]['tools-currency-depreciation.output.depSourcePeg'].replace('{currency}', 'HKD')
     );
@@ -307,6 +391,40 @@ describe.each(SUPPORTED_LOCALES)('Asset History inside a story, in %s', (l) => {
       await waitFor(() => {
         for (const figure of now) expect(plain(page.textContent), asset).toContain(figure);
       });
+    }
+  });
+
+  it('should say in which currency it counts, whether the exchange rate is in it, and where the data end', async () => {
+    const region = await openPanel(tool, l);
+    const { own, basis, exchange, ends } = BASIS[l];
+    for (const [asset, words] of [
+      [own, basis],
+      [l === 'en' ? 'DAX' : 'SP500', exchange],
+    ]) {
+      choose(region, asset);
+      expect(region.textContent, asset).toContain(words);
+      expect(region.textContent).toMatch(ends);
+    }
+  });
+
+  it('should not speak of a range or of monthly amounts beside one single amount', async () => {
+    const region = await openPanel(tool, l);
+    const page = withTexts(l, texts[l], <AssetHistoryCalculator />).container;
+    const { uncertaintyLow, uncertaintyMedium } = Object.fromEntries(
+      ['uncertaintyLow', 'uncertaintyMedium'].map((k) => [
+        k,
+        texts[l][`tools-asset-history.output.${k}`],
+      ])
+    );
+    for (const root of [region, page]) {
+      choose(root, 'BTC');
+      press(root, 'lumpSum');
+      for (const [i, year] of ['2016', '2010'].entries()) {
+        choose(root, year);
+        await waitFor(() => expect(root.textContent).toContain(ONCE[l][i]));
+        expect(root.textContent).not.toContain(uncertaintyLow);
+        expect(root.textContent).not.toContain(uncertaintyMedium);
+      }
     }
   });
 

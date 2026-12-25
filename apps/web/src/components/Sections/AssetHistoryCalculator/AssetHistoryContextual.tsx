@@ -9,6 +9,7 @@ import { ExampleNote, ToolExample, type ExampleCard } from '@/components/Section
 import { gainPercent } from '@/lib/asset-history';
 import { formatPercent } from '@/lib/compound-interest';
 import { AssetHistoryTool, type AssetResultProps } from './AssetHistoryTool';
+import { uncertaintyKey } from './uncertainty';
 
 function ContextualResult({
   result,
@@ -17,6 +18,9 @@ function ContextualResult({
   assetDescription,
   startMonth,
   startYear,
+  endMonth,
+  displayCurrency,
+  isConverted,
   locale,
   money,
 }: AssetResultProps) {
@@ -63,11 +67,7 @@ function ContextualResult({
   const confidence = intl.formatMessage({
     id: `tools-shared.confidence.${result.confidence.toLowerCase()}`,
   });
-  const uncertainty = isLowConfidence
-    ? [t('output.uncertaintyLow')]
-    : result.confidence === 'MEDIUM'
-      ? [t('output.uncertaintyMedium')]
-      : [];
+  const uncertainty = uncertaintyKey(result.confidence, range !== null);
 
   return (
     <ToolExample
@@ -75,7 +75,13 @@ function ContextualResult({
       cards={cards}
       notes={[
         assetDescription,
-        [`${confidence}.`, ...uncertainty].join(' '),
+        t('contextual.basis', {
+          currency: displayCurrency,
+          exchange: isConverted ? 'yes' : 'no',
+          month: endMonth,
+        }),
+        intl.formatMessage({ id: 'tools-shared.contextual.compound.costNote' }),
+        uncertainty ? `${confidence}. ${t(uncertainty)}` : `${confidence}.`,
         t('resultMoment.pastPerformance'),
       ]}
     />

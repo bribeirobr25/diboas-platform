@@ -60,7 +60,9 @@
       "dec": "dezembro"
     },
     "uncertaintyMedium": "A volatilidade faz com que o timing mensal de entrada altere significativamente o resultado. A faixa acima mostra o melhor vs pior timing.",
+    "uncertaintyMediumOnce": "O preço deste ativo variou muito nesses anos. Outro mês inicial pode dar um resultado bem diferente.",
     "uncertaintyLow": "A volatilidade do Bitcoin no início da década significa que aportes de R$100/mês entre 2010 e 2012 poderiam terminar de formas muito diferentes dependendo do timing exato. Mostramos uma faixa, não um único número.",
+    "uncertaintyLowOnce": "O preço do Bitcoin variou tanto nos primeiros anos que outro dia ou outro lugar de compra poderia ter dado um resultado bem diferente. Leia este número como aproximado.",
     "comparisonHeader": "vs S&P 500 no mesmo período",
     "btcDcaRangeNote": "Pra BTC começando em 2010, o valor terminal do DCA depende muito do caminho exato de entrada mensal. Calculadoras públicas divergem em ±50%."
   },
@@ -103,6 +105,7 @@
     "linkText": "Leia: Como o dinheiro pode crescer"
   },
   "contextual": {
-    "pastNote": "Estes são números passados de um ativo. Outro ano inicial dá outro resultado, e o passado não diz o que vem depois."
+    "pastNote": "Estes são números passados de um ativo. Outro ano inicial dá outro resultado, e o passado não diz o que vem depois.",
+    "basis": "{exchange, select, yes {Os números estão em {currency}, por isso incluem a variação do câmbio.} other {Os números estão em {currency}.}} Os dados vão até {month}."
   }
 }

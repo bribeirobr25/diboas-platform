@@ -17,6 +17,7 @@ import { LucideIcon, Info } from '@/components/UI/LucideIcon';
 import { useLocale } from '@/components/Providers';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
 import {
+  assetCurrency,
   calculateAssetHistoryDcaReplay,
   calculateAssetHistoryLumpSum,
   assetHistoryStartYears,
@@ -33,6 +34,7 @@ import {
   type AssetHistoryMode,
   type AssetHistoryStartYear,
 } from '@/lib/tools';
+import { getIntlLocale } from '@/config/formats';
 import { formatCurrency } from '@/lib/compound-interest';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { useTypedAmount } from '@/lib/tools/useTypedFields';
@@ -88,7 +90,11 @@ export interface AssetResultProps {
   assetDescription: string;
   startMonth: string;
   startYear: number;
+  /** The last month of the data, in words. */
+  endMonth: string;
   displayCurrency: 'USD' | 'BRL' | 'EUR';
+  /** The asset has its price in another currency than the figures shown. */
+  isConverted: boolean;
   locale: SupportedLocale;
   money: (value: number) => string;
 }
@@ -633,7 +639,13 @@ export function AssetHistoryTool({
             assetDescription={assetDescription}
             startMonth={t(`output.startMonth.${startMonthKey}`)}
             startYear={startYear}
+            endMonth={new Intl.DateTimeFormat(getIntlLocale(localeKey), {
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(new Date(`${result.endYm.slice(0, 7)}-01T00:00:00Z`))}
             displayCurrency={displayCurrency}
+            isConverted={assetCurrency(form.asset) !== displayCurrency}
             locale={localeKey}
             money={fmtMoney}
           />

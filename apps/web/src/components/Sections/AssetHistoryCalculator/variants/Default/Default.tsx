@@ -15,6 +15,7 @@ import { useResultShare } from '@/hooks/useResultShare';
 import { formatPercent } from '@/lib/compound-interest';
 import { gainPercent } from '@/lib/asset-history';
 import { AssetHistoryTool, type AssetResultProps } from '../../AssetHistoryTool';
+import { uncertaintyKey } from '../../uncertainty';
 
 /** Sharing a loss is drawn in error red, a LOW-confidence result in neutral: never a green "win". */
 type Tone = 'positive' | 'negative' | 'neutral';
@@ -54,11 +55,9 @@ function StandardResult({
     shareTitle: tShared('resultMoment.shareTitle'),
   });
 
-  const note = isLowConfidence
-    ? t('output.uncertaintyLow')
-    : result.confidence === 'MEDIUM'
-      ? t('output.uncertaintyMedium')
-      : t('resultMoment.pastPerformance');
+  const note = t(
+    uncertaintyKey(result.confidence, range !== null) ?? 'resultMoment.pastPerformance'
+  );
   const disclaimer = `${tShared(`confidence.${result.confidence.toLowerCase()}`)}. ${note}`;
   // P19 B2: the result card opens the App (play money) instead of the home waitlist.
   const cta = {

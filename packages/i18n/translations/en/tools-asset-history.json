@@ -60,7 +60,9 @@
       "dec": "December"
     },
     "uncertaintyMedium": "Volatility means monthly entry timing materially shifts the outcome. The range above shows best vs worst timing.",
+    "uncertaintyMediumOnce": "The price of this asset moved strongly in these years. Another starting month can give a very different result.",
     "uncertaintyLow": "Bitcoin's early-decade volatility means $100/mo entries from 2010–2012 could have ended very differently depending on exact timing. We show a range, not a single number.",
+    "uncertaintyLowOnce": "Bitcoin’s price moved so strongly in its early years that another day or another place of purchase could have given a very different result. Read this as a rough figure.",
     "comparisonHeader": "vs S&P 500 over the same window",
     "btcDcaRangeNote": "For BTC starting in 2010, the DCA terminal value depends heavily on the exact monthly entry path. Public calculators differ by ±50%."
   },
@@ -103,6 +105,7 @@
     "linkText": "Read: How money can grow"
   },
   "contextual": {
-    "pastNote": "These are past figures of one asset. Another start year gives a different result, and the past does not say what comes next."
+    "pastNote": "These are past figures of one asset. Another start year gives a different result, and the past does not say what comes next.",
+    "basis": "{exchange, select, yes {The figures are in {currency}, so changes in the exchange rate are included.} other {The figures are in {currency}.}} The data end in {month}."
   }
 }

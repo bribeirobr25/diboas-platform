@@ -60,7 +60,9 @@
       "dec": "Dezember"
     },
     "uncertaintyMedium": "Die Volatilität bewirkt, dass das monatliche Einstiegstiming das Ergebnis wesentlich verschiebt. Die Spanne oben zeigt das beste vs schlechteste Timing.",
+    "uncertaintyMediumOnce": "Der Preis dieses Werts hat sich in diesen Jahren stark verändert. Ein anderer Startmonat kann zu einem ganz anderen Ergebnis führen.",
     "uncertaintyLow": "Bitcoins Volatilität zu Beginn des Jahrzehnts bedeutet, dass €100/Monat Einzahlungen zwischen 2010 und 2012 je nach Timing sehr unterschiedlich enden konnten. Wir zeigen eine Spanne, keine einzelne Zahl.",
+    "uncertaintyLowOnce": "Der Bitcoin-Preis schwankte in den ersten Jahren so stark, dass ein anderer Tag oder ein anderer Ort des Kaufs zu einem ganz anderen Ergebnis hätte führen können. Lies die Zahl als groben Wert.",
     "comparisonHeader": "vs S&P 500 im gleichen Zeitraum",
     "btcDcaRangeNote": "Für BTC ab 2010 hängt der DCA-Endwert stark vom genauen monatlichen Einstiegspfad ab. Öffentliche Rechner weichen um ±50% ab."
   },
@@ -103,6 +105,7 @@
     "linkText": "Zum Gespräch: Wie Geld wachsen kann"
   },
   "contextual": {
-    "pastNote": "Das sind vergangene Zahlen eines einzelnen Werts. Ein anderes Startjahr ergibt ein anderes Ergebnis, und die Vergangenheit sagt nicht, was kommt."
+    "pastNote": "Das sind vergangene Zahlen eines einzelnen Werts. Ein anderes Startjahr ergibt ein anderes Ergebnis, und die Vergangenheit sagt nicht, was kommt.",
+    "basis": "{exchange, select, yes {Die Zahlen sind in {currency}, deshalb sind Veränderungen des Wechselkurses enthalten.} other {Die Zahlen sind in {currency}.}} Die Daten reichen bis {month}."
   }
 }

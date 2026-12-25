@@ -82,6 +82,7 @@ const ASSET_NATIVE_CURRENCY: Record<AssetCode, 'USD' | 'BRL' | 'EUR'> = {
   IBOVESPA: 'BRL',
   DAX: 'EUR',
 };
+export const assetCurrency = (asset: AssetCode) => ASSET_NATIVE_CURRENCY[asset];
 
 export interface AssetHistoryRangeResult {
   totalContributed: number;

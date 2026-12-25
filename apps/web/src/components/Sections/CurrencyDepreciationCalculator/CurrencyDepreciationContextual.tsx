@@ -46,7 +46,12 @@ export function CurrencyDepreciationContextual() {
           id: 'cash',
           label: t('output.cashLabel'),
           value: money(result.cash),
-          note: t('contextual.cashNote', { currency, rate: percent(result.depreciation * 100) }),
+          note: t('contextual.cashNote', {
+            currency,
+            // The change of the dollar's price in this currency: below zero, the currency rises.
+            move: result.depreciation > 0 ? 'up' : result.depreciation < 0 ? 'down' : 'flat',
+            rate: percent(Math.abs(result.depreciation) * 100),
+          }),
         },
         ...(result.bank === null || result.bankRatePercent === null
           ? []
@@ -93,7 +98,9 @@ export function CurrencyDepreciationContextual() {
                 : t('output.depSourceForward'),
               shared('compound.rateNote'),
               shared('compound.costNote'),
-              ...(result.depreciation === 0 ? [] : [t('contextual.differs')]),
+              ...(result.depreciation === 0
+                ? []
+                : [t('contextual.differs', { count: cards.length })]),
               shared('compound.disclaimer'),
             ]}
           />
