@@ -31,7 +31,7 @@
 > ⛑ **2026-10-21 (reconcile, register `5.603`):** 31 market-lane rows added on `main` from 2026-10-18 to 2026-10-21 (#712–#745) arrived unindexed, because this index was not yet on `main`. Each is indexed with the status its own row states, as restated by #745 and confirmed by the market lane: 29 `LIVE`; `ETF-DAILY-1` and `ETF-REQ-1` were `PARTIAL` until E2/E3 (`ETF-DAILY-1` is `LIVE` since MP-12). The rows themselves are unchanged.
 >
 > ```text
-> TOTAL 236   ·   LIVE 210 · PLANNED 18 · PARTIAL 8
+> TOTAL 237   ·   LIVE 211 · PLANNED 18 · PARTIAL 8
 > ```
 >
 > ```text
