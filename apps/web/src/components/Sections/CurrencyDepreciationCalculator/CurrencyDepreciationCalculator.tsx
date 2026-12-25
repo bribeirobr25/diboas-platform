@@ -41,7 +41,7 @@ import { useLocale } from '@/components/Providers';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
 import { useResultShare } from '@/hooks/useResultShare';
 import { LOCALE_CURRENCY, marketDataService, type SupportedLocale } from '@/lib/market-data';
-import { formatCurrency } from '@/lib/compound-interest';
+import { formatCurrency, formatNumber } from '@/lib/compound-interest';
 import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sections/ResultMoment';
 import type { DivergenceSeries } from '@/components/UI/DivergenceChart';
 import {
@@ -58,8 +58,10 @@ import {
   CURRENCY_DEPRECIATION_AMOUNT_BOUNDS,
   CURRENCY_DEPRECIATION_DEFAULTS,
   CURRENCY_DEPRECIATION_YEARS_BOUNDS,
-  clampInput,
 } from '@/lib/tools';
+import { useControlledCount } from '@/lib/tools/useControlledFields';
+import { useControlledAmount } from '@/lib/tools/useTypedNumber';
+import { ToolNumberField, ToolResults } from '@/components/Sections/ToolNumberField';
 import styles from './CurrencyDepreciationCalculator.module.css';
 
 const HISTORICAL_RATE = CURRENCY_DEPRECIATION_SCENARIO_USD_PERCENT;
@@ -122,6 +124,18 @@ export function CurrencyDepreciationCalculator() {
   );
   const [form, setForm] = useState<FormState>(initial);
   const [mode, setMode] = useState<Mode>('forward');
+  const amount = useControlledAmount({
+    value: form.amount,
+    min: CURRENCY_DEPRECIATION_AMOUNT_BOUNDS.min,
+    max: CURRENCY_DEPRECIATION_AMOUNT_BOUNDS.max,
+    locale: localeKey,
+    onValue: (value) => setForm((prev) => ({ ...prev, amount: value })),
+  });
+  const years = useControlledCount({
+    value: form.years,
+    bounds: CURRENCY_DEPRECIATION_YEARS_BOUNDS,
+    onValue: (value) => setForm((prev) => ({ ...prev, years: value })),
+  });
   const currency = form.currency;
   const bucket = CURRENCY_BUCKET[currency];
   const isPeg = bucket === 'peg';
@@ -133,6 +147,14 @@ export function CurrencyDepreciationCalculator() {
   const retrospectiveSupported = RETROSPECTIVE_AVAILABLE.has(currency);
   const effectiveMode: Mode =
     mode === 'retrospective' && !retrospectiveSupported ? 'forward' : mode;
+  // The past has no years field, so what it says there does not count.
+  const isYearsWaiting = effectiveMode === 'forward' && years.isWaiting;
+  const isWaiting = amount.isWaiting || isYearsWaiting;
+  const rate = (percent: number, digits: number) =>
+    formatNumber(percent, localeKey, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
   const currencyOptions = useMemo(
     () => buildOrderedCurrencyOptions(initialCurrency as CurrencyDepreciationOption),
     [initialCurrency]
@@ -198,7 +220,9 @@ export function CurrencyDepreciationCalculator() {
   useCalculatorAnalytics(
     'currency-depreciation',
     localeKey,
-    forwardResult || retrospectiveResult ? `${effectiveMode}:${JSON.stringify(form)}` : null
+    (forwardResult || retrospectiveResult) && !isWaiting
+      ? `${effectiveMode}:${JSON.stringify(form)}`
+      : null
   );
 
   // Derived values for display
@@ -234,21 +258,6 @@ export function CurrencyDepreciationCalculator() {
     shareTitle: tShared('resultMoment.shareTitle'),
   });
 
-  // Architecture audit V1 (2026-05-26 post-CTO-Action-6 cleanup): bounds were
-  // originally inlined here as `AMOUNT_MAX = 100M` + `YEARS_MAX = 40`, which
-  // violated the C14/C27/C34/C36 pattern (P4 DRY + P8 input-validation
-  // centralization). Bounds now live in `lib/tools/clampInput.ts` alongside
-  // the other 5 per-tool `*_BOUNDS` constants; this component consumes them
-  // via the shared `clampInput()` helper. Single source of truth for every
-  // numeric input in the tools suite.
-  const handleNumber = (field: 'amount' | 'years', value: number) =>
-    setForm((prev) => ({
-      ...prev,
-      [field]: clampInput(
-        value,
-        field === 'years' ? CURRENCY_DEPRECIATION_YEARS_BOUNDS : CURRENCY_DEPRECIATION_AMOUNT_BOUNDS
-      ),
-    }));
   const handleCurrency = (newCurrency: string) =>
     setForm((prev) => ({ ...prev, currency: newCurrency as CurrencyDepreciationOption }));
 
@@ -306,9 +315,11 @@ export function CurrencyDepreciationCalculator() {
           for the same currency — this note tells the user the math reason
           rather than letting them silently see different stories. */}
       {showDepSourceNote && effectiveMode === 'forward' && (
-        <p className={styles.depSourceNote}>
-          {t('output.depSourceForward', { years: form.years })}
-        </p>
+        <ToolResults isWaiting={isYearsWaiting}>
+          <p className={styles.depSourceNote}>
+            {t('output.depSourceForward', { years: form.years })}
+          </p>
+        </ToolResults>
       )}
       {showDepSourceNote && effectiveMode === 'retrospective' && retrospectiveVintage && (
         <p className={styles.depSourceNote}>
@@ -341,192 +352,177 @@ export function CurrencyDepreciationCalculator() {
             ))}
           </Select>
         </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-amount`} className={styles.label}>
-            {mode === 'forward'
+        <ToolNumberField
+          id={`${baseId}-amount`}
+          label={
+            mode === 'forward'
               ? t('inputs.amountLabel', { currency })
-              : t('inputs.amountLabel2010', { currency })}
-          </label>
-          <input
-            id={`${baseId}-amount`}
-            type="number"
-            inputMode="decimal"
-            min={CURRENCY_DEPRECIATION_AMOUNT_BOUNDS.min}
-            max={CURRENCY_DEPRECIATION_AMOUNT_BOUNDS.max}
-            step={1000}
-            value={form.amount}
-            onChange={(e) => handleNumber('amount', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-        </div>
+              : t('inputs.amountLabel2010', { currency })
+          }
+          number={amount}
+          classes={styles}
+        />
         {showYearsInput && (
-          <div className={styles.field}>
-            <label htmlFor={`${baseId}-years`} className={styles.label}>
-              {t('inputs.yearsLabel')}
-            </label>
-            <input
-              id={`${baseId}-years`}
-              type="number"
-              inputMode="numeric"
-              min={CURRENCY_DEPRECIATION_YEARS_BOUNDS.min}
-              max={CURRENCY_DEPRECIATION_YEARS_BOUNDS.max}
-              step={1}
-              value={form.years}
-              onChange={(e) => handleNumber('years', Math.round(Number(e.target.value)))}
-              className={styles.numberInput}
-            />
-            {!isUsd && (
-              <span className={styles.help}>
-                {t('inputs.depreciationHelp', {
-                  rate: (depreciation * 100).toFixed(1),
-                  currency,
-                })}
-              </span>
-            )}
-          </div>
+          <ToolNumberField
+            id={`${baseId}-years`}
+            label={t('inputs.yearsLabel')}
+            number={years}
+            inputMode="numeric"
+            classes={styles}
+            help={
+              isUsd ? undefined : (
+                <ToolResults as="span" isWaiting={isYearsWaiting}>
+                  {t('inputs.depreciationHelp', { rate: rate(depreciation * 100, 1), currency })}
+                </ToolResults>
+              )
+            }
+          />
         )}
       </div>
 
-      {effectiveMode === 'forward' &&
-        forwardResult &&
-        (() => {
-          // Phase 3 result-moment: the forward outcome rendered as a cinematic,
-          // shareable artifact. The hero is the diBoaS digital-dollar value; the
-          // divergence chart carries the cash/bank/diBoaS comparison (the visual
-          // proof), and the cash/bank detail rows keep the honest rate basis.
-          // FX-16 D3 honesty preserved: cash hides for USD, the bank line/row
-          // hides entirely when no local bank-rate proxy exists.
-          const series: DivergenceSeries[] = [];
-          const points: ResultMomentSupportingPoint[] = [];
-          if (!isUsd) {
+      <ToolResults isWaiting={isWaiting}>
+        {effectiveMode === 'forward' &&
+          forwardResult &&
+          (() => {
+            // Phase 3 result-moment: the forward outcome rendered as a cinematic,
+            // shareable artifact. The hero is the diBoaS digital-dollar value; the
+            // divergence chart carries the cash/bank/diBoaS comparison (the visual
+            // proof), and the cash/bank detail rows keep the honest rate basis.
+            // FX-16 D3 honesty preserved: cash hides for USD, the bank line/row
+            // hides entirely when no local bank-rate proxy exists.
+            const series: DivergenceSeries[] = [];
+            const points: ResultMomentSupportingPoint[] = [];
+            if (!isUsd) {
+              series.push({
+                id: 'cash',
+                label: tShared('resultMoment.chartCash'),
+                values: [form.amount, forwardResult.cashUsdEquivalent],
+                variant: 'muted',
+              });
+              points.push({
+                id: 'cash',
+                label: t('output.cashLabel'),
+                value: fmtMoney(forwardResult.cashUsdEquivalent),
+                note: t('output.cashEvolution', {
+                  rate: rate(depreciation * 100, 1),
+                  currency,
+                }),
+                variant: 'muted',
+              });
+            }
+            if (hasBankRate && bankRate !== null) {
+              series.push({
+                id: 'bank',
+                label: tShared('resultMoment.chartBank'),
+                values: [form.amount, forwardResult.bankLocal],
+                variant: 'muted',
+              });
+              points.push({
+                id: 'bank',
+                label: t('output.bankLabel'),
+                value: fmtMoney(forwardResult.bankLocal),
+                note: t('output.bankRateNote', { rate: rate(bankRate, 2) }),
+                variant: 'muted',
+              });
+            }
             series.push({
-              id: 'cash',
-              label: tShared('resultMoment.chartCash'),
-              values: [form.amount, forwardResult.cashUsdEquivalent],
-              variant: 'muted',
+              id: 'diboas',
+              label: tShared('resultMoment.chartDiboas'),
+              values: [form.amount, forwardResult.usdcLocal],
+              variant: 'primary',
             });
-            points.push({
-              id: 'cash',
-              label: t('output.cashLabel'),
-              value: fmtMoney(forwardResult.cashUsdEquivalent),
-              note: t('output.cashEvolution', {
-                rate: (depreciation * 100).toFixed(1),
-                currency,
-              }),
-              variant: 'muted',
-            });
-          }
-          if (hasBankRate && bankRate !== null) {
-            series.push({
-              id: 'bank',
-              label: tShared('resultMoment.chartBank'),
-              values: [form.amount, forwardResult.bankLocal],
-              variant: 'muted',
-            });
-            points.push({
-              id: 'bank',
-              label: t('output.bankLabel'),
-              value: fmtMoney(forwardResult.bankLocal),
-              note: t('output.bankRateNote', { rate: bankRate.toFixed(2) }),
-              variant: 'muted',
-            });
-          }
-          series.push({
-            id: 'diboas',
-            label: tShared('resultMoment.chartDiboas'),
-            values: [form.amount, forwardResult.usdcLocal],
-            variant: 'primary',
-          });
 
-          return (
-            <ResultMoment
-              // USD has no depreciation and no cash line — reframe the moment as
-              // the idle-money/yield story (the US wedge) so it complements the
-              // "USD is stable" framing card instead of contradicting it.
-              eyebrow={isUsd ? t('resultMoment.eyebrowUsd') : t('resultMoment.eyebrow')}
-              headlineValue={forwardResult.usdcLocal}
-              headlineFormatter={fmtMoney}
-              headlineCaption={t('output.diboasLabel')}
-              chart={{
-                series,
-                xCaptions: [
-                  tShared('resultMoment.chartStart'),
-                  tShared('resultMoment.chartEnd', { years: form.years }),
-                ],
-                formatValue: fmtMoney,
-                ariaLabel: isUsd
-                  ? t('resultMoment.chartAriaUsd', { years: form.years })
-                  : t('resultMoment.chartAria', { currency, years: form.years }),
-              }}
-              supportingPoints={points}
-              disclaimer={t('output.diboasNote', { rate: HISTORICAL_RATE.toString() })}
-              cta={{
-                // P19 B2: the result card opens the App (play money) instead of the home waitlist.
-                headline: tShared('resultMoment.appCtaHeadline'),
-                body: tShared('resultMoment.appCtaBody'),
-                label: intl.formatMessage({ id: 'common.navigation.openApp' }),
-                href: PRACTICE_APP_URL,
-              }}
-              share={{
-                onShare: resultShare.share,
-                label: tShared('resultMoment.shareButton'),
-                copiedLabel: tShared('resultMoment.shareCopied'),
-                copied: resultShare.copied,
-              }}
-            />
-          );
-        })()}
+            return (
+              <ResultMoment
+                // USD has no depreciation and no cash line — reframe the moment as
+                // the idle-money/yield story (the US wedge) so it complements the
+                // "USD is stable" framing card instead of contradicting it.
+                eyebrow={isUsd ? t('resultMoment.eyebrowUsd') : t('resultMoment.eyebrow')}
+                headlineValue={forwardResult.usdcLocal}
+                headlineFormatter={fmtMoney}
+                headlineCaption={t('output.diboasLabel')}
+                chart={{
+                  series,
+                  xCaptions: [
+                    tShared('resultMoment.chartStart'),
+                    tShared('resultMoment.chartEnd', { years: form.years }),
+                  ],
+                  formatValue: fmtMoney,
+                  ariaLabel: isUsd
+                    ? t('resultMoment.chartAriaUsd', { years: form.years })
+                    : t('resultMoment.chartAria', { currency, years: form.years }),
+                }}
+                supportingPoints={points}
+                disclaimer={t('output.diboasNote', { rate: HISTORICAL_RATE.toString() })}
+                cta={{
+                  // P19 B2: the result card opens the App (play money) instead of the home waitlist.
+                  headline: tShared('resultMoment.appCtaHeadline'),
+                  body: tShared('resultMoment.appCtaBody'),
+                  label: intl.formatMessage({ id: 'common.navigation.openApp' }),
+                  href: PRACTICE_APP_URL,
+                }}
+                share={{
+                  onShare: resultShare.share,
+                  label: tShared('resultMoment.shareButton'),
+                  copiedLabel: tShared('resultMoment.shareCopied'),
+                  copied: resultShare.copied,
+                }}
+              />
+            );
+          })()}
 
-      {effectiveMode === 'retrospective' && retrospectiveResult && retrospectiveVintage && (
-        <div className={styles.resultsGrid}>
-          <div className={styles.resultCardCash}>
-            <p className={styles.resultLabel}>
-              {t('output.retrospectiveThenLabel', { startMonth: retrospectiveVintage.startMonth })}
-            </p>
-            <p className={styles.resultValueMuted}>
-              {formatCurrency(retrospectiveResult.usdValueThen, usdLocale, {
-                maximumFractionDigits: 0,
-              })}
-            </p>
-            <p className={styles.resultRate}>
-              {t('output.retrospectiveThenNote', {
-                currency,
-                rate: formatRetrospectiveNumber(retrospectiveResult.rateStart, localeKey),
-              })}
-            </p>
-          </div>
-          <div className={styles.resultCardBank}>
-            <p className={styles.resultLabel}>
-              {t('output.retrospectiveNowLabel', { asOfMonth: retrospectiveVintage.asOfMonth })}
-            </p>
-            <p className={styles.resultValueMuted}>
-              {formatCurrency(retrospectiveResult.usdValueNow, usdLocale, {
-                maximumFractionDigits: 0,
-              })}
-            </p>
-            <p className={styles.resultRate}>
-              {t('output.retrospectiveNowNote', {
-                currency,
-                rate: formatRetrospectiveNumber(retrospectiveResult.rateEnd, localeKey),
-              })}
-            </p>
-          </div>
-          <div className={styles.resultCardDiboas}>
-            <p className={styles.resultLabel}>{t('output.retrospectiveLossLabel')}</p>
-            <p className={styles.resultValue}>
-              {formatRetrospectiveChange(retrospectiveResult.percentLossInUsdTerms, localeKey)}
-            </p>
-            <p className={styles.resultRate}>
-              {t('output.retrospectiveLossNote', {
-                currency,
-                cagr: formatRetrospectiveNumber(
-                  retrospectiveResult.historicalCagr * 100,
-                  localeKey
-                ),
-                years: retrospectiveVintage.years,
-              })}
-            </p>
-            {/* FX-16 Phase 2 step 4 baseline (2026-05-26): confidence map
+        {effectiveMode === 'retrospective' && retrospectiveResult && retrospectiveVintage && (
+          <div className={styles.resultsGrid}>
+            <div className={styles.resultCardCash}>
+              <p className={styles.resultLabel}>
+                {t('output.retrospectiveThenLabel', {
+                  startMonth: retrospectiveVintage.startMonth,
+                })}
+              </p>
+              <p className={styles.resultValueMuted}>
+                {formatCurrency(retrospectiveResult.usdValueThen, usdLocale, {
+                  maximumFractionDigits: 0,
+                })}
+              </p>
+              <p className={styles.resultRate}>
+                {t('output.retrospectiveThenNote', {
+                  currency,
+                  rate: formatRetrospectiveNumber(retrospectiveResult.rateStart, localeKey),
+                })}
+              </p>
+            </div>
+            <div className={styles.resultCardBank}>
+              <p className={styles.resultLabel}>
+                {t('output.retrospectiveNowLabel', { asOfMonth: retrospectiveVintage.asOfMonth })}
+              </p>
+              <p className={styles.resultValueMuted}>
+                {formatCurrency(retrospectiveResult.usdValueNow, usdLocale, {
+                  maximumFractionDigits: 0,
+                })}
+              </p>
+              <p className={styles.resultRate}>
+                {t('output.retrospectiveNowNote', {
+                  currency,
+                  rate: formatRetrospectiveNumber(retrospectiveResult.rateEnd, localeKey),
+                })}
+              </p>
+            </div>
+            <div className={styles.resultCardDiboas}>
+              <p className={styles.resultLabel}>{t('output.retrospectiveLossLabel')}</p>
+              <p className={styles.resultValue}>
+                {formatRetrospectiveChange(retrospectiveResult.percentLossInUsdTerms, localeKey)}
+              </p>
+              <p className={styles.resultRate}>
+                {t('output.retrospectiveLossNote', {
+                  currency,
+                  cagr: formatRetrospectiveNumber(
+                    retrospectiveResult.historicalCagr * 100,
+                    localeKey
+                  ),
+                  years: retrospectiveVintage.years,
+                })}
+              </p>
+              {/* FX-16 Phase 2 step 4 baseline (2026-05-26): confidence map
                 rewritten — ARS/CLP/COP branches deleted (per FX model §5
                 hyperinflation exclusion); MXN activated at MEDIUM (currency-pain
                 bucket, moderate-volatility). HIGH/MEDIUM split for the full
@@ -535,36 +531,37 @@ export function CurrencyDepreciationCalculator() {
                 matrix per assignment (no vibes-based assignments). Today,
                 retrospective is only reachable for BRL/EUR (D4), so the
                 MEDIUM/HIGH branches are the only paths actually exercised. */}
-            {(() => {
-              const confidence: 'HIGH' | 'MEDIUM' | 'LOW' = ['BRL', 'MXN'].includes(currency)
-                ? 'MEDIUM'
-                : 'HIGH';
-              return (
-                <>
-                  <span
-                    className={`${styles.confidenceBadge} ${
-                      confidence === 'HIGH'
-                        ? styles.confidenceHigh
-                        : confidence === 'MEDIUM'
-                          ? styles.confidenceMedium
-                          : styles.confidenceLow
-                    }`}
-                  >
-                    {tShared(`confidence.${confidence.toLowerCase()}`)}
-                  </span>
-                  {confidence === 'MEDIUM' && (
-                    <p className={styles.uncertaintyNote}>{t('output.uncertaintyMedium')}</p>
-                  )}
-                  {/* uncertaintyLow branch retained in i18n but currently
+              {(() => {
+                const confidence: 'HIGH' | 'MEDIUM' | 'LOW' = ['BRL', 'MXN'].includes(currency)
+                  ? 'MEDIUM'
+                  : 'HIGH';
+                return (
+                  <>
+                    <span
+                      className={`${styles.confidenceBadge} ${
+                        confidence === 'HIGH'
+                          ? styles.confidenceHigh
+                          : confidence === 'MEDIUM'
+                            ? styles.confidenceMedium
+                            : styles.confidenceLow
+                      }`}
+                    >
+                      {tShared(`confidence.${confidence.toLowerCase()}`)}
+                    </span>
+                    {confidence === 'MEDIUM' && (
+                      <p className={styles.uncertaintyNote}>{t('output.uncertaintyMedium')}</p>
+                    )}
+                    {/* uncertaintyLow branch retained in i18n but currently
                       unreachable — ARS/CLP/COP removed per FX-16 §5 exclusion;
                       re-activates if/when LOW-confidence currencies ship in
                       the deferred Phase 2 step-4 confidence sub-PR (per M5). */}
-                </>
-              );
-            })()}
+                  </>
+                );
+              })()}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </ToolResults>
     </div>
   );
 }

@@ -89,6 +89,9 @@ export const IDLE_CASH_BANK_YIELD_PCT_BOUNDS: NumberInputBounds = {
   max: 50,
 };
 
+/** The field always said 40; the calculation did not hold it (register 5.820). */
+export const IDLE_CASH_YEARS_BOUNDS: NumberInputBounds = { min: 1, max: 40 };
+
 /**
  * Currency-Depreciation `amount`. Personal-finance tool — 100M ceiling is
  * generous (accommodates HNW users with non-trivial FX exposure) but

@@ -41,7 +41,10 @@ import {
   type AssetHistoryMode,
   type AssetHistoryStartYear,
 } from '@/lib/tools';
+import { formatPercent } from '@diboas/format';
 import { formatCurrency } from '@/lib/compound-interest';
+import { useControlledAmount } from '@/lib/tools/useTypedNumber';
+import { ToolNumberField, ToolResults } from '@/components/Sections/ToolNumberField';
 import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sections/ResultMoment';
 import type { DivergenceSeries } from '@/components/UI/DivergenceChart';
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -74,6 +77,8 @@ const TR_TOGGLE_ASSETS: ReadonlySet<AssetHistoryAssetKey> = new Set([
   'MSCI_WORLD',
   'TLT',
 ]);
+
+const AMOUNT_MAX = 1_000_000;
 
 interface FormState {
   asset: AssetHistoryAssetKey;
@@ -128,6 +133,13 @@ export function AssetHistoryCalculatorDefault() {
     [localeKey]
   );
   const [form, setForm] = useState<FormState>(initial);
+  const amount = useControlledAmount({
+    value: form.amount,
+    min: 0,
+    max: AMOUNT_MAX,
+    locale: localeKey,
+    onValue: (value) => setForm((prev) => ({ ...prev, amount: value })),
+  });
 
   // Phase E v2: monthlySeries lazy-loads via the async path. Trigger the load
   // on mount so subsequent sync getSync() inside the calculator has data.
@@ -244,7 +256,7 @@ export function AssetHistoryCalculatorDefault() {
   useCalculatorAnalytics(
     'asset-history',
     localeKey,
-    result ? JSON.stringify({ ...form, startYear }) : null
+    result && !amount.isWaiting ? JSON.stringify({ ...form, startYear }) : null
   );
 
   const errorSignature = computed.unexpectedError
@@ -304,8 +316,6 @@ export function AssetHistoryCalculatorDefault() {
     displayCurrency,
   ]);
 
-  const handleAmount = (value: number) =>
-    setForm((prev) => ({ ...prev, amount: clamp(value, 0, 1_000_000) }));
   const handleAsset = (asset: AssetHistoryAssetKey) => setForm((prev) => ({ ...prev, asset }));
   const handleStartYear = (startYear: AssetHistoryStartYear) =>
     setForm((prev) => ({ ...prev, startYear }));
@@ -484,22 +494,13 @@ export function AssetHistoryCalculatorDefault() {
             options={MODE_OPTIONS.map((m) => ({ value: m, label: t(`inputs.modeOptions.${m}`) }))}
           />
         </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-amount`} className={styles.label}>
-            {t('inputs.contributionLabel', { mode: form.mode })}
-          </label>
-          <input
-            id={`${baseId}-amount`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={form.mode === 'lumpSum' ? 100 : 10}
-            value={form.amount}
-            onChange={(e) => handleAmount(Number(e.target.value))}
-            className={styles.numberInput}
-            aria-describedby={view.kind === 'empty' ? `${baseId}-empty` : undefined}
-          />
-        </div>
+        <ToolNumberField
+          id={`${baseId}-amount`}
+          label={t('inputs.contributionLabel', { mode: form.mode })}
+          number={amount}
+          classes={styles}
+          describedBy={view.kind === 'empty' && !amount.isWaiting ? `${baseId}-empty` : undefined}
+        />
         {showBasisToggle && (
           <div className={styles.field}>
             {/* UX-36 (F7-F11 review P1-a, 2026-07-10): binary choice — visible, not a dropdown */}
@@ -548,198 +549,199 @@ export function AssetHistoryCalculatorDefault() {
         aria-label={t('resultMoment.eyebrow')}
         className={styles.resultRegion}
       >
-        {view.kind === 'empty' ? (
-          <p id={`${baseId}-empty`} className={styles.stateBody}>
-            {t('states.emptyAmount')}
-          </p>
-        ) : view.kind === 'loading' ? (
-          <p className={styles.stateBody}>{t('states.loading')}</p>
-        ) : view.kind === 'notLoaded' || view.kind === 'retryPaused' ? (
-          <div className={styles.stateCard} data-testid="asset-history-not-loaded">
-            <p className={styles.stateHeadline}>{t('states.notLoadedTitle')}</p>
-            <p className={styles.stateBody}>
-              {t('states.notLoadedBody', {
-                asset: t(`inputs.assetOptions.${form.asset}`),
-                startYear,
-              })}
+        <ToolResults isWaiting={amount.isWaiting}>
+          {view.kind === 'empty' ? (
+            <p id={`${baseId}-empty`} className={styles.stateBody}>
+              {t('states.emptyAmount')}
             </p>
-            {view.kind === 'retryPaused' ? (
-              // announced by the persistent live region above, not a second one
-              <p className={styles.stateBody}>{t('states.retryPaused')}</p>
-            ) : (
-              <button type="button" className={styles.stateAction} onClick={handleRetry}>
-                {t('states.notLoadedAction')}
+          ) : view.kind === 'loading' ? (
+            <p className={styles.stateBody}>{t('states.loading')}</p>
+          ) : view.kind === 'notLoaded' || view.kind === 'retryPaused' ? (
+            <div className={styles.stateCard} data-testid="asset-history-not-loaded">
+              <p className={styles.stateHeadline}>{t('states.notLoadedTitle')}</p>
+              <p className={styles.stateBody}>
+                {t('states.notLoadedBody', {
+                  asset: t(`inputs.assetOptions.${form.asset}`),
+                  startYear,
+                })}
+              </p>
+              {view.kind === 'retryPaused' ? (
+                // announced by the persistent live region above, not a second one
+                <p className={styles.stateBody}>{t('states.retryPaused')}</p>
+              ) : (
+                <button type="button" className={styles.stateAction} onClick={handleRetry}>
+                  {t('states.notLoadedAction')}
+                </button>
+              )}
+            </div>
+          ) : view.kind === 'ownError' ? (
+            <div className={styles.stateCard} data-testid="asset-history-own-error">
+              <p className={styles.stateBody}>{t('states.ownErrorBody')}</p>
+              <button
+                type="button"
+                className={styles.stateAction}
+                onClick={() => startYearRef.current?.focus()}
+              >
+                {t('states.ownErrorAction')}
               </button>
-            )}
-          </div>
-        ) : view.kind === 'ownError' ? (
-          <div className={styles.stateCard} data-testid="asset-history-own-error">
-            <p className={styles.stateBody}>{t('states.ownErrorBody')}</p>
-            <button
-              type="button"
-              className={styles.stateAction}
-              onClick={() => startYearRef.current?.focus()}
-            >
-              {t('states.ownErrorAction')}
-            </button>
-          </div>
-        ) : view.kind === 'uncoveredYear' ? (
-          <div className={styles.stateCard} data-testid="asset-history-uncovered-year">
-            <p className={styles.stateHeadline}>{t('states.uncoveredYearTitle')}</p>
-            <p className={styles.stateBody}>
-              {t('states.uncoveredYearBody', {
-                asset: t(`inputs.assetOptions.${form.asset}`),
-                firstYear: view.firstYear,
-              })}
-            </p>
-            <button
-              type="button"
-              className={styles.stateAction}
-              onClick={() => handleStartInFirstYear(view.firstYear)}
-            >
-              {t('states.uncoveredYearAction', { firstYear: view.firstYear })}
-            </button>
-          </div>
-        ) : view.kind === 'noYear' ? (
-          <div className={styles.stateCard} data-testid="asset-history-no-year">
-            <p className={styles.stateBody}>
-              {t('states.noYearBody', { asset: t(`inputs.assetOptions.${form.asset}`) })}
-            </p>
-            <button
-              type="button"
-              className={styles.stateAction}
-              onClick={() => assetRef.current?.focus()}
-            >
-              {t('states.noYearAction')}
-            </button>
-          </div>
-        ) : null}
+            </div>
+          ) : view.kind === 'uncoveredYear' ? (
+            <div className={styles.stateCard} data-testid="asset-history-uncovered-year">
+              <p className={styles.stateHeadline}>{t('states.uncoveredYearTitle')}</p>
+              <p className={styles.stateBody}>
+                {t('states.uncoveredYearBody', {
+                  asset: t(`inputs.assetOptions.${form.asset}`),
+                  firstYear: view.firstYear,
+                })}
+              </p>
+              <button
+                type="button"
+                className={styles.stateAction}
+                onClick={() => handleStartInFirstYear(view.firstYear)}
+              >
+                {t('states.uncoveredYearAction', { firstYear: view.firstYear })}
+              </button>
+            </div>
+          ) : view.kind === 'noYear' ? (
+            <div className={styles.stateCard} data-testid="asset-history-no-year">
+              <p className={styles.stateBody}>
+                {t('states.noYearBody', { asset: t(`inputs.assetOptions.${form.asset}`) })}
+              </p>
+              <button
+                type="button"
+                className={styles.stateAction}
+                onClick={() => assetRef.current?.focus()}
+              >
+                {t('states.noYearAction')}
+              </button>
+            </div>
+          ) : null}
 
-        {result &&
-          (() => {
-            // Retrospective honesty: a loss is rendered in the error tone; a
-            // LOW-confidence window is neutral and (for DCA) shows the RANGE as
-            // the hero — never a single precise number — per audit M6 calm-framing.
-            const contributed = result.totalContributed;
-            const gainPct = contributed > 0 ? (result.terminalValue / contributed - 1) * 100 : 0;
-            const gainStr = `${gainPct >= 0 ? '+' : ''}${gainPct.toFixed(1)}%`;
-            const isLowConfidence = result.confidence === 'LOW';
-            const isLowDca = isLowConfidence && isDcaResult;
-            const tone: 'positive' | 'negative' | 'neutral' = isLowConfidence
-              ? 'neutral'
-              : gainPct >= 0
-                ? 'positive'
-                : 'negative';
-            const assetName = t(`inputs.assetOptions.${form.asset}`);
-            const startMonthLabel = t(`output.startMonth.${startMonthKey}`);
-            const note = isLowConfidence
-              ? t('output.uncertaintyLow')
-              : result.confidence === 'MEDIUM'
-                ? t('output.uncertaintyMedium')
-                : t('resultMoment.pastPerformance');
-            const disclaimer = `${tShared(`confidence.${result.confidence.toLowerCase()}`)}. ${note}`;
-            // P19 B2: the result card opens the App (play money) instead of the home waitlist.
-            const cta = {
-              headline: tShared('resultMoment.appCtaHeadline'),
-              body: tShared('resultMoment.appCtaBody'),
-              label: intl.formatMessage({ id: 'common.navigation.openApp' }),
-              href: PRACTICE_APP_URL,
-            };
-            const investedPoint: ResultMomentSupportingPoint = {
-              id: 'invested',
-              label: t('resultMoment.investedLabel'),
-              value: fmtMoney(contributed),
-              note:
-                form.mode === 'monthlyDca'
-                  ? t('resultMoment.contributedMonths', { months: result.months })
-                  : undefined,
-              variant: 'muted',
-            };
+          {result &&
+            (() => {
+              // Retrospective honesty: a loss is rendered in the error tone; a
+              // LOW-confidence window is neutral and (for DCA) shows the RANGE as
+              // the hero — never a single precise number — per audit M6 calm-framing.
+              const contributed = result.totalContributed;
+              const gainPct = contributed > 0 ? (result.terminalValue / contributed - 1) * 100 : 0;
+              const gainStr = formatPercent(gainPct / 100, localeKey, {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+                signDisplay: 'always',
+              });
+              const isLowConfidence = result.confidence === 'LOW';
+              const isLowDca = isLowConfidence && isDcaResult;
+              const tone: 'positive' | 'negative' | 'neutral' = isLowConfidence
+                ? 'neutral'
+                : gainPct >= 0
+                  ? 'positive'
+                  : 'negative';
+              const assetName = t(`inputs.assetOptions.${form.asset}`);
+              const startMonthLabel = t(`output.startMonth.${startMonthKey}`);
+              const note = isLowConfidence
+                ? t('output.uncertaintyLow')
+                : result.confidence === 'MEDIUM'
+                  ? t('output.uncertaintyMedium')
+                  : t('resultMoment.pastPerformance');
+              const disclaimer = `${tShared(`confidence.${result.confidence.toLowerCase()}`)}. ${note}`;
+              // P19 B2: the result card opens the App (play money) instead of the home waitlist.
+              const cta = {
+                headline: tShared('resultMoment.appCtaHeadline'),
+                body: tShared('resultMoment.appCtaBody'),
+                label: intl.formatMessage({ id: 'common.navigation.openApp' }),
+                href: PRACTICE_APP_URL,
+              };
+              const investedPoint: ResultMomentSupportingPoint = {
+                id: 'invested',
+                label: t('resultMoment.investedLabel'),
+                value: fmtMoney(contributed),
+                note:
+                  form.mode === 'monthlyDca'
+                    ? t('resultMoment.contributedMonths', { months: result.months })
+                    : undefined,
+                variant: 'muted',
+              };
 
-            // LOW + DCA: the outcome is a wide range, so it leads with the range
-            // (no count-up point, no chart implying a single path, no shareable
-            // single-number card). The range IS the headline.
-            if (isLowDca) {
+              // LOW + DCA: the outcome is a wide range, so it leads with the range
+              // (no count-up point, no chart implying a single path, no shareable
+              // single-number card). The range IS the headline.
+              if (isLowDca) {
+                return (
+                  <ResultMoment
+                    eyebrow={t('resultMoment.eyebrow')}
+                    headlineValue={result.terminalValue}
+                    headlineFormatter={fmtMoney}
+                    headlineTone="neutral"
+                    headlineOverride={`${fmtMoney(result.rangeLow!)} – ${fmtMoney(result.rangeHigh!)}`}
+                    headlineCaption={`${assetName} · ${startMonthLabel} ${startYear}`}
+                    supportingPoints={[investedPoint]}
+                    disclaimer={disclaimer}
+                    cta={cta}
+                  />
+                );
+              }
+
+              const series: DivergenceSeries[] = [
+                {
+                  id: 'invested',
+                  label: tShared('resultMoment.chartInvested'),
+                  values: [contributed, contributed],
+                  variant: 'muted',
+                },
+                {
+                  id: 'value',
+                  label: tShared('resultMoment.chartValue'),
+                  values: [contributed, result.terminalValue],
+                  variant: 'primary',
+                },
+              ];
+              const points: ResultMomentSupportingPoint[] = [investedPoint];
+              if (isDcaResult) {
+                points.push({
+                  id: 'range',
+                  label: t('resultMoment.rangeLabel'),
+                  value: `${fmtMoney(result.rangeLow!)} – ${fmtMoney(result.rangeHigh!)}`,
+                  variant: 'muted',
+                });
+              }
+
               return (
                 <ResultMoment
                   eyebrow={t('resultMoment.eyebrow')}
                   headlineValue={result.terminalValue}
                   headlineFormatter={fmtMoney}
-                  headlineTone="neutral"
-                  headlineOverride={`${fmtMoney(result.rangeLow!)} – ${fmtMoney(result.rangeHigh!)}`}
-                  headlineCaption={`${assetName} · ${startMonthLabel} ${startYear}`}
-                  supportingPoints={[investedPoint]}
+                  headlineTone={tone}
+                  headlineCaption={t('resultMoment.heroCaption', {
+                    asset: assetName,
+                    startMonth: startMonthLabel,
+                    startYear,
+                    gain: gainStr,
+                  })}
+                  chart={{
+                    series,
+                    xCaptions: [`${startMonthLabel} ${startYear}`, t('resultMoment.chartToday')],
+                    formatValue: fmtMoney,
+                    ariaLabel: t('resultMoment.chartAria', {
+                      asset: assetName,
+                      startYear,
+                    }),
+                  }}
+                  supportingPoints={points}
                   disclaimer={disclaimer}
                   cta={cta}
+                  share={{
+                    onShare: resultShare.share,
+                    label: tShared('resultMoment.shareButton'),
+                    copiedLabel: tShared('resultMoment.shareCopied'),
+                    copied: resultShare.copied,
+                  }}
                 />
               );
-            }
-
-            const series: DivergenceSeries[] = [
-              {
-                id: 'invested',
-                label: tShared('resultMoment.chartInvested'),
-                values: [contributed, contributed],
-                variant: 'muted',
-              },
-              {
-                id: 'value',
-                label: tShared('resultMoment.chartValue'),
-                values: [contributed, result.terminalValue],
-                variant: 'primary',
-              },
-            ];
-            const points: ResultMomentSupportingPoint[] = [investedPoint];
-            if (isDcaResult) {
-              points.push({
-                id: 'range',
-                label: t('resultMoment.rangeLabel'),
-                value: `${fmtMoney(result.rangeLow!)} – ${fmtMoney(result.rangeHigh!)}`,
-                variant: 'muted',
-              });
-            }
-
-            return (
-              <ResultMoment
-                eyebrow={t('resultMoment.eyebrow')}
-                headlineValue={result.terminalValue}
-                headlineFormatter={fmtMoney}
-                headlineTone={tone}
-                headlineCaption={t('resultMoment.heroCaption', {
-                  asset: assetName,
-                  startMonth: startMonthLabel,
-                  startYear,
-                  gain: gainStr,
-                })}
-                chart={{
-                  series,
-                  xCaptions: [`${startMonthLabel} ${startYear}`, t('resultMoment.chartToday')],
-                  formatValue: fmtMoney,
-                  ariaLabel: t('resultMoment.chartAria', {
-                    asset: assetName,
-                    startYear,
-                  }),
-                }}
-                supportingPoints={points}
-                disclaimer={disclaimer}
-                cta={cta}
-                share={{
-                  onShare: resultShare.share,
-                  label: tShared('resultMoment.shareButton'),
-                  copiedLabel: tShared('resultMoment.shareCopied'),
-                  copied: resultShare.copied,
-                }}
-              />
-            );
-          })()}
+            })()}
+        </ToolResults>
       </div>
     </div>
   );
-}
-
-function clamp(n: number, min: number, max: number): number {
-  if (!Number.isFinite(n)) return min;
-  return Math.min(Math.max(n, min), max);
 }
 
 export default AssetHistoryCalculatorDefault;
