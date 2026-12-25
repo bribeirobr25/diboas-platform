@@ -20,6 +20,8 @@ type Messages = Record<string, string>;
 const FOR_THE_BROWSER =
   /^learn-library\.(nav|title|intro|all|count|pageIntro|search|pages|topics|featured|smallWords)\b/;
 
+const storyOf = (id: string) => LIBRARY_STORIES.find((story) => story.id === id)!;
+
 function toEntry(item: LibraryItem, m: Messages): LibraryEntry {
   const own = (key: string) => m[`learn-library.${key}`] ?? '';
   const words = `${own(`words.${item.kind}.${item.id}`)} ${own(`kindWords.${item.kind}`)}`;
@@ -42,9 +44,10 @@ function toEntry(item: LibraryItem, m: Messages): LibraryEntry {
       body: own(`toolLines.${item.id}`),
       label: own('title.tools'),
     };
-  const { texts } = LIBRARY_STORIES.find((story) => story.id === item.id)!;
+  const { texts, timeline } = storyOf(item.id);
   return {
     ...base,
+    ...(timeline ? { timeline } : {}),
     title: m[`${texts}.title`],
     body: m[`${texts}.body`],
     label: m[`${texts}.kicker`],
@@ -65,7 +68,7 @@ export async function loadLibrary(locale: SupportedLocale, now = new Date()) {
     const text = (key?: string) => (key ? pictures[key] : undefined);
     return {
       id,
-      timeline: id.endsWith('-history'),
+      timeline: storyOf(id).timeline,
       picture: picture && {
         ...picture,
         alt: pictures[picture.alt],

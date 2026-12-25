@@ -186,7 +186,7 @@ export const PAGE_SEO_CONFIG = {
   'learn/stories': {
     title: 'Money stories: real events and what they changed',
     description:
-      'Real stories about gold, Bitcoin, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined scenarios for the dollar.',
+      'Real stories about gold, Bitcoin, payments, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined dollar scenarios.',
     keywords: ['money stories', 'history of money', 'inflation stories', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and

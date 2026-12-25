@@ -52,6 +52,18 @@ describe('the list', () => {
     expect(new Set(entries.map((e) => e.title)).size).toBe(entries.length);
   });
 
+  it('should call three stories timelines, on their cards and when they are featured', async () => {
+    const timelines = ['bitcoin-history', 'gold-history', 'payment-history'];
+    const marked = load.en.entries.filter((e) => e.timeline).map((e) => e.id);
+    expect(marked).toEqual(timelines);
+    for (const { from } of FEATURED) {
+      const { featured } = await loadLibrary('en', new Date(from));
+      expect(featured.length).toBeGreaterThan(0);
+      for (const f of featured)
+        expect(f.timeline, `${from} ${f.id}`).toBe(timelines.includes(f.id));
+    }
+  });
+
   it('should send the browser no texts it does not show', () => {
     const { browserMessages } = load.en;
     expect(browserMessages['learn-library.search.label']).toBe('Search Learn');

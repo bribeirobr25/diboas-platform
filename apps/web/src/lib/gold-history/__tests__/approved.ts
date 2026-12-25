@@ -372,6 +372,9 @@ export const APPROVED = [
   ],
 ] as const;
 
+/** The names of all sources, story by story (sha-256 of the list, shortened). */
+export const APPROVED_SOURCES = 'b1ee12799304ff7d';
+
 /** A hash of every part of the texts, in four languages: a changed text fails until someone has read it again. */
 export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
   en: {

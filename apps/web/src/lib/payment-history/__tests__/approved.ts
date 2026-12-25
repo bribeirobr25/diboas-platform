@@ -152,6 +152,9 @@ export const APPROVED = [
   ],
 ];
 
+/** The names of all sources, story by story (sha-256 of the list, shortened). */
+export const APPROVED_SOURCES = 'cb7393bd1fa32525';
+
 export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
   en: {
     page: '4a480cabf65eeced',

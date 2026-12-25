@@ -27,7 +27,7 @@ const COVERAGE_THRESHOLDS = {
   'src/lib/**': { lines: 66, branches: 60, functions: 59, statements: 66 },
   // P18 (D-A18): btc-history's pure modules, measured 2026-12-15 at 96.55/90.98/95.00/95.37, rounded down.
   'src/lib/btc-history/**': { lines: 96, branches: 90, functions: 95, statements: 95 },
-  // Gold history: the data readers and metadata, measured 2026-12-24; the uncovered branch is the missing-catalogue fallback.
+  // The story timelines: the data of each, and the readers and metadata they share, measured 2026-12-25.
   'src/lib/gold-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
   'src/lib/payment-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
   'src/lib/timelines/**': { lines: 100, branches: 100, functions: 100, statements: 100 },

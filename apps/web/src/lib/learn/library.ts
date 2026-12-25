@@ -59,6 +59,8 @@ export interface LibraryStory extends LibraryItem {
   id: LibraryStoryId;
   /** Where its card texts are in the `learn` catalogue. */
   texts: string;
+  /** A timeline to explore, not an article to read. Said here, never guessed from the address. */
+  timeline: boolean;
 }
 
 /** The three timelines first, then the articles. */
@@ -67,14 +69,26 @@ export const LIBRARY_STORIES: readonly LibraryStory[] = [
     id: 'bitcoin-history' as const,
     href: ROUTES.LEARN_BITCOIN_HISTORY,
     texts: 'learn.bitcoinHistory',
+    timeline: true,
   },
-  { id: 'gold-history' as const, href: ROUTES.LEARN_GOLD_HISTORY, texts: 'learn.goldHistory' },
+  {
+    id: 'gold-history' as const,
+    href: ROUTES.LEARN_GOLD_HISTORY,
+    texts: 'learn.goldHistory',
+    timeline: true,
+  },
   {
     id: 'payment-history' as const,
     href: ROUTES.LEARN_PAYMENT_HISTORY,
     texts: 'learn.paymentHistory',
+    timeline: true,
   },
-  ...STORY_CARDS.map(({ id, href }) => ({ id, href, texts: `learn.stories.${id}` })),
+  ...STORY_CARDS.map(({ id, href }) => ({
+    id,
+    href,
+    texts: `learn.stories.${id}`,
+    timeline: false,
+  })),
 ].map((story) => ({ ...story, kind: 'story', topic: STORY_TOPICS[story.id] }));
 
 export const LIBRARY: readonly LibraryItem[] = [

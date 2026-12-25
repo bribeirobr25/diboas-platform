@@ -44,152 +44,171 @@ it('should know every timeline there is', () => {
   for (const { namespace, timeline } of TIMELINES) expect(timeline.namespace).toBe(namespace);
 });
 
-describe.each(TIMELINES)('$namespace', ({ namespace, timeline, APPROVED, APPROVED_TEXTS }) => {
-  const { events, eventIds, periods, topics, reviewedAt } = timeline;
+describe.each(TIMELINES)(
+  '$namespace',
+  ({ namespace, timeline, APPROVED, APPROVED_TEXTS, APPROVED_SOURCES }) => {
+    const { events, eventIds, periods, topics, reviewedAt } = timeline;
 
-  it('should keep every story as approved', () => {
-    expect(
-      events.map((e) => [
-        e.id,
-        e.year,
-        e.approximate ? 'approximate' : 'exact',
-        e.record,
-        e.period,
-        e.topic,
-        path.basename(e.image.file),
-        `${e.image.width}x${e.image.height}`,
-        e.terms.join(' '),
-        e.related.join(' '),
-        e.tool ?? '',
-        e.sources.map((s) => s.url),
-        ...(e.article ? [e.article] : []),
-      ])
-    ).toEqual(APPROVED);
-  });
+    it('should keep every story as approved', () => {
+      expect(
+        events.map((e) => [
+          e.id,
+          e.year,
+          e.approximate ? 'approximate' : 'exact',
+          e.record,
+          e.period,
+          e.topic,
+          path.basename(e.image.file),
+          `${e.image.width}x${e.image.height}`,
+          e.terms.join(' '),
+          e.related.join(' '),
+          e.tool ?? '',
+          e.sources.map((s) => s.url),
+          ...(e.article ? [e.article] : []),
+        ])
+      ).toEqual(APPROVED);
+      // The names of the sources; their addresses are above.
+      expect(hash(events.map((e) => [e.id, ...e.sources.map((s) => s.name)]))).toBe(
+        APPROVED_SOURCES
+      );
+    });
 
-  it('should hold each story once, in the order of time, each period in one unbroken run', () => {
-    expect(new Set(eventIds).size).toBe(events.length);
-    for (const id of eventIds) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-    const years = events.map((e) => e.year);
-    expect(years).toEqual([...years].sort((a, b) => a - b));
-    const runs = events.filter((e, i) => e.period !== events[i - 1]?.period);
-    expect(runs.map((e) => e.period)).toEqual([...periods]);
-  });
+    it('should hold each story once, in the order of time, each period in one unbroken run', () => {
+      expect(new Set(eventIds).size).toBe(events.length);
+      for (const id of eventIds) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      const years = events.map((e) => e.year);
+      expect(years).toEqual([...years].sort((a, b) => a - b));
+      const runs = events.filter((e, i) => e.period !== events[i - 1]?.period);
+      expect(runs.map((e) => e.period)).toEqual([...periods]);
+    });
 
-  it('should name at least one https source per story and link only to stories that exist', () => {
-    for (const e of events) {
-      expect(e.sources.length, e.id).toBeGreaterThan(0);
-      for (const s of e.sources) {
-        expect(new URL(s.url).protocol, s.url).toBe('https:');
-        // The institution and the document, never "· 1".
-        expect(s.name, s.url).toMatch(/^.{3,}: .{4,}$/);
+    it('should name at least one https source per story and link only to stories that exist', () => {
+      for (const e of events) {
+        expect(e.sources.length, e.id).toBeGreaterThan(0);
+        for (const s of e.sources) {
+          expect(new URL(s.url).protocol, s.url).toBe('https:');
+          // The institution and the document, never "· 1".
+          expect(s.name, s.url).toMatch(/^.{3,}: .{4,}$/);
+        }
+        expect(new Set(e.sources.map((s) => s.url)).size).toBe(e.sources.length);
+        for (const id of e.related) {
+          expect(eventIds, `${e.id} → ${id}`).toContain(id);
+          expect(id).not.toBe(e.id);
+        }
       }
-      expect(new Set(e.sources.map((s) => s.url)).size).toBe(e.sources.length);
-      for (const id of e.related) {
-        expect(eventIds, `${e.id} → ${id}`).toContain(id);
-        expect(id).not.toBe(e.id);
-      }
-    }
-  });
+    });
 
-  it('should carry no internal planning id and a real review date', () => {
-    expect(JSON.stringify(events)).not.toMatch(/[A-Z]{3,4}-\d|#\d{3}"|maintenanceId/);
-    expect(Date.parse(reviewedAt)).toBeGreaterThanOrEqual(Date.parse('2026-12-24'));
-    expect(Date.parse(reviewedAt)).toBeLessThanOrEqual(Date.now() + 86_400_000);
-  });
+    it('should carry no internal planning id and a real review date', () => {
+      const file = path.join(WEB, `src/lib/${namespace}/timeline.json`);
+      // The whole file, not only its stories.
+      expect(readFileSync(file, 'utf8')).not.toMatch(/[A-Z]{3,4}-\d|#\d{3}"|maintenanceId/);
+      expect(Date.parse(reviewedAt)).toBeGreaterThanOrEqual(Date.parse('2026-12-24'));
+      expect(Date.parse(reviewedAt)).toBeLessThanOrEqual(Date.now() + 86_400_000);
+    });
 
-  it.each(SUPPORTED_LOCALES)('should keep every part of the approved text in %s', (locale) => {
-    const { stories, ...rest } = catalogue(namespace, locale);
-    expect(
-      Object.fromEntries([
-        ...Object.entries(rest).map(([k, v]) => [k, hash(v)]),
-        ...Object.entries(stories).map(([k, v]) => [`stories.${k}`, hash(v)]),
-      ])
-    ).toEqual(APPROVED_TEXTS[locale]);
-  });
+    it.each(SUPPORTED_LOCALES)('should keep every part of the approved text in %s', (locale) => {
+      const { stories, ...rest } = catalogue(namespace, locale);
+      expect(
+        Object.fromEntries([
+          ...Object.entries(rest).map(([k, v]) => [k, hash(v)]),
+          ...Object.entries(stories).map(([k, v]) => [`stories.${k}`, hash(v)]),
+        ])
+      ).toEqual(APPROVED_TEXTS[locale]);
+    });
 
-  it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
-    const c = catalogue(namespace, locale);
-    expect(Object.keys(c.stories)).toEqual([...eventIds]);
-    for (const e of events) {
-      const expected = e.image.kind === 'original' ? [...FIELDS, 'caption'] : FIELDS;
-      expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
-    }
-    expect(Object.keys(c.page).sort()).toEqual(
-      ['description', 'end', 'intro', 'searchTitle', 'title'].sort()
-    );
-    const terms = new Set(events.flatMap((e) => e.terms));
-    expect(Object.keys(c.periods).sort()).toEqual([...periods].sort());
-    expect(Object.keys(c.periodsShort).sort()).toEqual([...periods].sort());
-    expect(Object.keys(c.topics).sort()).toEqual([...topics].sort());
-    expect(Object.keys(c.glossary).sort()).toEqual([...terms].sort());
-    for (const s of strings(c)) expect(s.trim().length).toBeGreaterThan(0);
-  });
-
-  it.each(SUPPORTED_LOCALES)('should follow the house rules of writing in %s', (locale) => {
-    for (const s of strings(catalogue(namespace, locale))) {
-      expect(s, 'no space before a percent sign').not.toMatch(/\d[\s\u00a0\u202f]+%/);
-      expect(s, 'no dash as punctuation').not.toMatch(/\u2014| \u2013 | - /);
-      expect(s, 'no internal id').not.toMatch(/GOLD-\d|MON-\d|SAV-\d|PAY-\d/);
-      expect(s, 'no advice, no promise').not.toMatch(ADVICE);
-    }
-  });
-
-  it.each(OTHERS)('should be translated, with the numbers of the English text in %s', (locale) => {
-    const c = catalogue(namespace, locale);
-    const en = catalogue(namespace, 'en');
-    for (const id of eventIds) {
-      for (const field of ['title', 'lead', 'whatHappened', 'whyItMatters', 'limits', 'imageAlt'])
-        expect(c.stories[id][field], `${id}.${field}`).not.toBe(en.stories[id][field]);
-      for (const field of [...FIELDS, 'caption'].filter((f) => f !== 'keywords')) {
-        const at = `${id}.${field}`;
-        if (CENTURIES.includes(at)) continue;
-        expect(numbers(c.stories[id][field] ?? ''), at).toEqual(
-          numbers(en.stories[id][field] ?? '')
-        );
-      }
-    }
-    for (const term of Object.keys(en.glossary))
-      expect(numbers(c.glossary[term]), term).toEqual(numbers(en.glossary[term]));
-    for (const group of ['page', 'periods', 'periodsShort', 'glossary'] as const)
-      for (const key of Object.keys(en[group]))
-        expect(c[group][key], `${group}.${key}`).not.toBe(en[group][key]);
-  });
-
-  it('should explain a term once: in the note, not again in the story', () => {
-    for (const locale of SUPPORTED_LOCALES) {
+    it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
       const c = catalogue(namespace, locale);
-      for (const definition of Object.values(c.glossary))
-        for (const story of Object.values(c.stories))
-          for (const text of Object.values(story)) expect(text).not.toContain(definition);
-    }
-  });
-
-  it('should serve the approved pictures from this site, and no unused one', () => {
-    for (const e of events) {
-      expect(path.dirname(e.image.file)).toBe(`/assets/${namespace}`);
-      expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|svg)$/);
-      const sha = createHash('sha256')
-        .update(readFileSync(pictureFile(e)))
-        .digest('hex');
-      expect(sha, e.image.file).toBe(e.image.sha256);
-    }
-    const served = readdirSync(path.join(WEB, `public/assets/${namespace}`)).sort();
-    expect(served).toEqual([...new Set(events.map((e) => path.basename(e.image.file)))].sort());
-  });
-
-  it('should hold photographs without personal metadata and drawings without scripts or outside files', () => {
-    for (const e of events) {
-      const bytes = readFileSync(pictureFile(e));
-      if (e.image.kind === 'original') {
-        expect(bytes.includes('Exif\0'), e.image.file).toBe(false);
-        expect(bytes.includes('http://ns.adobe.com/xap'), e.image.file).toBe(false);
-      } else {
-        const svg = bytes.toString('utf8').replace('xmlns="http://www.w3.org/2000/svg"', '');
-        expect(svg, e.image.file).not.toMatch(
-          /<script|<image|<foreignObject|<text|\son\w+=|href=|https?:/i
-        );
+      expect(Object.keys(c.stories)).toEqual([...eventIds]);
+      for (const e of events) {
+        const expected = e.image.kind === 'original' ? [...FIELDS, 'caption'] : FIELDS;
+        expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
       }
-    }
-  });
-});
+      expect(Object.keys(c.page).sort()).toEqual(
+        ['description', 'end', 'intro', 'searchTitle', 'title'].sort()
+      );
+      const terms = new Set(events.flatMap((e) => e.terms));
+      expect(Object.keys(c.periods).sort()).toEqual([...periods].sort());
+      expect(Object.keys(c.periodsShort).sort()).toEqual([...periods].sort());
+      expect(Object.keys(c.topics).sort()).toEqual([...topics].sort());
+      expect(Object.keys(c.glossary).sort()).toEqual([...terms].sort());
+      for (const s of strings(c)) expect(s.trim().length).toBeGreaterThan(0);
+    });
+
+    it.each(SUPPORTED_LOCALES)('should follow the house rules of writing in %s', (locale) => {
+      for (const s of strings(catalogue(namespace, locale))) {
+        expect(s, 'no space before a percent sign').not.toMatch(/\d[\s\u00a0\u202f]+%/);
+        expect(s, 'no dash as punctuation').not.toMatch(/\u2014| \u2013 | - /);
+        expect(s, 'no internal id').not.toMatch(/GOLD-\d|MON-\d|SAV-\d|PAY-\d/);
+        expect(s, 'no advice, no promise').not.toMatch(ADVICE);
+      }
+    });
+
+    it.each(OTHERS)(
+      'should be translated, with the numbers of the English text in %s',
+      (locale) => {
+        const c = catalogue(namespace, locale);
+        const en = catalogue(namespace, 'en');
+        for (const id of eventIds) {
+          for (const field of [
+            'title',
+            'lead',
+            'whatHappened',
+            'whyItMatters',
+            'limits',
+            'imageAlt',
+          ])
+            expect(c.stories[id][field], `${id}.${field}`).not.toBe(en.stories[id][field]);
+          for (const field of [...FIELDS, 'caption'].filter((f) => f !== 'keywords')) {
+            const at = `${id}.${field}`;
+            if (CENTURIES.includes(at)) continue;
+            expect(numbers(c.stories[id][field] ?? ''), at).toEqual(
+              numbers(en.stories[id][field] ?? '')
+            );
+          }
+        }
+        for (const term of Object.keys(en.glossary))
+          expect(numbers(c.glossary[term]), term).toEqual(numbers(en.glossary[term]));
+        for (const group of ['page', 'periods', 'periodsShort', 'glossary'] as const)
+          for (const key of Object.keys(en[group]))
+            expect(c[group][key], `${group}.${key}`).not.toBe(en[group][key]);
+      }
+    );
+
+    it('should explain a term once: in the note, not again in the story', () => {
+      for (const locale of SUPPORTED_LOCALES) {
+        const c = catalogue(namespace, locale);
+        for (const definition of Object.values(c.glossary))
+          for (const story of Object.values(c.stories))
+            for (const text of Object.values(story)) expect(text).not.toContain(definition);
+      }
+    });
+
+    it('should serve the approved pictures from this site, and no unused one', () => {
+      for (const e of events) {
+        expect(path.dirname(e.image.file)).toBe(`/assets/${namespace}`);
+        expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|svg)$/);
+        const sha = createHash('sha256')
+          .update(readFileSync(pictureFile(e)))
+          .digest('hex');
+        expect(sha, e.image.file).toBe(e.image.sha256);
+      }
+      const served = readdirSync(path.join(WEB, `public/assets/${namespace}`)).sort();
+      expect(served).toEqual([...new Set(events.map((e) => path.basename(e.image.file)))].sort());
+    });
+
+    it('should hold photographs without personal metadata and drawings without scripts or outside files', () => {
+      for (const e of events) {
+        const bytes = readFileSync(pictureFile(e));
+        if (e.image.kind === 'original') {
+          expect(bytes.includes('Exif\0'), e.image.file).toBe(false);
+          expect(bytes.includes('http://ns.adobe.com/xap'), e.image.file).toBe(false);
+        } else {
+          const svg = bytes.toString('utf8').replace('xmlns="http://www.w3.org/2000/svg"', '');
+          expect(svg, e.image.file).not.toMatch(
+            /<script|<image|<foreignObject|<text|\son\w+=|href=|https?:/i
+          );
+        }
+      }
+    });
+  }
+);

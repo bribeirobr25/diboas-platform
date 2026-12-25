@@ -6,6 +6,7 @@ import { test, expect } from '@playwright/test';
 import {
   catalogue,
   checkEveryLanguage,
+  label,
   read,
   settled,
   story,
@@ -68,7 +69,7 @@ test.describe('Payment history journeys', () => {
     expect(await ground('#history')).toBe('#172f29');
   });
 
-  test('should show the first drawing and the way in on the first screen of a phone and a computer', async ({
+  test('should show the first drawing on the first screen of a phone and a computer, and there its button too', async ({
     page,
   }) => {
     for (const [width, height] of [
@@ -80,6 +81,9 @@ test.describe('Payment history journeys', () => {
       await settled(page);
       const picture = await read(page).locator('img').boundingBox();
       expect(picture!.y, `${width}`).toBeLessThan(height * 0.95);
+      if (width < 1000) continue;
+      const button = (await label(page).boundingBox())!;
+      expect(button.y + button.height).toBeLessThanOrEqual(height);
     }
   });
 });

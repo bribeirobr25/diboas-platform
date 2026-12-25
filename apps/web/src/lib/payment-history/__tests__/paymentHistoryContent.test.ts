@@ -209,6 +209,105 @@ const DENIED: Record<string, string> = {
   de: 'kein Versprechen, dass jede Überweisung kostenlos ist',
 };
 
+/** The day or month each story stands under, in the order of the timeline. */
+const DATES: Record<string, string[]> = {
+  en: [
+    '13 August 2004',
+    'March 2007',
+    'May 2008',
+    'April to August 2016',
+    '13 February 2018',
+    '30 November 2018',
+    '16 November 2020',
+    '29 April 2021',
+    '20 July 2023',
+  ],
+  'pt-BR': [
+    '13 de agosto de 2004',
+    'Março de 2007',
+    'Maio de 2008',
+    'Abril a agosto de 2016',
+    '13 de fevereiro de 2018',
+    '30 de novembro de 2018',
+    '16 de novembro de 2020',
+    '29 de abril de 2021',
+    '20 de julho de 2023',
+  ],
+  es: [
+    '13 de agosto de 2004',
+    'Marzo de 2007',
+    'Mayo de 2008',
+    'De abril a agosto de 2016',
+    '13 de febrero de 2018',
+    '30 de noviembre de 2018',
+    '16 de noviembre de 2020',
+    '29 de abril de 2021',
+    '20 de julio de 2023',
+  ],
+  de: [
+    '13. August 2004',
+    'März 2007',
+    'Mai 2008',
+    'April bis August 2016',
+    '13. Februar 2018',
+    '30. November 2018',
+    '16. November 2020',
+    '29. April 2021',
+    '20. Juli 2023',
+  ],
+};
+
+/** Every use of "first" in each language: none says that a country or a system was the first of all. */
+const FIRST: Record<string, { word: RegExp; allowed: string[] }> = {
+  en: {
+    word: /(?<!\p{L})(first)(?!\p{L})/iu,
+    allowed: [
+      'At first only banks',
+      'not the first fast system',
+      'people first, banks later',
+      'was needed at first',
+      'on the first day',
+      'the account name first',
+      'The first one went from a customer',
+      'has the money first',
+    ],
+  },
+  'pt-BR': {
+    word: /(?<!\p{L})(primeir\p{L}*|pioneir\p{L}*)(?!\p{L})/iu,
+    allowed: [
+      'Primeiros caminhos',
+      'recebe primeiro',
+      'não foi o primeiro sistema rápido',
+      'primeiro as pessoas',
+      'no primeiro dia',
+      'O primeiro foi de um cliente',
+    ],
+  },
+  es: {
+    word: /(?<!\p{L})(primer\p{L}*|pioner\p{L}*)(?!\p{L})/iu,
+    allowed: [
+      'Primeros caminos',
+      'recibe primero',
+      'no fue el primer sistema rápido',
+      'primero las personas',
+      'el primer día',
+      'El primero fue de un cliente',
+    ],
+  },
+  de: {
+    word: /(?<!\p{L})(erste?[nrsm]?|pionier\p{L}*|vorreiter\p{L}*)(?!\p{L})/iu,
+    allowed: [
+      'Erste Wege',
+      'nicht das erste schnelle System',
+      'erst die Menschen',
+      'erst am Montag',
+      'erst später',
+      'Am ersten Tag',
+      'Die erste ging vom Kunden',
+    ],
+  },
+};
+
 /** What a reader types in the timeline's own search: the subject, which every story is about, and usual country names. */
 const ASKED: Record<string, { all: string[]; fps: string[]; fednow: string[]; mpesa: string[] }> = {
   en: {
@@ -288,6 +387,21 @@ describe('payment timeline', () => {
     }
   );
 
+  it.each(SUPPORTED_LOCALES)('should stand under the right dates in %s', (locale) => {
+    const { stories } = catalogue('payment-history', locale);
+    expect(paymentTimeline.eventIds.map((id) => stories[id].dateLabel)).toEqual(DATES[locale]);
+  });
+
+  it.each(SUPPORTED_LOCALES)(
+    'should call no country or system the first of all in %s',
+    (locale) => {
+      const { word, allowed } = FIRST[locale];
+      const all = strings(catalogue('payment-history', locale)).join('\n');
+      for (const phrase of allowed) expect(all, phrase).toContain(phrase);
+      expect(allowed.reduce((text, phrase) => text.replace(phrase, ''), all)).not.toMatch(word);
+    }
+  );
+
   it.each(SUPPORTED_LOCALES)(
     'should be found by its subject and by usual names in %s',
     (locale) => {
@@ -306,19 +420,35 @@ describe('payment timeline', () => {
     }
   );
 
-  it('should not draw a code a camera can read: no corner square around another', () => {
+  it('should not draw a code a camera can read: small loose squares and nothing else', () => {
     const pix = paymentTimeline.events.find((e) => e.id === 'pix')!;
-    const squares = [
-      ...readFileSync(pictureFile(pix), 'utf8').matchAll(
-        /<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g
-      ),
-    ]
-      .map((m) => m.slice(1).map(Number))
-      .filter(([, , w, h]) => w === h);
-    expect(squares.length).toBeGreaterThan(10);
-    const inside = squares.filter(([x, y, w]) =>
-      squares.some(([X, Y, W]) => X < x && Y < y && X + W > x + w && Y + W > y + w)
+    const svg = readFileSync(pictureFile(pix), 'utf8');
+    const rects = [
+      ...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g),
+    ].map((m) => m.slice(1).map(Number));
+    const cells = rects.filter(([, , w, h]) => w === 26 && h === 26);
+    expect(cells.length).toBeGreaterThan(10);
+    const [left, top] = [0, 1].map((side) => Math.min(...cells.map((c) => c[side])));
+    const [right, bottom] = [0, 1].map((side) => Math.max(...cells.map((c) => c[side] + 26)));
+    const within = (x: number, y: number) => x >= left && x <= right && y >= top && y <= bottom;
+    // A readable code has a ring around a square in three corners. Here every square in the pattern has one size ...
+    expect(rects.filter(([x, y, w]) => within(x, y) && w !== 26)).toEqual([]);
+    for (const [x, y] of cells)
+      expect(cells.filter(([X, Y]) => Math.abs(X - x) < 26 && Math.abs(Y - y) < 26)).toHaveLength(
+        1
+      );
+    // ... and no other shape is drawn there but the coin in the middle, before the large pale ring behind everything.
+    const paths = [...svg.matchAll(/<path d="M([\d.]+) ([\d.]+)/g)].map((m) =>
+      m.slice(1).map(Number)
     );
-    expect(inside).toEqual([]);
+    expect(paths.length).toBe(svg.match(/<path/g)!.length);
+    expect(paths.filter(([x, y]) => within(x, y))).toEqual([]);
+    expect(svg).not.toMatch(/<(polygon|polyline|use|image|pattern)|transform=/);
+    const round = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) =>
+      m.slice(1).map(Number)
+    );
+    expect(new Set(round.filter(([x, y]) => within(x, y)).map(String))).toEqual(
+      new Set(['720,405', '717,400'])
+    );
   });
 });

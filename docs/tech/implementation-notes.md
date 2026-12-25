@@ -1492,7 +1492,9 @@ Nine stories on the same `StoryTimeline`, drawings only, in the blue of the draw
 
 - **A new timeline page is a definition and four lists:** `lib/<name>/timeline.json` + `data.ts`, the catalogue `<name>`,
   its small client component, its route on `TimelineRoute`, and the `TimelineNamespace` union, which makes the compiler
-  ask for its sharing picture. `timelineContent`, `timelineContrast` and `timelineSeo` fail until the timeline is in them.
+  ask for its sharing picture. `timelineContent`, `timelineContrast`, `timelineSeo`, `everyStory` and `storyWays` list the
+  timelines by hand, and each fails until the timeline is in it. In `lib/learn/library.ts` say
+  `timeline: true`: the address does not decide it.
 - **SPEI was not the first and did not run day and night in 2004;** Faster Payments and UPI settle between banks
   afterwards. These are corrections of the brief, read at the sources; `paymentHistoryContent.test.ts` holds them.
 - **No story praises or promises.** The one sentence with "free" denies it.
