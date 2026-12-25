@@ -69,6 +69,19 @@ describe.each(ids)('story %s', (id) => {
     expect(parts).toEqual(approved.texts[locale]);
   });
 
+  it('should tell the same reading time in every language: 200 words a minute, counted in English', () => {
+    const { title, subtitle, sections, figures, nextStep } = catalogue('en')[id];
+    const words = strings({ title, subtitle, sections, figures, nextStep })
+      .join(' ')
+      .replace(/<[^>]+>|\[[a-z0-9,-]+\]/g, '')
+      .split(/\s+/)
+      .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+    for (const locale of SUPPORTED_LOCALES)
+      expect(String(catalogue(locale)[id].format), locale).toMatch(
+        new RegExp(` · ${Math.round(words / 200)} min\\b`, 'i')
+      );
+  });
+
   it.each(SUPPORTED_LOCALES)('should hold exactly the texts the page reads in %s', (locale) => {
     const c = catalogue(locale)[id];
     const blocks: readonly StoryBlock[] = getStory(id).blocks;
