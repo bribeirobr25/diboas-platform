@@ -110,7 +110,7 @@
   "plan": {
     "title": "Seu plano",
     "cushionFunded": "Sua reserva de emergência está completa. Todo o seu dinheiro que trabalha fica livre para outros objetivos.",
-    "cushionTimeline": "Na sugestão deste mês, sua reserva de emergência chega à meta em cerca de {months} meses.",
+    "cushionTimeline": "Na sugestão deste mês, sua reserva de emergência chega à meta em cerca de {months, plural, one {# mês} other {# meses}}.",
     "cushionUnreachable": "Com os números atuais, a meta da reserva de emergência não é alcançável. Ajuste essenciais ou renda para ver um caminho.",
     "projectionsIntro": "O que o valor ideal de trabalho pode virar, aportado mensalmente, em três cenários:",
     "scenarioColumn": "Cenário",

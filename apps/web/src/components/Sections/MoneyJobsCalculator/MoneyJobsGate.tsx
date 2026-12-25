@@ -26,7 +26,12 @@ import { analyticsService } from '@/lib/analytics';
 import styles from './MoneyJobsCalculator.module.css';
 import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
+/** One thing the plan brings: a line of the list. */
+export type GateLine = 'timeline' | 'projections' | 'runway' | 'nextSteps';
+
 interface MoneyJobsGateProps {
+  /** What this visitor's plan shows, no more: the address is given in return for it (docs #452). */
+  brings: readonly GateLine[];
   /** Fires when the plan unlocks (fresh signup, ALREADY_REGISTERED, or a
    *  previously-persisted membership found on mount). */
   onUnlocked: (data: WaitlistSuccessData | null) => void;
@@ -51,7 +56,7 @@ function persistEmail(email: string): void {
   }
 }
 
-export function MoneyJobsGate({ onUnlocked, unlocked }: MoneyJobsGateProps) {
+export function MoneyJobsGate({ brings, onUnlocked, unlocked }: MoneyJobsGateProps) {
   const intl = useTranslation();
   const t = (key: string, values?: Record<string, string | number>) =>
     intl.formatMessage({ id: `tools-money-jobs.gate.${key}` }, values);
@@ -112,10 +117,9 @@ export function MoneyJobsGate({ onUnlocked, unlocked }: MoneyJobsGateProps) {
     <section className={styles.gateCard} aria-label={t('ariaLabel')}>
       <h2 className={styles.gateTitle}>{t('title')}</h2>
       <ul className={styles.gateList}>
-        <li>{t('bullets.timeline')}</li>
-        <li>{t('bullets.projections')}</li>
-        <li>{t('bullets.runway')}</li>
-        <li>{t('bullets.nextSteps')}</li>
+        {brings.map((line) => (
+          <li key={line}>{t(`bullets.${line}`)}</li>
+        ))}
       </ul>
       <form
         method="post"

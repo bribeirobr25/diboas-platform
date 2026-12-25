@@ -360,6 +360,56 @@ test('should fit the header at every width when the reader chose smaller text', 
   await browser.close();
 });
 
+for (const size of [16, 24, 32]) {
+  test(`should keep the phone header and the cookie buttons apart and whole with text at ${size}`, async ({
+    baseURL,
+  }) => {
+    // docs #452: the logo ran into the App button, and "Akzeptieren" had one pixel left before it broke in two.
+    const browser = await chromium.launch({ args: [`--blink-settings=defaultFontSize=${size}`] });
+    const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+    await askConsentOnce(page);
+    for (const locale of LOCALES) {
+      await page.setViewportSize({ width: 320, height: 844 });
+      await page.goto(`/${locale}/learn`, { waitUntil: 'load' });
+      await page.evaluate(() => window.localStorage.clear());
+      await page.reload({ waitUntil: 'load' });
+      await expect(page.getByRole('dialog').getByRole('button')).toHaveCount(2);
+      for (const width of [320, 360, 375]) {
+        const where = `${locale} at ${width}`;
+        await page.setViewportSize({ width, height: 844 });
+        const { gaps, labels } = await page.evaluate(() => {
+          const seen = (selector: string) =>
+            [...document.querySelectorAll(selector)]
+              .map((el) => el.getBoundingClientRect())
+              .find((box) => box.width > 0)!;
+          const logo = seen('.minimal-navigation-content .brand-logo img');
+          const app = seen('.minimal-nav-mobile-center a');
+          const menu = seen('.minimal-nav-hamburger');
+          return {
+            gaps: [logo.left, app.left - logo.right, menu.left - app.right],
+            labels: [...document.querySelectorAll('[role="dialog"] button')].map((button) => {
+              const text = document.createRange();
+              text.selectNodeContents(button);
+              const lines = new Set([...text.getClientRects()].map((r) => Math.round(r.top))).size;
+              const style = getComputedStyle(button);
+              const room =
+                button.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+              return { lines, spare: room - text.getBoundingClientRect().width };
+            }),
+          };
+        });
+        for (const gap of gaps) expect(gap, where).toBeGreaterThanOrEqual(8);
+        // Room for a font a tenth wider than this computer's.
+        for (const { lines, spare } of labels) {
+          expect(lines, where).toBe(1);
+          expect(spare, where).toBeGreaterThanOrEqual(8);
+        }
+      }
+    }
+    await browser.close();
+  });
+}
+
 test("should keep the cookie bar opaque and its buttons outlined in the reader's own colours", async ({
   page,
 }) => {

@@ -45,7 +45,7 @@ import {
 } from '@/lib/tools';
 import { useControlledAmount } from '@/lib/tools/useTypedNumber';
 import { AmountField, PersonalInputs, usePersonalMonth } from './MoneyJobsFields';
-import { MoneyJobsGate } from './MoneyJobsGate';
+import { MoneyJobsGate, type GateLine } from './MoneyJobsGate';
 import { JobCard, JobsBand, PersonalSplit } from './MoneyJobsSplit';
 import styles from './MoneyJobsCalculator.module.css';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
@@ -198,9 +198,18 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
   });
 
   // One form for both sides: the key keeps the typed address, and the answer after signing up, when the side changes.
-  const gate = (
-    <MoneyJobsGate key="gate" unlocked={unlocked} onUnlocked={() => setUnlocked(true)} />
+  const gate = (brings: readonly GateLine[]) => (
+    <MoneyJobsGate
+      key="gate"
+      brings={brings}
+      unlocked={unlocked}
+      onUnlocked={() => setUnlocked(true)}
+    />
   );
+
+  // Without essentials there is no target, so nothing to fill (as in the talks).
+  const hasTarget = (personal?.emergencyFundTarget ?? 0) > 0;
+  const isFunded = hasTarget && (personal?.emergencyFundFundedRatio ?? 0) >= 1;
 
   const jobsBand = (ideal: number, max: number) => (
     <JobsBand
@@ -269,10 +278,14 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   meaning={{
                     essentials: t('jobs.essentials.meaning'),
                     working: t('jobs.working.meaning'),
-                    emergencyFund: t('jobs.emergencyFund.meaning', {
-                      target: fmt(personal.emergencyFundTarget),
-                      current: fmt(personal.emergencyFundCurrent),
-                    }),
+                    emergencyFund: !hasTarget
+                      ? null
+                      : isFunded
+                        ? t('plan.cushionFunded')
+                        : t('jobs.emergencyFund.meaning', {
+                            target: fmt(personal.emergencyFundTarget),
+                            current: fmt(personal.emergencyFundCurrent),
+                          }),
                   }}
                   idealLabel={t('band.ideal')}
                   maximumLabel={t('band.maximum')}
@@ -287,12 +300,16 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   </div>
                 ) : null}
 
-                {gate}
+                {gate(
+                  hasTarget && !isFunded
+                    ? ['timeline', 'projections', 'nextSteps']
+                    : ['projections', 'nextSteps']
+                )}
 
                 {unlocked ? (
                   <section className={styles.planSection} data-testid="personal-plan">
                     <h2 className={styles.planTitle}>{t('plan.title')}</h2>
-                    {personalPlan ? (
+                    {personalPlan && hasTarget ? (
                       <p className={styles.planLine}>
                         {personalPlan.emergencyFundMonthsToTarget === 0
                           ? t('plan.cushionFunded')
@@ -462,7 +479,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                 </div>
               ) : null}
 
-              {gate}
+              {gate(business.runwayMode ? ['runway', 'nextSteps'] : ['nextSteps'])}
 
               {unlocked ? (
                 <section className={styles.planSection} data-testid="business-plan">

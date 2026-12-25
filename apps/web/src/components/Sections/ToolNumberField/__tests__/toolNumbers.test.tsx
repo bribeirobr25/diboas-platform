@@ -8,7 +8,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { ComponentType } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { IntlProvider } from 'react-intl';
+import { createIntl, IntlProvider } from 'react-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stripComments } from '@diboas/test-support';
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -243,6 +243,23 @@ describe('the result below the fields', () => {
     expect(new Set(seen).size).toBe(3);
   });
 
+  it.each([
+    ['en', '0 months'],
+    ['pt-BR', '0 meses'],
+    ['es', '0 meses'],
+    ['de', '0 Monate'],
+  ] as const)('should count no month as many in %s', async (at, none) => {
+    for (const tool of ['time-to-target', 'emergency-fund']) {
+      const messages = await loadPageNamespaces(at, [`tools-${tool}`]);
+      const { formatMessage } = createIntl({ locale: at, messages });
+      const say = (months: number) =>
+        formatMessage({ id: `tools-${tool}.output.monthsLabel` }, { months });
+      expect(say(0)).toBe(none);
+      expect(say(2)).toBe(none.replace('0', '2'));
+      expect(say(1)).not.toBe(none.replace('0', '1'));
+    }
+  });
+
   it('should follow every field of time to target', async () => {
     const page = await show('time-to-target', 'de');
     // Few months, so no rate changes their number.
@@ -407,6 +424,19 @@ describe('results in the page language', () => {
     }
   );
 
+  // docs #452: "$1,441" reads as one and a half in three of the languages.
+  it.each([
+    ['pt-BR', /US\$ \d\.\d{3}(?!\d)/g],
+    ['es', /(?<![\d.])(\d{4}|\d\d\.\d{3}) US\$/g],
+    ['de', /\d\.\d{3} \$/g],
+  ] as const)('should write the dollars since 2010 as %s does', async (at, dollars) => {
+    const page = await show('currency-depreciation', at);
+    page.type(0, '10.000');
+    fireEvent.click(screen.getAllByRole('tab')[1]);
+    expect(page.pieces().match(dollars)).toHaveLength(2);
+    expect(foreign(page.pieces(), at)).toBeNull();
+  });
+
   it('should write the bank rate so when the bank earns more', async () => {
     const page = await show('idle-cash', 'pt-BR');
     page.type(1, '18.5');
@@ -449,7 +479,7 @@ describe('the source of every calculator', () => {
   );
   const offences = (source: string) =>
     stripComments(source).match(
-      /\btype(=["']|=\{[^}]*["']|: ["'])number["']|\.toFixed\((?!0\))|\.toPrecision\(|\.toLocaleString\(|Intl\.NumberFormat\((\)|["'])|\bformat(Number|Percent|Currency)\([^;]*?, ["']en/g
+      /\btype(=["']|=\{[^}]*["']|: ["'])number["']|\.toFixed\((?!0\))|\.toPrecision\(|\.toLocaleString\(|Intl\.NumberFormat\((\)|["'])|\bformat(Number|Percent|Currency)\([^;]*?, ["']en|\bconst \w+(: \w+)? = ["']en(-US)?["']/g
     ) ?? [];
 
   it('should hold every calculator', () => {
@@ -470,6 +500,8 @@ describe('the source of every calculator', () => {
   });
 
   it('should notice the old ways', () => {
+    expect(offences("const usdLocale: SupportedLocale = 'en';")).toHaveLength(1);
+    expect(offences("const where = 'en-US';")).toHaveLength(1);
     expect(offences('<input type="number" />')).toHaveLength(1);
     expect(offences("<input type={'number'} />")).toHaveLength(1);
     expect(offences("<input type={isRate ? 'number' : 'text'} />")).toHaveLength(1);

@@ -1292,6 +1292,7 @@ a:focus-visible {
 
 .minimal-nav-cta {
   @apply ml-0;
+  padding-inline: var(--nav-cta-padding-inline);
 }
 
 /* Navigation CTA keeps compact 36px height on all breakpoints */

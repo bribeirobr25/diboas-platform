@@ -148,7 +148,8 @@
   flex: 1;
   min-width: 0;
   min-height: var(--consent-settings-min-target);
-  padding: var(--spacing-md) var(--spacing-lg);
+  /* Not less at the sides: the check mark of the current choice stands there. */
+  padding: var(--spacing-md);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   border-radius: var(--radius-md);

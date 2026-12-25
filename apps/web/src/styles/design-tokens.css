@@ -599,6 +599,8 @@
      leave for it and the place a link lands all read this token. In rem because the header grows
      with the reader's text size (80px at the usual 16). Guard: NAV-CLEAR-1. */
   --nav-height: 5rem;
+  /* The phone header's App button: less air at its sides with large text, so that it never meets the logo. */
+  --nav-cta-padding-inline: min(1rem, 5vw);
   --nav-cta-min-width-desktop: 140px;
   --nav-cta-min-width-tablet: 140px;
   --nav-cta-min-width-mobile: 130px;

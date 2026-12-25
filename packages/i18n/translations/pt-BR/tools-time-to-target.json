@@ -14,7 +14,7 @@
   },
   "output": {
     "targetLine": "Chegando a {target}…",
-    "monthsLabel": "{months, plural, one {# mês} other {# meses}}",
+    "monthsLabel": "{months, plural, =0 {# meses} one {# mês} other {# meses}}",
     "yearsLabel": "{years} anos",
     "cannotReach": "Fora de alcance com esta contribuição. Um valor mensal maior ou uma meta menor colocaria isso ao seu alcance."
   },

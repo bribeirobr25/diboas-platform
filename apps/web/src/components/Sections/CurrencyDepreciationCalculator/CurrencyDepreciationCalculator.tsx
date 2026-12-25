@@ -94,15 +94,9 @@ export function CurrencyDepreciationCalculator() {
   const retrospectiveSupported = RETROSPECTIVE_AVAILABLE.has(currency);
   const effectiveMode: Mode =
     mode === 'retrospective' && !retrospectiveSupported ? 'forward' : mode;
-  // C32 close (TOOLS_41_DEFECTS_FIX_PLAN.md §5.7, 2026-05-26): named constant
-  // for the USD formatting locale instead of hardcoded literal `'en'`. The
-  // retrospective cards' USD-equivalent values ARE always USD-denominated
-  // (the math converts to dollars), so they should always format under en-US
-  // conventions — not the page locale. Forward cards keep `localeKey`. Making
-  // this explicit prevents a future "fix" from applying the wrong locale to
-  // either branch. (Market lane MP-1a keeps C32: only the rate notes and the
-  // loss card below follow the reader's locale, the `5.820` carve-out.)
-  const usdLocale: SupportedLocale = 'en';
+  // Always dollars, written as the reader writes them: "US$ 1.441", "1.441 $" (docs #452; was C32, always en-US).
+  const usd = (n: number) =>
+    formatCurrency(n, localeKey, { currency: 'USD', maximumFractionDigits: 0 });
 
   const snapshot = marketDataService.getSync();
 
@@ -385,11 +379,7 @@ export function CurrencyDepreciationCalculator() {
                     startMonth: retrospectiveVintage.startMonth,
                   })}
                 </p>
-                <p className={styles.resultValueMuted}>
-                  {formatCurrency(retrospectiveResult.usdValueThen, usdLocale, {
-                    maximumFractionDigits: 0,
-                  })}
-                </p>
+                <p className={styles.resultValueMuted}>{usd(retrospectiveResult.usdValueThen)}</p>
                 <p className={styles.resultRate}>
                   {t('output.retrospectiveThenNote', {
                     currency,
@@ -401,11 +391,7 @@ export function CurrencyDepreciationCalculator() {
                 <p className={styles.resultLabel}>
                   {t('output.retrospectiveNowLabel', { asOfMonth: retrospectiveVintage.asOfMonth })}
                 </p>
-                <p className={styles.resultValueMuted}>
-                  {formatCurrency(retrospectiveResult.usdValueNow, usdLocale, {
-                    maximumFractionDigits: 0,
-                  })}
-                </p>
+                <p className={styles.resultValueMuted}>{usd(retrospectiveResult.usdValueNow)}</p>
                 <p className={styles.resultRate}>
                   {t('output.retrospectiveNowNote', {
                     currency,
