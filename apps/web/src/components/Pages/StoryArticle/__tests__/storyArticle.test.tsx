@@ -730,6 +730,15 @@ describe('Learn story article', () => {
     ]);
   });
 
+  it.each([
+    ['stablecoins', [false]],
+    ['phone-banking', [true, true]],
+    ['hyperinflation-history', [true]],
+  ] as const)('should let words wrap only in the tables that hold sentences: %s', (id, wrap) => {
+    const tables = [...show(id, 'de').querySelectorAll('table')];
+    expect(tables.map((table) => table.className.includes('tableWords'))).toEqual(wrap);
+  });
+
   it('should tell the story of the bank in the phone in the approved order, nothing folded away', () => {
     const page = show('phone-banking', 'en');
     const text = page.textContent ?? '';

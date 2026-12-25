@@ -762,7 +762,7 @@ describe('the story of the stablecoins', () => {
         'não valem para todos os tokens e nem todas já estão em vigor',
         'precisa encontrar um comprador',
       ],
-      'behind.body.2': ['garant'],
+      'behind.body.2': ['não garante que todos serão pagos'],
       'deposit.body.1': [
         'dezembro de 2026',
         'FDIC',
@@ -801,7 +801,7 @@ describe('the story of the stablecoins', () => {
         'no valen para todos los tokens y no todas están ya en vigor',
         'debe encontrar un comprador',
       ],
-      'behind.body.2': ['garant'],
+      'behind.body.2': ['no garantiza que todos vayan a cobrar'],
       'deposit.body.1': [
         'diciembre de 2026',
         'FDIC',
@@ -840,7 +840,7 @@ describe('the story of the stablecoins', () => {
         'gelten nicht für jeden Token, und noch sind nicht alle in Kraft',
         'muss einen Käufer finden',
       ],
-      'behind.body.2': ['arant'],
+      'behind.body.2': ['garantiert nicht, dass alle ihr Geld bekommen'],
       'deposit.body.1': [
         'Dezember 2026',
         'FDIC',

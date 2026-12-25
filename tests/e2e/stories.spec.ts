@@ -708,4 +708,6 @@ test('should print every section and both figures of the three hyperinflations',
   await expect(page.locator('article h2:visible')).toHaveCount(8);
   await expect(page.locator('article figure:visible')).toHaveCount(2);
   await expect(page.locator('article a:visible', { hasText: 'Zurück' })).toHaveCount(0);
+  // Nor the numbered ways back in front of the sources.
+  await expect(page.locator('article li a[href^="#"]:visible')).toHaveCount(0);
 });
