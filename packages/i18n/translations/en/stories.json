@@ -398,7 +398,7 @@
     "searchTitle": "What if the US dollar's global role changed?",
     "description": "Understand the dollar's role in trade, reserves and debt, what has actually changed, four possible scenarios and what they could mean for prices and loans.",
     "category": "Money and purchasing power",
-    "format": "Hypothetical scenarios · 9 min read",
+    "format": "Hypothetical scenarios · 7 min read",
     "subtitle": "From the price of a trip to the cost of borrowing, explore how international currencies touch everyday life, and what might happen if their roles shifted.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "What are stablecoins? How they work and their risks",
     "description": "A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.",
     "category": "Digital money",
-    "format": "Everyday conversation · 8 min read",
+    "format": "Everyday conversation · 6 min read",
     "subtitle": "A token that aims to be worth a dollar is not the same as a dollar in the bank. Follow the money from a digital wallet to the shopping basket.",
     "sections": {
       "opening": {
         "title": "Money for the groceries",
         "body": [
-          "Imagine your sister lives abroad and wants to send you money for groceries. She has heard of a digital token that is supposed to be worth one US dollar. If you receive 100 of these tokens, do you have 100 dollars to spend? Not necessarily. Let's see what has to happen in between."
+          "Imagine your sister lives abroad and wants to send you money for groceries. She has heard of a digital token that is supposed to be worth one US dollar. If 100 of these tokens arrive in your wallet, the app for seeing and sending them, do you have 100 dollars to spend? Not necessarily. Let's see what has to happen in between."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Back to the groceries",
         "body": [
-          "Your wallet, the app that lets you see and send your tokens, shows 100 of them. The shop on the corner does not take tokens, so they have to become local money first. Here are two invented examples.",
+          "Your wallet shows 100 tokens. The shop on the corner does not take tokens, so they have to become local money first. Here are two invented examples.",
           "Between the wallet and the shopping basket there may be a network fee, an exchange rate that is a little worse than the one in the news, a fee for the company that exchanges the tokens and another for getting cash. In some countries there is a tax. There may be an identity check or a wait. When the network confirms the transfer, your local money has not arrived yet.",
           "Is it cheaper than other ways of sending money? It depends on the route. The BIS quotes an estimate from 2024 by Chainalysis, a company that analyses blockchains: sending 200 dollars from Sub-Saharan Africa cost less on average than with the usual money transfer services. [bis-2025] In 2026 the BIS wrote that the whole path, with the exchange at both ends, may cost as much as a bank transfer or more. [bis-2026] What counts is how much arrives in a form you can spend, and when."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "The promise and the payment are two things",
+        "title": "How a token becomes money you can spend",
         "steps": [
           "The company issues the tokens and keeps the reserves",
           "The tokens move from wallet to wallet",

@@ -398,7 +398,7 @@
     "searchTitle": "¿Y si cambiara el papel del dólar en la economía mundial?",
     "description": "Entiende el papel del dólar en el comercio, las reservas y las deudas, qué ha cambiado, cuatro escenarios posibles y qué pueden significar para precios y préstamos.",
     "category": "El dinero y lo que podemos comprar con él",
-    "format": "Escenarios hipotéticos · 9 min de lectura",
+    "format": "Escenarios hipotéticos · 7 min de lectura",
     "subtitle": "Desde el precio de un viaje hasta el coste de un préstamo, mira cómo influyen las monedas internacionales en la vida cotidiana y qué podría pasar si su papel cambiara.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "¿Qué son las stablecoins? Cómo funcionan y sus riesgos",
     "description": "Un token que busca valer un dólar no es un dólar en el banco. Mira qué hay detrás, quién puede cambiarlo por dinero y qué puede salir mal.",
     "category": "Dinero digital",
-    "format": "Conversación cotidiana · 8 min de lectura",
+    "format": "Conversación cotidiana · 6 min de lectura",
     "subtitle": "Un token que busca valer un dólar no es lo mismo que un dólar en el banco. Sigue el dinero desde la cartera digital hasta la cesta de la compra.",
     "sections": {
       "opening": {
         "title": "Dinero para la compra",
         "body": [
-          "Imagina que tu hermana vive en el extranjero y quiere enviarte dinero para la compra. Ha oído hablar de un token digital que debería valer un dólar estadounidense. Si recibes 100 de esos tokens, ¿tienes 100 dólares para gastar? No necesariamente. Veamos qué tiene que pasar entre una cosa y otra."
+          "Imagina que tu hermana vive en el extranjero y quiere enviarte dinero para la compra. Ha oído hablar de un token digital que debería valer un dólar estadounidense. Si llegan 100 de esos tokens a tu cartera, la aplicación con la que los ves y los envías, ¿tienes 100 dólares para gastar? No necesariamente. Veamos qué tiene que pasar entre una cosa y otra."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Volvamos a la compra",
         "body": [
-          "Tu cartera, la aplicación con la que ves y envías tus tokens, muestra 100. La tienda de la esquina no acepta tokens, así que antes tienen que convertirse en dinero local. Aquí van dos ejemplos inventados.",
+          "Tu cartera muestra 100 tokens. La tienda de la esquina no acepta tokens, así que antes tienen que convertirse en dinero local. Aquí van dos ejemplos inventados.",
           "Entre la cartera y la cesta de la compra puede haber una comisión de la red, un tipo de cambio algo peor que el de las noticias, una comisión de quien cambia los tokens y otra por retirar el dinero. En algunos países hay un impuesto. Puede haber un control de identidad o una espera. Cuando la red confirma el envío, tu dinero local todavía no ha llegado.",
           "¿Es más barato que otras formas de enviar dinero? Depende del camino. El BPI cita una estimación de 2024 de Chainalysis, una empresa que analiza cadenas de bloques: enviar 200 dólares desde el África subsahariana costaba, de media, menos que con los servicios de envío habituales. [bis-2025] En 2026, el BPI escribió que el camino completo, con el cambio en los dos extremos, puede costar tanto como una transferencia bancaria o más. [bis-2026] Lo que cuenta es cuánto llega en una forma que puedas gastar, y cuándo."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "La promesa y el pago son dos cosas",
+        "title": "Cómo un token se convierte en dinero para gastar",
         "steps": [
           "La empresa emite los tokens y guarda las reservas",
           "Los tokens van de una cartera a otra",

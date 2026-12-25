@@ -612,7 +612,7 @@ describe('Learn story article', () => {
       'What does “stable” mean here?',
       'What stands behind that dollar?',
       'This is called redemption',
-      'The promise and the payment are two things',
+      'How a token becomes money you can spend',
       'One common design, simplified',
       'Who may ask the company directly',
       'Is it the same as money in the bank?',

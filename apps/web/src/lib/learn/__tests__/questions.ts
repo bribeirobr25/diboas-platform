@@ -303,6 +303,27 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:stablecoins'],
   },
   {
+    en: 'what is USDT',
+    'pt-BR': 'o que é USDT',
+    es: 'qué es USDT',
+    de: 'was ist USDT',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'can Tether fail',
+    'pt-BR': 'Tether pode quebrar',
+    es: 'puede quebrar Tether',
+    de: 'kann Tether scheitern',
+    must: ['story:stablecoins'],
+  },
+  {
+    en: 'what happens if a stablecoin fails',
+    'pt-BR': 'o que acontece se uma stablecoin quebrar',
+    es: 'qué pasa si una stablecoin falla',
+    de: 'was passiert, wenn ein Stablecoin scheitert',
+    must: ['story:stablecoins'],
+  },
+  {
     en: 'talks',
     'pt-BR': 'bate-papos',
     es: 'conversaciones',

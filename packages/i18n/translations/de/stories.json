@@ -398,7 +398,7 @@
     "searchTitle": "Was wäre, wenn sich die Rolle des US-Dollars ändern würde?",
     "description": "Welche Rolle spielt der Dollar in Handel, Reserven und Schulden? Was sich verändert hat, vier mögliche Szenarien und was sie für Preise und Kredite bedeuten.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Hypothetische Szenarien · 9 Min. Lesezeit",
+    "format": "Hypothetische Szenarien · 7 Min. Lesezeit",
     "subtitle": "Vom Preis einer Reise bis zu den Kosten eines Kredits: Entdecke, wie internationale Währungen den Alltag berühren und was geschehen könnte, wenn sich ihre Rollen verschieben.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "Was sind Stablecoins? Funktion und Risiken einfach erklärt",
     "description": "Ein Token, der einen Dollar wert sein soll, ist kein Dollar auf der Bank. Was steckt dahinter, wer kann ihn in Geld umtauschen und was kann schiefgehen?",
     "category": "Digitales Geld",
-    "format": "Gespräch für den Alltag · 8 Min. Lesezeit",
+    "format": "Gespräch für den Alltag · 6 Min. Lesezeit",
     "subtitle": "Ein Token, der einen Dollar wert sein soll, ist nicht dasselbe wie ein Dollar auf der Bank. Begleite das Geld von der digitalen Wallet bis in den Einkaufskorb.",
     "sections": {
       "opening": {
         "title": "Geld für den Einkauf",
         "body": [
-          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn du 100 davon bekommst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
+          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn 100 davon in deiner Wallet ankommen, der App, in der du sie siehst und verschickst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Zurück zum Einkauf",
         "body": [
-          "Deine Wallet, die App, in der du deine Token siehst und verschickst, zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
+          "Deine Wallet zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
           "Zwischen der Wallet und dem Einkaufskorb können eine Netzwerkgebühr liegen, ein Wechselkurs, der etwas schlechter ist als der in den Nachrichten, eine Gebühr für den Umtausch der Token und eine für die Auszahlung. In manchen Ländern kommt eine Steuer dazu. Vielleicht wird deine Identität geprüft, oder du musst warten. Wenn das Netzwerk den Transfer bestätigt, ist das Geld in deiner Landeswährung noch nicht da.",
           "Ist das billiger als andere Wege, Geld zu schicken? Das kommt auf die Strecke an. Die BIZ führt eine Schätzung von 2024 an. Sie stammt von Chainalysis, einem Unternehmen, das Blockchains auswertet: 200 Dollar aus Afrika südlich der Sahara zu schicken, kostete im Schnitt weniger als mit den üblichen Geldtransferdiensten. [bis-2025] 2026 schrieb die BIZ, dass der ganze Weg mit dem Umtausch an beiden Enden so viel kosten kann wie eine Banküberweisung oder mehr. [bis-2026] Entscheidend ist, wie viel in einer Form ankommt, die du ausgeben kannst, und wann."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "Versprechen und Zahlung sind zweierlei",
+        "title": "Wie aus einem Token Geld zum Ausgeben wird",
         "steps": [
           "Das Unternehmen gibt die Token aus und hält die Reserven",
           "Die Token wandern von Wallet zu Wallet",
