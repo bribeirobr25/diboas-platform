@@ -218,8 +218,9 @@ test('should give up on a request without an answer, and start the page anew at 
   test.setTimeout(75_000);
   await goTo(page, '/en/learn/ten-percent');
   await page.waitForLoadState('networkidle');
-  // Never answered: neither loaded nor failed.
-  await page.route('**/_next/static/**/*.js*', () => {});
+  // Never answered, neither loaded nor failed; a request made later, by a new page, is answered.
+  let isStuck = true;
+  await page.route('**/_next/static/**/*.js*', (route) => (isStuck ? undefined : route.continue()));
   await toggle(page).click();
   const again = panel(page).getByRole('button', { name: 'Try again' });
   await expect(again).toBeVisible({ timeout: 20_000 });
@@ -227,7 +228,7 @@ test('should give up on a request without an answer, and start the page anew at 
   await page.keyboard.press('Enter');
   await expect(toggle(page)).toBeFocused();
   await expect(again).toBeVisible({ timeout: 20_000 });
-  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  isStuck = false;
   await again.click();
   await expect(panel(page)).toHaveCount(0);
   await settled(page);
@@ -267,7 +268,9 @@ test('should not move the page when the link becomes the button', async ({ page 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.route('**/_next/static/**/*.js*', () => {});
   await page.goto('/de/learn/ten-percent', { waitUntil: 'commit' });
-  await expect(link(page)).toBeVisible();
+  // The style may still be on its way: the link is measured once it wears it.
+  await expect(link(page)).toHaveCSS('min-height', '44px');
+  await page.evaluate(() => document.fonts.ready);
   const before = await size(link(page));
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   await goTo(page, '/de/learn/ten-percent');
