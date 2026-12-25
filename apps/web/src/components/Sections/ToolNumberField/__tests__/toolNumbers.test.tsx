@@ -14,6 +14,11 @@ import { stripComments } from '@diboas/test-support';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { marketDataService } from '@/lib/market-data';
+import {
+  CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS,
+  CURRENCY_DEPRECIATION_AMOUNT_BOUNDS,
+  IDLE_CASH_BANK_YIELD_PCT_BOUNDS,
+} from '@/lib/tools';
 import { AssetHistoryCalculatorDefault } from '../../AssetHistoryCalculator/variants/Default/Default';
 import { CardFeesCalculator } from '../../CardFeesCalculator/CardFeesCalculator';
 import { CurrencyDepreciationCalculator } from '../../CurrencyDepreciationCalculator/CurrencyDepreciationCalculator';
@@ -128,6 +133,49 @@ describe.each(NAMES)('%s: the amount', (tool) => {
   });
 });
 
+/** Every field: where it stands, what it changes and the most it takes. */
+const FIELDS: [Tool, number, string, number][] = [
+  ['asset-history', 0, 'amount', 1_000_000],
+  ['card-fees', 0, 'monthlyVolume', 1_000_000_000],
+  ['card-fees', 1, 'processorFeePct', CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS.max],
+  ['card-fees', 2, 'avgTransactionAmount', 1_000_000_000],
+  ['currency-depreciation', 0, 'amount', CURRENCY_DEPRECIATION_AMOUNT_BOUNDS.max],
+  ['currency-depreciation', 1, 'years', 40],
+  ['idle-cash', 0, 'idleCash', 1_000_000_000],
+  ['idle-cash', 1, 'bankYieldPct', IDLE_CASH_BANK_YIELD_PCT_BOUNDS.max],
+  ['idle-cash', 2, 'years', 40],
+  ['time-to-target', 0, 'target', 100_000_000],
+  ['time-to-target', 1, 'initialAmount', 100_000_000],
+  ['time-to-target', 2, 'contribution', 1_000_000],
+];
+
+describe('every field on its own', () => {
+  it('should list every field there is', async () => {
+    for (const tool of NAMES) {
+      const page = await show(tool, 'de');
+      expect(page.fields()).toHaveLength(FIELDS.filter(([name]) => name === tool).length);
+      cleanup();
+    }
+  });
+
+  it.each(FIELDS)('%s, field %i: should change %s alone, up to %i', async (tool, i, key, max) => {
+    const page = await show(tool, 'de');
+    const before = signature();
+    page.type(i, '7');
+    expect(signature()).toEqual({ ...before, [key]: 7 });
+    page.type(i, max > 999 ? '9999999999' : '999');
+    expect(signature()).toEqual({ ...before, [key]: max });
+    expect(page.fields()[i].value).toBe(String(max));
+  });
+
+  it.each(FIELDS)('%s, field %i: should hold the result back while unclear', async (tool, i) => {
+    const page = await show(tool, 'de');
+    page.type(i, 'x');
+    expect(signature()).toBeNull();
+    expect(page.waiting()).toBeGreaterThan(0);
+  });
+});
+
 describe('percentages and years', () => {
   const PERCENT = [
     { tool: 'card-fees', index: 1, key: 'processorFeePct' },
@@ -196,6 +244,11 @@ describe('results in the page language', () => {
     const page = await show(tool, 'de');
     // A dot is followed by three digits in German, except in a date or a version.
     expect(page.text().match(/\d+\.\d{1,2}(?!\d)\s?(%|Jahre|Monate)/g)).toBeNull();
+  });
+
+  it('should write a gain with its sign', async () => {
+    const page = await show('asset-history', 'de');
+    expect(page.text()).toMatch(/\+\d[\d.]*,\d%/);
   });
 
   it.each(LOCALES)('should write years with one decimal in %s', async (at) => {
