@@ -9,9 +9,12 @@ import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { LucideIcon, X } from '@/components/UI/LucideIcon';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import styles from './GoldHistory.module.css';
+import type { TimelineDefinition } from '@/lib/timelines/types';
+import styles from './StoryTimeline.module.css';
 
-interface GoldDialogProps {
+interface TimelineDialogProps {
+  /** The dialog stands outside the page, so it carries the timeline's colours itself. */
+  timeline: TimelineDefinition;
   titleId: string;
   closeLabel: string;
   /** Shown beside the close button while the reader scrolls. */
@@ -25,7 +28,8 @@ interface GoldDialogProps {
   children: ReactNode;
 }
 
-export function GoldDialog({
+export function TimelineDialog({
+  timeline,
   titleId,
   closeLabel,
   bar,
@@ -34,7 +38,7 @@ export function GoldDialog({
   wide = false,
   onClose,
   children,
-}: GoldDialogProps) {
+}: TimelineDialogProps) {
   const box = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const pressedBackdrop = useRef(false);
@@ -68,7 +72,7 @@ export function GoldDialog({
   return createPortal(
     <div
       ref={backdrop}
-      className={styles.backdrop}
+      className={`${styles.backdrop} ${styles[timeline.namespace]}`}
       // A press that starts and ends on the backdrop closes: not a text selection dragged out of the dialog.
       onMouseDown={(ev) => {
         pressedBackdrop.current = ev.target === ev.currentTarget;
