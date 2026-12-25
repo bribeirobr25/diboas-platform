@@ -154,7 +154,7 @@ describe('ASSET-STATES-1: every reason renders its state', () => {
 
   it('should ask for an amount, tied to the amount input, when the amount is cleared', async () => {
     render(<AssetHistoryCalculatorDefault />);
-    const amount = screen.getByRole('textbox') as HTMLInputElement;
+    const amount = document.querySelector('input[type="number"]') as HTMLInputElement;
     fireEvent.change(amount, { target: { value: '' } });
     const message = await screen.findByText(`${S}emptyAmount`, { selector: 'p[id]' });
     expect(amount.getAttribute('aria-describedby')).toBe(message.id);
@@ -260,7 +260,7 @@ describe('ASSET-STATES-1: every reason renders its state', () => {
     await screen.findByTestId('asset-history-own-error');
     expect(seenAtCapture).toEqual([false]); // the text was not on the page when it was reported
     expect(liveRegion().textContent).toBe(`${S}ownErrorBody`);
-    const amount = screen.getByRole('textbox') as HTMLInputElement;
+    const amount = document.querySelector('input[type="number"]') as HTMLInputElement;
     for (const value of ['200', '300', '400']) {
       fireEvent.change(amount, { target: { value } });
       expect(screen.getByTestId('asset-history-own-error')).toBeTruthy(); // no flicker
