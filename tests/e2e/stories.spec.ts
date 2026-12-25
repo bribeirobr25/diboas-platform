@@ -214,6 +214,16 @@ test.describe('A story on paper and in large letters', () => {
             .map((el) => el.textContent)
         );
       expect(alone).toEqual([]);
+      // The sources in print: their addresses written out, and no word about arrows that are not there.
+      const sources = page.locator('article section[aria-labelledby="story-sources-title"]');
+      await expect(sources.locator(':scope > p')).toBeHidden();
+      const printed = await sources
+        .locator('li a[target="_blank"]')
+        .evaluateAll((els) =>
+          els.map((el) => [el.getAttribute('href'), getComputedStyle(el, '::after').content])
+        );
+      expect(printed.length).toBeGreaterThan(0);
+      for (const [href, content] of printed) expect(content).toBe(`" (${href})"`);
     });
 });
 
