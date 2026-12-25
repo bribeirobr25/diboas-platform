@@ -110,7 +110,9 @@
       "compound-interest": "Probar: Interés compuesto",
       "goal-savings": "Probar: Ahorro por metas",
       "money-jobs": "Probar: Dinero con Función",
-      "budget-example": "Probar un ejemplo de presupuesto"
+      "budget-example": "Probar un ejemplo de presupuesto",
+      "currency-depreciation": "Probar: Depreciación monetaria",
+      "asset-history": "Probar: Historial de activos"
     },
     "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
     "close": "Cerrar herramienta",
@@ -134,6 +136,8 @@
       "costNote": "No se incluyen gastos, impuestos ni la subida de precios.",
       "disclaimer": "Proyección solo educativa. No es asesoramiento financiero. Rentabilidades pasadas no garantizan resultados futuros. Toda inversión implica riesgo; puedes perder dinero. diBoaS no es un banco.",
       "lastUpdated": "Última actualización de los supuestos de la calculadora:"
-    }
+    },
+    "followsChoice": "El cálculo sigue el país o la moneda elegidos en esta herramienta, no automáticamente donde vives.",
+    "recentData": "Esta herramienta usa datos recientes. No calcula {year}."
   }
 }

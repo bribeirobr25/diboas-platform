@@ -177,7 +177,6 @@
   "strategies.protocols.verifyOnSite",
   "tools-asset-history.output.btcDcaRangeNote",
   "tools-asset-history.output.comparisonHeader",
-  "tools-currency-depreciation.output.uncertaintyLow",
   "tools-currency-depreciation.output.usdLocaleNote",
   "tools-currency-depreciation.output.usdRetrospectiveNote",
   "tools-emergency-fund.vignette.bankHeadline",

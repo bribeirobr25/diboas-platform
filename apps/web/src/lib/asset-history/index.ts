@@ -6,6 +6,9 @@ export {
   // legacy fallback's only reachable path).
   calculateAssetHistoryDcaReplay,
   calculateAssetHistoryLumpSum,
+  assetCurrency,
+  gainPercent,
+  isLoss,
   assetHistoryStartYears,
   assetHistoryFirstPartialMonth,
   type AssetHistoryDcaReplayArgs,
