@@ -1,58 +1,55 @@
 'use client';
 /**
  * The stage: the current story's picture whole, its neighbours beside it, smaller and never over or behind it (a real
- * object must not show through a drawing that says it is not historical). The drag comes from the Bitcoin timeline and
- * is used as it is. It focuses nothing after a swipe, and leaves a dragged mouse's focus on the old picture, so every
- * step here first focuses the picture it goes to, without scrolling: then the page stays where it is (`keepFocusInView`
- * would otherwise go to the timeline's top) and Enter opens the story that is shown.
+ * object must not show through a drawing that says it is not historical). The drag, the focus and the zoom come from the
+ * Bitcoin timeline.
  */
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { focusPicture } from '../BtcHistory/dom';
 import { useCarouselDrag } from '../BtcHistory/useCarouselDrag';
-import { GoldPicture } from './GoldPicture';
-import type { GoldStory, GoldText } from './useGoldText';
-import styles from './GoldHistory.module.css';
+import { useZoomedMark } from '../BtcHistory/useZoomedMark';
+import { TimelinePicture } from './TimelinePicture';
+import type { TimelineStory, TimelineText } from './useTimelineText';
+import styles from './StoryTimeline.module.css';
 
 /** Two on each side from 1000 px; below, the outer ones are absent and their pictures are not loaded (CSS). */
 const NEIGHBOURS = 2;
-const ART_ID = 'gold-art';
+const ART_ID = 'timeline-art';
 /** A picture stepped to by a click glides under the pointer: a second quick click is still meant for the stage. */
 const GLIDE_MS = 450;
 const SIZES = '(min-width: 1000px) 440px, (min-width: 600px) 400px, min(300px, 78vw)';
 
-interface GoldStageProps {
-  stories: readonly GoldStory[];
+interface TimelineStageProps {
+  stories: readonly TimelineStory[];
   index: number;
-  text: GoldText;
+  text: TimelineText;
   /** The id of the current picture's caption, which belongs to its description. */
   captionId: string;
   onStep: (to: number) => void;
   onOpen: () => void;
 }
 
-export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: GoldStageProps) {
+export function TimelineStage({
+  stories,
+  index,
+  text,
+  captionId,
+  onStep,
+  onOpen,
+}: TimelineStageProps) {
   const { t } = text;
   const stage = useRef<HTMLDivElement>(null);
   const steppedAt = useRef(-GLIDE_MS);
   const focused = useRef<Element | null>(null);
   function step(to: number) {
     if (to < 0 || to >= stories.length) return;
-    stage.current
-      ?.querySelector<HTMLElement>(`[data-story="${stories[to].id}"]`)
-      ?.focus({ preventScroll: true });
+    focusPicture(stories[to].id);
     onStep(to);
   }
   const { drag, handlers, consumeDragClick } = useCarouselDrag((d) => step(index + d));
   const story = stories[index];
 
-  // On an enlarged page one finger moves the page, not the story (see `[data-zoomed]`).
-  useEffect(() => {
-    const view = window.visualViewport;
-    if (!view) return;
-    const mark = () => stage.current?.toggleAttribute('data-zoomed', view.scale > 1.01);
-    mark();
-    view.addEventListener('resize', mark);
-    return () => view.removeEventListener('resize', mark);
-  }, []);
+  useZoomedMark(stage);
 
   // Back can take the focused picture off the stage; the focus then goes to the one that is shown.
   useEffect(() => {
@@ -66,7 +63,7 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
     <div
       ref={stage}
       className={`${styles.stage} ${drag ? styles.dragging : ''}`}
-      id="gold-stage"
+      id="timeline-stage"
       onFocus={(ev) => (focused.current = ev.target)}
       onBlur={() => (focused.current = null)}
       {...handlers}
@@ -107,8 +104,8 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
             aria-haspopup={current ? 'dialog' : undefined}
             aria-label={
               current
-                ? t('gold-history.ui.readName', { title: s.title })
-                : t('gold-history.ui.goTo', { title: `${s.yearLabel}, ${s.title}` })
+                ? t('story-timeline.ui.readName', { title: s.title })
+                : t('story-timeline.ui.goTo', { title: `${s.yearLabel}, ${s.title}` })
             }
             aria-describedby={current ? `${ART_ID} ${captionId}` : undefined}
             onClick={(ev) => {
@@ -120,11 +117,11 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
             }}
           >
             <span id={current ? ART_ID : undefined} className={styles.objectArt}>
-              <GoldPicture story={s} sizes={SIZES} eager={current} decorative={!current} />
+              <TimelinePicture story={s} sizes={SIZES} eager={current} decorative={!current} />
             </span>
             {current ? (
               <span className={styles.readLabel} data-read="">
-                {t('gold-history.ui.read')}
+                {t('story-timeline.ui.read')}
               </span>
             ) : null}
           </button>

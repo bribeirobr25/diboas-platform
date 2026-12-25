@@ -3,17 +3,17 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import type { MoveSource } from '@/lib/btc-history/navigation';
 import { prefersReducedMotion } from '../BtcHistory/dom';
-import type { GoldStory, GoldText } from './useGoldText';
-import styles from './GoldHistory.module.css';
+import type { TimelineStory, TimelineText } from './useTimelineText';
+import styles from './StoryTimeline.module.css';
 
-interface GoldRulerProps {
-  stories: readonly GoldStory[];
+interface TimelineRulerProps {
+  stories: readonly TimelineStory[];
   index: number;
-  text: GoldText;
+  text: TimelineText;
   onMove: (to: number, source: MoveSource) => void;
 }
 
-export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
+export function TimelineRuler({ stories, index, text, onMove }: TimelineRulerProps) {
   const ruler = useRef<HTMLDivElement>(null);
   const selectedId = stories[index].id;
 
@@ -43,17 +43,17 @@ export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
       ref={ruler}
       className={styles.ruler}
       role="tablist"
-      aria-label={text.t('gold-history.ui.ruler')}
+      aria-label={text.t('story-timeline.ui.ruler')}
     >
       {stories.map((s, i) => (
         <button
           key={s.id}
           type="button"
           role="tab"
-          id={`gold-tab-${s.id}`}
+          id={`timeline-tab-${s.id}`}
           aria-selected={i === index}
-          aria-controls="gold-current"
-          aria-label={text.t('gold-history.ui.goTo', { title: `${s.yearLabel}, ${s.title}` })}
+          aria-controls="timeline-current"
+          aria-label={text.t('story-timeline.ui.goTo', { title: `${s.yearLabel}, ${s.title}` })}
           tabIndex={i === index ? 0 : -1}
           onClick={() => onMove(i, 'ruler')}
           onKeyDown={(ev) => {
@@ -61,7 +61,9 @@ export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
             if (to === null) return;
             ev.preventDefault();
             onMove(to, 'ruler');
-            document.getElementById(`gold-tab-${stories[to].id}`)?.focus({ preventScroll: true });
+            document
+              .getElementById(`timeline-tab-${stories[to].id}`)
+              ?.focus({ preventScroll: true });
           }}
         >
           <i aria-hidden="true" />

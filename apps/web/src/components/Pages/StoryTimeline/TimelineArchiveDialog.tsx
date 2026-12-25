@@ -1,36 +1,35 @@
 'use client';
 /** "Explore all stories": search by words, filter by period and topic. The filters live in the timeline. */
 import { useEffect, useRef, type RefObject } from 'react';
-import { goldPeriods, goldTopics } from '@/lib/gold-history/data';
-import type { GoldPeriod, GoldTopic } from '@/lib/gold-history/types';
 import type { Search, SearchText } from '@/lib/btc-history/search';
-import { GoldDialog } from './GoldDialog';
-import { GoldPicture } from './GoldPicture';
-import type { GoldStory, GoldText } from './useGoldText';
-import styles from './GoldHistory.module.css';
+import { TimelineDialog } from './TimelineDialog';
+import { TimelinePicture } from './TimelinePicture';
+import type { TimelineStory, TimelineText } from './useTimelineText';
+import styles from './StoryTimeline.module.css';
 
-export interface GoldFilters {
+export interface TimelineFilters {
   query: string;
-  period: GoldPeriod | '';
-  topic: GoldTopic | '';
+  /** Empty means all. */
+  period: string;
+  topic: string;
 }
-export const NO_FILTERS: GoldFilters = { query: '', period: '', topic: '' };
+export const NO_FILTERS: TimelineFilters = { query: '', period: '', topic: '' };
 
-interface GoldArchiveDialogProps {
-  stories: readonly GoldStory[];
+interface TimelineArchiveDialogProps {
+  stories: readonly TimelineStory[];
   search: Search;
   searchTexts: ReadonlyMap<string, SearchText>;
   selected: string;
-  filters: GoldFilters;
+  filters: TimelineFilters;
   scrollTop: RefObject<number>;
-  text: GoldText;
+  text: TimelineText;
   returnFocusTo: () => HTMLElement | null;
-  onFilter: (filters: GoldFilters) => void;
+  onFilter: (filters: TimelineFilters) => void;
   onClose: () => void;
   onSelect: (id: string) => void;
 }
 
-export function GoldArchiveDialog({
+export function TimelineArchiveDialog({
   stories,
   search,
   searchTexts,
@@ -42,8 +41,9 @@ export function GoldArchiveDialog({
   onFilter,
   onClose,
   onSelect,
-}: GoldArchiveDialogProps) {
-  const { t } = text;
+}: TimelineArchiveDialogProps) {
+  const { t, timeline } = text;
+  const { namespace } = timeline;
   const scroll = useRef<HTMLDivElement>(null);
   // Reopened where the reader left it.
   useEffect(() => {
@@ -67,70 +67,73 @@ export function GoldArchiveDialog({
   );
 
   return (
-    <GoldDialog
-      titleId="gold-archive-title"
-      closeLabel={t('gold-history.ui.back')}
-      bar={t('gold-history.page.title')}
+    <TimelineDialog
+      timeline={timeline}
+      titleId="timeline-archive-title"
+      closeLabel={t('story-timeline.ui.back')}
+      bar={t(`${namespace}.page.title`)}
       scrollRef={scroll}
       returnFocusTo={returnFocusTo}
       onClose={onClose}
     >
-      <h2 id="gold-archive-title" className={styles.storyTitle}>
-        {t('gold-history.ui.explore')}
+      <h2 id="timeline-archive-title" className={styles.storyTitle}>
+        {t('story-timeline.ui.explore')}
       </h2>
       <div className={styles.filters}>
         <label className={styles.filterSearch}>
-          <span>{t('gold-history.ui.search')}</span>
+          <span>{t('story-timeline.ui.search')}</span>
           <input
             type="search"
             value={filters.query}
-            placeholder={t('gold-history.ui.searchPlaceholder')}
+            placeholder={t('story-timeline.ui.searchPlaceholder')}
             onChange={(ev) => onFilter({ ...filters, query: ev.target.value })}
           />
         </label>
         <label>
-          <span>{t('gold-history.ui.filterPeriod')}</span>
+          <span>{t('story-timeline.ui.filterPeriod')}</span>
           <select
+            className="select-base select-outline select-lg"
             value={filters.period}
-            onChange={(ev) => onFilter({ ...filters, period: ev.target.value as GoldPeriod | '' })}
+            onChange={(ev) => onFilter({ ...filters, period: ev.target.value })}
           >
-            <option value="">{t('gold-history.ui.allPeriods')}</option>
-            {goldPeriods.map((p) => (
+            <option value="">{t('story-timeline.ui.allPeriods')}</option>
+            {timeline.periods.map((p) => (
               <option key={p} value={p}>
-                {t(`gold-history.periods.${p}`)}
+                {t(`${namespace}.periods.${p}`)}
               </option>
             ))}
           </select>
         </label>
         <label>
-          <span>{t('gold-history.ui.filterTopic')}</span>
+          <span>{t('story-timeline.ui.filterTopic')}</span>
           <select
+            className="select-base select-outline select-lg"
             value={filters.topic}
-            onChange={(ev) => onFilter({ ...filters, topic: ev.target.value as GoldTopic | '' })}
+            onChange={(ev) => onFilter({ ...filters, topic: ev.target.value })}
           >
-            <option value="">{t('gold-history.ui.allTopics')}</option>
-            {goldTopics.map((x) => (
+            <option value="">{t('story-timeline.ui.allTopics')}</option>
+            {timeline.topics.map((x) => (
               <option key={x} value={x}>
-                {t(`gold-history.topics.${x}`)}
+                {t(`${namespace}.topics.${x}`)}
               </option>
             ))}
           </select>
         </label>
       </div>
       <div className={styles.resultLine}>
-        <span role="status">{t('gold-history.ui.count', { count: found.length })}</span>
+        <span role="status">{t('story-timeline.ui.count', { count: found.length })}</span>
         <button type="button" className={styles.quietButton} onClick={() => onFilter(NO_FILTERS)}>
-          {t('gold-history.ui.reset')}
+          {t('story-timeline.ui.reset')}
         </button>
       </div>
       {found.length === 0 ? (
         <div className={styles.empty}>
-          <h3>{t('gold-history.ui.empty')}</h3>
-          <p>{t('gold-history.ui.emptyHint')}</p>
+          <h3>{t('story-timeline.ui.empty')}</h3>
+          <p>{t('story-timeline.ui.emptyHint')}</p>
         </div>
       ) : (
         <>
-          <p className={styles.note}>{t('gold-history.ui.archiveSelectionHint')}</p>
+          <p className={styles.note}>{t('story-timeline.ui.archiveSelectionHint')}</p>
           <ul className={styles.rows}>
             {found.map((s) => (
               <li key={s.id}>
@@ -142,7 +145,7 @@ export function GoldArchiveDialog({
                   onClick={() => onSelect(s.id)}
                 >
                   <span className={styles.thumb}>
-                    <GoldPicture story={s} sizes="96px" decorative />
+                    <TimelinePicture story={s} sizes="96px" decorative />
                   </span>
                   <span className={styles.rowText}>
                     <span className={styles.rowMeta}>
@@ -151,7 +154,7 @@ export function GoldArchiveDialog({
                     <span className={styles.rowTitle}>{s.title}</span>
                     <span className={styles.rowLead}>{s.lead}</span>
                     {s.image.kind === 'drawing' ? (
-                      <span className={styles.rowMeta}>{t('gold-history.ui.illustration')}</span>
+                      <span className={styles.rowMeta}>{t('story-timeline.ui.illustration')}</span>
                     ) : null}
                   </span>
                 </button>
@@ -160,6 +163,6 @@ export function GoldArchiveDialog({
           </ul>
         </>
       )}
-    </GoldDialog>
+    </TimelineDialog>
   );
 }

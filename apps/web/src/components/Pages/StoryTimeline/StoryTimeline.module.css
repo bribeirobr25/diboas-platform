@@ -1,4 +1,15 @@
-/* /learn/gold-history. Tokens only. The page is paper; one dark stage carries the current story and the chronology. */
+/* A story timeline (/learn/gold-history). Tokens only. The page is paper; one dark stage carries the current story and the chronology. */
+
+/* One palette per timeline, named by its catalogue: on the page and on its dialogs, which stand at the end of `body`.
+   timelineContrast.test.ts holds every pair of every palette. */
+.gold-history {
+  --timeline-panel: var(--gold-history-forest);
+  --timeline-ground: var(--gold-history-ground);
+  --timeline-line: var(--gold-history-line);
+  --timeline-accent: var(--gold-history-accent);
+  --timeline-mark: var(--accent-gold);
+}
+
 .root {
   background: var(--surface-paper);
   color: var(--text-on-paper);
@@ -73,13 +84,13 @@
   overflow: clip;
   isolation: isolate;
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--gold-history-ground);
+  background: var(--timeline-ground);
   color: var(--text-on-ink);
   scroll-margin-top: var(--nav-height);
 }
 
 .cinema button:focus-visible {
-  outline-color: var(--gold-history-accent);
+  outline-color: var(--timeline-accent);
 }
 
 /* Periods and archive */
@@ -92,7 +103,7 @@
   max-width: var(--container-max-width-wide);
   margin: 0 auto;
   padding-bottom: var(--spacing-sm);
-  border-bottom: 1px solid var(--gold-history-line);
+  border-bottom: 1px solid var(--timeline-line);
 }
 
 .periodBar {
@@ -101,7 +112,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   padding: var(--spacing-xs);
-  border: 1px solid var(--gold-history-line);
+  border: 1px solid var(--timeline-line);
   border-radius: var(--radius-pill);
 }
 
@@ -110,7 +121,7 @@
   mask-image: linear-gradient(
     to left,
     transparent,
-    var(--gold-history-ground) var(--spacing-custom-56)
+    var(--timeline-ground) var(--spacing-custom-56)
   );
 }
 
@@ -118,7 +129,7 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    var(--gold-history-ground) var(--spacing-custom-56)
+    var(--timeline-ground) var(--spacing-custom-56)
   );
 }
 
@@ -126,7 +137,7 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    var(--gold-history-ground) var(--spacing-custom-56) calc(100% - var(--spacing-custom-56)),
+    var(--timeline-ground) var(--spacing-custom-56) calc(100% - var(--spacing-custom-56)),
     transparent
   );
 }
@@ -184,7 +195,7 @@
 }
 
 .heading .date {
-  color: var(--gold-history-accent);
+  color: var(--timeline-accent);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
 }
@@ -219,7 +230,7 @@
   padding: var(--spacing-sm) 0;
   overflow: hidden;
   overflow: clip;
-  perspective: var(--gold-history-perspective);
+  perspective: var(--timeline-perspective);
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
@@ -237,7 +248,7 @@
   position: absolute;
   inset: 0 0 auto;
   font-family: var(--font-family-heading);
-  font-size: var(--gold-history-font-size-year);
+  font-size: var(--timeline-font-size-year);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   text-align: center;
@@ -249,7 +260,7 @@
 .floor {
   position: absolute;
   inset: 62% 0 0;
-  background: radial-gradient(ellipse at center, var(--gold-history-forest), transparent 64%);
+  background: radial-gradient(ellipse at center, var(--timeline-panel), transparent 64%);
   transform: rotateX(55deg);
 }
 
@@ -262,15 +273,15 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-sm);
-  width: var(--gold-history-picture-width);
+  width: var(--timeline-picture-width);
   padding: 0;
   border: 0;
   border-radius: var(--radius-lg);
   background: none;
   scroll-margin: calc(var(--nav-height) + var(--spacing-sm)) 0 var(--spacing-sm);
   transform: translateX(calc(var(--offset) * (100% + var(--spacing-lg))))
-    translateZ(calc(var(--distance) * var(--gold-history-depth)))
-    rotateY(calc(var(--offset) * -12deg)) scale(calc(1 - (min(var(--distance), 3) * 0.13)));
+    translateZ(calc(var(--distance) * var(--timeline-depth))) rotateY(calc(var(--offset) * -12deg))
+    scale(calc(1 - (min(var(--distance), 3) * 0.13)));
 }
 
 .root .outer {
@@ -285,7 +296,7 @@
 .objectArt {
   display: block;
   width: 100%;
-  height: var(--gold-history-picture-height);
+  height: var(--timeline-picture-height);
 }
 
 .objectArt img {
@@ -341,7 +352,7 @@
   flex: 0 0 auto;
   width: var(--consent-settings-min-target);
   height: var(--consent-settings-min-target);
-  border: 1px solid var(--gold-history-line);
+  border: 1px solid var(--timeline-line);
   border-radius: var(--radius-full);
   background: transparent;
 }
@@ -351,14 +362,14 @@
 }
 
 .pager div {
-  flex: 0 1 var(--gold-history-pager-width);
+  flex: 0 1 var(--timeline-pager-width);
   min-width: 0;
   overflow-wrap: break-word;
   text-align: center;
 }
 
 .pager small {
-  color: var(--gold-history-accent);
+  color: var(--timeline-accent);
   font-size: var(--font-size-sm);
 }
 
@@ -376,7 +387,7 @@
   margin: 0 auto;
   overflow-x: auto;
   padding: var(--spacing-xs-plus);
-  border-top: 1px solid var(--gold-history-line);
+  border-top: 1px solid var(--timeline-line);
 }
 
 .ruler button {
@@ -403,7 +414,7 @@
   left: 0;
   right: 0;
   height: var(--spacing-2xs);
-  background: var(--gold-history-line);
+  background: var(--timeline-line);
 }
 
 .ruler button:first-child::before {
@@ -418,7 +429,7 @@
   position: relative;
   width: var(--spacing-md);
   height: var(--spacing-md);
-  border: var(--spacing-xs) solid var(--gold-history-ground);
+  border: var(--spacing-xs) solid var(--timeline-ground);
   border-radius: var(--radius-full);
   background: var(--text-on-ink);
 }
@@ -428,13 +439,13 @@
 }
 
 .ruler button[aria-selected='true'] {
-  background: var(--gold-history-forest);
+  background: var(--timeline-panel);
   font-weight: var(--font-weight-bold);
 }
 
 .ruler button[aria-selected='true'] i {
   border: var(--spacing-2xs) solid var(--text-on-ink);
-  background: var(--accent-gold);
+  background: var(--timeline-mark);
 }
 
 .footNote {
@@ -463,14 +474,14 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--gold-history-ground);
+  background: var(--timeline-ground);
 }
 
 /* A drawing repeats what the stage has just shown: small, so that the text begins on the first screen. */
 .frameDrawing {
   aspect-ratio: 16 / 9;
   width: 100%;
-  max-height: var(--gold-history-drawing-height);
+  max-height: var(--timeline-drawing-height);
 }
 
 .note {
@@ -491,7 +502,7 @@
      long word in large letters pushes the close button off the screen */
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  background: var(--gold-history-ground);
+  background: var(--timeline-ground);
 }
 
 .dialog {
@@ -583,7 +594,7 @@
 .terms {
   margin-top: var(--spacing-lg);
   padding-left: var(--spacing-md);
-  border-left: var(--spacing-xs) solid var(--accent-gold);
+  border-left: var(--spacing-xs) solid var(--timeline-mark);
 }
 
 .terms .termsTitle {
@@ -683,7 +694,7 @@
   font-size: var(--font-size-sm);
 }
 
-.filters :is(input, select) {
+.filters input {
   width: 100%;
   min-height: var(--consent-settings-min-target);
   padding: var(--spacing-sm) var(--spacing-md-minus);
@@ -691,6 +702,12 @@
   border-radius: var(--radius-lg);
   background: var(--color-white);
   font-size: var(--font-size-md);
+}
+
+/* The site's own menu (`select-base`): Safari draws a native one 25 px high whatever its `min-height`. */
+.filters select,
+.filters select:hover {
+  border-color: var(--editorial-muted);
 }
 
 .resultLine {
@@ -736,7 +753,7 @@
   height: var(--spacing-7xl);
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--gold-history-ground);
+  background: var(--timeline-ground);
 }
 
 .rowText {
@@ -817,11 +834,11 @@
 
 @media (min-width: 600px) {
   .root .object {
-    width: var(--gold-history-picture-width-tablet);
+    width: var(--timeline-picture-width-tablet);
   }
 
   .objectArt {
-    height: var(--gold-history-picture-height-tablet);
+    height: var(--timeline-picture-height-tablet);
   }
 }
 
@@ -845,11 +862,11 @@
   }
 
   .root .object {
-    width: var(--gold-history-picture-width-desktop);
+    width: var(--timeline-picture-width-desktop);
   }
 
   .objectArt {
-    height: var(--gold-history-picture-height-desktop);
+    height: var(--timeline-picture-height-desktop);
   }
 
   .root .outer {

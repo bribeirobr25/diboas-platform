@@ -14,7 +14,7 @@ Complete internationalization solution for the diBoaS platform with support for 
 ## Features
 
 ✅ **Automatic Locale Detection** - Browser language detection with fallback to English
-✅ **Complete Translation Coverage** - 44 namespaces per locale across all 4 locales (see Translation Files below)
+✅ **Complete Translation Coverage** - 45 namespaces per locale across all 4 locales (see Translation Files below)
 ✅ **Server & Client Support** - Separate entry points for optimal bundle size
 ✅ **Type-Safe** - Full TypeScript support
 ✅ **Zero Hardcoded Values** - All text externalized to JSON files
@@ -70,7 +70,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@diboas/i18n/config';
 
 ## Translation Files
 
-Translation files are organized by locale × namespace (44 namespaces per locale — most recently `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
+Translation files are organized by locale × namespace (45 namespaces per locale — most recently `story-timeline`, the interface texts every story timeline shares, 2026-12-25; before that `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
 
 ```
 packages/i18n/translations/{en, pt-BR, es, de}/
@@ -80,7 +80,8 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── btc-history-ui.json                 # /learn/bitcoin-history: interface text (synced from btc-history)
 ├── common.json                         # Navigation, buttons, forms
 ├── faq.json                            # FAQ content
-├── gold-history.json                   # /learn/gold-history: interface, glossary and the 22 stories
+├── gold-history.json                   # /learn/gold-history: glossary and the 22 stories
+├── story-timeline.json                 # Interface texts of every story timeline (buttons, labels, search, credits)
 ├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page

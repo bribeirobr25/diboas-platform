@@ -286,30 +286,32 @@
   --editorial-font-size-summary-lg: clamp(1.15rem, 1.7vw, 1.4rem);
 
   /* Gold history (/learn/gold-history, docs #392): a dark stage on the paper page. The ground is the drawings'
-     own background colour, so a drawing has no visible edge. goldHistoryContrast.test.ts holds every text pair. */
+     own background colour, so a drawing has no visible edge. timelineContrast.test.ts holds every text pair. */
   --gold-history-forest: #213c34;
   --gold-history-ground: #172f29;
   --gold-history-line: #668a7c; /* control borders and the chronology, on the ground (3:1) */
   --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
-  --gold-history-font-size-year: clamp(
+
+  /* Every story timeline (/learn/gold-history): the sizes of its stage. */
+  --timeline-font-size-year: clamp(
     100px,
     18vw,
     250px
   ); /* the year behind the picture: decoration */
-  --gold-history-picture-width: min(300px, 78vw);
-  --gold-history-picture-width-tablet: 400px;
-  --gold-history-picture-width-desktop: 440px;
-  --gold-history-picture-height: 220px;
-  --gold-history-picture-height-tablet: 300px;
-  --gold-history-picture-height-desktop: clamp(
+  --timeline-picture-width: min(300px, 78vw);
+  --timeline-picture-width-tablet: 400px;
+  --timeline-picture-width-desktop: 440px;
+  --timeline-picture-height: 220px;
+  --timeline-picture-height-tablet: 300px;
+  --timeline-picture-height-desktop: clamp(
     220px,
     30svh,
     360px
   ); /* the button below it stays in the window */
-  --gold-history-drawing-height: 260px; /* a drawing inside an open story */
-  --gold-history-pager-width: 420px;
-  --gold-history-perspective: 1300px;
-  --gold-history-depth: -160px;
+  --timeline-drawing-height: 260px; /* a drawing inside an open story */
+  --timeline-pager-width: 420px;
+  --timeline-perspective: 1300px;
+  --timeline-depth: -160px;
 
   /* Learn (/learn, docs #412): a quiet tint per area, its icon and links in the area's own ink. The name always stands
      beside the colour. learnLibraryContrast.test.ts holds every text pair. */

@@ -375,9 +375,7 @@ export const APPROVED = [
 /** A hash of every part of the texts, in four languages: a changed text fails until someone has read it again. */
 export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
   en: {
-    formats: '9ffe964f9b188312',
-    page: 'a66983ba02df9405',
-    ui: 'ccdd757a3d3478f6',
+    page: '61102db25124ea50',
     periods: '0d2463101912ab20',
     periodsShort: '01eebc62cae7455a',
     topics: '3f2cc80b851121c0',
@@ -406,9 +404,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.gold-reserves-report-2026': 'd1590405623463aa',
   },
   'pt-BR': {
-    formats: 'e234c37425ad219e',
-    page: '0d1c018f80ad3bad',
-    ui: 'bf3b3ecb8d2fb1c0',
+    page: '89ea0fc3d48bdbdf',
     periods: '3f0b01ca8302bd2f',
     periodsShort: '1f9d14069a0e76ea',
     topics: '2229452939c29a1a',
@@ -437,9 +433,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.gold-reserves-report-2026': '3412d30a88a928d7',
   },
   es: {
-    formats: '6aa7674b99ded54e',
-    page: '8b52c2fdc4f831db',
-    ui: '63b513f8b009ac7a',
+    page: '13ef5e718c6fbbff',
     periods: '31f7ee467fe08e2c',
     periodsShort: '19e1d6c61529767f',
     topics: '4a3add29d33bc74d',
@@ -468,9 +462,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.gold-reserves-report-2026': 'ff7c9f57e3baa8c6',
   },
   de: {
-    formats: '5178f271481530c5',
-    page: 'f4888829227a15f3',
-    ui: '91222a00435257ce',
+    page: '0d8973107136ba73',
     periods: '9e51bb23f0024f79',
     periodsShort: '9a601ee535f72a3d',
     topics: '9b8e9c2d61340c74',
