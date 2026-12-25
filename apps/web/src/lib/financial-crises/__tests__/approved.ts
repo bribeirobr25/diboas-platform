@@ -292,7 +292,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.asia-1997': 'ab53e50c3bf1b0dc',
     'stories.japan-1997': '23c62b7b9819626a',
     'stories.global-2008': '67f8ebc358b6c93a',
-    'stories.euro-area': '4f07f095ec55e983',
+    'stories.euro-area': '804548f13983775e',
     'stories.ghana': '220be8ad15e37f49',
     'stories.svb': '83059cbec62a7e83',
     'stories.credit-suisse': 'e477453d46d6a13f',
