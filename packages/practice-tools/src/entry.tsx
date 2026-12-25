@@ -4,13 +4,17 @@ import { createRoot } from 'react-dom/client';
 import { IntlProvider } from 'react-intl';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { EmergencyFundCalculator } from '@/components/Sections/EmergencyFundCalculator';
+import { InflationImpactCalculator } from '@/components/Sections/InflationImpactCalculator';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import texts from 'virtual:texts';
 import css from 'virtual:css';
 import { PageLocale } from './standIns';
 
-const TOOLS: Record<string, ComponentType> = {
+const TOOLS: Record<string, ComponentType<{ country?: SupportedLocale }>> = {
   'emergency-fund': () => <EmergencyFundCalculator presentation="contextual" />,
+  'inflation-impact': ({ country }) => (
+    <InflationImpactCalculator presentation="contextual" initialCountry={country} />
+  ),
 };
 
 /** A calculator that fails while drawing must reach the page's message, not leave an empty box. */
@@ -39,9 +43,16 @@ function refuse(error: Error): never {
 
 /**
  * Draws calculator `id` into `host`. Resolves with a function that removes it. Rejects if it cannot
- * be drawn; `onLater` is called if it breaks afterwards.
+ * be drawn; `onLater` is called if it breaks afterwards. `country` is the one a calculator with a
+ * choice of countries begins with, named by its language as on the website.
  */
-function open(host: HTMLElement, id: string, locale: string, onLater?: () => void) {
+function open(
+  host: HTMLElement,
+  id: string,
+  locale: string,
+  onLater?: () => void,
+  country?: string
+) {
   return new Promise<() => void>((resolve, reject) => {
     const Tool = Object.hasOwn(TOOLS, id) ? TOOLS[id] : undefined;
     if (!Tool || !Object.hasOwn(texts, locale)) {
@@ -56,6 +67,8 @@ function open(host: HTMLElement, id: string, locale: string, onLater?: () => voi
     shadow.replaceChildren(style, box);
     const root = createRoot(box);
     const at = locale as SupportedLocale;
+    const from =
+      country && Object.hasOwn(texts, country) ? (country as SupportedLocale) : undefined;
     let drawn = false;
     const fail = () => {
       if (drawn) onLater?.();
@@ -69,7 +82,7 @@ function open(host: HTMLElement, id: string, locale: string, onLater?: () => voi
       <Guard onFail={fail}>
         <IntlProvider locale={at} messages={fillScenarioCopy(texts[at], at)} onError={refuse}>
           <PageLocale.Provider value={{ locale: at }}>
-            <Tool />
+            <Tool country={from} />
             <Drawn then={done} />
           </PageLocale.Provider>
         </IntlProvider>

@@ -6,6 +6,7 @@
 import { createContext, useContext } from 'react';
 import type { SupportedLocale } from '@diboas/i18n/config';
 
+export { SegmentedControl } from '@/components/UI/SegmentedControl';
 export { UsdEquivalentBadge } from '@/components/UI/UsdEquivalentBadge';
 
 export const PageLocale = createContext<{ locale: SupportedLocale }>({ locale: 'en' });
