@@ -509,7 +509,12 @@ export const STORIES = {
       { kind: 'section', id: 'morning' },
       { kind: 'section', id: 'four-things' },
       { kind: 'section', id: 'access' },
-      { kind: 'section', id: 'protection', figure: { id: 'two-promises', after: 0 } },
+      {
+        kind: 'section',
+        id: 'protection',
+        heads: [1, 2, 3, 4, 6],
+        figure: { id: 'two-promises', after: 0 },
+      },
       { kind: 'section', id: 'fees', figure: { id: 'two-services', after: 0 } },
       { kind: 'section', id: 'when-things-go-wrong' },
       { kind: 'nextStep' },
