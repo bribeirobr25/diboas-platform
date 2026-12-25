@@ -1,4 +1,5 @@
 /* A story timeline (/learn/gold-history). Tokens only. The page is paper; one dark stage carries the current story and the chronology. */
+
 /* One palette per timeline, named by its catalogue: on the page and on its dialogs, which stand at the end of `body`.
    timelineContrast.test.ts holds every pair of every palette. */
 .gold-history {
