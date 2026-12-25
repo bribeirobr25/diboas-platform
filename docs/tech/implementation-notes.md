@@ -284,13 +284,15 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   `public/practice-v20/tools.js` (not committed; a missing file stops the build).
   - **Keep `web` in the package's `devDependencies`, and the website's source and texts in its `turbo.json` inputs.** The hosting skips a
     build when nothing an app uses has changed; without the name, a rate corrected on the website never reaches Practice. The package's
-    `turbo.json` builds only what the packing needs, never the website. Where a filter would pull `web` in (`sandbox^...` with pnpm,
+    `turbo.json` builds only what the packing needs, never the website; every root task with `^build` is overridden there. Where a filter would pull `web` in (`sandbox^...` with pnpm,
     `dev:sandbox`), it is excluded by name.
   - **`apps/sandbox/turbo.json` names the copied file as an output**, or a reused build comes back without it.
   - **`/practice-v20/tools.js` has no hash in its name**, so it is served with `must-revalidate`, never `immutable`. An open tab may load a
     newer file than its page: `diboasTools.open(host, id, locale, onLater)` keeps its meaning.
   - The packing stops on code for logging, statistics, events, page metadata or `next`, and on the monthly market series.
   - The calculator lives in a shadow root and writes nothing: no goal, no plan, no credits, no storage.
+  - Opening and closing move the page, so for 0.35 s, and for the later clicks of a multiple click, a click does nothing (`hold23`).
+    Without it, a double click on "Close calculator" pressed "Save fund".
   - Grid columns that hold a number field are `minmax(0, 1fr)`: plain `1fr` never gets narrower than the field's default width, and large
     text then pushes the page sideways.
   - Guard: `apps/sandbox/src/__tests__/practiceTools.test.ts`, `practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
