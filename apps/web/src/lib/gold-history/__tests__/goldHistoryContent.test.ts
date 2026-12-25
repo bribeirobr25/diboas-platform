@@ -11,6 +11,7 @@ import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { firstOfPeriod } from '@/lib/timelines/define';
 import { goldEvents, goldTimeline } from '../data';
 import timeline from '../timeline.json';
+import { ADVICE } from '../../timelines/__tests__/textRules';
 import { APPROVED, APPROVED_TEXTS } from './approved';
 
 const WEB = path.resolve(__dirname, '../../../..');
@@ -42,16 +43,6 @@ const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Object.values(value as object).flatMap(strings);
 const numbers = (text: string) =>
   (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(',', '.')).sort();
-/** Advice and price promises in the four languages. Denials ("did not guarantee", "no predictions") pass. */
-const ADVICE = new RegExp(
-  [
-    'safe (choice|investment|haven)|guaranteed (return|profit|gain|growth)|(price|value) will (rise|increase|grow|go up)|you should (buy|sell|invest)|buy(ing)? gold now|good time to (buy|invest)|risk-free',
-    'retornos? garantidos?|investimento seguro|porto seguro|(preço|valor) vai (subir|aumentar)|você deve(ria)? (comprar|vender|investir)|compre ouro|sem risco',
-    'rentabilidad garantizada|rendimientos? garantizados?|inversión segura|valor refugio|(precio|valor) (subirá|aumentará|va a subir)|deberías (comprar|vender|invertir)|compra oro|sin riesgo',
-    'garantierte[nrs]? (Rendite|Ertr|Gewinn)|sichere (Anlage|Investition|Wahl)|sicherer Hafen|(Preis|Wert) wird (steigen|zunehmen)|du solltest (kaufen|verkaufen|investieren)|kaufe? (jetzt )?Gold|risikofrei',
-  ].join('|'),
-  'i'
-);
 
 describe('gold timeline data', () => {
   it('should keep every story as approved', () => {

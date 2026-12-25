@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { ADVICE, HOUSE_STYLE } from './textRules';
 
 type Texts = Record<string, string>;
 const texts = (locale: string): { formats: Texts; ui: Texts } =>
@@ -43,7 +44,8 @@ describe.each(SUPPORTED_LOCALES)('shared timeline texts in %s', (locale) => {
   const { formats, ui } = texts(locale);
   const en = texts('en').ui;
 
-  it('should stay as approved', () => {
+  it('should stay as approved, with nothing beside the labels and the formats', () => {
+    expect(Object.keys(texts(locale))).toEqual(['formats', 'ui']);
     expect({ formats: hash(formats), ui: hash(ui) }).toEqual(APPROVED[locale]);
   });
 
@@ -52,7 +54,8 @@ describe.each(SUPPORTED_LOCALES)('shared timeline texts in %s', (locale) => {
     for (const [key, text] of Object.entries(ui)) {
       expect(text.trim(), key).not.toBe('');
       expect(placeholders(text), key).toEqual(placeholders(en[key]));
-      expect(text, key).not.toMatch(/[\u2013\u2014]|\d[\s\u00a0]+%/);
+      expect(text, key).not.toMatch(HOUSE_STYLE);
+      expect(text, key).not.toMatch(ADVICE);
     }
   });
 

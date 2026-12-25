@@ -1445,7 +1445,7 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   catalogue named like the definition's `namespace`; buttons and labels are shared (`story-timeline`). Element ids are the
   same on every timeline (`timeline-…`), story addresses are not touched. A new timeline needs: data, catalogue
   (registered in `@diboas/i18n`), its name in `TimelineNamespace`, a route that also loads `story-timeline` and `learn`
-  (only a browser test sees a forgotten one), a palette class of the same name in `StoryTimeline.module.css`, its row in `timelineContrast.test.ts` and in the catalogue
+  (only a browser test sees a forgotten one), a palette class of the same name in `StoryTimeline.module.css`, its row in `timelineContrast.test.ts` and `storyWays.test.tsx` and in the catalogue
   reachability families, and tests of its own texts and facts.
 
 - **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
