@@ -37,7 +37,14 @@ async function show(id: string, locale: string) {
     });
     await new Promise((done) => setTimeout(done, 20));
   };
-  return { host, box, remove, type, text: () => box.textContent ?? '' };
+  /** Leaving a field shows its message, which needs a text of its own. */
+  const leave = async () => {
+    box
+      .querySelectorAll('input')
+      .forEach((input) => input.dispatchEvent(new Event('focusout', { bubbles: true })));
+    await new Promise((done) => setTimeout(done, 20));
+  };
+  return { host, box, remove, type, leave, text: () => box.textContent ?? '' };
 }
 
 beforeAll(() => {
@@ -71,6 +78,7 @@ describe('the packed calculators', () => {
       const seen = new Set<string>();
       for (const values of STATES[id as keyof typeof STATES]) {
         await page.type(...values);
+        await page.leave();
         const text = page.text();
         seen.add(text);
         expect(text.length).toBeGreaterThan(150);

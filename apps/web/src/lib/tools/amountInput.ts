@@ -21,6 +21,6 @@ export function parseAmountInput(text: string, locale: SupportedLocale): number 
   if (next.length > 0 && !(FIRST_GROUP.test(first) && next.every((part) => NEXT_GROUP.test(part))))
     return null;
   const digits = [first, ...next].join('');
-  if (!/^\d{1,9}$/.test(digits)) return null;
+  if (!/^\d{1,15}$/.test(digits)) return null;
   return Number(`${digits}.${cents ?? '0'}`);
 }

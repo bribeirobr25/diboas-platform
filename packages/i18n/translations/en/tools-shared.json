@@ -63,6 +63,9 @@
     "optimisticTooltip": "Trailing 10-year multi-asset strategy envelope reflecting post-2014 market conditions.",
     "tooltipLabel": "More info"
   },
+  "inputs": {
+    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
+  },
   "labels": {
     "initialDeposit": "Initial deposit",
     "monthlyContribution": "Monthly contribution",
