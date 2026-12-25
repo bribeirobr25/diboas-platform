@@ -10,6 +10,8 @@ import { IntlProvider } from 'react-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
+import { FALLBACK_MARKET_DATA } from '@/lib/market-data/constants';
+import { formatPercent } from '@/lib/compound-interest';
 import { EmergencyFundCalculator } from '../EmergencyFundCalculator';
 
 let locale: SupportedLocale = 'en';
@@ -32,12 +34,21 @@ async function show(at: SupportedLocale, presentation?: 'standard' | 'contextual
       <EmergencyFundCalculator presentation={presentation} />
     </IntlProvider>
   );
-  const [expenses, savings] = screen.getAllByRole('textbox');
+  const [expenses, savings, months] = screen.getAllByRole('textbox') as HTMLInputElement[];
   const type = (spend: string, save: string) => {
     fireEvent.change(expenses, { target: { value: spend } });
     fireEvent.change(savings, { target: { value: save } });
   };
-  return { container, type, expenses, text: () => container.textContent ?? '' };
+  const output = () => container.querySelector('[class*="output"]');
+  return {
+    container,
+    type,
+    expenses,
+    savings,
+    months,
+    output,
+    text: () => container.textContent ?? '',
+  };
 }
 
 afterEach(cleanup);
@@ -72,18 +83,95 @@ describe('EmergencyFundCalculator: numbers in the page language', () => {
     expect(page.text()).not.toContain(`1 ${many}`);
   });
 
-  it('should say what is wrong and show no result for an unclear amount', async () => {
+  it.each(['expenses', 'savings'] as const)(
+    'should say what is wrong and show no result once an unclear amount is left (%s)',
+    async (field) => {
+      const page = await show('de');
+      page.type('2700', '270');
+      fireEvent.change(page[field], { target: { value: '2.70' } });
+      fireEvent.blur(page[field]);
+      expect(page[field].getAttribute('aria-invalid')).toBe('true');
+      expect(screen.getByRole('alert').textContent).toContain('1.500,50');
+      expect(page.text()).not.toContain('Ziel:');
+      fireEvent.change(page[field], { target: { value: '2.700' } });
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(page.output()!.className).not.toMatch(/waiting/i);
+    }
+  );
+
+  it('should not complain while a grouped amount is being typed, nor show a result for it', async () => {
     const page = await show('de');
-    page.type('2.70', '270');
-    expect(page.expenses.getAttribute('aria-invalid')).toBe('true');
-    expect(screen.getByRole('alert').textContent).toContain('1.500,50');
-    expect(page.text()).not.toContain('Ziel:');
+    page.type('2700', '270');
+    for (const [text, clear] of [
+      ['2', true],
+      ['2.', false],
+      ['2.7', false],
+      ['2.70', false],
+      ['2.700', true],
+    ] as const) {
+      fireEvent.change(page.savings, { target: { value: text } });
+      expect(screen.queryByRole('alert'), text).toBeNull();
+      // Hidden but in place: the page does not jump.
+      expect(/waiting/i.test(page.output()!.className), text).toBe(!clear);
+      expect(/≈/.test(page.text()), text).toBe(clear);
+    }
+  });
+
+  it.each([
+    ['en', null],
+    ['pt-BR', /≈ \$1\.\d{3} /],
+    ['es', /≈ \$\d\.?\d{3} /],
+    ['de', /≈ \$\d\.\d{3} /],
+  ] as const)('should write the dollar value the way %s does', async (at, badge) => {
+    const page = await show(at);
+    page.type('9000', '6000');
+    if (badge) expect(page.text()).toMatch(badge);
+    else expect(page.text()).not.toContain('≈');
   });
 
   it('should show the ceiling when a larger amount is typed', async () => {
     const page = await show('en');
     page.type('5,000,000', '270');
-    expect((page.expenses as HTMLInputElement).value).toBe('1000000');
+    expect(page.expenses.value).toBe('1000000');
+  });
+});
+
+describe('EmergencyFundCalculator: months of expenses', () => {
+  it('should keep what is typed and use only a number between the bounds', async () => {
+    const page = await show('en');
+    page.type('1000', '400');
+    const months = (value: string) => {
+      fireEvent.change(page.months, { target: { value } });
+      return page.months.value;
+    };
+    // Clearing the 6 to type a 3 used to give 1, then 13.
+    expect(months('')).toBe('');
+    expect(page.output()!.className).toMatch(/waiting/i);
+    expect(months('3')).toBe('3');
+    expect(page.output()!.className).not.toMatch(/waiting/i);
+    expect(page.text()).toContain('Target: $3,000');
+    expect(months('1')).toBe('1');
+    expect(months('12')).toBe('12');
+    expect(page.text()).toContain('Target: $12,000');
+  });
+
+  it.each([
+    ['99', '24'],
+    ['0', '1'],
+    ['', '6'],
+  ])('should settle on a possible number when the field is left (%j)', async (typed, settled) => {
+    const page = await show('en');
+    page.type('1000', '400');
+    fireEvent.change(page.months, { target: { value: typed } });
+    expect(page.output()!.className).toMatch(/waiting/i);
+    fireEvent.blur(page.months);
+    expect(page.months.value).toBe(settled);
+    expect(page.text()).toContain(`Target: $${settled},000`);
+    expect(page.output()!.className).not.toMatch(/waiting/i);
+  });
+
+  it('should not turn with the mouse wheel, as a number field does', async () => {
+    expect((await show('en')).months.type).toBe('text');
   });
 });
 
@@ -144,6 +232,63 @@ describe('EmergencyFundCalculator: contextual presentation', () => {
       expect(page.container.querySelectorAll('li')).toHaveLength(at === 'en' ? 2 : 3);
     }
   );
+
+  const cards = (root: HTMLElement) =>
+    [...root.querySelectorAll('[class*="contextualCard"]')].map((c) => c.textContent ?? '');
+
+  it.each(LOCALES)(
+    'should show the figures it calculates with, each in its place (%s)',
+    async (at) => {
+      const { rates, inflationRates, exchangeRates } = FALLBACK_MARKET_DATA;
+      const percent = (value: number) => formatPercent(value, at);
+      const page = await show(at, 'contextual');
+      page.type('1500', '400');
+      const [first, second] = cards(page.container);
+      const notes = [...page.container.querySelectorAll('li')].map((li) => li.textContent ?? '');
+      expect(first).toContain(` ${percent(7)} `);
+      expect(/US|dólar/.test(first)).toBe(at !== 'en');
+      expect(second).toContain(percent(rates.bankRates[at].savings));
+      expect(notes[0]).toContain(` ${percent(inflationRates.rates[at].average5y * 100)} `);
+      if (at !== 'en') {
+        const currency = at === 'pt-BR' ? 'BRL' : 'EUR';
+        const change = exchangeRates.rates[currency].annualDepreciation * 100;
+        expect(notes[1]).toContain(` ${percent(change)} `);
+      }
+    }
+  );
+
+  it('should say "more than 30 years" in the card it is true for, and only there', async () => {
+    const page = await show('pt-BR', 'contextual');
+    page.type('1500', '40');
+    let [first, second] = cards(page.container);
+    expect(first).toMatch(/1\d,\d anos/);
+    expect(first).not.toContain('mais de 30 anos');
+    expect(second).toMatch(/3\d,\d anos/);
+    expect(second).toContain('mais de 30 anos');
+    page.type('1500', '400');
+    [first, second] = cards(page.container);
+    expect(first + second).not.toContain('mais de 30 anos');
+  });
+
+  it('should change from months to years at twelve', async () => {
+    const page = await show('en');
+    const seen = new Set<string>();
+    for (let save = 700; save <= 1000; save += 5) {
+      page.type('1500', String(save));
+      for (const e of page.container.querySelectorAll('p[class*="resultValue"]'))
+        seen.add(e.textContent ?? '');
+    }
+    expect(seen).toContain('11 months');
+    expect(seen).toContain('1.0 years');
+    expect([...seen].join()).not.toMatch(/1[2-9] months/);
+  });
+
+  it('should show no result for expenses of nothing', async () => {
+    const page = await show('en', 'contextual');
+    page.type('', '400');
+    expect(cards(page.container)).toEqual([]);
+    expect(page.container.querySelectorAll('li')).toHaveLength(0);
+  });
 
   it('should give both results the same style', async () => {
     const page = await show('en', 'contextual');
