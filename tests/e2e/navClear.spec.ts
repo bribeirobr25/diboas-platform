@@ -24,6 +24,8 @@ const words = (page: Page) =>
       // Navigation and buttons are left out on purpose. The button that opens a calculator is a link with the same
       // words until the scripts run (docs #415): it counts as the button it becomes.
       if (el.closest('nav, button, a[href="#top"], a[class*="toggle"]')) continue;
+      // A story's ways back, and its one sentence on the numbers and arrows to click: useless on paper (docs #419).
+      if (el.closest('[class$="_back"], [class$="_backToText"], [class$="_sourcesNote"]')) continue;
       if (!el.checkVisibility({ visibilityProperty: true })) continue;
       const text = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue!.trim());
       if (!text.length) continue;
