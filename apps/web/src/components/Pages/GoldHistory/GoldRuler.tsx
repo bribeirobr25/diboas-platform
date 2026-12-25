@@ -66,6 +66,7 @@ export function GoldRuler({ stories, index, text, onMove }: GoldRulerProps) {
         >
           <i aria-hidden="true" />
           <span>{s.yearLabel}</span>
+          <small aria-hidden="true">{String(i + 1).padStart(2, '0')}</small>
         </button>
       ))}
     </div>

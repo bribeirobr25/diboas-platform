@@ -1425,12 +1425,25 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 - **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
   `components/Pages/BtcHistory`, navigation and search from `lib/btc-history`. They find the page through `#history`,
   `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay. The hook's
-  optional second argument is how this page scrolls back to its card; Bitcoin keeps the default.
+  optional second argument is how this page brings the current story back into view; Bitcoin keeps the default.
 - **Dialogs use the house `useFocusTrap`,** not Bitcoin's native `<dialog>` (that is a page-only exception). They are
   rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes. The rest of the page is `inert`
   meanwhile (Safari's Tab skips buttons, so the trap alone let focus out), and the backdrop's grid row is bounded, or the
   dialog grows to its content and nothing scrolls on a phone.
-- **Colours are tokens** (`--gold-history-*`), not literals. The card's ground is the drawings' own background colour.
+- **The stage (`GoldStage.tsx`, 2026-12-25) looks like Bitcoin's and is built differently,** because Bitcoin's moves the
+  page under a swiping thumb and lets a half-visible neighbour push the whole stage aside. Here the current picture and at most two
+  on each side stand in one grid cell, moved by `transform`; the stage is `overflow: clip`, so nothing can scroll it. A
+  neighbour keeps 4 px or more from the current picture at every width. A step first gives the new button the focus with
+  `preventScroll` and then changes the story: the other way round the focused button leaves the page and the browser
+  scrolls. Neighbours are out of the Tab order and have no words; the ruler names all 22 stories. The large year stands
+  only where the year is exact (`approximate` in the data).
+- **Closing a story uses `useFocusTrap`'s `keepScroll`:** the button is taller than a phone's free height, and a plain
+  `focus()` moved the page by 162 px. It showed only when the focus had really moved into the dialog, so a test that
+  closes at once passes by luck.
+- **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
+  the full name. `useEdgeFade.ts` marks the side on which the period bar hides more.
+- **Colours are tokens** (`--gold-history-*`), not literals. The section's ground is the drawings' own background colour;
+  in forced colours the large year is left out, or it would show through the drawing.
 - **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
   sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
   scene is ever generated. A changed picture gets a new file name (`/assets/` is cached for a year) and a new checksum in `timeline.json`.

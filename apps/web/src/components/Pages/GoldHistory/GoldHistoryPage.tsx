@@ -23,19 +23,22 @@ import { currentStoryButton, HISTORY_ID } from '../BtcHistory/dom';
 import { useStoryTitle } from '../BtcHistory/useStoryTitle';
 import { useTimelineHistory } from '../BtcHistory/useTimelineHistory';
 import { GoldArchiveDialog, NO_FILTERS, type GoldFilters } from './GoldArchiveDialog';
-import { GoldPicture } from './GoldPicture';
 import { GoldRuler } from './GoldRuler';
+import { GoldStage } from './GoldStage';
 import { GoldStoryDialog } from './GoldStoryDialog';
+import { useEdgeFade } from './useEdgeFade';
 import { useGoldText } from './useGoldText';
 import styles from './GoldHistory.module.css';
 
-/** Bring the current story back into view, unless its button already is, or the reader has just arrived at the top. */
+const CAPTION_ID = 'gold-caption';
+
+/** Bring the current story back into view, unless "Read the story" already is, or the reader has just arrived at the top. */
 function showCurrentStory() {
-  const button = currentStoryButton();
+  const label = currentStoryButton()?.querySelector('[data-read]');
   const card = document.getElementById('gold-current');
-  if (!button || !card || (window.scrollY === 0 && !location.hash)) return;
+  if (!label || !card || (window.scrollY === 0 && !location.hash)) return;
   const header = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
-  const { top, bottom } = button.getBoundingClientRect();
+  const { top, bottom } = label.getBoundingClientRect();
   if (top >= header && bottom <= window.innerHeight) return;
   card.scrollIntoView({ behavior: 'instant' });
 }
@@ -76,6 +79,17 @@ export function GoldHistoryPage() {
   const story = stories[index];
   useStoryTitle(overlay === 'story' ? story.title : null);
 
+  // The chosen period stays in sight inside its bar (the page itself never moves).
+  const bar = useRef<HTMLElement>(null);
+  useEdgeFade(bar);
+  useEffect(() => {
+    const el = bar.current;
+    const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (el && active)
+      el.scrollLeft =
+        active.offsetLeft - el.offsetLeft - el.clientWidth / 2 + active.clientWidth / 2;
+  }, [story.period]);
+
   /** Safari does not focus a clicked button; without focus the shared hook takes the reader to the card's top. */
   function moveFrom(control: HTMLButtonElement, to: number, source: MoveSource) {
     control.focus({ preventScroll: true });
@@ -91,108 +105,107 @@ export function GoldHistoryPage() {
     });
   }
 
+  const counter = t('gold-history.ui.counter', { current: index + 1, total: stories.length });
   return (
     <div className={styles.root}>
-      <section id={HISTORY_ID} className={styles.page} aria-labelledby="gold-title">
-        <header className={styles.header}>
-          <div>
-            <LocaleLink href={ROUTES.LEARN} className={styles.back} prefetch={false}>
-              <LucideIcon icon={ArrowLeft} size="xs" />
-              {t('learn.redesign.reading.backToLearn')}
-            </LocaleLink>
-            <h1 id="gold-title">{t('gold-history.page.title')}</h1>
-            <p>{t('gold-history.page.intro')}</p>
-          </div>
+      <header className={styles.intro}>
+        <LocaleLink href={ROUTES.LEARN} className={styles.back} prefetch={false}>
+          <LucideIcon icon={ArrowLeft} size="xs" />
+          {t('learn.redesign.reading.backToLearn')}
+        </LocaleLink>
+        <h1 id="gold-title">{t('gold-history.page.title')}</h1>
+        <p>{t('gold-history.page.intro')}</p>
+      </header>
+      <section id={HISTORY_ID} className={styles.cinema} aria-labelledby="gold-title">
+        <div className={styles.toolbar}>
+          <nav ref={bar} className={styles.periodBar} aria-label={t('gold-history.ui.periods')}>
+            {goldPeriods.map((p) => (
+              <button
+                key={p}
+                type="button"
+                aria-current={story.period === p ? 'true' : undefined}
+                aria-label={`${t(`gold-history.periodsShort.${p}`)}: ${t(`gold-history.periods.${p}`)}`}
+                onClick={(ev) => moveFrom(ev.currentTarget, firstOfPeriod(p), 'jump')}
+              >
+                {t(`gold-history.periodsShort.${p}`)}
+              </button>
+            ))}
+          </nav>
           <button
             ref={archiveButton}
             type="button"
-            className={styles.explore}
+            className={styles.exploreBar}
             aria-haspopup="dialog"
             onClick={() => openOverlay('archive')}
           >
             <LucideIcon icon={BookOpen} size="sm" />
             {t('gold-history.ui.explore')}
           </button>
-        </header>
-
-        <nav className={styles.periods} aria-label={t('gold-history.ui.periods')}>
-          {goldPeriods.map((p) => (
-            <button
-              key={p}
-              type="button"
-              aria-current={story.period === p ? 'true' : undefined}
-              onClick={(ev) => moveFrom(ev.currentTarget, firstOfPeriod(p), 'jump')}
-            >
-              {t(`gold-history.periods.${p}`)}
-            </button>
-          ))}
-        </nav>
-
-        <div className={styles.card}>
-          <div
-            id="gold-current"
-            className={styles.current}
-            role="tabpanel"
-            aria-labelledby="gold-current-title"
-          >
-            <div className={styles.cardText}>
-              <p className={styles.meta}>{story.dateLabel}</p>
-              <p className={styles.place}>
-                {story.place} · {story.status}
-              </p>
-              <h2 id="gold-current-title">{story.title}</h2>
-              <p className={styles.lead}>{story.lead}</p>
-              <button
-                type="button"
-                className={`cinema-object is-current ${styles.read}`}
-                aria-haspopup="dialog"
-                aria-label={t('gold-history.ui.readName', { title: story.title })}
-                onClick={() => openOverlay('story')}
-              >
-                {t('gold-history.ui.read')}
-              </button>
-            </div>
-            <figure className={styles.figure}>
-              <div className={styles.frame}>
-                <GoldPicture story={story} sizes="(min-width: 1024px) 560px, 100vw" eager />
-              </div>
-              <figcaption>{story.caption ?? t('gold-history.ui.illustration')}</figcaption>
-            </figure>
-          </div>
-
-          <div className={`cinema-navigation ${styles.steps}`}>
-            <button
-              type="button"
-              disabled={index === 0}
-              onClick={(ev) => moveFrom(ev.currentTarget, index - 1, 'step')}
-            >
-              <LucideIcon icon={ArrowLeft} size="md" />
-              <span>{t('gold-history.ui.previous')}</span>
-            </button>
-            <p aria-live="polite">
-              {t('gold-history.ui.counter', { current: index + 1, total: stories.length })}
-            </p>
-            <button
-              type="button"
-              disabled={index === stories.length - 1}
-              onClick={(ev) => moveFrom(ev.currentTarget, index + 1, 'step')}
-            >
-              <span>{t('gold-history.ui.next')}</span>
-              <LucideIcon icon={ArrowRight} size="md" />
-            </button>
-          </div>
         </div>
-        {index === stories.length - 1 ? (
-          <p className={styles.end}>{t('gold-history.ui.end')}</p>
-        ) : null}
 
-        <GoldRuler stories={stories} index={index} text={text} onMove={move} />
+        <div
+          id="gold-current"
+          className={styles.current}
+          role="tabpanel"
+          aria-labelledby="gold-current-title"
+        >
+          <div className={styles.heading}>
+            <p className={styles.date}>{story.dateLabel}</p>
+            <p className={styles.where}>
+              {story.place} · {story.status}
+            </p>
+            <h2 id="gold-current-title">{story.title}</h2>
+            <p className={styles.headingLead}>{story.lead}</p>
+          </div>
+          <GoldStage
+            stories={stories}
+            index={index}
+            text={text}
+            captionId={CAPTION_ID}
+            onStep={(to) => move(to, 'step')}
+            onOpen={() => openOverlay('story')}
+          />
+          <p id={CAPTION_ID} className={styles.stageCaption}>
+            {story.caption ?? t('gold-history.ui.illustration')}
+          </p>
+        </div>
 
-        <p className={styles.note}>
-          {t('gold-history.ui.disclaimer')}{' '}
-          {t('gold-history.ui.reviewed', { date: text.formatDate(goldReviewedAt) })}
+        <div className={`cinema-navigation ${styles.pager}`}>
+          <button
+            type="button"
+            aria-label={t('gold-history.ui.previous')}
+            disabled={index === 0}
+            onClick={(ev) => moveFrom(ev.currentTarget, index - 1, 'step')}
+          >
+            <LucideIcon icon={ArrowLeft} size="md" />
+          </button>
+          <div>
+            <small>{counter}</small>
+            <p>
+              {index < stories.length - 1
+                ? `${t('gold-history.ui.next')}: ${stories[index + 1].title}`
+                : t('gold-history.ui.end')}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label={t('gold-history.ui.next')}
+            disabled={index === stories.length - 1}
+            onClick={(ev) => moveFrom(ev.currentTarget, index + 1, 'step')}
+          >
+            <LucideIcon icon={ArrowRight} size="md" />
+          </button>
+        </div>
+        {/* What a step says aloud is the story now shown, not the next one's name beside the counter. */}
+        <p className="sr-only" aria-live="polite">
+          {counter}: {story.title}
         </p>
+        <GoldRuler stories={stories} index={index} text={text} onMove={move} />
       </section>
+      <p className={styles.footNote}>
+        {t('gold-history.ui.disclaimer')}{' '}
+        {t('gold-history.ui.reviewed', { date: text.formatDate(goldReviewedAt) })}
+      </p>
 
       {overlay === 'story' ? (
         <GoldStoryDialog

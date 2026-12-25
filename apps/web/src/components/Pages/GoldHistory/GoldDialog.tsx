@@ -19,6 +19,8 @@ interface GoldDialogProps {
   /** The scrolling element, for owners that keep or reset its position. */
   scrollRef: RefObject<HTMLDivElement>;
   returnFocusTo: () => HTMLElement | null;
+  /** Room for a picture beside the text. */
+  wide?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
@@ -29,6 +31,7 @@ export function GoldDialog({
   bar,
   scrollRef,
   returnFocusTo,
+  wide = false,
   onClose,
   children,
 }: GoldDialogProps) {
@@ -48,7 +51,12 @@ export function GoldDialog({
         el.inert = false;
       });
   }, []);
-  useFocusTrap(box as RefObject<HTMLElement>, true, { onEscape: onClose, returnFocusTo });
+  // `keepScroll`: the current picture's button is taller than a phone's free height, and a plain focus moved the page.
+  useFocusTrap(box as RefObject<HTMLElement>, true, {
+    onEscape: onClose,
+    returnFocusTo,
+    keepScroll: true,
+  });
   useEffect(() => {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -71,7 +79,7 @@ export function GoldDialog({
     >
       <div
         ref={box}
-        className={styles.dialog}
+        className={`${styles.dialog} ${wide ? styles.dialogWide : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

@@ -54,6 +54,7 @@ const renderPage = (locale = 'en') =>
     </IntlProvider>
   );
 const read = () => document.querySelector<HTMLElement>('.cinema-object.is-current') as HTMLElement;
+const stage = () => [...document.querySelectorAll<HTMLElement>('#gold-stage .cinema-object')];
 const title = (id: string) => en[`gold-history.stories.${id}.title`];
 
 beforeEach(() => {
@@ -94,8 +95,8 @@ describe('GoldHistoryPage', () => {
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`gold-history.stories.${e.id}.imageAlt`]
         );
-        // The card behind the dialog carries the same label or caption.
-        expect(document.querySelector('#gold-current figcaption')?.textContent).toBe(
+        // The stage behind the dialog carries the same label or caption.
+        expect(document.querySelector('#gold-caption')?.textContent).toBe(
           e.image.kind === 'drawing' ? drawn : m[`gold-history.stories.${e.id}.caption`]
         );
         cleanup();
@@ -129,7 +130,9 @@ describe('GoldHistoryPage', () => {
 
   it('should jump to the first story of a period and move by keyboard on the ruler', () => {
     renderPage();
-    fireEvent.click(screen.getByRole('button', { name: en['gold-history.periods.monetary'] }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Agreements: International monetary arrangements' })
+    );
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(title('uk-leaves-gold'));
     const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as Element;
     fireEvent.keyDown(tab(), { key: 'End' });
@@ -198,7 +201,7 @@ describe('GoldHistoryPage', () => {
 
   it('should count the stories from one', () => {
     renderPage();
-    const counter = () => document.querySelector('.cinema-navigation p')?.textContent;
+    const counter = () => document.querySelector('.cinema-navigation small')?.textContent;
     expect(counter()).toBe('Story 1 of 22');
     fireEvent.click(document.querySelectorAll('.cinema-navigation button')[1]);
     expect(counter()).toBe('Story 2 of 22');
@@ -406,7 +409,7 @@ describe('GoldHistoryPage', () => {
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
     vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('/broken.avif');
     renderPage();
-    expect(screen.getByTestId('gold-picture-missing')).toBeTruthy();
+    expect(within(read()).getByTestId('gold-picture-missing')).toBeTruthy();
   });
 
   it('should keep a picture that has not chosen its file yet', () => {
@@ -436,12 +439,247 @@ describe('GoldHistoryPage', () => {
 
   it('should show the description in place of a picture that cannot be loaded', () => {
     renderPage();
-    fireEvent.error(screen.getByRole('img'));
-    expect(screen.getByTestId('gold-picture-missing').textContent).toBe(
-      en[`gold-history.stories.${goldEvents[0].id}.imageAlt`]
-    );
+    const words = en[`gold-history.stories.${goldEvents[0].id}.imageAlt`];
+    fireEvent.error(within(read()).getByRole('img'));
+    expect(within(read()).getByTestId('gold-picture-missing').textContent).toBe(words);
     const next = document.querySelectorAll('.cinema-navigation button')[1];
     fireEvent.click(next);
-    expect(screen.queryByTestId('gold-picture-missing')).toBeNull();
+    expect(within(read()).queryByTestId('gold-picture-missing')).toBeNull();
+    // As a neighbour it keeps quiet, and says its words again when it is the current story.
+    expect(screen.queryByText(words)).toBeNull();
+    fireEvent.click(document.querySelectorAll('.cinema-navigation button')[0]);
+    expect(within(read()).getByText(words)).toBeTruthy();
+  });
+
+  it.each([
+    [
+      'en',
+      [
+        'Ancient: Ancient objects',
+        'Colonies: Trade and colonial mining',
+        'Mining: Mining and monetary links',
+        'Agreements: International monetary arrangements',
+        'Markets: Modern markets',
+        'Recent: Recent developments',
+      ],
+    ],
+    [
+      'pt-BR',
+      [
+        'Antiguidade: Objetos antigos',
+        'Colônias: Comércio e mineração colonial',
+        'Mineração: Mineração e vínculos monetários',
+        'Acordos: Acordos monetários internacionais',
+        'Mercados: Mercados modernos',
+        'Recentes: Acontecimentos recentes',
+      ],
+    ],
+    [
+      'es',
+      [
+        'Antigüedad: Objetos antiguos',
+        'Colonias: Comercio y minería colonial',
+        'Minería: Minería y vínculos monetarios',
+        'Acuerdos: Acuerdos monetarios internacionales',
+        'Mercados: Mercados modernos',
+        'Recientes: Acontecimientos recientes',
+      ],
+    ],
+    [
+      'de',
+      [
+        'Antike: Antike Objekte',
+        'Kolonien: Handel und kolonialer Bergbau',
+        'Bergbau: Bergbau und Währungsbindung',
+        'Abkommen: Internationale Währungsvereinbarungen',
+        'Märkte: Moderne Märkte',
+        'Jüngst: Jüngere Entwicklungen',
+      ],
+    ],
+  ])('should name the six periods briefly, with their full name spoken, in %s', (l, names) => {
+    renderPage(l);
+    const nav = screen.getByRole('navigation', { name: messages(l)['gold-history.ui.periods'] });
+    const buttons = within(nav).getAllByRole('button');
+    expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(names);
+    expect(buttons.map((b) => b.textContent)).toEqual(names.map((n) => n.split(':')[0]));
+    const first = [
+      'egypt-gold-jewellery',
+      'mali-gold-trade',
+      'british-convertibility-1821',
+      'uk-leaves-gold',
+      'central-bank-gold-agreement',
+      'zimbabwe-zig',
+    ];
+    buttons.forEach((b, i) => {
+      fireEvent.click(b);
+      expect(b.getAttribute('aria-current')).toBe('true');
+      expect(read().getAttribute('data-story')).toBe(first[i]);
+    });
+  });
+
+  it('should keep to the order: way back, heading, introduction, periods, story, picture, caption, steps', () => {
+    renderPage();
+    const parts = [
+      screen.getByRole('link', { name: 'Back to Learn' }),
+      screen.getByRole('heading', { level: 1 }),
+      screen.getByText(en['gold-history.page.intro']),
+      screen.getByRole('navigation', { name: en['gold-history.ui.periods'] }),
+      screen.getByRole('heading', { level: 2 }),
+      read(),
+      document.getElementById('gold-caption') as HTMLElement,
+      document.querySelector('.cinema-navigation') as HTMLElement,
+      screen.getByRole('tablist'),
+    ];
+    parts.slice(1).forEach((el, i) => {
+      expect(
+        parts[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
+        `part ${i + 2}`
+      ).toBeTruthy();
+    });
+  });
+
+  it('should begin an open story with its place, title and lead, then the picture', async () => {
+    open('#story-bretton-woods');
+    renderPage();
+    const dialog = await screen.findByRole('dialog');
+    const m = (f: string) => en[`gold-history.stories.bretton-woods.${f}`];
+    const said = dialog.textContent ?? '';
+    const at = [
+      m('place'),
+      m('title'),
+      m('lead'),
+      m('caption'),
+      m('whatHappened'),
+      'International monetary arrangements',
+      'The collection was reviewed on',
+    ].map((words) => said.indexOf(words));
+    expect(at.every((i) => i >= 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  it('should show the current picture and at most two on each side, only the current one in the Tab order', () => {
+    renderPage();
+    for (const [id, shown] of [
+      ['egypt-gold-jewellery', 3],
+      ['lydia-gold-coin', 4],
+      ['bretton-woods', 5],
+      ['gold-reserves-report-2026', 3],
+    ] as const) {
+      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      expect(stage(), id).toHaveLength(shown);
+      expect(stage().filter((b) => b.tabIndex === 0)).toEqual([read()]);
+      expect(read().getAttribute('data-story')).toBe(id);
+    }
+  });
+
+  it('should move to a neighbour that is pressed, and take the focus along', () => {
+    renderPage();
+    const coin = stage()[1];
+    fireEvent.click(coin);
+    expect(read()).toBe(coin);
+    expect(document.activeElement).toBe(coin);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('should move one story with a drag, take the focus along, and open nothing', () => {
+    renderPage();
+    Element.prototype.setPointerCapture = vi.fn();
+    const drag = (dx: number) => {
+      const from = read();
+      from.focus();
+      const at = (clientX: number, buttons = 1) => ({
+        clientX,
+        clientY: 10,
+        buttons,
+        pointerId: 1,
+      });
+      fireEvent.pointerDown(from, at(200));
+      fireEvent.pointerMove(from, at(200 + dx));
+      fireEvent.pointerUp(from, at(200 + dx, 0));
+      fireEvent.click(from, { detail: 1 });
+    };
+    const shown = () => read().getAttribute('data-story');
+    drag(120); // before the first
+    expect(shown()).toBe('egypt-gold-jewellery');
+    drag(-120);
+    expect(shown()).toBe('lydia-gold-coin');
+    // Enter now opens the story that is shown, not the one the drag began on.
+    expect(document.activeElement).toBe(read());
+    drag(-40); // too short
+    expect(shown()).toBe('lydia-gold-coin');
+    fireEvent.keyDown(document.querySelector('[role="tab"][aria-selected="true"]') as Element, {
+      key: 'End',
+    });
+    drag(-120); // after the last
+    expect(shown()).toBe('gold-reserves-report-2026');
+    drag(120);
+    expect(shown()).toBe('gold-in-things-2026');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it("should give the current button its picture's words and caption", () => {
+    renderPage();
+    for (const id of ['egypt-gold-jewellery', 'mali-gold-trade']) {
+      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      const ids = read().getAttribute('aria-describedby')?.split(' ') ?? [];
+      expect(ids).toHaveLength(2);
+      const [art, caption] = ids.map((i) => document.getElementById(i) as HTMLElement);
+      expect(read().contains(art)).toBe(true);
+      expect(art.querySelector('img')?.alt).toBe(en[`gold-history.stories.${id}.imageAlt`]);
+      expect(caption.textContent).toBe(
+        id === 'mali-gold-trade'
+          ? en['gold-history.ui.illustration']
+          : en[`gold-history.stories.${id}.caption`]
+      );
+      // The neighbours are not announced: the ruler names every story.
+      expect(document.querySelectorAll('#gold-stage [aria-describedby]')).toHaveLength(1);
+      expect(screen.getAllByRole('img')).toHaveLength(1);
+    }
+  });
+
+  it('should say aloud the story now shown, not the next one', () => {
+    renderPage();
+    const said = () =>
+      [...document.querySelectorAll('[aria-live]')].map((el) => el.textContent).join('|');
+    expect(said()).toBe(`Story 1 of 22: ${title('egypt-gold-jewellery')}`);
+    fireEvent.click(document.querySelectorAll('.cinema-navigation button')[1]);
+    expect(said()).toBe(`Story 2 of 22: ${title('lydia-gold-coin')}`);
+  });
+
+  it('should show large figures only for an exact year', () => {
+    renderPage();
+    const large = () => document.querySelector('#gold-stage > [aria-hidden="true"]')?.textContent;
+    for (const [id, year] of [
+      ['egypt-gold-jewellery', undefined],
+      ['lydia-gold-coin', undefined],
+      ['brazil-minas-gold', undefined],
+      ['mali-gold-trade', '1324'],
+      ['gold-window-1971', '1971'],
+    ]) {
+      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      expect(large(), id).toBe(year);
+    }
+  });
+
+  it('should fade the edges of the period bar that hide names, and stop listening afterwards', () => {
+    const wide = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300);
+    renderPage();
+    const bar = screen.getByRole('navigation', { name: en['gold-history.ui.periods'] });
+    const at = (left: number) => {
+      bar.scrollLeft = left;
+      fireEvent.scroll(bar);
+      return bar.dataset.fade;
+    };
+    expect([at(0), at(100), at(200)]).toEqual(['end', 'both', 'start']);
+    wide.mockReturnValue(300);
+    fireEvent(window, new Event('resize'));
+    bar.scrollLeft = 0;
+    fireEvent(window, new Event('resize'));
+    expect(bar.dataset.fade).toBe('none');
+    cleanup();
+    wide.mockReturnValue(500);
+    fireEvent(window, new Event('resize'));
+    expect(bar.dataset.fade).toBe('none');
   });
 });

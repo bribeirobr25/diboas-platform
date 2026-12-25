@@ -32,11 +32,10 @@ describe('gold history colours', () => {
     ['accent-action-text', 'surface-paper', 4.5],
     ['text-on-ink', 'gold-history-forest', 4.5],
     ['text-on-ink', 'gold-history-ground', 4.5],
-    ['gold-history-accent', 'gold-history-forest', 4.5],
+    ['gold-history-accent', 'gold-history-ground', 4.5],
     ['editorial-muted', 'surface-paper', 3],
     ['gold-history-forest', 'surface-paper', 3],
-    ['gold-history-line', 'surface-paper', 3],
-    ['gold-history-line', 'gold-history-forest', 3],
+    ['gold-history-line', 'gold-history-ground', 3],
   ])('should give %s on %s at least %s:1', (front, back, least) => {
     expect(colour(front)).toMatch(/^#[0-9a-f]{6}$/i);
     expect(ratio(front, back)).toBeGreaterThanOrEqual(least);
@@ -49,7 +48,9 @@ describe('gold history colours', () => {
   it('should take every colour from a token', () => {
     const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
+    // The place of a picture on the stage is a number of its own, set in GoldStage.tsx.
+    const own = ['offset', 'distance'];
     for (const [, name] of rules.matchAll(/var\(--([\w-]+)/g))
-      expect(tokens, name).toMatch(new RegExp(`--${name}:`));
+      if (!own.includes(name)) expect(tokens, name).toMatch(new RegExp(`--${name}:`));
   });
 });
