@@ -15,7 +15,8 @@ import { PersonalInputs, usePersonalMonth } from './MoneyJobsFields';
 import { PersonalSplit } from './MoneyJobsSplit';
 import styles from './MoneyJobsCalculator.module.css';
 
-export function MoneyJobsContextual() {
+/** `isShort` is the Practice app's form beside a 10% rule: other shares of an income would read as advice there. */
+export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) {
   const intl = useTranslation();
   const { locale } = useLocale();
   const localeKey = (locale ?? 'en') as SupportedLocale;
@@ -55,9 +56,11 @@ export function MoneyJobsContextual() {
                   )}
                 </p>
                 {/* Savings change the reserve and not the headline: heard too. */}
-                <p className="sr-only">
-                  {`${t('jobs.emergencyFund.label')}: ${fmt(split.emergencyFundContribution)}`}
-                </p>
+                {isShort && Math.round(split.emergencyFundContribution) === 0 ? null : (
+                  <p className="sr-only">
+                    {`${t('jobs.emergencyFund.label')}: ${fmt(split.emergencyFundContribution)}`}
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -75,6 +78,7 @@ export function MoneyJobsContextual() {
               }}
               idealLabel={t('contextual.modelled')}
               maximumLabel={t('contextual.maximum')}
+              isShort={isShort}
             />
           )}
           <p className={styles.freeDisclaimer}>{t('disclaimer')}</p>

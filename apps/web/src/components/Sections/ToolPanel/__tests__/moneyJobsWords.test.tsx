@@ -23,6 +23,7 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 
 import { analyticsService } from '@/lib/analytics';
 import { MoneyJobsCalculator } from '@/components/Sections/MoneyJobsCalculator';
+import { MoneyJobsContextual } from '@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import { ToolPanel } from '..';
@@ -228,5 +229,41 @@ describe.each(SUPPORTED_LOCALES)('the panel and the tool page in %s', (l) => {
     expect(essentials.value).toBe('300');
     type(income, '2000');
     expect(essentials.value).toBe('300');
+  });
+});
+
+/** The Practice app draws the same component with `isShort`; the talks never do (docs #415, plan P33). */
+describe.each(SUPPORTED_LOCALES)('the bar and the full fund in %s', (l) => {
+  const [modelled, maximum, why] = SAYS[l].slice(6, 9);
+  const fund = SAYS[l][2].split(':')[0];
+
+  it('should stay in the talks, also when the fund is full', async () => {
+    const region = await openPanel('money-jobs', l);
+    type(amounts(region)[2], '900000');
+    const text = plain(results(region).textContent);
+    for (const label of [modelled, maximum])
+      expect(text).toContain(label.replace(/[\d.,€$R ]+$/, ''));
+    expect(text).toContain(why);
+    expect(region.querySelectorAll('[class*="jobCard"]')).toHaveLength(3);
+  });
+
+  it('should be gone with the setting, and the card that would say 0', () => {
+    where.locale = l;
+    const { container } = withTexts(l, texts[`money-jobs ${l}`], <MoneyJobsContextual isShort />);
+    const seen = () => plain(results(container).textContent);
+    for (const part of [...SAYS[l].slice(0, 6), SAYS[l][9]]) expect(seen()).toContain(part);
+    for (const part of [modelled, maximum, why]) expect(seen()).not.toContain(part);
+    type(amounts(container)[2], '900000');
+    expect(container.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
+    expect(seen()).not.toContain(fund);
+  });
+
+  it('should have no card for a part that is rounded to 0', () => {
+    where.locale = l;
+    const { container } = withTexts(l, texts[`money-jobs ${l}`], <MoneyJobsContextual isShort />);
+    type(amounts(container)[0], '10');
+    type(amounts(container)[1], '9');
+    expect(container.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
+    expect(plain(results(container).textContent)).not.toContain(fund);
   });
 });
