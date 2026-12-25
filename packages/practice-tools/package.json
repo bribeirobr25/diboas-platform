@@ -16,7 +16,7 @@
     "@diboas/ui": "workspace:*",
     "@types/react": "^18.2.21",
     "@types/react-dom": "^18.2.7",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-intl": "^6.4.7",
