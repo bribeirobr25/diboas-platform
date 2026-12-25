@@ -73,6 +73,11 @@
     "title": "Oro: la historia de un metal que valoramos",
     "body": "De una joya al dinero, las reservas y los mercados: 22 historias breves sobre el oro, con fuentes. Sin previsiones de precios ni recomendaciones de inversión."
   },
+  "paymentHistory": {
+    "kicker": "Línea temporal interactiva",
+    "title": "Cómo el dinero empezó a llegar en segundos",
+    "body": "Nueve historias breves con fuentes: del dinero por móvil a SPEI, UPI, Pix y FedNow. Y por qué el dinero puede llegar antes de que los bancos salden cuentas."
+  },
   "redesign": {
     "conversations": {
       "growth": {

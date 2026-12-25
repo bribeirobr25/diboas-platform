@@ -106,6 +106,8 @@ apps/web/src/app/
         gold-history/      # "Gold: the story of a metal people value" — 22 stories on the shared
                            #   components/Pages/StoryTimeline; data in lib/gold-history, texts in the
                            #   `gold-history` namespace, buttons and labels in `story-timeline`
+        payment-history/   # "How money began to arrive in seconds" — nine stories of instant payments on the same
+                           #   StoryTimeline; data in lib/payment-history, texts in `payment-history`
         monetary-reforms/  # "When countries change their money" — the first Learn story on the shared article page
                            #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
         franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page
@@ -331,7 +333,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **45 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history`, and `story-timeline` (the buttons and labels every story timeline shares).
+- **46 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 

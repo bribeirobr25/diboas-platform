@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Geschichten über Geld: wahre Ereignisse und ihre Folgen",
-      "description": "Wahre Geschichten über Gold, Bitcoin, Währungsreformen, Hyperinflation und Zinsen, mit Quellen, dazu erfundene Beispiele und ausgedachte Szenarien zum Dollar."
+      "description": "Wahre Geschichten über Gold, Bitcoin, Zahlungen, Währungsreformen, Hyperinflation und Zinsen, mit Quellen, dazu Beispiele und ausgedachte Dollar-Szenarien."
     }
   },
   "search": {
@@ -111,7 +111,8 @@
       "monetary-reforms": "Inflation Preise Teuerung Währung Währungsreform",
       "gold-history": "Inflation Preise Teuerung",
       "bitcoin-history": "Krypto Kryptowährung Kryptowährungen",
-      "dollar-role-scenarios": "Leitwährung Weltwährung Reservewährung Währung Währungen Wechselkurs Wechselkurse Dollarkurs US-Dollar BRICS Szenarien Zukunft Handel Ende Absturz Fall digital digitaler Entdollarisierung IWF Fed Zentralbank Zentralbanken"
+      "dollar-role-scenarios": "Leitwährung Weltwährung Reservewährung Währung Währungen Wechselkurs Wechselkurse Dollarkurs US-Dollar BRICS Szenarien Zukunft Handel Ende Absturz Fall digital digitaler Entdollarisierung IWF Fed Zentralbank Zentralbanken",
+      "payment-history": "Echtzeitzahlung Instant-Überweisung schnell überweisen mobiles Geld Geld senden Ausland QR-Code M-PESA mpesa Echtzeitüberweisung Sofortüberweisung"
     }
   },
   "kindWords": {

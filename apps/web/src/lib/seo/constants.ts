@@ -186,7 +186,7 @@ export const PAGE_SEO_CONFIG = {
   'learn/stories': {
     title: 'Money stories: real events and what they changed',
     description:
-      'Real stories about gold, Bitcoin, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined scenarios for the dollar.',
+      'Real stories about gold, Bitcoin, payments, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined dollar scenarios.',
     keywords: ['money stories', 'history of money', 'inflation stories', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
@@ -198,12 +198,20 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['bitcoin history', 'bitcoin timeline', 'history of bitcoin', 'learn bitcoin'],
   },
   // Gold history (docs #392). English fallback only: the localized texts are the gold-history catalogue's page.*
-  // (goldHistorySeo.test.ts keeps these literals equal to them).
+  // (timelineSeo.test.ts keeps these literals equal to them).
   'learn/gold-history': {
     title: "Gold history: from an ancient necklace to today's markets",
     description:
       'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
     keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
+  },
+  // Payment history (docs #421). English fallback only: the localized texts are the payment-history catalogue's page.*
+  // (timelineSeo.test.ts keeps these literals equal to them).
+  'learn/payment-history': {
+    title: 'Instant payments: a global history',
+    description:
+      'Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up.',
+    keywords: ['instant payments', 'history of payments', 'fast payment systems', 'Pix UPI FedNow'],
   },
   // Learn stories (docs #387). English fallback only: the localized texts are the stories catalogue's
   // (storyRegistration.test.ts keeps these literals equal to them).

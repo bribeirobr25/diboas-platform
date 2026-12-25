@@ -31,6 +31,8 @@ export const SUPPORTED_NAMESPACES = [
   'faq',
   // /learn/gold-history (docs #392): glossary and the 22 stories
   'gold-history',
+  // /learn/payment-history (docs #421): glossary and the nine stories
+  'payment-history',
   // Interface texts every story timeline shares (docs #421)
   'story-timeline',
   // The Learn stories in one catalogue (docs #387): read on the server, one entry per story

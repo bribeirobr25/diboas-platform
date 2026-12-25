@@ -52,6 +52,18 @@ describe('the list', () => {
     expect(new Set(entries.map((e) => e.title)).size).toBe(entries.length);
   });
 
+  it('should call three stories timelines, on their cards and when they are featured', async () => {
+    const timelines = ['bitcoin-history', 'gold-history', 'payment-history'];
+    const marked = load.en.entries.filter((e) => e.timeline).map((e) => e.id);
+    expect(marked).toEqual(timelines);
+    for (const { from } of FEATURED) {
+      const { featured } = await loadLibrary('en', new Date(from));
+      expect(featured.length).toBeGreaterThan(0);
+      for (const f of featured)
+        expect(f.timeline, `${from} ${f.id}`).toBe(timelines.includes(f.id));
+    }
+  });
+
   it('should send the browser no texts it does not show', () => {
     const { browserMessages } = load.en;
     expect(browserMessages['learn-library.search.label']).toBe('Search Learn');
@@ -114,7 +126,13 @@ describe('the search', () => {
     const buying = ask('en', '', 'buying');
     expect(buying).toContain('story:gold-history');
     expect(buying).not.toContain('tool:card-fees');
-    expect(offeredTopics(load.en.entries)).toEqual(['planning', 'saving', 'debt', 'buying']);
+    expect(offeredTopics(load.en.entries)).toEqual([
+      'planning',
+      'saving',
+      'debt',
+      'buying',
+      'payments',
+    ]);
   });
 });
 
@@ -130,6 +148,7 @@ describe('what each entry says of itself', () => {
       'putting-it-together: planning',
       'bitcoin-history: digital',
       'gold-history: buying',
+      'payment-history: payments',
       'monetary-reforms: buying',
       'franklin-compound-interest: debt',
       'growth-is-not-a-straight-line: saving',
@@ -249,7 +268,9 @@ describe('the featured stories', () => {
       for (const { picture, id } of featured) {
         if (!picture) continue;
         expect(picture.alt, id).toMatch(/ /);
-        expect(picture.credit, id).toMatch(/ /);
+        // A picture has its holder's credit; a drawing says instead that it is one.
+        expect(Boolean(picture.credit), id).toBe(!picture.label);
+        expect(picture.credit ?? picture.label, id).toMatch(/ /);
         if (picture.licence) {
           expect(picture.licenceName).toMatch(/CC BY-SA 3\.0/);
           expect(picture.changes).toMatch(/Wikimedia Commons/);
@@ -258,6 +279,14 @@ describe('the featured stories', () => {
       const byId = Object.fromEntries(featured.map((f) => [f.id, f.picture]));
       expect(byId['germany-hyperinflation-1923']?.licence).toBeTruthy();
       expect(byId['gold-history']?.file).toBe('/assets/gold-history/egypt-necklace.avif');
+      expect(byId['payment-history']?.label).toBe(
+        {
+          en: 'Original editorial illustration (not a historical image)',
+          'pt-BR': 'Ilustração editorial original (não é uma imagem histórica)',
+          es: 'Ilustración editorial original (no es una imagen histórica)',
+          de: 'Eigene redaktionelle Illustration (keine historische Aufnahme)',
+        }[l]
+      );
       expect(byId['growth-is-not-a-straight-line']).toBeNull();
     }
   );

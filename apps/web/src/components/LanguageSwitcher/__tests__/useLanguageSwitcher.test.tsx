@@ -18,6 +18,7 @@ afterEach(() => push.mockClear());
 
 it.each([
   ['/en/learn/gold-history#event-mali-gold-trade', '/de/learn/gold-history#event-mali-gold-trade'],
+  ['/en/learn/payment-history#story-pix', '/de/learn/payment-history#story-pix'],
   ['/en/tools?view=resources', '/de/tools?view=resources'],
   ['/en/tools/money-jobs?for=business&ref=REF1#x', '/de/tools/money-jobs?for=business&ref=REF1#x'],
   ['/en', '/de'],

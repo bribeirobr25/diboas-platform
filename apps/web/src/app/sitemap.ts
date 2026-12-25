@@ -34,6 +34,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   // btc-history (plan P18, D-A11)
   '/learn/bitcoin-history': 0.7,
   '/learn/gold-history': 0.7,
+  '/learn/payment-history': 0.7,
   '/learn/monetary-reforms': 0.7,
   '/learn/franklin-compound-interest': 0.7,
   '/learn/growth-is-not-a-straight-line': 0.7,
@@ -120,6 +121,7 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   // btc-history (plan P18, D-A11): its own card.
   '/learn/bitcoin-history': 'learn-bitcoin-history',
   '/learn/gold-history': 'learn-gold-history',
+  '/learn/payment-history': 'learn-payment-history',
   '/learn/monetary-reforms': 'learn-monetary-reforms',
   '/learn/franklin-compound-interest': 'learn-franklin-compound-interest',
   '/learn/growth-is-not-a-straight-line': 'learn-growth-is-not-a-straight-line',

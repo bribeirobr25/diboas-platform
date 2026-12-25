@@ -4,14 +4,15 @@
  * once; Previous, Next, related stories, tools, sources and originals lead where they say; the archive finds a story by
  * its place and by its hidden words; and the keyboard's focus moves with the ruler.
  */
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages } from '@diboas/i18n/server';
 import { goldTimeline } from '@/lib/gold-history/data';
+import { paymentTimeline } from '@/lib/payment-history/data';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
@@ -21,8 +22,18 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 }));
 
 import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
+import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
 
-const TIMELINES = [{ namespace: 'gold-history', timeline: goldTimeline, Page: GoldHistoryPage }];
+const TIMELINES = [
+  { namespace: 'gold-history', timeline: goldTimeline, Page: GoldHistoryPage },
+  { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage },
+];
+it('should know every timeline there is', () => {
+  const lib = path.resolve(__dirname, '../../../../lib');
+  const found = readdirSync(lib).filter((d) => existsSync(path.join(lib, d, 'timeline.json')));
+  expect(TIMELINES.map((t) => t.namespace).sort()).toEqual(found.sort());
+});
+
 /** By hand: which tool page a link opens, and the words it must carry. */
 const TOOLS = {
   inflation: ['/tools/inflation-impact', 'story-timeline.ui.inflation'],

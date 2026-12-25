@@ -73,6 +73,11 @@
     "title": "Gold: the story of a metal people value",
     "body": "From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations."
   },
+  "paymentHistory": {
+    "kicker": "Interactive timeline",
+    "title": "How money began to arrive in seconds",
+    "body": "Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up."
+  },
   "redesign": {
     "conversations": {
       "growth": {

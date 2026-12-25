@@ -26,6 +26,8 @@ export interface LibraryEntry {
   label: string;
   /** Words a reader may search for that the card does not say, with the kind in singular and plural. Never shown. */
   words: string;
+  /** Set on a story that is a timeline to explore. */
+  timeline?: true;
 }
 
 export interface Question {

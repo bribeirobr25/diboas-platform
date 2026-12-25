@@ -50,6 +50,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-gold-history" */ '../translations/en/gold-history.json'
       ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-en-payment-history" */ '../translations/en/payment-history.json'
+      ).then(resolveDefault),
     'story-timeline': () =>
       import(
         /* webpackChunkName: "i18n-en-story-timeline" */ '../translations/en/story-timeline.json'
@@ -200,6 +204,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'gold-history': () =>
       import(
         /* webpackChunkName: "i18n-de-gold-history" */ '../translations/de/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-de-payment-history" */ '../translations/de/payment-history.json'
       ).then(resolveDefault),
     'story-timeline': () =>
       import(
@@ -352,6 +360,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-gold-history" */ '../translations/es/gold-history.json'
       ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-es-payment-history" */ '../translations/es/payment-history.json'
+      ).then(resolveDefault),
     'story-timeline': () =>
       import(
         /* webpackChunkName: "i18n-es-story-timeline" */ '../translations/es/story-timeline.json'
@@ -502,6 +514,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'gold-history': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-gold-history" */ '../translations/pt-BR/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-payment-history" */ '../translations/pt-BR/payment-history.json'
       ).then(resolveDefault),
     'story-timeline': () =>
       import(

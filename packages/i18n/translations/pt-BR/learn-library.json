@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Histórias do dinheiro: fatos reais e o que eles mudaram",
-      "description": "Histórias reais sobre ouro, Bitcoin, reformas monetárias, hiperinflação e juros, com fontes, além de exemplos inventados e cenários imaginados para o dólar."
+      "description": "Histórias reais sobre ouro, Bitcoin, pagamentos, reformas monetárias, hiperinflação e juros, com fontes, além de exemplos e cenários imaginados para o dólar."
     }
   },
   "search": {
@@ -111,7 +111,8 @@
       "monetary-reforms": "inflação preços moeda real",
       "gold-history": "inflação preços",
       "bitcoin-history": "cripto criptomoeda criptomoedas",
-      "dollar-role-scenarios": "moeda de reserva moedas câmbio taxa cotação BRICS cenários futuro comércio fim queda alta colapso digital desdolarização FMI Fed banco central bancos centrais"
+      "dollar-role-scenarios": "moeda de reserva moedas câmbio taxa cotação BRICS cenários futuro comércio fim queda alta colapso digital desdolarização FMI Fed banco central bancos centrais",
+      "payment-history": "pagamento instantâneo transferência rápida dinheiro pelo celular enviar dinheiro exterior QR Code M-PESA mpesa"
     }
   },
   "kindWords": {

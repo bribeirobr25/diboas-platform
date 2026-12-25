@@ -1,12 +1,16 @@
 /**
- * Gate TIMELINES-1: what the two timelines (/learn/bitcoin-history and /learn/gold-history) share, on the production
+ * Gate TIMELINES-1: what the timelines (Bitcoin, gold and payments) share, on the production
  * build. Going to another page and back keeps both reading places; a slow font does not pull a reader back; on a phone
  * the page stays where it is after a swipe or a tap on a neighbour, and two fingers enlarge the picture; a change of
  * language keeps the story.
  */
 import { test, expect, type Page } from '@playwright/test';
 
-const TIMELINES = ['/en/learn/bitcoin-history', '/en/learn/gold-history'];
+const TIMELINES = [
+  '/en/learn/bitcoin-history',
+  '/en/learn/gold-history',
+  '/en/learn/payment-history',
+];
 const picture = (page: Page) => page.locator('.cinema-object.is-current');
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 /** The page has settled: the timeline's own scroll waits for the fonts. */

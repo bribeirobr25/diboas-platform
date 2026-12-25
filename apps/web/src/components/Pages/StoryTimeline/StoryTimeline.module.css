@@ -10,6 +10,14 @@
   --timeline-mark: var(--accent-gold);
 }
 
+.payment-history {
+  --timeline-panel: var(--payment-history-panel);
+  --timeline-ground: var(--payment-history-ground);
+  --timeline-line: var(--payment-history-line);
+  --timeline-accent: var(--payment-history-accent);
+  --timeline-mark: var(--payment-history-mark);
+}
+
 .root {
   background: var(--surface-paper);
   color: var(--text-on-paper);
@@ -654,6 +662,7 @@
 
 .storyNav {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-md);
   margin-top: var(--spacing-3xl);
   padding-top: var(--spacing-lg);
@@ -668,6 +677,7 @@
   border: 1px solid var(--editorial-muted);
   border-radius: var(--radius-lg);
   background: transparent;
+  overflow-wrap: anywhere;
   text-align: left;
 }
 
@@ -704,6 +714,11 @@
   border-radius: var(--radius-lg);
   background: var(--color-white);
   font-size: var(--font-size-md);
+}
+
+.filters input::placeholder {
+  color: var(--editorial-muted);
+  opacity: 1;
 }
 
 /* The site's own menu (`select-base`): Safari draws a native one 25 px high whatever its `min-height`. */
@@ -806,7 +821,7 @@
   }
 
   .storyNav {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .storyNavNext {

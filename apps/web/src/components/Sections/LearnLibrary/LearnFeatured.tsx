@@ -97,7 +97,11 @@ export function LearnFeatured({ entries, featured }: LearnFeaturedProps) {
                   id={`credit-${id}`}
                   className={id === current.id ? undefined : styles.creditHidden}
                 >
-                  <span lang={own.language}>{t('credit', { credit: own.credit })}</span>
+                  {own.credit ? (
+                    <span lang={own.language}>{t('credit', { credit: own.credit })}</span>
+                  ) : (
+                    own.label
+                  )}
                   {own.licence ? (
                     <>
                       {' · '}

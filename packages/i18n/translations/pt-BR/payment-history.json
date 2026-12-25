@@ -1,0 +1,130 @@
+{
+  "page": {
+    "title": "Como o dinheiro passou a chegar em segundos",
+    "searchTitle": "Pagamentos instantâneos: uma história global",
+    "description": "Nove histórias curtas, com fontes: do dinheiro pelo celular ao SPEI, UPI, Pix e FedNow. E por que o dinheiro pode chegar antes do acerto entre os bancos.",
+    "intro": "Imagine pagar um vendedor e ver o dinheiro chegar antes de guardar o celular. Nem sempre foi possível. Estes nove marcos mostram maneiras diferentes de acelerar pagamentos. Não são uma única invenção, e nenhum deles precisa de blockchain.",
+    "end": "O que importa não é só o relógio. A pessoa consegue usar o dinheiro? Quanto custa? E se algo der errado? São nove exemplos, não um ranking de países nem um guia para escolher uma instituição."
+  },
+  "periods": {
+    "early": "Primeiros caminhos, 2004 a 2008",
+    "connections": "Novas conexões, 2016 a 2018",
+    "everyday": "No dia a dia, 2020 a 2023"
+  },
+  "periodsShort": {
+    "early": "Início",
+    "connections": "Conexões",
+    "everyday": "Dia a dia"
+  },
+  "topics": {
+    "access": "Acesso e aplicativos",
+    "rail": "Infraestrutura de pagamentos",
+    "cross": "Além das fronteiras"
+  },
+  "glossary": {
+    "settlement": "Um pagamento tem mais de uma parte. A ordem é enviada, quem recebe pode usar o dinheiro e as instituições pagam entre si o que devem: é a liquidação. Em alguns sistemas, tudo acontece quase junto. Em outros, a pessoa recebe primeiro e as instituições fazem a liquidação depois.",
+    "centralBankMoney": "Dinheiro do banco central é, aqui, o saldo que os bancos mantêm em contas próprias no banco central. É com ele que os bancos pagam uns aos outros.",
+    "access": "Rápido não quer dizer aberto a todos. Sem celular ou sem conta, a pessoa pode precisar de dinheiro em espécie, de um agente ou de outro canal. E a imagem de um comprovante não é o mesmo que ver o dinheiro na conta de quem recebe."
+  },
+  "stories": {
+    "spei": {
+      "title": "SPEI: os bancos movimentam pesos mais rápido",
+      "lead": "Um sistema do banco central acelerou as transferências eletrônicas entre bancos.",
+      "dateLabel": "13 de agosto de 2004",
+      "place": "México",
+      "whatHappened": "Em 13 de agosto de 2004, o Banco de México colocou em operação o SPEI, um sistema de transferências eletrônicas em pesos mexicanos. Ele processa pagamentos quase em tempo real e faz a liquidação nas contas que os participantes mantêm no banco central. No começo, só bancos participavam. Outras instituições financeiras reguladas entraram a partir de agosto de 2006.",
+      "whyItMatters": "Imagine pagar uma oficina que tem conta em outro banco. Quando o dinheiro anda mais rápido entre os bancos, a espera até a oficina entregar o carro pode ser menor.",
+      "limits": "O SPEI não foi o primeiro sistema rápido: o Japão tinha um que funcionava no horário bancário desde 1973, e a Coreia do Sul começou o seu em 2001. Ele também não funcionava dia e noite desde o início. Alguns pagamentos menores passaram a funcionar a qualquer hora em novembro de 2015, e o Banco de México previu ampliar isso a partir de novembro de 2016. Hoje, ele informa que o SPEI funciona dia e noite.",
+      "imageAlt": "Desenho: dois prédios de banco ligados por uma linha com um relógio no meio",
+      "keywords": "Banxico, Banco de México, transferência bancária, pesos, Zengin, Japão, Coreia do Sul, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "mpesa": {
+      "title": "M-PESA: o dinheiro viaja pelo celular",
+      "lead": "Uma loja perto de casa trocava dinheiro em espécie por saldo eletrônico, e o contrário também.",
+      "dateLabel": "Março de 2007",
+      "place": "Quênia",
+      "whatHappened": "A operadora de celular Safaricom lançou o M-PESA no Quênia em março de 2007. Clientes cadastrados podiam trocar dinheiro em espécie por saldo eletrônico em lojas locais que atuavam como agentes e depois enviar dinheiro pelo celular. Quem recebia podia sacar com um agente ou, se tivesse cadastro, passar o valor adiante. Nada disso exigia uma agência bancária.",
+      "whyItMatters": "Alguém trabalha na cidade e ajuda a família que mora longe, num povoado. Um celular simples e um agente por perto podem poupar uma viagem longa só para entregar dinheiro.",
+      "limits": "Isso é dinheiro móvel, não um sistema em que os bancos fazem a liquidação entre si. O agente precisa ter dinheiro em espécie e saldo eletrônico para atender. Para se cadastrar era preciso ter um documento de identidade, e clientes cadastrados pagavam tarifa para enviar ou sacar dinheiro.",
+      "imageAlt": "Desenho: um celular simples ao lado de uma pequena loja e de cédulas",
+      "keywords": "Safaricom, Vodafone, dinheiro móvel, agente, espécie, África, SMS, MPESA, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "fps": {
+      "title": "Faster Payments: primeiro as pessoas, depois os bancos",
+      "lead": "Um pagamento pode chegar ao cliente antes de os bancos acertarem as contas entre si.",
+      "dateLabel": "Maio de 2008",
+      "place": "Reino Unido",
+      "whatHappened": "O Faster Payments Service começou no Reino Unido em maio de 2008, para pagamentos feitos pelo internet banking e pelo atendimento telefônico do banco, entre outros. Os clientes podem usá-lo dia e noite. Com os bancos é diferente: em 2024, o Banco da Inglaterra explicou que os bancos somam o que devem uns aos outros e liquidam a diferença três vezes por dia útil.",
+      "whyItMatters": "Amigos dividem a conta do jantar no sábado. Quem pagou pode ter o dinheiro na mesma noite, embora os bancos só façam a liquidação na segunda-feira.",
+      "limits": "Dinheiro que chega rápido e bancos que já acertaram as contas são coisas diferentes. Esta descrição é de 2024. Ela não promete como o sistema vai funcionar no futuro nem quanto demora cada pagamento.",
+      "imageAlt": "Desenho: dois cartões de conta ligados por um relógio e, abaixo, um maço separado de papéis",
+      "keywords": "FPS, Banco da Inglaterra, internet banking, telefone, liquidação, UK, Grã-Bretanha, Inglaterra, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "upi": {
+      "title": "UPI: aplicativos diferentes, uma só língua de pagamento",
+      "lead": "As pessoas podiam enviar dinheiro entre bancos sem usar o mesmo aplicativo.",
+      "dateLabel": "Abril a agosto de 2016",
+      "place": "Índia",
+      "whatHappened": "A Unified Payments Interface (UPI) começou em fase de teste na Índia em abril de 2016, e os bancos começaram a oferecer aplicativos para ela em agosto. A National Payments Corporation of India a construiu para que os aplicativos de bancos diferentes se entendam. Um endereço curto de pagamento pode substituir os dados da conta, e também dá para pagar lendo um QR Code.",
+      "whyItMatters": "Um cliente e uma feirante usam dois aplicativos diferentes. Com uma língua comum entre eles, o cliente paga direto à feirante, e ninguém precisa entrar no serviço do outro.",
+      "limits": "Aplicativos que se entendem não chegam a todo mundo. No início era preciso ter conta em um banco participante. Opções posteriores para celulares simples ampliaram o acesso, sem acabar com todos os obstáculos. E os bancos por trás da UPI fazem a liquidação entre si depois, não a cada pagamento.",
+      "imageAlt": "Desenho: duas telas de celular diferentes ligadas por uma mesma rede",
+      "keywords": "NPCI, Unified Payments Interface, QR Code, aplicativo, endereço virtual, banco central da Índia, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "npp": {
+      "title": "NPP: pago e liquidado no mesmo momento",
+      "lead": "A Austrália criou uma nova ligação entre contas e, com ela, um novo jeito de os bancos fazerem a liquidação.",
+      "dateLabel": "13 de fevereiro de 2018",
+      "place": "Austrália",
+      "whatHappened": "A New Payments Platform (NPP) abriu ao público em 13 de fevereiro de 2018, para clientes de cerca de 50 instituições. O banco central da Austrália criou ao lado dela um serviço que normalmente liquida na hora cada pagamento entre duas instituições, dia e noite, em dinheiro do banco central. Com o PayID, dá para usar um número de telefone ou um e-mail no lugar dos dados da conta.",
+      "whyItMatters": "Você paga um eletricista no domingo à noite. Se o dinheiro chega na hora, ele pode ver o valor antes de comprar material para o próximo serviço.",
+      "limits": "Os clientes ganharam acesso aos poucos. Nem toda instituição ou conta estava conectada no primeiro dia. O PayID mostra antes o nome do titular da conta, o que ajuda a evitar enganos, mas não elimina erros nem golpes.",
+      "imageAlt": "Desenho: uma conta e um banco central unidos por um laço contínuo",
+      "keywords": "New Payments Platform, PayID, Osko, banco central da Austrália, Fast Settlement Service, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "tips": {
+      "title": "TIPS: o trabalho por trás do pagamento",
+      "lead": "O Banco Central Europeu lançou um serviço que liquida pagamentos entre bancos em segundos.",
+      "dateLabel": "30 de novembro de 2018",
+      "place": "Zona do euro",
+      "whatHappened": "Em 30 de novembro de 2018, o Banco Central Europeu lançou o TARGET Instant Payment Settlement, ou TIPS. Ele liquida os pagamentos um a um em dinheiro do banco central, em menos de 10 segundos e a qualquer hora. O primeiro foi de um cliente de um banco espanhol para um cliente de um banco francês.",
+      "whyItMatters": "Alguém em um país do euro paga à noite um vizinho que mora logo depois da fronteira. Se os dois bancos participam, o que está por trás do pagamento funciona mesmo com as agências fechadas.",
+      "limits": "O TIPS não é um aplicativo para o público nem um novo tipo de dinheiro. O lançamento não conectou todos os bancos europeus de uma vez. E um pagamento liquidado não resolve uma disputa nem traz de volta um valor enviado por engano.",
+      "imageAlt": "Desenho: dois bancos ligados por um ponto central onde os pagamentos são liquidados",
+      "keywords": "BCE, Banco Central Europeu, TARGET, euro, SEPA, transferência instantânea, Europa, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "pix": {
+      "title": "Pix: um mesmo jeito de pagar entre bancos diferentes",
+      "lead": "O Banco Central do Brasil criou um sistema que une bancos e instituições de pagamento.",
+      "dateLabel": "16 de novembro de 2020",
+      "place": "Brasil",
+      "whatHappened": "O Pix começou a funcionar plenamente em 16 de novembro de 2020, depois de um início limitado em 3 de novembro. Pessoas e empresas podiam pagar em segundos a partir de suas contas em instituições participantes, também no fim de semana. Uma chave Pix, como o número do celular, ou um QR Code pode substituir os dados da conta. Quando há duas instituições diferentes, normalmente um sistema do Banco Central liquida cada pagamento em tempo real.",
+      "whyItMatters": "Você compra frutas na feira. O feirante pode olhar a própria conta para ver se o dinheiro está lá e não precisa confiar em uma imagem no seu celular. Dá para pagar sem ter uma chave Pix.",
+      "limits": "O Pix não é uma conta, não é uma criptomoeda e não é uma promessa de que toda transferência é grátis. As tarifas dependem das regras e do uso. É preciso ter uma conta adequada e um meio de acessá-la. Dinheiro enviado para a pessoa errada não volta sozinho.",
+      "imageAlt": "Desenho: um padrão abstrato de quadrados entre uma barraca de feira e um celular; não é um código que se possa ler",
+      "keywords": "Banco Central do Brasil, chave Pix, SPI, QR Code, transferência, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "paynow-promptpay": {
+      "title": "PayNow encontra PromptPay: além da fronteira",
+      "lead": "Dois países interligaram os sistemas de pagamento que já tinham. Não foi preciso criar uma nova moeda.",
+      "dateLabel": "29 de abril de 2021",
+      "place": "Singapura e Tailândia",
+      "whatHappened": "Em 29 de abril de 2021, a Autoridade Monetária de Singapura e o Banco da Tailândia interligaram o PayNow e o PromptPay, os sistemas de pagamento rápido dos dois países. Clientes de bancos participantes podiam enviar dinheiro para o outro país só com o número de celular de quem recebe. A ideia era que o dinheiro chegasse em minutos. As tarifas e o câmbio deviam aparecer antes da confirmação.",
+      "whyItMatters": "Alguém trabalha em Singapura e manda dinheiro para a mãe na Tailândia. Usar o aplicativo de sempre do banco e um número de celular pode ser mais simples do que uma remessa tradicional, que costumava levar um ou dois dias úteis.",
+      "limits": "Era uma ligação entre dois países, para clientes de bancos participantes. No lançamento, cada cliente podia enviar até 1.000 dólares de Singapura ou 25.000 baht por dia. Chegar em minutos não é o mesmo que chegar em segundos, e trocar de moeda pode custar dinheiro.",
+      "imageAlt": "Desenho: duas redes de pagamento separadas, unidas por uma única ponte",
+      "keywords": "MAS, Banco da Tailândia, remessa, exterior, câmbio, Ásia, baht, dólar de Singapura, pagamento instantâneo, pagamentos instantâneos"
+    },
+    "fednow": {
+      "title": "FedNow: mais um caminho para movimentar dólares",
+      "lead": "O Federal Reserve lançou um serviço para bancos e cooperativas de crédito que queiram participar.",
+      "dateLabel": "20 de julho de 2023",
+      "place": "Estados Unidos",
+      "whatHappened": "Em 20 de julho de 2023, o Federal Reserve, o banco central dos Estados Unidos, lançou o FedNow. O serviço permite que bancos e cooperativas de crédito movimentem dinheiro para seus clientes a qualquer hora, em qualquer dia. No início, 35 deles estavam prontos. A liquidação entre duas instituições acontece quase no mesmo momento. O FedNow funciona ao lado de serviços mais antigos do Federal Reserve, como Fedwire e FedACH, e não os substituiu.",
+      "whyItMatters": "Uma pequena oficina espera que um cliente pague uma fatura, e o aluguel dela está vencendo. Se as duas contas podem usar o serviço, o dinheiro pode chegar a tempo, mesmo em um feriado.",
+      "limits": "O FedNow é infraestrutura. Não existe um aplicativo FedNow, e ele não é um dólar digital. Cada instituição decide o que oferece, e algumas podem começar apenas recebendo pagamentos. O lançamento não significou que todo salário ou todo pagamento de fatura chegaria na hora.",
+      "imageAlt": "Desenho: dois prédios de banco e um relógio metade dia, metade noite",
+      "keywords": "Federal Reserve, Fed, cooperativa de crédito, Fedwire, FedACH, dólar, EUA, USA, pagamento instantâneo, pagamentos instantâneos"
+    }
+  }
+}

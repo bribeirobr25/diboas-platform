@@ -34,7 +34,7 @@
     },
     "stories": {
       "title": "Money stories: real events and what they changed",
-      "description": "Real stories about gold, Bitcoin, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined scenarios for the dollar."
+      "description": "Real stories about gold, Bitcoin, payments, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined dollar scenarios."
     }
   },
   "search": {
@@ -111,7 +111,8 @@
       "monetary-reforms": "inflation prices currency",
       "gold-history": "inflation prices",
       "bitcoin-history": "crypto cryptocurrency cryptocurrencies",
-      "dollar-role-scenarios": "reserve currency currencies exchange rate rates BRICS reset scenarios future trade US USA end fall collapse weaker stronger digital de-dollarization dedollarization IMF Fed central bank banks"
+      "dollar-role-scenarios": "reserve currency currencies exchange rate rates BRICS reset scenarios future trade US USA end fall collapse weaker stronger digital de-dollarization dedollarization IMF Fed central bank banks",
+      "payment-history": "instant payment fast transfer mobile money send money abroad QR code bank transfer M-PESA mpesa"
     }
   },
   "kindWords": {

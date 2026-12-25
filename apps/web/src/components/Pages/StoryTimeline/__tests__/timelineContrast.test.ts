@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { goldTimeline } from '@/lib/gold-history/data';
+import { paymentTimeline } from '@/lib/payment-history/data';
 import type { TimelineDefinition } from '@/lib/timelines/types';
 
 const css = readFileSync(path.resolve(__dirname, '../StoryTimeline.module.css'), 'utf8');
@@ -15,7 +16,7 @@ const tokens = readFileSync(
   'utf8'
 );
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
-const TIMELINES: readonly TimelineDefinition[] = [goldTimeline];
+const TIMELINES: readonly TimelineDefinition[] = [goldTimeline, paymentTimeline];
 const PALETTE = ['accent', 'ground', 'line', 'mark', 'panel'];
 /** By hand: a colour that is merely readable is not yet the approved one. */
 const APPROVED: Record<string, Record<string, string>> = {
@@ -25,6 +26,13 @@ const APPROVED: Record<string, Record<string, string>> = {
     'timeline-line': 'gold-history-line',
     'timeline-accent': 'gold-history-accent',
     'timeline-mark': 'accent-gold',
+  },
+  'payment-history': {
+    'timeline-panel': 'payment-history-panel',
+    'timeline-ground': 'payment-history-ground',
+    'timeline-line': 'payment-history-line',
+    'timeline-accent': 'payment-history-accent',
+    'timeline-mark': 'payment-history-mark',
   },
 };
 /** What a palette class sets: `--timeline-ground` to the token it names. */
@@ -63,7 +71,8 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
     ['text-on-ink', 'timeline-panel', 4.5],
     ['text-on-ink', 'timeline-ground', 4.5],
     ['timeline-accent', 'timeline-ground', 4.5],
-    ['editorial-muted', 'surface-paper', 3],
+    // Also the hint in the archive's search field.
+    ['editorial-muted', 'surface-paper', 4.5],
     ['timeline-panel', 'surface-paper', 3],
     ['timeline-line', 'timeline-ground', 3],
     // The current mark on the chronology stands on the panel, inside a ring; as the notes' border on paper it is
