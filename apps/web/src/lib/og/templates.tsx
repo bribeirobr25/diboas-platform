@@ -72,6 +72,7 @@ const PICTURES = {
     title: ['stories', 'dollar-role-scenarios.title'],
     theme: 'teal',
   },
+  'learn-stablecoins': { title: ['stories', 'stablecoins.title'], theme: 'teal' },
 } as const satisfies Record<string, { title?: readonly [string, string]; theme: Theme }>;
 
 export type OGPageType = keyof typeof PICTURES;

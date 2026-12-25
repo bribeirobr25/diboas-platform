@@ -601,4 +601,132 @@ describe('Learn story article', () => {
     expect(href(reforms)).toBe('/learn/monetary-reforms');
     expect(href(gold)).toBe('/learn/gold-history');
   });
+
+  it('should tell the story of the stablecoins in the approved order, its risks in the open', () => {
+    const page = show('stablecoins', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Everyday conversation',
+      'What are stablecoins?',
+      'Money for the groceries',
+      'What does “stable” mean here?',
+      'What stands behind that dollar?',
+      'This is called redemption',
+      'How a token becomes money you can spend',
+      'One common design, simplified',
+      'Who may ask the company directly',
+      'Is it the same as money in the bank?',
+      'Back to the groceries',
+      'Here are two invented examples',
+      'Two invented examples with 100 tokens',
+      'neither prices nor usual fees',
+      'Between the wallet and the shopping basket',
+      'What could get in the way?',
+      'Where do they appear in payments?',
+      'Questions worth asking',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // Nothing is folded away, and no picture promises a coin.
+    expect(page.querySelector('img, details')).toBeNull();
+  });
+
+  it.each([
+    [
+      'en',
+      [
+        'The company issues the tokens and keeps the reserves',
+        'The tokens move from wallet to wallet',
+        'A holder gives tokens back or finds a buyer',
+        'The money is exchanged and reaches you: now you can spend it',
+      ],
+    ],
+    [
+      'pt-BR',
+      [
+        'A empresa emite os tokens e guarda as reservas',
+        'Os tokens vão de uma carteira para outra',
+        'Quem tem os tokens os devolve ou encontra um comprador',
+        'O dinheiro é trocado e chega até você: agora dá para gastar',
+      ],
+    ],
+    [
+      'es',
+      [
+        'La empresa emite los tokens y guarda las reservas',
+        'Los tokens van de una cartera a otra',
+        'Quien tiene los tokens los devuelve o encuentra un comprador',
+        'El dinero se cambia y te llega: ahora puedes gastarlo',
+      ],
+    ],
+    [
+      'de',
+      [
+        'Das Unternehmen gibt die Token aus und hält die Reserven',
+        'Die Token wandern von Wallet zu Wallet',
+        'Wer Token hat, gibt sie zurück oder findet einen Käufer',
+        'Das Geld wird umgetauscht und kommt bei dir an: Jetzt kannst du es ausgeben',
+      ],
+    ],
+  ])('should show the way to money that can be spent as four numbered steps in %s', (l, steps) => {
+    show('stablecoins', l);
+    const list = within(screen.getAllByRole('figure')[0]).getByRole('list');
+    expect(list.tagName).toBe('OL');
+    const items = within(list).getAllByRole('listitem');
+    expect(items.map((li) => [...li.children].map((el) => el.textContent))).toEqual(
+      steps.map((step, i) => [`${i + 1}`, step])
+    );
+  });
+
+  it('should show the two invented examples as a table read with its headings', () => {
+    show('stablecoins', 'en');
+    const table = screen.getByRole<HTMLTableElement>('table', {
+      name: 'Two invented examples with 100 tokens Amounts in US dollars',
+    });
+    expect([...table.rows].map((row) => [...row.cells].map((cell) => cell.textContent))).toEqual([
+      ['Example A', 'Example B'],
+      ['One token on the market'],
+      ['1.00', '0.95'],
+      ['100 tokens on the market'],
+      ['100', '95'],
+      ['After 3 dollars in fees'],
+      ['97', '92'],
+    ]);
+  });
+
+  it.each([
+    [
+      'en',
+      'When countries change their money',
+      'How money began to arrive in seconds',
+      "What if the dollar's role in the world changed?",
+    ],
+    [
+      'pt-BR',
+      'Quando os países mudam o dinheiro',
+      'Como o dinheiro passou a chegar em segundos',
+      'E se o papel do dólar no mundo mudasse?',
+    ],
+    [
+      'es',
+      'Cuando los países cambian su dinero',
+      'Cómo el dinero empezó a llegar en segundos',
+      '¿Y si cambiara el papel del dólar en el mundo?',
+    ],
+    [
+      'de',
+      'Wenn Länder ihr Geld verändern',
+      'Wie Geld lernte, in Sekunden anzukommen',
+      'Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?',
+    ],
+  ])('should lead from the stablecoins to the stories it names in %s', (l, ...names) => {
+    show('stablecoins', l);
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(names.map(href)).toEqual([
+      '/learn/monetary-reforms',
+      '/learn/payment-history',
+      '/learn/dollar-role-scenarios',
+    ]);
+  });
 });

@@ -11,7 +11,8 @@ import { GrowingBalance } from './figures/GrowingBalance';
 import { ThreeChanges } from './figures/ThreeChanges';
 import { BreadPrice } from './figures/BreadPrice';
 import { CurrencyJobs } from './figures/CurrencyJobs';
-import { ExchangeExample } from './figures/ExchangeExample';
+import { ExchangeExample, TokenExample } from './figures/TwoExamples';
+import { TokenPath } from './figures/TokenPath';
 import { ChangingValue, FixedInterest } from './figures/ValueBars';
 import styles from './StoryArticle.module.css';
 
@@ -33,6 +34,8 @@ const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => 
     'bread-price': BreadPrice,
     'currency-jobs': CurrencyJobs,
     'exchange-example': ExchangeExample,
+    'token-path': TokenPath,
+    'token-example': TokenExample,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */

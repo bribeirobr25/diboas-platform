@@ -526,5 +526,119 @@
       "conference": "Federal Reserve: report on a conference about the dollar's international roles, 16 July 2026",
       "dominant-currencies": "IMF: dominant currencies and prices in trade, July 2020"
     }
+  },
+  "stablecoins": {
+    "title": "What are stablecoins?",
+    "searchTitle": "What are stablecoins? How they work and their risks",
+    "description": "A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.",
+    "category": "Digital money",
+    "format": "Everyday conversation · 6 min read",
+    "subtitle": "A token that aims to be worth a dollar is not the same as a dollar in the bank. Follow the money from a digital wallet to the shopping basket.",
+    "sections": {
+      "opening": {
+        "title": "Money for the groceries",
+        "body": [
+          "Imagine your sister lives abroad and wants to send you money for groceries. She has heard of a digital token that is supposed to be worth one US dollar. If 100 of these tokens arrive in your wallet, the app for seeing and sending them, do you have 100 dollars to spend? Not necessarily. Let's see what has to happen in between."
+        ]
+      },
+      "stable": {
+        "title": "What does “stable” mean here?",
+        "body": [
+          "A stablecoin is a digital token: an entry in a shared register that one person can pass to another. The register is often a blockchain, a list that many computers keep together. The token is meant to follow the value of something else. Almost all of the large ones follow the US dollar, so we will look at one of those. [bis-2025]",
+          "One token, one dollar: this is a target, not a law of nature. When buyers and sellers doubt it, the price on the market can move away from one dollar. The Bank for International Settlements (BIS), which works for the world's central banks, has recorded such moves: most were moderate, some were large. [bis-2025,bis-2026]"
+        ]
+      },
+      "behind": {
+        "title": "What stands behind that dollar?",
+        "body": [
+          "In the most common design, a company issues the tokens. It receives dollars from customers and keeps reserves, for example bank deposits and short-term government debt. A customer who gives tokens back receives dollars for them. This is called redemption. [bis-2025]",
+          "Who may ask the company directly, how fast it must pay and what it may charge depends on its terms and on the law. The European Union, Hong Kong, Japan, Singapore, the United Kingdom and the United States have written rules that aim at redemption at full value. Deadlines and fees differ, the rules do not cover every token, and not all of them are in force yet. [bis-2026,boe-2026] Someone without direct access has to find a buyer.",
+          "The promise is only as good as the reserves and the company that holds them. A report about reserves is not a guarantee that everyone will be paid. Other stablecoins rely on other digital coins or on computer rules instead of such reserves. The word “stablecoin” does not tell you which kind you are looking at, or how well it works. [bis-2025]"
+        ]
+      },
+      "deposit": {
+        "title": "Is it the same as money in the bank?",
+        "body": [
+          "The balance in your account is money your bank owes you. In many countries a deposit insurance scheme steps in, up to a limit, if a bank fails. A stablecoin is a different promise, from a different company, under different rules.",
+          "The United States is one example. In December 2026 its deposit insurer, the FDIC, stated in a new rule, which applies from 18 January 2027, that these tokens are not insured. That is also true when the company keeps its reserves in an insured bank: the insurance is not passed on to the people who hold the tokens. Other countries have their own rules. [fdic-2026]",
+          "And even a token that stays at one dollar follows only the dollar. The dollar itself may buy fewer groceries over time, and it can rise or fall against the money you use every day."
+        ]
+      },
+      "groceries": {
+        "title": "Back to the groceries",
+        "body": [
+          "Your wallet shows 100 tokens. The shop on the corner does not take tokens, so they have to become local money first. Here are two invented examples.",
+          "Between the wallet and the shopping basket there may be a network fee, an exchange rate that is a little worse than the one in the news, a fee for the company that exchanges the tokens and another for getting cash. In some countries there is a tax. There may be an identity check or a wait. When the network confirms the transfer, your local money has not arrived yet.",
+          "Is it cheaper than other ways of sending money? It depends on the route. The BIS quotes an estimate from 2024 by Chainalysis, a company that analyses blockchains: sending 200 dollars from Sub-Saharan Africa cost less on average than with the usual money transfer services. [bis-2025] In 2026 the BIS wrote that the whole path, with the exchange at both ends, may cost as much as a bank transfer or more. [bis-2026] What counts is how much arrives in a form you can spend, and when."
+        ]
+      },
+      "obstacles": {
+        "title": "What could get in the way?",
+        "body": [
+          "The company or a go-between might not be able to pay. The reserves might lose value. Many people might want their dollars back on the same day. [bis-2025]",
+          "The network or the wallet could have a technical fault, and the company behind a token can freeze it in certain cases. If you look after the wallet yourself, losing the access codes can mean losing the tokens. If a company looks after it, you depend on that company. A transfer to a wrong address is often impossible to undo. [bis-2025,bis-2026]",
+          "None of this disappears because the name contains the word “stable”."
+        ]
+      },
+      "payments": {
+        "title": "Where do they appear in payments?",
+        "body": [
+          "In June 2025 the payment company Stripe announced that shops using Shopify in 34 countries would be able to accept USDC, a token that follows the dollar. The shopper pays with tokens; the shop receives local money in its bank account unless it chooses otherwise. The announcement says what shops would be able to do, not how many of them use it. [stripe-2025] Shopify’s help page says that shoppers cannot open a dispute about an order paid in this way. [shopify-help]",
+          "In December 2025 Visa reported that two US banks, Cross River Bank and Lead Bank, had begun to settle with Visa in USDC. To settle is to pay what companies owe one another. Someone who pays by card notices nothing and needs no token. [visa-2025]",
+          "Both are reports by the companies about their own services at the time. They show two different places: the checkout, and the payments between companies behind it."
+        ]
+      }
+    },
+    "figures": {
+      "token-path": {
+        "title": "How a token becomes money you can spend",
+        "steps": [
+          "The company issues the tokens and keeps the reserves",
+          "The tokens move from wallet to wallet",
+          "A holder gives tokens back or finds a buyer",
+          "The money is exchanged and reaches you: now you can spend it"
+        ],
+        "caption": "One common design, simplified. The reserves are not an account in your name. When a token only moves from one wallet to another, the company hands out no dollars."
+      },
+      "token-example": {
+        "title": "Two invented examples with 100 tokens",
+        "columns": {
+          "what": "Amounts in US dollars",
+          "a": "Example A",
+          "b": "Example B"
+        },
+        "rows": [
+          {
+            "what": "One token on the market",
+            "a": "1.00",
+            "b": "0.95"
+          },
+          {
+            "what": "100 tokens on the market",
+            "a": "100",
+            "b": "95"
+          },
+          {
+            "what": "After 3 dollars in fees",
+            "a": "97",
+            "b": "92"
+          }
+        ],
+        "caption": "Invented numbers. They are neither prices nor usual fees, and not a forecast."
+      }
+    },
+    "nextStep": {
+      "title": "Questions worth asking",
+      "body": "If someone offers to send you 100 tokens: What should one token be worth? Who promises it? Who can exchange it for money, and on what terms? What does it cost until the money is in your account, and what happens if something goes wrong? These questions help you to understand a payment. They do not tell you which service to use. Keep exploring: <reforms>When countries change their money</reforms>, <payments>How money began to arrive in seconds</payments>, <dollar>What if the dollar's role in the world changed?</dollar>"
+    },
+    "sources": {
+      "bis-2025": "Bank for International Settlements: the next-generation monetary and financial system (June 2025)",
+      "bis-2026": "Bank for International Settlements: anchoring trust in money, innovation beyond stablecoins (June 2026)",
+      "boe-2026": "Bank of England: final rules for systemic stablecoins in sterling (18 December 2026)",
+      "fdic-2026": "FDIC, the US deposit insurer: final rule on payment stablecoins (10 December 2026)",
+      "stripe-2025": "Stripe: announcement on Shopify shops (12 June 2025)",
+      "shopify-help": "Shopify help page: payments in USDC (read in December 2026)",
+      "visa-2025": "Visa: settlement in USDC in the United States (16 December 2025)"
+    }
   }
 }

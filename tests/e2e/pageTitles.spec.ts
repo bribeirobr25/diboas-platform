@@ -32,6 +32,7 @@ const ROUTES = [
   '/learn/growth-is-not-a-straight-line',
   '/learn/germany-hyperinflation-1923',
   '/learn/dollar-role-scenarios',
+  '/learn/stablecoins',
   '/tools',
   '/tools/money-jobs',
   '/tools/resources/adelaide-money-workbook',

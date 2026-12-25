@@ -19,7 +19,9 @@ export type StoryFigureId =
   | 'fixed-interest'
   | 'bread-price'
   | 'currency-jobs'
-  | 'exchange-example';
+  | 'exchange-example'
+  | 'token-path'
+  | 'token-example';
 
 export type StoryBlock =
   | {

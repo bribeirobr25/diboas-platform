@@ -89,7 +89,7 @@ describe('the start page', () => {
         '/learn/conversations',
       ],
       [
-        '8 stories',
+        '9 stories',
         '/learn/bitcoin-history',
         '/learn/gold-history',
         '/learn/payment-history',
@@ -113,7 +113,7 @@ describe('the start page', () => {
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
     render(start(featured, [...talks, ...stories, ...tools]));
-    for (const text of ['6 conversations', '6 stories', '11 calculators'])
+    for (const text of ['6 conversations', '7 stories', '11 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
 
@@ -436,9 +436,23 @@ describe('the search', () => {
     expect(sent('Clear filters')).toEqual(['submit', form, 'clear', '1']);
   });
 
-  it('should pass over a topic it does not offer', () => {
+  it('should offer digital money, with Bitcoin and the stablecoins', () => {
     visit('?topic=digital');
     render(start());
+    const found = within(screen.getByRole('region', { name: 'Results' })).getAllByRole('heading', {
+      level: 3,
+    });
+    expect(found.map((h) => h.textContent)).toEqual([
+      'Bitcoin: The Human Story',
+      'What are stablecoins?',
+    ]);
+  });
+
+  it('should pass over a topic it does not offer', () => {
+    // Only a topic with two entries or more is offered.
+    const alone = entries.filter((e) => e.id !== 'stablecoins');
+    visit('?topic=digital');
+    render(start(featured, alone));
     expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
     // Also after Back, where the form was drawn before the topic came.
     window.history.replaceState({ learnQuestion: 'topic=digital', __NA: true }, '');
@@ -469,7 +483,7 @@ describe('the two areas', () => {
     expect(list.map((a) => a.getAttribute('href'))).toEqual(stories.map((s) => s.href));
     expect(
       list.map((a) => a.textContent!.match(/(Explore the timeline|Read the story) $/)?.[1])
-    ).toEqual([...Array(3).fill('Explore the timeline'), ...Array(5).fill('Read the story')]);
+    ).toEqual([...Array(3).fill('Explore the timeline'), ...Array(6).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
 });

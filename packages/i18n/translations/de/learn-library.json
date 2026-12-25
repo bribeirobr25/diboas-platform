@@ -25,7 +25,7 @@
   },
   "pageIntro": {
     "conversations": "Sieben Gespräche zum Entdecken. Eine feste Reihenfolge ist nicht nötig.",
-    "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu ein Beispiel mit ausgedachten Zahlen und ausgedachte Szenarien zum Dollar. Nichts davon ist eine Prognose."
+    "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu Beispiele mit ausgedachten Zahlen und ausgedachte Szenarien zum Dollar. Nichts davon ist eine Prognose."
   },
   "seo": {
     "conversations": {
@@ -112,7 +112,8 @@
       "gold-history": "Inflation Preise Teuerung",
       "bitcoin-history": "Krypto Kryptowährung Kryptowährungen",
       "dollar-role-scenarios": "Leitwährung Weltwährung Reservewährung Währung Währungen Wechselkurs Wechselkurse Dollarkurs US-Dollar BRICS Szenarien Zukunft Handel Ende Absturz Fall digital digitaler Entdollarisierung IWF Fed Zentralbank Zentralbanken",
-      "payment-history": "Echtzeitzahlung Instant-Überweisung schnell überweisen mobiles Geld Geld senden Ausland QR-Code M-PESA mpesa Echtzeitüberweisung Sofortüberweisung"
+      "payment-history": "Echtzeitzahlung Instant-Überweisung schnell überweisen mobiles Geld Geld senden Ausland QR-Code M-PESA mpesa Echtzeitüberweisung Sofortüberweisung",
+      "stablecoins": "USDC Krypto Blockchain Token Wallet sicher Risiko Risiken digital Geld ins Ausland schicken senden USDT Tether Pleite scheitert scheitern Wert verlieren"
     }
   },
   "kindWords": {
@@ -120,5 +121,5 @@
     "story": "Geschichte Geschichten",
     "tool": "Tool Tools Rechner Taschenrechner"
   },
-  "smallWords": "der die das den dem ein eine einen über zu zum zur für mit mein meine mir und oder im in von ist sind wird werden wie was warum wann welche wer ich man kann soll muss viel brauche möchte es am lernen anfänger"
+  "smallWords": "der die das den dem ein eine einen über zu zum zur für mit mein meine mir und oder im in von ist sind wird werden wie was warum wann welche wer ich man kann soll muss viel brauche möchte es am lernen anfänger zwischen wenn passiert"
 }

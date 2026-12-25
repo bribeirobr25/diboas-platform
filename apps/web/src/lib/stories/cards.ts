@@ -8,4 +8,5 @@ export const STORY_CARDS = [
   { id: 'growth-is-not-a-straight-line', href: ROUTES.LEARN_GROWTH },
   { id: 'germany-hyperinflation-1923', href: ROUTES.LEARN_GERMANY_1923 },
   { id: 'dollar-role-scenarios', href: ROUTES.LEARN_DOLLAR_ROLE },
+  { id: 'stablecoins', href: ROUTES.LEARN_STABLECOINS },
 ] as const satisfies readonly { id: StoryId; href: string }[];
