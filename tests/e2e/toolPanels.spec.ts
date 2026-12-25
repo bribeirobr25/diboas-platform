@@ -284,13 +284,10 @@ for (const [path, control] of [
   test(`should obey the first press after an unreadable amount: ${control} on ${path}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1280, height: 1000 });
+    // Everything in sight: scrolling, the browser would make up for the page that moves.
+    await page.setViewportSize({ width: 1280, height: 4000 });
     await goTo(page, `/en${path}`);
     await open(page);
-    // Everything in sight, so that the browser does not make up for the moved page by scrolling.
-    await toggle(page).evaluate((el) =>
-      window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100)
-    );
     await amount(page).fill('x');
     const target = panel(page).getByRole(control).last();
     const { x, y, width, height } = (await target.boundingBox())!;
