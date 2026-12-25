@@ -278,7 +278,7 @@ describe('the amounts of the tool page', () => {
     enter('burn', '10.000');
     enter('cash', '30.000');
     // 30,000 for a gap of 6,000 a month: five months.
-    expect(screen.getByText('tools-money-jobs.jobs.runway.value {"months":"5.0"}')).toBeTruthy();
+    expect(screen.getByText('tools-money-jobs.jobs.runway.value {"months":"5,0"}')).toBeTruthy();
   });
 
   it('should let the slider run to the income and stand at the essentials, read aloud as money', () => {
