@@ -8,7 +8,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 
 - Practice app with play money only (app.diboas.com)
 - Money Tools: 11 free calculators
-- Learn: seven conversations about money basics and six stories from money's history
+- Learn: seven conversations about money basics and seven stories about money's past and possible futures
 - A waitlist for businesses (diboas.com/en/business)
 
 ## Pages
@@ -21,13 +21,14 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [Conversations with Adelaide: Money in everyday life](https://diboas.com/en/tools/resources/adelaide-money-workbook): Free 12-page PDF workbook with ten conversations and exercises, to fill in or print, in English, Portuguese, Spanish and German
 - [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them
 - [Conversations](https://diboas.com/en/learn/conversations): Seven short conversations about interest, goals, saving, budgets and debt
-- [Stories](https://diboas.com/en/learn/stories): Six stories: two timelines and four articles, with sources
+- [Stories](https://diboas.com/en/learn/stories): Seven stories: two timelines and five articles, with sources
 - [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
 - [Gold: the story of a metal people value](https://diboas.com/en/learn/gold-history): 22 short illustrated stories about gold, from ancient objects to today's reserves, with sources
 - [When countries change their money](https://diboas.com/en/learn/monetary-reforms): Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources
 - [A gift designed to outlive its giver](https://diboas.com/en/learn/franklin-compound-interest): Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources
 - [Growth is not a straight line](https://diboas.com/en/learn/growth-is-not-a-straight-line): Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources
 - [When tomorrow's groceries cost more](https://diboas.com/en/learn/germany-hyperinflation-1923): Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs
+- [What if the dollar's role in the world changed?](https://diboas.com/en/learn/dollar-role-scenarios): What the dollar does in the world, what has changed since 1971, and four imagined possibilities without dates or a forecast, with sources
 - [Help](https://diboas.com/en/help): FAQ and support
 - [Security](https://diboas.com/en/security): Security information
 

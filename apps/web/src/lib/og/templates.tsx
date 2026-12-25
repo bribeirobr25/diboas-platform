@@ -67,6 +67,10 @@ const PICTURES = {
     title: ['stories', 'germany-hyperinflation-1923.title'],
     theme: 'teal',
   },
+  'learn-dollar-role-scenarios': {
+    title: ['stories', 'dollar-role-scenarios.title'],
+    theme: 'teal',
+  },
 } as const satisfies Record<string, { title?: readonly [string, string]; theme: Theme }>;
 
 export type OGPageType = keyof typeof PICTURES;

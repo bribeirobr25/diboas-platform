@@ -1529,6 +1529,12 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.
+- **Small headings** (`heads`): an `h3` before the paragraphs whose positions the registry lists, never in a folded
+  section. Splitting a paragraph moves the positions; the tests compare them with the texts in every language.
+- **`CurrencyJobs`** shows four jobs as a list of equal cards, fewer in a row when large text needs the room.
+  **`ExchangeExample`** is a table of invented numbers: each case has a line of its own above its two amounts, so words
+  and amounts stay whole on a 320 px phone with doubled text (three columns do not fit there). Its example rates must stay
+  far from any real rate of a country that speaks one of the four languages.
 - **A folded section** (`folded`) keeps its heading visible and its paragraphs in a native `<details>`. The browser opens
   it when a source leads back into it (Chromium in CI; WebKit and Firefox checked by hand), so it needs no script. It is printed open.
 - Story reading is not measured, as on the gold and Bitcoin pages.

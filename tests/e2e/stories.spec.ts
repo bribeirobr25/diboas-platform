@@ -22,9 +22,10 @@ const REFORMS = '/learn/monetary-reforms';
 const FRANKLIN = '/learn/franklin-compound-interest';
 const GROWTH = '/learn/growth-is-not-a-straight-line';
 const GERMANY = '/learn/germany-hyperinflation-1923';
+const DOLLAR = '/learn/dollar-role-scenarios';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
- * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
+ * (the heaviest language, measured on the production build when the story was published, plus 10%).
  */
 const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
   'monetary-reforms': {
@@ -46,6 +47,15 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     links: ['/tools/inflation-impact', '/learn/monetary-reforms'],
     details: false,
     html: 31_100,
+  },
+  'dollar-role-scenarios': {
+    links: [
+      '/learn/gold-history#story-gold-window-1971',
+      '/learn/monetary-reforms',
+      '/learn/gold-history',
+    ],
+    details: false,
+    html: 36_700,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -160,6 +170,51 @@ test.describe('The way back from a source', () => {
     });
 });
 
+test.describe('A story on paper and in large letters', () => {
+  for (const id of Object.keys(STORIES))
+    test(`should keep every source number in sight with letters twice as large, and no heading alone in print: ${id}`, async ({
+      page,
+    }) => {
+      for (const locale of ['de', 'pt-BR']) {
+        await page.setViewportSize({ width: 320, height: 900 });
+        await page.goto(`/${locale}/learn/${id}`);
+        await settled(page);
+        await page.locator('article').evaluate((article) => {
+          const all = [article, ...article.querySelectorAll<HTMLElement>('*')] as HTMLElement[];
+          const sizes = all.map((el) => parseFloat(getComputedStyle(el).fontSize));
+          all.forEach((el, i) =>
+            el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important')
+          );
+        });
+        const numbers = page.locator('article p a[href^="#"]');
+        expect(await numbers.count(), locale).toBeGreaterThan(0);
+        const right = await numbers.evaluateAll((els) =>
+          Math.max(...els.map((el) => el.getBoundingClientRect().right))
+        );
+        expect(right, locale).toBeLessThanOrEqual(320);
+      }
+      await page.emulateMedia({ media: 'print' });
+      const alone = await page
+        .locator('article :is(h2, h3)')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => getComputedStyle(el).breakAfter !== 'avoid')
+            .map((el) => el.textContent)
+        );
+      expect(alone).toEqual([]);
+      // The sources in print: their addresses written out, and no word about arrows that are not there.
+      const sources = page.locator('article section[aria-labelledby="story-sources-title"]');
+      await expect(sources.locator(':scope > p')).toBeHidden();
+      const printed = await sources
+        .locator('li a[target="_blank"]')
+        .evaluateAll((els) =>
+          els.map((el) => [el.getAttribute('href'), getComputedStyle(el, '::after').content])
+        );
+      expect(printed.length).toBeGreaterThan(0);
+      for (const [href, content] of printed) expect(content).toBe(`" (${href})"`);
+    });
+});
+
 test.describe('A gift designed to outlive its giver', () => {
   test('should show the whole print beside the text on a wide screen and after the first section on a phone', async ({
     page,
@@ -195,8 +250,10 @@ test.describe('A gift designed to outlive its giver', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const locale of LOCALES) {
-      await page.goto(`/${locale}${FRANKLIN}`);
+    for (const [story, locale] of [FRANKLIN, DOLLAR].flatMap((s) =>
+      LOCALES.map((l) => [s, l] as const)
+    )) {
+      await page.goto(`/${locale}${story}`);
       await settled(page);
       await page.addStyleTag({
         content: 'article table, article table * { font-size: 24px !important; }',
@@ -212,7 +269,7 @@ test.describe('A gift designed to outlive its giver', () => {
             );
           }).length
       );
-      expect(cut, locale).toBe(0);
+      expect(cut, `${story} ${locale}`).toBe(0);
     }
   });
 
@@ -335,6 +392,113 @@ test.describe("When tomorrow's groceries cost more", () => {
   });
 });
 
+test.describe("What if the dollar's role in the world changed?", () => {
+  test('should show the four jobs as equal cards, two by two on a phone and in one row on a computer', async ({
+    page,
+  }) => {
+    for (const [width, columns] of [
+      [320, 2],
+      [390, 2],
+      [1440, 4],
+    ])
+      for (const locale of ['de', 'pt-BR']) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}${DOLLAR}`);
+        await settled(page);
+        const boxes = await page.locator('article figure li').evaluateAll((els) =>
+          els.map((el) => {
+            const { left, top, width: w, height } = el.getBoundingClientRect();
+            return { left, top, w, height, cut: el.scrollWidth > el.clientWidth };
+          })
+        );
+        expect(boxes).toHaveLength(4);
+        expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(columns);
+        for (const b of boxes) {
+          expect(b.cut).toBe(false);
+          expect(b.w).toBeCloseTo(boxes[0].w, 0);
+        }
+        for (const i of [0, 2]) expect(boxes[i].height).toBeCloseTo(boxes[i + 1].height, 0);
+      }
+  });
+
+  test('should keep every amount and every word whole when the text is twice as large', async ({
+    page,
+  }) => {
+    for (const width of [320, 390])
+      for (const locale of LOCALES) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}${DOLLAR}`);
+        await settled(page);
+        await page.addStyleTag({
+          content: 'article figure :is(ul, li, table, th, td) { font-size: 32px !important; }',
+        });
+        const where = `${locale} ${width}`;
+        // Word by word: a word in two lines, or outside its own cell, can be read as another word or amount.
+        const broken = await page.locator('article figure :is(td, th)').evaluateAll((els) =>
+          els.flatMap((el) => {
+            const node = el.firstChild as Text;
+            const box = el.getBoundingClientRect();
+            return [...node.data.matchAll(/\S+/g)].flatMap(({ 0: word, index }) => {
+              const range = document.createRange();
+              range.setStart(node, index);
+              range.setEnd(node, index + word.length);
+              const { left, right } = range.getBoundingClientRect();
+              const whole = range.getClientRects().length === 1;
+              return whole && left >= box.left - 1 && right <= box.right + 1 ? [] : [word];
+            });
+          })
+        );
+        expect(broken, where).toEqual([]);
+        expect(await page.locator('article td').count(), where).toBe(6);
+        const cards = await page.locator('article figure li').evaluateAll((els) =>
+          els.map((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().right <= el.getBoundingClientRect().right;
+          })
+        );
+        expect(cards, where).toEqual(Array(4).fill(true));
+      }
+  });
+
+  test('should place each small heading nearer to its own paragraph than to the one before', async ({
+    page,
+  }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/de${DOLLAR}`);
+      await settled(page);
+      const gaps = await page.locator('article h3').evaluateAll((els) =>
+        els.map((el) => {
+          const box = (e: Element) => e.getBoundingClientRect();
+          return [
+            box(el).top - box(el.previousElementSibling!).bottom,
+            box(el.nextElementSibling!).top - box(el).bottom,
+          ];
+        })
+      );
+      expect(gaps).toHaveLength(12);
+      for (const [before, after] of gaps) {
+        expect(after).toBeGreaterThan(0);
+        expect(before).toBeGreaterThan(after * 2);
+      }
+    }
+  });
+
+  test('should open the gold story of 1971 and the currency reforms', async ({ page }) => {
+    await page.goto(`/en${DOLLAR}`);
+    await settled(page);
+    await page.getByRole('link', { name: 'The official promise about gold ends' }).click();
+    await expect(page.locator('[role="dialog"][aria-modal="true"]')).toContainText(
+      read('en', 'gold-history').stories['gold-window-1971'].title
+    );
+    await page.goto(`/en${DOLLAR}`);
+    await settled(page);
+    await page.locator('article').getByRole('link', { name: 'When countries change' }).click();
+    await expect(page).toHaveURL(/\/en\/learn\/monetary-reforms$/);
+  });
+});
+
 for (const [id, expected] of Object.entries(STORIES))
   for (const locale of LOCALES) {
     test(`should serve ${id} in ${locale}: whole, light and accessible at every width`, async ({
@@ -371,7 +535,7 @@ for (const [id, expected] of Object.entries(STORIES))
         await page.setViewportSize({ width, height: 800 });
         // Measured on the words: the page clips sideways overflow, so its scroll width hides it.
         const cut = await page
-          .locator('article :is(h1,h2,p,li,summary,a,span,caption,th,td,figcaption,img)')
+          .locator('article :is(h1,h2,h3,p,li,summary,a,span,caption,th,td,figcaption,img)')
           .evaluateAll((els) =>
             els
               .filter((el) => {

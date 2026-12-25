@@ -38,6 +38,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/learn/franklin-compound-interest': 0.7,
   '/learn/growth-is-not-a-straight-line': 0.7,
   '/learn/germany-hyperinflation-1923': 0.7,
+  '/learn/dollar-role-scenarios': 0.7,
   // Phase 6C — Money Tools (Tier 1)
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
@@ -123,6 +124,7 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/learn/franklin-compound-interest': 'learn-franklin-compound-interest',
   '/learn/growth-is-not-a-straight-line': 'learn-growth-is-not-a-straight-line',
   '/learn/germany-hyperinflation-1923': 'learn-germany-hyperinflation-1923',
+  '/learn/dollar-role-scenarios': 'learn-dollar-role-scenarios',
   // M3c — per-view OG cards.
   '/market/bitcoin': 'market-bitcoin',
   '/market/backdrop': 'market-backdrop',

@@ -15,6 +15,16 @@ export interface FeaturedList {
 
 export const FEATURED: readonly FeaturedList[] = [
   {
+    from: '2026-12-30',
+    stories: [
+      'gold-history',
+      'dollar-role-scenarios',
+      'monetary-reforms',
+      'franklin-compound-interest',
+      'germany-hyperinflation-1923',
+    ],
+  },
+  {
     from: '2026-12-25',
     stories: [
       'gold-history',
