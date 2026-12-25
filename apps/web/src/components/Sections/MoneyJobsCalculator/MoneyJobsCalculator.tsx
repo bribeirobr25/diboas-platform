@@ -28,7 +28,7 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
 import { useResultShare } from '@/hooks/useResultShare';
 import { marketDataService, LOCALE_CURRENCY } from '@/lib/market-data';
-import { formatCurrency } from '@/lib/compound-interest';
+import { formatCurrency, formatNumber } from '@/lib/compound-interest';
 import { calculateCompoundProjectionHedged } from '@/lib/compound-interest/calculatorHedged';
 import {
   MONEY_JOBS_COST_LINE_YEARS,
@@ -68,6 +68,8 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
 
   const localeKey = (locale ?? 'en') as SupportedLocale;
   const fmt = (v: number) => formatCurrency(v, localeKey, { maximumFractionDigits: 0 });
+  const months = (count: number) =>
+    formatNumber(count, localeKey, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   // The projection table always comes from the hedged engine, which hedges every non-USD
   // locale; the plan's own `hedged` is false on its early exits (fund already funded), so it
   // cannot gate the table's marker (W-B audit 2026-11-12).
@@ -394,7 +396,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   <p className={styles.stateHeadline}>{t('runway.headline')}</p>
                   <p className={styles.stateBody}>
                     {t('runway.body', {
-                      months: (business.runwayMonths as number).toFixed(1),
+                      months: months(business.runwayMonths as number),
                       floor: fmt(business.operatingFloor),
                     })}
                   </p>
@@ -428,7 +430,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   <JobCard
                     label={t('jobs.coverage.label')}
                     value={t('jobs.coverage.value', {
-                      months: business.grossCoverageMonths.toFixed(1),
+                      months: months(business.grossCoverageMonths),
                     })}
                     meaning={t('jobs.coverage.meaning')}
                   />
@@ -436,7 +438,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                   <JobCard
                     label={t('jobs.runway.label')}
                     value={t('jobs.runway.value', {
-                      months: (business.runwayMonths as number).toFixed(1),
+                      months: months(business.runwayMonths as number),
                     })}
                     meaning={t('jobs.runway.meaning')}
                   />
@@ -470,7 +472,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                       {/* Runway-led plan (decision 9): idle-cash table HELD. */}
                       <p className={styles.planLine}>
                         {t('plan.runwayLed', {
-                          months: (business.runwayMonths as number).toFixed(1),
+                          months: months(business.runwayMonths as number),
                           floor: fmt(business.operatingFloor),
                         })}
                       </p>
