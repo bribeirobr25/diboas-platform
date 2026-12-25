@@ -42,7 +42,7 @@ export function Carousel({ stories, index, text, onStep, onOpen }: CarouselProps
     focusPicture(stories[to].id);
     onStep(to);
   }
-  const { drag, handlers, consumeDragClick } = useCarouselDrag((direction) =>
+  const { drag, handlers, consumeDragClick } = useCarouselDrag(stage, (direction) =>
     step(index + direction)
   );
   const current = stories[index];
