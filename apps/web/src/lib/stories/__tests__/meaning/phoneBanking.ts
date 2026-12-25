@@ -1,4 +1,4 @@
-import type { Meaning } from './types';
+import { SAFE, type Meaning } from './types';
 
 export const phoneBanking: Meaning = {
   titles: {
@@ -97,8 +97,8 @@ export const phoneBanking: Meaning = {
       'Sie sagen dir nicht, welchen du wählen sollst',
     ],
   },
-  // The page's own test refuses the word "safe".
   never: [
+    SAFE,
     {
       words:
         /\bprotected|protegid[oa]|geschützt|zuverlässig|always better|sempre melhor|siempre mejor|immer besser/i,

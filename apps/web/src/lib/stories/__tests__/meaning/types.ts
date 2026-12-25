@@ -19,5 +19,7 @@ export interface Meaning {
 /** "Seguro de depósitos" names an insurance, and is the only honest use of the word. */
 export const SAFE = {
   words: /\bsafe(r|st|ly|ty)?\b|\bsegur[oa]s?\b|\bsicher(e[rsnm]?|heit)?\b/i,
-  allowed: /(o|el|ese|do|con|com|que el|um|un) seguro( de depósitos)?|seguro de depósitos/gi,
+  // A whole word before it: "tão seguro" is praise, "o seguro" is an insurance.
+  allowed:
+    /(?<!\p{L})(o|el|ese|do|con|com|um|un) seguro( de depósitos)?(?! como| quanto| que)|seguro de depósitos/giu,
 } as const;

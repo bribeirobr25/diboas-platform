@@ -1199,29 +1199,21 @@ describe('the story of the bank in the phone', () => {
     expect(new Set(found)).toEqual(new Set(['100']));
   });
 
-  it.each(SUPPORTED_LOCALES)(
-    'should never praise a service as safe, nor speak of earning or of diBoaS, in %s',
-    (l) => {
-      const { earn, earnNear } = JSON.parse(
-        readFileSync(path.join(TRANSLATIONS, '../../../config/genius-wall-patterns.json'), 'utf8')
-      );
-      // "Seguro de depósitos" names an insurance, and is the only honest use of the word here.
-      const SAFE = /\bsafe(r|st|ly|ty)?\b|\bsegur[oa]s?\b|\bsicher(e[rsnm]?|heit)?\b/i;
-      const insurance =
-        /(o|el|ese|do|con|com|que el|um) seguro( de depósitos)?|seguro de depósitos/gi;
-      const page = Object.entries(flat(l)).filter(([key]) =>
-        key.startsWith('stories.phone-banking.')
-      );
-      expect(page.length).toBeGreaterThan(50);
-      for (const [key, text] of page) {
-        expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
-        expect(text, key).not.toMatch(/diboas/i);
-        expect(text.replace(insurance, ''), key).not.toMatch(SAFE);
-      }
-      for (const praise of ['a safe app', 'um app seguro', 'una app segura', 'eine sichere App'])
-        expect(praise.replace(insurance, '')).toMatch(SAFE);
+  it.each(SUPPORTED_LOCALES)('should never speak of earning or of diBoaS, in %s', (l) => {
+    const { earn, earnNear } = JSON.parse(
+      readFileSync(path.join(TRANSLATIONS, '../../../config/genius-wall-patterns.json'), 'utf8')
+    );
+    const page = Object.entries(flat(l)).filter(([key]) =>
+      key.startsWith('stories.phone-banking.')
+    );
+    expect(page.length).toBeGreaterThan(50);
+    for (const [key, text] of page) {
+      expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
+      expect(text, key).not.toMatch(/diboas/i);
     }
-  );
+    for (const praise of ['a safe app', 'um app seguro', 'una app segura', 'eine sichere App'])
+      expect(praise.replace(insurance, '')).toMatch(SAFE);
+  });
 });
 
 describe('the story of the three hyperinflations', () => {
