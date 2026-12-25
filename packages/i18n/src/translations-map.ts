@@ -50,6 +50,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-gold-history" */ '../translations/en/gold-history.json'
       ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-en-story-timeline" */ '../translations/en/story-timeline.json'
+      ).then(resolveDefault),
     stories: () =>
       import(/* webpackChunkName: "i18n-en-stories" */ '../translations/en/stories.json').then(
         resolveDefault
@@ -196,6 +200,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'gold-history': () =>
       import(
         /* webpackChunkName: "i18n-de-gold-history" */ '../translations/de/gold-history.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-de-story-timeline" */ '../translations/de/story-timeline.json'
       ).then(resolveDefault),
     stories: () =>
       import(/* webpackChunkName: "i18n-de-stories" */ '../translations/de/stories.json').then(
@@ -344,6 +352,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-gold-history" */ '../translations/es/gold-history.json'
       ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-es-story-timeline" */ '../translations/es/story-timeline.json'
+      ).then(resolveDefault),
     stories: () =>
       import(/* webpackChunkName: "i18n-es-stories" */ '../translations/es/stories.json').then(
         resolveDefault
@@ -490,6 +502,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'gold-history': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-gold-history" */ '../translations/pt-BR/gold-history.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-story-timeline" */ '../translations/pt-BR/story-timeline.json'
       ).then(resolveDefault),
     stories: () =>
       import(

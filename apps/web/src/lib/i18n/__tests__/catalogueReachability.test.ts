@@ -72,6 +72,15 @@ const FAMILIES: ReadonlyArray<{ family: RegExp; files: readonly string[] }> = [
       'apps/web/src/app/[locale]/(landing)/market/MarketViewShell.tsx',
     ],
   },
+  // Every story timeline (docs #421) renders through one set of components.
+  {
+    family: /^gold-history$/,
+    files: [
+      'apps/web/src/components/Pages/StoryTimeline/StoryTimeline.tsx',
+      'apps/web/src/components/Pages/StoryTimeline/TimelineStoryDialog.tsx',
+      'apps/web/src/components/Pages/StoryTimeline/useTimelineText.ts',
+    ],
+  },
   {
     family: /^tools-/,
     files: [

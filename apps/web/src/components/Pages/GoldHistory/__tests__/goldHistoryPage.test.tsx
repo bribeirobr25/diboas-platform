@@ -18,13 +18,13 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 }));
 
 import { GoldHistoryPage } from '../GoldHistoryPage';
-import { GoldPicture } from '../GoldPicture';
-import type { GoldStory } from '../useGoldText';
+import { TimelinePicture } from '../../StoryTimeline/TimelinePicture';
+import type { TimelineStory } from '../../StoryTimeline/useTimelineText';
 
 const messages = (locale: string) =>
   Object.assign(
     {},
-    ...['gold-history', 'learn'].map((ns) =>
+    ...['gold-history', 'story-timeline', 'learn'].map((ns) =>
       flattenMessages(
         JSON.parse(
           readFileSync(
@@ -54,7 +54,7 @@ const renderPage = (locale = 'en') =>
     </IntlProvider>
   );
 const read = () => document.querySelector<HTMLElement>('.cinema-object.is-current') as HTMLElement;
-const stage = () => [...document.querySelectorAll<HTMLElement>('#gold-stage .cinema-object')];
+const stage = () => [...document.querySelectorAll<HTMLElement>('#timeline-stage .cinema-object')];
 const title = (id: string) => en[`gold-history.stories.${id}.title`];
 
 beforeEach(() => {
@@ -84,7 +84,7 @@ describe('GoldHistoryPage', () => {
         for (const term of e.terms) expect(text).toContain(m[`gold-history.glossary.${term}`]);
         for (const s of e.sources) expect(text).toContain(s.name);
         // A drawing says it is not historical; a real picture never does, and shows its caption and credit.
-        const drawn = m['gold-history.ui.illustration'];
+        const drawn = m['story-timeline.ui.illustration'];
         if (e.image.kind === 'drawing') expect(text).toContain(drawn);
         else {
           expect(text).not.toContain(drawn);
@@ -96,16 +96,16 @@ describe('GoldHistoryPage', () => {
           m[`gold-history.stories.${e.id}.imageAlt`]
         );
         // Behind the dialog the timeline says when, where, how sure and what, and the note on advice stands below it.
-        const shown = document.getElementById('gold-current')?.textContent ?? '';
+        const shown = document.getElementById('timeline-current')?.textContent ?? '';
         for (const field of ['dateLabel', 'place', 'title', 'lead'])
           expect(shown, `${e.id}.${field}`).toContain(m[`gold-history.stories.${e.id}.${field}`]);
         expect(shown).toContain(
-          m[e.record === 'report' ? 'gold-history.ui.report' : 'gold-history.ui.historical']
+          m[e.record === 'report' ? 'story-timeline.ui.report' : 'story-timeline.ui.historical']
         );
-        expect(shown.includes(m['gold-history.ui.approximate'])).toBe(e.approximate === true);
-        expect(document.body.textContent).toContain(m['gold-history.ui.disclaimer']);
+        expect(shown.includes(m['story-timeline.ui.approximate'])).toBe(e.approximate === true);
+        expect(document.body.textContent).toContain(m['story-timeline.ui.disclaimer']);
         // The stage behind the dialog carries the same label or caption.
-        expect(document.querySelector('#gold-caption')?.textContent).toBe(
+        expect(document.querySelector('#timeline-caption')?.textContent).toBe(
           e.image.kind === 'drawing' ? drawn : m[`gold-history.stories.${e.id}.caption`]
         );
         cleanup();
@@ -125,7 +125,7 @@ describe('GoldHistoryPage', () => {
       screen.getAllByRole('tab').map((tab) => tab.querySelector('small')?.textContent)
     ).toEqual(Array.from({ length: 22 }, (_, i) => `${i < 9 ? '0' : ''}${i + 1}`));
     fireEvent.click(screen.getAllByRole('tab')[21]);
-    expect(steps.textContent).toBe(`Story 22 of 22${en['gold-history.ui.end']}`);
+    expect(steps.textContent).toBe(`Story 22 of 22${en['gold-history.page.end']}`);
   });
 
   it('should show the first story, 22 ruler tabs and a disabled Previous at the start', () => {
@@ -146,7 +146,7 @@ describe('GoldHistoryPage', () => {
   it('should end with the closing sentence and a disabled Next', () => {
     open('#event-gold-reserves-report-2026');
     renderPage();
-    expect(screen.getByText(en['gold-history.ui.end'])).toBeTruthy();
+    expect(screen.getByText(en['gold-history.page.end'])).toBeTruthy();
     expect(
       [...document.querySelectorAll<HTMLButtonElement>('.cinema-navigation button')][1].disabled
     ).toBe(true);
@@ -160,9 +160,9 @@ describe('GoldHistoryPage', () => {
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(title('uk-leaves-gold'));
     const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as Element;
     fireEvent.keyDown(tab(), { key: 'End' });
-    expect(tab().id).toBe('gold-tab-gold-reserves-report-2026');
+    expect(tab().id).toBe('timeline-tab-gold-reserves-report-2026');
     fireEvent.keyDown(tab(), { key: 'Home' });
-    expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+    expect(tab().id).toBe('timeline-tab-egypt-gold-jewellery');
   });
 
   it('should show the first story for an address it does not know', () => {
@@ -197,7 +197,7 @@ describe('GoldHistoryPage', () => {
     expect(document.title).toBe(`${title(goldEvents[0].id)} | diBoaS`);
     fireEvent.click(within(dialog).getByText(title(goldEvents[1].id)));
     expect(document.title).toBe(`${title(goldEvents[1].id)} | diBoaS`);
-    expect(document.activeElement?.id).toBe('gold-story-title');
+    expect(document.activeElement?.id).toBe('timeline-story-title');
     act(() => {
       fireEvent.keyDown(document, { key: 'Escape' });
     });
@@ -213,8 +213,8 @@ describe('GoldHistoryPage', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     renderPage();
-    fireEvent.click(await screen.findByText(en['gold-history.ui.copy']));
-    await screen.findAllByText(en['gold-history.ui.copied']);
+    fireEvent.click(await screen.findByText(en['story-timeline.ui.copy']));
+    await screen.findAllByText(en['story-timeline.ui.copied']);
     const url = new URL(writeText.mock.calls[0][0]);
     cleanup();
     open(url.hash);
@@ -259,9 +259,9 @@ describe('GoldHistoryPage', () => {
 
   it('should filter the archive by period and label its drawings', () => {
     renderPage();
-    fireEvent.click(screen.getByRole('button', { name: en['gold-history.ui.explore'] }));
+    fireEvent.click(screen.getByRole('button', { name: en['story-timeline.ui.explore'] }));
     const drawn = goldEvents.filter((e) => e.image.kind === 'drawing');
-    expect(screen.getAllByText(en['gold-history.ui.illustration'])).toHaveLength(drawn.length);
+    expect(screen.getAllByText(en['story-timeline.ui.illustration'])).toHaveLength(drawn.length);
     fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'ancient' } });
     expect(
       [...document.querySelectorAll('[data-id]')].map((r) => r.getAttribute('data-id'))
@@ -305,11 +305,11 @@ describe('GoldHistoryPage', () => {
     renderPage();
     const tab = () => document.querySelector('[role="tab"][aria-selected="true"]') as Element;
     fireEvent.keyDown(tab(), { key: 'ArrowRight', altKey: true });
-    expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+    expect(tab().id).toBe('timeline-tab-egypt-gold-jewellery');
     fireEvent.keyDown(tab(), { key: 'ArrowRight' });
-    expect(tab().id).toBe('gold-tab-lydia-gold-coin');
+    expect(tab().id).toBe('timeline-tab-lydia-gold-coin');
     fireEvent.keyDown(tab(), { key: 'ArrowLeft' });
-    expect(tab().id).toBe('gold-tab-egypt-gold-jewellery');
+    expect(tab().id).toBe('timeline-tab-egypt-gold-jewellery');
   });
 
   it.each([
@@ -339,7 +339,7 @@ describe('GoldHistoryPage', () => {
           // Under the heading of the related links, also where it is the only one.
           const list = article.closest('ul');
           expect(list?.previousElementSibling?.textContent).toBe(
-            messages(l)['gold-history.ui.related']
+            messages(l)['story-timeline.ui.related']
           );
         }
         cleanup();
@@ -356,7 +356,9 @@ describe('GoldHistoryPage', () => {
       ['de', 'Wähle eine Geschichte aus, um sie auf der Zeitleiste zu sehen.', '0 Geschichten'],
     ]) {
       renderPage(l);
-      fireEvent.click(screen.getByRole('button', { name: messages(l)['gold-history.ui.explore'] }));
+      fireEvent.click(
+        screen.getByRole('button', { name: messages(l)['story-timeline.ui.explore'] })
+      );
       // Between the count and the stories it speaks of.
       const said = screen.getByText(hint);
       expect(said.nextElementSibling?.tagName).toBe('UL');
@@ -376,7 +378,7 @@ describe('GoldHistoryPage', () => {
     ['de', 'Simbabwe', '1 Geschichte'],
   ])('should count one story in the singular in %s', (l, query, one) => {
     renderPage(l);
-    fireEvent.click(screen.getByRole('button', { name: messages(l)['gold-history.ui.explore'] }));
+    fireEvent.click(screen.getByRole('button', { name: messages(l)['story-timeline.ui.explore'] }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: query } });
     expect(within(screen.getByRole('dialog')).getAllByRole('status')[0].textContent).toBe(one);
   });
@@ -400,13 +402,13 @@ describe('GoldHistoryPage', () => {
       value: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
     });
     renderPage();
-    fireEvent.click(await screen.findByText(en['gold-history.ui.copy']));
-    expect(await screen.findByText(en['gold-history.ui.copyError'])).toBeTruthy();
+    fireEvent.click(await screen.findByText(en['story-timeline.ui.copy']));
+    expect(await screen.findByText(en['story-timeline.ui.copyError'])).toBeTruthy();
   });
 
   it('should search and filter the archive, explain an empty result and keep the filters', async () => {
     renderPage();
-    const explore = screen.getByRole('button', { name: en['gold-history.ui.explore'] });
+    const explore = screen.getByRole('button', { name: en['story-timeline.ui.explore'] });
     fireEvent.click(explore);
     const rows = () => document.querySelectorAll('[data-id]');
     expect(rows()).toHaveLength(22);
@@ -421,11 +423,11 @@ describe('GoldHistoryPage', () => {
     expect([...rows()].map((r) => r.getAttribute('data-id'))).toContain('california-gold-rush');
     fireEvent.change(box, { target: { value: 'zzzz' } });
     expect(rows()).toHaveLength(0);
-    expect(screen.getByText(en['gold-history.ui.emptyHint'])).toBeTruthy();
-    fireEvent.click(screen.getByText(en['gold-history.ui.reset']));
+    expect(screen.getByText(en['story-timeline.ui.emptyHint'])).toBeTruthy();
+    fireEvent.click(screen.getByText(en['story-timeline.ui.reset']));
     fireEvent.change(screen.getAllByRole('combobox')[1], { target: { value: 'reserves' } });
     expect(rows()).toHaveLength(goldEvents.filter((e) => e.topic === 'reserves').length);
-    fireEvent.click(screen.getByLabelText(en['gold-history.ui.back']));
+    fireEvent.click(screen.getByLabelText(en['story-timeline.ui.back']));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(explore);
     expect(rows()).toHaveLength(goldEvents.filter((e) => e.topic === 'reserves').length);
@@ -436,7 +438,7 @@ describe('GoldHistoryPage', () => {
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
     vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('/broken.avif');
     renderPage();
-    expect(within(read()).getByTestId('gold-picture-missing')).toBeTruthy();
+    expect(within(read()).getByTestId('timeline-picture-missing')).toBeTruthy();
   });
 
   it('should keep a picture that has not chosen its file yet', () => {
@@ -444,7 +446,7 @@ describe('GoldHistoryPage', () => {
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
     vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('');
     renderPage();
-    expect(screen.queryByTestId('gold-picture-missing')).toBeNull();
+    expect(screen.queryByTestId('timeline-picture-missing')).toBeNull();
   });
 
   it('should load only the first picture at once, resize photographs only, and not announce a small copy', () => {
@@ -452,8 +454,8 @@ describe('GoldHistoryPage', () => {
       const story = {
         image: { ...goldEvents[0].image, kind, file: '/assets/x.avif' },
         imageAlt: 'words',
-      } as unknown as GoldStory;
-      const { container } = render(<GoldPicture story={story} sizes="96px" {...props} />);
+      } as unknown as TimelineStory;
+      const { container } = render(<TimelinePicture story={story} sizes="96px" {...props} />);
       return container.querySelector('img')!;
     };
     const photo = show('photo', { eager: true });
@@ -468,10 +470,10 @@ describe('GoldHistoryPage', () => {
     renderPage();
     const words = en[`gold-history.stories.${goldEvents[0].id}.imageAlt`];
     fireEvent.error(within(read()).getByRole('img'));
-    expect(within(read()).getByTestId('gold-picture-missing').textContent).toBe(words);
+    expect(within(read()).getByTestId('timeline-picture-missing').textContent).toBe(words);
     const next = document.querySelectorAll('.cinema-navigation button')[1];
     fireEvent.click(next);
-    expect(within(read()).queryByTestId('gold-picture-missing')).toBeNull();
+    expect(within(read()).queryByTestId('timeline-picture-missing')).toBeNull();
     // As a neighbour it keeps quiet, and says its words again when it is the current story.
     expect(screen.queryByText(words)).toBeNull();
     fireEvent.click(document.querySelectorAll('.cinema-navigation button')[0]);
@@ -525,7 +527,7 @@ describe('GoldHistoryPage', () => {
     ],
   ])('should name the six periods briefly, with their full name spoken, in %s', (l, names) => {
     renderPage(l);
-    const nav = screen.getByRole('navigation', { name: messages(l)['gold-history.ui.periods'] });
+    const nav = screen.getByRole('navigation', { name: messages(l)['story-timeline.ui.periods'] });
     const buttons = within(nav).getAllByRole('button');
     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(names);
     expect(buttons.map((b) => b.textContent)).toEqual(names.map((n) => n.split(':')[0]));
@@ -550,10 +552,10 @@ describe('GoldHistoryPage', () => {
       screen.getByRole('link', { name: 'Back to Learn' }),
       screen.getByRole('heading', { level: 1 }),
       screen.getByText(en['gold-history.page.intro']),
-      screen.getByRole('navigation', { name: en['gold-history.ui.periods'] }),
+      screen.getByRole('navigation', { name: en['story-timeline.ui.periods'] }),
       screen.getByRole('heading', { level: 2 }),
       read(),
-      document.getElementById('gold-caption') as HTMLElement,
+      document.getElementById('timeline-caption') as HTMLElement,
       document.querySelector('.cinema-navigation') as HTMLElement,
       screen.getByRole('tablist'),
     ];
@@ -592,7 +594,7 @@ describe('GoldHistoryPage', () => {
       ['bretton-woods', 5],
       ['gold-reserves-report-2026', 3],
     ] as const) {
-      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      fireEvent.click(document.getElementById(`timeline-tab-${id}`) as HTMLElement);
       expect(stage(), id).toHaveLength(shown);
       expect(stage().filter((b) => b.tabIndex === 0)).toEqual([read()]);
       expect(read().getAttribute('data-story')).toBe(id);
@@ -681,7 +683,7 @@ describe('GoldHistoryPage', () => {
     const view = Object.assign(new EventTarget(), { scale: 1 });
     vi.stubGlobal('visualViewport', view);
     renderPage();
-    const el = document.getElementById('gold-stage')!;
+    const el = document.getElementById('timeline-stage')!;
     const at = (scale: number) => {
       view.scale = scale;
       view.dispatchEvent(new Event('resize'));
@@ -732,7 +734,7 @@ describe('GoldHistoryPage', () => {
   it("should give the current button its picture's words and caption", () => {
     renderPage();
     for (const id of ['egypt-gold-jewellery', 'mali-gold-trade']) {
-      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      fireEvent.click(document.getElementById(`timeline-tab-${id}`) as HTMLElement);
       const ids = read().getAttribute('aria-describedby')?.split(' ') ?? [];
       expect(ids).toHaveLength(2);
       const [art, caption] = ids.map((i) => document.getElementById(i) as HTMLElement);
@@ -740,11 +742,11 @@ describe('GoldHistoryPage', () => {
       expect(art.querySelector('img')?.alt).toBe(en[`gold-history.stories.${id}.imageAlt`]);
       expect(caption.textContent).toBe(
         id === 'mali-gold-trade'
-          ? en['gold-history.ui.illustration']
+          ? en['story-timeline.ui.illustration']
           : en[`gold-history.stories.${id}.caption`]
       );
       // The neighbours are not announced: the ruler names every story.
-      expect(document.querySelectorAll('#gold-stage [aria-describedby]')).toHaveLength(1);
+      expect(document.querySelectorAll('#timeline-stage [aria-describedby]')).toHaveLength(1);
       expect(screen.getAllByRole('img')).toHaveLength(1);
     }
   });
@@ -760,7 +762,8 @@ describe('GoldHistoryPage', () => {
 
   it('should show large figures only for an exact year', () => {
     renderPage();
-    const large = () => document.querySelector('#gold-stage > [aria-hidden="true"]')?.textContent;
+    const large = () =>
+      document.querySelector('#timeline-stage > [aria-hidden="true"]')?.textContent;
     for (const [id, year] of [
       ['egypt-gold-jewellery', undefined],
       ['lydia-gold-coin', undefined],
@@ -768,7 +771,7 @@ describe('GoldHistoryPage', () => {
       ['mali-gold-trade', '1324'],
       ['gold-window-1971', '1971'],
     ]) {
-      fireEvent.click(document.getElementById(`gold-tab-${id}`) as HTMLElement);
+      fireEvent.click(document.getElementById(`timeline-tab-${id}`) as HTMLElement);
       expect(large(), id).toBe(year);
     }
   });
@@ -777,7 +780,7 @@ describe('GoldHistoryPage', () => {
     const wide = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(500);
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300);
     renderPage();
-    const bar = screen.getByRole('navigation', { name: en['gold-history.ui.periods'] });
+    const bar = screen.getByRole('navigation', { name: en['story-timeline.ui.periods'] });
     const at = (left: number) => {
       bar.scrollLeft = left;
       fireEvent.scroll(bar);
@@ -808,7 +811,7 @@ describe('GoldHistoryPage', () => {
     const scrolled = async (byHand?: number) => {
       left = 100;
       renderPage();
-      const bar = screen.getByRole('navigation', { name: en['gold-history.ui.periods'] });
+      const bar = screen.getByRole('navigation', { name: en['story-timeline.ui.periods'] });
       expect(bar.scrollLeft).toBe(100);
       if (byHand) bar.scrollLeft = byHand;
       left = 130;

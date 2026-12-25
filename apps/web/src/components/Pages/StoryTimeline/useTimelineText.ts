@@ -1,10 +1,10 @@
 'use client';
-/** Every story text of the page, read from the `gold-history` catalogue by story id. Interface texts use literal ids. */
+/** Every story text of a timeline, read from its own catalogue by story id. Interface texts are shared by all (`story-timeline`) and use literal ids. */
 import { useMemo } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
-import type { GoldEvent } from '@/lib/gold-history/types';
+import type { TimelineDefinition, TimelineEvent } from '@/lib/timelines/types';
 
-export interface GoldStory extends GoldEvent {
+export interface TimelineStory extends TimelineEvent {
   title: string;
   lead: string;
   dateLabel: string;
@@ -24,30 +24,34 @@ export interface GoldStory extends GoldEvent {
   status: string;
 }
 
-export function useGoldText() {
+export function useTimelineText(timeline: TimelineDefinition) {
+  const { namespace } = timeline;
   const intl = useTranslation();
   return useMemo(() => {
     const t = (id: string, values?: Record<string, string | number>) =>
       String(intl.formatMessage({ id }, values));
-    const yearLabel = (e: GoldEvent) => {
-      const year = e.year < 0 ? t('gold-history.ui.bceYear', { year: String(-e.year) }) : e.year;
-      return e.approximate ? t('gold-history.ui.approxYear', { year: String(year) }) : String(year);
+    const yearLabel = (e: TimelineEvent) => {
+      const year = e.year < 0 ? t('story-timeline.ui.bceYear', { year: String(-e.year) }) : e.year;
+      return e.approximate
+        ? t('story-timeline.ui.approxYear', { year: String(year) })
+        : String(year);
     };
     return {
+      timeline,
       locale: intl.locale,
-      numberLocale: t('gold-history.formats.numberLocale'),
+      numberLocale: t('story-timeline.formats.numberLocale'),
       t,
       formatDate: (iso: string) =>
-        new Date(`${iso}T12:00:00Z`).toLocaleDateString(t('gold-history.formats.dateLocale'), {
+        new Date(`${iso}T12:00:00Z`).toLocaleDateString(t('story-timeline.formats.dateLocale'), {
           day: 'numeric',
           month: 'long',
           year: 'numeric',
           timeZone: 'UTC',
         }),
-      story: (e: GoldEvent): GoldStory => {
-        const text = (field: string) => t(`gold-history.stories.${e.id}.${field}`);
+      story: (e: TimelineEvent): TimelineStory => {
+        const text = (field: string) => t(`${namespace}.stories.${e.id}.${field}`);
         const record =
-          e.record === 'report' ? t('gold-history.ui.report') : t('gold-history.ui.historical');
+          e.record === 'report' ? t('story-timeline.ui.report') : t('story-timeline.ui.historical');
         return {
           ...e,
           title: text('title'),
@@ -60,14 +64,14 @@ export function useGoldText() {
           imageAlt: text('imageAlt'),
           caption: e.image.kind === 'original' ? text('caption') : null,
           keywords: text('keywords'),
-          periodName: t(`gold-history.periods.${e.period}`),
-          topicName: t(`gold-history.topics.${e.topic}`),
+          periodName: t(`${namespace}.periods.${e.period}`),
+          topicName: t(`${namespace}.topics.${e.topic}`),
           yearLabel: yearLabel(e),
-          status: e.approximate ? `${record} · ${t('gold-history.ui.approximate')}` : record,
+          status: e.approximate ? `${record} · ${t('story-timeline.ui.approximate')}` : record,
         };
       },
     };
-  }, [intl]);
+  }, [intl, timeline, namespace]);
 }
 
-export type GoldText = ReturnType<typeof useGoldText>;
+export type TimelineText = ReturnType<typeof useTimelineText>;
