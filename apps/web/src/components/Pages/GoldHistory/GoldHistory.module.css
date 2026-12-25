@@ -1,17 +1,8 @@
-/* /learn/gold-history. Tokens only. The page is paper; one forest card carries the current story. */
+/* /learn/gold-history. Tokens only. The page is paper; one dark stage carries the current story and the chronology. */
 .root {
   background: var(--surface-paper);
   color: var(--text-on-paper);
   font-family: var(--font-family-primary);
-}
-
-.page {
-  max-width: var(--container-max-width-standard);
-  margin: 0 auto;
-  padding: calc(var(--nav-height) + var(--spacing-3xl)) var(--spacing-lg) var(--spacing-6xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
 }
 
 .root button,
@@ -32,16 +23,12 @@
   outline-offset: 2px;
 }
 
-.card button:focus-visible {
-  outline-color: var(--gold-history-accent);
-}
-
 .dialog :is(button, a, input, select, h2):focus-visible {
   outline: 3px solid var(--accent-action-text);
   outline-offset: 2px;
 }
 
-/* Header */
+/* The head of the page, on paper */
 .back {
   display: inline-flex;
   align-items: center;
@@ -56,132 +43,275 @@
   text-decoration: underline;
 }
 
-.header h1 {
+.intro {
+  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--spacing-md)) var(--spacing-lg) var(--spacing-md);
+}
+
+.intro h1 {
   margin: 0;
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
   line-height: var(--line-height-tight);
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
-.header p {
-  margin: var(--spacing-sm) 0 0;
-  max-width: 72ch;
+.intro p {
+  margin: var(--spacing-xs) 0 0;
+  max-width: 90ch;
   color: var(--text-on-paper-muted);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
 }
 
-/* Periods and archive */
-.periods {
-  display: flex;
-  gap: var(--spacing-sm);
-  overflow-x: auto;
-  /* room for the focus ring inside the scrolling strip */
-  padding: var(--spacing-xs-plus);
-  margin: 0 calc(-1 * var(--spacing-xs-plus));
+/* The dark part. `clip`, not `hidden`: a focus or a script can still scroll a hidden overflow, and the picture then
+   stays pushed aside. `hidden` is for browsers that do not know the word. */
+.cinema {
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--gold-history-ground);
+  color: var(--text-on-ink);
+  scroll-margin-top: var(--nav-height);
 }
 
-.periods button {
+.cinema button:focus-visible {
+  outline-color: var(--gold-history-accent);
+}
+
+/* Periods and archive */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-lg);
+  max-width: var(--container-max-width-wide);
+  margin: 0 auto;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--gold-history-line);
+}
+
+.periodBar {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--gold-history-line);
+  border-radius: var(--radius-pill);
+}
+
+/* An edge that hides names fades (usePeriodBar.ts). Any opaque colour does for a mask. */
+.periodBar[data-fade='end'] {
+  mask-image: linear-gradient(
+    to left,
+    transparent,
+    var(--gold-history-ground) var(--spacing-custom-56)
+  );
+}
+
+.periodBar[data-fade='start'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--gold-history-ground) var(--spacing-custom-56)
+  );
+}
+
+.periodBar[data-fade='both'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--gold-history-ground) var(--spacing-custom-56) calc(100% - var(--spacing-custom-56)),
+    transparent
+  );
+}
+
+.periodBar button {
   flex: 0 0 auto;
   min-height: var(--consent-settings-min-target);
-  padding: var(--spacing-sm) var(--spacing-md-minus);
-  border: 1px solid var(--editorial-muted);
-  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   font-size: var(--font-size-sm);
 }
 
-.periods button[aria-current='true'] {
-  background: var(--gold-history-forest);
-  border-color: var(--gold-history-forest);
-  color: var(--text-on-ink);
+.root .periodBar button:focus-visible {
+  outline-offset: calc(-1 * var(--spacing-xs));
+}
+
+.periodBar button[aria-current='true'] {
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
   font-weight: var(--font-weight-semibold);
 }
 
-.explore {
-  margin-top: var(--spacing-sm);
+.root .periodBar button[aria-current='true']:focus-visible {
+  outline-color: var(--accent-action-text);
+}
+
+.exploreBar {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
   min-height: var(--consent-settings-min-target);
   border: 0;
   background: transparent;
-  font-weight: var(--font-weight-semibold);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 /* The current story */
-.card {
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-xl);
-  background: var(--gold-history-forest);
-  color: var(--text-on-ink);
-}
-
 .current {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  scroll-margin-top: calc(var(--nav-height) + var(--spacing-xl));
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-md));
 }
 
-.cardText h2 {
-  margin: var(--spacing-md-minus) 0;
+.heading {
+  max-width: var(--container-max-width-standard);
+  margin: var(--spacing-md) auto 0;
+  text-align: center;
   overflow-wrap: break-word;
+}
+
+.heading p {
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+.heading .date {
+  color: var(--gold-history-accent);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.heading .where {
+  font-size: var(--font-size-sm);
+}
+
+.heading h2 {
+  margin: var(--spacing-xs) 0;
   font-family: var(--font-family-heading);
   font-size: var(--font-size-2xl);
   line-height: var(--line-height-tight);
   text-wrap: balance;
 }
 
-.meta,
-.place {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
+.heading .headingLead {
+  max-width: 80ch;
+  margin: 0 auto;
+  font-size: var(--font-size-md);
+  text-wrap: balance;
 }
 
-.card .meta {
-  color: var(--gold-history-accent);
+/* All pictures lie in one grid cell, so the stage is as high as the current one with its label, also when the letters
+   are doubled. It reaches both edges of the screen, where the neighbours stand; on a narrow phone often only the empty
+   edge of their picture shows, so the arrows, the counter and the ruler say that there is more. */
+.stage {
+  position: relative;
+  display: grid;
+  justify-content: center;
+  margin: 0 calc(-1 * var(--spacing-lg));
+  padding: var(--spacing-sm) 0;
+  overflow: hidden;
+  overflow: clip;
+  perspective: var(--gold-history-perspective);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage[data-zoomed] {
+  touch-action: auto;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.bigYear {
+  position: absolute;
+  inset: 0 0 auto;
+  font-family: var(--font-family-heading);
+  font-size: var(--gold-history-font-size-year);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.floor {
+  position: absolute;
+  inset: 62% 0 0;
+  background: radial-gradient(ellipse at center, var(--gold-history-forest), transparent 64%);
+  transform: rotateX(55deg);
+}
+
+/* One place aside is the picture's own width and a gap: smaller, turned and further away, a neighbour then keeps clear
+   of the current picture at every width (measured for all 22 stories in gold-history.spec.ts). */
+.root .object {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: var(--gold-history-picture-width);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  scroll-margin: calc(var(--nav-height) + var(--spacing-sm)) 0 var(--spacing-sm);
+  transform: translateX(calc(var(--offset) * (100% + var(--spacing-lg))))
+    translateZ(calc(var(--distance) * var(--gold-history-depth)))
+    rotateY(calc(var(--offset) * -12deg)) scale(calc(1 - (min(var(--distance), 3) * 0.13)));
+}
+
+.root .outer {
+  display: none;
+}
+
+/* A drawing's ground is the stage's own colour: only what is lighter shows, so the large year is not cut out. */
+.drawing {
+  mix-blend-mode: lighten;
+}
+
+.objectArt {
+  display: block;
+  width: 100%;
+  height: var(--gold-history-picture-height);
+}
+
+.objectArt img {
+  pointer-events: none;
+}
+
+.readLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--consent-settings-min-target);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
 }
 
-.lead {
-  margin: 0 0 var(--spacing-lg);
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-relaxed);
-}
-
-.root .read {
-  min-height: var(--consent-settings-min-target);
-  padding: var(--spacing-md-minus) var(--spacing-lg);
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: var(--surface-paper);
-  color: var(--text-on-paper);
-  font-weight: var(--font-weight-semibold);
-}
-
-.figure {
-  margin: 0;
-}
-
-.figure figcaption {
-  margin-top: var(--spacing-sm);
+.stageCaption {
+  max-width: 68ch;
+  margin: var(--spacing-sm) auto 0;
   font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
-}
-
-.frame {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--gold-history-ground);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .picture {
@@ -197,62 +327,56 @@
   text-align: center;
 }
 
-.steps {
+.pager {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-md);
-  border-top: 1px solid var(--gold-history-line);
-}
-
-.steps p {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  text-align: center;
-}
-
-.steps button {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: var(--spacing-sm);
-  min-width: var(--consent-settings-min-target);
-  min-height: var(--consent-settings-min-target);
-  padding: var(--spacing-sm);
-  border: 1px solid var(--gold-history-line);
-  border-radius: var(--radius-lg);
-  background: transparent;
-  font-size: var(--font-size-sm);
+  gap: var(--spacing-md);
+  margin: var(--spacing-md) auto;
 }
 
-.steps button:disabled {
+.pager button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--consent-settings-min-target);
+  height: var(--consent-settings-min-target);
+  border: 1px solid var(--gold-history-line);
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.pager button:disabled {
   opacity: 0.45;
 }
 
-/* On a phone the arrows carry the step; the words stay for screen readers. */
-.steps button span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.pager div {
+  flex: 0 1 var(--gold-history-pager-width);
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: center;
 }
 
-.end {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-relaxed);
+.pager small {
+  color: var(--gold-history-accent);
+  font-size: var(--font-size-sm);
+}
+
+.pager p {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
 }
 
 /* Chronology */
 .ruler {
   position: relative;
   display: flex;
+  max-width: var(--container-max-width-wide);
+  margin: 0 auto;
   overflow-x: auto;
   padding: var(--spacing-xs-plus);
+  border-top: 1px solid var(--gold-history-line);
 }
 
 .ruler button {
@@ -261,11 +385,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-xs);
   min-height: var(--consent-settings-min-target);
   min-width: var(--consent-settings-min-target);
   padding: var(--spacing-sm) var(--spacing-sm-plus);
   border: 0;
+  border-radius: var(--radius-lg);
   background: transparent;
   font-size: var(--font-size-sm);
   white-space: nowrap;
@@ -293,18 +418,59 @@
   position: relative;
   width: var(--spacing-md);
   height: var(--spacing-md);
-  border: var(--spacing-xs) solid var(--surface-paper);
+  border: var(--spacing-xs) solid var(--gold-history-ground);
   border-radius: var(--radius-full);
-  background: var(--gold-history-forest);
+  background: var(--text-on-ink);
+}
+
+.ruler small {
+  font-size: var(--font-size-sm);
 }
 
 .ruler button[aria-selected='true'] {
+  background: var(--gold-history-forest);
   font-weight: var(--font-weight-bold);
 }
 
 .ruler button[aria-selected='true'] i {
-  border: var(--spacing-2xs) solid var(--gold-history-forest);
+  border: var(--spacing-2xs) solid var(--text-on-ink);
   background: var(--accent-gold);
+}
+
+.footNote {
+  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* A story's picture, and small print */
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--gold-history-ground);
+}
+
+/* A drawing repeats what the stage has just shown: small, so that the text begins on the first screen. */
+.frameDrawing {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: var(--gold-history-drawing-height);
 }
 
 .note {
@@ -321,8 +487,9 @@
   inset: 0;
   z-index: var(--z-index-consent-settings);
   display: grid;
-  /* a bounded row: with the default one the dialog grows to its content and its body never scrolls */
-  grid-template-rows: minmax(0, 1fr);
+  /* a bounded row and column: with the default ones the dialog grows to its content, its body never scrolls, and a
+     long word in large letters pushes the close button off the screen */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   background: var(--gold-history-ground);
 }
@@ -335,6 +502,7 @@
   background: var(--surface-paper);
   color: var(--text-on-paper);
   font-family: var(--font-family-primary);
+  overflow-wrap: break-word;
 }
 
 .dialogBar {
@@ -367,7 +535,7 @@
   padding: var(--spacing-lg);
 }
 
-.story > p,
+.main > p,
 .terms p,
 .empty p {
   max-width: 68ch;
@@ -376,7 +544,7 @@
   line-height: var(--line-height-loose);
 }
 
-.story > .meta {
+.main > .meta {
   color: var(--text-on-paper-muted);
   font-size: var(--font-size-sm);
 }
@@ -390,9 +558,16 @@
   overflow-wrap: break-word;
 }
 
-.story > .storyLead {
+.main > .storyLead {
   font-size: var(--font-size-lg);
   margin-bottom: var(--spacing-lg);
+}
+
+.main > .sideNote {
+  margin-top: var(--spacing-3xl);
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
 }
 
 .story h3 {
@@ -456,11 +631,11 @@
   font-size: var(--font-size-sm);
 }
 
-.story > .quietButton {
-  margin-top: var(--spacing-3xl);
+.main > .quietButton {
+  margin-top: var(--spacing-md);
 }
 
-.story > .copyError {
+.main > .copyError {
   margin-top: var(--spacing-sm);
 }
 
@@ -603,17 +778,6 @@
 }
 
 @media (min-width: 640px) {
-  .steps button {
-    padding: var(--spacing-sm) var(--spacing-md);
-  }
-
-  .steps button span {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-  }
-
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -651,47 +815,143 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .header h1 {
-    font-size: var(--font-size-4xl);
+@media (min-width: 600px) {
+  .root .object {
+    width: var(--gold-history-picture-width-tablet);
   }
 
-  .header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--spacing-3xl);
+  .objectArt {
+    height: var(--gold-history-picture-height-tablet);
   }
+}
 
-  .periods {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-
-  .explore {
-    flex: 0 0 auto;
-    margin-top: 0;
-  }
-
-  .card {
-    padding: var(--spacing-3xl) var(--spacing-4xl) var(--spacing-lg);
-  }
-
-  .current {
+/* The picture stands beside the text, and stays in sight where the window is high enough for all of it. */
+@media (min-width: 1000px) {
+  .intro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: var(--spacing-5xl);
+    grid-template-columns: auto minmax(0, 72ch);
+    align-items: end;
+    justify-content: space-between;
+    column-gap: var(--spacing-5xl);
   }
 
-  .cardText h2 {
+  .intro .back {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .heading h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .root .object {
+    width: var(--gold-history-picture-width-desktop);
+  }
+
+  .objectArt {
+    height: var(--gold-history-picture-height-desktop);
+  }
+
+  .root .outer {
+    display: flex;
+  }
+
+  .dialogWide {
+    max-width: var(--container-max-width-standard);
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--spacing-5xl);
+  }
+
+  .story .main {
+    grid-column: 2;
+  }
+
+  .story .figure {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heading h2 {
     font-size: var(--font-size-4xl);
+  }
+}
+
+/* In em, so that larger letters, which make the caption longer, ask for a higher window. */
+@media (min-width: 1000px) and (min-height: 44em) {
+  .story .figure {
+    position: sticky;
+    top: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .row,
-  .periods button {
+  .periodBar button {
     transition: background-color var(--transition-fast);
+  }
+
+  .root .object {
+    transition:
+      transform var(--transition-slow),
+      opacity var(--transition-slow);
+  }
+
+  .root .dragging .object {
+    transition: none;
+  }
+}
+
+/* The reader's own colours: the picture on its own ground, without the year behind it. */
+@media (forced-colors: active) {
+  .bigYear,
+  .floor {
+    display: none;
+  }
+
+  .drawing {
+    mix-blend-mode: normal;
+  }
+
+  .periodBar button[aria-current='true'],
+  .ruler button[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Paper has no dark ground, no neighbours and nothing to press. */
+@media print {
+  .cinema,
+  .cinema :is(.date, .readLabel) {
+    background: transparent;
+    color: var(--text-on-paper);
+  }
+
+  .bigYear,
+  .floor,
+  .toolbar,
+  .pager button,
+  .ruler,
+  .root .object:not(:global(.is-current)) {
+    display: none;
+  }
+
+  .drawing {
+    mix-blend-mode: normal;
+  }
+
+  /* An open story follows the page, in full length. */
+  .backdrop {
+    position: static;
+    display: block;
+    background: transparent;
   }
 }
