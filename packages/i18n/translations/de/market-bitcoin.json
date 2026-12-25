@@ -7,5 +7,8 @@
   },
   "hero": {
     "subtitle": "Ein ruhiger Blick auf Bitcoin, ohne den Lärm."
+  },
+  "dashboard": {
+    "dataSource": "Die Werte auf dieser Seite werden von diBoaS Analytics berechnet."
   }
 }

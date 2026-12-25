@@ -1,7 +1,7 @@
 'use client';
 
 import { MARKET_EVENTS } from '@/lib/market/constants';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { SignalGroup } from '@/lib/analytics-sdk/types';
 import { isSignalGroupUnavailable } from '@/lib/market/presentationState';
 import styles from './SignalCard.module.css';
@@ -11,6 +11,8 @@ interface SignalCardProps {
   /** The approved "Unavailable" word in the page locale (catalogue
    *  `dashboard.freshness.UNAVAILABLE`), shown on a group with nothing evaluated. */
   unavailableLabel: string;
+  /** Finished content shown under a signal's sentence, by signal id (the ETF bars). */
+  signalContent?: Record<string, ReactNode>;
   className?: string;
 }
 
@@ -27,7 +29,7 @@ interface SignalCardProps {
  *  neutral colour, so it never reads as a weak score. Its accessible name
  *  carries the group sentence, which the generator words per cause (suspension,
  *  warm-up, missing week), so a closed row already says why. */
-export function SignalCard({ data, unavailableLabel, className }: SignalCardProps) {
+export function SignalCard({ data, unavailableLabel, signalContent, className }: SignalCardProps) {
   const unavailable = isSignalGroupUnavailable(data);
   const pct = data.max_points > 0 ? Math.round((data.points_awarded / data.max_points) * 100) : 0;
   const [width, setWidth] = useState(pct);
@@ -117,6 +119,7 @@ export function SignalCard({ data, unavailableLabel, className }: SignalCardProp
               <li key={sig.id} className={styles.signalItem} data-state={sig.state}>
                 <span className={styles.signalTitle}>{sig.title}</span>
                 <p className={styles.signalSummary}>{sig.summary}</p>
+                {signalContent?.[sig.id] ?? null}
               </li>
             ))}
           </ul>

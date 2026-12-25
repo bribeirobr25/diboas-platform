@@ -248,12 +248,20 @@ export function simulatedSummary(mode, nowMs) {
       net_usd: i < m.positives ? 250_000_000 : -250_000_000,
     };
   });
+  // The last week's days: unequal, one of them against the week's direction, adding up to its total.
+  const total = weeks.at(-1).net_usd;
+  const last_week_daily = sessionsInWeek(reference).map((session, i) => ({
+    session,
+    net_usd: i === 0 ? -total / 5 : total / 5,
+  }));
+  last_week_daily.at(-1).net_usd += total - last_week_daily.reduce((sum, d) => sum + d.net_usd, 0);
   return {
     reference_week_end: reference,
     cutoff: `${addDays(reference, 4)}T00:00:00.000Z`,
     computed_at: `${addDays(reference, 4)}T00:00:00.000Z`,
     universe_version: '2026-12-22.1',
     weeks: scored ? weeks : null,
+    last_week_daily: scored ? last_week_daily : null,
     decision: {
       state: !scored
         ? 'UNAVAILABLE'
@@ -726,17 +734,37 @@ function assertEtfPublished(modes, days) {
       fail(`${locale} announces a pause, a return or a gap: ${plain}`);
   }
 
+  // The bars: this reading's week with its days, or nothing at all.
+  const flows = shown.week_flows;
+  if (want.state === 'UNAVAILABLE') {
+    if (flows) fail(`bars for the week to ${flows.week_end} beside no reading`);
+  } else if (
+    flows?.week_end !== record.anchor ||
+    flows.net_usd !== record.values.lastFlowUsd ||
+    flows.days.map((d) => d.session).join() !== sessionsInWeek(record.anchor).join() ||
+    flows.days.reduce((sum, d) => sum + d.net_usd, 0) !== flows.net_usd
+  )
+    fail(`the bars are not the reading's week: ${JSON.stringify(flows)}`);
+
   const status = read('data-status.json');
   const row = status.sources.find((s) => s.source === ETF_SOURCE);
   const scored = want.state !== 'UNAVAILABLE';
   if (row.status !== (scored ? 'FRESH' : 'UNAVAILABLE')) fail(`the ETF row is ${row.status}`);
   if (Boolean(row.reference_week_end) !== scored) fail('the ETF row dates a week it did not read');
   const low = NO_READING[want.reason]?.low ?? false;
-  const named = status.low_confidence_causes?.insufficient.includes(ETF_SOURCE) ?? false;
-  if (named !== low || (low && status.overall_confidence !== 'LOW'))
-    fail(`confidence ${status.overall_confidence}, ETF named as its cause: ${named}`);
+  const lowCause = status.low_confidence_causes?.insufficient.includes(ETF_SOURCE) ?? false;
+  if (lowCause !== low || (low && status.overall_confidence !== 'LOW'))
+    fail(`confidence ${status.overall_confidence}, ETF named as its cause: ${lowCause}`);
 
-  const { suspended, past_pauses: past, reading_gap: gap } = regime.coverage;
+  const { suspended, past_pauses: past, reading_gap: gap, unread_weeks = [] } = regime.coverage;
+  // The chart's note names every run without a reading, unless a pause's own note covers it.
+  const inPause = (i) =>
+    pausedAt !== -1 &&
+    i > pausedAt &&
+    modes.slice(pausedAt + 1, i + 1).every((m) => ETF_MODES[m].state === 'UNAVAILABLE');
+  const gaps = modes.flatMap((m, i) => (unread(m) && !inPause(i) ? [days[i]] : []));
+  const named = unread_weeks.map((w) => w.day).filter((d) => days.includes(d));
+  if (named.join() !== gaps.join()) fail(`unread weeks ${named.join()}, expected ${gaps.join()}`);
   const change = missing ? 'missing' : back ? 'back' : undefined;
   if (gap?.change !== change || (gap && gap.points !== 2))
     fail(`the reading gap is ${JSON.stringify(gap)}, expected ${change}`);
@@ -752,7 +780,9 @@ function assertEtfPublished(modes, days) {
     )
       fail(`the ended pause reads ${JSON.stringify(last)}, days ${days.join(', ')}`);
   }
-  console.log(`  ✓ ETF-01 ${modes.join(' → ')}: sentence ×4, panel, confidence, dates and opening`);
+  console.log(
+    `  ✓ ETF-01 ${modes.join(' → ')}: sentence ×4, bars, panel, confidence, dates and opening`
+  );
 }
 
 const sh = (cmd, args) =>
