@@ -136,6 +136,7 @@
     "essentials": "Despesas essenciais deste exemplo: aluguel, alimentação e contas.",
     "working": "Valor estimado que sobra depois das despesas essenciais; ainda pode haver outras obrigações a pagar.",
     "emergencyFund": "Neste exemplo, esta parte vai primeiro para uma reserva de emergência. Meta do exemplo: {target}. Já guardado: {current}.",
+    "emergencyFundFull": "Neste exemplo, a reserva de emergência já está na meta, então nada vai para ela.",
     "modelled": "Valor do modelo",
     "maximum": "Máximo nestas hipóteses"
   }

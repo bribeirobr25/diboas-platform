@@ -15,6 +15,10 @@
  *     from Phase A. **BRL/EUR only** (D4 — `HistoricalAnchorsData.fxBuckets` is
  *     a closed two-key type; the 14 new currencies have no anchor data).
  *
+ * All forward results are measured alike (`5.1185`, founder 2026-12-25): the value in US dollars, written in the local
+ * currency at today's exchange rate (`compareInDollars`). Until then the bank and dollar results were future local
+ * money, which a falling currency makes larger.
+ *
  * Math: `calculateWithCurrencyHedge` and `calculateLumpSum` from market-data
  * formulas. **Forward depreciation rate (FX-16 D1 priority inversion, 2026-05-26):**
  * `resolveHorizonMatchedDepreciation` now consults the calibrated constant
@@ -44,8 +48,8 @@ import { formatCurrency, formatNumber } from '@/lib/compound-interest';
 import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sections/ResultMoment';
 import type { DivergenceSeries } from '@/components/UI/DivergenceChart';
 import {
-  calculateCurrencyDepreciationForward,
   calculateCurrencyDepreciationRetrospective,
+  compareInDollars,
   formatRetrospectiveChange,
   formatRetrospectiveNumber,
   CURRENCY_DEPRECIATION_SCENARIO_USD_PERCENT,
@@ -105,7 +109,7 @@ export function CurrencyDepreciationCalculator() {
   const forwardResult = useMemo(
     () =>
       effectiveMode === 'forward'
-        ? calculateCurrencyDepreciationForward(
+        ? compareInDollars(
             { amount: form.amount, years: form.years, currency: form.currency },
             snapshot
           )
@@ -158,13 +162,12 @@ export function CurrencyDepreciationCalculator() {
   // local bank-rate proxy exists (the 14 new currencies); the bank card hides.
   const bankRate = forwardResult?.bankRatePercent ?? null;
   const depreciation = forwardResult?.depreciation ?? 0;
-  const hasBankRate = bankRate !== null;
 
   // Result-moment share (Phase 3). The hero figure is the diBoaS digital-dollar
   // outcome — shared as a branded OG card in the holder's locale currency, no
   // PII. Hook is called unconditionally (rules-of-hooks); the share control is
   // only surfaced inside the forward-result block below.
-  const usdcValue = forwardResult?.usdcLocal ?? 0;
+  const dollarValue = forwardResult?.dollar ?? 0;
   // Format in the SELECTED (picker) currency — the figures are denominated in
   // `form.currency` (the amount is entered in it), not the locale currency. The
   // `opts.currency` override keeps the locale's number conventions while showing
@@ -174,12 +177,12 @@ export function CurrencyDepreciationCalculator() {
     formatCurrency(n, localeKey, { currency, maximumFractionDigits: 0 });
   const resultShare = useResultShare({
     toolKey: 'currency-depreciation',
-    value: usdcValue,
+    value: dollarValue,
     currency,
     years: form.years,
     locale: localeKey,
     shareText: t('resultMoment.shareText', {
-      value: fmtMoney(usdcValue),
+      value: fmtMoney(dollarValue),
       currency,
       years: form.years,
     }),
@@ -276,6 +279,9 @@ export function CurrencyDepreciationCalculator() {
 
       {amount.isInvalid ? null : (
         <div className={isWaiting ? styles.outputWaiting : styles.output}>
+          {effectiveMode === 'forward' && forwardResult && !isUsd ? (
+            <p className={styles.depSourceNote}>{t('contextual.measure', { currency })}</p>
+          ) : null}
           {effectiveMode === 'forward' &&
             forwardResult &&
             (() => {
@@ -291,13 +297,13 @@ export function CurrencyDepreciationCalculator() {
                 series.push({
                   id: 'cash',
                   label: tShared('resultMoment.chartCash'),
-                  values: [form.amount, forwardResult.cashUsdEquivalent],
+                  values: [form.amount, forwardResult.cash],
                   variant: 'muted',
                 });
                 points.push({
                   id: 'cash',
                   label: t('output.cashLabel'),
-                  value: fmtMoney(forwardResult.cashUsdEquivalent),
+                  value: fmtMoney(forwardResult.cash),
                   note: t('output.cashEvolution', {
                     rate: oneDecimal(depreciation * 100),
                     currency,
@@ -305,17 +311,17 @@ export function CurrencyDepreciationCalculator() {
                   variant: 'muted',
                 });
               }
-              if (hasBankRate && bankRate !== null) {
+              if (bankRate !== null && forwardResult.bank !== null) {
                 series.push({
                   id: 'bank',
                   label: tShared('resultMoment.chartBank'),
-                  values: [form.amount, forwardResult.bankLocal],
+                  values: [form.amount, forwardResult.bank],
                   variant: 'muted',
                 });
                 points.push({
                   id: 'bank',
                   label: t('output.bankLabel'),
-                  value: fmtMoney(forwardResult.bankLocal),
+                  value: fmtMoney(forwardResult.bank),
                   note: t('output.bankRateNote', {
                     rate: formatNumber(bankRate, localeKey, {
                       minimumFractionDigits: 2,
@@ -328,7 +334,7 @@ export function CurrencyDepreciationCalculator() {
               series.push({
                 id: 'diboas',
                 label: tShared('resultMoment.chartDiboas'),
-                values: [form.amount, forwardResult.usdcLocal],
+                values: [form.amount, forwardResult.dollar],
                 variant: 'primary',
               });
 
@@ -338,7 +344,7 @@ export function CurrencyDepreciationCalculator() {
                   // the idle-money/yield story (the US wedge) so it complements the
                   // "USD is stable" framing card instead of contradicting it.
                   eyebrow={isUsd ? t('resultMoment.eyebrowUsd') : t('resultMoment.eyebrow')}
-                  headlineValue={forwardResult.usdcLocal}
+                  headlineValue={forwardResult.dollar}
                   headlineFormatter={fmtMoney}
                   headlineCaption={t('output.diboasLabel')}
                   chart={{

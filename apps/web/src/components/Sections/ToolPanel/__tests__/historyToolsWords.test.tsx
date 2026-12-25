@@ -53,7 +53,6 @@ const CURRENCY: Record<
       'The yearly change is an assumption based on past years. It can turn out differently.',
       'Each example uses the same rate every year. Real results change from year to year and can be negative.',
       'Costs, taxes and rising prices are not included.',
-      'The complete tool does not convert the bank and dollar examples this way, so those figures differ there.',
       'Not financial advice.',
     ],
     usd: 'The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples.',
@@ -72,7 +71,6 @@ const CURRENCY: Record<
       'A variação anual é uma hipótese baseada em anos passados. Ela pode ser diferente.',
       'Cada exemplo usa a mesma taxa todos os anos. Os resultados reais mudam de um ano para outro e podem ser negativos.',
       'Custos, impostos e aumento de preços não estão incluídos.',
-      'A ferramenta completa não converte assim os exemplos do banco e do dólar. Por isso, esses números são diferentes lá.',
       'Não é recomendação financeira.',
     ],
     usd: 'O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos.',
@@ -91,7 +89,6 @@ const CURRENCY: Record<
       'La variación anual es un supuesto basado en años pasados. Puede ser distinta.',
       'Cada ejemplo usa el mismo tipo todos los años. Los resultados reales cambian de un año a otro y pueden ser negativos.',
       'No se incluyen gastos, impuestos ni la subida de precios.',
-      'La herramienta completa no convierte así los ejemplos del banco y del dólar. Por eso, esas cifras son distintas allí.',
       'No es asesoramiento financiero.',
     ],
     usd: 'El dólar estadounidense se usa mucho a nivel internacional. Los tipos de cambio pueden variar en ambos sentidos. Elige otra moneda para ver los ejemplos.',
@@ -110,41 +107,32 @@ const CURRENCY: Record<
       'Die jährliche Veränderung ist eine Annahme, die auf vergangenen Jahren beruht. Sie kann anders ausfallen.',
       'Jedes Beispiel rechnet jedes Jahr mit demselben Zinssatz. Echte Ergebnisse ändern sich von Jahr zu Jahr und können negativ sein.',
       'Kosten, Steuern und steigende Preise sind nicht enthalten.',
-      'Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.',
       'Keine Finanzberatung.',
     ],
     usd: 'Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine andere Währung, um die Beispiele zu sehen.',
   },
 };
-/** The cash card of a currency that rose (CHF, 1.79% a year) and of one held to the dollar; the note for two examples. */
-const DIRECTION: Record<string, { falls: string; same: string; differs: string }> = {
+/** The cash card of a currency that rose (CHF, 1.79% a year) and of one held to the dollar. */
+const DIRECTION: Record<string, { falls: string; same: string }> = {
   en: {
     falls:
       'Value in US dollars if one US dollar costs 1.79% less in CHF every year. The exchange rate can go in either direction.',
     same: 'Value in US dollars if the exchange rate stays the same.',
-    differs:
-      'The complete tool does not convert the dollar example this way, so that figure differs there.',
   },
   'pt-BR': {
     falls:
       'Valor em dólares se o dólar ficar 1,79% mais barato em CHF a cada ano. O câmbio pode ir nos dois sentidos.',
     same: 'Valor em dólares se o câmbio ficar igual.',
-    differs:
-      'A ferramenta completa não converte assim o exemplo do dólar. Por isso, esse número é diferente lá.',
   },
   es: {
     falls:
       'Valor en dólares si el dólar cuesta un 1,79% menos en CHF cada año. El tipo de cambio puede ir en ambos sentidos.',
     same: 'Valor en dólares si el tipo de cambio no varía.',
-    differs:
-      'La herramienta completa no convierte así el ejemplo del dólar. Por eso, esa cifra es distinta allí.',
   },
   de: {
     falls:
       'Wert in US-Dollar, wenn ein US-Dollar jedes Jahr 1,79% weniger in CHF kostet. Der Wechselkurs kann sich in beide Richtungen verändern.',
     same: 'Wert in US-Dollar, wenn der Wechselkurs gleich bleibt.',
-    differs:
-      'Der vollständige Rechner rechnet das Dollar-Beispiel nicht so um. Deshalb steht dort eine andere Zahl.',
   },
 };
 const PLACE: Record<string, [follows: string, year: string]> = {
@@ -332,14 +320,10 @@ describe.each(SUPPORTED_LOCALES)('Currency Depreciation inside a story, in %s', 
     expect(region.textContent).not.toContain(heading);
     // The words go the way of the figure: more Swiss francs than at the start, because the dollar gets cheaper.
     expect(cards(region)[0]).toContain(DIRECTION[l].falls);
-    expect(region.textContent).toContain(DIRECTION[l].differs);
-    expect(region.textContent).not.toContain(notes[3]);
     // One held to the dollar by its central bank: nothing is assumed from past years, and nothing is converted.
     choose(region, 'HKD');
     expect(figures(region).map((f) => f.replace(/\D/g, ''))).toEqual(['10000', '16105']);
     expect(region.textContent).not.toContain(notes[0]);
-    expect(region.textContent).not.toContain(notes[3]);
-    expect(region.textContent).not.toContain(DIRECTION[l].differs);
     expect(cards(region)[0].endsWith(DIRECTION[l].same)).toBe(true);
     expect(region.textContent).toContain(
       texts[l]['tools-currency-depreciation.output.depSourcePeg'].replace('{currency}', 'HKD')

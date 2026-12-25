@@ -136,6 +136,7 @@
     "essentials": "Gastos esenciales de este ejemplo: vivienda, alimentación y facturas.",
     "working": "Importe estimado que queda tras los gastos esenciales; puede haber otras obligaciones pendientes.",
     "emergencyFund": "En este ejemplo, esta parte va primero a un fondo de emergencia. Objetivo del ejemplo: {target}. Ya ahorrado: {current}.",
+    "emergencyFundFull": "En este ejemplo, el fondo de emergencia ya está en su objetivo, así que no recibe nada.",
     "modelled": "Importe del modelo",
     "maximum": "Máximo con estos supuestos"
   }
