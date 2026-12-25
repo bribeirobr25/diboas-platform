@@ -63,6 +63,9 @@
     "optimisticTooltip": "Rango de la estrategia diBoaS multi-activos de los últimos 10 años, reflejando las condiciones del mercado posteriores a 2014.",
     "tooltipLabel": "Más información"
   },
+  "inputs": {
+    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
+  },
   "labels": {
     "initialDeposit": "Depósito inicial",
     "monthlyContribution": "Aportación mensual",
@@ -132,8 +135,5 @@
       "disclaimer": "Proyección solo educativa. No es asesoramiento financiero. Rentabilidades pasadas no garantizan resultados futuros. Toda inversión implica riesgo; puedes perder dinero. diBoaS no es un banco.",
       "lastUpdated": "Última actualización de los supuestos de la calculadora:"
     }
-  },
-  "inputs": {
-    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
   }
 }

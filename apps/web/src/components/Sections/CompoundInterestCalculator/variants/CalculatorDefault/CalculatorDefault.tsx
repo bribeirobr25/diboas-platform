@@ -16,7 +16,7 @@ import {
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
-import { useTypedAmount, useTypedNumber } from '@/lib/tools/useTypedNumber';
+import { useControlledAmount, useTypedNumber } from '@/lib/tools/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 import { CalculatorInputs } from './CalculatorInputs';
@@ -158,7 +158,7 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
-  const amount = useTypedAmount({
+  const amount = useControlledAmount({
     value: input.amount,
     ...INPUT_BOUNDS.amount,
     locale,

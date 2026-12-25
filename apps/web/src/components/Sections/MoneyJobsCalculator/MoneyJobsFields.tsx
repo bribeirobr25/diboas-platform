@@ -11,7 +11,7 @@ import {
   MONEY_JOBS_INCOME_BOUNDS,
   MONEY_JOBS_SAVINGS_BOUNDS,
 } from '@/lib/tools';
-import { useTypedAmount, type TypedNumber } from '@/lib/tools/useTypedNumber';
+import { useControlledAmount, type TypedNumber } from '@/lib/tools/useTypedNumber';
 import styles from './MoneyJobsCalculator.module.css';
 
 interface AmountFieldProps {
@@ -87,19 +87,19 @@ export function usePersonalMonth(locale: SupportedLocale): PersonalMonth {
   const monthlyEssentials =
     ownEssentials ?? Math.round(monthlyIncome * MONEY_JOBS_MODEL.essentialsShare[locale]);
 
-  const income = useTypedAmount({
+  const income = useControlledAmount({
     ...MONEY_JOBS_INCOME_BOUNDS,
     value: monthlyIncome,
     locale,
     onValue: setIncome,
   });
-  const essentials = useTypedAmount({
+  const essentials = useControlledAmount({
     ...MONEY_JOBS_ESSENTIALS_BOUNDS,
     value: monthlyEssentials,
     locale,
     onValue: setOwnEssentials,
   });
-  const savings = useTypedAmount({
+  const savings = useControlledAmount({
     ...MONEY_JOBS_SAVINGS_BOUNDS,
     value: currentSavings,
     locale,

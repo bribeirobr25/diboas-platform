@@ -43,7 +43,7 @@ import {
   MONEY_JOBS_BURN_BOUNDS,
   MONEY_JOBS_CASH_BOUNDS,
 } from '@/lib/tools';
-import { useTypedAmount } from '@/lib/tools/useTypedNumber';
+import { useControlledAmount } from '@/lib/tools/useTypedNumber';
 import { AmountField, PersonalInputs, usePersonalMonth } from './MoneyJobsFields';
 import { MoneyJobsGate } from './MoneyJobsGate';
 import { JobCard, JobsBand, PersonalSplit } from './MoneyJobsSplit';
@@ -84,19 +84,19 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
   const [burn, setBurn] = useState<number>(MONEY_JOBS_DEFAULTS.business.monthlyBurn[localeKey]);
   const [cash, setCash] = useState<number>(MONEY_JOBS_DEFAULTS.business.cashOnHand[localeKey]);
 
-  const revenueField = useTypedAmount({
+  const revenueField = useControlledAmount({
     ...MONEY_JOBS_REVENUE_BOUNDS,
     value: revenue,
     locale: localeKey,
     onValue: setRevenue,
   });
-  const burnField = useTypedAmount({
+  const burnField = useControlledAmount({
     ...MONEY_JOBS_BURN_BOUNDS,
     value: burn,
     locale: localeKey,
     onValue: setBurn,
   });
-  const cashField = useTypedAmount({
+  const cashField = useControlledAmount({
     ...MONEY_JOBS_CASH_BOUNDS,
     value: cash,
     locale: localeKey,

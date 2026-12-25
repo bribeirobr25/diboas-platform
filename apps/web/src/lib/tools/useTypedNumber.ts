@@ -125,7 +125,7 @@ const bare = (text: string) =>
     .replace(SPACED, (groups) => groups.replace(/\s/g, '')) || text;
 
 /** An amount of money, read and shown with the separators of the page's language. */
-export function useTypedAmount({
+export function useControlledAmount({
   locale,
   ...options
 }: Pick<TypedNumberOptions, 'value' | 'min' | 'max' | 'onValue'> & {

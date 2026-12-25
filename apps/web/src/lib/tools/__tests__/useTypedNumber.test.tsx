@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { parseAmountInput } from '@/lib/tools/amountInput';
-import { useTypedAmount, useTypedNumber } from '../useTypedNumber';
+import { useControlledAmount, useTypedNumber } from '../useTypedNumber';
 
 function Field({ onLeave, max = 40 }: { onLeave: 'explain' | 'restore'; max?: number }) {
   const [value, setValue] = useState(12);
@@ -133,12 +133,12 @@ describe('useTypedNumber', () => {
   });
 });
 
-describe('useTypedAmount', () => {
+describe('useControlledAmount', () => {
   const read = (text: string, locale: SupportedLocale) => {
     const heard: number[] = [];
     function Amount() {
       const onValue = (value: number) => heard.push(value);
-      const amount = useTypedAmount({ value: 1, min: 0, max: 1_000_000, locale, onValue });
+      const amount = useControlledAmount({ value: 1, min: 0, max: 1_000_000, locale, onValue });
       return <input aria-label="field" {...amount.field} />;
     }
     render(<Amount />);

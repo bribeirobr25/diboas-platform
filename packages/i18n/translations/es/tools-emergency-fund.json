@@ -14,8 +14,7 @@
     "monthlySavingsLabel": "Ahorro mensual",
     "monthlySavingsHelp": "Lo que puedes apartar cada mes",
     "targetMultiplierLabel": "Meses de gastos a ahorrar",
-    "targetMultiplierHelp": "6 meses es un objetivo común",
-    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
+    "targetMultiplierHelp": "6 meses es un objetivo común"
   },
   "output": {
     "withDiboas": "Con diBoaS",
