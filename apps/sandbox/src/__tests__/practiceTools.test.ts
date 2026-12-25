@@ -144,34 +144,34 @@ describe('the packed calculators', () => {
     [
       'en',
       'Left after essential expenses',
-      'Estimated for this example',
+      'Estimated for this example. Adjust to your reality.',
       'Essential expenses',
       'Monthly essential expenses',
-      'Comes out of the amount left, not on top of it',
+      'Comes out of the amount left, not on top of it. In this example, this part goes to an emergency fund first. Example target: $6,000. Already there: $0.',
     ],
     [
       'pt-BR',
       'Sobra após as despesas essenciais',
-      'Estimado para este exemplo',
+      'Estimado para este exemplo. Ajuste à sua realidade.',
       'Despesas essenciais',
       'Despesas essenciais do mês',
-      'Sai do valor que sobra, não é um valor a mais',
+      'Sai do valor que sobra, não é um valor a mais. Neste exemplo, vai primeiro para uma reserva de emergência. Meta do exemplo: R$ 6.000. Já guardado: R$ 0.',
     ],
     [
       'es',
       'Lo que queda tras los gastos esenciales',
-      'Estimado para este ejemplo',
+      'Estimado para este ejemplo. Ajústalo a tu realidad.',
       'Gastos esenciales',
       'Gastos esenciales del mes',
-      'Sale del importe que queda, no se suma a él',
+      'Sale del importe que queda, no se suma a él. En este ejemplo, va primero a un fondo de emergencia. Objetivo del ejemplo: 6000 €. Ya ahorrado: 0 €.',
     ],
     [
       'de',
       'Übrig nach den notwendigen Ausgaben',
-      'Für dieses Beispiel geschätzt',
+      'Für dieses Beispiel geschätzt. Passe es an deine Realität an.',
       'Notwendige Ausgaben',
       'Notwendige Ausgaben im Monat',
-      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu',
+      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu. In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: 6.000 €. Schon vorhanden: 0 €.',
     ],
   ])(
     'should show Money Jobs in %s without its bar and in the words of Practice',
@@ -179,11 +179,11 @@ describe('the packed calculators', () => {
       const page = await show('money-jobs', l);
       await page.type('2000', '1000', '0');
       const file = json(`packages/i18n/translations/${l}/tools-money-jobs.json`);
-      const fund = words[4];
-      for (const word of words) expect(page.text()).toContain(word);
+      const seen = () => page.text().replace(/\s/g, ' ');
+      expect(seen()).toContain(file.jobs.emergencyFund.label);
+      for (const word of words) expect(seen()).toContain(word);
       for (const gone of [
         file.jobs.working.label,
-        file.contextual.emergencyFund.split('.')[0],
         file.inputs.essentialsHelp,
         file.band.explainer,
         file.contextual.modelled,
@@ -193,7 +193,9 @@ describe('the packed calculators', () => {
       // A full fund: no card that sends 0 somewhere, and nothing about it for a screen reader.
       await page.type('2000', '1000', '900000');
       expect(page.text()).toContain(words[0]);
-      expect(page.text()).not.toContain(fund);
+      expect(page.text()).not.toContain(words[4].split('.')[0]);
+      expect(page.text()).not.toContain(`${file.jobs.emergencyFund.label}:`);
+      expect(page.box.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
     }
   );
 

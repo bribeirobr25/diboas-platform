@@ -46,7 +46,7 @@ const OWN_TEXTS = {
     'tools-money-jobs.jobs.working.label': 'Left after essential expenses',
     'tools-money-jobs.inputs.essentialsHelp': 'Estimated for this example. Adjust to your reality.',
     'tools-money-jobs.contextual.emergencyFund':
-      'Comes out of the amount left, not on top of it. In this example it goes to an emergency fund first. Example target: {target}. Already there: {current}.',
+      'Comes out of the amount left, not on top of it. In this example, this part goes to an emergency fund first. Example target: {target}. Already there: {current}.',
   },
   'pt-BR': {
     'tools-money-jobs.inputs.essentialsLabel': 'Despesas essenciais do mês',
@@ -71,7 +71,7 @@ const OWN_TEXTS = {
     'tools-money-jobs.inputs.essentialsHelp':
       'Für dieses Beispiel geschätzt. Passe es an deine Realität an.',
     'tools-money-jobs.contextual.emergencyFund':
-      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu. In diesem Beispiel geht er zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.',
+      'Ist Teil des Betrags, der übrig bleibt, und kommt nicht noch dazu. In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.',
   },
 };
 const STAND_INS = new Set([
