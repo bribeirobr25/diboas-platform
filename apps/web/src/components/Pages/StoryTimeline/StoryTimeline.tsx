@@ -1,10 +1,10 @@
 'use client';
 /**
  * Short stories on one timeline, with the reading journey of the Bitcoin timeline. A page passes its definition
- * (`lib/timelines`); nothing here knows what the stories are about. The parts of that page that know nothing about Bitcoin are used as they are: selection and
- * browser history (`useTimelineHistory`), links and search (`lib/btc-history`). They find this page through `#history`,
- * `.cinema-object.is-current` (the current story's button) and `.cinema-navigation`, so those names are plain classes
- * here, not styles; goldHistoryPage.test.tsx fails if either side drops one.
+ * (`lib/timelines`); nothing here knows what the stories are about. Bitcoin's own parts that know nothing about Bitcoin
+ * are used as they are: selection and browser history (`useTimelineHistory`), links and search (`lib/btc-history`). They
+ * find this page through `#history`, `.cinema-object.is-current` (the current story's button) and `.cinema-navigation`,
+ * so those names are plain classes here, not styles; goldHistoryPage.test.tsx fails if either side drops one.
  */
 import { useEffect, useRef, useState } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';

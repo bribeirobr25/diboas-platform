@@ -1,5 +1,8 @@
 'use client';
-/** Every story text of a timeline, read from its own catalogue by story id. Interface texts are shared by all (`story-timeline`) and use literal ids. */
+/**
+ * Every story text of a timeline, read from its own catalogue by story id. Interface texts are shared by all
+ * (`story-timeline`) and use literal ids.
+ */
 import { useMemo } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import type { TimelineDefinition, TimelineEvent } from '@/lib/timelines/types';

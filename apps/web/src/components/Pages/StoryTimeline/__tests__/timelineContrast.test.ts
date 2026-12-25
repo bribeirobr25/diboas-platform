@@ -2,7 +2,7 @@
  * Text (4.5:1) and control (3:1) contrast of every story timeline's colour pairs, from the tokens; tokens only; and each
  * palette whole, worn by the page and by its dialogs (which stand outside the page), on the ground of its own drawings.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { goldTimeline } from '@/lib/gold-history/data';
@@ -87,6 +87,12 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
 });
 
 describe('the style of a story timeline', () => {
+  it('should hold every timeline to these rules', () => {
+    const lib = path.join(WEB, 'src/lib');
+    const files = readdirSync(lib).filter((d) => existsSync(path.join(lib, d, 'timeline.json')));
+    expect(TIMELINES.map((t) => t.namespace).sort()).toEqual(files.sort());
+  });
+
   it('should show pictures whole', () => {
     expect(css).toMatch(/\.picture \{[^}]*object-fit: contain;/);
   });

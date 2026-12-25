@@ -9,7 +9,7 @@ import path from 'node:path';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
-import { goldEvents } from '@/lib/gold-history/data';
+import { goldEvents, goldTimeline } from '@/lib/gold-history/data';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
@@ -113,6 +113,20 @@ describe('GoldHistoryPage', () => {
     },
     20_000
   );
+
+  it.each([
+    ['en', '24 December 2026'],
+    ['pt-BR', '24 de dezembro de 2026'],
+    ['es', '24 de diciembre de 2026'],
+    ['de', '24. Dezember 2026'],
+  ])('should say below the timeline and in a story when it was last checked, in %s', (l, day) => {
+    open('#story-mali-gold-trade');
+    renderPage(l);
+    expect(goldTimeline.reviewedAt).toBe('2026-12-24');
+    const note = messages(l)['story-timeline.ui.reviewed'].replace('{date}', day);
+    expect(screen.getByRole('dialog').textContent).toContain(note);
+    expect(screen.getAllByText(note, { exact: false }).length).toBeGreaterThanOrEqual(2);
+  });
 
   it('should name its steps, the next story and every number on the ruler', () => {
     renderPage();
