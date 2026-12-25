@@ -2,7 +2,12 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { can, type Capability } from '@/lib/capabilities';
 import { shouldBlock, localeFromPathname } from '@/config/geofence';
 import { detectSandboxLocale, isSandboxLocale, LOCALE_COOKIE } from '@/i18n/config';
-import { isPracticeV20On, isPracticeV20Program, PRACTICE_V20_DIR } from '@/lib/practiceV20';
+import {
+  isPracticeV20On,
+  isPracticeV20Program,
+  PRACTICE_V20_DIR,
+  PRACTICE_V20_TOOLS,
+} from '@/lib/practiceV20';
 
 /**
  * Sandbox edge middleware. Its duties, in this order:
@@ -131,12 +136,18 @@ function practiceV20Response(req: NextRequest, requestHeaders: Headers): NextRes
   }
 
   if (pathname === PRACTICE_V20_DIR || pathname.startsWith(`${PRACTICE_V20_DIR}/`)) {
-    // Only the program file is an address of its own, and only while V20 is on.
-    if (!on || !isPracticeV20Program(pathname)) return missingResponse(req, requestHeaders);
+    // Only the program and the calculators are addresses of their own, and only while V20 is on.
+    const isTools = pathname === PRACTICE_V20_TOOLS;
+    if (!on || !(isTools || isPracticeV20Program(pathname)))
+      return missingResponse(req, requestHeaders);
     // The long cache is set HERE, on a delivered file, never in `next.config`: there it would
     // also mark the geofence's 451 as cacheable, for a year.
     const res = NextResponse.next({ request: { headers: requestHeaders } });
-    res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // The calculators keep their name when their content changes, so the browser asks each time.
+    res.headers.set(
+      'Cache-Control',
+      isTools ? 'public, max-age=0, must-revalidate' : 'public, max-age=31536000, immutable'
+    );
     return res;
   }
 

@@ -4,8 +4,8 @@
   "private": true,
   "description": "diBoaS Practice app — play money, real market data. Governed by docs/domains/practice/.",
   "scripts": {
-    "dev": "next dev -p 3002",
-    "build": "next build",
+    "dev": "node scripts/practice-tools.mjs && next dev -p 3002",
+    "build": "node scripts/practice-tools.mjs && next build",
     "start": "next start -p 3002",
     "lint": "eslint src e2e playwright.config.ts",
     "type-check": "tsc --noEmit",
@@ -24,6 +24,7 @@
     "@diboas/defi": "workspace:*",
     "@diboas/format": "workspace:*",
     "@diboas/investing": "workspace:*",
+    "@diboas/practice-tools": "workspace:*",
     "@neondatabase/serverless": "^1.2.2",
     "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.41.1",

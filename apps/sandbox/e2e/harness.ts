@@ -215,7 +215,7 @@ class SandboxServer {
       throw new Error(`port ${PORT} already answers — refusing to test an unknown server`);
     if (!existsSync(join(DIST, 'BUILD_ID')))
       throw new Error(
-        'no sandbox production build — run `pnpm exec turbo run build --filter=sandbox...` first'
+        'no sandbox production build — run `pnpm exec turbo run build --filter=sandbox` first'
       );
     this.buildId = readFileSync(join(DIST, 'BUILD_ID'), 'utf8').trim();
     this.output = '';

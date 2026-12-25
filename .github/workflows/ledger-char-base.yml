@@ -156,7 +156,7 @@ jobs:
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile
-          pnpm --filter 'sandbox^...' build
+          pnpm --filter 'sandbox^...' --filter '!web' build
       - name: Record the base
         shell: bash
         working-directory: apps/sandbox
@@ -190,7 +190,7 @@ jobs:
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile
-          pnpm --filter 'sandbox^...' build
+          pnpm --filter 'sandbox^...' --filter '!web' build
       - name: Restore the judge from the base, and prove it is the base's
         shell: bash
         env:
