@@ -439,3 +439,9 @@ function confidenceForDcaReplay(
   }
   return 'HIGH';
 }
+
+/** What the amount put in gained or lost, in percent, with one decimal. */
+export function gainPercent(result: { totalContributed: number; terminalValue: number }): number {
+  if (result.totalContributed <= 0) return 0;
+  return Math.round((result.terminalValue / result.totalContributed - 1) * 1000) / 10;
+}

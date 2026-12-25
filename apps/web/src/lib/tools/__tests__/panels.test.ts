@@ -19,13 +19,15 @@ describe('calculators inside talks and stories', () => {
     });
   });
 
-  it('should open one in Franklin’s story only, and never two on a page', () => {
+  it('should open the approved one in two stories, and never two on a page', () => {
+    const inStories: Record<string, string> = {
+      'franklin-compound-interest': 'compound-interest',
+      'growth-is-not-a-straight-line': 'asset-history',
+    };
     for (const story of Object.values<Story>(STORIES)) {
       const tools = story.blocks.filter((block) => block.kind === 'nextStep' && block.tool);
       expect(tools.length, story.id).toBeLessThanOrEqual(1);
-      expect(storyTool(story), story.id).toBe(
-        story.id === 'franklin-compound-interest' ? 'compound-interest' : undefined
-      );
+      expect(storyTool(story), story.id).toBe(inStories[story.id]);
     }
   });
 
@@ -36,6 +38,8 @@ describe('calculators inside talks and stories', () => {
       ['goal-savings', '/tools/goal-savings'],
       ['money-jobs', '/tools/money-jobs'],
       ['budget-example', '/tools/money-jobs'],
+      ['currency-depreciation', '/tools/currency-depreciation'],
+      ['asset-history', '/tools/asset-history'],
     ]);
   });
 
@@ -45,6 +49,7 @@ describe('calculators inside talks and stories', () => {
       'compound-lesson',
       'compound-interest',
       'goal-savings',
+      'currency-depreciation',
     ]);
   });
 });

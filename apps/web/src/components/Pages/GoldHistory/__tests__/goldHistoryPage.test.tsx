@@ -7,9 +7,10 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { IntlProvider } from 'react-intl';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { goldEvents, goldTimeline } from '@/lib/gold-history/data';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
@@ -45,7 +46,7 @@ const renderPage = (locale = 'en') =>
   render(
     <IntlProvider
       locale={locale}
-      messages={messages(locale)}
+      messages={{ ...messages(locale), ...panelTexts[locale] }}
       onError={(err) => {
         throw err;
       }}
@@ -57,6 +58,12 @@ const read = () => document.querySelector<HTMLElement>('.cinema-object.is-curren
 const stage = () => [...document.querySelectorAll<HTMLElement>('#timeline-stage .cinema-object')];
 const title = (id: string) => en[`gold-history.stories.${id}.title`];
 
+/** The calculator of 1944 and 1971 brings its own words. */
+const panelTexts: Record<string, Record<string, string>> = {};
+beforeAll(async () => {
+  for (const l of SUPPORTED_LOCALES)
+    panelTexts[l] = await loadPanelMessages(l, 'currency-depreciation');
+});
 beforeEach(() => {
   open();
   // happy-dom loads nothing and calls every picture complete with no width, which is what a broken one looks like.
@@ -260,7 +267,10 @@ describe('GoldHistoryPage', () => {
       open(`#story-${e.id}`);
       renderPage();
       const slug = tools[e.tool as keyof typeof tools];
-      const links = [...(await screen.findByRole('dialog')).querySelectorAll('a')];
+      const dialog = await screen.findByRole('dialog');
+      if (e.tool === 'currency')
+        fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
+      const links = [...dialog.querySelectorAll('a')];
       expect(links.map((a) => a.getAttribute('href'))).toContain(`/tools/${slug}`);
       expect(
         existsSync(

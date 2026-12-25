@@ -101,5 +101,8 @@
     "label": "¿Quieres la metodología?",
     "href": "/learn/compound-interest",
     "linkText": "Lee: Cómo puede crecer el dinero"
+  },
+  "contextual": {
+    "pastNote": "Son cifras pasadas de un activo. Otro año inicial da otro resultado, y el pasado no dice lo que vendrá."
   }
 }

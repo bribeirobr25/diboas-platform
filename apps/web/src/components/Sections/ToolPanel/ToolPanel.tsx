@@ -18,13 +18,15 @@ type PanelState = 'closed' | 'loading' | 'failed' | 'open';
 
 interface ToolPanelProps {
   tool: PanelTool;
+  /** The year a history story tells, which the calculator does not calculate. */
+  storyYear?: number;
   onOpen?: () => void;
   /** The reader leaves for the complete tool. */
   onLeave?: () => void;
 }
 
 /** A calculator that opens right below its button, and closes again (docs #415). */
-export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
+export function ToolPanel({ tool, storyYear, onOpen, onLeave }: ToolPanelProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
   const t = (key: string) => intl.formatMessage({ id: `tools-shared.contextual.${key}` });
@@ -172,6 +174,15 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
       {isOpen ? (
         <div id={regionId} role="region" aria-label={label} className={styles.region}>
           <p className={styles.lead}>{t('lead')}</p>
+          {storyYear === undefined ? null : (
+            <p className={styles.note}>
+              {intl.formatMessage(
+                { id: 'tools-shared.contextual.recentData' },
+                // Text, or the year would be grouped like an amount: "1,944".
+                { year: String(storyYear) }
+              )}
+            </p>
+          )}
           <div role="status" className={state === 'loading' ? styles.loading : undefined}>
             {state === 'loading' ? <p className={styles.note}>{t('loading')}</p> : null}
             {state === 'failed' ? <p className={styles.note}>{t('error')}</p> : null}

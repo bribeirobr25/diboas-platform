@@ -110,7 +110,9 @@
       "compound-interest": "Try: Compound Interest",
       "goal-savings": "Try: Goal-Based Savings",
       "money-jobs": "Try: Money Jobs",
-      "budget-example": "Try a budget example"
+      "budget-example": "Try a budget example",
+      "currency-depreciation": "Try: Currency Depreciation",
+      "asset-history": "Try: Asset History"
     },
     "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
     "close": "Close calculator",
@@ -134,6 +136,8 @@
       "costNote": "Costs, taxes and rising prices are not included.",
       "disclaimer": "Educational projection only. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a bank.",
       "lastUpdated": "Calculator assumptions last updated:"
-    }
+    },
+    "followsChoice": "The calculation follows the country or currency chosen in this tool, not automatically where you live.",
+    "recentData": "This tool uses recent data. It does not calculate {year}."
   }
 }

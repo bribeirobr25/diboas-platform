@@ -604,15 +604,15 @@ Brazil's 5.9% inflation rate compounds the most over 30 years.
 
 **Objective:** Compare 3 outcomes for holding cash in a non-USD currency: cash idle, bank yield, a diBoaS strategy (an illustrative scenario based on the long-run S&P 500, W-D2 `5.931`).
 **Value to users:** Demonstrates the dual cost of local currency depreciation + inflation. For Brazilian users, the BRL depreciation case is particularly material.
-**Tool purpose:** Forward mode uses `calculateWithCurrencyHedge` with horizon-matched CAGR. Retrospective mode uses `calculateCurrencyDepreciationRetrospective` (then and now, no scenario figure). The path-dependent hedge (`calculateMonthlyPathDependentHedge`, hand-typed per-period FX averages) is used only by goal savings' "Since 2010" mode, through `calculateCompoundProjectionPathDependent` (W-D2 correction).
+**Tool purpose:** Forward mode uses `calculateWithCurrencyHedge` with the calibrated yearly change of the currency (the same for every horizon; the page calls it an assumption since docs #415). Retrospective mode uses `calculateCurrencyDepreciationRetrospective` (then and now, no scenario figure). The path-dependent hedge (`calculateMonthlyPathDependentHedge`, hand-typed per-period FX averages) is used only by goal savings' "Since 2010" mode, through `calculateCompoundProjectionPathDependent` (W-D2 correction).
 
 ## 8.2 Input data from system
 
-| Field                                 | Source    | Use                                                                                                                                        |
-| ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `bankRates[bankSourceLocale].savings` | FALLBACK  | Bank yield in local currency                                                                                                               |
-| `monthlySeries.fx[currency]`          | Data file | Horizon-matched depreciation (forward); the retrospective mode uses the fixed Jan-2010 → anchor pair, not a monthly walk (W-D2 correction) |
-| `scenarioRates.historical` (10%)      | FALLBACK  | diBoaS USD nominal rate                                                                                                                    |
+| Field                                 | Source    | Use                                                                                                                                                                       |
+| ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bankRates[bankSourceLocale].savings` | FALLBACK  | Bank yield in local currency                                                                                                                                              |
+| `monthlySeries.fx[currency]`          | Data file | Fallback only, for a currency without a calibrated constant (forward); the retrospective mode uses the fixed Jan-2010 → anchor pair, not a monthly walk (W-D2 correction) |
+| `scenarioRates.historical` (10%)      | FALLBACK  | diBoaS USD nominal rate                                                                                                                                                   |
 
 ## 8.3 Input data from user
 
@@ -651,6 +651,8 @@ diboasFV = amount × (1 + effectiveAPY)^years
 | ------- | ----------------: | ---------------------------------------------------: |
 | 5y      |             0.05% |                                             R$80,719 |
 | **10y** |         **4.60%** | **R$203,358** (2.5× the 5y FV — long-horizon weight) |
+
+> Before FX-16 (2026-05-26). Today every horizon uses the same calibrated change (BRL 6.21%), so these two rows no longer occur.
 
 This is the "horizon-matched window saturation" behavior — longer horizons pull in the 2014–2016 + 2020–2022 BRL collapses, dramatically lifting the effective rate.
 
@@ -885,6 +887,8 @@ The discontinuity at Selic=8.5% boundary is documented and intentional (it's the
 **Fix applied:** CoinMetrics community-tier `PriceUSD` daily 2010-07 → 2014-08 aggregated to monthly OHLC and spliced with Yahoo BTC-USD 2014-09 onwards. Splice point validated at 2014-08-31 → 2014-09-01 (2.6% day-to-day drop, within normal BTC volatility). BTC 2010 DCA $100/mo now produces ~$534M LOW-confidence result, INSIDE the research-anchored $500M-$1.5B legacy envelope. Also resolved by audit finding A2 (data-driven first-month lookup replacing the July-for-2010 hardcode). Fetcher: `apps/web/scripts/data-fetchers/fetch-btc-coinmetrics.mjs` (reproducibility script).
 
 ### D-2 [Low] — Compound Interest 1-year horizon for non-USD locales reads near-zero CAGR
+
+> Closed by FX-16 (2026-05-26): the calibrated change is used at every horizon.
 
 **Tools affected:** `/tools/compound-interest`, retirement, goal-savings, etc. — anywhere with very short horizon and non-USD locale.
 **Symptom:** A 1-year horizon pulls only the trailing 12 months of FX data. For BRL, May 2025 → May 2026 was approximately flat (USD/BRL stayed near 5.0). The horizon-matched CAGR returns ~0.05% — a faithful reflection of the data but counter-intuitive given the 16-year trend.

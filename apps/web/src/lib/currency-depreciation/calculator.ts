@@ -184,6 +184,37 @@ export function calculateCurrencyDepreciationForward(
   };
 }
 
+export interface CurrencyDollarComparison {
+  readonly cash: number;
+  /** `null` where the currency has no bank-rate reference. */
+  readonly bank: number | null;
+  readonly dollar: number;
+  readonly depreciation: number;
+  readonly bankRatePercent: number | null;
+}
+
+/**
+ * The same amount in each example, all measured alike: its value in US dollars, written in the local currency at
+ * today's exchange rate. In the forward result only the cash figure is measured so; the other two are future local
+ * money, which a falling currency makes larger without anybody owning more.
+ */
+export function compareInDollars(
+  input: CurrencyDepreciationForwardInput,
+  snapshot: MarketDataSnapshot
+): CurrencyDollarComparison | null {
+  const forward = calculateCurrencyDepreciationForward(input, snapshot);
+  if (!forward) return null;
+  const { depreciation, bankRatePercent } = forward;
+  const inDollars = (value: number) => value / Math.pow(1 + depreciation, input.years);
+  return {
+    cash: forward.cashUsdEquivalent,
+    bank: bankRatePercent === null ? null : inDollars(forward.bankLocal),
+    dollar: inDollars(forward.usdcLocal),
+    depreciation,
+    bankRatePercent,
+  };
+}
+
 /**
  * 5.848: the "change in USD purchasing power" card's figure, signed by the value.
  * A loss (the currency fell against the dollar) reads "−18%"; a gain reads "+5%";

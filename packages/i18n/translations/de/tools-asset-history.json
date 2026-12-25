@@ -101,5 +101,8 @@
     "label": "Methodik gewünscht?",
     "href": "/learn/compound-interest",
     "linkText": "Zum Gespräch: Wie Geld wachsen kann"
+  },
+  "contextual": {
+    "pastNote": "Das sind vergangene Zahlen eines einzelnen Werts. Ein anderes Startjahr ergibt ein anderes Ergebnis, und die Vergangenheit sagt nicht, was kommt."
   }
 }

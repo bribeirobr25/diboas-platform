@@ -101,6 +101,11 @@
   }
 }
 
+/* Inside a story the panel is narrower than its window: as many columns as fit. */
+.contextual .inputsRow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -131,6 +136,23 @@
 .help {
   font-size: var(--font-size-xs);
   color: var(--color-slate-500);
+}
+
+.fieldError {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.output,
+.outputWaiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Keeps its height, so nothing jumps while somebody types. */
+.outputWaiting {
+  visibility: hidden;
 }
 
 .resultsGrid {

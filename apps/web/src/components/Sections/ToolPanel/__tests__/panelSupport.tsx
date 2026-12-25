@@ -36,6 +36,18 @@ export const OPEN: Record<PanelTool, Record<string, string>> = {
     es: 'Probar un ejemplo de presupuesto',
     de: 'Ein Haushaltsbeispiel ausprobieren',
   },
+  'currency-depreciation': {
+    en: 'Try: Currency Depreciation',
+    'pt-BR': 'Experimentar: Desvalorização cambial',
+    es: 'Probar: Depreciación monetaria',
+    de: 'Ausprobieren: Währungs-Wertverlust',
+  },
+  'asset-history': {
+    en: 'Try: Asset History',
+    'pt-BR': 'Experimentar: Histórico de ativos',
+    es: 'Probar: Historial de activos',
+    de: 'Ausprobieren: Vermögensverlauf',
+  },
 };
 export const EVERYWHERE: Record<string, string[]> = {
   en: [

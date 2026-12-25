@@ -38,11 +38,10 @@
     "retrospectiveNowNote": "1 USD = {rate} {currency}",
     "retrospectiveLossLabel": "Veränderung der USD-Kaufkraft",
     "retrospectiveLossNote": "{currency} hat über {years, plural, one {# Jahr} other {# Jahre}} {cagr}% pro Jahr gegenüber dem USD verloren",
-    "depSourceForward": "Vorwärts-Projektion: horizontangepasster CAGR aus dem {years}-jährigen Zeitfenster der FX-Serie.",
+    "depSourceForward": "Die jährliche Veränderung ist eine Annahme, die auf vergangenen Jahren beruht. Sie kann anders ausfallen.",
     "depSourceRetrospective": "Retrospektiv: basiert auf den Ankerpunkten des {currency}/USD-Paares von {startMonth} bis {asOfMonth}.",
     "depSourcePeg": "{currency} ist durch die Geldpolitik der Zentralbank an den US-Dollar gekoppelt. Die Wechselkursveränderung ist konstruktionsbedingt 0.",
-    "uncertaintyMedium": "Diese Währung hatte im Zeitraum mäßige Volatilität. Die punktuelle CAGR spiegelt das durchschnittliche Verhalten wider; die kumulative Bewegung war von Jahr zu Jahr ungleichmäßig.",
-    "uncertaintyLow": "Diese Währung durchlief Perioden struktureller Volatilität oder Regimewechsel. Eine einzelne CAGR glättet sehr unterschiedliche Teilzeiträume erheblich. Verwende das Ergebnis als Richtwert, nicht als Prognose."
+    "uncertaintyMedium": "Diese Währung hatte im Zeitraum mäßige Volatilität. Die punktuelle CAGR spiegelt das durchschnittliche Verhalten wider; die kumulative Bewegung war von Jahr zu Jahr ungleichmäßig."
   },
   "resultMoment": {
     "eyebrow": "Was dein Geld wirklich verdient",
@@ -62,5 +61,16 @@
     "label": "Mehr erfahren?",
     "href": "/learn/compound-interest",
     "linkText": "Zum Gespräch: Wie Geld wachsen kann"
+  },
+  "contextual": {
+    "heading": "{count, plural, =2 {Zwei} other {Drei}} Beispiele mit demselben Ausgangsbetrag",
+    "measure": "Jeder Betrag zeigt den Wert in US-Dollar, geschrieben in {currency} zum heutigen Wechselkurs. So lassen sie sich vergleichen.",
+    "differs": "Der vollständige Rechner rechnet das Bank- und das Dollar-Beispiel nicht so um. Deshalb stehen dort andere Zahlen.",
+    "cashNote": "Wert in US-Dollar, wenn sich {currency} um {rate} pro Jahr gegenüber dem Dollar verändert. Die Veränderung kann in beide Richtungen gehen.",
+    "bankLabel": "Geschätzter Bankzins als Referenz",
+    "bankNote": "{rate} lokale Bankrate",
+    "dollarLabel": "Beispiel mit angenommener USD-Rendite",
+    "dollarNote": "Angenommener Zins: {rate} pro Jahr in US-Dollar, auf Basis der langfristigen Gesamtrendite des S&P 500 (1928–2024). Keine Prognose; der Wert kann fallen, auch unter das Eingezahlte.",
+    "usd": "Der US-Dollar wird international häufig genutzt. Wechselkurse können sich in beide Richtungen verändern. Wähle eine verfügbare Währung, um das Beispiel für den angegebenen Zeitraum anzusehen."
   }
 }

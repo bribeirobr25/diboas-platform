@@ -174,12 +174,11 @@ export const STORIES = {
       { kind: 'section', id: 'date' },
       { kind: 'section', id: 'detail', folded: true },
       { kind: 'section', id: 'everyday', note: true },
-      { kind: 'nextStep' },
+      { kind: 'nextStep', tool: 'asset-history' },
     ],
     links: {
       talk: ROUTES.LEARN_COMPOUND_INTEREST,
       franklin: ROUTES.LEARN_FRANKLIN,
-      history: '/tools/asset-history',
     },
     sources: [
       {

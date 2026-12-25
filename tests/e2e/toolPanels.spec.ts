@@ -18,16 +18,26 @@ const PLACES = [
   ['/learn/clearing-debt', '/tools/money-jobs'],
   ['/learn/putting-it-together', '/tools/money-jobs'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
+  ['/learn/growth-is-not-a-straight-line', '/tools/asset-history'],
+  ['/learn/gold-history#story-bretton-woods', '/tools/currency-depreciation'],
+  ['/learn/gold-history#story-gold-window-1971', '/tools/currency-depreciation'],
 ] as const;
+const PLACES_WITH_TABLE = new Set<string>(['/tools/compound-interest', '/tools/goal-savings']);
 /** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). */
 const HTML_LIMIT = 145_000;
+/** The gold timeline: twenty-two stories. */
+const TIMELINE_LIMIT = 167_000;
 
-const toggle = (page: Page) => page.locator('main button[aria-expanded][class*="toggle"]');
-const panel = (page: Page) => page.locator('main [role="region"][class*="region"]');
+/** A story of the timeline opens in a dialog above the page. */
+const IN_PAGE = ':is(main, [role="dialog"])';
+const story = (page: Page) => page.locator('[role="dialog"][aria-modal="true"]');
+const toggle = (page: Page) => page.locator(`${IN_PAGE} button[aria-expanded][class*="toggle"]`);
+const panel = (page: Page) => page.locator(`${IN_PAGE} [role="region"][class*="region"]`);
 const amount = (page: Page) => panel(page).locator('input[inputmode="decimal"]').first();
 const goTo = async (page: Page, path: string) => {
   await page.goto(path);
   await settled(page);
+  if (path.includes('#story-')) await expect(story(page)).toBeVisible();
 };
 /** The page may still be starting: a click that did nothing is made again. */
 const open = async (page: Page) => {
@@ -45,7 +55,9 @@ const calculatorCode = (page: Page) => {
     files.push(
       res
         .text()
-        .then((code) => (/chartAriaLabel|contextual\.headline/.test(code) ? res.url() : null))
+        .then((code) =>
+          /chartAriaLabel|contextual\.(headline|measure|pastNote)/.test(code) ? res.url() : null
+        )
         .catch(() => null)
     );
   });
@@ -53,10 +65,27 @@ const calculatorCode = (page: Page) => {
 };
 
 /** Fills in an example, and reads what the calculator makes of it. */
-const figures = async (part: Locator, jobs: boolean) => {
+const figures = async (part: Locator, tool: string) => {
   const amounts = part.locator('input[inputmode="decimal"]');
+  if (tool === '/tools/currency-depreciation') {
+    // Only the cash example is measured alike on both pages (historyToolsWords.test.tsx).
+    await part.locator('select').first().selectOption('BRL');
+    await amounts.first().fill('1234');
+    await part.locator('input[inputmode="numeric"]').fill('17');
+    // By hand: 1,234 / 1.0621^17.
+    await expect(part).toContainText(/(?<!\d)443(?!\d)/);
+    return ['443'];
+  }
+  if (tool === '/tools/asset-history') {
+    await part.locator('select').first().selectOption('GOLD');
+    await part.locator('[role="group"] button').first().click();
+    await amounts.first().fill('1234');
+    const gain = /\+\d+([.,]\d+)?%/;
+    await expect(part).toContainText(gain);
+    return (await part.innerText()).match(gain)!.slice(0, 1);
+  }
   await amounts.first().fill('1234');
-  if (jobs) {
+  if (tool === '/tools/money-jobs') {
     await amounts.nth(1).fill('700');
     await amounts.nth(2).fill('50');
     const results = part.locator('[class*="jobValue"], [class*="bandLegend"]');
@@ -106,7 +135,7 @@ for (const [path, tool] of PLACES)
         await expect(panel(page)).toHaveCount(0);
         await expect(toggle(page)).toBeFocused();
         expect(Math.abs((await topOf(page)) - before)).toBeLessThanOrEqual(2);
-        expect(new URL(page.url()).pathname).toBe(`/de${path}`);
+        expect(new URL(page.url()).pathname).toBe(`/de${path.split('#')[0]}`);
       }
     });
 
@@ -140,7 +169,13 @@ for (const [path, tool] of PLACES)
       });
       await amount(page).fill('4321');
       if (jobs) await panel(page).locator('input[inputmode="decimal"]').nth(2).fill('23');
-      else {
+      else if (tool === '/tools/asset-history') {
+        await panel(page).locator('select').first().selectOption('BTC');
+        await panel(page).locator('select').nth(1).selectOption('2018');
+      } else if (tool === '/tools/currency-depreciation') {
+        await panel(page).locator('input[inputmode="numeric"]').fill('23');
+        await panel(page).locator('select').selectOption('JPY');
+      } else {
         await panel(page).locator('input[inputmode="numeric"]').fill('23');
         await panel(page).locator('select').selectOption('yearly');
       }
@@ -164,12 +199,12 @@ for (const [path, tool] of PLACES)
       for (const locale of locales) {
         await goTo(page, `/${locale}${path}`);
         await open(page);
-        const here = await figures(panel(page), jobs);
+        const here = await figures(panel(page), tool);
         const link = panel(page).locator('a[href*="/tools/"]');
         await expect(link).toHaveAttribute('href', `/${locale}${tool}`);
         await goTo(page, `/${locale}${tool}`);
-        expect(here.length).toBeGreaterThan(3);
-        expect(await figures(page.locator('main'), jobs), locale).toEqual(here);
+        if (jobs || PLACES_WITH_TABLE.has(tool)) expect(here.length).toBeGreaterThan(3);
+        expect(await figures(page.locator('main'), tool), locale).toEqual(here);
       }
     });
 
@@ -182,7 +217,9 @@ for (const [path, tool] of PLACES)
         const html = await res!.text();
         // The short market data: never the monthly rows of 448 KB (TOOLS-PAYLOAD-1).
         expect(html).not.toMatch(/\\?"(monthlySeries|closeLocalPerUsd|yoyPct)\\?"\s*:/);
-        expect(Buffer.byteLength(html)).toBeLessThan(HTML_LIMIT);
+        expect(Buffer.byteLength(html)).toBeLessThan(
+          path.includes('#') ? TIMELINE_LIMIT : HTML_LIMIT
+        );
         await open(page);
         await amount(page).fill('x');
         await amount(page).blur();
@@ -214,7 +251,7 @@ for (const [path, tool] of PLACES)
         expect(small).toEqual([]);
         await amount(page).fill('100');
         const axe = await new AxeBuilder({ page })
-          .include('main [role="region"][class*="region"]')
+          .include('[role="region"][class*="region"]')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
           .analyze();
         expect(axe.violations.map((v) => v.id)).toEqual([]);
@@ -373,9 +410,78 @@ test('should keep a result clear of its name when the text is twice as large', a
   }
 });
 
+test('should not move the story under the reader after the screen was turned', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await goTo(page, '/de/learn/gold-history#story-bretton-woods');
+  await open(page);
+  await panel(page).locator('button', { hasText: 'Rechner schließen' }).click();
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await story(page)
+    .locator('[class*="dialogBody"]')
+    .evaluate((el) => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }));
+  // A click right after "Close" does nothing (the second half of a double click).
+  await page.waitForTimeout(400);
+  const before = await topOf(page);
+  await toggle(page).click();
+  await expect(amount(page)).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(Math.abs((await topOf(page)) - before)).toBeLessThanOrEqual(1);
+});
+
+test('should keep the keyboard inside the story, and close the calculator with it', async ({
+  page,
+}) => {
+  await goTo(page, '/en/learn/gold-history#story-bretton-woods');
+  await open(page);
+  const inDialog = () => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+  // Through the calculator and once around the dialog, forwards and back.
+  await toggle(page).focus();
+  const stops = await story(page).locator('a, button, input, select').count();
+  const seen = new Set<string>();
+  for (let i = 0; i < stops + 2; i += 1) {
+    await page.keyboard.press('Tab');
+    expect(await inDialog()).toBe(true);
+    seen.add(await page.evaluate(() => document.activeElement!.getAttribute('inputmode') ?? ''));
+  }
+  expect([...seen]).toEqual(expect.arrayContaining(['decimal', 'numeric']));
+  // An arrow in a field moves in the field, not to another story.
+  await amount(page).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#timeline-story-title')).toHaveText(
+    'Countries agree how their currencies relate'
+  );
+  await expect(amount(page)).toBeFocused();
+  // Another story: its own calculator, closed.
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /^1971:/ })
+    .click();
+  await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+  await open(page);
+  await expect(panel(page)).toContainText('It does not calculate 1971.');
+  await amount(page).focus();
+  await page.keyboard.press('Escape');
+  await expect(story(page)).toHaveCount(0);
+});
+
+test('should bring the reader back to the calculator’s place in the story', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await goTo(page, '/en/learn/gold-history#story-gold-window-1971');
+  await open(page);
+  const away = panel(page).locator('a[href*="/tools/"]');
+  await away.scrollIntoViewIfNeeded();
+  await away.click();
+  await expect(page).toHaveURL(/\/en\/tools\/currency-depreciation$/);
+  await page.goBack();
+  await expect(story(page)).toBeVisible();
+  await expect(toggle(page)).toBeInViewport();
+});
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
-  for (const [path, tool] of PLACES)
+  // The stories of a timeline open with scripts only; its page is read by noScripts.spec.ts.
+  for (const [path, tool] of PLACES.filter(([place]) => !place.includes('#')))
     test(`should lead from ${path} to the tool page instead of a dead button`, async ({ page }) => {
       await page.goto(`/en${path}`);
       await expect(toggle(page)).toHaveCount(0);
