@@ -121,6 +121,19 @@ describe('the build that keeps them fresh', () => {
     );
   });
 
+  it('should never build the whole website first, in no task', () => {
+    // The package names `web`; a task that waits for `^build` would run a full `next build`,
+    // in CI outside the retry for the font download.
+    const own = json('packages/practice-tools/turbo.json').tasks;
+    const root = json('turbo.json').tasks as Record<string, { dependsOn?: string[] }>;
+    const waiting = Object.keys(root).filter((task) => root[task].dependsOn?.includes('^build'));
+    expect(waiting).toContain('lint');
+    for (const task of waiting) {
+      expect(own[task]?.dependsOn, task).toBeInstanceOf(Array);
+      expect(own[task].dependsOn.join(), task).not.toMatch(/\^|web/);
+    }
+  });
+
   it('should put the file beside the page, also when a stored build is reused', () => {
     // A reused build brings back its declared outputs only.
     expect(json('apps/sandbox/turbo.json').tasks.build.outputs).toEqual([

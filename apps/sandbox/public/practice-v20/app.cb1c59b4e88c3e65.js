@@ -1169,6 +1169,12 @@ function openForm(k,id){
  form={k,id,name:g?.label?nameOf(g):'',photo:g?.photo,rev:g?.rev,cover:g?.cover||6,token:crypto.randomUUID()}
  go('form',{uid:id})
 }
+// Opening and closing move the page: the second click of a double click, or a quick second tap, must not press what lies there now.
+let hold23=false,at23=-1e9
+addEventListener('click',e=>{
+ if(e.detail>0&&(e.detail>1&&hold23||e.timeStamp-at23<350)){e.preventDefault();e.stopPropagation();return}
+ hold23=!!e.target.closest?.('#open23,#panel23 button');if(hold23)at23=e.timeStamp
+},true)
 // A calculator of the website, opened on demand. It never reads or writes the goal, the plan or the credits.
 let close23=null,load23=null,from23=0
 const country23={pt:['BR','Brasil','BRL'],en:['US','United States','USD'],es:['ES','España','EUR'],de:['DE','Deutschland','EUR']}
@@ -1178,7 +1184,7 @@ function end23(){shut23();$('open23')?.focus({preventScroll:true});scrollTo(0,fr
 function script23(){return load23||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/practice-v20/tools.js';s.onload=()=>globalThis.diboasTools?ok():no();s.onerror=()=>{s.remove();no()};setTimeout(no,15000);document.head.append(s)}).catch(e=>{load23=null;throw e})}
 function context23(){
  const [own,name,money]=country23[L.slice(0,2)]
- return t('Exemplo da ferramenta: |Tool example: |Ejemplo de la herramienta: |Beispiel des Rechners: ')+name+' · '+money+'. '+t('A moeda de exibição do Modo Prática continua sendo |Your Practice display currency remains |La moneda de visualización del Modo Práctica sigue siendo |Die Anzeigewährung des Übungsmodus bleibt ')+pref.c+'. '+t('O resultado não é a projeção da sua meta.|Results are not your goal projection.|El resultado no es la proyección de tu objetivo.|Das Ergebnis ist nicht die Projektion deines Ziels.')+(own===pref.k?'':' '+t('Os números deste exemplo não são do mercado que você escolheu.|The figures in this example are not for the market you chose.|Las cifras de este ejemplo no son del mercado que elegiste.|Die Zahlen in diesem Beispiel gelten nicht für den Markt, den du gewählt hast.'))
+ return t('Exemplo da ferramenta: |Tool example: |Ejemplo de la herramienta: |Beispiel des Rechners: ')+name+' · '+money+'. '+t('A moeda de exibição do Modo Prática continua sendo |Your Practice display currency remains |La moneda de visualización del Modo Práctica sigue siendo |Die Anzeigewährung des Übungsmodus bleibt ')+pref.c+'. '+t('O resultado não é a projeção da sua meta.|Results are not your goal projection.|El resultado no es la proyección de tu objetivo.|Das Ergebnis ist nicht die Projektion deines Ziels.')+(own===pref.k||!(get(space+'prefs15')||findM(params.get('market')))?'':' '+t('Os números deste exemplo não são do mercado que você escolheu.|The figures in this example are not for the market you chose.|Las cifras de este ejemplo no son del mercado que elegiste.|Die Zahlen in diesem Beispiel gelten nicht für den Markt, den du gewählt hast.'))
 }
 async function toggle23(id){
  const p=$('panel23');if(!p.hidden)return shut23()

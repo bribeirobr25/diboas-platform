@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './harness';
 
 /**
@@ -114,6 +115,12 @@ test('the list is one ranking-free order, and two products compare from its end'
   expect(problems).toEqual([]);
 });
 
+/**
+ * For a third of a second after the calculator opens or closes, a click counts as the tail of a
+ * double click and does nothing. A test is faster than a hand.
+ */
+const afterDoubleClickPause = (page: Page) => page.waitForTimeout(400);
+
 test('a calculator of the website opens inside the emergency fund form and changes nothing', async ({
   page,
 }) => {
@@ -143,9 +150,11 @@ test('a calculator of the website opens inside the emergency fund form and chang
   expect(field.y + field.height).toBeLessThan((await page.locator('#nav').boundingBox())!.y);
   expect(await page.locator('#preview').innerText()).toBe(preview);
 
+  await afterDoubleClickPause(page);
   await page.locator('[data-click="end23()"]').click();
   await expect(page.locator('#panel23')).toBeHidden();
   await expect(page.locator('#open23')).toBeFocused();
+  await afterDoubleClickPause(page);
   await page.locator('#app [data-click="submitGoal()"]').click();
   await expect(page.locator('#editor')).toHaveCount(0);
   expect(asked).toHaveLength(1);
@@ -169,9 +178,32 @@ test('a calculator that does not load leaves the form as it was and offers anoth
   );
   await expect(page.locator('#amount')).toHaveValue('2700');
   await page.unroute('**/practice-v20/tools.js');
+  await afterDoubleClickPause(page);
   await message.locator('button').click();
   await expect(page.locator('#host23 input')).toHaveCount(3);
   await expect(message).toHaveCount(0);
+});
+
+test('a double click on the calculator never presses what lies underneath', async ({ page }) => {
+  await page.goto('/en');
+  await page.evaluate(() => (globalThis as unknown as { openForm(k: number): void }).openForm(0));
+  await page.locator('#amount').fill('2700');
+  await page.locator('#m').fill('270');
+  await page.locator('#open23').dblclick();
+  await expect(page.locator('#host23 input')).toHaveCount(3);
+  await afterDoubleClickPause(page);
+  await page.locator('[data-click="end23()"]').click();
+  // Closing moves the page. The second click of the pair lands on "Save".
+  const save = page.locator('#app [data-click="submitGoal()"]');
+  await save.scrollIntoViewIfNeeded();
+  const box = (await save.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, { clickCount: 2 });
+  await expect(page.locator('#editor')).toHaveCount(1);
+  await expect(page.locator('#amount')).toHaveValue('2700');
+  // A click of its own still saves.
+  await afterDoubleClickPause(page);
+  await save.click();
+  await expect(page.locator('#editor')).toHaveCount(0);
 });
 
 test('the calculator fits a small phone with text at twice the size', async ({ page }) => {
@@ -185,7 +217,7 @@ test('the calculator fits a small phone with text at twice the size', async ({ p
   await page.locator('#m').fill('270');
   await page.locator('#open23').click();
   const field = page.locator('#host23 input').first();
-  await expect(field).toHaveCSS('font-size', '28px');
+  await expect(field).toHaveCSS('font-size', '32px');
   const box = (await field.boundingBox())!;
   expect(box.x + box.width).toBeLessThanOrEqual(320);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

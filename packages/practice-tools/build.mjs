@@ -118,7 +118,9 @@ function styles(css) {
     'font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
     '*{box-sizing:border-box}input,button,select{font:inherit;min-height:44px;max-width:100%}';
   // The panel is narrower than the window, so widths are measured on the panel.
-  const own = base + css.replace(/@media ?\((max|min)-width:/g, '@container ($1-width:');
+  // Fields as in the Practice form: an outline of 3:1, and 16px, below which an iPhone zooms the page.
+  const fields = 'input[type][id]{border-color:var(--color-slate-500);font-size:max(16px,1rem)}';
+  const own = base + css.replace(/@media ?\((max|min)-width:/g, '@container ($1-width:') + fields;
   return `:host{${tokens(own)}}${own}`;
 }
 
