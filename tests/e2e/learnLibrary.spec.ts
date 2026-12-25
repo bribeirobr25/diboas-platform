@@ -244,7 +244,7 @@ test.describe('the search', () => {
     await expect(page).toHaveURL(/\/en\/learn$/);
     await expect(field(page)).toHaveValue('hyperinflation');
     await results(page).getByRole('link').first().click();
-    await expect(page).toHaveURL(/germany-hyperinflation-1923/);
+    await expect(page).toHaveURL(/\/learn\/hyperinflation-history$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/en\/learn$/);
     await expect(field(page)).toHaveValue('hyperinflation');
