@@ -102,6 +102,11 @@
     "ctaLabel": "Join the waitlist"
   },
   "contextual": {
+    "open": {
+      "compound-lesson": "Try the compound interest example",
+      "compound-interest": "Try: Compound Interest",
+      "goal-savings": "Try: Goal-Based Savings"
+    },
     "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
     "close": "Close calculator",
     "loading": "Loading the calculator…",
@@ -124,5 +129,8 @@
       "disclaimer": "Educational projection only. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a bank.",
       "lastUpdated": "Calculator assumptions last updated:"
     }
+  },
+  "inputs": {
+    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
   }
 }

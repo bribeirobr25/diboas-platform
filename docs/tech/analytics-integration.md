@@ -187,7 +187,7 @@ Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table dri
 | `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)                                                                                         |
 | `learn_cta_primary_clicked`   | The education-first primary (`target: 'calculator'`)                                                                                                      |
 | `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / app / tools / all-talks`; `all-talks` adds `position: top / end`).                                   |
-| `learn_tool_deeplink_clicked` | The talk → tool edge (embedded link or the toolCard)                                                                                                      |
+| `learn_tool_deeplink_clicked` | The talk → tool edge: the first opening of the calculator in the talk (`inline: true`), or a link to the tool's page                                      |
 | `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                                                                                               |
 | `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)                                                                             |
 | `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                                                                                           |

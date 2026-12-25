@@ -5,22 +5,33 @@ import { compoundToolSettings, type PanelTool } from '@/lib/tools/panels';
 export interface PanelToolProps {
   locale: SupportedLocale;
 }
+type LoadPanelTool = () => Promise<ComponentType<PanelToolProps>>;
 
-/** Fetched at the first opening. A plain `import()`: unlike `React.lazy`, it can be asked again after a failure. */
-export const PANEL_TOOLS: Readonly<
-  Record<PanelTool, () => Promise<ComponentType<PanelToolProps>>>
-> = {
-  'goal-savings': async () => {
+const compoundTool =
+  (tool: 'compound-interest' | 'goal-savings'): LoadPanelTool =>
+  async () => {
     const { CompoundInterestCalculator } =
       await import('@/components/Sections/CompoundInterestCalculator');
-    return function GoalSavingsPanel({ locale }) {
+    return function CompoundToolPanel({ locale }) {
       return (
         <CompoundInterestCalculator
-          {...compoundToolSettings('goal-savings', locale)}
+          {...compoundToolSettings(tool, locale)}
           presentation="contextual"
           enableAnalytics={false}
         />
       );
     };
+  };
+
+/** Fetched at the first opening. A plain `import()`: unlike `React.lazy`, it can be asked again after a failure. */
+export const PANEL_TOOLS: Readonly<Record<PanelTool, LoadPanelTool>> = {
+  'compound-lesson': async () => {
+    const { CompoundInterestCalculator } =
+      await import('@/components/Sections/CompoundInterestCalculator');
+    return function CompoundLessonPanel() {
+      return <CompoundInterestCalculator enableAnalytics={false} />;
+    };
   },
+  'compound-interest': compoundTool('compound-interest'),
+  'goal-savings': compoundTool('goal-savings'),
 };

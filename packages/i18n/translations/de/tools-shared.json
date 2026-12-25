@@ -102,6 +102,11 @@
     "ctaLabel": "Auf die Warteliste"
   },
   "contextual": {
+    "open": {
+      "compound-lesson": "Zinseszins-Beispiel ausprobieren",
+      "compound-interest": "Ausprobieren: Zinseszins",
+      "goal-savings": "Ausprobieren: Zielsparen"
+    },
     "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
     "close": "Rechner schließen",
     "loading": "Rechner wird geladen…",
@@ -124,5 +129,8 @@
       "disclaimer": "Nur eine Beispielrechnung zum Lernen. Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren. diBoaS ist keine Bank.",
       "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"
     }
+  },
+  "inputs": {
+    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
   }
 }

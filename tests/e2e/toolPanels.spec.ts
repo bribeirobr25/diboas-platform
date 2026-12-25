@@ -1,0 +1,234 @@
+/**
+ * Gate TOOL-PANEL-1: the calculators that open inside a talk or a story (docs #415), on the production build. The unit
+ * tests cover the words and the figures; this covers what only a browser can show: the code comes at the first click,
+ * the page does not move under the reader, nothing typed leaves the page, and slow or missing scripts do no harm.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { settled } from './helpers/settled';
+
+const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
+/** Every page with a panel, and the tool page behind it. */
+const PLACES = [
+  ['/learn/compound-interest', '/tools/compound-interest'],
+  ['/learn/money-objective', '/tools/goal-savings'],
+  ['/learn/ten-percent', '/tools/compound-interest'],
+  ['/learn/franklin-compound-interest', '/tools/compound-interest'],
+] as const;
+/** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). */
+const HTML_LIMIT = 145_000;
+
+const toggle = (page: Page) => page.locator('main button[aria-expanded][class*="toggle"]');
+const panel = (page: Page) => page.locator('main [role="region"][class*="region"]');
+const amount = (page: Page) => panel(page).locator('input[inputmode="decimal"]');
+const goTo = async (page: Page, path: string) => {
+  await page.goto(path);
+  await settled(page);
+};
+/** The page may still be starting: a click that did nothing is made again. */
+const open = async (page: Page) => {
+  await expect(async () => {
+    if ((await toggle(page).getAttribute('aria-expanded')) !== 'true') await toggle(page).click();
+    await expect(amount(page)).toBeVisible({ timeout: 3000 });
+  }).toPass();
+};
+const topOf = (page: Page) => toggle(page).evaluate((el) => el.getBoundingClientRect().top);
+/** The code of the calculator: the file that knows how the chart is drawn. */
+const calculatorCode = (page: Page) => {
+  const files: Promise<string | null>[] = [];
+  page.on('response', (res) => {
+    if (!/\/_next\/static\/.*\.js/.test(res.url())) return;
+    files.push(
+      res
+        .text()
+        .then((code) => (code.includes('chartAriaLabel') ? res.url() : null))
+        .catch(() => null)
+    );
+  });
+  return async () => [...new Set((await Promise.all(files)).filter(Boolean))];
+};
+
+for (const [path, tool] of PLACES)
+  test.describe(path, () => {
+    test('should fetch the calculator at the first click, and move nothing above it', async ({
+      page,
+    }) => {
+      const loaded = calculatorCode(page);
+      await goTo(page, `/en${path}`);
+      await page.waitForLoadState('networkidle');
+      expect(await loaded()).toEqual([]);
+      await expect(toggle(page)).toHaveCount(1);
+      await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+      await expect(panel(page)).toHaveCount(0);
+
+      await toggle(page).scrollIntoViewIfNeeded();
+      const before = await topOf(page);
+      await open(page);
+      expect((await loaded()).length).toBeGreaterThan(0);
+      expect(Math.abs((await topOf(page)) - before)).toBeLessThanOrEqual(1);
+      await expect(toggle(page)).toBeFocused();
+    });
+
+    test('should bring the reader back to the button from the end of the panel, also after a double click', async ({
+      page,
+    }) => {
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        await goTo(page, `/de${path}`);
+        await toggle(page).scrollIntoViewIfNeeded();
+        await open(page);
+        const before = await topOf(page);
+        const close = panel(page).locator('button', { hasText: 'Rechner schließen' });
+        await close.scrollIntoViewIfNeeded();
+        await close.dblclick();
+        await expect(panel(page)).toHaveCount(0);
+        await expect(toggle(page)).toBeFocused();
+        expect(Math.abs((await topOf(page)) - before)).toBeLessThanOrEqual(2);
+        expect(new URL(page.url()).pathname).toBe(`/de${path}`);
+      }
+    });
+
+    test('should keep what is typed on the page: no address, no storage, no request', async ({
+      page,
+    }) => {
+      await goTo(page, `/en${path}`);
+      await open(page);
+      await page.waitForLoadState('networkidle');
+      const kept = () =>
+        page.evaluate(() => [
+          location.href,
+          document.cookie,
+          JSON.stringify({ ...localStorage }),
+          JSON.stringify({ ...sessionStorage }),
+        ]);
+      const before = await kept();
+      const sent: string[] = [];
+      page.on('request', (r) => {
+        // The site loads linked pages ahead, such as the cookie notice's: a plain address, nothing with it.
+        const ahead = r.method() === 'GET' && /\/en\/[a-z/-]+\?_rsc=[\w-]+$/.test(r.url());
+        if (!ahead) sent.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`);
+      });
+      await amount(page).fill('4321');
+      await panel(page).locator('input[inputmode="numeric"]').fill('23');
+      await panel(page).locator('select').selectOption('yearly');
+      // Longer than the wait of the calculator's own measurement (1 s).
+      await page.waitForTimeout(1500);
+      expect(await kept()).toEqual(before);
+      expect(sent).toEqual([]);
+      // Closed and opened again, or loaded again: the example starts anew.
+      await toggle(page).click();
+      await open(page);
+      await expect(amount(page)).not.toHaveValue('4321');
+      await amount(page).fill('4321');
+      await page.reload();
+      await settled(page);
+      await expect(panel(page)).toHaveCount(0);
+    });
+
+    test('should show the figures of the tool page for the same numbers', async ({ page }) => {
+      // Talk 1 leaves exchange rates out on purpose; in English there are none.
+      const locales = path === '/learn/compound-interest' ? (['en'] as const) : LOCALES;
+      const figures = async (root: string) => {
+        const part = page.locator(root);
+        await part.locator('input[inputmode="decimal"]').first().fill('1234');
+        await part.locator('input[inputmode="numeric"]').first().fill('17');
+        await part.locator('select').first().selectOption('monthly');
+        await expect(part.locator('table').first()).toContainText('17');
+        return part.locator('table tbody td').allTextContents();
+      };
+      for (const locale of locales) {
+        await goTo(page, `/${locale}${path}`);
+        await open(page);
+        const here = await figures('main [role="region"][class*="region"]');
+        const link = panel(page).locator('a[href*="/tools/"]');
+        await expect(link).toHaveAttribute('href', `/${locale}${tool}`);
+        await goTo(page, `/${locale}${tool}`);
+        expect(here.length).toBeGreaterThan(3);
+        expect(await figures('main'), locale).toEqual(here);
+      }
+    });
+
+    for (const locale of LOCALES)
+      test(`should keep every word inside and stay accessible in ${locale}`, async ({ page }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        const res = await page.goto(`/${locale}${path}`);
+        await settled(page);
+        const html = await res!.text();
+        // The short market data: never the monthly rows of 448 KB (TOOLS-PAYLOAD-1).
+        expect(html).not.toMatch(/\\?"(monthlySeries|closeLocalPerUsd|yoyPct)\\?"\s*:/);
+        expect(Buffer.byteLength(html)).toBeLessThan(HTML_LIMIT);
+        await open(page);
+        await amount(page).fill('x');
+        await amount(page).blur();
+        await expect(panel(page).getByRole('alert')).toBeVisible();
+        const cut = () =>
+          panel(page)
+            .locator(':is(p,label,li,a,button,span,input,select):not(.sr-only *)')
+            .evaluateAll((els) =>
+              els
+                .filter((el) => {
+                  const range = document.createRange();
+                  range.selectNodeContents(el);
+                  const box = (el.childNodes.length ? range : el).getBoundingClientRect();
+                  return box.right > innerWidth + 0.5 || box.left < 0;
+                })
+                .map((el) => el.outerHTML.slice(0, 80))
+            );
+        for (const width of [320, 390, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 800 });
+          expect(await cut(), `${width}`).toEqual([]);
+        }
+        const small = await panel(page)
+          .locator('button, a, input, select')
+          .evaluateAll((els) =>
+            els
+              .map((el) => [el.outerHTML.slice(0, 60), el.getBoundingClientRect()] as const)
+              .filter(([, box]) => box.width < 24 || box.height < 24)
+          );
+        expect(small).toEqual([]);
+        await amount(page).fill('100');
+        const axe = await new AxeBuilder({ page })
+          .include('main [role="region"][class*="region"]')
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        expect(axe.violations.map((v) => v.id)).toEqual([]);
+        expect(errors).toEqual([]);
+      });
+  });
+
+test('should say that the calculator did not load, and load it when asked again', async ({
+  page,
+}) => {
+  await goTo(page, '/en/learn/ten-percent');
+  await page.waitForLoadState('networkidle');
+  await page.route('**/_next/static/**/*.js*', (route) => route.abort());
+  await toggle(page).click();
+  await expect(panel(page).getByRole('status')).toHaveText(
+    'The calculator did not load. Your work on this page is unchanged.'
+  );
+  await page.unroute('**/_next/static/**/*.js*');
+  await panel(page).getByRole('button', { name: 'Try again' }).click();
+  await expect(amount(page)).toBeVisible();
+});
+
+test('should give a sliding hand whole amounts', async ({ page }) => {
+  await goTo(page, '/en/learn/ten-percent');
+  await open(page);
+  const slider = panel(page).locator('input[type="range"]').first();
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(amount(page)).toHaveValue('6');
+});
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const [path, tool] of PLACES)
+    test(`should lead from ${path} to the tool page instead of a dead button`, async ({ page }) => {
+      await page.goto(`/en${path}`);
+      await expect(toggle(page)).toBeHidden();
+      const link = page.getByRole('link', { name: 'Open the complete tool on the website' });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', `/en${tool}`);
+    });
+});

@@ -62,14 +62,13 @@
       "Puedes usar cantidades inventadas. Elige la frecuencia y el plazo. El gráfico compara una referencia bancaria estimada en la moneda del idioma seleccionado con tres tipos ilustrativos; no conoce tu cuenta.",
       "El cálculo supone tipos anuales constantes y aportaciones equivalentes mensuales. No refleja las oscilaciones reales del mercado ni predice el futuro."
     ],
-    "calculatorTagline": "Compara los supuestos.",
-    "afterCalculator": "¿Qué cambia si solo cambia la cantidad o el plazo?",
-    "toolDeepLink": "¿Quieres explorar la calculadora por separado? <link>Abrir la herramienta de interés compuesto</link>",
+    "toolTagline": "Compara los supuestos.",
+    "afterTool": "¿Qué cambia si solo cambia la cantidad o el plazo?",
     "wrap": [
       "No necesitas una aplicación concreta para entender el interés compuesto. Un objetivo da significado a esa cifra. De eso hablaremos a continuación."
     ],
     "cta": {
-      "primary": "Volver a la calculadora",
+      "primary": "Volver al ejemplo",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",

@@ -9,14 +9,17 @@ import {
   calculateCompoundProjectionPathDependent,
   CALCULATOR_EVENTS,
   DEBOUNCE_MS,
+  INPUT_BOUNDS,
   LESSON_DEFAULT_INPUT_BY_LOCALE,
   MAX_RETROSPECTIVE_YEARS,
   type CalculatorInput,
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
+import { useTypedNumber } from '@/hooks/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
+import { parseAmountInput } from '@/lib/tools/amountInput';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
@@ -162,7 +165,29 @@ export function CalculatorDefault({
     });
   }, [enableAnalytics, input.locale]);
 
+  const amount = useTypedNumber({
+    value: input.amount,
+    ...INPUT_BOUNDS.amount,
+    read: (text) => parseAmountInput(text, locale),
+    format: (value) => (locale === 'en' ? String(value) : String(value).replace('.', ',')),
+    onValue: (value) => setInputClamped((prev) => ({ ...prev, amount: value })),
+    onLeave: 'explain',
+  });
+  const years = useTypedNumber({
+    value: input.years,
+    min: INPUT_BOUNDS.years.min,
+    max: retrospective ? MAX_RETROSPECTIVE_YEARS : INPUT_BOUNDS.years.max,
+    read: (text) => (/^\d{1,3}$/.test(text.trim()) ? Number(text) : null),
+    format: String,
+    onValue: (value) => setInputClamped((prev) => ({ ...prev, years: value })),
+    onLeave: 'restore',
+  });
+  const isWaiting = amount.isWaiting || years.isWaiting;
+
   const isContextual = presentation === 'contextual';
+  // Inside a talk or story the explanation of the years is text: a mark that needs a mouse helps nobody on a phone.
+  const yearsInText = isContextual || engine === 'lesson';
+  const yearsNote = intl.formatMessage({ id: 'learn-compound-interest.calculator.yearsTooltip' });
   const contextual = (key: string) =>
     intl.formatMessage({ id: `tools-shared.contextual.compound.${key}` });
   const disclaimer = intl.formatMessage({
@@ -187,21 +212,18 @@ export function CalculatorDefault({
       ? intl.formatMessage({ id: 'learn-compound-interest.calculator.calibrationNote' })
       : '';
 
-  const modeForwardLabel = intl.formatMessage({ id: 'tools-shared.calculatorMode.forward' });
-  const modeRetrospectiveLabel = intl.formatMessage({
-    id: 'tools-shared.calculatorMode.retrospective',
-  });
-  const modeAriaLabel = intl.formatMessage({ id: 'tools-shared.calculatorMode.ariaLabel' });
-  const modeRetrospectiveHint = intl.formatMessage(
-    { id: 'tools-shared.calculatorMode.retrospectiveHint' },
-    { years: MAX_RETROSPECTIVE_YEARS }
-  );
+  // Asked for only where the switch is shown: the panels send no texts for it.
+  const mode = (key: string) =>
+    intl.formatMessage(
+      { id: `tools-shared.calculatorMode.${key}` },
+      { years: MAX_RETROSPECTIVE_YEARS }
+    );
 
   return (
     <div className={`${styles.calculator} ${className ?? ''}`}>
       {enablePathDependent && (
         <>
-          <div className={styles.modeToggle} role="tablist" aria-label={modeAriaLabel}>
+          <div className={styles.modeToggle} role="tablist" aria-label={mode('ariaLabel')}>
             <button
               type="button"
               role="tab"
@@ -209,7 +231,7 @@ export function CalculatorDefault({
               className={`${styles.modeButton} ${!retrospective ? styles.modeButtonActive : ''}`}
               onClick={() => handleSetRetrospective(false)}
             >
-              {modeForwardLabel}
+              {mode('forward')}
             </button>
             <button
               type="button"
@@ -218,10 +240,10 @@ export function CalculatorDefault({
               className={`${styles.modeButton} ${retrospective ? styles.modeButtonActive : ''}`}
               onClick={() => handleSetRetrospective(true)}
             >
-              {modeRetrospectiveLabel}
+              {mode('retrospective')}
             </button>
           </div>
-          {retrospective && <p className={styles.modeHint}>{modeRetrospectiveHint}</p>}
+          {retrospective && <p className={styles.modeHint}>{mode('retrospectiveHint')}</p>}
         </>
       )}
       <CalculatorInputs
@@ -229,14 +251,18 @@ export function CalculatorDefault({
         onChange={setInputClamped}
         maxYearsOverride={retrospective ? MAX_RETROSPECTIVE_YEARS : undefined}
         recurringSliderMax={recurringSliderMax}
-        hideYearsTooltip={isContextual}
+        hideYearsTooltip={yearsInText}
+        amount={amount}
+        years={years}
       />
-      <CalculatorOutputs
-        output={displayedOutput}
-        reducedMotion={reducedMotion}
-        engine={engine}
-        presentation={presentation}
-      />
+      <div className={isWaiting ? styles.waiting : undefined}>
+        <CalculatorOutputs
+          output={displayedOutput}
+          reducedMotion={reducedMotion}
+          engine={engine}
+          presentation={presentation}
+        />
+      </div>
       {isContextual ? (
         <div className={styles.calibrationNote}>
           <p className={styles.assumptionsTitle}>{contextual('assumptionsTitle')}</p>
@@ -247,16 +273,17 @@ export function CalculatorDefault({
               <li>{contextual('currencyNote')}</li>
             ) : null}
             <li>{contextual('costNote')}</li>
-            <li>
-              {intl.formatMessage({ id: 'learn-compound-interest.calculator.yearsTooltip' })}
-            </li>
+            <li>{yearsNote}</li>
           </ul>
         </div>
       ) : null}
       {engine === 'lesson' ? (
-        <p className={styles.calibrationNote}>
-          {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
-        </p>
+        <>
+          <p className={styles.calibrationNote}>{yearsNote}</p>
+          <p className={styles.calibrationNote}>
+            {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
+          </p>
+        </>
       ) : null}
       {calibrationNote && <p className={styles.calibrationNote}>{calibrationNote}</p>}
       <p className={styles.disclaimer}>

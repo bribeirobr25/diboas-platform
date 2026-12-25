@@ -29,7 +29,6 @@
     ],
     "toolTagline": "Dein Ziel, deine Zahlen.",
     "afterTool": "Ein Ziel hilft, sich einen Plan vorzustellen. Es ist keine Pflicht.",
-    "toolDeepLink": "Wenn du ein Beispiel ausprobieren möchtest: <link>Zielsparen-Rechner öffnen</link>",
     "wrap": [
       "Ein Name macht sichtbar, was wichtig ist, finanziert das Ziel aber nicht von selbst. Als Nächstes sprechen wir darüber, wann man Geld beiseitelegen kann."
     ],
@@ -39,8 +38,7 @@
       "secondary": "Weitere Gespräche sind unterwegs",
       "prev": "Vorheriges Gespräch: {title}",
       "toolsHub": "Alle Geld-Rechner entdecken"
-    },
-    "toolToggle": "Ausprobieren: Zielsparen"
+    }
   },
   "quiz": {
     "q1": {

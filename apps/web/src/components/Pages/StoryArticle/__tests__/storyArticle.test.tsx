@@ -272,10 +272,19 @@ describe('Learn story article', () => {
       expect(head.getAttribute('scope')).toBe('row');
   });
 
-  it('should open the calculator and the conversation, and the page of the print', () => {
-    show('franklin-compound-interest', 'en');
+  it('should put the calculator right below the sentence that names it, and link the conversation and the print', () => {
+    render(
+      <StoryArticle
+        story={STORIES['franklin-compound-interest']}
+        messages={messages('en')}
+        locale="en"
+        toolPanel={<div data-testid="panel" />}
+      />
+    );
+    const sentence = screen.getByText(/In the compound interest calculator you can choose/);
+    expect(sentence.nextElementSibling).toBe(screen.getByTestId('panel'));
+    expect(screen.queryByRole('link', { name: 'compound interest calculator' })).toBeNull();
     const href = (name: RegExp | string) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(href('compound interest calculator')).toBe('/tools/compound-interest');
     expect(href('How money can grow')).toBe('/learn/compound-interest');
     expect(href(/Library of Congress, LC-DIG/)).toBe(
       'https://www.loc.gov/pictures/item/2003674083/'

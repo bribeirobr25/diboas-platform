@@ -102,6 +102,11 @@
     "ctaLabel": "Entrar na lista de espera"
   },
   "contextual": {
+    "open": {
+      "compound-lesson": "Experimentar o exemplo de juros compostos",
+      "compound-interest": "Experimentar: Juros compostos",
+      "goal-savings": "Experimentar: Poupança por metas"
+    },
     "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
     "close": "Fechar ferramenta",
     "loading": "Carregando a ferramenta…",
@@ -124,5 +129,8 @@
       "disclaimer": "Projeção apenas educativa. Não é recomendação financeira. Desempenho passado não garante resultados futuros. Todo investimento envolve risco; você pode perder dinheiro. O diBoaS não é um banco.",
       "lastUpdated": "Última atualização das premissas da calculadora:"
     }
+  },
+  "inputs": {
+    "amountInvalid": "Digite um valor como 1.500 ou 1.500,50."
   }
 }

@@ -102,6 +102,11 @@
     "ctaLabel": "Unirme a la lista de espera"
   },
   "contextual": {
+    "open": {
+      "compound-lesson": "Probar el ejemplo de interés compuesto",
+      "compound-interest": "Probar: Interés compuesto",
+      "goal-savings": "Probar: Ahorro por metas"
+    },
     "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
     "close": "Cerrar herramienta",
     "loading": "Cargando la herramienta…",
@@ -124,5 +129,8 @@
       "disclaimer": "Proyección solo educativa. No es asesoramiento financiero. Rentabilidades pasadas no garantizan resultados futuros. Toda inversión implica riesgo; puedes perder dinero. diBoaS no es un banco.",
       "lastUpdated": "Última actualización de los supuestos de la calculadora:"
     }
+  },
+  "inputs": {
+    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
   }
 }

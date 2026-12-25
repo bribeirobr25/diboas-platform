@@ -114,19 +114,6 @@
   margin: var(--spacing-md) 0 0;
 }
 
-.toolDeepLink {
-  font-size: var(--font-size-sm);
-  color: var(--color-slate-600);
-  margin: var(--spacing-sm) 0 0;
-}
-
-.toolDeepLink a {
-  color: var(--text-brand-accessible);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-weight: var(--font-weight-medium);
-}
-
 .ctaGroup {
   display: flex;
   flex-direction: column;

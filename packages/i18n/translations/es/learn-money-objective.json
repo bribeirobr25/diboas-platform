@@ -29,7 +29,6 @@
     ],
     "toolTagline": "Tu objetivo, tus números.",
     "afterTool": "Un objetivo ayuda a visualizar un plan; no es una obligación.",
-    "toolDeepLink": "Si quieres explorar un ejemplo: <link>Abrir la calculadora de ahorro por metas</link>",
     "wrap": [
       "Un nombre ayuda a ver lo que importa, pero no financia el objetivo por sí solo. En la próxima conversación hablaremos de cuándo apartar dinero."
     ],
@@ -39,8 +38,7 @@
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
       "toolsHub": "Explorar todas las herramientas"
-    },
-    "toolToggle": "Probar: Ahorro por metas"
+    }
   },
   "quiz": {
     "q1": {

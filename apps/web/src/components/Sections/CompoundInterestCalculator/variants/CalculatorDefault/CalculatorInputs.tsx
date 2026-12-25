@@ -3,6 +3,7 @@
 import { useId } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { Select } from '@diboas/ui';
+import type { TypedNumber } from '@/hooks/useTypedNumber';
 import {
   INPUT_BOUNDS,
   formatCurrency,
@@ -36,6 +37,8 @@ interface CalculatorInputsProps {
   recurringSliderMax?: number;
   /** The caller shows the explanation of the years as text; no mouse needed. */
   hideYearsTooltip?: boolean;
+  amount: TypedNumber;
+  years: TypedNumber;
 }
 
 const CADENCE_OPTIONS: readonly Cadence[] = [
@@ -48,6 +51,8 @@ const CADENCE_OPTIONS: readonly Cadence[] = [
   'yearly',
 ];
 
+/** A whole number: steps of 1 from the smallest amount, 0.01, made the slider give 1.01, 2.01, 3.01. */
+const RANGE_MIN = 1;
 const RANGE_MAX_RECURRING = 250;
 const RANGE_MAX_ONETIME = 5000;
 
@@ -57,6 +62,8 @@ export function CalculatorInputs({
   maxYearsOverride,
   recurringSliderMax,
   hideYearsTooltip = false,
+  amount,
+  years,
 }: CalculatorInputsProps) {
   const intl = useTranslation();
   const baseId = useId();
@@ -84,14 +91,7 @@ export function CalculatorInputs({
 
   const rangeMax = oneTime ? RANGE_MAX_ONETIME : (recurringSliderMax ?? RANGE_MAX_RECURRING);
 
-  const setAmount = (n: number) =>
-    onChange({ ...value, amount: clamp(n, INPUT_BOUNDS.amount.min, INPUT_BOUNDS.amount.max) });
   const setCadence = (c: Cadence) => onChange({ ...value, cadence: c });
-  const setYears = (n: number) =>
-    onChange({
-      ...value,
-      years: clamp(Math.round(n), INPUT_BOUNDS.years.min, yearsMax),
-    });
 
   return (
     <div className={styles.inputs}>
@@ -104,36 +104,42 @@ export function CalculatorInputs({
         <div className={styles.amountRow}>
           <input
             id={`${baseId}-amount`}
-            type="number"
+            type="text"
             inputMode="decimal"
-            min={INPUT_BOUNDS.amount.min}
-            max={INPUT_BOUNDS.amount.max}
-            step={1}
-            value={value.amount}
-            onChange={(e) => setAmount(Number(e.target.value))}
+            autoComplete="off"
+            {...amount.field}
             aria-label={ariaAmount}
+            aria-invalid={amount.isInvalid || undefined}
+            aria-describedby={amount.isInvalid ? `${baseId}-amount-error` : undefined}
             className={styles.numberInput}
           />
           <input
             id={`${baseId}-amount-range`}
             name={`${baseId}-amount-range`}
             type="range"
-            min={INPUT_BOUNDS.amount.min}
+            min={RANGE_MIN}
             max={rangeMax}
             step={1}
             value={Math.min(value.amount, rangeMax)}
-            onChange={(e) => setAmount(Number(e.target.value))}
+            onChange={(e) => amount.set(Number(e.target.value))}
             aria-label={ariaAmount}
             aria-valuetext={formatCurrency(value.amount, value.locale, {
               maximumFractionDigits: 0,
             })}
             className={styles.range}
           />
-          <UsdEquivalentBadge
-            amount={value.amount}
-            locale={value.locale}
-            className={styles.usdEquivalent}
-          />
+          {amount.isInvalid ? (
+            <span id={`${baseId}-amount-error`} className={styles.fieldError} role="alert">
+              {intl.formatMessage({ id: 'tools-shared.inputs.amountInvalid' })}
+            </span>
+          ) : null}
+          {amount.isWaiting ? null : (
+            <UsdEquivalentBadge
+              amount={value.amount}
+              locale={value.locale}
+              className={styles.usdEquivalent}
+            />
+          )}
         </div>
       </div>
 
@@ -174,13 +180,10 @@ export function CalculatorInputs({
         <div className={styles.yearsRow}>
           <input
             id={`${baseId}-years`}
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={INPUT_BOUNDS.years.min}
-            max={yearsMax}
-            step={1}
-            value={value.years}
-            onChange={(e) => setYears(Number(e.target.value))}
+            autoComplete="off"
+            {...years.field}
             aria-label={labelYears}
             className={styles.numberInput}
           />
@@ -192,7 +195,7 @@ export function CalculatorInputs({
             max={yearsMax}
             step={1}
             value={Math.min(value.years, yearsMax)}
-            onChange={(e) => setYears(Number(e.target.value))}
+            onChange={(e) => years.set(Number(e.target.value))}
             aria-label={labelYears}
             aria-valuetext={`${value.years}`}
             className={styles.range}
@@ -201,9 +204,4 @@ export function CalculatorInputs({
       </div>
     </div>
   );
-}
-
-function clamp(n: number, min: number, max: number): number {
-  if (!Number.isFinite(n)) return min;
-  return Math.min(Math.max(n, min), max);
 }

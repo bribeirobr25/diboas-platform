@@ -30,9 +30,12 @@ vi.mock('@/components/UI/LocaleLink', () => ({
     </a>
   ),
 }));
+vi.mock(
+  '@/components/Sections/CompoundInterestCalculator/variants/CalculatorDefault/CalculatorVignettes',
+  () => ({ CalculatorVignettes: () => null })
+);
 vi.mock('@/components/Sections/CompoundInterestCalculator', () => ({
   CompoundInterestCalculator: () => <div data-testid="calculator" />,
-  CalculatorVignettes: () => null,
 }));
 
 import { LessonThreeBeat } from '../variants/LessonThreeBeat';
@@ -53,6 +56,14 @@ const paragraphs = (namespace: string) =>
     [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`)
   );
 const track = vi.mocked(analyticsService.track);
+/** The button that opens the calculator, or the card that leads to its page. */
+const TOOL = '#beat3 button[aria-expanded], #beat3 a[href*="/tools"]';
+/** By hand: the calculator that opens inside a talk, and its page (docs #415). */
+const PANELS: Record<string, [button: string, href: string]> = {
+  'compound-interest': ['compound-lesson', '/tools/compound-interest'],
+  'money-objective': ['goal-savings', '/tools/goal-savings'],
+  'ten-percent': ['compound-interest', '/tools/compound-interest'],
+};
 
 describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, lesson) => {
   beforeEach(() => {
@@ -73,9 +84,7 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     expect(line).toHaveLength(1);
     expect(container.querySelector('#beat3')?.contains(line[0])).toBe(true);
     // Before the tool, not after it.
-    const tool =
-      container.querySelector('[data-testid="calculator"]') ??
-      container.querySelector('#beat3 a[href*="/tools"]');
+    const tool = container.querySelector(TOOL);
     expect(tool).not.toBeNull();
     expect(
       line[0].compareDocumentPosition(tool as Element) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -183,9 +192,41 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       .closest('a')
       ?.getAttribute('href');
     expect(target).toMatch(/^#/);
+    expect(container.querySelector(target as string)?.contains(container.querySelector(TOOL))).toBe(
+      true
+    );
+  });
+
+  it('should open its calculator in place, count that once, and count leaving for the tool page', async () => {
+    const { container } = render(<LessonThreeBeat lesson={lesson} />);
+    const button = container.querySelector('#beat3 button[aria-expanded]');
+    if (!PANELS[lesson.id]) {
+      expect(button).toBeNull();
+      return;
+    }
+    const [name, href] = PANELS[lesson.id];
+    expect(button?.textContent).toBe(`tools-shared.contextual.open.${name}`);
+    expect(screen.queryByTestId('calculator')).toBeNull();
+    track.mockClear();
+    fireEvent.click(button as Element);
+    await screen.findByTestId('calculator');
+    fireEvent.click(button as Element);
+    fireEvent.click(button as Element);
+    const leave = await screen.findByText('tools-shared.contextual.fullTool');
+    expect(leave.getAttribute('href')).toBe(href);
+    fireEvent.click(leave);
+    const tool = href.replace('/tools/', '');
     expect(
-      container.querySelector(`${target} [data-testid="calculator"], ${target} a[href*="/tools"]`)
-    ).not.toBeNull();
+      track.mock.calls.map(([event]) => [
+        event.name,
+        event.parameters?.lessonId,
+        event.parameters?.tool,
+        event.parameters?.inline,
+      ])
+    ).toEqual([
+      ['learn_tool_deeplink_clicked', lesson.id, tool, true],
+      ['learn_tool_deeplink_clicked', lesson.id, tool, undefined],
+    ]);
   });
 
   it('should lead back to the talk before and on to the talk after', () => {

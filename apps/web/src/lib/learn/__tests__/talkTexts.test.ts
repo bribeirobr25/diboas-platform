@@ -32,16 +32,16 @@ const fingerprint = (locale: string, id: string, ns: string) =>
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const APPROVED: Record<string, readonly [string, string, string, string]> = {
   'compound-interest': [
-    '2e296a119efdd433',
-    '18ab6b4e3a196e0a',
-    '99cc12e79ab23fa1',
-    'c406be6a28edfd40',
+    '263939a12fc5e643',
+    '64cc4f3a737fae7e',
+    '3572d9904e89b48f',
+    '12e329a8e7668a67',
   ],
   'money-objective': [
-    '54d5ebcc3288f513',
-    '40a59072722c9bc8',
-    'e74e839009b8da43',
-    'e9b23ddf4cba8278',
+    '96bcf0c44b1b86a4',
+    '9476a12c27a94665',
+    'ae34eb4760354b8e',
+    'baf321efb132354d',
   ],
   'pay-yourself-first': [
     '9f81b61b9a974a31',
@@ -49,7 +49,7 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     'f29a4f4b742e0653',
     'fc8290977ac30ac6',
   ],
-  'ten-percent': ['c363ed67c854772e', '9440b1f16e46e687', 'ae254c60099a7a06', '98a0580e92c563d9'],
+  'ten-percent': ['4f57a2ec57ab7266', '358be8f23bc30540', 'b48877dc0e993e93', '852435635f582be4'],
   'seventy-percent': [
     '2bd13971255130b9',
     '357c50101172c68e',

@@ -29,7 +29,6 @@
     ],
     "toolTagline": "Sua meta, seus números.",
     "afterTool": "Uma meta ajuda a visualizar um plano; não é uma obrigação.",
-    "toolDeepLink": "Se quiser explorar um exemplo: <link>Abrir a calculadora de poupança por metas</link>",
     "wrap": [
       "Dar um nome ajuda a enxergar o que importa, mas não financia a meta por si só. No próximo papo, vamos falar de quando separar o dinheiro."
     ],
@@ -39,8 +38,7 @@
       "secondary": "Mais papos estão a caminho",
       "prev": "Papo anterior: {title}",
       "toolsHub": "Explorar todas as ferramentas"
-    },
-    "toolToggle": "Experimentar: Poupança por metas"
+    }
   },
   "quiz": {
     "q1": {

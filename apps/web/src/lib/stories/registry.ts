@@ -4,6 +4,7 @@
  */
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { ROUTES } from '@/config/routes';
+import type { PanelTool } from '@/lib/tools/panels';
 import type { Story } from './types';
 
 export const STORIES = {
@@ -127,10 +128,9 @@ export const STORIES = {
       },
       { kind: 'section', id: 'outcome' },
       { kind: 'section', id: 'relevance' },
-      { kind: 'nextStep' },
+      { kind: 'nextStep', tool: 'compound-interest' },
     ],
     links: {
-      calculator: '/tools/compound-interest',
       talk: ROUTES.LEARN_COMPOUND_INTEREST,
       growth: ROUTES.LEARN_GROWTH,
     },
@@ -298,3 +298,7 @@ export const STORIES = {
 export type StoryId = keyof typeof STORIES;
 
 export const getStory = (id: StoryId): Story => STORIES[id];
+
+/** The calculator that opens in this story, if it has one. */
+export const storyTool = (story: Story): PanelTool | undefined =>
+  story.blocks.flatMap((block) => (block.kind === 'nextStep' ? (block.tool ?? []) : []))[0];

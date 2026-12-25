@@ -62,14 +62,13 @@
       "Use any invented amount if you prefer. Choose how often and how long. The chart compares an estimated bank reference for the selected language's currency with three illustrative rates; it does not know your own account.",
       "The calculation assumes constant annual rates and monthly-equivalent contributions. It does not show real market swings or predict the future."
     ],
-    "calculatorTagline": "Compare the assumptions.",
-    "afterCalculator": "What changes when only the amount or time changes?",
-    "toolDeepLink": "Want to explore this calculator on its own? <link>Open the compound interest tool</link>",
+    "toolTagline": "Compare the assumptions.",
+    "afterTool": "What changes when only the amount or time changes?",
     "wrap": [
       "You don't need a particular app to understand how compounding works. A goal gives the number a meaning; that is our next conversation."
     ],
     "cta": {
-      "primary": "Back to the calculator",
+      "primary": "Back to the example",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",

@@ -29,7 +29,6 @@
     ],
     "toolTagline": "Your goal, your numbers.",
     "afterTool": "A target is a picture of a plan, not an obligation.",
-    "toolDeepLink": "If you want to explore your own example: <link>Open the goal-savings calculator</link>",
     "wrap": [
       "A name helps you see what matters, but it doesn't fund the goal by itself. Next we talk about timing."
     ],
@@ -39,8 +38,7 @@
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",
       "toolsHub": "Explore all money tools"
-    },
-    "toolToggle": "Try: Goal-Based Savings"
+    }
   },
   "quiz": {
     "q1": {

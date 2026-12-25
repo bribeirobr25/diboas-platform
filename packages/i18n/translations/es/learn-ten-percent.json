@@ -27,11 +27,10 @@
     "intro": [
       "Imagina a una persona a la que le sobra lo suficiente para apartar 300 € al mes.",
       "A un tipo ilustrativo constante del {scenarioConservative} durante doce años, las aportaciones de 300 € al mes podrían alcanzar **aproximadamente {scenarioMonthlyResult}**. **Las aportaciones suman 43.200 €.** La diferencia es el rendimiento calculado en el modelo; el total aproximado no está garantizado. El ejemplo no incluye gastos, impuestos, inflación ni cambio de divisa.",
-      "La calculadora por separado explica sus propios supuestos sobre divisas. Usa números inventados o los que tengan sentido para el ejemplo que quieras explorar."
+      "La calculadora explica sus propios supuestos sobre divisas. Usa números inventados o los que tengan sentido para el ejemplo que quieras explorar."
     ],
     "toolTagline": "Un porcentaje describe una cantidad, no es una promesa.",
     "afterTool": "¿Seguiría siendo posible si cambiaran los ingresos?",
-    "toolDeepLink": "Si tienes curiosidad: <link>Abrir la calculadora de interés compuesto</link>",
     "wrap": [
       "Cuánto se puede ahorrar depende de lo que quede disponible. En la siguiente conversación veremos la diferencia entre ingresos y gastos."
     ],
