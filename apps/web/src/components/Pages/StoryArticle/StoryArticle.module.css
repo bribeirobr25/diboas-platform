@@ -626,8 +626,19 @@
   }
 }
 
-/* A closed part is printed too: its sources are. */
+/* A closed part is printed too: its sources are. A way back leads nowhere on paper, and an address must be readable. */
 @media print {
+  .back,
+  .backToText,
+  .sourcesNote {
+    display: none;
+  }
+
+  .source .textLink::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+
   .details::details-content {
     display: block;
     height: auto;
