@@ -46,7 +46,7 @@ export function TimelineStage({
     focusPicture(stories[to].id);
     onStep(to);
   }
-  const { drag, handlers, consumeDragClick } = useCarouselDrag((d) => step(index + d));
+  const { drag, handlers, consumeDragClick } = useCarouselDrag(stage, (d) => step(index + d));
   const story = stories[index];
 
   useZoomedMark(stage);

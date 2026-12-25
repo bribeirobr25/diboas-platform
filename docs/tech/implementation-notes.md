@@ -1468,6 +1468,10 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 - **Two fingers and one:** `touch-action: pan-y` alone also forbids pinch zoom, so the stage says `pan-y pinch-zoom`, and
   `[data-zoomed]` gives an enlarged page back to one finger. A synthesized pinch in a test ignores `touch-action`; two
   dispatched touches at least 170 px apart do not.
+- **A sideways swipe is taken from the browser** (`useCarouselDrag`, both timelines, register `5.1181`): a `touchmove`
+  listener that is not passive refuses it once the drag has begun. `touch-action` alone is not enough: Chrome still glides
+  after the swipe and spends the next tap on stopping the glide, so the page gets the touch and no click. React's own
+  `onTouchMove` is passive and cannot do this. Two fingers and an enlarged page stay with the browser.
 - **`scroll-margin-top` on an element with an id is the site's** (`.main-page-wrapper [id]`), whatever its own class says.
   Ask the header where it ends instead of deriving it from a margin.
 - **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
