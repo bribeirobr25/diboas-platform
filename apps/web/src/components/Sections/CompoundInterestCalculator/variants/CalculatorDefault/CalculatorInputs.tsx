@@ -76,9 +76,6 @@ export function CalculatorInputs({
       ? 'learn-compound-interest.calculator.oneTimeAmountLabel'
       : 'learn-compound-interest.calculator.amountLabel',
   });
-  const ariaAmount = intl.formatMessage({
-    id: 'learn-compound-interest.calculator.amountAriaLabel',
-  });
   const labelCadence = intl.formatMessage({
     id: 'learn-compound-interest.calculator.cadenceLabel',
   });
@@ -108,7 +105,6 @@ export function CalculatorInputs({
             inputMode="decimal"
             autoComplete="off"
             {...amount.field}
-            aria-label={ariaAmount}
             aria-invalid={amount.isInvalid || undefined}
             aria-describedby={amount.isInvalid ? `${baseId}-amount-error` : undefined}
             className={styles.numberInput}
@@ -122,10 +118,14 @@ export function CalculatorInputs({
             step={1}
             value={Math.min(value.amount, rangeMax)}
             onChange={(e) => amount.set(Number(e.target.value))}
-            aria-label={ariaAmount}
-            aria-valuetext={formatCurrency(value.amount, value.locale, {
-              maximumFractionDigits: 0,
-            })}
+            aria-label={labelAmount}
+            aria-valuetext={
+              amount.isWaiting
+                ? undefined
+                : formatCurrency(value.amount, value.locale, {
+                    maximumFractionDigits: Number.isInteger(value.amount) ? 0 : 2,
+                  })
+            }
             className={styles.range}
           />
           {amount.isInvalid ? (

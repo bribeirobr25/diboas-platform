@@ -3,10 +3,10 @@
  *
  * @vitest-environment happy-dom
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { load } = vi.hoisted(() => ({ load: vi.fn() }));
+const { load, broken } = vi.hoisted(() => ({ load: vi.fn(), broken: { now: false } }));
 vi.mock('@diboas/i18n/client', () => ({
   useTranslation: () => ({
     locale: 'es',
@@ -23,6 +23,14 @@ vi.mock('@/components/UI/LocaleLink', () => ({
       {children}
     </a>
   ),
+}));
+/** happy-dom cannot replay a crash inside React; this stands for the boundary after one. */
+vi.mock('@/lib/errors/SectionErrorBoundary', () => ({
+  SectionErrorBoundary: ({
+    children,
+    fallback: Fallback,
+  }: React.PropsWithChildren<{ fallback: React.ComponentType }>) =>
+    broken.now ? <Fallback /> : <>{children}</>,
 }));
 vi.mock('../panelTools', () => ({ PANEL_TOOLS: { 'goal-savings': load } }));
 
@@ -79,16 +87,40 @@ describe('ToolPanel', () => {
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
-  it('should always offer the tool page in the open panel, and say when the reader leaves', async () => {
-    const onLeave = vi.fn();
-    render(<ToolPanel tool="goal-savings" onLeave={onLeave} />);
-    fireEvent.click(button());
-    for (const answer of ['ok', 'fail'] as const) {
-      const link = screen.getAllByRole('link', { name: 'fullTool' }).at(-1) as HTMLElement;
-      expect(link.getAttribute('href'), answer).toBe('/tools/goal-savings');
+  it.each([
+    ['open', (answer: { ok: () => void }) => answer.ok()],
+    ['failed', (answer: { fail: () => void }) => answer.fail()],
+  ] as const)(
+    'should offer the tool page when %s, and say when the reader leaves',
+    async (_, end) => {
+      const onLeave = vi.fn();
+      render(<ToolPanel tool="goal-savings" onLeave={onLeave} />);
+      fireEvent.click(button());
+      await settle(() => end(answers[0]));
+      expect(screen.queryByText('loading')).toBeNull();
+      const link = within(screen.getByRole('region')).getByRole('link', { name: 'fullTool' });
+      expect(link.getAttribute('href')).toBe('/tools/goal-savings');
       fireEvent.click(link);
+      expect(onLeave).toHaveBeenCalledTimes(1);
     }
-    expect(onLeave).toHaveBeenCalledTimes(2);
+  );
+
+  it('should stay open when the opening click was a double click', () => {
+    render(<ToolPanel tool="goal-savings" />);
+    fireEvent.click(button(), { detail: 1 });
+    fireEvent.click(button(), { detail: 2 });
+    expect(button().getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(button(), { detail: 1 });
+    expect(button().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('should say it in the language of the page when the calculator breaks', async () => {
+    broken.now = true;
+    render(<ToolPanel tool="goal-savings" />);
+    fireEvent.click(button());
+    await settle(answers[0].ok);
+    expect(screen.getByRole('alert').textContent).toBe('error');
+    broken.now = false;
   });
 
   it('should say that it did not load, and ask for the code again', async () => {
@@ -96,7 +128,9 @@ describe('ToolPanel', () => {
     fireEvent.click(button());
     await settle(answers[0].fail);
     expect(screen.getByRole('status').textContent).toBe('error');
+    screen.getByRole('button', { name: 'retry' }).focus();
     fireEvent.click(screen.getByRole('button', { name: 'retry' }));
+    expect(document.activeElement).toBe(button());
     expect(screen.getByRole('status').textContent).toBe('loading');
     expect(load).toHaveBeenCalledTimes(2);
     await settle(answers[1].ok);
@@ -104,20 +138,39 @@ describe('ToolPanel', () => {
     expect(screen.queryByRole('button', { name: 'retry' })).toBeNull();
   });
 
-  it('should stop waiting after 15 seconds, and ignore an answer that comes later', async () => {
+  it('should stop waiting after 15 seconds, and still welcome an answer that comes later', async () => {
     render(<ToolPanel tool="goal-savings" />);
     fireEvent.click(button());
     await settle(() => vi.advanceTimersByTime(14_999));
     expect(screen.getByRole('status').textContent).toBe('loading');
     await settle(() => vi.advanceTimersByTime(1));
     expect(screen.getByRole('status').textContent).toBe('error');
-    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
-    await settle(answers[0].fail);
-    expect(screen.getByRole('status').textContent).toBe('loading');
-    await settle(answers[1].ok);
+    screen.getByRole('button', { name: 'retry' }).focus();
+    await settle(answers[0].ok);
+    expect(screen.getByLabelText('tool es')).toBeTruthy();
+    // "Try again" went away under the reader: the place is the panel's button, not the top of the page.
+    expect(document.activeElement).toBe(button());
     // The time limit of an answered request is over with it.
     await settle(() => vi.advanceTimersByTime(60_000));
     expect(screen.getByLabelText('tool es')).toBeTruthy();
+  });
+
+  it('should ask for a new page when the request stays without an answer twice', async () => {
+    const reload = vi.fn();
+    vi.stubGlobal('location', { ...window.location, reload });
+    render(<ToolPanel tool="goal-savings" />);
+    fireEvent.click(button());
+    await settle(() => vi.advanceTimersByTime(15_000));
+    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
+    expect(screen.getByRole('status').textContent).toBe('loading');
+    // The first request failing now is old news.
+    await settle(answers[0].fail);
+    expect(screen.getByRole('status').textContent).toBe('loading');
+    await settle(() => vi.advanceTimersByTime(15_000));
+    expect(reload).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
+    expect(reload).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
   });
 
   it('should close from both ends, forget what was typed, and give the focus back', async () => {

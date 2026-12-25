@@ -113,6 +113,7 @@
     "error": "La herramienta no se ha cargado. Lo que estabas haciendo en esta página no ha cambiado.",
     "retry": "Intentar de nuevo",
     "fullTool": "Abrir la herramienta completa en la web",
+    "lessonDiffers": "La herramienta completa incluye además una variación supuesta del tipo de cambio. Por eso, sus resultados son distintos.",
     "compound": {
       "bank": "Referencia bancaria estimada",
       "conservative": "Escenario ilustrativo ({scenarioConservative})",

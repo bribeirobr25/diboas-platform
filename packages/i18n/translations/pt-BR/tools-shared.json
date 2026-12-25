@@ -113,6 +113,7 @@
     "error": "A ferramenta não carregou. O que você estava fazendo nesta tela continua como estava.",
     "retry": "Tentar novamente",
     "fullTool": "Abrir a ferramenta completa no site",
+    "lessonDiffers": "A ferramenta completa também inclui uma variação suposta do câmbio. Por isso, os resultados dela são diferentes.",
     "compound": {
       "bank": "Referência bancária estimada",
       "conservative": "Cenário ilustrativo ({scenarioConservative})",

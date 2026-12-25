@@ -32,9 +32,11 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
 
   const regionId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const retryRef = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState<PanelState>('closed');
   const [Tool, setTool] = useState<ComponentType<PanelToolProps> | null>(null);
   const request = useRef(0);
+  const timeouts = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const openedAtTop = useRef(0);
   const stopSwallowing = useRef<(() => void) | undefined>(undefined);
@@ -52,23 +54,46 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
     []
   );
 
+  /** "Try again" goes away: a reader who stands on it must not lose the place. */
+  const leaveRetry = () => {
+    if (retryRef.current && retryRef.current === document.activeElement)
+      toggleRef.current?.focus({ preventScroll: true });
+  };
+
   const load = () => {
     forget();
     const mine = request.current;
-    const settle = (next: PanelState) => {
-      if (mine !== request.current) return;
-      forget();
-      setState(next);
-    };
     setState('loading');
-    timer.current = setTimeout(() => settle('failed'), NO_ANSWER_MS);
+    // An answer after the limit is still welcome, so only the message changes here.
+    timer.current = setTimeout(() => {
+      timeouts.current += 1;
+      setState('failed');
+    }, NO_ANSWER_MS);
     PANEL_TOOLS[tool]().then(
       (component) => {
-        if (mine === request.current) setTool(() => component);
-        settle('open');
+        if (mine !== request.current) return;
+        forget();
+        leaveRetry();
+        setTool(() => component);
+        setState('open');
       },
-      () => settle('failed')
+      () => {
+        if (mine !== request.current) return;
+        forget();
+        timeouts.current = 0;
+        setState('failed');
+      }
     );
+  };
+
+  const retry = () => {
+    // The browser hands back a request that never ends for as long as the page lives; only a new page asks again.
+    if (timeouts.current >= 2) {
+      window.location.reload();
+      return;
+    }
+    leaveRetry();
+    load();
   };
 
   const toggle = () => {
@@ -114,7 +139,8 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
         className={`${styles.toggle} needs-scripts`}
         aria-expanded={isOpen}
         aria-controls={isOpen ? regionId : undefined}
-        onClick={toggle}
+        // The second click of a double click would close what the first one opened.
+        onClick={(event) => (event.detail > 1 ? undefined : toggle())}
       >
         {label}
         <LucideIcon icon={ChevronDown} size="sm" className={styles.arrow} />
@@ -133,12 +159,16 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
             {state === 'failed' ? <p className={styles.note}>{t('error')}</p> : null}
           </div>
           {state === 'failed' ? (
-            <button type="button" className={styles.toggle} onClick={load}>
+            <button ref={retryRef} type="button" className={styles.toggle} onClick={retry}>
               {t('retry')}
             </button>
           ) : null}
           {state === 'open' && Tool ? (
-            <SectionErrorBoundary sectionId={`tool-panel-${tool}`} sectionType="ToolPanel">
+            <SectionErrorBoundary
+              sectionId={`tool-panel-${tool}`}
+              sectionType="ToolPanel"
+              fallback={CrashedTool}
+            >
               <Tool locale={locale} />
             </SectionErrorBoundary>
           ) : null}
@@ -153,6 +183,16 @@ export function ToolPanel({ tool, onOpen, onLeave }: ToolPanelProps) {
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** In the page's language; the boundary's own message is English only. */
+function CrashedTool() {
+  const intl = useTranslation();
+  return (
+    <p className={styles.note} role="alert">
+      {intl.formatMessage({ id: 'tools-shared.contextual.error' })}
+    </p>
   );
 }
 

@@ -47,7 +47,7 @@ const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
  * registry entry: copy is read from `lesson.namespace` with until-exhausted
  * arrays (the JSON is the single source of truth for paragraph counts), and
  * `lesson.blocks` decides whether Beat 2 shows the vignette cluster and
- * whether Beat 3 embeds the calculator (Talk 1) or links out to a tool.
+ * whether Beat 3 opens a calculator in place or links out to a tool (docs #415).
  */
 export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeBeatProps) {
   const intl = useTranslation();

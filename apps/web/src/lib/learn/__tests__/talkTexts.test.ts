@@ -32,10 +32,10 @@ const fingerprint = (locale: string, id: string, ns: string) =>
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const APPROVED: Record<string, readonly [string, string, string, string]> = {
   'compound-interest': [
-    '30ec46714602e174',
-    'f101fc6eb77b64f5',
-    'e5cbb6131e6f5b81',
-    '779d76aa686ce2a4',
+    '5bd39e94471bb160',
+    '80c4e48c5780d9d5',
+    'd12c16d0bd07a811',
+    'f88d71dabe073ee2',
   ],
   'money-objective': [
     '96bcf0c44b1b86a4',

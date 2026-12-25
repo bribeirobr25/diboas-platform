@@ -78,7 +78,6 @@
   "calculator": {
     "amountLabel": "Betrag",
     "oneTimeAmountLabel": "Einmalige Einlage",
-    "amountAriaLabel": "Betrag pro Periode",
     "cadenceLabel": "Wie oft",
     "cadenceOptions": {
       "oneTime": "Einmalig",

@@ -78,7 +78,6 @@
   "calculator": {
     "amountLabel": "Cantidad",
     "oneTimeAmountLabel": "Depósito inicial",
-    "amountAriaLabel": "Cantidad por período",
     "cadenceLabel": "Con qué frecuencia",
     "cadenceOptions": {
       "oneTime": "Una sola vez",
@@ -90,7 +89,7 @@
       "yearly": "Una vez al año"
     },
     "yearsLabel": "Años",
-    "yearsTooltip": "Una sola vez = depósito único al inicio. Diario usa 365 días; semanal 52; mensual 12; trimestral 4; semestral 2; anual 1.",
+    "yearsTooltip": "Una sola vez = depósito único al inicio. Diario usa 365 días; semanal 52; mensual 12; cada 3 meses 4; cada 6 meses 2; una vez al año 1.",
     "outputBank": "Tu banco",
     "outputConservative": "Conservador ({scenarioConservative})",
     "outputHistorical": "Histórico ({scenarioHistorical})",

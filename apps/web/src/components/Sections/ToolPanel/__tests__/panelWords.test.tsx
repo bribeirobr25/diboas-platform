@@ -138,6 +138,21 @@ const AMOUNT_ERROR: Record<string, string> = {
   de: 'Gib einen Betrag wie 1.500 oder 1.500,50 ein.',
 };
 
+/** The visible name of the amount: for repeated amounts, for one deposit. */
+const FIELD: Record<string, [string, string]> = {
+  en: ['Amount', 'Initial deposit'],
+  'pt-BR': ['Valor', 'Depósito inicial'],
+  es: ['Cantidad', 'Depósito inicial'],
+  de: ['Betrag', 'Einmalige Einlage'],
+};
+/** Talk 1 only; not in English, whose currency is the dollar. */
+const DIFFERS: Record<string, string> = {
+  'pt-BR':
+    'A ferramenta completa também inclui uma variação suposta do câmbio. Por isso, os resultados dela são diferentes.',
+  es: 'La herramienta completa incluye además una variación supuesta del tipo de cambio. Por eso, sus resultados son distintos.',
+  de: 'Der vollständige Rechner bezieht auch eine angenommene Änderung des Wechselkurses ein. Deshalb zeigt er andere Ergebnisse.',
+};
+
 const texts: Record<string, Record<string, string>> = {};
 beforeAll(async () => {
   await Promise.all(
@@ -196,7 +211,12 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
   it('should say the approved words, and only neutral ones, in every state', async () => {
     const region = await openPanel(tool, l);
     for (const text of EVERYWHERE[l]) expect(region.textContent).toContain(text);
-    if (tool !== 'compound-lesson') {
+    if (tool === 'compound-lesson') {
+      // Its figures differ from those of the tool page wherever an exchange rate counts.
+      const said = [...region.querySelectorAll('p')].map((p) => p.textContent);
+      for (const text of Object.values(DIFFERS))
+        expect(said.includes(text)).toBe(text === DIFFERS[l]);
+    } else {
       const { lines, notes, currency } = COMPOUND[l];
       expect(
         [...region.querySelectorAll('li[data-scenario]')].map((li) => li.children[1].textContent)
@@ -204,7 +224,24 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
       for (const note of notes) expect(region.textContent).toContain(note);
       expect(region.textContent?.includes(currency)).toBe(l !== 'en');
     }
+    // The three examples are drawn alike; only the bank's dots are wider.
+    const widths = [...region.querySelectorAll('path[data-scenario]')].map((line) =>
+      line.getAttribute('stroke-width')
+    );
+    expect(widths).toEqual(['6', '3', '3', '3']);
+    // A field is called what the reader sees above it.
     const cadence = region.querySelector('select')!;
+    for (const [choice, name] of [
+      ['oneTime', FIELD[l][1]],
+      ['daily', FIELD[l][0]],
+    ]) {
+      fireEvent.change(cadence, { target: { value: choice } });
+      expect(
+        within(region)
+          .getAllByLabelText(name)
+          .map((el) => el.getAttribute('type'))
+      ).toEqual(['text', 'range']);
+    }
     for (const option of [...cadence.options].map((o) => o.value)) {
       fireEvent.change(cadence, { target: { value: option } });
       await waitFor(() => expect(cadence.value).toBe(option));
@@ -229,9 +266,23 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
     expect(within(region).queryByRole('alert')).toBeNull();
     fireEvent.blur(amount(region));
     expect(within(region).getByRole('alert').textContent).toBe(AMOUNT_ERROR[l]);
+    const slider = region.querySelector('input[type="range"]')!;
+    expect(slider.getAttribute('aria-valuetext')).toBeNull();
+    const old = cells(region);
     fireEvent.change(amount(region), { target: { value: l === 'en' ? '1,500' : '1.500' } });
-    expect(results.className).not.toContain('waiting');
     expect(within(region).queryByRole('alert')).toBeNull();
+    // Never the old figures beside the new number.
+    expect(results.className).toContain('waiting');
+    await waitFor(() => expect(results.className).not.toContain('waiting'));
+    expect(cells(region)).not.toEqual(old);
+    // Half amounts are read aloud as they are.
+    fireEvent.change(amount(region), { target: { value: l === 'en' ? '2.50' : '2,50' } });
+    expect(slider.getAttribute('aria-valuetext')).toMatch(/2[.,]50/);
+    // Too large is not misspelt: the field shows the limit.
+    for (const text of ['99999999999', l === 'en' ? '1,000,000,000' : '1.000.000.000']) {
+      fireEvent.change(amount(region), { target: { value: text } });
+      expect(amount(region).value).toBe('1000000000');
+    }
   });
 
   it('should send no event of its own', async () => {

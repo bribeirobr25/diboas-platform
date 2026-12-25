@@ -212,6 +212,35 @@ test('should say that the calculator did not load, and load it when asked again'
   await expect(amount(page)).toBeVisible();
 });
 
+test('should give up on a request without an answer, and start the page anew at the second try', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await goTo(page, '/en/learn/ten-percent');
+  await page.waitForLoadState('networkidle');
+  // Never answered: neither loaded nor failed.
+  await page.route('**/_next/static/**/*.js*', () => {});
+  await toggle(page).click();
+  const again = panel(page).getByRole('button', { name: 'Try again' });
+  await expect(again).toBeVisible({ timeout: 20_000 });
+  await again.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle(page)).toBeFocused();
+  await expect(again).toBeVisible({ timeout: 20_000 });
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await again.click();
+  await expect(panel(page)).toHaveCount(0);
+  await settled(page);
+  await open(page);
+});
+
+test('should stay open after a double click on its button', async ({ page }) => {
+  await goTo(page, '/en/learn/ten-percent');
+  await page.waitForLoadState('networkidle');
+  await toggle(page).dblclick();
+  await expect(amount(page)).toBeVisible();
+});
+
 test('should give a sliding hand whole amounts', async ({ page }) => {
   await goTo(page, '/en/learn/ten-percent');
   await open(page);

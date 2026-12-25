@@ -24,6 +24,9 @@ import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
 
+/** Ten digits or more, grouped or not: past the limit in every language, so the field shows the limit. */
+const TOO_LONG = /^(\d{10,}|\d{1,3}([.,]\d{3}){3,})$/;
+
 interface CalculatorDefaultProps {
   /** Optional override for the initial state — useful for Storybook. */
   initialInput?: CalculatorInput;
@@ -121,12 +124,6 @@ export function CalculatorDefault({
   // slider drag without holding back the chart's underlying data.
   const [displayedOutput, setDisplayedOutput] = useState<CalculatorOutput>(liveOutput);
 
-  // Debounced display update
-  useEffect(() => {
-    const t = setTimeout(() => setDisplayedOutput(liveOutput), DEBOUNCE_MS.display);
-    return () => clearTimeout(t);
-  }, [liveOutput]);
-
   // Debounced analytics — fires only after user has stopped interacting
   const analyticsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastReportedRef = useRef<string>('');
@@ -168,7 +165,7 @@ export function CalculatorDefault({
   const amount = useTypedNumber({
     value: input.amount,
     ...INPUT_BOUNDS.amount,
-    read: (text) => parseAmountInput(text, locale),
+    read: (text) => (TOO_LONG.test(text.trim()) ? Infinity : parseAmountInput(text, locale)),
     format: (value) => (locale === 'en' ? String(value) : String(value).replace('.', ',')),
     onValue: (value) => setInputClamped((prev) => ({ ...prev, amount: value })),
     onLeave: 'explain',
@@ -183,6 +180,18 @@ export function CalculatorDefault({
     onLeave: 'restore',
   });
   const isWaiting = amount.isWaiting || years.isWaiting;
+
+  // Debounced display update. After a half-typed number the results come back with the new figures, never the old ones.
+  const [isStale, setIsStale] = useState(false);
+  if (isWaiting && !isStale) setIsStale(true);
+  useEffect(() => {
+    if (isWaiting) return undefined;
+    const t = setTimeout(() => {
+      setDisplayedOutput(liveOutput);
+      setIsStale(false);
+    }, DEBOUNCE_MS.display);
+    return () => clearTimeout(t);
+  }, [liveOutput, isWaiting]);
 
   const isContextual = presentation === 'contextual';
   // Inside a talk or story the explanation of the years is text: a mark that needs a mouse helps nobody on a phone.
@@ -255,7 +264,7 @@ export function CalculatorDefault({
         amount={amount}
         years={years}
       />
-      <div className={isWaiting ? styles.waiting : undefined}>
+      <div className={isWaiting || isStale ? styles.waiting : undefined}>
         <CalculatorOutputs
           output={displayedOutput}
           reducedMotion={reducedMotion}
@@ -283,6 +292,11 @@ export function CalculatorDefault({
           <p className={styles.calibrationNote}>
             {intl.formatMessage({ id: 'learn.redesign.lessonCalculator.referenceNote' })}
           </p>
+          {isHedgedCurrency(LOCALE_CURRENCY[input.locale]) ? (
+            <p className={styles.calibrationNote}>
+              {intl.formatMessage({ id: 'tools-shared.contextual.lessonDiffers' })}
+            </p>
+          ) : null}
         </>
       ) : null}
       {calibrationNote && <p className={styles.calibrationNote}>{calibrationNote}</p>}

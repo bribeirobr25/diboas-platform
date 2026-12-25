@@ -113,6 +113,7 @@
     "error": "The calculator did not load. Your work on this page is unchanged.",
     "retry": "Try again",
     "fullTool": "Open the complete tool on the website",
+    "lessonDiffers": "The complete tool also includes an assumed change of the exchange rate, so its results differ.",
     "compound": {
       "bank": "Estimated bank-rate reference",
       "conservative": "Illustrative scenario ({scenarioConservative})",

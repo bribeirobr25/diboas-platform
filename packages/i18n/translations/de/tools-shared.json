@@ -113,6 +113,7 @@
     "error": "Der Rechner konnte nicht geladen werden. Deine Angaben auf dieser Seite sind unverändert.",
     "retry": "Erneut versuchen",
     "fullTool": "Vollständigen Rechner auf der Website öffnen",
+    "lessonDiffers": "Der vollständige Rechner bezieht auch eine angenommene Änderung des Wechselkurses ein. Deshalb zeigt er andere Ergebnisse.",
     "compound": {
       "bank": "Geschätzter Bankzins als Referenz",
       "conservative": "Beispielannahme ({scenarioConservative})",
