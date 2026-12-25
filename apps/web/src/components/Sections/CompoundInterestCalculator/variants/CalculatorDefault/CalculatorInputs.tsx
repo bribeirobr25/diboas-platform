@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { Select } from '@diboas/ui';
-import type { TypedNumber } from '@/hooks/useTypedNumber';
+import type { TypedNumber } from '@/lib/tools/useTypedNumber';
 import {
   INPUT_BOUNDS,
   formatCurrency,

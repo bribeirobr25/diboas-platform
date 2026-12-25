@@ -16,7 +16,7 @@ import {
   type CalculatorOutput,
 } from '@/lib/compound-interest';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
-import { useTypedNumber } from '@/hooks/useTypedNumber';
+import { useTypedNumber } from '@/lib/tools/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 import { parseAmountInput } from '@/lib/tools/amountInput';
