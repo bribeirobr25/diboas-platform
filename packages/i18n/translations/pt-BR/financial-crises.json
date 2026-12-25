@@ -4,7 +4,7 @@
     "searchTitle": "Crises financeiras na história: doze casos reais",
     "description": "De uma financeira de Londres em 1866 ao Credit Suisse em 2023: o que aconteceu, o que mudou para as pessoas e o que foi feito. Com fontes, sem previsões.",
     "intro": "O salário cai na conta na sexta, a loja paga o fornecedor, o banco financia uma casa. Só notamos esses elos quando eles se rompem. Aqui estão doze momentos em que isso aconteceu, de Londres em 1866 à Suíça em 2023: o que houve, o que significou para pessoas comuns e o que a história não nos diz.",
-    "end": "Ter uma reserva, conseguir acessá-la e poder comprar algo com ela são três coisas diferentes. Estas doze histórias mostram como cada uma pode dar errado e o que foi feito. São uma seleção, não um ranking, e não dizem quando virá a próxima crise."
+    "end": "Ter uma reserva, conseguir acessá-la e poder comprar algo com ela são três coisas diferentes. Estas doze histórias mostram como cada uma pode dar errado e o que foi feito. São uma seleção, não um ranking, e não preveem nada."
   },
   "periods": {
     "runs": "Corridas aos bancos, 1866 a 1933",
@@ -45,9 +45,9 @@
       "lead": "Um boom de terrenos e casas terminou no balcão do banco.",
       "dateLabel": "Abril e maio de 1893",
       "place": "Austrália",
-      "whatHappened": "Nos anos 1880, os empréstimos alimentaram um boom de terrenos e construções. Depois, os preços despencaram. Em 5 de abril de 1893, o Commercial Bank of Australia parou de pagar, e outros vieram atrás: dos 23 bancos que emitiam cédulas, 13 suspenderam os pagamentos. A maioria reabriu depois de uma reorganização, em que muitos depósitos ficaram congelados por anos. Em Nova Gales do Sul, as pessoas podiam receber notas do governo por metade do saldo de uma conta-corrente congelada.",
+      "whatHappened": "Nos anos 1880, os empréstimos alimentaram um boom de terrenos e construções. Depois, os preços despencaram. Em 5 de abril de 1893, o Commercial Bank of Australia parou de pagar, e outros vieram atrás: dos 23 bancos que emitiam cédulas, 13 suspenderam os pagamentos. Eles reabriram em poucos meses, depois de uma reorganização em que muitos depósitos ficaram congelados por anos. Em Nova Gales do Sul, as pessoas podiam receber notas do governo por metade do saldo de uma conta-corrente congelada.",
       "whyItMatters": "O terreno de uma pessoa perde valor. Outra não consegue pegar o dinheiro que guardou para o inverno. A segunda pode ter tanto quanto antes e mesmo assim não conseguir pagar o padeiro.",
-      "limits": "Congelado não queria dizer perdido. Os depósitos dos bancos reorganizados foram pagos no fim, em alguns casos só em 1918. Muitas instituições menores fecharam para sempre. Quem não podia esperar vendeu o seu direito por menos. E os bancos não eram a história toda: a economia encolheu 17% em 1892 e 1893.",
+      "limits": "Congelado não queria dizer perdido, mas teve um custo. Parte dos depósitos foi transformada em títulos de longo prazo ou em ações do banco. Os depósitos congelados foram pagos no fim, em alguns casos só em 1918. Muitas instituições menores fecharam para sempre. Quem não podia esperar vendeu o seu direito por menos. E os bancos não eram a história toda: a economia encolheu 17% em 1892 e 1893 somados.",
       "imageAlt": "Desenho: um balcão de banco fechado com um calendário ao lado",
       "keywords": "Commercial Bank of Australia, Nova Gales do Sul, Victoria, Melbourne, boom imobiliário, depósitos congelados, corrida bancária, quebra, crise financeira"
     },
@@ -68,7 +68,7 @@
       "dateLabel": "Agosto de 1982",
       "place": "México e América Latina",
       "whatHappened": "Nos anos 1970, muitos países latino-americanos tomaram grandes empréstimos de bancos no exterior. Depois, os juros subiram no mundo todo e o crescimento perdeu força. Em agosto de 1982, o México avisou aos credores que não conseguia mais pagar como combinado. Outros países vieram logo atrás. Os pagamentos foram adiados várias vezes. A partir de 1989, o Plano Brady cortou de vez uma parte das dívidas.",
-      "whyItMatters": "Quando um governo precisa usar a pouca moeda estrangeira que tem para pagar empréstimos antigos, sobra menos para todo o resto. Na América Latina, os anos 1980 são chamados muitas vezes de década perdida.",
+      "whyItMatters": "Quando um governo precisa usar a pouca moeda estrangeira que tem para pagar empréstimos antigos, sobra menos para todo o resto. Muita gente perdeu o emprego, e a renda por pessoa caiu muito. Na América Latina, os anos 1980 são chamados muitas vezes de década perdida.",
       "limits": "Dezesseis países latino-americanos precisaram renegociar as suas dívidas, e cada um teve as suas dificuldades. O que um governo deve no exterior e o que acontece com a poupança das pessoas em casa são duas perguntas, e as respostas variaram de país para país.",
       "imageAlt": "Desenho: um prédio do governo e um banco ligados por um longo rolo de papel",
       "keywords": "México, Brasil, Argentina, Plano Brady, década perdida, dívida externa, FMI, calote, moratória, crise financeira"
@@ -80,7 +80,7 @@
       "place": "México",
       "whatHappened": "O México mantinha o peso ligado ao dólar dentro de limites definidos. Em 1994, o país comprava lá fora muito mais do que vendia, e investidores estrangeiros retiraram o seu dinheiro. As reservas do banco central derreteram. Em 22 de dezembro de 1994, as autoridades deixaram de defender a cotação, e o peso caiu. Os juros dispararam, muitos devedores não conseguiram continuar pagando, e isso atingiu os bancos. No fim de janeiro de 1995, foi anunciado um empréstimo internacional de socorro.",
       "whyItMatters": "Uma família que recebe em pesos e nunca tomou emprestado um dólar também sente. No fim de 1995, os preços estavam 52% mais altos do que um ano antes, e o desemprego dobrou para 7,4% naquele ano.",
-      "limits": "A cotação de uma moeda não é o preço de uma cesta de compras. O peso perdeu quase metade do seu valor em relação ao dólar; isso não diz quanto subiram as contas de cada família. A economia voltou ao tamanho de antes em 1997, mas isso diz pouco sobre cada família.",
+      "limits": "A cotação de uma moeda não é o preço de uma cesta de compras. O peso perdeu quase metade do seu valor em relação ao dólar; isso não diz quanto subiram as contas de cada família. A economia voltou ao tamanho de antes em 1997, mas as famílias demoraram mais: em 1996, a renda média delas ainda comprava 31% menos do que em 1994. Juros mais altos nos Estados Unidos e turbulências políticas no país também pesaram na crise.",
       "imageAlt": "Desenho: uma moeda rolando ladeira abaixo em direção a um banco",
       "keywords": "crise tequila, peso, desvalorização, câmbio, FMI, inflação, crise financeira"
     },
@@ -102,7 +102,7 @@
       "place": "Japão",
       "whatHappened": "Nos anos 1980, os preços de terrenos e ações no Japão subiram muito. Quando caíram, os bancos ficaram com empréstimos que não eram pagos. Durante anos, isso foi adiado. Em novembro de 1997, quatro empresas financeiras quebraram em um só mês, e outras vieram em 1998. De repente, os bancos passaram a emprestar muito menos. Só então se abriu o caminho para usar dinheiro público nos bancos em grande escala. Um vice-presidente do banco central disse mais tarde que a crise só pareceu perder força depois de maio de 2003.",
       "whyItMatters": "Até uma padaria saudável precisa de um empréstimo de vez em quando, para um forno novo ou uma loja maior. Quando os bancos param de emprestar, ela espera, e quem ela teria contratado também.",
-      "limits": "Não foi a crise cambial da Tailândia outra vez: esta cresceu em casa, ao longo de anos. E o longo período fraco do Japão teve também outras causas.",
+      "limits": "Não foi a crise cambial da Tailândia outra vez: a crise do Japão nasceu dentro do próprio país, ao longo de anos. E o longo período fraco do Japão teve também outras causas.",
       "imageAlt": "Desenho: uma torre de papéis inclinada sobre um banco",
       "keywords": "Yamaichi, Sanyo Securities, bolha, décadas perdidas, deflação, empréstimos ruins, Banco do Japão, crédito, crise financeira"
     },
@@ -124,7 +124,7 @@
       "place": "Grécia, Irlanda, Portugal, Chipre",
       "whatHappened": "Alguns países do euro precisavam pagar cada vez mais para tomar empréstimos. Bancos e governos estavam muito ligados entre si, e um podia puxar o outro para baixo. Entre 2010 e 2012, Grécia, Irlanda, Portugal e Chipre pediram ajuda. Receberam empréstimos, na maior parte dos outros países do euro e do FMI, e tiveram de mudar muita coisa em troca.",
       "whyItMatters": "Para as pessoas, isso podia significar salário menor ou emprego perdido. Um país com moeda própria pode deixá-la cair para vender mais lá fora. Um país do euro não pode.",
-      "limits": "No Chipre, em 2013, clientes de dois grandes bancos perderam grande parte dos depósitos acima de 100.000 euros. Os depósitos até esse valor foram protegidos. As dificuldades começaram antes dos empréstimos e continuaram nos anos seguintes, por isso é difícil dizer o que causou o quê. Cada um dos quatro países teve a sua própria história. O euro ficou.",
+      "limits": "No Chipre, em 2013, clientes de dois grandes bancos perderam grande parte dos depósitos acima de 100.000 euros. Os depósitos até esse valor foram protegidos, mas todos os bancos ficaram fechados por quase duas semanas e, no início, cada pessoa só podia sacar até 300 euros por dia em cada banco. As dificuldades começaram antes dos empréstimos e continuaram nos anos seguintes. Cada um dos quatro países teve a sua própria história. O euro ficou.",
       "imageAlt": "Desenho: um prédio do governo e um banco amarrados por uma corda",
       "keywords": "Grécia, Irlanda, Portugal, Chipre, Espanha, dívida soberana, troika, ESM, austeridade, crise do euro, FMI, crise financeira"
     },
@@ -133,7 +133,7 @@
       "lead": "Dívida pública, moeda em queda e comida mais cara chegaram juntas.",
       "dateLabel": "Dezembro de 2022",
       "place": "Gana",
-      "whatHappened": "Gana já tinha dívidas altas quando a pandemia chegou. Depois, comida e energia ficaram mais caras no mundo todo, e investidores do exterior pararam de emprestar. O governo tomou dinheiro do seu banco central, a moeda, o cedi, perdeu valor, e os preços subiram cada vez mais rápido. Em dezembro de 2022, a inflação chegou a 54%, a mais alta em 20 anos, e o governo começou a renegociar as dívidas, a começar por uma troca de títulos dentro do país. Em maio de 2023, o FMI aprovou um programa de empréstimos.",
+      "whatHappened": "Gana já tinha dívidas altas quando a pandemia chegou. Investidores do exterior pararam de emprestar, e comida e energia ficaram mais caras no mundo todo. O governo tomou dinheiro do seu banco central, a moeda, o cedi, perdeu valor, e os preços subiram cada vez mais rápido. Em dezembro de 2022, a inflação chegou a 54%, a mais alta em 20 anos, e o governo começou a renegociar as dívidas. Começou por uma troca de títulos dentro do país e depois suspendeu o pagamento de grande parte da dívida externa. Em maio de 2023, o FMI aprovou um programa de empréstimos.",
       "whyItMatters": "Com inflação de 54%, uma cesta que custava 100 um ano antes custa 154. O Banco Mundial informa que o salário mínimo subiu 10% em 2022.",
       "limits": "Uma troca de títulos do governo não é um bloqueio de contas bancárias, mas custou dinheiro a quem tinha os títulos, entre eles os bancos do país. E, quando a inflação tinha baixado para 23% em dezembro de 2023, os preços não estavam caindo: ainda subiam, só que mais devagar.",
       "imageAlt": "Desenho: uma barraca de feira com uma etiqueta de preço sendo reescrita",
@@ -146,7 +146,7 @@
       "place": "Estados Unidos",
       "whatHappened": "Muitos clientes do Silicon Valley Bank eram empresas de tecnologia, e a maior parte do dinheiro delas estava acima do limite do seguro de depósitos dos EUA. O banco tinha aplicado muito desse dinheiro em títulos de longo prazo, que perdem valor quando os juros sobem. Em 8 de março de 2023, anunciou uma perda de 1,8 bilhão de dólares. Os clientes correram para sacar, e em 10 de março o banco foi fechado. Em 12 de março, o Signature Bank, de Nova York, também foi fechado. No mesmo dia, as autoridades dos EUA decidiram que todos os depositantes dos dois bancos teriam todo o seu dinheiro a partir de 13 de março.",
       "whyItMatters": "Uma empresa deixa no banco os salários da semana que vem. O negócio vai bem, e mesmo assim ela não consegue pagar ninguém enquanto a conta está fora de alcance.",
-      "limits": "Foi uma exceção para dois bancos, não uma promessa para outros. Os acionistas não foram protegidos. Pesquisadores do FMI não contam março de 2023 como uma crise bancária sistêmica.",
+      "limits": "Foi uma exceção para dois bancos, não uma promessa para outros. Os acionistas e alguns credores dos bancos não foram protegidos. Pesquisadores do FMI não contam março de 2023 como uma crise bancária sistêmica.",
       "imageAlt": "Desenho: um celular e um banco com o cofre vazio",
       "keywords": "SVB, Signature Bank, Califórnia, startups, depósitos sem seguro, FDIC, corrida bancária, falência de banco, juros, crise financeira"
     },
@@ -156,8 +156,8 @@
       "dateLabel": "19 de março de 2023",
       "place": "Suíça",
       "whatHappened": "O Credit Suisse, um dos dois grandes bancos suíços, vinha de anos de escândalos e erros de gestão. Os clientes estavam sacando muito dinheiro, e os problemas dos bancos dos EUA em março de 2023 pioraram a situação. O órgão supervisor viu o risco de o banco ficar sem caixa, mesmo que ainda fosse solvente. Em 19 de março, foi aprovada a compra pelo rival UBS. O banco central forneceu mais dinheiro, com uma garantia do Estado.",
-      "whyItMatters": "Para uma família com conta ali, o cartão precisava funcionar na segunda-feira. Esse era o objetivo. Quanto vale uma ação do banco é outra questão.",
-      "limits": "Nem todos foram poupados: certos títulos do banco, no valor de cerca de 16 bilhões de francos, foram reduzidos a zero. Em 2025, um tribunal suíço concluiu que isso não tinha base legal. O órgão supervisor recorreu, e a decisão não é definitiva. Pesquisadores do FMI não contam este caso como uma crise bancária sistêmica.",
+      "whyItMatters": "Para uma família com conta ali, o cartão precisava funcionar na segunda-feira. Esse era o objetivo. Os acionistas receberam uma ação do UBS por cerca de 22 das suas.",
+      "limits": "Nem todos foram poupados: certos títulos do banco, no valor de cerca de 16 bilhões de francos, foram reduzidos a zero. Em 2025, um tribunal suíço concluiu que isso não tinha base legal. O órgão supervisor recorreu, e a decisão não é definitiva. Ainda não se sabe se a baixa será revertida. Pesquisadores do FMI não contam este caso como uma crise bancária sistêmica.",
       "imageAlt": "Desenho: dois prédios de banco, um apoiado no outro",
       "keywords": "UBS, FINMA, Zurique, títulos AT1, aquisição, Banco Nacional Suíço, corrida bancária, crise financeira"
     }

@@ -121,7 +121,8 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Frozen did not mean lost',
         'in some cases only in 1918',
         'Many smaller lenders closed for good',
-        'shrank by 17% in 1892 and 1893',
+        'Part of the deposits was turned into long-term paper or shares of the bank',
+        'shrank by 17% over 1892 and 1893 together',
       ],
     ],
     depression: [
@@ -151,7 +152,11 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'At the end of 1995 prices were 52% higher than a year before',
         'unemployment doubled to 7.4%',
       ],
-      ['lost almost half of its value against the dollar', 'back at its old size in 1997'],
+      [
+        'lost almost half of its value against the dollar',
+        'back at its old size in 1997',
+        'in 1996 their average income still bought 31% less than in 1994',
+      ],
     ],
     'asia-1997': [
       [
@@ -187,12 +192,15 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'In Cyprus, customers of two large banks lost a large part of their deposits above 100,000 euros in 2013',
         'Deposits up to that amount were protected',
+        'all banks stayed closed for almost two weeks',
+        'no more than 300 euros a day per bank',
         'The euro stayed',
       ],
     ],
     ghana: [
       [
         'In December 2022 inflation reached 54%, the highest in 20 years',
+        'then stopped paying a large part of its debts abroad',
         'In May 2023 the IMF approved a programme of loans',
       ],
       ['a basket that cost 100 a year before costs 154', 'the minimum wage rose by 10% in 2022'],
@@ -208,7 +216,7 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       ['still it cannot pay anyone'],
       [
         'an exception for two banks, not a promise for others',
-        'Shareholders were not protected',
+        'Shareholders and some lenders to the banks were not protected',
         'do not count March 2023 as a systemic banking crisis',
       ],
     ],
@@ -219,11 +227,12 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'On 19 March the takeover by its rival UBS was approved',
         'backed by a guarantee of the state',
       ],
-      ['the card had to work on Monday'],
+      ['the card had to work on Monday', 'one UBS share for about 22 of their own'],
       [
         'about 16 billion francs were written down to zero',
         'In 2025 a Swiss court found that this had no legal basis',
         'The supervisor appealed, and the ruling is not final',
+        'Whether the write-down will be reversed is still open',
         'do not count this case as a systemic banking crisis',
       ],
     ],
@@ -250,7 +259,8 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Congelado não queria dizer perdido',
         'em alguns casos só em 1918',
         'Muitas instituições menores fecharam para sempre',
-        'encolheu 17% em 1892 e 1893',
+        'Parte dos depósitos foi transformada em títulos de longo prazo ou em ações do banco',
+        'encolheu 17% em 1892 e 1893 somados',
       ],
     ],
     depression: [
@@ -283,6 +293,7 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'perdeu quase metade do seu valor em relação ao dólar',
         'voltou ao tamanho de antes em 1997',
+        'em 1996, a renda média delas ainda comprava 31% menos do que em 1994',
       ],
     ],
     'asia-1997': [
@@ -319,12 +330,15 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'No Chipre, em 2013, clientes de dois grandes bancos perderam grande parte dos depósitos acima de 100.000 euros',
         'Os depósitos até esse valor foram protegidos',
+        'todos os bancos ficaram fechados por quase duas semanas',
+        'só podia sacar até 300 euros por dia em cada banco',
         'O euro ficou',
       ],
     ],
     ghana: [
       [
         'Em dezembro de 2022, a inflação chegou a 54%, a mais alta em 20 anos',
+        'suspendeu o pagamento de grande parte da dívida externa',
         'Em maio de 2023, o FMI aprovou um programa de empréstimos',
       ],
       ['uma cesta que custava 100 um ano antes custa 154', 'o salário mínimo subiu 10% em 2022'],
@@ -343,7 +357,7 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       ['mesmo assim ela não consegue pagar ninguém'],
       [
         'uma exceção para dois bancos, não uma promessa para outros',
-        'Os acionistas não foram protegidos',
+        'Os acionistas e alguns credores dos bancos não foram protegidos',
         'não contam março de 2023 como uma crise bancária sistêmica',
       ],
     ],
@@ -354,11 +368,12 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Em 19 de março, foi aprovada a compra pelo rival UBS',
         'com uma garantia do Estado',
       ],
-      ['o cartão precisava funcionar na segunda-feira'],
+      ['o cartão precisava funcionar na segunda-feira', 'uma ação do UBS por cerca de 22 das suas'],
       [
         'cerca de 16 bilhões de francos, foram reduzidos a zero',
         'Em 2025, um tribunal suíço concluiu que isso não tinha base legal',
         'O órgão supervisor recorreu, e a decisão não é definitiva',
+        'Ainda não se sabe se a baixa será revertida',
         'não contam este caso como uma crise bancária sistêmica',
       ],
     ],
@@ -386,7 +401,8 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Congelado no quería decir perdido',
         'en algunos casos no antes de 1918',
         'Muchas entidades más pequeñas cerraron para siempre',
-        'se contrajo un 17% en 1892 y 1893',
+        'Parte de los depósitos se convirtió en títulos a largo plazo o en acciones del banco',
+        'se contrajo un 17% entre 1892 y 1893 en conjunto',
       ],
     ],
     depression: [
@@ -416,7 +432,11 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'A finales de 1995 los precios eran un 52% más altos que un año antes',
         'el desempleo se duplicó ese año hasta el 7,4%',
       ],
-      ['perdió casi la mitad de su valor frente al dólar', 'recuperó su tamaño en 1997'],
+      [
+        'perdió casi la mitad de su valor frente al dólar',
+        'recuperó su tamaño en 1997',
+        'en 1996 su ingreso medio aún compraba un 31% menos que en 1994',
+      ],
     ],
     'asia-1997': [
       [
@@ -455,12 +475,15 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'En Chipre, en 2013, clientes de dos grandes bancos perdieron gran parte de sus depósitos por encima de 100.000 euros',
         'Los depósitos hasta esa cantidad quedaron protegidos',
-        'El euro siguió ahí',
+        'todos los bancos estuvieron cerrados casi dos semanas',
+        'solo podía sacar hasta 300 euros al día en cada banco',
+        'El euro se mantuvo',
       ],
     ],
     ghana: [
       [
         'En diciembre de 2022 la inflación llegó al 54%, la más alta en 20 años',
+        'suspendió el pago de gran parte de su deuda externa',
         'En mayo de 2023 el FMI aprobó un programa de préstamos',
       ],
       [
@@ -482,7 +505,7 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       ['no puede pagar a nadie'],
       [
         'una excepción para dos bancos, no una promesa para otros',
-        'No se protegió a los accionistas',
+        'No se protegió a los accionistas ni a algunos acreedores de los bancos',
         'no cuentan marzo de 2023 como una crisis bancaria sistémica',
       ],
     ],
@@ -493,11 +516,12 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'El 19 de marzo se aprobó su compra por su rival UBS',
         'respaldado por una garantía del Estado',
       ],
-      ['la tarjeta tenía que funcionar el lunes'],
+      ['la tarjeta tenía que funcionar el lunes', 'una acción de UBS por unas 22 de las suyas'],
       [
         'unos 16.000 millones de francos quedaron reducidos a cero',
         'En 2025 un tribunal suizo concluyó que eso no tenía base legal',
         'El organismo supervisor recurrió, y la sentencia no es firme',
+        'Aún no se ha decidido si se revertirá la medida',
         'no cuentan este caso como una crisis bancaria sistémica',
       ],
     ],
@@ -524,7 +548,8 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Eingefroren hieß nicht verloren',
         'in einigen Fällen erst 1918',
         'Viele kleinere Geldhäuser schlossen für immer',
-        'schrumpfte 1892 und 1893 um 17%',
+        'Ein Teil der Einlagen wurde in langfristige Papiere oder Aktien der Bank umgewandelt',
+        'schrumpfte 1892 und 1893 zusammen um 17%',
       ],
     ],
     depression: [
@@ -557,6 +582,7 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'verlor gegenüber dem Dollar fast die Hälfte seines Wertes',
         '1997 war die Wirtschaft wieder so groß wie zuvor',
+        '1996 konnten sie sich von ihrem Durchschnittseinkommen noch 31% weniger kaufen als 1994',
       ],
     ],
     'asia-1997': [
@@ -593,12 +619,15 @@ const FACTS: Record<string, Record<string, string[][]>> = {
       [
         'In Zypern verloren 2013 Kunden von zwei großen Banken einen großen Teil ihrer Einlagen über 100.000 Euro',
         'Einlagen bis zu diesem Betrag waren geschützt',
+        'alle Banken blieben fast zwei Wochen geschlossen',
+        'höchstens 300 Euro am Tag je Bank',
         'Der Euro blieb',
       ],
     ],
     ghana: [
       [
         'Im Dezember 2022 lag die Inflation bei 54%, so hoch wie seit 20 Jahren nicht',
+        'die Zahlungen auf einen großen Teil seiner Auslandsschulden ein',
         'Im Mai 2023 genehmigte der IWF ein Kreditprogramm',
       ],
       [
@@ -612,12 +641,12 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Am 8. März 2023 meldete sie einen Verlust von 1,8 Milliarden Dollar',
         'am 10. März wurde die Bank geschlossen',
         'Am 12. März wurde auch die Signature Bank in New York geschlossen',
-        'alle Einleger beider Banken ab dem 13. März über ihr ganzes Geld verfügen konnten',
+        'alle Einleger beider Banken ab dem 13. März über ihr ganzes Geld verfügen können',
       ],
       ['trotzdem kann sie niemanden bezahlen'],
       [
         'eine Ausnahme für zwei Banken, kein Versprechen für andere',
-        'Aktionäre wurden nicht geschützt',
+        'Aktionäre und manche Geldgeber der Banken wurden nicht geschützt',
         'zählen den März 2023 nicht als systemische Bankenkrise',
       ],
     ],
@@ -628,11 +657,12 @@ const FACTS: Record<string, Record<string, string[][]>> = {
         'Am 19. März wurde die Übernahme durch die Rivalin UBS genehmigt',
         'abgesichert durch eine Garantie des Staates',
       ],
-      ['musste am Montag die Karte funktionieren'],
+      ['musste am Montag die Karte funktionieren', 'eine UBS-Aktie für rund 22 eigene'],
       [
         'rund 16 Milliarden Franken wurden auf null abgeschrieben',
         '2025 entschied ein Schweizer Gericht, dass dafür die gesetzliche Grundlage fehlte',
         'Die Aufsicht legte Beschwerde ein, das Urteil ist nicht rechtskräftig',
+        'Ob die Abschreibung rückgängig gemacht wird, ist noch offen',
         'zählen diesen Fall nicht als systemische Bankenkrise',
       ],
     ],
@@ -651,10 +681,10 @@ const HONEST: Record<string, string[]> = {
     'emergency loans, guarantees and capital',
     'Deposits up to that amount were protected',
     'the limit of the US deposit insurance',
-    'Shareholders were not protected',
+    'Shareholders and some lenders to the banks were not protected',
     'a bank whose safe is empty',
     'backed by a guarantee of the state',
-    'they do not say when the next crisis will come',
+    'they predict nothing',
   ],
   'pt-BR': [
     'criou um seguro federal de depósitos',
@@ -663,11 +693,11 @@ const HONEST: Record<string, string[]> = {
     'empréstimos de emergência, garantias e capital',
     'Os depósitos até esse valor foram protegidos',
     'acima do limite do seguro de depósitos dos EUA',
-    'Os acionistas não foram protegidos',
+    'Os acionistas e alguns credores dos bancos não foram protegidos',
     'depósitos sem seguro',
     'com uma garantia do Estado',
     'pioraram a situação',
-    'não dizem quando virá a próxima crise',
+    'não preveem nada',
   ],
   es: [
     'creó un seguro federal de depósitos',
@@ -676,9 +706,9 @@ const HONEST: Record<string, string[]> = {
     'préstamos de emergencia, garantías y capital',
     'Los depósitos hasta esa cantidad quedaron protegidos',
     'superaba el límite del seguro de depósitos de EE. UU.',
-    'No se protegió a los accionistas',
+    'No se protegió a los accionistas ni a algunos acreedores de los bancos',
     'respaldado por una garantía del Estado',
-    'no dicen cuándo llegará la próxima crisis',
+    'no predicen nada',
   ],
   de: [
     'war das größte der Londoner Diskonthäuser',
@@ -689,9 +719,9 @@ const HONEST: Record<string, string[]> = {
     'Notkrediten, Garantien und Kapital',
     'Einlagen bis zu diesem Betrag waren geschützt',
     'der größte Teil ihres Geldes lag über der Grenze der US-Einlagensicherung',
-    'Aktionäre wurden nicht geschützt',
+    'Aktionäre und manche Geldgeber der Banken wurden nicht geschützt',
     'abgesichert durch eine Garantie des Staates',
-    'sie sagen nicht, wann die nächste Krise kommt',
+    'sie sagen nichts voraus',
   ],
 };
 

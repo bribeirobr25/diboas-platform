@@ -4,7 +4,7 @@
     "searchTitle": "Financial crises in history: twelve true stories",
     "description": "From a London lender in 1866 to Credit Suisse in 2023: what happened, what it meant for ordinary people and what was done. With sources, no predictions.",
     "intro": "Wages arrive on Friday, the shop pays its supplier, a bank lends for a home. We notice these links only when they break. Here are twelve times when they did, from London in 1866 to Switzerland in 2023: what happened, what it meant for ordinary people, and what the story does not tell us.",
-    "end": "Having savings, getting at them and being able to buy something with them are three different things. These twelve stories show how each of them can go wrong, and what was done about it. They are a selection, not a ranking, and they do not say when the next crisis will come."
+    "end": "Having savings, getting at them and being able to buy something with them are three different things. These twelve stories show how each of them can go wrong, and what was done about it. They are a selection, not a ranking, and they predict nothing."
   },
   "periods": {
     "runs": "Runs on the bank, 1866 to 1933",
@@ -45,9 +45,9 @@
       "lead": "A boom in land and houses ended at the bank counter.",
       "dateLabel": "April and May 1893",
       "place": "Australia",
-      "whatHappened": "In the 1880s, loans fed a boom in land and buildings. Then prices collapsed. On 5 April 1893 the Commercial Bank of Australia stopped paying out, and others followed: of the 23 banks that issued banknotes, 13 suspended payments. Most reopened after a reorganisation, in which many deposits were frozen for years. In New South Wales, people could receive government notes for half the balance of a frozen current account.",
+      "whatHappened": "In the 1880s, loans fed a boom in land and buildings. Then prices collapsed. On 5 April 1893 the Commercial Bank of Australia stopped paying out, and others followed: of the 23 banks that issued banknotes, 13 suspended payments. They reopened within months after a reorganisation, in which many deposits were frozen for years. In New South Wales, people could receive government notes for half the balance of a frozen current account.",
       "whyItMatters": "One person's land loses value. Another cannot get at the money put aside for the winter. The second may have as much as before and still be unable to pay the baker.",
-      "limits": "Frozen did not mean lost. The deposits of the reorganised banks were repaid in the end, in some cases only in 1918. Many smaller lenders closed for good. Whoever could not wait sold the claim for less. And the banks were not the whole story: the economy shrank by 17% in 1892 and 1893.",
+      "limits": "Frozen did not mean lost, but it did cost people. Part of the deposits was turned into long-term paper or shares of the bank. The frozen deposits were repaid in the end, in some cases only in 1918. Many smaller lenders closed for good. Whoever could not wait sold the claim for less. And the banks were not the whole story: the economy shrank by 17% over 1892 and 1893 together.",
       "imageAlt": "Drawing: a closed bank counter with a calendar beside it",
       "keywords": "Commercial Bank of Australia, New South Wales, Victoria, Melbourne, property boom, frozen deposits, bank run, crash, financial crisis"
     },
@@ -68,7 +68,7 @@
       "dateLabel": "August 1982",
       "place": "Mexico and Latin America",
       "whatHappened": "In the 1970s many Latin American countries borrowed heavily from banks abroad. Then interest rates rose around the world and growth slowed. In August 1982 Mexico told its lenders that it could no longer pay as agreed. Other countries soon followed. Payments were postponed again and again. From 1989 the Brady plan cut part of the debts for good.",
-      "whyItMatters": "When a state has to use scarce foreign money for old loans, less is left for everything else. In Latin America the 1980s are often called the lost decade.",
+      "whyItMatters": "When a state has to use scarce foreign money for old loans, less is left for everything else. Many people lost their jobs, and income per person fell sharply. In Latin America the 1980s are often called the lost decade.",
       "limits": "Sixteen Latin American countries had to renegotiate their debts, and each had its own hardship. What a state owes abroad and what happens to people's savings at home are two questions, and the answers differed from country to country.",
       "imageAlt": "Drawing: a government building and a bank, joined by a long roll of paper",
       "keywords": "Mexico, Brazil, Argentina, Brady plan, lost decade, foreign debt, IMF, default, financial crisis"
@@ -80,7 +80,7 @@
       "place": "Mexico",
       "whatHappened": "Mexico had tied the peso to the dollar within set limits. In 1994 it bought far more abroad than it sold there, and foreign investors withdrew their money. The central bank's reserves melted away. On 22 December 1994 the authorities stopped defending the rate, and the peso fell. Interest rates shot up, many borrowers could not keep paying, and that hit the banks. At the end of January 1995 an international rescue loan was announced.",
       "whyItMatters": "A family that is paid in pesos and has never borrowed a dollar feels it too. At the end of 1995 prices were 52% higher than a year before, and unemployment doubled to 7.4% that year.",
-      "limits": "An exchange rate is not the price of a shopping basket. The peso lost almost half of its value against the dollar; that does not tell us how much each family's bills rose. The economy was back at its old size in 1997, but that says little about each household.",
+      "limits": "An exchange rate is not the price of a shopping basket. The peso lost almost half of its value against the dollar; that does not tell us how much each family's bills rose. The economy was back at its old size in 1997, but households were slower to recover: in 1996 their average income still bought 31% less than in 1994. Higher interest rates in the United States and political unrest at home had also played a part in the crisis.",
       "imageAlt": "Drawing: a coin rolling down a slope towards a bank",
       "keywords": "tequila crisis, peso, devaluation, exchange rate, IMF, inflation, financial crisis"
     },
@@ -102,7 +102,7 @@
       "place": "Japan",
       "whatHappened": "In the 1980s the prices of land and shares in Japan rose very high. When they fell, banks were left with loans that were not repaid. For years this was put off. In November 1997 four financial firms failed within one month, and more followed in 1998. Banks suddenly lent far less. Only then was the way open to use public money for the banks on a large scale. A deputy governor of the central bank later said that the crisis seemed to fade only after May 2003.",
       "whyItMatters": "Even a healthy bakery needs a loan now and then, for a new oven or a bigger shop. When banks stop lending, it waits, and so does the person it would have hired.",
-      "limits": "This was not the Thai currency crisis again: it grew at home, over years. And Japan's long weak period had other causes as well.",
+      "limits": "This was not the Thai currency crisis again: Japan's crisis grew at home, over years. And Japan's long weak period had other causes as well.",
       "imageAlt": "Drawing: a tower of papers leaning over a bank",
       "keywords": "Yamaichi, Sanyo Securities, bubble, lost decades, deflation, bad loans, Bank of Japan, credit crunch, financial crisis"
     },
@@ -124,7 +124,7 @@
       "place": "Greece, Ireland, Portugal, Cyprus",
       "whatHappened": "Some euro countries had to pay more and more to borrow. Banks and states were closely tied to each other, so each could pull the other down. Between 2010 and 2012 Greece, Ireland, Portugal and Cyprus asked for help. They received loans, mostly from the other euro countries and the IMF, and had to change a great deal in return.",
       "whyItMatters": "For people this could mean lower pay or a lost job. A country with its own currency can let it fall to sell more abroad. A euro country cannot.",
-      "limits": "In Cyprus, customers of two large banks lost a large part of their deposits above 100,000 euros in 2013. Deposits up to that amount were protected. The hardship began before the loans and went on during the years after them, so it is hard to say what caused what. Each of the four countries had its own story. The euro stayed.",
+      "limits": "In Cyprus, customers of two large banks lost a large part of their deposits above 100,000 euros in 2013. Deposits up to that amount were protected, but all banks stayed closed for almost two weeks, and at first people could take out no more than 300 euros a day per bank. The hardship began before the loans and went on during the years after them. Each of the four countries had its own story. The euro stayed.",
       "imageAlt": "Drawing: a government building and a bank tied together by a rope",
       "keywords": "Greece, Ireland, Portugal, Cyprus, Spain, sovereign debt, troika, ESM, austerity, euro crisis, IMF, financial crisis"
     },
@@ -133,7 +133,7 @@
       "lead": "Public debts, a falling currency and dearer food came together.",
       "dateLabel": "December 2022",
       "place": "Ghana",
-      "whatHappened": "Ghana already had high debts when the pandemic came. Then food and energy became dearer around the world, and investors abroad stopped lending. The state borrowed from its central bank, the currency, the cedi, lost value, and prices rose faster and faster. In December 2022 inflation reached 54%, the highest in 20 years, and the state began to renegotiate its debts, starting with an exchange of bonds at home. In May 2023 the IMF approved a programme of loans.",
+      "whatHappened": "Ghana already had high debts when the pandemic came. Investors abroad stopped lending, and food and energy became dearer around the world. The state borrowed from its central bank, the currency, the cedi, lost value, and prices rose faster and faster. In December 2022 inflation reached 54%, the highest in 20 years, and the state began to renegotiate its debts. It started with an exchange of bonds at home and then stopped paying a large part of its debts abroad. In May 2023 the IMF approved a programme of loans.",
       "whyItMatters": "With inflation at 54%, a basket that cost 100 a year before costs 154. The World Bank reports that the minimum wage rose by 10% in 2022.",
       "limits": "An exchange of state bonds is not a freeze of bank accounts, but it did cost those who held the bonds, among them the country's banks. And when inflation was down to 23% in December 2023, prices were not falling: they still rose, only more slowly.",
       "imageAlt": "Drawing: a market stall with a price tag that is being rewritten",
@@ -146,7 +146,7 @@
       "place": "United States",
       "whatHappened": "Many customers of Silicon Valley Bank were technology companies, and most of their money was above the limit of the US deposit insurance. The bank had put a lot of it into long-term bonds, which lose value when interest rates rise. On 8 March 2023 it announced a loss of 1.8 billion dollars. Customers rushed to withdraw, and on 10 March the bank was closed. On 12 March Signature Bank in New York was closed too. The same day the US authorities decided that all depositors of both banks could have all of their money from 13 March.",
       "whyItMatters": "A company keeps next week's wages in the bank. Its business is fine, and still it cannot pay anyone while the account is out of reach.",
-      "limits": "This was an exception for two banks, not a promise for others. Shareholders were not protected. Researchers at the IMF do not count March 2023 as a systemic banking crisis.",
+      "limits": "This was an exception for two banks, not a promise for others. Shareholders and some lenders to the banks were not protected. Researchers at the IMF do not count March 2023 as a systemic banking crisis.",
       "imageAlt": "Drawing: a phone and a bank whose safe is empty",
       "keywords": "SVB, Signature Bank, California, start-ups, uninsured deposits, FDIC, bank run, bank failure, interest rates, financial crisis"
     },
@@ -156,8 +156,8 @@
       "dateLabel": "19 March 2023",
       "place": "Switzerland",
       "whatHappened": "Credit Suisse, one of the two big Swiss banks, had years of scandals and management mistakes behind it. Customers were withdrawing a great deal of money, and the trouble at US banks in March 2023 made it worse. The supervisor saw a risk that the bank would run out of cash, even if it was still solvent. On 19 March the takeover by its rival UBS was approved. The central bank provided more cash, backed by a guarantee of the state.",
-      "whyItMatters": "For a family with an account there, the card had to work on Monday. That was the aim. What a share in the bank is worth is another matter.",
-      "limits": "Not everyone was spared: certain bonds of the bank worth about 16 billion francs were written down to zero. In 2025 a Swiss court found that this had no legal basis. The supervisor appealed, and the ruling is not final. Researchers at the IMF do not count this case as a systemic banking crisis.",
+      "whyItMatters": "For a family with an account there, the card had to work on Monday. That was the aim. Shareholders received one UBS share for about 22 of their own.",
+      "limits": "Not everyone was spared: certain bonds of the bank worth about 16 billion francs were written down to zero. In 2025 a Swiss court found that this had no legal basis. The supervisor appealed, and the ruling is not final. Whether the write-down will be reversed is still open. Researchers at the IMF do not count this case as a systemic banking crisis.",
       "imageAlt": "Drawing: two bank buildings, one leaning on the other",
       "keywords": "UBS, FINMA, Zurich, AT1 bonds, takeover, Swiss National Bank, bank run, financial crisis"
     }
