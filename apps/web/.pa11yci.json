@@ -105,6 +105,14 @@
       "screenCapture": "./pa11y-screenshots/learn-phone-banking-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/hyperinflation-history",
+      "screenCapture": "./pa11y-screenshots/learn-hyperinflation-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/hyperinflation-history",
+      "screenCapture": "./pa11y-screenshots/learn-hyperinflation-history-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

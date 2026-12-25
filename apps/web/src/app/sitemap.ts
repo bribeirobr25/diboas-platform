@@ -42,6 +42,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/learn/dollar-role-scenarios': 0.7,
   '/learn/stablecoins': 0.7,
   '/learn/phone-banking': 0.7,
+  '/learn/hyperinflation-history': 0.7,
   // Phase 6C — Money Tools (Tier 1)
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
@@ -131,6 +132,7 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/learn/dollar-role-scenarios': 'learn-dollar-role-scenarios',
   '/learn/stablecoins': 'learn-stablecoins',
   '/learn/phone-banking': 'learn-phone-banking',
+  '/learn/hyperinflation-history': 'learn-hyperinflation-history',
   // M3c — per-view OG cards.
   '/market/bitcoin': 'market-bitcoin',
   '/market/backdrop': 'market-backdrop',

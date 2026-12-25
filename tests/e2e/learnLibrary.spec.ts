@@ -244,7 +244,7 @@ test.describe('the search', () => {
     await expect(page).toHaveURL(/\/en\/learn$/);
     await expect(field(page)).toHaveValue('hyperinflation');
     await results(page).getByRole('link').first().click();
-    await expect(page).toHaveURL(/germany-hyperinflation-1923/);
+    await expect(page).toHaveURL(/\/learn\/hyperinflation-history$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/en\/learn$/);
     await expect(field(page)).toHaveValue('hyperinflation');
@@ -345,7 +345,7 @@ test('should show where the reader is, what is in focus, and more on a wider scr
   const here = await row.getByRole('link', { name: 'Overview' }).evaluate(border);
   const other = await row.getByRole('link', { name: 'Stories' }).evaluate(border);
   expect(here.line).not.toBe(other.line);
-  await expect(page.locator('#stories').getByText('10 stories')).toBeVisible();
+  await expect(page.locator('#stories').getByText('11 stories')).toBeVisible();
   // The edge of the field: 3 to 1 against the ground (WCAG 1.4.11), which axe does not check.
   const edge = await field(page).evaluate((el) => {
     const light = (c: string) => {
@@ -454,7 +454,7 @@ for (const locale of LOCALES) {
       expect(path.at(-1).item).toMatch(own);
       const list = data.find((d) => d['@type'] === 'ItemList');
       expect(list.name).toBe(title[area]);
-      expect(list.itemListElement).toHaveLength(area === 'stories' ? 10 : 7);
+      expect(list.itemListElement).toHaveLength(area === 'stories' ? 11 : 7);
       expect(await (await request.get('/sitemap.xml')).text()).toMatch(
         new RegExp(`<loc>[^<]*/${locale}/learn/${area}</loc>`)
       );

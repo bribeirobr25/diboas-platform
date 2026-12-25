@@ -25,6 +25,7 @@ export const STORIES = {
       { kind: 'details' },
     ],
     links: {
+      hyperinflation: ROUTES.LEARN_HYPERINFLATION_HISTORY,
       germany: ROUTES.LEARN_GERMANY_1923,
       zig: `${ROUTES.LEARN_GOLD_HISTORY}#story-zimbabwe-zig`,
       gold1971: `${ROUTES.LEARN_GOLD_HISTORY}#story-gold-window-1971`,
@@ -218,6 +219,69 @@ export const STORIES = {
       },
     ],
   },
+  'hyperinflation-history': {
+    id: 'hyperinflation-history',
+    path: ROUTES.LEARN_HYPERINFLATION_HISTORY,
+    messages: 'stories.hyperinflation-history',
+    ogType: 'learn-hyperinflation-history',
+    blocks: [
+      { kind: 'section', id: 'opening', figure: { id: 'two-speeds', after: 2 } },
+      { kind: 'section', id: 'germany' },
+      { kind: 'section', id: 'hungary' },
+      { kind: 'section', id: 'zimbabwe' },
+      { kind: 'section', id: 'in-common', figure: { id: 'three-cases', after: 0 } },
+      { kind: 'section', id: 'basket' },
+      { kind: 'nextStep' },
+    ],
+    links: {
+      germany: ROUTES.LEARN_GERMANY_1923,
+      reforms: ROUTES.LEARN_MONETARY_REFORMS,
+      inflation: '/tools/inflation-impact',
+    },
+    sources: [
+      {
+        id: 'definition',
+        url: 'https://www.elibrary.imf.org/view/journals/001/2002/197/article-A001-en.xml',
+        language: 'en',
+      },
+      {
+        id: 'germany-history',
+        url: 'https://www.bundesbank.de/en/tasks/topics/inflation-lessons-learnt-from-history-666006',
+        language: 'en',
+      },
+      {
+        id: 'hungary-forint',
+        url: 'https://www.mnb.hu/letoltes/mnb-70-years-of-the-forint-road-from-hyperinflation-to-price-stability.pdf',
+        language: 'en',
+      },
+      {
+        id: 'zimbabwe-prices',
+        url: 'https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf',
+        language: 'en',
+      },
+      {
+        id: 'zimbabwe-history',
+        url: 'https://www.elibrary.imf.org/view/journals/002/2020/082/article-A004-en.xml',
+        language: 'en',
+      },
+      {
+        id: 'zimbabwe-services',
+        url: 'https://www.elibrary.imf.org/view/journals/087/2010/006/article-A001-en.xml',
+        language: 'en',
+      },
+      {
+        id: 'endings',
+        url: 'https://www.nber.org/system/files/chapters/c11452/c11452.pdf',
+        language: 'en',
+      },
+      { id: 'real-plan', url: 'https://www.bcb.gov.br/controleinflacao/planoreal', language: 'pt' },
+      {
+        id: 'great-recession',
+        url: 'https://www.federalreservehistory.org/essays/great-recession-of-200709',
+        language: 'en',
+      },
+    ],
+  },
   'germany-hyperinflation-1923': {
     id: 'germany-hyperinflation-1923',
     path: ROUTES.LEARN_GERMANY_1923,
@@ -263,7 +327,11 @@ export const STORIES = {
       { kind: 'section', id: 'your-life', note: true },
       { kind: 'nextStep' },
     ],
-    links: { inflation: '/tools/inflation-impact', reforms: ROUTES.LEARN_MONETARY_REFORMS },
+    links: {
+      hyperinflation: ROUTES.LEARN_HYPERINFLATION_HISTORY,
+      inflation: '/tools/inflation-impact',
+      reforms: ROUTES.LEARN_MONETARY_REFORMS,
+    },
     sources: [
       {
         id: 'war',

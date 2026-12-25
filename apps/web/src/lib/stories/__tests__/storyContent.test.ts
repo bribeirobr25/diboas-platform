@@ -239,12 +239,21 @@ describe('links out of the stories', () => {
         (Object.entries(STORIES[id].links) as [string, string][]).flatMap(([tag, href]) => {
           const title = titleOf(href);
           if (!title) return [];
-          const body = flat(locale)[`stories.${id}.nextStep.body`];
-          return [[id, title, body.match(new RegExp(`<${tag}>(.+?)</${tag}>`))?.[1]]];
+          // A link may stand once in the text of its story, and once in its closing.
+          const wordsIn = (closing: boolean) =>
+            Object.entries(flat(locale))
+              .filter(([key]) => key.startsWith(`stories.${id}.`))
+              .filter(([key]) => key.includes('.nextStep.') === closing)
+              .flatMap(([, text]) => [...text.matchAll(new RegExp(`<${tag}>(.+?)</${tag}>`, 'g'))])
+              .map((m) => m[1]);
+          return [{ id, title, words: [wordsIn(false), wordsIn(true)] }];
         })
       );
-      for (const [id, title, words] of named) expect(words, id).toBe(title);
-      expect(named).toHaveLength(13);
+      for (const { id, title, words } of named) {
+        expect(words.flat().length, id).toBeGreaterThan(0);
+        for (const place of words) expect([[], [title]], id).toContainEqual(place);
+      }
+      expect(named).toHaveLength(17);
     }
   );
 
@@ -326,6 +335,15 @@ describe('links out of the stories', () => {
           'pt-BR': 'Não são tarifas comuns nem uma recomendação',
           es: 'No son comisiones habituales ni una recomendación',
           de: 'Es sind keine üblichen Gebühren und keine Empfehlung',
+        },
+      ],
+      'hyperinflation-history': [
+        'figures.two-speeds.caption',
+        {
+          en: 'These are not historical prices and not a forecast',
+          'pt-BR': 'Não são preços históricos nem uma previsão',
+          es: 'No son precios históricos ni una previsión',
+          de: 'Das sind keine historischen Preise und keine Prognose',
         },
       ],
     };
@@ -1192,6 +1210,274 @@ describe('the story of the bank in the phone', () => {
     for (const [key, text] of page) {
       expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
       expect(text, key).not.toMatch(/diboas/i);
+    }
+  });
+});
+
+describe('the story of the three hyperinflations', () => {
+  const t = (locale: string, key: string) => flat(locale)[`stories.hyperinflation-history.${key}`];
+
+  /** Who, where, when and with which limit, paragraph by paragraph, by hand. */
+  const FACTS: Record<string, Record<string, string[]>> = {
+    en: {
+      'germany.title': ['Germany · Paid every day (1923)'],
+      'hungary.title': ['Hungary · Counting in coal and cooking oil (1945–46)'],
+      'zimbabwe.title': ['Zimbabwe · When people left their own money behind (2007–09)'],
+      'opening.body.1': [
+        'more than 50% in a single month',
+        'stays there for at least a year',
+        'not the law',
+      ],
+      'opening.body.2': ['exactly 50%'],
+      'germany.body.0': [
+        'mostly with borrowed money',
+        'In many places wages were paid daily',
+        'In November 1923 the Rentenmark began to replace the mark',
+        'for a while',
+      ],
+      'hungary.body.0': [
+        'In 1945–46, by estimates',
+        'less than half of what it had been before the war',
+        'only by their colour',
+      ],
+      'hungary.body.1': [
+        'Around New Year 1946, 100 kilos of good coal could be exchanged for one litre of cooking oil',
+      ],
+      'hungary.body.2': [
+        'On 1 August 1946',
+        'the forint',
+        'Wages were set far below their pre-war level',
+        'did not give people back what they had lost',
+      ],
+      'zimbabwe.body.0': [
+        'In April 2007 prices doubled within a single month for the first time, and from October they did so month after month',
+        'By November 2008, according to later research, they doubled almost every day',
+      ],
+      'zimbabwe.body.1': [
+        'At the end of 2008 most schools and many hospitals had closed',
+        'In early 2009 the authorities officially accepted several foreign currencies, among them the US dollar',
+      ],
+      'zimbabwe.body.2': ['did not solve every problem'],
+      'in-common.body.1': ['new banknotes alone are not enough'],
+      'in-common.body.2': [
+        'as Brazil did in 1994 with the real, after years of very fast price rises',
+        'from 2007 to 2009',
+        'did not bring hyperinflation to the world',
+      ],
+      'basket.body.0': ['gone up by 10%', 'about 91% of the basket', 'about 9% less, not 10%'],
+      'basket.body.1': ['when inflation falls, prices usually keep rising'],
+      'basket.body.2': ['None of this says that such a crisis is coming'],
+    },
+    'pt-BR': {
+      'germany.title': ['Alemanha · Salário pago todos os dias (1923)'],
+      'hungary.title': ['Hungria · Fazer contas em carvão e óleo de cozinha (1945–46)'],
+      'zimbabwe.title': ['Zimbábue · Quando as pessoas abandonaram a própria moeda (2007–09)'],
+      'opening.body.1': [
+        'mais de 50% em um único mês',
+        'fica assim por pelo menos um ano',
+        'não a lei',
+      ],
+      'opening.body.2': ['exatamente 50%'],
+      'germany.body.0': [
+        'principalmente com dinheiro emprestado',
+        'Em muitos lugares, o salário era pago diariamente',
+        'Em novembro de 1923, o Rentenmark começou a substituir o marco',
+        'por algum tempo',
+      ],
+      'hungary.body.0': [
+        'Em 1945–46, segundo estimativas',
+        'menos da metade do que tinha sido antes da guerra',
+        'só conseguiam distingui-las pela cor',
+      ],
+      'hungary.body.1': [
+        'Por volta do Ano-Novo de 1946, 100 quilos de bom carvão podiam ser trocados por um litro de óleo de cozinha',
+      ],
+      'hungary.body.2': [
+        'Em 1º de agosto de 1946',
+        'o forint',
+        'Os salários foram fixados muito abaixo do nível de antes da guerra',
+        'Não devolveram às pessoas o que elas tinham perdido',
+      ],
+      'zimbabwe.body.0': [
+        'Em abril de 2007, os preços dobraram pela primeira vez em um único mês e, a partir de outubro, isso se repetiu mês após mês',
+        'Em novembro de 2008, segundo pesquisas posteriores, dobravam quase todos os dias',
+      ],
+      'zimbabwe.body.1': [
+        'No fim de 2008, a maioria das escolas e muitos hospitais tinham fechado',
+        'No início de 2009, as autoridades aceitaram oficialmente várias moedas estrangeiras, entre elas o dólar americano',
+      ],
+      'zimbabwe.body.2': ['não resolveu todos os problemas'],
+      'in-common.body.1': ['só trocar as cédulas não basta'],
+      'in-common.body.2': [
+        'como o Brasil fez em 1994 com o real, depois de anos de preços subindo muito rápido',
+        'de 2007 a 2009',
+        'não levou hiperinflação ao mundo',
+      ],
+      'basket.body.0': [
+        'O preço subiu 10%',
+        'cerca de 91% da cesta',
+        'cerca de 9% a menos, não 10%',
+      ],
+      'basket.body.1': ['quando a inflação cai, os preços em geral continuam subindo'],
+      'basket.body.2': ['Nada disso diz que uma crise assim está chegando'],
+    },
+    es: {
+      'germany.title': ['Alemania · El sueldo, cada día (1923)'],
+      'hungary.title': ['Hungría · Contar en carbón y aceite de cocina (1945–46)'],
+      'zimbabwe.title': ['Zimbabue · Cuando la gente dejó atrás su propia moneda (2007–09)'],
+      'opening.body.1': [
+        'más de un 50% en un solo mes',
+        'se queda por debajo al menos un año',
+        'no la ley',
+      ],
+      'opening.body.2': ['exactamente un 50%'],
+      'germany.body.0': [
+        'sobre todo con dinero prestado',
+        'En muchos lugares se pagaba el sueldo a diario',
+        'En noviembre de 1923 el Rentenmark empezó a sustituir al marco',
+        'un tiempo',
+      ],
+      'hungary.body.0': [
+        'En 1945–46, según estimaciones',
+        'menos de la mitad que antes de la guerra',
+        'solo podían distinguirlos por el color',
+      ],
+      'hungary.body.1': [
+        'Hacia el Año Nuevo de 1946, 100 kilos de buen carbón se podían cambiar por un litro de aceite de cocina',
+      ],
+      'hungary.body.2': [
+        'El 1 de agosto de 1946',
+        'el forinto',
+        'Los salarios se fijaron muy por debajo del nivel de antes de la guerra',
+        'No devolvieron a la gente lo que había perdido',
+      ],
+      'zimbabwe.body.0': [
+        'En abril de 2007 los precios se duplicaron por primera vez en un solo mes, y desde octubre ocurrió mes tras mes',
+        'En noviembre de 2008, según investigaciones posteriores, se duplicaban casi cada día',
+      ],
+      'zimbabwe.body.1': [
+        'A finales de 2008 habían cerrado la mayoría de las escuelas y muchos hospitales',
+        'A principios de 2009 las autoridades aceptaron oficialmente varias monedas extranjeras, entre ellas el dólar estadounidense',
+      ],
+      'zimbabwe.body.2': ['no resolvió todos los problemas'],
+      'in-common.body.1': ['cambiar solo los billetes no basta'],
+      'in-common.body.2': [
+        'como hizo Brasil en 1994 con el real, tras años de subidas de precios muy rápidas',
+        'de 2007 a 2009',
+        'no llevó la hiperinflación al mundo',
+      ],
+      'basket.body.0': [
+        'ha subido un 10%',
+        'alrededor del 91% de la cesta',
+        'alrededor de un 9% menos, no un 10%',
+      ],
+      'basket.body.1': ['cuando la inflación baja, los precios suelen seguir subiendo'],
+      'basket.body.2': ['Nada de esto dice que venga una crisis así'],
+    },
+    de: {
+      'germany.title': ['Deutschland · Jeden Tag Lohn (1923)'],
+      'hungary.title': ['Ungarn · Rechnen in Kohle und Speiseöl (1945–46)'],
+      'zimbabwe.title': ['Simbabwe · Als die Menschen ihr eigenes Geld aufgaben (2007–09)'],
+      'opening.body.1': [
+        'in einem einzigen Monat um mehr als 50%',
+        'mindestens ein Jahr dort bleibt',
+        'nicht das Gesetz',
+      ],
+      'opening.body.2': ['genau 50%'],
+      'germany.body.0': [
+        'vor allem mit geliehenem Geld',
+        'Vielerorts wurde der Lohn jeden Tag ausgezahlt',
+        'Im November 1923 begann die Rentenmark, die Mark abzulösen',
+        'noch eine Weile',
+      ],
+      'hungary.body.0': [
+        '1945–46 lag das Nationaleinkommen Ungarns Schätzungen zufolge',
+        'weniger als der Hälfte des Vorkriegsniveaus',
+        'nur noch an der Farbe',
+      ],
+      'hungary.body.1': [
+        'Um Neujahr 1946 konnte man 100 Kilo gute Kohle gegen einen Liter Speiseöl tauschen',
+      ],
+      'hungary.body.2': [
+        'Am 1. August 1946',
+        'der Forint',
+        'Die Löhne wurden weit unter dem Vorkriegsniveau festgelegt',
+        'Was die Menschen verloren hatten, gaben sie ihnen nicht zurück',
+      ],
+      'zimbabwe.body.0': [
+        'Im April 2007 verdoppelten sich die Preise zum ersten Mal innerhalb eines Monats, ab Oktober dann Monat für Monat',
+        'Im November 2008 verdoppelten sie sich nach späteren Untersuchungen fast jeden Tag',
+      ],
+      'zimbabwe.body.1': [
+        'Ende 2008 waren die meisten Schulen und viele Krankenhäuser geschlossen',
+        'Anfang 2009 ließen die Behörden offiziell mehrere fremde Währungen zu, darunter den US-Dollar',
+      ],
+      'zimbabwe.body.2': ['löste nicht alle Probleme'],
+      'in-common.body.1': ['Neue Scheine allein reichen nicht'],
+      'in-common.body.2': [
+        'wie Brasilien 1994 mit dem Real, nach Jahren sehr schnell steigender Preise',
+        'von 2007 bis 2009',
+        'brachte der Welt keine Hyperinflation',
+      ],
+      'basket.body.0': ['um 10% gestiegen', 'rund 91% des Einkaufs', 'rund 9% weniger, nicht 10%'],
+      'basket.body.1': ['Wenn die Inflation sinkt, steigen die Preise meist weiter'],
+      'basket.body.2': ['Nichts davon sagt, dass eine solche Krise kommt'],
+    },
+  };
+
+  it.each(SUPPORTED_LOCALES)('should keep every fact with its limit in %s', (l) => {
+    expect(Object.keys(FACTS[l])).toEqual(Object.keys(FACTS.en));
+    for (const [key, words] of Object.entries(FACTS[l]))
+      for (const word of words) expect(t(l, `sections.${key}`), key).toContain(word);
+  });
+
+  /** One rise a year against the same rise a month: exchanged headings would make every row wrong. */
+  const SPAN: Record<string, [year: string, month: string]> = {
+    en: ['a year', 'a month'],
+    'pt-BR': ['ao ano', 'ao mês'],
+    es: ['al año', 'al mes'],
+    de: ['im Jahr', 'im Monat'],
+  };
+  it.each(SUPPORTED_LOCALES)(
+    'should calculate its two speeds from their own headings in %s',
+    (l) => {
+      const figure = 'figures.two-speeds';
+      const rise = (column: 'a' | 'b', span: string) => {
+        const heading = t(l, `${figure}.columns.${column}`);
+        expect(heading).toBe(`50% ${span}`);
+        return 1 + Number(heading.match(/\d+/)![0]) / 100;
+      };
+      const aYear = rise('a', SPAN[l][0]);
+      const aMonth = rise('b', SPAN[l][1]);
+      const start = Number(t(l, `${figure}.columns.what`).match(/\d+/)![0]);
+      expect(start).toBe(100);
+      const number = new Intl.NumberFormat(l, { useGrouping: true, maximumFractionDigits: 0 });
+      const months = [0, 1, 2].map((i) =>
+        Number(t(l, `${figure}.rows.${i}.what`).match(/\d+/)![0])
+      );
+      expect(months).toEqual([1, 3, 12]);
+      months.forEach((m, i) => {
+        expect(t(l, `${figure}.rows.${i}.a`)).toBe(number.format(start * aYear ** (m / 12)));
+        expect(t(l, `${figure}.rows.${i}.b`)).toBe(number.format(start * aMonth ** m));
+      });
+    }
+  );
+
+  it('should calculate what 100 pays for when the basket costs 110', () => {
+    expect(Math.round((100 / 110) * 100)).toBe(91);
+    expect(Math.round(100 - (100 / 110) * 100)).toBe(9);
+  });
+
+  it.each(SUPPORTED_LOCALES)('should offer no currency and no metal as a shelter in %s', (l) => {
+    const SHELTER =
+      /safe haven|shelter|protect|porto seguro|proteg|proteç|protec|refugio|refúgio|sicherer Hafen|schütz|Schutz/i;
+    const page = Object.entries(flat(l)).filter(([key]) =>
+      key.startsWith('stories.hyperinflation-history.')
+    );
+    expect(page.length).toBeGreaterThan(50);
+    for (const [key, text] of page) {
+      expect(text, key).not.toMatch(SHELTER);
+      expect(text, key).not.toMatch(/diboas|stablecoin|crypto|cripto|krypto|bitcoin/i);
     }
   });
 });

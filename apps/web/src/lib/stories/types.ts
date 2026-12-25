@@ -23,7 +23,9 @@ export type StoryFigureId =
   | 'token-path'
   | 'token-example'
   | 'two-promises'
-  | 'two-services';
+  | 'two-services'
+  | 'two-speeds'
+  | 'three-cases';
 
 export type StoryBlock =
   | {

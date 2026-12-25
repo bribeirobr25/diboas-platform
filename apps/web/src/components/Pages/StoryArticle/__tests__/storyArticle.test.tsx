@@ -730,6 +730,15 @@ describe('Learn story article', () => {
     ]);
   });
 
+  it.each([
+    ['stablecoins', [false]],
+    ['phone-banking', [true, true]],
+    ['hyperinflation-history', [true]],
+  ] as const)('should let words wrap only in the tables that hold sentences: %s', (id, wrap) => {
+    const tables = [...show(id, 'de').querySelectorAll('table')];
+    expect(tables.map((table) => table.className.includes('tableWords'))).toEqual(wrap);
+  });
+
   it('should tell the story of the bank in the phone in the approved order, nothing folded away', () => {
     const page = show('phone-banking', 'en');
     const text = page.textContent ?? '';
@@ -886,5 +895,206 @@ describe('Learn story article', () => {
     show('phone-banking', l);
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
     expect(names.map(href)).toEqual(['/learn/payment-history', '/learn/stablecoins']);
+  });
+
+  it('should tell the three hyperinflations in the approved order, nothing folded away', () => {
+    const page = show('hyperinflation-history', 'en');
+    const text = page.textContent ?? '';
+    const order = [
+      'Money and purchasing power',
+      'When prices rise too fast',
+      'When does a price rise become something bigger?',
+      'The table uses exactly 50%',
+      'What the same basket costs',
+      'not a forecast',
+      'Germany · Paid every day',
+      'Counting in coal and cooking oil',
+      'When people left their own money behind',
+      'What the three have in common',
+      'Each story began differently',
+      'Three cases, three endings',
+      'not a ranking',
+      'The endings have something in common too',
+      'And what does this have to do with my shopping?',
+      'Keep exploring',
+      'The numbers in the text lead here',
+    ].map((s) => text.indexOf(s));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(page.querySelector('img, details, button')).toBeNull();
+  });
+
+  it.each([
+    [
+      'en',
+      'What the same basket costs A basket that costs 100 today',
+      [
+        ['50% a year', '50% a month'],
+        ['After 1 month'],
+        ['103', '150'],
+        ['After 3 months'],
+        ['111', '338'],
+        ['After 12 months'],
+        ['150', '12,975'],
+      ],
+      'Three cases, three endings',
+      [
+        ['1923', 'Germany', 'Wages paid daily; a new currency in November'],
+        [
+          '1945–46',
+          'Hungary',
+          'People counted in gold, foreign money and goods; a new currency in August 1946',
+        ],
+        [
+          '2007–09',
+          'Zimbabwe',
+          'People left their own currency; foreign money officially accepted in early 2009',
+        ],
+      ],
+    ],
+    [
+      'pt-BR',
+      'Quanto custa a mesma cesta Uma cesta que hoje custa 100',
+      [
+        ['50% ao ano', '50% ao mês'],
+        ['Depois de 1 mês'],
+        ['103', '150'],
+        ['Depois de 3 meses'],
+        ['111', '338'],
+        ['Depois de 12 meses'],
+        ['150', '12.975'],
+      ],
+      'Três casos, três finais',
+      [
+        ['1923', 'Alemanha', 'Salário pago todos os dias; nova moeda em novembro'],
+        [
+          '1945–46',
+          'Hungria',
+          'Contas feitas em ouro, moeda estrangeira e mercadorias; nova moeda em agosto de 1946',
+        ],
+        [
+          '2007–09',
+          'Zimbábue',
+          'As pessoas abandonaram a própria moeda; moedas estrangeiras aceitas oficialmente no início de 2009',
+        ],
+      ],
+    ],
+    [
+      'es',
+      'Lo que cuesta la misma cesta Una cesta que hoy cuesta 100',
+      [
+        ['50% al año', '50% al mes'],
+        ['Después de 1 mes'],
+        ['103', '150'],
+        ['Después de 3 meses'],
+        ['111', '338'],
+        ['Después de 12 meses'],
+        ['150', '12.975'],
+      ],
+      'Tres casos, tres finales',
+      [
+        ['1923', 'Alemania', 'El sueldo se paga a diario; moneda nueva en noviembre'],
+        [
+          '1945–46',
+          'Hungría',
+          'La gente cuenta en oro, moneda extranjera y mercancías; moneda nueva en agosto de 1946',
+        ],
+        [
+          '2007–09',
+          'Zimbabue',
+          'La gente deja su propia moneda; monedas extranjeras aceptadas oficialmente a principios de 2009',
+        ],
+      ],
+    ],
+    [
+      'de',
+      'Was derselbe Einkauf kostet Ein Einkauf, der heute 100 kostet',
+      [
+        ['50% im Jahr', '50% im Monat'],
+        ['Nach 1 Monat'],
+        ['103', '150'],
+        ['Nach 3 Monaten'],
+        ['111', '338'],
+        ['Nach 12 Monaten'],
+        ['150', '12.975'],
+      ],
+      'Drei Fälle, drei Ausgänge',
+      [
+        ['1923', 'Deutschland', 'Täglich ausgezahlter Lohn; neue Währung im November'],
+        [
+          '1945–46',
+          'Ungarn',
+          'Rechnen in Gold, fremdem Geld und Waren; neue Währung im August 1946',
+        ],
+        [
+          '2007–09',
+          'Simbabwe',
+          'Die Menschen geben ihr Geld auf; fremde Währungen Anfang 2009 offiziell zugelassen',
+        ],
+      ],
+    ],
+  ] as [string, string, string[][], string, string[][]][])(
+    'should show its two speeds and its three cases word for word in %s',
+    (l, table, speeds, figure, cases) => {
+      show('hyperinflation-history', l);
+      const rows = [...screen.getByRole<HTMLTableElement>('table', { name: table }).rows];
+      expect(rows.map((row) => [...row.cells].map((cell) => cell.textContent))).toEqual(speeds);
+      const cards = within(screen.getByRole('figure', { name: figure })).getAllByRole('listitem');
+      expect(cards.map((card) => [...card.children].map((part) => part.textContent))).toEqual(
+        cases
+      );
+    }
+  );
+
+  it.each([
+    [
+      'en',
+      "When tomorrow's groceries cost more",
+      'When countries change their money',
+      'inflation impact calculator',
+    ],
+    [
+      'pt-BR',
+      'Quando a compra de amanhã sai mais cara',
+      'Quando os países mudam o dinheiro',
+      'calculadora de impacto da inflação',
+    ],
+    [
+      'es',
+      'Cuando la compra de mañana cuesta más',
+      'Cuando los países cambian su dinero',
+      'calculadora de impacto de la inflación',
+    ],
+    [
+      'de',
+      'Wenn der Einkauf morgen mehr kostet',
+      'Wenn Länder ihr Geld verändern',
+      'Inflations-Rechner',
+    ],
+  ])('should lead from the three hyperinflations to what they name in %s', (l, ...names) => {
+    show('hyperinflation-history', l);
+    const hrefs = (name: string) =>
+      screen.getAllByRole('link', { name }).map((link) => link.getAttribute('href'));
+    // The two stories: where they are told of, and again at the end.
+    expect(names.map(hrefs)).toEqual([
+      ['/learn/germany-hyperinflation-1923', '/learn/germany-hyperinflation-1923'],
+      ['/learn/monetary-reforms', '/learn/monetary-reforms'],
+      ['/tools/inflation-impact'],
+    ]);
+  });
+
+  it.each([
+    ['en', 'When prices rise too fast'],
+    ['pt-BR', 'Quando os preços sobem rápido demais'],
+    ['es', 'Cuando los precios suben demasiado rápido'],
+    ['de', 'Wenn Preise zu schnell steigen'],
+  ])('should lead back to the three hyperinflations from both older stories in %s', (l, name) => {
+    for (const id of ['germany-hyperinflation-1923', 'monetary-reforms'] as const) {
+      show(id, l);
+      expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(
+        '/learn/hyperinflation-history'
+      );
+      cleanup();
+    }
   });
 });

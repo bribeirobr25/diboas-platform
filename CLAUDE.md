@@ -116,6 +116,7 @@ apps/web/src/app/
         dollar-role-scenarios/  # "What if the dollar's role in the world changed?" — the fifth; undated, imagined scenarios
         stablecoins/            # "What are stablecoins?" — the sixth; no provider, price or advice, no wall exception
         phone-banking/          # "When the bank fit in your phone" — the seventh; four countries' rules with sources, invented fees
+        hyperinflation-history/ # "When prices rise too fast" — the eighth; Germany, Hungary, Zimbabwe, no forecast and no shelter
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy

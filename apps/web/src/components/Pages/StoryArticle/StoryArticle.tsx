@@ -8,10 +8,16 @@ import { StoryPhoto } from './StoryPhoto';
 import { StorySources } from './StorySources';
 import { StoryText } from './StoryText';
 import { GrowingBalance } from './figures/GrowingBalance';
-import { ThreeChanges } from './figures/ThreeChanges';
+import { ThreeCases, ThreeChanges } from './figures/ThreeChanges';
 import { BreadPrice } from './figures/BreadPrice';
 import { CurrencyJobs } from './figures/CurrencyJobs';
-import { ExchangeExample, TokenExample, TwoPromises, TwoServices } from './figures/TwoExamples';
+import {
+  ExchangeExample,
+  TokenExample,
+  TwoPromises,
+  TwoServices,
+  TwoSpeeds,
+} from './figures/TwoExamples';
 import { TokenPath } from './figures/TokenPath';
 import { ChangingValue, FixedInterest } from './figures/ValueBars';
 import styles from './StoryArticle.module.css';
@@ -38,6 +44,8 @@ const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => 
     'token-example': TokenExample,
     'two-promises': TwoPromises,
     'two-services': TwoServices,
+    'two-speeds': TwoSpeeds,
+    'three-cases': ThreeCases,
   };
 
 /** "2001–02" stays on one line (word joiners around the dash). */

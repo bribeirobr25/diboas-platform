@@ -271,6 +271,17 @@ export const PAGE_SEO_CONFIG = {
       'A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.',
     keywords: ['what is a stablecoin', 'stablecoin risks', 'what is USDC', 'digital dollar token'],
   },
+  'learn/hyperinflation-history': {
+    title: 'Hyperinflation explained: Germany, Hungary and Zimbabwe',
+    description:
+      'What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions.',
+    keywords: [
+      'what is hyperinflation',
+      'hyperinflation Hungary',
+      'hyperinflation Zimbabwe',
+      'causes of hyperinflation',
+    ],
+  },
   'learn/phone-banking': {
     title: 'Digital bank, fintech or payment app: the difference',
     description:
