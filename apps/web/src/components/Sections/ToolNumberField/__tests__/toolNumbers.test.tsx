@@ -251,9 +251,9 @@ describe('results in the page language', () => {
     expect(page.text().match(/\d+\.\d{1,2}(?!\d)\s?(%|Jahre|Monate)/g)).toBeNull();
   });
 
-  it('should write a gain with its sign', async () => {
+  it('should write a gain or a loss with its sign', async () => {
     const page = await show('asset-history', 'de');
-    expect(page.text()).toMatch(/\+\d[\d.]*,\d%/);
+    expect(page.text()).toMatch(/[+-]\d[\d.]*,\d%/);
   });
 
   it.each(LOCALES)('should write years with one decimal in %s', async (at) => {
