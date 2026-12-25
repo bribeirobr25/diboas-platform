@@ -292,7 +292,14 @@
   --gold-history-line: #668a7c; /* control borders and the chronology, on the ground (3:1) */
   --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
 
-  /* Every story timeline (/learn/gold-history): the sizes of its stage. */
+  /* Payment history (/learn/payment-history, docs #421): the same stage in the blue of its own drawings. */
+  --payment-history-panel: #1f4256;
+  --payment-history-ground: #14293a;
+  --payment-history-line: #5f8ea5; /* control borders and the chronology, on the ground (3:1) */
+  --payment-history-accent: #9fd6d2; /* light teal, readable at text size on panel and ground */
+  --payment-history-mark: #e0b36a; /* the amber of the drawings: the current mark on the chronology */
+
+  /* Every story timeline: the sizes of its stage. */
   --timeline-font-size-year: clamp(
     100px,
     18vw,

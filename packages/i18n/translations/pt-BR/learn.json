@@ -73,6 +73,11 @@
     "title": "Ouro: a história de um metal valorizado pelas pessoas",
     "body": "De uma joia ao dinheiro, às reservas e aos mercados: 22 histórias curtas sobre o ouro, com fontes. Sem previsões de preço nem recomendações de investimento."
   },
+  "paymentHistory": {
+    "kicker": "Linha do tempo interativa",
+    "title": "Como o dinheiro passou a chegar em segundos",
+    "body": "Nove histórias curtas, com fontes: do dinheiro pelo celular ao SPEI, UPI, Pix e FedNow. E por que o dinheiro pode chegar antes do acerto entre os bancos."
+  },
   "redesign": {
     "conversations": {
       "growth": {

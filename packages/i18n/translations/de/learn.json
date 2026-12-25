@@ -73,6 +73,11 @@
     "title": "Gold: die Geschichte eines Metalls, dem Menschen Wert geben",
     "body": "Vom Schmuck über Geld und Reserven bis zu heutigen Märkten: 22 kurze Geschichten über Gold, mit Quellen. Keine Kursprognosen oder Anlageempfehlungen."
   },
+  "paymentHistory": {
+    "kicker": "Interaktive Zeitleiste",
+    "title": "Wie Geld lernte, in Sekunden anzukommen",
+    "body": "Neun kurze Geschichten mit Quellen, von Geld per Handy bis SPEI, UPI, Pix und FedNow. Und warum Geld da sein kann, bevor die Banken verrechnen."
+  },
   "redesign": {
     "conversations": {
       "growth": {

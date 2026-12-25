@@ -38,6 +38,7 @@ const TOOL_TOPICS: Record<(typeof SHIPPED_TOOLS)[number], LibraryTopic> = {
 const STORY_TOPICS = {
   'bitcoin-history': 'digital',
   'gold-history': 'buying',
+  'payment-history': 'payments',
   'monetary-reforms': 'buying',
   'franklin-compound-interest': 'debt',
   'growth-is-not-a-straight-line': 'saving',
@@ -60,7 +61,7 @@ export interface LibraryStory extends LibraryItem {
   texts: string;
 }
 
-/** The two timelines first, then the articles. */
+/** The three timelines first, then the articles. */
 export const LIBRARY_STORIES: readonly LibraryStory[] = [
   {
     id: 'bitcoin-history' as const,
@@ -68,6 +69,11 @@ export const LIBRARY_STORIES: readonly LibraryStory[] = [
     texts: 'learn.bitcoinHistory',
   },
   { id: 'gold-history' as const, href: ROUTES.LEARN_GOLD_HISTORY, texts: 'learn.goldHistory' },
+  {
+    id: 'payment-history' as const,
+    href: ROUTES.LEARN_PAYMENT_HISTORY,
+    texts: 'learn.paymentHistory',
+  },
   ...STORY_CARDS.map(({ id, href }) => ({ id, href, texts: `learn.stories.${id}` })),
 ].map((story) => ({ ...story, kind: 'story', topic: STORY_TOPICS[story.id] }));
 

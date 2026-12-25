@@ -4,6 +4,7 @@
  * Server only.
  */
 import { goldEvents } from '@/lib/gold-history/data';
+import { paymentTimeline } from '@/lib/payment-history/data';
 import { getStory } from '@/lib/stories/registry';
 import type { LibraryStoryId } from './library';
 
@@ -53,13 +54,14 @@ export interface FeaturedPicture {
   file: string;
   width: number;
   height: number;
-  /** The holder's own wording. */
-  credit: string;
+  /** The holder's own wording. A drawing made for the page has none: `label` says that it is one. */
+  credit?: string;
   /** Its language, where the wording is not English. */
   language?: string;
   licence?: string;
-  /** Keys of its description, and of its licence's name and the note on changes. */
+  /** Keys of its description, its label, its licence's name and the note on changes. */
   alt: string;
+  label?: string;
   licenceName?: string;
   changes?: string;
 }
@@ -71,6 +73,12 @@ export function featuredPicture(id: LibraryStoryId): FeaturedPicture | null {
     if (event?.image.kind !== 'original') return null;
     const { file, width, height, credit } = event.image;
     return { file, width, height, credit, alt: `gold-history.stories.${event.id}.imageAlt` };
+  }
+  if (id === 'payment-history') {
+    const { id: story, image } = paymentTimeline.events[0];
+    const { file, width, height } = image;
+    const alt = `payment-history.stories.${story}.imageAlt`;
+    return { file, width, height, alt, label: 'story-timeline.ui.illustration' };
   }
   if (id === 'bitcoin-history') return null;
   const story = getStory(id);

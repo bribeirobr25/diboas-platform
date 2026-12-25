@@ -58,7 +58,7 @@ export async function loadLibrary(locale: SupportedLocale, now = new Date()) {
       'learn',
       ...SHIPPED_TOOLS.map((tool) => `tools-${tool}`),
     ]),
-    loadPageNamespaces(locale, ['stories', 'gold-history']),
+    loadPageNamespaces(locale, ['stories', 'gold-history', 'payment-history', 'story-timeline']),
   ]);
   const featured = featuredFor(now).map((id): FeaturedStory => {
     const picture = featuredPicture(id);
@@ -69,6 +69,7 @@ export async function loadLibrary(locale: SupportedLocale, now = new Date()) {
       picture: picture && {
         ...picture,
         alt: pictures[picture.alt],
+        label: text(picture.label),
         licenceName: text(picture.licenceName),
         changes: text(picture.changes),
       },

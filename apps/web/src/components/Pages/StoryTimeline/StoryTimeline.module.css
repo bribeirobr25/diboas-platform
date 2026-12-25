@@ -9,6 +9,14 @@
   --timeline-mark: var(--accent-gold);
 }
 
+.payment-history {
+  --timeline-panel: var(--payment-history-panel);
+  --timeline-ground: var(--payment-history-ground);
+  --timeline-line: var(--payment-history-line);
+  --timeline-accent: var(--payment-history-accent);
+  --timeline-mark: var(--payment-history-mark);
+}
+
 .root {
   background: var(--surface-paper);
   color: var(--text-on-paper);

@@ -19,6 +19,7 @@ const ARTICLES: Record<TimelineArticle, { href: string; title: string }> = {
     href: ROUTES.LEARN_MONETARY_REFORMS,
     title: 'learn.stories.monetary-reforms.title',
   },
+  'bitcoin-history': { href: ROUTES.LEARN_BITCOIN_HISTORY, title: 'learn.bitcoinHistory.title' },
 };
 
 /** Where the reader followed a link out of a story: its history entry's key and the line. Back returns there. */

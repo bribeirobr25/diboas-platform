@@ -1,10 +1,10 @@
 /**
- * The data of a story timeline (/learn/gold-history and the ones after it). Its texts live in the catalogue named by
+ * The data of a story timeline (/learn/gold-history, /learn/payment-history). Its texts live in the catalogue named by
  * `namespace`, under the same story ids; the content test of each timeline holds the two together.
  */
-export type TimelineNamespace = 'gold-history';
+export type TimelineNamespace = 'gold-history' | 'payment-history';
 /** Learn articles a story can lead to. */
-export type TimelineArticle = 'monetary-reforms';
+export type TimelineArticle = 'monetary-reforms' | 'bitcoin-history';
 export type TimelineTool = 'currency' | 'inflation';
 
 interface TimelinePictureFile {

@@ -125,7 +125,8 @@ const FLOOR_BASELINE: Record<string, Record<string, Floor | number>> = {
     // P18 (D-A18, 2026-12-15): btc-history's pure modules.
     'src/lib/btc-history/**': { lines: 96, branches: 90, functions: 95, statements: 95 },
     // Gold history: the data readers and metadata, measured 2026-12-24; the uncovered branch is the missing-catalogue fallback.
-    'src/lib/gold-history/**': { lines: 100, branches: 50, functions: 100, statements: 100 },
+    'src/lib/gold-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
+    'src/lib/payment-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
     'src/lib/timelines/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
     // Learn stories: registry, text marks, citations and metadata, measured 2026-12-24.
     'src/lib/stories/**': { lines: 100, branches: 100, functions: 100, statements: 100 },

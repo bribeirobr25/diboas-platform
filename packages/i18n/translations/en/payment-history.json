@@ -1,0 +1,130 @@
+{
+  "page": {
+    "title": "How money began to arrive in seconds",
+    "searchTitle": "Instant payments: a global history",
+    "description": "Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up.",
+    "intro": "Imagine paying a seller and seeing the money arrive before you put your phone away. That was not always possible. These nine milestones show different ways of making payments faster. They are not one invention, and none of them needs a blockchain.",
+    "end": "What matters is not only the time on a clock. Can the person use the money? What does it cost? What happens if something goes wrong? These are nine examples, not a ranking of countries or a guide to choosing a provider."
+  },
+  "periods": {
+    "early": "Early paths, 2004 to 2008",
+    "connections": "New connections, 2016 to 2018",
+    "everyday": "Everyday reach, 2020 to 2023"
+  },
+  "periodsShort": {
+    "early": "Early paths",
+    "connections": "Connections",
+    "everyday": "Everyday"
+  },
+  "topics": {
+    "access": "Access and apps",
+    "rail": "Payment infrastructure",
+    "cross": "Across borders"
+  },
+  "glossary": {
+    "settlement": "A payment has more than one part. The instruction is sent, the recipient can use the money, and the providers pay each other what they owe: this is settlement. In some systems all of this happens almost together. In others, the recipient has the money first and the providers settle later.",
+    "centralBankMoney": "Central bank money is, here, the balance that banks hold in their own accounts at the central bank. Banks use it to pay each other.",
+    "access": "Fast does not mean open to everyone. Without a phone or an account, a person may need cash, an agent or another channel. A screenshot is not the same as confirmation in the recipient’s own account."
+  },
+  "stories": {
+    "spei": {
+      "title": "SPEI: banks move pesos faster",
+      "lead": "A system run by the central bank made electronic transfers between banks quicker.",
+      "dateLabel": "13 August 2004",
+      "place": "Mexico",
+      "whatHappened": "On 13 August 2004, Banco de México began operating SPEI, a system for electronic transfers in Mexican pesos. It processes payments almost in real time and settles them in the accounts that its participants hold at the central bank. At first only banks took part. Other regulated financial institutions were admitted from August 2006.",
+      "whyItMatters": "Imagine paying a repair shop whose account is at a different bank. When money moves faster between banks, the wait before the shop can hand over your car can be shorter.",
+      "limits": "SPEI was not the first fast system: Japan had one that worked during banking hours from 1973, and South Korea started one in 2001. Nor did it work day and night from the start. Some smaller payments could be made at any hour from November 2015, and Banco de México planned to widen this from November 2016.",
+      "imageAlt": "Drawing: two bank buildings joined by a line with a clock in the middle",
+      "keywords": "Banxico, Banco de México, bank transfer, pesos, Zengin, Japan, South Korea"
+    },
+    "mpesa": {
+      "title": "M-PESA: money travels by phone",
+      "lead": "A nearby shop turned cash into an electronic balance and back again.",
+      "dateLabel": "March 2007",
+      "place": "Kenya",
+      "whatHappened": "The mobile phone company Safaricom launched M-PESA in Kenya in March 2007. Registered customers could exchange cash for an electronic balance at local shops acting as agents, then send money by phone. The person who received it could collect cash from an agent or, if registered, pass it on. No bank branch was needed for this.",
+      "whyItMatters": "Someone works in the city and supports family in a village far away. A basic phone and an agent nearby can save a long journey just to deliver cash.",
+      "limits": "This is mobile money, not a system in which banks settle with each other. An agent needs both cash and electronic balance to serve people. To register, people needed an identity document, and sending money or taking out cash cost a fee.",
+      "imageAlt": "Drawing: a basic mobile phone beside a small shop and banknotes",
+      "keywords": "Safaricom, Vodafone, mobile money, agent, cash, Africa, text message, SMS"
+    },
+    "fps": {
+      "title": "Faster Payments: people first, banks later",
+      "lead": "A payment can reach a customer before the banks have settled with each other.",
+      "dateLabel": "May 2008",
+      "place": "United Kingdom",
+      "whatHappened": "The Faster Payments Service started in the United Kingdom in May 2008, for payments made through internet and telephone banking, among others. Customers can use it day and night. The banks settle differently: in 2024, the Bank of England described how they add up what they owe each other and settle the difference three times each working day.",
+      "whyItMatters": "Friends split the bill for dinner on a Saturday. The one who paid can have the money the same evening, although the banks settle only on Monday.",
+      "limits": "Money that arrives fast and banks that have settled are two different things. This description is from 2024. It does not promise how the system will work in future, or how long each single payment takes.",
+      "imageAlt": "Drawing: two account cards and a clock, with a separate bundle of slips between banks",
+      "keywords": "FPS, Bank of England, online banking, telephone banking, net settlement"
+    },
+    "upi": {
+      "title": "UPI: different apps, one payment language",
+      "lead": "People could send money between banks without using the same app.",
+      "dateLabel": "April to August 2016",
+      "place": "India",
+      "whatHappened": "The Unified Payments Interface (UPI) started as a trial in India in April 2016, and banks began to offer apps for it in August. The National Payments Corporation of India built it so that the apps of different banks understand each other. A short payment address can stand in for the account details, and people can also pay by scanning a QR code.",
+      "whyItMatters": "A customer and a market seller use two different apps. With a common language between them, the customer can pay the seller directly, and neither has to join the other’s service.",
+      "limits": "Apps that understand each other do not reach everyone. A participating bank account was needed at first. Later options for basic phones widened access without removing every obstacle. And the banks behind UPI settle with each other afterwards, not payment by payment.",
+      "imageAlt": "Drawing: two different phone screens joined by one shared network",
+      "keywords": "NPCI, Unified Payments Interface, QR code, app, virtual payment address, Reserve Bank of India"
+    },
+    "npp": {
+      "title": "NPP: paid and settled in the same moment",
+      "lead": "Australia built a new link between accounts and, with it, a new way for banks to settle.",
+      "dateLabel": "13 February 2018",
+      "place": "Australia",
+      "whatHappened": "The New Payments Platform (NPP) opened to the public on 13 February 2018, for customers of about 50 institutions. Australia’s central bank, the Reserve Bank of Australia, built a service beside it that settles every single payment between the institutions at once, day and night, in central bank money. With PayID, people can use a phone number or an email address in place of account details.",
+      "whyItMatters": "You pay an electrician on a Sunday evening. If the money arrives at once, the electrician can see it before buying material for the next job.",
+      "limits": "Customers got access step by step. Not every institution or account was connected on the first day. PayID shows the payer the account name first, which helps to avoid mistakes but does not rule out errors or fraud.",
+      "imageAlt": "Drawing: an account and a central bank joined by one continuous loop",
+      "keywords": "New Payments Platform, PayID, Osko, Reserve Bank of Australia, Fast Settlement Service"
+    },
+    "tips": {
+      "title": "TIPS: the work behind the payment",
+      "lead": "The European Central Bank opened a service that settles payments between banks in seconds.",
+      "dateLabel": "30 November 2018",
+      "place": "Euro area",
+      "whatHappened": "On 30 November 2018, the European Central Bank launched TARGET Instant Payment Settlement, or TIPS. It settles payments one by one in central bank money, in less than 10 seconds and at any hour. The first one went from a customer of a Spanish bank to a customer of a French bank.",
+      "whyItMatters": "Someone in one euro country pays a neighbour just across the border at night. If both banks take part, the machinery behind the payment works while their offices are closed.",
+      "limits": "TIPS is not an app for people, and it is not a new kind of money. Its launch did not connect every European bank at once. And a payment that is settled does not solve a dispute or bring back money sent by mistake.",
+      "imageAlt": "Drawing: two banks joined through one point in the middle where payments are settled",
+      "keywords": "ECB, European Central Bank, TARGET, euro, SEPA, instant transfer, Europe"
+    },
+    "pix": {
+      "title": "Pix: one shared way to pay",
+      "lead": "Brazil’s central bank created a system that joins banks and other payment institutions.",
+      "dateLabel": "16 November 2020",
+      "place": "Brazil",
+      "whatHappened": "Pix opened fully on 16 November 2020, after a limited start on 3 November. People and businesses could pay in seconds from their accounts at participating institutions, at weekends too. A Pix key, such as a phone number, or a QR code can replace the account details. When two different institutions are involved, a system run by the central bank normally settles each payment in real time.",
+      "whyItMatters": "You buy fruit at a street market. The seller can look at their own account to see that the money is there and does not have to trust a picture on your phone. You can pay without having a Pix key of your own.",
+      "limits": "Pix is not an account, not a cryptocurrency and not a promise that every transfer is free. Fees depend on the rules and on the use. People need a suitable account and a way to reach it. Money sent to the wrong person does not come back by itself.",
+      "imageAlt": "Drawing: an abstract square pattern between a shop counter and a phone; it is not a code that can be scanned",
+      "keywords": "Banco Central do Brasil, Pix key, SPI, QR code, transfer"
+    },
+    "paynow-promptpay": {
+      "title": "PayNow meets PromptPay: across a border",
+      "lead": "Two countries linked the payment systems they already had. No new currency was needed.",
+      "dateLabel": "29 April 2021",
+      "place": "Singapore and Thailand",
+      "whatHappened": "On 29 April 2021, the Monetary Authority of Singapore and the Bank of Thailand linked PayNow and PromptPay, the fast payment systems of the two countries. Customers of participating banks could send money across with only the recipient’s mobile number. The money was meant to arrive within minutes. Fees and the exchange rate were to be shown before the customer confirmed.",
+      "whyItMatters": "Someone works in Singapore and sends money to their mother in Thailand. A familiar banking app and a phone number can be simpler than a traditional transfer, which often took one or two working days.",
+      "limits": "It was one connection between two countries, for customers of participating banks. At the launch a customer could send up to 1,000 Singapore dollars or 25,000 baht a day. Within minutes is not the same as within seconds, and changing currency can cost money.",
+      "imageAlt": "Drawing: two separate payment networks joined by a single bridge",
+      "keywords": "MAS, Bank of Thailand, remittance, abroad, exchange rate, Asia, baht, Singapore dollar"
+    },
+    "fednow": {
+      "title": "FedNow: another way to move dollars",
+      "lead": "The Federal Reserve opened a service for banks and credit unions that want to take part.",
+      "dateLabel": "20 July 2023",
+      "place": "United States",
+      "whatHappened": "On 20 July 2023, the Federal Reserve, the central bank of the United States, started FedNow. The service lets banks and credit unions move money for their customers at any hour of any day. At the start, 35 of them were ready. The payment between two institutions is settled almost at the same moment. FedNow works beside older Federal Reserve services such as Fedwire and FedACH and did not replace them.",
+      "whyItMatters": "A small workshop is waiting for a customer to pay an invoice, and its own rent is due. If both accounts can use the service, the money can be there in time, even on a public holiday.",
+      "limits": "FedNow is infrastructure. There is no FedNow app, and it is not a digital dollar. Each institution decides what it offers, and some can begin by only receiving payments. The launch did not mean that every wage or invoice would arrive at once.",
+      "imageAlt": "Drawing: two bank buildings and a clock that is half day and half night",
+      "keywords": "Federal Reserve, Fed, credit union, Fedwire, FedACH, dollar"
+    }
+  }
+}

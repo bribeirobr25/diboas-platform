@@ -74,7 +74,7 @@ const FAMILIES: ReadonlyArray<{ family: RegExp; files: readonly string[] }> = [
   },
   // Every story timeline (docs #421) renders through one set of components.
   {
-    family: /^gold-history$/,
+    family: /^(gold|payment)-history$/,
     files: [
       'apps/web/src/components/Pages/StoryTimeline/StoryTimeline.tsx',
       'apps/web/src/components/Pages/StoryTimeline/TimelineStoryDialog.tsx',

@@ -1,0 +1,291 @@
+{
+  "reviewedAt": "2026-12-25",
+  "events": [
+    {
+      "id": "spei",
+      "period": "early",
+      "topic": "rail",
+      "record": "historical",
+      "year": 2004,
+      "approximate": false,
+      "terms": [
+        "centralBankMoney"
+      ],
+      "sources": [
+        {
+          "name": "Banco de México: Información sobre el SPEI",
+          "url": "https://www.banxico.org.mx/servicios/spei_-informacion-banco-mex.html"
+        },
+        {
+          "name": "Banco de México: Política y funciones respecto a las infraestructuras de los mercados financieros (2016)",
+          "url": "https://www.banxico.org.mx/sistemas-de-pago/d/%7B9ACA4DC8-2B96-8EB3-6FF3-F58DDFA3FE51%7D.pdf"
+        },
+        {
+          "name": "Bank for International Settlements: Fast payments, enhancing the speed and availability of retail payments (2016)",
+          "url": "https://www.bis.org/publications/fast-payments-enhancing-speed-and-availability-retail-payments_1.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/spei.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "f37f6ec024705e1fd6cdd2e8a339b608b82cf60bf7e224d8dda135dff91de30d"
+      },
+      "related": [
+        "npp"
+      ],
+      "tool": null
+    },
+    {
+      "id": "mpesa",
+      "period": "early",
+      "topic": "access",
+      "record": "historical",
+      "year": 2007,
+      "approximate": false,
+      "terms": [
+        "access"
+      ],
+      "sources": [
+        {
+          "name": "World Bank: Mobile Payments go Viral, M-PESA in Kenya (2010)",
+          "url": "https://documents1.worldbank.org/curated/en/638851468048259219/pdf/543380WP0M1PES1BOX0349405B01PUBLIC1.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/mpesa.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "1dedce130ed41a6f19ea5cc798bdc7f2a09c21efc31b448a2958a2d3103bec7e"
+      },
+      "related": [
+        "upi"
+      ],
+      "tool": null
+    },
+    {
+      "id": "fps",
+      "period": "early",
+      "topic": "rail",
+      "record": "historical",
+      "year": 2008,
+      "approximate": false,
+      "terms": [
+        "settlement"
+      ],
+      "sources": [
+        {
+          "name": "Bank of England: Payment Systems Oversight Report 2010",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/payments/payment%20systems%20oversight%20reports/2010"
+        },
+        {
+          "name": "Bank of England: The Bank of England’s approach to innovation in money and payments (2024)",
+          "url": "https://www.bankofengland.co.uk/paper/2024/dp/the-boes-approach-to-innovation-in-money-and-payments"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/fps.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "901b4edcb942fe10613ebfa9ea6e98a7d4306d670823845646d7d021dcb271b9"
+      },
+      "related": [
+        "npp",
+        "tips"
+      ],
+      "tool": null
+    },
+    {
+      "id": "upi",
+      "period": "connections",
+      "topic": "access",
+      "record": "historical",
+      "year": 2016,
+      "approximate": false,
+      "terms": [
+        "settlement"
+      ],
+      "sources": [
+        {
+          "name": "Reserve Bank of India: Cash Usage Indicator for India, note 1 on the start of UPI (2024)",
+          "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22933"
+        },
+        {
+          "name": "Reserve Bank of India: Payment System Report, December 2024",
+          "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?Id=23127"
+        },
+        {
+          "name": "Bank for International Settlements: Fast payments, design and adoption (2024)",
+          "url": "https://www.bis.org/publications/qr-202403/fast-payments-design-and-adoption"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/upi.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "418ebf6c3bf309b1300eb8fa2a1c99a95358244ecf3a8522f2333551fbba8c1e"
+      },
+      "related": [
+        "mpesa",
+        "pix"
+      ],
+      "tool": null
+    },
+    {
+      "id": "npp",
+      "period": "connections",
+      "topic": "rail",
+      "record": "historical",
+      "year": 2018,
+      "approximate": false,
+      "terms": [
+        "centralBankMoney"
+      ],
+      "sources": [
+        {
+          "name": "Reserve Bank of Australia: The New Payments Platform and Fast Settlement Service (2018)",
+          "url": "https://www.rba.gov.au/publications/bulletin/2018/sep/the-new-payments-platform-and-fast-settlement-service.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/npp.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "2409487e2091ca68025b2588bc0508f050baf3c7f8e2367f88a847678745e033"
+      },
+      "related": [
+        "fps"
+      ],
+      "tool": null
+    },
+    {
+      "id": "tips",
+      "period": "connections",
+      "topic": "rail",
+      "record": "historical",
+      "year": 2018,
+      "approximate": false,
+      "terms": [
+        "centralBankMoney"
+      ],
+      "sources": [
+        {
+          "name": "European Central Bank: ECB goes live with pan-European instant payments (2018)",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.pr181130.en.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/tips.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "d2ec862ce0bc9c04d9e8a9c0f0a515d720703ad21a5c76bea747a5eac6c97140"
+      },
+      "related": [
+        "fps"
+      ],
+      "tool": null
+    },
+    {
+      "id": "pix",
+      "period": "everyday",
+      "topic": "access",
+      "record": "historical",
+      "year": 2020,
+      "approximate": false,
+      "terms": [
+        "access"
+      ],
+      "sources": [
+        {
+          "name": "Banco Central do Brasil: Resolution BCB 1, the Pix rules (2020, later amended)",
+          "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_1.pdf"
+        },
+        {
+          "name": "Banco Central do Brasil: Relatório de Gestão do Pix (2023)",
+          "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2023.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/pix.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "6a8906c33c803cfb25135433eec3d1970c7990b53ebd9d28009126c7d22f3691"
+      },
+      "related": [
+        "upi"
+      ],
+      "article": "bitcoin-history",
+      "tool": null
+    },
+    {
+      "id": "paynow-promptpay",
+      "period": "everyday",
+      "topic": "cross",
+      "record": "historical",
+      "year": 2021,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Bank of Thailand and Monetary Authority of Singapore: Joint media release (2021)",
+          "url": "https://www.bot.or.th/en/news-and-media/news/news-20210429.html"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/paynow-promptpay.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "cb64c4d7f1f6152a4ade6099b84687d395265be0437db083db20d70040b22124"
+      },
+      "related": [
+        "tips"
+      ],
+      "article": "monetary-reforms",
+      "tool": null
+    },
+    {
+      "id": "fednow",
+      "period": "everyday",
+      "topic": "rail",
+      "record": "historical",
+      "year": 2023,
+      "approximate": false,
+      "terms": [
+        "settlement"
+      ],
+      "sources": [
+        {
+          "name": "Federal Reserve: The FedNow Service is now live (2023)",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20230720a.htm"
+        },
+        {
+          "name": "Federal Reserve: FedNow, additional questions and answers",
+          "url": "https://www.federalreserve.gov/paymentsystems/fednow-additional-questions-and-answers.htm"
+        },
+        {
+          "name": "Federal Reserve: FedNow, frequently asked questions",
+          "url": "https://www.federalreserve.gov/paymentsystems/fednow_faq.htm"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/payment-history/fednow.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "f55f78a9278117deab9bcc94989fc652cb2dc3e4b75b9dc7e715ba009f402c89"
+      },
+      "related": [
+        "fps"
+      ],
+      "tool": null
+    }
+  ]
+}
