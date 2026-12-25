@@ -32,7 +32,7 @@ function headersOf(input: Input, init?: RequestInit): Headers {
 }
 
 function isProtected(input: Input, init: RequestInit | undefined, target: ProtectedRequest) {
-  const url = new URL(input instanceof Request ? input.url : input, window.location.href);
+  const url = new URL(input instanceof Request ? input.url : input, window.location.origin);
   const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
   return (
     url.origin === window.location.origin &&
