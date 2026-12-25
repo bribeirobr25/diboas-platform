@@ -1,6 +1,6 @@
 /**
- * TOOL-NUMBERS-1 (register 5.820): every calculator reads and writes numbers the way the page's
- * language does. The five calculators run here with their real catalogues, engines and snapshot.
+ * TOOL-NUMBERS-1 (register 5.820): the calculators read and write numbers the way the page's language does. Five run
+ * here with their real catalogues, engines and snapshot; the source scan at the end covers all of them.
  *
  * @vitest-environment happy-dom
  */
@@ -29,6 +29,13 @@ let locale: SupportedLocale = 'en';
 vi.mock('@/components/Providers', () => ({ useLocale: () => ({ locale }) }));
 const measured = vi.hoisted(() => vi.fn());
 vi.mock('@/hooks/useCalculatorAnalytics', () => ({ useCalculatorAnalytics: measured }));
+
+// The headline counts up to its amount, unless the reader prefers less motion.
+vi.stubGlobal('matchMedia', (query: string) => ({
+  matches: query.includes('reduce'),
+  addEventListener: () => {},
+  removeEventListener: () => {},
+}));
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const TOOLS = {
@@ -69,9 +76,24 @@ async function show(tool: Tool, at: SupportedLocale) {
       fireEvent.change(fields()[index], { target: { value } }),
     leave: (index: number) => fireEvent.blur(fields()[index]),
     waiting: () => container.querySelectorAll('[class*="aiting"], [class*="gone"]').length,
-    text: () => (container.textContent ?? '').replace(/\u00a0|\u202f/g, ' '),
+    text: () => plain(container),
+    /** Text by element, so that a label does not run into the number after it. */
+    pieces: () =>
+      [...container.querySelectorAll('*')]
+        .map((e) =>
+          [...e.childNodes]
+            .filter((n) => n.nodeType === 3)
+            .map((n) => n.textContent)
+            .join('')
+        )
+        .join(' | ')
+        .replace(/\u00a0|\u202f/g, ' '),
+    /** What stands below the fields: the results of card fees, idle cash and time to target. */
+    results: () => container.querySelector('[class*="inputsRow"]')!.nextElementSibling!,
   };
 }
+
+const plain = (element: Element) => (element.textContent ?? '').replace(/\u00a0|\u202f/g, ' ');
 
 /** What the calculator says it has computed. While a field holds no usable number: nothing, or the last clear one. */
 const signature = () => {
@@ -121,6 +143,14 @@ describe.each(NAMES)('%s: the amount', (tool) => {
     page.type(0, '2.700');
     expect(screen.queryByRole('alert')).toBeNull();
     expect(page.waiting()).toBe(0);
+  });
+
+  it('should bring up a keyboard with a decimal sign, except for whole years', async () => {
+    const page = await show(tool, 'de');
+    const years = FIELDS.find(([name, , key]) => name === tool && key === 'years')?.[1];
+    page.fields().forEach((field, i) => {
+      expect(field.inputMode).toBe(i === years ? 'numeric' : 'decimal');
+    });
   });
 
   it('should name every field and point only at texts that exist', async () => {
@@ -180,6 +210,89 @@ describe('every field on its own', () => {
   });
 });
 
+/** Worked out by hand; none depends on this week's market data. */
+describe('the result below the fields', () => {
+  it('should follow every field of card fees', async () => {
+    const page = await show('card-fees', 'de');
+    const type = (...values: string[]) => values.forEach((value, i) => page.type(i, value));
+    type('100.000', '2,5', '50');
+    // 2.5% of 100,000 a month, of 50 a payment; a year of it less our own 0.48%.
+    for (const amount of ['2.500 €', '1,25 €', '24.240 €'])
+      expect(plain(page.results())).toContain(amount);
+    type('200.000', '2,5', '50');
+    for (const amount of ['5.000 €', '1,25 €', '48.480 €'])
+      expect(plain(page.results())).toContain(amount);
+    type('200.000', '1,5', '30');
+    for (const amount of ['3.000 €', '0,45 €', '24.480 €'])
+      expect(plain(page.results())).toContain(amount);
+  });
+
+  it('should follow every field of idle cash', async () => {
+    const page = await show('idle-cash', 'de');
+    // The bank's side: 10,000 at 10%, a year at a time.
+    const seen = [
+      ['10.000', '10', '1', '11.000 €'],
+      ['20.000', '10', '1', '22.000 €'],
+      ['20.000', '20', '1', '24.000 €'],
+      ['20.000', '20', '2', '28.800 €'],
+    ].map(([cash, rate, years, bank]) => {
+      [cash, rate, years].forEach((value, i) => page.type(i, value));
+      expect(plain(page.results())).toContain(bank);
+      return page.results().querySelector('[class*="heroBlock"]')?.textContent;
+    });
+    expect(new Set(seen).size).toBe(3);
+  });
+
+  it('should follow every field of time to target', async () => {
+    const page = await show('time-to-target', 'de');
+    // Few months, so no rate changes their number.
+    for (const [target, start, contribution, months] of [
+      ['1.200', '0', '200', 6],
+      ['1.600', '0', '200', 8],
+      ['1.600', '1.000', '200', 3],
+      ['1.600', '1.000', '300', 2],
+    ] as const) {
+      [target, start, contribution].forEach((value, i) => page.type(i, value));
+      expect(plain(page.results()).match(/\d+(?= Monate)/g)).toEqual(Array(4).fill(`${months}`));
+      expect(plain(page.results())).toContain(`${target} €`);
+    }
+  });
+
+  it.each(FIELDS.filter(([tool]) => !/history|currency/.test(tool)))(
+    '%s, field %i: should be hidden as a whole while unclear',
+    async (tool, i) => {
+      const page = await show(tool, 'pt-BR');
+      expect(page.results().className).not.toContain('aiting');
+      page.type(i, 'x');
+      expect(page.results().className).toContain('waiting');
+    }
+  );
+
+  it.each([
+    ['idle-cash', 0],
+    ['time-to-target', 2],
+  ] as const)('should hide the dollar value of an unclear amount in %s', async (tool, i) => {
+    const page = await show(tool, 'de');
+    const badge = () => page.container.querySelector('[class*="usdEquivalent"]')!;
+    expect(badge().closest('[class*="waiting"]')).toBeNull();
+    page.type(i, 'x');
+    expect(badge().closest('[class*="waiting"]')).not.toBeNull();
+  });
+
+  it.each([
+    ['ToolNumberField/ToolNumberField', 'waiting'],
+    ['CurrencyDepreciationCalculator/CurrencyDepreciationCalculator', 'outputWaiting'],
+    ['AssetHistoryCalculator/AssetHistoryCalculator', 'waiting'],
+  ])('should be hidden by the styles of %s', (file, name) => {
+    const css = readFileSync(
+      path.resolve(process.cwd(), `src/components/Sections/${file}.module.css`),
+      'utf8'
+    );
+    const rules = [...css.matchAll(new RegExp(`(?<![\\w-])\\.${name}\\s*\\{([^}]*)\\}`, 'g'))];
+    expect(rules.map((rule) => rule[1]).join()).toMatch(/visibility:\s*hidden/);
+  });
+});
+
 describe('percentages and years', () => {
   const PERCENT = [
     { tool: 'card-fees', index: 1, key: 'processorFeePct' },
@@ -206,7 +319,7 @@ describe('percentages and years', () => {
       page.leave(field.index);
       expect(page.fields()[field.index].value).toBe(typed);
     }
-    for (const typed of ['.', ',', '%']) {
+    for (const typed of ['.', ',', '%', '2,9x', '-1']) {
       page.type(field.index, typed);
       expect(signature()).toBeNull();
     }
@@ -235,6 +348,8 @@ describe('percentages and years', () => {
     expectNothingNew({ ...signature(), years: 12 });
     page.leave(index);
     expect(page.fields()[index].value).toBe('12');
+    page.type(index, '0');
+    expect(page.waiting()).toBeGreaterThan(0);
     page.type(index, '400');
     expect(page.fields()[index].value).toBe('40');
     expect(signature()).toMatchObject({ years: 40 });
@@ -260,15 +375,53 @@ describe('percentages and years', () => {
 });
 
 describe('results in the page language', () => {
-  it.each(NAMES)('should write no English decimals in German in %s', async (tool) => {
-    const page = await show(tool, 'de');
-    // A dot is followed by three digits in German, except in a date or a version.
-    expect(page.text().match(/\d+\.\d{1,2}(?!\d)\s?(%|Jahre|Monate)/g)).toBeNull();
+  /** A number written the way another language does it. */
+  const FOREIGN: Record<(typeof LOCALES)[number], RegExp> = {
+    en: /\d\.\d{3}(?!\d)|\d,\d{1,2}(?!\d)|\d ?€/g,
+    'pt-BR': /\d,\d{3}(?!\d)|\d\.\d{1,2}(?!\d)|R\$\d/g,
+    es: /\d,\d{3}(?!\d)|\d\.\d{1,2}(?!\d)|€ ?\d/g,
+    de: /\d,\d{3}(?!\d)|\d\.\d{1,2}(?!\d)|€ ?\d/g,
+  };
+  const DATES = /\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b\d{1,2}\. (?=\p{L})/gu;
+  const foreign = (text: string, at: (typeof LOCALES)[number]) =>
+    text.replace(DATES, '').match(FOREIGN[at]);
+
+  it.each(NAMES.flatMap((tool) => LOCALES.map((at) => [tool, at] as const)))(
+    'should write every number of %s as %s does',
+    async (tool, at) => {
+      const page = await show(tool, at);
+      expect(foreign(page.pieces(), at)).toBeNull();
+      page.type(0, at === 'en' ? '12,345.67' : '12.345,67');
+      if (tool === 'card-fees' || tool === 'idle-cash') page.type(1, '12.5');
+      expect(page.waiting()).toBe(0);
+      expect(foreign(page.pieces(), at)).toBeNull();
+    }
+  );
+
+  it('should write the bank rate so when the bank earns more', async () => {
+    const page = await show('idle-cash', 'pt-BR');
+    page.type(1, '18.5');
+    expect((page.text().match(/18,50%/g) ?? []).length).toBeGreaterThan(1);
+  });
+
+  it('should notice a number of another language', () => {
+    for (const [at, text] of [
+      ['de', '€1,234'],
+      ['de', '2.9%'],
+      ['es', '€2.90'],
+      ['pt-BR', 'R$1,234'],
+      ['pt-BR', '12.5%'],
+      ['en', '1.234 €'],
+      ['en', '2,9%'],
+    ] as const)
+      expect(foreign(text, at), text).not.toBeNull();
+    expect(foreign('1.234,50 € seit 1.12.2026', 'de')).toBeNull();
   });
 
   it('should write a gain or a loss with its sign', async () => {
     const page = await show('asset-history', 'de');
-    expect(page.text()).toMatch(/[+-]\d[\d.]*,\d%/);
+    // A whole number has no decimal: this week's data decides.
+    expect(page.text()).toMatch(/[+-]\d[\d.]*(,\d)?%/);
   });
 
   it.each(LOCALES)('should write years with one decimal in %s', async (at) => {
@@ -282,10 +435,13 @@ describe('the source of every calculator', () => {
   const SECTIONS = path.resolve(process.cwd(), 'src/components/Sections');
   const files = readdirSync(SECTIONS, { recursive: true, encoding: 'utf8' }).filter(
     (file) =>
-      /Calculator|ToolNumberField|ToolPanel/.test(file) && /(?<!stories|test)\.tsx$/.test(file)
+      /Calculator|ToolNumberField|ToolPanel|ToolExample|ResultMoment/.test(file) &&
+      /(?<!stories|test|\.d)\.tsx?$/.test(file)
   );
   const offences = (source: string) =>
-    stripComments(source).match(/type=["'{]+number|\.toFixed\((?!0\))|\.toLocaleString\(/g) ?? [];
+    stripComments(source).match(
+      /\btype(=["']|=\{[^}]*["']|: ["'])number["']|\.toFixed\((?!0\))|\.toPrecision\(|\.toLocaleString\(|Intl\.NumberFormat\((\)|["'])|\bformat(Number|Percent|Currency)\([^;]*?, ["']en/g
+    ) ?? [];
 
   it('should hold every calculator', () => {
     for (const tool of ['AssetHistory', 'CardFees', 'CompoundInterest', 'CurrencyDepreciation'])
@@ -307,7 +463,14 @@ describe('the source of every calculator', () => {
   it('should notice the old ways', () => {
     expect(offences('<input type="number" />')).toHaveLength(1);
     expect(offences("<input type={'number'} />")).toHaveLength(1);
+    expect(offences("<input type={isRate ? 'number' : 'text'} />")).toHaveLength(1);
+    expect(offences("const props = { type: 'number' };")).toHaveLength(1);
     expect(offences('rate.toFixed(2)')).toHaveLength(1);
+    expect(offences('rate.toPrecision(3)')).toHaveLength(1);
+    expect(offences('new Intl.NumberFormat().format(rate)')).toHaveLength(1);
+    expect(offences("new Intl.NumberFormat('en-US').format(rate)")).toHaveLength(1);
+    expect(offences("formatPercent(rate, 'en')")).toHaveLength(1);
+    expect(offences('formatPercent(rate, locale)')).toEqual([]);
     expect(offences('// rate.toFixed(2)\nloss.toFixed(0)')).toEqual([]);
   });
 });
