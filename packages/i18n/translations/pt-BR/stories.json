@@ -782,7 +782,7 @@
     "searchTitle": "O que é hiperinflação? Hungria, Zimbábue e Alemanha",
     "description": "O que acontece quando os preços disparam e o salário fica para trás? Três histórias reais: como as pessoas viveram e como tudo acabou. Sem previsões.",
     "category": "O dinheiro e o que ele pode comprar",
-    "format": "História · 8 min de leitura",
+    "format": "História · 6 min de leitura",
     "subtitle": "Alemanha, Hungria e Zimbábue: três momentos em que o dinheiro deixou de cumprir o seu papel, e o que as pessoas fizeram.",
     "sections": {
       "opening": {
@@ -884,7 +884,7 @@
     },
     "nextStep": {
       "title": "Continue explorando",
-      "body": "A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira."
+      "body": "Duas histórias vão mais longe: <germany>Quando a compra de amanhã sai mais cara</germany> e <reforms>Quando os países mudam o dinheiro</reforms>. A <inflation>calculadora de impacto da inflação</inflation> usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Ela também mostra um exemplo com uma taxa de crescimento presumida. Nada disso é previsão nem recomendação financeira."
     },
     "sources": {
       "definition": "FMI: hiperinflações e inflações altas modernas (2002)",

@@ -239,15 +239,20 @@ describe('links out of the stories', () => {
         (Object.entries(STORIES[id].links) as [string, string][]).flatMap(([tag, href]) => {
           const title = titleOf(href);
           if (!title) return [];
-          // A link may stand in any paragraph of its story, once.
-          const words = Object.entries(flat(locale))
-            .filter(([key]) => key.startsWith(`stories.${id}.`))
-            .flatMap(([, text]) => [...text.matchAll(new RegExp(`<${tag}>(.+?)</${tag}>`, 'g'))])
-            .map((m) => m[1]);
-          return [{ id, title, words }];
+          // A link may stand once in the text of its story, and once in its closing.
+          const wordsIn = (closing: boolean) =>
+            Object.entries(flat(locale))
+              .filter(([key]) => key.startsWith(`stories.${id}.`))
+              .filter(([key]) => key.includes('.nextStep.') === closing)
+              .flatMap(([, text]) => [...text.matchAll(new RegExp(`<${tag}>(.+?)</${tag}>`, 'g'))])
+              .map((m) => m[1]);
+          return [{ id, title, words: [wordsIn(false), wordsIn(true)] }];
         })
       );
-      for (const { id, title, words } of named) expect(words, id).toEqual([title]);
+      for (const { id, title, words } of named) {
+        expect(words.flat().length, id).toBeGreaterThan(0);
+        for (const place of words) expect([[], [title]], id).toContainEqual(place);
+      }
       expect(named).toHaveLength(17);
     }
   );

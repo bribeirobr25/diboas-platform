@@ -782,7 +782,7 @@
     "searchTitle": "Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland",
     "description": "Was passiert, wenn die Preise den Löhnen davonlaufen? Drei wahre Geschichten: wie die Menschen damit lebten und wie es endete. Ohne Prognosen.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Geschichte · 8 Min. Lesezeit",
+    "format": "Geschichte · 6 Min. Lesezeit",
     "subtitle": "Deutschland, Ungarn und Simbabwe: dreimal erfüllte Geld seine Aufgabe nicht mehr. Was taten die Menschen?",
     "sections": {
       "opening": {
@@ -884,7 +884,7 @@
     },
     "nextStep": {
       "title": "Weiter entdecken",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
+      "body": "Zwei Geschichten erzählen mehr: <germany>Wenn der Einkauf morgen mehr kostet</germany> und <reforms>Wenn Länder ihr Geld verändern</reforms>. Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
     },
     "sources": {
       "definition": "IWF: moderne Hyper- und Hochinflationen (2002)",

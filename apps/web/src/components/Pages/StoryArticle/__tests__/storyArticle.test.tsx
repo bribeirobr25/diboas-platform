@@ -1064,11 +1064,13 @@ describe('Learn story article', () => {
     ],
   ])('should lead from the three hyperinflations to what they name in %s', (l, ...names) => {
     show('hyperinflation-history', l);
-    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(names.map(href)).toEqual([
-      '/learn/germany-hyperinflation-1923',
-      '/learn/monetary-reforms',
-      '/tools/inflation-impact',
+    const hrefs = (name: string) =>
+      screen.getAllByRole('link', { name }).map((link) => link.getAttribute('href'));
+    // The two stories: where they are told of, and again at the end.
+    expect(names.map(hrefs)).toEqual([
+      ['/learn/germany-hyperinflation-1923', '/learn/germany-hyperinflation-1923'],
+      ['/learn/monetary-reforms', '/learn/monetary-reforms'],
+      ['/tools/inflation-impact'],
     ]);
   });
 

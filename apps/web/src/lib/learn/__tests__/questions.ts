@@ -345,6 +345,20 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:hyperinflation-history'],
   },
   {
+    en: 'printing money',
+    'pt-BR': 'imprimir dinheiro',
+    es: 'imprimir dinero',
+    de: 'Geldentwertung',
+    must: ['story:hyperinflation-history'],
+  },
+  {
+    en: 'Zimbabwe money',
+    'pt-BR': 'dinheiro do Zimbábue',
+    es: 'dinero de Zimbabue',
+    de: 'Geld in Simbabwe',
+    must: ['story:hyperinflation-history'],
+  },
+  {
     en: 'talks',
     'pt-BR': 'bate-papos',
     es: 'conversaciones',
