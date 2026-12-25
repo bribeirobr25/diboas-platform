@@ -1,14 +1,16 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
-import { PageI18nProvider } from '@/components/Providers';
+import { MarketDataContextProvider, PageI18nProvider } from '@/components/Providers';
 import { StructuredData } from '@/components/SEO/StructuredData';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { GoldHistoryPage } from '@/components/Pages/GoldHistory';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { generateGoldHistoryMetadata, GOLD_HISTORY_PATH } from '@/lib/gold-history/metadata';
+import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { SEOMetadataFactory } from '@/lib/seo';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { LocalePageProps } from '@/types/page';
 
@@ -28,11 +30,10 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
   if (!isValidLocale(localeParam)) notFound();
   const locale = localeParam as SupportedLocale;
-  const pageMessages = await loadPageNamespaces(locale, [
-    'gold-history',
-    'story-timeline',
-    'learn',
-    'landing-b2c',
+  const [pageMessages, panelMessages, snapshot] = await Promise.all([
+    loadPageNamespaces(locale, ['gold-history', 'story-timeline', 'learn', 'landing-b2c']),
+    loadPanelMessages(locale, 'currency-depreciation'),
+    marketDataService.get(),
   ]);
   const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(
     [
@@ -46,7 +47,7 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
     locale
   );
   return (
-    <PageI18nProvider pageMessages={pageMessages}>
+    <PageI18nProvider pageMessages={{ ...pageMessages, ...panelMessages }}>
       <StructuredData data={[breadcrumbs]} />
       <div className="main-page-wrapper">
         <SectionErrorBoundary
@@ -55,7 +56,10 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
           enableReporting
           context={{ page: 'learn/gold-history' }}
         >
-          <GoldHistoryPage />
+          {/* For the calculator of 1944 and 1971. */}
+          <MarketDataContextProvider initialSnapshot={toClientSnapshot(snapshot)}>
+            <GoldHistoryPage />
+          </MarketDataContextProvider>
         </SectionErrorBoundary>
         <MinimalFooter
           taglineKey="landing-b2c.footer.tagline"

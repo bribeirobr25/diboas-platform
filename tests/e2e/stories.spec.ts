@@ -38,11 +38,7 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     html: 35_500,
   },
   'growth-is-not-a-straight-line': {
-    links: [
-      '/learn/compound-interest',
-      '/learn/franklin-compound-interest',
-      '/tools/asset-history',
-    ],
+    links: ['/learn/compound-interest', '/learn/franklin-compound-interest'],
     details: true,
     html: 31_000,
   },

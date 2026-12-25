@@ -380,12 +380,14 @@ describe('Learn story article', () => {
     }
   });
 
-  it('should open the talk, the Franklin story and the history tool; Franklin leads back here', () => {
+  it('should open the talk and the Franklin story, which leads back here', () => {
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
     show('growth-is-not-a-straight-line', 'en');
     expect(href('How money can grow')).toBe('/learn/compound-interest');
     expect(href('A gift designed to outlive its giver')).toBe('/learn/franklin-compound-interest');
-    expect(href('asset history calculator')).toBe('/tools/asset-history');
+    // The calculator opens below the sentence that names it, not from a link inside it.
+    expect(document.body.textContent).toContain('In the asset history calculator you can compare');
+    expect(screen.queryByRole('link', { name: 'asset history calculator' })).toBeNull();
     cleanup();
     show('franklin-compound-interest', 'en');
     expect(href('Growth is not a straight line')).toBe('/learn/growth-is-not-a-straight-line');

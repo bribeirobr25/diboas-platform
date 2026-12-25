@@ -543,6 +543,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* A calculator opens inside: after a turned phone the browser may hold on to a line below it, and move the button. */
+  overflow-anchor: none;
   padding: var(--spacing-lg);
 }
 

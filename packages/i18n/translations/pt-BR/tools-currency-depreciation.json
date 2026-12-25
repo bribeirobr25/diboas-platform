@@ -38,11 +38,10 @@
     "retrospectiveNowNote": "1 USD = {rate} {currency}",
     "retrospectiveLossLabel": "Mudança no poder de compra em USD",
     "retrospectiveLossNote": "{currency} enfraqueceu {cagr}% ao ano frente ao USD em {years, plural, one {# ano} other {# anos}}",
-    "depSourceForward": "Depreciação projetada: CAGR ajustado ao horizonte com base na janela de {years, plural, one {# ano} other {# anos}} da série de câmbio.",
+    "depSourceForward": "A variação anual é uma hipótese baseada em anos passados. Ela pode ser diferente.",
     "depSourceRetrospective": "Retrospectivo: baseado nos pontos âncora do par {currency}/USD entre {startMonth} e {asOfMonth}.",
     "depSourcePeg": "{currency} é atrelada ao dólar dos EUA por política do banco central. A variação cambial é 0 por desenho.",
-    "uncertaintyMedium": "Esta moeda teve volatilidade moderada na janela. O CAGR pontual reflete o comportamento médio; o movimento acumulado foi desigual ano a ano.",
-    "uncertaintyLow": "Esta moeda passou por períodos de volatilidade estrutural ou mudança de regime. Um único CAGR alisa materialmente sub-períodos muito diferentes. Use o resultado como referência direcional, não como previsão."
+    "uncertaintyMedium": "Esta moeda teve volatilidade moderada na janela. O CAGR pontual reflete o comportamento médio; o movimento acumulado foi desigual ano a ano."
   },
   "resultMoment": {
     "eyebrow": "O que seu dinheiro realmente rende",
@@ -62,5 +61,17 @@
     "label": "Quer saber mais?",
     "href": "/learn/compound-interest",
     "linkText": "Leia: Como o dinheiro pode crescer"
+  },
+  "contextual": {
+    "heading": "{count, plural, =2 {Dois} other {Três}} exemplos com o mesmo valor inicial",
+    "measure": "Cada valor é o equivalente em dólares, escrito em {currency} pela cotação de hoje. Assim dá para comparar.",
+    "differs": "{count, plural, =2 {A ferramenta completa não converte assim o exemplo do dólar. Por isso, esse número é diferente lá.} other {A ferramenta completa não converte assim os exemplos do banco e do dólar. Por isso, esses números são diferentes lá.}}",
+    "cashNote": "{move, select, up {Valor em dólares se o dólar ficar {rate} mais caro em {currency} a cada ano. O câmbio pode ir nos dois sentidos.} down {Valor em dólares se o dólar ficar {rate} mais barato em {currency} a cada ano. O câmbio pode ir nos dois sentidos.} other {Valor em dólares se o câmbio ficar igual.}}",
+    "bankLabel": "Referência bancária estimada",
+    "bankNote": "taxa bancária local de {rate}",
+    "dollarLabel": "Cenário ilustrativo de rendimento em USD",
+    "dollarNote": "Taxa suposta: {rate} ao ano em dólares, com base no retorno total de longo prazo do S&P 500 (1928–2024). Não é uma previsão; o valor pode cair, inclusive abaixo do que foi aplicado.",
+    "usd": "O dólar americano é muito usado internacionalmente. O câmbio pode mudar nos dois sentidos. Escolha outra moeda para ver os exemplos.",
+    "empty": "Digite um valor para ver os exemplos."
   }
 }

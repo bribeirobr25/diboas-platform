@@ -38,11 +38,10 @@
     "retrospectiveNowNote": "1 USD = {rate} {currency}",
     "retrospectiveLossLabel": "USD-purchasing-power change",
     "retrospectiveLossNote": "{currency} weakened {cagr}% / year against USD over {years, plural, one {# year} other {# years}}",
-    "depSourceForward": "Forward depreciation: horizon-matched CAGR derived from the {years}-year trailing FX window.",
+    "depSourceForward": "The yearly change is an assumption based on past years. It can turn out differently.",
     "depSourceRetrospective": "Retrospective: based on the actual {currency}/USD anchor pair {startMonth} → {asOfMonth}.",
     "depSourcePeg": "{currency} is pegged to the US dollar by central-bank policy. FX change is 0 by design.",
-    "uncertaintyMedium": "This currency had moderate volatility over the window. Point CAGR reflects average behavior; cumulative movement was uneven year-to-year.",
-    "uncertaintyLow": "This currency went through periods of structural volatility or regime change. A single CAGR materially smooths over very different sub-periods. Use the result as a directional reference, not a forecast."
+    "uncertaintyMedium": "This currency had moderate volatility over the window. Point CAGR reflects average behavior; cumulative movement was uneven year-to-year."
   },
   "resultMoment": {
     "eyebrow": "What your money really earns",
@@ -62,5 +61,17 @@
     "label": "Want to learn more?",
     "href": "/learn/compound-interest",
     "linkText": "Read: How money can grow"
+  },
+  "contextual": {
+    "heading": "{count, plural, =2 {Two} other {Three}} examples with the same starting amount",
+    "measure": "Every amount is its value in US dollars, written in {currency} at today’s exchange rate. That way they can be compared.",
+    "differs": "{count, plural, =2 {The complete tool does not convert the dollar example this way, so that figure differs there.} other {The complete tool does not convert the bank and dollar examples this way, so those figures differ there.}}",
+    "cashNote": "{move, select, up {Value in US dollars if one US dollar costs {rate} more in {currency} every year. The exchange rate can go in either direction.} down {Value in US dollars if one US dollar costs {rate} less in {currency} every year. The exchange rate can go in either direction.} other {Value in US dollars if the exchange rate stays the same.}}",
+    "bankLabel": "Estimated bank-rate reference",
+    "bankNote": "{rate} local bank rate",
+    "dollarLabel": "Illustrative USD-return scenario",
+    "dollarNote": "Assumed rate: {rate} a year in US dollars, based on the long-run total return of the S&P 500 (1928–2024). Not a forecast; the value can fall, including below what was put in.",
+    "usd": "The US dollar is widely used internationally. Exchange rates can change in either direction. Choose another currency to see the examples.",
+    "empty": "Enter an amount to see the examples."
   }
 }
