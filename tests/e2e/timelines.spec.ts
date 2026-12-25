@@ -195,6 +195,30 @@ test('should lead back to the same line of an open Gold story', async ({ page })
   await expect(story.getByRole('heading', { level: 2 }).first()).toBeInViewport();
 });
 
+test('should open a story at its beginning when a link leads to it again, and Back at the line left', async ({
+  page,
+}) => {
+  await page.goto('/en/learn/monetary-reforms');
+  const toGold = page.locator('a[href$="/learn/gold-history#story-gold-window-1971"]').first();
+  const story = page.locator('[role="dialog"][aria-modal="true"]');
+  const link = story.getByRole('link', { name: 'When countries change their money' });
+  const top = () => link.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  await toGold.click();
+  await expect(story).toBeVisible();
+  await link.scrollIntoViewIfNeeded();
+  const line = await top();
+  await link.click();
+  await expect(page).toHaveURL(/\/en\/learn\/monetary-reforms$/);
+  await page.goBack();
+  await expect(story).toBeVisible();
+  await expect.poll(async () => Math.abs((await top()) - line)).toBeLessThanOrEqual(2);
+  await page.goForward();
+  await expect(page).toHaveURL(/\/en\/learn\/monetary-reforms$/);
+  await toGold.click();
+  await expect(story.getByRole('heading', { level: 2 }).first()).toBeInViewport();
+  await expect(link).not.toBeInViewport();
+});
+
 test('should show the whole search hint of the Gold archive on the narrowest phone', async ({
   page,
 }) => {
