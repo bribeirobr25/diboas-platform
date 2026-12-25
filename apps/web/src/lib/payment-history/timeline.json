@@ -8,7 +8,7 @@
       "record": "historical",
       "year": 2004,
       "approximate": false,
-      "terms": ["centralBankMoney"],
+      "terms": ["settlement"],
       "sources": [
         {
           "name": "Banco de México: Información sobre el SPEI",
@@ -120,7 +120,7 @@
       "record": "historical",
       "year": 2018,
       "approximate": false,
-      "terms": ["centralBankMoney"],
+      "terms": ["settlement", "centralBankMoney"],
       "sources": [
         {
           "name": "Reserve Bank of Australia: The New Payments Platform and Fast Settlement Service (2018)",
@@ -143,7 +143,7 @@
       "record": "historical",
       "year": 2018,
       "approximate": false,
-      "terms": ["centralBankMoney"],
+      "terms": ["settlement", "centralBankMoney"],
       "sources": [
         {
           "name": "European Central Bank: ECB goes live with pan-European instant payments (2018)",
@@ -166,7 +166,7 @@
       "record": "historical",
       "year": 2020,
       "approximate": false,
-      "terms": ["access"],
+      "terms": ["settlement", "access"],
       "sources": [
         {
           "name": "Banco Central do Brasil: Resolution BCB 1, the Pix rules (2020, later amended)",

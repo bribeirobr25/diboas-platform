@@ -24,7 +24,7 @@
   "glossary": {
     "settlement": "Eine Zahlung hat mehr als einen Teil. Der Auftrag wird gesendet, der Empfänger kann das Geld nutzen, und die Institute gleichen aus, was sie einander schulden: Das ist die Verrechnung. In manchen Systemen geschieht alles fast gleichzeitig. In anderen ist das Geld zuerst beim Empfänger, und die Institute verrechnen später.",
     "centralBankMoney": "Zentralbankgeld ist hier das Guthaben, das Banken auf eigenen Konten bei der Zentralbank haben. Damit bezahlen sie einander.",
-    "access": "Schnell heißt nicht offen für alle. Ohne Handy oder Konto braucht man vielleicht Bargeld, eine Annahmestelle oder einen anderen Weg. Und ein Bildschirmfoto ist nicht dasselbe wie das Geld auf dem Konto des Empfängers."
+    "access": "Schnell heißt nicht offen für alle. Ohne Handy oder Konto braucht man vielleicht Bargeld, einen Laden, der Bargeld annimmt und auszahlt, oder einen anderen Weg. Und ein Bildschirmfoto ist nicht dasselbe wie das Geld auf dem Konto des Empfängers."
   },
   "stories": {
     "spei": {
@@ -34,7 +34,7 @@
       "place": "Mexiko",
       "whatHappened": "Am 13. August 2004 nahm die Banco de México SPEI in Betrieb, ein System für elektronische Überweisungen in mexikanischen Pesos. Es verarbeitet Zahlungen fast in Echtzeit und verrechnet sie über Konten, die die Teilnehmer bei der Zentralbank haben. Anfangs waren nur Banken dabei. Andere beaufsichtigte Finanzinstitute kamen ab August 2006 hinzu.",
       "whyItMatters": "Stell dir vor, du bezahlst eine Werkstatt, die ihr Konto bei einer anderen Bank hat. Wenn das Geld schneller von Bank zu Bank kommt, wartest du vielleicht kürzer, bis du dein Auto zurückbekommst.",
-      "limits": "SPEI war nicht das erste schnelle System: Japan hatte schon seit 1973 eines, das zu den Geschäftszeiten der Banken lief, und Südkorea startete seines 2001. Es lief auch nicht von Anfang an Tag und Nacht. Einige kleinere Zahlungen gingen ab November 2015 rund um die Uhr, und die Banco de México plante, das ab November 2016 auszuweiten.",
+      "limits": "SPEI war nicht das erste schnelle System: Japan hatte schon seit 1973 eines, das zu den Geschäftszeiten der Banken lief, und Südkorea startete seines 2001. Es lief auch nicht von Anfang an Tag und Nacht. Einige kleinere Zahlungen gingen ab November 2015 rund um die Uhr, und die Banco de México plante, das ab November 2016 auszuweiten. Heute gibt sie an, dass SPEI Tag und Nacht läuft.",
       "imageAlt": "Zeichnung: zwei Bankgebäude, verbunden durch eine Linie mit einer Uhr in der Mitte",
       "keywords": "Banxico, Banco de México, Überweisung, Pesos, Zengin, Japan, Südkorea"
     },
@@ -45,7 +45,7 @@
       "place": "Kenia",
       "whatHappened": "Der Mobilfunkanbieter Safaricom startete M-PESA im März 2007 in Kenia. Wer angemeldet war, konnte in Läden vor Ort Bargeld gegen elektronisches Guthaben tauschen und dann Geld per Handy verschicken. Wer es bekam, konnte sich in einem solchen Laden Bargeld auszahlen lassen oder es, wenn angemeldet, weiterschicken. Eine Bankfiliale brauchte man dafür nicht.",
       "whyItMatters": "Jemand arbeitet in der Stadt und unterstützt die Familie, die weit weg in einem Dorf lebt. Ein einfaches Handy und ein Laden in der Nähe können eine lange Reise ersparen, nur um Bargeld zu bringen.",
-      "limits": "Das ist mobiles Geld und kein System, in dem Banken Zahlungen untereinander verrechnen. Der Laden braucht Bargeld und elektronisches Guthaben, um Kunden bedienen zu können. Zur Anmeldung brauchte man einen Ausweis, und das Senden und Auszahlen kostete eine Gebühr.",
+      "limits": "Das ist mobiles Geld und kein System, in dem Banken Zahlungen untereinander verrechnen. Der Laden braucht Bargeld und elektronisches Guthaben, um Kunden bedienen zu können. Zur Anmeldung brauchte man einen Ausweis, und angemeldete Kunden zahlten eine Gebühr, wenn sie Geld sendeten oder sich auszahlen ließen.",
       "imageAlt": "Zeichnung: ein einfaches Handy neben einem kleinen Laden und Geldscheinen",
       "keywords": "Safaricom, Vodafone, mobiles Geld, Agent, Bargeld, Afrika, SMS"
     },
@@ -54,10 +54,10 @@
       "lead": "Eine Zahlung kann beim Kunden ankommen, bevor die Banken sie untereinander verrechnet haben.",
       "dateLabel": "Mai 2008",
       "place": "Vereinigtes Königreich",
-      "whatHappened": "Der Faster Payments Service startete im Mai 2008 im Vereinigten Königreich, unter anderem für Zahlungen per Online- und Telefonbanking. Kunden können ihn Tag und Nacht nutzen. Bei den Banken ist es anders: 2024 beschrieb die Bank of England, dass sie zusammenzählen, was sie einander schulden, und die Differenz dreimal je Arbeitstag ausgleichen.",
+      "whatHappened": "Der Faster Payments Service startete im Mai 2008 im Vereinigten Königreich, unter anderem für Zahlungen per Online- und Telefonbanking. Kunden können ihn Tag und Nacht nutzen. Bei den Banken ist es anders: 2024 beschrieb die Bank of England, wie die Banken zusammenzählen, was sie einander schulden, und die Differenz dreimal je Arbeitstag ausgleichen.",
       "whyItMatters": "Freunde teilen sich am Samstag die Rechnung im Restaurant. Wer bezahlt hat, kann das Geld noch am selben Abend haben, obwohl die Banken die Zahlungen erst am Montag verrechnen.",
       "limits": "Dass Geld schnell ankommt und dass die Banken es schon verrechnet haben, sind zwei verschiedene Dinge. Diese Beschreibung stammt von 2024. Sie verspricht nicht, wie das System künftig arbeitet oder wie lange eine einzelne Zahlung dauert.",
-      "imageAlt": "Zeichnung: zwei Kontokarten und eine Uhr, dazu ein eigener Stapel Zettel zwischen Banken",
+      "imageAlt": "Zeichnung: zwei Kontokarten, verbunden durch eine Uhr, darunter ein eigener Stapel Zettel",
       "keywords": "FPS, Bank of England, Onlinebanking, Telefonbanking, Verrechnung"
     },
     "upi": {
@@ -76,7 +76,7 @@
       "lead": "Australien baute eine neue Verbindung zwischen Konten und dazu einen neuen Weg, auf dem Banken Zahlungen verrechnen.",
       "dateLabel": "13. Februar 2018",
       "place": "Australien",
-      "whatHappened": "Die New Payments Platform (NPP) öffnete am 13. Februar 2018 für alle, die Kunden bei einem von rund 50 Instituten waren. Die australische Zentralbank, die Reserve Bank of Australia, baute daneben einen Dienst, der jede einzelne Zahlung zwischen den Instituten sofort verrechnet, Tag und Nacht, in Zentralbankgeld. Mit PayID kann man eine Telefonnummer oder eine E-Mail-Adresse statt der Kontodaten verwenden.",
+      "whatHappened": "Die New Payments Platform (NPP) startete am 13. Februar 2018 öffentlich, für Kunden von rund 50 Instituten. Die australische Zentralbank, die Reserve Bank of Australia, baute daneben einen Dienst, der in der Regel jede Zahlung zwischen zwei Instituten sofort verrechnet, Tag und Nacht, in Zentralbankgeld. Mit PayID kann man eine Telefonnummer oder eine E-Mail-Adresse statt der Kontodaten verwenden.",
       "whyItMatters": "Du bezahlst am Sonntagabend eine Elektrikerin. Kommt das Geld sofort an, kann sie es sehen, bevor sie Material für den nächsten Auftrag kauft.",
       "limits": "Der Zugang kam Schritt für Schritt. Am ersten Tag waren nicht alle Institute und Konten angeschlossen. PayID zeigt vorher den Namen des Kontoinhabers. Das hilft gegen Verwechslungen, schließt Fehler und Betrug aber nicht aus.",
       "imageAlt": "Zeichnung: ein Konto und eine Zentralbank, verbunden durch eine durchgehende Schleife",
@@ -95,13 +95,13 @@
     },
     "pix": {
       "title": "Pix: ein gemeinsamer Weg zu bezahlen",
-      "lead": "Brasiliens Zentralbank schuf ein System, das Banken und andere Zahlungsinstitute verbindet.",
+      "lead": "Brasiliens Zentralbank schuf ein System, das Banken und Zahlungsinstitute verbindet.",
       "dateLabel": "16. November 2020",
       "place": "Brasilien",
       "whatHappened": "Pix startete am 16. November 2020 in vollem Umfang, nach einem begrenzten Beginn am 3. November. Menschen und Unternehmen konnten von ihren Konten bei teilnehmenden Instituten in Sekunden bezahlen, auch am Wochenende. Ein Pix-Schlüssel, etwa die Handynummer, oder ein QR-Code kann die Kontodaten ersetzen. Sind zwei verschiedene Institute beteiligt, verrechnet in der Regel ein System der Zentralbank die einzelne Zahlung in Echtzeit.",
       "whyItMatters": "Du kaufst Obst auf dem Wochenmarkt. Der Verkäufer kann auf seinem eigenen Konto nachsehen, ob das Geld da ist, und muss keinem Bild auf deinem Handy vertrauen. Bezahlen kannst du auch ohne eigenen Pix-Schlüssel.",
       "limits": "Pix ist kein Konto, keine Kryptowährung und kein Versprechen, dass jede Überweisung kostenlos ist. Gebühren hängen von den Regeln und von der Nutzung ab. Man braucht ein passendes Konto und einen Weg, es zu nutzen. Geld, das an die falsche Person ging, kommt nicht von selbst zurück.",
-      "imageAlt": "Zeichnung: ein abstraktes Muster aus Quadraten zwischen Ladentheke und Handy; es ist kein Code, den man scannen kann",
+      "imageAlt": "Zeichnung: ein abstraktes Muster aus Quadraten zwischen Marktstand und Handy; es ist kein Code, den man scannen kann",
       "keywords": "Banco Central do Brasil, Pix-Schlüssel, SPI, QR-Code, Überweisung"
     },
     "paynow-promptpay": {
@@ -122,7 +122,7 @@
       "place": "Vereinigte Staaten",
       "whatHappened": "Am 20. Juli 2023 startete die Federal Reserve, die Zentralbank der USA, FedNow. Mit dem Dienst können Banken und Kreditgenossenschaften für ihre Kunden zu jeder Zeit und an jedem Tag Geld bewegen. Zum Start waren 35 von ihnen bereit. Die Zahlung zwischen zwei Instituten wird fast im selben Moment verrechnet. FedNow arbeitet neben älteren Diensten der Federal Reserve wie Fedwire und FedACH und hat sie nicht ersetzt.",
       "whyItMatters": "Eine kleine Werkstatt wartet darauf, dass ein Kunde seine Rechnung bezahlt, und die eigene Miete wird fällig. Wenn beide Konten den Dienst nutzen können, kann das Geld rechtzeitig da sein, auch an einem Feiertag.",
-      "limits": "FedNow ist Technik im Hintergrund. Es gibt keine FedNow-App, und es ist kein digitaler Dollar. Jedes Institut entscheidet, was es anbietet, und wer mitmacht, kann zunächst auch nur Zahlungen empfangen. Der Start hieß nicht, dass nun jedes Gehalt oder jede Rechnung sofort ankommt.",
+      "limits": "FedNow ist Technik im Hintergrund. Es gibt keine FedNow-App, und es ist kein digitaler Dollar. Jedes Institut entscheidet, was es anbietet, und wer mitmacht, kann zunächst auch nur Zahlungen empfangen. Der Start hieß nicht, dass nun jedes Gehalt oder jede bezahlte Rechnung sofort ankommt.",
       "imageAlt": "Zeichnung: zwei Bankgebäude und eine Uhr, die halb Tag und halb Nacht zeigt",
       "keywords": "Federal Reserve, Fed, Kreditgenossenschaft, Fedwire, FedACH, Dollar"
     }

@@ -202,7 +202,7 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
   'learn-payment-history': [
     'How money began to arrive in seconds',
     'Como o dinheiro passou a chegar em segundos',
-    'Cómo empezó el dinero a llegar en segundos',
+    'Cómo el dinero empezó a llegar en segundos',
     'Wie Geld lernte, in Sekunden anzukommen',
   ],
   'learn-monetary-reforms': [
