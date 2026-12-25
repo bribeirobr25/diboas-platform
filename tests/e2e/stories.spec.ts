@@ -69,7 +69,7 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
   stablecoins: {
     links: ['/learn/monetary-reforms', '/learn/payment-history', '/learn/dollar-role-scenarios'],
     details: false,
-    html: 36_700,
+    html: 30_700,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */

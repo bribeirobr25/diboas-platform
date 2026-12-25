@@ -8,10 +8,12 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
+import { ROUTES } from '@/config/routes';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { getLessonBySlug } from '@/lib/learn/registry';
 import { VALUE_BARS } from '@/components/Pages/StoryArticle/figures/ValueBars';
+import { STORY_CARDS } from '../cards';
 import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
 import type { StoryBlock } from '../types';
@@ -204,6 +206,30 @@ describe('links out of the stories', () => {
       const { title } = JSON.parse(read('gold-history')).stories['gold-window-1971'];
       // The stories of the currency reforms and of the dollar.
       expect(names).toEqual([title, title]);
+    }
+  );
+
+  it.each(SUPPORTED_LOCALES)(
+    'should call every other Learn page by its own title in %s',
+    (locale) => {
+      const learn = JSON.parse(readFileSync(path.join(TRANSLATIONS, locale, 'learn.json'), 'utf8'));
+      const titleOf = (href: string): string | undefined => {
+        const slug = href.replace('/learn/', '');
+        if (href === ROUTES.LEARN_GOLD_HISTORY) return learn.goldHistory.title;
+        if (href === ROUTES.LEARN_PAYMENT_HISTORY) return learn.paymentHistory.title;
+        const story = STORY_CARDS.find((card) => card.href === href);
+        return story ? learn.stories[story.id].title : learn.arc[slug]?.title;
+      };
+      const named = ids.flatMap((id) =>
+        (Object.entries(STORIES[id].links) as [string, string][]).flatMap(([tag, href]) => {
+          const title = titleOf(href);
+          if (!title) return [];
+          const body = flat(locale)[`stories.${id}.nextStep.body`];
+          return [[id, title, body.match(new RegExp(`<${tag}>(.+?)</${tag}>`))?.[1]]];
+        })
+      );
+      for (const [id, title, words] of named) expect(words, id).toBe(title);
+      expect(named).toHaveLength(11);
     }
   );
 
