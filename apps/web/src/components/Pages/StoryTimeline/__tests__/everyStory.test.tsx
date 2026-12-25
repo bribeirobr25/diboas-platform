@@ -1,0 +1,139 @@
+// @vitest-environment happy-dom
+/**
+ * Every story of every timeline in every language: no missing or malformed message (the provider throws on any), an
+ * honest label for drawings and real pictures, its sources and its way to a Learn article.
+ */
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import type { ComponentType, PropsWithChildren } from 'react';
+import { IntlProvider } from 'react-intl';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { goldTimeline } from '@/lib/gold-history/data';
+import { paymentTimeline } from '@/lib/payment-history/data';
+
+vi.mock('@/components/UI/LocaleLink', () => ({
+  LocaleLink: ({ href, children }: PropsWithChildren<{ href: string }>) => (
+    <a href={href}>{children}</a>
+  ),
+}));
+
+import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
+import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
+
+const TIMELINES = [
+  { namespace: 'gold-history', timeline: goldTimeline, Page: GoldHistoryPage },
+  { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage },
+];
+/** By hand: the address and the title a reader must be given. */
+const ARTICLES = {
+  'monetary-reforms': {
+    href: '/learn/monetary-reforms',
+    title: 'learn.stories.monetary-reforms.title',
+  },
+  'bitcoin-history': { href: '/learn/bitcoin-history', title: 'learn.bitcoinHistory.title' },
+};
+const WEB = path.resolve(__dirname, '../../../../..');
+const messages = (namespace: string, locale: string) =>
+  Object.assign(
+    {},
+    ...[namespace, 'story-timeline', 'learn'].map((ns) =>
+      flattenMessages(
+        JSON.parse(
+          readFileSync(
+            path.join(WEB, `../../packages/i18n/translations/${locale}/${ns}.json`),
+            'utf8'
+          )
+        ),
+        ns
+      )
+    )
+  ) as Record<string, string>;
+const open = (namespace: string, hash: string) =>
+  history.replaceState(null, '', `/en/learn/${namespace}${hash}`);
+const renderPage = (Page: ComponentType, namespace: string, locale: string) =>
+  render(
+    <IntlProvider
+      locale={locale}
+      messages={messages(namespace, locale)}
+      onError={(err) => {
+        throw err;
+      }}
+    >
+      <Page />
+    </IntlProvider>
+  );
+
+beforeEach(() => {
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
+  Element.prototype.scrollIntoView = vi.fn();
+  Element.prototype.scrollTo = vi.fn() as never;
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+it('should know every timeline there is', () => {
+  const lib = path.join(WEB, 'src/lib');
+  expect(
+    readdirSync(lib)
+      .filter((d) => existsSync(path.join(lib, d, 'timeline.json')))
+      .sort()
+  ).toEqual(TIMELINES.map((t) => t.namespace));
+});
+
+describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page }) => {
+  it.each(SUPPORTED_LOCALES)(
+    `should render every story of ${namespace} and its ways on without a broken message in %s`,
+    async (locale) => {
+      const m = messages(namespace, locale);
+      for (const e of timeline.events) {
+        open(namespace, `#story-${e.id}`);
+        renderPage(Page, namespace, locale);
+        const dialog = await screen.findByRole('dialog');
+        const text = dialog.textContent ?? '';
+        for (const field of ['title', 'lead', 'whatHappened', 'whyItMatters', 'limits'])
+          expect(text, `${e.id}.${field}`).toContain(m[`${namespace}.stories.${e.id}.${field}`]);
+        for (const term of e.terms) expect(text).toContain(m[`${namespace}.glossary.${term}`]);
+        for (const s of e.sources) expect(text).toContain(s.name);
+        // A drawing says it is not historical; a real picture never does, and shows its caption and credit.
+        const drawn = m['story-timeline.ui.illustration'];
+        if (e.image.kind === 'drawing') expect(text).toContain(drawn);
+        else {
+          expect(text).not.toContain(drawn);
+          expect(text).toContain(m[`${namespace}.stories.${e.id}.caption`]);
+          expect(text).toContain(e.image.credit);
+          expect(text).toContain(e.image.license);
+        }
+        expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
+          m[`${namespace}.stories.${e.id}.imageAlt`]
+        );
+        const article = e.article ? ARTICLES[e.article] : null;
+        const ways = within(dialog)
+          .getAllByRole('link')
+          .map((a) => [a.getAttribute('href'), a.textContent]);
+        if (article) expect(ways).toContainEqual([article.href, m[article.title]]);
+        else
+          for (const { href } of Object.values(ARTICLES))
+            expect(JSON.stringify(ways)).not.toContain(href);
+        // Behind the dialog the timeline says when, where, how sure and what, and the note on advice stands below it.
+        const shown = document.getElementById('timeline-current')?.textContent ?? '';
+        for (const field of ['dateLabel', 'place', 'title', 'lead'])
+          expect(shown, `${e.id}.${field}`).toContain(m[`${namespace}.stories.${e.id}.${field}`]);
+        expect(shown).toContain(
+          m[e.record === 'report' ? 'story-timeline.ui.report' : 'story-timeline.ui.historical']
+        );
+        expect(shown.includes(m['story-timeline.ui.approximate'])).toBe(e.approximate === true);
+        expect(document.body.textContent).toContain(m['story-timeline.ui.disclaimer']);
+        // The stage behind the dialog carries the same label or caption.
+        expect(document.querySelector('#timeline-caption')?.textContent).toBe(
+          e.image.kind === 'drawing' ? drawn : m[`${namespace}.stories.${e.id}.caption`]
+        );
+        cleanup();
+      }
+    },
+    20_000
+  );
+});

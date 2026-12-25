@@ -70,50 +70,6 @@ afterEach(() => {
 });
 
 describe('GoldHistoryPage', () => {
-  it.each(SUPPORTED_LOCALES)(
-    'should render every story, its dialog and the archive without a broken message in %s',
-    async (locale) => {
-      const m = messages(locale);
-      for (const e of goldEvents) {
-        open(`#story-${e.id}`);
-        renderPage(locale);
-        const dialog = await screen.findByRole('dialog');
-        const text = dialog.textContent ?? '';
-        for (const field of ['title', 'lead', 'whatHappened', 'whyItMatters', 'limits'])
-          expect(text, `${e.id}.${field}`).toContain(m[`gold-history.stories.${e.id}.${field}`]);
-        for (const term of e.terms) expect(text).toContain(m[`gold-history.glossary.${term}`]);
-        for (const s of e.sources) expect(text).toContain(s.name);
-        // A drawing says it is not historical; a real picture never does, and shows its caption and credit.
-        const drawn = m['story-timeline.ui.illustration'];
-        if (e.image.kind === 'drawing') expect(text).toContain(drawn);
-        else {
-          expect(text).not.toContain(drawn);
-          expect(text).toContain(m[`gold-history.stories.${e.id}.caption`]);
-          expect(text).toContain(e.image.credit);
-          expect(text).toContain(e.image.license);
-        }
-        expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
-          m[`gold-history.stories.${e.id}.imageAlt`]
-        );
-        // Behind the dialog the timeline says when, where, how sure and what, and the note on advice stands below it.
-        const shown = document.getElementById('timeline-current')?.textContent ?? '';
-        for (const field of ['dateLabel', 'place', 'title', 'lead'])
-          expect(shown, `${e.id}.${field}`).toContain(m[`gold-history.stories.${e.id}.${field}`]);
-        expect(shown).toContain(
-          m[e.record === 'report' ? 'story-timeline.ui.report' : 'story-timeline.ui.historical']
-        );
-        expect(shown.includes(m['story-timeline.ui.approximate'])).toBe(e.approximate === true);
-        expect(document.body.textContent).toContain(m['story-timeline.ui.disclaimer']);
-        // The stage behind the dialog carries the same label or caption.
-        expect(document.querySelector('#timeline-caption')?.textContent).toBe(
-          e.image.kind === 'drawing' ? drawn : m[`gold-history.stories.${e.id}.caption`]
-        );
-        cleanup();
-      }
-    },
-    20_000
-  );
-
   it.each([
     ['en', '24 December 2026'],
     ['pt-BR', '24 de dezembro de 2026'],

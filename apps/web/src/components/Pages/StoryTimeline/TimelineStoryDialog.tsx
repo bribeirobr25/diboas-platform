@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowRight, ArrowUpRight, Check, Link, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
-import { readState } from '@/lib/btc-history/history';
+import { managedByNext, newEntryKey, readState } from '@/lib/btc-history/history';
 import { fragmentFor } from '@/lib/btc-history/navigation';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { TimelineDialog } from './TimelineDialog';
@@ -22,9 +22,25 @@ const ARTICLES: Record<TimelineArticle, { href: string; title: string }> = {
   'bitcoin-history': { href: ROUTES.LEARN_BITCOIN_HISTORY, title: 'learn.bitcoinHistory.title' },
 };
 
-/** Where the reader followed a link out of a story: its history entry's key and the line. Back returns there. */
-let left: { id: string; key: string | undefined; top: number } | null = null;
-const entryKey = () => readState(history.state)?.key;
+/** Where the reader followed a link out of a story: its history entry's mark and the line. Back returns there. */
+let left: { id: string; mark: string; top: number } | null = null;
+/** An entry this page pushed has a key; one reached by a link has none until the reader leaves it. */
+const MARK = 'leftAt';
+const markOf = (): string | undefined =>
+  readState(history.state)?.key ??
+  (history.state as Record<string, string | undefined> | null)?.[MARK];
+/** With Next's own fields, or Back would load the page anew. A browser may refuse: then the story opens at its top. */
+function markEntry(): string | undefined {
+  const known = markOf();
+  if (known || !managedByNext(history.state)) return known;
+  const mark = newEntryKey();
+  try {
+    history.replaceState({ ...history.state, [MARK]: mark }, '');
+    return mark;
+  } catch {
+    return undefined;
+  }
+}
 
 interface TimelineStoryDialogProps {
   story: TimelineStory;
@@ -62,7 +78,7 @@ export function TimelineStoryDialog({
 
   // Back from a page the story led to: on the same line again. Only on the entry it was left from.
   useEffect(() => {
-    if (left && left.id === shown.current && left.key === entryKey() && scroll.current)
+    if (left && left.id === shown.current && left.mark === markOf() && scroll.current)
       scroll.current.scrollTop = left.top;
   }, []);
 
@@ -75,7 +91,8 @@ export function TimelineStoryDialog({
   }, [story.id]);
 
   const keepPlace = () => {
-    left = { id: story.id, key: entryKey(), top: scroll.current?.scrollTop ?? 0 };
+    const mark = markEntry();
+    left = mark ? { id: story.id, mark, top: scroll.current?.scrollTop ?? 0 } : null;
   };
 
   async function copyLink() {

@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { catalogue } from '@/lib/timelines/__tests__/catalogue';
 import { firstOfPeriod } from '@/lib/timelines/define';
-import { goldEventIds, goldEvents, goldTimeline } from '../data';
+import { goldEvents, goldTimeline } from '../data';
+
+const goldEventIds = goldTimeline.eventIds;
 
 describe('gold timeline', () => {
   it('should hold 22 stories in six periods, from the necklace to the reserves report', () => {

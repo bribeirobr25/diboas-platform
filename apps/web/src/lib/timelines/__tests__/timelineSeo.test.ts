@@ -39,6 +39,7 @@ describe.each([
   it('should give the page its own share card and list it in llms.txt', () => {
     const sitemap = readFileSync(path.join(WEB, 'src/app/sitemap.ts'), 'utf8');
     expect(sitemap).toContain(`'${address}': 'learn-${namespace}'`);
+    expect(sitemap).toMatch(new RegExp(`'${address}': 0\\.\\d`));
     expect(readFileSync(path.join(WEB, 'public/llms.txt'), 'utf8')).toContain(
       `[${page('en').title}](https://diboas.com/en${address})`
     );
