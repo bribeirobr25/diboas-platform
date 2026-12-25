@@ -24,10 +24,10 @@ const hash = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 /** Fingerprints of the approved texts. A changed word changes one on purpose. */
 const APPROVED: Record<string, Record<string, string>> = {
-  en: { formats: '9ffe964f9b188312', ui: '7b6d4ff31048a103' },
-  'pt-BR': { formats: 'e234c37425ad219e', ui: 'a25b7153c1424232' },
-  es: { formats: '6aa7674b99ded54e', ui: 'a241dd6912da5957' },
-  de: { formats: '5178f271481530c5', ui: '04a05eb4703d44c2' },
+  en: { formats: '9ffe964f9b188312', ui: 'a1faa9254483b63a' },
+  'pt-BR': { formats: 'e234c37425ad219e', ui: '1dcdbf618765927d' },
+  es: { formats: '6aa7674b99ded54e', ui: 'b5b8d702dd7fbc64' },
+  de: { formats: '5178f271481530c5', ui: '7b26fe651667fae9' },
 };
 /** Patterns that are rightly the same as in English. */
 const SAME = ['approxYear', 'credit'];

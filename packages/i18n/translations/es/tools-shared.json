@@ -112,6 +112,7 @@
       "money-jobs": "Probar: Dinero con Función",
       "budget-example": "Probar un ejemplo de presupuesto",
       "currency-depreciation": "Probar: Depreciación monetaria",
+      "inflation-impact": "Probar: Impacto de la inflación",
       "asset-history": "Probar: Historial de activos"
     },
     "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
@@ -138,6 +139,7 @@
       "lastUpdated": "Última actualización de los supuestos de la calculadora:"
     },
     "followsChoice": "El cálculo sigue el país o la moneda elegidos en esta herramienta, no automáticamente donde vives.",
-    "recentData": "Esta herramienta usa datos recientes. No calcula {year}."
+    "recentData": "Esta herramienta usa datos recientes. No calcula {year}.",
+    "recentDataCases": "Esta herramienta usa datos recientes. No calcula los casos de esta historia."
   }
 }

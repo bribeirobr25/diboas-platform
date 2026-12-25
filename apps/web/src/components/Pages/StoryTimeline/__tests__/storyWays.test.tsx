@@ -37,9 +37,10 @@ it('should know every timeline there is', () => {
   expect(TIMELINES.map((t) => t.namespace).sort()).toEqual(found.sort());
 });
 
-/** By hand: which tool page a link opens, and the words it must carry. */
-const TOOLS = {
-  inflation: ['/tools/inflation-impact', 'story-timeline.ui.inflation'],
+/** By hand: the button that opens a story's calculator. */
+const CALCULATORS = {
+  currency: 'Try: Currency Depreciation',
+  inflation: 'Try: Inflation Impact',
 } as const;
 const messages = (namespace: string) =>
   Object.assign(
@@ -88,7 +89,10 @@ const namedIds = () =>
 /** The calculator that opens in a story brings its own words. */
 let panelTexts: Record<string, string> = {};
 beforeAll(async () => {
-  panelTexts = await loadPanelMessages('en', 'currency-depreciation');
+  panelTexts = {
+    ...(await loadPanelMessages('en', 'currency-depreciation')),
+    ...(await loadPanelMessages('en', 'inflation-impact')),
+  };
 });
 beforeEach(() => {
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
@@ -160,14 +164,11 @@ describe.each(TIMELINES)('the ways through $namespace', ({ namespace, timeline, 
         .getAllByRole('link')
         .map((a) => [a.getAttribute('href'), a.textContent]);
       for (const s of e.sources) expect(links, e.id).toContainEqual([s.url, s.name]);
-      for (const [tool, [href, words]] of Object.entries(TOOLS))
-        expect(
-          links.filter(([to]) => to === href),
-          `${e.id}: ${tool}`
-        ).toEqual(e.tool === tool ? [[href, m[words]]] : []);
-      // The currency calculator opens right there, after the explanation and before the sources.
-      const opens = within(dialog).queryByRole('button', { name: 'Try: Currency Depreciation' });
-      expect(opens !== null, `${e.id}: calculator`).toBe(e.tool === 'currency');
+      // A calculator opens right there, after the explanation and before the sources, and no link leads away to it.
+      expect(links.filter(([to]) => to?.startsWith('/tools/'))).toEqual([]);
+      const [opens, ...more] = within(dialog).queryAllByRole('button', { name: /^Try: / });
+      expect(opens?.textContent, `${e.id}: calculator`).toBe(e.tool && CALCULATORS[e.tool]);
+      expect(more).toEqual([]);
       if (opens) {
         const order = [m[`${namespace}.stories.${e.id}.limits`], opens.textContent, ui('sources')];
         const at = order.map((words) => dialog.textContent!.indexOf(words!));

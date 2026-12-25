@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
 import { PaymentHistoryPage } from '@/components/Pages/PaymentHistory';
 import { TimelineRoute } from '@/components/Pages/StoryTimeline/TimelineRoute';
+import { paymentTimeline } from '@/lib/payment-history/data';
 import { generateTimelineMetadata } from '@/lib/timelines/metadata';
 import type { LocalePageProps } from '@/types/page';
 
@@ -22,7 +23,7 @@ export default async function PaymentHistoryRoute({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   return (
-    <TimelineRoute locale={locale as SupportedLocale} namespace="payment-history">
+    <TimelineRoute locale={locale as SupportedLocale} timeline={paymentTimeline}>
       <PaymentHistoryPage />
     </TimelineRoute>
   );

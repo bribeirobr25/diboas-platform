@@ -211,7 +211,8 @@ describe('Learn story article', () => {
     expect(href('The official promise about gold ends')).toBe(
       '/learn/gold-history#story-gold-window-1971'
     );
-    expect(href('inflation impact calculator')).toBe('/tools/inflation-impact');
+    // The calculator opens below the text: no second way to it inside the sentence.
+    expect(screen.queryByRole('link', { name: 'inflation impact calculator' })).toBeNull();
     expect(href('Practice mode')).toBe('https://app.diboas.com');
     expect(screen.getAllByRole('link', { name: 'Back to Learn' })).toHaveLength(2);
   });
@@ -464,7 +465,7 @@ describe('Learn story article', () => {
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
     show('germany-hyperinflation-1923', 'en');
     expect(href('When countries change their money')).toBe('/learn/monetary-reforms');
-    expect(href('inflation impact calculator')).toBe('/tools/inflation-impact');
+    expect(screen.queryByRole('link', { name: 'inflation impact calculator' })).toBeNull();
     cleanup();
     show('monetary-reforms', 'en');
     expect(href("When tomorrow's groceries cost more")).toBe('/learn/germany-hyperinflation-1923');
@@ -1074,12 +1075,12 @@ describe('Learn story article', () => {
   ])('should lead from the three hyperinflations to what they name in %s', (l, ...names) => {
     show('hyperinflation-history', l);
     const hrefs = (name: string) =>
-      screen.getAllByRole('link', { name }).map((link) => link.getAttribute('href'));
-    // The two stories: where they are told of, and again at the end.
+      screen.queryAllByRole('link', { name }).map((link) => link.getAttribute('href'));
+    // The two stories: where they are told of, and again at the end. The calculator opens below, without a link.
     expect(names.map(hrefs)).toEqual([
       ['/learn/germany-hyperinflation-1923', '/learn/germany-hyperinflation-1923'],
       ['/learn/monetary-reforms', '/learn/monetary-reforms'],
-      ['/tools/inflation-impact'],
+      [],
     ]);
   });
 

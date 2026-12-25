@@ -1,6 +1,6 @@
 /** The data of a Learn story (docs #387). Texts live in the `stories` namespace under the same ids. */
 import type { OGPageType } from '@/lib/og';
-import type { PanelTool } from '@/lib/tools/panels';
+import type { NotCalculated, PanelTool } from '@/lib/tools/panels';
 
 export type StorySourceLanguage = 'en' | 'pt' | 'es' | 'de';
 
@@ -27,6 +27,12 @@ export type StoryFigureId =
   | 'two-speeds'
   | 'three-cases';
 
+/** The calculator a story's last part names, to open right below it (docs #415). */
+export interface StoryTool {
+  tool: PanelTool;
+  notCalculated?: NotCalculated;
+}
+
 export type StoryBlock =
   | {
       kind: 'section';
@@ -41,8 +47,9 @@ export type StoryBlock =
       folded?: true;
     }
   | { kind: 'figure'; id: StoryFigureId }
-  /** `tool`: the calculator its text names, to open right below it (docs #415). One per story. */
-  | { kind: 'nextStep'; tool?: PanelTool }
+  /** One per story. */
+  | { kind: 'nextStep'; tool?: undefined }
+  | ({ kind: 'nextStep' } & StoryTool)
   | { kind: 'details' };
 
 /** An archive picture. Alt text and caption are `photos.<id>.*` in the catalogue. */

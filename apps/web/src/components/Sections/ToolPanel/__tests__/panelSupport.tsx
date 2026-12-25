@@ -42,6 +42,12 @@ export const OPEN: Record<PanelTool, Record<string, string>> = {
     es: 'Probar: Depreciación monetaria',
     de: 'Ausprobieren: Währungs-Wertverlust',
   },
+  'inflation-impact': {
+    en: 'Try: Inflation Impact',
+    'pt-BR': 'Experimentar: Impacto da inflação',
+    es: 'Probar: Impacto de la inflación',
+    de: 'Ausprobieren: Inflations-Impact',
+  },
   'asset-history': {
     en: 'Try: Asset History',
     'pt-BR': 'Experimentar: Histórico de ativos',

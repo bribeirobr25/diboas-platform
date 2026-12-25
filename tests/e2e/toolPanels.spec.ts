@@ -19,9 +19,22 @@ const PLACES = [
   ['/learn/putting-it-together', '/tools/money-jobs'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
   ['/learn/growth-is-not-a-straight-line', '/tools/asset-history'],
+  ['/learn/monetary-reforms', '/tools/inflation-impact'],
+  ['/learn/germany-hyperinflation-1923', '/tools/inflation-impact'],
+  ['/learn/hyperinflation-history', '/tools/inflation-impact'],
+  ['/learn/gold-history#story-british-convertibility-1821', '/tools/inflation-impact'],
   ['/learn/gold-history#story-bretton-woods', '/tools/currency-depreciation'],
   ['/learn/gold-history#story-gold-window-1971', '/tools/currency-depreciation'],
 ] as const;
+/** What the calculator says it does not calculate. */
+const NOT_CALCULATED: Record<string, string> = {
+  '/learn/monetary-reforms': 'It does not calculate the cases in this story.',
+  '/learn/germany-hyperinflation-1923': 'It does not calculate 1923.',
+  '/learn/hyperinflation-history': 'It does not calculate the cases in this story.',
+  '/learn/gold-history#story-british-convertibility-1821': 'It does not calculate 1821.',
+  '/learn/gold-history#story-bretton-woods': 'It does not calculate 1944.',
+  '/learn/gold-history#story-gold-window-1971': 'It does not calculate 1971.',
+};
 const PLACES_WITH_TABLE = new Set<string>(['/tools/compound-interest', '/tools/goal-savings']);
 /** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). */
 const HTML_LIMIT = 145_000;
@@ -56,7 +69,9 @@ const calculatorCode = (page: Page) => {
       res
         .text()
         .then((code) =>
-          /chartAriaLabel|contextual\.(headline|measure|pastNote)/.test(code) ? res.url() : null
+          /chartAriaLabel|contextual\.(headline|measure|pastNote|constantNote)/.test(code)
+            ? res.url()
+            : null
         )
         .catch(() => null)
     );
@@ -83,6 +98,15 @@ const figures = async (part: Locator, tool: string) => {
     const gain = /\+\d+([.,]\d+)?%/;
     await expect(part).toContainText(gain);
     return (await part.innerText()).match(gain)!.slice(0, 1);
+  }
+  if (tool === '/tools/inflation-impact') {
+    // The tool page shows what the amount would buy, not the later price (inflationWords.test.tsx has both).
+    await part.locator('[role="group"] button').nth(1).click();
+    await amounts.first().fill('1234');
+    await part.locator('input[inputmode="numeric"]').fill('17');
+    // By hand: 1,234 / 1.059^17.
+    await expect(part).toContainText(/(?<!\d)466(?!\d)/);
+    return ['466'];
   }
   await amounts.first().fill('1234');
   if (tool === '/tools/money-jobs') {
@@ -116,6 +140,8 @@ for (const [path, tool] of PLACES)
       const before = await topOf(page);
       await open(page);
       expect((await loaded()).length).toBeGreaterThan(0);
+      if (path in NOT_CALCULATED) await expect(panel(page)).toContainText(NOT_CALCULATED[path]);
+      else await expect(panel(page)).not.toContainText('It does not calculate');
       expect(Math.abs((await topOf(page)) - before)).toBeLessThanOrEqual(1);
       await expect(toggle(page)).toBeFocused();
     });
@@ -175,6 +201,9 @@ for (const [path, tool] of PLACES)
       } else if (tool === '/tools/currency-depreciation') {
         await panel(page).locator('input[inputmode="numeric"]').fill('23');
         await panel(page).locator('select').selectOption('JPY');
+      } else if (tool === '/tools/inflation-impact') {
+        await panel(page).locator('input[inputmode="numeric"]').fill('23');
+        await panel(page).getByRole('button', { name: 'Brazil (BRL)' }).click();
       } else {
         await panel(page).locator('input[inputmode="numeric"]').fill('23');
         await panel(page).locator('select').selectOption('yearly');

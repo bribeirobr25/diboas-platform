@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/server';
 import { GoldHistoryPage } from '@/components/Pages/GoldHistory';
 import { TimelineRoute } from '@/components/Pages/StoryTimeline/TimelineRoute';
+import { goldTimeline } from '@/lib/gold-history/data';
 import { generateTimelineMetadata } from '@/lib/timelines/metadata';
 import type { LocalePageProps } from '@/types/page';
 
@@ -22,11 +23,7 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   return (
-    <TimelineRoute
-      locale={locale as SupportedLocale}
-      namespace="gold-history"
-      panelTool="currency-depreciation"
-    >
+    <TimelineRoute locale={locale as SupportedLocale} timeline={goldTimeline}>
       <GoldHistoryPage />
     </TimelineRoute>
   );

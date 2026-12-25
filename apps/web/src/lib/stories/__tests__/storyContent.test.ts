@@ -305,10 +305,10 @@ describe('links out of the stories', () => {
       'germany-hyperinflation-1923': [
         'nextStep.body',
         {
-          en: 'Neither is a prediction or financial recommendation',
+          en: 'This is not a prediction or financial recommendation',
           'pt-BR': 'Nada disso é previsão nem recomendação financeira',
           es: 'Nada de esto es una predicción ni una recomendación financiera',
-          de: 'Beides ist weder eine Vorhersage noch eine Finanzempfehlung',
+          de: 'Das ist weder eine Vorhersage noch eine Finanzempfehlung',
         },
       ],
       'dollar-role-scenarios': [

@@ -4,8 +4,7 @@
  */
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { ROUTES } from '@/config/routes';
-import type { PanelTool } from '@/lib/tools/panels';
-import type { Story } from './types';
+import type { Story, StoryTool } from './types';
 
 export const STORIES = {
   'monetary-reforms': {
@@ -21,7 +20,7 @@ export const STORIES = {
       { kind: 'section', id: 'zimbabwe' },
       { kind: 'section', id: 'abroad' },
       { kind: 'section', id: 'plans' },
-      { kind: 'nextStep' },
+      { kind: 'nextStep', tool: 'inflation-impact', notCalculated: 'cases' },
       { kind: 'details' },
     ],
     links: {
@@ -29,7 +28,6 @@ export const STORIES = {
       germany: ROUTES.LEARN_GERMANY_1923,
       zig: `${ROUTES.LEARN_GOLD_HISTORY}#story-zimbabwe-zig`,
       gold1971: `${ROUTES.LEARN_GOLD_HISTORY}#story-gold-window-1971`,
-      inflation: '/tools/inflation-impact',
       practice: PRACTICE_APP_URL,
     },
     sources: [
@@ -231,12 +229,11 @@ export const STORIES = {
       { kind: 'section', id: 'zimbabwe' },
       { kind: 'section', id: 'in-common', figure: { id: 'three-cases', after: 0 } },
       { kind: 'section', id: 'basket' },
-      { kind: 'nextStep' },
+      { kind: 'nextStep', tool: 'inflation-impact', notCalculated: 'cases' },
     ],
     links: {
       germany: ROUTES.LEARN_GERMANY_1923,
       reforms: ROUTES.LEARN_MONETARY_REFORMS,
-      inflation: '/tools/inflation-impact',
     },
     sources: [
       {
@@ -325,11 +322,10 @@ export const STORIES = {
       { kind: 'section', id: 'daily-life', figure: { id: 'bread-price', after: 0 } },
       { kind: 'section', id: 'currency-reform' },
       { kind: 'section', id: 'your-life', note: true },
-      { kind: 'nextStep' },
+      { kind: 'nextStep', tool: 'inflation-impact', notCalculated: 1923 },
     ],
     links: {
       hyperinflation: ROUTES.LEARN_HYPERINFLATION_HISTORY,
-      inflation: '/tools/inflation-impact',
       reforms: ROUTES.LEARN_MONETARY_REFORMS,
     },
     sources: [
@@ -604,6 +600,6 @@ export type StoryId = keyof typeof STORIES;
 
 export const getStory = (id: StoryId): Story => STORIES[id];
 
-/** The calculator that opens in this story, if it has one. */
-export const storyTool = (story: Story): PanelTool | undefined =>
-  story.blocks.flatMap((block) => (block.kind === 'nextStep' ? (block.tool ?? []) : []))[0];
+/** The calculator that opens in this story, if it has one, and what of the story it does not calculate. */
+export const storyTool = (story: Story): StoryTool | undefined =>
+  story.blocks.flatMap((block) => (block.kind === 'nextStep' && block.tool ? block : []))[0];

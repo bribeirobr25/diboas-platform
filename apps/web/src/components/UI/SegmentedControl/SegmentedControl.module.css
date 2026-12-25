@@ -39,3 +39,12 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+/* The chosen one is told by its ground alone, and forced colours take that away. */
+@media (forced-colors: active) {
+  .segmentActive {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

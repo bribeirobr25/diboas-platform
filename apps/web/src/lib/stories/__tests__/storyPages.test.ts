@@ -39,7 +39,8 @@ describe.each([
     for (const locale of SUPPORTED_LOCALES) {
       const { props } = await page.default(at(locale));
       expect(props.locale).toBe(locale);
-      expect(kind === 'story' ? props.id : props.namespace).toBe(id);
+      const { namespace } = (props.timeline ?? {}) as { namespace?: string };
+      expect(kind === 'story' ? props.id : namespace).toBe(id);
       const { title, alternates } = await page.generateMetadata(at(locale));
       expect(JSON.stringify(title), locale).toContain(searchTitle(kind, id, locale));
       expect(String(alternates?.canonical), locale).toMatch(new RegExp(`/${locale}${address}$`));

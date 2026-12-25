@@ -11,17 +11,22 @@ import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { SEOMetadataFactory } from '@/lib/seo';
 import { getStory, storyTool, type StoryId } from '@/lib/stories/registry';
+import type { StoryTool } from '@/lib/stories/types';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
-import { PANELS, type PanelTool } from '@/lib/tools/panels';
+import { PANELS } from '@/lib/tools/panels';
 import { StoryArticle } from './StoryArticle';
 
 /** A story sends no texts to the browser; its calculator brings its own, and the market data it starts with. */
-async function StoryToolPanel({ tool, locale }: { tool: PanelTool; locale: SupportedLocale }) {
+async function StoryToolPanel({
+  tool,
+  notCalculated,
+  locale,
+}: StoryTool & { locale: SupportedLocale }) {
   const [messages, snapshot] = await Promise.all([
     loadPanelMessages(locale, tool),
     PANELS[tool].needsMarketData ? marketDataService.get() : null,
   ]);
-  const panel = <ToolPanel tool={tool} />;
+  const panel = <ToolPanel tool={tool} notCalculated={notCalculated} />;
   return (
     <PageI18nProvider pageMessages={messages}>
       {snapshot ? (
@@ -70,7 +75,15 @@ export async function StoryPage({ id, locale: localeParam }: { id: StoryId; loca
             story={story}
             messages={messages}
             locale={locale}
-            toolPanel={tool ? <StoryToolPanel tool={tool} locale={locale} /> : null}
+            toolPanel={
+              tool ? (
+                <StoryToolPanel
+                  tool={tool.tool}
+                  notCalculated={tool.notCalculated}
+                  locale={locale}
+                />
+              ) : null
+            }
           />
         </SectionErrorBoundary>
         <MinimalFooter

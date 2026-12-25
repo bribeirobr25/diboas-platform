@@ -241,6 +241,14 @@
   gap: var(--spacing-md);
 }
 
+/* Inside a story or a window the calculator is narrower than the screen: as many columns as fit. */
+.contextualInputs,
+.contextual .resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-md);
+}
+
 .contextualCard {
   display: flex;
   flex-direction: column;
@@ -263,6 +271,7 @@
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-slate-900);
+  overflow-wrap: anywhere;
 }
 
 .contextualNote,

@@ -36,13 +36,9 @@ const STORIES: Record<
   { links: string[]; again?: string[]; details: boolean; html: number }
 > = {
   'monetary-reforms': {
-    links: [
-      '/tools/inflation-impact',
-      '/learn/germany-hyperinflation-1923',
-      '/learn/hyperinflation-history',
-    ],
+    links: ['/learn/germany-hyperinflation-1923', '/learn/hyperinflation-history'],
     details: true,
-    html: 33_300,
+    html: 37_300,
   },
   'franklin-compound-interest': {
     links: ['/learn/compound-interest', '/learn/growth-is-not-a-straight-line'],
@@ -55,9 +51,9 @@ const STORIES: Record<
     html: 31_000,
   },
   'germany-hyperinflation-1923': {
-    links: ['/tools/inflation-impact', '/learn/monetary-reforms', '/learn/hyperinflation-history'],
+    links: ['/learn/monetary-reforms', '/learn/hyperinflation-history'],
     details: false,
-    html: 31_100,
+    html: 34_400,
   },
   'dollar-role-scenarios': {
     links: [
@@ -79,14 +75,10 @@ const STORIES: Record<
     html: 33_800,
   },
   'hyperinflation-history': {
-    links: [
-      '/learn/germany-hyperinflation-1923',
-      '/learn/monetary-reforms',
-      '/tools/inflation-impact',
-    ],
+    links: ['/learn/germany-hyperinflation-1923', '/learn/monetary-reforms'],
     again: ['/learn/germany-hyperinflation-1923', '/learn/monetary-reforms'],
     details: false,
-    html: 32_500,
+    html: 36_700,
   },
 };
 /** The stories' catalogue stays on the server (`learn.stories.*` are the cards' own texts). */
@@ -138,7 +130,8 @@ test.describe('When countries change their money', () => {
     }
     await page.goto(`/en${REFORMS}`);
     await settled(page);
-    await page.getByRole('link', { name: 'inflation impact calculator' }).click();
+    await page.getByRole('button', { name: 'Try: Inflation Impact' }).click();
+    await page.getByRole('link', { name: 'Open the complete tool on the website' }).click();
     await expect(page).toHaveURL(/\/en\/tools\/inflation-impact$/);
     await page.goto(`/en${REFORMS}`);
     await settled(page);

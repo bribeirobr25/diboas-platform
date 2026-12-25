@@ -10,6 +10,7 @@ import { markEntry, markOf } from '@/lib/navigation/entryMark';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { TimelineDialog } from './TimelineDialog';
 import { TimelinePicture } from './TimelinePicture';
+import { TIMELINE_PANELS } from '@/lib/timelines/tools';
 import type { TimelineArticle } from '@/lib/timelines/types';
 import type { TimelineStory, TimelineText } from './useTimelineText';
 import styles from './StoryTimeline.module.css';
@@ -162,12 +163,12 @@ export function TimelineStoryDialog({
           <h3>{t('story-timeline.ui.limits')}</h3>
           <p>{story.limits}</p>
 
-          {story.tool === 'currency' ? (
+          {story.tool ? (
             // Belongs to its story: another story closes it.
             <div key={story.id} ref={tool}>
               <ToolPanel
-                tool="currency-depreciation"
-                storyYear={story.year}
+                tool={TIMELINE_PANELS[story.tool]}
+                notCalculated={story.year}
                 onLeave={keepPlaceOfTool}
               />
             </div>
@@ -185,7 +186,7 @@ export function TimelineStoryDialog({
             ))}
           </ul>
 
-          {related.length > 0 || article || story.tool === 'inflation' ? (
+          {related.length > 0 || article ? (
             <>
               <h3>{t('story-timeline.ui.related')}</h3>
               <ul className={styles.links}>
@@ -200,17 +201,6 @@ export function TimelineStoryDialog({
                   <li>
                     <LocaleLink href={article.href} prefetch={false} onClick={() => keepPlace()}>
                       {t(article.title)}
-                    </LocaleLink>
-                  </li>
-                ) : null}
-                {story.tool === 'inflation' ? (
-                  <li>
-                    <LocaleLink
-                      href={`${ROUTES.TOOLS}/inflation-impact`}
-                      prefetch={false}
-                      onClick={() => keepPlace()}
-                    >
-                      {t('story-timeline.ui.inflation')}
                     </LocaleLink>
                   </li>
                 ) : null}

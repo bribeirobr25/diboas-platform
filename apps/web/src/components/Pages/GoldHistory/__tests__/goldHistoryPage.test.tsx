@@ -220,14 +220,16 @@ describe('GoldHistoryPage', () => {
   });
 
   it('should link to tools that exist', async () => {
-    const tools = { currency: 'currency-depreciation', inflation: 'inflation-impact' };
+    const tools = {
+      currency: ['currency-depreciation', 'Try: Currency Depreciation'],
+      inflation: ['inflation-impact', 'Try: Inflation Impact'],
+    };
     for (const e of goldEvents.filter((x) => x.tool)) {
       open(`#story-${e.id}`);
       renderPage();
-      const slug = tools[e.tool as keyof typeof tools];
+      const [slug, name] = tools[e.tool as keyof typeof tools];
       const dialog = await screen.findByRole('dialog');
-      if (e.tool === 'currency')
-        fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
+      fireEvent.click(within(dialog).getByRole('button', { name }));
       const links = [...dialog.querySelectorAll('a')];
       expect(links.map((a) => a.getAttribute('href'))).toContain(`/tools/${slug}`);
       expect(
@@ -240,14 +242,20 @@ describe('GoldHistoryPage', () => {
   });
 
   it('should name the year of its own story beside the calculator, and count nobody who opens it', async () => {
-    const withCalculator = goldEvents.filter((e) => e.tool === 'currency');
-    expect(withCalculator.map((e) => e.id)).toEqual(['bretton-woods', 'gold-window-1971']);
-    for (const [i, year] of ['1944', '1971'].entries()) {
-      open(`#story-${withCalculator[i].id}`);
+    const withCalculator = [
+      ['british-convertibility-1821', 'Try: Inflation Impact', '1821'],
+      ['bretton-woods', 'Try: Currency Depreciation', '1944'],
+      ['gold-window-1971', 'Try: Currency Depreciation', '1971'],
+    ];
+    expect(goldEvents.filter((e) => e.tool).map((e) => e.id)).toEqual(
+      withCalculator.map(([id]) => id)
+    );
+    for (const [id, name, year] of withCalculator) {
+      open(`#story-${id}`);
       renderPage();
       const dialog = await screen.findByRole('dialog');
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
-      const region = within(dialog).getByRole('region', { name: 'Try: Currency Depreciation' });
+      fireEvent.click(within(dialog).getByRole('button', { name }));
+      const region = within(dialog).getByRole('region', { name });
       expect(region.textContent).toContain(
         `This tool uses recent data. It does not calculate ${year}.`
       );

@@ -112,6 +112,7 @@
       "money-jobs": "Try: Money Jobs",
       "budget-example": "Try a budget example",
       "currency-depreciation": "Try: Currency Depreciation",
+      "inflation-impact": "Try: Inflation Impact",
       "asset-history": "Try: Asset History"
     },
     "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
@@ -138,6 +139,7 @@
       "lastUpdated": "Calculator assumptions last updated:"
     },
     "followsChoice": "The calculation follows the country or currency chosen in this tool, not automatically where you live.",
-    "recentData": "This tool uses recent data. It does not calculate {year}."
+    "recentData": "This tool uses recent data. It does not calculate {year}.",
+    "recentDataCases": "This tool uses recent data. It does not calculate the cases in this story."
   }
 }

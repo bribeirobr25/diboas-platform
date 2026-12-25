@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { LESSONS } from '@/lib/learn';
 import { STORIES, storyTool } from '@/lib/stories/registry';
-import type { Story } from '@/lib/stories/types';
+import type { Story, StoryTool } from '@/lib/stories/types';
 import { PANELS } from '../panels';
 
 describe('calculators inside talks and stories', () => {
@@ -19,15 +19,20 @@ describe('calculators inside talks and stories', () => {
     });
   });
 
-  it('should open the approved one in two stories, and never two on a page', () => {
-    const inStories: Record<string, string> = {
-      'franklin-compound-interest': 'compound-interest',
-      'growth-is-not-a-straight-line': 'asset-history',
+  it('should open the approved one in five stories, saying what it does not calculate, and never two on a page', () => {
+    const inStories: Record<string, StoryTool> = {
+      'franklin-compound-interest': { tool: 'compound-interest' },
+      'growth-is-not-a-straight-line': { tool: 'asset-history' },
+      'monetary-reforms': { tool: 'inflation-impact', notCalculated: 'cases' },
+      'germany-hyperinflation-1923': { tool: 'inflation-impact', notCalculated: 1923 },
+      'hyperinflation-history': { tool: 'inflation-impact', notCalculated: 'cases' },
     };
     for (const story of Object.values<Story>(STORIES)) {
       const tools = story.blocks.filter((block) => block.kind === 'nextStep' && block.tool);
       expect(tools.length, story.id).toBeLessThanOrEqual(1);
-      expect(storyTool(story), story.id).toBe(inStories[story.id]);
+      const { tool, notCalculated } = storyTool(story) ?? {};
+      const expected: Partial<StoryTool> = inStories[story.id] ?? {};
+      expect([tool, notCalculated], story.id).toEqual([expected.tool, expected.notCalculated]);
     }
   });
 
@@ -39,6 +44,7 @@ describe('calculators inside talks and stories', () => {
       ['money-jobs', '/tools/money-jobs'],
       ['budget-example', '/tools/money-jobs'],
       ['currency-depreciation', '/tools/currency-depreciation'],
+      ['inflation-impact', '/tools/inflation-impact'],
       ['asset-history', '/tools/asset-history'],
     ]);
   });
@@ -50,6 +56,7 @@ describe('calculators inside talks and stories', () => {
       'compound-interest',
       'goal-savings',
       'currency-depreciation',
+      'inflation-impact',
     ]);
   });
 });

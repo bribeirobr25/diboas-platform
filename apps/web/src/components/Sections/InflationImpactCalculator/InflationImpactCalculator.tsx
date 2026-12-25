@@ -49,11 +49,14 @@ interface InflationImpactCalculatorProps {
   presentation?: 'standard' | 'contextual';
   /** The country chosen at first; without it, the one of the page's language. */
   initialCountry?: SupportedLocale;
+  /** The years at first; without them, 10 on the tool page and 5 in the contextual form. */
+  initialYears?: number;
 }
 
 export function InflationImpactCalculator({
   presentation = 'standard',
   initialCountry,
+  initialYears,
 }: InflationImpactCalculatorProps = {}) {
   const intl = useTranslation();
   const { locale } = useLocale();
@@ -71,7 +74,7 @@ export function InflationImpactCalculator({
     localeKey
   );
   const years = useTypedCount(
-    isContextual ? CONTEXTUAL_YEARS : INFLATION_IMPACT_DEFAULTS.years,
+    initialYears ?? (isContextual ? CONTEXTUAL_YEARS : INFLATION_IMPACT_DEFAULTS.years),
     INFLATION_IMPACT_YEARS_BOUNDS
   );
   const [country, setCountry] = useState<SupportedLocale>(initialCountry ?? localeKey);
@@ -129,7 +132,6 @@ export function InflationImpactCalculator({
   const isWaiting = amount.isOpen || (showYearsInput && years.isOpen);
   const amountId = `${baseId}-amount`;
   const yearsId = `${baseId}-years`;
-  const amountHelp = mode === 'forward' ? t('inputs.amountHelp') : t('inputs.amountHelp2010');
 
   // Built only where it is shown: the Practice file does not carry its texts.
   const standardResult = isContextual ? null : (
@@ -218,7 +220,7 @@ export function InflationImpactCalculator({
         </div>
       )}
 
-      <div className={styles.inputsRow}>
+      <div className={isContextual ? styles.contextualInputs : styles.inputsRow}>
         <div className={styles.field}>
           <label htmlFor={amountId} className={styles.label}>
             {mode === 'forward' ? t('inputs.amountLabel') : t('inputs.amountLabel2010')}
@@ -230,7 +232,11 @@ export function InflationImpactCalculator({
             </span>
           ) : null}
           <span id={`${amountId}-help`} className={styles.help}>
-            {isContextual ? t('contextual.amountHelp') : amountHelp}
+            {isContextual
+              ? t('contextual.amountHelp')
+              : mode === 'forward'
+                ? t('inputs.amountHelp')
+                : t('inputs.amountHelp2010')}
           </span>
         </div>
         {showYearsInput && (

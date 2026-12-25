@@ -112,6 +112,7 @@
       "money-jobs": "Experimentar: Dinheiro com Função",
       "budget-example": "Experimentar um exemplo de orçamento",
       "currency-depreciation": "Experimentar: Desvalorização cambial",
+      "inflation-impact": "Experimentar: Impacto da inflação",
       "asset-history": "Experimentar: Histórico de ativos"
     },
     "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
@@ -138,6 +139,7 @@
       "lastUpdated": "Última atualização das premissas da calculadora:"
     },
     "followsChoice": "O cálculo segue o país ou a moeda selecionada nesta ferramenta, não automaticamente onde você mora.",
-    "recentData": "Esta ferramenta usa dados recentes. Ela não calcula {year}."
+    "recentData": "Esta ferramenta usa dados recentes. Ela não calcula {year}.",
+    "recentDataCases": "Esta ferramenta usa dados recentes. Ela não calcula os casos desta história."
   }
 }
