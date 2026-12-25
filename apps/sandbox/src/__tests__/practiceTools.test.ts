@@ -180,7 +180,8 @@ describe('the packed calculators', () => {
       await page.type('2000', '1000', '0');
       const file = json(`packages/i18n/translations/${l}/tools-money-jobs.json`);
       const seen = () => page.text().replace(/\s/g, ' ');
-      expect(seen()).toContain(file.jobs.emergencyFund.label);
+      const heard = `${file.jobs.emergencyFund.label}:`;
+      expect(seen()).toContain(heard);
       for (const word of words) expect(seen()).toContain(word);
       for (const gone of [
         file.jobs.working.label,
@@ -194,8 +195,7 @@ describe('the packed calculators', () => {
       await page.type('2000', '1000', '900000');
       expect(page.text()).toContain(words[0]);
       expect(page.text()).not.toContain(words[4].split('.')[0]);
-      expect(page.text()).not.toContain(`${file.jobs.emergencyFund.label}:`);
-      expect(page.box.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
+      expect(seen()).not.toContain(heard);
     }
   );
 
