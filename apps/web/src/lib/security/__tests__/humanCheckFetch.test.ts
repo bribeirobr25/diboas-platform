@@ -337,4 +337,22 @@ describe('installHumanCheck', () => {
     expect(headersSent().get('x-a')).toBe('1');
     expect(headers).toHaveBeenCalledTimes(1);
   });
+
+  it('should send a request that has no headers of its own', async () => {
+    installHumanCheck(install, SIGNUP);
+    await window.fetch(SIGNUP.path, { method: 'POST' });
+    expect(sent).toHaveBeenCalledTimes(1);
+    expect([...headersSent().keys()].sort()).toEqual(['x-is-human', 'x-method', 'x-path']);
+  });
+
+  it("should not swallow a signup made through BotID's own fetch, kept by other code", async () => {
+    let kept = window.fetch;
+    installHumanCheck(() => {
+      install();
+      kept = window.fetch;
+    }, SIGNUP);
+    await kept(SIGNUP.path, POST);
+    expect(sent).toHaveBeenCalledTimes(1);
+    expect(sent.mock.calls[0]?.[1]?.body).toBe(POST.body);
+  });
 });
