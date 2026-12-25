@@ -33,7 +33,13 @@ export interface VerifyHumanResult {
  * Classify the current request context. Log-only consumer contract in Stage 1:
  * callers may log `result.classification` but MUST NOT reject on it yet.
  */
-export async function classifyRequest(surface: string): Promise<VerifyHumanResult> {
+export async function classifyRequest(
+  surface: string,
+  requestHeaders: Headers
+): Promise<VerifyHumanResult> {
+  // Without the check's header the verdict says nothing about the sender: a person whose script did
+  // not load (5.1182) and a script that never ran our page look alike. Never read it as "bot".
+  const challenge = requestHeaders.has('x-is-human') ? 'present' : 'missing';
   try {
     // Dynamic import keeps the vendor SDK out of any non-route bundle and lets
     // test environments run without the module resolving Vercel-only context.
@@ -46,12 +52,14 @@ export async function classifyRequest(surface: string): Promise<VerifyHumanResul
     Logger.info('botid.classification', {
       surface,
       classification: result.classification,
+      challenge,
     });
     return result;
   } catch (error) {
     // Fail open (Stage-1 contract): classification unavailable, request proceeds.
     Logger.warn('botid.unavailable', {
       surface,
+      challenge,
       reason: error instanceof Error ? error.message : 'unknown',
     });
     return { classification: 'unavailable', isBot: false };

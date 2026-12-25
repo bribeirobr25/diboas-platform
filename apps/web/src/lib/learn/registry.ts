@@ -31,9 +31,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'money-objective',
     blocks: {
       beat2Media: 'calculatorVignettes',
-      beat3Tool: { kind: 'embeddedCalculator' },
-      extraNamespaces: ['tools-shared'], // UsdEquivalentBadge inside the embedded calculator
-      needsMarketData: true, // A8: prime the market snapshot before render
+      beat3Tool: 'compound-lesson',
       // Approved Talk-1 quiz (docs §5): Q1 correct = (b), Q2 correct = (a).
       quiz: { correctIndexes: [1, 0] },
     },
@@ -51,7 +49,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'compound-interest',
     next: 'pay-yourself-first',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/goal-savings' },
+      beat3Tool: 'goal-savings',
       example: { beat: 'beat3', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
@@ -70,7 +68,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'money-objective',
     next: 'ten-percent',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
       example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
@@ -89,7 +87,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'pay-yourself-first',
     next: 'seventy-percent',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/compound-interest' },
+      beat3Tool: 'compound-interest',
       example: { beat: 'beat3', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
@@ -108,7 +106,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'ten-percent',
     next: 'clearing-debt',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
       example: { beat: 'beat2', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
@@ -127,7 +125,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     prev: 'seventy-percent',
     next: 'putting-it-together',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'budget-example',
       example: { beat: 'beat1', list: 'body', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 0] },
@@ -145,7 +143,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     illustration: '/assets/learn/talk-07-hero.avif',
     prev: 'clearing-debt',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
       example: { beat: 'beat2', list: 'intro', index: 0 },
       ownClosingTitle: true,
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.

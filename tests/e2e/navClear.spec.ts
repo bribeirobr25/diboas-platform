@@ -21,8 +21,9 @@ const words = (page: Page) =>
     let sum = 0;
     const all = document.querySelectorAll('#main-content *:not(script, style)');
     for (const el of all) {
-      // Navigation and buttons are left off the paper on purpose.
-      if (el.closest('nav, button, a[href="#top"]')) continue;
+      // Navigation and buttons are left out on purpose. The button that opens a calculator is a link with the same
+      // words until the scripts run (docs #415): it counts as the button it becomes.
+      if (el.closest('nav, button, a[href="#top"], a[class*="toggle"]')) continue;
       if (!el.checkVisibility({ visibilityProperty: true })) continue;
       const text = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue!.trim());
       if (!text.length) continue;

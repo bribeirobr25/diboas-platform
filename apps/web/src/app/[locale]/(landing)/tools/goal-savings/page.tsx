@@ -7,7 +7,8 @@ import { ToolPage } from '@/components/Sections/ToolPage';
 import { CompoundInterestCalculator } from '@/components/Sections/CompoundInterestCalculator';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
-import { COMPOUND_TOOL_DEFAULTS, buildToolStructuredData } from '@/lib/tools';
+import { buildToolStructuredData } from '@/lib/tools';
+import { compoundToolSettings } from '@/lib/tools/panels';
 import { toolMetadata } from '@/lib/tools/metadata';
 import type { LocalePageProps } from '@/types/page';
 
@@ -26,7 +27,6 @@ export default async function GoalSavingsToolPage({ params }: LocalePageProps) {
     'learn-compound-interest',
     'landing-b2c',
   ]);
-  const defaults = COMPOUND_TOOL_DEFAULTS['goal-savings'];
 
   const structuredData = buildToolStructuredData({
     toolKey: 'goal-savings',
@@ -42,7 +42,7 @@ export default async function GoalSavingsToolPage({ params }: LocalePageProps) {
       <StructuredData data={[structuredData]} />
       <ToolPage toolKey="goal-savings" pageMessages={pageMessages}>
         <CompoundInterestCalculator
-          engine="tool"
+          {...compoundToolSettings('goal-savings', locale)}
           // C8 close (TOOLS_41_DEFECTS_FIX_PLAN.md §5.9, 2026-05-26):
           // hide the Forward/Retrospective toggle for USD locale. The
           // path-dependent engine silently delegates to the forward engine
@@ -50,13 +50,6 @@ export default async function GoalSavingsToolPage({ params }: LocalePageProps) {
           // showing identical numbers in both positions. Hiding it for `en`
           // removes the confusion; non-USD locales keep the toggle.
           enablePathDependent={locale !== 'en'}
-          recurringSliderMax={defaults.recurringSliderMax[locale]}
-          initialInput={{
-            amount: defaults.amount[locale],
-            cadence: defaults.cadence,
-            years: defaults.years,
-            locale,
-          }}
         />
       </ToolPage>
       <MinimalFooter

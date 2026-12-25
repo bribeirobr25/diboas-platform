@@ -14,8 +14,7 @@
     "monthlySavingsLabel": "Monthly savings",
     "monthlySavingsHelp": "What you can set aside each month",
     "targetMultiplierLabel": "Months of expenses to save",
-    "targetMultiplierHelp": "6 months is a common target",
-    "amountInvalid": "Enter an amount like 1,500 or 1,500.50."
+    "targetMultiplierHelp": "6 months is a common target"
   },
   "output": {
     "withDiboas": "With diBoaS",

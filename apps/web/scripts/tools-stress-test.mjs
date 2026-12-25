@@ -1009,7 +1009,7 @@ function runIdleCash() {
 
 function runMoneyJobs() {
   // Tool #11 — Money Jobs (M5). Constants mirror MONEY_JOBS_MODEL
-  // (apps/web/src/lib/money-jobs/calculator.ts — attested Bar 2026-07-10).
+  // (apps/web/src/lib/money-jobs/personalSplit.ts — attested Bar 2026-07-10).
   const MODEL = {
     essentialsShare: { en: 0.62, 'pt-BR': 0.61, es: 0.56, de: 0.47 },
     cushionMonths: 6,

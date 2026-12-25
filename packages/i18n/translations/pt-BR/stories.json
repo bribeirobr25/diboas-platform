@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "Ficou com curiosidade sobre a conta?",
-      "body": "Na <calculator>calculadora de juros compostos</calculator>, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
+      "body": "Na calculadora de juros compostos, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",
@@ -300,7 +300,7 @@
     },
     "nextStep": {
       "title": "Quer continuar explorando?",
-      "body": "Leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro, ou <franklin>Uma ajuda que atravessou gerações</franklin>, uma história real sobre juros e tempo. Na <history>calculadora de histórico de ativos</history>, você compara um valor inicial no passado com o valor de hoje em alguns investimentos. O passado ajuda a entender o que aconteceu; não prevê o que vem depois."
+      "body": "Leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro, ou <franklin>Uma ajuda que atravessou gerações</franklin>, uma história real sobre juros e tempo. Na calculadora de histórico de ativos, você compara um valor inicial no passado com o valor de hoje em alguns investimentos. O passado ajuda a entender o que aconteceu; não prevê o que vem depois."
     },
     "sources": {
       "compound": "Investor.gov (órgão que regula os investimentos nos EUA, SEC): juros compostos",

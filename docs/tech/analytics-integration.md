@@ -165,14 +165,14 @@ The two layers are NOT mirrors of each other — a single user action may emit o
 
 ### Calculator Events
 
-| Event Name                         | Constant                                  | Description                       |
-| ---------------------------------- | ----------------------------------------- | --------------------------------- |
-| `calculator_opened`                | `CALCULATOR_EVENTS.OPENED`                | Calculator component loads        |
-| `calculator_amount_changed`        | `CALCULATOR_EVENTS.AMOUNT_CHANGED`        | User changes the amount           |
-| `calculator_cadence_changed`       | `CALCULATOR_EVENTS.CADENCE_CHANGED`       | User changes contribution cadence |
-| `calculator_years_changed`         | `CALCULATOR_EVENTS.YEARS_CHANGED`         | User changes the horizon          |
-| `calculator_scenario_focused`      | `CALCULATOR_EVENTS.SCENARIO_FOCUSED`      | User focuses a scenario           |
-| `calculator_computation_completed` | `CALCULATOR_EVENTS.COMPUTATION_COMPLETED` | A computation resolves            |
+| Event Name                         | Constant                                  | Description                                                                                                                                                                                                              |
+| ---------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `calculator_opened`                | `CALCULATOR_EVENTS.OPENED`                | Calculator component loads on a tool page. Talk 1 sent it too until docs #415 (2026-12-25); a talk now sends `learn_tool_deeplink_clicked` with `inline: true` at the first opening, so the count falls without less use |
+| `calculator_amount_changed`        | `CALCULATOR_EVENTS.AMOUNT_CHANGED`        | User changes the amount                                                                                                                                                                                                  |
+| `calculator_cadence_changed`       | `CALCULATOR_EVENTS.CADENCE_CHANGED`       | User changes contribution cadence                                                                                                                                                                                        |
+| `calculator_years_changed`         | `CALCULATOR_EVENTS.YEARS_CHANGED`         | User changes the horizon                                                                                                                                                                                                 |
+| `calculator_scenario_focused`      | `CALCULATOR_EVENTS.SCENARIO_FOCUSED`      | User focuses a scenario                                                                                                                                                                                                  |
+| `calculator_computation_completed` | `CALCULATOR_EVENTS.COMPUTATION_COMPLETED` | A computation resolves                                                                                                                                                                                                   |
 
 Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table drifted from the constants — corrected 2026-07-17).
 
@@ -187,7 +187,7 @@ Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table dri
 | `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)                                                                                         |
 | `learn_cta_primary_clicked`   | The education-first primary (`target: 'calculator'`)                                                                                                      |
 | `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / app / tools / all-talks`; `all-talks` adds `position: top / end`).                                   |
-| `learn_tool_deeplink_clicked` | The talk → tool edge (embedded link or the toolCard)                                                                                                      |
+| `learn_tool_deeplink_clicked` | The talk → tool edge: the first opening of the calculator in the talk (`inline: true`), or a link to the tool's page                                      |
 | `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                                                                                               |
 | `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)                                                                             |
 | `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                                                                                           |

@@ -38,7 +38,7 @@ Phase I + audit-followup work added the following keys across all 4 locales. Tra
 
 **`tools-time-to-target.json`:** `output.cannotReach` rewritten from "—" to an explicit "Out of reach at this contribution…" sentence (Phase I.2)
 
-**`tools-inflation-impact.json`, `tools-currency-depreciation.json`:** `output.uncertaintyMedium` / `uncertaintyLow` — confidence-stratification footnotes (Phase I.1)
+**`tools-inflation-impact.json`:** `output.uncertaintyMedium` / `uncertaintyLow`; **`tools-currency-depreciation.json`:** `output.uncertaintyMedium` — confidence-stratification footnotes (Phase I.1)
 
 ## Translation Integration Layer
 

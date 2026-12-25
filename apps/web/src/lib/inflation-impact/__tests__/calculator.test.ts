@@ -8,6 +8,7 @@ import {
   calculateInflationImpactRetrospective,
   INFLATION_IMPACT_SCENARIO_USD_PERCENT,
 } from '../calculator';
+import { FALLBACK_MARKET_DATA_METADATA, INFLATION_RATES_MONTH } from '@/lib/market-data/constants';
 import { marketDataService } from '@/lib/market-data/service';
 import type { MarketDataSnapshot } from '@/lib/market-data/types';
 
@@ -100,5 +101,35 @@ describe('calculateInflationImpactRetrospective', () => {
 describe('Constants', () => {
   it('INFLATION_IMPACT_SCENARIO_USD_PERCENT = 7 (conservative only, founder F-6 ruling 2026-07-11)', () => {
     expect(INFLATION_IMPACT_SCENARIO_USD_PERCENT).toBe(7);
+  });
+});
+
+describe('the price of the same purchase later (docs #415)', () => {
+  it.each(['en', 'pt-BR', 'es', 'de'] as const)(
+    'should be the mirror image of what the amount still buys (%s)',
+    (country) => {
+      for (const years of [1, 2, 3, 40]) {
+        const r = calculateInflationImpactForward({ amount: 1000, years, country }, snapshot)!;
+        const rates = snapshot.inflationRates.rates[country];
+        expect(r.usesAverageRate).toBe(years > 2);
+        expect(r.inflationRate).toBe(years > 2 ? rates.average5y : rates.current);
+        expect(r.futurePrice).toBeCloseTo(1000 * (1 + r.inflationRate) ** years, 6);
+        expect(r.futurePrice * r.cashValueReal).toBeCloseTo(1000 * 1000, 3);
+      }
+    }
+  );
+
+  it('should name the month its 12-month rates and its 5-year averages end with', () => {
+    const month = new Date(`${INFLATION_RATES_MONTH}-01T00:00:00Z`).toLocaleDateString('en-US', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    for (const { current, average5y } of Object.values(
+      FALLBACK_MARKET_DATA_METADATA.inflationRates
+    )) {
+      expect(current.source).toContain(month);
+      expect(average5y.source).toContain(`to ${month}`);
+    }
   });
 });

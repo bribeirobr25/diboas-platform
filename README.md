@@ -17,7 +17,7 @@ diBoaS is a pre-launch marketing site with waitlist functionality, the Money Too
 - **i18n:** react-intl 6.8.9 (4 locales: en, pt-BR, es, de)
 - **Testing:** Vitest 5.1.2, @vitest/coverage-v8, Lighthouse CI, Playwright + axe-core (accessibility)
 - **Monitoring:** Sentry 10.78.x (errors; browser traces only after a consent that names them, none yet), PostHog (product analytics), GA4 (traffic), web-vitals
-- **Security:** DOMPurify 3.5.0, Upstash Redis (rate limiting), AES-256-GCM encryption, HMAC blind indexing
+- **Security:** DOMPurify 3.5.2, Upstash Redis (rate limiting), AES-256-GCM encryption, HMAC blind indexing
 - **Email:** Resend (transactional email with circuit breaker)
 - **Database:** Neon PostgreSQL (serverless)
 - **Component dev:** Storybook 10.5.x
@@ -180,7 +180,7 @@ Full reference: `docs/monitoring/INFRASTRUCTURE_GUIDE.md`.
 | `/security`                                | Security information                                                                                                                                                 |
 | `/learn`                                   | Learn start page: featured stories, one search over talks, stories and tools, three areas                                                                            |
 | `/learn/conversations`, `/learn/stories`   | Everything in one area                                                                                                                                               |
-| `/learn/<talk>`                            | The seven talks (3-beat talks + quiz + tool moment; Talk 1 embeds the calculator)                                                                                    |
+| `/learn/<talk>`                            | The seven talks (3-beat talks + quiz + tool moment; each opens a calculator in place)                                                                                |
 | `/tools`                                   | Money tools landing — purpose-grouped calculators (11 tools)                                                                                                         |
 | `/tools/money-jobs`                        | Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; the suite's entry point)                                                             |
 | `/tools/resources/adelaide-money-workbook` | Free 12-page workbook, to fill in or print, in four languages                                                                                                        |

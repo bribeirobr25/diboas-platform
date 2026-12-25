@@ -120,6 +120,8 @@ For the educational tools (the three `SCENARIO_RATES`, in USD), the same effecti
 
 ### Horizon-Matched Forward Projection (Added 2026-05-23, Phase D)
 
+> Since FX-16 (2026-05-26, above) this is only the fallback for a currency without a calibrated constant. All sixteen currencies have one, so no projection shown today uses this window, whatever the horizon.
+
 Per the tools-improvement plan v1.1 §6.1 (CTO Review H1): forward-projection FX depreciation is derived from `monthlySeries.fx[currency]` using a CONTINUOUS trailing-N-year window:
 
 ```

@@ -34,20 +34,12 @@ const STORIES: Record<string, { links: string[]; details: boolean; html: number 
     html: 33_300,
   },
   'franklin-compound-interest': {
-    links: [
-      '/tools/compound-interest',
-      '/learn/compound-interest',
-      '/learn/growth-is-not-a-straight-line',
-    ],
+    links: ['/learn/compound-interest', '/learn/growth-is-not-a-straight-line'],
     details: false,
-    html: 31_400,
+    html: 35_500,
   },
   'growth-is-not-a-straight-line': {
-    links: [
-      '/learn/compound-interest',
-      '/learn/franklin-compound-interest',
-      '/tools/asset-history',
-    ],
+    links: ['/learn/compound-interest', '/learn/franklin-compound-interest'],
     details: true,
     html: 31_000,
   },
@@ -236,16 +228,12 @@ test.describe('A gift designed to outlive its giver', () => {
     }
   });
 
-  test('should open the calculator and the conversation', async ({ page }) => {
-    for (const [name, path] of [
-      ['compound interest calculator', '/en/tools/compound-interest'],
-      ['How money can grow', '/en/learn/compound-interest'],
-    ]) {
-      await page.goto(`/en${FRANKLIN}`);
-      await settled(page);
-      await page.locator('article').getByRole('link', { name }).click();
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
-    }
+  // Its calculator opens on the page: toolPanels.spec.ts.
+  test('should open the conversation', async ({ page }) => {
+    await page.goto(`/en${FRANKLIN}`);
+    await settled(page);
+    await page.locator('article').getByRole('link', { name: 'How money can grow' }).click();
+    await expect(page).toHaveURL(/\/en\/learn\/compound-interest$/);
   });
 });
 

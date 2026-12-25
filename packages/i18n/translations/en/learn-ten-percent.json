@@ -27,11 +27,10 @@
     "intro": [
       "Suppose a person has enough surplus to put $300 aside each month.",
       "At a constant illustrative {scenarioConservative} rate over twelve years, $300 monthly contributions could reach **about {scenarioMonthlyResult}**. **Contributions alone total $43,200.** The difference is modeled growth; the approximate total is not guaranteed. Costs, taxes, inflation and currency changes are excluded in this illustration.",
-      "The standalone calculator explains its own assumptions. Enter an invented number or one that makes sense for the example you want to explore."
+      "The calculator explains its own assumptions. Enter an invented number or one that makes sense for the example you want to explore."
     ],
     "toolTagline": "A percentage is a description, not a promise.",
     "afterTool": "Does the amount still fit if the income changes?",
-    "toolDeepLink": "If you're curious: <link>Open the compound interest calculator</link>",
     "wrap": [
       "How much depends on the money available. The next conversation looks at the difference between income and spending."
     ],
