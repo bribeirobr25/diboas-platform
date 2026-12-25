@@ -56,7 +56,7 @@ export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) 
                   )}
                 </p>
                 {/* Savings change the reserve and not the headline: heard too. */}
-                {isShort && split.emergencyFundContribution === 0 ? null : (
+                {isShort && Math.round(split.emergencyFundContribution) === 0 ? null : (
                   <p className="sr-only">
                     {`${t('jobs.emergencyFund.label')}: ${fmt(split.emergencyFundContribution)}`}
                   </p>

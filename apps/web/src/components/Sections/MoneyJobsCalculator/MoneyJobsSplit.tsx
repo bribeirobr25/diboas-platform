@@ -92,7 +92,7 @@ export function PersonalSplit({
           meaning={meaning.essentials}
         />
         <JobCard label={label('working')} value={fmt(split.working)} meaning={meaning.working} />
-        {isShort && split.emergencyFundContribution === 0 ? null : (
+        {isShort && Math.round(split.emergencyFundContribution) === 0 ? null : (
           <JobCard
             label={label('emergencyFund')}
             value={fmt(split.emergencyFundContribution)}

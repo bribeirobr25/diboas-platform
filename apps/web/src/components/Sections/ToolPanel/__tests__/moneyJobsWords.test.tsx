@@ -257,4 +257,13 @@ describe.each(SUPPORTED_LOCALES)('the bar and the full fund in %s', (l) => {
     expect(container.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
     expect(seen()).not.toContain(fund);
   });
+
+  it('should have no card for a part that is rounded to 0', () => {
+    where.locale = l;
+    const { container } = withTexts(l, texts[`money-jobs ${l}`], <MoneyJobsContextual isShort />);
+    type(amounts(container)[0], '10');
+    type(amounts(container)[1], '9');
+    expect(container.querySelectorAll('[class*="jobCard"]')).toHaveLength(2);
+    expect(plain(results(container).textContent)).not.toContain(fund);
+  });
 });
