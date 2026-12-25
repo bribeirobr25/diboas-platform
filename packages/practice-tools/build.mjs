@@ -10,7 +10,8 @@ const TRANSLATIONS = join(HERE, '../i18n/translations');
 /** Whole blocks of a catalogue, never single keys: a new key inside them is packed by itself. */
 const TEXTS = {
   'tools-emergency-fund': ['inputs', 'output', 'contextual'],
-  'tools-shared': ['scenarios', 'labels', 'warnings'],
+  'tools-inflation-impact': ['inputs', 'contextual'],
+  'tools-shared': ['inputs', 'scenarios', 'labels', 'warnings'],
 };
 const STAND_INS = new Set([
   '@/components/Providers',
@@ -120,7 +121,15 @@ function styles(css) {
   // The panel is narrower than the window, so widths are measured on the panel.
   // Fields as in the Practice form: an outline of 3:1, and 16px, below which an iPhone zooms the page.
   const fields = 'input[type][id]{border-color:var(--color-slate-500);font-size:max(16px,1rem)}';
-  const own = base + css.replace(/@media ?\((max|min)-width:/g, '@container ($1-width:') + fields;
+  // A choice of up to four: whole rows, and the chosen one marked with an outline of 3:1 as well.
+  const choices =
+    '[role=group]{display:grid;grid-template-columns:minmax(0,1fr)}' +
+    '@container (min-width:300px){[role=group]{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+    '[role=group]>[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--color-slate-500)}' +
+    // High contrast drops shadows and backgrounds.
+    '@media (forced-colors:active){[role=group]>[aria-pressed=true]{border:2px solid Highlight}}';
+  const own =
+    base + css.replace(/@media ?\((max|min)-width:/g, '@container ($1-width:') + fields + choices;
   return `:host{${tokens(own)}}${own}`;
 }
 

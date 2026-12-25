@@ -27,11 +27,10 @@
     "intro": [
       "Stell dir jemanden vor, der genug Überschuss hat, um monatlich 300 € zurückzulegen.",
       "Bei angenommenen konstanten {scenarioConservative} über zwölf Jahre könnten monatliche Einzahlungen von 300 € im Modell **etwa {scenarioMonthlyResult}** ergeben. **Die Einzahlungen allein ergeben 43.200 €.** Der Unterschied ist errechneter Ertrag; die geschätzte Gesamtsumme ist nicht garantiert. Kosten, Steuern, Inflation und Wechselkursänderungen sind nicht berücksichtigt.",
-      "Der separate Rechner erklärt seine eigenen Wechselkursannahmen. Verwende ausgedachte Zahlen oder solche, die zu dem Beispiel passen, das du betrachten möchtest."
+      "Der Rechner erklärt seine eigenen Wechselkursannahmen. Verwende ausgedachte Zahlen oder solche, die zu dem Beispiel passen, das du betrachten möchtest."
     ],
     "toolTagline": "Ein Prozentsatz beschreibt eine Summe. Er verspricht nichts.",
     "afterTool": "Wäre der Betrag auch bei einem anderen Einkommen möglich?",
-    "toolDeepLink": "Falls du neugierig bist: <link>Zinseszins-Rechner öffnen</link>",
     "wrap": [
       "Wie viel zurückgelegt werden kann, hängt davon ab, was verfügbar ist. Als Nächstes sprechen wir über den Unterschied zwischen Einkommen und Ausgaben."
     ],

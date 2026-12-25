@@ -9,9 +9,11 @@ import path from 'node:path';
 import type { ComponentType, PropsWithChildren } from 'react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { flattenMessages, SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
+import type { PanelTool } from '@/lib/tools/panels';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: PropsWithChildren<{ href: string }>) => (
@@ -22,8 +24,19 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
 import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
 
-const TIMELINES = [
-  { namespace: 'gold-history', timeline: goldTimeline, Page: GoldHistoryPage },
+/** `panel`: the calculator inside its stories, whose words the page brings along; none for a timeline without one. */
+const TIMELINES: {
+  namespace: string;
+  timeline: typeof goldTimeline;
+  Page: ComponentType;
+  panel?: PanelTool;
+}[] = [
+  {
+    namespace: 'gold-history',
+    timeline: goldTimeline,
+    Page: GoldHistoryPage,
+    panel: 'currency-depreciation',
+  },
   { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage },
 ];
 /** By hand: the address and the title a reader must be given. */
@@ -52,11 +65,11 @@ const messages = (namespace: string, locale: string) =>
   ) as Record<string, string>;
 const open = (namespace: string, hash: string) =>
   history.replaceState(null, '', `/en/learn/${namespace}${hash}`);
-const renderPage = (Page: ComponentType, namespace: string, locale: string) =>
+const renderPage = (Page: ComponentType, locale: string, texts: Record<string, string>) =>
   render(
     <IntlProvider
       locale={locale}
-      messages={messages(namespace, locale)}
+      messages={texts}
       onError={(err) => {
         throw err;
       }}
@@ -84,14 +97,15 @@ it('should know every timeline there is', () => {
   ).toEqual(TIMELINES.map((t) => t.namespace));
 });
 
-describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page }) => {
+describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panel }) => {
   it.each(SUPPORTED_LOCALES)(
     `should render every story of ${namespace} and its ways on without a broken message in %s`,
     async (locale) => {
       const m = messages(namespace, locale);
+      const words = panel ? await loadPanelMessages(locale as SupportedLocale, panel) : {};
       for (const e of timeline.events) {
         open(namespace, `#story-${e.id}`);
-        renderPage(Page, namespace, locale);
+        renderPage(Page, locale, { ...m, ...words });
         const dialog = await screen.findByRole('dialog');
         const text = dialog.textContent ?? '';
         for (const field of ['title', 'lead', 'whatHappened', 'whyItMatters', 'limits'])

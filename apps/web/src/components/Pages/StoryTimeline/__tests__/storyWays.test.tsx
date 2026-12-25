@@ -9,10 +9,11 @@ import path from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { IntlProvider } from 'react-intl';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages } from '@diboas/i18n/server';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
@@ -33,9 +34,8 @@ it('should know every timeline there is', () => {
   expect(TIMELINES.map((t) => t.namespace).sort()).toEqual(found.sort());
 });
 
-/** By hand: which calculator each tool link opens, and the words it must carry. */
+/** By hand: which tool page a link opens, and the words it must carry. */
 const TOOLS = {
-  currency: ['/tools/currency-depreciation', 'story-timeline.ui.currency'],
   inflation: ['/tools/inflation-impact', 'story-timeline.ui.inflation'],
 } as const;
 const messages = (namespace: string) =>
@@ -61,7 +61,7 @@ const renderAt = (namespace: string, Page: ComponentType, hash = '') => {
   render(
     <IntlProvider
       locale="en"
-      messages={messages(namespace)}
+      messages={{ ...messages(namespace), ...panelTexts }}
       onError={(err) => {
         throw err;
       }}
@@ -82,6 +82,11 @@ const namedIds = () =>
       )
   );
 
+/** The calculator that opens in a story brings its own words. */
+let panelTexts: Record<string, string> = {};
+beforeAll(async () => {
+  panelTexts = await loadPanelMessages('en', 'currency-depreciation');
+});
 beforeEach(() => {
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
   Element.prototype.scrollIntoView = vi.fn();
@@ -157,6 +162,14 @@ describe.each(TIMELINES)('the ways through $namespace', ({ namespace, timeline, 
           links.filter(([to]) => to === href),
           `${e.id}: ${tool}`
         ).toEqual(e.tool === tool ? [[href, m[words]]] : []);
+      // The currency calculator opens right there, after the explanation and before the sources.
+      const opens = within(dialog).queryByRole('button', { name: 'Try: Currency Depreciation' });
+      expect(opens !== null, `${e.id}: calculator`).toBe(e.tool === 'currency');
+      if (opens) {
+        const order = [m[`${namespace}.stories.${e.id}.limits`], opens.textContent, ui('sources')];
+        const at = order.map((words) => dialog.textContent!.indexOf(words!));
+        expect(at).toEqual([...at].sort((a, b) => a - b));
+      }
       const buttons = within(dialog)
         .getAllByRole('button')
         .map((b) => b.textContent ?? '');

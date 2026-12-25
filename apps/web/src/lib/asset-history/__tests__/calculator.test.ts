@@ -13,7 +13,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect, beforeAll } from 'vitest';
-import { calculateAssetHistoryDcaReplay, AssetHistoryDataError } from '../calculator';
+import {
+  calculateAssetHistoryDcaReplay,
+  AssetHistoryDataError,
+  gainPercent,
+  isLoss,
+} from '../calculator';
 import { marketDataService } from '@/lib/market-data';
 import { assetHistoryDcaReplay as harnessReplay } from '../../../../scripts/tools-stress-test.mjs';
 
@@ -289,5 +294,22 @@ describe('calculateAssetHistoryDcaReplay — cross-currency FX-path (2026-05-23)
     });
     expect(eur.terminalValue).toBeGreaterThan(0);
     expect(Number.isFinite(eur.terminalValue)).toBe(true);
+  });
+});
+
+describe('gainPercent and isLoss', () => {
+  it('should call a loss a loss when it is too small for the figure shown, and never write "-0"', () => {
+    const tiny = { totalContributed: 1000, terminalValue: 999.7 };
+    expect(Object.is(gainPercent(tiny), 0)).toBe(true);
+    expect(isLoss(tiny)).toBe(true);
+    const even = { totalContributed: 1000, terminalValue: 1000 };
+    expect(gainPercent(even)).toBe(0);
+    expect(isLoss(even)).toBe(false);
+  });
+
+  it('should round to one decimal, in both directions', () => {
+    expect(gainPercent({ totalContributed: 800, terminalValue: 1000 })).toBe(25);
+    expect(gainPercent({ totalContributed: 1000, terminalValue: 998.7 })).toBe(-0.1);
+    expect(gainPercent({ totalContributed: 0, terminalValue: 5 })).toBe(0);
   });
 });

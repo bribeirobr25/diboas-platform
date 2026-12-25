@@ -62,14 +62,13 @@
       "Puedes usar cantidades inventadas. Elige la frecuencia y el plazo. El gráfico compara una referencia bancaria estimada en la moneda del idioma seleccionado con tres tipos ilustrativos; no conoce tu cuenta.",
       "El cálculo supone tipos anuales constantes y aportaciones equivalentes mensuales. No refleja las oscilaciones reales del mercado ni predice el futuro."
     ],
-    "calculatorTagline": "Compara los supuestos.",
-    "afterCalculator": "¿Qué cambia si solo cambia la cantidad o el plazo?",
-    "toolDeepLink": "¿Quieres explorar la calculadora por separado? <link>Abrir la herramienta de interés compuesto</link>",
+    "toolTagline": "Compara los supuestos.",
+    "afterTool": "¿Qué cambia si solo cambia la cantidad o el plazo?",
     "wrap": [
       "No necesitas una aplicación concreta para entender el interés compuesto. Un objetivo da significado a esa cifra. De eso hablaremos a continuación."
     ],
     "cta": {
-      "primary": "Volver a la calculadora",
+      "primary": "Volver al ejemplo",
       "next": "Después: {title}",
       "secondary": "Pronto llegarán más conversaciones",
       "prev": "Anterior: {title}",
@@ -79,7 +78,6 @@
   "calculator": {
     "amountLabel": "Cantidad",
     "oneTimeAmountLabel": "Depósito inicial",
-    "amountAriaLabel": "Cantidad por período",
     "cadenceLabel": "Con qué frecuencia",
     "cadenceOptions": {
       "oneTime": "Una sola vez",
@@ -91,7 +89,7 @@
       "yearly": "Una vez al año"
     },
     "yearsLabel": "Años",
-    "yearsTooltip": "Una sola vez = depósito único al inicio. Diario usa 365 días; semanal 52; mensual 12; trimestral 4; semestral 2; anual 1.",
+    "yearsTooltip": "Una sola vez = depósito único al inicio. Diario usa 365 días; semanal 52; mensual 12; cada 3 meses 4; cada 6 meses 2; una vez al año 1.",
     "outputBank": "Tu banco",
     "outputConservative": "Conservador ({scenarioConservative})",
     "outputHistorical": "Histórico ({scenarioHistorical})",
@@ -102,7 +100,6 @@
     "tableHeaderScenario": "Escenario",
     "tableHeaderRate": "Tipo anual",
     "tableHeaderTotal": "Después de {years, plural, one {# año} other {# años}}",
-    "loadingState": "Calculando…",
     "calibrationNote": "Los tres ejemplos usan tipos anuales constantes: {scenarioConservative}, {scenarioHistorical} y {scenarioOptimistic}. No representan garantías, trayectorias históricas reales ni probabilidades de resultados. La referencia bancaria es una estimación vinculada al idioma, no el tipo de tu propia cuenta. El modelo de la lección excluye inflación, cambio de divisa, gastos e impuestos."
   },
   "quiz": {

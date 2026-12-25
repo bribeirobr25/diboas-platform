@@ -130,5 +130,13 @@
   "lessonLink": {
     "label": "Willst du zuerst das Warum?",
     "linkText": "Wie Geld wachsen kann: das Gespräch über zwölf Jahre"
+  },
+  "contextual": {
+    "headline": "{amount} bleiben in diesem Beispiel nach den geschätzten notwendigen Ausgaben übrig.",
+    "essentials": "Notwendige Ausgaben in diesem Beispiel: Miete, Essen und Rechnungen.",
+    "working": "Geschätzter Rest nach den notwendigen Ausgaben; weitere Verpflichtungen können noch offen sein.",
+    "emergencyFund": "In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.",
+    "modelled": "Modellbetrag",
+    "maximum": "Höchstbetrag unter diesen Annahmen"
   }
 }

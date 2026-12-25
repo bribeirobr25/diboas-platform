@@ -3,14 +3,14 @@
  *
  * Two modes:
  *   - Forward: 3 outcomes (cash idle / bank local / digital-dollar hedged).
- *     Uses `resolveHorizonMatchedDepreciation` — a horizon-matched CAGR from
- *     `monthlySeries.fx[currency]`.
+ *     Uses `resolveHorizonMatchedDepreciation`: the calibrated yearly change of
+ *     the currency, the same for every horizon (FX-16 D1). Only without one is it
+ *     worked out from `monthlySeries.fx[currency]`.
  *   - Retrospective: 2010 → 2026 USD-equivalent comparison. Uses the locked
  *     `historicalRateStart` / `historicalRateEnd` anchor pair from Phase A.
  *
  * **Important (C28):** the two modes deliberately use DIFFERENT depreciation
- * sources. Forward needs a horizon-matched CAGR (the relevant trailing window
- * for the chosen horizon). Retrospective uses the fixed Jan-2010 → now anchor
+ * sources. Forward uses an assumed yearly change (the page says so). Retrospective uses the fixed Jan-2010 → now anchor
  * pair (exact endpoints, not a derived CAGR). The dual-source asymmetry is
  * documented + intentional; Phase 5 §5.5 adds copy to explain it to users.
  *
@@ -104,7 +104,7 @@ export interface CurrencyDepreciationForwardResult {
   readonly bankLocal: number;
   readonly usdcLocal: number;
   readonly diboasGain: number;
-  /** Effective depreciation used (horizon-matched). 0 for USD locale. */
+  /** Yearly change used, of the dollar's price in this currency. 0 for USD locale. */
   readonly depreciation: number;
   /**
    * Bank rate used (percent, NOT decimal) — for display.
@@ -181,6 +181,37 @@ export function calculateCurrencyDepreciationForward(
     // Null for currencies without a bank-rate proxy (FX-16 D3); UI hides the
     // bank card on null. Components MUST handle null — type-checked.
     bankRatePercent: bankRate,
+  };
+}
+
+export interface CurrencyDollarComparison {
+  readonly cash: number;
+  /** `null` where the currency has no bank-rate reference. */
+  readonly bank: number | null;
+  readonly dollar: number;
+  readonly depreciation: number;
+  readonly bankRatePercent: number | null;
+}
+
+/**
+ * The same amount in each example, all measured alike: its value in US dollars, written in the local currency at
+ * today's exchange rate. In the forward result only the cash figure is measured so; the other two are future local
+ * money, which a falling currency makes larger without anybody owning more.
+ */
+export function compareInDollars(
+  input: CurrencyDepreciationForwardInput,
+  snapshot: MarketDataSnapshot
+): CurrencyDollarComparison | null {
+  const forward = calculateCurrencyDepreciationForward(input, snapshot);
+  if (!forward) return null;
+  const { depreciation, bankRatePercent } = forward;
+  const inDollars = (value: number) => value / Math.pow(1 + depreciation, input.years);
+  return {
+    cash: forward.cashUsdEquivalent,
+    bank: bankRatePercent === null ? null : inDollars(forward.bankLocal),
+    dollar: inDollars(forward.usdcLocal),
+    depreciation,
+    bankRatePercent,
   };
 }
 

@@ -14,8 +14,7 @@
     "monthlySavingsLabel": "Monatliche Ersparnis",
     "monthlySavingsHelp": "Was du jeden Monat zur Seite legen kannst",
     "targetMultiplierLabel": "Monate Ausgaben sparen",
-    "targetMultiplierHelp": "6 Monate sind ein üblicher Zielwert",
-    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
+    "targetMultiplierHelp": "6 Monate sind ein üblicher Zielwert"
   },
   "output": {
     "withDiboas": "Mit diBoaS",

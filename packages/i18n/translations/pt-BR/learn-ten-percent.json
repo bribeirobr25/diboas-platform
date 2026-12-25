@@ -27,11 +27,10 @@
     "intro": [
       "Imagina uma pessoa com sobra suficiente para separar R$ 300 por mês.",
       "A uma taxa ilustrativa constante de {scenarioConservative} durante doze anos, os aportes mensais de R$ 300 poderiam chegar a **cerca de {scenarioMonthlyResult}**. **Só os aportes somam R$ 43.200.** A diferença é rendimento calculado no modelo; o valor aproximado não é garantido. O exemplo não inclui custos, impostos, inflação ou câmbio.",
-      "A calculadora separada tem suas próprias explicações sobre hipóteses de câmbio. Use números inventados ou os que fazem sentido para a situação que quer explorar."
+      "A calculadora tem suas próprias explicações sobre hipóteses de câmbio. Use números inventados ou os que fazem sentido para a situação que quer explorar."
     ],
     "toolTagline": "Porcentagem descreve um valor; não é promessa.",
     "afterTool": "O valor ainda caberia se a renda mudasse?",
-    "toolDeepLink": "Se tiver curiosidade: <link>Abrir a calculadora de juros compostos</link>",
     "wrap": [
       "Quanto dá para guardar depende do dinheiro disponível. No próximo papo, falamos sobre a diferença entre renda e despesas."
     ],

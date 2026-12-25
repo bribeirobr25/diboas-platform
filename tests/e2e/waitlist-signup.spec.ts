@@ -96,6 +96,31 @@ test.describe('Waitlist signup — happy path', () => {
     expect(posted[0]).not.toHaveProperty('attributionConsent');
   });
 
+  // HUMAN-CHECK-1 (5.1182): the first request used to fail and the automatic second try waited for
+  // ever, so the button stayed on "loading" and nothing was sent.
+  for (const [name, play] of [
+    ['is blocked', 'abort'],
+    ['loads but never answers', 'empty'],
+  ] as const) {
+    test(`signs up once when the robot check ${name}`, async ({ page }) => {
+      let asked = 0;
+      await page.route('**/149e9513-*/**', (route) => {
+        asked += 1;
+        return play === 'abort'
+          ? route.abort()
+          : route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      });
+      await page.goto('/en/business#waitlist');
+      const waitlistSection = page.locator('#waitlist');
+      await waitlistSection.waitFor({ state: 'visible', timeout: 15_000 });
+      await waitlistSection.locator('input[name="email"]').first().fill('e2e+check@example.com');
+      await waitlistSection.locator('form button[type="submit"]').first().click();
+      await expect(waitlistSection.getByText('421')).toBeVisible({ timeout: 10_000 });
+      expect(asked).toBeGreaterThan(0);
+      expect(posted).toHaveLength(1);
+    });
+  }
+
   test('posts tool_money_jobs from the Money Jobs gate', async ({ page }) => {
     await page.goto('/en/tools/money-jobs');
     // the gate appears under a computed split; enter an amount if the page opens without one

@@ -196,7 +196,7 @@
     },
     "nextStep": {
       "title": "Curious about the arithmetic?",
-      "body": "In the <calculator>compound interest calculator</calculator> you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money. When the change is not fixed, the value can also fall: <growth>Growth is not a straight line</growth>."
+      "body": "In the compound interest calculator you can choose an amount and a number of years. Its rates are preset examples, not the 5% used here, and not a promise. Or read <talk>How money can grow</talk>, one of our conversations about money. When the change is not fixed, the value can also fall: <growth>Growth is not a straight line</growth>."
     },
     "sources": {
       "order-1990": "Massachusetts: official record of Franklin's gift (Executive Order 294, 1990)",
@@ -300,7 +300,7 @@
     },
     "nextStep": {
       "title": "Keep exploring",
-      "body": "Read <talk>How money can grow</talk>, one of our conversations about money, or <franklin>A gift designed to outlive its giver</franklin>, a true story about interest and time. In the <history>asset history calculator</history> you can compare a past starting amount with its value today for some investments. The past helps explain what happened; it does not predict what comes next."
+      "body": "Read <talk>How money can grow</talk>, one of our conversations about money, or <franklin>A gift designed to outlive its giver</franklin>, a true story about interest and time. In the asset history calculator you can compare a past starting amount with its value today for some investments. The past helps explain what happened; it does not predict what comes next."
     },
     "sources": {
       "compound": "Investor.gov (US securities regulator, SEC): compound interest",
