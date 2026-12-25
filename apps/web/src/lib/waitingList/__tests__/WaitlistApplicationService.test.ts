@@ -94,6 +94,7 @@ import { sql } from '@/lib/database/client';
 import * as rateLimiter from '@/lib/security/rateLimiter';
 import * as encryption from '@/lib/security/encryption';
 import { EncryptionUnavailableError } from '@/lib/errors/domainErrors';
+import { REFERRAL_CONFIG } from '@/lib/waitingList/constants';
 
 const mockedSql = sql as unknown as Mock;
 
@@ -433,6 +434,49 @@ describe('WaitlistApplicationService.confirmDeletion', () => {
  * ⛑ RETENTION-1 guard 5 (P14 review): every send states whether its delivery is recorded, and
  * only the completion email (sent after erasure) is not; the other three still record theirs.
  */
+/** 5.1184: the count is read while the email is being sent, so these calls carry more than data. */
+describe('WaitlistApplicationService.submitSignup emails', () => {
+  const REFERRER = { email: 'ref@example.com', referralCode: 'REF1', locale: 'es' };
+  const PAGE_URL = 'https://diboas.com/en/email-preferences';
+  const sent = (template: string) =>
+    vi.mocked(emailModule.sendEmailAsync).mock.calls.find(([o]) => o.template === template)?.[0];
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    (store.exists as Mock).mockResolvedValue(false);
+    (store.addEntry as Mock).mockResolvedValue({ id: 'wl_9', position: 42, tier: 'early' });
+    (store.getByReferralCode as Mock).mockResolvedValue(REFERRER);
+    (store.processReferral as Mock).mockResolvedValue({ ...REFERRER, referralCount: 2 });
+    const result = await new WaitlistApplicationService().submitSignup({
+      email: 'new@example.com',
+      gdprAccepted: true,
+      locale: 'de',
+      referredBy: `${REFERRAL_CONFIG.codePrefix}${'A'.repeat(REFERRAL_CONFIG.codeLength)}`,
+    });
+    expect(result.ok).toBe(true);
+  });
+
+  it('should send the welcome email with the places left as extra data', async () => {
+    const welcome = sent('welcome');
+    expect(welcome).toMatchObject({
+      method: 'sendWelcome',
+      recipient: 'new@example.com',
+      locale: 'de',
+      data: { position: 42, unsubscribeUrl: PAGE_URL },
+    });
+    expect(await welcome?.enrichData?.()).toEqual({ foundingMemberSpotsRemaining: 1100 });
+  });
+
+  it('should tell the referrer in their own language, with a way to unsubscribe', () => {
+    expect(sent('referral-success')).toMatchObject({
+      method: 'sendReferralSuccess',
+      recipient: REFERRER.email,
+      locale: 'es',
+      data: { referralCount: 2, invitesRemaining: 3, unsubscribeUrl: PAGE_URL },
+    });
+  });
+});
+
 describe('RETENTION-1 guard 5 · which sends are recorded', () => {
   const source = readFileSync(join(__dirname, '../WaitlistApplicationService.ts'), 'utf8');
   const sends = [...source.matchAll(/sendEmailAsync\(\{([\s\S]*?)\}\)/g)].map((m) => ({
