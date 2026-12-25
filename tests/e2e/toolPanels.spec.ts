@@ -95,12 +95,20 @@ for (const [path, tool] of PLACES)
       await open(page);
       await page.waitForLoadState('networkidle');
       const kept = () =>
-        page.evaluate(() => [
-          location.href,
-          document.cookie,
-          JSON.stringify({ ...localStorage }),
-          JSON.stringify({ ...sessionStorage }),
-        ]);
+        page.evaluate(() => {
+          // The site notes its own start some seconds after the page has opened; any other line would count.
+          const { diboas_logs: log = '[]', ...local } = { ...localStorage };
+          const lines = (JSON.parse(log) as { message: string }[])
+            .map(({ message }) => message)
+            .filter((message) => message !== 'Error reporting service initialized');
+          return [
+            location.href,
+            document.cookie,
+            JSON.stringify(local),
+            JSON.stringify({ ...sessionStorage }),
+            ...lines,
+          ];
+        });
       const before = await kept();
       const sent: string[] = [];
       page.on('request', (r) => {
