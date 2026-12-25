@@ -39,6 +39,8 @@ const TEXTS = {
  */
 const OWN_TEXTS = {
   en: {
+    'tools-money-jobs.contextual.headline':
+      '{amount} remains after estimated essential expenses in this example.',
     'tools-money-jobs.inputs.essentialsLabel': 'Monthly essential expenses',
     'tools-money-jobs.jobs.essentials.label': 'Essential expenses',
     'tools-money-jobs.jobs.working.label': 'Left after essential expenses',
