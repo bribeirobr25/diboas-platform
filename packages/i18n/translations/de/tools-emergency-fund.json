@@ -14,17 +14,33 @@
     "monthlySavingsLabel": "Monatliche Ersparnis",
     "monthlySavingsHelp": "Was du jeden Monat zur Seite legen kannst",
     "targetMultiplierLabel": "Monate Ausgaben sparen",
-    "targetMultiplierHelp": "6 Monate sind ein üblicher Zielwert"
+    "targetMultiplierHelp": "6 Monate sind ein üblicher Zielwert",
+    "amountInvalid": "Gib einen Betrag wie 1.500 oder 1.500,50 ein."
   },
   "output": {
     "withDiboas": "Mit diBoaS",
     "withBank": "Mit deiner Bank",
-    "monthsLabel": "{months} Monate",
+    "monthsLabel": "{months, plural, one {# Monat} other {# Monate}}",
     "yearsLabel": "{years} Jahre",
     "saved": "Eingesparte Zeit",
     "targetLabel": "Ziel: {amount}",
     "noResult": "Bei dieser Sparrate bleibt das Ziel außer Reichweite. Ein höherer monatlicher Betrag ändert das.",
     "unreachable": "Bei dieser Sparrate übertrifft die Inflation die Rendite deiner Bank."
+  },
+  "contextual": {
+    "returnLabel": "Beispiel mit angenommener Rendite",
+    "returnRate": "Angenommener Zins: {rate} pro Jahr",
+    "returnRateUsd": "Angenommener Zins: {rate} pro Jahr, in US-Dollar",
+    "bankLabel": "Geschätzter Bankzins als Referenz",
+    "bankRate": "{rate} pro Jahr",
+    "difference": "Unterschied in der geschätzten Dauer",
+    "noResult": "Unter diesen Annahmen erreicht das Modell das Ziel im berechenbaren Zeitraum nicht.",
+    "over30Years": "In diesem Beispiel dauert es mehr als 30 Jahre, das Ziel zu erreichen.",
+    "assumptionsTitle": "Was dieses Beispiel annimmt",
+    "inflationNote": "Die Preise steigen um {inflation} pro Jahr, und das Ziel steigt mit. Deshalb kann es länger dauern, als einen festen Betrag zu sparen.",
+    "currencyNote": "Der US-Dollar gewinnt pro Jahr {change} gegenüber dem Euro. Das zählt nur beim ersten Ergebnis.",
+    "rateNote": "Beide Zinssätze sind Annahmen, keine Prognose.",
+    "disclaimer": "Nur als Bildungsprojektion. Keine Anlageberatung. Wertentwicklung der Vergangenheit ist kein verlässlicher Indikator für zukünftige Ergebnisse. Jede Anlage birgt Risiken; du kannst Geld verlieren. diBoaS bietet keine Anlageberatung."
   },
   "vignette": {
     "bankHeadline": "vs. {bankTime} mit deiner Bank",

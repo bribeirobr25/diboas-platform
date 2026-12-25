@@ -14,7 +14,7 @@
   },
   "output": {
     "targetLine": "{target} erreichen…",
-    "monthsLabel": "{months} Monate",
+    "monthsLabel": "{months, plural, one {# Monat} other {# Monate}}",
     "yearsLabel": "{years} Jahre",
     "cannotReach": "Mit dieser Sparrate nicht erreichbar. Ein höherer monatlicher Betrag oder ein kleineres Ziel rückt es in Reichweite."
   },

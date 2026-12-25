@@ -7,7 +7,7 @@ export { calculateCompoundProjectionHedged } from './calculatorHedged';
 export { calculateCompoundProjectionPathDependent } from './calculatorPathDependent';
 export { convertCadenceToMonthly, isOneTime } from './cadence';
 export { SCENARIO_RATES, type ScenarioKey } from './scenarios';
-export { formatCurrency, formatPercent, getCurrencyCode } from './format';
+export { formatCurrency, formatNumber, formatPercent, getCurrencyCode } from './format';
 export {
   CALCULATOR_EVENTS,
   DEBOUNCE_MS,
