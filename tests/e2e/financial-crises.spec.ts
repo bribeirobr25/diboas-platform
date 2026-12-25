@@ -42,6 +42,8 @@ test.describe('Financial crises journeys', () => {
       ['asia-1997', 'japan-1997'],
       ['svb', 'credit-suisse'],
     ]) {
+      // A new visit each time: an address typed milliseconds after a step races the router's own write.
+      await page.goto('about:blank');
       await page.goto(`/en${PATH}#story-${first}`);
       await settled(page);
       await expect(story(page).getByRole('heading', { level: 2 }).first()).toHaveText(
