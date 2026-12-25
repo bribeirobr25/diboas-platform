@@ -325,6 +325,15 @@ describe('percentages and years', () => {
     }
   });
 
+  it.each(PERCENT)('should take a long $tool rate, up to its limit', async (field) => {
+    const page = await show(field.tool, 'de');
+    page.type(field.index, '0,12345');
+    expect(signature()).toMatchObject({ [field.key]: 0.12345 });
+    page.type(field.index, '1000');
+    expect(page.waiting()).toBe(0);
+    expect(Number(page.fields()[field.index].value)).toBeLessThanOrEqual(50);
+  });
+
   it.each(PERCENT)('should bring the last $tool rate back when left empty', async (field) => {
     const page = await show(field.tool, 'de');
     page.type(field.index, '1,25');

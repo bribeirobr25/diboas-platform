@@ -14,7 +14,7 @@ interface ControlledNumber {
 }
 
 /** A rate has no thousands, so a comma and a dot are both its decimal sign in every language; ".5" is 0.5. */
-const PERCENT = /^(?=[.,]?\d)(\d{0,3})(?:[.,](\d{0,4}))?\s*%?$/;
+const PERCENT = /^(?=[.,]?\d)(\d*)(?:[.,](\d*))?\s*%?$/;
 
 export function useControlledPercent({
   value,
