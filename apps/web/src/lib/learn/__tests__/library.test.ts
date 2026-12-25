@@ -229,11 +229,23 @@ describe('the featured stories', () => {
     });
   });
 
+  it('should open every list with a story that has a picture, and leave out Bitcoin', () => {
+    for (const { from, stories } of FEATURED) {
+      expect(featuredFor(day(from)), from).toEqual(stories);
+      expect(featuredPicture(stories[0]), from).toBeTruthy();
+      // It has its own place in the menu.
+      expect(stories, from).not.toContain('bitcoin-history');
+    }
+  });
+
   it.each(SUPPORTED_LOCALES)(
     'should describe every picture in %s and name its licence where it has one',
     async (l) => {
-      const { featured } = await loadLibrary(l, day('2026-12-25'));
-      expect(featured.map((f) => f.id)).toEqual(featuredFor(day('2026-12-25')));
+      const all = await Promise.all(FEATURED.map(({ from }) => loadLibrary(l, day(from))));
+      expect(all.map((list) => list.featured.map((f) => f.id))).toEqual(
+        FEATURED.map((f) => f.stories)
+      );
+      const featured = all.flatMap((list) => list.featured);
       for (const { picture, id } of featured) {
         if (!picture) continue;
         expect(picture.alt, id).toMatch(/ /);

@@ -394,11 +394,11 @@
     }
   },
   "dollar-role-scenarios": {
-    "title": "Was wäre, wenn sich die Rolle des Dollars weltweit ändern würde?",
+    "title": "Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?",
     "searchTitle": "Was wäre, wenn sich die Rolle des US-Dollars ändern würde?",
-    "description": "Welche Rolle spielt der Dollar in Handel, Reserven und Schulden? Was sich tatsächlich verändert hat und vier mögliche Szenarien für Preise und Kredite.",
+    "description": "Welche Rolle spielt der Dollar in Handel, Reserven und Schulden? Was sich verändert hat, vier mögliche Szenarien und was sie für Preise und Kredite bedeuten.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Hypothetische Szenarien · 8 Min. Lesezeit",
+    "format": "Hypothetische Szenarien · 9 Min. Lesezeit",
     "subtitle": "Vom Preis einer Reise bis zu den Kosten eines Kredits: Entdecke, wie internationale Währungen den Alltag berühren und was geschehen könnte, wenn sich ihre Rollen verschieben.",
     "sections": {
       "opening": {
@@ -411,7 +411,7 @@
       "jobs": {
         "title": "Eine Währung, mehrere Aufgaben",
         "body": [
-          "In den USA nutzen die Menschen den Dollar, um Preise anzugeben, zu bezahlen und Buch zu führen. Weltweit erfüllt er oft noch weitere Aufgaben: Unternehmen geben Preise in Dollar an; Banken und Unternehmen nehmen Kredite auf und wickeln Zahlungen in Dollar ab; Zentralbanken halten einen Teil ihrer Devisenreserven in Dollar. Reserven sind Vermögenswerte, die Zentralbanken zum Beispiel für Zahlungen an andere Länder bereithalten. [dollar-role]",
+          "In den USA nutzen die Menschen den Dollar, um Preise anzugeben, zu bezahlen und Buch zu führen. Weltweit erfüllt er oft noch weitere Aufgaben: Unternehmen geben Preise in Dollar an; Banken und Unternehmen nehmen Kredite auf und wickeln Zahlungen in Dollar ab; Zentralbanken halten einen Teil ihrer Devisenreserven in Dollar. [dollar-role] Reserven sind Vermögenswerte, die Zentralbanken zum Beispiel für Zahlungen an andere Länder bereithalten.",
           "Ändert sich eine dieser Aufgaben, müssen sich die anderen nicht ändern. Eine Bank kann Zahlungen über ein anderes Netzwerk abwickeln, während die Rechnung weiterhin auf Dollar lautet. Eine Zentralbank kann mehr Euro halten, während heimische Importeure weiterhin Dollar schulden. Und der Wechselkurs, also der Preis einer Währung in einer anderen, misst nicht, welcher Anteil des Welthandels in dieser Währung abgewickelt wird."
         ]
       },
@@ -419,11 +419,12 @@
         "title": "Was ist tatsächlich passiert?",
         "body": [
           "Im August 1971 beendeten die USA den Umtausch von Dollar in Gold zum offiziellen Kurs für ausländische Währungsbehörden. Damit änderte sich eine wichtige internationale Vereinbarung. Die Dollarscheine in den USA wurden nicht abgeschafft. [gold-window] Die ganze Geschichte erzählt unsere Gold-Zeitleiste: <gold1971>Das amtliche Goldversprechen endet</gold1971>.",
-          "Am 23. März 2009 schlug Zhou Xiaochuan, damals Gouverneur der chinesischen Zentralbank, vor, eine internationale Reservewährung zu schaffen, die nicht von einem einzelnen Land abhängt. Die Sonderziehungsrechte (SZR) des Internationalen Währungsfonds (IWF) sollten dabei eine größere Rolle spielen. Ein SZR ist ein Vermögenswert für offizielle Reserven, kein Bargeld im Portemonnaie. Ein Vorschlag bedeutet nicht, dass die Länder vereinbart haben, den Dollar zu ersetzen. [reserve-proposal]",
-          "Eine IWF-Analyse vom Juni 2024 beschrieb, wie sich die Reserven allmählich auf mehr Währungen verteilen, während der Dollar die wichtigste Reservewährung blieb. Eine Analyse der US-Notenbank Federal Reserve vom Juli 2025 ergab, dass sich ihr kombinierter Indikator für die internationale Dollarnutzung in den fünf Jahren davor kaum verändert hatte. Beides kann zugleich stimmen: Reserven sind nur ein Teil der internationalen Nutzung einer Währung. [dollar-role,reserve-shift]",
-          "Laut der IWF-Veröffentlichung vom 21. Dezember 2026 entfielen im dritten Quartal 2026 56,33% der weltweiten offiziellen Devisenreserven auf den US-Dollar, nach 56,82% im Quartal davor. Auch Wertveränderungen der Währungen beeinflussen diese Anteile. Die Zahl ist nicht der Anteil am gesamten Geld, an allen Käufen oder Ersparnissen der Welt. [reserve-data]",
-          "BRICS ist eine Gruppe von Ländern, zu der Brasilien, Russland, Indien, China und Südafrika gehören. Als Brasilien 2025 den Vorsitz hatte, erklärte Brasiliens Verhandlungsführer, die Gruppe arbeite an günstigeren Zahlungen zwischen den Ländern und spreche derzeit nicht über eine gemeinsame Währung. [brics-currency] Im Juli beauftragte die Erklärung von Rio Ministerien und Zentralbanken, weiter über die Verbindung von Zahlungssystemen zu sprechen, und begrüßte die Arbeit an Finanzierungen in Landeswährungen. [brics-rio] Im September 2026 ermutigte die Erklärung von Neu-Delhi zu weiteren Gesprächen über praktische Zahlungslösungen und hielt fest, dass kein Ansatz für alle passt. [brics-delhi]",
-          "Manche Alternativen gibt es bereits: Die brasilianische Zentralbank betreibt mit Argentinien, Uruguay und Paraguay ein System, über das berechtigte Handelspartner in ihrer eigenen Währung zahlen können. Den Dollar ersetzt es weltweit nicht. [local-currency]",
+          "Am 23. März 2009 schlug Zhou Xiaochuan, damals Gouverneur der chinesischen Zentralbank, vor, eine internationale Reservewährung zu schaffen, die nicht von einem einzelnen Land abhängt. Die Sonderziehungsrechte (SZR) des Internationalen Währungsfonds (IWF) sollten dabei eine größere Rolle spielen. Ein SZR ist ein Vermögenswert für amtliche Reserven, kein Bargeld im Portemonnaie. Ein Vorschlag bedeutet nicht, dass die Länder vereinbart haben, den Dollar zu ersetzen. [reserve-proposal]",
+          "Eine IWF-Analyse vom Juni 2024 beschrieb, wie sich die Reserven allmählich auf mehr Währungen verteilen, während der Dollar die wichtigste Reservewährung blieb. Eine Analyse der US-Notenbank Federal Reserve vom Juli 2025 ergab, dass sich ihr kombinierter Indikator für die internationale Dollarnutzung in den fünf Jahren davor kaum verändert hatte. Folgen von Änderungen aus dem Jahr 2025 konnte sie noch nicht zeigen. Beides kann zugleich stimmen: Reserven sind nur ein Teil der internationalen Nutzung einer Währung. [dollar-role,reserve-shift]",
+          "Laut der IWF-Veröffentlichung vom 21. Dezember 2026 entfielen im dritten Quartal 2026 56,33% der weltweiten amtlichen Devisenreserven auf den US-Dollar, nach 56,82% im Quartal davor. Rund zwei Drittel des Rückgangs der Dollarreserven in diesem Quartal führt der IWF auf Japans Eingriff am Devisenmarkt zurück; Wechselkursbewegungen erklären einen kleineren Teil der Veränderung des Anteils. Die Zahl ist nicht der Anteil am gesamten Geld, an allen Käufen oder Ersparnissen der Welt. [reserve-data]",
+          "BRICS ist eine Gruppe von Ländern, zu der Brasilien, Russland, Indien, China und Südafrika gehören. Als Brasilien 2025 den Vorsitz hatte, erklärte Brasiliens Verhandlungsführer, die Gruppe wolle die Währungen ihrer Mitglieder stärker nutzen, um Kosten zu senken, und spreche derzeit nicht über eine gemeinsame Währung. [brics-currency]",
+          "Im Juli 2025 beauftragte die Erklärung von Rio Finanzministerien und Zentralbanken, weiter über die Verbindung von Zahlungssystemen zu sprechen, und begrüßte die Arbeit an Finanzierungen in Landeswährungen. [brics-rio] Im September 2026 ermutigte die Erklärung von Neu-Delhi zu weiteren Gesprächen über praktische Zahlungslösungen und hielt fest, dass kein Ansatz für alle passt. [brics-delhi]",
+          "Manche Alternativen gibt es bereits: Die brasilianische Zentralbank betreibt mit Argentinien, Uruguay und Paraguay ein System, über das berechtigte Handelspartner in ihrer eigenen Währung zahlen können. Nach den Abkommen mit Argentinien und Uruguay dürfen die Zentralbanken den Saldo, der zwischen ihnen bleibt, in Dollar ausgleichen. Weltweit ersetzt das System den Dollar nicht. [local-currency]",
           "Bei einer Konferenz der Federal Reserve vertraten mehrere Vortragende die Auffassung, dass neue digitale Zahlungsmittel, die an den Dollar gebunden sind, seine Nutzung stärken könnten. Das ist eine Meinung darüber, was Technik bewirken könnte, kein Ergebnis, von dem wir wissen, dass es eintritt. [conference]"
         ],
         "heads": {
@@ -431,8 +432,8 @@
           "1": "Ein Vorschlag: 2009",
           "2": "Was die Zahlen zeigen: 2024 bis 2026",
           "4": "Gespräche, die weitergehen: 2025 und 2026",
-          "5": "Eine Alternative, die es schon gibt",
-          "6": "Worüber Fachleute diskutieren: 2026"
+          "6": "Eine Alternative, die es schon gibt",
+          "7": "Worüber Fachleute diskutieren: 2026"
         }
       },
       "scenarios": {
@@ -456,9 +457,10 @@
         "title": "Was könnte das für einen Haushalt bedeuten?",
         "body": [
           "Stell dir eine Reise für 1.000 US-Dollar vor. Nehmen wir der Einfachheit halber an, ein Dollar kostet 30 oder 34 Einheiten deiner Landeswährung.",
-          "In Beispiel B kostet die Reise 4.000 Einheiten der Landeswährung mehr und dieselbe Dollarrate 400 Einheiten mehr. Die Dollarbeträge sind gleich geblieben. Bewegt sich der Wechselkurs in die andere Richtung, sinken bei sonst gleichen Bedingungen die Kosten in der Landeswährung. Wir setzen nicht voraus, welche Währung deine ist.",
+          "In Beispiel B kostet die Reise 4.000 Einheiten der Landeswährung mehr und dieselbe Kreditrate in Dollar 400 Einheiten mehr. Die Dollarbeträge sind gleich geblieben. Bewegt sich der Wechselkurs in die andere Richtung, sinken bei sonst gleichen Bedingungen die Kosten in der Landeswährung. Wir setzen nicht voraus, welche Währung deine ist.",
           "Wenn man für die Landeswährung weniger Dollar bekommt und der Lieferant in Dollar abrechnet, können eingeführte Zutaten oder Kraftstoff in der Landeswährung teurer werden. [dominant-currencies] Aber auch Transport, Steuern, Verträge, der Lagerbestand und die Preisgestaltung des Verkäufers spielen eine Rolle. Nicht jeder Ladenpreis ändert sich sofort oder im gleichen Verhältnis.",
-          "Ein Lohn in Landeswährung kann gleich bleiben, obwohl eine Rechnung in Dollar teurer oder günstiger wird. Ein Lohn, der in Dollar gezahlt und in Landeswährung umgetauscht wird, kann mehr oder weniger Einheiten ergeben. Bei Schulden in Fremdwährung zählen die Kreditbedingungen und der Wechselkurs; in unserem Beispiel bleibt die Dollarrate gleich. Auch was Unternehmen verkaufen, bezahlen und leihen, kann Arbeit und Einkommen beeinflussen, aber nicht überall auf dieselbe Weise. Wer Dollar verdient und ausgibt, zum Beispiel in den USA oder in Ecuador, muss für Käufe im Inland nicht auf diese Weise umrechnen; Preise und Finanzierungsbedingungen können sich trotzdem ändern."
+          "Ein Lohn in Landeswährung kann gleich bleiben, obwohl eine Rechnung in Dollar teurer oder günstiger wird. Ein Lohn, der in Dollar gezahlt und in Landeswährung umgetauscht wird, kann mehr oder weniger Einheiten ergeben. Bei Schulden in Fremdwährung zählen die Kreditbedingungen und der Wechselkurs; in unserem Beispiel bleibt die Kreditrate in Dollar gleich.",
+          "Auch was Unternehmen verkaufen, bezahlen und leihen, kann Arbeit und Einkommen beeinflussen, aber nicht überall auf dieselbe Weise. Wer Dollar verdient und ausgibt, zum Beispiel in den USA oder in Ecuador, muss für Käufe im Inland nicht auf diese Weise umrechnen; Preise und Finanzierungsbedingungen können sich trotzdem ändern."
         ],
         "heads": {
           "2": "Lebensmittel und Energie",
@@ -477,31 +479,31 @@
     "figures": {
       "currency-jobs": {
         "title": "Vier Aufgaben, die eine Währung haben kann",
-        "items": ["Preise", "Zahlungen", "Kredite", "Offizielle Reserven"],
+        "items": ["Preise", "Zahlungen", "Kredite", "Amtliche Reserven"],
         "caption": "Eine Währung kann unterschiedliche Aufgaben erfüllen. Reihenfolge und Größe sagen nichts über ihre Bedeutung."
       },
       "exchange-example": {
         "title": "Zwei ausgedachte Wechselkurse",
         "columns": {
-          "what": "Betrag oder Kurs",
+          "what": "Beträge in Landeswährung",
           "a": "Beispiel A",
           "b": "Beispiel B"
         },
         "rows": [
           {
-            "what": "Einheiten der Landeswährung für 1 US-Dollar",
+            "what": "1 US‑Dollar",
             "a": "30",
             "b": "34"
           },
           {
-            "what": "Reise für 1.000 US-Dollar",
-            "a": "30.000 Einheiten",
-            "b": "34.000 Einheiten"
+            "what": "Reise für 1.000 US‑Dollar",
+            "a": "30.000",
+            "b": "34.000"
           },
           {
-            "what": "Rate von 100 US-Dollar für einen Kredit",
-            "a": "3.000 Einheiten",
-            "b": "3.400 Einheiten"
+            "what": "Kreditrate von 100 US‑Dollar",
+            "a": "3.000",
+            "b": "3.400"
           }
         ],
         "caption": "Ausgedachtes Beispiel, kein echter Wechselkurs. Umrechnungen vor Gebühren."
@@ -513,8 +515,8 @@
     },
     "sources": {
       "dollar-role": "Federal Reserve: internationale Rolle des Dollars, 18. Juli 2025",
-      "gold-window": "Federal Reserve History: das Ende des Umtauschs in Gold, August 1971",
-      "reserve-proposal": "BIZ: Reformvorschlag von Zhou Xiaochuan, 23. März 2009",
+      "gold-window": "Federal Reserve History: Ende der Einlösbarkeit in Gold, 1971",
+      "reserve-proposal": "Bank für Internationalen Zahlungsausgleich: Reformvorschlag von Zhou Xiaochuan, 23. März 2009",
       "reserve-shift": "IWF: wie sich die Mischung der Reservewährungen verändert, 11. Juni 2024",
       "reserve-data": "IWF: Reservedaten, 21. Dezember 2026",
       "brics-currency": "Agência Brasil: BRICS und die Nutzung von Landeswährungen, 24. Februar 2025",

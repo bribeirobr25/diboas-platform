@@ -301,7 +301,7 @@ export const STORIES = {
     blocks: [
       { kind: 'section', id: 'opening' },
       { kind: 'section', id: 'jobs', figure: { id: 'currency-jobs', after: 0 } },
-      { kind: 'section', id: 'events', heads: [0, 1, 2, 4, 5, 6] },
+      { kind: 'section', id: 'events', heads: [0, 1, 2, 4, 6, 7] },
       { kind: 'section', id: 'scenarios', heads: [2, 3, 4, 5] },
       {
         kind: 'section',

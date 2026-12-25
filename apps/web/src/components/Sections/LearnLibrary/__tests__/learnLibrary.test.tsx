@@ -108,6 +108,15 @@ describe('the start page', () => {
       expect(document.getElementById(id)?.tagName).toBe('SECTION');
   });
 
+  it('should count each kind by itself', () => {
+    const talks = entries.filter((e) => e.kind === 'talk').slice(1);
+    const stories = entries.filter((e) => e.kind === 'story').slice(2);
+    const tools = entries.filter((e) => e.kind === 'tool');
+    render(start(featured, [...talks, ...stories, ...tools]));
+    for (const text of ['6 conversations', '5 stories', '11 calculators'])
+      expect(screen.getByText(text)).toBeTruthy();
+  });
+
   it('should join the areas with one row that says where the reader is', () => {
     render(start());
     const row = within(screen.getByRole('navigation', { name: 'Learn sections' }));

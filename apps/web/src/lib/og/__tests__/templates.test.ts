@@ -227,7 +227,7 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     "What if the dollar's role in the world changed?",
     'E se o papel do dólar no mundo mudasse?',
     '¿Y si cambiara el papel del dólar en el mundo?',
-    'Was wäre, wenn sich die Rolle des Dollars weltweit ändern würde?',
+    'Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?',
   ],
 };
 

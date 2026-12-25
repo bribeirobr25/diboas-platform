@@ -11,7 +11,6 @@ import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { goldEventIds } from '@/lib/gold-history/data';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { getLessonBySlug } from '@/lib/learn/registry';
-import { EXCHANGE_EXAMPLE } from '@/components/Pages/StoryArticle/figures/ExchangeExample';
 import { VALUE_BARS } from '@/components/Pages/StoryArticle/figures/ValueBars';
 import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
@@ -486,15 +485,17 @@ describe('the story of the dollar', () => {
   it.each(SUPPORTED_LOCALES)('should calculate its example rightly in %s', (locale) => {
     const number = (n: number) =>
       new Intl.NumberFormat(locale, { useGrouping: 'always' } as never).format(n);
-    // Between 30 and 34 lies no real price of a dollar that readers of these languages know as their own.
-    expect(EXCHANGE_EXAMPLE).toEqual({ trip: 1000, instalment: 100, rates: [30, 34] });
-    const { trip, instalment, rates } = EXCHANGE_EXAMPLE;
+    // Between 30 and 34 lies no price of a dollar in a country that speaks one of these languages.
+    const trip = 1000;
+    const instalment = 100;
+    const rates = [30, 34];
     const only = (key: string) => t(locale, key).match(/\d+(?:[.,]\d+)*/g);
     const row = 'figures.exchange-example.rows';
     for (const [i, amount] of [1, trip, instalment].entries()) {
       expect(only(`${row}.${i}.what`)).toEqual([number(amount)]);
-      expect(only(`${row}.${i}.a`)).toEqual([number(amount * rates[0])]);
-      expect(only(`${row}.${i}.b`)).toEqual([number(amount * rates[1])]);
+      // The number alone, so that it never breaks in large text; the head of the table says what it counts.
+      expect(t(locale, `${row}.${i}.a`)).toBe(number(amount * rates[0]));
+      expect(t(locale, `${row}.${i}.b`)).toBe(number(amount * rates[1]));
     }
     expect(only('sections.household.body.0')).toEqual([number(trip), '30', '34']);
     const more = rates[1] - rates[0];
@@ -532,6 +533,81 @@ describe('the story of the dollar', () => {
           expect(text, key).not.toMatch(/\d/);
     }
   );
+
+  /** Who, where and when, paragraph by paragraph, by hand: a wrong month or a lost country must not pass again. */
+  const FACTS: Record<string, string[][]> = {
+    en: [
+      ['Zhou Xiaochuan', 'China', 'SDR', 'IMF'],
+      ['June 2024', 'July 2025', 'Federal Reserve', 'could not yet show'],
+      ['about two thirds', 'Japan', 'a smaller part'],
+      [
+        'Brazil, Russia, India, China and South Africa',
+        '2025',
+        'was not discussing a common currency',
+      ],
+      ['July 2025', 'Rio', 'September 2026', 'New Delhi'],
+      [
+        'Argentina, Uruguay and Paraguay',
+        'agreements with Argentina and Uruguay',
+        'in dollars',
+        'does not replace',
+      ],
+      ['Federal Reserve', 'not an outcome we know'],
+    ],
+    'pt-BR': [
+      ['Zhou Xiaochuan', 'China', 'DES', 'FMI'],
+      ['junho de 2024', 'julho de 2025', 'Federal Reserve', 'ainda não podia mostrar'],
+      ['cerca de dois terços', 'Japão', 'uma parte menor'],
+      ['Brasil, Rússia, Índia, China e África do Sul', '2025', 'não discutia uma moeda comum'],
+      ['julho de 2025', 'Rio', 'setembro de 2026', 'Nova Délhi'],
+      [
+        'Argentina, Uruguai e Paraguai',
+        'acordos com Argentina e Uruguai',
+        'em dólares',
+        'não substitui',
+      ],
+      ['Federal Reserve', 'não um resultado que sabemos'],
+    ],
+    es: [
+      ['Zhou Xiaochuan', 'China', 'DEG', 'FMI'],
+      ['junio de 2024', 'julio de 2025', 'Reserva Federal', 'Todavía no podía mostrar'],
+      ['unos dos tercios', 'Japón', 'una parte menor'],
+      ['Brasil, Rusia, India, China y Sudáfrica', '2025', 'no hablaba de una moneda común'],
+      ['julio de 2025', 'Río', 'septiembre de 2026', 'Nueva Delhi'],
+      [
+        'Argentina, Uruguay y Paraguay',
+        'acuerdos con Argentina y Uruguay',
+        'en dólares',
+        'no sustituye',
+      ],
+      ['Reserva Federal', 'no un resultado que sepamos'],
+    ],
+    de: [
+      ['Zhou Xiaochuan', 'chinesischen', 'SZR', 'IWF'],
+      ['Juni 2024', 'Juli 2025', 'Federal Reserve', 'noch nicht zeigen'],
+      ['zwei Drittel', 'Japans', 'einen kleineren Teil'],
+      [
+        'Brasilien, Russland, Indien, China und Südafrika',
+        '2025',
+        'nicht über eine gemeinsame Währung',
+      ],
+      ['Juli 2025', 'Rio', 'September 2026', 'Neu-Delhi'],
+      [
+        'Argentinien, Uruguay und Paraguay',
+        'Abkommen mit Argentinien und Uruguay',
+        'in Dollar',
+        'ersetzt das System den Dollar nicht',
+      ],
+      ['Federal Reserve', 'kein Ergebnis, von dem wir wissen'],
+    ],
+  };
+
+  it.each(SUPPORTED_LOCALES)('should name who, where and when in %s', (l) => {
+    expect(FACTS[l]).toHaveLength(7);
+    FACTS[l].forEach((words, i) => {
+      for (const word of words) expect(t(l, `sections.events.body.${i + 1}`)).toContain(word);
+    });
+  });
 });
 
 describe('the shelf the stories stand on', () => {

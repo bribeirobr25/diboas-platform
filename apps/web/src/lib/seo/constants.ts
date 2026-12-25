@@ -249,7 +249,7 @@ export const PAGE_SEO_CONFIG = {
   'learn/dollar-role-scenarios': {
     title: "What if the US dollar's global role changed?",
     description:
-      "Understand the dollar's role in trade, reserves and debt, what has actually changed, and four possible scenarios for everyday prices and borrowing.",
+      "Understand the dollar's role in trade, reserves and debt, what has actually changed, four possible scenarios and what they could mean for prices and loans.",
     keywords: [
       'role of the US dollar',
       'reserve currency',

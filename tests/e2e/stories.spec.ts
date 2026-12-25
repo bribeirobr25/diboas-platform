@@ -25,7 +25,7 @@ const GERMANY = '/learn/germany-hyperinflation-1923';
 const DOLLAR = '/learn/dollar-role-scenarios';
 /**
  * Every story: the pages its text opens, whether it has an explanation to open, and the limit of its compressed document
- * (the heaviest language, measured 2026-12-24 on the production build, plus 10%).
+ * (the heaviest language, measured on the production build when the story was published, plus 10%).
  */
 const STORIES: Record<string, { links: string[]; details: boolean; html: number }> = {
   'monetary-reforms': {
@@ -385,6 +385,46 @@ test.describe("What if the dollar's role in the world changed?", () => {
           expect(b.w).toBeCloseTo(boxes[0].w, 0);
         }
         for (const i of [0, 2]) expect(boxes[i].height).toBeCloseTo(boxes[i + 1].height, 0);
+      }
+  });
+
+  test('should keep every amount and every word whole when the text is twice as large', async ({
+    page,
+  }) => {
+    for (const width of [320, 390])
+      for (const locale of LOCALES) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}${DOLLAR}`);
+        await settled(page);
+        await page.addStyleTag({
+          content: 'article figure :is(ul, li, table, th, td) { font-size: 32px !important; }',
+        });
+        const where = `${locale} ${width}`;
+        // Word by word: a word in two lines, or outside its own cell, can be read as another word or amount.
+        const broken = await page.locator('article figure :is(td, th)').evaluateAll((els) =>
+          els.flatMap((el) => {
+            const node = el.firstChild as Text;
+            const box = el.getBoundingClientRect();
+            return [...node.data.matchAll(/\S+/g)].flatMap(({ 0: word, index }) => {
+              const range = document.createRange();
+              range.setStart(node, index);
+              range.setEnd(node, index + word.length);
+              const { left, right } = range.getBoundingClientRect();
+              const whole = range.getClientRects().length === 1;
+              return whole && left >= box.left - 1 && right <= box.right + 1 ? [] : [word];
+            });
+          })
+        );
+        expect(broken, where).toEqual([]);
+        expect(await page.locator('article td').count(), where).toBe(6);
+        const cards = await page.locator('article figure li').evaluateAll((els) =>
+          els.map((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().right <= el.getBoundingClientRect().right;
+          })
+        );
+        expect(cards, where).toEqual(Array(4).fill(true));
       }
   });
 

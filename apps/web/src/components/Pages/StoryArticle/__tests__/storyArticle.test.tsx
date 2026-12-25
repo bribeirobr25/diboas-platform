@@ -513,7 +513,7 @@ describe('Learn story article', () => {
     ['en', ['Prices', 'Payments', 'Borrowing', 'Official reserves']],
     ['pt-BR', ['Preços', 'Pagamentos', 'Empréstimos', 'Reservas oficiais']],
     ['es', ['Precios', 'Pagos', 'Préstamos', 'Reservas oficiales']],
-    ['de', ['Preise', 'Zahlungen', 'Kredite', 'Offizielle Reserven']],
+    ['de', ['Preise', 'Zahlungen', 'Kredite', 'Amtliche Reserven']],
   ])(
     'should show the four jobs of a currency as a list, each with its own icon, in %s',
     (l, jobs) => {
@@ -535,33 +535,59 @@ describe('Learn story article', () => {
 
   it('should show the two invented exchange rates as a table read with its headings', () => {
     show('dollar-role-scenarios', 'en');
-    const table = screen.getByRole('table', { name: 'Two imaginary exchange rates' });
-    expect(
-      within(table)
-        .getAllByRole('row')
-        .map((row) => [...row.children].map((cell) => cell.textContent))
-    ).toEqual([
-      ['Amount or rate', 'Example A', 'Example B'],
-      ['Local units for US$1', '30', '34'],
-      ['Trip costing US$1,000', '30,000 local units', '34,000 local units'],
-      ['Instalment of US$100 on a loan', '3,000 local units', '3,400 local units'],
+    const table = screen.getByRole<HTMLTableElement>('table', {
+      name: 'Two imaginary exchange rates Amounts in local units',
+    });
+    expect([...table.rows].map((row) => [...row.cells].map((cell) => cell.textContent))).toEqual([
+      ['Example A', 'Example B'],
+      ['US$1'],
+      ['30', '34'],
+      ['Trip costing US$1,000'],
+      ['30,000', '34,000'],
+      ['Loan instalment of US$100'],
+      ['3,000', '3,400'],
     ]);
-    for (const head of within(table).getAllByRole('columnheader'))
-      expect(head.getAttribute('scope')).toBe('col');
-    for (const head of within(table).getAllByRole('rowheader'))
-      expect(head.getAttribute('scope')).toBe('row');
+    for (const head of table.rows[0].cells) expect(head.getAttribute('scope')).toBe('col');
+    // Each case is a group of its own: its name, then its two amounts.
+    const cases = [...table.querySelectorAll('tbody')].map((body) => body.querySelector('th'));
+    expect(cases.map((head) => [head?.scope, head?.colSpan])).toEqual(
+      Array(3).fill(['rowgroup', 2])
+    );
     expect(table.closest('figure')?.querySelector('figcaption')?.textContent).toContain(
       'not a real exchange rate'
     );
   });
 
-  it('should lead from the dollar to the gold timeline and to the currency reforms', () => {
-    show('dollar-role-scenarios', 'en');
+  it.each([
+    [
+      'en',
+      'The official promise about gold ends',
+      'When countries change their money',
+      'Gold: the story of a metal people value',
+    ],
+    [
+      'pt-BR',
+      'A promessa oficial ligada ao ouro chega ao fim',
+      'Quando os países mudam o dinheiro',
+      'Ouro: a história de um metal valorizado pelas pessoas',
+    ],
+    [
+      'es',
+      'Termina la promesa oficial ligada al oro',
+      'Cuando los países cambian su dinero',
+      'Oro: la historia de un metal que valoramos',
+    ],
+    [
+      'de',
+      'Das amtliche Goldversprechen endet',
+      'Wenn Länder ihr Geld verändern',
+      'Gold: die Geschichte eines Metalls, dem Menschen Wert geben',
+    ],
+  ])('should lead from the dollar to the pages it names in %s', (l, promise, reforms, gold) => {
+    show('dollar-role-scenarios', l);
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(href('The official promise about gold ends')).toBe(
-      '/learn/gold-history#story-gold-window-1971'
-    );
-    expect(href('When countries change their money')).toBe('/learn/monetary-reforms');
-    expect(href('Gold: the story of a metal people value')).toBe('/learn/gold-history');
+    expect(href(promise)).toBe('/learn/gold-history#story-gold-window-1971');
+    expect(href(reforms)).toBe('/learn/monetary-reforms');
+    expect(href(gold)).toBe('/learn/gold-history');
   });
 });
