@@ -1473,14 +1473,21 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 
 - **The server builds the entries** (`libraryTexts.ts`) and hands the page only the texts it shows, so the catalogues do
   not travel. The browser filters that list itself (`find.ts`); typing asks no server and is not measured.
-- **The address is the only memory of a search** (`useQuestion.ts`): `q`, `topic`, `page`, written after a pause without a
-  history step, and at once before a link or Enter. A change from outside is read from `window.location`, not from
-  `useSearchParams`, which can still bring an older address of ours. `q` and `topic` never enter a record (`scrubUrl`).
+- **A search is kept in the page's history entry, never in the address** (`useQuestion.ts`, field `learnQuestion`): with the
+  reader's consent Google Analytics reports every change of the address, also of its query only, past our own cleaning
+  (`scrubUrl`). Written after a pause and at once before a link, Enter or leaving; reload and Back read it again. A write
+  repeats Next's own fields of the entry (without `__NA` Back reloads the page) and waits for them after a jump inside the
+  page (`JumpLinkHistory`). A link to the page itself, such as "Learn" in the menu, begins anew.
 - **The search is a normal form** (`get`), the only one: it works without scripts, and `noLoadingScreen.test.ts` lets
-  exactly this form pass. `useLanguageSwitcher` drops `q`, because the words are in the old language.
+  exactly this form pass. Sent like that, `q`, `topic`, `page` and `clear` stand in the address; scripts that arrive after
+  all move them out before the first paint, and take over a word typed before they were ready.
+- **What stands above the field stays while the reader types,** or Safari lets the field jump off the screen. The form moves
+  up only when the answer would appear below the edge. Scrolling to the results is done by hand: Safari scrolls to a
+  focused element later, and now and then not at all.
 - **Featured stories** (`featured.ts`): dated lists, the newest whose day has come (UTC), the same in every language. They
   change by hand only, and the arrows go round, so an arrow never vanishes under the keyboard. All texts lie on one place
-  of a grid; `visibility: hidden` keeps the others out of reach.
+  of a grid, and so do the credits: the box keeps its height. `visibility: hidden` keeps the others out of reach. No browser test may know
+  which stories a list holds, or it fails on the day the next one begins.
 - **`#conversations`, `#stories` and `#tools`** on `/learn` are public addresses.
 - The two areas have no search while they hold twelve entries or fewer.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.

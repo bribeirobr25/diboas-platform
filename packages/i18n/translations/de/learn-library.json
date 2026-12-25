@@ -78,42 +78,45 @@
     "inflation-impact": "Sieh, wie steigende Preise verändern, was Geld kaufen kann.",
     "currency-depreciation": "Vergleiche, wie sich Währungen im Lauf der Zeit verändert haben.",
     "emergency-fund": "Rechne ein Beispiel für unerwartete Ausgaben durch.",
-    "time-to-target": "Rechne aus, wie lange ein Beispielziel dauern könnte.",
-    "card-fees": "Sieh, was Kartenzahlungen ein Geschäft kosten.",
-    "idle-cash": "Vergleiche Beispiele für Geld, das ein Geschäft gerade nicht braucht.",
+    "time-to-target": "Rechne aus, wie lange der Weg zu einem Beispielziel dauern könnte.",
+    "card-fees": "Sieh, was Kartenzahlungen ein Unternehmen kosten.",
+    "idle-cash": "Vergleiche Beispiele für Geld, das ein Unternehmen gerade nicht braucht.",
     "asset-history": "Sieh dir an, wie sich Preise verschiedener Anlagen früher bewegt haben."
   },
   "words": {
     "talk": {
-      "pay-yourself-first": "sparen Geld zurücklegen",
-      "ten-percent": "sparen Budget Prozent",
-      "seventy-percent": "Budget Haushalt Haushaltsbudget sparen",
-      "clearing-debt": "Kredit Kreditkarte Darlehen",
-      "compound-interest": "Wachstum Zinseszins"
+      "money-objective": "Sparziel Zweck Plan planen",
+      "pay-yourself-first": "sparen Ersparnisse Geld zurücklegen",
+      "ten-percent": "sparen Ersparnisse Budget Prozent Prozente",
+      "seventy-percent": "Budget Haushalt Haushaltsbudget Haushaltsplan Monat monatlich Gehalt Lohn Lebenshaltungskosten sparen",
+      "clearing-debt": "abbezahlen zurückzahlen tilgen Kredit Kredite Kreditkarte Kreditkarten Darlehen Zinssatz Hypothek Dispo",
+      "compound-interest": "Wachstum Zinseszins Zinssatz"
     },
     "tool": {
-      "money-jobs": "Budget Haushalt",
-      "compound-interest": "Zinsen Wachstum",
-      "inflation-impact": "Inflationsrechner Preise Teuerung",
-      "currency-depreciation": "Dollar Wechselkurs Euro",
-      "card-fees": "Kartengebühren",
-      "retirement": "Rente",
-      "emergency-fund": "Rücklage sparen",
-      "goal-savings": "Sparziel sparen"
+      "money-jobs": "Budget Haushalt Haushaltsplan Monat monatlich Gehalt Lohn sparen Unternehmen Firma",
+      "compound-interest": "Zinsen Zinssatz Wachstum Geld anlegen",
+      "inflation-impact": "Inflationsrechner Preise teurer Teuerung Lebenshaltungskosten",
+      "currency-depreciation": "Dollar Wechselkurs Wechselkurse Euro",
+      "card-fees": "Kartengebühren Kreditkarten Unternehmen Firma Laden",
+      "retirement": "Rente Altersvorsorge vorsorgen",
+      "emergency-fund": "Rücklage Notfall Ersparnisse sparen",
+      "goal-savings": "Sparziel Ersparnisse sparen",
+      "idle-cash": "Unternehmen Firma",
+      "asset-history": "Aktien Börse Geld anlegen investieren Risiko Verlust Gewinn Bitcoin Gold"
     },
     "story": {
-      "growth-is-not-a-straight-line": "Beispiel Rechenbeispiel Wachstum Verlust Gewinn Prozent",
-      "franklin-compound-interest": "Zinseszins",
-      "germany-hyperinflation-1923": "Inflation Hyperinflation Preise Teuerung",
+      "growth-is-not-a-straight-line": "Beispiel Rechenbeispiel Wachstum Risiko Verlust Gewinn Prozent Geld anlegen",
+      "franklin-compound-interest": "Zinseszins Zinssatz Erbe",
+      "germany-hyperinflation-1923": "Inflation Hyperinflation Preise teurer Teuerung Lebenshaltungskosten",
       "monetary-reforms": "Inflation Preise Teuerung Währung Währungsreform",
       "gold-history": "Inflation Preise Teuerung",
-      "bitcoin-history": "Krypto Kryptowährung"
+      "bitcoin-history": "Krypto Kryptowährung Kryptowährungen"
     }
   },
   "kindWords": {
-    "talk": "Gespräch Gespräche",
+    "talk": "Gespräch Gespräche Talk Talks",
     "story": "Geschichte Geschichten",
-    "tool": "Tool Tools Rechner"
+    "tool": "Tool Tools Rechner Taschenrechner"
   },
-  "smallWords": "der die das den ein eine einen über zu zum zur für mit mein und im in von"
+  "smallWords": "der die das den dem ein eine einen über zu zum zur für mit mein meine mir und oder im in von ist sind wird werden wie was warum wann welche wer ich man kann soll muss viel brauche möchte es am lernen anfänger"
 }

@@ -4,15 +4,14 @@
  * @vitest-environment happy-dom
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { loadLibrary } from '@/lib/learn/libraryTexts';
 
-/** What the router still says while the address is already newer. */
-let late: string | undefined;
 vi.mock('next/navigation', () => ({
-  useSearchParams: () => new URLSearchParams(late ?? window.location.search),
+  useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({
@@ -38,7 +37,10 @@ import { LearnArea, LearnStart } from '..';
 
 const { entries, featured, browserMessages } = await loadLibrary('en', new Date('2026-12-25'));
 const talks = await loadPageNamespaces('en', ['learn']);
-const visit = (search: string) => window.history.replaceState(null, '', `/en/learn${search}`);
+const visit = (search: string) =>
+  window.history.replaceState({ __NA: true }, '', `/en/learn${search}`);
+/** What the page's own history entry keeps. */
+const kept = () => window.history.state?.learnQuestion;
 const page = (children: React.ReactNode) => (
   <IntlProvider locale="en" messages={{ ...talks, ...browserMessages }}>
     {children}
@@ -59,7 +61,6 @@ const show = () => screen.getByRole('region', { name: 'Featured stories' });
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 beforeEach(() => {
-  late = undefined;
   vi.useFakeTimers();
   visit('');
   // This DOM loads no picture: it must not count as one that failed.
@@ -145,9 +146,10 @@ describe('the featured stories', () => {
     expect(heading()).toBe('Gold: the story of a metal people value');
     next();
     expect(heading()).toBe('When countries change their money');
-    expect(
-      within(show()).getByText('Story 2 of 5: When countries change their money')
-    ).toBeTruthy();
+    // Read aloud when it changes.
+    expect(show().querySelector('[aria-live="polite"]')?.textContent).toBe(
+      'Story 2 of 5: When countries change their money'
+    );
     back();
     back();
     expect(heading()).toBe("When tomorrow's groceries cost more");
@@ -173,15 +175,28 @@ describe('the featured stories', () => {
     expect(within(show()).getByRole('img').getAttribute('alt')).toBe(
       'Pectoral and necklace containing gold and coloured stones'
     );
-    expect(show().querySelector('figcaption')?.textContent).toMatch(/^Image: The Metropolitan/);
+    // All credits have one place, so the box keeps its height; one of them can be seen, and the picture names it.
+    const credits = () => [...show().querySelectorAll('[id^="credit-"]')];
+    const seen = () => credits().filter((p) => !p.className);
+    const named = () => show().querySelector('figure')?.getAttribute('aria-describedby');
+    expect(credits()).toHaveLength(3);
+    expect(seen()).toHaveLength(1);
+    expect(seen()[0].textContent).toMatch(/^Image: The Metropolitan/);
+    expect(named()).toBe(seen()[0].id);
     for (let i = 0; i < 4; i += 1) next();
-    const credit = show().querySelector('figcaption')!;
+    expect(seen()).toHaveLength(1);
+    const credit = seen()[0];
+    expect(named()).toBe(credit.id);
     expect(credit.textContent).toMatch(/Bundesarchiv.*CC BY-SA 3\.0 Germany.*not changed by us/);
     expect(credit.querySelector('a')?.getAttribute('href')).toContain('creativecommons.org');
+    expect(credit.querySelector('span')?.lang).toBe('de');
+    // "Not changed by us": the file itself, not a copy the server makes.
+    expect(within(show()).getByRole('img').getAttribute('src')).toMatch(/\/assets\/(?!.*url=)/);
     back();
     // The example with invented numbers has no picture: a sign, no empty frame and no description.
     expect(within(show()).queryByRole('img')).toBeNull();
-    expect(show().querySelector('figcaption')).toBeNull();
+    expect(show().querySelector('figure')).toBeNull();
+    expect(seen()).toEqual([]);
   });
 
   it('should show no arrows and no list for one story, and nothing at all for none', () => {
@@ -195,57 +210,137 @@ describe('the featured stories', () => {
 });
 
 describe('the search', () => {
-  it('should answer while the reader types, in place of the rest, and write the address after a pause', () => {
+  it('should answer while the reader types, under the stories, and keep the words out of the address', () => {
+    const write = vi.spyOn(window.history, 'replaceState');
     const push = vi.spyOn(window.history, 'pushState');
     render(start());
     type('gold');
     expect(cards()[0].textContent).toMatch(/^Interactive timelineGold/);
-    expect(screen.queryByRole('region', { name: 'Featured stories' })).toBeNull();
+    // The field must not jump away under the finger: what stands above it stays.
+    expect(show()).toBeTruthy();
     expect(document.getElementById('stories')).toBeNull();
-    expect(window.location.search).toBe('');
+    expect(kept()).toBeUndefined();
     wait(500);
-    expect(window.location.pathname + window.location.search).toBe('/en/learn?q=gold');
-    expect(push).not.toHaveBeenCalled();
+    expect(kept()).toBe('q=gold');
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(document.activeElement).toBe(field());
-    expect(show()).toBeTruthy();
+    expect(document.getElementById('stories')).toBeTruthy();
     wait(500);
-    expect(window.location.search).toBe('');
+    expect(kept()).toBe('');
+    expect(push).not.toHaveBeenCalled();
+    // Google Analytics reports every call that changes the address.
+    expect(write.mock.calls.filter(([, , url]) => url !== undefined)).toEqual([]);
+    expect(window.location.href).toMatch(/\/en\/learn$/);
   });
 
-  it('should begin with the question in the address, and follow Back', () => {
-    visit('?q=gold');
-    const { rerender } = render(start());
+  it('should move a question out of the address, and leave the rest of it', () => {
+    visit('?utm_source=x&q=gold&topic=&page=1#tools');
+    render(start());
     expect(field().value).toBe('gold');
     expect(results()).toBeTruthy();
-    visit('?topic=debt');
-    rerender(start());
+    expect(kept()).toBe('q=gold');
+    expect(window.location.search + window.location.hash).toBe('?utm_source=x#tools');
+  });
+
+  it('should bring the question back with the page, and follow Back', () => {
+    window.history.replaceState({ learnQuestion: 'q=gold', __NA: true }, '', '/en/learn');
+    render(start());
+    expect(field().value).toBe('gold');
+    window.history.replaceState({ learnQuestion: 'topic=debt', __NA: true }, '');
+    fireEvent.popState(window);
     expect(field().value).toBe('');
     expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'Topic' }).value).toBe('debt');
   });
 
-  it('should not lose what is typed when its own address arrives late', () => {
-    const { rerender } = render(start());
-    type('gol');
+  it("should keep the router's own fields in the entry", () => {
+    window.history.replaceState({ __NA: true, tree: 1 }, '', '/en/learn?q=gold');
+    render(start());
+    type('golden');
     wait(500);
-    type('gold');
-    wait(500);
-    late = '?q=gol';
-    rerender(start());
-    expect(field().value).toBe('gold');
-    expect(window.location.search).toBe('?q=gold');
+    expect(window.history.state).toEqual({ __NA: true, tree: 1, learnQuestion: 'q=golden' });
   });
 
-  it('should have the right address before a link is followed, and never write after leaving', () => {
+  it('should take over a word typed before the scripts were ready', () => {
+    const box = document.body.appendChild(document.createElement('div'));
+    box.innerHTML = renderToString(start());
+    box.querySelector<HTMLInputElement>('input[type=search]')!.value = 'gold';
+    render(start(), { container: box, hydrate: true });
+    expect(cards()[0].textContent).toMatch(/^Interactive timelineGold/);
+    box.remove();
+  });
+
+  it('should write before a link is followed, and never into the entry of another page', () => {
     const { unmount } = render(start());
     type('gold');
     fireEvent.click(cards()[0]);
-    expect(window.location.search).toBe('?q=gold');
+    expect(kept()).toBe('q=gold');
     type('golden');
+    // Back: the address is already the next page's while this one is still shown.
+    window.history.replaceState({ __NA: true }, '', '/en/learn/stories');
+    wait(500);
+    fireEvent.click(cards()[0]);
     unmount();
-    window.history.replaceState(null, '', '/en/learn/gold-history');
     wait(5000);
-    expect(window.location.pathname + window.location.search).toBe('/en/learn/gold-history');
+    expect(window.history.state).toEqual({ __NA: true });
+  });
+
+  it('should keep the question after a jump inside the page, once Next knows the new entry', () => {
+    render(start());
+    type('gold');
+    wait(500);
+    window.history.pushState(null, '', '#main-content');
+    fireEvent.popState(window);
+    expect(field().value).toBe('gold');
+    fireEvent.click(cards()[0]);
+    expect(window.history.state).toBeNull();
+    window.history.replaceState({ __NA: true }, '');
+    wait(500);
+    expect(kept()).toBe('q=gold');
+  });
+
+  it('should begin anew with a link to this page itself, not with a jump inside it', () => {
+    render(
+      <>
+        {start()}
+        <a href="/en/learn">Learn</a>
+        <a href="#tools">Tools</a>
+      </>
+    );
+    type('gold');
+    fireEvent.click(screen.getByRole('link', { name: 'Tools' }));
+    expect(field().value).toBe('gold');
+    fireEvent.click(screen.getByRole('link', { name: 'Learn' }));
+    expect(field().value).toBe('');
+  });
+
+  it('should keep the words when a topic is chosen, and begin with the first page after every change', () => {
+    visit('?q=interest&page=2');
+    render(start(featured, many));
+    const topic = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Topic' });
+    expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
+    type('interes');
+    expect(within(results()).getByText('Page 1 of 2')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    fireEvent.change(topic, { target: { value: 'debt' } });
+    expect([field().value, topic.value]).toEqual(['interes', 'debt']);
+    expect(within(results()).getByText('Page 1 of 2')).toBeTruthy();
+    expect(field().maxLength).toBe(80);
+  });
+
+  it('should be kept when the page is left at once, by a reload for example', () => {
+    render(start());
+    type('gold');
+    fireEvent(window, new Event('pagehide'));
+    expect(kept()).toBe('q=gold');
+  });
+
+  it('should say how many a topic alone brings', () => {
+    render(start());
+    fireEvent.change(screen.getByRole('combobox', { name: 'Topic' }), {
+      target: { value: 'buying' },
+    });
+    wait(900);
+    expect(screen.getByRole('status').textContent).toMatch(/^\d+ results?$/);
   });
 
   it('should lead to the results when it is sent, without loading a page', () => {
@@ -254,7 +349,7 @@ describe('the search', () => {
     const sent = fireEvent.submit(screen.getByRole('search'));
     expect(sent).toBe(false);
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Results' }));
-    expect(window.location.search).toBe('?q=gold');
+    expect([window.location.search, kept()]).toEqual(['', 'q=gold']);
   });
 
   it('should be a form that works without scripts', () => {
@@ -288,19 +383,42 @@ describe('the search', () => {
     expect(document.getElementById('stories')).toBeTruthy();
   });
 
-  it('should turn pages with links that keep the question', () => {
+  it('should turn pages, keep the question and lead to the beginning of the page', () => {
     visit('?q=interest&page=2');
     render(start(featured, many));
-    expect(cards().map((a) => a.textContent)).toHaveLength(3);
+    expect(cards()).toHaveLength(2);
     expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
-    expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
-    expect(screen.getByRole('link', { name: 'Previous page' }).getAttribute('href')).toBe(
-      '/learn?q=interest'
-    );
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    expect(within(results()).getByText('Page 1 of 2')).toBeTruthy();
+    expect(field().value).toBe('interest');
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Results' }));
     cleanup();
     visit('?q=interest&page=99');
     render(start(featured, many));
     expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
+  });
+
+  it('should send its page and its clearing with the form when there are no scripts', () => {
+    visit('?q=interest');
+    render(start(featured, many));
+    const sent = (name: string) => {
+      const button = screen.getByRole<HTMLButtonElement>('button', { name });
+      return [button.type, button.form, button.name, button.value];
+    };
+    const form = screen.getByRole('search');
+    expect(sent('Next page')).toEqual(['submit', form, 'page', '2']);
+    expect(sent('Clear filters')).toEqual(['submit', form, 'clear', '1']);
+  });
+
+  it('should pass over a topic it does not offer', () => {
+    visit('?topic=payments');
+    render(start());
+    expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
+    // Also after Back, where the form was drawn before the topic came.
+    window.history.replaceState({ learnQuestion: 'topic=payments', __NA: true }, '');
+    fireEvent.popState(window);
+    expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
   });
 });
 
@@ -333,10 +451,8 @@ describe('the two areas', () => {
   it('should get a search of its own when it holds more than twelve', () => {
     render(page(<LearnArea view="stories" entries={many} />));
     expect(screen.getByRole('search')).toBeTruthy();
-    expect(cards()).toHaveLength(13);
+    expect(cards()).toHaveLength(12);
     expect(screen.queryByRole('button', { name: 'Clear filters' })).toBeNull();
-    expect(screen.getByRole('link', { name: 'Next page' }).getAttribute('href')).toBe(
-      '/learn/stories?page=2'
-    );
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
   });
 });

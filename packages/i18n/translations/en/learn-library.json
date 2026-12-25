@@ -85,35 +85,38 @@
   },
   "words": {
     "talk": {
-      "pay-yourself-first": "save saving money set aside",
-      "ten-percent": "save saving percent budget",
-      "seventy-percent": "budget spending save",
-      "clearing-debt": "loan credit card borrow",
-      "compound-interest": "growth compound"
+      "money-objective": "goal goals purpose plan",
+      "pay-yourself-first": "save saving savings money set aside",
+      "ten-percent": "save saving savings percent percentage percentages budget",
+      "seventy-percent": "budget budgeting monthly month spending save cost of living income wage salary bills",
+      "clearing-debt": "pay off loan loans credit card cards borrow borrowing interest rate rates mortgage overdraft",
+      "compound-interest": "growth compound interest rate rates"
     },
     "tool": {
-      "money-jobs": "budget expenses save",
-      "compound-interest": "growth",
-      "inflation-impact": "prices",
-      "currency-depreciation": "dollar exchange rate inflation",
-      "card-fees": "card fees credit card",
-      "retirement": "pension",
-      "emergency-fund": "emergency savings save",
-      "goal-savings": "save goal"
+      "money-jobs": "budget budgeting monthly month expenses save income wage salary small business company",
+      "compound-interest": "growth rate rates invest investing",
+      "inflation-impact": "prices rise rising cost of living",
+      "currency-depreciation": "dollar euro real peso exchange rate rates inflation",
+      "card-fees": "card fees credit card small business company shop",
+      "retirement": "pension retire",
+      "emergency-fund": "emergency savings save rainy day unexpected",
+      "goal-savings": "save goal",
+      "idle-cash": "small business company",
+      "asset-history": "stocks shares invest investing risk loss gain bitcoin gold"
     },
     "story": {
-      "growth-is-not-a-straight-line": "growth example invented numbers loss gain percent",
-      "franklin-compound-interest": "compound",
-      "germany-hyperinflation-1923": "inflation hyperinflation prices",
+      "growth-is-not-a-straight-line": "growth example invented numbers risk loss gain percent percentage percentages invest investing",
+      "franklin-compound-interest": "compound interest rate inheritance",
+      "germany-hyperinflation-1923": "inflation hyperinflation prices rise rising cost of living",
       "monetary-reforms": "inflation prices currency",
       "gold-history": "inflation prices",
-      "bitcoin-history": "crypto cryptocurrency"
+      "bitcoin-history": "crypto cryptocurrency cryptocurrencies"
     }
   },
   "kindWords": {
-    "talk": "conversation conversations talk",
+    "talk": "conversation conversations talk talks",
     "story": "story stories",
-    "tool": "tool tools calculator"
+    "tool": "tool tools calculator calculators"
   },
-  "smallWords": "a an the of on in for to about with my is and i"
+  "smallWords": "a an the of on in for to about with my me is are and or i you it how what why when which who do does can could should much many need want learn learning beginner beginners"
 }

@@ -96,6 +96,14 @@ describe('the search', () => {
     expect(found.indexOf('talk:compound-interest')).toBeGreaterThan(0);
   });
 
+  it('should take other forms of a word only when the word itself brings nothing', () => {
+    // "meta" (goal) is no other form of "metal", which the gold story holds.
+    expect(ask('pt-BR', 'metal')).toEqual(['story:gold-history']);
+    expect(ask('en', 'pensions')).toEqual(['tool:retirement']);
+    expect(ask('en', 'goldsmiths')).toEqual([]);
+    expect(ask('en', 'taxes')).toEqual([]);
+  });
+
   it('should narrow by topic, and offer only topics with two entries or more', () => {
     const buying = ask('en', '', 'buying');
     expect(buying).toContain('story:gold-history');
@@ -104,7 +112,54 @@ describe('the search', () => {
   });
 });
 
-describe('the question in the address', () => {
+describe('what each entry says of itself', () => {
+  it('should have its topic, chosen by hand', () => {
+    expect(LIBRARY.map(({ id, topic }) => `${id}: ${topic}`)).toEqual([
+      'compound-interest: debt',
+      'money-objective: planning',
+      'pay-yourself-first: saving',
+      'ten-percent: planning',
+      'seventy-percent: planning',
+      'clearing-debt: debt',
+      'putting-it-together: planning',
+      'bitcoin-history: digital',
+      'gold-history: buying',
+      'monetary-reforms: buying',
+      'franklin-compound-interest: debt',
+      'growth-is-not-a-straight-line: saving',
+      'germany-hyperinflation-1923: buying',
+      'money-jobs: planning',
+      'compound-interest: debt',
+      'retirement: saving',
+      'goal-savings: planning',
+      'inflation-impact: buying',
+      'currency-depreciation: buying',
+      'emergency-fund: saving',
+      'time-to-target: planning',
+      'card-fees: payments',
+      'idle-cash: saving',
+      'asset-history: saving',
+    ]);
+  });
+
+  it('should number the talks from one', () => {
+    const talks = load.en.entries.filter((e) => e.kind === 'talk').map((e) => e.label);
+    expect(talks[0]).toMatch(/^Talk 1 of 7 /);
+    expect(talks[6]).toMatch(/^Talk 7 of 7 /);
+  });
+
+  it('should find a year', () => {
+    expect(ask('en', '1923')[0]).toBe('story:germany-hyperinflation-1923');
+  });
+});
+
+describe('a search without a word', () => {
+  it('should find nothing, not everything', () => {
+    for (const signs of ['?', '€', '%', '🙂', '...']) expect(ask('en', signs), signs).toEqual([]);
+  });
+});
+
+describe('the question as text', () => {
   const read = (text: string) => readQuestion(new URLSearchParams(text));
   it('should come back as it was written', () => {
     for (const question of [
@@ -120,6 +175,8 @@ describe('the question in the address', () => {
     expect(read('topic=nonsense&page=-3')).toEqual({ q: '', topic: '', page: 1 });
     expect(read('page=1e9').page).toBe(1);
     expect(read(`q=${'a'.repeat(500)}`).q).toHaveLength(80);
+    // "Clear filters" without scripts.
+    expect(read('q=gold&topic=debt&clear=1')).toEqual({ q: '', topic: '', page: 1 });
   });
 });
 
@@ -149,6 +206,20 @@ describe('the featured stories', () => {
       expect(new Date(`${from}T00:00:00Z`).toISOString().slice(0, 10)).toBe(from);
     expect(new Set(FEATURED.map((f) => f.from)).size).toBe(FEATURED.length);
     expect(featuredFor(day('2026-12-25')).length).toBeGreaterThan(0);
+  });
+
+  it('should be written with one to five different stories, each list soon after the one before', () => {
+    const days = (a: string, b: string) => (Date.parse(a) - Date.parse(b)) / 86_400_000;
+    FEATURED.forEach(({ from, stories }, i) => {
+      expect(stories.length, from).toBeGreaterThan(0);
+      expect(stories.length, from).toBeLessThanOrEqual(5);
+      expect(new Set(stories).size, from).toBe(stories.length);
+      // The newest stands on top. A wrong year would hide a list for good.
+      const before = FEATURED[i + 1];
+      if (!before) return expect(from).toBe('2026-12-25');
+      expect(days(from, before.from), from).toBeGreaterThan(0);
+      expect(days(from, before.from), from).toBeLessThan(120);
+    });
   });
 
   it.each(SUPPORTED_LOCALES)(

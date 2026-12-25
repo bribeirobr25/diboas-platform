@@ -351,8 +351,13 @@
     padding-right: var(--spacing-md);
   }
 
+  /* The four areas in one row on most phones. */
   .views {
     gap: 0 var(--spacing-md-minus);
+  }
+
+  .views a {
+    font-size: var(--font-size-sm);
   }
 }
 

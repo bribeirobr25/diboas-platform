@@ -14,8 +14,9 @@ interface LearnFeaturedProps {
 }
 
 /**
- * The chosen stories, one at a time and only by hand: nothing moves by itself. All texts lie on one place of a grid, so
- * the box is as tall as the longest and nothing jumps; only the story shown can be seen, read aloud or reached.
+ * The chosen stories, one at a time and only by hand: nothing moves by itself. All texts lie on one place of a grid, and
+ * so do the credits: the box is as tall as the longest and nothing jumps. Only the story shown can be seen, read aloud
+ * or reached.
  */
 export function LearnFeatured({ entries, featured }: LearnFeaturedProps) {
   const intl = useTranslation();
@@ -69,7 +70,7 @@ export function LearnFeatured({ entries, featured }: LearnFeaturedProps) {
         </div>
         <div className={styles.picture}>
           {picture ? (
-            <figure>
+            <figure aria-describedby={`credit-${current.id}`}>
               <PictureWithFallback
                 className={styles.image}
                 missingClassName={styles.missing}
@@ -82,30 +83,40 @@ export function LearnFeatured({ entries, featured }: LearnFeaturedProps) {
                 eager
                 unoptimized={picture.licence ? true : undefined}
               />
-              <figcaption>
-                <span lang={picture.language}>{t('credit', { credit: picture.credit })}</span>
-                {picture.licence ? (
-                  <>
-                    {' · '}
-                    <a
-                      href={picture.licence}
-                      target="_blank"
-                      rel="noopener noreferrer license"
-                      hrefLang="en"
-                    >
-                      {picture.licenceName}
-                    </a>
-                    {' · '}
-                    {picture.changes}
-                  </>
-                ) : null}
-              </figcaption>
             </figure>
           ) : (
             <span className={styles.mark} aria-hidden="true">
               <BookOpen />
             </span>
           )}
+          <div className={styles.credits}>
+            {slides.map(({ id, picture: own }) =>
+              own ? (
+                <p
+                  key={id}
+                  id={`credit-${id}`}
+                  className={id === current.id ? undefined : styles.creditHidden}
+                >
+                  <span lang={own.language}>{t('credit', { credit: own.credit })}</span>
+                  {own.licence ? (
+                    <>
+                      {' · '}
+                      <a
+                        href={own.licence}
+                        target="_blank"
+                        rel="noopener noreferrer license"
+                        hrefLang="en"
+                      >
+                        {own.licenceName}
+                      </a>
+                      {' · '}
+                      {own.changes}
+                    </>
+                  ) : null}
+                </p>
+              ) : null
+            )}
+          </div>
         </div>
       </div>
       {total > 1 ? (

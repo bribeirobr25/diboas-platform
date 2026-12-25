@@ -14,7 +14,7 @@
   "arc": {
     "badge": "Charla {n} de 7",
     "readTime": "~{minutes} min de lectura",
-    "cardCta": "Leer la conversación",
+    "cardCta": "Leer la charla",
     "comingSoon": "Próximamente",
     "compound-interest": {
       "title": "Cómo puede crecer el dinero",
@@ -61,7 +61,7 @@
     "watchOnYouTube": "Ver en YouTube"
   },
   "talkNav": {
-    "label": "Navegación entre conversaciones"
+    "label": "Navegación entre charlas"
   },
   "bitcoinHistory": {
     "kicker": "Línea temporal interactiva",
@@ -89,10 +89,10 @@
       }
     },
     "reading": {
-      "contents": "En esta conversación",
+      "contents": "En esta charla",
       "sources": "Fuentes y otras lecturas",
       "sourceNote": "Referencias educativas; las normas y protecciones pueden variar entre países.",
-      "back": "Volver a todas las conversaciones",
+      "back": "Volver a todas las charlas",
       "backToLearn": "Volver a la sección de aprendizaje",
       "practice": "Probar el Modo Práctica (opcional)",
       "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",

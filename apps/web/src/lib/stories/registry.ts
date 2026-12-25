@@ -1,6 +1,6 @@
 /**
  * The Learn stories (docs #387). One entry per page: order of the blocks, the links its text names, and its sources.
- * `lib/stories/cards.ts` holds the small list the Learn page needs, so it does not load this file.
+ * Server only: `lib/stories/cards.ts` holds the small list a browser may load.
  */
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { ROUTES } from '@/config/routes';

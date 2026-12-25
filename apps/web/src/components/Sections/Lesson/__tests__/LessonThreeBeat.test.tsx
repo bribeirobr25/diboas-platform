@@ -114,7 +114,7 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     const links = screen.getAllByText('learn.redesign.reading.back');
     expect(links).toHaveLength(2);
     for (const link of links) {
-      expect(link.closest('a')?.getAttribute('href')).toBe('/learn');
+      expect(link.closest('a')?.getAttribute('href')).toBe('/learn/conversations');
       fireEvent.click(link);
     }
     const sent = track.mock.calls

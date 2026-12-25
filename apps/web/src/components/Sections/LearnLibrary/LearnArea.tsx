@@ -1,7 +1,6 @@
 'use client';
 import { useTranslation } from '@diboas/i18n/client';
 import { TalkArcFactory } from '@/components/Sections/TalkArc';
-import { ROUTES } from '@/config/routes';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { RESULTS_PER_PAGE, type LibraryEntry } from '@/lib/learn/find';
 import { LearnCard } from './LearnCard';
@@ -23,7 +22,7 @@ export function LearnArea({ view, entries }: LearnAreaProps) {
     view === 'conversations' ? (
       <TalkArcFactory />
     ) : entries.length > RESULTS_PER_PAGE ? (
-      <LearnFinder entries={entries} path={ROUTES.LEARN_STORIES} />
+      <LearnFinder entries={entries} />
     ) : (
       <div className={styles.cards}>
         {entries.map((entry) => (

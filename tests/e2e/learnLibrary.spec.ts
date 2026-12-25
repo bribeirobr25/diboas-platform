@@ -17,13 +17,18 @@ const read = (locale: string, ns: string) =>
       'utf8'
     )
   );
-/** The compressed document of the heaviest language and all pictures of the first view, measured 2026-12-25, plus 10%. */
+/** The compressed document of the heaviest language, measured 2026-12-25, plus 10%. */
 const HTML_BUDGET = 30_300;
-const IMAGE_BUDGET = 36_200;
+/** All pictures of the first view: 33 KB with the first list. Wider, because a new list brings another first picture. */
+const IMAGE_BUDGET = 60_000;
+
+const PICTURES = /\/_next\/image|\/assets\/.*\.(avif|webp|jpe?g|png)/;
 
 const field = (page: Page) => page.getByRole('searchbox');
 const results = (page: Page) => page.locator('section[aria-labelledby="results-title"]');
 const show = (page: Page) => page.locator('section[aria-labelledby="featured-title"]');
+/** The list changes on a day chosen by hand, so no test here may know which stories it holds. */
+const featured = (page: Page) => show(page).locator('ol li').count();
 /** Runs only when every script has: a field filled before that is what the tests of late scripts look at. */
 const ready = async (page: Page, url: string) => {
   await page.goto(url, { waitUntil: 'networkidle' });
@@ -36,17 +41,33 @@ test.describe('the search', () => {
     await ready(page, '/en/learn');
     await field(page).pressSequentially('gold', { delay: 30 });
     await expect(results(page).getByRole('link').first()).toContainText('Gold: the story');
-    await expect(page).toHaveURL(/\/en\/learn\?q=gold$/);
+    await page.waitForTimeout(600); // written after a pause
     await page.reload();
     await expect(field(page)).toHaveValue('gold');
     await results(page).getByRole('link').first().click();
     await expect(page).toHaveURL(/\/en\/learn\/gold-history/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/en\/learn\?q=gold$/);
+    await expect(page).toHaveURL(/\/en\/learn$/);
     await expect(field(page)).toHaveValue('gold');
     await expect(results(page)).toBeVisible();
     await page.goBack();
     await expect(page).toHaveURL(/\/en$/);
+  });
+
+  test('should survive the skip link, and Back after it', async ({ page }) => {
+    await ready(page, '/en/learn');
+    await field(page).fill('gold');
+    await page.evaluate(() => document.querySelector<HTMLElement>('a[href^="#"]')!.click());
+    await expect(page).toHaveURL(/\/en\/learn#/);
+    await page.waitForTimeout(600);
+    await expect(field(page)).toHaveValue('gold');
+    await results(page).getByRole('link').first().click();
+    await expect(page).toHaveURL(/gold-history/);
+    for (let i = 0; i < 2; i += 1) {
+      await page.goBack();
+      await expect(page).toHaveURL(i ? /\/en\/learn$/ : /\/en\/learn#/);
+      await expect(field(page)).toHaveValue('gold');
+    }
   });
 
   test('should come back right when a result is followed at once', async ({ page }) => {
@@ -78,7 +99,6 @@ test.describe('the search', () => {
       }));
       expect(top).toBeGreaterThanOrEqual(bar);
     }
-    expect(page.url()).toMatch(/\/de\/learn\?q=Zinsen$/);
     // Also when the reader had scrolled on, the field still in use: the heading must not stop behind the fixed bar.
     await field(page).focus();
     const heading = results(page).getByRole('heading', { level: 2 });
@@ -106,42 +126,142 @@ test.describe('the search', () => {
     await expect(
       results(page).locator('a[href$="/pt-BR/learn/germany-hyperinflation-1923"]')
     ).toBeVisible();
+    await page.getByRole('button', { name: read('pt-BR', 'learn-library').search.clear }).click();
+    await expect(field(page)).toHaveValue('');
+    await expect(results(page)).toHaveCount(0);
+    await page.goto('/pt-BR/learn?q=dinheiro');
+    const next = read('pt-BR', 'learn-library').pages.next;
+    await page.getByRole('button', { name: next }).click();
+    await expect(page).toHaveURL(/q=dinheiro&topic=&page=2$/);
     await page.close();
   });
 
-  test('should keep the topic and drop the words when the language changes', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await ready(page, '/en/learn?q=interest&topic=debt');
-    await page
-      .getByRole('button', { name: read('en', 'common').accessibility.toggleLanguage })
-      .first() // the header's; the footer has one too
-      .click();
-    await page.getByRole('menuitem', { name: 'Deutsch' }).click();
-    await expect(page).toHaveURL(/\/de\/learn\?topic=debt$/);
-    await expect(field(page)).toHaveValue('');
-    await expect(page.getByRole('combobox')).toHaveValue('debt');
-    await expect(results(page)).toBeVisible();
+  test('should keep a word typed before the scripts were ready', async ({ page }) => {
+    let start = () => {};
+    const held = new Promise<void>((go) => (start = go));
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/en/learn', { waitUntil: 'commit' });
+    await field(page).fill('gold');
+    await expect(results(page)).toHaveCount(0);
+    start();
+    await expect(results(page).getByRole('link').first()).toContainText('Gold: the story');
+    await expect(field(page)).toHaveValue('gold');
   });
 
-  test('should send no search anywhere', async ({ page }) => {
+  test('should hold the field still while the reader types and clears', async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 700 });
+      await ready(page, '/en/learn');
+      const top = () => field(page).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      await field(page).evaluate((el) =>
+        window.scrollBy({ top: el.getBoundingClientRect().top - 300, behavior: 'instant' })
+      );
+      const before = await top();
+      expect(Math.abs(before - 300)).toBeLessThan(2);
+      await field(page).focus();
+      for (const letter of 'gold') {
+        await page.keyboard.type(letter);
+        await expect(results(page)).toBeVisible();
+        expect(Math.abs((await top()) - before), `${width} px, ${letter}`).toBeLessThan(2);
+      }
+      await page.getByRole('button', { name: 'Clear filters' }).click();
+      await expect(results(page)).toHaveCount(0);
+      await expect(field(page)).toBeFocused();
+      await expect(field(page)).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test('should show the first answer when the field stands low on the screen', async ({ page }) => {
+    for (const [width, height] of [
+      [390, 700],
+      [390, 420], // a phone with its keyboard open
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('about:blank'); // or the search would still be there
+      await ready(page, '/en/learn');
+      await field(page).evaluate((el) =>
+        window.scrollBy({
+          top: el.getBoundingClientRect().bottom - window.innerHeight + 10,
+          behavior: 'instant',
+        })
+      );
+      await field(page).focus();
+      await page.keyboard.type('gold');
+      await expect(field(page)).toBeInViewport({ ratio: 1 });
+      await expect(results(page).getByRole('heading', { level: 2 })).toBeInViewport({ ratio: 1 });
+      const bar = await page
+        .locator('.minimal-navigation-bar')
+        .evaluate((el) => el.getBoundingClientRect().bottom);
+      expect((await field(page).boundingBox())!.y).toBeGreaterThanOrEqual(bar);
+      // Also for a reader who comes back to an answer and changes the question.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.keyboard.type(' s');
+      await expect(results(page).getByRole('heading', { level: 2 })).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test('should lead to the beginning of the next page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await ready(page, '/en/learn');
+    await field(page).fill('money');
+    const heading = results(page).getByRole('heading', { level: 2 });
+    const { pages } = read('en', 'learn-library');
+    for (const name of [pages.next, pages.previous]) {
+      await page.getByRole('button', { name }).click();
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test('should send no search anywhere, nor ever show it in the address', async ({ page }) => {
     const sent: string[] = [];
     page.on('request', (r) => sent.push(`${r.url()} ${r.postData() ?? ''}`));
+    // Google Analytics listens like this and reports every new address, also when only the query differs.
+    await page.addInitScript(() => {
+      const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
+      for (const name of ['pushState', 'replaceState'] as const) {
+        const own = History.prototype[name];
+        History.prototype[name] = function (...args) {
+          own.apply(this, args);
+          seen.push(location.href);
+        };
+      }
+    });
     await ready(page, '/en/learn');
     await field(page).pressSequentially('hyperinflation', { delay: 20 });
     await page.waitForTimeout(1200);
+    await field(page).press('Enter');
+    const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+    expect(seen.length).toBeGreaterThan(0);
     expect(sent.filter((r) => r.includes('hyperinflation'))).toEqual([]);
+    expect(seen.filter((address) => address.includes('?'))).toEqual([]);
+    // Sent before the scripts were ready, it is in the address for a moment only.
+    await ready(page, '/en/learn?q=hyperinflation&topic=');
+    await expect(page).toHaveURL(/\/en\/learn$/);
+    await expect(field(page)).toHaveValue('hyperinflation');
+    await results(page).getByRole('link').first().click();
+    await expect(page).toHaveURL(/germany-hyperinflation-1923/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/learn$/);
+    await expect(field(page)).toHaveValue('hyperinflation');
   });
 });
 
 test.describe('the featured stories', () => {
   test('should show one, keep the rest out of reach, and not move the page', async ({ page }) => {
-    for (const width of [320, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await ready(page, '/de/learn');
       const heights = new Set<number>();
       const places = new Set<number>();
       const names = new Set<string>();
-      for (let i = 0; i < 5; i += 1) {
+      const total = await featured(page);
+      expect(total).toBeGreaterThan(1);
+      for (let i = 0; i < total; i += 1) {
         // What can be seen, focused and read aloud is one story.
         await expect(show(page).getByRole('heading', { level: 3 })).toHaveCount(1);
         await expect(show(page).locator('a[href*="/learn/"]:visible')).toHaveCount(1);
@@ -151,7 +271,7 @@ test.describe('the featured stories', () => {
           .evaluate((h) => {
             const box = h.closest('div')!.parentElement!.getBoundingClientRect();
             return {
-              height: box.height,
+              height: h.closest('section')!.getBoundingClientRect().height,
               place: h.closest('div')!.getBoundingClientRect().top - box.top,
             };
           });
@@ -161,7 +281,7 @@ test.describe('the featured stories', () => {
         await arrow.click();
         await expect(arrow).toBeFocused();
       }
-      expect(names.size).toBe(5);
+      expect(names.size).toBe(total);
       expect(heights.size, `${width} px`).toBe(1);
       // Every text starts at the same place: they lie on, not below, each other.
       expect([...places], `${width} px`).toEqual([0]);
@@ -169,30 +289,87 @@ test.describe('the featured stories', () => {
   });
 
   test('should reach only the shown story with the Tab key', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
     await ready(page, '/en/learn');
+    const first = await show(page).locator('a[href*="/learn/"]:visible').getAttribute('href');
     await show(page).getByRole('button', { name: 'Next story' }).focus();
     await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toHaveAttribute('href', '/en/learn/gold-history');
+    await expect(page.locator(':focus')).toHaveAttribute('href', first!);
     await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).not.toHaveAttribute('href', /\/en\/learn\//);
+    // The next one is outside the box, or in the credit: never a hidden story.
+    const next = page.locator(':focus');
+    expect((await next.getAttribute('href')) ?? '').not.toMatch(/\/en\/learn\//);
   });
 
-  test('should show each picture whole and say so when one cannot be loaded', async ({ page }) => {
-    await page.route(/million-mark/, (route) => route.abort());
-    await ready(page, '/en/learn');
-    const next = show(page).getByRole('button', { name: 'Next story' });
-    for (const [i, loads] of [true, false, true, false, false].entries()) {
-      const img = show(page).locator('figure img');
-      if (loads) {
-        await expect
-          .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
-          .toBeGreaterThan(100);
-        await expect(img).toHaveCSS('object-fit', 'contain');
-      } else if (i === 4)
-        await expect(show(page).locator('figure p')).toContainText('Black-and-white photograph');
-      await next.click();
+  test('should show each picture whole, and its description when it cannot be loaded', async ({
+    page,
+  }) => {
+    for (const lost of [true, false]) {
+      if (!lost) await page.unroute(PICTURES);
+      else await page.route(PICTURES, (r) => r.abort());
+      await ready(page, '/en/learn');
+      const total = await featured(page);
+      let pictures = 0;
+      for (let i = 0; i < total; i += 1) {
+        const figure = show(page).locator('figure');
+        if ((await figure.count()) > 0) {
+          pictures += 1;
+          const img = figure.locator('img');
+          if (lost) {
+            await expect(figure.locator('p')).toHaveText(/\w+ \w+ \w+/);
+            await expect(img).toHaveCount(0);
+          } else {
+            await expect
+              .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+              .toBeGreaterThan(100);
+            await expect(img).toHaveCSS('object-fit', 'contain');
+          }
+        }
+        await show(page).getByRole('button', { name: 'Next story' }).click();
+      }
+      expect(pictures).toBeGreaterThan(0);
     }
   });
+});
+
+test('should show where the reader is, what is in focus, and more on a wider screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await ready(page, '/en/learn');
+  const border = (el: Element) => {
+    const { borderBottomWidth, outlineStyle, outlineWidth } = getComputedStyle(el);
+    return { line: borderBottomWidth, outline: `${outlineStyle} ${outlineWidth}` };
+  };
+  const row = page.getByRole('navigation', { name: 'Learn sections' });
+  const here = await row.getByRole('link', { name: 'Overview' }).evaluate(border);
+  const other = await row.getByRole('link', { name: 'Stories' }).evaluate(border);
+  expect(here.line).not.toBe(other.line);
+  await expect(page.locator('#stories').getByText('6 stories')).toBeVisible();
+  // The edge of the field: 3 to 1 against the ground (WCAG 1.4.11), which axe does not check.
+  const edge = await field(page).evaluate((el) => {
+    const light = (c: string) => {
+      const [r, g, b] = c.match(/[\d.]+/g)!.map((v) => {
+        const x = Number(v) / 255;
+        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    return 1.05 / (light(getComputedStyle(el).borderTopColor) + 0.05);
+  });
+  expect(edge).toBeGreaterThanOrEqual(3);
+  await field(page).focus();
+  expect((await field(page).evaluate(border)).outline).not.toMatch(/^none| 0px$/);
+  const columns = () =>
+    page.locator('#conversations, #stories, #tools').evaluateAll((all) => {
+      const lefts = all.map((area) => Math.round(area.getBoundingClientRect().left));
+      return new Set(lefts).size;
+    });
+  expect(await columns()).toBe(1);
+  await expect(show(page).locator('ol')).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await columns()).toBe(3);
+  await expect(show(page).locator('ol')).toBeVisible();
 });
 
 test('should lead from other sites to an area of the start page', async ({ page }) => {
@@ -269,6 +446,19 @@ for (const locale of LOCALES) {
       expect(html.match(/rel="canonical" href="([^"]*)"/)?.[1]).toMatch(
         new RegExp(`/${locale}/learn/${area}$`)
       );
+      const own = new RegExp(`/${locale}/learn/${area}$`);
+      const data = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+        .flatMap((m) => JSON.parse(m[1]))
+        .flatMap((d) => d['@graph'] ?? d);
+      const path = data.find((d) => d['@type'] === 'BreadcrumbList').itemListElement;
+      expect(path.at(-1).item).toMatch(own);
+      const list = data.find((d) => d['@type'] === 'ItemList');
+      expect(list.name).toBe(title[area]);
+      expect(list.itemListElement).toHaveLength(area === 'stories' ? 6 : 7);
+      expect(await (await request.get('/sitemap.xml')).text()).toMatch(
+        new RegExp(`<loc>[^<]*/${locale}/learn/${area}</loc>`)
+      );
+      expect(await (await request.get('/llms.txt')).text()).toContain(`/en/learn/${area})`);
     }
     // A search is no page of its own.
     const html = await (await request.get(`/${locale}/learn?q=gold&topic=debt`)).text();

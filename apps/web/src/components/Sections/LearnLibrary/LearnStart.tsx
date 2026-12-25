@@ -2,7 +2,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { isValidLocale } from '@diboas/i18n/config';
-import { ROUTES } from '@/config/routes';
 import { analyticsService } from '@/lib/analytics';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { LESSON_EVENTS } from '@/lib/learn';
@@ -48,7 +47,6 @@ export function LearnStart({
       <SectionErrorBoundary sectionId="learn-library" sectionType="learn">
         <LearnFinder
           entries={entries}
-          path={ROUTES.LEARN}
           above={<LearnFeatured entries={entries} featured={featured} />}
         >
           <LearnAreas entries={entries} />

@@ -67,11 +67,8 @@ export function useLanguageSwitcher(): UseLanguageSwitcherReturn {
       segments.shift();
     }
 
-    // Build new path with new locale, preserving query params (ref, UTM, etc.). Only the words of a Learn search are
-    // left out: they are in the old language and would find nothing in the new one.
-    const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
-    params.delete('q');
-    const search = params.size > 0 ? `?${params}` : '';
+    // Build new path with new locale, preserving query params (ref, UTM, etc.)
+    const search = typeof window !== 'undefined' ? window.location.search : '';
     const newPath = `/${newLocale}${segments.length > 0 ? `/${segments.join('/')}` : ''}${search}`;
 
     setIsOpen(false);

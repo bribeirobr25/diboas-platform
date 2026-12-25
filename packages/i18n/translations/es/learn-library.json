@@ -78,42 +78,45 @@
     "inflation-impact": "Mira cómo la subida de precios cambia lo que puedes comprar.",
     "currency-depreciation": "Compara cómo han cambiado las monedas con el tiempo.",
     "emergency-fund": "Calcula un ejemplo de dinero para imprevistos.",
-    "time-to-target": "Calcula cuánto podría tardar un objetivo de ejemplo.",
+    "time-to-target": "Calcula cuánto se podría tardar en llegar a un objetivo de ejemplo.",
     "card-fees": "Mira cuánto cuestan a un negocio los pagos con tarjeta.",
     "idle-cash": "Compara ejemplos para el dinero que un negocio aún no utiliza.",
     "asset-history": "Mira cómo se movieron en el pasado los precios de distintos activos."
   },
   "words": {
     "talk": {
-      "pay-yourself-first": "ahorrar ahorro apartar dinero",
-      "ten-percent": "ahorrar presupuesto porcentaje",
-      "seventy-percent": "presupuesto gastos ahorrar",
-      "clearing-debt": "deudas préstamo tarjeta de crédito",
-      "compound-interest": "crecimiento interés compuesto"
+      "money-objective": "meta metas propósito plan",
+      "pay-yourself-first": "ahorrar ahorro ahorros apartar dinero",
+      "ten-percent": "ahorrar ahorro ahorros presupuesto porcentaje porcentajes",
+      "seventy-percent": "presupuesto mensual mes gastos ingresos sueldo salario coste costo de la vida ahorrar",
+      "clearing-debt": "pagar deudas préstamo préstamos tarjeta tarjetas de crédito tipo tipos tasa de interés hipoteca descubierto",
+      "compound-interest": "crecimiento tipo tipos tasa de interés compuesto"
     },
     "tool": {
-      "money-jobs": "presupuesto gastos",
-      "compound-interest": "crecimiento",
-      "inflation-impact": "precios",
-      "currency-depreciation": "dólar tipo de cambio",
-      "card-fees": "comisiones de tarjeta",
-      "retirement": "pensión",
-      "emergency-fund": "ahorrar",
-      "goal-savings": "ahorrar objetivo"
+      "money-jobs": "presupuesto mensual mes gastos sueldo salario ahorrar empresa",
+      "compound-interest": "crecimiento tipo tipos tasa de interés invertir inversión inversiones",
+      "inflation-impact": "precios suben subir coste costo de la vida",
+      "currency-depreciation": "dólar euro peso real tipo tipos de cambio divisa moneda monedas",
+      "card-fees": "comisiones de tarjeta empresa tienda",
+      "retirement": "pensión jubilarme jubilarse",
+      "emergency-fund": "ahorrar ahorro ahorros imprevisto",
+      "goal-savings": "ahorrar ahorro ahorros objetivo",
+      "idle-cash": "empresa",
+      "asset-history": "acciones bolsa invertir inversión inversiones riesgo pérdida ganancia bitcoin oro"
     },
     "story": {
-      "growth-is-not-a-straight-line": "ejemplo crecimiento pérdida ganancia porcentaje",
-      "franklin-compound-interest": "interés compuesto",
-      "germany-hyperinflation-1923": "inflación hiperinflación precios",
+      "growth-is-not-a-straight-line": "ejemplo crecimiento riesgo pérdida ganancia porcentaje porcentajes invertir inversión inversiones",
+      "franklin-compound-interest": "tipo tasa de interés compuesto herencia",
+      "germany-hyperinflation-1923": "inflación hiperinflación precios suben subir coste costo de la vida",
       "monetary-reforms": "inflación precios moneda",
       "gold-history": "inflación precios",
-      "bitcoin-history": "cripto criptomoneda"
+      "bitcoin-history": "cripto criptomoneda criptomonedas"
     }
   },
   "kindWords": {
     "talk": "charla charlas conversación conversaciones",
     "story": "historia historias",
-    "tool": "herramienta herramientas calculadora"
+    "tool": "herramienta herramientas calculadora calculadoras"
   },
-  "smallWords": "el la los las de del sobre para con un una mi y en"
+  "smallWords": "el la lo los las de del al sobre para con un una mi me y en es son qué que cómo cuánto cuándo cuál cuáles por puedo necesito quiero aprender principiante principiantes"
 }

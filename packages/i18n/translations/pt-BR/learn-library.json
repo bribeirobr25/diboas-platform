@@ -85,35 +85,38 @@
   },
   "words": {
     "talk": {
-      "pay-yourself-first": "guardar economizar poupar dinheiro",
-      "ten-percent": "guardar economizar orçamento porcentagem",
-      "seventy-percent": "orçamento gastos despesas guardar",
-      "clearing-debt": "empréstimo cartão de crédito",
-      "compound-interest": "crescimento juros compostos"
+      "money-objective": "objetivo objetivos sonho planejar",
+      "pay-yourself-first": "guardar economizar poupar poupança dinheiro",
+      "ten-percent": "guardar economizar poupança orçamento porcentagem porcentagens percentual",
+      "seventy-percent": "orçamento mensal mês gastos despesas contas custo de vida renda salário guardar",
+      "clearing-debt": "quitar pagar empréstimo empréstimos cartão cartões de crédito taxa taxas de juros financiamento cheque especial",
+      "compound-interest": "crescimento taxa taxas de juros compostos"
     },
     "tool": {
-      "money-jobs": "orçamento gastos despesas guardar",
-      "compound-interest": "crescimento",
-      "inflation-impact": "preços",
-      "currency-depreciation": "dólar câmbio",
-      "card-fees": "taxas de cartão",
-      "retirement": "previdência",
-      "emergency-fund": "guardar",
-      "goal-savings": "guardar"
+      "money-jobs": "orçamento mensal mês gastos despesas renda salário guardar empresa",
+      "compound-interest": "crescimento taxa taxas de juros investir investimento investimentos",
+      "inflation-impact": "preços sobem subir aumento custo de vida",
+      "currency-depreciation": "dólar euro real peso câmbio moeda moedas",
+      "card-fees": "taxas de cartão empresa loja maquininha",
+      "retirement": "previdência aposentar",
+      "emergency-fund": "guardar economizar poupança imprevisto",
+      "goal-savings": "guardar economizar poupar objetivo",
+      "idle-cash": "empresa",
+      "asset-history": "ações bolsa investir investimento investimentos risco perda ganho bitcoin ouro"
     },
     "story": {
-      "growth-is-not-a-straight-line": "exemplo crescimento perda ganho porcentagem",
-      "franklin-compound-interest": "juros compostos",
-      "germany-hyperinflation-1923": "inflação hiperinflação preços",
+      "growth-is-not-a-straight-line": "exemplo crescimento risco perda ganho porcentagem porcentagens investir investimento investimentos",
+      "franklin-compound-interest": "taxa de juros compostos herança",
+      "germany-hyperinflation-1923": "inflação hiperinflação preços sobem subir custo de vida",
       "monetary-reforms": "inflação preços moeda real",
       "gold-history": "inflação preços",
-      "bitcoin-history": "cripto criptomoeda"
+      "bitcoin-history": "cripto criptomoeda criptomoedas"
     }
   },
   "kindWords": {
-    "talk": "papo papos conversa conversas",
+    "talk": "papo papos bate-papo bate-papos conversa conversas",
     "story": "história histórias",
-    "tool": "ferramenta ferramentas calculadora"
+    "tool": "ferramenta ferramentas calculadora calculadoras"
   },
-  "smallWords": "o a os as de da do das dos sobre para pra com um uma meu minha e em"
+  "smallWords": "o a os as de da do das dos sobre para pra com um uma meu minha me e em é são que como quanto quando qual quais porque por posso preciso quero aprender iniciante iniciantes"
 }
