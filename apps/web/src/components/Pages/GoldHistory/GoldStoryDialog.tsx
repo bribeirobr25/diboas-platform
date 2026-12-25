@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowRight, ArrowUpRight, Check, Link, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
+import { goldReviewedAt } from '@/lib/gold-history/data';
 import { fragmentFor } from '@/lib/btc-history/navigation';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { GoldDialog } from './GoldDialog';
@@ -83,20 +84,23 @@ export function GoldStoryDialog({
       closeLabel={t('gold-history.ui.close')}
       bar={story.dateLabel}
       scrollRef={scroll}
+      wide
       returnFocusTo={currentStoryButton}
       onClose={onClose}
     >
       <article className={styles.story}>
-        <p className={styles.meta}>
-          {story.place} · {story.status}
-        </p>
-        <h2 id="gold-story-title" ref={heading} tabIndex={-1} className={styles.storyTitle}>
-          {story.title}
-        </h2>
-        <p className={styles.storyLead}>{story.lead}</p>
+        <header className={styles.main}>
+          <p className={styles.meta}>
+            {story.place} · {story.status}
+          </p>
+          <h2 id="gold-story-title" ref={heading} tabIndex={-1} className={styles.storyTitle}>
+            {story.title}
+          </h2>
+          <p className={styles.storyLead}>{story.lead}</p>
+        </header>
         <figure className={styles.figure}>
-          <div className={styles.frame}>
-            <GoldPicture story={story} sizes="(min-width: 800px) 720px, 100vw" />
+          <div className={`${styles.frame} ${image.kind === 'drawing' ? styles.frameDrawing : ''}`}>
+            <GoldPicture story={story} sizes="(min-width: 1000px) 520px, 100vw" />
           </div>
           <figcaption>
             {image.kind === 'original' ? (
@@ -115,99 +119,109 @@ export function GoldStoryDialog({
             )}
           </figcaption>
         </figure>
-
-        <h3>{t('gold-history.ui.whatHappened')}</h3>
-        <p>{story.whatHappened}</p>
-        {story.terms.length > 0 ? (
-          <aside className={styles.terms} aria-label={t('gold-history.ui.termsTitle')}>
-            <p className={styles.termsTitle}>{t('gold-history.ui.termsTitle')}</p>
-            {story.terms.map((term) => (
-              <p key={term}>{t(`gold-history.glossary.${term}`)}</p>
-            ))}
-          </aside>
-        ) : null}
-        <h3>{t('gold-history.ui.whyItMatters')}</h3>
-        <p>{story.whyItMatters}</p>
-        <h3>{t('gold-history.ui.limits')}</h3>
-        <p>{story.limits}</p>
-
-        <h3>{t('gold-history.ui.sources')}</h3>
-        <ul className={styles.links}>
-          {story.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.name}
-                <LucideIcon icon={ArrowUpRight} size="xs" />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {related.length > 0 || article || story.tool ? (
-          <>
-            <h3>{t('gold-history.ui.related')}</h3>
-            <ul className={styles.links}>
-              {related.map((r) => (
-                <li key={r.id}>
-                  <button type="button" onClick={() => onSelect(r.id)}>
-                    {r.yearLabel}: {r.title}
-                  </button>
-                </li>
+        <div className={styles.main}>
+          <h3>{t('gold-history.ui.whatHappened')}</h3>
+          <p>{story.whatHappened}</p>
+          {story.terms.length > 0 ? (
+            <aside className={styles.terms} aria-label={t('gold-history.ui.termsTitle')}>
+              <p className={styles.termsTitle}>{t('gold-history.ui.termsTitle')}</p>
+              {story.terms.map((term) => (
+                <p key={term}>{t(`gold-history.glossary.${term}`)}</p>
               ))}
-              {article ? (
-                <li>
-                  <LocaleLink href={article.href} prefetch={false}>
-                    {t(article.title)}
-                  </LocaleLink>
-                </li>
-              ) : null}
-              {story.tool === 'currency' ? (
-                <li>
-                  <LocaleLink href={`${ROUTES.TOOLS}/currency-depreciation`} prefetch={false}>
-                    {t('gold-history.ui.currency')}
-                  </LocaleLink>
-                </li>
-              ) : null}
-              {story.tool === 'inflation' ? (
-                <li>
-                  <LocaleLink href={`${ROUTES.TOOLS}/inflation-impact`} prefetch={false}>
-                    {t('gold-history.ui.inflation')}
-                  </LocaleLink>
-                </li>
-              ) : null}
-            </ul>
-          </>
-        ) : null}
-
-        <button type="button" className={styles.quietButton} onClick={copyLink}>
-          <LucideIcon icon={copied ? Check : Link} size="sm" />
-          {copied ? t('gold-history.ui.copied') : t('gold-history.ui.copy')}
-        </button>
-        <p role="status" className={copied === false ? styles.copyError : 'sr-only'}>
-          {copied === null
-            ? ''
-            : copied
-              ? t('gold-history.ui.copied')
-              : t('gold-history.ui.copyError')}
-        </p>
-
-        <div className={styles.storyNav}>
-          {previous ? (
-            <button type="button" onClick={() => onSelect(previous.id)}>
-              <small>{t('gold-history.ui.previous')}</small>
-              <span>{previous.title}</span>
-            </button>
+            </aside>
           ) : null}
-          {next ? (
-            <button type="button" className={styles.storyNavNext} onClick={() => onSelect(next.id)}>
-              <small>
-                {t('gold-history.ui.next')} <LucideIcon icon={ArrowRight} size="xs" />
-              </small>
-              <span>{next.title}</span>
-            </button>
-          ) : (
-            <p>{t('gold-history.ui.end')}</p>
-          )}
+          <h3>{t('gold-history.ui.whyItMatters')}</h3>
+          <p>{story.whyItMatters}</p>
+          <h3>{t('gold-history.ui.limits')}</h3>
+          <p>{story.limits}</p>
+
+          <h3>{t('gold-history.ui.sources')}</h3>
+          <ul className={styles.links}>
+            {story.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                  <LucideIcon icon={ArrowUpRight} size="xs" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {related.length > 0 || article || story.tool ? (
+            <>
+              <h3>{t('gold-history.ui.related')}</h3>
+              <ul className={styles.links}>
+                {related.map((r) => (
+                  <li key={r.id}>
+                    <button type="button" onClick={() => onSelect(r.id)}>
+                      {r.yearLabel}: {r.title}
+                    </button>
+                  </li>
+                ))}
+                {article ? (
+                  <li>
+                    <LocaleLink href={article.href} prefetch={false}>
+                      {t(article.title)}
+                    </LocaleLink>
+                  </li>
+                ) : null}
+                {story.tool === 'currency' ? (
+                  <li>
+                    <LocaleLink href={`${ROUTES.TOOLS}/currency-depreciation`} prefetch={false}>
+                      {t('gold-history.ui.currency')}
+                    </LocaleLink>
+                  </li>
+                ) : null}
+                {story.tool === 'inflation' ? (
+                  <li>
+                    <LocaleLink href={`${ROUTES.TOOLS}/inflation-impact`} prefetch={false}>
+                      {t('gold-history.ui.inflation')}
+                    </LocaleLink>
+                  </li>
+                ) : null}
+              </ul>
+            </>
+          ) : null}
+
+          <p className={styles.sideNote}>
+            {story.topicName} · {story.periodName}
+            <br />
+            {t('gold-history.ui.reviewed', { date: text.formatDate(goldReviewedAt) })}
+          </p>
+          <button type="button" className={styles.quietButton} onClick={copyLink}>
+            <LucideIcon icon={copied ? Check : Link} size="sm" />
+            {copied ? t('gold-history.ui.copied') : t('gold-history.ui.copy')}
+          </button>
+          <p role="status" className={copied === false ? styles.copyError : 'sr-only'}>
+            {copied === null
+              ? ''
+              : copied
+                ? t('gold-history.ui.copied')
+                : t('gold-history.ui.copyError')}
+          </p>
+
+          <div className={styles.storyNav}>
+            {previous ? (
+              <button type="button" onClick={() => onSelect(previous.id)}>
+                <small>{t('gold-history.ui.previous')}</small>
+                <span>{previous.title}</span>
+              </button>
+            ) : null}
+            {next ? (
+              <button
+                type="button"
+                className={styles.storyNavNext}
+                onClick={() => onSelect(next.id)}
+              >
+                <small>
+                  {t('gold-history.ui.next')} <LucideIcon icon={ArrowRight} size="xs" />
+                </small>
+                <span>{next.title}</span>
+              </button>
+            ) : (
+              <p>{t('gold-history.ui.end')}</p>
+            )}
+          </div>
         </div>
       </article>
     </GoldDialog>

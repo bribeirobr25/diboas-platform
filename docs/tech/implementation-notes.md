@@ -92,6 +92,7 @@
 - **TLT historical loss is real, not a calc bug (Audit follow-up/2026-05-23):** TLT 2016 DCA $100/mo produces -1.5%/yr annualized (terminal $10,632 from $12,500 contributed). This is historically accurate — long-duration (~17yr) Treasuries lost ~50% peak-to-trough during the 2022-2023 Fed rate-hike cycle (10y yield went from 0.5% to 5%). Coupons recovered some price loss but not all. NEVER assume a result that looks "wrong" is a bug — verify against the underlying price/FX path data first.
 - **Gain/loss badge + asset-description tooltip (Audit follow-up/2026-05-23):** Asset History renders `(+N%)` green / `(−N%)` red gain badge next to terminal value, plus a `<sup>?</sup>` tooltip on the asset selector explaining the asset's character and risk dynamics (e.g., TLT's rate sensitivity). Per-asset descriptions live in `tools-asset-history.json` `inputs.assetDescriptions.{ASSET}` × 4 locales. `gainBadgeTooltip` lives in `tools-asset-history.inputs` (not `tools-shared` yet — if/when other tools add gain/loss badges, MOVE to `tools-shared.labels.gainBadgeTooltip` for DRY).
 - **USD-equivalent badge on forward tools (Audit follow-up/2026-05-23):** non-USD-locale users on Compound Interest / Retirement / Goal Savings / Emergency Fund / Time-to-Target / Idle Cash see "≈ $X USD today" next to their amount input. Rendered by `UsdEquivalentBadge` from `@/components/UI` — pure presentation, no math change. The forward-tool math continues to use the effective-rate hedge model (`(1+usdYield)(1+depreciation)−1`) per the existing Phase 7 prohibition. Inflation Impact / Currency Depreciation / Card Fees intentionally do NOT receive the badge (those tools have no implicit USD step).
+- **Typed amounts are read in the page's language (`5.820`, 2026-12-25):** `<input type="number">` reads "2.700" as 2.7 in every locale. An amount field is a text field with `inputMode="decimal"`, read by `parseAmountInput(text, locale)` (`apps/web/src/lib/tools/amountInput.ts`); `null` means unclear: never a result, and the message only once the field is left ("2.70" on the way to "2.700" is no mistake). Numbers in result lines go through `formatNumber(value, locale)` / `formatPercent`, never `toFixed`. Done for Emergency Fund; the other calculators follow on that row. Its `presentation="contextual"` is the same calculator with neutral words and two equal cards, for lessons and the Practice app; the website page keeps `standard`.
 - **Test-vector schema v2 (Audit follow-up/2026-05-23):** `TEST_VECTORS.json` schema bumped from `tools-test-vectors-v1` → `v2`. Only difference: `assetHistory` `mode-comparison` scenario carries explicit `lumpSumAmount` + `dcaAmount` (replaces single `amount` field). Auditor implementations MUST key into each leg via the explicit fields. All other 139 scenarios byte-identical to v1. (Schema later bumped to `v3` + 140 vectors during FX-16 adoption — see `docs/audit/AUDIT_HISTORY.md`.)
 
 ---
@@ -278,6 +279,23 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - **Without a comparable result, the specific reason stays in the open**, never inside a closed part.
   - V20 saves only in the browser (`db191:*` and its own database). It does not read or remove the earlier app's data.
     Guard: `apps/sandbox/src/__tests__/practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
+- **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25).** It is the website's own component, never a copy:
+  `packages/practice-tools` packs it into `dist/tools.js`, and every sandbox build and dev start copies that file to
+  `public/practice-v20/tools.js` (not committed; a missing file stops the build).
+  - **Keep `web` in the package's `devDependencies`, and the website's source and texts in its `turbo.json` inputs.** The hosting skips a
+    build when nothing an app uses has changed; without the name, a rate corrected on the website never reaches Practice. The package's
+    `turbo.json` builds only what the packing needs, never the website; every root task with `^build` is overridden there. Where a filter would pull `web` in (`sandbox^...` with pnpm,
+    `dev:sandbox`), it is excluded by name.
+  - **`apps/sandbox/turbo.json` names the copied file as an output**, or a reused build comes back without it.
+  - **`/practice-v20/tools.js` has no hash in its name**, so it is served with `must-revalidate`, never `immutable`. An open tab may load a
+    newer file than its page: `diboasTools.open(host, id, locale, onLater)` keeps its meaning.
+  - The packing stops on code for logging, statistics, events, page metadata or `next`, and on the monthly market series.
+  - The calculator lives in a shadow root and writes nothing: no goal, no plan, no credits, no storage.
+  - Opening and closing move the page, so for 0.35 s, and for the later clicks of a multiple click, a click does nothing (`hold23`).
+    Without it, a double click on "Close calculator" pressed "Save fund".
+  - Grid columns that hold a number field are `minmax(0, 1fr)`: plain `1fr` never gets narrower than the field's default width, and large
+    text then pushes the page sideways.
+  - Guard: `apps/sandbox/src/__tests__/practiceTools.test.ts`, `practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
 
 ## Canon intake 2026-09-07 — ruled targets (registered now; built only in the authorized implementation phase; do not regress once built)
 
@@ -1425,12 +1443,30 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
 - **The reading journey is Bitcoin's, imported, not copied:** `useTimelineHistory` and `dom.ts` from
   `components/Pages/BtcHistory`, navigation and search from `lib/btc-history`. They find the page through `#history`,
   `.cinema-object.is-current` and `.cinema-navigation`, so those are plain class names here and must stay. The hook's
-  optional second argument is how this page scrolls back to its card; Bitcoin keeps the default.
+  optional second argument is how this page brings the current story back into view; Bitcoin keeps the default.
 - **Dialogs use the house `useFocusTrap`,** not Bitcoin's native `<dialog>` (that is a page-only exception). They are
   rendered at the end of `body`, above the header and the cookie banner, which shows again when the dialog closes. The rest of the page is `inert`
   meanwhile (Safari's Tab skips buttons, so the trap alone let focus out), and the backdrop's grid row is bounded, or the
   dialog grows to its content and nothing scrolls on a phone.
-- **Colours are tokens** (`--gold-history-*`), not literals. The card's ground is the drawings' own background colour.
+- **The stage (`GoldStage.tsx`, 2026-12-25) looks like Bitcoin's and is built differently,** because Bitcoin's moves the
+  page under a swiping thumb and lets a half-visible neighbour push the whole stage aside. Here the current picture and at most two
+  on each side stand in one grid cell, moved by `transform`; the stage is `overflow: clip`, so nothing can scroll it. A
+  neighbour keeps 4 px or more from the current picture at every width. A step first gives the new button the focus with
+  `preventScroll` and then changes the story: the other way round the focused button leaves the page and the browser
+  scrolls. Neighbours are out of the Tab order and show no words (each has a spoken name); the ruler names all 22 stories. The large year stands
+  only where the year is exact (`approximate` in the data).
+- **Closing a story uses `useFocusTrap`'s `keepScroll`:** the button is taller than a phone's free height, and a plain
+  `focus()` moved the page by 162 px. It showed only when the focus had really moved into the dialog, so a test that
+  closes at once passes by luck.
+- **Two fingers and one:** `touch-action: pan-y` alone also forbids pinch zoom, so the stage says `pan-y pinch-zoom`, and
+  `[data-zoomed]` gives an enlarged page back to one finger. A synthesized pinch in a test ignores `touch-action`; two
+  dispatched touches at least 170 px apart do not.
+- **`scroll-margin-top` on an element with an id is the site's** (`.main-page-wrapper [id]`), whatever its own class says.
+  Ask the header where it ends instead of deriving it from a margin.
+- **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
+  the full name. `usePeriodBar.ts` marks the side on which the period bar hides more.
+- **Colours are tokens** (`--gold-history-*`), not literals. The section's ground is the drawings' own background colour;
+  in forced colours the large year is left out, or it would show through the drawing.
 - **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
   sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
   scene is ever generated. A changed picture gets a new file name (`/assets/` is cached for a year) and a new checksum in `timeline.json`.

@@ -32,11 +32,10 @@ describe('gold history colours', () => {
     ['accent-action-text', 'surface-paper', 4.5],
     ['text-on-ink', 'gold-history-forest', 4.5],
     ['text-on-ink', 'gold-history-ground', 4.5],
-    ['gold-history-accent', 'gold-history-forest', 4.5],
+    ['gold-history-accent', 'gold-history-ground', 4.5],
     ['editorial-muted', 'surface-paper', 3],
     ['gold-history-forest', 'surface-paper', 3],
-    ['gold-history-line', 'surface-paper', 3],
-    ['gold-history-line', 'gold-history-forest', 3],
+    ['gold-history-line', 'gold-history-ground', 3],
   ])('should give %s on %s at least %s:1', (front, back, least) => {
     expect(colour(front)).toMatch(/^#[0-9a-f]{6}$/i);
     expect(ratio(front, back)).toBeGreaterThanOrEqual(least);
@@ -46,10 +45,27 @@ describe('gold history colours', () => {
     expect(css).toMatch(/\.picture \{[^}]*object-fit: contain;/);
   });
 
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  it('should take every size and named colour from a token too', () => {
+    const wrong = [...rules.matchAll(/^\s+([\w-]+):\s*([^;{]+);/gm)]
+      .map(([, property, value]) => [property, value.replace(/var\([^)]*\)/g, '')])
+      .filter(([property, value]) =>
+        /color$|^background$|^(border|outline)$/.test(property)
+          ? /\b(?!solid|none|transparent|inherit|Highlight|radial|ellipse|at|center)[a-z]{3,}\b(?!-)/i.test(
+              value.replace(/radial-gradient|px\b/g, '')
+            )
+          : /^(font-size|margin|padding|border-radius|gap|column-gap|row-gap)/.test(property) &&
+            /[1-9]\d*(px|rem|em)/.test(value)
+      );
+    expect(wrong).toEqual([]);
+  });
+
   it('should take every colour from a token', () => {
-    const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
+    // The place of a picture on the stage is a number of its own, set in GoldStage.tsx.
+    const own = ['offset', 'distance'];
     for (const [, name] of rules.matchAll(/var\(--([\w-]+)/g))
-      expect(tokens, name).toMatch(new RegExp(`--${name}:`));
+      if (!own.includes(name)) expect(tokens, name).toMatch(new RegExp(`--${name}:`));
   });
 });

@@ -142,7 +142,7 @@ new ResizeObserver(clearance151).observe($('nav'))
 document.addEventListener('focusin',()=>requestAnimationFrame(()=>{
  let e=document.activeElement
  if(!e||!e.closest('main')||e.id==='app'||e.closest('#strip22'))return
- let r=e.getBoundingClientRect(),limit=innerHeight-$('nav').getBoundingClientRect().height-($('strip22')?.offsetHeight||0)-9
+ let r=(e.shadowRoot?.activeElement||e).getBoundingClientRect(),limit=innerHeight-$('nav').getBoundingClientRect().height-($('strip22')?.offsetHeight||0)-9
  if(r.bottom>limit)scrollBy(0,r.bottom-limit)
  else if(r.top<6)scrollBy(0,r.top-6)
 }))
@@ -1169,6 +1169,41 @@ function openForm(k,id){
  form={k,id,name:g?.label?nameOf(g):'',photo:g?.photo,rev:g?.rev,cover:g?.cover||6,token:crypto.randomUUID()}
  go('form',{uid:id})
 }
+// Opening and closing move the page: the second click of a double click, or a quick second tap, must not press what lies there now.
+let hold23=false,at23=-1e9
+addEventListener('click',e=>{
+ if(e.detail>0&&(e.detail>1&&hold23||e.timeStamp-at23<350)){e.preventDefault();e.stopPropagation();return}
+ hold23=!!e.target.closest?.('#open23,#panel23 button');if(hold23)at23=e.timeStamp
+},true)
+// A calculator of the website, opened on demand. It never reads or writes the goal, the plan or the credits.
+let close23=null,load23=null,from23=0
+const country23={pt:['BR','Brasil','BRL'],en:['US','United States','USD'],es:['ES','España','EUR'],de:['DE','Deutschland','EUR']}
+function tool23(id,label){return '<div class="tool23"><button type="button" class="wide secondary" id="open23" aria-expanded="false" aria-controls="panel23" data-click="'+esc("toggle23('"+id+"')")+'"><span>'+label+'</span><span class="mark23" aria-hidden="true"></span></button><section id="panel23" aria-labelledby="title23" hidden></section></div>'}
+function shut23(){close23?.();close23=null;const p=$('panel23');if(p){p.hidden=true;p.replaceChildren()}$('open23')?.setAttribute('aria-expanded','false')}
+function end23(){shut23();$('open23')?.focus({preventScroll:true});scrollTo(0,from23)}
+function script23(){return load23||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/practice-v20/tools.js';s.onload=()=>globalThis.diboasTools?ok():no();s.onerror=()=>{s.remove();no()};setTimeout(no,15000);document.head.append(s)}).catch(e=>{load23=null;throw e})}
+function context23(){
+ const [own,name,money]=country23[L.slice(0,2)]
+ return t('Exemplo da ferramenta: |Tool example: |Ejemplo de la herramienta: |Beispiel des Rechners: ')+name+' · '+money+'. '+t('A moeda de exibição do Modo Prática continua sendo |Your Practice display currency remains |La moneda de visualización del Modo Práctica sigue siendo |Die Anzeigewährung des Übungsmodus bleibt ')+pref.c+'. '+t('O resultado não é a projeção da sua meta.|Results are not your goal projection.|El resultado no es la proyección de tu objetivo.|Das Ergebnis ist nicht die Projektion deines Ziels.')+(own===pref.k||!(get(space+'prefs15')||findM(params.get('market')))?'':' '+t('Os números deste exemplo não são do mercado que você escolheu.|The figures in this example are not for the market you chose.|Las cifras de este ejemplo no son del mercado que elegiste.|Die Zahlen in diesem Beispiel gelten nicht für den Markt, den du gewählt hast.'))
+}
+async function toggle23(id){
+ const p=$('panel23');if(!p.hidden)return shut23()
+ from23=scrollY;p.hidden=false;$('open23').setAttribute('aria-expanded','true')
+ p.innerHTML='<h3 id="title23">'+t('Exemplo separado|Separate example|Ejemplo aparte|Separates Beispiel')+'</h3><p>'+t('Este é um exemplo educativo separado. Ele não altera sua meta, seu plano nem seus créditos, e não movimenta dinheiro de verdade.|This is a separate educational example. It does not change your goal, plan or credits, and no real money is moved.|Este es un ejemplo educativo aparte. No cambia tu meta, tu plan ni tus créditos, y no mueve dinero real.|Das ist ein separates Lernbeispiel. Es ändert weder dein Ziel noch deinen Plan oder dein Guthaben. Es wird kein echtes Geld bewegt.')+' '+t('Se quiser, use valores inventados.|Use invented numbers if you prefer.|Si quieres, usa cifras inventadas.|Du kannst auch ausgedachte Beträge verwenden.')+'</p><p class="note23">'+context23()+'</p><div id="host23"></div><p id="wait23" role="status">'+t('Carregando a ferramenta…|Loading the calculator…|Cargando la herramienta…|Rechner wird geladen…')+'</p>'+b(t('Fechar ferramenta|Close calculator|Cerrar herramienta|Rechner schließen'),'end23()','secondary')
+ const h=$('host23'),here=()=>h===$('host23')&&!p.hidden
+ for(const e of ['input','change','click','keydown'])h.addEventListener(e,x=>x.stopPropagation())
+ try{
+ await script23();if(!here())return
+ const undo=await diboasTools.open(h,id,L,()=>here()&&failed23(id));if(!here())return undo()
+ close23=undo;$('wait23').textContent=''
+ h.shadowRoot.addEventListener('focusin',()=>document.dispatchEvent(new Event('focusin')))
+ }catch{if(here())failed23(id)}
+}
+function failed23(id){
+ $('host23').hidden=true
+ $('wait23').outerHTML='<div id="wait23" role="alert"><p>'+t('A ferramenta não carregou. O que você estava fazendo nesta tela continua como estava.|The calculator did not load. Your work on this page is unchanged.|La herramienta no se ha cargado. Lo que estabas haciendo en esta página no ha cambiado.|Der Rechner konnte nicht geladen werden. Deine Angaben auf dieser Seite sind unverändert.')+'</p>'+b(t('Tentar novamente|Try again|Intentar de nuevo|Erneut versuchen'),"retry23('"+id+"')",'secondary')+'<p><a href="https://diboas.com/'+(L.startsWith('pt')?'pt-BR':L.slice(0,2))+'/tools/'+id+'" target="_blank" rel="noopener noreferrer">'+t('Abrir a ferramenta completa no site|Open the complete tool on the website|Abrir la herramienta completa en la web|Vollständigen Rechner auf der Website öffnen')+' ↗</a></p></div>'
+}
+function retry23(id){shut23();$('open23').focus({preventScroll:true});toggle23(id)}
 function dateFields(){
  let k=form.k
  const pick=(id,text,on)=>'<label class="opt18"><input type="radio" name="mode21" id="'+id+'" '+on+' data-change="toggleDate()"> <span>'+text+'</span></label>'
@@ -1186,7 +1221,7 @@ function setup(){
  let image=k===2?'<div class="image20"><label class="file20"><span>'+t('Escolher imagem|Choose image|Elegir imagen|Bild auswählen')+'</span><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" data-change="upload(this)"></label>'+small(t('Opcional|Optional|Opcional|Optional')+' · JPG, PNG, WebP · 2 MB')+b(t('Remover imagem|Remove image|Quitar imagen|Bild entfernen'),"dropPhoto20()",'text')+'</div>':''
  let left='<div class="box"><div id="slot20"><div id="preview" aria-live="polite"></div></div><div id="slotImage20"><div id="picture20"><div id="art"></div>'+image+'</div></div></div>'
  let nameField=k===2?`<label>${t('Nome da meta|Goal name|Nombre de la meta|Name des Ziels')}<input id="label" maxlength="45" value="${esc(name)}"></label>`:''
- let right=back()+title(k===0?t('Quanto quer ter de reserva?|How much do you need in reserve?|¿Qué reserva necesitas?|Wie hoch soll die Reserve sein?'):k===1?t('Quanto quer guardar por mês?|How much will you save each month?|¿Cuánto quieres ahorrar al mes?|Wie viel möchtest du monatlich sparen?'):id?editLabel():formName(k))+small((k<2?formName(k)+' · ':'')+t('Valores em créditos de prática|Amounts in practice credits|Valores en créditos de práctica|Beträge in Übungscredits'))+nameField+(field('amount',k===0?t('Despesas mensais essenciais|Essential monthly expenses|Gastos mensuales esenciales|Monatliche Grundausgaben'):k===1?t('Renda líquida|Net income|Ingreso neto|Nettoeinkommen')+' · '+optional():t('Valor da meta (créditos de prática)|Goal amount (practice credits)|Importe de la meta (créditos de práctica)|Zielbetrag (Übungscredits)'),'','placeholder="'+esc(t('Ex.: |E.g. |Ej.: |Z. B. ')+num(1050))+'"')+(k===0?'<fieldset><legend>'+t('Meses de cobertura|Months of coverage|Meses de cobertura|Monate der Absicherung')+'</legend><div class="filters">'+[1,2,3,4,5,6].map(n=>b(n,'cover('+n+')',n===form.cover?'selected':'').replace('<button','<button aria-pressed="'+(n===form.cover)+'"')).join('')+'</div></fieldset>':'')+'<section id="assembly">'+(k===0?'<h2 id="modeHead21">'+t('Como quer montar sua reserva?|How will you build your reserve?|¿Cómo crearás tu reserva?|Wie möchtest du sparen?')+'</h2>':'')+(k===1?small(t('10% é uma sugestão|10% is a suggestion|10% es una sugerencia|10 % als Vorschlag')):dateFields())+(k===0?'<div id="monthZone21">':'')+field('m','<span class="row">'+monthly()+' <small id="hint"></small></span>','',k===0?'data-help21="calc21" aria-describedby="calc21"':'')+(k===0?'</div><p id="calc21"></p>':'')+(k===1?'<input type="hidden" id="p">':field('p',nowLabel()+' · '+optional()))+(k===2?fold(t('Referência em moeda · opcional|Currency estimate · optional|Referencia en moneda · opcional|Geldbetrag · optional'),small(t('Estimativa independente. Não converte créditos.|Independent estimate. No credit conversion.|Estimación independiente. No convierte créditos.|Eigene Schätzung. Keine Umrechnung.'))+field('original',target())+sel(currency18(),'goalCurrency',currencies(goal()?.currency||pref.c))):'')+small(general()+' · '+cash(practiceTotal4()-balance()))+'<div id="chart"></div><div id="remZone">'+remOpt(goal()||{})+'</div>'+(k===2?'<details id="fold20" '+(form.photo?'open':'')+'><summary>'+t('Imagem · opcional|Image · optional|Imagen · opcional|Bild · optional')+'</summary><div id="nearImage20"></div></details>':'')+'<div id="near20"></div>')+(form.plan?small(planName(form))+wide(review(),'submitGoal()'):wide(k===0?t('Salvar fundo|Save fund|Guardar fondo|Reserve speichern'):k===1?t('Salvar regra|Save rule|Guardar regla|Regel speichern'):saveLabel(),'submitGoal()'))+'</section>'
+ let right=back()+title(k===0?t('Quanto quer ter de reserva?|How much do you need in reserve?|¿Qué reserva necesitas?|Wie hoch soll die Reserve sein?'):k===1?t('Quanto quer guardar por mês?|How much will you save each month?|¿Cuánto quieres ahorrar al mes?|Wie viel möchtest du monatlich sparen?'):id?editLabel():formName(k))+small((k<2?formName(k)+' · ':'')+t('Valores em créditos de prática|Amounts in practice credits|Valores en créditos de práctica|Beträge in Übungscredits'))+nameField+(field('amount',k===0?t('Despesas mensais essenciais|Essential monthly expenses|Gastos mensuales esenciales|Monatliche Grundausgaben'):k===1?t('Renda líquida|Net income|Ingreso neto|Nettoeinkommen')+' · '+optional():t('Valor da meta (créditos de prática)|Goal amount (practice credits)|Importe de la meta (créditos de práctica)|Zielbetrag (Übungscredits)'),'','placeholder="'+esc(t('Ex.: |E.g. |Ej.: |Z. B. ')+num(1050))+'"')+(k===0?'<fieldset><legend>'+t('Meses de cobertura|Months of coverage|Meses de cobertura|Monate der Absicherung')+'</legend><div class="filters">'+[1,2,3,4,5,6].map(n=>b(n,'cover('+n+')',n===form.cover?'selected':'').replace('<button','<button aria-pressed="'+(n===form.cover)+'"')).join('')+'</div></fieldset>':'')+'<section id="assembly">'+(k===0?'<h2 id="modeHead21">'+t('Como quer montar sua reserva?|How will you build your reserve?|¿Cómo crearás tu reserva?|Wie möchtest du sparen?')+'</h2>':'')+(k===1?small(t('10% é uma sugestão|10% is a suggestion|10% es una sugerencia|10 % als Vorschlag')):dateFields())+(k===0?'<div id="monthZone21">':'')+field('m','<span class="row">'+monthly()+' <small id="hint"></small></span>','',k===0?'data-help21="calc21" aria-describedby="calc21"':'')+(k===0?'</div><p id="calc21"></p>':'')+(k===1?'<input type="hidden" id="p">':field('p',nowLabel()+' · '+optional()))+(k===2?fold(t('Referência em moeda · opcional|Currency estimate · optional|Referencia en moneda · opcional|Geldbetrag · optional'),small(t('Estimativa independente. Não converte créditos.|Independent estimate. No credit conversion.|Estimación independiente. No convierte créditos.|Eigene Schätzung. Keine Umrechnung.'))+field('original',target())+sel(currency18(),'goalCurrency',currencies(goal()?.currency||pref.c))):'')+small(general()+' · '+cash(practiceTotal4()-balance()))+'<div id="chart"></div><div id="remZone">'+remOpt(goal()||{})+'</div>'+(k===2?'<details id="fold20" '+(form.photo?'open':'')+'><summary>'+t('Imagem · opcional|Image · optional|Imagen · opcional|Bild · optional')+'</summary><div id="nearImage20"></div></details>':'')+'<div id="near20"></div>'+(k===0&&!id?tool23('emergency-fund',t('Explorar quanto tempo uma reserva pode levar|Explore how long building a reserve may take|Explorar cuánto puede llevar crear un fondo|Ausprobieren, wie lange eine Rücklage dauern kann')):''))+(form.plan?small(planName(form))+wide(review(),'submitGoal()'):wide(k===0?t('Salvar fundo|Save fund|Guardar fondo|Reserve speichern'):k===1?t('Salvar regra|Save rule|Guardar regla|Regel speichern'):saveLabel(),'submitGoal()'))+'</section>'
  return '<div id="editor" data-input="recalc(event)"><div class="journey"><aside>'+left+'</aside><section>'+box(right)+'</section></div></div>'
 }
 const narrow20=matchMedia('(max-width:760px)');function place20(){const p=$('preview'),to=$(narrow20.matches?'near20':'slot20');if(p&&to&&p.parentNode!==to)to.append(p);const i=$('picture20'),at=$(narrow20.matches?'nearImage20':'slotImage20');if(i&&at&&i.parentNode!==at)at.append(i)}
@@ -1957,6 +1992,7 @@ narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
 const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18}
 function render(top=true,first=false){
+ shut23()
  drawn193=now193()
  let el=document.activeElement,focus=!top&&el?{id:el.id,action:el.getAttribute('data-click')}:null
  if(R.s!=='prefs')L=pref.l
@@ -2020,6 +2056,7 @@ function panel17(g){
     deadline18: (...a) => deadline18(...a),
     dismiss151: (...a) => dismiss151(...a),
     dropPhoto20: (...a) => dropPhoto20(...a),
+    end23: (...a) => end23(...a),
     enterAsset: (...a) => enterAsset(...a),
     enterAssetPlan: (...a) => enterAssetPlan(...a),
     erase18: (...a) => erase18(...a),
@@ -2034,6 +2071,7 @@ function panel17(g){
     recalc: (...a) => recalc(...a),
     remove192: (...a) => remove192(...a),
     retry194: (...a) => retry194(...a),
+    retry23: (...a) => retry23(...a),
     reviewExisting: (...a) => reviewExisting(...a),
     reviseM: (...a) => reviseM(...a),
     saveMonthly: (...a) => saveMonthly(...a),
@@ -2048,6 +2086,7 @@ function panel17(g){
     start19: (...a) => start19(...a),
     submitGoal: (...a) => submitGoal(...a),
     toggleDate: (...a) => toggleDate(...a),
+    toggle23: (...a) => toggle23(...a),
     try18: (...a) => try18(...a),
     upload: (...a) => upload(...a),
   }

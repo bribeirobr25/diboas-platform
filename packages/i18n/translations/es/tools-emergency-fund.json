@@ -14,17 +14,33 @@
     "monthlySavingsLabel": "Ahorro mensual",
     "monthlySavingsHelp": "Lo que puedes apartar cada mes",
     "targetMultiplierLabel": "Meses de gastos a ahorrar",
-    "targetMultiplierHelp": "6 meses es un objetivo común"
+    "targetMultiplierHelp": "6 meses es un objetivo común",
+    "amountInvalid": "Escribe un importe como 1.500 o 1.500,50."
   },
   "output": {
     "withDiboas": "Con diBoaS",
     "withBank": "Con tu banco",
-    "monthsLabel": "{months} meses",
+    "monthsLabel": "{months, plural, one {# mes} other {# meses}}",
     "yearsLabel": "{years} años",
     "saved": "Tiempo ahorrado",
     "targetLabel": "Meta: {amount}",
     "noResult": "A este ritmo, la meta queda fuera de alcance. Un importe mensual mayor lo cambia.",
     "unreachable": "A este ritmo de ahorro, la inflación supera el rendimiento de tu banco."
+  },
+  "contextual": {
+    "returnLabel": "Escenario de rendimiento ilustrativo",
+    "returnRate": "Tasa supuesta: {rate} al año",
+    "returnRateUsd": "Tasa supuesta: {rate} al año, en dólares",
+    "bankLabel": "Referencia bancaria estimada",
+    "bankRate": "{rate} al año",
+    "difference": "Diferencia en el tiempo estimado",
+    "noResult": "Con estos supuestos, el modelo no alcanza el objetivo dentro del período que puede estimar.",
+    "over30Years": "En este ejemplo, llegar al objetivo lleva más de 30 años.",
+    "assumptionsTitle": "Qué supone este ejemplo",
+    "inflationNote": "Los precios suben un {inflation} al año, y el objetivo sube con ellos. Por eso puede llevar más tiempo que ahorrar un importe fijo.",
+    "currencyNote": "El dólar sube un {change} al año frente al euro. Esto solo cuenta en el primer resultado.",
+    "rateNote": "Las dos tasas son supuestos, no una previsión.",
+    "disclaimer": "Solo proyección educativa. No es asesoramiento financiero. La rentabilidad pasada no es indicativa de rentabilidades futuras. Toda inversión conlleva riesgo; puedes perder dinero. diBoaS no proporciona asesoramiento de inversión."
   },
   "vignette": {
     "bankHeadline": "vs {bankTime} con tu banco",

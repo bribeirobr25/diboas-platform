@@ -87,6 +87,10 @@ export interface EmergencyFundResult {
   readonly hedged: boolean;
   /** Bank APY as a decimal (e.g. 0.0038 = 0.38%) — for display */
   readonly bankApy: number;
+  /** Yearly inflation the target grows with, as a decimal */
+  readonly inflation: number;
+  /** Yearly change of the US dollar against the local currency, as a decimal (0 for USD) */
+  readonly depreciation: number;
 }
 
 /**
@@ -152,5 +156,7 @@ export function calculateEmergencyFundTimeline(
     over30Years,
     hedged: isHedgedDepreciation(depreciation),
     bankApy,
+    inflation,
+    depreciation,
   };
 }

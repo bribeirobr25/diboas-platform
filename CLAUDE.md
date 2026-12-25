@@ -48,6 +48,9 @@ diboas-platform/
   packages/defi/       # @diboas/defi - strategy catalog-as-data + DeFiLlama/CoinGecko/gas providers (backs apps/sandbox)
   packages/investing/  # @diboas/investing - jobs split, goals, accrual replay (backs apps/sandbox)
   packages/format/     # @diboas/format - formatPercent ("7%", no space, every locale) for both apps
+  packages/practice-tools/
+                       # @diboas/practice-tools - packs the website's calculators into the one file the
+                       #   Practice page loads on demand (never committed; 5.1165)
   packages/test-support/
                        # @diboas/test-support - TEST-ONLY: stripComments/parseSource (a devDependency;
                        #   every source-scanning test strips comments through it, 5.623), and the
@@ -363,8 +366,8 @@ Turborepo scrubs them and source-map upload is skipped (the build log names it; 
 
 ## Dependencies Between Packages
 
-- `apps/web` depends on `@diboas/i18n`, `@diboas/ui`, `@diboas/email` and `@diboas/format`; `apps/sandbox` on `@diboas/banking`, `@diboas/defi`, `@diboas/investing` and `@diboas/format`; `@diboas/test-support` is a devDependency of both apps, `banking` and `defi` (every source-scanning test strips comments through it — `5.623`)
-- Every workspace package an app imports must be built before that app's dev/build/tests: turbo's `^build` covers `build`/`test`/`lint`/`type-check`/`dev`; outside turbo, build `--filter='<app>^...'` (the app's dependencies), never a hand-written package list (`pnpm dev:fresh`, `pnpm dev:sandbox` and the weekly /market workflow do this; guarded by `workspaceBuildOrder.test.ts`)
+- `apps/web` depends on `@diboas/i18n`, `@diboas/ui`, `@diboas/email` and `@diboas/format`; `apps/sandbox` on `@diboas/banking`, `@diboas/defi`, `@diboas/investing`, `@diboas/format` and `@diboas/practice-tools` (which names `web` as a devDependency, so a change on the website rebuilds Practice); `@diboas/test-support` is a devDependency of both apps, `banking` and `defi` (every source-scanning test strips comments through it — `5.623`)
+- Every workspace package an app imports must be built before that app's dev/build/tests: turbo's `^build` covers `build`/`test`/`lint`/`type-check`/`dev`; outside turbo, build `--filter='<app>^...'` (the app's dependencies; for `sandbox` add `--filter='!web'`, which `practice-tools` names only so that its changes count), never a hand-written package list (`pnpm dev:fresh`, `pnpm dev:sandbox` and the weekly /market workflow do this; guarded by `workspaceBuildOrder.test.ts`)
 - Turborepo handles build ordering via `turbo.json` task dependencies
 - **Dependency pinning strategy:** `next` is pinned exact (16.5.3 as of 2026-12-22 — bumped from 16.4.5 for eight advisories fixed in 16.5.2, five of them high; one applied here, at build time only, the font download; `pnpm audit` did not list them yet; before that 16.4.5 as of 2026-11-10, bumped from 16.4.3 for seven moderate advisories, among them GHSA-f3mh-rxg3-f5g2, HttpOnly cookie exposure on Edge routes; Dependabot cannot bump it because it never edits the root override, register 5.867; before that 16.4.3 as of 2026-10-27, bumped from 16.3.8 for two critical RCEs, GHSA-673q-mjm6-r5xr and GHSA-2464-fhr4-w9xw, and the Server Actions DoS GHSA-p3m5-59mp-jv5r; before that 16.3.8 for `next/og` GHSA-vcvr-r3jv-pc5j, PENDING_ALL 5.477; both `apps/web/package.json`, `apps/sandbox/package.json`, and root `package.json#pnpm.overrides.next` must stay aligned — AND the `postcss` devDep must match next's internal exact pin, see `docs/tech/implementation-notes.md` § postcss/storybook footgun). Other deps use caret ranges — `pnpm-lock.yaml` (committed) ensures reproducible builds. Do not delete or gitignore the lockfile.
 

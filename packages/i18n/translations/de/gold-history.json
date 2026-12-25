@@ -63,6 +63,14 @@
     "markets": "Moderne Märkte",
     "today": "Jüngere Entwicklungen"
   },
+  "periodsShort": {
+    "ancient": "Antike",
+    "early": "Kolonien",
+    "mining": "Bergbau",
+    "monetary": "Abkommen",
+    "markets": "Märkte",
+    "today": "Jüngst"
+  },
   "topics": {
     "culture": "Kultur und Symbole",
     "money": "Geld und Währung",

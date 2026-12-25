@@ -4,15 +4,19 @@ import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { isPracticeV20On, isPracticeV20Program } from '@/lib/practiceV20';
+import { isPracticeV20On, isPracticeV20Program, PRACTICE_V20_TOOLS } from '@/lib/practiceV20';
 import { middleware } from '../middleware';
+import { INTERNAL_WORDS } from '../test/internalNotes';
 
 /**
  * Practice V20 at `/{locale}` (register `5.1165`): who gets it, who does not, and that the page
  * can work at all under the security policy, which refuses code inside HTML attributes.
  */
 const DIR = join(__dirname, '../../public/practice-v20');
-const FILES = readdirSync(DIR).sort();
+// `tools.js` is made by every build and never committed (`practiceTools.test.ts`).
+const FILES = readdirSync(DIR)
+  .filter((f) => f !== 'tools.js')
+  .sort();
 const APP = FILES.find((f) => f.startsWith('app.')) ?? '';
 const PROGRAM = `/practice-v20/${APP}`;
 const page = readFileSync(join(DIR, 'index.html'), 'utf8');
@@ -125,6 +129,7 @@ describe('the off switch', () => {
       expect(rewrite(res), path).toBeNull();
     }
     expect(ask(PROGRAM).status).toBe(404);
+    expect(ask(PRACTICE_V20_TOOLS).status).toBe(404);
     expect(ask(PROGRAM.replace('/p', '/%70')).status).toBe(404);
     expect(ask('/%70ractice-v20/index.html').status).toBe(404);
   });
@@ -156,6 +161,15 @@ describe('what visitors get while it is on', () => {
     expect(isPracticeV20Program('/practice-v20/app.0123456789abcdef.js/x')).toBe(false);
   });
 
+  it('should deliver the calculators, and have the browser ask for a newer file each time', () => {
+    const res = ask(PRACTICE_V20_TOOLS);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('public, max-age=0, must-revalidate');
+    for (const path of ['/practice-v20/tools.js/x', '/practice-v20/tools.jsx', '/tools.js/x'])
+      expect(ask(path).headers.get('cache-control') ?? '', path).not.toContain('max-age');
+    expect(ask('/practice-v20/tools.js.map').status).toBe(404);
+  });
+
   it('should read an encoded address like the plain one', () => {
     expect(rewrite(ask('/%65n'))).toBe('/practice-v20/index.html');
     expect(ask('/%65n/goals').headers.get('location')).toBe(`${BASE}/en`);
@@ -178,13 +192,16 @@ describe('what visitors get while it is on', () => {
 });
 
 describe('the geofence comes first', () => {
-  it.each(['CN', 'RU', 'KP'])('should refuse %s the page and the program, uncached', (country) => {
-    for (const path of ['/', '/en', '/en/goals', PROGRAM]) {
-      const res = ask(path, { headers: { 'x-vercel-ip-country': country } });
-      expect(res.status, path).toBe(451);
-      expect(res.headers.get('cache-control') ?? '', path).not.toContain('max-age');
+  it.each(['CN', 'RU', 'KP'])(
+    'should refuse %s the page, the program and the calculators, uncached',
+    (country) => {
+      for (const path of ['/', '/en', '/en/goals', PROGRAM, PRACTICE_V20_TOOLS]) {
+        const res = ask(path, { headers: { 'x-vercel-ip-country': country } });
+        expect(res.status, path).toBe(451);
+        expect(res.headers.get('cache-control') ?? '', path).not.toContain('max-age');
+      }
     }
-  });
+  );
 });
 
 describe('the published files', () => {
@@ -256,15 +273,15 @@ describe('the published files', () => {
   });
 
   it('should not publish internal notes', () => {
-    const words =
-      /\b(?:docs|PR|issue|see|review) #\d|internal review|notForProduction|diboas-(?:docs|media|platform)|\/Users\/|\/private\/(?:tmp|var)|\bPoC\b|founder|\bP2\d\b|\bDR-20\d\d|\bauditor|\breviewer\b|\bbatch [A-Z]\b|\bClaude\b|\bstep\d\.mjs/i;
     // Register numbers look like exchange rates, so these are read outside the data lines only.
     const numbers =
       /(?<![\d.])5\.\d{3,4}(?![\d%])|\b[CFU]-\d\d[a-z]?\b|#\d{3,4}\b(?![0-9a-f]*[;,"'}) ])|\bTODO\b|\bFIXME\b/;
     const found = (text: string) =>
       text
         .split('\n')
-        .filter((line) => words.test(line) || (line.length < 50_000 && numbers.test(line)));
+        .filter(
+          (line) => INTERNAL_WORDS.test(line) || (line.length < 50_000 && numbers.test(line))
+        );
     for (const note of [
       'from P26',
       'founder said',

@@ -46,7 +46,13 @@
     "packages/email": {
       "project": ["src/**/*.{ts,tsx}"]
     },
+    "packages/practice-tools": {
+      "entry": ["build.mjs", "src/entry.tsx", "src/standIns.tsx"],
+      "project": ["src/**/*.{ts,tsx}", "*.mjs"],
+      "ignoreDependencies": ["web", "@diboas/format", "@diboas/ui"]
+    },
     "apps/sandbox": {
+      "ignoreDependencies": ["@diboas/practice-tools"],
       "entry": [
         "src/app/**/page.tsx",
         "src/app/**/layout.tsx",
