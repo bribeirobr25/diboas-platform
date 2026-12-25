@@ -5,6 +5,7 @@ import { IntlProvider } from 'react-intl';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import { EmergencyFundCalculator } from '@/components/Sections/EmergencyFundCalculator';
 import { InflationImpactCalculator } from '@/components/Sections/InflationImpactCalculator';
+import { MoneyJobsContextual } from '@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
 import texts from 'virtual:texts';
 import css from 'virtual:css';
@@ -15,6 +16,7 @@ const TOOLS: Record<string, ComponentType<{ country?: SupportedLocale }>> = {
   'inflation-impact': ({ country }) => (
     <InflationImpactCalculator presentation="contextual" initialCountry={country} />
   ),
+  'money-jobs': () => <MoneyJobsContextual isShort />,
 };
 
 /** A calculator that fails while drawing must reach the page's message, not leave an empty box. */
