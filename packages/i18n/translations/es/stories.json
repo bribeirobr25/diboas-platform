@@ -398,7 +398,7 @@
     "searchTitle": "¿Y si cambiara el papel del dólar en la economía mundial?",
     "description": "Entiende el papel del dólar en el comercio, las reservas y las deudas, qué ha cambiado, cuatro escenarios posibles y qué pueden significar para precios y préstamos.",
     "category": "El dinero y lo que podemos comprar con él",
-    "format": "Escenarios hipotéticos · 9 min de lectura",
+    "format": "Escenarios hipotéticos · 7 min de lectura",
     "subtitle": "Desde el precio de un viaje hasta el coste de un préstamo, mira cómo influyen las monedas internacionales en la vida cotidiana y qué podría pasar si su papel cambiara.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "¿Qué son las stablecoins? Cómo funcionan y sus riesgos",
     "description": "Un token que busca valer un dólar no es un dólar en el banco. Mira qué hay detrás, quién puede cambiarlo por dinero y qué puede salir mal.",
     "category": "Dinero digital",
-    "format": "Conversación cotidiana · 8 min de lectura",
+    "format": "Conversación cotidiana · 6 min de lectura",
     "subtitle": "Un token que busca valer un dólar no es lo mismo que un dólar en el banco. Sigue el dinero desde la cartera digital hasta la cesta de la compra.",
     "sections": {
       "opening": {
         "title": "Dinero para la compra",
         "body": [
-          "Imagina que tu hermana vive en el extranjero y quiere enviarte dinero para la compra. Ha oído hablar de un token digital que debería valer un dólar estadounidense. Si recibes 100 de esos tokens, ¿tienes 100 dólares para gastar? No necesariamente. Veamos qué tiene que pasar entre una cosa y otra."
+          "Imagina que tu hermana vive en el extranjero y quiere enviarte dinero para la compra. Ha oído hablar de un token digital que debería valer un dólar estadounidense. Si llegan 100 de esos tokens a tu cartera, la aplicación con la que los ves y los envías, ¿tienes 100 dólares para gastar? No necesariamente. Veamos qué tiene que pasar entre una cosa y otra."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Volvamos a la compra",
         "body": [
-          "Tu cartera, la aplicación con la que ves y envías tus tokens, muestra 100. La tienda de la esquina no acepta tokens, así que antes tienen que convertirse en dinero local. Aquí van dos ejemplos inventados.",
+          "Tu cartera muestra 100 tokens. La tienda de la esquina no acepta tokens, así que antes tienen que convertirse en dinero local. Aquí van dos ejemplos inventados.",
           "Entre la cartera y la cesta de la compra puede haber una comisión de la red, un tipo de cambio algo peor que el de las noticias, una comisión de quien cambia los tokens y otra por retirar el dinero. En algunos países hay un impuesto. Puede haber un control de identidad o una espera. Cuando la red confirma el envío, tu dinero local todavía no ha llegado.",
           "¿Es más barato que otras formas de enviar dinero? Depende del camino. El BPI cita una estimación de 2024 de Chainalysis, una empresa que analiza cadenas de bloques: enviar 200 dólares desde el África subsahariana costaba, de media, menos que con los servicios de envío habituales. [bis-2025] En 2026, el BPI escribió que el camino completo, con el cambio en los dos extremos, puede costar tanto como una transferencia bancaria o más. [bis-2026] Lo que cuenta es cuánto llega en una forma que puedas gastar, y cuándo."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "La promesa y el pago son dos cosas",
+        "title": "Cómo un token se convierte en dinero para gastar",
         "steps": [
           "La empresa emite los tokens y guarda las reservas",
           "Los tokens van de una cartera a otra",
@@ -646,7 +646,7 @@
     "searchTitle": "Banco digital, fintech o app de pago: la diferencia",
     "description": "Dos aplicaciones pueden mostrar el mismo saldo y tener promesas distintas. Mira quién guarda el dinero, cuánto cuesta y qué pasa si la empresa quiebra.",
     "category": "Banca",
-    "format": "Conversación cotidiana · 8 min de lectura",
+    "format": "Conversación cotidiana · 6 min de lectura",
     "subtitle": "La pantalla ha cambiado. ¿Y el dinero que hay detrás?",
     "sections": {
       "morning": {
@@ -657,11 +657,11 @@
         ]
       },
       "four-things": {
-        "title": "Cuatro cosas que se parecen",
+        "title": "Cosas que se parecen",
         "body": [
-          "La aplicación de un banco es una puerta a un banco que ya existe. En sentido estricto, un banco digital también es un banco: tiene licencia y acepta depósitos, pero funciona por internet, sin red de oficinas. A finales de 2024, el Banco Central Europeo contó unos 60 bancos en la zona del euro que funcionan solo por internet. Siete de ellos pertenecían a bancos tradicionales. [ecb-2025] El nombre por sí solo no lo dice todo. En Brasil, una norma de 2025 limita quién puede llamarse banco, pero la cuenta en un grupo que incluye un banco todavía puede ser una cuenta de pago. [bcb-names,bcb-payment]",
+          "La aplicación de un banco es una puerta a un banco que ya existe. En sentido estricto, un banco digital también es un banco: tiene licencia y acepta depósitos, pero funciona por internet, sin red de oficinas. El saldo de tu cuenta allí es un depósito bancario: dinero que el banco te debe. A finales de 2024, el Banco Central Europeo contó unos 60 bancos en la zona del euro que funcionan solo por internet. Siete de ellos pertenecían a bancos tradicionales. [ecb-2025] El nombre por sí solo no lo dice todo. En Brasil, una norma de 2025 limita quién puede llamarse banco, pero la cuenta en un grupo que incluye un banco todavía puede ser una cuenta de pago. [bcb-names,bcb-payment]",
           "Fintech es el nombre que reciben las empresas que usan la tecnología para ofrecer servicios financieros de formas nuevas. La palabra describe cómo trabaja la empresa, no qué licencia tiene. Unas intermedian préstamos, otras se ocupan de pagos, otras ayudan a organizar el dinero. [bcb-fintechs]",
-          "También están las cuentas en empresas de pago y los monederos digitales. En ellos puedes tener un saldo, recibir dinero y pagar, aunque muchas veces ese saldo no es un depósito bancario tuyo. [bcb-accounts,fca] Otras aplicaciones no guardan ningún dinero. Solo inician un pago desde una cuenta que tienes en otro lugar."
+          "También están las cuentas en empresas de pagos y los monederos digitales. En ellos puedes tener un saldo, recibir dinero y pagar, aunque muchas veces ese saldo no es un depósito bancario tuyo. [bcb-accounts,fca] Otras aplicaciones no guardan ningún dinero. Solo inician un pago desde una cuenta que tienes en otro lugar."
         ]
       },
       "access": {
@@ -682,7 +682,14 @@
           "En Estados Unidos, una aplicación puede colocar el dinero de sus clientes en un banco con seguro de depósitos. No todas lo hacen. [cfpb-2023] Que el seguro llegue al cliente depende de condiciones, por ejemplo de quién es el dueño del dinero y de cómo se llevan los registros. [fdic-2024]",
           "Ese seguro solo ayuda si quiebra el banco, no si quiebra la empresa que está detrás de la aplicación. [cfpb-2023]",
           "Así que depende del país, de la empresa, del tipo de cuenta y de las condiciones. Lo que se puede reclamar después de un fraude o de un pago equivocado es otra cuestión."
-        ]
+        ],
+        "heads": {
+          "1": "Bancos en la Unión Europea",
+          "2": "Empresas de pagos en el Reino Unido",
+          "3": "Los dos casos en Brasil",
+          "4": "Aplicaciones en Estados Unidos",
+          "6": "De qué depende"
+        }
       },
       "fees": {
         "title": "Abrirla es gratis, usarla no siempre",
@@ -775,7 +782,7 @@
     "searchTitle": "¿Qué es la hiperinflación? Hungría, Zimbabue y Alemania",
     "description": "¿Qué pasa cuando los precios se disparan y el sueldo se queda atrás? Tres historias reales: cómo se las arregló la gente y cómo acabaron. Sin previsiones.",
     "category": "El dinero y lo que podemos comprar con él",
-    "format": "Historia · 8 min de lectura",
+    "format": "Historia · 6 min de lectura",
     "subtitle": "Alemania, Hungría y Zimbabue: tres momentos en que el dinero dejó de cumplir su función, y lo que hizo la gente.",
     "sections": {
       "opening": {
@@ -877,7 +884,7 @@
     },
     "nextStep": {
       "title": "Sigue explorando",
-      "body": "La <inflation>calculadora de impacto de la inflación</inflation> utiliza tasas de inflación publicadas para mostrar cómo la subida de los precios cambia lo que se puede comprar con la cantidad que elijas. También muestra un ejemplo con una tasa de crecimiento supuesta. Nada de esto es una predicción ni una recomendación financiera."
+      "body": "Dos historias siguen el tema: <germany>Cuando la compra de mañana cuesta más</germany> y <reforms>Cuando los países cambian su dinero</reforms>. La <inflation>calculadora de impacto de la inflación</inflation> utiliza tasas de inflación publicadas para mostrar cómo la subida de los precios cambia lo que se puede comprar con la cantidad que elijas. También muestra un ejemplo con una tasa de crecimiento supuesta. Nada de esto es una predicción ni una recomendación financiera."
     },
     "sources": {
       "definition": "FMI: hiperinflaciones e inflaciones altas modernas (2002)",

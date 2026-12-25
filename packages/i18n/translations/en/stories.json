@@ -398,7 +398,7 @@
     "searchTitle": "What if the US dollar's global role changed?",
     "description": "Understand the dollar's role in trade, reserves and debt, what has actually changed, four possible scenarios and what they could mean for prices and loans.",
     "category": "Money and purchasing power",
-    "format": "Hypothetical scenarios · 9 min read",
+    "format": "Hypothetical scenarios · 7 min read",
     "subtitle": "From the price of a trip to the cost of borrowing, explore how international currencies touch everyday life, and what might happen if their roles shifted.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "What are stablecoins? How they work and their risks",
     "description": "A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.",
     "category": "Digital money",
-    "format": "Everyday conversation · 8 min read",
+    "format": "Everyday conversation · 6 min read",
     "subtitle": "A token that aims to be worth a dollar is not the same as a dollar in the bank. Follow the money from a digital wallet to the shopping basket.",
     "sections": {
       "opening": {
         "title": "Money for the groceries",
         "body": [
-          "Imagine your sister lives abroad and wants to send you money for groceries. She has heard of a digital token that is supposed to be worth one US dollar. If you receive 100 of these tokens, do you have 100 dollars to spend? Not necessarily. Let's see what has to happen in between."
+          "Imagine your sister lives abroad and wants to send you money for groceries. She has heard of a digital token that is supposed to be worth one US dollar. If 100 of these tokens arrive in your wallet, the app for seeing and sending them, do you have 100 dollars to spend? Not necessarily. Let's see what has to happen in between."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Back to the groceries",
         "body": [
-          "Your wallet, the app that lets you see and send your tokens, shows 100 of them. The shop on the corner does not take tokens, so they have to become local money first. Here are two invented examples.",
+          "Your wallet shows 100 tokens. The shop on the corner does not take tokens, so they have to become local money first. Here are two invented examples.",
           "Between the wallet and the shopping basket there may be a network fee, an exchange rate that is a little worse than the one in the news, a fee for the company that exchanges the tokens and another for getting cash. In some countries there is a tax. There may be an identity check or a wait. When the network confirms the transfer, your local money has not arrived yet.",
           "Is it cheaper than other ways of sending money? It depends on the route. The BIS quotes an estimate from 2024 by Chainalysis, a company that analyses blockchains: sending 200 dollars from Sub-Saharan Africa cost less on average than with the usual money transfer services. [bis-2025] In 2026 the BIS wrote that the whole path, with the exchange at both ends, may cost as much as a bank transfer or more. [bis-2026] What counts is how much arrives in a form you can spend, and when."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "The promise and the payment are two things",
+        "title": "How a token becomes money you can spend",
         "steps": [
           "The company issues the tokens and keeps the reserves",
           "The tokens move from wallet to wallet",
@@ -646,7 +646,7 @@
     "searchTitle": "Digital bank, fintech or payment app: the difference",
     "description": "Two apps can show the same balance and stand for different promises. See who holds the money, what it costs and what happens if the company fails.",
     "category": "Banking",
-    "format": "Everyday conversation · 8 min read",
+    "format": "Everyday conversation · 6 min read",
     "subtitle": "The screen has changed. What about the money behind it?",
     "sections": {
       "morning": {
@@ -657,9 +657,9 @@
         ]
       },
       "four-things": {
-        "title": "Four things that look alike",
+        "title": "Things that look alike",
         "body": [
-          "A bank's app is a door to a bank that already exists. In the strict sense, a digital bank is a bank too: it has a licence and takes deposits, but works online, without a network of branches. At the end of 2024 the European Central Bank counted about 60 banks in the euro area that work only online. Seven of them belonged to traditional banks. [ecb-2025] The name alone does not tell you everything. In Brazil, a rule from 2025 limits who may call itself a bank, but an account in a group that includes a bank can still be a payment account. [bcb-names,bcb-payment]",
+          "A bank's app is a door to a bank that already exists. In the strict sense, a digital bank is a bank too: it has a licence and takes deposits, but works online, without a network of branches. The balance of your account there is a bank deposit: money the bank owes you. At the end of 2024 the European Central Bank counted about 60 banks in the euro area that work only online. Seven of them belonged to traditional banks. [ecb-2025] The name alone does not tell you everything. In Brazil, a rule from 2025 limits who may call itself a bank, but an account in a group that includes a bank can still be a payment account. [bcb-names,bcb-payment]",
           "Fintech is a word for companies that use technology to offer financial services in new ways. It describes how a company works, not which licence it has. Some arrange loans, some handle payments, some help you to keep track of your money. [bcb-fintechs]",
           "Then there are accounts at payment companies and digital wallets. You can keep a balance there, receive money and pay, although the balance is often not a bank deposit of your own. [bcb-accounts,fca] Other apps hold no money at all. They only start a payment from an account you have elsewhere."
         ]
@@ -682,7 +682,14 @@
           "In the United States an app can place its customers' money in an insured bank. Not every app does this. [cfpb-2023] Whether the insurance reaches the customer depends on conditions, for example on who owns the money and how the records are kept. [fdic-2024]",
           "The insurance helps only if the bank fails. It does not help if the company behind the app fails. [cfpb-2023]",
           "So it depends on the country, the company, the type of account and the terms. What you can ask for after fraud or a mistaken payment is a separate question."
-        ]
+        ],
+        "heads": {
+          "1": "Banks in the European Union",
+          "2": "Payment companies in the United Kingdom",
+          "3": "Both kinds in Brazil",
+          "4": "Apps in the United States",
+          "6": "What it depends on"
+        }
       },
       "fees": {
         "title": "Free to open, not always free to use",
@@ -775,7 +782,7 @@
     "searchTitle": "Hyperinflation explained: Germany, Hungary and Zimbabwe",
     "description": "What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions.",
     "category": "Money and purchasing power",
-    "format": "Story · 8 min read",
+    "format": "Story · 6 min read",
     "subtitle": "Germany, Hungary and Zimbabwe: three times when money stopped doing its job, and what people did then.",
     "sections": {
       "opening": {
@@ -877,7 +884,7 @@
     },
     "nextStep": {
       "title": "Keep exploring",
-      "body": "The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation."
+      "body": "Two stories go further: <germany>When tomorrow's groceries cost more</germany> and <reforms>When countries change their money</reforms>. The <inflation>inflation impact calculator</inflation> uses published inflation rates to show how rising prices change what an amount you choose can buy. It also shows an example with an assumed growth rate. Neither is a prediction or financial recommendation."
     },
     "sources": {
       "definition": "IMF: modern hyper- and high inflations (2002)",

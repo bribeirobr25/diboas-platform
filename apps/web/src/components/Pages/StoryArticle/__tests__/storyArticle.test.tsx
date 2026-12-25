@@ -612,7 +612,7 @@ describe('Learn story article', () => {
       'What does “stable” mean here?',
       'What stands behind that dollar?',
       'This is called redemption',
-      'The promise and the payment are two things',
+      'How a token becomes money you can spend',
       'One common design, simplified',
       'Who may ask the company directly',
       'Is it the same as money in the bank?',
@@ -730,6 +730,15 @@ describe('Learn story article', () => {
     ]);
   });
 
+  it.each([
+    ['stablecoins', [false]],
+    ['phone-banking', [true, true]],
+    ['hyperinflation-history', [true]],
+  ] as const)('should let words wrap only in the tables that hold sentences: %s', (id, wrap) => {
+    const tables = [...show(id, 'de').querySelectorAll('table')];
+    expect(tables.map((table) => table.className.includes('tableWords'))).toEqual(wrap);
+  });
+
   it('should tell the story of the bank in the phone in the approved order, nothing folded away', () => {
     const page = show('phone-banking', 'en');
     const text = page.textContent ?? '';
@@ -737,7 +746,7 @@ describe('Learn story article', () => {
       'Everyday conversation',
       'When the bank fit in your phone',
       'A whole morning in a few minutes',
-      'Four things that look alike',
+      'Things that look alike',
       'Another road to an account',
       'What if the company fails?',
       'Imagine two people who both see 100',
@@ -1064,11 +1073,13 @@ describe('Learn story article', () => {
     ],
   ])('should lead from the three hyperinflations to what they name in %s', (l, ...names) => {
     show('hyperinflation-history', l);
-    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(names.map(href)).toEqual([
-      '/learn/germany-hyperinflation-1923',
-      '/learn/monetary-reforms',
-      '/tools/inflation-impact',
+    const hrefs = (name: string) =>
+      screen.getAllByRole('link', { name }).map((link) => link.getAttribute('href'));
+    // The two stories: where they are told of, and again at the end.
+    expect(names.map(hrefs)).toEqual([
+      ['/learn/germany-hyperinflation-1923', '/learn/germany-hyperinflation-1923'],
+      ['/learn/monetary-reforms', '/learn/monetary-reforms'],
+      ['/tools/inflation-impact'],
     ]);
   });
 

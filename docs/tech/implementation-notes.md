@@ -1554,15 +1554,17 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.
+- **What a story must keep saying** is in `lib/stories/__tests__/meaning/<story>.ts`: its section titles, the sentences that carry its
+  limits, and the words it may never use, in four languages. A new story brings its own file (`storyMeaning.test.ts` fails without it).
 - **Small headings** (`heads`): an `h3` before the paragraphs whose positions the registry lists, never in a folded
   section. Splitting a paragraph moves the positions; the tests compare them with the texts in every language.
 - **`CurrencyJobs`** shows four jobs as a list of equal cards, fewer in a row when large text needs the room.
-  **`TwoExamples`** (`exchange-example`, `token-example`, `two-services`, `two-promises`) is a table of two cases: each case has a line of its own above its two amounts, so words
+  **`TwoExamples`** (`exchange-example`, `token-example`, `two-services`, `two-promises`, `two-speeds`) is a table of two cases: each case has a line of its own above its two cells (amounts, or sentences in `two-promises`), so words
   and amounts stay whole on a 320 px phone with doubled text (three columns do not fit there). Its example rates must stay
   far from any real rate of a country that speaks one of the four languages.
   A table whose cells hold sentences sets `words`: only there may a cell wrap, with a gap between the columns.
 - **The phone banking story** names no amount of any deposit guarantee (they change), says in each paragraph whose country's
-  rule it tells, and praises no service as safe (`storyContent.test.ts`).
+  rule it tells, and praises no service as safe (`storyContent.test.ts`, `meaning/phoneBanking.ts`).
 - **The hyperinflation story** adds `two-speeds` (`TwoExamples`) and `three-cases` (the cards of `ThreeChanges`). Its links to other
   Learn pages stand inside sections, so the link-name test reads every paragraph. When inflation falls, prices keep rising more
   slowly: no text there may say they fall.

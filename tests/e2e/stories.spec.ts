@@ -196,6 +196,51 @@ test.describe('The way back from a source', () => {
     });
 });
 
+test.describe('A story on paper and in large letters', () => {
+  for (const id of Object.keys(STORIES))
+    test(`should keep every source number in sight with letters twice as large, and no heading alone in print: ${id}`, async ({
+      page,
+    }) => {
+      for (const locale of ['de', 'pt-BR']) {
+        await page.setViewportSize({ width: 320, height: 900 });
+        await page.goto(`/${locale}/learn/${id}`);
+        await settled(page);
+        await page.locator('article').evaluate((article) => {
+          const all = [article, ...article.querySelectorAll<HTMLElement>('*')] as HTMLElement[];
+          const sizes = all.map((el) => parseFloat(getComputedStyle(el).fontSize));
+          all.forEach((el, i) =>
+            el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important')
+          );
+        });
+        const numbers = page.locator('article p a[href^="#"]');
+        expect(await numbers.count(), locale).toBeGreaterThan(0);
+        const right = await numbers.evaluateAll((els) =>
+          Math.max(...els.map((el) => el.getBoundingClientRect().right))
+        );
+        expect(right, locale).toBeLessThanOrEqual(320);
+      }
+      await page.emulateMedia({ media: 'print' });
+      const alone = await page
+        .locator('article :is(h2, h3)')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => getComputedStyle(el).breakAfter !== 'avoid')
+            .map((el) => el.textContent)
+        );
+      expect(alone).toEqual([]);
+      // The sources in print: their addresses written out, and no word about arrows that are not there.
+      const sources = page.locator('article section[aria-labelledby="story-sources-title"]');
+      await expect(sources.locator(':scope > p')).toBeHidden();
+      const printed = await sources
+        .locator('li a[target="_blank"]')
+        .evaluateAll((els) =>
+          els.map((el) => [el.getAttribute('href'), getComputedStyle(el, '::after').content])
+        );
+      expect(printed.length).toBeGreaterThan(0);
+      for (const [href, content] of printed) expect(content).toBe(`" (${href})"`);
+    });
+});
+
 test.describe('A gift designed to outlive its giver', () => {
   test('should show the whole print beside the text on a wide screen and after the first section on a phone', async ({
     page,
@@ -663,4 +708,6 @@ test('should print every section and both figures of the three hyperinflations',
   await expect(page.locator('article h2:visible')).toHaveCount(8);
   await expect(page.locator('article figure:visible')).toHaveCount(2);
   await expect(page.locator('article a:visible', { hasText: 'Zurück' })).toHaveCount(0);
+  // Nor the numbered ways back in front of the sources.
+  await expect(page.locator('article li a[href^="#"]:visible')).toHaveCount(0);
 });

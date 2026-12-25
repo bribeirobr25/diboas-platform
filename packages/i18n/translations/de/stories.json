@@ -398,7 +398,7 @@
     "searchTitle": "Was wäre, wenn sich die Rolle des US-Dollars ändern würde?",
     "description": "Welche Rolle spielt der Dollar in Handel, Reserven und Schulden? Was sich verändert hat, vier mögliche Szenarien und was sie für Preise und Kredite bedeuten.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Hypothetische Szenarien · 9 Min. Lesezeit",
+    "format": "Hypothetische Szenarien · 7 Min. Lesezeit",
     "subtitle": "Vom Preis einer Reise bis zu den Kosten eines Kredits: Entdecke, wie internationale Währungen den Alltag berühren und was geschehen könnte, wenn sich ihre Rollen verschieben.",
     "sections": {
       "opening": {
@@ -532,13 +532,13 @@
     "searchTitle": "Was sind Stablecoins? Funktion und Risiken einfach erklärt",
     "description": "Ein Token, der einen Dollar wert sein soll, ist kein Dollar auf der Bank. Was steckt dahinter, wer kann ihn in Geld umtauschen und was kann schiefgehen?",
     "category": "Digitales Geld",
-    "format": "Gespräch für den Alltag · 8 Min. Lesezeit",
+    "format": "Gespräch für den Alltag · 6 Min. Lesezeit",
     "subtitle": "Ein Token, der einen Dollar wert sein soll, ist nicht dasselbe wie ein Dollar auf der Bank. Begleite das Geld von der digitalen Wallet bis in den Einkaufskorb.",
     "sections": {
       "opening": {
         "title": "Geld für den Einkauf",
         "body": [
-          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn du 100 davon bekommst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
+          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn 100 davon in deiner Wallet ankommen, der App, in der du sie siehst und verschickst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
         ]
       },
       "stable": {
@@ -567,7 +567,7 @@
       "groceries": {
         "title": "Zurück zum Einkauf",
         "body": [
-          "Deine Wallet, die App, in der du deine Token siehst und verschickst, zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
+          "Deine Wallet zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
           "Zwischen der Wallet und dem Einkaufskorb können eine Netzwerkgebühr liegen, ein Wechselkurs, der etwas schlechter ist als der in den Nachrichten, eine Gebühr für den Umtausch der Token und eine für die Auszahlung. In manchen Ländern kommt eine Steuer dazu. Vielleicht wird deine Identität geprüft, oder du musst warten. Wenn das Netzwerk den Transfer bestätigt, ist das Geld in deiner Landeswährung noch nicht da.",
           "Ist das billiger als andere Wege, Geld zu schicken? Das kommt auf die Strecke an. Die BIZ führt eine Schätzung von 2024 an. Sie stammt von Chainalysis, einem Unternehmen, das Blockchains auswertet: 200 Dollar aus Afrika südlich der Sahara zu schicken, kostete im Schnitt weniger als mit den üblichen Geldtransferdiensten. [bis-2025] 2026 schrieb die BIZ, dass der ganze Weg mit dem Umtausch an beiden Enden so viel kosten kann wie eine Banküberweisung oder mehr. [bis-2026] Entscheidend ist, wie viel in einer Form ankommt, die du ausgeben kannst, und wann."
         ]
@@ -591,7 +591,7 @@
     },
     "figures": {
       "token-path": {
-        "title": "Versprechen und Zahlung sind zweierlei",
+        "title": "Wie aus einem Token Geld zum Ausgeben wird",
         "steps": [
           "Das Unternehmen gibt die Token aus und hält die Reserven",
           "Die Token wandern von Wallet zu Wallet",
@@ -646,7 +646,7 @@
     "searchTitle": "Digitalbank, Fintech oder Bezahl-App: der Unterschied",
     "description": "Zwei Apps können dasselbe Guthaben zeigen und Verschiedenes versprechen. Sieh, wer das Geld hat, was es kostet und was bei einer Pleite passiert.",
     "category": "Banken",
-    "format": "Gespräch für den Alltag · 8 Min. Lesezeit",
+    "format": "Gespräch für den Alltag · 6 Min. Lesezeit",
     "subtitle": "Der Bildschirm hat sich verändert. Und das Geld dahinter?",
     "sections": {
       "morning": {
@@ -657,11 +657,11 @@
         ]
       },
       "four-things": {
-        "title": "Vier Dinge, die sich ähneln",
+        "title": "Dinge, die sich ähneln",
         "body": [
-          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein sagt nicht alles. In Brasilien begrenzt eine Regel von 2025, wer sich Bank nennen darf. Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein. [bcb-names,bcb-payment]",
+          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Das Guthaben auf deinem Konto dort ist eine Bankeinlage: Geld, das die Bank dir schuldet. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein sagt nicht alles. In Brasilien begrenzt eine Regel von 2025, wer sich Bank nennen darf. Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein. [bcb-names,bcb-payment]",
           "Fintech nennt man Unternehmen, die mit Technik Finanzdienste auf neue Weise anbieten. Das Wort beschreibt, wie ein Unternehmen arbeitet, nicht, welche Zulassung es hat. Manche vermitteln Kredite, manche wickeln Zahlungen ab, manche helfen, den Überblick über das eigene Geld zu behalten. [bcb-fintechs]",
-          "Dann gibt es Konten bei Zahlungsunternehmen und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben oft keine eigene Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
+          "Dann gibt es Konten bei Zahlungsdiensten und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben oft keine eigene Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
         ]
       },
       "access": {
@@ -682,7 +682,14 @@
           "In den USA kann eine App das Geld ihrer Kunden bei einer versicherten Bank hinterlegen. Das tut nicht jede App. [cfpb-2023] Ob die Versicherung bis zum Kunden reicht, hängt von Bedingungen ab, zum Beispiel davon, wem das Geld gehört und wie die Unterlagen geführt werden. [fdic-2024]",
           "Die Versicherung hilft nur, wenn die Bank pleitegeht, nicht das Unternehmen hinter der App. [cfpb-2023]",
           "Es kommt also auf das Land, das Unternehmen, die Art des Kontos und die Bedingungen an. Was du nach einem Betrug oder einer falschen Zahlung verlangen kannst, ist eine andere Frage."
-        ]
+        ],
+        "heads": {
+          "1": "Banken in der Europäischen Union",
+          "2": "Zahlungsdienste in Großbritannien",
+          "3": "Beides in Brasilien",
+          "4": "Apps in den USA",
+          "6": "Worauf es ankommt"
+        }
       },
       "fees": {
         "title": "Kostenlos eröffnet, nicht immer kostenlos genutzt",
@@ -775,7 +782,7 @@
     "searchTitle": "Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland",
     "description": "Was passiert, wenn die Preise den Löhnen davonlaufen? Drei wahre Geschichten: wie die Menschen damit lebten und wie es endete. Ohne Prognosen.",
     "category": "Geld und was wir dafür bekommen",
-    "format": "Geschichte · 8 Min. Lesezeit",
+    "format": "Geschichte · 6 Min. Lesezeit",
     "subtitle": "Deutschland, Ungarn und Simbabwe: dreimal erfüllte Geld seine Aufgabe nicht mehr. Was taten die Menschen?",
     "sections": {
       "opening": {
@@ -877,7 +884,7 @@
     },
     "nextStep": {
       "title": "Weiter entdecken",
-      "body": "Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
+      "body": "Zwei Geschichten erzählen mehr: <germany>Wenn der Einkauf morgen mehr kostet</germany> und <reforms>Wenn Länder ihr Geld verändern</reforms>. Der <inflation>Inflations-Rechner</inflation> zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Er zeigt auch ein Beispiel mit einer angenommenen Wachstumsrate. Beides ist weder eine Vorhersage noch eine Finanzempfehlung."
     },
     "sources": {
       "definition": "IWF: moderne Hyper- und Hochinflationen (2002)",
