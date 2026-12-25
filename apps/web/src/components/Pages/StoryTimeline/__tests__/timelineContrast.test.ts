@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import type { TimelineDefinition } from '@/lib/timelines/types';
@@ -16,7 +17,7 @@ const tokens = readFileSync(
   'utf8'
 );
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
-const TIMELINES: readonly TimelineDefinition[] = [goldTimeline, paymentTimeline];
+const TIMELINES: readonly TimelineDefinition[] = [goldTimeline, paymentTimeline, crisesTimeline];
 const PALETTE = ['accent', 'ground', 'line', 'mark', 'panel'];
 /** By hand: a colour that is merely readable is not yet the approved one. */
 const APPROVED: Record<string, Record<string, string>> = {
@@ -33,6 +34,13 @@ const APPROVED: Record<string, Record<string, string>> = {
     'timeline-line': 'payment-history-line',
     'timeline-accent': 'payment-history-accent',
     'timeline-mark': 'payment-history-mark',
+  },
+  'financial-crises': {
+    'timeline-panel': 'financial-crises-panel',
+    'timeline-ground': 'financial-crises-ground',
+    'timeline-line': 'financial-crises-line',
+    'timeline-accent': 'financial-crises-accent',
+    'timeline-mark': 'financial-crises-mark',
   },
 };
 /** What a palette class sets: `--timeline-ground` to the token it names. */

@@ -1,0 +1,363 @@
+{
+  "reviewedAt": "2026-12-25",
+  "events": [
+    {
+      "id": "london-1866",
+      "period": "runs",
+      "topic": "bank",
+      "record": "historical",
+      "year": 1866,
+      "approximate": false,
+      "terms": ["run", "liquidity"],
+      "sources": [
+        {
+          "name": "Bank of England: The demise of Overend Gurney (2016)",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2016/the-demise-of-overend-gurney.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/london-1866.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "2b6590169532c3fa2f50b1a8bbacbe8ebb55f651c59c185d2e2fbc3b4cda533c"
+      },
+      "related": ["depression"]
+    },
+    {
+      "id": "australia-1893",
+      "period": "runs",
+      "topic": "bank",
+      "record": "historical",
+      "year": 1893,
+      "approximate": false,
+      "terms": ["run"],
+      "sources": [
+        {
+          "name": "Reserve Bank of Australia: The 1890s Depression (2001)",
+          "url": "https://www.rba.gov.au/publications/rdp/2001/2001-07/1890s-depression.html"
+        },
+        {
+          "name": "Reserve Bank of Australia: A chronology of banking crises (2001)",
+          "url": "https://www.rba.gov.au/publications/rdp/2001/2001-07/appendix-a.html"
+        },
+        {
+          "name": "Australian National University: The Australian Bank Crashes of the 1890s Revisited (2013)",
+          "url": "https://cbe.anu.edu.au/researchpapers/CEH/WP201305.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/australia-1893.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "86efa9466ec6ab53545d4aa58719e6f01cdfcf6676179ac7793f9d2115f05514"
+      },
+      "related": ["global-2008"]
+    },
+    {
+      "id": "depression",
+      "period": "runs",
+      "topic": "bank",
+      "record": "historical",
+      "year": 1929,
+      "approximate": false,
+      "terms": ["run"],
+      "sources": [
+        {
+          "name": "Federal Reserve History: The Great Depression",
+          "url": "https://www.federalreservehistory.org/essays/great-depression"
+        },
+        {
+          "name": "Federal Reserve History: Banking Panics of 1931–33",
+          "url": "https://www.federalreservehistory.org/essays/banking-panics-1931-33"
+        },
+        {
+          "name": "FDIC: A Brief History of Deposit Insurance in the United States (1998)",
+          "url": "https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/depression.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "51bb0b0da5f8bf783228db809d1c6e990a1694120644f78ea39db6da3c4a5fcc"
+      },
+      "related": ["svb"]
+    },
+    {
+      "id": "latin-america",
+      "period": "debts",
+      "topic": "debt",
+      "record": "historical",
+      "year": 1982,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Federal Reserve History: Latin American Debt Crisis of the 1980s",
+          "url": "https://www.federalreservehistory.org/essays/latin-american-debt-crisis"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/latin-america.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "e19da4d5f0651f6f5eaa6c1f71832697077cda62fb541553d0c527c78dfcadd2"
+      },
+      "related": ["ghana"],
+      "article": "monetary-reforms"
+    },
+    {
+      "id": "mexico-1994",
+      "period": "debts",
+      "topic": "currency",
+      "record": "historical",
+      "year": 1994,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "International Monetary Fund: Country crisis experiences, Mexico",
+          "url": "https://www.elibrary.imf.org/display/book/9781589060852/ch008.xml"
+        },
+        {
+          "name": "International Monetary Fund: Financial Crises, Poverty, and Income Distribution (2002)",
+          "url": "https://www.elibrary.imf.org/view/journals/001/2002/004/article-A001-en.xml"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/mexico-1994.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "708ffedd1936b1c7a28e0486436e550e47fbf2e8dde09a74c137c42b74b0c524"
+      },
+      "related": ["asia-1997"]
+    },
+    {
+      "id": "asia-1997",
+      "period": "debts",
+      "topic": "currency",
+      "record": "historical",
+      "year": 1997,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "International Monetary Fund: Annual Report 1998, main developments",
+          "url": "https://www.elibrary.imf.org/display/book/9781557757654/ch002.xml"
+        },
+        {
+          "name": "International Monetary Fund: What we have seen and learned 20 years after the Asian financial crisis (2017)",
+          "url": "https://www.imf.org/en/blogs/articles/2017/07/13/what-we-have-seen-and-learned-20-years-after-the-asian-financial-crisis"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/asia-1997.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "1f5b0a9aa542feadb57f8244aa0500db14989532502c0ac1d1010c63f60b6737"
+      },
+      "related": ["mexico-1994"]
+    },
+    {
+      "id": "japan-1997",
+      "period": "debts",
+      "topic": "bank",
+      "record": "historical",
+      "year": 1997,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "Bank of Japan: What the Lost Decades Left for the Future (2014)",
+          "url": "https://www.boj.or.jp/en/about/press/koen_2014/ko140423a.htm"
+        },
+        {
+          "name": "Bank of Japan: Japan's Economy and the Bank of Japan (2016)",
+          "url": "https://www.boj.or.jp/en/about/press/koen_2016/ko160523a.htm"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/japan-1997.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "a53706f57995b5fb6fa5de533441394fe6bef9f75d15bf3fa376d588de9039d2"
+      },
+      "related": ["global-2008"]
+    },
+    {
+      "id": "global-2008",
+      "period": "linked",
+      "topic": "bank",
+      "record": "historical",
+      "year": 2008,
+      "approximate": false,
+      "terms": ["systemic"],
+      "sources": [
+        {
+          "name": "Bank for International Settlements: 79th Annual Report, the global financial crisis (2009)",
+          "url": "https://www.bis.org/publications/ii-3.pdf"
+        },
+        {
+          "name": "Federal Reserve History: The Great Recession",
+          "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709"
+        },
+        {
+          "name": "FDIC: Crisis and Response, An FDIC History, 2008–2013",
+          "url": "https://www.fdic.gov/resources/publications/crisis-response/book/crisis-response.pdf"
+        },
+        {
+          "name": "Bank for International Settlements: Basel Committee standards",
+          "url": "https://www.bis.org/committees/bcbs/standards"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/global-2008.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "9f97b1dc2ac0a5434f7137982061631ad39c1fd745eb4f3cc9f4ae63f8db3939"
+      },
+      "related": ["euro-area"]
+    },
+    {
+      "id": "euro-area",
+      "period": "linked",
+      "topic": "debt",
+      "record": "historical",
+      "year": 2010,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "European Central Bank: Greece, Ireland, Portugal and Cyprus, crisis and recovery (2024)",
+          "url": "https://www.ecb.europa.eu/press/blog/date/2024/html/ecb.blog20241203~5d969f5a3b.en.html"
+        },
+        {
+          "name": "Eurogroup: Statement on Cyprus (25 March 2013)",
+          "url": "https://www.consilium.europa.eu/uedocs/cms_data/docs/pressdata/en/ecofin/136487.pdf"
+        },
+        {
+          "name": "European Stability Mechanism: Financial assistance for Cyprus, questions and answers (2013)",
+          "url": "https://www.esm.europa.eu/system/files/document/faq_cyprus_18092013_archived.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/euro-area.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4981f6857bdb722dc20c3740bf383c4fe0242337e982535508b21bfc8a714477"
+      },
+      "related": ["latin-america"]
+    },
+    {
+      "id": "ghana",
+      "period": "recent",
+      "topic": "debt",
+      "record": "historical",
+      "year": 2022,
+      "approximate": false,
+      "terms": [],
+      "sources": [
+        {
+          "name": "International Monetary Fund: Ghana, staff report (May 2023)",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2023/168/article-A001-en.xml"
+        },
+        {
+          "name": "International Monetary Fund: Ghana, from crisis to recovery (January 2024)",
+          "url": "https://www.imf.org/en/News/Articles/2024/01/29/cf-ghana-transforming-a-crisis-into-a-journey-toward-prosperity"
+        },
+        {
+          "name": "World Bank: 7th Ghana Economic Update (2023)",
+          "url": "https://documents1.worldbank.org/curated/en/099072023055014341/pdf/P177994046644e0e20b3dd057c81347c0ef.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/ghana.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "d7978891ced956b4954c87a46d2b6adb1257433a805965c99350fb5a1afc0c7c"
+      },
+      "related": ["latin-america"],
+      "article": "monetary-reforms"
+    },
+    {
+      "id": "svb",
+      "period": "recent",
+      "topic": "bank",
+      "record": "historical",
+      "year": 2023,
+      "approximate": false,
+      "terms": ["run", "liquidity", "systemic"],
+      "sources": [
+        {
+          "name": "Federal Reserve: Review of the supervision of Silicon Valley Bank, executive summary (2023)",
+          "url": "https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm"
+        },
+        {
+          "name": "US Treasury, Federal Reserve and FDIC: Joint statement (12 March 2023)",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm"
+        },
+        {
+          "name": "International Monetary Fund: Systemic Banking Crises Database, 1970–2025 (2026)",
+          "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026094-source-pdf.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/svb.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "722ca62bd6c64982a53dc274496d926f784f952afbe184d390891acb55911ef8"
+      },
+      "related": ["credit-suisse"]
+    },
+    {
+      "id": "credit-suisse",
+      "period": "recent",
+      "topic": "bank",
+      "record": "historical",
+      "year": 2023,
+      "approximate": false,
+      "terms": ["run", "liquidity", "systemic"],
+      "sources": [
+        {
+          "name": "FINMA: Approval of the takeover of Credit Suisse by UBS (19 March 2023)",
+          "url": "https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/"
+        },
+        {
+          "name": "FINMA: Report on the Credit Suisse crisis (December 2023)",
+          "url": "https://www.finma.ch/en/news/2023/12/20231219-mm-cs-bericht/"
+        },
+        {
+          "name": "Federal Administrative Court of Switzerland: Unlawful write-off of AT1 capital instruments (October 2025)",
+          "url": "https://www.bvger.ch/en/newsroom/media-releases/unlawful-write-off-of-at1-capital-instruments-2385"
+        },
+        {
+          "name": "FINMA: Appeal against the decision on the AT1 instruments (October 2025)",
+          "url": "https://www.finma.ch/en/news/2025/10/20251015-meldung-bvger-at1/"
+        },
+        {
+          "name": "International Monetary Fund: Systemic Banking Crises Database, 1970–2025 (2026)",
+          "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026094-source-pdf.pdf"
+        }
+      ],
+      "image": {
+        "kind": "drawing",
+        "file": "/assets/financial-crises/credit-suisse.svg",
+        "width": 1440,
+        "height": 810,
+        "sha256": "b8dbb883b8e3def05c0716b2211ee810f63e2b14e43c40ace3fd777385d4cbe4"
+      },
+      "related": ["london-1866"]
+    }
+  ]
+}

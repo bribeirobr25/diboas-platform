@@ -10,6 +10,14 @@
   --timeline-mark: var(--accent-gold);
 }
 
+.financial-crises {
+  --timeline-panel: var(--financial-crises-panel);
+  --timeline-ground: var(--financial-crises-ground);
+  --timeline-line: var(--financial-crises-line);
+  --timeline-accent: var(--financial-crises-accent);
+  --timeline-mark: var(--financial-crises-mark);
+}
+
 .payment-history {
   --timeline-panel: var(--payment-history-panel);
   --timeline-ground: var(--payment-history-ground);

@@ -13,6 +13,7 @@ import { catalogue, WEB } from './catalogue';
 const PAGES = [
   ['gold-history', '/learn/gold-history'],
   ['payment-history', '/learn/payment-history'],
+  ['financial-crises', '/learn/financial-crises'],
 ] as const;
 
 it('should know every timeline there is', () => {

@@ -27,6 +27,7 @@ const ROUTES = [
   '/learn/bitcoin-history',
   '/learn/gold-history',
   '/learn/payment-history',
+  '/learn/financial-crises',
   '/learn/monetary-reforms',
   '/learn/franklin-compound-interest',
   '/learn/growth-is-not-a-straight-line',

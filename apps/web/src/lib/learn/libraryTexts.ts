@@ -61,7 +61,13 @@ export async function loadLibrary(locale: SupportedLocale, now = new Date()) {
       'learn',
       ...SHIPPED_TOOLS.map((tool) => `tools-${tool}`),
     ]),
-    loadPageNamespaces(locale, ['stories', 'gold-history', 'payment-history', 'story-timeline']),
+    loadPageNamespaces(locale, [
+      'stories',
+      'gold-history',
+      'payment-history',
+      'financial-crises',
+      'story-timeline',
+    ]),
   ]);
   const featured = featuredFor(now).map((id): FeaturedStory => {
     const picture = featuredPicture(id);

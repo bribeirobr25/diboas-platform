@@ -219,6 +219,7 @@ describe('links out of the stories', () => {
         const slug = href.replace('/learn/', '');
         if (href === ROUTES.LEARN_GOLD_HISTORY) return learn.goldHistory.title;
         if (href === ROUTES.LEARN_PAYMENT_HISTORY) return learn.paymentHistory.title;
+        if (href === ROUTES.LEARN_FINANCIAL_CRISES) return learn.financialCrises.title;
         const story = STORY_CARDS.find((card) => card.href === href);
         return story ? learn.stories[story.id].title : learn.arc[slug]?.title;
       };

@@ -213,6 +213,19 @@ export const PAGE_SEO_CONFIG = {
       'Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up.',
     keywords: ['instant payments', 'history of payments', 'fast payment systems', 'Pix UPI FedNow'],
   },
+  // Financial crises (docs #422). English fallback only: the localized texts are the financial-crises catalogue's page.*
+  // (timelineSeo.test.ts keeps these literals equal to them).
+  'learn/financial-crises': {
+    title: 'Financial crises in history: twelve true stories',
+    description:
+      'From a London lender in 1866 to Credit Suisse in 2023: what happened, what it meant for ordinary people and what was done. With sources, no predictions.',
+    keywords: [
+      'financial crisis history',
+      'bank runs',
+      'list of financial crises',
+      'banking crisis explained',
+    ],
+  },
   // Learn stories (docs #387). English fallback only: the localized texts are the stories catalogue's
   // (storyRegistration.test.ts keeps these literals equal to them).
   'learn/monetary-reforms': {

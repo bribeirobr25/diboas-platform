@@ -9,7 +9,7 @@ vi.mock('@diboas/i18n/server', async (original) => ({
 }));
 
 describe('search texts of a timeline without its catalogue', () => {
-  it.each(['gold-history', 'payment-history'] as const)(
+  it.each(['gold-history', 'payment-history', 'financial-crises'] as const)(
     'should fall back to English on %s',
     async (namespace) => {
       const meta = await generateTimelineMetadata(namespace, 'de');

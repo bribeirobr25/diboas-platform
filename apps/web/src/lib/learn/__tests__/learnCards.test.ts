@@ -22,6 +22,7 @@ describe.each(SUPPORTED_LOCALES)('Learn texts in %s', (l) => {
     ['bitcoinHistory', 'btc-history-ui'],
     ['goldHistory', 'gold-history'],
     ['paymentHistory', 'payment-history'],
+    ['financialCrises', 'financial-crises'],
   ])('should repeat the page title and description on the card of %s', (card, ns) => {
     const { title, body, kicker } = read(l, 'learn')[card];
     const { page } = read(l, ns);

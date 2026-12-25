@@ -20,6 +20,7 @@ const SEARCH_TITLES = {
   en: [
     "Gold history: from an ancient necklace to today's markets",
     'Instant payments: a global history',
+    'Financial crises in history: twelve true stories',
     'Currency reforms: what happens when countries change their money?',
     'Benjamin Franklin and compound interest: a 200-year gift',
     'Why a 20% gain does not undo a 20% loss',
@@ -32,6 +33,7 @@ const SEARCH_TITLES = {
   'pt-BR': [
     'História do ouro: de uma joia antiga aos mercados de hoje',
     'Pagamentos instantâneos: uma história global',
+    'Crises financeiras na história: doze casos reais',
     'Reformas monetárias: o que acontece quando os países mudam o dinheiro?',
     'Benjamin Franklin e os juros compostos: um plano de 200 anos',
     'Por que uma alta de 20% não compensa uma queda de 20%',
@@ -44,6 +46,7 @@ const SEARCH_TITLES = {
   es: [
     'Historia del oro: de una joya antigua a los mercados de hoy',
     'Pagos instantáneos: una historia global',
+    'Crisis financieras en la historia: doce casos reales',
     'Reformas monetarias: ¿qué pasa cuando los países cambian su dinero?',
     'Benjamin Franklin y el interés compuesto: un plan de 200 años',
     'Por qué una subida del 20% no compensa una caída del 20%',
@@ -56,6 +59,7 @@ const SEARCH_TITLES = {
   de: [
     'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
     'Echtzeitzahlungen: eine weltweite Geschichte',
+    'Finanzkrisen der Geschichte: zwölf wahre Fälle',
     'Währungsreformen: Was passiert, wenn Länder ihr Geld verändern?',
     'Benjamin Franklin und der Zinseszins: ein Plan für 200 Jahre',
     'Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht',
@@ -95,7 +99,9 @@ describe('the set of stories', () => {
     const { ui: _ui, ...stories } = texts(l, 'stories');
     const own = Object.values(stories as Record<string, { searchTitle: string }>);
     const titles = [
-      ...['gold-history', 'payment-history'].map((ns) => texts(l, ns).page.searchTitle),
+      ...['gold-history', 'payment-history', 'financial-crises'].map(
+        (ns) => texts(l, ns).page.searchTitle
+      ),
       ...own.map((s) => s.searchTitle),
     ];
     expect(titles).toEqual(SEARCH_TITLES[l]);
@@ -105,11 +111,11 @@ describe('the set of stories', () => {
     const words = ['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
     const count = (n: number) => words[n - 5];
     const timelines = LIBRARY_STORIES.length - STORY_CARDS.length;
-    expect(timelines).toBe(3);
+    expect(timelines).toBe(4);
     const llms = read('apps/web/public/llms.txt').toLowerCase();
     expect(llms).toContain(`and ${count(LIBRARY_STORIES.length)} stories about`);
     expect(llms).toContain(
-      `${count(LIBRARY_STORIES.length)} stories: three timelines and ${count(STORY_CARDS.length)} articles`
+      `${count(LIBRARY_STORIES.length)} stories: four timelines and ${count(STORY_CARDS.length)} articles`
     );
   });
 

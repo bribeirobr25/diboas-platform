@@ -54,6 +54,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-payment-history" */ '../translations/en/payment-history.json'
       ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-en-financial-crises" */ '../translations/en/financial-crises.json'
+      ).then(resolveDefault),
     'story-timeline': () =>
       import(
         /* webpackChunkName: "i18n-en-story-timeline" */ '../translations/en/story-timeline.json'
@@ -208,6 +212,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'payment-history': () =>
       import(
         /* webpackChunkName: "i18n-de-payment-history" */ '../translations/de/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-de-financial-crises" */ '../translations/de/financial-crises.json'
       ).then(resolveDefault),
     'story-timeline': () =>
       import(
@@ -364,6 +372,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-payment-history" */ '../translations/es/payment-history.json'
       ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-es-financial-crises" */ '../translations/es/financial-crises.json'
+      ).then(resolveDefault),
     'story-timeline': () =>
       import(
         /* webpackChunkName: "i18n-es-story-timeline" */ '../translations/es/story-timeline.json'
@@ -518,6 +530,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'payment-history': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-payment-history" */ '../translations/pt-BR/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-financial-crises" */ '../translations/pt-BR/financial-crises.json'
       ).then(resolveDefault),
     'story-timeline': () =>
       import(

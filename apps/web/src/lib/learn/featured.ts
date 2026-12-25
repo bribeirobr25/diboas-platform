@@ -4,6 +4,7 @@
  * Server only.
  */
 import { goldEvents } from '@/lib/gold-history/data';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { getStory } from '@/lib/stories/registry';
 import type { LibraryStoryId } from './library';
@@ -15,6 +16,16 @@ export interface FeaturedList {
 }
 
 export const FEATURED: readonly FeaturedList[] = [
+  {
+    from: '2027-03-10',
+    stories: [
+      'financial-crises',
+      'hyperinflation-history',
+      'phone-banking',
+      'payment-history',
+      'dollar-role-scenarios',
+    ],
+  },
   {
     from: '2027-02-24',
     stories: [
@@ -114,10 +125,11 @@ export function featuredPicture(id: LibraryStoryId): FeaturedPicture | null {
     const { file, width, height, credit } = event.image;
     return { file, width, height, credit, alt: `gold-history.stories.${event.id}.imageAlt` };
   }
-  if (id === 'payment-history') {
-    const { id: story, image } = paymentTimeline.events[0];
+  if (id === 'payment-history' || id === 'financial-crises') {
+    const { events } = id === 'payment-history' ? paymentTimeline : crisesTimeline;
+    const { id: story, image } = events[0];
     const { file, width, height } = image;
-    const alt = `payment-history.stories.${story}.imageAlt`;
+    const alt = `${id}.stories.${story}.imageAlt`;
     return { file, width, height, alt, label: 'story-timeline.ui.illustration' };
   }
   if (id === 'bitcoin-history') return null;

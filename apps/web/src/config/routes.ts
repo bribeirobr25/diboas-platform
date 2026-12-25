@@ -36,6 +36,7 @@ export const ROUTES = {
   LEARN_BITCOIN_HISTORY: '/learn/bitcoin-history',
   LEARN_GOLD_HISTORY: '/learn/gold-history',
   LEARN_PAYMENT_HISTORY: '/learn/payment-history',
+  LEARN_FINANCIAL_CRISES: '/learn/financial-crises',
   LEARN_MONETARY_REFORMS: '/learn/monetary-reforms',
   LEARN_FRANKLIN: '/learn/franklin-compound-interest',
   LEARN_GROWTH: '/learn/growth-is-not-a-straight-line',
