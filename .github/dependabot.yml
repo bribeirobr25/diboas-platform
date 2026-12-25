@@ -33,10 +33,12 @@ updates:
       # like a major (@lhci/cli 0.16 moved to Lighthouse 13 and Node 22.19, 5.895). PGlite
       # (0.x, the test Postgres of gate RETENTION-1, P14) is left out for the same reason, and so
       # is esbuild, which packs the calculators for Practice (packages/practice-tools).
+      # @playwright/test comes alone: 1.66 broke the frozen-tab test and held the whole group back (5.1152).
       dev-dependencies:
         dependency-type: 'development'
         update-types: ['minor', 'patch']
-        exclude-patterns: ['@lhci/cli', '@types/three', '@electric-sql/pglite', 'esbuild']
+        exclude-patterns:
+          ['@lhci/cli', '@types/three', '@electric-sql/pglite', 'esbuild', '@playwright/test']
     ignore:
       # Bumped by hand, never by Dependabot: postcss must equal the exact postcss
       # inside `next` (docs/tech/implementation-notes.md § postcss), and tailwindcss is
@@ -59,6 +61,18 @@ updates:
       # bump of the web dev dependency installs nothing new; it moves by hand with the override
       # (Dependabot's #910 said ^5.5.0 and installed 4.3.2, reviewed 2026-11-11).
       - dependency-name: 'js-yaml'
+        update-types: ['version-update:semver-major']
+      # The root override holds every esbuild on 0.25.x, so a newer range installs nothing new
+      # (#1142 said ^0.28.0 and installed 0.25.12); it moves by hand with the override.
+      - dependency-name: 'esbuild'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Storybook's next major is its own increment after the launch (5.737). All three patterns or
+      # none, majors only: one partner alone would move without the others.
+      - dependency-name: 'storybook'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@storybook/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint-plugin-storybook'
         update-types: ['version-update:semver-major']
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
