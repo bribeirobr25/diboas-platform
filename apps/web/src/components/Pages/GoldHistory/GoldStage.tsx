@@ -6,7 +6,7 @@
  * step here first focuses the picture it goes to, without scrolling: then the page stays where it is (`keepFocusInView`
  * would otherwise go to the timeline's top) and Enter opens the story that is shown.
  */
-import { useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { useCarouselDrag } from '../BtcHistory/useCarouselDrag';
 import { GoldPicture } from './GoldPicture';
 import type { GoldStory, GoldText } from './useGoldText';
@@ -15,6 +15,8 @@ import styles from './GoldHistory.module.css';
 /** Two on each side from 1000 px; below, the outer ones are absent and their pictures are not loaded (CSS). */
 const NEIGHBOURS = 2;
 const ART_ID = 'gold-art';
+/** A picture stepped to by a click glides under the pointer: a second quick click is still meant for the stage. */
+const GLIDE_MS = 450;
 const SIZES = '(min-width: 1000px) 440px, (min-width: 600px) 400px, min(300px, 78vw)';
 
 interface GoldStageProps {
@@ -30,6 +32,8 @@ interface GoldStageProps {
 export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: GoldStageProps) {
   const { t } = text;
   const stage = useRef<HTMLDivElement>(null);
+  const steppedAt = useRef(-GLIDE_MS);
+  const focused = useRef<Element | null>(null);
   function step(to: number) {
     if (to < 0 || to >= stories.length) return;
     stage.current
@@ -39,11 +43,32 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
   }
   const { drag, handlers, consumeDragClick } = useCarouselDrag((d) => step(index + d));
   const story = stories[index];
+
+  // On an enlarged page one finger moves the page, not the story (see `[data-zoomed]`).
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const mark = () => stage.current?.toggleAttribute('data-zoomed', view.scale > 1.01);
+    mark();
+    view.addEventListener('resize', mark);
+    return () => view.removeEventListener('resize', mark);
+  }, []);
+
+  // Back can take the focused picture off the stage; the focus then goes to the one that is shown.
+  useEffect(() => {
+    if (!focused.current || focused.current.isConnected) return;
+    focused.current = null;
+    if (document.activeElement === document.body)
+      stage.current?.querySelector<HTMLElement>('.is-current')?.focus({ preventScroll: true });
+  }, [index]);
+
   return (
     <div
       ref={stage}
       className={`${styles.stage} ${drag ? styles.dragging : ''}`}
       id="gold-stage"
+      onFocus={(ev) => (focused.current = ev.target)}
+      onBlur={() => (focused.current = null)}
       {...handlers}
     >
       {/* Only an exact year can stand alone in large figures. */}
@@ -88,8 +113,10 @@ export function GoldStage({ stories, index, text, captionId, onStep, onOpen }: G
             aria-describedby={current ? `${ART_ID} ${captionId}` : undefined}
             onClick={(ev) => {
               if (consumeDragClick(ev.detail)) return;
-              if (current) onOpen();
-              else step(i);
+              if (!current) {
+                steppedAt.current = ev.timeStamp;
+                step(i);
+              } else if (ev.detail === 0 || ev.timeStamp - steppedAt.current > GLIDE_MS) onOpen();
             }}
           >
             <span id={current ? ART_ID : undefined} className={styles.objectArt}>

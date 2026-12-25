@@ -233,6 +233,7 @@ test.describe('Gold history journeys', () => {
           };
         });
       const before = await place();
+      const steps = await page.evaluate(() => history.length);
       const y = before.top + 100;
       const touch = await context.newCDPSession(page);
       const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
@@ -246,6 +247,8 @@ test.describe('Gold history journeys', () => {
       await expect(title(page)).toHaveText(en.stories['lydia-gold-coin'].title);
       await still(page);
       await expect(read(page)).toBeFocused();
+      // A swipe is a step, not a jump: Back still leaves the page.
+      expect(await page.evaluate(() => history.length)).toBe(steps);
       const swiped = await place();
       expect(swiped.middle).toBe(width / 2);
       expect(swiped.aside).toBe(0);
@@ -264,6 +267,131 @@ test.describe('Gold history journeys', () => {
       await expect(story(page)).toHaveCount(0);
       await context.close();
     });
+
+  test('should enlarge the picture with two fingers and keep the story, then move the enlarged page', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.goto(`/en${PATH}#event-mali-gold-trade`);
+    await settled(page);
+    const mali = en.stories['mali-gold-trade'].title;
+    await expect(title(page)).toHaveText(mali);
+    const box = (await page.locator('#gold-art').boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    const touch = await context.newCDPSession(page);
+    // Two real fingers, spread sideways: a synthesized pinch would not ask the page whether it may.
+    const fingers = (apart: number) => [
+      { x: x - apart, y: y + 10, id: 0 },
+      { x: x + apart, y: y - 10, id: 1 },
+    ];
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(20) });
+    for (let apart = 28; apart <= 124; apart += 8) {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: fingers(apart),
+      });
+      await page.waitForTimeout(16);
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const scale = () => page.evaluate(() => window.visualViewport!.scale);
+    await expect.poll(scale).toBeGreaterThan(1.8);
+    await expect(title(page)).toHaveText(mali);
+    const aside = () => page.evaluate(() => window.visualViewport!.offsetLeft);
+    const before = await aside();
+    // One finger now moves the enlarged page: in a few steps, on the picture still.
+    const finger = (dx: number) => [{ x: x + dx, y }];
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: finger(-60) });
+    for (let dx = -50; dx <= 100; dx += 10) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: finger(dx) });
+      await page.waitForTimeout(16);
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(async () => Math.abs((await aside()) - before)).toBeGreaterThan(20);
+    await expect(title(page)).toHaveText(mali);
+    await context.close();
+  });
+
+  test('should keep the keyboard on the picture shown when Back takes the focused one away', async ({
+    page,
+  }) => {
+    await page.goto(`/en${PATH}`);
+    await settled(page);
+    await page.getByRole('navigation', { name: en.ui.periods }).getByRole('button').last().click();
+    await expect(read(page)).not.toHaveAttribute('data-story', 'egypt-gold-jewellery');
+    await read(page).focus();
+    await page.goBack();
+    await expect(read(page)).toHaveAttribute('data-story', 'egypt-gold-jewellery');
+    await expect(read(page)).toBeFocused();
+  });
+
+  test('should keep an open story and its close button on a small screen when the letters are doubled', async ({
+    page,
+  }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const locale of ['de', 'pt-BR']) {
+        await page.goto('about:blank');
+        await page.goto(`/${locale}${PATH}#story-bretton-woods`);
+        await expect(story(page)).toBeVisible();
+        await story(page).evaluate((dialog) => {
+          const sizes = [dialog, ...dialog.querySelectorAll<HTMLElement>('*')].map(
+            (el) => [el as HTMLElement, parseFloat(getComputedStyle(el).fontSize)] as const
+          );
+          for (const [el, size] of sizes) el.style.fontSize = `${size * 2}px`;
+        });
+        const past = await story(page).evaluate((dialog) =>
+          [dialog, ...dialog.querySelectorAll('button, h2, h3, p, a, dd, dt')]
+            .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5)
+            .map((el) => el.textContent?.slice(0, 40))
+        );
+        expect(past, `${locale} ${width}`).toEqual([]);
+      }
+    }
+  });
+
+  test('should print an open story to its end', async ({ page }) => {
+    await page.goto(`/en${PATH}#story-bretton-woods`);
+    await expect(story(page)).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    // On paper nothing scrolls: what a box hides is lost.
+    const hidden = await story(page).evaluate((dialog) =>
+      [dialog.parentElement!, dialog, ...dialog.querySelectorAll('*')]
+        .filter((el) => {
+          const { overflowY, position } = getComputedStyle(el);
+          return (
+            position === 'fixed' ||
+            (overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 1)
+          );
+        })
+        .map((el) => el.className)
+    );
+    expect(hidden).toEqual([]);
+  });
+
+  test('should not move the page when a story closes whose button stands right below the header', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 600 });
+    await page.goto(`/en${PATH}`);
+    await settled(page);
+    await label(page).evaluate((el) =>
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 85)
+    );
+    await still(page);
+    const before = (await label(page).boundingBox())!.y;
+    expect(before).toBeCloseTo(85, 0);
+    await label(page).click();
+    await expect(story(page).getByRole('button').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(story(page)).toHaveCount(0);
+    await page.waitForTimeout(400);
+    expect(Math.abs((await label(page).boundingBox())!.y - before)).toBeLessThanOrEqual(1);
+  });
 
   test('should open the story shown with Enter after a drag with the mouse', async ({ page }) => {
     await page.goto(`/en${PATH}`);
@@ -295,7 +423,7 @@ test.describe('Gold history journeys', () => {
       await settled(page);
       for (let i = 0; i < 22; i += 1) {
         await page.waitForTimeout(60);
-        const { gap, shown } = await page.evaluate(() => {
+        const { gap, shown, strip } = await page.evaluate(() => {
           const now = document.getElementById('gold-art')!.getBoundingClientRect();
           const others = [
             ...document.querySelectorAll('#gold-stage .cinema-object:not(.is-current)'),
@@ -304,10 +432,14 @@ test.describe('Gold history journeys', () => {
             .filter((box) => box.width > 0);
           return {
             shown: others.length,
+            strip: Math.max(
+              ...others.map((o) => Math.min(o.right, innerWidth) - Math.max(o.left, 0))
+            ),
             gap: Math.min(...others.map((o) => Math.max(o.left - now.right, now.left - o.right))),
           };
         });
         expect(gap, `story ${i + 1}`).toBeGreaterThanOrEqual(4);
+        if (width >= 768) expect(strip, `story ${i + 1}`).toBeGreaterThanOrEqual(100);
         expect(shown, `story ${i + 1}`).toBe(Math.min(i, beside) + Math.min(21 - i, beside));
         if (i < 21) await nextArrow(page).click();
       }
@@ -478,6 +610,65 @@ test.describe('Gold history journeys', () => {
     await page.route(/egypt-necklace/, (route) => route.abort());
     await page.goto(`/en${PATH}`);
     await expect(read(page).locator('p')).toHaveText(en.stories['egypt-gold-jewellery'].imageAlt);
+  });
+
+  test('should keep the chosen period in sight on a phone, and fade the edge that hides more', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const [id, name] of [
+      ['egypt-gold-jewellery', 'Antike'],
+      ['bretton-woods', 'Abkommen'],
+      ['gold-reserves-report-2026', 'Jüngst'],
+    ]) {
+      await page.goto('about:blank');
+      await page.goto(`/de${PATH}#event-${id}`);
+      await settled(page);
+      const chosen = page.locator('nav [aria-current="true"]').filter({ hasText: name });
+      const nav = page.getByRole('navigation', { name: 'Zeiträume der Zeitleiste' });
+      const [bar, button] = [(await nav.boundingBox())!, (await chosen.boundingBox())!];
+      expect.soft(button.x, name).toBeGreaterThanOrEqual(bar.x);
+      expect.soft(button.x + button.width, name).toBeLessThanOrEqual(bar.x + bar.width);
+      expect
+        .soft(await nav.evaluate((el) => getComputedStyle(el).maskImage), name)
+        .toContain('linear-gradient');
+    }
+  });
+
+  test('should look as designed: focus, drawings, arrows, open story, paper and own colours', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/en${PATH}#event-uk-leaves-gold`);
+    await settled(page);
+    const style = (at: ReturnType<typeof read>, name: string) =>
+      at.evaluate((el, n) => getComputedStyle(el).getPropertyValue(n), name);
+    // Muted gold on the dark ground, not the dark green of the paper page.
+    await nextArrow(page).focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    expect.soft(await style(nextArrow(page), 'outline-color')).toBe('rgb(223, 201, 141)');
+    const arrow = (await nextArrow(page).boundingBox())!;
+    expect.soft([arrow.width, arrow.height]).toEqual([44, 44]);
+    // The large year shines through a drawing's empty ground.
+    expect.soft(await style(read(page), 'mix-blend-mode')).toBe('lighten');
+    await page.emulateMedia({ forcedColors: 'active' });
+    expect.soft(await style(read(page), 'mix-blend-mode')).toBe('normal');
+    const year = page.locator('#gold-stage > [aria-hidden="true"]');
+    await expect.soft(year).toBeHidden();
+    await page.emulateMedia({ forcedColors: 'none', media: 'print' });
+    await expect.soft(year).toBeHidden();
+    await expect.soft(nextArrow(page)).toBeHidden();
+    await expect.soft(title(page)).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+    await read(page).click();
+    await expect(story(page)).toBeVisible();
+    // Wide enough for the picture beside the text; on a tablet a drawing is no higher than 260 px.
+    expect.soft((await story(page).boundingBox())!.width).toBeGreaterThan(1000);
+    await page.setViewportSize({ width: 768, height: 1024 });
+    expect
+      .soft((await story(page).locator('figure img').boundingBox())!.height)
+      .toBeLessThanOrEqual(261);
   });
 
   test('should jump to a period', async ({ page }) => {

@@ -209,7 +209,8 @@
 }
 
 /* All pictures lie in one grid cell, so the stage is as high as the current one with its label, also when the letters
-   are doubled. It reaches both edges of the screen: there the neighbours show that there is more. */
+   are doubled. It reaches both edges of the screen, where the neighbours stand; on a narrow phone often only the empty
+   edge of their picture shows, so the arrows, the counter and the ruler say that there is more. */
 .stage {
   position: relative;
   display: grid;
@@ -219,9 +220,13 @@
   overflow: hidden;
   overflow: clip;
   perspective: var(--gold-history-perspective);
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
+}
+
+.stage[data-zoomed] {
+  touch-action: auto;
 }
 
 .stage:active {
@@ -482,8 +487,9 @@
   inset: 0;
   z-index: var(--z-index-consent-settings);
   display: grid;
-  /* a bounded row: with the default one the dialog grows to its content and its body never scrolls */
-  grid-template-rows: minmax(0, 1fr);
+  /* a bounded row and column: with the default ones the dialog grows to its content, its body never scrolls, and a
+     long word in large letters pushes the close button off the screen */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   background: var(--gold-history-ground);
 }
@@ -496,6 +502,7 @@
   background: var(--surface-paper);
   color: var(--text-on-paper);
   font-family: var(--font-family-primary);
+  overflow-wrap: break-word;
 }
 
 .dialogBar {
@@ -931,7 +938,7 @@
   .bigYear,
   .floor,
   .toolbar,
-  .pager,
+  .pager button,
   .ruler,
   .root .object:not(:global(.is-current)) {
     display: none;
@@ -939,5 +946,12 @@
 
   .drawing {
     mix-blend-mode: normal;
+  }
+
+  /* An open story follows the page, in full length. */
+  .backdrop {
+    position: static;
+    display: block;
+    background: transparent;
   }
 }

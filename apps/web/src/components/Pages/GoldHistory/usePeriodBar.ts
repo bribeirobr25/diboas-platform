@@ -4,17 +4,19 @@
  * edges hide something, so that the style can fade them: whole names inside a closed frame look like all there is.
  * Written on the element, not in state: scrolling renders nothing.
  */
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 export function usePeriodBar(period: string) {
   const bar = useRef<HTMLElement>(null);
-  useEffect(() => {
+  const placed = useRef(0);
+  const centre = useCallback(() => {
     const el = bar.current;
     const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (el && active)
-      el.scrollLeft =
-        active.offsetLeft - el.offsetLeft - el.clientWidth / 2 + active.clientWidth / 2;
-  }, [period]);
+    if (!el || !active) return;
+    el.scrollLeft = active.offsetLeft - el.offsetLeft - el.clientWidth / 2 + active.clientWidth / 2;
+    placed.current = el.scrollLeft;
+  }, []);
+  useEffect(centre, [centre, period]);
   useEffect(() => {
     const el = bar.current;
     if (!el) return;
@@ -26,8 +28,12 @@ export function usePeriodBar(period: string) {
       el.dataset.fade = start && end ? 'both' : start ? 'start' : end ? 'end' : 'none';
     };
     mark();
-    // The letters get their final width when the font has arrived.
-    document.fonts?.ready.then(mark);
+    // The letters get their final width when the font has arrived. A bar the reader has moved meanwhile stays.
+    document.fonts?.ready.then(() => {
+      if (!live) return;
+      if (el.scrollLeft === placed.current) centre();
+      mark();
+    });
     el.addEventListener('scroll', mark, { passive: true });
     window.addEventListener('resize', mark);
     return () => {
@@ -35,6 +41,6 @@ export function usePeriodBar(period: string) {
       el.removeEventListener('scroll', mark);
       window.removeEventListener('resize', mark);
     };
-  }, []);
+  }, [centre]);
   return bar;
 }

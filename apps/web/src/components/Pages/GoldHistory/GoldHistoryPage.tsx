@@ -37,9 +37,11 @@ function showCurrentStory() {
   const label = currentStoryButton()?.querySelector('[data-read]');
   const card = document.getElementById('gold-current');
   if (!label || !card || (window.scrollY === 0 && !location.hash)) return;
-  const header = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+  // Every scroll margin is a little more than the site header, which scrolls away on a low window.
+  const header =
+    document.querySelector('.minimal-navigation-bar')?.getBoundingClientRect().bottom ?? 0;
   const { top, bottom } = label.getBoundingClientRect();
-  if (top >= header && bottom <= window.innerHeight) return;
+  if (top >= Math.max(0, header) && bottom <= window.innerHeight) return;
   card.scrollIntoView({ behavior: 'instant' });
 }
 

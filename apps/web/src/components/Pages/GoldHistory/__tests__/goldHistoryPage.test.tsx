@@ -95,14 +95,38 @@ describe('GoldHistoryPage', () => {
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`gold-history.stories.${e.id}.imageAlt`]
         );
+        // Behind the dialog the timeline says when, where, how sure and what, and the note on advice stands below it.
+        const shown = document.getElementById('gold-current')?.textContent ?? '';
+        for (const field of ['dateLabel', 'place', 'title', 'lead'])
+          expect(shown, `${e.id}.${field}`).toContain(m[`gold-history.stories.${e.id}.${field}`]);
+        expect(shown).toContain(
+          m[e.record === 'report' ? 'gold-history.ui.report' : 'gold-history.ui.historical']
+        );
+        expect(shown.includes(m['gold-history.ui.approximate'])).toBe(e.approximate === true);
+        expect(document.body.textContent).toContain(m['gold-history.ui.disclaimer']);
         // The stage behind the dialog carries the same label or caption.
         expect(document.querySelector('#gold-caption')?.textContent).toBe(
           e.image.kind === 'drawing' ? drawn : m[`gold-history.stories.${e.id}.caption`]
         );
         cleanup();
       }
-    }
+    },
+    20_000
   );
+
+  it('should name its steps, the next story and every number on the ruler', () => {
+    renderPage();
+    const steps = document.querySelector('.cinema-navigation') as HTMLElement;
+    const names = () =>
+      [...steps.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'));
+    expect(names()).toEqual(['Previous story', 'Next story']);
+    expect(steps.textContent).toBe(`Story 1 of 22Next story: ${title('lydia-gold-coin')}`);
+    expect(
+      screen.getAllByRole('tab').map((tab) => tab.querySelector('small')?.textContent)
+    ).toEqual(Array.from({ length: 22 }, (_, i) => `${i < 9 ? '0' : ''}${i + 1}`));
+    fireEvent.click(screen.getAllByRole('tab')[21]);
+    expect(steps.textContent).toBe(`Story 22 of 22${en['gold-history.ui.end']}`);
+  });
 
   it('should show the first story, 22 ruler tabs and a disabled Previous at the start', () => {
     renderPage();
@@ -572,6 +596,50 @@ describe('GoldHistoryPage', () => {
     }
   });
 
+  it('should keep the neighbours behind, fainter and named, and fetch only the current picture at once', () => {
+    open('#event-bretton-woods');
+    renderPage();
+    expect(stage().map((b) => b.getAttribute('aria-label')?.split(':')[0])).toEqual([
+      'Go to story',
+      'Go to story',
+      'Read the story',
+      'Go to story',
+      'Go to story',
+    ]);
+    expect(stage().map((b) => [b.style.zIndex, Number(b.style.opacity).toFixed(2)])).toEqual([
+      ['8', '0.16'],
+      ['9', '0.52'],
+      ['10', '1.00'],
+      ['9', '0.52'],
+      ['8', '0.16'],
+    ]);
+    const pictures = stage().map((b) => b.querySelector('img')!);
+    expect(pictures.map((img) => img.getAttribute('loading'))).toEqual([
+      'lazy',
+      'lazy',
+      'eager',
+      'lazy',
+      'lazy',
+    ]);
+    // 1944 is a photograph: the browser is told how wide it stands, or it fetches one as wide as the window.
+    expect(pictures[2].sizes).toBe(
+      '(min-width: 1000px) 440px, (min-width: 600px) 400px, min(300px, 78vw)'
+    );
+  });
+
+  it('should let the picture follow the finger', () => {
+    renderPage();
+    Element.prototype.setPointerCapture = vi.fn();
+    const at = (clientX: number) => ({ clientX, clientY: 10, buttons: 1, pointerId: 1 });
+    const place = () => Number(read().style.getPropertyValue('--offset'));
+    expect(place()).toBe(0);
+    fireEvent.pointerDown(read(), at(200));
+    fireEvent.pointerMove(read(), at(150));
+    expect(place()).toBeLessThan(0);
+    fireEvent.pointerMove(read(), at(250));
+    expect(place()).toBeGreaterThan(0);
+  });
+
   it('should move to a neighbour that is pressed, and take the focus along', () => {
     renderPage();
     const coin = stage()[1];
@@ -579,6 +647,47 @@ describe('GoldHistoryPage', () => {
     expect(read()).toBe(coin);
     expect(document.activeElement).toBe(coin);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('should not open a story with the second of two quick clicks on a neighbour', () => {
+    renderPage();
+    const click = (el: Element, timeStamp: number, detail = 1) => {
+      const event = new MouseEvent('click', { bubbles: true, detail });
+      Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+      fireEvent(el, event);
+    };
+    const coin = stage()[1];
+    click(coin, 1000);
+    click(coin, 1300);
+    expect(read()).toBe(coin);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // The keyboard's click has no count and is never too quick.
+    click(coin, 1301, 0);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('should open a story with the very first click', () => {
+    renderPage();
+    const event = new MouseEvent('click', { bubbles: true, detail: 1 });
+    Object.defineProperty(event, 'timeStamp', { value: 1 });
+    fireEvent(read(), event);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('should let one finger move an enlarged page, and stop listening afterwards', () => {
+    const view = Object.assign(new EventTarget(), { scale: 1 });
+    vi.stubGlobal('visualViewport', view);
+    renderPage();
+    const el = document.getElementById('gold-stage')!;
+    const at = (scale: number) => {
+      view.scale = scale;
+      view.dispatchEvent(new Event('resize'));
+      return el.hasAttribute('data-zoomed');
+    };
+    expect([at(1), at(2), at(1)]).toEqual([false, true, false]);
+    cleanup();
+    expect(at(2)).toBe(false);
+    vi.unstubAllGlobals();
   });
 
   it('should move one story with a drag, take the focus along, and open nothing', () => {
@@ -681,5 +790,31 @@ describe('GoldHistoryPage', () => {
     wide.mockReturnValue(500);
     fireEvent(window, new Event('resize'));
     expect(bar.dataset.fade).toBe('none');
+  });
+
+  it('should put the chosen period in the middle again once the font has come, unless the reader moved the bar', async () => {
+    let come = () => {};
+    const ready = new Promise<void>((resolve) => (come = resolve));
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready } });
+    let left = 100;
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      return this.matches('[aria-current="true"]') ? left : 0;
+    });
+    const scrolled = async (byHand?: number) => {
+      left = 100;
+      renderPage();
+      const bar = screen.getByRole('navigation', { name: en['gold-history.ui.periods'] });
+      expect(bar.scrollLeft).toBe(100);
+      if (byHand) bar.scrollLeft = byHand;
+      left = 130;
+      await act(async () => come());
+      const at = bar.scrollLeft;
+      cleanup();
+      return at;
+    };
+    expect([await scrolled(), await scrolled(40)]).toEqual([130, 40]);
+    Reflect.deleteProperty(document, 'fonts');
   });
 });

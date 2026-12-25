@@ -1435,11 +1435,16 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   on each side stand in one grid cell, moved by `transform`; the stage is `overflow: clip`, so nothing can scroll it. A
   neighbour keeps 4 px or more from the current picture at every width. A step first gives the new button the focus with
   `preventScroll` and then changes the story: the other way round the focused button leaves the page and the browser
-  scrolls. Neighbours are out of the Tab order and have no words; the ruler names all 22 stories. The large year stands
+  scrolls. Neighbours are out of the Tab order and show no words (each has a spoken name); the ruler names all 22 stories. The large year stands
   only where the year is exact (`approximate` in the data).
 - **Closing a story uses `useFocusTrap`'s `keepScroll`:** the button is taller than a phone's free height, and a plain
   `focus()` moved the page by 162 px. It showed only when the focus had really moved into the dialog, so a test that
   closes at once passes by luck.
+- **Two fingers and one:** `touch-action: pan-y` alone also forbids pinch zoom, so the stage says `pan-y pinch-zoom`, and
+  `[data-zoomed]` gives an enlarged page back to one finger. A synthesized pinch in a test ignores `touch-action`; two
+  dispatched touches at least 170 px apart do not.
+- **`scroll-margin-top` on an element with an id is the site's** (`.main-page-wrapper [id]`), whatever its own class says.
+  Ask the header where it ends instead of deriving it from a margin.
 - **Short period names are shown, the full ones are spoken** (`aria-label` "short: full"), and an open story ends with
   the full name. `usePeriodBar.ts` marks the side on which the period bar hides more.
 - **Colours are tokens** (`--gold-history-*`), not literals. The section's ground is the drawings' own background colour;
