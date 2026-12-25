@@ -56,7 +56,7 @@ const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 /**
  * Send one email, trying again while that can help (register 5.1184, gate EMAIL-RETRY-1). All tries carry one
- * random key: Resend answers a repeated key with the first result, so nobody gets the email twice.
+ * random key: Resend answers a repeated key with the first result instead of sending again.
  */
 export async function sendViaResend(
   payload: EmailPayload,

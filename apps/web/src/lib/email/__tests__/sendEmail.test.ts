@@ -117,6 +117,36 @@ describe('EMAIL-RETRY-1 · sendEmailAsync leaves the tries to the provider', () 
     expect(logEmailDelivery).toHaveBeenCalledTimes(5);
   });
 
+  it('should call the provider once per email when it throws every time', async () => {
+    vi.useFakeTimers();
+    send.mockRejectedValue(new Error('away'));
+    for (let i = 0; i < 5; i++) {
+      sendEmailAsync({ ...BASE, recordDelivery: true });
+      await vi.advanceTimersByTimeAsync(20_000);
+    }
+    expect(send).toHaveBeenCalledTimes(5);
+  });
+
+  it('should log why an email was lost, after how many tries', async () => {
+    const error = 'application_error (500): x';
+    send.mockResolvedValue({ success: false, error, tries: 4 });
+    sendEmailAsync({ ...BASE, recordDelivery: false });
+    await settle();
+    expect(Logger.error).toHaveBeenCalledWith(
+      '[Email] welcome email failed',
+      expect.objectContaining({ error, tries: 4 })
+    );
+  });
+
+  it("should keep the provider's id in the delivery row", async () => {
+    send.mockResolvedValue({ success: true, messageId: 'm1', tries: 2 });
+    sendEmailAsync({ ...BASE, recordDelivery: true });
+    await settle();
+    expect(logEmailDelivery).toHaveBeenCalledWith(
+      expect.objectContaining({ providerId: 'm1', status: 'sent' })
+    );
+  });
+
   it.each([
     [1, 0],
     [3, 1],

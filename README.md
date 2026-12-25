@@ -210,7 +210,7 @@ All pages available in `/en`, `/pt-BR`, `/es`, `/de`.
 - **GDPR consent-gated analytics:** GA4 + PostHog only after "Accept"
 - **PII encryption:** AES-256-GCM with HMAC blind indexing
 - **Distributed rate limiting:** Upstash Redis with in-memory fallback
-- **Email:** up to four tries with one key, so nobody gets an email twice
+- **Email:** up to four tries with one key, so Resend does not send it twice
 - **Database query timeouts:** 8s timeout prevents hung serverless functions
 - **11-calculator tool suite** (money-jobs entry point + 8 forward + asset-history retrospective + tools landing) with split engine (lesson non-hedged vs tools currency-hedged for non-USD locales); canonical effective-rate model `(1 + usdYield)(1 + localDep) − 1`
 - **Service-agnostic numeric data:** all rates, inflation, depreciation, fees flow through `marketDataService.getSync()` (provider-swap-ready for live API)

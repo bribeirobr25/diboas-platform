@@ -6,7 +6,7 @@
  */
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { SLOW_WORK_MS } from '@/lib/api/runAfterResponse';
 
 type Answer = (res: http.ServerResponse) => void;
@@ -23,9 +23,16 @@ const HTML_502: Answer = (res) => res.writeHead(502).end('<html>Bad gateway</htm
 
 let answers: Answer[] = [];
 let keys: (string | undefined)[] = [];
+let bodies: string[] = [];
 const server = http.createServer((req, res) => {
   keys.push(req.headers['idempotency-key'] as string | undefined);
-  req.resume().on('end', () => (answers.shift() ?? SENT)(res));
+  let body = '';
+  req
+    .on('data', (part) => (body += part))
+    .on('end', () => {
+      bodies.push(body);
+      (answers.shift() ?? SENT)(res);
+    });
 });
 
 const PAYLOAD = { to: 'ana@example.com', subject: 'Hello', html: '<p>Hello</p>' };
@@ -47,6 +54,7 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
   beforeEach(() => {
     answers = [];
     keys = [];
+    bodies = [];
   });
   afterAll(async () => {
     vi.unstubAllEnvs();
@@ -85,6 +93,7 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     [422, 'invalid_parameter'],
     [429, 'daily_quota_exceeded'],
     [429, 'monthly_quota_exceeded'],
+    [429, 'some_new_quota_exceeded'],
   ])('should ask once and say why when the answer is %i %s', async (status, name) => {
     answers = [refusal(status, name)];
     expect(await sendViaResend(PAYLOAD, FAST)).toEqual({
@@ -101,6 +110,25 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
     expect(result.success).toBe(false);
     expect(result.error).toMatch(/^application_error \(no status\)/);
     expect(keys).toHaveLength(4);
+  });
+
+  it('should hand on the whole email, the same on every try', async () => {
+    answers = [HTML_502, SENT];
+    const headers = { 'List-Unsubscribe': '<https://diboas.com/u>' };
+    const extra = { text: 'Hello', replyTo: 'us@example.com', tags: ['welcome'], headers };
+    await sendViaResend({ ...PAYLOAD, ...extra }, FAST);
+    expect(bodies).toHaveLength(2);
+    expect(bodies[1]).toBe(bodies[0]);
+    expect(JSON.parse(bodies[0])).toEqual({
+      from: expect.stringMatching(/^diBoaS <.+@.+>$/),
+      to: [PAYLOAD.to],
+      subject: PAYLOAD.subject,
+      html: PAYLOAD.html,
+      text: 'Hello',
+      reply_to: 'us@example.com',
+      tags: [{ name: 'welcome', value: 'true' }],
+      headers,
+    });
   });
 
   it('should use a new key when it sends the next email', async () => {
@@ -132,8 +160,9 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
 
   it('should keep trying for ten seconds when the failures come at once', async () => {
     const { tries } = await schedule(() => 0);
-    expect(tries).toHaveLength(4);
-    expect(tries[3].at).toBeGreaterThanOrEqual(10_000);
+    expect(tries.map(({ at }) => at)).toEqual([0, 1000, 4000, 10_000]);
+    // A shorter limit would give up on emails that Resend takes a moment to accept.
+    expect(tries.slice(0, 3).map(({ limit }) => limit)).toEqual([6000, 6000, 6000]);
     expect(tries[3].limit).toBeGreaterThanOrEqual(3000);
     // Silence on the last try must not carry the send past its end.
     expect(tries[3].at + tries[3].limit).toBeLessThan(SLOW_WORK_MS);
@@ -153,6 +182,7 @@ describe('EMAIL-RETRY-1 · sendViaResend', () => {
   it('should fail at once and ask nobody when the key is missing', async () => {
     vi.resetModules();
     vi.stubEnv('RESEND_API_KEY', '');
+    onTestFinished(() => void vi.stubEnv('RESEND_API_KEY', 'test-key'));
     const withoutKey = await load();
     const started = Date.now();
     const result = await withoutKey(PAYLOAD);
