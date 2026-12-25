@@ -88,6 +88,14 @@ const SAYS: Record<string, string[]> = {
     'Eine Aufteilung zum Lernen, keine Finanzberatung. Deine Zahlen, deine Entscheidung.',
   ],
 };
+/** The emergency fund is already full (founder 2026-12-25). */
+const FULL: Record<string, string> = {
+  en: 'Emergency Fund$0In this example, the emergency fund is already at its target, so nothing goes there.',
+  'pt-BR':
+    'Reserva de EmergênciaR$ 0Neste exemplo, a reserva de emergência já está na meta, então nada vai para ela.',
+  es: 'Fondo de emergencia0 €En este ejemplo, el fondo de emergencia ya está en su objetivo, así que no recibe nada.',
+  de: 'Notgroschen0 €In diesem Beispiel ist der Notgroschen schon am Ziel, deshalb geht nichts dorthin.',
+};
 const NOTHING_LEFT: Record<string, string> = {
   en: "This month, your money's job is holding you up.No guilt. Essentials come first; the split can wait for a lighter month.",
   'pt-BR':
@@ -216,6 +224,29 @@ describe.each(SUPPORTED_LOCALES)('the panel and the tool page in %s', (l) => {
     expect(figures(region)).toEqual(figures(page));
     // 7,000 less 2,700.50: seven thousand, never seven.
     expect(figures(region)[4].replace(/\D/g, '')).toMatch(/^4(299|300)$/);
+  });
+
+  it('should say that a full emergency fund gets nothing, and show no fund without a target', async () => {
+    const region = await openPanel('money-jobs', l);
+    const jobs = () =>
+      [...region.querySelectorAll('[class*="jobCard"]')].map((card) => plain(card.textContent));
+    const [income, essentials, savings] = amounts(region);
+    type(income, '2000');
+    type(essentials, '1000');
+    // The target is six months: 6,000. One short of it still gets a part.
+    type(savings, '5999');
+    expect(jobs()[2]).toMatch(/5[.,]?999/);
+    for (const full of ['6000', '9000']) {
+      type(savings, full);
+      expect(jobs()).toHaveLength(3);
+      expect(jobs()[2]).toBe(FULL[l]);
+    }
+    type(essentials, '0');
+    expect(jobs()).toHaveLength(2);
+    expect(region.textContent).not.toContain(FULL[l].slice(-30));
+    expect(region.querySelector('[role="status"]')!.textContent).not.toContain(
+      SAYS[l][2].split(':')[0]
+    );
   });
 
   it('should let the essentials follow the income until the reader sets them', async () => {

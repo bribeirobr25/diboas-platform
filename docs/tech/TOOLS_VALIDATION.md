@@ -629,12 +629,17 @@ Brazil's 5.9% inflation rate compounds the most over 30 years.
 
 ```
 depreciation = resolveHorizonMatchedDepreciation(currency, years)
-effectiveAPY = (1 + 0.10) × (1 + depreciation) − 1
-bankFV = amount × (1 + bankRate)^years
-diboasFV = amount × (1 + effectiveAPY)^years
+inDollars(v) = v ÷ (1 + depreciation)^years
+cash = inDollars(amount)
+bank = inDollars(amount × (1 + bankRate)^years)
+dollar = amount × 1.10^years
 ```
 
+Since 2026-12-25 (`5.1185`) all three are measured alike: the value in US dollars, written in the local currency at today's exchange rate. Before, bank and dollar were amounts in future local money. Default for pt-BR (R$50,000, 5 years, 6.21%): cash R$36,995, bank R$51,477, dollar R$80,526.
+
 ## 8.5 Test scenarios
+
+> The tables below are from before 2026-12-25 and show future local money; today's figures are measured as in §8.4.
 
 ### Default × 4 locales (5y horizon)
 

@@ -136,6 +136,7 @@
     "essentials": "Essential expenses in this example: rent, food and bills.",
     "working": "Estimated amount left after essential expenses; other obligations may still need to be covered.",
     "emergencyFund": "In this example, this part goes to an emergency fund first. Example target: {target}. Already there: {current}.",
+    "emergencyFundFull": "In this example, the emergency fund is already at its target, so nothing goes there.",
     "modelled": "Modelled amount",
     "maximum": "Maximum under these assumptions"
   }
