@@ -65,7 +65,6 @@
   "contextual": {
     "heading": "{count, plural, =2 {Dos} other {Tres}} ejemplos con el mismo importe inicial",
     "measure": "Cada importe es su valor en dólares, escrito en {currency} al tipo de cambio de hoy. Así se pueden comparar.",
-    "differs": "{count, plural, =2 {La herramienta completa no convierte así el ejemplo del dólar. Por eso, esa cifra es distinta allí.} other {La herramienta completa no convierte así los ejemplos del banco y del dólar. Por eso, esas cifras son distintas allí.}}",
     "cashNote": "{move, select, up {Valor en dólares si el dólar cuesta un {rate} más en {currency} cada año. El tipo de cambio puede ir en ambos sentidos.} down {Valor en dólares si el dólar cuesta un {rate} menos en {currency} cada año. El tipo de cambio puede ir en ambos sentidos.} other {Valor en dólares si el tipo de cambio no varía.}}",
     "bankLabel": "Referencia bancaria estimada",
     "bankNote": "tipo bancario local del {rate}",

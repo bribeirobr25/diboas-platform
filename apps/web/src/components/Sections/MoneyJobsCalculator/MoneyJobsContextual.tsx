@@ -26,6 +26,17 @@ export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) 
   const t = (key: string, values?: Record<string, string>) =>
     intl.formatMessage({ id: `tools-money-jobs.${key}` }, values);
   const fmt = (amount: number) => formatCurrency(amount, localeKey, { maximumFractionDigits: 0 });
+  const emergencyFundWords =
+    !split ||
+    split.emergencyFundTarget <= 0 ||
+    (isShort && Math.round(split.emergencyFundContribution) === 0)
+      ? null
+      : split.emergencyFundCurrent >= split.emergencyFundTarget
+        ? t('contextual.emergencyFundFull')
+        : t('contextual.emergencyFund', {
+            target: fmt(split.emergencyFundTarget),
+            current: fmt(split.emergencyFundCurrent),
+          });
 
   return (
     <div className={styles.calculator}>
@@ -56,7 +67,7 @@ export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) 
                   )}
                 </p>
                 {/* Savings change the reserve and not the headline: heard too. */}
-                {isShort && Math.round(split.emergencyFundContribution) === 0 ? null : (
+                {emergencyFundWords === null ? null : (
                   <p className="sr-only">
                     {`${t('jobs.emergencyFund.label')}: ${fmt(split.emergencyFundContribution)}`}
                   </p>
@@ -71,10 +82,7 @@ export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) 
               meaning={{
                 essentials: t('contextual.essentials'),
                 working: t('contextual.working'),
-                emergencyFund: t('contextual.emergencyFund', {
-                  target: fmt(split.emergencyFundTarget),
-                  current: fmt(split.emergencyFundCurrent),
-                }),
+                emergencyFund: emergencyFundWords,
               }}
               idealLabel={t('contextual.modelled')}
               maximumLabel={t('contextual.maximum')}

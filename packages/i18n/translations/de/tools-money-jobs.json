@@ -136,6 +136,7 @@
     "essentials": "Notwendige Ausgaben in diesem Beispiel: Miete, Essen und Rechnungen.",
     "working": "Geschätzter Rest nach den notwendigen Ausgaben; weitere Verpflichtungen können noch offen sein.",
     "emergencyFund": "In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.",
+    "emergencyFundFull": "In diesem Beispiel ist der Notgroschen schon am Ziel, deshalb geht nichts dorthin.",
     "modelled": "Modellbetrag",
     "maximum": "Höchstbetrag unter diesen Annahmen"
   }
