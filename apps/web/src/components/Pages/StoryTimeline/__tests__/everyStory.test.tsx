@@ -10,6 +10,7 @@ import type { ComponentType, PropsWithChildren } from 'react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
@@ -21,6 +22,7 @@ vi.mock('@/components/UI/LocaleLink', () => ({
   ),
 }));
 
+import { FinancialCrisesPage } from '../../FinancialCrises/FinancialCrisesPage';
 import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
 import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
 
@@ -31,6 +33,7 @@ const TIMELINES: {
   Page: ComponentType;
   panel?: PanelTool;
 }[] = [
+  { namespace: 'financial-crises', timeline: crisesTimeline, Page: FinancialCrisesPage },
   {
     namespace: 'gold-history',
     timeline: goldTimeline,

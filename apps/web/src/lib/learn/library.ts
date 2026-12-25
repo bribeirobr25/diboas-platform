@@ -39,6 +39,7 @@ const STORY_TOPICS = {
   'bitcoin-history': 'digital',
   'gold-history': 'buying',
   'payment-history': 'payments',
+  'financial-crises': 'debt',
   'monetary-reforms': 'buying',
   'franklin-compound-interest': 'debt',
   'growth-is-not-a-straight-line': 'saving',
@@ -66,7 +67,7 @@ export interface LibraryStory extends LibraryItem {
   timeline: boolean;
 }
 
-/** The three timelines first, then the articles. */
+/** The four timelines first, then the articles. */
 export const LIBRARY_STORIES: readonly LibraryStory[] = [
   {
     id: 'bitcoin-history' as const,
@@ -84,6 +85,12 @@ export const LIBRARY_STORIES: readonly LibraryStory[] = [
     id: 'payment-history' as const,
     href: ROUTES.LEARN_PAYMENT_HISTORY,
     texts: 'learn.paymentHistory',
+    timeline: true,
+  },
+  {
+    id: 'financial-crises' as const,
+    href: ROUTES.LEARN_FINANCIAL_CRISES,
+    texts: 'learn.financialCrises',
     timeline: true,
   },
   ...STORY_CARDS.map(({ id, href }) => ({

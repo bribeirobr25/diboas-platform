@@ -11,6 +11,7 @@ import type { ComponentType } from 'react';
 import { IntlProvider } from 'react-intl';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages } from '@diboas/i18n/server';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
@@ -21,12 +22,14 @@ vi.mock('@/components/UI/LocaleLink', () => ({
   ),
 }));
 
+import { FinancialCrisesPage } from '../../FinancialCrises/FinancialCrisesPage';
 import { GoldHistoryPage } from '../../GoldHistory/GoldHistoryPage';
 import { PaymentHistoryPage } from '../../PaymentHistory/PaymentHistoryPage';
 
 const TIMELINES = [
   { namespace: 'gold-history', timeline: goldTimeline, Page: GoldHistoryPage },
   { namespace: 'payment-history', timeline: paymentTimeline, Page: PaymentHistoryPage },
+  { namespace: 'financial-crises', timeline: crisesTimeline, Page: FinancialCrisesPage },
 ];
 it('should know every timeline there is', () => {
   const lib = path.resolve(__dirname, '../../../../lib');

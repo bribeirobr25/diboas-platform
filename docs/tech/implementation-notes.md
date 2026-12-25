@@ -1521,6 +1521,19 @@ Nine stories on the same `StoryTimeline`, drawings only, in the blue of the draw
 - **The square pattern in the Pix drawing has no corner markers,** so no camera reads it as a code.
 - **A featured story may show a drawing:** it carries the "not a historical image" label where a picture has its credit.
 
+### Financial crises (`/learn/financial-crises`, 2026-12-25, docs #422)
+
+Twelve stories on the same `StoryTimeline`, drawings only, in the plum of the drawings (`--financial-crises-*`).
+
+- **What a named bank did is told from the authority's own page.** The Swiss court's ruling of 2025 on the Credit Suisse
+  bonds is not final: check it before every change of that story. Researchers at the IMF count neither March 2023 nor
+  Credit Suisse as a systemic crisis, and the page says so.
+- **No shelter, no ranking, no forecast.** "Insurance", "guarantee" and "protected" stand only where a law or an authority
+  did it, each use listed by hand in `financialCrisesContent.test.ts`. Never add a calculator or a product here.
+- **Prices are told elsewhere:** Mexico and Ghana mention them as a consequence; hyperinflation and currency reforms have
+  their own stories, and the Argentine "corralito" is told in the reforms.
+- **Twelve stories fill the library's limit;** a thirteenth needs a filter on `/learn/stories` first (`library.test.ts`).
+
 ## Learn stories (`/learn/monetary-reforms`, `/learn/franklin-compound-interest` and the stories after it, 2026-12-24 — do not regress)
 
 One article page for every written Learn story: data in `apps/web/src/lib/stories/registry.ts` (blocks in order, named

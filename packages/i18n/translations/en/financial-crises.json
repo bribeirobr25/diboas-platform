@@ -1,0 +1,165 @@
+{
+  "page": {
+    "title": "When money stopped flowing",
+    "searchTitle": "Financial crises in history: twelve true stories",
+    "description": "From a London lender in 1866 to Credit Suisse in 2023: what happened, what it meant for ordinary people and what was done. With sources, no predictions.",
+    "intro": "Wages arrive on Friday, the shop pays its supplier, a bank lends for a home. We notice these links only when they break. Here are twelve times when they did, from London in 1866 to Switzerland in 2023: what happened, what it meant for ordinary people, and what the story does not tell us.",
+    "end": "Having savings, getting at them and being able to buy something with them are three different things. These twelve stories show how each of them can go wrong, and what was done about it. They are a selection, not a ranking, and they predict nothing."
+  },
+  "periods": {
+    "runs": "Runs on the bank, 1866 to 1933",
+    "debts": "Debts and currencies, 1982 to 1998",
+    "linked": "One pulls the other, 2008 to 2013",
+    "recent": "Recent cases, 2022 to 2023"
+  },
+  "periodsShort": {
+    "runs": "Bank runs",
+    "debts": "Debts",
+    "linked": "Linked",
+    "recent": "Recent"
+  },
+  "topics": {
+    "bank": "Banks and loans",
+    "debt": "Debts of states",
+    "currency": "Currencies"
+  },
+  "glossary": {
+    "run": "A bank run: many customers want their money at the same time. No bank keeps all of it in cash, because it has lent most of it out.",
+    "liquidity": "Short of cash or short of value? A bank can own enough and still not have the cash it needs today. Or what it owns can be worth less than what it owes. Those are two different problems, and from outside they are hard to tell apart.",
+    "systemic": "When researchers speak of a systemic banking crisis, they mean trouble across the banking system together with large measures by the state. One failed bank is usually not enough."
+  },
+  "stories": {
+    "london-1866": {
+      "title": "Overend Gurney: one lender falls, a city panics",
+      "lead": "When a large London lender stopped paying, people feared for all the others.",
+      "dateLabel": "May 1866",
+      "place": "London",
+      "whatHappened": "Overend Gurney was the largest of London's discount houses, firms that lent money for short periods. It had made many bad loans. In May 1866 it could no longer pay, and the Bank of England refused to help it. Panic spread through the financial district. But the Bank did lend to other firms that were still sound, and used up most of its own reserves to do so.",
+      "whyItMatters": "A trader needs a short loan to buy goods before selling them. If the lender runs dry, wages and bills can be late, even when the shop itself is doing well.",
+      "limits": "Lending to a firm that is sound but short of cash is not the same as covering the losses of one that is bankrupt. How far a central bank should go was argued about then. The episode did not set a rule that everyone is rescued.",
+      "imageAlt": "Drawing: a bank building with a long line of people in front of it",
+      "keywords": "Bank of England, Black Friday, lender of last resort, bank run, England, United Kingdom, UK, Great Britain, crash, financial crisis"
+    },
+    "australia-1893": {
+      "title": "Australia: thirteen banks stop paying",
+      "lead": "A boom in land and houses ended at the bank counter.",
+      "dateLabel": "April and May 1893",
+      "place": "Australia",
+      "whatHappened": "In the 1880s, loans fed a boom in land and buildings. Then prices collapsed. On 5 April 1893 the Commercial Bank of Australia stopped paying out, and others followed: of the 23 banks that issued banknotes, 13 suspended payments. They reopened within months after a reorganisation, in which many deposits were frozen for years. In New South Wales, people could receive government notes for half the balance of a frozen current account.",
+      "whyItMatters": "One person's land loses value. Another cannot get at the money put aside for the winter. The second may have as much as before and still be unable to pay the baker.",
+      "limits": "Frozen did not mean lost, but it did cost people. Part of the deposits was turned into long-term paper or shares of the bank. The frozen deposits were repaid in the end, in some cases only in 1918. Many smaller lenders closed for good. Whoever could not wait sold the claim for less. And the banks were not the whole story: the economy shrank by 17% over 1892 and 1893 together.",
+      "imageAlt": "Drawing: a closed bank counter with a calendar beside it",
+      "keywords": "Commercial Bank of Australia, New South Wales, Victoria, Melbourne, property boom, frozen deposits, bank run, crash, financial crisis"
+    },
+    "depression": {
+      "title": "The Great Depression: everyone at the counter at once",
+      "lead": "Bank runs came in waves, until every bank in the country was closed.",
+      "dateLabel": "1929 to 1933",
+      "place": "United States",
+      "whatHappened": "After the stock market crash of 1929, bank runs came in waves: regional ones in 1930 and early 1931, then across the whole country. The banks had lent out most of the money and could not get it back quickly. In March 1933 all banks were closed for a national “bank holiday”. Those found to be sound could reopen. About 4,000 never did, and many people lost savings. A law of the same year created a federal insurance for deposits, the FDIC, which began in January 1934.",
+      "whyItMatters": "A family could lose its wages and the way to its savings in the same month. Prices fell too, but a debt of 100 stayed 100, and with less income it weighed more.",
+      "limits": "The Depression had several causes, and it did not end in 1933. Other countries had their own course. Deposit insurance, where it exists, has limits, and they differ from country to country.",
+      "imageAlt": "Drawing: a row of bank doors, all closed",
+      "keywords": "1929 crash, Wall Street, Roosevelt, bank holiday, FDIC, deposit insurance, bank run, USA, financial crisis"
+    },
+    "latin-america": {
+      "title": "Latin America: the decade of foreign debt",
+      "lead": "States that had borrowed abroad could no longer pay as agreed.",
+      "dateLabel": "August 1982",
+      "place": "Mexico and Latin America",
+      "whatHappened": "In the 1970s many Latin American countries borrowed heavily from banks abroad. Then interest rates rose around the world and growth slowed. In August 1982 Mexico told its lenders that it could no longer pay as agreed. Other countries soon followed. Payments were postponed again and again. From 1989 the Brady plan cut part of the debts for good.",
+      "whyItMatters": "When a state has to use scarce foreign money for old loans, less is left for everything else. Many people lost their jobs, and income per person fell sharply. In Latin America the 1980s are often called the lost decade.",
+      "limits": "Sixteen Latin American countries had to renegotiate their debts, and each had its own hardship. What a state owes abroad and what happens to people's savings at home are two questions, and the answers differed from country to country.",
+      "imageAlt": "Drawing: a government building and a bank, joined by a long roll of paper",
+      "keywords": "Mexico, Brazil, Argentina, Brady plan, lost decade, foreign debt, IMF, default, financial crisis"
+    },
+    "mexico-1994": {
+      "title": "Mexico: the peso is left to float",
+      "lead": "A currency fell, and the banks felt it next.",
+      "dateLabel": "22 December 1994",
+      "place": "Mexico",
+      "whatHappened": "Mexico had tied the peso to the dollar within set limits. In 1994 it bought far more abroad than it sold there, and foreign investors withdrew their money. The central bank's reserves melted away. On 22 December 1994 the authorities stopped defending the rate, and the peso fell. Interest rates shot up, many borrowers could not keep paying, and that hit the banks. At the end of January 1995 an international rescue loan was announced.",
+      "whyItMatters": "A family that is paid in pesos and has never borrowed a dollar feels it too. At the end of 1995 prices were 52% higher than a year before, and unemployment doubled to 7.4% that year.",
+      "limits": "An exchange rate is not the price of a shopping basket. The peso lost almost half of its value against the dollar; that does not tell us how much each family's bills rose. The economy was back at its old size in 1997, but households were slower to recover: in 1996 their average income still bought 31% less than in 1994. Higher interest rates in the United States and political unrest at home had also played a part in the crisis.",
+      "imageAlt": "Drawing: a coin rolling down a slope towards a bank",
+      "keywords": "tequila crisis, peso, devaluation, exchange rate, IMF, inflation, financial crisis"
+    },
+    "asia-1997": {
+      "title": "Asia: a shock that crossed borders",
+      "lead": "Debts in dollars grew overnight when the local money fell.",
+      "dateLabel": "2 July 1997",
+      "place": "Thailand and its neighbours",
+      "whatHappened": "Companies and banks in several Asian countries had borrowed foreign money for short periods, while their customers paid in local money. On 2 July 1997 Thailand gave up the fixed rate between the baht and the dollar. The baht fell, and the same debt suddenly cost far more. Lenders grew nervous, and the trouble spread to Indonesia, South Korea and others. International loans and the reorganisation of weak banks followed.",
+      "whyItMatters": "A workshop has a loan in dollars and sells in baht. Nothing has changed in the workshop, and yet it owes much more. If it closes, people lose their jobs. The IMF later wrote of a sharp drop in living standards, especially among the poor.",
+      "limits": "The countries were not hit alike, and no single cause explains them all. Debts in foreign money, weak banks and lost trust worked together.",
+      "imageAlt": "Drawing: several islands joined by a line that breaks",
+      "keywords": "Thailand, baht, Indonesia, rupiah, South Korea, won, Malaysia, IMF, contagion, exchange rate, tiger economies, Asian financial crisis"
+    },
+    "japan-1997": {
+      "title": "Japan: bad loans that would not go away",
+      "lead": "For years the problem was put off. Then four firms failed in one month.",
+      "dateLabel": "November 1997",
+      "place": "Japan",
+      "whatHappened": "In the 1980s the prices of land and shares in Japan rose very high. When they fell, banks were left with loans that were not repaid. For years this was put off. In November 1997 four financial firms failed within one month, and more followed in 1998. Banks suddenly lent far less. Only then was the way open to use public money for the banks on a large scale. A deputy governor of the central bank later said that the crisis seemed to fade only after May 2003.",
+      "whyItMatters": "Even a healthy bakery needs a loan now and then, for a new oven or a bigger shop. When banks stop lending, it waits, and so does the person it would have hired.",
+      "limits": "This was not the Thai currency crisis again: Japan's crisis grew at home, over years. And Japan's long weak period had other causes as well.",
+      "imageAlt": "Drawing: a tower of papers leaning over a bank",
+      "keywords": "Yamaichi, Sanyo Securities, bubble, lost decades, deflation, bad loans, Bank of Japan, credit crunch, financial crisis"
+    },
+    "global-2008": {
+      "title": "Lehman Brothers: a home loan travels around the world",
+      "lead": "Losses on US mortgages reached banks and jobs far away.",
+      "dateLabel": "September 2008",
+      "place": "United States and the world",
+      "whatHappened": "In the United States many home loans had gone to people who could hardly pay them back. The loans were bundled and sold on to investors around the world. When house prices fell, the losses spread. On 15 September 2008 the investment bank Lehman Brothers filed for bankruptcy, and a year of turmoil became a global crisis. Central banks and governments stepped in with emergency loans, guarantees and capital. Later came stricter international rules for banks, known as Basel III.",
+      "whyItMatters": "A family could lose its home. It could also lose a job in a company that had nothing to do with home loans. And a house that is worth less does not make the loan smaller. In the United States unemployment reached 10% in October 2009.",
+      "limits": "Housing was where it began, not the only cause. Not every bank failed, not every house lost value, and not every country was hit alike.",
+      "imageAlt": "Drawing: a house on a string of parcels that leads to a bank and a shop",
+      "keywords": "Lehman Brothers, subprime, mortgage, Great Recession, 2008 financial crisis, Basel III, housing crisis, bail-out, crash"
+    },
+    "euro-area": {
+      "title": "Euro area: when states and banks pull each other down",
+      "lead": "One currency did not mean the same conditions for everyone.",
+      "dateLabel": "2010 to 2013",
+      "place": "Greece, Ireland, Portugal, Cyprus",
+      "whatHappened": "Some euro countries had to pay more and more to borrow. Banks and states were closely tied to each other, so each could pull the other down. Between 2010 and 2012 Greece, Ireland, Portugal and Cyprus asked for help. They received loans, mostly from the other euro countries and the IMF, and had to change a great deal in return. In Cyprus, customers of two large banks lost a large part of their deposits above 100,000 euros in 2013. Deposits up to that amount were protected. But all banks stayed closed for almost two weeks, and at first people could take out no more than 300 euros a day per bank.",
+      "whyItMatters": "For people this could mean lower pay or a lost job. A country with its own currency can let it fall to sell more abroad. A euro country cannot.",
+      "limits": "The hardship began before the loans and went on during the years after them. Each of the four countries had its own story. The euro stayed.",
+      "imageAlt": "Drawing: a government building and a bank tied together by a rope",
+      "keywords": "Greece, Ireland, Portugal, Cyprus, Spain, sovereign debt, troika, ESM, austerity, euro crisis, IMF, financial crisis"
+    },
+    "ghana": {
+      "title": "Ghana: debt, money and food prices at once",
+      "lead": "Public debts, a falling currency and dearer food came together.",
+      "dateLabel": "December 2022",
+      "place": "Ghana",
+      "whatHappened": "Ghana already had high debts when the pandemic came. Investors abroad stopped lending, and food and energy became dearer around the world. The state borrowed from its central bank, the currency, the cedi, lost value, and prices rose faster and faster. In December 2022 inflation reached 54%, the highest in 20 years, and the state began to renegotiate its debts. It started with an exchange of bonds at home and then stopped paying a large part of its debts abroad. In May 2023 the IMF approved a programme of loans.",
+      "whyItMatters": "With inflation at 54%, a basket that cost 100 a year before costs 154. The World Bank reports that the minimum wage rose by 10% in 2022.",
+      "limits": "An exchange of state bonds is not a freeze of bank accounts, but it did cost those who held the bonds, among them the country's banks. And when inflation was down to 23% in December 2023, prices were not falling: they still rose, only more slowly.",
+      "imageAlt": "Drawing: a market stall with a price tag that is being rewritten",
+      "keywords": "cedi, Accra, Africa, inflation, food prices, domestic debt exchange, IMF, default, financial crisis"
+    },
+    "svb": {
+      "title": "Silicon Valley Bank: gone in two days",
+      "lead": "Customers withdrew their money faster than the bank could find cash.",
+      "dateLabel": "10 March 2023",
+      "place": "United States",
+      "whatHappened": "Many customers of Silicon Valley Bank were technology companies, and most of their money was above the limit of the US deposit insurance. The bank had put a lot of it into long-term bonds, which lose value when interest rates rise. On 8 March 2023 it announced a loss of 1.8 billion dollars. Customers rushed to withdraw, and on 10 March the bank was closed. On 12 March Signature Bank in New York was closed too. The same day the US authorities decided that all depositors of both banks could have all of their money from 13 March.",
+      "whyItMatters": "A company keeps next week's wages in the bank. Its business is fine, and still it cannot pay anyone while the account is out of reach.",
+      "limits": "This was an exception for two banks, not a promise for others. Shareholders and some lenders to the banks were not protected. Researchers at the IMF do not count March 2023 as a systemic banking crisis.",
+      "imageAlt": "Drawing: a phone and a bank whose safe is empty",
+      "keywords": "SVB, Signature Bank, California, start-ups, uninsured deposits, FDIC, bank run, bank failure, interest rates, financial crisis"
+    },
+    "credit-suisse": {
+      "title": "Credit Suisse: when trust runs out",
+      "lead": "A bank can still be solvent and run out of cash.",
+      "dateLabel": "19 March 2023",
+      "place": "Switzerland",
+      "whatHappened": "Credit Suisse, one of the two big Swiss banks, had years of scandals and management mistakes behind it. Customers were withdrawing a great deal of money, and the trouble at US banks in March 2023 made it worse. The supervisor saw a risk that the bank would run out of cash, even if it was still solvent. On 19 March the takeover by its rival UBS was approved. The central bank provided more cash, backed by a guarantee of the state.",
+      "whyItMatters": "For a family with an account there, the card had to work on Monday. That was the aim. Shareholders received one UBS share for about 22 of their own.",
+      "limits": "Not everyone was spared: certain bonds of the bank worth about 16 billion francs were written down to zero. In 2025 a Swiss court found that this had no legal basis. The supervisor appealed, and the ruling is not final. Whether the write-down will be reversed is still open. Researchers at the IMF do not count this case as a systemic banking crisis.",
+      "imageAlt": "Drawing: two bank buildings, one leaning on the other",
+      "keywords": "UBS, FINMA, Zurich, AT1 bonds, takeover, Swiss National Bank, bank run, financial crisis"
+    }
+  }
+}

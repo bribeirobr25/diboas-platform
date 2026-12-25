@@ -49,6 +49,14 @@
       "screenCapture": "./pa11y-screenshots/learn-payment-history-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/financial-crises",
+      "screenCapture": "./pa11y-screenshots/learn-financial-crises.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/financial-crises",
+      "screenCapture": "./pa11y-screenshots/learn-financial-crises-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/learn/monetary-reforms",
       "screenCapture": "./pa11y-screenshots/learn-monetary-reforms.png"
     },

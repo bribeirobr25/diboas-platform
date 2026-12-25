@@ -8,6 +8,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import * as crises from '@/lib/financial-crises/__tests__/approved';
+import { crisesTimeline } from '@/lib/financial-crises/data';
 import * as gold from '@/lib/gold-history/__tests__/approved';
 import { goldTimeline } from '@/lib/gold-history/data';
 import * as payment from '@/lib/payment-history/__tests__/approved';
@@ -18,13 +20,18 @@ import { ADVICE } from './textRules';
 const TIMELINES = [
   { namespace: 'gold-history', timeline: goldTimeline, ...gold },
   { namespace: 'payment-history', timeline: paymentTimeline, ...payment },
+  { namespace: 'financial-crises', timeline: crisesTimeline, ...crises },
 ];
 const OTHERS = SUPPORTED_LOCALES.filter((l) => l !== 'en');
 const hash = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
-/** "1,000" and "1.000" are one number, and so are "2.5" and "2,5". */
+/** "1,000" and "1.000" are one number, and so are "2.5" and "2,5"; Spanish counts 1.8 billion as "1.800 millones". */
 const numbers = (text: string) =>
-  (text.match(/\d+(?:[.,]\d+)*/g) ?? [])
+  (
+    text
+      .replace(/(\d+)\.(\d{3})(?= millones)/g, (n) => String(Number(n)))
+      .match(/\d+(?:[.,]\d+)*/g) ?? []
+  )
     .map((n) => n.replace(/[.,](?=\d{3}(?!\d))/g, '').replace(',', '.'))
     .sort();
 /** Texts where one language writes a century in digits and another in Roman numerals or words. */

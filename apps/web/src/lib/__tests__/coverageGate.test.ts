@@ -127,6 +127,7 @@ const FLOOR_BASELINE: Record<string, Record<string, Floor | number>> = {
     // The story timelines: the data of each, and the readers and metadata they share, measured 2026-12-25.
     'src/lib/gold-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
     'src/lib/payment-history/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
+    'src/lib/financial-crises/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
     'src/lib/timelines/**': { lines: 100, branches: 100, functions: 100, statements: 100 },
     // Learn stories: registry, text marks, citations and metadata, measured 2026-12-24.
     'src/lib/stories/**': { lines: 100, branches: 100, functions: 100, statements: 100 },

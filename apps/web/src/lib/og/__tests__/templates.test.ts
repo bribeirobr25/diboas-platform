@@ -205,6 +205,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Cómo el dinero empezó a llegar en segundos',
     'Wie Geld lernte, in Sekunden anzukommen',
   ],
+  'learn-financial-crises': [
+    'When money stopped flowing',
+    'Quando o dinheiro parou de circular',
+    'Cuando el dinero dejó de circular',
+    'Als das Geld nicht mehr floss',
+  ],
   'learn-monetary-reforms': [
     'When countries change their money',
     'Quando os países mudam o dinheiro',

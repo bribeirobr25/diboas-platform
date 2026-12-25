@@ -292,6 +292,13 @@
   --gold-history-line: #668a7c; /* control borders and the chronology, on the ground (3:1) */
   --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
 
+  /* Financial crises (/learn/financial-crises, docs #422): the same stage in the plum of its own drawings. */
+  --financial-crises-panel: #533b58;
+  --financial-crises-ground: #35243b;
+  --financial-crises-line: #a58bad; /* control borders and the chronology, on the ground (3:1) */
+  --financial-crises-accent: #e6cfec; /* pale lilac, readable at text size on panel and ground */
+  --financial-crises-mark: #e8a184; /* the apricot of the drawings: the current mark on the chronology */
+
   /* Payment history (/learn/payment-history, docs #421): the same stage in the blue of its own drawings. */
   --payment-history-panel: #1f4256;
   --payment-history-ground: #14293a;

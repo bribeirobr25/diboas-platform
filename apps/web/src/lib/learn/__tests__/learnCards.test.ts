@@ -1,5 +1,5 @@
 /**
- * The cards of the three timelines repeat their pages' own title and description in every language. They are copied into
+ * The cards of the timelines repeat their pages' own title and description in every language. They are copied into
  * `learn`, so this fails the moment a sync of Bitcoin's texts changes one side. (The articles' cards:
  * storyRegistration.test.ts.) And the footer's Learn entry has the header menu's name and leads to the start page.
  */
@@ -22,6 +22,7 @@ describe.each(SUPPORTED_LOCALES)('Learn texts in %s', (l) => {
     ['bitcoinHistory', 'btc-history-ui'],
     ['goldHistory', 'gold-history'],
     ['paymentHistory', 'payment-history'],
+    ['financialCrises', 'financial-crises'],
   ])('should repeat the page title and description on the card of %s', (card, ns) => {
     const { title, body, kicker } = read(l, 'learn')[card];
     const { page } = read(l, ns);
