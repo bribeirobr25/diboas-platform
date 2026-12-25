@@ -62,14 +62,13 @@
       "Use any invented amount if you prefer. Choose how often and how long. The chart compares an estimated bank reference for the selected language's currency with three illustrative rates; it does not know your own account.",
       "The calculation assumes constant annual rates and monthly-equivalent contributions. It does not show real market swings or predict the future."
     ],
-    "calculatorTagline": "Compare the assumptions.",
-    "afterCalculator": "What changes when only the amount or time changes?",
-    "toolDeepLink": "Want to explore this calculator on its own? <link>Open the compound interest tool</link>",
+    "toolTagline": "Compare the assumptions.",
+    "afterTool": "What changes when only the amount or time changes?",
     "wrap": [
       "You don't need a particular app to understand how compounding works. A goal gives the number a meaning; that is our next conversation."
     ],
     "cta": {
-      "primary": "Back to the calculator",
+      "primary": "Back to the example",
       "next": "Next: {title}",
       "secondary": "More conversations are on the way",
       "prev": "Previous: {title}",
@@ -79,7 +78,6 @@
   "calculator": {
     "amountLabel": "Amount",
     "oneTimeAmountLabel": "Initial deposit",
-    "amountAriaLabel": "Amount per period",
     "cadenceLabel": "How often",
     "cadenceOptions": {
       "oneTime": "One time",
@@ -91,7 +89,7 @@
       "yearly": "Once a year"
     },
     "yearsLabel": "Years",
-    "yearsTooltip": "One time = single deposit at the start. Daily uses 365 days; weekly 52; monthly 12; quarterly 4; semi-annual 2; yearly 1.",
+    "yearsTooltip": "One time = single deposit at the start. Daily uses 365 days; weekly 52; monthly 12; every 3 months 4; every 6 months 2; once a year 1.",
     "outputBank": "Your bank",
     "outputConservative": "Conservative ({scenarioConservative})",
     "outputHistorical": "Historical ({scenarioHistorical})",
@@ -102,7 +100,6 @@
     "tableHeaderScenario": "Scenario",
     "tableHeaderRate": "Annual rate",
     "tableHeaderTotal": "After {years, plural, one {# year} other {# years}}",
-    "loadingState": "Calculating…",
     "calibrationNote": "The three examples use constant annual rates: {scenarioConservative}, {scenarioHistorical} and {scenarioOptimistic}. They do not represent guarantees, actual past paths or the chance of a result. The bank reference is a locale-based estimate, not the rate of your own account. The lesson model excludes inflation, exchange-rate changes, costs and taxes."
   },
   "quiz": {

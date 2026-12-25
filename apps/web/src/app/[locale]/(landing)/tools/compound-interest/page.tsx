@@ -7,8 +7,9 @@ import { ToolPage } from '@/components/Sections/ToolPage';
 import { CompoundInterestCalculator } from '@/components/Sections/CompoundInterestCalculator';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
-import { COMPOUND_TOOL_DEFAULTS, buildToolStructuredData } from '@/lib/tools';
+import { buildToolStructuredData } from '@/lib/tools';
 import { toolMetadata } from '@/lib/tools/metadata';
+import { compoundToolSettings } from '@/lib/tools/panels';
 import type { LocalePageProps } from '@/types/page';
 
 export const dynamic = 'force-dynamic';
@@ -28,7 +29,6 @@ export default async function CompoundInterestToolPage({ params }: LocalePagePro
     'learn-compound-interest',
     'landing-b2c',
   ]);
-  const defaults = COMPOUND_TOOL_DEFAULTS['compound-interest'];
 
   const structuredData = buildToolStructuredData({
     toolKey: 'compound-interest',
@@ -43,16 +43,7 @@ export default async function CompoundInterestToolPage({ params }: LocalePagePro
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
       <ToolPage toolKey="compound-interest" pageMessages={pageMessages}>
-        <CompoundInterestCalculator
-          engine="tool"
-          recurringSliderMax={defaults.recurringSliderMax[locale]}
-          initialInput={{
-            amount: defaults.amount[locale],
-            cadence: defaults.cadence,
-            years: defaults.years,
-            locale,
-          }}
-        />
+        <CompoundInterestCalculator {...compoundToolSettings('compound-interest', locale)} />
       </ToolPage>
       <MinimalFooter
         taglineKey="landing-b2c.footer.tagline"

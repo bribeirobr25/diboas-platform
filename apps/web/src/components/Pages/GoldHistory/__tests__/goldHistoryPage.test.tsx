@@ -7,10 +7,13 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { IntlProvider } from 'react-intl';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { analyticsService } from '@/lib/analytics';
 import { goldEvents, goldTimeline } from '@/lib/gold-history/data';
+import { loadPanelMessages } from '@/lib/tools/panelMessages';
 
+vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
 vi.mock('@/components/UI/LocaleLink', () => ({
   LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
     <a href={href}>{children}</a>
@@ -45,7 +48,7 @@ const renderPage = (locale = 'en') =>
   render(
     <IntlProvider
       locale={locale}
-      messages={messages(locale)}
+      messages={{ ...messages(locale), ...panelTexts[locale] }}
       onError={(err) => {
         throw err;
       }}
@@ -57,6 +60,12 @@ const read = () => document.querySelector<HTMLElement>('.cinema-object.is-curren
 const stage = () => [...document.querySelectorAll<HTMLElement>('#timeline-stage .cinema-object')];
 const title = (id: string) => en[`gold-history.stories.${id}.title`];
 
+/** The calculator of 1944 and 1971 brings its own words. */
+const panelTexts: Record<string, Record<string, string>> = {};
+beforeAll(async () => {
+  for (const l of SUPPORTED_LOCALES)
+    panelTexts[l] = await loadPanelMessages(l, 'currency-depreciation');
+});
 beforeEach(() => {
   open();
   // happy-dom loads nothing and calls every picture complete with no width, which is what a broken one looks like.
@@ -216,7 +225,10 @@ describe('GoldHistoryPage', () => {
       open(`#story-${e.id}`);
       renderPage();
       const slug = tools[e.tool as keyof typeof tools];
-      const links = [...(await screen.findByRole('dialog')).querySelectorAll('a')];
+      const dialog = await screen.findByRole('dialog');
+      if (e.tool === 'currency')
+        fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
+      const links = [...dialog.querySelectorAll('a')];
       expect(links.map((a) => a.getAttribute('href'))).toContain(`/tools/${slug}`);
       expect(
         existsSync(
@@ -225,6 +237,43 @@ describe('GoldHistoryPage', () => {
       ).toBe(true);
       cleanup();
     }
+  });
+
+  it('should name the year of its own story beside the calculator, and count nobody who opens it', async () => {
+    const withCalculator = goldEvents.filter((e) => e.tool === 'currency');
+    expect(withCalculator.map((e) => e.id)).toEqual(['bretton-woods', 'gold-window-1971']);
+    for (const [i, year] of ['1944', '1971'].entries()) {
+      open(`#story-${withCalculator[i].id}`);
+      renderPage();
+      const dialog = await screen.findByRole('dialog');
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Try: Currency Depreciation' }));
+      const region = within(dialog).getByRole('region', { name: 'Try: Currency Depreciation' });
+      expect(region.textContent).toContain(
+        `This tool uses recent data. It does not calculate ${year}.`
+      );
+      cleanup();
+    }
+    expect(analyticsService.track).not.toHaveBeenCalled();
+  });
+
+  it('should close the calculator with its story', async () => {
+    open('#story-bretton-woods');
+    renderPage();
+    const dialog = await screen.findByRole('dialog');
+    const tryIt = () =>
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'Try: Currency Depreciation',
+      });
+    fireEvent.click(tryIt());
+    expect(tryIt().getAttribute('aria-expanded')).toBe('true');
+    // From one story with a calculator straight to the other.
+    fireEvent.click(
+      within(dialog)
+        .getAllByRole('button')
+        .find((b) => b.textContent?.includes(title('gold-window-1971')))!
+    );
+    await screen.findByRole('dialog', { name: title('gold-window-1971') });
+    expect(tryIt().getAttribute('aria-expanded')).toBe('false');
   });
 
   it('should filter the archive by period and label its drawings', () => {

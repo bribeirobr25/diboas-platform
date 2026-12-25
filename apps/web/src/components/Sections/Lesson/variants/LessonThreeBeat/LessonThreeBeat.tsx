@@ -23,27 +23,14 @@ import { LessonSources } from './LessonSources';
 import { DisclaimerNote } from '@/components/UI/DisclaimerNote';
 import { CTAButtonLink } from '@/components/UI/CTAButtonLink';
 import { LocaleLink } from '@/components/UI/LocaleLink';
-import {
-  CalculatorVignettes,
-  CompoundInterestCalculator,
-} from '@/components/Sections/CompoundInterestCalculator';
+// From its own file: the barrel would bring the whole calculator, which loads only when its panel opens.
+import { CalculatorVignettes } from '@/components/Sections/CompoundInterestCalculator/variants/CalculatorDefault/CalculatorVignettes';
+import { ToolPanel } from '@/components/Sections/ToolPanel';
 import { TalkQuizFactory } from '@/components/Sections/TalkQuiz';
 import { LucideIcon, ArrowLeft, ArrowRight } from '@/components/UI/LucideIcon';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
+import { PANELS } from '@/lib/tools/panels';
 import styles from './LessonThreeBeat.module.css';
-
-// Calculator import note (2026-06-01): formerly wrapped in
-// `dynamic(() => import(...), { ssr: false })` to defer Beat 3's interactive
-// chunk. The wrap caused the calculator to render as an empty `<template>`
-// placeholder on both dev and production — verified via `curl` on
-// https://diboas.com/en/learn/compound-interest where the calculator labels
-// were missing from the HTML and the dynamic chunk failed to swap the
-// placeholder. Per `CLAUDE.md` "Lazy-loaded calculator pattern" + Next.js 16
-// guidance, direct import from a `'use client'` component is the correct
-// pattern — Next.js App Router code-splits client components automatically
-// at the route level. The named export `CompoundInterestCalculator` is the
-// canonical entry point (the file also re-exports as `default` for legacy
-// consumers; knip's duplicate-export flag is expected per CLAUDE.md).
 
 interface LessonThreeBeatProps {
   /** The registry entry: namespace, blocks, spine, video, read time. */
@@ -60,7 +47,7 @@ const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
  * registry entry: copy is read from `lesson.namespace` with until-exhausted
  * arrays (the JSON is the single source of truth for paragraph counts), and
  * `lesson.blocks` decides whether Beat 2 shows the vignette cluster and
- * whether Beat 3 embeds the calculator (Talk 1) or links out to a tool.
+ * which calculator Beat 3 opens in place (docs #415).
  */
 export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeBeatProps) {
   const intl = useTranslation();
@@ -154,11 +141,9 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const prevTalk = getPrevLiveLesson(lesson);
 
   // B-4a: the lesson -> tool funnel edge.
-  const toolHref =
-    lesson.blocks.beat3Tool.kind === 'toolCard'
-      ? lesson.blocks.beat3Tool.href
-      : '/tools/compound-interest';
-  const handleToolDeepLink = () => {
+  const { beat3Tool } = lesson.blocks;
+  const toolHref = PANELS[beat3Tool].href;
+  const trackTool = (inline?: true) => {
     if (!enableAnalytics) return;
     analyticsService.track({
       name: LESSON_EVENTS.TOOL_DEEPLINK_CLICKED,
@@ -166,9 +151,18 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
         lessonId,
         locale,
         tool: toolHref.replace('/tools/', ''),
+        ...(inline ? { inline } : {}),
         timestamp: Date.now(),
       },
     });
+  };
+  const handleToolDeepLink = () => trackTool();
+  // Counted once, however often the reader opens and closes the panel.
+  const panelOpenedRef = useRef(false);
+  const handlePanelOpen = () => {
+    if (panelOpenedRef.current) return;
+    panelOpenedRef.current = true;
+    trackTool(true);
   };
 
   // B-4b: LESSON_COMPLETED fires when the end-of-content CTA group becomes
@@ -208,7 +202,6 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const beatLabels = [t('beat1.title'), t('beat2.title'), t('beat3.title')];
 
   const showVignettes = lesson.blocks.beat2Media === 'calculatorVignettes';
-  const embedsCalculator = lesson.blocks.beat3Tool.kind === 'embeddedCalculator';
 
   const { example, ownClosingTitle } = lesson.blocks;
   const exampleAt = (beat: LessonExample['beat'], list: LessonExample['list']) =>
@@ -310,61 +303,11 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               {intl.formatMessage({ id: 'learn.redesign.reading.disclosure' })}
             </p>
 
-            {embedsCalculator ? (
-              <>
-                <CompoundInterestCalculator variant="default" enableAnalytics={enableAnalytics} />
-                <p className={styles.brandCallback}>{t('beat3.calculatorTagline')}</p>
-                <p className={styles.afterCalculator}>{t('beat3.afterCalculator')}</p>
-                <p className={styles.toolDeepLink}>
-                  {intl.formatMessage(
-                    { id: `${ns}.beat3.toolDeepLink` },
-                    {
-                      // react-intl rich-text chunks callback. The callback's
-                      // return element needs an explicit `key` because
-                      // react-intl appends the result to a children array
-                      // without auto-keying (v6.4.7 behavior — confirmed
-                      // warning gone with this key).
-                      link: (chunks: React.ReactNode) => (
-                        <LocaleLink
-                          key="tool-deep-link"
-                          href={toolHref}
-                          prefetch={false}
-                          onClick={handleToolDeepLink}
-                        >
-                          {chunks}
-                        </LocaleLink>
-                      ),
-                    }
-                  )}
-                </p>
-              </>
-            ) : (
-              /* Phase 4 (RV-9): the toolCard talks' tool moment. The approved
-               * copy defines toolDeepLink (the card), toolTagline (the brand
-               * callback), and afterTool; the card is the C5 payoff so it
-               * gets the prominent treatment. Same TOOL_DEEPLINK wire name. */
-              <>
-                <LocaleLink
-                  className={styles.toolCard}
-                  href={toolHref}
-                  prefetch={false}
-                  onClick={handleToolDeepLink}
-                >
-                  {intl.formatMessage(
-                    { id: `${ns}.beat3.toolDeepLink` },
-                    {
-                      link: (chunks: React.ReactNode) => (
-                        <span key="tool-card-cta" className={styles.toolCardCta}>
-                          {chunks} <LucideIcon icon={ArrowRight} size="xs" />
-                        </span>
-                      ),
-                    }
-                  )}
-                </LocaleLink>
-                <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
-                <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
-              </>
-            )}
+            {/* The tool moment: the panel opens in place (docs #415). Below it the brand callback and a question, the
+             * same in every talk. */}
+            <ToolPanel tool={beat3Tool} onOpen={handlePanelOpen} onLeave={handleToolDeepLink} />
+            <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
+            <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
 
             <LessonParagraphs paragraphs={beat3Wrap} />
           </div>

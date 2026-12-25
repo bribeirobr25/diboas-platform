@@ -192,7 +192,7 @@ describe('TalkQuizDefault', () => {
     // so the no-quiz case only exists as a constructed lesson.
     const noQuiz = {
       ...LESSONS['money-objective'],
-      blocks: { beat3Tool: { kind: 'toolCard' as const, href: '/tools/goal-savings' } },
+      blocks: { beat3Tool: 'goal-savings' as const },
     };
     const { container } = render(<TalkQuizFactory lesson={noQuiz} enableAnalytics={false} />);
     expect(container.innerHTML).toBe('');

@@ -22,6 +22,7 @@ import * as Sentry from '@sentry/nextjs';
 import { SENTRY_ENVIRONMENT_LABEL } from '@/lib/monitoring/sentryEnvironment';
 import { scrubSentryEvent } from '@/lib/monitoring/sentryScrub';
 import { initBotId } from 'botid/client/core';
+import { installHumanCheck } from '@/lib/security/humanCheckFetch';
 import { traceConsentSampler, withTraceConsent } from '@/lib/monitoring/sentryTraceConsent';
 
 const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -84,11 +85,6 @@ export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
 // signup must stay in sync. The unsubscribe endpoint is
 // deliberately ABSENT (RFC 8058 one-click: mail-provider bots must POST it).
 // Rules: docs/tech/implementation-notes.md § BotID
-try {
-  initBotId({
-    protect: [{ path: '/api/waitlist/signup', method: 'POST' }],
-  });
-} catch {
-  // Defensive (P7): a bot-detection init failure must never break client boot —
-  // the server-side check fails open independently (verifyHuman Stage-1 contract).
-}
+// A check that does not load, or an init that throws, never holds a signup back (5.1182).
+const SIGNUP_REQUEST = { path: '/api/waitlist/signup', method: 'POST' } as const;
+installHumanCheck(() => initBotId({ protect: [SIGNUP_REQUEST] }), SIGNUP_REQUEST);

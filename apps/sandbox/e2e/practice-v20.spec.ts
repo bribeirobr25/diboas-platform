@@ -223,6 +223,77 @@ test('the calculator fits a small phone with text at twice the size', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
+test('rising prices: the second calculator opens in the form of a new own goal only', async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/es');
+  const openForm = (kind: number, id?: string) =>
+    page.evaluate(
+      ([k, i]) =>
+        (globalThis as unknown as { openForm(k: number, i?: string): void }).openForm(
+          k as number,
+          i as string | undefined
+        ),
+      [kind, id] as const
+    );
+  await openForm(1);
+  await expect(page.locator('#open23')).toHaveCount(0);
+  await openForm(2);
+  await page.locator('#label').fill('Bicicleta');
+  await page.locator('#amount').fill('2700');
+  await page.locator('#m').fill('270');
+  const preview = await page.locator('#preview').innerText();
+  await page.locator('#open23').click();
+  const fields = page.locator('#host23 input');
+  await expect(fields).toHaveCount(2);
+  await fields.nth(0).fill('2.700');
+  await fields.nth(1).fill('10');
+  await expect(page.locator('#host23')).toContainText('4035');
+  await afterDoubleClickPause(page);
+  await page.locator('#host23').getByRole('button', { name: 'Brasil (BRL)' }).click();
+  await expect(page.locator('#host23')).toContainText('media de 5 años en Brasil');
+  // High contrast drops shadows and backgrounds: the chosen country keeps a border.
+  await page.emulateMedia({ forcedColors: 'active' });
+  const chosen = page.locator('#host23 [aria-pressed="true"]');
+  await expect(chosen).toHaveText('Brasil (BRL)');
+  await expect(chosen).toHaveCSS('border-top-width', '2px');
+  await page.emulateMedia({ forcedColors: null });
+  expect(await page.locator('#preview').innerText()).toBe(preview);
+  await expect(page.locator('#amount')).toHaveValue('2700');
+
+  await afterDoubleClickPause(page);
+  await page.locator('#app [data-click="submitGoal()"]').click();
+  await expect(page.locator('#editor')).toHaveCount(0);
+  await expect(page.locator('#host23')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});
+
+test('rising prices: the calculator begins with the chosen market, not with the language', async ({
+  page,
+}) => {
+  const elsewhere = 'gelten nicht für den Markt, den du gewählt hast';
+  for (const [market, currency] of [
+    ['BR', '(BRL)'],
+    ['US', '(USD)'],
+    ['ES', 'Spanien (EUR)'],
+    ['DE', 'Deutschland (EUR)'],
+    // A market the calculator has no figures for: the language's own country, and a sentence that says so.
+    ['MX', 'Deutschland (EUR)'],
+  ] as const) {
+    await page.goto(`/de?market=${market}`);
+    await page.evaluate(() => (globalThis as unknown as { openForm(k: number): void }).openForm(2));
+    await page.locator('#open23').click();
+    await expect(page.locator('#host23 [aria-pressed="true"]')).toContainText(currency);
+    const note = page.locator('.note23');
+    if (market === 'MX') await expect(note).toContainText(elsewhere);
+    else await expect(note).not.toContainText(elsewhere);
+  }
+});
+
 test('the language of the address is the language of the page', async ({ browser, server }) => {
   for (const lang of ['pt-BR', 'es', 'de']) {
     const context = await browser.newContext({ locale: 'en-US' });

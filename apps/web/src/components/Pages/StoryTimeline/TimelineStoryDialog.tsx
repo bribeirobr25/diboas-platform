@@ -1,11 +1,12 @@
 'use client';
 /** One full story: what happened, why it matters, what it does not tell us, its sources and its picture's credit. */
 import { useEffect, useRef, useState } from 'react';
+import { ToolPanel } from '@/components/Sections/ToolPanel';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowRight, ArrowUpRight, Check, Link, LucideIcon } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
-import { managedByNext, newEntryKey, readState } from '@/lib/btc-history/history';
 import { fragmentFor } from '@/lib/btc-history/navigation';
+import { markEntry, markOf } from '@/lib/navigation/entryMark';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { TimelineDialog } from './TimelineDialog';
 import { TimelinePicture } from './TimelinePicture';
@@ -24,23 +25,6 @@ const ARTICLES: Record<TimelineArticle, { href: string; title: string }> = {
 
 /** Where the reader followed a link out of a story: its history entry's mark and the line. Back returns there. */
 let left: { id: string; mark: string; top: number } | null = null;
-/** An entry this page pushed has a key; one reached by a link has none until the reader leaves it. */
-const MARK = 'leftAt';
-const markOf = (): string | undefined =>
-  readState(history.state)?.key ??
-  (history.state as Record<string, string | undefined> | null)?.[MARK];
-/** With Next's own fields, or Back would load the page anew. A browser may refuse: then the story opens at its top. */
-function markEntry(): string | undefined {
-  const known = markOf();
-  if (known || !managedByNext(history.state)) return known;
-  const mark = newEntryKey();
-  try {
-    history.replaceState({ ...history.state, [MARK]: mark }, '');
-    return mark;
-  } catch {
-    return undefined;
-  }
-}
 
 interface TimelineStoryDialogProps {
   story: TimelineStory;
@@ -65,6 +49,7 @@ export function TimelineStoryDialog({
   const { namespace } = timeline;
   const scroll = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const tool = useRef<HTMLDivElement>(null);
   const shown = useRef(story.id);
   // Which story's link was copied, so moving to another story starts clean.
   const [copy, setCopy] = useState<{ id: string; ok: boolean } | null>(null);
@@ -90,9 +75,17 @@ export function TimelineStoryDialog({
     heading.current?.focus({ preventScroll: true });
   }, [story.id]);
 
-  const keepPlace = () => {
+  const keepPlace = (top = scroll.current?.scrollTop ?? 0) => {
     const mark = markEntry();
-    left = mark ? { id: story.id, mark, top: scroll.current?.scrollTop ?? 0 } : null;
+    left = mark ? { id: story.id, mark, top } : null;
+  };
+  // The calculator is closed again on the way back, and the story shorter: back to its button, not to its end.
+  const keepPlaceOfTool = () => {
+    const body = scroll.current;
+    const place = tool.current;
+    if (!body || !place) return;
+    const down = place.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    keepPlace(body.scrollTop + down - body.clientHeight / 3);
   };
 
   async function copyLink() {
@@ -169,6 +162,17 @@ export function TimelineStoryDialog({
           <h3>{t('story-timeline.ui.limits')}</h3>
           <p>{story.limits}</p>
 
+          {story.tool === 'currency' ? (
+            // Belongs to its story: another story closes it.
+            <div key={story.id} ref={tool}>
+              <ToolPanel
+                tool="currency-depreciation"
+                storyYear={story.year}
+                onLeave={keepPlaceOfTool}
+              />
+            </div>
+          ) : null}
+
           <h3>{t('story-timeline.ui.sources')}</h3>
           <ul className={styles.links}>
             {story.sources.map((s) => (
@@ -181,7 +185,7 @@ export function TimelineStoryDialog({
             ))}
           </ul>
 
-          {related.length > 0 || article || story.tool ? (
+          {related.length > 0 || article || story.tool === 'inflation' ? (
             <>
               <h3>{t('story-timeline.ui.related')}</h3>
               <ul className={styles.links}>
@@ -194,19 +198,8 @@ export function TimelineStoryDialog({
                 ))}
                 {article ? (
                   <li>
-                    <LocaleLink href={article.href} prefetch={false} onClick={keepPlace}>
+                    <LocaleLink href={article.href} prefetch={false} onClick={() => keepPlace()}>
                       {t(article.title)}
-                    </LocaleLink>
-                  </li>
-                ) : null}
-                {story.tool === 'currency' ? (
-                  <li>
-                    <LocaleLink
-                      href={`${ROUTES.TOOLS}/currency-depreciation`}
-                      prefetch={false}
-                      onClick={keepPlace}
-                    >
-                      {t('story-timeline.ui.currency')}
                     </LocaleLink>
                   </li>
                 ) : null}
@@ -215,7 +208,7 @@ export function TimelineStoryDialog({
                     <LocaleLink
                       href={`${ROUTES.TOOLS}/inflation-impact`}
                       prefetch={false}
-                      onClick={keepPlace}
+                      onClick={() => keepPlace()}
                     >
                       {t('story-timeline.ui.inflation')}
                     </LocaleLink>

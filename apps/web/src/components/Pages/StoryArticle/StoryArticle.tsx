@@ -21,6 +21,8 @@ interface StoryArticleProps {
   /** The flattened `stories` and `learn` catalogues of the page's language. */
   messages: Record<string, string>;
   locale: string;
+  /** The calculator of this story, ready to open; it stands where a block asks for it. */
+  toolPanel?: React.ReactNode;
 }
 
 const FIGURES: Record<StoryFigureId, (props: { t: (key: string) => string }) => React.JSX.Element> =
@@ -49,7 +51,7 @@ function BackToLearn({ label }: { label: string }) {
 }
 
 /** One Learn story: title, blocks in the registry's order, sources. A server component without state. */
-export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
+export function StoryArticle({ story, messages, locale, toolPanel }: StoryArticleProps) {
   const t = (key: string) => needText(messages, `${story.messages}.${key}`);
   const ui = (key: string) => needText(messages, `stories.ui.${key}`);
   const backToLearn = needText(messages, 'learn.redesign.reading.backToLearn');
@@ -113,6 +115,7 @@ export function StoryArticle({ story, messages, locale }: StoryArticleProps) {
               {t('nextStep.title')}
             </h2>
             <p className={styles.note}>{text(t('nextStep.body'), 'next-step')}</p>
+            {block.tool ? toolPanel : null}
           </section>
         );
       case 'details':

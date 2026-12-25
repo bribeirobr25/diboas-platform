@@ -22,7 +22,11 @@ export default async function GoldHistoryRoute({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   return (
-    <TimelineRoute locale={locale as SupportedLocale} namespace="gold-history">
+    <TimelineRoute
+      locale={locale as SupportedLocale}
+      namespace="gold-history"
+      panelTool="currency-depreciation"
+    >
       <GoldHistoryPage />
     </TimelineRoute>
   );

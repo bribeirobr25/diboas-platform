@@ -22,9 +22,9 @@ import {
 const PATH = '/learn/gold-history';
 const en = catalogue('gold-history', 'en');
 
-/** Compressed document with its payload (measured 2026-12-24), and pictures (2026-12-25: 37,100 bytes at 320 px,
+/** Compressed document with its payload (measured 2026-12-25 with the calculator's texts), and pictures (2026-12-25: 37,100 bytes at 320 px,
     the same at 768), on the production build, plus 10%. */
-const HTML_BUDGET = 39_600;
+const HTML_BUDGET = 43_900;
 const IMAGE_BUDGET = 40_800;
 
 test.describe('Gold history journeys', () => {
