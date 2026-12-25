@@ -115,6 +115,7 @@ apps/web/src/app/
         germany-hyperinflation-1923/  # "When tomorrow's groceries cost more" — the fourth; two archive photographs (CC BY-SA)
         dollar-role-scenarios/  # "What if the dollar's role in the world changed?" — the fifth; undated, imagined scenarios
         stablecoins/            # "What are stablecoins?" — the sixth; no provider, price or advice, no wall exception
+        phone-banking/          # "When the bank fit in your phone" — the seventh; four countries' rules with sources, invented fees
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy

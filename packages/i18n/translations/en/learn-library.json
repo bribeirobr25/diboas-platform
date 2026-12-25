@@ -113,7 +113,8 @@
       "bitcoin-history": "crypto cryptocurrency cryptocurrencies",
       "dollar-role-scenarios": "reserve currency currencies exchange rate rates BRICS reset scenarios future trade US USA end fall collapse weaker stronger digital de-dollarization dedollarization IMF Fed central bank banks",
       "payment-history": "instant payment fast transfer mobile money send money abroad QR code bank transfer M-PESA mpesa",
-      "stablecoins": "USDC crypto blockchain token wallet safe risk risks digital send money abroad remittance"
+      "stablecoins": "USDC crypto blockchain token wallet safe risk risks digital send money abroad remittance",
+      "phone-banking": "fintech bank digital banking online bank app neobank e-money electronic money wallet mobile money m-pesa payment account payment app deposit guarantee deposit insurance fgc fscs fdic account fees fraud scam verification code insured insurance difference"
     }
   },
   "kindWords": {
@@ -121,5 +122,5 @@
     "story": "story stories",
     "tool": "tool tools calculator calculators"
   },
-  "smallWords": "a an the of on in for to about with my me is are and or i you it how what why when which who do does can could should much many need want learn learning beginner beginners"
+  "smallWords": "a an the of on in for to about with my me is are and or i you it how what why when which who do does can could should much many need want learn learning beginner beginners vs versus"
 }

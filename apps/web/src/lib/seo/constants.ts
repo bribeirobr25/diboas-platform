@@ -271,6 +271,17 @@ export const PAGE_SEO_CONFIG = {
       'A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.',
     keywords: ['what is a stablecoin', 'stablecoin risks', 'what is USDC', 'digital dollar token'],
   },
+  'learn/phone-banking': {
+    title: 'Digital bank, fintech or payment app: the difference',
+    description:
+      'Two apps can show the same balance and stand for different promises. See who holds the money, what it costs and what happens if the company fails.',
+    keywords: [
+      'digital bank vs fintech',
+      'payment app safety',
+      'deposit guarantee',
+      'payment account',
+    ],
+  },
   'learn/compound-interest': {
     title: 'How compound interest works, with an example',
     description:

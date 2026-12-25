@@ -479,7 +479,12 @@
     "figures": {
       "currency-jobs": {
         "title": "Vier Aufgaben, die eine Währung haben kann",
-        "items": ["Preise", "Zahlungen", "Kredite", "Amtliche Reserven"],
+        "items": [
+          "Preise",
+          "Zahlungen",
+          "Kredite",
+          "Amtliche Reserven"
+        ],
         "caption": "Eine Währung kann unterschiedliche Aufgaben erfüllen. Reihenfolge und Größe sagen nichts über ihre Bedeutung."
       },
       "exchange-example": {
@@ -638,6 +643,133 @@
       "stripe-2025": "Stripe: Ankündigung zu Läden mit Shopify (12. Juni 2025)",
       "shopify-help": "Hilfeseite von Shopify: Zahlungen in USDC (gelesen im Dezember 2026)",
       "visa-2025": "Visa: Abrechnung in USDC in den USA (16. Dezember 2025)"
+    }
+  },
+  "phone-banking": {
+    "title": "Als die Bank ins Handy passte",
+    "searchTitle": "Digitalbank, Fintech oder Bezahl-App: der Unterschied",
+    "description": "Zwei Apps können dasselbe Guthaben zeigen und Verschiedenes versprechen. Sieh, wer das Geld hat, was es kostet und was bei einer Pleite passiert.",
+    "category": "Banken",
+    "format": "Gespräch für den Alltag · 8 Min. Lesezeit",
+    "subtitle": "Der Bildschirm hat sich verändert. Und das Geld dahinter?",
+    "sections": {
+      "morning": {
+        "title": "Ein ganzer Vormittag in wenigen Minuten",
+        "body": [
+          "Stell dir jemanden vor, der für den Gang zur Bank früher Feierabend machen musste. Heute eröffnet dieselbe Person vielleicht ein Konto, sieht, dass das Gehalt da ist, und bezahlt die Stromrechnung, alles in der Küche. Was einen Vormittag dauerte, kann in wenigen Minuten erledigt sein. Das Geld steckt nicht im Handy. Der Bildschirm zeigt Einträge, die woanders geführt werden.",
+          "Zwei Apps können fast gleich aussehen und trotzdem für ganz verschiedene Dinge stehen. Schauen wir hinter den Bildschirm."
+        ]
+      },
+      "four-things": {
+        "title": "Vier Dinge, die sich ähneln",
+        "body": [
+          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein beweist nichts. In Brasilien kann ein Konto bei einer „Digitalbank“ ein Zahlungskonto sein. [bcb-payment]",
+          "Fintech nennt man Unternehmen, die mit Technik Finanzdienste auf neue Weise anbieten. Das Wort beschreibt, wie ein Unternehmen arbeitet, nicht, welche Zulassung es hat. Manche vermitteln Kredite, manche wickeln Zahlungen ab, manche helfen, den Überblick über das eigene Geld zu behalten. [bcb-fintechs]",
+          "Dann gibt es Zahlungskonten und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben keine Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
+        ]
+      },
+      "access": {
+        "title": "Ein anderer Weg zum Konto",
+        "body": [
+          "Im März 2007 startete das Telefonunternehmen Safaricom in Kenia M-PESA. Die Menschen gaben Bargeld in einem Laden in der Nähe ab und schickten den Betrag per Handy. Die andere Person holte in einem anderen Laden Bargeld ab. Eine Bankfiliale war dafür nicht nötig. Die Läden waren kein Überbleibsel von früher. Durch sie funktionierte das Ganze erst. [wb-mpesa]",
+          "2024 hatten weltweit 79% der Erwachsenen ein Konto bei einer Bank oder einem ähnlichen Institut, bei einem mobilen Gelddienst oder bei beiden. 2011 waren es 51%. Rund 1,3 Milliarden Erwachsene hatten noch keines. [findex-2025] Etwa 900 Millionen von ihnen besaßen ein Handy. [findex-phones] Ein Handy zu haben ist nicht dasselbe, wie ein Konto zu haben.",
+          "Wer weit weg von einer Filiale wohnt, kann mit dem Handy Zeit und das Geld für den Bus sparen. Wer kein verlässliches Internet oder keinen anerkannten Ausweis hat oder den Bildschirm nicht lesen kann, steht vielleicht vor einer weiteren verschlossenen Tür. Ein verlorenes Handy oder ein Netzausfall kann den Weg zum Geld versperren, obwohl das Guthaben weiter verzeichnet ist. Deshalb zählen Bargeld, der Laden um die Ecke und ein Mensch, der hilft, noch immer."
+        ]
+      },
+      "protection": {
+        "title": "Was, wenn das Unternehmen pleitegeht?",
+        "body": [
+          "Stell dir zwei Menschen vor, die beide 100 auf ihrem Handy sehen. Der eine hat eine Bankeinlage. Der andere hat ein Guthaben bei einem Zahlungsdienst, der keine Bank ist. Die Zahl ist dieselbe. Das Versprechen dahinter ist es nicht.",
+          "In vielen Ländern gibt es eine Einlagensicherung. Geht eine Bank pleite, bekommen die Kunden ihr Geld zurück, bis zu einer Obergrenze und unter bestimmten Bedingungen. In der Europäischen Union gilt das für Bankeinlagen, die die Bedingungen erfüllen, nicht für alles, was eine Banking-App zeigt. [ec-deposits]",
+          "Zahlungsdienste haben oft eine andere Pflicht: Sie müssen das Geld ihrer Kunden von ihrem eigenen trennen oder auf andere Weise absichern. In Großbritannien gilt das für zugelassene Zahlungsdienste und für Unternehmen, die elektronisches Geld ausgeben, aber nicht für kleine Zahlungsdienste. Geht eines dieser Unternehmen pleite, zahlt die britische Einlagensicherung nicht. War das Geld getrennt, sollten die Kunden das meiste zurückbekommen, aber das kann dauern, und Kosten können abgezogen werden. [fca]",
+          "In Brasilien sichert der Garantiefonds FGC Bankeinlagen im Rahmen seiner Regeln ab. Für das Guthaben auf einem Zahlungskonto gilt das nicht, aber das Gesetz trennt es vom Vermögen des Unternehmens. Ein und dasselbe Unternehmen kann beides anbieten. [bcb-accounts,bcb-payment]",
+          "In den USA kann eine App das Geld ihrer Kunden bei einer versicherten Bank hinterlegen. Das tut nicht jede App. [cfpb-2023] Ob die Versicherung bis zum Kunden reicht, hängt von Bedingungen ab, zum Beispiel davon, wem das Geld gehört und wie die Unterlagen geführt werden. [fdic-2024]",
+          "Die Versicherung hilft nur, wenn die Bank pleitegeht, nicht das Unternehmen hinter der App. [cfpb-2023]",
+          "Es kommt also auf das Land, das Unternehmen, die Art des Kontos und die Bedingungen an. Was du nach einem Betrug oder einer falschen Zahlung verlangen kannst, ist eine andere Frage."
+        ]
+      },
+      "fees": {
+        "title": "Kostenlos eröffnet, nicht immer kostenlos genutzt",
+        "body": [
+          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023] Hier sind zwei erfundene Dienste.",
+          "Keiner ist für alle besser. Bei vier Abhebungen kostet der zweite weniger. Ohne Abhebung ist es der erste. Andere Gebühren, Steuern und Wechselkurse sind nicht mitgerechnet."
+        ]
+      },
+      "when-things-go-wrong": {
+        "title": "Wenn etwas schiefgeht",
+        "body": [
+          "Stell dir eine Nachricht vor: Dein Konto ist gesperrt, bitte schicke den Code, den du gerade bekommen hast. Das Logo sieht richtig aus. Aber ein Logo beweist nicht, wer schreibt. Die FTC, die Verbraucherschutzbehörde der USA, beschreibt, wie Betrüger nach Zahlungen und solchen Codes fragen. Sie rät, einen Code für sich zu behalten, wenn der Kontakt nicht von dir ausging, und vor dem Senden zu prüfen, wer das Geld bekommt. [ftc-scams,ftc-codes]",
+          "Wer an einer Nachricht zweifelt, kann das Unternehmen auf einem Weg erreichen, den er schon kennt, zum Beispiel über die Nummer auf der Karte. Dort lässt sich auch ein Betrug melden. Niemand kann versprechen, dass das Geld zurückkommt."
+        ]
+      }
+    },
+    "figures": {
+      "two-promises": {
+        "title": "Dieselbe Zahl, zwei Versprechen",
+        "columns": {
+          "what": "Was hinter 100 steht",
+          "a": "Bankeinlage",
+          "b": "Guthaben bei einem Zahlungsdienst"
+        },
+        "rows": [
+          {
+            "what": "Wer dir das Geld schuldet",
+            "a": "Die Bank",
+            "b": "Der Zahlungsdienst"
+          },
+          {
+            "what": "Bei einer Pleite",
+            "a": "Eine Einlagensicherung kann zahlen, bis zu einer Obergrenze",
+            "b": "Wurde es getrennt gehalten, kann es zurückkommen, vielleicht später und nicht ganz"
+          }
+        ],
+        "caption": "Vereinfacht. Die Regeln sind von Land zu Land verschieden, und nicht jedes Guthaben ist abgesichert."
+      },
+      "two-services": {
+        "title": "Zwei erfundene Dienste",
+        "columns": {
+          "what": "Kosten in einem Monat, in Geldeinheiten",
+          "a": "Dienst A",
+          "b": "Dienst B"
+        },
+        "rows": [
+          {
+            "what": "So wird berechnet",
+            "a": "2 je Abhebung",
+            "b": "5 im Monat, vier Abhebungen inklusive"
+          },
+          {
+            "what": "Keine Abhebung",
+            "a": "0",
+            "b": "5"
+          },
+          {
+            "what": "Vier Abhebungen",
+            "a": "8",
+            "b": "5"
+          }
+        ],
+        "caption": "Erfundene Zahlen. Es sind keine üblichen Gebühren und keine Empfehlung."
+      }
+    },
+    "nextStep": {
+      "title": "Fragen hinter dem kleinen Bildschirm",
+      "body": "Welches Unternehmen steckt hinter der App, und wo lässt sich seine Zulassung prüfen? Ist das Guthaben eine Bankeinlage, Geld bei einem Zahlungsdienst oder Geld, das woanders liegt? Was passiert, wenn das Unternehmen pleitegeht? Was kostet ein gewöhnlicher Monat? Und wenn das Handy verloren geht: Wie kommst du wieder an dein Konto, und gibt es einen Menschen, mit dem du sprechen kannst? Diese Fragen helfen dir, einen Dienst zu verstehen. Sie sagen dir nicht, welchen du wählen sollst. Weiter entdecken: <payments>Wie Geld lernte, in Sekunden anzukommen</payments>, <stablecoins>Was sind Stablecoins?</stablecoins>"
+    },
+    "sources": {
+      "ecb-2025": "Europäische Zentralbank: Digitalbanken und ihre Geschäftsmodelle (Mai 2025)",
+      "bcb-payment": "Brasilianische Zentralbank: Fragen zu Zahlungskonten",
+      "bcb-fintechs": "Brasilianische Zentralbank: was Fintechs sind",
+      "bcb-accounts": "Brasilianische Zentralbank: Bankkonten und aufladbare Zahlungskonten",
+      "fca": "FCA, die britische Finanzaufsicht: Zahlungsdienste nutzen",
+      "wb-mpesa": "M-PESA in Kenia, von zwei Autoren der Gates-Stiftung (Archiv der Weltbank, 2010)",
+      "findex-2025": "Weltbank: Global Findex 2025, Konten und digitale Technik",
+      "findex-phones": "Weltbank: Global Findex 2025, Handys und Sparen (16. Juli 2025)",
+      "ec-deposits": "Europäische Kommission: Einlagensicherungssysteme",
+      "cfpb-2023": "CFPB, die US-Behörde für Verbraucherfinanzen: Einlagensicherung und Bezahl-Apps (2023)",
+      "fdic-2024": "FDIC, die Einlagensicherung der USA: wann die Versicherung beim Kunden ankommt (2024)",
+      "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
+      "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
     }
   }
 }

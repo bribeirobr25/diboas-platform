@@ -507,6 +507,19 @@
   white-space: nowrap;
 }
 
+/* Two columns of sentences: they wrap, and a gap keeps the end of one from reading into the other. */
+.tableWords th,
+.tableWords td {
+  white-space: normal;
+  hyphens: auto;
+  /* "ei-nem" helps nobody: only longer words are divided, and never after two letters. */
+  hyphenate-limit-chars: 8 3 3;
+}
+
+.tableWords tr > :first-child:not(:last-child) {
+  padding-right: var(--spacing-md);
+}
+
 .extra {
   display: block;
   font-size: var(--font-size-sm);

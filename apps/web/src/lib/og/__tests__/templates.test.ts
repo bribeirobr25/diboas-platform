@@ -241,6 +241,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     '¿Qué son las stablecoins?',
     'Was sind Stablecoins?',
   ],
+  'learn-phone-banking': [
+    'When the bank fit in your phone',
+    'Quando o banco passou a caber no celular',
+    'Cuando el banco empezó a caber en el móvil',
+    'Als die Bank ins Handy passte',
+  ],
 };
 
 describe('the words on the share pictures', () => {

@@ -83,7 +83,7 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── gold-history.json                   # /learn/gold-history: glossary and the 22 stories
 ├── payment-history.json                # /learn/payment-history: glossary and the nine stories
 ├── story-timeline.json                 # Interface texts of every story timeline (buttons, labels, search, credits)
-├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923, /learn/dollar-role-scenarios, /learn/stablecoins
+├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923, /learn/dollar-role-scenarios, /learn/stablecoins, /learn/phone-banking
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center

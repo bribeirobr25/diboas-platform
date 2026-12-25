@@ -15,7 +15,7 @@ const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const texts = (locale: string, ns: string) =>
   JSON.parse(read(`packages/i18n/translations/${locale}/${ns}.json`));
 
-/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins. */
+/** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins, phone banking. */
 const SEARCH_TITLES = {
   en: [
     "Gold history: from an ancient necklace to today's markets",
@@ -26,6 +26,7 @@ const SEARCH_TITLES = {
     "Germany's 1923 hyperinflation: what happened to purchasing power?",
     "What if the US dollar's global role changed?",
     'What are stablecoins? How they work and their risks',
+    'Digital bank, fintech or payment app: the difference',
   ],
   'pt-BR': [
     'História do ouro: de uma joia antiga aos mercados de hoje',
@@ -36,6 +37,7 @@ const SEARCH_TITLES = {
     'Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?',
     'E se o papel do dólar na economia mundial mudasse?',
     'O que são stablecoins? Como funcionam e os riscos',
+    'Banco digital, fintech ou app de pagamento: a diferença',
   ],
   es: [
     'Historia del oro: de una joya antigua a los mercados de hoy',
@@ -46,6 +48,7 @@ const SEARCH_TITLES = {
     'Hiperinflación alemana de 1923: ¿qué pasó con el poder adquisitivo?',
     '¿Y si cambiara el papel del dólar en la economía mundial?',
     '¿Qué son las stablecoins? Cómo funcionan y sus riesgos',
+    'Banco digital, fintech o app de pago: la diferencia',
   ],
   de: [
     'Geschichte des Goldes: vom Schmuck bis zu heutigen Märkten',
@@ -56,6 +59,7 @@ const SEARCH_TITLES = {
     'Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?',
     'Was wäre, wenn sich die Rolle des US-Dollars ändern würde?',
     'Was sind Stablecoins? Funktion und Risiken einfach erklärt',
+    'Digitalbank, Fintech oder Bezahl-App: der Unterschied',
   ],
 };
 /** The llms.txt line: an English text outside the catalogue. */
@@ -72,6 +76,8 @@ const LLMS_LINE: Record<StoryId, string> = {
     'What the dollar does in the world, what has changed since 1971, and four imagined possibilities without dates or a forecast, with sources',
   stablecoins:
     'What stands behind a token that aims to be worth a dollar, who can exchange it, what it can cost and what can go wrong, with invented examples and sources',
+  'phone-banking':
+    'What stands behind the balance in a bank app, a digital bank, a fintech and a payment account, what it can cost and what happens if the company fails, with invented examples and sources',
 };
 const SRC = path.join(ROOT, 'apps/web/src');
 const sources = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter(

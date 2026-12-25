@@ -303,6 +303,20 @@ const ASKED: (Record<SupportedLocale, string> & { must: string[] })[] = [
     must: ['story:stablecoins'],
   },
   {
+    en: 'fintech vs bank',
+    'pt-BR': 'banco digital ou fintech',
+    es: 'banco digital o fintech',
+    de: 'Fintech oder Bank',
+    must: ['story:phone-banking'],
+  },
+  {
+    en: 'is my payment app balance insured',
+    'pt-BR': 'conta de pagamento tem FGC',
+    es: 'garantía de depósitos cuenta de pago',
+    de: 'Einlagensicherung Zahlungskonto',
+    must: ['story:phone-banking'],
+  },
+  {
     en: 'talks',
     'pt-BR': 'bate-papos',
     es: 'conversaciones',

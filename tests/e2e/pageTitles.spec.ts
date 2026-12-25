@@ -33,6 +33,7 @@ const ROUTES = [
   '/learn/germany-hyperinflation-1923',
   '/learn/dollar-role-scenarios',
   '/learn/stablecoins',
+  '/learn/phone-banking',
   '/tools',
   '/tools/money-jobs',
   '/tools/resources/adelaide-money-workbook',

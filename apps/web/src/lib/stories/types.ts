@@ -21,7 +21,9 @@ export type StoryFigureId =
   | 'currency-jobs'
   | 'exchange-example'
   | 'token-path'
-  | 'token-example';
+  | 'token-example'
+  | 'two-promises'
+  | 'two-services';
 
 export type StoryBlock =
   | {

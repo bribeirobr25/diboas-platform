@@ -36,9 +36,12 @@ const numbers = (text: string) =>
   (text.replace(/<\/?[a-z0-9]+>|\[[a-z0-9,-]+\]/g, '').match(/\d+(?:[.,]\d+)*/g) ?? [])
     .map((n) => n.replace(/[.,]/g, ''))
     .sort();
-const MILLIONS = ['sections.daily-life.body.0', 'figures.bread-price.items.1.value'].map(
-  (key) => `stories.germany-hyperinflation-1923.${key}`
-);
+/** Spanish counts a billion as a thousand millions: "200.000 millones", "1.300 millones". These three texts only. */
+const MILLIONS: Record<string, [string, string]> = {
+  'stories.germany-hyperinflation-1923.sections.daily-life.body.0': ['200000', '200'],
+  'stories.germany-hyperinflation-1923.figures.bread-price.items.1.value': ['200000', '200'],
+  'stories.phone-banking.sections.access.body.1': ['1300', '13'],
+};
 const SAME_IN_GERMAN = ['August 1923', 'November 1923'];
 /** Advice and promises in the four languages. Denials ("not a prediction") pass. */
 const ADVICE = new RegExp(
@@ -145,9 +148,8 @@ describe.each(ids)('story %s', (id) => {
       const c = flat(locale);
       for (const [key, text] of Object.entries(flat('en'))) {
         if (!key.startsWith(`${story.messages}.`)) continue;
-        // Spanish counts 200 billion as "200.000 millones": these two texts only.
         const own = numbers(c[key]).map((n) =>
-          locale === 'es' && MILLIONS.includes(key) && n === '200000' ? '200' : n
+          locale === 'es' && MILLIONS[key]?.[0] === n ? MILLIONS[key][1] : n
         );
         expect(own.sort(), key).toEqual(numbers(text));
         if (
@@ -229,7 +231,7 @@ describe('links out of the stories', () => {
         })
       );
       for (const [id, title, words] of named) expect(words, id).toBe(title);
-      expect(named).toHaveLength(11);
+      expect(named).toHaveLength(13);
     }
   );
 
@@ -302,6 +304,15 @@ describe('links out of the stories', () => {
           'pt-BR': 'Não são preços nem tarifas comuns, e não são uma previsão',
           es: 'No son precios ni comisiones habituales, y no son una previsión',
           de: 'weder Preise noch übliche Gebühren und keine Prognose',
+        },
+      ],
+      'phone-banking': [
+        'figures.two-services.caption',
+        {
+          en: 'They are not usual fees and not a recommendation',
+          'pt-BR': 'Não são tarifas comuns nem uma recomendação',
+          es: 'No son comisiones habituales ni una recomendación',
+          de: 'Es sind keine üblichen Gebühren und keine Empfehlung',
         },
       ],
     };
@@ -849,6 +860,311 @@ describe('the story of the stablecoins', () => {
         expect(text, key).not.toMatch(/diboas/i);
       }
       expect('you earn on it').toMatch(new RegExp(earn, 'i'));
+    }
+  );
+});
+
+describe('the story of the bank in the phone', () => {
+  const t = (locale: string, key: string) => flat(locale)[`stories.phone-banking.${key}`];
+
+  /** Who, where, when and with which limit, paragraph by paragraph, by hand. */
+  const FACTS: Record<string, Record<string, string[]>> = {
+    en: {
+      'morning.body.0': ['The money is not inside the phone'],
+      'four-things.body.0': [
+        'has a licence and takes deposits',
+        'At the end of 2024 the European Central Bank counted about 60 banks in the euro area',
+        'Seven of them belonged to traditional banks',
+        'In Brazil, an account at a “digital bank” can be a payment account',
+      ],
+      'four-things.body.1': ['not which licence it has'],
+      'four-things.body.2': ['although the balance is not a bank deposit'],
+      'access.body.0': [
+        'In March 2007',
+        'Safaricom',
+        'M-PESA in Kenya',
+        'No bank branch was needed',
+      ],
+      'access.body.1': [
+        'In 2024, 79% of adults in the world',
+        'In 2011 it was 51%',
+        'About 1.3 billion adults still had none',
+        'Around 900 million of them had a mobile phone',
+      ],
+      'protection.body.0': ['a payment company that is not a bank'],
+      'protection.body.1': [
+        'up to a limit and under certain conditions',
+        'not everything a banking app shows',
+      ],
+      'protection.body.2': [
+        'In the United Kingdom',
+        'authorised payment companies and to companies that issue electronic money, but not to small payment companies',
+        'the British deposit guarantee does not pay',
+        'most of it back, but it can take time and costs may be taken from it',
+      ],
+      'protection.body.3': [
+        'In Brazil',
+        'FGC covers bank deposits',
+        'does not cover the balance in a payment account',
+        'the law keeps that balance apart',
+      ],
+      'protection.body.4': [
+        'In the United States',
+        'Not every app does this',
+        'who owns the money and how the records are kept',
+      ],
+      'protection.body.5': [
+        'only if the bank fails',
+        'does not help if the company behind the app fails',
+      ],
+      'protection.body.6': ['the country, the company, the type of account and the terms'],
+      'fees.body.1': [
+        'Neither is better for everyone',
+        'With four withdrawals the second one costs less',
+        'With none, the first one does',
+      ],
+      'when-things-go-wrong.body.0': [
+        'FTC',
+        'keep a code to yourself if you did not make the contact',
+      ],
+      'when-things-go-wrong.body.1': ['Nobody can promise that the money will come back'],
+    },
+    'pt-BR': {
+      'morning.body.0': ['O dinheiro não está dentro do celular'],
+      'four-things.body.0': [
+        'tem autorização e recebe depósitos',
+        'No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro',
+        'Sete deles pertenciam a bancos tradicionais',
+        'No Brasil, a conta em um “banco digital” pode ser uma conta de pagamento',
+      ],
+      'four-things.body.1': ['não que autorização ela tem'],
+      'four-things.body.2': ['embora esse saldo não seja um depósito bancário'],
+      'access.body.0': [
+        'Em março de 2007',
+        'Safaricom',
+        'M-PESA no Quênia',
+        'Não era preciso ir a uma agência',
+      ],
+      'access.body.1': [
+        'Em 2024, 79% dos adultos do mundo',
+        'Em 2011 eram 51%',
+        'Cerca de 1,3 bilhão de adultos ainda não tinha nenhuma',
+        'Por volta de 900 milhões deles tinham celular',
+      ],
+      'protection.body.0': ['uma empresa de pagamentos que não é um banco'],
+      'protection.body.1': [
+        'até um limite e sob certas condições',
+        'não tudo o que um aplicativo de banco mostra',
+      ],
+      'protection.body.2': [
+        'No Reino Unido',
+        'empresas de pagamentos autorizadas e para as que emitem moeda eletrônica, mas não para as pequenas empresas de pagamentos',
+        'a garantia de depósitos britânica não paga',
+        'a maior parte de volta, mas pode demorar, e custos podem ser descontados',
+      ],
+      'protection.body.3': [
+        'No Brasil',
+        '(FGC) cobre depósitos bancários',
+        'não cobre o saldo de uma conta de pagamento',
+        'a lei mantém esse saldo separado',
+      ],
+      'protection.body.4': [
+        'Nos Estados Unidos',
+        'Nem todo aplicativo faz isso',
+        'quem é o dono do dinheiro e como os registros são feitos',
+      ],
+      'protection.body.5': [
+        'só ajuda se o banco quebrar, não se quebrar a empresa por trás do aplicativo',
+      ],
+      'protection.body.6': ['do país, da empresa, do tipo de conta e das condições'],
+      'fees.body.1': [
+        'Nenhum dos dois é melhor para todo mundo',
+        'Com quatro saques, o segundo custa menos',
+        'Sem saques, o primeiro',
+      ],
+      'when-things-go-wrong.body.0': [
+        'FTC',
+        'não passar o código adiante se não foi você quem iniciou o contato',
+      ],
+      'when-things-go-wrong.body.1': ['Ninguém pode prometer que o dinheiro vai voltar'],
+    },
+    es: {
+      'morning.body.0': ['El dinero no está dentro del móvil'],
+      'four-things.body.0': [
+        'tiene licencia y acepta depósitos',
+        'A finales de 2024, el Banco Central Europeo contó unos 60 bancos en la zona del euro',
+        'Siete de ellos pertenecían a bancos tradicionales',
+        'En Brasil, la cuenta de un «banco digital» puede ser una cuenta de pago',
+      ],
+      'four-things.body.1': ['no qué licencia tiene'],
+      'four-things.body.2': ['aunque ese saldo no es un depósito bancario'],
+      'access.body.0': [
+        'En marzo de 2007',
+        'Safaricom',
+        'M-PESA en Kenia',
+        'No hacía falta ir a una oficina bancaria',
+      ],
+      'access.body.1': [
+        'En 2024, el 79% de los adultos del mundo',
+        'En 2011 era el 51%',
+        'Unos 1.300 millones de adultos seguían sin tener ninguna',
+        'Alrededor de 900 millones de ellos tenían un móvil',
+      ],
+      'protection.body.0': ['una empresa de pagos que no es un banco'],
+      'protection.body.1': [
+        'hasta un límite y con ciertas condiciones',
+        'no todo lo que muestra la aplicación de un banco',
+      ],
+      'protection.body.2': [
+        'En el Reino Unido',
+        'empresas de pagos autorizadas y para las que emiten dinero electrónico, pero no para las pequeñas empresas de pagos',
+        'la garantía de depósitos británica no paga',
+        'la mayor parte, pero puede tardar y pueden descontarse gastos',
+      ],
+      'protection.body.3': [
+        'En Brasil',
+        'FGC cubre los depósitos bancarios',
+        'No cubre el saldo de una cuenta de pago',
+        'la ley mantiene ese saldo separado',
+      ],
+      'protection.body.4': [
+        'En Estados Unidos',
+        'No todas lo hacen',
+        'quién es el dueño del dinero y de cómo se llevan los registros',
+      ],
+      'protection.body.5': [
+        'solo ayuda si quiebra el banco, no si quiebra la empresa que está detrás de la aplicación',
+      ],
+      'protection.body.6': ['del país, de la empresa, del tipo de cuenta y de las condiciones'],
+      'fees.body.1': [
+        'Ninguno es mejor para todo el mundo',
+        'Con cuatro retiradas, el segundo cuesta menos',
+        'Sin ninguna, el primero',
+      ],
+      'when-things-go-wrong.body.0': [
+        'FTC',
+        'no compartas un código si no fuiste tú quien inició el contacto',
+      ],
+      'when-things-go-wrong.body.1': ['Nadie puede prometer que el dinero vuelva'],
+    },
+    de: {
+      'morning.body.0': ['Das Geld steckt nicht im Handy'],
+      'four-things.body.0': [
+        'hat eine Zulassung und nimmt Einlagen an',
+        'Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken',
+        'Sieben davon gehörten zu traditionellen Banken',
+        'In Brasilien kann ein Konto bei einer „Digitalbank“ ein Zahlungskonto sein',
+      ],
+      'four-things.body.1': ['nicht, welche Zulassung es hat'],
+      'four-things.body.2': ['obwohl das Guthaben keine Bankeinlage ist'],
+      'access.body.0': [
+        'Im März 2007',
+        'Safaricom',
+        'in Kenia M-PESA',
+        'Eine Bankfiliale war dafür nicht nötig',
+      ],
+      'access.body.1': [
+        '2024 hatten weltweit 79% der Erwachsenen',
+        '2011 waren es 51%',
+        'Rund 1,3 Milliarden Erwachsene hatten noch keines',
+        'Etwa 900 Millionen von ihnen besaßen ein Handy',
+      ],
+      'protection.body.0': ['einem Zahlungsdienst, der keine Bank ist'],
+      'protection.body.1': [
+        'bis zu einer Obergrenze und unter bestimmten Bedingungen',
+        'nicht für alles, was eine Banking-App zeigt',
+      ],
+      'protection.body.2': [
+        'In Großbritannien',
+        'zugelassene Zahlungsdienste und für Unternehmen, die elektronisches Geld ausgeben, aber nicht für kleine Zahlungsdienste',
+        'zahlt die britische Einlagensicherung nicht',
+        'das meiste zurückbekommen, aber das kann dauern, und Kosten können abgezogen werden',
+      ],
+      'protection.body.3': [
+        'In Brasilien',
+        'FGC Bankeinlagen',
+        'Für das Guthaben auf einem Zahlungskonto gilt das nicht',
+        'das Gesetz trennt es vom Vermögen des Unternehmens',
+      ],
+      'protection.body.4': [
+        'In den USA',
+        'Das tut nicht jede App',
+        'wem das Geld gehört und wie die Unterlagen geführt werden',
+      ],
+      'protection.body.5': ['nur, wenn die Bank pleitegeht, nicht das Unternehmen hinter der App'],
+      'protection.body.6': [
+        'auf das Land, das Unternehmen, die Art des Kontos und die Bedingungen',
+      ],
+      'fees.body.1': [
+        'Keiner ist für alle besser',
+        'Bei vier Abhebungen kostet der zweite weniger',
+        'Ohne Abhebung ist es der erste',
+      ],
+      'when-things-go-wrong.body.0': [
+        'FTC',
+        'einen Code für sich zu behalten, wenn der Kontakt nicht von dir ausging',
+      ],
+      'when-things-go-wrong.body.1': ['Niemand kann versprechen, dass das Geld zurückkommt'],
+    },
+  };
+
+  it.each(SUPPORTED_LOCALES)('should keep every fact with its limit in %s', (l) => {
+    expect(Object.keys(FACTS[l])).toEqual(Object.keys(FACTS.en));
+    for (const [key, words] of Object.entries(FACTS[l]))
+      for (const word of words) expect(t(l, `sections.${key}`), key).toContain(word);
+  });
+
+  it.each(SUPPORTED_LOCALES)('should calculate its two invented services rightly in %s', (l) => {
+    const numbersIn = (key: string) => (t(l, key).match(/\d+/g) ?? []).map(Number);
+    const row = 'figures.two-services.rows';
+    const [perWithdrawal] = numbersIn(`${row}.0.a`);
+    const [perMonth] = numbersIn(`${row}.0.b`);
+    expect([perWithdrawal, perMonth]).toEqual([2, 5]);
+    // Four withdrawals are included, and four are counted in the last line.
+    const FOUR = { en: 'four', 'pt-BR': 'quatro', es: 'cuatro', de: 'vier' }[l as string]!;
+    expect(t(l, `${row}.0.b`).toLowerCase()).toContain(FOUR);
+    expect(t(l, `${row}.2.what`).toLowerCase()).toContain(FOUR);
+    for (const [line, withdrawals] of [
+      [1, 0],
+      [2, 4],
+    ]) {
+      expect(t(l, `${row}.${line}.a`)).toBe(`${withdrawals * perWithdrawal}`);
+      expect(t(l, `${row}.${line}.b`)).toBe(`${perMonth}`);
+    }
+  });
+
+  it.each(SUPPORTED_LOCALES)('should name no amount of any guarantee in %s', (l) => {
+    const failing = Object.entries(flat(l)).filter(([key]) =>
+      /^stories\.phone-banking\.(sections\.protection|figures\.two-promises)\./.test(key)
+    );
+    expect(failing).toHaveLength(8 + 11);
+    const found = failing.flatMap(
+      ([, text]) => text.replace(/\[[^\]]+\]/g, '').match(/\d+/g) ?? []
+    );
+    expect(new Set(found)).toEqual(new Set(['100']));
+  });
+
+  it.each(SUPPORTED_LOCALES)(
+    'should never praise a service as safe, nor speak of earning or of diBoaS, in %s',
+    (l) => {
+      const { earn, earnNear } = JSON.parse(
+        readFileSync(path.join(TRANSLATIONS, '../../../config/genius-wall-patterns.json'), 'utf8')
+      );
+      // "Seguro de depósitos" names an insurance, and is the only honest use of the word here.
+      const SAFE = /\bsafe(r|st|ly|ty)?\b|\bsegur[oa]s?\b|\bsicher(e[rsnm]?|heit)?\b/i;
+      const insurance =
+        /(o|el|ese|do|con|com|que el|um) seguro( de depósitos)?|seguro de depósitos/gi;
+      const page = Object.entries(flat(l)).filter(([key]) =>
+        key.startsWith('stories.phone-banking.')
+      );
+      expect(page.length).toBeGreaterThan(50);
+      for (const [key, text] of page) {
+        expect(text, key).not.toMatch(new RegExp(`${earn}|${earnNear}`, 'i'));
+        expect(text, key).not.toMatch(/diboas/i);
+        expect(text.replace(insurance, ''), key).not.toMatch(SAFE);
+      }
+      for (const praise of ['a safe app', 'um app seguro', 'una app segura', 'eine sichere App'])
+        expect(praise.replace(insurance, '')).toMatch(SAFE);
     }
   );
 });

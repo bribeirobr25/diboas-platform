@@ -89,7 +89,7 @@ describe('the start page', () => {
         '/learn/conversations',
       ],
       [
-        '9 stories',
+        '10 stories',
         '/learn/bitcoin-history',
         '/learn/gold-history',
         '/learn/payment-history',
@@ -113,7 +113,7 @@ describe('the start page', () => {
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
     render(start(featured, [...talks, ...stories, ...tools]));
-    for (const text of ['6 conversations', '7 stories', '11 calculators'])
+    for (const text of ['6 conversations', '8 stories', '11 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
 
@@ -483,7 +483,7 @@ describe('the two areas', () => {
     expect(list.map((a) => a.getAttribute('href'))).toEqual(stories.map((s) => s.href));
     expect(
       list.map((a) => a.textContent!.match(/(Explore the timeline|Read the story) $/)?.[1])
-    ).toEqual([...Array(3).fill('Explore the timeline'), ...Array(6).fill('Read the story')]);
+    ).toEqual([...Array(3).fill('Explore the timeline'), ...Array(7).fill('Read the story')]);
     expect(screen.queryByRole('search')).toBeNull();
   });
 });

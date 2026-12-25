@@ -97,6 +97,14 @@
       "screenCapture": "./pa11y-screenshots/learn-stablecoins-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/phone-banking",
+      "screenCapture": "./pa11y-screenshots/learn-phone-banking.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/phone-banking",
+      "screenCapture": "./pa11y-screenshots/learn-phone-banking-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
     },

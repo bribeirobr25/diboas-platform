@@ -479,7 +479,12 @@
     "figures": {
       "currency-jobs": {
         "title": "Cuatro funciones que puede cumplir una moneda",
-        "items": ["Precios", "Pagos", "Préstamos", "Reservas oficiales"],
+        "items": [
+          "Precios",
+          "Pagos",
+          "Préstamos",
+          "Reservas oficiales"
+        ],
         "caption": "Una moneda puede cumplir distintas funciones. El orden y el tamaño no dicen nada sobre su importancia."
       },
       "exchange-example": {
@@ -638,6 +643,133 @@
       "stripe-2025": "Stripe: anuncio sobre las tiendas de Shopify (12 de junio de 2025)",
       "shopify-help": "Página de ayuda de Shopify: pagos en USDC (leída en diciembre de 2026)",
       "visa-2025": "Visa: liquidación en USDC en Estados Unidos (16 de diciembre de 2025)"
+    }
+  },
+  "phone-banking": {
+    "title": "Cuando el banco empezó a caber en el móvil",
+    "searchTitle": "Banco digital, fintech o app de pago: la diferencia",
+    "description": "Dos aplicaciones pueden mostrar el mismo saldo y tener promesas distintas. Mira quién guarda el dinero, cuánto cuesta y qué pasa si la empresa quiebra.",
+    "category": "Banca",
+    "format": "Conversación cotidiana · 8 min de lectura",
+    "subtitle": "La pantalla ha cambiado. ¿Y el dinero que hay detrás?",
+    "sections": {
+      "morning": {
+        "title": "Toda una mañana en unos minutos",
+        "body": [
+          "Imagina a alguien que solía salir antes del trabajo para ir al banco. Hoy quizá esa misma persona abra una cuenta, vea que le ha llegado el sueldo y pague la luz, todo desde la cocina. Lo que llevaba una mañana puede llevar unos minutos. El dinero no está dentro del móvil. La pantalla muestra registros que se guardan en otro lugar.",
+          "Dos aplicaciones pueden ser casi iguales y, aun así, representar cosas muy distintas. Miremos detrás de la pantalla."
+        ]
+      },
+      "four-things": {
+        "title": "Cuatro cosas que se parecen",
+        "body": [
+          "La aplicación de un banco es una puerta a un banco que ya existe. En sentido estricto, un banco digital también es un banco: tiene licencia y acepta depósitos, pero funciona por internet, sin red de oficinas. A finales de 2024, el Banco Central Europeo contó unos 60 bancos en la zona del euro que funcionan solo por internet. Siete de ellos pertenecían a bancos tradicionales. [ecb-2025] El nombre por sí solo no demuestra nada. En Brasil, la cuenta de un «banco digital» puede ser una cuenta de pago. [bcb-payment]",
+          "Fintech es el nombre que reciben las empresas que usan la tecnología para ofrecer servicios financieros de formas nuevas. La palabra describe cómo trabaja la empresa, no qué licencia tiene. Unas intermedian préstamos, otras se ocupan de pagos, otras ayudan a organizar el dinero. [bcb-fintechs]",
+          "También están las cuentas de pago y los monederos digitales. En ellos puedes tener un saldo, recibir dinero y pagar, aunque ese saldo no es un depósito bancario. [bcb-accounts,fca] Otras aplicaciones no guardan ningún dinero. Solo inician un pago desde una cuenta que tienes en otro lugar."
+        ]
+      },
+      "access": {
+        "title": "Otro camino hasta la cuenta",
+        "body": [
+          "En marzo de 2007, la empresa de telefonía Safaricom lanzó M-PESA en Kenia. La gente entregaba efectivo en una tienda del barrio y enviaba el importe con el móvil. La otra persona recogía el efectivo en otra tienda. No hacía falta ir a una oficina bancaria. Las tiendas no eran un vestigio del pasado. Eran las que lo hacían funcionar. [wb-mpesa]",
+          "En 2024, el 79% de los adultos del mundo tenía una cuenta en un banco o una entidad similar, en un servicio de dinero móvil o en ambos. En 2011 era el 51%. Unos 1.300 millones de adultos seguían sin tener ninguna. [findex-2025] Alrededor de 900 millones de ellos tenían un móvil. [findex-phones] Tener un móvil no es lo mismo que tener una cuenta.",
+          "A quien vive lejos de una oficina, el móvil puede ahorrarle tiempo y el billete de autobús. Para quien no tiene una buena conexión, no tiene un documento de identidad aceptado o no puede leer la pantalla, puede ser una puerta cerrada más. Un móvil perdido o un fallo de la red pueden cortar el acceso al dinero, aunque el saldo siga registrado. Por eso el efectivo, la tienda de la esquina y una persona que ayuda siguen siendo importantes."
+        ]
+      },
+      "protection": {
+        "title": "¿Y si la empresa quiebra?",
+        "body": [
+          "Imagina a dos personas que ven 100 en el móvil. Una tiene un depósito bancario. La otra tiene un saldo en una empresa de pagos que no es un banco. El número es el mismo. La promesa que hay detrás, no.",
+          "Muchos países tienen una garantía de depósitos. Si un banco quiebra, esa garantía devuelve el dinero a los clientes, hasta un límite y con ciertas condiciones. En la Unión Europea cubre los depósitos bancarios que cumplen las condiciones, no todo lo que muestra la aplicación de un banco. [ec-deposits]",
+          "Las empresas de pagos suelen tener otra obligación: mantener el dinero de los clientes separado del suyo o asegurarlo de otra forma. En el Reino Unido, esto vale para las empresas de pagos autorizadas y para las que emiten dinero electrónico, pero no para las pequeñas empresas de pagos. Si quiebra cualquiera de estas empresas, la garantía de depósitos británica no paga. Si el dinero estaba separado, los clientes deberían recuperar la mayor parte, pero puede tardar y pueden descontarse gastos. [fca]",
+          "En Brasil, el fondo de garantía FGC cubre los depósitos bancarios dentro de sus normas. No cubre el saldo de una cuenta de pago, pero la ley mantiene ese saldo separado del patrimonio de la empresa. La misma empresa puede ofrecer las dos cosas. [bcb-accounts,bcb-payment]",
+          "En Estados Unidos, una aplicación puede colocar el dinero de sus clientes en un banco con seguro de depósitos. No todas lo hacen. [cfpb-2023] Que el seguro llegue al cliente depende de condiciones, por ejemplo de quién es el dueño del dinero y de cómo se llevan los registros. [fdic-2024]",
+          "Ese seguro solo ayuda si quiebra el banco, no si quiebra la empresa que está detrás de la aplicación. [cfpb-2023]",
+          "Así que depende del país, de la empresa, del tipo de cuenta y de las condiciones. Lo que se puede reclamar después de un fraude o de un pago equivocado es otra cuestión."
+        ]
+      },
+      "fees": {
+        "title": "Abrirla es gratis, usarla no siempre",
+        "body": [
+          "Una cuenta que no cuesta nada al abrirla puede tener costes al usarla: sacar efectivo, reponer una tarjeta, enviar dinero más rápido, cambiar moneda o pedir prestado. A algunos servicios les pagan las tiendas, o cobran por funciones adicionales. [cfpb-2023] Aquí tienes dos servicios inventados.",
+          "Ninguno es mejor para todo el mundo. Con cuatro retiradas, el segundo cuesta menos. Sin ninguna, el primero. No se cuentan otras comisiones, los impuestos ni el tipo de cambio."
+        ]
+      },
+      "when-things-go-wrong": {
+        "title": "Cuando algo sale mal",
+        "body": [
+          "Imagina un mensaje: tu cuenta está bloqueada, envía el código que acabas de recibir. El logotipo parece correcto. Pero un logotipo no demuestra quién escribe. La FTC, la agencia de protección al consumidor de Estados Unidos, describe cómo los estafadores piden pagos y códigos como ese. Dice que no compartas un código si no fuiste tú quien inició el contacto, y que compruebes quién recibe el dinero antes de enviarlo. [ftc-scams,ftc-codes]",
+          "Quien duda de un mensaje puede hablar con la empresa por una vía que ya conoce, por ejemplo el número que figura en su tarjeta. Allí también se puede avisar de un fraude. Nadie puede prometer que el dinero vuelva."
+        ]
+      }
+    },
+    "figures": {
+      "two-promises": {
+        "title": "El mismo número, dos promesas",
+        "columns": {
+          "what": "Qué hay detrás de 100",
+          "a": "Depósito bancario",
+          "b": "Saldo en una empresa de pagos"
+        },
+        "rows": [
+          {
+            "what": "Quién te debe el dinero",
+            "a": "El banco",
+            "b": "La empresa de pagos"
+          },
+          {
+            "what": "Si quiebra",
+            "a": "Una garantía de depósitos puede pagar, hasta un límite",
+            "b": "Si estaba separado, puede devolverse, quizá más tarde y no completo"
+          }
+        ],
+        "caption": "Simplificado. Las normas cambian de un país a otro, y no todos los saldos están cubiertos."
+      },
+      "two-services": {
+        "title": "Dos servicios inventados",
+        "columns": {
+          "what": "Coste de un mes, en unidades de dinero",
+          "a": "Servicio A",
+          "b": "Servicio B"
+        },
+        "rows": [
+          {
+            "what": "Cómo cobra",
+            "a": "2 por cada retirada",
+            "b": "5 al mes, cuatro retiradas incluidas"
+          },
+          {
+            "what": "Ninguna retirada",
+            "a": "0",
+            "b": "5"
+          },
+          {
+            "what": "Cuatro retiradas",
+            "a": "8",
+            "b": "5"
+          }
+        ],
+        "caption": "Números inventados. No son comisiones habituales ni una recomendación."
+      }
+    },
+    "nextStep": {
+      "title": "Preguntas detrás de la pequeña pantalla",
+      "body": "¿Qué empresa está detrás de la aplicación y dónde se puede comprobar su licencia? ¿El saldo es un depósito bancario, dinero en una empresa de pagos o dinero guardado en otro lugar? ¿Qué pasa si la empresa quiebra? ¿Cuánto cuesta un mes normal? Y si se pierde el móvil, ¿cómo se recupera el acceso y hay una persona con quien hablar? Estas preguntas ayudan a entender un servicio. No te dicen cuál elegir. Sigue explorando: <payments>Cómo el dinero empezó a llegar en segundos</payments>, <stablecoins>¿Qué son las stablecoins?</stablecoins>"
+    },
+    "sources": {
+      "ecb-2025": "Banco Central Europeo: los bancos digitales y sus modelos de negocio (mayo de 2025)",
+      "bcb-payment": "Banco Central de Brasil: preguntas sobre cuentas de pago",
+      "bcb-fintechs": "Banco Central de Brasil: qué son las fintechs",
+      "bcb-accounts": "Banco Central de Brasil: cuentas bancarias y cuentas de pago prepagadas",
+      "fca": "FCA, el regulador financiero del Reino Unido: uso de empresas de pagos",
+      "wb-mpesa": "M-PESA en Kenia, por dos autores de la Fundación Gates (archivo del Banco Mundial, 2010)",
+      "findex-2025": "Banco Mundial: Global Findex 2025, cuentas y tecnología digital",
+      "findex-phones": "Banco Mundial: Global Findex 2025, móviles y ahorro (16 de julio de 2025)",
+      "ec-deposits": "Comisión Europea: sistemas de garantía de depósitos",
+      "cfpb-2023": "CFPB, la agencia de finanzas del consumidor de EE. UU.: seguro de depósitos y aplicaciones de pago (2023)",
+      "fdic-2024": "FDIC, el seguro de depósitos de EE. UU.: cuándo llega el seguro al cliente (2024)",
+      "ftc-scams": "FTC, la agencia de protección al consumidor de EE. UU.: estafas con aplicaciones de pago",
+      "ftc-codes": "FTC, la agencia de protección al consumidor de EE. UU.: códigos de verificación"
     }
   }
 }
