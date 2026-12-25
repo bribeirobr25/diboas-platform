@@ -217,7 +217,7 @@ const PIPELINE_DATA_READERS: Record<string, string> = {
   'lib/currency-depreciation/__tests__/anchorConvention.test.ts':
     'FX-ANCHOR-1: asserts a quote convention (closer to the Fed month-end than its inverse, within 5%), never a dated rate',
   'components/Sections/ToolNumberField/__tests__/toolNumbers.test.tsx':
-    'TOOL-NUMBERS-1: every calculator over the live snapshot; asserts what a typed text means and how a number is written, never a result',
+    'TOOL-NUMBERS-1: five calculators over the live snapshot; asserts what a typed text means, how a number is written and results worked out by hand, never one that depends on the data',
 };
 
 function walkTests(dir: string, out: string[] = []): string[] {

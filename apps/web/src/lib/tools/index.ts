@@ -36,7 +36,6 @@ export {
 export { buildToolStructuredData, buildToolsIndexStructuredData } from './structuredData';
 
 export {
-  clampInput,
   exceedsSoftMaxWarning,
   CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS,
   CURRENCY_DEPRECIATION_AMOUNT_BOUNDS,
