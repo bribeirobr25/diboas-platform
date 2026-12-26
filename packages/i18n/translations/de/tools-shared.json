@@ -133,7 +133,7 @@
       "assumptionsTitle": "Was dieses Beispiel annimmt",
       "rateNote": "Jedes Beispiel rechnet jedes Jahr mit demselben Zinssatz. Echte Ergebnisse ändern sich von Jahr zu Jahr und können negativ sein.",
       "bankNote": "Der Bankzins ist eine Schätzung für die Sprache dieser Seite, nicht der Zinssatz deines Kontos.",
-      "currencyNote": "Die Zinssätze der drei Beispiele gelten in US-Dollar. In den Ergebnissen steckt auch eine angenommene jährliche Änderung des Wechselkurses, die auf vergangenen Jahren beruht. Sie kann anders ausfallen.",
+      "currencyNote": "Die Zinssätze der drei Beispiele gelten in US-Dollar. In den Ergebnissen steckt auch eine angenommene jährliche Änderung des Wechselkurses, die auf vergangenen Jahren beruht: Der US-Dollar gewinnt pro Jahr {change} gegenüber dem Euro. Sie kann anders ausfallen.",
       "costNote": "Kosten, Steuern und steigende Preise sind nicht enthalten.",
       "disclaimer": "Nur eine Beispielrechnung zum Lernen. Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren. diBoaS ist keine Bank.",
       "lastUpdated": "Annahmen des Rechners zuletzt aktualisiert:"

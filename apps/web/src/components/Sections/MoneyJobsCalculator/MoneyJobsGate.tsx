@@ -27,7 +27,7 @@ import styles from './MoneyJobsCalculator.module.css';
 import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
 /** One thing the plan brings: a line of the list. */
-export type GateLine = 'timeline' | 'projections' | 'runway' | 'nextSteps';
+export type GateLine = 'timeline' | 'projections' | 'runway' | 'idleComparison' | 'nextSteps';
 
 interface MoneyJobsGateProps {
   /** What this visitor's plan shows, no more: the address is given in return for it (docs #452). */

@@ -45,12 +45,12 @@ export interface MoneyJobsPersonalSplit {
    *  emergencyFundMonths (flat 6). A goal, not a standing bucket. */
   readonly emergencyFundTarget: number;
   readonly emergencyFundCurrent: number;
-  /** Funded ratio [0, 1+] — currentSavings / emergencyFundTarget. */
-  readonly emergencyFundFundedRatio: number;
-  /** Safety-first step rate applied this month: 0.35 / 0.25 / 0. */
+  /** Target − current, never below 0. Less than half a unit is nothing: amounts are shown without cents. */
+  readonly emergencyFundMissing: number;
+  /** Safety-first step rate of this month: 0.35 / 0.25 / 0. The amount it gives stops at what is missing. */
   readonly emergencyFundRate: number;
   /** This month's suggested contribution to the emergency fund, taken from
-   *  working money = working × emergencyFundRate. */
+   *  working money: working × emergencyFundRate, never more than is missing. */
   readonly emergencyFundContribution: number;
   /** Working money left for other goals after the emergency fund's share:
    *  working − emergencyFundContribution (the band maximum). */
@@ -91,24 +91,24 @@ export function splitPersonalMonth(input: MoneyJobsPersonalInput): MoneyJobsPers
   const dignityState = surplus <= monthlyIncome * MONEY_JOBS_MODEL.dignityFloorRatio;
 
   const emergencyFundTarget = monthlyEssentials * MONEY_JOBS_MODEL.emergencyFundMonths;
-  const emergencyFundFundedRatio =
-    emergencyFundTarget > 0 ? currentSavings / emergencyFundTarget : 1;
+  const gap = emergencyFundTarget - currentSavings;
+  const emergencyFundMissing = gap < 0.5 ? 0 : gap;
 
   // Safety-first step (decision 2): 35% while <25% funded → 25% until funded → 0.
   const { highRate, normalRate, fundedThreshold } = MONEY_JOBS_MODEL.emergencyFundStep;
-  const emergencyFundRate = dignityState
-    ? 0
-    : emergencyFundFundedRatio < fundedThreshold
-      ? highRate
-      : emergencyFundFundedRatio < 1
-        ? normalRate
-        : 0;
+  const emergencyFundRate =
+    dignityState || emergencyFundMissing === 0
+      ? 0
+      : currentSavings / emergencyFundTarget < fundedThreshold
+        ? highRate
+        : normalRate;
 
   // Bucket 2 — working money is the FULL surplus (0 in the dignity state).
   const working = dignityState ? 0 : surplus;
   // The emergency fund is working money's first job (a share of working money),
   // not a carve-out that shrinks it.
-  const emergencyFundContribution = working * emergencyFundRate;
+  // Never more than is missing: the rest is free for other goals (docs #452).
+  const emergencyFundContribution = Math.min(working * emergencyFundRate, emergencyFundMissing);
   const workingForGoals = working - emergencyFundContribution;
   const workingForGoalsIdeal = workingForGoals * MONEY_JOBS_MODEL.prudenceFactor;
   // Reconcile invariant (M4, two-bucket form): essentials + working === income
@@ -121,7 +121,7 @@ export function splitPersonalMonth(input: MoneyJobsPersonalInput): MoneyJobsPers
     working,
     emergencyFundTarget,
     emergencyFundCurrent: currentSavings,
-    emergencyFundFundedRatio,
+    emergencyFundMissing,
     emergencyFundRate,
     emergencyFundContribution,
     workingForGoals,

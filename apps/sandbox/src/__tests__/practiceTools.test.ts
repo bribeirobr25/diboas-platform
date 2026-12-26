@@ -191,6 +191,10 @@ describe('the packed calculators', () => {
         file.contextual.maximum,
       ])
         expect(page.text()).not.toContain(gone);
+      // Never more than is missing: 1 of 6,000.
+      await page.type('2000', '1000', '5999');
+      const one = { en: '$1', 'pt-BR': 'R$ 1' }[l] ?? '1 €';
+      expect(seen()).toMatch(new RegExp(`${heard} ${one.replace('$', '\\$')}(?!\\d|[.,]\\d)`));
       // A full fund: no card that sends 0 somewhere, and nothing about it for a screen reader.
       await page.type('2000', '1000', '900000');
       expect(page.text()).toContain(words[0]);

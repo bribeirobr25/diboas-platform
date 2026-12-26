@@ -31,6 +31,7 @@ const SAYS = {
     timeline: 'When your emergency fund reaches its target',
     projections: 'What your working money could become in 5 and 10 years',
     runway: 'Your runway read and what protects it',
+    idleComparison: 'What your ideal excess could earn in 12 months, compared with your bank',
     nextSteps: 'The next step for each job',
     full: 'Your emergency fund is fully funded. All your working money is free for other goals.',
     fund: 'Emergency Fund',
@@ -39,6 +40,8 @@ const SAYS = {
     timeline: 'Quando sua reserva de emergência chega à meta',
     projections: 'O que seu dinheiro que trabalha pode virar em 5 e 10 anos',
     runway: 'Sua leitura de runway e o que a protege',
+    idleComparison:
+      'Quanto seu excedente ideal poderia render em 12 meses, em comparação com o seu banco',
     nextSteps: 'O próximo passo de cada função',
     full: 'Sua reserva de emergência está completa. Todo o seu dinheiro que trabalha fica livre para outros objetivos.',
     fund: 'Reserva de Emergência',
@@ -47,14 +50,18 @@ const SAYS = {
     timeline: 'Cuándo llega tu fondo de emergencia a su meta',
     projections: 'En qué podría convertirse tu dinero que trabaja en 5 y 10 años',
     runway: 'Tu lectura de runway y qué la protege',
+    idleComparison:
+      'Cuánto podría generar tu excedente ideal en 12 meses, en comparación con tu banco',
     nextSteps: 'El siguiente paso de cada función',
     full: 'Tu fondo de emergencia está completo. Todo tu dinero que trabaja queda libre para otros objetivos.',
-    fund: 'Fondo de Emergencia',
+    fund: 'Fondo de emergencia',
   },
   de: {
     timeline: 'Wann dein Notgroschen sein Ziel erreicht',
     projections: 'Was dein arbeitendes Geld in 5 und 10 Jahren werden könnte',
     runway: 'Deine Runway-Einschätzung und was sie schützt',
+    idleComparison:
+      'Was dein idealer Überschuss in 12 Monaten erwirtschaften könnte, verglichen mit deiner Bank',
     nextSteps: 'Der nächste Schritt für jede Aufgabe',
     full: 'Dein Notgroschen ist voll. Dein gesamtes arbeitendes Geld ist frei für andere Ziele.',
     fund: 'Notgroschen',
@@ -67,9 +74,14 @@ const STATES = {
   'a fund to fill': { side: 'personal', amounts: ['3000', '2000', '100'] },
   'a fund one short of its target': { side: 'personal', amounts: ['3000', '2000', '11999'] },
   'a full fund': { side: 'personal', amounts: ['3000', '2000', '12000'] },
+  'a full fund but for some cents': { side: 'personal', amounts: ['3000', '2000', '11999.60'] },
   'no essentials': { side: 'personal', amounts: ['3000', '0', '0'] },
   'a business on its runway': { side: 'business', amounts: ['4000', '10000', '30000'] },
   'a business with spare cash': { side: 'business', amounts: ['20000', '10000', '90000'] },
+  'a business with spare cash that earns nothing to see': {
+    side: 'business',
+    amounts: ['20000', '10000', '30001'],
+  },
   'a business without spare cash': { side: 'business', amounts: ['20000', '10000', '1000'] },
 } satisfies Record<string, State>;
 
@@ -114,7 +126,8 @@ describe('what the sign-up box of Money Jobs promises', () => {
           ['a full fund', ['projections', 'nextSteps']],
           ['no essentials', ['projections', 'nextSteps']],
           ['a business on its runway', ['runway', 'nextSteps']],
-          ['a business with spare cash', ['nextSteps']],
+          ['a business with spare cash', ['idleComparison', 'nextSteps']],
+          ['a business with spare cash that earns nothing to see', ['nextSteps']],
           ['a business without spare cash', ['nextSteps']],
         ] as const
       ).map(([state, lines]) => [at, state, lines] as const)
@@ -137,6 +150,7 @@ describe('what the sign-up box of Money Jobs promises', () => {
         timeline: /reaches its target in about \d+ months?\./.test(plan),
         projections: /What the ideal working amount could become/.test(plan),
         runway: /Runway leads this plan/.test(plan),
+        idleComparison: /Over 12 months, your ideal excess of/.test(plan),
         nextSteps: /calculator/.test(plan),
       };
       for (const [line, isThere] of Object.entries(holds))
@@ -162,6 +176,7 @@ describe('the emergency fund on the page of Money Jobs', () => {
     cleanup();
     await open(at, STATES['a fund one short of its target']);
     expect(main()).not.toContain(SAYS[at].full);
+    expect(screen.queryByText(SAYS[at].fund, { selector: 'p' })).not.toBeNull();
     expect(main()).toMatch(/12[.,]000/);
   });
 
@@ -171,6 +186,22 @@ describe('the emergency fund on the page of Money Jobs', () => {
     await screen.findByTestId('personal-plan');
     expect(main()).not.toContain(SAYS[at].full);
     expect(screen.queryByText(SAYS[at].fund, { selector: 'p' })).toBeNull();
+  });
+
+  it('should suggest what is missing, and leave the rest for other goals', async () => {
+    await open('en', STATES['a fund one short of its target']);
+    expect(screen.getByText(SAYS.en.fund, { selector: 'p' }).parentElement!.textContent).toMatch(
+      /^Emergency Fund\$1(?!\d|,)/
+    );
+    expect(main()).toContain('$999');
+    expect(main()).not.toContain('$250');
+  });
+
+  it('should call a fund full when only cents are missing', async () => {
+    joined();
+    await open('en', STATES['a full fund but for some cents']);
+    expect((await screen.findByTestId('personal-plan')).textContent).toContain(SAYS.en.full);
+    expect(main()).not.toContain('$12,000');
   });
 
   it('should count one month as one month', async () => {

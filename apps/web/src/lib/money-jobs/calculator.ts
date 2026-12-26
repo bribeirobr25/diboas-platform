@@ -178,7 +178,7 @@ const PLAN_MAX_HORIZON_YEARS = 40;
 export interface MoneyJobsPersonalPlan {
   /** Months to reach the emergency-fund target at the suggested contribution
    *  (conservative-hedged, inflation-adjusted). Null when unreachable;
-   *  0 when already funded. */
+   *  0 when already funded, 1 when the suggestion closes the gap. */
   readonly emergencyFundMonthsToTarget: number | null;
   /** True when the non-USD hedge path applied (the rate labels then read " in USD"). */
   readonly hedged: boolean;
@@ -197,12 +197,16 @@ export function calculateMoneyJobsPersonalPlan(
   result: MoneyJobsPersonalResult,
   snapshot: MarketDataSnapshot
 ): MoneyJobsPersonalPlan | null {
-  const remaining = Math.max(0, result.emergencyFundTarget - result.emergencyFundCurrent);
+  const remaining = result.emergencyFundMissing;
   if (remaining === 0) {
     return { emergencyFundMonthsToTarget: 0, hedged: false };
   }
   if (result.emergencyFundContribution <= 0) {
     return { emergencyFundMonthsToTarget: null, hedged: false };
+  }
+  // The suggestion closes the gap: one month, however prices rise.
+  if (result.emergencyFundContribution >= remaining) {
+    return { emergencyFundMonthsToTarget: 1, hedged: false };
   }
 
   const locale = result.inputEcho.locale;

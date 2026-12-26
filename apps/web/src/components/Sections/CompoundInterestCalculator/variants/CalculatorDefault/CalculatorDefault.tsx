@@ -9,6 +9,7 @@ import {
   calculateCompoundProjectionPathDependent,
   CALCULATOR_EVENTS,
   DEBOUNCE_MS,
+  formatPercent,
   INPUT_BOUNDS,
   LESSON_DEFAULT_INPUT_BY_LOCALE,
   MAX_RETROSPECTIVE_YEARS,
@@ -18,7 +19,7 @@ import {
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
 import { useControlledAmount, useTypedNumber } from '@/lib/tools/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
-import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
+import { isHedgedCurrency, isHedgedDepreciation } from '@/lib/market-data/formulas/hedgePredicate';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
@@ -191,8 +192,8 @@ export function CalculatorDefault({
   // Inside a talk or story the explanation of the years is text: a mark that needs a mouse helps nobody on a phone.
   const yearsInText = isContextual || engine === 'lesson';
   const yearsNote = intl.formatMessage({ id: 'learn-compound-interest.calculator.yearsTooltip' });
-  const contextual = (key: string) =>
-    intl.formatMessage({ id: `tools-shared.contextual.compound.${key}` });
+  const contextual = (key: string, values?: Record<string, string>) =>
+    intl.formatMessage({ id: `tools-shared.contextual.compound.${key}` }, values);
   const disclaimer = intl.formatMessage({
     id: isContextual
       ? 'tools-shared.contextual.compound.disclaimer'
@@ -272,8 +273,13 @@ export function CalculatorDefault({
           <ul className={styles.assumptions}>
             <li>{contextual('rateNote')}</li>
             <li>{contextual('bankNote')}</li>
-            {engine === 'tool' && isHedgedCurrency(LOCALE_CURRENCY[input.locale]) ? (
-              <li>{contextual('currencyNote')}</li>
+            {displayedOutput.depreciation !== undefined &&
+            isHedgedDepreciation(displayedOutput.depreciation) ? (
+              <li>
+                {contextual('currencyNote', {
+                  change: formatPercent(displayedOutput.depreciation * 100, input.locale),
+                })}
+              </li>
             ) : null}
             <li>{contextual('costNote')}</li>
             <li>{yearsNote}</li>

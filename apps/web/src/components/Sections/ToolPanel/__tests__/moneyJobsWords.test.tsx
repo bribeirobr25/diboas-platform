@@ -193,6 +193,20 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
     expect(heard().endsWith(`: ${none}`)).toBe(true);
   });
 
+  it('should suggest no more than is missing', async () => {
+    const region = await openPanel(tool, l);
+    ['3000', '2000', '11999'].forEach((value, i) => type(amounts(region)[i], value));
+    const [one, rest] = {
+      en: ['$1', '$999'],
+      'pt-BR': ['R$ 1', 'R$ 999'],
+      es: ['1 €', '999 €'],
+      de: ['1 €', '999 €'],
+    }[l];
+    const heard = plain([...region.querySelectorAll('[role="status"]')].at(-1)!.textContent);
+    expect(heard.endsWith(`: ${one}`)).toBe(true);
+    expect(plain(results(region).textContent)).toContain(rest);
+  });
+
   it('should send no event of its own', async () => {
     vi.mocked(analyticsService.track).mockClear();
     const region = await openPanel(tool, l);

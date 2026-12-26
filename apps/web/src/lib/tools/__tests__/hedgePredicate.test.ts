@@ -65,6 +65,7 @@ const ENGINES: Record<string, (s: MarketDataSnapshot) => { hedged: boolean; rest
     const result = {
       emergencyFundTarget: 12000,
       emergencyFundCurrent: 2000,
+      emergencyFundMissing: 10000,
       emergencyFundContribution: 300,
       inputEcho: { locale: 'de' },
     } as never;

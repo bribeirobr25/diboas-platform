@@ -133,7 +133,7 @@
       "assumptionsTitle": "What this example assumes",
       "rateNote": "Each example uses the same rate every year. Real results change from year to year and can be negative.",
       "bankNote": "The bank reference is an estimate for the language of this page, not the rate of your account.",
-      "currencyNote": "The three scenario rates are in US dollars. Their results also include an assumed yearly change of the exchange rate, based on past years. It can turn out differently.",
+      "currencyNote": "The three scenario rates are in US dollars. Their results also include an assumed yearly change of the exchange rate, based on past years: the US dollar gains {change} a year against the local currency. It can turn out differently.",
       "costNote": "Costs, taxes and rising prices are not included.",
       "disclaimer": "Educational projection only. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a bank.",
       "lastUpdated": "Calculator assumptions last updated:"
