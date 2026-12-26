@@ -1,2 +1,2 @@
 export { CompoundChart } from './CompoundChart';
-export type { ChartLineStyle } from './CompoundChart';
+export { chartLine } from './chartLines';

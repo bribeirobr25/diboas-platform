@@ -8,15 +8,13 @@ import {
   type SeriesKey,
 } from '@/lib/compound-interest';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
-import { CompoundChart } from '@/components/UI/CompoundChart';
+import { chartLine, CompoundChart } from '@/components/UI/CompoundChart';
 import { LucideIcon, Info } from '@/components/UI/LucideIcon';
-import { LESSON_LINES } from './lessonLines';
 import styles from './CalculatorDefault.module.css';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 
 interface CalculatorOutputsProps {
   output: CalculatorOutput;
-  reducedMotion?: boolean;
   /**
    * 'tool' + a non-USD locale marks each scenario rate " in USD": the tool engine grows the
    * figure in local currency (the rate plus the currency's usual move against the dollar), so
@@ -28,7 +26,6 @@ interface CalculatorOutputsProps {
 
 export function CalculatorOutputs({
   output,
-  reducedMotion,
   engine = 'lesson',
   presentation = 'standard',
 }: CalculatorOutputsProps) {
@@ -39,8 +36,8 @@ export function CalculatorOutputs({
   // their shared labels, and never load the `learn` catalogue these keys live in.
   const isLesson = engine === 'lesson';
   const isContextual = presentation === 'contextual';
-  // Four lines told apart by pattern, none of them stronger than another.
-  const equalLines = isLesson || isContextual;
+  // Talks and stories emphasize no example; a tool page its default scenario (founder ruling P2-c).
+  const emphasized = isLesson || isContextual ? undefined : highlightedScenario;
   const contextual = (key: string) => `tools-shared.contextual.compound.${key}`;
 
   const chartAriaLabel = intl.formatMessage({
@@ -144,12 +141,10 @@ export function CalculatorOutputs({
 
       <CompoundChart
         series={series}
-        highlightedScenario={highlightedScenario}
+        highlightedScenario={emphasized}
         locale={inputEcho.locale}
-        reducedMotion={reducedMotion}
         ariaLabel={chartAriaLabel}
         scenarioLabels={scenarioLabels}
-        lineStyles={equalLines ? LESSON_LINES : undefined}
         tableLabels={{
           scenario: intl.formatMessage({
             id: 'learn-compound-interest.calculator.tableHeaderScenario',
@@ -166,27 +161,20 @@ export function CalculatorOutputs({
       <ul className={styles.legend}>
         {series.map((s) => {
           const tip = scenarioTooltips[s.scenario];
+          const line = chartLine(s.scenario, emphasized);
           return (
             <li key={s.scenario} className={styles.legendItem} data-scenario={s.scenario}>
-              {equalLines ? (
-                <svg className={styles.legendLine} viewBox="0 0 32 8" aria-hidden="true">
-                  <line
-                    x1="0"
-                    x2="32"
-                    y1="4"
-                    y2="4"
-                    stroke={LESSON_LINES[s.scenario].stroke}
-                    strokeWidth={LESSON_LINES[s.scenario].width}
-                    style={{ strokeDasharray: LESSON_LINES[s.scenario].dash ?? 'none' }}
-                  />
-                </svg>
-              ) : (
-                <span
-                  className={styles.legendSwatch}
-                  data-scenario={s.scenario}
-                  aria-hidden="true"
+              <svg className={styles.legendLine} viewBox="0 0 32 8" aria-hidden="true">
+                <line
+                  x1="0"
+                  x2="32"
+                  y1="4"
+                  y2="4"
+                  stroke={line.stroke}
+                  strokeWidth={line.width}
+                  style={{ strokeDasharray: line.dash ?? 'none' }}
                 />
-              )}
+              </svg>
               <span className={styles.legendLabel}>
                 {scenarioLabels[s.scenario]}
                 {tip && (

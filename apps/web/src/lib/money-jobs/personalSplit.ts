@@ -45,12 +45,12 @@ export interface MoneyJobsPersonalSplit {
    *  emergencyFundMonths (flat 6). A goal, not a standing bucket. */
   readonly emergencyFundTarget: number;
   readonly emergencyFundCurrent: number;
-  /** Target − current, never below 0. Less than half a unit is nothing: amounts are shown without cents. */
+  /** Target − current as the page shows them, in whole units (5.1190), never below 0. */
   readonly emergencyFundMissing: number;
   /** Safety-first step rate of this month: 0.35 / 0.25 / 0. The amount it gives stops at what is missing. */
   readonly emergencyFundRate: number;
   /** This month's suggested contribution to the emergency fund, taken from
-   *  working money: working × emergencyFundRate, never more than is missing. */
+   *  working money: working × emergencyFundRate in whole units, never more than is missing. */
   readonly emergencyFundContribution: number;
   /** Working money left for other goals after the emergency fund's share:
    *  working − emergencyFundContribution (the band maximum). */
@@ -91,8 +91,11 @@ export function splitPersonalMonth(input: MoneyJobsPersonalInput): MoneyJobsPers
   const dignityState = surplus <= monthlyIncome * MONEY_JOBS_MODEL.dignityFloorRatio;
 
   const emergencyFundTarget = monthlyEssentials * MONEY_JOBS_MODEL.emergencyFundMonths;
-  const gap = emergencyFundTarget - currentSavings;
-  const emergencyFundMissing = gap < 0.5 ? 0 : gap;
+  // From the amounts a reader sees: "target 10,200, you have 10,200" leaves nothing to suggest (5.1190).
+  const emergencyFundMissing = Math.max(
+    0,
+    Math.round(emergencyFundTarget) - Math.round(currentSavings)
+  );
 
   // Safety-first step (decision 2): 35% while <25% funded → 25% until funded → 0.
   const { highRate, normalRate, fundedThreshold } = MONEY_JOBS_MODEL.emergencyFundStep;
@@ -107,8 +110,12 @@ export function splitPersonalMonth(input: MoneyJobsPersonalInput): MoneyJobsPers
   const working = dignityState ? 0 : surplus;
   // The emergency fund is working money's first job (a share of working money),
   // not a carve-out that shrinks it.
-  // Never more than is missing: the rest is free for other goals (docs #452).
-  const emergencyFundContribution = Math.min(working * emergencyFundRate, emergencyFundMissing);
+  // Never more than is missing: the rest is free for other goals (docs #452). Whole units, so that the two parts add
+  // up to the working money as shown (376 + 1,127 was 1,503 of 1,502).
+  const emergencyFundContribution = Math.min(
+    Math.round(working * emergencyFundRate),
+    emergencyFundMissing
+  );
   const workingForGoals = working - emergencyFundContribution;
   const workingForGoalsIdeal = workingForGoals * MONEY_JOBS_MODEL.prudenceFactor;
   // Reconcile invariant (M4, two-bucket form): essentials + working === income

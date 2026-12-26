@@ -234,27 +234,7 @@
   font-size: var(--font-size-sm);
 }
 
-.legendSwatch {
-  flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: var(--radius-sm);
-}
-
-.legendSwatch[data-scenario='bank'] {
-  background: var(--color-slate-500);
-}
-.legendSwatch[data-scenario='conservative'] {
-  background: var(--color-teal-300);
-}
-.legendSwatch[data-scenario='historical'] {
-  background: var(--color-teal-500);
-}
-.legendSwatch[data-scenario='optimistic'] {
-  background: var(--color-teal-700);
-}
-
-/* The line's colour and pattern (Talk 1). On a phone the chart is scaled down and this is not. */
+/* The line's colour and pattern as in the chart. On a phone the chart is scaled down and this is not. */
 .legendLine {
   flex-shrink: 0;
   width: var(--spacing-3xl);
