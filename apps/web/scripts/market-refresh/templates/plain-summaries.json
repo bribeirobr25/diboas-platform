@@ -3,110 +3,110 @@
   "HOSTILE": {
     "standing": [
       {
-        "en": "It's a hostile month for Bitcoin: nearly everything we track is working against the price. What we're watching: {watching}.",
-        "pt-BR": "É um mês hostil para o Bitcoin: quase tudo o que acompanhamos está pesando contra o preço. O que estamos observando: {watching}.",
-        "es": "Es un mes hostil para Bitcoin: casi todo lo que seguimos está en contra del precio. Lo que observamos: {watching}.",
-        "de": "Es ist ein ungünstiger Monat für Bitcoin: Fast alles, was wir verfolgen, arbeitet gegen den Preis. Worauf wir achten: {watching}."
+        "en": "Our reading for Bitcoin is hostile right now: few or none of the conditions we track are favorable. What we're watching: {watching}.",
+        "pt-BR": "Nossa leitura do Bitcoin está hostil neste momento: poucas ou nenhuma das condições que acompanhamos são favoráveis. O que estamos observando: {watching}.",
+        "es": "Nuestra lectura de Bitcoin es hostil en este momento: pocas o ninguna de las condiciones que seguimos son favorables. Lo que observamos: {watching}.",
+        "de": "Unsere Einschätzung für Bitcoin ist derzeit ungünstig: Wenige oder keine der Bedingungen, die wir verfolgen, sind günstig. Worauf wir achten: {watching}."
       },
       {
-        "en": "The monthly reading is hostile: nearly all of our measures are working against Bitcoin. What we're watching: {watching}.",
-        "pt-BR": "A leitura do mês é hostil: quase todos os nossos medidores estão pesando contra o Bitcoin. O que estamos observando: {watching}.",
-        "es": "La lectura del mes es hostil: casi todos nuestros indicadores están en contra de Bitcoin. Lo que observamos: {watching}.",
-        "de": "Die Lage im Monat ist ungünstig: Fast alle unsere Kennzahlen arbeiten gegen Bitcoin. Worauf wir achten: {watching}."
+        "en": "Taken together, our reading is hostile: almost none of the conditions we track are favorable. What we're watching: {watching}.",
+        "pt-BR": "No conjunto, nossa leitura é hostil: quase nenhuma das condições que acompanhamos é favorável. O que estamos observando: {watching}.",
+        "es": "En conjunto, nuestra lectura es hostil: casi ninguna de las condiciones que seguimos es favorable. Lo que observamos: {watching}.",
+        "de": "Insgesamt ist unsere Einschätzung ungünstig: Kaum eine der Bedingungen, die wir verfolgen, ist günstig. Worauf wir achten: {watching}."
       },
       {
-        "en": "Over the month, the reading is hostile: almost nothing we track supports the price. What we're watching: {watching}.",
-        "pt-BR": "No mês, a leitura é hostil: quase nada do que acompanhamos sustenta o preço. O que estamos observando: {watching}.",
-        "es": "En el mes, la lectura es hostil: casi nada de lo que seguimos sostiene el precio. Lo que observamos: {watching}.",
-        "de": "Im Monat ist die Lage ungünstig: Fast nichts, was wir verfolgen, stützt den Preis. Worauf wir achten: {watching}."
+        "en": "For now, our reading is hostile: we see few favorable conditions, if any. What we're watching: {watching}.",
+        "pt-BR": "Por enquanto, nossa leitura é hostil: vemos poucas condições favoráveis, ou nenhuma. O que estamos observando: {watching}.",
+        "es": "Por ahora, nuestra lectura es hostil: vemos pocas condiciones favorables, o ninguna. Lo que observamos: {watching}.",
+        "de": "Im Moment ist unsere Einschätzung ungünstig: Günstige Bedingungen sehen wir kaum. Worauf wir achten: {watching}."
       }
     ]
   },
   "DEFENSIVE": {
     "standing": [
       {
-        "en": "It's a cautious, defensive month for Bitcoin: more of what we track leans against the price than for it. What we're watching: {watching}.",
-        "pt-BR": "É um mês cauteloso e defensivo para o Bitcoin: mais coisas que acompanhamos pesam contra o preço do que a favor. O que estamos observando: {watching}.",
-        "es": "Es un mes cauto y defensivo para Bitcoin: la balanza de lo que seguimos se inclina en contra del precio. Lo que observamos: {watching}.",
-        "de": "Es ist ein vorsichtiger, defensiver Monat für Bitcoin: Die Waage dessen, was wir verfolgen, neigt sich gegen den Preis. Worauf wir achten: {watching}."
+        "en": "Our reading for Bitcoin is defensive right now: the favorable conditions weigh less than the others. What we're watching: {watching}.",
+        "pt-BR": "Nossa leitura do Bitcoin está defensiva neste momento: as condições favoráveis pesam menos do que as outras. O que estamos observando: {watching}.",
+        "es": "Nuestra lectura de Bitcoin es defensiva en este momento: las condiciones favorables pesan menos que las demás. Lo que observamos: {watching}.",
+        "de": "Unsere Einschätzung für Bitcoin ist derzeit defensiv: Die günstigen Bedingungen wiegen weniger als die übrigen. Worauf wir achten: {watching}."
       },
       {
-        "en": "The monthly reading is defensive: on balance, what we track is tilted against the price. What we're watching: {watching}.",
-        "pt-BR": "A leitura do mês é defensiva: no balanço, o que acompanhamos está inclinado contra o preço. O que estamos observando: {watching}.",
-        "es": "La lectura del mes es defensiva: en conjunto, lo que seguimos está inclinado en contra del precio. Lo que observamos: {watching}.",
-        "de": "Die Lage im Monat ist defensiv: Unterm Strich neigt sich das, was wir verfolgen, gegen den Preis. Worauf wir achten: {watching}."
+        "en": "Taken together, our reading is defensive: some conditions are favorable, but the others weigh more. What we're watching: {watching}.",
+        "pt-BR": "No conjunto, nossa leitura é defensiva: algumas condições são favoráveis, mas as outras pesam mais. O que estamos observando: {watching}.",
+        "es": "En conjunto, nuestra lectura es defensiva: algunas condiciones son favorables, pero las demás pesan más. Lo que observamos: {watching}.",
+        "de": "Insgesamt ist unsere Einschätzung defensiv: Einige Bedingungen sind günstig, aber die übrigen wiegen schwerer. Worauf wir achten: {watching}."
       },
       {
-        "en": "Over the month, the reading is defensive: more of what we track leans against the price than for it. What we're watching: {watching}.",
-        "pt-BR": "No mês, a leitura é defensiva: mais do quadro pende contra o preço do que a favor. O que estamos observando: {watching}.",
-        "es": "En el mes, la lectura es defensiva: la balanza está inclinada en contra del precio. Lo que observamos: {watching}.",
-        "de": "Im Monat ist die Lage defensiv: Ein größerer Teil des Feldes neigt sich gegen den Preis als dafür. Worauf wir achten: {watching}."
+        "en": "For now, our reading is defensive: the balance of the conditions we track tips to the unfavorable side. What we're watching: {watching}.",
+        "pt-BR": "Por enquanto, nossa leitura é defensiva: a balança das condições que acompanhamos pende para o lado desfavorável. O que estamos observando: {watching}.",
+        "es": "Por ahora, nuestra lectura es defensiva: la balanza se inclina hacia el lado desfavorable. Lo que observamos: {watching}.",
+        "de": "Im Moment ist unsere Einschätzung defensiv: Die Waage neigt sich zur ungünstigen Seite. Worauf wir achten: {watching}."
       }
     ]
   },
   "NEUTRAL_MIXED": {
     "standing": [
       {
-        "en": "It's a mixed month for Bitcoin: the signals are split almost evenly, some helping, some not. What we're watching: {watching}.",
-        "pt-BR": "É um mês misto para o Bitcoin: os sinais estão divididos quase por igual, alguns ajudando, outros não. O que estamos observando: {watching}.",
-        "es": "Es un mes mixto para Bitcoin: las señales están divididas casi por igual, algunas ayudan y otras no. Lo que observamos: {watching}.",
-        "de": "Es ist ein gemischter Monat für Bitcoin: Die Signale sind fast gleich verteilt, manches hilft, manches nicht. Worauf wir achten: {watching}."
+        "en": "Our reading for Bitcoin is mixed right now: some of the conditions we track are favorable, and others are not. What we're watching: {watching}.",
+        "pt-BR": "Nossa leitura do Bitcoin está mista neste momento: algumas das condições que acompanhamos são favoráveis, e outras não. O que estamos observando: {watching}.",
+        "es": "Nuestra lectura de Bitcoin es mixta en este momento: algunas de las condiciones que seguimos son favorables y otras no. Lo que observamos: {watching}.",
+        "de": "Unsere Einschätzung für Bitcoin ist derzeit gemischt: Einige der Bedingungen, die wir verfolgen, sind günstig, andere nicht. Worauf wir achten: {watching}."
       },
       {
-        "en": "The monthly reading is mixed: about half of what we track leans one way, half the other. What we're watching: {watching}.",
-        "pt-BR": "A leitura do mês é mista: cerca de metade do que acompanhamos pende para um lado, metade para o outro. O que estamos observando: {watching}.",
-        "es": "La lectura del mes es mixta: aproximadamente la mitad de lo que seguimos se inclina a un lado y la mitad al otro. Lo que observamos: {watching}.",
-        "de": "Die Lage im Monat ist gemischt: Etwa die Hälfte dessen, was wir verfolgen, neigt sich hierhin, die Hälfte dorthin. Worauf wir achten: {watching}."
+        "en": "Taken together, our reading is mixed: we see favorable conditions, and others that are not. What we're watching: {watching}.",
+        "pt-BR": "No conjunto, nossa leitura é mista: vemos condições favoráveis e outras que não são. O que estamos observando: {watching}.",
+        "es": "En conjunto, nuestra lectura es mixta: vemos condiciones favorables y otras que no lo son. Lo que observamos: {watching}.",
+        "de": "Insgesamt ist unsere Einschätzung gemischt: Wir sehen günstige Bedingungen und andere, die es nicht sind. Worauf wir achten: {watching}."
       },
       {
-        "en": "Over the month, the reading is neutral: what we track is close to even, with no side in charge. What we're watching: {watching}.",
-        "pt-BR": "No mês, a leitura é neutra: o quadro está perto do empate, sem nenhum lado no comando. O que estamos observando: {watching}.",
-        "es": "En el mes, la lectura es neutral: las señales están cerca del empate, sin ningún lado al mando. Lo que observamos: {watching}.",
-        "de": "Im Monat ist die Lage neutral: Das Feld ist nah am Gleichstand, keine Seite am Ruder. Worauf wir achten: {watching}."
+        "en": "For now, our reading is neutral: the score sits around the middle of our scale. What we're watching: {watching}.",
+        "pt-BR": "Por enquanto, nossa leitura é neutra: a nota está perto do meio da nossa escala. O que estamos observando: {watching}.",
+        "es": "Por ahora, nuestra lectura es neutral: la puntuación está cerca del centro de la escala. Lo que observamos: {watching}.",
+        "de": "Im Moment ist unsere Einschätzung neutral: Der Wert liegt nahe der Mitte unserer Skala. Worauf wir achten: {watching}."
       }
     ]
   },
   "CONSTRUCTIVE": {
     "standing": [
       {
-        "en": "It's a constructive month for Bitcoin: more of what we track leans in the price's favor than against it. What we're watching: {watching}.",
-        "pt-BR": "É um mês construtivo para o Bitcoin: mais coisas que acompanhamos pendem a favor do preço do que contra. O que estamos observando: {watching}.",
-        "es": "Es un mes constructivo para Bitcoin: la balanza de lo que seguimos se inclina a favor del precio. Lo que observamos: {watching}.",
-        "de": "Es ist ein konstruktiver Monat für Bitcoin: Die Waage dessen, was wir verfolgen, neigt sich zugunsten des Preises. Worauf wir achten: {watching}."
+        "en": "Our reading for Bitcoin is constructive right now: most of the conditions we track are favorable. What we're watching: {watching}.",
+        "pt-BR": "Nossa leitura do Bitcoin está construtiva neste momento: a maioria das condições que acompanhamos é favorável. O que estamos observando: {watching}.",
+        "es": "Nuestra lectura de Bitcoin es constructiva en este momento: la mayoría de las condiciones que seguimos es favorable. Lo que observamos: {watching}.",
+        "de": "Unsere Einschätzung für Bitcoin ist derzeit konstruktiv: Die meisten Bedingungen, die wir verfolgen, sind günstig. Worauf wir achten: {watching}."
       },
       {
-        "en": "The monthly reading is constructive: on balance, the signals lean toward the price. That describes the data; it is not a promise. What we're watching: {watching}.",
-        "pt-BR": "A leitura do mês é construtiva: no balanço, os sinais pendem a favor do preço. Isso descreve os dados; não é uma promessa. O que estamos observando: {watching}.",
-        "es": "La lectura del mes es constructiva: en conjunto, las señales se inclinan a favor del precio. Eso describe los datos; no es una promesa. Lo que observamos: {watching}.",
-        "de": "Die Lage im Monat ist konstruktiv: Unterm Strich neigen sich die Signale zugunsten des Preises. Das beschreibt die Daten; es ist kein Versprechen. Worauf wir achten: {watching}."
+        "en": "Taken together, our reading is constructive: the favorable side weighs more. That describes the data; it is not a promise. What we're watching: {watching}.",
+        "pt-BR": "No conjunto, nossa leitura é construtiva: o lado favorável pesa mais. Isso descreve os dados; não é uma promessa. O que estamos observando: {watching}.",
+        "es": "En conjunto, nuestra lectura es constructiva: el lado favorable pesa más. Eso describe los datos; no es una promesa. Lo que observamos: {watching}.",
+        "de": "Insgesamt ist unsere Einschätzung konstruktiv: Das Günstige überwiegt. Das beschreibt die Daten; es ist kein Versprechen. Worauf wir achten: {watching}."
       },
       {
-        "en": "Over the month, the reading is constructive: more of what we track leans toward the price than against it. What we're watching: {watching}.",
-        "pt-BR": "No mês, a leitura é construtiva: mais do quadro pende a favor do preço do que contra. O que estamos observando: {watching}.",
-        "es": "En el mes, la lectura es constructiva: la balanza está inclinada a favor del precio. Lo que observamos: {watching}.",
-        "de": "Im Monat ist die Lage konstruktiv: Ein größerer Teil des Feldes neigt sich zugunsten des Preises als dagegen. Worauf wir achten: {watching}."
+        "en": "For now, our reading is constructive: the balance of the conditions we track tips to the favorable side. What we're watching: {watching}.",
+        "pt-BR": "Por enquanto, nossa leitura é construtiva: a balança das condições que acompanhamos pende para o lado favorável. O que estamos observando: {watching}.",
+        "es": "Por ahora, nuestra lectura es constructiva: la balanza se inclina hacia el lado favorable. Lo que observamos: {watching}.",
+        "de": "Im Moment ist unsere Einschätzung konstruktiv: Die Waage neigt sich zur günstigen Seite. Worauf wir achten: {watching}."
       }
     ]
   },
   "VERY_FAVORABLE": {
     "standing": [
       {
-        "en": "It's a very favorable month for Bitcoin: almost everything we track is lined up in the price's favor. What we're watching: {watching}.",
-        "pt-BR": "É um mês muito favorável para o Bitcoin: quase tudo o que acompanhamos está alinhado a favor do preço. O que estamos observando: {watching}.",
-        "es": "Es un mes muy favorable para Bitcoin: casi todo lo que seguimos está alineado a favor del precio. Lo que observamos: {watching}.",
-        "de": "Es ist ein sehr günstiger Monat für Bitcoin: Fast alles, was wir verfolgen, ist zugunsten des Preises ausgerichtet. Worauf wir achten: {watching}."
+        "en": "Our reading for Bitcoin is very favorable right now: nearly all of the conditions we track are met. What we're watching: {watching}.",
+        "pt-BR": "Nossa leitura do Bitcoin está muito favorável neste momento: quase todas as condições que acompanhamos se cumprem. O que estamos observando: {watching}.",
+        "es": "Nuestra lectura de Bitcoin es muy favorable en este momento: se cumplen casi todas las condiciones que seguimos. Lo que observamos: {watching}.",
+        "de": "Unsere Einschätzung für Bitcoin ist derzeit sehr günstig: Fast alle unsere Bedingungen sind erfüllt. Worauf wir achten: {watching}."
       },
       {
-        "en": "The monthly reading is very favorable: nearly all of what we track is aligned toward the price. What we're watching: {watching}.",
-        "pt-BR": "A leitura do mês é muito favorável: quase todo o quadro está alinhado a favor do preço. O que estamos observando: {watching}.",
-        "es": "La lectura del mes es muy favorable: casi todo el conjunto está alineado a favor del precio. Lo que observamos: {watching}.",
-        "de": "Die Lage im Monat ist sehr günstig: Fast das ganze Feld ist zugunsten des Preises ausgerichtet. Worauf wir achten: {watching}."
+        "en": "Taken together, our reading is very favorable: of the conditions we track, almost all are met. What we're watching: {watching}.",
+        "pt-BR": "No conjunto, nossa leitura é muito favorável: das condições que acompanhamos, quase todas se cumprem. O que estamos observando: {watching}.",
+        "es": "En conjunto, nuestra lectura es muy favorable: de las condiciones que seguimos, se cumplen casi todas. Lo que observamos: {watching}.",
+        "de": "Insgesamt ist unsere Einschätzung sehr günstig: Von den Bedingungen, die wir verfolgen, sind fast alle erfüllt. Worauf wir achten: {watching}."
       },
       {
-        "en": "Over the month, the reading is very favorable: almost all of what we track supports the price. What we're watching: {watching}.",
-        "pt-BR": "No mês, a leitura é muito favorável: quase tudo o que acompanhamos sustenta o preço. O que estamos observando: {watching}.",
-        "es": "En el mes, la lectura es muy favorable: casi todo lo que seguimos sostiene el precio. Lo que observamos: {watching}.",
-        "de": "Im Monat ist die Lage sehr günstig: Fast alles, was wir verfolgen, stützt den Preis. Worauf wir achten: {watching}."
+        "en": "For now, our reading is very favorable: almost every condition we track is met. What we're watching: {watching}.",
+        "pt-BR": "Por enquanto, nossa leitura é muito favorável: as condições são quase todas favoráveis. O que estamos observando: {watching}.",
+        "es": "Por ahora, nuestra lectura es muy favorable: casi todas las condiciones que seguimos se cumplen. Lo que observamos: {watching}.",
+        "de": "Im Moment ist unsere Einschätzung sehr günstig: Beinahe jede Bedingung, die wir verfolgen, ist erfüllt. Worauf wir achten: {watching}."
       }
     ]
   }

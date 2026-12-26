@@ -200,7 +200,6 @@ describe('market page layout and links', () => {
     const { container } = render(
       <MarketCtaBand
         locale="en"
-        cadence="c"
         headline="h"
         body="b"
         shareLabel="s"
@@ -289,6 +288,19 @@ describe('market page layout and links', () => {
       es: 'Todos los datos provienen de diBoaS Analytics.',
       de: 'Alle Daten stammen von diBoaS Analytics.',
     };
+    const BITCOIN_NOTES: Record<string, string> = {
+      en: 'The scores on this page are calculated by diBoaS Analytics.',
+      'pt-BR': 'As notas desta página são calculadas pelo diBoaS Analytics.',
+      es: 'Las puntuaciones de esta página las calcula diBoaS Analytics.',
+      de: 'Die Werte auf dieser Seite werden von diBoaS Analytics berechnet.',
+    };
+    const viewNote = (locale: string, ns: string): unknown =>
+      JSON.parse(
+        readFileSync(
+          join(__dirname, `../../../../../../packages/i18n/translations/${locale}/${ns}.json`),
+          'utf8'
+        )
+      ).dashboard?.dataSource;
     for (const [locale, note] of Object.entries(NOTES)) {
       const json = JSON.parse(
         readFileSync(
@@ -297,6 +309,10 @@ describe('market page layout and links', () => {
         )
       ) as { dashboard: Record<string, string> };
       expect(json.dashboard.dataSource, locale).toBe(note);
+      // The Bitcoin view names an outside source, so its own namespace has its own note
+      // (founder 2026-12-23). The other views show no such source and keep the first sentence.
+      expect(viewNote(locale, 'market-bitcoin'), locale).toBe(BITCOIN_NOTES[locale]);
+      expect(viewNote(locale, 'market-backdrop'), locale).toBeUndefined();
       for (const gone of [
         'methodologyTitle',
         'methodologyLead',

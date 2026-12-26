@@ -6,8 +6,8 @@
     "ogDescription": "Dólar, rendimientos y liquidez: las condiciones detrás de los mercados, leídas con serenidad cada semana."
   },
   "hero": {
-    "kicker": "El entorno macro",
-    "subtitle": "El dólar, el precio del dinero y cuánto dinero circula: las condiciones detrás de los mercados."
+    "subtitle": "El dólar, el precio del dinero y cuánto dinero circula: las condiciones detrás de los mercados.",
+    "title": "Adelaide Market: entorno macro"
   },
   "conditions": {
     "title": "Las tres condiciones",
@@ -24,7 +24,7 @@
     "liquidity": {
       "title": "La liquidez",
       "active": "En expansión",
-      "inactive": "En contracción"
+      "inactive": "Sin crecer"
     },
     "unavailable": "No disponible"
   },
@@ -32,5 +32,14 @@
     "dollar": "Este indicador sigue al dólar estadounidense frente a las principales monedas del mundo (el índice amplio del dólar). Cuando el dólar se debilita, el dinero en el mundo tiende a conseguirse con más facilidad; cuando se mantiene firme, el dinero sigue difícil de conseguir.",
     "rates": "Es lo que paga el Gobierno de Estados Unidos por pedir dinero prestado a 10 años (el rendimiento del Treasury a 10 años): el precio base del dinero. Cuando cede, las demás inversiones tienen un listón más bajo que superar; cuando se mantiene firme, el listón sube.",
     "liquidity": "Es el total de dinero que circula en la economía de Estados Unidos (M2). Cuando crece, los mercados tienen un trasfondo favorable; cuando se encoge, ese apoyo se retira."
+  },
+  "life": "Un viaje que se paga en otra moneda puede acabar costando más o menos según el tipo de cambio, y las condiciones de un préstamo nuevo pueden variar cuando varía el precio del dinero. Las cifras de esta página vienen de Estados Unidos y de una media amplia de monedas: no son el tipo de cambio de tu viaje ni el interés que te ofrece tu banco.",
+  "examples": {
+    "dollar": "Piensa en un viaje que cuesta 1.000 dólares estadounidenses. Si cada dólar vale 0,85 €, el viaje cuesta 850 €. Si pasa a valer 0,95 €, ese mismo viaje cuesta 950 €, sin contar comisiones.\n\nEl viaje es el mismo. Lo que ha cambiado es cuánto cuesta en euros. Estas cifras son inventadas, solo para entender cómo funciona el cambio de moneda; no son la cotización de hoy.",
+    "loan": "El interés es el precio de usar dinero prestado. Cuando ese precio cambia, las condiciones de los préstamos nuevos también pueden cambiar. Eso no significa necesariamente que vayan a cambiar las cuotas de un préstamo que ya tienes. Depende de lo que se acordó.",
+    "bankTitle": "¿Por qué el interés del banco central no es el mismo que el de mi banco?",
+    "bank": "El banco central fija un tipo de referencia que influye en la economía. Pero el banco donde tienes tu cuenta ofrece préstamos con sus propias condiciones y costes. Por eso, cuando cambia el tipo de referencia, no significa que todos los préstamos cambien en la misma medida.",
+    "ratesNote": "La cifra de esta fila no es ninguno de los dos. Es la rentabilidad de mercado de los bonos del Gobierno de Estados Unidos a diez años: una forma de ver el precio del dinero.",
+    "money": "Piensa en el mercado de tu barrio. Cuando la gente tiene más dinero en el bolsillo y en la cuenta, algunos compran más. Eso puede ser bueno para las ventas de los puestos. Pero otros prefieren guardar ese dinero.\n\nPor eso, saber que hay más dinero en la economía nos ayuda a entender la situación, pero no nos dice qué hará la gente con él."
   }
 }

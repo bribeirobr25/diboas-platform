@@ -460,7 +460,7 @@ Defined in `apps/web/src/lib/market/constants.ts`; sent by `MarketInteractionTra
 | Event                              | Fires when                                                                               | Caller parameters   |
 | ---------------------------------- | ---------------------------------------------------------------------------------------- | ------------------- |
 | `market_memo_opened`               | the scored view's weekly memo, or the Backdrop's "what is behind" depth, is first opened | `view`              |
-| `market_signal_group_opened`       | a scored-view signal row is first opened                                                 | `view`, `group`     |
+| `market_signal_group_opened`       | a scored-view signal row is first opened (never the row that starts open, the ETF bars)  | `view`, `group`     |
 | `market_backdrop_explainer_opened` | a Backdrop condition row is first opened                                                 | `view`, `condition` |
 | `market_view_switched`             | a view tab or an umbrella card leads to another view                                     | `from`, `to`        |
 

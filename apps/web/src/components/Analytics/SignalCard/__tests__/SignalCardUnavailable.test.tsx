@@ -38,12 +38,7 @@ const unavailableWord = (locale: Locale): string =>
   ).dashboard.freshness.UNAVAILABLE;
 
 const fill = (t: string) =>
-  t
-    .replace('{points}', '0')
-    .replace('{max}', '2')
-    .replace('{snapshots}', '3')
-    .replace('{warmupTarget}', '5')
-    .replace('{positives}', '1');
+  t.replace('{points}', '0').replace('{max}', '2').replace('{positives}', '1');
 
 function group(
   status: SignalGroup['status'],
@@ -63,7 +58,7 @@ function group(
       {
         id: 'ETF-01',
         category: 'INSTITUTIONAL_DEMAND',
-        title: 'Positive ETF Flows',
+        title: 'ETF Flows',
         state,
         points_awarded: 0,
         max_points: 2,
@@ -129,7 +124,7 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     );
   });
 
-  it('should show both sentences in the open body, and give assistive tech the reason once', () => {
+  it('should give the reason once, on the row itself, and the sentence of the measure in the open body', () => {
     // happy-dom does not apply the closed <details> hiding, so this asserts the
     // CONTENT of the open state; the open/closed rendering itself is checked in
     // a real browser (the PR's visual pass).
@@ -138,19 +133,19 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     details.open = true;
     const reason = fill(groupTpl.suspended[locale]);
     const body = details.querySelector('summary + div');
-    expect(body?.textContent).toContain(reason);
+    expect(details.querySelector('summary')?.textContent).toContain(reason);
     expect(body?.textContent).toContain(fill(signalTpl.UNAVAILABLE.variants.suspended[locale]));
     expect(occurrences(accessibleText(details), reason)).toBe(1);
   });
 
-  it('should not call a warm-up "suspended": the accessible text follows the cause', () => {
-    const warmUp = group(
+  it('should not call a missing week "suspended": the accessible text follows the cause', () => {
+    const missingWeek = group(
       'UNAVAILABLE',
       'UNAVAILABLE',
       groupTpl.unavailable[locale],
       signalTpl.UNAVAILABLE[locale]
     );
-    const { container } = render(<SignalCard data={warmUp} unavailableLabel={word} />);
+    const { container } = render(<SignalCard data={missingWeek} unavailableLabel={word} />);
     const text = accessibleRowText(container);
     expect(text).toContain(fill(groupTpl.unavailable[locale]));
     expect(text).not.toMatch(SUSPENDED_WORD[locale]);
@@ -172,10 +167,39 @@ describe.each(LOCALES)('SignalCard — unavailable group (%s)', (locale) => {
     expect(container.querySelector('details')?.getAttribute('data-status')).toBe('WEAK');
     expect(container.querySelector('summary')?.textContent).not.toContain(word);
     expect(bar(container)).not.toBeNull();
-    expect(squash(accessibleRowText(container))).toBe(squash('0/2 Institutional Demand'));
-    // An evaluated group's sentence is read in its open body, as before.
+    // The group's sentence stands on the closed row (docs #368), and only there.
+    expect(squash(accessibleRowText(container))).toBe(
+      squash(`0/2 Institutional Demand ${fill(groupTpl.weak[locale])}`)
+    );
     expect(
       occurrences(accessibleText(container.querySelector('details')), fill(groupTpl.weak[locale]))
     ).toBe(1);
+  });
+});
+
+/** Bars belong in sight: the row that carries them starts open, and says so to the tracker, which
+ *  would otherwise count it as opened by the reader (MKT-EVENT-1). */
+describe('SignalCard: the row with the bars', () => {
+  const row = (openSignals?: string[]) =>
+    render(
+      <SignalCard
+        data={group('WEAK', 'INACTIVE', 'Weak.', 'Weak.')}
+        unavailableLabel="Unavailable"
+        signalContent={{ 'ETF-01': 'content' }}
+        openSignals={openSignals}
+      />
+    ).container.querySelector('details')!;
+  it('should start open, and be marked so, only when its content belongs in sight', () => {
+    const open = row(['ETF-01']);
+    expect([open.open, open.hasAttribute('data-market-starts-open')]).toEqual([true, true]);
+    const closed = row();
+    expect([closed.open, closed.hasAttribute('data-market-starts-open')]).toEqual([false, false]);
+  });
+  it('should have its heading as a direct child of the summary, and no block beside it', () => {
+    const summary = row().querySelector('summary')!;
+    expect(summary.querySelector('h3')?.parentElement).toBe(summary);
+    expect([...summary.children].map((e) => e.tagName).sort()).toEqual(
+      ['H3', 'SPAN', 'SPAN', 'SPAN', 'SPAN'].sort()
+    );
   });
 });

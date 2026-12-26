@@ -131,7 +131,6 @@ describe('ATTR-1: the signup-source label', () => {
     const { container } = render(
       <MarketCtaBand
         locale="en"
-        cadence="c"
         headline="h"
         body="b"
         shareLabel="s"
@@ -181,7 +180,6 @@ describe('ATTR-1: the signup-source label', () => {
         const { container } = render(
           <MarketCtaBand
             locale="en"
-            cadence="c"
             headline="h"
             body="b"
             shareLabel="Share"

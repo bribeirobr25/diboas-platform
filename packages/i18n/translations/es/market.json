@@ -7,8 +7,7 @@
   },
   "hero": {
     "title": "Adelaide Market",
-    "subtitle": "Una lectura serena de los mercados, sin el ruido de siempre.",
-    "kicker": "Score del entorno macro de Bitcoin"
+    "subtitle": "Una conversación sobre lo que ha pasado en los mercados, lo que seguimos de cerca esta semana y cómo entender todo esto puede ayudarte a alcanzar tus metas."
   },
   "dashboard": {
     "scoreAriaLabel": "Score actual del entorno macro",
@@ -31,7 +30,7 @@
       "DEFENSIVE": "Defensivo",
       "HOSTILE": "Hostil"
     },
-    "signalsSectionTitle": "Grupos de señales",
+    "signalsSectionTitle": "Cómo llegamos a esta lectura",
     "historicalTitle": "Score a lo largo del tiempo",
     "historicalLead": "Cómo se ha movido la puntuación, semana a semana, desde que empezamos a publicar esta lectura.",
     "historicalAriaLabel": "Puntuación del entorno macro en cada semana desde que el framework entró en funcionamiento",
@@ -59,12 +58,29 @@
     "coverageNote": "Menos indicadores de lo habitual: hemos pausado el indicador que sigue el dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) mientras comprobamos sus datos. Sus {points} puntos no cuentan, y la puntuación se sigue leyendo sobre {max}. Si la puntuación cambia por esto, es un cambio en nuestros datos, no un movimiento del mercado.",
     "chartCoverageNote": "Desde el {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que está pausado. Un cambio en ese punto puede mezclar dos cosas: la salida de sus puntos y los movimientos de los demás indicadores.",
     "chartPauseNote": "Del {since} al {date}, las puntuaciones dejan fuera el indicador de flujos de los fondos, que estaba pausado. Un cambio en cualquiera de los dos extremos puede mezclar dos cosas: la salida o el regreso de ese indicador y los movimientos de los demás.",
-    "dataSource": "Todos los datos provienen de diBoaS Analytics."
+    "chartGapNote": "{dates} no tuvimos lectura del indicador de flujos de los fondos, así que no entra en la puntuación.",
+    "chartGapMovesNote": "Los cambios de la puntuación cerca de esta falta de datos ({dates}) pueden venir de ella, y no solo de los demás indicadores.",
+    "etfWeek": {
+      "title": "Dinero que entra y sale de los grandes fondos de Bitcoin, día a día: {range}",
+      "amount": "{value} millones de dólares",
+      "amountOne": "{value} millón de dólares",
+      "totalOut": "En la semana salieron {amount} más de los que entraron.",
+      "totalIn": "En la semana entraron {amount} más de los que salieron.",
+      "totalEven": "En la semana entró más o menos lo mismo que salió.",
+      "day": "Día",
+      "moreOut": "Salió más",
+      "moreIn": "Entró más",
+      "difference": "Diferencia, en millones de dólares",
+      "shortWeek": "La bolsa de EE. UU. estuvo cerrada {days}, así que esa semana tuvo {count} días de negociación.",
+      "source": "Fuente: {provider}.",
+      "sourceEstimates": "Fuente: {provider}. Son estimaciones del proveedor, no cifras publicadas por los fondos."
+    },
+    "dataSource": "Todos los datos provienen de diBoaS Analytics.",
+    "priceSource": "Precio semanal de Bitcoin: precio de referencia de Coin Metrics en dólares estadounidenses, viernes, {fridayDate}"
   },
   "cta": {
-    "cadence": "Actualizado cada semana",
-    "headline": "Una lectura serena, cada semana.",
-    "body": "Adelaide Market es gratis y se actualiza cada semana. Para probar un plan propio, abre la App: funciona con dinero de juguete.",
+    "headline": "¿Qué quieres conseguir?",
+    "body": "Prueba a ponerle una meta a tu dinero en Practice, nuestra App. Funciona con dinero de práctica: no se mueve dinero real.",
     "share": "Compartir",
     "shareCopied": "Enlace copiado",
     "shareText": "Adelaide Market: una lectura serena de los mercados, sin el ruido de siempre."
@@ -85,7 +101,6 @@
     "backdrop": "Entorno macro"
   },
   "umbrella": {
-    "kicker": "Lecturas macro semanales",
     "switcherAriaLabel": "Vistas del mercado",
     "direction": {
       "up": "mejoró esta semana",
@@ -93,7 +108,6 @@
       "held": "se mantuvo esta semana"
     },
     "cardUnavailable": "Esta lectura no está disponible temporalmente.",
-    "cardCta": "Ver la lectura completa",
     "conditions": {
       "dollar": {
         "active": "Dólar cediendo",
@@ -107,13 +121,28 @@
       },
       "liquidity": {
         "active": "Liquidez en expansión",
-        "inactive": "Liquidez en contracción",
+        "inactive": "Liquidez sin crecer",
         "unavailable": "Liquidez no disponible"
       }
+    },
+    "why": "El dólar, los intereses y los mercados parecen lejanos, pero se notan en cosas del día a día: cuánto cuesta un viaje, las condiciones de un préstamo, hasta dónde llegan tus ahorros. Aquí te contamos qué ha pasado, con palabras sencillas. Tú decides qué hacer con esta información.",
+    "links": {
+      "bitcoin": "Entiende qué ha pasado con Bitcoin",
+      "backdrop": "Entiende las condiciones detrás de los mercados"
     }
   },
   "conditions": {
     "sectionExplainer": "Tres cosas marcan el clima en el que vive cualquier mercado: qué hace el dólar, cuánto cuesta el dinero y cuánto dinero está circulando. Una semana sola no decide nada; lo que miramos es la dirección.",
     "depthToggle": "Qué hay detrás de las tres condiciones"
+  },
+  "steps": {
+    "happened": "Qué ha pasado",
+    "reading": "Nuestra lectura",
+    "why": "Por qué importa",
+    "watching": "Lo que seguimos de cerca",
+    "life": "Qué tiene que ver con tu vida"
+  },
+  "examples": {
+    "label": "Y en mi vida, ¿qué significa esto?"
   }
 }

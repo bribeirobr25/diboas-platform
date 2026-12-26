@@ -12,7 +12,7 @@
  * WHAT IT CHECKS, for every `*.jsonl` in the pipeline's shared data folder
  * against `HEAD` of the checked-out ref (`main` for the scheduled run; a file
  * absent at `HEAD` counts as empty):
- *   * the run archive and the ETF ledger are present at `HEAD` (otherwise the
+ *   * the run archive is present at `HEAD` (otherwise the
  *     check is looking in the wrong place and reports `error`);
  *   * the file at `HEAD` is a BYTE prefix of the file now (compared before any
  *     decoding): nothing was rewritten, truncated or deleted;
@@ -42,7 +42,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, RUN_ARCHIVE_PATH, SHARED_DIR } from './lib/paths.mjs';
-import { ETF_SHARES_ARCHIVE } from './lib/etf-flows.mjs';
 import { isDirectInvocation } from './lib/invocation.mjs';
 
 /**
@@ -51,9 +50,7 @@ import { isDirectInvocation } from './lib/invocation.mjs';
  * the pipeline would make the check find nothing and report "ok".
  */
 const LEDGER_DIR = path.relative(REPO_ROOT, SHARED_DIR);
-const REQUIRED_LEDGERS = [ETF_SHARES_ARCHIVE, RUN_ARCHIVE_PATH].map((p) =>
-  path.relative(REPO_ROOT, p)
-);
+const REQUIRED_LEDGERS = [path.relative(REPO_ROOT, RUN_ARCHIVE_PATH)];
 // ignoreBOM: a leading byte-order mark is kept, so JSON.parse rejects it as readers would.
 const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 

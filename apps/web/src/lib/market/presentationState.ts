@@ -142,11 +142,24 @@ export function conditionWordSuffix(state: string | undefined): ConditionWordSuf
   return 'unavailable';
 }
 
+/** Dates as a list in a sentence. In Spanish each date carries its own article. */
+export function dayList(days: string[], locale: string): string {
+  const items = locale === 'es' ? days.map((day) => `el ${day}`) : days;
+  return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(items);
+}
+
+/** A sentence that opens with a filled-in value ("el 29 de diciembre…") opens with a capital. */
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export interface CoverageNoteTemplates {
   score: string;
   chart: string;
   /** A pause that ended, `{since}` to `{date}` (plan MP-12). */
   pause: string;
+  /** Runs without a usable reading, `{dates}` (plan MP-12). */
+  gap: string;
+  /** Added only for the runs whose gap can move the score, `{dates}`. */
+  gapMoves: string;
 }
 
 /**
@@ -155,7 +168,7 @@ export interface CoverageNoteTemplates {
  * @param locale    BCP-47 locale for the date
  * @param templates the translated sentences, with {points} {max} {since} {date}
  * @returns the score note while the measure is paused, the chart note for that pause and any
- *   earlier one the chart still shows; null where there is nothing to say
+ *   earlier one or missing reading the chart still shows; null where there is nothing to say
  */
 export function coverageNotes(
   coverage: RegimeCoverage | undefined,
@@ -174,6 +187,15 @@ export function coverageNotes(
     .map((p) =>
       templates.pause.replace('{since}', longDate(p.since)).replace('{date}', longDate(p.until))
     );
+  const unread = (coverage?.unread_weeks ?? []).filter((w) => w.signal_id === 'ETF-01');
+  const moving = unread.filter((w) => w.moves_score);
+  const dates = (list: typeof unread) =>
+    dayList(
+      list.map((w) => longDate(w.day)),
+      locale
+    );
+  if (unread.length) chart.push(sentenceCase(templates.gap.replace('{dates}', dates(unread))));
+  if (moving.length) chart.push(templates.gapMoves.replace('{dates}', dates(moving)));
   if (entry) chart.push(templates.chart.replace('{date}', longDate(entry.since)));
   return {
     score: entry
@@ -225,4 +247,45 @@ export function lowConfidenceReason(
     sentences.push(templates.unavailable.replace('{count}', String(causes.unavailable.length)));
   }
   return sentences.length ? { lead: templates.lead, sentences } : null;
+}
+
+/** The edition's date in words ("December 22, 2026"), UTC so the run day never moves (5.631). */
+export function editionDate(timestamp: string | undefined, locale: string): string | null {
+  const date = timestamp ? new Date(timestamp) : null;
+  if (!date || Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+}
+
+/** A page's name in two parts: the family name, and what this page is about ("Adelaide Market" alone accents its last word). */
+export function splitPageName(title: string): { start: string; accent: string } {
+  const colon = title.indexOf(': ');
+  const at = colon > 0 ? colon + 1 : title.lastIndexOf(' ');
+  return at > 0
+    ? { start: title.slice(0, at), accent: title.slice(at + 1) }
+    : { start: '', accent: title };
+}
+
+/**
+ * Which outage notice a page needs. Each page asks for the data it is made of: the market-conditions
+ * page has no score, so without its three conditions it has nothing to show, whatever the score's
+ * feed says (5.684).
+ */
+export function outageKind(
+  grammar: 'scored' | 'state',
+  data: { hasRegime: boolean; signalGroups: SignalGroup[] | undefined }
+): 'full' | 'partial' | null {
+  if (grammar === 'state') {
+    const macro = data.signalGroups?.find((g) => g.id === 'macro_environment');
+    const measured = BACKDROP_CONDITIONS.filter((c) => macro?.signals?.some((s) => s.id === c.id));
+    if (measured.length === BACKDROP_CONDITIONS.length) return null;
+    return measured.length ? 'partial' : 'full';
+  }
+  if (!data.hasRegime) return 'full';
+  return data.signalGroups ? null : 'partial';
+}
+
+/** The four groups in reading order: the big funds last, where their bars stand open. */
+export function groupsInReadingOrder(groups: SignalGroup[]): SignalGroup[] {
+  const last = (g: SignalGroup) => (g.id === 'institutional_demand' ? 1 : 0);
+  return [...groups].sort((a, b) => last(a) - last(b));
 }

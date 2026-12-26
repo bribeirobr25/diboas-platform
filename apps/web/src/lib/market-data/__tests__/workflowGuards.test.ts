@@ -312,25 +312,8 @@ describe('the simulator rehearses the weekly blocking test command verbatim', ()
   });
 });
 
-// 2026-10-18 compliance pass: the workflow's fail-open snapshot step runs
-// `run.mjs --etf-snapshot` on its own. When the flag fell through into the full
-// pipeline, a core failure AFTER the snapshot was saved made the step report
-// "snapshot FAILED" in the PR body for a snapshot that existed.
-describe('run.mjs --etf-snapshot is snapshot-only', () => {
-  const run = readFileSync(join(ROOT, 'apps/web/scripts/market-refresh/run.mjs'), 'utf8');
-  it('should return from the snapshot branch before the core fetch', () => {
-    const branch = run.indexOf("process.argv.includes('--etf-snapshot')");
-    const fetchCall = run.indexOf('await fetchMarketSources()');
-    expect(branch, 'snapshot branch not found').toBeGreaterThan(-1);
-    expect(fetchCall, 'core fetch not found').toBeGreaterThan(-1);
-    expect(branch).toBeLessThan(fetchCall);
-    const body = run.slice(branch, run.indexOf('}', branch));
-    expect(body).toMatch(/await maybeSnapshotEtfShares\(\);\s*return;/);
-  });
-});
-
-// 2026-10-20: a failed append can leave part of a row in a ledger, and the ETF
-// leg is fail-open, so the run can still reach the PR. The fragment must be
+// 2026-10-20: a failed append can leave part of a row in a ledger while the run
+// still reaches the PR. The fragment must be
 // reported in the PR, never committed silently and never repaired.
 describe('weekly refresh — the PR reports a ledger that was not only appended to', () => {
   const STEP = 'Ledger append check (reported)';

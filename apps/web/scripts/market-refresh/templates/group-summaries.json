@@ -2,10 +2,10 @@
   "_comment": "P3 group-summary templates keyed by awarded-points level: weak (<1/3 of max), mixed (1/3–2/3), strong (>2/3). {points}/{max} slots available. Plain voice since 5.1133, held by PLAIN-VOICE-1 (templatePlainVoice.test.ts): change a sentence only with its approved text in all four languages.",
   "btc_structure": {
     "weak": {
-      "en": "Bitcoin's own picture is weak: the price is below its monthly trend lines, and its pace readings add little ({points} of {max} points).",
-      "pt-BR": "O quadro do próprio Bitcoin está fraco: o preço está abaixo das suas linhas de tendência mensais, e os medidores de ritmo somam pouco ({points} de {max} pontos).",
-      "es": "El panorama propio de Bitcoin es débil: el precio está por debajo de sus líneas de tendencia mensuales y sus indicadores de ritmo suman poco ({points} de {max} puntos).",
-      "de": "Bitcoins eigenes Bild ist schwach: Der Preis liegt unter seinen monatlichen Trendlinien, und die Tempo-Messwerte tragen wenig bei ({points} von {max} Punkten)."
+      "en": "Bitcoin's own picture is weak: the price is not above either of its monthly trend lines, and its pace readings add little ({points} of {max} points).",
+      "pt-BR": "O quadro do próprio Bitcoin está fraco: o preço não está acima de nenhuma das suas linhas de tendência mensais, e os medidores de ritmo somam pouco ({points} de {max} pontos).",
+      "es": "El panorama propio de Bitcoin es débil: el precio no está por encima de ninguna de sus líneas de tendencia mensuales y sus indicadores de ritmo suman poco ({points} de {max} puntos).",
+      "de": "Bitcoins eigenes Bild ist schwach: Der Preis liegt über keiner seiner monatlichen Trendlinien, und die Tempo-Messwerte tragen wenig bei ({points} von {max} Punkten)."
     },
     "mixed": {
       "en": "Bitcoin's own picture is split: some of its monthly trend measures are on its side and others are not ({points} of {max} points).",
@@ -40,10 +40,10 @@
       "de": "Die Geldbedingungen sind gemischt: Ein Teil des Bildes hilft, der Rest ist eng ({points} von {max} Punkten)."
     },
     "mixedComposed": {
-      "en": "Money conditions are mixed: {supportive} helping, {against} not ({points} of {max} points).",
-      "pt-BR": "As condições do dinheiro estão mistas: {supportive} ajudando, {against} não ({points} de {max} pontos).",
-      "es": "Las condiciones del dinero son mixtas: {supportive} a favor, {against} en contra ({points} de {max} puntos).",
-      "de": "Die Geldbedingungen sind gemischt: {supportive} auf der helfenden Seite, {against} auf der bremsenden Seite ({points} von {max} Punkten)."
+      "en": "Our reading of money conditions is mixed: on the favorable side we count {supportive}; on the other, {against} ({points} of {max} points).",
+      "pt-BR": "Nossa leitura das condições do dinheiro é mista: do lado favorável, {supportive}; do outro, {against} ({points} de {max} pontos).",
+      "es": "Nuestra lectura de las condiciones del dinero es mixta: del lado favorable, {supportive}; del otro, {against} ({points} de {max} puntos).",
+      "de": "Unsere Einschätzung der Geldbedingungen ist gemischt: auf der günstigen Seite {supportive}, auf der anderen {against} ({points} von {max} Punkten)."
     },
     "strong": {
       "en": "Money conditions are helping: a softer dollar, cheaper money and more money in circulation point the same way ({points} of {max} points).",
@@ -75,53 +75,53 @@
       "en": "Money going into and out of the big Bitcoin funds (ETF flows) could not be measured this cycle: the reading is missing, not weak ({points} of {max} points).",
       "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não pôde ser medido neste ciclo: a leitura está faltando, não está fraca ({points} de {max} pontos).",
       "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no pudo medirse en este ciclo: la lectura falta, no es débil ({points} de {max} puntos).",
-      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), ließ sich in diesem Zyklus nicht messen: Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
+      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zu- und -Abflüsse), ließ sich in diesem Zyklus nicht messen: Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     },
     "suspended": {
       "en": "Money going into and out of the big Bitcoin funds (ETF flows) is not scored while we have that measure paused to check its data. The reading is missing, not weak ({points} of {max} points).",
       "pt-BR": "O dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) não entra na nota enquanto esse medidor está pausado para conferirmos os dados dele. A leitura está faltando, não está fraca ({points} de {max} pontos).",
       "es": "El dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) no entra en la puntuación mientras ese indicador esté pausado para comprobar sus datos. La lectura falta, no es débil ({points} de {max} puntos).",
-      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zuflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, damit wir ihre Daten prüfen können. Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
+      "de": "Das Geld, das in die großen Bitcoin-Fonds hinein- und herausfließt (ETF-Zu- und -Abflüsse), zählt nicht zum Wert, solange diese Kennzahl pausiert ist, damit wir ihre Daten prüfen können. Die Messung fehlt, sie ist nicht schwach ({points} von {max} Punkten)."
     }
   },
   "relative_strength": {
     "weak": {
-      "en": "Bitcoin is behind in its comparisons: it is doing worse than gold and the Nasdaq on the weekly trend ({points} of {max} points).",
-      "pt-BR": "O Bitcoin está atrás nas suas comparações: vai pior que o ouro e a Nasdaq na tendência semanal ({points} de {max} pontos).",
-      "es": "Bitcoin va por detrás en sus comparaciones: le va peor que al oro y al Nasdaq en la tendencia semanal ({points} de {max} puntos).",
-      "de": "Bitcoin liegt in seinen Vergleichen zurück: Im Wochentrend schlägt es sich schlechter als Gold und der Nasdaq ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are weak: measured against gold and against the Nasdaq, it is not above its own trend of the last 20 weeks ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão fracas: medido em relação ao ouro e à Nasdaq, ele não está acima da própria tendência das últimas 20 semanas ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin son débiles: medido frente al oro y al Nasdaq, no está por encima de su propia tendencia de las últimas 20 semanas ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche fallen schwach aus: Gegenüber Gold und dem Nasdaq liegt Bitcoin nicht über seinem eigenen Trend der letzten 20 Wochen ({points} von {max} Punkten)."
     },
     "mixed": {
-      "en": "Bitcoin's comparisons are split: it is ahead on some and behind on others ({points} of {max} points).",
-      "pt-BR": "As comparações do Bitcoin estão divididas: ele vai melhor em algumas e pior em outras ({points} de {max} pontos).",
-      "es": "Las comparaciones de Bitcoin están divididas: va por delante en unas y por detrás en otras ({points} de {max} puntos).",
-      "de": "Bitcoins Vergleiche sind geteilt: Bei einigen liegt es vorn, bei anderen zurück ({points} von {max} Punkten)."
+      "en": "At least one of Bitcoin's comparisons could not be measured this time; at least one of the others is above its trend of the last 20 weeks ({points} of {max} points).",
+      "pt-BR": "Desta vez não conseguimos medir todas as comparações do Bitcoin; pelo menos uma das outras está acima da tendência das últimas 20 semanas ({points} de {max} pontos).",
+      "es": "Esta vez no pudimos medir todas las comparaciones de Bitcoin; al menos una de las demás está por encima de su tendencia de las últimas 20 semanas ({points} de {max} puntos).",
+      "de": "Diesmal konnten wir nicht alle Vergleiche von Bitcoin messen; mindestens einer der übrigen liegt über seinem Trend der letzten 20 Wochen ({points} von {max} Punkten)."
     },
     "mixedComposed": {
-      "en": "Bitcoin's comparisons are split: Bitcoin is doing better than {supportive} but worse than {against} ({points} of {max} points).",
-      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai melhor que {supportive}, mas pior que {against} ({points} de {max} pontos).",
-      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va mejor que a {supportive}, pero peor que a {against} ({points} de {max} puntos).",
-      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin schlägt {supportive}, verliert aber gegen {against} ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: measured against {supportive}, it is above its own trend of the last 20 weeks; measured against {against}, it is not ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: na comparação com {supportive}, ele está acima da própria tendência das últimas 20 semanas; na comparação com {against}, não ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: medido frente a {supportive}, está por encima de su propia tendencia de las últimas 20 semanas; frente a {against}, no ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Bezogen auf {supportive} liegt Bitcoin über seinem eigenen Trend der letzten 20 Wochen, bezogen auf {against} nicht ({points} von {max} Punkten)."
     },
     "mixedBackdropOnly": {
       "_comment": "B1 (2026-08-11): the 'mixed' state where BOTH BTC-relative reads (REL-01 gold, REL-02 Nasdaq) are INACTIVE and the group's point is REL-03 alone — the generic 'mixed' claim 'Bitcoin leads on part of the board' is false there. First hit 2026-08-10 (shipped that week as an editorial override; copy identical).",
-      "en": "Bitcoin's comparisons are split: Bitcoin is behind both gold and the Nasdaq, but the wider market itself is above its own trend ({points} of {max} points).",
-      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai pior que o ouro e a Nasdaq, mas o mercado amplo está acima da própria tendência ({points} de {max} pontos).",
-      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va peor que al oro y al Nasdaq, pero el mercado amplio está por encima de su propia tendencia ({points} de {max} puntos).",
-      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin liegt hinter Gold und dem Nasdaq, doch der breitere Markt selbst liegt über seinem eigenen Trend ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: measured against gold and against the Nasdaq, it is not above its own recent trend, but the wider market itself is above its own ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: medido em relação ao ouro e à Nasdaq, ele não está acima da sua tendência recente, mas o mercado amplo está acima da própria tendência ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: medido frente al oro y al Nasdaq, no está por encima de su propia tendencia reciente, pero el mercado amplio sí está por encima de la suya ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Gegenüber Gold und dem Nasdaq liegt Bitcoin nicht über seinem eigenen jüngsten Trend, der breitere Markt selbst aber über dem eigenen ({points} von {max} Punkten)."
     },
     "mixedLeadsBoth": {
       "_comment": "2026-10-28: the mirror of mixedBackdropOnly. BOTH BTC-relative reads (REL-01 gold, REL-02 Nasdaq) are ACTIVE and REL-03 (the Nasdaq's own trend) is INACTIVE, so the group scores 2 of 3. The generic 'mixed' claim 'the rest holds firm against it' is false there: nothing the group compares Bitcoin with is ahead of it. First hit 2026-10-26.",
-      "en": "Bitcoin's comparisons are split: Bitcoin is ahead of both gold and the Nasdaq, but the wider market itself is below its own trend ({points} of {max} points).",
-      "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai melhor que o ouro e a Nasdaq, mas o mercado amplo está abaixo da própria tendência ({points} de {max} pontos).",
-      "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va mejor que al oro y al Nasdaq, pero el mercado amplio está por debajo de su propia tendencia ({points} de {max} puntos).",
-      "de": "Bitcoins Vergleiche sind geteilt: Bitcoin liegt vor Gold und dem Nasdaq, doch der breitere Markt selbst liegt unter seinem eigenen Trend ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are split: measured against gold and against the Nasdaq, it is above its own recent trend, but the wider market itself is not above its own ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão divididas: medido em relação ao ouro e à Nasdaq, ele está acima da sua tendência recente, mas o mercado amplo não está acima da própria tendência ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin están divididas: medido frente al oro y al Nasdaq, está por encima de su propia tendencia reciente, pero el mercado amplio no está por encima de la suya ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche sind geteilt: Gegenüber Gold und dem Nasdaq liegt Bitcoin über seinem eigenen jüngsten Trend, der breitere Markt selbst aber nicht über dem eigenen ({points} von {max} Punkten)."
     },
     "strong": {
-      "en": "Bitcoin is ahead in its comparisons: it is doing better than gold and the Nasdaq on the weekly trend ({points} of {max} points).",
-      "pt-BR": "O Bitcoin está à frente nas suas comparações: vai melhor que o ouro e a Nasdaq na tendência semanal ({points} de {max} pontos).",
-      "es": "Bitcoin va por delante en sus comparaciones: le va mejor que al oro y al Nasdaq en la tendencia semanal ({points} de {max} puntos).",
-      "de": "Bitcoin liegt in seinen Vergleichen vorn: Im Wochentrend schlägt es sich besser als Gold und der Nasdaq ({points} von {max} Punkten)."
+      "en": "Bitcoin's comparisons are strong: measured against gold and against the Nasdaq, it is above its own trend of the last 20 weeks ({points} of {max} points).",
+      "pt-BR": "As comparações do Bitcoin estão fortes: medido em relação ao ouro e à Nasdaq, ele está acima da própria tendência das últimas 20 semanas ({points} de {max} pontos).",
+      "es": "Las comparaciones de Bitcoin son fuertes: medido frente al oro y al Nasdaq, está por encima de su propia tendencia de las últimas 20 semanas ({points} de {max} puntos).",
+      "de": "Bitcoins Vergleiche fallen stark aus: Gegenüber Gold und dem Nasdaq liegt Bitcoin über seinem eigenen Trend der letzten 20 Wochen ({points} von {max} Punkten)."
     }
   }
 }

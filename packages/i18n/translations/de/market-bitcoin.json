@@ -6,6 +6,18 @@
     "ogDescription": "Das Makro-Umfeld für Bitcoin, ruhig eingeordnet: ein wöchentlicher Score aus elf Signalen."
   },
   "hero": {
-    "subtitle": "Ein ruhiger Blick auf Bitcoin, ohne den Lärm."
+    "subtitle": "Ein ruhiger Blick auf Bitcoin, ohne den Lärm.",
+    "title": "Adelaide Market: Bitcoin"
+  },
+  "dashboard": {
+    "dataSource": "Die Werte auf dieser Seite werden von diBoaS Analytics berechnet."
+  },
+  "why": "Der Bitcoin-Preis kann sich in wenigen Tagen stark ändern, und der Preis allein erzählt wenig darüber, was drumherum passiert. Deshalb schauen wir jede Woche auf vier Dinge: Bitcoins eigenen Trend, die Geldbedingungen, das Geld, das in die großen Fonds hinein- und wieder herausfließt, und wie Bitcoin im Vergleich zu Gold und zum Aktienindex Nasdaq dasteht, dazu die Entwicklung dieses Index. Das hilft dir beim Einordnen. Wohin sich der Preis bewegt, sagt es dir nicht.",
+  "life": "Denk an etwas, für das du bis zu einem bestimmten Tag Geld brauchst: eine Reise, einen Sprachkurs, eine neue Wohnung. Steckt das Geld dafür in etwas, das stark schwankt, wie Bitcoin, kannst du heute nicht wissen, wie viel an diesem Tag da sein wird. Unsere Einschätzung weiß es auch nicht: Sie beschreibt die Bedingungen von heute, nicht dein Ziel und nicht die Zukunft.",
+  "examples": {
+    "goalTitle": "Warum ist der Bitcoin-Preis für mein Ziel wichtig?",
+    "goal": "Stell dir vor, du hast 1.000 € für eine Reise zurückgelegt und in Bitcoin gesteckt. Fällt der Bitcoin-Preis in Euro um 10%, hast du 900 €. Steigt er um 10%, hast du 1.100 €. Die Reise bleibt dieselbe, aber das Geld, das du dafür hast, kann sich ändern.\n\nDie Zahlen sind erfunden, Kosten und Steuern nicht mitgerechnet. Das ist kein Vorschlag, das Reisegeld in Bitcoin zu stecken, und über die weitere Richtung des Preises sagt es nichts.",
+    "fundTitle": "Was bedeutet das Geld, das in die Bitcoin-Fonds hinein- und wieder herausfließt?",
+    "fund": "Stell dir einen Fonds wie einen Korb vor, in dem Bitcoin liegt. Man kann einen Anteil an diesem Korb haben, ohne selbst Bitcoin zu besitzen.\n\nIn manchen Wochen fließt mehr Geld in diese Fonds hinein als heraus. In anderen ist es umgekehrt. Wir verfolgen das, um zu verstehen, wie groß das Interesse an diesen Fonds ist. Das heißt nicht, dass der Bitcoin-Preis in dieselbe Richtung gehen muss."
   }
 }

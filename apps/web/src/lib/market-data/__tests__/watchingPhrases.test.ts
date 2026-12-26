@@ -103,21 +103,20 @@ describe('the ACTIVE phrasing cannot presuppose the condition is absent', () => 
 });
 
 describe('the selector reads the state, not just the id', () => {
-  it('should look the phrase up by state IN plainSummary, not just somewhere in the file', () => {
+  it('should look the phrase up by state IN plainParts, not just somewhere in the file', () => {
     // My first version of this test matched the pattern ANYWHERE in
     // generate.mjs, so the state-aware FALLBACK line satisfied it while the
     // main lookup was sabotaged back to a fixed state — a guard that could not
     // fail. Scope it to the function that actually composes the sentence.
-    const body = GENERATE.slice(GENERATE.indexOf('function composePlainSummary'));
+    const body = GENERATE.slice(GENERATE.indexOf('function plainParts'));
     expect(
-      GENERATE.indexOf('function composePlainSummary'),
-      'composePlainSummary not found — the instrument, not the finding'
+      GENERATE.indexOf('function plainParts'),
+      'plainParts not found — the instrument, not the finding'
     ).toBeGreaterThan(0);
-    expect(
-      body.length,
-      'composePlainSummary not found — the instrument, not the finding'
-    ).toBeGreaterThan(200);
-    expect(body, "composePlainSummary must resolve the phrase by the signal's own state").toMatch(
+    expect(body.length, 'plainParts not found — the instrument, not the finding').toBeGreaterThan(
+      200
+    );
+    expect(body, "plainParts must resolve the phrase by the signal's own state").toMatch(
       /phrases\.watching\[[^\]]+\]\?\.\[[^\]]*\.state\]/
     );
     expect(body, 'a hardcoded state here is the original defect').not.toMatch(

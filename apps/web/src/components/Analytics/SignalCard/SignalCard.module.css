@@ -1,13 +1,31 @@
-/* View-voice wave (2026-08-14): the row is a native <details> — the grid
-   moves onto .rowHead inside the summary; expansion reveals .detailBody. */
+/* View-voice wave (2026-08-14): the row is a native <details> whose
+   summary is the grid: points, then name, bar and sentence, then arrow; expansion reveals .detailBody. */
 .row {
   border-bottom: 1px solid var(--editorial-line);
 }
 .rowSummary {
   cursor: pointer;
   list-style: none;
-  display: block;
   min-height: var(--spacing-lg);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--spacing-sm) var(--editorial-spacing-signal-gap);
+  align-items: start;
+  padding: var(--editorial-spacing-signal) 0;
+  transition: padding-left 0.4s ease;
+}
+.rowSummary > * {
+  grid-column: 2;
+}
+.rowSummary > .value,
+.rowSummary > .chevron {
+  grid-row: 1 / span 3;
+}
+.rowSummary > .value {
+  grid-column: 1;
+}
+.rowSummary > .chevron {
+  grid-column: 3;
 }
 .rowSummary::-webkit-details-marker {
   display: none;
@@ -16,15 +34,7 @@
   outline: 2px solid var(--editorial-teal-deep);
   outline-offset: 2px;
 }
-.rowHead {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: var(--editorial-spacing-signal-gap);
-  align-items: start;
-  padding: var(--editorial-spacing-signal) 0;
-  transition: padding-left 0.4s ease;
-}
-.rowSummary:hover .rowHead {
+.rowSummary:hover {
   padding-left: var(--spacing-md-minus);
 }
 .chevron {
@@ -85,13 +95,9 @@
   color: var(--editorial-ink-soft);
 }
 
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
 .name {
   display: block;
+  margin: 0;
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: var(--editorial-font-size-signal-figure);
   font-weight: 400;
@@ -99,6 +105,7 @@
   color: var(--editorial-ink);
 }
 .desc {
+  display: block;
   color: var(--editorial-ink-soft);
   font-size: var(--font-size-sm);
   line-height: 1.55;
@@ -135,7 +142,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rowHead,
+  .rowSummary,
   .chevron,
   .barFill {
     transition: none;
@@ -146,9 +153,8 @@
   /* Three children (value · body · chevron) stay on ONE row — the audit's
      DE-mobile leg caught the 2-column template wrapping the chevron and
      right-shoving the title into the edge. */
-  .rowHead {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--spacing-md-minus);
+  .rowSummary {
+    column-gap: var(--spacing-md-minus);
   }
   .value {
     justify-self: start;

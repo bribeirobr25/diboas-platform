@@ -31,6 +31,17 @@ const toggle = (el: HTMLDetailsElement, open: boolean) => {
   el.dispatchEvent(new Event('toggle', { bubbles: false }));
 };
 
+/** The row that starts open (the ETF bars, docs #368). */
+const StartsOpen = () => (
+  <details
+    open
+    data-market-starts-open
+    data-market-event={MARKET_EVENTS.SIGNAL_GROUP_OPENED}
+    data-market-value="institutional_demand"
+    data-testid="starts-open"
+  />
+);
+
 function page(view: string) {
   return (
     <div>
@@ -85,6 +96,19 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('MKT-EVENT-1: each /market event fires once, on the first open', () => {
+  it('should not count a row that starts open as opened by the reader', () => {
+    const { getByTestId } = render(
+      <>
+        {page('bitcoin')}
+        <StartsOpen />
+      </>
+    );
+    toggle(getByTestId('starts-open') as HTMLDetailsElement, true);
+    expect(track).not.toHaveBeenCalled();
+    toggle(getByTestId('group') as HTMLDetailsElement, true);
+    expect(track).toHaveBeenCalledTimes(1);
+  });
+
   it('should send memo opened once on first open and never on close (non-bubbling toggle)', () => {
     const { getByTestId } = render(page('bitcoin'));
     const memo = getByTestId('memo') as HTMLDetailsElement;

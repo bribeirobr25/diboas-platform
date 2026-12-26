@@ -1,0 +1,14 @@
+{
+  "_comment": "Bitcoin's reference price in US dollars on the last two finished Fridays (UTC). Written ONLY by scripts/market-data/publish-btc-week.mjs from the market data store; do not hand-edit.",
+  "schema": 1,
+  "source": "coinmetrics",
+  "from": {
+    "date": "2026-12-11",
+    "usd": 46899.61
+  },
+  "to": {
+    "date": "2026-12-18",
+    "usd": 45730.25
+  },
+  "store_commit": "9a79a030ecc4639cfc6735e2dd06d3bd0100c21e"
+}

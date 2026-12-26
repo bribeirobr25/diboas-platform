@@ -66,13 +66,13 @@ export const Institutional_Unavailable_Suspended: Story = {
     ) as never,
   },
 };
-export const Institutional_Unavailable_WarmUp: Story = {
+export const Institutional_Unavailable_NoReading: Story = {
   args: {
     data: institutional(
       'UNAVAILABLE',
       'UNAVAILABLE',
       groupTpl.institutional_demand.unavailable.en,
-      signalTpl['ETF-01'].UNAVAILABLE.en.replace('{snapshots}', '3').replace('{warmupTarget}', '5')
+      signalTpl['ETF-01'].UNAVAILABLE.en
     ) as never,
   },
 };

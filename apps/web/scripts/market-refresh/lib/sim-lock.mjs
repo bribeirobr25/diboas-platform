@@ -79,17 +79,12 @@ function psCommand(pid) {
 }
 
 /**
- * The only files a run creates in the shared folder: the attempts ledger (scenario E, when main
- * has none), a killed writer's temporary file (`.<name>.<pid>.tmp`, lib/atomic.mjs) and a killed
+ * The only files a run creates in the shared folder: a killed writer's temporary file (`.<name>.<pid>.tmp`, lib/atomic.mjs) and a killed
  * recovery's (`<name>.recover.tmp`). Recovery removes these and nothing else: any other file
  * there is a person's, so recovery stops and names it.
  */
 export function isRunCreated(name) {
-  return (
-    name === 'etf-snapshot-attempts.jsonl' ||
-    /^\..+\.\d+\.tmp$/.test(name) ||
-    /\.recover\.tmp$/.test(name)
-  );
+  return /^\..+\.\d+\.tmp$/.test(name) || /\.recover\.tmp$/.test(name);
 }
 
 /**
