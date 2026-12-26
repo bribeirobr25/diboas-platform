@@ -81,7 +81,7 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
     { saved: 11_749, first: 250, rest: 750, months: 1 }, // 251 missing: the 1 grows within the month
     { saved: 11_750, first: 250, rest: 750, months: 1 }, // exactly 250 missing
     { saved: 11_999, first: 1, rest: 999, months: 1 },
-    { saved: 11_999.4, first: 0.6, rest: 999.4, months: 1 }, // read as 1 missing
+    { saved: 11_999.4, first: 1, rest: 999, months: 1 }, // read as 1 missing
     { saved: 11_999.6, first: 0, rest: 1000, months: 0 }, // read as nothing missing
     { saved: 12_000, first: 0, rest: 1000, months: 0 },
     { saved: 12_001, first: 0, rest: 1000, months: 0 },
@@ -112,6 +112,69 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
     expect(r.emergencyFundMissing).toBe(0);
     expect(r.emergencyFundContribution).toBe(0);
     expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(0);
+  });
+
+  /** The amounts as the page writes them; every case but the first was wrong before 5.1190. */
+  it.each([
+    { income: 2700, essentials: 1700, saved: 10_199, shown: [1000, 10_200, 10_199, 1, 999] },
+    { income: 2700, essentials: 1700.07, saved: 10_199.6, shown: [1000, 10_200, 10_200, 0, 1000] },
+    { income: 2700, essentials: 1700.1, saved: 10_200.2, shown: [1000, 10_201, 10_200, 1, 999] },
+    { income: 1706, essentials: 204, saved: 848, shown: [1502, 1224, 848, 376, 1126] },
+  ])(
+    'should add up as shown when $essentials are needed and $saved are saved',
+    ({ income, essentials, saved, shown }) => {
+      const r = calculateMoneyJobsPersonal(
+        {
+          monthlyIncome: income,
+          monthlyEssentials: essentials,
+          currentSavings: saved,
+          locale: 'en',
+        },
+        snapshot
+      )!;
+      expect(
+        [
+          r.working,
+          r.emergencyFundTarget,
+          r.emergencyFundCurrent,
+          r.emergencyFundContribution,
+          r.workingForGoals,
+        ].map(Math.round)
+      ).toEqual(shown);
+      // The suggestion closes the gap in every one of them, or there is none.
+      expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(
+        shown[3] === 0 ? 0 : 1
+      );
+    }
+  );
+
+  it('should never write a sum or a gap that does not add up, whatever the amounts', () => {
+    const fmt = new Intl.NumberFormat('en', { maximumFractionDigits: 0, useGrouping: false });
+    const shown = (n: number) => Number(fmt.format(n));
+    let seed = 5190;
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 20_000; i += 1) {
+      const unit = i % 2 ? 1 : 100;
+      const income = Math.round((500 + random() * 9500) * unit) / unit;
+      const essentials = Math.round(income * random() * unit) / unit;
+      const saved = Math.round(essentials * 6 * random() * 1.1 * unit) / unit;
+      const r = calculateMoneyJobsPersonal(
+        {
+          monthlyIncome: income,
+          monthlyEssentials: essentials,
+          currentSavings: saved,
+          locale: 'en',
+        },
+        snapshot
+      )!;
+      const at = `${income} / ${essentials} / ${saved}`;
+      expect(shown(r.emergencyFundContribution) + shown(r.workingForGoals), at).toBe(
+        shown(r.working)
+      );
+      expect(shown(r.emergencyFundContribution), at).toBeLessThanOrEqual(
+        Math.max(0, shown(r.emergencyFundTarget) - shown(r.emergencyFundCurrent))
+      );
+    }
   });
 
   it('should close a large gap in one month when the income allows it', () => {

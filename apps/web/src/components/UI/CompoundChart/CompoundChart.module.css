@@ -53,35 +53,10 @@
   }
 }
 
-@keyframes drawLine {
-  from {
-    stroke-dashoffset: 1500;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.pathAnimated {
-  stroke-dasharray: 1500;
-  animation: drawLine 1.2s ease-out forwards;
-}
-
-.pathStatic {
-  stroke-dasharray: none;
-}
-
-/* Lines with their own patterns: the pattern alone tells them apart in forced colours. */
+/* The pattern alone tells them apart in forced colours. */
 @media (forced-colors: active) {
-  .pathPatterned {
+  .path {
     stroke: CanvasText;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pathAnimated {
-    animation: none;
-    stroke-dasharray: none;
   }
 }
 

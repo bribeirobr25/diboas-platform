@@ -28,7 +28,6 @@ interface CalculatorDefaultProps {
   /** Optional override for the initial state — useful for Storybook. */
   initialInput?: CalculatorInput;
   enableAnalytics?: boolean;
-  reducedMotion?: boolean;
   className?: string;
   /**
    * Which engine variant to use (Phase-7 Q7(a)).
@@ -59,7 +58,6 @@ interface CalculatorDefaultProps {
 export function CalculatorDefault({
   initialInput,
   enableAnalytics = true,
-  reducedMotion,
   className,
   engine = 'lesson',
   enablePathDependent = false,
@@ -260,12 +258,7 @@ export function CalculatorDefault({
         years={years}
       />
       <div className={isWaiting || isStale ? styles.waiting : undefined}>
-        <CalculatorOutputs
-          output={displayedOutput}
-          reducedMotion={reducedMotion}
-          engine={engine}
-          presentation={presentation}
-        />
+        <CalculatorOutputs output={displayedOutput} engine={engine} presentation={presentation} />
       </div>
       {isContextual ? (
         <div className={styles.calibrationNote}>

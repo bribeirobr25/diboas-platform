@@ -103,6 +103,8 @@ describe('calculateCompoundProjectionHedged — cadence coverage', () => {
 });
 
 describe('the exchange-rate change a panel names (docs #452)', () => {
+  // The sentence says that the dollar gains (`currencyNote`, here and in the emergency fund). These figures are set by
+  // hand in `market-data/constants.ts`: one below 0 fails here, and needs other words first (5.1190).
   it.each([
     ['en', 0],
     ['pt-BR', 0.0621],

@@ -118,26 +118,29 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
 // Docs #413: what only a browser can show, on the page as a visitor gets it.
 test.describe('Talk layout', () => {
   for (const reducedMotion of ['no-preference', 'reduce'] as const)
-    test(`draws four different lines at once in Talk 1 (motion: ${reducedMotion})`, async ({
+    test(`draws four different lines at once in Talk 1 and on a tool page (motion: ${reducedMotion})`, async ({
       page,
     }) => {
       await page.emulateMedia({ reducedMotion });
-      await page.goto('/en/learn/compound-interest');
-      await settled(page);
-      await openCalculator(page);
-      const lines = await page.locator('path[data-scenario]').evaluateAll((paths) =>
-        paths.map((p) => {
-          const style = getComputedStyle(p);
-          return `${style.strokeDasharray} | ${style.strokeDashoffset} | ${style.animationName}`;
-        })
-      );
-      // The computed pattern, not the attribute: a stylesheet rule can switch it off.
-      expect(lines).toEqual([
-        '3px, 7px | 0px | none',
-        'none | 0px | none',
-        '12px, 8px | 0px | none',
-        '20px, 6px, 4px, 6px | 0px | none',
-      ]);
+      for (const path of ['/en/learn/compound-interest', '/en/tools/compound-interest']) {
+        await page.goto(path);
+        await settled(page);
+        if (path.includes('/learn/')) await openCalculator(page);
+        await expect(page.locator('path[data-scenario]')).toHaveCount(4);
+        const lines = await page.locator('path[data-scenario]').evaluateAll((paths) =>
+          paths.map((p) => {
+            const style = getComputedStyle(p);
+            return `${style.strokeDasharray} | ${style.strokeDashoffset} | ${style.animationName}`;
+          })
+        );
+        // The computed pattern, not the attribute: a stylesheet rule can switch it off.
+        expect(lines, path).toEqual([
+          '3px, 7px | 0px | none',
+          'none | 0px | none',
+          '12px, 8px | 0px | none',
+          '20px, 6px, 4px, 6px | 0px | none',
+        ]);
+      }
     });
 
   for (const [width, between] of [

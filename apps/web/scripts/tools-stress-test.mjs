@@ -1040,9 +1040,9 @@ function runMoneyJobs() {
           ? MODEL.cushionStep.normalRate
           : 0;
     const effSurplus = dignity ? 0 : surplus;
-    // Never more than is missing (docs #452); less than half a unit is nothing.
-    const gap = cushionTarget - savings;
-    const contribution = Math.min(effSurplus * rate, gap < 0.5 ? 0 : gap);
+    // Never more than is missing (docs #452), both in whole units as the page shows them (5.1190).
+    const missing = Math.max(0, Math.round(cushionTarget) - Math.round(savings));
+    const contribution = Math.min(Math.round(effSurplus * rate), missing);
     const workingMax = effSurplus - contribution;
     // M4 reconcile invariant: floor + contribution + workingMax === income
     // (outside the dignity state). A drift here is a model regression.
