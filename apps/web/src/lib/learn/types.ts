@@ -84,7 +84,7 @@ export interface LessonMetadata {
   /** Read-time estimate; feeds analytics + schema.org timeRequired. */
   readTimeMinutes: number;
   /**
-   * Per-talk hero illustration (/assets/learn/talk-0N-hero.avif). Optional
+   * Per-talk hero illustration (/assets/learn/talk-0N-hero.webp). Optional
    * until the generated assets land; LessonHero falls back to its default.
    */
   illustration?: string;

@@ -17,6 +17,7 @@ import { STORY_CARDS } from '../cards';
 import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
 import type { StoryBlock } from '../types';
+import { webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
 import { APPROVED, APPROVED_UI } from './approved';
 
 const TRANSLATIONS = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
@@ -372,9 +373,9 @@ describe('pictures of the stories', () => {
 
   /** Width and height as written in the file, so the space reserved is the picture's own. */
   const realSize = (bytes: Buffer) => {
-    if (bytes.subarray(4, 12).toString() === 'ftypavif') {
-      const at = bytes.indexOf('ispe') + 8;
-      return [bytes.readUInt32BE(at), bytes.readUInt32BE(at + 4)];
+    if (bytes.subarray(8, 12).toString() === 'WEBP') {
+      const { width, height } = webpSize(bytes);
+      return [width, height];
     }
     expect(bytes.readUInt16BE(0)).toBe(0xffd8);
     let at = 2;
@@ -391,9 +392,10 @@ describe('pictures of the stories', () => {
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(photo.sha256);
       for (const tag of ['Exif', 'http://ns.adobe.com/xap', '<x:xmpmeta'])
         expect(bytes.includes(tag), `${photo.id}: ${tag}`).toBe(false);
+      if (photo.file.endsWith('.webp')) expect(webpMetadata(bytes), photo.id).toEqual([]);
       expect(realSize(bytes)).toEqual([photo.width, photo.height]);
       // A licensed picture is its original JPEG, because the page says we did not change it.
-      expect(path.extname(photo.file)).toBe(photo.licence ? '.jpg' : '.avif');
+      expect(path.extname(photo.file)).toBe(photo.licence ? '.jpg' : '.webp');
     }
   });
 
@@ -403,10 +405,10 @@ describe('pictures of the stories', () => {
       {
         id: 'franklin-print',
         place: 'opening',
-        file: '/assets/stories/franklin-print.avif',
+        file: '/assets/stories/franklin-print.webp',
         width: 775,
         height: 1024,
-        sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+        sha256: '65d54ea4291c6e44bdb7ccd3b598be0f44ab3d13f8223a8044d193876ca5242c',
         source: 'https://www.loc.gov/pictures/item/2003674083/',
         credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
         language: 'en',

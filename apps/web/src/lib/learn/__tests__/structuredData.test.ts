@@ -96,7 +96,7 @@ describe('VideoObject (Phase 3 Slice B, G-5)', () => {
       description: 'D',
       video: {
         embedUrl: 'https://www.youtube-nocookie.com/embed/abc',
-        thumbnailUrl: 'https://diboas.com/assets/learn/talk-01-hero.avif',
+        thumbnailUrl: 'https://diboas.com/assets/learn/talk-01-hero.webp',
         uploadDate: '2026-08-01',
       },
     }) as Record<string, unknown>;
