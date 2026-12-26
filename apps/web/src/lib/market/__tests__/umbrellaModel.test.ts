@@ -49,6 +49,21 @@ describe('scored cards', () => {
     expect(m).toMatchObject({ available: true, bandCode: 'NEUTRAL_MIXED', direction: 'down' });
   });
 
+  it('should refuse a story line that carries the score', () => {
+    const m = umbrellaCardModel(
+      bitcoin,
+      scoredData({
+        regime: {
+          regime_code: 'NEUTRAL_MIXED',
+          summary: {
+            story: { happened: ['A.'], watching: null, card: ['Fine.', 'It is 3 of 14.'] },
+          },
+        } as unknown as AnalyticsInitialData['regime'],
+      })
+    );
+    expect(m.lines).toEqual(['Fine.']);
+  });
+
   it('should report up and held directions', () => {
     const up = umbrellaCardModel(
       bitcoin,
@@ -128,7 +143,7 @@ describe('scored cards', () => {
           } as unknown as AnalyticsInitialData['regime'],
           historical: snaps(10, 12) as AnalyticsInitialData['historical'],
         })
-      ).plainLine;
+      ).lines.join(' ');
     expect(line('2026-08-02')).toBe('It counts again. It adds no points.');
     expect(line('2026-07-26')).toBe('It counts again.');
   });
@@ -149,7 +164,7 @@ describe('scored cards', () => {
     for (const change of ['missing', 'back']) {
       const shown = card({ signal_id: 'ETF-01', change, points: 2 });
       expect(shown.direction).toBeUndefined();
-      expect(shown.plainLine).toBe('We could not read it. Without it, nothing moved.');
+      expect(shown.lines.join(' ')).toBe('We could not read it. Without it, nothing moved.');
     }
     expect(card().direction).toBe('down');
   });
@@ -183,11 +198,11 @@ describe('scored cards', () => {
         } as unknown as AnalyticsInitialData['regime'],
       })
     );
-    expect(m.plainLine).toBe('The score eased a little this week.');
+    expect(m.lines.join(' ')).toBe('The score eased a little this week.');
     // Cycles predating the plain layer: no line, never a crash.
     const bare = umbrellaCardModel(bitcoin, scoredData({}));
     expect(bare.available).toBe(true);
-    expect(bare.plainLine).toBeUndefined();
+    expect(bare.lines).toEqual([]);
   });
 
   it('should degrade honestly on a null or unknown regime (R-1′)', () => {
@@ -247,7 +262,7 @@ describe('state cards (backdrop)', () => {
    * 5.305: the version of this test that shipped before 2026-09-12 asserted the
    * 5.174 DEFECT and hid it. It set `summary` to
    * "Macro conditions are mixed: two of three supportive." — points spelled in
-   * WORDS — and asserted `plainLine` equalled it. The real `summary` ends
+   * WORDS — and asserted `lines` equalled it. The real `summary` ends
    * "(2 of 3 points)", so the assertion was strong, precise, and pinned the
    * wrong behaviour (coding-standards §Testing class 3, "Wrong"). The fixtures
    * below now carry the REAL shape of both fields.
@@ -273,7 +288,7 @@ describe('state cards (backdrop)', () => {
 
   it('should take the state-view lead, first sentence only (view-voice)', () => {
     const m = umbrellaCardModel(backdrop, withCopy(REAL_SUMMARY, REAL_LEAD));
-    expect(m.plainLine).toBe(
+    expect(m.lines.join(' ')).toBe(
       'Money conditions are mixed: the dollar and the money in circulation helping, ' +
         'the cost of money not.'
     );
@@ -285,17 +300,17 @@ describe('state cards (backdrop)', () => {
     // it here is the defect. Same regex the state-lead guard uses, so the two
     // cannot drift apart.
     const m = umbrellaCardModel(backdrop, withCopy(REAL_SUMMARY, REAL_LEAD));
-    expect(m.plainLine).not.toMatch(MM2_SCORE_FRAGMENT);
+    expect(m.lines.join(' ')).not.toMatch(MM2_SCORE_FRAGMENT);
   });
 
   it('should REFUSE a score-carrying summary in the fallback, not publish it', () => {
-    // The first version of this test asserted plainLine === REAL_SUMMARY, a
+    // The first version of this test asserted lines === REAL_SUMMARY, a
     // string ending "(2 of 3 points)". That made the fallback path publish the
     // exact defect the fix exists for, and pinned it as acceptable — the 5.114
     // class. MM-2 is structural: there is no payload old enough to justify a
     // score on a state card.
     const m = umbrellaCardModel(backdrop, withCopy(REAL_SUMMARY, undefined));
-    expect(m.plainLine).toBeUndefined();
+    expect(m.lines).toEqual([]);
   });
 
   it('should still fall back to a summary that carries no score', () => {
@@ -303,11 +318,11 @@ describe('state cards (backdrop)', () => {
     // payload whose summary is clean is still better than a bare card.
     const clean = 'Money conditions are mixed: the dollar helping, the cost of money not.';
     const m = umbrellaCardModel(backdrop, withCopy(clean, undefined));
-    expect(m.plainLine).toBe(clean);
+    expect(m.lines.join(' ')).toBe(clean);
   });
 
   it('should leave the card usable without a plain line (it still has conditions)', () => {
-    // Why refusing is cheap: the card is not blank without plainLine.
+    // Why refusing is cheap: the card is not blank without lines.
     const m = umbrellaCardModel(backdrop, withCopy(REAL_SUMMARY, undefined));
     expect(m.available).toBe(true);
     expect(m.conditions?.length).toBeGreaterThan(0);

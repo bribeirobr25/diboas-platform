@@ -1,0 +1,107 @@
+{
+  "_comment": "Sentences for the rare weeks in which an ordinary one would be wrong (docs #368, PR T, texts approved 2026-12-23): a figure exactly on its line, two figures too close to show apart, and measures without data. lib/line-reading.mjs decides which one applies, from the real figures and never from the rounded ones. Keys that end in .state are for /market/backdrop and never name the score.",
+  "sentences": {
+    "exact.average": {
+      "en": "This measure stands exactly on its average, at {value}. It adds to the score only {side} that average, so this time it adds nothing.",
+      "pt-BR": "Este medidor está exatamente na sua média, em {value}. Ele só soma à nota quando fica {side} dessa média, por isso desta vez não soma nada.",
+      "es": "Este indicador está exactamente en su media, en {value}. Solo suma a la puntuación cuando está {side} de esa media, así que esta vez no suma nada.",
+      "de": "Diese Kennzahl liegt genau auf ihrem Durchschnitt, bei {value}. Punkte bringt sie nur {side} diesem Durchschnitt, diesmal also keine."
+    },
+    "exact.BTC-03": {
+      "en": "Bitcoin's monthly pace reading (RSI) is exactly the same as a month earlier, at {rsiCur}. It adds to the score only when it rises, so this time it adds nothing.",
+      "pt-BR": "O medidor de ritmo mensal do Bitcoin (RSI) está exatamente igual ao do mês anterior, em {rsiCur}. Ele só soma à nota quando sobe, por isso desta vez não soma nada.",
+      "es": "El indicador de ritmo mensual de Bitcoin (RSI) está exactamente igual que un mes antes, en {rsiCur}. Solo suma a la puntuación cuando sube, así que esta vez no suma nada.",
+      "de": "Bitcoins monatlicher Tempo-Messwert (RSI) ist genauso hoch wie einen Monat zuvor: {rsiCur}. Einen Punkt bringt er nur, wenn er steigt, diesmal also keinen."
+    },
+    "exact.BTC-04": {
+      "en": "The monthly gauge that reacts fastest to short-term moves (Stoch-RSI) is exactly on its floor of 10. It adds to the score only above that floor, so this time it adds nothing.",
+      "pt-BR": "O medidor mensal que reage mais rápido aos movimentos de curto prazo (Stoch-RSI) está exatamente no piso de 10. Ele só soma à nota acima desse piso, por isso desta vez não soma nada.",
+      "es": "El medidor mensual que reacciona más rápido a los movimientos de corto plazo (Stoch-RSI) está exactamente en su suelo de 10. Solo suma a la puntuación por encima de ese suelo, así que esta vez no suma nada.",
+      "de": "Der monatliche Messwert, der am schnellsten auf kurzfristige Bewegungen reagiert (Stoch-RSI), liegt genau auf seiner Untergrenze von 10. Einen Punkt bringt er nur über dieser Grenze, diesmal also keinen."
+    },
+    "exact.MAC-02.state": {
+      "en": "The cost of money is exactly at its 20-week average of {ema20Precise}%.",
+      "pt-BR": "O custo do dinheiro está exatamente na sua média de 20 semanas ({ema20Precise}%).",
+      "es": "El precio del dinero está exactamente en su media de 20 semanas ({ema20Precise}%).",
+      "de": "Der Preis des Geldes liegt genau auf seinem 20-Wochen-Durchschnitt ({ema20Precise}%)."
+    },
+    "exact.MAC-01.state": {
+      "en": "The dollar against the world's main currencies (the broad dollar index) closed at {closePrecise}, exactly on its 20-week average, with a strength reading (RSI) of {rsi}.",
+      "pt-BR": "O dólar frente às principais moedas do mundo (o índice amplo do dólar) fechou em {closePrecise}, exatamente na sua média de 20 semanas, com o medidor de força (RSI) em {rsi}.",
+      "es": "El dólar frente a las principales monedas del mundo (el índice amplio del dólar) cerró en {closePrecise}, exactamente en su media de 20 semanas, con su indicador de fuerza (RSI) en {rsi}.",
+      "de": "Der Dollar gegenüber den wichtigsten Währungen der Welt (der breite Dollar-Index) schloss bei {closePrecise}, genau auf seinem 20-Wochen-Durchschnitt, bei einem Stärkeindikator (RSI) von {rsi}."
+    },
+    "exact.MAC-03.state": {
+      "en": "The money in circulation in the US (M2) is up {roc12m}% on the year and unchanged in the month.",
+      "pt-BR": "O dinheiro na praça nos EUA (M2) cresceu {roc12m}% em 12 meses e ficou igual no mês.",
+      "es": "El dinero en circulación en EE. UU. (M2) creció un {roc12m}% interanual y no cambió en el mes.",
+      "de": "Die Geldmenge im Umlauf in den USA (M2) ist im Jahresvergleich um {roc12m}% gewachsen und im Monat unverändert."
+    },
+    "close.counts": {
+      "en": "This measure is only just {side} the line we compare it with, at {value}. The difference is too small to show here, but it is enough to count in the score.",
+      "pt-BR": "Este medidor está só um pouquinho {side} da linha com que o comparamos, em {value}. A diferença é pequena demais para aparecer aqui, mas basta para contar na nota.",
+      "es": "Este indicador está apenas {side} de la línea con la que lo comparamos, en {value}. La diferencia es demasiado pequeña para verse aquí, pero basta para contar en la puntuación.",
+      "de": "Diese Kennzahl liegt nur ganz knapp {side} der Linie, mit der wir sie vergleichen, bei {value}. Der Unterschied ist zu klein, um hier sichtbar zu sein, reicht aber, um Punkte zu bringen."
+    },
+    "close.adds_nothing": {
+      "en": "This measure is only just {side} the line we compare it with, at {value}. The difference is too small to show here, and the measure adds nothing to the score.",
+      "pt-BR": "Este medidor está só um pouquinho {side} da linha com que o comparamos, em {value}. A diferença é pequena demais para aparecer aqui, e ele não soma nada à nota.",
+      "es": "Este indicador está apenas {side} de la línea con la que lo comparamos, en {value}. La diferencia es demasiado pequeña para verse aquí, y el indicador no suma nada a la puntuación.",
+      "de": "Diese Kennzahl liegt nur ganz knapp {side} der Linie, mit der wir sie vergleichen, bei {value}. Der Unterschied ist zu klein, um hier sichtbar zu sein; die Kennzahl bringt keine Punkte."
+    },
+    "close.BTC-03.counts": {
+      "en": "Bitcoin's monthly pace reading (RSI) is only just higher than a month earlier, at {rsiCur}. The difference is too small to show here, but it is enough to count in the score.",
+      "pt-BR": "O medidor de ritmo mensal do Bitcoin (RSI) está só um pouquinho mais alto que no mês anterior, em {rsiCur}. A diferença é pequena demais para aparecer aqui, mas basta para contar na nota.",
+      "es": "El indicador de ritmo mensual de Bitcoin (RSI) está apenas más alto que un mes antes, en {rsiCur}. La diferencia es demasiado pequeña para verse aquí, pero basta para contar en la puntuación.",
+      "de": "Bitcoins monatlicher Tempo-Messwert (RSI) ist nur ganz knapp höher als einen Monat zuvor: {rsiCur}. Der Unterschied ist zu klein, um hier sichtbar zu sein, reicht aber für einen Punkt."
+    },
+    "close.BTC-03.adds_nothing": {
+      "en": "Bitcoin's monthly pace reading (RSI) is only just lower than a month earlier, at {rsiCur}. The difference is too small to show here, and the measure adds nothing to the score.",
+      "pt-BR": "O medidor de ritmo mensal do Bitcoin (RSI) está só um pouquinho mais baixo que no mês anterior, em {rsiCur}. A diferença é pequena demais para aparecer aqui, e ele não soma nada à nota.",
+      "es": "El indicador de ritmo mensual de Bitcoin (RSI) está apenas más bajo que un mes antes, en {rsiCur}. La diferencia es demasiado pequeña para verse aquí, y el indicador no suma nada a la puntuación.",
+      "de": "Bitcoins monatlicher Tempo-Messwert (RSI) ist nur ganz knapp niedriger als einen Monat zuvor: {rsiCur}. Der Unterschied ist zu klein, um hier sichtbar zu sein; die Kennzahl bringt keinen Punkt."
+    },
+    "close.MAC-01.counts": {
+      "en": "The dollar is only just below its 20-week average, at {closePrecise}, with a weak strength reading (RSI) of {rsi}. The difference is too small to show here. The score counts a softer dollar as help for riskier assets, so this adds one point.",
+      "pt-BR": "O dólar está só um pouquinho abaixo da sua média de 20 semanas, em {closePrecise}, com o medidor de força (RSI) fraco, em {rsi}. A diferença é pequena demais para aparecer aqui. A nota conta um dólar mais fraco como ajuda para os ativos de mais risco, por isso soma um ponto.",
+      "es": "El dólar está apenas por debajo de su media de 20 semanas, en {closePrecise}, con un indicador de fuerza (RSI) débil, en {rsi}. La diferencia es demasiado pequeña para verse aquí. La puntuación cuenta un dólar más débil como una ayuda para los activos de más riesgo, así que suma un punto.",
+      "de": "Der Dollar liegt nur ganz knapp unter seinem 20-Wochen-Durchschnitt, bei {closePrecise} und einem niedrigen Stärkeindikator (RSI) von {rsi}. Der Unterschied ist zu klein, um hier sichtbar zu sein. Der Wert zählt einen schwächeren Dollar als Hilfe für riskantere Anlagen; deshalb bringt das einen Punkt."
+    },
+    "close.MAC-01.state": {
+      "en": "The dollar is only just {side} its 20-week average, at {closePrecise}, with a strength reading (RSI) of {rsi}. The difference is too small to show here.",
+      "pt-BR": "O dólar está só um pouquinho {side} da sua média de 20 semanas, em {closePrecise}, com o medidor de força (RSI) em {rsi}. A diferença é pequena demais para aparecer aqui.",
+      "es": "El dólar está apenas {side} de su media de 20 semanas, en {closePrecise}, con su indicador de fuerza (RSI) en {rsi}. La diferencia es demasiado pequeña para verse aquí.",
+      "de": "Der Dollar liegt nur ganz knapp {side} seinem 20-Wochen-Durchschnitt, bei {closePrecise} und einem Stärkeindikator (RSI) von {rsi}. Der Unterschied ist zu klein, um hier sichtbar zu sein."
+    },
+    "close.MAC-02.state": {
+      "en": "The cost of money is only just {side} its 20-week average, at {closePrecise}%. The difference is too small to show here.",
+      "pt-BR": "O custo do dinheiro está só um pouquinho {side} da sua média de 20 semanas, em {closePrecise}%. A diferença é pequena demais para aparecer aqui.",
+      "es": "El precio del dinero está apenas {side} de su media de 20 semanas, en el {closePrecise}%. La diferencia es demasiado pequeña para verse aquí.",
+      "de": "Der Preis des Geldes liegt nur ganz knapp {side} seinem 20-Wochen-Durchschnitt, bei {closePrecise}%. Der Unterschied ist zu klein, um hier sichtbar zu sein."
+    },
+    "close.MAC-03.state": {
+      "en": "The money in circulation in the US (M2) {yearChange} over the year and is almost unchanged in the month. The monthly difference is too small to show here.",
+      "pt-BR": "O dinheiro na praça nos EUA (M2) {yearChange} em 12 meses e ficou quase igual no mês. A diferença do mês é pequena demais para aparecer aqui.",
+      "es": "El dinero en circulación en EE. UU. (M2) {yearChange} y apenas cambió en el mes. La diferencia del mes es demasiado pequeña para verse aquí.",
+      "de": "Die Geldmenge im Umlauf in den USA (M2) {yearChange} und ist im Monat fast gleich geblieben. Der Unterschied im Monat ist zu klein, um hier sichtbar zu sein."
+    },
+    "missing.macro": {
+      "en": "This time we could not measure {missing}. So we do not say here whether money conditions are helping.",
+      "pt-BR": "Desta vez não conseguimos medir {missing}. Por isso, não dizemos aqui se as condições do dinheiro estão ajudando.",
+      "es": "Esta vez no pudimos medir {missing}. Por eso no decimos aquí si las condiciones del dinero ayudan.",
+      "de": "Diesmal nicht messbar: {missing}. Deshalb sagen wir hier nicht, ob die Geldbedingungen helfen."
+    },
+    "missing.macro.some": {
+      "en": "This time we could not measure {missing}. Of what we could measure, this is helping: {supportive}.",
+      "pt-BR": "Desta vez não conseguimos medir {missing}. Do que conseguimos medir, isto está ajudando: {supportive}.",
+      "es": "Esta vez no pudimos medir {missing}. De lo que sí pudimos medir, esto ayuda: {supportive}.",
+      "de": "Diesmal nicht messbar: {missing}. Von dem, was wir messen konnten, auf der helfenden Seite: {supportive}."
+    },
+    "missing.comparisons": {
+      "en": "At least one of Bitcoin's comparisons could not be measured this time; none of the others is above its trend of the last 20 weeks ({points} of {max} points).",
+      "pt-BR": "Desta vez não conseguimos medir todas as comparações do Bitcoin; nenhuma das outras está acima da tendência das últimas 20 semanas ({points} de {max} pontos).",
+      "es": "Esta vez no pudimos medir todas las comparaciones de Bitcoin; ninguna de las demás está por encima de su tendencia de las últimas 20 semanas ({points} de {max} puntos).",
+      "de": "Diesmal konnten wir nicht alle Vergleiche von Bitcoin messen; keiner der übrigen liegt über seinem Trend der letzten 20 Wochen ({points} von {max} Punkten)."
+    }
+  }
+}

@@ -35,24 +35,21 @@ export interface UmbrellaCardModel {
    *  condition that could not be assessed never renders as the restrictive
    *  word (2026-10-18; one rule since the compliance pass of the same day). */
   conditions?: { id: string; word: ConditionWordSuffix }[];
-  /** View-voice wave (2026-08-14, founder feedback): the card's PLAIN-language
-   *  primary line — scored views take the first sentence of the grandmother
-   *  `summary.plain`; state views take the macro group's generated summary.
-   *  Band words / condition words demote to the secondary meta row. Optional:
-   *  cycles predating the plain layer render the meta row alone (never blank). */
-  plainLine?: string;
+  /** What the card says, in order: what happened, the reading, what we are watching (docs #368,
+   *  PR L; written by the generator as `story.card`). An edition from before it gives its summary's
+   *  first sentence. Empty is allowed: the state words still show. Never a score number (MM-2). */
+  lines: string[];
 }
 
-/** The first `count` sentences of a plain summary, the card-sized cut. The templates end
- *  sentences with '. '; a text with fewer is returned whole. A week when our own data
- *  changed the score takes two: the second completes what the change did. */
-function leadSentences(text: string, count: number): string {
-  return text
-    .split(/(?<=\.) /)
-    .slice(0, count)
-    .join(' ');
-}
-const firstSentence = (text: string) => leadSentences(text, 1);
+/** For an edition without a story: the first `count` sentences of its summary that name no score
+ *  number. The templates end sentences with '. '. A week when our own data changed the score takes
+ *  two: the second completes what the change did. */
+const leadSentences = (text: string | undefined, count: number): string[] =>
+  withoutScore(text?.split(/(?<=\.) /) ?? []).slice(0, count);
+
+/** No score number on the overview, whatever wrote the line (5.634). */
+const withoutScore = (lines: ReadonlyArray<string | undefined>): string[] =>
+  lines.filter((line): line is string => Boolean(line) && !MM2_SCORE_FRAGMENT.test(line ?? ''));
 
 const BACKDROP_COMPONENT_ORDER = BACKDROP_CONDITIONS.map((c) => c.id);
 
@@ -68,7 +65,7 @@ export function umbrellaCardModel(
   view: MarketViewDef,
   data: AnalyticsInitialData
 ): UmbrellaCardModel {
-  const base = { slug: view.slug, path: viewPath(view), grammar: view.grammar };
+  const base = { slug: view.slug, path: viewPath(view), grammar: view.grammar, lines: [] };
 
   if (view.grammar === 'scored') {
     const code = data.regime?.regime_code;
@@ -97,13 +94,13 @@ export function umbrellaCardModel(
         direction = last.score > prev.score ? 'up' : last.score < prev.score ? 'down' : 'held';
       }
     }
-    const plain = data.regime?.summary?.plain;
+    const { plain, story } = data.regime?.summary ?? {};
     return {
       ...base,
       available: true,
       bandCode: code as RegimeCode,
       direction,
-      plainLine: plain ? leadSentences(plain, dataChange ? 2 : 1) : undefined,
+      lines: withoutScore(story?.card ?? leadSentences(plain, dataChange ? 2 : 1)),
     };
   }
 
@@ -122,36 +119,19 @@ export function umbrellaCardModel(
     ...base,
     available: true,
     conditions,
-    plainLine: stateCardLine(macro),
+    lines: withoutScore(macro?.state_view?.story?.card ?? [stateCardLine(macro)]),
   };
 }
 
 /**
  * The state card's primary line (5.174).
  *
- * MUST prefer `state_view.lead` over `summary`. `summary` is the SCORED view's
- * group sentence and ends with the points parenthetical BY DESIGN — all sixteen
- * macro variants (4 levels × 4 locales) do — so reading it here published
- * "(2 of 3 points)" on a card whose grammar forbids a score (MM-2,
- * `viewRegistry.ts`: state views "carry no score"), in four locales, for three
- * cycles. The points-free twin has existed and regenerated weekly since
- * 2026-08-24; the umbrella simply never read it.
- *
- * First sentence only, matching the scored branch's `firstSentence()` treatment:
- * the lead carries one beat per condition and is card-sized only at its head.
- *
- * `summary` remains the fallback for a payload generated before `state_view`
- * existed — but ONLY when it carries no score. The first version of this
- * fallback returned `summary` unconditionally and its test asserted a string
- * ending "(2 of 3 points)", which made the fallback path publish the exact
- * defect the function was written to fix (the 5.114 class: a test pinning a
- * defect as acceptable). A state card without a plain line is not blank — it
- * still renders its three conditions — so refusing is cheap and correct.
+ * Used only for an edition without a story. It prefers `state_view.lead`: `summary` is the scored
+ * view's sentence and ends with the points by design, which once put "(2 of 3 points)" on this card.
+ * `withoutScore` refuses such a line; the card then still shows its three conditions.
  */
 function stateCardLine(macro?: { state_view?: { lead: string }; summary?: string }) {
   const lead = macro?.state_view?.lead;
-  if (lead) return firstSentence(lead);
-  const summary = macro?.summary;
-  if (!summary || MM2_SCORE_FRAGMENT.test(summary)) return undefined;
-  return summary;
+  if (lead) return leadSentences(lead, 1)[0];
+  return macro?.summary;
 }

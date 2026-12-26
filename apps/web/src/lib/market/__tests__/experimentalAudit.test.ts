@@ -9,19 +9,15 @@ import { applyReadTimeFreshness } from '../../analytics-sdk/freshness';
 import type { DataStatus } from '../../analytics-sdk/types';
 import {
   cleanup,
-  cli,
   computed,
   etfWeek,
   load,
   locales,
-  random,
   sandbox,
   scripts,
   sha,
-  snapshot,
 } from './fixtures/experimentalAudit';
 
-const { recordEtfSnapshot, readSnapshots, readAttempts } = await load('lib/etf-flows.mjs');
 const { resolveEtfSignals } = await load('lib/market-sources.mjs');
 const { deriveDataStatus } = await load('lib/data-status.mjs');
 const { scoreSignals, strictFridayCloses, evaluateMacro, evaluateBtcStructure } =
@@ -38,104 +34,7 @@ const WEEK = etfWeek('2026-10-16');
 const etfRow = (ds: DataStatus) => ds.sources.find((s) => s.source.startsWith('Store:ETF'))!;
 afterAll(cleanup);
 
-describe('A: ledger integrity and recovery', () => {
-  it('A01 rejects each unusable field independently, preserving original ledger bytes', () => {
-    for (const field of ['shares', 'price'] as const) {
-      for (const value of [null, 0, -1, NaN, Infinity]) {
-        const box = sandbox([snapshot()]);
-        const bad = snapshot('2026-10-23');
-        Object.assign(bad.funds.IBIT, { [field]: value });
-        const before = sha(box.ledgerPath);
-        expect(recordEtfSnapshot(bad, box).outcome).toBe('refused');
-        expect(sha(box.ledgerPath)).toBe(before);
-        expect(readAttempts(box.attemptsPath)).toHaveLength(1);
-        expect(readAttempts(box.attemptsPath)[0].missing[field]).toContain('IBIT');
-      }
-    }
-  });
-
-  it('A02 seeded failure/retry sequences preserve every accepted row and prior evidence', () => {
-    const rng = random(20261020);
-    for (let trial = 0; trial < 200; trial++) {
-      const box = sandbox([snapshot()]);
-      let prefix = fs.readFileSync(box.ledgerPath, 'utf8');
-      for (let week = 0; week < 4; week++) {
-        const anchor = new Date(Date.UTC(2026, 9, 16 + 7 * week)).toISOString().slice(0, 10);
-        const refusals = Math.floor(rng() * 4);
-        for (let attempt = 0; attempt < refusals; attempt++) {
-          const previous = fs.existsSync(box.attemptsPath)
-            ? fs.readFileSync(box.attemptsPath, 'utf8')
-            : '';
-          expect(recordEtfSnapshot(snapshot(anchor, null), box).outcome).toBe('refused');
-          expect(fs.readFileSync(box.attemptsPath, 'utf8').startsWith(previous)).toBe(true);
-          expect(fs.readFileSync(box.ledgerPath, 'utf8')).toBe(prefix);
-        }
-        const evidence = sha(box.attemptsPath);
-        const accepted = snapshot(anchor, 1000 + Math.floor(rng() * 100));
-        expect(recordEtfSnapshot(accepted, box).outcome).toBe('recorded');
-        expect(fs.readFileSync(box.ledgerPath, 'utf8')).toBe(
-          `${prefix + JSON.stringify(accepted)}\n`
-        );
-        prefix = fs.readFileSync(box.ledgerPath, 'utf8');
-        expect(recordEtfSnapshot(snapshot(anchor, 99999), box).outcome).toBe('already-recorded');
-        expect(fs.readFileSync(box.ledgerPath, 'utf8')).toBe(prefix);
-        expect(sha(box.attemptsPath)).toBe(evidence);
-      }
-      expect(readSnapshots(box.ledgerPath)).toHaveLength(5);
-    }
-  });
-
-  it('A03 real CLI refuses partial collection with exit 20, then accepts a complete retry', () => {
-    const box = sandbox([snapshot()]);
-    const before = sha(box.ledgerPath);
-    const failed = cli(box, 'ok', null);
-    expect(failed.status).toBe(20);
-    expect(failed.stderr).toContain('only the attempt evidence was written');
-    expect(sha(box.ledgerPath)).toBe(before);
-    const evidence = sha(box.attemptsPath);
-    const retry = cli(box);
-    // A complete retry is snapshot-only, including after a refused attempt.
-    expect(retry.requests.filter((r) => r.kind === 'unexpected')).toEqual([]);
-    expect(retry.status).toBe(0);
-    expect(readSnapshots(box.ledgerPath).map((r: { anchor: string }) => r.anchor)).toEqual([
-      '2026-10-09',
-      '2026-10-23',
-    ]);
-    expect(sha(box.attemptsPath)).toBe(evidence);
-    expect(retry.requests.every((r) => !r.url.includes('synthetic-audit-key'))).toBe(true);
-  });
-
-  it('A04 provider failure changes neither ledger nor evidence and remains recoverable', () => {
-    const box = sandbox([snapshot()]);
-    const before = sha(box.ledgerPath);
-    const failed = cli(box, 'polygon-fail');
-    expect(failed.status).toBe(1);
-    expect(failed.requests.every((r) => r.kind === 'polygon')).toBe(true);
-    expect(sha(box.ledgerPath)).toBe(before);
-    expect(sha(box.attemptsPath)).toBe('absent');
-    const retry = cli(box);
-    expect(retry.requests.filter((r) => r.kind === 'unexpected')).toEqual([]);
-    expect(retry.status).toBe(0);
-    expect(readSnapshots(box.ledgerPath)).toHaveLength(2);
-  });
-
-  it('A05 historical incomplete record is preserved; CLI exits 21 with no request', () => {
-    const box = sandbox([snapshot(), snapshot('2026-10-23', null)]);
-    const before = sha(box.ledgerPath);
-    const result = cli(box);
-    expect(result.status).toBe(21);
-    expect(result.requests).toEqual([]);
-    expect(result.stderr).toContain('nothing written beyond the log');
-    expect(sha(box.ledgerPath)).toBe(before);
-  });
-
-  // A06/K06: canonical success + repeat + request isolation coverage now lives
-  // in etfSnapshotOnly.test.ts (SNAP-ONLY-1), included by pnpm market:audit.
-
-  // K01/N01 (torn ledger / attempts tail) are fixed by LEDGER-APPEND-1; their canonical
-  // ordinary regressions live in src/lib/market-data/__tests__/jsonlAppend.test.ts, which
-  // pnpm market:audit includes. No equivalent copy is kept here.
-
+describe('A: interrupted writes', () => {
   it('A07 interrupted atomic replacement leaves the old JSON and supports retry', () => {
     const box = sandbox();
     const target = path.join(box.root, 'synthetic.json');

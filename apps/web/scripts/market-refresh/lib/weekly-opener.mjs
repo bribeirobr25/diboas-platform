@@ -31,6 +31,13 @@ import { isSuspendedEtf } from './etf-suspension.mjs';
  */
 export const WEEKLY_GAP_DAYS = { min: 6, max: 8 };
 
+/** Midnight UTC of a real calendar day, or NaN ("2026-02-30" is none, though it parses). */
+function dayStart(value) {
+  const day = String(value ?? '').slice(0, 10);
+  const ms = Date.parse(`${day}T00:00:00Z`);
+  return Number.isFinite(ms) && new Date(ms).toISOString().startsWith(day) ? ms : NaN;
+}
+
 /**
  * Whether two run days (`YYYY-MM-DD`, UTC) are a week apart, 7±1 days.
  * False for anything unparseable: no weekly wording without evidence.
@@ -38,8 +45,8 @@ export const WEEKLY_GAP_DAYS = { min: 6, max: 8 };
  * @param {string} currentDay
  */
 export function isWeekApart(priorDay, currentDay) {
-  const a = Date.parse(`${String(priorDay ?? '').slice(0, 10)}T00:00:00Z`);
-  const b = Date.parse(`${String(currentDay).slice(0, 10)}T00:00:00Z`);
+  const a = dayStart(priorDay);
+  const b = dayStart(currentDay);
   if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
   const days = (b - a) / 86_400_000;
   return days >= WEEKLY_GAP_DAYS.min && days <= WEEKLY_GAP_DAYS.max;

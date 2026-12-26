@@ -43,8 +43,10 @@ export const GROUP_SIGNALS = {
 export const LOCALE_AND = { en: 'and', 'pt-BR': 'e', es: 'y', de: 'und' };
 
 // Group status chip ← the SAME decision that selects the group summary copy
-// (groupStatus / groupSummary below), so the chip and the sentence can never
-// disagree. UNAVAILABLE (2026-10-19): a group none of whose signals could be
+// (groupStatus / groupSummary below), so the chip and the sentence agree. One
+// known gap, not reachable today (the engine stops when a macro or comparison
+// series is missing): with SOME of a group missing the sentence says so, while
+// the chip still shows the level of the points counted (docs #368, PR T). UNAVAILABLE (2026-10-19): a group none of whose signals could be
 // evaluated was published as WEAK beside a sentence saying "unavailable, not
 // weak" from the 2026-07-11 honesty override until this pass.
 const GROUP_STATUS = {
@@ -56,7 +58,7 @@ const GROUP_STATUS = {
 
 /**
  * True when NOTHING in the group was evaluated: every one of its signals is
- * UNAVAILABLE (warm-up, a missing week, an expired manual entry or the ETF-01
+ * UNAVAILABLE (a week without a reading, or the ETF-01
  * suspension). A group with some signals evaluated keeps its scored status: its
  * points are a real read of those signals.
  */
@@ -89,6 +91,32 @@ export function joinList(parts, locale) {
 /** Shared template-slot filler (also used by generate.mjs — single copy). */
 export function fill(template, slots) {
   return template.replace(/\{(\w+)\}/g, (_, k) => (k in slots ? slots[k] : `{${k}}`));
+}
+
+/** An edge sentence's template in a locale; a missing one stops the generator. */
+export function edgeTemplate(edgeTpl, key, locale) {
+  const template = edgeTpl?.sentences?.[key]?.[locale];
+  if (!template) throw new Error(`edge sentence '${key}' has no ${locale} template`);
+  return template;
+}
+
+/**
+ * What the market conditions say when one or more could not be measured: which ones, and which of
+ * the others help. "Tight" or "helping" would judge what we did not see. Null when all were read.
+ */
+export function missingMacroSentence(ctx, locale) {
+  const labels = (state) =>
+    GROUP_SIGNALS.macro_environment
+      .filter((id) => ctx.byId[id]?.state === state)
+      .map((id) => ctx.signalLabels[id][locale]);
+  const missing = labels('UNAVAILABLE');
+  if (!missing.length) return null;
+  const supportive = labels('ACTIVE');
+  const key = supportive.length ? 'missing.macro.some' : 'missing.macro';
+  return fill(edgeTemplate(ctx.edgeTpl, key, locale), {
+    missing: joinList(missing, locale),
+    supportive: joinList(supportive, locale),
+  });
 }
 
 /** The signals a group's 'mixed' copy may compose over. Relative strength uses
@@ -135,6 +163,10 @@ export function groupSummary(ctx, groupId, locale) {
   const points = ctx.groupTotals[groupId];
   const max = MAX_BY_GROUP[groupId];
   let level = groupLevel(points, max);
+  if (groupId === 'macro_environment') {
+    const missing = missingMacroSentence(ctx, locale);
+    if (missing) return missing;
+  }
   // Honesty override (2026-07-11 audit): a group scored 0 only because its
   // signal is UNAVAILABLE must not read as observed-weak. The /market page's
   // whole identity is honest unavailability — say "unavailable, not weak".
@@ -155,6 +187,17 @@ export function groupSummary(ctx, groupId, locale) {
       if (!t) throw new Error(`group ${groupId} 'suspended' has no ${locale} template`);
       return fill(t, { points: String(points), max: String(max) });
     }
+  }
+  // The 'weak' sentence names gold and the Nasdaq, so it needs all three comparisons.
+  if (
+    groupId === 'relative_strength' &&
+    level === 'weak' &&
+    GROUP_SIGNALS[groupId].some((id) => ctx.byId[id]?.state === 'UNAVAILABLE')
+  ) {
+    return fill(edgeTemplate(ctx.edgeTpl, 'missing.comparisons', locale), {
+      points: String(points),
+      max: String(max),
+    });
   }
   if (level === 'mixed') {
     const composed = composeMixed(ctx, groupId, locale, points, max);

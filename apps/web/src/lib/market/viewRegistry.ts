@@ -37,10 +37,13 @@
  *
  * Matches both forms: RENDERED ("2 of 3 points") and, because the pipeline's
  * inputs are templates, UNRENDERED ("{points} of {max} points"). The four
- * locale nouns are the four the corpus ships.
+ * locale nouns are the four the corpus ships. The total is found without its
+ * noun too ("12 of 14", "12/14"): the weekly score sentences say it that way,
+ * and it reached the overview card in weeks when our data moved the score
+ * (5.634). A count of days or weeks, or a date, is not a score.
  */
 export const MM2_SCORE_FRAGMENT =
-  /(\d+|\{points\})\s*(of|de|von)\s*(\d+|\{max\})\s*(points|pontos|puntos|Punkten)/i;
+  /(\d+|\{\w+\})\s*(?:(?:out )?of|de(?: los)?|dos|von(?: insgesamt)?|\/)\s*(?:(?:\d+|\{max\})\s*(?:points?|pontos?|puntos?|Punkte?n?)|14(?![\d.,]*\d|\/\d|\s+(?:trading |full )?(?:days|weeks|Tagen|Wochen|dias|días|semanas)|\s+de\s+[a-zç]+)|\{max\})/i;
 
 /** MM-2 (2026-08-12): scored views share the five band words; state views use
  *  qualitative vocabularies (e.g. Steady/Watch/Stressed) and carry no score. */

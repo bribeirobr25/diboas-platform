@@ -7,8 +7,7 @@
   },
   "hero": {
     "title": "Adelaide Market",
-    "subtitle": "Ein ruhiger Blick auf die Finanzmärkte, ohne den Lärm.",
-    "kicker": "Bitcoin-Makro-Umfeld-Score"
+    "subtitle": "Ein Gespräch darüber, was an den Märkten passiert ist, worauf wir diese Woche achten und wie dir dieses Wissen helfen kann, deine Ziele zu erreichen."
   },
   "dashboard": {
     "scoreAriaLabel": "Aktueller Makro-Umfeld-Score",
@@ -19,7 +18,7 @@
     },
     "lowReason": {
       "lead": "Warum die Konfidenz niedrig ist:",
-      "etf": "Uns fehlen vollständige, feststehende Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse). Bis wir sie haben, zählt diese Kennzahl null Punkte.",
+      "etf": "Uns fehlen vollständige, feststehende Zahlen zum Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zu- und -Abflüsse). Bis wir sie haben, zählt diese Kennzahl null Punkte.",
       "staleOne": "{sources} wurde nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "staleOther": "{sources} wurden nicht rechtzeitig aktualisiert, diese Einschätzung beruht also auf älteren Daten als sonst.",
       "unavailable": "{count} unserer Datenquellen antworten gerade nicht, diese Einschätzung schaut also auf weniger Kennzahlen als sonst."
@@ -31,7 +30,7 @@
       "DEFENSIVE": "Defensiv",
       "HOSTILE": "Ungünstig"
     },
-    "signalsSectionTitle": "Signalgruppen",
+    "signalsSectionTitle": "Wie wir zu dieser Einschätzung kommen",
     "historicalTitle": "Score im Zeitverlauf",
     "historicalLead": "Wie sich der Wert bewegt hat, Woche für Woche, seit wir diese Einschätzung veröffentlichen.",
     "historicalAriaLabel": "Makro-Umfeld-Bewertung für jede Woche, seit das Framework live ist",
@@ -53,18 +52,35 @@
       "m2": "US-Geldmenge (M2)",
       "nasdaq": "Nasdaq Composite",
       "gold": "Goldpreis",
-      "btcEtf": "Bitcoin-ETF-Zuflüsse"
+      "btcEtf": "Bitcoin-ETF-Zu- und -Abflüsse"
     },
     "memoToggle": "Das vollständige Wochen-Memo lesen",
-    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zuflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
+    "coverageNote": "Weniger Kennzahlen als sonst: Wir haben die Kennzahl pausiert, die das Geld in die großen Bitcoin-Fonds hinein und wieder heraus verfolgt (ETF-Zu- und -Abflüsse), während wir ihre Daten prüfen. Ihre {points} Punkte zählen nicht, der Wert wird wie bisher auf der {max}-Punkte-Skala gelesen. Ändert sich der Wert dadurch, ist das eine Änderung in unseren Daten, keine Marktbewegung.",
     "chartCoverageNote": "Ab dem {date} lassen die Werte die pausierte Fonds-Kennzahl weg. Eine Änderung an dieser Stelle kann zwei Dinge mischen: den Wegfall ihrer Punkte und Bewegungen der übrigen Kennzahlen.",
     "chartPauseNote": "Vom {since} bis zum {date} lassen die Werte die Fonds-Kennzahl weg, die pausiert war. Eine Änderung an einem der beiden Enden kann zwei Dinge mischen: den Wegfall oder die Rückkehr dieser Kennzahl und Bewegungen der übrigen.",
-    "dataSource": "Alle Daten stammen von diBoaS Analytics."
+    "chartGapNote": "Am {dates} hatten wir keine Messung für die Fonds-Kennzahl, deshalb zählt sie dort nicht mit.",
+    "chartGapMovesNote": "Änderungen des Werts rund um diese Datenlücke ({dates}) können von ihr kommen, nicht nur von den übrigen Kennzahlen.",
+    "etfWeek": {
+      "title": "Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfloss, Tag für Tag: {range}",
+      "amount": "{value} Mio. US-Dollar",
+      "amountOne": "{value} Mio. US-Dollar",
+      "totalOut": "In der Woche floss unterm Strich mehr Geld heraus als hinein: {amount}.",
+      "totalIn": "In der Woche floss unterm Strich mehr Geld hinein als heraus: {amount}.",
+      "totalEven": "In der Woche floss etwa gleich viel hinein wie heraus.",
+      "day": "Tag",
+      "moreOut": "Mehr heraus",
+      "moreIn": "Mehr hinein",
+      "difference": "Differenz, in Mio. US-Dollar",
+      "shortWeek": "Die US-Börse war am {days} geschlossen, deshalb hatte die Woche {count} Handelstage.",
+      "source": "Quelle: {provider}.",
+      "sourceEstimates": "Quelle: {provider}. Das sind Schätzungen des Anbieters, keine von den Fonds veröffentlichten Zahlen."
+    },
+    "dataSource": "Alle Daten stammen von diBoaS Analytics.",
+    "priceSource": "Wochenpreis von Bitcoin: Referenzpreis von Coin Metrics in US-Dollar, Freitag, {fridayDate}"
   },
   "cta": {
-    "cadence": "Wöchentlich aktualisiert",
-    "headline": "Ein ruhiger Blick, jede Woche.",
-    "body": "Adelaide Market ist kostenlos und wird wöchentlich aktualisiert. Probier einen eigenen Plan in der App aus, die mit Spielgeld läuft.",
+    "headline": "Was möchtest du erreichen?",
+    "body": "Probier in Practice, unserer App, aus, deinem Geld ein Ziel zu geben. Sie läuft mit Übungsguthaben: Es fließt kein echtes Geld.",
     "share": "Teilen",
     "shareCopied": "Link kopiert",
     "shareText": "Adelaide Market: ein ruhiger Blick auf die Finanzmärkte, ohne den Lärm."
@@ -85,7 +101,6 @@
     "backdrop": "Makro-Umfeld"
   },
   "umbrella": {
-    "kicker": "Wöchentliche Makro-Einordnung",
     "switcherAriaLabel": "Marktansichten",
     "direction": {
       "up": "hat sich diese Woche verbessert",
@@ -93,7 +108,6 @@
       "held": "hielt sich diese Woche"
     },
     "cardUnavailable": "Diese Einordnung ist vorübergehend nicht verfügbar.",
-    "cardCta": "Zur vollständigen Einordnung",
     "conditions": {
       "dollar": {
         "active": "Dollar nachgebend",
@@ -107,13 +121,25 @@
       },
       "liquidity": {
         "active": "Liquidität wachsend",
-        "inactive": "Liquidität schrumpfend",
+        "inactive": "Liquidität nicht wachsend",
         "unavailable": "Liquidität nicht verfügbar"
       }
+    },
+    "why": "Der Dollar, die Zinsen und die Märkte scheinen weit weg, aber im Alltag begegnen sie dir doch: was eine Reise kostet, zu welchen Bedingungen es einen Kredit gibt, was du dir von deinem Ersparten kaufen kannst. Hier erzählen wir dir in einfachen Worten, was passiert ist. Was du daraus machst, entscheidest du.",
+    "links": {
+      "bitcoin": "Verstehen, was bei Bitcoin passiert ist",
+      "backdrop": "Die Bedingungen hinter den Märkten verstehen"
     }
   },
   "conditions": {
     "sectionExplainer": "Drei Dinge bestimmen das Klima, in dem jeder Markt steckt: was der Dollar macht, was Geld kostet und wie viel davon unterwegs ist. Eine einzelne Woche entscheidet nichts; wir schauen auf die Richtung.",
     "depthToggle": "Was hinter den drei Bedingungen steht"
+  },
+  "steps": {
+    "happened": "Was passiert ist",
+    "reading": "Unsere Einschätzung",
+    "why": "Warum das wichtig ist",
+    "watching": "Worauf wir achten",
+    "life": "Was das mit deinem Leben zu tun hat"
   }
 }

@@ -37,11 +37,10 @@ import {
   BANDS,
   MAX_SCORE,
   ETF01_WEIGHT,
-  evaluateEtfManual,
 } from '../../../../scripts/market-refresh/lib/regime-engine.mjs';
-import { evaluateEtf01FromFlows } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
 import { suspendedEtfSignal } from '../../../../scripts/market-refresh/lib/etf-suspension.mjs';
 import { evaluateEtf01Weekly } from '../../../../scripts/market-refresh/lib/etf-weekly.mjs';
+import { etfWeek } from '../../market/__tests__/fixtures/experimentalAudit';
 import { MAX_BY_GROUP } from '../../../../scripts/market-refresh/lib/group-summaries.mjs';
 
 /** doc 02 §8 — the eleven signals and what each is worth. Sums to 14. */
@@ -82,9 +81,15 @@ const ENGINE = readFileSync(
   'utf8'
 );
 
-/** Every `id: 'XXX-NN'` … `weight: N` pair the engine declares, read from source. */
+/**
+ * Every `id: 'XXX-NN'` … `weight: N` pair the engine declares, read from source, plus ETF-01, whose
+ * records are built outside the engine from its one constant.
+ */
 function declaredWeights(): Record<string, number> {
-  const out: Record<string, number> = {};
+  expect(ENGINE, 'an ETF-01 record in the engine would escape this check').not.toMatch(
+    /id:\s*['"`]ETF-01/
+  );
+  const out: Record<string, number> = { 'ETF-01': ETF01_WEIGHT };
   for (const m of ENGINE.matchAll(/id:\s*'([A-Z]{3}-\d{2})'[\s\S]{0,400}?weight:\s*(\d+)/g)) {
     out[m[1]] = out[m[1]] ?? Number(m[2]);
   }
@@ -246,41 +251,31 @@ describe('the two copies of the methodology document agree', () => {
 
 /**
  * 2026-10-18 compliance pass. METH-1 reads the engine's `weight:` literals from
- * `regime-engine.mjs`, but ETF-01 records are also built in `etf-flows.mjs`
- * (scored, warm-up, gapped) and `etf-suspension.mjs`. The flow route is the one
- * that goes live when the suspension is lifted; a weight edited there passed PR
- * CI and would have failed the following Monday's reconciliation. Every route is
- * now pinned to the ratified weight, and the scale's top to the ratified bands.
+ * `regime-engine.mjs`, but ETF-01 records are built in `etf-weekly.mjs` (scored, or no reading)
+ * and `etf-suspension.mjs`. A weight edited there would pass PR CI and fail the next refresh's
+ * reconciliation. Every route is pinned to the ratified weight, and the scale's top to the
+ * ratified bands.
  */
 describe('every ETF-01 route emits the ratified weight', () => {
-  const at = new Date('2026-10-19T08:00:00Z');
-  const snap = (anchor: string, shares: number) => ({
-    anchor,
-    funds: { IBIT: { shares, price: 40, lastUpdated: null } },
-  });
-  const weekly = ['2026-09-04', '2026-09-11', '2026-09-18', '2026-09-25', '2026-10-02'];
+  const at = new Date('2026-10-20T08:00:00Z');
 
   it('should declare ETF01_WEIGHT at the ratified value', () => {
     expect(ETF01_WEIGHT).toBe(RATIFIED_WEIGHTS['ETF-01']);
   });
 
   it.each([
-    ['warm-up', weekly.slice(0, 3).map((a, i) => snap(a, 1e9 + i * 5e6))],
-    ['scored', weekly.map((a, i) => snap(a, 1e9 + i * 5e6))],
-    [
-      'gapped',
-      ['2026-09-04', '2026-09-18', '2026-09-25', '2026-10-02', '2026-10-09'].map((a, i) =>
-        snap(a, 1e9 + i * 5e6)
-      ),
-    ],
-  ])('should weight the %s flow record at the ratified value', (_label, ledger) => {
-    expect(evaluateEtf01FromFlows(ledger, at).weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
+    ['ACTIVE', etfWeek('2026-10-16', [1, 1, 1, 1])],
+    ['INACTIVE', etfWeek('2026-10-16', [1, -1, -1, -1])],
+    ['INACTIVE', etfWeek('2026-10-16', [-1, -1, -1, -1])],
+    ['UNAVAILABLE', null],
+  ])('should weight an %s weekly record at the ratified value', (state, week) => {
+    const record = evaluateEtf01Weekly(week, at);
+    expect(record.state).toBe(state);
+    expect(record.weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
   });
 
-  it('should weight the suspended, no-reading and manual records at the ratified value', () => {
-    expect(evaluateEtf01Weekly(null, at).weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
+  it('should weight the suspended record at the ratified value', () => {
     expect(suspendedEtfSignal().weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
-    expect(evaluateEtfManual(null, at)[0].weight).toBe(RATIFIED_WEIGHTS['ETF-01']);
   });
 
   it('should put the top of the scale at the ratified total', () => {

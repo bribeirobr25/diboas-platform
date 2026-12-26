@@ -1,7 +1,7 @@
 'use client';
 
 import { MARKET_EVENTS } from '@/lib/market/constants';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { SignalGroup } from '@/lib/analytics-sdk/types';
 import { isSignalGroupUnavailable } from '@/lib/market/presentationState';
 import styles from './SignalCard.module.css';
@@ -11,27 +11,28 @@ interface SignalCardProps {
   /** The approved "Unavailable" word in the page locale (catalogue
    *  `dashboard.freshness.UNAVAILABLE`), shown on a group with nothing evaluated. */
   unavailableLabel: string;
+  /** Finished content shown under a signal's sentence, by signal id (the ETF bars). */
+  signalContent?: Record<string, ReactNode>;
   className?: string;
 }
 
 /** Editorial signal row (02-editorial-motion), view-voice wave (2026-08-14,
- *  founder feedback): the row is now a native `<details>` — collapsed it shows
- *  ONLY the score + group title (+ the copper bar), expanded it reveals the
- *  group summary AND the per-signal breakdown (previously rendered nowhere).
- *  Native disclosure: server-renderable, keyboard + screen-reader semantics
- *  for free, no JS required to toggle. The copper bar's scroll-in animation
- *  stays and respects prefers-reduced-motion.
+ *  founder feedback): a native `<details>`. Closed, it shows the points, the group's name, the
+ *  copper bar and the group's one-line summary (docs #368: visible, not behind the fold); open, it
+ *  adds each measure. Native disclosure: server-renderable, keyboard and screen-reader semantics for
+ *  free, no JS required to toggle. The bar's scroll-in animation respects prefers-reduced-motion.
  *
  *  Unavailable group (2026-10-19): when nothing in the group was evaluated the
  *  row keeps its "0/2" but shows the "Unavailable" word where the bar was, in a
- *  neutral colour, so it never reads as a weak score. Its accessible name
- *  carries the group sentence, which the generator words per cause (suspension,
- *  warm-up, missing week), so a closed row already says why. */
-export function SignalCard({ data, unavailableLabel, className }: SignalCardProps) {
+ *  neutral colour, so it never reads as a weak score. The summary
+ *  line, worded per cause by the generator (pause, warm-up, missing week), says why. */
+export function SignalCard({ data, unavailableLabel, signalContent, className }: SignalCardProps) {
   const unavailable = isSignalGroupUnavailable(data);
+  // Bars belong in sight: the row that carries them starts open (docs #368).
+  const startsOpen = Boolean(data.signals?.some((sig) => signalContent?.[sig.id]));
   const pct = data.max_points > 0 ? Math.round((data.points_awarded / data.max_points) * 100) : 0;
   const [width, setWidth] = useState(pct);
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const ran = useRef(false);
 
   useEffect(() => {
@@ -75,48 +76,38 @@ export function SignalCard({ data, unavailableLabel, className }: SignalCardProp
       data-status={unavailable ? 'UNAVAILABLE' : data.status}
       data-market-event={MARKET_EVENTS.SIGNAL_GROUP_OPENED}
       data-market-value={data.id}
+      open={startsOpen || undefined}
+      data-market-starts-open={startsOpen || undefined}
     >
-      {/* Spec note: <summary> permits phrasing content only — every child is
-          a <span> (display set in CSS), never a <div>, so AT sees conforming
-          markup. */}
-      <summary className={styles.rowSummary}>
-        <span ref={ref} className={styles.rowHead}>
-          {/* Unavailable: "0/2" stays in the accessible name (WCAG 2.5.3, the
+      {/* Spec note: <summary> permits phrasing content and headings as its own children, so the
+          heading is a direct child and the rest are <span>s placed by the summary's grid. */}
+      <summary ref={ref} className={styles.rowSummary}>
+        {/* Unavailable: "0/2" stays in the accessible name (WCAG 2.5.3, the
               name contains the visible label) and is never alone in it: the
-              Unavailable word and the cause sentence follow it. */}
-          <span className={styles.value}>
-            {data.points_awarded}
-            <span className={styles.valueMax}>/{data.max_points}</span>
-          </span>
-          <span className={styles.body}>
-            <span className={styles.name}>{data.title}</span>
-            {unavailable ? (
-              <>
-                <span className={styles.unavailable}>{unavailableLabel}</span>
-                <span className="sr-only">{data.summary}</span>
-              </>
-            ) : (
-              <span className={styles.bar}>
-                <span className={styles.barFill} style={{ width: `${width}%` }} />
-              </span>
-            )}
-          </span>
-          <span className={styles.chevron} aria-hidden="true" />
+              Unavailable word and the summary line follow it. */}
+        <span className={styles.value}>
+          {data.points_awarded}
+          <span className={styles.valueMax}>/{data.max_points}</span>
         </span>
+        <h3 className={styles.name}>{data.title}</h3>
+        {unavailable ? (
+          <span className={styles.unavailable}>{unavailableLabel}</span>
+        ) : (
+          <span className={styles.bar}>
+            <span className={styles.barFill} style={{ width: `${width}%` }} />
+          </span>
+        )}
+        <span className={styles.desc}>{data.summary}</span>
+        <span className={styles.chevron} aria-hidden="true" />
       </summary>
       <div className={styles.detailBody}>
-        {/* On an unavailable row the summary above already carries this exact
-            sentence for assistive tech; hiding the visible copy keeps an open
-            row from reading it twice. */}
-        <p className={styles.desc} aria-hidden={unavailable ? true : undefined}>
-          {data.summary}
-        </p>
         {data.signals && data.signals.length > 0 ? (
           <ul className={styles.signalList}>
             {data.signals.map((sig) => (
               <li key={sig.id} className={styles.signalItem} data-state={sig.state}>
                 <span className={styles.signalTitle}>{sig.title}</span>
                 <p className={styles.signalSummary}>{sig.summary}</p>
+                {signalContent?.[sig.id] ?? null}
               </li>
             ))}
           </ul>

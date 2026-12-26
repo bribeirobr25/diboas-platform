@@ -55,7 +55,9 @@ export function MarketInteractionTracker({ view }: { view: string }) {
     };
     const onToggle = (event: Event) => {
       const el = event.target;
-      if (el instanceof HTMLDetailsElement && el.open) send(el);
+      // A row that starts open (the ETF bars) was not opened by the reader: its toggle also fires
+      // when the page mounts it.
+      if (el instanceof HTMLDetailsElement && el.open && !el.dataset.marketStartsOpen) send(el);
     };
     const onClick = (event: MouseEvent) => {
       // A modified or non-primary click opens another tab: not a switch of this page's view.

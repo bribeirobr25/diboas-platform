@@ -1,6 +1,6 @@
 /**
  * MarketCtaBand — editorial closing band for /market. Matches the Adelaide Market
- * design system (--editorial-* tokens, Fraunces headings, IBM Plex Mono eyebrow)
+ * design system (--editorial-* tokens, Fraunces headings)
  * rather than the cinematic teal/Space-Grotesk system. Reduced-motion-safe.
  */
 
@@ -20,16 +20,6 @@
   align-items: center;
   gap: 1.1rem;
   text-align: center;
-}
-
-.eyebrow {
-  margin: 0;
-  font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--editorial-copper-text);
-  font-weight: 500;
 }
 
 .headline {

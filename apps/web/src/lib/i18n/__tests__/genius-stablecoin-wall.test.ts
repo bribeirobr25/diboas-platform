@@ -770,9 +770,19 @@ describe('5.1054 — the wall reads the /market text a person writes', () => {
     expect(memo.key_supportive_factors.length + memo.key_headwinds.length).toBeGreaterThan(0);
     // short, detailed, plain, confidence_level and the two lists. A new text field fails here on
     // purpose: raise the number once the field is known to be read.
-    expect(texts.filter((t) => t.path.startsWith(`regime.json::summary.${locale}.`)).length).toBe(
-      4 + memo.key_supportive_factors.length + memo.key_headwinds.length
+    // The week's story (docs #368) has as many sentences as its week needs: counted on its own.
+    const ofStory = (path: string) => path.startsWith(`regime.json::summary.${locale}.story`);
+    const ofMemo = texts.filter(
+      (t) => t.path.startsWith(`regime.json::summary.${locale}.`) && !ofStory(t.path)
     );
+    expect(ofMemo.length).toBe(4 + memo.key_supportive_factors.length + memo.key_headwinds.length);
+    // A new field in the story fails here on purpose too, until it is known to be read.
+    expect(Object.keys(memo.story).sort()).toEqual(['card', 'happened', 'price_day', 'watching']);
+    const { happened, card, watching } = memo.story;
+    const story = [...happened, ...card, ...(watching ? [watching] : [])];
+    expect(story.length).toBeGreaterThanOrEqual(5);
+    const readStory = new Set(texts.filter((t) => ofStory(t.path)).map((t) => t.text));
+    expect(story.filter((text: string) => !readStory.has(text))).toEqual([]);
     const read = new Set(texts.map((t) => t.text));
     const titles: string[] = [
       ...regime.signal_groups.map((g: { title: Record<string, string> }) => g.title[locale]),

@@ -39,13 +39,13 @@ afterEach(() => {
 const git = (root: string, ...args: string[]) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
-/** A repo with the scripts and two committed ledgers (unless `commit` is false). */
+/** A repo with the scripts, the run archive and a second committed ledger (unless `commit` is false). */
 function repo({ commit = true } = {}): string {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-check-')));
   roots.push(root);
   fs.cpSync(SCRIPTS, path.join(root, 'apps/web/scripts/market-refresh'), { recursive: true });
   fs.mkdirSync(path.join(root, SHARED), { recursive: true });
-  fs.writeFileSync(path.join(root, SHARED, 'etf-shares-weekly.jsonl'), ROW);
+  fs.writeFileSync(path.join(root, SHARED, 'second.jsonl'), ROW);
   fs.writeFileSync(path.join(root, SHARED, 'run-archive.jsonl'), ROW + ROW);
   git(root, 'init', '-q');
   if (commit) {
@@ -88,10 +88,10 @@ describe('ledger check command — real Git, real failures', () => {
     'should verify an ordinary append of complete rows',
     () => {
       const root = repo();
-      fs.appendFileSync(ledger(root, 'etf-shares-weekly.jsonl'), NEXT);
+      fs.appendFileSync(ledger(root, 'run-archive.jsonl'), NEXT);
       const r = check(root);
       expect(r).toMatchObject({ code: 0, status: 'ok' });
-      expect(r.note).toContain('etf-shares-weekly.jsonl`: 1 complete row(s) appended');
+      expect(r.note).toContain('run-archive.jsonl`: 1 complete row(s) appended');
     },
     TIMEOUT
   );
@@ -100,7 +100,7 @@ describe('ledger check command — real Git, real failures', () => {
     'should report an edited or a truncated existing ledger as damaged',
     () => {
       const edited = repo();
-      fs.writeFileSync(ledger(edited, 'etf-shares-weekly.jsonl'), NEXT);
+      fs.writeFileSync(ledger(edited, 'second.jsonl'), NEXT);
       expect(check(edited).status).toBe('damaged');
       const truncated = repo();
       fs.writeFileSync(ledger(truncated, 'run-archive.jsonl'), ROW);
@@ -115,10 +115,10 @@ describe('ledger check command — real Git, real failures', () => {
     'should treat a genuinely new, untracked ledger with complete rows as verified',
     () => {
       const root = repo();
-      fs.writeFileSync(ledger(root, 'etf-snapshot-attempts.jsonl'), ROW + NEXT);
+      fs.writeFileSync(ledger(root, 'new-ledger.jsonl'), ROW + NEXT);
       const r = check(root);
       expect(r.status).toBe('ok');
-      expect(r.note).toContain('etf-snapshot-attempts.jsonl`: 2 complete row(s) appended');
+      expect(r.note).toContain('new-ledger.jsonl`: 2 complete row(s) appended');
     },
     TIMEOUT
   );
@@ -339,7 +339,7 @@ describe('ledger check → PR title and body (workflow wiring, executed)', () =>
       expect(dBody).toContain('This run did not only append complete rows');
 
       const unverified = repo();
-      breakBaseline(unverified, 'etf-shares-weekly.jsonl');
+      breakBaseline(unverified, 'second.jsonl');
       const eStep = checkStep(unverified);
       expect(eStep.status).toBe('error');
       const eBody = prBody(unverified, eStep.runnerTemp, eStep.status);

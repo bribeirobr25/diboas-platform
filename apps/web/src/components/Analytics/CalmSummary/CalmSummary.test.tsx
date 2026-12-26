@@ -76,21 +76,10 @@ describe('CalmSummary — the single-paragraph DOM is unchanged', () => {
     expect(paras(container)).toHaveLength(1);
   });
 
-  it('should render a bare <p> for short and for plain', () => {
+  it('should render a bare <p> for short', () => {
     const a = render(<CalmSummary data={summary()} length="short" />);
     expect(a.container.querySelector('div')).toBeNull();
     expect(paras(a.container)).toHaveLength(1);
-
-    const b = render(<CalmSummary data={summary()} length="plain" />);
-    expect(b.container.querySelector('div')).toBeNull();
-    expect(paras(b.container)).toHaveLength(1);
-  });
-
-  it('should still render nothing when the plain layer is absent (P3 back-compat)', () => {
-    const { container } = render(
-      <CalmSummary data={summary({ plain: undefined })} length="plain" />
-    );
-    expect(container.innerHTML).toBe('');
   });
 
   it('should keep the caller className on the outer element in both shapes', () => {

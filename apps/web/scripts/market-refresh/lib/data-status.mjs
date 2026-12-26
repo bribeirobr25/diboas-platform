@@ -19,8 +19,6 @@
  *                   confirmed month (append grace honored), else DELAYED
  *   monthly-print   FRESH until the next print is overdue (~25th of
  *                   anchor month + 2), else DELAYED
- *   warmup-ledger   UNAVAILABLE below WARMUP_SNAPSHOTS, else FRESH
- *                   (past the ledger's stale_after: STALE, by the next rule)
  *   any row         then the read-time twin's thresholds at the run instant: FRESH or
  *                   DELAYED past its stale_after -> STALE; FRESH past delayed_after ->
  *                   DELAYED (plan MP-3b: the panel equals its own read at computed_at)
