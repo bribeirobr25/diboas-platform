@@ -31,7 +31,7 @@ export function MoneyJobsContextual({ isShort = false }: { isShort?: boolean }) 
     split.emergencyFundTarget <= 0 ||
     (isShort && Math.round(split.emergencyFundContribution) === 0)
       ? null
-      : split.emergencyFundCurrent >= split.emergencyFundTarget
+      : split.emergencyFundMissing === 0
         ? t('contextual.emergencyFundFull')
         : t('contextual.emergencyFund', {
             target: fmt(split.emergencyFundTarget),

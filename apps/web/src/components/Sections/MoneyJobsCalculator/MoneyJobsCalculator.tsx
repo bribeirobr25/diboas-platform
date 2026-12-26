@@ -150,7 +150,8 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
   const idleComparison = useMemo(() => {
     const comparison =
       business && calculateMoneyJobsBusinessPlan(business, snapshot).idleComparison;
-    return comparison && comparison.difference > 0 ? comparison : null;
+    // As shown, without cents: never "0 more".
+    return comparison && Math.round(comparison.difference) > 0 ? comparison : null;
   }, [business, snapshot]);
 
   // Gated working-money projections (hedged engine returns all three canonical
@@ -211,7 +212,7 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
 
   // Without essentials there is no target, so nothing to fill (as in the talks).
   const hasTarget = (personal?.emergencyFundTarget ?? 0) > 0;
-  const isFunded = hasTarget && (personal?.emergencyFundFundedRatio ?? 0) >= 1;
+  const isFunded = hasTarget && personal?.emergencyFundMissing === 0;
 
   const jobsBand = (ideal: number, max: number) => (
     <JobsBand

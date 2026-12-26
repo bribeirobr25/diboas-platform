@@ -81,6 +81,8 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
     { saved: 11_749, first: 250, rest: 750, months: 1 }, // 251 missing: the 1 grows within the month
     { saved: 11_750, first: 250, rest: 750, months: 1 }, // exactly 250 missing
     { saved: 11_999, first: 1, rest: 999, months: 1 },
+    { saved: 11_999.4, first: 0.6, rest: 999.4, months: 1 }, // read as 1 missing
+    { saved: 11_999.6, first: 0, rest: 1000, months: 0 }, // read as nothing missing
     { saved: 12_000, first: 0, rest: 1000, months: 0 },
     { saved: 12_001, first: 0, rest: 1000, months: 0 },
   ])(
@@ -91,9 +93,9 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
           { monthlyIncome: 3000, monthlyEssentials: 2000, currentSavings: saved, locale },
           snapshot
         )!;
-        expect(r.emergencyFundContribution).toBe(first);
-        expect(r.workingForGoals).toBe(rest);
-        expect(r.workingForGoalsIdeal).toBe(rest * 0.75);
+        expect(r.emergencyFundContribution).toBeCloseTo(first, 6);
+        expect(r.workingForGoals).toBeCloseTo(rest, 6);
+        expect(r.workingForGoalsIdeal).toBeCloseTo(rest * 0.75, 6);
         expect(r.emergencyFundTarget).toBe(12_000);
         const plan = calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget!;
         if (months === 'more') expect(plan).toBeGreaterThan(1);
@@ -101,6 +103,16 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
       }
     }
   );
+
+  it('should know a full fund by its cents: six times 1,200.20 is 7,201.20', () => {
+    const r = calculateMoneyJobsPersonal(
+      { monthlyIncome: 2200.2, monthlyEssentials: 1200.2, currentSavings: 7201.2, locale: 'en' },
+      snapshot
+    )!;
+    expect(r.emergencyFundMissing).toBe(0);
+    expect(r.emergencyFundContribution).toBe(0);
+    expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(0);
+  });
 
   it('should close a large gap in one month when the income allows it', () => {
     // 47,000 left; a share of 25% or 35% is far more than the 3,000 or 5,000 that are missing.

@@ -2368,9 +2368,9 @@
           "floor": 3000,
           "cushionTarget": 18000,
           "cushionRate": 0.25,
-          "cushionContribution": 750,
-          "workingMax": 2250,
-          "workingIdeal": 1688,
+          "cushionContribution": 18,
+          "workingMax": 2982,
+          "workingIdeal": 2237,
           "joblessMoney": 3000,
           "joblessCost5y": 593,
           "dignityState": false

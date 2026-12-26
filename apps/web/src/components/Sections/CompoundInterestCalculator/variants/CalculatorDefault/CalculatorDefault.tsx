@@ -19,7 +19,7 @@ import {
 import { isValidLocale, type SupportedLocale } from '@diboas/i18n/config';
 import { useControlledAmount, useTypedNumber } from '@/lib/tools/useTypedNumber';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
-import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
+import { isHedgedCurrency, isHedgedDepreciation } from '@/lib/market-data/formulas/hedgePredicate';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
 import styles from './CalculatorDefault.module.css';
@@ -273,7 +273,8 @@ export function CalculatorDefault({
           <ul className={styles.assumptions}>
             <li>{contextual('rateNote')}</li>
             <li>{contextual('bankNote')}</li>
-            {displayedOutput.depreciation ? (
+            {displayedOutput.depreciation !== undefined &&
+            isHedgedDepreciation(displayedOutput.depreciation) ? (
               <li>
                 {contextual('currencyNote', {
                   change: formatPercent(displayedOutput.depreciation * 100, input.locale),

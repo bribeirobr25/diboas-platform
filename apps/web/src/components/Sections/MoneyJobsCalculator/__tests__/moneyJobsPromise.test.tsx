@@ -54,7 +54,7 @@ const SAYS = {
       'Cuánto podría generar tu excedente ideal en 12 meses, en comparación con tu banco',
     nextSteps: 'El siguiente paso de cada función',
     full: 'Tu fondo de emergencia está completo. Todo tu dinero que trabaja queda libre para otros objetivos.',
-    fund: 'Fondo de Emergencia',
+    fund: 'Fondo de emergencia',
   },
   de: {
     timeline: 'Wann dein Notgroschen sein Ziel erreicht',
@@ -74,9 +74,14 @@ const STATES = {
   'a fund to fill': { side: 'personal', amounts: ['3000', '2000', '100'] },
   'a fund one short of its target': { side: 'personal', amounts: ['3000', '2000', '11999'] },
   'a full fund': { side: 'personal', amounts: ['3000', '2000', '12000'] },
+  'a full fund but for some cents': { side: 'personal', amounts: ['3000', '2000', '11999.60'] },
   'no essentials': { side: 'personal', amounts: ['3000', '0', '0'] },
   'a business on its runway': { side: 'business', amounts: ['4000', '10000', '30000'] },
   'a business with spare cash': { side: 'business', amounts: ['20000', '10000', '90000'] },
+  'a business with spare cash that earns nothing to see': {
+    side: 'business',
+    amounts: ['20000', '10000', '30001'],
+  },
   'a business without spare cash': { side: 'business', amounts: ['20000', '10000', '1000'] },
 } satisfies Record<string, State>;
 
@@ -122,6 +127,7 @@ describe('what the sign-up box of Money Jobs promises', () => {
           ['no essentials', ['projections', 'nextSteps']],
           ['a business on its runway', ['runway', 'nextSteps']],
           ['a business with spare cash', ['idleComparison', 'nextSteps']],
+          ['a business with spare cash that earns nothing to see', ['nextSteps']],
           ['a business without spare cash', ['nextSteps']],
         ] as const
       ).map(([state, lines]) => [at, state, lines] as const)
@@ -170,6 +176,7 @@ describe('the emergency fund on the page of Money Jobs', () => {
     cleanup();
     await open(at, STATES['a fund one short of its target']);
     expect(main()).not.toContain(SAYS[at].full);
+    expect(screen.queryByText(SAYS[at].fund, { selector: 'p' })).not.toBeNull();
     expect(main()).toMatch(/12[.,]000/);
   });
 
@@ -188,6 +195,13 @@ describe('the emergency fund on the page of Money Jobs', () => {
     );
     expect(main()).toContain('$999');
     expect(main()).not.toContain('$250');
+  });
+
+  it('should call a fund full when only cents are missing', async () => {
+    joined();
+    await open('en', STATES['a full fund but for some cents']);
+    expect((await screen.findByTestId('personal-plan')).textContent).toContain(SAYS.en.full);
+    expect(main()).not.toContain('$12,000');
   });
 
   it('should count one month as one month', async () => {
