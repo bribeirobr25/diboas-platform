@@ -47,20 +47,20 @@ apps/web/public/assets/
 
 ## Image Formats
 
-Assets use **AVIF**, with the four page-only exceptions below. Next.js `<Image>` handles format negotiation and responsive sizing at build time. The `next.config.js` image optimization is configured for AVIF and WebP output formats.
+Most assets are still **AVIF**. **New photographs are stored as WebP** (or JPEG): since August 2026 our host no longer makes AVIF sources smaller, so a phone loads the whole file, while a WebP source is resized and still reaches the browser as AVIF. A local build does shrink AVIF, so nothing looks wrong on your machine (register `5.1180`, gate `LEARN-PICS-1` for the Learn pictures). Page-only rules are below. Next.js `<Image>` handles format negotiation and responsive sizing at build time. The `next.config.js` image optimization is configured for AVIF and WebP output formats.
 
 **Exception 1, page-only: `public/assets/btc-history/`** (plan P18, `/learn/bitcoin-history`). Its 980 WebP files are btc-history's own pre-sized variants, copied only by `apps/web/scripts/btc-history/sync.mjs`, served as plain `<img srcset>` with measured `sizes`, never through `next/image`, and never edited by hand (gate `BTC-SYNC-1` re-hashes every file). The sync strips each file's EXIF and XMP metadata, which the source agencies' photos carry (names, contacts, camera serials); `images.test.ts` fails on any shipped file that still has it or whose real width differs from its name. Do not add other assets to that folder or convert its files to AVIF.
 
-**Exception 2, page-only: the drawings in `public/assets/gold-history/`, `public/assets/payment-history/` and `public/assets/financial-crises/`** (`/learn/gold-history`, `/learn/payment-history`, `/learn/financial-crises`). Sixteen, nine and twelve small SVG files drawn for those pages, served as they are (`unoptimized`), with no scripts, no letters and no outside references (`lib/timelines/__tests__/timelineContent.test.ts`). The gold page's six authentic pictures are AVIF.
+**Exception 2, page-only: the drawings in `public/assets/gold-history/`, `public/assets/payment-history/` and `public/assets/financial-crises/`** (`/learn/gold-history`, `/learn/payment-history`, `/learn/financial-crises`). Sixteen, nine and twelve small SVG files drawn for those pages, served as they are (`unoptimized`), with no scripts, no letters and no outside references (`lib/timelines/__tests__/timelineContent.test.ts`). The gold page's authentic pictures are WebP; `bretton-woods-final-act` stays AVIF, because it is only 19 KB and would grow.
 
 **Exception 4, page-only: `public/assets/downloads/`** (docs #427, free material people download). PDFs are copied byte for byte from the founder's approved list and never optimised or re-saved: the reader's copy must be the approved one (`WORKBOOK-1` checks size and SHA-256). Share pictures there are JPEG, because social networks do not read AVIF reliably. Covers are AVIF. `next.config.js` gives this folder one hour of cache and keeps the PDFs out of search.
 
-**Pictures of the Learn stories: `public/assets/stories/`**, AVIF. **Exception 3:** a Creative Commons picture stays in its original JPEG, served as it is (`unoptimized`), because the page says we did not change it. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
+**Pictures of the Learn stories: `public/assets/stories/`**, WebP. **Exception 3:** a Creative Commons picture stays in its original JPEG, served as it is (`unoptimized`), because the page says we did not change it. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
 
 When adding new assets:
 
-- Convert to AVIF before committing (best compression for modern browsers)
-- Use kebab-case file names (e.g., `phone-balance.avif`)
+- Store photographs as WebP, quality about 90, without personal metadata; the site makes the small AVIF versions itself. A file that takes another format gets a new address, and the old one a redirect in `next.config.js`
+- Use kebab-case file names (e.g., `phone-balance.webp`)
 - Keep icons under 50 KB; hero/product images under 500 KB
 
 ## Asset References
@@ -115,7 +115,7 @@ Naming rule: `-onlight` / `-ondark` = FOR light/dark surfaces. Favicon is always
 
 ## Adding New Assets
 
-1. **Add the file** to the appropriate `public/assets/` subdirectory using kebab-case naming and AVIF format.
+1. **Add the file** to the appropriate `public/assets/` subdirectory using kebab-case naming, photographs as WebP (see Image Formats).
 2. **Register in config** (if the asset will be reused across components): add a key to `ASSET_PATHS` in `apps/web/src/config/assets.ts`.
 3. **Reference via `next/image`**: always use the `<Image>` component for automatic optimization, responsive sizing, and lazy loading. Set `priority={true}` only for above-the-fold images.
 4. **Provide alt text**: all images require descriptive alt text for accessibility.

@@ -37,7 +37,7 @@ const mockTrack = vi.mocked(analyticsService.track);
 const PROPS = {
   videoId: 'abc123XYZ',
   title: 'How Money Really Grows',
-  thumbnailSrc: '/assets/learn/talk-01-hero.avif',
+  thumbnailSrc: '/assets/learn/talk-01-hero.webp',
   lessonId: 'compound-interest' as const,
   videoLocale: 'en',
 };

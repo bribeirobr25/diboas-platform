@@ -105,10 +105,10 @@ export const STORIES = {
       {
         id: 'franklin-print',
         place: 'opening',
-        file: '/assets/stories/franklin-print.avif',
+        file: '/assets/stories/franklin-print.webp',
         width: 775,
         height: 1024,
-        sha256: '941db733ab46cbd1b10ac8830be5c3d7f4cbe76a4fbe5b9ac4df6f95271a584b',
+        sha256: '65d54ea4291c6e44bdb7ccd3b598be0f44ab3d13f8223a8044d193876ca5242c',
         source: 'https://www.loc.gov/pictures/item/2003674083/',
         credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
         language: 'en',
