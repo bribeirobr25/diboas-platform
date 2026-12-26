@@ -57,7 +57,8 @@ const COMPOUND: Record<string, { lines: string[]; notes: string[]; currency: str
       'Custos, impostos e aumento de preços não estão incluídos.',
       'Não é recomendação financeira. Desempenho passado não garante resultados futuros. Todo investimento envolve risco; você pode perder dinheiro.',
     ],
-    currency: 'As taxas dos três cenários são em dólar.',
+    currency:
+      'As taxas dos três cenários são em dólar. Os resultados também incluem uma variação anual suposta do câmbio, baseada em anos passados: o dólar sobe 6,21% ao ano frente ao real. Ela pode ser diferente.',
   },
   es: {
     lines: [
@@ -71,7 +72,8 @@ const COMPOUND: Record<string, { lines: string[]; notes: string[]; currency: str
       'No se incluyen gastos, impuestos ni la subida de precios.',
       'No es asesoramiento financiero. Rentabilidades pasadas no garantizan resultados futuros. Toda inversión implica riesgo; puedes perder dinero.',
     ],
-    currency: 'Los tipos de los tres escenarios están en dólares.',
+    currency:
+      'Los tipos de los tres escenarios están en dólares. Los resultados también incluyen una variación anual supuesta del tipo de cambio, basada en años pasados: el dólar sube un 0,55% al año frente al euro. Puede ser distinta.',
   },
   de: {
     lines: [
@@ -85,7 +87,8 @@ const COMPOUND: Record<string, { lines: string[]; notes: string[]; currency: str
       'Kosten, Steuern und steigende Preise sind nicht enthalten.',
       'Keine Finanzberatung. Vergangene Wertentwicklungen garantieren keine zukünftigen Ergebnisse. Jede Anlage ist mit Risiko verbunden; du kannst Geld verlieren.',
     ],
-    currency: 'Die Zinssätze der drei Beispiele gelten in US-Dollar.',
+    currency:
+      'Die Zinssätze der drei Beispiele gelten in US-Dollar. In den Ergebnissen steckt auch eine angenommene jährliche Änderung des Wechselkurses, die auf vergangenen Jahren beruht: Der US-Dollar gewinnt pro Jahr 0,55% gegenüber dem Euro. Sie kann anders ausfallen.',
   },
 };
 /** The visible name of the amount: for repeated amounts, for one deposit. */
@@ -145,7 +148,9 @@ describe.each(CASES)('panel %s in %s', (tool, l) => {
         [...region.querySelectorAll('li[data-scenario]')].map((li) => li.children[1].textContent)
       ).toEqual(lines);
       for (const note of notes) expect(region.textContent).toContain(note);
-      expect(region.textContent?.includes(currency)).toBe(l !== 'en');
+      const said = [...region.querySelectorAll('li')].map((li) => li.textContent);
+      if (l === 'en') expect(region.textContent).not.toContain(currency);
+      else expect(said).toContain(currency);
     }
     // The three examples are drawn alike; only the bank's dots are wider.
     const widths = [...region.querySelectorAll('path[data-scenario]')].map((line) =>

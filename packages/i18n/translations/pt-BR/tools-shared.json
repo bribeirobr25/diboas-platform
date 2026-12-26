@@ -133,7 +133,7 @@
       "assumptionsTitle": "O que este exemplo supõe",
       "rateNote": "Cada exemplo usa a mesma taxa todos os anos. Os resultados reais mudam de um ano para outro e podem ser negativos.",
       "bankNote": "A referência bancária é uma estimativa para o idioma desta página, não a taxa da sua conta.",
-      "currencyNote": "As taxas dos três cenários são em dólar. Os resultados também incluem uma variação anual suposta do câmbio, baseada em anos passados. Ela pode ser diferente.",
+      "currencyNote": "As taxas dos três cenários são em dólar. Os resultados também incluem uma variação anual suposta do câmbio, baseada em anos passados: o dólar sobe {change} ao ano frente ao real. Ela pode ser diferente.",
       "costNote": "Custos, impostos e aumento de preços não estão incluídos.",
       "disclaimer": "Projeção apenas educativa. Não é recomendação financeira. Desempenho passado não garante resultados futuros. Todo investimento envolve risco; você pode perder dinheiro. O diBoaS não é um banco.",
       "lastUpdated": "Última atualização das premissas da calculadora:"

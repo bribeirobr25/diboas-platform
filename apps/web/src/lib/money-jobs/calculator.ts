@@ -204,6 +204,10 @@ export function calculateMoneyJobsPersonalPlan(
   if (result.emergencyFundContribution <= 0) {
     return { emergencyFundMonthsToTarget: null, hedged: false };
   }
+  // The suggestion closes the gap: one month, however prices rise.
+  if (result.emergencyFundContribution >= remaining) {
+    return { emergencyFundMonthsToTarget: 1, hedged: false };
+  }
 
   const locale = result.inputEcho.locale;
   const inflation = snapshot.inflationRates.rates[locale]?.average5y ?? 0;

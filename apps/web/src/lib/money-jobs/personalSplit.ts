@@ -50,7 +50,7 @@ export interface MoneyJobsPersonalSplit {
   /** Safety-first step rate applied this month: 0.35 / 0.25 / 0. */
   readonly emergencyFundRate: number;
   /** This month's suggested contribution to the emergency fund, taken from
-   *  working money = working × emergencyFundRate. */
+   *  working money: working × emergencyFundRate, never more than is missing. */
   readonly emergencyFundContribution: number;
   /** Working money left for other goals after the emergency fund's share:
    *  working − emergencyFundContribution (the band maximum). */
@@ -108,7 +108,11 @@ export function splitPersonalMonth(input: MoneyJobsPersonalInput): MoneyJobsPers
   const working = dignityState ? 0 : surplus;
   // The emergency fund is working money's first job (a share of working money),
   // not a carve-out that shrinks it.
-  const emergencyFundContribution = working * emergencyFundRate;
+  // Never more than is missing: the rest is free for other goals (docs #452).
+  const emergencyFundContribution = Math.min(
+    working * emergencyFundRate,
+    Math.max(0, emergencyFundTarget - currentSavings)
+  );
   const workingForGoals = working - emergencyFundContribution;
   const workingForGoalsIdeal = workingForGoals * MONEY_JOBS_MODEL.prudenceFactor;
   // Reconcile invariant (M4, two-bucket form): essentials + working === income

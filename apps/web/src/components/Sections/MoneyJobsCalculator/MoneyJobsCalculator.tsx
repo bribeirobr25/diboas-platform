@@ -146,10 +146,12 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
     [unlocked, personal, snapshot]
   );
 
-  const businessPlan = useMemo(
-    () => (unlocked && business ? calculateMoneyJobsBusinessPlan(business, snapshot) : null),
-    [unlocked, business, snapshot]
-  );
+  // Also before signing up: the box names the comparison only where the plan then shows it.
+  const idleComparison = useMemo(() => {
+    const comparison =
+      business && calculateMoneyJobsBusinessPlan(business, snapshot).idleComparison;
+    return comparison && comparison.difference > 0 ? comparison : null;
+  }, [business, snapshot]);
 
   // Gated working-money projections (hedged engine returns all three canonical
   // scenarios; C4: Conservative renders first with the lead emphasis).
@@ -479,7 +481,13 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                 </div>
               ) : null}
 
-              {gate(business.runwayMode ? ['runway', 'nextSteps'] : ['nextSteps'])}
+              {gate(
+                business.runwayMode
+                  ? ['runway', 'nextSteps']
+                  : idleComparison
+                    ? ['idleComparison', 'nextSteps']
+                    : ['nextSteps']
+              )}
 
               {unlocked ? (
                 <section className={styles.planSection} data-testid="business-plan">
@@ -512,16 +520,13 @@ export function MoneyJobsCalculator({ initialMode = 'personal' }: MoneyJobsCalcu
                     </>
                   ) : (
                     <>
-                      {businessPlan?.idleComparison &&
-                      businessPlan.idleComparison.difference > 0 ? (
+                      {idleComparison ? (
                         <p className={styles.planLine}>
                           {t('plan.idleComparison', {
                             amount: fmt(business.excessIdeal),
-                            delta: fmt(businessPlan.idleComparison.difference),
+                            delta: fmt(idleComparison.difference),
                           })}
-                          {businessPlan.idleComparison.hedged
-                            ? ` ${tShared('scenarios.hedgeNote')}`
-                            : ''}
+                          {idleComparison.hedged ? ` ${tShared('scenarios.hedgeNote')}` : ''}
                         </p>
                       ) : null}
                       <p className={styles.freeDisclaimer}>{tShared('disclaimer')}</p>

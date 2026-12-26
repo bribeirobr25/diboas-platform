@@ -98,6 +98,7 @@ export function calculateCompoundProjectionHedged(input: CalculatorInput): Calcu
     series,
     highlightedScenario: HIGHLIGHTED_DEFAULT,
     inputEcho: input,
+    depreciation,
     computedAt: Date.now(),
   };
 }
