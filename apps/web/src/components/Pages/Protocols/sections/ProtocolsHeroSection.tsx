@@ -4,7 +4,6 @@
  * Protocols Hero Section
  *
  * Uses shared PageHeroSection for the hero, with trustLine below.
- * Same pattern as StrategiesHeroSection.
  */
 
 import { useTranslation } from '@diboas/i18n/client';
