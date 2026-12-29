@@ -1,0 +1,47 @@
+{
+  "note": "Plan P35 step 12 (docs lanes/webapp/poc-v20/build/step12.mjs): each pair is [published text, V20.5 text], written by make.py from step12.mjs. Undoing exactly these pairs must give back V20.5 byte for byte.",
+  "v205": {
+    "program": "ae178ab17d65c56ea20576dd13a99abf36a657762b459b0126e60521a3f9b827",
+    "page": "8905e60d3e286eff2aa9e79e44b661e46159aa6cf2aae587889c0b5d1b8bcc33"
+  },
+  "page": [
+    [
+      "<g fill=\"#579f90\" transform=\"translate(553 54)\"><path d=\"M30 90Q31 40 0 0Q41 40 39 90\"/><path d=\"M0 4Q-34.4-4-44 27Q-21.6 4 0 9Q-15.2 18-16.8 44Q-7.2 22 2.4 8Q24.8 12 38.4 34Q31.2 9 8 4Q25.6-4 48 5Q33.6-13 7.2 0Q19.2-22 36.8-23Q16-31 1.6-3Q-8.8-30-30.4-27Q-16-22-4-3Q-31.2-21-48-6Q-24-11 0 4\"/></g>",
+      "<g fill=\"#579f90\" transform=\"translate(553 54)\"><path d=\"M30 90Q31 40 0 0Q41 40 39 90\"/><path d=\"M0 4Q-43-4-55 27Q-27 4 0 9Q-19 18-21 44Q-9 22 3 8Q31 12 48 34Q39 9 10 4Q32-4 60 5Q42-13 9 0Q24-22 46-23Q20-31 2-3Q-11-30-38-27Q-20-22-5-3Q-39-21-60-6Q-30-11 0 4\"/></g>"
+    ],
+    [
+      "</svg></template>\n<style id=\"palette35\">.g35-sovereign{color:#137090;background:#d3effe}.g35-bank{color:#56679d;background:#e7eafd}.g35-fund_etf{color:#9b5721;background:#ffe6d7}.g35-real_estate{color:#696c0f;background:#f0ecc9}.g35-equity{color:#994d92;background:#fde4f9}.g35-metal{color:#5d5247;background:#ece7df}.g35-crypto{color:#8f4f5e;background:#f8e3e7}.g35-defi{color:#3c5a66;background:#dde8ec}.p35-1{color:#162826;background:#ece7df}.p35-3{color:#9a3f2c;background:#fbe3dc}.p35-2{color:#083f3d;background:#f7f8f4;box-shadow:inset 0 0 0 1.5px #b9ddd5}</style>\n",
+      "</svg></template>\n"
+    ]
+  ],
+  "program": [
+    [
+      "groupIcon21=k=>Object.hasOwn(group35,k)?group35[k]:'',group35={sovereign:paths[0],bank:icon21.piggy,fund_etf:paths[1],real_estate:paths[2],equity:'M9 5v4M9 15v4M15 5v3M15 16v3M7 9h4v6H7zM13 8h4v8h-4z',metal:paths[4],crypto:paths[5],defi:icon21.nodes},\nempty35=()=>t('{c}: ainda não há produtos deste grupo.|{c}: there are no products in this group yet.|{c}: aún no hay productos de este grupo.|{c}: In dieser Gruppe gibt es noch keine Produkte.').replace('{c}',()=>country(M.key))",
+      "groupIcon21=i=>i===1?icon21.piggy:i===7?icon21.nodes:paths[[0,7,1,2,3,4,5,6][i]]"
+    ],
+    [
+      "const item=(name,desc,act,i=3,group=false)=>{const d=group&&groupIcon21(i);return b(`<span class=\"chip ${group?(d?'g35-'+i:''):'tone'+i}\" aria-hidden=\"true\">${d?'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"'+(i==='bank'||i==='defi'?' stroke-linecap=\"round\" stroke-linejoin=\"round\"':'')+'><path d=\"'+d+'\"/></svg>':icons[group?3:i]}</span><span>${name}${small(desc)}</span><span class=\"arrow\">›</span>`,act,'item').replace('<button',group?'<button data-group=\"'+esc(i)+'\"':'<button')}",
+      "const item=(name,desc,act,i=3,group=false)=>b(`<span class=\"chip tone${i}\" aria-hidden=\"true\">${group?'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"'+([1,7].includes(i)?' stroke-linecap=\"round\" stroke-linejoin=\"round\"':'')+'><path d=\"'+groupIcon21(i)+'\"/></svg>':icons[i]}</span><span>${name}${small(desc)}</span><span class=\"arrow\">›</span>`,act,'item')"
+    ],
+    [
+      "H.categoryOrder.map(k=>{const n=rows.filter(x=>x.group===k).length;return item(lab(k),(n||t('Ainda sem produtos|No products yet|Aún sin productos|Noch keine Produkte'))+' · '+country(M.key),\"go('group',{k:'\"+k+\"',period:period()})\",k,true)})",
+      "H.categoryOrder.map((k,i)=>item(lab(k),rows.filter(x=>x.group===k).length+' · '+country(M.key),\"go('group',{k:'\"+k+\"',period:period()})\",i,true))"
+    ],
+    [
+      "note(empty35())",
+      "note(t('Nenhum resultado neste grupo.|No results in this group.|Sin resultados en este grupo.|Keine Treffer in dieser Gruppe.'))"
+    ],
+    [
+      "(!rows.length?note(R.s==='catalog'&&R.filter&&!norm(R.q||'').trim()&&!list18().some(x=>x.group===R.filter)?empty35():t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+b(t('Limpar filtros",
+      "(!rows.length?note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+b(t('Limpar filtros"
+    ],
+    [
+      "const way22=(i,name,desc,act)=>b('<span class=\"chip p35-'+i+'\" aria-hidden=\"true\">",
+      "const way22=(i,name,desc,act)=>b('<span class=\"chip\" aria-hidden=\"true\">"
+    ],
+    [
+      "if(R.s==='catalog'&&listMode())return R.filter&&!list18().some(x=>x.group===R.filter)?columns18(rows):pickHint()+'<div class=\"row\">'+small(rows.length+' · '+unit()",
+      "if(R.s==='catalog'&&listMode())return pickHint()+'<div class=\"row\">'+small(rows.length+' · '+unit()"
+    ]
+  ]
+}
