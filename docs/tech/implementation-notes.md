@@ -1522,7 +1522,6 @@ Nine stories on the same `StoryTimeline`, drawings only, in the blue of the draw
   afterwards. These are corrections of the brief, read at the sources; `paymentHistoryContent.test.ts` holds them.
 - **No story praises or promises.** The one sentence with "free" denies it.
 - **The square pattern in the Pix drawing has no corner markers,** so no camera reads it as a code.
-- **A featured story may show a drawing:** it carries the "not a historical image" label where a picture has its credit.
 
 ### Financial crises (`/learn/financial-crises`, 2026-12-25, docs #422)
 
@@ -1601,10 +1600,12 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 - **What stands above the field stays while the reader types,** or Safari lets the field jump off the screen. The form moves
   up only when the answer would appear below the edge. Scrolling to the results is done by hand: Safari scrolls to a
   focused element later, and now and then not at all.
-- **Featured stories** (`featured.ts`): dated lists, the newest whose day has come (UTC), the same in every language. They
-  change by hand only, and the arrows go round, so an arrow never vanishes under the keyboard. All texts lie on one place
-  of a grid, and so do the credits: the box keeps its height. `visibility: hidden` keeps the others out of reach. No browser test may know
-  which stories a list holds, or it fails on the day the next one begins.
+- **The start page opens with a photo (docs #456, 2026-12-29; featured stories removed):** `lib/learn/startPhoto.ts`,
+  decorative (`alt=""`), `preload` with `fetchPriority="high"` (`priority` is deprecated in Next 16), `sizes="100vw"`, the only picture of the page. Its shade
+  tokens `--learn-photo-shade-*`: from 1024 px strong to 55% of the width, then fading; below 1024 px one even shade.
+  White text must stay readable over a white photo under each, so a longer title or a wider text column is checked by
+  `learnLibraryContrast.test.ts` (the shares) and `learnLibrary.spec.ts` (where the text reaches). The three areas are
+  white cards with one ink; no area has a colour of its own.
 - **`#conversations`, `#stories` and `#tools`** on `/learn` are public addresses.
 - The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.

@@ -19,16 +19,13 @@ const read = (locale: string, ns: string) =>
   );
 /** The compressed document of the heaviest language, measured 2026-12-25, plus 10%. */
 const HTML_BUDGET = 30_300;
-/** All pictures of the first view: 33 KB with the first list. Wider, because a new list brings another first picture. */
+/** All pictures of the first view on a phone: the opening photo, made smaller for it (docs #456). */
 const IMAGE_BUDGET = 60_000;
 
 const PICTURES = /\/_next\/image|\/assets\/.*\.(avif|webp|jpe?g|png)/;
 
 const field = (page: Page) => page.getByRole('searchbox');
 const results = (page: Page) => page.locator('section[aria-labelledby="results-title"]');
-const show = (page: Page) => page.locator('section[aria-labelledby="featured-title"]');
-/** The list changes on a day chosen by hand, so no test here may know which stories it holds. */
-const featured = (page: Page) => show(page).locator('ol li').count();
 /** Runs only when every script has: a field filled before that is what the tests of late scripts look at. */
 const ready = async (page: Page, url: string) => {
   await page.goto(url, { waitUntil: 'networkidle' });
@@ -251,85 +248,58 @@ test.describe('the search', () => {
   });
 });
 
-test.describe('the featured stories', () => {
-  test('should show one, keep the rest out of reach, and not move the page', async ({ page }) => {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      await ready(page, '/de/learn');
-      const heights = new Set<number>();
-      const places = new Set<number>();
-      const names = new Set<string>();
-      const total = await featured(page);
-      expect(total).toBeGreaterThan(1);
-      for (let i = 0; i < total; i += 1) {
-        // What can be seen, focused and read aloud is one story.
-        await expect(show(page).getByRole('heading', { level: 3 })).toHaveCount(1);
-        await expect(show(page).locator('a[href*="/learn/"]:visible')).toHaveCount(1);
-        names.add((await show(page).getByRole('heading', { level: 3 }).textContent())!);
-        const { height, place } = await show(page)
-          .getByRole('heading', { level: 3 })
-          .evaluate((h) => {
-            const box = h.closest('div')!.parentElement!.getBoundingClientRect();
-            return {
-              height: h.closest('section')!.getBoundingClientRect().height,
-              place: h.closest('div')!.getBoundingClientRect().top - box.top,
-            };
-          });
-        heights.add(Math.round(height));
-        places.add(Math.round(place));
-        const arrow = show(page).getByRole('button', { name: 'Nächste Geschichte' });
-        await arrow.click();
-        await expect(arrow).toBeFocused();
-      }
-      expect(names.size).toBe(total);
-      expect(heights.size, `${width} px`).toBe(1);
-      // Every text starts at the same place: they lie on, not below, each other.
-      expect([...places], `${width} px`).toEqual([0]);
-    }
-  });
-
-  test('should reach only the shown story with the Tab key', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await ready(page, '/en/learn');
-    const first = await show(page).locator('a[href*="/learn/"]:visible').getAttribute('href');
-    await show(page).getByRole('button', { name: 'Next story' }).focus();
-    await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toHaveAttribute('href', first!);
-    await page.keyboard.press('Tab');
-    // The next one is outside the box, or in the credit: never a hidden story.
-    const next = page.locator(':focus');
-    expect((await next.getAttribute('href')) ?? '').not.toMatch(/\/en\/learn\//);
-  });
-
-  test('should show each picture whole, and its description when it cannot be loaded', async ({
+test.describe('the opening photo (docs #456 LUX-01)', () => {
+  test('should let the search begin on the first screen of a phone, the photo loaded first', async ({
     page,
   }) => {
-    for (const lost of [true, false]) {
-      if (!lost) await page.unroute(PICTURES);
-      else await page.route(PICTURES, (r) => r.abort());
-      await ready(page, '/en/learn');
-      const total = await featured(page);
-      let pictures = 0;
-      for (let i = 0; i < total; i += 1) {
-        const figure = show(page).locator('figure');
-        if ((await figure.count()) > 0) {
-          pictures += 1;
-          const img = figure.locator('img');
-          if (lost) {
-            await expect(figure.locator('p')).toHaveText(/\w+ \w+ \w+/);
-            await expect(img).toHaveCount(0);
-          } else {
-            await expect
-              .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
-              .toBeGreaterThan(100);
-            await expect(img).toHaveCSS('object-fit', 'contain');
-          }
-        }
-        await show(page).getByRole('button', { name: 'Next story' }).click();
-      }
-      expect(pictures).toBeGreaterThan(0);
+    for (const locale of LOCALES) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await ready(page, `/${locale}/learn`);
+      const box = await field(page).boundingBox();
+      // At least the top 24 px of the field on the first screen.
+      expect(box!.y, locale).toBeLessThan(844 - 24);
+      const photo = page.locator('article > header img');
+      await expect(photo).toHaveAttribute('alt', '');
+      await expect(photo).toHaveAttribute('fetchpriority', 'high');
+      await expect(photo).toHaveCSS('object-fit', 'cover');
+      expect(
+        await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)
+      ).toBe(true);
+      await expect(page.locator('section[aria-labelledby="featured-title"]')).toHaveCount(0);
     }
   });
+
+  for (const locale of LOCALES)
+    test(`should keep the title and sentence where the shade is darkest on a wide screen in ${locale}`, async ({
+      page,
+    }) => {
+      // learnLibraryContrast.test.ts holds white text readable up to this share of the photo's width.
+      const TEXT_REACH = 0.72;
+      // Below 1024 px one even shade lies under the whole photo (the mid shade, held by the contrast test).
+      for (const width of [1024, 1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await ready(page, `/${locale}/learn`);
+        const reach = await page.locator('article > header').evaluate((head) => {
+          const { left, width: w } = head.getBoundingClientRect();
+          let right = 0;
+          for (const el of head.querySelectorAll('h1, p')) {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            for (const r of range.getClientRects()) right = Math.max(right, r.right);
+          }
+          return (right - left) / w;
+        });
+        expect(reach, `${locale} at ${width} px`).toBeLessThanOrEqual(TEXT_REACH);
+        // Below the breakpoint the shade is even, whatever the text's width.
+        if (width === 1024) {
+          await page.setViewportSize({ width: 1000, height: 900 });
+          const shade = await page
+            .locator('article > header')
+            .evaluate((head) => getComputedStyle(head, '::after').backgroundImage);
+          expect(shade, locale).toBe('none');
+        }
+      }
+    });
 });
 
 test('should show where the reader is, what is in focus, and more on a wider screen', async ({
@@ -366,10 +336,8 @@ test('should show where the reader is, what is in focus, and more on a wider scr
       return new Set(lefts).size;
     });
   expect(await columns()).toBe(1);
-  await expect(show(page).locator('ol')).toBeHidden();
   await page.setViewportSize({ width: 1440, height: 900 });
   expect(await columns()).toBe(3);
-  await expect(show(page).locator('ol')).toBeVisible();
 });
 
 test('should lead from other sites to an area of the start page', async ({ page }) => {

@@ -20,8 +20,6 @@ const FORM_ID = 'learn-search';
 
 interface LearnFinderProps {
   entries: readonly LibraryEntry[];
-  /** Shown above the search. */
-  above: ReactNode;
   /** Shown below it while nothing is asked, and again under a search without results. */
   children: ReactNode;
 }
@@ -31,7 +29,7 @@ interface LearnFinderProps {
  * same results. It asks for no personal data (gate NO-SCRIPT-1's one exception); with scripts its words never stand in
  * the address (`useQuestion`).
  */
-export function LearnFinder({ entries, above, children }: LearnFinderProps) {
+export function LearnFinder({ entries, children }: LearnFinderProps) {
   const intl = useTranslation();
   const form = useRef<HTMLFormElement>(null);
   const { question: read, ask, write } = useQuestion(form);
@@ -51,10 +49,6 @@ export function LearnFinder({ entries, above, children }: LearnFinderProps) {
   const page = Math.min(question.page, pages);
   const shown = found.slice((page - 1) * RESULTS_PER_PAGE, page * RESULTS_PER_PAGE);
   const answer = found.length > 0 ? t('search.count', { count: found.length }) : t('search.none');
-
-  // What stands above the form stays while the reader types, or the field would jump away under their finger. Only a
-  // page that begins with an answer (the form sent without scripts) leaves it out.
-  const [arrivedAsking] = useState(asked);
 
   // The answer to what the reader types must be seen: with the field low on the screen (or a phone's keyboard open) it
   // would appear below the edge. Only then the form moves up.
@@ -103,7 +97,6 @@ export function LearnFinder({ entries, above, children }: LearnFinderProps) {
 
   return (
     <>
-      {arrivedAsking && asked ? null : above}
       <form
         ref={form}
         id={FORM_ID}

@@ -60,15 +60,9 @@
     "payments": "Payments",
     "digital": "Digital money"
   },
-  "featured": {
-    "title": "Featured stories",
+  "card": {
     "read": "Read the story",
-    "explore": "Explore the timeline",
-    "previous": "Previous story",
-    "next": "Next story",
-    "position": "Story {current} of {total}",
-    "status": "Story {current} of {total}: {title}",
-    "credit": "Image: {credit}"
+    "explore": "Explore the timeline"
   },
   "toolLines": {
     "money-jobs": "Explore income, essentials and what might be left.",

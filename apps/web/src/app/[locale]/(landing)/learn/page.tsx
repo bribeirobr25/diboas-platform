@@ -34,7 +34,7 @@ export default async function LearnPage({ params }: LocalePageProps) {
   }
 
   // 'landing-b2c' for the shared MinimalFooter's texts. The other catalogues stay on the server (docs #412).
-  const [{ messages, browserMessages, entries, featured }, footerMessages] = await Promise.all([
+  const [{ messages, browserMessages, entries }, footerMessages] = await Promise.all([
     loadLibrary(locale),
     loadPageNamespaces(locale, ['landing-b2c']),
   ]);
@@ -56,7 +56,6 @@ export default async function LearnPage({ params }: LocalePageProps) {
           title={messages['learn.index.h1']}
           intro={messages['learn.index.subhead']}
           entries={entries}
-          featured={featured}
         />
 
         <MinimalFooter

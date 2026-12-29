@@ -11,6 +11,68 @@
   padding: calc(var(--nav-height) + var(--spacing-3xl)) var(--spacing-lg) var(--spacing-6xl);
 }
 
+/* The start page opens with a photo as wide as the window (docs #456 LUX-01), low enough that the search begins on a
+   phone's first screen. Its shade keeps white text readable over the lightest part of the photo: see
+   learnLibraryContrast.test.ts. */
+.photoHead {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 60svh;
+  /* Clears the fixed navigation bar. */
+  padding: calc(var(--nav-height) + var(--spacing-3xl)) var(--spacing-lg) var(--spacing-4xl);
+  background: var(--color-slate-900);
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 70% 30%;
+}
+
+.photoHead::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--learn-photo-shade-strong) 0%,
+    var(--learn-photo-shade-strong) 55%,
+    var(--learn-photo-shade-soft) 100%
+  );
+}
+
+.photoText {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--container-max-width-standard) - var(--spacing-7xl));
+  margin: 0 auto;
+  color: var(--color-white);
+}
+
+.photoText h1 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title-mobile);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--letter-spacing-tight);
+  overflow-wrap: break-word;
+}
+
+.photoText p {
+  max-width: var(--dimension-600);
+  margin: var(--spacing-md) 0 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+
+/* Below the photo the page needs no room for the navigation bar. */
+.start .page {
+  padding-top: var(--spacing-xl);
+}
+
 .page > * {
   min-width: 0;
 }
@@ -186,28 +248,10 @@
   align-items: flex-start;
   min-width: 0;
   padding: var(--spacing-lg);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--ink);
+  /* White cards, one ink for all three (docs #456 LUX-02): the name and icon say which area, never a colour. */
+  border: 1px solid var(--color-slate-200);
   border-radius: var(--radius-xl);
-  background: var(--ground);
-}
-
-.conversations {
-  --ground: var(--learn-conversations-ground);
-  --line: var(--learn-conversations-line);
-  --ink: var(--learn-conversations-ink);
-}
-
-.stories {
-  --ground: var(--learn-stories-ground);
-  --line: var(--learn-stories-line);
-  --ink: var(--learn-stories-ink);
-}
-
-.tools {
-  --ground: var(--learn-tools-ground);
-  --line: var(--learn-tools-line);
-  --ink: var(--learn-tools-ink);
+  background: var(--color-white);
 }
 
 .areaHead {
@@ -215,7 +259,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-xs) var(--spacing-sm);
-  color: var(--ink);
+  color: var(--color-teal-700);
 }
 
 .areaHead h2 {
@@ -247,7 +291,7 @@
 }
 
 .first li {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-slate-200);
 }
 
 .first a {
@@ -285,7 +329,7 @@
   margin-top: auto;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
-  color: var(--ink);
+  color: var(--color-teal-700);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -345,7 +389,26 @@
   color: var(--color-teal-700);
 }
 
+@media (max-width: 767px) {
+  .photoHead {
+    min-height: 0;
+    padding-bottom: var(--spacing-xl);
+  }
+}
+
+/* Where the text runs across most of the photo, one even shade under all of it. */
+@media (max-width: 1023px) {
+  .photoHead::after {
+    background: var(--learn-photo-shade-mid);
+  }
+}
+
 @media (max-width: 480px) {
+  .photoHead {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+
   .page {
     padding-left: var(--spacing-md);
     padding-right: var(--spacing-md);
@@ -372,7 +435,8 @@
 }
 
 @media (min-width: 1024px) {
-  .header h1 {
+  .header h1,
+  .photoText h1 {
     font-size: var(--font-size-title-desktop);
   }
 

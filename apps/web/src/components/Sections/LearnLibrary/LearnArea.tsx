@@ -26,7 +26,7 @@ export function LearnArea({ view, entries }: LearnAreaProps) {
           <LearnCard
             key={entry.id}
             entry={entry}
-            cta={t(entry.timeline ? 'featured.explore' : 'featured.read')}
+            cta={t(entry.timeline ? 'card.explore' : 'card.read')}
             heading="h2"
           />
         ))}

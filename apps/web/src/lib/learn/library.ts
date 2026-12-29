@@ -1,6 +1,6 @@
 /**
  * Everything the Learn area leads to (docs #412): the talks, all stories and the tools, in display order, each with its
- * topic. The one list behind the start page, its search, `/learn/stories` and the featured stories; library.test.ts
+ * topic. The one list behind the start page, its search and `/learn/stories`; library.test.ts
  * compares it with the talks, the tools and the page folders. Server only: it is not in the `lib/learn` barrel, which
  * browser code reads.
  */

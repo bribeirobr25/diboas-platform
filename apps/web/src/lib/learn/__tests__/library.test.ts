@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { leaks, readSource, sourceFiles } from '@/test/browserImports';
 import { SHIPPED_TOOLS } from '@/lib/tools';
-import { FEATURED, featuredFor, featuredPicture } from '../featured';
 import { findEntries, LIBRARY_TOPICS, offeredTopics, readQuestion, writeQuestion } from '../find';
 import { LIBRARY, LIBRARY_STORIES } from '../library';
 import { loadLibrary } from '../libraryTexts';
@@ -52,16 +51,10 @@ describe('the list', () => {
     expect(new Set(entries.map((e) => e.title)).size).toBe(entries.length);
   });
 
-  it('should call four stories timelines, on their cards and when they are featured', async () => {
+  it('should call four stories timelines on their cards', () => {
     const timelines = ['bitcoin-history', 'gold-history', 'payment-history', 'financial-crises'];
     const marked = load.en.entries.filter((e) => e.timeline).map((e) => e.id);
     expect(marked).toEqual(timelines);
-    for (const { from } of FEATURED) {
-      const { featured } = await loadLibrary('en', new Date(from));
-      expect(featured.length).toBeGreaterThan(0);
-      for (const f of featured)
-        expect(f.timeline, `${from} ${f.id}`).toBe(timelines.includes(f.id));
-    }
   });
 
   it('should send the browser no texts it does not show', () => {
@@ -75,7 +68,7 @@ describe('the list', () => {
 
   it('should keep the list and the stories out of browser code', () => {
     const server = (_: string, f?: string) =>
-      !!f && /lib\/learn\/(library|libraryTexts|featured)\.ts$/.test(f);
+      !!f && /lib\/learn\/(library|libraryTexts)\.ts$/.test(f);
     expect(leaks(sourceFiles, readSource, server)).toEqual([]);
   }, 20_000);
 
@@ -208,96 +201,5 @@ describe('the question as text', () => {
     expect(read(`q=${'a'.repeat(500)}`).q).toHaveLength(80);
     // "Clear filters" without scripts.
     expect(read('q=gold&topic=debt&clear=1')).toEqual({ q: '', topic: '', page: 1 });
-  });
-});
-
-describe('the featured stories', () => {
-  const day = (d: string) => new Date(`${d}T12:00:00Z`);
-  const lists = [
-    { from: '2027-01-08', stories: ['bitcoin-history'] },
-    { from: '2026-12-25', stories: ['gold-history', 'gold-history', 'monetary-reforms'] },
-  ] as const;
-
-  it('should take the newest list whose day has come, whatever the order', () => {
-    expect(featuredFor(day('2026-12-24'), lists)).toEqual([]);
-    expect(featuredFor(day('2026-12-25'), lists)).toEqual(['gold-history', 'monetary-reforms']);
-    expect(featuredFor(new Date('2027-01-07T23:59:59Z'), lists)).toHaveLength(2);
-    expect(featuredFor(new Date('2027-01-08T00:00:00Z'), lists)).toEqual(['bitcoin-history']);
-    expect(featuredFor(day('2027-01-09'), [...lists].reverse())).toEqual(['bitcoin-history']);
-  });
-
-  it('should show five at most', () => {
-    const stories = LIBRARY_STORIES.map((s) => s.id);
-    expect(stories.length).toBeGreaterThan(5);
-    expect(featuredFor(day('2027-01-01'), [{ from: '2026-01-01', stories }])).toHaveLength(5);
-  });
-
-  it('should be written with real days, each its own', () => {
-    for (const { from } of FEATURED)
-      expect(new Date(`${from}T00:00:00Z`).toISOString().slice(0, 10)).toBe(from);
-    expect(new Set(FEATURED.map((f) => f.from)).size).toBe(FEATURED.length);
-    expect(featuredFor(day('2026-12-25')).length).toBeGreaterThan(0);
-  });
-
-  it('should be written with one to five different stories, each list soon after the one before', () => {
-    const days = (a: string, b: string) => (Date.parse(a) - Date.parse(b)) / 86_400_000;
-    FEATURED.forEach(({ from, stories }, i) => {
-      expect(stories.length, from).toBeGreaterThan(0);
-      expect(stories.length, from).toBeLessThanOrEqual(5);
-      expect(new Set(stories).size, from).toBe(stories.length);
-      // The newest stands on top. A wrong year would hide a list for good.
-      const before = FEATURED[i + 1];
-      if (!before) return expect(from).toBe('2026-12-25');
-      expect(days(from, before.from), from).toBeGreaterThan(0);
-      expect(days(from, before.from), from).toBeLessThan(120);
-    });
-  });
-
-  it('should open every list with a story that has a picture, and leave out Bitcoin', () => {
-    for (const { from, stories } of FEATURED) {
-      expect(featuredFor(day(from)), from).toEqual(stories);
-      expect(featuredPicture(stories[0]), from).toBeTruthy();
-      // It has its own place in the menu.
-      expect(stories, from).not.toContain('bitcoin-history');
-    }
-  });
-
-  it.each(SUPPORTED_LOCALES)(
-    'should describe every picture in %s and name its licence where it has one',
-    async (l) => {
-      const all = await Promise.all(FEATURED.map(({ from }) => loadLibrary(l, day(from))));
-      expect(all.map((list) => list.featured.map((f) => f.id))).toEqual(
-        FEATURED.map((f) => f.stories)
-      );
-      const featured = all.flatMap((list) => list.featured);
-      for (const { picture, id } of featured) {
-        if (!picture) continue;
-        expect(picture.alt, id).toMatch(/ /);
-        // A picture has its holder's credit; a drawing says instead that it is one.
-        expect(Boolean(picture.credit), id).toBe(!picture.label);
-        expect(picture.credit ?? picture.label, id).toMatch(/ /);
-        if (picture.licence) {
-          expect(picture.licenceName).toMatch(/CC BY-SA 3\.0/);
-          expect(picture.changes).toMatch(/Wikimedia Commons/);
-        }
-      }
-      const byId = Object.fromEntries(featured.map((f) => [f.id, f.picture]));
-      expect(byId['germany-hyperinflation-1923']?.licence).toBeTruthy();
-      expect(byId['gold-history']?.file).toBe('/assets/gold-history/egypt-necklace.webp');
-      expect(byId['payment-history']?.label).toBe(
-        {
-          en: 'Original editorial illustration (not a historical image)',
-          'pt-BR': 'Ilustração editorial original (não é uma imagem histórica)',
-          es: 'Ilustración editorial original (no es una imagen histórica)',
-          de: 'Eigene redaktionelle Illustration (keine historische Aufnahme)',
-        }[l]
-      );
-      expect(byId['financial-crises']?.file).toBe('/assets/financial-crises/london-1866.svg');
-      expect(byId['growth-is-not-a-straight-line']).toBeNull();
-    }
-  );
-
-  it('should have no picture for Bitcoin, whose files come with its sync', () => {
-    expect(featuredPicture('bitcoin-history')).toBeNull();
   });
 });
