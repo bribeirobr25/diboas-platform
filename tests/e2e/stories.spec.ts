@@ -238,6 +238,9 @@ test.describe('A story on paper and in large letters', () => {
         );
       expect(printed.length).toBeGreaterThan(0);
       for (const [href, content] of printed) expect(content).toBe(`" (${href})"`);
+      // Folded, yet on paper; the row to the stories before and after leads nowhere there.
+      await expect(sources.locator('li a[target="_blank"]').first()).toBeVisible();
+      await expect(page.locator('article > nav')).toBeHidden();
     });
 });
 

@@ -340,11 +340,36 @@
   border-bottom: 1px solid var(--color-slate-200);
 }
 
+/* The same chevron as every other closed part of Learn (UI/Disclosure, docs #456), not the browser's triangle. */
 .summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
   cursor: pointer;
   padding: var(--spacing-md) 0;
   font-weight: var(--font-weight-semibold);
   color: var(--color-slate-900);
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  margin-right: var(--spacing-xs);
+  border-right: 2px solid var(--color-teal-700);
+  border-bottom: 2px solid var(--color-teal-700);
+  transform: rotate(45deg);
+}
+
+.details[open] > .summary::after {
+  transform: rotate(-135deg);
 }
 
 .summary ~ * {
@@ -650,6 +675,10 @@
   .source .textLink::after {
     content: ' (' attr(href) ')';
     overflow-wrap: anywhere;
+  }
+
+  .summary::after {
+    display: none;
   }
 
   .details::details-content {

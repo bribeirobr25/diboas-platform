@@ -11,8 +11,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 
 vi.mock('@/components/UI/LocaleLink', () => ({
-  LocaleLink: ({ href, children }: React.PropsWithChildren<{ href: string }>) => (
-    <a href={href}>{children}</a>
+  LocaleLink: ({
+    href,
+    children,
+    'aria-label': name,
+  }: React.PropsWithChildren<{ href: string; 'aria-label'?: string }>) => (
+    <a href={href} aria-label={name}>
+      {children}
+    </a>
   ),
 }));
 
@@ -70,6 +76,23 @@ const BACK_TO_LEARN: Record<string, string> = {
   de: 'Zurück zur Lernübersicht',
 };
 
+describe('the closed parts of a story', () => {
+  it('should all wear the same chevron, never the browser triangle (docs #456)', () => {
+    const own = readFileSync(path.resolve(__dirname, '../StoryArticle.module.css'), 'utf8');
+    const shared = readFileSync(
+      path.resolve(__dirname, '../../../UI/Disclosure/Disclosure.module.css'),
+      'utf8'
+    );
+    for (const css of [own, shared]) {
+      expect(css).toMatch(/\.summary \{[^}]*list-style: none;/);
+      expect(css).toMatch(/\.summary::-webkit-details-marker \{\s*display: none;/);
+      expect(css).toMatch(
+        /\.summary::after \{[^}]*border-right: 2px solid var\(--color-teal-700\);/
+      );
+    }
+  });
+});
+
 describe('Learn story article', () => {
   it.each(CASES)(
     'should lead back to Learn at the top, and end with one row to the stories before and after: %s in %s',
@@ -89,6 +112,14 @@ describe('Learn story article', () => {
       expect([...rows[0].querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
         near(order[at - 1]),
         near(order[at + 1]),
+      ]);
+      // Each named by its label and the exact neighbour's title; "All stories" by its label alone.
+      const m = messages(l);
+      const named = (other: StoryId | undefined, label: string) =>
+        other ? `${m[`stories.ui.${label}`]}: ${m[`${STORIES[other].messages}.title`]}` : null;
+      expect([...rows[0].querySelectorAll('a')].map((a) => a.getAttribute('aria-label'))).toEqual([
+        named(order[at - 1], 'previousStory'),
+        named(order[at + 1], 'nextStory'),
       ]);
     }
   );

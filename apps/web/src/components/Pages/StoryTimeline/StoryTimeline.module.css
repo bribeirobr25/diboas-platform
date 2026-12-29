@@ -53,14 +53,6 @@
 .dialog :is(button, a, input, select, h2):focus-visible {
   outline: 3px solid var(--accent-action-text);
   outline-offset: 2px;
-} /* The head of the page {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  min-height: var(--consent-settings-min-target);
-  color: var(--accent-action-text);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
 }
 
 /* The dark part. `clip`, not `hidden`: a focus or a script can still scroll a hidden overflow, and the picture then
