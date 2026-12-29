@@ -40,10 +40,10 @@
     "disclaimer": "Selected history; not a complete record. Educational content only, not financial advice.",
     "reviewed": "The collection was reviewed on {date}.",
     "termsTitle": "A few words that help",
-    "viewOriginal": "View the original",
-    "credit": "Image: {credit}. {license}.",
     "approxYear": "c. {year}",
     "bceYear": "{year} BCE",
-    "ruler": "Timeline stories"
+    "ruler": "Timeline stories",
+    "originalSource": "Original source",
+    "aiGenerated": "AI generated"
   }
 }

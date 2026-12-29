@@ -40,10 +40,10 @@
     "disclaimer": "Seleção histórica, não um registro completo. Conteúdo educativo, não orientação financeira.",
     "reviewed": "Coleção revisada em {date}.",
     "termsTitle": "Algumas palavras que ajudam",
-    "viewOriginal": "Ver o original",
-    "credit": "Imagem: {credit}. {license}.",
     "approxYear": "c. {year}",
     "bceYear": "{year} a.C.",
-    "ruler": "Histórias da linha do tempo"
+    "ruler": "Histórias da linha do tempo",
+    "originalSource": "Fonte original",
+    "aiGenerated": "Gerado por IA"
   }
 }

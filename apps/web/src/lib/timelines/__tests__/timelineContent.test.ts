@@ -14,7 +14,8 @@ import * as gold from '@/lib/gold-history/__tests__/approved';
 import { goldTimeline } from '@/lib/gold-history/data';
 import * as payment from '@/lib/payment-history/__tests__/approved';
 import { paymentTimeline } from '@/lib/payment-history/data';
-import { webpMetadata } from '../../../../scripts/btc-history/webp.mjs';
+import { webpChunks, webpMetadata } from '../../../../scripts/btc-history/webp.mjs';
+import { AI_MARKER_XMP } from '../aiMarker';
 import { catalogue, FIELDS, pictureFile, strings, WEB } from './catalogue';
 import { ADVICE } from './textRules';
 
@@ -108,8 +109,12 @@ describe.each(TIMELINES)(
 
     it('should carry no internal planning id and a real review date', () => {
       const file = path.join(WEB, `src/lib/${namespace}/timeline.json`);
-      // The whole file, not only its stories.
-      expect(readFileSync(file, 'utf8')).not.toMatch(/[A-Z]{3,4}-\d|#\d{3}"|maintenanceId/);
+      // The whole file, not only its stories; addresses aside, which are the holders' own (`STATUTE-48` in the GPO's).
+      const withoutAddresses = readFileSync(file, 'utf8').replace(
+        /"(url|source|licenseUrl)": "[^"]*"/g,
+        '"$1": ""'
+      );
+      expect(withoutAddresses).not.toMatch(/[A-Z]{3,4}-\d|#\d{3}"|maintenanceId/);
       expect(Date.parse(reviewedAt)).toBeGreaterThanOrEqual(Date.parse('2026-12-24'));
       expect(Date.parse(reviewedAt)).toBeLessThanOrEqual(Date.now() + 86_400_000);
     });
@@ -128,7 +133,8 @@ describe.each(TIMELINES)(
       const c = catalogue(namespace, locale);
       expect(Object.keys(c.stories)).toEqual([...eventIds]);
       for (const e of events) {
-        const expected = e.image.kind === 'original' ? [...FIELDS, 'caption'] : FIELDS;
+        // Every picture but a drawing has its own caption (plan L25).
+        const expected = e.image.kind === 'drawing' ? FIELDS : [...FIELDS, 'caption'];
         expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
       }
       expect(Object.keys(c.page).sort()).toEqual(
@@ -204,13 +210,46 @@ describe.each(TIMELINES)(
       expect(served).toEqual([...new Set(events.map((e) => path.basename(e.image.file)))].sort());
     });
 
-    it('should hold photographs without personal metadata and drawings without scripts or outside files', () => {
+    it('should derive every photograph and AI illustration from a larger or equal source, at most 1,600 px and 800 KB (plan L25)', () => {
+      for (const e of events) {
+        const { image } = e;
+        if (image.kind !== 'photo' && image.kind !== 'illustration') continue;
+        expect(image.width, e.id).toBeLessThanOrEqual(image.sourceWidth);
+        expect(image.height, e.id).toBeLessThanOrEqual(image.sourceHeight);
+        expect(Math.max(image.width, image.height), e.id).toBeLessThanOrEqual(1600);
+        expect(readFileSync(pictureFile(e)).length, e.id).toBeLessThanOrEqual(800_000);
+      }
+    });
+
+    it('should write every credit and licence by the house rules (plan L25)', () => {
+      for (const e of events) {
+        const { image } = e;
+        if (image.kind !== 'original' && image.kind !== 'photo') continue;
+        for (const s of [image.credit, image.license]) {
+          expect(s, e.id).not.toMatch(/\u2014| \u2013 | - /);
+          expect(s, e.id).not.toMatch(/\d[\s\u00a0\u202f]+%/);
+        }
+      }
+    });
+
+    it('should hold photographs without personal metadata, AI illustrations with only their mark, and drawings without scripts or outside files', () => {
       for (const e of events) {
         const bytes = readFileSync(pictureFile(e));
-        if (e.image.kind === 'original') {
+        const { image } = e;
+        if (image.kind === 'original' || image.kind === 'photo') {
           for (const tag of ['Exif\0', 'http://ns.adobe.com/xap', '<x:xmpmeta'])
-            expect(bytes.includes(tag), `${e.image.file}: ${tag}`).toBe(false);
-          if (e.image.file.endsWith('.webp')) expect(webpMetadata(bytes), e.image.file).toEqual([]);
+            expect(bytes.includes(tag), `${image.file}: ${tag}`).toBe(false);
+          if (image.file.endsWith('.webp')) expect(webpMetadata(bytes), image.file).toEqual([]);
+        } else if (image.kind === 'illustration') {
+          // Exactly one metadata chunk, the AI mark, byte for byte; never EXIF, never another XMP.
+          const meta = webpChunks(bytes).filter(
+            (c: { type: string }) => c.type === 'EXIF' || c.type === 'XMP '
+          );
+          expect(
+            meta.map((c: { type: string }) => c.type),
+            image.file
+          ).toEqual(['XMP ']);
+          expect(meta[0].data.toString('utf8'), image.file).toBe(AI_MARKER_XMP);
         } else {
           const svg = bytes.toString('utf8').replace('xmlns="http://www.w3.org/2000/svg"', '');
           expect(svg, e.image.file).not.toMatch(

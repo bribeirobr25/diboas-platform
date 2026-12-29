@@ -40,10 +40,10 @@
     "disclaimer": "Historische Auswahl, keine vollständige Chronik. Bildungsinhalte, keine Finanzberatung.",
     "reviewed": "Sammlung geprüft am {date}.",
     "termsTitle": "Ein paar hilfreiche Begriffe",
-    "viewOriginal": "Original ansehen",
-    "credit": "Bild: {credit}. {license}.",
     "approxYear": "um {year}",
     "bceYear": "{year} v. Chr.",
-    "ruler": "Geschichten der Zeitleiste"
+    "ruler": "Geschichten der Zeitleiste",
+    "originalSource": "Originalquelle",
+    "aiGenerated": "KI-generiert"
   }
 }

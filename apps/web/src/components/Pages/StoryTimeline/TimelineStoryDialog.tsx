@@ -9,6 +9,7 @@ import { fragmentFor } from '@/lib/btc-history/navigation';
 import { markEntry, markOf } from '@/lib/navigation/entryMark';
 import { currentStoryButton } from '../BtcHistory/dom';
 import { TimelineDialog } from './TimelineDialog';
+import { TimelineCredit } from './TimelineCredit';
 import { TimelinePicture } from './TimelinePicture';
 import { TIMELINE_PANELS } from '@/lib/timelines/tools';
 import type { TimelineArticle } from '@/lib/timelines/types';
@@ -127,24 +128,19 @@ export function TimelineStoryDialog({
           <p className={styles.storyLead}>{story.lead}</p>
         </header>
         <figure className={styles.figure}>
-          <div className={`${styles.frame} ${image.kind === 'drawing' ? styles.frameDrawing : ''}`}>
+          {/* Drawings and AI illustrations are wide pictures: their frame keeps the story text on a tablet's first screen. */}
+          <div
+            className={`${styles.frame} ${image.kind === 'drawing' || image.kind === 'illustration' ? styles.frameDrawing : ''}`}
+          >
             <TimelinePicture story={story} sizes="(min-width: 1000px) 520px, 100vw" />
           </div>
           <figcaption>
-            {image.kind === 'original' ? (
+            {story.caption ? (
               <>
                 <span>{story.caption}</span>{' '}
-                <span>
-                  {t('story-timeline.ui.credit', { credit: image.credit, license: image.license })}
-                </span>{' '}
-                <a href={image.source} target="_blank" rel="noopener noreferrer">
-                  {t('story-timeline.ui.viewOriginal')}
-                  <LucideIcon icon={ArrowUpRight} size="xs" />
-                </a>
               </>
-            ) : (
-              t('story-timeline.ui.illustration')
-            )}
+            ) : null}
+            <TimelineCredit image={image} t={t} className={styles.credit} />
           </figcaption>
         </figure>
         <div className={styles.main}>

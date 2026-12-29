@@ -374,9 +374,8 @@ test.describe('Gold history journeys', () => {
       await page.setViewportSize({ width, height });
       await page.goto(`/en${PATH}`);
       await settled(page);
-      for (let i = 0; i < 22; i += 1) {
-        await page.waitForTimeout(60);
-        const { gap, shown, strip } = await page.evaluate(() => {
+      const measure = () =>
+        page.evaluate(() => {
           const now = document.getElementById('timeline-art')!.getBoundingClientRect();
           const others = [
             ...document.querySelectorAll('#timeline-stage .cinema-object:not(.is-current)'),
@@ -391,7 +390,13 @@ test.describe('Gold history journeys', () => {
             gap: Math.min(...others.map((o) => Math.max(o.left - now.right, now.left - o.right))),
           };
         });
-        expect(gap, `story ${i + 1}`).toBeGreaterThanOrEqual(4);
+      for (let i = 0; i < 22; i += 1) {
+        // The stage settles once the step's pictures are decoded (full photographs since plan L25 take longer than
+        // the drawings did); the rule holds for the settled stage, within a deadline a reader would not notice.
+        await expect
+          .poll(async () => (await measure()).gap, { message: `story ${i + 1}`, timeout: 1500 })
+          .toBeGreaterThanOrEqual(4);
+        const { shown, strip } = await measure();
         if (width >= 768) expect(strip, `story ${i + 1}`).toBeGreaterThanOrEqual(100);
         expect(shown, `story ${i + 1}`).toBe(Math.min(i, beside) + Math.min(21 - i, beside));
         if (i < 21) await nextArrow(page).click();
@@ -560,7 +565,7 @@ test.describe('Gold history journeys', () => {
   });
 
   test('should say so when a picture cannot be loaded', async ({ page }) => {
-    await page.route(/egypt-necklace/, (route) => route.abort());
+    await page.route(/egypt-gold-jewellery/, (route) => route.abort());
     await page.goto(`/en${PATH}`);
     await expect(read(page).locator('p')).toHaveText(en.stories['egypt-gold-jewellery'].imageAlt);
   });
@@ -588,11 +593,11 @@ test.describe('Gold history journeys', () => {
     }
   });
 
-  test('should look as designed: focus, drawings, arrows, open story, paper and own colours', async ({
+  test('should look as designed: focus, AI illustrations, arrows, open story, paper and own colours', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`/en${PATH}#event-uk-leaves-gold`);
+    await page.goto(`/en${PATH}#event-two-tier-gold-market`);
     await settled(page);
     const style = (at: ReturnType<typeof read>, name: string) =>
       at.evaluate((el, n) => getComputedStyle(el).getPropertyValue(n), name);
@@ -603,8 +608,8 @@ test.describe('Gold history journeys', () => {
     expect.soft(await style(nextArrow(page), 'outline-color')).toBe('rgb(223, 201, 141)');
     const arrow = (await nextArrow(page).boundingBox())!;
     expect.soft([arrow.width, arrow.height]).toEqual([44, 44]);
-    // The large year shines through a drawing's empty ground.
-    expect.soft(await style(read(page), 'mix-blend-mode')).toBe('lighten');
+    // Only a drawing lets the large year shine through; Gold has none left (plan L25), so nothing blends.
+    expect.soft(await style(read(page), 'mix-blend-mode')).toBe('normal');
     await page.emulateMedia({ forcedColors: 'active' });
     expect.soft(await style(read(page), 'mix-blend-mode')).toBe('normal');
     const year = page.locator('#timeline-stage > [aria-hidden="true"]');
@@ -616,12 +621,33 @@ test.describe('Gold history journeys', () => {
     await page.emulateMedia({ media: 'screen' });
     await read(page).click();
     await expect(story(page)).toBeVisible();
-    // Wide enough for the picture beside the text; on a tablet a drawing is no higher than 260 px.
+    // Wide enough for the picture beside the text; on a tablet a wide AI illustration is no higher than 260 px.
     expect.soft((await story(page).boundingBox())!.width).toBeGreaterThan(1000);
     await page.setViewportSize({ width: 768, height: 1024 });
     expect
       .soft((await story(page).locator('figure img').boundingBox())!.height)
       .toBeLessThanOrEqual(261);
+  });
+
+  test('should never draw a small picture larger than its own pixels, also on a 2x screen (plan L25)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      deviceScaleFactor: 2,
+      viewport: { width: 1440, height: 900 },
+    });
+    const page = await context.newPage();
+    await page.goto(`/en${PATH}#story-brazil-minas-gold`);
+    const img = story(page).locator('figure img');
+    await expect(img).toBeVisible();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+    const box = (await img.boundingBox())!;
+    // The file is 510 x 752: contain inside the frame, never stretched beyond it.
+    expect(box.width).toBeLessThanOrEqual(511);
+    expect(box.height).toBeLessThanOrEqual(753);
+    await context.close();
   });
 
   test('should jump to a period', async ({ page }) => {

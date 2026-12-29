@@ -18,13 +18,39 @@ interface TimelinePictureFile {
 export interface TimelineDrawing extends TimelinePictureFile {
   kind: 'drawing';
 }
-/** A museum object, photograph or document, with the rights read at the institution that holds it. */
+/** A museum object, photograph or document, served as the holder gave it, with the rights read at the holder. */
 export interface TimelineOriginal extends TimelinePictureFile {
   kind: 'original';
   source: string;
   license: string;
+  /** Where the licence has its own page. */
+  licenseUrl?: string;
   credit: string;
 }
+/** Size of the file a derived picture was made from: never drawn larger than this (plan L25). */
+interface TimelineDerived {
+  sourceWidth: number;
+  sourceHeight: number;
+}
+/**
+ * A photograph or scan, made smaller and converted to WebP for the web (plan L25, docs #464). Shown as Bitcoin History
+ * shows its pictures: author · licence (a link where it has a page) · original source.
+ */
+export interface TimelinePhoto extends TimelinePictureFile, TimelineDerived {
+  kind: 'photo';
+  source: string;
+  license: string;
+  licenseUrl?: string;
+  /** The author or holder, as the holder asks to be named (with the work's title where the licence wants it). */
+  credit: string;
+}
+/** An illustration generated with AI for the page, said so under it ("AI generated") and in its caption. */
+export interface TimelineIllustration extends TimelinePictureFile, TimelineDerived {
+  kind: 'illustration';
+}
+
+export type TimelineImage =
+  TimelineDrawing | TimelineOriginal | TimelinePhoto | TimelineIllustration;
 
 export interface TimelineEvent {
   id: string;
@@ -39,7 +65,7 @@ export interface TimelineEvent {
   approximate: boolean;
   /** Named in the language of the source. */
   sources: { name: string; url: string }[];
-  image: TimelineDrawing | TimelineOriginal;
+  image: TimelineImage;
   /** Ids of related stories on the same page. */
   related: string[];
   /** A Learn article that tells more; `TimelineStoryDialog` knows its address and title. */

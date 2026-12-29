@@ -181,12 +181,24 @@ describe.each(TIMELINES)('the ways through $namespace', ({ namespace, timeline, 
         buttons.filter((b) => / ?\d+[^:]*: /.test(b)).map((b) => b.replace(/^[^:]*: /, '')),
         `${e.id}: related stories`
       ).toEqual(e.related.map(title));
-      if (e.image.kind === 'original') {
-        const credit = ui('credit')
-          .replace('{credit}', e.image.credit)
-          .replace('{license}', e.image.license);
-        expect(within(dialog).getByRole('figure').textContent, e.id).toContain(credit);
-        expect(links, e.id).toContainEqual([e.image.source, ui('viewOriginal')]);
+      // The line under the picture, as Bitcoin History writes it (plan L25): author · licence · original source.
+      const figure = within(dialog).getByRole('figure').textContent ?? '';
+      if (e.image.kind === 'original' || e.image.kind === 'photo') {
+        expect(figure, e.id).toContain(`${e.image.credit} · ${e.image.license.replace(/\.$/, '')}`);
+        expect(links, e.id).toContainEqual([e.image.source, ui('originalSource')]);
+        if (e.image.licenseUrl)
+          expect(links, e.id).toContainEqual([e.image.licenseUrl, e.image.license]);
+        else
+          expect(
+            links.map(([href]) => href),
+            e.id
+          ).not.toContain(e.image.license);
+      } else if (e.image.kind === 'illustration') {
+        expect(figure, e.id).toContain(ui('aiGenerated'));
+        expect(
+          links.map(([, name]) => name),
+          e.id
+        ).not.toContain(ui('originalSource'));
       }
       const steps = { previous: events[i - 1], next: events[i + 1] };
       for (const [way, to] of Object.entries(steps)) {

@@ -39,14 +39,14 @@
     "egypt-gold-jewellery": {
       "title": "Una joya que significaba más que riqueza",
       "lead": "En el antiguo Egipto, el oro hablaba de poder, creencias y artesanía, no solo de riqueza.",
-      "dateLabel": "c. 1887–1878 a. C.",
+      "dateLabel": "c. 1887–1813 a. C.",
       "place": "Egipto",
-      "whatHappened": "El collar y el pectoral asociados a la princesa Sithathoryunet datan de alrededor de 1887–1878 a. C. El oro y las piedras de colores representan motivos de la realeza y religiosos. La pieza apareció entre sus joyas en Lahun.",
+      "whatHappened": "La corona de oro de la princesa Sithathoryunet se encontró en 1914 en un nicho de su tumba en Lahun, cerca de la pirámide del rey Sesostris II. Una banda de oro con rosetas incrustadas sostiene dos altas plumas de oro y, delante, una cobra erguida, símbolo de la realeza. Sus joyas datan de alrededor de 1887 a 1813 a. C.; los excavadores fecharon la corona en la parte final de ese periodo. Hoy está en el Museo Egipcio de El Cairo.",
       "whyItMatters": "Piensa en una joya familiar: el significado que tiene para alguien no equivale necesariamente al precio de su metal. El oro tenía un valor simbólico y social mucho antes de los mercados de inversión actuales.",
       "limits": "Esta pieza real no permite saber cómo pagaba la comida la gente corriente en Egipto ni cuánto valía el oro en todas partes.",
-      "imageAlt": "Pectoral y collar con oro y piedras de colores",
-      "caption": "Pectoral y collar de la princesa Sithathoryunet, hacia 1887–1878 a. C.",
-      "keywords": "Sithathoryunet, joyas, antiguo Egipto"
+      "imageAlt": "Diadema real dorada con motivos florales y una cobra elevada en el centro, sobre fondo oscuro.",
+      "caption": "Corona de oro de la princesa Sithathoryunet, de su tumba en Lahun, Egipto, Reino Medio (c. 1887–1813 a. C.); fotografía moderna.",
+      "keywords": "Sithathoryunet, corona, joyas, Lahun, antiguo Egipto"
     },
     "lydia-gold-coin": {
       "title": "El oro recibe una marca",
@@ -80,8 +80,9 @@
       "whatHappened": "El oro de África Occidental se negociaba por las rutas del Sáhara. Durante la peregrinación de Mansa Musa a La Meca, relatos de su paso por El Cairo describen una distribución extraordinaria de oro y una caída del valor local del metal.",
       "whyItMatters": "Hasta un material escaso tiene un precio de mercado. Cuando llega mucho más a un mercado determinado, su valor allí puede cambiar; viajar y comerciar conecta comunidades distantes.",
       "limits": "Los relatos no permiten fijar una cantidad exacta ni reconstruir una serie de precios. El episodio no demuestra que una mayor oferta de oro produzca siempre el mismo efecto.",
-      "imageAlt": "Ruta esquemática entre tres puntos con círculos dorados; no es un mapa geográfico",
-      "keywords": "Mansa Musa, Sáhara, El Cairo, peregrinación"
+      "imageAlt": "Detalle de un mapa medieval: un gobernante coronado, en un trono, sostiene un disco de oro, rodeado de textos en catalán.",
+      "keywords": "Mansa Musa, Sáhara, El Cairo, peregrinación",
+      "caption": "Mansa Musa sosteniendo oro, en el Atlas Catalán de 1375: una representación medieval hecha unos 50 años después del viaje, no un retrato del natural."
     },
     "brazil-minas-gold": {
       "title": "La riqueza de la mina no se repartió por igual",
@@ -91,8 +92,9 @@
       "whatHappened": "La minería creció con rapidez en la primera mitad del siglo XVIII y después decayó. Generó riqueza e impuestos para la Corona portuguesa. También intensificó la trata y esclavización de personas africanas. Los asentamientos se expandieron en torno a la extracción. Las personas negras y mestizas esclavizadas llegaron a ser más de la mitad de la población de Minas Gerais.",
       "whyItMatters": "Un material valioso no mejora automáticamente la vida de quienes lo producen. Importa quién trabaja, quién controla el recurso y quién recibe los beneficios.",
       "limits": "Esta historia no celebra la fiebre del oro, no juzga todas las minas actuales ni compara precios del metal.",
-      "imageAlt": "Esquema de mina y flujo desigual de oro",
-      "keywords": "Minas Gerais, minería, esclavitud"
+      "imageAlt": "Pintura de trabajadores que lavan oro en un arroyo, al pie de colinas rocosas con palmeras.",
+      "keywords": "Minas Gerais, minería, esclavitud",
+      "caption": "Lavado de oro cerca del pico Itacolomi, en Minas Gerais, pintado por Johann Moritz Rugendas hacia 1820–1825: una representación posterior, no de la década de 1690."
     },
     "british-convertibility-1821": {
       "title": "Un billete vuelve a ser una promesa ligada al oro",
@@ -102,8 +104,9 @@
       "whatHappened": "Entre 1797 y 1821, el Banco de Inglaterra quedó temporalmente dispensado de cambiar billetes por oro. La ley monetaria de 1816 estableció legalmente el patrón oro y la convertibilidad se restableció en 1821.",
       "whyItMatters": "Imagina un recibo que puedes cambiar por un material determinado siguiendo unas reglas. Esa promesa modifica el uso del billete, pero la entidad tiene que poder cumplirla.",
       "limits": "La convertibilidad en oro no garantizaba precios estables, igualdad de acceso ni ausencia de crisis. Estas fechas corresponden a Gran Bretaña, no a todos los países.",
-      "imageAlt": "Billete de papel vinculado a lingotes en un esquema",
-      "keywords": "Banco de Inglaterra, patrón oro, convertibilidad"
+      "imageAlt": "Moneda de oro con el perfil del rey Jorge IV con una corona de laurel.",
+      "keywords": "Banco de Inglaterra, patrón oro, convertibilidad",
+      "caption": "Un soberano de oro del rey Jorge IV, fechado en 1821, el año en que el Banco de Inglaterra volvió a cambiar sus billetes por oro."
     },
     "california-gold-rush": {
       "title": "Encontrar oro era solo el comienzo",
@@ -125,8 +128,9 @@
       "whatHappened": "Extraer oro de depósitos cada vez más profundos exigió capital, mano de obra, maquinaria y ventilación. La minería cambió las migraciones, la industria y las infraestructuras. Las minas dependían de trabajadores negros migrantes, a los que se pagaba muy poco, y dejaron costes ambientales duraderos.",
       "whyItMatters": "El oro guardado en una cámara acorazada tiene una historia material. Su precio no habla de las vidas de quienes lo extrajeron ni del coste posterior de cuidar la tierra y el agua.",
       "limits": "Una fecha de descubrimiento no describe todas las minas o condiciones laborales ni demuestra que más extracción beneficie a toda la población.",
-      "imageAlt": "Esquema de ciudad sobre un pozo minero profundo y agua",
-      "keywords": "Johannesburgo, yacimiento, mina"
+      "imageAlt": "Fotografía en blanco y negro de un grupo de mineros que posan bajo tierra junto a una vagoneta sobre raíles.",
+      "keywords": "Johannesburgo, yacimiento, mina",
+      "caption": "Trabajadores en una mina de oro sudafricana, fotografiados entre aproximadamente 1890 y 1923. El archivo no identifica la mina; no es el lugar descubierto en 1886."
     },
     "uk-leaves-gold": {
       "title": "Una promesa puede cambiar",
@@ -136,8 +140,9 @@
       "whatHappened": "El sistema vinculaba la libra esterlina al oro en lingotes a un precio fijo. Mantener ese vínculo se hizo cada vez más difícil y el país lo suspendió en septiembre de 1931. Los billetes siguieron utilizándose, pero cambió su relación con el metal.",
       "whyItMatters": "Una promesa de convertibilidad es una regla que sostienen unas instituciones; depende de que puedan cumplirla. El dinero puede seguir utilizándose en las transacciones diarias aunque cambie el sistema monetario.",
       "limits": "El episodio no demuestra que un sistema monetario sea siempre mejor que otro ni que los ahorros de todas las personas cambiaran de la misma manera.",
-      "imageAlt": "Billete bancario con vínculo interrumpido al oro, en esquema",
-      "keywords": "libra esterlina, patrón oro, 1931"
+      "imageAlt": "Página impresa de una ley británica de 1931, titulada Gold Standard (Amendment) Act.",
+      "keywords": "libra esterlina, patrón oro, 1931",
+      "caption": "La Ley del Patrón Oro (Enmienda) del 21 de septiembre de 1931, que puso fin al derecho de comprar oro al Banco de Inglaterra. Página 340 de la ley aprobada."
     },
     "us-gold-reserve-act": {
       "title": "Cambian las reglas del oro dentro del país",
@@ -147,8 +152,9 @@
       "whatHappened": "Las medidas de 1933 pusieron fin a la conversión interna y restringieron la tenencia privada de distintas formas de oro monetario, con excepciones. La Gold Reserve Act de 1934 transfirió el oro monetario de la Reserva Federal al Tesoro estadounidense. El precio oficial pasó de 20,67 a 35 dólares por onza troy de oro fino.",
       "whyItMatters": "Las normas sobre tenencia, conversión y precios oficiales no equivalen al valor de mercado de un objeto. Distinguirlas ayuda a entender qué significaron las decisiones monetarias para familias e instituciones.",
       "limits": "Fue una política histórica concreta de Estados Unidos, con excepciones, no una regla mundial, asesoramiento legal actual ni prueba de que vaya a repetirse pronto.",
-      "imageAlt": "Transferencia institucional de oro entre cámaras en esquema",
-      "keywords": "Gold Reserve Act, Roosevelt, Tesoro"
+      "imageAlt": "La primera página de la Ley de Reserva de Oro de 1934 en los Statutes at Large impresos.",
+      "keywords": "Gold Reserve Act, Roosevelt, Tesoro",
+      "caption": "La Ley de Reserva de Oro de 1934 tal como se imprimió en los Statutes at Large, volumen 48, página 337."
     },
     "bretton-woods": {
       "title": "Los países acuerdan cómo se relacionan sus monedas",
@@ -170,8 +176,9 @@
       "whatHappened": "El London Gold Pool había utilizado reservas oficiales para sostener el precio oficial del oro en dólares. Tras su colapso, los siete miembros restantes acordaron un sistema de dos niveles: las operaciones monetarias oficiales podían continuar al precio oficial y el mercado privado podía fijar el suyo.",
       "whyItMatters": "Piensa en una regla contable oficial y en lo que alguien ofrece realmente en una tienda. Los dos valores pueden referirse al oro, pero describen transacciones diferentes. No basta con el nombre para comparar las cifras.",
       "limits": "El sistema no unificó los precios ni eliminó la presión sobre el acuerdo oficial. Tampoco explica cómo un particular podría haber cambiado dólares al precio oficial.",
-      "imageAlt": "Lingote con dos vías de transacción, oficial y privada, en esquema",
-      "keywords": "London Gold Pool, dos niveles, precio"
+      "imageAlt": "Un lingote de oro entre dos libros de contabilidad abiertos, sobre un antiguo escritorio londinense.",
+      "keywords": "London Gold Pool, dos niveles, precio",
+      "caption": "Ilustración generada con IA del mercado del oro dividido en dos segmentos; no es una imagen de archivo."
     },
     "gold-window-1971": {
       "title": "Termina la promesa oficial ligada al oro",
@@ -193,8 +200,9 @@
       "whatHappened": "Su comunicado conjunto reconocía el oro como parte de las reservas monetarias y establecía un marco para ventas previstas y actividades relacionadas. Buscaba reducir la incertidumbre de las ventas oficiales sin coordinación; no fijaba el precio de una operación particular.",
       "whyItMatters": "Cuando un gran tenedor cambia cómo compra o vende, otros participantes pueden prestar atención. Entender quién negocia y por qué no equivale a saber hacia dónde se moverá el precio.",
       "limits": "La declaración se aplicaba a sus firmantes durante un período determinado. No era una prohibición mundial de vender oro ni una garantía de precios o rentabilidad.",
-      "imageAlt": "Varias cámaras bancarias vinculadas por un documento de acuerdo en esquema",
-      "keywords": "Central Bank Gold Agreement, BCE, ventas"
+      "imageAlt": "Tres carpetas cerradas y un lingote de oro sobre una mesa de reunión.",
+      "keywords": "Central Bank Gold Agreement, BCE, ventas",
+      "caption": "Ilustración generada con IA de la coordinación de los bancos centrales en torno al oro; no es una foto del acuerdo de 1999."
     },
     "gold-trust-shares": {
       "title": "El oro también puede aparecer como una participación",
@@ -204,8 +212,9 @@
       "whatHappened": "El trust que más tarde se conoció como SPDR Gold Trust mantenía oro y emitía participaciones, cada una correspondiente a una pequeña parte del trust. Sus documentos indican que busca seguir el precio del metal menos gastos, y que solo grandes empresas autorizadas pueden pedir la creación de participaciones o devolverlas al trust.",
       "whyItMatters": "Una participación anotada en papel o en pantalla no es igual que un anillo o un lingote en tus manos. Su valor depende del precio, costes, condiciones jurídicas y mercado. Distintas formas de tener un activo implican cosas diferentes.",
       "limits": "Este producto histórico no es una recomendación, no representa todos los fondos de oro ni garantiza acceso a los lingotes, ganancias o seguridad.",
-      "imageAlt": "Oro en cámara y tres registros separados de participaciones en esquema",
-      "keywords": "SPDR Gold Trust, participaciones, fondo de oro"
+      "imageAlt": "Una persona escribe en un cuaderno al lado de un ordenador antiguo y un pisapapeles dorado.",
+      "keywords": "SPDR Gold Trust, participaciones, fondo de oro",
+      "caption": "Ilustración generada con IA de un inversor que considera acceder al oro mediante participaciones negociadas en bolsa; no es una foto del lanzamiento."
     },
     "london-electronic-benchmark": {
       "title": "Cómo se forma un precio de referencia",
@@ -215,8 +224,9 @@
       "whatHappened": "El administrador independiente utilizó una subasta para reunir a compradores y vendedores y fijar un precio de referencia para el oro con entrega en Londres. Esa referencia se usa en los mercados, pero no es el precio de todas las joyas que se compran o venden.",
       "whyItMatters": "Si alguien pregunta cuánto vale un anillo, el precio de referencia del oro fino es solo parte de la respuesta. El peso, la pureza, el trabajo artesanal, las comisiones y la oferta del comprador pueden variar.",
       "limits": "Una referencia no garantiza un precio de negociación ni predice beneficios; sus datos históricos tampoco son necesariamente de libre redistribución. Aquí contamos un cambio fechado, no una cotización en directo.",
-      "imageAlt": "Ofertas de compra y venta convergiendo alrededor del oro",
-      "keywords": "LBMA, London Gold Fixing, referencia"
+      "imageAlt": "Un lingote de oro ante unos monitores desenfocados y las manos de un operador.",
+      "keywords": "LBMA, London Gold Fixing, referencia",
+      "caption": "Ilustración generada con IA de la fijación electrónica del precio de referencia del oro; no es una foto de la primera subasta."
     },
     "india-gold-schemes": {
       "title": "Guardar una joya y tener un derecho financiero son cosas distintas",
@@ -226,8 +236,9 @@
       "whatHappened": "El gobierno lanzó un programa de depósitos de oro, otro de bonos soberanos vinculados al oro y uno de monedas de oro indias. Eran fórmulas distintas: depósitos de metal apto, derechos financieros emitidos por el gobierno y vinculados al oro, y monedas. La política buscaba movilizar las tenencias nacionales y reducir la dependencia de las importaciones.",
       "whyItMatters": "Una joya familiar, un contrato de depósito y un bono no son equivalentes. La primera puede tener valor sentimental; los demás son contratos con condiciones de pago, costes, plazos y reembolso.",
       "limits": "El anuncio describe el lanzamiento de 2015, no su disponibilidad o adecuación actual. No demuestra que todos los hogares participaran, que el oro dé siempre intereses ni que alguien deba desprenderse de sus joyas.",
-      "imageAlt": "Tres objetos en esquema: joya, registro de depósito y bono",
-      "keywords": "Gold Monetisation, bonos soberanos vinculados al oro, joyas"
+      "imageAlt": "Una mano sostiene cuatro pulseras finas de oro sobre una colcha.",
+      "keywords": "Gold Monetisation, bonos soberanos vinculados al oro, joyas",
+      "caption": "Cuatro pulseras de oro, fotografiadas en 2012."
     },
     "shanghai-gold-benchmark": {
       "title": "Una referencia del oro en otra moneda",
@@ -237,8 +248,9 @@
       "whatHappened": "La bolsa introdujo un proceso que acercaba, en varias rondas, las ofertas elegibles de compra y venta. El precio se expresaba en yuanes chinos, un contexto de referencia distinto del precio de Londres expresado en dólares.",
       "whyItMatters": "Imagina dos recibos de oro, uno en yuanes y otro en dólares. Para compararlos necesitas conocer la unidad de peso, el tipo de cambio, el momento y las condiciones del mercado. Una diferencia puede reflejar algo más que el metal.",
       "limits": "El anuncio de la propia bolsa no es una valoración independiente de su superioridad, no demuestra que todos los precios sean intercambiables ni que una moneda vaya a sustituir a otra.",
-      "imageAlt": "Dos comprobantes de mercado vinculados a un lingote en esquema",
-      "keywords": "Bolsa de Oro de Shanghái, yuan, referencia"
+      "imageAlt": "Edificio de la Bolsa de Oro de Shanghái detrás de árboles y bicicletas aparcadas.",
+      "keywords": "Bolsa de Oro de Shanghái, yuan, referencia",
+      "caption": "Bolsa de Oro de Shanghái, fotografiada el 20 de junio de 2025, no durante el lanzamiento del precio de referencia en 2016."
     },
     "gold-agreement-ends": {
       "title": "Un acuerdo llega a su fin",
@@ -248,8 +260,9 @@
       "whatHappened": "Describieron un mercado que había madurado desde el primer acuerdo de 1999, con más liquidez y una base de inversores más amplia. Los firmantes afirmaron que el oro seguía siendo un elemento importante de las reservas, aunque no renovaban la coordinación formal.",
       "whyItMatters": "Una institución puede cambiar cómo administra un activo sin declararlo irrelevante. Conviene distinguir el activo, las reservas y el acuerdo concreto utilizado para gestionarlas.",
       "limits": "La decisión no significaba que todos los bancos centrales dejaran de poseer o negociar oro ni fijaba una política o un precio futuros.",
-      "imageAlt": "Documento de acuerdo que termina mientras el oro sigue en cámara, en esquema",
-      "keywords": "BCE, acuerdo sobre oro entre bancos centrales, vencimiento"
+      "imageAlt": "Unas manos colocan una carpeta cerrada en una estantería; al fondo se ven lingotes de oro en una cámara acorazada.",
+      "keywords": "BCE, acuerdo sobre oro entre bancos centrales, vencimiento",
+      "caption": "Ilustración generada con IA del fin del acuerdo, mientras el oro sigue siendo un activo de reserva."
     },
     "zimbabwe-zig": {
       "title": "Una nueva moneda lleva el oro en su nombre",
@@ -259,8 +272,9 @@
       "whatHappened": "Un informe del FMI describió el ZiG como una moneda anclada a una cesta de divisas y metales preciosos mantenidos por el banco central. Su introducción vino acompañada de cambios en la política cambiaria y monetaria. Ese diseño específico no equivale a entregar una moneda de oro para pagar una compra.",
       "whyItMatters": "Una familia puede cobrar en una moneda cuyo diseño hace referencia a reservas. En el día a día importa si puede comprar bienes, cómo cambia su poder adquisitivo y cómo funcionan las reglas de cambio.",
       "limits": "El lanzamiento no garantizaba estabilidad, canje por un lingote físico para todos ni un futuro patrón oro en otros países. El 27 de septiembre de 2024, menos de seis meses después, su valor frente al dólar estadounidense cayó alrededor de un 43% en un día al tipo de cambio oficial.",
-      "imageAlt": "Nuevo billete sobre una cesta de divisas y oro en esquema",
-      "keywords": "ZiG, Zimbabwe Gold, reservas, moneda"
+      "imageAlt": "Vista de Harare sobre unos árboles verdes, con la torre del Banco de Reserva de Zimbabue cerca del centro.",
+      "keywords": "ZiG, Zimbabwe Gold, reservas, moneda",
+      "caption": "Banco de Reserva de Zimbabue, en Harare, fotografiado en julio de 2010, antes del lanzamiento del ZiG."
     },
     "gold-in-things-2026": {
       "title": "El oro no está solo en las cámaras acorazadas",
@@ -270,8 +284,9 @@
       "whatHappened": "Su conductividad eléctrica y resistencia a la corrosión lo hacen útil en la fabricación. El informe distingue usos mundiales y señala que en los primeros nueve meses de 2025 el consumo en electrónica se mantuvo respecto al mismo período de 2024, mientras bajó en joyería. La minería, el refino y el reciclaje también influyen en la oferta.",
       "whyItMatters": "Un anillo, un componente electrónico y un lingote pueden contener el mismo metal por motivos diferentes. La demanda no proviene solamente de gobiernos o inversores: también importan otros usos y decisiones de oferta.",
       "limits": "Son estimaciones de períodos concretos, no demanda en directo, previsiones de precio ni recomendaciones sobre tener oro.",
-      "imageAlt": "Anillo, placa de circuito y lingote en esquema",
-      "keywords": "USGS, electrónica, joyería, reciclaje"
+      "imageAlt": "Primer plano de una pequeña pieza electrónica de metal con un fino hilo de oro soldado.",
+      "keywords": "USGS, electrónica, joyería, reciclaje",
+      "caption": "Un pequeño componente electrónico con un fino hilo de oro, fotografiado en 2018: un ejemplo del oro en la industria, no una imagen del informe de 2026."
     },
     "gold-reserves-report-2026": {
       "title": "El oro sigue presente en las reservas oficiales",
@@ -281,8 +296,9 @@
       "whatHappened": "El BCE estimó que el oro representaba el 27% de las reservas oficiales totales, una medida que incluye divisas y oro, a finales de 2025. El valor de mercado del oro existente cambia con su precio; las compras y ventas también pueden alterar esa participación. El BCE señala que gran parte del aumento respondió a la valoración; manteniendo el precio del oro de finales de 2023, la participación estimada sería del 16%.",
       "whyItMatters": "El saldo patrimonial de una familia puede parecer mayor cuando un bien que ya posee sube de precio, sin aportar más dinero. Una reserva de banco central es distinta del dinero familiar, pero distinguir cantidad de valor de mercado ayuda a interpretar ambas cifras.",
       "limits": "El informe fechado no predice el precio del oro, no afirma que el dólar esté a punto de desaparecer ni demuestra que las familias deban copiar a los bancos centrales. Las reservas oficiales y el uso de monedas miden cosas diferentes. El oro físico no paga intereses por sí mismo y puede tener costes de almacenamiento.",
-      "imageAlt": "Balanza esquemática de reservas de oro y divisas; no es gráfico cuantitativo",
-      "keywords": "BCE, reservas oficiales, valoración, 2025"
+      "imageAlt": "Hileras de lingotes de oro apilados en una cámara con las paredes cubiertas de firmas.",
+      "keywords": "BCE, reservas oficiales, valoración, 2025",
+      "caption": "Lingotes de oro guardados en la Casa de la Moneda de Estados Unidos en West Point, en 2011: una cámara como las que guardan reservas, no las reservas que cuenta el informe de 2026."
     }
   }
 }
