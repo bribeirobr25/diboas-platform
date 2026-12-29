@@ -1399,7 +1399,7 @@ function searchMatches17(){
  if(!q&&R.s==='catalog'&&!listMode())return '<div class="grid">'+H.categoryOrder.map(k=>{const n=rows.filter(x=>x.group===k).length;return item(lab(k),(n||t('Ainda sem produtos|No products yet|Aún sin productos|Noch keine Produkte'))+' · '+country(M.key),"go('group',{k:'"+k+"',period:period()})",k,true)}).join('')+'</div>'
  let groupKey=R.s==='group'?R.k:R.filter
  rows=rows.filter(x=>(!groupKey||x.group===groupKey)&&hay192(x).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,L))
- if(R.s==='catalog'&&listMode())return pickHint()+'<div class="row">'+small(rows.length+' · '+unit()+' · '+t('Selecione 2 ou 3|Select 2 or 3|Elige 2 o 3|2 oder 3 wählen'))+b(compare20(),"go('compare',context18())",'primary').replace('<button',pick().length<2?'<button id="compare22" disabled':'<button id="compare22"')+'</div>'+columns18(rows)
+ if(R.s==='catalog'&&listMode())return R.filter&&!list18().some(x=>x.group===R.filter)?columns18(rows):pickHint()+'<div class="row">'+small(rows.length+' · '+unit()+' · '+t('Selecione 2 ou 3|Select 2 or 3|Elige 2 o 3|2 oder 3 wählen'))+b(compare20(),"go('compare',context18())",'primary').replace('<button',pick().length<2?'<button id="compare22" disabled':'<button id="compare22"')+'</div>'+columns18(rows)
  let top=''
  return top+(rows.map(x=>record18(x,active&&listMode())).join('')||(groupKey&&!list18().some(x=>x.group===groupKey)?note(empty35())+b(t('Voltar ao catálogo|Back to catalogue|Volver al catálogo|Zurück zum Katalog'),"go('catalog',context18())",'wide'):note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+(q?b(t('Limpar busca|Clear search|Borrar búsqueda|Suche löschen'),'clear21()','wide'):'')))
 }
@@ -1920,8 +1920,8 @@ function eventList21(rows,show){
  return '<ul class="box events21">'+out.join('')+'</ul>'
 }
 const icon21={user:'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',wallet:'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',piggy:'M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1zM16 10h.01M2 8v1a2 2 0 0 0 2 2h1',nodes:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.6 7.7 6.5 15.4M13.4 7.7l4.1 7.7M8 18h8'},
-groupIcon21=k=>Object.hasOwn(group35,k)?group35[k]:'',group35={sovereign:paths[0],bank:icon21.piggy,fund_etf:paths[1],real_estate:paths[2],equity:'M9 5v4M9 15v4M15 3v4M15 13v4M7 9h4v6H7zM13 7h4v6h-4z',metal:paths[4],crypto:paths[5],defi:icon21.nodes},
-empty35=()=>t('Ainda não há produtos deste grupo para {c}.|There are no products in this group for {c} yet.|Aún no hay productos de este grupo para {c}.|Für {c} gibt es in dieser Gruppe noch keine Produkte.').replace('{c}',()=>country(M.key))
+groupIcon21=k=>Object.hasOwn(group35,k)?group35[k]:'',group35={sovereign:paths[0],bank:icon21.piggy,fund_etf:paths[1],real_estate:paths[2],equity:'M9 5v4M9 15v4M15 5v3M15 16v3M7 9h4v6H7zM13 8h4v8h-4z',metal:paths[4],crypto:paths[5],defi:icon21.nodes},
+empty35=()=>t('{c}: ainda não há produtos deste grupo.|{c}: there are no products in this group yet.|{c}: aún no hay productos de este grupo.|{c}: In dieser Gruppe gibt es noch keine Produkte.').replace('{c}',()=>country(M.key))
 function nick21(){try{const v=JSON.parse(vault.getItem(space+'nick'));return typeof v==='string'?v.trim():''}catch{return ''}}
 function who21(){
  const n=esc(nick21()),hi=n?t('Olá, |Hi, |Hola, |Hallo, ')+'<bdi>'+n+'</bdi>':''

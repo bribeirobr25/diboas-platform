@@ -391,7 +391,13 @@ describe('P35 visuals', () => {
     ])
   );
 
-  /** The group card as the program writes it, run outside the page (the lookup and `item`). */
+  /**
+   * The group cards as the program writes them, run outside the page: the lookup, `item` and the
+   * catalogue's own `H.categoryOrder.map(…)` expression (audit: a harness map of its own could not
+   * see the catalogue keyed back by position).
+   */
+  const catalogueMap =
+    /H\.categoryOrder\.map\(k=>\{const n=rows\.filter[\s\S]*?,k,true\)\}\)/.exec(code)?.[0] ?? '';
   function cardWriter(source: string) {
     const lookup = /\ngroupIcon21=([\s\S]*?),\nempty35=/.exec(source)?.[1] ?? '';
     const item = /\nconst item=(\(name[\s\S]*?)\nvar home=/.exec(source)?.[1] ?? '';
@@ -399,30 +405,58 @@ describe('P35 visuals', () => {
     const icon21 = /const icon21=(\{[^}]*\})/.exec(source)?.[1] ?? '';
     return runInNewContext(
       `const paths=${paths},icon21=${icon21},icons=['i0','i1','i2','neutral'],esc=String,
-       small=(x)=>'<small>'+x+'</small>',
+       small=(x)=>'<small>'+x+'</small>',t=(x)=>x.split('|')[1],country=()=>'BR',M={key:'BR'},
+       period=()=>'2025',lab=(k)=>k,
        b=(name,act,cls)=>'<button type="button" class="'+cls+'" data-click="'+act+'">'+name+'</button>';
        var groupIcon21=${lookup};const item=${item};
-       (order)=>order.map((k,i)=>item(k,'1 · BR','go()',k,true))`
-    ) as (order: string[]) => string[];
+       (order,counts={})=>{const H={categoryOrder:order};
+         const rows=order.flatMap((k)=>Array.from({length:counts[k]??1},()=>({group:k})));
+         return ${catalogueMap}}`
+    ) as (order: string[], counts?: Record<string, number>) => string[];
   }
   const cards = cardWriter(code);
+  /** Each group's icon, written here: V20.5's drawing for seven, the candlesticks for stocks. */
+  const ICONS: Record<string, string> = {
+    sovereign: 'M2 9l10-6 10 6H2m3 3v6m7-6v6m7-6v6M2 21h20',
+    bank: 'M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1zM16 10h.01M2 8v1a2 2 0 0 0 2 2h1',
+    fund_etf: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+    real_estate: 'M3 21V4h11v17m0-12h7v13H2M7 8h3m-3 4h3m-3 4h3',
+    equity: 'M9 5v4M9 15v4M15 5v3M15 16v3M7 9h4v6H7zM13 8h4v8h-4z',
+    metal: 'M2 18l4-10h12l4 10zM6 8l5 4h9m-9 0-2 6',
+    crypto: 'M12 2a10 10 0 1 1-.01 0M9 7h4a2.5 2.5 0 0 1 0 5H9h5a2.5 2.5 0 0 1 0 5H9zm2-2v2m0 10v2',
+    defi: 'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.6 7.7 6.5 15.4M13.4 7.7l4.1 7.7M8 18h8',
+  };
   const read = (html: string) => ({
     group: /data-group="([^"]*)"/.exec(html)?.[1],
     chip: /<span class="(chip[^"]*)"/.exec(html)?.[1],
     icon: /<path d="([^"]*)"/.exec(html)?.[1] ?? /neutral/.exec(html)?.[0],
+    round: /stroke-linecap="round" stroke-linejoin="round"/.test(html),
+    opens: /k:'([a-z_]+)'/.exec(html)?.[1],
+    small: /<small>([^<]*)<\/small>/.exec(html)?.[1],
   });
 
   it('check 1 · should key each group card by its id in any order, and give an unknown id the neutral chip', () => {
+    expect(catalogueMap).not.toBe('');
     const byId = new Map(cards(GROUPS).map((html) => [read(html).group, read(html)]));
     expect([...byId.keys()]).toEqual(GROUPS);
-    for (const k of GROUPS) expect(byId.get(k)?.chip, k).toBe(`chip g35-${k}`);
-    expect(new Set([...byId.values()].map((c) => c.icon)).size).toBe(8);
-    expect(byId.get('equity')?.icon).toBe('M9 5v4M9 15v4M15 3v4M15 13v4M7 9h4v6H7zM13 7h4v6h-4z');
+    for (const k of GROUPS) {
+      const card = byId.get(k);
+      expect(card?.chip, k).toBe(`chip g35-${k}`);
+      expect(card?.opens, k).toBe(k);
+      expect(card?.icon, k).toBe(ICONS[k]);
+      // Round caps and joins belong to the two drawings that had them in V20.5 (piggy, nodes).
+      expect(card?.round, k).toBe(k === 'bank' || k === 'defi');
+    }
     for (const order of [[...GROUPS].reverse(), GROUPS.filter((_, i) => i % 2)])
       for (const html of cards(order)) {
         const card = read(html);
         expect(card, card.group).toEqual(byId.get(card.group));
       }
+    // A group with no product: the card says so, and still opens the group.
+    const empty = cards(GROUPS, { metal: 0 }).map(read);
+    expect(empty.find((c) => c.group === 'metal')?.small).toBe('No products yet · BR');
+    expect(empty.find((c) => c.group === 'bank')?.small).toBe('1 · BR');
+    expect(empty.find((c) => c.group === 'metal')?.opens).toBe('metal');
     const unknown = read(cards(['gold'])[0]);
     expect(unknown.chip).toBe('chip ');
     expect(unknown.icon).toBe('neutral');
@@ -501,6 +535,18 @@ describe('P35 visuals', () => {
       ...icons.flatMap((a, i) => icons.slice(i + 1).map((b) => deltaE(a, b)))
     );
     expect(closest).toBeGreaterThanOrEqual(10);
+    // R1-9: no group reads as V20's danger, warning or success cue (the plan's ΔE floor of 10).
+    for (const k of GROUPS)
+      for (const cue of ['#922c20', '#604416', '#006b60'])
+        expect(
+          deltaE(palette.get(`g35-${k}`)?.[0] ?? '', cue),
+          `${k} vs ${cue}`
+        ).toBeGreaterThanOrEqual(10);
+    // The chips themselves stay apart (plan §6: the closest pair measured 6.1).
+    const chipsBg = GROUPS.map((k) => palette.get(`g35-${k}`)?.[1] ?? '');
+    expect(
+      Math.min(...chipsBg.flatMap((a, i) => chipsBg.slice(i + 1).map((b) => deltaE(a, b))))
+    ).toBeGreaterThanOrEqual(6);
     // The Explore chip keeps its ring, so it stays visible on a white card.
     expect(style).toContain(
       '.p35-2{color:#083f3d;background:#f7f8f4;box-shadow:inset 0 0 0 1.5px #b9ddd5}'
@@ -540,6 +586,10 @@ describe('P35 visuals', () => {
       )
     );
     expect(scene).toContain('<circle cx="504" cy="52" r="31" fill="#ffe4ae"/>');
+    // The palm's group as a whole: colour, place and trunk as in V20.5, only the crown changed.
+    expect(scene).toContain(
+      `<g fill="#579f90" transform="translate(553 54)"><path d="M30 90Q31 40 0 0Q41 40 39 90"/><path d="${crown}"/></g>`
+    );
     // Every x of V20.5's crown times 0.8, every y unchanged.
     const v205 = P35.page.find(([now]) => now.includes(crown ?? '?'))?.[1] ?? '';
     const numbers = (d: string) => (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
@@ -562,7 +612,7 @@ describe('P35 visuals', () => {
     for (const [now, was] of P35.page) html = html.replace(now, () => was);
     expect(sha(html)).toBe(P35.v205.page);
     expect(P35.program.map(([now]) => /^(\w+)/.exec(now)?.[1])).toEqual(
-      ['groupIcon21', 'const', 'H', 'note', '', 'const'].map((w) => w || undefined)
+      ['groupIcon21', 'const', 'H', 'note', '', 'const', 'if'].map((w) => w || undefined)
     );
   });
 
@@ -586,7 +636,7 @@ describe('P35 visuals', () => {
       "t('Ainda sem produtos|No products yet|Aún sin productos|Noch keine Produkte')"
     );
     expect(code).toContain(
-      "t('Ainda não há produtos deste grupo para {c}.|There are no products in this group for {c} yet.|Aún no hay productos de este grupo para {c}.|Für {c} gibt es in dieser Gruppe noch keine Produkte.').replace('{c}',()=>country(M.key))"
+      "t('{c}: ainda não há produtos deste grupo.|{c}: there are no products in this group yet.|{c}: aún no hay productos de este grupo.|{c}: In dieser Gruppe gibt es noch keine Produkte.').replace('{c}',()=>country(M.key))"
     );
     expect(code).not.toContain('No results in this group.');
     expect(code).not.toContain(".length+' · '+country(M.key)");
@@ -594,5 +644,29 @@ describe('P35 visuals', () => {
     expect(code).toContain(
       "note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+(q?"
     );
+    // The list filtered to an empty group shows the sentence alone, without "0 · … · Select 2 or 3".
+    expect(code).toContain(
+      "if(R.s==='catalog'&&listMode())return R.filter&&!list18().some(x=>x.group===R.filter)?columns18(rows):pickHint()"
+    );
+  });
+
+  it('D5 · should know the 40 empty market/group pairs from a list written independently', () => {
+    const first = program.slice(0, program.indexOf('\n'));
+    const H = runInNewContext(`(${first.slice('const H='.length, first.indexOf(',FX='))})`) as {
+      categoryOrder: string[];
+      history: { market: string; group: string }[];
+    };
+    const markets = [...new Set(H.history.map((x) => x.market))].sort();
+    expect(markets).toHaveLength(20);
+    const empty = markets
+      .flatMap((m) =>
+        H.categoryOrder
+          .filter((g) => !H.history.some((x) => x.market === m && x.group === g))
+          .map((g) => `${m}:${g}`)
+      )
+      .sort();
+    const pinned = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35-empty.json'), 'utf8'))
+      .pairs as string[];
+    expect(empty).toEqual([...pinned].sort());
   });
 });

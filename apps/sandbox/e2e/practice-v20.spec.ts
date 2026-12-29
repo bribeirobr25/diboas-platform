@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './harness';
 
@@ -386,7 +388,8 @@ declare const H: any,
   findM: any,
   go: any,
   item: any,
-  art: any,
+  openForm: any,
+  R: any,
   list18: any,
   country: any,
   period: any,
@@ -412,6 +415,23 @@ const P35_PATHS: Record<string, [string, string]> = {
   3: ['#9a3f2c', '#fbe3dc'],
   2: ['#083f3d', '#f7f8f4'],
 };
+/** Each group's icon, written here: V20.5's drawing for seven, the candlesticks for stocks. */
+const P35_ICONS: Record<string, string> = {
+  sovereign: 'M2 9l10-6 10 6H2m3 3v6m7-6v6m7-6v6M2 21h20',
+  bank: 'M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1zM16 10h.01M2 8v1a2 2 0 0 0 2 2h1',
+  fund_etf: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+  real_estate: 'M3 21V4h11v17m0-12h7v13H2M7 8h3m-3 4h3m-3 4h3',
+  equity: 'M9 5v4M9 15v4M15 5v3M15 16v3M7 9h4v6H7zM13 8h4v8h-4z',
+  metal: 'M2 18l4-10h12l4 10zM6 8l5 4h9m-9 0-2 6',
+  crypto: 'M12 2a10 10 0 1 1-.01 0M9 7h4a2.5 2.5 0 0 1 0 5H9h5a2.5 2.5 0 0 1 0 5H9zm2-2v2m0 10v2',
+  defi: 'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.6 7.7 6.5 15.4M13.4 7.7l4.1 7.7M8 18h8',
+};
+/** The 40 market/group pairs with no product, written independently of the program (unit test D5). */
+const P35_EMPTY_PAIRS = (
+  JSON.parse(
+    readFileSync(join(__dirname, '../src/__tests__/practiceV20.p35-empty.json'), 'utf8')
+  ) as { pairs: string[] }
+).pairs;
 const rgb = (hex: string) =>
   `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 const CROWN_V205 =
@@ -488,9 +508,25 @@ test('P35 · each catalogue card takes its group id’s colours, in any order an
     for (const c of cards) {
       expect([c.fg, c.bg], `${market} ${c.k}`).toEqual(P35_GROUPS[c.k].map(rgb));
     }
-    expect(cards.find((c) => c.k === 'equity')?.d).toBe(
-      'M9 5v4M9 15v4M15 3v4M15 13v4M7 9h4v6H7zM13 7h4v6h-4z'
-    );
+    for (const c of cards) expect(c.d, `${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
+  }
+  // A real click on every card opens that card's own group (an empty one says so after the click).
+  for (const market of ['BR', 'CL']) {
+    for (let i = 0; i < 8; i++) {
+      const cards = await catalogueCards(page, market);
+      await page.locator('.grid button.item').nth(i).click();
+      const state = await page.evaluate(() => ({
+        s: R.s,
+        k: R.k,
+        text: document.getElementById('app')?.innerText ?? '',
+      }));
+      expect(state.s, `${market} card ${i}`).toBe('group');
+      expect(state.k, `${market} card ${i}`).toBe(cards[i].k);
+      if (P35_EMPTY_PAIRS.includes(`${market}:${cards[i].k}`))
+        expect(state.text, `${market} ${cards[i].k}`).toContain(
+          ': there are no products in this group yet.'
+        );
+    }
   }
   // Check 8 and check 1: reversed and filtered orders keep each id's colours (a lookup by place fails here).
   for (const mode of ['reverse', 'filter']) {
@@ -564,14 +600,61 @@ test('P35 · the palm’s crown is 0.8 times as wide; trunk, sun, card and text 
       0.01
     );
   }
-  // The legacy Lisbon goal's picture reuses the scene: it shows the same new crown.
-  const lisbonCrown = await page.evaluate(() => {
-    const box = document.createElement('div');
-    box.innerHTML = art({ id: 'lisboa' });
-    return box.querySelectorAll('g path')[1]?.getAttribute('d');
-  });
-  expect(lisbonCrown).toMatch(/^M0 4Q-34\.4-4-44 27/);
   expect(problems).toEqual([]);
+});
+
+test('P35 · a legacy Lisbon goal, read from storage, shows the new crown in its picture', async ({
+  browser,
+  server,
+}) => {
+  const context = await browser.newContext({ baseURL: server.origin });
+  const page = await context.newPage();
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  // As an early V20 saved it: id "lisboa", no create event, 500 credits already saved.
+  const lisboa = {
+    currency: 'BRL',
+    original: 0,
+    income: 500000,
+    byDate: false,
+    manual: true,
+    saved: false,
+    start: 24324,
+    id: 'lisboa',
+    name: 'Lisboa',
+    k: 2,
+    n: 12,
+    p: 50000,
+    initial: 0,
+    m: 30000,
+    target: 500000,
+    rev: 0,
+    day: 5,
+    from: 24324,
+    events: [],
+  };
+  await page.addInitScript((g) => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('db191:v1:first:BRL:goals', JSON.stringify([g]));
+      sessionStorage.setItem('seeded', '1');
+    }
+  }, lisboa);
+  await page.goto('/en');
+  await expect(page.locator('#app')).toContainText('Lisboa');
+  const picture = await page.evaluate(() => {
+    openForm(2, 'lisboa');
+    const art = document.querySelector('#art .art');
+    return {
+      coast: art?.classList.contains('coast'),
+      crown: art?.querySelectorAll('g path')[1]?.getAttribute('d'),
+    };
+  });
+  expect(picture.coast).toBe(true);
+  expect(picture.crown).toBe(
+    'M0 4Q-34.4-4-44 27Q-21.6 4 0 9Q-15.2 18-16.8 44Q-7.2 22 2.4 8Q24.8 12 38.4 34Q31.2 9 8 4Q25.6-4 48 5Q33.6-13 7.2 0Q19.2-22 36.8-23Q16-31 1.6-3Q-8.8-30-30.4-27Q-16-22-4-3Q-31.2-21-48-6Q-24-11 0 4'
+  );
+  expect(problems).toEqual([]);
+  await context.close();
 });
 
 test('P35 · in forced colours every icon follows the text colour; four destinations until increment 5', async ({
@@ -582,10 +665,14 @@ test('P35 · in forced colours every icon follows the text colour; four destinat
   const page = await context.newPage();
   await page.goto('/en');
   await expect(page.locator('#nav button')).toHaveCount(4);
+  const follows = (all: Element[]) =>
+    all.map((v) => getComputedStyle(v).stroke === getComputedStyle(v).color);
+  // Home: three path icons and four destinations.
+  const home = await page.locator('#ways22 .chip svg, #nav svg').evaluateAll(follows);
+  expect(home.length).toBe(7);
+  expect(home.every(Boolean)).toBe(true);
   await catalogueCards(page, 'BR');
-  const icons = await page
-    .locator('.grid .chip svg, #nav svg, #ways22 .chip svg')
-    .evaluateAll((all) => all.map((v) => getComputedStyle(v).stroke === getComputedStyle(v).color));
+  const icons = await page.locator('.grid .chip svg, #nav svg').evaluateAll(follows);
   expect(icons.length).toBe(12); // eight groups and four destinations
   expect(icons.every(Boolean)).toBe(true);
   await context.close();
@@ -594,25 +681,25 @@ test('P35 · in forced colours every icon follows the text colour; four destinat
 const P35_EMPTY: Record<string, [card: string, sentence: string, old: string, none: string]> = {
   'pt-BR': [
     'Ainda sem produtos',
-    'Ainda não há produtos deste grupo para {c}.',
+    '{c}: ainda não há produtos deste grupo.',
     'Nenhum resultado neste grupo.',
     'Nenhum resultado',
   ],
   en: [
     'No products yet',
-    'There are no products in this group for {c} yet.',
+    '{c}: there are no products in this group yet.',
     'No results in this group.',
     'No results',
   ],
   es: [
     'Aún sin productos',
-    'Aún no hay productos de este grupo para {c}.',
+    '{c}: aún no hay productos de este grupo.',
     'Sin resultados en este grupo.',
     'Sin resultados',
   ],
   de: [
     'Noch keine Produkte',
-    'Für {c} gibt es in dieser Gruppe noch keine Produkte.',
+    '{c}: In dieser Gruppe gibt es noch keine Produkte.',
     'Keine Treffer in dieser Gruppe.',
     'Keine Treffer',
   ],
@@ -624,6 +711,7 @@ test('P35 D5 · every market and language: eight groups, and an empty one says s
   test.setTimeout(240_000);
   let empties = 0;
   for (const [locale, [card, sentence, old, none]] of Object.entries(P35_EMPTY)) {
+    const emptyHere: string[] = [];
     await page.goto(`/${locale}`);
     const markets = await page.evaluate(() => {
       return [...new Set(H.history.map((x: { market: string }) => x.market))] as string[];
@@ -643,8 +731,13 @@ test('P35 D5 · every market and language: eight groups, and an empty one says s
       expect(cards, `${locale} ${market}`).toHaveLength(8);
       for (const c of cards) {
         const n = facts.counts[c.k];
+        // Colours, icon and the group it opens, in every language and market.
+        expect(c.opens, `${locale} ${market} ${c.k}`).toBe(c.k);
+        expect([c.fg, c.bg], `${locale} ${market} ${c.k}`).toEqual(P35_GROUPS[c.k].map(rgb));
+        expect(c.d, `${locale} ${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
         if (n === 0) {
           empties++;
+          emptyHere.push(`${market}:${c.k}`);
           expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${card} · ${facts.name}`);
         } else {
           expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${n} · ${facts.name}`);
@@ -659,13 +752,15 @@ test('P35 D5 · every market and language: eight groups, and an empty one says s
         if (n === 0) {
           expect(opened, `${locale} ${market} ${c.k} opened`).toContain(said);
           expect(opened).not.toContain(old);
-          expect(opened).not.toContain(`${none}\n`);
+          expect(opened.split('\n').map((line) => line.trim())).not.toContain(none);
         } else expect(opened, `${locale} ${market} ${c.k} opened`).not.toContain(said);
       }
     }
+    // The empty pairs the page shows are exactly the 40 written independently.
+    expect(emptyHere.sort(), locale).toEqual([...P35_EMPTY_PAIRS].sort());
   }
   // Chile has groups with no product today; the test must have met some.
-  expect(empties).toBeGreaterThan(0);
+  expect(empties).toBe(4 * P35_EMPTY_PAIRS.length);
 });
 
 test('P35 D5 · the list filtered to an empty group says so; a search without a match keeps “No results”', async ({
@@ -688,15 +783,73 @@ test('P35 D5 · the list filtered to an empty group says so; a search without a 
   await catalogueCards(page, empty!.m);
   await page.getByRole('button', { name: 'List', exact: true }).click();
   await page.evaluate((k) => patch18({ filter: k }), empty!.k);
-  await expect(page.locator('#app')).toContainText(
-    `There are no products in this group for ${empty!.name} yet.`
-  );
+  const sentence = `${empty!.name}: there are no products in this group yet.`;
+  await expect(page.locator('#app')).toContainText(sentence);
   await expect(page.locator('#app')).toContainText('Clear filters');
+  // The sentence alone: no "0 · … · Select 2 or 3" line above it.
+  const lines = (await page.locator('#app').innerText()).split('\n').map((l) => l.trim());
+  expect(lines.filter((l) => /^0 ·/.test(l))).toEqual([]);
+  expect(lines).not.toContain('Select 2 or 3');
+  // The same empty group with a search typed: no match is "No results", never the sentence.
+  await page.evaluate(() => patch18({ q: 'zzzz-no-such-product' }));
+  await expect(page.locator('#app')).toContainText('No results');
+  await expect(page.locator('#app')).not.toContainText(sentence);
+  // A group WITH products, filtered in the list, with a search that matches nothing: "No results".
+  const full = await page.evaluate(
+    () =>
+      H.categoryOrder.find((g: string) =>
+        list18().some((x: { group: string }) => x.group === g)
+      ) as string
+  );
+  await page.evaluate((k) => patch18({ filter: k, q: 'zzzz-no-such-product' }), full);
+  await expect(page.locator('#app')).toContainText('No results');
+  await expect(page.locator('#app')).not.toContainText('there are no products in this group');
+  await page.evaluate(() => patch18({ filter: '', q: '' }));
+  // An opened group WITH products, searched with no match: "No results", never the empty sentence.
+  const opened = await page.evaluate((k) => {
+    go('group', { k, period: period() });
+    patch18({ q: 'zzzz-no-such-product' });
+    const text = document.getElementById('app')?.innerText ?? '';
+    patch18({ q: '' });
+    go('catalog', { global: true });
+    return text;
+  }, full);
+  expect(opened.split('\n').map((l) => l.trim())).toContain('No results');
+  expect(opened).not.toContain('there are no products in this group');
   await page.getByRole('button', { name: 'Groups', exact: true }).click();
   await page
     .locator('#app input[type=search], #app .search input')
     .first()
     .fill('zzzz-no-such-product');
   await expect(page.locator('#app')).toContainText('No results');
-  await expect(page.locator('#app')).not.toContainText('There are no products in this group');
+  await expect(page.locator('#app')).not.toContainText('there are no products in this group');
+});
+
+test('P35 · on a phone (320 and 375 px) the catalogue keeps its colours and nothing overflows', async ({
+  page,
+}) => {
+  for (const locale of ['en', 'de']) {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/${locale}`);
+      for (const market of ['CL', 'ID']) {
+        const cards = await catalogueCards(page, market);
+        expect(cards).toHaveLength(8);
+        for (const c of cards) {
+          expect([c.fg, c.bg], `${locale} ${width} ${market} ${c.k}`).toEqual(
+            P35_GROUPS[c.k].map(rgb)
+          );
+          expect(c.d, `${locale} ${width} ${market} ${c.k}`).toBe(P35_ICONS[c.k]);
+        }
+        const overflow = await page.evaluate(() => ({
+          page: document.documentElement.scrollWidth - innerWidth,
+          cards: [...document.querySelectorAll<HTMLElement>('.grid button.item')]
+            .filter((b) => b.scrollWidth > b.clientWidth + 1)
+            .map((b) => b.dataset.group),
+        }));
+        expect(overflow.page, `${locale} ${width} ${market} page`).toBeLessThanOrEqual(0);
+        expect(overflow.cards, `${locale} ${width} ${market} cards`).toEqual([]);
+      }
+    }
+  }
 });
