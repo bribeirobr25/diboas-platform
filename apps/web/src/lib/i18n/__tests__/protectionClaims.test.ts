@@ -152,6 +152,11 @@ const sha = (text: string) => createHash('sha256').update(text).digest('hex').sl
  * until it is read again — a new claim cannot hide inside a reviewed key (8th audit).
  */
 const REVIEWED: Record<string, { why: string; sha: string }> = {
+  // docs #465: "la alternativa cubre sus necesidades" is an alternative that meets someone's needs, not protection.
+  'es:learn-where-saving-can-come-from:beat2.intro.1': {
+    why: 'an invented price comparison: the alternative "cubre sus necesidades" (meets their needs); no claim about a currency',
+    sha: '00de32ab3c1c95e1',
+  },
   // btc-history (plan P18): each text below DENIES a protection claim or states a regulation; none asserts one.
   'en:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
     {

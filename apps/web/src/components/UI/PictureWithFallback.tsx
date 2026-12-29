@@ -15,7 +15,7 @@ interface PictureWithFallbackProps {
   missingTestId: string;
   eager?: boolean;
   fetchPriority?: 'high';
-  /** Small vector files are served as they are. */
+  /** Served as the stored file, never resized: only the holder's own unchanged files (the German archive photos). */
   unoptimized?: boolean;
   /** E.g. a cap at the file's own pixels, so a small picture is never drawn larger. */
   style?: CSSProperties;

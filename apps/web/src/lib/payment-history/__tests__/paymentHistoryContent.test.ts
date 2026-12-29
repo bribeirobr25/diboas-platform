@@ -202,7 +202,7 @@ const FACTS: Record<string, Record<string, string[]>> = {
 
 /** Words of praise and promise, and the one sentence in each language that uses one: to deny it. */
 const CLAIMS =
-  /(?<!\p{L})(free|best|fastest|cheapest|guarantee\w*|safe(st)?|risk|grátis|gratis|gratuit\w*|melhor(es)?|mejor(es)?|garanti\w*|segur[oa]s?(?! uma?\b)|risco|riesgo|kostenlos\w*|beste[nrsm]?|sicher(e[nrsm]?|ste\w*)?|risiko\w*)(?!\p{L})/iu;
+  /(?<!\p{L})(free|best|fastest|cheapest|guarantee\w*|safe(st)?|risk|grátis|gratis|gratuit\w*|melhor(es)?|mejor(es)?|garanti\w*|segur[oa]s?(?! uma?\b(?! vez\b))|risco|riesgo|kostenlos\w*|beste[nrsm]?|sicher(e[nrsm]?|ste\w*)?|risiko\w*)(?!\p{L})/iu;
 const DENIED: Record<string, string> = {
   en: 'not a promise that every transfer is free',
   'pt-BR': 'não é uma promessa de que toda transferência é grátis',
@@ -451,3 +451,9 @@ const CHECKED_PICTURES: Record<string, string> = {
   'paynow-promptpay': '50eb20e82fb5',
   fednow: '2e11959eb52a',
 };
+
+it('should tell a hand holding a phone from praise (audit of plan L25)', () => {
+  expect(CLAIMS.test('Uma mão segura um celular simples')).toBe(false);
+  expect(CLAIMS.test('O Pix é seguro uma vez configurado')).toBe(true);
+  expect(CLAIMS.test('um app seguro')).toBe(true);
+});

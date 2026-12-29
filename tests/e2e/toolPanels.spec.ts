@@ -17,6 +17,8 @@ const PLACES = [
   ['/learn/seventy-percent', '/tools/money-jobs'],
   ['/learn/clearing-debt', '/tools/money-jobs'],
   ['/learn/putting-it-together', '/tools/money-jobs'],
+  ['/learn/where-saving-can-come-from', '/tools/money-jobs'],
+  ['/learn/saving-at-your-pace', '/tools/goal-savings'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
   ['/learn/growth-is-not-a-straight-line', '/tools/asset-history'],
   ['/learn/monetary-reforms', '/tools/inflation-impact'],
@@ -36,8 +38,9 @@ const NOT_CALCULATED: Record<string, string> = {
   '/learn/gold-history#story-gold-window-1971': 'It does not calculate 1971.',
 };
 const PLACES_WITH_TABLE = new Set<string>(['/tools/compound-interest', '/tools/goal-savings']);
-/** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). */
-const HTML_LIMIT = 145_000;
+/** What the page may weigh with its panel closed (bytes of HTML; the heaviest language, plus 10%). Measured again on
+    2026-12-29 with the stories' pictures (plan L25): 151,276, hyperinflation-history in Spanish. */
+const HTML_LIMIT = 166_500;
 /** The gold timeline: twenty-two stories. */
 const TIMELINE_LIMIT = 167_000;
 

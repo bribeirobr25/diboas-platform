@@ -11,3 +11,11 @@ export const ADVICE = new RegExp(
 );
 /** Dashes as punctuation, and a space before a percent sign. */
 export const HOUSE_STYLE = /[\u2013\u2014]|\d[\s\u00a0\u202f]+%/;
+
+/** How each language says that a picture was made with AI, in its caption (approved with the texts of docs #464). */
+export const AI_SAID: Record<string, RegExp> = {
+  en: /AI-generated/,
+  'pt-BR': /gerada por IA/,
+  es: /generada con IA/,
+  de: /KI-generiert/,
+};

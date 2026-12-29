@@ -8,12 +8,13 @@ import { ROUTES } from '@/config/routes';
 import { STORY_CARDS } from '@/lib/stories/cards';
 import { SHIPPED_TOOLS } from '@/lib/tools';
 import type { LibraryTopic } from './find';
-import { getSeriesLessons } from './registry';
+import { getExtraLessons, getSeriesLessons } from './registry';
+import type { LessonId } from './types';
 
 export type LibraryKind = 'talk' | 'story' | 'tool';
 type LessonOrToolId = string;
 
-const TALK_TOPICS: Record<ReturnType<typeof getSeriesLessons>[number]['id'], LibraryTopic> = {
+const TALK_TOPICS: Record<LessonId, LibraryTopic> = {
   'compound-interest': 'debt',
   'money-objective': 'planning',
   'pay-yourself-first': 'saving',
@@ -21,6 +22,9 @@ const TALK_TOPICS: Record<ReturnType<typeof getSeriesLessons>[number]['id'], Lib
   'seventy-percent': 'planning',
   'clearing-debt': 'debt',
   'putting-it-together': 'planning',
+  // The extra talks (docs #465): A saving, B planning.
+  'where-saving-can-come-from': 'saving',
+  'saving-at-your-pace': 'planning',
 };
 const TOOL_TOPICS: Record<(typeof SHIPPED_TOOLS)[number], LibraryTopic> = {
   'money-jobs': 'planning',
@@ -102,7 +106,8 @@ export const LIBRARY_STORIES: readonly LibraryStory[] = [
 ].map((story) => ({ ...story, kind: 'story', topic: STORY_TOPICS[story.id] }));
 
 export const LIBRARY: readonly LibraryItem[] = [
-  ...getSeriesLessons()
+  // The seven numbered talks in order, then the extra ones (docs #465).
+  ...[...getSeriesLessons(), ...getExtraLessons()]
     .filter((talk) => talk.status === 'live')
     .map((talk) => ({
       kind: 'talk' as const,

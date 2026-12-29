@@ -45,6 +45,9 @@ describe('topics and sources', () => {
       'seventy-percent': 's4 s5',
       'clearing-debt': 's7 s8 s4',
       'putting-it-together': 's1 s2 s4 s5',
+      // The extra talks (docs #465): A s4, B s4 s6.
+      'where-saving-can-come-from': 's4',
+      'saving-at-your-pace': 's4 s6',
     });
     const pages: Record<keyof typeof LESSON_SOURCES, RegExp> = {
       s1: /investor\.gov\/.*\/glossary\/compound-interest$/,

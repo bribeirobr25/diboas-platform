@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# calculator} other {# calculators}}"
   },
   "pageIntro": {
-    "conversations": "Seven conversations to explore. You don't need to finish them in order.",
+    "conversations": "Nine conversations to explore: a series of seven and two extra ones. You don't need to finish them in order.",
     "stories": "Explore real events and what they changed, plus examples with invented numbers and imagined scenarios for the dollar. None of this is a forecast."
   },
   "seo": {
     "conversations": {
-      "title": "Seven conversations about money in everyday life",
+      "title": "Nine conversations about money in everyday life",
       "description": "Short, plain conversations about goals, interest, saving, budgets and debt. Read them in any order, with examples and free educational tools."
     },
     "stories": {
@@ -84,7 +84,9 @@
       "ten-percent": "save saving savings percent percentage percentages budget",
       "seventy-percent": "budget budgeting monthly month spending save cost of living income wage salary bills",
       "clearing-debt": "pay off loan loans credit card cards borrow borrowing interest rate rates mortgage overdraft",
-      "compound-interest": "growth compound interest rate rates"
+      "compound-interest": "growth compound interest rate rates",
+      "where-saving-can-come-from": "everyday spending saving money subscriptions leisure pizza spare money",
+      "saving-at-your-pace": "saving challenge goal equal steps flexible amounts date starter"
     },
     "tool": {
       "money-jobs": "budget budgeting monthly month expenses save income wage salary small business company",

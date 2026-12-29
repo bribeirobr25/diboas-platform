@@ -10,7 +10,6 @@
       "es": "in Spanish",
       "de": "in German"
     },
-    "licence": "Licence: CC BY-SA 3.0 Germany",
     "previousStory": "Previous story",
     "nextStory": "Next story",
     "allStories": "All stories",
@@ -113,6 +112,12 @@
       "gold-window": "Federal Reserve History: gold convertibility ends, 1971",
       "dollar-role": "US Federal Reserve: why dollars are used globally",
       "dollar-funding": "Bank for International Settlements: dollar borrowing across borders"
+    },
+    "photos": {
+      "real-plan-anniversary": {
+        "alt": "Fernando Henrique Cardoso speaks at a lectern beside the Brazilian flag.",
+        "caption": "Brazil's National Congress, 7 July 2009, marking 15 years of the Real Plan."
+      }
     }
   },
   "franklin-compound-interest": {
@@ -314,6 +319,12 @@
       "dividend": "Investor.gov: dividends",
       "fees": "Investor.gov: how fees affect an investment",
       "performance": "Investor.gov: understanding claims about past results"
+    },
+    "photos": {
+      "everyday-planning": {
+        "alt": "A woman writes in a notebook beside coins and receipts.",
+        "caption": "AI-generated illustration of everyday financial planning."
+      }
     }
   },
   "germany-hyperinflation-1923": {
@@ -529,6 +540,12 @@
       "local-currency": "Banco Central do Brasil: payment system in local currency",
       "conference": "Federal Reserve: report on a conference about the dollar's international roles, 16 July 2026",
       "dominant-currencies": "IMF: dominant currencies and prices in trade, July 2020"
+    },
+    "photos": {
+      "international-port": {
+        "alt": "Silhouettes of container cranes against the sunset.",
+        "caption": "A container terminal in Bremerhaven, Germany, 2010."
+      }
     }
   },
   "stablecoins": {
@@ -643,6 +660,12 @@
       "stripe-2025": "Stripe: announcement on Shopify shops (12 June 2025)",
       "shopify-help": "Shopify help page: payments in USDC (read in December 2026)",
       "visa-2025": "Visa: settlement in USDC in the United States (16 December 2025)"
+    },
+    "photos": {
+      "digital-grocery-concept": {
+        "alt": "A shopper holds a phone near a payment terminal next to groceries.",
+        "caption": "AI-generated illustration of digital payment; it does not depict a real stablecoin transaction."
+      }
     }
   },
   "phone-banking": {
@@ -779,6 +802,12 @@
       "cfpb-fees": "CFPB, the US consumer finance agency: fees of prepaid cards (2024)",
       "ftc-scams": "FTC, the US consumer protection agency: scams with payment apps",
       "ftc-codes": "FTC, the US consumer protection agency: verification codes"
+    },
+    "photos": {
+      "contactless-phone": {
+        "alt": "A hand holds a smartphone near a contactless payment reader.",
+        "caption": "An example of a phone being used for electronic payment."
+      }
     }
   },
   "hyperinflation-history": {
@@ -900,6 +929,12 @@
       "endings": "Thomas Sargent: the ends of four big inflations (1982)",
       "real-plan": "Brazil's central bank: Real Plan",
       "great-recession": "Federal Reserve History: the Great Recession, 2007–09"
+    },
+    "photos": {
+      "zimbabwe-note-collection": {
+        "alt": "Framed collection of Zimbabwe dollar banknotes with widely differing denominations.",
+        "caption": "Original Zimbabwe dollar notes in a collection photographed in 2021."
+      }
     }
   }
 }

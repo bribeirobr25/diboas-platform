@@ -128,8 +128,8 @@ describe('learn copy integrity (5.655, 5.656, 5.703)', () => {
       expect(promisesSafety(honest), honest).toBe(false);
   });
 
-  it('should cover the seven talks in every locale', () => {
-    for (const locale of LOCALES) expect(learnFiles(locale), locale).toHaveLength(7);
+  it('should cover the seven talks and the two extra ones (docs #465) in every locale', () => {
+    for (const locale of LOCALES) expect(learnFiles(locale), locale).toHaveLength(9);
   });
 
   it.each(LOCALES)(

@@ -10,6 +10,9 @@ import { flattenMessages, SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { ROUTES } from '@/config/routes';
 import { goldTimeline } from '@/lib/gold-history/data';
+import { AI_MARKER_XMP } from '@/lib/timelines/aiMarker';
+import { LICENCE_LABELS } from '@/lib/timelines/licences';
+import { AI_SAID } from '@/lib/timelines/__tests__/textRules';
 import { citedPlaces, needText, sourceNumber, storyParagraphs } from '../citations';
 import { getLessonBySlug } from '@/lib/learn/registry';
 import { VALUE_BARS } from '@/components/Pages/StoryArticle/figures/ValueBars';
@@ -17,7 +20,7 @@ import { STORY_CARDS } from '../cards';
 import { getStory, STORIES, type StoryId } from '../registry';
 import { parseStoryText } from '../richText';
 import type { StoryBlock } from '../types';
-import { webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
+import { webpChunks, webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
 import { APPROVED, APPROVED_UI } from './approved';
 
 const TRANSLATIONS = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
@@ -121,7 +124,10 @@ describe.each(ids)('story %s', (id) => {
     const { photos = [], period } = getStory(id);
     expect(Object.keys(c.photos ?? {})).toEqual(photos.map((p) => p.id));
     for (const p of photos)
-      expect('changes' in (c.photos as Record<string, Texts>)[p.id], p.id).toBe('licence' in p);
+      // A note on what others changed belongs to a file served as the holder made it (plan L25), not to having a licence.
+      expect('changes' in (c.photos as Record<string, Texts>)[p.id], p.id).toBe(
+        p.kind === 'photo' && p.unchanged === true
+      );
     expect('period' in c).toBe(period === true);
     for (const kind of ['nextStep', 'details'])
       expect(kind in c, kind).toBe(blocks.some((b) => b.kind === kind));
@@ -385,17 +391,65 @@ describe('pictures of the stories', () => {
     return [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)];
   };
 
+  it.each(SUPPORTED_LOCALES)(
+    'should say in the caption of every AI picture, and of no other, that it was made with AI, in %s (plan L25)',
+    (locale) => {
+      for (const id of ids)
+        for (const photo of getStory(id).photos ?? []) {
+          const caption = flat(locale)[`${getStory(id).messages}.photos.${photo.id}.caption`];
+          expect(AI_SAID[locale].test(caption), `${photo.id} ${locale}`).toBe(
+            photo.kind === 'illustration'
+          );
+        }
+    }
+  );
+
+  it('should link every licence that has a page, and give every rights statement its words (plan L25)', () => {
+    for (const photo of photos) {
+      if (photo.kind !== 'photo') continue;
+      const named = /^CC(0|\s)/.test(photo.licenceName);
+      // A Creative Commons licence is always linked; a rights statement has no page and its words in four languages.
+      expect(photo.licence !== undefined, photo.id).toBe(named);
+      if (!named) expect(LICENCE_LABELS[photo.licenceName], photo.id).toBeDefined();
+    }
+  });
+
   it('should serve the approved files, whole, without personal metadata, and no unused one', () => {
     expect(readdirSync(folder).sort()).toEqual(photos.map((p) => path.basename(p.file)).sort());
     for (const photo of photos) {
       const bytes = readFileSync(path.join(folder, path.basename(photo.file)));
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(photo.sha256);
-      for (const tag of ['Exif', 'http://ns.adobe.com/xap', '<x:xmpmeta'])
-        expect(bytes.includes(tag), `${photo.id}: ${tag}`).toBe(false);
-      if (photo.file.endsWith('.webp')) expect(webpMetadata(bytes), photo.id).toEqual([]);
+      expect(bytes.includes('Exif'), `${photo.id}: Exif`).toBe(false);
+      if (photo.kind === 'illustration') {
+        // An AI picture keeps exactly one metadata chunk, its AI mark, byte for byte (plan L25).
+        const meta = webpChunks(bytes).filter((c: { type: string }) =>
+          ['EXIF', 'XMP '].includes(c.type)
+        );
+        expect(
+          meta.map((c: { data: Buffer }) => c.data.toString('utf8')),
+          photo.id
+        ).toEqual([AI_MARKER_XMP]);
+      } else {
+        for (const tag of ['http://ns.adobe.com/xap', '<x:xmpmeta'])
+          expect(bytes.includes(tag), `${photo.id}: ${tag}`).toBe(false);
+        if (photo.file.endsWith('.webp')) expect(webpMetadata(bytes), photo.id).toEqual([]);
+      }
       expect(realSize(bytes)).toEqual([photo.width, photo.height]);
-      // A licensed picture is its original JPEG, because the page says we did not change it.
-      expect(path.extname(photo.file)).toBe(photo.licence ? '.jpg' : '.webp');
+      // A file served as the holder made it stays their JPEG; every other picture is WebP, made smaller live (plan L25).
+      const unchanged = photo.kind === 'photo' && photo.unchanged === true;
+      expect(path.extname(photo.file)).toBe(unchanged ? '.jpg' : '.webp');
+      // Made from a verified original (plan L25): at most 1,600 px and 800 KB, never larger than that original. Only
+      // the unchanged German files and the Franklin print, made before plan L25, carry no original size.
+      if (!unchanged && photo.id !== 'franklin-print') {
+        expect(photo.sourceWidth, photo.id).toBeDefined();
+        expect(Math.max(photo.width, photo.height), photo.id).toBeLessThanOrEqual(1600);
+        expect(bytes.length, photo.id).toBeLessThanOrEqual(800_000);
+      }
+      if (photo.sourceWidth !== undefined)
+        expect([photo.width <= photo.sourceWidth, photo.height <= photo.sourceHeight!]).toEqual([
+          true,
+          true,
+        ]);
     }
   });
 
@@ -404,6 +458,7 @@ describe('pictures of the stories', () => {
     expect(getStory('franklin-compound-interest').photos).toEqual([
       {
         id: 'franklin-print',
+        kind: 'photo',
         place: 'opening',
         file: '/assets/stories/franklin-print.webp',
         width: 775,
@@ -412,6 +467,7 @@ describe('pictures of the stories', () => {
         source: 'https://www.loc.gov/pictures/item/2003674083/',
         credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
         language: 'en',
+        licenceName: 'No known restrictions (Library of Congress)',
         rights:
           'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
       },

@@ -43,7 +43,16 @@
     "putting-it-together": {
       "title": "Putting the pieces together",
       "line": "Six ideas, one everyday picture. Explore what each one does without a single prescribed plan."
-    }
+    },
+    "where-saving-can-come-from": {
+      "title": "Where could this money come from?",
+      "line": "A small change might make a little room without taking away what you enjoy."
+    },
+    "saving-at-your-pace": {
+      "title": "Which way of saving fits your life?",
+      "line": "There is more than one way to save. Choose what feels right, or leave it for later."
+    },
+    "extraBadge": "Extra conversation"
   },
   "quiz": {
     "title": "Let's check together",
@@ -100,6 +109,10 @@
       "debt": {
         "title": "Understand debt and bring it together",
         "body": "What interest costs and how the ideas fit together."
+      },
+      "practice": {
+        "title": "From conversation to practice",
+        "body": "Read what you like, in any order."
       }
     },
     "reading": {

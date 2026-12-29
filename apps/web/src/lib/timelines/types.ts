@@ -14,7 +14,7 @@ interface TimelinePictureFile {
   /** Checksum of the served file; the media test re-hashes it. */
   sha256: string;
 }
-/** A museum object, photograph or document, served as the holder gave it, with the rights read at the holder. */
+/** A museum object, photograph or document, stored as the holder gave it (the page shows it resized), with the rights read at the holder. */
 export interface TimelineOriginal extends TimelinePictureFile {
   kind: 'original';
   source: string;

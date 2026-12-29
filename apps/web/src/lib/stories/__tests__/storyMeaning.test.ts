@@ -48,8 +48,17 @@ it('should tell praise from an insurance', () => {
     'eine sichere App',
   ])
     expect(left(praise)).toMatch(SAFE.words);
-  for (const insurance of ['um seguro de depósitos', 'O seguro só ajuda', 'ese seguro solo ayuda'])
+  for (const insurance of [
+    'um seguro de depósitos',
+    'O seguro só ajuda',
+    'ese seguro solo ayuda',
+    'Uma pessoa segura um celular',
+  ])
     expect(left(insurance)).not.toMatch(SAFE.words);
+  // A hand holding a phone is not praise, but the same word after the thing still is.
+  expect(left('um celular, uma maquininha segura')).toMatch(SAFE.words);
+  // "Segura uma vez configurada" is praise, not a hand (audit of plan L25).
+  expect(left('É segura uma vez configurada')).toMatch(SAFE.words);
 });
 
 describe.each(Object.entries(MEANING))('the meaning of %s', (id, { titles, must, never }) => {

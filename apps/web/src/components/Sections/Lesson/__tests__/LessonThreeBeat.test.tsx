@@ -56,6 +56,17 @@ const SERIES = [
   'clearing-debt',
   'putting-it-together',
 ];
+/** The two extra talks (docs #465), by hand: A leads on to B, B back to A; never on the series. */
+const EXTRA_ROW: Record<string, [prev: string | null, next: string | null]> = {
+  'where-saving-can-come-from': [null, 'saving-at-your-pace'],
+  'saving-at-your-pace': ['where-saving-can-come-from', null],
+};
+/** A talk's neighbours: the series for the seven, the pair for the extra two. */
+const row = (slug: string): [string | null, string | null] => {
+  if (EXTRA_ROW[slug]) return EXTRA_ROW[slug];
+  const at = SERIES.indexOf(slug);
+  return [at > 0 ? SERIES[at - 1] : null, at < SERIES.length - 1 ? SERIES[at + 1] : null];
+};
 const paragraphs = (namespace: string) =>
   ['beat1.body', 'beat2.intro', 'beat2.outro', 'beat3.intro', 'beat3.wrap'].flatMap((list) =>
     [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`)
@@ -73,6 +84,8 @@ const PANELS: Record<string, [button: string, href: string]> = {
   // The talk about debt calls it a budget example (docs #415).
   'clearing-debt': ['budget-example', '/tools/money-jobs'],
   'putting-it-together': ['money-jobs', '/tools/money-jobs'],
+  'where-saving-can-come-from': ['money-jobs', '/tools/money-jobs'],
+  'saving-at-your-pace': ['goal-savings', '/tools/goal-savings'],
 };
 
 describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, lesson) => {
@@ -131,8 +144,8 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     expect(top[0].closest('a')?.getAttribute('href')).toBe('/learn/conversations');
     fireEvent.click(top[0]);
     const end = screen.queryAllByText('learn.talkNav.all');
-    const at = SERIES.indexOf(lesson.slug);
-    expect(end).toHaveLength(at === 0 || at === SERIES.length - 1 ? 1 : 0);
+    const [before, after] = row(lesson.slug);
+    expect(end).toHaveLength(before && after ? 0 : 1);
     for (const link of end) {
       expect(link.closest('a')?.getAttribute('href')).toBe('/learn/conversations');
       fireEvent.click(link);
@@ -225,23 +238,23 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
 
   it('should lead back to the talk before and on to the talk after, in one row, naming them for the ear', () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} />);
-    const at = SERIES.indexOf(lesson.slug);
+    const [before, after] = row(lesson.slug);
     const links = [...container.querySelectorAll('nav[aria-label="learn.talkNav.label"] a')];
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      at > 0 ? `/learn/${SERIES[at - 1]}` : '/learn/conversations',
-      at < SERIES.length - 1 ? `/learn/${SERIES[at + 1]}` : '/learn/conversations',
+      before ? `/learn/${before}` : '/learn/conversations',
+      after ? `/learn/${after}` : '/learn/conversations',
     ]);
     // Each named with its own label and the exact neighbour's title; "All talks" needs no title.
     const idOf = (slug: string) => talks.find((t) => t.slug === slug)!.id;
     expect(links.map((a) => a.getAttribute('aria-label'))).toEqual([
-      at > 0 ? `learn.talkNav.previous: learn.arc.${idOf(SERIES[at - 1])}.title` : null,
-      at < SERIES.length - 1 ? `learn.talkNav.next: learn.arc.${idOf(SERIES[at + 1])}.title` : null,
+      before ? `learn.talkNav.previous: learn.arc.${idOf(before)}.title` : null,
+      after ? `learn.talkNav.next: learn.arc.${idOf(after)}.title` : null,
     ]);
     track.mockClear();
     for (const link of links) fireEvent.click(link);
     expect(track.mock.calls.map(([event]) => event.parameters?.target)).toEqual([
-      at > 0 ? 'prev-talk' : 'all-talks',
-      at < SERIES.length - 1 ? 'next-talk' : 'all-talks',
+      before ? 'prev-talk' : 'all-talks',
+      after ? 'next-talk' : 'all-talks',
     ]);
   });
   it('should watch the row back and on, after the folded parts, for "finished"', () => {
@@ -285,5 +298,28 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     expect(track.mock.calls.map(([e]) => [e.name, e.parameters?.lessonId])).toEqual([
       ['learn_lesson_completed', lesson.id],
     ]);
+  });
+});
+
+describe('the extra talks (docs #465)', () => {
+  it('should carry the extra badge, never a number, and the seven keep theirs', () => {
+    for (const lesson of talks) {
+      const { container, unmount } = render(
+        <LessonThreeBeat lesson={lesson} enableAnalytics={false} />
+      );
+      const text = container.textContent ?? '';
+      if (lesson.kind === 'extra') {
+        expect(text, lesson.id).toContain('learn.arc.extraBadge');
+        expect(text, lesson.id).not.toContain('learn.arc.badge');
+      } else expect(text, lesson.id).not.toContain('learn.arc.extraBadge');
+      unmount();
+    }
+  });
+
+  it('should show "All talks" once, not twice, when an extra talk has no live partner', () => {
+    const alone = { ...talks.find((t) => t.id === 'where-saving-can-come-from')!, pair: undefined };
+    const { container } = render(<LessonThreeBeat lesson={alone} enableAnalytics={false} />);
+    const links = [...container.querySelectorAll('nav[aria-label="learn.talkNav.label"] a')];
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/learn/conversations']);
   });
 });

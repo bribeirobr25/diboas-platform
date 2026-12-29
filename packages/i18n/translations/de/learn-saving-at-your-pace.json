@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Welche Art zu sparen passt zu dir?",
+    "description": "Entdecke vier einfache Möglichkeiten zum Sparen: gleiche Beträge, unterschiedliche Beträge, ein Datum oder kleine Schritte in deinem Tempo."
+  },
+  "lesson": {
+    "h1": "Welche Art zu sparen passt zu deinem Leben?",
+    "readTime": "~5 Min. Lesezeit"
+  },
+  "beat1": {
+    "title": "Es muss nicht für alle gleich sein",
+    "body": [
+      "Manche Menschen wissen gern vorher, wie viel sie jedes Mal zurücklegen wollen. Andere bekommen im Laufe des Monats unterschiedlich viel Geld. Wieder andere wissen noch gar nicht, wofür sie sparen möchten. Es gibt nicht den einen richtigen Weg für alle.",
+      "Notwendige Ausgaben und fällige Zahlungen kommen zuerst. Bleibt nichts übrig, kannst du einfach abwarten. Ein Plan darf sich ändern, wenn sich das Leben ändert."
+    ]
+  },
+  "beat2": {
+    "title": "Vier Möglichkeiten zum Ausprobieren",
+    "intro": [
+      "Ein Betrag nach dem anderen: Stell dir ein Ziel von 600 € vor. Sechs Schritte zu je 100 € oder acht zu je 75 € ergeben denselben Gesamtbetrag, ohne festes Datum.",
+      "In deinem Tempo: Stell dir 100 € vor. Du könntest zwischen fünf Schritten zu 10, 15, 20, 25 und 30 € wählen, in beliebiger Reihenfolge. Zusammen ergeben sie 100 €, ohne dass du alles auf einmal zurücklegen musst.",
+      "Bis zu einem Datum: Stell dir 600 € in sechs Monaten vor. Dann wären es **100 € im Monat**, wenn du bei null beginnst und sich nichts ändert. Klappt es in einem Monat nicht, kannst du die verbleibenden Beträge, die Frist oder das Ziel neu überdenken. In dieser Rechnung gibt es keine Zinsen.",
+      "Vorerst ohne Ziel: Beobachte eine Gewohnheit, wähle eine kleine Möglichkeit, probiere sie aus, wenn es geht, und überlege, was funktioniert hat. Vier kleine Schritte, ohne einen Betrag zurücklegen zu müssen."
+    ]
+  },
+  "beat3": {
+    "title": "Was passt eher zu dir?",
+    "intro": [
+      "Mit dem Zielsparen-Rechner kannst du Beträge und Zeiträume anhand von Beispielszenarien erkunden. Für die einfache Rechnung oben brauchst du keine Zinsen oder erwartete Rendite. Ausgedachte Zahlen reichen. Das Werkzeug weiß nicht, was in dein Leben passt, und bewegt kein Geld."
+    ],
+    "toolTagline": "Deine Art zu sparen darf sich ändern; sie ist kein Versprechen.",
+    "afterTool": "Möchtest du den nächsten Betrag vorher kennen, spontan wählen oder erst einmal beobachten?",
+    "wrap": [
+      "Wenn du Erfahrungen festhalten möchtest, kannst du die verfügbaren kostenlosen Materialien auf Papier oder in einer Datei nutzen. Markiere nur Geld, das du tatsächlich zurückgelegt hast. Im Übungsmodus probierst du Dinge mit Übungsguthaben aus, nicht mit echtem Geld. Du kannst einen Weg ausprobieren, deine Meinung ändern oder es auf später verschieben."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Wie viel ergeben sechs Schritte zu je 100 €?",
+      "options": ["600 €", "100 €", "6.000 €"],
+      "explanation": "6 × 100 = 600; die Beträge werden nur addiert, ohne Zinsen."
+    },
+    "q2": {
+      "question": "Was kann mit dem Plan passieren, wenn du in diesem Monat nichts zurücklegen kannst?",
+      "options": [
+        "Schulden machen, um den Schritt zu erfüllen.",
+        "Alles bisher Gesparte verlieren.",
+        "Schritte neu überdenken, ein anderes Datum wählen oder eine Pause machen."
+      ],
+      "explanation": "Der Plan kann sich deinem Leben anpassen. Null ist ein möglicher Betrag, ohne Schuldgefühle und ohne Verlust des bisher Gesparten."
+    },
+    "reflection": "Welche Möglichkeit wäre für dich am einfachsten auszuprobieren, wenn du möchtest? Du musst dich heute nicht entscheiden.",
+    "share": {
+      "line": "Ein Gespräch über verschiedene Arten zu sparen, in einem Tempo, das zu dir passt."
+    }
+  }
+}

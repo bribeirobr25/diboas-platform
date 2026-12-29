@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Qual jeito de guardar dinheiro combina com você?",
+    "description": "Conheça quatro jeitos simples de começar a guardar, com valores iguais, diferentes, uma data ou pequenos passos, no seu ritmo."
+  },
+  "lesson": {
+    "h1": "Qual jeito de guardar combina com a sua vida?",
+    "readTime": "~5 min de leitura"
+  },
+  "beat1": {
+    "title": "Não precisa ser igual para todo mundo",
+    "body": [
+      "Tem gente que gosta de saber quanto vai guardar de cada vez. Tem gente que recebe valores diferentes ao longo do mês. E tem quem ainda não saiba para que quer guardar. Não existe um jeito certo para todo mundo.",
+      "Primeiro vêm as despesas essenciais e os pagamentos obrigatórios. Se não sobrar nada, você pode simplesmente esperar. Um plano pode mudar junto com a vida."
+    ]
+  },
+  "beat2": {
+    "title": "Quatro jeitos de experimentar",
+    "intro": [
+      "Um valor de cada vez: imagine uma meta de R$ 600. Seis passos de R$ 100 ou oito de R$ 75 chegam ao mesmo total, sem data obrigatória.",
+      "No seu ritmo: imagine R$ 100. Você poderia escolher entre cinco passos de R$ 10, 15, 20, 25 e 30, na ordem que quiser. Juntos dão R$ 100, sem precisar guardar todos de uma vez.",
+      "Até uma data: imagine R$ 600 em seis meses. Seriam **R$ 100 por mês**, se começasse do zero e nada mudasse. Se num mês não der, dá para rever os próximos valores, o prazo ou a meta. Não há juros nessa conta.",
+      "Sem meta por enquanto: observe um hábito, escolha uma pequena possibilidade, experimente se der e pense no que funcionou. São quatro pequenos passos, sem precisar guardar nada."
+    ]
+  },
+  "beat3": {
+    "title": "Qual desses jeitos parece mais seu?",
+    "intro": [
+      "A Calculadora de poupança por metas permite explorar valores e prazos com cenários ilustrativos; não é preciso usar juros ou prever rendimento para entender a divisão simples acima. Pode usar números inventados. Ela não sabe o que cabe na sua vida e não movimenta dinheiro."
+    ],
+    "toolTagline": "O jeito de guardar pode mudar; não é uma promessa.",
+    "afterTool": "Você prefere saber o próximo valor, escolher na hora ou só começar a observar?",
+    "wrap": [
+      "Se quiser anotar uma experiência, pode usar os materiais gratuitos disponíveis, no papel ou em um arquivo. Marque só o dinheiro que realmente guardou. No Modo Prática, você experimenta com créditos fictícios, não dinheiro real. Você pode explorar um jeito de guardar, mudar de ideia ou deixar pra depois."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Seis passos de R$ 100 somam quanto?",
+      "options": ["R$ 600", "R$ 100", "R$ 6.000"],
+      "explanation": "6 × 100 = 600; é só a soma dos valores, sem juros."
+    },
+    "q2": {
+      "question": "Se não der para guardar no mês, o que pode acontecer com o plano?",
+      "options": [
+        "Fazer dívida para cumprir a etapa.",
+        "Perder tudo o que já guardou.",
+        "Rever os passos, escolher outra data ou fazer uma pausa."
+      ],
+      "explanation": "O plano pode se adaptar à sua vida. Zero é um valor possível, sem culpa nem perda do que já foi guardado."
+    },
+    "reflection": "Qual jeito parece mais fácil de experimentar, se você quiser? Também vale não escolher nenhum agora.",
+    "share": {
+      "line": "Um papo sobre jeitos diferentes de guardar, no ritmo que combina com você."
+    }
+  }
+}

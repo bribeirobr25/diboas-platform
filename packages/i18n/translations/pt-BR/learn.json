@@ -43,7 +43,16 @@
     "putting-it-together": {
       "title": "Juntando as peças",
       "line": "Seis ideias, uma situação do dia a dia. Explore cada uma sem uma receita única."
-    }
+    },
+    "where-saving-can-come-from": {
+      "title": "De onde pode vir esse dinheiro?",
+      "line": "Um pequeno ajuste pode abrir espaço, sem tirar da vida o que você gosta."
+    },
+    "saving-at-your-pace": {
+      "title": "Qual jeito de guardar combina com a sua vida?",
+      "line": "Tem mais de um jeito de guardar: você escolhe o que faz sentido, ou deixa para depois."
+    },
+    "extraBadge": "Papo complementar"
   },
   "quiz": {
     "title": "Vamos conferir juntos?",
@@ -100,6 +109,10 @@
       "debt": {
         "title": "Entender as dívidas e juntar as peças",
         "body": "O custo dos juros e como as ideias se conectam."
+      },
+      "practice": {
+        "title": "Da conversa à prática",
+        "body": "Leia se quiser, na ordem que fizer sentido."
       }
     },
     "reading": {

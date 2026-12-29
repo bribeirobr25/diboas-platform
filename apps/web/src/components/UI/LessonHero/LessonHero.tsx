@@ -13,7 +13,7 @@ interface LessonHeroProps {
   title: string;
   /** Way back to the list, above everything else. */
   back?: ReactNode;
-  /** "Talk n of 7" (already translated). */
+  /** "Talk n of 7", or "Extra conversation" for an extra talk (already translated). */
   badge?: string;
   /** One-sentence summary (already translated). */
   intro?: string;
@@ -25,6 +25,8 @@ interface LessonHeroProps {
   locale: SupportedLocale;
   /** Illustration AVIF — used when video is absent. Defaults to learn-banner.avif. */
   illustrationSrc?: string;
+  /** Where the wide, low banner looks in the picture, from the top (docs #465: keep the faces); centred if unset. */
+  illustrationFocusY?: number;
   illustrationAlt?: string;
   /** A11y label passed through to the video player. */
   videoAriaLabel?: string;
@@ -52,6 +54,7 @@ export function LessonHero({
   video,
   locale,
   illustrationSrc = DEFAULT_ILLUSTRATION,
+  illustrationFocusY,
   illustrationAlt = '',
   videoAriaLabel = '',
   youtubeVideoId,
@@ -108,6 +111,11 @@ export function LessonHero({
             loading="eager"
             sizes="(min-width: 800px) 760px, 100vw"
             className={styles.illustrationImg}
+            style={
+              illustrationFocusY === undefined
+                ? undefined
+                : { objectPosition: `50% ${illustrationFocusY}%` }
+            }
           />
         )}
       </div>

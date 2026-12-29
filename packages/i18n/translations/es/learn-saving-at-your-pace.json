@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "¿Qué forma de ahorrar dinero encaja contigo?",
+    "description": "Conoce cuatro formas sencillas de empezar a ahorrar: cantidades iguales, distintas, una fecha o pequeños pasos a tu ritmo."
+  },
+  "lesson": {
+    "h1": "¿Qué forma de ahorrar encaja en tu vida?",
+    "readTime": "~5 min de lectura"
+  },
+  "beat1": {
+    "title": "No tiene por qué ser igual para todos",
+    "body": [
+      "Hay quien prefiere saber cuánto va a guardar cada vez. Hay quien recibe cantidades distintas a lo largo del mes. Y hay quien todavía no sabe para qué quiere ahorrar. No hay una única forma correcta para todos.",
+      "Lo primero son los gastos esenciales y los pagos obligatorios. Si no sobra nada, puedes esperar. El plan puede cambiar cuando cambia la vida."
+    ]
+  },
+  "beat2": {
+    "title": "Cuatro formas de probar",
+    "intro": [
+      "Una cantidad cada vez: imagina una meta de 600 €. Seis pasos de 100 € u ocho de 75 € suman lo mismo, sin una fecha obligatoria.",
+      "A tu ritmo: imagina 100 €. Podrías elegir entre cinco pasos de 10, 15, 20, 25 y 30 €, en el orden que quieras. Juntos suman 100 €, sin tener que guardarlo todo de una vez.",
+      "Hasta una fecha: imagina 600 € en seis meses. Serían **100 € al mes** si empezaras de cero y nada cambiara. Si un mes no puedes, puedes revisar las cantidades pendientes, el plazo o la meta. Esta cuenta no incluye intereses.",
+      "Sin una meta por ahora: observa un hábito, elige una pequeña posibilidad, pruébala si puedes y piensa en qué ha funcionado. Son cuatro pequeños pasos, sin tener que guardar nada."
+    ]
+  },
+  "beat3": {
+    "title": "¿Con cuál te identificas más?",
+    "intro": [
+      "La calculadora de ahorro por metas permite explorar cantidades y plazos con escenarios ilustrativos. No hace falta suponer intereses ni rentabilidad para entender la división sencilla de arriba. Puedes usar cifras inventadas. La herramienta no sabe qué encaja en tu vida y no mueve dinero."
+    ],
+    "toolTagline": "Tu forma de ahorrar puede cambiar; no es una promesa.",
+    "afterTool": "¿Prefieres conocer la siguiente cantidad, elegirla en el momento o empezar solo por observar?",
+    "wrap": [
+      "Si quieres anotar la experiencia, puedes usar los materiales gratuitos disponibles, en papel o en un archivo. Marca solo el dinero que realmente hayas guardado. En el Modo Práctica, experimentas con créditos ficticios, no dinero real. Puedes probar una forma de ahorrar, cambiar de idea o dejarlo para otro momento."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "¿Cuánto suman seis pasos de 100 €?",
+      "options": ["600 €", "100 €", "6.000 €"],
+      "explanation": "6 × 100 = 600; es solo la suma de las cantidades, sin intereses."
+    },
+    "q2": {
+      "question": "Si no puedes guardar dinero este mes, ¿qué puede pasar con el plan?",
+      "options": [
+        "Endeudarte para completar el paso.",
+        "Perder todo lo que ya has guardado.",
+        "Revisar los pasos, elegir otra fecha o hacer una pausa."
+      ],
+      "explanation": "El plan puede adaptarse a tu vida. Cero es una cantidad posible, sin culpa ni pérdida de lo ya guardado."
+    },
+    "reflection": "¿Qué forma te resultaría más fácil de probar, si quisieras? También está bien no elegir ninguna por ahora.",
+    "share": {
+      "line": "Una charla sobre distintas formas de ahorrar al ritmo que encaja contigo."
+    }
+  }
+}

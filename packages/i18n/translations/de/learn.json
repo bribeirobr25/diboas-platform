@@ -43,7 +43,16 @@
     "putting-it-together": {
       "title": "Alles zusammen",
       "line": "Sechs Ideen, eine alltägliche Situation. Ohne ein vorgeschriebenes Rezept."
-    }
+    },
+    "where-saving-can-come-from": {
+      "title": "Woher könnte das Geld kommen?",
+      "line": "Eine kleine Änderung könnte etwas Spielraum schaffen, ohne dir schöne Dinge zu nehmen."
+    },
+    "saving-at-your-pace": {
+      "title": "Welche Art zu sparen passt zu deinem Leben?",
+      "line": "Es gibt mehr als eine Art zu sparen. Wähle, was zu dir passt, oder lass dir Zeit."
+    },
+    "extraBadge": "Weiteres Gespräch"
   },
   "quiz": {
     "title": "Schauen wir gemeinsam nach",
@@ -100,6 +109,10 @@
       "debt": {
         "title": "Schulden verstehen und alles zusammenbringen",
         "body": "Was Zinsen kosten und wie die Ideen zusammenhängen."
+      },
+      "practice": {
+        "title": "Vom Gespräch zur Praxis",
+        "body": "Lies, was dich interessiert, in beliebiger Reihenfolge."
       }
     },
     "reading": {

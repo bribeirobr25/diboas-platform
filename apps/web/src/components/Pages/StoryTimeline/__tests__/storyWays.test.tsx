@@ -188,11 +188,12 @@ describe.each(TIMELINES)('the ways through $namespace', ({ namespace, timeline, 
         expect(links, e.id).toContainEqual([e.image.source, ui('originalSource')]);
         if (e.image.licenseUrl)
           expect(links, e.id).toContainEqual([e.image.licenseUrl, e.image.license]);
+        // A licence without a page is plain text: no link carries its words (the old check compared addresses to words).
         else
           expect(
-            links.map(([href]) => href),
+            links.map(([, name]) => name),
             e.id
-          ).not.toContain(e.image.license);
+          ).not.toContain(e.image.license.replace(/\.$/, ''));
       } else if (e.image.kind === 'illustration') {
         expect(figure, e.id).toContain(ui('aiGenerated'));
         expect(
