@@ -48,7 +48,8 @@ const STORIES: Record<
   'growth-is-not-a-straight-line': {
     links: ['/learn/compound-interest', '/learn/franklin-compound-interest'],
     details: true,
-    html: 31_000,
+    // Measured again with its picture (plan L25, 2026-12-29): 31,228 bytes in German.
+    html: 34_400,
   },
   'germany-hyperinflation-1923': {
     links: ['/learn/monetary-reforms', '/learn/hyperinflation-history'],
@@ -67,7 +68,8 @@ const STORIES: Record<
   stablecoins: {
     links: ['/learn/monetary-reforms', '/learn/payment-history', '/learn/dollar-role-scenarios'],
     details: false,
-    html: 30_700,
+    // Measured again with its picture (plan L25, 2026-12-29): 30,833 bytes in German.
+    html: 34_000,
   },
   'phone-banking': {
     links: ['/learn/payment-history', '/learn/stablecoins'],
@@ -720,14 +722,18 @@ for (const [path, count] of [
         }
     });
 
-test('should print every section and both figures of the three hyperinflations', async ({
+test('should print every section, both figures and the picture of the three hyperinflations', async ({
   page,
 }) => {
   await page.goto(`/de${HYPERINFLATION}`);
   await settled(page);
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('article h2:visible')).toHaveCount(8);
-  await expect(page.locator('article figure:visible')).toHaveCount(2);
+  // Both figures, and the picture beside the text (plan L25).
+  await expect(page.locator('article figure:not([aria-labelledby^="photo-"]):visible')).toHaveCount(
+    2
+  );
+  await expect(page.locator('article figure[aria-labelledby^="photo-"]:visible')).toHaveCount(1);
   await expect(page.locator('article a:visible', { hasText: 'Zurück' })).toHaveCount(0);
   // Nor the numbered ways back in front of the sources.
   await expect(page.locator('article li a[href^="#"]:visible')).toHaveCount(0);

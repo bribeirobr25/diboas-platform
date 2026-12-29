@@ -4,7 +4,7 @@
  *
  * @vitest-environment happy-dom
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -522,6 +522,33 @@ describe('Learn story article', () => {
       );
       expect(figure.textContent).toContain('von uns nicht verändert');
     }
+  });
+
+  it('should import into the server-rendered article no client module but the two that take only data', () => {
+    // The article renders on the server and hands its pictures a translator, a function. A client module cannot receive
+    // one: the shared credit line in a 'use client' file failed every story with a picture on the production build
+    // (plan L25 PR 4c), while this test's render passed. The footer and the picture with its fallback take only data.
+    const dir = path.resolve(__dirname, '..');
+    const files = readdirSync(dir)
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => path.join(dir, f))
+      .concat(readdirSync(path.join(dir, 'figures')).map((f) => path.join(dir, 'figures', f)));
+    const SRC = path.resolve(__dirname, '../../../..');
+    const clientImports = files.flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/from '((?:\.|@\/)[^']+)'/g)].flatMap(([, spec]) => {
+        const base = spec.startsWith('@/')
+          ? path.join(SRC, spec.slice(2))
+          : path.resolve(path.dirname(file), spec);
+        const found = ['.tsx', '.ts', '/index.ts', '/index.tsx']
+          .map((ext) => base + ext)
+          .find(existsSync);
+        return found && /^['"]use client['"]/.test(readFileSync(found, 'utf8')) ? [spec] : [];
+      })
+    );
+    expect([...new Set(clientImports)].sort()).toEqual([
+      '@/components/Layout/Footer/MinimalFooter',
+      '@/components/UI/PictureWithFallback',
+    ]);
   });
 
   it.each(SUPPORTED_LOCALES)(

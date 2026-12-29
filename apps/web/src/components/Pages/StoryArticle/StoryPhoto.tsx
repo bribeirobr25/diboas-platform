@@ -1,7 +1,7 @@
 import { cn } from '@diboas/ui';
 import { PictureWithFallback } from '@/components/UI/PictureWithFallback';
 import type { StoryPhotoData } from '@/lib/stories/types';
-import { CreditLine } from '../StoryTimeline/TimelineCredit';
+import { CreditLine } from '../StoryTimeline/CreditLine';
 import styles from './StoryArticle.module.css';
 
 interface StoryPhotoProps {
