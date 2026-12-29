@@ -243,7 +243,7 @@
 
 /* Smaller on a phone, so that the name keeps its line. */
 @media (max-width: 479px) {
-  .legendItem:has(.legendLine) {
+  .legendItem {
     column-gap: var(--spacing-sm);
   }
   .legendLine {
