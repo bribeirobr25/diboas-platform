@@ -24,14 +24,15 @@ vi.mock('@/components/UI/LocaleLink', () => ({
 
 import { parseStoryText } from '@/lib/stories/richText';
 import { STORIES, type StoryId } from '@/lib/stories/registry';
-import type { StoryBlock } from '@/lib/stories/types';
+import type { StoryBlock, StoryPhotoData } from '@/lib/stories/types';
 import { APPROVED } from '@/lib/stories/__tests__/approved';
+import { STORY_NAMESPACES } from '@/lib/stories/namespaces';
 import { StoryArticle } from '../StoryArticle';
 
 const messages = (locale: string) =>
   Object.assign(
     {},
-    ...['stories', 'learn'].map((ns) =>
+    ...STORY_NAMESPACES.map((ns) =>
       flattenMessages(
         JSON.parse(
           readFileSync(
@@ -49,6 +50,11 @@ const messages = (locale: string) =>
 const show = (id: StoryId, locale: string) =>
   render(<StoryArticle story={STORIES[id]} messages={messages(locale)} locale={locale} />)
     .container;
+/** The figures that are diagrams, not pictures (every story has a picture since plan L25). */
+const diagrams = () =>
+  screen
+    .getAllByRole('figure')
+    .filter((f) => !f.getAttribute('aria-labelledby')?.startsWith('photo-'));
 // The test DOM loads no pictures, which looks like a failed one: say they are still loading.
 beforeEach(() => {
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
@@ -242,7 +248,7 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order).not.toContain(-1);
-    const cards = within(screen.getByRole('figure')).getAllByRole('listitem');
+    const cards = within(diagrams()[0]).getAllByRole('listitem');
     expect(cards.map((c) => [...c.children].map((e) => e.textContent))).toEqual([
       ['1994', 'Brazil', 'Prices measured differently; new currency'],
       ['2001–02', 'Argentina', 'Fixed exchange rule ends; access restrictions and conversion'],
@@ -344,12 +350,14 @@ describe('Learn story article', () => {
     expect(screen.queryByRole('link', { name: 'compound interest calculator' })).toBeNull();
     const href = (name: RegExp | string) => screen.getByRole('link', { name }).getAttribute('href');
     expect(href('How money can grow')).toBe('/learn/compound-interest');
-    expect(href(/Library of Congress, LC-DIG/)).toBe(
-      'https://www.loc.gov/pictures/item/2003674083/'
+    // The line under the print as Bitcoin History writes it (plan L25): credit · rights · Original source.
+    const source = screen.getByRole('link', { name: 'Original source' });
+    expect(source.getAttribute('href')).toBe('https://www.loc.gov/pictures/item/2003674083/');
+    expect(source.getAttribute('rel')).toContain('noopener');
+    expect(screen.getByText(/Library of Congress, LC-DIG/).getAttribute('lang')).toBe('en');
+    expect(source.parentElement?.textContent).toContain(
+      'No known restrictions (Library of Congress)'
     );
-    const credit = screen.getByRole('link', { name: /LC-DIG/ });
-    expect(credit.getAttribute('rel')).toContain('noopener');
-    expect(credit.getAttribute('lang')).toBe('en');
   });
 
   it('should show the description in place of a picture that cannot be loaded', () => {
@@ -399,7 +407,7 @@ describe('Learn story article', () => {
 
   it('should show both diagrams as lists whose bars have the height of their number', () => {
     show('growth-is-not-a-straight-line', 'de');
-    const [changing, fixed] = screen.getAllByRole('figure');
+    const [changing, fixed] = diagrams();
     const words = (figure: HTMLElement) =>
       within(figure)
         .getAllByRole('listitem')
@@ -500,17 +508,63 @@ describe('Learn story article', () => {
       expect(img.getAttribute('srcset')).toBeNull();
       expect(img.getAttribute('loading')).toBe(loading);
       expect(img.getAttribute('fetchpriority')).toBe(priority);
-      const [source, licence] = within(figure).getAllByRole('link');
-      expect(source.textContent).toBe(`Bundesarchiv, ${credit} / CC-BY-SA 3.0`);
-      expect(source.getAttribute('lang')).toBe('de');
+      // Credit · licence · Original source, as Bitcoin History writes it (plan L25).
+      const [licence, source] = within(figure).getAllByRole('link');
+      expect(
+        within(figure).getByText(`Bundesarchiv, ${credit} / CC-BY-SA 3.0`).getAttribute('lang')
+      ).toBe('de');
+      expect(source.textContent).toBe('Originalquelle');
       expect(source.getAttribute('href')).toContain('commons.wikimedia.org/wiki/File:Bundesarchiv');
-      expect(licence.textContent).toBe('Lizenz: CC BY-SA 3.0 Deutschland');
+      expect(licence.textContent).toBe('CC BY-SA 3.0 DE');
+      expect(licence.getAttribute('rel')).toContain('license');
       expect(licence.getAttribute('href')).toBe(
         'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en'
       );
       expect(figure.textContent).toContain('von uns nicht verändert');
     }
   });
+
+  it.each(SUPPORTED_LOCALES)(
+    'should show the six new pictures of docs #464 with their caption and the line Bitcoin History writes, in %s',
+    (locale) => {
+      const m = messages(locale);
+      for (const id of [
+        'monetary-reforms',
+        'hyperinflation-history',
+        'dollar-role-scenarios',
+        'phone-banking',
+        'growth-is-not-a-straight-line',
+        'stablecoins',
+      ] as const) {
+        const [photo] = STORIES[id].photos as readonly StoryPhotoData[];
+        show(id, locale);
+        const figure = screen
+          .getAllByRole('figure')
+          .find((f) => f.getAttribute('aria-labelledby') === `photo-${photo.id}`)!;
+        const texts = `${STORIES[id].messages}.photos.${photo.id}`;
+        const img = within(figure).getByRole('img');
+        expect(img.getAttribute('alt')).toBe(m[`${texts}.alt`]);
+        // Made smaller live by the image service, never served as it is.
+        expect(img.getAttribute('src')).toContain('/_next/image');
+        expect(figure.textContent).toContain(m[`${texts}.caption`]);
+        const links = within(figure).queryAllByRole('link');
+        if (photo.kind === 'illustration') {
+          expect(figure.textContent).toContain(m['story-timeline.ui.aiGenerated']);
+          expect(links).toEqual([]);
+        } else {
+          expect(within(figure).getByText(photo.credit).getAttribute('lang')).toBe(photo.language);
+          const source = links.at(-1)!;
+          expect([source.textContent, source.getAttribute('href')]).toEqual([
+            m['story-timeline.ui.originalSource'],
+            photo.source,
+          ]);
+          expect(links.length).toBe(photo.licence ? 2 : 1);
+          if (photo.licence) expect(links[0].getAttribute('href')).toBe(photo.licence);
+        }
+        cleanup();
+      }
+    }
+  );
 
   it('should lead between the story of Germany and the story of new currencies', () => {
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
@@ -569,7 +623,14 @@ describe('Learn story article', () => {
       'source-dollar-role',
     ]);
     expect(text).not.toMatch(/→|⇒/);
-    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
+    // Nothing folded away, and no picture but the story's approved one (plan L25).
+    expect(page.querySelector('details:not(:has(#story-sources-title))')).toBeNull();
+    expect(
+      [...page.querySelectorAll('img')].filter(
+        (i) => !i.closest('figure[aria-labelledby^="photo-"]')
+      )
+    ).toEqual([]);
+    expect(page.querySelectorAll('figure[aria-labelledby^="photo-"]')).toHaveLength(1);
   });
 
   it.each([
@@ -581,7 +642,7 @@ describe('Learn story article', () => {
     'should show the four jobs of a currency as a list, each with its own icon, in %s',
     (l, jobs) => {
       show('dollar-role-scenarios', l);
-      const list = within(screen.getAllByRole('figure')[0]).getByRole('list');
+      const list = within(diagrams()[0]).getByRole('list');
       const items = within(list).getAllByRole('listitem');
       expect(items.map((li) => li.textContent)).toEqual(jobs);
       const icons = items.map((li) => li.querySelector('svg')!);
@@ -681,7 +742,14 @@ describe('Learn story article', () => {
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     // Nothing is folded away, and no picture promises a coin.
-    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
+    // Nothing folded away, and no picture but the story's approved one (plan L25).
+    expect(page.querySelector('details:not(:has(#story-sources-title))')).toBeNull();
+    expect(
+      [...page.querySelectorAll('img')].filter(
+        (i) => !i.closest('figure[aria-labelledby^="photo-"]')
+      )
+    ).toEqual([]);
+    expect(page.querySelectorAll('figure[aria-labelledby^="photo-"]')).toHaveLength(1);
   });
 
   it.each([
@@ -723,7 +791,7 @@ describe('Learn story article', () => {
     ],
   ])('should show the way to money that can be spent as four numbered steps in %s', (l, steps) => {
     show('stablecoins', l);
-    const list = within(screen.getAllByRole('figure')[0]).getByRole('list');
+    const list = within(diagrams()[0]).getByRole('list');
     expect(list.tagName).toBe('OL');
     const items = within(list).getAllByRole('listitem');
     expect(items.map((li) => [...li.children].map((el) => el.textContent))).toEqual(
@@ -816,7 +884,14 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
+    // Nothing folded away, and no picture but the story's approved one (plan L25).
+    expect(page.querySelector('details:not(:has(#story-sources-title))')).toBeNull();
+    expect(
+      [...page.querySelectorAll('img')].filter(
+        (i) => !i.closest('figure[aria-labelledby^="photo-"]')
+      )
+    ).toEqual([]);
+    expect(page.querySelectorAll('figure[aria-labelledby^="photo-"]')).toHaveLength(1);
   });
 
   it.each([
@@ -973,7 +1048,14 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(page.querySelector('img, details:not(:has(#story-sources-title)), button')).toBeNull();
+    // Nothing folded away, and no picture but the story's approved one (plan L25).
+    expect(page.querySelector('details:not(:has(#story-sources-title)), button')).toBeNull();
+    expect(
+      [...page.querySelectorAll('img')].filter(
+        (i) => !i.closest('figure[aria-labelledby^="photo-"]')
+      )
+    ).toEqual([]);
+    expect(page.querySelectorAll('figure[aria-labelledby^="photo-"]')).toHaveLength(1);
   });
 
   it.each([

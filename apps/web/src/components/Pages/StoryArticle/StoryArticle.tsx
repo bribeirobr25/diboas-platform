@@ -80,7 +80,9 @@ export function StoryArticle({ story, messages, locale, toolPanel }: StoryArticl
   const photosAt = (fits: (place: StoryPhotoData['place']) => boolean) =>
     (story.photos ?? [])
       .filter((photo) => fits(photo.place))
-      .map((photo) => <StoryPhoto key={photo.id} photo={photo} t={t} ui={ui} />);
+      .map((photo) => (
+        <StoryPhoto key={photo.id} photo={photo} t={t} shared={(key) => needText(messages, key)} />
+      ));
   const opening = photosAt((place) => place === 'opening');
 
   const renderBlock = (block: StoryBlock) => {

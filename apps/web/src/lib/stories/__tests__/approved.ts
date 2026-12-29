@@ -95,6 +95,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': '36a881b796a67e20',
         'sections.abroad': 'ac8e85ac2e406f66',
         'sections.plans': '5913bf2fe9eeccee',
+        photos: '16e3b9c89b243a6d',
       },
       'pt-BR': {
         title: '85fc3e6e6afdcbcd',
@@ -113,6 +114,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': 'fb63bd6dfdcf55aa',
         'sections.abroad': '26daeb9634ba44bd',
         'sections.plans': '9eadbf3801c59bae',
+        photos: 'f20a28c93c3708a0',
       },
       es: {
         title: '4e68eb12645999b4',
@@ -131,6 +133,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': '633d3e1f31d747ad',
         'sections.abroad': '37c95b349996570c',
         'sections.plans': '9e956b3ef605328f',
+        photos: '4b709e42af6f4879',
       },
       de: {
         title: 'ba9fee274ddd3f17',
@@ -149,6 +152,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': '02c63ffb33eb2696',
         'sections.abroad': 'c961c5860d679b35',
         'sections.plans': 'b03e4a0e223a6221',
+        photos: '5a8f1961f8d3eb6d',
       },
     },
   },
@@ -318,6 +322,7 @@ export const APPROVED: Record<
         'sections.date': '3c210e32c0eb0751',
         'sections.detail': 'a2410557f7d76f28',
         'sections.everyday': '145f870dabe8db16',
+        photos: 'd5586844e7025e37',
       },
       'pt-BR': {
         title: '671ffdb2b55745c2',
@@ -334,6 +339,7 @@ export const APPROVED: Record<
         'sections.date': '5414172526844b69',
         'sections.detail': 'cf6a90719deaf107',
         'sections.everyday': '4f1ca86a471c4f9d',
+        photos: 'e2723e95686e8de6',
       },
       es: {
         title: 'c1a51d9c5b98bee4',
@@ -350,6 +356,7 @@ export const APPROVED: Record<
         'sections.date': '0187527d3d7bdc0a',
         'sections.detail': 'b067a624038f7daf',
         'sections.everyday': 'db5b0bfdd879f947',
+        photos: '877fcb4ea506dfd0',
       },
       de: {
         title: 'c4d7ab643ae14083',
@@ -366,6 +373,7 @@ export const APPROVED: Record<
         'sections.date': 'e31129a37ac35e17',
         'sections.detail': '8ac06106412e3baf',
         'sections.everyday': '72965680f21340fe',
+        photos: '6b5bcd905931c7da',
       },
     },
   },
@@ -554,6 +562,7 @@ export const APPROVED: Record<
         'sections.scenarios': '3b3d5331510201e8',
         'sections.household': '92d43446c7fc62d5',
         'sections.questions': '831474b93fa1b708',
+        photos: '2f003460f9e88922',
       },
       'pt-BR': {
         title: 'a59bc5e6620c5e66',
@@ -571,6 +580,7 @@ export const APPROVED: Record<
         'sections.scenarios': '5d0fd6cfc86bf921',
         'sections.household': 'caef3ce7bfe0f280',
         'sections.questions': 'f87f2e69b2f648ba',
+        photos: '12b7c4d041865e3d',
       },
       es: {
         title: '8e7d222fd80d735f',
@@ -588,6 +598,7 @@ export const APPROVED: Record<
         'sections.scenarios': '8384d63845c5e595',
         'sections.household': '30c4114ba39baf45',
         'sections.questions': '4ab9e2aaf5bf11a3',
+        photos: '999857cda6b852ca',
       },
       de: {
         title: 'a838dc8205cad80d',
@@ -605,6 +616,7 @@ export const APPROVED: Record<
         'sections.scenarios': '2a1f38ddcfdd3c10',
         'sections.household': '425baea8826ecfac',
         'sections.questions': '0673dcf04cd1d8a7',
+        photos: '362ee19e5c159aa2',
       },
     },
   },
@@ -666,6 +678,7 @@ export const APPROVED: Record<
         'sections.groceries': 'ffb36051880d2e67',
         'sections.obstacles': '8ee6c683d68c198f',
         'sections.payments': '9e87bf275fa37d22',
+        photos: '3cef5e356f13c112',
       },
       'pt-BR': {
         title: 'cef1ab48aa4d26ec',
@@ -684,6 +697,7 @@ export const APPROVED: Record<
         'sections.groceries': 'b1ddb8230148f33c',
         'sections.obstacles': '1fa4d636fd74f50d',
         'sections.payments': 'fd4cafbec77db08c',
+        photos: '07c6c72e630de3fb',
       },
       es: {
         title: 'b2cb7a7cf98b8cf9',
@@ -702,6 +716,7 @@ export const APPROVED: Record<
         'sections.groceries': '1ea3d34e766dd155',
         'sections.obstacles': '7b3cf74a5062c65e',
         'sections.payments': '87e96eb19e6b7bea',
+        photos: '83e0656bc9c5ab2d',
       },
       de: {
         title: 'ce6cf6610eca809c',
@@ -720,6 +735,7 @@ export const APPROVED: Record<
         'sections.groceries': 'bd521965f2ae0ca5',
         'sections.obstacles': '4ddfc8415c13ba75',
         'sections.payments': '45852c11f3f5612b',
+        photos: '456449aae2fd1606',
       },
     },
   },
@@ -817,6 +833,7 @@ export const APPROVED: Record<
         'sections.protection': 'e2afceccab0be1d1',
         'sections.fees': '6e282badb9917cbe',
         'sections.when-things-go-wrong': 'dba27d68804b0abc',
+        photos: '38dd02f0b989f46f',
       },
       'pt-BR': {
         title: 'fcf3f744d42ad25f',
@@ -834,6 +851,7 @@ export const APPROVED: Record<
         'sections.protection': '2edfcd16e9ca03a0',
         'sections.fees': 'ce510b65111bd76c',
         'sections.when-things-go-wrong': '6d832d6e9fd12e23',
+        photos: '96d7bd7974372fc3',
       },
       es: {
         title: '601c4c2259986363',
@@ -851,6 +869,7 @@ export const APPROVED: Record<
         'sections.protection': '11f596ebbeca293e',
         'sections.fees': '9a3840a9f0146a06',
         'sections.when-things-go-wrong': '7737ae8e3a6b65f1',
+        photos: 'bbe117f654d76ac5',
       },
       de: {
         title: 'e00a9283836de154',
@@ -868,6 +887,7 @@ export const APPROVED: Record<
         'sections.protection': '31b9f6eb2e5f216b',
         'sections.fees': 'ff3b92e50916fc7b',
         'sections.when-things-go-wrong': '2649e2c0878731f1',
+        photos: 'bff000e210ecacb0',
       },
     },
   },
@@ -941,6 +961,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': 'a10630611767f7fb',
         'sections.in-common': '0cf8e192eadc20ae',
         'sections.basket': '91e46d66341d17e0',
+        photos: 'f985dd06a48db9fc',
       },
       'pt-BR': {
         title: 'feb67a79c27cdeea',
@@ -958,6 +979,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': '121cf1c089f499e7',
         'sections.in-common': '9fb039fea286c651',
         'sections.basket': '2b57d20123a98bd9',
+        photos: 'a83e6eb48b2b3a01',
       },
       es: {
         title: '577f33d5686a8ddf',
@@ -975,6 +997,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': '9cfbccd1d321f079',
         'sections.in-common': '27f3a84bc8aecfea',
         'sections.basket': '1c4c590706ce7d0d',
+        photos: '9916d4b183e0db16',
       },
       de: {
         title: 'cc634be47ac87d15',
@@ -992,6 +1015,7 @@ export const APPROVED: Record<
         'sections.zimbabwe': 'b67e1ffc70f4c510',
         'sections.in-common': '54508bd3b9e9daad',
         'sections.basket': 'd6c9864cf4b97b46',
+        photos: '78d37d3a4d6e9918',
       },
     },
   },
@@ -999,8 +1023,8 @@ export const APPROVED: Record<
 
 /** The words every story page shares (`stories.ui`), by the same rule. */
 export const APPROVED_UI: Record<string, string> = {
-  en: '355d69ba5fc68588',
-  'pt-BR': 'ab141daff3b98907',
-  es: '88009d85eb56d38c',
-  de: '49de09f60f7a3684',
+  en: '73fe85ce43783c08',
+  'pt-BR': 'c7ad3ce6b0526486',
+  es: '8303cc366b29567e',
+  de: '714adc4af98d134b',
 };

@@ -53,7 +53,7 @@ export type StoryBlock =
   | { kind: 'details' };
 
 /** An archive picture. Alt text and caption are `photos.<id>.*` in the catalogue. */
-export interface StoryPhotoData {
+interface StoryPictureBase {
   id: string;
   /**
    * `opening`: beside the opening on a wide screen, after the first section on a narrow one. `lead`: after the title.
@@ -64,19 +64,36 @@ export interface StoryPhotoData {
   width: number;
   height: number;
   sha256: string;
-  /** The holder's page for the picture. */
-  source: string;
-  credit: string;
-  /** The language of the credit. */
-  language: 'en' | 'de';
-  /**
-   * Address of a Creative Commons licence. Such a picture is served as its original file, and `photos.<id>.changes` says
-   * what others changed.
-   */
-  licence?: string;
+  /** The size of the verified original, when the served file was made from it (plan L25): never smaller than the file. */
+  sourceWidth?: number;
+  sourceHeight?: number;
   /** What the holder says about reuse, and why the picture may be shown. */
   rights: string;
 }
+
+/** A photograph, print or scan, with the line Bitcoin History writes under it: credit · licence · Original source. */
+export interface StoryArchivePhoto extends StoryPictureBase {
+  kind: 'photo';
+  /** The holder's page for the picture. */
+  source: string;
+  /** The holder's own words, never translated. */
+  credit: string;
+  /** The language of the credit. */
+  language: 'en' | 'de' | 'pt';
+  /** The licence's name, or a rights statement written in the reader's language (`lib/timelines/licences.ts`). */
+  licenceName: string;
+  /** The licence's page, where it has one. */
+  licence?: string;
+  /** Served as the holder's own file (`unoptimized`); `photos.<id>.changes` says what others changed before us. */
+  unchanged?: true;
+}
+
+/** A picture made with AI for the page: its caption says so in four languages and the line under it says "AI generated". */
+export interface StoryIllustration extends StoryPictureBase {
+  kind: 'illustration';
+}
+
+export type StoryPhotoData = StoryArchivePhoto | StoryIllustration;
 
 export interface Story {
   id: string;

@@ -18,7 +18,7 @@ import { webpChunks, webpMetadata } from '../../../../scripts/btc-history/webp.m
 import { AI_MARKER_XMP } from '../aiMarker';
 import { LICENCE_LABELS } from '../licences';
 import { catalogue, FIELDS, pictureFile, strings, WEB } from './catalogue';
-import { ADVICE } from './textRules';
+import { ADVICE, AI_SAID } from './textRules';
 
 const TIMELINES = [
   { namespace: 'gold-history', timeline: goldTimeline, ...gold },
@@ -287,14 +287,6 @@ describe.each(TIMELINES)(
     });
   }
 );
-
-/** How each language says that a picture was made with AI, in its caption (approved with the texts of docs #464). */
-const AI_SAID: Record<string, RegExp> = {
-  en: /AI-generated/,
-  'pt-BR': /gerada por IA/,
-  es: /generada con IA/,
-  de: /KI-generiert/,
-};
 
 /** The shared labels of the timelines (`story-timeline.ui`) in one language. */
 const sharedUi = (locale: string): Record<string, string> =>

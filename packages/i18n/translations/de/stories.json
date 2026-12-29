@@ -10,7 +10,6 @@
       "es": "auf Spanisch",
       "de": "auf Deutsch"
     },
-    "licence": "Lizenz: CC BY-SA 3.0 Deutschland",
     "previousStory": "Vorige Geschichte",
     "nextStory": "Nächste Geschichte",
     "allStories": "Alle Geschichten",
@@ -113,6 +112,12 @@
       "gold-window": "Federal Reserve History: Ende der Einlösbarkeit in Gold, 1971",
       "dollar-role": "US-Notenbank: warum der Dollar weltweit genutzt wird",
       "dollar-funding": "Bank für Internationalen Zahlungsausgleich: Dollarfinanzierung über Landesgrenzen hinweg"
+    },
+    "photos": {
+      "real-plan-anniversary": {
+        "alt": "Fernando Henrique Cardoso spricht an einem Rednerpult neben der brasilianischen Flagge.",
+        "caption": "Brasilianischer Nationalkongress, 7. Juli 2009, anlässlich des 15. Jahrestags des Plano Real."
+      }
     }
   },
   "franklin-compound-interest": {
@@ -314,6 +319,12 @@
       "dividend": "Investor.gov: Dividenden",
       "fees": "Investor.gov: wie Kosten eine Anlage beeinflussen",
       "performance": "Investor.gov: Angaben zu früheren Ergebnissen verstehen"
+    },
+    "photos": {
+      "everyday-planning": {
+        "alt": "Eine Frau schreibt in ein Notizbuch neben Münzen und Belegen.",
+        "caption": "KI-generierte Illustration der alltäglichen Finanzplanung."
+      }
     }
   },
   "germany-hyperinflation-1923": {
@@ -529,6 +540,12 @@
       "local-currency": "Banco Central do Brasil: Zahlungssystem in Landeswährungen",
       "conference": "Federal Reserve: Bericht über eine Konferenz zu den internationalen Rollen des Dollars, 16. Juli 2026",
       "dominant-currencies": "IWF: dominierende Währungen und Preise im Handel, Juli 2020"
+    },
+    "photos": {
+      "international-port": {
+        "alt": "Silhouetten von Containerkränen im Sonnenuntergang.",
+        "caption": "Containerterminal in Bremerhaven, Deutschland, 2010."
+      }
     }
   },
   "stablecoins": {
@@ -643,6 +660,12 @@
       "stripe-2025": "Stripe: Ankündigung zu Läden mit Shopify (12. Juni 2025)",
       "shopify-help": "Hilfeseite von Shopify: Zahlungen in USDC (gelesen im Dezember 2026)",
       "visa-2025": "Visa: Abrechnung in USDC in den USA (16. Dezember 2025)"
+    },
+    "photos": {
+      "digital-grocery-concept": {
+        "alt": "Eine Person hält ein Smartphone in die Nähe eines Zahlungsterminals neben Lebensmitteln.",
+        "caption": "KI-generierte Illustration einer digitalen Zahlung; keine Darstellung einer tatsächlichen Stablecoin-Transaktion."
+      }
     }
   },
   "phone-banking": {
@@ -779,6 +802,12 @@
       "cfpb-fees": "CFPB, die US-Behörde für Verbraucherfinanzen: Gebühren von Prepaidkarten (2024)",
       "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
       "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
+    },
+    "photos": {
+      "contactless-phone": {
+        "alt": "Eine Hand hält ein Smartphone in die Nähe eines kontaktlosen Zahlungsterminals.",
+        "caption": "Beispiel für die Nutzung eines Smartphones beim elektronischen Bezahlen."
+      }
     }
   },
   "hyperinflation-history": {
@@ -900,6 +929,12 @@
       "endings": "Thomas Sargent: das Ende von vier großen Inflationen (1982)",
       "real-plan": "Brasilianische Zentralbank: Plano Real",
       "great-recession": "Federal Reserve History: die Große Rezession, 2007–09"
+    },
+    "photos": {
+      "zimbabwe-note-collection": {
+        "alt": "Gerahmte Sammlung von Simbabwe-Dollar-Banknoten mit sehr unterschiedlichen Nennwerten.",
+        "caption": "Originale Simbabwe-Dollar-Scheine in einer 2021 fotografierten Sammlung."
+      }
     }
   }
 }

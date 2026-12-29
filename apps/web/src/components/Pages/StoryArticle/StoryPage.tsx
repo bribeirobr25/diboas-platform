@@ -10,6 +10,7 @@ import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { SEOMetadataFactory } from '@/lib/seo';
+import { STORY_NAMESPACES } from '@/lib/stories/namespaces';
 import { getStory, storyTool, type StoryId } from '@/lib/stories/registry';
 import type { StoryTool } from '@/lib/stories/types';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
@@ -50,7 +51,7 @@ export async function StoryPage({ id, locale: localeParam }: { id: StoryId; loca
   const story = getStory(id);
   const tool = storyTool(story);
   const [messages, footerMessages] = await Promise.all([
-    loadPageNamespaces(locale, ['stories', 'learn']),
+    loadPageNamespaces(locale, [...STORY_NAMESPACES]),
     loadPageNamespaces(locale, ['landing-b2c']),
   ]);
   const breadcrumbs = SEOMetadataFactory.generateBreadcrumbs(

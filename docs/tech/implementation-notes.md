@@ -1572,8 +1572,13 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   it sits beside the text by grid, never by `order`. `lead`: after the title. Or after a paragraph of a section. Its real width, height and checksum are in the registry with the holder's page, credit
   and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its
   description takes its place, also when the error came before React listened.
-- **A Creative Commons picture** (`licence`) is served as its original file (`unoptimized`, no AVIF), so "not changed by
-  us" is true. Under it: the credit the holder asks for, the licence link, and what others changed.
+- **The line under a picture is Bitcoin History's** (plan L25, founder 2026-12-29), the same component as the timelines'
+  (`CreditLine` in `StoryTimeline/TimelineCredit.tsx`): credit (the holder's words, with its language) · licence or a rights
+  statement in the reader's language (a link where it has a page) · Original source; an AI illustration (`kind:
+'illustration'`) says only "AI generated", and its caption says so in four languages. The words come from the
+  `story-timeline` catalogue, which a story page loads with its own (`lib/stories/namespaces.ts`, one list for the page and
+  its tests). Only the two German archive photographs (`unchanged: true`) are served as their original files
+  (`unoptimized`), with what others changed; every other picture is WebP made smaller live.
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.

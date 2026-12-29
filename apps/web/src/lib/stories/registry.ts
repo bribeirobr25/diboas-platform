@@ -12,6 +12,26 @@ export const STORIES = {
     path: ROUTES.LEARN_MONETARY_REFORMS,
     messages: 'stories.monetary-reforms',
     ogType: 'learn-monetary-reforms',
+    photos: [
+      {
+        id: 'real-plan-anniversary',
+        kind: 'photo',
+        place: 'lead',
+        file: '/assets/stories/real-plan-anniversary.webp',
+        width: 1600,
+        height: 1143,
+        sha256: '274dfb541c20bc0ec45296762fc6eb17a11e3a5183bc581e1f5bff3892cbee6a',
+        sourceWidth: 2480,
+        sourceHeight: 1772,
+        source: 'https://commons.wikimedia.org/wiki/File:FHC_15_anos_real.jpg',
+        credit: 'Antonio Cruz/Abr, Agência Brasil',
+        language: 'pt',
+        licenceName: 'CC BY 3.0 BR',
+        licence: 'https://creativecommons.org/licenses/by/3.0/br/deed.en',
+        rights:
+          'CC BY 3.0 Brazil: Agência Brasil published all its content under this licence until 23 February 2017 (its archived statement); taken on 7 July 2009 at the session for 15 years of the Real Plan. Resized and converted to WebP, a technical change.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'opening' },
       { kind: 'figure', id: 'three-changes' },
@@ -104,6 +124,7 @@ export const STORIES = {
     photos: [
       {
         id: 'franklin-print',
+        kind: 'photo',
         place: 'opening',
         file: '/assets/stories/franklin-print.webp',
         width: 775,
@@ -112,6 +133,7 @@ export const STORIES = {
         source: 'https://www.loc.gov/pictures/item/2003674083/',
         credit: 'Edward Fisher, after Mason Chamberlin. Library of Congress, LC-DIG-ppmsca-10083',
         language: 'en',
+        licenceName: 'No known restrictions (Library of Congress)',
         rights:
           'No known restrictions on publication (Library of Congress). British print of 1763-1785; the engraver died about 1782 and the painter in 1787: public domain by age.',
       },
@@ -167,6 +189,21 @@ export const STORIES = {
     path: ROUTES.LEARN_GROWTH,
     messages: 'stories.growth-is-not-a-straight-line',
     ogType: 'learn-growth-is-not-a-straight-line',
+    photos: [
+      {
+        id: 'everyday-planning',
+        kind: 'illustration',
+        place: 'lead',
+        file: '/assets/stories/everyday-planning.webp',
+        width: 1600,
+        height: 900,
+        sha256: 'f2a8f82a4310170acc684962138a8454aff53aef42527573d3352b1e2e4cad84',
+        sourceWidth: 1672,
+        sourceHeight: 941,
+        rights:
+          'Made for this page with an AI image generator (founder, docs #464); no third-party photograph, no Creative Commons claim. Its caption says so in four languages and its file carries the IPTC mark for AI pictures.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'percentages', figure: { id: 'changing-value', after: 1 } },
       { kind: 'section', id: 'interest', figure: { id: 'fixed-interest', after: 0 }, note: true },
@@ -222,6 +259,27 @@ export const STORIES = {
     path: ROUTES.LEARN_HYPERINFLATION_HISTORY,
     messages: 'stories.hyperinflation-history',
     ogType: 'learn-hyperinflation-history',
+    photos: [
+      {
+        id: 'zimbabwe-note-collection',
+        kind: 'photo',
+        place: 'opening',
+        file: '/assets/stories/zimbabwe-note-collection.webp',
+        width: 886,
+        height: 1600,
+        sha256: '667fd01efc318dc8b560c656bb040f59215d4422cd44da546248606d77fa6ae3',
+        sourceWidth: 1638,
+        sourceHeight: 2957,
+        source:
+          'https://commons.wikimedia.org/wiki/File:Zimbabwe_dollar_notes_1_to_100_trillion_2007_08_Front.jpg',
+        credit: 'TCCOVGLAM',
+        language: 'en',
+        licenceName: 'CC BY-SA 4.0',
+        licence: 'https://creativecommons.org/licenses/by-sa/4.0',
+        rights:
+          'CC BY-SA 4.0 on Wikimedia Commons, own work of 6 September 2021: genuine withdrawn notes in a frame. Resized and converted to WebP, a technical change.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'opening', figure: { id: 'two-speeds', after: 2 } },
       { kind: 'section', id: 'germany' },
@@ -288,6 +346,7 @@ export const STORIES = {
     photos: [
       {
         id: 'million-mark-pad',
+        kind: 'photo',
         place: 'lead',
         file: '/assets/stories/million-mark-pad.jpg',
         width: 792,
@@ -297,12 +356,15 @@ export const STORIES = {
           'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00193,_Inflation,_Ein-Millionen-Markschein.jpg',
         credit: 'Bundesarchiv, Bild 102-00193 / CC-BY-SA 3.0',
         language: 'de',
+        licenceName: 'CC BY-SA 3.0 DE',
         licence: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
+        unchanged: true,
         rights:
           'CC BY-SA 3.0 Germany, given to Wikimedia Commons by the German Federal Archives. Unknown photographer, October 1923. The original file of the Commons page, unchanged.',
       },
       {
         id: 'rentenmark-queue',
+        kind: 'photo',
         place: { section: 'currency-reform', after: 0 },
         file: '/assets/stories/rentenmark-queue.jpg',
         width: 799,
@@ -312,7 +374,9 @@ export const STORIES = {
           'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H29263,_Berlin,_Ausgabe_der_neuen_Rentenmark.jpg',
         credit: 'Bundesarchiv, Bild 183-H29263 / CC-BY-SA 3.0',
         language: 'de',
+        licenceName: 'CC BY-SA 3.0 DE',
         licence: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
+        unchanged: true,
         rights:
           'CC BY-SA 3.0 Germany, given to Wikimedia Commons by the German Federal Archives. Unknown photographer, November 1923. The original file of the Commons page, unchanged.',
       },
@@ -361,6 +425,25 @@ export const STORIES = {
     path: ROUTES.LEARN_DOLLAR_ROLE,
     messages: 'stories.dollar-role-scenarios',
     ogType: 'learn-dollar-role-scenarios',
+    photos: [
+      {
+        id: 'international-port',
+        kind: 'photo',
+        place: 'lead',
+        file: '/assets/stories/international-port.webp',
+        width: 1450,
+        height: 1088,
+        sha256: 'a8358264c5353bb022d11d64923ef0d2d8f9a83e65fcdb3096e0e1d8a24984f7',
+        sourceWidth: 1450,
+        sourceHeight: 1088,
+        source: 'https://commons.wikimedia.org/wiki/File:Sunset_Container_Terminal.jpg',
+        credit: 'Tvabutzku1234',
+        language: 'en',
+        licenceName: 'Public domain',
+        rights:
+          'Released into the public domain by its author on Wikimedia Commons (any purpose where public domain is not available). Bremerhaven, 2010. Converted to WebP, a technical change.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'opening' },
       { kind: 'section', id: 'jobs', figure: { id: 'currency-jobs', after: 0 } },
@@ -443,6 +526,21 @@ export const STORIES = {
     path: ROUTES.LEARN_STABLECOINS,
     messages: 'stories.stablecoins',
     ogType: 'learn-stablecoins',
+    photos: [
+      {
+        id: 'digital-grocery-concept',
+        kind: 'illustration',
+        place: 'lead',
+        file: '/assets/stories/digital-grocery-concept.webp',
+        width: 1600,
+        height: 900,
+        sha256: '3a4427a3f51a458077975b7b00983c428a5ad6d7707c1c53add70b57affe67f2',
+        sourceWidth: 1672,
+        sourceHeight: 941,
+        rights:
+          'Made for this page with an AI image generator (founder, docs #464); no third-party photograph, no Creative Commons claim. Its caption says so in four languages and its file carries the IPTC mark for AI pictures.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'opening' },
       { kind: 'section', id: 'stable' },
@@ -501,6 +599,26 @@ export const STORIES = {
     path: ROUTES.LEARN_PHONE_BANKING,
     messages: 'stories.phone-banking',
     ogType: 'learn-phone-banking',
+    photos: [
+      {
+        id: 'contactless-phone',
+        kind: 'photo',
+        place: 'lead',
+        file: '/assets/stories/contactless-phone.webp',
+        width: 1600,
+        height: 1067,
+        sha256: 'a053458bb71c35390cd7e1462d23a191dd5f45b8d40771b923c897b46f85fcb8',
+        sourceWidth: 4000,
+        sourceHeight: 2667,
+        source: 'https://commons.wikimedia.org/wiki/File:P059743-876254.jpg',
+        credit: 'Bogdan Hoyaux / European Commission, © European Union',
+        language: 'en',
+        licenceName: 'CC BY 4.0',
+        licence: 'https://creativecommons.org/licenses/by/4.0',
+        rights:
+          'CC BY 4.0, European Commission audiovisual service, photo P-059743/00-23 of 13 December 2022. The year of the copyright notice is left out: the holder’s page could not be read for it. Resized and converted to WebP, a technical change.',
+      },
+    ],
     blocks: [
       { kind: 'section', id: 'morning' },
       { kind: 'section', id: 'four-things' },
