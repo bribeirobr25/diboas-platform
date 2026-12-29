@@ -226,7 +226,8 @@
         "sha256": "43b8ac1960fdf174c51c231ed215b6d655eee14d61af812f421dd2160f247bcd",
         "source": "https://www.getty.edu/art/collection/object/104CPR",
         "license": "CC0, Getty Open Content Program",
-        "credit": "George H. Johnson, J. Paul Getty Museum, 84.XT.1564.13"
+        "credit": "George H. Johnson, J. Paul Getty Museum, 84.XT.1564.13",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "related": []
     },
@@ -543,7 +544,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:4_bangles.JPG",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "credit": "Bhaskaranaidu"
+        "credit": "Bhaskaranaidu, “4 bangles”"
       },
       "related": []
     },

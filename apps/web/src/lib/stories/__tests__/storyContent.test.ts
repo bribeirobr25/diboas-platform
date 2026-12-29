@@ -438,7 +438,13 @@ describe('pictures of the stories', () => {
       // A file served as the holder made it stays their JPEG; every other picture is WebP, made smaller live (plan L25).
       const unchanged = photo.kind === 'photo' && photo.unchanged === true;
       expect(path.extname(photo.file)).toBe(unchanged ? '.jpg' : '.webp');
-      // Never larger than the verified original it was made from.
+      // Made from a verified original (plan L25): at most 1,600 px and 800 KB, never larger than that original. Only
+      // the unchanged German files and the Franklin print, made before plan L25, carry no original size.
+      if (!unchanged && photo.id !== 'franklin-print') {
+        expect(photo.sourceWidth, photo.id).toBeDefined();
+        expect(Math.max(photo.width, photo.height), photo.id).toBeLessThanOrEqual(1600);
+        expect(bytes.length, photo.id).toBeLessThanOrEqual(800_000);
+      }
       if (photo.sourceWidth !== undefined)
         expect([photo.width <= photo.sourceWidth, photo.height <= photo.sourceHeight!]).toEqual([
           true,

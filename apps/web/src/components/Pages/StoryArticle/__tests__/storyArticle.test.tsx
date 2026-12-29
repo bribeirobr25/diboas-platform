@@ -524,30 +524,46 @@ describe('Learn story article', () => {
     }
   });
 
-  it('should import into the server-rendered article no client module but the two that take only data', () => {
+  it('should import into the server-rendered article no client module but those that take only data', () => {
     // The article renders on the server and hands its pictures a translator, a function. A client module cannot receive
     // one: the shared credit line in a 'use client' file failed every story with a picture on the production build
-    // (plan L25 PR 4c), while this test's render passed. The footer and the picture with its fallback take only data.
+    // (plan L25 PR 4c), while this test's render passed. Followed through every server module it imports, with the
+    // directive found after any comments (audit: LocaleLink has a comment above it).
     const dir = path.resolve(__dirname, '..');
-    const files = readdirSync(dir)
-      .filter((f) => f.endsWith('.tsx'))
-      .map((f) => path.join(dir, f))
-      .concat(readdirSync(path.join(dir, 'figures')).map((f) => path.join(dir, 'figures', f)));
     const SRC = path.resolve(__dirname, '../../../..');
-    const clientImports = files.flatMap((file) =>
-      [...readFileSync(file, 'utf8').matchAll(/from '((?:\.|@\/)[^']+)'/g)].flatMap(([, spec]) => {
-        const base = spec.startsWith('@/')
-          ? path.join(SRC, spec.slice(2))
-          : path.resolve(path.dirname(file), spec);
-        const found = ['.tsx', '.ts', '/index.ts', '/index.tsx']
-          .map((ext) => base + ext)
-          .find(existsSync);
-        return found && /^['"]use client['"]/.test(readFileSync(found, 'utf8')) ? [spec] : [];
-      })
-    );
-    expect([...new Set(clientImports)].sort()).toEqual([
-      '@/components/Layout/Footer/MinimalFooter',
-      '@/components/UI/PictureWithFallback',
+    const resolve = (from: string, spec: string) => {
+      const base = spec.startsWith('@/')
+        ? path.join(SRC, spec.slice(2))
+        : path.resolve(path.dirname(from), spec);
+      return ['.tsx', '.ts', '/index.ts', '/index.tsx'].map((ext) => base + ext).find(existsSync);
+    };
+    const isClient = (text: string) =>
+      /^['"]use client['"]/.test(text.replace(/^(\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*/, ''));
+    const clientImports = new Set<string>();
+    const seen = new Set<string>();
+    const visit = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      for (const [, spec] of readFileSync(file, 'utf8').matchAll(/from '((?:\.|@\/)[^']+)'/g)) {
+        const found = resolve(file, spec);
+        if (!found || !found.includes(`${path.sep}components${path.sep}`)) continue;
+        if (isClient(readFileSync(found, 'utf8'))) clientImports.add(path.relative(SRC, found));
+        else visit(found);
+      }
+    };
+    // The article and its parts; StoryPage is the page around it (providers, footer, tool panel), given data only.
+    for (const f of readdirSync(dir).filter(
+      (name) => name.endsWith('.tsx') && name !== 'StoryPage.tsx'
+    ))
+      visit(path.join(dir, f));
+    expect(isClient("/**\n * A comment.\n */\n'use client';\n")).toBe(true);
+    expect(isClient("import x from 'y';\n'use client';\n")).toBe(false);
+    // Each takes only data: the sources' fold (id, title, server-rendered children), a locale link (href, children),
+    // the picture with its fallback.
+    expect([...clientImports].sort()).toEqual([
+      'components/UI/Disclosure/Disclosure.tsx',
+      'components/UI/LocaleLink.tsx',
+      'components/UI/PictureWithFallback.tsx',
     ]);
   });
 

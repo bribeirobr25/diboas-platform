@@ -24,7 +24,7 @@ export const STORIES = {
         sourceWidth: 2480,
         sourceHeight: 1772,
         source: 'https://commons.wikimedia.org/wiki/File:FHC_15_anos_real.jpg',
-        credit: 'Antonio Cruz/Abr, Agência Brasil',
+        credit: 'Antonio Cruz/Abr, Agência Brasil, “FHC 15 anos real”',
         language: 'pt',
         licenceName: 'CC BY 3.0 BR',
         licence: 'https://creativecommons.org/licenses/by/3.0/br/deed.en',

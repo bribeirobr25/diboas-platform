@@ -40,14 +40,18 @@ export function StoryPhoto({ photo, t, shared }: StoryPhotoProps) {
       />
       <figcaption className={styles.credit}>
         <span id={label}>{t(`photos.${photo.id}.caption`)}</span>
-        <CreditLine
-          credit={archive?.credit}
-          creditLanguage={archive?.language}
-          licence={archive?.licenceName}
-          licenceUrl={archive?.licence}
-          source={archive?.source}
-          t={shared}
-        />
+        {archive ? (
+          <CreditLine
+            credit={archive.credit}
+            creditLanguage={archive.language}
+            licence={archive.licenceName}
+            licenceUrl={archive.licence}
+            source={archive.source}
+            t={shared}
+          />
+        ) : (
+          <CreditLine ai t={shared} />
+        )}
         {archive?.unchanged ? <span>{t(`photos.${photo.id}.changes`)}</span> : null}
       </figcaption>
     </figure>

@@ -19,7 +19,7 @@ export function TimelineCredit({
   /** Its own line under the caption, as Bitcoin History sets it. */
   className?: string;
 }) {
-  if (image.kind === 'illustration') return <CreditLine t={t} className={className} />;
+  if (image.kind === 'illustration') return <CreditLine ai t={t} className={className} />;
   return (
     <CreditLine
       credit={image.credit}

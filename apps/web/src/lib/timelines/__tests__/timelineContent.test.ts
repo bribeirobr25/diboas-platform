@@ -201,7 +201,8 @@ describe.each(TIMELINES)(
     it('should serve the approved pictures from this site, and no unused one', () => {
       for (const e of events) {
         expect(path.dirname(e.image.file)).toBe(`/assets/${namespace}`);
-        expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|webp|svg)$/);
+        // No SVG any more (plan L25): a drawing could carry a script; every picture is a raster file.
+        expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|webp)$/);
         const sha = createHash('sha256')
           .update(readFileSync(pictureFile(e)))
           .digest('hex');
@@ -230,6 +231,18 @@ describe.each(TIMELINES)(
           expect(s, e.id).not.toMatch(/\u2014| \u2013 | - /);
           expect(s, e.id).not.toMatch(/\d[\s\u00a0\u202f]+%/);
         }
+      }
+    });
+
+    it('should link every licence that has a page, and give every photograph and original its own https source (audit of plan L25)', () => {
+      for (const e of events) {
+        const { image } = e;
+        if (image.kind !== 'original' && image.kind !== 'photo') continue;
+        expect(new URL(image.source).protocol, e.id).toBe('https:');
+        // A Creative Commons licence or the Open Government Licence has a page; a rights statement has none.
+        expect(Boolean(image.licenseUrl), e.id).toBe(
+          /^CC(0|\s)/.test(image.license) || image.license.includes('Open Government Licence')
+        );
       }
     });
 

@@ -22,5 +22,5 @@ export const SAFE = {
   // A whole word before it: "tão seguro" is praise, "o seguro" is an insurance. "Segura um celular" is a hand that holds
   // a phone (the stablecoins picture, plan L25), told by the article after it.
   allowed:
-    /(?<!\p{L})(o|el|ese|do|con|com|um|un) seguro( de depósitos)?(?! como| quanto| que)|seguro de depósitos|(?<!\p{L})segura uma?(?!\p{L})/giu,
+    /(?<!\p{L})(o|el|ese|do|con|com|um|un) seguro( de depósitos)?(?! como| quanto| que)|seguro de depósitos|(?<!\p{L})segura uma?(?!\p{L})(?! vez\b)/giu,
 } as const;

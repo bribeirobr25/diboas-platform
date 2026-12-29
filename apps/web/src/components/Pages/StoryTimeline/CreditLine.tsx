@@ -11,26 +11,23 @@ type Translate = (key: string) => string;
  * The line itself, shared by the timelines and the Learn stories: an AI picture's "AI generated", or credit · licence ·
  * Original source. `t` takes whole keys (`story-timeline.ui.*`).
  */
-export function CreditLine({
-  credit,
-  creditLanguage,
-  licence,
-  licenceUrl,
-  source,
-  t,
-  className,
-}: {
-  /** Leave out for an AI picture. */
-  credit?: string;
-  creditLanguage?: string;
-  licence?: string;
-  licenceUrl?: string;
-  source?: string;
-  t: Translate;
-  className?: string;
-}) {
-  if (credit === undefined || licence === undefined || source === undefined)
-    return <span className={className}>{t('story-timeline.ui.aiGenerated')}</span>;
+type CreditLineProps = { t: Translate; className?: string } & (
+  | { ai: true }
+  | {
+      ai?: false;
+      credit: string;
+      creditLanguage?: string;
+      licence: string;
+      licenceUrl?: string;
+      source: string;
+    }
+);
+
+export function CreditLine(props: CreditLineProps) {
+  const { t, className } = props;
+  // An AI picture says so by its kind, never because a field is missing (audit of plan L25).
+  if (props.ai) return <span className={className}>{t('story-timeline.ui.aiGenerated')}</span>;
+  const { credit, creditLanguage, licence, licenceUrl, source } = props;
   const arrow = <LucideIcon icon={ArrowUpRight} size="xs" />;
   // A rights statement in the reader's language, as Bitcoin History writes it; a licence's own name as it is.
   const label = LICENCE_LABELS[licence];

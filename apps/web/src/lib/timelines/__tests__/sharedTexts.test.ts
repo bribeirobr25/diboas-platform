@@ -20,7 +20,7 @@ const APPROVED: Record<string, Record<string, string>> = {
   en: { formats: '9ffe964f9b188312', ui: '70fdd435221a46e7' },
   'pt-BR': { formats: 'e234c37425ad219e', ui: '96ffc174ccc3b120' },
   es: { formats: '6aa7674b99ded54e', ui: '54a80533c9246b69' },
-  de: { formats: '5178f271481530c5', ui: '69ab6b9f736d8c9c' },
+  de: { formats: '5178f271481530c5', ui: 'a344d291edb5cf2f' },
 };
 /** Patterns that are rightly the same as in English. */
 const SAME = ['approxYear', 'credit'];
