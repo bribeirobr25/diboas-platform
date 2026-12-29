@@ -80,7 +80,7 @@ import {
   nextMonthYM,
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
-import { readStoreInputs, storeSeriesFor } from './lib/store-inputs.mjs';
+import { readStoreInputs } from './lib/store-inputs.mjs';
 import {
   asCollectedOnSaturday,
   classifyStale,
