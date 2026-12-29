@@ -63,6 +63,19 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     '5bc687d4c96f79d8',
     '7650bbd6544792a7',
   ],
+  // The two extra talks (docs #465), from the handoff's scripts as plan L26 records them.
+  'where-saving-can-come-from': [
+    '6188e0deb5172d4b',
+    'db8a554c92227c03',
+    '913b69dd49383380',
+    'd7f054a4cecb5656',
+  ],
+  'saving-at-your-pace': [
+    'ccebcd5d46467d9c',
+    '1730aa56de31027b',
+    'd938ff85e92d2a7b',
+    '48c38af7cbfb1a28',
+  ],
 };
 
 describe('approved talk texts', () => {

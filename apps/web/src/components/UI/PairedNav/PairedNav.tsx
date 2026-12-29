@@ -19,7 +19,8 @@ export function PairedNav({
 }: {
   label: string;
   left: PairedNavLink;
-  right: PairedNavLink;
+  /** Left out when it would repeat the left link (an extra talk with no live partner, docs #465). */
+  right?: PairedNavLink;
 }) {
   const link = ({ href, label: text, title, onClick }: PairedNavLink, side: 'left' | 'right') => (
     <LocaleLink
@@ -38,7 +39,7 @@ export function PairedNav({
   return (
     <nav className={styles.nav} aria-label={label}>
       {link(left, 'left')}
-      {link(right, 'right')}
+      {right ? link(right, 'right') : null}
     </nav>
   );
 }

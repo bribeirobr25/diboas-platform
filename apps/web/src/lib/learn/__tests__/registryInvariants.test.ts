@@ -21,8 +21,19 @@ const namespaceSet = SUPPORTED_NAMESPACES as readonly string[];
 
 describe('lesson registry invariants', () => {
   it('should register the full 7-talk series with at least one live', () => {
-    expect(lessons).toHaveLength(7);
+    expect(lessons.filter((l) => l.kind === 'core')).toHaveLength(7);
     expect(getActiveLessons().length).toBeGreaterThan(0);
+  });
+
+  it('should keep the two extra talks off the spine, unnumbered, paired A then B, in their own group (docs #465)', () => {
+    const extras = lessons.filter((l) => l.kind === 'extra');
+    expect(extras.map((l) => l.id)).toEqual(['where-saving-can-come-from', 'saving-at-your-pace']);
+    for (const l of extras) expect([l.prev, l.next], l.id).toEqual([undefined, undefined]);
+    expect(LESSONS['where-saving-can-come-from'].pair).toEqual({ next: 'saving-at-your-pace' });
+    expect(LESSONS['saving-at-your-pace'].pair).toEqual({ prev: 'where-saving-can-come-from' });
+    // Only an extra talk is in the practice group, and only a core talk has a place on the spine.
+    for (const l of lessons) expect(l.kind === 'extra', l.id).toBe(l.group === 'practice');
+    for (const l of lessons.filter((x) => x.kind === 'core')) expect(l.pair, l.id).toBeUndefined();
   });
 
   it('should have unique slugs that resolve via getLessonBySlug', () => {
@@ -74,8 +85,9 @@ describe('lesson registry invariants', () => {
         );
       }
     }
-    // Exactly one head (no prev) and one tail (no next).
-    expect(lessons.filter((l) => !l.prev)).toHaveLength(1);
-    expect(lessons.filter((l) => !l.next)).toHaveLength(1);
+    // Exactly one head (no prev) and one tail (no next) among the seven numbered talks.
+    const core = lessons.filter((l) => l.kind === 'core');
+    expect(core.filter((l) => !l.prev)).toHaveLength(1);
+    expect(core.filter((l) => !l.next)).toHaveLength(1);
   });
 });

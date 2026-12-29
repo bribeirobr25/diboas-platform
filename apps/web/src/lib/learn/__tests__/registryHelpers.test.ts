@@ -14,7 +14,14 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
-import { LESSONS, getSeriesLessons, getNextLiveLesson, getPrevLiveLesson } from '../registry';
+import {
+  LESSONS,
+  getExtraLessons,
+  getNextLiveLesson,
+  getPairedLiveLesson,
+  getPrevLiveLesson,
+  getSeriesLessons,
+} from '../registry';
 import type { LessonId, LessonMetadata } from '../types';
 
 function makeLesson(id: LessonId, overrides: Partial<LessonMetadata> = {}): LessonMetadata {
@@ -24,6 +31,7 @@ function makeLesson(id: LessonId, overrides: Partial<LessonMetadata> = {}): Less
     namespace: `learn-${id}`,
     status: 'announced',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'growth',
     sources: ['s1'],
     readTimeMinutes: 5,
@@ -189,3 +197,34 @@ describe('quiz drift guards (registry <-> en quiz keys, RV-4)', () => {
     }
   });
 });
+
+describe('the extra talks (docs #465)', () => {
+  it('should never walk an extra talk on the spine, even one without prev or next', () => {
+    const fixture = {
+      'compound-interest': makeLesson('compound-interest', { status: 'live', next: 'money-objective' }),
+      'money-objective': makeLesson('money-objective', { status: 'live', prev: 'compound-interest' }),
+      'where-saving-can-come-from': makeLesson('where-saving-can-come-from', {
+        status: 'live',
+        kind: 'extra',
+        group: 'practice',
+        pair: { next: 'saving-at-your-pace' },
+      }),
+    };
+    expect(getSeriesLessons(fixture).map((l) => l.id)).toEqual(['compound-interest', 'money-objective']);
+    expect(getExtraLessons(fixture).map((l) => l.id)).toEqual(['where-saving-can-come-from']);
+  });
+
+  it('should pair A and B only with a live partner', () => {
+    const a = makeLesson('where-saving-can-come-from', { status: 'live', kind: 'extra', pair: { next: 'saving-at-your-pace' } });
+    const live = makeLesson('saving-at-your-pace', { status: 'live', kind: 'extra', pair: { prev: a.id } });
+    const announced = { ...live, status: 'announced' as const };
+    expect(getPairedLiveLesson(a, 'next', { [a.id]: a, [live.id]: live })?.id).toBe('saving-at-your-pace');
+    expect(getPairedLiveLesson(a, 'next', { [a.id]: a, [live.id]: announced })).toBeUndefined();
+    expect(getPairedLiveLesson(a, 'prev', { [a.id]: a, [live.id]: live })).toBeUndefined();
+    // The real registry: B follows A, and neither is in the series of seven.
+    expect(getPairedLiveLesson(LESSONS['where-saving-can-come-from'], 'next')?.id).toBe('saving-at-your-pace');
+    expect(getPairedLiveLesson(LESSONS['saving-at-your-pace'], 'prev')?.id).toBe('where-saving-can-come-from');
+    expect(getSeriesLessons().map((l) => l.id)).not.toContain('where-saving-can-come-from');
+  });
+});
+

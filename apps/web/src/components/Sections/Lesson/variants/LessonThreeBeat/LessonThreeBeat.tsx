@@ -7,6 +7,7 @@ import { analyticsService } from '@/lib/analytics';
 import {
   LESSON_EVENTS,
   getNextLiveLesson,
+  getPairedLiveLesson,
   getPrevLiveLesson,
   getSeriesLessons,
   readMessageArray,
@@ -106,9 +107,11 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
     });
   };
 
+  // An extra talk (docs #465) is unnumbered and pairs with its partner; a core talk walks the spine.
+  const extra = lesson.kind === 'extra';
   const talkNumber = getSeriesLessons().findIndex((talk) => talk.id === lessonId) + 1;
-  const nextTalk = getNextLiveLesson(lesson);
-  const prevTalk = getPrevLiveLesson(lesson);
+  const nextTalk = extra ? getPairedLiveLesson(lesson, 'next') : getNextLiveLesson(lesson);
+  const prevTalk = extra ? getPairedLiveLesson(lesson, 'prev') : getPrevLiveLesson(lesson);
 
   // B-4a: the lesson -> tool funnel edge.
   const { beat3Tool } = lesson.blocks;
@@ -187,12 +190,17 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
       <LessonHero
         title={t('lesson.h1')}
         back={<AllTalksLink onClick={() => handleAllTalksCta('top')} />}
-        badge={intl.formatMessage({ id: 'learn.arc.badge' }, { n: talkNumber })}
+        badge={
+          extra
+            ? intl.formatMessage({ id: 'learn.arc.extraBadge' })
+            : intl.formatMessage({ id: 'learn.arc.badge' }, { n: talkNumber })
+        }
         intro={intl.formatMessage({ id: `learn.arc.${lessonId}.line` })}
         readTime={t('lesson.readTime')}
         video={lesson.video}
         locale={locale}
         illustrationSrc={lesson.illustration}
+        illustrationFocusY={lesson.illustrationFocusY}
         illustrationAlt=""
         videoAriaLabel={t('lesson.h1')}
         youtubeVideoId={lesson.youtube?.[locale]}
@@ -326,7 +334,10 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                         title: intl.formatMessage({ id: `learn.arc.${nextTalk.id}.title` }),
                         onClick: handleNextTalkCta,
                       }
-                    : allTalks
+                    : // Never "All talks" twice: an extra talk with no live partner on either side shows it once.
+                      extra && !prevTalk
+                      ? undefined
+                      : allTalks
                 }
               />
             </div>

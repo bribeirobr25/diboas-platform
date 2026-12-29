@@ -43,7 +43,16 @@
     "putting-it-together": {
       "title": "Unimos las piezas",
       "line": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
-    }
+    },
+    "where-saving-can-come-from": {
+      "title": "¿De dónde podría salir ese dinero?",
+      "line": "Un pequeño cambio quizá deje algo de margen sin quitarte lo que disfrutas."
+    },
+    "saving-at-your-pace": {
+      "title": "¿Qué forma de ahorrar encaja en tu vida?",
+      "line": "Hay más de una forma de ahorrar. Elige la que te venga bien, o déjalo para más adelante."
+    },
+    "extraBadge": "Charla complementaria"
   },
   "quiz": {
     "title": "Repasemos juntos",
@@ -100,6 +109,10 @@
       "debt": {
         "title": "Entender las deudas y unir las piezas",
         "body": "El coste de los intereses y cómo se relacionan las ideas."
+      },
+      "practice": {
+        "title": "De la conversación a la práctica",
+        "body": "Lee lo que te apetezca, en el orden que prefieras."
       }
     },
     "reading": {

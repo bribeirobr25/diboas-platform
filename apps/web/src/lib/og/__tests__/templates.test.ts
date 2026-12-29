@@ -181,6 +181,19 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Unimos las piezas',
     'Alles zusammen',
   ],
+  // The extra talks (docs #465): their approved titles.
+  'learn-where-saving-can-come-from': [
+    'Where could this money come from?',
+    'De onde pode vir esse dinheiro?',
+    '¿De dónde podría salir ese dinero?',
+    'Woher könnte das Geld kommen?',
+  ],
+  'learn-saving-at-your-pace': [
+    'Which way of saving fits your life?',
+    'Qual jeito de guardar combina com a sua vida?',
+    '¿Qué forma de ahorrar encaja en tu vida?',
+    'Welche Art zu sparen passt zu deinem Leben?',
+  ],
   'learn-bitcoin-history': [
     'Bitcoin: The Human Story',
     'Bitcoin: a história humana',
@@ -278,7 +291,7 @@ describe('the pictures', () => {
 
   it('should exist for every talk', () => {
     const talks = getActiveLessons();
-    expect(talks).toHaveLength(7);
+    expect(talks).toHaveLength(9);
     for (const { slug } of talks) expect(isValidPageType(`learn-${slug}`), slug).toBe(true);
   });
 

@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "De onde pode vir o dinheiro para guardar?",
+    "description": "Compare pequenas escolhas do dia a dia sem abrir mão do que faz bem. Veja o que pode sobrar, sem obrigação de guardar."
+  },
+  "lesson": {
+    "h1": "De onde pode vir esse dinheiro?",
+    "readTime": "~5 min de leitura"
+  },
+  "beat1": {
+    "title": "O que cabe na sua vida?",
+    "body": [
+      "Tem coisa que vale muito para nós: um café com alguém querido, uma pizza com a família, um encontro com amigos. Não é preciso deixar de aproveitar a vida para pensar no dinheiro. E antes de tudo vêm comida, moradia, saúde e os pagamentos que não podem esperar.",
+      "Se não sobrar nada, tudo bem. Não é defeito seu. Mas se tiver vontade, que tal olhar para uma coisa só que poderia ser feita de outro jeito?"
+    ]
+  },
+  "beat2": {
+    "title": "A mesma alegria, outra conta",
+    "intro": [
+      "Imagine que uma pessoa gaste R$ 75 numa pizza entregue em casa. Numa noite em que seja possível cozinhar junto, os ingredientes e demais custos somam R$ 35. A diferença é **R$ 40 nessa ocasião**. Em quatro ocasiões iguais seriam R$ 160. Se houver cinco, seriam R$ 200. Conte as ocasiões do mês: nem todo mês tem o mesmo número de sextas-feiras.",
+      "É uma conta inventada. A pessoa pode preferir pedir a pizza, gastar mais nos ingredientes ou não ter tempo para cozinhar. Também pode olhar uma assinatura de R$ 40 por mês e uma alternativa de R$ 25 por mês: a diferença seria R$ 15, se os demais custos forem iguais e a opção atender ao que ela precisa.",
+      "O valor que talvez sobre é diferente do valor que foi realmente guardado. Se a troca custar mais, não há economia. Se uma diferença aconteceu uma vez, não conte como se acontecesse todo mês."
+    ]
+  },
+  "beat3": {
+    "title": "Vamos olhar uma possibilidade?",
+    "intro": [
+      "Escolha uma coisa que você gosta de fazer e pense numa alternativa, se quiser. Compare a mesma quantidade de ocasiões e inclua os custos da alternativa. O Dinheiro com Função ajuda a entender o que resta depois do essencial; ele não compara assinaturas nem movimenta dinheiro. Pode usar valores inventados."
+    ],
+    "toolTagline": "Uma diferença possível não é dinheiro já guardado.",
+    "afterTool": "Essa mudança ainda deixaria espaço para o que você gosta?",
+    "wrap": [
+      "Se não quiser mudar nada, pode deixar como está. Se sobrar um valor e fizer sentido guardar, a escolha é sua. No outro papo, vamos conhecer jeitos diferentes de guardar. O Modo Prática usa créditos fictícios, sem dinheiro de verdade."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Na pizza inventada, quanto poderia sobrar em uma ocasião?",
+      "options": ["R$ 75.", "R$ 40.", "R$ 35."],
+      "explanation": "75 − 35 = 40, contando o custo da alternativa."
+    },
+    "q2": {
+      "question": "Se trocar uma assinatura reduzir o custo, o dinheiro já está guardado?",
+      "options": [
+        "Sim, automaticamente.",
+        "Não; a diferença é uma possibilidade, e guardar é outra decisão.",
+        "Sim, sempre por doze meses."
+      ],
+      "explanation": "Comparar custos não guarda dinheiro nem garante que ele vai sobrar."
+    },
+    "reflection": "Tem algo de que você gosta e que poderia fazer de outro jeito? Pode pensar sem mudar nada nem escrever a resposta.",
+    "share": {
+      "line": "Um papo sobre pequenas escolhas, sem abrir mão do que importa."
+    }
+  }
+}

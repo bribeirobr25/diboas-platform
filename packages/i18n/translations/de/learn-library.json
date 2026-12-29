@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# Rechner} other {# Rechner}}"
   },
   "pageIntro": {
-    "conversations": "Sieben Gespräche zum Entdecken. Eine feste Reihenfolge ist nicht nötig.",
+    "conversations": "Neun Gespräche zum Entdecken: eine Reihe aus sieben und zwei weitere. Eine feste Reihenfolge ist nicht nötig.",
     "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu Beispiele mit ausgedachten Zahlen und ausgedachte Szenarien zum Dollar. Nichts davon ist eine Prognose."
   },
   "seo": {
     "conversations": {
-      "title": "Sieben Gespräche über Geld im Alltag",
+      "title": "Neun Gespräche über Geld im Alltag",
       "description": "Kurze, einfache Gespräche über Ziele, Zinsen, Sparen, Budget und Schulden. In beliebiger Reihenfolge, mit Beispielen und kostenlosen Lernrechnern."
     },
     "stories": {
@@ -84,7 +84,9 @@
       "ten-percent": "sparen Ersparnisse Budget Prozent Prozente",
       "seventy-percent": "Budget Haushalt Haushaltsbudget Haushaltsplan Monat monatlich Gehalt Lohn Lebenshaltungskosten sparen",
       "clearing-debt": "abbezahlen zurückzahlen tilgen Kredit Kredite Kreditkarte Kreditkarten Darlehen Zinssatz Hypothek Dispo",
-      "compound-interest": "Wachstum Zinseszins Zinssatz"
+      "compound-interest": "Wachstum Zinseszins Zinssatz",
+      "where-saving-can-come-from": "alltagsausgaben sparen abonnements freizeit pizza geld übrig",
+      "saving-at-your-pace": "spar-challenge sparziel gleiche beträge unterschiedliche beträge datum einstieg"
     },
     "tool": {
       "money-jobs": "Budget Haushalt Haushaltsplan Monat monatlich Gehalt Lohn sparen Unternehmen Firma",

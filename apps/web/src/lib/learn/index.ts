@@ -16,6 +16,8 @@ export {
   getSeriesLessons,
   getNextLiveLesson,
   getPrevLiveLesson,
+  getExtraLessons,
+  getPairedLiveLesson,
 } from './registry';
 export { LESSON_SOURCES, type LessonSourceId } from './sources';
 export { LESSON_EVENTS, type LessonEventName } from './constants';
