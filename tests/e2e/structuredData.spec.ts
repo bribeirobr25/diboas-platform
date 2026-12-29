@@ -71,8 +71,10 @@ for (const locale of LOCALES) {
     expect(answers.filter((a) => /\{[A-Za-z][^}]*\}/.test(a))).toEqual([]);
     expect(answers.some((a) => RATE_THEN_FLOOR.test(a))).toBe(true);
     // The visible answer too (audit finding): open the question and read what a visitor reads.
-    const faq = JSON.parse(fs.readFileSync(path.join(TRANSLATIONS, locale, 'faq.json'), 'utf8'));
-    await page.getByText(faq.items.catch.question, { exact: true }).first().click();
+    const catalogueFaq = JSON.parse(
+      fs.readFileSync(path.join(TRANSLATIONS, locale, 'faq.json'), 'utf8')
+    );
+    await page.getByText(catalogueFaq.items.catch.question, { exact: true }).first().click();
     await expect(page.locator('main')).toContainText(/0[.,]25/);
     expect(await page.locator('main').innerText()).toMatch(RATE_THEN_FLOOR);
   });
