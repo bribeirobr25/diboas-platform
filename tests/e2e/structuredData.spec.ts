@@ -44,3 +44,39 @@ for (const locale of LOCALES) {
     });
   }
 }
+
+/**
+ * P36 G6 + G8 (5.1077; FEES.md FE-1a, founder D6 of 2026-12-29), read from the production HTML:
+ * /help's FAQPage JSON-LD ships no raw `{slot}`, and the Help answer and Home's fee paragraph show
+ * the Sell floor beside the Sell rate, in every locale.
+ */
+const RATE_THEN_FLOOR = /0[.,]39\s?%[^.]{0,60}0[.,]25/;
+for (const locale of LOCALES) {
+  test(`should serve resolved fee slots with the floor beside the rate on /${locale}/help`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/help`);
+    const faq = await page.evaluate(() =>
+      [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .flatMap((s) => {
+          const parsed = JSON.parse(s.textContent ?? 'null');
+          return Array.isArray(parsed) ? parsed : [parsed];
+        })
+        .find((o) => o?.['@type'] === 'FAQPage')
+    );
+    expect(faq, 'a FAQPage object is served').toBeTruthy();
+    const answers: string[] = faq.mainEntity.map(
+      (q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text
+    );
+    expect(answers.filter((a) => /\{[A-Za-z][^}]*\}/.test(a))).toEqual([]);
+    expect(answers.some((a) => RATE_THEN_FLOOR.test(a))).toBe(true);
+  });
+
+  test(`should show the floor beside the rate in the fee paragraph on /${locale}`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    const text = await page.locator('main').innerText();
+    expect(text).toMatch(RATE_THEN_FLOOR);
+  });
+}

@@ -162,6 +162,26 @@ interface FAQStructuredDataEntry {
  * Fixes E10: the previous builder read `landing-help.topics.*.questions.*` — a
  * path that exists in no locale — so `mainEntity` always shipped empty.
  */
+/**
+ * Fill the plain `{name}` slots of a catalogue answer with the values the visible page uses, so
+ * the FAQPage JSON-LD states what the page states (5.1077: it shipped raw `{sellRate}`).
+ * Deliberately strict: only simple arguments are supported, and a slot with no value, or any
+ * other ICU syntax, throws, so a new slotted answer can never ship half-resolved.
+ */
+export function resolveAnswerSlots(
+  answer: string,
+  values: Readonly<Record<string, string | number | boolean | Date>> | undefined
+): string {
+  return answer.replace(/\{([^{}]*)\}/g, (whole, name: string) => {
+    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) {
+      throw new Error(`FAQ answer slot ${whole} is not a simple argument`);
+    }
+    const value = values?.[name];
+    if (value === undefined) throw new Error(`FAQ answer slot ${whole} has no value`);
+    return String(value);
+  });
+}
+
 export function buildFAQStructuredData(
   items: ReadonlyArray<{ question: string; answer: string }>
 ): { '@context': string; '@type': 'FAQPage'; mainEntity: FAQStructuredDataEntry[] } {

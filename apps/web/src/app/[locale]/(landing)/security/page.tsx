@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   const title = seo.title || 'Security';
   const description =
     seo.description ||
-    'How diBoaS protects your money. Your wallet, your keys. Non-custodial architecture. 24/7 monitoring.';
+    'How diBoaS is designed to protect your money: your wallet, your keys, a non-custodial architecture. diBoaS is pre-launch: no real-money features are live.';
 
   const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://diboas.com';
 

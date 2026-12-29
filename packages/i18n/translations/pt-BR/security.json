@@ -1,42 +1,42 @@
 {
   "seo": {
     "title": "Segurança",
-    "description": "Como o diBoaS protege seu dinheiro. Sua carteira, suas chaves. Arquitetura sem custódia. Monitoramento 24/7.",
+    "description": "Como o diBoaS foi projetado para proteger seu dinheiro: sua carteira, suas chaves, uma arquitetura sem custódia. O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar.",
     "ogTitle": "Segurança | diBoaS",
-    "ogDescription": "Sua carteira, suas chaves. Como o diBoaS protege seu dinheiro com arquitetura sem custódia e monitoramento 24/7."
+    "ogDescription": "Sua carteira, suas chaves. Como o diBoaS foi projetado para proteger seu dinheiro, com uma arquitetura sem custódia. Ainda não há funções com dinheiro de verdade no ar."
   },
   "hero": {
     "title": "Segurança",
-    "subtitle": "Como protegemos o seu dinheiro."
+    "subtitle": "Como o diBoaS foi projetado para proteger seu dinheiro. O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar."
   },
   "sections": {
     "wallet": {
       "ariaLabel": "Sua carteira, suas chaves",
       "title": "Sua Carteira, Suas Chaves",
       "paragraphs": [
-        "Cada usuário tem sua própria carteira com sua própria chave privada.",
-        "O diBoaS nunca vê, armazena ou tem acesso à sua chave. Se você precisar recuperar o acesso, a recuperação acontece por um parceiro independente, nunca pelo diBoaS.",
+        "No produto planejado com dinheiro de verdade, cada usuário teria sua própria carteira com sua própria chave privada.",
+        "O diBoaS nunca veria, armazenaria ou teria acesso à sua chave. Se você precisasse recuperar o acesso, a recuperação aconteceria por um parceiro independente, nunca pelo diBoaS.",
         "Se o diBoaS desaparecesse amanhã, seu dinheiro ainda seria seu."
       ]
     },
     "protection": {
-      "ariaLabel": "Como protegemos seus fundos",
-      "title": "Como Protegemos Seus Fundos",
+      "ariaLabel": "Como seus fundos seriam protegidos",
+      "title": "Como Seus Fundos Seriam Protegidos",
       "paragraphs": [
-        "Nem o diBoaS pode acessar seus fundos.",
-        "Somente você pode autorizar transações.",
-        "A assinatura de transações sempre requer sua aprovação.",
-        "Monitoramos todas as posições 24 horas por dia, 7 dias por semana."
+        "Nem o diBoaS poderia acessar seus fundos.",
+        "Somente você poderia autorizar transações.",
+        "Assinar uma transação sempre exigiria sua aprovação.",
+        "Hoje não existem posições reais: o Practice usa créditos de prática, não dinheiro de verdade."
       ]
     },
     "technology": {
       "ariaLabel": "A tecnologia por trás do diBoaS",
       "title": "A Tecnologia",
       "paragraphs": [
-        "Construído sobre infraestrutura financeira descentralizada e de código aberto.",
-        "Cada transação é verificável, cada sistema é auditável.",
-        "Usamos apenas protocolos auditados e estabelecidos. Cada um está listado na nossa página de protocolos com seu histórico.",
-        "Cada estratégia é construída sobre protocolos com histórico público on-chain, e as posições são monitoradas 24/7."
+        "Projetado para funcionar sobre infraestrutura financeira descentralizada e de código aberto.",
+        "Numa rede pública, qualquer pessoa pode conferir uma transação.",
+        "Nossa página de Protocolos lista os protocolos que pesquisamos, com as auditorias e o histórico de cada um. Estar na lista não significa que o diBoaS os use.",
+        "Hoje nada é aplicado em nenhum protocolo."
       ]
     },
     "whatWeDontDo": {
@@ -56,9 +56,7 @@
         "Todas as taxas divulgadas antecipadamente.",
         "Todos os riscos declarados de forma clara.",
         "Sem mecanismos ocultos."
-      ],
-      "cta": "Veja todos os protocolos que usamos",
-      "ctaHref": "/protocols"
+      ]
     }
   }
 }

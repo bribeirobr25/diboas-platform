@@ -1,42 +1,42 @@
 {
   "seo": {
     "title": "Sicherheit",
-    "description": "So schützt diBoaS dein Geld. Deine Wallet, deine Schlüssel. Nicht-verwahrende Architektur. Rund-um-die-Uhr-Überwachung.",
+    "description": "Wie diBoaS konzipiert ist, um dein Geld zu schützen: deine Wallet, deine Schlüssel, eine nicht-verwahrende Architektur. diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld.",
     "ogTitle": "Sicherheit | diBoaS",
-    "ogDescription": "Deine Wallet, deine Schlüssel. Wie diBoaS dein Geld mit nicht-verwahrender Architektur und 24/7-Überwachung schützt."
+    "ogDescription": "Deine Wallet, deine Schlüssel. Wie diBoaS konzipiert ist, um dein Geld mit einer nicht-verwahrenden Architektur zu schützen. Funktionen mit echtem Geld gibt es noch nicht."
   },
   "hero": {
     "title": "Sicherheit",
-    "subtitle": "So schützen wir dein Geld."
+    "subtitle": "Wie diBoaS konzipiert ist, um dein Geld zu schützen. diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld."
   },
   "sections": {
     "wallet": {
       "ariaLabel": "Deine Wallet, deine Schlüssel",
       "title": "Deine Wallet, deine Schlüssel",
       "paragraphs": [
-        "Jeder Nutzer bekommt seine eigene Wallet mit seinem eigenen privaten Schlüssel.",
-        "diBoaS sieht, speichert oder hat niemals Zugang zu deinem Schlüssel. Falls du deinen Zugang wiederherstellen musst, läuft das über einen unabhängigen Partner, niemals über diBoaS.",
+        "Im geplanten Produkt mit echtem Geld bekäme jeder Nutzer seine eigene Wallet mit seinem eigenen privaten Schlüssel.",
+        "diBoaS würde deinen Schlüssel niemals sehen, speichern oder Zugang zu ihm haben. Falls du deinen Zugang wiederherstellen müsstest, liefe das über einen unabhängigen Partner, niemals über diBoaS.",
         "Sollte diBoaS morgen verschwinden, wäre dein Geld immer noch deins."
       ]
     },
     "protection": {
-      "ariaLabel": "Wie wir dein Geld schützen",
-      "title": "Wie wir dein Geld schützen",
+      "ariaLabel": "Wie dein Geld geschützt wäre",
+      "title": "Wie dein Geld geschützt wäre",
       "paragraphs": [
-        "Nicht einmal diBoaS kann auf dein Geld zugreifen.",
-        "Nur du kannst Transaktionen autorisieren.",
-        "Jede Transaktionssignierung erfordert deine Zustimmung.",
-        "Wir überwachen alle Positionen rund um die Uhr."
+        "Nicht einmal diBoaS könnte auf dein Geld zugreifen.",
+        "Nur du könntest Transaktionen autorisieren.",
+        "Jede Transaktionssignierung würde deine Zustimmung erfordern.",
+        "Heute gibt es keine echten Positionen: Practice nutzt Übungscredits, kein echtes Geld."
       ]
     },
     "technology": {
       "ariaLabel": "Die Technologie hinter diBoaS",
       "title": "Die Technologie",
       "paragraphs": [
-        "Aufgebaut auf quelloffener und dezentraler Finanzinfrastruktur.",
-        "Jede Transaktion ist nachprüfbar, jedes System ist überprüfbar.",
-        "Wir nutzen nur geprüfte, etablierte Protokolle. Jedes ist auf unserer Protokoll-Seite mit seiner Historie aufgeführt.",
-        "Jede Strategie basiert auf Protokollen mit öffentlicher On-Chain-Historie, und Positionen werden rund um die Uhr überwacht."
+        "Konzipiert für quelloffene, dezentrale Finanzinfrastruktur.",
+        "In einem öffentlichen Netzwerk kann jeder eine Transaktion prüfen.",
+        "Unsere Protokoll-Seite zeigt die Protokolle, die wir recherchiert haben, mit ihren Audits und ihrer Erfolgsbilanz. Eine Listung heißt nicht, dass diBoaS sie nutzt.",
+        "Heute ist in keinem Protokoll etwas angelegt."
       ]
     },
     "whatWeDontDo": {
@@ -56,9 +56,7 @@
         "Alle Gebühren im Voraus offengelegt.",
         "Alle Risiken klar benannt.",
         "Keine versteckten Mechanismen."
-      ],
-      "cta": "Alle Protokolle ansehen",
-      "ctaHref": "/protocols"
+      ]
     }
   }
 }

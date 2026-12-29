@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "Wo ist der Haken?",
-    "feeParagraph": "Eine Strategie zu starten ist kostenlos.\n\nWenn du eine Strategie schließt, berechnet diBoaS {sellRate} des verkauften Betrags. Verkaufst du 100 €, verdient diBoaS {exampleFee}.\n\nKein versteckter Aufschlag auf den Wechselkurs. Keine monatliche Kontogebühr. Die Kosten erscheinen, bevor du entscheidest."
+    "feeParagraph": "Die heute geplanten Gebühren, die sich bis zum Start noch ändern können: Eine Strategie zu starten ist kostenlos.\n\nWenn du eine Strategie schließt, würde diBoaS {sellRate} des verkauften Betrags berechnen, mindestens {sellMin}. Verkaufst du 100 €, verdiente diBoaS {exampleFee}.\n\nKein versteckter Aufschlag auf den Wechselkurs. Keine monatliche Kontogebühr. Die Kosten würden erscheinen, bevor du entscheidest. Heute wird nichts berechnet: diBoaS ist vor dem Start."
   },
   "waitlist": {
     "header": "Werde Teil davon.",
@@ -237,8 +237,7 @@
     "finalCta": {
       "header": "Beginne mit dem, was du schützen willst.",
       "body": "Eine Rücklage. Ein größeres Vorhaben. Ein Plan, der noch in deinem Kopf liegt.\n\nTritt der Warteliste bei und gehöre zu den Ersten, die diBoaS testen, wenn es startet.",
-      "cta": "Auf die Warteliste",
-      "reassurance": "Keine Monatsgebühr. Du behältst die Kontrolle. Jederzeit abheben."
+      "cta": "Auf die Warteliste"
     },
     "tension": {
       "header": "Wofür ist dieses Geld da?",

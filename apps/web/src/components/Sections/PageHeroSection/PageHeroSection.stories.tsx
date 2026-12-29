@@ -41,7 +41,7 @@ export const Centered: Story = {
   args: {
     headline: 'Security at diBoaS',
     subheadline: 'Your money is protected by institutional-grade security.',
-    subheadline2: 'Multi-sig wallets. Over-collateralized protocols. 24/7 monitoring.',
+    subheadline2: 'Your wallet. Your keys. An example subheadline.',
     align: 'center',
   },
 };

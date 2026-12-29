@@ -9,7 +9,9 @@ import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import { HELP_HERO_CONFIG, HELP_TOPIC_IDS, HELP_TOPIC_CONFIGS } from '@/config/landing-help';
-import { FAQ_TOPICS, buildFAQStructuredData } from '@/config/faqRegistry';
+import { FAQ_TOPICS, buildFAQStructuredData, resolveAnswerSlots } from '@/config/faqRegistry';
+import { marketDataService } from '@/lib/market-data';
+import { buildAllFeeValues } from '@/lib/market-data/feeComparisonValues';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
@@ -103,12 +105,17 @@ export default async function HelpPage({ params }: LocalePageProps) {
   // like `faq.items.isBank.question`), so `mainEntity` always shipped empty. We
   // now read those flattened keys directly for every id in FAQ_TOPICS (topic
   // order), across all 4 locales — resolved strings, not translation keys.
+  // Fee slots resolved with the values FAQAccordion shows on the page (5.1077).
+  const feeValues = buildAllFeeValues(marketDataService.getSync().platformFees, locale);
   const faqMainEntity = Object.values(FAQ_TOPICS)
     .flat()
-    .map((id) => ({
-      question: pageMessages[`faq.items.${id}.question`],
-      answer: pageMessages[`faq.items.${id}.answer`],
-    }))
+    .map((id) => {
+      const answer = pageMessages[`faq.items.${id}.answer`];
+      return {
+        question: pageMessages[`faq.items.${id}.question`],
+        answer: answer && resolveAnswerSlots(answer, feeValues.get(`faq.items.${id}.answer`)),
+      };
+    })
     .filter((q): q is { question: string; answer: string } => !!q.question && !!q.answer);
 
   const faqStructuredData = buildFAQStructuredData(faqMainEntity);

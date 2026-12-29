@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "¿Cuál es la trampa?",
-    "feeParagraph": "Empezar una estrategia es gratis.\n\nCuando cierras una estrategia, diBoaS cobra el {sellRate} del importe vendido. Si vendes 100 €, diBoaS cobra {exampleFee}.\n\nSin recargo oculto en el tipo de cambio. Sin cuota mensual. El coste aparece antes de decidir."
+    "feeParagraph": "Las comisiones previstas hoy, que pueden cambiar antes del lanzamiento: empezar una estrategia es gratis.\n\nCuando cerraras una estrategia, diBoaS cobraría el {sellRate} del importe vendido, con un mínimo de {sellMin}. Si vendieras 100 €, diBoaS cobraría {exampleFee}.\n\nSin recargo oculto en el tipo de cambio. Sin cuota mensual. El coste aparecería antes de decidir. Hoy no se cobra nada: diBoaS está en pre-lanzamiento."
   },
   "waitlist": {
     "header": "Únete.",
@@ -237,8 +237,7 @@
     "finalCta": {
       "header": "Empieza por lo que quieres proteger.",
       "body": "Un colchón. Una compra importante. Una protección. Un plan que todavía vive en tu cabeza.\n\nÚnete a la lista de espera y sé de los primeros en probar diBoaS cuando esté disponible.",
-      "cta": "Unirme a la lista",
-      "reassurance": "Sin cuota mensual. Tú mantienes el control. Retira cuando quieras."
+      "cta": "Unirme a la lista"
     },
     "tension": {
       "header": "¿Para qué es este dinero?",

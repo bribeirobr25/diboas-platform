@@ -41,7 +41,7 @@ const DEFAULT_CONFIG: ExpandableSectionConfig = {
     toggleLabel: 'How does diBoaS keep my money safe?',
     paragraphs: [
       'Your assets are held in audited, over-collateralized DeFi protocols. Every dollar deposited is backed by more than a dollar in collateral.',
-      'We use institutional-grade security: multi-sig wallets, hardware security modules, and 24/7 monitoring.',
+      'An example answer that expands: the planned design would use your own wallet and your own keys.',
     ],
     linkText: 'Learn more about our security',
     linkHref: '/en/security',
@@ -97,7 +97,7 @@ export const WithChildren: Story = {
         <ul>
           <li>Multi-sig wallet security</li>
           <li>Over-collateralized lending</li>
-          <li>24/7 monitoring</li>
+          <li>Your own keys</li>
         </ul>
       </div>
     ),

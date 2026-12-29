@@ -112,7 +112,8 @@ const CURRENCY = new RegExp(
     '\\bpesos\\b',
     '\\bdel peso\\b',
     '\\breais\\b',
-    '\\b(?:o|do|no|ao) real\\b',
+    // P36 G5 (2026-12-29): the English "real-money" / "no real money" is not the Brazilian real.
+    '\\b(?:o|do|no|ao) real\\b(?![- ]money)',
     'r\\$',
     '€',
     '\\$',
@@ -206,8 +207,9 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     sha: '7a73d8835420cbd1',
   },
   'pt-BR:faq:items.vsBankSavings.answer': {
+    // Re-read 2026-12-29 for P36 (text approved: DR-2026-12-29-webapp-p35-p36-founder-answers).
     why: "a fact about the bank: the savings account's FGC deposit guarantee",
-    sha: '1fb8a8cab49d6df9',
+    sha: '1d0c6d37b5155f4f',
   },
   'en:protocols:cards.ethena.description': {
     why: 'technical: hedged positions (how USDe is built)',
@@ -341,8 +343,19 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'Deine Kaufkraft wird erhalten bleiben.',
       'dass die Ersparnisse eines Haushalts trotz Inflation erhalten bleiben',
       'O bitcoin mantém intacto o seu poder de compra.',
+      // P36 G5: the narrowed real pattern still reads the Brazilian real.
+      'Seu dinheiro protegido no real.',
+      'O diBoaS protege o real.',
+      'A proteção do real, garantida.',
     ])
       expect(protectsACurrency(claim), claim).toBe(true);
+    // P36 G5: the English pre-launch frame next to "protect" is not a claim about the real.
+    for (const frame of [
+      'How diBoaS is designed to protect your money. diBoaS is pre-launch: no real-money features are live.',
+      'How diBoaS is designed to protect your money, with a non-custodial architecture. No real-money features are live yet.',
+      'Protecting your money matters, and there is no real money in Practice.',
+    ])
+      expect(protectsACurrency(frame), frame).toBe(false);
     // An abbreviation's dot inside a LONG text (over the short-text length) must not split a claim.
     const padding =
       ' The rest of this answer talks about something else entirely, at length, so that the text is' +

@@ -33,7 +33,7 @@
     },
     "pixFaq": {
       "question": "Posso usar PIX no diBoaS?",
-      "answer": "Sim, pra entrar e sair. No Brasil você deposita e saca pelo Pix, rápido e do seu jeito. E em qualquer mercado dá pra usar cartão de crédito ou débito e transferência bancária. O que o diBoaS não faz é substituir o Pix no dia a dia: pra mandar reais entre pessoas, o Pix já é ótimo e a gente não compete com isso. Aqui, o seu dinheiro fica guardado em dólar, e essas são as portas de entrada e de saída."
+      "answer": "Ainda não: o diBoaS está em pré-lançamento, e nenhuma função com dinheiro de verdade está no ar. No produto planejado com dinheiro de verdade, no Brasil o Pix seria uma das formas de depositar e sacar, e em qualquer mercado daria pra usar cartão de crédito ou débito e transferência bancária. O diBoaS não substituiria o Pix no dia a dia: pra mandar reais entre pessoas, o Pix já é ótimo e a gente não compete com isso. No app, o seu dinheiro ficaria guardado em dólar, e essas seriam as portas de entrada e de saída."
     },
     "whySaveDollar": {
       "question": "Por que poupar em dólar e não na Poupança?",
@@ -65,15 +65,15 @@
     },
     "whatIsBalance": {
       "question": "O que é meu saldo, afinal?",
-      "answer": "Seu dinheiro disponível fica em dólares digitais, mostrado em reais dentro do diBoaS. Dinheiro disponível e investido aparecem separados, pra você sempre saber o que tá pronto e o que tá trabalhando."
+      "answer": "No produto planejado com dinheiro de verdade, o dinheiro disponível ficaria em dólares digitais, mostrado em reais dentro do diBoaS, com dinheiro disponível e investido aparecendo separados. O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar. O Practice mostra um saldo de créditos de prática."
     },
     "liquidity": {
       "question": "Posso acessar meu dinheiro a qualquer momento?",
-      "answer": "Sim. Sem bloqueios. Você define o mínimo: \"sempre manter R$2.500 líquidos.\" Só colocamos pra trabalhar o que está acima disso.\n\nPrecisa de dinheiro? Um toque. Processamos na hora. Tempos de transferência bancária podem variar. Sem multas."
+      "answer": "O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar, então hoje nenhum dinheiro passa pelo diBoaS.\n\nNo produto planejado com dinheiro de verdade, o diBoaS não acrescentaria nenhum bloqueio próprio; algumas opções têm prazos de espera próprios. Você definiria um mínimo para manter disponível, como \"sempre manter R$2.500 líquidos\", e só o que estivesse acima disso iria para as opções que você escolhesse. Quando você tirasse dinheiro, o prazo dependeria da opção, da rede e do banco ou provedor de saída. O diBoaS mostraria o caminho, o custo e o prazo esperado antes de você confirmar."
     },
     "whyCantTouch": {
       "question": "Por que a diBoaS não pode tocar no meu dinheiro?",
-      "answer": "Esse é exatamente o ponto da nossa arquitetura.\n\nFinanças tradicionais: você deposita dinheiro, vira dinheiro do banco, e eles te devem um saldo.\n\ndiBoaS: seu dinheiro fica na sua própria carteira. Fornecemos o software que te ajuda a colocar ele em sistemas que geram retorno. Mas nunca temos acesso pra movimentá-lo.\n\nSe a diBoaS falir, seu dinheiro continua sendo seu. Ninguém na diBoaS pode movimentar seus fundos. Cada transação precisa da sua aprovação.\n\nMais controle pra você. Menos risco nosso."
+      "answer": "Esse é exatamente o ponto de como o produto planejado com dinheiro de verdade é construído. O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar.\n\nFinanças tradicionais: você deposita dinheiro, vira dinheiro do banco, e eles te devem um saldo.\n\ndiBoaS: seu dinheiro ficaria na sua própria carteira. O diBoaS forneceria o software que mostra as opções, os custos e os riscos; você decidiria o que acontece com seu dinheiro, e o diBoaS nunca teria acesso pra movimentá-lo.\n\nSe o diBoaS falisse, seu dinheiro continuaria sendo seu. Ninguém no diBoaS poderia movimentar seus fundos. Cada transação precisaria da sua aprovação.\n\nMais controle pra você. Menos risco nosso."
     },
     "risk": {
       "question": "Qual é o risco real?",
@@ -85,15 +85,15 @@
     },
     "howPossible": {
       "question": "Como o diBoaS mantém custos baixos?",
-      "answer": "O diBoaS é software, não uma rede de agências.\n\nA gente não cobra mensalidade e não pega uma fatia escondida do que o seu dinheiro rende. O diBoaS ganha com taxas claras de movimentação, exibidas antes de você confirmar.\n\nTaxas de terceiros, provedores, rede, Pix, câmbio ou bancos ainda podem se aplicar."
+      "answer": "O diBoaS é software, não uma rede de agências.\n\nO diBoaS está em pré-lançamento, e hoje nada é cobrado. Como planejado hoje, não haveria mensalidade nem fatia escondida do que o seu dinheiro rende; o diBoaS ganharia com taxas claras de movimentação, exibidas antes de você confirmar. Esses planos podem mudar antes do lançamento.\n\nTaxas de terceiros, provedores, rede, Pix, câmbio ou bancos ainda podem se aplicar."
     },
     "catch": {
       "question": "Qual é a pegadinha?",
-      "answer": "Cobramos taxas quando o dinheiro se move, exibidas antes de você confirmar. Receber dólar digital de outro usuário diBoaS é R$0; um pagamento via cartão roda como uma entrada (on-ramp). Iniciar uma estratégia é grátis para começar. {sellRate} quando você vende ou fecha uma posição. {cashOutRate} quando você saca.\n\nSe outro usuário diBoaS te paga R$50.000 em dólar digital, ficamos com R$0. Se você inicia uma estratégia com R$50.000, ficamos com R$0 para começar. Se você vende R$50.000, ficamos com {sellExampleFee}. Se você não ganha nada e não move nada, a gente não ganha nada.\n\nTaxas de terceiros, provedores, rede, bancos ou câmbio também podem se aplicar."
+      "answer": "O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar, e hoje nada é cobrado. As taxas planejadas hoje, que podem mudar antes do lançamento:\n\nAs taxas valeriam quando o dinheiro se move, exibidas antes de você confirmar. Receber dólar digital de outro usuário diBoaS é R$0; um pagamento via cartão roda como uma entrada (on-ramp). Iniciar uma estratégia é grátis para começar. {sellRate} (mínimo de {sellMin}) quando você vende ou fecha uma posição. {cashOutRate} quando você saca.\n\nSe outro usuário diBoaS te paga R$50.000 em dólar digital, ficamos com R$0. Se você inicia uma estratégia com R$50.000, ficamos com R$0 para começar. Se você vende R$50.000, ficamos com {sellExampleFee}. Se você não ganha nada e não move nada, a gente não ganha nada.\n\nTaxas de terceiros, provedores, rede, bancos ou câmbio também podem se aplicar."
     },
     "justTransfers": {
       "question": "Posso usar o diBoaS só pra transferências internacionais?",
-      "answer": "Sim. Com certeza. Você pode usar o diBoaS só pra mandar e receber dinheiro em dólar. De graça, instantâneo, mundial. As funções de investimento e crescimento tão aí quando e se você quiser. Sem pressão."
+      "answer": "Esse é o plano, ainda não está no ar: a ideia é que você possa usar o diBoaS só pra mandar e receber dinheiro em dólar, sem nenhuma função de investimento. Enviar para outro usuário do diBoaS está planejado hoje sem taxa do diBoaS; o custo da rede seria repassado a preço de custo, sem margem, e o prazo dependeria da rede. Sem pressão.\n\nHoje o diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar."
     },
     "audited": {
       "question": "O diBoaS já foi auditado?",
@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "Posso trocar de estratégia?",
-      "answer": "Sim, a qualquer momento. Sem multas. Sem perguntas.\n\nAlgo pra ter em mente: se você trocar durante uma queda do mercado, pode travar uma perda temporária. Trocar costuma fazer sentido quando seus objetivos mudam, menos quando o mercado se move. Você decide a hora."
+      "answer": "Ainda não: o diBoaS está em pré-lançamento, e nenhuma estratégia com dinheiro de verdade está disponível. No Practice você pode testar planos com créditos de prática.\n\nNo produto planejado com dinheiro de verdade, você poderia trocar a qualquer momento. Sair de uma estratégia teria a taxa de saída planejada, exibida antes de você confirmar, e nenhuma outra multa. Algo pra ter em mente: trocar durante uma queda do mercado pode travar uma perda temporária. Trocar costuma fazer sentido quando seus objetivos mudam, menos quando o mercado se move. Você decide a hora."
     },
     "multipleStrategies": {
       "question": "Posso ter mais de uma meta ao mesmo tempo?",
@@ -109,7 +109,7 @@
     },
     "rebalancing": {
       "question": "Como funciona o rebalanceamento?",
-      "answer": "Quando os movimentos do mercado empurram sua alocação pra fora do alvo (mais de 10% de desvio), nós avisamos você. Por exemplo, se seu alvo é 60% estável e 40% crescimento, e os movimentos do mercado empurrarem pra perto de 55/45 ou mais longe, a gente avisa.\n\nVocê vai ver exatamente o que mudou e por quê. Aí você decide: aprova o rebalanceamento ou deixa como está.\n\nNós nunca movemos seu dinheiro sem sua aprovação."
+      "answer": "O rebalanceamento faz parte do produto planejado com dinheiro de verdade; nada disso está no ar ainda.\n\nA ideia: quando os movimentos do mercado empurrassem sua alocação pra fora do alvo (mais de 10% de desvio), o diBoaS mostraria o que mudou e por quê. Por exemplo, se seu alvo fosse 60% estável e 40% crescimento, e o mercado empurrasse pra perto de 55/45 ou mais longe, você receberia um aviso.\n\nAí você decidiria: aprovar o rebalanceamento ou deixar como está. O diBoaS nunca moveria seu dinheiro sem sua aprovação."
     },
     "returnsGuaranteed": {
       "question": "Os retornos são garantidos?",
@@ -121,15 +121,15 @@
     },
     "vsBankSavings": {
       "question": "Qual a diferença pra uma poupança?",
-      "answer": "A caderneta de poupança é protegida pelo FGC (até R$250.000 por instituição). Seu dinheiro rende uma taxa fixa. O banco controla tudo.\n\nAs estratégias do diBoaS usam sistemas automatizados de empréstimo e staking. Os retornos são variáveis. Seu dinheiro não é segurado. Você controla através da sua própria carteira.\n\nA troca: retornos potencialmente maiores, mas você aceita o risco que vem com um tipo diferente de sistema."
+      "answer": "A caderneta de poupança é protegida pelo FGC (até R$250.000 por instituição). Seu dinheiro rende uma taxa fixa. O banco controla tudo.\n\nO diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar. O produto planejado com dinheiro de verdade funcionaria de outro jeito: as opções usariam sistemas automatizados de empréstimo e staking, os retornos variariam, seu dinheiro não seria segurado e você controlaria tudo pela sua própria carteira.\n\nA troca: os retornos poderiam ser maiores ou menores que os do banco, e você assumiria o risco de um tipo diferente de sistema."
     },
     "smbOrStartup": {
       "question": "E pra pequenas empresas ou startups?",
       "answer": "As duas. Uma pequena empresa que aceita pagamentos no cartão quer custos mais claros antes de mover dinheiro. Uma startup com runway parado quer regras para o que fica pronto e o que pode se mover.\n\nAs ferramentas são as mesmas. Só as perguntas sobre o caixa que mudam."
     },
     "payments": {
-      "question": "Como funcionam os pagamentos instantâneos?",
-      "answer": "Transferências tradicionais passam por bancos correspondentes. Seu banco, o banco deles, talvez outro banco, e aí o banco do destinatário. Cada etapa leva tempo e cobra taxas.\n\nCom o diBoaS, os pagamentos em dólar digital vão de forma mais direta, da sua carteira para a deles, onde houver suporte.\n\nA disponibilidade pode depender de configuração de carteira, redes suportadas, provedores de entrada e saída, contraparte, regulação local, suporte do provedor e análise de compliance. Antes do dinheiro se mover, o diBoaS mostra o caminho disponível e os custos esperados quando houver essa informação."
+      "question": "Como funcionariam os pagamentos?",
+      "answer": "Transferências tradicionais passam por bancos correspondentes. Seu banco, o banco deles, talvez outro banco, e aí o banco do destinatário. Cada etapa leva tempo e cobra taxas.\n\nO diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar. No produto planejado com dinheiro de verdade, os pagamentos em dólar digital iriam de forma mais direta, da sua carteira para a deles, onde houver suporte.\n\nA disponibilidade dependeria de configuração de carteira, redes suportadas, provedores de entrada e saída, contraparte, regulação local, suporte do provedor e análise de compliance. Antes do dinheiro se mover, o diBoaS mostraria o caminho disponível e os custos esperados quando houver essa informação."
     },
     "compliance": {
       "question": "E quanto à contabilidade e aos impostos?",
@@ -137,11 +137,11 @@
     },
     "sendMoney": {
       "question": "Posso mandar dinheiro pra qualquer pessoa?",
-      "answer": "Hoje, você pode enviar dólar digital para outros usuários do diBoaS onde houver suporte. Pagar uma conta externa roda como uma saída (off-ramp), com custos exibidos antes de mover dinheiro. Conforme a rede cresce, aumenta quem você consegue alcançar."
+      "answer": "Ainda não: o diBoaS está em pré-lançamento, e nenhuma função com dinheiro de verdade está no ar. No produto planejado com dinheiro de verdade, você poderia enviar dólar digital para outros usuários do diBoaS onde houver suporte, e pagar uma conta externa rodaria como uma saída (off-ramp), com custos exibidos antes de mover dinheiro."
     },
     "whereMoneyGoes": {
       "question": "Pra onde vai meu dinheiro exatamente?",
-      "answer": "Quando você escolhe uma estratégia, os fundos podem passar por protocolos estabelecidos em dólar digital, redes, provedores de entrada e saída e terceiros.\n\nNossa página de Protocolos lista os protocolos que pesquisamos, com o histórico de cada um e nossos critérios de seleção. Estar na lista não significa que o diBoaS os use. Sem necessidade de cadastro.\n\nEsses sistemas podem falhar, perder valor ou ficar indisponíveis, por isso o diBoaS mostra o caminho, o custo, a liquidez e o risco antes de mover dinheiro."
+      "answer": "O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar, então hoje nenhum dinheiro passa pelo diBoaS. No produto planejado com dinheiro de verdade, quando você escolhesse uma opção, os fundos poderiam passar por protocolos estabelecidos em dólar digital, redes, provedores de entrada e saída e terceiros.\n\nNossa página de Protocolos lista os protocolos que pesquisamos, com o histórico de cada um e nossos critérios de seleção. Estar na lista não significa que o diBoaS os use. Sem necessidade de cadastro.\n\nEsses sistemas podem falhar, perder valor ou ficar indisponíveis, por isso o diBoaS mostraria o caminho, o custo, a liquidez e o risco antes de mover dinheiro."
     },
     "protocolsListLimit": {
       "question": "Por que vocês não listam todos os protocolos DeFi?",

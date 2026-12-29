@@ -133,9 +133,9 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['protocol transparency', 'protocols researched', 'protocol audits'],
   },
   security: {
-    title: 'Security - How We Protect Your Assets',
+    title: 'Security - How diBoaS Is Designed to Protect Your Money',
     description:
-      'Your money stays in your wallet, not ours. Non-custodial architecture, advanced key security, and 24/7 monitoring.',
+      'How diBoaS is designed to protect your money: your wallet, your keys, a non-custodial architecture. diBoaS is pre-launch: no real-money features are live.',
     keywords: ['non-custodial security', 'your keys your money', 'wallet protection'],
   },
   share: {

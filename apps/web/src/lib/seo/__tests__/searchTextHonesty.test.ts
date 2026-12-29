@@ -16,6 +16,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { claimHits } from '../../i18n/__tests__/prelaunchFamilies';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const ROOT = join(__dirname, '../../../../../..');
@@ -113,6 +114,17 @@ describe('5.775 — search and share texts say only what the site backs up', () 
     // P34 (5.1136): the retired strategies and their removed page are not offered to crawlers.
     expect(llms).not.toMatch(RETIRED_STRATEGY_NAME);
     expect(llms).not.toMatch(/\/strategies\b/);
+  });
+
+  // P36 G1 (PRELAUNCH-CLAIMS-1): no line states a pre-launch claim as live. Out by name: the Learn
+  // payment-history line, whose stories are the history of instant payments (educational).
+  it('should state no pre-launch claim family on any llms.txt line', () => {
+    const lines = source('apps/web/public/llms.txt')
+      .split('\n')
+      .filter((line) => !line.includes('/learn/payment-history)'));
+    const found = lines.flatMap((line) => claimHits(line).map((h) => `${h.family}: ${line}`));
+    expect(found).toEqual([]);
+    expect(claimHits('diBoaS monitors every position 24/7.').length).toBeGreaterThan(0);
   });
 
   it('should flag each llms.txt overclaim (positive control)', () => {

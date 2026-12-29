@@ -143,8 +143,13 @@ export function buildAllFeeValues(
   // B2C catch.feeParagraph (Phase 8 Item B — CC8 closeout). Uniform across
   // all 4 locales (no pt-BR exclusion). ProseSection injects this key at the
   // locale-specific narrative position via `feeParagraphAt`.
+  // FEES.md FE-1a (founder 2026-12-29, DR-2026-12-29-webapp-p35-p36-founder-answers): the
+  // Sell/Exit floor is shown next to the rate wherever the rate appears — `sellMin` comes from
+  // the same `fees.sell` as the rate, never a figure typed into a catalogue (guard G8).
+  const sellMin = fmtRowValues(fees.sell, locale).min;
   map.set('landing-b2c.catch.feeParagraph', {
     sellRate: formatRate(fees.sell.rate * 100, locale),
+    sellMin,
     exampleFee: formatSubUnitFee(100, fees.sell.rate, locale),
   });
 
@@ -168,6 +173,7 @@ export function buildAllFeeValues(
   });
   map.set('faq.items.catch.answer', {
     sellRate: formatRate(fees.sell.rate * 100, locale),
+    sellMin,
     cashOutRate: formatRate(fees.cashOut.rate * 100, locale),
     sellExampleFee: sellB2BExampleFee,
   });
