@@ -43,6 +43,11 @@
     "bceYear": "{year} BCE",
     "ruler": "Timeline stories",
     "originalSource": "Original source",
-    "aiGenerated": "AI generated"
+    "aiGenerated": "AI generated",
+    "licencePublicDomain": "Public domain",
+    "licencePublicDomainMet": "Public domain, The Met Open Access (CC0)",
+    "licencePublicDomainUsGovernment": "Public domain, work of the United States government",
+    "licenceNoKnownRestrictionsLoc": "No known restrictions (Library of Congress)",
+    "licenceUnrestrictedNara": "Unrestricted, US National Archives"
   }
 }

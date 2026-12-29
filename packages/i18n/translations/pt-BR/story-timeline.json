@@ -43,6 +43,11 @@
     "bceYear": "{year} a.C.",
     "ruler": "Histórias da linha do tempo",
     "originalSource": "Fonte original",
-    "aiGenerated": "Gerado por IA"
+    "aiGenerated": "Gerado por IA",
+    "licencePublicDomain": "Domínio público",
+    "licencePublicDomainMet": "Domínio público, The Met Open Access (CC0)",
+    "licencePublicDomainUsGovernment": "Domínio público, obra do governo dos Estados Unidos",
+    "licenceNoKnownRestrictionsLoc": "Sem restrições conhecidas (Library of Congress)",
+    "licenceUnrestrictedNara": "Sem restrições, Arquivos Nacionais dos EUA"
   }
 }

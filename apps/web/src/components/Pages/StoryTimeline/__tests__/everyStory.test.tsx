@@ -13,6 +13,7 @@ import { flattenMessages, SUPPORTED_LOCALES, type SupportedLocale } from '@diboa
 import { crisesTimeline } from '@/lib/financial-crises/data';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
+import { LICENCE_LABELS } from '@/lib/timelines/licences';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import type { PanelTool } from '@/lib/tools/panels';
 
@@ -142,7 +143,10 @@ describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) =
           expect(text).toContain(m['story-timeline.ui.aiGenerated']);
         else {
           expect(text).toContain(e.image.credit);
-          expect(text).toContain(e.image.license.replace(/\.$/, ''));
+          const label = LICENCE_LABELS[e.image.license];
+          expect(text).toContain(
+            label ? m[`story-timeline.ui.${label}`] : e.image.license.replace(/\.$/, '')
+          );
         }
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`${namespace}.stories.${e.id}.imageAlt`]

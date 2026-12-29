@@ -16,6 +16,7 @@ import * as payment from '@/lib/payment-history/__tests__/approved';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { webpChunks, webpMetadata } from '../../../../scripts/btc-history/webp.mjs';
 import { AI_MARKER_XMP } from '../aiMarker';
+import { LICENCE_LABELS } from '../licences';
 import { catalogue, FIELDS, pictureFile, strings, WEB } from './catalogue';
 import { ADVICE } from './textRules';
 
@@ -232,6 +233,25 @@ describe.each(TIMELINES)(
       }
     });
 
+    it("should write every rights statement in the reader's language, and leave a licence's own name as it is", () => {
+      for (const e of events) {
+        const { image } = e;
+        if (image.kind !== 'original' && image.kind !== 'photo') continue;
+        // A Creative Commons code and the sentence the Open Government Licence asks for are the licences' own words.
+        if (/^CC(0|\s)/.test(image.license) || image.license.includes('Open Government Licence'))
+          continue;
+        const label = LICENCE_LABELS[image.license];
+        expect(
+          label,
+          `${e.id}: "${image.license}" needs its words in lib/timelines/licences.ts`
+        ).toBeDefined();
+        const words = SUPPORTED_LOCALES.map((locale) => sharedUi(locale)[label]);
+        expect(words.every(Boolean), `${e.id} ${label}`).toBe(true);
+        expect(words[0], e.id).toBe(image.license.replace(/\.$/, ''));
+        expect(new Set(words).size, `${e.id}: translated`).toBe(SUPPORTED_LOCALES.length);
+      }
+    });
+
     it.each(SUPPORTED_LOCALES)(
       'should say in the caption of every AI illustration, and of no other picture, that it was made with AI, in %s',
       (locale) => {
@@ -275,3 +295,12 @@ const AI_SAID: Record<string, RegExp> = {
   es: /generada con IA/,
   de: /KI-generiert/,
 };
+
+/** The shared labels of the timelines (`story-timeline.ui`) in one language. */
+const sharedUi = (locale: string): Record<string, string> =>
+  JSON.parse(
+    readFileSync(
+      path.resolve(WEB, `../../packages/i18n/translations/${locale}/story-timeline.json`),
+      'utf8'
+    )
+  ).ui;

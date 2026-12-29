@@ -17,10 +17,10 @@ const hash = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 /** Fingerprints of the approved texts. A changed word changes one on purpose. */
 const APPROVED: Record<string, Record<string, string>> = {
-  en: { formats: '9ffe964f9b188312', ui: '82c884fb272cc17e' },
-  'pt-BR': { formats: 'e234c37425ad219e', ui: '4e608401d98c26fc' },
-  es: { formats: '6aa7674b99ded54e', ui: '559956a79b4f1d24' },
-  de: { formats: '5178f271481530c5', ui: 'd247c516d2790030' },
+  en: { formats: '9ffe964f9b188312', ui: '70fdd435221a46e7' },
+  'pt-BR': { formats: 'e234c37425ad219e', ui: '96ffc174ccc3b120' },
+  es: { formats: '6aa7674b99ded54e', ui: '54a80533c9246b69' },
+  de: { formats: '5178f271481530c5', ui: '69ab6b9f736d8c9c' },
 };
 /** Patterns that are rightly the same as in English. */
 const SAME = ['approxYear', 'credit'];
@@ -73,6 +73,16 @@ describe.each(SUPPORTED_LOCALES)('shared timeline texts in %s', (locale) => {
       readFileSync(path.join(ROOT, locale, 'btc-history-ui.json'), 'utf8')
     ).credit;
     expect([ui.originalSource, ui.aiGenerated]).toEqual([btc.originalSource, btc.aiGenerated]);
+    // "Public domain" in Bitcoin History's own words (btc-history-images), found in the visual check of PR 4b.
+    expect(ui.licencePublicDomain).toBe(PUBLIC_DOMAIN[locale]);
     expect(ui).not.toHaveProperty('illustration');
   });
 });
+
+/** "Public domain" as Bitcoin History writes it in each language. */
+const PUBLIC_DOMAIN: Record<string, string> = {
+  en: 'Public domain',
+  'pt-BR': 'Domínio público',
+  es: 'Dominio público',
+  de: 'Gemeinfrei',
+};

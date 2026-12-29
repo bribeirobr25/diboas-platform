@@ -1511,7 +1511,7 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   says so in four languages, the line under it says "AI generated", and its WebP keeps one XMP, the IPTC
   "trained algorithmic media" mark (`lib/timelines/aiMarker.ts`). The SVG drawings with their "not a historical image"
   label are gone from all three timelines (PR 4b): no kind, label or style is left for them. The line under a picture follows Bitcoin History
-  (`TimelineCredit.tsx`: author · licence · Original source; founder 2026-12-29). The old rule "no picture of a
+  (`TimelineCredit.tsx`: author · licence · Original source; founder 2026-12-29). A rights statement ("Public domain", "No known restrictions") is written in the reader's language, as Bitcoin History does (`lib/timelines/licences.ts`); a Creative Commons code and the Open Government Licence's sentence stay as the licences write them. The old rule "no picture of a
   historical person or scene is ever generated" is replaced by the founder's decision 8 (DR-2026-12-29-learn-new-look-
   answers-5-to-10): the AI pictures show no historical person or scene and say what they are. A picture is never drawn
   larger than its own pixels (`TimelinePicture`). A changed picture gets a new file name (`/assets/` is cached for a year)
