@@ -70,22 +70,6 @@ function run(cwd, args, extraEnv = {}) {
 }
 const mutations = [
   {
-    id: 'M06',
-    file: 'run.mjs',
-    needle: 'await maybeSnapshotEtfShares();\n    return;',
-    replacement: 'await maybeSnapshotEtfShares();',
-    test: 'A03',
-    expected: /expected.*deeply equal \[\]/s,
-  },
-  {
-    id: 'M01',
-    file: 'lib/etf-flows.mjs',
-    needle: 'if (!isCompleteSnapshot(snap)) {',
-    replacement: 'if (false) {',
-    test: 'A01',
-    expected: /refused.*recorded|recorded.*refused/s,
-  },
-  {
     id: 'M02',
     file: 'lib/market-sources.mjs',
     needle: 'suspension.active ? suspendedEtfSignal()',
@@ -103,15 +87,6 @@ const mutations = [
     expected: /2026-10-16/,
   },
   {
-    id: 'M04',
-    file: 'lib/etf-flows.mjs',
-    needle: "return { outcome: 'already-recorded' };",
-    replacement:
-      "fs.appendFileSync(ledgerPath, JSON.stringify(snap) + '\\n'); return { outcome: 'already-recorded' };",
-    test: 'A02',
-    expected: /expected.*to be/s,
-  },
-  {
     id: 'M05',
     file: 'lib/template-select.mjs',
     needle: 'if (!byLocale[locale]) {',
@@ -121,8 +96,6 @@ const mutations = [
   },
 ];
 const report = {
-  seed: 20261020,
-  sequenceLimit: 200,
   childTimeoutMs: 30000,
   mutations: [],
   memo: [],

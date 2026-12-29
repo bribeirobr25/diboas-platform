@@ -1,7 +1,7 @@
 /**
  * Protocols Page - Static Data
  *
- * All 25 DeFi protocols organized by category (ids, badges, strategy use and links).
+ * All 25 DeFi protocols organized by category (ids, badges and links).
  * Every displayed TEXT (name, description, founded, chains, audits, regulatory) lives in the
  * `protocols` catalogue (`cards.<id>.*`, ×4 locales); the English copies that sat here were
  * never rendered and were deleted (register 5.755).
@@ -9,7 +9,6 @@
  *
  * Slug naming: matches i18n keys in protocols.json cards.{slug}
  * Badge: 'warning' (amber) for exploit/regulatory risk, 'success' (green) for exceptional compliance
- * usedInStrategies: the strategies a protocol backs — the card shows how many (`.length`)
  */
 
 import type { ProtocolCategory } from './types';
@@ -23,26 +22,12 @@ export const PROTOCOL_DATA: ProtocolCategory[] = [
     protocols: [
       {
         id: 'aaveV3',
-        usedInStrategies: [
-          'safeHarbor',
-          'goalKeeper',
-          'patientBuilder',
-          'steadyCompounder',
-          'yieldMaximizer',
-        ],
         website: 'https://aave.com',
         twitter: 'https://x.com/AaveAave',
         defiLlamaUrl: 'https://defillama.com/protocol/aave-v3',
       },
       {
         id: 'compoundV3',
-        usedInStrategies: [
-          'safeHarbor',
-          'goalKeeper',
-          'patientBuilder',
-          'steadyCompounder',
-          'yieldMaximizer',
-        ],
         website: 'https://compound.finance',
         twitter: 'https://x.com/compoundfinance',
         defiLlamaUrl: 'https://defillama.com/protocol/compound-v3',
@@ -85,7 +70,6 @@ export const PROTOCOL_DATA: ProtocolCategory[] = [
       },
       {
         id: 'jito',
-        usedInStrategies: ['fullThrottle'],
         website: 'https://jito.network',
         twitter: 'https://x.com/jikitonetwork',
         defiLlamaUrl: 'https://defillama.com/protocol/jito',
@@ -98,13 +82,6 @@ export const PROTOCOL_DATA: ProtocolCategory[] = [
       },
       {
         id: 'sanctum',
-        usedInStrategies: [
-          'stableGrowth',
-          'steadyProgress',
-          'balancedBuilder',
-          'wealthAccelerator',
-          'fullThrottle',
-        ],
         website: 'https://sanctum.so',
         twitter: 'https://x.com/sanctumso',
         defiLlamaUrl: 'https://defillama.com/protocol/sanctum-infinity',
@@ -121,18 +98,6 @@ export const PROTOCOL_DATA: ProtocolCategory[] = [
     protocols: [
       {
         id: 'sky',
-        usedInStrategies: [
-          'safeHarbor',
-          'stableGrowth',
-          'goalKeeper',
-          'steadyProgress',
-          'patientBuilder',
-          'balancedBuilder',
-          'steadyCompounder',
-          'wealthAccelerator',
-          'yieldMaximizer',
-          'fullThrottle',
-        ],
         website: 'https://sky.money',
         twitter: 'https://x.com/SkyEcosystem',
         defiLlamaUrl: 'https://defillama.com/protocol/sky',
@@ -187,7 +152,6 @@ export const PROTOCOL_DATA: ProtocolCategory[] = [
       },
       {
         id: 'jupiterJlp',
-        usedInStrategies: ['balancedBuilder', 'wealthAccelerator', 'fullThrottle'],
         website: 'https://jup.ag',
         twitter: 'https://x.com/JupiterExchange',
         defiLlamaUrl: 'https://defillama.com/protocol/jupiter-perpetual-exchange',

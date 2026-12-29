@@ -221,22 +221,6 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     why: 'technical: "abgesicherte Positionen" are hedged positions',
     sha: 'e4fec3878bf12207',
   },
-  'en:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: a track-record claim ("secured billions"), owed to the founder (Legal/Brand)',
-    sha: '7d4e280b0b25047a',
-  },
-  'pt-BR:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "protegeram bilhões de dólares", owed to the founder (Legal/Brand)',
-    sha: '9f4601f37e4cbbea',
-  },
-  'es:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "han protegido miles de millones de euros", owed to the founder',
-    sha: '4315f5359df8e72d',
-  },
-  'de:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "Milliarden von Euro gesichert", owed to the founder',
-    sha: '297a3c8330bf12a8',
-  },
   'es:learn-seventy-percent:beat1.body.0': {
     why: 'arithmetic: "700 €, cubre los gastos cotidianos" means the share pays for daily costs',
     sha: 'a900f528ce3ea419',

@@ -127,22 +127,16 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['help', 'support', 'FAQ', 'getting started'],
   },
   protocols: {
-    title: 'Protocols - Strategy Details',
+    title: "The DeFi protocols we've researched",
     description:
-      'See exactly where your money works. Full transparency about every system we use and why we trust them.',
-    keywords: ['protocol transparency', 'where money works', 'audited financial systems'],
+      "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.",
+    keywords: ['protocol transparency', 'protocols researched', 'protocol audits'],
   },
   security: {
     title: 'Security - How We Protect Your Assets',
     description:
       'Your money stays in your wallet, not ours. Non-custodial architecture, advanced key security, and 24/7 monitoring.',
     keywords: ['non-custodial security', 'your keys your money', 'wallet protection'],
-  },
-  strategies: {
-    title: 'Strategies | diBoaS',
-    description:
-      'Different goals. Different risk levels. Find the approach that matches where you are and where you want to be.',
-    keywords: ['goal-based investing', 'savings strategies', 'emergency fund plan'],
   },
   share: {
     title: 'Share diBoaS - Invite Friends',

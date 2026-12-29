@@ -1038,6 +1038,102 @@
       "pt-BR": "date,since|duas,duas|e1aebc1eb7df",
       "es": "date,since|dos,dos|54ed5be8ebc2",
       "de": "date,since|zwei|63050fc9b1ce"
+    },
+    "market.json:dashboard.chartGapNote": {
+      "en": "dates||27230525cc04",
+      "pt-BR": "dates||ecbbb815ea87",
+      "es": "dates||b8ef098a7826",
+      "de": "dates||807f8b41570c"
+    },
+    "market.json:dashboard.chartGapMovesNote": {
+      "en": "dates||fb4a002865b8",
+      "pt-BR": "dates||6e69ab483d06",
+      "es": "dates||bfdbf472b33f",
+      "de": "dates||e240591e0690"
+    },
+    "market.json:dashboard.etfWeek.title": {
+      "en": "range||9e1adb55b249",
+      "pt-BR": "range||3ee048d6b13c",
+      "es": "range||343cba00494c",
+      "de": "range||7aa1154bffa9"
+    },
+    "market.json:dashboard.etfWeek.amount": {
+      "en": "value||67c651752376",
+      "pt-BR": "value||f5ab51939a35",
+      "es": "value||af55e1533d14",
+      "de": "value||65bc64487717"
+    },
+    "market.json:dashboard.etfWeek.amountOne": {
+      "en": "value||67c651752376",
+      "pt-BR": "value||50f3c74e10bb",
+      "es": "value||4b5ae7fb903e",
+      "de": "value||65bc64487717"
+    },
+    "market.json:dashboard.etfWeek.totalOut": {
+      "en": "amount||2578e433edc8",
+      "pt-BR": "amount||a890d69e7fd9",
+      "es": "amount||5a4422d32cfe",
+      "de": "amount||468d80bc1675"
+    },
+    "market.json:dashboard.etfWeek.totalIn": {
+      "en": "amount||a8a1dcc0b914",
+      "pt-BR": "amount||c5568e16a9c7",
+      "es": "amount||faaba2515045",
+      "de": "amount||bdd21c8bc1f0"
+    },
+    "market.json:dashboard.etfWeek.totalEven": {
+      "en": "||876c9399cb3d",
+      "pt-BR": "||35c24fadbe37",
+      "es": "||80ec16cb5eed",
+      "de": "||d85f478e84d3"
+    },
+    "market.json:dashboard.etfWeek.day": {
+      "en": "||8f2364e11b8b",
+      "pt-BR": "||8ed570950d83",
+      "es": "||ffd6f24b18b1",
+      "de": "||1503916a2ab2"
+    },
+    "market.json:dashboard.etfWeek.moreOut": {
+      "en": "||42489f7a1936",
+      "pt-BR": "||1d0926412b05",
+      "es": "||7068bd3ee703",
+      "de": "||2734993298d3"
+    },
+    "market.json:dashboard.etfWeek.moreIn": {
+      "en": "||a19f53f950a2",
+      "pt-BR": "||5177dfe49707",
+      "es": "||85095bdb5fc0",
+      "de": "||61a5d2eda392"
+    },
+    "market.json:dashboard.etfWeek.difference": {
+      "en": "||d6ac6857035b",
+      "pt-BR": "||67f7271bad50",
+      "es": "||19e007743f1b",
+      "de": "||779bff6f1fd5"
+    },
+    "market.json:dashboard.etfWeek.shortWeek": {
+      "en": "count,days||3bcbd122bea3",
+      "pt-BR": "count,days||f6190ef3e8fa",
+      "es": "count,days||f463fe752cc8",
+      "de": "count,days||9c19bc010bfe"
+    },
+    "market.json:dashboard.etfWeek.source": {
+      "en": "provider||2cee86609c16",
+      "pt-BR": "provider||66de88f74de2",
+      "es": "provider||453b6a691aae",
+      "de": "provider||824ca0d2f824"
+    },
+    "market.json:dashboard.etfWeek.sourceEstimates": {
+      "en": "provider||0f060ae5a10b",
+      "pt-BR": "provider||b0e3ec65f7a5",
+      "es": "provider||064d66eaa141",
+      "de": "provider||da7e212be426"
+    },
+    "market-bitcoin.json:dashboard.dataSource": {
+      "en": "||399774e4bebd",
+      "pt-BR": "||3b41d5cea7f9",
+      "es": "||eb0fd17e05d7",
+      "de": "||28b564d878d6"
     }
   },
   "termPins": [

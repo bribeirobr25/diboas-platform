@@ -15,14 +15,21 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { addDays, dayMs, isRealDay, latestFridayBefore } from '../etf-daily/calendar.mjs';
+import {
+  addDays,
+  dayMs,
+  isRealDay,
+  latestFridayBefore,
+  sessionsInWeek,
+} from '../etf-daily/calendar.mjs';
 import { ETF_PROVIDERS } from '../etf-daily/providers.mjs';
-import { ETF01_RULE, isPositiveWeek } from './etf-flows.mjs';
+import { ETF01_RULE, isPositiveWeek } from './etf-rule.mjs';
 import { ETF01_WEIGHT, ETF_VARIANT } from './regime-engine.mjs';
 import { SHARED_DIR } from './paths.mjs';
 
 export const ETF_WEEKLY_PATH = path.join(SHARED_DIR, 'etf01-weekly.json');
-export const ETF_WEEKLY_SCHEMA = 1;
+/** 2: the reference week's own days joined (plan MP-12, part B). */
+export const ETF_WEEKLY_SCHEMA = 2;
 export const ETF_WEEKLY_COMMENT =
   'Weekly ETF-01 input: aggregate estimated net flows, never per fund. Written ONLY by ' +
   'scripts/market-data/publish-etf-weekly.mjs from the market data store; do not hand-edit.';
@@ -48,6 +55,7 @@ const DAY_MS = 86_400_000;
  * written from the Tuesday after it, `etf-summary.mjs#summaryCutoff`).
  */
 export function expectedReference(nowMs) {
+  if (!Number.isFinite(nowMs)) throw new TypeError(`not an instant in milliseconds: ${nowMs}`);
   const friday = latestFridayBefore(nowMs);
   return nowMs >= dayMs(addDays(friday, 4)) ? friday : addDays(friday, -7);
 }
@@ -65,6 +73,7 @@ const WEEK_FIELDS = Object.freeze({
   sessions: (v) => isInt(v) && v >= 1 && v <= 5,
   net_usd: isInt,
 });
+const DAY_FIELDS = Object.freeze({ session: isRealDay, net_usd: isInt });
 const FIELDS = Object.freeze({
   _comment: (v) => v === ETF_WEEKLY_COMMENT,
   schema: oneOf(ETF_WEEKLY_SCHEMA),
@@ -78,6 +87,7 @@ const FIELDS = Object.freeze({
   cross_check: oneOf('agreed', 'flagged', 'unavailable'),
   hold_for_review: (v) => typeof v === 'boolean',
   weeks: nullOr(Array.isArray),
+  last_week_daily: nullOr(Array.isArray),
   universe_version: (v) => typeof v === 'string' && /^[0-9.-]+$/.test(v),
   store_commit: (v) => typeof v === 'string' && /^[0-9a-f]{40}$/.test(v),
 });
@@ -110,6 +120,8 @@ export function assertEtfWeekly(record) {
     if (record.reason === null) throw new Error('etf01-weekly: UNAVAILABLE without a reason');
     if (record.weeks !== null || record.positives !== null)
       throw new Error('etf01-weekly: UNAVAILABLE carries weeks');
+    if (record.last_week_daily !== null)
+      throw new Error('etf01-weekly: UNAVAILABLE carries daily figures');
     return record;
   }
   if (record.reason !== null) throw new Error(`etf01-weekly: ${record.state} carries a reason`);
@@ -121,6 +133,7 @@ export function assertEtfWeekly(record) {
     const want = addDays(record.reference_week_end, -7 * (ETF01_RULE.weeks - 1 - i));
     if (w.friday !== want) throw new Error(`etf01-weekly: week ${i} is ${w.friday}, not ${want}`);
   });
+  assertLastWeekDaily(record);
   const { positives, state } = recount(record.weeks);
   if (positives !== record.positives || state !== record.state)
     throw new Error(
@@ -128,6 +141,18 @@ export function assertEtfWeekly(record) {
         `${record.state} (${record.positives})`
     );
   return record;
+}
+
+/** The days are exactly the reference week's trading days, and they add up to its total. */
+function assertLastWeekDaily({ reference_week_end: friday, last_week_daily: days, weeks }) {
+  if (days === null) throw new Error('etf01-weekly: a reading without its daily figures');
+  days.forEach((d, i) => assertFields(d, DAY_FIELDS, `last_week_daily[${i}]`));
+  const got = days.map((d) => d.session).join(' ');
+  const want = sessionsInWeek(friday).join(' ');
+  if (got !== want) throw new Error(`etf01-weekly: the days are ${got || 'none'}, not ${want}`);
+  const sum = days.reduce((total, d) => total + d.net_usd, 0);
+  const total = weeks.at(-1).net_usd;
+  if (sum !== total) throw new Error(`etf01-weekly: the days add up to ${sum}, not ${total}`);
 }
 
 function recount(weeks) {
@@ -153,6 +178,10 @@ export function toEtfWeekly(summary, storeCommit) {
     weeks:
       summary.weeks?.map(({ friday, sessions, net_usd }) => ({ friday, sessions, net_usd })) ??
       null,
+    last_week_daily:
+      d.state === 'UNAVAILABLE'
+        ? null
+        : (summary.last_week_daily?.map(({ session, net_usd }) => ({ session, net_usd })) ?? null),
     universe_version: summary.universe_version,
     store_commit: storeCommit,
   });
@@ -162,6 +191,32 @@ export function toEtfWeekly(summary, storeCommit) {
 export function readEtfWeekly(file = ETF_WEEKLY_PATH) {
   if (!fs.existsSync(file)) return null;
   return assertEtfWeekly(JSON.parse(fs.readFileSync(file, 'utf8')));
+}
+
+/**
+ * What the page draws beside the ETF-01 sentence: the week the published reading counted last, day
+ * by day. Null without a reading. The file must describe that very reading, or this throws: bars of
+ * another week beside this week's sentence would be false.
+ *
+ * @param {object} signal — ETF-01 as computed.json holds it
+ * @param {() => object|null} readRecord — reads the public record; called only for a reading, so a
+ *   damaged file never stops a week that has none
+ */
+export function weekFlows(signal, readRecord) {
+  if (signal.state !== 'ACTIVE' && signal.state !== 'INACTIVE') return null;
+  const record = readRecord();
+  const total = record?.weeks?.at(-1).net_usd;
+  if (record?.reference_week_end !== signal.anchor || total !== signal.values.lastFlowUsd)
+    throw new Error(
+      `etf01-weekly: the file (${record?.reference_week_end ?? 'none'}, ${total ?? 'no total'}) is ` +
+        `not the published reading (${signal.anchor}, ${signal.values.lastFlowUsd})`
+    );
+  return {
+    week_end: record.reference_week_end,
+    provider: record.provider,
+    net_usd: total,
+    days: record.last_week_daily,
+  };
 }
 
 const millions = (n) =>

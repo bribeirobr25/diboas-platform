@@ -26,7 +26,6 @@ import {
 const SCRIPT = path.join(__dirname, '../../../../scripts/market-refresh/carry-open-pr.mjs');
 const SHARED = 'apps/web/data/market/shared';
 const ARCHIVE = `${SHARED}/run-archive.jsonl`;
-const LEDGER = `${SHARED}/etf-shares-weekly.jsonl`;
 const REGIME = `${SHARED}/regime.json`;
 // A file in the second data path (its name is not one of the monthly series,
 // which releaseGateBoundary.test.ts reserves for declared readers).
@@ -60,13 +59,11 @@ const read = (dir: string, rel: string) => fs.readFileSync(path.join(dir, rel), 
 const exists = (dir: string, rel: string) => fs.existsSync(path.join(dir, rel));
 
 const run = (day: string) => `${JSON.stringify({ run_at: `${day}T13:00:00.000Z`, score: 9 })}\n`;
-const etf = (anchor: string) => `${JSON.stringify({ anchor, funds: { IBIT: { shares: 1 } } })}\n`;
 
 /** main: the data files, a README and an old file the bot branch deletes. */
 function seedMain() {
   write(author, 'README.md', 'readme\n');
   write(author, ARCHIVE, run('2026-10-19'));
-  write(author, LEDGER, etf('2026-10-16'));
   write(author, REGIME, '{"summary":{"en":{"short":"old memo"}}}\n');
   write(author, SECOND, '{"series":[]}\n');
   write(author, `${SHARED}/obsolete.json`, '{}\n');
@@ -79,7 +76,6 @@ function seedMain() {
 function openBotBranch(): string {
   git(author, 'checkout', '-qb', 'bot');
   fs.appendFileSync(path.join(author, ARCHIVE), run('2026-10-26'));
-  fs.appendFileSync(path.join(author, LEDGER), etf('2026-10-23'));
   write(author, `${SHARED}/new-file.json`, '{"added":true}\n');
   fs.rmSync(path.join(author, `${SHARED}/obsolete.json`));
   git(author, 'add', '-A');
@@ -135,7 +131,6 @@ describe('CARRY-PR-1 prepare — what the run starts from', { timeout: TIMEOUT_M
     expect(res).toMatchObject({ decision: 'carry', prNumber: 751, prHead: head, startHead: head });
     expect(res.carriedRuns).toEqual(['2026-10-26']);
     expect(read(runner, ARCHIVE)).toBe(run('2026-10-19') + run('2026-10-26'));
-    expect(read(runner, LEDGER)).toBe(etf('2026-10-16') + etf('2026-10-23'));
     expect(read(runner, REGIME)).toContain('founder memo for 10-26');
     expect(exists(runner, `${SHARED}/new-file.json`)).toBe(true);
     expect(exists(runner, `${SHARED}/obsolete.json`)).toBe(false);
@@ -253,18 +248,18 @@ describe('CARRY-PR-1 prepare — what the run starts from', { timeout: TIMEOUT_M
   it('should refuse a PR whose ledger is not a clean append, and carry it once the fix is on the branch', () => {
     const title = 'data(market): weekly refresh — LEDGER CHECK FAILED, do not merge as is';
     git(author, 'checkout', '-qb', 'bot');
-    fs.appendFileSync(path.join(author, LEDGER), '{"anchor":"2026-10-2'); // a fragment
+    fs.appendFileSync(path.join(author, ARCHIVE), '{"run_at":"2026-10-2'); // a fragment
     git(author, 'commit', '-qam', 'fragment');
     git(author, 'push', '-q', 'origin', `HEAD:${REFRESH_BRANCH}`);
     let head = git(author, 'rev-parse', 'HEAD');
     cloneRunner();
     const res = prepare({ cwd: runner, openPrs: [pr(head, title)] });
     expect(res.decision).toBe('refuse');
-    expect(res.reason).toContain('etf-shares-weekly.jsonl');
+    expect(res.reason).toContain('run-archive.jsonl');
     expect(res.reason).toContain('not a clean append');
     expect(git(runner, 'status', '--porcelain')).toBe('');
     // The fix lands on the branch; the title (bot-set) still says LEDGER CHECK FAILED.
-    write(author, LEDGER, etf('2026-10-16') + etf('2026-10-23'));
+    write(author, ARCHIVE, run('2026-10-19') + run('2026-10-26'));
     git(author, 'commit', '-qam', 'remove the fragment, append the week');
     git(author, 'push', '-q', 'origin', `HEAD:${REFRESH_BRANCH}`);
     head = git(author, 'rev-parse', 'HEAD');

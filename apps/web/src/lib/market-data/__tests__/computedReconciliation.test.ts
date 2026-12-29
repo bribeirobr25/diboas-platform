@@ -8,10 +8,6 @@
  * never merge again. On every refresh: run the pipeline first, then write
  * the editorial JSONs to match.
  *
- * The ETF-01 manual input (etf01-manual.json) is validated for shape here
- * too — an expired entry auto-degrades to UNAVAILABLE inside the engine, so
- * expiry is NOT a test failure, but a malformed file is.
- *
  * Plan: docs/audit/MARKET_REFRESH_AUDIT_AND_AUTOMATION_PLAN_2026-07-11.md
  * §B Stage 4 ("reconciliation gate in CI — permanent") + Part E.
  */
@@ -59,24 +55,5 @@ describe('computed.json ↔ editorial reconciliation (F-M4)', () => {
     const weightSum = computed.signals.reduce((s, x) => s + x.weight, 0);
     expect(pointSum).toBe(computed.score);
     expect(weightSum).toBe(computed.max_score);
-  });
-});
-
-describe('etf01-manual.json shape (P2 Stage 1 manual input)', () => {
-  const manual = JSON.parse(readFileSync(join(MARKET_DIR, 'etf01-manual.json'), 'utf8')) as {
-    state: string;
-    detail: string;
-    entered_by: string;
-    entered_at: string;
-    expires_at: string;
-  };
-
-  it('should carry a valid state, provenance fields, and parseable timestamps', () => {
-    expect(['ACTIVE', 'INACTIVE', 'UNAVAILABLE']).toContain(manual.state);
-    expect(manual.detail.length).toBeGreaterThan(10);
-    expect(manual.entered_by.length).toBeGreaterThan(0);
-    expect(Number.isNaN(Date.parse(manual.entered_at))).toBe(false);
-    expect(Number.isNaN(Date.parse(manual.expires_at))).toBe(false);
-    expect(Date.parse(manual.expires_at)).toBeGreaterThan(Date.parse(manual.entered_at));
   });
 });

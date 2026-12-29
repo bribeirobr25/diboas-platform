@@ -31,7 +31,6 @@ function colorsFor(el: HTMLElement, scene: SceneKind, theme: HeroTheme): SceneCo
   const sceneInk = readToken(el, '--scene-ink', '#06120f');
   const sceneGold = readToken(el, '--scene-gold', '#e8b873');
   const emerald = readToken(el, '--scene-emerald', '#34d399');
-  const terra = readToken(el, '--scene-terra', '#e0735e');
   const paper = readToken(el, '--scene-paper', '#e8efe9');
   const paperTeal = readToken(el, '--scene-paper-teal', '#a9d8cd');
   const light = theme !== 'dark';
@@ -42,9 +41,6 @@ function colorsFor(el: HTMLElement, scene: SceneKind, theme: HeroTheme): SceneCo
     case 'dawn-water':
       // B2C + About — both dark photo-band heroes
       return { a: ink, b: tealDeep, c: gold };
-    case 'wireframe-terrain':
-      // strategies = data-cinematic landing: emerald peaks, terracotta troughs
-      return { a: emerald, b: terra, c: terra };
     case 'particles':
     default:
       // protocols (dark) = emerald points; tools (light) = calm teal points

@@ -83,7 +83,6 @@ const HERO_NAV_THEME: Record<string, 'over-dark' | 'over-light'> = {
   '': 'over-dark', // home (B2C — dawn-water dark)
   '/business': 'over-dark', // B2B — fluid dark (liquid-capital)
   '/protocols': 'over-dark', // particles dark (data-cinematic market)
-  '/strategies': 'over-dark', // wireframe-terrain dark (data-cinematic landing)
   '/about': 'over-dark', // dawn-water dark (B2C-style, white text)
   '/tools': 'over-light', // particles lighter
   '/market': 'over-light', // editorial re-skin — cream/paper hero, dark nav links

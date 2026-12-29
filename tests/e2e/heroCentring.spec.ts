@@ -23,7 +23,6 @@ import { test, expect, type Page } from '@playwright/test';
 const CENTRED_HERO_PAGES: ReadonlyArray<readonly [string, number]> = [
   ['/en/protocols', 3],
   ['/en/tools', 3],
-  ['/en/strategies', 2],
   ['/en/about', 2],
 ];
 const WAITLIST_PAGES = ['/en/business']; // P19 B2: the home waitlist is hidden

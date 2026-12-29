@@ -4,7 +4,7 @@
  * has no template (it used to keep last cycle's sentence silently), so this is
  * the precondition that keeps a Monday run from stopping on a gap that was
  * there all along. The engine emits ACTIVE/INACTIVE for every signal and
- * UNAVAILABLE for ETF-01 only (warm-up, gapped, suspended, manual expiry).
+ * UNAVAILABLE for ETF-01 only (no usable reading, suspended).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,7 +58,7 @@ describe('signal sentence templates', () => {
 
 describe('the states the engine can assign (5.628: derived, not only listed)', () => {
   const LIB = path.join(__dirname, '../../../../scripts/market-refresh/lib');
-  const SOURCES = ['regime-engine.mjs', 'etf-flows.mjs', 'etf-suspension.mjs'];
+  const SOURCES = ['regime-engine.mjs', 'etf-weekly.mjs', 'etf-suspension.mjs'];
   // Every state literal assigned in the engine's own source: `state: 'X'`,
   // `state = 'X'`, and both arms of `state… ? 'X' : 'Y'`.
   const assigned = new Set(

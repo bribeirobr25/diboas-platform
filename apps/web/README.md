@@ -60,7 +60,6 @@ Main pages:
 - `/[locale]` - Home page (B2C landing)
 - `/[locale]/business` - B2B landing page (Payment Fees + Idle Cash goal cards)
 - `/[locale]/about` - About page (founder story, mission, beliefs)
-- `/[locale]/strategies` - Investment strategies
 - `/[locale]/protocols` - Protocol transparency
 - `/[locale]/help` - Help center (6 FAQ topics)
 - `/[locale]/security` - Security information

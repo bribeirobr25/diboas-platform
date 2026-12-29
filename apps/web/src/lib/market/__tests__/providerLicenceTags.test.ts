@@ -24,9 +24,7 @@ describe('SRC-TAG-1 market provider licence tags state no licence class', () => 
   const files = fs.readdirSync(PROVIDERS).filter((f) => f.endsWith('.mjs'));
 
   it('should find the providers it guards', () => {
-    expect(files).toEqual(
-      expect.arrayContaining(['coingecko.mjs', 'fred.mjs', 'polygon.mjs', 'yahoo.mjs'])
-    );
+    expect(files).toEqual(expect.arrayContaining(['coingecko.mjs', 'fred.mjs', 'yahoo.mjs']));
   });
 
   it.each(files)('should stamp only a neutral licence value in %s', (file) => {
@@ -39,7 +37,7 @@ describe('SRC-TAG-1 market provider licence tags state no licence class', () => 
     for (const old of [
       "licence: 'quote-display',",
       "licence: 'attribution',",
-      "licence: 'polygon-free-tier',",
+      "licence: 'vendor-free-tier',",
       'licence: TERMS,',
     ]) {
       const [v] = licenceValues(old);

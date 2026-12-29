@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Where Your Money Works | The Protocols We Trust",
-    "description": "The decentralized finance protocols diBoaS has researched, with each one's audits and track record, and the ones its strategies use today.",
-    "ogTitle": "Where Your Money Works | The Protocols We Trust",
-    "ogDescription": "Which DeFi protocols diBoaS has researched, why we trust them, and which ones its strategies use today.",
+    "title": "The DeFi protocols we've researched",
+    "description": "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.",
+    "ogTitle": "The DeFi protocols we've researched | diBoaS",
+    "ogDescription": "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.",
     "jsonLd": {
-      "serviceDescription": "The decentralized finance protocols diBoaS has researched, with each one's audits and track record, and the ones its strategies use today."
+      "serviceDescription": "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation."
     }
   },
   "hero": {
-    "h1": "Where Your Money Works",
+    "h1": "The protocols we've researched",
     "subtitle": "Every system. Every name. Nothing hidden.",
     "trustLine": "25 protocols. 7 categories. Every name, chain, and track record here for you to check yourself."
   },
@@ -22,9 +22,9 @@
   "why": {
     "h2": "Transparency",
     "text1": "Ask your bank where your savings go. They won't tell you.",
-    "text2": "We will. This page lists every system diBoaS has researched — the ones its strategies use today and the ones they don't — with the names, the track records, the security audits and the things that went wrong. Because you should know.",
+    "text2": "Here, nothing is hidden. This page lists every system diBoaS has researched, with the names, the track records, the security audits and the things that went wrong. Because you should know.",
     "text3": "Every protocol on this page earned its spot. We checked how long it has been running, who audited the code, how it handled problems, and whether real people actually trust it with real money. If it did not pass, it is not here.",
-    "scope": "We list 25 protocols here. Our strategies currently use 6 of them. The rest are protocols we have researched and approved, and they may be included in future strategies as we expand.",
+    "scope": "We list 25 protocols here. Being on the list means we have researched them. It doesn't mean diBoaS uses them, will use them or recommends them.",
     "warningBox": "Important: Being listed here does not mean zero risk. It means we did our homework and we are being honest about what we found. Every system on this page carries technical risk, market risk, and the possibility of loss."
   },
   "grid": {
@@ -84,8 +84,7 @@
         "blockchains": "Ethereum, Arbitrum, Polygon, + 15 more",
         "audits": "30+ independent audits",
         "regulatory": "SEC closed its 4-year investigation without charges (December 2025). Source: SEC closure letter shared by Aave founder; reported by Yahoo Finance, CoinDesk, Unchained."
-      },
-      "usedInStrategies": "Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest"
+      }
     },
     "compoundV3": {
       "name": "Compound V3",
@@ -96,8 +95,7 @@
         "blockchains": "Ethereum, Arbitrum, Base, Polygon",
         "audits": "4+ independent audits",
         "regulatory": "Fully decentralized. No specific licenses required."
-      },
-      "usedInStrategies": "Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest"
+      }
     },
     "kamino": {
       "name": "Kamino",
@@ -168,15 +166,14 @@
     },
     "jito": {
       "name": "Jito",
-      "description": "Solana liquid staking that earns both standard staking rewards and additional MEV (trading arbitrage) rewards. Used in diBoaS growth strategies.",
+      "description": "Solana liquid staking that earns both standard staking rewards and additional MEV (trading arbitrage) rewards.",
       "details": {
         "founded": "2022",
         "tvl": "~$1.1 billion",
         "blockchains": "Solana",
         "audits": "Multiple audits by Certora, OtterSec",
         "regulatory": "SEC Division of Corporation Finance staff statement (August 2025): liquid staking receipt tokens including JitoSOL are not securities. Source: SEC.gov staff statement; reported by CoinDesk, CCN, Blockchain Magazine."
-      },
-      "usedInStrategies": "Full Throttle"
+      }
     },
     "marinade": {
       "name": "Marinade Finance",
@@ -198,8 +195,7 @@
         "blockchains": "Solana",
         "audits": "Audited by Accretion",
         "regulatory": "Singapore-based. Powers staking for Binance and Bybit."
-      },
-      "usedInStrategies": "Stable Growth, Steady Progress, Balanced Builder, Wealth Accelerator, Full Throttle"
+      }
     },
     "eigenLayer": {
       "name": "EigenLayer",
@@ -214,15 +210,14 @@
     },
     "sky": {
       "name": "Sky Protocol / SSR (formerly MakerDAO)",
-      "description": "The protocol behind DAI and USDS, in operation since 2017 (as MakerDAO). In diBoaS strategies the position is designed to be held as sUSDS on Arbitrum, bought through Spark's swap module (PSM): a Sky token whose value rises with the Sky rate (SSR), a variable rate that Sky governance sets and Sky protocol surplus funds; it can change at any time, down to zero. Holding USDS alone pays nothing. Not guaranteed, and you can lose some or all of what you put in; risks include USDS losing its dollar peg (DAI, its predecessor, briefly lost it in March 2023), PSM liquidity, governance changes to the rate or the token contracts, and smart-contract, bridge and oracle risk.",
+      "description": "The protocol behind DAI and USDS, in operation since 2017 (as MakerDAO). Its own token, sUSDS, is also available on Arbitrum through Spark's swap module (PSM): a Sky token whose value rises with the Sky rate (SSR), a variable rate that Sky governance sets and Sky protocol surplus funds; it can change at any time, down to zero. Holding USDS alone pays nothing. Not guaranteed, and you can lose some or all of what you put in; risks include USDS losing its dollar peg (DAI, its predecessor, briefly lost it in March 2023), PSM liquidity, governance changes to the rate or the token contracts, and smart-contract, bridge and oracle risk.",
       "details": {
         "founded": "2015",
         "tvl": "~$5.9 billion",
-        "blockchains": "Ethereum (diBoaS strategies use the Arbitrum deployment)",
+        "blockchains": "Ethereum, Arbitrum, + more",
         "audits": "10+ independent audits",
         "regulatory": "In operation since 2017 (DAI's launch)"
-      },
-      "usedInStrategies": "All 10 strategies (Safe Harbor, Stable Growth, Goal Keeper, Steady Progress, Patient Builder, Balanced Builder, Steady Compounder, Wealth Accelerator, Full Harvest, Full Throttle)"
+      }
     },
     "ethena": {
       "name": "Ethena",
@@ -303,15 +298,14 @@
     },
     "jupiterJlp": {
       "name": "Jupiter JLP",
-      "description": "Solana's leading perpetual exchange. Provide liquidity, earn 70% of all trading fees. Used in several diBoaS growth strategies.",
+      "description": "Solana's leading perpetual exchange. Provide liquidity, earn 70% of all trading fees.",
       "details": {
         "founded": "2021 (perpetuals: 2023)",
         "tvl": "~$750 million",
         "blockchains": "Solana",
         "audits": "6+ independent audits",
         "regulatory": "Over $137M paid to liquidity providers from January to October 2024, based on Dune Analytics fee data (75% of $183M total fees). Source: SolanaFloor / Dune Analytics (October 2024). Figure is likely significantly higher at time of publication."
-      },
-      "usedInStrategies": "Balanced Builder, Wealth Accelerator, Full Throttle"
+      }
     },
     "raydium": {
       "name": "Raydium",
@@ -343,7 +337,7 @@
         "tvl": "~$44 million (post-exploit; was ~$775M pre-November 2025)",
         "blockchains": "Ethereum, Arbitrum, Polygon",
         "audits": "11+ independent audits",
-        "regulatory": "November 3, 2025: $128M exploit affecting V2 pools across Ethereum, Polygon, Base, Arbitrum, and other chains. Rounding error vulnerability in ComposableStablePool contracts. Approximately $28M recovered through whitehat operations and protocol interventions. Majority of funds (~$100M) remain unrecovered as of February 2026. Balancer DAO approved 10% recovery bounty (BIP-908, February 2026). V3 (current version) was NOT affected by this exploit. diBoaS strategies use V3 only. Sources: Check Point Research, CoinJournal, The Defiant, DL News, Halborn."
+        "regulatory": "November 3, 2025: $128M exploit affecting V2 pools across Ethereum, Polygon, Base, Arbitrum, and other chains. Rounding error vulnerability in ComposableStablePool contracts. Approximately $28M recovered through whitehat operations and protocol interventions. Majority of funds (~$100M) remain unrecovered as of February 2026. Balancer DAO approved 10% recovery bounty (BIP-908, February 2026). V3 (current version) was NOT affected by this exploit. This listing covers V3 only. Sources: Check Point Research, CoinJournal, The Defiant, DL News, Halborn."
       }
     },
     "huma": {
@@ -364,7 +358,7 @@
     "criteria": {
       "1": "At least 1 year of continuous operation. We make exceptions for protocols built by teams with long track records, but we note it clearly.",
       "2": "Professional security audits from recognized firms. Not just one. We look for multiple independent audits.",
-      "3": "No unresolved exploits affecting the version we use where user funds were permanently lost. Past incidents and version-specific exploits are disclosed on each card with a warning badge.",
+      "3": "No unresolved exploit, in the version listed here, in which user funds were permanently lost. Past incidents and version-specific exploits are disclosed on each card with a warning badge.",
       "4": "Transparent operations. We can verify how the protocol works. Open-source code is preferred.",
       "5": "Real usage. Actual users depositing real money. Not just hype, not just a token price."
     },
@@ -375,16 +369,16 @@
     "textBefore": "The protocols on this page collectively hold over",
     "number": "$25 billion",
     "textAfter": "in user deposits across all their deployments. That is real money, from real people, already in these systems.",
-    "context": "This does not mean your money is in all of them. Each diBoaS strategy uses specific protocols suited to its risk level and goals. See the Strategies page for which protocols are used in which strategy.",
+    "context": "This does not mean your money is in any of them. diBoaS is pre-launch: no real-money features are live.",
     "source": "Combined TVL of six of these protocols (Aave, Sky, Jupiter, Sanctum, Compound and Jito) across all their deployments, from DeFiLlama as of October 2026. Values fluctuate daily."
   },
   "notIs": {
     "h2": "Attention",
-    "text": "This is not a recommendation to use any of these protocols directly.\n\ndiBoaS strategies are built on top of these systems, and our team handles the complexity. You do not need to interact with any protocol yourself. This page exists so you can see which systems diBoaS strategies are built on and verify everything we say.\n\nEvery protocol here carries risk. Smart contracts can have bugs. Markets can crash. Stablecoins can lose their peg. Systems that have operated safely for years can still face problems tomorrow. We monitor these systems continuously, but we cannot eliminate risk. No one can.\n\nIf you are unsure whether this is right for you, consult a licensed financial advisor before making any investment decisions.",
+    "text": "This is not a recommendation to use any of these protocols.\n\nThis page exists so you can see which systems we have researched and check everything we say. You don't need to interact with any protocol yourself.\n\nEvery protocol here carries risk. Smart contracts can have bugs. Markets can crash. Stablecoins can lose their peg. Systems that have operated safely for years can still face problems tomorrow. No one can eliminate that risk.\n\nIf you are unsure whether this is right for you, consult a licensed financial advisor before making any investment decisions.",
     "warmLine": "This page exists because we believe you deserve to know. Not because you need to act on it."
   },
   "faq": {
-    "h2": "Questions About Our Protocols"
+    "h2": "Questions about these protocols"
   },
   "sections": {
     "faq": {

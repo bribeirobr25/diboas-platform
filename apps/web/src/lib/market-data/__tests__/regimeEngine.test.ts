@@ -2,13 +2,12 @@
  * regime-engine unit tests (P2, 2026-07-11) — the pure engine module shared
  * by the manual CLI and the market-refresh pipeline.
  *
- * Locks the four behaviors that guard data honesty:
+ * Locks the three behaviors that guard data honesty:
  *   1. F-M2: computing on a stale BTC candle THROWS (never silent).
  *   2. Candle-lock grace: within MONTH_APPEND_GRACE_DAYS of a month-roll the
  *      expectation steps back one month.
  *   3. Strict-Friday: intra-week values never become "the latest weekly
  *      close"; holiday Fridays fall back within the closed week only.
- *   4. ETF-01 manual input degrades to UNAVAILABLE on expiry.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -16,7 +15,6 @@ import {
   strictFridayCloses,
   expectedConfirmedMonthYM,
   evaluateBtcStructure,
-  evaluateEtfManual,
   anchorCoherence,
   MONTH_APPEND_GRACE_DAYS,
   assertMonthlyContract,
@@ -119,44 +117,6 @@ describe('strictFridayCloses — locked convention', () => {
     ];
     const fridays = strictFridayCloses(daily, D('2026-07-11'));
     expect(fridays).toHaveLength(0);
-  });
-});
-
-describe('evaluateEtfManual — expiry degradation', () => {
-  const base = {
-    state: 'ACTIVE',
-    detail: '4-week net inflows positive per manual read',
-    // doc 02 §8.3 scores ETF-01 on how many of the trailing 4 weekly aggregates
-    // were positive, and the ACTIVE/INACTIVE sentence templates render it. A
-    // manual verdict without it is now refused rather than rendered as "n/a"
-    // (self-audit 2026-08-24).
-    positives: 4,
-    entered_at: '2026-07-01T00:00:00Z',
-    expires_at: '2026-07-08T23:59:59Z',
-  };
-
-  it('should honor the manual state before expiry', () => {
-    const [etf] = evaluateEtfManual(base, D('2026-07-05'));
-    expect(etf.state).toBe('ACTIVE');
-  });
-
-  it('should degrade to UNAVAILABLE after expiry (never a stale ACTIVE)', () => {
-    const [etf] = evaluateEtfManual(base, D('2026-07-11'));
-    expect(etf.state).toBe('UNAVAILABLE');
-    expect(etf.detail).toContain('expired');
-  });
-
-  it('should default to UNAVAILABLE with no manual file (never a measured miss)', () => {
-    // Was INACTIVE. That state's published sentence is "flows were positive in
-    // only N of the last 4 weeks" — a measurement claim, from no measurement.
-    // Both states award 0 points, so the score is unchanged.
-    const [etf] = evaluateEtfManual(null, D('2026-07-11'));
-    expect(etf.state).toBe('UNAVAILABLE');
-  });
-
-  it('should refuse a manual ACTIVE/INACTIVE verdict that omits its 4-week count', () => {
-    const noCount = { ...base, positives: undefined };
-    expect(() => evaluateEtfManual(noCount, D('2026-07-05'))).toThrow(/positives/);
   });
 });
 

@@ -57,7 +57,7 @@ export const Muted: Story = {
 export const Highlight: Story = {
   args: {
     title: 'Featured',
-    children: 'Our Safe Harbor strategy has maintained a 0% loss rate across 44 months of data.',
+    children: 'Each protocol card lists its audits, track record and past problems.',
     variant: 'highlight',
   },
 };

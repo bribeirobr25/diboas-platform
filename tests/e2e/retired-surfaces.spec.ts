@@ -101,3 +101,54 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+/**
+ * ⛑ RETIRED-SURFACES-1 guard 12 · the removed strategies page in the browser (plan P34; `5.1136`).
+ * On the production build each old address answers a permanent redirect to its home page, and the
+ * home page then loads; the case variants and a trailing slash end there too (Next matches config
+ * redirects without case, and the destinations are literal, so `/pt-br/strategies` cannot be
+ * forwarded to a locale that does not exist). No landing links to the removed page, and
+ * `/protocols` keeps one `<main>` (the landing layout's; the page had added a second).
+ */
+test.describe('the removed strategies page (P34)', () => {
+  for (const [path, home] of [
+    ['/en/strategies', '/en'],
+    ['/pt-BR/strategies', '/pt-BR'],
+    ['/es/strategies', '/es'],
+    ['/de/strategies', '/de'],
+    ['/strategies', '/'],
+    ['/pt-br/strategies', '/pt-BR'],
+    ['/EN/strategies', '/en'],
+  ] as const) {
+    test(`should answer ${path} with a permanent redirect to ${home}`, async ({ request }) => {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(308);
+      expect(new URL(res.headers()['location'] ?? '', 'http://x').pathname).toBe(home);
+      const landed = await request.get(path);
+      expect(landed.status()).toBe(200);
+    });
+  }
+
+  test('should end a trailing-slash address on the home page', async ({ request }) => {
+    const res = await request.get('/en/strategies/');
+    expect(res.status()).toBe(200);
+    expect(new URL(res.url()).pathname).toBe('/en');
+  });
+
+  for (const locale of ['en', 'pt-BR', 'de', 'es']) {
+    test(`should link nowhere to the removed page from /${locale}`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await page.mouse.wheel(0, 20000);
+      // Positive control: the footer has rendered (it links to /protocols), so a count of 0 below
+      // means "no link", not "nothing loaded yet".
+      await expect(page.locator(`footer a[href$="/protocols"]`).first()).toBeAttached();
+      expect(await page.locator('a[href*="/strategies"]').count()).toBe(0);
+    });
+
+    test(`should keep one main landmark on /${locale}/protocols`, async ({ page }) => {
+      await page.goto(`/${locale}/protocols`);
+      await expect(page.locator('main')).toHaveCount(1);
+      await expect(page.locator('main#main-content')).toHaveCount(1);
+    });
+  }
+});

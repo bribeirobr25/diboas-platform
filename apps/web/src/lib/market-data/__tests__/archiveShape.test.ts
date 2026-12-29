@@ -75,6 +75,12 @@ describe('archiveSignals — the canonical per-signal record', () => {
     expect(inactive.points).toBe(0); // INACTIVE
   });
 
+  it('should keep the reason a signal had no reading (PIPE-4)', () => {
+    const reason = { variant: 'unsettled', cutoff: '2026-11-10T00:00:00.000Z' };
+    const etf = RAW.map((s) => (s.id === 'ETF-01' ? { ...s, values: reason } : s));
+    expect(archiveSignals(etf).find((s) => s.id === 'ETF-01')!.values).toEqual(reason);
+  });
+
   it('should add nothing of its own to a signal without values', () => {
     const etf = archiveSignals(RAW).find((s) => s.id === 'ETF-01');
     expect(etf!.values).toBeNull();

@@ -148,6 +148,15 @@ const nextConfig = {
       },
       { source: '/investors/:path*', destination: '/business', permanent: true },
       { source: '/investor-room/:path*', destination: '/business', permanent: true },
+      // 2026-12-29 (founder, register 5.1136, plan P34, DR-2026-12-29-p34-founder-answers): the
+      // diBoaS-named strategies are retired and `/strategies` is removed. Old links land on the home
+      // page in the same language. One literal rule per locale, not `:locale(...)`: the rules match
+      // any letter case, and a captured `PT-br` would be sent on to a path that does not exist.
+      { source: '/en/strategies', destination: '/en', permanent: true },
+      { source: '/pt-BR/strategies', destination: '/pt-BR', permanent: true },
+      { source: '/es/strategies', destination: '/es', permanent: true },
+      { source: '/de/strategies', destination: '/de', permanent: true },
+      { source: '/strategies', destination: '/', permanent: true },
       // 2026-12-26 (register 5.1180): thirteen Learn pictures became WebP, because the live site does not make AVIF
       // files smaller. Links to the old files (shared, bookmarked, in search) find the new ones.
       {

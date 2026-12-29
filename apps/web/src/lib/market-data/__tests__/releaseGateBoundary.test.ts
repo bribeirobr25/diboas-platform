@@ -90,10 +90,6 @@ const ALLOWED: Record<string, { cls: Cls; why: string }> = {
     cls: 'UNIT-READS-LIVE',
     why: 'collapse rule checked against an independently derived day count, never a literal',
   },
-  'etfFlows.test.ts': {
-    cls: 'UNIT-READS-LIVE',
-    why: "evaluates at the ledger's own last anchor and asserts CONSISTENCY — a gap in the window must publish UNAVAILABLE/gapped, four real weeks must be scored (5.463: never that the ledger has no gap)",
-  },
   'freshness.test.ts': {
     cls: 'UNIT-READS-LIVE',
     why: 'reads the committed panel ONLY for identities (build-instant no-op, seam, badge agreement); every rule test runs on the FROZEN 2026-09-07 fixture (5.462: never that the live panel is HIGH)',
@@ -104,7 +100,7 @@ const ALLOWED: Record<string, { cls: Cls; why: string }> = {
   },
   'methodologyAttestation.test.ts': {
     cls: 'UNIT-READS-LIVE',
-    why: 'reads methodology.json, which the weekly pipeline never writes — verified: zero references to it under scripts/market-refresh, one commit in its whole history (a path migration), and the refresh touches at most eight files (2026-10-19: + etf-snapshot-attempts.jsonl when a pull is refused), none of them this one',
+    why: 'reads methodology.json, which the weekly pipeline never writes — verified: zero references to it under scripts/market-refresh, one commit in its whole history (a path migration), and the refresh touches at most seven files, none of them this one',
   },
   'resilience.test.ts': {
     cls: 'UNIT-READS-LIVE',
@@ -164,7 +160,7 @@ describe('every weekly release gate is declared, not inherited from a directory 
     const units = Object.values(ALLOWED).filter((e) => e.cls === 'UNIT-READS-LIVE').length;
     expect(gates + units).toBe(Object.keys(ALLOWED).length);
     expect(gates).toBe(5);
-    expect(units).toBe(9);
+    expect(units).toBe(8);
   });
 });
 
