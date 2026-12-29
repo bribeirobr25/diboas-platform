@@ -45,11 +45,7 @@
     },
     "q2": {
       "question": "Na viagem de R$ 600 do exemplo, já havia R$ 200 guardados. Quanto faltava?",
-      "options": [
-        "R$ 200",
-        "R$ 400",
-        "R$ 600"
-      ],
+      "options": ["R$ 200", "R$ 400", "R$ 600"],
       "explanation": "600 − 200 = 400."
     },
     "reflection": "Pra que você gostaria que um pedaço do seu dinheiro servisse? Dá pra dar um nome sem decidir quanto guardar.",

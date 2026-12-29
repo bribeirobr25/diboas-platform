@@ -45,11 +45,7 @@
     },
     "q2": {
       "question": "Bei der Reise für 600 € waren schon 200 € zurückgelegt. Wie viel fehlte?",
-      "options": [
-        "200 €",
-        "400 €",
-        "600 €"
-      ],
+      "options": ["200 €", "400 €", "600 €"],
       "explanation": "600 − 200 = 400."
     },
     "reflection": "Wofür wäre ein Teil deines Geldes gedacht? Du kannst dem Ziel einen Namen geben, ohne eine Sparsumme festzulegen.",

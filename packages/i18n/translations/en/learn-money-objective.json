@@ -45,11 +45,7 @@
     },
     "q2": {
       "question": "In our $600 trip example, $200 was set aside. How much remained?",
-      "options": [
-        "$200",
-        "$400",
-        "$600"
-      ],
+      "options": ["$200", "$400", "$600"],
       "explanation": "600 − 200 = 400."
     },
     "reflection": "What would you like some money to be for? You can name it without deciding how much to save.",

@@ -45,11 +45,7 @@
     },
     "q2": {
       "question": "En el viaje de 600 € ya había 200 € ahorrados. ¿Cuánto faltaba?",
-      "options": [
-        "200 €",
-        "400 €",
-        "600 €"
-      ],
+      "options": ["200 €", "400 €", "600 €"],
       "explanation": "600 − 200 = 400."
     },
     "reflection": "¿Para qué te gustaría que sirviera una parte de tu dinero? Puedes ponerle nombre sin decidir cuánto ahorrar.",
