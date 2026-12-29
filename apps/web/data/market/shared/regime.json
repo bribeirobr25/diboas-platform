@@ -1,11 +1,11 @@
 {
   "_comment": "Weekly refresh generated 2026-08-10 by apps/web/scripts/market-refresh/run.mjs (P2 fetch + fail-closed quality gate + shared engine) with editorial copy from generate.mjs (P3 template library; overrides in editorial-override.json). Cycle 2026-08-10: score 7 → 6, staying NEUTRAL_MIXED — REL-01 (BTC/Gold) flipped INACTIVE (ratio 14.947 vs 20-week trend 15.297). Structural signals anchor the confirmed July 31 monthly close per doc 02 §5.1 (BTC-02 + BTC-03 active; BTC-01 + BTC-04 inactive); weekly signals anchor the most recent confirmed Friday per source — NASDAQCOM/GC=F at 2026-08-07, DGS10/DTWEXBGS at 2026-07-31 (publication lag at the Monday 07:55 UTC run), M2SL at the June print (July due ~late August). ETF-01 evaluated UNAVAILABLE per doc 02 §10.1 while the Polygon shares-outstanding ledger warms up (4 of 5 weekly snapshots; first scorable evaluation expected ~2026-08-17). data_status carries the same source list as apps/web/data/market/data-status.json (byte-parity audit gate, F-M6). _translation_status sibling block tracks non-EN content review state per market-editorial.md §5.",
-  "score": 2,
+  "score": 3,
   "max_score": 14,
-  "regime_code": "HOSTILE",
-  "regime_label": "Hostile",
-  "environment_bias": "HOSTILE",
-  "last_updated_at": "2026-12-22T08:45:52.342Z",
+  "regime_code": "DEFENSIVE",
+  "regime_label": "Defensive",
+  "environment_bias": "DEFENSIVE",
+  "last_updated_at": "2026-12-29T09:25:27.522Z",
   "summary": {
     "en": {
       "short": "The score fell from 3 to 2 of 14 this week. That one point moves the reading from Defensive to Hostile, the lowest of our levels. The change came from US interest rates: the 10-year rate rose to 4.98%, just above its 20-week trend of 4.91%, so it no longer adds its point. Two points remain: the money in circulation, still on October's figure, and the fastest of Bitcoin's monthly gauges. Bitcoin's own monthly picture is the same as a week ago, because it still reads the November 30 close. The dollar moved a little further above its trend, and Bitcoin lost ground to both gold and the Nasdaq. The Nasdaq itself rose and sits about 0.9% below its trend.",
@@ -25,7 +25,7 @@
         "Bitcoin lost ground to the Nasdaq: it sits 28.3% below its 20-week trend (1.84 against 2.56), a wider gap than a week ago, so it adds no point",
         "The Nasdaq rose to 24,888 but is still about 0.9% below its own 20-week trend of 25,104, so it adds no point"
       ],
-      "plain": "With this update, the measure of money going into and out of the big Bitcoin funds (ETF flows) counts again, with new data. It adds no points this time, so its return does not change the score. Counting only the other measures, the score fell from 3 to 2 of 14. The monthly reading is hostile: nearly all of our measures are working against Bitcoin. What we're watching: whether the wider market rises above its own trend, and whether the dollar turns soft."
+      "plain": "The score rose from 2 to 3 of 14 this week, which moves the reading to a higher level. Over the month, the reading is defensive: more of what we track leans against the price than for it. What we're watching: whether the wider market stays above its own trend, and whether the dollar turns soft."
     },
     "pt-BR": {
       "short": "A nota caiu de 3 para 2 de 14 nesta semana. Esse ponto a menos tira a leitura de Defensivo e a coloca em Hostil, o mais baixo dos nossos níveis. A mudança veio dos juros americanos: a taxa de 10 anos subiu para 4,98%, logo acima da sua tendência de 20 semanas, de 4,91%, e por isso deixou de somar o seu ponto. Restam dois pontos: o dinheiro na praça, ainda com o dado de outubro, e o mais rápido dos medidores mensais do Bitcoin. O quadro mensal do próprio Bitcoin é o mesmo de uma semana atrás, porque ainda lê o fechamento de 30 de novembro. O dólar ficou um pouco mais acima da sua tendência, e o Bitcoin perdeu terreno para o ouro e para a Nasdaq. Já a Nasdaq subiu e está cerca de 0,9% abaixo da sua tendência.",
@@ -45,7 +45,7 @@
         "O Bitcoin perdeu terreno para a Nasdaq: está 28,3% abaixo da sua tendência de 20 semanas (1,84 contra 2,56), uma distância maior do que há uma semana, então não soma ponto",
         "A Nasdaq subiu para 24.888, mas ainda está cerca de 0,9% abaixo da sua própria tendência de 20 semanas, de 25.104, então não soma ponto"
       ],
-      "plain": "A partir desta atualização, o medidor do dinheiro entrando e saindo dos grandes fundos de Bitcoin (fluxos de ETF) volta a contar, com dados novos. Desta vez ele não soma pontos, então a volta dele não muda a nota. Contando só os outros medidores, a nota caiu de 3 para 2 de 14. A leitura do mês é hostil: quase todos os nossos medidores estão pesando contra o Bitcoin. O que estamos observando: se o mercado amplo passa para cima da própria tendência, e se o dólar fica fraco."
+      "plain": "A nota subiu de 2 para 3 de 14 nesta semana, o que leva a leitura para um nível mais alto. No mês, a leitura é defensiva: mais do quadro pende contra o preço do que a favor. O que estamos observando: se o mercado amplo se mantém acima da própria tendência, e se o dólar fica fraco."
     },
     "es": {
       "short": "La puntuación bajó de 3 a 2 de 14 esta semana. Ese punto de menos lleva la lectura de Defensivo a Hostil, el más bajo de nuestros niveles. El cambio vino de los intereses en Estados Unidos: el tipo a 10 años subió al 4,98%, justo por encima de su tendencia de 20 semanas, del 4,91%, y por eso ya no suma su punto. Quedan dos puntos: el dinero en circulación, todavía con el dato de octubre, y el más rápido de los medidores mensuales de Bitcoin. El panorama mensual del propio Bitcoin es el mismo que hace una semana, porque todavía lee el cierre del 30 de noviembre. El dólar se alejó un poco más por encima de su tendencia, y Bitcoin perdió terreno frente al oro y frente al Nasdaq. El Nasdaq, en cambio, subió y está alrededor de un 0,9% por debajo de su tendencia.",
@@ -65,7 +65,7 @@
         "Bitcoin perdió terreno frente al Nasdaq: está un 28,3% por debajo de su tendencia de 20 semanas (1,84 frente a 2,56), una distancia mayor que hace una semana, así que no suma ningún punto",
         "El Nasdaq subió a 24.888, pero todavía está alrededor de un 0,9% por debajo de su propia tendencia de 20 semanas, de 25.104, así que no suma ningún punto"
       ],
-      "plain": "Desde esta actualización, el indicador del dinero que entra y sale de los grandes fondos de Bitcoin (flujos de ETF) vuelve a contar, con datos nuevos. Esta vez no suma puntos, así que su regreso no cambia la puntuación. Contando solo los demás indicadores, la puntuación bajó de 3 a 2 de 14. La lectura del mes es hostil: casi todos nuestros indicadores están en contra de Bitcoin. Lo que observamos: si el mercado amplio sube por encima de su propia tendencia, y si el dólar pasa a estar débil."
+      "plain": "La puntuación subió de 2 a 3 de 14 esta semana, lo que lleva la lectura a un nivel más alto. En el mes, la lectura es defensiva: la balanza está inclinada en contra del precio. Lo que observamos: si el mercado amplio se mantiene por encima de su propia tendencia, y si el dólar pasa a estar débil."
     },
     "de": {
       "short": "Der Wert ist diese Woche von 3 auf 2 von 14 gefallen. Dieser eine Punkt verschiebt die Einordnung von Defensiv zu Ungünstig, der niedrigsten unserer Stufen. Der Grund sind die US-Zinsen: Der Zehnjahreszins stieg auf 4,98% und liegt knapp über seinem 20-Wochen-Trend von 4,91%, deshalb bringt er seinen Punkt nicht mehr. Zwei Punkte bleiben: das Geld im Umlauf, weiterhin mit dem Oktober-Wert, und der schnellste der monatlichen Messwerte von Bitcoin. Das Monatsbild von Bitcoin selbst ist dasselbe wie vor einer Woche, weil es weiterhin den Schluss vom 30. November liest. Der Dollar hat sich noch etwas weiter nach oben von seinem Trend entfernt, und Bitcoin hat gegenüber Gold und dem Nasdaq an Boden verloren. Der Nasdaq selbst ist gestiegen und liegt rund 0,9% unter seinem Trend.",
@@ -85,7 +85,7 @@
         "Bitcoin hat gegenüber dem Nasdaq an Boden verloren: Er liegt 28,3% unter seinem 20-Wochen-Trend (1,84 gegenüber 2,56), ein größerer Abstand als vor einer Woche; das bringt keinen Punkt",
         "Der Nasdaq stieg auf 24.888, liegt aber noch rund 0,9% unter seinem eigenen 20-Wochen-Trend von 25.104; er bringt keinen Punkt"
       ],
-      "plain": "Mit diesem Update zählt die Kennzahl für das Geld, das in die großen Bitcoin-Fonds hinein- und wieder herausfließt (ETF-Zuflüsse), wieder mit, auf Basis neuer Daten. Diesmal bringt sie keine Punkte, ihre Rückkehr ändert den Wert also nicht. Nur die übrigen Kennzahlen gezählt, sank der Wert von 3 auf 2 von 14. Die Lage im Monat ist ungünstig: Fast alle unsere Kennzahlen arbeiten gegen Bitcoin. Worauf wir achten: ob der breitere Markt über seinen eigenen Trend steigt und ob der Dollar schwach wird."
+      "plain": "Der Wert ist diese Woche von 2 auf 3 von 14 gestiegen; damit kommt die Einordnung auf eine höhere Stufe. Im Monat ist die Lage defensiv: Ein größerer Teil des Feldes neigt sich gegen den Preis als dafür. Worauf wir achten: ob der breitere Markt über seinem eigenen Trend bleibt und ob der Dollar schwach wird."
     }
   },
   "signal_groups": [
@@ -155,20 +155,20 @@
         "es": "Fortaleza relativa",
         "de": "Relative Stärke"
       },
-      "status": "WEAK",
-      "points_awarded": 0,
+      "status": "MIXED",
+      "points_awarded": 1,
       "max_points": 3,
       "summary": {
-        "en": "Bitcoin is behind in its comparisons: it is doing worse than gold and the Nasdaq on the weekly trend (0 of 3 points).",
-        "pt-BR": "O Bitcoin está atrás nas suas comparações: vai pior que o ouro e a Nasdaq na tendência semanal (0 de 3 pontos).",
-        "es": "Bitcoin va por detrás en sus comparaciones: le va peor que al oro y al Nasdaq en la tendencia semanal (0 de 3 puntos).",
-        "de": "Bitcoin liegt in seinen Vergleichen zurück: Im Wochentrend schlägt es sich schlechter als Gold und der Nasdaq (0 von 3 Punkten)."
+        "en": "Bitcoin's comparisons are split: Bitcoin is behind both gold and the Nasdaq, but the wider market itself is above its own trend (1 of 3 points).",
+        "pt-BR": "As comparações do Bitcoin estão divididas: o Bitcoin vai pior que o ouro e a Nasdaq, mas o mercado amplo está acima da própria tendência (1 de 3 pontos).",
+        "es": "Las comparaciones de Bitcoin están divididas: a Bitcoin le va peor que al oro y al Nasdaq, pero el mercado amplio está por encima de su propia tendencia (1 de 3 puntos).",
+        "de": "Bitcoins Vergleiche sind geteilt: Bitcoin liegt hinter Gold und dem Nasdaq, doch der breitere Markt selbst liegt über seinem eigenen Trend (1 von 3 Punkten)."
       }
     }
   ],
   "data_status": {
     "overall_confidence": "HIGH",
-    "last_successful_update_at": "2026-12-22T08:45:52.342Z",
+    "last_successful_update_at": "2026-12-29T09:25:27.522Z",
     "sources": [
       {
         "source": "in-repo:monthlyPrices.json (BTC)",
@@ -183,8 +183,8 @@
         "source": "FRED:DGS10",
         "status": "FRESH",
         "last_updated_at": "2026-12-18T00:00:00Z",
-        "expected_next_update_at": "2026-12-25T20:00:00Z",
-        "stale_after": "2027-01-01T20:00:00Z",
+        "expected_next_update_at": "2027-01-01T20:00:00Z",
+        "stale_after": "2027-01-08T20:00:00Z",
         "delayed_after": "2027-01-01T00:00:00Z",
         "message": "US 10-year constant-maturity yield. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
       },
@@ -192,48 +192,48 @@
         "source": "FRED:DTWEXBGS",
         "status": "FRESH",
         "last_updated_at": "2026-12-18T00:00:00Z",
-        "expected_next_update_at": "2026-12-25T20:00:00Z",
-        "stale_after": "2027-01-01T20:00:00Z",
+        "expected_next_update_at": "2027-01-01T20:00:00Z",
+        "stale_after": "2027-01-08T20:00:00Z",
         "delayed_after": "2027-01-01T00:00:00Z",
         "message": "Broad trade-weighted U.S. dollar index (FRED DTWEXBGS), a different index from the ICE DXY. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
       },
       {
         "source": "FRED:M2SL",
         "status": "FRESH",
-        "last_updated_at": "2026-10-01T00:00:00Z",
-        "expected_next_update_at": "2026-12-25T20:00:00Z",
-        "stale_after": "2027-01-31T00:00:00Z",
-        "delayed_after": "2026-12-25T20:00:00Z",
-        "message": "US M2 money stock, monthly. October 2026 print landed (anchor 2026-10-01); the November print is due ~late December."
+        "last_updated_at": "2026-11-01T00:00:00Z",
+        "expected_next_update_at": "2027-01-25T20:00:00Z",
+        "stale_after": "2027-02-28T00:00:00Z",
+        "delayed_after": "2027-01-25T20:00:00Z",
+        "message": "US M2 money stock, monthly. November 2026 print landed (anchor 2026-11-01); the December print is due ~late January."
       },
       {
         "source": "FRED:NASDAQCOM",
         "status": "FRESH",
-        "last_updated_at": "2026-12-18T00:00:00Z",
-        "expected_next_update_at": "2026-12-25T20:00:00Z",
-        "stale_after": "2027-01-01T20:00:00Z",
-        "delayed_after": "2027-01-01T00:00:00Z",
-        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-18)."
+        "last_updated_at": "2026-12-25T00:00:00Z",
+        "expected_next_update_at": "2027-01-01T20:00:00Z",
+        "stale_after": "2027-01-08T20:00:00Z",
+        "delayed_after": "2027-01-08T00:00:00Z",
+        "message": "Nasdaq Composite close. Weekly signal anchored at the most recent confirmed Friday close (2026-12-25)."
       },
       {
         "source": "Yahoo:GC=F",
         "status": "FRESH",
-        "last_updated_at": "2026-12-18T00:00:00Z",
-        "expected_next_update_at": "2026-12-25T20:00:00Z",
-        "stale_after": "2027-01-01T20:00:00Z",
-        "delayed_after": "2027-01-01T00:00:00Z",
-        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-18."
+        "last_updated_at": "2026-12-25T00:00:00Z",
+        "expected_next_update_at": "2027-01-01T20:00:00Z",
+        "stale_after": "2027-01-08T20:00:00Z",
+        "delayed_after": "2027-01-08T00:00:00Z",
+        "message": "Gold futures front-month — SUBSTITUTE for the retired FRED LBMA series (methodology drift D-gold-2026-05-29). Weekly anchor 2026-12-25."
       },
       {
         "source": "Store:ETF (estimated net flows)",
         "status": "FRESH",
-        "last_updated_at": "2026-12-22T07:37:26.971Z",
-        "reference_week_end": "2026-12-18",
-        "expected_next_update_at": "2026-12-29T00:00:00Z",
-        "stale_after": "2027-01-09T00:00:00Z",
-        "delayed_after": "2026-12-30T00:00:00Z",
+        "last_updated_at": "2026-12-29T08:24:45.819Z",
+        "reference_week_end": "2026-12-25",
+        "expected_next_update_at": "2027-01-05T00:00:00Z",
+        "stale_after": "2027-01-16T00:00:00Z",
+        "delayed_after": "2027-01-06T00:00:00Z",
         "confidence_effect": null,
-        "message": "Estimated net flows of the US spot Bitcoin ETFs, weekly totals from our own store. Four full weeks to 2026-12-18."
+        "message": "Estimated net flows of the US spot Bitcoin ETFs, weekly totals from our own store. Four full weeks to 2026-12-25."
       }
     ],
     "delayed_sources": [],
