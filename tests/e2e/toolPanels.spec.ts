@@ -17,6 +17,8 @@ const PLACES = [
   ['/learn/seventy-percent', '/tools/money-jobs'],
   ['/learn/clearing-debt', '/tools/money-jobs'],
   ['/learn/putting-it-together', '/tools/money-jobs'],
+  ['/learn/where-saving-can-come-from', '/tools/money-jobs'],
+  ['/learn/saving-at-your-pace', '/tools/goal-savings'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
   ['/learn/growth-is-not-a-straight-line', '/tools/asset-history'],
   ['/learn/monetary-reforms', '/tools/inflation-impact'],
