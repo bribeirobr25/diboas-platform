@@ -59,7 +59,7 @@ export interface FAQAccordionVariantConfig {
   };
 }
 
-// Shared default settings — consumed by the per-surface configs (strategies, protocols).
+// Shared default settings — consumed by the per-surface configs (protocols; strategies until P34).
 export const DEFAULT_FAQ_ACCORDION_SETTINGS: FAQAccordionSettings = {
   enableAnimations: true,
   animationDuration: 400,

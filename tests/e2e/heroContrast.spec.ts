@@ -217,8 +217,8 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
 }
 
 // The 1024 px switch to the gradient, a wide screen, and the centred heroes: protocols (the
-// dark one, since /strategies was removed in P34, 5.1136) and tools (light; the only page left on the short-screen rule since
-// Learn dropped its hero, docs #393), with a landscape phone.
+// dark one, since /strategies was removed in P34, 5.1136) and tools (light; the only page left
+// on the short-screen rule since Learn dropped its hero, docs #393), with a landscape phone.
 const MORE: { path: string; width: number; height: number }[] = [
   ...LOCALES.flatMap((l) => [
     { path: `/${l}`, width: 1024, height: 768 },

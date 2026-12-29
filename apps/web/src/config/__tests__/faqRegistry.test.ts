@@ -4,11 +4,11 @@
  * The canonical FAQ content store is `packages/i18n/translations/{locale}/faq.json`.
  * These tests fail if:
  *   - a registry id (topic or surface) has no entry in `faq.json` (drift);
+ *   - a `faq.json` item is named by no topic or surface (the reverse; plan P34, `5.1136`);
  *   - a surface's item count/order changes (visible-regression guard, R3);
- *   - the `safeStrategy` A/B answer stops resolving per wallet architecture (R4);
  *   - the /help FAQPage JSON-LD `mainEntity` goes empty again (E10 regression);
- *   - the migrated `strategies.json#faq` / `protocols.json#faq` content stores
- *     reappear (kill-list — the fragmentation the consolidation removed).
+ *   - the migrated `protocols.json#faq` content store reappears, or `strategies.json`
+ *     (deleted with `/strategies` in P34) comes back (kill-list).
  */
 
 import { describe, it, expect } from 'vitest';

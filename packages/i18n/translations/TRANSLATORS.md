@@ -42,7 +42,7 @@ The following constraints come from the GTM Playbook §7 and were ratified for L
 - **Avoid** post-2008 trigger language. Words like "inversión arriesgada", "rentabilidad garantizada", or any phrasing that echoes the bank-bailout / preferentes-scandal era.
 - **Prefer** "ahorro inteligente" (smart saving), "poner el dinero a trabajar" (put money to work), "rendimiento" (yield/return).
 - **Voice:** Peninsular Spanish, "tú" form (informal second-person singular). Avoid Latin American constructions and vocabulary unless the term genuinely has no Peninsular equivalent.
-- **Number formatting:** thousands separator `.`, decimal separator `,` — same as German. Currency symbol `€` after the number is more common in ES retail copy (e.g., `1.300 €`), but the existing diBoaS copy in `es/strategies.json` uses `€1.300` (symbol before) for consistency with other EUR locales. Match the existing convention.
+- **Number formatting:** thousands separator `.`, decimal separator `,` — same as German. Currency symbol `€` after the number is more common in ES retail copy (e.g., `1.300 €`), and the existing diBoaS Spanish copy writes it that way too (e.g., `100 €` in `es/landing-b2c.json`). Match the existing convention.
 - **Regulatory:** regulatory and disclaimer wording is Legal's. Do not invent new disclaimer text.
 
 ---

@@ -182,7 +182,7 @@
   --text-primary-accessible: #0f766e; /* Teal-700: 4.85:1 on white — use for text on white */
   /* W2 (audit/2026-05-08): emerald-600 (#059669) measures 3.76:1 in axe — fails AA.
    * Bumped to emerald-700 (#047857) which is 5.53:1 on white. Affects FeeTable
-   * "Free" labels and StrategiesPageContent fee row. */
+   * "Free" labels (and, until P34 removed /strategies, its fee row). */
   --text-success-accessible: #047857; /* Emerald-700: 5.53:1 on white */
   --text-error-accessible: #dc2626; /* Red-600: 4.63:1 contrast */
   /* W2: accessible variant of the brand teal for clickable text on light bg.
@@ -236,7 +236,7 @@
 
   /* WebGL scene palette — read at runtime by useWebGLScene (NOT for component CSS).
      Values match the awwwards prototypes the cinematic heroes replicate:
-     liquid-capital (fluid), data-cinematic (wireframe/particles). */
+     liquid-capital (fluid), data-cinematic (particles; its wireframe terrain left with /strategies, P34). */
   --scene-ink: #06120f; /* liquid-capital dark fluid base (business) */
   --scene-gold: #ecbe82; /* cinematic gold — filament/accent (hue-aligned to --accent-gold) */
   --scene-emerald: #2dd4bf; /* teal-400 — bright "data" teal (unified on the brand ramp) */
