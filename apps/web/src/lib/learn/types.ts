@@ -2,7 +2,7 @@
  * Learn Center domain types.
  *
  * Phase 1 refactor (learn redesign plan, 2026-07-15): the registry is the
- * single source of truth for the 7-talk "Basics" series. Adding a talk is one
+ * single source of truth for the 7-talk "Basics" series and the extra talks (docs #465). Adding a talk is one
  * registry entry + its translation namespace (+ a PAGE_SEO_CONFIG entry when
  * it goes live); the invariants test makes every sync point fail loudly.
  */

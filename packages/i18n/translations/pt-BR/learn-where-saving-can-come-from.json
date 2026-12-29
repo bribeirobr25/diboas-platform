@@ -36,7 +36,7 @@
   "quiz": {
     "q1": {
       "question": "Na pizza inventada, quanto poderia sobrar em uma ocasião?",
-      "options": ["R$ 75.", "R$ 40.", "R$ 35."],
+      "options": ["R$ 75", "R$ 40", "R$ 35"],
       "explanation": "75 − 35 = 40, contando o custo da alternativa."
     },
     "q2": {

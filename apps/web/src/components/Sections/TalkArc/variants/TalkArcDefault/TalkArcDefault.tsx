@@ -22,7 +22,8 @@ interface TalkArcDefaultProps {
 const GROUPS: readonly LessonGroup[] = ['growth', 'space', 'debt', 'practice'];
 
 /**
- * The 7 talks in series (spine) order, under three topics (docs #393). One
+ * The 7 talks in series (spine) order, under three topics (docs #393), then the two extra talks under a fourth,
+ * unnumbered (docs #465). One
  * ordered list per topic, its `start` continuing the count: a list cannot hold headings between
  * its items. The registry invariants keep each topic contiguous along the spine.
  *

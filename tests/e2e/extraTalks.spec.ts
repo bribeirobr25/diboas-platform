@@ -36,8 +36,9 @@ for (const locale of LOCALES)
         await expect(page.locator('html')).toHaveAttribute('lang', locale);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.lesson.h1);
         await expect(page.getByText(learn.arc.extraBadge, { exact: true })).toBeVisible();
-        // Never numbered ("Talk 0 of 7").
-        expect(await page.locator('main').textContent()).not.toMatch(/\b0\b.{0,4}(of|de|von)\s7/);
+        // Never numbered: no "Talk N of 7" badge of any number (the pattern read from the catalogue).
+        const numbered = new RegExp(learn.arc.badge.replace('{n}', '\\d+'));
+        expect(await page.locator('main').textContent()).not.toMatch(numbered);
         const row = page.locator(`nav[aria-label="${learn.talkNav.label}"] a`);
         expect(
           await row.evaluateAll((links) =>
@@ -49,10 +50,16 @@ for (const locale of LOCALES)
         );
         expect(wide, `${width}`).toBe(false);
       }
-      const axe = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze();
-      expect(axe.violations.map((v) => v.id)).toEqual([]);
+      // axe at the narrowest and the widest screen.
+      for (const width of [320, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}/learn/${talk}`);
+        await settled(page);
+        const axe = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+          .analyze();
+        expect(axe.violations.map((v) => `${width}: ${v.id}`)).toEqual([]);
+      }
       expect(errors).toEqual([]);
     });
 
@@ -93,30 +100,40 @@ test('opens the calculator in place: Money Jobs in A, goal savings in B', async 
   }
 });
 
+const FOCUS: Record<(typeof TALKS)[number], string> = {
+  'where-saving-can-come-from': '50% 35%',
+  'saving-at-your-pace': '50% 24%',
+};
+
 test('keeps the faces in the hero banner and every word inside at twice the text size', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const talk of TALKS) {
-    await page.goto(`/de/learn/${talk}`);
-    await settled(page);
-    const position = await page
-      .locator('header img')
-      .first()
-      .evaluate((img) => getComputedStyle(img).objectPosition);
-    expect(position).toMatch(/^50% (35|24)%$/);
-    await page.evaluate(() => {
-      document.documentElement.style.fontSize = '200%';
-    });
-    const overflowing = await page.evaluate(
-      () =>
-        [...document.querySelectorAll('main h1, main h2, main p, main a, main button')].filter(
-          (e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible'
-        ).length
-    );
-    expect(overflowing).toBe(0);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
-    ).toBe(true);
-  }
+  for (const width of [320, 390])
+    for (const talk of TALKS) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`/de/learn/${talk}`);
+      await settled(page);
+      const position = await page
+        .locator('header img')
+        .first()
+        .evaluate((img) => getComputedStyle(img).objectPosition);
+      expect(position).toBe(FOCUS[talk]);
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+      // Every block of text: none wider than its own box, whatever its overflow, and the page no wider than the screen.
+      const cut = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            'main h1, main h2, main h3, main p, main li, main button, main summary'
+          ),
+        ]
+          .filter((e) => e.scrollWidth > e.clientWidth + 1)
+          .map((e) => `${e.tagName}: ${(e.textContent ?? '').slice(0, 40)}`)
+      );
+      expect(cut, `${talk} ${width}`).toEqual([]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
+      ).toBe(true);
+    }
 });

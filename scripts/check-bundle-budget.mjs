@@ -92,7 +92,7 @@ const BUDGETS = {
   // talks 2-7 land as 24 LAZY per-locale i18n chunks (~103 KB total JS,
   // ~4 KB each, loaded only when that talk page is visited in that
   // locale). Content growth, not library weight; the series is complete
-  // at 7 talks. 4900 keeps the accidental-heavy-import guard meaningful.
+  // at 7 talks (9 with the two extra talks of docs #465). 4900 keeps the accidental-heavy-import guard meaningful.
   // Recalibrated 2026-08-13 (Market Macro M3, PR #502; was 4900, clean
   // baseline hit 4919): the activation adds 8 LAZY per-locale i18n chunks
   // (market-bitcoin + market-backdrop x4 locales, ~2-8 KB each — the

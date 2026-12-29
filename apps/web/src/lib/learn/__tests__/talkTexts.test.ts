@@ -1,5 +1,5 @@
 /**
- * The approved texts of the seven talks, pinned per language (docs #413, `LEARN_WORK.md` section 0).
+ * The approved texts of the seven talks and the two extra ones (docs #465), pinned per language (docs #413, `LEARN_WORK.md` section 0).
  *
  * A fingerprint of every text in a talk's own catalogue, with its name and line from `learn.json`. A swapped, lost, untranslated or edited
  * text changes it. When a text changes ON PURPOSE (approved), update the line this test prints.
@@ -66,13 +66,13 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
   // The two extra talks (docs #465), from the handoff's scripts as plan L26 records them.
   'where-saving-can-come-from': [
     '6188e0deb5172d4b',
-    'db8a554c92227c03',
+    'fbae5bb41860f197',
     '913b69dd49383380',
     'd7f054a4cecb5656',
   ],
   'saving-at-your-pace': [
     'ccebcd5d46467d9c',
-    '1730aa56de31027b',
+    'f8751b47decf0f19',
     'd938ff85e92d2a7b',
     '48c38af7cbfb1a28',
   ],

@@ -37,7 +37,7 @@
   "quiz": {
     "q1": {
       "question": "Seis passos de R$ 100 somam quanto?",
-      "options": ["R$ 600.", "R$ 100.", "R$ 6.000."],
+      "options": ["R$ 600", "R$ 100", "R$ 6.000"],
       "explanation": "6 × 100 = 600; é só a soma dos valores, sem juros."
     },
     "q2": {

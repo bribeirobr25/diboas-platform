@@ -34,35 +34,105 @@ const sum = (text: string) => {
   return r === +z;
 };
 
+/** Every number written in a paragraph, in order ("R$ 1.000" and "$1,000" read as 1000). */
+const numbers = (text: string) =>
+  [...text.matchAll(/\d[\d.,]*\d|\d/g)].map((m) => Number(m[0].replace(/[.,](?=\d{3}\b)/g, '')));
+/** The count words of the examples, as each language writes them. */
+const WORDS: Record<string, { a: [string, string]; b: [string, string, string] }> = {
+  'pt-BR': { a: ['quatro', 'cinco'], b: ['Seis', 'oito', 'cinco'] },
+  en: { a: ['Four', 'five'], b: ['Six', 'eight', 'five'] },
+  es: { a: ['cuatro', 'cinco'], b: ['Seis', 'ocho', 'cinco'] },
+  de: { a: ['vier', 'fünf'], b: ['Sechs', 'acht', 'fünf'] },
+};
+const SIX_MONTHS: Record<string, string> = {
+  'pt-BR': 'seis meses',
+  en: 'six months',
+  es: 'seis meses',
+  de: 'sechs Monaten',
+};
+
+/**
+ * A promise, a return or praise about money, told from the shipped denials by its context: "isn't a promise",
+ * "doesn't guarantee", "no interest or expected return is needed" are honest; "earns a return" and "guaranteed" are
+ * not (plan L26 section 10).
+ */
+const DENIALS =
+  /(?:doesn't|does not|isn't|is not|don't need|não é|não garante|nem garante|não é preciso|no es|no garantiza|ni garantiza|no hace falta|ist kein|keine|garantiert nicht|nicht garantiert|brauchst du keine)[^.;]{0,60}/gi;
+const CLAIM =
+  /\b(earns?|guarantee\w*|promis\w*|best|safe|rendimento|rende\b|garant\w*|promess\w*|melhor|seguro|rentabilidad|rendimiento|promet\w*|mejor|segur[oa]|Rendite|Zinsen bringt|garantiert|Versprechen|verspricht|beste[nrsm]?|sicher(e[nrsm]?)?)\b/i;
+const claims = (text: string) => text.replace(DENIALS, ' ').match(CLAIM)?.[0];
+
+it('should tell a claim from a denial', () => {
+  for (const honest of [
+    "Your way of saving can change; it isn't a promise.",
+    "You don't need an interest rate or expected return to understand the simple division above.",
+    "Comparing costs doesn't set money aside or guarantee that it will be available.",
+    'O jeito de guardar pode mudar; não é uma promessa.',
+    'Ein Kostenvergleich legt kein Geld zurück und garantiert nicht, dass etwas übrig bleibt.',
+    'Vielleicht bestellt die Person lieber.',
+  ])
+    expect(claims(honest), honest).toBeUndefined();
+  for (const claim of [
+    'This habit earns a return.',
+    'A guaranteed $100 a month.',
+    'O melhor jeito de guardar.',
+    'Das ist die beste Art zu sparen.',
+    'Das ist eine sichere Sache.',
+  ])
+    expect(claims(claim), claim).toBeDefined();
+});
+
 describe.each(SUPPORTED_LOCALES.map((l) => [l]))('the extra talks in %s', (locale) => {
   const a = read(locale, `learn-${A}`);
   const b = read(locale, `learn-${B}`);
 
-  it('should add up in the invented pizza and subscription example', () => {
-    const [full, cooked, diff, four, five, sub1, sub2, subDiff] = amounts(
-      locale,
-      a.beat2.intro.join(' ')
-    );
-    expect(full - cooked).toBe(diff);
-    expect([4 * diff, 5 * diff]).toEqual([four, five]);
+  it('should add up in the invented pizza and subscription example, every number read from the text', () => {
+    const [pizza, subscription] = a.beat2.intro;
+    const [full, cooked, diff, four, five, ...rest] = numbers(pizza);
+    expect(rest, 'no other number in the pizza paragraph').toEqual([]);
+    expect([full - cooked, 4 * diff, 5 * diff]).toEqual([diff, four, five]);
+    for (const word of WORDS[locale].a) expect(pizza).toContain(word);
+    const [sub1, sub2, subDiff, ...more] = numbers(subscription);
+    expect(more).toEqual([]);
     expect(sub1 - sub2).toBe(subDiff);
-    // The quiz: its right answer (b) is the difference, and its explanation is a true sum.
+    // The quiz: its right answer is the difference, and its explanation uses the talk's own figures.
     expect(amounts(locale, a.quiz.q1.options[LESSONS[A].blocks.quiz!.correctIndexes[0]])).toEqual([
       diff,
     ]);
+    expect(numbers(a.quiz.q1.explanation)).toEqual([full, cooked, diff]);
     expect(sum(a.quiz.q1.explanation)).toBe(true);
   });
 
-  it('should add up in the four ways of saving', () => {
-    const text = b.beat2.intro.join(' ');
-    const seen = amounts(locale, text);
-    expect(seen).toEqual(expect.arrayContaining([600, 100, 75]));
-    expect([6 * 100, 8 * 75, 10 + 15 + 20 + 25 + 30, 600 / 6]).toEqual([600, 600, 100, 100]);
-    for (const step of ['10', '15', '20', '25', '30']) expect(text).toContain(step);
+  it('should add up in the four ways of saving, every number read from the text', () => {
+    const [equal, pace, date, noGoal] = b.beat2.intro;
+    const [goal, step, stepAlt, ...rest] = numbers(equal);
+    expect(rest).toEqual([]);
+    const [six, eight, fiveSteps] = WORDS[locale].b;
+    expect(equal).toContain(six);
+    expect(equal).toContain(eight);
+    expect([6 * step, 8 * stepAlt]).toEqual([goal, goal]);
+    const [target, ...steps] = numbers(pace);
+    const together = steps.pop();
+    expect(pace).toContain(fiveSteps);
+    expect(steps).toHaveLength(5);
+    expect(steps.reduce((x, y) => x + y, 0)).toBe(target);
+    expect(together).toBe(target);
+    const [byDate, monthly, ...dateRest] = numbers(date);
+    expect(dateRest).toEqual([]);
+    expect(date).toContain(SIX_MONTHS[locale]);
+    expect(byDate / 6).toBe(monthly);
+    expect(numbers(noGoal)).toEqual([]);
     expect(amounts(locale, b.quiz.q1.options[LESSONS[B].blocks.quiz!.correctIndexes[0]])).toEqual([
-      600,
+      goal,
     ]);
+    expect(numbers(b.quiz.q1.explanation)).toEqual([6, step, goal]);
     expect(sum(b.quiz.q1.explanation)).toBe(true);
+  });
+
+  it('should make no promise, return claim or praise about money in either talk', () => {
+    const strings = (o: unknown): string[] =>
+      typeof o === 'string' ? [o] : Object.values(o as object).flatMap(strings);
+    for (const text of [...strings(a), ...strings(b)]) expect(claims(text), text).toBeUndefined();
   });
 
   it('should keep the right answers on what they say: not yet saved, and revisit the plan', () => {
@@ -85,8 +155,13 @@ describe.each(SUPPORTED_LOCALES.map((l) => [l]))('the extra talks in %s', (local
   });
 
   it('should promise no Practice feature that is not live (the release-ordering wrap, plan L26)', () => {
-    expect(b.beat3.wrap.join(' ')).not.toMatch(
+    const wrap = b.beat3.wrap.join(' ');
+    expect(wrap).not.toMatch(
       /meta vinculada|linked to a goal|vinculada a una meta|verknüpften Ziel/
+    );
+    // No challenge, goal contribution or confirmation step: those are Practice features not yet live.
+    expect(wrap).not.toMatch(
+      /desafio|challenge|reto|Challenge|contribu|aportaci|Einzahlung|confirma|bestätig/i
     );
   });
 });
@@ -107,7 +182,18 @@ describe('the number of talks the site states (plan L26)', () => {
     }
     expect(PAGE_SEO_CONFIG['learn/conversations'].title).toMatch(/^Nine\b/);
     const llms = readFileSync(path.resolve(__dirname, '../../../../public/llms.txt'), 'utf8');
-    expect(llms).not.toMatch(/\b[Ss]even (short )?conversations\b/);
+    expect(llms).not.toMatch(/\b[Ss]even (short )?(conversations|talks)\b/);
+    // "a series of seven" names the numbered talks: the number of core talks, in each language.
+    const SEVEN: Record<string, string> = {
+      en: 'seven',
+      'pt-BR': 'sete',
+      es: 'siete',
+      de: 'sieben',
+    };
+    const core = Object.values(LESSONS).filter((l) => l.kind === 'core').length;
+    expect(core).toBe(7);
+    for (const locale of SUPPORTED_LOCALES)
+      expect(read(locale, 'learn-library').pageIntro.conversations).toContain(SEVEN[locale]);
     expect(llms.match(/\b[Nn]ine (short )?conversations\b/g)).toHaveLength(2);
   });
 });

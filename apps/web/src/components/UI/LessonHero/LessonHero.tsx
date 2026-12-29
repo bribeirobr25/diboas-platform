@@ -13,7 +13,7 @@ interface LessonHeroProps {
   title: string;
   /** Way back to the list, above everything else. */
   back?: ReactNode;
-  /** "Talk n of 7" (already translated). */
+  /** "Talk n of 7", or "Extra conversation" for an extra talk (already translated). */
   badge?: string;
   /** One-sentence summary (already translated). */
   intro?: string;

@@ -1,7 +1,7 @@
 /**
  * Lesson registry.
  *
- * Single source of truth for the 7-talk "Basics" series: slugs, namespaces,
+ * Single source of truth for the talks: the 7-talk "Basics" series and the two extra talks (docs #465): slugs, namespaces,
  * status (D-2 weekly drip: flip 'announced' -> 'live' per release), the
  * series spine (prev/next), read times, and per-talk block composition.
  *
@@ -218,7 +218,7 @@ export function getAnnouncedLessons(): LessonMetadata[] {
 }
 
 /**
- * The 7 talks in series order, walked along the prev/next spine from the head
+ * The 7 numbered talks in series order (never the extra ones), walked along the prev/next spine from the head
  * (the talk with no `prev`). Phase 2: the TalkArc renders this, so series
  * order is derived from the spine, never from object-key order or a
  * hand-numbered list. The `lessons` param exists for test fixtures; the
@@ -270,12 +270,15 @@ export function getPrevLiveLesson(
   return prev?.status === 'live' ? prev : undefined;
 }
 
-/** The live extra talks (docs #465), in registry order: A, then B. */
+/**
+ * The extra talks (docs #465) in registry order, A then B, live or announced, as getSeriesLessons returns the numbered
+ * ones: an announced extra talk shows as a coming card, and callers that need live talks filter by status.
+ */
 export function getExtraLessons(
   lessons: Readonly<Partial<Record<LessonId, LessonMetadata>>> = LESSONS
 ): LessonMetadata[] {
   return (Object.values(lessons).filter(Boolean) as LessonMetadata[]).filter(
-    (l) => l.kind === 'extra' && l.status === 'live'
+    (l) => l.kind === 'extra'
   );
 }
 
@@ -287,5 +290,6 @@ export function getPairedLiveLesson(
 ): LessonMetadata | undefined {
   const id = lesson.pair?.[side];
   const other = id ? lessons[id] : undefined;
-  return other?.status === 'live' ? other : undefined;
+  // Only another live extra talk: a pairing never leads into the numbered series.
+  return other?.status === 'live' && other.kind === 'extra' ? other : undefined;
 }
