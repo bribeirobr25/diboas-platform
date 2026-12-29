@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -93,7 +93,7 @@ function dismiss151(){
 }
 function accept151(){const fn=action151;action151=null;pop151.close();fn?.()}
 function persist151(k,v,retry,then){
- if(ro7){warn161(t(newer7m));return false}
+ if(ro7){warn161(t(paused7m));return false}
  if(invalidLocal||k.endsWith('goals')&&(get(k),invalidLocal)){render();return false}
  if(k.endsWith('goals')&&!(x=>shape193(x)&&goodGoals192(x))(JSON.parse(JSON.stringify(v)))){warn161(t('A alteração não passou na conferência. Nada foi salvo.|The change failed a safety check. Nothing was saved.|El cambio no superó la comprobación. No se guardó nada.|Die Änderung bestand die Prüfung nicht. Nichts wurde gespeichert.'));return false}
  const raw=JSON.stringify(v)
@@ -306,7 +306,9 @@ async function sync193(){
  // an older page erased: the database follows, and the mark was about what is gone
  if(!await try194(async()=>{await tx193('readwrite',s=>{s.clear();s.put({cur:now,old:[...e.old,e.cur]},'epoch')});return true})){if(now!==generation){reload193(true);return false}truth193=null;return true}
  g=null;if(now===generation)had194=false;if(!mark194()?.print||!mark194().mine)drop194(mark193)
+ r.e={cur:now,old:[...e.old,e.cur]};delete r.n;delete r.g;r.x={}
  }
+ if(now!==generation){reload193(true);return false}
  if(newer7(r))return true
  if(e&&!strays194(now)){want194='erased';return true}
  if(now!==generation){reload193(true);return false}
@@ -368,8 +370,9 @@ async function commit193(raw){
 const bc193=(()=>{try{return new BroadcastChannel(lock193)}catch{return null}})();
 if(bc193)bc193.onmessage=()=>refresh193();
 // ---- V20.7 new local records: their own keys beside the goals, never inside them ----
-const newer7m='Uma versão mais nova do Practice salvou seus dados, e esta versão não consegue alterá-los com segurança. Seus dados continuam como estão. Você pode navegar; as alterações estão pausadas.|A newer version of Practice saved your data, and this version cannot change it safely. Your data are kept as they are. You can look around; changes are paused.|Una versión más reciente de Practice guardó tus datos, y esta versión no puede cambiarlos con seguridad. Tus datos se mantienen como están. Puedes mirar; los cambios están en pausa.|Eine neuere Version von Practice hat deine Daten gespeichert, und diese Version kann sie nicht sicher ändern. Deine Daten bleiben, wie sie sind. Du kannst dich umsehen; Änderungen sind pausiert.',
- damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nada foi sobrescrito. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';
+const newer7m='Uma versão mais nova do Practice salvou seus dados, e esta versão não consegue alterá-los com segurança. Seus dados continuam como estão. Você pode navegar; as alterações estão pausadas.|A newer version of Practice saved your data, and this version cannot change them safely. Your data stay as they are. You can look around; changes are paused.|Una versión más reciente de Practice guardó tus datos, y esta versión no puede modificarlos de forma segura. Tus datos siguen tal como están. Puedes navegar; los cambios están en pausa.|Eine neuere Version von Practice hat deine Daten gespeichert, und diese Version kann sie nicht ohne Risiko ändern. Deine Daten bleiben, wie sie sind. Du kannst dich umsehen; Änderungen sind pausiert.',
+ paused7m='As alterações estão pausadas.|Changes are paused.|Los cambios están en pausa.|Änderungen sind pausiert.',
+ damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nenhum dado foi substituído. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Deine Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';
 // a value counts only in the generation that wrote it, and only while the epoch record names that generation
 function read7(r){
  const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];
@@ -377,7 +380,7 @@ function read7(r){
  const v=r.x?.[k];rec7.base[k]=v===undefined?null:v;if(v===undefined)continue;
  if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}
  let d=null;try{d=v.v===1&&typeof v.raw==='string'?JSON.parse(v.raw):null}catch{}
- if(d===null||typeof d!=='object'||k==='rc1'&&!(Array.isArray(d)&&d.every(link7ok))){rec7.damaged.push(k);continue}
+ if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
  rec7.vals[k]=d
  }
  rec7.status=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null?'unknown':'durable'
@@ -386,9 +389,10 @@ function read7(r){
 function newer7(r){
  const n=r.n,fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7,was=ro7;
  if(n===undefined)drop194(need7k);else set194(need7k,JSON.stringify(Number.isInteger(n?.r)?n.r:build7+1));
- ro7=!fine;read7(r);
+ const blindWas=blind7;ro7=!fine;read7(r);blind7=ro7&&!!r.g&&!parse193(r.g.raw);
  if(ro7){if(r.g){had194=true;if(parse193(r.g.raw))truth193=r.g.raw}}
- if(ro7!==was)drawn193=null;
+ // a sentinel no goals text equals, so the next refresh draws again (never a JSON goals text; the goals may be null in this state)
+ if(ro7!==was||blind7!==blindWas)drawn193='ro7:redraw';
  return ro7
 }
 function note7(){
@@ -400,24 +404,30 @@ function note7(){
 }
 // a receipt names the goal, the operation's own id x, the run, its state, and the goal's revision and history it acknowledged
 const link7ok=c=>!!c&&typeof c==='object'&&typeof c.goal==='string'&&typeof c.x==='string'&&typeof c.run==='string'&&typeof c.state==='string'&&Number.isSafeInteger(c.rev)&&typeof c.h==='string';
+// a challenge run list: objects, each with its own id, never two with the same id (increment 5 adds the rest of a run)
+const ch7ok=d=>Array.isArray(d)&&d.every(r=>!!r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.id==='string'&&r.id!=='')&&new Set(d.map(r=>r.id)).size===d.length;
 const prefix7=(g,i)=>hash193(JSON.stringify((g.events||[]).slice(0,i+1)));
+// a receipt acknowledges the goal's whole history at its revision: an equal revision reached another way (an old build's
+// write after "Continue with this copy") is a different history, and pauses (Simulation 2, seed 37013)
+const whole7=g=>prefix7(g,(g.events||[]).length-1);
 // every difference pauses; only an exact match of a pending receipt may be credited, and nothing here writes a goal
 function link7(c,goals){
+ if(rec7.damaged.length)return 'paused:damaged'
  const hits=[];for(const g of goals||[])(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});
  if(!hits.length)return 'orphan';if(hits.length>1)return 'conflict';
- const [g,i]=hits[0];if(g.id!==c.goal)return 'conflict';
- if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(prefix7(g,i)!==c.h)return 'paused:history';
+ const [g]=hits[0];if(g.id!==c.goal)return 'conflict';
+ if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(whole7(g)!==c.h)return 'paused:history';
  return c.state==='pending'?'creditable':c.state
 }
 // contributions that carry an x with no receipt: ordinary, never credited again
 const loose7=goals=>{const own=new Set((rec7.vals.rc1||[]).map(c=>c.x));return (goals||[]).flatMap(g=>(g.events||[]).filter(v=>v&&typeof v.x==='string'&&!own.has(v.x)).map(v=>v.x))};
 // one transaction: the goals when given, the changed records and the epoch record, each compared with what this page read
 async function commit7(raw,changes){
- const keys=Object.keys(changes);if(!keys.length||keys.some(k=>!keys7.includes(k)))throw Error('key');
+ const keys=Object.keys(changes);if(keys.some(k=>!keys7.includes(k))||!keys.length&&raw==null)throw Error('key');
  if(ro7||keys.some(k=>rec7.damaged.includes(k)))return false;
  // never goals this page could not read back: every build would then refuse the whole state
  if(raw!=null&&!parse193(raw))return false;
- const gb=base193;let undo=null,need;
+ const gb=base193,gone=[];let undo=null,need;
  if(raw!=null){undo=prove194(raw,gb!=null&&vault.getItem(goals193)===gb,gb==null);if(!undo)throw Error('mark')}
  const want={};for(const k of keys)want[k]=changes[k]==null?null:{v:1,gen:generation,raw:JSON.stringify(changes[k])};
  const was=k=>rec7.base[k]==null?null:JSON.stringify(rec7.base[k]);
@@ -431,7 +441,7 @@ async function commit7(raw,changes){
  for(const k of keys)if((got[k]===undefined?null:JSON.stringify(got[k]))!==was(k))return;
  if(!e)s.put({cur:generation,old:[]},'epoch');
  // left over from an erase: another generation, or written while the epoch record was missing
- for(const k of keys7)if(!keys.includes(k)&&got[k]!==undefined&&(!e||!got[k]||got[k].gen!==generation))s.delete(k);
+ for(const k of keys7)if(!keys.includes(k)&&got[k]!==undefined&&(!e||!got[k]||got[k].gen!==generation)){s.delete(k);gone.push(k)}
  if(raw!=null)s.put({raw,seen:older193(got.goals)},'goals');
  for(const k of keys){if(want[k])s.put(want[k],k);else s.delete(k)}
  out(true)
@@ -442,7 +452,9 @@ async function commit7(raw,changes){
  if(!ok){undo?.();return false}
  if(raw!=null){truth193=base193=raw;had194=true;settle194(raw);copy193(raw)}
  for(const k of keys){rec7.base[k]=want[k];if(want[k])rec7.vals[k]=changes[k];else delete rec7.vals[k]}
- rec7.residue=[];rec7.epoch=true;rec7.status='durable';set194(rec7k,'1');
+ // what the cleanup deleted is gone from this page's base too, so its next save compares with the truth
+ for(const k of gone)rec7.base[k]=null;
+ rec7.residue=[];rec7.epoch=true;rec7.status='durable';if(keys7.some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k);
  bc193?.postMessage({k:[...(raw!=null?['goals']:[]),...keys]});return true
 }
 // a goals write of this page re-acknowledges only the links that reconcile before it; a paused link stays paused
@@ -450,18 +462,35 @@ async function commit7(raw,changes){
 function reack7(list,raw){
  let before=[];try{before=JSON.parse(base193||'[]')}catch{}const after=JSON.parse(raw);
  return list.map(c=>{
- if(/^(paused|orphan|conflict)/.test(link7(c,before)))return c;
- const hits=[];for(const g of after)(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});
+ const was=link7(c,before),hits=[];for(const g of after)(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});
+ // a receipt new in this very write (its x only in the new goals) keeps what its writer set
+ if(was==='orphan'&&hits.length===1)return c;
+ // a link that did not reconcile stays paused: the pause is written, so a later catch-up never credits it
+ if(/^(paused|orphan|conflict)/.test(was))return c.state==='pending'&&was!=='paused:damaged'?{...c,state:'paused'}:c;
  if(hits.length!==1||hits[0][0].id!==c.goal)return c;
- return {...c,rev:hits[0][0].rev,h:prefix7(hits[0][0],hits[0][1])}
+ return {...c,rev:hits[0][0].rev,h:whole7(hits[0][0])}
  })
 }
 function ack7(raw){return commit7(raw,{rc1:reack7(rec7.vals.rc1||[],raw)})}
-// for the screens of the next increment: one save under the cross-tab lock, never longer than ten seconds
+// for the screens of the next increment: one save under the cross-tab lock, never longer than ten seconds.
+// The form for every change derived from what is stored: save7(build). build(goals, records) runs under the lock on the
+// goals and records read fresh there, and returns {raw?, changes} (raw: the new goals text), or null when there is
+// nothing left to do ('already'). The value form save7(changes, raw) writes only over what this page held when it
+// called: a record another tab changed since then, or goals the new text does not continue, write nothing (no lost update)
 async function save7(changes,raw=null){
  if(volatile||!navigator.locks)return 'session';
+ const build=typeof changes==='function'?changes:null,held=build?null:Object.fromEntries(Object.keys(changes||{}).map(k=>[k,JSON.stringify(rec7.base[k]??null)]));
  const ctl=new AbortController,give=setTimeout(()=>ctl.abort(),10000);
- try{return await navigator.locks.request(lock193,{signal:ctl.signal},async()=>{clearTimeout(give);if(!await sync193())return 'gone';if(want194)return 'gate';if(ro7)return 'readonly';if(off193)return 'unknown';
+ try{return await navigator.locks.request(lock193,{signal:ctl.signal},async()=>{clearTimeout(give);if(!await sync193())return 'gone';if(want194)return 'gate';if(ro7)return 'readonly';
+ // limited mode: the database is not this page's to write, so nothing was written (never 'unknown')
+ if(off193)return 'limited';
+ if(build){const cur=now193(),out=build(cur==null?[]:JSON.parse(cur),JSON.parse(JSON.stringify(rec7.vals)));if(out==null)return 'already';
+ if(typeof out!=='object'||!out.changes||typeof out.changes!=='object'||out.raw!=null&&typeof out.raw!=='string')return 'failed';changes=out.changes;raw=out.raw??null}
+ else{for(const k in held)if(JSON.stringify(rec7.base[k]??null)!==held[k])return 'changed';
+ if(raw!=null){const cur=now193();if(cur!=null&&cur!==raw){let a,b;try{a=JSON.parse(raw);b=JSON.parse(cur)}catch{return 'changed'}if(!Array.isArray(a)||!Array.isArray(b)||!follows193(a,b))return 'changed'}}}
+ if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';
+ // never a record this build would read back as damaged
+ if(changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';
  // a goals change re-acknowledges the links that reconciled, as every other goals write of this build does
  if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}
  return await commit7(raw,changes)?'saved':'changed'})}
@@ -474,8 +503,8 @@ const key7=()=>'k7-'+(++n7)+'-'+Math.random().toString(36).slice(2,10),int7=(v,a
  id7=v=>typeof v==='string'&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v)&&allGoals().some(g=>g.id===v),
  prefs7=v=>{if(v==='null')return true;if(typeof v!=='string')return false;try{const p=JSON.parse(v);return !!p&&!!findM(p.k)&&langs.includes(p.l)&&codes.includes(p.c)}catch{return false}},
  route7=v=>typeof v==='string'&&Object.hasOwn(routes,v),cat7=v=>H.categoryOrder.includes(v),
- types7={s:route7,uid:id7,archive:id7,i:v=>int7(v,0,H.history.length-1),pick:v=>Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(x=>int7(x,0,H.history.length-1)),k:cat7,filter:v=>v===''||cat7(v),period:v=>windows.includes(v),sort:v=>v===''||windows.some(w=>v===w+'d'||v===w+'a'),origin:route7,step:v=>int7(v,0,50),y:v=>int7(v,0,1e7),list:bool7,global:bool7,explore:bool7,external:bool7,change:bool7,fromPlan:bool7,reset:bool7,open22:v=>Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length<=200),generation:v=>v===generation,cur:v=>v===C,market:v=>!!findM(v),settingsAtEntry:prefs7,base:prefs7,k7:v=>typeof v==='string'&&/^k7-\d+-[0-9a-z]+$/.test(v)},
- needs7={goal:'uid',results:'uid',guide:'uid',history18:'uid',form:'uid',asset:'i',group:'k'};
+ types7={s:route7,uid:id7,archive:id7,i:v=>int7(v,0,H.history.length-1),pick:v=>Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(x=>int7(x,0,H.history.length-1)),k:cat7,filter:v=>v===''||cat7(v),period:v=>windows.includes(v),sort:v=>v===''||windows.some(w=>v===w+'d'||v===w+'a'),origin:route7,step:v=>int7(v,0,50),y:v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e7,list:bool7,global:bool7,explore:bool7,external:bool7,change:bool7,fromPlan:bool7,reset:bool7,open22:v=>Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length<=200),generation:v=>v===generation,cur:v=>v===C,market:v=>!!findM(v),settingsAtEntry:prefs7,base:prefs7,k7:v=>typeof v==='string'&&/^k7-\d+-[0-9a-z]+$/.test(v)},
+ needs7={goal:'uid',results:'uid',guide:'uid',form:'uid',asset:'i',group:'k'};
 function clean7(st){const o={};if(!st||typeof st!=='object'||Array.isArray(st))return o;for(const k in types7)if(Object.hasOwn(st,k)&&types7[k](st[k]))o[k]=st[k];return o}
 // a route without the field it needs opens Home: an older build would otherwise draw it and stop
 function settle7(r){if(r.s&&!(needs7[r.s]&&r[needs7[r.s]]==null))return r;const o={s:'home'};for(const k of ['cur','market','generation','k7'])if(r[k]!=null)o[k]=r[k];return o}
@@ -486,7 +515,7 @@ const push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},
 // an entry read back: typed fields only, the memory copy of this session unless masked, and the entry itself cleaned
 function unwire7(st){
  const o=clean7(st),m=o.k7&&!masked18?mem7.get(o.k7):null;let r={...o};
- if(m){if(m.monthly&&r.s==='goal'&&r.uid)r={...r,s:'monthly',m:m.m,rev:m.rev,token:m.token,adjust:m.adjust};if(m.q!=null&&['catalog','group'].includes(r.s))r.q=m.q}
+ if(m){if(m.monthly&&r.s==='goal'&&r.uid)r={...r,s:'monthly',m:m.m,rev:m.rev,token:m.token,adjust:m.adjust};if(m.q!=null&&['catalog','group','goal'].includes(r.s))r.q=m.q}
  r=settle7(r);if(st&&typeof st==='object'){const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(st))history.replaceState(w,'')}
  return r
 }
@@ -592,7 +621,7 @@ const msg193={
  erased:'Não salvo: os dados foram apagados em outra aba.|Not saved: the data was erased in another tab.|No guardado: los datos se borraron en otra pestaña.|Nicht gespeichert: Die Daten wurden in einem anderen Tab gelöscht.',
  second:'A segunda ação não foi salva, porque a anterior ainda estava em andamento.|The second action was not saved, because the previous one was still in progress.|La segunda acción no se guardó, porque la anterior seguía en curso.|Die zweite Aktion wurde nicht gespeichert, weil die vorige noch lief.',
  unknown:'Resultado desconhecido. Reabra para conferir.|Unknown result. Reopen to check.|Resultado incierto. Vuelve a abrir.|Ergebnis unklar. Erneut öffnen.',
- readonly:newer7m,
+ readonly:paused7m,
  saved:'Salvo.|Saved.|Guardado.|Gespeichert.',
  noerase:'Nada foi apagado.|Nothing was erased.|No se borró nada.|Nichts wurde gelöscht.',
  nosave:'Nada foi salvo.|Nothing was saved.|No se guardó nada.|Nichts wurde gespeichert.',
@@ -665,7 +694,7 @@ async function serialize161(fn,kind='save'){
  if(!volatile)set194(solo194,JSON.stringify([generation,hash193(w.raw),o?.epoch===generation?o.fresh:empty]));
  saved=true;return
  }
- saved=await (rec7.vals.rc1?.length?ack7(w.raw):commit193(w.raw));if(!saved)job.why='changed'
+ saved=await (rec7.vals.rc1?.length?ack7(w.raw):rec7.residue.length?commit7(w.raw,{}):commit193(w.raw));if(!saved)job.why='changed'
  };
  try{
  if(volatile)await body();
@@ -1220,7 +1249,7 @@ function move17(s,o={}){
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
- replace7({...R,y:scrollY,open22:open22()})
+ replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
  let uid=['home','goals','prefs'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render()
 }
@@ -2148,7 +2177,7 @@ function render(top=true,first=false){
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
   let navNames=[home(),t('Metas|Goals|Metas|Ziele'),catalog(),wealthLabel()]
  $('nav').innerHTML='<div class="shell">'+['home','goals','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navIcon22[i]}"/></svg>`+navNames[i],"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
- if(invalidLocal&&ro7){$('app').innerHTML='';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
+ if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
  limitedNote194()

@@ -78,6 +78,10 @@ async function tab(ctx: BrowserContext, build: 205 | 206 | 207 = 207, init?: str
   await p.goto(build === 207 ? '/en' : `/en?b=${build}`);
   await ready(p);
   await p.waitForTimeout(150);
+  // an old build really is old: it has no record API (audit C)
+  expect(await p.evaluate(() => typeof records7), String(build)).toBe(
+    build === 207 ? 'object' : 'undefined'
+  );
   return Object.assign(p, { errs });
 }
 
@@ -214,6 +218,10 @@ test('every difference pauses a link and nothing writes the goal (R3; Simulation
       records7.link(c, [{ ...g, events: [{ op: 'create', value: 1 }, g.events[1]] }]),
       records7.link(c, [g, { id: 'g2', rev: 1, events: [{ op: 'pay', x: 'x-9' }] }]),
       records7.link(c, [{ ...g, events: [g.events[0]] }]),
+      // the same revision, the same history up to x, a different one after it (Simulation 2, seed 37013)
+      records7.link({ ...c, h: prefix7({ events: [...g.events, { op: 'pay', value: 5 }] }, 2) }, [
+        { ...g, events: [...g.events, { op: 'pay', value: 7 }] },
+      ]),
       records7.loose([{ id: 'g3', events: [{ op: 'pay', x: 'x-free' }] }]),
     ];
   });
@@ -223,6 +231,7 @@ test('every difference pauses a link and nothing writes the goal (R3; Simulation
     'paused:history',
     'conflict',
     'orphan',
+    'paused:history',
     ['x-free'],
   ]);
 });
@@ -397,6 +406,19 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await ready(blocked);
   await expect(blocked.locator('#newer7')).toBeVisible();
   await expect(blocked.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
+  await blocked.close();
+  // the way out: Profile shows the erase, with its own confirmation, and it works (audit A1)
+  await n.evaluate(() => go('prefs'));
+  await expect(n.locator('#app')).toContainText('Clear local data');
+  await expect(n.locator('#newer7')).toBeVisible();
+  await n.evaluate(() => {
+    erase18();
+    accept151();
+  });
+  await n.waitForEvent('load');
+  await ready(n);
+  expect(await n.evaluate(() => [records7.readonly(), allGoals().length])).toEqual([false, 0]);
+  expect((await dump(n)).need).toBeUndefined();
 });
 
 test('read-only makes no reconcile write, not even a stray cleanup (plan 6.4)', async ({
@@ -449,7 +471,13 @@ test('a damaged record pauses only its own feature; goals keep working', async (
   expect(await n.evaluate(() => records7.damaged())).toEqual(['ch1']);
   expect(await create(n, 'Trip')).not.toBeNull();
   expect(await n.evaluate(() => records7.save({ ch1: [] }))).toBe('changed');
-  expect(await n.evaluate(() => records7.save({ rc1: [] }))).toBe('saved');
+  // linked steps are paused while any record is damaged: no new receipt, every link paused (audit A4, D6)
+  expect(await n.evaluate(() => records7.save({ rc1: [] }))).toBe('damaged');
+  expect(
+    await n.evaluate(() =>
+      records7.link({ goal: 'g', x: 'x', run: 'r', state: 'pending', rev: 1, h: 'h' }, [])
+    )
+  ).toBe('paused:damaged');
 });
 
 test('session-only never opens the database; limited mode is unknown, never empty (plan 6.6)', async ({
@@ -469,7 +497,8 @@ test('session-only never opens the database; limited mode is unknown, never empt
   const l = await tab(context, 207, limited);
   await l.evaluate(() => refresh193(true));
   expect(await l.evaluate(() => records7.status())).toBe('unknown');
-  expect(await l.evaluate(() => records7.save({ ch1: [] }))).toBe('unknown');
+  // limited mode writes nothing and says so with its own result (P38 review)
+  expect(await l.evaluate(() => records7.save({ ch1: [] }))).toBe('limited');
 });
 
 test('browser history holds no amount and no search text; Back restores them only in this session (R4; Simulation 1 case 7)', async ({
@@ -647,6 +676,934 @@ test('a seeded corpus from the old builds reads in V20.7, and what V20.7 writes 
   }
 });
 
+test('read-only with goals this build cannot use never shows empty balances; one short message per blocked action (audit B6, B5)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  // a newer build's goals record this build cannot parse, and no copy beside it
+  await n.evaluate(async () => {
+    await NW.put({
+      need: { r: 999 },
+      goals: { raw: '[{"id":"g-new","k":2,"events":[{"op":"future"}]}]', seen: [] },
+    });
+    localStorage.removeItem(space + 'BRL:goals');
+  });
+  await n.reload();
+  await ready(n);
+  await expect(n.locator('#newer7')).toBeVisible();
+  const text = await n.evaluate(() => $('app').innerText.trim());
+  expect(text).not.toMatch(/10[.,]000|credits/i);
+  // a goal action from a still-open screen: one short message, never the whole notice twice
+  const m = await tab(context);
+  await m.evaluate(() => NW.put({ need: { r: 999 } }));
+  await m.evaluate(() => refresh193(true));
+  await mutate(m, id!, 'pay', 10).catch(() => false);
+  const body = await m.evaluate(() => document.body.innerText);
+  expect(body.split('A newer version of Practice saved your data').length - 1).toBe(1);
+});
+
+test("an older page's erase is followed on the new store: nothing erased comes back (audit A2)", async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Erased goal');
+  await n.evaluate(() => NW.put({ need: { r: 999 } }));
+  // an old build's limited-mode erase: a new epoch and no copy here; the database still holds the old state
+  await n.evaluate(() => {
+    localStorage.setItem('db191:epoch', 'erased-elsewhere');
+    for (const k of Object.keys(localStorage))
+      if (k.startsWith('db191:v1:') || k === 'db191:store' || k === 'db191:solo')
+        localStorage.removeItem(k);
+  });
+  await n.reload();
+  await ready(n);
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => [records7.readonly(), allGoals().length, gate194 ?? ''])).toEqual([
+    false,
+    0,
+    '',
+  ]);
+  const d = await dump(n);
+  expect(Object.keys(d).sort()).toEqual(['epoch']);
+  expect(d.epoch.cur).toBe('erased-elsewhere');
+});
+
+test('a tab of an older generation reloads instead of staying read-only on a newer marker (audit A2)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  const g1 = await n.evaluate(() => generation);
+  await n.evaluate(async (g1) => {
+    await NW.put({ epoch: { cur: 'G2', old: [g1] }, need: { r: 999 } });
+    localStorage.setItem('db191:epoch', 'G2');
+  }, g1);
+  const loaded = n.waitForEvent('load');
+  await n.evaluate(() => refresh193(true)).catch(() => null);
+  await loaded;
+  await ready(n);
+  expect(await n.evaluate(() => [generation, records7.readonly()])).toEqual(['G2', true]);
+});
+
+test('a paused link stays paused after the goal catches up through later writes (audit A3)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
+  const older = (await dump(n)).goals.raw;
+  expect(await mutate(n, id!, 'pay', 5)).toBe(true);
+  expect(await linkOf(n, 'x-1')).toBe('creditable');
+  await n.close();
+  // "Continue with this copy" elsewhere: the goals go back to the older record that still holds x
+  const t2 = await tab(context);
+  await t2.evaluate(async (older) => {
+    await NW.put({ goals: { raw: older, seen: [] } });
+    localStorage.setItem(space + 'BRL:goals', older);
+  }, older);
+  await t2.reload();
+  await ready(t2);
+  expect(await linkOf(t2, 'x-1')).toBe('paused:lower');
+  // two ordinary pays of this build: the revision catches up and passes; the link must stay paused
+  expect(await mutate(t2, id!, 'pay', 5)).toBe(true);
+  expect(await linkOf(t2, 'x-1')).toMatch(/^paused/);
+  expect(await mutate(t2, id!, 'pay', 5)).toBe(true);
+  expect(await linkOf(t2, 'x-1')).toMatch(/^paused/);
+  expect(
+    await t2.evaluate(() => (records7.read('rc1') ?? []).find((c: any) => c.x === 'x-1')?.state)
+  ).toBe('paused');
+});
+
+test('a goals-only save clears residue and the record marker follows the records (audit A6, A9)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  await n.evaluate(() => NW.put({ ch1: { v: 1, gen: 'an-erased-generation', raw: '[]' } }));
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => records7.residue())).toEqual(['ch1']);
+  expect(await mutate(n, id!, 'pay', 10)).toBe(true);
+  expect((await dump(n)).ch1).toBeUndefined();
+  expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBeNull();
+  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBe('1');
+  expect(await n.evaluate(() => records7.save({ ch1: null }))).toBe('saved');
+  expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBeNull();
+});
+
+test('Practice history comes back on Back and on reload; scroll and the goal search too (audit B1, B3, B4)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  await n.evaluate(() => go('prefs'));
+  await n.evaluate(() => go('history18'));
+  expect(await n.evaluate(() => history.state.s)).toBe('history18');
+  await n.evaluate(() => go('home', { global: true }));
+  await n.goBack();
+  await expect.poll(() => n.evaluate(() => R.s)).toBe('history18');
+  await n.reload();
+  await ready(n);
+  expect(await n.evaluate(() => R.s)).toBe('history18');
+  // the open sections are kept only where they are restored (their titles may carry a goal's name)
+  expect(await n.evaluate(() => history.state)).not.toHaveProperty('open22');
+  // a fractional scroll position is kept (Firefox, zoom)
+  expect(
+    await n.evaluate(() => wire7({ s: 'catalog', y: 945.97, cur: C, market: M.key, generation }).y)
+  ).toBe(945.97);
+  // the goal screen's search text comes back on Back in this session, never in history
+  await n.evaluate((id) => go('goal', { uid: id }), id);
+  await n.evaluate(() => replace({ q: 'treasury' }));
+  expect(await n.evaluate(() => history.state)).not.toHaveProperty('q');
+  await n.evaluate(() => go('catalog', { global: true }));
+  await n.goBack();
+  await expect.poll(() => n.evaluate(() => [R.s, R.q])).toEqual(['goal', 'treasury']);
+  expect(n.errs).toEqual([]);
+});
+
+test('records stay byte-identical through a language and market change and a page-cache return (audit A5, plan 6.8)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  const before = await dump(n);
+  await n.evaluate(async () => {
+    settingsOpen();
+    L = 'de';
+    draft = 'DE';
+    choice = 'EUR';
+    await commitPrefs();
+  });
+  await n.evaluate(() => refresh193(true));
+  const after = await dump(n);
+  expect(after.ch1).toEqual(before.ch1);
+  expect(await n.evaluate(() => records7.read('ch1'))).toEqual([{ id: 'run-1' }]);
+  // returning from the page cache: the page re-reads under the lock and keeps the records
+  await n.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await n.waitForTimeout(300);
+  await ready(n);
+  expect(await n.evaluate(() => records7.read('ch1'))).toEqual([{ id: 'run-1' }]);
+  expect((await dump(n)).ch1).toEqual(before.ch1);
+  expect(n.errs).toEqual([]);
+});
+
+test('an erase from either side with the other build open removes the records, and the other tab follows (audit A5)', async ({
+  context,
+}) => {
+  await serveOld(context);
+  for (const eraser of [207, 206] as const) {
+    const n = await tab(context);
+    await create(n, 'Trip');
+    expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+    const o = await tab(context, 206);
+    const [from, other] = eraser === 207 ? [n, o] : [o, n];
+    const followed = other.waitForEvent('load');
+    await from.evaluate(() => {
+      erase18();
+      accept151();
+    });
+    await from.waitForEvent('load');
+    await followed;
+    await ready(n);
+    const d = await dump(n);
+    expect(Object.keys(d).sort(), String(eraser)).toEqual(['epoch']);
+    expect(await n.evaluate(() => [records7.read('ch1'), allGoals().length])).toEqual([null, 0]);
+    expect(o.errs, String(eraser)).toEqual([]);
+    await o.close();
+    await n.close();
+  }
+});
+
+test('a goals-only save writes the goals record exactly as V20.5 does for the same actions (audit A5)', async ({
+  context,
+}) => {
+  await serveOld(context);
+  const norm = (raw: string) =>
+    raw
+      .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, 'ID')
+      .replace(/"at":\d+/g, '"at":0');
+  const run = async (b: 205 | 207) => {
+    const p = await tab(context, b);
+    const id = await create(p, 'Trip');
+    await mutate(p, id!, 'pay', 25);
+    await mutate(p, id!, 'target', 300000);
+    const rec = (await dump(p)).goals;
+    await p.evaluate(() => {
+      erase18();
+      accept151();
+    });
+    await p.waitForEvent('load');
+    await p.close();
+    return { raw: norm(rec.raw), seen: rec.seen.length };
+  };
+  const a = await run(205);
+  const b = await run(207);
+  expect(b).toEqual(a);
+});
+
+test('a wider seeded corpus: every goal kind and operation, two time zones, reads in V20.7 and back in the old builds (audit A5, D8)', async ({
+  context,
+  browser,
+}) => {
+  const probe = await tab(context);
+  const base = new URL(probe.url()).origin;
+  await probe.close();
+  const zones = ['Europe/Berlin', 'America/Sao_Paulo', 'Asia/Tokyo', 'Pacific/Auckland'];
+  const states: string[] = [];
+  for (const [z, zone] of zones.entries()) {
+    const ctx = await browser.newContext({ baseURL: base, timezoneId: zone });
+    await serveOld(ctx);
+    for (const b of [205, 206] as const) {
+      const o = await tab(ctx, b);
+      let seed = (b + z) * 104729;
+      const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+      // the emergency fund (k 0) and the rule goal (k 1) once each, then ordinary goals (k 2)
+      for (const k of [0, 1])
+        await o.evaluate(async (k) => {
+          if (pop151.open) dismiss151();
+          openForm(k);
+          await new Promise((r) => setTimeout(r, 30));
+          if ($('amount')) $('amount').value = '1000';
+          if ($('p')) $('p').value = '100';
+          recalc();
+          await submitGoal();
+        }, k);
+      const ids: string[] = [];
+      for (let i = 0; i < 16; i++) {
+        const live = ids.filter((id) => true);
+        if (!live.length || rnd() < 0.25) {
+          const id = await create(o, 'G' + i);
+          if (id) ids.push(id);
+        } else {
+          const id = live[Math.floor(rnd() * live.length)];
+          const op = ['pay', 'pay', 'target', 'extend', 'close', 'finish'][Math.floor(rnd() * 6)];
+          const ok = await mutate(o, id, op, op === 'extend' ? 2 : 10 + Math.floor(rnd() * 90));
+          if (ok && (op === 'close' || op === 'finish')) ids.splice(ids.indexOf(id), 1);
+        }
+        states.push(await o.evaluate(() => now193() ?? '[]'));
+      }
+      await o.evaluate(() => {
+        erase18();
+        accept151();
+      });
+      await o.waitForEvent('load');
+      await o.close();
+    }
+    await ctx.close();
+  }
+  expect(states.length).toBe(128);
+  const n = await tab(context);
+  expect(await n.evaluate((l) => l.filter((s) => s !== '[]' && !parse193(s)).length, states)).toBe(
+    0
+  );
+  // what V20.7 writes (x and receipts beside every kind) reads in both old builds
+  const id = await create(n, 'Trip');
+  await payLinked(n, id!, 50, 'x-1');
+  await mutate(n, id!, 'close', 0);
+  const written = await n.evaluate(() => now193());
+  await serveOld(context);
+  for (const b of [205, 206] as const) {
+    const o = await tab(context, b);
+    expect(await o.evaluate((s) => !!parse193(s) && !invalidLocal, written), String(b)).toBe(true);
+    await o.close();
+  }
+});
+
+test('a goals text computed before another tab saved is refused, never written over it (lost update; coordinator finding)', async ({
+  context,
+}) => {
+  const a = await tab(context);
+  const id = await create(a, 'Trip');
+  const b = await tab(context);
+  await b.evaluate(() => refresh193(true));
+  // tab A builds its goals text from what it holds now
+  const stale = await a.evaluate((id) => {
+    const list = JSON.parse(now193());
+    const g = list.find((o: any) => o.id === id);
+    const d = new Date();
+    const dk = d.getFullYear() * 12 + d.getMonth();
+    g.p += 50;
+    g.monthlyPaid = (g.paid === dk ? g.monthlyPaid || 0 : 0) + 50;
+    g.paid = dk;
+    g.rev++;
+    g.events.push({ op: 'pay', value: 50, plan: null, at: Date.now(), label: g.name });
+    return JSON.stringify(list);
+  }, id);
+  // tab B saves a goal change in between
+  expect(await mutate(b, id!, 'pay', 10)).toBe(true);
+  const afterB = (await dump(b)).goals.raw;
+  // tab A's save under the lock must not overwrite it
+  expect(await a.evaluate((raw) => records7.save({ rc1: [] }, raw), stale)).toBe('changed');
+  expect((await dump(a)).goals.raw).toBe(afterB);
+  // the builder form runs on the goals read fresh under the lock, so both payments stay
+  expect(
+    await a.evaluate(
+      (id) =>
+        records7.save((list: any[]) => {
+          const g = list.find((o: any) => o.id === id);
+          const d = new Date();
+          const dk = d.getFullYear() * 12 + d.getMonth();
+          g.p += 50;
+          g.monthlyPaid = (g.paid === dk ? g.monthlyPaid || 0 : 0) + 50;
+          g.paid = dk;
+          g.rev++;
+          g.events.push({ op: 'pay', value: 50, plan: null, at: Date.now(), label: g.name });
+          return { raw: JSON.stringify(list), changes: { rc1: [] } };
+        }),
+      id
+    )
+  ).toBe('saved');
+  const pays = JSON.parse((await dump(a)).goals.raw)
+    .find((g: any) => g.id === id)
+    .events.filter((e: any) => e.op === 'pay')
+    .map((e: any) => e.value);
+  expect(pays).toEqual([10, 50]);
+});
+
+/** Plain IndexedDB writes and deletes, outside every build's code and outside the lock (audit C probes). */
+const putRaw = (p: Page, k: string, v: unknown) =>
+  p.evaluate(
+    ([k, v]) =>
+      new Promise<void>((ok) => {
+        const q = indexedDB.open('diboas-practice-v191', 1);
+        q.onsuccess = () => {
+          const d = q.result;
+          const x = d.transaction('kv', 'readwrite');
+          x.objectStore('kv').put(v, k);
+          x.oncomplete = () => {
+            d.close();
+            ok();
+          };
+        };
+      }),
+    [k, v] as const
+  );
+const delRaw = (p: Page, k: string) =>
+  p.evaluate(
+    (k) =>
+      new Promise<void>((ok) => {
+        const q = indexedDB.open('diboas-practice-v191', 1);
+        q.onsuccess = () => {
+          const d = q.result;
+          const x = d.transaction('kv', 'readwrite');
+          x.objectStore('kv').delete(k);
+          x.oncomplete = () => {
+            d.close();
+            ok();
+          };
+        };
+      }),
+    k
+  );
+
+test('a failed write of any one key leaves every key as it was, in both directions (audit C S1)', async ({
+  context,
+}) => {
+  for (const failing of ['goals', 'rc1', 'ch1', 'epoch']) {
+    const n = await tab(context);
+    const id = await create(n, 'Trip-' + failing);
+    if (failing === 'epoch') await n.evaluate(() => NW.put({ epoch: null }));
+    const before = await dump(n);
+    await n.evaluate((failing) => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (v: any, k: any) {
+        if (k === failing) throw new DOMException('refused', 'DataError');
+        return put.call(this, v, k);
+      };
+    }, failing);
+    const r = await n.evaluate(
+      async ([id, failing]) => {
+        const a = JSON.parse(now193());
+        const g = a.find((o: any) => o.id === id);
+        const d = new Date();
+        const dk = d.getFullYear() * 12 + d.getMonth();
+        g.p += 50;
+        g.monthlyPaid = (g.paid === dk ? g.monthlyPaid || 0 : 0) + 50;
+        g.paid = dk;
+        g.rev++;
+        g.events.push({
+          op: 'pay',
+          value: 50,
+          plan: null,
+          at: Date.now(),
+          label: g.name,
+          x: 'x-' + failing,
+        });
+        const i = g.events.length - 1;
+        const c = {
+          goal: id,
+          x: 'x-' + failing,
+          run: 'r',
+          state: 'pending',
+          rev: g.rev,
+          h: prefix7(g, i),
+        };
+        return records7.save({ rc1: [c], ch1: [{ id: 'run' }] }, JSON.stringify(a));
+      },
+      [id, failing] as const
+    );
+    expect(r, failing).not.toBe('saved');
+    const after = await dump(n);
+    expect(after, failing).toEqual(before);
+    await n.close();
+    await context.clearCookies();
+    const c = await tab(context);
+    await c.evaluate(() => {
+      erase18();
+      accept151();
+    });
+    await c.waitForEvent('load');
+    await c.close();
+  }
+});
+
+test('every malformed marker shape fails safe, in the boot read and in the commit (audit C S2)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  const open: unknown[] = [];
+  for (const v of [null, {}, { r: '1' }, { r: -1 }, { r: 1.5 }, 0, [], 'x']) {
+    await putRaw(n, 'need', v);
+    await n.evaluate(() => refresh193(true));
+    if (!(await n.evaluate(() => records7.readonly()))) open.push(v);
+    // the commit's own copy of the check refuses too, even when the page has not re-read
+    await n.evaluate(() => {
+      ro7 = false;
+    });
+    expect(await n.evaluate(() => commit7(null, { ch1: [] })), JSON.stringify(v)).toBe(false);
+  }
+  expect(open).toEqual([]);
+});
+
+test('read-only adopts no copy into the database (audit C S3)', async ({ context }) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  await putRaw(n, 'need', { r: 999 });
+  await delRaw(n, 'goals');
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => records7.readonly())).toBe(true);
+  expect((await dump(n)).goals).toBeUndefined();
+});
+
+test("an old build's history entry restored in V20.7 brings back no amount or search text (audit C S4)", async ({
+  context,
+}) => {
+  await serveOld(context);
+  const o = await tab(context, 206);
+  const id = await create(o, 'Trip');
+  await o.evaluate(() => {
+    go('catalog', { global: true });
+    replace({ q: 'treasury' });
+  });
+  const cat = await o.evaluate(() => history.state);
+  await o.evaluate((id) => {
+    go('goal', { uid: id });
+    const g = goal(id);
+    go('monthly', { rev: g.rev, m: 45000, token: 't-1', adjust: false });
+  }, id);
+  const monthly = await o.evaluate(() => history.state);
+  expect(monthly.m).toBe(45000);
+  await o.close();
+  const n = await tab(context);
+  await n.evaluate((w) => history.replaceState(w, ''), cat);
+  await n.reload();
+  await ready(n);
+  expect(await n.evaluate(() => [R.s, R.q ?? ''])).toEqual(['catalog', '']);
+  expect(await n.evaluate(() => history.state)).not.toHaveProperty('q');
+  // V20.6's monthly entry carries no memory key here: it opens Home (plan §17 deviation, safe)
+  await n.evaluate((w) => history.replaceState(w, ''), monthly);
+  await n.reload();
+  await ready(n);
+  expect(await n.evaluate(() => [R.s, R.m])).toEqual(['home', undefined]);
+  expect(await n.evaluate(() => history.state)).not.toHaveProperty('m');
+});
+
+test('x survives every goal edit of V20.7, with or without a receipt (audit C S5, S5b)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const res: [string, number, string][] = [];
+  for (const op of ['target', 'extend', 'close', 'finish']) {
+    const id = await create(n, 'T' + op);
+    expect(await payLinked(n, id!, 50, 'x-' + op)).toBe('saved');
+    const t = (await goalsOf(n)).find((g: any) => g.id === id).target;
+    await mutate(n, id!, op, op === 'target' ? t + 1000 : op === 'extend' ? 2 : 0);
+    const g = (await goalsOf(n)).find((g: any) => g.id === id);
+    res.push([
+      op,
+      (g.events || []).filter((e: any) => e.x === 'x-' + op).length,
+      await linkOf(n, 'x-' + op),
+    ]);
+  }
+  expect(res.filter(([, c, l]) => c !== 1 || l === 'orphan')).toEqual([]);
+  const id = await create(n, 'T');
+  expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ rc1: null }))).toBe('saved');
+  expect(await mutate(n, id!, 'pay', 5)).toBe(true);
+  expect((await dump(n)).goals.raw).toContain('"x":"x-1"');
+  // V20.7 never writes the newer-build marker (R2)
+  expect((await dump(n)).need).toBeUndefined();
+});
+
+test('every route and field with a wrong type, a numeric string or an out-of-range value is dropped, never coerced, both ways (audit C S6)', async ({
+  context,
+}) => {
+  await serveOld(context);
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  const out = await n.evaluate((id) => {
+    const base = { cur: C, market: M.key, generation };
+    const bad: Record<string, unknown[]> = {
+      uid: [3, '3', 'no-such-goal'],
+      archive: [true, 3, 'no-such-goal'],
+      i: ['3', -1, 99999, 1.5],
+      k: [3, 'nope'],
+      pick: ['1', [99999], [1, 1]],
+      period: [2025, 'never'],
+      step: ['2', -1, 51],
+      y: ['10', -1, 1e9, Number.NaN],
+      list: ['true', 1],
+      filter: [3, 'nope'],
+      sort: [3, 'nope'],
+      open22: ['x', [1]],
+    };
+    const routes = [
+      'goal',
+      'results',
+      'guide',
+      'form',
+      'asset',
+      'group',
+      'catalog',
+      'archive',
+      'history18',
+    ];
+    const rows: any[] = [];
+    for (const s of routes)
+      for (const [f, vals] of Object.entries(bad))
+        for (const v of vals) {
+          const w = wire7({ ...base, s, uid: id, [f]: v });
+          const back = unwire7({ ...base, s, uid: id, [f]: v });
+          const kept = f === 'uid' ? w.uid !== id && f in w : f in w;
+          rows.push({
+            s,
+            f,
+            v: String(v),
+            wire: w,
+            kept,
+            backKept: f !== 'uid' && f in back && back[f] === v,
+          });
+        }
+    return rows;
+  }, id);
+  expect(out.filter((r) => r.kept || r.backKept).map((r) => `${r.s}.${r.f}=${r.v}`)).toEqual([]);
+  // the shapes written for each route load safely in both old builds
+  const shapes = [...new Map(out.map((r) => [JSON.stringify(r.wire), r.wire])).values()];
+  for (const b of [205, 206] as const) {
+    const o = await tab(context, b);
+    for (const w of shapes) {
+      await o.evaluate((w) => history.replaceState(w, ''), w);
+      await o.reload();
+      await ready(o);
+      expect(
+        await o.evaluate(() => !$('app').hidden && $('app').innerHTML.length > 0),
+        `${b} ${JSON.stringify(w)}`
+      ).toBe(true);
+    }
+    expect(o.errs, String(b)).toEqual([]);
+    await o.close();
+  }
+});
+
+test('another tab is told: V20.7 re-reads records and goals without being asked (audit C S7)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'T');
+  const n2 = await tab(context);
+  await n2.evaluate(() => records7.save({ ch1: [{ id: 'run-9' }] }));
+  await expect
+    .poll(() => n.evaluate(() => records7.read('ch1')), { timeout: 3000 })
+    .toEqual([{ id: 'run-9' }]);
+  expect(await mutate(n2, id!, 'pay', 7)).toBe(true);
+  await expect
+    .poll(() => n.evaluate((id) => allGoals().find((g: any) => g.id === id).p, id), {
+      timeout: 3000,
+    })
+    .toBe(30007);
+});
+
+test('a record save gives up within ten seconds when another tab holds the lock (audit C S8)', async ({
+  context,
+}) => {
+  test.setTimeout(60_000);
+  const n = await tab(context);
+  await create(n, 'T');
+  const h = await tab(context);
+  await h.evaluate(() => {
+    navigator.locks.request('diboas-practice-v191', () => new Promise(() => {}));
+  });
+  const t0 = Date.now();
+  const r = await n.evaluate(() =>
+    Promise.race([
+      records7.save({ ch1: [] }),
+      new Promise((ok) => setTimeout(() => ok('still waiting'), 15000)),
+    ])
+  );
+  expect(r).toBe('busy');
+  expect(Date.now() - t0).toBeLessThan(14000);
+});
+
+test('records said to exist but none read are unknown, never empty (audit C S9)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'T');
+  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'a' }] }))).toBe('saved');
+  await delRaw(n, 'ch1');
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => records7.status())).toBe('unknown');
+});
+
+test('malformed receipts are damaged; x in another goal is a conflict; duplicate x is never re-acknowledged (audit C S10, S13)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'T');
+  await n.evaluate(() => NW.put({ rc1: { v: 1, gen: NW.gen(), raw: '[{"goal":1}]' } }));
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => records7.damaged())).toContain('rc1');
+  await n.evaluate(() => NW.put({ rc1: null }));
+  await n.evaluate(() => refresh193(true));
+  const v = await n.evaluate(() => {
+    const g = { id: 'g2', rev: 3, events: [{ op: 'create' }, { op: 'pay', x: 'x-9' }] };
+    const c = { goal: 'g1', x: 'x-9', run: 'r', state: 'pending', rev: 3, h: prefix7(g, 1) };
+    const dup = [g, { id: 'g1', rev: 3, events: [{ op: 'pay', x: 'x-9' }] }];
+    return [records7.link(c, [g]), records7.link({ ...c, goal: 'g2' }, dup)];
+  });
+  expect(v).toEqual(['conflict', 'conflict']);
+});
+
+test('goals written with receipts keep the seen list commit193 keeps (audit C S11)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'T');
+  expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
+  const prev = (await dump(n)).goals;
+  expect(await mutate(n, id!, 'pay', 5)).toBe(true);
+  const now = (await dump(n)).goals;
+  expect(now.seen).toEqual(
+    await n.evaluate((p) => [...(p.seen || []), hash193(p.raw)].slice(-300), prev)
+  );
+});
+
+test('the record commit compares every key: ch1, the goals base, the epoch, the marker (audit C S12)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  expect(await n.evaluate(() => records7.save({ ch1: [] }))).toBe('saved');
+  await n.evaluate(() => NW.put({ ch1: { v: 1, gen: NW.gen(), raw: '[]', other: true } }));
+  expect(await n.evaluate(() => commit7(null, { ch1: [] }))).toBe(false);
+  expect((await dump(n)).ch1.other).toBe(true);
+  await n.evaluate(() => refresh193(true));
+  // a goals base that moved since this page read it
+  const raw = await n.evaluate(() => now193());
+  await n.evaluate(async (id) => {
+    const a = JSON.parse(now193());
+    a.find((o: any) => o.id === id).name = 'Elsewhere';
+    await NW.put({ goals: { raw: JSON.stringify(a), seen: [] } });
+  }, id);
+  expect(await n.evaluate((raw) => commit7(raw, { ch1: [] }), raw)).toBe(false);
+  await n.evaluate(() => refresh193(true));
+  // an epoch moved by another tab
+  await n.evaluate(() => NW.put({ epoch: { cur: 'moved', old: [] } }));
+  expect(await n.evaluate(() => commit7(null, { ch1: [] }))).toBe(false);
+  await n.evaluate(() => NW.put({ epoch: { cur: NW.gen(), old: [] } }));
+  await n.evaluate(() => refresh193(true));
+  // a marker raised between the read and the write
+  await n.evaluate(() => NW.put({ need: { r: 999 } }));
+  expect(await n.evaluate(() => commit7(null, { ch1: [] }))).toBe(false);
+});
+
+test('erase removes the mark and both record values from localStorage (audit C S14)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'T');
+  await n.evaluate(() => records7.save({ ch1: [] }));
+  await n.evaluate(() => {
+    erase18();
+    accept151();
+  });
+  await n.waitForEvent('load');
+  await ready(n);
+  expect(
+    await n.evaluate(() =>
+      Object.keys(localStorage).filter((k) => /db191:store|need7|rec7/.test(k))
+    )
+  ).toEqual([]);
+});
+
+test('read-only covers preferences and the nickname too (audit C S15)', async ({ context }) => {
+  const n = await tab(context);
+  await create(n, 'T');
+  await putRaw(n, 'need', { r: 999 });
+  await n.evaluate(() => refresh193(true));
+  const before = await n.evaluate(() =>
+    JSON.stringify(Object.entries(localStorage).filter(([k]) => /prefs15|nick/.test(k)))
+  );
+  await n.evaluate(async () => {
+    try {
+      persist151(space + 'prefs15', { l: 'de' });
+      persist151(space + 'nick', 'X');
+    } catch {}
+    await new Promise((r) => setTimeout(r, 300));
+  });
+  expect(
+    await n.evaluate(() =>
+      JSON.stringify(Object.entries(localStorage).filter(([k]) => /prefs15|nick/.test(k)))
+    )
+  ).toBe(before);
+});
+
+test("a record write computed before another tab's record write is refused; the builder form keeps both (P38 review)", async ({
+  context,
+}) => {
+  const a = await tab(context);
+  await create(a, 'Trip');
+  expect(await a.evaluate(() => records7.save({ ch1: [{ id: 'first' }] }))).toBe('saved');
+  const h = await tab(context);
+  const hold = () =>
+    h.evaluate(() => {
+      navigator.locks.request(
+        'diboas-practice-v191',
+        () => new Promise((r) => ((window as any).release = r))
+      );
+    });
+  const theirs = {
+    v: 1,
+    gen: await h.evaluate(() => NW.gen()),
+    raw: '[{"id":"first"},{"id":"theirs"}]',
+  };
+  // tab A precomputes its write and waits for the lock; another writer changes ch1 meanwhile
+  await hold();
+  const pending = a.evaluate(() => records7.save({ ch1: [{ id: 'first' }, { id: 'mine' }] }));
+  await a.waitForTimeout(200);
+  await putRaw(h, 'ch1', theirs);
+  await h.evaluate(() => (window as any).release());
+  expect(await pending).toBe('changed');
+  expect((await dump(a)).ch1.raw).toBe(theirs.raw);
+  // the builder runs on what is stored under the lock: both runs stay
+  await hold();
+  const built = a.evaluate(() =>
+    records7.save((_goals: any[], r: any) => ({
+      changes: { ch1: [...(r.ch1 ?? []), { id: 'mine' }] },
+    }))
+  );
+  await a.waitForTimeout(200);
+  await putRaw(h, 'ch1', { ...theirs, raw: '[{"id":"first"},{"id":"theirs"},{"id":"third"}]' });
+  await h.evaluate(() => (window as any).release());
+  expect(await built).toBe('saved');
+  expect(await a.evaluate(() => records7.read('ch1').map((r: any) => r.id))).toEqual([
+    'first',
+    'theirs',
+    'third',
+    'mine',
+  ]);
+  // nothing left to do: the builder says so and nothing is written
+  const before = await dump(a);
+  expect(await a.evaluate(() => records7.save(() => null))).toBe('already');
+  expect(await dump(a)).toEqual(before);
+});
+
+test('a challenge run list that is not the stored shape is damaged, and is never written (P38 review)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  for (const raw of ['{}', '[1]', '[{"x":1}]', '[{"id":""}]', '[{"id":"a"},{"id":"a"}]', '[[]]']) {
+    await n.evaluate((raw) => NW.put({ ch1: { v: 1, gen: NW.gen(), raw } }), raw);
+    await n.evaluate(() => refresh193(true));
+    expect(await n.evaluate(() => records7.damaged()), raw).toEqual(['ch1']);
+  }
+  await n.evaluate(() => NW.put({ ch1: null }));
+  await n.evaluate(() => refresh193(true));
+  for (const bad of [[{}], [{ id: 'a' }, { id: 'a' }], {}, [{ goal: 1 }]])
+    expect(
+      await n.evaluate((bad) => records7.save({ ch1: bad }), bad as any),
+      JSON.stringify(bad)
+    ).toBe('failed');
+  expect(await n.evaluate(() => records7.save({ rc1: [{ goal: 1 }] }))).toBe('failed');
+  expect((await dump(n)).ch1).toBeUndefined();
+});
+
+test('an equal revision reached through an old build after an older copy pauses, never credits (Simulation 2, seed 37013)', async ({
+  context,
+}) => {
+  await serveOld(context);
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
+  const copy = (await dump(n)).goals.raw;
+  // V20.7 pays again: the receipt follows (revision +1)
+  expect(await mutate(n, id!, 'pay', 5)).toBe(true);
+  expect(await linkOf(n, 'x-1')).toBe('creditable');
+  // "Continue with this copy" brings back the state before that pay: lower, paused, and no V20.7 write follows
+  await n.evaluate(async (copy) => {
+    await NW.put({ goals: { raw: copy, seen: [] } });
+    localStorage.setItem(space + 'BRL:goals', copy);
+  }, copy);
+  await n.reload();
+  await ready(n);
+  expect(await linkOf(n, 'x-1')).toBe('paused:lower');
+  // an old build pays 7: the revision is level with the receipt again, the history after x is not
+  const o = await tab(context, 205);
+  expect(await mutate(o, id!, 'pay', 7)).toBe(true);
+  await o.close();
+  expect(await linkOf(n, 'x-1')).toBe('paused:history');
+});
+
+test('a record save keeps the other current record (audit C M16)', async ({ context }) => {
+  const n = await tab(context);
+  const id = await create(n, 'Trip');
+  expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
+  const rc1 = (await dump(n)).rc1;
+  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect((await dump(n)).rc1).toEqual(rc1);
+  expect(await n.evaluate(() => records7.save({ rc1: [] }))).toBe('saved');
+  expect(JSON.parse((await dump(n)).ch1.raw)).toEqual([{ id: 'run-1' }]);
+});
+
+test("read-only removes nothing, not even another generation's leftover keys (audit C M17)", async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  await n.evaluate(async () => {
+    localStorage.setItem('db191:v1:an-old-generation:BRL:goals', '[]');
+    await NW.put({ need: { r: 999 } });
+  });
+  await n.evaluate(() => refresh193(true));
+  expect(await n.evaluate(() => records7.readonly())).toBe(true);
+  expect(await n.evaluate(() => localStorage.getItem('db191:v1:an-old-generation:BRL:goals'))).toBe(
+    '[]'
+  );
+});
+
+test('a duplicate x in a V20.7 write leaves the receipt exactly as it was (audit C M18)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  const a = await create(n, 'A');
+  const b = await create(n, 'B');
+  expect(await payLinked(n, a!, 50, 'x-1')).toBe('saved');
+  const before = await n.evaluate(() => records7.read('rc1'));
+  // one goals write of this page: an ordinary pay on goal A, and x on a second goal too (no build writes a duplicate;
+  // seeded through the record API). The receipt must not follow A's new revision while x is found twice
+  expect(
+    await n.evaluate(
+      ([a, b]) =>
+        records7.save((list: any[]) => {
+          const g = list.find((o: any) => o.id === a);
+          const d = new Date();
+          const dk = d.getFullYear() * 12 + d.getMonth();
+          g.p += 5;
+          g.monthlyPaid = (g.paid === dk ? g.monthlyPaid || 0 : 0) + 5;
+          g.paid = dk;
+          g.rev++;
+          g.events.push({ op: 'pay', value: 5, plan: null, at: Date.now(), label: g.name });
+          list.find((o: any) => o.id === b).events[0].x = 'x-1';
+          return { raw: JSON.stringify(list), changes: {} };
+        }),
+      [a, b] as const
+    )
+  ).toBe('saved');
+  expect(await n.evaluate(() => records7.read('rc1'))).toEqual(before);
+  expect(await linkOf(n, 'x-1')).toBe('conflict');
+});
+
+test('an entry restored for a goal that no longer exists opens Home (audit C M20)', async ({
+  context,
+}) => {
+  const n = await tab(context);
+  await create(n, 'Trip');
+  const w = await n.evaluate(() => wire7({ s: 'catalog', cur: C, market: M.key, generation }));
+  await n.evaluate(
+    (w) =>
+      history.replaceState({ ...w, s: 'goal', uid: '00000000-0000-4000-8000-000000000000' }, ''),
+    w
+  );
+  await n.reload();
+  await ready(n);
+  expect(await n.evaluate(() => R.s)).toBe('home');
+  expect(await n.evaluate(() => history.state.s)).toBe('home');
+});
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
   pop151: any,
@@ -679,5 +1636,11 @@ declare const gate194: any,
   invalidLocal: any,
   saveMonthly: any,
   parse193: any,
-  commit7: any;
-declare let R: any, masked18: any;
+  commit7: any,
+  settingsOpen: any,
+  blind7: any,
+  hash193: any,
+  persist151: any,
+  unwire7: any,
+  commitPrefs: any;
+declare let R: any, masked18: any, L: any, draft: any, choice: any, ro7: any;

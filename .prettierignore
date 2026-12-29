@@ -16,3 +16,6 @@ apps/web/src/lib/btc-history/data/
 
 # Practice V20: the program file is named by the hash of its bytes (practiceV20.test.ts); formatting it would break that
 apps/sandbox/public/practice-v20/
+
+# Plan P37: make.py writes this fixture; it must stay byte-identical to that output (practiceV20.test.ts)
+apps/sandbox/src/__tests__/practiceV20.p37.json
