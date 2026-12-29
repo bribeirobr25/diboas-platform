@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { stripComments } from '@diboas/test-support';
 import { crisesTimeline } from '@/lib/financial-crises/data';
 import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
@@ -127,8 +128,9 @@ describe('the style of a story timeline', () => {
   });
 
   it('should never draw a photograph or an illustration larger than its own pixels (plan L25)', () => {
-    const picture = readFileSync(path.resolve(__dirname, '../TimelinePicture.tsx'), 'utf8');
-    const flat = picture.replace(/\s+/g, ' ');
+    const file = path.resolve(__dirname, '../TimelinePicture.tsx');
+    // Comments stripped first: a commented-out cap must not count (5.623).
+    const flat = stripComments(readFileSync(file, 'utf8'), file).replace(/\s+/g, ' ');
     expect(flat).toMatch(/style=\{\{ maxWidth: image\.width, maxHeight: image\.height \}\}/);
   });
 

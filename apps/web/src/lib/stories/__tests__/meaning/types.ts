@@ -19,7 +19,8 @@ export interface Meaning {
 /** "Seguro de depósitos" names an insurance, and is the only honest use of the word. */
 export const SAFE = {
   words: /\bsafe(r|st|ly|ty)?\b|\bsegur[oa]s?\b|\bsicher(e[rsnm]?|heit)?\b/i,
-  // A whole word before it: "tão seguro" is praise, "o seguro" is an insurance.
+  // A whole word before it: "tão seguro" is praise, "o seguro" is an insurance. "Segura um celular" is a hand that holds
+  // a phone (the stablecoins picture, plan L25), told by the article after it.
   allowed:
-    /(?<!\p{L})(o|el|ese|do|con|com|um|un) seguro( de depósitos)?(?! como| quanto| que)|seguro de depósitos/giu,
+    /(?<!\p{L})(o|el|ese|do|con|com|um|un) seguro( de depósitos)?(?! como| quanto| que)|seguro de depósitos|(?<!\p{L})segura uma?(?!\p{L})(?! vez\b)/giu,
 } as const;

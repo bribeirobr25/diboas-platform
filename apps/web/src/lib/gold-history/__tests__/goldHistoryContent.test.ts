@@ -71,7 +71,9 @@ describe('gold timeline', () => {
       'https://www.metmuseum.org/art/collection/search/656816',
       'https://archive.org/details/lahun-i.-the-treasure',
     ]);
-    const NECKLACE = /necklace|colar\b|collar\b|halskette|pectoral|peitoral|brustschmuck/i;
+    // Plurals and the other words for a necklace too (audit of plan L25).
+    const NECKLACE =
+      /necklace|colar(es)?\b|collar(es)?\b|halskette|gargantill|pectoral|peitoral|brustschmuck/i;
     for (const locale of SUPPORTED_LOCALES)
       expect(JSON.stringify(catalogue('gold-history', locale)), locale).not.toMatch(NECKLACE);
     expect(JSON.stringify(goldEvents)).not.toMatch(NECKLACE);

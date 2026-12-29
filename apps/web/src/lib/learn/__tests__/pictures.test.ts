@@ -55,7 +55,9 @@ const timelines = [goldTimeline, paymentTimeline, crisesTimeline].flatMap((t) =>
   t.events.map((e) => e.image)
 );
 /** An AI illustration keeps exactly one XMP, its machine-readable AI mark (plan L25). */
-const aiFiles = new Set(timelines.filter((i) => i.kind === 'illustration').map((i) => i.file));
+const aiFiles = new Set(
+  [...timelines, ...photos].filter((i) => i.kind === 'illustration').map((i) => i.file)
+);
 const pictures = [...talks, LEARN_START_PHOTO, ...photos, ...timelines];
 
 describe('pictures of the start page, talks, stories and timelines (LEARN-PICS-1)', () => {

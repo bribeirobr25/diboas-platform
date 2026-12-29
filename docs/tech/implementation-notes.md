@@ -1508,8 +1508,9 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   served as their holders gave them. `photo`: a photograph or scan made smaller (longest side at most 1,600 px, never
   enlarged, `sourceWidth`/`sourceHeight` kept) and converted to WebP without metadata, with its credit, licence (and
   licence address where the licence has a page) and source. `illustration`: an AI picture made for the page, its caption
-  says so in four languages, the line under it says "AI generated", and its WebP keeps one XMP, the IPTC
-  "trained algorithmic media" mark (`lib/timelines/aiMarker.ts`). The SVG drawings with their "not a historical image"
+  says so in four languages, the line under it says "AI generated", and its stored WebP keeps one XMP, the IPTC
+  "trained algorithmic media" mark (`lib/timelines/aiMarker.ts`); the resized copies the image service sends keep no
+  metadata, so the visible caption and line are the disclosure every reader gets (audit, 2026-12-29). The SVG drawings with their "not a historical image"
   label are gone from all three timelines (PR 4b): no kind, label or style is left for them. The line under a picture follows Bitcoin History
   (`TimelineCredit.tsx`: author · licence · Original source; founder 2026-12-29). A rights statement ("Public domain", "No known restrictions") is written in the reader's language, as Bitcoin History does (`lib/timelines/licences.ts`); a Creative Commons code and the Open Government Licence's sentence stay as the licences write them. The old rule "no picture of a
   historical person or scene is ever generated" is replaced by the founder's decision 8 (DR-2026-12-29-learn-new-look-
@@ -1572,8 +1573,13 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
   it sits beside the text by grid, never by `order`. `lead`: after the title. Or after a paragraph of a section. Its real width, height and checksum are in the registry with the holder's page, credit
   and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its
   description takes its place, also when the error came before React listened.
-- **A Creative Commons picture** (`licence`) is served as its original file (`unoptimized`, no AVIF), so "not changed by
-  us" is true. Under it: the credit the holder asks for, the licence link, and what others changed.
+- **The line under a picture is Bitcoin History's** (plan L25, founder 2026-12-29), the same component as the timelines'
+  (`CreditLine` in `StoryTimeline/TimelineCredit.tsx`): credit (the holder's words, with its language) · licence or a rights
+  statement in the reader's language (a link where it has a page) · Original source; an AI illustration (`kind:
+'illustration'`) says only "AI generated", and its caption says so in four languages. The words come from the
+  `story-timeline` catalogue, which a story page loads with its own (`lib/stories/namespaces.ts`, one list for the page and
+  its tests). Only the two German archive photographs (`unchanged: true`) are served as their original files
+  (`unoptimized`), with what others changed; every other picture is WebP made smaller live.
 - **A figure with numbers is a table** (`GrowingBalance`) **or a list with bars** (`ValueBars`: one scale from zero, the
   words as text, bars hidden from screen readers, neutral greys). No curve, and no colour that means gain or loss: it
   could look like a promise. The test calculates the numbers again in each language.

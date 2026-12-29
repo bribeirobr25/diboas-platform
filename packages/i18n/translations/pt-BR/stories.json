@@ -10,7 +10,6 @@
       "es": "em espanhol",
       "de": "em alemão"
     },
-    "licence": "Licença: CC BY-SA 3.0 Alemanha",
     "previousStory": "História anterior",
     "nextStory": "Próxima história",
     "allStories": "Todas as histórias",
@@ -113,6 +112,12 @@
       "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
       "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",
       "dollar-funding": "Banco de Compensações Internacionais: empréstimos em dólar entre países"
+    },
+    "photos": {
+      "real-plan-anniversary": {
+        "alt": "Fernando Henrique Cardoso fala na tribuna ao lado da bandeira brasileira.",
+        "caption": "Congresso Nacional do Brasil, 7 de julho de 2009, em sessão pelos 15 anos do Plano Real."
+      }
     }
   },
   "franklin-compound-interest": {
@@ -314,6 +319,12 @@
       "dividend": "Investor.gov: dividendos",
       "fees": "Investor.gov: como os custos afetam um investimento",
       "performance": "Investor.gov: como entender afirmações sobre resultados passados"
+    },
+    "photos": {
+      "everyday-planning": {
+        "alt": "Uma mulher escreve em um caderno, ao lado de moedas e comprovantes.",
+        "caption": "Ilustração gerada por IA de planejamento financeiro no dia a dia."
+      }
     }
   },
   "germany-hyperinflation-1923": {
@@ -529,6 +540,12 @@
       "local-currency": "Banco Central do Brasil: Sistema de Pagamentos em Moeda Local",
       "conference": "Federal Reserve: relato de uma conferência sobre os papéis internacionais do dólar, 16 de julho de 2026",
       "dominant-currencies": "FMI: moedas dominantes e preços no comércio, julho de 2020"
+    },
+    "photos": {
+      "international-port": {
+        "alt": "Silhuetas de guindastes de contêineres ao pôr do sol.",
+        "caption": "Terminal de contêineres em Bremerhaven, Alemanha, em 2010."
+      }
     }
   },
   "stablecoins": {
@@ -643,6 +660,12 @@
       "stripe-2025": "Stripe: anúncio sobre lojas da Shopify (12 de junho de 2025)",
       "shopify-help": "Página de ajuda da Shopify: pagamentos em USDC (lida em dezembro de 2026)",
       "visa-2025": "Visa: liquidação em USDC nos Estados Unidos (16 de dezembro de 2025)"
+    },
+    "photos": {
+      "digital-grocery-concept": {
+        "alt": "Uma pessoa segura um celular perto de uma maquininha de pagamento, ao lado das compras.",
+        "caption": "Ilustração gerada por IA de um pagamento digital; não retrata uma transação real com stablecoin."
+      }
     }
   },
   "phone-banking": {
@@ -779,6 +802,12 @@
       "cfpb-fees": "CFPB, a agência dos EUA para o consumidor financeiro: tarifas de cartões pré-pagos (2024)",
       "ftc-scams": "FTC, a agência de defesa do consumidor dos EUA: golpes com aplicativos de pagamento",
       "ftc-codes": "FTC, a agência de defesa do consumidor dos EUA: códigos de verificação"
+    },
+    "photos": {
+      "contactless-phone": {
+        "alt": "Uma mão segura um celular próximo a um leitor de pagamento por aproximação.",
+        "caption": "Exemplo de uso do celular para pagamento eletrônico."
+      }
     }
   },
   "hyperinflation-history": {
@@ -900,6 +929,12 @@
       "endings": "Thomas Sargent: o fim de quatro grandes inflações (1982)",
       "real-plan": "Banco Central do Brasil: Plano Real",
       "great-recession": "Federal Reserve History: a Grande Recessão, 2007–09"
+    },
+    "photos": {
+      "zimbabwe-note-collection": {
+        "alt": "Coleção emoldurada de cédulas de dólares do Zimbábue com valores nominais muito diferentes.",
+        "caption": "Cédulas originais de dólares do Zimbábue numa coleção fotografada em 2021."
+      }
     }
   }
 }
