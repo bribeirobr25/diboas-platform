@@ -40,7 +40,7 @@ const DEFAULT_CONFIG: ExpandableSectionConfig = {
   content: {
     toggleLabel: 'How does diBoaS keep my money safe?',
     paragraphs: [
-      'Your assets are held in audited, over-collateralized DeFi protocols. Every dollar deposited is backed by more than a dollar in collateral.',
+      'An example paragraph inside an expandable section. It wraps over two lines to show the spacing.',
       'An example answer that expands: the planned design would use your own wallet and your own keys.',
     ],
     linkText: 'Learn more about our security',

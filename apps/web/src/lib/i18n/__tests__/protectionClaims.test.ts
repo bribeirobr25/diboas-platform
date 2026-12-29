@@ -112,8 +112,6 @@ const CURRENCY = new RegExp(
     '\\bpesos\\b',
     '\\bdel peso\\b',
     '\\breais\\b',
-    // P36 G5 (2026-12-29): the English "real-money" / "no real money" is not the Brazilian real.
-    '\\b(?:o|do|no|ao) real\\b(?![- ]money)',
     'r\\$',
     '€',
     '\\$',
@@ -121,9 +119,17 @@ const CURRENCY = new RegExp(
   'u'
 );
 
+/**
+ * P36 G5 (2026-12-29; widened after the implementation audit): the Brazilian real is read in pt-BR
+ * text only (and in a text of unknown locale), and never as the English "real-money".
+ */
+const REAL_PT = /\b(?:o|do|no|ao) real\b(?![- ]money)/u;
+
 /** Accent-free, lower-case and without emphasis marks: "Protégete" → "protegete", "**real**" → "real". */
 function normalize(text: string): string {
   return text
+    .replace(/[\u00a0\u2007\u202f]/g, ' ')
+    .replace(/[\u2010-\u2013]/g, '-')
     .normalize('NFD')
     .replace(/[\p{M}*]/gu, '')
     .toLowerCase();
@@ -207,9 +213,9 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     sha: '7a73d8835420cbd1',
   },
   'pt-BR:faq:items.vsBankSavings.answer': {
-    // Re-read 2026-12-29 for P36 (text approved: DR-2026-12-29-webapp-p35-p36-founder-answers).
+    // Re-read 2026-12-29 for P36 (text approved: DR-2026-12-29-webapp-p35-p36-founder-answers; native review).
     why: "a fact about the bank: the savings account's FGC deposit guarantee",
-    sha: '1d0c6d37b5155f4f',
+    sha: 'ea25dd5543064289',
   },
   'en:protocols:cards.ethena.description': {
     why: 'technical: hedged positions (how USDe is built)',
@@ -260,9 +266,11 @@ function catalogues(locale: string) {
 }
 
 /** True when one sentence — or a whole short text — holds a protection word and a currency word. */
-export function protectsACurrency(text: string): boolean {
+export function protectsACurrency(text: string, locale?: string): boolean {
   const t = normalize(text);
-  const both = (x: string) => PROTECTION.test(x) && CURRENCY.test(x);
+  const readsReal = locale === undefined || locale === 'pt-BR';
+  const currency = (x: string) => CURRENCY.test(x) || (readsReal && REAL_PT.test(x));
+  const both = (x: string) => PROTECTION.test(x) && currency(x);
   return sentences(t).some(both) || (text.length <= SHORT_TEXT && both(t));
 }
 
@@ -273,7 +281,7 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       const found: string[] = [];
       for (const { ns, messages } of catalogues(locale))
         for (const [key, value] of Object.entries(messages))
-          if (protectsACurrency(value) && !(`${locale}:${ns}:${key}` in REVIEWED))
+          if (protectsACurrency(value, locale) && !(`${locale}:${ns}:${key}` in REVIEWED))
             found.push(`${locale}:${ns}:${key} = ${value.slice(0, 90)}`);
       expect(found).toEqual([]);
     }
@@ -284,7 +292,7 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       const [locale, ns, key] = id.split(':');
       const value = catalogues(locale).find((c) => c.ns === ns)?.messages[key];
       expect(value, id).toBeDefined();
-      expect(protectsACurrency(value as string), id).toBe(true);
+      expect(protectsACurrency(value as string, locale), id).toBe(true);
       expect(sha(value as string), `${id}: the reviewed text changed — read it again`).toBe(
         REVIEWED[id].sha
       );
@@ -354,8 +362,14 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'How diBoaS is designed to protect your money. diBoaS is pre-launch: no real-money features are live.',
       'How diBoaS is designed to protect your money, with a non-custodial architecture. No real-money features are live yet.',
       'Protecting your money matters, and there is no real money in Practice.',
+      // Implementation audit: English "real" is never the Brazilian real, look-alikes included.
+      'Practice credits have no real value, and they protect you while you learn.',
+      'Practice protects you: no real-world money moves.',
+      'There is no real risk in Practice, which protects beginners.',
+      'How diBoaS is designed to protect your money: no real\u2011money features are live.',
+      'How diBoaS is designed to protect your money: no real\u2013money features are live.',
     ])
-      expect(protectsACurrency(frame), frame).toBe(false);
+      expect(protectsACurrency(frame, 'en'), frame).toBe(false);
     // An abbreviation's dot inside a LONG text (over the short-text length) must not split a claim.
     const padding =
       ' The rest of this answer talks about something else entirely, at length, so that the text is' +

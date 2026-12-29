@@ -33,7 +33,7 @@
     },
     "pixFaq": {
       "question": "Kann ich PIX bei diBoaS nutzen?",
-      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Funktionen mit echtem Geld. PIX gibt es nur in Brasilien; im geplanten Produkt mit echtem Geld wäre es dort ein Weg zum Ein- und Auszahlen, und in jedem Markt ginge es per Kredit- oder Debitkarte oder per Banküberweisung. diBoaS würde kein lokales Zahlungssystem für alltägliche Überweisungen zwischen Menschen ersetzen: In der App läge dein Geld in digitalen Dollar, und das wären einfach die Wege rein und raus."
+      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Funktionen mit echtem Geld. PIX gibt es nur in Brasilien; im geplanten Produkt mit echtem Geld wäre es dort ein Weg zum Ein- und Auszahlen, und in jedem Markt ginge das auch per Kredit- oder Debitkarte oder per Banküberweisung. diBoaS würde PIX nicht für alltägliche Überweisungen zwischen Menschen ersetzen: In der App läge dein Geld in digitalen Dollar, und PIX, Karte oder Überweisung wären einfach die Wege rein und raus."
     },
     "whySaveDollar": {
       "question": "Warum in Dollar sparen?",
@@ -69,11 +69,11 @@
     },
     "liquidity": {
       "question": "Kann ich jederzeit auf mein Geld zugreifen?",
-      "answer": "diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, daher läuft heute kein Geld über diBoaS.\n\nIm geplanten Produkt mit echtem Geld würde diBoaS keine eigene Sperrfrist hinzufügen; manche Optionen haben eigene Wartezeiten. Du würdest eine Untergrenze festlegen, die verfügbar bleibt, zum Beispiel \"Immer 500 EUR liquide halten\", und nur was darüber liegt, flösse in die Optionen, die du wählst. Wenn du Geld abziehst, hinge die Dauer von der Option, dem Netzwerk und der Bank oder dem Ramp-Anbieter ab. diBoaS würde Weg, Kosten und voraussichtliche Dauer zeigen, bevor du bestätigst."
+      "answer": "diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, daher läuft heute kein Geld über diBoaS.\n\nIm geplanten Produkt mit echtem Geld würde diBoaS keine eigene Sperrfrist hinzufügen; manche Optionen hätten eigene Wartezeiten. Du würdest einen Betrag festlegen, der verfügbar bleibt, zum Beispiel \"Immer 500 EUR liquide halten\", und nur was darüber liegt, würde in die Optionen fließen, die du wählst. Würdest du Geld abziehen, hinge die Dauer von der Option, dem Netzwerk und der Bank oder dem Ramp-Anbieter ab. diBoaS würde Weg, Kosten und voraussichtliche Dauer zeigen, bevor du bestätigst."
     },
     "whyCantTouch": {
       "question": "Warum kann diBoaS mein Geld nicht anfassen?",
-      "answer": "Genau das ist der Sinn, wie das geplante Produkt mit echtem Geld gebaut ist. diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld.\n\nTraditionelle Finanzen: Du zahlst Geld ein, es wird das Geld der Bank, und sie schulden dir einen Kontostand.\n\ndiBoaS: Dein Geld bliebe in deiner eigenen Wallet. diBoaS würde die Software liefern, die dir Optionen, ihre Kosten und ihre Risiken zeigt; du würdest entscheiden, was mit deinem Geld passiert, und diBoaS hätte niemals Zugriff, es zu bewegen.\n\nWenn diBoaS bankrott ginge, wäre dein Geld immer noch deins. Niemand bei diBoaS könnte dein Geld bewegen. Jede Transaktion würde deine Genehmigung erfordern.\n\nMehr Kontrolle für dich. Weniger Risiko durch uns."
+      "answer": "Genau darum geht es beim Aufbau des geplanten Produkts mit echtem Geld. diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld.\n\nTraditionelle Finanzen: Du zahlst Geld ein, es wird das Geld der Bank, und sie schulden dir einen Kontostand.\n\ndiBoaS: Dein Geld bliebe in deiner eigenen Wallet. diBoaS würde die Software liefern, die dir Optionen, ihre Kosten und ihre Risiken zeigt; du würdest entscheiden, was mit deinem Geld passiert, und diBoaS hätte niemals Zugriff, es zu bewegen.\n\nWenn diBoaS bankrott ginge, wäre dein Geld immer noch deins. Niemand bei diBoaS könnte dein Geld bewegen. Jede Transaktion würde deine Genehmigung erfordern.\n\nMehr Kontrolle für dich. Weniger Risiko durch uns."
     },
     "risk": {
       "question": "Was ist das tatsächliche Risiko?",
@@ -89,11 +89,11 @@
     },
     "catch": {
       "question": "Wo ist der Haken?",
-      "answer": "Der Haken ist Risiko.\n\ndiBoaS ist keine Bank, kein Einlagenkonto und keine Garantie.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, und heute wird nichts berechnet. Die heute geplanten Gebühren, die sich bis zum Start noch ändern können:\n\nGebühren würden anfallen, wenn Geld bewegt wird, und vor der Bestätigung angezeigt werden. Digitale Dollar von einem anderen diBoaS-Nutzer zu empfangen, ist 0 €; eine kartengedeckte Zahlung läuft als On-Ramp. Eine Strategie zu starten ist kostenlos. {sellRate} (mindestens {sellMin}) beim Verkaufen oder Schließen einer Position. {cashOutRate} beim Auszahlen.\n\nWenn dir ein anderer diBoaS-Nutzer 10.000 € in digitalen Dollar zahlt, behalten wir 0 €. Wenn du eine Strategie mit 10.000 € startest, behalten wir 0 € für den Start. Wenn du 10.000 € verkaufst, behalten wir {sellExampleFee}. Wenn du nichts verdienst und nichts bewegst, verdienen wir nichts.\n\nGebühren von Drittanbietern, Ramp-Anbietern, Netzwerken, Banken oder Wechselkursanbietern können trotzdem anfallen."
+      "answer": "Der Haken ist Risiko.\n\ndiBoaS ist keine Bank, kein Einlagenkonto und keine Garantie.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, und heute wird nichts berechnet. Die heute geplanten Gebühren, die sich bis zum Start noch ändern können:\n\nGebühren würden anfallen, wenn Geld bewegt wird, und vor der Bestätigung angezeigt werden. Digitale Dollar von einem anderen diBoaS-Nutzer zu empfangen, kostet 0 €; eine kartengedeckte Zahlung läuft als On-Ramp. Eine Strategie zu starten ist kostenlos. {sellRate} (mindestens {sellMin}) beim Verkaufen oder Schließen einer Position. {cashOutRate} beim Auszahlen.\n\nWenn dir ein anderer diBoaS-Nutzer 10.000 € in digitalen Dollar zahlt, behalten wir 0 €. Wenn du eine Strategie mit 10.000 € startest, behalten wir 0 € für den Start. Wenn du 10.000 € verkaufst, behalten wir {sellExampleFee}. Wenn du nichts verdienst und nichts bewegst, verdienen wir nichts.\n\nGebühren von Drittanbietern, Ramp-Anbietern, Netzwerken, Banken oder Wechselkursanbietern können trotzdem anfallen."
     },
     "justTransfers": {
       "question": "Kann ich diBoaS nur für Überweisungen nutzen?",
-      "answer": "Das ist der Plan, noch nicht live: Geplant ist, dass du diBoaS nur zum Senden und Empfangen von Geld nutzen kannst, ganz ohne Investitionsfunktion. Senden an andere diBoaS-Nutzer ist heute ohne diBoaS-Gebühr geplant; Netzwerkkosten würden zum Selbstkostenpreis weitergegeben, und die Dauer hinge vom Netzwerk ab. Kein Druck. Kein Paketverkauf.\n\nHeute ist diBoaS vor dem Start: Es gibt noch keine Funktionen mit echtem Geld."
+      "answer": "Das ist der Plan, noch nicht live: Im geplanten Produkt mit echtem Geld könntest du diBoaS auch nur zum Senden und Empfangen von Geld nutzen, ohne eine Investitionsfunktion zu verwenden. Senden an andere diBoaS-Nutzer ist heute ohne diBoaS-Gebühr geplant; Netzwerkkosten würden zum Selbstkostenpreis weitergegeben, und die Dauer hinge vom Netzwerk ab. Kein Druck. Kein Paketverkauf.\n\nHeute ist diBoaS vor dem Start: Es gibt noch keine Funktionen mit echtem Geld."
     },
     "audited": {
       "question": "Wurde diBoaS auditiert?",
@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "Kann ich die Strategie wechseln?",
-      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Strategie mit echtem Geld. In Practice kannst du Pläne mit Übungscredits ausprobieren.\n\nIm geplanten Produkt mit echtem Geld könntest du jederzeit wechseln. Das Verlassen einer Strategie hätte die geplante Ausstiegsgebühr, vor der Bestätigung angezeigt, und keine weitere Strafgebühr. Etwas zum Beachten: Wenn du während eines Markteinbruchs wechselst, kannst du einen vorübergehenden Verlust realisieren. Ein Wechsel ergibt eher Sinn, wenn sich deine Ziele ändern, weniger wenn sich der Markt bewegt. Du entscheidest wann."
+      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Strategie mit echtem Geld. In Practice kannst du Pläne mit Übungscredits ausprobieren.\n\nIm geplanten Produkt mit echtem Geld könntest du jederzeit wechseln. Beim Verlassen einer Strategie fiele die geplante Ausstiegsgebühr an, die vor der Bestätigung angezeigt würde, sonst keine Strafe. Gut zu wissen: Wenn du während eines Markteinbruchs wechseln würdest, könntest du einen vorübergehenden Verlust realisieren. Ein Wechsel ergibt eher Sinn, wenn sich deine Ziele ändern, weniger, wenn sich der Markt bewegt. Du entscheidest, wann."
     },
     "multipleStrategies": {
       "question": "Kann ich mehrere Ziele gleichzeitig haben?",
@@ -109,7 +109,7 @@
     },
     "rebalancing": {
       "question": "Wie funktioniert das Rebalancing?",
-      "answer": "Rebalancing gehört zum geplanten Produkt mit echtem Geld; davon ist noch nichts live.\n\nGeplant ist: Wenn Marktbewegungen deine Allokation vom Ziel abdriften ließen (mehr als 10% Abweichung), würde dir diBoaS zeigen, was sich geändert hat und warum. Zum Beispiel: Wäre dein Ziel 60% stabil und 40% Wachstum und schöbe der Markt es auf etwa 55/45 oder weiter, bekämst du einen Hinweis.\n\nDann würdest du entscheiden: Rebalancing genehmigen oder so lassen. diBoaS würde dein Geld nie ohne deine Zustimmung bewegen."
+      "answer": "Rebalancing gehört zum geplanten Produkt mit echtem Geld; davon ist noch nichts live.\n\nGeplant ist: Wenn Marktbewegungen deine Allokation vom Ziel abdriften ließen (mehr als 10% Abweichung), würde dir diBoaS zeigen, was sich geändert hat und warum. Zum Beispiel: Wäre dein Ziel 60% stabil und 40% Wachstum und würde der Markt es auf etwa 55/45 oder weiter verschieben, bekämst du einen Hinweis.\n\nDann würdest du entscheiden: Rebalancing genehmigen oder so lassen. diBoaS würde dein Geld nie ohne deine Zustimmung bewegen."
     },
     "returnsGuaranteed": {
       "question": "Sind Renditen garantiert?",
@@ -129,7 +129,7 @@
     },
     "payments": {
       "question": "Wie würden Zahlungen funktionieren?",
-      "answer": "Traditionelle Überweisungen laufen über Korrespondenzbanken. Deine Bank, deren Bank, vielleicht noch eine Bank, dann die Bank des Empfängers. Jeder Schritt kostet Zeit und Gebühren.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld. Im geplanten Produkt mit echtem Geld gingen Zahlungen in digitalen Dollar direkter, von deiner Wallet zu deren, wo unterstützt.\n\nDie Verfügbarkeit hinge von Wallet-Einrichtung, unterstützten Netzwerken, Ramp-Anbietern, Gegenparteien, lokaler Regulierung, Anbieterunterstützung und Compliance-Prüfung ab. Bevor Geld bewegt wird, würde diBoaS den verfügbaren Weg und erwartete Kosten zeigen, soweit verfügbar."
+      "answer": "Traditionelle Überweisungen laufen über Korrespondenzbanken. Deine Bank, deren Bank, vielleicht noch eine Bank, dann die Bank des Empfängers. Jeder Schritt kostet Zeit und Gebühren.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld. Im geplanten Produkt mit echtem Geld gingen Zahlungen in digitalen Dollar direkter, von deiner Wallet zur Wallet des Empfängers, sofern unterstützt.\n\nDie Verfügbarkeit hinge von Wallet-Einrichtung, unterstützten Netzwerken, Ramp-Anbietern, Gegenparteien, lokaler Regulierung, Anbieterunterstützung und Compliance-Prüfung ab. Bevor Geld bewegt wird, würde diBoaS den verfügbaren Weg und erwartete Kosten zeigen, soweit verfügbar."
     },
     "compliance": {
       "question": "Was ist mit Compliance und Steuern?",
@@ -137,11 +137,11 @@
     },
     "sendMoney": {
       "question": "Kann ich Geld an jeden senden?",
-      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Funktionen mit echtem Geld. Im geplanten Produkt mit echtem Geld könntest du digitale Dollar an andere diBoaS-Nutzer senden, wo unterstützt, und die Zahlung an ein externes Konto liefe als Off-Ramp, mit Kosten, die vor der Bewegung angezeigt werden."
+      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Funktionen mit echtem Geld. Im geplanten Produkt mit echtem Geld könntest du digitale Dollar an andere diBoaS-Nutzer senden, sofern unterstützt, und eine Zahlung an ein externes Konto liefe als Off-Ramp; die Kosten würden angezeigt, bevor Geld bewegt wird."
     },
     "whereMoneyGoes": {
       "question": "Wo geht mein Geld genau hin?",
-      "answer": "diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, daher läuft heute kein Geld über diBoaS. Im geplanten Produkt mit echtem Geld könnte Geld, wenn du eine Option wählst, über etablierte Protokolle in digitalen Dollar, Netzwerke, Ramp-Anbieter und Drittanbieter laufen.\n\nUnsere Protokoll-Seite zeigt die Protokolle, die wir recherchiert haben, mit ihrer Erfolgsbilanz und unseren Auswahlkriterien. Eine Listung heißt nicht, dass diBoaS sie nutzt. Ohne Registrierung.\n\nDiese können ausfallen, an Wert verlieren oder nicht verfügbar sein, daher würde diBoaS Weg, Kosten, Verfügbarkeit und Risiko zeigen, bevor Geld bewegt wird."
+      "answer": "diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld, daher läuft heute kein Geld über diBoaS. Im geplanten Produkt mit echtem Geld könnte Geld, wenn du eine Option wählst, über etablierte Protokolle in digitalen Dollar, Netzwerke, Ramp-Anbieter und Drittanbieter laufen.\n\nUnsere Protokoll-Seite zeigt die Protokolle, die wir recherchiert haben, mit ihrer Historie und unseren Auswahlkriterien. Eine Listung heißt nicht, dass diBoaS sie nutzt. Ohne Registrierung.\n\nDiese können ausfallen, an Wert verlieren oder nicht verfügbar sein, daher würde diBoaS Weg, Kosten, Verfügbarkeit und Risiko zeigen, bevor Geld bewegt wird."
     },
     "protocolsListLimit": {
       "question": "Warum listet ihr nicht jedes DeFi-Protokoll?",

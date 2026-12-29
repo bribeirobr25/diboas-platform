@@ -1,0 +1,645 @@
+{
+  "_about": "P36 pins (DR-2026-12-29-webapp-p35-p36-founder-answers). approved: every Appendix A text as approved and native-reviewed, key -> sha256[:16]; followUps: claims kept for follow-up by register id; sourceFollowUps: source literals by file#sha. Regenerate only after reading the changed text again.",
+  "approved": {
+    "en:security:seo.description": "ae26450a364d8246",
+    "en:security:seo.ogDescription": "29d9f1943ae204a3",
+    "en:security:hero.subtitle": "b85e30f1b37e9306",
+    "en:security:sections.wallet.paragraphs.0": "00488aaa8e9f7550",
+    "en:security:sections.wallet.paragraphs.1": "c5579ae845d4fc4a",
+    "en:security:sections.protection.title": "8326b4b380971adf",
+    "en:security:sections.protection.ariaLabel": "a4338c877116e431",
+    "en:security:sections.protection.paragraphs.0": "11301cd74b33bbba",
+    "en:security:sections.protection.paragraphs.1": "698e558b8661d326",
+    "en:security:sections.protection.paragraphs.2": "281d2c9db3a546c4",
+    "en:security:sections.protection.paragraphs.3": "136f82f7bc0f6524",
+    "en:security:sections.technology.paragraphs.0": "482c47ad3429b6b9",
+    "en:security:sections.technology.paragraphs.1": "3f07fad5a05fcc38",
+    "en:security:sections.technology.paragraphs.2": "a3fac407d8c3d800",
+    "en:security:sections.technology.paragraphs.3": "fc496427aa018b9b",
+    "en:faq:items.vsBankSavings.answer": "d036cb800d4ad152",
+    "en:faq:items.rebalancing.answer": "0c856034a4f320cf",
+    "en:faq:items.canSwitchStrategies.answer": "1832708089c1452f",
+    "en:faq:items.liquidity.answer": "b6337f1ead167518",
+    "en:faq:items.whyCantTouch.answer": "23a5443988b3f826",
+    "en:faq:items.catch.answer": "f98dcfd8439030d8",
+    "en:faq:items.whereMoneyGoes.answer": "3cd741aca53cf986",
+    "en:faq:items.pixFaq.answer": "07fcdd5d27e51b60",
+    "en:faq:items.sendMoney.answer": "0533d8b24a393d75",
+    "en:faq:items.justTransfers.answer": "ef996f1e282d65b6",
+    "en:faq:items.howPossible.answer": "331381da395bcd31",
+    "en:faq:items.whatIsBalance.answer": "d7910b752260ad3b",
+    "en:faq:items.payments.question": "fcb0fd6dba41a77c",
+    "en:faq:items.payments.answer": "75a5a5806a6ce913",
+    "en:landing-help:topics.forBusinesses.lead": "ba3e9216ce51f4f5",
+    "en:landing-b2c:catch.feeParagraph": "a429994ec9517f3b",
+    "pt-BR:security:seo.description": "675f033e0c187c4c",
+    "pt-BR:security:seo.ogDescription": "7d51d6956be4a7e3",
+    "pt-BR:security:hero.subtitle": "71dad11e526efe81",
+    "pt-BR:security:sections.wallet.paragraphs.0": "d747466fe0e7ea26",
+    "pt-BR:security:sections.wallet.paragraphs.1": "a6a74c6a767f8fec",
+    "pt-BR:security:sections.protection.title": "727853aae6baad89",
+    "pt-BR:security:sections.protection.ariaLabel": "8e524555e8159527",
+    "pt-BR:security:sections.protection.paragraphs.0": "76fe88a1db216b5b",
+    "pt-BR:security:sections.protection.paragraphs.1": "d0fc35655caec8a9",
+    "pt-BR:security:sections.protection.paragraphs.2": "f6baf6549945d8b5",
+    "pt-BR:security:sections.protection.paragraphs.3": "9e19620195c115da",
+    "pt-BR:security:sections.technology.paragraphs.0": "d2587fd46a090123",
+    "pt-BR:security:sections.technology.paragraphs.1": "c86e2693430d2300",
+    "pt-BR:security:sections.technology.paragraphs.2": "b9e07339742c7891",
+    "pt-BR:security:sections.technology.paragraphs.3": "a5e7f0e121a8768b",
+    "pt-BR:faq:items.vsBankSavings.answer": "ea25dd5543064289",
+    "pt-BR:faq:items.rebalancing.answer": "a5e630e26b204957",
+    "pt-BR:faq:items.canSwitchStrategies.answer": "df227fa66302edc3",
+    "pt-BR:faq:items.liquidity.answer": "f240e20506b8fb76",
+    "pt-BR:faq:items.whyCantTouch.answer": "c16b0fec2261b202",
+    "pt-BR:faq:items.catch.answer": "77d511e106ffd7ff",
+    "pt-BR:faq:items.whereMoneyGoes.answer": "8a8ccc191362781c",
+    "pt-BR:faq:items.pixFaq.answer": "9f767d7fee36401d",
+    "pt-BR:faq:items.sendMoney.answer": "19e25aeebc20738b",
+    "pt-BR:faq:items.justTransfers.answer": "201464fd487397cd",
+    "pt-BR:faq:items.howPossible.answer": "f8a4d8e1015204e7",
+    "pt-BR:faq:items.whatIsBalance.answer": "6dda6437df853fa0",
+    "pt-BR:faq:items.payments.question": "8af7814249ad9dfd",
+    "pt-BR:faq:items.payments.answer": "458ba97a9f447284",
+    "pt-BR:landing-help:topics.forBusinesses.lead": "7e0a318046f529e0",
+    "pt-BR:landing-b2c:catch.feeParagraph": "542286715cb7cd05",
+    "es:security:seo.description": "a05af3a2ed162425",
+    "es:security:seo.ogDescription": "efb1fef597592a5d",
+    "es:security:hero.subtitle": "5d0dc89e28073a96",
+    "es:security:sections.wallet.paragraphs.0": "4159d5a413033f77",
+    "es:security:sections.wallet.paragraphs.1": "6483552a002d19b6",
+    "es:security:sections.protection.title": "9e23f3dbafc1c69c",
+    "es:security:sections.protection.ariaLabel": "9e23f3dbafc1c69c",
+    "es:security:sections.protection.paragraphs.0": "662a0b3c0c30f5b0",
+    "es:security:sections.protection.paragraphs.1": "712d9e1ed01f97e6",
+    "es:security:sections.protection.paragraphs.2": "62b861e1305b829e",
+    "es:security:sections.protection.paragraphs.3": "d8e1be7e3e2725ee",
+    "es:security:sections.technology.paragraphs.0": "8b99fdca5d70e787",
+    "es:security:sections.technology.paragraphs.1": "c130f70b66b9bf1e",
+    "es:security:sections.technology.paragraphs.2": "d7d1e1badbe656fb",
+    "es:security:sections.technology.paragraphs.3": "23bfb0577818c00a",
+    "es:faq:items.vsBankSavings.answer": "c1b175e5d3e7e289",
+    "es:faq:items.rebalancing.answer": "26e62a891cd5a394",
+    "es:faq:items.canSwitchStrategies.answer": "9df1bd24ee6e55f2",
+    "es:faq:items.liquidity.answer": "5b3db7c26587d277",
+    "es:faq:items.whyCantTouch.answer": "ca3c4b00e64755fc",
+    "es:faq:items.catch.answer": "b0880e2df10dccdf",
+    "es:faq:items.whereMoneyGoes.answer": "74b18e27c5327165",
+    "es:faq:items.pixFaq.answer": "3253b286a1383df9",
+    "es:faq:items.sendMoney.answer": "0bea5546f56e8d99",
+    "es:faq:items.justTransfers.answer": "818fb76a51c43b11",
+    "es:faq:items.howPossible.answer": "eea836e95be58050",
+    "es:faq:items.whatIsBalance.answer": "bdb8a88a5be1a851",
+    "es:faq:items.payments.question": "2a6384f96e9e970a",
+    "es:faq:items.payments.answer": "a3cf96ca86a5f230",
+    "es:landing-help:topics.forBusinesses.lead": "89ffc9c3ea95551e",
+    "es:landing-b2c:catch.feeParagraph": "da7d1067cc5f1218",
+    "de:security:seo.description": "6d57ca21517d045d",
+    "de:security:seo.ogDescription": "21a57d47264d4a47",
+    "de:security:hero.subtitle": "217feab36c9faaea",
+    "de:security:sections.wallet.paragraphs.0": "cc58e4005834c264",
+    "de:security:sections.wallet.paragraphs.1": "ce5cac1f022797d1",
+    "de:security:sections.protection.title": "d191719c1d0d4859",
+    "de:security:sections.protection.ariaLabel": "d191719c1d0d4859",
+    "de:security:sections.protection.paragraphs.0": "034ef0b7e52e1dc3",
+    "de:security:sections.protection.paragraphs.1": "b7fb797946d3a2cd",
+    "de:security:sections.protection.paragraphs.2": "f9cce32968e39128",
+    "de:security:sections.protection.paragraphs.3": "f9898e0df7f5ce85",
+    "de:security:sections.technology.paragraphs.0": "a424daf8a607f68f",
+    "de:security:sections.technology.paragraphs.1": "13c4000290346696",
+    "de:security:sections.technology.paragraphs.2": "f1260243911683d1",
+    "de:security:sections.technology.paragraphs.3": "dc7f6eede8082d61",
+    "de:faq:items.vsBankSavings.answer": "c29556af6b428a82",
+    "de:faq:items.rebalancing.answer": "5eb845059eed1482",
+    "de:faq:items.canSwitchStrategies.answer": "c6270f5dab6715c0",
+    "de:faq:items.liquidity.answer": "2fad9e0f0dcdb69d",
+    "de:faq:items.whyCantTouch.answer": "27267978df6c25fd",
+    "de:faq:items.catch.answer": "8c4194e6afdeadd8",
+    "de:faq:items.whereMoneyGoes.answer": "c9cb27cdbd2f7309",
+    "de:faq:items.pixFaq.answer": "c9c5c31dfc6eb72e",
+    "de:faq:items.sendMoney.answer": "a8623baa051058e5",
+    "de:faq:items.justTransfers.answer": "4984fb91db2f3225",
+    "de:faq:items.howPossible.answer": "492822de8131f2a6",
+    "de:faq:items.whatIsBalance.answer": "8d7ce352e516d6cd",
+    "de:faq:items.payments.question": "d0dfdea824189fa5",
+    "de:faq:items.payments.answer": "ca8543ee5d8d00ab",
+    "de:landing-help:topics.forBusinesses.lead": "1602a807ee3d96a1",
+    "de:landing-b2c:catch.feeParagraph": "517fcd237fe7f037"
+  },
+  "followUps": {
+    "en:about:seo.description": {
+      "register": "5.1200",
+      "sha": "32db6e3d8fc8f928"
+    },
+    "en:about:seo.ogDescription": {
+      "register": "5.1200",
+      "sha": "32db6e3d8fc8f928"
+    },
+    "en:about:business.pitch": {
+      "register": "5.1200",
+      "sha": "5d8b6d1cf9d5edc5"
+    },
+    "pt-BR:about:seo.description": {
+      "register": "5.1200",
+      "sha": "af10673f62b1bb84"
+    },
+    "pt-BR:about:seo.ogDescription": {
+      "register": "5.1200",
+      "sha": "af10673f62b1bb84"
+    },
+    "pt-BR:about:business.pitch": {
+      "register": "5.1200",
+      "sha": "fd079953d7c4371d"
+    },
+    "es:about:seo.description": {
+      "register": "5.1200",
+      "sha": "cffcc0a5f4e4bbe5"
+    },
+    "es:about:seo.ogDescription": {
+      "register": "5.1200",
+      "sha": "cffcc0a5f4e4bbe5"
+    },
+    "es:about:business.pitch": {
+      "register": "5.1200",
+      "sha": "3d50da523a0b92f4"
+    },
+    "de:about:seo.description": {
+      "register": "5.1200",
+      "sha": "707bfb243285b36a"
+    },
+    "de:about:seo.ogDescription": {
+      "register": "5.1200",
+      "sha": "707bfb243285b36a"
+    },
+    "de:about:business.pitch": {
+      "register": "5.1200",
+      "sha": "5132f2b94c030f50"
+    },
+    "en:landing-b2b:features.cards.payAnyone.imageAlt": {
+      "register": "5.1201",
+      "sha": "1183315f8cffd90e"
+    },
+    "en:landing-b2b:startupTreasury.body.2": {
+      "register": "5.1201",
+      "sha": "6b33edbea6d70f4c"
+    },
+    "en:landing-b2b:fees.rows.sell.difference": {
+      "register": "5.1201",
+      "sha": "b9431d6e67fb4bd3"
+    },
+    "en:landing-b2b:fees.rows.sell.example": {
+      "register": "5.1201",
+      "sha": "4034e9d375018063"
+    },
+    "en:landing-b2b:hero.subheadline": {
+      "register": "5.1201",
+      "sha": "020935906ae84977"
+    },
+    "pt-BR:landing-b2b:features.cards.payAnyone.imageAlt": {
+      "register": "5.1201",
+      "sha": "a2abee9aef93ba1e"
+    },
+    "pt-BR:landing-b2b:startupTreasury.body.2": {
+      "register": "5.1201",
+      "sha": "3493eadfee6d8ecf"
+    },
+    "pt-BR:landing-b2b:fees.rows.sell.difference": {
+      "register": "5.1201",
+      "sha": "cf6db3e0e1a5ecc1"
+    },
+    "pt-BR:landing-b2b:fees.rows.sell.example": {
+      "register": "5.1201",
+      "sha": "44dff7f888c4d8b1"
+    },
+    "pt-BR:landing-b2b:hero.subheadline": {
+      "register": "5.1201",
+      "sha": "12f990535ffdb1eb"
+    },
+    "es:landing-b2b:features.cards.payAnyone.imageAlt": {
+      "register": "5.1201",
+      "sha": "63e11659d3255615"
+    },
+    "es:landing-b2b:startupTreasury.body.2": {
+      "register": "5.1201",
+      "sha": "f8f7009968310c8c"
+    },
+    "es:landing-b2b:fees.rows.sell.difference": {
+      "register": "5.1201",
+      "sha": "b0f589dbe5ea7eff"
+    },
+    "es:landing-b2b:fees.rows.sell.example": {
+      "register": "5.1201",
+      "sha": "fdd5c8218f33a372"
+    },
+    "es:landing-b2b:hero.subheadline": {
+      "register": "5.1201",
+      "sha": "69f2a29ecc912d5d"
+    },
+    "de:landing-b2b:features.cards.payAnyone.imageAlt": {
+      "register": "5.1201",
+      "sha": "c62138b4466e034f"
+    },
+    "de:landing-b2b:startupTreasury.body.2": {
+      "register": "5.1201",
+      "sha": "d3b6ba78e8a9ed40"
+    },
+    "de:landing-b2b:fees.rows.sell.difference": {
+      "register": "5.1201",
+      "sha": "7f3a125a75ad7f66"
+    },
+    "de:landing-b2b:fees.rows.sell.example": {
+      "register": "5.1201",
+      "sha": "07953662c99497b5"
+    },
+    "de:landing-b2b:hero.subheadline": {
+      "register": "5.1201",
+      "sha": "c8df32302b07af0a"
+    },
+    "en:landing-b2c:fees.rows.strategies.diboas": {
+      "register": "5.1204",
+      "sha": "51244859b509d7e1"
+    },
+    "pt-BR:landing-b2c:fees.rows.strategies.diboas": {
+      "register": "5.1204",
+      "sha": "9932d5c5f56f0275"
+    },
+    "es:landing-b2c:fees.rows.strategies.diboas": {
+      "register": "5.1204",
+      "sha": "511bc242749f72d1"
+    },
+    "de:landing-b2c:fees.rows.strategies.diboas": {
+      "register": "5.1204",
+      "sha": "73fd7ebb147946e2"
+    },
+    "en:share:waitlist.text": {
+      "register": "5.1202",
+      "sha": "b8560eb4cf34dc0e"
+    },
+    "pt-BR:share:waitlist.text": {
+      "register": "5.1202",
+      "sha": "23b394f93bc2f5b8"
+    },
+    "es:share:waitlist.text": {
+      "register": "5.1202",
+      "sha": "10f57a8cfcdc075a"
+    },
+    "de:share:waitlist.text": {
+      "register": "5.1202",
+      "sha": "740f1e20eecdcb3f"
+    },
+    "en:tools-card-fees:seo.description": {
+      "register": "5.1203",
+      "sha": "067e4c2e7c244832"
+    },
+    "en:tools-card-fees:output.annualSavings": {
+      "register": "5.1203",
+      "sha": "7603522c8065295e"
+    },
+    "en:tools-card-fees:output.caveat": {
+      "register": "5.1203",
+      "sha": "511103483fe517ca"
+    },
+    "en:tools-card-fees:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "3bff36d10609e9af"
+    },
+    "pt-BR:tools-card-fees:seo.description": {
+      "register": "5.1203",
+      "sha": "436a66c310dc4c9e"
+    },
+    "pt-BR:tools-card-fees:output.annualSavings": {
+      "register": "5.1203",
+      "sha": "98028d0ae132aae4"
+    },
+    "pt-BR:tools-card-fees:output.caveat": {
+      "register": "5.1203",
+      "sha": "3708a2ccb2322717"
+    },
+    "pt-BR:tools-card-fees:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "0d462d1353daff54"
+    },
+    "es:tools-card-fees:seo.description": {
+      "register": "5.1203",
+      "sha": "1f77315360606413"
+    },
+    "es:tools-card-fees:output.annualSavings": {
+      "register": "5.1203",
+      "sha": "d6d40b7ddb2af4ec"
+    },
+    "es:tools-card-fees:output.caveat": {
+      "register": "5.1203",
+      "sha": "e7387bddd2f26df4"
+    },
+    "es:tools-card-fees:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "e973081b52c3aef6"
+    },
+    "de:tools-card-fees:seo.description": {
+      "register": "5.1203",
+      "sha": "fd2c22d419331daf"
+    },
+    "de:tools-card-fees:output.annualSavings": {
+      "register": "5.1203",
+      "sha": "b52cb8f649cdfe3c"
+    },
+    "de:tools-card-fees:output.caveat": {
+      "register": "5.1203",
+      "sha": "0ff2d422a45a9aba"
+    },
+    "de:tools-card-fees:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "1b459848d1fc739e"
+    },
+    "en:tools-idle-cash:seo.description": {
+      "register": "5.1203",
+      "sha": "a8c1e5ea83a9fb47"
+    },
+    "en:tools-idle-cash:output.diboasLabel": {
+      "register": "5.1203",
+      "sha": "aecc7ac4c0036e89"
+    },
+    "en:tools-idle-cash:output.differencePositive": {
+      "register": "5.1203",
+      "sha": "548747c462d0f187"
+    },
+    "en:tools-idle-cash:resultMoment.chartAria": {
+      "register": "5.1203",
+      "sha": "e3ca4fe54993467b"
+    },
+    "en:tools-idle-cash:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "1d392922ec8b0146"
+    },
+    "pt-BR:tools-idle-cash:seo.description": {
+      "register": "5.1203",
+      "sha": "03525e86ae5aed7e"
+    },
+    "pt-BR:tools-idle-cash:output.diboasLabel": {
+      "register": "5.1203",
+      "sha": "00c03b5cec467d5f"
+    },
+    "pt-BR:tools-idle-cash:output.differencePositive": {
+      "register": "5.1203",
+      "sha": "763a2f41ba23523d"
+    },
+    "pt-BR:tools-idle-cash:resultMoment.chartAria": {
+      "register": "5.1203",
+      "sha": "aec7d51cc989fdce"
+    },
+    "pt-BR:tools-idle-cash:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "caf88a006702b17a"
+    },
+    "es:tools-idle-cash:seo.description": {
+      "register": "5.1203",
+      "sha": "b1694de6e93d44d8"
+    },
+    "es:tools-idle-cash:output.diboasLabel": {
+      "register": "5.1203",
+      "sha": "e21b109a585c5716"
+    },
+    "es:tools-idle-cash:output.differencePositive": {
+      "register": "5.1203",
+      "sha": "a182c1f81be068b6"
+    },
+    "es:tools-idle-cash:resultMoment.chartAria": {
+      "register": "5.1203",
+      "sha": "41c65d4defbaa5a7"
+    },
+    "es:tools-idle-cash:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "7bff3023e9993b57"
+    },
+    "de:tools-idle-cash:seo.description": {
+      "register": "5.1203",
+      "sha": "60b56ad8ddc3e7d7"
+    },
+    "de:tools-idle-cash:output.diboasLabel": {
+      "register": "5.1203",
+      "sha": "d126989dd8a5f031"
+    },
+    "de:tools-idle-cash:output.differencePositive": {
+      "register": "5.1203",
+      "sha": "c49b45ee58c54166"
+    },
+    "de:tools-idle-cash:resultMoment.chartAria": {
+      "register": "5.1203",
+      "sha": "aeb6176ae17954dc"
+    },
+    "de:tools-idle-cash:resultMoment.shareText": {
+      "register": "5.1203",
+      "sha": "f57a22bc65354eea"
+    },
+    "en:tools-emergency-fund:hero.subtitle": {
+      "register": "5.1203",
+      "sha": "ed42eafd3df71988"
+    },
+    "en:tools-emergency-fund:output.withDiboas": {
+      "register": "5.1203",
+      "sha": "1d1b4731f33be9b9"
+    },
+    "pt-BR:tools-emergency-fund:hero.subtitle": {
+      "register": "5.1203",
+      "sha": "960d3d0570093f80"
+    },
+    "pt-BR:tools-emergency-fund:output.withDiboas": {
+      "register": "5.1203",
+      "sha": "8f8051bb7c4e28fc"
+    },
+    "es:tools-emergency-fund:hero.subtitle": {
+      "register": "5.1203",
+      "sha": "476e7d818cd88d8b"
+    },
+    "es:tools-emergency-fund:output.withDiboas": {
+      "register": "5.1203",
+      "sha": "d5c12d91a6b16c83"
+    },
+    "de:tools-emergency-fund:hero.subtitle": {
+      "register": "5.1203",
+      "sha": "f569f3f496b4b7fc"
+    },
+    "de:tools-emergency-fund:output.withDiboas": {
+      "register": "5.1203",
+      "sha": "28ee220ff4400b51"
+    },
+    "en:faq:items.isBank.answer": {
+      "register": "5.1204",
+      "sha": "8b046c9729816e46"
+    },
+    "en:faq:items.safety.answer": {
+      "register": "5.1204",
+      "sha": "e990063ee3d7f4f0"
+    },
+    "en:faq:items.withdraw.answer": {
+      "register": "5.1204",
+      "sha": "071eacdbad51aa20"
+    },
+    "en:faq:items.shutdown.answer": {
+      "register": "5.1204",
+      "sha": "8be29533007a7f65"
+    },
+    "en:faq:items.safetyBusiness.answer": {
+      "register": "5.1204",
+      "sha": "4f6b17161863afaf"
+    },
+    "pt-BR:faq:items.isBank.answer": {
+      "register": "5.1204",
+      "sha": "975652f9f59d5c8f"
+    },
+    "pt-BR:faq:items.safety.answer": {
+      "register": "5.1204",
+      "sha": "be42a6f39c636bd1"
+    },
+    "pt-BR:faq:items.withdraw.answer": {
+      "register": "5.1204",
+      "sha": "415fb09522946b4f"
+    },
+    "pt-BR:faq:items.shutdown.answer": {
+      "register": "5.1204",
+      "sha": "ca9f18c186927984"
+    },
+    "pt-BR:faq:items.safetyBusiness.answer": {
+      "register": "5.1204",
+      "sha": "a7fb74021a153a9a"
+    },
+    "es:faq:items.isBank.answer": {
+      "register": "5.1204",
+      "sha": "374957c58d81e228"
+    },
+    "es:faq:items.safety.answer": {
+      "register": "5.1204",
+      "sha": "0a07aaead4844efe"
+    },
+    "es:faq:items.withdraw.answer": {
+      "register": "5.1204",
+      "sha": "c34fe7afea8500e4"
+    },
+    "es:faq:items.shutdown.answer": {
+      "register": "5.1204",
+      "sha": "a2df8e7e869a04d2"
+    },
+    "es:faq:items.safetyBusiness.answer": {
+      "register": "5.1204",
+      "sha": "5357d2053cd3326d"
+    },
+    "de:faq:items.isBank.answer": {
+      "register": "5.1204",
+      "sha": "b2d29c009e5ec5a8"
+    },
+    "de:faq:items.safety.answer": {
+      "register": "5.1204",
+      "sha": "398da1c2e7f00e8b"
+    },
+    "de:faq:items.withdraw.answer": {
+      "register": "5.1204",
+      "sha": "073a90df46ecd855"
+    },
+    "de:faq:items.shutdown.answer": {
+      "register": "5.1204",
+      "sha": "756e7ed86222a26e"
+    },
+    "de:faq:items.safetyBusiness.answer": {
+      "register": "5.1204",
+      "sha": "31c54e82bc027ec5"
+    },
+    "en:faq:items.whySaveDollar.answer": {
+      "register": "5.1205",
+      "sha": "25f4762d21a5d35b"
+    },
+    "en:faq:items.whatKindOfMoney.answer": {
+      "register": "5.1205",
+      "sha": "1aa877c31e40e456"
+    },
+    "en:faq:items.understanding.answer": {
+      "register": "5.1205",
+      "sha": "d0a3c45384373470"
+    },
+    "pt-BR:faq:items.whySaveDollar.answer": {
+      "register": "5.1205",
+      "sha": "9d33b417b4bf3719"
+    },
+    "pt-BR:faq:items.whatKindOfMoney.answer": {
+      "register": "5.1205",
+      "sha": "5cae1dc58d6eb400"
+    },
+    "pt-BR:faq:items.understanding.answer": {
+      "register": "5.1205",
+      "sha": "69a47ead3e928cce"
+    },
+    "es:faq:items.whySaveDollar.answer": {
+      "register": "5.1205",
+      "sha": "3df4793e78218238"
+    },
+    "es:faq:items.whatKindOfMoney.answer": {
+      "register": "5.1205",
+      "sha": "2179e31e9fd92aae"
+    },
+    "es:faq:items.understanding.answer": {
+      "register": "5.1205",
+      "sha": "f2fec9026174ee67"
+    },
+    "de:faq:items.whySaveDollar.answer": {
+      "register": "5.1205",
+      "sha": "c3bec6d10183c261"
+    },
+    "de:faq:items.whatKindOfMoney.answer": {
+      "register": "5.1205",
+      "sha": "fb7519379ef382b1"
+    },
+    "de:faq:items.understanding.answer": {
+      "register": "5.1205",
+      "sha": "4cf92b58e142eb1f"
+    },
+    "en:landing-b2c:draper.sidePocket.body": {
+      "register": "5.1206",
+      "sha": "944af529c09d9aa5"
+    },
+    "en:landing-b2c:draper.neverHold.body": {
+      "register": "5.1206",
+      "sha": "bc3214551c883d86"
+    },
+    "en:landing-b2c:draper.upside.body": {
+      "register": "5.1206",
+      "sha": "4145b71000202b4e"
+    },
+    "pt-BR:landing-b2c:ptbr.whatIsSection.body": {
+      "register": "5.1206",
+      "sha": "3e5819d8c30f5491"
+    },
+    "es:landing-b2c:draper.sidePocket.body": {
+      "register": "5.1206",
+      "sha": "2b8762b8e3fc2108"
+    },
+    "es:landing-b2c:draper.neverHold.body": {
+      "register": "5.1206",
+      "sha": "1ec0386ac8d0238c"
+    },
+    "es:landing-b2c:draper.upside.body": {
+      "register": "5.1206",
+      "sha": "686839d9537ba34c"
+    },
+    "de:landing-b2c:draper.sidePocket.body": {
+      "register": "5.1206",
+      "sha": "30ec3e0fc50dbb29"
+    },
+    "de:landing-b2c:draper.neverHold.body": {
+      "register": "5.1206",
+      "sha": "8d74ce35775ebb20"
+    },
+    "de:landing-b2c:draper.upside.body": {
+      "register": "5.1206",
+      "sha": "cfcc626b780a1d10"
+    }
+  },
+  "sourceFollowUps": {
+    "packages/email/src/templates/welcome.ts#b8560eb4cf34dc0e": "5.1202",
+    "packages/email/src/templates/welcome.ts#23b394f93bc2f5b8": "5.1202",
+    "packages/email/src/templates/welcome.ts#10f57a8cfcdc075a": "5.1202",
+    "packages/email/src/templates/welcome.ts#740f1e20eecdcb3f": "5.1202",
+    "apps/web/src/lib/seo/constants.ts#d966ebb27a1875ef": "5.1200",
+    "apps/web/src/lib/seo/constants.ts#ae438680e580f5ef": "5.1201",
+    "apps/web/src/lib/seo/constants.ts#fc3f224936a31c06": "educational (Learn payment history)",
+    "apps/web/src/lib/seo/constants.ts#0549ca3fb9e63519": "educational (Learn payment history keyword)"
+  }
+}

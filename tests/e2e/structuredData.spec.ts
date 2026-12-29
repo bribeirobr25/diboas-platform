@@ -70,13 +70,20 @@ for (const locale of LOCALES) {
     );
     expect(answers.filter((a) => /\{[A-Za-z][^}]*\}/.test(a))).toEqual([]);
     expect(answers.some((a) => RATE_THEN_FLOOR.test(a))).toBe(true);
+    // The visible answer too (audit finding): open the question and read what a visitor reads.
+    const faq = JSON.parse(fs.readFileSync(path.join(TRANSLATIONS, locale, 'faq.json'), 'utf8'));
+    await page.getByText(faq.items.catch.question, { exact: true }).first().click();
+    await expect(page.locator('main')).toContainText(/0[.,]25/);
+    expect(await page.locator('main').innerText()).toMatch(RATE_THEN_FLOOR);
   });
 
   test(`should show the floor beside the rate in the fee paragraph on /${locale}`, async ({
     page,
   }) => {
     await page.goto(`/${locale}`);
-    const text = await page.locator('main').innerText();
-    expect(text).toMatch(RATE_THEN_FLOOR);
+    // Only the paragraphs that show the rate (a fee table, if it is ever shown, has its own rows).
+    const withRate = await page.locator('main p', { hasText: /0[.,]39\s?%/ }).allInnerTexts();
+    expect(withRate.length).toBeGreaterThan(0);
+    for (const p of withRate) expect(p).toMatch(RATE_THEN_FLOOR);
   });
 }

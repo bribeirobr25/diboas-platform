@@ -15,7 +15,7 @@
       "title": "Sua Carteira, Suas Chaves",
       "paragraphs": [
         "No produto planejado com dinheiro de verdade, cada usuário teria sua própria carteira com sua própria chave privada.",
-        "O diBoaS nunca veria, armazenaria ou teria acesso à sua chave. Se você precisasse recuperar o acesso, a recuperação aconteceria por um parceiro independente, nunca pelo diBoaS.",
+        "O diBoaS nunca veria nem armazenaria sua chave, nem teria acesso a ela. Se você precisasse recuperar o acesso, a recuperação aconteceria por um parceiro independente, nunca pelo diBoaS.",
         "Se o diBoaS desaparecesse amanhã, seu dinheiro ainda seria seu."
       ]
     },
@@ -33,7 +33,7 @@
       "ariaLabel": "A tecnologia por trás do diBoaS",
       "title": "A Tecnologia",
       "paragraphs": [
-        "Projetado para funcionar sobre infraestrutura financeira descentralizada e de código aberto.",
+        "Projetado para funcionar em uma infraestrutura financeira descentralizada e de código aberto.",
         "Numa rede pública, qualquer pessoa pode conferir uma transação.",
         "Nossa página de Protocolos lista os protocolos que pesquisamos, com as auditorias e o histórico de cada um. Estar na lista não significa que o diBoaS os use.",
         "Hoje nada é aplicado em nenhum protocolo."

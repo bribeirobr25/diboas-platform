@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Sicherheit",
-    "description": "Wie diBoaS konzipiert ist, um dein Geld zu schützen: deine Wallet, deine Schlüssel, eine nicht-verwahrende Architektur. diBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld.",
+    "description": "Wie diBoaS dein Geld schützen soll: deine Wallet, deine Schlüssel, nicht-verwahrend. diBoaS ist noch vor dem Start, ohne Funktionen mit echtem Geld.",
     "ogTitle": "Sicherheit | diBoaS",
     "ogDescription": "Deine Wallet, deine Schlüssel. Wie diBoaS konzipiert ist, um dein Geld mit einer nicht-verwahrenden Architektur zu schützen. Funktionen mit echtem Geld gibt es noch nicht."
   },
@@ -15,7 +15,7 @@
       "title": "Deine Wallet, deine Schlüssel",
       "paragraphs": [
         "Im geplanten Produkt mit echtem Geld bekäme jeder Nutzer seine eigene Wallet mit seinem eigenen privaten Schlüssel.",
-        "diBoaS würde deinen Schlüssel niemals sehen, speichern oder Zugang zu ihm haben. Falls du deinen Zugang wiederherstellen müsstest, liefe das über einen unabhängigen Partner, niemals über diBoaS.",
+        "diBoaS würde deinen Schlüssel niemals sehen, speichern oder Zugriff darauf haben. Falls du deinen Zugang wiederherstellen müsstest, liefe das über einen unabhängigen Partner, niemals über diBoaS.",
         "Sollte diBoaS morgen verschwinden, wäre dein Geld immer noch deins."
       ]
     },
@@ -33,9 +33,9 @@
       "ariaLabel": "Die Technologie hinter diBoaS",
       "title": "Die Technologie",
       "paragraphs": [
-        "Konzipiert für quelloffene, dezentrale Finanzinfrastruktur.",
+        "Darauf ausgelegt, auf quelloffener, dezentraler Finanzinfrastruktur zu laufen.",
         "In einem öffentlichen Netzwerk kann jeder eine Transaktion prüfen.",
-        "Unsere Protokoll-Seite zeigt die Protokolle, die wir recherchiert haben, mit ihren Audits und ihrer Erfolgsbilanz. Eine Listung heißt nicht, dass diBoaS sie nutzt.",
+        "Unsere Protokoll-Seite zeigt die Protokolle, die wir recherchiert haben, mit ihren Audits und ihrer Historie. Eine Listung heißt nicht, dass diBoaS sie nutzt.",
         "Heute ist in keinem Protokoll etwas angelegt."
       ]
     },

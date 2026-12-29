@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "Qual é a pegadinha?",
-    "feeParagraph": "As taxas planejadas hoje, que podem mudar antes do lançamento: começar uma estratégia é grátis.\n\nAo fechar uma estratégia, o diBoaS cobraria {sellRate} do valor vendido, com mínimo de {sellMin}. Vendeu R$100, a taxa diBoaS seria {exampleFee}.\n\nSem remarcação escondida na cotação. Sem mensalidade. O custo apareceria antes de você decidir. Hoje nada é cobrado: o diBoaS está em pré-lançamento."
+    "feeParagraph": "As taxas planejadas hoje, que podem mudar antes do lançamento: começar uma estratégia é grátis.\n\nAo fechar uma estratégia, o diBoaS cobraria {sellRate} do valor vendido, com mínimo de {sellMin}. Se você vendesse R$100, a taxa do diBoaS seria {exampleFee}.\n\nSem margem escondida no câmbio. Sem mensalidade. O custo apareceria antes de você decidir. Hoje nada é cobrado: o diBoaS está em pré-lançamento."
   },
   "waitlist": {
     "header": "Faz parte.",

@@ -12,6 +12,7 @@ import { HELP_HERO_CONFIG, HELP_TOPIC_IDS, HELP_TOPIC_CONFIGS } from '@/config/l
 import { FAQ_TOPICS, buildFAQStructuredData, resolveAnswerSlots } from '@/config/faqRegistry';
 import { marketDataService } from '@/lib/market-data';
 import { buildAllFeeValues } from '@/lib/market-data/feeComparisonValues';
+import { Logger } from '@/lib/monitoring/Logger';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
@@ -111,10 +112,18 @@ export default async function HelpPage({ params }: LocalePageProps) {
     .flat()
     .map((id) => {
       const answer = pageMessages[`faq.items.${id}.answer`];
-      return {
-        question: pageMessages[`faq.items.${id}.question`],
-        answer: answer && resolveAnswerSlots(answer, feeValues.get(`faq.items.${id}.answer`)),
-      };
+      let resolved: string | undefined;
+      try {
+        resolved = answer && resolveAnswerSlots(answer, feeValues.get(`faq.items.${id}.answer`));
+      } catch (error) {
+        // R-10: an unresolved slot drops this entry from the structured data; the page still renders.
+        Logger.error(
+          'FAQ structured data: an answer slot has no value',
+          { id },
+          error instanceof Error ? error : undefined
+        );
+      }
+      return { question: pageMessages[`faq.items.${id}.question`], answer: resolved };
     })
     .filter((q): q is { question: string; answer: string } => !!q.question && !!q.answer);
 
