@@ -15,8 +15,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 
 - [Home](https://diboas.com/en): Main landing page, with a way into the Practice app
 - [About](https://diboas.com/en/about): Founder story and mission
-- [Strategies](https://diboas.com/en/strategies): How each strategy works — goals, timelines and risk
-- [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, and the ones its strategies use
+- [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, with audits, track record and past problems. Being listed is not a recommendation
 - [Money Tools](https://diboas.com/en/tools): Free calculators
 - [Conversations with Adelaide: Money in everyday life](https://diboas.com/en/tools/resources/adelaide-money-workbook): Free 12-page PDF workbook with ten conversations and exercises, to fill in or print, in English, Portuguese, Spanish and German
 - [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them

@@ -6,6 +6,15 @@
  * it and the Article schema's author is diBoaS (decision G-1).
  */
 
+/**
+ * The ETF flow providers as the page names them (founder 2026-12-23), keyed as the weekly file
+ * does. `estimates`: we have a record that its figures are its own estimates.
+ */
+export const ETF_FLOW_PROVIDERS: Readonly<Record<string, { name: string; estimates: boolean }>> = {
+  cryptoetf: { name: 'CryptoETF.today', estimates: true },
+  sosovalue: { name: 'SoSoValue', estimates: false },
+};
+
 /** The ETF-01 source id in the data-status panel (written by the pipeline's
  *  `data-status.mjs`). One definition for the label map and the LOW reason. */
 export const ETF_FLOW_SOURCE_ID = 'Store:ETF (estimated net flows)';

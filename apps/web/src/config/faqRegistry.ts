@@ -9,10 +9,9 @@
  *   - buildFAQStructuredData(): the /help FAQPage JSON-LD builder (fixes E10).
  *
  * Domain-Driven Design: one FAQ domain module owns topic taxonomy + surface subsets.
- * DRY / single source of truth: `strategies.json#faq` and `protocols.json#faq` were
- *   absorbed into `faq.json` (2026-07-13, PLAN_FAQ_SSOT); there is now ONE content store.
- * Service Agnostic Abstraction: consumers ask for a surface, not ids/paths. The
- *   A/B wallet-architecture branch for `safeStrategy` lives here, not in page config.
+ * DRY / single source of truth: the per-page FAQ blocks were absorbed into `faq.json`
+ *   (2026-07-13, PLAN_FAQ_SSOT); there is now ONE content store.
+ * Service Agnostic Abstraction: consumers ask for a surface, not ids/paths.
  */
 
 import type { FAQItem } from './faqAccordion';
@@ -57,7 +56,6 @@ export const FAQ_TOPICS = {
     'multipleStrategies',
     'rebalancing',
     'returnsGuaranteed',
-    'whereMoneyGoesProtocols',
     'protocolProblems',
     'vsBankSavings',
   ],
@@ -81,8 +79,6 @@ export type FaqTopicId = keyof typeof FAQ_TOPICS;
  * (used for React keys, DOM ids, and the `faq_expand` analytics event_label —
  * preserved verbatim from the pre-consolidation configs so analytics labels do
  * not churn) with the canonical `contentId` in `faq.json`.
- *
- * `abId` names the entry (if any) whose answer varies by wallet architecture.
  */
 interface SurfaceEntry {
   readonly id: string;
@@ -92,7 +88,6 @@ interface SurfaceEntry {
 
 interface SurfaceDef {
   readonly items: readonly SurfaceEntry[];
-  readonly abId?: string;
 }
 
 export const FAQ_SURFACES = {
@@ -116,16 +111,6 @@ export const FAQ_SURFACES = {
       { id: 'risk', contentId: 'risk', category: 'security' },
     ],
   },
-  strategies: {
-    items: [
-      { id: 'faq-guaranteed', contentId: 'returnsGuaranteed', category: 'general' },
-      { id: 'faq-safe', contentId: 'safeStrategy', category: 'general' },
-      { id: 'faq-switch', contentId: 'canSwitchStrategies', category: 'general' },
-      { id: 'faq-whereMoneyGoes', contentId: 'whereMoneyGoesProtocols', category: 'general' },
-      { id: 'faq-loseEverything', contentId: 'canLoseEverything', category: 'general' },
-    ],
-    abId: 'safeStrategy',
-  },
   protocols: {
     items: [
       { id: 'faq-q1', contentId: 'protocolsListLimit', category: 'general' },
@@ -142,8 +127,7 @@ export type FaqSurface = keyof typeof FAQ_SURFACES;
 /**
  * Every canonical id that must exist in `faq.json` — the drift anchor for the
  * parity test (`faqRegistry.test.ts`). Union of all FAQ_TOPICS ids and every
- * surface `contentId` (e.g. `safetyBusiness`, `safeStrategy`, which are not in
- * any /help topic).
+ * surface `contentId` (e.g. `safetyBusiness`, which is not in any /help topic).
  */
 export const ALL_FAQ_IDS: readonly string[] = Array.from(
   new Set([
@@ -152,34 +136,17 @@ export const ALL_FAQ_IDS: readonly string[] = Array.from(
   ])
 );
 
-type WalletArchitecture = 'non-custodial' | 'mpc';
-
-function resolveWalletArchitecture(explicit?: WalletArchitecture): WalletArchitecture {
-  if (explicit) return explicit;
-  return process.env.NEXT_PUBLIC_WALLET_ARCHITECTURE === 'mpc' ? 'mpc' : 'non-custodial';
-}
-
 /**
  * The typed selector every non-/help FAQ config calls. Returns FAQItem[] whose
  * `question`/`answer` are still `faq.items.<id>.…` translation KEYS, so the
  * existing `useConfigTranslation` render path is unchanged.
- *
- * For the A/B surface entry (strategies `safeStrategy`), the answer key resolves
- * to `answerA` (non-custodial) or `answerB` (mpc) per NEXT_PUBLIC_WALLET_ARCHITECTURE.
  */
-export function getFAQForSurface(
-  surface: FaqSurface,
-  opts?: { walletArchitecture?: WalletArchitecture }
-): FAQItem[] {
+export function getFAQForSurface(surface: FaqSurface): FAQItem[] {
   const def: SurfaceDef = FAQ_SURFACES[surface];
-  const walletArch = resolveWalletArchitecture(opts?.walletArchitecture);
-  const abKey = walletArch === 'mpc' ? 'answerB' : 'answerA';
-
   return def.items.map(({ id, contentId, category }) => ({
     id,
     question: `faq.items.${contentId}.question`,
-    answer:
-      def.abId === contentId ? `faq.items.${contentId}.${abKey}` : `faq.items.${contentId}.answer`,
+    answer: `faq.items.${contentId}.answer`,
     category,
   }));
 }

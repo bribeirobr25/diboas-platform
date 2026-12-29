@@ -24,7 +24,6 @@ const NOINDEX_PAGES = new Set(['share']);
 const PAGE_PRIORITIES: Record<string, number> = {
   '/': 1.0,
   '/business': 0.9,
-  '/strategies': 0.9,
   '/about': 0.8,
   '/protocols': 0.8,
   '/learn': 0.8,
@@ -89,7 +88,6 @@ const PAGE_PRIORITIES: Record<string, number> = {
 const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/': 'b2c',
   '/business': 'b2b',
-  '/strategies': 'strategies',
   '/about': 'about',
   '/protocols': 'protocols',
   '/help': 'help',

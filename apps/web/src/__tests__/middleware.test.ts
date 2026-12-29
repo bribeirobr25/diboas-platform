@@ -190,10 +190,10 @@ describe('middleware', () => {
     });
 
     it('should redirect preserving search params', () => {
-      const response = middleware(makeRequest('/strategies?q=1'));
+      const response = middleware(makeRequest('/about?q=1'));
       expect(response.status).toBe(307);
       const location = response.headers.get('Location');
-      expect(location).toBe('http://localhost:3000/en/strategies?q=1');
+      expect(location).toBe('http://localhost:3000/en/about?q=1');
     });
 
     it('should pass through root path / (page.tsx handles redirect)', () => {

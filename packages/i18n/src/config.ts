@@ -64,7 +64,6 @@ export const SUPPORTED_NAMESPACES = [
   'protocols',
   'security',
   'share',
-  'strategies',
   'tools-asset-history',
   'tools-card-fees',
   'tools-compound-interest',

@@ -84,25 +84,6 @@ const ALLOW: ReadonlyMap<string, string> = new Map([
   ['es::protocols::cards.ethena.description', '0b95f0af613812b0'],
   ['de::protocols::cards.ethena.description', 'e4fec3878bf12207'],
   ['pt-BR::protocols::cards.ethena.description', 'b0fd067eb42d3628'],
-  // Aave/Compound: a distinct mechanism (lending USDC to borrowers) with its condition (variable
-  // rate), the education LC-RR-01 allows (founder 2026-11-11, DR-2026-11-11-market-cleanup-c2-
-  // decisions B).
-  ['en::strategies::protocols.items.aaveV3.summary', '718ee624dc6f7627'],
-  ['en::strategies::protocols.items.compoundV3.summary', '9c26c2dfb1448204'],
-  ['es::strategies::protocols.items.aaveV3.summary', 'd5ad4bea38b3c2a0'],
-  ['es::strategies::protocols.items.compoundV3.summary', 'edb818636acc35dd'],
-  ['de::strategies::protocols.items.aaveV3.summary', '26c716cd694d044f'],
-  ['de::strategies::protocols.items.compoundV3.summary', 'b48c0e8745374e1b'],
-  ['pt-BR::strategies::protocols.items.aaveV3.summary', 'a2846f2d34d6fd23'],
-  ['pt-BR::strategies::protocols.items.compoundV3.summary', '86c257aafa4859a2'],
-  // Sky's row (W-D2 PR B, `5.935`): education under LC-RR-01-01 (D3, DR-2026-11-17 W-D; the
-  // founder's written yes on these exact texts, then his merge). It pairs only through "sUSDS", the
-  // rate token; it says "Holding USDS alone pays nothing". The card, label, asset and year carry no
-  // exception (they do not pair); SKY-EDU-1 (`skyEducation.test.ts`) pins them all.
-  ['en::strategies::protocols.items.skySsr.summary', '198e0bdaa70738f4'],
-  ['es::strategies::protocols.items.skySsr.summary', 'c817b2d68819356e'],
-  ['de::strategies::protocols.items.skySsr.summary', '16a29cc20302b47c'],
-  ['pt-BR::strategies::protocols.items.skySsr.summary', '7d5eabb6f2f937a2'],
   // A negation: "Não existe retorno garantido." then, after a paragraph break, "Dólar digital, …".
   ['pt-BR::landing-b2c::ptbr.trust.body', '975b5cd29fb0c489'],
 ]);

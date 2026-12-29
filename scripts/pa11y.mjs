@@ -4,7 +4,7 @@
  *
  * History: this used to shell out to the `pa11y` CLI, but pa11y hardcodes
  * `page.goto(url, { waitUntil: 'networkidle2' })`. The content-rich marketing
- * pages (/, /about, /business, /strategies) keep >2 connections in flight well
+ * pages (/, /about, /business) keep >2 connections in flight well
  * past 120s on the 2-core CI runner (Next.js <Link> prefetch + client activity
  * that fires AFTER `load`), so `networkidle2` never settles and the scan times
  * out — even though the page is fully rendered and accessible (`load` fires in

@@ -101,19 +101,19 @@ export const MultiExpandGrid: Story = {
     <ExpandableCardGrid multiExpand={true}>
       {({ isExpanded, onToggle }) => (
         <>
-          {['safe-harbor', 'steady-growth', 'balanced-builder'].map((id, i) => (
+          {['lending', 'staking', 'exchanges'].map((id, i) => (
             <ExpandableCard
               key={id}
               id={id}
-              title={['Safe Harbor', 'Steady Growth', 'Balanced Builder'][i]}
-              titleSummary={['6-10% / year', '7-12% / year', '10-16% / year'][i]}
+              title={['Lending', 'Staking', 'Exchanges'][i]}
+              titleSummary={['6 protocols', '6 protocols', '5 protocols'][i]}
               expandLabel="Show more"
               collapseLabel="Show less"
               isExpanded={isExpanded(id)}
               onToggle={onToggle}
             >
-              <p>Strategy details for {['Safe Harbor', 'Steady Growth', 'Balanced Builder'][i]}.</p>
-              <p>Allocation, stats, and risk information would appear here.</p>
+              <p>Details for {['Lending', 'Staking', 'Exchanges'][i]}.</p>
+              <p>Track record, audits and risk information would appear here.</p>
             </ExpandableCard>
           ))}
         </>

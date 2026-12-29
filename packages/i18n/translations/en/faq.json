@@ -57,7 +57,7 @@
     },
     "whatIfWrong": {
       "question": "What if something goes wrong?",
-      "answer": "Yes, you can lose money. We covered this honestly in the section above. The short version: we only use audited, established protocols, we monitor 24/7, and we'll always tell you what's happening. But we can't eliminate all risk, and we won't pretend we can."
+      "answer": "With real money, yes, you can lose money. diBoaS is pre-launch: today you can only practice, with practice credits that aren't real money. We can't eliminate risk, and we won't pretend we can."
     },
     "lostPhone": {
       "question": "What if I lose my phone?",
@@ -81,7 +81,7 @@
     },
     "canLoseEverything": {
       "question": "Can I lose everything?",
-      "answer": "In stable strategies (Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest): the chance of total loss is extremely low. Across the protocols' public on-chain history and thousands of simulations, total loss didn't occur. These are protocol figures, not diBoaS results. But \"extremely low\" is not zero.\n\nIn growth strategies: the higher the growth percentage, the wider the range of outcomes. Full Throttle at 85% growth exposure has seen simulated drops exceeding 78%.\n\nThe risk is real. We don't minimize it. We help you choose the level that matches what you can handle."
+      "answer": "Yes, it's possible. How much you could lose depends on what the money is in: some things move little, others can fall a lot, and a protocol or a company can fail.\n\ndiBoaS is pre-launch. Today you can only practice, with practice credits that aren't real money.\n\nWith real money, the risk is real. We don't minimize it, and we show it before you decide."
     },
     "howPossible": {
       "question": "How does diBoaS keep costs low?",
@@ -97,31 +97,27 @@
     },
     "audited": {
       "question": "Has diBoaS been audited?",
-      "answer": "We're a pre-launch platform. We model each strategy against the public on-chain history of the protocols it uses, and we use audited, established protocols. As we grow, we plan to pursue independent third-party audits. For full details on the protocols and technology behind each strategy, visit our Strategies and Protocols pages."
+      "answer": "Not yet. We're a pre-launch platform. As we grow, we plan to pursue independent third-party audits.\n\nOur Protocols page shows the protocols we have researched, with each one's own audits."
     },
     "canSwitchStrategies": {
       "question": "Can I switch strategies?",
       "answer": "Yes, anytime. No penalties. No questions asked.\n\nHere's something to keep in mind: if you switch during a market dip, you might lock in a temporary loss. Switching tends to make sense when your goals change, less so when the market moves. You decide when."
     },
     "multipleStrategies": {
-      "question": "Can I use multiple strategies at once?",
-      "answer": "Yes. Many people do.\n\nThink of it like different accounts for different purposes: emergency fund in Safe Harbor, vacation savings in Goal Keeper, long-term wealth in Balanced Builder."
+      "question": "Can I have more than one goal at once?",
+      "answer": "Yes. Think of separate pots for different purposes: one for emergencies, one for a trip, one for later. You can try it in Practice today, with practice credits that aren't real money."
     },
     "rebalancing": {
       "question": "How does rebalancing work?",
       "answer": "When market movements push your allocation off target (more than 10% drift), we notify you. For example, if your target is 60% stable and 40% growth, and market movements push it to around 55/45 or further, we let you know.\n\nYou'll see exactly what changed and why. Then you decide: approve the rebalance, or leave it as is.\n\nWe never move your money without your approval."
     },
     "returnsGuaranteed": {
-      "question": "Are these returns guaranteed?",
-      "answer": "No. And anyone who guarantees returns is lying to you.\n\nWhat we can tell you: our figures come from the protocols' public on-chain history (May 2022 to December 2025) and thousands of Monte Carlo simulations. We're pre-launch, so these are protocol figures, not diBoaS results.\n\nThese numbers help you compare strategies and understand the range of outcomes. They don't predict the future. Start with what you can afford to learn with."
-    },
-    "whereMoneyGoesProtocols": {
-      "question": "Where does my money actually go?",
-      "answer": "The protocols behind every strategy are listed on this page with their names, chains, asset types, and track records. No signup required. No hidden information.\n\nSky SSR, Aave V3, and Compound V3 handle stable returns. Sanctum INF, Jupiter JLP, and Jito handle growth. Every strategy is a specific combination of these protocols with exact percentages shown on each strategy card above.\n\nWe chose these protocols because they're transparent, battle-tested, and you can verify everything yourself."
+      "question": "Are returns guaranteed?",
+      "answer": "No. And anyone who guarantees returns is lying to you.\n\nPast results and simulations can help you understand the range of outcomes. They don't predict the future."
     },
     "protocolProblems": {
       "question": "What if one of the systems has a problem?",
-      "answer": "This is a real risk. These systems are built on code, and code can have vulnerabilities.\n\nWe reduce this risk by only using systems that have secured billions of dollars for years, spreading your money across multiple independent systems, and monitoring for unusual activity continuously.\n\nWe can't eliminate this risk. No one can. But we can be honest about it."
+      "answer": "This is a real risk. These systems are built on code, and code can have vulnerabilities.\n\nOur Protocols page shows each one's audits and past problems.\n\nWe can't eliminate this risk. No one can. But we can be honest about it."
     },
     "vsBankSavings": {
       "question": "How is this different from a bank savings account?",
@@ -145,7 +141,7 @@
     },
     "whereMoneyGoes": {
       "question": "Where does my money actually go?",
-      "answer": "When you choose a strategy, funds may move through established digital-dollar protocols, networks, ramps, and third-party providers.\n\nFull details, including names, track records, and our selection criteria, are published on our Strategies and Protocols pages. No signup required.\n\nThese can fail, lose value, or become unavailable, so diBoaS shows the path, cost, liquidity, and risk before funds move."
+      "answer": "When you choose a strategy, funds may move through established digital-dollar protocols, networks, ramps, and third-party providers.\n\nOur Protocols page lists the protocols we have researched, with their track records and our selection criteria. Being listed does not mean diBoaS uses them. No signup required.\n\nThese can fail, lose value, or become unavailable, so diBoaS shows the path, cost, liquidity, and risk before funds move."
     },
     "protocolsListLimit": {
       "question": "Why don't you list every DeFi protocol?",
@@ -153,19 +149,19 @@
     },
     "protocolsUpdateFrequency": {
       "question": "How often do you update this list?",
-      "answer": "We monitor all listed protocols continuously. If a protocol has a security incident, regulatory change, or significant operational issue, we update this page. We also review the full list quarterly to decide whether to add or remove protocols."
+      "answer": "We review the full list every quarter to decide whether to add or remove protocols. If a listed protocol has a security incident, a regulatory change or a serious operational problem, we update its card on our Protocols page."
     },
     "protocolsRequest": {
       "question": "Can I request a protocol to be added?",
       "answer": "Yes. Email hello@diboas.com with your suggestion and why you think it should be included. We review every request against our selection criteria."
     },
     "protocolsEndorsement": {
-      "question": "Does being listed here mean diBoaS endorses these protocols?",
-      "answer": "No. Being listed means we have researched them, they meet our criteria, and we use them in our strategies. We are not affiliated with any protocol. Their inclusion does not imply they endorse diBoaS, and our listing does not constitute an endorsement or recommendation to use them directly."
+      "question": "Does being on our list of protocols mean diBoaS endorses them?",
+      "answer": "No. Being listed means we have researched them and they meet our criteria, not that diBoaS uses them. We are not affiliated with any protocol. Their inclusion does not imply they endorse diBoaS, and our listing is not an endorsement or a recommendation to use them."
     },
     "protocolHacked": {
       "question": "What happens if a protocol gets hacked?",
-      "answer": "It depends on the severity. For minor incidents that are resolved quickly, we may keep the protocol listed with an updated warning note. For serious exploits where user funds are permanently lost, we remove the protocol from our list and adjust any affected strategies. If the exploit affected an older version that we do not use, we may keep the protocol listed with a clear warning. See our selection criteria above for details. We will always communicate changes to our users."
+      "answer": "It depends on the severity. For minor incidents that are resolved quickly, we may keep the protocol listed with an updated warning note. For serious exploits where user funds are permanently lost, we remove the protocol from our list. If the exploit affected an older version than the one listed, we may keep the protocol listed with a clear warning. Our selection criteria are on our Protocols page, and any change shows on the protocol's card."
     },
     "protocolsWarningBadges": {
       "question": "Why do some protocols have warning badges?",
@@ -177,12 +173,7 @@
     },
     "protocolsDirectInteraction": {
       "question": "Do I need to interact with these protocols myself?",
-      "answer": "No. diBoaS handles all protocol interactions on your behalf when you choose a strategy. You do not need to create accounts with any protocol, manage wallets on different blockchains, or understand the technical details. This page is here for transparency, not because you need to do anything with it."
-    },
-    "safeStrategy": {
-      "question": "Is my money safe?",
-      "answerA": "Your money is secured by you. Your wallet, your keys. No one at diBoaS can access your funds without your authorization.\n\nThat said, this isn't a bank account. Your funds work through automated systems built on code. The value can fluctuate, and you could lose some or all of your investment. There is no deposit insurance.\n\nWe show you both sides, the opportunities and the risks, always.",
-      "answerB": "Your money is secured by you. Your wallet, your keys, and diBoaS holds no part of them. If you ever need to recover access, that runs through an independent partner, not diBoaS. No one at diBoaS can move your funds.\n\nThat said, this isn't a bank account. Your funds work through automated systems built on code. The value can fluctuate, and you could lose some or all of your investment. There is no deposit insurance.\n\nWe show you both sides, the opportunities and the risks, always."
+      "answer": "No. Nothing diBoaS offers today needs you to use any of these protocols. The Protocols page is there for transparency, not because you need to do anything with it."
     }
   }
 }

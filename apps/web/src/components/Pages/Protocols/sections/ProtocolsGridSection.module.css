@@ -109,13 +109,6 @@
   margin: 0 0 var(--spacing-sm) 0;
 }
 
-.usedInStrategies {
-  font-size: var(--font-size-xs);
-  color: var(--cta-bg-primary);
-  font-weight: var(--font-weight-semibold);
-  margin: 0 0 var(--spacing-sm) 0;
-}
-
 .protocolDetails {
   display: flex;
   flex-direction: column;

@@ -142,11 +142,24 @@ export function conditionWordSuffix(state: string | undefined): ConditionWordSuf
   return 'unavailable';
 }
 
+/** Dates as a list in a sentence. In Spanish each date carries its own article. */
+export function dayList(days: string[], locale: string): string {
+  const items = locale === 'es' ? days.map((day) => `el ${day}`) : days;
+  return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(items);
+}
+
+/** A sentence that opens with a filled-in value ("el 29 de diciembre…") opens with a capital. */
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export interface CoverageNoteTemplates {
   score: string;
   chart: string;
   /** A pause that ended, `{since}` to `{date}` (plan MP-12). */
   pause: string;
+  /** Runs without a usable reading, `{dates}` (plan MP-12). */
+  gap: string;
+  /** Added only for the runs whose gap can move the score, `{dates}`. */
+  gapMoves: string;
 }
 
 /**
@@ -155,7 +168,7 @@ export interface CoverageNoteTemplates {
  * @param locale    BCP-47 locale for the date
  * @param templates the translated sentences, with {points} {max} {since} {date}
  * @returns the score note while the measure is paused, the chart note for that pause and any
- *   earlier one the chart still shows; null where there is nothing to say
+ *   earlier one or missing reading the chart still shows; null where there is nothing to say
  */
 export function coverageNotes(
   coverage: RegimeCoverage | undefined,
@@ -174,6 +187,15 @@ export function coverageNotes(
     .map((p) =>
       templates.pause.replace('{since}', longDate(p.since)).replace('{date}', longDate(p.until))
     );
+  const unread = (coverage?.unread_weeks ?? []).filter((w) => w.signal_id === 'ETF-01');
+  const moving = unread.filter((w) => w.moves_score);
+  const dates = (list: typeof unread) =>
+    dayList(
+      list.map((w) => longDate(w.day)),
+      locale
+    );
+  if (unread.length) chart.push(sentenceCase(templates.gap.replace('{dates}', dates(unread))));
+  if (moving.length) chart.push(templates.gapMoves.replace('{dates}', dates(moving)));
   if (entry) chart.push(templates.chart.replace('{date}', longDate(entry.since)));
   return {
     score: entry

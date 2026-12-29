@@ -86,10 +86,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-landing-b2b" */ '../translations/en/landing-b2b.json'
       ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-en-strategies" */ '../translations/en/strategies.json'
-      ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-en-faq" */ '../translations/en/faq.json').then(
         resolveDefault
@@ -244,10 +240,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-de-landing-b2b" */ '../translations/de/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-de-strategies" */ '../translations/de/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-de-faq" */ '../translations/de/faq.json').then(
@@ -404,10 +396,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-landing-b2b" */ '../translations/es/landing-b2b.json'
       ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-es-strategies" */ '../translations/es/strategies.json'
-      ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-es-faq" */ '../translations/es/faq.json').then(
         resolveDefault
@@ -562,10 +550,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-landing-b2b" */ '../translations/pt-BR/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-pt-BR-strategies" */ '../translations/pt-BR/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-pt-BR-faq" */ '../translations/pt-BR/faq.json').then(

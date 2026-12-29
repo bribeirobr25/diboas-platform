@@ -12,7 +12,6 @@ export const ROUTES = {
 
   // Interactive Features
   CALCULATOR: '/#calculator',
-  STRATEGIES: '/strategies',
   MARKET: '/market',
   TOOLS: '/tools',
   TOOLS_CALCULATORS: '/tools?view=calculators',
