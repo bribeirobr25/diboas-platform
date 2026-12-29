@@ -7,5 +7,8 @@
   },
   "hero": {
     "subtitle": "Uma leitura calma do Bitcoin, sem o barulho de sempre."
+  },
+  "dashboard": {
+    "dataSource": "As notas desta página são calculadas pelo diBoaS Analytics."
   }
 }

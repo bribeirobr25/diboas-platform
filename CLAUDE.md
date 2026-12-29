@@ -88,7 +88,7 @@ apps/web/src/app/
       market/        # Adelaide Market — Market Macro multi-view family (M3, 2026-08-13):
         [view]/      #   /market = umbrella; /market/bitcoin (scored view); /market/backdrop
                      #   (state view over the same weekly run). Weekly refresh via the
-                     #   apps/web/scripts/market-refresh/ pipeline; the six fetchers in
+                     #   apps/web/scripts/market-refresh/ pipeline; the seven fetchers in
                      #   lib/analytics-sdk/mock-client.server.ts dispatch to per-view loaders
                      #   that read the committed data/market files (no analytics product is planned)
       delete-confirm/      # GDPR account deletion confirmation
@@ -125,7 +125,6 @@ apps/web/src/app/
       protocols/           # Protocol transparency page
       security/            # Security information
       share/               # Social sharing redirect (OG metadata)
-      strategies/          # Investment strategies
       tools/               # Money Tools — 11-calculator suite. Entry point: money-jobs
                            #   (tool #11, "start" section); then compound-interest, retirement,
                            #   goal-savings, emergency-fund, time-to-target, asset-history,
@@ -337,7 +336,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **47 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares).
+- **46 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 

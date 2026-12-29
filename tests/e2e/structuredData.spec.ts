@@ -16,7 +16,6 @@ const PAGES: ReadonlyArray<readonly [string, string]> = [
   ['/about', 'landing-b2c'],
   ['/business', 'landing-b2b'],
   ['/protocols', 'protocols'],
-  ['/strategies', 'strategies'],
 ];
 
 function serviceDescription(locale: string, ns: string): string {

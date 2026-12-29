@@ -70,7 +70,6 @@ const PAGE_FILES: Record<ServicePage, string> = {
   about: 'app/[locale]/(landing)/about/page.tsx',
   business: 'app/[locale]/(landing)/business/page.tsx',
   protocols: 'app/[locale]/(landing)/protocols/page.tsx',
-  strategies: 'app/[locale]/(landing)/strategies/page.tsx',
 };
 const PAGES = Object.keys(SERVICE_PAGES) as ServicePage[];
 const DESCRIPTION_KEY = 'seo.jsonLd.serviceDescription';

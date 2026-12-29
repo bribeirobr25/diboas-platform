@@ -250,7 +250,30 @@
             "es": "Entró más dinero del que salió de los grandes fondos de Bitcoin (flujos de ETF, según la estimación de nuestro proveedor de datos) en solo 2 de las últimas 4 semanas completas. Hacen falta al menos 3, así que no suma nada a la puntuación.",
             "de": "Nur in 2 der letzten 4 vollen Wochen floss mehr Geld in die großen Bitcoin-Fonds hinein als heraus (ETF-Zuflüsse, geschätzt von unserem Datenanbieter). Nötig sind mindestens 3; deshalb bringt das dem Wert keinen Punkt."
           },
-          "last_updated_at": "2026-12-29T09:25:27.522Z"
+          "last_updated_at": "2026-12-29T09:25:27.522Z",
+          "week_flows": {
+            "week_end": "2026-12-25",
+            "provider": "cryptoetf",
+            "net_usd": 7600000,
+            "days": [
+              {
+                "session": "2026-12-21",
+                "net_usd": -216600000
+              },
+              {
+                "session": "2026-12-22",
+                "net_usd": -77300000
+              },
+              {
+                "session": "2026-12-23",
+                "net_usd": 19800000
+              },
+              {
+                "session": "2026-12-24",
+                "net_usd": 281700000
+              }
+            ]
+          }
         }
       ]
     },

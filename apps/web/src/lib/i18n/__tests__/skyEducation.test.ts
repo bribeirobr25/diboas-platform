@@ -1,18 +1,17 @@
 /**
- * SKY-EDU-1 · Sky's education texts are exactly the ones the founder approved, and the table never
- * shows the payment stablecoin beside a rate label (market clean-up W-D2 PR B, register `5.935`;
- * D3 under LC-RR-01-01, D10; spec v6 §1.4 as corrected by its five-agent audit).
+ * SKY-EDU-1 · Sky's education texts are exactly the ones the founder approved (market clean-up
+ * W-D2 PR B, register `5.935`; D3 under LC-RR-01-01, D10; spec v6 §1.4 as corrected by its
+ * five-agent audit). Since plan P34 (`5.1136`, 2026-12-29) the strategies table and its Sky row are
+ * gone with `/strategies`; Sky's card no longer names diBoaS strategies (the founder's yes as
+ * Legal owner, `decisions/DR-2026-12-29-p34-founder-answers.md`).
  *
- * - Every shown leaf is pinned: Sky's card, Spark's card and the strategies row ×4 are each hashed
- *   whole (SHA-256 of the object with its keys sorted), so an edited, added or removed leaf fails
- *   until the founder approves the text and the pin changes. The one exception is `details.tvl`,
- *   which the TVL refresh rewrites: it may carry no earn word (the wall's own pattern).
- * - The asset cell is the rate token: with the exact token `sUSDS` removed it matches none of the
- *   wall's stablecoin forms (so USDS, USDC, DAI or USDT fail). The wall reads "sUSDS" as USDS,
- *   which is why this check, not the wall, holds the label-and-asset pair.
- * - No leaf of the three says "savings" in any language (the founder's 2026-11-11 rule; "Spark" is
+ * - Every shown leaf is pinned: Sky's card and Spark's card ×4 are each hashed whole (SHA-256 of
+ *   the object with its keys sorted), so an edited, added or removed leaf fails until the founder
+ *   approves the text and the pin changes. The one exception is `details.tvl`, which the TVL
+ *   refresh rewrites: it may carry no earn word (the wall's own pattern).
+ * - No leaf of the two says "savings" in any language (the founder's 2026-11-11 rule; "Spark" is
  *   exempt, "Sparkonto" is not), after zero-width characters are removed.
- * - The card and the row each say you can lose some or all of what you put in (principal risk).
+ * - The card says you can lose some or all of what you put in (principal risk).
  * - Dropped from the spec, recorded: "no leaf except the summary names USDS" (the approved card
  *   names USDS on purpose: "the protocol behind DAI and USDS", "Holding USDS alone pays nothing").
  */
@@ -28,8 +27,7 @@ const read = (locale: Locale, ns: string) =>
   JSON.parse(readFileSync(join(ROOT, 'packages/i18n/translations', locale, `${ns}.json`), 'utf8'));
 const PATTERNS = JSON.parse(
   readFileSync(join(ROOT, 'config/genius-wall-patterns.json'), 'utf8')
-) as { earn: string; stable: string };
-const STABLE = new RegExp(`(?:${PATTERNS.stable})`, 'i');
+) as { earn: string };
 const EARN = new RegExp(`(?:${PATTERNS.earn})`, 'i');
 
 /** The object with `details.tvl` removed and its keys sorted at every level, hashed. */
@@ -62,15 +60,14 @@ const texts = (locale: Locale) => {
   return {
     sky: cards.sky,
     spark: cards.sparkProtocol,
-    row: read(locale, 'strategies').protocols.items.skySsr,
   };
 };
 
-const PINNED: Record<Locale, { sky: string; spark: string; row: string }> = {
-  en: { sky: '3cc48a7d0da82b0e', spark: '2ee063169347438a', row: '3125a69f1e681b76' },
-  'pt-BR': { sky: '750ab2141636f695', spark: '057a3220943b0736', row: '08389cec48151553' },
-  es: { sky: '20cbfc5733479936', spark: 'c1a631bb1f58ad96', row: '9291ab35dbcb527e' },
-  de: { sky: '1da15f780cf161ff', spark: 'd146131c80ace7e1', row: 'a524f88fcb660043' },
+const PINNED: Record<Locale, { sky: string; spark: string }> = {
+  en: { sky: 'b9205bb35e19a7a9', spark: '2ee063169347438a' },
+  'pt-BR': { sky: 'e98c6ea10ffc10b6', spark: '057a3220943b0736' },
+  es: { sky: '51545387c2fbbcdd', spark: 'c1a631bb1f58ad96' },
+  de: { sky: 'e36cf2f42ec6e075', spark: 'd146131c80ace7e1' },
 };
 const PRINCIPAL: Record<Locale, RegExp> = {
   en: /lose some or all of what you put in/,
@@ -83,9 +80,9 @@ const SAVINGS =
 const ZERO_WIDTH = /[\u00AD\u200B-\u200D\u2060\uFEFF]/g;
 
 describe('SKY-EDU-1: Sky is described as approved', () => {
-  it.each(LOCALES)('should ship exactly the approved card, Spark card and row (%s)', (locale) => {
-    const { sky, spark, row } = texts(locale);
-    expect({ sky: pin(sky), spark: pin(spark), row: pin(row) }).toEqual(PINNED[locale]);
+  it.each(LOCALES)('should ship exactly the approved card and Spark card (%s)', (locale) => {
+    const { sky, spark } = texts(locale);
+    expect({ sky: pin(sky), spark: pin(spark) }).toEqual(PINNED[locale]);
   });
 
   it.each(LOCALES)('should carry no earn word in the refreshed TVL figures (%s)', (locale) => {
@@ -94,24 +91,13 @@ describe('SKY-EDU-1: Sky is described as approved', () => {
       expect(tvl).not.toMatch(EARN);
   });
 
-  it.each(LOCALES)('should never put a payment stablecoin in the asset cell (%s)', (locale) => {
-    const asset = texts(locale).row.asset as string;
-    expect(asset.replace(/\bsUSDS\b/g, '')).not.toMatch(STABLE);
-  });
-
   it.each(LOCALES)('should say "savings" in no leaf, in any language (%s)', (locale) => {
-    const { sky, spark, row } = texts(locale);
-    for (const [path, text] of [
-      ...leaves(sky, 'sky'),
-      ...leaves(spark, 'spark'),
-      ...leaves(row, 'skySsr'),
-    ])
+    const { sky, spark } = texts(locale);
+    for (const [path, text] of [...leaves(sky, 'sky'), ...leaves(spark, 'spark')])
       expect(text.replace(ZERO_WIDTH, ''), path).not.toMatch(SAVINGS);
   });
 
-  it.each(LOCALES)('should state the principal risk in the card and the row (%s)', (locale) => {
-    const { sky, row } = texts(locale);
-    expect(sky.description).toMatch(PRINCIPAL[locale]);
-    expect(row.summary).toMatch(PRINCIPAL[locale]);
+  it.each(LOCALES)('should state the principal risk in the card (%s)', (locale) => {
+    expect(texts(locale).sky.description).toMatch(PRINCIPAL[locale]);
   });
 });

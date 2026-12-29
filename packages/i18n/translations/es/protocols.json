@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Donde trabaja tu dinero | Los protocolos en los que confiamos",
-    "description": "Los protocolos de finanzas descentralizadas que diBoaS ha investigado, con las auditorías y el historial de cada uno, y los que usan hoy sus estrategias.",
-    "ogTitle": "Donde trabaja tu dinero | Los protocolos en los que confiamos",
-    "ogDescription": "Qué protocolos DeFi ha investigado diBoaS, por qué confiamos en ellos y cuáles usan hoy sus estrategias.",
+    "title": "Los protocolos DeFi que hemos investigado",
+    "description": "Los protocolos de finanzas descentralizadas que diBoaS ha investigado, con las auditorías, el historial y los problemas de cada uno. Estar en la lista no es una recomendación.",
+    "ogTitle": "Los protocolos DeFi que hemos investigado | diBoaS",
+    "ogDescription": "Los protocolos de finanzas descentralizadas que diBoaS ha investigado, con las auditorías, el historial y los problemas de cada uno. Estar en la lista no es una recomendación.",
     "jsonLd": {
-      "serviceDescription": "Los protocolos de finanzas descentralizadas que diBoaS ha investigado, con las auditorías y el historial de cada uno, y los que usan hoy sus estrategias."
+      "serviceDescription": "Los protocolos de finanzas descentralizadas que diBoaS ha investigado, con las auditorías, el historial y los problemas de cada uno. Estar en la lista no es una recomendación."
     }
   },
   "hero": {
-    "h1": "Donde trabaja tu dinero",
+    "h1": "Los protocolos que hemos investigado",
     "subtitle": "Cada sistema. Cada nombre. Nada oculto.",
     "trustLine": "25 protocolos. 7 categorías. Cada nombre, red e historial aquí para que lo verifiques."
   },
@@ -22,9 +22,9 @@
   "why": {
     "h2": "Transparencia",
     "text1": "Pregunta a tu banco adónde va tu dinero. No te lo van a decir.",
-    "text2": "Nosotros sí. Esta página recoge cada sistema que diBoaS ha investigado —los que usan hoy sus estrategias y los que no— con los nombres, el historial, las auditorías de seguridad y las cosas que salieron mal. Porque deberías saberlo.",
+    "text2": "Aquí no se esconde nada. Esta página recoge cada sistema que diBoaS ha investigado, con los nombres, el historial, las auditorías de seguridad y las cosas que salieron mal. Porque deberías saberlo.",
     "text3": "Cada protocolo en esta página se ganó su lugar. Comprobamos cuánto tiempo lleva funcionando, quién auditó el código, cómo manejó los problemas y si gente real le confía dinero real. Si no pasó, no está aquí.",
-    "scope": "Listamos 25 protocolos aquí. Nuestras estrategias actualmente usan 6 de ellos. El resto son protocolos que hemos investigado y aprobado, y podrían incluirse en futuras estrategias a medida que expandamos.",
+    "scope": "Aquí hay 25 protocolos. Estar en la lista significa que los hemos investigado. No significa que diBoaS los use, los vaya a usar o los recomiende.",
     "warningBox": "Importante: Estar listado aquí no significa riesgo cero. Significa que hicimos nuestro trabajo y somos honestos sobre lo que encontramos. Cada sistema en esta página conlleva riesgo técnico, riesgo de mercado y la posibilidad de pérdidas."
   },
   "grid": {
@@ -84,8 +84,7 @@
         "blockchains": "Ethereum, Arbitrum, Polygon, + 15 más",
         "audits": "30+ auditorías independientes",
         "regulatory": "La SEC cerró su investigación de 4 años sin cargos (diciembre 2025). Fuente: carta de cierre de la SEC compartida por el fundador de Aave; informado por Yahoo Finance, CoinDesk, Unchained."
-      },
-      "usedInStrategies": "Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest"
+      }
     },
     "compoundV3": {
       "name": "Compound V3",
@@ -96,8 +95,7 @@
         "blockchains": "Ethereum, Arbitrum, Base, Polygon",
         "audits": "4+ auditorías independientes",
         "regulatory": "Completamente descentralizado. Sin licencias específicas requeridas."
-      },
-      "usedInStrategies": "Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest"
+      }
     },
     "kamino": {
       "name": "Kamino",
@@ -168,15 +166,14 @@
     },
     "jito": {
       "name": "Jito",
-      "description": "Liquid staking de Solana que gana tanto recompensas estándar de staking como recompensas adicionales de MEV (arbitraje de trading). Usado en estrategias de crecimiento de diBoaS.",
+      "description": "Liquid staking de Solana que gana tanto recompensas estándar de staking como recompensas adicionales de MEV (arbitraje de trading).",
       "details": {
         "founded": "2022",
         "tvl": "~1.100 millones USD",
         "blockchains": "Solana",
         "audits": "Múltiples auditorías de Certora, OtterSec",
         "regulatory": "Declaración del personal de la SEC (agosto 2025): los tokens de recibo de liquid staking, incluido JitoSOL, no son valores. Fuente: declaración en SEC.gov; informado por CoinDesk, CCN, Blockchain Magazine."
-      },
-      "usedInStrategies": "Full Throttle"
+      }
     },
     "marinade": {
       "name": "Marinade Finance",
@@ -198,8 +195,7 @@
         "blockchains": "Solana",
         "audits": "Auditado por Accretion",
         "regulatory": "Con sede en Singapur. Proporciona staking para Binance y Bybit."
-      },
-      "usedInStrategies": "Stable Growth, Steady Progress, Balanced Builder, Wealth Accelerator, Full Throttle"
+      }
     },
     "eigenLayer": {
       "name": "EigenLayer",
@@ -214,15 +210,14 @@
     },
     "sky": {
       "name": "Sky Protocol / SSR (antes MakerDAO)",
-      "description": "El protocolo detrás de DAI y USDS, en funcionamiento desde 2017 (como MakerDAO). En las estrategias de diBoaS, la posición está pensada para mantenerse en sUSDS en Arbitrum, comprado a través del módulo de intercambio de Spark (PSM): un token de Sky cuyo valor sube con el tipo de Sky (SSR), un tipo variable que fija la gobernanza de Sky y que se financia con el excedente del protocolo; puede cambiar en cualquier momento, hasta cero. Mantener USDS por sí solo no paga nada. No está garantizado y puedes perder parte o la totalidad de lo que aportaste; los riesgos incluyen que el USDS pierda su paridad con el dólar (el DAI, su predecesor, la perdió brevemente en marzo de 2023), la liquidez del PSM, cambios de la gobernanza en el tipo o en los contratos del token y riesgos de contratos inteligentes, puente y oráculo.",
+      "description": "El protocolo detrás de DAI y USDS, en funcionamiento desde 2017 (como MakerDAO). Su token propio, sUSDS, también se puede obtener en Arbitrum a través del módulo de intercambio de Spark (PSM): un token de Sky cuyo valor sube con el tipo de Sky (SSR), un tipo variable que fija la gobernanza de Sky y que se financia con el excedente del protocolo; puede cambiar en cualquier momento, hasta cero. Mantener USDS por sí solo no paga nada. No está garantizado y puedes perder parte o la totalidad de lo que aportaste; los riesgos incluyen que el USDS pierda su paridad con el dólar (el DAI, su predecesor, la perdió brevemente en marzo de 2023), la liquidez del PSM, cambios de la gobernanza en el tipo o en los contratos del token y riesgos de contratos inteligentes, puente y oráculo.",
       "details": {
         "founded": "2015",
         "tvl": "~5.900 millones USD",
-        "blockchains": "Ethereum (las estrategias de diBoaS usan el despliegue en Arbitrum)",
+        "blockchains": "Ethereum, Arbitrum, + más",
         "audits": "10+ auditorías independientes",
         "regulatory": "En funcionamiento desde 2017 (lanzamiento de DAI)"
-      },
-      "usedInStrategies": "Las 10 estrategias (Safe Harbor, Stable Growth, Goal Keeper, Steady Progress, Patient Builder, Balanced Builder, Steady Compounder, Wealth Accelerator, Full Harvest, Full Throttle)"
+      }
     },
     "ethena": {
       "name": "Ethena",
@@ -303,15 +298,14 @@
     },
     "jupiterJlp": {
       "name": "Jupiter JLP",
-      "description": "El exchange perpetuo líder de Solana. Proporciona liquidez y gana el 70% de todas las comisiones de trading. Usado en varias estrategias de crecimiento de diBoaS.",
+      "description": "El exchange perpetuo líder de Solana. Proporciona liquidez y gana el 70% de todas las comisiones de trading.",
       "details": {
         "founded": "2021 (perpetuos: 2023)",
         "tvl": "~750 millones USD",
         "blockchains": "Solana",
         "audits": "6+ auditorías independientes",
         "regulatory": "Más de 137 millones USD pagados a proveedores de liquidez de enero a octubre de 2024, basado en datos de comisiones de Dune Analytics (75% de 183 millones USD en comisiones totales). Fuente: SolanaFloor / Dune Analytics (octubre 2024). La cifra es probablemente significativamente mayor al momento de la publicación."
-      },
-      "usedInStrategies": "Balanced Builder, Wealth Accelerator, Full Throttle"
+      }
     },
     "raydium": {
       "name": "Raydium",
@@ -343,7 +337,7 @@
         "tvl": "~44 millones USD (después del exploit; era ~775M USD antes de noviembre 2025)",
         "blockchains": "Ethereum, Arbitrum, Polygon",
         "audits": "11+ auditorías independientes",
-        "regulatory": "3 de noviembre de 2025: exploit de 128 millones USD que afectó a pools V2 en Ethereum, Polygon, Base, Arbitrum y otras cadenas. Vulnerabilidad de error de redondeo en contratos ComposableStablePool. Aproximadamente 28 millones USD recuperados a través de operaciones whitehat e intervenciones del protocolo. La mayoría de los fondos (~100 millones USD) permanecen sin recuperar a febrero de 2026. Balancer DAO aprobó bounty de recuperación del 10% (BIP-908, febrero 2026). V3 (versión actual) NO fue afectada por este exploit. Las estrategias de diBoaS usan exclusivamente V3. Fuentes: Check Point Research, CoinJournal, The Defiant, DL News, Halborn."
+        "regulatory": "3 de noviembre de 2025: exploit de 128 millones USD que afectó a pools V2 en Ethereum, Polygon, Base, Arbitrum y otras cadenas. Vulnerabilidad de error de redondeo en contratos ComposableStablePool. Aproximadamente 28 millones USD recuperados a través de operaciones whitehat e intervenciones del protocolo. La mayoría de los fondos (~100 millones USD) permanecen sin recuperar a febrero de 2026. Balancer DAO aprobó bounty de recuperación del 10% (BIP-908, febrero 2026). V3 (versión actual) NO fue afectada por este exploit. Esta ficha cubre solo la V3. Fuentes: Check Point Research, CoinJournal, The Defiant, DL News, Halborn."
       }
     },
     "huma": {
@@ -364,7 +358,7 @@
     "criteria": {
       "1": "Al menos 1 año de operación continua. Hacemos excepciones para protocolos construidos por equipos con largo historial, pero lo indicamos claramente.",
       "2": "Auditorías de seguridad profesionales de firmas reconocidas. No solo una. Buscamos múltiples auditorías independientes.",
-      "3": "Sin exploits no resueltos que afecten a la versión que usamos donde los fondos de usuarios se perdieron permanentemente. Los incidentes pasados y exploits específicos de versión se divulgan en cada tarjeta con un badge de advertencia.",
+      "3": "Ningún exploit sin resolver, en la versión que aparece aquí, en el que se perdieran fondos de usuarios de forma permanente. Los incidentes pasados y exploits específicos de versión se divulgan en cada tarjeta con un badge de advertencia.",
       "4": "Operaciones transparentes. Podemos verificar cómo funciona el protocolo. Se prefiere el código open-source.",
       "5": "Uso real. Usuarios reales depositando dinero real. No solo hype, no solo un precio de token."
     },
@@ -375,16 +369,16 @@
     "textBefore": "Los protocolos en esta página mantienen colectivamente más de",
     "number": "25.000 millones USD",
     "textAfter": "en depósitos de usuarios a través de todos sus despliegues. Es dinero real, de gente real, ya dentro de estos sistemas.",
-    "context": "Esto no significa que tu dinero esté en todos ellos. Cada estrategia de diBoaS usa protocolos específicos adecuados a su nivel de riesgo y objetivos. Consulta la página de Estrategias para ver qué protocolos se usan en cada estrategia.",
+    "context": "Esto no significa que tu dinero esté en alguno de ellos. diBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible.",
     "source": "TVL combinado de seis de estos protocolos (Aave, Sky, Jupiter, Sanctum, Compound y Jito) a través de todos sus despliegues, según DeFiLlama, a octubre de 2026. Los valores fluctúan diariamente."
   },
   "notIs": {
     "h2": "Atención",
-    "text": "Esto no es una recomendación de usar ninguno de estos protocolos directamente.\n\nLas estrategias de diBoaS están construidas sobre estos sistemas, y nuestro equipo maneja la complejidad. No necesitas interactuar con ningún protocolo tú mismo. Esta página existe para que puedas ver sobre qué sistemas están construidas las estrategias de diBoaS y verificar todo lo que decimos.\n\nCada protocolo aquí conlleva riesgo. Los smart contracts pueden tener bugs. Los mercados pueden desplomarse. Las stablecoins pueden perder su vinculación. Sistemas que han operado de forma segura durante años pueden enfrentar problemas mañana. Monitorizamos estos sistemas de forma continua, pero no podemos eliminar el riesgo. Nadie puede.\n\nSi no estás seguro de si esto es adecuado para ti, consulta a un asesor financiero autorizado antes de tomar decisiones de inversión.",
+    "text": "Esto no es una recomendación de usar ninguno de estos protocolos.\n\nEsta página existe para que puedas ver qué sistemas hemos investigado y verificar todo lo que decimos. No necesitas interactuar con ningún protocolo.\n\nCada protocolo aquí conlleva riesgo. Los smart contracts pueden tener bugs. Los mercados pueden desplomarse. Las stablecoins pueden perder su vinculación. Sistemas que han operado de forma segura durante años pueden enfrentar problemas mañana. Nadie puede eliminar ese riesgo.\n\nSi no estás seguro de si esto es adecuado para ti, consulta a un asesor financiero autorizado antes de tomar decisiones de inversión.",
     "warmLine": "Esta página existe porque creemos que mereces saberlo. No porque tengas que hacer nada con ella."
   },
   "faq": {
-    "h2": "Preguntas sobre nuestros protocolos"
+    "h2": "Preguntas sobre estos protocolos"
   },
   "sections": {
     "faq": {

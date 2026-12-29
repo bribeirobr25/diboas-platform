@@ -50,12 +50,6 @@ export function ProtocolsGridSection() {
     return p?.hasExceptionNote ? t(`cards.${protocolId}.exceptionNote`) : undefined;
   };
 
-  const getUsedInStrategies = (protocolId: string): string | undefined => {
-    const all = PROTOCOL_DATA.flatMap((cat) => cat.protocols);
-    const p = all.find((x) => x.id === protocolId);
-    return p?.usedInStrategies?.length ? t(`cards.${protocolId}.usedInStrategies`) : undefined;
-  };
-
   const getCategoryTitle = (id: string) => t(`categories.${id}.title`);
   const getCategoryDescription = (id: string) => t(`categories.${id}.description`);
 
@@ -87,7 +81,6 @@ export function ProtocolsGridSection() {
                     {category.protocols.map((protocol) => {
                       const i18n = getI18n(protocol.id);
                       const exceptionNote = getExceptionNote(protocol.id);
-                      const usedInStrategies = getUsedInStrategies(protocol.id);
 
                       return (
                         <ExpandableCard
@@ -117,9 +110,6 @@ export function ProtocolsGridSection() {
 
                           {exceptionNote ? (
                             <p className={styles.exceptionNote}>{exceptionNote}</p>
-                          ) : null}
-                          {usedInStrategies ? (
-                            <p className={styles.usedInStrategies}>{usedInStrategies}</p>
                           ) : null}
 
                           {/* Details */}

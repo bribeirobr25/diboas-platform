@@ -72,3 +72,36 @@ describe('the retired demo and Dream Mode keep no page and no config redirect (P
     expect(rules.filter((r) => /(^|\/)(demo|dream-mode)(\/|$|\()/i.test(r.source))).toEqual([]);
   });
 });
+
+/**
+ * The strategies page was removed on 2026-12-29 (founder, plan P34, register `5.1136`): its four
+ * addresses and the bare `/strategies` go to the home page, permanently. Literal sources, not a
+ * `:locale` pattern: the page had no sub-paths, and a pattern would also catch an address no one
+ * ever had.
+ */
+describe('the removed strategies page redirects to home permanently (5.1136)', () => {
+  it.each([
+    ['/en/strategies', '/en'],
+    ['/pt-BR/strategies', '/pt-BR'],
+    ['/es/strategies', '/es'],
+    ['/de/strategies', '/de'],
+    ['/strategies', '/'],
+  ])('should send %s to %s permanently when the page is requested', async (source, destination) => {
+    const rules = await nextConfig.redirects();
+    const matching = rules.filter((r) => r.source === source);
+    expect(matching, `rules for ${source}`).toEqual([{ source, destination, permanent: true }]);
+  });
+
+  it('should keep no strategies page in any route group when the app is built', () => {
+    const appDir = join(__dirname, '../../app/[locale]');
+    const groups = ['', ...readdirSync(appDir).filter((d) => /^\(.*\)$/.test(d))];
+    expect(groups.length).toBeGreaterThan(1);
+    for (const group of groups)
+      expect(existsSync(join(appDir, group, 'strategies')), `${group}/strategies`).toBe(false);
+  });
+
+  it('should point no other rule at the removed page', async () => {
+    const rules = await nextConfig.redirects();
+    expect(rules.filter((r) => /\/strategies(\/|$|\?)/.test(r.destination))).toEqual([]);
+  });
+});

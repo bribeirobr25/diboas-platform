@@ -13,7 +13,6 @@ const PICTURES = {
   default: { theme: 'teal' },
   b2c: { title: ['landing-b2c', 'seo.ogTitle'], theme: 'teal' },
   b2b: { title: ['landing-b2b', 'seo.ogTitle'], theme: 'coral' },
-  strategies: { title: ['strategies', 'seo.ogTitle'], theme: 'teal' },
   about: { title: ['about', 'seo.ogTitle'], theme: 'teal' },
   protocols: { title: ['protocols', 'seo.ogTitle'], theme: 'teal' },
   help: { title: ['landing-help', 'seo.title'], theme: 'teal' },
