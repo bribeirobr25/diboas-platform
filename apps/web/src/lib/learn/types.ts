@@ -7,7 +7,9 @@
  * it goes live); the invariants test makes every sync point fail loudly.
  */
 
+import type { PanelTool } from '@/lib/tools/panels';
 import type { SupportedLocale } from '@diboas/i18n/config';
+import type { LessonSourceId } from './sources';
 
 export type LessonId =
   | 'compound-interest'
@@ -36,16 +38,26 @@ export interface VideoSourceConfig {
   }>;
 }
 
+/** The three topics the area "Conversations" groups its talks by (docs #393). */
+export type LessonGroup = 'growth' | 'space' | 'debt';
+
+/** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
+export interface LessonExample {
+  beat: 'beat1' | 'beat2' | 'beat3';
+  list: 'body' | 'intro';
+  index: number;
+}
+
 /** What the threeBeat variant composes for a given talk. */
 export interface LessonBlocks {
   /** Beat-2 media: Talk 1 renders the CalculatorVignettes table. */
   beat2Media?: 'calculatorVignettes';
-  /** Beat-3 tool: Talk 1 embeds the calculator; other talks link out. */
-  beat3Tool: { kind: 'embeddedCalculator' } | { kind: 'toolCard'; href: string };
-  /** Extra i18n namespaces this lesson's page must load (Talk 1: tools-shared). */
-  extraNamespaces?: string[];
-  /** Whether the page must prefetch the market snapshot (Talk 1: yes, A8). */
-  needsMarketData?: boolean;
+  /** Beat-3 tool, which opens in place (docs #415). */
+  beat3Tool: PanelTool;
+  /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
+  example?: LessonExample;
+  /** The talk brings its own closing heading (`beat3.closingTitle`) instead of the shared one. */
+  ownClosingTitle?: true;
   /**
    * Graded quiz: correct-option indexes (0-based), one per graded question
    * (Phase 3, RV-4). One source of truth for ALL locales; i18n carries only
@@ -65,10 +77,14 @@ export interface LessonMetadata {
   status: LessonStatus;
   /** Lesson template variant. */
   variant: 'threeBeat';
+  /** Topic group in the area "Conversations"; groups are contiguous along the spine. */
+  group: LessonGroup;
+  /** "Sources and further reading", in display order. */
+  sources: readonly LessonSourceId[];
   /** Read-time estimate; feeds analytics + schema.org timeRequired. */
   readTimeMinutes: number;
   /**
-   * Per-talk hero illustration (/assets/learn/talk-0N-hero.avif). Optional
+   * Per-talk hero illustration (/assets/learn/talk-0N-hero.webp). Optional
    * until the generated assets land; LessonHero falls back to its default.
    */
   illustration?: string;

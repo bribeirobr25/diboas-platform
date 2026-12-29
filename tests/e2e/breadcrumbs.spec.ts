@@ -24,10 +24,76 @@ function expected(locale: string): Record<string, string[]> {
     '/legal/privacy': [home, read(locale, 'legal/privacy').seo.title],
     '/legal/cookies': [home, read(locale, 'legal/cookies').seo.title],
     '/learn': [learn.home, learn.label],
+    '/learn/conversations': [
+      learn.home,
+      learn.label,
+      read(locale, 'learn-library').title.conversations,
+    ],
+    '/learn/stories': [learn.home, learn.label, read(locale, 'learn-library').title.stories],
+    '/tools/resources/adelaide-money-workbook': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').workbook.name as string,
+    ],
     '/learn/bitcoin-history': [
       learn.home,
       learn.label,
       read(locale, 'btc-history-ui').page.title as string,
+    ],
+    '/learn/gold-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'gold-history').page.title as string,
+    ],
+    '/learn/payment-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'payment-history').page.title as string,
+    ],
+    '/learn/financial-crises': [
+      learn.home,
+      learn.label,
+      read(locale, 'financial-crises').page.title as string,
+    ],
+    '/learn/monetary-reforms': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['monetary-reforms'].title as string,
+    ],
+    '/learn/franklin-compound-interest': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['franklin-compound-interest'].title as string,
+    ],
+    '/learn/growth-is-not-a-straight-line': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['growth-is-not-a-straight-line'].title as string,
+    ],
+    '/learn/germany-hyperinflation-1923': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['germany-hyperinflation-1923'].title as string,
+    ],
+    '/learn/dollar-role-scenarios': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['dollar-role-scenarios'].title as string,
+    ],
+    '/learn/stablecoins': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories').stablecoins.title as string,
+    ],
+    '/learn/phone-banking': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['phone-banking'].title as string,
+    ],
+    '/learn/hyperinflation-history': [
+      learn.home,
+      learn.label,
+      read(locale, 'stories')['hyperinflation-history'].title as string,
     ],
   };
 }
@@ -47,6 +113,8 @@ for (const locale of LOCALES) {
       const crumbs = objects.find((o) => o?.['@type'] === 'BreadcrumbList');
       expect(crumbs, 'a BreadcrumbList is served').toBeTruthy();
       expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(names);
+      const last = crumbs.itemListElement.at(-1).item;
+      if (last) expect(String(last)).toMatch(new RegExp(`/${locale}${route}$`));
     });
   }
 }

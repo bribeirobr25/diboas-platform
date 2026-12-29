@@ -19,7 +19,7 @@ const meta: Meta<typeof TalkArcFactory> = {
         component: `
 # TalkArc
 
-The 7-talk "Real Talk" series spine, in registry (prev/next) order.
+The spine of the seven talks, in registry (prev/next) order.
 Series position, status, slug, and read time all come from the lesson
 registry; titles and tagline lines come from \`learn.arc.<lessonId>.*\`.
 Announced cards carry no interactive semantics (a11y B-2) and emit a

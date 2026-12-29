@@ -170,13 +170,24 @@ export const PAGE_SEO_CONFIG = {
   // `... | diBoaS | diBoaS` in the rendered <title>. These English
   // strings act as the fallback only — V2 wires per-locale lookups in
   // `lib/learn/lessonMetadata.ts` that take precedence.
-  // Phase 2 Real Talk rename (RV-1, learn redesign plan): talks register,
-  // em-dash-free; "learn" search keywords kept deliberately (D-3).
+  // English fallbacks of learn.json `seo.*` and learn-library.json `seo.<area>.*` (docs #412).
   learn: {
-    title: 'Learn how money actually works',
+    title: 'Learn about money: conversations, stories and tools',
     description:
-      "Honest talks about how money works, written for people the system wasn't built for.",
-    keywords: ['compound interest', 'financial literacy', 'how money grows', 'learn investing'],
+      'Explore simple conversations about money, real financial history and educational tools to understand saving, purchasing power and risk.',
+    keywords: ['how money works', 'financial literacy', 'budgeting basics', 'learn about money'],
+  },
+  'learn/conversations': {
+    title: 'Seven conversations about money in everyday life',
+    description:
+      'Short, plain conversations about goals, interest, saving, budgets and debt. Read them in any order, with examples and free educational tools.',
+    keywords: ['money conversations', 'money basics', 'saving and debt', 'learn about money'],
+  },
+  'learn/stories': {
+    title: 'Money stories: real events and what they changed',
+    description:
+      'Real stories about gold, Bitcoin, payments, currency reforms, hyperinflation and interest, with sources, plus invented examples and imagined dollar scenarios.',
+    keywords: ['money stories', 'history of money', 'inflation stories', 'learn about money'],
   },
   // btc-history (plan P18, D-A11): "Bitcoin: The Human Story". English fallback only: the localized title and
   // description are the btc-history-ui catalogue's page.* (btcHistorySeo.test.ts keeps these literals equal to them).
@@ -186,71 +197,187 @@ export const PAGE_SEO_CONFIG = {
       'An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.',
     keywords: ['bitcoin history', 'bitcoin timeline', 'history of bitcoin', 'learn bitcoin'],
   },
-  'learn/compound-interest': {
-    title: 'How Money Really Grows: Compound Interest Explained',
+  // Gold history (docs #392). English fallback only: the localized texts are the gold-history catalogue's page.*
+  // (timelineSeo.test.ts keeps these literals equal to them).
+  'learn/gold-history': {
+    title: "Gold history: from an ancient necklace to today's markets",
     description:
-      'Learn how compound interest works, the math banks and Wall Street have used for decades. Plug in your own numbers and see what 12 years looks like.',
+      'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
+    keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
+  },
+  // Payment history (docs #421). English fallback only: the localized texts are the payment-history catalogue's page.*
+  // (timelineSeo.test.ts keeps these literals equal to them).
+  'learn/payment-history': {
+    title: 'Instant payments: a global history',
+    description:
+      'Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up.',
+    keywords: ['instant payments', 'history of payments', 'fast payment systems', 'Pix UPI FedNow'],
+  },
+  // Financial crises (docs #422). English fallback only: the localized texts are the financial-crises catalogue's page.*
+  // (timelineSeo.test.ts keeps these literals equal to them).
+  'learn/financial-crises': {
+    title: 'Financial crises in history: twelve true stories',
+    description:
+      'From a London lender in 1866 to Credit Suisse in 2023: what happened, what it meant for ordinary people and what was done. With sources, no predictions.',
     keywords: [
-      'compound interest calculator',
+      'financial crisis history',
+      'bank runs',
+      'list of financial crises',
+      'banking crisis explained',
+    ],
+  },
+  // Learn stories (docs #387). English fallback only: the localized texts are the stories catalogue's
+  // (storyRegistration.test.ts keeps these literals equal to them).
+  'learn/monetary-reforms': {
+    title: 'Currency reforms: what happens when countries change their money?',
+    description:
+      'Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions.',
+    keywords: ['currency reform', 'Plano Real', 'corralito', 'Zimbabwe Gold ZiG'],
+  },
+  'learn/franklin-compound-interest': {
+    title: 'Benjamin Franklin and compound interest: a 200-year gift',
+    description:
+      'In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?',
+    keywords: [
+      'Benjamin Franklin',
+      'Franklin trust',
+      'compound interest history',
+      'interest on interest',
+    ],
+  },
+  'learn/growth-is-not-a-straight-line': {
+    title: 'Why a 20% gain does not undo a 20% loss',
+    description:
+      "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together.",
+    keywords: [
+      'percentage loss and gain',
+      'market value and interest',
+      'why percentages do not cancel out',
+      'learn about saving',
+    ],
+  },
+  'learn/germany-hyperinflation-1923': {
+    title: "Germany's 1923 hyperinflation: what happened to purchasing power?",
+    description:
+      "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value.",
+    keywords: [
+      'Germany hyperinflation 1923',
+      'Rentenmark',
+      'purchasing power',
+      'price of bread 1923',
+    ],
+  },
+  'learn/dollar-role-scenarios': {
+    title: "What if the US dollar's global role changed?",
+    description:
+      "Understand the dollar's role in trade, reserves and debt, what has actually changed, four possible scenarios and what they could mean for prices and loans.",
+    keywords: [
+      'role of the US dollar',
+      'reserve currency',
+      'exchange rates and prices',
+      'dollar scenarios',
+    ],
+  },
+  'learn/stablecoins': {
+    title: 'What are stablecoins? How they work and their risks',
+    description:
+      'A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong.',
+    keywords: ['what is a stablecoin', 'stablecoin risks', 'what is USDC', 'digital dollar token'],
+  },
+  'learn/hyperinflation-history': {
+    title: 'Hyperinflation explained: Germany, Hungary and Zimbabwe',
+    description:
+      'What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions.',
+    keywords: [
+      'what is hyperinflation',
+      'hyperinflation Hungary',
+      'hyperinflation Zimbabwe',
+      'causes of hyperinflation',
+    ],
+  },
+  'learn/phone-banking': {
+    title: 'Digital bank, fintech or payment app: the difference',
+    description:
+      'Two apps can show the same balance and stand for different promises. See who holds the money, what it costs and what happens if the company fails.',
+    keywords: [
+      'digital bank vs fintech',
+      'payment app safety',
+      'deposit guarantee',
+      'payment account',
+    ],
+  },
+  'learn/compound-interest': {
+    title: 'How compound interest works, with an example',
+    description:
+      'What happens when interest earns interest? A plain example with $1,000, and a calculator to try your own numbers. Illustrative rates, not a forecast.',
+    keywords: [
+      'compound interest',
+      'interest on interest',
       'how money grows',
-      'compound interest explained',
-      'savings vs investing',
+      'learn about saving',
     ],
   },
   'learn/money-objective': {
-    title: 'Where does it all go? The money leak, explained',
+    title: 'Saving for a goal: how much is that per month?',
     description:
-      'Rent you can point to. Bills you can point to. The rest just disappears. Why money with no name leaks, and what a name changes.',
-    keywords: ['money leak', 'where does my money go', 'naming your money', 'learn saving'],
+      'A name, an amount and a date make a goal easier to picture. One example: a $600 trip, $200 already saved, and how much the rest would be per month.',
+    keywords: ['savings goal', 'naming your money', 'goal planning', 'learn saving'],
   },
   'learn/pay-yourself-first': {
-    title: 'Pay yourself first: the oldest fix in money, explained',
+    title: 'What does “pay yourself first” mean?',
     description:
-      "Waiting for what's left over never works, because there's never anything left. The 4,000-year-old order flip: yourself first, then the month.",
-    keywords: ['pay yourself first', 'saving habit', 'richest man in babylon', 'learn saving'],
+      'Where the expression helps and where it does not: essential bills come first, and in some months there is nothing left to put aside. With a simple example.',
+    keywords: ['pay yourself first meaning', 'saving and bills', 'when to save', 'learn saving'],
   },
   'learn/ten-percent': {
-    title: 'The 10%: the Babylon starting point, explained',
+    title: 'Saving 10%: what does it mean in practice?',
     description:
-      'Small enough to give up, big enough to matter. Where the tenth comes from, why 1% beats 0%, and how to see your own number.',
-    keywords: ['save 10%', 'babylon tenth', 'how much to save', 'learn saving'],
+      'One well-known source of the idea of saving a tenth, what 10% is in real amounts, and why it is an example and not a rule that everyone must follow.',
+    keywords: ['save 10%', 'what is a percentage', 'how much to save', 'learn saving'],
   },
   'learn/seventy-percent': {
-    title: 'Living on 70%: the gap is the point, explained',
+    title: 'Income and expenses: understanding your budget',
     description:
-      "Living on less than you make isn't deprivation. It's the whole trick: the gap between what comes in and what goes out is where everything else lives.",
-    keywords: ['live on less than you make', 'spending gap', 'budget basics', 'learn budgeting'],
+      'What is left when required expenses are paid, and what happens when they rise? Two small calculations, and why 70% is an example and not a limit.',
+    keywords: ['income and expenses', 'spending gap', 'budget basics', 'learn budgeting'],
   },
   'learn/clearing-debt': {
-    title: 'The other 20%: expensive debt, explained',
+    title: 'How interest affects the cost of debt',
     description:
-      'High-interest debt is compound interest running against you. Why paying off a 25% card is the interest you stop paying, and where the line sits.',
+      'How interest makes a debt grow, shown with $100 at a fixed 25% a year, and why interest you avoid is a lower cost and not a return.',
     keywords: [
-      'high interest debt',
+      'interest on debt',
       'credit card interest',
-      'pay off debt first',
+      'cost of borrowing',
       'learn debt basics',
     ],
   },
   'learn/putting-it-together': {
-    title: 'Putting it together: the six ideas, explained',
+    title: 'Money basics: savings, goals and debt',
     description:
-      'Grow, name, first, tenth, gap, debt. The whole Basics series in one picture, with the tools in your hands and the door open.',
+      'Six ideas about money and one made-up month: $1,000 comes in, $850 is needed, then a $150 bill arrives. There is no single right way to split it.',
     keywords: [
       'money basics',
       'personal finance basics',
       'financial literacy series',
-      'learn money',
+      'learn about money',
     ],
   },
   // Phase 6C — Money Tools (Tier 1): purpose-grouped landing + 4 calculators.
   // Per-locale titles/descriptions resolve via each route's `generateMetadata`
   // (tools-shared.json + tools-{slug}.json); these English strings are fallback only.
   tools: {
-    title: 'Money Tools: free financial calculators',
+    title: 'Money Tools: free calculators and free workbook',
     description:
-      'Free money calculators to plan your retirement, emergency fund, and savings goals. Built by diBoaS.',
+      'Free calculators for retirement, an emergency fund and savings goals, and a free PDF workbook with exercises about everyday money.',
     keywords: ['money tools', 'financial calculators', 'savings calculator'],
+  },
+  // The free workbook (docs #427): `tools-resources.json` in four languages; these are the English fallback.
+  'tools/resources/adelaide-money-workbook': {
+    title: 'Conversations with Adelaide: free money workbook (PDF)',
+    description:
+      'A free 12-page PDF workbook with ten conversations and exercises about everyday money. Fill it in on your device or print it. No sign-up.',
+    keywords: ['money workbook', 'free budgeting workbook', 'printable money worksheets'],
   },
   // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
   'tools/money-jobs': {

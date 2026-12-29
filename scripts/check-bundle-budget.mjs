@@ -121,7 +121,23 @@ const BUDGETS = {
   // chunk caps unchanged. 5250 passes the local clean build (~85 KB / 1.6%
   // headroom) and CI (which measures ~190 KB less) while still catching an
   // accidental heavy import.
-  maxTotalJsKB: 5250,
+  // LOWERED 2026-12-24 (docs #389): the sentences above about catalogue chunks were true
+  // because browser code reached the i18n SERVER module (four imports and two index files), which
+  // made every catalogue file a chunk. That is gone (gate I18N-CLIENT-1): a local clean build
+  // measures 3409 KB / 71 files, before 5236 / 239. 3500 leaves ~2%.
+  // Recalibrated 2026-12-25 (docs #412; was 3500, a local clean build hit 3507 / 76 files, main
+  // 3452 / 73): the Learn start page and its two area pages. About half of the growth is the
+  // bundler's own copies of the shared footer (26 KB each, one per new kind of page). A reader
+  // loads 25 KB more on /learn (1145 -> 1170 KB, before compression) and no more than before on the
+  // area pages. No new library; peak asset and chunk caps unchanged. 3590 leaves ~2%.
+  // Recalibrated 2026-12-25 (docs #415; was 3590, a local clean build hit 3588 / 81 files): the
+  // calculators that open inside talks and stories, each a file fetched at the first click (Money
+  // Jobs 10.5 KB; the plan and the business side stay on its tool page). 3660 leaves ~2%.
+  // Recalibrated 2026-12-25 (docs #415, second time; was 3660, a local clean build hit 3717 / 86 files, main 3588 / 81):
+  // Currency Depreciation and Asset History open in their stories. Most of the growth is the bundler's own copies of the
+  // click-loaded calculators for one more kind of page (Gold); a reader loads 7 to 8 KB more at first on the two stories
+  // (Gold 1185 -> 1193 KB, before compression). No new library; peak asset cap unchanged. 3790 leaves ~2%.
+  maxTotalJsKB: 3790,
 
   // Total bytes across all .css chunks. Baseline ~384 KB across 10 files
   // (Tailwind base + design tokens + all CSS modules; Turbopack doesn't
@@ -154,7 +170,10 @@ const BUDGETS = {
   // the dynamic()-everything guard meaningful.
   // LOWERED 2026-10-30 (investor vertical removed, 5.708): CI measures 234
   // chunks, a local clean build 235. 245 = ~4% headroom over either.
-  maxAssetCount: 245,
+  // LOWERED 2026-12-24: 71 files without the catalogue chunks. 80 leaves room for a few real ones.
+  // Recalibrated 2026-12-25 (docs #415; was 80, hit 81): one file per calculator opened in place.
+  // And again the same day (was 86, hit 86): the two history calculators, and the copies named above.
+  maxAssetCount: 90,
 };
 
 if (!fs.existsSync(CHUNKS_DIR)) {

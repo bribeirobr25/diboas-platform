@@ -3,11 +3,32 @@
   flex-direction: column;
 }
 
+/* The talk sets its own vertical rhythm (docs #413): the shared section padding, above and below
+   every part, left 128px between two of them on a desktop. Two classes, so this holds whatever
+   order the stylesheets load in. Only the vertical padding: the sides stay the section's. */
+.lesson .part {
+  padding-top: var(--spacing-3xl);
+  padding-bottom: 0;
+}
+
+/* With the quiz's own top margin: 48px before it. */
+.lesson .part:last-child {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-5xl);
+}
+
+@media (min-width: 768px) {
+  .lesson .part {
+    padding-top: var(--spacing-4xl);
+  }
+}
+
 .beat {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  max-width: 720px;
+  /* 760px reading column, shared with LessonHero and LessonProgressBar */
+  max-width: calc(var(--dimension-800) - var(--spacing-4xl));
   margin: 0 auto;
 }
 
@@ -34,7 +55,7 @@
 
 .beatBody {
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   line-height: var(--prose-line-height);
   color: var(--color-slate-700);
   margin: 0;
@@ -47,6 +68,24 @@
 
 .beatBody em {
   font-style: italic;
+}
+
+/* The worked example: a quiet frame around the paragraph that already says it. */
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-slate-300);
+  border-radius: var(--radius-lg-extra);
+}
+
+.exampleCaption {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-600);
+  margin: 0;
 }
 
 .habitsLine {
@@ -75,34 +114,17 @@
   margin: var(--spacing-md) 0 0;
 }
 
-.toolDeepLink {
-  font-size: var(--font-size-sm);
-  color: var(--color-slate-600);
-  margin: var(--spacing-sm) 0 0;
-}
-
-.toolDeepLink a {
-  color: var(--text-brand-accessible);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-weight: var(--font-weight-medium);
-}
-
 .ctaGroup {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--spacing-sm);
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-md);
-  border-top: 1px solid var(--color-slate-200);
 }
 
 .ctaNote {
   font-size: var(--font-size-xs-plus);
-  color: var(--color-slate-500);
+  color: var(--color-slate-600);
   margin: 0;
-  text-align: center;
 }
 
 /* Phase 2 (F-3 education-first CTA order): pre-drip fallback line when no
@@ -116,12 +138,14 @@
 }
 
 .ctaTertiary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-5xl);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-xs-plus);
   color: var(--color-slate-600);
   text-decoration: underline;
   text-underline-offset: 3px;
-  margin-top: var(--spacing-sm);
 }
 
 .ctaTertiary:hover,
@@ -131,20 +155,39 @@
 
 /* P-3 (talk-page polish): two-slot spine navigation below the CTA group. */
 .talkNav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-md);
-  flex-wrap: wrap;
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-slate-200);
 }
 
+.talkNavLink svg {
+  flex-shrink: 0;
+}
+
+.talkNavNext {
+  justify-content: space-between;
+}
+
+/* Two equal halves; without a previous talk the next one keeps its side. */
+@media (min-width: 768px) {
+  .talkNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .talkNavNext {
+    grid-column: 2;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
 .talkNavLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--spacing-2xs);
+  min-height: var(--spacing-5xl);
+  gap: var(--spacing-xs);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-slate-300);
@@ -174,47 +217,88 @@
   }
 }
 
-/* Phase 4 (RV-9): the toolCard talks' tool moment, arc-live-card treatment. */
-.toolCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-xl);
-  background: var(--color-white);
-  border: 1px solid var(--color-slate-200);
-  text-decoration: none;
-  color: var(--color-slate-800);
+/* Conflict of interest and not advice, before every tool. */
+.disclosure {
   font-size: var(--font-size-md);
   line-height: 1.6;
-  margin: var(--spacing-lg) 0 var(--spacing-sm);
-  box-shadow: 0 1px 2px var(--shadow-black-faint);
-  transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease;
+  color: var(--color-slate-700);
+  border-left: 3px solid var(--color-teal-600);
+  padding-left: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
 }
 
-.toolCard:hover,
-.toolCard:focus-visible {
-  border-color: var(--color-teal-500);
-  box-shadow: 0 8px 24px var(--teal-overlay-12);
+.closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
 }
 
-.toolCard:focus-visible {
+.closingTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-slate-900);
+  margin: 0;
+}
+
+.closing + .closingTitle {
+  margin-top: var(--spacing-lg);
+}
+
+.sourceNote {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
+.sources {
+  margin: 0;
+  padding-left: var(--spacing-xl);
+  list-style: disc;
+}
+
+.sources li {
+  padding: var(--spacing-xs-plus) 0;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+  color: var(--text-brand-accessible);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.allTalks {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--spacing-xs);
+  min-height: var(--spacing-5xl);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-teal-700);
+}
+
+.allTalks:hover {
+  text-decoration: underline;
+}
+
+.allTalks:focus-visible,
+.sources a:focus-visible {
   outline: 2px solid var(--color-teal-500);
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .toolCard {
-    transition: none;
-  }
+/* A long label wraps inside the column instead of running off a small screen. */
+.ctaGroup > a {
+  max-width: 100%;
 }
 
-.toolCardCta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-teal-700);
+.ctaPrimary {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
 }

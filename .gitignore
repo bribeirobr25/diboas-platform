@@ -13,6 +13,8 @@ out/
 dist/
 build/
 storybook-static/
+# The website's calculators, packed by packages/practice-tools at every build
+apps/sandbox/public/practice-v20/tools.js
 
 # Environment variables and secrets
 .env

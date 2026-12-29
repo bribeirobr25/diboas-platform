@@ -15,6 +15,7 @@ const db = vi.hoisted(() => ({
   hanging: [] as string[],
   release: [] as Array<() => void>,
   row: {} as Record<string, unknown>,
+  checked: [] as Headers[],
 }));
 vi.mock('@/lib/database/client', () => ({
   sql: (strings: TemplateStringsArray, ...values: unknown[]) => {
@@ -53,7 +54,10 @@ vi.mock('@/lib/security/rateLimiter', async (importOriginal) => ({
   checkOutboundEmailRateLimit: async () => ({ success: true, reset: 0 }),
 }));
 vi.mock('@/lib/security/verifyHuman', () => ({
-  classifyRequest: () => new Promise((resolve) => db.release.push(() => resolve(undefined))),
+  classifyRequest: (_surface: string, headers: Headers) => {
+    db.checked.push(headers);
+    return new Promise((resolve) => db.release.push(() => resolve(undefined)));
+  },
 }));
 vi.mock('@/lib/email/emailLinkToken', () => ({
   extractEmailLinkId: () => ({ id: 'hash-ana', token: 't' }),
@@ -192,6 +196,7 @@ describe('AFTER-RESPONSE-1 · the answer goes out, the server stays up', () => {
   beforeEach(() => {
     db.hanging.length = 0;
     db.release.length = 0;
+    db.checked.length = 0;
     db.row = {
       id: 'wl_1',
       email: encrypt('ana@example.com'),
@@ -232,5 +237,15 @@ describe('AFTER-RESPONSE-1 · the answer goes out, the server stays up', () => {
 
     db.release.forEach((release) => release());
     await vi.waitFor(async () => expect(await scope.pending()).toBe(0));
+  });
+
+  /* HUMAN-CHECK-1 (5.1182): the log says "missing" when the robot check's script did not load. */
+  it("should hand the visitor's own headers to the robot check", async () => {
+    const visitor = request(JOIN);
+    visitor.headers.set('x-is-human', '{}');
+    await createRequestScope().run(() => signup(visitor));
+    expect(db.checked).toHaveLength(1);
+    expect(db.checked[0]?.get('x-is-human')).toBe('{}');
+    db.release.forEach((release) => release());
   });
 });

@@ -43,6 +43,8 @@ export interface CalculatorOutput {
   /** Which scenario the chart highlights by default. */
   highlightedScenario: ScenarioKey;
   inputEcho: CalculatorInput;
+  /** The yearly change of the exchange rate inside the scenario results (0.0621 is 6.21%), 0 for dollars. Only the hedged engine has one. */
+  depreciation?: number;
   /** Epoch ms — used for analytics deduping. */
   computedAt: number;
 }

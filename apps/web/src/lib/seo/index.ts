@@ -9,4 +9,4 @@ export { seoService } from './service';
 export { SEOMetadataFactory } from './metadata-factory';
 
 export { getTwitterMeta } from './twitter';
-export { socialCardMetadata } from './socialCard';
+// `./socialCard` is not exported here: it reads the catalogues, and browser code uses this module (I18N-CLIENT-1).

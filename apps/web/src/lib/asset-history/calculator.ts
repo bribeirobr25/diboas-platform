@@ -82,6 +82,7 @@ const ASSET_NATIVE_CURRENCY: Record<AssetCode, 'USD' | 'BRL' | 'EUR'> = {
   IBOVESPA: 'BRL',
   DAX: 'EUR',
 };
+export const assetCurrency = (asset: AssetCode) => ASSET_NATIVE_CURRENCY[asset];
 
 export interface AssetHistoryRangeResult {
   totalContributed: number;
@@ -438,4 +439,19 @@ function confidenceForDcaReplay(
     return startYear <= 2012 ? 'LOW' : 'MEDIUM';
   }
   return 'HIGH';
+}
+
+/**
+ * What the amount put in gained or lost, in percent, with one decimal. Rounded: whether it is a loss is asked of the
+ * two amounts (`isLoss`), because a loss of 0.03% rounds to 0.
+ */
+export function gainPercent(result: { totalContributed: number; terminalValue: number }): number {
+  if (result.totalContributed <= 0) return 0;
+  const percent = Math.round((result.terminalValue / result.totalContributed - 1) * 1000) / 10;
+  // Not -0, which is written "-0".
+  return percent === 0 ? 0 : percent;
+}
+
+export function isLoss(result: { totalContributed: number; terminalValue: number }): boolean {
+  return result.terminalValue < result.totalContributed;
 }

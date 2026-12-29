@@ -165,33 +165,33 @@ The two layers are NOT mirrors of each other — a single user action may emit o
 
 ### Calculator Events
 
-| Event Name                         | Constant                                  | Description                       |
-| ---------------------------------- | ----------------------------------------- | --------------------------------- |
-| `calculator_opened`                | `CALCULATOR_EVENTS.OPENED`                | Calculator component loads        |
-| `calculator_amount_changed`        | `CALCULATOR_EVENTS.AMOUNT_CHANGED`        | User changes the amount           |
-| `calculator_cadence_changed`       | `CALCULATOR_EVENTS.CADENCE_CHANGED`       | User changes contribution cadence |
-| `calculator_years_changed`         | `CALCULATOR_EVENTS.YEARS_CHANGED`         | User changes the horizon          |
-| `calculator_scenario_focused`      | `CALCULATOR_EVENTS.SCENARIO_FOCUSED`      | User focuses a scenario           |
-| `calculator_computation_completed` | `CALCULATOR_EVENTS.COMPUTATION_COMPLETED` | A computation resolves            |
+| Event Name                         | Constant                                  | Description                                                                                                                                                                                                              |
+| ---------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `calculator_opened`                | `CALCULATOR_EVENTS.OPENED`                | Calculator component loads on a tool page. Talk 1 sent it too until docs #415 (2026-12-25); a talk now sends `learn_tool_deeplink_clicked` with `inline: true` at the first opening, so the count falls without less use |
+| `calculator_amount_changed`        | `CALCULATOR_EVENTS.AMOUNT_CHANGED`        | User changes the amount                                                                                                                                                                                                  |
+| `calculator_cadence_changed`       | `CALCULATOR_EVENTS.CADENCE_CHANGED`       | User changes contribution cadence                                                                                                                                                                                        |
+| `calculator_years_changed`         | `CALCULATOR_EVENTS.YEARS_CHANGED`         | User changes the horizon                                                                                                                                                                                                 |
+| `calculator_scenario_focused`      | `CALCULATOR_EVENTS.SCENARIO_FOCUSED`      | User focuses a scenario                                                                                                                                                                                                  |
+| `calculator_computation_completed` | `CALCULATOR_EVENTS.COMPUTATION_COMPLETED` | A computation resolves                                                                                                                                                                                                   |
 
 Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table drifted from the constants — corrected 2026-07-17).
 
-### Learn / Real Talk Events (`LESSON_EVENTS`, `apps/web/src/lib/learn/constants.ts`)
+### Learn Events (`LESSON_EVENTS`, `apps/web/src/lib/learn/constants.ts`)
 
-| Event Name                    | Fired when                                                                      |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| `learn_index_viewed`          | The Real Talk index mounts (once per mount)                                     |
-| `learn_lesson_viewed`         | A talk page mounts (`lessonId` + `readTimeMinutes` params)                      |
-| `learn_beat_viewed`           | A beat becomes ≥50% visible (per beat, once)                                    |
-| `learn_lesson_completed`      | The CTA group becomes ≥50% visible, once — THE completion KPI; do not change    |
-| `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)               |
-| `learn_cta_primary_clicked`   | The education-first primary (`target: 'calculator'`)                            |
-| `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / app / tools / all-talks`). |
-| `learn_tool_deeplink_clicked` | The talk → tool edge (embedded link or the toolCard)                            |
-| `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                     |
-| `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)   |
-| `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                 |
-| `learn_video_error`           | Facade load-timeout fallback shown                                              |
+| Event Name                    | Fired when                                                                                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `learn_index_viewed`          | The Learn start page mounts (once per mount)                                                                                                              |
+| `learn_lesson_viewed`         | A talk page mounts (`lessonId` + `readTimeMinutes` params)                                                                                                |
+| `learn_beat_viewed`           | A beat becomes ≥50% visible (per beat, once). Part 3 counts more often since 2026-12-24 (it no longer holds the quiz and ending); not a change in reading |
+| `learn_lesson_completed`      | The CTA group becomes ≥50% visible, once — THE completion KPI; do not change                                                                              |
+| `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)                                                                                         |
+| `learn_cta_primary_clicked`   | The education-first primary (`target: 'calculator'`)                                                                                                      |
+| `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / app / tools / all-talks`; `all-talks` adds `position: top / end`).                                   |
+| `learn_tool_deeplink_clicked` | The talk → tool edge: the first opening of the calculator in the talk (`inline: true`), or a link to the tool's page                                      |
+| `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                                                                                               |
+| `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)                                                                             |
+| `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                                                                                           |
+| `learn_video_error`           | Facade load-timeout fallback shown                                                                                                                        |
 
 Talks no longer lead to a signup form: since P19 B2 (2026-12-16) their link opens the App (`target: app`), and the `learn-<lessonId>` signup labels are retired. The signup labels left are `tool-idle-cash` and `tool-card-fees` (held in memory by the attribution hold, `lib/analytics/utmAttribution.ts`, and stored only with the signup's ticked note box, W-D1).
 
@@ -470,6 +470,20 @@ Once per element per page view; never on close; never for the current view; a mo
 
 **Signup source (`cta_source`) and campaign values (W-D1):** the waitlist row's tags `cta_source:<label>` and `utm_<key>:<value>` exist ONLY when the signup ticked the note box (with the server's evidence tag `consent:<text>:v<n>:<date>`), so their share of signups is the opt-in rate, not every signup. The `waiting_list_submission_success` event carries `cta_source` and the shaped campaign values under analytics consent only. Breakdowns by either are valid within their own population; neither is a census.
 
+### Free material (`RESOURCE_EVENTS`, 2026-12-24)
+
+Defined in `apps/web/src/lib/tools-resources/events.ts`; sent by the workbook's download links (`components/Pages/ToolsWorkbook/DownloadLink.tsx`). Consent-gated through this service.
+
+| Event                             | Fires when                                                                 | Caller parameters                          |
+| --------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| `tools_resource_download_clicked` | a download button on `/tools/resources/adelaide-money-workbook` is pressed | `resource`, `resource_language`, `variant` |
+
+A press, not a finished download, and only of readers who accepted analytics: never report it as the number of downloads. `resource_language` is the file's; the service writes the browser's own under `language`. Nothing a reader writes in a file is ever sent.
+
+**Section views on `/tools`:** `section_viewed` lists the page's sections once, shortly after load. A reader who changes the view (`?view=`) does not reload the page, so sections that appear later are not counted. `tool_cards` and `tool_resources` are therefore lower bounds; do not compare `tool_cards` with the time before 2026-12-24.
+
+Ops step (founder): register the three parameters as GA4 event-scoped custom dimensions, or GA4 reports will not show them.
+
 ### Sending on page hide (2026-11-11)
 
 The service hands its queue to GA4 and PostHog when the page is hidden or closed (`pagehide`, `visibilitychange: hidden`), instead of waiting for the 30-second batch. PostHog receives the events synchronously from the cached client with `{ transport: 'sendBeacon', send_instantly: true }`; its `before_send` scrubbers still apply. There is no custom endpoint any more (`NEXT_PUBLIC_ANALYTICS_ENDPOINT` was deleted with the analytics product, decision G-2). Gate: `ANALYTICS-FLUSH-1`.
@@ -526,6 +540,7 @@ track(event: AnalyticsEvent): void {
 | Calculator | `src/lib/compound-interest/constants.ts` | `CALCULATOR_EVENTS`   |
 | Lesson     | `src/lib/learn/constants.ts`             | `LESSON_EVENTS`       |
 | Market     | `src/lib/market/constants.ts`            | `MARKET_EVENTS`       |
+| Resources  | `src/lib/tools-resources/events.ts`      | `RESOURCE_EVENTS`     |
 
 ---
 

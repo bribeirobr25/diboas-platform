@@ -1,0 +1,37 @@
+{
+  "seo": {
+    "title": "Conversations with Adelaide: free money workbook (PDF)",
+    "description": "A free 12-page PDF workbook with ten conversations and exercises about everyday money. Fill it in on your device or print it. No sign-up."
+  },
+  "views": {
+    "name": "Money Tools sections",
+    "overview": "Overview",
+    "calculators": "Calculators",
+    "materials": "Free resources"
+  },
+  "intro": "A little help understanding money, at your own pace.",
+  "workbook": {
+    "kind": "Workbook",
+    "name": "Conversations with Adelaide: Money in everyday life",
+    "about": "Ten conversations and exercises to take a closer look at your money and build your own money map.",
+    "badge": "Free · PDF · 12 pages",
+    "open": "See the free workbook",
+    "coverAlt": "Workbook cover: an open notebook with a chart, a cup of coffee, a plant, a pencil and coins.",
+    "choose": "How would you like to use it?",
+    "digital": {
+      "action": "Download fillable PDF",
+      "help": "Download, fill it in with a compatible PDF reader, and save it on your device. Your answers stay in the file; they are not sent to diBoaS."
+    },
+    "print": {
+      "action": "Download print PDF (A4)",
+      "help": "White pages, less ink, and space to write by hand."
+    },
+    "language": "English",
+    "inApp": "Download not starting inside an app? Open this page in your device's browser.",
+    "free": "Free, no sign-up or email required.",
+    "personalUse": "You may download, fill in and print it for your own use.",
+    "screenReader": "These PDFs have no reading structure for screen readers. Many of the same subjects are also web pages, in {learn}.",
+    "education": "Educational material, not investment advice.",
+    "back": "Back to Money Tools"
+  }
+}

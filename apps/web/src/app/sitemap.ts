@@ -8,8 +8,10 @@
  */
 
 import { MetadataRoute } from 'next';
-import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
+import { WORKBOOK } from '@/lib/tools-resources/registry';
+import { isValidPageType, ogImagePath, type OGPageType } from '@/lib/og';
 
 // Iteration 4 §3.6 (2026-05-15): `'market'` removed. Companion edits made
 // below in PAGE_PRIORITIES + PATH_TO_OG_KEY. Page-level `noindex` meta is
@@ -26,13 +28,27 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/about': 0.8,
   '/protocols': 0.8,
   '/learn': 0.8,
+  '/learn/conversations': 0.8,
+  '/learn/stories': 0.8,
   '/learn/compound-interest': 0.8,
   // btc-history (plan P18, D-A11)
   '/learn/bitcoin-history': 0.7,
+  '/learn/gold-history': 0.7,
+  '/learn/payment-history': 0.7,
+  '/learn/financial-crises': 0.7,
+  '/learn/monetary-reforms': 0.7,
+  '/learn/franklin-compound-interest': 0.7,
+  '/learn/growth-is-not-a-straight-line': 0.7,
+  '/learn/germany-hyperinflation-1923': 0.7,
+  '/learn/dollar-role-scenarios': 0.7,
+  '/learn/stablecoins': 0.7,
+  '/learn/phone-banking': 0.7,
+  '/learn/hyperinflation-history': 0.7,
   // Phase 6C — Money Tools (Tier 1)
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
   '/tools/money-jobs': 0.8,
+  '/tools/resources/adelaide-money-workbook': 0.8,
   '/tools/compound-interest': 0.8,
   '/tools/retirement': 0.8,
   '/tools/emergency-fund': 0.8,
@@ -70,7 +86,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
  * Phase 3 L4 (audit/2026-05-08): closes the image-sitemap gap surfaced in
  * the 2026-05-07 audit.
  */
-const PATH_TO_OG_KEY: Record<string, string> = {
+const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/': 'b2c',
   '/business': 'b2b',
   '/strategies': 'strategies',
@@ -78,10 +94,10 @@ const PATH_TO_OG_KEY: Record<string, string> = {
   '/protocols': 'protocols',
   '/help': 'help',
   '/security': 'security',
-  // Phase 6C — Money Tools. Each tool gets a dedicated OG image key under
-  // `/api/og/<key>`. v1 falls back to `default` until 6F.2 ships per-tool art;
-  // these stable keys ensure the sitemap is correct now and the renderer can
-  // attach bespoke art later without sitemap churn.
+  '/legal/terms': 'legal-terms',
+  '/legal/privacy': 'legal-privacy',
+  '/legal/cookies': 'legal-cookies',
+  // Money Tools: every calculator has a picture of its own.
   '/tools': 'tools',
   // Tool #11 — Money Jobs OG key
   '/tools/money-jobs': 'tools-money-jobs',
@@ -99,16 +115,26 @@ const PATH_TO_OG_KEY: Record<string, string> = {
   // Phase E — Asset history OG key
   '/tools/asset-history': 'tools-asset-history',
   // Iteration 4 §3.6 — Adelaide Market. Path B static OG (§6.3 locked):
-  // registered in `lib/og/templates.tsx` PAGE_CONFIGS.market; renders via
+  // registered in `lib/og/templates.tsx`; renders via
   // the shared `/api/og/[page]/route.tsx` (zero new chunks).
   '/market': 'market',
-  // Learn redesign Phase 1 (2026-07-15) — shared learn OG for the index;
-  // /learn/<slug> paths resolve via the prefix branch in getOgImageUrl so
-  // new live talks need no entry here (bespoke per-talk art can add exact
-  // entries later without churn).
+  // The index; the talks (/learn/<slug>) resolve in getOgImageUrl.
   '/learn': 'learn',
-  // btc-history (plan P18, D-A11): its own card, not the shared Real Talk one.
+  '/learn/conversations': 'learn-conversations',
+  '/learn/stories': 'learn-stories',
+  // btc-history (plan P18, D-A11): its own card.
   '/learn/bitcoin-history': 'learn-bitcoin-history',
+  '/learn/gold-history': 'learn-gold-history',
+  '/learn/payment-history': 'learn-payment-history',
+  '/learn/financial-crises': 'learn-financial-crises',
+  '/learn/monetary-reforms': 'learn-monetary-reforms',
+  '/learn/franklin-compound-interest': 'learn-franklin-compound-interest',
+  '/learn/growth-is-not-a-straight-line': 'learn-growth-is-not-a-straight-line',
+  '/learn/germany-hyperinflation-1923': 'learn-germany-hyperinflation-1923',
+  '/learn/dollar-role-scenarios': 'learn-dollar-role-scenarios',
+  '/learn/stablecoins': 'learn-stablecoins',
+  '/learn/phone-banking': 'learn-phone-banking',
+  '/learn/hyperinflation-history': 'learn-hyperinflation-history',
   // M3c — per-view OG cards.
   '/market/bitcoin': 'market-bitcoin',
   '/market/backdrop': 'market-backdrop',
@@ -154,12 +180,13 @@ function buildLocalizedUrl(baseUrl: string, locale: string, path: string): strin
   return `${baseUrl}${localeSegment}${normalizedPath}` || baseUrl;
 }
 
-function getOgImageUrl(baseUrl: string, path: string): string {
-  // '/learn' itself has an exact entry above; the prefix branch covers only
-  // lesson sub-paths ('/learn/...'), so an unrelated future '/learn-x' page
-  // can never inherit the learn template by accident.
-  const ogKey = PATH_TO_OG_KEY[path] ?? (path.startsWith('/learn/') ? 'learn' : 'default');
-  return `${baseUrl}/api/og/${ogKey}`;
+function getOgImageUrl(baseUrl: string, path: string, locale: SupportedLocale): string {
+  // The workbook has one picture per language, a normal file (docs #427).
+  if (path === WORKBOOK.path) return `${baseUrl}${WORKBOOK.editions[locale].shareImage}`;
+  // A talk's picture carries its slug: '/learn/ten-percent' → 'learn-ten-percent'.
+  const talk = path.replace('/learn/', 'learn-');
+  const ogKey = PATH_TO_OG_KEY[path] ?? (isValidPageType(talk) ? talk : 'default');
+  return `${baseUrl}${ogImagePath(ogKey, locale)}`;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -170,8 +197,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   urls.forEach((url) => {
-    const ogImageUrl = getOgImageUrl(baseUrl, url);
-
     SUPPORTED_LOCALES.forEach((locale) => {
       const fullUrl = buildLocalizedUrl(baseUrl, locale, url);
 
@@ -180,9 +205,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: currentDate,
         changeFrequency: url === '/' ? 'daily' : 'weekly',
         priority: PAGE_PRIORITIES[url] ?? 0.5,
-        // OG image URL is locale-agnostic (the templates render English copy
-        // currently); per-locale OG variants would be a future enhancement.
-        images: [ogImageUrl],
+        images: [getOgImageUrl(baseUrl, url, locale)],
         alternates: {
           languages: SUPPORTED_LOCALES.reduce(
             (acc, lang) => {

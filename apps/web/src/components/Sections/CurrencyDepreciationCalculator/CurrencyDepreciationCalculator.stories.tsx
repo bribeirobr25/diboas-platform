@@ -17,6 +17,7 @@
 
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { CurrencyDepreciationCalculator } from './CurrencyDepreciationCalculator';
+import { CurrencyDepreciationContextual } from './CurrencyDepreciationContextual';
 
 const meta: Meta<typeof CurrencyDepreciationCalculator> = {
   title: 'Sections/CurrencyDepreciationCalculator',
@@ -74,4 +75,10 @@ export const NonUSDLocale: Story = {
     },
   },
   globals: { locale: 'pt-BR' },
+};
+
+/** Inside a story (docs #415): neutral words, three equal cards measured alike. */
+export const InsideAStory: Story = {
+  render: () => <CurrencyDepreciationContextual />,
+  globals: { locale: 'de' },
 };

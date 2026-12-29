@@ -48,6 +48,9 @@ diboas-platform/
   packages/defi/       # @diboas/defi - strategy catalog-as-data + DeFiLlama/CoinGecko/gas providers (backs apps/sandbox)
   packages/investing/  # @diboas/investing - jobs split, goals, accrual replay (backs apps/sandbox)
   packages/format/     # @diboas/format - formatPercent ("7%", no space, every locale) for both apps
+  packages/practice-tools/
+                       # @diboas/practice-tools - packs the website's calculators into the one file the
+                       #   Practice page loads on demand (never committed; 5.1165)
   packages/test-support/
                        # @diboas/test-support - TEST-ONLY: stripComments/parseSource (a devDependency;
                        #   every source-scanning test strips comments through it, 5.623), and the
@@ -91,12 +94,30 @@ apps/web/src/app/
       delete-confirm/      # GDPR account deletion confirmation
       email-preferences/   # Email unsubscribe preferences
       help/                # Help center — FAQ by topic (6 topics)
-      learn/               # "Real Talk" — the 7-talk Money Basics series (all live
-        [lesson]/          #   2026-07-16; registry-driven at lib/learn/registry.ts:
-                           #   3-beat talks + quiz + tool moment; Talk 1 embeds the
-                           #   calculator; YouTube facade ships dark until recordings)
+      learn/               # Learn start page (docs #412): featured stories, one search over talks, stories and
+                           #   tools, three areas; list in lib/learn/library.ts, texts in `learn-library`
+        conversations/     # Everything in one area: the seven talks …
+        stories/           # … and all stories
+        [lesson]/          # The seven talks (all live 2026-07-16; registry-driven at lib/learn/registry.ts:
+                           #   3-beat talks + quiz + tool moment; each
+                           #   opens a calculator in place; YouTube facade ships dark until recordings)
         bitcoin-history/   # "Bitcoin: The Human Story" — btc-history's timeline (plan P18); its content is
                            #   synced from btc-history by apps/web/scripts/btc-history/sync.mjs, never edited here
+        gold-history/      # "Gold: the story of a metal people value" — 22 stories on the shared
+                           #   components/Pages/StoryTimeline; data in lib/gold-history, texts in the
+                           #   `gold-history` namespace, buttons and labels in `story-timeline`
+        payment-history/   # "How money began to arrive in seconds" — nine stories of instant payments on the same
+                           #   StoryTimeline; data in lib/payment-history, texts in `payment-history`
+        financial-crises/  # "When money stopped flowing" — twelve financial crises, 1866 to 2023, on the same StoryTimeline
+        monetary-reforms/  # "When countries change their money" — the first Learn story on the shared article page
+                           #   (components/Pages/StoryArticle; registry lib/stories; texts in `stories`)
+        franklin-compound-interest/  # "A gift designed to outlive its giver" — the second story on that page
+        growth-is-not-a-straight-line/  # "Growth is not a straight line" — the third; undated, invented numbers
+        germany-hyperinflation-1923/  # "When tomorrow's groceries cost more" — the fourth; two archive photographs (CC BY-SA)
+        dollar-role-scenarios/  # "What if the dollar's role in the world changed?" — the fifth; undated, imagined scenarios
+        stablecoins/            # "What are stablecoins?" — the sixth; no provider, price or advice, no wall exception
+        phone-banking/          # "When the bank fit in your phone" — the seventh; four countries' rules with sources, invented fees
+        hyperinflation-history/ # "When prices rise too fast" — the eighth; Germany, Hungary, Zimbabwe, no forecast and no shelter
       legal/               # Legal pages
         cookies/           # Cookie policy
         privacy/           # Privacy policy
@@ -109,6 +130,7 @@ apps/web/src/app/
                            #   (tool #11, "start" section); then compound-interest, retirement,
                            #   goal-savings, emergency-fund, time-to-target, asset-history,
                            #   inflation-impact, currency-depreciation, card-fees, idle-cash
+        resources/adelaide-money-workbook/  # free workbook, eight PDFs in public/assets/downloads (docs #427)
         money-jobs/        #   Money Jobs — give every part of a monthly amount a job (B2C
                            #   split + B2B runway; email-gated plan; ?for=business opens B2B)
   api/                     # API routes
@@ -315,7 +337,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **40 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here).
+- **47 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 
@@ -352,8 +374,8 @@ Turborepo scrubs them and source-map upload is skipped (the build log names it; 
 
 ## Dependencies Between Packages
 
-- `apps/web` depends on `@diboas/i18n`, `@diboas/ui`, `@diboas/email` and `@diboas/format`; `apps/sandbox` on `@diboas/banking`, `@diboas/defi`, `@diboas/investing` and `@diboas/format`; `@diboas/test-support` is a devDependency of both apps, `banking` and `defi` (every source-scanning test strips comments through it — `5.623`)
-- Every workspace package an app imports must be built before that app's dev/build/tests: turbo's `^build` covers `build`/`test`/`lint`/`type-check`/`dev`; outside turbo, build `--filter='<app>^...'` (the app's dependencies), never a hand-written package list (`pnpm dev:fresh`, `pnpm dev:sandbox` and the weekly /market workflow do this; guarded by `workspaceBuildOrder.test.ts`)
+- `apps/web` depends on `@diboas/i18n`, `@diboas/ui`, `@diboas/email` and `@diboas/format`; `apps/sandbox` on `@diboas/banking`, `@diboas/defi`, `@diboas/investing`, `@diboas/format` and `@diboas/practice-tools` (which names `web` as a devDependency, so a change on the website rebuilds Practice); `@diboas/test-support` is a devDependency of both apps, `banking` and `defi` (every source-scanning test strips comments through it — `5.623`)
+- Every workspace package an app imports must be built before that app's dev/build/tests: turbo's `^build` covers `build`/`test`/`lint`/`type-check`/`dev`; outside turbo, build `--filter='<app>^...'` (the app's dependencies; for `sandbox` add `--filter='!web'`, which `practice-tools` names only so that its changes count), never a hand-written package list (`pnpm dev:fresh`, `pnpm dev:sandbox` and the weekly /market workflow do this; guarded by `workspaceBuildOrder.test.ts`)
 - Turborepo handles build ordering via `turbo.json` task dependencies
 - **Dependency pinning strategy:** `next` is pinned exact (16.5.3 as of 2026-12-22 — bumped from 16.4.5 for eight advisories fixed in 16.5.2, five of them high; one applied here, at build time only, the font download; `pnpm audit` did not list them yet; before that 16.4.5 as of 2026-11-10, bumped from 16.4.3 for seven moderate advisories, among them GHSA-f3mh-rxg3-f5g2, HttpOnly cookie exposure on Edge routes; Dependabot cannot bump it because it never edits the root override, register 5.867; before that 16.4.3 as of 2026-10-27, bumped from 16.3.8 for two critical RCEs, GHSA-673q-mjm6-r5xr and GHSA-2464-fhr4-w9xw, and the Server Actions DoS GHSA-p3m5-59mp-jv5r; before that 16.3.8 for `next/og` GHSA-vcvr-r3jv-pc5j, PENDING_ALL 5.477; both `apps/web/package.json`, `apps/sandbox/package.json`, and root `package.json#pnpm.overrides.next` must stay aligned — AND the `postcss` devDep must match next's internal exact pin, see `docs/tech/implementation-notes.md` § postcss/storybook footgun). Other deps use caret ranges — `pnpm-lock.yaml` (committed) ensures reproducible builds. Do not delete or gitignore the lockfile.
 
@@ -428,7 +450,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 ## Error Handling Patterns
 
 - Error boundaries: 4 layers — Root (`global-error.tsx`) > App (`error.tsx`) > Locale (`[locale]/error.tsx`) > Route group (`(landing)/error.tsx`) + per-section (`SectionErrorBoundary`)
-- Loading states: `loading.tsx` in every route group for Suspense
+- Loading states: a `Suspense` with its own fallback around a part that waits for something slow, never around a page's main text; in the website no `loading.tsx` above pages (`NO-SCRIPT-1`: the text must be readable without scripts). The Practice app keeps its loading screens
 - API calls: use `fetchWithRetry` for user-facing operations (2 retries, exponential backoff)
 - Third-party scripts: always dynamic `import()` with fallback (never static import for analytics)
 - Global error handlers: single coordinator pattern — MonitoringService registers, delegates to ErrorReportingService
@@ -543,10 +565,11 @@ PR. **The merge is the founder's, with these exceptions.** (1) **Dependabot's PR
 which Claude reviews, impact-analyses and tests, then merges itself when safe, or fixes or closes
 (checklist: `docs/decisions/DR-2026-11-11-dependabot-merge-delegated.md`); a fix that goes beyond
 Dependabot's own change is Claude's PR, and so is a Dependabot PR carrying any non-Dependabot commit
-(PR-RECORD then requires the record). (2) **Two lane delegations**, each limited to the work its record
+(PR-RECORD then requires the record). (2) **Three delegations**, each limited to the work its record
 lists and ending when that work is done: the webapp lane's queue
 (`docs/decisions/DR-2026-11-20-lane-1-9-merge-delegation.md`) and the market lane's pending work
-(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`). Claude merges such a PR only after the
+(`docs/decisions/DR-2026-11-25-market-lane-merge-delegation.md`), and the founder's Learn and Money Tools list
+(`docs/decisions/DR-2026-12-24-learn-lane-build-and-publish-go.md`). Claude merges such a PR only after the
 founder's process and that record's pre-merge checks, with fresh green CI. Production data writes,
 account or dashboard settings, new vendors or keys, Legal, Brand or Product questions with no ruling, and
 I-2 and I-8/Real stay the founder's in every case, with one named exception for production data: the

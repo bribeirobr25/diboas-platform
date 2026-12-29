@@ -1,0 +1,37 @@
+{
+  "seo": {
+    "title": "Conversas com Adelaide: e-book gratuito sobre dinheiro",
+    "description": "Caderno em PDF com 12 páginas, dez conversas e exercícios sobre o dinheiro no dia a dia. Preencha no aparelho ou imprima. Grátis e sem cadastro."
+  },
+  "views": {
+    "name": "Seções das ferramentas financeiras",
+    "overview": "Visão geral",
+    "calculators": "Calculadoras",
+    "materials": "Materiais gratuitos"
+  },
+  "intro": "Um pouco de ajuda para entender o dinheiro, no seu tempo.",
+  "workbook": {
+    "kind": "E-book",
+    "name": "Conversas com Adelaide: O dinheiro na vida da gente",
+    "about": "Dez conversas e exercícios para olhar com calma para o seu dinheiro e montar o seu próprio mapa.",
+    "badge": "Grátis · PDF · 12 páginas",
+    "open": "Ver o e-book gratuito",
+    "coverAlt": "Capa do e-book: um caderno aberto com um gráfico, uma xícara de café, uma planta, um lápis e moedas.",
+    "choose": "Como você prefere usar?",
+    "digital": {
+      "action": "Baixar PDF preenchível",
+      "help": "Baixe, preencha com um leitor de PDF compatível e salve no seu aparelho. Suas respostas ficam no arquivo e não são enviadas à diBoaS."
+    },
+    "print": {
+      "action": "Baixar PDF para imprimir (A4)",
+      "help": "Fundo branco, menos tinta e espaço para escrever à mão."
+    },
+    "language": "Português (Brasil)",
+    "inApp": "O download não começou dentro de um app? Abra esta página no navegador do aparelho.",
+    "free": "Gratuito, sem cadastro nem e-mail.",
+    "personalUse": "Você pode baixar, preencher e imprimir para uso pessoal.",
+    "screenReader": "Estes PDFs não têm a estrutura que os leitores de tela usam. Muitos dos mesmos assuntos também estão em páginas do site, em {learn}.",
+    "education": "Material educativo, não é uma recomendação de investimento.",
+    "back": "Voltar às ferramentas"
+  }
+}

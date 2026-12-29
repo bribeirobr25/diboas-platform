@@ -13,6 +13,7 @@
  * The source half of both gates is apps/web/src/lib/__tests__/noOsDarkMode.test.ts.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from './helpers/settled';
 
 const ROUTES = [
   '/en/legal/terms',
@@ -252,6 +253,7 @@ test.describe('STATUS-TEXT-1 · status texts stay readable', () => {
         })
       );
       await page.goto(route);
+      await settled(page);
       const section = page.locator('#waitlist');
       await section.waitFor({ state: 'visible', timeout: 15_000 });
       await section.locator('input[name="email"]').first().fill('e2e+p15@example.com');
@@ -309,6 +311,7 @@ test.describe('STATUS-TEXT-1 · the sign-up confirmation stays readable on its d
         })
       );
       await page.goto(route);
+      await settled(page);
       const section = page.locator('#waitlist');
       await section.waitFor({ state: 'visible', timeout: 15_000 });
       await section.locator('input[name="email"]').first().fill('e2e+p15@example.com');

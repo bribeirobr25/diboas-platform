@@ -8,7 +8,7 @@
 
 The platform supports **4 locales** — English (`en`, reference/source of truth), Brazilian Portuguese (`pt-BR`), Spanish (`es`), German (`de`) — with automatic browser-language detection and a reusable, config-driven translation system.
 
-- **Canonical namespace inventory** (currently **40 namespaces per locale**, measured 2026-12-15, after the three btc-history catalogues were added (plan P18) and, on 2026-11-20, the demo's `preDemo` (P13 PR-1) and Dream Mode's `dreamMode` and `preDream` (P13 PR-2) were removed, from `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts`) + the Phase-7 Q4 banned-term grep gate: **`packages/i18n/README.md`**.
+- **Canonical namespace inventory** (currently **47 namespaces per locale**, measured 2026-12-25, after `financial-crises` (the timeline of financial crises), `payment-history` (the timeline of instant payments), `story-timeline` (the interface texts every story timeline shares), `learn-library` (the Learn start page, its two areas and its search), `stories` (the Learn stories in one catalogue, first `/learn/monetary-reforms`) and `gold-history` were added; before it the three btc-history catalogues were added (plan P18) and, on 2026-11-20, the demo's `preDemo` (P13 PR-1) and Dream Mode's `dreamMode` and `preDream` (P13 PR-2) were removed, from `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts`) + the Phase-7 Q4 banned-term grep gate: **`packages/i18n/README.md`**.
 - **Translation files:** `packages/i18n/translations/{en,pt-BR,es,de}/<namespace>.json` (+ `legal/` subdirectory).
 - **Parity enforcement:** `pnpm validate:translations` (`packages/i18n/scripts/validate-translations.js`) checks key parity across all 4 locales — required before any PR that touches copy.
 - **All new user-facing strings must be added to all 4 locales.** German text runs ~30% longer than English — verify components handle expansion.
@@ -38,7 +38,7 @@ Phase I + audit-followup work added the following keys across all 4 locales. Tra
 
 **`tools-time-to-target.json`:** `output.cannotReach` rewritten from "—" to an explicit "Out of reach at this contribution…" sentence (Phase I.2)
 
-**`tools-inflation-impact.json`, `tools-currency-depreciation.json`:** `output.uncertaintyMedium` / `uncertaintyLow` — confidence-stratification footnotes (Phase I.1)
+**`tools-inflation-impact.json`:** `output.uncertaintyMedium` / `uncertaintyLow`; **`tools-currency-depreciation.json`:** `output.uncertaintyMedium` — confidence-stratification footnotes (Phase I.1)
 
 ## Translation Integration Layer
 
@@ -81,6 +81,8 @@ The `@diboas/i18n` package ships three entry points to keep React out of the ser
 | `@diboas/i18n/server` | ~40 KB                 | Server-safe (no React): `loadMessages`, `loadAllMessages`, `flattenMessages`, `isValidLocale`, `getSafeLocale`, `SUPPORTED_LOCALES`, `DEFAULT_LOCALE` |
 | `@diboas/i18n/client` | ~1.5 KB (+ react-intl) | `I18nProvider`, `useTranslation`, `useMessage`, and the formatting hooks                                                                              |
 | `@diboas/i18n/config` | ~2.7 KB                | Constants only                                                                                                                                        |
+
+Browser code (a `'use client'` file and everything it imports) takes the language list from `@diboas/i18n/config`, never from `@diboas/i18n` or `/server`: those load catalogues, and one such import makes every translation file a browser file (gate I18N-CLIENT-1).
 
 See `packages/i18n/README.md` for the full API reference and usage examples. **Never** use the main entry point in Server Components, and never mix server/client imports.
 

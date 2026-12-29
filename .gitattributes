@@ -1,0 +1,2 @@
+# Never text: a changed line ending would change the file a reader downloads (WORKBOOK-1 checks the bytes).
+*.pdf binary

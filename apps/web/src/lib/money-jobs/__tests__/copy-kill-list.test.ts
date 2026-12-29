@@ -25,7 +25,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { OG_TRANSLATIONS } from '@/app/api/og/share/ogTranslations';
-import { PAGE_CONFIGS } from '@/lib/og/templates';
+import { getPictureTitle } from '@/lib/og/pageTitle';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 
@@ -112,9 +112,10 @@ describe('M3 — Money Jobs prohibited-vocabulary gate (C5)', () => {
     });
   }
 
-  it('should keep the OG page template strings clean (C5 share surface)', () => {
-    const template = PAGE_CONFIGS['tools-money-jobs'];
-    expect(violationsIn(template, [...KILL_LIST, ...JARGON_LIST])).toEqual([]);
+  it('should keep the words on the share picture clean (C5 share surface)', async () => {
+    const titles = await Promise.all(LOCALES.map((l) => getPictureTitle('tools-money-jobs', l)));
+    expect(titles.every((t) => t !== 'diBoaS')).toBe(true);
+    expect(violationsIn(titles, [...KILL_LIST, ...JARGON_LIST])).toEqual([]);
   });
 
   it('should keep the share-card toolName/headline strings clean in all locales', () => {

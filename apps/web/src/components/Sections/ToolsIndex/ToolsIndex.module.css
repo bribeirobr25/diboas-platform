@@ -15,6 +15,60 @@
   padding: var(--spacing-2xl) var(--spacing-md);
 }
 
+/* The three views, as links: the current one is marked by a line and weight, not by colour alone. */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--spacing-md);
+  border-bottom: 1px solid var(--color-slate-200);
+}
+
+.view {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-5xl);
+  border-bottom: 3px solid transparent;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-slate-700);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .views {
+    column-gap: var(--spacing-lg);
+  }
+
+  .view {
+    font-size: var(--font-size-md);
+  }
+}
+
+.view:hover {
+  color: var(--color-teal-700);
+}
+
+.view[aria-current='page'] {
+  border-bottom-color: var(--color-teal-700);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal-700);
+}
+
+.view:focus-visible,
+.filterChip:focus-visible,
+.filterChipActive:focus-visible {
+  outline: 2px solid var(--color-teal-700);
+  outline-offset: 2px;
+}
+
+.totalCount {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-600);
+}
+
 .filterChips {
   display: flex;
   gap: var(--spacing-sm);

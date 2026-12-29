@@ -133,6 +133,7 @@ export const PIPELINE_READER_DIRS = [
   'src/lib/idle-cash',
   'src/lib/inflation-impact',
   'src/lib/currency-depreciation',
+  'src/components/Sections/ToolNumberField',
 ];
 const DAY_MS = 86400000;
 const shiftIso = (iso, d) => new Date(Date.parse(iso) + d * DAY_MS).toISOString();

@@ -63,7 +63,7 @@ export const CurrencyDepreciation: Story = {
       },
     ],
     disclaimer:
-      'Forward depreciation: horizon-matched CAGR derived from the 5-year trailing FX window. Educational projection, not financial advice.',
+      'The yearly change is an assumption based on past years. Educational projection, not financial advice.',
     cta: {
       headline: 'This is what fair access changes.',
       body: 'Join the waitlist to put it to work for real.',

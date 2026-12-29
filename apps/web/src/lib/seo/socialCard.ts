@@ -10,25 +10,26 @@
  */
 
 import type { Metadata } from 'next';
+import type { SupportedLocale } from '@diboas/i18n/server';
 import type { OGPageType } from '@/lib/og';
-import { SEO_DEFAULTS } from './constants';
+import { shareImages } from '@/lib/og/shareImages';
 import { getTwitterMeta } from './twitter';
 
-export function socialCardMetadata(
+export async function socialCardMetadata(
   ogKey: OGPageType,
   title: string,
   description: string,
-  locale: string
-): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = `${SEO_DEFAULTS.siteUrl}/api/og/${ogKey}`;
+  locale: SupportedLocale
+): Promise<Pick<Metadata, 'openGraph' | 'twitter'>> {
+  const images = await shareImages(ogKey, locale);
   return {
     openGraph: {
       title,
       description,
       type: 'website',
       locale,
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
+      images: images.openGraph,
     },
-    twitter: getTwitterMeta(title, description, image),
+    twitter: getTwitterMeta(title, description, images.twitter),
   };
 }

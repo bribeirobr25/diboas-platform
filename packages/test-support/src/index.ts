@@ -5,6 +5,7 @@
  */
 export { stripComments } from './stripComments';
 export { parseSource } from './parseSource';
+export { runtimeImports } from './runtimeImports';
 export { decodeEntities } from './htmlEntities';
 export { jsxTexts, sourceLiterals, type SourceText } from './sourceText';
 export { EXPRESSION_GAP } from './textReadings';

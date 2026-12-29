@@ -18,6 +18,5 @@ export { cn } from './utils/cn';
 //
 // Medium-priority (used across 3-5 files):
 //   - ContentCard — card layout for legal/info content
-//   - CurrencyInput — formatted currency input field
 //   - SocialIcons — social media icon components (Instagram, X, YouTube, LinkedIn)
 //   - ScrollReveal — intersection-observer reveal animation wrapper

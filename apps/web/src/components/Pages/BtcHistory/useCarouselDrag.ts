@@ -2,14 +2,20 @@
 /**
  * Horizontal drag on the carousel stage: a drag past 65 px steps one story; vertical movement scrolls the page. The
  * pointer is captured during a drag and released on up, cancel or lost capture. The start point lives in a ref (R-5).
+ *
+ * The browser is told that a sideways swipe is taken. Otherwise Chrome glides on after it and spends the next tap on
+ * stopping the glide: the page gets the touch but no click, for a second or more after the finger has left.
  */
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react';
 
 const START_PX = 10;
 const STEP_PX = 65;
 const FULL_DRAG_PX = 300;
 
-export function useCarouselDrag(onStep: (direction: 1 | -1) => void) {
+export function useCarouselDrag(
+  stage: RefObject<HTMLElement>,
+  onStep: (direction: 1 | -1) => void
+) {
   const [drag, setDrag] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const moved = useRef(false);
@@ -17,6 +23,19 @@ export function useCarouselDrag(onStep: (direction: 1 | -1) => void) {
     start.current = null;
     setDrag(0);
   };
+  // React listens to touchmove passively, so that it cannot be refused there.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const take = (ev: TouchEvent) => {
+      const dragging = start.current !== null && moved.current;
+      // Two fingers zoom, and one finger moves a page that is enlarged.
+      if (!dragging || ev.touches.length !== 1 || 'zoomed' in el.dataset) return;
+      if (ev.cancelable) ev.preventDefault();
+    };
+    el.addEventListener('touchmove', take, { passive: false });
+    return () => el.removeEventListener('touchmove', take);
+  }, [stage]);
   const handlers = {
     onPointerDown(ev: PointerEvent<HTMLDivElement>) {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;

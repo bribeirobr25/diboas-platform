@@ -19,11 +19,15 @@ import { formatCurrency, getCurrencyCode } from '@/lib/compound-interest';
 import {
   CARD_FEES_DEFAULTS,
   CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS,
-  clampInput,
   exceedsSoftMaxWarning,
 } from '@/lib/tools';
+import { useControlledPercent } from '@/lib/tools/useControlledFields';
+import { useControlledAmount } from '@/lib/tools/useTypedNumber';
+import { ToolNumberField, ToolResults } from '@/components/Sections/ToolNumberField';
 import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sections/ResultMoment';
 import styles from './CardFeesCalculator.module.css';
+
+const AMOUNT_MAX = 1_000_000_000;
 
 interface FormState {
   monthlyVolume: number;
@@ -53,6 +57,27 @@ export function CardFeesCalculator() {
     [localeKey]
   );
   const [form, setForm] = useState<FormState>(initial);
+  const volume = useControlledAmount({
+    value: form.monthlyVolume,
+    min: 0,
+    max: AMOUNT_MAX,
+    locale: localeKey,
+    onValue: (monthlyVolume) => setForm((prev) => ({ ...prev, monthlyVolume })),
+  });
+  const fee = useControlledPercent({
+    value: form.processorFeePct,
+    bounds: CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS,
+    locale: localeKey,
+    onValue: (processorFeePct) => setForm((prev) => ({ ...prev, processorFeePct })),
+  });
+  const average = useControlledAmount({
+    value: form.avgTransactionAmount,
+    min: 0,
+    max: AMOUNT_MAX,
+    locale: localeKey,
+    onValue: (avgTransactionAmount) => setForm((prev) => ({ ...prev, avgTransactionAmount })),
+  });
+  const isWaiting = volume.isWaiting || fee.isWaiting || average.isWaiting;
 
   const result = useMemo(() => {
     if (form.monthlyVolume <= 0 || form.processorFeePct <= 0) return null;
@@ -64,7 +89,11 @@ export function CardFeesCalculator() {
   }, [form]);
 
   // A16/O-1: open + compute analytics, uniform with the CalculatorDefault tools.
-  useCalculatorAnalytics('card-fees', localeKey, result ? JSON.stringify(form) : null);
+  useCalculatorAnalytics(
+    'card-fees',
+    localeKey,
+    result && !isWaiting ? JSON.stringify(form) : null
+  );
 
   // Result-moment share (Phase 3). B2B savings snapshot (no time axis → no
   // chart, no years). Hero = the annual savings. Hook is unconditional.
@@ -79,57 +108,29 @@ export function CardFeesCalculator() {
     shareTitle: tShared('resultMoment.shareTitle'),
   });
 
-  const handleChange = (field: keyof FormState, value: number) =>
-    setForm((prev) => {
-      if (field === 'processorFeePct') {
-        // C34 close: cap at 20% matches UI <input max>. C35 soft warning
-        // surfaces below the field for values > 5% (catches `29` for `2.9`).
-        return { ...prev, processorFeePct: clampInput(value, CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS) };
-      }
-      return { ...prev, [field]: clamp(value, 0, 1_000_000_000) };
-    });
-
-  const showFeeWarning = exceedsSoftMaxWarning(
-    form.processorFeePct,
-    CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS
-  );
+  // C35: a soft warning below the field above 5% (it catches `29` typed for `2.9`).
+  const showFeeWarning =
+    !fee.isWaiting &&
+    exceedsSoftMaxWarning(form.processorFeePct, CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS);
 
   return (
     <div className={styles.calculator}>
       <div className={styles.inputsRow}>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-volume`} className={styles.label}>
-            {t('inputs.monthlyVolumeLabel')}
-          </label>
-          <input
-            id={`${baseId}-volume`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={1000}
-            value={form.monthlyVolume}
-            onChange={(e) => handleChange('monthlyVolume', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>{t('inputs.monthlyVolumeHelp')}</span>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-fee`} className={styles.label}>
-            {t('inputs.processorFeeLabel')}
-          </label>
-          <input
-            id={`${baseId}-fee`}
-            type="number"
-            inputMode="decimal"
-            min={CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS.min}
-            max={CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS.max}
-            step={0.1}
-            value={form.processorFeePct}
-            onChange={(e) => handleChange('processorFeePct', Number(e.target.value))}
-            aria-describedby={showFeeWarning ? `${baseId}-fee-warning` : undefined}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>{t('inputs.processorFeeHelp')}</span>
+        <ToolNumberField
+          id={`${baseId}-volume`}
+          label={t('inputs.monthlyVolumeLabel')}
+          number={volume}
+          classes={styles}
+          help={t('inputs.monthlyVolumeHelp')}
+        />
+        <ToolNumberField
+          id={`${baseId}-fee`}
+          label={t('inputs.processorFeeLabel')}
+          number={fee}
+          classes={styles}
+          help={t('inputs.processorFeeHelp')}
+          describedBy={showFeeWarning ? `${baseId}-fee-warning` : undefined}
+        >
           {showFeeWarning && (
             <span
               id={`${baseId}-fee-warning`}
@@ -140,84 +141,72 @@ export function CardFeesCalculator() {
               {t('warnings.feeTooHigh')}
             </span>
           )}
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-avg`} className={styles.label}>
-            {t('inputs.avgTxLabel')}
-          </label>
-          <input
-            id={`${baseId}-avg`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={5}
-            value={form.avgTransactionAmount}
-            onChange={(e) => handleChange('avgTransactionAmount', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>{t('inputs.avgTxHelp')}</span>
-        </div>
+        </ToolNumberField>
+        <ToolNumberField
+          id={`${baseId}-avg`}
+          label={t('inputs.avgTxLabel')}
+          number={average}
+          classes={styles}
+          help={t('inputs.avgTxHelp')}
+        />
       </div>
 
-      {result &&
-        (() => {
-          // The hero (annualSavingsWithDiboas) is the annual processor fee NET of
-          // diBoaS's own 0.48% movement fee (A3, 2026-07-13) — so it no longer
-          // equals the gross annual fee. We show the monthly fee + per-transaction
-          // fee as relatable fee context; the gross annual fee is intentionally not
-          // surfaced as a supporting point (it would read as a second, larger
-          // "savings" figure and muddy the net hero). The net framing is spelled
-          // out in the caveat disclaimer.
-          const points: ResultMomentSupportingPoint[] = [
-            {
-              id: 'monthly-fee',
-              label: t('output.monthlyFee'),
-              value: fmtMoney(result.monthlyFeePaid),
-              variant: 'muted',
-            },
-          ];
-          if (result.perTransactionFee != null) {
-            points.push({
-              id: 'per-tx',
-              label: t('output.perTxLabel'),
-              value: formatCurrency(result.perTransactionFee, localeKey, {
-                maximumFractionDigits: 2,
-              }),
-              variant: 'muted',
-            });
-          }
+      <ToolResults isWaiting={isWaiting}>
+        {result &&
+          (() => {
+            // The hero (annualSavingsWithDiboas) is the annual processor fee NET of
+            // diBoaS's own 0.48% movement fee (A3, 2026-07-13) — so it no longer
+            // equals the gross annual fee. We show the monthly fee + per-transaction
+            // fee as relatable fee context; the gross annual fee is intentionally not
+            // surfaced as a supporting point (it would read as a second, larger
+            // "savings" figure and muddy the net hero). The net framing is spelled
+            // out in the caveat disclaimer.
+            const points: ResultMomentSupportingPoint[] = [
+              {
+                id: 'monthly-fee',
+                label: t('output.monthlyFee'),
+                value: fmtMoney(result.monthlyFeePaid),
+                variant: 'muted',
+              },
+            ];
+            if (result.perTransactionFee != null) {
+              points.push({
+                id: 'per-tx',
+                label: t('output.perTxLabel'),
+                value: formatCurrency(result.perTransactionFee, localeKey, {
+                  maximumFractionDigits: 2,
+                }),
+                variant: 'muted',
+              });
+            }
 
-          return (
-            <ResultMoment
-              eyebrow={t('resultMoment.eyebrow')}
-              headlineValue={result.annualSavingsWithDiboas}
-              headlineFormatter={fmtMoney}
-              headlineCaption={t('output.annualSavings')}
-              supportingPoints={points}
-              disclaimer={t('output.caveat')}
-              cta={{
-                headline: tShared('resultMoment.ctaHeadline'),
-                body: tShared('resultMoment.ctaBody'),
-                label: tShared('resultMoment.ctaLabel'),
-                href: '/business#waitlist',
-                toolSlug: 'card-fees',
-              }}
-              share={{
-                onShare: resultShare.share,
-                label: tShared('resultMoment.shareButton'),
-                copiedLabel: tShared('resultMoment.shareCopied'),
-                copied: resultShare.copied,
-              }}
-            />
-          );
-        })()}
+            return (
+              <ResultMoment
+                eyebrow={t('resultMoment.eyebrow')}
+                headlineValue={result.annualSavingsWithDiboas}
+                headlineFormatter={fmtMoney}
+                headlineCaption={t('output.annualSavings')}
+                supportingPoints={points}
+                disclaimer={t('output.caveat')}
+                cta={{
+                  headline: tShared('resultMoment.ctaHeadline'),
+                  body: tShared('resultMoment.ctaBody'),
+                  label: tShared('resultMoment.ctaLabel'),
+                  href: '/business#waitlist',
+                  toolSlug: 'card-fees',
+                }}
+                share={{
+                  onShare: resultShare.share,
+                  label: tShared('resultMoment.shareButton'),
+                  copiedLabel: tShared('resultMoment.shareCopied'),
+                  copied: resultShare.copied,
+                }}
+              />
+            );
+          })()}
+      </ToolResults>
     </div>
   );
-}
-
-function clamp(n: number, min: number, max: number): number {
-  if (!Number.isFinite(n)) return min;
-  return Math.min(Math.max(n, min), max);
 }
 
 export default CardFeesCalculator;

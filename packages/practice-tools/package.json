@@ -1,0 +1,26 @@
+{
+  "name": "@diboas/practice-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The website's own calculators, packed into one file for the Practice app.",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@diboas/format": "workspace:*",
+    "@diboas/i18n": "workspace:*",
+    "@diboas/ui": "workspace:*",
+    "@types/react": "^18.2.21",
+    "@types/react-dom": "^18.2.7",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^6.4.7",
+    "typescript": "~5.9.3",
+    "web": "workspace:*"
+  }
+}

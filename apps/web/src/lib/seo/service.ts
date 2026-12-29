@@ -7,7 +7,7 @@
 import { Metadata } from 'next';
 import { SEO_DEFAULTS } from './constants';
 import { PageSEOConfig, SEOService } from './types';
-import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/config';
 
 class SEOMetadataService implements SEOService {
   /**

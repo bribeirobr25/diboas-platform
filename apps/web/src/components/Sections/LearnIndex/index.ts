@@ -1,1 +1,0 @@
-export { LearnIndex } from './LearnIndex';

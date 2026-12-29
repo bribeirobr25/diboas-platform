@@ -33,8 +33,112 @@
       "screenCapture": "./pa11y-screenshots/learn-bitcoin-history-de.png"
     },
     {
+      "url": "http://localhost:3000/en/learn/gold-history",
+      "screenCapture": "./pa11y-screenshots/learn-gold-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/gold-history",
+      "screenCapture": "./pa11y-screenshots/learn-gold-history-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/payment-history",
+      "screenCapture": "./pa11y-screenshots/learn-payment-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/payment-history",
+      "screenCapture": "./pa11y-screenshots/learn-payment-history-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/financial-crises",
+      "screenCapture": "./pa11y-screenshots/learn-financial-crises.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/financial-crises",
+      "screenCapture": "./pa11y-screenshots/learn-financial-crises-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/monetary-reforms",
+      "screenCapture": "./pa11y-screenshots/learn-monetary-reforms.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/monetary-reforms",
+      "screenCapture": "./pa11y-screenshots/learn-monetary-reforms-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/franklin-compound-interest",
+      "screenCapture": "./pa11y-screenshots/learn-franklin-compound-interest.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/franklin-compound-interest",
+      "screenCapture": "./pa11y-screenshots/learn-franklin-compound-interest-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/growth-is-not-a-straight-line",
+      "screenCapture": "./pa11y-screenshots/learn-growth-is-not-a-straight-line.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/growth-is-not-a-straight-line",
+      "screenCapture": "./pa11y-screenshots/learn-growth-is-not-a-straight-line-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/germany-hyperinflation-1923",
+      "screenCapture": "./pa11y-screenshots/learn-germany-hyperinflation-1923.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/germany-hyperinflation-1923",
+      "screenCapture": "./pa11y-screenshots/learn-germany-hyperinflation-1923-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/dollar-role-scenarios",
+      "screenCapture": "./pa11y-screenshots/learn-dollar-role-scenarios.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/dollar-role-scenarios",
+      "screenCapture": "./pa11y-screenshots/learn-dollar-role-scenarios-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/stablecoins",
+      "screenCapture": "./pa11y-screenshots/learn-stablecoins.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/stablecoins",
+      "screenCapture": "./pa11y-screenshots/learn-stablecoins-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/phone-banking",
+      "screenCapture": "./pa11y-screenshots/learn-phone-banking.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/phone-banking",
+      "screenCapture": "./pa11y-screenshots/learn-phone-banking-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/learn/hyperinflation-history",
+      "screenCapture": "./pa11y-screenshots/learn-hyperinflation-history.png"
+    },
+    {
+      "url": "http://localhost:3000/de/learn/hyperinflation-history",
+      "screenCapture": "./pa11y-screenshots/learn-hyperinflation-history-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools",
       "screenCapture": "./pa11y-screenshots/tools.png"
+    },
+    {
+      "url": "http://localhost:3000/en/tools?view=calculators",
+      "screenCapture": "./pa11y-screenshots/tools-calculators.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools?view=resources",
+      "screenCapture": "./pa11y-screenshots/tools-resources-de.png"
+    },
+    {
+      "url": "http://localhost:3000/en/tools/resources/adelaide-money-workbook",
+      "screenCapture": "./pa11y-screenshots/tools-workbook.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/resources/adelaide-money-workbook",
+      "screenCapture": "./pa11y-screenshots/tools-workbook-de.png"
     },
     {
       "url": "http://localhost:3000/en/tools/money-jobs",
@@ -121,6 +225,12 @@
       "screenCapture": "./pa11y-screenshots/strategies.png"
     },
     "http://localhost:3000/en/learn",
+    "http://localhost:3000/en/learn/conversations",
+    "http://localhost:3000/de/learn/conversations",
+    "http://localhost:3000/en/learn/stories",
+    "http://localhost:3000/de/learn/stories",
+    "http://localhost:3000/de/learn",
+    "http://localhost:3000/en/learn?q=saving",
     "http://localhost:3000/en/learn/money-objective",
     "http://localhost:3000/en/learn/pay-yourself-first",
     "http://localhost:3000/en/learn/ten-percent",

@@ -1,6 +1,7 @@
 export {
   calculateCurrencyDepreciationForward,
   calculateCurrencyDepreciationRetrospective,
+  compareInDollars,
   formatRetrospectiveChange,
   formatRetrospectiveNumber,
   CURRENCY_DEPRECIATION_OPTIONS,

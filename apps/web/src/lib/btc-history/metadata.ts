@@ -19,7 +19,7 @@ export async function generateBtcHistoryMetadata(locale: SupportedLocale): Promi
   return buildLearnMetadata({
     locale,
     path: BTC_HISTORY_PATH,
-    ogImagePath: `/api/og/${BTC_HISTORY_OG_TYPE}`,
+    ogType: BTC_HISTORY_OG_TYPE,
     fallbackTitle: fallback.title,
     fallbackDescription: fallback.description,
     seo: { title: page.title, description: page.description },

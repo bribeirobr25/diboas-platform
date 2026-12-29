@@ -2,8 +2,8 @@
   "events": {
     "bitcoin-domain": {
       "title": "Eine Idee bekommt eine Adresse.",
-      "summary": "Die Domain bitcoin.org wurde registriert, bevor das Whitepaper erschien. Eine gemeinsame Webadresse gab einem entstehenden Projekt einen Ort, an dem es Software und Erklärungen veröffentlichen konnte.",
-      "lead": "Die Domain bitcoin.org wurde registriert, bevor das Whitepaper erschien. Eine gemeinsame Webadresse gab einem entstehenden Projekt einen Ort, an dem es Software und Erklärungen veröffentlichen konnte.",
+      "summary": "Noch vor der Veröffentlichung des Bitcoin-Papiers hatte das Projekt eine Adresse im Internet: bitcoin.org. Dort konnten Menschen die Software und Erklärungen dazu finden.",
+      "lead": "Noch vor der Veröffentlichung des Bitcoin-Papiers hatte das Projekt eine Adresse im Internet: bitcoin.org. Dort konnten Menschen die Software und Erklärungen dazu finden.",
       "date": "18. August 2008",
       "keywords": "bitcoin org domain webadresse adresse website websites registrierung whitepaper",
       "sections": {
@@ -13,24 +13,24 @@
     },
     "a-proposal-not-a-promise": {
       "title": "Ein Vorschlag, kein Versprechen.",
-      "summary": "Satoshi Nakamoto stellte ein Papier vor, das Zahlungen ohne zentralen Zahlungsbetreiber beschrieb. Sein Beitrag war ein Verfahren, mit dem sich die Teilnehmer auf eine Transaktionshistorie einigen können. Das Papier schlug ein System vor; wie die Gesellschaft es später nutzen würde, konnte es nicht festlegen.",
-      "lead": "Satoshi Nakamoto stellte ein Papier vor, das Zahlungen ohne zentralen Zahlungsbetreiber beschrieb. Sein Beitrag war ein Verfahren, mit dem sich die Teilnehmer auf eine Transaktionshistorie einigen können.",
+      "summary": "Was wäre, wenn zwei Menschen einander ohne einen zentralen Zahlungsdienst bezahlen könnten? Satoshi Nakamoto stellte ein Papier vor, das erklärte, wie sich die Beteiligten auf eine gemeinsame Zahlungshistorie einigen könnten. Das Papier schlug ein System vor; wie die Gesellschaft es später nutzen würde, konnte es nicht festlegen.",
+      "lead": "Was wäre, wenn zwei Menschen einander ohne einen zentralen Zahlungsdienst bezahlen könnten? Satoshi Nakamoto stellte ein Papier vor, das erklärte, wie sich die Beteiligten auf eine gemeinsame Zahlungshistorie einigen könnten. Das Papier schlug ein System vor; wie die Gesellschaft es später nutzen würde, konnte es nicht festlegen.",
       "date": "31. Oktober 2008",
       "keywords": "satoshi nakamoto whitepaper papier vorschlag proof of work doppelausgabe signaturen kryptografie transaktionshistorie",
       "sections": {
-        "whatThisChanged": "Normalerweise führt eine Bank das Kontobuch und entscheidet, ob eine Zahlung durchgeht. Dieser Vorschlag sah stattdessen vor, dass Computer eine gemeinsame Historie prüfen. Er verband kryptografische Signaturen mit Proof of Work, sodass eine Änderung der anerkannten Historie erhebliche Rechenarbeit erfordern würde.",
+        "whatThisChanged": "Stell dir eine Bank vor, die Buch darüber führt, wer wem Geld überwiesen hat. Stattdessen sollten mehrere Computer ein gemeinsames Verzeichnis prüfen. Digitale Signaturen autorisieren Zahlungen; die Proof-of-Work genannte Arbeitsprobe macht es aufwendig, einen anerkannten Verlauf zu ändern.",
         "howItWorks": "Beim Problem der Doppelausgabe geht es darum, sich zu einigen, welche Ausgabe zuerst kam. Mit der vorgeschlagenen Kette können Nodes konkurrierende Historien anhand des angesammelten Proof of Work vergleichen, unter ausdrücklichen Annahmen über ehrliche Rechenleistung.",
         "whatTheEvidenceDoesNotProve": "Wer den zentralen Buchhalter abschafft, schafft damit nicht das Vertrauen im Alltag ab. Die Menschen würden sich weiterhin auf Software, kompatible Regeln und gut verwahrte Schlüssel verlassen. Das Papier ist ein Beleg für einen Vorschlag, kein Beweis für dessen spätere Vorteile für die Gesellschaft."
       }
     },
     "the-shared-record-begins": {
       "title": "Das gemeinsame Register beginnt.",
-      "summary": "Der Genesis-Block markierte den Beginn des Bitcoin-Registers. Aus einem Vorschlag wurde nach und nach Software, die Menschen ausführen konnten. Seine frühe Geschichte bietet die Gelegenheit zu erklären, was ein Block aufzeichnet, wer ihn prüft und warum Einigkeit weiterhin davon abhängt, dass Menschen kompatible Regeln verwenden.",
-      "lead": "Der Genesis-Block markierte den Beginn des Bitcoin-Registers. Aus einem Vorschlag wurde nach und nach Software, die Menschen ausführen konnten.",
+      "summary": "Aus einer Idee wurde etwas, das Menschen tatsächlich nutzen konnten. Der erste Block, der Genesis-Block, eröffnete das gemeinsame Bitcoin-Register. Seine frühe Geschichte bietet die Gelegenheit zu erklären, was ein Block aufzeichnet, wer ihn prüft und warum Einigkeit weiterhin davon abhängt, dass Menschen kompatible Regeln verwenden.",
+      "lead": "Aus einer Idee wurde etwas, das Menschen tatsächlich nutzen konnten. Der erste Block, der Genesis-Block, eröffnete das gemeinsame Bitcoin-Register.",
       "date": "3. Januar 2009",
       "keywords": "genesis block genesisblock erster block register coinbase times schlagzeile bankenrettung zeitstempel hex blocktrainer",
       "sections": {
-        "whatThisChanged": "Ein Block fasst Transaktionen zu einem Eintrag zusammen, der mit einem früheren Block verknüpft ist. Der erste Block hat keinen Vorgänger. Spätere Teilnehmer konnten von diesem gemeinsamen Anfang ausgehen und die Historie selbst prüfen.",
+        "whatThisChanged": "Stell dir die erste Seite eines gemeinsamen Kassenbuchs vor. Jede weitere Seite verweist auf die vorherige. Dieser erste Block hatte noch keinen Vorgänger. Wer später hinzukam, konnte die Aufzeichnungen von diesem gemeinsamen Anfang an prüfen.",
         "howItWorks": "Spätere Blöcke verweisen verbindlich auf frühere. Der Coinbase-Output des Genesis-Blocks ist eine Ausnahme: Die ursprüngliche Implementierung macht seine 50 BTC nicht ausgebbar. Eine verzeichnete Subvention entspricht daher nicht immer ausgebbaren Coins.",
         "aCloserHistoricalDetail": "Der erste Block enthält eine Schlagzeile der Times über ein zweites Rettungspaket für Banken. Der gespeicherte Text verbindet das Artefakt mit seinem historischen Moment; er belegt nicht alle Motive Satoshis. Der Zeitstempel des Blocks ist ein Feld im Datensatz, keine unabhängig gemessene Uhrzeit.",
         "whatTheEvidenceDoesNotProve": "Nodes prüfen, ob Blöcke den Regeln folgen. Miner konkurrieren mit Proof of Work darum, Blöcke vorzuschlagen. Diese Rollen sind verschieden: Rechenleistung macht eine ungültige Zahlung für einen Node, der sie ablehnt, nicht annehmbar."
@@ -38,8 +38,8 @@
     },
     "cpu": {
       "title": "Ein gewöhnlicher Computer konnte mitmachen.",
-      "summary": "Die Ankündigung der ersten Version lädt Menschen ein, experimentelle Software auszuführen, sich mit Peers zu verbinden und auf einem typischen PC Coins zu erzeugen. Teilnahme am Netzwerk und Mining stecken anfangs in derselben kleinen Softwaredistribution. Der Autor warnt, dass die Software eine Alphaversion und experimentell ist.",
-      "lead": "Die Ankündigung der ersten Version lädt Menschen ein, experimentelle Software auszuführen, sich mit Peers zu verbinden und auf einem typischen PC Coins zu erzeugen. Teilnahme am Netzwerk und Mining stecken anfangs in derselben kleinen Softwaredistribution.",
+      "summary": "Zu Beginn genügte ein gewöhnlicher Heimcomputer. Mit der experimentellen Software konnten Menschen sich vernetzen und neue Einheiten erzeugen, beides im selben kleinen Programm. Der Autor warnt, dass die Software eine Alphaversion und experimentell ist.",
+      "lead": "Zu Beginn genügte ein gewöhnlicher Heimcomputer. Mit der experimentellen Software konnten Menschen sich vernetzen und neue Einheiten erzeugen, beides im selben kleinen Programm.",
       "date": "8. Januar 2009",
       "keywords": "cpu prozessor pc computer mining erste version ankündigung alpha schwierigkeit hashes",
       "sections": {
@@ -49,8 +49,8 @@
     },
     "a-payment-between-two-people": {
       "title": "Eine Zahlung zwischen zwei Menschen.",
-      "summary": "Hal Finney erinnerte sich später daran, von Satoshi zum Test zehn Bitcoin erhalten zu haben. Das war eine frühe Vorführung einer Übertragung zwischen Teilnehmern, kein Kauf und kein Beleg für einen funktionierenden Massenmarkt. Tests und Fehlerberichte gehörten zum Anfang des Netzwerks.",
-      "lead": "Hal Finney erinnerte sich später daran, von Satoshi zum Test zehn Bitcoin erhalten zu haben. Das war eine frühe Vorführung einer Übertragung zwischen Teilnehmern, kein Kauf und kein Beleg für einen funktionierenden Massenmarkt.",
+      "summary": "Hal Finney erinnerte sich später daran, dass Satoshi ihm testweise zehn Bitcoin geschickt hatte. Das zeigte, dass zwei Teilnehmer Einheiten übertragen konnten, nicht aber, dass etwas gekauft wurde oder bereits ein Massenmarkt bestand. Tests und Fehlerberichte gehörten zum Anfang des Netzwerks.",
+      "lead": "Hal Finney erinnerte sich später daran, dass Satoshi ihm testweise zehn Bitcoin geschickt hatte. Das zeigte, dass zwei Teilnehmer Einheiten übertragen konnten, nicht aber, dass etwas gekauft wurde oder bereits ein Massenmarkt bestand.",
       "date": "12. Januar 2009",
       "keywords": "hal finney satoshi erste zahlung zehn bitcoin test übertragung transaktion block running bitcoin",
       "sections": {
@@ -61,20 +61,20 @@
     },
     "new-liberty-standard": {
       "title": "Jemand muss einen Preis nennen.",
-      "summary": "New Liberty Standard veröffentlichte frühe Kursnotierungen und beschrieb eine Methode, die auf Stromkosten und erzeugten Coins beruhte. Die Preisbildung war eine menschliche Übereinkunft, bevor es einen tiefen Markt gab.",
-      "lead": "New Liberty Standard veröffentlichte frühe Kursnotierungen und beschrieb eine Methode, die auf Stromkosten und erzeugten Coins beruhte. Die Preisbildung war eine menschliche Übereinkunft, bevor es einen tiefen Markt gab.",
+      "summary": "Was war ein Bitcoin wert? New Liberty Standard veröffentlichte frühe Wechselkurse auf Basis der Stromkosten und der erzeugten Einheiten, bevor es einen tiefen Markt gab.",
+      "lead": "Was war ein Bitcoin wert? New Liberty Standard veröffentlichte frühe Wechselkurse auf Basis der Stromkosten und der erzeugten Einheiten, bevor es einen tiefen Markt gab.",
       "date": "5. Oktober 2009 · erster veröffentlichter Kurs",
       "keywords": "new liberty standard kurs kurse wechselkurs notierung notierungen preis stromkosten dollar archiv screenshot bullionstar",
       "sections": {
-        "whyItMatters": "Eine Notierung schafft einen möglichen Treffpunkt für Käufer und Verkäufer. Liquidität schafft sie nicht: Jemand muss sich weiterhin bereit erklären, zu diesem Kurs zu handeln.",
+        "whyItMatters": "Ein Preis ist ein Ausgangspunkt für Käufer und Verkäufer. Ein aufgeschriebener Preis bedeutet aber noch nicht, dass jemand zu diesem Preis handeln möchte. Das unterscheidet eine Kursangabe von einem Markt mit verfügbaren Käufern und Verkäufern.",
         "whatTheEvidenceDoesNotProve": "Archivierte Aufzeichnungen rechtfertigen es nicht, eine einzelne Notierung als allgemeingültigen Marktpreis zu behandeln. Das Datum ist das des ersten veröffentlichten Kurses, nicht das eines nachgewiesenen ersten Handels.",
         "aboutThisDate": "Eine archivierte Kopie der Wechselkursseite des Dienstes aus dem Jahr 2009 führt tägliche Notierungen ab dem 5. Oktober 2009 auf, beginnend mit 1,00 US-Dollar = 1.309,03 BTC. Dieser Eintrag verwendet die erste aufgeführte Notierung; er behauptet nicht, dass an diesem Tag jemand zu diesem Kurs gehandelt hat."
       }
     },
     "bitcoin-market": {
       "title": "Ein Markt braucht eine Gegenpartei.",
-      "summary": "Bitcoin Market bringt Käufer und Verkäufer auf einem eigenen Handelsplatz zusammen. Ein Netzwerk, das Zahlungen aufzeichnet, legt selbst keinen Dollarpreis fest. Die Menschen brauchen einen gesonderten Ort oder eine Absprache, um sich auf einen Wechselkurs zu einigen.",
-      "lead": "Bitcoin Market bringt Käufer und Verkäufer auf einem eigenen Handelsplatz zusammen. Ein Netzwerk, das Zahlungen aufzeichnet, legt selbst keinen Dollarpreis fest.",
+      "summary": "Bitcoin Market schuf einen Ort, an dem Käufer und Verkäufer zueinanderfanden. Bitcoin konnte Zahlungen festhalten, seinen Wert in Dollar aber nicht selbst bestimmen. Die Menschen brauchen einen gesonderten Ort oder eine Absprache, um sich auf einen Wechselkurs zu einigen.",
+      "lead": "Bitcoin Market schuf einen Ort, an dem Käufer und Verkäufer zueinanderfanden. Bitcoin konnte Zahlungen festhalten, seinen Wert in Dollar aber nicht selbst bestimmen.",
       "date": "17. März 2010",
       "keywords": "bitcoin market dwdollar handelsplatz marktplatz kryptobörse börse exchange handel kurs wechselkurs dollarpreis gegenpartei forum",
       "sections": {
@@ -85,8 +85,8 @@
     },
     "two-pizzas-one-agreement": {
       "title": "Zwei Pizzen, eine Abmachung.",
-      "summary": "Laszlo Hanyecz berichtete, 10.000 Bitcoin gegen zwei Pizzen getauscht zu haben, die ein anderer Forumsteilnehmer organisiert hatte. Der entscheidende Schritt war ein sozialer: Zwei Menschen einigten sich, etwas Digitales gegen etwas Nützliches zu tauschen. Das Restaurant selbst musste keine Bitcoin annehmen.",
-      "lead": "Laszlo Hanyecz berichtete, 10.000 Bitcoin gegen zwei Pizzen getauscht zu haben, die ein anderer Forumsteilnehmer organisiert hatte. Der entscheidende Schritt war ein sozialer: Zwei Menschen einigten sich, etwas Digitales gegen etwas Nützliches zu tauschen.",
+      "summary": "Laszlo Hanyecz berichtete, dass er 10.000 Bitcoin gegen zwei Pizzen tauschte, die ein anderes Forumsmitglied besorgte. Entscheidend war die Einigung: etwas Digitales gegen etwas Nützliches. Das Restaurant selbst musste keine Bitcoin annehmen.",
+      "lead": "Laszlo Hanyecz berichtete, dass er 10.000 Bitcoin gegen zwei Pizzen tauschte, die ein anderes Forumsmitglied besorgte. Entscheidend war die Einigung: etwas Digitales gegen etwas Nützliches.",
       "date": "22. Mai 2010",
       "keywords": "pizza pizzen laszlo hanyecz forum tausch abmachung kauf restaurant kulturelle referenz",
       "sections": {
@@ -98,8 +98,8 @@
     },
     "the-rules-needed-a-repair": {
       "title": "Die Regeln mussten repariert werden.",
-      "summary": "Ein Rechenfehler ließ eine ungültige Transaktion mit einer riesigen Output-Summe in die frühe Kette gelangen. Entwickler veröffentlichten eine Korrektur, und die Teilnehmer koordinierten ein Upgrade. Die Episode zeigt, warum eine monetäre Regel auch davon abhängt, dass Software sie korrekt umsetzt.",
-      "lead": "Ein Rechenfehler ließ eine ungültige Transaktion mit einer riesigen Output-Summe in die frühe Kette gelangen. Entwickler veröffentlichten eine Korrektur, und die Teilnehmer koordinierten ein Upgrade.",
+      "summary": "Ein Rechenfehler ließ früh eine ungültige Transaktion mit einer riesigen Ausgabesumme in das Bitcoin-Register gelangen. Entwickler korrigierten die Software, und die Teilnehmer stimmten die Aktualisierung ab. Die Episode zeigt, warum eine monetäre Regel auch davon abhängt, dass Software sie korrekt umsetzt.",
+      "lead": "Ein Rechenfehler ließ früh eine ungültige Transaktion mit einer riesigen Ausgabesumme in das Bitcoin-Register gelangen. Entwickler korrigierten die Software, und die Teilnehmer stimmten die Aktualisierung ab.",
       "date": "15. August 2010",
       "keywords": "rechenfehler fehler bug korrektur reparatur upgrade ungültige transaktion output emission platine lötkolben",
       "sections": {
@@ -110,8 +110,8 @@
     },
     "cuda": {
       "title": "Grafikprozessoren übernehmen einen Teil der Arbeit.",
-      "summary": "puddinpop kündigt nach einem Beitrag von jgarzik die Veröffentlichung von CUDA-Client-Code an. Der Thread dokumentiert einen Open-Source-Weg zum GPU-Mining, mit Diskussionen über Lizenzen, Leistung und den Zugang zur Implementierung.",
-      "lead": "puddinpop kündigt nach einem Beitrag von jgarzik die Veröffentlichung von CUDA-Client-Code an. Der Thread dokumentiert einen Open-Source-Weg zum GPU-Mining, mit Diskussionen über Lizenzen, Leistung und den Zugang zur Implementierung.",
+      "summary": "Nach einem Beitrag von jgarzik veröffentlichte puddinpop den Code des CUDA-Mining-Programms. Der offene Quellcode erleichterte den Einstieg ins Mining mit Grafikkarten; Lizenzen und Leistung wurden diskutiert.",
+      "lead": "Nach einem Beitrag von jgarzik veröffentlichte puddinpop den Code des CUDA-Mining-Programms. Der offene Quellcode erleichterte den Einstieg ins Mining mit Grafikkarten; Lizenzen und Leistung wurden diskutiert.",
       "date": "18. September 2010",
       "keywords": "cuda gpu gpus grafikprozessor grafikprozessoren grafikkarte grafikkarten puddinpop jgarzik mining open source hardware",
       "sections": {
@@ -121,8 +121,8 @@
     },
     "logo": {
       "title": "Ein offenes Symbol verbreitet sich.",
-      "summary": "Ein Forumsmitglied veröffentlicht eine neue Bitcoin-Grafik: ein geneigtes B in einem orangefarbenen Kreis. Eine wiedererkennbare visuelle Identität entsteht dadurch, dass die Gemeinschaft sie weiterverwendet, nicht durch eine zentrale Markeninstanz.",
-      "lead": "Ein Forumsmitglied veröffentlicht eine neue Bitcoin-Grafik: ein geneigtes B in einem orangefarbenen Kreis. Eine wiedererkennbare visuelle Identität entsteht dadurch, dass die Gemeinschaft sie weiterverwendet, nicht durch eine zentrale Markeninstanz.",
+      "summary": "Jemand im Forum zeichnete ein schräges B in einen orangefarbenen Kreis. Andere übernahmen das Zeichen, und Bitcoin bekam ein wiedererkennbares Bild ganz ohne zentrale Markenstelle.",
+      "lead": "Jemand im Forum zeichnete ein schräges B in einen orangefarbenen Kreis. Andere übernahmen das Zeichen, und Bitcoin bekam ein wiedererkennbares Bild ganz ohne zentrale Markenstelle.",
       "date": "1. November 2010",
       "keywords": "logo symbol bitcoin symbol bitcoinsymbol orange kreis grafik forum design marke",
       "sections": {
@@ -132,8 +132,8 @@
     },
     "mining-becomes-teamwork": {
       "title": "Mining wird zur Teamarbeit.",
-      "summary": "Frühe Diskussionen über Mining-Pools erkundeten, wie sich Rechenarbeit und Belohnungen teilen lassen. Zusammenarbeit konnte die Auszahlungen für kleine Miner weniger unberechenbar machen. Sie brachte aber auch Pool-Betreiber als wichtige Koordinatoren ins Spiel und warf eine bleibende Frage auf: Wo liegt der Einfluss in einem vermeintlich dezentralen Netzwerk?",
-      "lead": "Frühe Diskussionen über Mining-Pools erkundeten, wie sich Rechenarbeit und Belohnungen teilen lassen. Zusammenarbeit konnte die Auszahlungen für kleine Miner weniger unberechenbar machen.",
+      "summary": "Wer allein minte, musste unter Umständen lange auf eine Belohnung warten. Frühe Diskussionen über Mining-Pools zeigten, wie gemeinsame Rechenarbeit und geteilte Belohnungen Auszahlungen berechenbarer machen könnten. Die Zusammenarbeit brachte aber auch Pool-Betreiber als wichtige Koordinatoren ins Spiel und warf eine bleibende Frage auf: Wo liegt der Einfluss in einem vermeintlich dezentralen Netzwerk?",
+      "lead": "Wer allein minte, musste unter Umständen lange auf eine Belohnung warten. Frühe Diskussionen über Mining-Pools zeigten, wie gemeinsame Rechenarbeit und geteilte Belohnungen Auszahlungen berechenbarer machen könnten.",
       "date": "27. November 2010",
       "keywords": "mining pool pools miningpool shares belohnungen auszahlungen betreiber teamarbeit zusammenarbeit dezentral miner",
       "sections": {
@@ -145,8 +145,8 @@
     },
     "an-open-network-meets-an-illegal-market": {
       "title": "Ein offenes Netzwerk trifft auf einen illegalen Markt.",
-      "summary": "Silk Road nahm 2011 den Betrieb auf und nutzte Bitcoin für Transaktionen. Der Fall machte rechtswidrige Nutzung zu einem unvermeidlichen Teil der öffentlichen Geschichte von Bitcoin. Er wirft zudem eine Frage auf, die über diesen Marktplatz hinausreicht: Was kann ein offenes Netzwerk verhindern, und was müssen Institutionen ermitteln?",
-      "lead": "Silk Road nahm 2011 den Betrieb auf und nutzte Bitcoin für Transaktionen. Der Fall machte rechtswidrige Nutzung zu einem unvermeidlichen Teil der öffentlichen Geschichte von Bitcoin.",
+      "summary": "Silk Road nahm 2011 den Betrieb auf und nutzte Bitcoin für Transaktionen. Damit wurde auch die rechtswidrige Nutzung Teil der öffentlichen Bitcoin-Geschichte. Der Fall wirft zudem eine Frage auf, die über diesen Marktplatz hinausreicht: Was kann ein offenes Netzwerk verhindern, und was müssen Institutionen ermitteln?",
+      "lead": "Silk Road nahm 2011 den Betrieb auf und nutzte Bitcoin für Transaktionen. Damit wurde auch die rechtswidrige Nutzung Teil der öffentlichen Bitcoin-Geschichte.",
       "date": "Etwa im Januar 2011",
       "keywords": "silk road ross ulbricht laptop fbi marktplatz illegaler markt anklage anklageschrift ermittlungen nachverfolgung seidenstraße",
       "sections": {
@@ -158,8 +158,8 @@
     },
     "dollar-parity": {
       "title": "Ein Dollar wird zur Schlagzeile.",
-      "summary": "Eine kurze Parität mit dem US-Dollar wird in der frühen technischen Gemeinschaft zur Nachricht. Die Diskussion hält Begeisterung, Skepsis und Streit darüber fest, ob ein nominaler Preis etwas über den Nutzen als Geld aussagt.",
-      "lead": "Eine kurze Parität mit dem US-Dollar wird in der frühen technischen Gemeinschaft zur Nachricht. Die Diskussion hält Begeisterung, Skepsis und Streit darüber fest, ob ein nominaler Preis etwas über den Nutzen als Geld aussagt.",
+      "summary": "Kurz wurde ein Bitcoin mit einem US-Dollar gehandelt. Zwischen Begeisterung und Skepsis diskutierte die Gemeinschaft, was ein solcher Preis überhaupt über seine Eignung als Geld aussagt.",
+      "lead": "Kurz wurde ein Bitcoin mit einem US-Dollar gehandelt. Zwischen Begeisterung und Skepsis diskutierte die Gemeinschaft, was ein solcher Preis überhaupt über seine Eignung als Geld aussagt.",
       "date": "Februar 2011",
       "keywords": "dollar us dollar parität ein dollar slashdot forum preis kurs meilenstein schlagzeile",
       "sections": {
@@ -169,8 +169,8 @@
     },
     "satoshi-stepback": {
       "title": "Der Schöpfer zieht sich zurück.",
-      "summary": "Auf die Frage nach einer Rückkehr in die Gemeinschaft schreibt Satoshi an Mike Hearn, andere Interessen nähmen inzwischen Satoshis Zeit in Anspruch, und das Projekt sei bei Gavin und allen anderen in guten Händen. Die Pflege geht ohne die regelmäßige öffentliche Beteiligung seines Schöpfers weiter.",
-      "lead": "Auf die Frage nach einer Rückkehr in die Gemeinschaft schreibt Satoshi an Mike Hearn, andere Interessen nähmen inzwischen Satoshis Zeit in Anspruch, und das Projekt sei bei Gavin und allen anderen in guten Händen. Die Pflege geht ohne die regelmäßige öffentliche Beteiligung seines Schöpfers weiter.",
+      "summary": "Als Mike Hearn nach einer Rückkehr fragte, antwortete Satoshi, dass andere Interessen die Zeit beanspruchten und das Projekt bei Gavin und den anderen in guten Händen sei. Die Wartung ging ohne die regelmäßige öffentliche Beteiligung des Urhebers weiter.",
+      "lead": "Als Mike Hearn nach einer Rückkehr fragte, antwortete Satoshi, dass andere Interessen die Zeit beanspruchten und das Projekt bei Gavin und den anderen in guten Händen sei. Die Wartung ging ohne die regelmäßige öffentliche Beteiligung des Urhebers weiter.",
       "date": "23. April 2011",
       "keywords": "satoshi rückzug mike hearn gavin email schöpfer gründer lugano denkmal skulptur valentina picozzi",
       "sections": {
@@ -181,8 +181,8 @@
     },
     "fpga": {
       "title": "Silizium neu konfigurieren.",
-      "summary": "Entwickler kündigen Mining-Software für programmierbare Chips an, sogenannte FPGAs. Diese Bausteine ließen sich für spezialisierte Berechnungen konfigurieren und lagen zwischen Grafikkarten und Chips, die dauerhaft für das Mining entworfen sind. Der öffentliche Thread zeigt eine Ingenieursgemeinschaft, die verschiedene Platinen anpasst.",
-      "lead": "Entwickler kündigen Mining-Software für programmierbare Chips an, sogenannte FPGAs. Diese Bausteine ließen sich für spezialisierte Berechnungen konfigurieren und lagen zwischen Grafikkarten und Chips, die dauerhaft für das Mining entworfen sind.",
+      "summary": "Entwickler kündigten Mining-Software für programmierbare Chips an, sogenannte FPGAs. Das war ein Zwischenschritt zwischen Grafikkarten und Chips, die ausschließlich fürs Mining gebaut werden. Der öffentliche Thread zeigt eine Ingenieursgemeinschaft, die verschiedene Platinen anpasst.",
+      "lead": "Entwickler kündigten Mining-Software für programmierbare Chips an, sogenannte FPGAs. Das war ein Zwischenschritt zwischen Grafikkarten und Chips, die ausschließlich fürs Mining gebaut werden.",
       "date": "20. Mai 2011",
       "keywords": "fpga fpgas programmierbare chips icarus platine platinen hardware mining silizium",
       "sections": {
@@ -192,8 +192,8 @@
     },
     "wikileaks": {
       "title": "Spenden finden einen anderen Weg.",
-      "summary": "Nachdem große Zahlungsunternehmen Spenden eingeschränkt haben, beginnt WikiLeaks, Bitcoin anzunehmen. Die Episode macht finanziellen Zugang, politischen Druck und die Zensur von Zahlungen zu konkreten Fragen für das junge Netzwerk.",
-      "lead": "Nachdem große Zahlungsunternehmen Spenden eingeschränkt haben, beginnt WikiLeaks, Bitcoin anzunehmen. Die Episode macht finanziellen Zugang, politischen Druck und die Zensur von Zahlungen zu konkreten Fragen für das junge Netzwerk.",
+      "summary": "Als große Zahlungsunternehmen Spenden einschränkten, begann WikiLeaks Bitcoin anzunehmen. Für das junge Netzwerk wurden Fragen nach Zugang zu Geld, politischem Druck und der Sperrung von Zahlungen konkret.",
+      "lead": "Als große Zahlungsunternehmen Spenden einschränkten, begann WikiLeaks Bitcoin anzunehmen. Für das junge Netzwerk wurden Fragen nach Zugang zu Geld, politischem Druck und der Sperrung von Zahlungen konkret.",
       "date": "14. Juni 2011",
       "keywords": "wikileaks julian assange spenden zahlungsunternehmen blockade zensur norwegen",
       "sections": {
@@ -203,8 +203,8 @@
     },
     "bip-process": {
       "title": "Ein Vorschlag wird öffentlich dokumentiert.",
-      "summary": "BIP 1 beschrieb ein Verfahren, um Verbesserungsvorschläge für Bitcoin (Bitcoin Improvement Proposals) zu dokumentieren. Sein aktueller Eintrag nennt den 19. September 2011 als Datum der Zuweisung.",
-      "lead": "BIP 1 beschrieb ein Verfahren, um Verbesserungsvorschläge für Bitcoin (Bitcoin Improvement Proposals) zu dokumentieren. Sein aktueller Eintrag nennt den 19. September 2011 als Datum der Zuweisung.",
+      "summary": "Wie lassen sich Änderungen vorschlagen und nachvollziehbar festhalten? BIP 1 beschrieb ein Verfahren zur Dokumentation solcher Verbesserungsvorschläge. Im heutigen Register steht der 19. September 2011 als Zuteilungsdatum.",
+      "lead": "Wie lassen sich Änderungen vorschlagen und nachvollziehbar festhalten? BIP 1 beschrieb ein Verfahren zur Dokumentation solcher Verbesserungsvorschläge. Im heutigen Register steht der 19. September 2011 als Zuteilungsdatum.",
       "date": "19. September 2011",
       "keywords": "bip bips verbesserungsvorschlag verbesserungsvorschläge bitcoin improvement proposal amir taaki verfahren vorschlag",
       "sections": {
@@ -214,30 +214,30 @@
     },
     "electrum": {
       "title": "Eine Wallet ohne die ganze Kette.",
-      "summary": "Thomas Voegtlin kündigt Electrum an, einen alternativen Bitcoin-Client. Schlanke Wallets erleichtern die Teilnahme und verändern zugleich, wie Nutzer Informationen über Transaktionen beziehen und prüfen.",
-      "lead": "Thomas Voegtlin kündigt Electrum an, einen alternativen Bitcoin-Client. Schlanke Wallets erleichtern die Teilnahme und verändern zugleich, wie Nutzer Informationen über Transaktionen beziehen und prüfen.",
+      "summary": "Thomas Voegtlin kündigte Electrum an, ein leichteres Bitcoin-Programm. Solche Wallets erleichterten die Teilnahme, veränderten aber, wie Menschen Zahlungsinformationen erhielten und prüften.",
+      "lead": "Thomas Voegtlin kündigte Electrum an, ein leichteres Bitcoin-Programm. Solche Wallets erleichterten die Teilnahme, veränderten aber, wie Menschen Zahlungsinformationen erhielten und prüften.",
       "date": "5. November 2011",
       "keywords": "electrum thomas voegtlin wallet wallets client schlanke wallet server software oberfläche",
       "sections": {
-        "howItWorks": "Die Schlüssel können auf dem Gerät des Nutzers bleiben, während entfernte Server die Informationen aus der Blockchain liefern. Mehr Bequemlichkeit geht mit Abstrichen bei Privatsphäre und Prüfung einher.",
+        "howItWorks": "Die Schlüssel zur Freigabe von Zahlungen können auf dem eigenen Gerät bleiben, während entfernte Server der Wallet Informationen zum gemeinsamen Register liefern. Das ist bequem, verändert aber, was die Server erfahren und was die Wallet selbst überprüfen kann.",
         "whatTheEvidenceDoesNotProve": "Der ursprüngliche Thread wurde 2012 und 2013 bearbeitet. Seine spätere Funktionsliste darf nicht als vollständige Spezifikation der Version vom November 2011 dargestellt werden."
       }
     },
     "bip32": {
       "title": "Ein Baum von Schlüsseln aus einem Seed.",
-      "summary": "BIP 32 beschreibt, wie eine Wallet aus einem einzigen Ausgangsgeheimnis, dem sogenannten Seed, eine ganze Familie von Schlüsseln ableiten kann. Statt von jedem neuen Schlüssel ein eigenes Backup anzulegen, kann eine kompatible Wallet die Familie aus diesem Ausgangspunkt neu erzeugen.",
-      "lead": "BIP 32 beschreibt, wie eine Wallet aus einem einzigen Ausgangsgeheimnis, dem sogenannten Seed, eine ganze Familie von Schlüsseln ableiten kann. Statt von jedem neuen Schlüssel ein eigenes Backup anzulegen, kann eine kompatible Wallet die Familie aus diesem Ausgangspunkt neu erzeugen.",
+      "summary": "Stell dir vor, du müsstest nicht für jeden neuen Schlüssel eine eigene Sicherung anlegen. BIP 32 beschrieb, wie eine kompatible Wallet eine ganze Schlüsselfamilie aus einem Startgeheimnis, dem Seed, wiederherstellen kann.",
+      "lead": "Stell dir vor, du müsstest nicht für jeden neuen Schlüssel eine eigene Sicherung anlegen. BIP 32 beschrieb, wie eine kompatible Wallet eine ganze Schlüsselfamilie aus einem Startgeheimnis, dem Seed, wiederherstellen kann.",
       "date": "11. Februar 2012",
       "keywords": "bip32 bip seed schlüssel ableitung ableitungspfad wallet trezor empfangsadressen sicherungskopie backup erweiterter öffentlicher schlüssel",
       "sections": {
-        "howItWorks": "Manche Informationen lassen sich weitergeben, um eingehende Zahlungen zu beobachten oder Empfangsadressen zu erzeugen, ohne die Berechtigung zum Ausgeben zu erteilen. Ihre Weitergabe kann dennoch Verbindungen zwischen Transaktionen offenlegen. Ein Backup, mit dem sich Bitcoin ausgeben lassen, und ein Werkzeug, das eine Wallet nur beobachtet, sind verschiedene Dinge.",
-        "whatTheEvidenceDoesNotProve": "Dieses Datum bezeichnet die Zuweisung des Vorschlags, nicht die allgemeine Übernahme durch Wallets. Ein bekannt gewordener Seed bleibt gefährlich, und ein erweiterter öffentlicher Schlüssel kann sensible Beziehungen zwischen Transaktionen preisgeben."
+        "howItWorks": "Stell dir vor, du kannst sehen, ob eine Zahlung eingegangen ist, ohne selbst über das Geld verfügen zu können. Wallets können bestimmte Informationen zur Beobachtung von Zahlungen oder zur Erzeugung von Empfangsadressen teilen. Daraus können sich trotzdem Verbindungen zwischen Zahlungen ergeben. Eine Sicherung, mit der man Geld ausgeben kann, ist etwas anderes als ein reiner Lesezugang.",
+        "whatTheEvidenceDoesNotProve": "Das Datum steht für die Zuteilung des Vorschlags, nicht für seine Verwendung in jeder Wallet. Gerät das geheime Wiederherstellungsmaterial (Seed) nach außen, sind die Mittel weiterhin gefährdet. Auch ein erweiterter öffentlicher Schlüssel, mit dem sich Aktivitäten beobachten lassen, kann sensible Zusammenhänge zwischen Transaktionen offenlegen."
       }
     },
     "p2sh": {
       "title": "Eine Adresse kann sich auf ein Skript festlegen.",
-      "summary": "Pay to Script Hash erleichtert Zahlungen an jemanden, dessen Wallet besondere Bedingungen für das Ausgeben hat. Der Absender kann eine kurze Adresse verwenden, statt mit sämtlichen Bedingungen umzugehen, etwa der Vorgabe, dass mehr als eine Person eine spätere Zahlung freigeben muss.",
-      "lead": "Pay to Script Hash erleichtert Zahlungen an jemanden, dessen Wallet besondere Bedingungen für das Ausgeben hat. Der Absender kann eine kurze Adresse verwenden, statt mit sämtlichen Bedingungen umzugehen, etwa der Vorgabe, dass mehr als eine Person eine spätere Zahlung freigeben muss.",
+      "summary": "Wenn mehrere Personen einer späteren Ausgabe zustimmen müssen, muss der Zahlende nicht alle Regeln kennen. Pay to Script Hash ermöglicht stattdessen eine kurze Adresse.",
+      "lead": "Wenn mehrere Personen einer späteren Ausgabe zustimmen müssen, muss der Zahlende nicht alle Regeln kennen. Pay to Script Hash ermöglicht stattdessen eine kurze Adresse.",
       "date": "1. April 2012",
       "keywords": "p2sh pay to script hash skript script adresse bedingungen ausgabebedingungen spezifikation",
       "sections": {
@@ -247,8 +247,8 @@
     },
     "bitcoin-foundation": {
       "title": "Eine Organisation kann die Regeln nicht besitzen.",
-      "summary": "Gavin Andresen kündigte am 27. September 2012 die Bitcoin Foundation an. Sie sollte das Open-Source-Projekt unterstützen und fördern.",
-      "lead": "Gavin Andresen kündigte am 27. September 2012 die Bitcoin Foundation an. Sie sollte das Open-Source-Projekt unterstützen und fördern.",
+      "summary": "Am 27. September 2012 kündigte Gavin Andresen die Bitcoin Foundation an. Die Organisation wollte das Open-Source-Projekt unterstützen und fördern.",
+      "lead": "Am 27. September 2012 kündigte Gavin Andresen die Bitcoin Foundation an. Die Organisation wollte das Open-Source-Projekt unterstützen und fördern.",
       "date": "27. September 2012",
       "keywords": "bitcoin foundation stiftung gavin andresen organisation open source",
       "sections": {
@@ -258,8 +258,8 @@
     },
     "another-way-to-pay-for-publishing": {
       "title": "Ein weiterer Weg, fürs Veröffentlichen zu bezahlen.",
-      "summary": "WordPress.com kündigte Bitcoin-Zahlungen für Upgrades an und verwies auf Hürden in herkömmlichen Zahlungsnetzwerken. Es war ein konkreter Versuch, den Zugang zu einem Onlinedienst zu erweitern. Die Ankündigung belegte, dass es diese Zahlungsmöglichkeit zu diesem Zeitpunkt gab, nicht aber, wie viele Menschen sie nutzten oder ob sie bestehen blieb.",
-      "lead": "WordPress.com kündigte Bitcoin-Zahlungen für Upgrades an und verwies auf Hürden in herkömmlichen Zahlungsnetzwerken. Es war ein konkreter Versuch, den Zugang zu einem Onlinedienst zu erweitern.",
+      "summary": "WordPress.com kündigte an, Upgrades mit Bitcoin bezahlen zu lassen, und verwies auf Hürden bei herkömmlichen Zahlungen. Damit sollten mehr Menschen den Onlinedienst nutzen können. Die Ankündigung belegte, dass es diese Zahlungsmöglichkeit zu diesem Zeitpunkt gab, nicht aber, wie viele Menschen sie nutzten oder ob sie bestehen blieb.",
+      "lead": "WordPress.com kündigte an, Upgrades mit Bitcoin bezahlen zu lassen, und verwies auf Hürden bei herkömmlichen Zahlungen. Damit sollten mehr Menschen den Onlinedienst nutzen können.",
       "date": "15. November 2012",
       "keywords": "wordpress wordpress com veröffentlichen zahlung zahlungen zahlungsmethode upgrades druckerpresse zahlungsterminal",
       "sections": {
@@ -269,8 +269,8 @@
     },
     "new-issuance-is-cut-in-half": {
       "title": "Die Neuemission wird halbiert.",
-      "summary": "Bei Block 210.000 sank die Subvention von 50 auf 25 Bitcoin pro Block. Das erste Halving zeigte eine planmäßige Änderung bei der Neuemission. Es kürzte keine bestehenden Guthaben und garantierte keinen Kursanstieg.",
-      "lead": "Bei Block 210.000 sank die Subvention von 50 auf 25 Bitcoin pro Block. Das erste Halving zeigte eine planmäßige Änderung bei der Neuemission.",
+      "summary": "Bei Block 210.000 kam die erste planmäßige Verringerung neuer Bitcoin: Die Blocksubvention, also die neuen Bitcoin, die mit jedem Block entstehen, sank von 50 auf 25 Bitcoin. Das kürzte keine bestehenden Guthaben und garantierte keinen Kursanstieg.",
+      "lead": "Bei Block 210.000 kam die erste planmäßige Verringerung neuer Bitcoin: Die Blocksubvention, also die neuen Bitcoin, die mit jedem Block entstehen, sank von 50 auf 25 Bitcoin. Das kürzte keine bestehenden Guthaben und garantierte keinen Kursanstieg.",
       "date": "28. November 2012",
       "keywords": "halving halbierung erstes halving subvention emission neuemission miner gebühren blockhöhe zeitplan",
       "sections": {
@@ -281,8 +281,8 @@
     },
     "specialised-machines-enter-the-story": {
       "title": "Spezialisierte Maschinen betreten die Bühne.",
-      "summary": "Der Gründer von Avalon beschrieb den Versand spezieller Mining-Hardware im Januar 2013. Maschinen, die für diese eine Aufgabe gebaut waren, veränderten die praktischen Bedingungen, um als Miner mitzuhalten. Die Geschichte des Minings ist auch eine Geschichte von Geräten, Kapital, Strom und Zugang.",
-      "lead": "Der Gründer von Avalon beschrieb den Versand spezieller Mining-Hardware im Januar 2013. Maschinen, die für diese eine Aufgabe gebaut waren, veränderten die praktischen Bedingungen, um als Miner mitzuhalten.",
+      "summary": "Der Avalon-Gründer berichtete über die Auslieferung eigener Mining-Geräte im Januar 2013. Maschinen, die nur für diese Aufgabe gebaut wurden, veränderten die Wettbewerbsbedingungen für Miner. Die Geschichte des Minings ist auch eine Geschichte von Geräten, Kapital, Strom und Zugang.",
+      "lead": "Der Avalon-Gründer berichtete über die Auslieferung eigener Mining-Geräte im Januar 2013. Maschinen, die nur für diese Aufgabe gebaut wurden, veränderten die Wettbewerbsbedingungen für Miner.",
       "date": "Januar 2013",
       "keywords": "asic asics avalon mining hardware chip chips spezialisierte maschinen miner strom kapital versand lieferung",
       "sections": {
@@ -294,8 +294,8 @@
     },
     "two-versions-disagree": {
       "title": "Zwei Versionen sind uneins.",
-      "summary": "Ein Kompatibilitätsproblem in der Software spaltete die Transaktionshistorie des Netzwerks vorübergehend. Entwickler, Mining-Pools und Dienste koordinierten eine Reaktion, darunter die Rückkehr der Miner zu einer älteren Version. Die Einigkeit wurde durch Code und durch menschliche Entscheidungen wiederhergestellt.",
-      "lead": "Ein Kompatibilitätsproblem in der Software spaltete die Transaktionshistorie des Netzwerks vorübergehend. Entwickler, Mining-Pools und Dienste koordinierten eine Reaktion, darunter die Rückkehr der Miner zu einer älteren Version.",
+      "summary": "Zwei Programmversionen gerieten in Widerspruch, und das Bitcoin-Register teilte sich vorübergehend. Entwickler, Mining-Pools und Dienste koordinierten eine Lösung, bei der Miner auch zu einer älteren Version zurückkehrten. Die Einigkeit wurde durch Code und durch menschliche Entscheidungen wiederhergestellt.",
+      "lead": "Zwei Programmversionen gerieten in Widerspruch, und das Bitcoin-Register teilte sich vorübergehend. Entwickler, Mining-Pools und Dienste koordinierten eine Lösung, bei der Miner auch zu einer älteren Version zurückkehrten.",
       "date": "11.–12. März 2013",
       "keywords": "fork abspaltung spaltung kette bip50 gavin andresen versionen kompatibilität rollback doppelausgabe mining pools",
       "sections": {
@@ -306,8 +306,8 @@
     },
     "rules-reach-the-gateways": {
       "title": "Regeln erreichen die Schnittstellen.",
-      "summary": "Leitlinien der US-Behörde FinCEN unterschieden zwischen Menschen, die virtuelle Währung nutzen, und Unternehmen, die sie tauschen oder übermitteln. Ein offenes Zahlungsnetzwerk befreite die Unternehmen, die es mit gewöhnlichem Geld verbinden, nicht von ihren Pflichten. Die Grenze zwischen einem Protokoll und einem Dienst wurde wichtig.",
-      "lead": "Leitlinien der US-Behörde FinCEN unterschieden zwischen Menschen, die virtuelle Währung nutzen, und Unternehmen, die sie tauschen oder übermitteln. Ein offenes Zahlungsnetzwerk befreite die Unternehmen, die es mit gewöhnlichem Geld verbinden, nicht von ihren Pflichten.",
+      "summary": "Die US-Behörde FinCEN unterschied Nutzer virtueller Währungen von Unternehmen, die sie wechseln oder übertragen. Ein offenes Netzwerk nimmt Firmen, die es mit gewöhnlichem Geld verbinden, nicht ihre Pflichten. Die Grenze zwischen einem Protokoll und einem Dienst wurde wichtig.",
+      "lead": "Die US-Behörde FinCEN unterschied Nutzer virtueller Währungen von Unternehmen, die sie wechseln oder übertragen. Ein offenes Netzwerk nimmt Firmen, die es mit gewöhnlichem Geld verbinden, nicht ihre Pflichten.",
       "date": "18. März 2013",
       "keywords": "fincen leitlinien virtuelle währung geldübermittler geldübermittlung usa us finanzministerium regulierung protokoll dienst",
       "sections": {
@@ -318,8 +318,8 @@
     },
     "bitcoin-savings-trust": {
       "title": "Ein Bitcoin-Guthaben kann einen alten Betrug verbergen.",
-      "summary": "Die US-Börsenaufsicht SEC reicht eine Zivilklage gegen Bitcoin Savings and Trust ein. Sie wirft dem Unternehmen vor, versprochene Renditen seien aus den Einlagen späterer Anleger bezahlt worden statt aus echten Handelsgewinnen.",
-      "lead": "Die US-Börsenaufsicht SEC reicht eine Zivilklage gegen Bitcoin Savings and Trust ein. Sie wirft dem Unternehmen vor, versprochene Renditen seien aus den Einlagen späterer Anleger bezahlt worden statt aus echten Handelsgewinnen.",
+      "summary": "Die SEC ging gegen Bitcoin Savings and Trust vor. Ihr Vorwurf: Die versprochenen Erträge stammten aus Einzahlungen späterer Anleger und nicht aus echten Handelsgewinnen.",
+      "lead": "Die SEC ging gegen Bitcoin Savings and Trust vor. Ihr Vorwurf: Die versprochenen Erträge stammten aus Einzahlungen späterer Anleger und nicht aus echten Handelsgewinnen.",
       "date": "23. Juli 2013",
       "keywords": "bitcoin savings and trust sec zivilklage klage betrug anlagebetrug vorwürfe renditen anleger einlagen",
       "sections": {
@@ -329,8 +329,8 @@
     },
     "coinjoin": {
       "title": "Privatsphäre wird zur Koordinationsaufgabe.",
-      "summary": "Ein öffentlicher Vorschlag beschreibt, wie mehrere Menschen ihre Zahlungen in einer Transaktion bündeln. Das erschwert es einem Beobachter von außen, anzunehmen, dass jeder Input derselben Person gehört. Es ändert die Art, wie eine Transaktion zusammengesetzt wird, ohne die gemeinsamen Validierungsregeln von Bitcoin zu ändern.",
-      "lead": "Ein öffentlicher Vorschlag beschreibt, wie mehrere Menschen ihre Zahlungen in einer Transaktion bündeln. Das erschwert es einem Beobachter von außen, anzunehmen, dass jeder Input derselben Person gehört.",
+      "summary": "Ein öffentlicher Vorschlag beschrieb, wie mehrere Menschen Zahlungen zu einer Transaktion bündeln könnten. Außenstehende könnten dann schwerer unterstellen, dass alle Eingaben derselben Person gehören. Das ändert die Art, wie eine Transaktion zusammengesetzt wird, ohne die gemeinsamen Validierungsregeln von Bitcoin zu ändern.",
+      "lead": "Ein öffentlicher Vorschlag beschrieb, wie mehrere Menschen Zahlungen zu einer Transaktion bündeln könnten. Außenstehende könnten dann schwerer unterstellen, dass alle Eingaben derselben Person gehören.",
       "date": "22. August 2013",
       "keywords": "coinjoin gregory maxwell privatsphäre privacy anonymität transaktion transaktionen vorschlag koordinator datenschutz",
       "sections": {
@@ -341,20 +341,20 @@
     },
     "bip39": {
       "title": "Ein Backup wird zur Wortliste.",
-      "summary": "Das Backup einer Wallet wird zu einer Liste von Wörtern. BIP 39 beschreibt, wie Software aus zufällig erzeugten Daten eine Wiederherstellungsphrase macht und damit die geheimen Schlüssel einer Wallet neu erstellt. Dadurch hängt ein Backup weniger davon ab, dass ein bestimmtes Gerät weiter funktioniert.",
-      "lead": "Das Backup einer Wallet wird zu einer Liste von Wörtern. BIP 39 beschreibt, wie Software aus zufällig erzeugten Daten eine Wiederherstellungsphrase macht und damit die geheimen Schlüssel einer Wallet neu erstellt.",
+      "summary": "Eine Sicherung muss nicht wie Computercode aussehen. BIP 39 beschrieb, wie zufällig erzeugte Informationen in eine Wiederherstellungsphrase umgewandelt werden, eine Wortliste, aus der sich die geheimen Wallet-Schlüssel wiederherstellen lassen. Dadurch hängt ein Backup weniger davon ab, dass ein bestimmtes Gerät weiter funktioniert.",
+      "lead": "Eine Sicherung muss nicht wie Computercode aussehen. BIP 39 beschrieb, wie zufällig erzeugte Informationen in eine Wiederherstellungsphrase umgewandelt werden, eine Wortliste, aus der sich die geheimen Wallet-Schlüssel wiederherstellen lassen.",
       "date": "10. September 2013",
       "keywords": "bip39 bip 39 backup backups wiederherstellungsphrase recovery seed wortliste wörter wallet wallets geheime schlüssel selbstverwahrung trezor",
       "sections": {
         "howItWorks": "Wer ein Gerät verliert, kann den Zugang mit den Wiederherstellungsdaten unter Umständen wiederherstellen. Gelangt jemand anderes an diese Daten, kann er die Guthaben unter Umständen ebenfalls ausgeben. Die lesbaren Wörter machen den Vorgang handhabbarer, machen das Geheimnis aber nicht weniger mächtig.",
-        "whatItMeantForPeople": "Eine Familie kann vor einem praktischen Problem stehen, wenn ein Gerät kaputtgeht oder sein Besitzer stirbt: Wo sind die Wiederherstellungsdaten, und wer versteht, was sie bewirken? Das Design macht ein Backup transportabel. Wer seine Schlüssel selbst verwahrt, für den werden der Schutz dieses Backups und der sorgfältige Umgang damit zentral. Eine vertraut wirkende Wortliste bringt eine ungewohnte Verantwortung mit sich.",
+        "whatItMeantForPeople": "Was passiert, wenn ein Handy kaputtgeht oder jemand in der Familie stirbt? Wo sind die Wiederherstellungsdaten, und weiß die Person, die sie findet, wozu sie dienen? Die Sicherung lässt sich dadurch übertragen, verlangt bei Selbstverwahrung aber einen sorgfältigen Umgang. Hinter einer Liste ganz gewöhnlicher Wörter steckt viel Verantwortung.",
         "whatTheEvidenceDoesNotProve": "Eine mnemonische Wortfolge bedeutet nicht, dass man ohne Gefahr selbst einen einprägsamen Satz erfinden kann. BIP 39 ist eine Konvention für Anwendungen, keine Konsensregel und kein Format, das jede Wallet nutzt."
       }
     },
     "a-marketplace-is-shut-down": {
       "title": "Ein Online-Marktplatz wird geschlossen.",
-      "summary": "US-Behörden schlossen Silk Road und nahmen den Betreiber fest. Der Fall zeigte, dass sich ein Geschäft durch die Nutzung von Bitcoin nicht Ermittlungen und Strafverfolgung entziehen konnte. Der spätere Schuldspruch gehört ins Jahr 2015 und wird nicht mit dem Datum der Schließung vermengt.",
-      "lead": "US-Behörden schlossen Silk Road und nahmen den Betreiber fest. Der Fall zeigte, dass sich ein Geschäft durch die Nutzung von Bitcoin nicht Ermittlungen und Strafverfolgung entziehen konnte.",
+      "summary": "US-Behörden schlossen Silk Road und nahmen den Betreiber fest. Die Verwendung von Bitcoin hatte das Geschäft nicht vor Ermittlungen oder Strafverfolgung geschützt. Der spätere Schuldspruch gehört ins Jahr 2015 und wird nicht mit dem Datum der Schließung vermengt.",
+      "lead": "US-Behörden schlossen Silk Road und nahmen den Betreiber fest. Die Verwendung von Bitcoin hatte das Geschäft nicht vor Ermittlungen oder Strafverfolgung geschützt.",
       "date": "Oktober 2013",
       "keywords": "silk road marktplatz schließung festnahme schuldspruch fbi seidenstraße",
       "sections": {
@@ -364,8 +364,8 @@
     },
     "china-2013": {
       "title": "Banken stoßen auf eine neue Grenze.",
-      "summary": "Chinesische Behörden schränken die Beteiligung von Finanzinstituten an Bitcoin ein, erlauben Privatpersonen aber den Handel auf eigenes Risiko. Die Ankündigung ist der Beginn einer längeren, wechselhaften Beziehung zwischen Bitcoin und der chinesischen Staatspolitik.",
-      "lead": "Chinesische Behörden schränken die Beteiligung von Finanzinstituten an Bitcoin ein, erlauben Privatpersonen aber den Handel auf eigenes Risiko. Die Ankündigung ist der Beginn einer längeren, wechselhaften Beziehung zwischen Bitcoin und der chinesischen Staatspolitik.",
+      "summary": "Chinas Behörden schränkten den Umgang von Finanzinstituten mit Bitcoin ein; Privatpersonen durften weiterhin auf eigenes Risiko handeln. Damit begann eine lange und wechselhafte Beziehung zur Staatspolitik.",
+      "lead": "Chinas Behörden schränkten den Umgang von Finanzinstituten mit Bitcoin ein; Privatpersonen durften weiterhin auf eigenes Risiko handeln. Damit begann eine lange und wechselhafte Beziehung zur Staatspolitik.",
       "date": "5. Dezember 2013",
       "keywords": "china chinesische volksbank peking banken finanzinstitute behörden beschränkung beschränkungen verbot privatpersonen handel kryptobörsen 2013",
       "sections": {
@@ -376,8 +376,8 @@
     },
     "hodl": {
       "title": "Ein Tippfehler wird zur gemeinsamen Sprache.",
-      "summary": "Ein turbulenter Markttag bringt einen weitschweifigen Forumsbeitrag hervor, dessen Schreibfehler zu einem dauerhaften Ausdruck der Community wird. HODL wandert von einem persönlichen Eingeständnis in Slogans, Witze und Identität.",
-      "lead": "Ein turbulenter Markttag bringt einen weitschweifigen Forumsbeitrag hervor, dessen Schreibfehler zu einem dauerhaften Ausdruck der Community wird. HODL wandert von einem persönlichen Eingeständnis in Slogans, Witze und Identität.",
+      "summary": "An einem turbulenten Handelstag vertippte sich jemand in einem Forumsbeitrag. Aus dem persönlichen Eingeständnis wurde HODL, ein Ausdruck, der sich in Witzen, Sprüchen und der Gemeinschaft verbreitete.",
+      "lead": "An einem turbulenten Handelstag vertippte sich jemand in einem Forumsbeitrag. Aus dem persönlichen Eingeständnis wurde HODL, ein Ausdruck, der sich in Witzen, Sprüchen und der Gemeinschaft verbreitete.",
       "date": "18. Dezember 2013",
       "keywords": "hodl tippfehler schreibfehler forum forumsbeitrag meme memes community kultur identität slogans witze tastatur",
       "sections": {
@@ -387,8 +387,8 @@
     },
     "merchant-adoption": {
       "title": "Bitcoin kommt an die Kasse.",
-      "summary": "Overstock kündigt an, dass Kunden mit Bitcoin bezahlen können; Coinbase wickelt die Zahlungen ab und tauscht sie in Dollar um. Später im selben Jahr beschreibt Microsoft eine begrenztere Möglichkeit, über BitPay Guthaben auf ein digitales Konto zu laden.",
-      "lead": "Overstock kündigt an, dass Kunden mit Bitcoin bezahlen können; Coinbase wickelt die Zahlungen ab und tauscht sie in Dollar um. Später im selben Jahr beschreibt Microsoft eine begrenztere Möglichkeit, über BitPay Guthaben auf ein digitales Konto zu laden.",
+      "summary": "Overstock kündigte Bitcoin-Zahlungen mit Abwicklung und Umtausch in Dollar durch Coinbase an. Später im selben Jahr beschrieb Microsoft eine eingeschränktere Möglichkeit, digitale Konten über BitPay aufzuladen.",
+      "lead": "Overstock kündigte Bitcoin-Zahlungen mit Abwicklung und Umtausch in Dollar durch Coinbase an. Später im selben Jahr beschrieb Microsoft eine eingeschränktere Möglichkeit, digitale Konten über BitPay aufzuladen.",
       "date": "9. Januar 2014",
       "keywords": "overstock microsoft coinbase bitpay händler einzelhandel kasse bezahlen zahlung zahlungen zahlungsdienstleister akzeptanz verbreitung dollar smartphone laden",
       "sections": {
@@ -400,8 +400,8 @@
     },
     "when-an-exchange-fails-users-wait": {
       "title": "Wenn eine Kryptobörse scheitert, warten die Nutzer.",
-      "summary": "Der Zusammenbruch von Mt. Gox wurde zu einer prägenden Verwahrkrise. Die Nutzer waren darauf angewiesen, dass ein Unternehmen ihre Vermögenswerte verwahrte und Auszahlungen ermöglichte. Es folgten Jahre der Ermittlungen und des Sanierungsverfahrens. Ein funktionierendes Bitcoin-Netzwerk konnte Vermögenswerte, die bei einer Börse fehlten, nicht automatisch zurückgeben.",
-      "lead": "Der Zusammenbruch von Mt. Gox wurde zu einer prägenden Verwahrkrise. Die Nutzer waren darauf angewiesen, dass ein Unternehmen ihre Vermögenswerte verwahrte und Auszahlungen ermöglichte.",
+      "summary": "Der Zusammenbruch von Mt. Gox zeigte, was passieren kann, wenn Menschen ihre Bitcoin einer Kryptobörse anvertrauen, einer Firma, bei der man Bitcoin kaufen, verkaufen und aufbewahren lassen kann, und darauf zählen, sie wieder abheben zu können. Er wurde zu einer prägenden Verwahrungskrise. Es folgten Jahre der Ermittlungen und des Sanierungsverfahrens. Ein funktionierendes Bitcoin-Netzwerk konnte Vermögenswerte, die bei einer Börse fehlten, nicht automatisch zurückgeben.",
+      "lead": "Der Zusammenbruch von Mt. Gox zeigte, was passieren kann, wenn Menschen ihre Bitcoin einer Kryptobörse anvertrauen, einer Firma, bei der man Bitcoin kaufen, verkaufen und aufbewahren lassen kann, und darauf zählen, sie wieder abheben zu können. Er wurde zu einer prägenden Verwahrungskrise.",
       "date": "28. Februar 2014",
       "keywords": "mt gox börse verwahrung zusammenbruch auszahlungen sanierungsverfahren rückzahlungen",
       "sections": {
@@ -412,8 +412,8 @@
     },
     "spending-can-create-paperwork": {
       "title": "Bezahlen kann Papierkram nach sich ziehen.",
-      "summary": "Steuerliche Leitlinien in den USA behandelten konvertierbare virtuelle Währung bei den Bundessteuern als Vermögensgegenstand. Wer damit bezahlte, musste deshalb unter Umständen Aufzeichnungen führen und steuerliche Folgen beachten. Wie sich digitales Geld im Alltag anfühlt, hängt von örtlichen Institutionen ebenso ab wie von Software.",
-      "lead": "Steuerliche Leitlinien in den USA behandelten konvertierbare virtuelle Währung bei den Bundessteuern als Vermögensgegenstand. Wer damit bezahlte, musste deshalb unter Umständen Aufzeichnungen führen und steuerliche Folgen beachten.",
+      "summary": "Die US-Steuerhinweise behandelten konvertierbare virtuelle Währungen für Bundessteuerzwecke als Vermögensgegenstände. Selbst eine Zahlung damit konnte Aufzeichnungen und steuerliche Folgen mit sich bringen. Wie sich digitales Geld im Alltag anfühlt, hängt von örtlichen Institutionen ebenso ab wie von Software.",
+      "lead": "Die US-Steuerhinweise behandelten konvertierbare virtuelle Währungen für Bundessteuerzwecke als Vermögensgegenstände. Selbst eine Zahlung damit konnte Aufzeichnungen und steuerliche Folgen mit sich bringen.",
       "date": "25. März 2014",
       "keywords": "usa steuern steuerrecht irs steuerbehörde internal revenue service washington virtuelle währung vermögensgegenstand eigentum aufzeichnungen papierkram zahlungen",
       "sections": {
@@ -424,8 +424,8 @@
     },
     "ghash": {
       "title": "Kann ein offenes Netzwerk Macht bündeln?",
-      "summary": "Beobachter berichteten damals, GHash.IO sei kurzzeitig für mehr als die Hälfte der beobachteten Blockproduktion verantwortlich gewesen. Die Episode machte aus Sorgen über die Konzentration beim Mining eine öffentliche Kontroverse.",
-      "lead": "Beobachter berichteten damals, GHash.IO sei kurzzeitig für mehr als die Hälfte der beobachteten Blockproduktion verantwortlich gewesen. Die Episode machte aus Sorgen über die Konzentration beim Mining eine öffentliche Kontroverse.",
+      "summary": "Zeitgenössische Beobachter berichteten, dass GHash.IO kurz mehr als die Hälfte der beobachteten Blöcke erzeugte. Die Konzentration von Mining-Leistung wurde öffentlich diskutiert.",
+      "lead": "Zeitgenössische Beobachter berichteten, dass GHash.IO kurz mehr als die Hälfte der beobachteten Blöcke erzeugte. Die Konzentration von Mining-Leistung wurde öffentlich diskutiert.",
       "date": "Juni 2014",
       "keywords": "ghash ghash io ghashio mining pool pools miner konzentration macht hashrate mehrheit blöcke blockproduktion zensur avalon",
       "sections": {
@@ -436,8 +436,8 @@
     },
     "keys-get-a-separate-device": {
       "title": "Schlüssel bekommen ein eigenes Gerät.",
-      "summary": "Trezor brachte seine Hardware-Wallet Model One auf den Markt. Spezielle Signiergeräte boten eine weitere Möglichkeit, private Schlüssel zu schützen. Sie veränderten die Werkzeuge für die Selbstverwahrung, ließen die Nutzer aber für Backups, Wiederherstellungsdaten und die sorgfältige Freigabe von Transaktionen verantwortlich.",
-      "lead": "Trezor brachte seine Hardware-Wallet Model One auf den Markt. Spezielle Signiergeräte boten eine weitere Möglichkeit, private Schlüssel zu schützen.",
+      "summary": "Trezor brachte die Hardware-Wallet Model One heraus. Ein eigens dafür gebautes Signiergerät bot eine weitere Möglichkeit, private Schlüssel zu schützen. Solche Geräte veränderten die Werkzeuge für die Selbstverwahrung, ließen die Nutzer aber für Backups, Wiederherstellungsdaten und die sorgfältige Freigabe von Transaktionen verantwortlich.",
+      "lead": "Trezor brachte die Hardware-Wallet Model One heraus. Ein eigens dafür gebautes Signiergerät bot eine weitere Möglichkeit, private Schlüssel zu schützen.",
       "date": "29. Juli 2014",
       "keywords": "trezor model one hardware wallet hardware wallets signiergerät signiergeräte private schlüssel selbstverwahrung backup wiederherstellung",
       "sections": {
@@ -448,19 +448,19 @@
     },
     "lightning-proposal": {
       "title": "Nicht jede Zahlung muss einzeln abgewickelt werden.",
-      "summary": "Joseph Poon und Thaddeus Dryja stellen ein Netzwerk aus Zahlungskanälen vor. Die Teilnehmer würden durchsetzbare Zusagen austauschen und die Kette von Bitcoin nutzen, um Kanäle zu eröffnen oder Streitfälle zu klären.",
-      "lead": "Joseph Poon und Thaddeus Dryja stellen ein Netzwerk aus Zahlungskanälen vor. Die Teilnehmer würden durchsetzbare Zusagen austauschen und die Kette von Bitcoin nutzen, um Kanäle zu eröffnen oder Streitfälle zu klären.",
+      "summary": "Joseph Poon und Thaddeus Dryja schlugen Zahlungskanäle vor: durchsetzbare Vereinbarungen, für deren Eröffnung oder Streitfälle das Bitcoin-Register genutzt würde, statt jede Zahlung einzeln einzutragen.",
+      "lead": "Joseph Poon und Thaddeus Dryja schlugen Zahlungskanäle vor: durchsetzbare Vereinbarungen, für deren Eröffnung oder Streitfälle das Bitcoin-Register genutzt würde, statt jede Zahlung einzeln einzutragen.",
       "date": "23. Februar 2015",
       "keywords": "lightning lightning netzwerk lightning network zahlungskanäle kanäle joseph poon thaddeus dryja vorschlag folien bolt card terminal",
       "sections": {
-        "howItWorks": "Der Vorschlag nimmt routinemäßige Aktualisierungen aus der einzelnen Abwicklung im Bitcoin-Netzwerk heraus, behält unter seinen Annahmen aber einen Ausstiegsweg bei, der dort abgewickelt wird.",
+        "howItWorks": "Stell dir vor, kleine Einkäufe werden auf einem Zettel gesammelt, statt jeden einzeln abzurechnen. Der Vorschlag verlagert laufende Zahlungsaktualisierungen außerhalb der Bitcoin-Blockchain. Unter den vorgesehenen Annahmen bleibt eine Abrechnung auf der Blockchain möglich.",
         "whatTheEvidenceDoesNotProve": "Es handelt sich um Präsentationsfolien vom Februar 2015, nicht um einen Beleg für ein weltweit eingesetztes Netzwerk. Das heute verfügbare, bekannte Papier ist eine spätere Überarbeitung; Liquidität, Überwachung und Routing bleiben echte Einschränkungen."
       }
     },
     "a-licence-for-the-businesses-around-it": {
       "title": "Die Regeln erreichen die Unternehmen.",
-      "summary": "In New York traten die Regeln der BitLicense in Kraft. Kryptoverwahrer und Kryptobörsen sahen sich einem eigens zugeschnittenen Regulierungsrahmen gegenüber. Die gesellschaftliche Frage ist nicht nur, ob Regulierung die Nutzer schützt, sondern auch, wie ihre Kosten beeinflussen, welche Dienste überhaupt angeboten werden können.",
-      "lead": "In New York traten die Regeln der BitLicense in Kraft. Kryptoverwahrer und Kryptobörsen sahen sich einem eigens zugeschnittenen Regulierungsrahmen gegenüber.",
+      "summary": "New York setzte seine BitLicense-Regeln in Kraft. Unternehmen, die virtuelle Währungen verwahrten oder wechselten, unterlagen einem besonderen Regulierungsrahmen. Die gesellschaftliche Frage ist nicht nur, ob Regulierung die Nutzer schützt, sondern auch, wie ihre Kosten beeinflussen, welche Dienste überhaupt angeboten werden können.",
+      "lead": "New York setzte seine BitLicense-Regeln in Kraft. Unternehmen, die virtuelle Währungen verwahrten oder wechselten, unterlagen einem besonderen Regulierungsrahmen.",
       "date": "24. Juni 2015",
       "keywords": "bitlicense new york lizenz lizenzen regulierung regulierungsrahmen kryptoverwahrer kryptobörsen unternehmen dienstleister aufsicht kosten genehmigung",
       "sections": {
@@ -471,8 +471,8 @@
     },
     "bip66-fork": {
       "title": "Ein Signal ist keine Validierung.",
-      "summary": "Nach der Einführung strengerer Regeln für Signaturen bauen einige Miner auf Blöcken auf, die sie nicht vollständig validiert haben. Eine Warnmeldung weist darauf hin, dass scheinbare Bestätigungen für betroffene Software irreführend sein können.",
-      "lead": "Nach der Einführung strengerer Regeln für Signaturen bauen einige Miner auf Blöcken auf, die sie nicht vollständig validiert haben. Eine Warnmeldung weist darauf hin, dass scheinbare Bestätigungen für betroffene Software irreführend sein können.",
+      "summary": "Nach Einführung strengerer Signaturregeln bauten manche Miner auf Blöcken auf, die sie nicht vollständig geprüft hatten. Eine Warnung wies darauf hin, dass scheinbare Bestätigungen bei betroffenen Programmen irreführen konnten.",
+      "lead": "Nach Einführung strengerer Signaturregeln bauten manche Miner auf Blöcken auf, die sie nicht vollständig geprüft hatten. Eine Warnung wies darauf hin, dass scheinbare Bestätigungen bei betroffenen Programmen irreführen konnten.",
       "date": "4. Juli 2015",
       "keywords": "bip66 bip 66 fork signaturen openssl validierung miner mining warnung warnmeldung bestätigungen light wallets",
       "sections": {
@@ -483,8 +483,8 @@
     },
     "cftc-commodity": {
       "title": "Ein neuer Vermögenswert trifft auf ein bestehendes Gesetz.",
-      "summary": "In einem Verfahren gegen eine nicht registrierte Optionsplattform stellt die US-Derivateaufsicht CFTC fest, dass Bitcoin und andere virtuelle Währungen unter die Definition eines Rohstoffs (Commodity) im Commodity Exchange Act fallen.",
-      "lead": "In einem Verfahren gegen eine nicht registrierte Optionsplattform stellt die US-Derivateaufsicht CFTC fest, dass Bitcoin und andere virtuelle Währungen unter die Definition eines Rohstoffs (Commodity) im Commodity Exchange Act fallen.",
+      "summary": "In einem Verfahren gegen eine nicht registrierte Optionsplattform stellte die US-Derivateaufsicht CFTC fest, dass Bitcoin und andere virtuelle Währungen unter die gesetzliche Rohstoffdefinition fallen.",
+      "lead": "In einem Verfahren gegen eine nicht registrierte Optionsplattform stellte die US-Derivateaufsicht CFTC fest, dass Bitcoin und andere virtuelle Währungen unter die gesetzliche Rohstoffdefinition fallen.",
       "date": "17. September 2015",
       "keywords": "cftc derivateaufsicht commodity rohstoff rohstoffe commodity exchange act optionen derivate plattform virtuelle währungen regulierung chicago board of trade rohstoffmärkte",
       "sections": {
@@ -494,8 +494,8 @@
     },
     "europe-draws-a-tax-distinction": {
       "title": "Europa zieht eine steuerliche Trennlinie.",
-      "summary": "Der Gerichtshof der Europäischen Union (EuGH) entschied, dass der Umtausch herkömmlicher Währungen in Bitcoin nach der einschlägigen Vorschrift für Finanzdienstleistungen von der Mehrwertsteuer befreit war. Es war ein Urteil über eine bestimmte Dienstleistung und eine bestimmte Steuer. Es machte nicht jede Bitcoin-Transaktion steuerfrei.",
-      "lead": "Der Gerichtshof der Europäischen Union (EuGH) entschied, dass der Umtausch herkömmlicher Währungen in Bitcoin nach der einschlägigen Vorschrift für Finanzdienstleistungen von der Mehrwertsteuer befreit war. Es war ein Urteil über eine bestimmte Dienstleistung und eine bestimmte Steuer.",
+      "summary": "Der Europäische Gerichtshof entschied, dass der Umtausch herkömmlicher Währungen in Bitcoin nach einer Finanzdienstleistungsvorschrift von der Mehrwertsteuer befreit war. Die Entscheidung betraf diesen Dienst und diese Steuer. Sie machte nicht jede Bitcoin-Transaktion steuerfrei.",
+      "lead": "Der Europäische Gerichtshof entschied, dass der Umtausch herkömmlicher Währungen in Bitcoin nach einer Finanzdienstleistungsvorschrift von der Mehrwertsteuer befreit war. Die Entscheidung betraf diesen Dienst und diese Steuer.",
       "date": "22. Oktober 2015",
       "keywords": "eugh gerichtshof der europäischen union eu europa mehrwertsteuer umsatzsteuer steuerbefreiung steuerfrei steuern umtausch währungen finanzdienstleistungen urteil",
       "sections": {
@@ -505,20 +505,20 @@
     },
     "cltv": {
       "title": "Ein Skript kann Geduld verlangen.",
-      "summary": "Bitcoin Core 0.11.2 unterstützt CHECKLOCKTIMEVERIFY. Damit können Skripte ein Mindestdatum oder eine Mindestblockhöhe erzwingen, bevor ein Ausgabepfad nutzbar wird.",
-      "lead": "Bitcoin Core 0.11.2 unterstützt CHECKLOCKTIMEVERIFY. Damit können Skripte ein Mindestdatum oder eine Mindestblockhöhe erzwingen, bevor ein Ausgabepfad nutzbar wird.",
+      "summary": "Kann eine Ausgabebedingung sagen: \"Nicht vor diesem Zeitpunkt\"? Bitcoin Core 0.11.2 unterstützte CHECKLOCKTIMEVERIFY, womit ein Skript ein Mindestdatum oder eine Mindestblockhöhe verlangen kann.",
+      "lead": "Kann eine Ausgabebedingung sagen: \"Nicht vor diesem Zeitpunkt\"? Bitcoin Core 0.11.2 unterstützte CHECKLOCKTIMEVERIFY, womit ein Skript ein Mindestdatum oder eine Mindestblockhöhe verlangen kann.",
       "date": "13. November 2015",
       "keywords": "cltv checklocktimeverify bitcoin core timelock timelocks zeitsperre skript skripte blockhöhe rückerstattung zahlungskanäle tresor",
       "sections": {
-        "howItWorks": "Absolute Zeitsperren (Timelocks) stärken Konstruktionen für Rückerstattungen und Verträge, auf die sich später Systeme mit Zahlungskanälen stützen.",
+        "howItWorks": "Stell dir eine Vereinbarung vor, nach der Geld nicht vor einem bestimmten Zeitpunkt oder einer bestimmten Blockhöhe ausgegeben werden kann. Eine solche absolute Zeitsperre unterstützt Rückerstattungs- und Vertragskonstruktionen, die später für Zahlungskanäle nützlich wurden.",
         "whatTheEvidenceDoesNotProve": "Diese Geschichte datiert die Veröffentlichung der Software, nicht den Vorschlag und nicht die spätere Schwelle, ab der das Netzwerk die Regel durchsetzte. Ein Timelock plant keine automatische Zahlung und garantiert nicht, dass Guthaben bewegt werden.",
         "aboutThisDate": "Der 13. November bezeichnet die Veröffentlichung von Bitcoin Core 0.11.2 mit Unterstützung für CLTV, nicht die gesonderte Aktivierung der Konsensregel."
       }
     },
     "hongkong": {
       "title": "Eine Vereinbarung ist keine Protokolländerung.",
-      "summary": "Vertreter der Branche und einige Mitglieder der Entwicklergemeinschaft veröffentlichen einen Fahrplan, der SegWit mit der Arbeit an einer Hard Fork für größere Blöcke verbindet. Die Erklärung macht breite Unterstützung zur Bedingung. Sie hält den Weg fest, den eine Koalition durch den Streit um die Skalierung vorschlug.",
-      "lead": "Vertreter der Branche und einige Mitglieder der Entwicklergemeinschaft veröffentlichen einen Fahrplan, der SegWit mit der Arbeit an einer Hard Fork für größere Blöcke verbindet. Die Erklärung macht breite Unterstützung zur Bedingung.",
+      "summary": "Branchenvertreter und einige Entwickler veröffentlichten einen Fahrplan: SegWit, verbunden mit Arbeit an einem Hard Fork für größere Blöcke. Die Erklärung setzte breite Unterstützung voraus. Sie hält den Weg fest, den eine Koalition durch den Streit um die Skalierung vorschlug.",
+      "lead": "Branchenvertreter und einige Entwickler veröffentlichten einen Fahrplan: SegWit, verbunden mit Arbeit an einem Hard Fork für größere Blöcke. Die Erklärung setzte breite Unterstützung voraus.",
       "date": "21. Februar 2016 · Datum des Treffens",
       "keywords": "hongkong hong kong vereinbarung abkommen segwit hard fork soft fork größere blöcke blockgröße skalierung fahrplan roadmap entwickler branche",
       "sections": {
@@ -528,8 +528,8 @@
     },
     "optin-rbf": {
       "title": "Eine unbestätigte Zahlung kann erneut konkurrieren.",
-      "summary": "Core 0.12 führt eine Opt-in-Richtlinie zum Ersetzen unbestätigter Transaktionen ein. Ein Absender kann signalisieren, dass eine Alternative mit höherer Gebühr die frühere Transaktion in den teilnehmenden Mempools ersetzen darf.",
-      "lead": "Core 0.12 führt eine Opt-in-Richtlinie zum Ersetzen unbestätigter Transaktionen ein. Ein Absender kann signalisieren, dass eine Alternative mit höherer Gebühr die frühere Transaktion in den teilnehmenden Mempools ersetzen darf.",
+      "summary": "Bitcoin Core 0.12 führte eine freiwillige Ersetzungsregel für unbestätigte Transaktionen ein. Absender konnten signalisieren, dass in den Wartelisten teilnehmender Software eine Variante mit höherer Gebühr nachrücken darf.",
+      "lead": "Bitcoin Core 0.12 führte eine freiwillige Ersetzungsregel für unbestätigte Transaktionen ein. Absender konnten signalisieren, dass in den Wartelisten teilnehmender Software eine Variante mit höherer Gebühr nachrücken darf.",
       "date": "23. Februar 2016",
       "keywords": "rbf replace by fee opt in ersetzung ersetzen gebühren gebühr mempool unbestätigte transaktionen bitcoin core bip 125 bitpay relay richtlinie",
       "sections": {
@@ -539,12 +539,12 @@
     },
     "csv": {
       "title": "Ein Coin kann seine eigene Wartezeit mitbringen.",
-      "summary": "Mit der Einführung von Regeln für relative Zeitsperren können Bitcoin-Skripte verlangen, dass ein Output erst ein gewisses Alter erreicht, bevor ein Ausgabepfad verfügbar ist.",
-      "lead": "Mit der Einführung von Regeln für relative Zeitsperren können Bitcoin-Skripte verlangen, dass ein Output erst ein gewisses Alter erreicht, bevor ein Ausgabepfad verfügbar ist.",
+      "summary": "Neue relative Zeitsperren ermöglichten es, per Bitcoin-Skript zu verlangen, dass eine Ausgabe erst ein bestimmtes Alter erreicht, bevor sie auf einem bestimmten Weg ausgegeben werden kann.",
+      "lead": "Neue relative Zeitsperren ermöglichten es, per Bitcoin-Skript zu verlangen, dass eine Ausgabe erst ein bestimmtes Alter erreicht, bevor sie auf einem bestimmten Weg ausgegeben werden kann.",
       "date": "4. Juli 2016 · UTC",
       "keywords": "csv relative zeitsperre zeitsperren timelock bip 68 bip 112 bip 113 zahlungskanäle lightning aktivierung wartezeit block sanduhr",
       "sections": {
-        "howItWorks": "BIP 68, 112 und 113 liefern Bausteine für die Sicherheit von Kanälen und für zeitabhängige Verträge. Ein relatives Alter ist etwas anderes als eine absolute Frist im Kalender.",
+        "howItWorks": "Es ist ein Unterschied, ob man bis Freitag wartet oder drei Tage ab einem bestimmten Ereignis. BIP 68, 112 und 113 liefern Bausteine für sichere Zahlungskanäle und zeitabhängige Vereinbarungen. Eine relative Wartezeit unterscheidet sich von einer festen Frist.",
         "aCloserHistoricalDetail": "Diese Änderungen helfen, Wartezeiten durchsetzbar zu machen. Eine relative Sperre misst das Alter ab einem früheren Output; andere Sperren beziehen sich auf eine Blockhöhe oder eine Zeitschwelle. Entwürfe für Zahlungskanäle können diese Verzögerungen nutzen, um den Teilnehmern Zeit für eine Reaktion zu geben. Sie machen nicht jede Zahlung zur Sofortzahlung und ersparen nicht die Überwachung eines Kanals.",
         "whatTheEvidenceDoesNotProve": "Die Aktivierung ist von den früheren Daten der Vorschläge und von der Unterstützung in der Software zu trennen. Diese Werkzeuge ergeben für sich genommen noch keine vollständige Lightning-Implementierung.",
         "aboutThisDate": "Block 419.328 trägt den Zeitstempel 4. Juli 2016, 23:16:01 UTC. Derselbe Augenblick fiel in Berlin auf den 5. Juli. Diese Zeitleiste verwendet für diese Aktivierung UTC."
@@ -552,8 +552,8 @@
     },
     "the-second-halving": {
       "title": "Das zweite Halving.",
-      "summary": "Bei Block 420.000 sank die Blocksubvention von 25 auf 12,5 Bitcoin. Der Zeitplan lief weiter, während das Netzwerk größer wurde. Dies ist ein nützlicher Anhaltspunkt, um zu erklären, wie Miner neu geschaffene Bitcoin und Transaktionsgebühren erhalten.",
-      "lead": "Bei Block 420.000 sank die Blocksubvention von 25 auf 12,5 Bitcoin. Der Zeitplan lief weiter, während das Netzwerk größer wurde.",
+      "summary": "Bei Block 420.000 folgte die nächste planmäßige Kürzung: Die neu erzeugten Bitcoin pro Block sanken von 25 auf 12,5, während das Netzwerk wuchs. Dies ist ein nützlicher Anhaltspunkt, um zu erklären, wie Miner neu geschaffene Bitcoin und Transaktionsgebühren erhalten.",
+      "lead": "Bei Block 420.000 folgte die nächste planmäßige Kürzung: Die neu erzeugten Bitcoin pro Block sanken von 25 auf 12,5, während das Netzwerk wuchs. Dies ist ein nützlicher Anhaltspunkt, um zu erklären, wie Miner neu geschaffene Bitcoin und Transaktionsgebühren erhalten.",
       "date": "9. Juli 2016",
       "keywords": "zweites halving halbierung blocksubvention block 420000 emission neuemission neue bitcoin mining miner transaktionsgebühren gebühren presse",
       "sections": {
@@ -564,8 +564,8 @@
     },
     "a-large-theft-exposes-custody-risk": {
       "title": "Ein großer Diebstahl legt das Verwahrrisiko offen.",
-      "summary": "Ein Angreifer stahl rund 120.000 Bitcoin von Bitfinex. Der Vorfall betraf die Systeme einer Kryptobörse und die Kontrolle über Guthaben. Daraus wurde ein langwieriger Fall um Sicherheit, Rückverfolgung und Rückgewinnung; Jahre später wurde eine große Beschlagnahme gemeldet.",
-      "lead": "Ein Angreifer stahl rund 120.000 Bitcoin von Bitfinex. Der Vorfall betraf die Systeme einer Kryptobörse und die Kontrolle über Guthaben.",
+      "summary": "Ein Angreifer stahl rund 120.000 Bitcoin von Bitfinex. Der Vorfall betraf die Systeme der Börse und die Kontrolle über Guthaben, also etwas anderes als Bitcoin selbst. Daraus wurde ein langwieriger Fall um Sicherheit, Rückverfolgung und Rückgewinnung; Jahre später wurde eine große Beschlagnahme gemeldet.",
+      "lead": "Ein Angreifer stahl rund 120.000 Bitcoin von Bitfinex. Der Vorfall betraf die Systeme der Börse und die Kontrolle über Guthaben, also etwas anderes als Bitcoin selbst.",
       "date": "2. August 2016",
       "keywords": "bitfinex diebstahl hack angreifer kryptobörse börse verwahrung verwahrrisiko beschlagnahme rückverfolgung rückgewinnung schlüssel auszahlungen kunden tresor",
       "sections": {
@@ -576,8 +576,8 @@
     },
     "japan-regime": {
       "title": "Anerkennung geht mit Registrierung einher.",
-      "summary": "Japan unterstellt Börsendienste für virtuelle Währungen einem System aus Registrierungspflicht und Aufsicht. Die Änderung folgt auf den Zusammenbruch von Mt. Gox und unterwirft die Handelsunternehmen Vorgaben zum Verbraucherschutz und zur Geldwäschebekämpfung.",
-      "lead": "Japan unterstellt Börsendienste für virtuelle Währungen einem System aus Registrierungspflicht und Aufsicht. Die Änderung folgt auf den Zusammenbruch von Mt. Gox und unterwirft die Handelsunternehmen Vorgaben zum Verbraucherschutz und zur Geldwäschebekämpfung.",
+      "summary": "Nach dem Zusammenbruch von Mt. Gox führte Japan Registrierung und Aufsicht für Börsen virtueller Währungen ein, mit Vorgaben zugunsten der Verbraucher und Kontrollen gegen Geldwäsche.",
+      "lead": "Nach dem Zusammenbruch von Mt. Gox führte Japan Registrierung und Aufsicht für Börsen virtueller Währungen ein, mit Vorgaben zugunsten der Verbraucher und Kontrollen gegen Geldwäsche.",
       "date": "1. April 2017",
       "keywords": "japan fsa finanzaufsicht registrierung aufsicht kryptobörsen börsen virtuelle währungen zahlungsmittel mt gox geldwäsche geldwäschebekämpfung",
       "sections": {
@@ -587,8 +587,8 @@
     },
     "one-history-two-paths": {
       "title": "Eine Geschichte, zwei Wege.",
-      "summary": "Bitcoin Cash entstand durch eine Hard Fork mit anderen Regeln. Eine gemeinsame Vergangenheit zwang nicht alle Beteiligten, dieselbe Zukunft zu wählen. Die Spaltung hilft zu erklären, warum Software, Nutzer, Miner und Märkte allesamt zählen, wenn in einem Netzwerk Uneinigkeit herrscht.",
-      "lead": "Bitcoin Cash entstand durch eine Hard Fork mit anderen Regeln. Eine gemeinsame Vergangenheit zwang nicht alle Beteiligten, dieselbe Zukunft zu wählen.",
+      "summary": "Durch einen Hard Fork entstand Bitcoin Cash mit anderen Regeln. Die Beteiligten teilten dieselbe Vergangenheit, mussten sich aber nicht auf dieselbe Zukunft einigen. Die Spaltung hilft zu erklären, warum Software, Nutzer, Miner und Märkte allesamt zählen, wenn in einem Netzwerk Uneinigkeit herrscht.",
+      "lead": "Durch einen Hard Fork entstand Bitcoin Cash mit anderen Regeln. Die Beteiligten teilten dieselbe Vergangenheit, mussten sich aber nicht auf dieselbe Zukunft einigen.",
       "date": "1. August 2017",
       "keywords": "bitcoin cash hard fork spaltung abspaltung bitcoin abc irs steuerbehörde btc block ticker buch",
       "sections": {
@@ -600,8 +600,8 @@
     },
     "an-upgrade-creates-more-room": {
       "title": "Ein Upgrade schafft mehr Platz.",
-      "summary": "SegWit änderte, wie Transaktionsdaten angerechnet werden, und ging das Problem der Veränderbarkeit von Transaktionen (Malleability) an. Es unterstützte die spätere Entwicklung von Zahlungsschichten. Ein Upgrade konnte die Effizienz verbessern, ohne jede Grenze bei Transaktionskapazität oder Kosten aufzuheben.",
-      "lead": "SegWit änderte, wie Transaktionsdaten angerechnet werden, und ging das Problem der Veränderbarkeit von Transaktionen (Malleability) an. Es unterstützte die spätere Entwicklung von Zahlungsschichten.",
+      "summary": "Das SegWit-Upgrade änderte, wie Transaktionsdaten angerechnet werden, und ging das Problem veränderbarer Transaktionskennungen an. Es half dabei, spätere Zahlungsebenen zu entwickeln. Ein Upgrade konnte die Effizienz verbessern, ohne jede Grenze bei Transaktionskapazität oder Kosten aufzuheben.",
+      "lead": "Das SegWit-Upgrade änderte, wie Transaktionsdaten angerechnet werden, und ging das Problem veränderbarer Transaktionskennungen an. Es half dabei, spätere Zahlungsebenen zu entwickeln.",
       "date": "24. August 2017",
       "keywords": "segwit malleability veränderbarkeit blockgewicht kapazität upgrade gebühren zahlungskanäle zahlungsschicht archivbox",
       "sections": {
@@ -612,8 +612,8 @@
     },
     "btcpay": {
       "title": "Ein Händler kann den Zahlungsdienst selbst betreiben.",
-      "summary": "Nicolas Dorier startet BTCPay Server als Open-Source-Alternative für Händler, die bei der Annahme von Bitcoin mehr Kontrolle wollen. Das Projekt wächst inmitten des Streits über Zahlungsvermittler und des Skalierungsstreits von 2017.",
-      "lead": "Nicolas Dorier startet BTCPay Server als Open-Source-Alternative für Händler, die bei der Annahme von Bitcoin mehr Kontrolle wollen. Das Projekt wächst inmitten des Streits über Zahlungsvermittler und des Skalierungsstreits von 2017.",
+      "summary": "Nicolas Dorier gründete BTCPay Server als Open-Source-Angebot für Händler, die mehr Kontrolle über die Annahme von Bitcoin wollten. Das Projekt wuchs während der Debatten von 2017 um Vermittler und Skalierung.",
+      "lead": "Nicolas Dorier gründete BTCPay Server als Open-Source-Angebot für Händler, die mehr Kontrolle über die Annahme von Bitcoin wollten. Das Projekt wuchs während der Debatten von 2017 um Vermittler und Skalierung.",
       "date": "August 2017",
       "keywords": "btcpay btcpay server nicolas dorier open source händler zahlungsdienstleister zahlungsvermittler selbst gehostet kasse rechnungen",
       "sections": {
@@ -624,8 +624,8 @@
     },
     "2x": {
       "title": "Der zweite Schritt wird ausgesetzt.",
-      "summary": "Führende Organisatoren von SegWit2x kündigen an, das geplante Upgrade auf größere Blöcke auszusetzen, weil nach ihren Worten kein ausreichender Konsens zustande gekommen ist. Die Entscheidung trennt die abgeschlossene SegWit-Änderung von einer vorgeschlagenen Hard Fork, die nicht nach dem Plan der Organisatoren verlief.",
-      "lead": "Führende Organisatoren von SegWit2x kündigen an, das geplante Upgrade auf größere Blöcke auszusetzen, weil nach ihren Worten kein ausreichender Konsens zustande gekommen ist. Die Entscheidung trennt die abgeschlossene SegWit-Änderung von einer vorgeschlagenen Hard Fork, die nicht nach dem Plan der Organisatoren verlief.",
+      "summary": "Die Organisatoren von SegWit2x setzten die geplante Vergrößerung der Blöcke aus: Es fehle an ausreichendem Konsens. SegWit war bereits erfolgt; der nächste geplante Hard Fork kam nicht wie vorgesehen zustande.",
+      "lead": "Die Organisatoren von SegWit2x setzten die geplante Vergrößerung der Blöcke aus: Es fehle an ausreichendem Konsens. SegWit war bereits erfolgt; der nächste geplante Hard Fork kam nicht wie vorgesehen zustande.",
       "date": "8. November 2017",
       "keywords": "segwit2x segwit 2x hard fork größere blöcke blockgröße aussetzung ausgesetzt konsens organisatoren email brücke",
       "sections": {
@@ -635,8 +635,8 @@
     },
     "bitcoin-enters-a-derivatives-market": {
       "title": "Der Bitcoin-Kurs wird auf einem weiteren Weg handelbar.",
-      "summary": "Die CME führte Bitcoin-Futures für den Handelstag 18. Dezember ein, eine Woche nachdem die Cboe Futures Exchange den Handel mit ihrem eigenen Kontrakt aufgenommen hatte. Finanzinstitute erhielten regulierte Wege, auf den Bitcoin-Kurs bezogene Positionen zu handeln. Ein Futures-Kontrakt war ein anderes Produkt, als Bitcoin zu halten oder damit zu bezahlen.",
-      "lead": "Die CME führte Bitcoin-Futures für den Handelstag 18. Dezember ein, eine Woche nachdem die Cboe Futures Exchange den Handel mit ihrem eigenen Kontrakt aufgenommen hatte. Finanzinstitute erhielten regulierte Wege, auf den Bitcoin-Kurs bezogene Positionen zu handeln.",
+      "summary": "Die CME führte Bitcoin-Futures zum Handelstag 18. Dezember ein, eine Woche nachdem Cboe Futures Exchange ihren eigenen Kontrakt gestartet hatte. Institutionen konnten damit über regulierte Verträge am Preis teilhaben. Ein Futures-Kontrakt war ein anderes Produkt, als Bitcoin zu halten oder damit zu bezahlen.",
+      "lead": "Die CME führte Bitcoin-Futures zum Handelstag 18. Dezember ein, eine Woche nachdem Cboe Futures Exchange ihren eigenen Kontrakt gestartet hatte. Institutionen konnten damit über regulierte Verträge am Preis teilhaben.",
       "date": "18. Dezember 2017",
       "keywords": "cme chicago mercantile exchange cboe futures bitcoin futures terminkontrakt kontrakt derivate kursentwicklung finanzinstitute",
       "sections": {
@@ -647,8 +647,8 @@
     },
     "who-gets-to-change-the-rules": {
       "title": "Wer darf die Regeln ändern?",
-      "summary": "Der Skalierungsstreit legte unterschiedliche Prioritäten offen: Transaktionskapazität, Kosten der Überprüfung und Kontrolle über Upgrades. Die Aktivierung von SegWit und konkurrierende Vorschläge machten die Governance sichtbar. Bitcoin hatte keine einzelne Führungsperson, die den Streit für alle hätte entscheiden können.",
-      "lead": "Der Skalierungsstreit legte unterschiedliche Prioritäten offen: Transaktionskapazität, Kosten der Überprüfung und Kontrolle über Upgrades. Die Aktivierung von SegWit und konkurrierende Vorschläge machten die Governance sichtbar.",
+      "summary": "Wie viel soll Bitcoin verarbeiten können, und wer entscheidet darüber? Der Skalierungsstreit machte unterschiedliche Prioritäten sichtbar: Kapazität, Prüfkosten und Kontrolle über Upgrades, darunter die SegWit-Aktivierung. Bitcoin hatte keine einzelne Führungsperson, die den Streit für alle hätte entscheiden können.",
+      "lead": "Wie viel soll Bitcoin verarbeiten können, und wer entscheidet darüber? Der Skalierungsstreit machte unterschiedliche Prioritäten sichtbar: Kapazität, Prüfkosten und Kontrolle über Upgrades, darunter die SegWit-Aktivierung. Bitcoin hatte keine einzelne Führungsperson, die den Streit für alle hätte entscheiden können.",
       "date": "2017 · Rückblick auf die Governance",
       "keywords": "governance regeln skalierung skalierungsstreit segwit segwit2x bip 148 bitcoin cash streit debatte blockgröße miner nutzer 2017",
       "sections": {
@@ -660,8 +660,8 @@
     },
     "bech32": {
       "title": "Ein Protokoll-Upgrade erreicht die Wallet.",
-      "summary": "Bitcoin Core 0.16.0 unterstützt SegWit vollständig in der Wallet und in der Benutzeroberfläche, einschließlich nativer Bech32-Adressen. Die Aktivierung von Konsensregeln und ihre Übernahme in alltägliche Software sind getrennte Momente; diese Version macht den Unterschied sichtbar.",
-      "lead": "Bitcoin Core 0.16.0 unterstützt SegWit vollständig in der Wallet und in der Benutzeroberfläche, einschließlich nativer Bech32-Adressen. Die Aktivierung von Konsensregeln und ihre Übernahme in alltägliche Software sind getrennte Momente; diese Version macht den Unterschied sichtbar.",
+      "summary": "Eine neue Netzwerkregel erscheint nicht automatisch in jeder Wallet. Bitcoin Core 0.16.0 brachte vollständige SegWit-Unterstützung für Wallet und Bedienoberfläche, einschließlich nativer Bech32-Adressen.",
+      "lead": "Eine neue Netzwerkregel erscheint nicht automatisch in jeder Wallet. Bitcoin Core 0.16.0 brachte vollständige SegWit-Unterstützung für Wallet und Bedienoberfläche, einschließlich nativer Bech32-Adressen.",
       "date": "26. Februar 2018",
       "keywords": "bech32 adresse adressen adressformat segwit nativ bitcoin core wallet bip 173 fehlererkennung hardware wallet",
       "sections": {
@@ -672,8 +672,8 @@
     },
     "payments-try-another-layer": {
       "title": "Zahlungen versuchen es auf einer anderen Ebene.",
-      "summary": "Lightning Labs veröffentlichte die erste Mainnet-Beta von lnd. Zahlungskanäle boten eine Möglichkeit, wiederholt zu zahlen, ohne jede Zahlung direkt auf der Basisebene zu verbuchen. Liquidität, Routing und das Design von Wallets brachten eigene praktische Herausforderungen mit sich.",
-      "lead": "Lightning Labs veröffentlichte die erste Mainnet-Beta von lnd. Zahlungskanäle boten eine Möglichkeit, wiederholt zu zahlen, ohne jede Zahlung direkt auf der Basisebene zu verbuchen.",
+      "summary": "Lightning Labs veröffentlichte die erste Mainnet-Beta von lnd. Zahlungskanäle sollten wiederholte Zahlungen ermöglichen, ohne jede einzeln direkt im Hauptregister einzutragen. Liquidität, Routing und das Design von Wallets brachten eigene praktische Herausforderungen mit sich.",
+      "lead": "Lightning Labs veröffentlichte die erste Mainnet-Beta von lnd. Zahlungskanäle sollten wiederholte Zahlungen ermöglichen, ohne jede einzeln direkt im Hauptregister einzutragen.",
       "date": "15. März 2018",
       "keywords": "lightning lightning labs lnd mainnet beta zahlungskanäle kanäle ebene routing liquidität wallets café smartphone",
       "sections": {
@@ -684,8 +684,8 @@
     },
     "a-serious-bug-is-disclosed": {
       "title": "Ein schwerer Fehler wird offengelegt.",
-      "summary": "Entwickler von Bitcoin Core behoben eine Schwachstelle, die betroffene Software zum Absturz bringen und möglicherweise die Bitcoin-Menge aufblähen konnte, und legten sie offen. Nach ihren Angaben war damals keine Ausnutzung bekannt. Die Sicherheit hing von Überprüfung, koordinierter Offenlegung und davon ab, dass Nutzer ihre Software aktualisierten.",
-      "lead": "Entwickler von Bitcoin Core behoben eine Schwachstelle, die betroffene Software zum Absturz bringen und möglicherweise die Bitcoin-Menge aufblähen konnte, und legten sie offen. Nach ihren Angaben war damals keine Ausnutzung bekannt.",
+      "summary": "Bitcoin-Core-Entwickler behoben und veröffentlichten einen ernsten Fehler. Betroffene Programme konnten abstürzen, und möglicherweise hätten zu viele Einheiten entstehen können; damals war ihnen keine Ausnutzung bekannt. Die Sicherheit hing von Überprüfung, koordinierter Offenlegung und davon ab, dass Nutzer ihre Software aktualisierten.",
+      "lead": "Bitcoin-Core-Entwickler behoben und veröffentlichten einen ernsten Fehler. Betroffene Programme konnten abstürzen, und möglicherweise hätten zu viele Einheiten entstehen können; damals war ihnen keine Ausnutzung bekannt.",
       "date": "20. September 2018",
       "keywords": "bitcoin core schwachstelle sicherheitslücke fehler bug offenlegung patch korrektur doppelte inputs angebot emission sicherheit update platine",
       "sections": {
@@ -697,8 +697,8 @@
     },
     "psbt": {
       "title": "Eine Transaktion kann reisen, bevor sie signiert ist.",
-      "summary": "Bitcoin Core 0.17 unterstützt ein gemeinsames Verfahren, um eine unfertige Transaktion zwischen Wallets und Signiergeräten weiterzugeben. Das Format namens PSBT bündelt die Zahlungsdetails und ergänzende Informationen, damit verschiedene Werkzeuge zusammenarbeiten können.",
-      "lead": "Bitcoin Core 0.17 unterstützt ein gemeinsames Verfahren, um eine unfertige Transaktion zwischen Wallets und Signiergeräten weiterzugeben. Das Format namens PSBT bündelt die Zahlungsdetails und ergänzende Informationen, damit verschiedene Werkzeuge zusammenarbeiten können.",
+      "summary": "Stell dir vor, du bereitest mit einem Gerät eine Zahlung vor und lässt sie mit einem anderen signieren. Bitcoin Core 0.17 unterstützte PSBT, ein gemeinsames Format zum Weitergeben unfertiger Transaktionen und ihrer Zusatzinformationen.",
+      "lead": "Stell dir vor, du bereitest mit einem Gerät eine Zahlung vor und lässt sie mit einem anderen signieren. Bitcoin Core 0.17 unterstützte PSBT, ein gemeinsames Format zum Weitergeben unfertiger Transaktionen und ihrer Zusatzinformationen.",
       "date": "3. Oktober 2018",
       "keywords": "psbt bitcoin core transaktion transaktionen signieren signatur signiergeräte wallets format standard freigabe coldcard",
       "sections": {
@@ -709,8 +709,8 @@
     },
     "lightning-torch": {
       "title": "Eine kleine Zahlung wird zum Staffellauf.",
-      "summary": "Hodlonaut startet ein soziales Experiment, bei dem die Teilnehmer eine Lightning-Zahlung weiterreichen und jeweils etwas hinzufügen, bevor sie sie an jemanden übergeben, dem sie vertrauen. Der Staffellauf macht ein junges Zahlungssystem über Menschen sichtbar statt über Behauptungen zum Durchsatz.",
-      "lead": "Hodlonaut startet ein soziales Experiment, bei dem die Teilnehmer eine Lightning-Zahlung weiterreichen und jeweils etwas hinzufügen, bevor sie sie an jemanden übergeben, dem sie vertrauen. Der Staffellauf macht ein junges Zahlungssystem über Menschen sichtbar statt über Behauptungen zum Durchsatz.",
+      "summary": "Hodlonaut startete einen Staffelversuch: Menschen reichten eine kleine Lightning-Zahlung an jemanden weiter, dem sie vertrauten, und legten jeweils etwas dazu. Das junge Zahlungssystem wurde durch Menschen sichtbar, nicht durch Leistungsversprechen.",
+      "lead": "Hodlonaut startete einen Staffelversuch: Menschen reichten eine kleine Lightning-Zahlung an jemanden weiter, dem sie vertrauten, und legten jeweils etwas dazu. Das junge Zahlungssystem wurde durch Menschen sichtbar, nicht durch Leistungsversprechen.",
       "date": "19. Januar 2019",
       "keywords": "lightning torch fackel hodlonaut staffellauf staffelstab zahlung zahlungen satoshis experiment vertrauen",
       "sections": {
@@ -721,8 +721,8 @@
     },
     "identity-checks-cross-borders": {
       "title": "Identitätsprüfungen überschreiten Grenzen.",
-      "summary": "Die FATF präzisierte internationale Standards für virtuelle Vermögenswerte und deren Dienstleister. Die Entwicklung gehört in eine Geschichte über Geld, das Grenzen überschreitet: Netzwerkzugang, regulierte Intermediäre und Pflichten zum Informationsaustausch folgen nicht denselben Grenzen.",
-      "lead": "Die FATF präzisierte internationale Standards für virtuelle Vermögenswerte und deren Dienstleister. Die Entwicklung gehört in eine Geschichte über Geld, das Grenzen überschreitet: Netzwerkzugang, regulierte Intermediäre und Pflichten zum Informationsaustausch folgen nicht denselben Grenzen.",
+      "summary": "Die FATF präzisierte internationale Standards für virtuelle Vermögenswerte und Dienstleister. Das Netzwerk überquert Grenzen, doch regulierte Vermittler und Informationspflichten folgen anderen Regeln.",
+      "lead": "Die FATF präzisierte internationale Standards für virtuelle Vermögenswerte und Dienstleister. Das Netzwerk überquert Grenzen, doch regulierte Vermittler und Informationspflichten folgen anderen Regeln.",
       "date": "21. Juni 2019",
       "keywords": "fatf identitätsprüfung identitätsprüfungen travel rule standards virtuelle vermögenswerte dienstleister geldwäsche grenzen kryptobörse reisepass zoll",
       "sections": {
@@ -733,19 +733,19 @@
     },
     "miniscript": {
       "title": "Eine Ausgaberegel lässt sich leichter prüfen.",
-      "summary": "Entwickler laden zur Prüfung von Miniscript ein, einer strukturierten Methode, Bitcoin-Skripte darzustellen und zu analysieren. Wallets können so Signaturen, Zeitsperren und alternative Ausgabepfade systematisch auswerten, statt jede Konstruktion als eigenen Sonderfall zu behandeln.",
-      "lead": "Entwickler laden zur Prüfung von Miniscript ein, einer strukturierten Methode, Bitcoin-Skripte darzustellen und zu analysieren. Wallets können so Signaturen, Zeitsperren und alternative Ausgabepfade systematisch auswerten, statt jede Konstruktion als eigenen Sonderfall zu behandeln.",
+      "summary": "Miniscript bot eine strukturierte Art, Bitcoin-Ausgaberegeln darzustellen und zu untersuchen. Wallets konnten Signaturen, Wartezeiten und alternative Ausgabepfade nachvollziehen, ohne jeden Entwurf als Sonderfall zu behandeln.",
+      "lead": "Miniscript bot eine strukturierte Art, Bitcoin-Ausgaberegeln darzustellen und zu untersuchen. Wallets konnten Signaturen, Wartezeiten und alternative Ausgabepfade nachvollziehen, ohne jeden Entwurf als Sonderfall zu behandeln.",
       "date": "28. August 2019",
       "keywords": "miniscript skript skripte signaturen timelocks zeitsperren ausgabepfade ausgaberegel regeln psbt wallet wallets liana wiederherstellung",
       "sections": {
-        "howItWorks": "Maschinelle Analyse hilft abzuschätzen, was zur Erfüllung einer Regel nötig ist, und Regeln zu kombinieren, auch in Arbeitsabläufen mit PSBT.",
+        "howItWorks": "Eine Ausgaberegel kann mehrere Bedingungen enthalten. Software kann bei der Prüfung helfen, was zu ihrer Erfüllung nötig wäre und wie sie kombiniert werden können, auch beim Austausch teilweise signierter Bitcoin-Transaktionen (PSBT).",
         "whatTheEvidenceDoesNotProve": "Das Datum bezeichnet die öffentliche Kommentierungsphase, nicht die erste Präsentation und keine Aktivierung von Konsensregeln. Bessere Werkzeuge machen eine unsichere Regel nicht automatisch sicher."
       }
     },
     "pandemic-market-shock": {
       "title": "Ein offenes Netzwerk trifft auf einen weltweiten Schock.",
-      "summary": "Die Bitcoin-Märkte brachen während der Finanzturbulenzen im März 2020 stark ein. Der Handel lief weiter, doch gehebelte Positionen und Zwangsliquidationen setzten Nutzer Risiken aus, die über das Protokoll hinausgingen.",
-      "lead": "Die Bitcoin-Märkte brachen während der Finanzturbulenzen im März 2020 stark ein. Der Handel lief weiter, doch gehebelte Positionen und Zwangsliquidationen setzten Nutzer Risiken aus, die über das Protokoll hinausgingen.",
+      "summary": "Die Finanzmarktturbulenzen im März 2020 ließen Bitcoin-Märkte stark fallen. Der Handel lief weiter, doch gehebelte Positionen und erzwungene Verkäufe zeigten Risiken jenseits des Protokolls.",
+      "lead": "Die Finanzmarktturbulenzen im März 2020 ließen Bitcoin-Märkte stark fallen. Der Handel lief weiter, doch gehebelte Positionen und erzwungene Verkäufe zeigten Risiken jenseits des Protokolls.",
       "date": "12.–13. März 2020",
       "keywords": "pandemie corona covid marktschock kurssturz hebel liquidationen zwangsliquidationen aktien märkte cftc times square",
       "sections": {
@@ -756,8 +756,8 @@
     },
     "the-third-halving": {
       "title": "Das dritte Halving.",
-      "summary": "Bei Block 630.000 sank die Subvention auf 6,25 Bitcoin. Die Änderung betraf die Neuemission und die Einnahmen der Miner aus der Subvention. Sie belegte nicht, dass Bitcoin einen Haushalt vor Inflation oder Marktturbulenzen schützen würde.",
-      "lead": "Bei Block 630.000 sank die Subvention auf 6,25 Bitcoin. Die Änderung betraf die Neuemission und die Einnahmen der Miner aus der Subvention.",
+      "summary": "Bei Block 630.000 sank die Blocksubvention planmäßig auf 6,25 Bitcoin. Das betraf sowohl die Neuemission als auch die Einnahmen der Miner aus der Subvention. Die Kürzung belegte nicht, dass Bitcoin einen Haushalt vor Inflation oder Marktturbulenzen schützen würde.",
+      "lead": "Bei Block 630.000 sank die Blocksubvention planmäßig auf 6,25 Bitcoin. Das betraf sowohl die Neuemission als auch die Einnahmen der Miner aus der Subvention.",
       "date": "11. Mai 2020",
       "keywords": "drittes halving halbierung subvention blocksubvention block emission neuemission miner angebot inflation",
       "sections": {
@@ -768,8 +768,8 @@
     },
     "bitcoin-joins-a-corporate-treasury": {
       "title": "Bitcoin wird Teil der Finanzreserven eines Unternehmens.",
-      "summary": "MicroStrategy machte Bitcoin zum wichtigsten Wert seiner Finanzreserven und meldete umfangreiche Käufe im dritten Quartal. Die Aktionäre waren damit einer Unternehmensentscheidung über das Halten von Bitcoin ausgesetzt. Das ist etwas anderes, als wenn ein Unternehmen Bitcoin vor allem für Zahlungen seiner Kunden nutzt.",
-      "lead": "MicroStrategy machte Bitcoin zum wichtigsten Wert seiner Finanzreserven und meldete umfangreiche Käufe im dritten Quartal. Die Aktionäre waren damit einer Unternehmensentscheidung über das Halten von Bitcoin ausgesetzt.",
+      "summary": "MicroStrategy machte Bitcoin zum wichtigsten Reservevermögen seiner Unternehmenskasse und meldete umfangreiche Käufe im dritten Quartal. Für Aktionäre gehörte diese Unternehmensentscheidung nun zu ihrem Risiko. Das ist etwas anderes, als wenn ein Unternehmen Bitcoin vor allem für Zahlungen seiner Kunden nutzt.",
+      "lead": "MicroStrategy machte Bitcoin zum wichtigsten Reservevermögen seiner Unternehmenskasse und meldete umfangreiche Käufe im dritten Quartal. Für Aktionäre gehörte diese Unternehmensentscheidung nun zu ihrem Risiko.",
       "date": "11. August 2020",
       "keywords": "microstrategy michael saylor unternehmen finanzreserven reserven treasury bilanz aktionäre kauf käufe",
       "sections": {
@@ -781,8 +781,8 @@
     },
     "paypal": {
       "title": "Ein vertrautes Konto erhält ein Bitcoin-Guthaben.",
-      "summary": "PayPal kündigt an, dass sich über sein Kontosystem ausgewählte Kryptowährungen, darunter Bitcoin, kaufen, halten und verkaufen lassen. Damit erweitert sich der Vertrieb über eine vertraute Oberfläche für Verbraucher und über regulierte Partner.",
-      "lead": "PayPal kündigt an, dass sich über sein Kontosystem ausgewählte Kryptowährungen, darunter Bitcoin, kaufen, halten und verkaufen lassen. Damit erweitert sich der Vertrieb über eine vertraute Oberfläche für Verbraucher und über regulierte Partner.",
+      "summary": "PayPal kündigte an, über das eigene Konto ausgewählte Kryptowährungen einschließlich Bitcoin kaufen, halten und verkaufen zu können. Ein bekannter Verbraucherdienst und regulierte Partner erweiterten den Zugang.",
+      "lead": "PayPal kündigte an, über das eigene Konto ausgewählte Kryptowährungen einschließlich Bitcoin kaufen, halten und verkaufen zu können. Ein bekannter Verbraucherdienst und regulierte Partner erweiterten den Zugang.",
       "date": "21. Oktober 2020",
       "keywords": "paypal konto kryptowährungen kaufen halten verkaufen verwahrkonto private schlüssel händler zahlungen san jose usa",
       "sections": {
@@ -792,8 +792,8 @@
     },
     "a-public-record-leaves-a-trail": {
       "title": "Ein öffentliches Register hinterlässt eine Spur.",
-      "summary": "US-Behörden gaben eine Beschlagnahme im Zusammenhang mit Geldern bekannt, die Silk Road zugeordnet wurden. Transaktionsdaten können Ermittlungen unterstützen, wenn sie mit anderen Beweismitteln kombiniert werden. Eine Adresse ist nicht der Name einer Person, doch die Nutzung von Adressen garantiert keine Anonymität.",
-      "lead": "US-Behörden gaben eine Beschlagnahme im Zusammenhang mit Geldern bekannt, die Silk Road zugeordnet wurden. Transaktionsdaten können Ermittlungen unterstützen, wenn sie mit anderen Beweismitteln kombiniert werden.",
+      "summary": "US-Behörden meldeten die Beschlagnahme von Geldern mit Bezug zu Silk Road. Das Bitcoin-Transaktionsregister konnte Ermittlungen unterstützen, wenn es mit weiteren Belegen verknüpft wurde. Eine Adresse ist nicht der Name einer Person, doch die Nutzung von Adressen garantiert keine Anonymität.",
+      "lead": "US-Behörden meldeten die Beschlagnahme von Geldern mit Bezug zu Silk Road. Das Bitcoin-Transaktionsregister konnte Ermittlungen unterstützen, wenn es mit weiteren Belegen verknüpft wurde.",
       "date": "5. November 2020",
       "keywords": "silk road beschlagnahme adresse adressen transaktionen spur rückverfolgung ermittlungen ermittler anonymität us behörden lupe seidenstraße",
       "sections": {
@@ -803,8 +803,8 @@
     },
     "funding-when-banking-access-is-blocked": {
       "title": "Finanzierung, wenn der Zugang zu Banken versperrt ist.",
-      "summary": "Die Human Rights Foundation berichtete über Spendensammlungen in Bitcoin durch zivilgesellschaftliche Gruppen in mehreren Ländern mit finanziellen Beschränkungen. Diese Fälle deuten auf eine Rolle dort hin, wo gewöhnliche Zahlungswege schwer zu nutzen sind. Sie belegen nicht, dass Bitcoin für alle sicher, zugänglich oder wirksam ist.",
-      "lead": "Die Human Rights Foundation berichtete über Spendensammlungen in Bitcoin durch zivilgesellschaftliche Gruppen in mehreren Ländern mit finanziellen Beschränkungen. Diese Fälle deuten auf eine Rolle dort hin, wo gewöhnliche Zahlungswege schwer zu nutzen sind.",
+      "summary": "Die Human Rights Foundation berichtete von Bitcoin-Spendensammlungen durch zivilgesellschaftliche Gruppen in mehreren Ländern mit finanziellen Einschränkungen. Solche Fälle zeigen eine mögliche Rolle, wenn gewöhnliche Zahlungswege schwer zugänglich sind. Sie belegen nicht, dass Bitcoin für alle sicher, zugänglich oder wirksam ist.",
+      "lead": "Die Human Rights Foundation berichtete von Bitcoin-Spendensammlungen durch zivilgesellschaftliche Gruppen in mehreren Ländern mit finanziellen Einschränkungen. Solche Fälle zeigen eine mögliche Rolle, wenn gewöhnliche Zahlungswege schwer zugänglich sind.",
       "date": "2020 · Fälle aus Berichten",
       "keywords": "human rights foundation hrf zivilgesellschaft spenden spendensammlung finanzierung banken belarus nigeria russland hongkong end sars lagos protest privatsphäre",
       "sections": {
@@ -815,8 +815,8 @@
     },
     "purpose-etf": {
       "title": "Die Geschichte der Spot-Fonds ist nicht nur eine amerikanische.",
-      "summary": "Die Toronto Stock Exchange nimmt den Purpose Bitcoin ETF in den Handel auf, einen Fonds, der Bitcoin hält; Depotkunden können damit über ihr Depot ein Engagement in Bitcoin eingehen. Das geschieht vor den Genehmigungen von Spot-Produkten in den USA im Jahr 2024.",
-      "lead": "Die Toronto Stock Exchange nimmt den Purpose Bitcoin ETF in den Handel auf, einen Fonds, der Bitcoin hält; Depotkunden können damit über ihr Depot ein Engagement in Bitcoin eingehen. Das geschieht vor den Genehmigungen von Spot-Produkten in den USA im Jahr 2024.",
+      "summary": "Die Börse Toronto nahm den Purpose Bitcoin ETF auf: einen Fonds mit Bitcoin-Bestand, zugänglich über ein Wertpapierdepot. Das geschah vor den US-Zulassungen für Spot-Produkte 2024.",
+      "lead": "Die Börse Toronto nahm den Purpose Bitcoin ETF auf: einen Fonds mit Bitcoin-Bestand, zugänglich über ein Wertpapierdepot. Das geschah vor den US-Zulassungen für Spot-Produkte 2024.",
       "date": "18. Februar 2021",
       "keywords": "purpose bitcoin etf kanada toronto stock exchange börse fonds spot depot verwahrung kryptoverwahrer",
       "sections": {
@@ -827,8 +827,8 @@
     },
     "a-company-tries-payments-then-stops": {
       "title": "Ein Unternehmen versucht es mit Zahlungen und hört wieder auf.",
-      "summary": "Tesla meldete, Bitcoin gekauft, für einige Produkte als Zahlungsmittel angenommen und die Annahme von Zahlungen im Mai ausgesetzt zu haben. Einen Vermögenswert zu halten und ihn als Geld zu nutzen sind getrennte Entscheidungen. Eine angekündigte Einführung ist noch keine dauerhafte Zahlungsgewohnheit.",
-      "lead": "Tesla meldete, Bitcoin gekauft, für einige Produkte als Zahlungsmittel angenommen und die Annahme von Zahlungen im Mai ausgesetzt zu haben. Einen Vermögenswert zu halten und ihn als Geld zu nutzen sind getrennte Entscheidungen.",
+      "summary": "Tesla berichtete vom Kauf von Bitcoin und nahm ihn zeitweise für bestimmte Produkte an, setzte dies aber im Mai aus. Einen Vermögenswert zu halten und ihn als Zahlungsmittel anzunehmen sind zwei unterschiedliche Entscheidungen. Eine angekündigte Einführung ist noch keine dauerhafte Zahlungsgewohnheit.",
+      "lead": "Tesla berichtete vom Kauf von Bitcoin und nahm ihn zeitweise für bestimmte Produkte an, setzte dies aber im Mai aus. Einen Vermögenswert zu halten und ihn als Zahlungsmittel anzunehmen sind zwei unterschiedliche Entscheidungen.",
       "date": "Januar bis Mai 2021",
       "keywords": "tesla model s auto zahlungen zahlungsmittel annahme kauf unternehmen finanzreserven",
       "sections": {
@@ -840,8 +840,8 @@
     },
     "mining-moves-across-borders": {
       "title": "Mining wandert über Grenzen.",
-      "summary": "Das harte Vorgehen Chinas störte das Mining und veränderte, wo die Rechenleistung angesiedelt war. Cambridge dokumentierte später Verlagerungen und Belege für anhaltende Aktivität in China selbst. Der Standort spielt für Strom, Regulierung und lokale Gemeinschaften eine Rolle; ein Verbot ließ das weltweite Netzwerk nicht verschwinden.",
-      "lead": "Das harte Vorgehen Chinas störte das Mining und veränderte, wo die Rechenleistung angesiedelt war. Cambridge dokumentierte später Verlagerungen und Belege für anhaltende Aktivität in China selbst.",
+      "summary": "Chinas Eingreifen störte das Mining und veränderte, wo Rechenleistung eingesetzt wurde. Cambridge dokumentierte später Verlagerungen und Hinweise darauf, dass Mining auch in China weiterging. Der Standort spielt für Strom, Regulierung und lokale Gemeinschaften eine Rolle; ein Verbot ließ das weltweite Netzwerk nicht verschwinden.",
+      "lead": "Chinas Eingreifen störte das Mining und veränderte, wo Rechenleistung eingesetzt wurde. Cambridge dokumentierte später Verlagerungen und Hinweise darauf, dass Mining auch in China weiterging.",
       "date": "Juni 2021",
       "keywords": "mining china verbot verlagerung hashrate rechenleistung cambridge strom energie regulierung container",
       "sections": {
@@ -852,8 +852,8 @@
     },
     "a-national-experiment-begins": {
       "title": "Ein nationales Experiment beginnt.",
-      "summary": "El Salvador führte Bitcoin als gesetzliches Zahlungsmittel ein und startete die Wallet Chivo. Damit wurden Fragen nach der Wahl des Zahlungsmittels, nach öffentlichen Ausgaben und nach Vertrauen zu Fragen des Alltags. Die spätere Nutzung und die Änderungen müssen neben der ursprünglichen Ankündigung stehen.",
-      "lead": "El Salvador führte Bitcoin als gesetzliches Zahlungsmittel ein und startete die Wallet Chivo. Damit wurden Fragen nach der Wahl des Zahlungsmittels, nach öffentlichen Ausgaben und nach Vertrauen zu Fragen des Alltags.",
+      "summary": "El Salvador startete seine Bitcoin-Politik als gesetzliches Zahlungsmittel und die Chivo-Wallet. Fragen nach Zahlungswahl, öffentlichen Ausgaben und Vertrauen erreichten den Alltag. Die spätere Nutzung und die Änderungen müssen neben der ursprünglichen Ankündigung stehen.",
+      "lead": "El Salvador startete seine Bitcoin-Politik als gesetzliches Zahlungsmittel und die Chivo-Wallet. Fragen nach Zahlungswahl, öffentlichen Ausgaben und Vertrauen erreichten den Alltag.",
       "date": "7. September 2021",
       "keywords": "el salvador chivo gesetzliches zahlungsmittel wallet gesetz verbreitung bitcoin automat athena",
       "sections": {
@@ -865,8 +865,8 @@
     },
     "bito-futures-etf": {
       "title": "Ein Fonds kann Kontrakten folgen statt Coins.",
-      "summary": "Der Handel mit BITO von ProShares begann am 19. Oktober 2021 in den USA. Der Fonds ermöglichte ein Engagement in Bitcoin über Bitcoin-Futures, statt Bitcoin direkt zu halten.",
-      "lead": "Der Handel mit BITO von ProShares begann am 19. Oktober 2021 in den USA. Der Fonds ermöglichte ein Engagement in Bitcoin über Bitcoin-Futures, statt Bitcoin direkt zu halten.",
+      "summary": "ProShares BITO wurde am 19. Oktober 2021 in den USA erstmals gehandelt. Er bot Preisexposition über Bitcoin-Futures, statt Bitcoin unmittelbar zu halten.",
+      "lead": "ProShares BITO wurde am 19. Oktober 2021 in den USA erstmals gehandelt. Er bot Preisexposition über Bitcoin-Futures, statt Bitcoin unmittelbar zu halten.",
       "date": "19. Oktober 2021",
       "keywords": "bito proshares futures terminkontrakte kontrakte etf fonds nyse cboe usa depot",
       "sections": {
@@ -877,20 +877,20 @@
     },
     "taproot-changes-what-transactions-can-do": {
       "title": "Taproot verändert, was Transaktionen können.",
-      "summary": "Taproot aktivierte neue Möglichkeiten für Transaktionen, darunter Schnorr-Signaturen und flexiblere Wege, Coins auszugeben. Manche Transaktionen konnten effizienter werden oder weniger Informationen preisgeben. Das Upgrade machte nicht alle Bitcoin-Aktivitäten privat.",
-      "lead": "Taproot aktivierte neue Möglichkeiten für Transaktionen, darunter Schnorr-Signaturen und flexiblere Wege, Coins auszugeben. Manche Transaktionen konnten effizienter werden oder weniger Informationen preisgeben.",
+      "summary": "Taproot aktivierte neue Möglichkeiten zum Signieren und Ausgeben, darunter Schnorr-Signaturen. Manche Transaktionen können dadurch effizienter werden oder weniger Informationen preisgeben. Das Upgrade machte nicht alle Bitcoin-Aktivitäten privat.",
+      "lead": "Taproot aktivierte neue Möglichkeiten zum Signieren und Ausgeben, darunter Schnorr-Signaturen. Manche Transaktionen können dadurch effizienter werden oder weniger Informationen preisgeben.",
       "date": "14. November 2021",
       "keywords": "taproot schnorr signaturen upgrade privatsphäre skript skriptpfad transaktionen effizienz",
       "sections": {
-        "whatThisChanged": "Manche Ausgabebedingungen lassen sich effizienter darstellen, und manche Details müssen nicht offengelegt werden, wenn sie nicht genutzt werden. Taproot erweiterte diesen technischen Werkzeugkasten, unter anderem um Schnorr-Signaturen.",
-        "howItWorks": "Bei einer Ausgabe über einen Skriptpfad müssen nur der genutzte Skriptpfad und sein Nachweis offengelegt werden. Privatsphäre und Effizienz hängen davon ab, wie die Ausgabe aufgebaut ist; das Upgrade macht nicht alle Bitcoin-Transaktionen anonym.",
+        "whatThisChanged": "Sind mehrere Wege vorgesehen, um Geld auszugeben, müssen bei bestimmten Konstruktionen nicht alle ungenutzten Möglichkeiten offengelegt werden. Taproot machte manche Konstruktionen effizienter und erweiterte die technischen Werkzeuge um Schnorr-Signaturen.",
+        "howItWorks": "Bei einer Ausgabe über den Skriptpfad müssen nur die tatsächlich verwendete Regel und ihr Nachweis offengelegt werden. Wie viel Privatsphäre oder Effizienz das bringt, hängt von der Konstruktion der Transaktion ab. Nicht jede Zahlung wird dadurch anonym.",
         "whatTheEvidenceDoesNotProve": "Verbesserungen der Privatsphäre hängen von der Transaktion ab und davon, wie die Werkzeuge genutzt werden. Sie machen aus einer öffentlichen Transaktionshistorie kein anonymes System. Was ein Upgrade ermöglicht und wie weit es tatsächlich genutzt wird, sind getrennte Fragen."
       }
     },
     "stolen-funds-can-sometimes-be-recovered": {
       "title": "Gestohlene Gelder lassen sich manchmal zurückholen.",
-      "summary": "US-Behörden meldeten, mehr als 94.000 Bitcoin wiedererlangt zu haben, die mit dem Diebstahl bei Bitfinex in Verbindung standen. Ermittler erhielten durch rechtlich genehmigte Durchsuchungen Zugang zu privaten Schlüsseln. Die Rückholung hing von den Umständen dieses Falls ab, nicht von einer allgemeinen Rückgängig-Taste für Zahlungen.",
-      "lead": "US-Behörden meldeten, mehr als 94.000 Bitcoin wiedererlangt zu haben, die mit dem Diebstahl bei Bitfinex in Verbindung standen. Ermittler erhielten durch rechtlich genehmigte Durchsuchungen Zugang zu privaten Schlüsseln.",
+      "summary": "US-Behörden berichteten, mehr als 94.000 Bitcoin aus dem Umfeld des Bitfinex-Diebstahls wiedererlangt zu haben. Ermittler erhielten durch rechtlich genehmigte Durchsuchungen Zugang zu privaten Schlüsseln. Die Rückholung hing von den Umständen dieses Falls ab, nicht von einer allgemeinen Rückgängig-Taste für Zahlungen.",
+      "lead": "US-Behörden berichteten, mehr als 94.000 Bitcoin aus dem Umfeld des Bitfinex-Diebstahls wiedererlangt zu haben. Ermittler erhielten durch rechtlich genehmigte Durchsuchungen Zugang zu privaten Schlüsseln.",
       "date": "8. Februar 2022",
       "keywords": "bitfinex diebstahl gestohlen beschlagnahme private schlüssel durchsuchung rückholung ermittler opfer us behörden",
       "sections": {
@@ -900,8 +900,8 @@
     },
     "donations-cross-borders-during-war": {
       "title": "Spenden überschreiten im Krieg Grenzen.",
-      "summary": "Die ukrainische Regierung meldete nach dem russischen Einmarsch Spenden in Kryptowährungen und führte Bitcoin unter den angenommenen Vermögenswerten auf. Die Mittel flossen in militärische und andere Zwecke. Das veranschaulicht schnelles Spendensammeln über Grenzen hinweg; Summen aus verschiedenen Vermögenswerten dürfen aber weder allein als Bitcoin noch als reine humanitäre Hilfe dargestellt werden.",
-      "lead": "Die ukrainische Regierung meldete nach dem russischen Einmarsch Spenden in Kryptowährungen und führte Bitcoin unter den angenommenen Vermögenswerten auf. Die Mittel flossen in militärische und andere Zwecke.",
+      "summary": "Nach dem russischen Einmarsch berichtete die ukrainische Regierung von Spenden in Kryptowährungen, darunter Bitcoin. Die Gelder dienten militärischen und anderen Zwecken. Das veranschaulicht schnelles Spendensammeln über Grenzen hinweg; Summen aus verschiedenen Vermögenswerten dürfen aber weder allein als Bitcoin noch als reine humanitäre Hilfe dargestellt werden.",
+      "lead": "Nach dem russischen Einmarsch berichtete die ukrainische Regierung von Spenden in Kryptowährungen, darunter Bitcoin. Die Gelder dienten militärischen und anderen Zwecken.",
       "date": "4. März 2022",
       "keywords": "ukraine russland krieg einmarsch invasion spenden kryptowährungen kryptowerte regierung humanitäre hilfe lieferungen militär adresse",
       "sections": {
@@ -911,8 +911,8 @@
     },
     "does-an-incentive-become-a-habit": {
       "title": "Wird aus einem Anreiz eine Gewohnheit?",
-      "summary": "Eine Untersuchung zu El Salvador ergab, dass die dauerhafte Nutzung von Bitcoin und der Wallet Chivo begrenzt und ungleichmäßig war. Downloads und Anreize zum Start begründeten keine breite Nutzung im Alltag. Wer die Verbreitung verstehen will, muss fragen, was Menschen nach der Startkampagne weiterhin tun.",
-      "lead": "Eine Untersuchung zu El Salvador ergab, dass die dauerhafte Nutzung von Bitcoin und der Wallet Chivo begrenzt und ungleichmäßig war. Downloads und Anreize zum Start begründeten keine breite Nutzung im Alltag.",
+      "summary": "Eine Wallet herunterzuladen ist das eine, sie regelmäßig zu nutzen das andere. Studien zu El Salvador fanden eine begrenzte und ungleichmäßige dauerhafte Bitcoin- und Chivo-Nutzung trotz Downloads und Einstiegsanreizen. Wer die Verbreitung verstehen will, muss fragen, was Menschen nach der Startkampagne weiterhin tun.",
+      "lead": "Eine Wallet herunterzuladen ist das eine, sie regelmäßig zu nutzen das andere. Studien zu El Salvador fanden eine begrenzte und ungleichmäßige dauerhafte Bitcoin- und Chivo-Nutzung trotz Downloads und Einstiegsanreizen.",
       "date": "25. April 2022",
       "keywords": "el salvador chivo wallet studie untersuchung umfrage haushalte nutzung anreize downloads verbreitung gewohnheit bfi arbeitspapier bitcoin automat el zonte",
       "sections": {
@@ -923,8 +923,8 @@
     },
     "terra-reserves": {
       "title": "Die Verteidigung eines Stablecoins verbraucht Bitcoin-Reserven.",
-      "summary": "Nachdem TerraUSD seine Bindung verloren hat, meldet die Luna Foundation Guard, den größten Teil ihrer Bitcoin-Reserven in einer erfolglosen Verteidigung eingesetzt zu haben. Die direkte Verbindung bringt das Scheitern eines Projekts außerhalb von Bitcoin in die Marktgeschichte von Bitcoin.",
-      "lead": "Nachdem TerraUSD seine Bindung verloren hat, meldet die Luna Foundation Guard, den größten Teil ihrer Bitcoin-Reserven in einer erfolglosen Verteidigung eingesetzt zu haben. Die direkte Verbindung bringt das Scheitern eines Projekts außerhalb von Bitcoin in die Marktgeschichte von Bitcoin.",
+      "summary": "Als TerraUSD seine Kursbindung verlor, berichtete Luna Foundation Guard, den Großteil ihrer Bitcoin-Reserven erfolglos eingesetzt zu haben. Der Zusammenbruch eines anderen Projekts wurde damit Teil der Bitcoin-Marktgeschichte.",
+      "lead": "Als TerraUSD seine Kursbindung verlor, berichtete Luna Foundation Guard, den Großteil ihrer Bitcoin-Reserven erfolglos eingesetzt zu haben. Der Zusammenbruch eines anderen Projekts wurde damit Teil der Bitcoin-Marktgeschichte.",
       "date": "16. Mai 2022",
       "keywords": "terra terrausd luna lfg stablecoin reserven do kwon",
       "sections": {
@@ -934,31 +934,31 @@
     },
     "celsius": {
       "title": "Renditekonten werden zu Insolvenzforderungen.",
-      "summary": "Celsius beantragt Insolvenz, nachdem das Unternehmen im Juni Auszahlungen eingefroren hat. Kunden, die Bitcoin und andere Vermögenswerte eingebracht hatten, stehen vor dem Unterschied zwischen einem Guthaben auf einer Plattform und Geldern, über die sie direkt verfügen können.",
-      "lead": "Celsius beantragt Insolvenz, nachdem das Unternehmen im Juni Auszahlungen eingefroren hat. Kunden, die Bitcoin und andere Vermögenswerte eingebracht hatten, stehen vor dem Unterschied zwischen einem Guthaben auf einer Plattform und Geldern, über die sie direkt verfügen können.",
+      "summary": "Celsius fror im Juni Auszahlungen ein und meldete später Insolvenz an. Kunden, die Bitcoin und andere Vermögenswerte überlassen hatten, merkten den Unterschied zwischen einer Kontozahl und selbst verfügbaren Mitteln.",
+      "lead": "Celsius fror im Juni Auszahlungen ein und meldete später Insolvenz an. Kunden, die Bitcoin und andere Vermögenswerte überlassen hatten, merkten den Unterschied zwischen einer Kontozahl und selbst verfügbaren Mitteln.",
       "date": "13. Juli 2022",
       "keywords": "celsius alex mashinsky insolvenz insolvenzantrag auszahlungen eingefroren kreditgeber rendite einlagen forderungen plattform web summit pleite konkurs",
       "sections": {
-        "howItWorks": "Kreditvergabe, Sicherheiten, Liquidität und vertragliche Eigentumsverhältnisse können aus einer Einlage eine Forderung gegen eine Institution machen.",
+        "howItWorks": "Stell dir vor, du hinterlegst Geld bei einem Unternehmen, das es verleiht. Vertragsbedingungen, Sicherheiten und verfügbare Mittel für Rückzahlungen können dazu führen, dass aus der Einlage eine Forderung gegenüber dem Unternehmen wird, statt Geld, das man sofort zurückholen kann.",
         "whatTheEvidenceDoesNotProve": "Celsius war ein Kreditgeber für viele verschiedene Vermögenswerte, nicht das Konsenssystem von Bitcoin. Die Episode gehört hierher, weil Einleger mit Bitcoin und die Marktliquidität direkt betroffen waren; das Datum des Insolvenzantrags ist kein endgültiges Ergebnis darüber, was zurückfließt."
       }
     },
     "an-account-balance-is-a-promise": {
       "title": "Ein Kontoguthaben ist ein Versprechen.",
-      "summary": "Das Scheitern von FTX legte den Missbrauch von Kundengeldern und die Abhängigkeit von einem Intermediär offen. Sam Bankman-Fried wurde am 2. November 2023 schuldig gesprochen; das Strafmaß wurde am 28. März 2024 verkündet. Bequemlichkeit kann Verantwortung auf ein Unternehmen verlagern, ohne Vertrauen überflüssig zu machen.",
-      "lead": "Das Scheitern von FTX legte den Missbrauch von Kundengeldern und die Abhängigkeit von einem Intermediär offen. Sam Bankman-Fried wurde am 2. November 2023 schuldig gesprochen; das Strafmaß wurde am 28. März 2024 verkündet.",
+      "summary": "Der Zusammenbruch von FTX legte den Missbrauch von Kundengeldern und die Abhängigkeit von einem Vermittler offen. Sam Bankman-Fried wurde am 2. November 2023 schuldig gesprochen und am 28. März 2024 verurteilt. Bequemlichkeit kann Verantwortung auf ein Unternehmen verlagern, ohne Vertrauen überflüssig zu machen.",
+      "lead": "Der Zusammenbruch von FTX legte den Missbrauch von Kundengeldern und die Abhängigkeit von einem Vermittler offen. Sam Bankman-Fried wurde am 2. November 2023 schuldig gesprochen und am 28. März 2024 verurteilt.",
       "date": "11. November 2022",
       "keywords": "ftx sam bankman fried betrug kundengelder missbrauch schuldspruch strafmaß kryptobörse proof of reserves reservenachweis vertrauen",
       "sections": {
-        "whatThisChanged": "Wenn ein Unternehmen die Vermögenswerte seiner Kunden hält, hängt deren Erfahrung davon ab, wie das Unternehmen tatsächlich damit umgeht. Eine beruhigende Kontoansicht verrät nicht, ob die Gelder verfügbar gehalten oder missbraucht wurden.",
-        "howItWorks": "Die Oberfläche einer Kryptobörse kann Guthaben anzeigen, ohne den Nutzern die direkte Kontrolle über entsprechende Vermögenswerte im Netzwerk selbst zu geben. Auch ein Reservenachweis (Proof of Reserves) allein kann nicht belegen, dass alle Verbindlichkeiten offengelegt sind.",
+        "whatThisChanged": "Ein Kontostand auf dem Bildschirm zeigt, was ein Unternehmen nach eigenen Angaben für dich verwahrt. Er zeigt nicht, ob die Mittel tatsächlich verfügbar sind oder zweckentfremdet wurden. Dieser Unterschied ist wichtig, wenn jemand anderes das Geld der Kundschaft verwahrt.",
+        "howItWorks": "Eine Handels-App kann einen Kontostand anzeigen, ohne der Kundschaft direkte Kontrolle über die zugehörigen Vermögenswerte auf der Bitcoin-Blockchain zu geben. Ein Reservenachweis kann zeigen, welche Vermögenswerte ein Unternehmen hält. Er allein schließt aber nicht offengelegte Verbindlichkeiten nicht aus.",
         "whatTheEvidenceDoesNotProve": "Im Fall FTX ging es um Betrug und den Missbrauch von Kundengeldern. Der Gründer wurde später schuldig gesprochen und zu einer Strafe verurteilt. Das ist etwas anderes als ein Fehler in der Validierung von Bitcoin, doch beides gehört in eine Geschichte, der es um die Menschen geht, die Verluste tragen."
       }
     },
     "brazil-sets-rules-for-service-providers": {
       "title": "Brasilien schafft Regeln für Dienstleister.",
-      "summary": "Brasilien erließ ein Rahmengesetz für Dienstleistungen mit virtuellen Vermögenswerten. Es betraf die Unternehmen rund um Vermögenswerte wie Bitcoin. Dienstleistungen zu regulieren ist etwas anderes, als Bitcoin zur Landeswährung zu erklären oder eine Anlage zu garantieren.",
-      "lead": "Brasilien erließ ein Rahmengesetz für Dienstleistungen mit virtuellen Vermögenswerten. Es betraf die Unternehmen rund um Vermögenswerte wie Bitcoin.",
+      "summary": "Brasilien verabschiedete einen Rechtsrahmen für Dienstleistungen rund um virtuelle Vermögenswerte. Die Regeln betrafen die Unternehmen rund um Bitcoin und ähnliche Werte, nicht eine Neuschreibung des Netzwerks. Dienstleistungen zu regulieren ist etwas anderes, als Bitcoin zur Landeswährung zu erklären oder eine Anlage zu garantieren.",
+      "lead": "Brasilien verabschiedete einen Rechtsrahmen für Dienstleistungen rund um virtuelle Vermögenswerte. Die Regeln betrafen die Unternehmen rund um Bitcoin und ähnliche Werte, nicht eine Neuschreibung des Netzwerks.",
       "date": "21. Dezember 2022",
       "keywords": "brasilien rahmengesetz virtuelle vermögenswerte dienstleister gesetz regulierung",
       "sections": {
@@ -969,8 +969,8 @@
     },
     "the-wider-crypto-crisis-reaches-users": {
       "title": "Die größere Kryptokrise erreicht die Nutzer.",
-      "summary": "Eine im Februar 2023 veröffentlichte Studie der BIZ (Bank für Internationalen Zahlungsausgleich) untersuchte die Krypto-Turbulenzen von 2022 und schätzte Verluste für viele Nutzer von Bitcoin-Apps. Terra/Luna und FTX scheiterten aus unterschiedlichen Gründen, doch beide trafen Menschen, die Kryptomärkten und Kryptodiensten vertraut hatten.",
-      "lead": "Eine im Februar 2023 veröffentlichte Studie der BIZ (Bank für Internationalen Zahlungsausgleich) untersuchte die Krypto-Turbulenzen von 2022 und schätzte Verluste für viele Nutzer von Bitcoin-Apps. Terra/Luna und FTX scheiterten aus unterschiedlichen Gründen, doch beide trafen Menschen, die Kryptomärkten und Kryptodiensten vertraut hatten.",
+      "summary": "Eine BIS-Studie vom Februar 2023 untersuchte die Krypto-Turbulenzen des Vorjahres und schätzte Verluste vieler Nutzer von Bitcoin-Apps. Terra/Luna und FTX scheiterten aus unterschiedlichen Gründen, doch beide trafen Menschen, die Kryptomärkten und -diensten vertrauten.",
+      "lead": "Eine BIS-Studie vom Februar 2023 untersuchte die Krypto-Turbulenzen des Vorjahres und schätzte Verluste vieler Nutzer von Bitcoin-Apps. Terra/Luna und FTX scheiterten aus unterschiedlichen Gründen, doch beide trafen Menschen, die Kryptomärkten und -diensten vertrauten.",
       "date": "20. Februar 2023",
       "keywords": "biz bis bank für internationalen zahlungsausgleich studie kryptokrise verluste apps nutzer privatanleger terra luna ftx insolvenz spardose pleite konkurs",
       "sections": {
@@ -981,19 +981,19 @@
     },
     "silent-payments": {
       "title": "Ein öffentlicher Kontakt. Verschiedene Ziele im Bitcoin-Netzwerk.",
-      "summary": "Silent Payments beschreibt einen Weg, einen wiederverwendbaren Zahlungskontakt zu veröffentlichen und daraus jeweils eigene Ziele im Bitcoin-Netzwerk abzuleiten. Das Verfahren geht das Problem für die Privatsphäre an, das entsteht, wenn man immer wieder eine gewöhnliche Adresse veröffentlicht.",
-      "lead": "Silent Payments beschreibt einen Weg, einen wiederverwendbaren Zahlungskontakt zu veröffentlichen und daraus jeweils eigene Ziele im Bitcoin-Netzwerk abzuleiten. Das Verfahren geht das Problem für die Privatsphäre an, das entsteht, wenn man immer wieder eine gewöhnliche Adresse veröffentlicht.",
+      "summary": "Was wäre, wenn man einen Zahlungskontakt veröffentlichen könnte, ohne stets dieselbe Adresse zu zeigen? Silent Payments beschreibt, wie unterschiedliche Ziele auf der öffentlichen Blockchain abgeleitet werden und so ein Datenschutzproblem wiederverwendeter Adressen angegangen wird.",
+      "lead": "Was wäre, wenn man einen Zahlungskontakt veröffentlichen könnte, ohne stets dieselbe Adresse zu zeigen? Silent Payments beschreibt, wie unterschiedliche Ziele auf der öffentlichen Blockchain abgeleitet werden und so ein Datenschutzproblem wiederverwendeter Adressen angegangen wird.",
       "date": "9. März 2023",
       "keywords": "silent payments privatsphäre adresse adressen zahlungskontakt bip silentium qr code wallet empfang datenschutz",
       "sections": {
-        "howItWorks": "Schlüsselmaterial von Sender und Empfänger hilft, Outputs abzuleiten, ohne dass eine eigene Benachrichtigung im Bitcoin-Netzwerk nötig ist. Empfangende Wallets müssen zusätzlichen Aufwand für das Scannen betreiben.",
+        "howItWorks": "Absender und Empfänger leiten mithilfe von Schlüsselinformationen das Zahlungsziel ab, ohne eine gesonderte Nachricht im öffentlichen Bitcoin-Register zu hinterlassen. Die empfangende Wallet muss zusätzlich nach den für sie bestimmten Zahlungen suchen.",
         "whatTheEvidenceDoesNotProve": "Dies ist das dem BIP zugewiesene Datum, keine Aktivierung von Konsensregeln im Jahr 2024. Frühere Diskussionen begannen 2022; aus der Veröffentlichung lässt sich weder Unterstützung in Anwendungen noch vollständige Anonymität ableiten."
       }
     },
     "a-legal-tender-decision-is-reversed": {
       "title": "Eine Entscheidung über das gesetzliche Zahlungsmittel wird rückgängig gemacht.",
-      "summary": "Die Zentralafrikanische Republik verlieh Kryptowerten 2022 den Status eines gesetzlichen Zahlungsmittels und strich die entsprechenden Bestimmungen dann in ihrem überarbeiteten Gesetz von 2023. Der Fall zeigt, warum eine nationale Ankündigung weiterverfolgt werden muss, auch mit Blick auf die geldpolitischen und institutionellen Grenzen, in denen sie steht.",
-      "lead": "Die Zentralafrikanische Republik verlieh Kryptowerten 2022 den Status eines gesetzlichen Zahlungsmittels und strich die entsprechenden Bestimmungen dann in ihrem überarbeiteten Gesetz von 2023. Der Fall zeigt, warum eine nationale Ankündigung weiterverfolgt werden muss, auch mit Blick auf die geldpolitischen und institutionellen Grenzen, in denen sie steht.",
+      "summary": "Die Zentralafrikanische Republik führte 2022 Krypto-Vermögenswerte als gesetzliches Zahlungsmittel ein und strich die entsprechenden Vorschriften 2023 wieder. Nationale Ankündigungen brauchen Nachverfolgung mitsamt den monetären und institutionellen Bedingungen.",
+      "lead": "Die Zentralafrikanische Republik führte 2022 Krypto-Vermögenswerte als gesetzliches Zahlungsmittel ein und strich die entsprechenden Vorschriften 2023 wieder. Nationale Ankündigungen brauchen Nachverfolgung mitsamt den monetären und institutionellen Bedingungen.",
       "date": "6. April 2023",
       "keywords": "zentralafrikanische republik bangui gesetzliches zahlungsmittel kryptowerte gesetz gesetzesänderung iwf rücknahme",
       "sections": {
@@ -1003,8 +1003,8 @@
     },
     "europe-adopts-a-shared-framework": {
       "title": "Europa nimmt einen gemeinsamen Rahmen an.",
-      "summary": "Die Europäische Union (EU) nahm die MiCA-Verordnung an, um Teile der Märkte für Kryptowerte sowie die Anbieter von Kryptowerte-Dienstleistungen zu regulieren. Annahme, Anwendung und Übergangsregelung waren getrennte Stufen. Die Zeitleiste sollte diesen Stufen folgen, statt ein dauerhaftes Etikett 'reguliert' anzuzeigen.",
-      "lead": "Die Europäische Union (EU) nahm die MiCA-Verordnung an, um Teile der Märkte für Kryptowerte sowie die Anbieter von Kryptowerte-Dienstleistungen zu regulieren. Annahme, Anwendung und Übergangsregelung waren getrennte Stufen.",
+      "summary": "Die EU verabschiedete MiCA, einen gemeinsamen Rahmen für Teile des Kryptomarkts und seine Dienstleister. Verabschiedung, Anwendung und Zulassung während der Übergangszeit waren unterschiedliche Schritte. Die Zeitleiste sollte diesen Stufen folgen, statt ein dauerhaftes Etikett 'reguliert' anzuzeigen.",
+      "lead": "Die EU verabschiedete MiCA, einen gemeinsamen Rahmen für Teile des Kryptomarkts und seine Dienstleister. Verabschiedung, Anwendung und Zulassung während der Übergangszeit waren unterschiedliche Schritte.",
       "date": "16. Mai 2023",
       "keywords": "mica europäische union eu verordnung kryptowerte annahme rat",
       "sections": {
@@ -1015,8 +1015,8 @@
     },
     "brazil-identifies-the-supervisor": {
       "title": "Brasilien bestimmt die Aufsichtsbehörde.",
-      "summary": "Ein Dekret bestimmte die brasilianische Zentralbank (Banco Central do Brasil) zur Aufsichtsbehörde für den Rahmen für Dienstleistungen mit virtuellen Vermögenswerten; die Zuständigkeit der brasilianischen Wertpapieraufsicht CVM blieb dabei unberührt. Die Unterscheidung hilft Nutzern zu verstehen, dass die Art des Vermögenswerts und die Art der Dienstleistung zu unterschiedlicher Aufsicht führen können.",
-      "lead": "Ein Dekret bestimmte die brasilianische Zentralbank (Banco Central do Brasil) zur Aufsichtsbehörde für den Rahmen für Dienstleistungen mit virtuellen Vermögenswerten; die Zuständigkeit der brasilianischen Wertpapieraufsicht CVM blieb dabei unberührt. Die Unterscheidung hilft Nutzern zu verstehen, dass die Art des Vermögenswerts und die Art der Dienstleistung zu unterschiedlicher Aufsicht führen können.",
+      "summary": "Brasilien bestimmte seine Zentralbank zum Regulierer von Dienstleistungen rund um virtuelle Vermögenswerte, ohne der Wertpapieraufsicht ihre Zuständigkeit zu nehmen. Vermögenswert und Tätigkeit können unterschiedliche Aufsicht bedeuten.",
+      "lead": "Brasilien bestimmte seine Zentralbank zum Regulierer von Dienstleistungen rund um virtuelle Vermögenswerte, ohne der Wertpapieraufsicht ihre Zuständigkeit zu nehmen. Vermögenswert und Tätigkeit können unterschiedliche Aufsicht bedeuten.",
       "date": "14. Juni 2023",
       "keywords": "brasilien zentralbank banco central dekret aufsicht aufsichtsbehörde cvm wertpapieraufsicht virtuelle vermögenswerte dienstleister brasília",
       "sections": {
@@ -1027,8 +1027,8 @@
     },
     "a-court-changes-the-route-to-approval": {
       "title": "Ein Gericht ändert den Weg zur Genehmigung.",
-      "summary": "Ein US-Berufungsgericht verwarf die Begründung, mit der die US-Börsenaufsicht SEC die von Grayscale vorgeschlagene Umwandlung in ein Spot-Produkt abgelehnt hatte. Die SEC berief sich später in ihren Genehmigungen von 2024 auf diese Entscheidung. Institutionen und Gerichte, nicht nur die Technik, bestimmten, auf welchem Weg Menschen ein Engagement in Bitcoin eingehen konnten.",
-      "lead": "Ein US-Berufungsgericht verwarf die Begründung, mit der die US-Börsenaufsicht SEC die von Grayscale vorgeschlagene Umwandlung in ein Spot-Produkt abgelehnt hatte. Die SEC berief sich später in ihren Genehmigungen von 2024 auf diese Entscheidung.",
+      "summary": "Ein US-Berufungsgericht verwarf die Begründung der SEC, mit der diese Grayscales geplante Umwandlung in ein Spot-Produkt abgelehnt hatte. Die SEC verwies später bei ihren Zulassungen 2024 auf das Urteil. Institutionen und Gerichte, nicht nur die Technik, bestimmten, auf welchem Weg Menschen ein Engagement in Bitcoin eingehen konnten.",
+      "lead": "Ein US-Berufungsgericht verwarf die Begründung der SEC, mit der diese Grayscales geplante Umwandlung in ein Spot-Produkt abgelehnt hatte. Die SEC verwies später bei ihren Zulassungen 2024 auf das Urteil.",
       "date": "29. August 2023",
       "keywords": "grayscale sec berufungsgericht gericht entscheidung spot produkt umwandlung genehmigung genehmigungen gerichtsgebäude prettyman",
       "sections": {
@@ -1039,8 +1039,8 @@
     },
     "a-major-exchange-pleads-guilty": {
       "title": "Eine große Kryptobörse bekennt sich schuldig.",
-      "summary": "Binance bekannte sich im Rahmen einer Einigung mit den US-Behörden schuldig, bei der es um Verstöße gegen Vorschriften zur Geldwäschebekämpfung und zur Geldübermittlung sowie um Sanktionsverstöße ging. Der Fall machte die Verantwortung auf der Ebene der Unternehmen deutlich. Die Offenheit eines Netzwerks befreite ein Unternehmen, das Kunden bedient, nicht von den geltenden Gesetzen.",
-      "lead": "Binance bekannte sich im Rahmen einer Einigung mit den US-Behörden schuldig, bei der es um Verstöße gegen Vorschriften zur Geldwäschebekämpfung und zur Geldübermittlung sowie um Sanktionsverstöße ging. Der Fall machte die Verantwortung auf der Ebene der Unternehmen deutlich.",
+      "summary": "Binance bekannte sich im Rahmen einer US-Vereinbarung zu Verstößen gegen Geldwäschevorschriften, Geldtransferregeln und Sanktionen schuldig. Der Fall machte die Verantwortung von Unternehmen rund um das Netzwerk sichtbar. Die Offenheit eines Netzwerks befreite ein Unternehmen, das Kunden bedient, nicht von den geltenden Gesetzen.",
+      "lead": "Binance bekannte sich im Rahmen einer US-Vereinbarung zu Verstößen gegen Geldwäschevorschriften, Geldtransferregeln und Sanktionen schuldig. Der Fall machte die Verantwortung von Unternehmen rund um das Netzwerk sichtbar.",
       "date": "21. November 2023",
       "keywords": "binance kryptobörse börse changpeng zhao schuldbekenntnis einigung geldwäsche geldübermittlung sanktionen usa",
       "sections": {
@@ -1051,20 +1051,20 @@
     },
     "bip324": {
       "title": "Das öffentliche Register erfordert keine Übertragung im Klartext.",
-      "summary": "Bitcoin Core 26 bringt Unterstützung für Version 2 des Peer-to-Peer-Transportprotokolls. Opportunistische Verschlüsselung erschwert es, den Datenverkehr von Nodes passiv zu identifizieren und mitzulesen.",
-      "lead": "Bitcoin Core 26 bringt Unterstützung für Version 2 des Peer-to-Peer-Transportprotokolls. Opportunistische Verschlüsselung erschwert es, den Datenverkehr von Nodes passiv zu identifizieren und mitzulesen.",
+      "summary": "Bitcoin Core 26 unterstützte Version 2 des Peer-to-Peer-Transportprotokolls, eine neue Art der Kommunikation zwischen Netzwerkknoten. Opportunistische Verschlüsselung erschwert das passive Lesen und Erkennen des Knotenverkehrs.",
+      "lead": "Bitcoin Core 26 unterstützte Version 2 des Peer-to-Peer-Transportprotokolls, eine neue Art der Kommunikation zwischen Netzwerkknoten. Opportunistische Verschlüsselung erschwert das passive Lesen und Erkennen des Knotenverkehrs.",
       "date": "6. Dezember 2023",
       "keywords": "bip324 bip 324 verschlüsselung transport p2p peer to peer node nodes bitcoin core privatsphäre raspiblitz datenschutz",
       "sections": {
-        "howItWorks": "Privatsphäre bei der Übertragung schützt einen Teil der Metadaten im Netzwerk; sie verbirgt nicht das öffentliche Transaktionsregister und authentifiziert Peers nicht automatisch.",
+        "howItWorks": "Stell dir einen verschlossenen Umschlag für Nachrichten zwischen Computern vor. Eine verschlüsselte Verbindung schützt bestimmte Informationen über die Kommunikation. Sie verbirgt nicht das öffentliche Zahlungsregister und bestätigt nicht automatisch, wer am anderen Ende der Verbindung sitzt.",
         "whatTheEvidenceDoesNotProve": "Das Datum 2023 bezeichnet die Unterstützung in der Implementierung. BIP 324 wurde 2019 zugewiesen, und die Verbreitung über die Verbindungen erfolgt weder sofort noch überall.",
         "rolloutAndLimits": "Bitcoin Core 26.0 enthielt eine experimentelle Unterstützung für den Transport nach BIP 324, die standardmäßig deaktiviert war. Die Veröffentlichung verschlüsselte nicht automatisch jede Verbindung im Netzwerk."
       }
     },
     "what-belongs-in-a-bitcoin-block": {
       "title": "Was gehört in einen Bitcoin-Block?",
-      "summary": "Ordinals-Inscriptions nutzten Bitcoin-Transaktionen, um digitale Inhalte zu transportieren. Sie eröffneten erneut eine Debatte darüber, wie der begrenzte Platz in Blöcken genutzt wird. Die Frage ist technisch und sozial zugleich: Wer entscheidet, welche gültigen Nutzungen sich lohnen, und wer zahlt, wenn die Nachfrage steigt?",
-      "lead": "Ordinals-Inscriptions nutzten Bitcoin-Transaktionen, um digitale Inhalte zu transportieren. Sie eröffneten erneut eine Debatte darüber, wie der begrenzte Platz in Blöcken genutzt wird.",
+      "summary": "Ordinals-Inscriptions nutzten Bitcoin-Transaktionen, um digitale Inhalte zu transportieren. Damit stellte sich die Frage erneut: Wie soll der begrenzte Platz in einem Block genutzt werden? Die Frage ist technisch und sozial zugleich: Wer entscheidet, welche gültigen Nutzungen sich lohnen, und wer zahlt, wenn die Nachfrage steigt?",
+      "lead": "Ordinals-Inscriptions nutzten Bitcoin-Transaktionen, um digitale Inhalte zu transportieren. Damit stellte sich die Frage erneut: Wie soll der begrenzte Platz in einem Block genutzt werden? Die Frage ist technisch und sozial zugleich: Wer entscheidet, welche gültigen Nutzungen sich lohnen, und wer zahlt, wenn die Nachfrage steigt?",
       "date": "2023 · Rückblick auf die Inscriptions",
       "keywords": "ordinals inscriptions inschriften brc 20 brc20 token tokens blockplatz block gebühren indexer",
       "sections": {
@@ -1077,8 +1077,8 @@
     },
     "a-familiar-wrapper-arrives": {
       "title": "Bitcoin in vertrauter Verpackung.",
-      "summary": "Die US-Börsenaufsicht SEC genehmigte börsengehandelte Spot-Bitcoin-Produkte in den USA. Depotkunden erhielten einen weiteren Weg, ein Engagement in Bitcoin einzugehen; zwischen ihnen und dem Vermögenswert standen dabei Anbieter und Kryptoverwahrer. Die Genehmigung war weder eine Billigung von Bitcoin noch ein Sicherheitsversprechen.",
-      "lead": "Die US-Börsenaufsicht SEC genehmigte börsengehandelte Spot-Bitcoin-Produkte in den USA. Depotkunden erhielten einen weiteren Weg, ein Engagement in Bitcoin einzugehen; zwischen ihnen und dem Vermögenswert standen dabei Anbieter und Kryptoverwahrer.",
+      "summary": "Die SEC genehmigte US-Spot-Bitcoin-Börsenprodukte. Depotkunden erhielten einen weiteren Weg zur Preisexposition, mit Produktanbietern und Verwahrern zwischen ihnen und dem Vermögenswert. Die Genehmigung war weder eine Billigung von Bitcoin noch ein Sicherheitsversprechen.",
+      "lead": "Die SEC genehmigte US-Spot-Bitcoin-Börsenprodukte. Depotkunden erhielten einen weiteren Weg zur Preisexposition, mit Produktanbietern und Verwahrern zwischen ihnen und dem Vermögenswert.",
       "date": "10. Januar 2024",
       "keywords": "sec etf etp spot bitcoin genehmigung kryptoverwahrer depot",
       "sections": {
@@ -1090,8 +1090,8 @@
     },
     "the-fourth-halving": {
       "title": "Das vierte Halving.",
-      "summary": "Bei Block 840.000 sank die Subvention auf 3,125 Bitcoin. Das Ereignis warf erneut Fragen nach den Kosten der Miner und der künftigen Finanzierung der Sicherheit auf. Die planmäßige Kürzung bestimmte weder künftige Kurse, noch garantierte sie, dass Transaktionsgebühren die Einnahmen aus der Subvention ersetzen würden.",
-      "lead": "Bei Block 840.000 sank die Subvention auf 3,125 Bitcoin. Das Ereignis warf erneut Fragen nach den Kosten der Miner und der künftigen Finanzierung der Sicherheit auf.",
+      "summary": "Bei Block 840.000 senkte das nächste Halving die Blocksubvention auf 3,125 Bitcoin. Dadurch rückten Fragen zu Mining-Kosten und der künftigen Finanzierung der Netzwerksicherheit erneut in den Vordergrund. Die planmäßige Kürzung bestimmte weder künftige Kurse, noch garantierte sie, dass Transaktionsgebühren die Einnahmen aus der Subvention ersetzen würden.",
+      "lead": "Bei Block 840.000 senkte das nächste Halving die Blocksubvention auf 3,125 Bitcoin. Dadurch rückten Fragen zu Mining-Kosten und der künftigen Finanzierung der Netzwerksicherheit erneut in den Vordergrund.",
       "date": "20. April 2024",
       "keywords": "viertes halving halbierung subvention block emission miner gebühren transaktionsgebühren coinbase sicherheit",
       "sections": {
@@ -1102,8 +1102,8 @@
     },
     "samourai": {
       "title": "Software für Privatsphäre wird zum Streitfall im Strafrecht.",
-      "summary": "US-Behörden erheben Anklage gegen die Gründer von Samourai Wallet und beschlagnahmen Infrastruktur, womit ein Privacy-Dienst für Bitcoin lahmgelegt wird. Der Fall verschärft die Debatte über Software, Koordination, Erträge aus Straftaten und Pflichten für Geldübermittler.",
-      "lead": "US-Behörden erheben Anklage gegen die Gründer von Samourai Wallet und beschlagnahmen Infrastruktur, womit ein Privacy-Dienst für Bitcoin lahmgelegt wird. Der Fall verschärft die Debatte über Software, Koordination, Erträge aus Straftaten und Pflichten für Geldübermittler.",
+      "summary": "US-Behörden klagten die Gründer von Samourai Wallet an und beschlagnahmten Infrastruktur, wodurch ein Bitcoin-Datenschutzdienst unterbrochen wurde. Im Fall geht es um Software, Koordination, Straftaterlöse und Geldtransferpflichten.",
+      "lead": "US-Behörden klagten die Gründer von Samourai Wallet an und beschlagnahmten Infrastruktur, wodurch ein Bitcoin-Datenschutzdienst unterbrochen wurde. Im Fall geht es um Software, Koordination, Straftaterlöse und Geldtransferpflichten.",
       "date": "24. April 2024",
       "keywords": "samourai wallet privatsphäre coinjoin anklage gründer geldübermittlung datenschutz",
       "sections": {
@@ -1113,8 +1113,8 @@
     },
     "copa-wright": {
       "title": "Eine Identitätsbehauptung muss sich der Beweislage stellen.",
-      "summary": "Der High Court in England veröffentlicht die Urteilsbegründung zu seiner Feststellung, dass Craig Wright das Bitcoin-Whitepaper nicht geschrieben, das System nicht geschaffen und nicht unter dem Pseudonym Satoshi Nakamoto aufgetreten ist. Das Urteil prüft eine umfangreiche Beweislage.",
-      "lead": "Der High Court in England veröffentlicht die Urteilsbegründung zu seiner Feststellung, dass Craig Wright das Bitcoin-Whitepaper nicht geschrieben, das System nicht geschaffen und nicht unter dem Pseudonym Satoshi Nakamoto aufgetreten ist. Das Urteil prüft eine umfangreiche Beweislage.",
+      "summary": "Der High Court in England veröffentlichte die Gründe für seine Feststellung, dass Craig Wright weder das Bitcoin-Papier geschrieben noch das System geschaffen oder als Satoshi Nakamoto gehandelt hatte. Dabei wurde umfangreiches Beweismaterial geprüft.",
+      "lead": "Der High Court in England veröffentlichte die Gründe für seine Feststellung, dass Craig Wright weder das Bitcoin-Papier geschrieben noch das System geschaffen oder als Satoshi Nakamoto gehandelt hatte. Dabei wurde umfangreiches Beweismaterial geprüft.",
       "date": "20. Mai 2024",
       "keywords": "copa craig wright satoshi nakamoto whitepaper high court gericht identität",
       "sections": {
@@ -1124,8 +1124,8 @@
     },
     "a-decade-later-repayment-begins": {
       "title": "Ein Jahrzehnt später beginnen die Rückzahlungen.",
-      "summary": "Der Insolvenzverwalter von Mt. Gox begann im Juli mit Rückzahlungen in Bitcoin und Bitcoin Cash. Die lange Zeitspanne machte die menschlichen Kosten sichtbar, wenn ein Kryptoverwahrer scheitert: verlorener Zugang, rechtliche Verfahren und Ungewissheit. Der Beginn der Rückzahlungen bedeutete nicht, dass jeder Gläubiger bezahlt worden war.",
-      "lead": "Der Insolvenzverwalter von Mt. Gox begann im Juli mit Rückzahlungen in Bitcoin und Bitcoin Cash. Die lange Zeitspanne machte die menschlichen Kosten sichtbar, wenn ein Kryptoverwahrer scheitert: verlorener Zugang, rechtliche Verfahren und Ungewissheit.",
+      "summary": "Im Juli begann der Insolvenzverwalter von Mt. Gox mit Rückzahlungen in Bitcoin und Bitcoin Cash. Die jahrelange Wartezeit zeigte den menschlichen Preis einer Verwahrungskrise: fehlender Zugriff, Rechtsverfahren und Ungewissheit. Der Beginn der Rückzahlungen bedeutete nicht, dass jeder Gläubiger bezahlt worden war.",
+      "lead": "Im Juli begann der Insolvenzverwalter von Mt. Gox mit Rückzahlungen in Bitcoin und Bitcoin Cash. Die jahrelange Wartezeit zeigte den menschlichen Preis einer Verwahrungskrise: fehlender Zugriff, Rechtsverfahren und Ungewissheit.",
       "date": "5. Juli 2024",
       "keywords": "mt gox rückzahlungen insolvenzverwalter gläubiger nobuaki kobayashi bitcoin cash sanierungsverfahren kryptoverwahrer",
       "sections": {
@@ -1136,8 +1136,8 @@
     },
     "seized-bitcoin-is-sold-under-legal-rules": {
       "title": "Beschlagnahmte Bitcoin werden nach gesetzlichen Regeln verkauft.",
-      "summary": "Sächsische Behörden verkauften fast 50.000 Bitcoin, die mit einem Strafverfahren in Verbindung standen. Der Erlös wurde für das Verfahren verwahrt. Es handelte sich um ein rechtlich geregeltes Verfahren zur Verwertung von Vermögenswerten, nicht einfach um einen staatlichen Vermögensverwalter, der den richtigen Zeitpunkt am Markt abpassen wollte.",
-      "lead": "Sächsische Behörden verkauften fast 50.000 Bitcoin, die mit einem Strafverfahren in Verbindung standen. Der Erlös wurde für das Verfahren verwahrt.",
+      "summary": "Die sächsischen Behörden verkauften knapp 50.000 Bitcoin im Zusammenhang mit einem Strafverfahren. Der Verkaufserlös wurde für das Verfahren verwahrt. Es handelte sich um ein rechtlich geregeltes Verfahren zur Verwertung von Vermögenswerten, nicht einfach um einen staatlichen Vermögensverwalter, der den richtigen Zeitpunkt am Markt abpassen wollte.",
+      "lead": "Die sächsischen Behörden verkauften knapp 50.000 Bitcoin im Zusammenhang mit einem Strafverfahren. Der Verkaufserlös wurde für das Verfahren verwahrt.",
       "date": "19. Juni bis 12. Juli 2024",
       "keywords": "sachsen sächsische staatsanwaltschaft beschlagnahmt beschlagnahme verkauf verwertung strafverfahren erlös bundeskriminalamt bka berlin",
       "sections": {
@@ -1148,8 +1148,8 @@
     },
     "hundred-thousand": {
       "title": "Eine sechsstellige Zahl wird zum öffentlichen Symbol.",
-      "summary": "Der Bitcoin notiert über 100.000 US-Dollar und findet in den großen Medien breite Beachtung. Wie 2011 die Parität mit dem Dollar wird eine runde Zahl zur kulturellen Wegmarke für einen wachsenden und politisch umstrittenen Markt.",
-      "lead": "Der Bitcoin notiert über 100.000 US-Dollar und findet in den großen Medien breite Beachtung. Wie 2011 die Parität mit dem Dollar wird eine runde Zahl zur kulturellen Wegmarke für einen wachsenden und politisch umstrittenen Markt.",
+      "summary": "Bitcoin wurde über 100.000 US-Dollar gehandelt und sorgte weit über seine Gemeinschaft hinaus für Schlagzeilen. Wie die Ein-Dollar-Marke 2011 wurde die runde Zahl zum kulturellen Zeichen eines wachsenden, politisch umstrittenen Markts.",
+      "lead": "Bitcoin wurde über 100.000 US-Dollar gehandelt und sorgte weit über seine Gemeinschaft hinaus für Schlagzeilen. Wie die Ein-Dollar-Marke 2011 wurde die runde Zahl zum kulturellen Zeichen eines wachsenden, politisch umstrittenen Markts.",
       "date": "5. Dezember 2024",
       "keywords": "hunderttausend 100000 sechsstellig bitcoin kurs preis dollar parität 2011 meilenstein symbol markt medien zählwerk zeitung",
       "sections": {
@@ -1159,8 +1159,8 @@
     },
     "mica-moves-into-application": {
       "title": "Die MiCA-Verordnung wird anwendbar.",
-      "summary": "Der Rechtsrahmen der Europäischen Union (EU) wurde im Dezember 2024 weitgehend anwendbar, während einige bestehende Anbieter nationale Übergangsregelungen nutzen konnten. Welcher rechtliche Schutz galt, hing von der Dienstleistung, dem Unternehmen und dem Zulassungsstatus ab, nicht bloß von einem bekannten Markennamen.",
-      "lead": "Der Rechtsrahmen der Europäischen Union (EU) wurde im Dezember 2024 weitgehend anwendbar, während einige bestehende Anbieter nationale Übergangsregelungen nutzen konnten. Welcher rechtliche Schutz galt, hing von der Dienstleistung, dem Unternehmen und dem Zulassungsstatus ab, nicht bloß von einem bekannten Markennamen.",
+      "summary": "MiCA galt ab Dezember 2024 weitgehend, wobei manche bestehenden Anbieter nationale Übergangsregeln nutzen konnten. Rechtlicher Schutz hing von Dienstleistung, Unternehmen und Zulassungsstatus ab, nicht nur vom Markennamen.",
+      "lead": "MiCA galt ab Dezember 2024 weitgehend, wobei manche bestehenden Anbieter nationale Übergangsregeln nutzen konnten. Rechtlicher Schutz hing von Dienstleistung, Unternehmen und Zulassungsstatus ab, nicht nur vom Markennamen.",
       "date": "30. Dezember 2024",
       "keywords": "mica verordnung eu europäische union anwendung übergangsregelung übergangsregelungen anbieter dienstleister kryptowerte zulassung token rechtsrahmen europäische kommission berlaymont brüssel",
       "sections": {
@@ -1172,8 +1172,8 @@
     },
     "el-salvador-changes-the-terms": {
       "title": "El Salvador ändert die Bedingungen.",
-      "summary": "El Salvador beschloss am 29. Januar 2025 Änderungen an seinem Bitcoin-Gesetz, mit denen die Annahme im privaten Bereich freiwillig wurde und sich der Rahmen für Steuerzahlungen änderte. Der IWF berichtete später, dass das Verbot, Steuern in Bitcoin zu zahlen, am 1. Mai in Kraft trat. Beschluss und Umsetzung waren getrennte Stufen.",
-      "lead": "El Salvador beschloss am 29. Januar 2025 Änderungen an seinem Bitcoin-Gesetz, mit denen die Annahme im privaten Bereich freiwillig wurde und sich der Rahmen für Steuerzahlungen änderte. Der IWF berichtete später, dass das Verbot, Steuern in Bitcoin zu zahlen, am 1. Mai in Kraft trat.",
+      "summary": "El Salvador änderte sein Bitcoin-Gesetz am 29. Januar 2025: Die private Annahme wurde freiwillig, die Steuerzahlungsregeln änderten sich. Der IWF berichtete später, dass das Verbot von Steuerzahlungen in Bitcoin am 1. Mai in Kraft trat. Beschluss und Umsetzung waren getrennte Stufen.",
+      "lead": "El Salvador änderte sein Bitcoin-Gesetz am 29. Januar 2025: Die private Annahme wurde freiwillig, die Steuerzahlungsregeln änderten sich. Der IWF berichtete später, dass das Verbot von Steuerzahlungen in Bitcoin am 1. Mai in Kraft trat.",
       "date": "29. Januar 2025",
       "keywords": "el salvador bitcoin gesetz reform annahme freiwillig steuern steuerzahlung dollar iwf chivo gesetzgebende versammlung parlament",
       "sections": {
@@ -1185,8 +1185,8 @@
     },
     "bybit-custody": {
       "title": "Das Verwahrrisiko überschreitet Netzwerkgrenzen.",
-      "summary": "Das FBI schrieb den Diebstahl virtueller Vermögenswerte im Wert von rund 1,5 Milliarden US-Dollar bei Bybit nordkoreanischen Akteuren zu. Nach Angaben des FBI wurde ein Teil der gestohlenen Vermögenswerte in Bitcoin und andere Vermögenswerte umgetauscht.",
-      "lead": "Das FBI schrieb den Diebstahl virtueller Vermögenswerte im Wert von rund 1,5 Milliarden US-Dollar bei Bybit nordkoreanischen Akteuren zu. Nach Angaben des FBI wurde ein Teil der gestohlenen Vermögenswerte in Bitcoin und andere Vermögenswerte umgetauscht.",
+      "summary": "Das FBI schrieb nordkoreanischen Akteuren den Diebstahl virtueller Vermögenswerte im Wert von rund 1,5 Milliarden US-Dollar bei Bybit zu. Ein Teil der Beute sei in Bitcoin und andere Vermögenswerte umgewandelt worden.",
+      "lead": "Das FBI schrieb nordkoreanischen Akteuren den Diebstahl virtueller Vermögenswerte im Wert von rund 1,5 Milliarden US-Dollar bei Bybit zu. Ein Teil der Beute sei in Bitcoin und andere Vermögenswerte umgewandelt worden.",
       "date": "21. Februar 2025",
       "keywords": "bybit fbi nordkorea nordkoreanische akteure diebstahl hack verwahrung kryptoverwahrer verwahrrisiko ethereum virtuelle vermögenswerte signatur blockchains",
       "sections": {
@@ -1197,8 +1197,8 @@
     },
     "a-government-creates-a-reserve-policy": {
       "title": "Eine Regierung schafft eine Reservepolitik.",
-      "summary": "Mit einer Executive Order wurde in den USA eine strategische Bitcoin-Reserve (Strategic Bitcoin Reserve) eingerichtet, die zunächst rechtskräftig eingezogene Bestände des Staates nutzen sollte. Die Anordnung verlangte außerdem, haushaltsneutrale Strategien für den Erwerb auszuarbeiten. Eine politische Ermächtigung ist etwas anderes als der Beweis, dass tatsächlich neue Käufe stattfanden.",
-      "lead": "Mit einer Executive Order wurde in den USA eine strategische Bitcoin-Reserve (Strategic Bitcoin Reserve) eingerichtet, die zunächst rechtskräftig eingezogene Bestände des Staates nutzen sollte. Die Anordnung verlangte außerdem, haushaltsneutrale Strategien für den Erwerb auszuarbeiten.",
+      "summary": "Eine US-Präsidentenverfügung schuf eine Strategische Bitcoin-Reserve, zunächst mit endgültig eingezogenen staatlichen Beständen. Außerdem sollten Möglichkeiten eines haushaltsneutralen Erwerbs untersucht werden. Eine politische Ermächtigung ist etwas anderes als der Beweis, dass tatsächlich neue Käufe stattfanden.",
+      "lead": "Eine US-Präsidentenverfügung schuf eine Strategische Bitcoin-Reserve, zunächst mit endgültig eingezogenen staatlichen Beständen. Außerdem sollten Möglichkeiten eines haushaltsneutralen Erwerbs untersucht werden.",
       "date": "6. März 2025",
       "keywords": "usa strategische bitcoin reserve strategic reserve executive order reservepolitik eingezogene bestände haushaltsneutral erwerb käufe finanzministerium treasury regierung",
       "sections": {
@@ -1209,8 +1209,8 @@
     },
     "the-electricity-bill-becomes-measurable": {
       "title": "Die Stromrechnung wird messbar.",
-      "summary": "Der Mining-Bericht aus Cambridge schätzte den jährlichen Stromverbrauch auf 138 TWh. Die zugehörige Umfrage untersuchte auch Energiequellen und die Bedingungen in der Branche. Die Zahlen hängen von der Abdeckung und den Methoden ab; ein saubererer Energiemix bedeutet nicht automatisch einen geringeren Gesamtstromverbrauch.",
-      "lead": "Der Mining-Bericht aus Cambridge schätzte den jährlichen Stromverbrauch auf 138 TWh. Die zugehörige Umfrage untersuchte auch Energiequellen und die Bedingungen in der Branche.",
+      "summary": "Der Cambridge-Bericht schätzte den jährlichen Stromverbrauch des Minings auf 138 TWh. Die Befragung untersuchte auch Energiequellen und Bedingungen der Branche. Die Zahlen hängen von der Abdeckung und den Methoden ab; ein saubererer Energiemix bedeutet nicht automatisch einen geringeren Gesamtstromverbrauch.",
+      "lead": "Der Cambridge-Bericht schätzte den jährlichen Stromverbrauch des Minings auf 138 TWh. Die Befragung untersuchte auch Energiequellen und Bedingungen der Branche.",
       "date": "28. April 2025",
       "keywords": "cambridge mining bericht strom stromverbrauch strombedarf stromrechnung energie energiemix twh hashrate erneuerbare kernenergie kernkraft fossile emissionen stromzähler",
       "sections": {
@@ -1221,8 +1221,8 @@
     },
     "in-kind-etps": {
       "title": "Das Innenleben der Fonds ändert sich.",
-      "summary": "Die US-Börsenaufsicht SEC erlaubt für die erfassten börsengehandelten Produkte (ETPs) auf Bitcoin und Ether die Ausgabe und Rücknahme von Anteilen gegen Sachwerte (in kind). Autorisierte Teilnehmer können die zugrunde liegenden Vermögenswerte gegen Anteile tauschen, statt nur auf Verfahren mit Barmitteln angewiesen zu sein.",
-      "lead": "Die US-Börsenaufsicht SEC erlaubt für die erfassten börsengehandelten Produkte (ETPs) auf Bitcoin und Ether die Ausgabe und Rücknahme von Anteilen gegen Sachwerte (in kind). Autorisierte Teilnehmer können die zugrunde liegenden Vermögenswerte gegen Anteile tauschen, statt nur auf Verfahren mit Barmitteln angewiesen zu sein.",
+      "summary": "Die SEC erlaubte bestimmten börsengehandelten Bitcoin- und Ether-Produkten, Anteile auch gegen die zugrunde liegenden Vermögenswerte auszugeben oder zurückzunehmen. Berechtigte Teilnehmer waren nicht mehr allein auf Barabwicklung angewiesen.",
+      "lead": "Die SEC erlaubte bestimmten börsengehandelten Bitcoin- und Ether-Produkten, Anteile auch gegen die zugrunde liegenden Vermögenswerte auszugeben oder zurückzunehmen. Berechtigte Teilnehmer waren nicht mehr allein auf Barabwicklung angewiesen.",
       "date": "29. Juli 2025",
       "keywords": "sec börsenaufsicht in kind sachwerte etp etps etf etfs börsengehandelte produkte ether ausgabe rücknahme anteile autorisierte teilnehmer fonds kryptoverwahrer",
       "sections": {
@@ -1232,8 +1232,8 @@
     },
     "the-debate-over-data-continues": {
       "title": "Die Debatte über Daten geht weiter.",
-      "summary": "Bitcoin Core 30.0 änderte die Standardeinstellungen für Transaktionen, die Daten transportieren. Die Änderung gehört zur andauernden Diskussion darüber, was Node-Software weiterleitet und was Miner aufnehmen. Diese Standardeinstellungen sind nicht dasselbe wie eine Änderung der Höchstmenge an Bitcoin oder der Regeln für gültige Blöcke.",
-      "lead": "Bitcoin Core 30.0 änderte die Standardeinstellungen für Transaktionen, die Daten transportieren. Die Änderung gehört zur andauernden Diskussion darüber, was Node-Software weiterleitet und was Miner aufnehmen.",
+      "summary": "Bitcoin Core 30.0 änderte den standardmäßigen Umgang mit Transaktionen, die Daten tragen. Damit ging die Debatte darüber weiter, was Knoten weiterleiten und was Miner in Blöcke aufnehmen. Diese Standardeinstellungen sind nicht dasselbe wie eine Änderung der Höchstmenge an Bitcoin oder der Regeln für gültige Blöcke.",
+      "lead": "Bitcoin Core 30.0 änderte den standardmäßigen Umgang mit Transaktionen, die Daten tragen. Damit ging die Debatte darüber weiter, was Knoten weiterleiten und was Miner in Blöcke aufnehmen.",
       "date": "10. Oktober 2025",
       "keywords": "bitcoin core daten datacarrier transaktionen relay richtlinie standardeinstellungen node nodes miner konsens github",
       "sections": {
@@ -1244,8 +1244,8 @@
     },
     "tax-reporting-gathers-more-information": {
       "title": "Steuerliche Meldungen erfassen mehr Informationen.",
-      "summary": "Die Regeln der DAC8-Richtlinie wurden für meldepflichtige Tätigkeiten mit Kryptowerten in der Europäischen Union (EU) anwendbar. Die Anbieter begannen, Informationen für das Meldejahr 2026 zu erheben; der erste grenzüberschreitende Austausch ist für 2027 vorgesehen. Erhebung und Meldung sind unterschiedliche Meilensteine.",
-      "lead": "Die Regeln der DAC8-Richtlinie wurden für meldepflichtige Tätigkeiten mit Kryptowerten in der Europäischen Union (EU) anwendbar. Die Anbieter begannen, Informationen für das Meldejahr 2026 zu erheben; der erste grenzüberschreitende Austausch ist für 2027 vorgesehen.",
+      "summary": "Die EU-Regeln DAC8 galten nun für meldepflichtige Krypto-Aktivitäten. Anbieter begannen Informationen für 2026 zu erfassen; der erste Austausch zwischen Ländern war für 2027 vorgesehen. Erhebung und Meldung sind unterschiedliche Meilensteine.",
+      "lead": "Die EU-Regeln DAC8 galten nun für meldepflichtige Krypto-Aktivitäten. Anbieter begannen Informationen für 2026 zu erfassen; der erste Austausch zwischen Ländern war für 2027 vorgesehen.",
       "date": "1. Januar 2026",
       "keywords": "dac8 richtlinie steuern steuermeldung meldepflicht kryptowerte eu europäische union anbieter informationsaustausch steuerbehörden steuerpflicht wallets oecd paris",
       "sections": {
@@ -1255,8 +1255,8 @@
     },
     "wallet-migration-bug": {
       "title": "Die Migration kann so gefährlich sein wie die Aufbewahrung.",
-      "summary": "Bitcoin Core warnt, dass ein seltener Fehler bei der Migration älterer Wallets (Legacy-Wallets) in den Versionen 30.0 und 30.1 nicht zugehörige Dateien im Wallet-Verzeichnis löschen kann. Die betroffenen Binärdateien werden bis zu einer Korrektur aus den offiziellen Bezugsquellen entfernt.",
-      "lead": "Bitcoin Core warnt, dass ein seltener Fehler bei der Migration älterer Wallets (Legacy-Wallets) in den Versionen 30.0 und 30.1 nicht zugehörige Dateien im Wallet-Verzeichnis löschen kann. Die betroffenen Binärdateien werden bis zu einer Korrektur aus den offiziellen Bezugsquellen entfernt.",
+      "summary": "Bitcoin Core warnte vor einem seltenen Fehler bei der Übertragung älterer Wallets in den Versionen 30.0 und 30.1, der Dateien im Wallet-Verzeichnis, die nichts mit der Migration zu tun hatten, löschen konnte. Betroffene Programme wurden bis zur Korrektur aus dem offiziellen Downloadangebot entfernt.",
+      "lead": "Bitcoin Core warnte vor einem seltenen Fehler bei der Übertragung älterer Wallets in den Versionen 30.0 und 30.1, der Dateien im Wallet-Verzeichnis, die nichts mit der Migration zu tun hatten, löschen konnte. Betroffene Programme wurden bis zur Korrektur aus dem offiziellen Downloadangebot entfernt.",
       "date": "5. Januar 2026",
       "keywords": "bitcoin core wallet wallets migration legacy fehler dateien löschen verzeichnis warnung binärdateien backups schlüssel verwahrrisiko bestätigungsdialog",
       "sections": {
@@ -1267,8 +1267,8 @@
     },
     "brazil-s-framework-reaches-supervision": {
       "title": "Brasiliens Rechtsrahmen erreicht die Aufsichtsphase.",
-      "summary": "Die brasilianische Zentralbank nennt die Resolution 520 von 2025 als maßgebliche Regelung für Dienstleister für virtuelle Vermögenswerte und bestätigt ihre Rolle bei Zulassung und Aufsicht. Dies knüpft an das Gesetz von 2022 an und zeigt den Abstand zwischen Gesetzgebung und operativen Regeln.",
-      "lead": "Die brasilianische Zentralbank nennt die Resolution 520 von 2025 als maßgebliche Regelung für Dienstleister für virtuelle Vermögenswerte und bestätigt ihre Rolle bei Zulassung und Aufsicht. Dies knüpft an das Gesetz von 2022 an und zeigt den Abstand zwischen Gesetzgebung und operativen Regeln.",
+      "summary": "Brasiliens Zentralbank benannte Resolution 520 von 2025 als Regelwerk für Dienstleister virtueller Vermögenswerte und bestätigte ihre Zulassungs- und Aufsichtsfunktion. Auf das Gesetz von 2022 folgte damit ein Schritt zur praktischen Umsetzung.",
+      "lead": "Brasiliens Zentralbank benannte Resolution 520 von 2025 als Regelwerk für Dienstleister virtueller Vermögenswerte und bestätigte ihre Zulassungs- und Aufsichtsfunktion. Auf das Gesetz von 2022 folgte damit ein Schritt zur praktischen Umsetzung.",
       "date": "2. Februar 2026",
       "keywords": "brasilien zentralbank banco central do brasil resolution 519 520 521 dienstleister virtuelle vermögenswerte zulassung aufsicht gesetz brasilia brasília",
       "sections": {
@@ -1280,8 +1280,8 @@
     },
     "twenty-million": {
       "title": "Der größte Teil der Emission liegt bereits hinter uns.",
-      "summary": "Der Zeitplan der Blocksubvention erreichte im März 2026 rund 20 Millionen Bitcoin. Die verbleibende Emission verteilt sich auf immer kleinere Belohnungen.",
-      "lead": "Der Zeitplan der Blocksubvention erreichte im März 2026 rund 20 Millionen Bitcoin. Die verbleibende Emission verteilt sich auf immer kleinere Belohnungen.",
+      "summary": "Im März 2026 erreichte der Plan der Blocksubventionen etwa 20 Millionen Bitcoin. Die noch ausstehenden neuen Einheiten sollen über immer kleinere Blockbelohnungen hinzukommen.",
+      "lead": "Im März 2026 erreichte der Plan der Blocksubventionen etwa 20 Millionen Bitcoin. Die noch ausstehenden neuen Einheiten sollen über immer kleinere Blockbelohnungen hinzukommen.",
       "date": "9. März 2026",
       "keywords": "zwanzig millionen 20 emission blocksubvention belohnungen angebot umlauf verlorene schlüssel knappheit zeitplan",
       "sections": {
@@ -1291,8 +1291,8 @@
     },
     "sec-interpretation-2026": {
       "title": "Behörden erläutern, wie sie das Gesetz lesen.",
-      "summary": "Die US-Börsenaufsicht SEC veröffentlicht eine Auslegung der bundesrechtlichen Wertpapiergesetze mit Blick auf Kryptowerte, ergänzt durch dazugehörige Leitlinien der US-Derivateaufsicht CFTC. Das Dokument erörtert Kategorien von Vermögenswerten und Transaktionen, darunter Unterscheidungen, die für Bitcoin und für Mining mit Proof of Work relevant sind.",
-      "lead": "Die US-Börsenaufsicht SEC veröffentlicht eine Auslegung der bundesrechtlichen Wertpapiergesetze mit Blick auf Kryptowerte, ergänzt durch dazugehörige Leitlinien der US-Derivateaufsicht CFTC. Das Dokument erörtert Kategorien von Vermögenswerten und Transaktionen, darunter Unterscheidungen, die für Bitcoin und für Mining mit Proof of Work relevant sind.",
+      "summary": "Die SEC veröffentlichte eine Auslegung des US-Bundeswertpapierrechts für Kryptowerte, ergänzt durch Hinweise der CFTC. Es ging um Vermögenswert- und Transaktionstypen, einschließlich Unterscheidungen für Bitcoin und Proof-of-Work-Mining.",
+      "lead": "Die SEC veröffentlichte eine Auslegung des US-Bundeswertpapierrechts für Kryptowerte, ergänzt durch Hinweise der CFTC. Es ging um Vermögenswert- und Transaktionstypen, einschließlich Unterscheidungen für Bitcoin und Proof-of-Work-Mining.",
       "date": "17. März 2026",
       "keywords": "sec cftc auslegung wertpapiergesetze wertpapierrecht kryptowerte proof of work mining investmentvertrag börsenaufsicht derivateaufsicht leitlinien",
       "sections": {
@@ -1303,8 +1303,8 @@
     },
     "maintenance-continues-behind-the-scenes": {
       "title": "Die Wartung geht hinter den Kulissen weiter.",
-      "summary": "Bitcoin Core 31.0 führte neben Fehlerkorrekturen und anderen Änderungen eine neu gestaltete Verwaltung von Gruppen unbestätigter Transaktionen ein. Diese Geschichte handelt von der Wartung eines Systems, auf das sich Menschen verlassen. Ein Software-Release ist für sich genommen keine Änderung der monetären Regeln von Bitcoin.",
-      "lead": "Bitcoin Core 31.0 führte neben Fehlerkorrekturen und anderen Änderungen eine neu gestaltete Verwaltung von Gruppen unbestätigter Transaktionen ein. Diese Geschichte handelt von der Wartung eines Systems, auf das sich Menschen verlassen.",
+      "summary": "Bitcoin Core 31.0 führte eine neue Verwaltung von Gruppen wartender Transaktionen ein. Zusammen mit Fehlerkorrekturen und weiteren Änderungen gehört sie zur laufenden Pflege einer Software, auf die Menschen angewiesen sind. Ein Software-Release ist für sich genommen keine Änderung der monetären Regeln von Bitcoin.",
+      "lead": "Bitcoin Core 31.0 führte eine neue Verwaltung von Gruppen wartender Transaktionen ein. Zusammen mit Fehlerkorrekturen und weiteren Änderungen gehört sie zur laufenden Pflege einer Software, auf die Menschen angewiesen sind.",
       "date": "19. April 2026",
       "keywords": "bitcoin core mempool cluster transaktionen wartung release fehlerkorrekturen node server werkbank",
       "sections": {
@@ -1314,8 +1314,8 @@
     },
     "europe-s-longest-transition-ends": {
       "title": "Europas längste Übergangsfrist endet.",
-      "summary": "Die späteste EU-weite Frist für die Übergangsregelungen der MiCA-Verordnung war erreicht. Die ESMA, die europäische Wertpapieraufsicht, erläuterte ihre Erwartungen an die Zulassung und an einen geordneten Ausstieg. Für Nutzer lautete die praktische Frage, welche juristische Person ihre Vermögenswerte hielt und was geschehen würde, wenn ein Anbieter nicht weitermachen konnte.",
-      "lead": "Die späteste EU-weite Frist für die Übergangsregelungen der MiCA-Verordnung war erreicht. Die ESMA, die europäische Wertpapieraufsicht, erläuterte ihre Erwartungen an die Zulassung und an einen geordneten Ausstieg.",
+      "summary": "Die letzte EU-weite Frist für MiCA-Übergangsregelungen lief ab. Die ESMA erläuterte ihre Erwartungen an Anbieter, die eine Zulassung anstrebten oder geordnet aus dem Markt ausscheiden wollten. Für Nutzer lautete die praktische Frage, welche juristische Person ihre Vermögenswerte hielt und was geschehen würde, wenn ein Anbieter nicht weitermachen konnte.",
+      "lead": "Die letzte EU-weite Frist für MiCA-Übergangsregelungen lief ab. Die ESMA erläuterte ihre Erwartungen an Anbieter, die eine Zulassung anstrebten oder geordnet aus dem Markt ausscheiden wollten.",
       "date": "1. Juli 2026",
       "keywords": "mica verordnung übergangsregelung übergangsfrist frist esma eu zulassung anbieter geordneter ausstieg europäisches parlament europaflaggen",
       "sections": {
@@ -1326,8 +1326,8 @@
     },
     "bip110-split": {
       "title": "Ein Vorschlag wird nicht zur gemeinsamen Regel.",
-      "summary": "Der Vorschlag BIP 110 sah befristete Beschränkungen für bestimmte Daten in Bitcoin-Blöcken vor. Sein eigenes Änderungsprotokoll verzeichnet, dass er am 9. August 2026 nach einem Chain Split und ins Stocken geratenem Mining geschlossen wurde. Der Vorschlag wurde nicht zu den gemeinsamen Regeln der dominanten Kette von Bitcoin.",
-      "lead": "Der Vorschlag BIP 110 sah befristete Beschränkungen für bestimmte Daten in Bitcoin-Blöcken vor. Sein eigenes Änderungsprotokoll verzeichnet, dass er am 9. August 2026 nach einem Chain Split und ins Stocken geratenem Mining geschlossen wurde.",
+      "summary": "BIP 110 schlug vorübergehende Einschränkungen bestimmter Daten in Bitcoin-Blöcken vor. Laut eigenem Änderungsprotokoll wurde der Vorschlag am 9. August 2026 nach einer Kettenteilung und stockendem Mining geschlossen. Der Vorschlag wurde nicht zu den gemeinsamen Regeln der dominanten Kette von Bitcoin.",
+      "lead": "BIP 110 schlug vorübergehende Einschränkungen bestimmter Daten in Bitcoin-Blöcken vor. Laut eigenem Änderungsprotokoll wurde der Vorschlag am 9. August 2026 nach einer Kettenteilung und stockendem Mining geschlossen.",
       "date": "9. August 2026",
       "keywords": "bip 110 bip110 vorschlag chain split spaltung kette daten blöcke beschränkungen mining dominante kette änderungsprotokoll kampagne",
       "sections": {
@@ -1338,8 +1338,8 @@
     },
     "clarity-cloture": {
       "title": "Eine Verfahrenshürde ist kein fertiges Gesetz.",
-      "summary": "Ein Versuch, den Digital Asset Market Clarity Act im US-Senat voranzubringen, scheitert an einer Verfahrensabstimmung. Bei der Abstimmung ging es darum, ob die Beratung des Gesetzentwurfs fortgesetzt werden sollte, nicht darum, ob sein gesamter Inhalt Gesetz werden sollte.",
-      "lead": "Ein Versuch, den Digital Asset Market Clarity Act im US-Senat voranzubringen, scheitert an einer Verfahrensabstimmung. Bei der Abstimmung ging es darum, ob die Beratung des Gesetzentwurfs fortgesetzt werden sollte, nicht darum, ob sein gesamter Inhalt Gesetz werden sollte.",
+      "summary": "Ein Versuch, den Digital Asset Market Clarity Act im US-Senat voranzubringen, scheiterte an einer Verfahrensabstimmung. Es ging um die weitere Beratung, nicht darum, den gesamten Entwurf zum Gesetz zu machen.",
+      "lead": "Ein Versuch, den Digital Asset Market Clarity Act im US-Senat voranzubringen, scheiterte an einer Verfahrensabstimmung. Es ging um die weitere Beratung, nicht darum, den gesamten Entwurf zum Gesetz zu machen.",
       "date": "15. September 2026",
       "keywords": "clarity act digital asset market clarity act senat us senat cloture verfahrensabstimmung abstimmung gesetzentwurf kongress sitzungssaal",
       "sections": {
@@ -1349,8 +1349,8 @@
     },
     "the-national-experiment-keeps-changing": {
       "title": "Das nationale Experiment verändert sich weiter.",
-      "summary": "Der IWF berichtete, dass die Mehrheitsbeteiligung an Chivo und die Kontrolle darüber auf einen privaten Betreiber übergegangen waren, während das verbleibende Engagement der öffentlichen Hand weiterhin Aufmerksamkeit erforderte. Dieser Nachtrag zeigt, warum Geschichten über die Verbreitung Aktualisierungen brauchen: Eigentum, Pflichten und tatsächliche Nutzung können sich nach dem Start ändern.",
-      "lead": "Der IWF berichtete, dass die Mehrheitsbeteiligung an Chivo und die Kontrolle darüber auf einen privaten Betreiber übergegangen waren, während das verbleibende Engagement der öffentlichen Hand weiterhin Aufmerksamkeit erforderte. Dieser Nachtrag zeigt, warum Geschichten über die Verbreitung Aktualisierungen brauchen: Eigentum, Pflichten und tatsächliche Nutzung können sich nach dem Start ändern.",
+      "summary": "Der IWF berichtete, dass Mehrheitseigentum und Kontrolle bei Chivo auf einen privaten Betreiber übergegangen waren. Verbleibende öffentliche Risiken erforderten weiter Aufmerksamkeit. Nach dem Start können sich Eigentum, Verpflichtungen und tatsächliche Nutzung ändern.",
+      "lead": "Der IWF berichtete, dass Mehrheitseigentum und Kontrolle bei Chivo auf einen privaten Betreiber übergegangen waren. Verbleibende öffentliche Risiken erforderten weiter Aufmerksamkeit.",
       "date": "1. Oktober 2026",
       "keywords": "el salvador chivo iwf wallet privater betreiber eigentum kontrolle mehrheitsbeteiligung staat terminal zahlungsinfrastruktur verbreitung",
       "sections": {
@@ -1361,8 +1361,8 @@
     },
     "core32-1": {
       "title": "Ein Release dokumentiert die Entscheidung, zu warten.",
-      "summary": "Bitcoin Core 32.1 erscheint, nachdem Version 32.0 im Code-Repository markiert, wegen spät aufgetretener Probleme aber nicht vollständig veröffentlicht worden ist. Das neue Release enthält Fehlerkorrekturen sowie Änderungen an Gebührenschätzungen und Wallet-Werkzeugen.",
-      "lead": "Bitcoin Core 32.1 erscheint, nachdem Version 32.0 im Code-Repository markiert, wegen spät aufgetretener Probleme aber nicht vollständig veröffentlicht worden ist. Das neue Release enthält Fehlerkorrekturen sowie Änderungen an Gebührenschätzungen und Wallet-Werkzeugen.",
+      "summary": "Bitcoin Core 32.1 erschien, nachdem Version 32.0 im Repository markiert, wegen spät entdeckter Probleme aber nicht vollständig veröffentlicht worden war. Die neue Version brachte Korrekturen und Änderungen an Gebührenschätzungen und Wallet-Werkzeugen.",
+      "lead": "Bitcoin Core 32.1 erschien, nachdem Version 32.0 im Repository markiert, wegen spät entdeckter Probleme aber nicht vollständig veröffentlicht worden war. Die neue Version brachte Korrekturen und Änderungen an Gebührenschätzungen und Wallet-Werkzeugen.",
       "date": "27. Oktober 2026",
       "keywords": "bitcoin core release version versionsnummer veröffentlichung repository gebührenschätzung gebühren wallet werkzeuge fehlerkorrekturen verzögerung",
       "sections": {
@@ -1372,8 +1372,8 @@
     },
     "custody-risk-returns-to-the-headlines": {
       "title": "Das Verwahrrisiko ist wieder in den Schlagzeilen.",
-      "summary": "Binance meldete einen schwerwiegenden Sicherheitsvorfall, und das FBI schrieb den Diebstahl nordkoreanischen Akteuren zu. Die Kryptobörse beschrieb Verluste bei mehreren Vermögenswerten, darunter Bitcoin, und erklärte, für sie aufzukommen. Ermittlungen und eine unabhängige Prüfung liefen zum Stichtag noch.",
-      "lead": "Binance meldete einen schwerwiegenden Sicherheitsvorfall, und das FBI schrieb den Diebstahl nordkoreanischen Akteuren zu. Die Kryptobörse beschrieb Verluste bei mehreren Vermögenswerten, darunter Bitcoin, und erklärte, für sie aufzukommen.",
+      "summary": "Binance meldete einen schweren Sicherheitsvorfall; das FBI schrieb den Diebstahl nordkoreanischen Akteuren zu. Die Börse berichtete von Verlusten in mehreren Vermögenswerten, darunter Bitcoin, und erklärte, diese zu übernehmen. Ermittlungen und eine unabhängige Prüfung liefen zum Stichtag noch.",
+      "lead": "Binance meldete einen schweren Sicherheitsvorfall; das FBI schrieb den Diebstahl nordkoreanischen Akteuren zu. Die Börse berichtete von Verlusten in mehreren Vermögenswerten, darunter Bitcoin, und erklärte, diese zu übernehmen.",
       "date": "29. Oktober bis 3. November 2026",
       "keywords": "binance kryptobörse sicherheitsvorfall sicherheitsleck hack diebstahl fbi nordkorea verluste verwahrung verwahrrisiko hardware sicherheitsmodul ermittlungen",
       "sections": {
@@ -1384,8 +1384,8 @@
     },
     "fifth-halving": {
       "title": "Der nächste Schritt ist in Blöcken festgeschrieben.",
-      "summary": "Nach den aktuellen Regeln senkt Block 1.050.000 die Subvention von 3,125 auf 1,5625 BTC. Die Jahreszahl ist eine Schätzung, kein fester Termin.",
-      "lead": "Nach den aktuellen Regeln senkt Block 1.050.000 die Subvention von 3,125 auf 1,5625 BTC. Die Jahreszahl ist eine Schätzung, kein fester Termin.",
+      "summary": "Nach den heutigen Regeln sinkt bei Block 1.050.000 die Blocksubvention von 3,125 auf 1,5625 BTC. Das Jahr 2028 ist eine Schätzung, kein fester Kalendertermin.",
+      "lead": "Nach den heutigen Regeln sinkt bei Block 1.050.000 die Blocksubvention von 3,125 auf 1,5625 BTC. Das Jahr 2028 ist eine Schätzung, kein fester Kalendertermin.",
       "date": "Voraussichtlich um 2028",
       "assumption": "Nach den aktuellen Konsensregeln; die Kalenderdaten sind geschätzt.",
       "keywords": "fünftes halving halving block 1050000 blocksubvention subvention btc emission miner transaktionsgebühren schätzung kalender halbierung",
@@ -1396,8 +1396,8 @@
     },
     "issuance-ends": {
       "title": "Wenn die Neuemission endet.",
-      "summary": "Nach den aktuellen Regeln fällt die letzte positive Blocksubvention bei Blockhöhe 6.929.999 an. Ab Block 6.930.000 beträgt die Subvention null; Blöcke können weiterhin Transaktionen enthalten.",
-      "lead": "Nach den aktuellen Regeln fällt die letzte positive Blocksubvention bei Blockhöhe 6.929.999 an. Ab Block 6.930.000 beträgt die Subvention null; Blöcke können weiterhin Transaktionen enthalten.",
+      "summary": "Nach den heutigen Regeln hat Block 6.929.999 die letzte positive Blocksubvention. Ab Block 6.930.000 entstehen darüber keine neuen Bitcoin mehr; Blöcke können dennoch Transaktionen enthalten.",
+      "lead": "Nach den heutigen Regeln hat Block 6.929.999 die letzte positive Blocksubvention. Ab Block 6.930.000 entstehen darüber keine neuen Bitcoin mehr; Blöcke können dennoch Transaktionen enthalten.",
       "date": "Schätzungsweise um 2140",
       "assumption": "Nach den aktuellen Konsensregeln; die Kalenderdaten sind geschätzt.",
       "keywords": "ende der emission neuemission blocksubvention subvention blockhöhe 2140 transaktionsgebühren miner 21 millionen mining argo blockchain mirabel",
@@ -1408,80 +1408,80 @@
     },
     "ctv": {
       "title": "Ausgaben können einer Vorlage folgen.",
-      "summary": "CTV schlägt vor, dass sich ein Output auf eine Vorlage für eine spätere ausgebende Transaktion festlegen kann.",
-      "lead": "CTV schlägt vor, dass sich ein Output auf eine Vorlage für eine spätere ausgebende Transaktion festlegen kann.",
+      "summary": "Stell dir vor, es gäbe im Voraus ein Muster dafür, wie Geld später ausgegeben werden kann. CTV schlägt vor, eine Bitcoin-Ausgabe an ein solches Transaktionsmuster zu binden.",
+      "lead": "Stell dir vor, es gäbe im Voraus ein Muster dafür, wie Geld später ausgegeben werden kann. CTV schlägt vor, eine Bitcoin-Ausgabe an ein solches Transaktionsmuster zu binden.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "ctv vorlage template ausgabebedingungen output transaktion vault vaults tresor tresortür signatur vorschlag",
       "sections": {
         "howTheIdeaWorks": "Heute kann eine Ausgabebedingung eine gültige Signatur verlangen. Dieser Vorschlag würde eine Möglichkeit hinzufügen, zu prüfen, ob Teile der nächsten Transaktion einer zuvor gewählten Vorlage entsprechen. Stell dir vor, du legst für Mittel eine Route fest, bevor sie bewegt werden. Das kann jemandem, der eine Wallet entwirft, helfen, Sicherungen einzubauen, doch eine im Voraus festgelegte Route kann auch unpraktisch sein, wenn sich die Umstände ändern.",
-        "whyItMatters": "Der Vorschlag könnte Designs für Vaults oder die Koordination künftiger Transaktionen unterstützen, mit Zielkonflikten bei Flexibilität und Umsetzung.",
-        "whatTheEvidenceDoesNotProve": "Ein Entwurf, ein Aktivierungsclient oder Signale von Minern belegen keine Übernahme durch das Netzwerk."
+        "whyItMatters": "Bei der Entwicklung von Wallets ließen sich Schutzmechanismen vorsehen, die einen späteren Weg des Geldes festlegen, oder mehrere künftige Transaktionen koordinieren. Das hat auch Nachteile: Ein fester Plan kann unflexibler sein, und die Technik muss erst umgesetzt werden.",
+        "whatTheEvidenceDoesNotProve": "Ein schriftlicher Entwurf, Software für eine mögliche Aktivierung oder Unterstützungssignale von Minern beweisen noch nicht, dass das Netzwerk die Idee übernommen hat."
       }
     },
     "csfs": {
       "title": "Eine Signatur könnte übergebene Daten prüfen.",
-      "summary": "CHECKSIGFROMSTACK schlägt vor, eine Signatur gegen eine Nachricht zu prüfen, die einem Skript übergeben wird.",
-      "lead": "CHECKSIGFROMSTACK schlägt vor, eine Signatur gegen eine Nachricht zu prüfen, die einem Skript übergeben wird.",
+      "summary": "Was wäre, wenn ein Bitcoin-Skript die Signatur einer eigens bereitgestellten Nachricht prüfen könnte? Genau das schlägt CHECKSIGFROMSTACK vor.",
+      "lead": "Was wäre, wenn ein Bitcoin-Skript die Signatur einer eigens bereitgestellten Nachricht prüfen könnte? Genau das schlägt CHECKSIGFROMSTACK vor.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "csfs checksigfromstack signatur signaturen nachricht skript daten wachssiegel vorschlag ausgabebedingungen",
       "sections": {
         "whyCheckingAMessageIsDifferent": "Normalerweise prüft Bitcoin Signaturen, um eine Transaktion zu autorisieren. Dieser Vorschlag würde es einem Skript ermöglichen, eine Signatur gegen übergebene Daten zu prüfen. Der Unterschied ist wichtig für alle, die komplexere Ausgaberegeln bauen: Eine Signatur könnte eine weitere Bedingung innerhalb eines größeren Designs stützen. Die Operation allein sagt dem Netzwerk nicht, ob eine Aussage von außen wahr ist.",
-        "whyItMatters": "Die Operation ließe sich mit anderen Designs kombinieren, um zusätzliche Ausgabebedingungen auszudrücken. Ihr Nutzen hängt von der umgebenden Konstruktion ab.",
+        "whyItMatters": "Stell dir eine weitere Bedingung vor, die vor einer Zahlung erfüllt sein muss. Das vorgeschlagene Werkzeug könnte zusammen mit anderen Bausteinen solche Bedingungen ausdrücken. Wie nützlich es wäre, hängt vom gesamten Zusammenspiel ab.",
         "whatTheEvidenceDoesNotProve": "Eine mögliche Anwendung ist weder ein eingesetztes Produkt noch eine aktivierte Konsensregel."
       }
     },
     "opcat": {
       "title": "Aus zwei Datenstücken könnte eines werden.",
-      "summary": "OP_CAT schlägt vor, zwei Werte innerhalb eines Skripts zu verbinden. In den geprüften Unterlagen ist die Spezifikation als abgeschlossen (Complete) markiert.",
-      "lead": "OP_CAT schlägt vor, zwei Werte innerhalb eines Skripts zu verbinden. In den geprüften Unterlagen ist die Spezifikation als abgeschlossen (Complete) markiert.",
+      "summary": "OP_CAT schlägt vor, zwei Datenstücke in einem Bitcoin-Skript zu verbinden. Die geprüfte Dokumentation bezeichnet die Spezifikation als abgeschlossen, nicht als notwendigerweise übernommen.",
+      "lead": "OP_CAT schlägt vor, zwei Datenstücke in einem Bitcoin-Skript zu verbinden. Die geprüfte Dokumentation bezeichnet die Spezifikation als abgeschlossen, nicht als notwendigerweise übernommen.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "opcat op cat verketten verkettung verbinden daten werte skript baustein spezifikation vorschlag lettern buchdruck",
       "sections": {
         "aSmallToolWithAWiderDebate": "Zwei Datenstücke zu verbinden klingt alltäglich. In einem Ausgabeskript kann ein kleiner Baustein jedoch andere Konstruktionen möglich machen. Deshalb geht es in der Diskussion um mehr als einen kurzen Befehl. Entwickler müssen Kombinationen, Ressourcengrenzen und Fehlerfälle prüfen. Für die meisten Menschen käme ein etwaiger praktischer Nutzen über darauf aufbauende Wallets oder Dienste, nicht über die direkte Nutzung des Befehls.",
-        "whyItMatters": "Eine kleine Operation kann komplexere Konstruktionen ermöglichen. Die Prüfung muss die daraus entstehenden Fähigkeiten ebenso berücksichtigen wie die Einfachheit der Operation selbst.",
-        "whatTheEvidenceDoesNotProve": "Der Status Complete (abgeschlossen) beschreibt die Spezifikation, nicht eine Aktivierung im Mainnet oder eine Einigung in der Community."
+        "whyItMatters": "Ein einfaches Werkzeug kann viel aufwendigere Konstruktionen ermöglichen. Bei der Prüfung zählt deshalb nicht allein, wie schlicht der einzelne Befehl ist, sondern auch, was in Kombination mit anderen daraus entstehen könnte.",
+        "whatTheEvidenceDoesNotProve": "Die Bezeichnung Complete beschreibt den Stand der schriftlichen Spezifikation. Sie bedeutet weder, dass die Änderung im Hauptnetz aktiv ist, noch dass sich die Gemeinschaft darauf geeinigt hat."
       }
     },
     "anyprevout": {
       "title": "Eine Kanalaktualisierung könnte sich leichter wiederverwenden lassen.",
-      "summary": "ANYPREVOUT schlägt Signaturen vor, die sich nicht auf den genauen vorherigen Output festlegen, der ausgegeben wird.",
-      "lead": "ANYPREVOUT schlägt Signaturen vor, die sich nicht auf den genauen vorherigen Output festlegen, der ausgegeben wird.",
+      "summary": "ANYPREVOUT schlägt Signaturen vor, die sich nicht an genau die vorherige Ausgabe binden, die ausgegeben wird. Es ist eine vorgeschlagene Änderung, nicht die geltende Regel.",
+      "lead": "ANYPREVOUT schlägt Signaturen vor, die sich nicht an genau die vorherige Ausgabe binden, die ausgegeben wird. Es ist eine vorgeschlagene Änderung, nicht die geltende Regel.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "anyprevout signaturen output outputs zahlungskanäle kanal lightning eltoo kanalaktualisierung christian decker vorschlag",
       "sections": {
         "whatThisCouldChangeForPayments": "Eine gewöhnliche Transaktion verweist auf bestimmte frühere Outputs. Die vorgeschlagenen Signaturregeln lockern einen Teil dieser Verbindung, sodass eine passende Aktualisierung in einer größeren Konstruktion mit kompatiblen Outputs funktionieren kann. Das ist für die Forschung zu Zahlungskanälen und zum Ersetzen älterer Zustände relevant. Wallet-Software, Kanaldesign und eine sorgfältige Einführung wären trotzdem nötig. Ein Vorschlag im Repository ändert nicht die Kanäle, die Menschen heute nutzen.",
-        "whyItMatters": "Kompatible Transaktionen könnten in Designs für Zahlungsaktualisierungen, die nicht im Bitcoin-Netzwerk verbucht werden, neu gebunden werden; das würde verändern, wie die Beteiligten ihren Zustand verwalten.",
+        "whyItMatters": "Bei Zahlungen außerhalb der Bitcoin-Blockchain müssen die Beteiligten den aktuellen Zahlungsstand im Blick behalten. Der Vorschlag könnte geeignete Transaktionen mit anderen kompatiblen früheren Ausgängen verknüpfen lassen und so verändern, wie diese Aktualisierungen verwaltet werden.",
         "whatTheEvidenceDoesNotProve": "Dies ist ein Vorschlag im Entwurfsstadium. Er bringt einen bestehenden Lightning-Kanal nicht automatisch dazu, einen neuen Aktualisierungsmechanismus zu nutzen."
       }
     },
     "consensus-cleanup": {
       "title": "Wartung kann bis zu den Regeln selbst reichen.",
-      "summary": "Consensus Cleanup schlägt eine Gruppe von Änderungen vor, die seit Langem bekannte Grenzfälle angehen. Die geprüfte Spezifikation ist als abgeschlossen (Complete) markiert.",
-      "lead": "Consensus Cleanup schlägt eine Gruppe von Änderungen vor, die seit Langem bekannte Grenzfälle angehen. Die geprüfte Spezifikation ist als abgeschlossen (Complete) markiert.",
+      "summary": "Consensus Cleanup bündelt Korrekturvorschläge für seit Langem bestehende seltene Grenzfälle der Bitcoin-Regeln. Die geprüfte Spezifikation gilt als abgeschlossen; allein daraus folgt keine Übernahme durch das Netzwerk.",
+      "lead": "Consensus Cleanup bündelt Korrekturvorschläge für seit Langem bestehende seltene Grenzfälle der Bitcoin-Regeln. Die geprüfte Spezifikation gilt als abgeschlossen; allein daraus folgt keine Übernahme durch das Netzwerk.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "consensus cleanup bereinigung konsensregeln timewarp soft fork validierung grenzfälle wartung vorschlag antoine poinsot",
       "sections": {
         "whyMaintenanceIsASocialQuestionToo": "Ein Netzwerk muss Transaktionen und Blöcke einheitlich prüfen. Ungewöhnliche Fälle können diese Arbeit erschweren oder Schwächen in den Regeln offenlegen. Der Vorschlag bündelt mehrere Reparaturen, statt eine neue Funktion für Verbraucher anzubieten. Selbst Wartung erfordert Prüfung und Abstimmung: Unabhängige Nutzer müssen entscheiden, welche Software und welche Regeln sie akzeptieren. Eine Änderung als Bereinigung (Cleanup) zu bezeichnen, macht die Prüfung ihrer Folgen nicht überflüssig.",
-        "whyItMatters": "Der Vorschlag nimmt Timewarp, aufwendige Validierung und andere Schwachstellen ins Visier. Regeln, die für die meisten Nutzer unsichtbar scheinen, können für die Widerstandsfähigkeit des gemeinsamen Systems wichtig sein.",
+        "whyItMatters": "Die Änderungen sollen Schwachstellen beheben, die den meisten Nutzern kaum auffallen, darunter die Manipulation von Blockzeitstempeln (Timewarp) und ungewöhnlich aufwendige Prüfungen. Regeln, die im Hintergrund wirken, können für die Widerstandsfähigkeit des gemeinsamen Systems wichtig sein.",
         "whatTheEvidenceDoesNotProve": "Eine abgeschlossene Spezifikation ist keine aktivierte Soft Fork. Hier wird kein Aktivierungsdatum genannt."
       }
     },
     "p2mr": {
       "title": "Vorbereitung auf eine andere Art von Angriff.",
-      "summary": "Pay-to-Merkle-Root schlägt einen neuen Output-Typ ähnlich wie Taproot vor, bei dem der Ausgabepfad über den Schlüssel entfällt.",
-      "lead": "Pay-to-Merkle-Root schlägt einen neuen Output-Typ ähnlich wie Taproot vor, bei dem der Ausgabepfad über den Schlüssel entfällt.",
+      "summary": "Pay-to-Merkle-Root schlägt eine neue Art von Bitcoin-Ausgabe ähnlich wie Taproot vor, jedoch ohne dessen Ausgabepfad direkt über einen Schlüssel.",
+      "lead": "Pay-to-Merkle-Root schlägt eine neue Art von Bitcoin-Ausgabe ähnlich wie Taproot vor, jedoch ohne dessen Ausgabepfad direkt über einen Schlüssel.",
       "date": "Kein Aktivierungsdatum",
       "assumption": "Kein Aktivierungsdatum. Der Status als Vorschlag bedeutet keine Übernahme durch das Netzwerk.",
       "keywords": "p2mr pay to merkle root taproot quantencomputer quantencomputing quantenangriffe öffentliche schlüssel kryptografie migration vorschlag output",
       "sections": {
         "protectionHasMoreThanOneLayer": "Taproot bietet einen Ausgabeweg über einen Schlüssel und einen über ein Skript. Dieser Vorschlag entfernt den direkten Weg über den Schlüssel und legt sich stattdessen auf einen Baum von Skripten fest. Eine Form der Schlüsseloffenlegung zu verringern, kann nützlich sein, ohne jedes kryptografische Risiko zu beseitigen. Signaturen, alte Outputs, die Migration von Wallets und die Art, wie Mittel letztlich ausgegeben werden, bleiben Teil des größeren Problems. Aus diesem Vorschlag ergibt sich kein verlässliches Kalenderdatum für einen Angriff.",
-        "whyItMatters": "Der Entwurf geht einige Risiken an, die entstehen, wenn öffentliche Schlüssel lange offenliegen. Er ist Teil einer breiteren Diskussion über Kryptografie und Migration.",
-        "whatTheEvidenceDoesNotProve": "Der Vorschlag ist kein vollständiger Schutz vor Quantenangriffen und legt kein Datum fest, ab dem Quantenangriffe praktisch möglich werden. Er bleibt etwas anderes als eine aktivierte Netzwerkregel."
+        "whyItMatters": "Eine Sorge betrifft die Zeit, in der öffentliche Schlüssel offengelegt sind. Der Entwurf soll einen Teil dieser Risiken verringern und gehört zu einer breiteren Diskussion über Kryptografie und die Umstellung von Wallets und Geldbeständen auf andere Verfahren.",
+        "whatTheEvidenceDoesNotProve": "Der Vorschlag würde keinen vollständigen Schutz vor Quantencomputern bieten. Er sagt auch nicht, wann Angriffe mit solchen Computern praktisch möglich werden könnten. Und er ist noch keine aktive Netzwerkregel."
       }
     }
   }

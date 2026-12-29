@@ -53,7 +53,7 @@ OWASP Top 10:2025 was finalized in January 2026 ([owasp.org/Top10/2025/](https:/
 For the API surface specifically:
 
 - **API1: Broken Object Level Authorization (BOLA)** — `/api/waitlist/delete?token=...`, `/api/email/unsubscribe?t=...`. The token-to-record binding must be cryptographic, not just "the token exists in the table."
-- **API4: Unrestricted Resource Consumption** — `/api/og` carries billing-amplification risk (Vercel Function-second pricing; a sustained flood adds up). **The og routes now apply a per-IP `checkRateLimit`** (`[page]`/`share`; the `dream` route is gone), so the residual exposure is the Edge in-memory-fallback weakness (per-isolate, ineffective without Upstash) rather than an unguarded endpoint — keep Upstash reachable for og.
+- **API4: Unrestricted Resource Consumption** — `/api/og` carries billing-amplification risk (Vercel Function-second pricing; a sustained flood adds up). **The og routes now apply a per-IP `checkRateLimit`** (`[page]`/`share`; the `dream` route is gone), so the residual exposure is the in-memory fallback (per instance, on Node and on the edge alike; ineffective without Upstash) rather than an unguarded endpoint — keep Upstash reachable for og.
 - **API6: Unrestricted Access to Sensitive Business Flows** — `/api/waitlist/signup` is the textbook example. 10K rotating IPs at 1 RPS each defeats classic per-IP rate limits. Behavioral signals are required.
 
 ---
@@ -62,18 +62,18 @@ For the API surface specifically:
 
 ### 3.1 Public API endpoints
 
-| Endpoint                           | Methods             | Auth                             | Rate-limit class                        | CSRF                                         | Token gating                       |
-| ---------------------------------- | ------------------- | -------------------------------- | --------------------------------------- | -------------------------------------------- | ---------------------------------- |
-| `/api/waitlist/signup`             | POST                | None                             | **strict** (5/min)                      | ✓                                            | —                                  |
-| `/api/waitlist/delete`             | POST + DELETE       | None                             | strict                                  | ✓                                            | HMAC token (single-use, 15min TTL) |
-| `/api/waitlist/position`           | POST                | **API key** (`INTERNAL_API_KEY`) | standard                                | ✓                                            | —                                  |
-| `/api/waitlist/referral`           | GET                 | None                             | lenient (100/min)                       | —                                            | —                                  |
-| `/api/waitlist/stats`              | GET                 | None                             | lenient                                 | —                                            | —                                  |
-| `/api/email/unsubscribe`           | GET + POST          | None                             | standard                                | —                                            | HMAC token (constant-time verify)  |
-| `/api/consent`                     | GET + POST + DELETE | None                             | standard / lenient                      | ✓ on mutate                                  | —                                  |
-| `/api/monitoring`                  | POST                | None                             | per-IP 1000/60s, in memory (B1c)        | **NONE** (deliberate — SDK can't send token) | prod only + own project + 1MB cap  |
-| `/api/health` (+`/ready`, `/live`) | GET + HEAD          | Optional API key for detail      | lenient                                 | —                                            | —                                  |
-| `/api/og/*`                        | GET                 | None                             | per-IP `checkRateLimit` (lenient, Edge) | —                                            | —                                  |
+| Endpoint                           | Methods             | Auth                             | Rate-limit class                                             | CSRF                                         | Token gating                       |
+| ---------------------------------- | ------------------- | -------------------------------- | ------------------------------------------------------------ | -------------------------------------------- | ---------------------------------- |
+| `/api/waitlist/signup`             | POST                | None                             | **strict** (5/min)                                           | ✓                                            | —                                  |
+| `/api/waitlist/delete`             | POST + DELETE       | None                             | strict                                                       | ✓                                            | HMAC token (single-use, 15min TTL) |
+| `/api/waitlist/position`           | POST                | **API key** (`INTERNAL_API_KEY`) | standard                                                     | ✓                                            | —                                  |
+| `/api/waitlist/referral`           | GET                 | None                             | lenient (100/min)                                            | —                                            | —                                  |
+| `/api/waitlist/stats`              | GET                 | None                             | lenient                                                      | —                                            | —                                  |
+| `/api/email/unsubscribe`           | GET + POST          | None                             | standard                                                     | —                                            | HMAC token (constant-time verify)  |
+| `/api/consent`                     | GET + POST + DELETE | None                             | standard / lenient                                           | ✓ on mutate                                  | —                                  |
+| `/api/monitoring`                  | POST                | None                             | per-IP 1000/60s, in memory (B1c)                             | **NONE** (deliberate — SDK can't send token) | prod only + own project + 1MB cap  |
+| `/api/health` (+`/ready`, `/live`) | GET + HEAD          | Optional API key for detail      | lenient                                                      | —                                            | —                                  |
+| `/api/og/*`                        | GET                 | None                             | per-IP `checkRateLimit` (lenient, Node; `share` on the Edge) | —                                            | —                                  |
 
 No endpoint takes an email address in its URL (twelfth audit, `5.861`): the unused `GET /api/waitlist/signup?email=` and `GET /api/waitlist/position?email=` were removed, because a query string reaches request logs and Sentry, and the position lookup leaked whether an email was on the list.
 
@@ -145,7 +145,7 @@ Five `dangerouslySetInnerHTML` usages (verified via `git grep`):
 - All template variables flow through React Email components → automatic JSX-expression escaping
 - All email headers (`From`, `Reply-To`, `Subject`) are hardcoded env-var or constant strings — no user input reaches headers → no header-injection vector
 - Resend API key is gated by `env.ts` production-secrets check (throws at startup if missing)
-- Sends use bounded retry-with-backoff in `ResendProvider.ts` (`MAX_RETRIES = 2`, `BACKOFF_MS = [1000, 3000]`, retryable errors only) — there is no email circuit breaker (the only `CircuitBreaker` in the codebase, `lib/utils/CircuitBreaker.ts`, guards market-data, not email)
+- Sends use bounded retry-with-backoff in `ResendProvider.ts` (up to four tries within 14.5 s, one idempotency key for all of them; decided by the status, never for a used-up quota; `5.1184`) — there is no circuit breaker for these emails (`lib/utils/CircuitBreaker.ts` guards market data and our own monitoring alerts)
 - **Per-email-address volume cap (F8 — RESOLVED 2026-06-02):** `checkOutboundEmailRateLimit` caps a single address to **2 outbound emails per 5 minutes** (keyed by HMAC hash; gates all four send sites in `WaitlistApplicationService` via `allowOutboundEmail()`), closing the email-bombing vector that was previously open here. Fail-closed in production. (Was tracked as finding **F8**, not F2.)
 
 ### 3.7 DNS + email-deliverability surface (audited 2026-05-27)

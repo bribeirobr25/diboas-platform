@@ -303,7 +303,6 @@ describe('CinematicHero centre variant · the e2e covers every centred hero (5.7
   const CENTRED_CALLERS: Record<string, string> = {
     'components/Pages/Protocols/sections/ProtocolsHeroSection.tsx': '/en/protocols',
     'components/Pages/StrategiesClientSections.tsx': '/en/strategies',
-    'components/Sections/LearnIndex/LearnIndex.tsx': '/en/learn',
     'components/Sections/ToolsIndex/ToolsIndex.tsx': '/en/tools',
     'config/landing-about.ts': '/en/about',
   };

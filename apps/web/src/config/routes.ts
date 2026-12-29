@@ -15,6 +15,8 @@ export const ROUTES = {
   STRATEGIES: '/strategies',
   MARKET: '/market',
   TOOLS: '/tools',
+  TOOLS_CALCULATORS: '/tools?view=calculators',
+  TOOLS_WORKBOOK: '/tools/resources/adelaide-money-workbook',
 
   // Landing Page Links
   BUSINESS_LANDING: '/business',
@@ -28,8 +30,21 @@ export const ROUTES = {
 
   // Learn Center
   LEARN: '/learn',
+  LEARN_CONVERSATIONS: '/learn/conversations',
+  LEARN_STORIES: '/learn/stories',
   LEARN_COMPOUND_INTEREST: '/learn/compound-interest',
   LEARN_BITCOIN_HISTORY: '/learn/bitcoin-history',
+  LEARN_GOLD_HISTORY: '/learn/gold-history',
+  LEARN_PAYMENT_HISTORY: '/learn/payment-history',
+  LEARN_FINANCIAL_CRISES: '/learn/financial-crises',
+  LEARN_MONETARY_REFORMS: '/learn/monetary-reforms',
+  LEARN_FRANKLIN: '/learn/franklin-compound-interest',
+  LEARN_GROWTH: '/learn/growth-is-not-a-straight-line',
+  LEARN_GERMANY_1923: '/learn/germany-hyperinflation-1923',
+  LEARN_DOLLAR_ROLE: '/learn/dollar-role-scenarios',
+  LEARN_STABLECOINS: '/learn/stablecoins',
+  LEARN_PHONE_BANKING: '/learn/phone-banking',
+  LEARN_HYPERINFLATION_HISTORY: '/learn/hyperinflation-history',
 
   // Legal
   LEGAL: {

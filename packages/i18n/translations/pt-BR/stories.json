@@ -1,0 +1,901 @@
+{
+  "ui": {
+    "sources": "Fontes",
+    "sourcesNote": "Os números no texto trazem até aqui. As setas numeradas levam de volta a cada trecho que cita a fonte. Os links das fontes abrem as páginas originais.",
+    "backToTextOccurrence": "Voltar ao texto, fonte {n}, trecho {occurrence}",
+    "sourceName": "Fonte {n}",
+    "languages": {
+      "en": "em inglês",
+      "pt": "em português",
+      "es": "em espanhol",
+      "de": "em alemão"
+    },
+    "licence": "Licença: CC BY-SA 3.0 Alemanha"
+  },
+  "monetary-reforms": {
+    "title": "Quando os países mudam o dinheiro",
+    "searchTitle": "Reformas monetárias: o que acontece quando os países mudam o dinheiro?",
+    "description": "Brasil, Argentina e Zimbábue: três histórias reais de como o dinheiro pode mudar, e o que isso tem a ver com nossos planos. Com fontes, sem previsões.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "História · 5 min de leitura",
+    "subtitle": "Brasil, Argentina e Zimbábue mostram três situações bem diferentes. Vamos entender o que elas têm a ver com os planos que fazemos para a vida.",
+    "sections": {
+      "opening": {
+        "title": "O que muda quando o dinheiro muda?",
+        "body": [
+          "Imagina guardar dinheiro para uma viagem em família. Você soma tudo que conseguiu separar e percebe que a viagem já não custa o mesmo. Ou imagina que o dinheiro continua aparecendo no extrato, mas você não consegue sacar o que tinha planejado. O número que está na conta é só uma parte da história.",
+          "De vez em quando, um país muda sua moeda ou as regras que cercam o dinheiro. Nem sempre é pelo mesmo motivo, e nem sempre o resultado é igual. Vamos conhecer três casos reais."
+        ]
+      },
+      "brazil": {
+        "title": "Brasil · Uma nova maneira de entender os preços (1994)",
+        "body": [
+          "Antes do real, os preços no Brasil podiam subir tão depressa que muita gente corria para fazer as compras antes de mais um aumento. [tv-camara] Já era difícil calcular quanto guardar para o mês seguinte. Imagina para o ano seguinte.",
+          "Em 1994, o Brasil tentou algo diferente. Além do dinheiro que se usava para pagar, criou uma unidade para expressar os preços, a Unidade Real de Valor (URV). Pensa nela como uma régua para medir preços. O valor dessa régua na moeda antiga, o cruzeiro real, era atualizado todos os dias. Aos poucos, as pessoas aprenderam a medir os preços pela nova régua, enquanto ainda pagavam com o dinheiro antigo.",
+          "Em 1º de julho de 1994, uma URV virou um real. Na troca, 2.750 cruzeiros reais passaram a equivaler a R$ 1. O conjunto de medidas do Plano Real ajudou a reduzir bastante a inflação. Ficou mais fácil comparar preços e fazer planos. Isso não quer dizer que os preços nunca mais subiriam, nem que bastou trocar as cédulas para o plano funcionar. [real-plan]"
+        ]
+      },
+      "argentina": {
+        "title": "Argentina · Quando mudam as regras do dinheiro guardado (2001–02)",
+        "body": [
+          "Durante cerca de dez anos, a Argentina teve uma regra que ligava um peso a um dólar americano. Depois de anos de dificuldades econômicas, muita gente tentou retirar o dinheiro dos bancos. Em dezembro de 2001, o governo limitou os saques em dinheiro, medida que ficou conhecida como *corralito*. Muitos pagamentos eletrônicos dentro do país continuaram possíveis, mas o acesso ao dinheiro em espécie mudou. [cash-limits,argentina-review]",
+          "Em janeiro de 2002, aquela relação fixa com o dólar foi abandonada. Em fevereiro, regras de emergência converteram muitos depósitos e dívidas em dólares para pesos, com taxas de conversão diferentes. O peso perdeu boa parte do valor em relação ao dólar, e muita gente teve de lidar com uma crise econômica grave e planos interrompidos. [argentina-review,exchange-law,conversion]",
+          "Pensa numa família que guardava dinheiro para algo cujo preço era em dólares. Mesmo havendo um saldo no extrato, quanto podia usar, em que moeda e o que poderia comprar passaram a ser perguntas diferentes. O tratamento variou conforme a conta, o contrato e as regras posteriores; nem todo mundo teve a mesma perda. Não foi uma simples troca de notas."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbábue · Uma moeda nova e a questão da confiança (2024)",
+        "body": [
+          "Em 5 de abril de 2024, o Zimbábue introduziu uma moeda chamada Zimbabwe Gold, ou ZiG. O banco central explicou que ela teria respaldo em reservas de ouro e moedas estrangeiras. Os saldos da moeda local anterior foram convertidos; outras moedas, inclusive o dólar americano, continuaram circulando dentro do sistema de várias moedas do país. [zig-launch]",
+          "O novo nome e as reservas faziam parte da tentativa de recuperar a confiança. Mas, em 27 de setembro de 2024, o ZiG perdeu cerca de 43% do valor frente ao dólar americano no câmbio oficial, praticamente da noite para o dia. Em resposta, o banco central subiu os juros e apertou as regras para os bancos. Um ano depois, o Fundo Monetário Internacional (FMI) informou que o câmbio tinha se estabilizado em grande parte. [zig-rate,zig-imf] Isso ajuda a entender uma coisa: ter reservas por trás de uma moeda não é promessa de que seu valor ou poder de compra vai permanecer o mesmo. Nossa linha do tempo do ouro também conta <zig>a história do ZiG</zig>."
+        ]
+      },
+      "abroad": {
+        "title": "E por que olhar para fora do nosso país?",
+        "body": [
+          "Em 1971, os Estados Unidos deixaram de permitir que autoridades estrangeiras trocassem dólares por ouro pela taxa oficial. Mudou uma regra do sistema monetário internacional; as notas de dólar das pessoas não foram canceladas de uma hora para outra. Nossa linha do tempo do ouro conta esse episódio com mais calma: <gold1971>A promessa oficial ligada ao ouro chega ao fim</gold1971>. [gold-window]",
+          "Agora, uma pergunta hipotética, não uma previsão: e se, algum dia, o papel internacional do dólar mudasse bastante? Muitas empresas, mesmo fora dos Estados Unidos, usam dólares para definir preços, pegar dinheiro emprestado e pagar fornecedores. Uma mudança poderia afetar o câmbio, o financiamento e os preços em outros países, mas o sentido e a intensidade dependeriam do que mudasse e da situação de cada lugar. Isso não tornaria automaticamente o dinheiro em espécie sem valor, nem apagaria as dívidas em moeda estrangeira. Não estamos dizendo que essa mudança foi anunciada ou que vai acontecer. [dollar-role,dollar-funding]"
+        ]
+      },
+      "plans": {
+        "title": "E o que isso tem a ver com os nossos planos?",
+        "body": [
+          "Três histórias bem diferentes, três perguntas que vale a pena entender. Em que moeda está aquele valor? O que aquele dinheiro pode comprar? E a pessoa consegue usá-lo quando precisa?",
+          "O saldo diz quanto dinheiro está registrado. Os preços dizem até onde esse dinheiro vai. O acesso diz se ele está disponível para os nossos planos. São coisas ligadas, mas diferentes."
+        ]
+      }
+    },
+    "figures": {
+      "three-changes": {
+        "title": "Três mudanças diferentes",
+        "items": [
+          {
+            "when": "1994",
+            "where": "Brasil",
+            "what": "Nova medida para os preços; nova moeda"
+          },
+          {
+            "when": "2001–02",
+            "where": "Argentina",
+            "what": "Fim do câmbio fixo; restrições de acesso e conversão"
+          },
+          {
+            "when": "2024",
+            "where": "Zimbábue",
+            "what": "Nova moeda; forte queda de valor em poucos meses"
+          }
+        ],
+        "caption": "Exemplos históricos, não uma classificação."
+      }
+    },
+    "nextStep": {
+      "title": "Quer entender isso com um exemplo?",
+      "body": "A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. No <practice>Modo Prática</practice>, você pode explorar suas metas com créditos fictícios, sem movimentar dinheiro de verdade. Nenhuma das duas experiências é uma previsão ou recomendação financeira. Você também pode ler <germany>Quando a compra de amanhã sai mais cara</germany>, sobre o dia a dia na Alemanha de 1923. <hyperinflation>Quando os preços sobem rápido demais</hyperinflation> conta como os preços dispararam no Zimbábue antes disso, ao lado da Alemanha e da Hungria."
+    },
+    "details": {
+      "title": "O que é uma mudança nas regras do dinheiro?",
+      "body": "Aqui, usamos essa expressão para falar de uma alteração importante na moeda ou no sistema monetário, não de um único tipo de acontecimento nem de uma previsão. Trocar a moeda muda a unidade usada; desvalorizar a moeda muda seu valor em relação a outra; restringir o acesso muda quando ou como é possível usar o dinheiro. Essas mudanças podem ocorrer juntas ou separadamente."
+    },
+    "sources": {
+      "tv-camara": "TV Câmara: documentário sobre a vida com os preços subindo depressa",
+      "real-plan": "Banco Central do Brasil: Plano Real",
+      "cash-limits": "Argentina: regras de saque (Decreto 1570/2001)",
+      "argentina-review": "Escritório de avaliação do FMI: a crise na Argentina",
+      "exchange-law": "Argentina: reforma cambial (Lei 25.561)",
+      "conversion": "Argentina: conversão bancária (Decreto 214/2002)",
+      "zig-launch": "Banco central do Zimbábue: anúncio da nova moeda",
+      "zig-rate": "Banco central do Zimbábue: relatório anual de 2024, com o câmbio (página 30 do PDF)",
+      "zig-imf": "FMI: avaliação do Zimbábue, 2025, relatório completo",
+      "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
+      "dollar-role": "Banco central dos EUA: por que o dólar é usado no mundo",
+      "dollar-funding": "Banco de Compensações Internacionais: empréstimos em dólar entre países"
+    }
+  },
+  "franklin-compound-interest": {
+    "title": "Uma ajuda que atravessou gerações",
+    "searchTitle": "Benjamin Franklin e os juros compostos: um plano de 200 anos",
+    "description": "Em 1790, Benjamin Franklin deixou dinheiro a duas cidades, com um plano de duzentos anos para ajudar jovens artesãos. O que isso ensina sobre juros e tempo?",
+    "category": "Guardar e fazer o dinheiro trabalhar",
+    "format": "História · 4 min de leitura",
+    "period": "De 1789 à década de 1990 · Estados Unidos",
+    "subtitle": "O plano de duzentos anos de Benjamin Franklin",
+    "photos": {
+      "franklin-print": {
+        "alt": "Gravura de Benjamin Franklin sentado à sua mesa, com papéis na mão e um aparelho elétrico ao lado.",
+        "caption": "Benjamin Franklin à sua mesa, em uma gravura produzida entre 1763 e 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "Uma pequena ajuda pode abrir uma porta",
+        "body": [
+          "Imagine alguém que aprendeu um ofício e quer abrir a própria oficina. Sabe trabalhar, mas ainda não tem dinheiro para comprar as ferramentas. Uma ajuda na hora certa pode fazer toda a diferença.",
+          "Benjamin Franklin sabia bem como era isso. Aprendeu o ofício de impressor em Boston e, mais tarde, abriu seu negócio na Filadélfia. No complemento que fez ao testamento, em 1789, recordou os empréstimos de dois amigos que o ajudaram no começo. Queria que outros jovens daquelas cidades também tivessem uma oportunidade depois que ele partisse. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "Um plano para gente que ele nunca conheceria",
+        "body": [
+          "Franklin morreu em 1790. Deixou 1.000 libras esterlinas para Boston e a mesma quantia para a Filadélfia, a serem administradas em fundos. Pelas regras originais, certos jovens artesãos que haviam concluído o aprendizado de um ofício podiam tomar empréstimos a juros de 5%. Havia restrições próprias daquela época: os beneficiários tinham de ser homens casados, menores de 25 anos. [order-1990,will]",
+          "O dinheiro devolvido podia ser emprestado de novo. A ideia de Franklin era que, depois de cem anos, uma boa parte fosse usada em uma obra de interesse público. O restante continuaria por mais cem anos. Já pensou em fazer um plano para pessoas que você nunca vai conhecer? [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "De onde vem esse dinheiro a mais?",
+        "body": [
+          "Vamos deixar de lado as contas reais de Franklin por um instante e fazer um exemplo pequenininho. Imagine que 100 unidades de dinheiro rendam 5% uma vez por ano, sempre à mesma taxa. Aqui não entram novos depósitos, retiradas, taxas, impostos nem inflação.",
+          "No segundo ano, os 5% são calculados sobre 105, e não só sobre os 100 do começo. Esse valor a mais, de 0,25, vem dos juros sobre juros. É isso que chamamos de juros compostos. [compounding]",
+          "Depois de dez anos, nessas mesmas condições imaginárias, o saldo chega a 162,89. Se os juros forem sempre calculados só sobre os 100 iniciais, a soma do dinheiro original com dez anos de juros dá 150,00. A diferença não aparece por mágica. É que a quantia sobre a qual se calculam os juros muda com o tempo.",
+          "Agora pense no outro lado da moeda. Se, pelas condições de uma dívida, os juros não pagos forem acrescentados ao valor devido, os próximos juros poderão ser calculados sobre esse valor maior. A mesma ideia pode deixar uma dívida mais cara. Nem todo empréstimo funciona assim: o contrato, as regras aplicáveis, os pagamentos e as taxas fazem diferença. [unpaid-interest]"
+        ],
+        "note": "Sobre o exemplo: esses números servem para entender uma conta. Não são os registros históricos de Franklin, uma taxa de juros oferecida nem uma projeção do seu dinheiro."
+      },
+      "outcome": {
+        "title": "E o que aconteceu com o dinheiro?",
+        "body": [
+          "Os fundos existiram de verdade, e um fundo real não é uma tabela de números. Houve pessoas administrando, emprestando dinheiro e destinando recursos às finalidades públicas previstas. As regras originais também diziam que parte do dinheiro deveria ser usada depois dos primeiros cem anos. [order-1990,exhibition]",
+          "A Biblioteca do Congresso dos Estados Unidos registra que as doações ajudaram a criar escolas de formação profissional e que o dinheiro restante dos fundos, avaliado em mais de sete milhões de dólares americanos, foi destinado a escolas e bolsas de estudo por volta de 1990. Os registros de Massachusetts do fim de 1990 indicam que o segundo período de cem anos do fundo de Boston deveria terminar em junho de 1991 e que o estado esperava receber a maior parte do que lhe cabia ao longo dos dez anos seguintes. [order-1990,exhibition]",
+          "Essa é uma história de pessoas que deram continuidade a um propósito de longo prazo. Não é uma prova de que um investimento renda uma taxa fixa por duzentos anos, nem de que seu valor acompanhe o custo de vida."
+        ]
+      },
+      "relevance": {
+        "title": "E o que isso tem a ver com os meus planos?",
+        "body": [
+          "Pense em algo que você gostaria de realizar, seja um curso ou uma viagem. Faz diferença se você está apenas juntando dinheiro, recebendo juros contratados sob determinadas condições ou mantendo um investimento cujo valor de mercado pode subir ou cair. Taxas e impostos podem reduzir o que sobra. E os preços podem subir, fazendo o mesmo dinheiro comprar menos.",
+          "O tempo pode mudar o resultado de um plano. Também fazem diferença a forma como o dinheiro cresce, os custos e se você precisa usá-lo no caminho. A história de Franklin ajuda a enxergar isso. Ela não diz o que você deve fazer com o seu dinheiro."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 unidades de dinheiro a 5% ao ano",
+        "columns": {
+          "when": "Quando",
+          "balance": "Saldo (juros mantidos)",
+          "interest": "Juros do ano"
+        },
+        "rows": [
+          {
+            "when": "No começo",
+            "balance": "100,00",
+            "interest": "ainda nenhum"
+          },
+          {
+            "when": "Depois de 1 ano",
+            "balance": "105,00",
+            "interest": "5,00"
+          },
+          {
+            "when": "Depois de 2 anos",
+            "balance": "110,25",
+            "interest": "5,25"
+          }
+        ],
+        "extra": "0,25 são juros sobre juros"
+      }
+    },
+    "nextStep": {
+      "title": "Ficou com curiosidade sobre a conta?",
+      "body": "Na calculadora de juros compostos, você escolhe um valor e um número de anos. As taxas de juros de lá são exemplos já definidos: não são os 5% desta história nem uma promessa. Ou leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro. Quando a variação não é fixa, o valor também pode cair: <growth>O dinheiro nem sempre cresce em linha reta</growth>."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: registro oficial da doação de Franklin (Ordem Executiva 294, 1990)",
+      "will": "Uma cronologia de Franklin, com trechos do testamento (páginas 29 e 30)",
+      "compounding": "Investor.gov: o que são juros compostos?",
+      "unpaid-interest": "Órgão de proteção ao consumidor dos EUA (CFPB): quando os juros não pagos são somados à dívida",
+      "exhibition": "Exposição da Biblioteca do Congresso: a Filadélfia aceita o legado de Franklin"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "O dinheiro nem sempre cresce em linha reta",
+    "searchTitle": "Por que uma alta de 20% não compensa uma queda de 20%",
+    "description": "Se o dinheiro perde 20% e depois ganha 20%, será que ele volta ao valor de antes? Vamos fazer essa conta juntos.",
+    "category": "Guardar e fazer o dinheiro trabalhar",
+    "format": "Exemplo com números inventados · 4 min de leitura",
+    "subtitle": "Imagina que você separou um dinheiro para viajar com a família. Já tem uma data em mente e quer saber quanto vai ter quando chegar a hora. Mas e se o valor desse dinheiro mudar no meio do caminho? Vamos fazer uma continha juntos.",
+    "sections": {
+      "percentages": {
+        "title": "Caiu 20%, subiu 20%. Voltou ao começo?",
+        "body": [
+          "Vamos imaginar que você tenha 100 unidades de dinheiro em um investimento cujo valor de mercado pode mudar. Num ano, ele cai 20%. O que você tem passa a valer 80. No ano seguinte, sobe 20%. Só que essa alta é calculada em cima dos 80, e não dos 100 de antes. Então, o valor do investimento aumenta 16 e chega a 96.",
+          "É fácil somar as duas porcentagens e achar que uma anula a outra. Mas o valor sobre o qual fazemos cada conta mudou. Para sair de 80 e voltar a 100, é preciso uma alta de 25%."
+        ]
+      },
+      "interest": {
+        "title": "E quando o dinheiro rende juros?",
+        "body": [
+          "Agora pensa em outra situação: uma conta com juros fixos combinados de 5% ao ano, em que os juros são creditados a cada ano e continuam na conta. Se as condições forem cumpridas, os 100 viram 105 no primeiro ano e 110,25 no segundo. No segundo ano, os 5% são calculados sobre 105, incluindo os juros do primeiro ano.",
+          "Esses são os juros compostos nas condições do exemplo. [compound] Na primeira situação, o valor de mercado também muda a partir do valor mais recente, mas as porcentagens não são fixas nem sempre positivas. Os dois exemplos mostram formas diferentes de o valor mudar. Nenhum deles indica qual produto de verdade seria adequado para uma pessoa.",
+          "Na vida real, um depósito pode ter juros fixos ou variáveis, condições de resgate e cobranças. [interest] Receber o dinheiro de volta depende do produto, das condições e de quem oferece o produto; eventuais garantias para depósitos dependem das regras e dos requisitos de cada lugar. Saber a taxa de juros não é o mesmo que saber o que aquele dinheiro poderá comprar lá na frente. [deposit]"
+        ],
+        "note": "São exemplos simplificados. Não consideram aportes, retiradas, custos, impostos, inflação ou variação do câmbio. Não são ofertas reais, resultados históricos nem previsões."
+      },
+      "date": {
+        "title": "O que a data da sua meta tem a ver com isso?",
+        "body": [
+          "Voltando à nossa viagem: se ela custa 100 unidades e, quando chega a data, o dinheiro vale 80, faltam 20. Por mais que o valor possa se recuperar no futuro, ninguém sabe se isso vai acontecer nem quando. E até lá o preço da viagem pode ter mudado.",
+          "Para uma meta que ainda está a alguns anos de distância, a mesma variação pode ser sentida de outro jeito. Tem mais tempo antes de precisar do dinheiro, mas não existe garantia de recuperar uma perda. [risk] É um dos motivos pelos quais a mesma porcentagem na tela pode significar coisas tão diferentes para pessoas com planos diferentes."
+        ]
+      },
+      "detail": {
+        "title": "Um pouquinho mais de detalhe, se você tiver curiosidade",
+        "body": [
+          "Duas pessoas podem colocar o mesmo dinheiro e terminar com valores diferentes, dependendo de quando colocaram. No nosso exemplo, acrescentar 20 unidades antes da queda dá 120 → 96 → 115,20. Agora acrescenta as mesmas 20 logo depois da queda: os 100 caem para 80, o aporte leva a 100 e a alta leva a 120. Os números mostram quando o dinheiro ficou sujeito à mudança de valor; não dizem quando investir. Outra sequência de altas e quedas poderia dar outro resultado.",
+          "Um investimento de mercado também pode pagar algum dinheiro. [dividend] Imagina que o valor dele caia de 100 para 95 e que ele pague 5 em dinheiro. Se você não reaplicou os 5, tem um investimento que vale 95 mais os 5 em dinheiro, antes de custos e impostos. Olhar só o preço deixaria uma parte da história de fora. O dinheiro reaplicado também pode subir ou cair de valor. Custos e impostos podem diminuir o que fica com você, e a inflação pode mudar o que esse dinheiro compra. [risk,fees] Olhar rendimentos passados ajuda a entender o que aconteceu, não o que vai acontecer. [performance]"
+        ],
+        "summary": "Como os aportes, os pagamentos e os custos mudam a conta"
+      },
+      "everyday": {
+        "title": "Vamos trazer isso de volta para o dia a dia?",
+        "body": [
+          "Quando você vê um número sobre o crescimento do dinheiro, qual parte veio do que foi guardado, qual dos juros ou das mudanças do valor de mercado, e qual parte ainda é incerta? Entender essas diferenças ajuda a ler as informações que chegam até você. Não diz que decisão tomar."
+        ],
+        "note": "Uma conversa para aprender, não uma recomendação financeira ou de investimento. Valores de mercado podem cair, e é possível perder dinheiro. Resultados passados não preveem resultados futuros."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Porcentagens iguais, pontos de partida diferentes",
+        "baselineLabel": "Valor inicial: 100",
+        "items": [
+          {
+            "when": "Começo",
+            "value": "100"
+          },
+          {
+            "when": "Ano 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Ano 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. Um exemplo inventado de dois anos, não um histórico ou uma previsão de investimento.",
+        "extra": "De 80 de volta a 100: uma alta de 25%."
+      },
+      "fixed-interest": {
+        "title": "Juros combinados, com o rendimento mantido na conta",
+        "baselineLabel": "Valor inicial: 100",
+        "items": [
+          {
+            "when": "Começo",
+            "value": "100"
+          },
+          {
+            "when": "Ano 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Ano 2",
+            "value": "110,25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110,25. Supõe juros fixos de 5% ao ano, creditados uma vez por ano e mantidos na conta."
+      }
+    },
+    "nextStep": {
+      "title": "Quer continuar explorando?",
+      "body": "Leia <talk>Como o dinheiro pode crescer</talk>, uma das nossas conversas sobre dinheiro, ou <franklin>Uma ajuda que atravessou gerações</franklin>, uma história real sobre juros e tempo. Na calculadora de histórico de ativos, você compara um valor inicial no passado com o valor de hoje em alguns investimentos. O passado ajuda a entender o que aconteceu; não prevê o que vem depois."
+    },
+    "sources": {
+      "compound": "Investor.gov (órgão que regula os investimentos nos EUA, SEC): juros compostos",
+      "interest": "Investor.gov: juros fixos e variáveis",
+      "deposit": "Investor.gov: depósitos a prazo (Estados Unidos)",
+      "risk": "Investor.gov: o que é risco",
+      "dividend": "Investor.gov: dividendos",
+      "fees": "Investor.gov: como os custos afetam um investimento",
+      "performance": "Investor.gov: como entender afirmações sobre resultados passados"
+    }
+  },
+  "germany-hyperinflation-1923": {
+    "title": "Quando a compra de amanhã sai mais cara",
+    "searchTitle": "Hiperinflação alemã de 1923: o que aconteceu com o poder de compra?",
+    "description": "Na Alemanha de 1923, o salário recebido num dia já podia comprar menos no dia seguinte. Vamos entender o que aconteceu e por que é importante o dinheiro manter seu valor.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "História · 3 min de leitura",
+    "period": "Alemanha · 1914–1923",
+    "subtitle": "Já aconteceu de você levar ao mercado a mesma quantia de sempre e perceber que ela não dá mais para levar tudo da lista? Agora imagine passar por isso de novo amanhã. Na Alemanha de 1923, essa era a realidade de muita gente. Os números impressos no dinheiro iam ficando cada vez maiores, mas dava para comprar cada vez menos.",
+    "sections": {
+      "origins": {
+        "title": "1914–1922 · Como se chegou a essa situação?",
+        "body": [
+          "Durante a Primeira Guerra Mundial, a Alemanha tomou muito dinheiro emprestado para pagar as despesas da guerra, inclusive do seu banco central, o Reichsbank. Em 1914, foi suspensa a troca das cédulas por ouro. Quando a guerra terminou, em 1918, o país ainda tinha dívidas de guerra. A elas se somaram as reparações exigidas pelos vencedores e a necessidade de ajudar a população a atravessar um período difícil. [war]",
+          "O governo continuou tomando dinheiro emprestado do Reichsbank. Cada vez mais dinheiro entrava em circulação, mas a quantidade de produtos à venda não crescia na mesma proporção. Os preços subiam. Esse conjunto de circunstâncias ajuda a entender como anos de inflação acabaram levando a uma crise ainda mais grave. [war]"
+        ]
+      },
+      "daily-life": {
+        "title": "1923 · Uma lista de compras que mudava todos os dias",
+        "body": [
+          "Segundo o Museu Histórico Alemão, em agosto de 1923 um quilo de pão custava cerca de 69.000 marcos. Em novembro, custava mais de 200 bilhões de marcos. É a mesma quantidade de pão, não um pão maior. [bread]",
+          "Em muitos lugares, o pagamento do salário passou a ser diário. As pessoas corriam para trocar o dinheiro por produtos antes que ele perdesse ainda mais valor. Muitos comerciantes só aceitavam alimentos ou carvão em troca de suas mercadorias; outros fecharam as portas. [war]",
+          "Pense em quem passou anos guardando um pouquinho de dinheiro. De que adianta ver a mesma quantia na conta se ela já não paga aquilo para o qual se estava juntando dinheiro? Nessa crise, muitos ativos financeiros em marcos perderam quase todo o seu valor. [war] É disso que estamos falando quando dizemos que o dinheiro perdeu poder de compra."
+        ]
+      },
+      "currency-reform": {
+        "title": "15 de novembro de 1923 · Uma nova moeda",
+        "body": [
+          "O Rentenmark foi introduzido na razão de um Rentenmark para um trilhão de marcos antigos. [rentenmark] A reforma ajudou a estabilizar a moeda. As cédulas antigas ainda circularam por algum tempo, então a transição não aconteceu toda num único dia. [old-notes]",
+          "Voltar a conseguir comparar os preços fazia diferença na hora de planejar a vida. Mas a moeda nova, por si só, não devolveu o poder de compra que as economias das pessoas já tinham perdido."
+        ]
+      },
+      "your-life": {
+        "title": "E o que isso tem a ver com a minha vida?",
+        "body": [
+          "Vamos usar números bem menores, só para entender a ideia. Se a compra de sempre custa 100 unidades de dinheiro e depois passa a custar 110, o preço aumentou 10%. Com as mesmas 100 unidades, já não dá para pagar a compra toda. Não precisa acontecer uma crise como a de 1923 para a gente sentir a diferença.",
+          "Inflação é a alta de preços de forma mais ampla ao longo do tempo, não apenas o encarecimento de um produto. Hiperinflação é uma alta extremamente rápida e persistente que pode comprometer o próprio funcionamento do dinheiro. [meaning] O caso alemão foi um episódio histórico excepcional. Ele não nos diz que outra crise assim está chegando, como os preços vão se comportar nem o que alguém deve comprar.",
+          "Da próxima vez que você pensar numa meta, vale entender uma coisa: o que o dinheiro que você juntou consegue pagar de verdade?"
+        ],
+        "note": "O exemplo de 100 para 110 é inventado para explicar a ideia. Não é um preço histórico alemão nem uma estimativa da inflação atual."
+      }
+    },
+    "figures": {
+      "bread-price": {
+        "title": "O mesmo quilo de pão",
+        "items": [
+          {
+            "when": "Agosto de 1923",
+            "value": "Cerca de 69.000 marcos"
+          },
+          {
+            "when": "Novembro de 1923",
+            "value": "Mais de 200 bilhões de marcos"
+          }
+        ],
+        "caption": "Valores históricos informados pelo Museu Histórico Alemão. Esses preços aproximados não são um índice nacional de preços nem uma previsão."
+      }
+    },
+    "photos": {
+      "million-mark-pad": {
+        "alt": "Foto em preto e branco: uma mão faz contas a lápis num bloco feito de cédulas. O lado impresso de uma delas está dobrado para trás e mostra “Million Mark”.",
+        "caption": "Outubro de 1923. Segundo o arquivo, pessoas engenhosas escreviam no verso de cédulas de um milhão de marcos, porque um bloco novo custaria bilhões.",
+        "changes": "Bordas levemente aparadas no Wikimedia Commons; não fizemos nenhuma alteração."
+      },
+      "rentenmark-queue": {
+        "alt": "Foto em preto e branco de pessoas esperando em frente a um prédio em Berlim.",
+        "caption": "Novembro de 1923, Berlim. Segundo o arquivo, pessoas aguardam num local de distribuição do Rentenmark.",
+        "changes": "Bordas levemente aparadas no Wikimedia Commons; não fizemos nenhuma alteração."
+      }
+    },
+    "nextStep": {
+      "title": "Continue explorando",
+      "body": "A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Nada disso é previsão nem recomendação financeira. Você também pode ler <reforms>Quando os países mudam o dinheiro</reforms>, três histórias reais do Brasil, da Argentina e do Zimbábue. A comparação com a Hungria e o Zimbábue está em <hyperinflation>Quando os preços sobem rápido demais</hyperinflation>."
+    },
+    "sources": {
+      "war": "Banco central da Alemanha (Bundesbank): inflação, lições da história",
+      "bread": "Museu Histórico Alemão: mercadorias e consertos em troca de alimentos, 1923",
+      "rentenmark": "Bundesbank: o papel-moeda no Reich alemão, 1871–1948 (página 43)",
+      "old-notes": "Bundesbank: tesouros da sua coleção de dinheiro, cédulas antigas continuam em uso (página 25 do arquivo)",
+      "meaning": "Bundesbank: o valor do dinheiro estável (página 115)"
+    }
+  },
+  "dollar-role-scenarios": {
+    "title": "E se o papel do dólar no mundo mudasse?",
+    "searchTitle": "E se o papel do dólar na economia mundial mudasse?",
+    "description": "Entenda o papel do dólar no comércio, nas reservas e nas dívidas, o que de fato mudou, quatro cenários possíveis e o que podem significar para preços e empréstimos.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "Cenários hipotéticos · 7 min de leitura",
+    "subtitle": "Do preço de uma viagem ao custo de um empréstimo, veja como as moedas internacionais fazem parte do nosso dia a dia e o que poderia acontecer se seus papéis mudassem.",
+    "sections": {
+      "opening": {
+        "title": "Uma conversa à mesa",
+        "body": [
+          "Imagine que você esteja guardando dinheiro para viajar ao exterior. Você já sabe quanto custa o hotel em dólares americanos. Mas quanto isso vai custar na moeda em que você recebe seu salário? Pense também no café do armário, no combustível do carro de entregas ou em uma pequena empresa familiar que compra equipamentos de outro país. A moeda em que o preço é definido pode importar mesmo quando os Estados Unidos não participam da transação.",
+          "Vamos entender para que o dólar é usado no mundo, o que realmente mudou e que mudanças podemos imaginar. Não estamos marcando uma data para o futuro."
+        ]
+      },
+      "jobs": {
+        "title": "Uma moeda, várias funções",
+        "body": [
+          "Nos Estados Unidos, as pessoas usam o dólar para expressar preços, pagar e registrar valores. No resto do mundo, ele costuma exercer também outras funções: empresas definem preços em dólares; bancos e empresas tomam empréstimos e liquidam pagamentos em dólares; bancos centrais mantêm parte de suas reservas cambiais em dólares. [dollar-role] Reservas são ativos que os bancos centrais guardam para finalidades como fazer pagamentos a outros países.",
+          "Uma mudança em uma função não precisa alterar as demais. Um banco pode liquidar pagamentos por outra rede, mantendo a fatura em dólares. Um banco central pode passar a ter mais euros, enquanto importadores locais continuam devendo em dólares. E a taxa de câmbio, o preço de uma moeda em outra, não mede quanto do comércio mundial usa essa moeda."
+        ]
+      },
+      "events": {
+        "title": "O que de fato aconteceu?",
+        "body": [
+          "Em agosto de 1971, os Estados Unidos deixaram de trocar dólares por ouro à taxa oficial para autoridades monetárias estrangeiras. Um acordo internacional importante mudou. As cédulas de dólar dentro do país não foram abolidas. [gold-window] Nossa linha do tempo do ouro conta a história completa: <gold1971>A promessa oficial ligada ao ouro chega ao fim</gold1971>.",
+          "Em 23 de março de 2009, Zhou Xiaochuan, então presidente do banco central da China, propôs criar uma moeda de reserva internacional que não dependesse de um único país. Os Direitos Especiais de Saque (DES) do Fundo Monetário Internacional (FMI) teriam um papel maior. Um DES é um ativo para reservas oficiais, não o dinheiro que temos na carteira. Uma proposta não significa que os países tenham concordado em substituir o dólar. [reserve-proposal]",
+          "Uma análise do FMI de junho de 2024 descreveu uma passagem gradual das reservas para um conjunto maior de moedas, enquanto o dólar continuava sendo a principal moeda de reserva. Uma análise de julho de 2025 do Federal Reserve, o banco central americano, mostrou que seu indicador combinado do uso internacional do dólar havia mudado pouco nos cinco anos anteriores. Ela ainda não podia mostrar os efeitos de mudanças feitas em 2025. As duas coisas podem ser verdade ao mesmo tempo: as reservas são só uma parte do uso internacional de uma moeda. [dollar-role,reserve-shift]",
+          "Na divulgação do FMI de 21 de dezembro de 2026, o dólar representava 56,33% das reservas cambiais oficiais do mundo no terceiro trimestre de 2026, ante 56,82% no trimestre anterior. O FMI atribui cerca de dois terços da queda das reservas em dólares nesse trimestre à intervenção do Japão no mercado de câmbio; a variação das taxas de câmbio explica uma parte menor da mudança na participação. Esse número não é a parcela de todo o dinheiro, das compras ou da poupança do mundo. [reserve-data]",
+          "O BRICS é um grupo de países que inclui Brasil, Rússia, Índia, China e África do Sul. Em 2025, quando o Brasil ocupava a presidência, o negociador-chefe do Brasil explicou que o grupo queria usar mais as moedas dos próprios membros, para reduzir custos, e que, naquele momento, não discutia uma moeda comum. [brics-currency]",
+          "Em julho de 2025, a declaração do Rio pediu que ministros das finanças e bancos centrais continuassem a discutir a conexão entre sistemas de pagamento e saudou o trabalho sobre financiamento em moedas locais. [brics-rio] Em setembro de 2026, a declaração de Nova Délhi incentivou novas conversas sobre soluções práticas de pagamento e disse que não há um modelo único para todos. [brics-delhi]",
+          "Algumas alternativas já funcionam: o Banco Central do Brasil mantém com Argentina, Uruguai e Paraguai um sistema em que quem compra e vende entre o Brasil e esses países, dentro das regras, pode pagar na própria moeda. Pelos acordos com Argentina e Uruguai, os bancos centrais podem acertar em dólares o saldo que resta entre eles. O sistema não substitui o dólar no mundo. [local-currency]",
+          "Em uma conferência do Federal Reserve, vários palestrantes defenderam que novos meios digitais de pagamento ligados ao dólar poderiam reforçar seu uso. É uma opinião sobre o que a tecnologia pode causar, não um resultado que sabemos que vai ocorrer. [conference]"
+        ],
+        "heads": {
+          "0": "Uma mudança que aconteceu: 1971",
+          "1": "Uma proposta: 2009",
+          "2": "O que os números mostram: 2024 a 2026",
+          "4": "Conversas que continuam: 2025 e 2026",
+          "6": "Uma alternativa que já existe",
+          "7": "O que especialistas discutem: 2026"
+        }
+      },
+      "scenarios": {
+        "title": "Quatro possibilidades, não quatro etapas",
+        "body": [
+          "Nenhuma dessas observações ou propostas mostra que uma mudança mundial do dinheiro seja inevitável, aconteça em todo lugar ao mesmo tempo ou tenha data marcada.",
+          "As situações a seguir são imaginárias. São alternativas que podem coexistir, e não damos a elas probabilidades nem calendário.",
+          "Contratos comerciais existentes, financiamento disponível e mercados conhecidos podem sustentar o papel do dólar. Novos meios de pagamento também podem servir para pagar em dólares. Uma loja que importa equipamentos pode continuar usando a mesma moeda de antes. O câmbio e os preços ainda podem variar.",
+          "Bancos centrais poderiam manter uma combinação maior de moedas, e algumas empresas poderiam fechar novos contratos em outras moedas. Um importador poderia ter opções diferentes para o próximo pedido, mas uma dívida existente em dólares não muda só porque outra moeda se tornou mais usada. O câmbio depende de muitos fatores, não apenas das reservas.",
+          "O comércio poderia usar moedas diferentes conforme a região ou o tipo de transação, sem uma única sucessora do dólar. Quem recebe dinheiro do exterior poderia encontrar outro processo de conversão ou pagamento. Custos, facilidade de trocar o dinheiro, seus direitos e a moeda prevista no contrato continuariam importantes.",
+          "Uma crise financeira grave ou uma mudança importante de política poderia causar grandes oscilações no câmbio, nas condições de financiamento e nos custos de importação. Em algumas circunstâncias, regras ou dificuldades de um prestador de pagamentos poderiam afetar o acesso ao dinheiro. O dólar poderia ganhar valor em relação a algumas moedas e perder em relação a outras. Isso não cancelaria automaticamente dívidas, não apagaria saldos nem aboliria a moeda; os contratos, as leis e a situação de cada instituição importam."
+        ],
+        "heads": {
+          "2": "O dólar continua sendo muito usado",
+          "3": "A diversificação acontece aos poucos",
+          "4": "Várias moedas passam a dividir um papel maior",
+          "5": "Acontece uma ruptura repentina"
+        }
+      },
+      "household": {
+        "title": "O que isso poderia significar em casa?",
+        "body": [
+          "Imagine uma viagem de US$ 1.000. Para facilitar, suponha que cada dólar custe 30 ou 34 unidades da sua moeda local.",
+          "No exemplo B, a viagem custa 4.000 unidades locais a mais, e a mesma parcela em dólares custa 400 a mais. Os valores em dólares não mudaram. Se o câmbio variasse na direção contrária, o custo em moeda local diminuiria, mantidas as demais condições. Não estamos presumindo qual é a sua moeda.",
+          "Se a moeda local passar a comprar menos dólares e o fornecedor cobrar em dólares, ingredientes importados ou combustível podem ficar mais caros na moeda local. [dominant-currencies] Mas transporte, impostos, contratos, estoque já comprado e a política de preços do vendedor também importam. Nem todo preço nas prateleiras muda de imediato ou na mesma proporção.",
+          "Um salário em moeda local pode continuar igual quando uma conta em dólares muda de custo. Um salário recebido em dólares e convertido em moeda local pode render mais ou menos unidades. Nas dívidas em moeda estrangeira, importam tanto as condições do empréstimo quanto o câmbio; no nosso exemplo, a parcela em dólares é fixa.",
+          "O que as empresas vendem, pagam e tomam emprestado também pode afetar trabalho e renda, mas não da mesma forma em todos os lugares. Quem recebe e gasta dólares, por exemplo nos Estados Unidos ou no Equador, não enfrenta a mesma conversão nas compras dentro do país; preços e condições de financiamento ainda podem mudar."
+        ],
+        "heads": {
+          "2": "Supermercado e energia",
+          "3": "Salários e empréstimos"
+        }
+      },
+      "questions": {
+        "title": "Três perguntas para levar com você",
+        "body": [
+          "Em que moeda o valor está expresso? O que ele permite comprar? E quando, e em que condições, posso usar esse dinheiro?",
+          "São perguntas diferentes. Uma mudança no papel internacional do dólar não altera necessariamente o número que aparece na sua conta, e um número que continua igual não diz o que ele permite comprar. Entender a diferença ajuda a interpretar as notícias sem precisar prever o futuro."
+        ],
+        "note": "Esta é uma conversa educativa, não uma previsão nem uma recomendação financeira pessoal."
+      }
+    },
+    "figures": {
+      "currency-jobs": {
+        "title": "Quatro funções que uma moeda pode ter",
+        "items": ["Preços", "Pagamentos", "Empréstimos", "Reservas oficiais"],
+        "caption": "Uma moeda pode exercer funções diferentes. A ordem e o tamanho não dizem nada sobre a importância de cada uma."
+      },
+      "exchange-example": {
+        "title": "Duas taxas de câmbio imaginárias",
+        "columns": {
+          "what": "Valores em unidades locais",
+          "a": "Exemplo A",
+          "b": "Exemplo B"
+        },
+        "rows": [
+          {
+            "what": "US$ 1",
+            "a": "30",
+            "b": "34"
+          },
+          {
+            "what": "Viagem de US$ 1.000",
+            "a": "30.000",
+            "b": "34.000"
+          },
+          {
+            "what": "Parcela de US$ 100 de um empréstimo",
+            "a": "3.000",
+            "b": "3.400"
+          }
+        ],
+        "caption": "Exemplo imaginário, não uma cotação de câmbio. Conversões antes de tarifas."
+      }
+    },
+    "nextStep": {
+      "title": "Continue explorando",
+      "body": "Leia <reforms>Quando os países mudam o dinheiro</reforms>, sobre mudanças reais no Brasil, na Argentina e no Zimbábue, ou <gold>Ouro: a história de um metal valorizado pelas pessoas</gold>, sobre o ouro e o dinheiro ao longo do tempo."
+    },
+    "sources": {
+      "dollar-role": "Federal Reserve: papel internacional do dólar, 18 de julho de 2025",
+      "gold-window": "Federal Reserve History: o fim da conversão em ouro, 1971",
+      "reserve-proposal": "Banco de Compensações Internacionais: proposta de reforma de Zhou Xiaochuan, 23 de março de 2009",
+      "reserve-shift": "FMI: como muda a composição das moedas de reserva, 11 de junho de 2024",
+      "reserve-data": "FMI: dados de reservas, 21 de dezembro de 2026",
+      "brics-currency": "Agência Brasil: o BRICS e o uso de moedas locais, 24 de fevereiro de 2025",
+      "brics-rio": "BRICS: declaração do Rio de Janeiro, julho de 2025, parágrafos 49 e 50",
+      "brics-delhi": "BRICS: declaração de Nova Délhi, 12 de setembro de 2026, parágrafo 90",
+      "local-currency": "Banco Central do Brasil: Sistema de Pagamentos em Moeda Local",
+      "conference": "Federal Reserve: relato de uma conferência sobre os papéis internacionais do dólar, 16 de julho de 2026",
+      "dominant-currencies": "FMI: moedas dominantes e preços no comércio, julho de 2020"
+    }
+  },
+  "stablecoins": {
+    "title": "O que são stablecoins?",
+    "searchTitle": "O que são stablecoins? Como funcionam e os riscos",
+    "description": "Um token que busca valer um dólar não é um dólar no banco. Veja o que há por trás dele, quem pode trocá-lo por dinheiro e o que pode dar errado.",
+    "category": "Dinheiro digital",
+    "format": "Conversa do dia a dia · 6 min de leitura",
+    "subtitle": "Um token que busca valer um dólar não é o mesmo que um dólar no banco. Acompanhe o dinheiro da carteira digital até a cesta de compras.",
+    "sections": {
+      "opening": {
+        "title": "Dinheiro para as compras",
+        "body": [
+          "Imagine que sua irmã mora fora do país e quer mandar dinheiro para as compras do mês. Ela ouviu falar de um token digital que deveria valer um dólar americano. Se 100 desses tokens chegarem à sua carteira, o aplicativo em que você os vê e envia, você terá 100 dólares para gastar? Não necessariamente. Vamos ver o que precisa acontecer no meio do caminho."
+        ]
+      },
+      "stable": {
+        "title": "O que quer dizer “estável” aqui?",
+        "body": [
+          "Uma stablecoin é um token digital: uma anotação em um registro compartilhado que uma pessoa pode passar para outra. Esse registro muitas vezes é uma blockchain, uma lista que muitos computadores mantêm juntos. O token é feito para acompanhar o valor de outra coisa. Quase todas as grandes acompanham o dólar americano, por isso vamos olhar para uma delas. [bis-2025]",
+          "Um token, um dólar: isso é uma meta, não uma lei da natureza. Quando compradores e vendedores duvidam dela, o preço no mercado pode se afastar de um dólar. O Banco de Compensações Internacionais (BIS), que trabalha para os bancos centrais do mundo, já registrou desvios assim: a maioria moderada, alguns grandes. [bis-2025,bis-2026]"
+        ]
+      },
+      "behind": {
+        "title": "O que há por trás desse dólar?",
+        "body": [
+          "No modelo mais comum, uma empresa emite os tokens. Ela recebe dólares dos clientes e mantém reservas, por exemplo depósitos em bancos e títulos públicos de curto prazo. O cliente que devolve tokens recebe dólares por eles. Isso se chama resgate. [bis-2025]",
+          "Quem pode pedir o resgate direto à empresa, em quanto tempo ela precisa pagar e quanto pode cobrar depende das condições dela e da lei. União Europeia, Hong Kong, Japão, Singapura, Reino Unido e Estados Unidos criaram regras que buscam o resgate pelo valor integral. Prazos e tarifas variam, as regras não valem para todos os tokens e nem todas já estão em vigor. [bis-2026,boe-2026] Quem não tem acesso direto precisa encontrar um comprador.",
+          "A promessa vale tanto quanto as reservas e a empresa que cuida delas. Um relatório sobre as reservas não garante que todos serão pagos. Outras stablecoins se apoiam em outras moedas digitais ou em regras de computador no lugar dessas reservas. A palavra “stablecoin” não diz qual é o tipo nem se ele funciona bem. [bis-2025]"
+        ]
+      },
+      "deposit": {
+        "title": "É o mesmo que dinheiro no banco?",
+        "body": [
+          "O saldo da sua conta é dinheiro que o banco deve a você. Em muitos países, se um banco quebra, um fundo garantidor devolve os depósitos até um limite. Uma stablecoin é outra promessa, de outra empresa, com outras regras.",
+          "Os Estados Unidos são um exemplo. Em dezembro de 2026, o FDIC, que garante os depósitos por lá, deixou claro em uma nova regra, que vale a partir de 18 de janeiro de 2027, que esses tokens não têm essa garantia. Isso vale mesmo quando a empresa guarda as reservas em um banco com essa garantia: ela não passa para quem tem os tokens. Outros países têm suas próprias regras. [fdic-2026]",
+          "E mesmo um token que continua valendo um dólar só acompanha o dólar. O próprio dólar pode comprar menos comida com o tempo e pode subir ou cair em relação ao dinheiro que você usa todos os dias."
+        ]
+      },
+      "groceries": {
+        "title": "De volta às compras",
+        "body": [
+          "Sua carteira mostra 100 tokens. O mercadinho da esquina não aceita tokens, então eles precisam virar dinheiro local primeiro. Veja dois exemplos inventados.",
+          "Entre a carteira e a cesta de compras pode haver uma tarifa da rede, um câmbio um pouco pior do que o do noticiário, uma tarifa de quem troca os tokens e outra para sacar. Em alguns países há um imposto. Pode haver uma verificação de identidade ou uma espera. Quando a rede confirma a transferência, o dinheiro local ainda não chegou.",
+          "Sai mais barato do que outras formas de enviar dinheiro? Depende do caminho. O BIS cita uma estimativa de 2024 da Chainalysis, empresa que analisa blockchains: enviar 200 dólares a partir da África Subsaariana custava, em média, menos do que pelos serviços de remessa habituais. [bis-2025] Em 2026, o BIS escreveu que o caminho inteiro, com a troca nas duas pontas, pode custar tanto quanto uma transferência bancária ou mais. [bis-2026] O que conta é quanto chega em uma forma que você consegue gastar, e quando."
+        ]
+      },
+      "obstacles": {
+        "title": "O que pode atrapalhar?",
+        "body": [
+          "A empresa ou um intermediário pode não conseguir pagar. As reservas podem perder valor. Muitas pessoas podem querer seus dólares de volta no mesmo dia. [bis-2025]",
+          "A rede ou a carteira pode ter uma falha técnica, e a empresa por trás de um token pode bloqueá-lo em certos casos. Se é você quem cuida da carteira, perder os códigos de acesso pode significar perder os tokens. Se uma empresa cuida dela, você depende dessa empresa. Uma transferência para o endereço errado muitas vezes não pode ser desfeita. [bis-2025,bis-2026]",
+          "Nada disso desaparece porque o nome fala em “estável”."
+        ]
+      },
+      "payments": {
+        "title": "Onde elas aparecem nos pagamentos?",
+        "body": [
+          "Em junho de 2025, a empresa de pagamentos Stripe anunciou que lojas da plataforma Shopify em 34 países poderiam aceitar USDC, um token que acompanha o dólar. Quem compra paga com tokens; a loja recebe dinheiro local na conta bancária, a não ser que escolha outra coisa. O comunicado diz o que as lojas poderiam fazer, não quantas usam o serviço. [stripe-2025] A página de ajuda da Shopify informa que o cliente não pode abrir uma contestação sobre um pedido pago assim. [shopify-help]",
+          "Em dezembro de 2025, a Visa informou que dois bancos americanos, Cross River Bank e Lead Bank, tinham começado a fazer a liquidação com a Visa em USDC. Liquidação é quando as empresas pagam umas às outras o que devem. Quem paga com cartão não percebe nada e não precisa de token. [visa-2025]",
+          "Os dois são comunicados das empresas sobre os próprios serviços naquelas datas. Eles mostram dois lugares diferentes: o caixa da loja e os pagamentos entre empresas por trás dele."
+        ]
+      }
+    },
+    "figures": {
+      "token-path": {
+        "title": "Como um token vira dinheiro para gastar",
+        "steps": [
+          "A empresa emite os tokens e guarda as reservas",
+          "Os tokens vão de uma carteira para outra",
+          "Quem tem os tokens os devolve ou encontra um comprador",
+          "O dinheiro é trocado e chega até você: agora dá para gastar"
+        ],
+        "caption": "Um modelo comum, simplificado. As reservas não são uma conta no seu nome. Quando um token só passa de uma carteira para outra, a empresa não paga dólares a ninguém."
+      },
+      "token-example": {
+        "title": "Dois exemplos inventados com 100 tokens",
+        "columns": {
+          "what": "Valores em dólares americanos",
+          "a": "Exemplo A",
+          "b": "Exemplo B"
+        },
+        "rows": [
+          {
+            "what": "Um token no mercado",
+            "a": "1,00",
+            "b": "0,95"
+          },
+          {
+            "what": "100 tokens no mercado",
+            "a": "100",
+            "b": "95"
+          },
+          {
+            "what": "Depois de 3 dólares em tarifas",
+            "a": "97",
+            "b": "92"
+          }
+        ],
+        "caption": "Números inventados. Não são preços nem tarifas comuns, e não são uma previsão."
+      }
+    },
+    "nextStep": {
+      "title": "Perguntas que vale a pena fazer",
+      "body": "Se alguém oferecer mandar 100 tokens para você: quanto cada token deveria valer? Quem promete isso? Quem pode trocá-lo por dinheiro, e em que condições? Quanto custa até o dinheiro estar na sua conta, e o que acontece se algo der errado? Essas perguntas ajudam a entender um pagamento. Elas não dizem qual serviço usar. Continue explorando: <reforms>Quando os países mudam o dinheiro</reforms>, <payments>Como o dinheiro passou a chegar em segundos</payments>, <dollar>E se o papel do dólar no mundo mudasse?</dollar>"
+    },
+    "sources": {
+      "bis-2025": "Banco de Compensações Internacionais (BIS): o sistema monetário e financeiro da próxima geração (junho de 2025)",
+      "bis-2026": "Banco de Compensações Internacionais (BIS): a confiança no dinheiro e a inovação além das stablecoins (junho de 2026)",
+      "boe-2026": "Banco da Inglaterra: regras finais para stablecoins sistêmicas em libras (15 de dezembro de 2026)",
+      "fdic-2026": "FDIC, que garante os depósitos nos Estados Unidos: regra final sobre stablecoins de pagamento (10 de dezembro de 2026)",
+      "stripe-2025": "Stripe: anúncio sobre lojas da Shopify (12 de junho de 2025)",
+      "shopify-help": "Página de ajuda da Shopify: pagamentos em USDC (lida em dezembro de 2026)",
+      "visa-2025": "Visa: liquidação em USDC nos Estados Unidos (16 de dezembro de 2025)"
+    }
+  },
+  "phone-banking": {
+    "title": "Quando o banco passou a caber no celular",
+    "searchTitle": "Banco digital, fintech ou app de pagamento: a diferença",
+    "description": "Dois aplicativos podem mostrar o mesmo saldo e ter promessas diferentes. Veja quem guarda o dinheiro, quanto custa e o que acontece se a empresa quebrar.",
+    "category": "Bancos",
+    "format": "Conversa do dia a dia · 6 min de leitura",
+    "subtitle": "A tela mudou. E o dinheiro por trás dela?",
+    "sections": {
+      "morning": {
+        "title": "Uma manhã inteira em poucos minutos",
+        "body": [
+          "Imagine alguém que antes saía mais cedo do trabalho para ir ao banco. Hoje essa pessoa talvez abra uma conta, veja que o salário caiu e pague a conta de luz, tudo da cozinha. O que levava uma manhã pode levar poucos minutos. O dinheiro não está dentro do celular. A tela mostra registros que ficam guardados em outro lugar.",
+          "Dois aplicativos podem ser quase iguais e, mesmo assim, representar coisas bem diferentes. Vamos olhar por trás da tela."
+        ]
+      },
+      "four-things": {
+        "title": "Coisas que se parecem",
+        "body": [
+          "O aplicativo de um banco é uma porta para um banco que já existe. No sentido estrito, um banco digital também é um banco: tem autorização e recebe depósitos, mas funciona pela internet, sem rede de agências. O saldo da sua conta ali é um depósito bancário: dinheiro que o banco deve a você. No fim de 2024, o Banco Central Europeu contou cerca de 60 bancos na zona do euro que funcionam só pela internet. Sete deles pertenciam a bancos tradicionais. [ecb-2025] O nome sozinho não diz tudo. No Brasil, uma regra de 2025 limita quem pode se chamar de banco, mas a conta em um grupo que inclui um banco ainda pode ser uma conta de pagamento. [bcb-names,bcb-payment]",
+          "Fintech é o nome dado a empresas que usam tecnologia para oferecer serviços financeiros de novas maneiras. A palavra diz como a empresa trabalha, não que autorização ela tem. Algumas intermedeiam empréstimos, outras cuidam de pagamentos, outras ajudam a organizar o dinheiro. [bcb-fintechs]",
+          "Existem ainda as contas em empresas de pagamentos e as carteiras digitais. Nelas dá para manter um saldo, receber e pagar, embora muitas vezes esse saldo não seja um depósito bancário seu. [bcb-accounts,fca] Outros aplicativos não guardam dinheiro nenhum. Eles só iniciam um pagamento a partir de uma conta que você tem em outro lugar."
+        ]
+      },
+      "access": {
+        "title": "Outro caminho até a conta",
+        "body": [
+          "Em março de 2007, a empresa de telefonia Safaricom lançou o M-PESA no Quênia. As pessoas entregavam dinheiro em uma loja do bairro e enviavam o valor pelo celular. Quem recebia retirava o dinheiro em outra loja. Não era preciso ir a uma agência. As lojas não eram uma sobra do passado. Eram elas que faziam tudo funcionar. [wb-mpesa]",
+          "Em 2024, 79% dos adultos do mundo tinham conta em um banco ou instituição parecida, em um serviço de dinheiro móvel ou nos dois. Em 2011 eram 51%. Cerca de 1,3 bilhão de adultos ainda não tinha nenhuma. [findex-2025] Por volta de 900 milhões deles tinham celular. [findex-phones] Ter um celular não é o mesmo que ter uma conta.",
+          "Para quem mora longe de uma agência, o celular pode poupar tempo e o dinheiro da passagem. Para quem não tem internet confiável, não tem um documento aceito ou não consegue ler a tela, pode ser mais uma porta fechada. Um celular perdido ou uma falha na rede pode impedir o acesso ao dinheiro, mesmo com o saldo ainda registrado. Por isso o dinheiro em espécie, a loja da esquina e uma pessoa que ajuda continuam fazendo diferença."
+        ]
+      },
+      "protection": {
+        "title": "E se a empresa quebrar?",
+        "body": [
+          "Imagine duas pessoas que veem 100 no celular. Uma tem um depósito bancário. A outra tem saldo em uma empresa de pagamentos que não é um banco. O número é o mesmo. A promessa por trás dele, não.",
+          "Muitos países têm uma garantia de depósitos. Se um banco quebra, ela devolve o dinheiro aos clientes, até um limite e sob certas condições. Na União Europeia, ela cobre os depósitos bancários que cumprem as condições, não tudo o que um aplicativo de banco mostra. [ec-deposits]",
+          "As empresas de pagamentos costumam ter outra obrigação: manter o dinheiro dos clientes separado do seu ou garanti-lo de outra forma. No Reino Unido, isso vale para as empresas de pagamentos autorizadas e para as que emitem moeda eletrônica, mas não para as pequenas empresas de pagamentos. Se qualquer uma dessas empresas quebrar, a garantia de depósitos britânica não paga. Quando o dinheiro estava separado, os clientes devem receber a maior parte de volta, mas pode demorar, e custos podem ser descontados. [fca]",
+          "No Brasil, o Fundo Garantidor de Créditos (FGC) cobre depósitos bancários, dentro das suas regras. Ele não cobre o saldo de uma conta de pagamento, mas a lei mantém esse saldo separado do patrimônio da empresa. A mesma empresa pode oferecer os dois. [bcb-accounts,bcb-payment]",
+          "Nos Estados Unidos, um aplicativo pode colocar o dinheiro dos clientes em um banco com seguro de depósitos. Nem todo aplicativo faz isso. [cfpb-2023] O seguro só chega até o cliente sob certas condições, que envolvem, por exemplo, quem é o dono do dinheiro e como os registros são feitos. [fdic-2024]",
+          "O seguro só ajuda se o banco quebrar, não se quebrar a empresa por trás do aplicativo. [cfpb-2023]",
+          "Então tudo depende do país, da empresa, do tipo de conta e das condições. O que dá para pedir depois de um golpe ou de um pagamento errado é outra questão."
+        ],
+        "heads": {
+          "1": "Bancos na União Europeia",
+          "2": "Empresas de pagamentos no Reino Unido",
+          "3": "Os dois casos no Brasil",
+          "4": "Aplicativos nos Estados Unidos",
+          "6": "Do que depende"
+        }
+      },
+      "fees": {
+        "title": "Abrir de graça, nem sempre usar de graça",
+        "body": [
+          "Uma conta que não custa nada para abrir ainda pode ter custos no uso: sacar, pedir a segunda via do cartão, enviar dinheiro mais rápido, trocar moeda ou pegar dinheiro emprestado. Alguns serviços são pagos pelas lojas ou cobram por funções extras. [cfpb-2023,cfpb-fees] Aqui estão dois serviços inventados.",
+          "Nenhum dos dois é melhor para todo mundo. Com quatro saques, o segundo custa menos. Sem saques, o primeiro. Outras tarifas, impostos e câmbio ficaram de fora."
+        ]
+      },
+      "when-things-go-wrong": {
+        "title": "Quando algo dá errado",
+        "body": [
+          "Imagine uma mensagem: sua conta foi bloqueada, envie o código que você acabou de receber. O logotipo parece certo. Mas um logotipo não prova quem está escrevendo. A FTC, agência de defesa do consumidor dos Estados Unidos, descreve como golpistas pedem pagamentos e códigos assim. Ela diz para não passar o código adiante se não foi você quem iniciou o contato e para conferir quem vai receber antes de enviar dinheiro. [ftc-scams,ftc-codes]",
+          "Quem desconfia de uma mensagem pode falar com a empresa por um caminho que já conhece, por exemplo o número que está no cartão. Ali também dá para comunicar um golpe. Ninguém pode prometer que o dinheiro vai voltar."
+        ]
+      }
+    },
+    "figures": {
+      "two-promises": {
+        "title": "O mesmo número, duas promessas",
+        "columns": {
+          "what": "O que há por trás de 100",
+          "a": "Depósito bancário",
+          "b": "Saldo em empresa de pagamentos"
+        },
+        "rows": [
+          {
+            "what": "Quem deve o dinheiro a você",
+            "a": "O banco",
+            "b": "A empresa de pagamentos"
+          },
+          {
+            "what": "Se quebrar",
+            "a": "Uma garantia de depósitos pode pagar, até um limite",
+            "b": "Se estava separado, pode ser devolvido, talvez mais tarde e não por inteiro"
+          }
+        ],
+        "caption": "Simplificado. As regras mudam de país para país, e nem todo saldo tem cobertura."
+      },
+      "two-services": {
+        "title": "Dois serviços inventados",
+        "columns": {
+          "what": "Custo de um mês, em unidades de dinheiro",
+          "a": "Serviço A",
+          "b": "Serviço B"
+        },
+        "rows": [
+          {
+            "what": "Como cobra",
+            "a": "2 por saque",
+            "b": "5 por mês, quatro saques incluídos"
+          },
+          {
+            "what": "Nenhum saque",
+            "a": "0",
+            "b": "5"
+          },
+          {
+            "what": "Quatro saques",
+            "a": "8",
+            "b": "5"
+          }
+        ],
+        "caption": "Números inventados. Não são tarifas comuns nem uma recomendação."
+      }
+    },
+    "nextStep": {
+      "title": "Perguntas por trás da tela do celular",
+      "body": "Que empresa está por trás do aplicativo, e onde dá para conferir a autorização dela? O saldo é um depósito bancário, dinheiro em uma empresa de pagamentos ou dinheiro guardado em outro lugar? O que acontece se a empresa quebrar? Quanto custa um mês comum? E, se o celular se perder, como voltar a ter acesso, e há uma pessoa com quem falar? Essas perguntas ajudam a entender um serviço. Não dizem qual escolher. Continue explorando: <payments>Como o dinheiro passou a chegar em segundos</payments>, <stablecoins>O que são stablecoins?</stablecoins>"
+    },
+    "sources": {
+      "ecb-2025": "Banco Central Europeu: bancos digitais e seus modelos de negócio (maio de 2025)",
+      "bcb-names": "Diário Oficial da União: resolução sobre os nomes das instituições financeiras (28 de novembro de 2025)",
+      "bcb-payment": "Banco Central do Brasil: perguntas sobre contas de pagamento",
+      "bcb-fintechs": "Banco Central do Brasil: o que são fintechs",
+      "bcb-accounts": "Banco Central do Brasil: conta bancária e conta de pagamento pré-paga",
+      "fca": "FCA, o regulador financeiro do Reino Unido: uso de empresas de pagamentos",
+      "wb-mpesa": "O M-PESA no Quênia, por dois autores da Fundação Gates (arquivo do Banco Mundial, 2010)",
+      "findex-2025": "Banco Mundial: Global Findex 2025, contas e tecnologia digital",
+      "findex-phones": "Banco Mundial: Global Findex 2025, celulares e poupança (16 de julho de 2025)",
+      "ec-deposits": "Comissão Europeia: sistemas de garantia de depósitos",
+      "cfpb-2023": "CFPB, a agência de finanças do consumidor dos EUA: seguro de depósitos e aplicativos de pagamento (2023)",
+      "fdic-2024": "FDIC, o seguro de depósitos dos EUA: quando o seguro chega ao cliente (2024)",
+      "cfpb-fees": "CFPB, a agência dos EUA para o consumidor financeiro: tarifas de cartões pré-pagos (2024)",
+      "ftc-scams": "FTC, a agência de defesa do consumidor dos EUA: golpes com aplicativos de pagamento",
+      "ftc-codes": "FTC, a agência de defesa do consumidor dos EUA: códigos de verificação"
+    }
+  },
+  "hyperinflation-history": {
+    "title": "Quando os preços sobem rápido demais",
+    "searchTitle": "O que é hiperinflação? Hungria, Zimbábue e Alemanha",
+    "description": "O que acontece quando os preços disparam e o salário fica para trás? Três histórias reais: como as pessoas viveram e como tudo acabou. Sem previsões.",
+    "category": "O dinheiro e o que ele pode comprar",
+    "format": "História · 5 min de leitura",
+    "subtitle": "Alemanha, Hungria e Zimbábue: três momentos em que o dinheiro deixou de cumprir o seu papel, e o que as pessoas fizeram.",
+    "sections": {
+      "opening": {
+        "title": "Quando a alta de preços vira algo maior?",
+        "body": [
+          "Imagine que você recebe na sexta e faz compras no sábado. A lista é a mesma da semana passada, mas todos os preços subiram. O seu salário, não. Agora imagine que na segunda acontece de novo.",
+          "Um tomate caro não diz muita coisa. Inflação é uma alta geral dos preços, medida com uma cesta inteira de produtos e serviços. Os economistas costumam falar em hiperinflação quando os preços sobem mais de 50% em um único mês. Ela é considerada encerrada quando a alta mensal cai abaixo dessa linha e fica assim por pelo menos um ano. [definition] Quem traçou essa linha foi um economista, não a lei, e uma família pode passar aperto muito antes dela.",
+          "Mais de 50% em um mês é bem diferente de 50% em um ano. A tabela usa exatamente 50%, o limite dessa linha."
+        ]
+      },
+      "germany": {
+        "title": "Alemanha · Salário pago todos os dias (1923)",
+        "body": [
+          "O Estado alemão pagou a Primeira Guerra Mundial principalmente com dinheiro emprestado, e uma parte cada vez maior vinha do banco central, que imprimia as cédulas. Depois da guerra, restaram dívidas, reparações e uma economia abalada. Em 1923, o marco perdia valor quase todos os dias. Em muitos lugares, o salário era pago diariamente, e as pessoas corriam para trocá-lo por mercadorias. Em novembro de 1923, o Rentenmark começou a substituir o marco. [germany-history] As cédulas antigas ainda circularam por algum tempo.",
+          "Quanto custava um quilo de pão, e como as pessoas atravessaram aquilo, é uma história à parte: <germany>Quando a compra de amanhã sai mais cara</germany>."
+        ]
+      },
+      "hungary": {
+        "title": "Hungria · Fazer contas em carvão e óleo de cozinha (1945–46)",
+        "body": [
+          "Em 1945–46, segundo estimativas, a renda nacional da Hungria era menos da metade do que tinha sido antes da guerra. Cada vez mais cédulas eram impressas, e o pengő, a moeda da época, perdia valor cada vez mais rápido. No fim, era tão difícil acompanhar os valores das cédulas que os clientes só conseguiam distingui-las pela cor. [hungary-forint]",
+          "Muito antes disso, as pessoas já procuravam outra medida. Faziam contas em ouro, em moeda estrangeira ou em mercadorias comuns. Por volta do Ano-Novo de 1946, 100 quilos de bom carvão podiam ser trocados por um litro de óleo de cozinha. [hungary-forint] Imagine fazer as compras da semana assim. Você tem carvão e precisa de óleo, então primeiro precisa encontrar alguém que tenha óleo e precise de carvão.",
+          "Em 1º de agosto de 1946, chegou uma nova moeda, o forint. Ela era parte de um plano maior. O Estado organizou as suas contas, os preços foram definidos de novo, e mercadorias foram estocadas antes, para que houvesse o que comprar. Os salários foram fixados muito abaixo do nível de antes da guerra. [hungary-forint] Juntas, essas medidas acabaram com o caos. Não devolveram às pessoas o que elas tinham perdido."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Zimbábue · Quando as pessoas abandonaram a própria moeda (2007–09)",
+        "body": [
+          "A economia do Zimbábue encolhia havia anos, e o banco central pagava uma parte cada vez maior das contas do Estado com dinheiro novo. Em abril de 2007, os preços dobraram pela primeira vez em um único mês e, a partir de outubro, isso se repetiu mês após mês. [zimbabwe-prices] Em novembro de 2008, segundo pesquisas posteriores, dobravam quase todos os dias. [zimbabwe-history]",
+          "Àquela altura, o país inteiro estava em crise. No fim de 2008, a maioria das escolas e muitos hospitais tinham fechado. [zimbabwe-services] As pessoas já recorriam a moedas estrangeiras ou à troca direta. No início de 2009, as autoridades aceitaram oficialmente várias moedas estrangeiras, entre elas o dólar americano, e os preços se estabilizaram. [zimbabwe-history]",
+          "Outra moeda não resolveu todos os problemas, e a história não parou aí. Desde então, o Zimbábue mudou de moeda mais de uma vez. Você pode ler sobre 2024 em <reforms>Quando os países mudam o dinheiro</reforms>."
+        ]
+      },
+      "in-common": {
+        "title": "O que os três casos têm em comum",
+        "body": [
+          "Cada história começou de um jeito: uma guerra perdida, um país em ruínas, um longo declínio. Nas três, muito dinheiro novo encontrou poucas mercadorias. [germany-history,hungary-forint,zimbabwe-history] E, quando as pessoas esperam que o dinheiro valha menos amanhã, elas o gastam hoje, o que empurra os preços ainda mais para cima.",
+          "Os finais também têm algo em comum. Uma nova moeda, ou uma estrangeira, veio junto com mudanças nas contas do Estado. Pesquisas sobre esses finais apontam na mesma direção: só trocar as cédulas não basta. [hungary-forint,zimbabwe-history,endings]",
+          "Três coisas são fáceis de confundir. Hiperinflação é uma alta extremamente rápida dos preços em geral. Uma reforma monetária muda o próprio dinheiro, como o Brasil fez em 1994 com o real, depois de anos de preços subindo muito rápido. [real-plan] Uma crise financeira atinge bancos, empréstimos e empregos, como nos Estados Unidos e em muitos outros países de 2007 a 2009. [great-recession] Elas podem vir juntas, mas não são a mesma coisa: aquela crise não levou hiperinflação ao mundo."
+        ]
+      },
+      "basket": {
+        "title": "E o que isso tem a ver com as minhas compras?",
+        "body": [
+          "Vamos usar números pequenos e inventados. Uma cesta de compras custa 100 e depois 110. Você continua com 100. O preço subiu 10%, e o seu dinheiro agora paga cerca de 91% da cesta. São cerca de 9% a menos, não 10%. Na vida real, os preços não sobem todos iguais, e o peso disso depende do que você tem e do que precisa.",
+          "Mais uma coisa que passa despercebida: quando a inflação cai, os preços em geral continuam subindo, só que mais devagar. Inflação menor não quer dizer preços menores.",
+          "Nada disso diz que uma crise assim está chegando. Mostra por que ajuda olhar além do número e perguntar o que ele consegue pagar: uma refeição hoje ou algo planejado para o ano que vem."
+        ]
+      }
+    },
+    "figures": {
+      "two-speeds": {
+        "title": "Quanto custa a mesma cesta",
+        "columns": {
+          "what": "Uma cesta que hoje custa 100",
+          "a": "50% ao ano",
+          "b": "50% ao mês"
+        },
+        "rows": [
+          {
+            "what": "Depois de 1 mês",
+            "a": "103",
+            "b": "150"
+          },
+          {
+            "what": "Depois de 3 meses",
+            "a": "111",
+            "b": "338"
+          },
+          {
+            "what": "Depois de 12 meses",
+            "a": "150",
+            "b": "12.975"
+          }
+        ],
+        "caption": "Exemplo inventado, arredondado, sempre com a mesma alta. Na vida real, os preços não andam de forma tão regular. Não são preços históricos nem uma previsão."
+      },
+      "three-cases": {
+        "title": "Três casos, três finais",
+        "items": [
+          {
+            "when": "1923",
+            "where": "Alemanha",
+            "what": "Salário pago todos os dias; nova moeda em novembro"
+          },
+          {
+            "when": "1945–46",
+            "where": "Hungria",
+            "what": "Contas feitas em ouro, moeda estrangeira e mercadorias; nova moeda em agosto de 1946"
+          },
+          {
+            "when": "2007–09",
+            "where": "Zimbábue",
+            "what": "As pessoas abandonaram a própria moeda; moedas estrangeiras aceitas oficialmente no início de 2009"
+          }
+        ],
+        "caption": "Exemplos históricos, não um ranking."
+      }
+    },
+    "nextStep": {
+      "title": "Continue explorando",
+      "body": "Duas histórias vão mais longe: <germany>Quando a compra de amanhã sai mais cara</germany> e <reforms>Quando os países mudam o dinheiro</reforms>. A calculadora de impacto da inflação usa taxas de inflação publicadas para mostrar como a alta dos preços muda o que um valor escolhido por você consegue comprar. Nada disso é previsão nem recomendação financeira."
+    },
+    "sources": {
+      "definition": "FMI: hiperinflações e inflações altas modernas (2002)",
+      "germany-history": "Banco central da Alemanha (Bundesbank): inflação, lições da história",
+      "hungary-forint": "Banco central da Hungria: 70 anos do forint (2016)",
+      "zimbabwe-prices": "Cato Journal: medindo a hiperinflação do Zimbábue (2009)",
+      "zimbabwe-history": "FMI: breve história monetária do Zimbábue (2020)",
+      "zimbabwe-services": "FMI: o Zimbábue depois da hiperinflação (2010)",
+      "endings": "Thomas Sargent: o fim de quatro grandes inflações (1982)",
+      "real-plan": "Banco Central do Brasil: Plano Real",
+      "great-recession": "Federal Reserve History: a Grande Recessão, 2007–09"
+    }
+  }
+}

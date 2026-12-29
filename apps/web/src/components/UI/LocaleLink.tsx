@@ -12,7 +12,7 @@
 
 import Link, { LinkProps } from 'next/link';
 import { useLocale } from '@/components/Providers';
-import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/config';
 
 interface LocaleLinkProps extends Omit<LinkProps, 'href'> {
   href: string;

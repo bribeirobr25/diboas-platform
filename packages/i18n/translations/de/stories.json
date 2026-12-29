@@ -1,0 +1,901 @@
+{
+  "ui": {
+    "sources": "Quellen",
+    "sourcesNote": "Die Zahlen im Text führen hierher. Mit den nummerierten Pfeilen kommst du zu jeder Textstelle zurück, die die Quelle nennt. Die Quellenlinks öffnen die Originalseiten.",
+    "backToTextOccurrence": "Zurück zum Text, Quelle {n}, Textstelle {occurrence}",
+    "sourceName": "Quelle {n}",
+    "languages": {
+      "en": "auf Englisch",
+      "pt": "auf Portugiesisch",
+      "es": "auf Spanisch",
+      "de": "auf Deutsch"
+    },
+    "licence": "Lizenz: CC BY-SA 3.0 Deutschland"
+  },
+  "monetary-reforms": {
+    "title": "Wenn Länder ihr Geld verändern",
+    "searchTitle": "Währungsreformen: Was passiert, wenn Länder ihr Geld verändern?",
+    "description": "Brasilien, Argentinien und Simbabwe: drei wahre Geschichten darüber, wie sich Geld verändern kann und was das für unsere Pläne bedeutet. Mit Quellen, ohne Vorhersagen.",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Geschichte · 5 Min. Lesezeit",
+    "subtitle": "Brasilien, Argentinien und Simbabwe zeigen drei sehr unterschiedliche Situationen. Was haben sie mit unseren Plänen fürs Leben zu tun?",
+    "sections": {
+      "opening": {
+        "title": "Was ändert sich, wenn sich das Geld ändert?",
+        "body": [
+          "Stell dir vor, du sparst für einen Urlaub mit deiner Familie. Du rechnest dein Erspartes zusammen und stellst fest, dass die Reise inzwischen mehr kostet. Oder das Geld steht noch auf dem Konto, aber du kannst nicht so viel abheben, wie du geplant hattest. Der Betrag auf dem Kontoauszug erzählt nur einen Teil der Geschichte.",
+          "Manchmal ändert ein Land seine Währung oder die Regeln rund ums Geld. Die Gründe und Folgen sind nicht überall gleich. Schauen wir uns drei echte Beispiele an."
+        ]
+      },
+      "brazil": {
+        "title": "Brasilien · Preise neu verstehen (1994)",
+        "body": [
+          "Vor der Einführung des Real konnten die Preise in Brasilien so schnell steigen, dass viele Familien noch vor der nächsten Preiserhöhung einkaufen wollten. [tv-camara] Schon für den nächsten Monat zu planen war schwierig. Wie sollte das erst für das nächste Jahr gehen?",
+          "1994 versuchte Brasilien etwas anderes. Neben dem Geld, mit dem die Menschen bezahlten, wurde eine Recheneinheit für Preise eingeführt: die URV (Unidade Real de Valor, etwa: reale Werteinheit). Stell sie dir wie einen Maßstab vor, mit dem man Preise misst. Ihr Gegenwert in der alten Währung, dem Cruzeiro Real, wurde täglich angepasst. Nach und nach gewöhnten sich die Menschen daran, Preise mit dem neuen Maßstab zu vergleichen, während sie noch mit dem alten Geld bezahlten.",
+          "Am 1. Juli 1994 wurde aus einer URV ein Real. Bei der Umstellung entsprachen 2.750 Cruzeiros Reais einem brasilianischen Real (R$ 1). Das gesamte Maßnahmenpaket des Plano Real trug dazu bei, die Inflation deutlich zu senken. Damit wurde es leichter, Preise zu vergleichen und zu planen. Das bedeutete weder, dass die Preise nie wieder steigen würden, noch dass der bloße Austausch von Geldscheinen ausreichte. [real-plan]"
+        ]
+      },
+      "argentina": {
+        "title": "Argentinien · Wenn sich die Regeln für Ersparnisse ändern (2001–02)",
+        "body": [
+          "Etwa zehn Jahre lang galt in Argentinien eine feste Bindung: Ein Peso entsprach einem US-Dollar. Nach Jahren wirtschaftlicher Schwierigkeiten versuchten viele Menschen, Geld von ihren Bankkonten abzuheben. Im Dezember 2001 begrenzte die Regierung Bargeldabhebungen. Die Maßnahme wurde als *corralito* bekannt. Viele elektronische Zahlungen im Inland blieben möglich, aber der Zugang zu Bargeld änderte sich. [cash-limits,argentina-review]",
+          "Im Januar 2002 wurde die feste Bindung aufgegeben. Im Februar wurden durch Notfallregeln viele Bankguthaben und Schulden in Dollar zu unterschiedlichen Umrechnungskursen auf Pesos umgestellt. Der Peso verlor gegenüber dem Dollar stark an Wert. Viele Menschen erlebten eine schwere Wirtschaftskrise und mussten ihre Pläne aufgeben oder ändern. [argentina-review,exchange-law,conversion]",
+          "Denk an eine Familie, die für etwas gespart hat, dessen Preis in Dollar angegeben war. Auch wenn auf dem Kontoauszug weiterhin ein Guthaben stand: Wie viel sie davon nutzen konnte, in welcher Währung und was sie dafür kaufen konnte, waren nun verschiedene Fragen. Je nach Konto, Vertrag und späteren Regelungen waren die Folgen unterschiedlich. Nicht alle erlitten denselben Verlust. Es wurden also nicht einfach Geldscheine ausgetauscht."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Simbabwe · Eine neue Währung und die Frage des Vertrauens (2024)",
+        "body": [
+          "Am 5. April 2024 führte Simbabwe eine Währung namens Zimbabwe Gold, kurz ZiG, ein. Laut Zentralbank sollte die neue Währung durch Gold- und Devisenreserven gestützt werden. Guthaben in der bisherigen Landeswährung wurden umgerechnet. Andere Währungen, darunter der US-Dollar, blieben im Mehrwährungssystem des Landes im Umlauf. [zig-launch]",
+          "Der neue Name und die Reserven waren Teil des Versuchs, Vertrauen zurückzugewinnen. Doch am 27. September 2024 verlor der ZiG zum offiziellen Wechselkurs fast über Nacht rund 43% seines Werts gegenüber dem US-Dollar. Die Zentralbank erhöhte daraufhin die Zinsen und verschärfte die Regeln für Banken. Ein Jahr später berichtete der Internationale Währungsfonds (IWF), dass sich der Wechselkurs weitgehend stabilisiert hatte. [zig-rate,zig-imf] Das zeigt uns: Die angegebenen Reserven einer Währung sind keine Garantie dafür, dass ihr Wechselkurs oder ihre Kaufkraft gleich bleibt. Unsere Gold-Zeitleiste erzählt auch <zig>die Geschichte des ZiG</zig>."
+        ]
+      },
+      "abroad": {
+        "title": "Warum lohnt sich ein Blick über das eigene Land hinaus?",
+        "body": [
+          "1971 beendeten die USA die Möglichkeit für ausländische staatliche Stellen, Dollar zum offiziellen Kurs gegen Gold einzutauschen. Damit änderte sich eine Regel des internationalen Währungssystems. Die Dollar-Geldscheine der Menschen wurden nicht plötzlich ungültig. Unsere Gold-Zeitleiste erzählt mehr über dieses Ereignis: <gold1971>Das amtliche Goldversprechen endet</gold1971>. [gold-window]",
+          "Eine gedachte Situation, keine Vorhersage: Was wäre, wenn sich die internationale Rolle des Dollars eines Tages stark verändern würde? Viele Unternehmen bezahlen Lieferanten in Dollar, nehmen Kredite in Dollar auf oder geben Preise in Dollar an, selbst außerhalb der USA. Eine Veränderung könnte Wechselkurse, Finanzierung und Preise in anderen Ländern beeinflussen. Welche Folgen sie hätte, hinge aber von der Art der Veränderung und der jeweiligen Lage vor Ort ab. Bargeld würde dadurch nicht automatisch wertlos, und Schulden in Fremdwährung würden nicht einfach verschwinden. Hier wird weder behauptet, dass ein solcher Wandel angekündigt wurde, noch dass er bevorsteht. [dollar-role,dollar-funding]"
+        ]
+      },
+      "plans": {
+        "title": "Und was bedeutet das für unsere Pläne?",
+        "body": [
+          "Drei sehr unterschiedliche Geschichten, drei Fragen, die beim Verständnis helfen. In welcher Währung ist der Betrag angegeben? Was kann man dafür kaufen? Und kann man das Geld nutzen, wenn man es braucht?",
+          "Der Kontostand sagt, wie viel Geld verbucht ist. Die Preise zeigen, wie weit es reicht. Der Zugang entscheidet mit darüber, ob es für unsere Pläne verfügbar ist. Das hängt zusammen, ist aber nicht dasselbe."
+        ]
+      }
+    },
+    "figures": {
+      "three-changes": {
+        "title": "Drei unterschiedliche Veränderungen",
+        "items": [
+          {
+            "when": "1994",
+            "where": "Brasilien",
+            "what": "Neuer Maßstab für Preise; neue Währung"
+          },
+          {
+            "when": "2001–02",
+            "where": "Argentinien",
+            "what": "Ende des festen Wechselkurses; Zugang eingeschränkt, Umstellung"
+          },
+          {
+            "when": "2024",
+            "where": "Simbabwe",
+            "what": "Neue Währung; starker Wertverlust nach wenigen Monaten"
+          }
+        ],
+        "caption": "Historische Beispiele, keine Rangfolge."
+      }
+    },
+    "nextStep": {
+      "title": "Möchtest du es an einem Beispiel ausprobieren?",
+      "body": "Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Im <practice>Übungsmodus</practice> kannst du Ziele mit fiktiven Guthaben erkunden, ohne echtes Geld zu bewegen. Keines der beiden Angebote ist eine Vorhersage oder Finanzempfehlung. Du kannst auch <germany>Wenn der Einkauf morgen mehr kostet</germany> lesen. Darin geht es um den Alltag in Deutschland im Jahr 1923. <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation> erzählt, wie in Simbabwe zuvor die Preise davonliefen, neben Deutschland und Ungarn."
+    },
+    "details": {
+      "title": "Was heißt es, wenn sich Geldregeln ändern?",
+      "body": "Hier meinen wir eine wesentliche Änderung der Währung oder des Währungssystems, keinen einheitlichen Vorgang und keine Vorhersage. Ein Währungswechsel verändert die verwendete Einheit, eine Abwertung ihren Wert gegenüber einer anderen Währung, eine Zugangsbeschränkung den Zeitpunkt oder die Art der möglichen Nutzung. Solche Veränderungen können einzeln oder gleichzeitig auftreten."
+    },
+    "sources": {
+      "tv-camara": "Brasilianisches Abgeordnetenhaus (TV Câmara): Dokumentarfilm über den Alltag mit schnell steigenden Preisen",
+      "real-plan": "Brasiliens Zentralbank: Plano Real",
+      "cash-limits": "Argentinien: Abhebungsregeln (Dekret 1570/2001)",
+      "argentina-review": "Evaluierungsbüro des IWF: die Krise in Argentinien",
+      "exchange-law": "Argentinien: Reform des Wechselkurssystems (Gesetz 25.561)",
+      "conversion": "Argentinien: Umstellung von Bankguthaben (Dekret 214/2002)",
+      "zig-launch": "Simbabwes Zentralbank: Einführung der neuen Währung",
+      "zig-rate": "Simbabwes Zentralbank: Jahresbericht 2024 mit dem Wechselkurs (Seite 30 der PDF-Datei)",
+      "zig-imf": "IWF: Bericht zur Wirtschaftslage in Simbabwe, 2025",
+      "gold-window": "Federal Reserve History: Ende der Einlösbarkeit in Gold, 1971",
+      "dollar-role": "US-Notenbank: warum der Dollar weltweit genutzt wird",
+      "dollar-funding": "Bank für Internationalen Zahlungsausgleich: Dollarfinanzierung über Landesgrenzen hinweg"
+    }
+  },
+  "franklin-compound-interest": {
+    "title": "Eine Hilfe, die Generationen erreichte",
+    "searchTitle": "Benjamin Franklin und der Zinseszins: ein Plan für 200 Jahre",
+    "description": "1790 hinterließ Benjamin Franklin zwei Städten Geld für einen Plan über zweihundert Jahre, der jungen Handwerkern helfen sollte. Was hat das mit Zinsen und Zeit zu tun?",
+    "category": "Sparen und investieren",
+    "format": "Geschichte · 4 Min. Lesezeit",
+    "period": "1789–1990er-Jahre · Vereinigte Staaten",
+    "subtitle": "Benjamin Franklins Plan für zweihundert Jahre",
+    "photos": {
+      "franklin-print": {
+        "alt": "Druck: Benjamin Franklin sitzt am Schreibtisch und hält Papiere in der Hand. Neben ihm steht ein elektrisches Gerät.",
+        "caption": "Benjamin Franklin an seinem Schreibtisch, auf einem Druck aus der Zeit zwischen 1763 und 1785."
+      }
+    },
+    "sections": {
+      "help": {
+        "title": "Eine kleine Hilfe kann Türen öffnen",
+        "body": [
+          "Stell dir jemanden vor, der ein Handwerk gelernt hat und eine eigene Werkstatt eröffnen möchte. Das Können ist da, aber für die Werkzeuge fehlt noch das Geld. Eine kleine Hilfe zur richtigen Zeit kann viel verändern.",
+          "Benjamin Franklin kannte das aus eigener Erfahrung. Er lernte in Boston das Druckerhandwerk und machte sich später in Philadelphia selbstständig. In einem Nachtrag von 1789 zu seinem Testament erinnerte er an die Darlehen von zwei Freunden, die ihm damals den Anfang ermöglicht hatten. Auch andere junge Menschen in diesen beiden Städten sollten eine Chance bekommen, wenn er selbst nicht mehr da war. [order-1990,will]"
+        ]
+      },
+      "plan": {
+        "title": "Ein Plan für Menschen, die er nie kennenlernen würde",
+        "body": [
+          "Franklin starb 1790. Er hinterließ Boston und Philadelphia jeweils 1.000 Pfund Sterling, die treuhänderisch verwaltet werden sollten. Nach seinen ursprünglichen Regeln konnten bestimmte junge Handwerker mit abgeschlossener Lehre daraus Darlehen zu 5% Zinsen erhalten. Dabei galten Beschränkungen, die von der damaligen Zeit geprägt waren: Die Darlehensnehmer mussten verheiratete Männer unter 25 Jahren sein. [order-1990,will]",
+          "Das zurückgezahlte Geld konnte erneut verliehen werden. Franklin wollte, dass nach hundert Jahren ein großer Teil einem öffentlichen Vorhaben zugutekam und der Rest ein weiteres Jahrhundert lang im Fonds blieb. Kannst du dir vorstellen, für Menschen zu planen, denen du nie begegnen wirst? [order-1990]"
+        ]
+      },
+      "example": {
+        "title": "Woher kommt das zusätzliche Geld?",
+        "body": [
+          "Lassen wir Franklins tatsächliche Konten einmal beiseite und rechnen mit einem kleinen Beispiel. Stell dir vor, 100 Geldeinheiten werden einmal im Jahr mit 5% verzinst, bei unverändertem Zinssatz. Weitere Einzahlungen, Entnahmen, Gebühren, Steuern und Inflation lassen wir außen vor.",
+          "Im zweiten Jahr werden die 5% auf 105 berechnet, nicht nur auf die ursprünglichen 100. Die zusätzlichen 0,25 sind Zinsen auf bereits erhaltene Zinsen. Daher der Name Zinseszins. [compounding]",
+          "Nach zehn Jahren wären es unter denselben angenommenen Bedingungen 162,89. Würden die Zinsen immer nur auf die ursprünglichen 100 berechnet, ergäben Startbetrag und zehn Jahre Zinsen zusammen 150,00. Das zusätzliche Geld entsteht nicht aus dem Nichts. Der Betrag, auf den die Zinsen berechnet werden, verändert sich.",
+          "Und nun die andere Seite: Werden nach den Bedingungen eines Kredits nicht bezahlte Zinsen zur Restschuld hinzugerechnet, können die nächsten Zinsen auf den höheren Betrag berechnet werden. Dasselbe Prinzip kann einen Kredit also verteuern. Nicht jeder Kredit funktioniert so. Vertrag, geltende Regeln, Zahlungen und Gebühren machen einen Unterschied. [unpaid-interest]"
+        ],
+        "note": "Zu diesem Beispiel: Die Zahlen veranschaulichen eine Rechnung. Sie stammen nicht aus Franklins historischen Konten, sind kein Zinsangebot und keine Prognose für dein Geld."
+      },
+      "outcome": {
+        "title": "Was ist aus der Hilfe geworden?",
+        "body": [
+          "Die Fonds gab es wirklich, und ein echter Fonds ist keine Zahlentabelle. Menschen verwalteten die Fonds, vergaben Darlehen und setzten Geld für die vorgesehenen öffentlichen Zwecke ein. Schon im ursprünglichen Plan war festgelegt, dass nach den ersten hundert Jahren ein Teil ausgegeben werden sollte. [order-1990,exhibition]",
+          "Die amerikanische Library of Congress berichtet, dass die Vermächtnisse zur Gründung von Berufsschulen beitrugen und das restliche Geld aus beiden Fonds im Wert von mehr als sieben Millionen US-Dollar um 1990 an Schulen und Stipendienfonds floss. Aus Unterlagen von Massachusetts von Ende 1990 geht hervor, dass die zweite hundertjährige Laufzeit des Bostoner Fonds im Juni 1991 enden sollte und der Bundesstaat den größten Teil seines Anteils erst in den zehn Jahren danach erwartete. [order-1990,exhibition]",
+          "Das ist die Geschichte von Menschen, die ein langfristiges Vorhaben weitergetragen haben. Sie beweist nicht, dass eine Geldanlage zweihundert Jahre lang einen festen Zins bringt oder mit den Lebenshaltungskosten Schritt hält."
+        ]
+      },
+      "relevance": {
+        "title": "Und was hat das mit meinen Plänen zu tun?",
+        "body": [
+          "Denk an etwas, das du gern verwirklichen möchtest, etwa eine Weiterbildung oder eine Reise. Es macht einen Unterschied, ob du einfach Geld beiseitelegst, Zinsen zu vertraglich vereinbarten Bedingungen erhältst oder eine Anlage besitzt, deren Marktwert steigen oder fallen kann. Gebühren und Steuern können verringern, was dir bleibt. Und wenn die Preise steigen, kannst du dir für denselben Betrag womöglich weniger kaufen.",
+          "Die Zeit kann das Ergebnis eines Plans verändern. Genauso kommt es darauf an, wie das Geld wächst, welche Kosten entstehen und ob du es zwischendurch brauchst. Franklins Geschichte macht das anschaulich. Sie sagt dir nicht, was du mit deinem eigenen Geld tun sollst."
+        ]
+      }
+    },
+    "figures": {
+      "growing-balance": {
+        "title": "100 Geldeinheiten zu 5% im Jahr",
+        "columns": {
+          "when": "Wann",
+          "balance": "Guthaben (Zinsen bleiben)",
+          "interest": "Zinsen des Jahres"
+        },
+        "rows": [
+          {
+            "when": "Am Anfang",
+            "balance": "100,00",
+            "interest": "noch keine"
+          },
+          {
+            "when": "Nach 1 Jahr",
+            "balance": "105,00",
+            "interest": "5,00"
+          },
+          {
+            "when": "Nach 2 Jahren",
+            "balance": "110,25",
+            "interest": "5,25"
+          }
+        ],
+        "extra": "davon 0,25 Zinseszins"
+      }
+    },
+    "nextStep": {
+      "title": "Möchtest du sehen, wie die Rechnung funktioniert?",
+      "body": "Im Zinseszins-Rechner kannst du einen Betrag und eine Anzahl von Jahren wählen. Die Zinssätze dort sind vorgegebene Beispiele, nicht die 5% aus dieser Geschichte, und kein Versprechen. Oder lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld. Wenn die Veränderung nicht fest ist, kann der Wert auch fallen: <growth>Geld wächst nicht immer gleichmäßig</growth>."
+    },
+    "sources": {
+      "order-1990": "Massachusetts: amtliche Darstellung von Franklins Vermächtnis (Executive Order 294, 1990)",
+      "will": "Eine Chronologie Franklins mit Auszügen aus seinem Testament (Seiten 29 und 30)",
+      "compounding": "Investor.gov: Was ist Zinseszins?",
+      "unpaid-interest": "US-Verbraucherschutzbehörde (CFPB): wenn unbezahlte Zinsen zur Kreditschuld hinzukommen",
+      "exhibition": "Ausstellung der Library of Congress: Philadelphia nimmt Franklins Vermächtnis an"
+    }
+  },
+  "growth-is-not-a-straight-line": {
+    "title": "Geld wächst nicht immer gleichmäßig",
+    "searchTitle": "Warum ein Plus von 20% ein Minus von 20% nicht ausgleicht",
+    "description": "Wenn Geld erst 20% an Wert verliert und dann 20% gewinnt, sind wir wieder am Anfang? Rechnen wir es gemeinsam aus.",
+    "category": "Sparen und investieren",
+    "format": "Beispiel mit ausgedachten Zahlen · 4 Min. Lesezeit",
+    "subtitle": "Stell dir vor, du hast Geld für eine Reise mit der Familie beiseitegelegt. Du hast einen Termin im Kopf und möchtest wissen, wie viel Geld dir dann zur Verfügung steht. Doch was passiert, wenn sich der Wert unterwegs verändert? Rechnen wir ein kleines Beispiel durch.",
+    "sections": {
+      "percentages": {
+        "title": "Erst 20% runter, dann 20% rauf. Wieder am Anfang?",
+        "body": [
+          "Nehmen wir an, du hast 100 Geldeinheiten in einer Anlage, deren Marktwert sich verändern kann. In einem Jahr fällt der Wert um 20%. Deine Anlage ist jetzt 80 wert. Im nächsten Jahr steigt ihr Wert um 20%. Dieser Anstieg bezieht sich aber auf die 80, nicht auf die ursprünglichen 100. Der Wert der Anlage steigt also um 16 auf 96.",
+          "Man könnte die beiden Prozentzahlen einfach zusammenzählen und denken, sie gleichen sich aus. Doch der Betrag, auf den wir die Prozente berechnen, hat sich geändert. Um von 80 wieder auf 100 zu kommen, müsste der Wert um 25% steigen."
+        ]
+      },
+      "interest": {
+        "title": "Und wie ist das mit den Zinsen?",
+        "body": [
+          "Stell dir jetzt etwas anderes vor: ein Konto mit einem vereinbarten festen Zinssatz von 5% pro Jahr. Die Zinsen werden jedes Jahr gutgeschrieben und bleiben auf dem Konto. Werden die vereinbarten Bedingungen erfüllt, werden aus 100 zunächst 105 und im zweiten Jahr 110,25. Im zweiten Jahr werden die 5% auf die 105 berechnet, also auch auf die Zinsen aus dem ersten Jahr.",
+          "Das ist der Zinseszinseffekt unter den Bedingungen dieses Beispiels. [compound] Auch beim ersten Beispiel bezieht sich jede Veränderung auf den jeweils letzten Wert. Doch die prozentualen Veränderungen sind weder fest noch immer positiv. Die Beispiele zeigen zwei unterschiedliche Vorgänge. Keines sagt uns, welches tatsächliche Produkt für jemanden passt.",
+          "In der Wirklichkeit kann eine Einlage feste oder variable Zinsen, Kosten und Bedingungen für Auszahlungen haben. [interest] Ob man sein Geld zurückbekommt, hängt vom jeweiligen Produkt, seinen Bedingungen und dem Anbieter ab. Ob eine Einlagensicherung greift, richtet sich nach den Regeln und Voraussetzungen vor Ort. Den Zinssatz zu kennen ist nicht dasselbe wie zu wissen, was man später für das Geld kaufen kann. [deposit]"
+        ],
+        "note": "Vereinfachte Rechenbeispiele ohne weitere Einzahlungen, Auszahlungen, Kosten, Steuern, Inflation oder Wechselkursänderungen. Keine tatsächlichen Angebote, historischen Ergebnisse oder Prognosen."
+      },
+      "date": {
+        "title": "Was hat das mit dem Termin für dein Ziel zu tun?",
+        "body": [
+          "Zurück zu unserer Reise. Wenn die Reise 100 Geldeinheiten kostet und das Geld am Reisetermin nur 80 wert ist, fehlen 20. Vielleicht erholt sich der Wert später. Wir wissen aber nicht, ob oder wann das passiert. Und auch die Reise könnte bis dahin einen anderen Preis haben.",
+          "Liegt ein Ziel noch einige Jahre in der Zukunft, kann sich dieselbe Wertveränderung anders anfühlen. Es bleibt mehr Zeit, bis das Geld gebraucht wird. Eine Garantie, Verluste wieder aufzuholen, gibt es aber nicht. [risk] Auch deshalb kann dieselbe Prozentzahl auf dem Bildschirm für Menschen mit unterschiedlichen Plänen ganz Verschiedenes bedeuten."
+        ]
+      },
+      "detail": {
+        "title": "Ein bisschen mehr darüber, falls du neugierig bist",
+        "body": [
+          "Zwei Menschen können den gleichen Betrag einzahlen und am Ende unterschiedlich viel haben, je nachdem, wann sie das tun. Bei unserem Beispiel ergibt eine zusätzliche Einzahlung von 20 Geldeinheiten vor dem Rückgang: 120 → 96 → 115,20. Nun zahlst du dieselben 20 unmittelbar nach dem Rückgang ein: Aus 100 werden 80, mit der Einzahlung wieder 100 und nach dem Anstieg 120. Die Zahlen zeigen, wann das Geld einer Wertveränderung ausgesetzt war. Sie sagen uns nicht, wann man investieren sollte. Eine andere Abfolge von Anstiegen und Rückgängen könnte anders ausgehen.",
+          "Eine Anlage kann außerdem Erträge auszahlen. [dividend] Stell dir vor, ihr Marktwert geht von 100 auf 95 zurück, und du erhältst eine Auszahlung von 5. Wenn du die 5 nicht wieder angelegt hast, besitzt du eine Anlage im Wert von 95 und dazu die 5 als ausgezahlten Betrag, vor Kosten und Steuern. Nur auf den Kurs zu schauen, würde einen Teil der Geschichte ausblenden. Wieder angelegtes Geld kann ebenfalls an Wert gewinnen oder verlieren. Kosten und Steuern können den Betrag verringern, der dir bleibt, und Inflation kann verändern, was du dafür bekommst. [risk,fees] Ein Blick auf vergangene Ergebnisse hilft uns zu verstehen, was war, nicht was als Nächstes kommt. [performance]"
+        ],
+        "summary": "Wie Einzahlungen, Erträge und Kosten die Rechnung verändern"
+      },
+      "everyday": {
+        "title": "Zurück zu unserem Alltag",
+        "body": [
+          "Wenn du eine Zahl darüber siehst, wie Geld gewachsen ist: Welcher Teil stammt aus dem beiseitegelegten Geld, welcher aus Zinsen oder Veränderungen des Marktwerts, und was ist noch ungewiss? Wer diese Unterschiede versteht, kann die Informationen besser einordnen. Welche Entscheidung man trifft, ergibt sich daraus nicht."
+        ],
+        "note": "Ein Gespräch zum Lernen, keine Finanz- oder Anlageberatung. Marktwerte können fallen, und man kann Geld verlieren. Vergangene Ergebnisse sagen zukünftige Ergebnisse nicht voraus."
+      }
+    },
+    "figures": {
+      "changing-value": {
+        "title": "Gleiche Prozentsätze, unterschiedliche Ausgangsbeträge",
+        "baselineLabel": "Ausgangswert: 100",
+        "items": [
+          {
+            "when": "Anfang",
+            "value": "100"
+          },
+          {
+            "when": "Jahr 1",
+            "value": "80",
+            "change": "−20%"
+          },
+          {
+            "when": "Jahr 2",
+            "value": "96",
+            "change": "+20%"
+          }
+        ],
+        "caption": "100 → 80 → 96. Ein ausgedachtes Beispiel über zwei Jahre, keine historische oder erwartete Wertentwicklung einer Anlage.",
+        "extra": "Von 80 zurück auf 100: ein Anstieg um 25%."
+      },
+      "fixed-interest": {
+        "title": "Vereinbarte Zinsen, die auf dem Konto bleiben",
+        "baselineLabel": "Ausgangswert: 100",
+        "items": [
+          {
+            "when": "Anfang",
+            "value": "100"
+          },
+          {
+            "when": "Jahr 1",
+            "value": "105",
+            "change": "+5%"
+          },
+          {
+            "when": "Jahr 2",
+            "value": "110,25",
+            "change": "+5%"
+          }
+        ],
+        "caption": "100 → 105 → 110,25. Angenommen werden feste 5% Zinsen pro Jahr, die einmal jährlich gutgeschrieben werden und auf dem Konto bleiben."
+      }
+    },
+    "nextStep": {
+      "title": "Möchtest du mehr entdecken?",
+      "body": "Lies <talk>Wie Geld wachsen kann</talk>, eines unserer Gespräche über Geld, oder <franklin>Eine Hilfe, die Generationen erreichte</franklin>, eine wahre Geschichte über Zinsen und Zeit. Im Vermögensverlauf-Rechner kannst du für einige Anlagen einen früheren Startbetrag mit seinem heutigen Wert vergleichen. Die Vergangenheit hilft zu verstehen, was geschehen ist. Sie sagt nicht voraus, was kommt."
+    },
+    "sources": {
+      "compound": "Investor.gov (US-Börsenaufsicht SEC): Zinseszins",
+      "interest": "Investor.gov: feste und variable Zinsen",
+      "deposit": "Investor.gov: Einlagen mit fester Laufzeit (USA)",
+      "risk": "Investor.gov: was Risiko ist",
+      "dividend": "Investor.gov: Dividenden",
+      "fees": "Investor.gov: wie Kosten eine Anlage beeinflussen",
+      "performance": "Investor.gov: Angaben zu früheren Ergebnissen verstehen"
+    }
+  },
+  "germany-hyperinflation-1923": {
+    "title": "Wenn der Einkauf morgen mehr kostet",
+    "searchTitle": "Hyperinflation 1923 in Deutschland: Was geschah mit der Kaufkraft?",
+    "description": "1923 war der Lohn in Deutschland oft schon am nächsten Tag weniger wert. Was geschah damals, und warum ist es so wichtig, dass Geld seinen Wert behält?",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Geschichte · 3 Min. Lesezeit",
+    "period": "Deutschland · 1914–1923",
+    "subtitle": "Kennst du das? Du gehst mit demselben Betrag wie sonst einkaufen und merkst an der Kasse, dass er nicht mehr für alles auf deinem Einkaufszettel reicht. Stell dir vor, morgen würde dir das schon wieder passieren. In Deutschland war das 1923 für viele Menschen Alltag. Die Zahlen auf den Geldscheinen wurden immer größer, aber man konnte dafür immer weniger kaufen.",
+    "sections": {
+      "origins": {
+        "title": "1914–1922 · Wie konnte es so weit kommen?",
+        "body": [
+          "Im Ersten Weltkrieg nahm Deutschland hohe Schulden auf, um die Kriegsausgaben zu bezahlen, auch bei seiner Zentralbank, der Reichsbank. 1914 wurde der Umtausch von Banknoten in Gold ausgesetzt. Als der Krieg 1918 endete, waren die Kriegsschulden noch da. Dazu kamen Reparationszahlungen und die Aufgabe, der Bevölkerung durch eine schwere Zeit zu helfen. [war]",
+          "Die Regierung lieh sich weiter Geld bei der Reichsbank. Immer mehr Geld kam in Umlauf, aber das Angebot an Waren wuchs nicht entsprechend mit. Die Preise stiegen. Dieses Zusammenspiel erklärt mit, warum aus jahrelanger Inflation eine noch viel schwerere Krise wurde. [war]"
+        ]
+      },
+      "daily-life": {
+        "title": "1923 · Ein Einkaufszettel, der sich täglich änderte",
+        "body": [
+          "Das Deutsche Historische Museum berichtet, dass ein Kilogramm Brot im August 1923 rund 69.000 Mark kostete. Im November waren es über 200 Milliarden Mark. Es geht um dieselbe Menge Brot, nicht um ein größeres Brot. [bread]",
+          "An vielen Orten bekamen die Menschen ihren Lohn täglich. Sie beeilten sich, dafür Waren zu kaufen, bevor das Geld noch mehr an Wert verlor. Viele Händler verkauften nur noch im Tausch gegen Lebensmittel oder Kohle; andere schlossen ihr Geschäft. [war]",
+          "Denk an jemanden, der jahrelang immer ein bisschen Geld zurückgelegt hat. Was hilft einem der gleiche Betrag auf dem Sparkonto, wenn er nicht mehr für das reicht, wofür man gespart hat? Viele auf Mark lautende Geldvermögen verloren in dieser Krise fast ihren gesamten Wert. [war] Genau das ist gemeint, wenn man sagt, dass Geld an Kaufkraft verliert."
+        ]
+      },
+      "currency-reform": {
+        "title": "15. November 1923 · Eine neue Währung",
+        "body": [
+          "Die Rentenmark wurde im Verhältnis von einer Rentenmark zu einer Billion alter Papiermark eingeführt. [rentenmark] Die Reform trug zur Stabilisierung der Währung bei. Alte Geldscheine blieben noch eine Weile im Umlauf. Die Umstellung war also nicht an einem einzigen Tag abgeschlossen. [old-notes]",
+          "Wieder Preise vergleichen zu können, machte einen Unterschied, wenn man etwas planen wollte. Doch das neue Geld konnte die bereits verlorene Kaufkraft der Ersparnisse nicht einfach zurückbringen."
+        ]
+      },
+      "your-life": {
+        "title": "Und was hat das mit meinem Leben zu tun?",
+        "body": [
+          "Zum Verständnis nehmen wir viel kleinere Zahlen. Kostet dein üblicher Einkauf zuerst 100 Geldeinheiten und später 110, ist der Preis um 10% gestiegen. Mit denselben 100 Einheiten kannst du nicht mehr den ganzen Einkauf bezahlen. Das spüren wir auch ohne eine Krise wie 1923.",
+          "Inflation bedeutet, dass die Preise insgesamt über eine gewisse Zeit steigen, nicht bloß ein einzelnes Produkt teurer wird. Bei einer Hyperinflation steigen die Preise extrem schnell und anhaltend; das Geld kann seine Funktionen als Zahlungsmittel und Wertaufbewahrungsmittel verlieren. [meaning] Was damals in Deutschland geschah, war ein außergewöhnliches historisches Ereignis. Es verrät uns weder, dass eine solche Krise bevorsteht, noch wie sich Preise entwickeln oder was jemand kaufen sollte.",
+          "Wenn du das nächste Mal über ein Ziel nachdenkst, lohnt sich eine Frage zum Verständnis: Was kannst du dir von dem zurückgelegten Geld tatsächlich leisten?"
+        ],
+        "note": "Das Beispiel von 100 auf 110 ist ausgedacht, um die Idee zu erklären. Es ist weder ein historischer deutscher Preis noch eine Schätzung der heutigen Inflation."
+      }
+    },
+    "figures": {
+      "bread-price": {
+        "title": "Dasselbe Kilogramm Brot",
+        "items": [
+          {
+            "when": "August 1923",
+            "value": "Rund 69.000 Mark"
+          },
+          {
+            "when": "November 1923",
+            "value": "Über 200 Milliarden Mark"
+          }
+        ],
+        "caption": "Historische Angaben des Deutschen Historischen Museums. Die ungefähren Preise sind kein landesweiter Preisindex und keine Prognose."
+      }
+    },
+    "photos": {
+      "million-mark-pad": {
+        "alt": "Schwarz-Weiß-Foto: Eine Hand rechnet mit Bleistift auf einem Block aus Geldscheinen. Die bedruckte Seite eines Scheins ist zurückgeschlagen und zeigt „Million Mark“.",
+        "caption": "Oktober 1923. Laut Archiv schrieben findige Leute auf der Rückseite von Ein-Million-Mark-Scheinen, weil ein neuer Block Milliarden gekostet hätte.",
+        "changes": "Auf Wikimedia Commons an den Rändern leicht beschnitten; von uns nicht verändert."
+      },
+      "rentenmark-queue": {
+        "alt": "Schwarz-Weiß-Foto von Menschen, die vor einem Gebäude in Berlin warten.",
+        "caption": "November 1923, Berlin. Laut Archiv warten Menschen vor einer Ausgabestelle für Rentenmark.",
+        "changes": "Auf Wikimedia Commons an den Rändern leicht beschnitten; von uns nicht verändert."
+      }
+    },
+    "nextStep": {
+      "title": "Weiter entdecken",
+      "body": "Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Das ist weder eine Vorhersage noch eine Finanzempfehlung. Du kannst auch <reforms>Wenn Länder ihr Geld verändern</reforms> lesen, drei wahre Geschichten aus Brasilien, Argentinien und Simbabwe. Den Vergleich mit Ungarn und Simbabwe findest du in <hyperinflation>Wenn Preise zu schnell steigen</hyperinflation>."
+    },
+    "sources": {
+      "war": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
+      "bread": "Deutsches Historisches Museum: Verkauf und Reparaturen im Tausch gegen Lebensmittel, 1923",
+      "rentenmark": "Deutsche Bundesbank: Das Papiergeld im Deutschen Reich, 1871–1948 (Seite 43)",
+      "old-notes": "Deutsche Bundesbank: Glanzstücke der Münz- und Geldscheinsammlung, alte Scheine bleiben im Umlauf (Seite 25 der Datei)",
+      "meaning": "Deutsche Bundesbank: Der Wert stabilen Geldes (Seite 115)"
+    }
+  },
+  "dollar-role-scenarios": {
+    "title": "Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?",
+    "searchTitle": "Was wäre, wenn sich die Rolle des US-Dollars ändern würde?",
+    "description": "Welche Rolle spielt der Dollar in Handel, Reserven und Schulden? Was sich verändert hat, vier mögliche Szenarien und was sie für Preise und Kredite bedeuten.",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Hypothetische Szenarien · 7 Min. Lesezeit",
+    "subtitle": "Vom Preis einer Reise bis zu den Kosten eines Kredits: Entdecke, wie internationale Währungen den Alltag berühren und was geschehen könnte, wenn sich ihre Rollen verschieben.",
+    "sections": {
+      "opening": {
+        "title": "Eine Frage am Küchentisch",
+        "body": [
+          "Stell dir vor, du sparst für eine Reise ins Ausland. Du weißt schon, wie viel das Hotel in US-Dollar kostet. Aber wie viel ist das in der Währung, in der du dein Gehalt bekommst? Denk auch an den Kaffee im Schrank, den Kraftstoff eines Lieferwagens oder einen Familienbetrieb, der Geräte aus dem Ausland bezieht. Die Währung, in der ein Preis festgelegt wird, kann eine Rolle spielen, auch wenn die USA gar nicht an dem Geschäft beteiligt sind.",
+          "Schauen wir uns an, wozu der Dollar weltweit dient, was sich tatsächlich geändert hat und welche Veränderungen wir uns vorstellen können. Ein Datum für die Zukunft nennen wir nicht."
+        ]
+      },
+      "jobs": {
+        "title": "Eine Währung, mehrere Aufgaben",
+        "body": [
+          "In den USA nutzen die Menschen den Dollar, um Preise anzugeben, zu bezahlen und Buch zu führen. Weltweit erfüllt er oft noch weitere Aufgaben: Unternehmen geben Preise in Dollar an; Banken und Unternehmen nehmen Kredite auf und wickeln Zahlungen in Dollar ab; Zentralbanken halten einen Teil ihrer Devisenreserven in Dollar. [dollar-role] Reserven sind Vermögenswerte, die Zentralbanken zum Beispiel für Zahlungen an andere Länder bereithalten.",
+          "Ändert sich eine dieser Aufgaben, müssen sich die anderen nicht ändern. Eine Bank kann Zahlungen über ein anderes Netzwerk abwickeln, während die Rechnung weiterhin auf Dollar lautet. Eine Zentralbank kann mehr Euro halten, während heimische Importeure weiterhin Dollar schulden. Und der Wechselkurs, also der Preis einer Währung in einer anderen, misst nicht, welcher Anteil des Welthandels in dieser Währung abgewickelt wird."
+        ]
+      },
+      "events": {
+        "title": "Was ist tatsächlich passiert?",
+        "body": [
+          "Im August 1971 beendeten die USA den Umtausch von Dollar in Gold zum offiziellen Kurs für ausländische Währungsbehörden. Damit änderte sich eine wichtige internationale Vereinbarung. Die Dollarscheine in den USA wurden nicht abgeschafft. [gold-window] Die ganze Geschichte erzählt unsere Gold-Zeitleiste: <gold1971>Das amtliche Goldversprechen endet</gold1971>.",
+          "Am 23. März 2009 schlug Zhou Xiaochuan, damals Gouverneur der chinesischen Zentralbank, vor, eine internationale Reservewährung zu schaffen, die nicht von einem einzelnen Land abhängt. Die Sonderziehungsrechte (SZR) des Internationalen Währungsfonds (IWF) sollten dabei eine größere Rolle spielen. Ein SZR ist ein Vermögenswert für amtliche Reserven, kein Bargeld im Portemonnaie. Ein Vorschlag bedeutet nicht, dass die Länder vereinbart haben, den Dollar zu ersetzen. [reserve-proposal]",
+          "Eine IWF-Analyse vom Juni 2024 beschrieb, wie sich die Reserven allmählich auf mehr Währungen verteilen, während der Dollar die wichtigste Reservewährung blieb. Eine Analyse der US-Notenbank Federal Reserve vom Juli 2025 ergab, dass sich ihr kombinierter Indikator für die internationale Dollarnutzung in den fünf Jahren davor kaum verändert hatte. Folgen von Änderungen aus dem Jahr 2025 konnte sie noch nicht zeigen. Beides kann zugleich stimmen: Reserven sind nur ein Teil der internationalen Nutzung einer Währung. [dollar-role,reserve-shift]",
+          "Laut der IWF-Veröffentlichung vom 21. Dezember 2026 entfielen im dritten Quartal 2026 56,33% der weltweiten amtlichen Devisenreserven auf den US-Dollar, nach 56,82% im Quartal davor. Rund zwei Drittel des Rückgangs der Dollarreserven in diesem Quartal führt der IWF auf Japans Eingriff am Devisenmarkt zurück; Wechselkursbewegungen erklären einen kleineren Teil der Veränderung des Anteils. Die Zahl ist nicht der Anteil am gesamten Geld, an allen Käufen oder Ersparnissen der Welt. [reserve-data]",
+          "BRICS ist eine Gruppe von Ländern, zu der Brasilien, Russland, Indien, China und Südafrika gehören. Als Brasilien 2025 den Vorsitz hatte, erklärte Brasiliens Verhandlungsführer, die Gruppe wolle die Währungen ihrer Mitglieder stärker nutzen, um Kosten zu senken, und spreche derzeit nicht über eine gemeinsame Währung. [brics-currency]",
+          "Im Juli 2025 beauftragte die Erklärung von Rio Finanzministerien und Zentralbanken, weiter über die Verbindung von Zahlungssystemen zu sprechen, und begrüßte die Arbeit an Finanzierungen in Landeswährungen. [brics-rio] Im September 2026 ermutigte die Erklärung von Neu-Delhi zu weiteren Gesprächen über praktische Zahlungslösungen und hielt fest, dass kein Ansatz für alle passt. [brics-delhi]",
+          "Manche Alternativen gibt es bereits: Die brasilianische Zentralbank betreibt mit Argentinien, Uruguay und Paraguay ein System, über das berechtigte Handelspartner in ihrer eigenen Währung zahlen können. Nach den Abkommen mit Argentinien und Uruguay dürfen die Zentralbanken den Saldo, der zwischen ihnen bleibt, in Dollar ausgleichen. Weltweit ersetzt das System den Dollar nicht. [local-currency]",
+          "Bei einer Konferenz der Federal Reserve vertraten mehrere Vortragende die Auffassung, dass neue digitale Zahlungsmittel, die an den Dollar gebunden sind, seine Nutzung stärken könnten. Das ist eine Meinung darüber, was Technik bewirken könnte, kein Ergebnis, von dem wir wissen, dass es eintritt. [conference]"
+        ],
+        "heads": {
+          "0": "Eine Veränderung, die stattfand: 1971",
+          "1": "Ein Vorschlag: 2009",
+          "2": "Was die Zahlen zeigen: 2024 bis 2026",
+          "4": "Gespräche, die weitergehen: 2025 und 2026",
+          "6": "Eine Alternative, die es schon gibt",
+          "7": "Worüber Fachleute diskutieren: 2026"
+        }
+      },
+      "scenarios": {
+        "title": "Vier Möglichkeiten, nicht vier Schritte",
+        "body": [
+          "Keine dieser Beobachtungen und keiner dieser Vorschläge zeigt, dass ein weltweiter Umbruch des Geldes unausweichlich ist, überall gleichzeitig geschieht oder ein Datum hat.",
+          "Die folgenden Situationen sind ausgedacht. Es sind Alternativen, die sich überschneiden können. Wahrscheinlichkeiten oder einen Zeitplan nennen wir nicht.",
+          "Bestehende Handelsverträge, verfügbare Finanzierung und vertraute Märkte können die Rolle des Dollars stützen. Auch über neue Zahlungswege können Dollar fließen. Ein Geschäft, das Geräte importiert, könnte weiterhin dieselbe Währung verwenden. Wechselkurse und Preise können sich trotzdem ändern.",
+          "Zentralbanken könnten eine breitere Mischung von Währungen halten und manche Unternehmen neue Verträge in anderen Währungen schließen. Ein Importeur könnte für die nächste Bestellung andere Möglichkeiten haben, doch eine bestehende Dollarschuld ändert sich nicht allein deshalb, weil eine andere Währung häufiger genutzt wird. Wechselkurse hängen von vielen Faktoren ab, nicht nur von Reserven.",
+          "Im Handel könnten je nach Region oder Geschäftsart verschiedene Währungen genutzt werden, ohne einen einzigen Nachfolger des Dollars. Wer Geld aus dem Ausland erhält, könnte einen anderen Umtausch- oder Zahlungsvorgang erleben. Wichtig blieben die Kosten, wie leicht sich Geld umtauschen lässt, deine Rechte und die Währung, die im Vertrag steht.",
+          "Ein schwerer Finanzschock oder eine wesentliche politische Entscheidung könnte Wechselkurse, Finanzierung und Importkosten stark schwanken lassen. Unter bestimmten Umständen könnten Vorschriften oder Schwierigkeiten eines Zahlungsdienstleisters den Zugang zu Geld beeinträchtigen. Der Dollar könnte gegenüber manchen Währungen an Wert gewinnen und gegenüber anderen verlieren. Dadurch würden Schulden nicht automatisch wegfallen, Guthaben nicht verschwinden und die Währung nicht abgeschafft; entscheidend sind Verträge, Gesetze und die Lage der jeweiligen Institution."
+        ],
+        "heads": {
+          "2": "Der Dollar bleibt weit verbreitet",
+          "3": "Die Vielfalt wächst allmählich",
+          "4": "Mehrere Währungen teilen sich eine größere Rolle",
+          "5": "Es kommt zu einer plötzlichen Störung"
+        }
+      },
+      "household": {
+        "title": "Was könnte das für einen Haushalt bedeuten?",
+        "body": [
+          "Stell dir eine Reise für 1.000 US-Dollar vor. Nehmen wir der Einfachheit halber an, ein Dollar kostet 30 oder 34 Einheiten deiner Landeswährung.",
+          "In Beispiel B kostet die Reise 4.000 Einheiten der Landeswährung mehr und dieselbe Kreditrate in Dollar 400 Einheiten mehr. Die Dollarbeträge sind gleich geblieben. Bewegt sich der Wechselkurs in die andere Richtung, sinken bei sonst gleichen Bedingungen die Kosten in der Landeswährung. Wir setzen nicht voraus, welche Währung deine ist.",
+          "Wenn man für die Landeswährung weniger Dollar bekommt und der Lieferant in Dollar abrechnet, können eingeführte Zutaten oder Kraftstoff in der Landeswährung teurer werden. [dominant-currencies] Aber auch Transport, Steuern, Verträge, der Lagerbestand und die Preisgestaltung des Verkäufers spielen eine Rolle. Nicht jeder Ladenpreis ändert sich sofort oder im gleichen Verhältnis.",
+          "Ein Lohn in Landeswährung kann gleich bleiben, obwohl eine Rechnung in Dollar teurer oder günstiger wird. Ein Lohn, der in Dollar gezahlt und in Landeswährung umgetauscht wird, kann mehr oder weniger Einheiten ergeben. Bei Schulden in Fremdwährung zählen die Kreditbedingungen und der Wechselkurs; in unserem Beispiel bleibt die Kreditrate in Dollar gleich.",
+          "Auch was Unternehmen verkaufen, bezahlen und leihen, kann Arbeit und Einkommen beeinflussen, aber nicht überall auf dieselbe Weise. Wer Dollar verdient und ausgibt, zum Beispiel in den USA oder in Ecuador, muss für Käufe im Inland nicht auf diese Weise umrechnen; Preise und Finanzierungsbedingungen können sich trotzdem ändern."
+        ],
+        "heads": {
+          "2": "Lebensmittel und Energie",
+          "3": "Löhne und Kredite"
+        }
+      },
+      "questions": {
+        "title": "Drei Fragen zum Mitnehmen",
+        "body": [
+          "Auf welche Währung lautet der Betrag? Was bekomme ich dafür? Und wann und unter welchen Bedingungen kann ich über das Geld verfügen?",
+          "Das sind unterschiedliche Fragen. Wenn sich die internationale Rolle des Dollars ändert, muss sich der Betrag auf deinem Konto nicht ändern. Und ein unveränderter Betrag sagt nicht, was du dafür bekommst. Wer den Unterschied versteht, kann Nachrichten einordnen, ohne die Zukunft vorhersagen zu müssen."
+        ],
+        "note": "Dies ist ein Gespräch zum Lernen, keine Prognose und keine persönliche Finanzempfehlung."
+      }
+    },
+    "figures": {
+      "currency-jobs": {
+        "title": "Vier Aufgaben, die eine Währung haben kann",
+        "items": ["Preise", "Zahlungen", "Kredite", "Amtliche Reserven"],
+        "caption": "Eine Währung kann unterschiedliche Aufgaben erfüllen. Reihenfolge und Größe sagen nichts über ihre Bedeutung."
+      },
+      "exchange-example": {
+        "title": "Zwei ausgedachte Wechselkurse",
+        "columns": {
+          "what": "Beträge in Landeswährung",
+          "a": "Beispiel A",
+          "b": "Beispiel B"
+        },
+        "rows": [
+          {
+            "what": "1 US‑Dollar",
+            "a": "30",
+            "b": "34"
+          },
+          {
+            "what": "Reise für 1.000 US‑Dollar",
+            "a": "30.000",
+            "b": "34.000"
+          },
+          {
+            "what": "Kreditrate von 100 US‑Dollar",
+            "a": "3.000",
+            "b": "3.400"
+          }
+        ],
+        "caption": "Ausgedachtes Beispiel, kein echter Wechselkurs. Umrechnungen vor Gebühren."
+      }
+    },
+    "nextStep": {
+      "title": "Weiter entdecken",
+      "body": "Lies <reforms>Wenn Länder ihr Geld verändern</reforms> über tatsächliche Veränderungen in Brasilien, Argentinien und Simbabwe oder <gold>Gold: die Geschichte eines Metalls, dem Menschen Wert geben</gold> über Gold und Geld im Lauf der Zeit."
+    },
+    "sources": {
+      "dollar-role": "Federal Reserve: internationale Rolle des Dollars, 18. Juli 2025",
+      "gold-window": "Federal Reserve History: Ende der Einlösbarkeit in Gold, 1971",
+      "reserve-proposal": "Bank für Internationalen Zahlungsausgleich: Reformvorschlag von Zhou Xiaochuan, 23. März 2009",
+      "reserve-shift": "IWF: wie sich die Mischung der Reservewährungen verändert, 11. Juni 2024",
+      "reserve-data": "IWF: Reservedaten, 21. Dezember 2026",
+      "brics-currency": "Agência Brasil: BRICS und die Nutzung von Landeswährungen, 24. Februar 2025",
+      "brics-rio": "BRICS: Erklärung von Rio de Janeiro, Juli 2025, Absätze 49 und 50",
+      "brics-delhi": "BRICS: Erklärung von Neu-Delhi, 12. September 2026, Absatz 90",
+      "local-currency": "Banco Central do Brasil: Zahlungssystem in Landeswährungen",
+      "conference": "Federal Reserve: Bericht über eine Konferenz zu den internationalen Rollen des Dollars, 16. Juli 2026",
+      "dominant-currencies": "IWF: dominierende Währungen und Preise im Handel, Juli 2020"
+    }
+  },
+  "stablecoins": {
+    "title": "Was sind Stablecoins?",
+    "searchTitle": "Was sind Stablecoins? Funktion und Risiken einfach erklärt",
+    "description": "Ein Token, der einen Dollar wert sein soll, ist kein Dollar auf der Bank. Was steckt dahinter, wer kann ihn in Geld umtauschen und was kann schiefgehen?",
+    "category": "Digitales Geld",
+    "format": "Gespräch für den Alltag · 6 Min. Lesezeit",
+    "subtitle": "Ein Token, der einen Dollar wert sein soll, ist nicht dasselbe wie ein Dollar auf der Bank. Begleite das Geld von der digitalen Wallet bis in den Einkaufskorb.",
+    "sections": {
+      "opening": {
+        "title": "Geld für den Einkauf",
+        "body": [
+          "Stell dir vor, deine Schwester lebt im Ausland und möchte dir Geld für den Einkauf schicken. Sie hat von einem digitalen Token gehört, der einen US-Dollar wert sein soll. Wenn 100 davon in deiner Wallet ankommen, der App, in der du sie siehst und verschickst, hast du dann 100 Dollar zum Ausgeben? Nicht unbedingt. Schauen wir uns an, was dazwischen passieren muss."
+        ]
+      },
+      "stable": {
+        "title": "Was heißt hier „stabil“?",
+        "body": [
+          "Ein Stablecoin ist ein digitaler Token: ein Eintrag in einem gemeinsamen Verzeichnis, den man an andere weitergeben kann. Das Verzeichnis ist oft eine Blockchain, eine Liste, die viele Computer zusammen führen. Der Token soll dem Wert von etwas anderem folgen. Fast alle großen folgen dem US-Dollar, deshalb sehen wir uns einen davon an. [bis-2025]",
+          "Ein Token, ein Dollar: Das ist ein Ziel, kein Naturgesetz. Wenn Käufer und Verkäufer daran zweifeln, kann sich der Preis am Markt von einem Dollar entfernen. Die Bank für Internationalen Zahlungsausgleich (BIZ), die für die Zentralbanken der Welt arbeitet, hat solche Abweichungen festgehalten: die meisten mäßig, einige groß. [bis-2025,bis-2026]"
+        ]
+      },
+      "behind": {
+        "title": "Was steckt hinter diesem Dollar?",
+        "body": [
+          "Im häufigsten Modell gibt ein Unternehmen die Token aus. Es bekommt Dollar von seinen Kunden und hält Reserven, zum Beispiel Bankguthaben und kurzfristige Staatsanleihen. Wer Token zurückgibt, bekommt dafür Dollar. Das heißt Rücktausch. [bis-2025]",
+          "Wer den Rücktausch direkt beim Unternehmen verlangen darf, wie schnell es zahlen muss und was es dafür berechnen darf, hängt von seinen Bedingungen und vom Gesetz ab. Die Europäische Union, Hongkong, Japan, Singapur, Großbritannien und die USA haben Regeln geschaffen, die auf den Rücktausch zum vollen Wert zielen. Fristen und Gebühren unterscheiden sich, die Regeln gelten nicht für jeden Token, und noch sind nicht alle in Kraft. [bis-2026,boe-2026] Wer keinen direkten Zugang hat, muss einen Käufer finden.",
+          "Das Versprechen ist nur so gut wie die Reserven und das Unternehmen, das sie hält. Ein Bericht über die Reserven garantiert nicht, dass alle ihr Geld bekommen. Andere Stablecoins stützen sich statt auf solche Reserven auf andere digitale Münzen oder auf Computerregeln. Das Wort „Stablecoin“ verrät nicht, um welche Art es geht und wie gut sie funktioniert. [bis-2025]"
+        ]
+      },
+      "deposit": {
+        "title": "Ist das dasselbe wie Geld auf der Bank?",
+        "body": [
+          "Das Guthaben auf deinem Konto ist Geld, das deine Bank dir schuldet. In vielen Ländern springt eine Einlagensicherung bis zu einer Obergrenze ein, wenn eine Bank pleitegeht. Ein Stablecoin ist ein anderes Versprechen, von einem anderen Unternehmen, mit anderen Regeln.",
+          "Die USA sind ein Beispiel. Im Dezember 2026 hat die dortige Einlagensicherung FDIC in einer neuen Regel, die ab dem 18. Januar 2027 gilt, festgehalten, dass diese Token nicht versichert sind. Das gilt auch, wenn das Unternehmen seine Reserven bei einer versicherten Bank hat: Die Versicherung geht nicht auf die Menschen über, die die Token besitzen. Andere Länder haben eigene Regeln. [fdic-2026]",
+          "Und selbst ein Token, der einen Dollar wert bleibt, folgt nur dem Dollar. Auch der Dollar selbst kann mit der Zeit an Kaufkraft verlieren, und er kann gegenüber dem Geld, das du jeden Tag benutzt, steigen oder fallen."
+        ]
+      },
+      "groceries": {
+        "title": "Zurück zum Einkauf",
+        "body": [
+          "Deine Wallet zeigt 100 Token. Der Laden an der Ecke nimmt keine Token, also müssen sie erst zu Geld in deiner Landeswährung werden. Hier sind zwei erfundene Beispiele.",
+          "Zwischen der Wallet und dem Einkaufskorb können eine Netzwerkgebühr liegen, ein Wechselkurs, der etwas schlechter ist als der in den Nachrichten, eine Gebühr für den Umtausch der Token und eine für die Auszahlung. In manchen Ländern kommt eine Steuer dazu. Vielleicht wird deine Identität geprüft, oder du musst warten. Wenn das Netzwerk den Transfer bestätigt, ist das Geld in deiner Landeswährung noch nicht da.",
+          "Ist das billiger als andere Wege, Geld zu schicken? Das kommt auf die Strecke an. Die BIZ führt eine Schätzung von 2024 an. Sie stammt von Chainalysis, einem Unternehmen, das Blockchains auswertet: 200 Dollar aus Afrika südlich der Sahara zu schicken, kostete im Schnitt weniger als mit den üblichen Geldtransferdiensten. [bis-2025] 2026 schrieb die BIZ, dass der ganze Weg mit dem Umtausch an beiden Enden so viel kosten kann wie eine Banküberweisung oder mehr. [bis-2026] Entscheidend ist, wie viel in einer Form ankommt, die du ausgeben kannst, und wann."
+        ]
+      },
+      "obstacles": {
+        "title": "Was kann dazwischenkommen?",
+        "body": [
+          "Das Unternehmen oder ein Vermittler könnte zahlungsunfähig werden. Die Reserven könnten an Wert verlieren. Viele Menschen könnten am selben Tag ihre Dollar zurückhaben wollen. [bis-2025]",
+          "Das Netzwerk oder die Wallet kann eine technische Störung haben, und das Unternehmen hinter einem Token kann ihn in bestimmten Fällen sperren. Wenn du dich selbst um die Wallet kümmerst, kann der Verlust der Zugangscodes den Verlust der Token bedeuten. Kümmert sich ein Unternehmen darum, bist du von diesem Unternehmen abhängig. Ein Transfer an die falsche Adresse lässt sich oft nicht rückgängig machen. [bis-2025,bis-2026]",
+          "Nichts davon verschwindet, nur weil der Name nach „stabil“ klingt."
+        ]
+      },
+      "payments": {
+        "title": "Wo tauchen sie beim Bezahlen auf?",
+        "body": [
+          "Im Juni 2025 kündigte der Zahlungsanbieter Stripe an, dass Läden mit Shopify in 34 Ländern bald USDC annehmen könnten, einen Token, der dem Dollar folgt. Die Kundschaft zahlt mit Token; der Laden bekommt Geld in seiner Landeswährung aufs Bankkonto, wenn er nichts anderes wählt. Die Meldung sagt, was Läden tun können sollten, nicht wie viele es nutzen. [stripe-2025] Auf der Hilfeseite von Shopify steht, dass die Kundschaft bei einer so bezahlten Bestellung kein Streitverfahren eröffnen kann. [shopify-help]",
+          "Im Dezember 2025 berichtete Visa, dass zwei US-Banken, Cross River Bank und Lead Bank, begonnen hatten, mit Visa in USDC abzurechnen. Dabei zahlen sich Unternehmen gegenseitig, was sie einander schulden. Wer mit Karte zahlt, merkt davon nichts und braucht keinen Token. [visa-2025]",
+          "Beides sind Meldungen der Unternehmen über ihre eigenen Dienste zum jeweiligen Zeitpunkt. Sie zeigen zwei verschiedene Orte: die Kasse und die Zahlungen zwischen Unternehmen dahinter."
+        ]
+      }
+    },
+    "figures": {
+      "token-path": {
+        "title": "Wie aus einem Token Geld zum Ausgeben wird",
+        "steps": [
+          "Das Unternehmen gibt die Token aus und hält die Reserven",
+          "Die Token wandern von Wallet zu Wallet",
+          "Wer Token hat, gibt sie zurück oder findet einen Käufer",
+          "Das Geld wird umgetauscht und kommt bei dir an: Jetzt kannst du es ausgeben"
+        ],
+        "caption": "Ein häufiges Modell, vereinfacht. Die Reserven sind kein Konto auf deinen Namen. Wandert ein Token nur von einer Wallet zur anderen, zahlt das Unternehmen keine Dollar aus."
+      },
+      "token-example": {
+        "title": "Zwei erfundene Beispiele mit 100 Token",
+        "columns": {
+          "what": "Beträge in US-Dollar",
+          "a": "Beispiel A",
+          "b": "Beispiel B"
+        },
+        "rows": [
+          {
+            "what": "Ein Token am Markt",
+            "a": "1,00",
+            "b": "0,95"
+          },
+          {
+            "what": "100 Token am Markt",
+            "a": "100",
+            "b": "95"
+          },
+          {
+            "what": "Nach 3 Dollar Gebühren",
+            "a": "97",
+            "b": "92"
+          }
+        ],
+        "caption": "Erfundene Zahlen. Sie sind weder Preise noch übliche Gebühren und keine Prognose."
+      }
+    },
+    "nextStep": {
+      "title": "Fragen, die sich lohnen",
+      "body": "Wenn dir jemand 100 Token schicken möchte: Was soll ein Token wert sein? Wer verspricht das? Wer kann ihn in Geld umtauschen, und zu welchen Bedingungen? Was kostet es, bis das Geld auf deinem Konto ist, und was passiert, wenn etwas schiefgeht? Diese Fragen helfen dir, eine Zahlung zu verstehen. Sie sagen dir nicht, welchen Dienst du nutzen sollst. Weiter entdecken: <reforms>Wenn Länder ihr Geld verändern</reforms>, <payments>Wie Geld lernte, in Sekunden anzukommen</payments>, <dollar>Was wäre, wenn sich die weltweite Rolle des Dollars ändern würde?</dollar>"
+    },
+    "sources": {
+      "bis-2025": "Bank für Internationalen Zahlungsausgleich (BIZ): das Geld- und Finanzsystem der nächsten Generation (Juni 2025)",
+      "bis-2026": "Bank für Internationalen Zahlungsausgleich (BIZ): Vertrauen in Geld und Neuerungen jenseits von Stablecoins (Juni 2026)",
+      "boe-2026": "Bank of England: endgültige Regeln für systemrelevante Stablecoins in Pfund (15. Dezember 2026)",
+      "fdic-2026": "FDIC, die Einlagensicherung der USA: endgültige Regel zu Stablecoins für Zahlungen (10. Dezember 2026)",
+      "stripe-2025": "Stripe: Ankündigung zu Läden mit Shopify (12. Juni 2025)",
+      "shopify-help": "Hilfeseite von Shopify: Zahlungen in USDC (gelesen im Dezember 2026)",
+      "visa-2025": "Visa: Abrechnung in USDC in den USA (16. Dezember 2025)"
+    }
+  },
+  "phone-banking": {
+    "title": "Als die Bank ins Handy passte",
+    "searchTitle": "Digitalbank, Fintech oder Bezahl-App: der Unterschied",
+    "description": "Zwei Apps können dasselbe Guthaben zeigen und Verschiedenes versprechen. Sieh, wer das Geld hat, was es kostet und was bei einer Pleite passiert.",
+    "category": "Banken",
+    "format": "Gespräch für den Alltag · 6 Min. Lesezeit",
+    "subtitle": "Der Bildschirm hat sich verändert. Und das Geld dahinter?",
+    "sections": {
+      "morning": {
+        "title": "Ein ganzer Vormittag in wenigen Minuten",
+        "body": [
+          "Stell dir jemanden vor, der für den Gang zur Bank früher Feierabend machen musste. Heute eröffnet dieselbe Person vielleicht ein Konto, sieht, dass das Gehalt da ist, und bezahlt die Stromrechnung, alles in der Küche. Was einen Vormittag dauerte, kann in wenigen Minuten erledigt sein. Das Geld steckt nicht im Handy. Der Bildschirm zeigt Einträge, die woanders geführt werden.",
+          "Zwei Apps können fast gleich aussehen und trotzdem für ganz verschiedene Dinge stehen. Schauen wir hinter den Bildschirm."
+        ]
+      },
+      "four-things": {
+        "title": "Dinge, die sich ähneln",
+        "body": [
+          "Die App einer Bank ist eine Tür zu einer Bank, die es schon gibt. Im engeren Sinn ist auch eine Digitalbank eine Bank: Sie hat eine Zulassung und nimmt Einlagen an, arbeitet aber online, ohne Filialnetz. Das Guthaben auf deinem Konto dort ist eine Bankeinlage: Geld, das die Bank dir schuldet. Ende 2024 zählte die Europäische Zentralbank im Euroraum rund 60 Banken, die nur online arbeiten. Sieben davon gehörten zu traditionellen Banken. [ecb-2025] Der Name allein sagt nicht alles. In Brasilien begrenzt eine Regel von 2025, wer sich Bank nennen darf. Trotzdem kann ein Konto in einer Gruppe, zu der eine Bank gehört, ein Zahlungskonto sein. [bcb-names,bcb-payment]",
+          "Fintech nennt man Unternehmen, die mit Technik Finanzdienste auf neue Weise anbieten. Das Wort beschreibt, wie ein Unternehmen arbeitet, nicht, welche Zulassung es hat. Manche vermitteln Kredite, manche wickeln Zahlungen ab, manche helfen, den Überblick über das eigene Geld zu behalten. [bcb-fintechs]",
+          "Dann gibt es Konten bei Zahlungsdiensten und digitale Geldbörsen. Dort kannst du ein Guthaben haben, Geld empfangen und bezahlen, obwohl das Guthaben oft keine eigene Bankeinlage ist. [bcb-accounts,fca] Andere Apps haben gar kein Geld von dir. Sie stoßen nur eine Zahlung von einem Konto an, das du woanders hast."
+        ]
+      },
+      "access": {
+        "title": "Ein anderer Weg zum Konto",
+        "body": [
+          "Im März 2007 startete das Telefonunternehmen Safaricom in Kenia M-PESA. Die Menschen gaben Bargeld in einem Laden in der Nähe ab und schickten den Betrag per Handy. Die andere Person holte in einem anderen Laden Bargeld ab. Eine Bankfiliale war dafür nicht nötig. Die Läden waren kein Überbleibsel von früher. Durch sie funktionierte das Ganze erst. [wb-mpesa]",
+          "2024 hatten weltweit 79% der Erwachsenen ein Konto bei einer Bank oder einem ähnlichen Institut, bei einem mobilen Gelddienst oder bei beiden. 2011 waren es 51%. Rund 1,3 Milliarden Erwachsene hatten noch keines. [findex-2025] Etwa 900 Millionen von ihnen besaßen ein Handy. [findex-phones] Ein Handy zu haben ist nicht dasselbe, wie ein Konto zu haben.",
+          "Wer weit weg von einer Filiale wohnt, kann mit dem Handy Zeit und das Geld für den Bus sparen. Wer kein verlässliches Internet oder keinen anerkannten Ausweis hat oder den Bildschirm nicht lesen kann, steht vielleicht vor einer weiteren verschlossenen Tür. Ein verlorenes Handy oder ein Netzausfall kann den Weg zum Geld versperren, obwohl das Guthaben weiter verzeichnet ist. Deshalb zählen Bargeld, der Laden um die Ecke und ein Mensch, der hilft, noch immer."
+        ]
+      },
+      "protection": {
+        "title": "Was, wenn das Unternehmen pleitegeht?",
+        "body": [
+          "Stell dir zwei Menschen vor, die beide 100 auf ihrem Handy sehen. Der eine hat eine Bankeinlage. Der andere hat ein Guthaben bei einem Zahlungsdienst, der keine Bank ist. Die Zahl ist dieselbe. Das Versprechen dahinter ist es nicht.",
+          "In vielen Ländern gibt es eine Einlagensicherung. Geht eine Bank pleite, bekommen die Kunden ihr Geld zurück, bis zu einer Obergrenze und unter bestimmten Bedingungen. In der Europäischen Union gilt das für Bankeinlagen, die die Bedingungen erfüllen, nicht für alles, was eine Banking-App zeigt. [ec-deposits]",
+          "Zahlungsdienste haben oft eine andere Pflicht: Sie müssen das Geld ihrer Kunden von ihrem eigenen trennen oder auf andere Weise absichern. In Großbritannien gilt das für zugelassene Zahlungsdienste und für Unternehmen, die elektronisches Geld ausgeben, aber nicht für kleine Zahlungsdienste. Geht eines dieser Unternehmen pleite, zahlt die britische Einlagensicherung nicht. War das Geld getrennt, sollten die Kunden das meiste zurückbekommen, aber das kann dauern, und Kosten können abgezogen werden. [fca]",
+          "In Brasilien sichert der Garantiefonds FGC Bankeinlagen im Rahmen seiner Regeln ab. Für das Guthaben auf einem Zahlungskonto gilt das nicht, aber das Gesetz trennt es vom Vermögen des Unternehmens. Ein und dasselbe Unternehmen kann beides anbieten. [bcb-accounts,bcb-payment]",
+          "In den USA kann eine App das Geld ihrer Kunden bei einer versicherten Bank hinterlegen. Das tut nicht jede App. [cfpb-2023] Ob die Versicherung bis zum Kunden reicht, hängt von Bedingungen ab, zum Beispiel davon, wem das Geld gehört und wie die Unterlagen geführt werden. [fdic-2024]",
+          "Die Versicherung hilft nur, wenn die Bank pleitegeht, nicht das Unternehmen hinter der App. [cfpb-2023]",
+          "Es kommt also auf das Land, das Unternehmen, die Art des Kontos und die Bedingungen an. Was du nach einem Betrug oder einer falschen Zahlung verlangen kannst, ist eine andere Frage."
+        ],
+        "heads": {
+          "1": "Banken in der Europäischen Union",
+          "2": "Zahlungsdienste in Großbritannien",
+          "3": "Beides in Brasilien",
+          "4": "Apps in den USA",
+          "6": "Worauf es ankommt"
+        }
+      },
+      "fees": {
+        "title": "Kostenlos eröffnet, nicht immer kostenlos genutzt",
+        "body": [
+          "Ein Konto, das beim Eröffnen nichts kostet, kann bei der Nutzung Geld kosten: beim Abheben, bei einer Ersatzkarte, bei schnelleren Überweisungen, beim Währungstausch oder bei Krediten. Manche Dienste werden von den Läden bezahlt oder nehmen Geld für Zusatzfunktionen. [cfpb-2023,cfpb-fees] Hier sind zwei erfundene Dienste.",
+          "Keiner ist für alle besser. Bei vier Abhebungen kostet der zweite weniger. Ohne Abhebung ist es der erste. Andere Gebühren, Steuern und Wechselkurse sind nicht mitgerechnet."
+        ]
+      },
+      "when-things-go-wrong": {
+        "title": "Wenn etwas schiefgeht",
+        "body": [
+          "Stell dir eine Nachricht vor: Dein Konto ist gesperrt, bitte schicke den Code, den du gerade bekommen hast. Das Logo sieht richtig aus. Aber ein Logo beweist nicht, wer schreibt. Die FTC, die Verbraucherschutzbehörde der USA, beschreibt, wie Betrüger nach Zahlungen und solchen Codes fragen. Sie rät, einen Code für sich zu behalten, wenn der Kontakt nicht von dir ausging, und vor dem Senden zu prüfen, wer das Geld bekommt. [ftc-scams,ftc-codes]",
+          "Wer an einer Nachricht zweifelt, kann das Unternehmen auf einem Weg erreichen, den er schon kennt, zum Beispiel über die Nummer auf der Karte. Dort lässt sich auch ein Betrug melden. Niemand kann versprechen, dass das Geld zurückkommt."
+        ]
+      }
+    },
+    "figures": {
+      "two-promises": {
+        "title": "Dieselbe Zahl, zwei Versprechen",
+        "columns": {
+          "what": "Was hinter 100 steht",
+          "a": "Bankeinlage",
+          "b": "Guthaben bei einem Zahlungsdienst"
+        },
+        "rows": [
+          {
+            "what": "Wer dir das Geld schuldet",
+            "a": "Die Bank",
+            "b": "Der Zahlungsdienst"
+          },
+          {
+            "what": "Bei einer Pleite",
+            "a": "Eine Einlagensicherung kann zahlen, bis zu einer Obergrenze",
+            "b": "Wurde es getrennt gehalten, kann es zurückkommen, vielleicht später und nicht ganz"
+          }
+        ],
+        "caption": "Vereinfacht. Die Regeln sind von Land zu Land verschieden, und nicht jedes Guthaben ist abgesichert."
+      },
+      "two-services": {
+        "title": "Zwei erfundene Dienste",
+        "columns": {
+          "what": "Kosten in einem Monat, in Geldeinheiten",
+          "a": "Dienst A",
+          "b": "Dienst B"
+        },
+        "rows": [
+          {
+            "what": "So wird berechnet",
+            "a": "2 je Abhebung",
+            "b": "5 im Monat, vier Abhebungen inklusive"
+          },
+          {
+            "what": "Keine Abhebung",
+            "a": "0",
+            "b": "5"
+          },
+          {
+            "what": "Vier Abhebungen",
+            "a": "8",
+            "b": "5"
+          }
+        ],
+        "caption": "Erfundene Zahlen. Es sind keine üblichen Gebühren und keine Empfehlung."
+      }
+    },
+    "nextStep": {
+      "title": "Fragen hinter dem kleinen Bildschirm",
+      "body": "Welches Unternehmen steckt hinter der App, und wo lässt sich seine Zulassung prüfen? Ist das Guthaben eine Bankeinlage, Geld bei einem Zahlungsdienst oder Geld, das woanders liegt? Was passiert, wenn das Unternehmen pleitegeht? Was kostet ein gewöhnlicher Monat? Und wenn das Handy verloren geht: Wie kommst du wieder an dein Konto, und gibt es einen Menschen, mit dem du sprechen kannst? Diese Fragen helfen dir, einen Dienst zu verstehen. Sie sagen dir nicht, welchen du wählen sollst. Weiter entdecken: <payments>Wie Geld lernte, in Sekunden anzukommen</payments>, <stablecoins>Was sind Stablecoins?</stablecoins>"
+    },
+    "sources": {
+      "ecb-2025": "Europäische Zentralbank: Digitalbanken und ihre Geschäftsmodelle (Mai 2025)",
+      "bcb-names": "Brasilien, Amtsblatt: Regel zu den Namen von Banken und Finanzunternehmen (28. November 2025)",
+      "bcb-payment": "Brasilianische Zentralbank: Fragen zu Zahlungskonten",
+      "bcb-fintechs": "Brasilianische Zentralbank: was Fintechs sind",
+      "bcb-accounts": "Brasilianische Zentralbank: Bankkonten und aufladbare Zahlungskonten",
+      "fca": "FCA, die britische Finanzaufsicht: Zahlungsdienste nutzen",
+      "wb-mpesa": "M-PESA in Kenia, von zwei Autoren der Gates-Stiftung (Archiv der Weltbank, 2010)",
+      "findex-2025": "Weltbank: Global Findex 2025, Konten und digitale Technik",
+      "findex-phones": "Weltbank: Global Findex 2025, Handys und Sparen (16. Juli 2025)",
+      "ec-deposits": "Europäische Kommission: Einlagensicherungssysteme",
+      "cfpb-2023": "CFPB, die US-Behörde für Verbraucherfinanzen: Einlagensicherung und Bezahl-Apps (2023)",
+      "fdic-2024": "FDIC, die Einlagensicherung der USA: wann die Versicherung beim Kunden ankommt (2024)",
+      "cfpb-fees": "CFPB, die US-Behörde für Verbraucherfinanzen: Gebühren von Prepaidkarten (2024)",
+      "ftc-scams": "FTC, die Verbraucherschutzbehörde der USA: Betrug mit Bezahl-Apps",
+      "ftc-codes": "FTC, die Verbraucherschutzbehörde der USA: Bestätigungscodes"
+    }
+  },
+  "hyperinflation-history": {
+    "title": "Wenn Preise zu schnell steigen",
+    "searchTitle": "Was ist Hyperinflation? Ungarn, Simbabwe, Deutschland",
+    "description": "Was passiert, wenn die Preise den Löhnen davonlaufen? Drei wahre Geschichten: wie die Menschen damit lebten und wie es endete. Ohne Prognosen.",
+    "category": "Geld und was wir dafür bekommen",
+    "format": "Geschichte · 5 Min. Lesezeit",
+    "subtitle": "Deutschland, Ungarn und Simbabwe: dreimal erfüllte Geld seine Aufgabe nicht mehr. Was taten die Menschen?",
+    "sections": {
+      "opening": {
+        "title": "Wann wird aus steigenden Preisen etwas Größeres?",
+        "body": [
+          "Stell dir vor, du bekommst am Freitag deinen Lohn und gehst am Samstag einkaufen. Die Liste ist dieselbe wie letzte Woche, aber jeder Preis ist gestiegen. Dein Lohn nicht. Und jetzt stell dir vor, dass es am Montag wieder passiert.",
+          "Eine teure Tomate sagt noch nicht viel. Inflation heißt, dass die Preise insgesamt steigen, gemessen an einem ganzen Korb von Waren und Dienstleistungen. Von Hyperinflation sprechen Fachleute meist, wenn die Preise in einem einzigen Monat um mehr als 50% steigen. Als beendet gilt sie, wenn der monatliche Anstieg unter diese Grenze fällt und mindestens ein Jahr dort bleibt. [definition] Diese Grenze hat ein Ökonom gezogen, nicht das Gesetz, und ein Haushalt kann schon lange vorher in Not geraten.",
+          "Mehr als 50% in einem Monat sind etwas ganz anderes als 50% in einem Jahr. Die Tabelle rechnet mit genau 50%, also mit der Grenze selbst."
+        ]
+      },
+      "germany": {
+        "title": "Deutschland · Jeden Tag Lohn (1923)",
+        "body": [
+          "Den Ersten Weltkrieg hatte der deutsche Staat vor allem mit geliehenem Geld bezahlt, und immer mehr davon kam von der Reichsbank, die die Scheine druckte. Nach dem Krieg blieben Schulden, Reparationen und eine zerrüttete Wirtschaft. 1923 verlor die Mark fast täglich an Wert. Vielerorts wurde der Lohn jeden Tag ausgezahlt, und die Menschen beeilten sich, ihn in Waren umzutauschen. Im November 1923 begann die Rentenmark, die Mark abzulösen. [germany-history] Die alten Scheine blieben noch eine Weile im Umlauf.",
+          "Was ein Kilo Brot kostete und wie die Menschen damit lebten, ist eine eigene Geschichte: <germany>Wenn der Einkauf morgen mehr kostet</germany>."
+        ]
+      },
+      "hungary": {
+        "title": "Ungarn · Rechnen in Kohle und Speiseöl (1945–46)",
+        "body": [
+          "1945–46 lag das Nationaleinkommen Ungarns Schätzungen zufolge bei weniger als der Hälfte des Vorkriegsniveaus. Immer mehr Geldscheine wurden gedruckt, und der Pengő, die damalige Währung, verlor immer schneller an Wert. Am Ende waren die Beträge auf den Scheinen so schwer zu überblicken, dass die Kunden sie nur noch an der Farbe unterscheiden konnten. [hungary-forint]",
+          "Schon lange vorher hatten die Menschen nach einem anderen Maß gesucht. Sie rechneten in Gold, in fremdem Geld oder in alltäglichen Waren. Um Neujahr 1946 konnte man 100 Kilo gute Kohle gegen einen Liter Speiseöl tauschen. [hungary-forint] Stell dir deinen Wocheneinkauf so vor. Du hast Kohle und brauchst Öl, also musst du erst jemanden finden, der Öl hat und Kohle braucht.",
+          "Am 1. August 1946 kam eine neue Währung, der Forint. Er war Teil eines größeren Plans. Der Staat ordnete seinen Haushalt, die Preise wurden neu festgelegt, und vorher wurden Waren eingelagert, damit es etwas zu kaufen gab. Die Löhne wurden weit unter dem Vorkriegsniveau festgelegt. [hungary-forint] Zusammen beendeten diese Schritte das Chaos. Was die Menschen verloren hatten, gaben sie ihnen nicht zurück."
+        ]
+      },
+      "zimbabwe": {
+        "title": "Simbabwe · Als die Menschen ihr eigenes Geld aufgaben (2007–09)",
+        "body": [
+          "Simbabwes Wirtschaft schrumpfte seit Jahren, und die Zentralbank bezahlte immer mehr Rechnungen des Staates mit neuem Geld. Im April 2007 verdoppelten sich die Preise zum ersten Mal innerhalb eines Monats, ab Oktober dann Monat für Monat. [zimbabwe-prices] Im November 2008 verdoppelten sie sich nach späteren Untersuchungen fast jeden Tag. [zimbabwe-history]",
+          "Da steckte längst das ganze Land in der Krise. Ende 2008 waren die meisten Schulen und viele Krankenhäuser geschlossen. [zimbabwe-services] Die Menschen nutzten bereits fremdes Geld oder tauschten Waren. Anfang 2009 ließen die Behörden offiziell mehrere fremde Währungen zu, darunter den US-Dollar, und die Preise stabilisierten sich. [zimbabwe-history]",
+          "Eine andere Währung löste nicht alle Probleme, und die Geschichte war damit nicht zu Ende. Seitdem hat Simbabwe sein Geld mehr als einmal geändert. Was 2024 geschah, liest du in <reforms>Wenn Länder ihr Geld verändern</reforms>."
+        ]
+      },
+      "in-common": {
+        "title": "Was die drei gemeinsam haben",
+        "body": [
+          "Jede Geschichte begann anders: ein verlorener Krieg, ein Land in Trümmern, ein langer Niedergang. In allen dreien traf sehr viel neues Geld auf zu wenige Waren. [germany-history,hungary-forint,zimbabwe-history] Und wer erwartet, dass sein Geld morgen weniger wert ist, gibt es heute aus. Das treibt die Preise noch weiter nach oben.",
+          "Auch die Auswege haben etwas gemeinsam. Eine neue oder eine fremde Währung kam zusammen mit Änderungen im Staatshaushalt. Untersuchungen zu solchen Fällen zeigen in dieselbe Richtung: Neue Scheine allein reichen nicht. [hungary-forint,zimbabwe-history,endings]",
+          "Drei Dinge werden leicht verwechselt. Hyperinflation ist ein extrem schneller Anstieg der Preise insgesamt. Eine Währungsreform ändert das Geld selbst, wie Brasilien 1994 mit dem Real, nach Jahren sehr schnell steigender Preise. [real-plan] Eine Finanzkrise trifft Banken, Kredite und Arbeitsplätze, wie von 2007 bis 2009 in den USA und vielen anderen Ländern. [great-recession] Sie können zusammen auftreten, sind aber nicht dasselbe: Jene Krise brachte der Welt keine Hyperinflation."
+        ]
+      },
+      "basket": {
+        "title": "Und was hat das mit meinem Einkauf zu tun?",
+        "body": [
+          "Nehmen wir kleine, ausgedachte Zahlen. Ein Einkauf kostet 100 und später 110. Du hast weiterhin 100. Der Preis ist um 10% gestiegen, und dein Geld reicht jetzt für rund 91% des Einkaufs. Das sind rund 9% weniger, nicht 10%. In Wirklichkeit steigen nicht alle Preise gleich, und wie schwer das wiegt, hängt davon ab, was du hast und was du brauchst.",
+          "Noch etwas wird leicht übersehen: Wenn die Inflation sinkt, steigen die Preise meist weiter, nur langsamer. Weniger Inflation heißt nicht niedrigere Preise.",
+          "Nichts davon sagt, dass eine solche Krise kommt. Es zeigt, warum es hilft, über die Zahl hinauszuschauen und zu fragen, wofür sie reicht: für eine Mahlzeit heute oder für etwas, das du nächstes Jahr vorhast."
+        ]
+      }
+    },
+    "figures": {
+      "two-speeds": {
+        "title": "Was derselbe Einkauf kostet",
+        "columns": {
+          "what": "Ein Einkauf, der heute 100 kostet",
+          "a": "50% im Jahr",
+          "b": "50% im Monat"
+        },
+        "rows": [
+          {
+            "what": "Nach 1 Monat",
+            "a": "103",
+            "b": "150"
+          },
+          {
+            "what": "Nach 3 Monaten",
+            "a": "111",
+            "b": "338"
+          },
+          {
+            "what": "Nach 12 Monaten",
+            "a": "150",
+            "b": "12.975"
+          }
+        ],
+        "caption": "Ausgedachtes Beispiel, gerundet, immer mit demselben Anstieg. In Wirklichkeit bewegen sich Preise nicht so gleichmäßig. Das sind keine historischen Preise und keine Prognose."
+      },
+      "three-cases": {
+        "title": "Drei Fälle, drei Ausgänge",
+        "items": [
+          {
+            "when": "1923",
+            "where": "Deutschland",
+            "what": "Täglich ausgezahlter Lohn; neue Währung im November"
+          },
+          {
+            "when": "1945–46",
+            "where": "Ungarn",
+            "what": "Rechnen in Gold, fremdem Geld und Waren; neue Währung im August 1946"
+          },
+          {
+            "when": "2007–09",
+            "where": "Simbabwe",
+            "what": "Die Menschen geben ihr Geld auf; fremde Währungen Anfang 2009 offiziell zugelassen"
+          }
+        ],
+        "caption": "Historische Beispiele, keine Rangliste."
+      }
+    },
+    "nextStep": {
+      "title": "Weiter entdecken",
+      "body": "Zwei Geschichten erzählen mehr: <germany>Wenn der Einkauf morgen mehr kostet</germany> und <reforms>Wenn Länder ihr Geld verändern</reforms>. Der Inflations-Rechner zeigt anhand veröffentlichter Inflationsraten, wie steigende Preise verändern, was du für einen Betrag deiner Wahl kaufen kannst. Das ist weder eine Vorhersage noch eine Finanzempfehlung."
+    },
+    "sources": {
+      "definition": "IWF: moderne Hyper- und Hochinflationen (2002)",
+      "germany-history": "Deutsche Bundesbank: Inflation, Lehren aus der Geschichte",
+      "hungary-forint": "Ungarische Zentralbank: 70 Jahre Forint (2016)",
+      "zimbabwe-prices": "Cato Journal: Simbabwes Hyperinflation gemessen (2009)",
+      "zimbabwe-history": "IWF: kurze Geldgeschichte Simbabwes (2020)",
+      "zimbabwe-services": "IWF: Simbabwe nach der Hyperinflation (2010)",
+      "endings": "Thomas Sargent: das Ende von vier großen Inflationen (1982)",
+      "real-plan": "Brasilianische Zentralbank: Plano Real",
+      "great-recession": "Federal Reserve History: die Große Rezession, 2007–09"
+    }
+  }
+}

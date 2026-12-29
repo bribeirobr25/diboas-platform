@@ -17,6 +17,16 @@ export const currentStoryButton = () =>
   section()?.querySelector<HTMLElement>('.cinema-object.is-current') ?? null;
 
 /**
+ * Focus the picture a swipe, a drag or a tap goes to, without scrolling. A swipe focuses nothing, Safari does not focus
+ * a tapped button, and a dragged mouse leaves the focus on the old picture; Enter must open the story that is shown.
+ */
+export function focusPicture(id: string) {
+  section()
+    ?.querySelector<HTMLElement>(`.cinema-object[data-story="${id}"]`)
+    ?.focus({ preventScroll: true });
+}
+
+/**
  * A click on a modal <dialog> itself is on its backdrop only when it lands outside the dialog box; inside, it is on
  * the dialog's padding or scrollbar, which must not close it.
  */
@@ -42,6 +52,7 @@ export function prefersReducedMotion(): boolean {
 /**
  * After a move made with a control in the timeline, keep that control in view instead of scrolling the section to its
  * top (WCAG 2.4.11). If the arrow just used became disabled (first or last story), focus moves to the other arrow.
+ * Where nothing has the focus (Safari does not give it to a clicked button) the page stays as it is.
  */
 export function keepFocusInView() {
   const used = document.activeElement as HTMLElement | null;
@@ -59,6 +70,6 @@ export function keepFocusInView() {
     }
     if (active && active !== document.body && section()?.contains(active))
       active.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    else scrollToHistory();
+    else if (used && used !== document.body) scrollToHistory();
   });
 }

@@ -21,6 +21,7 @@
 
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { AssetHistoryCalculator } from './AssetHistoryCalculatorFactory';
+import { AssetHistoryContextual } from './AssetHistoryContextual';
 
 const meta: Meta<typeof AssetHistoryCalculator> = {
   title: 'Sections/AssetHistoryCalculator',
@@ -105,4 +106,10 @@ export const NonUSDLocale: Story = {
     },
   },
   globals: { locale: 'pt-BR' },
+};
+
+/** Inside a story (docs #415): US shares, one single amount, figures without a chart. */
+export const InsideAStory: Story = {
+  render: () => <AssetHistoryContextual />,
+  globals: { locale: 'de' },
 };

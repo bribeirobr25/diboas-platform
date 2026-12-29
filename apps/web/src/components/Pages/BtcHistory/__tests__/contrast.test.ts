@@ -182,7 +182,7 @@ describe('btc-history theme contrast', () => {
       /::-webkit-slider-thumb\{[^}]*background:var\(--accent\)/,
       /::-moz-range-track\{[^}]*border:1px solid var\(--accent\)/,
       /::-moz-range-thumb\{[^}]*background:var\(--accent\)/,
-      /\.archive-filters input::placeholder\{color:var\(--muted\);opacity:1\}/,
+      /\.archive-filters input::placeholder\{color:var\(--muted\);opacity:1;text-overflow:ellipsis\}/,
       /@media \(forced-colors:active\)\{[^@]*\[aria-selected=true\]/,
       /\.history-cinema\.era-future \.period-navigation button\[aria-current=true\]\{box-shadow:inset 0 0 0 1px var\(--ink\)\}/,
     ])

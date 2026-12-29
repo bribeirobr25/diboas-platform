@@ -98,6 +98,7 @@
       "timeline": "Wann dein Notgroschen sein Ziel erreicht",
       "projections": "Was dein arbeitendes Geld in 5 und 10 Jahren werden könnte",
       "runway": "Deine Runway-Einschätzung und was sie schützt",
+      "idleComparison": "Was dein idealer Überschuss in 12 Monaten erwirtschaften könnte, verglichen mit deiner Bank",
       "nextSteps": "Der nächste Schritt für jede Aufgabe"
     },
     "emailPlaceholder": "Deine E-Mail",
@@ -110,7 +111,7 @@
   "plan": {
     "title": "Dein Plan",
     "cushionFunded": "Dein Notgroschen ist voll. Dein gesamtes arbeitendes Geld ist frei für andere Ziele.",
-    "cushionTimeline": "Mit dem Vorschlag dieses Monats erreicht dein Notgroschen sein Ziel in rund {months} Monaten.",
+    "cushionTimeline": "Mit dem Vorschlag dieses Monats erreicht dein Notgroschen sein Ziel in rund {months, plural, one {# Monat} other {# Monaten}}.",
     "cushionUnreachable": "Mit den aktuellen Zahlen ist das Notgroschen-Ziel nicht erreichbar. Passe Essenzielles oder Einkommen an, um einen Weg zu sehen.",
     "projectionsIntro": "Was der ideale Arbeitsbetrag, monatlich eingezahlt, in drei Szenarien werden könnte:",
     "scenarioColumn": "Szenario",
@@ -129,6 +130,15 @@
   },
   "lessonLink": {
     "label": "Willst du zuerst das Warum?",
-    "linkText": "Wie Geld wirklich wächst: der 12-Jahres-Talk"
+    "linkText": "Wie Geld wachsen kann: das Gespräch über zwölf Jahre"
+  },
+  "contextual": {
+    "headline": "{amount} bleiben in diesem Beispiel nach den geschätzten notwendigen Ausgaben übrig.",
+    "essentials": "Notwendige Ausgaben in diesem Beispiel: Miete, Essen und Rechnungen.",
+    "working": "Geschätzter Rest nach den notwendigen Ausgaben; weitere Verpflichtungen können noch offen sein.",
+    "emergencyFund": "In diesem Beispiel geht dieser Teil zuerst in einen Notgroschen. Ziel im Beispiel: {target}. Schon vorhanden: {current}.",
+    "emergencyFundFull": "In diesem Beispiel ist der Notgroschen schon am Ziel, deshalb geht nichts dorthin.",
+    "modelled": "Modellbetrag",
+    "maximum": "Höchstbetrag unter diesen Annahmen"
   }
 }

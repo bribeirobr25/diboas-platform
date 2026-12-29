@@ -12,7 +12,7 @@
       "protocols": "Protokolle",
       "market": "Markt",
       "btcHistory": "BTC-Geschichte",
-      "learn": "Klartext",
+      "learn": "Lernen",
       "joinWaitlist": "Auf die Warteliste"
     },
     "learn": {
@@ -242,6 +242,7 @@
     "shareVia": "Teilen über:",
     "download": "Herunterladen"
   },
+  "needsScripts": "Dieser Teil braucht JavaScript. Du kannst es in den Einstellungen deines Browsers einschalten.",
   "notFound": {
     "title": "Seite nicht gefunden",
     "message": "Leider konnten wir die gesuchte Seite nicht finden.",

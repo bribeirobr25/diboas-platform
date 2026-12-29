@@ -21,17 +21,17 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-compound-interest',
     status: 'live',
     variant: 'threeBeat',
+    group: 'growth',
+    sources: ['s1', 's2', 's3'],
     readTimeMinutes: 5,
     // Founder-generated Talk-1 still (2026-07-16; master in diboas-media: learn/real-talk/talk1/),
-    // optimized to AVIF via sharp; also the facade's thumbnail fallback.
-    illustration: '/assets/learn/talk-01-hero.avif',
+    // as WebP, which the live site makes smaller (LEARN-PICS-1); also the facade's thumbnail fallback.
+    illustration: '/assets/learn/talk-01-hero.webp',
     video: undefined, // D-1: YouTube facade lands in Phase 3; self-hosted config stays supported
     next: 'money-objective',
     blocks: {
       beat2Media: 'calculatorVignettes',
-      beat3Tool: { kind: 'embeddedCalculator' },
-      extraNamespaces: ['tools-shared'], // UsdEquivalentBadge inside the embedded calculator
-      needsMarketData: true, // A8: prime the market snapshot before render
+      beat3Tool: 'compound-lesson',
       // Approved Talk-1 quiz (docs §5): Q1 correct = (b), Q2 correct = (a).
       quiz: { correctIndexes: [1, 0] },
     },
@@ -42,12 +42,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-money-objective',
     status: 'live',
     variant: 'threeBeat',
+    group: 'growth',
+    sources: ['s4', 's6'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-02-hero.avif',
+    illustration: '/assets/learn/talk-02-hero.webp',
     prev: 'compound-interest',
     next: 'pay-yourself-first',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/goal-savings' },
+      beat3Tool: 'goal-savings',
+      example: { beat: 'beat3', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -58,12 +61,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-pay-yourself-first',
     status: 'live',
     variant: 'threeBeat',
+    group: 'space',
+    sources: ['s4', 's5', 's6'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-03-hero.avif',
+    illustration: '/assets/learn/talk-03-hero.webp',
     prev: 'money-objective',
     next: 'ten-percent',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
+      example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -74,12 +80,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-ten-percent',
     status: 'live',
     variant: 'threeBeat',
+    group: 'space',
+    sources: ['s9', 's1', 's6', 's2'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-04-hero.avif',
+    illustration: '/assets/learn/talk-04-hero.webp',
     prev: 'pay-yourself-first',
     next: 'seventy-percent',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/compound-interest' },
+      beat3Tool: 'compound-interest',
+      example: { beat: 'beat3', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -90,12 +99,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-seventy-percent',
     status: 'live',
     variant: 'threeBeat',
+    group: 'space',
+    sources: ['s4', 's5'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-05-hero.avif',
+    illustration: '/assets/learn/talk-05-hero.webp',
     prev: 'ten-percent',
     next: 'clearing-debt',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
+      example: { beat: 'beat2', list: 'intro', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },
@@ -106,12 +118,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-clearing-debt',
     status: 'live',
     variant: 'threeBeat',
+    group: 'debt',
+    sources: ['s7', 's8', 's4'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-06-hero.avif',
+    illustration: '/assets/learn/talk-06-hero.webp',
     prev: 'seventy-percent',
     next: 'putting-it-together',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'budget-example',
+      example: { beat: 'beat1', list: 'body', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 0] },
     },
@@ -122,11 +137,15 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-putting-it-together',
     status: 'live',
     variant: 'threeBeat',
+    group: 'debt',
+    sources: ['s1', 's2', 's4', 's5'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-07-hero.avif',
+    illustration: '/assets/learn/talk-07-hero.webp',
     prev: 'clearing-debt',
     blocks: {
-      beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' },
+      beat3Tool: 'money-jobs',
+      example: { beat: 'beat2', list: 'intro', index: 0 },
+      ownClosingTitle: true,
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },

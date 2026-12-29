@@ -43,3 +43,12 @@ export function formatCurrency(
 export function formatPercent(value: number, locale: SupportedLocale): string {
   return sharedFormatPercent(value / 100, LOCALE_TO_INTL[locale], { maximumFractionDigits: 2 });
 }
+
+/** A plain number with the locale's separators ("1.9" is "1,9" in pt-BR, es and de; 5.820). */
+export function formatNumber(
+  value: number,
+  locale: SupportedLocale,
+  opts?: Intl.NumberFormatOptions
+): string {
+  return new Intl.NumberFormat(LOCALE_TO_INTL[locale], opts).format(value);
+}

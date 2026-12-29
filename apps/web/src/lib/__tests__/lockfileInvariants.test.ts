@@ -17,9 +17,14 @@
  *  (d) inside the website's PRODUCTION closure (apps/web's dependencies, walked through
  *      `snapshots:`), the runtime packages Lighthouse also installs in another major
  *      (`@sentry/core`, OpenTelemetry's logs api, the module hooks, react-intl) resolve once;
- *  (e) the pins of `next` agree everywhere they are written, with its lint rules and `postcss`.
- * Limits: (b) reads peer ranges only, because the lockfile does not record dependency ranges (the
- * three tightest `@opentelemetry/api` ranges are Sentry's dependencies); (c) is what covers them.
+ *  (e) the pins of `next` agree everywhere they are written, with its lint rules and `postcss`;
+ *  (h) what is installed satisfies the range each package.json asks for. A root override rewrites the
+ *      range the lockfile records, so a raised range can install nothing new with every check green
+ *      (Dependabot's #1142 asked for esbuild ^0.28.0 and kept 0.25.12).
+ * (f) and (g), known-vulnerable versions and one webpack, are described where they are checked.
+ * Limits: (h) reads dependencies and devDependencies, not peer or optional ones; (b) reads peer
+ * ranges only, because the lockfile does not record dependency ranges (the three tightest
+ * `@opentelemetry/api` ranges are Sentry's dependencies); (c) is what covers them.
  * The reader fails loudly on a key or range it cannot read, naming where, so a lockfile format
  * change cannot turn this guard vacuous.
  */
@@ -166,7 +171,13 @@ interface Snapshot {
 }
 interface Lockfile {
   overrides?: Record<string, string>;
-  importers: Record<string, { dependencies?: Record<string, { version: string }> }>;
+  importers: Record<
+    string,
+    {
+      dependencies?: Record<string, { version: string }>;
+      devDependencies?: Record<string, { version: string }>;
+    }
+  >;
   packages: Record<string, { peerDependencies?: Record<string, string> } | null>;
   snapshots: Record<string, Snapshot | null>;
 }
@@ -609,5 +620,74 @@ describe('lockfile known-vulnerable versions (VULN-FLOOR-1, 5.1053)', () => {
       snapshots: { ...lockfile.snapshots, [`${only}(@x/y@1.0.0)`]: {} },
     };
     expect(webpackVariants(split)).toHaveLength(2);
+  });
+});
+
+type Manifest = Partial<Record<'dependencies' | 'devDependencies', Record<string, string>>>;
+
+/** (h) Every range a package.json asks for that the installed version does not satisfy. */
+function unmetRanges(lock: Lockfile, manifests: Record<string, Manifest>): string[] {
+  const problems: string[] = [];
+  let read = 0;
+  for (const [dir, manifest] of Object.entries(manifests))
+    for (const field of ['dependencies', 'devDependencies'] as const)
+      for (const [name, range] of Object.entries(manifest[field] ?? {})) {
+        if (/^(?:workspace|link):/.test(range)) continue;
+        const version = lock.importers[dir]?.[field]?.[name]?.version.split('(')[0];
+        read += 1;
+        if (!version) problems.push(`${dir} asks for ${name}, which is not installed`);
+        else {
+          const asked = `${dir} asks for ${name} ${range}`;
+          try {
+            if (!satisfies(version, range)) problems.push(`${asked}, installed ${version}`);
+          } catch {
+            problems.push(`${asked}, installed ${version}: this check cannot read one of them`);
+          }
+        }
+      }
+  return read > 0 ? problems : ['no range read (the check would be vacuous)'];
+}
+
+describe('what is installed is what the package files ask for (5.1153)', () => {
+  const readManifests = (): Record<string, Manifest> =>
+    Object.fromEntries(
+      Object.keys(lockfile.importers).map((dir) => [
+        dir,
+        JSON.parse(fs.readFileSync(path.join(REPO, dir, 'package.json'), 'utf8')) as Manifest,
+      ])
+    );
+
+  it('should install a version every package.json accepts', () => {
+    expect(unmetRanges(lockfile, readManifests())).toEqual([]);
+  });
+
+  it('should read the package files of the root, both apps and the packages', () => {
+    expect(Object.keys(readManifests())).toEqual(
+      expect.arrayContaining(['.', 'apps/web', 'apps/sandbox', 'packages/email'])
+    );
+  });
+
+  it('should report a raised range an override keeps from installing (#1142)', () => {
+    const manifests = readManifests();
+    manifests['packages/practice-tools'].devDependencies!.esbuild = '^999.0.0';
+    expect(unmetRanges(lockfile, manifests).join()).toMatch(
+      /practice-tools asks for esbuild \^999\.0\.0, installed \d/
+    );
+  });
+
+  it('should name the package when it cannot read a range, and go on', () => {
+    const manifests = { 'packages/email': { dependencies: { resend: '6.x', gone: '^1.0.0' } } };
+    expect(unmetRanges(lockfile, manifests)).toEqual([
+      expect.stringMatching(/email asks for resend 6\.x, installed .*cannot read/),
+      'packages/email asks for gone, which is not installed',
+    ]);
+  });
+
+  it('should report a package that is asked for and not installed, and an empty read', () => {
+    const manifests = { 'apps/web': { dependencies: { 'not-there': '^1.0.0' } } };
+    expect(unmetRanges(lockfile, manifests)).toEqual([
+      'apps/web asks for not-there, which is not installed',
+    ]);
+    expect(unmetRanges(lockfile, {})).toEqual(['no range read (the check would be vacuous)']);
   });
 });

@@ -8,7 +8,8 @@
  * Phase 0 (learn redesign plan, 2026-07-15):
  * - ROADMAP_CARD_VIEWED replaced ROADMAP_CARD_CLICKED (impression, not a fake
  *   button; a11y fix B-2).
- * - TOOL_DEEPLINK_CLICKED: the lesson -> tool edge of the funnel (B-4).
+ * - TOOL_DEEPLINK_CLICKED: the lesson -> tool edge of the funnel (B-4): the first opening of the
+ *   calculator in the talk (`inline: true`), or a link to a tool's page (docs #415).
  * - LESSON_COMPLETED KPI definition: the lesson counts as completed when the
  *   end-of-content CTA group becomes >=50% visible, once per mount.
  *   Dashboards depend on this definition staying stable.
@@ -16,6 +17,16 @@
  * Phase 1: READ_TIME_MINUTES moved into the lesson registry entries
  * (lesson.readTimeMinutes); BEAT_PARAGRAPH_COUNTS retired in favor of
  * until-exhausted array reading (lib/learn/i18nArrays.ts).
+ *
+ * Redesign (docs #393, 2026-12-24):
+ * - BEAT_VIEWED keeps its definition (>=50% of the part visible), but `beat3` no longer holds the
+ *   quiz, sources and ending, so in most talks it can now reach 50% on a phone. Expect a step up
+ *   from that date; it is not a change in reading. Talk 1's `beat3` holds the calculator and is
+ *   still too tall to count on a phone.
+ * - LESSON_COMPLETED keeps its definition (>=50% of the end-of-content button group visible). Since
+ *   docs #413 (2026-12-24) the optional Practice link stands below that group, so the group is
+ *   shorter and the event fires about 42px earlier in the scroll.
+ * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
  */
 
 export const LESSON_EVENTS = {

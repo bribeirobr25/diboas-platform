@@ -70,12 +70,14 @@ Main pages:
 
 Learning surface:
 
-- `/[locale]/learn` - "Real Talk" landing — the 7-talk Money Basics series (all live 2026-07-16, registry-driven at `lib/learn/registry.ts`)
-- `/[locale]/learn/[lesson]` - Individual talk — 3-beat talk + quiz + tool moment; Talk 1 (compound-interest) embeds the calculator (YouTube facade ships dark until recordings)
+- `/[locale]/learn` - Learn start page — featured stories, one search over talks, stories and tools, three areas (`lib/learn/library.ts`)
+- `/[locale]/learn/conversations`, `/[locale]/learn/stories` - Everything in one area
+- `/[locale]/learn/[lesson]` - Individual talk — 3-beat talk + quiz + tool moment; each opens a calculator in place (YouTube facade ships dark until recordings)
 
 Money tools (11 calculators):
 
 - `/[locale]/tools` - Tools landing — purpose-grouped (Start / Grow / Protect / Target / Business)
+- `/[locale]/tools/resources/adelaide-money-workbook` - Free workbook (eight PDFs: to fill in or print, four languages)
 - `/[locale]/tools/money-jobs` - Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; suite entry point; email-gated plan)
 - `/[locale]/tools/compound-interest` - Compound interest calculator (currency-hedge for non-USD locales)
 - `/[locale]/tools/retirement` - Retirement planning

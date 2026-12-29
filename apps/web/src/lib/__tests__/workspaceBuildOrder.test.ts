@@ -20,7 +20,8 @@ import { describe, expect, it } from 'vitest';
  * 1. No workflow or root script builds named `@diboas/*` packages.
  * 2. A workflow JOB that runs app work through `pnpm --filter <app>` (tests, e2e, pa11y,
  *    lighthouse, storybook, start) builds through turbo first: `pnpm build`,
- *    `turbo run build` unfiltered, `--filter=<app>...` or `--filter='<app>^...'`.
+ *    `turbo run build` unfiltered, `--filter=<app>` (its `^build` builds the packages),
+ *    `--filter=<app>...` or `--filter='<app>^...'`.
  * 3. A root script that runs `pnpm --filter <app> exec|test|dev` builds the same way
  *    earlier in the same script (or is itself a turbo task, where `^build` applies).
  * 4. Turbo's `dev` task depends on `^build`.
@@ -33,7 +34,7 @@ const APPS = ['web', 'sandbox'];
 const coversApp = (text: string, app: string): boolean =>
   /(?:^|[\s;&|(])pnpm build\b/m.test(text) ||
   /turbo run build(?![^\n]*--filter)/.test(text) ||
-  new RegExp(`turbo run build[^\\n]*--filter[= ]'?${app}(?:\\^)?\\.\\.\\.`).test(text);
+  new RegExp(`turbo run build[^\\n]*--filter[= ]'?${app}(?:\\^?\\.\\.\\.|(?![\\w^.-]))`).test(text);
 
 /** App work run through pnpm outside turbo. */
 const appWork = (app: string) =>
@@ -163,6 +164,13 @@ describe('5.729 · app work outside turbo builds every workspace dependency firs
       scriptViolations(
         'x',
         "pnpm exec turbo run build --filter='web^...' && pnpm --filter web exec vitest run"
+      )
+    ).toEqual([]);
+    expect(
+      jobViolations(
+        job(
+          '      - run: pnpm exec turbo run build --filter=sandbox\n      - run: pnpm --filter sandbox e2e\n'
+        )
       )
     ).toEqual([]);
     /* A build for the OTHER app does not cover this one. */
