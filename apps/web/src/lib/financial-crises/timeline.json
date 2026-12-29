@@ -16,11 +16,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/london-1866.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "2b6590169532c3fa2f50b1a8bbacbe8ebb55f651c59c185d2e2fbc3b4cda533c"
+        "kind": "photo",
+        "file": "/assets/financial-crises/london-1866.webp",
+        "width": 1600,
+        "height": 1274,
+        "sha256": "63661cacd207aff052a7a02ab12dd4169e9302e893fcd9a08ff1fed4ffd82081",
+        "sourceWidth": 2716,
+        "sourceHeight": 2163,
+        "source": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1866)_b_381.jpg",
+        "license": "Public domain",
+        "credit": "Die Gartenlaube (1866)"
       },
       "related": ["depression"]
     },
@@ -47,11 +52,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/australia-1893.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "86efa9466ec6ab53545d4aa58719e6f01cdfcf6676179ac7793f9d2115f05514"
+        "kind": "photo",
+        "file": "/assets/financial-crises/australia-1893.webp",
+        "width": 1600,
+        "height": 1299,
+        "sha256": "e6b85bc3634359adbd2bb5dfe12f08be4820361b5a8fc6cf1754ee663afc9815",
+        "sourceWidth": 3314,
+        "sourceHeight": 2691,
+        "source": "https://commons.wikimedia.org/wiki/File:City_of_Melbourne_Bank_Limited,_Interest_warrant_issued_by_London_branch_(June_1892).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "TrimmerinWiki"
       },
       "related": ["global-2008"]
     },
@@ -78,11 +89,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/depression.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "51bb0b0da5f8bf783228db809d1c6e990a1694120644f78ea39db6da3c4a5fcc"
+        "kind": "photo",
+        "file": "/assets/financial-crises/depression.webp",
+        "width": 640,
+        "height": 515,
+        "sha256": "0323e648cd4b894ae16620cfafbbf5f29eb0604b5f4920602e5ebb2ccb3db68b",
+        "sourceWidth": 640,
+        "sourceHeight": 515,
+        "source": "https://www.loc.gov/item/96521489/",
+        "license": "No known restrictions (Library of Congress)",
+        "credit": "New York World-Telegram and Sun Collection, Library of Congress"
       },
       "related": ["svb"]
     },
@@ -101,11 +117,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/latin-america.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "e19da4d5f0651f6f5eaa6c1f71832697077cda62fb541553d0c527c78dfcadd2"
+        "kind": "photo",
+        "file": "/assets/financial-crises/latin-america.webp",
+        "width": 1237,
+        "height": 1600,
+        "sha256": "ed56c59a49aa7fe81b54f2d363bb65cbf7309d144c010a8e902dae77546ed992",
+        "sourceWidth": 1786,
+        "sourceHeight": 2310,
+        "source": "https://www.reaganlibrary.gov/sites/default/files/2025-07/40-744-5752507-004-001-2025.pdf#page=12",
+        "license": "Public domain",
+        "credit": "Ronald Reagan Presidential Library, National Archives"
       },
       "related": ["ghana"],
       "article": "monetary-reforms"
@@ -129,11 +150,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/mexico-1994.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "708ffedd1936b1c7a28e0486436e550e47fbf2e8dde09a74c137c42b74b0c524"
+        "kind": "photo",
+        "file": "/assets/financial-crises/mexico-1994.webp",
+        "width": 1600,
+        "height": 926,
+        "sha256": "0757bdb4f195cb12e46f83ed03388d7535369cf96b95f3ea9374f51684d20a44",
+        "sourceWidth": 1710,
+        "sourceHeight": 990,
+        "source": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GGD-96-56/pdf/GAOREPORTS-GGD-96-56.pdf#page=140",
+        "license": "Public domain",
+        "credit": "U.S. General Accounting Office, Mexico’s Financial Crisis (1996), figure 5.2"
       },
       "related": ["asia-1997"]
     },
@@ -156,11 +182,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/asia-1997.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "1f5b0a9aa542feadb57f8244aa0500db14989532502c0ac1d1010c63f60b6737"
+        "kind": "photo",
+        "file": "/assets/financial-crises/asia-1997.webp",
+        "width": 1600,
+        "height": 1067,
+        "sha256": "641ad393fc9f28a77a6ddad349eda037889a9bee306cebe6cb4e891149957b5e",
+        "sourceWidth": 6712,
+        "sourceHeight": 4475,
+        "source": "https://commons.wikimedia.org/wiki/File:Sathorn_Unique_Tower_(II).jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "credit": "Supanut Arunoprayote"
       },
       "related": ["mexico-1994"]
     },
@@ -183,11 +215,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/japan-1997.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "a53706f57995b5fb6fa5de533441394fe6bef9f75d15bf3fa376d588de9039d2"
+        "kind": "photo",
+        "file": "/assets/financial-crises/japan-1997.webp",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "cbb74f694e35a2f1fd727efb2d3ec6d1bdea9c0eb1733c7d9727f58f2f89c529",
+        "sourceWidth": 3792,
+        "sourceHeight": 5056,
+        "source": "https://commons.wikimedia.org/wiki/File:Kayabacho_Tower,_at_Shinkawa,_Chuo,_Tokyo_(2019-01-02)_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Lombroso"
       },
       "related": ["global-2008"]
     },
@@ -218,11 +256,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/global-2008.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "9f97b1dc2ac0a5434f7137982061631ad39c1fd745eb4f3cc9f4ae63f8db3939"
+        "kind": "photo",
+        "file": "/assets/financial-crises/global-2008.webp",
+        "width": 1600,
+        "height": 1067,
+        "sha256": "84efde79e1c0b4e6ee7fd21563a19663ef845a82be86b19062fe373ac19f7a6b",
+        "sourceWidth": 4368,
+        "sourceHeight": 2912,
+        "source": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "credit": "Robert Scoble, “Lehman Brothers-NYC-20080915”"
       },
       "related": ["euro-area"]
     },
@@ -253,11 +297,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/euro-area.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "4981f6857bdb722dc20c3740bf383c4fe0242337e982535508b21bfc8a714477"
+        "kind": "photo",
+        "file": "/assets/financial-crises/euro-area.webp",
+        "width": 1067,
+        "height": 1600,
+        "sha256": "37185628e18a3baea51e074094dc35cb37cdb89cd903c73be31b4f6f59d9982e",
+        "sourceWidth": 2048,
+        "sourceHeight": 3072,
+        "source": "https://commons.wikimedia.org/wiki/File:Laiki_bank_skysciper_in_Nicosia_Republic_of_Cyprus.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "credit": "TourinNicosia"
       },
       "related": ["latin-america"]
     },
@@ -288,11 +338,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/ghana.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "d7978891ced956b4954c87a46d2b6adb1257433a805965c99350fb5a1afc0c7c"
+        "kind": "photo",
+        "file": "/assets/financial-crises/ghana.webp",
+        "width": 1504,
+        "height": 1600,
+        "sha256": "4ecab4a74f2e1f68cc0b9dc9b1cd0a5fb47971994063a8df21a5794815f48697",
+        "sourceWidth": 3456,
+        "sourceHeight": 3677,
+        "source": "https://commons.wikimedia.org/wiki/File:Potatoes_on_a_sack.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "DromoTetteh"
       },
       "related": ["latin-america"],
       "article": "monetary-reforms"
@@ -320,11 +376,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/svb.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "722ca62bd6c64982a53dc274496d926f784f952afbe184d390891acb55911ef8"
+        "kind": "photo",
+        "file": "/assets/financial-crises/svb.webp",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "13d44211f7ecd3ac87c7f405ad7566cc150e1d2b276ead2e0e87135f27b2d0ce",
+        "sourceWidth": 4032,
+        "sourceHeight": 3024,
+        "source": "https://commons.wikimedia.org/wiki/File:3003_West_Tasman_Drive_entrance,_Santa_Clara,_California.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Minh Nguyen"
       },
       "related": ["credit-suisse"]
     },
@@ -363,11 +425,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/financial-crises/credit-suisse.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "b8dbb883b8e3def05c0716b2211ee810f63e2b14e43c40ace3fd777385d4cbe4"
+        "kind": "photo",
+        "file": "/assets/financial-crises/credit-suisse.webp",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "9a4f9fccc4bff529442b19bfd33f78e16b188bbb8abb342f71f437946d232b85",
+        "sourceWidth": 4608,
+        "sourceHeight": 3456,
+        "source": "https://commons.wikimedia.org/wiki/File:Credit_Suisse_und_Nationalbank_in_Bern_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Hadi"
       },
       "related": ["london-1866"]
     }

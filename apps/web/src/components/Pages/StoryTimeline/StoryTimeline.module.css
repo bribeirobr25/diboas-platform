@@ -283,11 +283,6 @@
   display: none;
 }
 
-/* A drawing's ground is the stage's own colour: only what is lighter shows, so the large year is not cut out. */
-.drawing {
-  mix-blend-mode: lighten;
-}
-
 .objectArt {
   display: block;
   width: 100%;
@@ -463,16 +458,17 @@
   background: var(--timeline-ground);
 }
 
-/* A drawing repeats what the stage has just shown: small, so that the text begins on the first screen. */
+/* The line under a picture stands on its own line, as on Bitcoin History. */
 .credit {
   display: block;
   margin-top: var(--spacing-xs);
 }
 
-.frameDrawing {
+/* A wide AI illustration repeats what the stage has just shown: low, so that the text begins on the first screen. */
+.frameWide {
   aspect-ratio: 16 / 9;
   width: 100%;
-  max-height: var(--timeline-drawing-height);
+  max-height: var(--timeline-wide-height);
 }
 
 .note {
@@ -920,10 +916,6 @@
     display: none;
   }
 
-  .drawing {
-    mix-blend-mode: normal;
-  }
-
   .periodBar button[aria-current='true'],
   .ruler button[aria-selected='true'] {
     outline: 2px solid Highlight;
@@ -955,10 +947,6 @@
 
   .toolbar h1 {
     color: var(--text-on-paper);
-  }
-
-  .drawing {
-    mix-blend-mode: normal;
   }
 
   /* An open story follows the page, in full length. */

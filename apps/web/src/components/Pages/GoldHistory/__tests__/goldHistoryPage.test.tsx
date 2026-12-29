@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /**
  * The gold timeline in every language: it renders with no missing or malformed message (the provider throws on any),
- * labels drawings and real pictures honestly, and its dialogs open, move and close with focus where it belongs.
+ * labels its AI illustrations as such and no other picture, and its dialogs open, move and close with focus where it belongs.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { existsSync, readFileSync } from 'node:fs';
@@ -295,8 +295,8 @@ describe('GoldHistoryPage', () => {
     const ai = goldEvents.filter((e) => e.image.kind === 'illustration');
     expect(ai.length).toBe(5);
     expect(screen.getAllByText(en['story-timeline.ui.aiGenerated'])).toHaveLength(ai.length);
-    // No drawing is left on the Gold timeline (plan L25), so no row carries the drawing label.
-    expect(screen.queryAllByText(en['story-timeline.ui.illustration'])).toHaveLength(0);
+    // No drawing is left (plan L25), so no row says it is not a historical image.
+    expect(document.body.textContent).not.toContain('not a historical image');
     fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'ancient' } });
     expect(
       [...document.querySelectorAll('[data-id]')].map((r) => r.getAttribute('data-id'))
@@ -480,7 +480,7 @@ describe('GoldHistoryPage', () => {
     expect(screen.queryByTestId('timeline-picture-missing')).toBeNull();
   });
 
-  it('should load only the first picture at once, resize photographs only, and not announce a small copy', () => {
+  it('should load only the first picture at once, resize every picture, and not announce a small copy', () => {
     const show = (kind: string, props: object) => {
       const story = {
         image: { ...goldEvents[0].image, kind, file: '/assets/x.avif' },
@@ -492,9 +492,10 @@ describe('GoldHistoryPage', () => {
     const photo = show('photo', { eager: true });
     expect([photo.getAttribute('loading'), photo.alt]).toEqual(['eager', 'words']);
     expect(photo.getAttribute('src')).toContain('/_next/image');
-    const drawing = show('drawing', { decorative: true });
-    expect([drawing.getAttribute('loading'), drawing.alt]).toEqual(['lazy', '']);
-    expect(drawing.getAttribute('src')).toMatch(/^(?!.*_next).*\/assets\/x\.avif$/);
+    const ai = show('illustration', { decorative: true });
+    expect([ai.getAttribute('loading'), ai.alt]).toEqual(['lazy', '']);
+    // No picture is served as it is any more: the drawings were the only ones (plan L25).
+    expect(ai.getAttribute('src')).toContain('/_next/image');
   });
 
   it('should show the description in place of a picture that cannot be loaded', () => {

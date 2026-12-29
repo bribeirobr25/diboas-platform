@@ -24,11 +24,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/spei.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "f37f6ec024705e1fd6cdd2e8a339b608b82cf60bf7e224d8dda135dff91de30d"
+        "kind": "illustration",
+        "file": "/assets/payment-history/spei.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "3c1ef8ed4fad58381773cc464597e8da1eee5cee4616f47d84461bd9c983e680",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["npp"]
     },
@@ -47,11 +49,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/mpesa.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "1dedce130ed41a6f19ea5cc798bdc7f2a09c21efc31b448a2958a2d3103bec7e"
+        "kind": "photo",
+        "file": "/assets/payment-history/mpesa.webp",
+        "width": 1000,
+        "height": 667,
+        "sha256": "e7c091ab30cd757f180f45b98c29681d5f0e35e35dc83e009385d74bad8cdf04",
+        "sourceWidth": 1000,
+        "sourceHeight": 667,
+        "source": "https://commons.wikimedia.org/wiki/File:M-Pesa_on_Nokia_1100_20120430.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "credit": "Rosenfeld Media, “M-Pesa on Nokia 1100 20120430”"
       },
       "related": ["upi"]
     },
@@ -74,11 +82,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/fps.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "901b4edcb942fe10613ebfa9ea6e98a7d4306d670823845646d7d021dcb271b9"
+        "kind": "illustration",
+        "file": "/assets/payment-history/fps.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "6018bca86d45d5e912ce5c69738ff8ea838a2bbc4f8d72b130771ccdd20e5366",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["npp", "tips"]
     },
@@ -105,11 +115,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/upi.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "418ebf6c3bf309b1300eb8fa2a1c99a95358244ecf3a8522f2333551fbba8c1e"
+        "kind": "photo",
+        "file": "/assets/payment-history/upi.webp",
+        "width": 1600,
+        "height": 1343,
+        "sha256": "d23d47446aba4b829b440d5906f1dded560382558b30bc6c30f89342f6400daa",
+        "sourceWidth": 3450,
+        "sourceHeight": 2896,
+        "source": "https://commons.wikimedia.org/wiki/File:Local_Sweet_Shop_-_North_24_Parganas.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Yooktashree barai"
       },
       "related": ["mpesa", "pix"]
     },
@@ -128,11 +144,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/npp.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "0c985875b1065b26e8490f3516c095fabd1208c8b980dea2c7d5b46ce387ec0a"
+        "kind": "illustration",
+        "file": "/assets/payment-history/npp.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "a2ad8640fceb6e909bd3931e52a810c30a874b46b462181c9faa832334b68e34",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["fps"]
     },
@@ -151,11 +169,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/tips.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "d2ec862ce0bc9c04d9e8a9c0f0a515d720703ad21a5c76bea747a5eac6c97140"
+        "kind": "illustration",
+        "file": "/assets/payment-history/tips.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "4e26670c26811be6c2ea38038398e2d4b062de8f36d16b596ceb26b52429deef",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["fps"]
     },
@@ -178,11 +198,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/pix.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "6a8906c33c803cfb25135433eec3d1970c7990b53ebd9d28009126c7d22f3691"
+        "kind": "illustration",
+        "file": "/assets/payment-history/pix.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "113bf61e0f473b051db0ecc06602211fd0efb085c41eafebab145afb966c5201",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["upi"],
       "article": "bitcoin-history"
@@ -202,11 +224,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/paynow-promptpay.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "cb64c4d7f1f6152a4ade6099b84687d395265be0437db083db20d70040b22124"
+        "kind": "illustration",
+        "file": "/assets/payment-history/paynow-promptpay.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "50eb20e82fb51eaf0b51dca4c94a07d24805bf4b42c5e848bfe8e7e1f8061ee4",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["tips"],
       "article": "monetary-reforms"
@@ -234,11 +258,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/payment-history/fednow.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "f55f78a9278117deab9bcc94989fc652cb2dc3e4b75b9dc7e715ba009f402c89"
+        "kind": "illustration",
+        "file": "/assets/payment-history/fednow.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "2e11959eb52ae0de19947175014e567d789edafb2b27b0b0f9e4fc7ca048879b",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["fps"]
     }

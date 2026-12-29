@@ -110,10 +110,10 @@ describe.each(TIMELINES)(
     it('should carry no internal planning id and a real review date', () => {
       const file = path.join(WEB, `src/lib/${namespace}/timeline.json`);
       // The whole file, not only its stories; addresses aside, which are the holders' own (`STATUTE-48` in the GPO's).
-      const withoutAddresses = readFileSync(file, 'utf8').replace(
-        /"(url|source|licenseUrl)": "[^"]*"/g,
-        '"$1": ""'
-      );
+      // A holder's own title, quoted in a credit as the licence asks (“Lehman Brothers-NYC-20080915”), is theirs too.
+      const withoutAddresses = readFileSync(file, 'utf8')
+        .replace(/"(url|source|licenseUrl)": "[^"]*"/g, '"$1": ""')
+        .replace(/“[^”]*”/g, '“”');
       expect(withoutAddresses).not.toMatch(/[A-Z]{3,4}-\d|#\d{3}"|maintenanceId/);
       expect(Date.parse(reviewedAt)).toBeGreaterThanOrEqual(Date.parse('2026-12-24'));
       expect(Date.parse(reviewedAt)).toBeLessThanOrEqual(Date.now() + 86_400_000);
@@ -133,8 +133,8 @@ describe.each(TIMELINES)(
       const c = catalogue(namespace, locale);
       expect(Object.keys(c.stories)).toEqual([...eventIds]);
       for (const e of events) {
-        // Every picture but a drawing has its own caption (plan L25).
-        const expected = e.image.kind === 'drawing' ? FIELDS : [...FIELDS, 'caption'];
+        // Every picture has its own caption (plan L25).
+        const expected = [...FIELDS, 'caption'];
         expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
       }
       expect(Object.keys(c.page).sort()).toEqual(
@@ -232,7 +232,19 @@ describe.each(TIMELINES)(
       }
     });
 
-    it('should hold photographs without personal metadata, AI illustrations with only their mark, and drawings without scripts or outside files', () => {
+    it.each(SUPPORTED_LOCALES)(
+      'should say in the caption of every AI illustration, and of no other picture, that it was made with AI, in %s',
+      (locale) => {
+        // Gold's own check before PR 4b (plan L25), now for every timeline.
+        const { stories } = catalogue(namespace, locale);
+        for (const e of events)
+          expect(AI_SAID[locale].test(stories[e.id].caption), `${e.id} ${locale}`).toBe(
+            e.image.kind === 'illustration'
+          );
+      }
+    );
+
+    it('should hold photographs without personal metadata and AI illustrations with only their mark', () => {
       for (const e of events) {
         const bytes = readFileSync(pictureFile(e));
         const { image } = e;
@@ -250,13 +262,16 @@ describe.each(TIMELINES)(
             image.file
           ).toEqual(['XMP ']);
           expect(meta[0].data.toString('utf8'), image.file).toBe(AI_MARKER_XMP);
-        } else {
-          const svg = bytes.toString('utf8').replace('xmlns="http://www.w3.org/2000/svg"', '');
-          expect(svg, e.image.file).not.toMatch(
-            /<script|<image|<foreignObject|<text|\son\w+=|href=|https?:/i
-          );
         }
       }
     });
   }
 );
+
+/** How each language says that a picture was made with AI, in its caption (approved with the texts of docs #464). */
+const AI_SAID: Record<string, RegExp> = {
+  en: /AI-generated/,
+  'pt-BR': /gerada por IA/,
+  es: /generada con IA/,
+  de: /KI-generiert/,
+};

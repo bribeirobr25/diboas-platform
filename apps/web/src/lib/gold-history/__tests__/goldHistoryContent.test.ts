@@ -96,7 +96,9 @@ describe('gold timeline', () => {
             `${locale} ${e.id}`
           ).toMatch(AI_SAID[locale]);
     }
-    expect(goldEvents.filter((e) => e.image.kind === 'drawing')).toEqual([]);
+    expect(
+      goldEvents.filter((e) => !['original', 'photo', 'illustration'].includes(e.image.kind))
+    ).toEqual([]);
   });
 });
 

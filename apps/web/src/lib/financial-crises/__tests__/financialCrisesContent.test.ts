@@ -13,7 +13,7 @@ import { createSearch } from '@/lib/btc-history/search';
 import { catalogue, pictureFile, strings, WEB } from '@/lib/timelines/__tests__/catalogue';
 import { firstOfPeriod } from '@/lib/timelines/define';
 import { crisesTimeline } from '../data';
-import { DRAWINGS_AND_SOURCES } from './approved';
+import { PICTURES_AND_SOURCES } from './approved';
 
 /** Story, year, period, topic, notes, related stories, and the Learn article it leads to. */
 const TABLE = [
@@ -802,60 +802,60 @@ const MEANS: Record<string, Record<string, string[]>> = {
 /** In the order of the timeline: how the title begins, and what is to be seen in the picture. */
 const NAMED: Record<string, string[][]> = {
   en: [
-    ['Overend Gurney', 'long line of people'],
-    ['Australia', 'calendar'],
-    ['The Great Depression', 'bank doors'],
-    ['Latin America', 'roll of paper'],
-    ['Mexico', 'coin rolling'],
-    ['Asia', 'islands'],
-    ['Japan', 'tower of papers'],
-    ['Lehman Brothers', 'string of parcels'],
-    ['Euro area', 'rope'],
-    ['Ghana', 'market stall'],
-    ['Silicon Valley Bank', 'a phone'],
-    ['Credit Suisse', 'leaning on the other'],
+    ['Overend Gurney', 'Engraving of an agitated'],
+    ['Australia', 'A historic City of'],
+    ['The Great Depression', 'Black-and-white photograph of a'],
+    ['Latin America', 'Declassified 1982 White House'],
+    ['Mexico', 'The number of Mexican'],
+    ['Asia', 'The unfinished concrete Sathorn'],
+    ['Japan', 'A tall, stepped office'],
+    ['Lehman Brothers', 'Night street scene: people'],
+    ['Euro area', 'A tall office tower'],
+    ['Ghana', 'A pile of root'],
+    ['Silicon Valley Bank', 'Low office building with'],
+    ['Credit Suisse', 'A Credit Suisse sign'],
   ],
   'pt-BR': [
-    ['Overend Gurney', 'fila de pessoas'],
-    ['Austrália', 'calendário'],
-    ['A Grande Depressão', 'portas de banco'],
-    ['América Latina', 'rolo de papel'],
-    ['México', 'moeda rolando'],
-    ['Ásia', 'ilhas'],
-    ['Japão', 'torre de papéis'],
-    ['Lehman Brothers', 'fila de pacotes'],
-    ['Zona do euro', 'corda'],
-    ['Gana', 'barraca de feira'],
-    ['Silicon Valley Bank', 'celular'],
-    ['Credit Suisse', 'apoiado no outro'],
+    ['Overend Gurney', 'Gravura de uma multidão'],
+    ['Austrália', 'Documento histórico de pagamento'],
+    ['A Grande Depressão', 'Fotografia em preto e'],
+    ['América Latina', 'Página de uma nota'],
+    ['México', 'O número de pesos'],
+    ['Ásia', 'A torre de concreto'],
+    ['Japão', 'Edifício comercial alto, com'],
+    ['Lehman Brothers', 'Cena noturna de rua:'],
+    ['Zona do euro', 'Uma torre de escritórios'],
+    ['Gana', 'Uma pilha de raízes'],
+    ['Silicon Valley Bank', 'Prédio baixo de escritórios'],
+    ['Credit Suisse', 'Uma placa do Credit'],
   ],
   es: [
-    ['Overend Gurney', 'cola de personas'],
-    ['Australia', 'calendario'],
-    ['La Gran Depresión', 'puertas de banco'],
-    ['América Latina', 'rollo de papel'],
-    ['México', 'moneda que rueda'],
-    ['Asia', 'islas'],
-    ['Japón', 'torre de papeles'],
-    ['Lehman Brothers', 'fila de paquetes'],
-    ['Zona euro', 'cuerda'],
-    ['Ghana', 'puesto de mercado'],
-    ['Silicon Valley Bank', 'un teléfono'],
-    ['Credit Suisse', 'apoyado en el otro'],
+    ['Overend Gurney', 'Grabado de una multitud'],
+    ['Australia', 'Documento histórico de pago'],
+    ['La Gran Depresión', 'Fotografía en blanco y'],
+    ['América Latina', 'Página desclasificada de una'],
+    ['México', 'La cantidad de pesos'],
+    ['Asia', 'La torre de hormigón'],
+    ['Japón', 'Edificio alto de oficinas,'],
+    ['Lehman Brothers', 'Escena nocturna: personas y'],
+    ['Zona euro', 'Una torre de oficinas'],
+    ['Ghana', 'Un montón de tubérculos'],
+    ['Silicon Valley Bank', 'Edificio bajo de oficinas'],
+    ['Credit Suisse', 'Un letrero de Credit'],
   ],
   de: [
-    ['Overend Gurney', 'Menschenschlange'],
-    ['Australien', 'Kalender'],
-    ['Die Weltwirtschaftskrise', 'Banktüren'],
-    ['Lateinamerika', 'Papierrolle'],
-    ['Mexiko', 'Münze'],
-    ['Asien', 'Inseln'],
-    ['Japan', 'Turm aus Papieren'],
-    ['Lehman Brothers', 'Kette von Paketen'],
-    ['Euroraum', 'Seil'],
-    ['Ghana', 'Marktstand'],
-    ['Silicon Valley Bank', 'ein Handy'],
-    ['Credit Suisse', 'lehnt sich an das andere'],
+    ['Overend Gurney', 'Stich einer aufgeregten Menge'],
+    ['Australien', 'Historischer Zinszahlungsbeleg der City'],
+    ['Die Weltwirtschaftskrise', 'Schwarz-Weiß-Foto einer großen Menschenmenge'],
+    ['Lateinamerika', 'Freigegebene Seite eines Gesprächsdokuments'],
+    ['Mexiko', 'Die Anzahl mexikanischer Pesos'],
+    ['Asien', 'Der unfertige Betonbau Sathorn'],
+    ['Japan', 'Hohes, abgestuftes Bürogebäude mit'],
+    ['Lehman Brothers', 'Nächtliche Straßenszene: Menschen und'],
+    ['Euroraum', 'Ein hoher Büroturm mit'],
+    ['Ghana', 'Ein Haufen Knollen auf'],
+    ['Silicon Valley Bank', 'Flaches Bürogebäude mit dunklem'],
+    ['Credit Suisse', 'Ein Credit-Suisse-Schild hängt unter'],
   ],
 };
 
@@ -954,7 +954,6 @@ const HONEST: Record<string, string[]> = {
     'Deposits up to that amount were protected',
     'the limit of the US deposit insurance',
     'Shareholders and some lenders to the banks were not protected',
-    'a bank whose safe is empty',
     'backed by a guarantee of the state',
     'they predict nothing',
   ],
@@ -1131,7 +1130,7 @@ describe('timeline of financial crises', () => {
     }
   });
 
-  it('should show the drawing that was approved, and name each source beside its address', () => {
+  it('should show the picture that was approved, and name each source beside its address', () => {
     expect(
       crisesTimeline.events.map((e) => [
         e.id,
@@ -1141,7 +1140,7 @@ describe('timeline of financial crises', () => {
           .slice(0, 12),
         ...e.sources.map((s) => `${s.name} | ${s.url}`),
       ])
-    ).toEqual(DRAWINGS_AND_SOURCES);
+    ).toEqual(PICTURES_AND_SOURCES);
   });
 
   it.each(SUPPORTED_LOCALES)(
@@ -1168,15 +1167,16 @@ describe('timeline of financial crises', () => {
       for (const query of queries) expect(found(query), query).toContain(id);
   });
 
-  it('should draw every story without words, scripts or outside files, on the ground of the page', () => {
-    const tokens = readFileSync(path.join(WEB, 'src/styles/design-tokens.css'), 'utf8');
-    const ground = tokens.match(/--financial-crises-ground:\s*(#[0-9a-f]{6});/)?.[1];
-    expect(ground).toBe('#35243b');
+  it('should show every story with a photograph or scan credited by its holder, its licence linked where it has a page (plan L25)', () => {
     for (const event of crisesTimeline.events) {
-      expect(event.image.kind).toBe('drawing');
-      const svg = readFileSync(pictureFile(event), 'utf8');
-      expect(svg, event.id).not.toMatch(/<(text|script|image|foreignObject|use)\b|href=|\son\w+=/i);
-      expect(svg, event.id).toContain(String(ground));
+      const { image } = event;
+      expect(image.kind, event.id).toBe('photo');
+      if (image.kind !== 'photo') continue;
+      expect(image.credit.trim().length, event.id).toBeGreaterThan(2);
+      expect(new URL(image.source).protocol, event.id).toBe('https:');
+      expect(Boolean(image.licenseUrl), event.id).toBe(
+        /^(CC |CC0)|Open Government Licence/.test(image.license)
+      );
     }
   });
 });

@@ -16,8 +16,8 @@ export interface TimelineStory extends TimelineEvent {
   whyItMatters: string;
   limits: string;
   imageAlt: string;
-  /** Only a real picture has one; a drawing carries the fixed "not a historical image" label. */
-  caption: string | null;
+  /** Every picture has its own; an AI illustration's says it was made with AI. */
+  caption: string;
   keywords: string;
   periodName: string;
   topicName: string;
@@ -65,7 +65,7 @@ export function useTimelineText(timeline: TimelineDefinition) {
           whyItMatters: text('whyItMatters'),
           limits: text('limits'),
           imageAlt: text('imageAlt'),
-          caption: e.image.kind === 'drawing' ? null : text('caption'),
+          caption: text('caption'),
           keywords: text('keywords'),
           periodName: t(`${namespace}.periods.${e.period}`),
           topicName: t(`${namespace}.topics.${e.topic}`),

@@ -3,6 +3,7 @@
  * written here by hand in four languages, what it must not claim, and a square pattern no camera reads. The rules it
  * shares with the gold timeline are in `lib/timelines/__tests__/timelineContent.test.ts`.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
@@ -201,7 +202,7 @@ const FACTS: Record<string, Record<string, string[]>> = {
 
 /** Words of praise and promise, and the one sentence in each language that uses one: to deny it. */
 const CLAIMS =
-  /(?<!\p{L})(free|best|fastest|cheapest|guarantee\w*|safe(st)?|risk|grátis|gratis|gratuit\w*|melhor(es)?|mejor(es)?|garanti\w*|segur[oa]s?|risco|riesgo|kostenlos\w*|beste[nrsm]?|sicher(e[nrsm]?|ste\w*)?|risiko\w*)(?!\p{L})/iu;
+  /(?<!\p{L})(free|best|fastest|cheapest|guarantee\w*|safe(st)?|risk|grátis|gratis|gratuit\w*|melhor(es)?|mejor(es)?|garanti\w*|segur[oa]s?(?! uma?\b)|risco|riesgo|kostenlos\w*|beste[nrsm]?|sicher(e[nrsm]?|ste\w*)?|risiko\w*)(?!\p{L})/iu;
 const DENIED: Record<string, string> = {
   en: 'not a promise that every transfer is free',
   'pt-BR': 'não é uma promessa de que toda transferência é grátis',
@@ -420,35 +421,33 @@ describe('payment timeline', () => {
     }
   );
 
-  it('should not draw a code a camera can read: small loose squares and nothing else', () => {
-    const pix = paymentTimeline.events.find((e) => e.id === 'pix')!;
-    const svg = readFileSync(pictureFile(pix), 'utf8');
-    const rects = [
-      ...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g),
-    ].map((m) => m.slice(1).map(Number));
-    const cells = rects.filter(([, , w, h]) => w === 26 && h === 26);
-    expect(cells.length).toBeGreaterThan(10);
-    const [left, top] = [0, 1].map((side) => Math.min(...cells.map((c) => c[side])));
-    const [right, bottom] = [0, 1].map((side) => Math.max(...cells.map((c) => c[side] + 26)));
-    const within = (x: number, y: number) => x >= left && x <= right && y >= top && y <= bottom;
-    // A readable code has a ring around a square in three corners. Here every square in the pattern has one size ...
-    expect(rects.filter(([x, y, w]) => within(x, y) && w !== 26)).toEqual([]);
-    for (const [x, y] of cells)
-      expect(cells.filter(([X, Y]) => Math.abs(X - x) < 26 && Math.abs(Y - y) < 26)).toHaveLength(
-        1
-      );
-    // ... and no other shape is drawn there but the coin in the middle, before the large pale ring behind everything.
-    const paths = [...svg.matchAll(/<path d="M([\d.]+) ([\d.]+)/g)].map((m) =>
-      m.slice(1).map(Number)
-    );
-    expect(paths.length).toBe(svg.match(/<path/g)!.length);
-    expect(paths.filter(([x, y]) => within(x, y))).toEqual([]);
-    expect(svg).not.toMatch(/<(polygon|polyline|use|image|pattern)|transform=/);
-    const round = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) =>
-      m.slice(1).map(Number)
-    );
-    expect(new Set(round.filter(([x, y]) => within(x, y)).map(String))).toEqual(
-      new Set(['720,405', '717,400'])
-    );
+  it('should show only the approved pictures, each checked for a code a camera could read (plan L25)', () => {
+    // Each file was checked with a QR detector (macOS CIDetector) on 2026-12-29, the UPI photograph of a real shop also in
+    // 90 enlarged tiles of its original and of the served file: no readable code, so no reader is led to pay a
+    // stranger's shop. A new file is checked the same way before its checksum goes here.
+    expect(
+      Object.fromEntries(
+        paymentTimeline.events.map((e) => [
+          e.id,
+          createHash('sha256')
+            .update(readFileSync(pictureFile(e)))
+            .digest('hex')
+            .slice(0, 12),
+        ])
+      )
+    ).toEqual(CHECKED_PICTURES);
   });
 });
+
+/** The served pictures as checked for readable codes (sha-256, shortened). */
+const CHECKED_PICTURES: Record<string, string> = {
+  spei: '3c1ef8ed4fad',
+  mpesa: 'e7c091ab30cd',
+  fps: '6018bca86d45',
+  upi: 'd23d47446aba',
+  npp: 'a2ad8640fceb',
+  tips: '4e26670c2681',
+  pix: '113bf61e0f47',
+  'paynow-promptpay': '50eb20e82fb5',
+  fednow: '2e11959eb52a',
+};

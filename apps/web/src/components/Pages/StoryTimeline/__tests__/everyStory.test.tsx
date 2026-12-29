@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /**
  * Every story of every timeline in every language: no missing or malformed message (the provider throws on any), an
- * honest label for drawings and real pictures, its sources and its way to a Learn article.
+ * honest line under each picture (credit and licence, or "AI generated"), its sources and its way to a Learn article.
  */
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
@@ -135,19 +135,14 @@ describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) =
           expect(text, `${e.id}.${field}`).toContain(m[`${namespace}.stories.${e.id}.${field}`]);
         for (const term of e.terms) expect(text).toContain(m[`${namespace}.glossary.${term}`]);
         for (const s of e.sources) expect(text).toContain(s.name);
-        // A drawing says it is not historical; every other picture never does, and shows its caption, then the line
-        // Bitcoin History writes: the credit and licence of a photograph, or "AI generated" (plan L25).
-        const drawn = m['story-timeline.ui.illustration'];
-        if (e.image.kind === 'drawing') expect(text).toContain(drawn);
+        // Every picture shows its caption, then the line Bitcoin History writes: the credit and licence of a photograph,
+        // or "AI generated" (plan L25).
+        expect(text).toContain(m[`${namespace}.stories.${e.id}.caption`]);
+        if (e.image.kind === 'illustration')
+          expect(text).toContain(m['story-timeline.ui.aiGenerated']);
         else {
-          expect(text).not.toContain(drawn);
-          expect(text).toContain(m[`${namespace}.stories.${e.id}.caption`]);
-          if (e.image.kind === 'illustration')
-            expect(text).toContain(m['story-timeline.ui.aiGenerated']);
-          else {
-            expect(text).toContain(e.image.credit);
-            expect(text).toContain(e.image.license.replace(/\.$/, ''));
-          }
+          expect(text).toContain(e.image.credit);
+          expect(text).toContain(e.image.license.replace(/\.$/, ''));
         }
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`${namespace}.stories.${e.id}.imageAlt`]
@@ -169,9 +164,9 @@ describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) =
         );
         expect(shown.includes(m['story-timeline.ui.approximate'])).toBe(e.approximate === true);
         expect(document.body.textContent).toContain(m['story-timeline.ui.disclaimer']);
-        // The stage behind the dialog carries the same label or caption.
+        // The stage behind the dialog carries the same caption.
         expect(document.querySelector('#timeline-caption')?.textContent).toBe(
-          e.image.kind === 'drawing' ? drawn : m[`${namespace}.stories.${e.id}.caption`]
+          m[`${namespace}.stories.${e.id}.caption`]
         );
         cleanup();
       }

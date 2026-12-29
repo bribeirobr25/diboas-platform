@@ -19,8 +19,6 @@ export function TimelineCredit({
   /** Its own line under the caption, as Bitcoin History sets it. */
   className?: string;
 }) {
-  if (image.kind === 'drawing')
-    return <span className={className}>{t('story-timeline.ui.illustration')}</span>;
   if (image.kind === 'illustration')
     return <span className={className}>{t('story-timeline.ui.aiGenerated')}</span>;
   const link = (href: string, text: string) => (
