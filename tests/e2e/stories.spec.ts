@@ -722,6 +722,32 @@ for (const [path, count] of [
         }
     });
 
+test('should keep each link of the line under a picture on the same line as the words before it', async ({
+  page,
+}) => {
+  // The site's base style makes an icon a block: after the licence link the line broke (plan L25 PR 4c, visual check).
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // A wide picture's line fits on one line; beside the text (250 px) it may wrap, but never at an icon.
+  for (const [path, wide] of [
+    ['/learn/monetary-reforms', true],
+    ['/learn/phone-banking', true],
+    ['/learn/germany-hyperinflation-1923', true],
+    ['/learn/hyperinflation-history', false],
+  ] as const) {
+    await page.goto(`/en${path}`);
+    await settled(page);
+    const line = page
+      .locator('figure[aria-labelledby^="photo-"] figcaption > span:nth-child(2)')
+      .first();
+    const { tops, icons } = await line.evaluate((l) => ({
+      tops: [...l.querySelectorAll('a')].map((a) => a.getClientRects()[0].top),
+      icons: [...l.querySelectorAll('svg')].map((icon) => getComputedStyle(icon).display),
+    }));
+    expect(icons, path).toEqual(['inline', 'inline']);
+    if (wide) expect(Math.abs(tops[0] - tops[1]), path).toBeLessThan(2);
+  }
+});
+
 test('should print every section, both figures and the picture of the three hyperinflations', async ({
   page,
 }) => {
