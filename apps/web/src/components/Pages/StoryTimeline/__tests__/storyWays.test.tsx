@@ -219,6 +219,23 @@ describe.each(TIMELINES)('the ways through $namespace', ({ namespace, timeline, 
     await screen.findByRole('dialog', { name: title(events[2].id) });
   });
 
+  it('should end the archive with the note on advice and the day it was checked, whatever the search finds', () => {
+    renderAt(namespace, Page);
+    fireEvent.click(screen.getByRole('button', { name: ui('explore') }));
+    const archive = screen.getByRole('dialog', { name: ui('explore') });
+    const ending = () => {
+      const notes = [...archive.querySelectorAll('p')];
+      return notes[notes.length - 1]?.textContent ?? '';
+    };
+    const [before] = ui('reviewed').split('{date}');
+    for (const words of ['', 'zzzz-nothing-matches-this']) {
+      fireEvent.change(within(archive).getByLabelText(ui('search')), { target: { value: words } });
+      expect(ending(), `search "${words}"`).toContain(ui('disclaimer'));
+      expect(ending(), `search "${words}"`).toContain(before.trim());
+      expect(ending(), `search "${words}"`).toContain(timeline.reviewedAt.slice(0, 4));
+    }
+  });
+
   it('should find every story by its place and by a word only the search knows, and filter by the right list', () => {
     renderAt(namespace, Page);
     fireEvent.click(screen.getByRole('button', { name: ui('explore') }));

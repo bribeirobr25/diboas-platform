@@ -10,7 +10,11 @@
       "es": "auf Spanisch",
       "de": "auf Deutsch"
     },
-    "licence": "Lizenz: CC BY-SA 3.0 Deutschland"
+    "licence": "Lizenz: CC BY-SA 3.0 Deutschland",
+    "previousStory": "Vorige Geschichte",
+    "nextStory": "Nächste Geschichte",
+    "allStories": "Alle Geschichten",
+    "storyNav": "Navigation der Geschichten"
   },
   "monetary-reforms": {
     "title": "Wenn Länder ihr Geld verändern",

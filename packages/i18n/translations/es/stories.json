@@ -10,7 +10,11 @@
       "es": "en español",
       "de": "en alemán"
     },
-    "licence": "Licencia: CC BY-SA 3.0 Alemania"
+    "licence": "Licencia: CC BY-SA 3.0 Alemania",
+    "previousStory": "Historia anterior",
+    "nextStory": "Próxima historia",
+    "allStories": "Todas las historias",
+    "storyNav": "Navegación de las historias"
   },
   "monetary-reforms": {
     "title": "Cuando los países cambian su dinero",

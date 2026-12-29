@@ -157,7 +157,7 @@ export const APPROVED_SOURCES = 'cb7393bd1fa32525';
 
 export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
   en: {
-    page: '4a480cabf65eeced',
+    page: '522a16db9d0751c2',
     periods: 'a38489bb87ce2240',
     periodsShort: '1b624e2e00c07af1',
     topics: '7e8332268329dee7',
@@ -173,7 +173,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.fednow': 'b1f96c44a7d8ba24',
   },
   'pt-BR': {
-    page: '6100d572eaaf8973',
+    page: '3918a7151d8f762d',
     periods: '1728c5a02a4c5c66',
     periodsShort: 'f0c7e62289ac1b2c',
     topics: '016db9eb39d73a11',
@@ -189,7 +189,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.fednow': '24e6ecdda7bbd8df',
   },
   es: {
-    page: '6fe9443bbb14bced',
+    page: 'cfdc480456a03d5d',
     periods: '682c1a8710ecb8c2',
     periodsShort: 'a10fca531694221b',
     topics: '6d7e4df54b87e9c2',
@@ -205,7 +205,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.fednow': 'c71fefc283cb3773',
   },
   de: {
-    page: 'bde77f5a1a6c060d',
+    page: '3cfcaf310a2c9151',
     periods: '6f0be3db9bab45ef',
     periodsShort: 'c7d5ee2a8edfad06',
     topics: '778ef8875c21488a',

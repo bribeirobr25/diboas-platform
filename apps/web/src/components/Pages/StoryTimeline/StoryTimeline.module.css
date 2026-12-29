@@ -55,51 +55,13 @@
   outline-offset: 2px;
 }
 
-/* The head of the page, on paper */
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  min-height: var(--consent-settings-min-target);
-  color: var(--accent-action-text);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-}
-
-.back:hover {
-  text-decoration: underline;
-}
-
-.intro {
-  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
-  margin: 0 auto;
-  padding: calc(var(--nav-height) + var(--spacing-md)) var(--spacing-lg) var(--spacing-md);
-}
-
-.intro h1 {
-  margin: 0;
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-2xl);
-  line-height: var(--line-height-tight);
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-.intro p {
-  margin: var(--spacing-xs) 0 0;
-  max-width: 90ch;
-  color: var(--text-on-paper-muted);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-}
-
 /* The dark part. `clip`, not `hidden`: a focus or a script can still scroll a hidden overflow, and the picture then
    stays pushed aside. `hidden` is for browsers that do not know the word. */
 .cinema {
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: calc(var(--nav-height) + var(--spacing-md)) var(--spacing-lg) var(--spacing-lg);
   background: var(--timeline-ground);
   color: var(--text-on-ink);
   scroll-margin-top: var(--nav-height);
@@ -109,7 +71,24 @@
   outline-color: var(--timeline-accent);
 }
 
-/* Periods and archive */
+/* Name, periods and archive in one bar, as on Bitcoin's page; on a phone the periods have their own row. */
+.toolbar h1 {
+  flex: 1 1 10rem;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+@media (max-width: 999px) {
+  .toolbar .periodBar {
+    order: 1;
+  }
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -462,15 +441,6 @@
 .ruler button[aria-selected='true'] i {
   border: var(--spacing-2xs) solid var(--text-on-ink);
   background: var(--timeline-mark);
-}
-
-.footNote {
-  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
-  margin: 0 auto;
-  padding: var(--spacing-lg);
-  color: var(--text-on-paper-muted);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
 }
 
 /* A story's picture, and small print */
@@ -869,19 +839,6 @@
 
 /* The picture stands beside the text, and stays in sight where the window is high enough for all of it. */
 @media (min-width: 1000px) {
-  .intro {
-    display: grid;
-    grid-template-columns: auto minmax(0, 72ch);
-    align-items: end;
-    justify-content: space-between;
-    column-gap: var(--spacing-5xl);
-  }
-
-  .intro .back {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
   .heading h2 {
     font-size: var(--font-size-3xl);
   }
@@ -979,11 +936,20 @@
 
   .bigYear,
   .floor,
-  .toolbar,
+  /* The bar holds the page's title since docs #456: on paper only the title stays, not what is pressed. */
+  .toolbar > :not(h1),
   .pager button,
   .ruler,
   .root .object:not(:global(.is-current)) {
     display: none;
+  }
+
+  .toolbar {
+    border: 0;
+  }
+
+  .toolbar h1 {
+    color: var(--text-on-paper);
   }
 
   .drawing {

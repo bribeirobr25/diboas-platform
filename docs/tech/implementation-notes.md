@@ -1454,6 +1454,8 @@ pinned by a test that was watched failing.
 
 ## Gold history (`/learn/gold-history`, 2026-12-24 — do not regress)
 
+- **The three timelines begin as Bitcoin History does (docs #456, 2026-12-29):** the `h1` stands in the bar with the periods and the archive button, the stage right below; no introduction (`page.intro` is gone in all three namespaces and four languages, with its `protectionClaims` exception), no way back of its own and no note strip under the timeline. The educational note and the date of the last check are said in each open story, and the note again at the end of the archive.
+
 Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing is synced): data in
 `apps/web/src/lib/gold-history/timeline.json`, texts in the `gold-history` namespace under the same story ids.
 
@@ -1549,6 +1551,7 @@ links, sources), texts in the one `stories` namespace, page in `components/Pages
 - **Two titles:** `searchTitle` is for the tab and search only; heading, card, picture, shared link and breadcrumb keep `title`. Gold history does the same.
 - **A changed text fails `storyContent.test.ts`** until it has been read again and its hash updated in `approved.ts`.
 - **1944 and 1971 are told only in the gold timeline;** stories link to them.
+- **The ending (docs #456, 2026-12-29):** the sources are folded (`components/UI/Disclosure`, printed whole), and the last element is one `components/UI/PairedNav` row: left the story before, right the story after, in the order of `STORIES`, "All stories" (`/learn/stories`) at either end. The way back to Learn stands only in the header. No other button after the sources.
 - **Pictures** (`photos`) have a place. `opening`: after the first section in the page's order at every width; from 1100 px
   it sits beside the text by grid, never by `order`. `lead`: after the title. Or after a paragraph of a section. Its real width, height and checksum are in the registry with the holder's page, credit
   and rights. It uses `components/UI/PictureWithFallback`, shared with the gold page: if the file cannot be loaded, its

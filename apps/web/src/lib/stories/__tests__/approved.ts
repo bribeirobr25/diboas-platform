@@ -999,8 +999,8 @@ export const APPROVED: Record<
 
 /** The words every story page shares (`stories.ui`), by the same rule. */
 export const APPROVED_UI: Record<string, string> = {
-  en: '05367abc8d790bb7',
-  'pt-BR': '4bbdbde9d31718a5',
-  es: 'b93a700a2fa28747',
-  de: '0614d24de61f7def',
+  en: '355d69ba5fc68588',
+  'pt-BR': 'ab141daff3b98907',
+  es: '88009d85eb56d38c',
+  de: '49de09f60f7a3684',
 };

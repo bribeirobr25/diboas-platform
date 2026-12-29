@@ -144,7 +144,7 @@ test.describe('When countries change their money', () => {
     await settled(page);
     const text = page.getByText('devaluation changes its value relative to another currency');
     await expect(text).toBeHidden();
-    await page.locator('summary').focus();
+    await page.locator('summary:not(:has(#story-sources-title))').first().focus();
     await page.keyboard.press('Enter');
     await expect(text).toBeVisible();
   });
@@ -156,6 +156,8 @@ test.describe('The way back from a source', () => {
       await page.setViewportSize({ width: 320, height: 800 });
       await page.goto(`/de/learn/${id}`);
       await settled(page);
+      // The sources are folded (docs #456 LUX-09): the reader opens them first.
+      await page.locator('details:has(#story-sources-title) summary').click();
       const arrows = page.locator('li[id^="source-"] a[href^="#cite-"]');
       const targets = await arrows.evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
       // The number of the source each arrow stands beside: the passage it leads to carries the same one.
@@ -227,8 +229,8 @@ test.describe('A story on paper and in large letters', () => {
         );
       expect(alone).toEqual([]);
       // The sources in print: their addresses written out, and no word about arrows that are not there.
-      const sources = page.locator('article section[aria-labelledby="story-sources-title"]');
-      await expect(sources.locator(':scope > p')).toBeHidden();
+      const sources = page.locator('article details:has(#story-sources-title)');
+      await expect(sources.locator('p').first()).toBeHidden();
       const printed = await sources
         .locator('li a[target="_blank"]')
         .evaluateAll((els) =>
@@ -236,6 +238,9 @@ test.describe('A story on paper and in large letters', () => {
         );
       expect(printed.length).toBeGreaterThan(0);
       for (const [href, content] of printed) expect(content).toBe(`" (${href})"`);
+      // Folded, yet on paper; the row to the stories before and after leads nowhere there.
+      await expect(sources.locator('li a[target="_blank"]').first()).toBeVisible();
+      await expect(page.locator('article > nav')).toBeHidden();
     });
 });
 
@@ -312,14 +317,15 @@ test.describe('Growth is not a straight line', () => {
   }) => {
     await page.goto(`/en${GROWTH}`);
     await settled(page);
-    const fold = page.locator('article details');
+    const fold = page.locator('article details:not(:has(#story-sources-title))');
     const inside = page.getByText('A market investment may also pay out money');
     await expect(inside).toBeHidden();
-    await page.locator('summary').focus();
+    await page.locator('summary:not(:has(#story-sources-title))').first().focus();
     await page.keyboard.press('Enter');
     await expect(inside).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(inside).toBeHidden();
+    await page.locator('details:has(#story-sources-title) summary').click();
     await page.getByRole('link', { name: 'Back to the text, source 5, passage 1' }).click();
     await expect(fold).toHaveAttribute('open', '');
     await expect(page.locator('#cite-dividend-detail-1')).toBeInViewport({ ratio: 1 });
@@ -344,7 +350,9 @@ test.describe('Growth is not a straight line', () => {
     await page.goto(`/en${GROWTH}`);
     await settled(page);
     const height = () =>
-      page.locator('article details').evaluate((el) => el.getBoundingClientRect().height);
+      page
+        .locator('article details:not(:has(#story-sources-title))')
+        .evaluate((el) => el.getBoundingClientRect().height);
     const closed = await height();
     await page.emulateMedia({ media: 'print' });
     expect(await height()).toBeGreaterThan(closed * 3);
@@ -543,13 +551,15 @@ for (const [id, expected] of Object.entries(STORIES))
       expect(await res!.text()).not.toMatch(CATALOGUE);
       expect(await (await page.request.get(`/${locale}/learn`)).text()).not.toMatch(CATALOGUE);
       for (const link of expected.links)
-        await expect(page.locator(`article a[href="/${locale}${link}"]`)).toHaveCount(
-          expected.again?.includes(link) ? 2 : 1
-        );
+        // Links in the text only; the row to the stories before and after has its own test.
+        await expect(
+          page.locator(`article a[href="/${locale}${link}"]:not(article > nav a)`)
+        ).toHaveCount(expected.again?.includes(link) ? 2 : 1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       const story = read(locale, 'stories')[id];
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);
-      if (expected.details) await page.locator('summary').click();
+      if (expected.details)
+        await page.locator('summary:not(:has(#story-sources-title))').first().click();
       for (const picture of await page.locator('article img').all()) {
         await picture.scrollIntoViewIfNeeded();
         await expect
@@ -565,10 +575,21 @@ for (const [id, expected] of Object.entries(STORIES))
           .evaluateAll((els) =>
             els
               .filter((el) => {
-                const range = document.createRange();
-                range.selectNodeContents(el);
-                const box = (el.tagName === 'IMG' ? el : range).getBoundingClientRect();
-                return box.right > window.innerWidth || box.left < 0;
+                // Text for screen readers only is clipped on purpose and never seen.
+                if (el.closest('.sr-only')) return false;
+                if (el.tagName === 'IMG') {
+                  const box = el.getBoundingClientRect();
+                  return box.right > window.innerWidth || box.left < 0;
+                }
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  if (node.parentElement?.closest('.sr-only')) continue;
+                  const range = document.createRange();
+                  range.selectNodeContents(node);
+                  const box = range.getBoundingClientRect();
+                  if (box.width && (box.right > window.innerWidth || box.left < 0)) return true;
+                }
+                return false;
               })
               .map((el) => el.textContent?.slice(0, 60))
           );

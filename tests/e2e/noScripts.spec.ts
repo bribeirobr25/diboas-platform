@@ -61,6 +61,9 @@ const seen = (page: Page) =>
     };
   });
 
+/** The story timelines that share `StoryTimeline` (Bitcoin History has its own page). */
+const STORY_TIMELINES = /\/learn\/(gold-history|payment-history|financial-crises)$/;
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -72,10 +75,17 @@ test.describe('without scripts', () => {
       for (const path of paths) {
         const response = await page.goto(path, { waitUntil: 'load' });
         expect(response?.status(), path).toBe(200);
-        // The shortest page of the sitemap has over 800 characters of its own.
+        // The shortest page of the sitemap has over 800 characters of its own; a story timeline, whose introduction
+        // went with the new look (docs #456), over 400, and it must show its first story whole without scripts.
+        const timeline = STORY_TIMELINES.test(path);
         await expect.soft
           .poll(async () => (await seen(page)).text, { message: path, timeout: 1000 })
-          .toBeGreaterThan(500);
+          .toBeGreaterThan(timeline ? 400 : 500);
+        if (timeline) {
+          const first = page.locator('#timeline-current');
+          await expect.soft(first.locator('h2'), path).toBeVisible();
+          expect.soft((await first.innerText()).trim().length, path).toBeGreaterThan(120);
+        }
         expect.soft(await seen(page), path).toMatchObject({ h1: 1, over: null });
         // Sent once: React's mark for a part that arrives hidden, to be put in place by a script.
         expect.soft(await response!.text(), path).not.toMatch(/<div hidden[^>]* id="S:/);

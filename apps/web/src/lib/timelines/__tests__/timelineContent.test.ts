@@ -132,7 +132,7 @@ describe.each(TIMELINES)(
         expect(Object.keys(c.stories[e.id]).sort(), e.id).toEqual([...expected].sort());
       }
       expect(Object.keys(c.page).sort()).toEqual(
-        ['description', 'end', 'intro', 'searchTitle', 'title'].sort()
+        ['description', 'end', 'searchTitle', 'title'].sort()
       );
       const terms = new Set(events.flatMap((e) => e.terms));
       expect(Object.keys(c.periods).sort()).toEqual([...periods].sort());

@@ -222,7 +222,7 @@ export const APPROVED_SOURCES = '80ff2df5c1baa1cb';
 
 export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
   en: {
-    page: '0e15733094f731f9',
+    page: '7708e8c1932fe645',
     periods: 'b5919865a5d88635',
     periodsShort: '420185922bf15535',
     topics: '0b18ec9be8b75c77',
@@ -241,7 +241,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.credit-suisse': '29cf3ec76f3534de',
   },
   'pt-BR': {
-    page: '01fb6b6e26125c9f',
+    page: 'cd9d8b803fa547b3',
     periods: '4dda19f345108557',
     periodsShort: '99498ab72e6ad2df',
     topics: '7a29fe1761a86ca2',
@@ -260,7 +260,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.credit-suisse': '4f12f5a4048ffc8e',
   },
   es: {
-    page: '80706cef34d7ab93',
+    page: '58b0b0825bc05f5a',
     periods: '34180aaf1078f65f',
     periodsShort: 'af0a9ea5246e7145',
     topics: '206077e609f8978b',
@@ -279,7 +279,7 @@ export const APPROVED_TEXTS: Record<string, Record<string, string>> = {
     'stories.credit-suisse': 'c68ddbbbef249a86',
   },
   de: {
-    page: '894340c991c47b67',
+    page: '61798fe154bfdd69',
     periods: 'e3ef034bb20503a4',
     periodsShort: 'b08fd8e08ceebd31',
     topics: '09f0358fc1fe8190',

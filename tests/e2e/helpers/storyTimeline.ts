@@ -131,11 +131,10 @@ export function checkEveryLanguage({ namespace, html, images, outer, from, artic
       await check('story', MODAL);
       await page.keyboard.press('Escape');
       await expect(story(page)).toHaveCount(0);
-      // The two ways off the page stay in the reader's language, without help from a redirect.
-      await expect(page.getByRole('link', { name: BACK_TO_LEARN[locale] })).toHaveAttribute(
-        'href',
-        `/${locale}/learn`
-      );
+      // Like Bitcoin History, no way back of its own (docs #456 LUX-05); the article link stays in the reader's language.
+      await expect(
+        page.locator('main').getByRole('link', { name: BACK_TO_LEARN[locale] })
+      ).toHaveCount(0);
       await page.evaluate((id) => (location.hash = `#story-${id}`), from);
       await expect(story(page).locator(`a[href="/${locale}/learn/${article}"]`)).toHaveCount(1);
       expect(errors).toEqual([]);
