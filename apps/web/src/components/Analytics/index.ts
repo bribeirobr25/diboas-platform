@@ -3,6 +3,7 @@ export { RegimeLabel } from './RegimeLabel';
 export { ConfidenceBadge } from './ConfidenceBadge';
 export { CalmSummary } from './CalmSummary';
 export { SignalCard } from './SignalCard';
+export { EtfWeekChart } from './EtfWeekChart';
 export { SignalCardsGrid } from './SignalCardsGrid';
 export { HistoricalRegimeChart } from './HistoricalRegimeChart';
 export { DataFreshnessBadge } from './DataFreshnessBadge';

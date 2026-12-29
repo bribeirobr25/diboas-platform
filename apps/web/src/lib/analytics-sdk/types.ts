@@ -168,6 +168,22 @@ export interface RegimeCoverage {
   past_pauses?: { signal_id: string; since: string; until: string; returned_on: string | null }[];
   /** Only on the run where a reading worth points went missing, or came back (5.1150). */
   reading_gap?: { signal_id: string; change: 'missing' | 'back'; points: number };
+  /**
+   * Runs the chart shows without a usable reading, outside any pause (plan MP-12). `moves_score`:
+   * the measure was worth points just before or just after, so the gap itself can move the score.
+   */
+  unread_weeks?: { signal_id: string; day: string; moves_score: boolean }[];
+}
+
+/**
+ * The last week the ETF-01 reading counted, day by day (plan MP-12): a provider's aggregate
+ * estimates in US dollars, never per fund. Server only: the page sends the browser finished rows.
+ */
+export interface EtfWeekFlows {
+  week_end: string;
+  provider: string;
+  net_usd: number;
+  days: { session: string; net_usd: number }[];
 }
 
 export interface RegimeData {
@@ -252,6 +268,7 @@ export interface AnalyticsInitialData {
   regime?: RegimeData | null;
   historical?: HistoricalRegimes | null;
   signals?: { signal_groups: SignalGroup[] } | null;
+  etfWeekFlows?: EtfWeekFlows | null;
   dataStatus?: DataStatus | null;
   methodology?: MethodologyData | null;
   productDisclaimer?: ProductDisclaimerData | null;
