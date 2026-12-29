@@ -528,8 +528,19 @@ for (const path of ['/en/learn/growth-is-not-a-straight-line', '/de/learn/compou
       // It stays there, and the reader can go on from there.
       await page.waitForTimeout(600);
       expect(await top()).toBeLessThan(340);
+      // The page scrolls on by the whole wheel, or to its end where less is left (the folded sources made a story
+      // shorter, docs #456): nothing holds it back.
+      const before = await page.evaluate(() => ({
+        y: window.scrollY,
+        room: document.documentElement.scrollHeight - window.innerHeight - window.scrollY,
+      }));
+      const at = await top();
       await page.mouse.wheel(0, 300);
-      await expect.poll(top).toBeLessThan(40);
+      const moved = Math.min(300, before.room);
+      expect(moved).toBeGreaterThan(100);
+      await expect
+        .poll(async () => Math.round(at - (await top())))
+        .toBeGreaterThanOrEqual(moved - 2);
     });
 
 test.describe('without scripts', () => {
