@@ -148,6 +148,33 @@ const nextConfig = {
       },
       { source: '/investors/:path*', destination: '/business', permanent: true },
       { source: '/investor-room/:path*', destination: '/business', permanent: true },
+      // 2026-12-29 (founder, register 5.1136, plan P34, DR-2026-12-29-p34-founder-answers): the
+      // diBoaS-named strategies are retired and `/strategies` is removed. Old links land on the home
+      // page in the same language. One literal rule per locale, not `:locale(...)`: the rules match
+      // any letter case, and a captured `PT-br` would be sent on to a path that does not exist.
+      { source: '/en/strategies', destination: '/en', permanent: true },
+      { source: '/pt-BR/strategies', destination: '/pt-BR', permanent: true },
+      { source: '/es/strategies', destination: '/es', permanent: true },
+      { source: '/de/strategies', destination: '/de', permanent: true },
+      { source: '/strategies', destination: '/', permanent: true },
+      // 2026-12-26 (register 5.1180): thirteen Learn pictures became WebP, because the live site does not make AVIF
+      // files smaller. Links to the old files (shared, bookmarked, in search) find the new ones.
+      {
+        source:
+          '/assets/gold-history/:name(california-miner|nixon-speech-page-10|lydia-stater|egypt-necklace|gupta-coin).avif',
+        destination: '/assets/gold-history/:name.webp',
+        permanent: true,
+      },
+      {
+        source: '/assets/stories/:name(franklin-print).avif',
+        destination: '/assets/stories/:name.webp',
+        permanent: true,
+      },
+      {
+        source: '/assets/learn/:name(talk-0[1-7]-hero).avif',
+        destination: '/assets/learn/:name.webp',
+        permanent: true,
+      },
     ];
   },
 
@@ -183,6 +210,17 @@ const nextConfig = {
             value: `public, max-age=${maxAge}`,
           },
         ],
+      },
+      // Free material people download (docs #427): a corrected PDF or share picture reaches them within an hour (the
+      // cover on a page goes through the image optimiser, with its own hours), and search shows the
+      // page, not the PDF. Stands after `/assets/(.*)`: the last matching rule wins. WORKBOOK-JOURNEY-1 reads both.
+      {
+        source: '/assets/downloads/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
+      },
+      {
+        source: '/assets/downloads/(.*)\\.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
         source: '/fonts/(.*)',

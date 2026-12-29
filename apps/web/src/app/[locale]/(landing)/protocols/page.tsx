@@ -21,6 +21,7 @@ import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { shareImages } from '@/lib/og/shareImages';
 
 export const dynamic = 'auto';
 
@@ -36,13 +37,14 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   const messages = await loadMessages(validLocale, 'protocols');
   const seo = messages?.seo || {};
 
-  const title = seo.title || 'Where Your Money Works | The Protocols We Trust';
+  const title = seo.title || "The DeFi protocols we've researched";
   const description =
     seo.description ||
-    'diBoaS connects you to established decentralized finance protocols. See exactly where your money goes with full transparency.';
+    "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.";
 
   const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://diboas.com';
 
+  const images = await shareImages('protocols', validLocale);
   return {
     title: pageTitle(title),
     description,
@@ -51,14 +53,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       description: seo.ogDescription || description,
       type: 'website',
       locale: validLocale,
-      images: [
-        {
-          url: `${siteUrl}/api/og/protocols`,
-          width: 1200,
-          height: 630,
-          alt: seo.ogTitle || title,
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
@@ -66,7 +61,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: seo.ogTitle || title,
       description: seo.ogDescription || description,
-      images: [`${siteUrl}/api/og/protocols`],
+      images: images.twitter,
     },
     alternates: {
       canonical: `${siteUrl}/${validLocale}/protocols`,
@@ -123,7 +118,7 @@ export default async function ProtocolsPage({ params }: LocalePageProps) {
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[organizationData, breadcrumbData]} />
 
-      <main className="main-page-wrapper">
+      <div className="main-page-wrapper">
         {/* Section 1: Hero. The pt-BR regulator banner above it was removed earlier (register
             5.61), and the footer's Brazilian regulator notices by DR-2026-12-16 answer 1, so
             this page carries no regulator notice. */}
@@ -186,7 +181,7 @@ export default async function ProtocolsPage({ params }: LocalePageProps) {
           navLinks={B2C_FOOTER_NAV}
           disclosureKeys={B2C_FOOTER_DISCLOSURES}
         />
-      </main>
+      </div>
     </PageI18nProvider>
   );
 }

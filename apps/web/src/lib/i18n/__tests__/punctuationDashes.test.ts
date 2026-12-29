@@ -40,13 +40,13 @@ const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
       de: 'ad8e01efa9e22780',
     },
   },
-  'protocols:why.text2': {
-    why: 'founder-approved exact text (5.792, decisions/DR-2026-11-05-audit6-answers.md)',
+  'learn-money-objective:quiz.q2.explanation': {
+    why: 'a sum, not punctuation: "600 − 200 = 400." with the real minus sign (docs #393)',
     texts: {
-      en: '52373f6256aad29f',
-      'pt-BR': 'c7ed968771a6aff5',
-      es: '3866f8f3b7c0936c',
-      de: 'fcf64d8eabec96bf',
+      en: '04e3ad42b7673381',
+      'pt-BR': '04e3ad42b7673381',
+      es: '04e3ad42b7673381',
+      de: '04e3ad42b7673381',
     },
   },
 };

@@ -108,7 +108,6 @@
 
 .section {
   margin-bottom: var(--spacing-5xl);
-  scroll-margin-top: var(--dimension-100);
 
   /* Perf F.1.c (2026-05-22): off-screen legal sections skip layout/paint
      until scrolled into view. Each legal page (Privacy / Terms / Cookies) has

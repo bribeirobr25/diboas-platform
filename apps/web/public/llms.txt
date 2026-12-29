@@ -2,24 +2,37 @@
 
 > Goal-driven wealth building. Pre-launch: a waitlist, a play-money Practice app, free money tools and a money-basics series. No real-money features are live.
 
-diBoaS is building a goal-driven way to give money a job. Today, diboas.com offers a waitlist for businesses, the Money Tools calculators and the Real Talk learning series; the Practice app at app.diboas.com uses play money only.
+diBoaS is building a goal-driven way to give money a job. Today, diboas.com offers a waitlist for businesses, the Money Tools calculators and Learn: conversations and stories about money; the Practice app at app.diboas.com uses play money only.
 
 ## Available today
 
 - Practice app with play money only (app.diboas.com)
 - Money Tools: 11 free calculators
-- Real Talk: a 7-talk money-basics series
+- Learn: seven conversations about money basics and twelve stories about money's past and possible futures
 - A waitlist for businesses (diboas.com/en/business)
 
 ## Pages
 
 - [Home](https://diboas.com/en): Main landing page, with a way into the Practice app
 - [About](https://diboas.com/en/about): Founder story and mission
-- [Strategies](https://diboas.com/en/strategies): How each strategy works — goals, timelines and risk
-- [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, and the ones its strategies use
+- [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, with audits, track record and past problems. Being listed is not a recommendation
 - [Money Tools](https://diboas.com/en/tools): Free calculators
-- [Learn](https://diboas.com/en/learn): The Real Talk series
+- [Conversations with Adelaide: Money in everyday life](https://diboas.com/en/tools/resources/adelaide-money-workbook): Free 12-page PDF workbook with ten conversations and exercises, to fill in or print, in English, Portuguese, Spanish and German
+- [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them
+- [Conversations](https://diboas.com/en/learn/conversations): Seven short conversations about interest, goals, saving, budgets and debt
+- [Stories](https://diboas.com/en/learn/stories): Twelve stories: four timelines and eight articles, with sources
 - [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
+- [Gold: the story of a metal people value](https://diboas.com/en/learn/gold-history): 22 short illustrated stories about gold, from ancient objects to today's reserves, with sources
+- [How money began to arrive in seconds](https://diboas.com/en/learn/payment-history): Nine short illustrated stories about instant payments, from SPEI and M-PESA to Pix and FedNow, with sources
+- [When money stopped flowing](https://diboas.com/en/learn/financial-crises): An interactive timeline of twelve financial crises with sources, from Overend Gurney in London (1866) to Credit Suisse (2023): what happened, what it meant for ordinary people and what each story does not tell
+- [When countries change their money](https://diboas.com/en/learn/monetary-reforms): Brazil 1994, Argentina 2001-02 and Zimbabwe 2024, and what they show about money and plans, with sources
+- [A gift designed to outlive its giver](https://diboas.com/en/learn/franklin-compound-interest): Benjamin Franklin's gift of 1790 to Boston and Philadelphia, and what interest on interest means, with sources
+- [Growth is not a straight line](https://diboas.com/en/learn/growth-is-not-a-straight-line): Why 20% down and 20% up is not back at the start, and how that differs from an agreed interest rate, with invented numbers and sources
+- [When tomorrow's groceries cost more](https://diboas.com/en/learn/germany-hyperinflation-1923): Daily life in Germany in 1923, when prices changed every day, and what purchasing power means, with sources and two archive photographs
+- [What if the dollar's role in the world changed?](https://diboas.com/en/learn/dollar-role-scenarios): What the dollar does in the world, what has changed since 1971, and four imagined possibilities without dates or a forecast, with sources
+- [What are stablecoins?](https://diboas.com/en/learn/stablecoins): What stands behind a token that aims to be worth a dollar, who can exchange it, what it can cost and what can go wrong, with invented examples and sources
+- [When the bank fit in your phone](https://diboas.com/en/learn/phone-banking): What stands behind the balance in a bank app, a digital bank, a fintech and a payment account, what it can cost and what happens if the company fails, with invented examples and sources
+- [When prices rise too fast](https://diboas.com/en/learn/hyperinflation-history): Hyperinflation in Germany (1923), Hungary (1945–46) and Zimbabwe (2007–09), how people coped, how each one ended, and how it differs from a currency reform or a financial crisis, with sources
 - [Help](https://diboas.com/en/help): FAQ and support
 - [Security](https://diboas.com/en/security): Security information
 

@@ -48,7 +48,7 @@ export const UTM_CONFIGS: Record<CardType, Omit<UtmParams, 'utm_content'>> = {
     utm_medium: 'share',
     utm_campaign: 'milestone_share',
   },
-  // P-4 (talk-page polish, 2026-07-16): Real Talk quiz share.
+  // P-4 (talk-page polish, 2026-07-16): talk quiz share.
   learn: {
     utm_source: 'learn',
     utm_medium: 'share',

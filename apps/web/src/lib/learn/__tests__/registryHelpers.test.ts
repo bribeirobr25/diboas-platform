@@ -24,8 +24,10 @@ function makeLesson(id: LessonId, overrides: Partial<LessonMetadata> = {}): Less
     namespace: `learn-${id}`,
     status: 'announced',
     variant: 'threeBeat',
+    group: 'growth',
+    sources: ['s1'],
     readTimeMinutes: 5,
-    blocks: { beat3Tool: { kind: 'toolCard', href: '/tools/money-jobs' } },
+    blocks: { beat3Tool: 'money-jobs' },
     ...overrides,
   };
 }

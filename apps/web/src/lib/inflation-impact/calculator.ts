@@ -25,7 +25,12 @@
  * SDK readiness: consumes `MarketDataSnapshot` — no direct constants imports.
  */
 
-import { calculateLumpSum, purchasingPower, selectInflationRate } from '@/lib/market-data/formulas';
+import {
+  calculateLumpSum,
+  purchasingPower,
+  RECENT_INFLATION_MAX_MONTHS,
+  selectInflationRate,
+} from '@/lib/market-data/formulas';
 import type { MarketDataSnapshot } from '@/lib/market-data/types';
 import { SCENARIO_RATES } from '@/lib/compound-interest/scenarios';
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -56,8 +61,12 @@ export interface InflationImpactForwardResult {
   readonly cashValueReal: number;
   readonly investedReal: number;
   readonly lostToInflation: number;
+  /** What a purchase of `amount` today costs after `years` */
+  readonly futurePrice: number;
   /** The inflation rate actually used (current vs average5y per 24-month rule) */
   readonly inflationRate: number;
+  /** Whether that rate is the 5-year average */
+  readonly usesAverageRate: boolean;
 }
 
 export interface InflationImpactRetrospectiveResult {
@@ -89,7 +98,9 @@ export function calculateInflationImpactForward(
     cashValueReal,
     investedReal,
     lostToInflation: input.amount - cashValueReal,
+    futurePrice: input.amount * Math.pow(1 + inflationRate, input.years),
     inflationRate,
+    usesAverageRate: input.years * 12 > RECENT_INFLATION_MAX_MONTHS,
   };
 }
 

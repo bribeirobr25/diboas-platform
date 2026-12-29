@@ -16,6 +16,7 @@
  * amount exists); the founder's Q2 "remove the figure"; DR-2026-11-05-step2-wording-approval.
  * Served HTML is checked end to end by `tests/e2e/structuredData.spec.ts`.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -69,7 +70,6 @@ const PAGE_FILES: Record<ServicePage, string> = {
   about: 'app/[locale]/(landing)/about/page.tsx',
   business: 'app/[locale]/(landing)/business/page.tsx',
   protocols: 'app/[locale]/(landing)/protocols/page.tsx',
-  strategies: 'app/[locale]/(landing)/strategies/page.tsx',
 };
 const PAGES = Object.keys(SERVICE_PAGES) as ServicePage[];
 const DESCRIPTION_KEY = 'seo.jsonLd.serviceDescription';
@@ -220,7 +220,9 @@ const FIGURE_CLAIM = [
   new RegExp(String.raw`(?:${CURRENCY})${GAP}(?:you\s+can\s+|du\s+)?${START_AFTER}\b`, 'iu'),
   new RegExp(String.raw`\b${CAP_WORD}${GAP}(?:${CURRENCY})`, 'iu'),
 ];
-const statesFigureClaim = (text: string) => FIGURE_CLAIM.some((r) => r.test(text));
+// Read as the visitor reads it: bold marks inside a phrase must not hide it (docs #413).
+const plain = (text: string) => text.replaceAll('*', '');
+const statesFigureClaim = (text: string) => FIGURE_CLAIM.some((r) => r.test(plain(text)));
 
 /** Figures that are examples, rules or limits of other products — named BY KEY with a reason. */
 const FIGURE_ALLOW: ReadonlySet<string> = new Set([
@@ -244,10 +246,8 @@ const FIGURE_ALLOW: ReadonlySet<string> = new Set([
   'es::faq::items.vsBankSavings.answer',
   'pt-BR::faq::items.vsBankSavings.answer',
   // a strategy's access rule ("Minimum $1,000 balance")
-  // an illustration ("starting was never the $300")
-  'en::learn-ten-percent::beat3.intro.1',
-  'es::learn-ten-percent::beat3.intro.1',
-  'pt-BR::learn-ten-percent::beat3.intro.1',
+  // an illustration ("R$ 30 … logo no começo" is when in the month, not a starting amount)
+  'pt-BR::learn-pay-yourself-first::beat2.intro.0',
 ]);
 
 describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () => {
@@ -289,6 +289,16 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
     expect(found).toEqual([]);
   });
 
+  it('should allow the pay-yourself-first example by its exact text, not by its key', () => {
+    const text = at(
+      catalogue('pt-BR' as Locale, 'learn-pay-yourself-first'),
+      'beat2.intro.0'
+    ) as string;
+    expect(createHash('sha256').update(plain(text)).digest('hex').slice(0, 16)).toBe(
+      '7a89e2998fa2683a'
+    );
+  });
+
   it('should keep every named example a real example (no stale allow entry)', () => {
     for (const id of FIGURE_ALLOW) {
       const [locale, ns, key] = id.split('::') as [Locale, string, string];
@@ -303,6 +313,8 @@ describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () =>
     'Starte mit nur 5 €.',
     'Empieza con solo 5 €.',
     'Comece com apenas R$10.',
+    'Comece com **apenas R$10**.',
+    'Start with *just $5*.',
     'Começando com R$10.',
     'The minimum is $10',
     'Mindesteinzahlung 10 €',

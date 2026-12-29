@@ -17,6 +17,8 @@ export interface DeliveryResult {
   success: boolean;
   messageId?: string;
   error?: string;
+  /** How many times the email was handed to the mail service. */
+  tries?: number;
 }
 
 export interface EmailServiceConfig {

@@ -1,0 +1,236 @@
+/* The featured stories: text beside its picture on a wide screen, above it on a narrow one. */
+.featured {
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-white);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.bar h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-700);
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.steps p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-700);
+}
+
+.steps button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--spacing-5xl);
+  height: var(--spacing-5xl);
+  border: 1px solid var(--color-slate-500);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-slate-700);
+  cursor: pointer;
+}
+
+.slide {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.texts {
+  display: grid;
+  min-width: 0;
+}
+
+/* Every text has the same place, so the tallest gives the height. */
+.text,
+.textHidden {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.textHidden {
+  visibility: hidden;
+}
+
+.texts h3 {
+  margin: var(--spacing-sm) 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-slate-900);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.texts p {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-slate-700);
+}
+
+.texts .kicker {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-teal-700);
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-5xl);
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-teal-700);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.read:hover {
+  background: var(--color-teal-800);
+}
+
+.picture figure {
+  margin: 0;
+}
+
+/* Always whole. */
+.image,
+.missing,
+.mark {
+  width: 100%;
+  height: var(--learn-picture-height);
+  border-radius: var(--radius-lg);
+}
+
+.image {
+  object-fit: contain;
+  background: var(--color-slate-100);
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-slate-100);
+}
+
+.missing p {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-slate-700);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--learn-stories-ground);
+  color: var(--learn-stories-ink);
+}
+
+.mark svg {
+  width: var(--learn-mark-size);
+  height: var(--learn-mark-size);
+}
+
+.credits {
+  display: grid;
+  margin-top: var(--spacing-xs);
+}
+
+/* One place for all, like the texts. */
+.credits p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-slate-600);
+  overflow-wrap: anywhere;
+}
+
+.credits .creditHidden {
+  visibility: hidden;
+}
+
+.credits a {
+  color: var(--color-teal-700);
+}
+
+.names {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .slide {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .texts h3 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .names {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .names button {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    /* The thicker line of the shown one takes its two pixels from here, and no letter gets bolder: nothing moves. */
+    padding: calc(var(--spacing-sm) + 2px) 0 var(--spacing-sm);
+    border: 0;
+    border-top: 1px solid var(--color-slate-300);
+    background: none;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+    text-align: left;
+    color: var(--color-slate-700);
+    cursor: pointer;
+  }
+
+  .names button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .names button[aria-current='true'] {
+    padding-top: var(--spacing-sm);
+    border-top: 3px solid var(--color-teal-700);
+    color: var(--color-slate-900);
+  }
+}

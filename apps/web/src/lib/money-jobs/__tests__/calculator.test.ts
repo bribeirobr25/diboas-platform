@@ -6,10 +6,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { MONEY_JOBS_MODEL, splitPersonalMonth } from '../personalSplit';
 import {
-  MONEY_JOBS_MODEL,
-  calculateMoneyJobsPersonal,
   calculateMoneyJobsBusiness,
+  calculateMoneyJobsPersonal,
+  calculateMoneyJobsPersonalPlan,
 } from '../calculator';
 import { FALLBACK_MARKET_DATA } from '@/lib/market-data/constants';
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -69,6 +70,124 @@ describe('calculateMoneyJobsPersonal — golden paths', () => {
     expect(rateAt(target * 0.999)).toBe(0.25);
     expect(rateAt(target)).toBe(0); // fully funded → released to working money
     expect(rateAt(target * 2)).toBe(0);
+  });
+
+  /** By hand: income 3,000, essentials 2,000, so 1,000 left and a target of 12,000. */
+  it.each([
+    { saved: 0, first: 350, rest: 650, months: 'more' },
+    { saved: 2999, first: 350, rest: 650, months: 'more' },
+    { saved: 3000, first: 250, rest: 750, months: 'more' },
+    { saved: 11_000, first: 250, rest: 750, months: 'more' },
+    { saved: 11_749, first: 250, rest: 750, months: 1 }, // 251 missing: the 1 grows within the month
+    { saved: 11_750, first: 250, rest: 750, months: 1 }, // exactly 250 missing
+    { saved: 11_999, first: 1, rest: 999, months: 1 },
+    { saved: 11_999.4, first: 1, rest: 999, months: 1 }, // read as 1 missing
+    { saved: 11_999.6, first: 0, rest: 1000, months: 0 }, // read as nothing missing
+    { saved: 12_000, first: 0, rest: 1000, months: 0 },
+    { saved: 12_001, first: 0, rest: 1000, months: 0 },
+  ])(
+    'should suggest $first for the emergency fund and leave $rest when $saved are saved',
+    ({ saved, first, rest, months }) => {
+      for (const locale of LOCALES) {
+        const r = calculateMoneyJobsPersonal(
+          { monthlyIncome: 3000, monthlyEssentials: 2000, currentSavings: saved, locale },
+          snapshot
+        )!;
+        expect(r.emergencyFundContribution).toBeCloseTo(first, 6);
+        expect(r.workingForGoals).toBeCloseTo(rest, 6);
+        expect(r.workingForGoalsIdeal).toBeCloseTo(rest * 0.75, 6);
+        expect(r.emergencyFundTarget).toBe(12_000);
+        const plan = calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget!;
+        if (months === 'more') expect(plan).toBeGreaterThan(1);
+        else expect(plan).toBe(months);
+      }
+    }
+  );
+
+  it('should know a full fund by its cents: six times 1,200.20 is 7,201.20', () => {
+    const r = calculateMoneyJobsPersonal(
+      { monthlyIncome: 2200.2, monthlyEssentials: 1200.2, currentSavings: 7201.2, locale: 'en' },
+      snapshot
+    )!;
+    expect(r.emergencyFundMissing).toBe(0);
+    expect(r.emergencyFundContribution).toBe(0);
+    expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(0);
+  });
+
+  /** The amounts as the page writes them; every case but the first was wrong before 5.1190. */
+  it.each([
+    { income: 2700, essentials: 1700, saved: 10_199, shown: [1000, 10_200, 10_199, 1, 999] },
+    { income: 2700, essentials: 1700.07, saved: 10_199.6, shown: [1000, 10_200, 10_200, 0, 1000] },
+    { income: 2700, essentials: 1700.1, saved: 10_200.2, shown: [1000, 10_201, 10_200, 1, 999] },
+    { income: 1706, essentials: 204, saved: 848, shown: [1502, 1224, 848, 376, 1126] },
+  ])(
+    'should add up as shown when $essentials are needed and $saved are saved',
+    ({ income, essentials, saved, shown }) => {
+      const r = calculateMoneyJobsPersonal(
+        {
+          monthlyIncome: income,
+          monthlyEssentials: essentials,
+          currentSavings: saved,
+          locale: 'en',
+        },
+        snapshot
+      )!;
+      expect(
+        [
+          r.working,
+          r.emergencyFundTarget,
+          r.emergencyFundCurrent,
+          r.emergencyFundContribution,
+          r.workingForGoals,
+        ].map(Math.round)
+      ).toEqual(shown);
+      // The suggestion closes the gap in every one of them, or there is none.
+      expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(
+        shown[3] === 0 ? 0 : 1
+      );
+    }
+  );
+
+  it('should never write a sum or a gap that does not add up, whatever the amounts', () => {
+    const fmt = new Intl.NumberFormat('en', { maximumFractionDigits: 0, useGrouping: false });
+    const shown = (n: number) => Number(fmt.format(n));
+    let seed = 5190;
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 20_000; i += 1) {
+      const unit = i % 2 ? 1 : 100;
+      const income = Math.round((500 + random() * 9500) * unit) / unit;
+      const essentials = Math.round(income * random() * unit) / unit;
+      const saved = Math.round(essentials * 6 * random() * 1.1 * unit) / unit;
+      const r = calculateMoneyJobsPersonal(
+        {
+          monthlyIncome: income,
+          monthlyEssentials: essentials,
+          currentSavings: saved,
+          locale: 'en',
+        },
+        snapshot
+      )!;
+      const at = `${income} / ${essentials} / ${saved}`;
+      expect(shown(r.emergencyFundContribution) + shown(r.workingForGoals), at).toBe(
+        shown(r.working)
+      );
+      expect(shown(r.emergencyFundContribution), at).toBeLessThanOrEqual(
+        Math.max(0, shown(r.emergencyFundTarget) - shown(r.emergencyFundCurrent))
+      );
+    }
+  });
+
+  it('should close a large gap in one month when the income allows it', () => {
+    // 47,000 left; a share of 25% or 35% is far more than the 3,000 or 5,000 that are missing.
+    for (const saved of [3000, 1000]) {
+      const r = calculateMoneyJobsPersonal(
+        { monthlyIncome: 48_000, monthlyEssentials: 1000, currentSavings: saved, locale: 'de' },
+        snapshot
+      )!;
+      expect(r.emergencyFundContribution).toBe(6000 - saved);
+      expect(r.workingForGoals).toBe(47_000 - (6000 - saved));
+      expect(calculateMoneyJobsPersonalPlan(r, snapshot)!.emergencyFundMonthsToTarget).toBe(1);
+    }
   });
 
   it('should enter the dignity state when surplus is zero or negative, without throwing', () => {
@@ -209,5 +328,24 @@ describe('calculateMoneyJobsBusiness — golden paths and branches', () => {
         snapshot
       )
     ).toBeNull();
+  });
+});
+
+describe('splitPersonalMonth at its edges, by hand', () => {
+  const month = (monthlyIncome: number, monthlyEssentials: number, currentSavings = 0) =>
+    splitPersonalMonth({ monthlyIncome, monthlyEssentials, currentSavings, locale: 'en' })!;
+
+  it('should show no split when exactly 5% is left, and one when a little more is left', () => {
+    expect(month(1000, 950).dignityState).toBe(true);
+    expect(month(1000, 949).dignityState).toBe(false);
+  });
+
+  it('should put nothing aside for essentials of 0: the reserve they ask for is full', () => {
+    expect(month(1000, 0)).toMatchObject({
+      emergencyFundTarget: 0,
+      emergencyFundContribution: 0,
+      workingForGoals: 1000,
+      workingForGoalsIdeal: 750,
+    });
   });
 });

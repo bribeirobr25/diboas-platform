@@ -13,6 +13,7 @@ import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
+import { shareImages } from '@/lib/og/shareImages';
 
 export const dynamic = 'auto';
 
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   const ogTitle = seo.ogTitle || title;
   const ogDescription = seo.ogDescription || description;
 
+  const images = await shareImages('b2c', locale as SupportedLocale);
   return {
     title: pageTitle(title),
     description,
@@ -71,14 +73,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       locale: OG_LOCALE[locale as SupportedLocale] ?? 'en_US',
       url: `${baseUrl}/${locale}`,
       siteName: 'diBoaS',
-      images: [
-        {
-          url: `${baseUrl}/api/og/b2c`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
@@ -86,7 +81,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
       creator: '@bribeiro_br',
       title: ogTitle,
       description: ogDescription,
-      images: [`${baseUrl}/api/og/b2c`],
+      images: images.twitter,
     },
     robots: {
       index: true,

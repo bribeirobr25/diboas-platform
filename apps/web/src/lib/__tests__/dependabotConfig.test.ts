@@ -11,6 +11,8 @@
  *   major (5.895: @lhci/cli 0.16). The 0.x list is derived from the package files.
  * - postcss and tailwindcss are bumped by hand (pinned with `next` / by a root override);
  *   `next` is never ignored beyond majors: a failing `next` PR is the signal to bump it by hand.
+ * - Storybook's majors wait, all partners together (5.737); esbuild moves with its root override;
+ *   @playwright/test comes alone, so a browser that breaks a test holds nothing else back (5.1152).
  * - Enough PR slots for that signal to open (5.895: ten majors filled all ten).
  *
  * Fourteenth audit (5.896): the previous guard read the file as TEXT and passed ten edits that
@@ -58,6 +60,21 @@ const PARTNERS: Record<string, string[]> = {
 const HAND_BUMPED = ['postcss', 'tailwindcss', '@formatjs/icu-messageformat-parser'];
 /** Ignored for majors only: they follow something else's major (the Node runtime). */
 const MAJORS_BY_HAND = ['@types/node', 'js-yaml'];
+/** The one partner group whose majors may wait: every pattern of the group, majors only (5.737). */
+const MAJORS_WAIT = 'storybook';
+/** Held on one 0.x minor by a root override: Dependabot may offer patches only. */
+const HELD_BY_OVERRIDE = 'esbuild';
+/** Never inside the general group: its update can fail alone (5.1152). */
+const ALONE = ['@playwright/test'];
+const MAJOR = 'version-update:semver-major';
+/** Every name the file may ignore: a new one is a decision, so it is added here with its reason there. */
+const MAY_BE_IGNORED = [
+  ...HAND_BUMPED,
+  ...MAJORS_BY_HAND,
+  ...['typescript', 'react', 'react-dom', 'next', 'react-intl', 'knip'],
+  HELD_BY_OVERRIDE,
+  ...['storybook', '@storybook/*', 'eslint-plugin-storybook'],
+];
 const MIN_LIMIT = 15;
 
 /** A Dependabot glob (`*` only) as a test. */
@@ -138,6 +155,8 @@ function violations(config: { updates?: Entry[] }, zeroMajor: string[]): string[
       out.push('the general group does not take exactly minor and patch');
     for (const name of zeroMajor)
       if (!matches(g['exclude-patterns'], name)) out.push(`0.x ${name} rides the general group`);
+    for (const name of ALONE)
+      if (!matches(g['exclude-patterns'], name)) out.push(`${name} rides the general group`);
     if (g['exclude-patterns']?.some((p) => p === '*'))
       out.push('the general group excludes everything');
   }
@@ -169,11 +188,18 @@ function violations(config: { updates?: Entry[] }, zeroMajor: string[]): string[
           );
       }
   const ignoresOf = entry.ignore ?? [];
-  for (const members of Object.values(PARTNERS))
+  const majorsOnly = (rule: Ignore) => !rule.versions && rule['update-types']?.join() === MAJOR;
+  for (const [group, members] of Object.entries(PARTNERS)) {
+    /* The whole group may wait for a major; one partner alone, or minors too, may not. */
+    const patterns = groups.find(([n]) => n === group)?.[1].patterns ?? [];
+    const waits =
+      group === MAJORS_WAIT &&
+      patterns.every((p) => ignoresOf.some((r) => r['dependency-name'] === p && majorsOnly(r)));
     for (const member of members)
       for (const rule of ignoresOf)
-        if (glob(rule['dependency-name']).test(member))
+        if (glob(rule['dependency-name']).test(member) && !(waits && majorsOnly(rule)))
           out.push(`partner ${member} has an ignore rule (it would move without its partners)`);
+  }
 
   const ignores = entry.ignore ?? [];
   const ignored = (name: string) => ignores.filter((i) => glob(i['dependency-name']).test(name));
@@ -189,6 +215,14 @@ function violations(config: { updates?: Entry[] }, zeroMajor: string[]): string[
     if (!majorsOnly || rules.some((i) => !i['update-types']))
       out.push(`${name} is not ignored for majors only`);
   }
+  const held = ignored(HELD_BY_OVERRIDE);
+  const heldTypes = [MAJOR, 'version-update:semver-minor'].join();
+  const types = held.flatMap((i) => i['update-types'] ?? ['everything']);
+  if (held.some((i) => i.versions) || types.sort().join() !== heldTypes)
+    out.push(`${HELD_BY_OVERRIDE} is not ignored for exactly majors and minors`);
+  for (const rule of ignores)
+    if (!MAY_BE_IGNORED.includes(rule['dependency-name']))
+      out.push(`${rule['dependency-name']} is ignored without being on the list`);
   for (const rule of ignored('next')) {
     const types = rule['update-types'];
     if (rule.versions || !types || types.join() !== 'version-update:semver-major')
@@ -205,6 +239,13 @@ const read = () =>
 describe('dependabot.yml, parsed', () => {
   it('should configure the npm side exactly as its header says', () => {
     expect(violations(read(), zeroMajorDevDependencies())).toEqual([]);
+  });
+
+  it('should hold esbuild back only while a root override holds it', () => {
+    const root = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8')) as {
+      pnpm: { overrides: Record<string, string> };
+    };
+    expect(root.pnpm.overrides[HELD_BY_OVERRIDE]).toBeDefined();
   });
 
   it('should find the 0.x dev dependencies it has to exclude (the reader is not blind)', () => {
@@ -233,6 +274,12 @@ describe('dependabot.yml, parsed', () => {
   /* Each planted config is a change the fourteenth audit showed the text reader passed, or a
    * realistic mistake; each must produce its own violation. */
   const base = () => read();
+  /* Written out, not read from the file: the day Storybook moves, the file drops these rules. */
+  const storybookWaits = (): Ignore[] =>
+    ['storybook', '@storybook/*', 'eslint-plugin-storybook'].map((name) => ({
+      'dependency-name': name,
+      'update-types': [MAJOR],
+    }));
   const npmOf = (c: { updates?: Entry[] }) =>
     (c.updates ?? []).find((u) => u['package-ecosystem'] === 'npm') as Entry;
   it.each<[string, (c: { updates?: Entry[] }) => void, RegExp]>([
@@ -372,6 +419,69 @@ describe('dependabot.yml, parsed', () => {
         npmOf(c).ignore!.push({ 'dependency-name': '@eslint/*' });
       },
       /partner @eslint\/js has an ignore rule/,
+    ],
+    [
+      'Storybook majors waiting for one partner only',
+      (c) => {
+        npmOf(c).ignore = storybookWaits().filter((i) => i['dependency-name'] !== '@storybook/*');
+      },
+      /partner storybook has an ignore rule/,
+    ],
+    [
+      'Storybook minors ignored too',
+      (c) => {
+        const rules = storybookWaits();
+        delete rules[1]['update-types'];
+        npmOf(c).ignore = rules;
+      },
+      /partner @storybook\/react has an ignore rule/,
+    ],
+    [
+      'the same waiting rule on the whole vitest group',
+      (c) => {
+        for (const name of ['vitest', '@vitest/*'])
+          npmOf(c).ignore!.push({ 'dependency-name': name, 'update-types': [MAJOR] });
+      },
+      /partner vitest has an ignore rule/,
+    ],
+    [
+      'the same waiting rule on the whole eslint group',
+      (c) => {
+        for (const name of ['eslint', '@eslint/*'])
+          npmOf(c).ignore!.push({ 'dependency-name': name, 'update-types': [MAJOR] });
+      },
+      /partner eslint has an ignore rule/,
+    ],
+    [
+      'esbuild ignored altogether',
+      (c) => {
+        const rule = npmOf(c).ignore!.find((i) => i['dependency-name'] === 'esbuild')!;
+        delete rule['update-types'];
+      },
+      /esbuild is not ignored for exactly/,
+    ],
+    [
+      'esbuild offered again beyond its override',
+      (c) => {
+        const e = npmOf(c);
+        e.ignore = e.ignore!.filter((i) => i['dependency-name'] !== 'esbuild');
+      },
+      /esbuild is not ignored for exactly/,
+    ],
+    [
+      'a package silenced without a decision',
+      (c) => {
+        npmOf(c).ignore!.push({ 'dependency-name': 'resend' });
+      },
+      /resend is ignored without being on the list/,
+    ],
+    [
+      '@playwright/test back in the general group',
+      (c) => {
+        const g = npmOf(c).groups!['dev-dependencies'];
+        g['exclude-patterns'] = g['exclude-patterns']!.filter((p) => p !== '@playwright/test');
+      },
+      /@playwright\/test rides the general group/,
     ],
   ])('should report %s (the guard is not blind)', (_label, plant, expected) => {
     const config = base();

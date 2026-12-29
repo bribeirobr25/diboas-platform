@@ -1,5 +1,5 @@
 'use client';
-/** "Find a story": every record, searchable and filterable by reading path, record type, year and theme. */
+/** "Explore all stories": every record, searchable and filterable by reading path, record type, year and theme. */
 import { useEffect, useMemo, useRef } from 'react';
 import { ArrowUpRight, BookOpen, Search, X } from '@/components/UI/LucideIcon';
 import { historical, milestones, proposals, timeline, years } from '@/lib/btc-history/data';
@@ -194,6 +194,7 @@ export function ArchiveDialog(props: ArchiveDialogProps) {
         <label>
           <span>{t('archive.year')}</span>
           <select
+            className="select-base"
             aria-label={t('archive.yearLabel')}
             value={year}
             onChange={(ev) => setYear(ev.target.value)}
@@ -209,6 +210,7 @@ export function ArchiveDialog(props: ArchiveDialogProps) {
         <label>
           <span>{t('archive.theme')}</span>
           <select
+            className="select-base"
             aria-label={t('archive.themeLabel')}
             value={topic}
             onChange={(ev) => setTopic(ev.target.value)}

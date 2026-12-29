@@ -8,40 +8,56 @@ import {
   type SeriesKey,
 } from '@/lib/compound-interest';
 import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
-import { CompoundChart } from '@/components/UI/CompoundChart';
+import { chartLine, CompoundChart } from '@/components/UI/CompoundChart';
 import { LucideIcon, Info } from '@/components/UI/LucideIcon';
 import styles from './CalculatorDefault.module.css';
 import { isHedgedCurrency } from '@/lib/market-data/formulas/hedgePredicate';
 
 interface CalculatorOutputsProps {
   output: CalculatorOutput;
-  reducedMotion?: boolean;
   /**
    * 'tool' + a non-USD locale marks each scenario rate " in USD": the tool engine grows the
    * figure in local currency (the rate plus the currency's usual move against the dollar), so
    * the label must say its rate is a dollar rate. The lesson engine is unhedged: no marker.
    */
   engine?: 'lesson' | 'tool';
+  presentation?: 'standard' | 'contextual';
 }
 
 export function CalculatorOutputs({
   output,
-  reducedMotion,
   engine = 'lesson',
+  presentation = 'standard',
 }: CalculatorOutputsProps) {
   const intl = useTranslation();
   const { series, highlightedScenario, monthlyEquivalent, inputEcho } = output;
 
+  // Talk 1 names the bank line and the three rates as references (docs #393). The tool pages keep
+  // their shared labels, and never load the `learn` catalogue these keys live in.
+  const isLesson = engine === 'lesson';
+  const isContextual = presentation === 'contextual';
+  // Talks and stories emphasize no example; a tool page its default scenario (founder ruling P2-c).
+  const emphasized = isLesson || isContextual ? undefined : highlightedScenario;
+  const contextual = (key: string) => `tools-shared.contextual.compound.${key}`;
+
   const chartAriaLabel = intl.formatMessage({
-    id: 'learn-compound-interest.calculator.chartAriaLabel',
+    id: isContextual
+      ? contextual('chartAriaLabel')
+      : isLesson
+        ? 'learn.redesign.lessonCalculator.chartAriaLabel'
+        : 'learn-compound-interest.calculator.chartAriaLabel',
   });
 
   const oneTime = isOneTime(inputEcho.cadence);
   const summary = intl.formatMessage(
     {
-      id: oneTime
-        ? 'learn-compound-interest.calculator.oneTimeSummaryHeader'
-        : 'learn-compound-interest.calculator.summaryHeader',
+      id: isContextual
+        ? contextual(oneTime ? 'oneTimeSummary' : 'recurringSummary')
+        : oneTime
+          ? 'learn-compound-interest.calculator.oneTimeSummaryHeader'
+          : isLesson
+            ? 'learn.redesign.lessonCalculator.recurringSummary'
+            : 'learn-compound-interest.calculator.summaryHeader',
     },
     {
       years: inputEcho.years,
@@ -57,26 +73,65 @@ export function CalculatorOutputs({
     engine === 'tool' && isHedgedCurrency(LOCALE_CURRENCY[inputEcho.locale])
       ? intl.formatMessage({ id: 'tools-shared.scenarios.usdSuffix' })
       : '';
+  // The lesson calls the three rates examples A, B and C (docs #413); the tools keep their names.
   const scenarioLabels: Readonly<Record<SeriesKey, string>> = {
-    bank: intl.formatMessage({ id: 'learn-compound-interest.calculator.outputBank' }),
+    bank: intl.formatMessage({
+      id: isContextual
+        ? contextual('bank')
+        : isLesson
+          ? 'learn.redesign.lessonCalculator.bank'
+          : 'learn-compound-interest.calculator.outputBank',
+    }),
     conservative:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputConservative' }) +
-      usdSuffix,
+      intl.formatMessage({
+        id: isContextual
+          ? contextual('conservative')
+          : isLesson
+            ? 'learn.redesign.lessonCalculator.outputConservative'
+            : 'learn-compound-interest.calculator.outputConservative',
+      }) + usdSuffix,
     historical:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputHistorical' }) + usdSuffix,
+      intl.formatMessage({
+        id: isContextual
+          ? contextual('historical')
+          : isLesson
+            ? 'learn.redesign.lessonCalculator.outputHistorical'
+            : 'learn-compound-interest.calculator.outputHistorical',
+      }) + usdSuffix,
     optimistic:
-      intl.formatMessage({ id: 'learn-compound-interest.calculator.outputOptimistic' }) + usdSuffix,
+      intl.formatMessage({
+        id: isContextual
+          ? contextual('optimistic')
+          : isLesson
+            ? 'learn.redesign.lessonCalculator.outputOptimistic'
+            : 'learn-compound-interest.calculator.outputOptimistic',
+      }) + usdSuffix,
   };
 
   // Phase I.4 (2026-05-23): scenario rate tooltips. Bank scenario has no
   // tooltip (rate is the user's actual locale-specific bank rate, not a
   // diBoaS scenario envelope). Tooltips render only on the visible legend
   // (chart's internal table consumes scenarioLabels as plain strings).
-  const scenarioTooltips: Partial<Record<SeriesKey, string>> = {
-    conservative: intl.formatMessage({ id: 'tools-shared.scenarios.conservativeTooltip' }),
-    historical: intl.formatMessage({ id: 'tools-shared.scenarios.historicalTooltip' }),
-    optimistic: intl.formatMessage({ id: 'tools-shared.scenarios.optimisticTooltip' }),
-  };
+  // Inside a talk one sentence below says it for all, readable without a mouse.
+  const scenarioTooltips: Partial<Record<SeriesKey, string>> = isContextual
+    ? {}
+    : {
+        conservative: intl.formatMessage({
+          id: isLesson
+            ? 'learn.redesign.lessonCalculator.conservativeTooltip'
+            : 'tools-shared.scenarios.conservativeTooltip',
+        }),
+        historical: intl.formatMessage({
+          id: isLesson
+            ? 'learn.redesign.lessonCalculator.historicalTooltip'
+            : 'tools-shared.scenarios.historicalTooltip',
+        }),
+        optimistic: intl.formatMessage({
+          id: isLesson
+            ? 'learn.redesign.lessonCalculator.optimisticTooltip'
+            : 'tools-shared.scenarios.optimisticTooltip',
+        }),
+      };
 
   return (
     <div className={styles.outputs}>
@@ -86,9 +141,8 @@ export function CalculatorOutputs({
 
       <CompoundChart
         series={series}
-        highlightedScenario={highlightedScenario}
+        highlightedScenario={emphasized}
         locale={inputEcho.locale}
-        reducedMotion={reducedMotion}
         ariaLabel={chartAriaLabel}
         scenarioLabels={scenarioLabels}
         tableLabels={{
@@ -107,9 +161,20 @@ export function CalculatorOutputs({
       <ul className={styles.legend}>
         {series.map((s) => {
           const tip = scenarioTooltips[s.scenario];
+          const line = chartLine(s.scenario, emphasized);
           return (
             <li key={s.scenario} className={styles.legendItem} data-scenario={s.scenario}>
-              <span className={styles.legendSwatch} data-scenario={s.scenario} aria-hidden="true" />
+              <svg className={styles.legendLine} viewBox="0 0 32 8" aria-hidden="true">
+                <line
+                  x1="0"
+                  x2="32"
+                  y1="4"
+                  y2="4"
+                  stroke={line.stroke}
+                  strokeWidth={line.width}
+                  style={{ strokeDasharray: line.dash ?? 'none' }}
+                />
+              </svg>
               <span className={styles.legendLabel}>
                 {scenarioLabels[s.scenario]}
                 {tip && (

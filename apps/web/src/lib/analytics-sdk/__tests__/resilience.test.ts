@@ -1,7 +1,7 @@
 /**
  * Page-level resilience guard — composite fetcher path (iter-3 §3.7).
  *
- * The /market RSC composes the dashboard from six fetchers wrapped in
+ * The /market RSC composes the dashboard from seven fetchers wrapped in
  * `Promise.all([... .catch(() => null), ...])` inside `fetchInitialAnalyticsData`.
  * The page then conditionally renders each section based on `regime && ...`,
  * `signals && signals.signal_groups.length > 0 && ...`, etc.
@@ -170,7 +170,7 @@ describe('analytics-sdk — composite resilience (regime + signals transforms)',
 /**
  * 5.299 — a degraded read must be REPORTED, not merely survived.
  *
- * Before this, the six fetchers were bare `.catch(() => null)`: the page
+ * Before this, the fetchers (six then) were bare `.catch(() => null)`: the page
  * degraded honestly and told nobody. These assertions pin the reporting, and
  * they are written to FAIL if it is removed — deleting the `reportFetchFailure`
  * call from any catch drops that endpoint's `Logger.error`, and the first two

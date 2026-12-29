@@ -14,6 +14,7 @@ import { useLocale } from '@/components/Providers';
 import { POSITION_STORAGE_KEYS } from '@/lib/waitingList/constants';
 import { CookieSettingsButton } from '@/components/CookieConsent/CookieSettingsButton';
 import styles from './DeleteConfirm.module.css';
+import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
 type DeletionState = 'idle' | 'confirming' | 'success' | 'nothing' | 'expired' | 'error';
 
@@ -70,9 +71,10 @@ export default function DeleteConfirmPage() {
         <>
           <h1 className={styles.title}>{t('confirmTitle')}</h1>
           <p className={styles.bodyText}>{t('confirmBody')}</p>
-          <button onClick={handleConfirm} className={styles.confirmButton}>
+          <button onClick={handleConfirm} className={`needs-scripts ${styles.confirmButton}`}>
             {t('confirmButton')}
           </button>
+          <NeedsScripts className={styles.statusText} />
         </>
       ) : null}
 

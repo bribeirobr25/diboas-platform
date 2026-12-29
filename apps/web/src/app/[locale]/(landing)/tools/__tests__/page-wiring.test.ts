@@ -18,6 +18,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { compoundToolSettings } from '@/lib/tools/panels';
 
 // Tests run with cwd = apps/web by default (per vitest config in package.json).
 const PAGES_DIR = resolve(process.cwd(), 'src/app/[locale]/(landing)/tools');
@@ -26,17 +28,25 @@ function pageSource(slug: string): string {
   return readFileSync(resolve(PAGES_DIR, slug, 'page.tsx'), 'utf-8');
 }
 
+/** Two tool pages share their settings with the panels in talks and stories (docs #415). */
+const usesSharedSettings = (slug: 'compound-interest' | 'goal-savings') => {
+  it('takes engine, slider limit and first numbers from the settings the panels use', () => {
+    expect(pageSource(slug)).toContain(`{...compoundToolSettings('${slug}', locale)}`);
+    for (const locale of SUPPORTED_LOCALES) {
+      const settings = compoundToolSettings(slug, locale);
+      expect(settings.engine).toBe('tool');
+      expect(settings.recurringSliderMax).toBeGreaterThan(settings.initialInput.amount);
+      expect(settings.initialInput.locale).toBe(locale);
+    }
+  });
+};
+
 describe('Tool page-wiring smoke tests', () => {
   describe('compound-interest', () => {
     const src = pageSource('compound-interest');
-    it('passes engine="tool"', () => {
-      expect(src).toMatch(/engine="tool"/);
-    });
+    usesSharedSettings('compound-interest');
     it('does NOT pass enablePathDependent', () => {
       expect(src).not.toMatch(/enablePathDependent/);
-    });
-    it('passes recurringSliderMax (C6)', () => {
-      expect(src).toMatch(/recurringSliderMax/);
     });
   });
 
@@ -55,9 +65,7 @@ describe('Tool page-wiring smoke tests', () => {
 
   describe('goal-savings', () => {
     const src = pageSource('goal-savings');
-    it('passes engine="tool"', () => {
-      expect(src).toMatch(/engine="tool"/);
-    });
+    usesSharedSettings('goal-savings');
     it('passes enablePathDependent (the ONE tool that does)', () => {
       expect(src).toMatch(/enablePathDependent/);
     });
@@ -65,9 +73,6 @@ describe('Tool page-wiring smoke tests', () => {
       // C8 close: `enablePathDependent={locale !== 'en'}` — the !== 'en' check
       // is the load-bearing token.
       expect(src).toMatch(/locale\s*!==\s*['"]en['"]/);
-    });
-    it('passes recurringSliderMax (C6)', () => {
-      expect(src).toMatch(/recurringSliderMax/);
     });
   });
 

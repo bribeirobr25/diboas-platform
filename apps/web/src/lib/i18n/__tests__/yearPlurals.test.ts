@@ -33,9 +33,16 @@ const ALLOWED: Record<string, string> = {
     'a fixed maximum (MAX_RETROSPECTIVE_YEARS), never 1',
   'tools-money-jobs:costLine.personal': 'a fixed constant (MONEY_JOBS_COST_LINE_YEARS), never 1',
   'tools-money-jobs:costLine.business': 'a fixed constant (MONEY_JOBS_COST_LINE_YEARS), never 1',
+  'tools-asset-history:resultMoment.contributedMonths':
+    'months since January of a start year; the last year offered (2026) has more than one',
+  'tools-money-jobs:jobs.coverage.value': 'a one-decimal string; "1.0 months" is correct',
+  'tools-money-jobs:jobs.runway.value': 'a one-decimal string; "1.0 months" is correct',
+  'tools-money-jobs:runway.body': 'a one-decimal string; "1.0 months" is correct',
+  'tools-money-jobs:plan.runwayLed': 'a one-decimal string; "1.0 months" is correct',
 };
 
-const BARE_YEARS = /\{years\}\s+(?:years?|anos?|años?|Jahre[n]?)\b/;
+const BARE_YEARS =
+  /\{years\}\s+(?:years?|anos?|años?|Jahre[n]?)\b|\{months\}\s+(?:months?|m[eê]s(?:es)?|Monate?n?)(?!\p{L})/u;
 
 function flatten(node: unknown, prefix = '', out: Record<string, string> = {}) {
   if (node && typeof node === 'object')
@@ -61,7 +68,7 @@ function catalogues(locale: string) {
 }
 
 describe('5.793 · a year count that can be 1 is a plural', () => {
-  it.each(LOCALES)('should put no bare {years} before a year noun (%s)', (locale) => {
+  it.each(LOCALES)('should put no bare {years} or {months} before its noun (%s)', (locale) => {
     const offenders: string[] = [];
     for (const { ns, messages } of catalogues(locale))
       for (const [key, value] of Object.entries(messages))

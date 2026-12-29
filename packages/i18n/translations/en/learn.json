@@ -1,56 +1,55 @@
 {
   "seo": {
-    "title": "Learn how money actually works",
-    "description": "Honest talks about how money works, written for people the system wasn't built for. Learn compound interest, saving, and the basics nobody explained."
+    "title": "Learn about money: conversations, stories and tools",
+    "description": "Explore simple conversations about money, real financial history and educational tools to understand saving, purchasing power and risk."
   },
   "nav": {
-    "label": "Real Talk",
+    "label": "Learn",
     "home": "Home"
   },
   "index": {
-    "h1": "Money, made plain.",
-    "subhead": "Honest talks about how money works. No lecture, no jargon, and nobody telling you what to do.",
-    "footerLine": "More talks are coming. Slowly, and written with care."
+    "h1": "Money, in everyday life",
+    "subhead": "Let's talk about how money works and what it can mean for the things you want to do. Explore at your own pace; no one is here to tell you what to do."
   },
   "arc": {
     "badge": "Talk {n} of 7",
     "readTime": "~{minutes} min read",
-    "cardCta": "Read the talk",
+    "cardCta": "Read the conversation",
     "comingSoon": "Coming soon",
     "compound-interest": {
-      "title": "How Money Really Grows",
-      "line": "Same money. Different job."
+      "title": "How money can grow",
+      "line": "How can interest earn interest? See the difference between money contributed and money generated."
     },
     "money-objective": {
-      "title": "Where does it all go?",
-      "line": "A name is a defense."
+      "title": "What is this money for?",
+      "line": "A name, an amount and a date can make a goal easier to picture."
     },
     "pay-yourself-first": {
-      "title": "Pay yourself first.",
-      "line": "First, not last."
+      "title": "Making space for a goal",
+      "line": "When can money be put aside without forgetting essential bills?"
     },
     "ten-percent": {
-      "title": "The 10%.",
-      "line": "Small to give up, big to matter."
+      "title": "What does 10% mean?",
+      "line": "A tenth is an example, not a rule. Let's work out what a percentage means."
     },
     "seventy-percent": {
-      "title": "Living on 70%.",
-      "line": "The gap is the point."
+      "title": "When income and expenses meet",
+      "line": "See why the gap between income and spending matters, and why 70% is just an example."
     },
     "clearing-debt": {
-      "title": "The other 20%.",
-      "line": "The interest you stop paying."
+      "title": "When interest is a cost",
+      "line": "What does paying interest on a debt mean, and what can change the amount owed?"
     },
     "putting-it-together": {
-      "title": "Putting it together.",
-      "line": "You've got the Basics."
+      "title": "Putting the pieces together",
+      "line": "Six ideas, one everyday picture. Explore what each one does without a single prescribed plan."
     }
   },
   "quiz": {
-    "title": "Quick check",
-    "correct": "That's the one.",
-    "incorrect": "Not quite.",
-    "score": "{count} of {total}",
+    "title": "Let's check together",
+    "correct": "That's it.",
+    "incorrect": "Not quite. Here's why.",
+    "score": "{count} of {total} correct",
     "share": {
       "copied": "Copied",
       "copyFailed": "Couldn't copy"
@@ -62,13 +61,122 @@
     "watchOnYouTube": "Watch on YouTube"
   },
   "talkNav": {
-    "label": "Talk navigation",
-    "allTalks": "All talks"
+    "label": "Conversation navigation"
   },
   "bitcoinHistory": {
     "kicker": "Interactive timeline",
     "title": "Bitcoin: The Human Story",
-    "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides.",
-    "cta": "Explore the timeline"
+    "body": "An independent interactive story of Bitcoin, its history and its effects on society. No price predictions. No taking sides."
+  },
+  "goldHistory": {
+    "kicker": "Interactive timeline",
+    "title": "Gold: the story of a metal people value",
+    "body": "From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations."
+  },
+  "paymentHistory": {
+    "kicker": "Interactive timeline",
+    "title": "How money began to arrive in seconds",
+    "body": "Nine short stories with sources, from money sent by phone to SPEI, UPI, Pix and FedNow. And why money can reach you before the banks have settled up."
+  },
+  "financialCrises": {
+    "kicker": "Interactive timeline",
+    "title": "When money stopped flowing",
+    "body": "From a London lender in 1866 to Credit Suisse in 2023: what happened, what it meant for ordinary people and what was done. With sources, no predictions."
+  },
+  "redesign": {
+    "conversations": {
+      "growth": {
+        "title": "Understand growth and goals",
+        "body": "What money is for, how it might change, and what a goal takes."
+      },
+      "space": {
+        "title": "Make room in everyday life",
+        "body": "Timing, percentages and the difference between income and expenses."
+      },
+      "debt": {
+        "title": "Understand debt and bring it together",
+        "body": "What interest costs and how the ideas fit together."
+      }
+    },
+    "reading": {
+      "contents": "In this conversation",
+      "sources": "Sources and further reading",
+      "sourceNote": "Educational references; rules and protections may vary by country.",
+      "back": "Back to all conversations",
+      "backToLearn": "Back to Learn",
+      "practice": "Try Practice (optional)",
+      "practiceNote": "Practice uses fictitious credits, not real money.",
+      "quizNote": "Your answers are for learning, not an assessment of your finances.",
+      "explore": "Keep exploring",
+      "disclosure": "I run diBoaS. Check the math yourself; this conversation is educational, not financial advice.",
+      "exampleCaption": "Worked example"
+    },
+    "sourceLabels": {
+      "s1": "How compound interest works",
+      "s2": "What past results tell us",
+      "s3": "Risk and time to a goal",
+      "s4": "Planning income and expenses",
+      "s5": "Saving for unexpected expenses",
+      "s6": "A worksheet for a savings goal",
+      "s7": "How credit card interest can be charged",
+      "s8": "What an annual credit rate means",
+      "s9": "Publisher's biography of George S. Clason"
+    },
+    "lessonCalculator": {
+      "bank": "Bank reference (estimate)",
+      "chartAriaLabel": "Illustrative compound growth using a bank reference and three constant-rate scenarios; not a forecast.",
+      "recurringSummary": "In {years, plural, one {# year} other {# years}}, contributions equivalent to {amount} per month could become…",
+      "conservativeTooltip": "Constant illustrative rate; not a promise or a measure of risk.",
+      "historicalTooltip": "Constant illustrative rate; not the historical path of an asset.",
+      "optimisticTooltip": "Constant illustrative rate; not a prediction or upper limit.",
+      "referenceNote": "The calculator uses the currency of the selected language. It does not retrieve the rate or currency of your own account.",
+      "outputConservative": "Example A ({scenarioConservative})",
+      "outputHistorical": "Example B ({scenarioHistorical})",
+      "outputOptimistic": "Example C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Calculator assumptions last updated:",
+      "disclaimer": "This calculator is an educational example using assumed constant annual rates. No real money is moved. Real investments can involve risk, costs and taxes, and past results do not guarantee future results. Use only money you can afford to lose for real investments. diBoaS is not a bank and your funds are not insured."
+    }
+  },
+  "stories": {
+    "monetary-reforms": {
+      "kicker": "Story · 5 min read",
+      "title": "When countries change their money",
+      "body": "Brazil, Argentina and Zimbabwe: three true stories of how money can change, and why it matters for our plans. With sources, without predictions."
+    },
+    "franklin-compound-interest": {
+      "kicker": "Story · 4 min read",
+      "title": "A gift designed to outlive its giver",
+      "body": "In 1790, Benjamin Franklin left two cities money for a two-hundred-year plan to help young tradesmen. What can it teach us about interest and time?"
+    },
+    "growth-is-not-a-straight-line": {
+      "kicker": "Example with invented numbers · 4 min read",
+      "title": "Growth is not a straight line",
+      "body": "If money loses 20% and then gains 20%, does it come back to where it started? Let's work it out together."
+    },
+    "germany-hyperinflation-1923": {
+      "kicker": "Story · 3 min read",
+      "title": "When tomorrow's groceries cost more",
+      "body": "In Germany in 1923, even a wage paid today could buy less by the next day. Let's look at what happened and why money needs to hold its value."
+    },
+    "hyperinflation-history": {
+      "kicker": "Story · 5 min read",
+      "title": "When prices rise too fast",
+      "body": "What happens when prices run away from wages? Three true stories of hyperinflation, how people coped and how each one ended. Without predictions."
+    },
+    "dollar-role-scenarios": {
+      "kicker": "Hypothetical scenarios · 7 min read",
+      "title": "What if the dollar's role in the world changed?",
+      "body": "Understand the dollar's role in trade, reserves and debt, what has actually changed, four possible scenarios and what they could mean for prices and loans."
+    },
+    "stablecoins": {
+      "kicker": "Everyday conversation · 6 min read",
+      "title": "What are stablecoins?",
+      "body": "A token that aims to be worth a dollar is not a dollar in the bank. See what stands behind it, who can exchange it and what can go wrong."
+    },
+    "phone-banking": {
+      "kicker": "Everyday conversation · 6 min read",
+      "title": "When the bank fit in your phone",
+      "body": "Two apps can show the same balance and stand for different promises. See who holds the money, what it costs and what happens if the company fails."
+    }
   }
 }

@@ -33,18 +33,16 @@ export {
   TOOL_DESCRIPTORS,
 } from './constants';
 
-export { toolMetadata } from './metadata';
-
 export { buildToolStructuredData, buildToolsIndexStructuredData } from './structuredData';
 
 export {
-  clampInput,
   exceedsSoftMaxWarning,
   CARD_FEES_PROCESSOR_FEE_PCT_BOUNDS,
   CURRENCY_DEPRECIATION_AMOUNT_BOUNDS,
   CURRENCY_DEPRECIATION_YEARS_BOUNDS,
   EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS,
   IDLE_CASH_BANK_YIELD_PCT_BOUNDS,
+  IDLE_CASH_YEARS_BOUNDS,
   INFLATION_IMPACT_YEARS_BOUNDS,
   MONEY_JOBS_INCOME_BOUNDS,
   MONEY_JOBS_ESSENTIALS_BOUNDS,
@@ -55,3 +53,4 @@ export {
   type NumberInputBounds,
   type SoftMaxWarning,
 } from './clampInput';
+export { parseAmountInput } from './amountInput';

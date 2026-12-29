@@ -1009,7 +1009,7 @@ function runIdleCash() {
 
 function runMoneyJobs() {
   // Tool #11 — Money Jobs (M5). Constants mirror MONEY_JOBS_MODEL
-  // (apps/web/src/lib/money-jobs/calculator.ts — attested Bar 2026-07-10).
+  // (apps/web/src/lib/money-jobs/personalSplit.ts — attested Bar 2026-07-10).
   const MODEL = {
     essentialsShare: { en: 0.62, 'pt-BR': 0.61, es: 0.56, de: 0.47 },
     cushionMonths: 6,
@@ -1040,7 +1040,9 @@ function runMoneyJobs() {
           ? MODEL.cushionStep.normalRate
           : 0;
     const effSurplus = dignity ? 0 : surplus;
-    const contribution = effSurplus * rate;
+    // Never more than is missing (docs #452), both in whole units as the page shows them (5.1190).
+    const missing = Math.max(0, Math.round(cushionTarget) - Math.round(savings));
+    const contribution = Math.min(Math.round(effSurplus * rate), missing);
     const workingMax = effSurplus - contribution;
     // M4 reconcile invariant: floor + contribution + workingMax === income
     // (outside the dignity state). A drift here is a model regression.

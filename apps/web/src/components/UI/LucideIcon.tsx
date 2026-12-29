@@ -47,6 +47,13 @@ import {
   Search,
   BookOpen,
   Link,
+  Download,
+  Calculator,
+  MessageCircle,
+  Tag,
+  ArrowLeftRight,
+  FileText,
+  Landmark,
   type LucideIcon as LucideIconType,
 } from 'lucide-react';
 
@@ -102,6 +109,16 @@ export {
   Search,
   BookOpen,
   Link,
+  // The workbook's download buttons (docs #427)
+  Download,
+  // The areas of the Learn start page (docs #412)
+  Calculator,
+  MessageCircle,
+  // The four jobs of a currency (docs #419)
+  Tag,
+  ArrowLeftRight,
+  FileText,
+  Landmark,
 };
 
 export type { LucideIconType };

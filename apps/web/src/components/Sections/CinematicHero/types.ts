@@ -10,7 +10,7 @@
 import type { Ref } from 'react';
 
 /** Pluggable WebGL scenes, shared across every hero surface. */
-export type SceneKind = 'fluid' | 'dawn-water' | 'wireframe-terrain' | 'particles';
+export type SceneKind = 'fluid' | 'dawn-water' | 'particles';
 
 /** Light/dark treatment — switches overlay + foreground tokens via `data-theme`. */
 export type HeroTheme = 'dark' | 'light' | 'lighter';

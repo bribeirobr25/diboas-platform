@@ -1,16 +1,15 @@
 {
   "seo": {
-    "title": "Aprende cómo funciona el dinero de verdad",
-    "description": "Charlas honestas sobre cómo funciona el dinero, para la gente para la que el sistema no fue diseñado. Interés compuesto, ahorro y lo básico que nadie explicó."
+    "title": "Aprende sobre dinero: charlas, historias y herramientas",
+    "description": "Explora charlas sobre dinero, historias de la economía y herramientas educativas para entender el ahorro, el poder adquisitivo y el riesgo."
   },
   "nav": {
-    "label": "Hablando claro",
+    "label": "Aprender",
     "home": "Inicio"
   },
   "index": {
-    "h1": "El dinero, hablando claro.",
-    "subhead": "Charlas honestas sobre cómo funciona el dinero. Sin clases, sin jerga y sin nadie diciéndote qué hacer.",
-    "footerLine": "Vendrán más charlas. Sin prisa, y escritas con cuidado."
+    "h1": "El dinero, en la vida cotidiana",
+    "subhead": "Hablemos de cómo funciona el dinero y de lo que tiene que ver con tus planes. Explora a tu ritmo, sin que nadie te diga qué hacer."
   },
   "arc": {
     "badge": "Charla {n} de 7",
@@ -18,39 +17,39 @@
     "cardCta": "Leer la charla",
     "comingSoon": "Próximamente",
     "compound-interest": {
-      "title": "Cómo Crece el Dinero de Verdad",
-      "line": "Mismo dinero. Otro trabajo."
+      "title": "Cómo puede crecer el dinero",
+      "line": "¿Cómo generan intereses los intereses? Distingamos el dinero ahorrado del rendimiento."
     },
     "money-objective": {
-      "title": "¿A dónde se va todo?",
-      "line": "Un nombre es una defensa."
+      "title": "¿Para qué es este dinero?",
+      "line": "Un nombre, una cantidad y una fecha ayudan a visualizar un objetivo."
     },
     "pay-yourself-first": {
-      "title": "Págate a ti primero.",
-      "line": "Primero, no lo último."
+      "title": "Hacer espacio para un objetivo",
+      "line": "¿Cuándo se puede apartar dinero sin olvidar las obligaciones esenciales?"
     },
     "ten-percent": {
-      "title": "El 10%",
-      "line": "Poco que ceder, mucho que ganar."
+      "title": "¿Qué significa el 10%?",
+      "line": "Una décima parte es un ejemplo, no una regla. Entendamos el porcentaje."
     },
     "seventy-percent": {
-      "title": "Vivir con el 70%",
-      "line": "El hueco es lo que cuenta."
+      "title": "Cuando los ingresos y los gastos se encuentran",
+      "line": "La diferencia entre ingresos y gastos importa; el 70% es solo un ejemplo."
     },
     "clearing-debt": {
-      "title": "El otro 20%",
-      "line": "Los intereses que dejas de pagar."
+      "title": "Cuando los intereses son un coste",
+      "line": "¿Qué significa pagar intereses de una deuda y qué puede cambiar lo que debemos?"
     },
     "putting-it-together": {
-      "title": "Juntándolo todo",
-      "line": "Ya tienes Lo básico."
+      "title": "Unimos las piezas",
+      "line": "Seis ideas, una situación cotidiana. Exploremos cada una sin una receta única."
     }
   },
   "quiz": {
-    "title": "Un repaso rápido",
-    "correct": "Esa es.",
-    "incorrect": "Esa no es.",
-    "score": "{count} de {total}",
+    "title": "Repasemos juntos",
+    "correct": "Eso es.",
+    "incorrect": "No exactamente. Veamos por qué.",
+    "score": "{count} de {total} respuestas correctas",
     "share": {
       "copied": "Copiado",
       "copyFailed": "No se pudo copiar"
@@ -62,13 +61,122 @@
     "watchOnYouTube": "Ver en YouTube"
   },
   "talkNav": {
-    "label": "Navegación de las charlas",
-    "allTalks": "Todas las charlas"
+    "label": "Navegación entre charlas"
   },
   "bitcoinHistory": {
     "kicker": "Línea temporal interactiva",
     "title": "Bitcoin: la historia humana",
-    "body": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido.",
-    "cta": "Explorar la línea temporal"
+    "body": "Una historia interactiva e independiente de Bitcoin y de sus efectos en la sociedad. Sin predicciones de precio. Sin tomar partido."
+  },
+  "goldHistory": {
+    "kicker": "Línea temporal interactiva",
+    "title": "Oro: la historia de un metal que valoramos",
+    "body": "De una joya al dinero, las reservas y los mercados: 22 historias breves sobre el oro, con fuentes. Sin previsiones de precios ni recomendaciones de inversión."
+  },
+  "paymentHistory": {
+    "kicker": "Línea temporal interactiva",
+    "title": "Cómo el dinero empezó a llegar en segundos",
+    "body": "Nueve historias breves con fuentes: del dinero por móvil a SPEI, UPI, Pix y FedNow. Y por qué el dinero puede llegar antes de que los bancos salden cuentas."
+  },
+  "financialCrises": {
+    "kicker": "Línea temporal interactiva",
+    "title": "Cuando el dinero dejó de circular",
+    "body": "De una casa financiera de Londres en 1866 a Credit Suisse en 2023: qué pasó, qué significó para la gente y qué se hizo. Con fuentes, sin previsiones."
+  },
+  "redesign": {
+    "conversations": {
+      "growth": {
+        "title": "Entender el crecimiento y los objetivos",
+        "body": "Para qué sirve el dinero, cómo puede cambiar y qué implica un objetivo."
+      },
+      "space": {
+        "title": "Hacer espacio en el día a día",
+        "body": "El momento, los porcentajes y la diferencia entre ingresos y gastos."
+      },
+      "debt": {
+        "title": "Entender las deudas y unir las piezas",
+        "body": "El coste de los intereses y cómo se relacionan las ideas."
+      }
+    },
+    "reading": {
+      "contents": "En esta charla",
+      "sources": "Fuentes y otras lecturas",
+      "sourceNote": "Referencias educativas; las normas y protecciones pueden variar entre países.",
+      "back": "Volver a todas las charlas",
+      "backToLearn": "Volver a la sección de aprendizaje",
+      "practice": "Probar el Modo Práctica (opcional)",
+      "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
+      "quizNote": "Las respuestas sirven para aprender, no para evaluar tus finanzas.",
+      "explore": "Sigue explorando",
+      "disclosure": "Soy responsable de diBoaS. Comprueba las cuentas por tu cuenta; esta conversación es educativa, no una recomendación financiera.",
+      "exampleCaption": "Ejemplo con cifras ficticias"
+    },
+    "sourceLabels": {
+      "s1": "Cómo funciona el interés compuesto",
+      "s2": "Qué nos dicen los resultados pasados",
+      "s3": "Riesgo y plazo hasta un objetivo",
+      "s4": "Planificar ingresos y gastos",
+      "s5": "Ahorrar para gastos imprevistos",
+      "s6": "Una hoja de trabajo para un objetivo de ahorro",
+      "s7": "Cómo se pueden cobrar los intereses de una tarjeta",
+      "s8": "Qué significa el tipo anual de un crédito",
+      "s9": "Biografía de George S. Clason publicada por su editorial"
+    },
+    "lessonCalculator": {
+      "bank": "Referencia bancaria (estimación)",
+      "chartAriaLabel": "Gráfico de crecimiento compuesto ilustrativo que compara una referencia bancaria con tres escenarios de tipos constantes; no es una previsión.",
+      "recurringSummary": "En {years, plural, one {# año} other {# años}}, aportaciones equivalentes a {amount} al mes podrían convertirse en…",
+      "conservativeTooltip": "Tipo ilustrativo constante; no es una promesa ni una medida del riesgo.",
+      "historicalTooltip": "Tipo ilustrativo constante; no reproduce el historial de un activo.",
+      "optimisticTooltip": "Tipo ilustrativo constante; no es una previsión ni un límite superior.",
+      "referenceNote": "La moneda de la calculadora depende del idioma seleccionado. No consulta el tipo ni la moneda de tu propia cuenta.",
+      "outputConservative": "Ejemplo A ({scenarioConservative})",
+      "outputHistorical": "Ejemplo B ({scenarioHistorical})",
+      "outputOptimistic": "Ejemplo C ({scenarioOptimistic})",
+      "lastUpdatedLabel": "Última actualización de los supuestos de la calculadora:",
+      "disclaimer": "Esta calculadora es un ejemplo educativo con tipos anuales constantes hipotéticos. No se mueve dinero real. Las inversiones reales pueden implicar riesgos, gastos e impuestos, y los resultados pasados no garantizan resultados futuros. En inversiones reales, usa solo dinero que puedas permitirte perder. diBoaS no es un banco y tus fondos no están asegurados."
+    }
+  },
+  "stories": {
+    "monetary-reforms": {
+      "kicker": "Historia · 5 min de lectura",
+      "title": "Cuando los países cambian su dinero",
+      "body": "Brasil, Argentina y Zimbabue: tres historias reales de cómo puede cambiar el dinero y qué tiene que ver con nuestros planes. Con fuentes, sin predicciones."
+    },
+    "franklin-compound-interest": {
+      "kicker": "Historia · 4 min de lectura",
+      "title": "Una ayuda que pasó de generación en generación",
+      "body": "En 1790, Benjamin Franklin dejó dinero a dos ciudades, con un plan de doscientos años para ayudar a jóvenes artesanos. ¿Qué nos dice sobre los intereses y el tiempo?"
+    },
+    "growth-is-not-a-straight-line": {
+      "kicker": "Ejemplo con cifras inventadas · 4 min de lectura",
+      "title": "El dinero no siempre crece en línea recta",
+      "body": "Si el dinero pierde un 20% de su valor y después gana un 20%, ¿vuelve al punto de partida? Hagamos la cuenta juntos."
+    },
+    "germany-hyperinflation-1923": {
+      "kicker": "Historia · 3 min de lectura",
+      "title": "Cuando la compra de mañana cuesta más",
+      "body": "En la Alemania de 1923, hasta el sueldo cobrado hoy podía comprar menos al día siguiente. Veamos qué ocurrió y por qué importa que el dinero conserve su valor."
+    },
+    "hyperinflation-history": {
+      "kicker": "Historia · 5 min de lectura",
+      "title": "Cuando los precios suben demasiado rápido",
+      "body": "¿Qué pasa cuando los precios se disparan y el sueldo se queda atrás? Tres historias reales: cómo se las arregló la gente y cómo acabaron. Sin previsiones."
+    },
+    "dollar-role-scenarios": {
+      "kicker": "Escenarios hipotéticos · 7 min de lectura",
+      "title": "¿Y si cambiara el papel del dólar en el mundo?",
+      "body": "Entiende el papel del dólar en el comercio, las reservas y las deudas, qué ha cambiado, cuatro escenarios posibles y qué pueden significar para precios y préstamos."
+    },
+    "stablecoins": {
+      "kicker": "Conversación cotidiana · 6 min de lectura",
+      "title": "¿Qué son las stablecoins?",
+      "body": "Un token que busca valer un dólar no es un dólar en el banco. Mira qué hay detrás, quién puede cambiarlo por dinero y qué puede salir mal."
+    },
+    "phone-banking": {
+      "kicker": "Conversación cotidiana · 6 min de lectura",
+      "title": "Cuando el banco empezó a caber en el móvil",
+      "body": "Dos aplicaciones pueden mostrar el mismo saldo y tener promesas distintas. Mira quién guarda el dinero, cuánto cuesta y qué pasa si la empresa quiebra."
+    }
   }
 }

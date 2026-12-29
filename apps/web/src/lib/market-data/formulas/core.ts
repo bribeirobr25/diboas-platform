@@ -35,6 +35,9 @@ export function annualToMonthlyRate(annualRate: number): number {
 // Inflation selection
 // ---------------------------------------------------------------------------
 
+/** Up to this horizon the recent rate counts, beyond it the 5-year average. */
+export const RECENT_INFLATION_MAX_MONTHS = 24;
+
 /**
  * Canonical inflation selector.
  *   horizon ≤ 24 months → current inflation
@@ -46,7 +49,7 @@ export function selectInflationRate(
   inflationRates: InflationRates
 ): number {
   const source = inflationRates.rates[locale];
-  return horizonMonths <= 24 ? source.current : source.average5y;
+  return horizonMonths <= RECENT_INFLATION_MAX_MONTHS ? source.current : source.average5y;
 }
 
 // ---------------------------------------------------------------------------

@@ -8,8 +8,8 @@
  * itself or `MinimalFooter`, whose legal links must include `ROUTES.LEGAL.COOKIES`. The cookie
  * policy page must reach the button, and the policy content, the email-preferences and
  * delete-confirm pages and the landing error page import and render it by name. The footer must
- * not. Exempt by rule only: a redirect-only page, whose default export renders nothing and calls
- * `redirect` or `permanentRedirect` (today `/share`). A page wrongly exempted fails.
+ * not. Exempt by rule only: a redirect-only page, whose default export renders nothing but a link onward and
+ * calls `redirect` or `permanentRedirect` (today `/share`). A page wrongly exempted fails.
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -71,14 +71,16 @@ function reachable(start: string): Set<string> {
 const leadsToControl = (page: string): boolean =>
   reachable(page).has(CONTROL) || reachable(page).has(FOOTER);
 
-/** A page whose default export renders nothing and only redirects. */
+/** `/share`: the redirect waits inside a `Suspense`, so the answer is 200 with its card (NO-SCRIPT-1). */
+const ONWARD_ONLY = new Set(['Suspense', 'LocaleLink', 'ToHome']);
+
+/** A page that only redirects: its default export renders nothing but the redirect and, for a moment, a link onward. */
 function isRedirectOnly(file: string): boolean {
   const text = stripComments(readFileSync(file, 'utf8'), file);
   const body = text.slice(text.indexOf('export default'));
   return (
     /\b(?:permanentRedirect|redirect)\(/.test(body) &&
-    !/<[A-Za-z]/.test(body) &&
-    !/return\s*\(/.test(body)
+    [...body.matchAll(/<([A-Za-z]+)/g)].every(([, tag]) => ONWARD_ONLY.has(tag))
   );
 }
 

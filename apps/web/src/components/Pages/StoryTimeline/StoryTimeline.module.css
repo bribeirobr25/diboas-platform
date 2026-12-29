@@ -1,0 +1,999 @@
+/* A story timeline (/learn/gold-history). Tokens only. The page is paper; one dark stage carries the current story and the chronology. */
+
+/* One palette per timeline, named by its catalogue: on the page and on its dialogs, which stand at the end of `body`.
+   timelineContrast.test.ts holds every pair of every palette. */
+.gold-history {
+  --timeline-panel: var(--gold-history-forest);
+  --timeline-ground: var(--gold-history-ground);
+  --timeline-line: var(--gold-history-line);
+  --timeline-accent: var(--gold-history-accent);
+  --timeline-mark: var(--accent-gold);
+}
+
+.financial-crises {
+  --timeline-panel: var(--financial-crises-panel);
+  --timeline-ground: var(--financial-crises-ground);
+  --timeline-line: var(--financial-crises-line);
+  --timeline-accent: var(--financial-crises-accent);
+  --timeline-mark: var(--financial-crises-mark);
+}
+
+.payment-history {
+  --timeline-panel: var(--payment-history-panel);
+  --timeline-ground: var(--payment-history-ground);
+  --timeline-line: var(--payment-history-line);
+  --timeline-accent: var(--payment-history-accent);
+  --timeline-mark: var(--payment-history-mark);
+}
+
+.root {
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
+  font-family: var(--font-family-primary);
+}
+
+.root button,
+.dialog button,
+.dialog input,
+.dialog select {
+  font: inherit;
+  color: inherit;
+}
+
+.root button:not(:disabled),
+.dialog button {
+  cursor: pointer;
+}
+
+.root button:focus-visible {
+  outline: 3px solid var(--accent-action-text);
+  outline-offset: 2px;
+}
+
+.dialog :is(button, a, input, select, h2):focus-visible {
+  outline: 3px solid var(--accent-action-text);
+  outline-offset: 2px;
+}
+
+/* The head of the page, on paper */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--consent-settings-min-target);
+  color: var(--accent-action-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.intro {
+  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--spacing-md)) var(--spacing-lg) var(--spacing-md);
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin: var(--spacing-xs) 0 0;
+  max-width: 90ch;
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* The dark part. `clip`, not `hidden`: a focus or a script can still scroll a hidden overflow, and the picture then
+   stays pushed aside. `hidden` is for browsers that do not know the word. */
+.cinema {
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--timeline-ground);
+  color: var(--text-on-ink);
+  scroll-margin-top: var(--nav-height);
+}
+
+.cinema button:focus-visible {
+  outline-color: var(--timeline-accent);
+}
+
+/* Periods and archive */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-lg);
+  max-width: var(--container-max-width-wide);
+  margin: 0 auto;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--timeline-line);
+}
+
+.periodBar {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--timeline-line);
+  border-radius: var(--radius-pill);
+}
+
+/* An edge that hides names fades (usePeriodBar.ts). Any opaque colour does for a mask. */
+.periodBar[data-fade='end'] {
+  mask-image: linear-gradient(
+    to left,
+    transparent,
+    var(--timeline-ground) var(--spacing-custom-56)
+  );
+}
+
+.periodBar[data-fade='start'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--timeline-ground) var(--spacing-custom-56)
+  );
+}
+
+.periodBar[data-fade='both'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--timeline-ground) var(--spacing-custom-56) calc(100% - var(--spacing-custom-56)),
+    transparent
+  );
+}
+
+.periodBar button {
+  flex: 0 0 auto;
+  min-height: var(--consent-settings-min-target);
+  padding: 0 var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--font-size-sm);
+}
+
+.root .periodBar button:focus-visible {
+  outline-offset: calc(-1 * var(--spacing-xs));
+}
+
+.periodBar button[aria-current='true'] {
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
+  font-weight: var(--font-weight-semibold);
+}
+
+.root .periodBar button[aria-current='true']:focus-visible {
+  outline-color: var(--accent-action-text);
+}
+
+.exploreBar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--consent-settings-min-target);
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* The current story */
+.current {
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-md));
+}
+
+.heading {
+  max-width: var(--container-max-width-standard);
+  margin: var(--spacing-md) auto 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.heading p {
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+.heading .date {
+  color: var(--timeline-accent);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.heading .where {
+  font-size: var(--font-size-sm);
+}
+
+.heading h2 {
+  margin: var(--spacing-xs) 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+.heading .headingLead {
+  max-width: 80ch;
+  margin: 0 auto;
+  font-size: var(--font-size-md);
+  text-wrap: balance;
+}
+
+/* All pictures lie in one grid cell, so the stage is as high as the current one with its label, also when the letters
+   are doubled. It reaches both edges of the screen, where the neighbours stand; on a narrow phone often only the empty
+   edge of their picture shows, so the arrows, the counter and the ruler say that there is more. */
+.stage {
+  position: relative;
+  display: grid;
+  justify-content: center;
+  margin: 0 calc(-1 * var(--spacing-lg));
+  padding: var(--spacing-sm) 0;
+  overflow: hidden;
+  overflow: clip;
+  perspective: var(--timeline-perspective);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage[data-zoomed] {
+  touch-action: auto;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.bigYear {
+  position: absolute;
+  inset: 0 0 auto;
+  font-family: var(--font-family-heading);
+  font-size: var(--timeline-font-size-year);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.floor {
+  position: absolute;
+  inset: 62% 0 0;
+  background: radial-gradient(ellipse at center, var(--timeline-panel), transparent 64%);
+  transform: rotateX(55deg);
+}
+
+/* One place aside is the picture's own width and a gap: smaller, turned and further away, a neighbour then keeps clear
+   of the current picture at every width (measured for all 22 stories in gold-history.spec.ts). */
+.root .object {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: var(--timeline-picture-width);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  scroll-margin: calc(var(--nav-height) + var(--spacing-sm)) 0 var(--spacing-sm);
+  transform: translateX(calc(var(--offset) * (100% + var(--spacing-lg))))
+    translateZ(calc(var(--distance) * var(--timeline-depth))) rotateY(calc(var(--offset) * -12deg))
+    scale(calc(1 - (min(var(--distance), 3) * 0.13)));
+}
+
+.root .outer {
+  display: none;
+}
+
+/* A drawing's ground is the stage's own colour: only what is lighter shows, so the large year is not cut out. */
+.drawing {
+  mix-blend-mode: lighten;
+}
+
+.objectArt {
+  display: block;
+  width: 100%;
+  height: var(--timeline-picture-height);
+}
+
+.objectArt img {
+  pointer-events: none;
+}
+
+.readLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--consent-settings-min-target);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stageCaption {
+  max-width: 68ch;
+  margin: var(--spacing-sm) auto 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.pictureMissing {
+  padding: var(--spacing-lg);
+  color: var(--text-on-ink);
+  text-align: center;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-md) auto;
+}
+
+.pager button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--consent-settings-min-target);
+  height: var(--consent-settings-min-target);
+  border: 1px solid var(--timeline-line);
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.pager button:disabled {
+  opacity: 0.45;
+}
+
+.pager div {
+  flex: 0 1 var(--timeline-pager-width);
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+.pager small {
+  color: var(--timeline-accent);
+  font-size: var(--font-size-sm);
+}
+
+.pager p {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+/* Chronology */
+.ruler {
+  position: relative;
+  display: flex;
+  max-width: var(--container-max-width-wide);
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: var(--spacing-xs-plus);
+  border-top: 1px solid var(--timeline-line);
+}
+
+.ruler button {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--consent-settings-min-target);
+  min-width: var(--consent-settings-min-target);
+  padding: var(--spacing-sm) var(--spacing-sm-plus);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.ruler button::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--spacing-sm) + var(--spacing-sm));
+  left: 0;
+  right: 0;
+  height: var(--spacing-2xs);
+  background: var(--timeline-line);
+}
+
+.ruler button:first-child::before {
+  left: 50%;
+}
+
+.ruler button:last-child::before {
+  right: 50%;
+}
+
+.ruler i {
+  position: relative;
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+  border: var(--spacing-xs) solid var(--timeline-ground);
+  border-radius: var(--radius-full);
+  background: var(--text-on-ink);
+}
+
+.ruler small {
+  font-size: var(--font-size-sm);
+}
+
+.ruler button[aria-selected='true'] {
+  background: var(--timeline-panel);
+  font-weight: var(--font-weight-bold);
+}
+
+.ruler button[aria-selected='true'] i {
+  border: var(--spacing-2xs) solid var(--text-on-ink);
+  background: var(--timeline-mark);
+}
+
+.footNote {
+  max-width: calc(var(--container-max-width-wide) + 2 * var(--spacing-lg));
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* A story's picture, and small print */
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--timeline-ground);
+}
+
+/* A drawing repeats what the stage has just shown: small, so that the text begins on the first screen. */
+.frameDrawing {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: var(--timeline-drawing-height);
+}
+
+.note {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Dialogs */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-consent-settings);
+  display: grid;
+  /* a bounded row and column: with the default ones the dialog grows to its content, its body never scrolls, and a
+     long word in large letters pushes the close button off the screen */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--timeline-ground);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--surface-paper);
+  color: var(--text-on-paper);
+  font-family: var(--font-family-primary);
+  overflow-wrap: break-word;
+}
+
+.dialogBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) var(--spacing-lg);
+  border-bottom: 1px solid var(--editorial-line);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--consent-settings-min-target);
+  height: var(--consent-settings-min-target);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+}
+
+.dialogBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A calculator opens inside: after a turned phone the browser may hold on to a line below it, and move the button. */
+  overflow-anchor: none;
+  padding: var(--spacing-lg);
+}
+
+.main > p,
+.terms p,
+.empty p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-loose);
+}
+
+.main > .meta {
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+}
+
+.storyTitle {
+  margin: var(--spacing-xs) 0 var(--spacing-md-minus);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.main > .storyLead {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.main > .sideNote {
+  margin-top: var(--spacing-3xl);
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.story h3 {
+  margin: var(--spacing-3xl) 0 var(--spacing-sm);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-snug);
+}
+
+.story figcaption {
+  color: var(--text-on-paper-muted);
+}
+
+.terms {
+  margin-top: var(--spacing-lg);
+  padding-left: var(--spacing-md);
+  border-left: var(--spacing-xs) solid var(--timeline-mark);
+}
+
+.terms .termsTitle {
+  font-weight: var(--font-weight-semibold);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links :is(a, button),
+.figure a {
+  color: var(--accent-action-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.links :is(a, button) {
+  display: inline-block;
+  padding: var(--spacing-sm) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.links svg,
+.figure figcaption svg {
+  display: inline;
+  margin-left: var(--spacing-xs);
+}
+
+.quietButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--consent-settings-min-target);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--editorial-muted);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  font-size: var(--font-size-sm);
+}
+
+.main > .quietButton {
+  margin-top: var(--spacing-md);
+}
+
+.main > .copyError {
+  margin-top: var(--spacing-sm);
+}
+
+.storyNav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-3xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--editorial-line);
+}
+
+.storyNav button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  border: 1px solid var(--editorial-muted);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.storyNav small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--text-on-paper-muted);
+}
+
+.storyNav span {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Archive */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+}
+
+.filters label {
+  display: grid;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}
+
+.filters input {
+  width: 100%;
+  min-height: var(--consent-settings-min-target);
+  padding: var(--spacing-sm) var(--spacing-md-minus);
+  border: 1px solid var(--editorial-muted);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  font-size: var(--font-size-md);
+}
+
+.filters input::placeholder {
+  color: var(--editorial-muted);
+  opacity: 1;
+}
+
+/* The site's own menu (`select-base`): Safari draws a native one 25 px high whatever its `min-height`. */
+.filters select,
+.filters select:hover {
+  border-color: var(--editorial-muted);
+}
+
+.resultLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note + .rows {
+  margin-top: var(--spacing-sm);
+}
+
+.row {
+  display: flex;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-sm);
+  border: 0;
+  border-top: 1px solid var(--editorial-line);
+  background: transparent;
+  text-align: left;
+}
+
+.row:hover,
+.row[aria-current='true'] {
+  background: var(--surface-paper-deep);
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--spacing-8xl);
+  height: var(--spacing-7xl);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--timeline-ground);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.rowMeta {
+  color: var(--text-on-paper-muted);
+  font-size: var(--font-size-sm);
+}
+
+.row:is(:hover, [aria-current='true']) .rowMeta {
+  color: var(--text-on-paper);
+}
+
+.rowTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.rowLead {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.empty {
+  padding: var(--spacing-3xl) 0;
+}
+
+.empty h3 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: var(--font-size-xl);
+}
+
+@media (min-width: 640px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filterSearch {
+    grid-column: 1 / -1;
+  }
+
+  .storyNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .storyNavNext {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 800px) {
+  .backdrop {
+    padding: var(--spacing-3xl);
+  }
+
+  .dialog {
+    max-width: var(--container-max-width-narrow);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .dialogBody {
+    padding: var(--spacing-3xl) var(--spacing-6xl) var(--spacing-5xl);
+  }
+
+  .storyTitle {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (min-width: 600px) {
+  .root .object {
+    width: var(--timeline-picture-width-tablet);
+  }
+
+  .objectArt {
+    height: var(--timeline-picture-height-tablet);
+  }
+}
+
+/* The picture stands beside the text, and stays in sight where the window is high enough for all of it. */
+@media (min-width: 1000px) {
+  .intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 72ch);
+    align-items: end;
+    justify-content: space-between;
+    column-gap: var(--spacing-5xl);
+  }
+
+  .intro .back {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .heading h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .root .object {
+    width: var(--timeline-picture-width-desktop);
+  }
+
+  .objectArt {
+    height: var(--timeline-picture-height-desktop);
+  }
+
+  .root .outer {
+    display: flex;
+  }
+
+  .dialogWide {
+    max-width: var(--container-max-width-standard);
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--spacing-5xl);
+  }
+
+  .story .main {
+    grid-column: 2;
+  }
+
+  .story .figure {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heading h2 {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* In em, so that larger letters, which make the caption longer, ask for a higher window. */
+@media (min-width: 1000px) and (min-height: 44em) {
+  .story .figure {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row,
+  .periodBar button {
+    transition: background-color var(--transition-fast);
+  }
+
+  .root .object {
+    transition:
+      transform var(--transition-slow),
+      opacity var(--transition-slow);
+  }
+
+  .root .dragging .object {
+    transition: none;
+  }
+}
+
+/* The reader's own colours: the picture on its own ground, without the year behind it. */
+@media (forced-colors: active) {
+  .bigYear,
+  .floor {
+    display: none;
+  }
+
+  .drawing {
+    mix-blend-mode: normal;
+  }
+
+  .periodBar button[aria-current='true'],
+  .ruler button[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Paper has no dark ground, no neighbours and nothing to press. */
+@media print {
+  .cinema,
+  .cinema :is(.date, .readLabel) {
+    background: transparent;
+    color: var(--text-on-paper);
+  }
+
+  .bigYear,
+  .floor,
+  .toolbar,
+  .pager button,
+  .ruler,
+  .root .object:not(:global(.is-current)) {
+    display: none;
+  }
+
+  .drawing {
+    mix-blend-mode: normal;
+  }
+
+  /* An open story follows the page, in full length. */
+  .backdrop {
+    position: static;
+    display: block;
+    background: transparent;
+  }
+}

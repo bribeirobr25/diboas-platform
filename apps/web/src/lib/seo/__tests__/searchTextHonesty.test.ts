@@ -10,6 +10,8 @@
  * (e), the es/de Safe Harbor text, is held by the GENIUS wall itself (its two exceptions are gone).
  * Sixth audit (2026-11-05): plurals/inflections of "no minimum" in EVERY catalogue, a wider list
  * of overstating verbs, and the strategies share titles too.
+ * Plan P34 (2026-12-29, `5.1136`): `/strategies` is removed, so (c) and the strategies table heading
+ * left with it; `llms.txt` may not name a retired strategy or the removed page.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -89,40 +91,18 @@ describe('5.775 — search and share texts say only what the site backs up', () 
     }
   });
 
-  it.each(LOCALES)(
-    'should keep "investment" out of the %s strategies search and share titles',
-    (l) => {
-      const { title, ogTitle } = catalogue(l, 'strategies').seo;
-      expect(title).not.toMatch(INVESTMENT);
-      if (ogTitle) expect(ogTitle).not.toMatch(INVESTMENT);
-    }
-  );
-
-  it('should keep "investment" out of the strategies title fallbacks in code', () => {
-    const page = source('apps/web/src/app/[locale]/(landing)/strategies/page.tsx');
-    expect(page.match(/seo\.title \|\| '([^']*)'/)?.[1]).not.toMatch(INVESTMENT);
-    const ogFallbacks = [...page.matchAll(/seo\.ogTitle \|\| '([^']*)'/g)].map((m) => m[1]);
-    expect(ogFallbacks.length).toBeGreaterThan(0);
-    for (const t of ogFallbacks) expect(t).not.toMatch(INVESTMENT);
-    const seo = source('apps/web/src/lib/seo/constants.ts');
-    expect(seo.match(/strategies: \{\s*title: '([^']*)'/)?.[1]).not.toMatch(INVESTMENT);
-    const og = source('apps/web/src/lib/og/templates.tsx');
-    expect(og.match(/strategies: \{\s*title: '([^']*)'/)?.[1]).not.toMatch(INVESTMENT);
-  });
-
   // 5.792 (founder approval 2026-11-05, audit/WORDING_PACKAGE_5792_PUBLIC_CLAIMS_2026-11-05.md):
   // the protocols page and the strategies table heading said "your money may touch" / "where your
   // money goes"; the whole protocols catalogue and that heading are now held to the same verbs.
-  it.each(LOCALES)(
-    'should keep every %s protocols text and the strategies table heading free of money-connecting verbs',
-    (l) => {
-      for (const text of strings(catalogue(l, 'protocols')))
-        expect(text, text.slice(0, 80)).not.toMatch(OVERSTATES);
-      expect(catalogue(l, 'strategies').protocols.header).not.toMatch(OVERSTATES);
-    }
-  );
+  it.each(LOCALES)('should keep every %s protocols text free of money-connecting verbs', (l) => {
+    for (const text of strings(catalogue(l, 'protocols')))
+      expect(text, text.slice(0, 80)).not.toMatch(OVERSTATES);
+  });
 
   // llms.txt is read by AI crawlers: it says only what is live (5.792).
+  /** The ten retired diBoaS strategy names (P34, 5.1136), hyphenated forms included. */
+  const RETIRED_STRATEGY_NAME =
+    /Safe[ -]Harbor|Stable[ -]Growth|Goal[ -]Keeper|Steady[ -]Progress|Patient[ -]Builder|Balanced[ -]Builder|Steady[ -]Compounder|Wealth[ -]Accelerator|Full[ -]Harvest|Full[ -]Throttle/;
   const LLMS_OVERCLAIMS =
     /free and instant|investment strateg|AI-powered|buy and hold|send, save, invest|send and receive money/i;
 
@@ -130,6 +110,9 @@ describe('5.775 — search and share texts say only what the site backs up', () 
     const llms = source('apps/web/public/llms.txt');
     expect(llms).toContain('No real-money features are live.');
     expect(llms).not.toMatch(LLMS_OVERCLAIMS);
+    // P34 (5.1136): the retired strategies and their removed page are not offered to crawlers.
+    expect(llms).not.toMatch(RETIRED_STRATEGY_NAME);
+    expect(llms).not.toMatch(/\/strategies\b/);
   });
 
   it('should flag each llms.txt overclaim (positive control)', () => {

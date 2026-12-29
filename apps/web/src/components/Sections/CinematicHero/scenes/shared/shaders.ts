@@ -90,36 +90,6 @@ export const DAWN_FRAGMENT = /* glsl */ `
   }
 `;
 
-/** "wireframe-terrain" — layered-sine "growth wave" rising toward +x, displaced
- *  on Y (height). Replicates data-cinematic/landing. Plane is rotated flat in
- *  threeLoader so `position.xz` is the ground and `position.y` is height. */
-export const TERRAIN_VERTEX = /* glsl */ `
-  uniform float uTime; varying float vH;
-  void main(){
-    vec3 p = position;
-    float W = 14.0;
-    float grow = clamp((p.x + W*0.5)/W, 0.0, 1.0);
-    float t = uTime*0.7;
-    float h = (sin(p.x*0.6 + t)*0.45
-             + sin(p.z*0.8 + t*0.7)*0.35
-             + sin((p.x + p.z)*0.4 + t*1.3)*0.25) * (0.55 + grow*1.35);
-    p.y += h;
-    vH = h;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-  }
-`;
-export const TERRAIN_FRAGMENT = /* glsl */ `
-  precision highp float;
-  varying float vH; uniform vec3 uColorA; uniform vec3 uColorB;
-  void main(){
-    // Bright, mostly-emerald wireframe (uColorA); terracotta (uColorB) only in
-    // the deepest troughs — matches data-cinematic's dense bright mesh.
-    float h01 = clamp(vH*0.5 + 0.5, 0.0, 1.0);
-    vec3 col = mix(uColorB, uColorA, smoothstep(0.0, 0.4, h01));
-    gl_FragColor = vec4(col, 0.5 + 0.45*h01);
-  }
-`;
-
 /** "particles" — a soft field of points that rise and wrap (data-cinematic
  *  market). Each point drifts up on Y at a per-seed speed and recycles. */
 export const PARTICLE_VERTEX = /* glsl */ `

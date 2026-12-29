@@ -10,6 +10,7 @@ import { MinimalNavigation } from '@/components/Layout/Navigation';
 import { PageErrorBoundary } from '@/components/ErrorBoundary';
 import { ReferralCapture } from '@/components/WaitingList';
 import { CookieConsent } from '@/components/CookieConsent';
+import { JumpLinkHistory } from '@/components/Layout/JumpLinkHistory';
 import { ScrollDepthTracker } from '@/components/Layout/ScrollDepthTracker';
 import { UtmCapture } from '@/components/Layout/UtmCapture';
 import { PageViewTracker } from '@/components/Performance/PageViewTracker';
@@ -71,6 +72,7 @@ export default async function LandingLayout({ children, params }: LandingLayoutP
               {children}
             </main>
             <CookieConsent />
+            <JumpLinkHistory />
             <ScrollDepthTracker />
             <UtmCapture />
             <PageViewTracker />

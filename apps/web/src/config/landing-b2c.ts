@@ -166,8 +166,8 @@ export const B2C_FAQ_CONFIG: FAQAccordionVariantConfig = {
 
 /**
  * Footer nav links, in the founder's order (P19 B3, 5.1127; DR-2026-12-16): For You, Market,
- * Money Tools, BTC History, Real Talk, About, Protocols, Help. For Business and Strategies left
- * the footer; their pages stay live and in the sitemap. Market, BTC History and Real Talk carry
+ * Money Tools, BTC History, Learn, About, Protocols, Help. For Business and Strategies left
+ * the footer; their pages stay live and in the sitemap. Market, BTC History and Learn carry
  * the header's own labels (`common.navigation.landing.*`), pinned equal by tests, so one
  * destination keeps one name.
  */

@@ -247,6 +247,8 @@ export function CookieConsent() {
   return (
     <div
       ref={bannerRef}
+      // The phone menu keeps room under its last links while the bar is there (semantic-components.css).
+      data-cookie-bar
       className={`${styles.banner} ${isVisible ? styles.visible : ''} ${reopened ? styles.reopened : ''}`}
       role="dialog"
       aria-modal={reopened ? 'true' : undefined}

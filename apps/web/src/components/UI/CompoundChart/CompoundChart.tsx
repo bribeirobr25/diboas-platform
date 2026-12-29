@@ -10,13 +10,14 @@ import {
 } from '@/lib/compound-interest';
 import { compoundXTicks, compoundYTicks } from '@/lib/compound-interest/chartAxis';
 import type { SupportedLocale } from '@diboas/i18n/config';
+import { chartLine } from './chartLines';
 import styles from './CompoundChart.module.css';
 
 interface CompoundChartProps {
   series: ScenarioSeries[];
-  highlightedScenario: SeriesKey;
+  /** The line drawn thicker. None: all alike. */
+  highlightedScenario?: SeriesKey;
   locale: SupportedLocale;
-  reducedMotion?: boolean;
   ariaLabel: string;
   /** Visually-hidden table caption for screen readers. */
   tableLabels: {
@@ -36,26 +37,10 @@ const PADDING = { top: 24, right: 24, bottom: 40, left: 88 };
 const CHART_WIDTH = VIEWBOX_WIDTH - PADDING.left - PADDING.right;
 const CHART_HEIGHT = VIEWBOX_HEIGHT - PADDING.top - PADDING.bottom;
 
-/**
- * Stroke palette per design-tokens.css (CTO-approved Option β, 2026-05-07).
- * Bank in slate to separate from diBoaS-friendly scenarios; teal gradient
- * for the three growth scenarios — darker = more growth.
- */
-const STROKE_TOKEN: Readonly<Record<SeriesKey, string>> = {
-  bank: 'var(--color-slate-500)',
-  conservative: 'var(--color-teal-300)',
-  historical: 'var(--color-teal-500)',
-  optimistic: 'var(--color-teal-700)',
-};
-
-const STROKE_WIDTH_DEFAULT = 2;
-const STROKE_WIDTH_HIGHLIGHTED = 3;
-
 export function CompoundChart({
   series,
   highlightedScenario,
   locale,
-  reducedMotion = false,
   ariaLabel,
   tableLabels,
   scenarioLabels,
@@ -141,19 +126,19 @@ export function CompoundChart({
 
         {/* Polylines (scenarios) */}
         {series.map((s) => {
-          const isHighlighted = s.scenario === highlightedScenario;
+          const line = chartLine(s.scenario, highlightedScenario);
           return (
             <path
               key={s.scenario}
               d={buildPath(s)}
               fill="none"
-              stroke={STROKE_TOKEN[s.scenario]}
-              strokeWidth={isHighlighted ? STROKE_WIDTH_HIGHLIGHTED : STROKE_WIDTH_DEFAULT}
-              strokeLinecap="round"
+              stroke={line.stroke}
+              strokeWidth={line.width}
+              strokeLinecap="butt"
               strokeLinejoin="round"
-              className={reducedMotion ? styles.pathStatic : styles.pathAnimated}
+              className={styles.path}
+              style={{ strokeDasharray: line.dash ?? 'none' }}
               data-scenario={s.scenario}
-              data-highlighted={isHighlighted ? 'true' : 'false'}
             />
           );
         })}

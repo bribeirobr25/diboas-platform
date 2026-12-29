@@ -61,6 +61,8 @@ function normalise(s: string): string {
       // Invisible format characters (zero-width space/joiners, word joiner, soft hyphen, BOM) split
       // a word for the regex but not for the reader (C2-S G7 audit).
       .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+      // Emphasis marks are not shown: `digital **dollars** earn` is read as one sentence (docs #413).
+      .replace(/\*+/g, '')
       // Any run of white space is one space: `digital <b>dollar</b>` with its tags stripped, a template
       // wrapped across lines, a thin space (5.1060; three no-break spaces only until 2026-12-01).
       .replace(/\s+/g, ' ')
@@ -82,28 +84,21 @@ const ALLOW: ReadonlyMap<string, string> = new Map([
   ['es::protocols::cards.ethena.description', '0b95f0af613812b0'],
   ['de::protocols::cards.ethena.description', 'e4fec3878bf12207'],
   ['pt-BR::protocols::cards.ethena.description', 'b0fd067eb42d3628'],
-  // Aave/Compound: a distinct mechanism (lending USDC to borrowers) with its condition (variable
-  // rate), the education LC-RR-01 allows (founder 2026-11-11, DR-2026-11-11-market-cleanup-c2-
-  // decisions B).
-  ['en::strategies::protocols.items.aaveV3.summary', '718ee624dc6f7627'],
-  ['en::strategies::protocols.items.compoundV3.summary', '9c26c2dfb1448204'],
-  ['es::strategies::protocols.items.aaveV3.summary', 'd5ad4bea38b3c2a0'],
-  ['es::strategies::protocols.items.compoundV3.summary', 'edb818636acc35dd'],
-  ['de::strategies::protocols.items.aaveV3.summary', '26c716cd694d044f'],
-  ['de::strategies::protocols.items.compoundV3.summary', 'b48c0e8745374e1b'],
-  ['pt-BR::strategies::protocols.items.aaveV3.summary', 'a2846f2d34d6fd23'],
-  ['pt-BR::strategies::protocols.items.compoundV3.summary', '86c257aafa4859a2'],
-  // Sky's row (W-D2 PR B, `5.935`): education under LC-RR-01-01 (D3, DR-2026-11-17 W-D; the
-  // founder's written yes on these exact texts, then his merge). It pairs only through "sUSDS", the
-  // rate token; it says "Holding USDS alone pays nothing". The card, label, asset and year carry no
-  // exception (they do not pair); SKY-EDU-1 (`skyEducation.test.ts`) pins them all.
-  ['en::strategies::protocols.items.skySsr.summary', '198e0bdaa70738f4'],
-  ['es::strategies::protocols.items.skySsr.summary', 'c817b2d68819356e'],
-  ['de::strategies::protocols.items.skySsr.summary', '16a29cc20302b47c'],
-  ['pt-BR::strategies::protocols.items.skySsr.summary', '7d5eabb6f2f937a2'],
   // A negation: "Não existe retorno garantido." then, after a paragraph break, "Dólar digital, …".
   ['pt-BR::landing-b2c::ptbr.trust.body', '975b5cd29fb0c489'],
 ]);
+/**
+ * The address of the story "What are stablecoins?" and the two names the code derives from it: "learn" holds the
+ * letters "earn" (founder 2026-12-25, `DR-2026-12-25-learn-publish-when-ready`). It counts only where a code literal IS
+ * one of these, whole; a sentence that names the address is read like any other, and so is every catalogue text.
+ */
+const STORY_ADDRESS: ReadonlySet<string> = new Set([
+  '/learn/stablecoins',
+  'learn/stablecoins',
+  'learn-stablecoins',
+]);
+const literalPairs = (text: string, test: (s: string) => boolean): boolean =>
+  !STORY_ADDRESS.has(text) && test(text);
 const fingerprint = (text: string): string =>
   createHash('sha256').update(text).digest('hex').slice(0, 16);
 
@@ -181,8 +176,8 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
   /**
    * Code literals too (`5.749`): user-facing text also lives in TS/TSX (SEO constants, JSON-LD
    * fallbacks, share images), and the catalogue scan never saw it. Story files are scanned
-   * too. No exception exists: the two dead `protocolsData.ts` descriptions that once needed
-   * one were deleted (`5.755`).
+   * too. The one exception is the address of a story, whole (`STORY_ADDRESS`); the two dead
+   * `protocolsData.ts` descriptions that once needed one were deleted (`5.755`).
    */
   const WEB_SRC = join(__dirname, '../../..');
   const LITERAL = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
@@ -196,10 +191,35 @@ describe('B2-5 — GENIUS-Act stablecoin/yield copy wall', { timeout: 30_000 }, 
     for (const file of files) {
       for (const m of readFileSync(join(WEB_SRC, file), 'utf8').matchAll(LITERAL)) {
         const text = m[0].slice(1, -1);
-        if (pairs(text)) found.push(`${file} — "${text.slice(0, 120)}"`);
+        if (literalPairs(text, pairs)) found.push(`${file} — "${text.slice(0, 120)}"`);
       }
     }
     expect(found, 'a code literal pairs earn/yield with a stablecoin token').toEqual([]);
+  });
+
+  it('should let the address of the stablecoin story through only where it stands alone', () => {
+    for (const address of STORY_ADDRESS) {
+      expect(pairs(address), `${address} needs no exception`).toBe(true);
+      expect(literalPairs(address, pairs)).toBe(false);
+      for (const text of [
+        `Earn more: ${address}`,
+        `${address} pays you every month`,
+        `${address}/earn`,
+        `${address}-yield`,
+        ` ${address}`,
+        address.toUpperCase(),
+      ])
+        expect(literalPairs(text, pairs), text).toBe(true);
+    }
+    expect([...STORY_ADDRESS]).toHaveLength(3);
+    const used = (readdirSync(WEB_SRC, { recursive: true }) as string[])
+      .filter((f) => /\.tsx?$/.test(f) && !/(__tests__|\.test\.)/.test(f))
+      .map((f) => readFileSync(join(WEB_SRC, f), 'utf8'));
+    for (const address of STORY_ADDRESS)
+      expect(
+        used.some((source) => source.includes(`'${address}'`)),
+        `${address} is no longer in the code: remove it here`
+      ).toBe(true);
   });
 
   it('allow-list has no stale entries (every entry still matches the pairing)', () => {
@@ -470,7 +490,7 @@ describe('5.921(a)(b) — the wall reads what the catalogue scan cannot', { time
   const literalsOf = (files: string[]) => files.flatMap((f) => sourceLiterals(read(f), f));
   const literalPairings = (file: string): string[] =>
     sourceLiterals(read(file), file)
-      .filter((t) => anyReadingPairs(t.text))
+      .filter((t) => literalPairs(t.text, anyReadingPairs))
       .map((t) => `${file}:${t.line} — "${t.text.slice(0, 120)}"`);
 
   it('(a) should find no pairing in any rendered JSX text or string attribute under apps/web/src', () => {
@@ -916,6 +936,12 @@ describe('B2-5 — the wall still catches every known breach (positive controls)
     }
   });
 
+  it('should read through emphasis marks, which the reader does not see', () => {
+    expect(pairs('Your digital **dollars** earn 5% a year.')).toBe(true);
+    expect(pairs('Your *digital dollars* **earn** 5% a year.')).toBe(true);
+    expect(pairs('Seus dólares **digitais** rendem 5% ao ano.')).toBe(true);
+  });
+
   it('should keep every look-alike out of the earn forms when the fixture is read', () => {
     const earn = new Set(CONTROLS.earnForms.map((x) => x.toLowerCase()));
     expect(CONTROLS.nonEarnForms.filter((x) => earn.has(x.toLowerCase()))).toEqual([]);
@@ -1090,10 +1116,12 @@ describe('GENIUS-COMBO-1 — strings rendered together carry no earn/stablecoin 
         file: 'CompoundInterestCalculator/variants/CalculatorDefault/CalculatorOutputs.tsx',
         uses: [
           `learn-compound-interest.calculator.output${cap(s)}`,
+          `learn.redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared.scenarios.${s}Tooltip`,
         ],
         ids: [
           `learn-compound-interest:calculator.output${cap(s)}`,
+          `learn:redesign.lessonCalculator.output${cap(s)}`,
           `tools-shared:scenarios.${s}Tooltip`,
         ],
       },

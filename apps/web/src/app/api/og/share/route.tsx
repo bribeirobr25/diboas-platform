@@ -111,6 +111,8 @@ export async function GET(request: NextRequest) {
       headers: {
         // Cache for 1 hour, stale-while-revalidate for 1 day
         'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+        // It can carry a visitor's name: networks may fetch it, search engines do not list it.
+        'X-Robots-Tag': 'noindex',
       },
     });
   } catch (error) {

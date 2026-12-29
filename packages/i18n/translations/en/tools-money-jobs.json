@@ -98,6 +98,7 @@
       "timeline": "When your emergency fund reaches its target",
       "projections": "What your working money could become in 5 and 10 years",
       "runway": "Your runway read and what protects it",
+      "idleComparison": "What your ideal excess could earn in 12 months, compared with your bank",
       "nextSteps": "The next step for each job"
     },
     "emailPlaceholder": "Your email",
@@ -110,7 +111,7 @@
   "plan": {
     "title": "Your plan",
     "cushionFunded": "Your emergency fund is fully funded. All your working money is free for other goals.",
-    "cushionTimeline": "At this month's suggestion, your emergency fund reaches its target in about {months} months.",
+    "cushionTimeline": "At this month's suggestion, your emergency fund reaches its target in about {months, plural, one {# month} other {# months}}.",
     "cushionUnreachable": "At the current numbers the emergency-fund target isn't reachable. Adjust essentials or income to see a path.",
     "projectionsIntro": "What the ideal working amount could become, added monthly, under three scenarios:",
     "scenarioColumn": "Scenario",
@@ -129,6 +130,15 @@
   },
   "lessonLink": {
     "label": "Want the why first?",
-    "linkText": "How money really grows: the 12-year talk"
+    "linkText": "How money can grow: the 12-year talk"
+  },
+  "contextual": {
+    "headline": "{amount} remains after estimated essentials in this example.",
+    "essentials": "Essential expenses in this example: rent, food and bills.",
+    "working": "Estimated amount left after essential expenses; other obligations may still need to be covered.",
+    "emergencyFund": "In this example, this part goes to an emergency fund first. Example target: {target}. Already there: {current}.",
+    "emergencyFundFull": "In this example, the emergency fund is already at its target, so nothing goes there.",
+    "modelled": "Modelled amount",
+    "maximum": "Maximum under these assumptions"
   }
 }

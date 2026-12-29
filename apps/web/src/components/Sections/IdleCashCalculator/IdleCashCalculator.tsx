@@ -19,13 +19,22 @@ import { useLocale } from '@/components/Providers';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
 import { useResultShare } from '@/hooks/useResultShare';
 import { marketDataService, type SupportedLocale } from '@/lib/market-data';
-import { formatCurrency, getCurrencyCode } from '@/lib/compound-interest';
+import { formatCurrency, formatNumber, getCurrencyCode } from '@/lib/compound-interest';
 import { calculateIdleCashYield } from '@/lib/idle-cash';
-import { IDLE_CASH_BANK_YIELD_PCT_BOUNDS, IDLE_CASH_DEFAULTS, clampInput } from '@/lib/tools';
+import {
+  IDLE_CASH_BANK_YIELD_PCT_BOUNDS,
+  IDLE_CASH_DEFAULTS,
+  IDLE_CASH_YEARS_BOUNDS,
+} from '@/lib/tools';
+import { useControlledCount, useControlledPercent } from '@/lib/tools/useControlledFields';
+import { useControlledAmount } from '@/lib/tools/useTypedNumber';
 import { UsdEquivalentBadge } from '@/components/UI';
+import { ToolNumberField, ToolResults } from '@/components/Sections/ToolNumberField';
 import { ResultMoment, type ResultMomentSupportingPoint } from '@/components/Sections/ResultMoment';
 import type { DivergenceSeries } from '@/components/UI/DivergenceChart';
 import styles from './IdleCashCalculator.module.css';
+
+const IDLE_CASH_MAX = 1_000_000_000;
 
 interface FormState {
   idleCash: number;
@@ -58,6 +67,27 @@ export function IdleCashCalculator() {
     [localeKey, defaultBankYieldPct]
   );
   const [form, setForm] = useState<FormState>(initial);
+  const cash = useControlledAmount({
+    value: form.idleCash,
+    min: 0,
+    max: IDLE_CASH_MAX,
+    locale: localeKey,
+    onValue: (idleCash) => setForm((prev) => ({ ...prev, idleCash })),
+  });
+  const bankYield = useControlledPercent({
+    value: form.bankYieldPct,
+    bounds: IDLE_CASH_BANK_YIELD_PCT_BOUNDS,
+    locale: localeKey,
+    onValue: (bankYieldPct) => setForm((prev) => ({ ...prev, bankYieldPct })),
+  });
+  const years = useControlledCount({
+    value: form.years,
+    bounds: IDLE_CASH_YEARS_BOUNDS,
+    onValue: (value) => setForm((prev) => ({ ...prev, years: value })),
+  });
+  const isWaiting = cash.isWaiting || bankYield.isWaiting || years.isWaiting;
+  const rate = (percent: number) =>
+    formatNumber(percent, localeKey, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const result = useMemo(
     () =>
@@ -74,7 +104,11 @@ export function IdleCashCalculator() {
   );
 
   // A16/O-1: open + compute analytics, uniform with the CalculatorDefault tools.
-  useCalculatorAnalytics('idle-cash', localeKey, result ? JSON.stringify(form) : null);
+  useCalculatorAnalytics(
+    'idle-cash',
+    localeKey,
+    result && !isWaiting ? JSON.stringify(form) : null
+  );
 
   // Result-moment share (Phase 3). Idle cash has no currency picker — figures
   // are in the locale currency. Hero = the diBoaS future value. Hook is called
@@ -95,171 +129,133 @@ export function IdleCashCalculator() {
     shareTitle: tShared('resultMoment.shareTitle'),
   });
 
-  const handleChange = (field: keyof FormState, value: number) =>
-    setForm((prev) => {
-      if (field === 'bankYieldPct') {
-        // C36 close: 0-50% real clamp matches UI <input max>.
-        return { ...prev, bankYieldPct: clampInput(value, IDLE_CASH_BANK_YIELD_PCT_BOUNDS) };
-      }
-      return { ...prev, [field]: clamp(value, 0, 1_000_000_000) };
-    });
-
   const formattedCash = formatCurrency(form.idleCash, localeKey, { maximumFractionDigits: 0 });
 
   return (
     <div className={styles.calculator}>
       <div className={styles.inputsRow}>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-cash`} className={styles.label}>
-            {t('inputs.idleCashLabel')}
-          </label>
-          <input
-            id={`${baseId}-cash`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={10000}
-            value={form.idleCash}
-            onChange={(e) => handleChange('idleCash', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>
-            {t('inputs.idleCashHelp')}
-            <UsdEquivalentBadge
-              amount={form.idleCash}
-              locale={localeKey}
-              className={styles.usdEquivalent}
-            />
-          </span>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-yield`} className={styles.label}>
-            {t('inputs.bankYieldLabel')}
-          </label>
-          <input
-            id={`${baseId}-yield`}
-            type="number"
-            inputMode="decimal"
-            min={IDLE_CASH_BANK_YIELD_PCT_BOUNDS.min}
-            max={IDLE_CASH_BANK_YIELD_PCT_BOUNDS.max}
-            step={0.1}
-            value={form.bankYieldPct}
-            onChange={(e) => handleChange('bankYieldPct', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>
-            {t('inputs.bankYieldHelp', { rate: defaultBankYieldPct.toFixed(2) })}
-          </span>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-years`} className={styles.label}>
-            {t('inputs.yearsLabel')}
-          </label>
-          <input
-            id={`${baseId}-years`}
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={40}
-            step={1}
-            value={form.years}
-            onChange={(e) => handleChange('years', Math.round(Number(e.target.value)))}
-            className={styles.numberInput}
-          />
-        </div>
+        <ToolNumberField
+          id={`${baseId}-cash`}
+          label={t('inputs.idleCashLabel')}
+          number={cash}
+          classes={styles}
+          help={
+            <>
+              {t('inputs.idleCashHelp')}
+              <ToolResults as="span" isWaiting={cash.isWaiting}>
+                <UsdEquivalentBadge
+                  amount={form.idleCash}
+                  locale={localeKey}
+                  className={styles.usdEquivalent}
+                />
+              </ToolResults>
+            </>
+          }
+        />
+        <ToolNumberField
+          id={`${baseId}-yield`}
+          label={t('inputs.bankYieldLabel')}
+          number={bankYield}
+          classes={styles}
+          help={t('inputs.bankYieldHelp', { rate: rate(defaultBankYieldPct) })}
+        />
+        <ToolNumberField
+          id={`${baseId}-years`}
+          label={t('inputs.yearsLabel')}
+          number={years}
+          inputMode="numeric"
+          classes={styles}
+        />
       </div>
 
-      {result &&
-        (() => {
-          // C37 honesty preserved: the disclaimer branches on sign(difference).
-          // Positive → diBoaS earns more; zero → matches; negative → the bank
-          // actually out-earns diBoaS' conservative scenario (e.g. Brazilian CDI
-          // beats 7%). The math returns the signed value; the copy reflects it.
-          const formattedDiff = fmtMoney(Math.abs(result.difference));
-          // A hedged result's difference includes the currency's assumed move against the
-          // dollar, so it says so beside the figure (W-B audit 2026-11-12, Voice Q3).
-          const hedgeNote = result.hedged ? ` ${tShared('scenarios.hedgeNote')}` : '';
-          const differenceSentence =
-            result.difference > 0
-              ? t('output.differencePositive', {
-                  cash: formattedCash,
-                  years: form.years,
-                  difference: formattedDiff,
-                })
-              : result.difference === 0
-                ? t('output.differenceZero', { years: form.years })
-                : t('output.differenceNegative', {
-                    bankRate: form.bankYieldPct.toFixed(2),
+      <ToolResults isWaiting={isWaiting}>
+        {result &&
+          (() => {
+            // C37 honesty preserved: the disclaimer branches on sign(difference).
+            // Positive → diBoaS earns more; zero → matches; negative → the bank
+            // actually out-earns diBoaS' conservative scenario (e.g. Brazilian CDI
+            // beats 7%). The math returns the signed value; the copy reflects it.
+            const formattedDiff = fmtMoney(Math.abs(result.difference));
+            // A hedged result's difference includes the currency's assumed move against the
+            // dollar, so it says so beside the figure (W-B audit 2026-11-12, Voice Q3).
+            const hedgeNote = result.hedged ? ` ${tShared('scenarios.hedgeNote')}` : '';
+            const differenceSentence =
+              result.difference > 0
+                ? t('output.differencePositive', {
+                    cash: formattedCash,
                     years: form.years,
-                  });
+                    difference: formattedDiff,
+                  })
+                : result.difference === 0
+                  ? t('output.differenceZero', { years: form.years })
+                  : t('output.differenceNegative', {
+                      bankRate: rate(form.bankYieldPct),
+                      years: form.years,
+                    });
 
-          const differenceText = `${differenceSentence}${hedgeNote}`;
+            const differenceText = `${differenceSentence}${hedgeNote}`;
 
-          const series: DivergenceSeries[] = [
-            {
-              id: 'bank',
-              label: tShared('resultMoment.chartBank'),
-              values: [form.idleCash, result.bankFV],
-              variant: 'muted',
-            },
-            {
-              id: 'diboas',
-              label: tShared('resultMoment.chartDiboas'),
-              values: [form.idleCash, result.diboasFV],
-              variant: 'primary',
-            },
-          ];
-          const points: ResultMomentSupportingPoint[] = [
-            {
-              id: 'bank',
-              label: t('output.bankLabel'),
-              value: fmtMoney(result.bankFV),
-              note: t('output.bankNote', { rate: form.bankYieldPct.toFixed(2), years: form.years }),
-              variant: 'muted',
-            },
-          ];
+            const series: DivergenceSeries[] = [
+              {
+                id: 'bank',
+                label: tShared('resultMoment.chartBank'),
+                values: [form.idleCash, result.bankFV],
+                variant: 'muted',
+              },
+              {
+                id: 'diboas',
+                label: tShared('resultMoment.chartDiboas'),
+                values: [form.idleCash, result.diboasFV],
+                variant: 'primary',
+              },
+            ];
+            const points: ResultMomentSupportingPoint[] = [
+              {
+                id: 'bank',
+                label: t('output.bankLabel'),
+                value: fmtMoney(result.bankFV),
+                note: t('output.bankNote', { rate: rate(form.bankYieldPct), years: form.years }),
+                variant: 'muted',
+              },
+            ];
 
-          return (
-            <ResultMoment
-              eyebrow={t('resultMoment.eyebrow')}
-              headlineValue={result.diboasFV}
-              headlineFormatter={fmtMoney}
-              headlineTone={idleTone}
-              headlineCaption={t('output.diboasLabel')}
-              chart={{
-                series,
-                xCaptions: [
-                  tShared('resultMoment.chartStart'),
-                  tShared('resultMoment.chartEnd', { years: form.years }),
-                ],
-                formatValue: fmtMoney,
-                ariaLabel: t('resultMoment.chartAria', { years: form.years }),
-              }}
-              supportingPoints={points}
-              disclaimer={differenceText}
-              cta={{
-                headline: tShared('resultMoment.ctaHeadline'),
-                body: tShared('resultMoment.ctaBody'),
-                label: tShared('resultMoment.ctaLabel'),
-                href: '/business#waitlist',
-                toolSlug: 'idle-cash',
-              }}
-              share={{
-                onShare: resultShare.share,
-                label: tShared('resultMoment.shareButton'),
-                copiedLabel: tShared('resultMoment.shareCopied'),
-                copied: resultShare.copied,
-              }}
-            />
-          );
-        })()}
+            return (
+              <ResultMoment
+                eyebrow={t('resultMoment.eyebrow')}
+                headlineValue={result.diboasFV}
+                headlineFormatter={fmtMoney}
+                headlineTone={idleTone}
+                headlineCaption={t('output.diboasLabel')}
+                chart={{
+                  series,
+                  xCaptions: [
+                    tShared('resultMoment.chartStart'),
+                    tShared('resultMoment.chartEnd', { years: form.years }),
+                  ],
+                  formatValue: fmtMoney,
+                  ariaLabel: t('resultMoment.chartAria', { years: form.years }),
+                }}
+                supportingPoints={points}
+                disclaimer={differenceText}
+                cta={{
+                  headline: tShared('resultMoment.ctaHeadline'),
+                  body: tShared('resultMoment.ctaBody'),
+                  label: tShared('resultMoment.ctaLabel'),
+                  href: '/business#waitlist',
+                  toolSlug: 'idle-cash',
+                }}
+                share={{
+                  onShare: resultShare.share,
+                  label: tShared('resultMoment.shareButton'),
+                  copiedLabel: tShared('resultMoment.shareCopied'),
+                  copied: resultShare.copied,
+                }}
+              />
+            );
+          })()}
+      </ToolResults>
     </div>
   );
-}
-
-function clamp(n: number, min: number, max: number): number {
-  if (!Number.isFinite(n)) return min;
-  return Math.min(Math.max(n, min), max);
 }
 
 export default IdleCashCalculator;

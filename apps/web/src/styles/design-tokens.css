@@ -182,7 +182,7 @@
   --text-primary-accessible: #0f766e; /* Teal-700: 4.85:1 on white — use for text on white */
   /* W2 (audit/2026-05-08): emerald-600 (#059669) measures 3.76:1 in axe — fails AA.
    * Bumped to emerald-700 (#047857) which is 5.53:1 on white. Affects FeeTable
-   * "Free" labels and StrategiesPageContent fee row. */
+   * "Free" labels (and, until P34 removed /strategies, its fee row). */
   --text-success-accessible: #047857; /* Emerald-700: 5.53:1 on white */
   --text-error-accessible: #dc2626; /* Red-600: 4.63:1 contrast */
   /* W2: accessible variant of the brand teal for clickable text on light bg.
@@ -236,11 +236,10 @@
 
   /* WebGL scene palette — read at runtime by useWebGLScene (NOT for component CSS).
      Values match the awwwards prototypes the cinematic heroes replicate:
-     liquid-capital (fluid), data-cinematic (wireframe/particles). */
+     liquid-capital (fluid), data-cinematic (particles; its wireframe terrain left with /strategies, P34). */
   --scene-ink: #06120f; /* liquid-capital dark fluid base (business) */
   --scene-gold: #ecbe82; /* cinematic gold — filament/accent (hue-aligned to --accent-gold) */
   --scene-emerald: #2dd4bf; /* teal-400 — bright "data" teal (unified on the brand ramp) */
-  --scene-terra: #bd823f; /* warm copper trough (unified warm; was a one-off terracotta) */
   --scene-paper: #e8efe9; /* calm light fluid/particle base (learn/tools) */
   --scene-paper-teal: #a9d8cd; /* calm light soft teal */
 
@@ -284,6 +283,62 @@
   --editorial-font-size-summary: clamp(1.1rem, 1.6vw, 1.3rem);
   --editorial-font-size-summary-sm: clamp(1.02rem, 1.4vw, 1.2rem);
   --editorial-font-size-summary-lg: clamp(1.15rem, 1.7vw, 1.4rem);
+
+  /* Gold history (/learn/gold-history, docs #392): a dark stage on the paper page. The ground is the drawings'
+     own background colour, so a drawing has no visible edge. timelineContrast.test.ts holds every text pair. */
+  --gold-history-forest: #213c34;
+  --gold-history-ground: #172f29;
+  --gold-history-line: #668a7c; /* control borders and the chronology, on the ground (3:1) */
+  --gold-history-accent: #dfc98d; /* muted gold, readable at text size on forest and ground */
+
+  /* Financial crises (/learn/financial-crises, docs #422): the same stage in the plum of its own drawings. */
+  --financial-crises-panel: #533b58;
+  --financial-crises-ground: #35243b;
+  --financial-crises-line: #a58bad; /* control borders and the chronology, on the ground (3:1) */
+  --financial-crises-accent: #e6cfec; /* pale lilac, readable at text size on panel and ground */
+  --financial-crises-mark: #e8a184; /* the apricot of the drawings: the current mark on the chronology */
+
+  /* Payment history (/learn/payment-history, docs #421): the same stage in the blue of its own drawings. */
+  --payment-history-panel: #1f4256;
+  --payment-history-ground: #14293a;
+  --payment-history-line: #5f8ea5; /* control borders and the chronology, on the ground (3:1) */
+  --payment-history-accent: #9fd6d2; /* light teal, readable at text size on panel and ground */
+  --payment-history-mark: #e0b36a; /* the amber of the drawings: the current mark on the chronology */
+
+  /* Every story timeline: the sizes of its stage. */
+  --timeline-font-size-year: clamp(
+    100px,
+    18vw,
+    250px
+  ); /* the year behind the picture: decoration */
+  --timeline-picture-width: min(300px, 78vw);
+  --timeline-picture-width-tablet: 400px;
+  --timeline-picture-width-desktop: 440px;
+  --timeline-picture-height: 220px;
+  --timeline-picture-height-tablet: 300px;
+  --timeline-picture-height-desktop: clamp(
+    220px,
+    30svh,
+    360px
+  ); /* the button below it stays in the window */
+  --timeline-drawing-height: 260px; /* a drawing inside an open story */
+  --timeline-pager-width: 420px;
+  --timeline-perspective: 1300px;
+  --timeline-depth: -160px;
+
+  /* Learn (/learn, docs #412): a quiet tint per area, its icon and links in the area's own ink. The name always stands
+     beside the colour. learnLibraryContrast.test.ts holds every text pair. */
+  --learn-conversations-ground: var(--color-teal-50);
+  --learn-conversations-line: var(--color-teal-200);
+  --learn-conversations-ink: var(--color-teal-700);
+  --learn-stories-ground: #eef3fc;
+  --learn-stories-line: #c3d2ef;
+  --learn-stories-ink: #34508f;
+  --learn-tools-ground: var(--color-amber-50);
+  --learn-tools-line: var(--color-amber-200);
+  --learn-tools-ink: var(--color-amber-800);
+  --learn-picture-height: 230px;
+  --learn-mark-size: 64px;
 
   /* ===================================================================
      REDESIGN SEMANTIC ROLES ("Adelaide's World") — additive aliases only.
@@ -539,10 +594,12 @@
      ================================ */
 
   /* Navigation CTA Dimensions - Compact for navigation bar */
-  /* P-1 (talk-page polish, 2026-07-16): the fixed .minimal-navigation-bar is
-     h-20 = 80px; content that starts at the top of the page must clear it.
-     Keep in sync with .minimal-navigation-content in semantic-components.css. */
-  --nav-height: 80px;
+  /* The one height of the fixed header: the bar itself, the phone menu under it, the room pages
+     leave for it and the place a link lands all read this token. In rem because the header grows
+     with the reader's text size (80px at the usual 16). Guard: NAV-CLEAR-1. */
+  --nav-height: 5rem;
+  /* The phone header's App button: less air at its sides with large text, so that it never meets the logo. */
+  --nav-cta-padding-inline: min(1rem, 5vw);
   --nav-cta-min-width-desktop: 140px;
   --nav-cta-min-width-tablet: 140px;
   --nav-cta-min-width-mobile: 130px;
@@ -1474,19 +1531,17 @@
   /* A13 (2026-06-11): exact tokens for the 56/60px section-spacing values used
      in component CSS (between 5xl=48 and 6xl=64) — preserves rendering exactly. */
   --spacing-custom-56: 56px;
-  --spacing-custom-60: 60px;
   --spacing-4xl: 40px;
   --spacing-5xl: 48px;
   --spacing-6xl: 64px;
   --spacing-7xl: 80px;
   --spacing-8xl: 96px;
 
-  /* Fixed-nav clearance — MinimalNavigation is 80px tall (h-20). The shared
+  /* Fixed-nav clearance: the header's height plus breathing room. The shared
      (landing) layout applies .main-content-landing (padding-top: 0) so full-bleed
      cinematic heroes sit behind the transparent nav; light-hero content pages
-     (tools, legal) use this token on their top element to clear the nav
-     plus breathing room instead. */
-  --layout-nav-clearance: calc(var(--spacing-7xl) + var(--spacing-3xl)); /* 112px */
+     (tools, delete-confirm, email-preferences, share) use this token on their top element. */
+  --layout-nav-clearance: calc(var(--nav-height) + var(--spacing-3xl)); /* 112px */
 
   /* Semantic Spacing Tokens */
   --card-padding-desktop: 64px;

@@ -7,7 +7,6 @@ interface CompoundInterestCalculatorProps {
   variant?: CalculatorVariant;
   initialInput?: CalculatorInput;
   enableAnalytics?: boolean;
-  reducedMotion?: boolean;
   className?: string;
   /**
    * Engine variant per Phase-7 Q7(a). Default 'lesson' (no hedge) for
@@ -30,6 +29,11 @@ interface CompoundInterestCalculatorProps {
    * affordance only.
    */
   recurringSliderMax?: number;
+  /**
+   * `contextual` is the calculator inside a talk or story (docs #415): same inputs, same math, but neutral words,
+   * four equal lines and the assumptions in plain sight.
+   */
+  presentation?: 'standard' | 'contextual';
 }
 
 export function CompoundInterestCalculator({

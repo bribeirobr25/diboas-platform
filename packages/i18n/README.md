@@ -2,7 +2,7 @@
 
 Complete internationalization solution for the diBoaS platform with support for 4 locales.
 
-> **Scope:** This README is the canonical **namespace registry** (the 40-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
+> **Scope:** This README is the canonical **namespace registry** (the 46-namespace inventory below) plus the package API reference. For app-level integration patterns — the config-translation layer (`useConfigTranslation`, `valuesByKey`), locale detection in middleware, SEO-per-locale, and the architecture principles — see `docs/tech/internationalization.md`.
 
 ## Supported Locales
 
@@ -14,7 +14,7 @@ Complete internationalization solution for the diBoaS platform with support for 
 ## Features
 
 ✅ **Automatic Locale Detection** - Browser language detection with fallback to English
-✅ **Complete Translation Coverage** - 40 namespaces per locale across all 4 locales (see Translation Files below)
+✅ **Complete Translation Coverage** - 46 namespaces per locale across all 4 locales (see Translation Files below)
 ✅ **Server & Client Support** - Separate entry points for optimal bundle size
 ✅ **Type-Safe** - Full TypeScript support
 ✅ **Zero Hardcoded Values** - All text externalized to JSON files
@@ -70,7 +70,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@diboas/i18n/config';
 
 ## Translation Files
 
-Translation files are organized by locale × namespace (40 namespaces per locale — most recently the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
+Translation files are organized by locale × namespace (46 namespaces per locale since `strategies` left with `/strategies` on 2026-12-29, plan P34; most recently added `financial-crises` for `/learn/financial-crises`, `payment-history` for `/learn/payment-history` and `story-timeline`, the interface texts every story timeline shares, 2026-12-25; before that `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
 
 ```
 packages/i18n/translations/{en, pt-BR, es, de}/
@@ -80,10 +80,16 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── btc-history-ui.json                 # /learn/bitcoin-history: interface text (synced from btc-history)
 ├── common.json                         # Navigation, buttons, forms
 ├── faq.json                            # FAQ content
+├── gold-history.json                   # /learn/gold-history: glossary and the 22 stories
+├── payment-history.json                # /learn/payment-history: glossary and the nine stories
+├── financial-crises.json               # /learn/financial-crises: glossary and the twelve stories
+├── story-timeline.json                 # Interface texts of every story timeline (buttons, labels, search, credits)
+├── stories.json                  # the Learn stories, one entry each: /learn/monetary-reforms, /learn/franklin-compound-interest, /learn/growth-is-not-a-straight-line, /learn/germany-hyperinflation-1923, /learn/dollar-role-scenarios, /learn/stablecoins, /learn/phone-banking, /learn/hyperinflation-history
 ├── landing-b2b.json                    # B2B landing page (qualitative Two-Worlds cards + fee table)
 ├── landing-b2c.json                    # B2C landing page
 ├── landing-help.json                   # Help center
-├── learn.json                          # Learn center landing
+├── learn.json                          # Shared Learn texts: start page title, talk list, story cards, reading page
+├── learn-library.json                  # /learn, /learn/conversations, /learn/stories: areas, search, topics, featured, search words (never shown)
 ├── learn-compound-interest.json        # Lesson 01 + Beat 2 vignettes + calculator
 ├── learn-money-objective.json          # Talk 2 (live 2026-07-16)
 ├── learn-pay-yourself-first.json       # Talk 3 (live 2026-07-16)
@@ -95,8 +101,8 @@ packages/i18n/translations/{en, pt-BR, es, de}/
 ├── protocols.json                      # Protocol transparency
 ├── security.json                       # Security page
 ├── share.json                          # Social sharing
-├── strategies.json                     # Investment strategies
 ├── waitlist.json                       # Waitlist signup
+├── tools-resources.json                # Money Tools: the free workbook, its page and the index views (/tools/resources/adelaide-money-workbook)
 ├── tools-shared.json                   # Cross-tool common copy (scenarios, disclaimer, hedge note, warnings, confidence labels)
 ├── tools-asset-history.json            # Asset History calculator (8 assets, per-asset descriptions, gain badge)
 ├── tools-card-fees.json                # B2B Card Fees calculator
@@ -126,7 +132,7 @@ Namespace parity across the 4 locales is enforced by `scripts/validate-translati
 ### Server-Safe Functions
 
 ```typescript
-// Load messages for a specific namespace (one of the 40 — see Translation Files)
+// Load messages for a specific namespace (one of the 46 — see Translation Files)
 loadMessages(locale: SupportedLocale, namespace: string): Promise<Messages>
 
 // Load all namespaces
@@ -203,6 +209,8 @@ The package provides separate entry points to optimize bundle size:
 - `@diboas/i18n/server` - ~40KB (no React dependencies)
 - `@diboas/i18n/client` - ~1.5KB (+ react-intl peer dependency)
 - `@diboas/i18n/config` - ~2.7KB (constants only)
+
+Browser code (a `'use client'` file and everything it imports) takes the language list from `@diboas/i18n/config`, never from `@diboas/i18n` or `/server`: those load catalogues, and one such import makes every translation file a browser file (gate I18N-CLIENT-1).
 
 ## Example: Full Implementation
 

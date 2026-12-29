@@ -5,7 +5,7 @@
  *
  * A simplified navigation variant for landing pages that displays:
  * - Logo (linked to home)
- * - Landing page links (Market, BTC History, Real Talk, Money Tools, About)
+ * - Landing page links (Market, BTC History, Learn, Money Tools, About)
  * - Language switcher
  * - The "App" button, which opens the Practice app (PRACTICE_APP_URL)
  * - Hamburger menu for mobile/tablet
@@ -30,7 +30,7 @@ import { PRACTICE_APP_URL } from '@/config/practiceApp';
 
 /**
  * Landing page navigation links (P19 B1, founder 2026-12-15):
- * Market | BTC History | Real Talk | Money Tools | About
+ * Market | BTC History | Learn | Money Tools | About
  */
 /**
  * The App button is ONE link styled as the shared primary button (P19 audit, 2026-12-16): a
@@ -83,10 +83,8 @@ const HERO_NAV_THEME: Record<string, 'over-dark' | 'over-light'> = {
   '': 'over-dark', // home (B2C — dawn-water dark)
   '/business': 'over-dark', // B2B — fluid dark (liquid-capital)
   '/protocols': 'over-dark', // particles dark (data-cinematic market)
-  '/strategies': 'over-dark', // wireframe-terrain dark (data-cinematic landing)
   '/about': 'over-dark', // dawn-water dark (B2C-style, white text)
   '/tools': 'over-light', // particles lighter
-  '/learn': 'over-light', // fluid lighter (calm)
   '/market': 'over-light', // editorial re-skin — cream/paper hero, dark nav links
 };
 
@@ -148,7 +146,11 @@ export default function MinimalNavigation() {
 
   // The close button sits outside the trapped menu, so Escape is the keyboard's way out; focus
   // then returns to the menu button (visual pass 2026-11-11, WCAG 2.1.2).
-  useFocusTrap(mobileMenuRef, isMobileMenuOpen, { returnFocus: true, onEscape: handleLinkClick });
+  useFocusTrap(mobileMenuRef, isMobileMenuOpen, {
+    returnFocus: true,
+    onEscape: handleLinkClick,
+    keepScroll: true,
+  });
 
   return (
     <nav
@@ -174,7 +176,7 @@ export default function MinimalNavigation() {
           {/* Desktop Navigation Links */}
           {/* W7 (audit/2026-05-08): prefetch={false} so Next.js doesn't
            * preemptively load CSS for routes that secondary-nav users
-           * rarely click. The LearnIndex CSS in particular was flagged by
+           * rarely click. The Learn page's CSS in particular was flagged by
            * the browser as "preloaded but not used within a few seconds"
            * because every page rendered the nav and prefetched /learn.
            * Trade: marginally slower navigation when these links are

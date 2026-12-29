@@ -17,6 +17,7 @@ import { Button } from '@diboas/ui';
 import { useWaitlistForm, type WaitlistSuccessData } from './hooks';
 import { WaitlistNoteFields } from './WaitlistNoteFields';
 import styles from './WaitlistForm.module.css';
+import { NeedsScripts } from '@/components/UI/NeedsScripts';
 
 interface WaitlistFormProps {
   /** Called when signup is successful */
@@ -66,67 +67,75 @@ export function WaitlistForm({
     });
 
   return (
-    <form onSubmit={handleSubmit} className={`${styles.form} ${className}`}>
-      {hasReferral ? (
-        <p className={styles.referralIndicator}>{t('referral.invitedIndicator')}</p>
-      ) : null}
-      <fieldset className={styles.inputGroup}>
-        <legend className="sr-only">{t('form.legendText')}</legend>
-        <label htmlFor={emailId} className="sr-only">
-          {t('form.emailLabel')}
-        </label>
-        <input
-          ref={emailInputRef}
-          id={emailId}
-          type="email"
-          name="email"
-          value={formState.email}
-          onChange={handleInputChange}
-          placeholder={t('form.emailPlaceholder')}
-          aria-describedby={error ? errorMsgId : undefined}
-          className={`${styles.input} ${error ? styles.inputError : ''}`}
-          required
-          autoComplete="email"
-          disabled={isLoading}
-        />
-        <Button
-          type="submit"
-          variant="primary"
-          size="sm"
-          loading={isLoading}
-          loadingText={t('form.cta')}
-          className={styles.submitButton}
-          trackable
-        >
-          {t('form.cta')}
-        </Button>
-      </fieldset>
+    <>
+      {/* `post`: sent before the scripts are ready, a form must not put the email in the page's address. */}
+      <form
+        method="post"
+        onSubmit={handleSubmit}
+        className={`needs-scripts ${styles.form} ${className}`}
+      >
+        {hasReferral ? (
+          <p className={styles.referralIndicator}>{t('referral.invitedIndicator')}</p>
+        ) : null}
+        <fieldset className={styles.inputGroup}>
+          <legend className="sr-only">{t('form.legendText')}</legend>
+          <label htmlFor={emailId} className="sr-only">
+            {t('form.emailLabel')}
+          </label>
+          <input
+            ref={emailInputRef}
+            id={emailId}
+            type="email"
+            name="email"
+            value={formState.email}
+            onChange={handleInputChange}
+            placeholder={t('form.emailPlaceholder')}
+            aria-describedby={error ? errorMsgId : undefined}
+            className={`${styles.input} ${error ? styles.inputError : ''}`}
+            required
+            autoComplete="email"
+            disabled={isLoading}
+          />
+          <Button
+            type="submit"
+            variant="primary"
+            size="sm"
+            loading={isLoading}
+            loadingText={t('form.cta')}
+            className={styles.submitButton}
+            trackable
+          >
+            {t('form.cta')}
+          </Button>
+        </fieldset>
 
-      {error && (
-        <div id={errorMsgId} className={styles.error} role="alert" aria-live="assertive">
-          {error}
+        {error && (
+          <div id={errorMsgId} className={styles.error} role="alert" aria-live="assertive">
+            {error}
+          </div>
+        )}
+
+        {belowCta ? <p className={styles.belowCta}>{belowCta}</p> : null}
+
+        <div className={styles.consent}>
+          <WaitlistNoteFields
+            text="note"
+            id={noteId}
+            checked={formState.noteConsent}
+            onChange={handleInputChange}
+            disabled={isLoading}
+            classNames={{
+              notice: styles.privacyNote,
+              row: styles.consentLabel,
+              checkbox: styles.checkbox,
+              label: styles.consentText,
+            }}
+          />
         </div>
-      )}
 
-      {belowCta ? <p className={styles.belowCta}>{belowCta}</p> : null}
-
-      <div className={styles.consent}>
-        <WaitlistNoteFields
-          text="note"
-          id={noteId}
-          checked={formState.noteConsent}
-          onChange={handleInputChange}
-          disabled={isLoading}
-          classNames={{
-            notice: styles.privacyNote,
-            row: styles.consentLabel,
-            checkbox: styles.checkbox,
-            label: styles.consentText,
-          }}
-        />
-      </div>
-
-      {belowCheckbox ? <p className={styles.belowCheckbox}>{belowCheckbox}</p> : null}
-    </form>
+        {belowCheckbox ? <p className={styles.belowCheckbox}>{belowCheckbox}</p> : null}
+      </form>
+      <NeedsScripts className={styles.belowCta} />
+    </>
   );
 }

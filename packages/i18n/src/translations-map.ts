@@ -46,6 +46,26 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-btc-history-images" */ '../translations/en/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-en-gold-history" */ '../translations/en/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-en-payment-history" */ '../translations/en/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-en-financial-crises" */ '../translations/en/financial-crises.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-en-story-timeline" */ '../translations/en/story-timeline.json'
+      ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-en-stories" */ '../translations/en/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-en-common" */ '../translations/en/common.json').then(
         resolveDefault
@@ -65,10 +85,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-en-landing-b2b" */ '../translations/en/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-en-strategies" */ '../translations/en/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-en-faq" */ '../translations/en/faq.json').then(
@@ -117,6 +133,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-en-learn-putting-it-together" */ '../translations/en/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-library" */ '../translations/en/learn-library.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-en-tools-resources" */ '../translations/en/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(
@@ -177,6 +201,26 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-de-btc-history-images" */ '../translations/de/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-de-gold-history" */ '../translations/de/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-de-payment-history" */ '../translations/de/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-de-financial-crises" */ '../translations/de/financial-crises.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-de-story-timeline" */ '../translations/de/story-timeline.json'
+      ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-de-stories" */ '../translations/de/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-de-common" */ '../translations/de/common.json').then(
         resolveDefault
@@ -196,10 +240,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-de-landing-b2b" */ '../translations/de/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-de-strategies" */ '../translations/de/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-de-faq" */ '../translations/de/faq.json').then(
@@ -248,6 +288,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-de-learn-putting-it-together" */ '../translations/de/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-library" */ '../translations/de/learn-library.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-de-tools-resources" */ '../translations/de/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(
@@ -308,6 +356,26 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-btc-history-images" */ '../translations/es/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-es-gold-history" */ '../translations/es/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-es-payment-history" */ '../translations/es/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-es-financial-crises" */ '../translations/es/financial-crises.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-es-story-timeline" */ '../translations/es/story-timeline.json'
+      ).then(resolveDefault),
+    stories: () =>
+      import(/* webpackChunkName: "i18n-es-stories" */ '../translations/es/stories.json').then(
+        resolveDefault
+      ),
     common: () =>
       import(/* webpackChunkName: "i18n-es-common" */ '../translations/es/common.json').then(
         resolveDefault
@@ -327,10 +395,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-es-landing-b2b" */ '../translations/es/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-es-strategies" */ '../translations/es/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-es-faq" */ '../translations/es/faq.json').then(
@@ -379,6 +443,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-es-learn-putting-it-together" */ '../translations/es/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-library" */ '../translations/es/learn-library.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-es-tools-resources" */ '../translations/es/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(
@@ -439,6 +511,26 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-pt-BR-btc-history-images" */ '../translations/pt-BR/btc-history-images.json'
       ).then(resolveDefault),
+    'gold-history': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-gold-history" */ '../translations/pt-BR/gold-history.json'
+      ).then(resolveDefault),
+    'payment-history': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-payment-history" */ '../translations/pt-BR/payment-history.json'
+      ).then(resolveDefault),
+    'financial-crises': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-financial-crises" */ '../translations/pt-BR/financial-crises.json'
+      ).then(resolveDefault),
+    'story-timeline': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-story-timeline" */ '../translations/pt-BR/story-timeline.json'
+      ).then(resolveDefault),
+    stories: () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-stories" */ '../translations/pt-BR/stories.json'
+      ).then(resolveDefault),
     common: () =>
       import(/* webpackChunkName: "i18n-pt-BR-common" */ '../translations/pt-BR/common.json').then(
         resolveDefault
@@ -458,10 +550,6 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'landing-b2b': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-landing-b2b" */ '../translations/pt-BR/landing-b2b.json'
-      ).then(resolveDefault),
-    strategies: () =>
-      import(
-        /* webpackChunkName: "i18n-pt-BR-strategies" */ '../translations/pt-BR/strategies.json'
       ).then(resolveDefault),
     faq: () =>
       import(/* webpackChunkName: "i18n-pt-BR-faq" */ '../translations/pt-BR/faq.json').then(
@@ -510,6 +598,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-learn-putting-it-together" */ '../translations/pt-BR/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-library': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-library" */ '../translations/pt-BR/learn-library.json'
+      ).then(resolveDefault),
+    'tools-resources': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-tools-resources" */ '../translations/pt-BR/tools-resources.json'
       ).then(resolveDefault),
     'tools-shared': () =>
       import(

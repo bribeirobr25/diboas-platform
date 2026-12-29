@@ -574,13 +574,17 @@ This is the **only reliable test for CSP validity** — string-matching the CSP 
 
 An older newest release is normal when the latest commits did not touch the website (a cached build). Otherwise the build tool failed or lacked a variable: read the `[sentry]` lines of the build log, then § E.1.
 
-### F.6. Lesson page calculator (LessonThreeBeat regression test)
+### F.6. Calculators on the server-rendered page
 
-Per § E.5 — applies to any page that uses interactive components inside Beat 3 of `LessonThreeBeat` (currently `/learn/compound-interest`).
+Per § E.5. A tool page sends its calculator with the page; a talk or story sends only a link that becomes the button when the scripts run (docs #415).
 
 ```bash
-# Calculator labels MUST be present in initial HTML (server-rendered):
-curl -s https://diboas.com/en/learn/compound-interest | grep -c '<label[^>]*for="[^"]*-amount"'
+# Calculator labels MUST be present in the tool page's initial HTML (server-rendered):
+curl -s https://diboas.com/en/tools/compound-interest | grep -c '<label[^>]*for="[^"]*-amount"'
+# Expect: 1 or more
+
+# That link MUST be present in the talk:
+curl -s https://diboas.com/en/learn/compound-interest | grep -c 'href="/en/tools/compound-interest">Try the compound interest example'
 # Expect: 1 or more
 
 # BAILOUT marker MUST NOT be present:

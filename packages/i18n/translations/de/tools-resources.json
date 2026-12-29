@@ -1,0 +1,37 @@
+{
+  "seo": {
+    "title": "Gespräche mit Adelaide: kostenloses Arbeitsheft zum Geld",
+    "description": "PDF-Arbeitsheft mit 12 Seiten, zehn Gesprächen und Übungen rund ums Geld im Alltag. Am Gerät ausfüllen oder ausdrucken. Kostenlos und ohne Anmeldung."
+  },
+  "views": {
+    "name": "Bereiche der Geld-Tools",
+    "overview": "Übersicht",
+    "calculators": "Rechner",
+    "materials": "Kostenlose Materialien"
+  },
+  "intro": "Ein bisschen Hilfe, um Geld besser zu verstehen, in deinem Tempo.",
+  "workbook": {
+    "kind": "Arbeitsheft",
+    "name": "Gespräche mit Adelaide: Geld in unserem Alltag",
+    "about": "Zehn Gespräche und Übungen, mit denen du in Ruhe auf dein Geld schaust und deine eigene Geldübersicht erstellst.",
+    "badge": "Kostenlos · PDF · 12 Seiten",
+    "open": "Kostenloses Arbeitsheft ansehen",
+    "coverAlt": "Titelbild des Arbeitshefts: ein offenes Heft mit Diagramm, eine Tasse Kaffee, eine Pflanze, ein Stift und Münzen.",
+    "choose": "Wie möchtest du es nutzen?",
+    "digital": {
+      "action": "Ausfüllbares PDF herunterladen",
+      "help": "Lade es herunter, fülle es mit einem geeigneten PDF-Reader aus und speichere es auf deinem Gerät. Deine Antworten bleiben in der Datei und werden nicht an diBoaS gesendet."
+    },
+    "print": {
+      "action": "Druckversion herunterladen (A4)",
+      "help": "Weiße Seiten, weniger Tinte und Platz zum Schreiben."
+    },
+    "language": "Deutsch",
+    "inApp": "Der Download startet in einer App nicht? Öffne diese Seite im Browser deines Geräts.",
+    "free": "Kostenlos, ohne Anmeldung oder E-Mail-Adresse.",
+    "personalUse": "Du darfst es für dich herunterladen, ausfüllen und ausdrucken.",
+    "screenReader": "Diese PDFs haben keine Lesestruktur für Screenreader. Viele der Themen findest du auch als Webseiten, unter {learn}.",
+    "education": "Lernmaterial, keine Anlageberatung.",
+    "back": "Zurück zu den Geld-Tools"
+  }
+}

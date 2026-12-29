@@ -1,13 +1,13 @@
 {
   "landing": {
     "seo": {
-      "title": "Ferramentas financeiras: calculadoras gratuitas",
-      "description": "Calculadoras gratuitas para planejar sua aposentadoria, reserva de emergência e metas de poupança. Do diBoaS."
+      "title": "Ferramentas financeiras: calculadoras e e-book grátis",
+      "description": "Calculadoras gratuitas para aposentadoria, reserva de emergência e metas, e um e-book gratuito com exercícios sobre o dinheiro no dia a dia."
     },
     "hero": {
       "kicker": "Ferramentas financeiras",
       "headline": "O que seu dinheiro poderia fazer?",
-      "subtitle": "11 ferramentas gratuitas. Coloque seus números e veja o que seu dinheiro está realmente fazendo."
+      "subtitle": "Faça as contas com as ferramentas e leve exercícios gratuitos para o seu dia a dia."
     },
     "sections": {
       "start": {
@@ -63,6 +63,9 @@
     "optimisticTooltip": "Faixa da estratégia diBoaS multi-ativos dos últimos 10 anos, refletindo as condições de mercado pós-2014.",
     "tooltipLabel": "Mais informações"
   },
+  "inputs": {
+    "amountInvalid": "Digite um valor como 1.500 ou 1.500,50."
+  },
   "labels": {
     "initialDeposit": "Depósito inicial",
     "monthlyContribution": "Aporte mensal",
@@ -100,5 +103,43 @@
     "appCtaHeadline": "Seu plano, com dinheiro de teste.",
     "appCtaBody": "Monte seu próprio plano no App. Não envolve dinheiro real.",
     "ctaLabel": "Entrar na lista de espera"
+  },
+  "contextual": {
+    "open": {
+      "compound-lesson": "Experimentar o exemplo de juros compostos",
+      "compound-interest": "Experimentar: Juros compostos",
+      "goal-savings": "Experimentar: Poupança por metas",
+      "money-jobs": "Experimentar: Dinheiro com Função",
+      "budget-example": "Experimentar um exemplo de orçamento",
+      "currency-depreciation": "Experimentar: Desvalorização cambial",
+      "inflation-impact": "Experimentar: Impacto da inflação",
+      "asset-history": "Experimentar: Histórico de ativos"
+    },
+    "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
+    "close": "Fechar ferramenta",
+    "loading": "Carregando a ferramenta…",
+    "error": "A ferramenta não carregou. O que você estava fazendo nesta tela continua como estava.",
+    "retry": "Tentar novamente",
+    "fullTool": "Abrir a ferramenta completa no site",
+    "lessonDiffers": "A ferramenta completa também inclui uma variação suposta do câmbio. Por isso, os resultados dela são diferentes.",
+    "compound": {
+      "bank": "Referência bancária estimada",
+      "conservative": "Cenário ilustrativo ({scenarioConservative})",
+      "historical": "Cenário ilustrativo ({scenarioHistorical})",
+      "optimistic": "Cenário ilustrativo ({scenarioOptimistic})",
+      "recurringSummary": "Em {years, plural, one {# ano} other {# anos}}, aportes equivalentes a {amount} por mês poderiam virar…",
+      "oneTimeSummary": "Em {years, plural, one {# ano} other {# anos}}, um depósito único de {amount} poderia virar…",
+      "chartAriaLabel": "Gráfico de crescimento composto ilustrativo, com uma referência bancária e três cenários de taxa constante; não é uma previsão.",
+      "assumptionsTitle": "O que este exemplo supõe",
+      "rateNote": "Cada exemplo usa a mesma taxa todos os anos. Os resultados reais mudam de um ano para outro e podem ser negativos.",
+      "bankNote": "A referência bancária é uma estimativa para o idioma desta página, não a taxa da sua conta.",
+      "currencyNote": "As taxas dos três cenários são em dólar. Os resultados também incluem uma variação anual suposta do câmbio, baseada em anos passados: o dólar sobe {change} ao ano frente ao real. Ela pode ser diferente.",
+      "costNote": "Custos, impostos e aumento de preços não estão incluídos.",
+      "disclaimer": "Projeção apenas educativa. Não é recomendação financeira. Desempenho passado não garante resultados futuros. Todo investimento envolve risco; você pode perder dinheiro. O diBoaS não é um banco.",
+      "lastUpdated": "Última atualização das premissas da calculadora:"
+    },
+    "followsChoice": "O cálculo segue o país ou a moeda selecionada nesta ferramenta, não automaticamente onde você mora.",
+    "recentData": "Esta ferramenta usa dados recentes. Ela não calcula {year}.",
+    "recentDataCases": "Esta ferramenta usa dados recentes. Ela não calcula os casos desta história."
   }
 }

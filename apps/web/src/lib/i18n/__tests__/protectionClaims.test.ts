@@ -120,9 +120,12 @@ const CURRENCY = new RegExp(
   'u'
 );
 
-/** Accent-free and lower-case: "Protégete" → "protegete", "geschützt" → "geschutzt". */
+/** Accent-free, lower-case and without emphasis marks: "Protégete" → "protegete", "**real**" → "real". */
 function normalize(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return text
+    .normalize('NFD')
+    .replace(/[\p{M}*]/gu, '')
+    .toLowerCase();
 }
 
 /** Sentences: split at . ! ? ; or a line break followed by space or the end (so a thousands separator never splits). */
@@ -142,6 +145,10 @@ const sha = (text: string) => createHash('sha256').update(text).digest('hex').sl
  * until it is read again — a new claim cannot hide inside a reviewed key (8th audit).
  */
 const REVIEWED: Record<string, { why: string; sha: string }> = {
+  'es:gold-history:page.intro': {
+    why: '"Descubre qué cambió" only resembles a claim: "discover what changed", no protection and no currency',
+    sha: 'f6d52d8624be021e',
+  },
   // btc-history (plan P18): each text below DENIES a protection claim or states a regulation; none asserts one.
   'en:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
     {
@@ -160,15 +167,15 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     },
   'en:btc-history-stories:events.japan-regime.summary': {
     why: 'regulatory fact: consumer-protection rules placed around exchanges, no claim about a currency',
-    sha: '87898b9b3060453f',
+    sha: 'cba74babc9d605c4',
   },
   'en:btc-history-stories:events.japan-regime.lead': {
     why: 'regulatory fact: consumer-protection rules placed around exchanges, no claim about a currency',
-    sha: '87898b9b3060453f',
+    sha: 'cba74babc9d605c4',
   },
   'en:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: 'fdef64ad6b6f1f63',
+    sha: '13ad69bbce63e100',
   },
   'en:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -176,7 +183,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'pt-BR:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: '943e002ae1c9f202',
+    sha: '696a40e5ae2401f1',
   },
   'pt-BR:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -184,7 +191,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'es:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: 'da610fe765a0fe16',
+    sha: '045b7afb3543c03d',
   },
   'es:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -192,7 +199,7 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
   },
   'de:btc-history-stories:events.the-third-halving.summary': {
     why: 'a denial: the halving did not establish that bitcoin would protect a household from inflation',
-    sha: '3285a4f73073c486',
+    sha: '5675c0bd83984276',
   },
   'de:btc-history-stories:events.the-third-halving.sections.whatTheEvidenceDoesNotProve': {
     why: 'a denial: the inflation-protection story does not follow from a supply schedule',
@@ -218,21 +225,9 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     why: 'technical: "abgesicherte Positionen" are hedged positions',
     sha: 'e4fec3878bf12207',
   },
-  'en:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: a track-record claim ("secured billions"), owed to the founder (Legal/Brand)',
-    sha: '7d4e280b0b25047a',
-  },
-  'pt-BR:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "protegeram bilhões de dólares", owed to the founder (Legal/Brand)',
-    sha: '9f4601f37e4cbbea',
-  },
-  'es:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "han protegido miles de millones de euros", owed to the founder',
-    sha: '4315f5359df8e72d',
-  },
-  'de:faq:items.protocolProblems.answer': {
-    why: 'register 5.807: "Milliarden von Euro gesichert", owed to the founder',
-    sha: '297a3c8330bf12a8',
+  'es:learn-seventy-percent:beat1.body.0': {
+    why: 'arithmetic: "700 €, cubre los gastos cotidianos" means the share pays for daily costs',
+    sha: 'a900f528ce3ea419',
   },
   'pt-BR:landing-b2c:ptbr.hero.subtitle': {
     why: 'register 5.806: approved Brand hero copy ("Uma proteção" … "dólar digital"), owed to the founder',
@@ -308,6 +303,7 @@ describe('5.799 · no one-sided protection claim about a currency', () => {
       'Tus ahorros, a salvo de la inflación.',
       'Protégete de la devaluación del peso.',
       'A hedge against inflation.',
+      'Your savings, inflation-**proof**.',
       'Your savings, inflation-proof.',
       'Dein Geld ist gegen Inflation abgesichert.',
       'Inflationsschutz für deine Ersparnisse in Euro.',

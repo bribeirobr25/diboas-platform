@@ -15,7 +15,7 @@ import { loadMessages, type SupportedLocale } from '@diboas/i18n/server';
 import { ROUTES } from '@/config/routes';
 import { SEOMetadataFactory } from './metadata-factory';
 
-type CrumbKey = 'about' | 'forBusiness' | 'protocols' | 'strategies';
+type CrumbKey = 'about' | 'forBusiness' | 'protocols';
 
 /** Which catalogue describes each service page, its crumb, and the en fallback (= en value). */
 export const SERVICE_PAGES = {
@@ -41,13 +41,7 @@ export const SERVICE_PAGES = {
     namespace: 'protocols',
     crumb: { key: 'protocols', url: '/protocols' },
     fallback:
-      "The decentralized finance protocols diBoaS has researched, with each one's audits and track record, and the ones its strategies use today.",
-  },
-  strategies: {
-    namespace: 'strategies',
-    crumb: { key: 'strategies', url: '/strategies' },
-    fallback:
-      '10 strategies, from conservative to growth-focused, for different goals and timelines.',
+      "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.",
   },
 } as const satisfies Record<
   string,
@@ -64,7 +58,6 @@ export const STRUCTURED_DATA_FALLBACKS = {
     about: 'About',
     forBusiness: 'For Business',
     protocols: 'Protocols',
-    strategies: 'Strategies',
   },
 } as const satisfies { category: string; home: string; crumbs: Record<CrumbKey, string> };
 

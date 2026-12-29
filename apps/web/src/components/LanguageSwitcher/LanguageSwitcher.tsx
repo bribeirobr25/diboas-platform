@@ -12,7 +12,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { useLocale } from '@/components/Providers';
-import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
+import { SUPPORTED_LOCALES } from '@diboas/i18n/config';
 import { Globe } from '@/components/UI/LucideIcon';
 import { ChevronIcon, CheckmarkIcon } from './LanguageSwitcherIcons';
 import { useLanguageSwitcher } from './useLanguageSwitcher';

@@ -228,6 +228,8 @@
   box-shadow: 0 12px 28px #0003;
 }
 .root :global(.documentary-art) :global(.documentary-zoom) img {
+  /* Chrome lets the part that is cut off take a tap meant for the neighbour. */
+  pointer-events: none;
   position: absolute;
   display: block;
   max-width: none;
@@ -670,9 +672,12 @@
   position: relative;
   height: 390px;
   perspective: 1300px;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
+}
+.root :global(.cinema-stage[data-zoomed]) {
+  touch-action: auto;
 }
 .root :global(.cinema-stage):active {
   cursor: grabbing;
@@ -1014,6 +1019,8 @@
   max-width: 1400px;
   margin: 0 auto;
   overflow: hidden;
+  /* A focus can still scroll a hidden overflow, and the picture then stays pushed aside. */
+  overflow: clip;
 }
 .root :global(.cinema-year) {
   font-family: var(--sans);
@@ -1388,11 +1395,14 @@
   min-width: 0;
   min-height: 46px;
   color: var(--ink);
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   border-radius: 5px;
   font: 14px var(--sans);
   padding: 10px;
+}
+.root :global(.archive-filters) select {
+  padding-right: 34px;
 }
 .root :global(.archive-filters) :global(.archive-search) {
   position: relative;
@@ -1772,6 +1782,8 @@
 .root :global(.archive-filters) input::placeholder {
   color: var(--muted);
   opacity: 1;
+  /* The hint is longer than the field on a phone, in every language. */
+  text-overflow: ellipsis;
 }
 .root :global(.issuance-values) {
   display: grid;

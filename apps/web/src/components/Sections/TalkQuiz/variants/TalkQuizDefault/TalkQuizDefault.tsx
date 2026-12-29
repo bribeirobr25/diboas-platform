@@ -22,7 +22,7 @@ import {
   TwitterIcon,
   WhatsAppIcon,
 } from '@/components/WaitingList/ReferralIcons';
-import { LucideIcon, Check, Link2 } from '@/components/UI/LucideIcon';
+import { LucideIcon, Check, Link2, X } from '@/components/UI/LucideIcon';
 import styles from './TalkQuizDefault.module.css';
 
 interface TalkQuizDefaultProps {
@@ -151,6 +151,7 @@ export function TalkQuizDefault({ lesson, enableAnalytics = true }: TalkQuizDefa
       <h2 id="talk-quiz-title" className={styles.title}>
         {chrome('title')}
       </h2>
+      <p className={styles.note}>{intl.formatMessage({ id: 'learn.redesign.reading.quizNote' })}</p>
 
       {correctIndexes.map((correctIndex, questionIndex) => {
         const qKey = `q${questionIndex + 1}`;
@@ -167,7 +168,9 @@ export function TalkQuizDefault({ lesson, enableAnalytics = true }: TalkQuizDefa
                   key={option}
                   type="button"
                   className={styles.option}
-                  disabled={answered}
+                  // Not `disabled`: that would drop keyboard focus from the option just chosen.
+                  // `handleAnswer` ignores a second answer.
+                  aria-disabled={answered}
                   data-state={
                     answered
                       ? optionIndex === correctIndex
@@ -179,12 +182,19 @@ export function TalkQuizDefault({ lesson, enableAnalytics = true }: TalkQuizDefa
                   }
                   onClick={() => handleAnswer(questionIndex, optionIndex)}
                 >
-                  {option}
+                  <span>{option}</span>
+                  {answered && optionIndex === correctIndex ? (
+                    <LucideIcon icon={Check} size="sm" />
+                  ) : answered && optionIndex === chosen ? (
+                    <LucideIcon icon={X} size="sm" />
+                  ) : null}
                 </button>
               ))}
             </div>
             <p className={styles.feedback} aria-live="polite">
-              {answered ? (chosen === correctIndex ? chrome('correct') : chrome('incorrect')) : ''}
+              {answered
+                ? `${chosen === correctIndex ? chrome('correct') : chrome('incorrect')} ${t(`quiz.${qKey}.explanation`)}`
+                : ''}
             </p>
           </fieldset>
         );

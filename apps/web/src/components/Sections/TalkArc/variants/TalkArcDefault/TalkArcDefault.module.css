@@ -1,15 +1,49 @@
-/* TalkArc — the 7-talk series spine, one column so the arc reads as a
-   journey (hierarchy by typography + spacing, not card soup). Live cards
-   reuse the index active-card treatment; announced cards reuse the dashed
+/* TalkArc — the 7 talks under three topics: one column on phones, two on tablets,
+   then as many as the topic has. Live cards reuse the index active-card treatment; announced cards reuse the dashed
    coming-soon treatment (W2: no opacity dim, contrast stays readable). */
 
 .arc {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .arc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .arc[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.groups {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-4xl);
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.groupTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-slate-900);
+  margin: 0;
+}
+
+.groupBody {
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-slate-600);
+  margin: var(--spacing-xs) 0 var(--spacing-md);
 }
 
 .arcItem {
@@ -105,7 +139,7 @@
 
 .liveTitle {
   font-family: var(--font-family-display);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   color: var(--color-slate-900);
@@ -141,5 +175,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-teal-700);
-  margin-top: var(--spacing-sm);
+  /* Cards in a row share a height: the link sits at the bottom of each. */
+  margin-top: auto;
+  padding-top: var(--spacing-sm);
 }

@@ -57,7 +57,7 @@
     },
     "whatIfWrong": {
       "question": "E se algo der errado?",
-      "answer": "Sim, você pode perder dinheiro. A gente cobriu isso honestamente na seção acima. Resumo: a gente usa apenas protocolos auditados e estabelecidos, monitora 24 horas por dia e sempre vai te dizer o que tá acontecendo. Mas não dá pra eliminar todo risco, e a gente não vai fingir que dá."
+      "answer": "Com dinheiro de verdade, sim, dá pra perder dinheiro. O diBoaS está em pré-lançamento: hoje só dá pra praticar, com créditos de prática que não são dinheiro de verdade. Não dá pra eliminar o risco, e a gente não vai fingir que dá."
     },
     "lostPhone": {
       "question": "E se eu perder meu celular?",
@@ -81,7 +81,7 @@
     },
     "canLoseEverything": {
       "question": "Posso perder tudo?",
-      "answer": "Nas estratégias estáveis (Safe Harbor, Goal Keeper, Patient Builder, Steady Compounder, Full Harvest): a chance de perda total é extremamente baixa. No histórico público on-chain dos protocolos e em milhares de simulações, a perda total não aconteceu. Esses são números dos protocolos, não resultados do diBoaS. Mas \"extremamente baixo\" não é zero.\n\nNas estratégias de crescimento: quanto maior a porcentagem de crescimento, maior a faixa de resultados possíveis. Full Throttle com 85% de exposição a crescimento teve quedas simuladas ultrapassando 78%.\n\nO risco é real. Nós não minimizamos isso. Nós ajudamos você a escolher o nível que combina com o que você aguenta."
+      "answer": "Pode, sim. Quanto dá pra perder depende de onde o dinheiro está: algumas coisas oscilam pouco, outras podem cair muito, e um protocolo ou uma empresa pode falhar.\n\nO diBoaS está em pré-lançamento. Hoje só dá pra praticar, com créditos de prática que não são dinheiro de verdade.\n\nCom dinheiro de verdade, o risco é real. A gente não minimiza isso e mostra o risco antes de você decidir."
     },
     "howPossible": {
       "question": "Como o diBoaS mantém custos baixos?",
@@ -97,31 +97,27 @@
     },
     "audited": {
       "question": "O diBoaS já foi auditado?",
-      "answer": "Somos uma plataforma em pré-lançamento. Modelamos cada estratégia com base no histórico público on-chain dos protocolos que ela usa, e usamos protocolos auditados e estabelecidos. Conforme crescemos, planejamos buscar auditorias independentes de terceiros. Pra detalhes completos sobre os protocolos e a tecnologia por trás de cada estratégia, visite nossas páginas de Estratégias e Protocolos."
+      "answer": "Ainda não. Somos uma plataforma em pré-lançamento. Conforme crescemos, planejamos buscar auditorias independentes de terceiros.\n\nNossa página de Protocolos mostra os protocolos que pesquisamos, com as auditorias de cada um."
     },
     "canSwitchStrategies": {
       "question": "Posso trocar de estratégia?",
       "answer": "Sim, a qualquer momento. Sem multas. Sem perguntas.\n\nAlgo pra ter em mente: se você trocar durante uma queda do mercado, pode travar uma perda temporária. Trocar costuma fazer sentido quando seus objetivos mudam, menos quando o mercado se move. Você decide a hora."
     },
     "multipleStrategies": {
-      "question": "Posso usar mais de uma estratégia ao mesmo tempo?",
-      "answer": "Sim. Muita gente faz isso.\n\nPense como contas diferentes pra propósitos diferentes: reserva de emergência no Safe Harbor, poupança pra férias no Goal Keeper, patrimônio de longo prazo no Balanced Builder."
+      "question": "Posso ter mais de uma meta ao mesmo tempo?",
+      "answer": "Sim. Pense em potes diferentes pra propósitos diferentes: um pra emergências, um pra uma viagem, um pra mais tarde. Hoje você já pode experimentar no Modo Prática, com créditos de prática que não são dinheiro de verdade."
     },
     "rebalancing": {
       "question": "Como funciona o rebalanceamento?",
       "answer": "Quando os movimentos do mercado empurram sua alocação pra fora do alvo (mais de 10% de desvio), nós avisamos você. Por exemplo, se seu alvo é 60% estável e 40% crescimento, e os movimentos do mercado empurrarem pra perto de 55/45 ou mais longe, a gente avisa.\n\nVocê vai ver exatamente o que mudou e por quê. Aí você decide: aprova o rebalanceamento ou deixa como está.\n\nNós nunca movemos seu dinheiro sem sua aprovação."
     },
     "returnsGuaranteed": {
-      "question": "Esses retornos são garantidos?",
-      "answer": "Não. E qualquer um que garanta retornos está mentindo pra você.\n\nO que podemos dizer: nossos números vêm do histórico público on-chain dos protocolos (maio 2022 a dezembro 2025) e de milhares de simulações Monte Carlo. Estamos em pré-lançamento, então esses são números dos protocolos, não resultados do diBoaS.\n\nEsses números ajudam você a comparar estratégias e entender a faixa de resultados possíveis. Eles não preveem o futuro. Comece com o que você pode se dar ao luxo de aprender."
-    },
-    "whereMoneyGoesProtocols": {
-      "question": "Onde meu dinheiro realmente vai?",
-      "answer": "Os protocolos por trás de cada estratégia estão listados nesta página com seus nomes, redes, tipos de ativo e histórico. Sem precisar se cadastrar. Sem informação escondida.\n\nSky SSR, Aave V3 e Compound V3 cuidam dos retornos estáveis. Sanctum INF, Jupiter JLP e Jito cuidam do crescimento. Cada estratégia é uma combinação específica desses protocolos com porcentagens exatas mostradas em cada card de estratégia acima.\n\nNós escolhemos esses protocolos porque são transparentes, testados em batalha, e você pode verificar tudo por conta própria."
+      "question": "Os retornos são garantidos?",
+      "answer": "Não. E qualquer um que garanta retornos está mentindo pra você.\n\nResultados passados e simulações podem ajudar a entender a faixa de resultados possíveis. Eles não preveem o futuro."
     },
     "protocolProblems": {
       "question": "E se um dos sistemas tiver um problema?",
-      "answer": "Esse é um risco real. Esses sistemas são construídos em código, e código pode ter vulnerabilidades.\n\nNós reduzimos esse risco usando apenas sistemas que protegeram bilhões de dólares por anos, distribuindo seu dinheiro entre múltiplos sistemas independentes, e monitorando continuamente pra atividade incomum.\n\nNão podemos eliminar esse risco. Ninguém pode. Mas podemos ser honestos sobre ele."
+      "answer": "Esse é um risco real. Esses sistemas são construídos em código, e código pode ter vulnerabilidades.\n\nNossa página de Protocolos mostra as auditorias e os problemas que cada um já teve.\n\nNão podemos eliminar esse risco. Ninguém pode. Mas podemos ser honestos sobre ele."
     },
     "vsBankSavings": {
       "question": "Qual a diferença pra uma poupança?",
@@ -145,7 +141,7 @@
     },
     "whereMoneyGoes": {
       "question": "Pra onde vai meu dinheiro exatamente?",
-      "answer": "Quando você escolhe uma estratégia, os fundos podem passar por protocolos estabelecidos em dólar digital, redes, provedores de entrada e saída e terceiros.\n\nTodos os detalhes, incluindo nomes, histórico e nossos critérios de seleção, estão publicados nas nossas páginas de Estratégias e Protocolos. Sem necessidade de cadastro.\n\nEsses sistemas podem falhar, perder valor ou ficar indisponíveis, por isso o diBoaS mostra o caminho, o custo, a liquidez e o risco antes de mover dinheiro."
+      "answer": "Quando você escolhe uma estratégia, os fundos podem passar por protocolos estabelecidos em dólar digital, redes, provedores de entrada e saída e terceiros.\n\nNossa página de Protocolos lista os protocolos que pesquisamos, com o histórico de cada um e nossos critérios de seleção. Estar na lista não significa que o diBoaS os use. Sem necessidade de cadastro.\n\nEsses sistemas podem falhar, perder valor ou ficar indisponíveis, por isso o diBoaS mostra o caminho, o custo, a liquidez e o risco antes de mover dinheiro."
     },
     "protocolsListLimit": {
       "question": "Por que vocês não listam todos os protocolos DeFi?",
@@ -153,19 +149,19 @@
     },
     "protocolsUpdateFrequency": {
       "question": "Com que frequência vocês atualizam essa lista?",
-      "answer": "Monitoramos todos os protocolos listados continuamente. Se um protocolo tem um incidente de segurança, mudança regulatória ou problema operacional significativo, atualizamos essa página. Também revisamos a lista completa trimestralmente pra decidir se adicionamos ou removemos protocolos."
+      "answer": "Revisamos a lista completa a cada trimestre pra decidir se adicionamos ou removemos protocolos. Se um protocolo listado tiver um incidente de segurança, uma mudança regulatória ou um problema operacional grave, atualizamos o card dele na nossa página de Protocolos."
     },
     "protocolsRequest": {
       "question": "Posso sugerir um protocolo pra ser adicionado?",
       "answer": "Sim. Mande um email pra hello@diboas.com com sua sugestão e por que você acha que deveria ser incluído. Avaliamos cada sugestão conforme nossos critérios de seleção."
     },
     "protocolsEndorsement": {
-      "question": "Estar listado aqui significa que o diBoaS recomenda esses protocolos?",
-      "answer": "Não. Estar listado significa que pesquisamos, eles cumprem nossos critérios e os usamos em nossas estratégias. Não somos afiliados a nenhum protocolo. A inclusão deles não implica que eles endossam o diBoaS, e nossa listagem não constitui uma recomendação de usá-los diretamente."
+      "question": "Estar na nossa lista de protocolos significa que o diBoaS os recomenda?",
+      "answer": "Não. Estar listado significa que pesquisamos e que eles cumprem nossos critérios, não que o diBoaS os use. Não somos afiliados a nenhum protocolo. A inclusão deles não implica que eles endossem o diBoaS, e nossa lista não é um endosso nem uma recomendação de usá-los."
     },
     "protocolHacked": {
       "question": "O que acontece se um protocolo for hackeado?",
-      "answer": "Depende da gravidade. Pra incidentes menores resolvidos rapidamente, podemos manter o protocolo listado com uma nota de alerta atualizada. Pra exploits graves onde fundos de usuários são perdidos permanentemente, removemos o protocolo da nossa lista e ajustamos estratégias afetadas. Se o exploit afetou uma versão anterior que não usamos, podemos manter o protocolo listado com um alerta claro. Veja nossos critérios de seleção acima pra detalhes. Sempre comunicaremos mudanças aos nossos usuários."
+      "answer": "Depende da gravidade. Pra incidentes menores resolvidos rapidamente, podemos manter o protocolo listado com uma nota de alerta atualizada. Pra exploits graves em que fundos de usuários são perdidos permanentemente, removemos o protocolo da nossa lista. Se o exploit afetou uma versão anterior à listada, podemos manter o protocolo listado com um alerta claro. Nossos critérios de seleção estão na nossa página de Protocolos, e qualquer mudança aparece no card do protocolo."
     },
     "protocolsWarningBadges": {
       "question": "Por que alguns protocolos têm badges de alerta?",
@@ -177,12 +173,7 @@
     },
     "protocolsDirectInteraction": {
       "question": "Preciso interagir com esses protocolos pessoalmente?",
-      "answer": "Não. O diBoaS cuida de todas as interações com os protocolos quando você escolhe uma estratégia. Você não precisa criar contas em nenhum protocolo, gerenciar wallets em diferentes blockchains ou entender os detalhes técnicos. Essa página existe pela transparência, não porque você precisa fazer algo com ela."
-    },
-    "safeStrategy": {
-      "question": "Meu dinheiro está seguro?",
-      "answerA": "Seu dinheiro é protegido por você. Sua carteira, suas chaves. Ninguém no diBoaS pode acessar seus fundos sem sua autorização.\n\nDito isso, isso não é uma conta bancária. Seus fundos trabalham através de sistemas automatizados construídos em código. O valor pode oscilar, e você pode perder parte ou todo o seu dinheiro. Não existe seguro de depósito.\n\nNós mostramos os dois lados, as oportunidades e os riscos, sempre.",
-      "answerB": "Seu dinheiro é protegido por você. Sua carteira, suas chaves, e o diBoaS não guarda nenhuma parte delas. Se precisar recuperar o acesso, isso acontece por um parceiro independente, não pelo diBoaS. Ninguém no diBoaS consegue mover o seu dinheiro.\n\nDito isso, isso não é uma conta bancária. Seus fundos trabalham através de sistemas automatizados construídos em código. O valor pode oscilar, e você pode perder parte ou todo o seu dinheiro. Não existe seguro de depósito.\n\nNós mostramos os dois lados, as oportunidades e os riscos, sempre."
+      "answer": "Não. Nada do que o diBoaS oferece hoje exige que você use algum desses protocolos. A página de Protocolos existe pela transparência, não porque você precisa fazer algo com ela."
     }
   }
 }

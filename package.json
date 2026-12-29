@@ -60,7 +60,7 @@
     "review:citations": "node scripts/review-gate.mjs citations",
     "review:escalations": "node scripts/review-gate.mjs escalations",
     "review:indexes": "node scripts/review-gate.mjs indexes",
-    "dev:sandbox": "turbo run build --filter='sandbox^...' && pnpm --filter sandbox dev",
+    "dev:sandbox": "turbo run build --filter='sandbox^...' --filter='!web' && pnpm --filter sandbox dev",
     "start:sandbox": "pnpm --filter sandbox start",
     "market:simulate-next-week": "node apps/web/scripts/market-refresh/simulate-next-week.mjs"
   },
@@ -98,7 +98,7 @@
       "body-parser@>=1.20.0 <1.20.9": "1.20.9",
       "ip-address@<10.7.4": "10.7.6",
       "tmp": ">=0.2.7",
-      "dompurify": "3.5.0",
+      "dompurify": "3.5.2",
       "@opentelemetry/semantic-conventions": "1.40.0",
       "postcss@<8.5.23": "8.5.23",
       "brace-expansion@<1.1.21": "1.1.21",

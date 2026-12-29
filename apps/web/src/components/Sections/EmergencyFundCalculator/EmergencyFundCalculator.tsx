@@ -13,30 +13,36 @@
  * The split mirrors the compound-interest family pattern. Closes C11.
  */
 
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { useLocale } from '@/components/Providers';
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics';
 import type { SupportedLocale } from '@/lib/market-data';
 import { marketDataService } from '@/lib/market-data/service';
-import { formatCurrency } from '@/lib/compound-interest';
-import { calculateEmergencyFundTimeline } from '@/lib/emergency-fund';
+import { formatCurrency, formatNumber, formatPercent } from '@/lib/compound-interest';
 import {
-  EMERGENCY_FUND_DEFAULTS,
-  EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS,
-  clampInput,
-} from '@/lib/tools';
+  EMERGENCY_FUND_SCENARIO_USD_PERCENT,
+  calculateEmergencyFundTimeline,
+} from '@/lib/emergency-fund';
+import { EMERGENCY_FUND_DEFAULTS, EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS } from '@/lib/tools';
+import { useTypedAmount, useTypedCount } from '@/lib/tools/useTypedFields';
 import { UsdEquivalentBadge } from '@/components/UI';
 import { LucideIcon, Info } from '@/components/UI/LucideIcon';
 import styles from './EmergencyFundCalculator.module.css';
 
-interface FormState {
-  monthlyExpenses: number;
-  monthlySavings: number;
-  targetMultiplier: number;
+const AMOUNT_MAX = 1_000_000;
+
+interface EmergencyFundCalculatorProps {
+  /**
+   * `contextual` is the calculator inside a lesson or the Practice app (docs #415): same inputs,
+   * same math, but neutral words, two equal cards and the assumptions in plain sight.
+   */
+  presentation?: 'standard' | 'contextual';
 }
 
-export function EmergencyFundCalculator() {
+export function EmergencyFundCalculator({
+  presentation = 'standard',
+}: EmergencyFundCalculatorProps = {}) {
   const intl = useTranslation();
   const { locale } = useLocale();
   const baseId = useId();
@@ -47,29 +53,35 @@ export function EmergencyFundCalculator() {
     intl.formatMessage({ id: `tools-shared.${key}` }, values);
 
   const localeKey = (locale ?? 'en') as SupportedLocale;
-  const initial = useMemo<FormState>(
-    () => ({
-      monthlyExpenses: EMERGENCY_FUND_DEFAULTS.monthlyExpenses[localeKey],
-      monthlySavings: EMERGENCY_FUND_DEFAULTS.monthlySavings[localeKey],
-      targetMultiplier: EMERGENCY_FUND_DEFAULTS.targetMultiplier,
-    }),
-    [localeKey]
+  const expenses = useTypedAmount(
+    EMERGENCY_FUND_DEFAULTS.monthlyExpenses[localeKey],
+    AMOUNT_MAX,
+    localeKey
   );
-
-  const [form, setForm] = useState<FormState>(initial);
+  const savings = useTypedAmount(
+    EMERGENCY_FUND_DEFAULTS.monthlySavings[localeKey],
+    AMOUNT_MAX,
+    localeKey
+  );
+  const months = useTypedCount(
+    EMERGENCY_FUND_DEFAULTS.targetMultiplier,
+    EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS
+  );
+  const hasInvalidAmount = expenses.isInvalid || savings.isInvalid;
+  // Until then the results keep their place but are not shown: they are not for what the field says.
+  const isWaiting = expenses.isOpen || savings.isOpen || months.isOpen;
+  const form = useMemo(
+    () => ({
+      monthlyExpenses: expenses.value,
+      monthlySavings: savings.value,
+      targetMultiplier: months.value,
+    }),
+    [expenses.value, savings.value, months.value]
+  );
   const snapshot = marketDataService.getSync();
 
   const result = useMemo(
-    () =>
-      calculateEmergencyFundTimeline(
-        {
-          monthlyExpenses: form.monthlyExpenses,
-          monthlySavings: form.monthlySavings,
-          targetMultiplier: form.targetMultiplier,
-          locale: localeKey,
-        },
-        snapshot
-      ),
+    () => calculateEmergencyFundTimeline({ ...form, locale: localeKey }, snapshot),
     [form, localeKey, snapshot]
   );
 
@@ -83,86 +95,93 @@ export function EmergencyFundCalculator() {
   const formatMonths = (m: number | null): string => {
     if (m === null) return t('output.unreachable');
     if (m < 12) return t('output.monthsLabel', { months: m });
-    const years = (m / 12).toFixed(1);
-    return t('output.yearsLabel', { years });
+    return t('output.yearsLabel', {
+      years: formatNumber(m / 12, localeKey, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }),
+    });
   };
 
   const showOver30Warning = result?.over30Years ?? false;
 
-  const handleChange = (field: keyof FormState, value: number) =>
-    setForm((prev) => {
-      if (field === 'targetMultiplier') {
-        // C14 close: real clamp matches UI <input min/max>, not the generic
-        // 0-1M ceiling that silently accepted out-of-range typos.
-        return {
-          ...prev,
-          targetMultiplier: clampInput(value, EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS),
-        };
-      }
-      return { ...prev, [field]: clamp(value, 0, 1_000_000) };
-    });
+  const amountError = (isInvalid: boolean, id: string) =>
+    isInvalid ? (
+      <span id={`${id}-error`} className={styles.fieldError} role="alert">
+        {tShared('inputs.amountInvalid')}
+      </span>
+    ) : null;
 
-  return (
-    <div className={styles.calculator}>
-      <div className={styles.inputsRow}>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-expenses`} className={styles.label}>
-            {t('inputs.monthlyExpensesLabel')}
-          </label>
-          <input
-            id={`${baseId}-expenses`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={50}
-            value={form.monthlyExpenses}
-            onChange={(e) => handleChange('monthlyExpenses', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>{t('inputs.monthlyExpensesHelp')}</span>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-savings`} className={styles.label}>
-            {t('inputs.monthlySavingsLabel')}
-          </label>
-          <input
-            id={`${baseId}-savings`}
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={25}
-            value={form.monthlySavings}
-            onChange={(e) => handleChange('monthlySavings', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>
-            {t('inputs.monthlySavingsHelp')}
-            <UsdEquivalentBadge
-              amount={form.monthlySavings}
-              locale={localeKey}
-              className={styles.usdEquivalent}
-            />
-          </span>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${baseId}-multiplier`} className={styles.label}>
-            {t('inputs.targetMultiplierLabel')}
-          </label>
-          <input
-            id={`${baseId}-multiplier`}
-            type="number"
-            inputMode="numeric"
-            min={EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS.min}
-            max={EMERGENCY_FUND_TARGET_MULTIPLIER_BOUNDS.max}
-            step={1}
-            value={form.targetMultiplier}
-            onChange={(e) => handleChange('targetMultiplier', Number(e.target.value))}
-            className={styles.numberInput}
-          />
-          <span className={styles.help}>{t('inputs.targetMultiplierHelp')}</span>
-        </div>
+  const contextual = (key: string, values?: Record<string, string | number>) =>
+    t(`contextual.${key}`, values);
+  const percent = (value: number) => formatPercent(value * 100, localeKey);
+  // One sentence for both cards: the model also gives up when inflation is not the reason.
+  const contextualMonths = (m: number | null) =>
+    m === null ? contextual('noResult') : formatMonths(m);
+  // Said in the card it is true for: the other result can be much shorter.
+  const contextualOver30 = (m: number | null) =>
+    m !== null && m > 360 ? (
+      <p className={styles.contextualNote}>{contextual('over30Years')}</p>
+    ) : null;
+  const contextualResult = (
+    <div className={styles.contextual}>
+      <p className={styles.targetLine}>
+        {t('output.targetLabel', {
+          amount: formatCurrency(target, localeKey, { maximumFractionDigits: 0 }),
+        })}
+      </p>
+      {/* Only the results are announced, not the notes, on every change. */}
+      <div className={styles.contextual} role="status">
+        {target === 0 ? null : result ? (
+          <>
+            <div className={styles.resultsGrid}>
+              <div className={styles.contextualCard}>
+                <p className={styles.contextualLabel}>{contextual('returnLabel')}</p>
+                <p className={styles.contextualValue}>{contextualMonths(result.diboasMonths)}</p>
+                {contextualOver30(result.diboasMonths)}
+                <p className={styles.contextualNote}>
+                  {contextual(hedged ? 'returnRateUsd' : 'returnRate', {
+                    rate: percent(EMERGENCY_FUND_SCENARIO_USD_PERCENT / 100),
+                  })}
+                </p>
+              </div>
+              <div className={styles.contextualCard}>
+                <p className={styles.contextualLabel}>{contextual('bankLabel')}</p>
+                <p className={styles.contextualValue}>{contextualMonths(result.bankMonths)}</p>
+                {contextualOver30(result.bankMonths)}
+                <p className={styles.contextualNote}>
+                  {contextual('bankRate', { rate: percent(result.bankApy) })}
+                </p>
+              </div>
+            </div>
+            {result.savedMonths > 0 ? (
+              <p className={styles.targetLine}>
+                {contextual('difference')}: {formatMonths(result.savedMonths)}
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <p className={styles.targetLine}>{contextual('noResult')}</p>
+        )}
       </div>
+      {result && target > 0 ? (
+        <>
+          <p className={styles.contextualLabel}>{contextual('assumptionsTitle')}</p>
+          <ul className={styles.contextualNotes}>
+            <li>{contextual('inflationNote', { inflation: percent(result.inflation) })}</li>
+            {hedged ? (
+              <li>{contextual('currencyNote', { change: percent(result.depreciation) })}</li>
+            ) : null}
+            <li>{contextual('rateNote')}</li>
+          </ul>
+        </>
+      ) : null}
+      <p className={styles.contextualNote}>{contextual('disclaimer')}</p>
+    </div>
+  );
 
+  const standardResult = (
+    <>
       <p className={styles.targetLine}>
         {t('output.targetLabel', {
           amount: formatCurrency(target, localeKey, { maximumFractionDigits: 0 }),
@@ -198,7 +217,10 @@ export function EmergencyFundCalculator() {
                   obligation, English acronym). Crosswalk §5.3. */}
               {tShared('scenarios.bankApyDisplay', {
                 label: tShared('scenarios.bank'),
-                rate: (bankApy * 100).toFixed(2),
+                rate: formatNumber(bankApy * 100, localeKey, {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                }),
               })}
             </p>
           </div>
@@ -218,13 +240,57 @@ export function EmergencyFundCalculator() {
           {tShared('warnings.over30Years')}
         </p>
       )}
+    </>
+  );
+
+  return (
+    <div className={styles.calculator}>
+      <div className={styles.inputsRow}>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-expenses`} className={styles.label}>
+            {t('inputs.monthlyExpensesLabel')}
+          </label>
+          <input {...expenses.inputProps(`${baseId}-expenses`)} className={styles.numberInput} />
+          {amountError(expenses.isInvalid, `${baseId}-expenses`)}
+          <span id={`${baseId}-expenses-help`} className={styles.help}>
+            {t('inputs.monthlyExpensesHelp')}
+          </span>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-savings`} className={styles.label}>
+            {t('inputs.monthlySavingsLabel')}
+          </label>
+          <input {...savings.inputProps(`${baseId}-savings`)} className={styles.numberInput} />
+          {amountError(savings.isInvalid, `${baseId}-savings`)}
+          <span id={`${baseId}-savings-help`} className={styles.help}>
+            {t('inputs.monthlySavingsHelp')}
+            {savings.isOpen ? null : (
+              <UsdEquivalentBadge
+                amount={savings.value}
+                locale={localeKey}
+                className={styles.usdEquivalent}
+              />
+            )}
+          </span>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-multiplier`} className={styles.label}>
+            {t('inputs.targetMultiplierLabel')}
+          </label>
+          <input {...months.inputProps(`${baseId}-multiplier`)} className={styles.numberInput} />
+          <span id={`${baseId}-multiplier-help`} className={styles.help}>
+            {t('inputs.targetMultiplierHelp')}
+          </span>
+        </div>
+      </div>
+
+      {hasInvalidAmount ? null : (
+        <div className={isWaiting ? styles.outputWaiting : styles.output}>
+          {presentation === 'contextual' ? contextualResult : standardResult}
+        </div>
+      )}
     </div>
   );
-}
-
-function clamp(n: number, min: number, max: number): number {
-  if (!Number.isFinite(n)) return min;
-  return Math.min(Math.max(n, min), max);
 }
 
 export default EmergencyFundCalculator;

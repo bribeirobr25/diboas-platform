@@ -6,13 +6,12 @@
     "landing": {
       "forBusiness": "Para empresas",
       "moneyTools": "Herramientas",
-      "strategies": "Estrategias",
       "futureYou": "Tu futuro",
       "about": "Acerca de",
       "protocols": "Protocolos",
       "market": "Mercado",
       "btcHistory": "Historia de BTC",
-      "learn": "Hablando claro",
+      "learn": "Aprender",
       "joinWaitlist": "Unirse a la lista"
     },
     "learn": {
@@ -242,6 +241,7 @@
     "shareVia": "Compartir vía:",
     "download": "Descargar"
   },
+  "needsScripts": "Esta parte necesita JavaScript. Puedes activarlo en los ajustes de tu navegador.",
   "notFound": {
     "title": "Página no encontrada",
     "message": "Lo sentimos, no pudimos encontrar la página que buscas.",

@@ -29,10 +29,22 @@ export const SUPPORTED_NAMESPACES = [
   'btc-history-ui',
   'common',
   'faq',
+  // /learn/gold-history (docs #392): glossary and the 22 stories
+  'gold-history',
+  // /learn/payment-history (docs #421): glossary and the nine stories
+  'payment-history',
+  // /learn/financial-crises (docs #422): glossary and the twelve stories
+  'financial-crises',
+  // Interface texts every story timeline shares (docs #421)
+  'story-timeline',
+  // The Learn stories in one catalogue (docs #387): read on the server, one entry per story
+  'stories',
   'landing-b2b',
   'landing-b2c',
   'landing-help',
   'learn',
+  // The Learn start page, its two areas and its search (docs #412): read on the server
+  'learn-library',
   'learn-compound-interest',
   'learn-money-objective',
   'learn-pay-yourself-first',
@@ -52,7 +64,6 @@ export const SUPPORTED_NAMESPACES = [
   'protocols',
   'security',
   'share',
-  'strategies',
   'tools-asset-history',
   'tools-card-fees',
   'tools-compound-interest',
@@ -63,6 +74,8 @@ export const SUPPORTED_NAMESPACES = [
   'tools-inflation-impact',
   'tools-money-jobs',
   'tools-retirement',
+  // The free workbook of Money Tools (docs #427): read on the server only
+  'tools-resources',
   'tools-shared',
   'tools-time-to-target',
   'waitlist',

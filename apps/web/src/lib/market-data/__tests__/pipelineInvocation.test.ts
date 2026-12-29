@@ -65,6 +65,8 @@ const WRITERS = [
   // plan MP-12: the weekly ETF record, and what the refresh PR says about it
   'market-data/publish-etf-weekly.mjs',
   'market-refresh/etf-note.mjs',
+  // temporary (5.1147 step J0): goes with its workflow; asks other sites once a day
+  'market-catalogue/source-check.mjs',
 ];
 
 describe('isDirectInvocation — the guard itself', () => {

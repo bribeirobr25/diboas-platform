@@ -9,7 +9,9 @@ interface LessonProgressBarProps {
   lessonId: string;
   /** Element IDs for the beat sections (must exist in the DOM). */
   beatIds: readonly string[];
-  /** Translated label per beat — used as anchor link aria-label. */
+  /** Visible heading of the list (already translated). */
+  heading: string;
+  /** Translated title per beat, the link text. */
   beatLabels: readonly string[];
   /** Translated accessible name for the progress nav landmark. */
   progressLabel: string;
@@ -21,12 +23,13 @@ interface LessonProgressBarProps {
 const VIEW_THRESHOLD = 0.5;
 
 /**
- * Sticky 3-segment progress bar that fills as the reader scrolls into each
- * beat. IntersectionObserver fires beat_viewed once per beat per session.
+ * "In this conversation": the three parts as an in-page list; the numbers fill in as the reader
+ * reaches each part. Not sticky (docs #393): the titles are full questions. IntersectionObserver fires beat_viewed once per beat per session.
  */
 export function LessonProgressBar({
   lessonId,
   beatIds,
+  heading,
   beatLabels,
   progressLabel,
   locale,
@@ -84,15 +87,11 @@ export function LessonProgressBar({
       aria-label={progressLabel}
       data-active-index={activeIndex}
     >
+      <p className={styles.heading}>{heading}</p>
       <ol className={styles.segments}>
         {beatIds.map((id, i) => (
-          <li
-            key={id}
-            className={styles.segment}
-            data-active={i <= activeIndex}
-            data-current={i === activeIndex}
-          >
-            <a href={`#${id}`} className={styles.anchor} aria-label={beatLabels[i]}>
+          <li key={id} className={styles.segment} data-active={i <= activeIndex}>
+            <a href={`#${id}`} className={styles.anchor}>
               <span className={styles.dot} aria-hidden="true">
                 {i + 1}
               </span>

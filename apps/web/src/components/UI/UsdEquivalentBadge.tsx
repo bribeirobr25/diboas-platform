@@ -15,7 +15,7 @@
 
 import { useTranslation } from '@diboas/i18n/client';
 import { marketDataService, LOCALE_CURRENCY } from '@/lib/market-data';
-import { formatCurrency } from '@/lib/compound-interest';
+import { formatNumber } from '@/lib/compound-interest';
 import type { SupportedLocale } from '@diboas/i18n/config';
 
 interface UsdEquivalentBadgeProps {
@@ -39,7 +39,7 @@ export function UsdEquivalentBadge({ amount, locale, className }: UsdEquivalentB
     <span className={className}>
       {intl.formatMessage(
         { id: 'tools-shared.labels.usdEquivalent' },
-        { usd: formatCurrency(usd, 'en', { maximumFractionDigits: 0 }) }
+        { usd: `$${formatNumber(usd, locale, { maximumFractionDigits: 0 })}` }
       )}
     </span>
   );

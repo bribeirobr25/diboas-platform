@@ -101,3 +101,34 @@ describe('calculateCompoundProjectionHedged — cadence coverage', () => {
     });
   }
 });
+
+describe('the exchange-rate change a panel names (docs #452)', () => {
+  // The sentence says that the dollar gains (`currencyNote`, here and in the emergency fund). These figures are set by
+  // hand in `market-data/constants.ts`: one below 0 fails here, and needs other words first (5.1190).
+  it.each([
+    ['en', 0],
+    ['pt-BR', 0.0621],
+    ['es', 0.0055],
+    ['de', 0.0055],
+  ] as const)('should be, in %s, the one inside the results: %d', (locale, change) => {
+    for (const years of [1, 5, 12, 40]) {
+      const out = calculateCompoundProjectionHedged({
+        amount: 100,
+        cadence: 'monthly',
+        years,
+        locale,
+      });
+      expect(out.depreciation).toBe(change);
+      for (const scenario of ['conservative', 'historical', 'optimistic'] as const) {
+        const { rate } = out.series.find((s) => s.scenario === scenario)!;
+        const inside = (1 + rate / 100) / (1 + SCENARIO_RATES[scenario] / 100) - 1;
+        expect(inside).toBeCloseTo(change, 10);
+      }
+    }
+  });
+
+  it('should be missing where the results hold none', () => {
+    const input = { amount: 100, cadence: 'monthly', years: 5, locale: 'de' } as const;
+    expect(calculateCompoundProjection(input).depreciation).toBeUndefined();
+  });
+});
