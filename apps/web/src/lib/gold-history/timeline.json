@@ -17,10 +17,10 @@
       ],
       "image": {
         "kind": "original",
-        "file": "/assets/gold-history/egypt-necklace.avif",
+        "file": "/assets/gold-history/egypt-necklace.webp",
         "width": 1200,
         "height": 960,
-        "sha256": "fd1c9b5c6888f9b599adaded485ac7d7eba3c5d7bc1e9ce4e7c105e8503f68fe",
+        "sha256": "ee8e88837f30db1e7112cc04b146ba669aa0a6019adfec3a2950bb7e3ecf0148",
         "source": "https://www.metmuseum.org/art/collection/search/544232",
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 16.1.3a, b. Purchase, Rogers Fund and Henry Walters Gift, 1916"
@@ -47,10 +47,10 @@
       ],
       "image": {
         "kind": "original",
-        "file": "/assets/gold-history/lydia-stater.avif",
+        "file": "/assets/gold-history/lydia-stater.webp",
         "width": 1200,
         "height": 900,
-        "sha256": "2e278552f04703aa1cdfbe390d9157db1af3c68ac0314a93e0d32d5b97f4f22a",
+        "sha256": "03a50412b4d529ed18cf3c05dac97aef4bd49953d4e2624d38904216fa363d31",
         "source": "https://www.metmuseum.org/art/collection/search/252457",
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 26.59.5. Gift of The American Society for the Excavation of Sardis, 1926"
@@ -73,10 +73,10 @@
       ],
       "image": {
         "kind": "original",
-        "file": "/assets/gold-history/gupta-coin.avif",
+        "file": "/assets/gold-history/gupta-coin.webp",
         "width": 700,
         "height": 652,
-        "sha256": "014e105203ee2420bfcd3dd841ca097e65a545879ab2cc8f0735496da894f5ba",
+        "sha256": "3aa7a8e809a0959d63ad26333c770643baca9ee090b32d9dac2b9928eded5a66",
         "source": "https://www.metmuseum.org/art/collection/search/39406",
         "license": "Public domain, The Met Open Access (CC0)",
         "credit": "The Metropolitan Museum of Art, 1990.319.2. Gift of Barbara Stoller-Miller, 1990"
@@ -197,10 +197,10 @@
       ],
       "image": {
         "kind": "original",
-        "file": "/assets/gold-history/california-miner.avif",
+        "file": "/assets/gold-history/california-miner.webp",
         "width": 1070,
         "height": 1200,
-        "sha256": "d58ef7799b5a01f4e478c14674e3a9fd37e9971165880695b8e7e40df46b45e8",
+        "sha256": "43b8ac1960fdf174c51c231ed215b6d655eee14d61af812f421dd2160f247bcd",
         "source": "https://www.getty.edu/art/collection/object/104CPR",
         "license": "CC0, Getty Open Content Program",
         "credit": "George H. Johnson, J. Paul Getty Museum, 84.XT.1564.13"
@@ -370,10 +370,10 @@
       ],
       "image": {
         "kind": "original",
-        "file": "/assets/gold-history/nixon-speech-page-10.avif",
+        "file": "/assets/gold-history/nixon-speech-page-10.webp",
         "width": 1440,
         "height": 1113,
-        "sha256": "a4103920b491db32d7dcc4fa226a2dc33f1aafd829cb5dccbce6a972d658c5bc",
+        "sha256": "42fc1879ed4aff7e420da62d00bb7ea96d29cc129b474f4a73b7b035d3a06594",
         "source": "https://catalog.archives.gov/id/567817968",
         "license": "Unrestricted, US National Archives",
         "credit": "Richard Nixon Presidential Library, US National Archives, NAID 567817968"
