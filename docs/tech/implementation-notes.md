@@ -1499,9 +1499,19 @@ Twenty-two short stories on one timeline, authored here (unlike Bitcoin, nothing
   literals. The class stands on the page and on the dialogs' backdrop, which is outside the page: without it a dialog has no
   colours. The section's ground is the drawings' own background colour;
   in forced colours the large year is left out, or it would show through the drawing.
-- **Pictures:** six authentic ones (AVIF, no metadata, rights read at the holding institution and kept in the data) and
-  sixteen drawings (SVG), which always carry the "not a historical image" label. No picture of a historical person or
-  scene is ever generated. A changed picture gets a new file name (`/assets/` is cached for a year) and a new checksum in `timeline.json`.
+- **Pictures (plan L25, docs #464, 2026-12-29):** four kinds in `lib/timelines/types.ts`. `original`: five authentic files
+  served as their holders gave them. `photo`: a photograph or scan made smaller (longest side at most 1,600 px, never
+  enlarged, `sourceWidth`/`sourceHeight` kept) and converted to WebP without metadata, with its credit, licence (and
+  licence address where the licence has a page) and source. `illustration`: an AI picture made for the page, its caption
+  says so in four languages, the line under it says "AI generated", and its WebP keeps one XMP, the IPTC
+  "trained algorithmic media" mark (`lib/timelines/aiMarker.ts`). `drawing`: an SVG with the "not a historical image"
+  label, left only on timelines not yet replaced. The line under a picture follows Bitcoin History
+  (`TimelineCredit.tsx`: author · licence · Original source; founder 2026-12-29). The old rule "no picture of a
+  historical person or scene is ever generated" is replaced by the founder's decision 8 (DR-2026-12-29-learn-new-look-
+  answers-5-to-10): the AI pictures show no historical person or scene and say what they are. A picture is never drawn
+  larger than its own pixels (`TimelinePicture`). A changed picture gets a new file name (`/assets/` is cached for a year)
+  and a new checksum in `timeline.json`. The derivation script and the originals' provenance are in the private docs
+  (plan L25, `L25_SIM/`); the platform keeps the derivatives and their checksums.
 - **Back into an open story returns to the line the reader left** (`TimelineStoryDialog`, only on the same history entry).
 - **What both timelines share lives in Bitcoin's folder:** the focus of a step (`focusPicture`), the mark of an enlarged page
   (`useZoomedMark`), the drag and the history hook. A change there is a change to both; gate TIMELINES-1 runs on both.

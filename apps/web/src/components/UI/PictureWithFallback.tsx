@@ -1,6 +1,6 @@
 'use client';
 /** A picture, always whole. If the file cannot be loaded, a frame with its description stays in its place. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 
 interface PictureWithFallbackProps {
@@ -17,6 +17,8 @@ interface PictureWithFallbackProps {
   fetchPriority?: 'high';
   /** Small vector files are served as they are. */
   unoptimized?: boolean;
+  /** E.g. a cap at the file's own pixels, so a small picture is never drawn larger. */
+  style?: CSSProperties;
 }
 
 export function PictureWithFallback({

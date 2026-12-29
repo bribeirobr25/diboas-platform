@@ -39,14 +39,14 @@
     "egypt-gold-jewellery": {
       "title": "Ein Schmuckstück, das mehr als Reichtum bedeutete",
       "lead": "Im alten Ägypten stand Gold für Macht, Glauben und Handwerkskunst, nicht nur für Reichtum.",
-      "dateLabel": "um 1887–1878 v. Chr.",
+      "dateLabel": "um 1887–1813 v. Chr.",
       "place": "Ägypten",
-      "whatHappened": "Die Halskette mit Brustschmuck, die Prinzessin Sithathoryunet zugeschrieben wird, stammt aus der Zeit um 1887–1878 v. Chr. Gold und farbige Steine bilden königliche und religiöse Motive. Das Stück wurde unter ihrem Schmuck in Lahun gefunden.",
+      "whatHappened": "Die Goldkrone der Prinzessin Sithathoryunet wurde 1914 in einer Nische ihres Grabes in Lahun gefunden, nahe der Pyramide König Sesostris’ II. Ein Goldreif mit eingelegten Rosetten trägt zwei hohe Goldfedern und vorn eine aufgerichtete Kobra, ein Zeichen des Königtums. Ihr Schmuck stammt aus der Zeit von etwa 1887 bis 1813 v. Chr.; die Ausgräber datierten die Krone in den späteren Teil dieser Zeit. Heute befindet sie sich im Ägyptischen Museum in Kairo.",
       "whyItMatters": "Denk an ein Erbstück: Was es einer Familie bedeutet, lässt sich nicht unbedingt am Metallpreis ablesen. Gold hatte schon lange vor heutigen Anlagemärkten eine symbolische und gesellschaftliche Bedeutung.",
       "limits": "Das königliche Schmuckstück verrät nicht, wie gewöhnliche Menschen in Ägypten Lebensmittel bezahlten oder was Gold überall wert war.",
-      "imageAlt": "Brustschmuck und Halskette mit Gold und farbigen Steinen",
-      "caption": "Brustschmuck und Halskette der Prinzessin Sithathoryunet, um 1887–1878 v. Chr.",
-      "keywords": "Sithathoryunet, Schmuck, altes Ägypten"
+      "imageAlt": "Goldenes königliches Diadem mit Blumenmotiven und einer aufgerichteten Kobra in der Mitte vor dunklem Hintergrund.",
+      "caption": "Goldkrone der Prinzessin Sithathoryunet aus ihrem Grab in Lahun, Ägypten, Mittleres Reich (ca. 1887–1813 v. Chr.); moderne Fotografie.",
+      "keywords": "Sithathoryunet, Krone, Diadem, Schmuck, Lahun, altes Ägypten"
     },
     "lydia-gold-coin": {
       "title": "Gold bekommt ein Zeichen",
@@ -80,8 +80,9 @@
       "whatHappened": "Gold aus Westafrika wurde entlang der Sahararouten gehandelt. Berichte über Mansa Musas Pilgerreise nach Mekka schildern, wie er in Kairo außergewöhnlich viel Gold verteilte und dessen Wert dort sank.",
       "whyItMatters": "Auch ein knappes Gut hat einen Marktpreis. Gelangt deutlich mehr davon auf einen bestimmten Markt, kann sich sein Wert dort ändern. Reisen und Handel verbinden weit entfernte Gemeinschaften.",
       "limits": "Die historischen Berichte erlauben keine genaue Mengen- oder Preisreihe. Dieser Fall beweist nicht, dass zusätzliches Gold überall dieselbe Wirkung hat.",
-      "imageAlt": "Schematische Wegstrecke zwischen drei Punkten mit goldenen Kreisen; keine Landkarte",
-      "keywords": "Mansa Musa, Sahara, Kairo, Pilgerreise"
+      "imageAlt": "Ausschnitt einer mittelalterlichen Karte: Ein gekrönter Herrscher auf einem Thron hält eine goldene Scheibe hoch, umgeben von katalanischer Schrift.",
+      "keywords": "Mansa Musa, Sahara, Kairo, Pilgerreise",
+      "caption": "Mansa Musa mit Gold im Katalanischen Weltatlas von 1375: eine mittelalterliche Darstellung, etwa 50 Jahre nach seiner Reise entstanden, kein Porträt nach dem Leben."
     },
     "brazil-minas-gold": {
       "title": "Der Reichtum aus dem Bergwerk kam nicht allen zugute",
@@ -91,8 +92,9 @@
       "whatHappened": "In der ersten Hälfte des 18. Jahrhunderts wuchs der Bergbau schnell, später ging er zurück. Er brachte der portugiesischen Krone Reichtum und Steuereinnahmen. Zugleich verstärkte er die Verschleppung und Versklavung afrikanischer Menschen. Siedlungen entstanden und wuchsen rund um den Abbau. Versklavte Schwarze Menschen und Menschen gemischter Herkunft machten zeitweise mehr als die Hälfte der Bevölkerung von Minas Gerais aus.",
       "whyItMatters": "Ein wertvolles Material verbessert nicht automatisch das Leben aller, die es fördern. Entscheidend ist, wer arbeitet, wer die Ressource kontrolliert und wem der Ertrag zugutekommt.",
       "limits": "Die Geschichte feiert nicht den Goldrausch, bewertet nicht sämtliche heutigen Bergwerke und ist kein Goldpreisvergleich.",
-      "imageAlt": "Schematisches Bergwerk und ungleicher Goldfluss",
-      "keywords": "Minas Gerais, Bergbau, Versklavung"
+      "imageAlt": "Gemälde von Arbeitern, die an einem Bach am Fuß felsiger Hügel mit Palmen Gold waschen.",
+      "keywords": "Minas Gerais, Bergbau, Versklavung",
+      "caption": "Goldwäsche am Itacolomi in Minas Gerais, gemalt von Johann Moritz Rugendas um 1820–1825: eine spätere Darstellung, nicht aus den 1690er-Jahren."
     },
     "british-convertibility-1821": {
       "title": "Ein Geldschein ist wieder ein Versprechen auf Gold",
@@ -102,8 +104,9 @@
       "whatHappened": "Von 1797 bis 1821 war die Bank of England vorübergehend von der Pflicht befreit, Banknoten in Gold einzutauschen. Das Münzgesetz von 1816 verankerte den Goldstandard gesetzlich. 1821 wurde die Einlösbarkeit wiederhergestellt.",
       "whyItMatters": "Denk an eine Quittung, die sich nach bestimmten Regeln gegen einen bestimmten Stoff eintauschen lässt. Das Versprechen beeinflusst die Nutzung des Scheins; die Institution muss es jedoch einlösen können.",
       "limits": "Die Einlösbarkeit in Gold garantierte keine stabilen Preise, keinen gleichen Zugang und keine Krisenfreiheit. Die Daten betreffen Großbritannien, nicht alle Länder.",
-      "imageAlt": "Schematischer Geldschein mit Goldbarren verbunden",
-      "keywords": "Bank of England, Goldstandard, Einlösbarkeit"
+      "imageAlt": "Goldmünze mit dem Profil König Georgs IV. mit Lorbeerkranz.",
+      "keywords": "Bank of England, Goldstandard, Einlösbarkeit",
+      "caption": "Ein goldener Sovereign König Georgs IV. von 1821, dem Jahr, in dem die Bank of England ihre Noten wieder in Gold einlöste."
     },
     "california-gold-rush": {
       "title": "Ein Goldfund war erst der Anfang",
@@ -125,8 +128,9 @@
       "whatHappened": "Der Abbau immer tiefer liegender Vorkommen verlangte Kapital, Arbeitskräfte, Maschinen und Belüftung. Der Bergbau veränderte Wanderungsbewegungen, Industrie und Infrastruktur. Die Bergwerke waren auf Schwarze Wanderarbeiter angewiesen, die sehr niedrige Löhne erhielten, und hinterließen bleibende Umweltschäden.",
       "whyItMatters": "Auch Gold im Tresor hat eine materielle Geschichte. Sein Preis verrät nichts über das Leben der Menschen, die es förderten, oder über spätere Kosten für Boden und Wasser.",
       "limits": "Das Datum des Goldfunds beschreibt nicht jedes Bergwerk oder alle Arbeitsbedingungen. Es beweist auch nicht, dass stärkerer Abbau allen zugutekommt.",
-      "imageAlt": "Schematische Stadt über einem tiefen Bergwerksschacht und Wasser",
-      "keywords": "Johannesburg, Goldfeld, Bergwerk"
+      "imageAlt": "Schwarz-Weiß-Foto einer Gruppe von Bergleuten, die unter Tage neben einem Förderwagen auf Schienen posieren.",
+      "keywords": "Johannesburg, Goldfeld, Bergwerk",
+      "caption": "Arbeiter in einer südafrikanischen Goldmine, fotografiert zwischen etwa 1890 und 1923. Das Archiv nennt die Mine nicht; es ist nicht der 1886 entdeckte Ort."
     },
     "uk-leaves-gold": {
       "title": "Ein Versprechen kann sich ändern",
@@ -136,8 +140,9 @@
       "whatHappened": "Das britische System band das Pfund Sterling zu einem festen Preis an Goldbarren. Diese Bindung aufrechtzuerhalten wurde immer schwieriger; im September 1931 wurde sie ausgesetzt. Die Geldscheine blieben im Umlauf, aber ihre Beziehung zu Gold änderte sich.",
       "whyItMatters": "Ein Umtauschversprechen ist eine von Institutionen getragene Regel. Es hängt davon ab, ob sie diese erfüllen können. Auch wenn sich die Währungsordnung ändert, kann Geld weiterhin für tägliche Zahlungen dienen.",
       "limits": "Der Fall beweist nicht, dass eine Währungsordnung immer besser ist als eine andere oder dass sich alle Ersparnisse gleichartig änderten.",
-      "imageAlt": "Schematischer Geldschein mit unterbrochener Goldbindung",
-      "keywords": "Pfund Sterling, Goldstandard, 1931"
+      "imageAlt": "Gedruckte Seite eines britischen Gesetzes von 1931 mit der Überschrift Gold Standard (Amendment) Act.",
+      "keywords": "Pfund Sterling, Goldstandard, 1931",
+      "caption": "Das Gesetz zur Änderung des Goldstandards vom 21. September 1931, das das Recht beendete, Gold bei der Bank of England zu kaufen. Seite 340 des verabschiedeten Gesetzes."
     },
     "us-gold-reserve-act": {
       "title": "Die Goldregeln ändern sich im eigenen Land",
@@ -147,8 +152,9 @@
       "whatHappened": "Die Maßnahmen von 1933 beendeten die inländische Goldeinlösung und beschränkten den privaten Besitz vieler Formen von Währungsgold, mit Ausnahmen. Der Gold Reserve Act von 1934 übertrug das Währungsgold der Federal Reserve an das US-Finanzministerium. Der amtliche Preis stieg von 20,67 auf 35 US-Dollar je Feinunze.",
       "whyItMatters": "Besitzregeln, Einlösbarkeit und amtliche Preise sind etwas anderes als der Marktwert eines Gegenstands. Diese Unterschiede helfen zu verstehen, was geldpolitische Entscheidungen für Haushalte und Institutionen bedeuteten.",
       "limits": "Es geht um eine konkrete historische US-Politik mit Ausnahmen, nicht um eine weltweite Regel, aktuelle Rechtsberatung oder ein Zeichen für eine bevorstehende Wiederholung.",
-      "imageAlt": "Schematische Übertragung von Gold zwischen institutionellen Tresoren",
-      "keywords": "Gold Reserve Act, Roosevelt, Finanzministerium"
+      "imageAlt": "Die erste Seite des Gold Reserve Act von 1934 in den gedruckten Statutes at Large.",
+      "keywords": "Gold Reserve Act, Roosevelt, Finanzministerium",
+      "caption": "Der Gold Reserve Act von 1934, abgedruckt in den Statutes at Large, Band 48, Seite 337."
     },
     "bretton-woods": {
       "title": "Länder vereinbaren, wie ihre Währungen zusammenhängen",
@@ -170,8 +176,9 @@
       "whatHappened": "Der London Gold Pool hatte amtliche Reserven eingesetzt, um den offiziellen Goldpreis in US-Dollar zu stützen. Nach seinem Zusammenbruch vereinbarten die sieben verbleibenden Mitglieder ein zweistufiges System: Amtliche Währungsgeschäfte konnten zum offiziellen Preis weiterlaufen, während der private Markt seinen eigenen Preis bestimmte.",
       "whyItMatters": "Denk an eine amtliche Bewertungsregel und an den Betrag, den jemand in einem Geschäft tatsächlich anbietet. Beide beziehen sich möglicherweise auf Gold, beschreiben aber unterschiedliche Geschäfte. Die Bezeichnung allein reicht zum Vergleich nicht.",
       "limits": "Das System vereinheitlichte die Preise nicht und beseitigte den Druck auf die amtliche Regelung nicht. Es zeigt auch nicht, wie eine Privatperson Dollar zum offiziellen Goldpreis hätte tauschen können.",
-      "imageAlt": "Schematischer Goldbarren mit amtlichem und privatem Transaktionsweg",
-      "keywords": "London Gold Pool, zweistufig, Preis"
+      "imageAlt": "Ein Goldbarren liegt zwischen zwei offenen Kontobüchern auf einem alten Londoner Schreibtisch.",
+      "keywords": "London Gold Pool, zweistufig, Preis",
+      "caption": "KI-generierte Illustration des zweigeteilten Goldmarkts; keine Archivaufnahme."
     },
     "gold-window-1971": {
       "title": "Das amtliche Goldversprechen endet",
@@ -193,8 +200,9 @@
       "whatHappened": "Die gemeinsame Erklärung bestätigte Gold als Teil der Währungsreserven und legte einen Rahmen für geplante Verkäufe und damit zusammenhängende Geschäfte fest. Dadurch sollte die Unsicherheit über nicht abgestimmte amtliche Verkäufe sinken; ein privater Goldpreis wurde nicht festgesetzt.",
       "whyItMatters": "Ändert ein großer Marktteilnehmer sein Kauf- oder Verkaufsverhalten, können andere darauf achten. Zu verstehen, wer handelt und warum, ist etwas anderes als zu wissen, in welche Richtung sich der Preis bewegt.",
       "limits": "Die Erklärung galt für ihre Unterzeichner und einen bestimmten Zeitraum. Sie war kein weltweites Verkaufsverbot und keine Garantie für Preise oder Erträge.",
-      "imageAlt": "Mehrere Banktresore durch ein Vereinbarungsdokument verbunden, schematisch",
-      "keywords": "Central Bank Gold Agreement, EZB, Verkäufe"
+      "imageAlt": "Drei geschlossene Dokumentenmappen und ein Goldbarren auf einem Konferenztisch.",
+      "keywords": "Central Bank Gold Agreement, EZB, Verkäufe",
+      "caption": "KI-generierte Illustration der Zusammenarbeit der Zentralbanken beim Gold; kein Foto des Abkommens von 1999."
     },
     "gold-trust-shares": {
       "title": "Gold kann auch als Anteil erscheinen",
@@ -204,8 +212,9 @@
       "whatHappened": "Der später als SPDR Gold Trust bekannte Trust hielt Gold und gab Anteile aus, von denen jeder für einen kleinen Teil des Trusts steht. Seine Berichte erläutern, dass er dem Goldpreis abzüglich der Kosten folgen soll und dass nur große zugelassene Firmen neue Anteile ausgeben lassen oder an den Trust zurückgeben können.",
       "whyItMatters": "Ein Anteil auf Papier oder Bildschirm ist nicht dasselbe wie ein Ring oder Barren in der eigenen Hand. Sein Wert hängt von Goldpreis, Kosten, rechtlichen Bedingungen und Marktverhältnissen ab. Verschiedene Besitzformen haben unterschiedliche Folgen.",
       "limits": "Dieses historische Produkt ist keine Empfehlung, steht nicht für alle Goldfonds und garantiert weder Zugriff auf Barren noch Gewinne oder Sicherheit.",
-      "imageAlt": "Gold im Tresor und drei getrennte Anteilsnachweise, schematisch",
-      "keywords": "SPDR Gold Trust, Anteile, Goldfonds"
+      "imageAlt": "Eine Person schreibt in ein Notizbuch neben einem alten Computer und einem goldfarbenen Briefbeschwerer.",
+      "keywords": "SPDR Gold Trust, Anteile, Goldfonds",
+      "caption": "KI-generierte Illustration eines Anlegers, der über börsengehandelte Anteile Zugang zu Gold erwägt; kein Foto der Einführung."
     },
     "london-electronic-benchmark": {
       "title": "Wie ein Referenzpreis entsteht",
@@ -215,8 +224,9 @@
       "whatHappened": "Der unabhängige Administrator brachte Käufer und Verkäufer in einer Auktion zusammen, um einen Referenzpreis für in London geliefertes Gold zu ermitteln. Die Referenz wird an Märkten verwendet, ist jedoch nicht der Preis jedes Schmuckstückkaufs oder -verkaufs.",
       "whyItMatters": "Fragt jemand nach dem Wert eines Rings, ist der Referenzpreis für Feingold nur ein Teil der Antwort. Gewicht, Reinheit, Verarbeitung, Gebühren und das Angebot eines Käufers können abweichen.",
       "limits": "Ein Referenzpreis garantiert keinen Handelspreis und sagt keinen Gewinn voraus; historische Daten dürfen auch nicht zwangsläufig frei weitergegeben werden. Hier geht es um eine datierte Änderung, nicht um einen Live-Kurs.",
-      "imageAlt": "Schematische Kauf- und Verkaufsangebote treffen sich am Gold",
-      "keywords": "LBMA, London Gold Fixing, Referenzpreis"
+      "imageAlt": "Ein Goldbarren vor unscharfen Bildschirmen und den Händen eines Händlers.",
+      "keywords": "LBMA, London Gold Fixing, Referenzpreis",
+      "caption": "KI-generierte Illustration der elektronischen Goldpreisermittlung; kein Foto der ersten Auktion."
     },
     "india-gold-schemes": {
       "title": "Schmuck aufzubewahren und einen Finanzanspruch zu besitzen sind zwei Dinge",
@@ -226,8 +236,9 @@
       "whatHappened": "Die Regierung startete ein Goldeinlagenprogramm, ein Programm staatlicher goldbezogener Anleihen und ein Programm indischer Goldmünzen. Es waren unterschiedliche Regelungen: Einlagen geeigneten Metalls, staatlich begebene goldbezogene Finanzansprüche und Münzen. Ziel war, inländische Bestände zu mobilisieren und die Abhängigkeit von Goldimporten zu verringern.",
       "whyItMatters": "Ein Familienerbstück, ein Einlagenvertrag und eine Anleihe sind nicht dasselbe. Beim Erbstück zählt womöglich der persönliche Wert; die anderen haben Bedingungen zu Zahlungen, Kosten, Laufzeit und Rückzahlung.",
       "limits": "Die Ankündigung beschreibt den Start 2015, nicht die heutige Verfügbarkeit oder Eignung. Sie beweist weder, dass alle Haushalte teilnahmen, noch dass Gold immer Zinsen bringt oder Familien ihren Schmuck abgeben sollten.",
-      "imageAlt": "Drei schematische Gegenstände: Schmuck, Einlagenbeleg und Anleihe",
-      "keywords": "Gold Monetisation, goldbezogene Staatsanleihen, Schmuck"
+      "imageAlt": "Eine Hand hält vier schmale Goldreifen über einer Bettdecke.",
+      "keywords": "Gold Monetisation, goldbezogene Staatsanleihen, Schmuck",
+      "caption": "Vier Goldreifen, fotografiert 2012."
     },
     "shanghai-gold-benchmark": {
       "title": "Eine Goldreferenz in einer anderen Währung",
@@ -237,8 +248,9 @@
       "whatHappened": "Die Börse führte ein Verfahren ein, in dem zugelassene Kauf- und Verkaufsinteressen über mehrere Runden angenähert wurden. Der Referenzpreis lautete auf chinesische Yuan und stand damit in einem anderen Kontext als der Londoner Dollarpreis.",
       "whyItMatters": "Stell dir zwei Goldabrechnungen vor, eine in Yuan und eine in Dollar. Zum Vergleich brauchst du Gewichtseinheit, Wechselkurs, Zeitpunkt und Marktbedingungen. Ein Unterschied kann mehr widerspiegeln als das Metall allein.",
       "limits": "Die Börsenankündigung ist weder eine unabhängige Bewertung ihrer Überlegenheit noch ein Nachweis, dass alle Preise austauschbar sind oder eine Währung eine andere ersetzen wird.",
-      "imageAlt": "Zwei schematische Marktabrechnungen mit einem Goldbarren verbunden",
-      "keywords": "Shanghai Gold Exchange, Yuan, Referenzpreis"
+      "imageAlt": "Gebäude der Shanghai Gold Exchange hinter Bäumen und abgestellten Fahrrädern.",
+      "keywords": "Shanghai Gold Exchange, Yuan, Referenzpreis",
+      "caption": "Shanghai Gold Exchange, fotografiert am 20. Juni 2025; keine Aufnahme der Einführung des Referenzpreises 2016."
     },
     "gold-agreement-ends": {
       "title": "Eine Vereinbarung läuft aus",
@@ -248,8 +260,9 @@
       "whatHappened": "Seit dem ersten Abkommen von 1999 habe sich der Markt weiterentwickelt, unter anderem mit höherer Liquidität und einer breiteren Anlegerbasis. Gold bleibe ein wichtiger Reservewert, auch wenn die formelle Abstimmung nicht erneuert werde, erklärten die Unterzeichner.",
       "whyItMatters": "Eine Institution kann die Verwaltung eines Vermögenswerts ändern, ohne ihn für bedeutungslos zu erklären. Man sollte zwischen dem Vermögenswert, seinem Bestand und der jeweiligen Verwaltungsvereinbarung unterscheiden.",
       "limits": "Die Entscheidung bedeutete nicht, dass alle Zentralbanken aufhörten, Gold zu halten oder damit zu handeln. Sie legte auch keine einheitliche künftige Politik oder Preisentwicklung fest.",
-      "imageAlt": "Schematisches auslaufendes Abkommen; Gold verbleibt im Tresor",
-      "keywords": "EZB, Zentralbank-Goldvereinbarung, Ablauf"
+      "imageAlt": "Hände stellen eine geschlossene Mappe in ein Archivregal; im Hintergrund sind Goldbarren in einem Tresor zu sehen.",
+      "keywords": "EZB, Zentralbank-Goldvereinbarung, Ablauf",
+      "caption": "KI-generierte Illustration zum Ende des Abkommens, während Gold ein Reservewert bleibt."
     },
     "zimbabwe-zig": {
       "title": "Eine neue Währung trägt Gold im Namen",
@@ -259,8 +272,9 @@
       "whatHappened": "In einem Bericht des IWF wurde der ZiG als Währung beschrieben, die durch einen Korb aus Fremdwährungen und Edelmetallen bei der Zentralbank verankert ist. Seine Einführung ging mit Änderungen der Wechselkurs- und Geldpolitik einher. Diese Währungsregelung ist nicht dasselbe wie die Bezahlung eines Einkaufs mit einer Goldmünze.",
       "whyItMatters": "Eine Familie kann in einer Währung bezahlt werden, deren Konzept sich auf Reserven stützt. Im Alltag zählt, was sie damit kaufen kann und wie Kaufkraft und Wechselkursregeln tatsächlich funktionieren.",
       "limits": "Die Einführung garantierte weder Stabilität noch die Einlösung in einen physischen Goldbarren für jeden Inhaber oder einen künftigen Goldstandard in anderen Ländern. Am 27. September 2024, weniger als sechs Monate später, verlor der ZiG zum offiziellen Wechselkurs gegenüber dem US-Dollar an einem Tag rund 43% an Wert.",
-      "imageAlt": "Schematische neue Banknote über einem Korb aus Fremdwährungen und Gold",
-      "keywords": "ZiG, Zimbabwe Gold, Reserven, Währung"
+      "imageAlt": "Die Skyline von Harare über grünen Baumkronen, mit dem Turm der Zentralbank Simbabwes nahe der Bildmitte.",
+      "keywords": "ZiG, Zimbabwe Gold, Reserven, Währung",
+      "caption": "Reserve Bank of Zimbabwe in Harare, fotografiert im Juli 2010, vor Einführung des ZiG."
     },
     "gold-in-things-2026": {
       "title": "Gold liegt nicht nur im Tresor",
@@ -270,8 +284,9 @@
       "whatHappened": "Elektrische Leitfähigkeit und Korrosionsbeständigkeit machen Gold bei der Herstellung nützlich. Der Bericht unterscheidet weltweite Verwendungsbereiche: Der Verbrauch in der Elektronik blieb in den ersten neun Monaten 2025 gegenüber dem gleichen Zeitraum 2024 unverändert, während er bei Schmuck sank. Abbau, Raffination und Recycling beeinflussen ebenfalls das Angebot.",
       "whyItMatters": "Ein Ring, ein elektronisches Bauteil und ein Barren können aus unterschiedlichen Gründen dasselbe Metall enthalten. Goldnachfrage entsteht nicht nur bei Staaten oder Anlegern; auch andere Nutzungen und Angebotsentscheidungen zählen.",
       "limits": "Es handelt sich um Schätzungen für bestimmte Zeiträume, nicht um Live-Nachfrage, eine Preisprognose oder eine Empfehlung zum Goldbesitz.",
-      "imageAlt": "Schematischer Ring, Leiterplatte und Goldbarren",
-      "keywords": "USGS, Elektronik, Schmuck, Recycling"
+      "imageAlt": "Nahaufnahme eines kleinen metallenen Elektronikbauteils mit einem dünnen, angebondeten Golddraht.",
+      "keywords": "USGS, Elektronik, Schmuck, Recycling",
+      "caption": "Ein kleines elektronisches Bauteil mit einem feinen Golddraht, fotografiert 2018: ein Beispiel für Gold in der Industrie, kein Bild aus dem Bericht von 2026."
     },
     "gold-reserves-report-2026": {
       "title": "Gold gehört weiterhin zu den amtlichen Reserven",
@@ -281,8 +296,9 @@
       "whatHappened": "Die EZB schätzte den Goldanteil an den gesamten amtlichen Reserven, die in dieser Kennzahl Devisen- und Goldbestände umfassen, Ende 2025 auf 27%. Der Marktwert bereits vorhandenen Goldes ändert sich mit dem Preis; auch Käufe und Verkäufe können den Anteil beeinflussen. Die EZB führt einen großen Teil des Anstiegs auf Bewertungseffekte zurück; bei konstantem Goldpreis von Ende 2023 hätte der geschätzte Anteil 16% betragen.",
       "whyItMatters": "Steigt der Preis eines vorhandenen Vermögenswerts, kann der Vermögenssaldo einer Familie höher erscheinen, obwohl nichts zusätzlich eingezahlt wurde. Zentralbankreserven sind etwas anderes als Haushaltsgeld, aber die Unterscheidung zwischen Menge und Marktwert hilft beim Verständnis beider Zahlen.",
       "limits": "Der datierte Bericht ist keine Goldpreisprognose, kein Hinweis auf das bevorstehende Verschwinden des Dollars und kein Beleg dafür, dass Haushalte Zentralbanken nachahmen sollten. Währungsreserven und Währungsnutzung messen Verschiedenes. Physisches Gold zahlt von sich aus keine Zinsen und kann Lagerkosten verursachen.",
-      "imageAlt": "Schematische Waage aus Gold- und Währungsreserven; kein quantitatives Diagramm",
-      "keywords": "EZB, amtliche Reserven, Bewertung, 2025"
+      "imageAlt": "Reihen gestapelter Goldbarren in einem Tresor, dessen Wände mit Unterschriften bedeckt sind.",
+      "keywords": "EZB, amtliche Reserven, Bewertung, 2025",
+      "caption": "Goldbarren im Lager der US-Münzprägeanstalt in West Point, 2011: ein Tresor, wie ihn Reserven brauchen, nicht die Reserven, die der Bericht von 2026 zählt."
     }
   }
 }

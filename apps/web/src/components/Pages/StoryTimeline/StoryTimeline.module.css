@@ -464,6 +464,11 @@
 }
 
 /* A drawing repeats what the stage has just shown: small, so that the text begins on the first screen. */
+.credit {
+  display: block;
+  margin-top: var(--spacing-xs);
+}
+
 .frameDrawing {
   aspect-ratio: 16 / 9;
   width: 100%;

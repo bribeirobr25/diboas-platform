@@ -194,9 +194,9 @@ export const PAGE_SEO_CONFIG = {
   // Gold history (docs #392). English fallback only: the localized texts are the gold-history catalogue's page.*
   // (timelineSeo.test.ts keeps these literals equal to them).
   'learn/gold-history': {
-    title: "Gold history: from an ancient necklace to today's markets",
+    title: "Gold history: from an ancient crown to today's markets",
     description:
-      'From a necklace to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
+      'From a royal crown to money, reserves and modern markets: 22 short stories about gold, with sources. No price predictions or investment recommendations.',
     keywords: ['gold history', 'history of gold', 'gold standard history', 'gold and money'],
   },
   // Payment history (docs #421). English fallback only: the localized texts are the payment-history catalogue's page.*

@@ -11,19 +11,26 @@
       "terms": [],
       "sources": [
         {
-          "name": "The Metropolitan Museum of Art: Pectoral and necklace of Sithathoryunet",
-          "url": "https://www.metmuseum.org/art/collection/search/544232"
+          "name": "The Metropolitan Museum of Art: Wig rings of Sithathoryunet",
+          "url": "https://www.metmuseum.org/art/collection/search/656816"
+        },
+        {
+          "name": "Guy Brunton, Lahun I: The Treasure (1920)",
+          "url": "https://archive.org/details/lahun-i.-the-treasure"
         }
       ],
       "image": {
-        "kind": "original",
-        "file": "/assets/gold-history/egypt-necklace.webp",
-        "width": 1200,
-        "height": 960,
-        "sha256": "ee8e88837f30db1e7112cc04b146ba669aa0a6019adfec3a2950bb7e3ecf0148",
-        "source": "https://www.metmuseum.org/art/collection/search/544232",
-        "license": "Public domain, The Met Open Access (CC0)",
-        "credit": "The Metropolitan Museum of Art, 16.1.3a, b. Purchase, Rogers Fund and Henry Walters Gift, 1916"
+        "kind": "photo",
+        "file": "/assets/gold-history/egypt-gold-jewellery.webp",
+        "width": 1579,
+        "height": 1600,
+        "sha256": "0965aa9162209aac7f994197b78c58f6807d3e88169e82188246f99988ae126e",
+        "sourceWidth": 4043,
+        "sourceHeight": 4096,
+        "source": "https://commons.wikimedia.org/wiki/File:Crown_of_Sithathoriunet.png",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Udimu"
       },
       "related": []
     },
@@ -102,11 +109,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/route.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "08105c3979600e6b25f3228f655e29f508178e67ef70c4e2904ebf1011afba74"
+        "kind": "photo",
+        "file": "/assets/gold-history/mali-gold-trade.webp",
+        "width": 1600,
+        "height": 1141,
+        "sha256": "0635a84bd56851e86e74539e0f39cabb8ea6424a9797cd952fc330d7da8c0583",
+        "sourceWidth": 3712,
+        "sourceHeight": 2647,
+        "source": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+        "license": "Public domain",
+        "credit": "Attributed to Abraham Cresques"
       },
       "related": []
     },
@@ -133,11 +145,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/mine.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "fafcccea1c3e86f0411591911ad5abac8c4d7132eec2d3e4283177a2ddc5df1f"
+        "kind": "photo",
+        "file": "/assets/gold-history/brazil-minas-gold.webp",
+        "width": 510,
+        "height": 752,
+        "sha256": "120f3179e33aab2150d36774976d89cf6174a1dac669c8065b2ec4bdbad2e894",
+        "sourceWidth": 510,
+        "sourceHeight": 752,
+        "source": "https://commons.wikimedia.org/wiki/File:Rugendas_-_Lavage_du_Mineral_d%27Or_-_pres_de_la_Montagne_Itacolumi.jpg",
+        "license": "Public domain",
+        "credit": "Johann Moritz Rugendas"
       },
       "related": []
     },
@@ -160,11 +177,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/exchange.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "646857d0170f97c68c0052394c4c7bf794b8963adc232858742a7484ca703fb0"
+        "kind": "photo",
+        "file": "/assets/gold-history/british-convertibility-1821.webp",
+        "width": 1600,
+        "height": 1600,
+        "sha256": "aaaf2547fa810cd6a5f2dd278a4e86d061cd51256736f94d138dddcbcb387373",
+        "sourceWidth": 2048,
+        "sourceHeight": 2048,
+        "source": "https://www.metmuseum.org/art/collection/search/210804",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "Benedetto Pistrucci / The Metropolitan Museum of Art, 2001.217.15"
       },
       "related": ["uk-leaves-gold"],
       "tool": "inflation"
@@ -234,11 +257,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/shaft.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "d2a1fc37a9ea6d79c03e61b02aa151b6eb2bb9e3f4e12f30ca637ebc44de7ab8"
+        "kind": "photo",
+        "file": "/assets/gold-history/witwatersrand.webp",
+        "width": 640,
+        "height": 495,
+        "sha256": "fe444f1b1e6aef828680933cb16be275c8dbc94507bf7704b1c5bd5caa37a92e",
+        "sourceWidth": 640,
+        "sourceHeight": 495,
+        "source": "https://www.loc.gov/item/2001705558/",
+        "license": "No known restrictions (Library of Congress)",
+        "credit": "Frank and Frances Carpenter Collection, Library of Congress"
       },
       "related": []
     },
@@ -265,11 +293,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/broken.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "7277b44c25bd76a1ec984f51123ec3b0c087989b9a667a309e557f472c05370e"
+        "kind": "photo",
+        "file": "/assets/gold-history/uk-leaves-gold.webp",
+        "width": 1049,
+        "height": 1600,
+        "sha256": "8be38d88970f11f4048213aa379da075422d19fd095d02bfa94803a4ff930fbc",
+        "sourceWidth": 1180,
+        "sourceHeight": 1800,
+        "source": "https://www.legislation.gov.uk/ukpga/Geo5/21-22/46/enacted",
+        "license": "Contains public sector information licensed under the Open Government Licence v3.0",
+        "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "credit": "legislation.gov.uk, The National Archives"
       },
       "related": ["british-convertibility-1821"]
     },
@@ -292,11 +326,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/vault.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "51704f417051f82b01b9abee62b68937cff3a6ee4f32d7b5cf1d424dd5d32403"
+        "kind": "photo",
+        "file": "/assets/gold-history/us-gold-reserve-act.webp",
+        "width": 1185,
+        "height": 1600,
+        "sha256": "ab9cc5c83b6a7ea3f94bbfdd6283101afdb7535876e7f24c1f127ae1fa7b8dc0",
+        "sourceWidth": 1596,
+        "sourceHeight": 2155,
+        "source": "https://www.govinfo.gov/app/details/STATUTE-48/STATUTE-48-Pg337",
+        "license": "Public domain",
+        "credit": "US Government Publishing Office"
       },
       "related": ["bretton-woods", "gold-window-1971"]
     },
@@ -346,11 +385,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/split.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "285261b62c99ec97407c640fad4d3169c70da7265f378ab34a3a7e8b52825b99"
+        "kind": "illustration",
+        "file": "/assets/gold-history/two-tier-gold-market.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "18025407bf8cf9ad5b0bdbef50d836a36d7ffacc6d9da5b7ecf5c9390d578316",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["gold-window-1971"]
     },
@@ -401,11 +442,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/agreement.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "2704c784b7fae6f32714d7c2eb47659d576d9f26ffe9fd0382a8ea07f8d47195"
+        "kind": "illustration",
+        "file": "/assets/gold-history/central-bank-gold-agreement.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "0ffa66bff1134145039b82807fcb02f91e45d81bedbc9ba2ad8bc61d24bd58fd",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["gold-agreement-ends"]
     },
@@ -428,11 +471,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/shares.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "267f0e438830955d2bb87f7679ff66186652af27b39f50ef5060ebeffd9bc579"
+        "kind": "illustration",
+        "file": "/assets/gold-history/gold-trust-shares.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "6783b00e7a9d7e631151e0a7044859309bd842a485628708201248c85436e95d",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": []
     },
@@ -459,11 +504,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/auction.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "66dd5fb5548a2d546dd27e2323aeec2d80d979b889e690f934a6790020401422"
+        "kind": "illustration",
+        "file": "/assets/gold-history/london-electronic-benchmark.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "a16f0850bece055a2c61f433ee1e22050b352a0440ce4722fe68e0fff70caeda",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["shanghai-gold-benchmark"]
     },
@@ -486,11 +533,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/forms.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "83b75358c68bf00fa39b495d09b00e728d518f10171aff4779ff6763d230b5e8"
+        "kind": "photo",
+        "file": "/assets/gold-history/india-gold-schemes.webp",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "f4b4654b29488528a625d7666290d91289bed549607895b52c46f8730c8fd57b",
+        "sourceWidth": 2592,
+        "sourceHeight": 1944,
+        "source": "https://commons.wikimedia.org/wiki/File:4_bangles.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "credit": "Bhaskaranaidu"
       },
       "related": []
     },
@@ -513,11 +566,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/currency.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "9c17a12c3aa883f8fae93d44d2b0bc5fa201b414985062052cb7075db3838de0"
+        "kind": "photo",
+        "file": "/assets/gold-history/shanghai-gold-benchmark.webp",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "86c5f99f10cd25843461a69f756c27dfd6c46348a1203b7d7129ce155f547f03",
+        "sourceWidth": 4096,
+        "sourceHeight": 3072,
+        "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%BB%84%E9%87%91%E4%BA%A4%E6%98%93%E6%89%80_20250620.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "credit": "Jason2016426"
       },
       "related": ["london-electronic-benchmark"]
     },
@@ -536,11 +595,13 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/expire.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "b06cc6a1351b4fd670927b0f50a21ee4dd7f696409eaad96a3e0ffbf4b05db2e"
+        "kind": "illustration",
+        "file": "/assets/gold-history/gold-agreement-ends.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "f0d79df41b3d17e9805182817e0195d5c17f330f070101ebc0c7ba5429ba50ea",
+        "sourceWidth": 1672,
+        "sourceHeight": 941
       },
       "related": ["central-bank-gold-agreement", "gold-reserves-report-2026"]
     },
@@ -567,11 +628,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/basket.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "8b9bf5317c074548f5055df044f8620aa24dd83cabcabed65daaa7b4c778d2ab"
+        "kind": "photo",
+        "file": "/assets/gold-history/zimbabwe-zig.webp",
+        "width": 1600,
+        "height": 1071,
+        "sha256": "2d1443efe2808daa7c638b15e8ab6d895eaa910d21bd908d435defbb74980c20",
+        "sourceWidth": 2988,
+        "sourceHeight": 2000,
+        "source": "https://commons.wikimedia.org/wiki/File:Reserve_Bank_of_Zimbabwe_F.png",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "credit": "Baynham Goredema, “Reserve Bank of Zimbabwe”"
       },
       "related": [],
       "article": "monetary-reforms"
@@ -595,11 +662,17 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/uses.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "945a0556f338cb5ff16684b0832b51c20df96539f31b717b00e90eab5eb7480d"
+        "kind": "photo",
+        "file": "/assets/gold-history/gold-in-things-2026.webp",
+        "width": 1189,
+        "height": 1600,
+        "sha256": "38bf7947f4a5e8fb53ea0278d800b6090b58e92d05cd44e173e2c86a56fcd8e7",
+        "sourceWidth": 1784,
+        "sourceHeight": 2400,
+        "source": "https://commons.wikimedia.org/wiki/File:OA7_wire_bonding.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "credit": "Mister rf"
       },
       "related": []
     },
@@ -618,11 +691,16 @@
         }
       ],
       "image": {
-        "kind": "drawing",
-        "file": "/assets/gold-history/reserve.svg",
-        "width": 1440,
-        "height": 810,
-        "sha256": "36bbce935dea263b796a6353a23917a43b9990bf6d8f077c408acc36ebe8809f"
+        "kind": "photo",
+        "file": "/assets/gold-history/gold-reserves-report-2026.webp",
+        "width": 1600,
+        "height": 900,
+        "sha256": "969be3b9d66b3e1e921cd5b8f9028698c684ccf926a3d17f2dc0e4bc1fa93410",
+        "sourceWidth": 1920,
+        "sourceHeight": 1080,
+        "source": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+        "license": "Public domain",
+        "credit": "U.S. Mint"
       },
       "related": []
     }
