@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "¿De dónde puede salir el dinero para ahorrar?",
+    "description": "Compara pequeños gastos cotidianos sin renunciar a lo que disfrutas. Descubre qué podría quedar libre, sin obligación de ahorrar."
+  },
+  "lesson": {
+    "h1": "¿De dónde podría salir ese dinero?",
+    "readTime": "~5 min de lectura"
+  },
+  "beat1": {
+    "title": "¿Qué encaja en tu vida?",
+    "body": [
+      "Hay cosas que nos importan mucho: tomar un café con alguien querido, compartir una pizza en familia, quedar con amigos. No hace falta dejar de disfrutar para pensar en el dinero. Y lo primero es la comida, la vivienda, la salud y los pagos obligatorios.",
+      "Si no sobra nada, no pasa nada. No es culpa tuya. Pero, si te apetece, ¿miramos una sola cosa que podrías hacer de otra manera?"
+    ]
+  },
+  "beat2": {
+    "title": "El mismo disfrute, otro coste",
+    "intro": [
+      "Imagina que alguien gasta 30 € en una pizza a domicilio. Una noche en que pueden cocinar juntos, los ingredientes y los demás gastos suman 10 €. La diferencia es de **20 € esa vez**. En cuatro ocasiones iguales serían 80 €; en cinco, 100 €. Cuenta las ocasiones reales: no todos los meses tienen el mismo número de viernes.",
+      "Son cifras inventadas. Tal vez esa persona prefiera pedir la pizza, gaste más en ingredientes o no tenga tiempo para cocinar. También puede comparar una suscripción de 10 € al mes con una alternativa de 5 €: la diferencia sería de 5 €, si los demás costes son iguales y la alternativa cubre sus necesidades.",
+      "Lo que podría quedar libre no es lo mismo que lo que ya se ha guardado. Si la alternativa cuesta más, no hay ahorro. Una diferencia puntual no se repite automáticamente todos los meses."
+    ]
+  },
+  "beat3": {
+    "title": "¿Miramos una posibilidad?",
+    "intro": [
+      "Elige algo que disfrutas y piensa en una alternativa, si quieres. Compara el mismo número de ocasiones e incluye los gastos de la alternativa. La herramienta Dinero con Función ayuda a ver qué queda después de lo esencial; no compara suscripciones ni mueve dinero. Puedes usar cifras inventadas."
+    ],
+    "toolTagline": "Una diferencia posible no es dinero ya guardado.",
+    "afterTool": "¿Ese cambio te seguiría dejando espacio para lo que disfrutas?",
+    "wrap": [
+      "Si no quieres cambiar nada, puedes dejarlo como está. Si te sobra algo y tiene sentido guardarlo, tú decides. En la otra charla veremos distintas formas de ahorrar. El Modo Práctica usa créditos ficticios, no dinero real."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "¿Cuánto podría quedar libre en una ocasión del ejemplo de la pizza?",
+      "options": ["30 €", "20 €", "10 €"],
+      "explanation": "30 − 10 = 20, incluido el coste de la alternativa."
+    },
+    "q2": {
+      "question": "Si cambiar una suscripción reduce un coste, ¿el dinero ya está ahorrado?",
+      "options": [
+        "Sí, automáticamente.",
+        "No; es una diferencia posible, y guardar el dinero es otra decisión.",
+        "Sí, siempre durante doce meses."
+      ],
+      "explanation": "Comparar costes no guarda dinero ni garantiza que vaya a sobrar."
+    },
+    "reflection": "¿Hay algo que disfrutas y que podrías hacer de otra manera? Puedes pensarlo sin cambiar nada ni anotar la respuesta.",
+    "share": {
+      "line": "Una charla sobre pequeñas decisiones sin renunciar a lo que importa."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "Woher könnte Geld zum Sparen kommen?",
+    "description": "Vergleiche alltägliche Ausgaben, ohne auf Genuss verzichten zu müssen. Entdecke möglichen Spielraum, ganz ohne Sparzwang."
+  },
+  "lesson": {
+    "h1": "Woher könnte das Geld kommen?",
+    "readTime": "~5 Min. Lesezeit"
+  },
+  "beat1": {
+    "title": "Was passt zu deinem Leben?",
+    "body": [
+      "Manche Dinge bedeuten uns viel: ein Kaffee mit einem lieben Menschen, Pizza mit der Familie, Zeit mit Freunden. Du musst nicht auf Genuss verzichten, um über Geld nachzudenken. Und Essen, Wohnen, Gesundheit und fällige Zahlungen haben Vorrang.",
+      "Wenn nichts übrig bleibt, ist das in Ordnung. Das ist kein persönliches Versagen. Aber wenn du magst, schauen wir uns eine einzige Sache an, die vielleicht auch anders geht."
+    ]
+  },
+  "beat2": {
+    "title": "Gleiche Freude, andere Kosten",
+    "intro": [
+      "Stell dir vor, jemand gibt 30 € für eine gelieferte Pizza aus. An einem Abend, an dem gemeinsames Kochen möglich ist, kosten Zutaten und alles Weitere 10 €. Der Unterschied beträgt **20 € bei dieser Gelegenheit**. Bei vier gleichen Gelegenheiten wären es 80 €, bei fünf 100 €. Zähle die tatsächlichen Gelegenheiten: Nicht jeder Monat hat gleich viele Freitage.",
+      "Die Zahlen sind ausgedacht. Vielleicht bestellt die Person lieber, gibt mehr für Zutaten aus oder hat keine Zeit zum Kochen. Sie könnte auch ein Abo für 10 € im Monat mit einer Alternative für 5 € vergleichen: Der Unterschied wäre 5 €, wenn die übrigen Kosten gleich bleiben und die Alternative ihren Bedürfnissen entspricht.",
+      "Was möglicherweise frei wird, ist nicht dasselbe wie tatsächlich zurückgelegtes Geld. Kostet die Alternative mehr, entsteht keine Ersparnis. Ein einmaliger Unterschied wiederholt sich nicht automatisch jeden Monat."
+    ]
+  },
+  "beat3": {
+    "title": "Schauen wir uns eine Möglichkeit an?",
+    "intro": [
+      "Wähle etwas, das dir Freude macht, und überlege dir, wenn du magst, eine Alternative. Vergleiche gleich viele Gelegenheiten und rechne auch die Kosten der Alternative ein. Das Werkzeug Geld mit Aufgabe hilft dir, den Spielraum nach den notwendigen Ausgaben zu betrachten. Es vergleicht keine Abos und bewegt kein Geld. Ausgedachte Zahlen reichen."
+    ],
+    "toolTagline": "Ein möglicher Unterschied ist noch kein zurückgelegtes Geld.",
+    "afterTool": "Bliebe bei der Änderung noch Platz für das, was dir Freude macht?",
+    "wrap": [
+      "Wenn du nichts ändern möchtest, ist das in Ordnung. Wenn etwas übrig bleibt und du etwas zurücklegen möchtest, entscheidest du selbst. Im anderen Gespräch geht es um verschiedene Arten des Sparens. Im Übungsmodus verwendest du Übungsguthaben, kein echtes Geld."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Wie viel könnte beim ausgedachten Pizza-Beispiel einmal übrig bleiben?",
+      "options": ["30 €", "20 €", "10 €"],
+      "explanation": "30 − 10 = 20, einschließlich der Kosten der Alternative."
+    },
+    "q2": {
+      "question": "Ist das Geld schon gespart, wenn ein anderes Abo weniger kostet?",
+      "options": [
+        "Ja, automatisch.",
+        "Nein; der Unterschied ist eine Möglichkeit, und das Zurücklegen ist eine eigene Entscheidung.",
+        "Ja, immer zwölf Monate lang."
+      ],
+      "explanation": "Ein Kostenvergleich legt kein Geld zurück und garantiert nicht, dass etwas übrig bleibt."
+    },
+    "reflection": "Gibt es etwas, das dir Freude macht und das du auch anders machen könntest? Du kannst darüber nachdenken, ohne etwas zu ändern oder eine Antwort aufzuschreiben.",
+    "share": {
+      "line": "Ein Gespräch über kleine Entscheidungen, ohne auf Wichtiges zu verzichten."
+    }
+  }
+}

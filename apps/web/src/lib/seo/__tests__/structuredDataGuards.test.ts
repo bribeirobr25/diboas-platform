@@ -248,6 +248,9 @@ const FIGURE_ALLOW: ReadonlySet<string> = new Set([
   // a strategy's access rule ("Minimum $1,000 balance")
   // an illustration ("R$ 30 … logo no começo" is when in the month, not a starting amount)
   'pt-BR::learn-pay-yourself-first::beat2.intro.0',
+  // a made-up plan ("se começasse do zero" / "si empezaras de cero": starting from nothing saved, not a minimum; docs #465)
+  'pt-BR::learn-saving-at-your-pace::beat2.intro.2',
+  'es::learn-saving-at-your-pace::beat2.intro.2',
 ]);
 
 describe('step 2 · 4 — no start/minimum figure, no cap (5.748, 5.103)', () => {

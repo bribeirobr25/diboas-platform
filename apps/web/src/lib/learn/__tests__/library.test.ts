@@ -31,8 +31,13 @@ const ask = (l: SupportedLocale, q: string, topic = '') => {
 describe('the list', () => {
   it('should hold every talk, every story page and every tool once', () => {
     const ids = (kind: string) => LIBRARY.filter((i) => i.kind === kind).map((i) => i.id);
-    expect(ids('talk')).toEqual(getSeriesLessons().map((t) => t.id));
-    expect(ids('talk')).toHaveLength(7);
+    // The seven numbered talks in order, then the two extra ones (docs #465).
+    expect(ids('talk')).toEqual([
+      ...getSeriesLessons().map((t) => t.id),
+      'where-saving-can-come-from',
+      'saving-at-your-pace',
+    ]);
+    expect(ids('talk')).toHaveLength(9);
     expect(ids('tool')).toEqual([...SHIPPED_TOOLS]);
     const areas = ['[lesson]', 'conversations', 'stories'];
     const pages = readdirSync(LEARN, { withFileTypes: true })
@@ -74,7 +79,7 @@ describe('the list', () => {
 
   // The area pages have no search. With a thirteenth talk or story, give that page `LearnFinder` (plan L12, docs #412).
   it('should hold no more talks or stories than their pages show without a search', () => {
-    expect(getSeriesLessons().length).toBeLessThanOrEqual(12);
+    expect(LIBRARY.filter((item) => item.kind === 'talk').length).toBeLessThanOrEqual(12);
     expect(LIBRARY_STORIES.length).toBeLessThanOrEqual(12);
   });
 });
@@ -140,6 +145,8 @@ describe('what each entry says of itself', () => {
       'seventy-percent: planning',
       'clearing-debt: debt',
       'putting-it-together: planning',
+      'where-saving-can-come-from: saving',
+      'saving-at-your-pace: planning',
       'bitcoin-history: digital',
       'gold-history: buying',
       'payment-history: payments',
@@ -170,6 +177,11 @@ describe('what each entry says of itself', () => {
     const talks = load.en.entries.filter((e) => e.kind === 'talk').map((e) => e.label);
     expect(talks[0]).toMatch(/^Talk 1 of 7 /);
     expect(talks[6]).toMatch(/^Talk 7 of 7 /);
+    // The extra talks carry no number (docs #465): an index of -1 would have crashed here.
+    expect(talks.slice(7)).toEqual([
+      'Extra conversation · ~5 min read',
+      'Extra conversation · ~5 min read',
+    ]);
   });
 
   it('should find a year', () => {

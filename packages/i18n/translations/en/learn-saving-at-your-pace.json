@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Which way of saving money suits you?",
+    "description": "Explore four simple ways to start saving: equal steps, different amounts, a date or small actions at your own pace."
+  },
+  "lesson": {
+    "h1": "Which way of saving fits your life?",
+    "readTime": "~5 min read"
+  },
+  "beat1": {
+    "title": "It needn't be the same for everyone",
+    "body": [
+      "Some people like knowing how much they'll set aside each time. Others receive different amounts through the month. Some don't yet know what they would like to save for. There's no one right way for everybody.",
+      "Essential expenses and required payments come first. If there is nothing left, you can simply wait. Plans can change as life changes."
+    ]
+  },
+  "beat2": {
+    "title": "Four ways to try",
+    "intro": [
+      "One amount at a time: imagine a $600 goal. Six steps of $100 or eight of $75 add up to the same total, without a required date.",
+      "At your own pace: imagine $100. You could choose among five steps of $10, $15, $20, $25 and $30 in any order. Together they make $100, without having to set everything aside at once.",
+      "By a date: imagine $600 in six months. That would be **$100 a month** if you started from zero and nothing changed. If one month doesn't work, you could revisit the remaining amounts, deadline or goal. There's no interest in this calculation.",
+      "Without a goal for now: notice a habit, choose one small possibility, try it if you can, and reflect on what worked. Four small steps, with no amount required."
+    ]
+  },
+  "beat3": {
+    "title": "Which one feels more like you?",
+    "intro": [
+      "The Goal savings calculator lets you explore amounts and dates with illustrative scenarios. You don't need an interest rate or expected return to understand the simple division above. Made-up figures are fine. The tool doesn't know what fits your life and doesn't move money."
+    ],
+    "toolTagline": "Your way of saving can change; it isn't a promise.",
+    "afterTool": "Would you rather know the next amount, choose it at the time, or just start noticing?",
+    "wrap": [
+      "If you want to keep track of an experience, use the available free materials on paper or in a file. Only mark money you've actually put aside. In Practice, you experiment with simulated credits, not real money. You can try one way of saving, change your mind or leave it for later."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "How much do six steps of $100 add up to?",
+      "options": ["$600", "$100", "$6,000"],
+      "explanation": "6 × 100 = 600; it's simply the sum of the amounts, with no interest."
+    },
+    "q2": {
+      "question": "If you can't set money aside this month, what could happen to the plan?",
+      "options": [
+        "Borrow to complete the step.",
+        "Lose everything you've saved already.",
+        "Revisit the steps, choose another date or take a break."
+      ],
+      "explanation": "The plan can adapt to your life. Zero is a possible amount, without guilt or loss of what you've already saved."
+    },
+    "reflection": "Which way might feel easiest to try, if you want to? It's also fine not to choose any today.",
+    "share": {
+      "line": "A conversation about different ways of saving, at a pace that suits you."
+    }
+  }
+}

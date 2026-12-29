@@ -73,11 +73,15 @@ describe('TalkArcDefault', () => {
     vi.unstubAllGlobals();
   });
 
-  it('should render all 7 talks as list items in spine order', () => {
+  it('should render the 7 talks in spine order, then the 2 extra talks (docs #465)', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(7);
-    const expectedOrder = getSeriesLessons().map((l) => `learn.arc.${l.id}.title`);
+    expect(items).toHaveLength(9);
+    const expectedOrder = [
+      ...getSeriesLessons().map((l) => `learn.arc.${l.id}.title`),
+      'learn.arc.where-saving-can-come-from.title',
+      'learn.arc.saving-at-your-pace.title',
+    ];
     const renderedTitles = items.map(
       (li) => expectedOrder.find((key) => li.textContent?.includes(key)) ?? 'MISSING'
     );
@@ -90,28 +94,41 @@ describe('TalkArcDefault', () => {
     expect(
       lists.map((l) => [
         document.getElementById(l.getAttribute('aria-labelledby') ?? '')?.textContent,
-        l.start,
+        l.tagName,
+        l.getAttribute('start'),
         l.children.length,
       ])
     ).toEqual([
-      ['learn.redesign.conversations.growth.title', 1, 2],
-      ['learn.redesign.conversations.space.title', 3, 3],
-      ['learn.redesign.conversations.debt.title', 6, 2],
+      ['learn.redesign.conversations.growth.title', 'OL', '1', 2],
+      ['learn.redesign.conversations.space.title', 'OL', '3', 3],
+      ['learn.redesign.conversations.debt.title', 'OL', '6', 2],
+      // The extra talks (docs #465): their own group, an unnumbered list.
+      ['learn.redesign.conversations.practice.title', 'UL', null, 2],
     ]);
   });
 
   it('should derive Talk-N numbering from spine position', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const items = screen.getAllByRole('listitem');
-    items.forEach((li, index) => {
+    items.slice(0, 7).forEach((li, index) => {
       expect(li.textContent).toContain(`learn.arc.badge {"n":${index + 1}}`);
     });
+    // The extra talks are never numbered.
+    for (const li of items.slice(7)) {
+      expect(li.textContent).toContain('learn.arc.extraBadge');
+      expect(li.textContent).not.toContain('learn.arc.badge');
+    }
   });
 
   it('should link live talks to /learn/<slug> and render read time + CTA', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(getSeriesLessons().filter((l) => l.status === 'live').length);
+    // The live numbered talks, then the two extra ones (docs #465).
+    expect(links).toHaveLength(getSeriesLessons().filter((l) => l.status === 'live').length + 2);
+    expect(links.slice(-2).map((a) => a.getAttribute('href'))).toEqual([
+      '/learn/where-saving-can-come-from',
+      '/learn/saving-at-your-pace',
+    ]);
     const talk1 = links[0];
     expect(talk1.getAttribute('href')).toBe('/learn/compound-interest');
     expect(talk1.textContent).toContain('learn.arc.readTime {"minutes":5}');

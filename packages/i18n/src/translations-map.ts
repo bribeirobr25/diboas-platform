@@ -134,6 +134,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-learn-putting-it-together" */ '../translations/en/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'learn-where-saving-can-come-from': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-where-saving-can-come-from" */ '../translations/en/learn-where-saving-can-come-from.json'
+      ).then(resolveDefault),
+    'learn-saving-at-your-pace': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-saving-at-your-pace" */ '../translations/en/learn-saving-at-your-pace.json'
+      ).then(resolveDefault),
     'learn-library': () =>
       import(
         /* webpackChunkName: "i18n-en-learn-library" */ '../translations/en/learn-library.json'
@@ -288,6 +296,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-de-learn-putting-it-together" */ '../translations/de/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-where-saving-can-come-from': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-where-saving-can-come-from" */ '../translations/de/learn-where-saving-can-come-from.json'
+      ).then(resolveDefault),
+    'learn-saving-at-your-pace': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-saving-at-your-pace" */ '../translations/de/learn-saving-at-your-pace.json'
       ).then(resolveDefault),
     'learn-library': () =>
       import(
@@ -444,6 +460,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-learn-putting-it-together" */ '../translations/es/learn-putting-it-together.json'
       ).then(resolveDefault),
+    'learn-where-saving-can-come-from': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-where-saving-can-come-from" */ '../translations/es/learn-where-saving-can-come-from.json'
+      ).then(resolveDefault),
+    'learn-saving-at-your-pace': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-saving-at-your-pace" */ '../translations/es/learn-saving-at-your-pace.json'
+      ).then(resolveDefault),
     'learn-library': () =>
       import(
         /* webpackChunkName: "i18n-es-learn-library" */ '../translations/es/learn-library.json'
@@ -598,6 +622,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-putting-it-together': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-learn-putting-it-together" */ '../translations/pt-BR/learn-putting-it-together.json'
+      ).then(resolveDefault),
+    'learn-where-saving-can-come-from': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-where-saving-can-come-from" */ '../translations/pt-BR/learn-where-saving-can-come-from.json'
+      ).then(resolveDefault),
+    'learn-saving-at-your-pace': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-saving-at-your-pace" */ '../translations/pt-BR/learn-saving-at-your-pace.json'
       ).then(resolveDefault),
     'learn-library': () =>
       import(

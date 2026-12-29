@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# calculadora} other {# calculadoras}}"
   },
   "pageIntro": {
-    "conversations": "Sete papos para explorar. Não é preciso terminar na ordem.",
+    "conversations": "Nove papos para explorar: uma série de sete e dois complementares. Não é preciso terminar na ordem.",
     "stories": "Explore fatos reais e o que eles mudaram, além de exemplos com números inventados e de cenários imaginados para o dólar. Nada disso é previsão."
   },
   "seo": {
     "conversations": {
-      "title": "Sete papos sobre dinheiro no dia a dia",
+      "title": "Nove papos sobre dinheiro no dia a dia",
       "description": "Papos curtos e simples sobre metas, juros, dinheiro guardado, orçamento e dívidas. Leia na ordem que quiser, com exemplos e ferramentas educativas gratuitas."
     },
     "stories": {
@@ -84,7 +84,9 @@
       "ten-percent": "guardar economizar poupança orçamento porcentagem porcentagens percentual",
       "seventy-percent": "orçamento mensal mês gastos despesas contas custo de vida renda salário guardar",
       "clearing-debt": "quitar pagar empréstimo empréstimos cartão cartões de crédito taxa taxas de juros financiamento cheque especial",
-      "compound-interest": "crescimento taxa taxas de juros compostos"
+      "compound-interest": "crescimento taxa taxas de juros compostos",
+      "where-saving-can-come-from": "economia gastos do dia a dia assinatura lazer sobrando dinheiro pizza",
+      "saving-at-your-pace": "desafio de guardar metas valores iguais valores diferentes data começar"
     },
     "tool": {
       "money-jobs": "orçamento mensal mês gastos despesas renda salário guardar empresa",

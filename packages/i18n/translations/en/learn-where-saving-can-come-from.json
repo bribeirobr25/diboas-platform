@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "Where could money to save come from?",
+    "description": "Compare everyday choices without giving up what you enjoy. Explore possible savings, with no pressure to set money aside."
+  },
+  "lesson": {
+    "h1": "Where could this money come from?",
+    "readTime": "~5 min read"
+  },
+  "beat1": {
+    "title": "What fits your life?",
+    "body": [
+      "Some things mean a lot to us: coffee with someone we love, pizza with the family, time with friends. You don't have to give up enjoying life to think about money. And food, housing, health needs and required payments come first.",
+      "If nothing is left, that's all right. It's not a personal failing. But if you feel like it, shall we look at just one thing that could be done a little differently?"
+    ]
+  },
+  "beat2": {
+    "title": "The same enjoyment, a different cost",
+    "intro": [
+      "Imagine someone spends $30 on a pizza delivery. One evening when they can cook together, the ingredients and other costs come to $10. The difference is **$20 on that occasion**. Four such occasions would make $80; five would make $100. Count the actual occasions: months don't all have the same number of Fridays.",
+      "These numbers are made up. They might prefer a delivery, spend more on ingredients or have no time to cook. They could also look at a $10 monthly subscription and a $5 monthly alternative: the difference would be $5 if other costs were equal and the alternative met their needs.",
+      "Money that might be freed up isn't the same as money actually set aside. If the alternative costs more, there is no saving. A one-off difference doesn't happen automatically every month."
+    ]
+  },
+  "beat3": {
+    "title": "Shall we look at one possibility?",
+    "intro": [
+      "Choose one thing you enjoy and think of an alternative, if you like. Compare the same number of occasions and include the alternative's costs. The Money Jobs tool helps explore what's left after essentials; it doesn't compare subscriptions or move money. Made-up figures are fine."
+    ],
+    "toolTagline": "A possible difference isn't money already saved.",
+    "afterTool": "Would that change still leave room for what you enjoy?",
+    "wrap": [
+      "If you prefer not to change anything, that's fine. If money is left and setting some aside feels right, the choice is yours. The other conversation looks at different ways of saving. Practice uses simulated credits, not real money."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "In the imaginary pizza example, how much might be left on one occasion?",
+      "options": ["$30", "$20", "$10"],
+      "explanation": "30 − 10 = 20, including the alternative's cost."
+    },
+    "q2": {
+      "question": "If switching subscriptions lowers a cost, has the money already been saved?",
+      "options": [
+        "Yes, automatically.",
+        "No; the difference is a possibility, and setting money aside is another decision.",
+        "Yes, always for twelve months."
+      ],
+      "explanation": "Comparing costs doesn't set money aside or guarantee that it will be available."
+    },
+    "reflection": "Is there something you enjoy that you could do differently? You can think about it without changing anything or writing an answer.",
+    "share": {
+      "line": "A conversation about small choices without giving up what matters."
+    }
+  }
+}

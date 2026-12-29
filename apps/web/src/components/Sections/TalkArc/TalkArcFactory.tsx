@@ -1,5 +1,5 @@
 /**
- * TalkArcFactory — variant selector for the 7-talk series arc (Phase 2 of the
+ * TalkArcFactory — variant selector for the talk list: the 7-talk series arc and the extra talks (Phase 2 of the
  * learn redesign plan, 2026-07-15; replaces LessonRoadmap/RoadmapCard, G-3).
  *
  * The arc is a registry-driven view of the lesson domain: series order is the

@@ -43,10 +43,15 @@ const format = (bytes: Buffer) => {
   return bytes.toString('utf8').includes('<svg') ? 'svg' : 'unknown';
 };
 
+/** The two extra talks' pictures are 16:9 crops of 1536-wide originals, never enlarged (docs #465, plan L26). */
+const TALK_SIZE: Partial<Record<string, readonly [number, number]>> = {
+  'where-saving-can-come-from': [1536, 864],
+  'saving-at-your-pace': [1536, 864],
+};
 const talks = Object.values(LESSONS).map((lesson) => ({
   file: lesson.illustration ?? '',
-  width: 1600,
-  height: 900,
+  width: TALK_SIZE[lesson.id]?.[0] ?? 1600,
+  height: TALK_SIZE[lesson.id]?.[1] ?? 900,
 }));
 const photos = Object.values(STORIES).flatMap(
   (story) => (story as { photos?: readonly StoryPhotoData[] }).photos ?? []
@@ -62,7 +67,7 @@ const pictures = [...talks, LEARN_START_PHOTO, ...photos, ...timelines];
 
 describe('pictures of the start page, talks, stories and timelines (LEARN-PICS-1)', () => {
   it('should store no picture as AVIF when the live site would send it at full size', () => {
-    expect(talks).toHaveLength(7);
+    expect(talks).toHaveLength(9);
     expect(photos.length).toBeGreaterThan(0);
     expect(timelines.length).toBeGreaterThan(20);
     const avif = pictures

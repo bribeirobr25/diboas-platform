@@ -2,7 +2,7 @@
  * Learn Center domain types.
  *
  * Phase 1 refactor (learn redesign plan, 2026-07-15): the registry is the
- * single source of truth for the 7-talk "Basics" series. Adding a talk is one
+ * single source of truth for the 7-talk "Basics" series and the extra talks (docs #465). Adding a talk is one
  * registry entry + its translation namespace (+ a PAGE_SEO_CONFIG entry when
  * it goes live); the invariants test makes every sync point fail loudly.
  */
@@ -18,7 +18,9 @@ export type LessonId =
   | 'ten-percent'
   | 'seventy-percent'
   | 'clearing-debt'
-  | 'putting-it-together';
+  | 'putting-it-together'
+  | 'where-saving-can-come-from'
+  | 'saving-at-your-pace';
 
 /**
  * 'live' renders a page and appears in the sitemap/index; 'announced' is
@@ -38,8 +40,11 @@ export interface VideoSourceConfig {
   }>;
 }
 
-/** The three topics the area "Conversations" groups its talks by (docs #393). */
-export type LessonGroup = 'growth' | 'space' | 'debt';
+/**
+ * The topics the area "Conversations" groups its talks by (docs #393): three for the seven numbered talks, and
+ * `practice` ("From conversation to practice") for the extra ones (docs #465, plan L26).
+ */
+export type LessonGroup = 'growth' | 'space' | 'debt' | 'practice';
 
 /** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
 export interface LessonExample {
@@ -75,6 +80,11 @@ export interface LessonMetadata {
   status: LessonStatus;
   /** Lesson template variant. */
   variant: 'threeBeat';
+  /**
+   * `core`: one of the seven numbered talks on the spine. `extra`: an optional talk outside it (docs #465), unnumbered,
+   * never with `prev`/`next`, linked to its partner by `pair`.
+   */
+  kind: 'core' | 'extra';
   /** Topic group in the area "Conversations"; groups are contiguous along the spine. */
   group: LessonGroup;
   /** "Sources and further reading", in display order. */
@@ -86,6 +96,8 @@ export interface LessonMetadata {
    * until the generated assets land; LessonHero falls back to its default.
    */
   illustration?: string;
+  /** The banner's vertical focus in the illustration, in percent from the top (docs #465); centred if unset. */
+  illustrationFocusY?: number;
   /** Self-hosted video config (existing path); populated when a recording lands. */
   video?: VideoSourceConfig;
   /**
@@ -96,8 +108,10 @@ export interface LessonMetadata {
   youtube?: Partial<Record<SupportedLocale, string>>;
   /** ISO date of the FIRST recording's publish (feeds VideoObject uploadDate; never invented). */
   youtubePublishedAt?: string;
-  /** Series spine. Undefined prev = first talk; undefined next = last talk. */
+  /** Series spine. Undefined prev = first talk; undefined next = last talk. Core talks only. */
   prev?: LessonId;
   next?: LessonId;
+  /** An extra talk's partner on either side (docs #465: A then B). */
+  pair?: { prev?: LessonId; next?: LessonId };
   blocks: LessonBlocks;
 }

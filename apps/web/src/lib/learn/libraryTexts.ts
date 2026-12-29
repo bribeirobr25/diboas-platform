@@ -3,7 +3,7 @@ import type { SupportedLocale } from '@diboas/i18n/server';
 import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
 import type { LibraryEntry } from './find';
 import { LIBRARY, LIBRARY_STORIES, type LibraryItem } from './library';
-import { getSeriesLessons } from './registry';
+import { getLesson, getSeriesLessons } from './registry';
 import { SHIPPED_TOOLS } from '@/lib/tools';
 
 type Messages = Record<string, string>;
@@ -19,9 +19,14 @@ function toEntry(item: LibraryItem, m: Messages): LibraryEntry {
   const words = `${own(`words.${item.kind}.${item.id}`)} ${own(`kindWords.${item.kind}`)}`;
   const base = { kind: item.kind, id: item.id, href: item.href, topic: item.topic, words };
   if (item.kind === 'talk') {
-    const at = getSeriesLessons().findIndex((talk) => talk.id === item.id);
-    const minutes = String(getSeriesLessons()[at].readTimeMinutes);
-    const badge = m['learn.arc.badge'].replace('{n}', String(at + 1));
+    // Read by id: an extra talk (docs #465) has no place on the spine and no number.
+    const talk = getLesson(item.id)!;
+    const at = getSeriesLessons().findIndex((core) => core.id === item.id);
+    const minutes = String(talk.readTimeMinutes);
+    const badge =
+      talk.kind === 'extra'
+        ? m['learn.arc.extraBadge']
+        : m['learn.arc.badge'].replace('{n}', String(at + 1));
     return {
       ...base,
       title: m[`learn.arc.${item.id}.title`],

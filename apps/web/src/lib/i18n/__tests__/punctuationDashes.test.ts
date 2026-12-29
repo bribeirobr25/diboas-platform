@@ -40,6 +40,15 @@ const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
       de: 'ad8e01efa9e22780',
     },
   },
+  'learn-where-saving-can-come-from:quiz.q1.explanation': {
+    why: 'a difference, not punctuation: "30 − 10 = 20" (R$ 75 − 35 = 40 in pt-BR) with the real minus sign (docs #465)',
+    texts: {
+      en: '4e27bc384c38cd4e',
+      'pt-BR': 'e37f08ed044a4005',
+      es: '98e8ae87032a2cf4',
+      de: '1c996c52ab78a558',
+    },
+  },
   'learn-money-objective:quiz.q2.explanation': {
     why: 'a sum, not punctuation: "600 − 200 = 400." with the real minus sign (docs #393)',
     texts: {

@@ -1,7 +1,7 @@
 /**
  * TalkArc Storybook Stories
  *
- * The registry-driven 7-talk series arc (Phase 2 of the learn redesign).
+ * The registry-driven talks: the 7-talk series arc (Phase 2 of the learn redesign) and the two extra talks (docs #465).
  * Live talks render as linked cards; announced talks render as honest
  * non-interactive coming-soon cards. Copy resolves from `learn.arc.*`.
  */
@@ -19,7 +19,7 @@ const meta: Meta<typeof TalkArcFactory> = {
         component: `
 # TalkArc
 
-The spine of the seven talks, in registry (prev/next) order.
+The spine of the seven talks, in registry (prev/next) order, then the two extra talks, unnumbered.
 Series position, status, slug, and read time all come from the lesson
 registry; titles and tagline lines come from \`learn.arc.<lessonId>.*\`.
 Announced cards carry no interactive semantics (a11y B-2) and emit a

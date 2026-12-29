@@ -16,6 +16,9 @@ describe('calculators inside talks and stories', () => {
       'seventy-percent': 'money-jobs',
       'clearing-debt': 'budget-example',
       'putting-it-together': 'money-jobs',
+      // The extra talks (docs #465): A Money Jobs, B goal savings.
+      'where-saving-can-come-from': 'money-jobs',
+      'saving-at-your-pace': 'goal-savings',
     });
   });
 

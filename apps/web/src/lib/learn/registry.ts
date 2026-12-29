@@ -1,7 +1,7 @@
 /**
  * Lesson registry.
  *
- * Single source of truth for the 7-talk "Basics" series: slugs, namespaces,
+ * Single source of truth for the talks: the 7-talk "Basics" series and the two extra talks (docs #465): slugs, namespaces,
  * status (D-2 weekly drip: flip 'announced' -> 'live' per release), the
  * series spine (prev/next), read times, and per-talk block composition.
  *
@@ -21,6 +21,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-compound-interest',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'growth',
     sources: ['s1', 's2', 's3'],
     readTimeMinutes: 5,
@@ -42,6 +43,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-money-objective',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'growth',
     sources: ['s4', 's6'],
     readTimeMinutes: 5,
@@ -61,6 +63,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-pay-yourself-first',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'space',
     sources: ['s4', 's5', 's6'],
     readTimeMinutes: 5,
@@ -80,6 +83,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-ten-percent',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'space',
     sources: ['s9', 's1', 's6', 's2'],
     readTimeMinutes: 5,
@@ -99,6 +103,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-seventy-percent',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'space',
     sources: ['s4', 's5'],
     readTimeMinutes: 5,
@@ -118,6 +123,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-clearing-debt',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'debt',
     sources: ['s7', 's8', 's4'],
     readTimeMinutes: 5,
@@ -137,6 +143,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     namespace: 'learn-putting-it-together',
     status: 'live',
     variant: 'threeBeat',
+    kind: 'core',
     group: 'debt',
     sources: ['s1', 's2', 's4', 's5'],
     readTimeMinutes: 5,
@@ -147,6 +154,49 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
       example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
+    },
+  },
+  // Two optional talks outside the spine (docs #465, plan L26): unnumbered, in their own group, A then B.
+  'where-saving-can-come-from': {
+    id: 'where-saving-can-come-from',
+    slug: 'where-saving-can-come-from',
+    namespace: 'learn-where-saving-can-come-from',
+    status: 'live',
+    variant: 'threeBeat',
+    kind: 'extra',
+    group: 'practice',
+    sources: ['s4'],
+    readTimeMinutes: 5,
+    illustration: '/assets/learn/talk-saving-space-hero.webp',
+    // The faces and the hands at the pizza stay in the wide, low banner (handoff: keep subjects and action).
+    illustrationFocusY: 35,
+    pair: { next: 'saving-at-your-pace' },
+    blocks: {
+      beat3Tool: 'money-jobs',
+      example: { beat: 'beat2', list: 'intro', index: 0 },
+      // Approved quiz (docs #465): Q1 (b) the difference, Q2 (b) not yet saved, in all four locales.
+      quiz: { correctIndexes: [1, 1] },
+    },
+  },
+  'saving-at-your-pace': {
+    id: 'saving-at-your-pace',
+    slug: 'saving-at-your-pace',
+    namespace: 'learn-saving-at-your-pace',
+    status: 'live',
+    variant: 'threeBeat',
+    kind: 'extra',
+    group: 'practice',
+    sources: ['s4', 's6'],
+    readTimeMinutes: 5,
+    illustration: '/assets/learn/talk-saving-pace-hero.webp',
+    // The two faces stay in the banner.
+    illustrationFocusY: 24,
+    pair: { prev: 'where-saving-can-come-from' },
+    blocks: {
+      beat3Tool: 'goal-savings',
+      example: { beat: 'beat2', list: 'intro', index: 2 },
+      // Approved quiz (docs #465): Q1 (a) 600, Q2 (c) revisit, in all four locales.
+      quiz: { correctIndexes: [0, 2] },
     },
   },
 };
@@ -168,7 +218,7 @@ export function getAnnouncedLessons(): LessonMetadata[] {
 }
 
 /**
- * The 7 talks in series order, walked along the prev/next spine from the head
+ * The 7 numbered talks in series order (never the extra ones), walked along the prev/next spine from the head
  * (the talk with no `prev`). Phase 2: the TalkArc renders this, so series
  * order is derived from the spine, never from object-key order or a
  * hand-numbered list. The `lessons` param exists for test fixtures; the
@@ -177,7 +227,10 @@ export function getAnnouncedLessons(): LessonMetadata[] {
 export function getSeriesLessons(
   lessons: Readonly<Partial<Record<LessonId, LessonMetadata>>> = LESSONS
 ): LessonMetadata[] {
-  const all = Object.values(lessons).filter(Boolean) as LessonMetadata[];
+  // The extra talks (docs #465) are never on the spine.
+  const all = (Object.values(lessons).filter(Boolean) as LessonMetadata[]).filter(
+    (l) => l.kind !== 'extra'
+  );
   const head = all.find((l) => !l.prev);
   if (!head) return [];
 
@@ -215,4 +268,28 @@ export function getPrevLiveLesson(
 ): LessonMetadata | undefined {
   const prev = lesson.prev ? lessons[lesson.prev] : undefined;
   return prev?.status === 'live' ? prev : undefined;
+}
+
+/**
+ * The extra talks (docs #465) in registry order, A then B, live or announced, as getSeriesLessons returns the numbered
+ * ones: an announced extra talk shows as a coming card, and callers that need live talks filter by status.
+ */
+export function getExtraLessons(
+  lessons: Readonly<Partial<Record<LessonId, LessonMetadata>>> = LESSONS
+): LessonMetadata[] {
+  return (Object.values(lessons).filter(Boolean) as LessonMetadata[]).filter(
+    (l) => l.kind === 'extra'
+  );
+}
+
+/** An extra talk's partner on one side, ONLY if it is live (as getNextLiveLesson does for the spine). */
+export function getPairedLiveLesson(
+  lesson: LessonMetadata,
+  side: 'prev' | 'next',
+  lessons: Readonly<Partial<Record<LessonId, LessonMetadata>>> = LESSONS
+): LessonMetadata | undefined {
+  const id = lesson.pair?.[side];
+  const other = id ? lessons[id] : undefined;
+  // Only another live extra talk: a pairing never leads into the numbered series.
+  return other?.status === 'live' && other.kind === 'extra' ? other : undefined;
 }

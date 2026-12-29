@@ -5,6 +5,7 @@ import { useTranslation } from '@diboas/i18n/client';
 import { analyticsService } from '@/lib/analytics';
 import {
   LESSON_EVENTS,
+  getExtraLessons,
   getSeriesLessons,
   type LessonGroup,
   type LessonMetadata,
@@ -17,10 +18,12 @@ interface TalkArcDefaultProps {
   enableAnalytics?: boolean;
 }
 
-const GROUPS: readonly LessonGroup[] = ['growth', 'space', 'debt'];
+/** The three numbered groups, then the extra talks (docs #465), unnumbered. */
+const GROUPS: readonly LessonGroup[] = ['growth', 'space', 'debt', 'practice'];
 
 /**
- * The 7 talks in series (spine) order, under three topics (docs #393). One
+ * The 7 talks in series (spine) order, under three topics (docs #393), then the two extra talks under a fourth,
+ * unnumbered (docs #465). One
  * ordered list per topic, its `start` continuing the count: a list cannot hold headings between
  * its items. The registry invariants keep each topic contiguous along the spine.
  *
@@ -36,15 +39,19 @@ const GROUPS: readonly LessonGroup[] = ['growth', 'space', 'debt'];
 export function TalkArcDefault({ enableAnalytics = true }: TalkArcDefaultProps) {
   const intl = useTranslation();
   const talks = getSeriesLessons();
+  const extras = getExtraLessons();
 
   const t = (key: string) => intl.formatMessage({ id: `learn.arc.${key}` });
 
   return (
     <div className={styles.groups}>
       {GROUPS.map((group) => {
-        const members = talks.filter((talk) => talk.group === group);
+        const extra = group === 'practice';
+        const members = (extra ? extras : talks).filter((talk) => talk.group === group);
         if (members.length === 0) return null;
         const headingId = `learn-group-${group}`;
+        // A numbered talk's place on the spine; an extra talk has none.
+        const List = extra ? 'ul' : 'ol';
         return (
           <div key={group}>
             <h2 id={headingId} className={styles.groupTitle}>
@@ -53,15 +60,17 @@ export function TalkArcDefault({ enableAnalytics = true }: TalkArcDefaultProps) 
             <p className={styles.groupBody}>
               {intl.formatMessage({ id: `learn.redesign.conversations.${group}.body` })}
             </p>
-            <ol
+            <List
               className={styles.arc}
-              start={talks.indexOf(members[0]) + 1}
+              start={extra ? undefined : talks.indexOf(members[0]) + 1}
               aria-labelledby={headingId}
               data-count={members.length}
             >
               {members.map((talk) => {
                 const index = talks.indexOf(talk);
-                const badge = intl.formatMessage({ id: 'learn.arc.badge' }, { n: index + 1 });
+                const badge = extra
+                  ? intl.formatMessage({ id: 'learn.arc.extraBadge' })
+                  : intl.formatMessage({ id: 'learn.arc.badge' }, { n: index + 1 });
                 const title = t(`${talk.id}.title`);
                 const line = t(`${talk.id}.line`);
 
@@ -101,7 +110,7 @@ export function TalkArcDefault({ enableAnalytics = true }: TalkArcDefaultProps) 
                   </li>
                 );
               })}
-            </ol>
+            </List>
           </div>
         );
       })}
