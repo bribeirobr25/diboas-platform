@@ -105,7 +105,7 @@ export function etfWeek(friday: string, nets = [1, 1, 1, 1]) {
     _comment:
       'Weekly ETF-01 input: aggregate estimated net flows, never per fund. Written ONLY by ' +
       'scripts/market-data/publish-etf-weekly.mjs from the market data store; do not hand-edit.',
-    schema: 1,
+    schema: 2,
     reference_week_end: friday,
     cutoff: `${day(4)}T05:00:00.000Z`,
     computed_at: `${day(4)}T05:01:00.000Z`,
@@ -116,6 +116,10 @@ export function etfWeek(friday: string, nets = [1, 1, 1, 1]) {
     cross_check: 'unavailable',
     hold_for_review: false,
     weeks: nets.map((net_usd, i) => ({ friday: day(7 * (i - 3)), sessions: 5, net_usd })),
+    last_week_daily: [-4, -3, -2, -1, 0].map((n) => ({
+      session: day(n),
+      net_usd: n === 0 ? nets[nets.length - 1] : 0,
+    })),
     universe_version: '2026-01-01.1',
     store_commit: 'a'.repeat(40),
   };

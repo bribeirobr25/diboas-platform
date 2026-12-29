@@ -59,6 +59,23 @@
     "coverageNote": "Fewer measures than usual: we have paused the measure that follows money going into and out of the big Bitcoin funds (ETF flows) while we check its data. Its {points} points do not count, and the score is still read out of {max}. If the score changes because of this, that is a change in our data, not a move in the market.",
     "chartCoverageNote": "From {date}, the scores leave out the paused fund-flow measure. A change at that point can mix two things: its points coming out, and moves in the other measures.",
     "chartPauseNote": "From {since} to {date}, the scores leave out the fund-flow measure, which was paused. A change at either end can mix two things: that measure leaving or returning, and moves in the other measures.",
+    "chartGapNote": "On {dates}, we had no reading for the fund-flow measure, so it is not part of the score there.",
+    "chartGapMovesNote": "Changes in the score around this gap ({dates}) can come from the gap itself, not only from the other measures.",
+    "etfWeek": {
+      "title": "Money in and out of the big Bitcoin funds, day by day: {range}",
+      "amount": "${value} million",
+      "amountOne": "${value} million",
+      "totalOut": "Over the week, {amount} more came out than went in.",
+      "totalIn": "Over the week, {amount} more went in than came out.",
+      "totalEven": "Over the week, about as much went in as came out.",
+      "day": "Day",
+      "moreOut": "More out",
+      "moreIn": "More in",
+      "difference": "Difference, in millions of US dollars",
+      "shortWeek": "The US stock market was closed on {days}, so that week had {count} trading days.",
+      "source": "Source: {provider}.",
+      "sourceEstimates": "Source: {provider}. These are the provider's estimates, not figures published by the funds."
+    },
     "dataSource": "All data comes from diBoaS Analytics."
   },
   "cta": {
