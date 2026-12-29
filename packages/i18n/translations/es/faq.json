@@ -89,7 +89,7 @@
     },
     "catch": {
       "question": "¿Cuál es la trampa?",
-      "answer": "diBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible, y hoy no se cobra nada. Las comisiones previstas hoy, que pueden cambiar antes del lanzamiento:\n\nLas comisiones se aplicarían cuando el dinero se mueva y se mostrarían antes de confirmar. Recibir dólares digitales de otro usuario de diBoaS es 0 €; un pago con tarjeta se procesa como entrada (on-ramp). Iniciar una estrategia es gratis para empezar. {sellRate} (mínimo {sellMin}) cuando vendes o cierras una posición. {cashOutRate} cuando retiras.\n\nSi otro usuario de diBoaS te paga 10.000 € en dólares digitales, retenemos 0 €. Si inicias una estrategia con 10.000 €, retenemos 0 € para empezar. Si vendes 10.000 €, retenemos {sellExampleFee}. Si no ganas nada y no mueves nada, nosotros no ganamos nada.\n\nTambién pueden aplicarse comisiones de terceros, proveedores de entrada y salida, redes, bancos o cambio de divisa."
+      "answer": "diBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible, y hoy no se cobra nada. Las comisiones previstas hoy, que pueden cambiar antes del lanzamiento:\n\nLas comisiones se aplicarían cuando el dinero se mueva y se mostrarían antes de confirmar. Recibir dólares digitales de otro usuario de diBoaS es 0 €; un pago con tarjeta se procesa como entrada (on-ramp). Iniciar una estrategia es gratis para empezar. {sellRate} (mínimo {sellMin}) cuando vendes o cierras una posición. {cashOutRate} cuando retiras.\n\nSi otro usuario de diBoaS te paga 10.000 € en dólares digitales, retenemos 0 €. Si inicias una estrategia con 10.000 €, retenemos 0 € para empezar. Si vendes 10.000 €, retenemos {sellExampleFee}. Si no ganas nada y no mueves nada, nosotros no ganamos nada.\n\nTambién pueden aplicarse comisiones de terceros, proveedores de entrada y salida, redes, bancos o cambio de divisa.\n\nSon comisiones previstas, no precios de lanzamiento confirmados."
     },
     "justTransfers": {
       "question": "¿Puedo usar diBoaS solo para transferencias?",
@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "¿Puedo cambiar de estrategia?",
-      "answer": "Todavía no: diBoaS está en pre-lanzamiento y no hay ninguna estrategia con dinero real disponible. En Practice puedes probar planes con créditos de práctica.\n\nEn el producto previsto con dinero real, podrías cambiar en cualquier momento. Salir de una estrategia conllevaría la comisión de salida prevista, que se mostraría antes de confirmar, y ninguna otra penalización. Algo a tener en cuenta: cambiar durante una caída del mercado puede materializar una pérdida temporal. Cambiar suele tener sentido cuando cambian tus objetivos, menos cuando se mueve el mercado. Tú decides cuándo."
+      "answer": "Todavía no: diBoaS está en pre-lanzamiento y no hay ninguna estrategia con dinero real disponible. En Practice puedes probar planes con créditos de práctica.\n\nEn el producto previsto con dinero real, podrías solicitar el cambio en cualquier momento. Completarlo podría tardar más, según los plazos de las propias opciones y de la red; diBoaS mostraría el plazo previsto antes de confirmar. Salir de una estrategia conllevaría la comisión de salida prevista, que se mostraría antes de confirmar, y ninguna otra penalización. Algo a tener en cuenta: cambiar durante una caída del mercado puede materializar una pérdida temporal. Cambiar suele tener sentido cuando cambian tus objetivos, menos cuando se mueve el mercado. Tú decides cuándo."
     },
     "multipleStrategies": {
       "question": "¿Puedo tener más de una meta a la vez?",
@@ -121,7 +121,7 @@
     },
     "vsBankSavings": {
       "question": "¿En qué se diferencia de una cuenta de ahorro?",
-      "answer": "Una cuenta de ahorro bancaria está asegurada por el Fondo de Garantía de Depósitos (hasta 100.000 EUR por entidad). Tu dinero genera un tipo fijo. El banco lo controla.\n\ndiBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible. El producto previsto con dinero real funcionaría de otra forma: sus opciones se basarían en sistemas automatizados de préstamo y staking, los retornos variarían, tu dinero no estaría asegurado y lo controlarías desde tu propia cartera.\n\nLa contrapartida: los retornos podrían ser mayores o menores que los de un banco, y asumirías el riesgo de un tipo de sistema diferente."
+      "answer": "Una cuenta de ahorro bancaria está asegurada por el Fondo de Garantía de Depósitos (hasta 100.000 EUR por entidad). Tu dinero genera el tipo de interés que fija el banco, que puede cambiar. El banco lo controla.\n\ndiBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible. El producto previsto con dinero real funcionaría de otra forma: sus opciones se basarían en sistemas automatizados de préstamo y staking, los retornos variarían, tu dinero no estaría asegurado y lo controlarías desde tu propia cartera.\n\nLa contrapartida: los retornos podrían ser mayores o menores que los de un banco, y asumirías el riesgo de un tipo de sistema diferente."
     },
     "smbOrStartup": {
       "question": "¿Es esto para pequeñas empresas o startups?",

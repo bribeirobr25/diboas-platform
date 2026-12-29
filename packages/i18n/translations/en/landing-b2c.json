@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "What's the catch?",
-    "feeParagraph": "The fees planned today, which may change before launch: starting a strategy is free.\n\nWhen you close a strategy, diBoaS would charge {sellRate} of the amount sold, with a minimum of {sellMin}. Sell $100, and diBoaS would earn {exampleFee}.\n\nNo hidden markup on the exchange rate. No monthly account fee. The cost would appear before you decide. Today nothing is charged: diBoaS is pre-launch."
+    "feeParagraph": "The fees planned today, which may change before launch: starting a strategy is free.\n\nWhen you close a strategy, diBoaS would charge {sellRate} of the amount sold, with a minimum of {sellMin}. Sell $100, and diBoaS would earn {exampleFee}.\n\nNo hidden markup on the exchange rate. No monthly account fee. The cost would appear before you decide. Today nothing is charged: diBoaS is pre-launch. These are planned fees, not confirmed launch prices."
   },
   "waitlist": {
     "header": "Join us.",

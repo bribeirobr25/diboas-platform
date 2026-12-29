@@ -358,6 +358,23 @@ const PENALTY_FREE: Record<Locale, RegExp> = {
   de: /\bkeine (?:weitere )?Straf|\bsonst keine Strafe|\bohne Strafe/i,
 };
 
+/** Founder 2026-12-29 (night): planned fees are explicitly not confirmed launch pricing. */
+const NOT_LAUNCH: Record<Locale, string> = {
+  en: 'These are planned fees, not confirmed launch prices.',
+  'pt-BR': 'São taxas planejadas, não preços de lançamento confirmados.',
+  es: 'Son comisiones previstas, no precios de lanzamiento confirmados.',
+  de: 'Das sind geplante Gebühren, keine bestätigten Startpreise.',
+};
+/** Founder 2026-12-29 (night): a bank savings rate is not described as fixed. */
+const FIXED_RATE = /fixed rate|taxa fixa|tipo fijo|festen? Zins/i;
+/** Founder 2026-12-29 (night): asking to switch is not the switch being complete. */
+const SWITCH_REQUEST: Record<Locale, RegExp> = {
+  en: /ask to switch at any time[\s\S]*Completing the switch could take longer/,
+  'pt-BR': /pedir a troca a qualquer momento[\s\S]*Concluir a troca poderia levar mais tempo/,
+  es: /solicitar el cambio en cualquier momento[\s\S]*Completarlo podría tardar más/,
+  de: /jederzeit einen Wechsel beantragen[\s\S]*Bis der Wechsel abgeschlossen ist, könnte es länger dauern/,
+};
+
 describe('G3 · fee texts are plans that may change; leaving a strategy names the fee', () => {
   it.each(LOCALES)('should keep both fee texts in %s as plans that may change', (l) => {
     for (const [ns, key] of [
@@ -366,8 +383,28 @@ describe('G3 · fee texts are plans that may change; leaving a strategy names th
     ] as const) {
       const text = at(catalogue(l, ns), key) as string;
       expect(text, `${l}:${ns}:${key}`).toMatch(MAY_CHANGE[l]);
-      expect(text, `${l}:${ns}:${key}`).not.toMatch(FOR_LAUNCH);
+      // The distinction is explicit, and nothing else in the text reads as launch pricing.
+      expect(text, `${l}:${ns}:${key}`).toContain(NOT_LAUNCH[l]);
+      expect(text.replace(NOT_LAUNCH[l], ''), `${l}:${ns}:${key}`).not.toMatch(FOR_LAUNCH);
     }
+  });
+
+  it.each(LOCALES)('should not call a bank savings rate fixed in %s', (l) => {
+    expect(at(catalogue(l, 'faq'), 'items.vsBankSavings.answer') as string).not.toMatch(FIXED_RATE);
+  });
+
+  it.each(LOCALES)('should tell asking to switch from the switch being complete in %s', (l) => {
+    expect(at(catalogue(l, 'faq'), 'items.canSwitchStrategies.answer') as string).toMatch(
+      SWITCH_REQUEST[l]
+    );
+  });
+
+  it('should catch the founder\'s corrections when reverted (positive controls)', () => {
+    expect('Your money earns a fixed rate.').toMatch(FIXED_RATE);
+    expect('Seu dinheiro rende uma taxa fixa.').toMatch(FIXED_RATE);
+    expect('Dein Geld verdient einen festen Zinssatz.').toMatch(FIXED_RATE);
+    expect('you could switch at any time.').not.toMatch(SWITCH_REQUEST.en);
+    expect('Our launch prices are below.').toMatch(FOR_LAUNCH);
   });
 
   it.each(LOCALES)('should name the exit fee when leaving a strategy in %s', (l) => {

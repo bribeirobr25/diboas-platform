@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "Wo ist der Haken?",
-    "feeParagraph": "Die heute geplanten Gebühren, die sich bis zum Start noch ändern können: Eine Strategie zu starten ist kostenlos.\n\nWenn du eine Strategie schließt, würde diBoaS {sellRate} des verkauften Betrags berechnen, mindestens {sellMin}. Verkaufst du 100 €, würde diBoaS {exampleFee} verdienen.\n\nKein versteckter Aufschlag auf den Wechselkurs. Keine monatliche Kontogebühr. Die Kosten würden erscheinen, bevor du entscheidest. Heute wird nichts berechnet: diBoaS ist vor dem Start."
+    "feeParagraph": "Die heute geplanten Gebühren, die sich bis zum Start noch ändern können: Eine Strategie zu starten ist kostenlos.\n\nWenn du eine Strategie schließt, würde diBoaS {sellRate} des verkauften Betrags berechnen, mindestens {sellMin}. Verkaufst du 100 €, würde diBoaS {exampleFee} verdienen.\n\nKein versteckter Aufschlag auf den Wechselkurs. Keine monatliche Kontogebühr. Die Kosten würden erscheinen, bevor du entscheidest. Heute wird nichts berechnet: diBoaS ist vor dem Start. Das sind geplante Gebühren, keine bestätigten Startpreise."
   },
   "waitlist": {
     "header": "Werde Teil davon.",

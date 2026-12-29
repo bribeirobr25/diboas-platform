@@ -213,9 +213,9 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     sha: '7a73d8835420cbd1',
   },
   'pt-BR:faq:items.vsBankSavings.answer': {
-    // Re-read 2026-12-29 for P36 (text approved: DR-2026-12-29-webapp-p35-p36-founder-answers; native review).
+    // Re-read 2026-12-29 for P36 (text approved: DR-2026-12-29-webapp-p35-p36-founder-answers; native review; founder's correction of the fixed-rate line).
     why: "a fact about the bank: the savings account's FGC deposit guarantee",
-    sha: 'ea25dd5543064289',
+    sha: '74d827577549b0f8',
   },
   'en:protocols:cards.ethena.description': {
     why: 'technical: hedged positions (how USDe is built)',

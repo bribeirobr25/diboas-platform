@@ -89,7 +89,7 @@
     },
     "catch": {
       "question": "Qual é a pegadinha?",
-      "answer": "O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar, e hoje nada é cobrado. As taxas planejadas hoje, que podem mudar antes do lançamento:\n\nAs taxas seriam cobradas quando o dinheiro se movesse, exibidas antes de você confirmar. Receber dólar digital de outro usuário diBoaS é R$0; um pagamento via cartão roda como uma entrada (on-ramp). Iniciar uma estratégia é grátis para começar. {sellRate} (mínimo de {sellMin}) quando você vende ou fecha uma posição. {cashOutRate} quando você saca.\n\nSe outro usuário diBoaS te paga R$50.000 em dólar digital, ficamos com R$0. Se você inicia uma estratégia com R$50.000, ficamos com R$0 para começar. Se você vende R$50.000, ficamos com {sellExampleFee}. Se você não ganha nada e não move nada, a gente não ganha nada.\n\nTaxas de terceiros, provedores, rede, bancos ou câmbio também podem se aplicar."
+      "answer": "O diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar, e hoje nada é cobrado. As taxas planejadas hoje, que podem mudar antes do lançamento:\n\nAs taxas seriam cobradas quando o dinheiro se movesse, exibidas antes de você confirmar. Receber dólar digital de outro usuário diBoaS é R$0; um pagamento via cartão roda como uma entrada (on-ramp). Iniciar uma estratégia é grátis para começar. {sellRate} (mínimo de {sellMin}) quando você vende ou fecha uma posição. {cashOutRate} quando você saca.\n\nSe outro usuário diBoaS te paga R$50.000 em dólar digital, ficamos com R$0. Se você inicia uma estratégia com R$50.000, ficamos com R$0 para começar. Se você vende R$50.000, ficamos com {sellExampleFee}. Se você não ganha nada e não move nada, a gente não ganha nada.\n\nTaxas de terceiros, provedores, rede, bancos ou câmbio também podem se aplicar.\n\nSão taxas planejadas, não preços de lançamento confirmados."
     },
     "justTransfers": {
       "question": "Posso usar o diBoaS só pra transferências internacionais?",
@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "Posso trocar de estratégia?",
-      "answer": "Ainda não: o diBoaS está em pré-lançamento, e nenhuma estratégia com dinheiro de verdade está disponível. No Practice você pode testar planos com créditos de prática.\n\nNo produto planejado com dinheiro de verdade, você poderia trocar a qualquer momento. Ao sair de uma estratégia, você pagaria a taxa de saída planejada, exibida antes de você confirmar, e nenhuma outra multa. Algo pra ter em mente: trocar durante uma queda do mercado pode travar uma perda temporária. Trocar costuma fazer sentido quando seus objetivos mudam, menos quando o mercado se move. Você decide a hora."
+      "answer": "Ainda não: o diBoaS está em pré-lançamento, e nenhuma estratégia com dinheiro de verdade está disponível. No Practice você pode testar planos com créditos de prática.\n\nNo produto planejado com dinheiro de verdade, você poderia pedir a troca a qualquer momento. Concluir a troca poderia levar mais tempo, conforme os prazos das próprias opções e da rede; o diBoaS mostraria o prazo previsto antes de você confirmar. Ao sair de uma estratégia, você pagaria a taxa de saída planejada, exibida antes de você confirmar, e nenhuma outra multa. Algo pra ter em mente: trocar durante uma queda do mercado pode travar uma perda temporária. Trocar costuma fazer sentido quando seus objetivos mudam, menos quando o mercado se move. Você decide a hora."
     },
     "multipleStrategies": {
       "question": "Posso ter mais de uma meta ao mesmo tempo?",
@@ -121,7 +121,7 @@
     },
     "vsBankSavings": {
       "question": "Qual a diferença pra uma poupança?",
-      "answer": "A caderneta de poupança é protegida pelo FGC (até R$250.000 por instituição). Seu dinheiro rende uma taxa fixa. O banco controla tudo.\n\nO diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar. O produto planejado com dinheiro de verdade funcionaria de outro jeito: as opções usariam sistemas automatizados de empréstimo e staking, os retornos variariam, seu dinheiro não seria segurado e você controlaria tudo pela sua própria carteira.\n\nA contrapartida: os retornos poderiam ser maiores ou menores que os do banco, e você assumiria o risco de um tipo diferente de sistema."
+      "answer": "A caderneta de poupança é protegida pelo FGC (até R$250.000 por instituição). O rendimento não é fixo: segue uma regra do governo ligada à Selic e à TR. O banco controla tudo.\n\nO diBoaS está em pré-lançamento: nenhuma função com dinheiro de verdade está no ar. O produto planejado com dinheiro de verdade funcionaria de outro jeito: as opções usariam sistemas automatizados de empréstimo e staking, os retornos variariam, seu dinheiro não seria segurado e você controlaria tudo pela sua própria carteira.\n\nA contrapartida: os retornos poderiam ser maiores ou menores que os do banco, e você assumiria o risco de um tipo diferente de sistema."
     },
     "smbOrStartup": {
       "question": "E pra pequenas empresas ou startups?",
