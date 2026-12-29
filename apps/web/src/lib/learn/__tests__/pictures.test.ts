@@ -24,6 +24,19 @@ const AVIF_ALLOWED: Readonly<Record<string, string>> = {
     '19 KB as it is; made smaller from a WebP it would be larger',
 };
 
+/** The files that were AVIF until 2026-12-26. A new picture has no old address; one that leaves changes its redirect. */
+const MOVED = [
+  ...[
+    'california-miner',
+    'nixon-speech-page-10',
+    'lydia-stater',
+    'egypt-necklace',
+    'gupta-coin',
+  ].map((name) => `gold-history/${name}`),
+  'stories/franklin-print',
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => `learn/talk-0${n}-hero`),
+];
+
 const format = (bytes: Buffer) => {
   if (bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP')
     return 'webp';
@@ -77,9 +90,9 @@ describe('pictures of the talks, stories and timelines (LEARN-PICS-1)', () => {
       redirects: () => Promise<{ source: string; destination: string; permanent: boolean }[]>;
     };
     const rules = (await config.redirects()).filter((r) => r.source.startsWith('/assets/'));
-    const moved = pictures.map((p) => p.file).filter((file) => file.endsWith('.webp'));
-    expect(moved).toHaveLength(13);
-    for (const file of moved) {
+    for (const name of MOVED) {
+      const file = `/assets/${name}.webp`;
+      expect(existsSync(onDisk(file)), file).toBe(true);
       const old = file.replace(/\.webp$/, '.avif');
       const hits = rules.flatMap((rule) => {
         const m = new RegExp(`^${rule.source.replace(':name', '')}$`).exec(old);
