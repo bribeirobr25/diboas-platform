@@ -936,11 +936,20 @@
 
   .bigYear,
   .floor,
-  .toolbar,
+  /* The bar holds the page's title since docs #456: on paper only the title stays, not what is pressed. */
+  .toolbar > :not(h1),
   .pager button,
   .ruler,
   .root .object:not(:global(.is-current)) {
     display: none;
+  }
+
+  .toolbar {
+    border: 0;
+  }
+
+  .toolbar h1 {
+    color: var(--text-on-paper);
   }
 
   .drawing {
