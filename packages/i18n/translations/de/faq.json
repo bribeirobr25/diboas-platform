@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "Kann ich die Strategie wechseln?",
-      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Strategie mit echtem Geld. In Practice kannst du Pläne mit Übungscredits ausprobieren.\n\nIm geplanten Produkt mit echtem Geld könntest du jederzeit einen Wechsel beantragen. Bis der Wechsel abgeschlossen ist, könnte es länger dauern, je nach den Wartezeiten der Optionen selbst und dem Netzwerk; diBoaS würde die voraussichtliche Dauer vor der Bestätigung anzeigen. Beim Verlassen einer Strategie fiele die geplante Ausstiegsgebühr an, die vor der Bestätigung angezeigt würde, sonst keine Strafe. Gut zu wissen: Wenn du während eines Markteinbruchs wechseln würdest, könntest du einen vorübergehenden Verlust realisieren. Ein Wechsel ergibt eher Sinn, wenn sich deine Ziele ändern, weniger, wenn sich der Markt bewegt. Du entscheidest, wann."
+      "answer": "Noch nicht: diBoaS ist vor dem Start, und es gibt noch keine Strategie mit echtem Geld. In Practice kannst du Pläne mit Übungscredits ausprobieren.\n\nIm geplanten Produkt mit echtem Geld könntest du jederzeit einen Wechsel beantragen. Bis der Wechsel abgeschlossen ist, könnte es länger dauern, je nach den Wartezeiten der Optionen selbst und dem Netzwerk; diBoaS würde dir die voraussichtliche Dauer anzeigen, bevor du bestätigst. Beim Verlassen einer Strategie fiele die geplante Ausstiegsgebühr an, die vor der Bestätigung angezeigt würde, sonst keine Strafe. Gut zu wissen: Wenn du während eines Markteinbruchs wechseln würdest, könntest du einen vorübergehenden Verlust realisieren. Ein Wechsel ergibt eher Sinn, wenn sich deine Ziele ändern, weniger, wenn sich der Markt bewegt. Du entscheidest, wann."
     },
     "multipleStrategies": {
       "question": "Kann ich mehrere Ziele gleichzeitig haben?",
@@ -121,7 +121,7 @@
     },
     "vsBankSavings": {
       "question": "Was ist der Unterschied zu einem Tagesgeldkonto?",
-      "answer": "Ein Tagesgeldkonto ist durch die Einlagensicherung geschützt (bis zu 100.000 EUR pro Institut). Dein Geld bekommt den Zinssatz, den die Bank festlegt, und er kann sich ändern. Die Bank kontrolliert es.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld. Das geplante Produkt mit echtem Geld soll anders funktionieren: Seine Optionen würden automatisierte Verleih- und Staking-Systeme nutzen, die Renditen würden schwanken, dein Geld wäre nicht versichert, und du würdest es über deine eigene Wallet kontrollieren.\n\nDer Kompromiss: Die Renditen könnten höher oder niedriger sein als bei einer Bank, und du würdest das Risiko einer anderen Art von System tragen."
+      "answer": "Ein Tagesgeldkonto ist durch die Einlagensicherung geschützt (bis zu 100.000 EUR pro Institut). Dein Geld wird zu dem Zinssatz verzinst, den die Bank festlegt; dieser kann sich ändern. Die Bank kontrolliert es.\n\ndiBoaS ist vor dem Start: Es gibt noch keine Funktionen mit echtem Geld. Das geplante Produkt mit echtem Geld soll anders funktionieren: Seine Optionen würden automatisierte Verleih- und Staking-Systeme nutzen, die Renditen würden schwanken, dein Geld wäre nicht versichert, und du würdest es über deine eigene Wallet kontrollieren.\n\nDer Kompromiss: Die Renditen könnten höher oder niedriger sein als bei einer Bank, und du würdest das Risiko einer anderen Art von System tragen."
     },
     "smbOrStartup": {
       "question": "Ist das für kleine Unternehmen oder Startups?",

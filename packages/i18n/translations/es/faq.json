@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "¿Puedo cambiar de estrategia?",
-      "answer": "Todavía no: diBoaS está en pre-lanzamiento y no hay ninguna estrategia con dinero real disponible. En Practice puedes probar planes con créditos de práctica.\n\nEn el producto previsto con dinero real, podrías solicitar el cambio en cualquier momento. Completarlo podría tardar más, según los plazos de las propias opciones y de la red; diBoaS mostraría el plazo previsto antes de confirmar. Salir de una estrategia conllevaría la comisión de salida prevista, que se mostraría antes de confirmar, y ninguna otra penalización. Algo a tener en cuenta: cambiar durante una caída del mercado puede materializar una pérdida temporal. Cambiar suele tener sentido cuando cambian tus objetivos, menos cuando se mueve el mercado. Tú decides cuándo."
+      "answer": "Todavía no: diBoaS está en pre-lanzamiento y no hay ninguna estrategia con dinero real disponible. En Practice puedes probar planes con créditos de práctica.\n\nEn el producto previsto con dinero real, podrías solicitar el cambio en cualquier momento. Completarlo podría tardar más, según los plazos de las propias opciones y de la red; diBoaS te mostraría el plazo estimado antes de que confirmes. Salir de una estrategia conllevaría la comisión de salida prevista, que se mostraría antes de confirmar, y ninguna otra penalización. Algo a tener en cuenta: cambiar durante una caída del mercado puede materializar una pérdida temporal. Cambiar suele tener sentido cuando cambian tus objetivos, menos cuando se mueve el mercado. Tú decides cuándo."
     },
     "multipleStrategies": {
       "question": "¿Puedo tener más de una meta a la vez?",
@@ -121,7 +121,7 @@
     },
     "vsBankSavings": {
       "question": "¿En qué se diferencia de una cuenta de ahorro?",
-      "answer": "Una cuenta de ahorro bancaria está asegurada por el Fondo de Garantía de Depósitos (hasta 100.000 EUR por entidad). Tu dinero genera el tipo de interés que fija el banco, que puede cambiar. El banco lo controla.\n\ndiBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible. El producto previsto con dinero real funcionaría de otra forma: sus opciones se basarían en sistemas automatizados de préstamo y staking, los retornos variarían, tu dinero no estaría asegurado y lo controlarías desde tu propia cartera.\n\nLa contrapartida: los retornos podrían ser mayores o menores que los de un banco, y asumirías el riesgo de un tipo de sistema diferente."
+      "answer": "Una cuenta de ahorro bancaria está asegurada por el Fondo de Garantía de Depósitos (hasta 100.000 EUR por entidad). Tu dinero rinde al tipo de interés que fija el banco, y ese tipo puede cambiar. El banco lo controla.\n\ndiBoaS está en pre-lanzamiento: ninguna función con dinero real está disponible. El producto previsto con dinero real funcionaría de otra forma: sus opciones se basarían en sistemas automatizados de préstamo y staking, los retornos variarían, tu dinero no estaría asegurado y lo controlarías desde tu propia cartera.\n\nLa contrapartida: los retornos podrían ser mayores o menores que los de un banco, y asumirías el riesgo de un tipo de sistema diferente."
     },
     "smbOrStartup": {
       "question": "¿Es esto para pequeñas empresas o startups?",

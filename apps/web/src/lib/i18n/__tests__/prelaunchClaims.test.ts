@@ -399,7 +399,7 @@ describe('G3 · fee texts are plans that may change; leaving a strategy names th
     );
   });
 
-  it('should catch the founder\'s corrections when reverted (positive controls)', () => {
+  it("should catch the founder's corrections when reverted (positive controls)", () => {
     expect('Your money earns a fixed rate.').toMatch(FIXED_RATE);
     expect('Seu dinheiro rende uma taxa fixa.').toMatch(FIXED_RATE);
     expect('Dein Geld verdient einen festen Zinssatz.').toMatch(FIXED_RATE);
