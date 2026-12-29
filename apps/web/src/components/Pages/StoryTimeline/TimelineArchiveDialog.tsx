@@ -161,9 +161,13 @@ export function TimelineArchiveDialog({
               </li>
             ))}
           </ul>
-          <p className={styles.sideNote}>{t('story-timeline.ui.disclaimer')}</p>
         </>
       )}
+      {/* The archive ends as every story does, whatever the filters find (plan L24, docs #456 LUX-06). */}
+      <p className={styles.sideNote}>
+        {t('story-timeline.ui.disclaimer')}{' '}
+        {t('story-timeline.ui.reviewed', { date: text.formatDate(timeline.reviewedAt) })}
+      </p>
     </TimelineDialog>
   );
 }

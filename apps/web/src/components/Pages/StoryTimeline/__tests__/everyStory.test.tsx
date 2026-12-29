@@ -155,7 +155,7 @@ describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) =
         else
           for (const { href } of Object.values(ARTICLES))
             expect(JSON.stringify(ways)).not.toContain(href);
-        // Behind the dialog the timeline says when, where, how sure and what, and the note on advice stands below it.
+        // Behind the dialog the timeline says when, where, how sure and what; the note on advice stands in the dialog.
         const shown = document.getElementById('timeline-current')?.textContent ?? '';
         for (const field of ['dateLabel', 'place', 'title', 'lead'])
           expect(shown, `${e.id}.${field}`).toContain(m[`${namespace}.stories.${e.id}.${field}`]);
