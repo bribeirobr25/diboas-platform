@@ -7,7 +7,6 @@ interface CompoundInterestCalculatorProps {
   variant?: CalculatorVariant;
   initialInput?: CalculatorInput;
   enableAnalytics?: boolean;
-  reducedMotion?: boolean;
   className?: string;
   /**
    * Engine variant per Phase-7 Q7(a). Default 'lesson' (no hedge) for
