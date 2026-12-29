@@ -1,0 +1,65 @@
+/**
+ * Every `decodeURIComponent` in the web app sits inside the `try` block of a try/catch (robustness R-9). A malformed
+ * escape such as `#%` or `#100%` throws; once, an unguarded decode of the address replaced a whole Learn article with
+ * the error fallback (audit of docs #456, 2026-12-29). Read by the TypeScript parser, so comments and strings never count.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+import { describe, expect, it } from 'vitest';
+import { parseSource } from '@diboas/test-support';
+import { sourceFiles } from '@/test/browserImports';
+
+const SRC = path.resolve(__dirname, '../../..');
+
+/** Each call to decodeURIComponent with whether a try block holds it. */
+function decodes(file: string): { line: number; guarded: boolean }[] {
+  const text = readFileSync(file, 'utf8');
+  const source = parseSource(text, file);
+  const found: { line: number; guarded: boolean }[] = [];
+  const visit = (node: ts.Node, inTry: boolean) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === 'decodeURIComponent'
+    )
+      found.push({
+        line: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1,
+        guarded: inTry,
+      });
+    if (ts.isTryStatement(node)) {
+      visit(node.tryBlock, node.catchClause !== undefined);
+      if (node.catchClause) visit(node.catchClause, inTry);
+      if (node.finallyBlock) visit(node.finallyBlock, inTry);
+      return;
+    }
+    // A function defined inside a try block runs later, outside it.
+    const fresh = ts.isFunctionLike(node) ? false : inTry;
+    ts.forEachChild(node, (child) => visit(child, fresh));
+  };
+  visit(source, false);
+  return found;
+}
+
+describe('decodeURIComponent (robustness R-9)', () => {
+  const files = sourceFiles.filter((f) => !/__tests__|\.test\.|\.stories\./.test(f));
+
+  it('should be read in the files that decode', () => {
+    const decoding = files.filter((f) => decodes(f).length > 0);
+    expect(decoding.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('should never run outside a try/catch', () => {
+    const open = files.flatMap((f) =>
+      decodes(f)
+        .filter((d) => !d.guarded)
+        .map((d) => `${path.relative(SRC, f)}:${d.line}`)
+    );
+    expect(open).toEqual([]);
+  });
+
+  it('should tell a guarded decode from an open one', () => {
+    const probe = path.join(__dirname, 'decodeProbe.fixture.ts');
+    expect(decodes(probe).map((d) => d.guarded)).toEqual([true, false, false]);
+  });
+});
