@@ -36,12 +36,7 @@ export function LearnAreas({ entries }: { entries: readonly LibraryEntry[] }) {
             ? FIRST_TOOLS.flatMap((tool) => all.find((entry) => entry.id === tool) ?? [])
             : all.slice(0, FIRST);
         return (
-          <section
-            key={id}
-            id={id}
-            className={`${styles.area} ${styles[id]}`}
-            aria-labelledby={`${id}-title`}
-          >
+          <section key={id} id={id} className={styles.area} aria-labelledby={`${id}-title`}>
             <div className={styles.areaHead}>
               <LucideIcon icon={icon} size="lg" />
               <h2 id={`${id}-title`}>{t(`title.${id}`)}</h2>

@@ -1,6 +1,6 @@
 /**
  * Gate LEARN-PICS-1 (register 5.1180): the live site does not make AVIF files smaller (the host passes them through), so
- * a phone loads them at full size. Every picture that a talk, a story or a timeline names is therefore stored as WebP or
+ * a phone loads them at full size. Every picture that a talk, a story, a timeline or the start page names is therefore stored as WebP or
  * JPEG, told by its bytes and not by its name. A local build does shrink AVIF, so only this test sees a new one.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ import { STORIES } from '@/lib/stories/registry';
 import type { StoryPhotoData } from '@/lib/stories/types';
 import { webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
 import { LESSONS } from '../registry';
+import { LEARN_START_PHOTO } from '../startPhoto';
 
 const WEB = path.resolve(__dirname, '../../../..');
 const onDisk = (file: string) => path.join(WEB, 'public', file);
@@ -56,9 +57,9 @@ const photos = Object.values(STORIES).flatMap(
 const timelines = [goldTimeline, paymentTimeline, crisesTimeline].flatMap((t) =>
   t.events.map((e) => e.image)
 );
-const pictures = [...talks, ...photos, ...timelines];
+const pictures = [...talks, LEARN_START_PHOTO, ...photos, ...timelines];
 
-describe('pictures of the talks, stories and timelines (LEARN-PICS-1)', () => {
+describe('pictures of the start page, talks, stories and timelines (LEARN-PICS-1)', () => {
   it('should store no picture as AVIF when the live site would send it at full size', () => {
     expect(talks).toHaveLength(7);
     expect(photos.length).toBeGreaterThan(0);
@@ -79,9 +80,9 @@ describe('pictures of the talks, stories and timelines (LEARN-PICS-1)', () => {
     }
   });
 
-  it('should keep no talk picture that no talk names', () => {
+  it('should keep no picture in the Learn folder that no talk and not the start page names', () => {
     expect(readdirSync(onDisk('/assets/learn')).sort()).toEqual(
-      talks.map((t) => path.basename(t.file)).sort()
+      [...talks, LEARN_START_PHOTO].map((t) => path.basename(t.file)).sort()
     );
   });
 

@@ -60,15 +60,9 @@
     "payments": "Bezahlen",
     "digital": "Digitales Geld"
   },
-  "featured": {
-    "title": "Geschichten im Fokus",
+  "card": {
     "read": "Geschichte lesen",
-    "explore": "Zeitleiste erkunden",
-    "previous": "Vorherige Geschichte",
-    "next": "Nächste Geschichte",
-    "position": "Geschichte {current} von {total}",
-    "status": "Geschichte {current} von {total}: {title}",
-    "credit": "Bild: {credit}"
+    "explore": "Zeitleiste erkunden"
   },
   "toolLines": {
     "money-jobs": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte.",

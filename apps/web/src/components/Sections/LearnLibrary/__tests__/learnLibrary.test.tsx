@@ -35,7 +35,7 @@ vi.mock('@/lib/analytics', () => ({ analyticsService: { track: vi.fn() } }));
 import { analyticsService } from '@/lib/analytics';
 import { LearnArea, LearnStart } from '..';
 
-const { entries, featured, browserMessages } = await loadLibrary('en', new Date('2026-12-25'));
+const { entries, browserMessages } = await loadLibrary('en');
 const talks = await loadPageNamespaces('en', ['learn']);
 const visit = (search: string) =>
   window.history.replaceState({ __NA: true }, '', `/en/learn${search}`);
@@ -46,8 +46,7 @@ const page = (children: React.ReactNode) => (
     {children}
   </IntlProvider>
 );
-const start = (own = featured, list = entries) =>
-  page(<LearnStart title="Money" intro="Intro" entries={list} featured={own} />);
+const start = (list = entries) => page(<LearnStart title="Money" intro="Intro" entries={list} />);
 const many = Array.from({ length: 14 }, (_, i) => ({
   ...entries[0],
   id: `x${i}`,
@@ -57,7 +56,6 @@ const field = () => screen.getByRole<HTMLInputElement>('searchbox', { name: 'Sea
 const type = (value: string) => fireEvent.change(field(), { target: { value } });
 const cards = () => within(results()).getAllByRole('link');
 const results = () => screen.getByRole('region', { name: 'Results' });
-const show = () => screen.getByRole('region', { name: 'Featured stories' });
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 beforeEach(() => {
@@ -108,11 +106,40 @@ describe('the start page', () => {
       expect(document.getElementById(id)?.tagName).toBe('SECTION');
   });
 
+  it('should open with the photo, the title and the sentence, and no featured stories (docs #456 LUX-01)', () => {
+    const { container } = render(start());
+    const head = container.querySelector('article > header');
+    expect(head?.querySelector('h1')?.textContent).toBe('Money');
+    expect(head?.querySelector('p')?.textContent).toBe('Intro');
+    const photo = head?.querySelector('img');
+    // Decorative, the page's largest element: loaded first and never lazily.
+    expect(photo?.getAttribute('alt')).toBe('');
+    expect(photo?.getAttribute('src')).toContain('start-writing.webp');
+    expect(photo?.getAttribute('loading')).not.toBe('lazy');
+    expect(photo?.getAttribute('fetchpriority')).toBe('high');
+    expect(photo?.getAttribute('sizes')).toBe('100vw');
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    // Then the row of areas, the search and the areas, in that order.
+    const order = [
+      head!,
+      screen.getByRole('navigation', { name: 'Learn sections' }),
+      screen.getByRole('search'),
+      screen.getByRole('region', { name: 'Conversations' }),
+    ];
+    order
+      .slice(1)
+      .forEach((el, i) =>
+        expect(order[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      );
+    expect(screen.queryByRole('region', { name: 'Featured stories' })).toBeNull();
+    expect(screen.queryByText('Featured stories')).toBeNull();
+  });
+
   it('should count each kind by itself', () => {
     const talks = entries.filter((e) => e.kind === 'talk').slice(1);
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
-    render(start(featured, [...talks, ...stories, ...tools]));
+    render(start([...talks, ...stories, ...tools]));
     for (const text of ['6 conversations', '10 stories', '11 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
@@ -139,101 +166,6 @@ describe('the start page', () => {
   });
 });
 
-describe('the featured stories', () => {
-  // All texts are in the page, one place for all; which one can be seen is style (proven in learn.spec.ts).
-  const heading = () =>
-    show().querySelector('[class*="text"]:not([class*="textHidden"]):not([class*="texts"]) h3')
-      ?.textContent;
-  const next = () => fireEvent.click(within(show()).getByRole('button', { name: 'Next story' }));
-  const back = () =>
-    fireEvent.click(within(show()).getByRole('button', { name: 'Previous story' }));
-
-  it('should change only by hand, one at a time, round and round, and say so', () => {
-    render(start());
-    expect(heading()).toBe('Gold: the story of a metal people value');
-    wait(60_000);
-    expect(heading()).toBe('Gold: the story of a metal people value');
-    next();
-    expect(heading()).toBe('When countries change their money');
-    // Read aloud when it changes.
-    expect(show().querySelector('[aria-live="polite"]')?.textContent).toBe(
-      'Story 2 of 5: When countries change their money'
-    );
-    back();
-    back();
-    expect(heading()).toBe("When tomorrow's groceries cost more");
-    next();
-    expect(heading()).toBe('Gold: the story of a metal people value');
-  });
-
-  it('should go to a story by its name', () => {
-    render(start());
-    const names = within(show()).getByRole('list');
-    fireEvent.click(
-      within(names).getByRole('button', { name: 'A gift designed to outlive its giver' })
-    );
-    expect(heading()).toBe('A gift designed to outlive its giver');
-    const current = within(names)
-      .getAllByRole('button')
-      .filter((b) => b.getAttribute('aria-current') === 'true');
-    expect(current.map((b) => b.textContent)).toEqual(['A gift designed to outlive its giver']);
-  });
-
-  it('should call a drawing a drawing, and serve it as it is', async () => {
-    const { featured: later } = await loadLibrary('en', new Date('2027-01-13'));
-    render(start(later));
-    expect(heading()).toBe('How money began to arrive in seconds');
-    const named = show().querySelector('figure')?.getAttribute('aria-describedby');
-    expect(document.getElementById(String(named))?.textContent).toBe(
-      'Original editorial illustration (not a historical image)'
-    );
-    // The image service refuses SVG files.
-    expect(within(show()).getByRole('img').getAttribute('src')).toMatch(
-      /^[^?]*\/assets\/payment-history\/spei\.svg$/
-    );
-    // "Explore the timeline", as for Gold.
-    expect(within(show()).getAllByText('Explore the timeline').length).toBeGreaterThan(0);
-  });
-
-  it('should credit every picture and name the licence and the changes where there is one', () => {
-    render(start());
-    expect(within(show()).getByRole('img').getAttribute('alt')).toBe(
-      'Pectoral and necklace containing gold and coloured stones'
-    );
-    // All credits have one place, so the box keeps its height; one of them can be seen, and the picture names it.
-    const credits = () => [...show().querySelectorAll('[id^="credit-"]')];
-    const seen = () => credits().filter((p) => !p.className);
-    const named = () => show().querySelector('figure')?.getAttribute('aria-describedby');
-    expect(credits()).toHaveLength(3);
-    expect(seen()).toHaveLength(1);
-    expect(seen()[0].textContent).toMatch(/^Image: The Metropolitan/);
-    expect(named()).toBe(seen()[0].id);
-    for (let i = 0; i < 4; i += 1) next();
-    expect(seen()).toHaveLength(1);
-    const credit = seen()[0];
-    expect(named()).toBe(credit.id);
-    expect(credit.textContent).toMatch(/Bundesarchiv.*CC BY-SA 3\.0 Germany.*not changed by us/);
-    expect(credit.querySelector('a')?.getAttribute('href')).toContain('creativecommons.org');
-    expect(credit.querySelector('span')?.lang).toBe('de');
-    // "Not changed by us": the file itself, not a copy the server makes.
-    expect(within(show()).getByRole('img').getAttribute('src')).toMatch(/\/assets\/(?!.*url=)/);
-    back();
-    // The example with invented numbers has no picture: a sign, no empty frame and no description.
-    expect(within(show()).queryByRole('img')).toBeNull();
-    expect(show().querySelector('figure')).toBeNull();
-    expect(seen()).toEqual([]);
-  });
-
-  it('should show no arrows and no list for one story, and nothing at all for none', () => {
-    const { rerender } = render(start(featured.slice(0, 1)));
-    expect(within(show()).queryAllByRole('button')).toEqual([]);
-    rerender(start([]));
-    expect(screen.queryByRole('region', { name: 'Featured stories' })).toBeNull();
-    rerender(start([{ id: 'not-a-story', picture: null, timeline: false }]));
-    expect(screen.queryByRole('region', { name: 'Featured stories' })).toBeNull();
-  });
-});
-
 describe('the search', () => {
   it('should answer while the reader types, under the stories, and keep the words out of the address', () => {
     const write = vi.spyOn(window.history, 'replaceState');
@@ -242,7 +174,7 @@ describe('the search', () => {
     type('gold');
     expect(cards()[0].textContent).toMatch(/^Interactive timelineGold/);
     // The field must not jump away under the finger: what stands above it stays.
-    expect(show()).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Money' })).toBeTruthy();
     expect(document.getElementById('stories')).toBeNull();
     expect(kept()).toBeUndefined();
     wait(500);
@@ -340,7 +272,7 @@ describe('the search', () => {
 
   it('should keep the words when a topic is chosen, and begin with the first page after every change', () => {
     visit('?q=interest&page=2');
-    render(start(featured, many));
+    render(start(many));
     const topic = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Topic' });
     expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
     type('interes');
@@ -410,7 +342,7 @@ describe('the search', () => {
 
   it('should turn pages, keep the question and lead to the beginning of the page', () => {
     visit('?q=interest&page=2');
-    render(start(featured, many));
+    render(start(many));
     expect(cards()).toHaveLength(2);
     expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
@@ -420,13 +352,13 @@ describe('the search', () => {
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Results' }));
     cleanup();
     visit('?q=interest&page=99');
-    render(start(featured, many));
+    render(start(many));
     expect(within(results()).getByText('Page 2 of 2')).toBeTruthy();
   });
 
   it('should send its page and its clearing with the form when there are no scripts', () => {
     visit('?q=interest');
-    render(start(featured, many));
+    render(start(many));
     const sent = (name: string) => {
       const button = screen.getByRole<HTMLButtonElement>('button', { name });
       return [button.type, button.form, button.name, button.value];
@@ -452,7 +384,7 @@ describe('the search', () => {
     // Only a topic with two entries or more is offered.
     const alone = entries.filter((e) => e.id !== 'stablecoins');
     visit('?topic=digital');
-    render(start(featured, alone));
+    render(start(alone));
     expect(screen.queryByRole('region', { name: 'Results' })).toBeNull();
     // Also after Back, where the form was drawn before the topic came.
     window.history.replaceState({ learnQuestion: 'topic=digital', __NA: true }, '');

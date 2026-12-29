@@ -60,15 +60,9 @@
     "payments": "Pagos",
     "digital": "Dinero digital"
   },
-  "featured": {
-    "title": "Historias destacadas",
+  "card": {
     "read": "Leer la historia",
-    "explore": "Explorar la línea temporal",
-    "previous": "Historia anterior",
-    "next": "Siguiente historia",
-    "position": "Historia {current} de {total}",
-    "status": "Historia {current} de {total}: {title}",
-    "credit": "Imagen: {credit}"
+    "explore": "Explorar la línea temporal"
   },
   "toolLines": {
     "money-jobs": "Explora ingresos, gastos esenciales y lo que podría quedar.",
