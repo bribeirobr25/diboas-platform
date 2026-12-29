@@ -23,7 +23,6 @@ import {
   runDayIndex,
   publishRun,
 } from '../../../../scripts/market-refresh/lib/archive.mjs';
-import { readSnapshots } from '../../../../scripts/market-refresh/lib/etf-flows.mjs';
 
 let dir: string;
 beforeEach(() => {
@@ -218,24 +217,13 @@ describe('no writer may go back to a bare writeFileSync (structural)', () => {
   });
 });
 
-describe('both append-only ledgers survive a torn tail, not just one', () => {
-  // The pipeline appends to run-archive.jsonl AND etf-shares-weekly.jsonl, and
-  // only the first one tolerated a half-written last line. The second is the
-  // ledger ETF-01's two points are scored from, so a torn tail there threw a
-  // bare SyntaxError out of the middle of the weekly run.
-  it('should skip a torn final line in the ETF shares ledger', () => {
-    const real = path.join(__dirname, '../../../../data/market/shared/etf-shares-weekly.jsonl');
+describe('the committed run archive survives a torn tail', () => {
+  it('should read every earlier row when a killed append left half a line', () => {
+    const real = path.join(__dirname, '../../../../data/market/shared/run-archive.jsonl');
     const intact = fs.readFileSync(real, 'utf8');
-    const torn = path.join(dir, 'etf-shares-weekly.jsonl');
-    fs.writeFileSync(torn, `${intact}{"anchor":"2026-09-1`);
-
-    const rows = readSnapshots(torn);
-    expect(rows).toHaveLength(readSnapshots(real).length);
-    expect(rows.every((r: { anchor?: string }) => typeof r.anchor === 'string')).toBe(true);
-  });
-
-  it('should return [] for an absent ledger rather than throwing', () => {
-    expect(readSnapshots(path.join(dir, 'does-not-exist.jsonl'))).toEqual([]);
+    const rows = readArchiveRows(`${intact}{"run_at":"2026-09-1`);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows).toEqual(readArchiveRows(intact));
   });
 });
 

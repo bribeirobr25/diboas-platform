@@ -172,10 +172,10 @@ function signalSentence(id, locale) {
         `${sig.state} entry for it — add the wording ×4 locales before publishing.`
     );
   }
-  // 5.301: one STATE can have more than one reason (warm-up, a gapped ledger,
+  // 5.301: one STATE can have more than one reason (no usable reading,
   // the 2026-10-18 suspension). A variant named in `values.variant` selects its
   // own wording, and a variant missing a locale now THROWS instead of falling
-  // back to the warm-up sentence (lib/template-select.mjs).
+  // back to the default sentence (lib/template-select.mjs).
   const variant = sig.values?.variant;
   const context = `signal ${id} (${sig.state}${variant ? `/${variant}` : ''}, ${locale})`;
   const template = selectSignalTemplate(set, variant, locale, context);

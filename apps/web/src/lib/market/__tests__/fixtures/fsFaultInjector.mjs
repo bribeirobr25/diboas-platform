@@ -13,7 +13,7 @@
  *   FAULT_KIND=rename-and-unlink  as `rename`, and removing that temp file also
  *                              fails, so it stays behind (a stated limit)
  *
- * FAULT_TARGET is a file NAME (`etf-shares-weekly.jsonl`, `computed.json`, ...).
+ * FAULT_TARGET is a file NAME (`run-archive.jsonl`, `computed.json`, ...).
  * Every other file operation, the stubs' own request logs included, is real.
  */
 import fs from 'node:fs';

@@ -114,7 +114,8 @@ modificada ou instalada.
 O método original acima é preservado como descrição da primeira rodada.
 Nesta revalidação, sucesso snapshot-only exige saída 0 e nenhuma requisição
 fora do ETF. A03/A04 verificam também a recuperação após recusa/falha.
-A06/K06 usam as regressões canônicas SNAP-ONLY-1 do #713. O código 22 não é
+A06/K06 usavam as regressões canônicas SNAP-ONLY-1 do #713 (retiradas em 2026-12-29 com a
+coleta de ações em circulação, MP-12 PR 2; registro histórico). O código 22 não é
 critério de sucesso nem uma falha após gravação reproduzida no novo `main`.
 M06 remove o retorno antecipado numa cópia: detecta uma regressão plantada,
 não um defeito presente. São seis sabotagens nesta execução.

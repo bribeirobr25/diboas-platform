@@ -42,7 +42,6 @@ import {
   isPastDeadline,
   roundingSensitivity,
 } from '../../../../scripts/market-refresh/etf-daily/window.mjs';
-import { SPOT_BTC_ETFS } from '../../../../scripts/market-refresh/providers/polygon.mjs';
 
 type Provider = 'cryptoetf' | 'sosovalue';
 type Row = Record<string, unknown>;
@@ -143,9 +142,22 @@ describe('calendar — expected sessions come from the published exchange calend
 });
 
 describe('universe — explicit, versioned, membership by date', () => {
-  it('should hold the share-count route’s eleven funds plus MSBT', () => {
+  it('should hold exactly the twelve funds written here', () => {
     const tickers = ETF_UNIVERSE.funds.map((f) => f.ticker);
-    expect([...tickers].sort()).toEqual([...SPOT_BTC_ETFS, 'MSBT'].sort());
+    expect([...tickers].sort()).toEqual([
+      'ARKB',
+      'BITB',
+      'BRRR',
+      'BTC',
+      'BTCO',
+      'BTCW',
+      'EZBC',
+      'FBTC',
+      'GBTC',
+      'HODL',
+      'IBIT',
+      'MSBT',
+    ]);
     expect(Object.isFrozen(ETF_UNIVERSE.funds)).toBe(true);
   });
 

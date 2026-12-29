@@ -94,10 +94,6 @@ export function signalSlots(sig, locale, prior) {
     ratio: v.ratio != null ? num(v.ratio, locale, 3) : '',
     ratioEma: v.ema20 != null ? num(v.ema20, locale, 3) : '',
     positives: v.positives != null ? String(v.positives) : '',
-    snapshots: v.snapshots != null ? String(v.snapshots) : '',
-    warmupTarget: v.warmupTarget != null ? String(v.warmupTarget) : '',
-    // 5.301: the length of a non-weekly interval, for the gapped ETF sentence.
-    gapDays: v.gapDays != null ? String(v.gapDays) : '',
   };
   // A slot left '' here is NOT checked in this function: `renderTemplate` is
   // the guard (2026-07-11 audit, the REL-03 empty-slot bug) and throws when a

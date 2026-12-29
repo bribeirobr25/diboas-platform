@@ -2,22 +2,13 @@
  * jsonl.mjs — read an append-only ledger without letting its tail kill the run
  * (PENDING_ALL 5.302).
  *
- * The pipeline appends to two JSONL ledgers: `run-archive.jsonl` (provenance
- * for every published history point) and `etf-shares-weekly.jsonl` (the
- * warm-up ledger ETF-01's two points are scored from). Both are written by a
- * job that can be killed mid-append.
+ * The pipeline appends to the run archive, `run-archive.jsonl` (provenance for every published
+ * history point), from a job that can be killed mid-append. A torn tail read with a bare
+ * `JSON.parse` throws out of the middle of the weekly run (proven by execution 2026-09-12, on the
+ * share-count ledger retired by plan MP-12), so readers skip an unparseable line.
  *
- * They did not agree on what to do about that. The run archive skipped an
- * unparseable line — *"a truncated tail must not take the pipeline down"* —
- * while `readSnapshots` mapped `JSON.parse` over every line with no guard, so a
- * torn tail threw `SyntaxError: Unterminated string in JSON` out of the middle
- * of the weekly run. Proven by execution 2026-09-12, not by reading: appending
- * a partial line to a copy of the real ledger throws, where the same damage to
- * the run archive is absorbed.
- *
- * One rule, both ledgers. Skipping is the right behaviour rather than
- * repairing: the next run re-appends what it needs, and a reader must never
- * rewrite an append-only file it does not own.
+ * Skipping is the right behaviour rather than repairing: the next run re-appends what it needs,
+ * and a reader must never rewrite an append-only file it does not own.
  *
  * The WRITER half (2026-10-20, K01/N01): skipping alone was not enough. A row
  * appended straight after a torn tail (no final newline) fused with it into one

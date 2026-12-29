@@ -179,8 +179,8 @@ describe('group status (2026-10-19)', () => {
     expect(groupSummary(ctx, 'institutional_demand', 'en')).toMatch(/paused.*missing, not weak/);
   });
 
-  it('should be UNAVAILABLE for a warm-up or gapped ETF-01 too, with the non-suspended sentence', () => {
-    const ids = byId({ 'ETF-01': 'UNAVAILABLE' }, { values: { variant: 'gapped' } });
+  it('should be UNAVAILABLE for an ETF-01 without a reading too, with the non-suspended sentence', () => {
+    const ids = byId({ 'ETF-01': 'UNAVAILABLE' }, { values: { variant: 'unread' } });
     expect(groupStatus(ids, 'institutional_demand', 0)).toBe('UNAVAILABLE');
     const ctx = { byId: ids, groupTotals: { institutional_demand: 0 }, groupTpl, signalLabels };
     for (const loc of LOCALES) {

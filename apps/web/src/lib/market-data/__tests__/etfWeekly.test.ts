@@ -255,6 +255,16 @@ describe('the reading', () => {
     expect(sig.values.variant).toBe(variant);
   });
 
+  it('should never count a Friday on its own day: a manual run during a Friday reads the week before last (5.640)', () => {
+    // 2026-11-13 is a Friday. During it, neither it nor the Friday before has its Tuesday yet, so
+    // the due week stays 2026-10-30 until Tuesday 2026-11-10, then 2026-11-06 all through Friday
+    // 2026-11-13 and its last millisecond: no run stamps a week ahead of the weekly signals' Friday.
+    for (const at of ['2026-11-13T00:00:00Z', '2026-11-13T15:00:00Z', '2026-11-13T23:59:59.999Z'])
+      expect(expectedReference(Date.parse(at))).toBe('2026-11-06');
+    expect(expectedReference(Date.parse('2026-11-14T00:00:00Z'))).toBe('2026-11-06');
+    expect(expectedReference(Date.parse('2026-11-17T00:00:00Z'))).toBe('2026-11-13');
+  });
+
   it('should count only the week that is due, from the Tuesday after its Friday', () => {
     expect(expectedReference(Date.parse('2026-11-09T23:59:59.999Z'))).toBe('2026-10-30');
     expect(expectedReference(Date.parse('2026-11-10T00:00:00Z'))).toBe('2026-11-06');
@@ -268,6 +278,13 @@ describe('the reading', () => {
     }
     expect(evaluateEtf01Weekly(null, RUN).values).toHaveProperty('reason', 'no-summary');
   });
+
+  it.each([NaN, '2026-12-04'])(
+    'should refuse %s as an instant, never pick a week for it',
+    (now) => {
+      expect(() => expectedReference(now as number)).toThrow(TypeError);
+    }
+  );
 
   it('should never score a malformed record that skipped the loader', () => {
     expect(() => evaluateEtf01Weekly({ ...record([M, M, M, M]), positives: 2 }, RUN)).toThrow();

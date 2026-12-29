@@ -23,7 +23,7 @@ import {
   sessionsInWeek,
 } from '../etf-daily/calendar.mjs';
 import { ETF_PROVIDERS } from '../etf-daily/providers.mjs';
-import { ETF01_RULE, isPositiveWeek } from './etf-flows.mjs';
+import { ETF01_RULE, isPositiveWeek } from './etf-rule.mjs';
 import { ETF01_WEIGHT, ETF_VARIANT } from './regime-engine.mjs';
 import { SHARED_DIR } from './paths.mjs';
 
@@ -55,6 +55,7 @@ const DAY_MS = 86_400_000;
  * written from the Tuesday after it, `etf-summary.mjs#summaryCutoff`).
  */
 export function expectedReference(nowMs) {
+  if (!Number.isFinite(nowMs)) throw new TypeError(`not an instant in milliseconds: ${nowMs}`);
   const friday = latestFridayBefore(nowMs);
   return nowMs >= dayMs(addDays(friday, 4)) ? friday : addDays(friday, -7);
 }
