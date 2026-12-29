@@ -18,7 +18,7 @@ const texts = (locale: string, ns: string) =>
 /** As approved (docs #411), so a title cannot land on the wrong page: gold, reforms, Franklin, growth, Germany, the dollar, stablecoins, phone banking, the three hyperinflations. */
 const SEARCH_TITLES = {
   en: [
-    "Gold history: from an ancient necklace to today's markets",
+    "Gold history: from an ancient crown to today's markets",
     'Instant payments: a global history',
     'Financial crises in history: twelve true stories',
     'Currency reforms: what happens when countries change their money?',

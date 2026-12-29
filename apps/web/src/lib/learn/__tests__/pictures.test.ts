@@ -12,7 +12,8 @@ import { goldTimeline } from '@/lib/gold-history/data';
 import { paymentTimeline } from '@/lib/payment-history/data';
 import { STORIES } from '@/lib/stories/registry';
 import type { StoryPhotoData } from '@/lib/stories/types';
-import { webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
+import { webpChunks, webpMetadata, webpSize } from '../../../../scripts/btc-history/webp.mjs';
+import { AI_MARKER_XMP } from '@/lib/timelines/aiMarker';
 import { LESSONS } from '../registry';
 import { LEARN_START_PHOTO } from '../startPhoto';
 
@@ -25,15 +26,11 @@ const AVIF_ALLOWED: Readonly<Record<string, string>> = {
     '19 KB as it is; made smaller from a WebP it would be larger',
 };
 
-/** The files that were AVIF until 2026-12-26. A new picture has no old address; one that leaves changes its redirect. */
+/** The files that were AVIF until 2026-12-26 and are still served. A new picture has no old address; one that leaves takes its redirect with it (the necklace, plan L25). */
 const MOVED = [
-  ...[
-    'california-miner',
-    'nixon-speech-page-10',
-    'lydia-stater',
-    'egypt-necklace',
-    'gupta-coin',
-  ].map((name) => `gold-history/${name}`),
+  ...['california-miner', 'nixon-speech-page-10', 'lydia-stater', 'gupta-coin'].map(
+    (name) => `gold-history/${name}`
+  ),
   'stories/franklin-print',
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => `learn/talk-0${n}-hero`),
 ];
@@ -57,6 +54,8 @@ const photos = Object.values(STORIES).flatMap(
 const timelines = [goldTimeline, paymentTimeline, crisesTimeline].flatMap((t) =>
   t.events.map((e) => e.image)
 );
+/** An AI illustration keeps exactly one XMP, its machine-readable AI mark (plan L25). */
+const aiFiles = new Set(timelines.filter((i) => i.kind === 'illustration').map((i) => i.file));
 const pictures = [...talks, LEARN_START_PHOTO, ...photos, ...timelines];
 
 describe('pictures of the start page, talks, stories and timelines (LEARN-PICS-1)', () => {
@@ -76,7 +75,11 @@ describe('pictures of the start page, talks, stories and timelines (LEARN-PICS-1
       expect(format(bytes), file).toBe(path.extname(file).slice(1));
       if (format(bytes) !== 'webp') continue;
       expect(webpSize(bytes), file).toEqual({ width, height });
-      expect(webpMetadata(bytes), file).toEqual([]);
+      if (aiFiles.has(file)) {
+        expect(webpMetadata(bytes), file).toEqual(['XMP ']);
+        const xmp = webpChunks(bytes).find((c: { type: string }) => c.type === 'XMP ');
+        expect(xmp?.data.toString('utf8'), file).toBe(AI_MARKER_XMP);
+      } else expect(webpMetadata(bytes), file).toEqual([]);
     }
   });
 

@@ -161,7 +161,7 @@ const nextConfig = {
       // files smaller. Links to the old files (shared, bookmarked, in search) find the new ones.
       {
         source:
-          '/assets/gold-history/:name(california-miner|nixon-speech-page-10|lydia-stater|egypt-necklace|gupta-coin).avif',
+          '/assets/gold-history/:name(california-miner|nixon-speech-page-10|lydia-stater|gupta-coin).avif',
         destination: '/assets/gold-history/:name.webp',
         permanent: true,
       },

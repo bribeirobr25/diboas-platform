@@ -135,14 +135,19 @@ describe.each(TIMELINES)('$namespace', ({ namespace, timeline, Page, panels }) =
           expect(text, `${e.id}.${field}`).toContain(m[`${namespace}.stories.${e.id}.${field}`]);
         for (const term of e.terms) expect(text).toContain(m[`${namespace}.glossary.${term}`]);
         for (const s of e.sources) expect(text).toContain(s.name);
-        // A drawing says it is not historical; a real picture never does, and shows its caption and credit.
+        // A drawing says it is not historical; every other picture never does, and shows its caption, then the line
+        // Bitcoin History writes: the credit and licence of a photograph, or "AI generated" (plan L25).
         const drawn = m['story-timeline.ui.illustration'];
         if (e.image.kind === 'drawing') expect(text).toContain(drawn);
         else {
           expect(text).not.toContain(drawn);
           expect(text).toContain(m[`${namespace}.stories.${e.id}.caption`]);
-          expect(text).toContain(e.image.credit);
-          expect(text).toContain(e.image.license);
+          if (e.image.kind === 'illustration')
+            expect(text).toContain(m['story-timeline.ui.aiGenerated']);
+          else {
+            expect(text).toContain(e.image.credit);
+            expect(text).toContain(e.image.license.replace(/\.$/, ''));
+          }
         }
         expect(within(dialog).getByRole('img').getAttribute('alt')).toBe(
           m[`${namespace}.stories.${e.id}.imageAlt`]

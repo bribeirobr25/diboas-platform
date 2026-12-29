@@ -17,7 +17,7 @@ const flat = (node: unknown, path = ''): string[] =>
     : [`${path}=${String(node)}`];
 
 it.each([
-  ['en', 'fa405010f242667e', '26cdaa41600706dc'],
+  ['en', 'fa405010f242667e', 'd3959566a0d4fa6f'],
   ['pt-BR', '849b4c178f0af547', '4d187a3c2e436da9'],
   ['es', '4bf239c3d6670a69', 'b18ba3e518eb5772'],
   ['de', '33bcc19f8cc3c00a', '803efff8c05a29dc'],

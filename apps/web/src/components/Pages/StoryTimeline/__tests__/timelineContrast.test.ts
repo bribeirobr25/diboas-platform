@@ -68,6 +68,13 @@ const ratio = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05);
 };
 
+/** How many drawings each timeline still has while plan L25 replaces them with photographs and AI illustrations. */
+const DRAWINGS_LEFT: Record<string, number> = {
+  'gold-history': 0,
+  'payment-history': 9,
+  'financial-crises': 12,
+};
+
 describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) => {
   const own = palette(namespace);
 
@@ -110,7 +117,9 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
 
   it('should stand on the ground of its own drawings, so that a drawing has no visible edge', () => {
     const drawings = events.filter((e) => e.image.kind === 'drawing');
-    expect(drawings.length).toBeGreaterThan(0);
+    // Plan L25 replaces the drawings timeline by timeline: Gold has none left. A drawing that came back would be held
+    // here too, and must then stand on the ground.
+    expect(drawings.length).toBe(DRAWINGS_LEFT[namespace]);
     const ground = colour(own.get('timeline-ground') as string).toLowerCase();
     for (const { image } of drawings)
       expect(
@@ -131,6 +140,14 @@ describe('the style of a story timeline', () => {
 
   it('should show pictures whole', () => {
     expect(css).toMatch(/\.picture \{[^}]*object-fit: contain;/);
+  });
+
+  it('should never draw a photograph or an illustration larger than its own pixels (plan L25)', () => {
+    const picture = readFileSync(path.resolve(__dirname, '../TimelinePicture.tsx'), 'utf8');
+    const flat = picture.replace(/\s+/g, ' ');
+    expect(flat).toMatch(
+      /style=\{\s?image\.kind === 'drawing' \? undefined : \{ maxWidth: image\.width, maxHeight: image\.height \}\s?\}/
+    );
   });
 
   it('should take every size and named colour from a token too', () => {

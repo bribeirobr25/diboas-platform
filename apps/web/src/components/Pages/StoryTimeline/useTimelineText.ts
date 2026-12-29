@@ -65,7 +65,7 @@ export function useTimelineText(timeline: TimelineDefinition) {
           whyItMatters: text('whyItMatters'),
           limits: text('limits'),
           imageAlt: text('imageAlt'),
-          caption: e.image.kind === 'original' ? text('caption') : null,
+          caption: e.image.kind === 'drawing' ? null : text('caption'),
           keywords: text('keywords'),
           periodName: t(`${namespace}.periods.${e.period}`),
           topicName: t(`${namespace}.topics.${e.topic}`),

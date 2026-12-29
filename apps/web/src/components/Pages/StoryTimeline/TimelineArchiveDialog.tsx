@@ -155,6 +155,8 @@ export function TimelineArchiveDialog({
                     <span className={styles.rowLead}>{s.lead}</span>
                     {s.image.kind === 'drawing' ? (
                       <span className={styles.rowMeta}>{t('story-timeline.ui.illustration')}</span>
+                    ) : s.image.kind === 'illustration' ? (
+                      <span className={styles.rowMeta}>{t('story-timeline.ui.aiGenerated')}</span>
                     ) : null}
                   </span>
                 </button>

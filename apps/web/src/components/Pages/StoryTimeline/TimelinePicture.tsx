@@ -30,6 +30,10 @@ export function TimelinePicture({
       height={image.height}
       sizes={sizes}
       unoptimized={image.kind === 'drawing'}
+      // Never drawn larger than its own pixels (plan L25): `contain` alone would stretch a small source.
+      style={
+        image.kind === 'drawing' ? undefined : { maxWidth: image.width, maxHeight: image.height }
+      }
       eager={eager}
     />
   );

@@ -289,11 +289,14 @@ describe('GoldHistoryPage', () => {
     expect(tryIt().getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('should filter the archive by period and label its drawings', () => {
+  it('should filter the archive by period and label its AI illustrations, and nothing else, as such', () => {
     renderPage();
     fireEvent.click(screen.getByRole('button', { name: en['story-timeline.ui.explore'] }));
-    const drawn = goldEvents.filter((e) => e.image.kind === 'drawing');
-    expect(screen.getAllByText(en['story-timeline.ui.illustration'])).toHaveLength(drawn.length);
+    const ai = goldEvents.filter((e) => e.image.kind === 'illustration');
+    expect(ai.length).toBe(5);
+    expect(screen.getAllByText(en['story-timeline.ui.aiGenerated'])).toHaveLength(ai.length);
+    // No drawing is left on the Gold timeline (plan L25), so no row carries the drawing label.
+    expect(screen.queryAllByText(en['story-timeline.ui.illustration'])).toHaveLength(0);
     fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'ancient' } });
     expect(
       [...document.querySelectorAll('[data-id]')].map((r) => r.getAttribute('data-id'))
@@ -760,18 +763,15 @@ describe('GoldHistoryPage', () => {
 
   it("should give the current button its picture's words and caption", () => {
     renderPage();
-    for (const id of ['egypt-gold-jewellery', 'mali-gold-trade']) {
+    // A photograph and an AI illustration: since plan L25 every picture has its own caption.
+    for (const id of ['egypt-gold-jewellery', 'two-tier-gold-market']) {
       fireEvent.click(document.getElementById(`timeline-tab-${id}`) as HTMLElement);
       const ids = read().getAttribute('aria-describedby')?.split(' ') ?? [];
       expect(ids).toHaveLength(2);
       const [art, caption] = ids.map((i) => document.getElementById(i) as HTMLElement);
       expect(read().contains(art)).toBe(true);
       expect(art.querySelector('img')?.alt).toBe(en[`gold-history.stories.${id}.imageAlt`]);
-      expect(caption.textContent).toBe(
-        id === 'mali-gold-trade'
-          ? en['story-timeline.ui.illustration']
-          : en[`gold-history.stories.${id}.caption`]
-      );
+      expect(caption.textContent).toBe(en[`gold-history.stories.${id}.caption`]);
       // The neighbours are not announced: the ruler names every story.
       expect(document.querySelectorAll('#timeline-stage [aria-describedby]')).toHaveLength(1);
       expect(screen.getAllByRole('img')).toHaveLength(1);
