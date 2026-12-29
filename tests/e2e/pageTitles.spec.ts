@@ -17,7 +17,6 @@ const ROUTES = [
   '/about',
   '/business',
   '/protocols',
-  '/strategies',
   '/security',
   '/help',
   '/learn',

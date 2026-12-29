@@ -101,3 +101,34 @@ test.describe('the retired demo and Dream Mode (P13)', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+/**
+ * ⛑ RETIRED-SURFACES-1 guard 12 · the removed strategies page in the browser (plan P34; `5.1136`).
+ * On the production build each old address answers a permanent redirect to its home page, and the
+ * home page then loads; no landing links to the removed page.
+ */
+test.describe('the removed strategies page (P34)', () => {
+  for (const [path, home] of [
+    ['/en/strategies', '/en'],
+    ['/pt-BR/strategies', '/pt-BR'],
+    ['/es/strategies', '/es'],
+    ['/de/strategies', '/de'],
+    ['/strategies', '/'],
+  ] as const) {
+    test(`should answer ${path} with a permanent redirect to ${home}`, async ({ request }) => {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(308);
+      expect(new URL(res.headers()['location'] ?? '', 'http://x').pathname).toBe(home);
+      const landed = await request.get(path);
+      expect(landed.status()).toBe(200);
+    });
+  }
+
+  for (const locale of ['en', 'pt-BR', 'de', 'es']) {
+    test(`should link nowhere to the removed page from /${locale}`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await page.mouse.wheel(0, 20000);
+      expect(await page.locator('a[href*="/strategies"]').count()).toBe(0);
+    });
+  }
+});

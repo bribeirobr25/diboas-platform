@@ -2,7 +2,7 @@
  * ProtocolCard Styles
  *
  * Unified card styling using design tokens
- * Supports badge pills, exception notes, strategy tags, and expand/collapse
+ * Supports badge pills, exception notes, and expand/collapse
  */
 
 .card {
@@ -66,12 +66,6 @@
   font-style: italic;
   color: var(--color-slate-500);
   margin: 0 0 var(--spacing-sm) 0;
-}
-
-.usedInStrategies {
-  font-size: var(--font-size-xs);
-  color: var(--text-brand-accessible);
-  margin: 0 0 var(--spacing-lg) 0;
 }
 
 .details {

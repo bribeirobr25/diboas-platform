@@ -26,7 +26,7 @@ The following constraints come from the GTM Playbook §7 and were ratified for L
 - **Prefer** "fazer o dinheiro render" (make money work / yield), "render mais" (yield more), "trabalhar para você" (work for you).
 - **Currency hedge angle is the BR thesis** (per GTM §7.1) — when bridging to diBoaS, frame the value as protecting purchasing power against BRL depreciation, **not** as "diBoaS beats CDI". Comparing diBoaS to CDI rates is off-message and can attract regulatory attention. Lesson 01 uses generic 7% historical compounding — that's fine because it's not a product claim.
 - **Voice:** second-person informal "você". Conversational but not slangy.
-- **Regulatory:** CVM 3-warning disclaimer text already exists in `pt-BR/strategies.json → cvmWarnings` and is reused via the existing translation namespace. Do not paraphrase those strings — they are CLO-approved as-is.
+- **Regulatory:** regulatory and disclaimer wording is Legal's (the CVM warnings that once lived in `strategies.json` were removed; that namespace left with `/strategies` in 2026). Do not paraphrase approved legal strings — they are CLO-approved as-is.
 
 ### 🇩🇪 DE — Germany
 
@@ -35,7 +35,7 @@ The following constraints come from the GTM Playbook §7 and were ratified for L
 - **"Zinseszins"** (compound interest) is a respected financial term in Germany — use it confidently. No need to soften it or split into "Zinsen, die Zinsen verdienen". German readers know what it means and trust the term.
 - **Voice:** "du" form (informal second-person singular) per GTM §7.2. The `Sie` form would feel cold and corporate — wrong for diBoaS positioning.
 - **Number formatting:** thousands separator is `.`, decimal separator is `,` — e.g., `€1.040` not `€1,040`. Currency symbol position varies by context but `€` before the number is most common in DE retail finance copy.
-- **Regulatory:** MiCA-compliant phrasing exists in `de/strategies.json` and is reused. Do not invent new disclaimer text.
+- **Regulatory:** regulatory and disclaimer wording is Legal's. Do not invent new disclaimer text.
 
 ### 🇪🇸 ES — Spain
 
@@ -43,7 +43,7 @@ The following constraints come from the GTM Playbook §7 and were ratified for L
 - **Prefer** "ahorro inteligente" (smart saving), "poner el dinero a trabajar" (put money to work), "rendimiento" (yield/return).
 - **Voice:** Peninsular Spanish, "tú" form (informal second-person singular). Avoid Latin American constructions and vocabulary unless the term genuinely has no Peninsular equivalent.
 - **Number formatting:** thousands separator `.`, decimal separator `,` — same as German. Currency symbol `€` after the number is more common in ES retail copy (e.g., `1.300 €`), but the existing diBoaS copy in `es/strategies.json` uses `€1.300` (symbol before) for consistency with other EUR locales. Match the existing convention.
-- **Regulatory:** MiCA-compliant phrasing exists in `es/strategies.json` and is reused.
+- **Regulatory:** regulatory and disclaimer wording is Legal's. Do not invent new disclaimer text.
 
 ---
 

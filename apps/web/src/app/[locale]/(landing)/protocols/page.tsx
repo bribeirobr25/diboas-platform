@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   const messages = await loadMessages(validLocale, 'protocols');
   const seo = messages?.seo || {};
 
-  const title = seo.title || 'Where Your Money Works | The Protocols We Trust';
+  const title = seo.title || "The DeFi protocols we've researched";
   const description =
     seo.description ||
-    'diBoaS connects you to established decentralized finance protocols. See exactly where your money goes with full transparency.';
+    "The decentralized finance protocols diBoaS has researched, with each one's audits, track record and past problems. Being listed is not a recommendation.";
 
   const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://diboas.com';
 
@@ -118,7 +118,7 @@ export default async function ProtocolsPage({ params }: LocalePageProps) {
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[organizationData, breadcrumbData]} />
 
-      <main className="main-page-wrapper">
+      <div className="main-page-wrapper">
         {/* Section 1: Hero. The pt-BR regulator banner above it was removed earlier (register
             5.61), and the footer's Brazilian regulator notices by DR-2026-12-16 answer 1, so
             this page carries no regulator notice. */}
@@ -181,7 +181,7 @@ export default async function ProtocolsPage({ params }: LocalePageProps) {
           navLinks={B2C_FOOTER_NAV}
           disclosureKeys={B2C_FOOTER_DISCLOSURES}
         />
-      </main>
+      </div>
     </PageI18nProvider>
   );
 }

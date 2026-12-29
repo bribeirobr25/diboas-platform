@@ -10,7 +10,6 @@
 export interface Protocol {
   id: string;
   badge?: 'warning' | 'success';
-  usedInStrategies?: string[];
   hasExceptionNote?: boolean;
   website: string;
   twitter: string;

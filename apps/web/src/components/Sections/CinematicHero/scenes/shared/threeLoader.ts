@@ -31,8 +31,6 @@ import {
   QUAD_VERTEX,
   FLUID_FRAGMENT,
   DAWN_FRAGMENT,
-  TERRAIN_VERTEX,
-  TERRAIN_FRAGMENT,
   PARTICLE_VERTEX,
   PARTICLE_FRAGMENT,
 } from './shaders';
@@ -148,57 +146,6 @@ export function createSceneController(
           c,
           { autoAlpha: 0 },
           { autoAlpha: 1, duration: reduced ? 0 : 1.2, ease: 'power2.out' }
-        );
-      },
-    };
-  }
-
-  if (sceneKind === 'wireframe-terrain') {
-    // data-cinematic/landing camera: low angle looking slightly down at the plane.
-    const camera = new PerspectiveCamera(55, size.width / size.height, 0.1, 100);
-    camera.position.set(0, 3.0, 6.2);
-    camera.lookAt(0, -0.4, 0);
-    const uniforms: Uniforms = {
-      uTime: { value: 0 },
-      uColorA: { value: cA },
-      uColorB: { value: cB },
-    };
-    const geometry = new PlaneGeometry(14, 14, 120, 120);
-    geometry.rotateX(-Math.PI / 2);
-    const material = new ShaderMaterial({
-      vertexShader: TERRAIN_VERTEX,
-      fragmentShader: TERRAIN_FRAGMENT,
-      uniforms,
-      wireframe: true,
-      transparent: true,
-      depthWrite: false,
-    });
-    const mesh = new Mesh(geometry, material);
-    scene.add(mesh);
-
-    return {
-      softwareRenderer,
-      frame(elapsed) {
-        uniforms.uTime.value = elapsed;
-        mesh.rotation.y = Math.sin(elapsed * 0.05) * 0.06;
-        renderer.render(scene, camera);
-      },
-      resize(w, h, dpr) {
-        renderer.setPixelRatio(dpr);
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      },
-      dispose() {
-        geometry.dispose();
-        material.dispose();
-        renderer.dispose();
-      },
-      reveal(c, reduced) {
-        gsap.fromTo(
-          c,
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: reduced ? 0 : 1.4, ease: 'power2.out' }
         );
       },
     };

@@ -22,7 +22,7 @@
     },
     "investingStrategies": {
       "title": "Investing & Strategies",
-      "lead": "How the strategies work, and how to pick one that fits."
+      "lead": "How strategies, returns and risk work."
     },
     "forBusinesses": {
       "title": "For Businesses",
@@ -30,7 +30,7 @@
     },
     "protocolsTransparency": {
       "title": "Protocols & Transparency",
-      "lead": "Where your money actually works, and how to verify it."
+      "lead": "The protocols we've researched, and how to check them."
     }
   }
 }

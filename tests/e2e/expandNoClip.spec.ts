@@ -1,12 +1,12 @@
 /**
  * EXPAND-NO-CLIP · an opened panel shows all of its content (market clean-up W-D2 audit).
  *
- * Both expandable components once opened to a fixed max-height (the strategies table's protocol
- * detail to 300px, the protocols page's cards to 800px) with `overflow: hidden`. Sky's longer,
- * approved education text then lost the end of its risk list at 320px, and seven other protocol
- * cards were already cut on phones. Both now open to the content's real height (a grid row from 0fr
- * to 1fr). This opens every panel on both pages at 320px in every locale and fails if any open
- * panel's content is taller than what it shows.
+ * The protocols page's cards once opened to a fixed max-height (800px) with `overflow: hidden`.
+ * Sky's longer, approved education text then lost the end of its risk list at 320px, and seven
+ * other protocol cards were already cut on phones. They now open to the content's real height (a
+ * grid row from 0fr to 1fr). This opens every card at 320px in every locale and fails if any open
+ * panel's content is taller than what it shows. (The strategies table, the second component this
+ * test covered, left the site with `/strategies` in plan P34, 5.1136.)
  */
 import { expect, test, type Page } from '@playwright/test';
 
@@ -53,11 +53,6 @@ test.use({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
 test.setTimeout(90_000);
 
 for (const locale of LOCALES) {
-  test(`every strategies-table panel opens in full at 320px (${locale})`, async ({ page }) => {
-    await page.goto(`/${locale}/strategies`);
-    expect(await clippedPanels(page, 'protocol-detail-mobile-')).toEqual([]);
-  });
-
   test(`every protocol card opens in full at 320px (${locale})`, async ({ page }) => {
     await page.goto(`/${locale}/protocols`);
     expect(await clippedPanels(page, 'expandable-content-')).toEqual([]);
