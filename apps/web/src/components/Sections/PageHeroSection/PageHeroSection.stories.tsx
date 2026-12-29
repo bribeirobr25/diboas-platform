@@ -40,8 +40,8 @@ type Story = StoryObj<typeof PageHeroSection>;
 export const Centered: Story = {
   args: {
     headline: 'Security at diBoaS',
-    subheadline: 'Your money is protected by institutional-grade security.',
-    subheadline2: 'Multi-sig wallets. Over-collateralized protocols. 24/7 monitoring.',
+    subheadline: 'An example hero subheadline for this story.',
+    subheadline2: 'Your wallet. Your keys. An example subheadline.',
     align: 'center',
   },
 };
@@ -83,7 +83,7 @@ export const FullContent: Story = {
 export const MobileOptimized: Story = {
   args: {
     headline: 'Security at diBoaS',
-    subheadline: 'Your money is protected by institutional-grade security.',
+    subheadline: 'An example hero subheadline for this story.',
   },
   parameters: {
     viewport: { defaultViewport: 'mobile1' },

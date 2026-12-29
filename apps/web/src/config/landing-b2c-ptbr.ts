@@ -103,7 +103,7 @@ export const B2C_PTBR_TRUST_CONFIG: ProseSectionConfig = {
   content: {
     header: 'landing-b2c.ptbr.trust.header',
     // All-in fee receipt (CC8): index 1 is replaced at render by the live-value
-    // fee citation (`buildAllFeeValues` → sellRate/exampleFee/maxFee). DRY: reuses
+    // fee citation (`buildAllFeeValues` → sellRate/sellMin/exampleFee). DRY: reuses
     // the proven `catch.feeParagraph` key (shared across locales).
     paragraphs: ['landing-b2c.ptbr.trust.body', 'landing-b2c.catch.feeParagraph'],
     feeParagraph: 'landing-b2c.catch.feeParagraph',

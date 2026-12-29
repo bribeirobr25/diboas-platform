@@ -33,7 +33,7 @@
     },
     "pixFaq": {
       "question": "Can I use PIX with diBoaS?",
-      "answer": "Yes: to move money in and out. In every market you can add and withdraw using a credit or debit card or a bank transfer; in Brazil, you can also use PIX. What diBoaS doesn't do is replace PIX (or any local payment system) for everyday transfers between people. Here your money is held in digital dollars, and these are simply the ways in and out."
+      "answer": "Not yet: diBoaS is pre-launch, and no real-money features are live. In the planned real-money product, PIX would be one of the ways to add and withdraw money in Brazil, beside a credit or debit card or a bank transfer in every market. diBoaS would not replace PIX for everyday transfers between people: in the app your money would be held in digital dollars, and these would simply be the ways in and out."
     },
     "whySaveDollar": {
       "question": "Why save in dollars instead of a savings account?",
@@ -65,15 +65,15 @@
     },
     "whatIsBalance": {
       "question": "What is my balance actually?",
-      "answer": "Your available money lives as digital dollars, shown in your local currency inside diBoaS. Available money and invested money are shown separately, so you always know what's ready and what's working."
+      "answer": "In the planned real-money product, available money would be held as digital dollars, shown in your local currency inside diBoaS, with available and invested money shown separately. diBoaS is pre-launch: no real-money features are live. Practice shows a balance of practice credits."
     },
     "liquidity": {
       "question": "Can I access my money anytime?",
-      "answer": "Yes. No lock-ups. You set the floor: \"always keep $500 liquid.\" We only deploy what's above that.\n\nNeed cash? One tap. We process it instantly. Bank transfer times may vary. No penalties."
+      "answer": "diBoaS is pre-launch: no real-money features are live, so no money moves through diBoaS today.\n\nIn the planned real-money product, diBoaS would not add any lock-up of its own; some options have their own waiting times. You would set a floor to keep available, such as \"always keep $500 liquid\", and only what is above it would go into the options you choose. When you take money out, the timing would depend on the option, the network and the bank or ramp. diBoaS would show the path, the cost and the expected timing before you confirm."
     },
     "whyCantTouch": {
       "question": "Why can't diBoaS touch my money?",
-      "answer": "This is the whole point of how we're built.\n\nTraditional finance: you deposit money, it becomes the bank's money, and they owe you a balance.\n\ndiBoaS: your money stays in your own wallet. We provide the software that helps you deploy it to earning systems. But we never have access to move it ourselves.\n\nIf diBoaS goes bankrupt, your money is still yours. No one at diBoaS can move your funds. Every transaction requires your approval.\n\nMore control for you. Less risk from us."
+      "answer": "This is the whole point of how the planned real-money product is built. diBoaS is pre-launch: no real-money features are live.\n\nTraditional finance: you deposit money, it becomes the bank's money, and they owe you a balance.\n\ndiBoaS: your money would stay in your own wallet. diBoaS would provide the software that shows you options, their costs and their risks; you would decide what happens with your money, and diBoaS would never have access to move it.\n\nIf diBoaS went bankrupt, your money would still be yours. No one at diBoaS could move your funds. Every transaction would require your approval.\n\nMore control for you. Less risk from us."
     },
     "risk": {
       "question": "What's the actual risk?",
@@ -85,15 +85,15 @@
     },
     "howPossible": {
       "question": "How does diBoaS keep costs low?",
-      "answer": "diBoaS is software, not a branch network.\n\nWe do not charge a monthly account fee, and we do not take a hidden cut of what your money earns. diBoaS earns through clear movement fees, shown before you confirm.\n\nThird-party provider, ramp, network, banking, or exchange fees may still apply."
+      "answer": "diBoaS is software, not a branch network.\n\ndiBoaS is pre-launch, and nothing is charged today. As planned today, there would be no monthly account fee and no hidden cut of what your money earns; diBoaS would earn through clear movement fees, shown before you confirm. These plans may change before launch.\n\nThird-party provider, ramp, network, banking, or exchange fees may still apply."
     },
     "catch": {
       "question": "What's the catch?",
-      "answer": "We charge fees when money moves, shown before you confirm. Receiving digital dollars from another diBoaS user is $0; a card-funded payment runs as an on-ramp. Starting a strategy is free to start. {sellRate} when you sell or close a position. {cashOutRate} when you cash out.\n\nIf another diBoaS user pays you $10,000 in digital dollars, we keep $0. If you start a strategy with $10,000, we keep $0 to start. If you sell $10,000, we keep {sellExampleFee}. If you earn nothing and move nothing, we earn nothing.\n\nThird-party provider, ramp, network, banking, or exchange fees may also apply."
+      "answer": "diBoaS is pre-launch: no real-money features are live, and nothing is charged today. The fees planned today, which may change before launch:\n\nFees would apply when money moves, shown before you confirm. Receiving digital dollars from another diBoaS user is $0; a card-funded payment runs as an on-ramp. Starting a strategy is free to start. {sellRate} (minimum {sellMin}) when you sell or close a position. {cashOutRate} when you cash out.\n\nIf another diBoaS user pays you $10,000 in digital dollars, we keep $0. If you start a strategy with $10,000, we keep $0 to start. If you sell $10,000, we keep {sellExampleFee}. If you earn nothing and move nothing, we earn nothing.\n\nThird-party provider, ramp, network, banking, or exchange fees may also apply.\n\nThese are planned fees, not confirmed launch prices."
     },
     "justTransfers": {
       "question": "Can I just use diBoaS for transfers?",
-      "answer": "Yes. Absolutely. You can use diBoaS only for sending and receiving money. Free, instant, worldwide. The investing and growth features are there when and if you ever want them. No pressure. No package deals."
+      "answer": "That is the plan, not yet live: in the planned real-money product, you could use diBoaS only for sending and receiving money, without any investing feature. Sending to another diBoaS user is planned today with no diBoaS fee; network costs would pass through at cost, and timing would depend on the network. No pressure. No package deals.\n\nToday diBoaS is pre-launch: no real-money features are live."
     },
     "audited": {
       "question": "Has diBoaS been audited?",
@@ -101,7 +101,7 @@
     },
     "canSwitchStrategies": {
       "question": "Can I switch strategies?",
-      "answer": "Yes, anytime. No penalties. No questions asked.\n\nHere's something to keep in mind: if you switch during a market dip, you might lock in a temporary loss. Switching tends to make sense when your goals change, less so when the market moves. You decide when."
+      "answer": "Not yet: diBoaS is pre-launch, and no real-money strategy is available. In Practice you can try plans with practice credits.\n\nIn the planned real-money product, you could ask to switch at any time. Completing the switch could take longer, depending on the options' own waiting times and the network; diBoaS would show the expected timing before you confirm. Leaving a strategy would carry the planned exit fee, shown before you confirm, and no other penalty. Keep in mind: switching during a market dip can lock in a temporary loss. Switching tends to make sense when your goals change, less so when the market moves. You decide when."
     },
     "multipleStrategies": {
       "question": "Can I have more than one goal at once?",
@@ -109,7 +109,7 @@
     },
     "rebalancing": {
       "question": "How does rebalancing work?",
-      "answer": "When market movements push your allocation off target (more than 10% drift), we notify you. For example, if your target is 60% stable and 40% growth, and market movements push it to around 55/45 or further, we let you know.\n\nYou'll see exactly what changed and why. Then you decide: approve the rebalance, or leave it as is.\n\nWe never move your money without your approval."
+      "answer": "Rebalancing is part of the planned real-money product; none of it is live yet.\n\nThe plan: when market movements push your allocation off target (more than 10% drift), diBoaS would tell you what changed and why. For example, if your target is 60% stable and 40% growth, and the market pushes it to around 55/45 or further, you would get a note.\n\nThen you would decide: approve the rebalance, or leave it as is. diBoaS would never move your money without your approval."
     },
     "returnsGuaranteed": {
       "question": "Are returns guaranteed?",
@@ -121,15 +121,15 @@
     },
     "vsBankSavings": {
       "question": "How is this different from a bank savings account?",
-      "answer": "A bank savings account is insured by the government (up to limits). Your money earns a fixed rate. The bank controls it.\n\ndiBoaS strategies use automated lending and staking systems. Returns are variable. Your money is not insured. You control it through your own wallet.\n\nThe trade-off: potentially higher returns, but you accept the risk that comes with a different kind of system."
+      "answer": "A bank savings account is insured by the government (up to limits). Your money earns the interest rate the bank sets, which can change. The bank controls it.\n\ndiBoaS is pre-launch: no real-money features are live. The planned real-money product would work differently: its options would rely on automated lending and staking systems, returns would vary, your money would not be insured, and you would control it through your own wallet.\n\nThe trade-off: returns could be higher or lower than a bank's, and you would take the risk of a different kind of system."
     },
     "smbOrStartup": {
       "question": "Is this for small businesses or startups?",
       "answer": "Both. A small business processing card payments wants clearer costs before funds move. A startup holding runway wants rules for what stays ready and what can move.\n\nThe tools are the same. The cash questions just look different."
     },
     "payments": {
-      "question": "How do payments work?",
-      "answer": "Traditional wire transfers go through correspondent banks. Your bank, their bank, maybe another bank, then the recipient's bank. Each step takes time and charges fees.\n\nWith diBoaS, digital-dollar payments go more directly, from your wallet to theirs, where supported.\n\nAvailability may depend on wallet setup, supported networks, ramps, counterparties, local regulation, provider support, and compliance checks. Before funds move, diBoaS shows the available path and expected costs where available."
+      "question": "How would payments work?",
+      "answer": "Traditional wire transfers go through correspondent banks. Your bank, their bank, maybe another bank, then the recipient's bank. Each step takes time and charges fees.\n\ndiBoaS is pre-launch: no real-money features are live. In the planned real-money product, digital-dollar payments would go more directly, from your wallet to theirs, where supported.\n\nAvailability would depend on wallet setup, supported networks, ramps, counterparties, local regulation, provider support, and compliance checks. Before funds move, diBoaS would show the available path and expected costs where available."
     },
     "compliance": {
       "question": "What about compliance and tax reporting?",
@@ -137,11 +137,11 @@
     },
     "sendMoney": {
       "question": "Can I send money to anyone?",
-      "answer": "Today, you can send digital dollars to other diBoaS users where supported. Paying an external account runs as an off-ramp, with costs shown before funds move. As the network grows, so does who you can reach."
+      "answer": "Not yet: diBoaS is pre-launch, and no real-money features are live. In the planned real-money product, you could send digital dollars to other diBoaS users where supported, and paying an external account would run as an off-ramp, with costs shown before funds move."
     },
     "whereMoneyGoes": {
       "question": "Where does my money actually go?",
-      "answer": "When you choose a strategy, funds may move through established digital-dollar protocols, networks, ramps, and third-party providers.\n\nOur Protocols page lists the protocols we have researched, with their track records and our selection criteria. Being listed does not mean diBoaS uses them. No signup required.\n\nThese can fail, lose value, or become unavailable, so diBoaS shows the path, cost, liquidity, and risk before funds move."
+      "answer": "diBoaS is pre-launch: no real-money features are live, so no money moves through diBoaS today. In the planned real-money product, when you choose an option, funds could move through established digital-dollar protocols, networks, ramps, and third-party providers.\n\nOur Protocols page lists the protocols we have researched, with their track records and our selection criteria. Being listed does not mean diBoaS uses them. No signup required.\n\nThese can fail, lose value, or become unavailable, so diBoaS would show the path, cost, liquidity, and risk before funds move."
     },
     "protocolsListLimit": {
       "question": "Why don't you list every DeFi protocol?",

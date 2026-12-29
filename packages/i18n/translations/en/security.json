@@ -1,42 +1,42 @@
 {
   "seo": {
     "title": "Security",
-    "description": "How diBoaS protects your money. Your wallet, your keys. Non-custodial architecture. 24/7 monitoring.",
+    "description": "How diBoaS is designed to protect your money: your wallet, your keys, a non-custodial architecture. diBoaS is pre-launch: no real-money features are live.",
     "ogTitle": "Security | diBoaS",
-    "ogDescription": "Your wallet, your keys. How diBoaS protects your money with non-custodial architecture and 24/7 monitoring."
+    "ogDescription": "Your wallet, your keys. How diBoaS is designed to protect your money, with a non-custodial architecture. No real-money features are live yet."
   },
   "hero": {
     "title": "Security",
-    "subtitle": "How we protect your money."
+    "subtitle": "How diBoaS is designed to protect your money. diBoaS is pre-launch: no real-money features are live."
   },
   "sections": {
     "wallet": {
       "ariaLabel": "Your wallet, your keys",
       "title": "Your Wallet, Your Keys",
       "paragraphs": [
-        "Every user gets their own wallet with their own private key.",
-        "diBoaS never sees, holds, or has access to your key. If you ever need to recover access, recovery runs through an independent partner, never through diBoaS.",
+        "In the planned real-money product, every user would get their own wallet with their own private key.",
+        "diBoaS would never see, hold, or have access to your key. If you ever needed to recover access, recovery would run through an independent partner, never through diBoaS.",
         "If diBoaS disappeared tomorrow, your money would still be yours."
       ]
     },
     "protection": {
-      "ariaLabel": "How we protect your funds",
-      "title": "How We Protect Your Funds",
+      "ariaLabel": "How your funds would be protected",
+      "title": "How Your Funds Would Be Protected",
       "paragraphs": [
-        "Not even diBoaS can access your funds.",
-        "Only you can authorize transactions.",
-        "Transaction signing always requires your approval.",
-        "We monitor all positions 24/7."
+        "Not even diBoaS would be able to access your funds.",
+        "Only you could authorize transactions.",
+        "Signing a transaction would always require your approval.",
+        "Today there are no real positions: Practice uses practice credits, not real money."
       ]
     },
     "technology": {
       "ariaLabel": "The technology behind diBoaS",
       "title": "The Technology",
       "paragraphs": [
-        "Built on open-source and decentralized financial infrastructure.",
-        "Every transaction is verifiable, every system is auditable.",
-        "We only use audited, established protocols. Each one is listed on our protocols page with its track record.",
-        "Every strategy is built on protocols with a public on-chain history, and positions are monitored 24/7."
+        "Designed to run on open-source, decentralized financial infrastructure.",
+        "On a public network, anyone can check a transaction.",
+        "Our Protocols page lists the protocols we have researched, with their audits and track records. Being listed does not mean diBoaS uses them.",
+        "Nothing is placed in any protocol today."
       ]
     },
     "whatWeDontDo": {
@@ -56,9 +56,7 @@
         "All fees disclosed upfront.",
         "All risks stated plainly.",
         "No hidden mechanics."
-      ],
-      "cta": "See all protocols we use",
-      "ctaHref": "/protocols"
+      ]
     }
   }
 }

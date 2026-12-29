@@ -102,7 +102,7 @@
   },
   "catch": {
     "header": "Qual é a pegadinha?",
-    "feeParagraph": "Começar uma estratégia é grátis.\n\nAo fechar uma estratégia, o diBoaS cobra {sellRate} do valor vendido. Vendeu R$100, a taxa diBoaS é {exampleFee}.\n\nSem remarcação escondida na cotação. Sem mensalidade. O custo aparece antes de você decidir."
+    "feeParagraph": "As taxas planejadas hoje, que podem mudar antes do lançamento: começar uma estratégia é grátis.\n\nAo fechar uma estratégia, o diBoaS cobraria {sellRate} do valor vendido, com mínimo de {sellMin}. Se você vendesse R$100, a taxa do diBoaS seria {exampleFee}.\n\nSem margem escondida no câmbio. Sem mensalidade. O custo apareceria antes de você decidir. Hoje nada é cobrado: o diBoaS está em pré-lançamento. São taxas planejadas, não preços de lançamento confirmados."
   },
   "waitlist": {
     "header": "Faz parte.",
@@ -232,8 +232,7 @@
     "finalCta": {
       "header": "Comece pelo que você quer proteger.",
       "body": "Uma reserva. Uma compra. Uma proteção. Um plano que ainda mora na sua cabeça.\n\nEntre na lista de espera e seja um dos primeiros a testar o diBoaS quando abrir.",
-      "cta": "Entrar na lista",
-      "reassurance": "Sem mensalidade. Você no controle. Saia quando quiser."
+      "cta": "Entrar na lista"
     }
   },
   "toolCtas": {

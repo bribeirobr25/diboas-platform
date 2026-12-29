@@ -67,6 +67,7 @@ describe('buildAllFeeValues', () => {
     // Paragraph fee citation slots (Phase 8 Item B — uniform feeParagraph).
     expect(map.get('landing-b2c.catch.feeParagraph')).toEqual({
       sellRate: '0.39%',
+      sellMin: '$0.25',
       exampleFee: '39 cents',
     });
     // B2B example slot.
@@ -115,9 +116,23 @@ describe('buildAllFeeValues', () => {
     });
     expect(map.get('faq.items.catch.answer')).toEqual({
       sellRate: '0.39%',
+      sellMin: '$0.25',
       cashOutRate: '0.48%',
       sellExampleFee: '$39',
     });
+  });
+
+  it('should put the Sell floor next to the Sell rate from the same fee, in every locale (FEES.md FE-1a, P36 G8)', () => {
+    for (const loc of ['en', 'pt-BR', 'es', 'de'] as const) {
+      const map = buildAllFeeValues(fees, loc);
+      const row = map.get('landing-b2c.fees.rows.selling.diboas')!;
+      for (const key of ['landing-b2c.catch.feeParagraph', 'faq.items.catch.answer']) {
+        const entry = map.get(key)!;
+        expect(entry.sellRate, `${loc} ${key}`).toBe(row.rate);
+        expect(entry.sellMin, `${loc} ${key}`).toBe(row.min);
+        expect(entry.sellMin, `${loc} ${key}`).toMatch(/0[.,]25/);
+      }
+    }
   });
 
   it('should expose canonical faq.items.* keys consumed by B2C/B2B landing + /help (Phase 8 Item A)', () => {

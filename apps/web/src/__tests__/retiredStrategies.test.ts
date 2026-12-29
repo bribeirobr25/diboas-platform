@@ -17,15 +17,14 @@
  *   a real term of Pendle's security programme, not the retired strategy;
  * - in the public text files (`llms.txt`, `robots.txt`): a name or the path;
  * - in the protocols, FAQ and Help catalogues: a claim that diBoaS strategies use a protocol, in
- *   any of the four languages. Named exemption, pinned to its exact text: `vsBankSavings`, one of
- *   the four general answers the plan leaves as they are (its own register row, opened with the
- *   plan's approval); an edit to it fails until it is ruled on again;
+ *   any of the four languages, with no exemption: `vsBankSavings`, exempt under P34, was reworded
+ *   by P36 (DR-2026-12-29-webapp-p35-p36-founder-answers) and is scanned like every other answer;
+ *   its old sentence is a positive control below (P36 G4);
  * - in the protocols page's own fallbacks: a strategy noun or the old "where your money works" line.
  *
  * Every rule has a negative control below ("Strategic partnerships", "MicroStrategy", a fee row
  * keyed `fees.rows.strategies.diboas`) and a positive one taken from the removed texts.
  */
-import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import ts from 'typescript';
@@ -103,17 +102,18 @@ const MONEY_WORKS =
 
 /** Pendle's programme term: exempt by key, exactly one mention per locale. */
 const PENDLE_KEY = 'cards.pendle.details.regulatory';
-/** `vsBankSavings`: left as it is by plan P34, exempt by its exact text (first 16 hex of SHA-256). */
-const GENERAL_ANSWER_KEY = 'items.vsBankSavings.answer';
-const GENERAL_ANSWER_PINS: Record<(typeof LOCALES)[number], string> = {
-  en: 'd5df939791a37ed7',
-  'pt-BR': '1fb8a8cab49d6df9',
-  es: 'd03ebbbbf79b8d9a',
-  de: '87a9404421a78784',
+/**
+ * P36 G4: the sentences P34 left in `vsBankSavings` (exempt then) and P36 rewrote. The use-claim
+ * rule must catch each of them, so the answer needs no exemption to stay honest.
+ */
+const OLD_GENERAL_ANSWER: Record<(typeof LOCALES)[number], string> = {
+  en: 'diBoaS strategies use automated lending and staking systems.',
+  'pt-BR': 'As estratégias do diBoaS usam sistemas automatizados de empréstimo e staking.',
+  es: 'Las estrategias de diBoaS usan sistemas automatizados de préstamo y staking.',
+  de: 'Die Strategien von diBoaS nutzen automatisierte Verleih- und Staking-Systeme.',
 };
 
 const rel = (file: string) => relative(REPO, file).split(sep).join('/');
-const sha16 = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 16);
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -274,14 +274,10 @@ describe(
         const hits: string[] = [];
         for (const ns of ['protocols', 'faq', 'landing-help'])
           for (const [path, text] of strings(catalogue(l, ns), ''))
-            if (claims(text)) {
-              if (ns === 'faq' && path === GENERAL_ANSWER_KEY) {
-                expect(sha16(text), `${l} ${path} changed: rule on it again`).toBe(
-                  GENERAL_ANSWER_PINS[l]
-                );
-              } else hits.push(`${ns} ${path}`);
-            }
+            if (claims(text)) hits.push(`${ns} ${path}`);
         expect(hits).toEqual([]);
+        // P36 G4: the old exempt sentence is caught, so no exemption is needed (or can hide one).
+        expect(claims(OLD_GENERAL_ANSWER[l]), OLD_GENERAL_ANSWER[l]).toBe(true);
       }
     );
 

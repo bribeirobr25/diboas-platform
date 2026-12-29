@@ -13,9 +13,11 @@
  * Plan P34 (2026-12-29, `5.1136`): `/strategies` is removed, so (c) and the strategies table heading
  * left with it; `llms.txt` may not name a retired strategy or the removed page.
  */
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { claimHits } from '../../i18n/__tests__/prelaunchFamilies';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const ROOT = join(__dirname, '../../../../../..');
@@ -113,6 +115,22 @@ describe('5.775 — search and share texts say only what the site backs up', () 
     // P34 (5.1136): the retired strategies and their removed page are not offered to crawlers.
     expect(llms).not.toMatch(RETIRED_STRATEGY_NAME);
     expect(llms).not.toMatch(/\/strategies\b/);
+  });
+
+  // P36 G1 (PRELAUNCH-CLAIMS-1): no line states a pre-launch claim as live. Pinned by its exact
+  // text: the Learn payment-history line, whose stories are the history of instant payments
+  // (educational). Any other text on that line, or a change to it, is read like every other line.
+  const EDUCATIONAL_LLMS_LINES = new Set(['64b426ac30e1ef60']);
+  it('should state no pre-launch claim family on any llms.txt line', () => {
+    const sha16 = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
+    const lines = source('apps/web/public/llms.txt').split('\n');
+    const pinned = lines.filter((line) => EDUCATIONAL_LLMS_LINES.has(sha16(line)));
+    expect(pinned.length, 'the pinned educational line is gone or changed: read it again').toBe(1);
+    const found = lines
+      .filter((line) => !EDUCATIONAL_LLMS_LINES.has(sha16(line)))
+      .flatMap((line) => claimHits(line).map((h) => `${h.family}: ${line}`));
+    expect(found).toEqual([]);
+    expect(claimHits('diBoaS monitors every position 24/7.').length).toBeGreaterThan(0);
   });
 
   it('should flag each llms.txt overclaim (positive control)', () => {
