@@ -65,7 +65,7 @@ describe('calculator labels per engine', () => {
   });
 });
 
-/** The four lines of Talk 1 (docs #413): apart without colour, and each one visible on white. */
+/** The four lines of every compound chart (docs #413, 5.1175): apart without colour, and each one visible on white. */
 describe('calculator lines per engine', () => {
   const lines = (root: Element) =>
     [...root.querySelectorAll<SVGPathElement>('path[data-scenario]')].map((p) => ({
@@ -135,16 +135,26 @@ describe('calculator lines per engine', () => {
     }
   });
 
-  it('should leave the lines and the legend of a tool page as they are', () => {
-    const { container } = render(
-      <CompoundInterestCalculator engine="tool" enableAnalytics={false} />
-    );
-    expect(lines(container)).toEqual([
-      { scenario: 'bank', stroke: 'var(--color-slate-500)', dash: '' },
-      { scenario: 'conservative', stroke: 'var(--color-teal-300)', dash: '' },
-      { scenario: 'historical', stroke: 'var(--color-teal-500)', dash: '' },
-      { scenario: 'optimistic', stroke: 'var(--color-teal-700)', dash: '' },
+  /** Founder ruling P2-c: a tool page shows its default scenario stronger; a talk or a story shows none stronger. */
+  it.each([
+    ['a talk', { engine: 'lesson' }, '3'],
+    ['a story', { engine: 'tool', presentation: 'contextual' }, '3'],
+    ['a tool page', { engine: 'tool' }, '4.5'],
+  ] as const)('should draw the same four lines in %s', (_, props, conservative) => {
+    const { container } = render(<CompoundInterestCalculator {...props} enableAnalytics={false} />);
+    const drawn = [...container.querySelectorAll('path[data-scenario]')];
+    const samples = [...container.querySelectorAll('li[data-scenario] svg line')];
+    const look = (line: Element) => [
+      line.getAttribute('stroke'),
+      (line as SVGElement).style.strokeDasharray,
+      line.getAttribute('stroke-width'),
+    ];
+    expect(drawn.map(look)).toEqual([
+      ['var(--color-slate-500)', '3 7', '6'],
+      ['var(--color-teal-700)', 'none', conservative],
+      ['var(--color-teal-600)', '12 8', '3'],
+      ['var(--color-teal-800)', '20 6 4 6', '3'],
     ]);
-    expect(container.querySelectorAll('li[data-scenario] svg line')).toHaveLength(0);
+    expect(samples.map(look)).toEqual(drawn.map(look));
   });
 });
