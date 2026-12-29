@@ -743,7 +743,9 @@ function assertEtfPublished(modes, days) {
     flows?.week_end !== record.anchor ||
     flows.net_usd !== record.values.lastFlowUsd ||
     flows.days.map((d) => d.session).join() !== sessionsInWeek(record.anchor).join() ||
-    flows.days.reduce((sum, d) => sum + d.net_usd, 0) !== flows.net_usd
+    flows.days.reduce((sum, d) => sum + d.net_usd, 0) !== flows.net_usd ||
+    // each day's own value, not only their sum: two swapped days add up the same
+    JSON.stringify(flows.days) !== JSON.stringify(readEtfWeekly().last_week_daily)
   )
     fail(`the bars are not the reading's week: ${JSON.stringify(flows)}`);
 
