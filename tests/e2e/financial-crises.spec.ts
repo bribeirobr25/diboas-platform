@@ -70,7 +70,7 @@ test.describe('Financial crises journeys', () => {
     expect(await ground('#history')).toBe('#14293a');
   });
 
-  test('should show the first drawing on the first screen of a phone and a computer, and there its button too', async ({
+  test('should show the first picture on the first screen of a phone and a computer, and there its button too', async ({
     page,
   }) => {
     for (const [width, height] of [
@@ -89,12 +89,13 @@ test.describe('Financial crises journeys', () => {
   });
 });
 
-// Measured 2026-12-25 on the production build: the German document 32,543 bytes, two drawings and the logo 22,125; plus 10%.
+// Measured on the production build, plus 10%: the German document 33,727 bytes (2026-12-29); the first two photographs of
+// plan L25 with the logo 78,852 at 320 and at 768 px (2026-12-29; the drawings were 22,125).
 checkEveryLanguage({
   namespace: 'financial-crises',
-  html: 35_800,
-  images: 24_400,
-  outer: '/depression.svg',
+  html: 37_100,
+  images: 86_800,
+  outer: 'depression.webp',
   from: 'latin-america',
   article: 'monetary-reforms',
 });

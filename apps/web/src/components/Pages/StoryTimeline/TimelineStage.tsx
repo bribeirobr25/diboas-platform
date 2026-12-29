@@ -1,8 +1,7 @@
 'use client';
 /**
- * The stage: the current story's picture whole, its neighbours beside it, smaller and never over or behind it (a real
- * object must not show through a drawing that says it is not historical). The drag, the focus and the zoom come from the
- * Bitcoin timeline.
+ * The stage: the current story's picture whole, its neighbours beside it, smaller and never over or behind it. The drag,
+ * the focus and the zoom come from the Bitcoin timeline.
  */
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { focusPicture } from '../BtcHistory/dom';
@@ -91,7 +90,6 @@ export function TimelineStage({
           current ? 'is-current' : '',
           styles.object,
           away === NEIGHBOURS ? styles.outer : '',
-          s.image.kind === 'drawing' ? styles.drawing : '',
         ];
         return (
           <button
