@@ -291,6 +291,11 @@ These forward-looking React performance rules remain in `CLAUDE.md` § React Per
   - **Without a comparable result, the specific reason stays in the open**, never inside a closed part.
   - V20 saves only in the browser (`db191:*` and its own database). It does not read or remove the earlier app's data.
     Guard: `apps/sandbox/src/__tests__/practiceV20.test.ts` and `apps/sandbox/e2e/practice-v20.spec.ts`.
+  - **Colours in V20 are literals, by recorded exception** (founder 2026-12-29, plan P35 D3, `DR-2026-12-29-webapp-p35-p36-founder-answers`).
+    V20 is a static page outside `TOK-1`'s scope (`src/**`). The P35 accents live in one block, `<style id="palette35">`: the catalogue
+    groups keyed by group id (`g35-<id>`, never by position; an unknown id gets the neutral chip) and the three Home paths (`p35-1/2/3`).
+    `toneN` stays the goals' and is never restyled. Colour identifies a group and never carries meaning alone: label and icon do.
+    Guard: `practiceV20.test.ts` (P35 checks 1 to 6) and `practice-v20.spec.ts` (P35 browser checks).
 - **A calculator of the website opens inside a Practice form (`5.1165`, 2026-12-25; the second one, rising prices, for an own goal; the third, Money Jobs, for a new 10% rule).** It is the website's own component, never a copy:
   `packages/practice-tools` packs it into `dist/tools.js`, and every sandbox build and dev start copies that file to
   `public/practice-v20/tools.js` (not committed; a missing file stops the build).
