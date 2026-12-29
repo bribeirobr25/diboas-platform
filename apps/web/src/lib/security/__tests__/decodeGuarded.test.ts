@@ -13,8 +13,10 @@ import { sourceFiles } from '@/test/browserImports';
 const SRC = path.resolve(__dirname, '../../..');
 
 /** Each call to decodeURIComponent with whether a try block holds it. */
-function decodes(file: string): { line: number; guarded: boolean }[] {
-  const text = readFileSync(file, 'utf8');
+function decodes(
+  file: string,
+  text = readFileSync(file, 'utf8')
+): { line: number; guarded: boolean }[] {
   const source = parseSource(text, file);
   const found: { line: number; guarded: boolean }[] = [];
   const visit = (node: ts.Node, inTry: boolean) => {
@@ -59,7 +61,18 @@ describe('decodeURIComponent (robustness R-9)', () => {
   });
 
   it('should tell a guarded decode from an open one', () => {
-    const probe = path.join(__dirname, 'decodeProbe.fixture.ts');
-    expect(decodes(probe).map((d) => d.guarded)).toEqual([true, false, false]);
+    // One guarded decode, one inside a function defined in a try block, one open.
+    const probe = [
+      'export function probe(hash: string) {',
+      '  try {',
+      '    decodeURIComponent(hash);',
+      '    return () => decodeURIComponent(hash);',
+      '  } catch {',
+      '    return null;',
+      '  }',
+      '}',
+      'export const open = (hash: string) => decodeURIComponent(hash);',
+    ].join('\n');
+    expect(decodes('probe.ts', probe).map((d) => d.guarded)).toEqual([true, false, false]);
   });
 });
