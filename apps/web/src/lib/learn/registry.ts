@@ -25,8 +25,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     sources: ['s1', 's2', 's3'],
     readTimeMinutes: 5,
     // Founder-generated Talk-1 still (2026-07-16; master in diboas-media: learn/real-talk/talk1/),
-    // optimized to AVIF via sharp; also the facade's thumbnail fallback.
-    illustration: '/assets/learn/talk-01-hero.avif',
+    // as WebP, which the live site makes smaller (LEARN-PICS-1); also the facade's thumbnail fallback.
+    illustration: '/assets/learn/talk-01-hero.webp',
     video: undefined, // D-1: YouTube facade lands in Phase 3; self-hosted config stays supported
     next: 'money-objective',
     blocks: {
@@ -45,7 +45,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'growth',
     sources: ['s4', 's6'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-02-hero.avif',
+    illustration: '/assets/learn/talk-02-hero.webp',
     prev: 'compound-interest',
     next: 'pay-yourself-first',
     blocks: {
@@ -64,7 +64,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'space',
     sources: ['s4', 's5', 's6'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-03-hero.avif',
+    illustration: '/assets/learn/talk-03-hero.webp',
     prev: 'money-objective',
     next: 'ten-percent',
     blocks: {
@@ -83,7 +83,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'space',
     sources: ['s9', 's1', 's6', 's2'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-04-hero.avif',
+    illustration: '/assets/learn/talk-04-hero.webp',
     prev: 'pay-yourself-first',
     next: 'seventy-percent',
     blocks: {
@@ -102,7 +102,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'space',
     sources: ['s4', 's5'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-05-hero.avif',
+    illustration: '/assets/learn/talk-05-hero.webp',
     prev: 'ten-percent',
     next: 'clearing-debt',
     blocks: {
@@ -121,7 +121,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'debt',
     sources: ['s7', 's8', 's4'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-06-hero.avif',
+    illustration: '/assets/learn/talk-06-hero.webp',
     prev: 'seventy-percent',
     next: 'putting-it-together',
     blocks: {
@@ -140,7 +140,7 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     group: 'debt',
     sources: ['s1', 's2', 's4', 's5'],
     readTimeMinutes: 5,
-    illustration: '/assets/learn/talk-07-hero.avif',
+    illustration: '/assets/learn/talk-07-hero.webp',
     prev: 'clearing-debt',
     blocks: {
       beat3Tool: 'money-jobs',
