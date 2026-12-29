@@ -3,6 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
+const build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -25,7 +26,7 @@ function marketRows(){
  prefs21();$('now22').textContent=country(draft)+' · '+findM(draft).localReferenceCurrency
  $('ml').innerHTML=markets.filter(m=>norm([country(m.key),m.key,m.localReferenceCurrency].join(' ')).includes(norm(query.trim()))).sort((a,b)=>country(a.key).localeCompare(country(b.key),L)).map(m=>`<button aria-pressed="${m.key===draft}" class="${m.key===draft?'selected':''}" data-market="${m.key}" data-click="selectMarket('${m.key}')"><span>${country(m.key)}</span><span>${m.localReferenceCurrency} ${m.key===draft?'✓':''}</span></button>`).join('')||small(t('Nenhum mercado encontrado.|No market found.|No se encontró el mercado.|Kein Markt gefunden.'))
 }
-function resetRoute(){R={s:'home',generation,market:M?.key,cur:C};history.replaceState(R,'');render()}
+function resetRoute(){R={s:'home',generation,market:M?.key,cur:C};replace7(R);render()}
 function root(){return space+''+C+':'}
 const cash=x=>x==null?'—':num(Math.abs(x)>=1e11?Math.round(x/100):x/100)+' '+credits4(),general=()=>t('Valor disponível|Available|Disponible|Verfügbar'),starts=()=>[t('Fundo de emergência|Emergency fund|Fondo de emergencia|Notgroschen'),t('Regra dos 10%|10% rule|Regla del 10 %|10-%-Regel')],mat=()=>t('Sem rendimento|Without returns|Sin rendimiento|Ohne Erträge'),proj=()=>t('Projeção|Projection|Proyección|Prognose'),brReady=()=>M.key==='BR'&&C==='BRL'
 var nowLabel=()=>t('Separar agora|Set aside now|Separar ahora|Jetzt zurücklegen'),review=()=>t('Revisar|Review|Revisar|Prüfen'),optional=()=>t('opcional|optional|opcional|optional'),safe=()=>t('O plano mensal não movimenta créditos.|The monthly plan does not move credits.|El plan mensual no mueve créditos.|Der Monatsplan bewegt kein Guthaben.'),dateLabel=n=>new Intl.DateTimeFormat(L,{month:'long',year:'numeric'}).format(new Date(2027,n-1,1)),months=n=>t('Meses|Months|Meses|Monate')+' · '+n
@@ -71,7 +72,7 @@ function measure(x,w=period()){
  let r=z.returnPercent,c=x.displayCurrency
  return `<div class="${r<0?'loss':'good'}"><b>${r<0?t('Queda|Loss|Baja|Verlust'):r>0?t('Alta|Gain|Subida|Gewinn'):t('Sem mudança|Unchanged|Sin cambio|Unverändert')} ${num(Math.abs(r))}%</b> · ${w}</div>${small(money(100,c)+' → '+(z.approximate?'≈ ':'')+money(z.endingValuePer100,c))}`
 }
-function replace(o){Object.assign(R,o);history.replaceState(R,'')}
+function replace(o){Object.assign(R,o);replace7(R)}
 function windowPicker(){
  return `<div class="filters">${windows.map(w=>b(w,"setPeriod('"+w+"')",period()===w?'selected':'').replace('<button','<button aria-pressed="'+(period()===w)+'"')).join('')}</div>`
 }
@@ -83,7 +84,7 @@ function modal151(heading,desc,yes,fn,isReset=false){
  oldFocus151=document.activeElement
  pop151.innerHTML='<h2 id="modalHeading">'+heading+'</h2><p>'+desc+'</p>'+(volatile?note(session192()):limited194()?note(t(msg193.limited)):'')+b(cancel(),'dismiss151()','wide')+wide(yes,'accept151()')
  action151=fn
- if(isReset)history.pushState({...R,reset:true},'')
+ if(isReset)push7({...R,reset:true})
  pop151.showModal();pop151.querySelector('button').focus()
 }
 function dismiss151(){
@@ -92,8 +93,9 @@ function dismiss151(){
 }
 function accept151(){const fn=action151;action151=null;pop151.close();fn?.()}
 function persist151(k,v,retry,then){
+ if(ro7){warn161(t(newer7m));return false}
  if(invalidLocal||k.endsWith('goals')&&(get(k),invalidLocal)){render();return false}
- if(k.endsWith('goals')&&!goodGoals192(JSON.parse(JSON.stringify(v)))){warn161(t('A alteração não passou na conferência. Nada foi salvo.|The change failed a safety check. Nothing was saved.|El cambio no superó la comprobación. No se guardó nada.|Die Änderung bestand die Prüfung nicht. Nichts wurde gespeichert.'));return false}
+ if(k.endsWith('goals')&&!(x=>shape193(x)&&goodGoals192(x))(JSON.parse(JSON.stringify(v)))){warn161(t('A alteração não passou na conferência. Nada foi salvo.|The change failed a safety check. Nothing was saved.|El cambio no superó la comprobación. No se guardó nada.|Die Änderung bestand die Prüfung nicht. Nichts wurde gespeichert.'));return false}
  const raw=JSON.stringify(v)
  if(then){job193.write={k,raw,retry,then};return}
  try{
@@ -171,7 +173,7 @@ let gate194=volatile?'':'opening',want194='',had194=false,shown194=volatile,snap
 const hash193=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return s.length+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
 const parse193=raw=>{try{const a=JSON.parse(raw);return shape193(a)&&goodGoals192(a)?a:null}catch{return null}};
 const shape193=v=>Array.isArray(v)&&!v.some(g=>!g||typeof g.id!=='string'||!/^[a-zA-Z0-9-]+$/.test(g.id)||![0,1,2].includes(g.k)||![g.p,g.m,g.target,g.rev].every(x=>Number.isSafeInteger(x)&&x>=0));
-function reload193(erased){if(erased&&job193&&!job193.reset)try{sessionStorage.setItem(notice193,t(job193.kind==='erase'?msg193.done:msg193.erased))}catch{}leaving193=true;location.reload()}
+function reload193(erased){mem7?.clear();if(erased&&job193&&!job193.reset)try{sessionStorage.setItem(notice193,t(job193.kind==='erase'?msg193.done:msg193.erased))}catch{}leaving193=true;location.reload()}
 const set194=(k,v)=>{try{vault.setItem(k,v);return vault.getItem(k)===v}catch{return false}},drop194=k=>{try{vault.removeItem(k)}catch{}},notice194=m=>{try{sessionStorage.setItem(notice193,t(m))}catch{}};
 // the mark says that the database may hold goals. 'epoch:fingerprint' also names the newest text; '1' proves nothing;
 // a trailing '!' means that the database held no goals before this write, so an interrupted first save is not a loss
@@ -212,7 +214,7 @@ async function load194(){
  const end=performance.now()+5000,left=()=>Math.max(1,end-performance.now());
  for(let i=0;i<2;i++)try{
  if(!db193)await open193(left());
- const r=await tx193('readonly',(s,out)=>{const r={};s.get('epoch').onsuccess=e=>{r.e=e.target.result;out(r)};s.get('goals').onsuccess=e=>{r.g=e.target.result}},left());
+ const r=await tx193('readonly',(s,out)=>{const r={};s.get('epoch').onsuccess=e=>{r.e=e.target.result;out(r)};s.get('goals').onsuccess=e=>{r.g=e.target.result};s.get('need').onsuccess=e=>{r.n=e.target.result};for(const k of keys7)s.get(k).onsuccess=e=>{(r.x||(r.x={}))[k]=e.target.result}},left());
  off193=false;if(r.g&&r.e?.cur===generation)had194=true;return r
  }catch(e){console.warn('store',e?.message);const d=db193;db193=null;try{d?.close()}catch{}off193=e?.message==='slow'?'slow':true;if(off193==='slow')return null}
  return null
@@ -285,6 +287,7 @@ async function sync193(){
  }
  const r=await load194();let now=epoch();
  if(!r){
+ rec7.status=volatile?'session':'unknown';
  if(now!==generation){reload193(true);return false}
  if(may194())want194='shut';else if(vault.getItem(epochKey)!=null&&!strays194(now))want194='erased';else truth193=null;
  return true
@@ -304,6 +307,7 @@ async function sync193(){
  if(!await try194(async()=>{await tx193('readwrite',s=>{s.clear();s.put({cur:now,old:[...e.old,e.cur]},'epoch')});return true})){if(now!==generation){reload193(true);return false}truth193=null;return true}
  g=null;if(now===generation)had194=false;if(!mark194()?.print||!mark194().mine)drop194(mark193)
  }
+ if(newer7(r))return true
  if(e&&!strays194(now)){want194='erased';return true}
  if(now!==generation){reload193(true);return false}
  const s=vault.getItem(goals193),start=x=>e||x.put({cur:now,old:[]},'epoch');
@@ -363,6 +367,129 @@ async function commit193(raw){
 }
 const bc193=(()=>{try{return new BroadcastChannel(lock193)}catch{return null}})();
 if(bc193)bc193.onmessage=()=>refresh193();
+// ---- V20.7 new local records: their own keys beside the goals, never inside them ----
+const newer7m='Uma versão mais nova do Practice salvou seus dados, e esta versão não consegue alterá-los com segurança. Seus dados continuam como estão. Você pode navegar; as alterações estão pausadas.|A newer version of Practice saved your data, and this version cannot change it safely. Your data are kept as they are. You can look around; changes are paused.|Una versión más reciente de Practice guardó tus datos, y esta versión no puede cambiarlos con seguridad. Tus datos se mantienen como están. Puedes mirar; los cambios están en pausa.|Eine neuere Version von Practice hat deine Daten gespeichert, und diese Version kann sie nicht sicher ändern. Deine Daten bleiben, wie sie sind. Du kannst dich umsehen; Änderungen sind pausiert.',
+ damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nada foi sobrescrito. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';
+// a value counts only in the generation that wrote it, and only while the epoch record names that generation
+function read7(r){
+ const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];
+ for(const k of keys7){
+ const v=r.x?.[k];rec7.base[k]=v===undefined?null:v;if(v===undefined)continue;
+ if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}
+ let d=null;try{d=v.v===1&&typeof v.raw==='string'?JSON.parse(v.raw):null}catch{}
+ if(d===null||typeof d!=='object'||k==='rc1'&&!(Array.isArray(d)&&d.every(link7ok))){rec7.damaged.push(k);continue}
+ rec7.vals[k]=d
+ }
+ rec7.status=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null?'unknown':'durable'
+}
+// the database decides; the local hint is rewritten from it. a value this build cannot read counts as newer
+function newer7(r){
+ const n=r.n,fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7,was=ro7;
+ if(n===undefined)drop194(need7k);else set194(need7k,JSON.stringify(Number.isInteger(n?.r)?n.r:build7+1));
+ ro7=!fine;read7(r);
+ if(ro7){if(r.g){had194=true;if(parse193(r.g.raw))truth193=r.g.raw}}
+ if(ro7!==was)drawn193=null;
+ return ro7
+}
+function note7(){
+ for(const [id,on,m] of [['newer7',ro7,newer7m],['damaged7',!ro7&&rec7.damaged.length>0,damaged7m]]){
+ const e=$(id);if(!on){e?.remove();continue}if(e)continue;
+ const p=Object.assign(document.createElement('p'),{className:'note',id,role:'alert',tabIndex:-1,textContent:t(m)});$('app').prepend(p);
+ if(!told7.has(id)){told7.add(id);p.focus({preventScroll:true})}
+ }
+}
+// a receipt names the goal, the operation's own id x, the run, its state, and the goal's revision and history it acknowledged
+const link7ok=c=>!!c&&typeof c==='object'&&typeof c.goal==='string'&&typeof c.x==='string'&&typeof c.run==='string'&&typeof c.state==='string'&&Number.isSafeInteger(c.rev)&&typeof c.h==='string';
+const prefix7=(g,i)=>hash193(JSON.stringify((g.events||[]).slice(0,i+1)));
+// every difference pauses; only an exact match of a pending receipt may be credited, and nothing here writes a goal
+function link7(c,goals){
+ const hits=[];for(const g of goals||[])(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});
+ if(!hits.length)return 'orphan';if(hits.length>1)return 'conflict';
+ const [g,i]=hits[0];if(g.id!==c.goal)return 'conflict';
+ if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(prefix7(g,i)!==c.h)return 'paused:history';
+ return c.state==='pending'?'creditable':c.state
+}
+// contributions that carry an x with no receipt: ordinary, never credited again
+const loose7=goals=>{const own=new Set((rec7.vals.rc1||[]).map(c=>c.x));return (goals||[]).flatMap(g=>(g.events||[]).filter(v=>v&&typeof v.x==='string'&&!own.has(v.x)).map(v=>v.x))};
+// one transaction: the goals when given, the changed records and the epoch record, each compared with what this page read
+async function commit7(raw,changes){
+ const keys=Object.keys(changes);if(!keys.length||keys.some(k=>!keys7.includes(k)))throw Error('key');
+ if(ro7||keys.some(k=>rec7.damaged.includes(k)))return false;
+ // never goals this page could not read back: every build would then refuse the whole state
+ if(raw!=null&&!parse193(raw))return false;
+ const gb=base193;let undo=null,need;
+ if(raw!=null){undo=prove194(raw,gb!=null&&vault.getItem(goals193)===gb,gb==null);if(!undo)throw Error('mark')}
+ const want={};for(const k of keys)want[k]=changes[k]==null?null:{v:1,gen:generation,raw:JSON.stringify(changes[k])};
+ const was=k=>rec7.base[k]==null?null:JSON.stringify(rec7.base[k]);
+ let ok;try{ok=await tx193('readwrite',(s,out)=>{
+ out(false);const got={},all=['epoch','need',...(raw!=null?['goals']:[]),...keys7];let n=0;
+ const done=()=>{
+ if(++n<all.length)return;const e=got.epoch;need=got.need;
+ if(e&&e.cur!==generation||epoch()!==generation)return;
+ if(need!==undefined&&!(need&&typeof need==='object'&&Number.isInteger(need.r)&&need.r>=0&&need.r<=build7))return;
+ if(raw!=null&&(got.goals?.raw??null)!==gb)return;
+ for(const k of keys)if((got[k]===undefined?null:JSON.stringify(got[k]))!==was(k))return;
+ if(!e)s.put({cur:generation,old:[]},'epoch');
+ // left over from an erase: another generation, or written while the epoch record was missing
+ for(const k of keys7)if(!keys.includes(k)&&got[k]!==undefined&&(!e||!got[k]||got[k].gen!==generation))s.delete(k);
+ if(raw!=null)s.put({raw,seen:older193(got.goals)},'goals');
+ for(const k of keys){if(want[k])s.put(want[k],k);else s.delete(k)}
+ out(true)
+ };
+ for(const k of all)s.get(k).onsuccess=q=>{got[k]=q.target.result;done()}
+ })}catch(err){if(undo&&!err?.unknown)undo();throw err}
+ if(need===undefined)drop194(need7k);else set194(need7k,JSON.stringify(Number.isInteger(need?.r)?need.r:build7+1));
+ if(!ok){undo?.();return false}
+ if(raw!=null){truth193=base193=raw;had194=true;settle194(raw);copy193(raw)}
+ for(const k of keys){rec7.base[k]=want[k];if(want[k])rec7.vals[k]=changes[k];else delete rec7.vals[k]}
+ rec7.residue=[];rec7.epoch=true;rec7.status='durable';set194(rec7k,'1');
+ bc193?.postMessage({k:[...(raw!=null?['goals']:[]),...keys]});return true
+}
+// a goals write of this page re-acknowledges only the links that reconcile before it; a paused link stays paused
+// a receipt that reconciled before this write follows its goal into the new state; any other stays as it is
+function reack7(list,raw){
+ let before=[];try{before=JSON.parse(base193||'[]')}catch{}const after=JSON.parse(raw);
+ return list.map(c=>{
+ if(/^(paused|orphan|conflict)/.test(link7(c,before)))return c;
+ const hits=[];for(const g of after)(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});
+ if(hits.length!==1||hits[0][0].id!==c.goal)return c;
+ return {...c,rev:hits[0][0].rev,h:prefix7(hits[0][0],hits[0][1])}
+ })
+}
+function ack7(raw){return commit7(raw,{rc1:reack7(rec7.vals.rc1||[],raw)})}
+// for the screens of the next increment: one save under the cross-tab lock, never longer than ten seconds
+async function save7(changes,raw=null){
+ if(volatile||!navigator.locks)return 'session';
+ const ctl=new AbortController,give=setTimeout(()=>ctl.abort(),10000);
+ try{return await navigator.locks.request(lock193,{signal:ctl.signal},async()=>{clearTimeout(give);if(!await sync193())return 'gone';if(want194)return 'gate';if(ro7)return 'readonly';if(off193)return 'unknown';
+ // a goals change re-acknowledges the links that reconciled, as every other goals write of this build does
+ if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}
+ return await commit7(raw,changes)?'saved':'changed'})}
+ catch(e){return ctl.signal.aborted?'busy':e?.unknown?'unknown':'failed'}finally{clearTimeout(give)}
+}
+const records7={status:()=>rec7.status,read:k=>keys7.includes(k)&&Object.hasOwn(rec7.vals,k)?JSON.parse(JSON.stringify(rec7.vals[k])):null,damaged:()=>[...rec7.damaged],residue:()=>[...rec7.residue],readonly:()=>ro7,link:link7,loose:loose7,save:save7};
+// ---- browser history: a typed list of fields; amounts and search text stay in this page's memory only ----
+var mem7=new Map;let n7=0;
+const key7=()=>'k7-'+(++n7)+'-'+Math.random().toString(36).slice(2,10),int7=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z,bool7=v=>typeof v==='boolean',
+ id7=v=>typeof v==='string'&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v)&&allGoals().some(g=>g.id===v),
+ prefs7=v=>{if(v==='null')return true;if(typeof v!=='string')return false;try{const p=JSON.parse(v);return !!p&&!!findM(p.k)&&langs.includes(p.l)&&codes.includes(p.c)}catch{return false}},
+ route7=v=>typeof v==='string'&&Object.hasOwn(routes,v),cat7=v=>H.categoryOrder.includes(v),
+ types7={s:route7,uid:id7,archive:id7,i:v=>int7(v,0,H.history.length-1),pick:v=>Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(x=>int7(x,0,H.history.length-1)),k:cat7,filter:v=>v===''||cat7(v),period:v=>windows.includes(v),sort:v=>v===''||windows.some(w=>v===w+'d'||v===w+'a'),origin:route7,step:v=>int7(v,0,50),y:v=>int7(v,0,1e7),list:bool7,global:bool7,explore:bool7,external:bool7,change:bool7,fromPlan:bool7,reset:bool7,open22:v=>Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length<=200),generation:v=>v===generation,cur:v=>v===C,market:v=>!!findM(v),settingsAtEntry:prefs7,base:prefs7,k7:v=>typeof v==='string'&&/^k7-\d+-[0-9a-z]+$/.test(v)},
+ needs7={goal:'uid',results:'uid',guide:'uid',history18:'uid',form:'uid',asset:'i',group:'k'};
+function clean7(st){const o={};if(!st||typeof st!=='object'||Array.isArray(st))return o;for(const k in types7)if(Object.hasOwn(st,k)&&types7[k](st[k]))o[k]=st[k];return o}
+// a route without the field it needs opens Home: an older build would otherwise draw it and stop
+function settle7(r){if(r.s&&!(needs7[r.s]&&r[needs7[r.s]]==null))return r;const o={s:'home'};for(const k of ['cur','market','generation','k7'])if(r[k]!=null)o[k]=r[k];return o}
+// a monthly screen goes to history as its goal, without the amount, the revision or the token
+const wire7=r=>settle7(clean7({...r,s:r.s==='monthly'?'goal':r.s}));
+function mem7put(r){if(!r.k7)return;if(r.s==='monthly'||r.m!=null||r.q)mem7.set(r.k7,{monthly:r.s==='monthly',m:r.m,rev:r.rev,token:r.token,adjust:r.adjust,q:r.q});else mem7.delete(r.k7)}
+const push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')};
+// an entry read back: typed fields only, the memory copy of this session unless masked, and the entry itself cleaned
+function unwire7(st){
+ const o=clean7(st),m=o.k7&&!masked18?mem7.get(o.k7):null;let r={...o};
+ if(m){if(m.monthly&&r.s==='goal'&&r.uid)r={...r,s:'monthly',m:m.m,rev:m.rev,token:m.token,adjust:m.adjust};if(m.q!=null&&['catalog','group'].includes(r.s))r.q=m.q}
+ r=settle7(r);if(st&&typeof st==='object'){const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(st))history.replaceState(w,'')}
+ return r
+}
 // ---- the one screen for "we do not know": no balance, no money action ----
 const help194='Se continuar, feche outras abas desta página e reinicie o navegador. Limpar os dados deste site no navegador apaga suas metas.|If this continues, close other tabs of this page and restart the browser. Clearing this site’s data in the browser deletes your goals.|Si continúa, cierra otras pestañas de esta página y reinicia el navegador. Borrar los datos de este sitio en el navegador elimina tus metas.|Falls das so bleibt, schließe andere Tabs dieser Seite und starte den Browser neu. Wenn du die Daten dieser Website im Browser löschst, sind deine Ziele weg.',
  lost194='O navegador perdeu parte dos dados salvos|The browser lost some saved data|El navegador perdió parte de los datos guardados|Der Browser hat gespeicherte Daten verloren',retryText194='Tentar novamente|Try again|Reintentar|Erneut versuchen',opening194='Abrindo seus dados salvos…|Opening your saved data…|Abriendo tus datos guardados…|Deine gespeicherten Daten werden geöffnet …',
@@ -394,10 +521,10 @@ function shut194(kind,why=''){
 function open194(){
  if(!gate194)return;
  const s=snap194,first=!shown194,inside=!!$('gateb194');why194=html194=press194='';gate194='';shown194=true;snap194=null;parts194(true);clearance151();$('gate194').innerHTML='';say192('');
- if(first){if(now193()!==drawn193||limited194()){if(R===R0194)R=restore(state0194);history.replaceState(R,'');render(true,true)}if(inside)$('app').focus({preventScroll:true})}
+ if(first){if(now193()!==drawn193||limited194()){if(R===R0194)R=restore(state0194);replace7(R);render(true,true)}if(inside)$('app').focus({preventScroll:true})}
  else if(s&&s.prefs!==vault.getItem(space+'prefs15'))return reload193();
  else if(s&&s.R===R&&s.goals===now193()&&drawn193===now193()){scrollTo(0,s.y);(s.el?.isConnected&&s.el!==document.body?s.el:$('app')).focus({preventScroll:true})}
- else{form={};R=restore(R);history.replaceState(R,'');render();if(document.activeElement===document.body)$('app').focus({preventScroll:true})}
+ else{form={};R=restore(R);replace7(R);render();if(document.activeElement===document.body)$('app').focus({preventScroll:true})}
  refresh18();limitedNote194();
  try{const m=sessionStorage.getItem(notice193);if(m){sessionStorage.removeItem(notice193);if(!cached194)warn161(m)}}catch{}
  cached194=false;tell193()
@@ -422,7 +549,7 @@ async function use194(){
  bc193?.postMessage(1)
 }
 const limited194=()=>!volatile&&!gate194&&!!off193;
-function limitedNote194(){const e=$('limited194');if(!limited194())return e?.remove();if(!e)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'limited194',textContent:t(msg193.limited)+(allGoals().length?'':' '+t('Se você já tinha metas aqui, não foi possível ler agora. Recarregue a página antes de começar.|If you already had goals here, they could not be read now. Reload the page before you start.|Si ya tenías metas aquí, ahora no se pudieron leer. Recarga la página antes de empezar.|Falls du hier schon Ziele hattest, konnten sie gerade nicht gelesen werden. Lade die Seite neu, bevor du beginnst.'))}))}
+function limitedNote194(){note7();const e=$('limited194');if(!limited194())return e?.remove();if(!e)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'limited194',textContent:t(msg193.limited)+(allGoals().length?'':' '+t('Se você já tinha metas aqui, não foi possível ler agora. Recarregue a página antes de começar.|If you already had goals here, they could not be read now. Reload the page before you start.|Si ya tenías metas aquí, ahora no se pudieron leer. Recarga la página antes de empezar.|Falls du hier schon Ziele hattest, konnten sie gerade nicht gelesen werden. Lade die Seite neu, bevor du beginnst.'))}))}
 // a refresh from another tab must not remove a message the person has not read
 function redraw193(){const keep=[...document.querySelectorAll('#app>[role=alert]')],on=keep.includes(document.activeElement)&&document.activeElement;render(false);if(keep.length){$('app').prepend(...keep);if(on)on.focus({preventScroll:true})}}
 async function refresh193(asked=false,use=false){
@@ -465,6 +592,7 @@ const msg193={
  erased:'Não salvo: os dados foram apagados em outra aba.|Not saved: the data was erased in another tab.|No guardado: los datos se borraron en otra pestaña.|Nicht gespeichert: Die Daten wurden in einem anderen Tab gelöscht.',
  second:'A segunda ação não foi salva, porque a anterior ainda estava em andamento.|The second action was not saved, because the previous one was still in progress.|La segunda acción no se guardó, porque la anterior seguía en curso.|Die zweite Aktion wurde nicht gespeichert, weil die vorige noch lief.',
  unknown:'Resultado desconhecido. Reabra para conferir.|Unknown result. Reopen to check.|Resultado incierto. Vuelve a abrir.|Ergebnis unklar. Erneut öffnen.',
+ readonly:newer7m,
  saved:'Salvo.|Saved.|Guardado.|Gespeichert.',
  noerase:'Nada foi apagado.|Nothing was erased.|No se borró nada.|Nichts wurde gelöscht.',
  nosave:'Nada foi salvo.|Nothing was saved.|No se guardó nada.|Nichts wurde gespeichert.',
@@ -512,12 +640,14 @@ async function serialize161(fn,kind='save'){
  if(!volatile&&!await sync193()){job.why='gone';return}
  if(job.why)return;
  if(want194){job.why='gate';return}
+ if(ro7&&kind!=='erase'){job.why='readonly';return}
  // the database is out and something was once kept there: its erase could not be confirmed
  if(kind==='erase'&&!volatile&&off193&&vault.getItem(mark193)!=null){job.why='apart';return}
  if(screen!==R||!alive()){job.why='moved';return}
  job.started=true;calm();fn();
  const w=job.write;
  if(job.reset){
+ mem7.clear();
  if(volatile)return reload193();
  if(!off193){
  // the short mark would outlive this epoch if the cleaning stopped before it
@@ -535,7 +665,7 @@ async function serialize161(fn,kind='save'){
  if(!volatile)set194(solo194,JSON.stringify([generation,hash193(w.raw),o?.epoch===generation?o.fresh:empty]));
  saved=true;return
  }
- saved=await commit193(w.raw);if(!saved)job.why='changed'
+ saved=await (rec7.vals.rc1?.length?ack7(w.raw):commit193(w.raw));if(!saved)job.why='changed'
  };
  try{
  if(volatile)await body();
@@ -1090,11 +1220,12 @@ function move17(s,o={}){
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
- history.replaceState({...R,y:scrollY,open22:open22()},'')
+ replace7({...R,y:scrollY,open22:open22()})
  let uid=['home','goals','prefs'].includes(s)||o.global?undefined:R.uid
- R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};history.pushState(R,'');render()
+ R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render()
 }
-function restore(r,pop=false){
+function restore(r,pop=false){return restore0(unwire7(r),pop)}
+function restore0(r,pop=false){
  if(pop&&r?.s==='prefs'&&r.generation===generation&&r.cur===C){draft=M.key;query='';choice=pref.c;L=pref.l;return {...r,market:M.key,uid:undefined,base:JSON.stringify(get(space+'prefs15'))}}
  if(!r||r.external&&!trial||!routes[r.s]||r.generation!==generation||r.cur!==C||r.market!==M.key||r.uid&&!goal(r.uid)||['form','prefs'].includes(r.s)||r.s==='monthly'&&(r.rev!==goal(r.uid)?.rev||cancelled.has(r.token)))return {s:'home',cur:C,market:M.key,generation}
  return r
@@ -1142,7 +1273,7 @@ function detail(){
  return back()+title(t('Como você quer seguir?|How would you like to continue?|¿Cómo quieres seguir?|Wie möchtest du weitermachen?'))+'<div class="cash10"><b>'+keep()+'</b><p>'+(tryM?t('Com |With |Con |Mit ')+per(m)+t(', você chegaria à meta sem contar rendimentos.| you would reach the goal without returns.| llegarías a tu meta sin rendimiento.| erreichst du das Ziel ohne Erträge.'):safe())+'</p><div>'+(tryM?wide(test()+' '+per(m),"month("+m+")"):g.m>0?wide(t('Manter|Keep|Mantener|Beibehalten')+' '+per(g.m),"month("+g.m+")")+b(t('Ajustar valor mensal|Adjust monthly amount|Ajustar importe mensual|Monatsbetrag ändern'),"month("+g.m+",true)",'light'):wide(t('Ajustar valor mensal|Adjust monthly amount|Ajustar importe mensual|Monatsbetrag ändern'),"month("+g.m+",true)")+b(t('Manter|Keep|Mantener|Beibehalten')+' '+per(g.m),"month("+g.m+")",'light'))+(tryM?b(t('Manter|Keep|Mantener|Beibehalten')+' '+per(g.m),"month("+g.m+")",'light'):'')+'</div></div><h2>'+t('Colocar o dinheiro pra trabalhar|Put your money to work|Pon tu dinero a trabajar|Dein Geld arbeiten lassen')+'</h2><p>'+t('Compare prazos, riscos e resultados. Você também pode continuar só guardando.|Compare terms, risks and results. You can also keep saving.|Compara plazos, riesgos y resultados. También puedes seguir ahorrando.|Vergleiche Laufzeiten, Risiken und Ergebnisse. Du kannst auch einfach weitersparen.')+'</p>'+searchBox(false)+'<div class="doors">'+b('<b>'+t('Quero ajuda para escolher|Help me choose|Quiero ayuda para elegir|Hilfe bei der Auswahl')+'</b><span>'+t('Duas perguntas pra encontrar exemplos.|Two questions to find examples.|Dos preguntas para encontrar ejemplos.|Zwei Fragen für passende Beispiele.')+'</span>',"go('guide')")+b('<b>'+t('Ver catálogo|View catalogue|Ver catálogo|Katalog öffnen')+'</b><span>'+t('Explore e simule por conta própria.|Explore and simulate on your own.|Explora y simula por tu cuenta.|Selbst erkunden und simulieren.')+'</span>',"go('catalog')")+'</div>'
 }
 function month(m,adjust=false){go('monthly',{m,adjust,rev:goal().rev,token:crypto.randomUUID()})}
-function cancelMonth(){cancelled.add(R.token);R={s:'goal',uid:R.uid,cur:C,market:M.key,generation,change:true};history.replaceState(R,'');render()}
+function cancelMonth(){cancelled.add(R.token);R={s:'goal',uid:R.uid,cur:C,market:M.key,generation,change:true};replace7(R);render()}
 const cancelled=new Set()
 function monthlyView(){
  let g=goal()
@@ -1475,7 +1606,7 @@ function mutate18(id,rev,op,v){
  if(!g.cycle&&!expired4(g)&&g.plan&&!g.closed&&planTotal(g)==null)return warn161(why18(byKey.get(g.plan.key),g.plan.w,g))
  reached18(g);g.rev++
  persist151(root()+'goals',a,()=>mutate18(id,rev,op,v),()=>{
- if(g.closed){R={s:'archive',archive:id,generation,market:M.key,cur:C};history.replaceState(R,'');render()}else if(op==='read'){selectGoal(id);let e=$('add18');if(e){e.closest('details').open=true;e.focus()}}else render(false)
+ if(g.closed){R={s:'archive',archive:id,generation,market:M.key,cur:C};replace7(R);render()}else if(op==='read'){selectGoal(id);let e=$('add18');if(e){e.closest('details').open=true;e.focus()}}else render(false)
  })
  })
 }
@@ -1976,7 +2107,7 @@ const history22=()=>b(t('Histórico de metas|Goal history|Historial de metas|Zie
 const ended22=g=>(g.closed==='finish'?t('Meta concluída|Goal completed|Meta completada|Ziel abgeschlossen'):t('Meta encerrada|Goal closed|Meta cerrada|Ziel beendet'))+' · '+new Date(g.closedAt??g.events.findLast(e=>e.op===g.closed).at).toLocaleDateString(L)
 let drawn22
 const fold22=d=>d.id||d.querySelector('summary').textContent,open22=()=>[...document.querySelectorAll('#app details[open]')].map(fold22),
-kept22=top=>{const same=drawn22===R.s+R.uid,was=R.open22;drawn22=R.s+R.uid;if(was){delete R.open22;history.replaceState(R,'')}return ['catalog','group','results','compare','wealth','prefs'].includes(R.s)?top?was||[]:same?open22():[]:[]}
+kept22=top=>{const same=drawn22===R.s+R.uid,was=R.open22;drawn22=R.s+R.uid;if(was){delete R.open22;replace7(R)}return ['catalog','group','results','compare','wealth','prefs'].includes(R.s)?top?was||[]:same?open22():[]:[]}
 const byName22=(x,y)=>x.name.localeCompare(y.name,L)||idOf(x)-idOf(y),sort22=(rows,of,down)=>rows.slice().sort((x,y)=>{const v=of(x),z=of(y);return v==null||z==null?(v==null)-(z==null)||byName22(x,y):(down?z-v:v-z)||byName22(x,y)})
 let wait22=0
 function strip22(){
@@ -1998,11 +2129,12 @@ narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
 const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18}
 function render(top=true,first=false){
+ if(masked18)mem7.clear()
  shut23()
  drawn193=now193()
  let el=document.activeElement,focus=!top&&el?{id:el.id,action:el.getAttribute('data-click')}:null
  if(R.s!=='prefs')L=pref.l
- if(R.uid&&goal()?.cycle&&['monthly','form','guide','results'].includes(R.s)){R.s='goal';R.change=false;history.replaceState(R,'')}if(R.external&&!trial)return resetRoute();if(R.uid&&!goal())return resetRoute()
+ if(R.uid&&goal()?.cycle&&['monthly','form','guide','results'].includes(R.s)){R.s='goal';R.change=false;replace7(R)}if(R.external&&!trial)return resetRoute();if(R.uid&&!goal())return resetRoute()
  if(R.s==='guide'||R.s==='results')answers=get(goal().key+'-guide',[-1,-1])
  document.documentElement.lang=L
  $('mode').textContent=practice()
@@ -2016,7 +2148,7 @@ function render(top=true,first=false){
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
   let navNames=[home(),t('Metas|Goals|Metas|Ziele'),catalog(),wealthLabel()]
  $('nav').innerHTML='<div class="shell">'+['home','goals','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navIcon22[i]}"/></svg>`+navNames[i],"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
- if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
+ if(invalidLocal&&ro7){$('app').innerHTML='';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
  limitedNote194()
@@ -2027,12 +2159,12 @@ function render(top=true,first=false){
 onpopstate=e=>{
  job193?.cancel()
  if(pop151.open){pop151.close();action151=null}
- form={};R=restore(e.state,true);if(R.s==='prefs')history.replaceState(R,'');render();scrollTo(0,R.y||0)
+ form={};R=restore(e.state,true);if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)
 }
 addEventListener('storage',e=>{if(e.key===epochKey)return reload193(true);if(e.key===goals193){if(volatile)return;refresh193()}})
 addEventListener('focus',()=>refresh193());addEventListener('pageshow',e=>{if(!e.persisted||volatile)return;if(!navigator.locks)return location.reload();cached194=true;if(!gate194)shut194('opening');refresh193(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh193()});
 addEventListener('beforeunload',e=>{if(busy&&!leaving193){e.preventDefault();e.returnValue=''}})
-history.scrollRestoration='manual';const state0194=history.state;if(!volatile)parts194(false);R=restore(state0194);const R0194=R;history.replaceState(R,'');render(true,true);start194()
+history.scrollRestoration='manual';const state0194=history.state;if(!volatile)parts194(false);R=restore(state0194);const R0194=R;replace7(R);render(true,true);start194()
 function panel17(g){
  if(g.cycle)return summary19(g)
  let initial=g.k===1?paid191(g):g.p,end=g.k===1?g.m:g.target,total=R.s==='monthly'?g.p+pending4(g,R.m):g.sum

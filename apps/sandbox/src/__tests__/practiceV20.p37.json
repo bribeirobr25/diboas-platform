@@ -1,0 +1,114 @@
+{
+  "note": "Plan P37 step 13 (docs lanes/webapp/poc-v20/build/step13.mjs): each pair is [published text, V20.6 text], written by make.py from step13.mjs. Undoing exactly these pairs must give back V20.6 byte for byte.",
+  "v206": {
+    "program": "f0a1d1622459010affcc26695e519c56d737dccd81347e66d7e2918598682a80",
+    "page": "81f5852b1804e6d7475a7683ec6e7fffbdb486494b6ba69a43c85913642bc62d"
+  },
+  "page": [],
+  "program": [
+    [
+      "const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)\nconst build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set\n",
+      "const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)\n"
+    ],
+    [
+      "s.get('goals').onsuccess=e=>{r.g=e.target.result};s.get('need').onsuccess=e=>{r.n=e.target.result};for(const k of keys7)s.get(k).onsuccess=e=>{(r.x||(r.x={}))[k]=e.target.result}},left());",
+      "s.get('goals').onsuccess=e=>{r.g=e.target.result}},left());"
+    ],
+    [
+      " if(!r){\n rec7.status=volatile?'session':'unknown';\n if(now!==generation){reload193(true);return false}",
+      " if(!r){\n if(now!==generation){reload193(true);return false}"
+    ],
+    [
+      "\n if(newer7(r))return true\n if(e&&!strays194(now)){want194='erased';return true}",
+      "\n if(e&&!strays194(now)){want194='erased';return true}"
+    ],
+    [
+      "if(bc193)bc193.onmessage=()=>refresh193();\n// ---- V20.7 new local records: their own keys beside the goals, never inside them ----\nconst newer7m='Uma versão mais nova do Practice salvou seus dados, e esta versão não consegue alterá-los com segurança. Seus dados continuam como estão. Você pode navegar; as alterações estão pausadas.|A newer version of Practice saved your data, and this version cannot change it safely. Your data are kept as they are. You can look around; changes are paused.|Una versión más reciente de Practice guardó tus datos, y esta versión no puede cambiarlos con seguridad. Tus datos se mantienen como están. Puedes mirar; los cambios están en pausa.|Eine neuere Version von Practice hat deine Daten gespeichert, und diese Version kann sie nicht sicher ändern. Deine Daten bleiben, wie sie sind. Du kannst dich umsehen; Änderungen sind pausiert.',\n damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nada foi sobrescrito. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';\n// a value counts only in the generation that wrote it, and only while the epoch record names that generation\nfunction read7(r){\n const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];\n for(const k of keys7){\n const v=r.x?.[k];rec7.base[k]=v===undefined?null:v;if(v===undefined)continue;\n if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}\n let d=null;try{d=v.v===1&&typeof v.raw==='string'?JSON.parse(v.raw):null}catch{}\n if(d===null||typeof d!=='object'||k==='rc1'&&!(Array.isArray(d)&&d.every(link7ok))){rec7.damaged.push(k);continue}\n rec7.vals[k]=d\n }\n rec7.status=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null?'unknown':'durable'\n}\n// the database decides; the local hint is rewritten from it. a value this build cannot read counts as newer\nfunction newer7(r){\n const n=r.n,fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7,was=ro7;\n if(n===undefined)drop194(need7k);else set194(need7k,JSON.stringify(Number.isInteger(n?.r)?n.r:build7+1));\n ro7=!fine;read7(r);\n if(ro7){if(r.g){had194=true;if(parse193(r.g.raw))truth193=r.g.raw}}\n if(ro7!==was)drawn193=null;\n return ro7\n}\nfunction note7(){\n for(const [id,on,m] of [['newer7',ro7,newer7m],['damaged7',!ro7&&rec7.damaged.length>0,damaged7m]]){\n const e=$(id);if(!on){e?.remove();continue}if(e)continue;\n const p=Object.assign(document.createElement('p'),{className:'note',id,role:'alert',tabIndex:-1,textContent:t(m)});$('app').prepend(p);\n if(!told7.has(id)){told7.add(id);p.focus({preventScroll:true})}\n }\n}\n// a receipt names the goal, the operation's own id x, the run, its state, and the goal's revision and history it acknowledged\nconst link7ok=c=>!!c&&typeof c==='object'&&typeof c.goal==='string'&&typeof c.x==='string'&&typeof c.run==='string'&&typeof c.state==='string'&&Number.isSafeInteger(c.rev)&&typeof c.h==='string';\nconst prefix7=(g,i)=>hash193(JSON.stringify((g.events||[]).slice(0,i+1)));\n// every difference pauses; only an exact match of a pending receipt may be credited, and nothing here writes a goal\nfunction link7(c,goals){\n const hits=[];for(const g of goals||[])(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});\n if(!hits.length)return 'orphan';if(hits.length>1)return 'conflict';\n const [g,i]=hits[0];if(g.id!==c.goal)return 'conflict';\n if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(prefix7(g,i)!==c.h)return 'paused:history';\n return c.state==='pending'?'creditable':c.state\n}\n// contributions that carry an x with no receipt: ordinary, never credited again\nconst loose7=goals=>{const own=new Set((rec7.vals.rc1||[]).map(c=>c.x));return (goals||[]).flatMap(g=>(g.events||[]).filter(v=>v&&typeof v.x==='string'&&!own.has(v.x)).map(v=>v.x))};\n// one transaction: the goals when given, the changed records and the epoch record, each compared with what this page read\nasync function commit7(raw,changes){\n const keys=Object.keys(changes);if(!keys.length||keys.some(k=>!keys7.includes(k)))throw Error('key');\n if(ro7||keys.some(k=>rec7.damaged.includes(k)))return false;\n // never goals this page could not read back: every build would then refuse the whole state\n if(raw!=null&&!parse193(raw))return false;\n const gb=base193;let undo=null,need;\n if(raw!=null){undo=prove194(raw,gb!=null&&vault.getItem(goals193)===gb,gb==null);if(!undo)throw Error('mark')}\n const want={};for(const k of keys)want[k]=changes[k]==null?null:{v:1,gen:generation,raw:JSON.stringify(changes[k])};\n const was=k=>rec7.base[k]==null?null:JSON.stringify(rec7.base[k]);\n let ok;try{ok=await tx193('readwrite',(s,out)=>{\n out(false);const got={},all=['epoch','need',...(raw!=null?['goals']:[]),...keys7];let n=0;\n const done=()=>{\n if(++n<all.length)return;const e=got.epoch;need=got.need;\n if(e&&e.cur!==generation||epoch()!==generation)return;\n if(need!==undefined&&!(need&&typeof need==='object'&&Number.isInteger(need.r)&&need.r>=0&&need.r<=build7))return;\n if(raw!=null&&(got.goals?.raw??null)!==gb)return;\n for(const k of keys)if((got[k]===undefined?null:JSON.stringify(got[k]))!==was(k))return;\n if(!e)s.put({cur:generation,old:[]},'epoch');\n // left over from an erase: another generation, or written while the epoch record was missing\n for(const k of keys7)if(!keys.includes(k)&&got[k]!==undefined&&(!e||!got[k]||got[k].gen!==generation))s.delete(k);\n if(raw!=null)s.put({raw,seen:older193(got.goals)},'goals');\n for(const k of keys){if(want[k])s.put(want[k],k);else s.delete(k)}\n out(true)\n };\n for(const k of all)s.get(k).onsuccess=q=>{got[k]=q.target.result;done()}\n })}catch(err){if(undo&&!err?.unknown)undo();throw err}\n if(need===undefined)drop194(need7k);else set194(need7k,JSON.stringify(Number.isInteger(need?.r)?need.r:build7+1));\n if(!ok){undo?.();return false}\n if(raw!=null){truth193=base193=raw;had194=true;settle194(raw);copy193(raw)}\n for(const k of keys){rec7.base[k]=want[k];if(want[k])rec7.vals[k]=changes[k];else delete rec7.vals[k]}\n rec7.residue=[];rec7.epoch=true;rec7.status='durable';set194(rec7k,'1');\n bc193?.postMessage({k:[...(raw!=null?['goals']:[]),...keys]});return true\n}\n// a goals write of this page re-acknowledges only the links that reconcile before it; a paused link stays paused\n// a receipt that reconciled before this write follows its goal into the new state; any other stays as it is\nfunction reack7(list,raw){\n let before=[];try{before=JSON.parse(base193||'[]')}catch{}const after=JSON.parse(raw);\n return list.map(c=>{\n if(/^(paused|orphan|conflict)/.test(link7(c,before)))return c;\n const hits=[];for(const g of after)(g.events||[]).forEach((v,i)=>{if(v&&v.x===c.x)hits.push([g,i])});\n if(hits.length!==1||hits[0][0].id!==c.goal)return c;\n return {...c,rev:hits[0][0].rev,h:prefix7(hits[0][0],hits[0][1])}\n })\n}\nfunction ack7(raw){return commit7(raw,{rc1:reack7(rec7.vals.rc1||[],raw)})}\n// for the screens of the next increment: one save under the cross-tab lock, never longer than ten seconds\nasync function save7(changes,raw=null){\n if(volatile||!navigator.locks)return 'session';\n const ctl=new AbortController,give=setTimeout(()=>ctl.abort(),10000);\n try{return await navigator.locks.request(lock193,{signal:ctl.signal},async()=>{clearTimeout(give);if(!await sync193())return 'gone';if(want194)return 'gate';if(ro7)return 'readonly';if(off193)return 'unknown';\n // a goals change re-acknowledges the links that reconciled, as every other goals write of this build does\n if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}\n return await commit7(raw,changes)?'saved':'changed'})}\n catch(e){return ctl.signal.aborted?'busy':e?.unknown?'unknown':'failed'}finally{clearTimeout(give)}\n}\nconst records7={status:()=>rec7.status,read:k=>keys7.includes(k)&&Object.hasOwn(rec7.vals,k)?JSON.parse(JSON.stringify(rec7.vals[k])):null,damaged:()=>[...rec7.damaged],residue:()=>[...rec7.residue],readonly:()=>ro7,link:link7,loose:loose7,save:save7};\n// ---- browser history: a typed list of fields; amounts and search text stay in this page's memory only ----\nvar mem7=new Map;let n7=0;\nconst key7=()=>'k7-'+(++n7)+'-'+Math.random().toString(36).slice(2,10),int7=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z,bool7=v=>typeof v==='boolean',\n id7=v=>typeof v==='string'&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v)&&allGoals().some(g=>g.id===v),\n prefs7=v=>{if(v==='null')return true;if(typeof v!=='string')return false;try{const p=JSON.parse(v);return !!p&&!!findM(p.k)&&langs.includes(p.l)&&codes.includes(p.c)}catch{return false}},\n route7=v=>typeof v==='string'&&Object.hasOwn(routes,v),cat7=v=>H.categoryOrder.includes(v),\n types7={s:route7,uid:id7,archive:id7,i:v=>int7(v,0,H.history.length-1),pick:v=>Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(x=>int7(x,0,H.history.length-1)),k:cat7,filter:v=>v===''||cat7(v),period:v=>windows.includes(v),sort:v=>v===''||windows.some(w=>v===w+'d'||v===w+'a'),origin:route7,step:v=>int7(v,0,50),y:v=>int7(v,0,1e7),list:bool7,global:bool7,explore:bool7,external:bool7,change:bool7,fromPlan:bool7,reset:bool7,open22:v=>Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length<=200),generation:v=>v===generation,cur:v=>v===C,market:v=>!!findM(v),settingsAtEntry:prefs7,base:prefs7,k7:v=>typeof v==='string'&&/^k7-\\d+-[0-9a-z]+$/.test(v)},\n needs7={goal:'uid',results:'uid',guide:'uid',history18:'uid',form:'uid',asset:'i',group:'k'};\nfunction clean7(st){const o={};if(!st||typeof st!=='object'||Array.isArray(st))return o;for(const k in types7)if(Object.hasOwn(st,k)&&types7[k](st[k]))o[k]=st[k];return o}\n// a route without the field it needs opens Home: an older build would otherwise draw it and stop\nfunction settle7(r){if(r.s&&!(needs7[r.s]&&r[needs7[r.s]]==null))return r;const o={s:'home'};for(const k of ['cur','market','generation','k7'])if(r[k]!=null)o[k]=r[k];return o}\n// a monthly screen goes to history as its goal, without the amount, the revision or the token\nconst wire7=r=>settle7(clean7({...r,s:r.s==='monthly'?'goal':r.s}));\nfunction mem7put(r){if(!r.k7)return;if(r.s==='monthly'||r.m!=null||r.q)mem7.set(r.k7,{monthly:r.s==='monthly',m:r.m,rev:r.rev,token:r.token,adjust:r.adjust,q:r.q});else mem7.delete(r.k7)}\nconst push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')};\n// an entry read back: typed fields only, the memory copy of this session unless masked, and the entry itself cleaned\nfunction unwire7(st){\n const o=clean7(st),m=o.k7&&!masked18?mem7.get(o.k7):null;let r={...o};\n if(m){if(m.monthly&&r.s==='goal'&&r.uid)r={...r,s:'monthly',m:m.m,rev:m.rev,token:m.token,adjust:m.adjust};if(m.q!=null&&['catalog','group'].includes(r.s))r.q=m.q}\n r=settle7(r);if(st&&typeof st==='object'){const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(st))history.replaceState(w,'')}\n return r\n}\n",
+      "if(bc193)bc193.onmessage=()=>refresh193();\n"
+    ],
+    [
+      "function limitedNote194(){note7();const e=$('limited194');",
+      "function limitedNote194(){const e=$('limited194');"
+    ],
+    [
+      "\n readonly:newer7m,\n saved:'Salvo.|Saved.|Guardado.|Gespeichert.',",
+      "\n saved:'Salvo.|Saved.|Guardado.|Gespeichert.',"
+    ],
+    [
+      "if(want194){job.why='gate';return}\n if(ro7&&kind!=='erase'){job.why='readonly';return}",
+      "if(want194){job.why='gate';return}"
+    ],
+    [
+      "=true;calm();fn();\n const w=job.write;\n if(job.reset){\n mem7.clear();\n if(volatile)return reload193();",
+      "=true;calm();fn();\n const w=job.write;\n if(job.reset){\n if(volatile)return reload193();"
+    ],
+    ["function reload193(erased){mem7?.clear();", "function reload193(erased){"],
+    [
+      "function persist151(k,v,retry,then){\n if(ro7){warn161(t(newer7m));return false}\n",
+      "function persist151(k,v,retry,then){\n"
+    ],
+    [
+      " if(k.endsWith('goals')&&!(x=>shape193(x)&&goodGoals192(x))(JSON.parse(JSON.stringify(v)))){",
+      " if(k.endsWith('goals')&&!goodGoals192(JSON.parse(JSON.stringify(v)))){"
+    ],
+    [
+      "saved=await (rec7.vals.rc1?.length?ack7(w.raw):commit193(w.raw));if(!saved)job.why='changed'",
+      "saved=await commit193(w.raw);if(!saved)job.why='changed'"
+    ],
+    [
+      " if(invalidLocal&&ro7){$('app').innerHTML='';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais.",
+      " if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais."
+    ],
+    [
+      "function render(top=true,first=false){\n if(masked18)mem7.clear()\n",
+      "function render(top=true,first=false){\n"
+    ],
+    [
+      "function restore(r,pop=false){return restore0(unwire7(r),pop)}\nfunction restore0(r,pop=false){",
+      "function restore(r,pop=false){"
+    ],
+    [
+      "function resetRoute(){R={s:'home',generation,market:M?.key,cur:C};replace7(R);render()}",
+      "function resetRoute(){R={s:'home',generation,market:M?.key,cur:C};history.replaceState(R,'');render()}"
+    ],
+    [
+      "function replace(o){Object.assign(R,o);replace7(R)}",
+      "function replace(o){Object.assign(R,o);history.replaceState(R,'')}"
+    ],
+    ["push7({...R,reset:true})", "history.pushState({...R,reset:true},'')"],
+    [
+      "if(R===R0194)R=restore(state0194);replace7(R);render(true,true)}",
+      "if(R===R0194)R=restore(state0194);history.replaceState(R,'');render(true,true)}"
+    ],
+    [
+      "else{form={};R=restore(R);replace7(R);render();",
+      "else{form={};R=restore(R);history.replaceState(R,'');render();"
+    ],
+    [
+      "replace7({...R,y:scrollY,open22:open22()})",
+      "history.replaceState({...R,y:scrollY,open22:open22()},'')"
+    ],
+    ["...o};push7(R);render()", "...o};history.pushState(R,'');render()"],
+    [
+      "cur:C,market:M.key,generation,change:true};replace7(R);render()}",
+      "cur:C,market:M.key,generation,change:true};history.replaceState(R,'');render()}"
+    ],
+    [
+      "if(g.closed){R={s:'archive',archive:id,generation,market:M.key,cur:C};replace7(R);render()}",
+      "if(g.closed){R={s:'archive',archive:id,generation,market:M.key,cur:C};history.replaceState(R,'');render()}"
+    ],
+    ["if(was){delete R.open22;replace7(R)}", "if(was){delete R.open22;history.replaceState(R,'')}"],
+    [
+      "{R.s='goal';R.change=false;replace7(R)}",
+      "{R.s='goal';R.change=false;history.replaceState(R,'')}"
+    ],
+    [
+      "if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)",
+      "if(R.s==='prefs')history.replaceState(R,'');render();scrollTo(0,R.y||0)"
+    ],
+    [
+      "R=restore(state0194);const R0194=R;replace7(R);render(true,true);start194()",
+      "R=restore(state0194);const R0194=R;history.replaceState(R,'');render(true,true);start194()"
+    ]
+  ]
+}
