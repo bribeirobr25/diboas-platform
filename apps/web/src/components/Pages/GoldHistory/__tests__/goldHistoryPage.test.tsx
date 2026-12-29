@@ -84,14 +84,19 @@ describe('GoldHistoryPage', () => {
     ['pt-BR', '24 de dezembro de 2026'],
     ['es', '24 de diciembre de 2026'],
     ['de', '24. Dezember 2026'],
-  ])('should say below the timeline and in a story when it was last checked, in %s', (l, day) => {
-    open('#story-mali-gold-trade');
-    renderPage(l);
-    expect(goldTimeline.reviewedAt).toBe('2026-12-24');
-    const note = messages(l)['story-timeline.ui.reviewed'].replace('{date}', day);
-    expect(screen.getByRole('dialog').textContent).toContain(note);
-    expect(screen.getAllByText(note, { exact: false }).length).toBeGreaterThanOrEqual(2);
-  });
+  ])(
+    'should say in a story when it was last checked, with the educational note, in %s',
+    (l, day) => {
+      open('#story-mali-gold-trade');
+      renderPage(l);
+      expect(goldTimeline.reviewedAt).toBe('2026-12-24');
+      const note = messages(l)['story-timeline.ui.reviewed'].replace('{date}', day);
+      const dialog = screen.getByRole('dialog').textContent ?? '';
+      // In the story, with the educational note, as on Bitcoin History; no strip below the timeline (docs #456).
+      expect(dialog).toContain(note);
+      expect(dialog).toContain(messages(l)['story-timeline.ui.disclaimer']);
+    }
+  );
 
   it('should name its steps, the next story and every number on the ruler', () => {
     renderPage();
@@ -345,15 +350,11 @@ describe('GoldHistoryPage', () => {
     ['es', 'Volver a la sección de aprendizaje', 'Cuando los países cambian su dinero'],
     ['de', 'Zurück zur Lernübersicht', 'Wenn Länder ihr Geld verändern'],
   ])(
-    'should lead back to Learn, and from two stories to the article, in %s',
+    'should lead from two stories to the article, and keep no way back of its own, in %s',
     async (l, back, name) => {
       renderPage(l);
-      const link = screen.getByRole('link', { name: back });
-      expect(link.getAttribute('href')).toBe('/learn');
-      expect(
-        link.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) &
-          Node.DOCUMENT_POSITION_FOLLOWING
-      ).toBeTruthy();
+      // Like Bitcoin History: the way to Learn is the site's menu (docs #456 LUX-05).
+      expect(screen.queryByRole('link', { name: back })).toBeNull();
       cleanup();
       const leading: string[] = [];
       for (const e of goldEvents) {
@@ -573,12 +574,11 @@ describe('GoldHistoryPage', () => {
     });
   });
 
-  it('should keep to the order: way back, heading, introduction, periods, story, picture, caption, steps', () => {
+  it('should keep to the order of Bitcoin History: heading, periods, story, picture, caption, steps (docs #456 LUX-05)', () => {
     renderPage();
+    expect(screen.queryByRole('link', { name: 'Back to Learn' })).toBeNull();
     const parts = [
-      screen.getByRole('link', { name: 'Back to Learn' }),
       screen.getByRole('heading', { level: 1 }),
-      screen.getByText(en['gold-history.page.intro']),
       screen.getByRole('navigation', { name: en['story-timeline.ui.periods'] }),
       screen.getByRole('heading', { level: 2 }),
       read(),

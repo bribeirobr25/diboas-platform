@@ -7,9 +7,7 @@
  * so those names are plain classes here, not styles; goldHistoryPage.test.tsx fails if either side drops one.
  */
 import { useEffect, useRef, useState } from 'react';
-import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, ArrowRight, BookOpen, LucideIcon } from '@/components/UI/LucideIcon';
-import { ROUTES } from '@/config/routes';
 import type { MoveSource } from '@/lib/btc-history/navigation';
 import { createSearch, numberMarks } from '@/lib/btc-history/search';
 import { firstOfPeriod } from '@/lib/timelines/define';
@@ -97,16 +95,9 @@ export function StoryTimeline({ timeline }: { timeline: TimelineDefinition }) {
   const counter = t('story-timeline.ui.counter', { current: index + 1, total: stories.length });
   return (
     <div className={`${styles.root} ${styles[namespace]}`}>
-      <header className={styles.intro}>
-        <LocaleLink href={ROUTES.LEARN} className={styles.back} prefetch={false}>
-          <LucideIcon icon={ArrowLeft} size="xs" />
-          {t('learn.redesign.reading.backToLearn')}
-        </LocaleLink>
-        <h1 id="timeline-title">{t(`${namespace}.page.title`)}</h1>
-        <p>{t(`${namespace}.page.intro`)}</p>
-      </header>
       <section id={HISTORY_ID} className={styles.cinema} aria-labelledby="timeline-title">
         <div className={styles.toolbar}>
+          <h1 id="timeline-title">{t(`${namespace}.page.title`)}</h1>
           <nav ref={bar} className={styles.periodBar} aria-label={t('story-timeline.ui.periods')}>
             {timeline.periods.map((p) => (
               <button
@@ -191,11 +182,6 @@ export function StoryTimeline({ timeline }: { timeline: TimelineDefinition }) {
         </p>
         <TimelineRuler stories={stories} index={index} text={text} onMove={move} />
       </section>
-      <p className={styles.footNote}>
-        {t('story-timeline.ui.disclaimer')}{' '}
-        {t('story-timeline.ui.reviewed', { date: text.formatDate(timeline.reviewedAt) })}
-      </p>
-
       {overlay === 'story' ? (
         <TimelineStoryDialog
           story={story}

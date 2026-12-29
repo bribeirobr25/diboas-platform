@@ -1,8 +1,10 @@
 import { Fragment } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ArrowLeft, LucideIcon } from '@/components/UI/LucideIcon';
+import { PairedNav } from '@/components/UI/PairedNav';
 import { ROUTES } from '@/config/routes';
 import { citedPlaces, needText, storyParagraphs } from '@/lib/stories/citations';
+import { STORIES } from '@/lib/stories/registry';
 import type { Story, StoryBlock, StoryFigureId, StoryPhotoData } from '@/lib/stories/types';
 import { StoryPhoto } from './StoryPhoto';
 import { StorySources } from './StorySources';
@@ -138,6 +140,16 @@ export function StoryArticle({ story, messages, locale, toolPanel }: StoryArticl
     }
   };
 
+  const order = Object.values(STORIES) as readonly Story[];
+  const at = order.findIndex((other) => other.id === story.id);
+  const [before, after] = [order[at - 1], order[at + 1]];
+  const all = { href: ROUTES.LEARN_STORIES, label: ui('allStories') };
+  const beside = (other: Story, label: string) => ({
+    href: other.path,
+    label,
+    title: needText(messages, `${other.messages}.title`),
+  });
+
   const [first, ...rest] = story.blocks;
   const header = (
     <header className={styles.header}>
@@ -175,7 +187,11 @@ export function StoryArticle({ story, messages, locale, toolPanel }: StoryArticl
         ui={ui}
         locale={locale}
       />
-      <BackToLearn label={backToLearn} />
+      <PairedNav
+        label={ui('storyNav')}
+        left={before ? beside(before, ui('previousStory')) : all}
+        right={after ? beside(after, ui('nextStory')) : all}
+      />
     </article>
   );
 }

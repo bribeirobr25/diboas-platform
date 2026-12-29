@@ -1,4 +1,5 @@
 import { ChevronUp, LucideIcon } from '@/components/UI/LucideIcon';
+import { Disclosure } from '@/components/UI/Disclosure';
 import { citationId, sourceAnchor } from '@/lib/stories/citations';
 import type { Story } from '@/lib/stories/types';
 import styles from './StoryArticle.module.css';
@@ -11,13 +12,10 @@ interface StorySourcesProps {
   locale: string;
 }
 
-/** The numbered sources, always visible (docs #393), each starting with a numbered way back to every place that cites it. */
+/** The numbered sources, folded at first and opened by a number in the text (docs #456, LUX-09), each starting with a numbered way back to every place that cites it. */
 export function StorySources({ story, places, t, ui, locale }: StorySourcesProps) {
   return (
-    <section aria-labelledby="story-sources-title" className={styles.section}>
-      <h2 id="story-sources-title" className={styles.smallHeading}>
-        {ui('sources')}
-      </h2>
+    <Disclosure id="story-sources-title" title={ui('sources')}>
       <p className={`${styles.note} ${styles.sourcesNote}`}>{ui('sourcesNote')}</p>
       <ol className={styles.sources}>
         {story.sources.map((source, i) => (
@@ -50,6 +48,6 @@ export function StorySources({ story, places, t, ui, locale }: StorySourcesProps
           </li>
         ))}
       </ol>
-    </section>
+    </Disclosure>
   );
 }

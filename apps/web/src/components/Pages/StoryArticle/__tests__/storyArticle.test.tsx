@@ -71,11 +71,27 @@ const BACK_TO_LEARN: Record<string, string> = {
 };
 
 describe('Learn story article', () => {
-  it.each(CASES)('should lead back to Learn at the top and at the end: %s in %s', (id, l) => {
-    show(id, l);
-    const links = screen.getAllByRole('link', { name: BACK_TO_LEARN[l] });
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/learn', '/learn']);
-  });
+  it.each(CASES)(
+    'should lead back to Learn at the top, and end with one row to the stories before and after: %s in %s',
+    (id, l) => {
+      const page = show(id, l);
+      const links = screen.getAllByRole('link', { name: BACK_TO_LEARN[l] });
+      expect(links.map((a) => a.getAttribute('href'))).toEqual(['/learn']);
+      const rows = page.querySelectorAll('article > nav');
+      expect(rows).toHaveLength(1);
+      // The folded sources come right before it; nothing follows it (docs #456 LUX-09).
+      expect(rows[0].previousElementSibling?.matches('details')).toBe(true);
+      expect(rows[0].nextElementSibling).toBeNull();
+      // Left the story before, right the story after, in the order of the stories; at either end, all stories.
+      const order = Object.keys(STORIES) as StoryId[];
+      const at = order.indexOf(id);
+      const near = (other: StoryId | undefined) => (other ? STORIES[other].path : '/learn/stories');
+      expect([...rows[0].querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
+        near(order[at - 1]),
+        near(order[at + 1]),
+      ]);
+    }
+  );
 
   it.each(CASES)('should show every text once and no raw mark: %s in %s', (id, l) => {
     const page = show(id, l);
@@ -201,7 +217,9 @@ describe('Learn story article', () => {
       ['2001–02', 'Argentina', 'Fixed exchange rule ends; access restrictions and conversion'],
       ['2024', 'Zimbabwe', 'New currency; sharp fall in value within months'],
     ]);
-    expect(page.querySelector('details')?.hasAttribute('open')).toBe(false);
+    expect(
+      page.querySelector('details:not(:has(#story-sources-title))')?.hasAttribute('open')
+    ).toBe(false);
   });
 
   it('should open the page each name stands for', () => {
@@ -214,7 +232,7 @@ describe('Learn story article', () => {
     // The calculator opens below the text: no second way to it inside the sentence.
     expect(screen.queryByRole('link', { name: 'inflation impact calculator' })).toBeNull();
     expect(href('Practice mode')).toBe('https://app.diboas.com');
-    expect(screen.getAllByRole('link', { name: 'Back to Learn' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Back to Learn' })).toHaveLength(1);
   });
 
   it('should tell the Franklin story in the approved order, with the print after the first section', () => {
@@ -244,7 +262,7 @@ describe('Learn story article', () => {
     expect(print.getAttribute('src')).toContain('franklin-print');
     expect(print.getAttribute('loading')).toBe('eager');
     expect([print.getAttribute('width'), print.getAttribute('height')]).toEqual(['775', '1024']);
-    expect(page.querySelector('details')).toBeNull();
+    expect(page.querySelector('details:not(:has(#story-sources-title))')).toBeNull();
   });
 
   it.each([
@@ -339,7 +357,9 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    const folded = page.querySelectorAll('details');
+    const folded = page.querySelectorAll<HTMLDetailsElement>(
+      'details:not(:has(#story-sources-title))'
+    );
     expect(folded).toHaveLength(1);
     expect(folded[0].open).toBe(false);
     expect(folded[0].querySelectorAll('p')).toHaveLength(2);
@@ -518,7 +538,7 @@ describe('Learn story article', () => {
       'source-dollar-role',
     ]);
     expect(text).not.toMatch(/→|⇒/);
-    expect(page.querySelector('img, details')).toBeNull();
+    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
   });
 
   it.each([
@@ -630,7 +650,7 @@ describe('Learn story article', () => {
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     // Nothing is folded away, and no picture promises a coin.
-    expect(page.querySelector('img, details')).toBeNull();
+    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
   });
 
   it.each([
@@ -765,7 +785,7 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(page.querySelector('img, details')).toBeNull();
+    expect(page.querySelector('img, details:not(:has(#story-sources-title))')).toBeNull();
   });
 
   it.each([
@@ -922,7 +942,7 @@ describe('Learn story article', () => {
     ].map((s) => text.indexOf(s));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(page.querySelector('img, details, button')).toBeNull();
+    expect(page.querySelector('img, details:not(:has(#story-sources-title)), button')).toBeNull();
   });
 
   it.each([

@@ -75,13 +75,18 @@ test.describe('Gold history journeys', () => {
     }
   });
 
-  test('should lead back to Learn', async ({ page }) => {
+  test('should start like Bitcoin History: title, periods and archive in one bar, the stage right below (docs #456 LUX-05)', async ({
+    page,
+  }) => {
     await page.goto(`/en${PATH}`);
     await settled(page);
-    const link = page.getByRole('main').getByRole('link', { name: 'Back to Learn' });
-    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
-    await link.click();
-    await expect(page).toHaveURL(/\/en\/learn$/);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Back to Learn' })).toHaveCount(
+      0
+    );
+    const bar = page.locator('#history > div').first();
+    await expect(bar.locator('h1')).toHaveCount(1);
+    await expect(bar.locator('nav button')).toHaveCount(6);
+    await expect(bar.getByRole('button', { name: 'Explore all stories' })).toBeVisible();
   });
 
   test('should keep focus and scrolling inside an open story', async ({ page }) => {

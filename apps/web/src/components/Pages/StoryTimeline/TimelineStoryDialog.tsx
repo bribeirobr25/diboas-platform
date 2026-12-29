@@ -211,6 +211,7 @@ export function TimelineStoryDialog({
           <p className={styles.sideNote}>
             {story.topicName} · {story.periodName}
             <br />
+            {t('story-timeline.ui.disclaimer')}{' '}
             {t('story-timeline.ui.reviewed', { date: text.formatDate(timeline.reviewedAt) })}
           </p>
           <button type="button" className={styles.quietButton} onClick={copyLink}>

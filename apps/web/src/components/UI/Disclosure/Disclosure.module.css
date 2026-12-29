@@ -63,6 +63,12 @@
 }
 
 @media print {
+  /* The heading never stays alone at the foot of a sheet. */
+  .summary,
+  .summary h2 {
+    break-after: avoid;
+  }
+
   .box::details-content {
     display: block;
     height: auto;

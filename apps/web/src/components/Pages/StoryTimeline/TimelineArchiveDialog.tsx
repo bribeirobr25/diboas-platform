@@ -161,6 +161,7 @@ export function TimelineArchiveDialog({
               </li>
             ))}
           </ul>
+          <p className={styles.sideNote}>{t('story-timeline.ui.disclaimer')}</p>
         </>
       )}
     </TimelineDialog>
