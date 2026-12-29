@@ -80,8 +80,8 @@ import {
   nextMonthYM,
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
-import { readStoreInputs } from './lib/store-inputs.mjs';
-import { asCollectedOnSaturday, movedAWeek } from './lib/saturday-store.mjs';
+import { readStoreInputs, storeSeriesFor } from './lib/store-inputs.mjs';
+import { asCollectedOnSaturday, heldInStore, movedAWeek } from './lib/saturday-store.mjs';
 import { FETCHED_SOURCES, SCORE_SOURCES } from './lib/source-registry.mjs';
 import { assertMarketSourcesQuality, resolveEtfSignals } from './lib/market-sources.mjs';
 import {
@@ -910,9 +910,17 @@ function storeBackedWeek(storeArg) {
     // FRED posted Friday's on Monday at 21:16 UTC, plan 5.1122 §1)
     const monday = shiftDay(today.toISOString().slice(0, 10), -1);
     const friday = shiftDay(today.toISOString().slice(0, 10), -4);
-    const writeStore = (name, endOf, { topUps = {}, holidays = {} } = {}) => {
+    const writeStore = (name, endOf, { topUps = {}, holidays = {}, held = {} } = {}) => {
       const daily = path.join(tmp, name, 'daily');
       fs.mkdirSync(daily, { recursive: true });
+      if (Object.keys(held).length) {
+        // the store's check report, as the collection writes it: newer rows held for their check
+        fs.mkdirSync(path.join(tmp, name, 'checks'), { recursive: true });
+        fs.writeFileSync(
+          path.join(tmp, name, 'checks', '20260101T000000Z.json'),
+          JSON.stringify({ series: Object.entries(held).map(([id, n]) => ({ id, held: n })) })
+        );
+      }
       for (const id of series) {
         const end = endOf(id);
         const rows = [];
@@ -987,13 +995,41 @@ function storeBackedWeek(storeArg) {
           series.map((id) => [id, fs.readFileSync(path.join(dailyDir, `${id}.csv`), 'utf8')])
         )
       );
-      check(`${label}: as stored`, root, new Date(`${shiftDay(newest, 1)}T00:00:00Z`));
+      // As stored first. A series whose newer rows the store holds for their check (5.1198) can read
+      // as stale here; then the Saturday view still runs, and G fails naming those series as held.
+      // Any other failure, or a stale series that is not held, stops G as before.
+      const asStoredAt = new Date(`${shiftDay(newest, 1)}T00:00:00Z`);
+      let heldFailure = null;
+      try {
+        check(`${label}: as stored`, root, asStoredAt);
+      } catch (e) {
+        if (!String(e.message).includes('[quality-gate:freshness]')) throw e;
+        const held = heldInStore(root);
+        const { sources } = readStoreInputs(root, {
+          today: asStoredAt,
+          from: '2023-01-01',
+          storeCommit: '0'.repeat(40),
+        });
+        const stale = FETCHED_SOURCES.filter(
+          (s) => (asStoredAt - sources[s.key].series.at(-1)[0]) / DAY_MS > s.recencyMaxDays
+        ).map(storeSeriesFor);
+        const notHeld = stale.filter((id) => !held[id]);
+        if (!stale.length || notHeld.length)
+          fail(
+            `${e.message} — stale and not held: ${notHeld.join(', ') || 'none'}${stale.length > notHeld.length ? `; held for their check: ${stale.filter((id) => held[id]).join(', ')}` : ''}`
+          );
+        heldFailure = `${label}: as stored, ${stale.map((id) => `${id} reads as stale because the store holds ${held[id].held} newer row(s) until their check publishes them (checks/${held[id].report})`).join('; ')}`;
+      }
       const moved = path.join(tmp, name, 'daily');
       fs.mkdirSync(moved, { recursive: true });
       for (const [id, csv] of Object.entries(movedAWeek(csvById)))
         fs.writeFileSync(path.join(moved, `${id}.csv`), csv);
       // 16:00 UTC: the collection starts 09:23 and has run hours late
       check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));
+      if (heldFailure)
+        fail(
+          `${heldFailure}. The Saturday view passes; the store-read score would wait for those checks.`
+        );
     };
     const onTime = (id) => (id === 'btc' || id === 'gold_spot' ? monday : friday);
     const row = (day, close = '138.0000') => ({ day, close });
@@ -1037,6 +1073,22 @@ function storeBackedWeek(storeArg) {
       /nasdaq_composite\.csv row \d+ .* no plain decimal close/,
       onTime,
       { topUps: { nasdaq_composite: row(monday, '') } }
+    );
+    // 5.1198: gold's newer rows held for their check (as in the holiday week of 2026-12-25)
+    const wednesday = shiftDay(friday, -2);
+    mustStop(
+      'held',
+      'gold held for its check: named as held, the Saturday view shown',
+      /gold_spot reads as stale because the store holds 2 newer row\(s\).*The Saturday view passes/,
+      (id) => (id === 'gold_spot' ? wednesday : onTime(id)),
+      { topUps, held: { gold_spot: 2 } }
+    );
+    mustStop(
+      'held-and-stale',
+      'gold held, and the yield really stale: the yield named as not held',
+      /stale and not held: us10y; held for their check: gold_spot/,
+      (id) => (id === 'gold_spot' ? wednesday : id === 'us10y' ? threeWeeksAgo : onTime(id)),
+      { topUps, held: { gold_spot: 2 } }
     );
     const real = storeArg ?? process.env.SIM_STORE;
     if (real) {

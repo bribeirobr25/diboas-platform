@@ -1,5 +1,9 @@
 # Matriz de cenários
 
+> 2026-12-29 (MP-12 PR 2): a coleta de ações em circulação foi retirada. K06 e A06/K06 (`--etf-snapshot`,
+> `etfSnapshotOnly.test.ts`, SNAP-ONLY-1) são registro histórico; hoje a opção é recusada
+> (`partialWriteEntryPoint.test.ts`: "unknown option: --etf-snapshot").
+>
 > 2026-12-22 (MP-12): o ETF-01 passou a ler o resumo semanal do store. B01 a B04, N02, N03, M02 e M03 foram
 > refeitos para essa rota (as versões atuais estão em `experimentalAudit.test.ts` e em
 > `scripts/market-audit-experiments.mjs`); as linhas abaixo são o registro da rodada original.

@@ -3,10 +3,14 @@
  * read between a Tuesday top-up and the next Saturday, the store's newest day says nothing about
  * which week is complete. Synthetic rows only.
  */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   asCollectedOnSaturday,
   completedWeek,
+  heldInStore,
   movedAWeek,
 } from '../../../../scripts/market-refresh/lib/saturday-store.mjs';
 
@@ -104,5 +108,53 @@ describe('movedAWeek', () => {
     expect(days(moved.us10y)).toEqual(['2026-12-18', '2026-12-25']);
     expect(days(moved.us_m2)).toEqual(['2026-10-08', '2026-11-08']);
     expect(moved.us_m2).toBe(csv('2026-10-08', '2026-11-08'));
+  });
+});
+
+describe('heldInStore: rows the store holds until their check publishes them (5.1198)', () => {
+  const withChecks = (reports: Record<string, unknown>) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'held-'));
+    fs.mkdirSync(path.join(root, 'checks'));
+    for (const [name, body] of Object.entries(reports))
+      fs.writeFileSync(
+        path.join(root, 'checks', name),
+        typeof body === 'string' ? body : JSON.stringify(body)
+      );
+    return root;
+  };
+
+  it("should hold nothing when the store has no checks folder (the simulator's own stores)", () => {
+    expect(heldInStore(fs.mkdtempSync(path.join(os.tmpdir(), 'held-')))).toEqual({});
+  });
+
+  it('should read each series from the newest report that names it, top-up reports included', () => {
+    const root = withChecks({
+      '20261226T154724Z.json': {
+        series: [
+          { id: 'gold_spot', held: 1 },
+          { id: 'us10y', held: 0 },
+        ],
+      },
+      '20261229T092356Z.json': { series: [{ id: 'gold_spot', held: 2 }] },
+      'accepted-exceptions.json': { series: [{ id: 'us10y', held: 9 }] },
+    });
+    expect(heldInStore(root)).toEqual({ gold_spot: { held: 2, report: '20261229T092356Z.json' } });
+  });
+
+  it('should let a newer report that names a series with nothing held clear it', () => {
+    const root = withChecks({
+      '20261226T154724Z.json': { series: [{ id: 'gold_spot', held: 1 }] },
+      '20261230T090000Z.json': { series: [{ id: 'gold_spot', held: 0 }] },
+    });
+    expect(heldInStore(root)).toEqual({});
+  });
+
+  it('should skip a damaged report and a malformed entry instead of failing', () => {
+    const root = withChecks({
+      '20261226T154724Z.json': { series: [{ id: 'gold_spot', held: 1 }] },
+      '20261229T092356Z.json': '{not json',
+      '20261230T090000Z.json': { series: [{ held: 3 }, { id: 'btc', held: 'many' }] },
+    });
+    expect(heldInStore(root)).toEqual({ gold_spot: { held: 1, report: '20261226T154724Z.json' } });
   });
 });

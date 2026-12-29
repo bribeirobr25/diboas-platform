@@ -9,6 +9,8 @@
  * stopped weeks ago and got a single top-up row therefore still reads as stale. The dropped rows
  * are the caller's to check first: nothing here reads their values.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { addDays, dayMs, sessionsInWeek } from '../etf-daily/calendar.mjs';
 
 /**
@@ -58,4 +60,40 @@ export function asCollectedOnSaturday(csvById) {
 export function movedAWeek(csvById) {
   const move = (csv) => csv.replace(/^\d{4}-\d{2}-\d{2}(?=,)/gm, (day) => addDays(day, 7));
   return Object.fromEntries(Object.entries(csvById).map(([id, csv]) => [id, move(csv)]));
+}
+
+/**
+ * The series whose newer rows the store holds until their independent check publishes them
+ * (register 5.1198): for each series, the newest check report in `<root>/checks` that names it.
+ * Top-up reports name only some series, and older reports may not name it at all; a store without
+ * a `checks/` folder (the simulator's own) holds nothing. Read-only: it never changes a result.
+ *
+ * @param {string} root the store's `market/` folder
+ * @returns {Record<string, { held: number, report: string }>} only series with held rows
+ */
+export function heldInStore(root) {
+  const dir = path.join(root, 'checks');
+  if (!fs.existsSync(dir)) return {};
+  const reports = fs
+    .readdirSync(dir)
+    .filter((f) => /^\d{8}T\d{6}Z\.json$/.test(f))
+    .sort()
+    .reverse();
+  const seen = new Set();
+  const held = {};
+  for (const f of reports) {
+    let report;
+    try {
+      report = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    } catch {
+      continue;
+    }
+    for (const entry of Array.isArray(report?.series) ? report.series : []) {
+      if (typeof entry?.id !== 'string' || seen.has(entry.id)) continue;
+      seen.add(entry.id);
+      if (Number.isInteger(entry.held) && entry.held > 0)
+        held[entry.id] = { held: entry.held, report: f };
+    }
+  }
+  return held;
 }
