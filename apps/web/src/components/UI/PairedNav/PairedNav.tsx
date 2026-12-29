@@ -22,12 +22,16 @@ export function PairedNav({
   right: PairedNavLink;
 }) {
   const link = ({ href, label: text, title, onClick }: PairedNavLink, side: 'left' | 'right') => (
-    <LocaleLink href={href} className={styles[side]} onClick={onClick} prefetch={false}>
+    <LocaleLink
+      href={href}
+      className={styles[side]}
+      onClick={onClick}
+      prefetch={false}
+      // The visible label first, then where it leads (WCAG 2.5.3). A hidden span would be read with a stray space.
+      aria-label={title ? `${text}: ${title}` : undefined}
+    >
       {side === 'left' ? <LucideIcon icon={ArrowLeft} size="xs" /> : null}
-      <span>
-        {text}
-        {title ? <span className="sr-only">: {title}</span> : null}
-      </span>
+      <span className={styles.label}>{text}</span>
       {side === 'right' ? <LucideIcon icon={ArrowRight} size="xs" /> : null}
     </LocaleLink>
   );

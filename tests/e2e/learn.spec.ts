@@ -245,6 +245,70 @@ test.describe('Talk layout', () => {
     }
   });
 
+  test('stacks the end row, every label inside its own link, when the letters are twice as large', async ({
+    page,
+  }) => {
+    for (const [width, path] of [
+      [320, '/de/learn/money-objective'],
+      [375, '/pt-BR/learn/compound-interest'],
+      [375, '/es/learn/putting-it-together'],
+      [375, '/en/learn/seventy-percent'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await settled(page);
+      const nav = page.locator('main details').last().locator('xpath=following::nav[1]');
+      // Every letter of the row twice as large, as with the browser's text size at 200%: all sizes read first, or each
+      // child would double its parent's doubled size again.
+      await nav.evaluate((row) => {
+        const all = [row, ...row.querySelectorAll<HTMLElement>('*')] as HTMLElement[];
+        const sizes = all.map((el) => parseFloat(getComputedStyle(el).fontSize));
+        all.forEach((el, i) => el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important'));
+      });
+      const spill = await nav.locator('a').evaluateAll((links) =>
+        links.flatMap((a) => {
+          const own = a.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(a.querySelector('span') as Element);
+          return [...range.getClientRects()]
+            .filter((r) => r.left < own.left - 0.5 || r.right > own.right + 0.5)
+            .map(() => a.textContent);
+        })
+      );
+      expect(spill, path).toEqual([]);
+      // No word cut in two: a label never takes more lines than it has words.
+      const cut = await nav.locator('a span').evaluateAll((labels) =>
+        labels
+          .filter((label) => {
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+            return lines > (label.textContent ?? '').trim().split(/\s+/).length;
+          })
+          .map((label) => label.textContent)
+      );
+      expect(cut, path).toEqual([]);
+      const [left, right] = await nav
+        .locator('a')
+        .evaluateAll((links) => links.map((a) => a.getBoundingClientRect().toJSON()));
+      // Side by side without touching, or one above the other.
+      expect(left.right <= right.left || left.bottom <= right.top, path).toBe(true);
+    }
+  });
+
+  test('prints the folded quiz, share and sources, and not the row back and on', async ({
+    page,
+  }) => {
+    await page.goto('/en/learn/compound-interest');
+    await settled(page);
+    await page.emulateMedia({ media: 'print' });
+    const parts = page.locator('main details');
+    await expect(parts).toHaveCount(3);
+    await expect(parts.nth(0).locator('fieldset').first()).toBeVisible();
+    await expect(parts.nth(2).locator('li a').first()).toBeVisible();
+    await expect(parts.last().locator('xpath=following::nav[1]')).toBeHidden();
+  });
+
   for (const [width, rows] of [
     [320, [4, 3]],
     [1440, [7]],

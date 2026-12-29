@@ -25,8 +25,9 @@ vi.mock('@/components/UI/LocaleLink', () => ({
     href,
     children,
     onClick,
-  }: React.PropsWithChildren<{ href: string; onClick?: () => void }>) => (
-    <a href={href} onClick={onClick}>
+    'aria-label': name,
+  }: React.PropsWithChildren<{ href: string; onClick?: () => void; 'aria-label'?: string }>) => (
+    <a href={href} onClick={onClick} aria-label={name}>
       {children}
     </a>
   ),
@@ -230,8 +231,12 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       at > 0 ? `/learn/${SERIES[at - 1]}` : '/learn/conversations',
       at < SERIES.length - 1 ? `/learn/${SERIES[at + 1]}` : '/learn/conversations',
     ]);
-    for (const link of links.filter((a) => a.getAttribute('href') !== '/learn/conversations'))
-      expect(link.querySelector('.sr-only')?.textContent).toMatch(/^: learn\.arc\..+\.title$/);
+    // Each named with its own label and the exact neighbour's title; "All talks" needs no title.
+    const idOf = (slug: string) => talks.find((t) => t.slug === slug)!.id;
+    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual([
+      at > 0 ? `learn.talkNav.previous: learn.arc.${idOf(SERIES[at - 1])}.title` : null,
+      at < SERIES.length - 1 ? `learn.talkNav.next: learn.arc.${idOf(SERIES[at + 1])}.title` : null,
+    ]);
     track.mockClear();
     for (const link of links) fireEvent.click(link);
     expect(track.mock.calls.map(([event]) => event.parameters?.target)).toEqual([
@@ -256,5 +261,29 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     const group = watched.filter((el) => el.contains(nav) && el !== nav && el.tagName === 'DIV');
     expect(group).toHaveLength(1);
     expect(group[0].querySelector('details, fieldset')).toBeNull();
+  });
+
+  it('should count "finished" once, when the row comes into view, however often it is seen', () => {
+    let seen: ((entries: Partial<IntersectionObserverEntry>[]) => void) | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          seen = callback;
+        }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      }
+    );
+    render(<LessonThreeBeat lesson={lesson} />);
+    track.mockClear();
+    seen!([{ isIntersecting: false }]);
+    expect(track).not.toHaveBeenCalled();
+    seen!([{ isIntersecting: true }]);
+    seen!([{ isIntersecting: true }]);
+    expect(track.mock.calls.map(([e]) => [e.name, e.parameters?.lessonId])).toEqual([
+      ['learn_lesson_completed', lesson.id],
+    ]);
   });
 });

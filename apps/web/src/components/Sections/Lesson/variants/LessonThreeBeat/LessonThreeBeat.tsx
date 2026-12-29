@@ -79,10 +79,8 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
     });
   }, [enableAnalytics, lessonId, lesson.readTimeMinutes, locale]);
 
-  // Phase 2 CTA order (F-3 education-first): primary anchors back to the
-  // Beat-3 tool, the next-talk link renders only when the next talk is live
-  // (D-2 drip), and the App link (P19: was the waitlist) takes the tertiary slot
-  // with its play-money note. Wire names stay stable; `target` disambiguates.
+  // The end row (docs #456 LUX-04): the talk before and after, or all talks where there is none. Wire names stay
+  // stable; `target` tells the links apart.
 
   const handleNextTalkCta = () => {
     if (!enableAnalytics) return;
@@ -91,10 +89,6 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
       parameters: { lessonId, locale, target: 'next-talk', timestamp: Date.now() },
     });
   };
-
-  // P19 B2 (founder 2026-12-15): the tertiary link opens the App, which runs on play money,
-  // instead of the home waitlist the founder hid. No signup source is held: it could not cross
-  // to the App's origin.
 
   const handlePrevTalkCta = () => {
     if (!enableAnalytics) return;
@@ -141,8 +135,8 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
     trackTool(true);
   };
 
-  // B-4b: LESSON_COMPLETED fires when the end-of-content CTA group becomes
-  // >=50% visible, once per mount (the KPI definition in lib/learn/constants).
+  // B-4b: LESSON_COMPLETED fires when the end row becomes >=50% visible, once per mount (the KPI definition in
+  // lib/learn/constants).
   const ctaGroupRef = useRef<HTMLDivElement | null>(null);
   const completedRef = useRef(false);
   useEffect(() => {
@@ -295,9 +289,8 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
         </SectionContainer>
       </SectionErrorBoundary>
 
-      {/* Outside #beat3, so "back to the calculator" lands on the part that holds the tool,
-       * which no longer holds the ending too. Quiz and sources come BEFORE the CTA group: the LESSON_COMPLETED
-       * sentinel keeps meaning "reached the end". */}
+      {/* Outside #beat3, which holds the tool. The folded quiz, share and sources come BEFORE the end row: the
+       * LESSON_COMPLETED sentinel keeps meaning "reached the end". */}
       <SectionErrorBoundary sectionId="lesson-closing" sectionType="lesson">
         <SectionContainer
           variant="standard"
