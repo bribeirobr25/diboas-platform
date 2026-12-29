@@ -1603,7 +1603,7 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
   up only when the answer would appear below the edge. Scrolling to the results is done by hand: Safari scrolls to a
   focused element later, and now and then not at all.
 - **The start page opens with a photo (docs #456, 2026-12-29; featured stories removed):** `lib/learn/startPhoto.ts`,
-  decorative (`alt=""`), `priority` with `fetchPriority="high"`, `sizes="100vw"`, the only picture of the page. Its shade
+  decorative (`alt=""`), `preload` with `fetchPriority="high"` (`priority` is deprecated in Next 16), `sizes="100vw"`, the only picture of the page. Its shade
   tokens `--learn-photo-shade-*`: from 1024 px strong to 55% of the width, then fading; below 1024 px one even shade.
   White text must stay readable over a white photo under each, so a longer title or a wider text column is checked by
   `learnLibraryContrast.test.ts` (the shares) and `learnLibrary.spec.ts` (where the text reaches). The three areas are

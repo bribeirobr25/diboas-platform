@@ -45,7 +45,7 @@ export function LearnStart({ title, intro, entries, enableAnalytics = true }: Le
           src={LEARN_START_PHOTO.file}
           alt=""
           fill
-          priority
+          preload
           fetchPriority="high"
           sizes="100vw"
           className={styles.photo}

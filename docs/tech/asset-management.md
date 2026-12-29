@@ -57,7 +57,7 @@ Most assets are still **AVIF**. **New photographs are stored as WebP** (or JPEG)
 
 **Pictures of the Learn stories: `public/assets/stories/`**, WebP. **Exception 3:** a Creative Commons picture stays in its original JPEG, served as it is (`unoptimized`), because the page says we did not change it. Source, credit, rights, real size and checksum are in `apps/web/src/lib/stories/registry.ts`; the test allows no other file in the folder.
 
-**The photo of the Learn start page: `public/assets/learn/start-writing.webp`** (docs #456, 2026-12-29), the site's own `public/assets/navigation/learn-banner.avif` (sha256 `66a6ee85…40a6`, kept) stored again as WebP, quality 90, 1536 × 1024, no metadata, so that the host makes it smaller for a phone; `lib/learn/startPhoto.ts` names it and LEARN-PICS-1 checks it.
+**The photo of the Learn start page: `public/assets/learn/start-writing.webp`** (docs #456, 2026-12-29), the site's own `public/assets/navigation/learn-banner.avif` (sha256 `66a6ee85…40a6`, kept) stored again as WebP (sha256 `6cc8c365…67b0`), quality 90, 1536 × 1024, no metadata, so that the host makes it smaller for a phone; `lib/learn/startPhoto.ts` names it and LEARN-PICS-1 checks it.
 
 When adding new assets:
 
