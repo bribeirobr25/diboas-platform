@@ -354,3 +354,245 @@ describe('what the texts may say', () => {
     expect(order(false)).toEqual(['minus', 'zero', 'a', 'b', 'more', 'e']);
   });
 });
+
+/**
+ * Plan P35 (docs #457, approved 2026-12-29, `DR-2026-12-29-webapp-p35-p36-founder-answers`): the
+ * palm's crown at 80% written into the drawing, the Home paths' accents, the catalogue groups keyed
+ * by id, and the state of a group with no products. Checks 1–6 and 12 of the plan's §9, plus D5.
+ */
+describe('P35 visuals', () => {
+  const P35 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35.json'), 'utf8')) as {
+    v205: { program: string; page: string };
+    page: [string, string][];
+    program: [string, string][];
+  };
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+  const GROUPS = [
+    'sovereign',
+    'bank',
+    'fund_etf',
+    'real_estate',
+    'equity',
+    'metal',
+    'crypto',
+    'defi',
+  ];
+
+  /** The palette block of the page: class → [icon colour, chip colour]. */
+  const style = /<style id="palette35">([^<]*)<\/style>/.exec(page)?.[1] ?? '';
+  const palette = new Map(
+    [...style.matchAll(/\.([\w-]+)\{color:(#[0-9a-f]{6});background:(#[0-9a-f]{6})/g)].map((m) => [
+      m[1],
+      [m[2], m[3]] as const,
+    ])
+  );
+
+  /** The group card as the program writes it, run outside the page (the lookup and `item`). */
+  function cardWriter(source: string) {
+    const lookup = /\ngroupIcon21=([\s\S]*?),\nempty35=/.exec(source)?.[1] ?? '';
+    const item = /\nconst item=(\(name[\s\S]*?)\nvar home=/.exec(source)?.[1] ?? '';
+    const paths = /\bpaths=(\[[^\]]*\])/.exec(program)?.[1] ?? ''; // on a data line
+    const icon21 = /const icon21=(\{[^}]*\})/.exec(source)?.[1] ?? '';
+    return runInNewContext(
+      `const paths=${paths},icon21=${icon21},icons=['i0','i1','i2','neutral'],esc=String,
+       small=(x)=>'<small>'+x+'</small>',
+       b=(name,act,cls)=>'<button type="button" class="'+cls+'" data-click="'+act+'">'+name+'</button>';
+       var groupIcon21=${lookup};const item=${item};
+       (order)=>order.map((k,i)=>item(k,'1 · BR','go()',k,true))`
+    ) as (order: string[]) => string[];
+  }
+  const cards = cardWriter(code);
+  const read = (html: string) => ({
+    group: /data-group="([^"]*)"/.exec(html)?.[1],
+    chip: /<span class="(chip[^"]*)"/.exec(html)?.[1],
+    icon: /<path d="([^"]*)"/.exec(html)?.[1] ?? /neutral/.exec(html)?.[0],
+  });
+
+  it('check 1 · should key each group card by its id in any order, and give an unknown id the neutral chip', () => {
+    const byId = new Map(cards(GROUPS).map((html) => [read(html).group, read(html)]));
+    expect([...byId.keys()]).toEqual(GROUPS);
+    for (const k of GROUPS) expect(byId.get(k)?.chip, k).toBe(`chip g35-${k}`);
+    expect(new Set([...byId.values()].map((c) => c.icon)).size).toBe(8);
+    expect(byId.get('equity')?.icon).toBe('M9 5v4M9 15v4M15 3v4M15 13v4M7 9h4v6H7zM13 7h4v6h-4z');
+    for (const order of [[...GROUPS].reverse(), GROUPS.filter((_, i) => i % 2)])
+      for (const html of cards(order)) {
+        const card = read(html);
+        expect(card, card.group).toEqual(byId.get(card.group));
+      }
+    const unknown = read(cards(['gold'])[0]);
+    expect(unknown.chip).toBe('chip ');
+    expect(unknown.icon).toBe('neutral');
+    // Each class the program writes has its colours in the page.
+    for (const k of GROUPS) expect(palette.has(`g35-${k}`), k).toBe(true);
+  });
+
+  /** WCAG relative luminance contrast and CIEDE2000, computed here rather than trusted. */
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const lum = (hex: string) => {
+    const [r, g, b] = rgb(hex).map(lin);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: string, b: string) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const lab = (hex: string) => {
+    const [r, g, b] = rgb(hex).map(lin);
+    const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+    const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047);
+    const y = f(0.2126 * r + 0.7152 * g + 0.0722 * b);
+    const z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  };
+  const deltaE = (p: string, q: string) => {
+    const [L1, a1, b1] = lab(p);
+    const [L2, a2, b2] = lab(q);
+    const rad = Math.PI / 180;
+    const C = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2;
+    const G = 0.5 * (1 - Math.sqrt(C ** 7 / (C ** 7 + 25 ** 7)));
+    const [A1, A2] = [a1 * (1 + G), a2 * (1 + G)];
+    const [C1, C2] = [Math.hypot(A1, b1), Math.hypot(A2, b2)];
+    const hue = (b: number, a: number) => (((Math.atan2(b, a) / rad) % 360) + 360) % 360;
+    const [h1, h2] = [hue(b1, A1), hue(b2, A2)];
+    let dh = h2 - h1;
+    if (C1 * C2 === 0) dh = 0;
+    else if (dh > 180) dh -= 360;
+    else if (dh < -180) dh += 360;
+    const dH = 2 * Math.sqrt(C1 * C2) * Math.sin((dh / 2) * rad);
+    const Lm = (L1 + L2) / 2;
+    const Cm = (C1 + C2) / 2;
+    let hm = h1 + h2;
+    if (C1 * C2 !== 0)
+      hm = Math.abs(h1 - h2) > 180 ? (h1 + h2 + (h1 + h2 < 360 ? 360 : -360)) / 2 : (h1 + h2) / 2;
+    const T =
+      1 -
+      0.17 * Math.cos((hm - 30) * rad) +
+      0.24 * Math.cos(2 * hm * rad) +
+      0.32 * Math.cos((3 * hm + 6) * rad) -
+      0.2 * Math.cos((4 * hm - 63) * rad);
+    const SL = 1 + (0.015 * (Lm - 50) ** 2) / Math.sqrt(20 + (Lm - 50) ** 2);
+    const SC = 1 + 0.045 * Cm;
+    const SH = 1 + 0.015 * Cm * T;
+    const RT =
+      -2 *
+      Math.sqrt(Cm ** 7 / (Cm ** 7 + 25 ** 7)) *
+      Math.sin(60 * Math.exp(-(((hm - 275) / 25) ** 2)) * rad);
+    const [l, c, h] = [(L2 - L1) / SL, (C2 - C1) / SC, dH / SH];
+    return Math.sqrt(l * l + c * c + h * h + RT * c * h);
+  };
+
+  it('check 2 · should give every accent 4.5:1 and keep the group icon colours apart', () => {
+    expect(deltaE('#000000', '#ffffff')).toBeCloseTo(100, 0);
+    expect(contrast('#000000', '#ffffff')).toBeCloseTo(21, 5);
+    expect([...palette.keys()]).toEqual([
+      ...GROUPS.map((k) => `g35-${k}`),
+      'p35-1',
+      'p35-3',
+      'p35-2',
+    ]);
+    for (const [k, [fg, bg]] of palette) expect(contrast(fg, bg), k).toBeGreaterThanOrEqual(4.5);
+    const icons = GROUPS.map((k) => palette.get(`g35-${k}`)?.[0] ?? '');
+    const closest = Math.min(
+      ...icons.flatMap((a, i) => icons.slice(i + 1).map((b) => deltaE(a, b)))
+    );
+    expect(closest).toBeGreaterThanOrEqual(10);
+    // The Explore chip keeps its ring, so it stays visible on a white card.
+    expect(style).toContain(
+      '.p35-2{color:#083f3d;background:#f7f8f4;box-shadow:inset 0 0 0 1.5px #b9ddd5}'
+    );
+  });
+
+  it('check 3 · should keep the path accents apart from the groups and from the goals', () => {
+    const paths = ['p35-1', 'p35-3', 'p35-2'].map((k) => palette.get(k));
+    const groups = GROUPS.map((k) => palette.get(`g35-${k}`));
+    for (const p of paths) {
+      expect(
+        groups.map((g) => g?.[0]),
+        String(p)
+      ).not.toContain(p?.[0]);
+      expect(
+        groups.map((g) => g?.join()),
+        String(p)
+      ).not.toContain(p?.join());
+    }
+    for (const [k, [fg]] of palette) expect(['#006b60', '#995605'], k).not.toContain(fg);
+    expect(code).toContain(`b('<span class="chip p35-'+i+'" aria-hidden="true">`);
+  });
+
+  it('check 4 · should draw the crown at 80% in the path itself, with trunk and sun as before', () => {
+    const scene = /<template id="scene">[\s\S]*?<\/template>/.exec(page)?.[0] ?? '';
+    // No transform in the drawing; the one `scale(` is V20.5's own CSS rule for the hero on small screens.
+    expect(scene).not.toMatch(/scale\(/);
+    expect((page + program).match(/scale\(/g)).toEqual(['scale(']);
+    expect(page).toContain('.hero svg+svg{transform:scale(.62);transform-origin:100% 0}');
+    const crown =
+      /translate\(553 54\)"><path d="M30 90Q31 40 0 0Q41 40 39 90"\/><path d="([^"]+)"/.exec(
+        scene
+      )?.[1];
+    expect(sha(crown ?? '')).toBe(
+      sha(
+        'M0 4Q-34.4-4-44 27Q-21.6 4 0 9Q-15.2 18-16.8 44Q-7.2 22 2.4 8Q24.8 12 38.4 34Q31.2 9 8 4Q25.6-4 48 5Q33.6-13 7.2 0Q19.2-22 36.8-23Q16-31 1.6-3Q-8.8-30-30.4-27Q-16-22-4-3Q-31.2-21-48-6Q-24-11 0 4'
+      )
+    );
+    expect(scene).toContain('<circle cx="504" cy="52" r="31" fill="#ffe4ae"/>');
+    // Every x of V20.5's crown times 0.8, every y unchanged.
+    const v205 = P35.page.find(([now]) => now.includes(crown ?? '?'))?.[1] ?? '';
+    const numbers = (d: string) => (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    const before = numbers(/<path d="(M0 4[^"]+)"/.exec(v205)?.[1] ?? '');
+    const after = numbers(crown ?? '');
+    expect(after).toHaveLength(before.length);
+    expect(after.every((v, i) => Math.abs(v - (i % 2 ? before[i] : before[i] * 0.8)) < 1e-9)).toBe(
+      true
+    );
+  });
+
+  it('check 5 · should change V20.5 in the named places only', () => {
+    let p = program;
+    for (const [now, was] of P35.program) {
+      expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
+      p = p.replace(now, () => was);
+    }
+    expect(sha(p)).toBe(P35.v205.program);
+    let html = page.replace(PROGRAM, '/practice-v20/app.ae178ab17d65c56e.js');
+    for (const [now, was] of P35.page) html = html.replace(now, () => was);
+    expect(sha(html)).toBe(P35.v205.page);
+    expect(P35.program.map(([now]) => /^(\w+)/.exec(now)?.[1])).toEqual(
+      ['groupIcon21', 'const', 'H', 'note', '', 'const'].map((w) => w || undefined)
+    );
+  });
+
+  it('check 6 · should carry the new colours only in the named style block', () => {
+    const colours = [...new Set([...style.matchAll(/#[0-9a-f]{6}/g)].map((m) => m[0]))];
+    expect(colours.length).toBeGreaterThan(15);
+    const outside = page.replace(style, '');
+    // None of them is one of V20.5's own colours, in the page or in the program.
+    expect(
+      colours.filter((c) => outside.toLowerCase().includes(c) || code.toLowerCase().includes(c))
+    ).toEqual([]);
+  });
+
+  it('check 12 · should keep four destinations until the Challenges home exists', () => {
+    expect(code).not.toMatch(/Desafios|Retos/);
+    expect(/const navIcon22=\[([^\]]*)\]/.exec(code)?.[1].split(',')).toHaveLength(4);
+  });
+
+  it('D5 · should name an empty group in four languages, never as a bare 0 or as a failed search', () => {
+    expect(code).toContain(
+      "t('Ainda sem produtos|No products yet|Aún sin productos|Noch keine Produkte')"
+    );
+    expect(code).toContain(
+      "t('Ainda não há produtos deste grupo para {c}.|There are no products in this group for {c} yet.|Aún no hay productos de este grupo para {c}.|Für {c} gibt es in dieser Gruppe noch keine Produkte.').replace('{c}',()=>country(M.key))"
+    );
+    expect(code).not.toContain('No results in this group.');
+    expect(code).not.toContain(".length+' · '+country(M.key)");
+    // A search with no match keeps its own words.
+    expect(code).toContain(
+      "note(t('Nenhum resultado|No results|Sin resultados|Keine Treffer'))+(q?"
+    );
+  });
+});
