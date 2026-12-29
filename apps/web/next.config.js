@@ -148,6 +148,24 @@ const nextConfig = {
       },
       { source: '/investors/:path*', destination: '/business', permanent: true },
       { source: '/investor-room/:path*', destination: '/business', permanent: true },
+      // 2026-12-26 (register 5.1180): thirteen Learn pictures became WebP, because the live site does not make AVIF
+      // files smaller. Links to the old files (shared, bookmarked, in search) find the new ones.
+      {
+        source:
+          '/assets/gold-history/:name(california-miner|nixon-speech-page-10|lydia-stater|egypt-necklace|gupta-coin).avif',
+        destination: '/assets/gold-history/:name.webp',
+        permanent: true,
+      },
+      {
+        source: '/assets/stories/:name(franklin-print).avif',
+        destination: '/assets/stories/:name.webp',
+        permanent: true,
+      },
+      {
+        source: '/assets/learn/:name(talk-0[1-7]-hero).avif',
+        destination: '/assets/learn/:name.webp',
+        permanent: true,
+      },
     ];
   },
 

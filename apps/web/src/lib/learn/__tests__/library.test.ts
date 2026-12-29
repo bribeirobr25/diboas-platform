@@ -283,7 +283,7 @@ describe('the featured stories', () => {
       }
       const byId = Object.fromEntries(featured.map((f) => [f.id, f.picture]));
       expect(byId['germany-hyperinflation-1923']?.licence).toBeTruthy();
-      expect(byId['gold-history']?.file).toBe('/assets/gold-history/egypt-necklace.avif');
+      expect(byId['gold-history']?.file).toBe('/assets/gold-history/egypt-necklace.webp');
       expect(byId['payment-history']?.label).toBe(
         {
           en: 'Original editorial illustration (not a historical image)',

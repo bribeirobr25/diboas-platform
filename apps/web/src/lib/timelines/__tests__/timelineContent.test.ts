@@ -14,6 +14,7 @@ import * as gold from '@/lib/gold-history/__tests__/approved';
 import { goldTimeline } from '@/lib/gold-history/data';
 import * as payment from '@/lib/payment-history/__tests__/approved';
 import { paymentTimeline } from '@/lib/payment-history/data';
+import { webpMetadata } from '../../../../scripts/btc-history/webp.mjs';
 import { catalogue, FIELDS, pictureFile, strings, WEB } from './catalogue';
 import { ADVICE } from './textRules';
 
@@ -193,7 +194,7 @@ describe.each(TIMELINES)(
     it('should serve the approved pictures from this site, and no unused one', () => {
       for (const e of events) {
         expect(path.dirname(e.image.file)).toBe(`/assets/${namespace}`);
-        expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|svg)$/);
+        expect(path.basename(e.image.file)).toMatch(/^[a-z0-9-]+\.(avif|webp|svg)$/);
         const sha = createHash('sha256')
           .update(readFileSync(pictureFile(e)))
           .digest('hex');
@@ -207,8 +208,9 @@ describe.each(TIMELINES)(
       for (const e of events) {
         const bytes = readFileSync(pictureFile(e));
         if (e.image.kind === 'original') {
-          expect(bytes.includes('Exif\0'), e.image.file).toBe(false);
-          expect(bytes.includes('http://ns.adobe.com/xap'), e.image.file).toBe(false);
+          for (const tag of ['Exif\0', 'http://ns.adobe.com/xap', '<x:xmpmeta'])
+            expect(bytes.includes(tag), `${e.image.file}: ${tag}`).toBe(false);
+          if (e.image.file.endsWith('.webp')) expect(webpMetadata(bytes), e.image.file).toEqual([]);
         } else {
           const svg = bytes.toString('utf8').replace('xmlns="http://www.w3.org/2000/svg"', '');
           expect(svg, e.image.file).not.toMatch(
