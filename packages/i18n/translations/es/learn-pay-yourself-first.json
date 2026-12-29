@@ -31,14 +31,7 @@
     "afterTool": "¿Qué le ocurre al excedente si cambian los gastos esenciales?",
     "wrap": [
       "Hemos hablado del momento de apartar una cantidad, no de ahorrar antes de pagar las facturas. Ahora vamos a ver qué significa un porcentaje."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

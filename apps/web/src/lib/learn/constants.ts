@@ -11,8 +11,7 @@
  * - TOOL_DEEPLINK_CLICKED: the lesson -> tool edge of the funnel (B-4): the first opening of the
  *   calculator in the talk (`inline: true`), or a link to a tool's page (docs #415).
  * - LESSON_COMPLETED KPI definition: the lesson counts as completed when the
- *   end-of-content CTA group becomes >=50% visible, once per mount.
- *   Dashboards depend on this definition staying stable.
+ *   row back and on at its end becomes >=50% visible, once per mount.
  *
  * Phase 1: READ_TIME_MINUTES moved into the lesson registry entries
  * (lesson.readTimeMinutes); BEAT_PARAGRAPH_COUNTS retired in favor of
@@ -27,6 +26,10 @@
  *   docs #413 (2026-12-24) the optional Practice link stands below that group, so the group is
  *   shorter and the event fires about 42px earlier in the scroll.
  * - CTA_SECONDARY_CLICKED with target `all-talks` carries `position` (`top` | `end`).
+ *
+ * New look (docs #456 LUX-04, founder 2026-12-29): the end button, the Practice link and the tools link of the last
+ * talk are gone; quiz, share and sources are folded. LESSON_COMPLETED now watches the row back and on, which stands
+ * about 860px higher in a talk with a quiz: counts before and after 2026-12-29 are not compared.
  */
 
 export const LESSON_EVENTS = {
@@ -35,7 +38,6 @@ export const LESSON_EVENTS = {
   BEAT_VIEWED: 'learn_beat_viewed',
   LESSON_COMPLETED: 'learn_lesson_completed',
   ROADMAP_CARD_VIEWED: 'learn_roadmap_card_viewed',
-  CTA_PRIMARY_CLICKED: 'learn_cta_primary_clicked',
   CTA_SECONDARY_CLICKED: 'learn_cta_secondary_clicked',
   TOOL_DEEPLINK_CLICKED: 'learn_tool_deeplink_clicked',
   // Phase 3 (Slice A). QUIZ_SUBMITTED fires ONCE per mount when the last

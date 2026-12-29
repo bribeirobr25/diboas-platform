@@ -31,14 +31,7 @@
     "afterTool": "O que muda quando as despesas mudam?",
     "wrap": [
       "A sobra também pode precisar cobrir pagamentos de dívidas. No próximo papo, vamos falar do que significam os juros de uma dívida."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

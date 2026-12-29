@@ -32,15 +32,7 @@
     "afterTool": "Die Fragen sind deine, und die Entscheidungen auch.",
     "wrap": [
       "Du kannst jedes Gespräch erneut lesen, wenn es für dich hilfreich ist. Es geht ums Verstehen, nicht darum, heute eine bestimmte Entscheidung zu treffen."
-    ],
-    "cta": {
-      "primary": "Zurück zum Abschnitt mit dem Rechner",
-      "next": "Nächstes Gespräch: {title}",
-      "secondary": "Weitere Gespräche sind unterwegs",
-      "prev": "Vorheriges Gespräch: {title}",
-      "toolsHub": "Alle Geld-Rechner entdecken"
-    },
-    "closingTitle": "Was möchtest du jetzt entdecken?"
+    ]
   },
   "quiz": {
     "q1": {

@@ -32,15 +32,7 @@
     "afterTool": "The questions are yours, and so are the decisions.",
     "wrap": [
       "You can revisit any conversation when it matters to you. Understanding is the aim, not making a particular decision today."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    },
-    "closingTitle": "What would you like to explore now?"
+    ]
   },
   "quiz": {
     "q1": {

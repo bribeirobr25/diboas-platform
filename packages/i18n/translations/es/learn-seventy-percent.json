@@ -31,14 +31,7 @@
     "afterTool": "¿Qué cambia si cambian los gastos?",
     "wrap": [
       "Lo que queda también puede tener que cubrir pagos de deudas. Ahora hablemos de lo que significa el interés de una deuda."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

@@ -13,7 +13,7 @@ import {
   type LessonExample,
   type LessonMetadata,
 } from '@/lib/learn';
-import { PRACTICE_APP_URL } from '@/config/practiceApp';
+import { ROUTES } from '@/config/routes';
 import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { LessonHero } from '@/components/UI/LessonHero';
 import { LessonProgressBar } from '@/components/UI/LessonProgressBar';
@@ -21,13 +21,11 @@ import { AllTalksLink } from './AllTalksLink';
 import { LessonParagraphs, renderInlineEmphasis } from './LessonParagraphs';
 import { LessonSources } from './LessonSources';
 import { DisclaimerNote } from '@/components/UI/DisclaimerNote';
-import { CTAButtonLink } from '@/components/UI/CTAButtonLink';
-import { LocaleLink } from '@/components/UI/LocaleLink';
+import { PairedNav } from '@/components/UI/PairedNav';
 // From its own file: the barrel would bring the whole calculator, which loads only when its panel opens.
 import { CalculatorVignettes } from '@/components/Sections/CompoundInterestCalculator/variants/CalculatorDefault/CalculatorVignettes';
 import { ToolPanel } from '@/components/Sections/ToolPanel';
 import { TalkQuizFactory } from '@/components/Sections/TalkQuiz';
-import { LucideIcon, ArrowLeft, ArrowRight } from '@/components/UI/LucideIcon';
 import { SectionErrorBoundary } from '@/lib/errors/SectionErrorBoundary';
 import { PANELS } from '@/lib/tools/panels';
 import styles from './LessonThreeBeat.module.css';
@@ -85,13 +83,6 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   // Beat-3 tool, the next-talk link renders only when the next talk is live
   // (D-2 drip), and the App link (P19: was the waitlist) takes the tertiary slot
   // with its play-money note. Wire names stay stable; `target` disambiguates.
-  const handlePrimaryCta = () => {
-    if (!enableAnalytics) return;
-    analyticsService.track({
-      name: LESSON_EVENTS.CTA_PRIMARY_CLICKED,
-      parameters: { lessonId, locale, target: 'calculator', timestamp: Date.now() },
-    });
-  };
 
   const handleNextTalkCta = () => {
     if (!enableAnalytics) return;
@@ -104,27 +95,12 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   // P19 B2 (founder 2026-12-15): the tertiary link opens the App, which runs on play money,
   // instead of the home waitlist the founder hid. No signup source is held: it could not cross
   // to the App's origin.
-  const handleAppCta = () => {
-    if (!enableAnalytics) return;
-    analyticsService.track({
-      name: LESSON_EVENTS.CTA_SECONDARY_CLICKED,
-      parameters: { lessonId, locale, target: 'app', timestamp: Date.now() },
-    });
-  };
 
   const handlePrevTalkCta = () => {
     if (!enableAnalytics) return;
     analyticsService.track({
       name: LESSON_EVENTS.CTA_SECONDARY_CLICKED,
       parameters: { lessonId, locale, target: 'prev-talk', timestamp: Date.now() },
-    });
-  };
-
-  const handleToolsHubCta = () => {
-    if (!enableAnalytics) return;
-    analyticsService.track({
-      name: LESSON_EVENTS.CTA_SECONDARY_CLICKED,
-      parameters: { lessonId, locale, target: 'tools', timestamp: Date.now() },
     });
   };
 
@@ -203,7 +179,12 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
 
   const showVignettes = lesson.blocks.beat2Media === 'calculatorVignettes';
 
-  const { example, ownClosingTitle } = lesson.blocks;
+  const { example } = lesson.blocks;
+  const allTalks = {
+    href: ROUTES.LEARN_CONVERSATIONS,
+    label: intl.formatMessage({ id: 'learn.talkNav.all' }),
+    onClick: () => handleAllTalksCta('end'),
+  };
   const exampleAt = (beat: LessonExample['beat'], list: LessonExample['list']) =>
     example?.beat === beat && example.list === list ? example.index : undefined;
 
@@ -331,91 +312,30 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
 
             <LessonSources sources={lesson.sources} />
 
-            <h2 className={styles.closingTitle}>
-              {ownClosingTitle
-                ? t('beat3.closingTitle')
-                : intl.formatMessage({ id: 'learn.redesign.reading.explore' })}
-            </h2>
-            <div className={styles.ctaGroup} ref={ctaGroupRef}>
-              {/* Hash-only href: CTAButtonLink wraps internal hrefs in plain
-               * next/link, so `#beat3` scrolls same-page natively without
-               * locale-prefix mangling (verified in the Phase-2 spec). */}
-              <CTAButtonLink
-                href="#beat3"
-                variant="primary"
-                className={styles.ctaPrimary}
-                onClick={handlePrimaryCta}
-              >
-                {t('beat3.cta.primary')}
-              </CTAButtonLink>
-              {!nextTalk && lesson.next ? (
-                <p className={styles.ctaFallback}>{t('beat3.cta.secondary')}</p>
-              ) : null}
-            </div>
-
-            {/* P-3 (talk-page polish): the two-slot spine navigation. Left =
-             * previous live talk (the first talk has none).
-             * Right = next live talk (drip-gated), or the tools hub on the
-             * last talk (D-P3-1). Sits BELOW the CTA group so the
-             * education-first hierarchy is untouched. */}
-            <nav
-              className={styles.talkNav}
-              aria-label={intl.formatMessage({ id: 'learn.talkNav.label' })}
-            >
-              {prevTalk ? (
-                <LocaleLink
-                  href={`/learn/${prevTalk.slug}`}
-                  className={styles.talkNavLink}
-                  onClick={handlePrevTalkCta}
-                  prefetch={false}
-                >
-                  <LucideIcon icon={ArrowLeft} size="xs" />
-                  {intl.formatMessage(
-                    { id: `${ns}.beat3.cta.prev` },
-                    { title: intl.formatMessage({ id: `learn.arc.${prevTalk.id}.title` }) }
-                  )}
-                </LocaleLink>
-              ) : null}
-              {nextTalk ? (
-                <LocaleLink
-                  href={`/learn/${nextTalk.slug}`}
-                  className={`${styles.talkNavLink} ${styles.talkNavNext}`}
-                  onClick={handleNextTalkCta}
-                  prefetch={false}
-                >
-                  {intl.formatMessage(
-                    { id: `${ns}.beat3.cta.next` },
-                    { title: intl.formatMessage({ id: `learn.arc.${nextTalk.id}.title` }) }
-                  )}
-                  <LucideIcon icon={ArrowRight} size="xs" />
-                </LocaleLink>
-              ) : !lesson.next ? (
-                <LocaleLink
-                  href="/tools"
-                  className={`${styles.talkNavLink} ${styles.talkNavNext}`}
-                  onClick={handleToolsHubCta}
-                  prefetch={false}
-                >
-                  {t('beat3.cta.toolsHub')}
-                  <LucideIcon icon={ArrowRight} size="xs" />
-                </LocaleLink>
-              ) : null}
-            </nav>
-            <AllTalksLink onClick={() => handleAllTalksCta('end')} />
-
-            {/* Optional and last (docs #413): the way on through the talks comes first. */}
-            <div>
-              <LocaleLink
-                href={PRACTICE_APP_URL}
-                className={styles.ctaTertiary}
-                onClick={handleAppCta}
-                prefetch={false}
-              >
-                {intl.formatMessage({ id: 'learn.redesign.reading.practice' })}
-              </LocaleLink>
-              <p className={styles.ctaNote}>
-                {intl.formatMessage({ id: 'learn.redesign.reading.practiceNote' })}
-              </p>
+            <div ref={ctaGroupRef}>
+              <PairedNav
+                label={intl.formatMessage({ id: 'learn.talkNav.label' })}
+                left={
+                  prevTalk
+                    ? {
+                        href: `/learn/${prevTalk.slug}`,
+                        label: intl.formatMessage({ id: 'learn.talkNav.previous' }),
+                        title: intl.formatMessage({ id: `learn.arc.${prevTalk.id}.title` }),
+                        onClick: handlePrevTalkCta,
+                      }
+                    : allTalks
+                }
+                right={
+                  nextTalk
+                    ? {
+                        href: `/learn/${nextTalk.slug}`,
+                        label: intl.formatMessage({ id: 'learn.talkNav.next' }),
+                        title: intl.formatMessage({ id: `learn.arc.${nextTalk.id}.title` }),
+                        onClick: handleNextTalkCta,
+                      }
+                    : allTalks
+                }
+              />
             </div>
           </div>
         </SectionContainer>

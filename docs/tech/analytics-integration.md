@@ -178,22 +178,21 @@ Source: `apps/web/src/lib/compound-interest/constants.ts` (the earlier table dri
 
 ### Learn Events (`LESSON_EVENTS`, `apps/web/src/lib/learn/constants.ts`)
 
-| Event Name                    | Fired when                                                                                                                                                |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `learn_index_viewed`          | The Learn start page mounts (once per mount)                                                                                                              |
-| `learn_lesson_viewed`         | A talk page mounts (`lessonId` + `readTimeMinutes` params)                                                                                                |
-| `learn_beat_viewed`           | A beat becomes ≥50% visible (per beat, once). Part 3 counts more often since 2026-12-24 (it no longer holds the quiz and ending); not a change in reading |
-| `learn_lesson_completed`      | The CTA group becomes ≥50% visible, once — THE completion KPI; do not change                                                                              |
-| `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)                                                                                         |
-| `learn_cta_primary_clicked`   | The education-first primary (`target: 'calculator'`)                                                                                                      |
-| `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / app / tools / all-talks`; `all-talks` adds `position: top / end`).                                   |
-| `learn_tool_deeplink_clicked` | The talk → tool edge: the first opening of the calculator in the talk (`inline: true`), or a link to the tool's page                                      |
-| `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                                                                                               |
-| `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)                                                                             |
-| `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                                                                                           |
-| `learn_video_error`           | Facade load-timeout fallback shown                                                                                                                        |
+| Event Name                    | Fired when                                                                                                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `learn_index_viewed`          | The Learn start page mounts (once per mount)                                                                                                                                                                    |
+| `learn_lesson_viewed`         | A talk page mounts (`lessonId` + `readTimeMinutes` params)                                                                                                                                                      |
+| `learn_beat_viewed`           | A beat becomes ≥50% visible (per beat, once). Part 3 counts more often since 2026-12-24 (it no longer holds the quiz and ending); not a change in reading                                                       |
+| `learn_lesson_completed`      | The row back and on at the end of a talk becomes ≥50% visible, once — THE completion KPI. Since 2026-12-29 quiz, share and sources are folded, so the row comes earlier: do not compare counts across that date |
+| `learn_roadmap_card_viewed`   | An announced arc card impression (`lessonId` param since Phase 2)                                                                                                                                               |
+| `learn_cta_secondary_clicked` | The secondary CTAs (`target: next-talk / prev-talk / all-talks`; `all-talks` adds `position: top / end`). `app` and `tools` ended on 2026-12-29.                                                                |
+| `learn_tool_deeplink_clicked` | The talk → tool edge: the first opening of the calculator in the talk (`inline: true`), or a link to the tool's page                                                                                            |
+| `learn_quiz_submitted`        | The last graded answer lands; aggregate `correctCount` only                                                                                                                                                     |
+| `learn_share_copied`          | Any share action (`platform` param; name is historical, covers all platforms)                                                                                                                                   |
+| `learn_video_started`         | Facade play click (`videoLocale` param) — dark until recordings                                                                                                                                                 |
+| `learn_video_error`           | Facade load-timeout fallback shown                                                                                                                                                                              |
 
-Talks no longer lead to a signup form: since P19 B2 (2026-12-16) their link opens the App (`target: app`), and the `learn-<lessonId>` signup labels are retired. The signup labels left are `tool-idle-cash` and `tool-card-fees` (held in memory by the attribution hold, `lib/analytics/utmAttribution.ts`, and stored only with the signup's ticked note box, W-D1).
+Talks no longer lead to a signup form or to the App (founder 2026-12-29; the App button stays in the site header), and the `learn-<lessonId>` signup labels are retired. The signup labels left are `tool-idle-cash` and `tool-card-fees` (held in memory by the attribution hold, `lib/analytics/utmAttribution.ts`, and stored only with the signup's ticked note box, W-D1).
 
 ### Navigation & System Events
 

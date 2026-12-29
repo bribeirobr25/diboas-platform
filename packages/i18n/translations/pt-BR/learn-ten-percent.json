@@ -33,19 +33,16 @@
     "afterTool": "O valor ainda caberia se a renda mudasse?",
     "wrap": [
       "Quanto dá para guardar depende do dinheiro disponível. No próximo papo, falamos sobre a diferença entre renda e despesas."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "quiz": {
     "q1": {
       "question": "Quanto é 10% de R$ 3.000?",
-      "options": ["R$ 30", "R$ 300", "R$ 3.000"],
+      "options": [
+        "R$ 30",
+        "R$ 300",
+        "R$ 3.000"
+      ],
       "explanation": "3.000 × 0,10 = 300."
     },
     "q2": {

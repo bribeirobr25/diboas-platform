@@ -32,15 +32,7 @@
     "afterTool": "Las preguntas son tuyas, y también las decisiones.",
     "wrap": [
       "Puedes volver a cualquier conversación cuando te resulte útil. La idea es entender, no tomar una decisión concreta hoy."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    },
-    "closingTitle": "¿Qué quieres explorar ahora?"
+    ]
   },
   "quiz": {
     "q1": {

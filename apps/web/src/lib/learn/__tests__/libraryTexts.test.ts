@@ -17,10 +17,10 @@ const flat = (node: unknown, path = ''): string[] =>
     : [`${path}=${String(node)}`];
 
 it.each([
-  ['en', 'af4a1466242d26c8', 'e633bb893873b04e'],
-  ['pt-BR', 'e7d3eda97a0ba0fa', 'af077f33e924a1b4'],
-  ['es', 'ccf996a722f59ad6', '66aa9f05254db0a0'],
-  ['de', '815e48d9ef647ea4', '8d9a990aaa3b5a22'],
+  ['en', 'af4a1466242d26c8', '26cdaa41600706dc'],
+  ['pt-BR', 'e7d3eda97a0ba0fa', '4d187a3c2e436da9'],
+  ['es', 'ccf996a722f59ad6', 'b18ba3e518eb5772'],
+  ['de', '815e48d9ef647ea4', '803efff8c05a29dc'],
 ])('should say what was approved in %s', (locale, library, learn) => {
   const print = (ns: string) => {
     const texts = Object.entries(

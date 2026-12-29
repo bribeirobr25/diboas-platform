@@ -1,0 +1,40 @@
+import { LocaleLink } from '@/components/UI/LocaleLink';
+import { ArrowLeft, ArrowRight, LucideIcon } from '@/components/UI/LucideIcon';
+import styles from './PairedNav.module.css';
+
+export interface PairedNavLink {
+  href: string;
+  /** Short, so that both fit in one row on the smallest phone. */
+  label: string;
+  /** Where it leads, for whoever hears the link without the page around it. */
+  title?: string;
+  onClick?: () => void;
+}
+
+/** One row at the end of a talk or a story: back on the left, on on the right (docs #456, LUX-04 and LUX-09). */
+export function PairedNav({
+  label,
+  left,
+  right,
+}: {
+  label: string;
+  left: PairedNavLink;
+  right: PairedNavLink;
+}) {
+  const link = ({ href, label: text, title, onClick }: PairedNavLink, side: 'left' | 'right') => (
+    <LocaleLink href={href} className={styles[side]} onClick={onClick} prefetch={false}>
+      {side === 'left' ? <LucideIcon icon={ArrowLeft} size="xs" /> : null}
+      <span>
+        {text}
+        {title ? <span className="sr-only">: {title}</span> : null}
+      </span>
+      {side === 'right' ? <LucideIcon icon={ArrowRight} size="xs" /> : null}
+    </LocaleLink>
+  );
+  return (
+    <nav className={styles.nav} aria-label={label}>
+      {link(left, 'left')}
+      {link(right, 'right')}
+    </nav>
+  );
+}

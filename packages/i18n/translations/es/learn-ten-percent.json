@@ -33,19 +33,16 @@
     "afterTool": "¿Seguiría siendo posible si cambiaran los ingresos?",
     "wrap": [
       "Cuánto se puede ahorrar depende de lo que quede disponible. En la siguiente conversación veremos la diferencia entre ingresos y gastos."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "quiz": {
     "q1": {
       "question": "¿Cuánto es el 10% de 3.000 €?",
-      "options": ["30 €", "300 €", "3.000 €"],
+      "options": [
+        "30 €",
+        "300 €",
+        "3.000 €"
+      ],
       "explanation": "3.000 × 0,10 = 300."
     },
     "q2": {

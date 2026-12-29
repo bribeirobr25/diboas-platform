@@ -32,15 +32,7 @@
     "afterTool": "As perguntas são suas, e as decisões também.",
     "wrap": [
       "Você pode voltar a qualquer papo quando ele fizer sentido pra você. A ideia é entender, não tomar uma decisão específica hoje."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    },
-    "closingTitle": "O que você quer explorar agora?"
+    ]
   },
   "quiz": {
     "q1": {
