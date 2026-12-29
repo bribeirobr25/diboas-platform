@@ -33,14 +33,7 @@
     "afterTool": "Does the amount still fit if the income changes?",
     "wrap": [
       "How much depends on the money available. The next conversation looks at the difference between income and spending."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "quiz": {
     "q1": {

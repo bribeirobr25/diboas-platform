@@ -23,6 +23,7 @@ import {
   WhatsAppIcon,
 } from '@/components/WaitingList/ReferralIcons';
 import { LucideIcon, Check, Link2, X } from '@/components/UI/LucideIcon';
+import { Disclosure } from '@/components/UI/Disclosure';
 import styles from './TalkQuizDefault.module.css';
 
 interface TalkQuizDefaultProps {
@@ -147,147 +148,149 @@ export function TalkQuizDefault({ lesson, enableAnalytics = true }: TalkQuizDefa
   const a11y = (key: string) => intl.formatMessage({ id: key });
 
   return (
-    <section className={styles.quiz} aria-labelledby="talk-quiz-title">
-      <h2 id="talk-quiz-title" className={styles.title}>
-        {chrome('title')}
-      </h2>
-      <p className={styles.note}>{intl.formatMessage({ id: 'learn.redesign.reading.quizNote' })}</p>
+    <>
+      <Disclosure id="talk-quiz-title" title={chrome('title')}>
+        <p className={styles.note}>
+          {intl.formatMessage({ id: 'learn.redesign.reading.quizNote' })}
+        </p>
 
-      {correctIndexes.map((correctIndex, questionIndex) => {
-        const qKey = `q${questionIndex + 1}`;
-        const options = tArray(`quiz.${qKey}.options`);
-        const chosen = answers[questionIndex];
-        const answered = chosen !== null;
+        {correctIndexes.map((correctIndex, questionIndex) => {
+          const qKey = `q${questionIndex + 1}`;
+          const options = tArray(`quiz.${qKey}.options`);
+          const chosen = answers[questionIndex];
+          const answered = chosen !== null;
 
-        return (
-          <fieldset key={qKey} className={styles.question}>
-            <legend className={styles.legend}>{t(`quiz.${qKey}.question`)}</legend>
-            <div className={styles.options}>
-              {options.map((option, optionIndex) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={styles.option}
-                  // Not `disabled`: that would drop keyboard focus from the option just chosen.
-                  // `handleAnswer` ignores a second answer.
-                  aria-disabled={answered}
-                  data-state={
-                    answered
-                      ? optionIndex === correctIndex
-                        ? 'correct'
-                        : optionIndex === chosen
-                          ? 'incorrect'
-                          : 'muted'
-                      : 'idle'
-                  }
-                  onClick={() => handleAnswer(questionIndex, optionIndex)}
-                >
-                  <span>{option}</span>
-                  {answered && optionIndex === correctIndex ? (
-                    <LucideIcon icon={Check} size="sm" />
-                  ) : answered && optionIndex === chosen ? (
-                    <LucideIcon icon={X} size="sm" />
-                  ) : null}
-                </button>
-              ))}
-            </div>
-            <p className={styles.feedback} aria-live="polite">
-              {answered
-                ? `${chosen === correctIndex ? chrome('correct') : chrome('incorrect')} ${t(`quiz.${qKey}.explanation`)}`
+          return (
+            <fieldset key={qKey} className={styles.question}>
+              <legend className={styles.legend}>{t(`quiz.${qKey}.question`)}</legend>
+              <div className={styles.options}>
+                {options.map((option, optionIndex) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={styles.option}
+                    // Not `disabled`: that would drop keyboard focus from the option just chosen.
+                    // `handleAnswer` ignores a second answer.
+                    aria-disabled={answered}
+                    data-state={
+                      answered
+                        ? optionIndex === correctIndex
+                          ? 'correct'
+                          : optionIndex === chosen
+                            ? 'incorrect'
+                            : 'muted'
+                        : 'idle'
+                    }
+                    onClick={() => handleAnswer(questionIndex, optionIndex)}
+                  >
+                    <span>{option}</span>
+                    {answered && optionIndex === correctIndex ? (
+                      <LucideIcon icon={Check} size="sm" />
+                    ) : answered && optionIndex === chosen ? (
+                      <LucideIcon icon={X} size="sm" />
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+              <p className={styles.feedback} aria-live="polite">
+                {answered
+                  ? `${chosen === correctIndex ? chrome('correct') : chrome('incorrect')} ${t(`quiz.${qKey}.explanation`)}`
+                  : ''}
+              </p>
+            </fieldset>
+          );
+        })}
+
+        {allAnswered ? (
+          <p className={styles.score}>
+            {chrome('score', { count: correctCount, total: correctIndexes.length })}
+          </p>
+        ) : null}
+
+        <p className={styles.reflection}>{t('quiz.reflection')}</p>
+      </Disclosure>
+      <Disclosure id="talk-share-title" title={intl.formatMessage({ id: 'learn.talkNav.share' })}>
+        <div className={styles.share}>
+          <p className={styles.shareLine}>{t('quiz.share.line')}</p>
+          <div className={styles.shareButtons}>
+            <button
+              type="button"
+              onClick={() => handleShare('whatsapp')}
+              className={styles.shareIconButton}
+              title="WhatsApp"
+              aria-label={a11y('common.accessibility.shareOnWhatsapp')}
+            >
+              <WhatsAppIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('twitter')}
+              className={styles.shareIconButton}
+              title="X / Twitter"
+              aria-label={a11y('common.accessibility.shareOnX')}
+            >
+              <TwitterIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('facebook')}
+              className={styles.shareIconButton}
+              title="Facebook"
+              aria-label={a11y('share.platform.facebook')}
+            >
+              <FacebookIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('linkedin')}
+              className={styles.shareIconButton}
+              title="LinkedIn"
+              aria-label={a11y('common.accessibility.shareOnLinkedin')}
+            >
+              <LinkedInIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('instagram')}
+              className={styles.shareIconButton}
+              title="Instagram"
+              aria-label={a11y('share.platform.instagram')}
+            >
+              <InstagramIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('substack')}
+              className={styles.shareIconButton}
+              title="Substack"
+              aria-label={a11y('share.platform.substack')}
+            >
+              <SubstackIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleShare('copy')}
+              className={styles.shareIconButton}
+              data-state={shareState}
+              title={
+                shareState === 'copied'
+                  ? chrome('share.copied')
+                  : a11y('common.accessibility.copyToClipboard')
+              }
+              aria-label={a11y('common.accessibility.copyToClipboard')}
+            >
+              <LucideIcon icon={shareState === 'copied' ? Check : Link2} size="sm" />
+            </button>
+          </div>
+          <p className={styles.shareFeedback} aria-live="polite">
+            {shareState === 'copied'
+              ? chrome('share.copied')
+              : shareState === 'failed'
+                ? chrome('share.copyFailed')
                 : ''}
-            </p>
-          </fieldset>
-        );
-      })}
-
-      {allAnswered ? (
-        <p className={styles.score}>
-          {chrome('score', { count: correctCount, total: correctIndexes.length })}
-        </p>
-      ) : null}
-
-      <p className={styles.reflection}>{t('quiz.reflection')}</p>
-
-      <div className={styles.share}>
-        <p className={styles.shareLine}>{t('quiz.share.line')}</p>
-        <div className={styles.shareButtons}>
-          <button
-            type="button"
-            onClick={() => handleShare('whatsapp')}
-            className={styles.shareIconButton}
-            title="WhatsApp"
-            aria-label={a11y('common.accessibility.shareOnWhatsapp')}
-          >
-            <WhatsAppIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('twitter')}
-            className={styles.shareIconButton}
-            title="X / Twitter"
-            aria-label={a11y('common.accessibility.shareOnX')}
-          >
-            <TwitterIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('facebook')}
-            className={styles.shareIconButton}
-            title="Facebook"
-            aria-label={a11y('share.platform.facebook')}
-          >
-            <FacebookIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('linkedin')}
-            className={styles.shareIconButton}
-            title="LinkedIn"
-            aria-label={a11y('common.accessibility.shareOnLinkedin')}
-          >
-            <LinkedInIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('instagram')}
-            className={styles.shareIconButton}
-            title="Instagram"
-            aria-label={a11y('share.platform.instagram')}
-          >
-            <InstagramIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('substack')}
-            className={styles.shareIconButton}
-            title="Substack"
-            aria-label={a11y('share.platform.substack')}
-          >
-            <SubstackIcon />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShare('copy')}
-            className={styles.shareIconButton}
-            data-state={shareState}
-            title={
-              shareState === 'copied'
-                ? chrome('share.copied')
-                : a11y('common.accessibility.copyToClipboard')
-            }
-            aria-label={a11y('common.accessibility.copyToClipboard')}
-          >
-            <LucideIcon icon={shareState === 'copied' ? Check : Link2} size="sm" />
-          </button>
+          </p>
         </div>
-        <p className={styles.shareFeedback} aria-live="polite">
-          {shareState === 'copied'
-            ? chrome('share.copied')
-            : shareState === 'failed'
-              ? chrome('share.copyFailed')
-              : ''}
-        </p>
-      </div>
-    </section>
+      </Disclosure>
+    </>
   );
 }

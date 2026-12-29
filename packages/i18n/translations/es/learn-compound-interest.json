@@ -66,14 +66,7 @@
     "afterTool": "¿Qué cambia si solo cambia la cantidad o el plazo?",
     "wrap": [
       "No necesitas una aplicación concreta para entender el interés compuesto. Un objetivo da significado a esa cifra. De eso hablaremos a continuación."
-    ],
-    "cta": {
-      "primary": "Volver al ejemplo",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "calculator": {
     "amountLabel": "Cantidad",

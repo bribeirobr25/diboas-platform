@@ -31,14 +31,7 @@
     "afterTool": "Do the terms say when the interest is charged?",
     "wrap": [
       "If a payment is overdue or unaffordable, a trusted local debt-advice service may help explain the choices. Next we put the six ideas together."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "quiz": {
     "q1": {

@@ -33,14 +33,7 @@
     "afterTool": "Wäre der Betrag auch bei einem anderen Einkommen möglich?",
     "wrap": [
       "Wie viel zurückgelegt werden kann, hängt davon ab, was verfügbar ist. Als Nächstes sprechen wir über den Unterschied zwischen Einkommen und Ausgaben."
-    ],
-    "cta": {
-      "primary": "Zurück zum Abschnitt mit dem Rechner",
-      "next": "Nächstes Gespräch: {title}",
-      "secondary": "Weitere Gespräche sind unterwegs",
-      "prev": "Vorheriges Gespräch: {title}",
-      "toolsHub": "Alle Geld-Rechner entdecken"
-    }
+    ]
   },
   "quiz": {
     "q1": {

@@ -11,14 +11,6 @@
     var(--spacing-lg);
 }
 
-@media (min-width: 768px) {
-  .hero[data-media='illustration'] {
-    grid-template-columns: 1fr var(--dimension-200);
-    align-items: end;
-    gap: var(--spacing-3xl);
-  }
-}
-
 .text {
   display: flex;
   flex-direction: column;
@@ -78,25 +70,18 @@
   width: 100%;
 }
 
-/* A small companion to the text, never a banner: the first question stays in view. */
+/* Wide and low, so that the first question stays in view. */
 .illustrationImg {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: var(--dimension-150);
-  object-fit: contain;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 2;
+  object-fit: cover;
   border-radius: var(--radius-lg-extra);
 }
 
 @media (max-width: 480px) {
   .illustrationImg {
-    height: var(--dimension-120);
-  }
-}
-
-@media (min-width: 768px) {
-  .illustrationImg {
-    width: 100%;
-    height: auto;
+    aspect-ratio: 5 / 2;
   }
 }

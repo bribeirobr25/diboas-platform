@@ -2,17 +2,18 @@
 
 import { useTranslation } from '@diboas/i18n/client';
 import { LESSON_SOURCES, type LessonSourceId } from '@/lib/learn';
+import { Disclosure } from '@/components/UI/Disclosure';
 import styles from './LessonThreeBeat.module.css';
 
-/** "Sources and further reading": always visible, never behind a button (docs #393). */
+/** "Sources and further reading": folded at first, all of it printed (docs #456, LUX-04). */
 export function LessonSources({ sources }: { sources: readonly LessonSourceId[] }) {
   const intl = useTranslation();
 
   return (
-    <section aria-labelledby="talk-sources-title" className={styles.closing}>
-      <h2 id="talk-sources-title" className={styles.closingTitle}>
-        {intl.formatMessage({ id: 'learn.redesign.reading.sources' })}
-      </h2>
+    <Disclosure
+      id="talk-sources-title"
+      title={intl.formatMessage({ id: 'learn.redesign.reading.sources' })}
+    >
       <p className={styles.sourceNote}>
         {intl.formatMessage({ id: 'learn.redesign.reading.sourceNote' })}
       </p>
@@ -25,6 +26,6 @@ export function LessonSources({ sources }: { sources: readonly LessonSourceId[] 
           </li>
         ))}
       </ul>
-    </section>
+    </Disclosure>
   );
 }

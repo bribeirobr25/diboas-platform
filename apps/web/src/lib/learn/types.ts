@@ -56,8 +56,6 @@ export interface LessonBlocks {
   beat3Tool: PanelTool;
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
   example?: LessonExample;
-  /** The talk brings its own closing heading (`beat3.closingTitle`) instead of the shared one. */
-  ownClosingTitle?: true;
   /**
    * Graded quiz: correct-option indexes (0-based), one per graded question
    * (Phase 3, RV-4). One source of truth for ALL locales; i18n carries only

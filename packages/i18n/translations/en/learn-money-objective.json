@@ -31,14 +31,7 @@
     "afterTool": "A target is a picture of a plan, not an obligation.",
     "wrap": [
       "A name helps you see what matters, but it doesn't fund the goal by itself. Next we talk about timing."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "quiz": {
     "q1": {

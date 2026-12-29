@@ -6,6 +6,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { analyticsService } from '@/lib/analytics';
+import { PRACTICE_APP_URL } from '@/config/practiceApp';
 import { LESSONS, LESSON_SOURCES } from '@/lib/learn';
 
 const { stub } = vi.hoisted(() => ({ stub: { messages: {} as Record<string, string> } }));
@@ -24,8 +25,9 @@ vi.mock('@/components/UI/LocaleLink', () => ({
     href,
     children,
     onClick,
-  }: React.PropsWithChildren<{ href: string; onClick?: () => void }>) => (
-    <a href={href} onClick={onClick}>
+    'aria-label': name,
+  }: React.PropsWithChildren<{ href: string; onClick?: () => void; 'aria-label'?: string }>) => (
+    <a href={href} onClick={onClick} aria-label={name}>
       {children}
     </a>
   ),
@@ -99,38 +101,39 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     ).toBeTruthy();
   });
 
-  it('should keep the quiz, sources and ending outside the tool part, in that order', () => {
+  it('should fold quiz, share and sources outside the tool part, closed, then end with one row (docs #456 LUX-04)', () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
     const beat3 = container.querySelector('#beat3') as Element;
-    const quiz = container.querySelector('fieldset') as Element;
-    const sources = screen.getByText('learn.redesign.reading.sources');
-    const explore = screen.getByText(
-      lesson.id === 'putting-it-together'
-        ? 'learn-putting-it-together.beat3.closingTitle'
-        : 'learn.redesign.reading.explore'
-    );
-    const button = screen.getByText(`${lesson.namespace}.beat3.cta.primary`);
+    const folds = [...container.querySelectorAll('details')];
+    expect(folds.map((d) => d.querySelector('summary h2')?.textContent)).toEqual([
+      'learn.quiz.title',
+      'learn.talkNav.share',
+      'learn.redesign.reading.sources',
+    ]);
+    for (const fold of folds) expect(fold.open).toBe(false);
     const nav = container.querySelector('nav[aria-label="learn.talkNav.label"]') as Element;
-    const practice = screen.getByText('learn.redesign.reading.practice');
-    const back = screen.getAllByText('learn.redesign.reading.back')[1];
-    // The optional Practice link is the last thing (docs #413).
-    const order = [beat3, quiz, sources, explore, button, nav, back, practice];
+    const order = [beat3, ...folds, nav];
     for (const el of order.slice(1)) expect(beat3.contains(el)).toBe(false);
     for (let i = 1; i < order.length; i += 1)
       expect(
         order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING
       ).toBeTruthy();
+    expect(nav.nextElementSibling).toBeNull();
     const urls = [...container.querySelectorAll('a[hreflang="en"]')].map((a) =>
       a.getAttribute('href')
     );
     expect(urls).toEqual(lesson.sources.map((id) => LESSON_SOURCES[id]));
   });
-
-  it('should offer the way back at the top and the end, telling the two apart', () => {
+  it('should offer the way back at the top, and at the end where a neighbour is missing', () => {
     render(<LessonThreeBeat lesson={lesson} />);
-    const links = screen.getAllByText('learn.redesign.reading.back');
-    expect(links).toHaveLength(2);
-    for (const link of links) {
+    const top = screen.getAllByText('learn.redesign.reading.back');
+    expect(top).toHaveLength(1);
+    expect(top[0].closest('a')?.getAttribute('href')).toBe('/learn/conversations');
+    fireEvent.click(top[0]);
+    const end = screen.queryAllByText('learn.talkNav.all');
+    const at = SERIES.indexOf(lesson.slug);
+    expect(end).toHaveLength(at === 0 || at === SERIES.length - 1 ? 1 : 0);
+    for (const link of end) {
       expect(link.closest('a')?.getAttribute('href')).toBe('/learn/conversations');
       fireEvent.click(link);
     }
@@ -138,15 +141,14 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       .map(([event]) => event.parameters)
       .filter((p) => p?.target === 'all-talks')
       .map((p) => p?.position);
-    expect(sent).toEqual(['top', 'end']);
+    expect(sent).toEqual(['top', ...end.map(() => 'end')]);
   });
-
-  it('should say beside the Practice link that it uses play money', () => {
-    render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
-    const link = screen.getByText('learn.redesign.reading.practice');
-    expect(link.nextElementSibling?.textContent).toBe('learn.redesign.reading.practiceNote');
+  it('should offer no Practice promotion at the end of a talk (founder 2026-12-29)', () => {
+    const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+    expect([...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).not.toContain(
+      PRACTICE_APP_URL
+    );
   });
-
   it('should frame only the paragraph the registry names as the worked example', () => {
     // Five paragraphs in every list, so a wrong list or index shows.
     stub.messages = Object.fromEntries(paragraphs(lesson.namespace).map((id) => [id, 'x']));
@@ -193,18 +195,6 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     );
   });
 
-  it('should lead the end button to the part that holds the tool', () => {
-    const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
-    const target = screen
-      .getByText(`${lesson.namespace}.beat3.cta.primary`)
-      .closest('a')
-      ?.getAttribute('href');
-    expect(target).toMatch(/^#/);
-    expect(container.querySelector(target as string)?.contains(container.querySelector(TOOL))).toBe(
-      true
-    );
-  });
-
   it('should open its calculator in place, count that once, and count leaving for the tool page', async () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} />);
     const button = container.querySelector('#beat3 button[aria-expanded]');
@@ -233,22 +223,28 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     ]);
   });
 
-  it('should lead back to the talk before and on to the talk after', () => {
+  it('should lead back to the talk before and on to the talk after, in one row, naming them for the ear', () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} />);
     const at = SERIES.indexOf(lesson.slug);
     const links = [...container.querySelectorAll('nav[aria-label="learn.talkNav.label"] a')];
-    const expected = [SERIES[at - 1], SERIES[at + 1]].flatMap((s) => (s ? [`/learn/${s}`] : []));
-    if (at === SERIES.length - 1) expected.push('/tools');
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(expected);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      at > 0 ? `/learn/${SERIES[at - 1]}` : '/learn/conversations',
+      at < SERIES.length - 1 ? `/learn/${SERIES[at + 1]}` : '/learn/conversations',
+    ]);
+    // Each named with its own label and the exact neighbour's title; "All talks" needs no title.
+    const idOf = (slug: string) => talks.find((t) => t.slug === slug)!.id;
+    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual([
+      at > 0 ? `learn.talkNav.previous: learn.arc.${idOf(SERIES[at - 1])}.title` : null,
+      at < SERIES.length - 1 ? `learn.talkNav.next: learn.arc.${idOf(SERIES[at + 1])}.title` : null,
+    ]);
     track.mockClear();
     for (const link of links) fireEvent.click(link);
     expect(track.mock.calls.map(([event]) => event.parameters?.target)).toEqual([
-      ...(at > 0 ? ['prev-talk'] : []),
-      at === SERIES.length - 1 ? 'tools' : 'next-talk',
+      at > 0 ? 'prev-talk' : 'all-talks',
+      at < SERIES.length - 1 ? 'next-talk' : 'all-talks',
     ]);
   });
-
-  it('should watch the block with the end button, after the quiz and sources, for "finished"', () => {
+  it('should watch the row back and on, after the folded parts, for "finished"', () => {
     const watched: Element[] = [];
     vi.stubGlobal(
       'IntersectionObserver',
@@ -260,18 +256,34 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
         unobserve() {}
       }
     );
-    render(<LessonThreeBeat lesson={lesson} />);
-    const button = screen.getByText(`${lesson.namespace}.beat3.cta.primary`).closest('a');
-    // The link watches itself for prefetching; the page watches the block around it.
-    const group = watched.filter((el) => el !== button && el.contains(button));
+    const { container } = render(<LessonThreeBeat lesson={lesson} />);
+    const nav = container.querySelector('nav[aria-label="learn.talkNav.label"]') as Element;
+    const group = watched.filter((el) => el.contains(nav) && el !== nav && el.tagName === 'DIV');
     expect(group).toHaveLength(1);
-    expect(group[0].querySelector('fieldset, nav')).toBeNull();
-    expect(group[0].contains(screen.getByText('learn.redesign.reading.practice'))).toBe(false);
+    expect(group[0].querySelector('details, fieldset')).toBeNull();
   });
 
-  it('should give only the last talk the link to every tool', () => {
-    render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
-    const hub = screen.queryByText(new RegExp(`${lesson.namespace}\\.beat3\\.cta\\.toolsHub`));
-    expect(Boolean(hub)).toBe(!lesson.next);
+  it('should count "finished" once, when the row comes into view, however often it is seen', () => {
+    let seen: ((entries: Partial<IntersectionObserverEntry>[]) => void) | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          seen = callback;
+        }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      }
+    );
+    render(<LessonThreeBeat lesson={lesson} />);
+    track.mockClear();
+    seen!([{ isIntersecting: false }]);
+    expect(track).not.toHaveBeenCalled();
+    seen!([{ isIntersecting: true }]);
+    seen!([{ isIntersecting: true }]);
+    expect(track.mock.calls.map(([e]) => [e.name, e.parameters?.lessonId])).toEqual([
+      ['learn_lesson_completed', lesson.id],
+    ]);
   });
 });

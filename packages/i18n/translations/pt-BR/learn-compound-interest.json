@@ -66,14 +66,7 @@
     "afterTool": "O que muda quando só o valor ou o prazo muda?",
     "wrap": [
       "Você não precisa de um aplicativo específico para entender os juros compostos. Uma meta dá sentido àquele número. É o assunto da próxima conversa."
-    ],
-    "cta": {
-      "primary": "Voltar ao exemplo",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "calculator": {
     "amountLabel": "Valor",

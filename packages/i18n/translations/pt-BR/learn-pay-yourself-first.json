@@ -31,14 +31,7 @@
     "afterTool": "O que acontece com a sobra se o essencial muda?",
     "wrap": [
       "Falamos de quando separar, não de guardar antes de pagar as contas. No próximo papo, vamos entender o que uma porcentagem representa."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

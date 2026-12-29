@@ -31,14 +31,7 @@
     "afterTool": "What happens to the surplus if essentials change?",
     "wrap": [
       "We've looked at timing, not told anyone to save before paying bills. In the next conversation, we look at how percentages describe a possible amount."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "quiz": {
     "q1": {

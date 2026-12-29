@@ -33,14 +33,7 @@
     "afterTool": "O valor ainda caberia se a renda mudasse?",
     "wrap": [
       "Quanto dá para guardar depende do dinheiro disponível. No próximo papo, falamos sobre a diferença entre renda e despesas."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

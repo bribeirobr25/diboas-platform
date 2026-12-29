@@ -61,7 +61,11 @@
     "watchOnYouTube": "Watch on YouTube"
   },
   "talkNav": {
-    "label": "Conversation navigation"
+    "label": "Conversation navigation",
+    "previous": "Previous talk",
+    "next": "Next talk",
+    "all": "All talks",
+    "share": "Share"
   },
   "bitcoinHistory": {
     "kicker": "Interactive timeline",
@@ -104,10 +108,7 @@
       "sourceNote": "Educational references; rules and protections may vary by country.",
       "back": "Back to all conversations",
       "backToLearn": "Back to Learn",
-      "practice": "Try Practice (optional)",
-      "practiceNote": "Practice uses fictitious credits, not real money.",
       "quizNote": "Your answers are for learning, not an assessment of your finances.",
-      "explore": "Keep exploring",
       "disclosure": "I run diBoaS. Check the math yourself; this conversation is educational, not financial advice.",
       "exampleCaption": "Worked example"
     },
