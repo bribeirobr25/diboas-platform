@@ -21,7 +21,6 @@
     "whyItMatters": "Warum das wichtig ist",
     "limits": "Was uns das nicht sagt",
     "sources": "Quellen und Belege",
-    "illustration": "Eigene redaktionelle Illustration (keine historische Aufnahme)",
     "search": "Geschichten suchen",
     "searchPlaceholder": "Thema, Ort oder Name",
     "filterPeriod": "Nach Zeitraum filtern",
@@ -44,6 +43,11 @@
     "bceYear": "{year} v. Chr.",
     "ruler": "Geschichten der Zeitleiste",
     "originalSource": "Originalquelle",
-    "aiGenerated": "KI-generiert"
+    "aiGenerated": "KI-generiert",
+    "licencePublicDomain": "Gemeinfrei",
+    "licencePublicDomainMet": "Gemeinfrei, The Met Open Access (CC0)",
+    "licencePublicDomainUsGovernment": "Gemeinfrei, Werk der Regierung der Vereinigten Staaten",
+    "licenceNoKnownRestrictionsLoc": "Keine bekannten Einschränkungen (Library of Congress)",
+    "licenceUnrestrictedNara": "Uneingeschränkt, US-Nationalarchiv"
   }
 }

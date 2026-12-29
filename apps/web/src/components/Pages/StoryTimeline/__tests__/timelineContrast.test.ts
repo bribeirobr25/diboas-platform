@@ -1,6 +1,6 @@
 /**
  * Text (4.5:1) and control (3:1) contrast of every story timeline's colour pairs, from the tokens; tokens only; and each
- * palette whole, worn by the page and by its dialogs (which stand outside the page), on the ground of its own drawings.
+ * palette whole, worn by the page and by its dialogs (which stand outside the page); and no drawing left on any timeline.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -68,13 +68,6 @@ const ratio = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-/** How many drawings each timeline still has while plan L25 replaces them with photographs and AI illustrations. */
-const DRAWINGS_LEFT: Record<string, number> = {
-  'gold-history': 0,
-  'payment-history': 9,
-  'financial-crises': 12,
-};
-
 describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) => {
   const own = palette(namespace);
 
@@ -115,19 +108,10 @@ describe.each(TIMELINES)('the colours of $namespace', ({ namespace, events }) =>
     );
   });
 
-  it('should stand on the ground of its own drawings, so that a drawing has no visible edge', () => {
-    const drawings = events.filter((e) => e.image.kind === 'drawing');
-    // Plan L25 replaces the drawings timeline by timeline: Gold has none left. A drawing that came back would be held
-    // here too, and must then stand on the ground.
-    expect(drawings.length).toBe(DRAWINGS_LEFT[namespace]);
-    const ground = colour(own.get('timeline-ground') as string).toLowerCase();
-    for (const { image } of drawings)
-      expect(
-        readFileSync(path.join(WEB, 'public', image.file), 'utf8').match(
-          /<rect width="1440" height="810" fill="(#[0-9a-f]{6})"/i
-        )?.[1],
-        image.file
-      ).toBe(ground);
+  it('should hold no drawing any more: every picture is a photograph, an original or an AI illustration (plan L25)', () => {
+    expect(
+      events.filter((e) => !['original', 'photo', 'illustration'].includes(e.image.kind))
+    ).toEqual([]);
   });
 });
 
@@ -145,9 +129,7 @@ describe('the style of a story timeline', () => {
   it('should never draw a photograph or an illustration larger than its own pixels (plan L25)', () => {
     const picture = readFileSync(path.resolve(__dirname, '../TimelinePicture.tsx'), 'utf8');
     const flat = picture.replace(/\s+/g, ' ');
-    expect(flat).toMatch(
-      /style=\{\s?image\.kind === 'drawing' \? undefined : \{ maxWidth: image\.width, maxHeight: image\.height \}\s?\}/
-    );
+    expect(flat).toMatch(/style=\{\{ maxWidth: image\.width, maxHeight: image\.height \}\}/);
   });
 
   it('should take every size and named colour from a token too', () => {

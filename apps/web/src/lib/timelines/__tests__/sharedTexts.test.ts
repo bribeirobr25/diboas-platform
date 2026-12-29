@@ -1,6 +1,6 @@
 /**
  * The interface texts every story timeline shares (`story-timeline`): the same labels in every language, as approved
- * with the gold timeline (docs #392), translated, and with the honest words about drawings and advice in place.
+ * with the gold timeline (docs #392), translated, and with the honest words about advice in place.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -10,34 +10,27 @@ import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { ADVICE, HOUSE_STYLE } from './textRules';
 
 type Texts = Record<string, string>;
+const ROOT = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
 const texts = (locale: string): { formats: Texts; ui: Texts } =>
-  JSON.parse(
-    readFileSync(
-      path.resolve(
-        __dirname,
-        `../../../../../../packages/i18n/translations/${locale}/story-timeline.json`
-      ),
-      'utf8'
-    )
-  );
+  JSON.parse(readFileSync(path.join(ROOT, locale, 'story-timeline.json'), 'utf8'));
 const hash = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 /** Fingerprints of the approved texts. A changed word changes one on purpose. */
 const APPROVED: Record<string, Record<string, string>> = {
-  en: { formats: '9ffe964f9b188312', ui: '31bdc5bb4a2e8597' },
-  'pt-BR': { formats: 'e234c37425ad219e', ui: '6354729c0bf99589' },
-  es: { formats: '6aa7674b99ded54e', ui: '618729d7a49d445f' },
-  de: { formats: '5178f271481530c5', ui: '78901fc93bdf3e05' },
+  en: { formats: '9ffe964f9b188312', ui: '70fdd435221a46e7' },
+  'pt-BR': { formats: 'e234c37425ad219e', ui: '96ffc174ccc3b120' },
+  es: { formats: '6aa7674b99ded54e', ui: '54a80533c9246b69' },
+  de: { formats: '5178f271481530c5', ui: '69ab6b9f736d8c9c' },
 };
 /** Patterns that are rightly the same as in English. */
 const SAME = ['approxYear', 'credit'];
 const placeholders = (text: string) => (text.match(/\{\w+/g) ?? []).sort();
-/** "Not financial advice" and "not a historical image", as approved per language. */
-const HONEST: Record<string, [disclaimer: string, drawing: string]> = {
-  en: ['not financial advice', 'not a historical image'],
-  'pt-BR': ['não orientação financeira', 'não é uma imagem histórica'],
-  es: ['no asesoramiento financiero', 'no es una imagen histórica'],
-  de: ['keine Finanzberatung', 'keine historische Aufnahme'],
+/** "Not financial advice", as approved per language. */
+const HONEST: Record<string, string> = {
+  en: 'not financial advice',
+  'pt-BR': 'não orientação financeira',
+  es: 'no asesoramiento financiero',
+  de: 'keine Finanzberatung',
 };
 
 describe.each(SUPPORTED_LOCALES)('shared timeline texts in %s', (locale) => {
@@ -73,9 +66,23 @@ describe.each(SUPPORTED_LOCALES)('shared timeline texts in %s', (locale) => {
     );
   });
 
-  it('should say that drawings are not historical and that nothing here is advice', () => {
-    const [disclaimer, drawing] = HONEST[locale];
-    expect(ui.disclaimer).toContain(disclaimer);
-    expect(ui.illustration).toContain(drawing);
+  it("should say that nothing here is advice, and write the line under a picture in Bitcoin History's own words", () => {
+    expect(ui.disclaimer).toContain(HONEST[locale]);
+    // The founder, 2026-12-29: the line under a picture as Bitcoin History writes it (plan L25).
+    const btc = JSON.parse(
+      readFileSync(path.join(ROOT, locale, 'btc-history-ui.json'), 'utf8')
+    ).credit;
+    expect([ui.originalSource, ui.aiGenerated]).toEqual([btc.originalSource, btc.aiGenerated]);
+    // "Public domain" in Bitcoin History's own words (btc-history-images), found in the visual check of PR 4b.
+    expect(ui.licencePublicDomain).toBe(PUBLIC_DOMAIN[locale]);
+    expect(ui).not.toHaveProperty('illustration');
   });
 });
+
+/** "Public domain" as Bitcoin History writes it in each language. */
+const PUBLIC_DOMAIN: Record<string, string> = {
+  en: 'Public domain',
+  'pt-BR': 'Domínio público',
+  es: 'Dominio público',
+  de: 'Gemeinfrei',
+};

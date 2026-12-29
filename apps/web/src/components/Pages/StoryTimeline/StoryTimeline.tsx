@@ -146,7 +146,7 @@ export function StoryTimeline({ timeline }: { timeline: TimelineDefinition }) {
             onOpen={() => openOverlay('story')}
           />
           <p id={CAPTION_ID} className={styles.stageCaption}>
-            {story.caption ?? t('story-timeline.ui.illustration')}
+            {story.caption}
           </p>
         </div>
 

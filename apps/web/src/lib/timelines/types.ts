@@ -14,10 +14,6 @@ interface TimelinePictureFile {
   /** Checksum of the served file; the media test re-hashes it. */
   sha256: string;
 }
-/** Drawn for the page: always labelled as not historical. */
-export interface TimelineDrawing extends TimelinePictureFile {
-  kind: 'drawing';
-}
 /** A museum object, photograph or document, served as the holder gave it, with the rights read at the holder. */
 export interface TimelineOriginal extends TimelinePictureFile {
   kind: 'original';
@@ -49,8 +45,7 @@ export interface TimelineIllustration extends TimelinePictureFile, TimelineDeriv
   kind: 'illustration';
 }
 
-export type TimelineImage =
-  TimelineDrawing | TimelineOriginal | TimelinePhoto | TimelineIllustration;
+export type TimelineImage = TimelineOriginal | TimelinePhoto | TimelineIllustration;
 
 export interface TimelineEvent {
   id: string;

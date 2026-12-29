@@ -128,9 +128,9 @@ export function TimelineStoryDialog({
           <p className={styles.storyLead}>{story.lead}</p>
         </header>
         <figure className={styles.figure}>
-          {/* Drawings and AI illustrations are wide pictures: their frame keeps the story text on a tablet's first screen. */}
+          {/* AI illustrations are wide pictures: their frame keeps the story text on a tablet's first screen. */}
           <div
-            className={`${styles.frame} ${image.kind === 'drawing' || image.kind === 'illustration' ? styles.frameDrawing : ''}`}
+            className={`${styles.frame} ${image.kind === 'illustration' ? styles.frameWide : ''}`}
           >
             <TimelinePicture story={story} sizes="(min-width: 1000px) 520px, 100vw" />
           </div>

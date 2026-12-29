@@ -21,7 +21,6 @@
     "whyItMatters": "Por qué importa",
     "limits": "Lo que esto no nos dice",
     "sources": "Fuentes y evidencias",
-    "illustration": "Ilustración editorial original (no es una imagen histórica)",
     "search": "Buscar historias",
     "searchPlaceholder": "Tema, lugar o nombre",
     "filterPeriod": "Filtrar por período",
@@ -44,6 +43,11 @@
     "bceYear": "{year} a. C.",
     "ruler": "Historias de la línea temporal",
     "originalSource": "Fuente original",
-    "aiGenerated": "Generado con IA"
+    "aiGenerated": "Generado con IA",
+    "licencePublicDomain": "Dominio público",
+    "licencePublicDomainMet": "Dominio público, The Met Open Access (CC0)",
+    "licencePublicDomainUsGovernment": "Dominio público, obra del Gobierno de los Estados Unidos",
+    "licenceNoKnownRestrictionsLoc": "Sin restricciones conocidas (Library of Congress)",
+    "licenceUnrestrictedNara": "Sin restricciones, Archivos Nacionales de EE. UU."
   }
 }

@@ -17,6 +17,9 @@ function decodes(
   file: string,
   text = readFileSync(file, 'utf8')
 ): { line: number; guarded: boolean }[] {
+  // Parsing every web source timed out at 5 s under coverage (2026-12-29, as the replay scan did on 2026-12-22). A call
+  // the parser finds is written in the raw text too, so a file without the name is skipped unparsed.
+  if (!text.includes('decodeURIComponent')) return [];
   const source = parseSource(text, file);
   const found: { line: number; guarded: boolean }[] = [];
   const visit = (node: ts.Node, inTry: boolean) => {
@@ -43,17 +46,24 @@ function decodes(
   return found;
 }
 
-describe('decodeURIComponent (robustness R-9)', () => {
+/* A whole-tree source scan: its own timeout under coverage (COV-1), like the other scans. */
+describe('decodeURIComponent (robustness R-9)', { timeout: 30_000 }, () => {
   const files = sourceFiles.filter((f) => !/__tests__|\.test\.|\.stories\./.test(f));
+  // Each file read and parsed once for both checks.
+  const found = new Map<string, ReturnType<typeof decodes>>();
+  const decodesIn = (f: string) => {
+    if (!found.has(f)) found.set(f, decodes(f));
+    return found.get(f)!;
+  };
 
   it('should be read in the files that decode', () => {
-    const decoding = files.filter((f) => decodes(f).length > 0);
+    const decoding = files.filter((f) => decodesIn(f).length > 0);
     expect(decoding.length).toBeGreaterThanOrEqual(5);
   });
 
   it('should never run outside a try/catch', () => {
     const open = files.flatMap((f) =>
-      decodes(f)
+      decodesIn(f)
         .filter((d) => !d.guarded)
         .map((d) => `${path.relative(SRC, f)}:${d.line}`)
     );
