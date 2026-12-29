@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { addDays, dayMs, sessionsInWeek } from '../etf-daily/calendar.mjs';
+import { FETCHED_SOURCES } from './source-registry.mjs';
+import { storeSeriesFor } from './store-inputs.mjs';
 
 /**
  * The newest row of these says which week the store has completed. Bitcoin is one of them so that
@@ -96,4 +98,37 @@ export function heldInStore(root) {
     }
   }
   return held;
+}
+
+/**
+ * What a stale reading of the store as it stands means (5.1198). A series is stale when its newest
+ * row is older than its limit at `at`; it is held only when the check report that holds its rows is
+ * newer than that row (an old report says nothing about a later gap). `held` when every stale series
+ * is held: the Saturday view must still run, and G fails naming them. Otherwise `stale`: G stops as
+ * before. Never a pass: the caller only reaches this after a failed freshness check.
+ *
+ * @param {Record<string, { series: Array<[Date, number]> }>} sources from `readStoreInputs`
+ * @param {Date} at the clock of the failed check
+ * @param {Record<string, { held: number, report: string }>} heldRows from `heldInStore`
+ * @returns {{ kind: 'held' | 'stale', stale: string[], held: string[], notHeld: string[] }} store ids
+ */
+export function classifyStale(sources, at, heldRows) {
+  const day = 86_400_000;
+  const reportTime = (f) =>
+    Date.parse(
+      `${f.slice(0, 4)}-${f.slice(4, 6)}-${f.slice(6, 8)}T${f.slice(9, 11)}:${f.slice(11, 13)}:${f.slice(13, 15)}Z`
+    );
+  const stale = [];
+  const held = [];
+  for (const s of FETCHED_SOURCES) {
+    const last = sources[s.key]?.series?.at(-1)?.[0];
+    if (!s.recencyMaxDays || !(last instanceof Date)) continue;
+    if ((at - last) / day <= s.recencyMaxDays) continue;
+    const id = storeSeriesFor(s);
+    stale.push(id);
+    const h = heldRows[id];
+    if (h && reportTime(h.report) > last.getTime()) held.push(id);
+  }
+  const notHeld = stale.filter((id) => !held.includes(id));
+  return { kind: stale.length && !notHeld.length ? 'held' : 'stale', stale, held, notHeld };
 }

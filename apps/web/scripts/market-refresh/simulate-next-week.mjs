@@ -81,7 +81,12 @@ import {
   strictFridayCloses,
 } from './lib/regime-engine.mjs';
 import { readStoreInputs, storeSeriesFor } from './lib/store-inputs.mjs';
-import { asCollectedOnSaturday, heldInStore, movedAWeek } from './lib/saturday-store.mjs';
+import {
+  asCollectedOnSaturday,
+  classifyStale,
+  heldInStore,
+  movedAWeek,
+} from './lib/saturday-store.mjs';
 import { FETCHED_SOURCES, SCORE_SOURCES } from './lib/source-registry.mjs';
 import { assertMarketSourcesQuality, resolveEtfSignals } from './lib/market-sources.mjs';
 import {
@@ -917,7 +922,13 @@ function storeBackedWeek(storeArg) {
         // the store's check report, as the collection writes it: newer rows held for their check
         fs.mkdirSync(path.join(tmp, name, 'checks'), { recursive: true });
         fs.writeFileSync(
-          path.join(tmp, name, 'checks', '20260101T000000Z.json'),
+          // dated as the Tuesday top-up's report, after the rows it holds back
+          path.join(
+            tmp,
+            name,
+            'checks',
+            `${today.toISOString().slice(0, 10).replace(/-/g, '')}T092356Z.json`
+          ),
           JSON.stringify({ series: Object.entries(held).map(([id, n]) => ({ id, held: n })) })
         );
       }
@@ -1010,22 +1021,25 @@ function storeBackedWeek(storeArg) {
           from: '2023-01-01',
           storeCommit: '0'.repeat(40),
         });
-        const stale = FETCHED_SOURCES.filter(
-          (s) => (asStoredAt - sources[s.key].series.at(-1)[0]) / DAY_MS > s.recencyMaxDays
-        ).map(storeSeriesFor);
-        const notHeld = stale.filter((id) => !held[id]);
-        if (!stale.length || notHeld.length)
+        const verdict = classifyStale(sources, asStoredAt, held);
+        if (verdict.kind !== 'held')
           fail(
-            `${e.message} — stale and not held: ${notHeld.join(', ') || 'none'}${stale.length > notHeld.length ? `; held for their check: ${stale.filter((id) => held[id]).join(', ')}` : ''}`
+            `${e.message} — stale and not held: ${verdict.notHeld.join(', ') || 'none'}${verdict.held.length ? `; held for their check: ${verdict.held.join(', ')}` : ''}`
           );
-        heldFailure = `${label}: as stored, ${stale.map((id) => `${id} reads as stale because the store holds ${held[id].held} newer row(s) until their check publishes them (checks/${held[id].report})`).join('; ')}`;
+        heldFailure = `${label}: as stored, ${verdict.held.map((id) => `${id} reads as stale because the store holds ${held[id].held} newer row(s) until their check publishes them (checks/${held[id].report})`).join('; ')}`;
       }
       const moved = path.join(tmp, name, 'daily');
       fs.mkdirSync(moved, { recursive: true });
       for (const [id, csv] of Object.entries(movedAWeek(csvById)))
         fs.writeFileSync(path.join(moved, `${id}.csv`), csv);
       // 16:00 UTC: the collection starts 09:23 and has run hours late
-      check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));
+      try {
+        check(label, path.join(tmp, name), new Date(`${shiftDay(saturday, 7)}T16:00:00Z`));
+      } catch (e) {
+        // the held note is not lost when the Saturday view fails too
+        if (heldFailure) fail(`${e.message} — and ${heldFailure}`);
+        throw e;
+      }
       if (heldFailure)
         fail(
           `${heldFailure}. The Saturday view passes; the store-read score would wait for those checks.`

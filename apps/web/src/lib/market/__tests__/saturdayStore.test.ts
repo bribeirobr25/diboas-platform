@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   asCollectedOnSaturday,
   completedWeek,
+  classifyStale,
   heldInStore,
   movedAWeek,
 } from '../../../../scripts/market-refresh/lib/saturday-store.mjs';
@@ -156,5 +157,55 @@ describe('heldInStore: rows the store holds until their check publishes them (5.
       '20261230T090000Z.json': { series: [{ held: 3 }, { id: 'btc', held: 'many' }] },
     });
     expect(heldInStore(root)).toEqual({ gold_spot: { held: 1, report: '20261226T154724Z.json' } });
+  });
+});
+
+describe('classifyStale: a stale store read as held only when every stale series is held (5.1198)', () => {
+  const at = new Date('2026-12-29T00:00:00Z');
+  const series = (...days: string[]) => ({
+    series: days.map((d) => [new Date(`${d}T00:00:00Z`), 1] as [Date, number]),
+  });
+  const sources = (over: Record<string, unknown> = {}) => ({
+    btc: series('2026-12-28'),
+    us10y: series('2026-12-24'),
+    dxy: series('2026-12-24'),
+    m2: series('2026-11-01'),
+    nasdaq: series('2026-12-24'),
+    gold: series('2026-12-24'),
+    ...over,
+  });
+  const gold = { gold_spot: { held: 2, report: '20261229T092356Z.json' } };
+
+  it('should call held gold alone held, by its store id', () => {
+    expect(classifyStale(sources({ gold: series('2026-12-23') }), at, gold)).toEqual({
+      kind: 'held',
+      stale: ['gold_spot'],
+      held: ['gold_spot'],
+      notHeld: [],
+    });
+  });
+  it('should call held gold with a really stale yield stale, naming the yield as not held', () => {
+    const v = classifyStale(
+      sources({ gold: series('2026-12-23'), us10y: series('2026-12-01') }),
+      at,
+      gold
+    );
+    expect(v).toMatchObject({ kind: 'stale', held: ['gold_spot'], notHeld: ['us10y'] });
+  });
+  it('should call a stale series with nothing held stale', () => {
+    expect(classifyStale(sources({ us10y: series('2026-12-01') }), at, {})).toMatchObject({
+      kind: 'stale',
+      notHeld: ['us10y'],
+    });
+  });
+  it("should not count a check report older than the series' last row as holding it", () => {
+    const old = { gold_spot: { held: 2, report: '20261201T000000Z.json' } };
+    expect(classifyStale(sources({ gold: series('2026-12-23') }), at, old)).toMatchObject({
+      kind: 'stale',
+      notHeld: ['gold_spot'],
+    });
+  });
+  it('should never call a store with nothing stale held (a failure that is not about freshness)', () => {
+    expect(classifyStale(sources(), at, gold).kind).toBe('stale');
   });
 });
