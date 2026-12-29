@@ -61,7 +61,11 @@
     "watchOnYouTube": "Assistir no YouTube"
   },
   "talkNav": {
-    "label": "Navegação dos papos"
+    "label": "Navegação dos papos",
+    "previous": "Papo anterior",
+    "next": "Próximo papo",
+    "all": "Todos os papos",
+    "share": "Compartilhar"
   },
   "bitcoinHistory": {
     "kicker": "Linha do tempo interativa",
@@ -104,10 +108,7 @@
       "sourceNote": "Referências educativas; as regras e proteções podem variar de país para país.",
       "back": "Voltar para todos os papos",
       "backToLearn": "Voltar para a área de aprendizado",
-      "practice": "Experimentar o Modo Prática (opcional)",
-      "practiceNote": "O Modo Prática usa créditos fictícios, não dinheiro real.",
       "quizNote": "As respostas servem para aprender, não para avaliar suas finanças.",
-      "explore": "Continue explorando",
       "disclosure": "Eu sou responsável pela diBoaS. Confira as contas por conta própria; este papo é educativo, não uma recomendação financeira.",
       "exampleCaption": "Exemplo com números fictícios"
     },

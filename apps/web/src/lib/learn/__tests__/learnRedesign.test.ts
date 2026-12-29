@@ -119,12 +119,6 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
 });
 
 // Docs #413. Written by hand, never read from the catalogue under test.
-const TOOL_SECTION: Record<string, [talk1: string, others: string]> = {
-  en: ['Back to the example', 'Back to the tool section'],
-  'pt-BR': ['Voltar ao exemplo', 'Voltar à seção da ferramenta'],
-  es: ['Volver al ejemplo', 'Volver a la sección de la herramienta'],
-  de: ['Zurück zum Beispiel', 'Zurück zum Abschnitt mit dem Rechner'],
-};
 /** Shared labels of `learn.json`: the example's caption, Talk 1's three lines, its date line. */
 const LABELS: Record<string, [caption: string, lines: string[], updated: string]> = {
   en: [
@@ -191,13 +185,6 @@ const LEGAL_LINES: Record<string, [disclosure: string, lesson: string, toolPages
 describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (locale) => {
   const talks = Object.values(LESSONS);
 
-  it('should name the part the end button leads to: the example in Talk 1, else the tool section', () => {
-    for (const talk of talks)
-      expect(at(read(locale, talk.namespace), 'beat3.cta.primary'), talk.id).toBe(
-        TOOL_SECTION[locale][talk.id === 'compound-interest' ? 0 : 1]
-      );
-  });
-
   it('should frame a paragraph with real amounts as the worked example, with a result in bold', () => {
     for (const talk of talks) {
       const { example } = talk.blocks;
@@ -215,14 +202,12 @@ describe.each(SUPPORTED_LOCALES.map((l) => [l] as const))('docs #413 · %s', (lo
     }
   });
 
-  it('should have a closing heading of its own exactly where the registry says so', () => {
-    for (const talk of talks)
-      expect(Boolean(at(read(locale, talk.namespace), 'beat3.closingTitle')), talk.id).toBe(
-        Boolean(talk.blocks.ownClosingTitle)
-      );
-    expect(talks.filter((t) => t.blocks.ownClosingTitle).map((t) => t.id)).toEqual([
-      'putting-it-together',
-    ]);
+  it('should keep no end button and no own closing heading: one row back and on ends every talk (founder 2026-12-29)', () => {
+    for (const talk of talks) {
+      const beat3 = read(locale, talk.namespace).beat3 as Json;
+      expect(beat3.cta, talk.id).toBeUndefined();
+      expect(beat3.closingTitle, talk.id).toBeUndefined();
+    }
   });
 
   it('should give every talk its own search title and description, and one name everywhere else', () => {

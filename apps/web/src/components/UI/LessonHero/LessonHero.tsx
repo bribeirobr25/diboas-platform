@@ -104,9 +104,9 @@ export function LessonHero({
             alt={illustrationAlt}
             width={1200}
             height={675}
-            // A small decorative picture (docs #393): its real size, and no preload ahead of the title.
+            // Wide and low under the text (docs #456, LUX-03), and no preload ahead of the title.
             loading="eager"
-            sizes="(max-width: 480px) 214px, (max-width: 767px) 267px, 200px"
+            sizes="(min-width: 800px) 760px, 100vw"
             className={styles.illustrationImg}
           />
         )}

@@ -66,14 +66,7 @@
     "afterTool": "What changes when only the amount or time changes?",
     "wrap": [
       "You don't need a particular app to understand how compounding works. A goal gives the number a meaning; that is our next conversation."
-    ],
-    "cta": {
-      "primary": "Back to the example",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "calculator": {
     "amountLabel": "Amount",

@@ -42,7 +42,9 @@ test.describe('All conversations (/en/learn/conversations)', () => {
 });
 
 test.describe('Talk page (/en/learn/compound-interest)', () => {
-  test('renders the three beats, the quiz, and the education-first CTA group', async ({ page }) => {
+  test('renders the three beats, the folded quiz, share and sources, and one row back and on', async ({
+    page,
+  }) => {
     await page.goto('/en/learn/compound-interest');
     await settled(page);
 
@@ -51,19 +53,18 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
       await expect(page.locator(`#${beat}`)).toBeAttached();
     }
 
-    // Quiz: one fieldset per graded question (registry-driven; Talk 1 = 2),
-    // no input elements anywhere in it (the reflection is never a capture).
-    const quiz = page.locator('section[aria-labelledby="talk-quiz-title"]');
-    await expect(quiz).toBeAttached();
+    // Quiz, share and sources are closed parts of their own (docs #456 LUX-04), outside #beat3.
+    const folds = page.locator('main details');
+    await expect(folds).toHaveCount(3);
+    for (const fold of await folds.all()) await expect(fold).not.toHaveAttribute('open', '');
+    const quiz = page.locator('details:has(#talk-quiz-title)');
     await expect(quiz.locator('fieldset')).toHaveCount(2);
     await expect(quiz.locator('input, textarea, select')).toHaveCount(0);
+    await expect(page.locator('#beat3 details, #beat3 fieldset')).toHaveCount(0);
 
-    // The quiz and the ending sit outside #beat3, so "back to the tool" lands on the tool.
-    await expect(page.locator('#beat3 fieldset')).toHaveCount(0);
-    await expect(page.locator('a[href="#beat3"]').last()).toBeAttached();
-
-    // A way back to Learn at the top and at the end.
+    // A way back to Learn at the top, and in the end row where Talk 1 has no talk before it; no Practice promotion.
     await expect(page.locator('main a[href$="/en/learn/conversations"]')).toHaveCount(2);
+    await expect(page.locator('main a[href*="app.diboas.com"]')).toHaveCount(0);
   });
 
   test('names each amount in the habit table by its own column', async ({ page }) => {
@@ -81,7 +82,8 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
     await page.goto('/en/learn/compound-interest');
     await settled(page);
 
-    const quiz = page.locator('section[aria-labelledby="talk-quiz-title"]');
+    const quiz = page.locator('details:has(#talk-quiz-title)');
+    await quiz.locator('summary').click();
     const q1Options = quiz.locator('fieldset').nth(0).locator('button');
     const q2Options = quiz.locator('fieldset').nth(1).locator('button');
 
@@ -101,6 +103,7 @@ test.describe('Talk page (/en/learn/compound-interest)', () => {
   }) => {
     await page.goto('/en/learn/compound-interest');
     await settled(page);
+    await page.locator('details:has(#talk-quiz-title) summary').click();
     const options = page.locator('fieldset').nth(0).locator('button');
     // The page may still be hydrating; pressing again is harmless (only the first answer counts).
     await expect(async () => {
@@ -155,10 +158,11 @@ test.describe('Talk layout', () => {
         const gaps = await page.evaluate(() => {
           const box = (selector: string) =>
             (document.querySelector(selector) as Element).getBoundingClientRect();
-          const parts = ['#beat1', '#beat2', '#beat3', '[aria-labelledby="talk-quiz-title"]'];
+          const parts = ['#beat1', '#beat2', '#beat3', 'details:has(#talk-quiz-title)'];
           return parts.slice(1).map((s, i) => Math.round(box(s).top - box(parts[i]).bottom));
         });
-        expect(gaps, talk).toEqual([between, between, 48]);
+        // The folded quiz has no margin of its own since docs #456: its rule line is the boundary.
+        expect(gaps, talk).toEqual([between, between, 24]);
       }
     });
 
@@ -218,15 +222,91 @@ test.describe('Talk layout', () => {
     }
   });
 
-  test('keeps the next talk on its side when there is no talk before it', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('keeps the two links of the end row on one line, back on the left and on on the right', async ({
+    page,
+  }) => {
+    for (const [width, path] of [
+      [1440, '/en/learn/compound-interest'],
+      [320, '/de/learn/money-objective'],
+      [320, '/es/learn/putting-it-together'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await settled(page);
+      // The row right after the last folded part.
+      const nav = page.locator('main details').last().locator('xpath=following::nav[1]');
+      const [left, right] = await nav
+        .locator('a')
+        .evaluateAll((links) => links.map((a) => a.getBoundingClientRect().toJSON()));
+      expect(Math.round(left.top), path).toBe(Math.round(right.top));
+      expect(left.right, path).toBeLessThan(right.left);
+      expect(right.right, path).toBeLessThanOrEqual(width);
+      for (const box of [left, right]) expect(box.height, path).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('stacks the end row, every label inside its own link, when the letters are twice as large', async ({
+    page,
+  }) => {
+    for (const [width, path] of [
+      [320, '/de/learn/money-objective'],
+      [375, '/pt-BR/learn/compound-interest'],
+      [375, '/es/learn/putting-it-together'],
+      [375, '/en/learn/seventy-percent'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await settled(page);
+      const nav = page.locator('main details').last().locator('xpath=following::nav[1]');
+      // Every letter of the row twice as large, as with the browser's text size at 200%: all sizes read first, or each
+      // child would double its parent's doubled size again.
+      await nav.evaluate((row) => {
+        const all = [row, ...row.querySelectorAll<HTMLElement>('*')] as HTMLElement[];
+        const sizes = all.map((el) => parseFloat(getComputedStyle(el).fontSize));
+        all.forEach((el, i) => el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important'));
+      });
+      const spill = await nav.locator('a').evaluateAll((links) =>
+        links.flatMap((a) => {
+          const own = a.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(a.querySelector('span') as Element);
+          return [...range.getClientRects()]
+            .filter((r) => r.left < own.left - 0.5 || r.right > own.right + 0.5)
+            .map(() => a.textContent);
+        })
+      );
+      expect(spill, path).toEqual([]);
+      // No word cut in two: a label never takes more lines than it has words.
+      const cut = await nav.locator('a span').evaluateAll((labels) =>
+        labels
+          .filter((label) => {
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+            return lines > (label.textContent ?? '').trim().split(/\s+/).length;
+          })
+          .map((label) => label.textContent)
+      );
+      expect(cut, path).toEqual([]);
+      const [left, right] = await nav
+        .locator('a')
+        .evaluateAll((links) => links.map((a) => a.getBoundingClientRect().toJSON()));
+      // Side by side without touching, or one above the other.
+      expect(left.right <= right.left || left.bottom <= right.top, path).toBe(true);
+    }
+  });
+
+  test('prints the folded quiz, share and sources, and not the row back and on', async ({
+    page,
+  }) => {
     await page.goto('/en/learn/compound-interest');
     await settled(page);
-    const nav = page
-      .locator('main nav')
-      .filter({ has: page.locator('a[href$="money-objective"]') });
-    const [outer, link] = [await nav.boundingBox(), await nav.locator('a').boundingBox()];
-    expect(link!.x).toBeGreaterThan(outer!.x + outer!.width / 2);
+    await page.emulateMedia({ media: 'print' });
+    const parts = page.locator('main details');
+    await expect(parts).toHaveCount(3);
+    await expect(parts.nth(0).locator('fieldset').first()).toBeVisible();
+    await expect(parts.nth(2).locator('li a').first()).toBeVisible();
+    await expect(parts.last().locator('xpath=following::nav[1]')).toBeHidden();
   });
 
   for (const [width, rows] of [
@@ -237,6 +317,7 @@ test.describe('Talk layout', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/de/learn/ten-percent');
       await settled(page);
+      await page.locator('details:has(#talk-share-title) summary').click();
       const boxes = await page
         .locator('[class*="shareIconButton"]')
         .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
@@ -268,9 +349,15 @@ test.describe('Small phones', () => {
         .evaluateAll((els) =>
           els
             .filter((el) => {
-              const range = document.createRange();
-              range.selectNodeContents(el);
-              return range.getBoundingClientRect().right > window.innerWidth;
+              // Text for screen readers only is clipped on purpose and never seen.
+              const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (node.parentElement?.closest('.sr-only')) continue;
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                if (range.getBoundingClientRect().right > window.innerWidth) return true;
+              }
+              return false;
             })
             .map((el) => el.textContent?.slice(0, 60))
         );
@@ -285,6 +372,6 @@ test.describe('Unknown talk slug', () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
     await expect(page.locator('#beat1')).not.toBeAttached();
-    await expect(page.locator('section[aria-labelledby="talk-quiz-title"]')).not.toBeAttached();
+    await expect(page.locator('#talk-quiz-title')).not.toBeAttached();
   });
 });

@@ -31,14 +31,7 @@
     "afterTool": "O contrato diz quando os juros são cobrados?",
     "wrap": [
       "Se uma prestação estiver atrasada ou não couber no orçamento, um serviço confiável de orientação sobre dívidas da sua região pode ajudar a entender as possibilidades. No próximo papo, juntamos as seis ideias."
-    ],
-    "cta": {
-      "primary": "Voltar à seção da ferramenta",
-      "next": "Próximo papo: {title}",
-      "secondary": "Mais papos estão a caminho",
-      "prev": "Papo anterior: {title}",
-      "toolsHub": "Explorar todas as ferramentas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

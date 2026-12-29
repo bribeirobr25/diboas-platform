@@ -61,7 +61,11 @@
     "watchOnYouTube": "Ver en YouTube"
   },
   "talkNav": {
-    "label": "Navegación entre charlas"
+    "label": "Navegación entre charlas",
+    "previous": "Charla anterior",
+    "next": "Próxima charla",
+    "all": "Todas las charlas",
+    "share": "Compartir"
   },
   "bitcoinHistory": {
     "kicker": "Línea temporal interactiva",
@@ -104,10 +108,7 @@
       "sourceNote": "Referencias educativas; las normas y protecciones pueden variar entre países.",
       "back": "Volver a todas las charlas",
       "backToLearn": "Volver a la sección de aprendizaje",
-      "practice": "Probar el Modo Práctica (opcional)",
-      "practiceNote": "El Modo Práctica utiliza créditos ficticios, no dinero real.",
       "quizNote": "Las respuestas sirven para aprender, no para evaluar tus finanzas.",
-      "explore": "Sigue explorando",
       "disclosure": "Soy responsable de diBoaS. Comprueba las cuentas por tu cuenta; esta conversación es educativa, no una recomendación financiera.",
       "exampleCaption": "Ejemplo con cifras ficticias"
     },

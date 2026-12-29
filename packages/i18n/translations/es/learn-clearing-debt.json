@@ -31,14 +31,7 @@
     "afterTool": "¿El contrato explica cuándo se cobran los intereses?",
     "wrap": [
       "Si un pago está atrasado o no resulta asequible, un servicio local fiable de orientación sobre deudas puede ayudar a entender las opciones. Después reuniremos las seis ideas."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "quiz": {
     "q1": {

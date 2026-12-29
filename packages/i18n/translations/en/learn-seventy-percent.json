@@ -31,14 +31,7 @@
     "afterTool": "What changes when the costs change?",
     "wrap": [
       "The gap may also have to cover debt payments. Let's talk next about what interest on debt means."
-    ],
-    "cta": {
-      "primary": "Back to the tool section",
-      "next": "Next: {title}",
-      "secondary": "More conversations are on the way",
-      "prev": "Previous: {title}",
-      "toolsHub": "Explore all money tools"
-    }
+    ]
   },
   "quiz": {
     "q1": {

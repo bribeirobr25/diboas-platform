@@ -145,7 +145,6 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     blocks: {
       beat3Tool: 'money-jobs',
       example: { beat: 'beat2', list: 'intro', index: 0 },
-      ownClosingTitle: true,
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 1] },
     },

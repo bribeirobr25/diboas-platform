@@ -31,14 +31,7 @@
     "afterTool": "Was passiert mit dem Überschuss, wenn sich das Nötigste verteuert?",
     "wrap": [
       "Wir haben über den Zeitpunkt gesprochen, nicht darüber, vor dem Bezahlen von Rechnungen zu sparen. Im nächsten Gespräch geht es darum, was ein Prozentsatz beschreibt."
-    ],
-    "cta": {
-      "primary": "Zurück zum Abschnitt mit dem Rechner",
-      "next": "Nächstes Gespräch: {title}",
-      "secondary": "Weitere Gespräche sind unterwegs",
-      "prev": "Vorheriges Gespräch: {title}",
-      "toolsHub": "Alle Geld-Rechner entdecken"
-    }
+    ]
   },
   "quiz": {
     "q1": {

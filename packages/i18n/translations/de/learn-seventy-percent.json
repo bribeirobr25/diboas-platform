@@ -31,14 +31,7 @@
     "afterTool": "Was passiert, wenn sich die Ausgaben verändern?",
     "wrap": [
       "Mit dem Überschuss müssen vielleicht auch Schuldenzahlungen abgedeckt werden. Als Nächstes geht es darum, was Zinsen auf Schulden bedeuten."
-    ],
-    "cta": {
-      "primary": "Zurück zum Abschnitt mit dem Rechner",
-      "next": "Nächstes Gespräch: {title}",
-      "secondary": "Weitere Gespräche sind unterwegs",
-      "prev": "Vorheriges Gespräch: {title}",
-      "toolsHub": "Alle Geld-Rechner entdecken"
-    }
+    ]
   },
   "quiz": {
     "q1": {

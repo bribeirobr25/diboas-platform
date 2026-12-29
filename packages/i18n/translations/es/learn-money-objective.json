@@ -31,14 +31,7 @@
     "afterTool": "Un objetivo ayuda a visualizar un plan; no es una obligación.",
     "wrap": [
       "Un nombre ayuda a ver lo que importa, pero no financia el objetivo por sí solo. En la próxima conversación hablaremos de cuándo apartar dinero."
-    ],
-    "cta": {
-      "primary": "Volver a la sección de la herramienta",
-      "next": "Después: {title}",
-      "secondary": "Pronto llegarán más conversaciones",
-      "prev": "Anterior: {title}",
-      "toolsHub": "Explorar todas las herramientas"
-    }
+    ]
   },
   "quiz": {
     "q1": {
