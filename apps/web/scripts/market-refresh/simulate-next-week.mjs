@@ -249,11 +249,12 @@ export function simulatedSummary(mode, nowMs) {
       net_usd: i < m.positives ? 250_000_000 : -250_000_000,
     };
   });
-  // The last week's days: unequal, one of them against the week's direction, adding up to its total.
+  // The last week's days: all different (so two swapped days are seen), one of them against the
+  // week's direction, adding up to its total.
   const total = weeks.at(-1).net_usd;
   const last_week_daily = sessionsInWeek(reference).map((session, i) => ({
     session,
-    net_usd: i === 0 ? -total / 5 : total / 5,
+    net_usd: i === 0 ? -total / 5 : total / 5 + i * 1_000_000,
   }));
   last_week_daily.at(-1).net_usd += total - last_week_daily.reduce((sum, d) => sum + d.net_usd, 0);
   return {
@@ -744,8 +745,12 @@ function assertEtfPublished(modes, days) {
     flows.net_usd !== record.values.lastFlowUsd ||
     flows.days.map((d) => d.session).join() !== sessionsInWeek(record.anchor).join() ||
     flows.days.reduce((sum, d) => sum + d.net_usd, 0) !== flows.net_usd ||
-    // each day's own value, not only their sum: two swapped days add up the same
-    JSON.stringify(flows.days) !== JSON.stringify(readEtfWeekly().last_week_daily)
+    // each day's own value, not only their sum (two swapped days add up the same), against the
+    // summary the store would hold, not the file the generator copied
+    JSON.stringify(flows.days) !==
+      JSON.stringify(
+        simulatedSummary(modes.at(-1), Date.parse(computed.computed_at)).last_week_daily
+      )
   )
     fail(`the bars are not the reading's week: ${JSON.stringify(flows)}`);
 
