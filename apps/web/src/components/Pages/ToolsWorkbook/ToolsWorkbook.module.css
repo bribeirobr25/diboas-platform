@@ -6,7 +6,9 @@
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 var(--spacing-md) var(--spacing-4xl);
+  /* Clear of the fixed header, which the removed strip used to do (docs #456, LUX-12). */
+  padding: calc(var(--layout-nav-clearance) + var(--spacing-2xl)) var(--spacing-md)
+    var(--spacing-4xl);
   overflow-wrap: break-word;
 }
 
@@ -198,7 +200,8 @@
 @media (min-width: 768px) {
   .page {
     gap: var(--spacing-md);
-    padding-top: var(--spacing-3xl);
+    /* The header clearance here too: this rule replaces the phone padding above (docs #456, LUX-12). */
+    padding-top: calc(var(--layout-nav-clearance) + var(--spacing-3xl));
   }
 
   .formats {

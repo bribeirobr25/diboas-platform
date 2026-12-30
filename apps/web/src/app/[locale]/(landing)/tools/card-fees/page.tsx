@@ -37,7 +37,7 @@ export default async function CardFeesToolPage({ params }: LocalePageProps) {
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="card-fees" pageMessages={pageMessages}>
+      <ToolPage toolKey="card-fees" locale={locale} pageMessages={pageMessages}>
         <CardFeesCalculator />
       </ToolPage>
       <MinimalFooter

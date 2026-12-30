@@ -1,1 +1,1 @@
-export { PairedNav } from './PairedNav';
+export { PairedNav, type PairedNavLink } from './PairedNav';

@@ -74,10 +74,6 @@
     "cadence": "Con qué frecuencia",
     "usdEquivalent": "≈ {usd} USD hoy"
   },
-  "footer": {
-    "tryOtherTools": "Probar otras herramientas",
-    "adelaideAttribution": "Herramientas de Adelaide"
-  },
   "disclaimer": "Solo proyección educativa. No es asesoramiento financiero. La rentabilidad pasada no es indicativa de rentabilidades futuras. Toda inversión conlleva riesgo; puedes perder dinero. diBoaS no proporciona asesoramiento de inversión. Los escenarios de diBoaS se calculan en dólares estadounidenses; para monedas distintas al dólar estadounidense, el total en moneda local combina el resultado del escenario en dólares con el movimiento típico de tu moneda frente al dólar estadounidense con el tiempo o, en el modo \"Desde 2010\" de la Calculadora de ahorro por metas, con tipos de cambio medios de cada periodo desde 2010 (en general de cinco años; el más reciente termina en mayo de 2026).",
   "warnings": {
     "over30Years": "Esta meta lleva más de 30 años con tu contribución actual. Un monto mensual mayor, o un plazo más largo, lo cambia."
@@ -141,5 +137,11 @@
     "followsChoice": "El cálculo sigue el país o la moneda elegidos en esta herramienta, no automáticamente donde vives.",
     "recentData": "Esta herramienta usa datos recientes. No calcula {year}.",
     "recentDataCases": "Esta herramienta usa datos recientes. No calcula los casos de esta historia."
+  },
+  "nav": {
+    "label": "Navegación entre calculadoras",
+    "previous": "Calculadora anterior",
+    "next": "Siguiente calculadora",
+    "all": "Todas las calculadoras"
   }
 }

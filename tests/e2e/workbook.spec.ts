@@ -283,13 +283,18 @@ test('should switch the three views by link, back and forward', async ({ page })
   await expect(workbook).toHaveAttribute('href', `/en${PAGE}`);
   await expect(calculators).toHaveCount(5);
 
+  // Scrolled down first: since the strip left (docs #456), the views can sit on the first screen, where a click needs no
+  // scroll and "not at the top" would prove nothing.
+  await page.evaluate(() => window.scrollTo(0, 240));
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(0);
   await views(page, 'en').getByRole('link', { name: t.views.calculators }).click();
   await expect(current()).toHaveText(t.views.calculators);
   await expect(workbook).toHaveCount(0);
   await expect(calculators).toHaveCount(5);
   await expect(page.getByText('11 calculators', { exact: true })).toBeVisible();
   // The reader stays where the views are; the page does not jump back to its top.
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 
   await views(page, 'en').getByRole('link', { name: t.views.materials }).click();
   await expect(current()).toHaveText(t.views.materials);

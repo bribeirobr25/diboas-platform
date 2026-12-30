@@ -126,33 +126,39 @@ export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIn
 
         {view !== 'calculators' ? <ToolsResources copy={copy.resources} /> : null}
 
-        {view === 'calculators' && hasBusinessTools ? (
-          <nav className={styles.filterChips} aria-label={copy.filterChip.ariaLabel}>
-            <LocaleLink
-              href="/tools?view=calculators"
-              className={audienceFilter === null ? styles.filterChipActive : styles.filterChip}
-              prefetch={false}
-              scroll={false}
-              aria-current={audienceFilter === null ? 'page' : undefined}
-            >
-              {copy.filterChip.all}
-            </LocaleLink>
-            <LocaleLink
-              href="/tools?for=business"
-              className={
-                audienceFilter === 'business' ? styles.filterChipActive : styles.filterChip
-              }
-              prefetch={false}
-              scroll={false}
-              aria-current={audienceFilter === 'business' ? 'page' : undefined}
-            >
-              {copy.filterChip.business}
-            </LocaleLink>
-          </nav>
-        ) : null}
+        {view === 'calculators' ? (
+          // `#calculators`: where the calculator pages' row leads when a side has no neighbour (docs #456, LUX-11): the
+          // start of the calculators, filter and count included, below the header.
+          <div id="calculators" className={styles.calculatorsStart}>
+            {view === 'calculators' && hasBusinessTools ? (
+              <nav className={styles.filterChips} aria-label={copy.filterChip.ariaLabel}>
+                <LocaleLink
+                  href="/tools?view=calculators"
+                  className={audienceFilter === null ? styles.filterChipActive : styles.filterChip}
+                  prefetch={false}
+                  scroll={false}
+                  aria-current={audienceFilter === null ? 'page' : undefined}
+                >
+                  {copy.filterChip.all}
+                </LocaleLink>
+                <LocaleLink
+                  href="/tools?for=business"
+                  className={
+                    audienceFilter === 'business' ? styles.filterChipActive : styles.filterChip
+                  }
+                  prefetch={false}
+                  scroll={false}
+                  aria-current={audienceFilter === 'business' ? 'page' : undefined}
+                >
+                  {copy.filterChip.business}
+                </LocaleLink>
+              </nav>
+            ) : null}
 
-        {view === 'calculators' && audienceFilter === null ? (
-          <p className={styles.totalCount}>{copy.totalCount}</p>
+            {view === 'calculators' && audienceFilter === null ? (
+              <p className={styles.totalCount}>{copy.totalCount}</p>
+            ) : null}
+          </div>
         ) : null}
 
         {/* A16/O-2: `data-section-id` makes the tool-card area observable by the

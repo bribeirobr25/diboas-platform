@@ -74,10 +74,6 @@
     "cadence": "How often",
     "usdEquivalent": "≈ {usd} USD today"
   },
-  "footer": {
-    "tryOtherTools": "Try other money tools",
-    "adelaideAttribution": "Money tools by Adelaide"
-  },
   "disclaimer": "Educational projection only. Annual percentage yield (APY) shown for deposit accounts. Not financial advice. Past performance does not guarantee future results. All investments involve risk; you may lose money. diBoaS is not a registered investment adviser. diBoaS scenarios are calculated in US dollars; for non-US currencies, the local-currency total combines the scenario's dollar result with how your local currency typically moves against the US dollar over time, or, in the \"Since 2010\" mode of the Goal-Based Savings Calculator, with average exchange rates for each period since 2010 (mostly five-year periods; the latest ends May 2026).",
   "warnings": {
     "over30Years": "This target takes more than 30 years to reach at your current contribution. A higher monthly amount, or a longer timeline, changes that."
@@ -141,5 +137,11 @@
     "followsChoice": "The calculation follows the country or currency chosen in this tool, not automatically where you live.",
     "recentData": "This tool uses recent data. It does not calculate {year}.",
     "recentDataCases": "This tool uses recent data. It does not calculate the cases in this story."
+  },
+  "nav": {
+    "label": "Calculator navigation",
+    "previous": "Previous calculator",
+    "next": "Next calculator",
+    "all": "All calculators"
   }
 }

@@ -39,7 +39,7 @@ export default async function RetirementToolPage({ params }: LocalePageProps) {
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="retirement" pageMessages={pageMessages}>
+      <ToolPage toolKey="retirement" locale={locale} pageMessages={pageMessages}>
         <CompoundInterestCalculator
           engine="tool"
           initialInput={{

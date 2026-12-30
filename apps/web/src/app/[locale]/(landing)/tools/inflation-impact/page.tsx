@@ -37,7 +37,7 @@ export default async function InflationImpactToolPage({ params }: LocalePageProp
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="inflation-impact" pageMessages={pageMessages}>
+      <ToolPage toolKey="inflation-impact" locale={locale} pageMessages={pageMessages}>
         <InflationImpactCalculator />
       </ToolPage>
       <MinimalFooter
