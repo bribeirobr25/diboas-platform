@@ -365,15 +365,16 @@ test('should show the first download button above the open cookie bar on a short
 }) => {
   // The height a page gets inside Instagram; the bar is measured open, as a first-time visitor meets it.
   await page.setViewportSize({ width: 390, height: 660 });
-  for (const locale of LOCALES) {
-    await open(page, `/${locale}${PAGE}`);
+  // Both workbooks: the second's heading is taller (its subtitle has a line of its own; German is the longest).
+  for (const [locale, path] of LOCALES.flatMap((l) => [PAGE, PAGE2].map((p) => [l, p] as const))) {
+    await open(page, `/${locale}${path}`);
     const bar = page.getByRole('dialog');
     await expect(bar).toBeVisible();
     await expect
       .poll(async () => {
         const link = (await page.locator('a[download]').first().boundingBox())!;
         return (await bar.boundingBox())!.y - (link.y + link.height);
-      }, locale)
+      }, `${locale} ${path}`)
       .toBeGreaterThanOrEqual(0);
   }
 });
@@ -548,13 +549,18 @@ test('should carry the links to its own language only in the page the server sen
   request,
 }) => {
   // Nor does the index carry them in its data.
-  expect(await (await request.get('/de/tools')).text()).not.toContain('tools-resources.workbook');
+  const index = await (await request.get('/de/tools')).text();
+  expect(index).not.toContain('tools-resources.workbook');
+  expect(index).not.toContain('tools-resources.savingSpace');
   const html = await (await request.get(`/de${PAGE}`)).text();
   expect(html).not.toContain('tools-resources.workbook'); // no catalogue in the page's data
   for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
-  for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv']) expect(html).not.toContain(other);
+  // Case-insensitive: the second workbook's file names begin with a capital.
+  for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv'])
+    expect(html.toLowerCase()).not.toContain(other.toLowerCase());
   const html2 = await (await request.get(`/de${PAGE2}`)).text();
   expect(html2).not.toContain('tools-resources.savingSpace');
   for (const [name] of FILES2.de) expect(html2).toContain(`/de/${name}"`);
-  for (const other of ['/en/Conv', '/es/Conv', '/pt-BR/Conv']) expect(html2).not.toContain(other);
+  for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv'])
+    expect(html2.toLowerCase()).not.toContain(other);
 });

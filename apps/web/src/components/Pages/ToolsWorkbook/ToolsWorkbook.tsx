@@ -32,7 +32,9 @@ export function ToolsWorkbook({ resource, locale, messages }: ToolsWorkbookProps
         <LucideIcon icon={ArrowLeft} size="xs" /> {t('back')}
       </LocaleLink>
 
-      <div className={styles.layout}>
+      <div
+        className={separator === ' ' ? `${styles.layout} ${styles.layoutQuestion}` : styles.layout}
+      >
         <Image
           src={cover}
           alt={own('coverAlt')}

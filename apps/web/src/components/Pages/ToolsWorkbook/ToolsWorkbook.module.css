@@ -85,11 +85,23 @@
   font-size: var(--font-size-xl);
 }
 
+/* A question title with a sentence below it (docs #460). On phones its column is wider and the sentence smaller, so
+   the first download button stays above the open cookie bar at 390 by 660, German included (WORKBOOK-JOURNEY-1). */
+.layoutQuestion {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+
+@media (max-width: 767px) {
+  .layoutQuestion .title {
+    font-size: var(--font-size-xl);
+  }
+}
+
 .subtitleLine {
   display: block;
-  margin-top: var(--spacing-xs);
+  margin-top: var(--spacing-2xs);
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   letter-spacing: normal;
@@ -219,6 +231,11 @@
   /* The second half of the title moves to the next line whole. */
   .subtitle {
     display: inline-block;
+  }
+
+  .subtitleLine {
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-lg);
   }
 
   .about {
