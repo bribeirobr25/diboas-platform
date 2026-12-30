@@ -24,11 +24,6 @@
   },
   "beat3": {
     "title": "¿Y si dejamos el dinero guardado?",
-    "intro": [
-      "Tal vez pienses: «Si pago a plazos y dejo el dinero en algún sitio donde pueda generar rentabilidad, ¿cambiaría la cuenta?». Podría cambiar, pero la rentabilidad no está garantizada. En un ejemplo aparte, si 1.000 € permanecieran invertidos durante 12 meses sin tocarlos y perdieran un 10% en ese periodo, quedarían 900 €. No serían ingresos con los que pagar las cuotas. El dinero que no se puede retirar cuando vence una factura no ayuda a pagarla ese día. Evitar un coste de una deuda y obtener rentabilidad son cosas distintas.",
-      "¿Qué tal si primero comparamos sin rentabilidad? Después, si quieres, explora una posible ganancia o pérdida durante el mismo periodo, sin contar el mismo dinero dos veces. La herramienta de comparación permite probar cifras de una compra o una deuda; no ofrece crédito, no recomienda inversiones ni mueve dinero.",
-      "diBoaS no presta dinero."
-    ],
     "introNoTool": [
       "Tal vez pienses: «Si pago a plazos y dejo el dinero en algún sitio donde pueda generar rentabilidad, ¿cambiaría la cuenta?». Podría cambiar, pero la rentabilidad no está garantizada. En un ejemplo aparte, si 1.000 € permanecieran invertidos durante 12 meses sin tocarlos y perdieran un 10% en ese periodo, quedarían 900 €. No serían ingresos con los que pagar las cuotas. El dinero que no se puede retirar cuando vence una factura no ayuda a pagarla ese día. Evitar un coste de una deuda y obtener rentabilidad son cosas distintas.",
       "¿Qué tal si primero comparamos sin rentabilidad? Después, si quieres, explora una posible ganancia o pérdida durante el mismo periodo, sin contar el mismo dinero dos veces. Puedes probar las cifras de una compra o una deuda con papel o una calculadora.",

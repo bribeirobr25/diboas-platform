@@ -134,12 +134,9 @@ test('links C quietly to the live Emergency Fund page, and offers D no tool unti
     // #482's paper-and-calculator sentence and Talk 6's no-lending sentence show; the tool's own sentence does not.
     expect(beat3).toContain(d.beat3.introNoTool[2]);
     expect(beat3).toContain(d.beat3.introNoTool[1].split('. ').at(-1)!.trim());
-    // The tool sentence: what beat3.intro[1] adds after the part it shares with introNoTool[1] (audit of #1207).
-    const [withTool, withoutTool] = [d.beat3.intro[1] as string, d.beat3.introNoTool[1] as string];
-    let shared = 0;
-    while (withTool[shared] === withoutTool[shared]) shared++;
-    expect(beat3).not.toContain(withTool.slice(shared).trim().slice(0, 30));
-    expect(beat3).not.toMatch(
+    // No text of calculator 12 anywhere in the page, its source included: Next sends a talk's texts to the browser, so
+    // an unshown sentence would still be there (live check of #1207).
+    expect(await page.content()).not.toMatch(
       /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
     );
     expect(beat3).toContain(d.beat3.toolTagline);

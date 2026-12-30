@@ -84,7 +84,7 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     'ea29ca22f9ef2c71',
     '060290c67ddeee4f',
   ],
-  'money-paths': ['78716df4acd5be35', 'e02e29e28deb3ff5', 'ee8da147e233a51b', 'ce5a36f1e314eb69'],
+  'money-paths': ['fa1dafc5e3e71d94', 'ed23db7d91e55eba', '1ddda2d0cd615db0', 'd2f9cf5891c708b3'],
 };
 
 describe('approved talk texts', () => {

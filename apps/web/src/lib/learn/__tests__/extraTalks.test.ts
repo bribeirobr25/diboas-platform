@@ -302,21 +302,14 @@ describe.each(SUPPORTED_LOCALES)('talks C and D in %s (plan L30)', (locale) => {
     const talk6 = read(locale, 'learn-clearing-debt').beat3.intro[1] as string;
     const sentence = talk6.slice(0, talk6.indexOf('.') + 1);
     expect(d.beat3.introNoTool.at(-1)).toBe(sentence);
-    expect(d.beat3.intro.at(-1)).toBe(sentence);
   });
 
-  it('should ship D without its tool sentence while calculator 12 is not live', () => {
+  it('should ship D without any text of calculator 12 while it is not live, not even unshown', () => {
     expect(LESSONS[D].blocks.beat3Tool).toBe('none');
-    // The tool sentence is exactly what beat3.intro[1] adds after the part it shares with introNoTool[1].
-    const [withTool, withoutTool] = [d.beat3.intro[1] as string, d.beat3.introNoTool[1] as string];
-    let shared = 0;
-    while (withTool[shared] === withoutTool[shared]) shared++;
-    const toolSentence = withTool.slice(shared).trim();
-    expect(toolSentence.length).toBeGreaterThan(40);
-    const shown = d.beat3.introNoTool.join(' ');
-    expect(shown).not.toContain(toolSentence.slice(0, 30));
-    // And no word for the tool itself (audit of #1207: any rewording would still be caught).
-    expect(shown).not.toMatch(
+    // Not in the shown paragraphs and not anywhere in the catalogue: Next sends a talk's texts to the browser, so a
+    // kept-but-unshown sentence was still in the page source (live check of #1207). It ships with the tool.
+    expect(d.beat3.intro).toBeUndefined();
+    expect(JSON.stringify(d)).not.toMatch(
       /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
     );
     // The tagline and the reflective question stay without a tool (Dot, L30 section 7).
@@ -369,4 +362,18 @@ describe('the audits that check every talk (audit of #1207)', () => {
         expect(lighthouse, talk.id).toContain(`"http://localhost:3000/en/learn/${talk.slug}"`);
     }
   });
+});
+
+describe('no text ships before its feature (live check of #1207)', () => {
+  it.each(SUPPORTED_LOCALES)(
+    'should give every talk without a tool only the no-tool paragraphs in %s, never a tool text it cannot show',
+    (locale) => {
+      for (const talk of Object.values(LESSONS).filter((l) => l.blocks.beat3Tool === 'none')) {
+        const cat = read(locale, talk.namespace);
+        expect(cat.beat3.introNoTool, talk.id).toBeDefined();
+        expect(cat.beat3.intro, talk.id).toBeUndefined();
+        expect(cat.beat3.toolLink, talk.id).toBeUndefined();
+      }
+    }
+  );
 });
