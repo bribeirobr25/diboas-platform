@@ -27,6 +27,28 @@ const P37 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p37.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** Plan P38 step 14: each pair is [published text, V20.7 text]; undoing them gives V20.7 byte for byte. */
+const P38 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p38.json'), 'utf8')) as {
+  v207: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+/** The pairs undone without asserting (for describe-level setup); the fixture test asserts each one. */
+const undoPairs = (text: string, pairs: [string, string][]) =>
+  pairs.reduce(
+    (p, [now, was]) => (p.split(now).length === 2 ? p.replace(now, () => was) : ''),
+    text
+  );
+/** V20.7 as published, rebuilt from V20.8: the P37 checks below read it, so they still guard what step 14 kept. */
+const V207 = undoPairs(program, P38.program);
+const undo14 = (text: string) => {
+  let p = text;
+  for (const [now, was] of P38.program) {
+    expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
+    p = p.replace(now, () => was);
+  }
+  return p;
+};
 const undo13 = (text: string) => {
   let p = text;
   for (const [now, was] of P37.program) {
@@ -617,13 +639,14 @@ describe('P35 visuals', () => {
 
   it('check 5 · should change V20.5 in the named places only', () => {
     // Step 13 (plan P37) first: undoing its pairs gives V20.6, then step 12's give V20.5.
-    let p = undo13(program);
+    let p = undo13(undo14(program));
     for (const [now, was] of P35.program) {
       expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
       p = p.replace(now, () => was);
     }
     expect(sha(p)).toBe(P35.v205.program);
     let html = page.replace(PROGRAM, '/practice-v20/app.ae178ab17d65c56e.js');
+    for (const [now, was] of P38.page) html = html.replace(now, () => was);
     for (const [now, was] of P37.page) html = html.replace(now, () => was);
     for (const [now, was] of P35.page) html = html.replace(now, () => was);
     expect(sha(html)).toBe(P35.v205.page);
@@ -642,9 +665,14 @@ describe('P35 visuals', () => {
     ).toEqual([]);
   });
 
-  it('check 12 · should keep four destinations until the Challenges home exists', () => {
-    expect(code).not.toMatch(/Desafios|Retos/);
+  it('check 12 · should show five destinations now that the Challenges home exists (plan P38 §10)', () => {
+    // the shared icons keep their four indices (Home's paths use them); the stairs have their own path
     expect(/const navIcon22=\[([^\]]*)\]/.exec(code)?.[1].split(',')).toHaveLength(4);
+    expect(code).toContain(
+      "let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]"
+    );
+    expect(code).toContain("['home','goals','challenges','catalog','wealth'].map((s,i)=>b(");
+    expect(code).toContain("chT5=()=>t('Desafios|Challenges|Retos|Challenges')");
   });
 
   it('D5 · should name an empty group in four languages, never as a bare 0 or as a failed search', () => {
@@ -695,13 +723,13 @@ describe('P35 visuals', () => {
  */
 describe('P37 local records (static)', () => {
   const sha = (text: string) => createHash('sha256').update(text).digest('hex');
-  const code = program
-    .split('\n')
+  // V20.7 rebuilt from the published V20.8: step 14 changes only its named places (checked in 'P38 challenges')
+  const code = V207.split('\n')
     .filter((line) => line.length < 50_000)
     .join('\n');
 
   it('should change V20.6 only in the named places', () => {
-    expect(sha(undo13(program))).toBe(P37.v206.program);
+    expect(sha(undo13(undo14(program)))).toBe(P37.v206.program);
     expect(P37.program).toHaveLength(30);
     expect(P37.page).toHaveLength(0);
   });
@@ -770,7 +798,7 @@ describe('P37 local records (static)', () => {
   });
 
   it('should keep the goal validators exactly as V20.5 and V20.6 have them (audit A5)', () => {
-    const v206 = undo13(program);
+    const v206 = undo13(undo14(program));
     const P35 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35.json'), 'utf8')) as {
       program: [string, string][];
     };
@@ -784,6 +812,7 @@ describe('P37 local records (static)', () => {
     for (const name of ['goodGoals192', 'journal193', 'checkGoals192', 'read4', 'commit193']) {
       expect(fn(program, name), name).toBe(fn(v205, name));
       expect(fn(program, name), name).toBe(fn(v206, name));
+      expect(fn(V207, name), name).toBe(fn(v206, name));
     }
   });
 
@@ -881,5 +910,937 @@ describe('P37 local records (static)', () => {
     expect(code).toContain(
       "if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}"
     );
+  });
+});
+
+/**
+ * Plan P38 v2 with its §21 (increment 5): CH-01, the fifth tab, the Challenges screens, history
+ * without goal ids and receipts that outlive a removed summary. Gate row `CHALLENGE-1`.
+ */
+describe('P38 challenges (static and pure)', () => {
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+  const between = (a: string, z: string) => {
+    const i = code.indexOf(a);
+    const j = code.indexOf(z, i);
+    expect(i, a).toBeGreaterThan(-1);
+    expect(j, z).toBeGreaterThan(i);
+    return code.slice(i, j);
+  };
+  const fnText = (name: string) => {
+    const i = code.indexOf(`function ${name}(`);
+    expect(i, name).toBeGreaterThan(-1);
+    return code.slice(i, code.indexOf('\n}\n', i) + 2);
+  };
+  const line = (re: RegExp) => re.exec(code)?.[0] ?? '';
+  /** The challenge core run outside the page, with V20.7's own link helpers and plain goal stand-ins. */
+  function core(extra = '', damaged: string[] = []) {
+    const src = [
+      line(/const hash193=s=>\{[^\n]*\};/),
+      line(/const prefix7=\(g,i\)=>[^\n]*;/),
+      line(/const whole7=g=>[^\n]*;/),
+      fnText('link7'),
+      line(/function pay5\(g,v,x\)\{[^\n]*\}/),
+      fnText('reached18'),
+      `var rec7={damaged:${JSON.stringify(damaged)}},generation="first",masked18=false,clock=1767100000000;Date.now=()=>clock++;`,
+      'const dayKey=()=>2026*12+11,expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
+      'const event18=' +
+        (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
+        ';',
+      between('// ---- V20.8 challenges: CH-01 fixed steps.', '// ---- V20.8 challenge screens.'),
+      extra,
+    ].join('\n');
+    const scope: Record<string, any> = {};
+    runInNewContext(
+      src +
+        ';globalThis.API={steps5,run5ok,ch5ok,elig5,view5,start5,mark5,fix5,pause5,close5,pay5b,again5,check5,adjust5,finish5,unlist5,room5,free5,link7,whole7,pay5,why:()=>why5,set:(k,v)=>{if(k==="masked")masked18=v;if(k==="gen")generation=v}}',
+      scope
+    );
+    return scope.API;
+  }
+  const goal = (o: object = {}) => ({
+    id: 'g1',
+    k: 2,
+    p: 0,
+    target: 100000,
+    rev: 0,
+    events: [{ op: 'create', value: 0, plan: null, at: 1, label: 'G' }],
+    name: 'G',
+    ...o,
+  });
+
+  it('should change V20.7 only in the named places, and the page only in its style', () => {
+    expect(sha(undo14(program))).toBe(P38.v207.program);
+    let html = page.replace(PROGRAM, '/practice-v20/app.769d84643d8ed7cf.js');
+    for (const [now, was] of P38.page) html = html.replace(now, () => was);
+    expect(sha(html)).toBe(P38.v207.page);
+    // the touch list (plan §13): records, the pay branch, build number, erase text, routes, masking,
+    // redraw, uid on move, the nav, area21, aria-current, the measured switch, beforeunload, history
+    expect(P38.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
+      'const records7={status:(',
+      'const ch7ok=d=>Array.isA',
+      "rec7.status=volatile?'se",
+      'rec7.status=!keys7.some(',
+      'event18=(g,op,value=0)=>',
+      'function mutate18(id,rev',
+      'if(g.cycle){if(val19(g)=',
+      'const build7=207,',
+      'if(build){const cur=now1',
+      'créditos, metas, imagens',
+      'credits, goals, images, ',
+      'créditos, metas, imágene',
+      'Credits, Ziele, Bilder, ',
+      'history18,wealth:wealth1',
+      'let privateView=masked18',
+      'function render(top=true',
+      'shut23()\n drawn193=now19',
+      'if(now193()!==drawn193){',
+      "let uid=['home','goals',",
+      "let navNames=[home(),t('",
+      "['home','goals','catalog",
+      'const area21=()=>({home:',
+      "nav.querySelector('.on')",
+      'const large=innerWidth<p',
+      "addEventListener('before",
+      'function mem7put(r){if(!',
+      'const wire7=r=>settle7(c',
+      'const o=clean7(st),m=o.k',
+      '=true;calm();fn();\n cons',
+      '', // the closed list's one new entry, ch5
+    ]);
+    expect(P38.page.map(([, was]) => was)).toEqual([
+      '#nav.largeText button{overflow-wrap:break-word}',
+    ]);
+  });
+
+  it('should keep the step 14 fixture byte for byte as make.py writes it', () => {
+    const raw = readFileSync(join(__dirname, 'practiceV20.p38.json'), 'utf8');
+    expect(raw).toBe(JSON.stringify(JSON.parse(raw), null, 2) + '\n');
+  });
+
+  it('should add exactly one action to the closed list, ch5', () => {
+    const start = program.lastIndexOf('// Buttons. The security policy');
+    const listed = [...program.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
+    const v207 = [
+      'accept151',
+      'alerts18',
+      'answer',
+      'cancelMonth',
+      'clear21',
+      'commitBucket',
+      'commitPrefs',
+      'confirm18',
+      'cover',
+      'createWith18',
+      'currency21',
+      'deadline18',
+      'dismiss151',
+      'dropPhoto20',
+      'end23',
+      'enterAsset',
+      'enterAssetPlan',
+      'erase18',
+      'go',
+      'manage18',
+      'mark18',
+      'month',
+      'mutate18',
+      'openForm',
+      'patch18',
+      'raise18',
+      'recalc',
+      'remove192',
+      'retry194',
+      'retry23',
+      'reviewExisting',
+      'reviseM',
+      'saveMonthly',
+      'saveNick18',
+      'selectGoal',
+      'selectMarket',
+      'selectYear18',
+      'setList18',
+      'setPeriod',
+      'settingsOpen',
+      'sortModal',
+      'start19',
+      'submitGoal',
+      'toggleDate',
+      'toggle23',
+      'try18',
+      'upload',
+    ];
+    expect(listed.filter((n) => n !== 'ch5')).toEqual(v207);
+    expect(listed.filter((n) => n === 'ch5')).toHaveLength(1);
+    // every challenge operation a control can carry is handled by ch5 (plan §20 N5)
+    const ops = [...new Set([...code.matchAll(/ch5\(\\?'(\w+)\\?'/g)].map((m) => m[1]))].sort();
+    const handled = fnText('ch5');
+    expect(ops.length).toBeGreaterThan(14);
+    expect(ops.filter((op) => !handled.includes(`op==='${op}'`))).toEqual([]);
+  });
+
+  it('should carry build 208 and still never raise the newer-build marker', () => {
+    expect(code).toContain(
+      "const build7=208,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
+    );
+    expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
+    expect(code).not.toMatch(/'op1'|'pf1'/);
+  });
+
+  it('should keep goal ids, run ids, amounts and search text out of browser history', () => {
+    const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
+    for (const f of [
+      'm:',
+      'q:',
+      'rev:',
+      'token:',
+      'adjust:',
+      'run:',
+      'name:',
+      'label:',
+      'purpose:',
+    ])
+      expect(types.includes(`,${f}`) || types.startsWith(f), f).toBe(false);
+    // every write: the route mapped, then uid and archive removed
+    expect(code).toContain(
+      'const wire7=r=>{const o=settle7(clean7({...r,s:as5(r.s)}));delete o.uid;delete o.archive;return o};'
+    );
+    expect(code).toContain(
+      "const as5=s=>({goal:'goals',results:'goals',guide:'goals',monthly:'goals',form:'goals',archive:'goals',chset:'challenges',chrun:'challenges',chsum:'challenges'})[s]||s;"
+    );
+    // the reload map: goal routes only, route and goal ids only, at most 50, another generation's dropped
+    const rt = line(/function rt5\(k,sel\)\{[^\n]*/);
+    expect(rt).toContain(
+      '&&!/^ch/.test(sel.route))m[k]={route:sel.route,...(sel.uid?{uid:sel.uid}:{}),...(sel.archive?{archive:sel.archive}:{})}'
+    );
+    expect(rt).toContain('ks.length-50');
+    expect(rt).not.toMatch(/run|\.m\b|\.q\b|token|rev/);
+    expect(code).toContain('if(/^db191:v1:.*:rt7$/.test(k)&&k!==rt5k)sessionStorage.removeItem(k)');
+    // masking keeps the selectors and drops the values; erase clears both and the reload map
+    expect(code).toContain('if(masked18)for(const e of mem7.values())delete e.val');
+    expect(code).toContain('mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;');
+    // the three raw writes are still only inside the typed list
+    expect(code.match(/history\.(?:push|replace)State\(/g)).toHaveLength(3);
+  });
+
+  it('should give the fifth tab its area, aria-current, the measured switch, three rows and the ring', () => {
+    expect(code).toContain(
+      "const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),"
+    );
+    expect(code).toContain(
+      "['home','goals','challenges','catalog','wealth'].includes(R.s)&&!R.uid&&!R.external?'page':'true'"
+    );
+    // the label's natural width, measured unwrapped whatever the mode (so the switch cannot loop), in the real font
+    expect(code).toContain(
+      "||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});"
+    );
+    for (const rule of [
+      '#nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
+      '#nav .l5{white-space:nowrap}',
+      // in two columns a label wraps rather than clip, whatever the font (CI's Chrome clipped at 32 px root)
+      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}',
+      '#nav.largeText button{min-width:0;padding-inline:2px;align-self:stretch}',
+      '@media(forced-colors:active){#nav .on{outline:2px solid CanvasText;outline-offset:-4px}}',
+      '#nav.largeText .shell>button:last-child:nth-child(odd){grid-column:1/-1}',
+      '#nav.largeText .on{box-shadow:inset 0 0 0 2px var(--sea)}',
+    ])
+      expect(page, rule).toContain(rule);
+    // masking covers setup, detail and summary; a challenge route clears the goal id
+    expect(code).toContain("R.s==='monthly'||['chset','chrun','chsum'].includes(R.s))");
+    expect(code).toContain(
+      "let uid=['home','goals','prefs','challenges','chset','chrun','chsum'].includes(s)"
+    );
+  });
+
+  it('should name challenges in the erase text in four languages, and never promise four challenges', () => {
+    for (const s of [
+      'planos, desafios, histórico',
+      'plans, challenges, history',
+      'planes, retos, historial',
+      'Pläne, Challenges, Verlauf',
+    ])
+      expect(code).toContain(s);
+    expect(code).not.toMatch(
+      /quatro desafios|all four challenges|cuatro retos|alle vier Challenges/
+    );
+  });
+
+  it('should pay through one pay5 for both callers: an ordinary contribution writes what V20.7 wrote', () => {
+    expect(code).toContain(
+      ' if(g.cycle&&(val19(g)==null||g.cycle.n>=12))return conflict()\n pay5(g,v)\n'
+    );
+    // V20.7's lines and pay5, each on a copy of the same goal at the same clock: the same JSON
+    const old =
+      /\n if\(g\.cycle\)\{if\(val19\(g\)==null\|\|g\.cycle\.n>=12\)return conflict\(\);(g\.cycle\.lots\.push\(\[g\.cycle\.n,v\]\))\}\n (g\.p\+=v;[^\n]*)\n/.exec(
+        V207
+      );
+    const oldEvent = /\nevent18=(\(g,op,value=0\)=>\{[^\n]*\}),\n/.exec(V207)?.[1];
+    expect(old && oldEvent).toBeTruthy();
+    const api = core();
+    for (const g0 of [
+      goal({ p: 300, paid: 2026 * 12 + 11, monthlyPaid: 50 }),
+      goal({ cycle: { n: 2, lots: [[0, 5]] } }),
+    ]) {
+      const a = JSON.parse(JSON.stringify(g0));
+      const b = JSON.parse(JSON.stringify(g0));
+      runInNewContext(
+        `Date.now=()=>7;const v=1234,dayKey=()=>2026*12+11,event18=${oldEvent},op='pay';(g=>{if(g.cycle){${old![1]}};${old![2]}})(a)`,
+        { a }
+      );
+      runInNewContext(`Date.now=()=>7;API.pay5(b,1234)`, { b, API: api, Date });
+      // the event time is each context's clock; everything else is the same JSON
+      const plain = (g: object) => JSON.stringify(g).replace(/"at":\d+/g, '"at":0');
+      expect(plain(b)).toBe(plain(a));
+    }
+    // a linked step adds x to the pay event only, never to "reached"
+    const g = goal({ target: 1000 });
+    api.pay5(g, 1000, 'x-1');
+    expect(g.events.at(-1)).toMatchObject({ op: 'pay', value: 1000, x: 'x-1' });
+  });
+
+  it('should split amounts exactly (the §6 table and properties)', () => {
+    const { steps5 } = core();
+    const cases: [number, number | null, number | null, string | [number, number, number]][] = [
+      [30000, 2000, null, [15, 2000, 2000]],
+      [60000, 10000, null, [6, 10000, 10000]],
+      [60000, 7500, null, [8, 7500, 7500]],
+      [100000, 2000, null, [50, 2000, 2000]],
+      [100000, 3000, null, [34, 3000, 1000]],
+      [10000000, 100000, null, [100, 100000, 100000]],
+      [10000000, 99999, null, 'many'],
+      [3, 2, null, [2, 2, 1]],
+      [10, null, 6, [5, 2, 2]],
+      [10000001, 100, null, 'total'],
+      [500, 600, null, 'big'],
+      [1000, null, 101, 'many'],
+    ];
+    for (const [T, s, n, want] of cases) {
+      const r = steps5(T, s, n);
+      if (typeof want === 'string') expect(r.err, `${T} ${s} ${n}`).toBe(want);
+      else {
+        expect([r.n, r.s, r.last], `${T} ${s} ${n}`).toEqual(want);
+        expect(r.grid.reduce((a: number, b: number) => a + b, 0)).toBe(T);
+      }
+    }
+    // properties on a seeded sample: the sum is exact, the last step is in (0, s], never more than 100 steps
+    let seed = 38001;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let k = 0; k < 3000; k++) {
+      const T = 1 + Math.floor(rnd() * 10000000);
+      const s = 1 + Math.floor(rnd() * T);
+      const r = steps5(T, s, null);
+      if (r.err) expect(Math.ceil(T / s)).toBeGreaterThan(100);
+      else {
+        expect(r.grid.reduce((a: number, b: number) => a + b, 0)).toBe(T);
+        expect(r.last > 0 && r.last <= r.s && r.n <= 100).toBe(true);
+      }
+    }
+  });
+
+  it('should read 0.01 credits in four languages and under any market (credits never use the market currency)', () => {
+    const parse = /\nfunction parse18\(s,C\)\{[\s\S]*?\n\}\n/.exec(code)?.[0] ?? '';
+    expect(code).toContain('function cents(s){return parse18(s,C)}');
+    expect(code).toMatch(/,C='BRL',/);
+    for (const [L, one, cap] of [
+      ['pt-BR', '0,01', '100.000'],
+      ['en', '0.01', '100,000'],
+      ['es', '0,01', '100.000'],
+      ['de', '0,01', '100.000'],
+    ]) {
+      const out = runInNewContext(
+        `var L=${JSON.stringify(L)};${parse};[parse18(${JSON.stringify(one)},'BRL'),parse18(${JSON.stringify(cap)},'BRL')]`,
+        {}
+      );
+      expect(out, L).toEqual([1, 10000000]);
+    }
+  });
+
+  it("should bound an adjust by C <= T' <= cap and R' <= room (#463 example: 150 allowed, 151 refused)", () => {
+    const api = core();
+    const run = (C: number, room: number, cap: number, R2: number) => {
+      const g = goal();
+      api.pay5(g, C, 'x-1');
+      g.rev++;
+      const rc = [
+        { goal: 'g1', x: 'x-1', run: 'r1', state: 'pending', rev: g.rev, h: api.whole7(g) },
+      ];
+      g.target = g.p + room;
+      const r = {
+        id: 'r1',
+        t: 'ch01',
+        tv: 1,
+        seq: 1,
+        st: 'active',
+        rev: 3,
+        mode: 'l',
+        goal: 'g1',
+        cap,
+        target: cap,
+        step: cap - C,
+        grid: [
+          { a: C, d: 1, x: 'x-1', at: 1 },
+          { a: cap - C, d: 0 },
+        ],
+        revs: [{ at: 1, target: cap }],
+        at0: 1,
+      };
+      const out = api.adjust5('r1', 3, R2)([g], { ch1: [{ id: 'made', ch01: 1 }, r], rc1: rc });
+      return out ? out.changes.ch1[1].target : api.why();
+    };
+    expect(run(10000, 5000, 20000, 5000)).toBe(15000);
+    expect(run(10000, 5000, 20000, 5100)).toBe('room');
+    expect(run(10000, 50000, 12000, 2100)).toBe('cap');
+    expect(run(10000, 50000, 12000, 2000)).toBe(12000);
+  });
+
+  it('should link only goals the plan allows (the eligibility table)', () => {
+    const { elig5 } = core();
+    const open = [
+      { id: 'made', ch01: 1 },
+      {
+        id: 'r0',
+        t: 'ch01',
+        tv: 1,
+        seq: 1,
+        st: 'active',
+        rev: 0,
+        mode: 'l',
+        goal: 'g1',
+        cap: 1,
+        target: 1,
+        step: 1,
+        grid: [{ a: 1, d: 0 }],
+        revs: [{ at: 1, target: 1 }],
+        at0: 1,
+      },
+    ];
+    const table: [object, string, object[] | null][] = [
+      [{}, '', null],
+      [{ k: 0 }, 'kind', null],
+      [{ k: 1 }, 'kind', null],
+      [{ plan: { key: 'x' } }, 'plan', null],
+      [{ cycle: { n: 1, lots: [] } }, 'cycle', null],
+      [{ pending: true }, 'pending', null],
+      [{ position: {} }, 'pending', null],
+      [{ closed: 'close' }, 'closed', null],
+      [{ expired: true }, 'expired', null],
+      [{ p: 100000 }, 'room', null],
+      [{}, 'taken', open],
+    ];
+    for (const [o, want, d] of table) expect(elig5(goal(o), d), JSON.stringify(o)).toBe(want);
+  });
+
+  it('should check the challenge list strictly, in the shape V20.7 accepts', () => {
+    const { ch5ok } = core();
+    const run = (o: object = {}) => ({
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 300,
+      target: 300,
+      step: 200,
+      grid: [
+        { a: 200, d: 0 },
+        { a: 100, d: 0 },
+      ],
+      revs: [{ at: 1, target: 300 }],
+      at0: 1,
+      ...o,
+    });
+    expect(ch5ok([{ id: 'made', ch01: 1 }, run()])).toBe(true);
+    expect(ch5ok({ made: { ch01: 1 }, runs: [run()] })).toBe(false); // §21 S2a: an object is damaged in V20.7
+    expect(ch5ok([{ id: 'made', ch01: 1 }, run({ grid: [{ a: 200, d: 0 }] })])).toBe(false); // sum differs
+    expect(ch5ok([{ id: 'made', ch01: 0 }, run()])).toBe(false); // seq above the count
+    expect(ch5ok([{ id: 'made', ch01: 2 }, run(), run({ id: 'r2', seq: 2 })])).toBe(false); // two unfinished
+    expect(ch5ok([{ id: 'made', ch01: 1 }, run({ purpose: 'x'.repeat(41) })])).toBe(false);
+    const xs = {
+      mode: 'l',
+      goal: 'g1',
+      grid: [
+        { a: 200, d: 1, x: 'x-1' },
+        { a: 100, d: 1, x: 'x-1' },
+      ],
+      st: 'completed',
+      at1: 2,
+    };
+    expect(ch5ok([{ id: 'made', ch01: 1 }, run(xs)])).toBe(false); // the same x twice
+  });
+
+  it('should credit one linked step once, with x on the pay event, its exact receipt and the square, in one write', () => {
+    const api = core();
+    const g = goal();
+    const d = [
+      { id: 'made', ch01: 1 },
+      {
+        id: 'r1',
+        t: 'ch01',
+        tv: 1,
+        seq: 1,
+        st: 'active',
+        rev: 0,
+        mode: 'l',
+        goal: 'g1',
+        cap: 4000,
+        target: 4000,
+        step: 2000,
+        grid: [
+          { a: 2000, d: 0 },
+          { a: 2000, d: 0 },
+        ],
+        revs: [{ at: 1, target: 4000 }],
+        at0: 1,
+      },
+    ];
+    const at = {
+      x: 'x-1',
+      run: 'r1',
+      runRev: 0,
+      goal: 'g1',
+      goalRev: 0,
+      i: 0,
+      a: 2000,
+      gen: 'first',
+    };
+    const out = api.pay5b(at)([g], { ch1: d });
+    const goals = JSON.parse(out.raw);
+    expect(goals[0].events.filter((e: any) => e.x)).toEqual([
+      expect.objectContaining({ op: 'pay', value: 2000, x: 'x-1' }),
+    ]);
+    expect(out.changes.rc1).toEqual([
+      { goal: 'g1', x: 'x-1', run: 'r1', state: 'pending', rev: 1, h: api.whole7(goals[0]) },
+    ]);
+    expect(out.changes.ch1[1].grid[0]).toMatchObject({ d: 1, x: 'x-1' });
+    // the same x again, aimed at the other square: refused by the builder itself (the replay guard)
+    const again = api.pay5b({ ...at, i: 1, runRev: 1, goalRev: 1 })(goals, {
+      ch1: out.changes.ch1,
+      rc1: out.changes.rc1,
+    });
+    expect([again, api.why()]).toEqual([null, 'used']);
+    // a paused link never writes the goal
+    const old = JSON.parse(out.raw);
+    old[0].rev++;
+    const paused = api.pay5b({ ...at, x: 'x-2', i: 1, runRev: 1, goalRev: 2 })(old, {
+      ch1: out.changes.ch1,
+      rc1: out.changes.rc1,
+    });
+    expect([paused, api.why()]).toEqual([null, 'goal']);
+    // hidden amounts refuse the write
+    api.set('masked', true);
+    expect(
+      api.pay5b({ ...at, x: 'x-3', i: 1, runRev: 1, goalRev: 1 })(goals, {
+        ch1: out.changes.ch1,
+        rc1: out.changes.rc1,
+      })
+    ).toBe(null);
+    api.set('masked', false);
+    // the last step completes the run and closes its receipts in the same write
+    const last = api.pay5b({ ...at, x: 'x-4', i: 1, runRev: 1, goalRev: 1 })(goals, {
+      ch1: out.changes.ch1,
+      rc1: out.changes.rc1,
+    });
+    expect(last.changes.ch1[1].st).toBe('completed');
+    expect(last.changes.rc1.map((c: any) => c.state)).toEqual(['closed', 'closed']);
+    // removing the summary leaves tombstones only
+    const gone = api.unlist5('r1')(JSON.parse(last.raw), {
+      ch1: last.changes.ch1,
+      rc1: last.changes.rc1,
+    });
+    expect(gone.changes.ch1).toEqual([{ id: 'made', ch01: 1 }]);
+    expect(gone.changes.rc1).toEqual([
+      { goal: '', x: 'x-1', run: '', state: 'gone', rev: 0, h: '' },
+      { goal: '', x: 'x-4', run: '', state: 'gone', rev: 0, h: '' },
+    ]);
+    // after "unknown": found with its receipt → done, never pay again
+    expect([
+      api.again5({ ...at, x: 'x-4' })(JSON.parse(last.raw), { rc1: last.changes.rc1 }),
+      api.why(),
+    ]).toEqual([null, 'done']);
+  });
+
+  it('should put x on the pay event even when the step reaches the goal, never on "reached"', () => {
+    const api = core();
+    const g = goal({ target: 2000 });
+    const d = [
+      { id: 'made', ch01: 1 },
+      {
+        id: 'r1',
+        t: 'ch01',
+        tv: 1,
+        seq: 1,
+        st: 'active',
+        rev: 0,
+        mode: 'l',
+        goal: 'g1',
+        cap: 2000,
+        target: 2000,
+        step: 2000,
+        grid: [{ a: 2000, d: 0 }],
+        revs: [{ at: 1, target: 2000 }],
+        at0: 1,
+      },
+    ];
+    const out = api.pay5b({
+      x: 'x-9',
+      run: 'r1',
+      runRev: 0,
+      goal: 'g1',
+      goalRev: 0,
+      i: 0,
+      a: 2000,
+      gen: 'first',
+    })([g], { ch1: d });
+    const ev = JSON.parse(out.raw)[0].events.slice(-2);
+    expect(ev.map((e: any) => [e.op, e.x ?? null])).toEqual([
+      ['pay', 'x-9'],
+      ['reached', null],
+    ]);
+  });
+
+  it('should allow a correction at completion only through the one-time permission, and never after a later run', () => {
+    const api = core();
+    const r = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'completed',
+      rev: 2,
+      mode: 's',
+      goal: null,
+      cap: 200,
+      target: 200,
+      step: 100,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 100, d: 1 },
+      ],
+      revs: [{ at: 1, target: 200 }],
+      at0: 1,
+      at1: 2,
+    };
+    const once = { run: 'r1', rev: 2, gen: 'first' };
+    expect(
+      api.fix5('r1', 2, 1, once)([], { ch1: [{ id: 'made', ch01: 1 }, r] })?.changes.ch1[1].st
+    ).toBe('active');
+    expect([
+      api.fix5('r1', 2, 1, null)([], { ch1: [{ id: 'made', ch01: 1 }, r] }),
+      api.why(),
+    ]).toEqual([null, 'late']);
+    expect([
+      api.fix5('r1', 2, 1, once)([], { ch1: [{ id: 'made', ch01: 2 }, r] }),
+      api.why(),
+    ]).toEqual([null, 'late']);
+    // a standalone adjust above the first target raises its cap (§21 S2b)
+    const a = {
+      ...r,
+      st: 'active',
+      at1: undefined,
+      rev: 0,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 100, d: 0 },
+      ],
+    };
+    delete (a as any).at1;
+    const out = api.adjust5('r1', 0, 500)([], { ch1: [{ id: 'made', ch01: 1 }, a] });
+    expect(out.changes.ch1[1]).toMatchObject({ target: 600, cap: 600 });
+    expect(api.ch5ok(out.changes.ch1)).toBe(true);
+    // one unfinished CH-01 at a time
+    expect([
+      api.start5({ id: 'r2', mode: 's', target: 300, step: 100 })([], {
+        ch1: [{ id: 'made', ch01: 1 }, a],
+      }),
+      api.why(),
+    ]).toEqual([null, 'exists']);
+  });
+
+  // ---- audit round (#1199 f6324730): every finding a test that failed before its fix ----
+  const linkedEnded = (o: object = {}) => ({
+    id: 'r1',
+    t: 'ch01',
+    tv: 1,
+    seq: 1,
+    st: 'completed',
+    rev: 2,
+    mode: 'l',
+    goal: 'g1',
+    cap: 200,
+    target: 200,
+    step: 100,
+    grid: [
+      { a: 100, d: 1, x: 'x-1', at: 1 },
+      { a: 100, d: 1, x: 'x-2', at: 2 },
+    ],
+    revs: [{ at: 1, target: 200 }],
+    at0: 1,
+    at1: 3,
+    ...o,
+  });
+
+  it('audit A1/C1 · should refuse to remove a linked summary while a record is damaged, and say why on the summary', () => {
+    const api = core('', ['rc1']);
+    expect([
+      api.unlist5('r1')([], { ch1: [{ id: 'made', ch01: 1 }, linkedEnded()] }),
+      api.why(),
+    ]).toEqual([null, 'damaged']);
+    // a standalone summary has no receipts: it can still go
+    const s = linkedEnded({
+      mode: 's',
+      goal: null,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 100, d: 1 },
+      ],
+    });
+    expect(
+      core('', ['rc1']).unlist5('r1')([], { ch1: [{ id: 'made', ch01: 1 }, s] })?.changes.ch1
+    ).toEqual([{ id: 'made', ch01: 1 }]);
+    expect(fnText('chSum5')).toContain(
+      "if(r.mode==='l'&&rec7.damaged.length)s+=note(noRemove5());"
+    );
+    // save7 refuses any change whose builder read a record this build cannot read
+    expect(code).toContain("if(rec7.damaged.some(k=>used.has(k)))return 'damaged';");
+  });
+
+  it('audit A2 · should leave a step that does not count out of a closed summary, as ending does', () => {
+    const api = core();
+    const g = goal();
+    api.pay5(g, 5000, 'x-1');
+    g.rev++;
+    // the receipt names another goal: a conflict, so the step does not count
+    const rc = [
+      { goal: 'other', x: 'x-1', run: 'r1', state: 'pending', rev: g.rev, h: api.whole7(g) },
+    ];
+    const r = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 1,
+      mode: 'l',
+      goal: 'g1',
+      cap: 10000,
+      target: 10000,
+      step: 5000,
+      grid: [
+        { a: 5000, d: 1, x: 'x-1', at: 1 },
+        { a: 5000, d: 0 },
+      ],
+      revs: [{ at: 1, target: 10000 }],
+      at0: 1,
+    };
+    const out = api.close5('r1', 1)([g], { ch1: [{ id: 'made', ch01: 1 }, r], rc1: rc });
+    const closed = out.changes.ch1[1];
+    expect(closed.grid[0]).toMatchObject({ d: 1, u: 1 });
+    expect(api.view5(closed, [g], out.changes.rc1).C).toBe(0);
+    expect(api.ch5ok(out.changes.ch1)).toBe(true);
+  });
+
+  it('audit A7 · should refuse an adjust at 100 revisions with a reason, and still end at the cap', () => {
+    const api = core();
+    const revs = Array.from({ length: 100 }, (_, i) => ({ at: i + 1, target: 300 }));
+    const r = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 300,
+      target: 300,
+      step: 100,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 200, d: 0 },
+      ],
+      revs,
+      at0: 1,
+    };
+    expect([
+      api.adjust5('r1', 0, 500)([], { ch1: [{ id: 'made', ch01: 1 }, r] }),
+      api.why(),
+    ]).toEqual([null, 'revs']);
+    const end = api.finish5('r1', 0)([], { ch1: [{ id: 'made', ch01: 1 }, r] });
+    expect(end.changes.ch1[1]).toMatchObject({ st: 'completed', target: 100 });
+    expect(end.changes.ch1[1].revs).toHaveLength(100);
+    expect(api.ch5ok(end.changes.ch1)).toBe(true);
+    expect(fnText('tell5')).toContain('revs:revs5t()');
+  });
+
+  it("audit 5 · should keep a newer build's challenge entries untouched on every write, and tolerate new keys on the count", () => {
+    const api = core();
+    const future = {
+      id: 'f1',
+      t: 'ch02',
+      tv: 1,
+      seq: 9,
+      st: 'active',
+      grid: [{ any: 'shape' }],
+      extra: { z: [1, 2] },
+    };
+    const meta = { id: 'made', ch01: 1, ch02: 4 };
+    const mine = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 300,
+      target: 300,
+      step: 100,
+      grid: [
+        { a: 100, d: 0 },
+        { a: 200, d: 0 },
+      ],
+      revs: [{ at: 1, target: 300 }],
+      at0: 1,
+    };
+    const d = [meta, future, mine];
+    expect(api.ch5ok(d)).toBe(true);
+    expect(api.ch5ok([meta, { ...future, t: 'ch01', tv: 2 }, mine])).toBe(true);
+    // a mark on the known run keeps the future entry and the count's extra key byte for byte
+    const marked = api.mark5('r1', 0, 0)([], { ch1: d }).changes.ch1;
+    expect(JSON.stringify(marked.find((x: any) => x.id === 'f1'))).toBe(JSON.stringify(future));
+    expect(marked.find((x: any) => x.id === 'made')).toEqual(meta);
+    // a new run after the known one ended: the future entry and ch02 stay
+    const ended = api.close5('r1', 1)([], { ch1: marked }).changes.ch1;
+    const started = api.start5({ id: 'r2', mode: 's', target: 300, step: 100 })([], { ch1: ended })
+      .changes.ch1;
+    expect(started.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 2, ch02: 4 });
+    expect(JSON.stringify(started.find((x: any) => x.id === 'f1'))).toBe(JSON.stringify(future));
+    expect(api.ch5ok(started)).toBe(true);
+    // never edited or removed by this build
+    expect([api.unlist5('f1')([], { ch1: started }), api.why()]).toEqual([null, 'gone']);
+    expect([api.pause5('f1', 0, true)([], { ch1: started }), api.why()]).toEqual([null, 'gone']);
+  });
+
+  it('audit A6 / B H1 · should say something for every result, after the screen is drawn again', () => {
+    const tell = fnText('tell5');
+    expect(tell).toContain(
+      "if(res==='gone'||res==='gate'||res==='changed')return warn161(changed5());"
+    );
+    expect(tell).not.toMatch(/return;\n/);
+    const ch = fnText('ch5');
+    // no message is shown before a render that would wipe it
+    expect(ch).not.toMatch(/tell5\(res\);\s*(return )?render\(false\)/);
+    expect(
+      ch.match(/render\(false\);(if\(res!=='saved'\)return )?tell5\(res\)/g)?.length
+    ).toBeGreaterThan(3);
+  });
+
+  it('audit B M4 · should keep the nav text at the V20.7 floor (0.76 rem); a label that does not fit goes to two columns', () => {
+    expect(page).not.toMatch(/nav button\{font-size:\.(7[0-5]|6\d)rem\}/);
+    expect(page).toContain('@media(max-width:500px){nav button{font-size:.76rem}');
+  });
+
+  it('audit B copy · should use context-right wording (pt hidden amounts, de "Höchstens das", the challenge-changed message, no quota hint)', () => {
+    const ui = between('// ---- V20.8 challenge screens.', '\n// ---- browser history');
+    expect(ui).toContain(
+      "hidden5=()=>t('Mostre os valores primeiro.|Show amounts first.|Muestra los importes primero.|Beträge zuerst einblenden.')"
+    );
+    expect(ui).toContain('Höchstens das, was noch fehlt: {v}.');
+    expect(ui).not.toContain('Höchstens was noch fehlt');
+    expect(ui).not.toContain('Open the goal');
+    expect(ui).not.toContain('remove an old summary');
+    expect(ui).toContain(
+      'This challenge changed in another tab. Nothing was saved. Check it and try again.'
+    );
+    // the room message only in the blocked state; refusals say "more than the goal still needs"
+    expect(fnText('tell5')).toContain('room:more5t()');
+  });
+
+  it('audit C2 · should keep amounts, search text, order and ids out of the published history allow-list', () => {
+    const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
+    expect(types.length).toBeGreaterThan(100);
+    for (const f of [
+      'order:',
+      'm:',
+      'q:',
+      'rev:',
+      'token:',
+      'adjust:',
+      'run:',
+      'name:',
+      'label:',
+      'purpose:',
+      'x:',
+    ])
+      expect(types.includes(`,${f}`) || types.startsWith(f), f).toBe(false);
+    // the P37 guarantees still read on the published V20.8 program itself, not only on V20.7 rebuilt
+    for (const line of [
+      'const ok=!!r.e&&r.e.cur===generation&&epoch()===generation',
+      "if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}",
+      "if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(whole7(g)!==c.h)return 'paused:history';",
+      'if(raw!=null&&!parse193(raw))return false;',
+      "fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7",
+    ])
+      expect(code, line).toContain(line);
+    expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
+  });
+
+  it("audit C3 · should carry no funding incentive in any Practice V20 sentence (CI-N2's own patterns)", () => {
+    const ts = readFileSync(join(__dirname, 'ciN2NoFundingIncentive.test.ts'), 'utf8');
+    const block = ts
+      .slice(ts.indexOf('const YOU_EARNED'), ts.indexOf('const RULES'))
+      .replace(/const CATALOGUE[\s\S]*?\}\)\);/, '')
+      .replace(/: ReadonlyArray<[^=]*=/, ' =');
+    const mod = runInNewContext(`${block};({YOU_EARNED,INCENTIVE_FRAMING})`, {}) as {
+      YOU_EARNED: RegExp;
+      INCENTIVE_FRAMING: [string, RegExp, string][];
+    };
+    expect(mod.INCENTIVE_FRAMING.length).toBeGreaterThanOrEqual(3);
+    const sentences = [...code.matchAll(/\bt\('((?:[^'\\]|\\.)*\|(?:[^'\\]|\\.)*)'\)/g)].map(
+      (m) => m[1]
+    );
+    expect(sentences.length).toBeGreaterThan(600);
+    // reviewed: "série" here is a price history (a data series), never a streak
+    const REVIEWED = [/^Série completa não verificada\./, /^Fim da série de 2025\./];
+    const scan = (list: string[]) =>
+      list.flatMap((s) =>
+        [
+          ['earned', mod.YOU_EARNED] as const,
+          ...mod.INCENTIVE_FRAMING.map(([n, rx]) => [n, rx] as const),
+        ]
+          .filter(([, rx]) => new RegExp(rx.source, 'i').test(s))
+          .filter(() => !REVIEWED.some((r) => r.test(s)))
+          .map(([n]) => `${n}: ${s.slice(0, 120)}`)
+      );
+    expect(scan(sentences)).toEqual([]);
+    // both ways: the reviewed lines exist and are caught without their exception; a planted incentive is caught
+    expect(sentences.filter((s) => REVIEWED.some((r) => r.test(s)))).toHaveLength(2);
+    expect(
+      sentences
+        .filter((s) => REVIEWED.some((r) => r.test(s)))
+        .filter((s) => mod.INCENTIVE_FRAMING.some(([, rx]) => new RegExp(rx.source, 'i').test(s)))
+    ).toHaveLength(2);
+    expect(
+      scan([
+        'Você ganhou um bônus!|You earned a bonus!|¡Ganaste un bono!|Du hast einen Bonus verdient!',
+      ])
+    ).not.toEqual([]);
+  });
+
+  it('should have every new sentence in four languages and mark no amount as money', () => {
+    const ui = between('// ---- V20.8 challenge screens.', '\n// ---- browser history');
+    const s = [...ui.matchAll(/\bt\('((?:[^'\\]|\\.)*\|(?:[^'\\]|\\.)*)'\)/g)].map((m) =>
+      m[1].split('|')
+    );
+    expect(s.length).toBeGreaterThan(80);
+    expect(s.filter((x) => x.length !== 4 || x.some((y) => !y.trim()))).toEqual([]);
+    expect(ui).not.toMatch(/money\(|R\$|€|\$\{/);
   });
 });

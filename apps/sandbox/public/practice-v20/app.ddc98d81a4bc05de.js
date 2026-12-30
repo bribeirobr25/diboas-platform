@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=208,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -127,14 +127,15 @@ function after151(focus){
  const nav=$('nav')
  nav.setAttribute('role','navigation');nav.setAttribute('aria-label',t('Principal|Main|Principal|Hauptnavigation'))
  $('skip151').textContent=t('Ir ao conteúdo|Skip to content|Saltar al contenido|Zum Inhalt')
- nav.querySelector('.on')?.setAttribute('aria-current',['home','goals','catalog','wealth'].includes(R.s)&&!R.uid&&!R.external?'page':'true')
+ nav.querySelector('.on')?.setAttribute('aria-current',['home','goals','challenges','catalog','wealth'].includes(R.s)&&!R.uid&&!R.external?'page':'true')
  document.querySelectorAll('.filters button').forEach(e=>e.setAttribute('aria-pressed',String(e.classList.contains('selected'))))
  document.querySelectorAll('details').forEach(d=>{if(d.querySelector('summary')?.innerText.includes('PT-BR')){d.lang='pt-BR';d.querySelector('summary').lang=L}})
  if(focus&&(focus.id||focus.action)){let el=document.getElementById(focus.id)||[...document.querySelectorAll('button')].find(e=>e.getAttribute('data-click')===focus.action);el?.focus({preventScroll:true})}
  if(used20&&document.activeElement===document.body)$('app').focus({preventScroll:true})
 }
 function clearance151(){
- const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14;$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
+ const sh5=$('nav').querySelector('.shell'),l5=[...$('nav').querySelectorAll('.l5')],cs5=sh5&&getComputedStyle(sh5),cw5=sh5?(sh5.clientWidth-parseFloat(cs5.paddingLeft)-parseFloat(cs5.paddingRight))/Math.max(1,l5.length):0;
+ const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
  document.documentElement.classList.toggle('rows22',innerWidth>760&&innerWidth<Math.max(960,60*textSize22()));place22()
  let h=$('nav').getBoundingClientRect().height
  const bar=$('strip22')?.offsetHeight||0
@@ -287,7 +288,7 @@ async function sync193(){
  }
  const r=await load194();let now=epoch();
  if(!r){
- rec7.status=volatile?'session':'unknown';
+ rec7.status=volatile?'session':'unknown';rec7.lost=false;
  if(now!==generation){reload193(true);return false}
  if(may194())want194='shut';else if(vault.getItem(epochKey)!=null&&!strays194(now))want194='erased';else truth193=null;
  return true
@@ -383,7 +384,7 @@ function read7(r){
  if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
  rec7.vals[k]=d
  }
- rec7.status=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null?'unknown':'durable'
+ rec7.lost=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable'
 }
 // the database decides; the local hint is rewritten from it. a value this build cannot read counts as newer
 function newer7(r){
@@ -405,7 +406,7 @@ function note7(){
 // a receipt names the goal, the operation's own id x, the run, its state, and the goal's revision and history it acknowledged
 const link7ok=c=>!!c&&typeof c==='object'&&typeof c.goal==='string'&&typeof c.x==='string'&&typeof c.run==='string'&&typeof c.state==='string'&&Number.isSafeInteger(c.rev)&&typeof c.h==='string';
 // a challenge run list: objects, each with its own id, never two with the same id (increment 5 adds the rest of a run)
-const ch7ok=d=>Array.isArray(d)&&d.every(r=>!!r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.id==='string'&&r.id!=='')&&new Set(d.map(r=>r.id)).size===d.length;
+const ch7ok=d=>ch5ok(d);
 const prefix7=(g,i)=>hash193(JSON.stringify((g.events||[]).slice(0,i+1)));
 // a receipt acknowledges the goal's whole history at its revision: an equal revision reached another way (an old build's
 // write after "Continue with this copy") is a different history, and pauses (Simulation 2, seed 37013)
@@ -484,7 +485,7 @@ async function save7(changes,raw=null){
  try{return await navigator.locks.request(lock193,{signal:ctl.signal},async()=>{clearTimeout(give);if(!await sync193())return 'gone';if(want194)return 'gate';if(ro7)return 'readonly';
  // limited mode: the database is not this page's to write, so nothing was written (never 'unknown')
  if(off193)return 'limited';
- if(build){const cur=now193(),out=build(cur==null?[]:JSON.parse(cur),JSON.parse(JSON.stringify(rec7.vals)));if(out==null)return 'already';
+ if(build){const cur=now193(),used=new Set(),vals=JSON.parse(JSON.stringify(rec7.vals)),out=build(cur==null?[]:JSON.parse(cur),new Proxy(vals,{get:(o,k)=>(used.add(k),o[k]),has:(o,k)=>(used.add(k),k in o)}));if(rec7.damaged.some(k=>used.has(k)))return 'damaged';if(out==null)return 'already';
  if(typeof out!=='object'||!out.changes||typeof out.changes!=='object'||out.raw!=null&&typeof out.raw!=='string')return 'failed';changes=out.changes;raw=out.raw??null}
  else{for(const k in held)if(JSON.stringify(rec7.base[k]??null)!==held[k])return 'changed';
  if(raw!=null){const cur=now193();if(cur!=null&&cur!==raw){let a,b;try{a=JSON.parse(raw);b=JSON.parse(cur)}catch{return 'changed'}if(!Array.isArray(a)||!Array.isArray(b)||!follows193(a,b))return 'changed'}}}
@@ -497,6 +498,397 @@ async function save7(changes,raw=null){
  catch(e){return ctl.signal.aborted?'busy':e?.unknown?'unknown':'failed'}finally{clearTimeout(give)}
 }
 const records7={status:()=>rec7.status,read:k=>keys7.includes(k)&&Object.hasOwn(rec7.vals,k)?JSON.parse(JSON.stringify(rec7.vals[k])):null,damaged:()=>[...rec7.damaged],residue:()=>[...rec7.residue],readonly:()=>ro7,link:link7,loose:loose7,save:save7};
+
+// ---- V20.8 challenges: CH-01 fixed steps. Pure parts first: step math, the record check, eligibility, what a run is now, and
+// every write as a builder that save7 runs under the cross-tab lock on the goals and records read fresh there ----
+const max5=10000000,n5=100,id5=v=>typeof v==='string'&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v),int5=(v,a,z)=>Number.isSafeInteger(v)&&v>=a&&v<=z;
+let why5='';
+// T in minor credits; a step s, or a count n. From s: n = ceil(T/s), the last step T - s(n-1). From n: s = ceil(T/n), shown as ceil(T/s) steps
+function steps5(T,s,n){
+ if(!int5(T,1,max5))return {err:'total'};
+ if(s!=null){if(!int5(s,1,max5))return {err:'step'};if(s>T)return {err:'big'}}
+ else{if(!int5(n,1,1e9))return {err:'count'};if(n>n5)return {err:'many'};s=Math.ceil(T/Math.min(n,T))}
+ n=Math.ceil(T/s);if(n>n5)return {err:'many'};
+ const last=T-s*(n-1);return {n,s,last,grid:Array.from({length:n},(_,i)=>i<n-1?s:last)}
+}
+// a run of this build (CH-01, version 1); any other entry with an id is a newer build's and is kept untouched
+const kn5=r=>r.t==='ch01'&&r.tv===1;
+// one run, checked strictly: a value this build cannot fully trust counts as damaged
+function run5ok(r){
+ if(!r||typeof r!=='object'||Array.isArray(r)||!id5(r.id)||r.id==='made'||r.t!=='ch01'||r.tv!==1||!int5(r.seq,1,1e9)||!['active','paused','completed','closed'].includes(r.st)||!int5(r.rev,0,1e9)||!['s','l'].includes(r.mode))return false;
+ if(r.mode==='l'?!id5(r.goal):r.goal!==null)return false;
+ if(!int5(r.cap,1,max5)||!int5(r.target,1,r.cap)||!int5(r.step,1,max5))return false;
+ if(r.purpose!==undefined&&(typeof r.purpose!=='string'||r.purpose.length>40))return false;
+ if(!Array.isArray(r.grid)||!r.grid.length||r.grid.length>2*n5)return false;
+ let sum=0,live=0;
+ for(const q of r.grid){
+ if(!q||typeof q!=='object'||Array.isArray(q)||!int5(q.a,1,max5)||![0,1].includes(q.d))return false;
+ if(q.x!==undefined&&(r.mode!=='l'||!id5(q.x)||!q.d)||r.mode==='l'&&q.d&&q.x===undefined)return false;
+ if(q.u!==undefined&&(q.u!==1||!q.d||r.mode!=='l'))return false;
+ if(q.at!==undefined&&!int5(q.at,0,9e15))return false;
+ if(!q.u){sum+=q.a;live++}
+ }
+ if(r.st==='closed'?sum>r.target||live>n5:sum!==r.target||live<1||live>n5)return false;
+ if(!Array.isArray(r.revs)||!r.revs.length||r.revs.length>n5||!r.revs.every(v=>v&&typeof v==='object'&&int5(v.at,0,9e15)&&int5(v.target,1,max5)))return false;
+ if(!int5(r.at0,0,9e15)||r.at1!==undefined&&!int5(r.at1,0,9e15))return false;
+ if(['completed','closed'].includes(r.st)!==(r.at1!==undefined))return false;
+ if(r.st==='completed'&&r.grid.some(q=>!q.u&&!q.d))return false;
+ return true
+}
+// the whole ch1 list: V20.7's own check (objects with unique ids) holds, so a rollback to V20.7 never calls it damaged;
+// one entry {id:'made', ch01} counts the runs ever started in this generation (a newer build may add keys to it); at most
+// one unfinished run; every x once. An entry of another type or version is a newer build's: kept, never judged here
+function ch5ok(d){
+ if(!Array.isArray(d)||!d.every(r=>!!r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.id==='string'&&r.id!=='')||new Set(d.map(r=>r.id)).size!==d.length)return false;
+ let made=0,metas=0;
+ for(const r of d){if(r.id==='made'){if(!int5(r.ch01,0,1e9))return false;made=r.ch01;metas++}else if(kn5(r)&&!run5ok(r))return false}
+ if(metas>1)return false;
+ const runs=d.filter(r=>r.id!=='made'&&kn5(r));if(runs.some(r=>r.seq>made)||new Set(runs.map(r=>r.seq)).size!==runs.length)return false;
+ if(runs.filter(r=>r.st==='active'||r.st==='paused').length>1)return false;
+ const xs=runs.flatMap(r=>r.grid.filter(q=>q.x).map(q=>q.x));return new Set(xs).size===xs.length
+}
+const runs5=d=>(d||[]).filter(r=>r.id!=='made'&&kn5(r)),newer5=d=>(d||[]).filter(r=>r.id!=='made'&&!kn5(r)),made5=d=>(d||[]).find(r=>r.id==='made')?.ch01||0,open5=r=>r.st==='active'||r.st==='paused';
+// what a goal still needs, and what is free to use, from the goals given (never from what this page drew)
+const room5=g=>Math.max(0,g.target-g.p),free5=a=>a.reduce((s,g)=>s+(g.closed?(g.returned??g.p)-g.p:0),1000000)-a.filter(g=>!g.closed).reduce((s,g)=>s+g.p,0);
+// a goal a linked run may use: an individual goal (not the emergency fund, not the 10% rule), no asset projection plan, no running
+// simulation, nothing pending, open, not expired, settlement known, room left, and no other unfinished linked run on it
+function elig5(g,d,own=null){
+ if(!g||g.k!==2)return 'kind';if(g.closed)return 'closed';if(g.plan)return 'plan';if(g.cycle)return 'cycle';if(g.pending||g.position)return 'pending';
+ if(expired4(g))return 'expired';if(settlement4(g)==null)return 'settlement';if(room5(g)<=0)return 'room';
+ if(runs5(d).some(r=>r.id!==own&&open5(r)&&r.mode==='l'&&r.goal===g.id))return 'taken';return ''
+}
+// a run now: what counts (C), what was practised (D), squares waiting for a check, squares that do not count, and why it is blocked
+function view5(r,goals,rc,status='durable'){
+ const mine=new Map((rc||[]).filter(c=>c.state!=='gone'&&c.run===r.id).map(c=>[c.x,c])),ended=!open5(r),wait=[],lost=[];let C=0,D=0,done=0,live=0,left=0,next=-1;
+ r.grid.forEach((q,i)=>{
+ if(q.u)return;live++;
+ if(!q.d){left+=q.a;if(next<0)next=i;return}
+ done++;D+=q.a;if(r.mode!=='l'||ended){C+=q.a;return}
+ const c=mine.get(q.x),s=c?link7(c,goals):'orphan';
+ if(s==='creditable'||s==='closed')C+=q.a;else if(/^paused/.test(s))wait.push(i);else lost.push(i)
+ });
+ let block='';const g=r.mode==='l'?(goals||[]).find(x=>x.id===r.goal):null;
+ if(r.mode==='l'&&!ended){
+ const e=g?elig5(g,null):'gone';
+ block=status!=='durable'?'save':!g||e==='closed'||e==='kind'?'gone':wait.length?'check':e&&e!=='room'?e:left>room5(g)?'room':''
+ }
+ return {C,D,done,live,left,next,wait,lost,block,g}
+}
+// ---- the builders: each runs inside save7, on the goals and records read under the lock; null = nothing to do (why5 says why) ----
+const stamp5=()=>Date.now();
+function start5(dr){return (goals,recs)=>{
+ why5='';const d=(recs.ch1||[]).slice();
+ if(runs5(d).some(open5)){why5='exists';return null}
+ const p=steps5(dr.target,dr.step,null);if(p.err){why5='plan';return null}
+ if(dr.mode==='l'){const g=goals.find(x=>x.id===dr.goal);if(elig5(g,d)){why5='goal';return null}if(dr.target>room5(g)){why5='room';return null}}
+ const made=made5(d)+1,meta={...(d.find(r=>r.id==='made')||{id:'made'}),ch01:made},now=stamp5(),run={id:dr.id,t:'ch01',tv:1,seq:made,st:'active',rev:0,mode:dr.mode,goal:dr.mode==='l'?dr.goal:null,cap:dr.target,target:dr.target,step:p.s,...(dr.purpose?{purpose:dr.purpose}:{}),grid:p.grid.map(a=>({a,d:0})),revs:[{at:now,target:dr.target}],at0:now};
+ const out=d.filter(r=>r.id!=='made');return {changes:{ch1:[meta,...out,run]}}
+}}
+// change one run (by id, at the revision the page saw); the receipts of the run follow in the same transaction
+function edit5(id,rev,fn){return (goals,recs)=>{
+ why5='';const d=JSON.parse(JSON.stringify(recs.ch1||[])),r=d.find(x=>x.id===id&&x.id!=='made');
+ if(!r||!kn5(r)){why5='gone';return null}if(r.rev!==rev){why5='changed';return null}
+ const rc=r.mode==='l'?JSON.parse(JSON.stringify(recs.rc1||[])):[],out=fn(r,goals,rc,d);if(!out)return null;
+ r.rev++;const changes={ch1:d};if(out.rc&&r.mode==='l')changes.rc1=rc;return out.raw!=null?{raw:out.raw,changes}:{changes}
+}}
+const rev5=(r,target)=>{const v={at:stamp5(),target};if(r.revs.length<n5)r.revs.push(v);else r.revs[r.revs.length-1]=v};
+const end5=(r,rc,how)=>{r.st=how;r.at1=stamp5();for(const c of rc)if(c.run===r.id&&c.state!=='gone')c.state='closed'};
+// standalone: mark or correct a square while the run is active; no credits move
+const mark5=(id,rev,i)=>edit5(id,rev,(r,goals,rc)=>{
+ const q=r.grid[i];if(r.mode!=='s'||r.st!=='active'||!q||q.u||q.d){why5='changed';return null}
+ q.d=1;q.at=stamp5();if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');return {}
+});
+// a correction at completion needs the one-time permission of that very action, and no later run ever started in this generation
+const fix5=(id,rev,i,once)=>edit5(id,rev,(r,goals,rc,d)=>{
+ const q=r.grid[i];if(r.mode!=='s'||!q||!q.d){why5='changed';return null}
+ if(r.st==='completed'){if(!once||once.run!==id||once.rev!==rev||once.gen!==generation||r.seq!==made5(d)){why5='late';return null}r.st='active';delete r.at1}
+ else if(r.st!=='active'){why5='changed';return null}
+ q.d=0;delete q.at;return {}
+});
+const pause5=(id,rev,on)=>edit5(id,rev,r=>{if(r.st!==(on?'active':'paused')){why5='changed';return null}r.st=on?'paused':'active';return {}});
+const close5=(id,rev)=>edit5(id,rev,(r,goals,rc)=>{if(!open5(r)){why5='changed';return null}if(r.mode==='l')for(const i of view5(r,goals,rc).lost)r.grid[i].u=1;end5(r,rc,'closed');return {rc:true}});
+// linked: one action, one pay event with x, one receipt, one square; refused unless everything still holds on the fresh state
+function pay5b(at){return edit5(at.run,at.runRev,(r,goals,rc)=>{
+ if(masked18){why5='hidden';return null}
+ if(at.gen!==generation||r.mode!=='l'||r.st!=='active'||r.goal!==at.goal){why5='changed';return null}
+ const q=r.grid[at.i];if(!q||q.u||q.d||q.a!==at.a){why5='changed';return null}
+ if(rc.some(c=>c.x===at.x)||goals.some(g=>(g.events||[]).some(v=>v&&v.x===at.x))){why5='used';return null}
+ const g=goals.find(x=>x.id===r.goal);if(!g||g.rev!==at.goalRev){why5='changed';return null}
+ const v=view5(r,goals,rc);if(v.wait.length||v.lost.length||elig5(g,null,r.id)){why5='goal';return null}
+ if(q.a>room5(g)||q.a>free5(goals)){why5='credits';return null}
+ pay5(g,q.a,at.x);reached18(g);g.rev++;
+ rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});
+ q.d=1;q.x=at.x;q.at=stamp5();
+ if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');
+ return {raw:JSON.stringify(goals),rc:true}
+})}
+// after "unknown": only the fresh state decides. The same x found with its receipt: it was saved, never pay again
+function again5(at){const pay=pay5b(at);return (goals,recs)=>{
+ why5='';const seen=goals.some(g=>(g.events||[]).some(v=>v&&v.x===at.x)),kept=(recs.rc1||[]).some(c=>c.x===at.x);
+ if(seen||kept){why5=seen&&kept?'done':'odd';return null}return pay(goals,recs)
+}}
+// "Check this step": a waiting square counts again only when its x is found exactly once, as a pay of that amount in the run's goal
+const check5=id=>(goals,recs)=>{
+ why5='';const d=recs.ch1||[],r=d.find(x=>x.id===id&&x.id!=='made');if(!r||!open5(r)||r.mode!=='l'){why5='changed';return null}
+ const rc=JSON.parse(JSON.stringify(recs.rc1||[]));let n=0;
+ for(const c of rc){
+ if(c.run!==r.id||c.state==='gone'||!/^paused/.test(link7(c,goals)))continue;
+ const q=r.grid.find(z=>z.x===c.x&&z.d&&!z.u),hits=[];for(const g of goals)(g.events||[]).forEach(v=>{if(v&&v.x===c.x)hits.push([g,v])});
+ if(!q||hits.length!==1||hits[0][0].id!==r.goal||hits[0][1].op!=='pay'||hits[0][1].value!==q.a)continue;
+ const g=hits[0][0];Object.assign(c,{state:'pending',rev:g.rev,h:whole7(g)});n++
+ }
+ if(!n){why5='nothing';return null}return {changes:{rc1:rc}}
+};
+// adjust: only pending squares change. Standalone T' = D + R'; linked T' = C + R', R' <= the goal's room now, C <= T' <= cap
+const adjust5=(id,rev,R2)=>edit5(id,rev,(r,goals,rc)=>{
+ if(!open5(r)||!int5(R2,1,max5)){why5='changed';return null}
+ if(r.revs.length>=n5){why5='revs';return null}
+ const v=view5(r,goals,rc);if(v.wait.length){why5='check';return null}
+ const base=r.mode==='l'?v.C:v.D;
+ if(r.mode==='l'){const g=v.g;if(!g||elig5(g,null,r.id)&&elig5(g,null,r.id)!=='room'){why5='goal';return null}if(R2>room5(g)){why5='room';return null}if(base+R2>r.cap){why5='cap';return null}}
+ else if(base+R2>max5){why5='cap';return null}
+ const p=steps5(R2,Math.min(r.step,R2),null);if(p.err){why5='plan';return null}
+ const keep=r.grid.filter(q=>q.d);for(const i of v.lost)r.grid[i].u=1;
+ if(keep.filter(q=>!q.u).length+p.n>n5){why5='many';return null}
+ r.grid=[...r.grid.filter(q=>q.d),...p.grid.map(a=>({a,d:0}))];r.target=base+R2;if(r.mode==='s')r.cap=Math.max(r.cap,r.target);rev5(r,r.target);return {}
+});
+// "End with what I've practised": the plan becomes what already counts
+const finish5=(id,rev)=>edit5(id,rev,(r,goals,rc)=>{
+ if(!open5(r)){why5='changed';return null}const v=view5(r,goals,rc);if(v.wait.length){why5='check';return null}
+ const base=r.mode==='l'?v.C:v.D;if(base<1){why5='empty';return null}
+ for(const i of v.lost)r.grid[i].u=1;r.grid=r.grid.filter(q=>q.d);r.target=base;rev5(r,base);end5(r,rc,'completed');return {rc:r.mode==='l'}
+});
+// remove an ended run's summary: the run leaves ch1; each receipt becomes a tombstone (no amount, name, run or summary)
+const unlist5=id=>(goals,recs)=>{
+ why5='';const d=recs.ch1||[],r=d.find(x=>x.id===id&&x.id!=='made');if(!r||!kn5(r)){why5='gone';return null}if(open5(r)){why5='changed';return null}
+ if(r.mode!=='l')return {changes:{ch1:d.filter(x=>x.id!==id)}};
+ if(rec7.damaged.length){why5='damaged';return null}
+ const rc=(recs.rc1||[]).map(c=>c.run===id?{goal:'',x:c.x,run:'',state:'gone',rev:0,h:''}:c);
+ return {changes:{ch1:d.filter(x=>x.id!==id),...(recs.rc1?{rc1:rc}:{})}}
+};
+
+// ---- V20.8 challenge screens. Amounts only from records7 and the goals; nothing about a run is ever written to history ----
+const chT5=()=>t('Desafios|Challenges|Retos|Challenges'),ch01T5=()=>t('Guardar um pouco de cada vez|Save a little at a time|Ahorrar poco a poco|Schritt für Schritt sparen'),
+ ch01I5=()=>t('Divida um valor em pequenos passos iguais.|Break an amount into small equal steps.|Divide una cantidad en pequeños pasos iguales.|Teile einen Betrag in kleine, gleich große Schritte auf.'),
+ sim5=()=>t('Os créditos são fictícios. Nenhum dinheiro de verdade é movimentado.|Credits are simulated. No real money is moved.|Los créditos son ficticios. No se mueve dinero real.|Übungscredits sind fiktiv. Es wird kein echtes Geld bewegt.'),
+ local5=()=>t('Neste navegador, sem conta ou sincronização.|In this browser, without an account or syncing.|En este navegador, sin cuenta ni sincronización.|In diesem Browser, ohne Konto oder Synchronisierung.'),
+ back5=()=>b('← '+t('Voltar para Desafios|Back to Challenges|Volver a Retos|Zurück zu den Challenges'),"go('challenges')",'text back'),
+ st5=r=>t({active:'Em andamento|In progress|En curso|In Arbeit',paused:'Pausado|Paused|En pausa|Pausiert',completed:'Concluído|Completed|Completado|Abgeschlossen',closed:'Encerrado antes de concluir|Closed before completion|Cerrado sin completar|Vorzeitig beendet'}[r.st]),
+ badge5=x=>'<span class="badge">'+x+'</span>',
+ steps5t=(n,total)=>t((total===1?'{n} de {t} passo|{n} of {t} step|{n} de {t} paso|{n} von {t} Schritt':'{n} de {t} passos|{n} of {t} steps|{n} de {t} pasos|{n} von {t} Schritten')).replace('{n}',num(n)).replace('{t}',num(total)),
+ prog5=(v,total)=>t('Praticado: {v} de {t}|Practised: {v} of {t}|Practicado: {v} de {t}|Geübt: {v} von {t}').replace('{v}',num(v/100)).replace('{t}',cash(total)),
+ share5=(v,total)=>pct(v>=total?100:Math.min(99,Math.round(100*v/total))),
+ left5=v=>t('Falta praticar: {v}|Still to practise: {v}|Falta practicar: {v}|Noch zu üben: {v}').replace('{v}',cash(v)),
+ day5=x=>new Date(x).toLocaleDateString(L,{day:'numeric',month:'short',year:'numeric'}),
+ blocked5=()=>t('A meta mudou. Confira antes de tentar outro aporte.|The goal has changed. Check it before trying another contribution.|La meta ha cambiado. Revísala antes de intentar otra aportación.|Das Ziel hat sich geändert. Prüfe es vor einer weiteren Einzahlung.'),
+ notConf5=()=>t('Não conseguimos confirmar este passo na meta. Ele não conta.|We couldn\'t confirm this step in the goal. It doesn\'t count.|No pudimos confirmar este paso en la meta. No cuenta.|Diesen Schritt konnten wir im Ziel nicht bestätigen. Er zählt nicht.'),
+ unknown5=()=>t('Não conseguimos confirmar a alteração. Reabra para conferir antes de tentar de novo.|We couldn\'t confirm the change. Reopen to check before trying again.|No pudimos confirmar el cambio. Vuelve a abrir para comprobarlo antes de intentarlo de nuevo.|Wir konnten die Änderung nicht bestätigen. Öffne erneut, um sie vor einem weiteren Versuch zu prüfen.'),
+ check5t=()=>t('Conferir este passo|Check this step|Revisar este paso|Schritt prüfen'),
+ endC5=()=>t('Terminar com o que já pratiquei|End with what I\'ve practised|Terminar con lo que ya practiqué|Mit dem bisher Geübten abschließen'),
+ close5t=()=>t('Encerrar desafio|Close challenge|Cerrar reto|Challenge beenden'),adjust5t=()=>t('Ajustar plano|Adjust plan|Ajustar plan|Plan anpassen'),
+ tooMany5=()=>t('Assim ficam mais de 100 passos. Tente um passo maior ou um valor menor.|That makes more than 100 steps. Try a bigger step or a smaller amount.|Así salen más de 100 pasos. Prueba un paso mayor o una cantidad menor.|Das wären mehr als 100 Schritte. Versuch einen größeren Schritt oder einen kleineren Betrag.'),
+ cap5=()=>t('Você pode planejar até {m}.|You can plan up to {m}.|Puedes planificar hasta {m}.|Du kannst bis zu {m} planen.').replace('{m}',cash(max5)),
+ big5=()=>t('O passo não pode ser maior que o total.|The step can\'t be larger than the total.|El paso no puede ser mayor que el total.|Der Schritt kann nicht größer als der Gesamtbetrag sein.'),
+ credits5=()=>t('Você não tem créditos disponíveis suficientes para este passo agora.|You don\'t have enough available credits for this step right now.|Ahora no tienes créditos disponibles suficientes para este paso.|Für diesen Schritt hast du gerade nicht genug verfügbare Credits.'),
+ room5t=()=>t('A meta agora precisa de menos do que este plano. Ajuste o plano ou encerre o desafio.|The goal needs less now than this plan. Adjust the plan or close the challenge.|La meta ahora necesita menos que este plan. Ajusta el plan o cierra el reto.|Das Ziel braucht jetzt weniger als dieser Plan. Pass den Plan an oder beende die Challenge.'),
+ gone5=()=>t('Esta meta não está mais disponível.|This goal is no longer available.|Esta meta ya no está disponible.|Dieses Ziel ist nicht mehr verfügbar.'),
+ exists5=()=>t('Você já tem este desafio em andamento. Continue de onde parou.|You already have this challenge in progress. Pick up where you left off.|Ya tienes este reto en curso. Retoma donde lo dejaste.|Diese Challenge läuft bereits. Mach dort weiter, wo du aufgehört hast.'),
+ wait5=()=>t('Aguardando conferência|Waiting for a check|Pendiente de revisión|Wartet auf Prüfung'),notCounted5=()=>t('Não conta|Not counted|No cuenta|Zählt nicht'),
+ needs5=()=>t('Precisa de conferência|Needs a check|Necesita revisión|Muss geprüft werden'),
+ nostart5=()=>t('Não conseguimos confirmar os dados salvos agora, então começar está pausado. Recarregue para tentar de novo.|We can\'t confirm saved data right now, so starting is paused. Reload to try again.|Ahora no podemos confirmar los datos guardados, así que empezar está en pausa. Recarga para intentarlo de nuevo.|Gespeicherte Daten lassen sich gerade nicht bestätigen, deshalb ist das Starten pausiert. Lade neu, um es erneut zu versuchen.'),
+ changed5=()=>t('Este desafio mudou em outra aba. Nada foi salvo. Confira e tente de novo.|This challenge changed in another tab. Nothing was saved. Check it and try again.|Este reto cambió en otra pestaña. No se guardó nada. Revísalo e inténtalo de nuevo.|Diese Challenge wurde in einem anderen Tab geändert. Nichts wurde gespeichert. Prüfe sie und versuche es erneut.'),
+ more5t=()=>t('Isso é mais do que a meta ainda precisa.|That is more than the goal still needs.|Es más de lo que la meta aún necesita.|Das ist mehr, als das Ziel noch braucht.'),
+ revs5t=()=>t('Este plano já foi alterado muitas vezes. Encerre o desafio ou termine com o que já praticou.|This plan has been changed too many times. Close the challenge or end with what you\'ve practised.|Este plan ya se cambió demasiadas veces. Cierra el reto o termina con lo que ya practicaste.|Dieser Plan wurde zu oft geändert. Beende die Challenge oder schließe mit dem bisher Geübten ab.'),
+ hidden5=()=>t('Mostre os valores primeiro.|Show amounts first.|Muestra los importes primero.|Beträge zuerst einblenden.'),
+ upTo5=v=>t('Até o que ainda falta: {v}.|Up to what it still needs: {v}.|Hasta lo que aún le falta: {v}.|Höchstens das, was noch fehlt: {v}.').replace('{v}',cash(v)),
+ choose5=()=>t('Escolha um passo para somar os créditos dele à meta.|Choose a step to add its credits to the goal.|Elige un paso para sumar sus créditos a la meta.|Wähle einen Schritt, um seine Credits dem Ziel hinzuzufügen.'),
+ noRemove5=()=>t('Excluir está pausado enquanto alguns dados salvos não podem ser lidos.|Removing is paused while some saved data can\'t be read.|Eliminar está en pausa mientras no se puedan leer algunos datos guardados.|Entfernen ist pausiert, solange einige gespeicherte Daten nicht lesbar sind.');
+let ch5busy=false,draft5=null,more5=false,att5=null,once5=null,vol5=[],drawn5='';
+// in a browser that cannot store data, standalone runs live in this tab only (linking is hidden)
+const ch5d=()=>volatile?vol5:(rec7.vals.ch1||[]),rc5d=()=>volatile?[]:(rec7.vals.rc1||[]),fp5=()=>JSON.stringify([rec7.base.ch1??null,rec7.base.rc1??null,rec7.status,rec7.damaged,ro7]);
+const dur5=()=>volatile?'session':limited194()?'limited':rec7.status,ch5off=()=>!volatile&&rec7.damaged.includes('ch1'),link5off=()=>volatile||rec7.damaged.includes('rc1');
+// one save at a time; the result decides the message, the attempt survives only an unknown result
+async function save5(build){
+ if(ch5busy)return 'still';
+ if(volatile){const o=build([],{ch1:JSON.parse(JSON.stringify(vol5))});if(!o)return 'already';if(o.raw!=null||o.changes.rc1||!ch5ok(o.changes.ch1))return 'failed';vol5=o.changes.ch1;return 'saved'}
+ ch5busy=true;try{return await records7.save(build)}finally{ch5busy=false}
+}
+// the message of a result; always called after the screen is drawn again, so the alert stays on it
+function tell5(res){
+ const w={exists:exists5(),goal:blocked5(),check:blocked5(),room:more5t(),credits:credits5(),cap:cap5(),many:tooMany5(),odd:notConf5(),nothing:notConf5(),hidden:hidden5(),revs:revs5t(),damaged:t(damaged7m)}[why5];
+ if(res==='saved')return say192(t(msg193.saved));
+ if(res==='already')return warn161(w||changed5());
+ if(res==='unknown')return warn161(unknown5());
+ if(res==='failed')return warn161(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));
+ if(res==='damaged')return warn161(t(damaged7m));
+ if(res==='still')return warn161(t(msg193.still));
+ if(res==='gone'||res==='gate'||res==='changed')return warn161(changed5());
+ warn161(t(msg193[{readonly:'readonly',limited:'limited',busy:'busy'}[res]||'nosave']))
+}
+const runOf5=id=>runs5(ch5d()).find(z=>z.id===id),view5n=r=>view5(r,allGoals(),rc5d(),volatile?'durable':dur5());
+// ---- the home ----
+function card5(r){
+ const v=view5n(r),stat=r.mode==='l'&&open5(r)&&v.block==='check'?needs5():st5(r);
+ return item(ch01T5()+' '+badge5(stat),masked18?'':prog5(r.mode==='l'&&open5(r)?v.C:v.D,r.target)+(open5(r)?' · '+steps5t(v.done,v.live):' · '+day5(r.at1)),"go('"+(open5(r)?'chrun':'chsum')+"',{run:'"+r.id+"'})",3).replace('<button','<button id="c5c-'+r.id+'"')
+}
+function newerCard5(){return '<div class="box c5n">'+'<b>'+t('Um desafio de uma versão mais nova|A challenge from a newer version|Un reto de una versión más reciente|Eine Challenge aus einer neueren Version')+'</b>'+small(t('Ele fica guardado como está. Abra-o na versão mais nova do Practice.|It is kept as it is. Open it in the newer version of Practice.|Se guarda tal como está. Ábrelo en la versión más reciente de Practice.|Sie bleibt, wie sie ist. Öffne sie in der neueren Version von Practice.'))+'</div>'}
+function chHome5(){
+ let s=title(chT5())+'<p>'+t('Escolha algo para experimentar ou continue de onde parou.|Choose something to try, or pick up where you left off.|Elige algo para probar o retoma lo que habías dejado.|Probiere etwas aus oder mach dort weiter, wo du aufgehört hast.')+'</p>'+note(sim5())+'<p class="c5m">'+small(local5())+'</p>';
+ if(volatile)s+=note(t('O navegador não permite guardar os dados. Ao fechar ou recarregar, você pode perder esta atividade.|The browser can\'t store data. If you close or reload, you may lose this activity.|El navegador no permite guardar datos. Si cierras o recargas, puedes perder esta actividad.|Der Browser kann keine Daten speichern. Beim Schließen oder Neuladen kann diese Aktivität verloren gehen.'));
+ if(ch5off())return s+note(t('Os desafios estão pausados.|Challenges are paused.|Los retos están en pausa.|Challenges sind pausiert.'));
+ if(!volatile&&rec7.lost)return s+note(t('Os desafios salvos não foram encontrados neste navegador.|Saved challenges could not be found in this browser.|No se encontraron los retos guardados en este navegador.|Gespeicherte Challenges wurden in diesem Browser nicht gefunden.'))+b(t('Começar do zero|Start fresh|Empezar de cero|Neu beginnen'),"ch5('fresh')",'wide');
+ if(!volatile&&dur5()!=='durable')s+=note(dur5()==='limited'?t(msg193.limited):nostart5());
+ const runs=runs5(ch5d()),open=runs.filter(open5),ended=runs.filter(r=>!open5(r)).sort((a,b)=>b.at1-a.at1||(a.id<b.id?-1:1)),shown=more5?ended:ended.slice(0,5);
+ s+='<div class="split"><section><h2>'+t('Em andamento|In progress|En curso|In Arbeit')+'</h2>'+(open.length?open.map(card5).join(''):note(t('Nenhum desafio em andamento no momento.|No challenges in progress right now.|No hay retos en curso ahora mismo.|Derzeit keine Challenge in Arbeit.')))+newer5(ch5d()).map(newerCard5).join('')+'</section>';
+ if(!open.length)s+='<section><h2>'+t('Disponíveis|Available|Disponibles|Verfügbar')+'</h2><h3>'+t('Atingir uma meta|Reach a goal|Alcanzar una meta|Ein Ziel erreichen')+'</h3>'+item(ch01T5(),ch01I5(),"go('chset')",3).replace('<button','<button id="c5-start"')+'</section>';
+ s+='</div><section id="c5h"><h2 tabindex="-1">'+t('Histórico|History|Historial|Verlauf')+'</h2>'+(ended.length?shown.map(card5).join(''):note(t('Seus desafios encerrados vão aparecer aqui.|Your ended challenges will appear here.|Tus retos finalizados aparecerán aquí.|Deine beendeten Challenges erscheinen hier.')))+(ended.length>shown.length?b(t('Ver mais|See more|Ver más|Mehr anzeigen'),"ch5('more')",'text').replace('<button','<button id="c5-more"'):'')+'</section>';
+ return s
+}
+// ---- setup: the draft lives in this tab's memory only ----
+const presets5=[[30000,2000],[60000,10000],[100000,2000]],eligible5=()=>link5off()?[]:db().filter(g=>!elig5(g,ch5d()));
+function draft5new(){return draft5||(draft5={mode:'s',goal:null,t:'300',s:'20',n:'',p:'',edited:false})}
+function plan5(d){
+ const T=cents(d.t),s=d.s.trim()?cents(d.s):null,n=d.n.trim()?(/^\d{1,3}$/.test(d.n.trim())?+d.n.trim():NaN):null;
+ if(!int5(T,1,max5))return {err:T>max5?'cap':'total',T};
+ if(s==null&&n==null)return {err:'step',T};
+ if(s!=null&&!int5(s,1,max5))return {err:'step',T};
+ if(n!=null&&!int5(n,1,n5))return {err:Number.isInteger(n)&&n>n5?'many':'count',T};
+ const p=steps5(T,s,s==null?n:null);if(p.err)return {...p,T};
+ if(d.mode==='l'){const g=db().find(x=>x.id===d.goal);if(!g||elig5(g,ch5d()))return {err:'goal',T};if(T>room5(g))return {err:'room',T,room:room5(g)}}
+ return {...p,T}
+}
+function prev5(){
+ const d=draft5new(),p=plan5(d);
+ const e={cap:cap5(),total:badAmount21(p.T),step:t('Informe o valor por passo ou quantos passos.|Enter an amount per step or how many steps.|Indica el importe por paso o cuántos pasos.|Gib den Betrag pro Schritt oder die Anzahl der Schritte ein.'),count:badAmount21(NaN),many:tooMany5(),big:big5(),goal:gone5(),room:upTo5(p.room)}[p.err];
+ if(e)return '<h2>'+t('Veja como ficaria|See what it could look like|Mira cómo quedaría|Schau, wie es aussehen könnte')+'</h2>'+note(e);
+ return '<h2>'+t('Veja como ficaria|See what it could look like|Mira cómo quedaría|Schau, wie es aussehen könnte')+'</h2>'+pair(t((p.n===1?'{n} passo de {s}|{n} step of {s}|{n} paso de {s}|{n} Schritt zu {s}':'{n} passos de {s}|{n} steps of {s}|{n} pasos de {s}|{n} Schritte zu je {s}')).replace('{n}',num(p.n)).replace('{s}',cash(p.s)),'')+(p.last!==p.s?pair(t('Último passo|Last step|Último paso|Letzter Schritt'),cash(p.last)):'')+pair(t('Total|Total|Total|Gesamt'),cash(p.T))
+}
+function chSet5(){
+ const d=draft5new(),eli=eligible5(),g=d.mode==='l'?db().find(x=>x.id===d.goal):null;
+ const inp=k=>'data-input="'+esc("ch5('draft','"+k+"',this.value)")+'"';
+ let s=back5()+title(ch01T5())+'<p>'+ch01I5()+'</p>'+note(sim5());
+ if(!volatile&&dur5()!=='durable')s+=note(dur5()==='limited'?t(msg193.limited):nostart5());
+ s+=box('<div class="filters c5ps">'+presets5.map(([T,st])=>b(cash(T),"ch5('preset',"+T+','+st+')',cents(d.t)===T&&cents(d.s)===st&&!d.n?'selected':'')).join('')+'</div>'+
+ field('c5t',t('Quanto quero praticar guardar?|How much would I like to set aside in this practice?|¿Qué cantidad quiero practicar guardando?|Welchen Betrag möchte ich probeweise zurücklegen?'),d.t,inp('t'))+
+ (g?small(t('Os créditos que já estão nesta meta não contam aqui. Você pode planejar até o que ainda falta: {v}.|Credits already in this goal don\'t count here. You can plan up to what it still needs: {v}.|Los créditos que ya están en esta meta no cuentan aquí. Puedes planificar hasta lo que aún le falta: {v}.|Credits, die schon in diesem Ziel sind, zählen hier nicht. Du kannst bis zu dem planen, was noch fehlt: {v}.').replace('{v}',cash(Math.min(room5(g),max5)))):small(cap5()))+
+ field('c5s',t('Quanto por passo?|How much per step?|¿Cuánto por paso?|Wie viel pro Schritt?'),d.s,inp('s'))+
+ field('c5n',t('Quantos passos?|How many steps?|¿Cuántos pasos?|Wie viele Schritte?'),d.n,inp('n')).replace('inputmode="decimal"','inputmode="numeric"')+
+ field('c5p',t('Para que quero guardar? (opcional)|What do I want to save for? (optional)|¿Para qué quiero ahorrar? (opcional)|Wofür möchte ich sparen? (optional)'),d.p,inp('p')+' maxlength="40"').replace('inputmode="decimal"','inputmode="text"'));
+ if(link5off())s+=volatile?note(t('Para vincular uma meta, o navegador precisa poder salvar dados.|Linking to a goal needs this browser to save data.|Para vincular una meta, el navegador tiene que poder guardar datos.|Zum Verknüpfen mit einem Ziel muss der Browser Daten speichern können.')):'';
+ else s+=fold(t('Vincular a uma meta (opcional)|Link to a goal (optional)|Vincular a una meta (opcional)|Mit einem Ziel verknüpfen (optional)'),eli.length?'<div class="filters c5l">'+b(t('Sem meta|No goal|Sin meta|Ohne Ziel'),"ch5('link','')",d.mode==='s'?'selected':'')+eli.map(x=>b(esc(nameOf(x))+small(held()+' '+cash(x.p)+' · '+t('Falta|Still needed|Falta|Fehlt noch')+' '+cash(room5(x))),"ch5('link','"+x.id+"')",d.goal===x.id&&d.mode==='l'?'selected':'')).join('')+'</div>':small(t('Você pode continuar sem vincular uma meta.|You can continue without linking a goal.|Puedes continuar sin vincular una meta.|Du kannst ohne verknüpftes Ziel weitermachen.'))).replace('<details>',d.mode==='l'?'<details open>':'<details>');
+ return s+'<section id="c5v" aria-live="polite">'+prev5()+'</section>'+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start')").replace('<button','<button id="c5-go"')+b(cancel(),"ch5('cancel')",'wide')
+}
+// ---- detail ----
+function sq5(r,v,i,act,kind){
+ const q=r.grid[i],st=q.u?notCounted5():!q.d?t('a fazer|to do|pendiente|offen'):v.wait.includes(i)?wait5():v.lost.includes(i)?notCounted5():t('feito|done|hecho|erledigt'),mark=q.d&&!q.u&&!v.wait.includes(i)&&!v.lost.includes(i)?'✓ ':v.wait.includes(i)?'… ':q.d?'× ':'';
+ const does={mark:'Toque para marcar como feito.|Press to mark it done.|Pulsa para marcarlo como hecho.|Drücken, um ihn als erledigt zu markieren.',fix:'Toque para corrigir.|Press to correct it.|Pulsa para corregirlo.|Drücken, um ihn zu korrigieren.',pay:'Toque para somar à meta.|Press to add it to the goal.|Pulsa para sumarlo a la meta.|Drücken, um ihn dem Ziel hinzuzufügen.',check:'Toque para conferir.|Press to check it.|Pulsa para revisarlo.|Drücken, um ihn zu prüfen.'}[kind];
+ const name=t('Passo {k}: {v}, {s}|Step {k}: {v}, {s}|Paso {k}: {v}, {s}|Schritt {k}: {v}, {s}').replace('{k}',num(i+1)).replace('{v}',cash(q.a)).replace('{s}',st)+(does?'. '+t(does):'');
+ // a square without an action stays focusable (focus can return to it) and says so; standalone squares are toggles
+ return b('<span aria-hidden="true">'+mark+num(i+1)+'</span>'+small(cash(q.a)),act||'ch5(\'none\')',(q.d?'c5d':'')+(v.wait.includes(i)?' c5w':'')+(q.u||v.lost.includes(i)?' c5u':'')).replace('<button','<button id="c5q-'+i+'" aria-label="'+esc(name)+'"'+(act?'':' aria-disabled="true"')+(r.mode==='s'?' aria-pressed="'+!!q.d+'"':''))
+}
+function chRun5(){
+ const r=runOf5(R.run);if(!r)return back5()+note(t('Este desafio não está mais aqui.|This challenge is no longer here.|Este reto ya no está aquí.|Diese Challenge ist nicht mehr da.'));
+ if(!open5(r)&&!(once5&&once5.run===r.id))return chSum5();
+ const v=view5n(r),linked=r.mode==='l',g=v.g,goalOk=g&&!g.closed,act=r.st==='active'&&!ro7&&(volatile||dur5()==='durable');
+ const gone=linked&&open5(r)&&v.block==='gone';
+ let s=back5()+'<div class="row">'+title(ch01T5())+badge5(linked&&open5(r)&&v.block==='check'?needs5():st5(r))+'</div>'+(r.purpose?'<p>'+esc(r.purpose)+'</p>':'');
+ if(linked)s+=pair(t('Meta|Goal|Meta|Ziel'),goalOk?esc(nameOf(g)):'—')+(goalOk?b(t('Ver meta|View goal|Ver meta|Ziel ansehen'),"go('goal',{uid:'"+g.id+"'})",'text'):'');
+ const C=linked?v.C:v.D;
+ s+=box(pair(prog5(C,r.target),'')+'<div class="meter"><span class="rail"><i style="width:'+Math.min(100,100*C/r.target)+'%"></i></span><b>'+share5(C,r.target)+'</b></div>'+small(steps5t(v.done-v.wait.length-v.lost.length,v.live)+' · '+left5(v.left)));
+ if(r.st==='completed')s+=note(t('Todos os passos feitos.|All steps done.|Todos los pasos hechos.|Alle Schritte erledigt.'))+small(t('Corrigir etapa de treino|Correct practice step|Corregir paso de práctica|Übungsschritt korrigieren')+': '+t('só agora, antes de sair desta tela.|only now, before you leave this screen.|solo ahora, antes de salir de esta pantalla.|nur jetzt, bevor du diese Ansicht verlässt.'));
+ else if(r.st==='paused'){}
+ else if(linked&&!v.block)s+=small(choose5());
+ else if(!linked)s+=small(t('Marque uma etapa de treino. Isso não movimenta créditos.|Mark a practice step. No credits move.|Marca un paso de práctica. No se mueven créditos.|Markiere einen Übungsschritt. Dabei werden keine Übungscredits bewegt.'));
+ if(att5&&att5.run===r.id)s+=note(unknown5())+b(t('Tentar novamente|Try again|Reintentar|Erneut versuchen'),"ch5('retry')",'wide')+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide');
+ if(v.lost.length)s+=note(notConf5());
+ const why={check:blocked5(),room:room5t(),gone:gone5(),save:nostart5()}[v.block]||(v.block?blocked5():'');
+ if(linked&&open5(r)&&v.block){
+ s+=note(why);
+ if(v.block==='check')s+=wide(check5t(),"ch5('check','"+r.id+"')");
+ else if(v.block==='room')s+=(v.C>0&&g&&room5(g)===0?wide(endC5(),"ch5('end','"+r.id+"')"):'');
+ else if(v.block==='save')s+=wide(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()');
+ else if(gone)s+=wide(close5t(),"ch5('close','"+r.id+"')");
+ else if(goalOk)s+=wide(t('Ver meta|View goal|Ver meta|Ziel ansehen'),"go('goal',{uid:'"+g.id+"'})");
+ }
+ const kind=i=>{const q=r.grid[i];if(q.u)return '';if(r.st==='completed')return once5&&!linked&&q.d?'fix':'';if(!act||att5)return '';
+ if(linked)return !q.d&&!v.block?'pay':v.wait.includes(i)?'check':'';return q.d?'fix':'mark'};
+ const call=(k,i)=>k==='pay'||k==='fix'||k==='mark'?"ch5('"+k+"','"+r.id+"',"+i+')':k==='check'?"ch5('check','"+r.id+"')":'';
+ s+='<div class="c5g" role="group" aria-label="'+esc(steps5t(v.done,v.live))+'">'+r.grid.map((q,i)=>{const k=kind(i);return sq5(r,v,i,call(k,i),k)}).join('')+'</div>';
+ if(r.st==='completed')return s+wide(t('Ver resumo|View summary|Ver resumen|Zusammenfassung'),"go('chsum',{run:'"+r.id+"'})");
+ if(gone)return s;
+ if(!ro7&&!(att5&&att5.run===r.id)&&(volatile||dur5()==='durable')){
+ s+=(r.st==='active'?b(t('Pausar|Pause|Pausar|Pausieren'),"ch5('pause','"+r.id+"')",'text'):wide(t('Retomar|Resume|Retomar|Fortsetzen'),"ch5('resume','"+r.id+"')"));
+ if(!v.wait.length)s+=fold(adjust5t(),field('c5r',t('Quanto ainda falta praticar?|How much is still left to practise?|¿Cuánto falta por practicar?|Wie viel bleibt noch zu üben?'),amount(v.left))+small(t('Só os passos ainda não feitos mudam.|Only the steps not yet done change.|Solo cambian los pasos que aún no hiciste.|Nur die noch offenen Schritte ändern sich.')+(linked&&g?' '+upTo5(room5(g)):''))+b(saveLabel(),"ch5('adjust','"+r.id+"')")+(C>0?b(endC5(),"ch5('end','"+r.id+"')",'text'):'')).replace('<details>',v.block==='room'?'<details open>':'<details>');
+ s+=b(close5t(),"ch5('close','"+r.id+"')",'text');
+ }
+ return s
+}
+// ---- summary ----
+function chSum5(){
+ const r=runOf5(R.run);if(!r||open5(r))return back5()+note(t('Este desafio não está mais aqui.|This challenge is no longer here.|Este reto ya no está aquí.|Diese Challenge ist nicht mehr da.'));
+ const v=view5n(r),first=r.revs[0].target,lastT=r.revs[r.revs.length-1].target;
+ let s=back5()+'<div class="row">'+title(ch01T5())+badge5(st5(r))+'</div>'+(r.purpose?'<p>'+esc(r.purpose)+'</p>':'');
+ s+=box(small(t('Começou em {a} · Terminou em {b}|Started {a} · Ended {b}|Empezó el {a} · Terminó el {b}|Begonnen am {a} · Beendet am {b}').replace('{a}',day5(r.at0)).replace('{b}',day5(r.at1)))+pair(prog5(v.C,r.target),'')+small(steps5t(v.done,v.live))+
+ (first!==lastT?pair(t('Planejado no início|Planned at first|Planificado al principio|Zuerst geplant'),cash(first))+pair(t('Alterado para|Changed to|Cambiado a|Geändert auf'),cash(lastT)):'')+
+ (r.mode==='l'?small(t('Este é o progresso registrado naquela prática, não o saldo atual da meta.|This is progress recorded in that practice, not the goal\'s current balance.|Es el progreso registrado en aquella práctica, no el saldo actual de la meta.|Das ist der Fortschritt aus dieser Übung, nicht der aktuelle Stand des Ziels.')):''));
+ if(ro7||!volatile&&dur5()!=='durable')return s;
+ if(!runs5(ch5d()).some(open5))s+=wide(t('Começar de novo|Start again|Volver a empezar|Neu anfangen'),"ch5('again','"+r.id+"')");
+ if(r.mode==='l'&&rec7.damaged.length)s+=note(noRemove5());
+ else if(!(att5&&att5.run===r.id))s+=b(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen'),"ch5('remove','"+r.id+"')",'text');
+ return s
+}
+// ---- one action for every challenge control ----
+async function ch5(op,a,b2,c){
+ if(op==='none')return;
+ if(op==='draft'){const d=draft5new();if(!['t','s','n','p'].includes(a))return;d[a]=String(b2??'').slice(0,a==='p'?40:40);if(a==='t')d.edited=true;if(a==='s'&&d.s)d.n='';if(a==='n'&&d.n)d.s='';const o=a==='s'?$('c5n'):a==='n'?$('c5s'):null;if(o)o.value='';
+ // an error said before the change is stale now; the preset mark follows the fields
+ document.querySelectorAll('#app .fieldErr').forEach(x=>x.remove());document.querySelectorAll('#app [aria-invalid]').forEach(x=>{x.removeAttribute('aria-invalid');x.removeAttribute('aria-errormessage')});
+ document.querySelectorAll('.c5ps button').forEach(x=>{const m=/preset',(\d+),(\d+)/.exec(x.dataset.click||'');const on=!!m&&cents(d.t)===+m[1]&&cents(d.s)===+m[2]&&!d.n;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});
+ const p=$('c5v');if(p)p.innerHTML=prev5();return}
+ if(op==='preset'){const d=draft5new();d.t=amount(a);d.s=amount(b2);d.n='';d.edited=true;return render(false)}
+ if(op==='link'){const d=draft5new(),g=db().find(x=>x.id===a);if(!g){d.mode='s';d.goal=null}else{d.mode='l';d.goal=a;if(!d.edited||cents(d.t)>room5(g))d.t=amount(Math.min(room5(g),max5,n5*(cents(d.s)||2000)))}return render(false)}
+ if(op==='cancel'){draft5=null;return go('challenges')}
+ if(op==='more'){more5=true;render(false);return $('c5h')?.querySelector('h2')?.focus?.()}
+ if(op==='fresh'){if(!rec7.lost)return;await navigator.locks?.request(lock193,async()=>{if(await sync193()&&rec7.lost){drop194(rec7k);rec7.lost=false;rec7.status='durable'}});return render()}
+ if(ro7)return warn161(t(paused7m));
+ if(op==='start'){
+ const d=draft5new(),p=plan5(d);
+ if(p.err){const f={total:'c5t',cap:'c5t',room:'c5t',goal:'c5t',step:'c5s',big:'c5s',count:'c5n',many:d.n?'c5n':'c5s'}[p.err]||'c5t';return fieldError($(f),{cap:cap5(),total:badAmount21(p.T),step:badAmount21(cents(d.s)),big:big5(),count:badAmount21(NaN),many:tooMany5(),goal:gone5(),room:more5t()}[p.err])}
+ if(!volatile&&dur5()!=='durable')return warn161(nostart5());
+ if(d.mode==='l'&&link5off())return warn161(blocked5());
+ const id=crypto.randomUUID(),res=await save5(start5({id,mode:d.mode,goal:d.mode==='l'?d.goal:null,target:p.T,step:p.s,purpose:d.p.trim()||undefined}));
+ if(res==='saved'){draft5=null;replace({s:'chrun',run:id});render();return say192(t(msg193.saved))}
+ render(false);return tell5(res)
+ }
+ if(op==='again'){const r=runOf5(a);if(!r)return;return modal151(t('Começar de novo|Start again|Volver a empezar|Neu anfangen'),t('Você vai começar do zero em um novo desafio. O anterior fica no histórico.|Start from zero in a new challenge. The previous one stays in history.|Empezarás de cero en un reto nuevo. El anterior queda en el historial.|Du beginnst bei null in einer neuen Challenge. Die vorige bleibt im Verlauf.'),t('Começar|Start|Empezar|Starten'),()=>{draft5={mode:'s',goal:null,t:amount(r.revs[0].target),s:amount(r.step),n:'',p:r.purpose||'',edited:true};go('chset')})}
+ const r=runOf5(a);
+ if(op==='retry'){const at=att5;if(!at)return;const res=await save5(again5(at));if(res==='saved'||res==='already')att5=null;render(false);if(res==='saved'||res==='already'&&why5==='done')return say192(t(msg193.saved));return tell5(res)}
+ if(!r)return warn161(changed5());
+ if(att5&&att5.run===r.id&&op!=='check')return warn161(unknown5());
+ if(op==='pay'){
+ if(masked18)return warn161(hidden5());
+ const v=view5n(r),q=r.grid[b2],g=v.g;if(!q||q.d||q.u||v.block||!g)return warn161(blocked5());
+ if(q.a>room5(g))return warn161(more5t());if(q.a>free5(allGoals()))return warn161(credits5());
+ const at={x:crypto.randomUUID(),run:r.id,runRev:r.rev,goal:g.id,goalRev:g.rev,i:b2,a:q.a,gen:generation},head=t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen');
+ modal151(head,'<strong>'+esc(nameOf(g))+'</strong>'+pair(depositLabel(),cash(q.a))+pair(t('Disponível depois|Available afterwards|Disponible después|Danach verfügbar'),cash(free5(allGoals())-q.a))+small(t('Passo {k} de {n}|Step {k} of {n}|Paso {k} de {n}|Schritt {k} von {n}').replace('{k}',num(b2+1)).replace('{n}',num(v.live)))+pair(left5(Math.max(0,v.left-q.a)),''),head,async()=>{
+ const res=await save5(pay5b(at));if(res==='unknown')att5=at;render(false);if(res!=='saved')return tell5(res);say192(t(msg193.saved));$('c5q-'+b2)?.focus({preventScroll:true})});
+ // the goal and the amount first: the dialog opens at its top
+ pop151.scrollTop=0;return
+ }
+ if(op==='close')return modal151(close5t(),t('Vamos guardar este resumo no histórico. Suas metas e seus créditos não mudam.|We\'ll keep this summary in your history. Your goals and credits won\'t change.|Guardaremos este resumen en el historial. Tus metas y créditos no cambian.|Wir behalten diese Zusammenfassung im Verlauf. Deine Ziele und Übungscredits bleiben unverändert.'),t('Encerrar|Close|Cerrar|Beenden'),async()=>{const res=await save5(close5(r.id,r.rev));if(res==='saved'){go('chsum',{run:r.id});return say192(t(msg193.saved))}render(false);tell5(res)});
+ if(op==='remove')return modal151(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen'),t('Só o resumo deste desafio será apagado neste navegador. Não dá para desfazer. Suas metas, créditos e lembretes não mudam.|Only this challenge summary is removed from this browser. You can\'t undo this. Your goals, credits and reminders won\'t change.|Solo se borrará el resumen de este reto en este navegador. No se puede deshacer. Tus metas, créditos y recordatorios no cambian.|Nur diese Challenge-Zusammenfassung wird in diesem Browser gelöscht. Das lässt sich nicht rückgängig machen. Deine Ziele, Übungscredits und Erinnerungen bleiben unverändert.'),t('Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen'),async()=>{const res=await save5(unlist5(r.id));if(res==='saved'){go('challenges');say192(t(msg193.saved));return $('c5h')?.querySelector('h2')?.focus()}render(false);tell5(res)});
+ let build=null;
+ if(op==='mark')build=mark5(r.id,r.rev,b2);
+ else if(op==='fix')build=fix5(r.id,r.rev,b2,r.st==='completed'?once5:null);
+ else if(op==='pause'||op==='resume')build=pause5(r.id,r.rev,op==='pause');
+ else if(op==='check')build=check5(r.id);
+ else if(op==='end')build=finish5(r.id,r.rev);
+ else if(op==='adjust'){const R2=cents($('c5r')?.value);if(!int5(R2,1,max5))return R2===0&&(r.mode==='l'?view5n(r).C:view5n(r).D)>0?fieldError($('c5r'),endC5()):fieldError($('c5r'),badAmount21(R2));build=adjust5(r.id,r.rev,R2)}
+ if(!build)return;
+ const res=await save5(build);
+ if(res==='saved'){const n=runOf5(r.id);once5=op==='mark'&&n?.st==='completed'?{run:n.id,rev:n.rev,gen:generation}:op==='fix'&&r.st==='completed'?null:once5}
+ render(false);tell5(res);if(res==='saved'&&b2!=null)$('c5q-'+b2)?.focus({preventScroll:true})
+}
 // ---- browser history: a typed list of fields; amounts and search text stay in this page's memory only ----
 var mem7=new Map;let n7=0;
 const key7=()=>'k7-'+(++n7)+'-'+Math.random().toString(36).slice(2,10),int7=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z,bool7=v=>typeof v==='boolean',
@@ -509,13 +901,29 @@ function clean7(st){const o={};if(!st||typeof st!=='object'||Array.isArray(st))r
 // a route without the field it needs opens Home: an older build would otherwise draw it and stop
 function settle7(r){if(r.s&&!(needs7[r.s]&&r[needs7[r.s]]==null))return r;const o={s:'home'};for(const k of ['cur','market','generation','k7'])if(r[k]!=null)o[k]=r[k];return o}
 // a monthly screen goes to history as its goal, without the amount, the revision or the token
-const wire7=r=>settle7(clean7({...r,s:r.s==='monthly'?'goal':r.s}));
-function mem7put(r){if(!r.k7)return;if(r.s==='monthly'||r.m!=null||r.q)mem7.set(r.k7,{monthly:r.s==='monthly',m:r.m,rev:r.rev,token:r.token,adjust:r.adjust,q:r.q});else mem7.delete(r.k7)}
+const wire7=r=>{const o=settle7(clean7({...r,s:as5(r.s)}));delete o.uid;delete o.archive;return o};
+// the route a history entry stands for: goal screens are written as Goals, challenge screens as Challenges
+const as5=s=>({goal:'goals',results:'goals',guide:'goals',monthly:'goals',form:'goals',archive:'goals',chset:'challenges',chrun:'challenges',chsum:'challenges'})[s]||s;
+// a reload reopens a goal screen as before: this tab keeps, in sessionStorage, the opaque key of each goal entry with its goal ids
+// only (never a run, an amount, a name or text); at most 50; another generation's map is dropped at start
+const rt5k=space+'rt7';
+function rt5(k,sel){try{if(k==null)return sessionStorage.removeItem(rt5k);const m=JSON.parse(sessionStorage.getItem(rt5k)||'{}');if(!m||typeof m!=='object'||Array.isArray(m))throw Error();delete m[k];if(sel&&(sel.uid||sel.archive)&&!/^ch/.test(sel.route))m[k]={route:sel.route,...(sel.uid?{uid:sel.uid}:{}),...(sel.archive?{archive:sel.archive}:{})};const ks=Object.keys(m);for(const x of ks.slice(0,Math.max(0,ks.length-50)))delete m[x];if(Object.keys(m).length)sessionStorage.setItem(rt5k,JSON.stringify(m));else sessionStorage.removeItem(rt5k)}catch{try{sessionStorage.removeItem(rt5k)}catch{}}}
+function rt5get(k){try{const v=JSON.parse(sessionStorage.getItem(rt5k)||'{}')[k];return v&&typeof v==='object'&&typeof v.route==='string'?v:null}catch{return null}}
+try{for(let i=sessionStorage.length-1;i>=0;i--){const k=sessionStorage.key(i);if(/^db191:v1:.*:rt7$/.test(k)&&k!==rt5k)sessionStorage.removeItem(k)}}catch{}
+// memory: the selector (route and ids) survives masking; the values (amount, revision, token, search text) do not
+function mem7put(r){if(!r.k7)return;const sel=as5(r.s)!==r.s||r.uid||r.archive||r.run?{route:r.s,uid:r.uid,archive:r.archive,run:r.run}:null,val=r.s==='monthly'||r.m!=null||r.q?{m:r.m,rev:r.rev,token:r.token,adjust:r.adjust,q:r.q}:null;if(sel||val)mem7.set(r.k7,{sel,val});else mem7.delete(r.k7);rt5(r.k7,sel)}
 const push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')};
 // an entry read back: typed fields only, the memory copy of this session unless masked, and the entry itself cleaned
 function unwire7(st){
- const o=clean7(st),m=o.k7&&!masked18?mem7.get(o.k7):null;let r={...o};
- if(m){if(m.monthly&&r.s==='goal'&&r.uid)r={...r,s:'monthly',m:m.m,rev:m.rev,token:m.token,adjust:m.adjust};if(m.q!=null&&['catalog','group','goal'].includes(r.s))r.q=m.q}
+ const o=clean7(st),e=o.k7?mem7.get(o.k7):null,sel=e?.sel||(o.k7?rt5get(o.k7):null);let r={...o};
+ if(sel&&route7(sel.route)){r.s=sel.route;delete r.uid;delete r.archive;if(id7(sel.uid))r.uid=sel.uid;if(id7(sel.archive))r.archive=sel.archive;if(id5(sel.run))r.run=sel.run}
+ const val=!masked18&&e?.val;
+ if(r.s==='monthly'){if(val)Object.assign(r,{m:val.m,rev:val.rev,token:val.token,adjust:val.adjust});else r.s='goal'}
+ if(val&&val.q!=null&&['catalog','group','goal'].includes(r.s))r.q=val.q;
+ // a challenge screen opens only for a run of this generation that is still here; otherwise the Challenges home
+ if(['chrun','chsum'].includes(r.s)&&!runs5(ch5d()).some(z=>z.id===r.run)){r.s='challenges';delete r.run}
+ // an entry an older build wrote with a goal id keeps it as this tab's selector before the id leaves history
+ if((r.uid||r.archive)&&!sel){if(!r.k7)r.k7=key7();mem7put(r)}
  r=settle7(r);if(st&&typeof st==='object'){const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(st))history.replaceState(w,'')}
  return r
 }
@@ -599,7 +1007,7 @@ async function refresh193(asked=false,use=false){
  }
  if(gate194)return pressed194();
  if(busy){again193=true;return}
- if(now193()!==drawn193){drawn193=now193();refresh18();if(['home','goals','goal','archive','history18'].includes(R.s))redraw193()}
+ if(now193()!==drawn193||fp5()!==drawn5&&['challenges','chset','chrun','chsum'].includes(R.s)){drawn193=now193();drawn5=fp5();refresh18();if(['home','goals','goal','archive','history18','challenges','chset','chrun','chsum'].includes(R.s))redraw193()}
  limitedNote194();tell193();
  if(more)refresh193()
 }
@@ -676,7 +1084,7 @@ async function serialize161(fn,kind='save'){
  job.started=true;calm();fn();
  const w=job.write;
  if(job.reset){
- mem7.clear();
+ mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;
  if(volatile)return reload193();
  if(!off193){
  // the short mark would outlive this epoch if the cleaning stopped before it
@@ -1250,7 +1658,7 @@ function move17(s,o={}){
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
- let uid=['home','goals','prefs'].includes(s)||o.global?undefined:R.uid
+ let uid=['home','goals','prefs','challenges','chset','chrun','chsum'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render()
 }
 function restore(r,pop=false){return restore0(unwire7(r),pop)}
@@ -1607,13 +2015,14 @@ function compare18(){
 
 const histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados locais|Clear local data|Borrar datos locales|Lokale Daten löschen'),
 allGoals=()=>get(root()+'goals',[]),dayKey=(d=new Date())=>d.getFullYear()*12+d.getMonth(),
-event18=(g,op,value=0)=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at:Date.now(),label:g.name})},
+event18=(g,op,value=0,x)=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at:Date.now(),label:g.name,...(x?{x}:{})})},
 dueDay=(n,d=new Date())=>n===29?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():n,
 eligible18=g=>!g.cycle&&g.m>0&&!g.closed&&!(g.k===0&&g.p>=g.target),
 due18=g=>eligible18(g)&&active191(g)&&g.day&&g.from<=dayKey()&&new Date().getDate()>=dueDay(g.day)&&amountLeft(g)>0,
 remOpt=(g={})=>g.day!==undefined?'':`<label class="opt18"><input type="checkbox" id="rem18" checked>${t('Lembrar no dia 5 · só neste navegador|Remind me on day 5 · this browser only|Recordarme el día 5 · solo este navegador|Am 5. erinnern · nur in diesem Browser')}</label>`,
 setDay=(g,n)=>{if(g.day===n)return;g.day=n;g.from=dayKey()+(new Date().getDate()>dueDay(n)?1:0)},
 remInit=g=>{if(g.m&&g.day===undefined&&$('rem18'))setDay(g,$('rem18').checked?5:0)}
+function pay5(g,v,x){if(g.cycle)g.cycle.lots.push([g.cycle.n,v]);g.p+=v;g.monthlyPaid=(g.paid===dayKey()?g.monthlyPaid||0:0)+v;g.paid=dayKey();event18(g,'pay',v,x)}
 function mutate18(id,rev,op,v){
  return serialize161(()=>{
  let a=allGoals(),g=a.find(x=>x.id===id)
@@ -1622,8 +2031,8 @@ function mutate18(id,rev,op,v){
  else if(op==='read'){if(!due18(g))return conflict();g.read=dayKey()}
  else if(op==='pay'){
  if(!Number.isSafeInteger(v)||v<=0||v>practiceTotal4()-balance()||g.position||g.pending)return conflict()
- if(g.cycle){if(val19(g)==null||g.cycle.n>=12)return conflict();g.cycle.lots.push([g.cycle.n,v])}
- g.p+=v;g.monthlyPaid=(g.paid===dayKey()?g.monthlyPaid||0:0)+v;g.paid=dayKey();event18(g,op,v)
+ if(g.cycle&&(val19(g)==null||g.cycle.n>=12))return conflict()
+ pay5(g,v)
  }else if(op==='target'){
  if(!Number.isSafeInteger(v)||v<=g.target)return conflict()
  g.target=v;event18(g,op,v)
@@ -1674,7 +2083,7 @@ function alerts18(){
  modal151(remLabel(),a.map(g=>b((g.read===dayKey()?t('Lido|Read|Leído|Gelesen'):t('Novo|New|Nuevo|Neu'))+' · '+new Date().toLocaleDateString(L,{month:'long',year:'numeric'})+' · '+esc(nameOf(g))+' · '+(masked18?'••••':cash(amountLeft(g))),"dismiss151();mutate18('"+g.id+"',"+g.rev+",'read')",'wide')).join('')||t('Nenhum aviso|No alerts|Sin avisos|Keine Hinweise'),t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),reminders21)
 }
 function erase18(){
- modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
+ modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
  job193.reset=crypto.randomUUID()
  },'erase'));pop151.querySelector('.primary').classList.add('danger21')
 }
@@ -2121,7 +2530,7 @@ function prefs21(){
 function adopt21(){const s=get(space+'prefs15');if(s&&(s.k!==pref.k||s.c!==pref.c||s.l!==pref.l)){pref=s;M=findM(s.k);return true}}
 addEventListener('storage',e=>{if(!volatile&&e.key===space+'prefs15'&&R.s==='prefs'&&adopt21())prefs21()})
 function currency21(c){choice=c;prefs21()}
-const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,wealth:3})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?3:R.uid?1:2),
+const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),
 place21=(more='')=>{const g=R.uid&&goal(),s=R.external?t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS'):g?(R.explore?t('Exemplos históricos para |Historical examples for |Ejemplos históricos para |Historische Beispiele für '):t('Meta|Goal|Meta|Ziel')+': ')+g.label:'';return s?'<p class="place21">'+s+more+'</p>':''}
 const navIcon22=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1','M3 4H9Q12 4 12 7Q12 4 15 4H21V20H15Q12 20 12 22Q12 20 9 20H3ZM12 7V22',icon21.wallet]
 const way22=(i,name,desc,act)=>b('<span class="chip p35-'+i+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+navIcon22[i]+'"/></svg></span><span>'+name+small(desc)+'</span><span class="arrow" aria-hidden="true">›</span>',act,'item').replace('<button','<button id="way22-'+i+'"'),
@@ -2156,11 +2565,12 @@ let more22=false
 narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside18');if(!p)return;const at=[...p.querySelectorAll('.filters button')].indexOf(document.activeElement),inside=p.contains(document.activeElement);if(!narrow20.matches)more22=!!$('more22')?.open
  p.outerHTML=snapshot18();if(narrow20.matches)$('more22').open=more22
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
-const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18}
+const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5}
 function render(top=true,first=false){
- if(masked18)mem7.clear()
+ if(masked18)for(const e of mem7.values())delete e.val
+ if(once5&&(R.s!=='chrun'||R.run!==once5.run))once5=null
  shut23()
- drawn193=now193()
+ drawn193=now193();drawn5=fp5()
  let el=document.activeElement,focus=!top&&el?{id:el.id,action:el.getAttribute('data-click')}:null
  if(R.s!=='prefs')L=pref.l
  if(R.uid&&goal()?.cycle&&['monthly','form','guide','results'].includes(R.s)){R.s='goal';R.change=false;replace7(R)}if(R.external&&!trial)return resetRoute();if(R.uid&&!goal())return resetRoute()
@@ -2168,15 +2578,15 @@ function render(top=true,first=false){
  document.documentElement.lang=L
  $('mode').textContent=practice()
  $('options').innerHTML=who21()+b('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg>' ,'alerts18()','text').replace('<button','<button id="bell18" aria-label="'+remLabel()+'"')
-  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly')
+  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly'||['chset','chrun','chsum'].includes(R.s))
  let content=privateView?maskScreen18():routes[R.s]()
  if(!privateView&&R.uid&&R.s!=='form'){content=layout(panel17(goal()),content)}
  else if(R.s==='asset')content='<section class="asset5">'+content+'</section>'
  const keep=kept22(top)
  $('app').innerHTML=content
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
-  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),catalog(),wealthLabel()]
- $('nav').innerHTML='<div class="shell">'+['home','goals','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navIcon22[i]}"/></svg>`+navNames[i],"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
+  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]
+ $('nav').innerHTML='<div class="shell">'+['home','goals','challenges','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navPaths5[i]}"/></svg><span class="l5">`+navNames[i]+'</span>',"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
  if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
@@ -2192,7 +2602,7 @@ onpopstate=e=>{
 }
 addEventListener('storage',e=>{if(e.key===epochKey)return reload193(true);if(e.key===goals193){if(volatile)return;refresh193()}})
 addEventListener('focus',()=>refresh193());addEventListener('pageshow',e=>{if(!e.persisted||volatile)return;if(!navigator.locks)return location.reload();cached194=true;if(!gate194)shut194('opening');refresh193(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh193()});
-addEventListener('beforeunload',e=>{if(busy&&!leaving193){e.preventDefault();e.returnValue=''}})
+addEventListener('beforeunload',e=>{if((busy||ch5busy)&&!leaving193){e.preventDefault();e.returnValue=''}})
 history.scrollRestoration='manual';const state0194=history.state;if(!volatile)parts194(false);R=restore(state0194);const R0194=R;replace7(R);render(true,true);start194()
 function panel17(g){
  if(g.cycle)return summary19(g)
@@ -2213,6 +2623,7 @@ function panel17(g){
     alerts18: (...a) => alerts18(...a),
     answer: (...a) => answer(...a),
     cancelMonth: (...a) => cancelMonth(...a),
+    ch5: (...a) => ch5(...a),
     clear21: (...a) => clear21(...a),
     commitBucket: (...a) => commitBucket(...a),
     commitPrefs: (...a) => commitPrefs(...a),

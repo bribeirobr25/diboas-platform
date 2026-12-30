@@ -8,7 +8,8 @@ import { expect, test } from './harness';
  * Plan P37 v5 (increment 4; the founder agreed D1–D9 on 2026-12-29 and asked for R1–R4): new local
  * records beside the goals, on the production build, with the two builds that can still be open or
  * redeployed (V20.5, V20.6) running beside it on the same origin. The old builds are not stored: they
- * are rebuilt here from the published program by undoing step 13's and step 12's pairs, the same proof
+ * are rebuilt here from the published program by undoing step 14's (plan P38: the published build is
+ * V20.8 now, and "207" below means the published build), step 13's and step 12's pairs, the same proof
  * the unit test makes byte for byte, and served by routing (never from `public/`).
  */
 const DIR = join(__dirname, '../public/practice-v20');
@@ -21,6 +22,7 @@ const fixture = (name: string) =>
     v206?: { program: string; page: string };
     v205?: { program: string; page: string };
   };
+const P38 = fixture('practiceV20.p38.json');
 const P37 = fixture('practiceV20.p37.json');
 const P35 = fixture('practiceV20.p35.json');
 const undo = (text: string, pairs: [string, string][]) =>
@@ -34,9 +36,12 @@ const N205 = 'app.ae178ab17d65c56e.js';
 const PRISTINE = process.env.P37_PRISTINE_PROGRAM
   ? readFileSync(process.env.P37_PRISTINE_PROGRAM, 'utf8')
   : PROGRAM;
-const JS206 = undo(PRISTINE, P37.program);
+const JS206 = undo(undo(PRISTINE, P38.program), P37.program);
 const JS205 = undo(JS206, P35.program);
-const PAGE206 = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N206}`), P37.page);
+const PAGE206 = undo(
+  undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N206}`), P38.page),
+  P37.page
+);
 const PAGE205 = undo(PAGE206.replace(N206, N205), P35.page);
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 
@@ -55,8 +60,60 @@ async function serveOld(ctx: BrowserContext) {
   );
 }
 
+/**
+ * A challenge list the published build accepts (plan P38: V20.8 checks runs strictly; V20.7 accepted any
+ * object with an id). The record-layer checks below use it wherever they once used a bare `{ id: 'run-1' }`.
+ */
+const RUN1 = [
+  { id: 'made', ch01: 1 },
+  {
+    id: 'run-1',
+    t: 'ch01',
+    tv: 1,
+    seq: 1,
+    st: 'active',
+    rev: 0,
+    mode: 's',
+    goal: null,
+    cap: 100,
+    target: 100,
+    step: 100,
+    grid: [{ a: 100, d: 0 }],
+    revs: [{ at: 1, target: 100 }],
+    at0: 1,
+  },
+];
+/** Valid ended runs with the given ids (and the count entry), and one more run added after a list: the shape V20.8 accepts. */
+const runx = (...ids: string[]) => [
+  { id: 'made', ch01: ids.length },
+  ...ids.map((id, i) => ({
+    id,
+    t: 'ch01',
+    tv: 1,
+    seq: i + 1,
+    st: 'closed',
+    rev: 1,
+    mode: 's',
+    goal: null,
+    cap: 100,
+    target: 100,
+    step: 100,
+    grid: [{ a: 100, d: 0 }],
+    revs: [{ at: 1, target: 100 }],
+    at0: 1,
+    at1: 2,
+  })),
+];
+const addRun = (list: any[], id: string) => {
+  const made = (list.find((r) => r.id === 'made')?.ch01 ?? 0) + 1;
+  return [
+    { id: 'made', ch01: made },
+    ...list.filter((r) => r.id !== 'made'),
+    { ...runx(id)[1], seq: made },
+  ];
+};
 /** A writer with plain IndexedDB calls, for seeding and reading what the builds left (never a build's own code). */
-const NW_SRC = `window.NW=(()=>{const NAME='diboas-practice-v191';
+const NW_SRC = `window.RUN1=${JSON.stringify(RUN1)};window.RUNX=${runx.toString()};window.runx=window.RUNX;window.ADDRUN=${addRun.toString()};window.NW=(()=>{const NAME='diboas-practice-v191';
 const gen=()=>localStorage.getItem('db191:epoch')||'first';
 const open=()=>new Promise((ok,no)=>{const q=indexedDB.open(NAME,1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const tx=async(mode,fn)=>{const d=await open();return new Promise((ok,no)=>{let out;const x=d.transaction('kv',mode);x.oncomplete=()=>{d.close();ok(out)};x.onabort=()=>{d.close();no(x.error)};fn(x.objectStore('kv'),v=>out=v)})};
@@ -169,9 +226,7 @@ test('records stay byte-identical while V20.5 and V20.6 act on goals next door (
   const n = await tab(context);
   const id = await create(n, 'Trip');
   expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
-  expect(
-    await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1', goal: 'g', state: 'open' }] }))
-  ).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
   const before = await dump(n);
   for (const b of [205, 206] as const) {
     const o = await tab(context, b);
@@ -304,7 +359,7 @@ test("an old build's limited-mode erase never brings records back (R1; Simulatio
   await serveOld(context);
   // records only, no goals: with goals saved, V20.5 refuses an erase it cannot finish (Simulation 1 case 3)
   const n = await tab(context);
-  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
   await n.close();
   // V20.5 with its database refused: the erase skips the store
   const broken = `indexedDB.open=()=>{const q={};setTimeout(()=>{q.error=new Error('blocked');q.onerror?.()},0);return q}`;
@@ -345,7 +400,7 @@ test('newer data opens read-only with a way out; the database decides, not the h
   expect(await n.evaluate(() => records7.readonly())).toBe(true);
   await expect(n.locator('#newer7')).toContainText('A newer version of Practice saved your data');
   await expect(n.locator('#newer7')).not.toContainText(/reset|clear/i);
-  await expect(n.locator('#nav button')).toHaveCount(4);
+  await expect(n.locator('#nav button')).toHaveCount(5);
   const rev = (await goalsOf(n)).find((x: any) => x.id === id).rev;
   expect(await mutate(n, id!, 'pay', 10)).toBe(false);
   expect(await n.evaluate(() => records7.save({ ch1: [] }))).toBe('readonly');
@@ -396,7 +451,7 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await ready(n);
   await expect(n.locator('#newer7')).toBeVisible();
   await expect(n.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
-  await expect(n.locator('#nav button')).toHaveCount(4);
+  await expect(n.locator('#nav button')).toHaveCount(5);
   // the database cannot be read (limited mode): the app opens from the copy, and only the hint knows it is newer
   const blocked = await context.newPage();
   await blocked.addInitScript(
@@ -512,7 +567,9 @@ test('browser history holds no amount and no search text; Back restores them onl
     go('monthly', { rev: g.rev, m: 45000, token: 't-1', adjust: true });
   }, id);
   const st = await n.evaluate(() => history.state);
-  expect(st.s).toBe('goal');
+  // plan P38: a goal screen is written as Goals and never carries the goal id
+  expect(st.s).toBe('goals');
+  expect(st).not.toHaveProperty('uid');
   for (const k of ['m', 'q', 'rev', 'token', 'adjust']) expect(st, k).not.toHaveProperty(k);
   await n.evaluate(() => go('catalog', { global: true }));
   await n.evaluate(() => replace({ q: 'treasury' }));
@@ -588,7 +645,9 @@ test('every history shape V20.7 writes opens safely in V20.5 and V20.6 (Simulati
   for (const w of shapes) {
     expect(w).not.toHaveProperty('m');
     expect(w).not.toHaveProperty('q');
-    expect(w.s === 'goal' ? typeof w.uid : 'ok').not.toBe('undefined');
+    // plan P38: no goal id in history; goal screens are written as Goals
+    expect(w).not.toHaveProperty('uid');
+    expect(w).not.toHaveProperty('archive');
   }
   for (const b of [205, 206] as const) {
     const o = await tab(context, b);
@@ -621,7 +680,7 @@ test('a record save tells other tabs by key name, and old tabs stay correct (pla
   const n = await tab(context);
   const id = await create(n, 'Trip');
   const o = await tab(context, 205);
-  await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }));
+  await n.evaluate(() => records7.save({ ch1: RUN1 }));
   await o.waitForTimeout(300);
   expect(await mutate(o, id!, 'pay', 10)).toBe(true);
   expect(o.errs).toEqual([]);
@@ -786,7 +845,7 @@ test('a goals-only save clears residue and the record marker follows the records
   expect(await mutate(n, id!, 'pay', 10)).toBe(true);
   expect((await dump(n)).ch1).toBeUndefined();
   expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBeNull();
-  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
   expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBe('1');
   expect(await n.evaluate(() => records7.save({ ch1: null }))).toBe('saved');
   expect(await n.evaluate(() => localStorage.getItem(space + 'rec7'))).toBeNull();
@@ -827,7 +886,7 @@ test('records stay byte-identical through a language and market change and a pag
 }) => {
   const n = await tab(context);
   await create(n, 'Trip');
-  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
   const before = await dump(n);
   await n.evaluate(async () => {
     settingsOpen();
@@ -839,12 +898,12 @@ test('records stay byte-identical through a language and market change and a pag
   await n.evaluate(() => refresh193(true));
   const after = await dump(n);
   expect(after.ch1).toEqual(before.ch1);
-  expect(await n.evaluate(() => records7.read('ch1'))).toEqual([{ id: 'run-1' }]);
+  expect(await n.evaluate(() => records7.read('ch1'))).toEqual(RUN1);
   // returning from the page cache: the page re-reads under the lock and keeps the records
   await n.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
   await n.waitForTimeout(300);
   await ready(n);
-  expect(await n.evaluate(() => records7.read('ch1'))).toEqual([{ id: 'run-1' }]);
+  expect(await n.evaluate(() => records7.read('ch1'))).toEqual(RUN1);
   expect((await dump(n)).ch1).toEqual(before.ch1);
   expect(n.errs).toEqual([]);
 });
@@ -856,7 +915,7 @@ test('an erase from either side with the other build open removes the records, a
   for (const eraser of [207, 206] as const) {
     const n = await tab(context);
     await create(n, 'Trip');
-    expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+    expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
     const o = await tab(context, 206);
     const [from, other] = eraser === 207 ? [n, o] : [o, n];
     const followed = other.waitForEvent('load');
@@ -1100,7 +1159,7 @@ test('a failed write of any one key leaves every key as it was, in both directio
           rev: g.rev,
           h: prefix7(g, i),
         };
-        return records7.save({ rc1: [c], ch1: [{ id: 'run' }] }, JSON.stringify(a));
+        return records7.save({ rc1: [c], ch1: RUNX('run') }, JSON.stringify(a));
       },
       [id, failing] as const
     );
@@ -1173,11 +1232,12 @@ test("an old build's history entry restored in V20.7 brings back no amount or se
   await ready(n);
   expect(await n.evaluate(() => [R.s, R.q ?? ''])).toEqual(['catalog', '']);
   expect(await n.evaluate(() => history.state)).not.toHaveProperty('q');
-  // V20.6's monthly entry carries no memory key here: it opens Home (plan §17 deviation, safe)
+  // V20.6's monthly entry carries no memory key here: V20.8 opens the goal itself, never the amount (plan P38 §11)
   await n.evaluate((w) => history.replaceState(w, ''), monthly);
   await n.reload();
   await ready(n);
-  expect(await n.evaluate(() => [R.s, R.m])).toEqual(['home', undefined]);
+  expect(await n.evaluate(() => [R.s, R.m])).toEqual(['goal', undefined]);
+  expect(await n.evaluate(() => history.state)).not.toHaveProperty('uid');
   expect(await n.evaluate(() => history.state)).not.toHaveProperty('m');
 });
 
@@ -1284,10 +1344,10 @@ test('another tab is told: V20.7 re-reads records and goals without being asked 
   const n = await tab(context);
   const id = await create(n, 'T');
   const n2 = await tab(context);
-  await n2.evaluate(() => records7.save({ ch1: [{ id: 'run-9' }] }));
+  await n2.evaluate(() => records7.save({ ch1: RUNX('run-9') }));
   await expect
     .poll(() => n.evaluate(() => records7.read('ch1')), { timeout: 3000 })
-    .toEqual([{ id: 'run-9' }]);
+    .toEqual(runx('run-9'));
   expect(await mutate(n2, id!, 'pay', 7)).toBe(true);
   await expect
     .poll(() => n.evaluate((id) => allGoals().find((g: any) => g.id === id).p, id), {
@@ -1322,7 +1382,7 @@ test('records said to exist but none read are unknown, never empty (audit C S9)'
 }) => {
   const n = await tab(context);
   await create(n, 'T');
-  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'a' }] }))).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUNX('a') }))).toBe('saved');
   await delRaw(n, 'ch1');
   await n.evaluate(() => refresh193(true));
   expect(await n.evaluate(() => records7.status())).toBe('unknown');
@@ -1436,7 +1496,7 @@ test("a record write computed before another tab's record write is refused; the 
 }) => {
   const a = await tab(context);
   await create(a, 'Trip');
-  expect(await a.evaluate(() => records7.save({ ch1: [{ id: 'first' }] }))).toBe('saved');
+  expect(await a.evaluate(() => records7.save({ ch1: RUNX('first') }))).toBe('saved');
   const h = await tab(context);
   const hold = () =>
     h.evaluate(() => {
@@ -1448,11 +1508,11 @@ test("a record write computed before another tab's record write is refused; the 
   const theirs = {
     v: 1,
     gen: await h.evaluate(() => NW.gen()),
-    raw: '[{"id":"first"},{"id":"theirs"}]',
+    raw: JSON.stringify(runx('first', 'theirs')),
   };
   // tab A precomputes its write and waits for the lock; another writer changes ch1 meanwhile
   await hold();
-  const pending = a.evaluate(() => records7.save({ ch1: [{ id: 'first' }, { id: 'mine' }] }));
+  const pending = a.evaluate(() => records7.save({ ch1: RUNX('first', 'mine') }));
   await a.waitForTimeout(200);
   await putRaw(h, 'ch1', theirs);
   await h.evaluate(() => (window as any).release());
@@ -1462,14 +1522,15 @@ test("a record write computed before another tab's record write is refused; the 
   await hold();
   const built = a.evaluate(() =>
     records7.save((_goals: any[], r: any) => ({
-      changes: { ch1: [...(r.ch1 ?? []), { id: 'mine' }] },
+      changes: { ch1: ADDRUN(r.ch1 ?? [], 'mine') },
     }))
   );
   await a.waitForTimeout(200);
-  await putRaw(h, 'ch1', { ...theirs, raw: '[{"id":"first"},{"id":"theirs"},{"id":"third"}]' });
+  await putRaw(h, 'ch1', { ...theirs, raw: JSON.stringify(runx('first', 'theirs', 'third')) });
   await h.evaluate(() => (window as any).release());
   expect(await built).toBe('saved');
   expect(await a.evaluate(() => records7.read('ch1').map((r: any) => r.id))).toEqual([
+    'made',
     'first',
     'theirs',
     'third',
@@ -1533,10 +1594,10 @@ test('a record save keeps the other current record (audit C M16)', async ({ cont
   const id = await create(n, 'Trip');
   expect(await payLinked(n, id!, 50, 'x-1')).toBe('saved');
   const rc1 = (await dump(n)).rc1;
-  expect(await n.evaluate(() => records7.save({ ch1: [{ id: 'run-1' }] }))).toBe('saved');
+  expect(await n.evaluate(() => records7.save({ ch1: RUN1 }))).toBe('saved');
   expect((await dump(n)).rc1).toEqual(rc1);
   expect(await n.evaluate(() => records7.save({ rc1: [] }))).toBe('saved');
-  expect(JSON.parse((await dump(n)).ch1.raw)).toEqual([{ id: 'run-1' }]);
+  expect(JSON.parse((await dump(n)).ch1.raw)).toEqual(RUN1);
 });
 
 test("read-only removes nothing, not even another generation's leftover keys (audit C M17)", async ({
@@ -1605,6 +1666,7 @@ test('an entry restored for a goal that no longer exists opens Home (audit C M20
 });
 
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
+declare const RUNX: any, ADDRUN: any;
 declare const gate194: any,
   pop151: any,
   dismiss151: any,

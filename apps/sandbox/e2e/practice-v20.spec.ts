@@ -657,23 +657,23 @@ test('P35 · a legacy Lisbon goal, read from storage, shows the new crown in its
   await context.close();
 });
 
-test('P35 · in forced colours every icon follows the text colour; four destinations until increment 5', async ({
+test('P35 · in forced colours every icon follows the text colour; five destinations since increment 5 (P38)', async ({
   browser,
   server,
 }) => {
   const context = await browser.newContext({ forcedColors: 'active', baseURL: server.origin });
   const page = await context.newPage();
   await page.goto('/en');
-  await expect(page.locator('#nav button')).toHaveCount(4);
+  await expect(page.locator('#nav button')).toHaveCount(5);
   const follows = (all: Element[]) =>
     all.map((v) => getComputedStyle(v).stroke === getComputedStyle(v).color);
-  // Home: three path icons and four destinations.
+  // Home: three path icons and five destinations.
   const home = await page.locator('#ways22 .chip svg, #nav svg').evaluateAll(follows);
-  expect(home.length).toBe(7);
+  expect(home.length).toBe(8);
   expect(home.every(Boolean)).toBe(true);
   await catalogueCards(page, 'BR');
   const icons = await page.locator('.grid .chip svg, #nav svg').evaluateAll(follows);
-  expect(icons.length).toBe(12); // eight groups and four destinations
+  expect(icons.length).toBe(13); // eight groups and five destinations
   expect(icons.every(Boolean)).toBe(true);
   await context.close();
 });
