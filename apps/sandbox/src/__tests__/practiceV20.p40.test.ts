@@ -339,3 +339,58 @@ describe('P40 the home in Profile (step 18, batch 2)', () => {
       expect(m[1]).toMatch(/this\.value\)$/);
   });
 });
+
+describe('P40 copy (step 18)', () => {
+  const block = between('// ---- V20.10 saving opportunities: records', 'function read7(r){');
+  const literals = (c: string) => [
+    ...new Set(
+      [...c.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)]
+        .map((m) => m[1].replace(/\\'/g, "'"))
+        .filter((x) => x.split('|').length === 4 && /[a-z]{3}/i.test(x))
+    ),
+  ];
+  it("should carry no funding incentive in any four-locale literal of the opportunities (CI-N2's own patterns), and catch one planted", () => {
+    const ts = readFileSync(join(__dirname, 'ciN2NoFundingIncentive.test.ts'), 'utf8');
+    const src = ts
+      .slice(ts.indexOf('const YOU_EARNED'), ts.indexOf('const RULES'))
+      .replace(/const CATALOGUE[\s\S]*?\}\)\);/, '')
+      .replace(/: ReadonlyArray<[^=]*=/, ' =');
+    const mod = runInNewContext(`${src};({YOU_EARNED,INCENTIVE_FRAMING})`, {}) as {
+      YOU_EARNED: RegExp;
+      INCENTIVE_FRAMING: [string, RegExp, string][];
+    };
+    const pats = [
+      ['earned', mod.YOU_EARNED] as const,
+      ...mod.INCENTIVE_FRAMING.map(([n, rx]) => [n, rx] as const),
+    ];
+    const scan = (lits: string[]) =>
+      lits.flatMap((x) =>
+        x
+          .split('|')
+          .flatMap((s) =>
+            pats.filter(([, rx]) => new RegExp(rx.source, 'i').test(s)).map(([n]) => n + ': ' + s)
+          )
+      );
+    const lits = literals(block);
+    expect(lits.length).toBeGreaterThan(80);
+    expect(scan(lits)).toEqual([]);
+    const planted = block.replace(
+      'Possible difference|',
+      'You earned a bonus! Invite your friends|'
+    );
+    expect(planted).not.toBe(block);
+    expect(scan(literals(planted)).map((h) => h.split(':')[0])).toEqual(
+      expect.arrayContaining(['earned', 'reward / bonus / prize framing', 'referral framing'])
+    );
+  });
+
+  it('should use the approved title word for word in four languages, and give every other line its four languages', () => {
+    expect(block).toContain(
+      "title:'De onde pode vir esse dinheiro?|Where could this money come from?|¿De dónde podría salir ese dinero?|Woher könnte das Geld kommen?'"
+    );
+    for (const x of literals(block))
+      for (const part of x.split('|')) expect(part.trim().length, x).toBeGreaterThan(0);
+    // no stablecoin earning or yield wording anywhere in the new lines
+    expect(block).not.toMatch(/stablecoin|yield|rendimento|rendimiento|Rendite/i);
+  });
+});

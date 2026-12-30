@@ -483,6 +483,8 @@ bad:'Não foi possível ler suas possibilidades salvas. Nada foi substituído. M
 vol:'Você pode comparar agora, mas este navegador não está permitindo guardar os dados. Ao fechar ou atualizar, pode perder o que digitou.|You can compare now, but this browser isn\'t allowing data to be stored. Closing or refreshing may lose what you entered.|Puedes comparar ahora, pero este navegador no permite guardar los datos. Al cerrar o actualizar, puedes perder lo que introdujiste.|Du kannst jetzt vergleichen, aber dieser Browser lässt das Speichern der Daten nicht zu. Beim Schließen oder Neuladen können deine Eingaben verloren gehen.',
 local:'As possibilidades salvas ficam neste navegador, se ele permitir. Não há conta nem sincronização.|Saved possibilities stay in this browser if it allows storage. There\'s no account or sync.|Las posibilidades guardadas se quedan en este navegador si permite el almacenamiento. No hay cuenta ni sincronización.|Gespeicherte Möglichkeiten bleiben in diesem Browser, sofern er das Speichern erlaubt. Es gibt kein Konto und keine Synchronisierung.',
 newer:'Salvo por uma versão mais nova do Practice|Saved by a newer version of Practice|Guardado por una versión más reciente de Practice|Von einer neueren Practice-Version gespeichert',
+ptr:'Para pausar, arquivar ou excluir, vá em {profile} → {home}.|To pause, archive or delete, go to {profile} → {home}.|Para pausar, archivar o eliminar, ve a {profile} → {home}.|Zum Pausieren, Archivieren oder Löschen: {profile} → {home}.',
+back:'Voltar à meta;Voltar ao plano;Voltar ao desafio|Back to goal;Back to plan;Back to challenge|Volver a la meta;Volver al plan;Volver al reto|Zurück zum Ziel;Zurück zum Plan;Zurück zur Challenge',
 reload:'Recarregar|Reload|Recargar|Neu laden',fresh:'Começar do zero|Start fresh|Empezar de cero|Neu anfangen',
 };
 const t10=k=>t(T10[k]).replace('{profile}',profileLabel()).replace('{home}',t(T10.home)),pick10=(k,i)=>t(T10[k]).split(';')[i];
@@ -549,6 +551,10 @@ function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',gone:'g
 async function op10(op,a,b2){
  if(op==='none')return;
  if(op==='home'){v10={view:'list',id:null};return go('opps')}
+ if(op==='toggle'){if(open10&&open10===key10())return close10(true);if(!['form','plan','ch'].includes(a))return;shut23();from10=scrollY;open10=key10();
+  if(own10!==key10()||!bk10||history.state?.k7===bk10){if(own10!==key10()||!bk10)bk10=R.k7;const nk=key7();push7({...R,k7:nk});pk10=nk;R.k7=nk;own10=key10()}
+  const h=$('o10-a');if(h)h.outerHTML=aid10(a);ax5();$('o10-p')?.focus({preventScroll:true});return}
+ if(op==='close')return close10(true);
  if(op==='list'){v10={view:'list',id:null};paint10();return focus10('o10-up')}
  if(op==='view'){v10={view:'det',id:a};paint10();return focus10('o10-up')}
  if(op==='new'||op==='edit'){if(od10&&od10.dirty&&!(op==='new'?!od10.base:od10.id===a)){modal151(t10('exist'),'',t10('discard'),()=>{od10=null;op10(op,a)},false,t10('cont'),"dismiss151();op10('cont')");return}
@@ -576,6 +582,14 @@ async function op10(op,a,b2){
   if(res==='saved'||res==='already'&&!why10){const id=d.id;od10=null;v10={view:'list',id:null};paint10();say192(t10('saved'));return focus10('o10-row-'+id)}
   if(res==='unknown')att10={op:d.base?'edit':'new',id:d.id,base:d.base,gen:generation};msg10(res);return}
 }
+// ---- the panel: the same workspace in place on five screens; the screen under it is never left. Opening it adds one history
+// entry that, like the entry below it, stands for the screen while it is shown: Back or Forward then only closes the panel ----
+const key10=()=>R.s+':'+(R.run||R.uid||R.ty||'');let from10=0;
+function aid10(kind){const on=!!open10&&open10===key10(),hid=kind==='form'&&form.k===0&&!(cents($('amount')?.value||'')>0)&&!on;
+ return '<div class="tool23" id="o10-a"'+(hid?' hidden':'')+'>'+b('<span>'+t10('title')+'</span><span class="mark23" aria-hidden="true"></span>',"op10('toggle','"+kind+"')",'wide secondary').replace('<button','<button id="o10-t" aria-expanded="'+on+'" aria-controls="o10-p"')
+ +'<section id="o10-p" class="o10p" tabindex="-1" aria-labelledby="o10-t"'+(on?'':' hidden')+'>'+(on?(masked18?maskScreen18():note(t10('sep'))+'<div id="o10-w">'+view10('P')+'</div>'+small(t10('ptr')))+b(pick10('back',{form:0,plan:1,ch:2}[kind]),"op10('close')",'wide'):'')+'</section></div>'}
+function close10(focus){if(!open10)return;open10='';const p=$('o10-p');if(p){p.hidden=true;p.replaceChildren()}const t=$('o10-t');t?.setAttribute('aria-expanded','false');if(focus){t?.focus({preventScroll:true});scrollTo(0,from10)}}
+function pop10(e){const k=e.state?.k7;if(!bk10||own10!==key10()||k!==bk10&&k!==pk10)return false;if(pop151.open){pop151.close();action151=null}if(open10)close10(true);R.k7=k;return true}
 // a fresh read settles an unknown attempt
 function settle10(){if(!att10)return;const x=ops10().find(z=>z.id===att10.id);if(att10.op==='new'?!!x:att10.op==='del'?!x:!!x&&x.rev===att10.base+1)att10=null;else if(att10.gen!==generation)att10=null}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
@@ -1135,7 +1149,7 @@ function chSet5(){
  field('c5n',t('Quantos passos?|How many steps?|¿Cuántos pasos?|Wie viele Schritte?'),d.n,inp('n')).replace('inputmode="decimal"','inputmode="numeric"')+
  field('c5p',t('Para que quero guardar? (opcional)|What do I want to save for? (optional)|¿Para qué quiero ahorrar? (opcional)|Wofür möchte ich sparen? (optional)'),d.p,inp('p')+' maxlength="40"').replace('inputmode="decimal"','inputmode="text"'));
  s+=link6(d,x=>"ch5('link','"+x+"')");
- return s+'<section id="c5v" aria-live="polite">'+prev5()+'</section>'+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start')").replace('<button','<button id="c5-go"')+b(cancel(),"ch5('cancel')",'wide')
+ return s+'<section id="c5v" aria-live="polite">'+prev5()+'</section>'+aid10('ch')+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start')").replace('<button','<button id="c5-go"')+b(cancel(),"ch5('cancel')",'wide')
 }
 // ---- CH-02, CH-03, CH-04 setup ----
 function dr6new(ty){return dr6[ty]||(dr6[ty]=ty==='ch02'?{mode:'s',goal:null,t:'500',m:'30',n:'',p:'',edited:false}:{mode:'s',goal:null,t:'1000',e:end6d(day6(Date.now())),r:'m',same:false,p:'',edited:false})}
@@ -1203,7 +1217,7 @@ const todayRow=today6(d,p);
  }
  s+=link6(d,x=>"ch5('link6','"+ty+"','"+x+"')");
  const pv=prev6(ty);
- return s+prevH6()+'<p id="c6v" aria-live="polite" class="'+(pv.err?'note':'c6y')+'">'+esc(pv.line)+'</p><div id="c6w">'+pv.body+'</div><div id="c6x">'+pv.fold+'</div>'+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start6','"+ty+"')").replace('<button','<button id="c6-go"')+b(cancel(),"ch5('cancel6','"+ty+"')",'wide')
+ return s+prevH6()+'<p id="c6v" aria-live="polite" class="'+(pv.err?'note':'c6y')+'">'+esc(pv.line)+'</p><div id="c6w">'+pv.body+'</div><div id="c6x">'+pv.fold+'</div>'+aid10('ch')+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start6','"+ty+"')").replace('<button','<button id="c6-go"')+b(cancel(),"ch5('cancel6','"+ty+"')",'wide')
 }
 // ---- detail ----
 function sq5(r,v,i,act,kind){
@@ -1244,6 +1258,7 @@ function chRun5(){
  if(linked)return !q.d&&!v.block?'pay':v.wait.includes(i)?'check':'';return q.d?'fix':'mark'};
  const call=(k,i)=>k==='pay'||k==='fix'||k==='mark'?"ch5('"+k+"','"+r.id+"',"+i+')':k==='check'?"ch5('check','"+r.id+"')":'';
  s+='<div class="c5g" role="group" aria-label="'+esc(steps5t(v.done,v.live))+'">'+r.grid.map((q,i)=>{const k=kind(i);return sq5(r,v,i,call(k,i),k)}).join('')+'</div>';
+ if(open5(r)&&r.st!=='completed')s+=aid10('ch');
  if(r.st==='completed')return s+wide(t('Ver resumo|View summary|Ver resumen|Zusammenfassung'),"go('chsum',{run:'"+r.id+"'})");
  if(gone||v.block==='taken')return s+(v.block==='taken'?'':'');
  if(!ro7&&!(att5&&att5.run===r.id)&&(volatile||dur5()==='durable')){
@@ -1293,6 +1308,7 @@ function run3(r){
  if(act&&!v.block&&!(att5&&att5.run===r.id)&&(!v.passed||cont6.has(r.id))&&v.left>0){
  const mx=linked&&g?Math.min(v.left,room5(g),Math.max(0,free5(allGoals()))):v.left;
  s+=box(field('c6a',linked?t('Quantos créditos vou somar à meta?|How many credits do I add to the goal?|¿Cuántos créditos sumo a la meta?|Wie viele Credits füge ich dem Ziel hinzu?'):t('Quanto pratiquei desta vez?|How much did I practise this time?|¿Cuánto practiqué esta vez?|Wie viel habe ich diesmal geübt?'),'')+small(t('Até {max} agora.|Up to {max} now.|Hasta {max} ahora.|Jetzt bis zu {max}.').replace('{max}',cash(mx))+(linked?'':' '+stand6()))+(linked?wide(hy5(t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen')),"ch5('rec','"+r.id+"')").replace('<button','<button id="c6-rec"'):wide(t('Marcar etapa de treino|Mark practice step|Marcar paso de práctica|Übungsschritt markieren'),"ch5('rec','"+r.id+"')").replace('<button','<button id="c6-rec"')))}
+ if(open5(r)&&r.st!=='completed')s+=aid10('ch');
  s+=list6(r,v,pos,act);
  if(r.st==='completed')return s+wide(t('Ver resumo|View summary|Ver resumen|Zusammenfassung'),"go('chsum',{run:'"+r.id+"'})");
  if(v.block==='gone'||v.block==='taken')return s;
@@ -1315,7 +1331,7 @@ function run4(r){
  const act=r.st==='active'&&!ro7&&(volatile||dur5()==='durable'),P=p4(),cur=r.p.findIndex(v=>!v);
  let s=back5()+'<div class="row">'+title(ch04T5())+badge5(st5(r))+'</div>'+small(pace4())+box('<p class="c6h">'+counts6(r)+'</p>');
  if(r.st==='paused')s+=note(t('Pausado|Paused|En pausa|Pausiert'));
- s+=P.map(([lab,txt],i)=>i===cur&&act?'<section class="c6p" id="c6p-'+i+'"><h2 tabindex="-1">'+num(i+1)+' · '+lab+'</h2><p>'+txt+'</p>'+(i===0?tool23('money-jobs',t('Explorar o que pode sobrar depois das despesas|Explore what could be left after expenses|Explorar qué podría quedar tras los gastos|Ausprobieren, was nach den Ausgaben übrig bleiben könnte')):'')+(i===2?b(t('Experimentar com créditos de treino em Metas|Try it with practice credits in Goals|Probar con créditos de práctica en Metas|Mit Übungscredits in Ziele ausprobieren'),"go('goals')",'text'):'')+'<div class="c6b">'+b(t('Marcar como explorado|Mark as explored|Marcar como explorado|Als erkundet markieren'),"ch5('mark6','"+r.id+"',"+i+",1)",'c6q').replace('<button','<button id="c6x-'+i+'"')+b(t('Pular este passo|Skip this step|Saltar este paso|Diesen Schritt überspringen'),"ch5('mark6','"+r.id+"',"+i+",2)",'c6q').replace('<button','<button id="c6k-'+i+'"')+'</div></section>'
+ s+=P.map(([lab,txt],i)=>i===cur&&act?'<section class="c6p" id="c6p-'+i+'"><h2 tabindex="-1">'+num(i+1)+' · '+lab+'</h2><p>'+txt+'</p>'+(i===0?tool23('money-jobs',t('Explorar o que pode sobrar depois das despesas|Explore what could be left after expenses|Explorar qué podría quedar tras los gastos|Ausprobieren, was nach den Ausgaben übrig bleiben könnte')):'')+(i===2?b(t('Experimentar com créditos de treino em Metas|Try it with practice credits in Goals|Probar con créditos de práctica en Metas|Mit Übungscredits in Ziele ausprobieren'),"go('goals')",'text'):'')+'<div class="c6b">'+b(t('Marcar como explorado|Mark as explored|Marcar como explorado|Als erkundet markieren'),"ch5('mark6','"+r.id+"',"+i+",1)",'c6q').replace('<button','<button id="c6x-'+i+'"')+b(t('Pular este passo|Skip this step|Saltar este paso|Diesen Schritt überspringen'),"ch5('mark6','"+r.id+"',"+i+",2)",'c6q').replace('<button','<button id="c6k-'+i+'"')+'</div>'+(i===1?aid10('ch'):'')+'</section>'
  :'<div class="c6r"><span>'+num(i+1)+' · '+lab+'</span>'+badge5(st4(r.p[i]))+(act&&r.p[i]?b(t('Mudar|Change|Cambiar|Ändern'),"ch5('chg6','"+r.id+"',"+i+")",'text').replace('<button','<button id="c6g-'+i+'" aria-label="'+esc(t('Mudar|Change|Cambiar|Ändern')+': '+lab)+'"'):'')+'</div>').join('');
  if(!ro7&&(volatile||dur5()==='durable'))s+=(r.st==='active'?b(t('Pausar|Pause|Pausar|Pausieren'),"ch5('pause','"+r.id+"')",'text'):wide(t('Retomar|Resume|Retomar|Fortsetzen'),"ch5('resume','"+r.id+"')"))+b(close5t(),"ch5('close','"+r.id+"')",'text');
  return s
@@ -2209,7 +2225,7 @@ function balance(){return db().reduce((s,g)=>s+g.p,0)}
 function nameOf(g){return g.name||formName(g.k)}
 function goal(id=R.uid){let g=db().find(x=>x.id===id);if(!g)return null;return {...g,key:root()+id,label:esc(nameOf(g)),due:date(g.n),sum:planTotal(g)}}
 function alive(){return !expired&&epoch()===generation}
-function move17(s,o={}){
+function move17(s,o={}){own10='';open10='';pk10=bk10=null;
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
@@ -2257,7 +2273,8 @@ function overview(all=false){
  return '<section class="home4"><h1 class="vis162">'+home()+'</h1>'+hero+'<div id="home22"'+(columns22()?' class="two22"':'')+'>'+(goalsFirst22()?[mine,ways]:[ways,mine]).join('')+'</div></section>'
 
 }
-function detail(){
+function detail(){const s=detail0();return s.includes('class="cash10"')?s+aid10('plan'):s}
+function detail0(){
  let g=goal(),step=C==='CLP'?100:1,m=g.k!==1&&left4(g)?Math.ceil(Math.max(0,g.target-g.p)/(Math.max(1,left4(g)-(dayKey()>=(g.start??2027*12)&&g.paid===dayKey()?1:0)))/step)*step:0
  if(g.cycle)return cyclePage(g)
  if(g.saved&&!R.change)return back()+box('<div class="row"><h1 class="plan20">'+planName(g)+' · '+per(g.m)+'</h1>'+bell4(g)+'</div>'+small(g.plan?practiceOnly():safe())+b(t('Alterar plano|Change plan|Cambiar plan|Plan ändern'),"go('goal',{change:true})",'text')+(g.plan?b(t('Ver ficha|View details|Ver ficha|Details'),"enterAssetPlan()",'text'):''))+invite19(g)
@@ -2315,7 +2332,7 @@ function context23(id){
  if(id==='inflation-impact')return t('O cálculo segue o país ou a moeda selecionada nesta ferramenta, não automaticamente onde você mora.|The calculation follows the country/currency selected in this tool, not automatically your location.|El cálculo sigue el país o la moneda elegidos en esta herramienta, no automáticamente donde vives.|Die Berechnung richtet sich nach dem im Rechner ausgewählten Land oder der Währung, nicht automatisch nach deinem Wohnort.')+' '+own24()+(!chosen24()||from24[market24()]?'':' '+t('Os números deste exemplo não são do mercado que você escolheu.|The figures in this example are not for the market you chose.|Las cifras de este ejemplo no son del mercado que elegiste.|Die Zahlen in diesem Beispiel gelten nicht für den Markt, den du gewählt hast.'))
  return t('Exemplo da ferramenta: |Tool example: |Ejemplo de la herramienta: |Beispiel des Rechners: ')+name+' · '+money+'. '+own24()+(own===market24()||!chosen24()?'':' '+t('Os números deste exemplo não são do mercado que você escolheu.|The figures in this example are not for the market you chose.|Las cifras de este ejemplo no son del mercado que elegiste.|Die Zahlen in diesem Beispiel gelten nicht für den Markt, den du gewählt hast.'))
 }
-async function toggle23(id){
+async function toggle23(id){if(open10)close10();
  const p=$('panel23');if(!p.hidden)return shut23()
  from23=scrollY;p.hidden=false;$('open23').setAttribute('aria-expanded','true')
  p.innerHTML='<h2 id="title23">'+t('Exemplo separado|Separate example|Ejemplo aparte|Separates Beispiel')+'</h2><p>'+t('Este é um exemplo educativo separado. Ele não altera sua meta, seu plano nem seus créditos, e não movimenta dinheiro de verdade.|This is a separate educational example. It does not change your goal, plan or credits, and no real money is moved.|Este es un ejemplo educativo aparte. No cambia tu meta, tu plan ni tus créditos, y no mueve dinero real.|Das ist ein separates Lernbeispiel. Es ändert weder dein Ziel noch deinen Plan oder dein Guthaben. Es wird kein echtes Geld bewegt.')+' '+t('Se quiser, use valores inventados.|Use invented numbers if you prefer.|Si quieres, usa cifras inventadas.|Du kannst auch ausgedachte Beträge verwenden.')+'</p><p class="note23">'+context23(id)+'</p><div id="host23"></div><p id="wait23" role="status">'+t('Carregando a ferramenta…|Loading the calculator…|Cargando la herramienta…|Rechner wird geladen…')+'</p>'+b(t('Fechar ferramenta|Close calculator|Cerrar herramienta|Rechner schließen'),'end23()','secondary')
@@ -2350,7 +2367,7 @@ function setup(){
  let image=k===2?'<div class="image20"><label class="file20"><span>'+t('Escolher imagem|Choose image|Elegir imagen|Bild auswählen')+'</span><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" data-change="upload(this)"></label>'+small(t('Opcional|Optional|Opcional|Optional')+' · JPG, PNG, WebP · 2 MB')+b(t('Remover imagem|Remove image|Quitar imagen|Bild entfernen'),"dropPhoto20()",'text')+'</div>':''
  let left='<div class="box"><div id="slot20"><div id="preview" aria-live="polite"></div></div><div id="slotImage20"><div id="picture20"><div id="art"></div>'+image+'</div></div></div>'
  let nameField=k===2?`<label>${t('Nome da meta|Goal name|Nombre de la meta|Name des Ziels')}<input id="label" maxlength="45" value="${esc(name)}"></label>`:''
- let right=back()+title(k===0?t('Quanto quer ter de reserva?|How much do you need in reserve?|¿Qué reserva necesitas?|Wie hoch soll die Reserve sein?'):k===1?t('Quanto quer guardar por mês?|How much will you save each month?|¿Cuánto quieres ahorrar al mes?|Wie viel möchtest du monatlich sparen?'):id?editLabel():formName(k))+small((k<2?formName(k)+' · ':'')+t('Valores em créditos de prática|Amounts in practice credits|Valores en créditos de práctica|Beträge in Übungscredits'))+nameField+(field('amount',k===0?t('Despesas mensais essenciais|Essential monthly expenses|Gastos mensuales esenciales|Monatliche Grundausgaben'):k===1?t('Renda líquida|Net income|Ingreso neto|Nettoeinkommen')+' · '+optional():t('Valor da meta (créditos de prática)|Goal amount (practice credits)|Importe de la meta (créditos de práctica)|Zielbetrag (Übungscredits)'),'','placeholder="'+esc(t('Ex.: |E.g. |Ej.: |Z. B. ')+num(1050))+'"')+(k===0?'<fieldset><legend>'+t('Meses de cobertura|Months of coverage|Meses de cobertura|Monate der Absicherung')+'</legend><div class="filters">'+[1,2,3,4,5,6].map(n=>b(n,'cover('+n+')',n===form.cover?'selected':'').replace('<button','<button aria-pressed="'+(n===form.cover)+'"')).join('')+'</div></fieldset>':'')+'<section id="assembly">'+(k===0?'<h2 id="modeHead21">'+t('Como quer montar sua reserva?|How will you build your reserve?|¿Cómo crearás tu reserva?|Wie möchtest du sparen?')+'</h2>':'')+(k===1?small(t('10% é uma sugestão|10% is a suggestion|10% es una sugerencia|10 % als Vorschlag')):dateFields())+(k===2&&!id?tool23('inflation-impact',t('Como a alta dos preços pode mudar esse valor?|How might rising prices change this amount?|¿Cómo puede cambiar esta cantidad si suben los precios?|Wie könnten steigende Preise diesen Betrag verändern?')):'')+(k===0?'<div id="monthZone21">':'')+field('m','<span class="row">'+monthly()+' <small id="hint"></small></span>','',k===0?'data-help21="calc21" aria-describedby="calc21"':'')+(k===0?'</div><p id="calc21"></p>':'')+(k===1&&!id?tool23('money-jobs',t('Explorar o que pode sobrar depois das despesas|Explore what could be left after expenses|Explorar qué podría quedar tras los gastos|Ausprobieren, was nach den Ausgaben übrig bleiben könnte')):'')+(k===1?'<input type="hidden" id="p">':field('p',nowLabel()+' · '+optional()))+(k===2?fold(t('Referência em moeda · opcional|Currency estimate · optional|Referencia en moneda · opcional|Geldbetrag · optional'),small(t('Estimativa independente. Não converte créditos.|Independent estimate. No credit conversion.|Estimación independiente. No convierte créditos.|Eigene Schätzung. Keine Umrechnung.'))+field('original',target())+sel(currency18(),'goalCurrency',currencies(goal()?.currency||pref.c))):'')+small(general()+' · '+cash(practiceTotal4()-balance()))+'<div id="chart"></div><div id="remZone">'+remOpt(goal()||{})+'</div>'+(k===2?'<details id="fold20" '+(form.photo?'open':'')+'><summary>'+t('Imagem · opcional|Image · optional|Imagen · opcional|Bild · optional')+'</summary><div id="nearImage20"></div></details>':'')+'<div id="near20"></div>'+(k===0&&!id?tool23('emergency-fund',t('Explorar quanto tempo uma reserva pode levar|Explore how long building a reserve may take|Explorar cuánto puede llevar crear un fondo|Ausprobieren, wie lange eine Rücklage dauern kann')):''))+(form.plan?small(planName(form))+wide(review(),'submitGoal()'):wide(k===0?t('Salvar fundo|Save fund|Guardar fondo|Reserve speichern'):k===1?t('Salvar regra|Save rule|Guardar regla|Regel speichern'):saveLabel(),'submitGoal()'))+'</section>'
+ let right=back()+title(k===0?t('Quanto quer ter de reserva?|How much do you need in reserve?|¿Qué reserva necesitas?|Wie hoch soll die Reserve sein?'):k===1?t('Quanto quer guardar por mês?|How much will you save each month?|¿Cuánto quieres ahorrar al mes?|Wie viel möchtest du monatlich sparen?'):id?editLabel():formName(k))+small((k<2?formName(k)+' · ':'')+t('Valores em créditos de prática|Amounts in practice credits|Valores en créditos de práctica|Beträge in Übungscredits'))+nameField+(field('amount',k===0?t('Despesas mensais essenciais|Essential monthly expenses|Gastos mensuales esenciales|Monatliche Grundausgaben'):k===1?t('Renda líquida|Net income|Ingreso neto|Nettoeinkommen')+' · '+optional():t('Valor da meta (créditos de prática)|Goal amount (practice credits)|Importe de la meta (créditos de práctica)|Zielbetrag (Übungscredits)'),'','placeholder="'+esc(t('Ex.: |E.g. |Ej.: |Z. B. ')+num(1050))+'"')+(k===0?'<fieldset><legend>'+t('Meses de cobertura|Months of coverage|Meses de cobertura|Monate der Absicherung')+'</legend><div class="filters">'+[1,2,3,4,5,6].map(n=>b(n,'cover('+n+')',n===form.cover?'selected':'').replace('<button','<button aria-pressed="'+(n===form.cover)+'"')).join('')+'</div></fieldset>':'')+'<section id="assembly">'+(k===0?'<h2 id="modeHead21">'+t('Como quer montar sua reserva?|How will you build your reserve?|¿Cómo crearás tu reserva?|Wie möchtest du sparen?')+'</h2>':'')+(k===1?small(t('10% é uma sugestão|10% is a suggestion|10% es una sugerencia|10 % als Vorschlag')):dateFields())+(k===2&&!id?tool23('inflation-impact',t('Como a alta dos preços pode mudar esse valor?|How might rising prices change this amount?|¿Cómo puede cambiar esta cantidad si suben los precios?|Wie könnten steigende Preise diesen Betrag verändern?')):'')+(k===0?'<div id="monthZone21">':'')+field('m','<span class="row">'+monthly()+' <small id="hint"></small></span>','',k===0?'data-help21="calc21" aria-describedby="calc21"':'')+(k===0?'</div><p id="calc21"></p>':'')+(k===1&&!id?tool23('money-jobs',t('Explorar o que pode sobrar depois das despesas|Explore what could be left after expenses|Explorar qué podría quedar tras los gastos|Ausprobieren, was nach den Ausgaben übrig bleiben könnte')):'')+(k===1?'<input type="hidden" id="p">':field('p',nowLabel()+' · '+optional()))+(k===2?fold(t('Referência em moeda · opcional|Currency estimate · optional|Referencia en moneda · opcional|Geldbetrag · optional'),small(t('Estimativa independente. Não converte créditos.|Independent estimate. No credit conversion.|Estimación independiente. No convierte créditos.|Eigene Schätzung. Keine Umrechnung.'))+field('original',target())+sel(currency18(),'goalCurrency',currencies(goal()?.currency||pref.c))):'')+small(general()+' · '+cash(practiceTotal4()-balance()))+'<div id="chart"></div><div id="remZone">'+remOpt(goal()||{})+'</div>'+(k===2?'<details id="fold20" '+(form.photo?'open':'')+'><summary>'+t('Imagem · opcional|Image · optional|Imagen · opcional|Bild · optional')+'</summary><div id="nearImage20"></div></details>':'')+'<div id="near20"></div>'+(k===0&&!id?tool23('emergency-fund',t('Explorar quanto tempo uma reserva pode levar|Explore how long building a reserve may take|Explorar cuánto puede llevar crear un fondo|Ausprobieren, wie lange eine Rücklage dauern kann')):''))+(form.k!==1?aid10('form'):'')+(form.plan?small(planName(form))+wide(review(),'submitGoal()'):wide(k===0?t('Salvar fundo|Save fund|Guardar fondo|Reserve speichern'):k===1?t('Salvar regra|Save rule|Guardar regla|Regel speichern'):saveLabel(),'submitGoal()'))+'</section>'
  return '<div id="editor" data-input="recalc(event)"><div class="journey"><aside>'+left+'</aside><section>'+box(right)+'</section></div></div>'
 }
 const narrow20=matchMedia('(max-width:760px)');function place20(){const p=$('preview'),to=$(narrow20.matches?'near20':'slot20');if(p&&to&&p.parentNode!==to)to.append(p);const i=$('picture20'),at=$(narrow20.matches?'nearImage20':'slotImage20');if(i&&at&&i.parentNode!==at)at.append(i)}
@@ -2370,7 +2387,7 @@ async function upload(e){
  finally{ref.loading=false}
 }
 function cover(n){form.cover=n;document.querySelectorAll('#editor .filters button').forEach((e,i)=>{e.classList.toggle('selected',n===i+1);e.setAttribute('aria-pressed',String(n===i+1))});recalc()}
-function recalc(e){
+function recalc(e){if(e?.target?.closest?.('#o10-p'))return;
  if(R.s!=="form"||!$("amount"))return;let k=form.k,g=form.id?goal(form.id):null,a=cents($('amount').value),p=cents($('p').value),target=k===1?0:k===0?a*form.cover:a,heldNow=g?.p||0,rest=Math.max(0,target-heldNow-p)
  let base=Math.max(dayKey(),2027*12-1),n=k===1?(g?.n||dayKey()-2027*12+1):(+$('yr').value-2027)*12+ +$('mo').value
  let id=e?.target?.id
@@ -2378,7 +2395,7 @@ function recalc(e){
  if(['yr','mo'].includes(id))form.byDate=true
  if(k===1&&!form.manual)$('m').value=amount(Number.isFinite(a)?Math.round(a/10):0)
  let m=cents($('m').value),hint='',invalid=false
- $('assembly').hidden=k===0&&!(a>0)
+ $('assembly').hidden=k===0&&!(a>0);if($('o10-a')&&!open10)$('o10-a').hidden=k===0&&!(a>0)
  if(k===0){
  if(id==='undated'||id==='dated')form.byDate=$('dated').checked
  $('undated').checked=!form.byDate;$('dated').checked=!!form.byDate;$('dateZone21').hidden=!form.byDate;$('monthZone21').hidden=!!form.byDate;if(form.byDate&&(!$('yr').value||!$('mo').value)){if(!$('yr').value)$('yr').value=Math.max(2027,new Date().getFullYear()+1);if(!$('mo').value)$('mo').value=12;n=(+$('yr').value-2027)*12+ +$('mo').value}
@@ -3153,7 +3170,7 @@ function render(top=true,first=false){
  strip22();after151(focus);clearance151();refresh18()
  if(top){say192('');if(!first)$('app').focus({preventScroll:true});scrollTo(0,0)}
 }
-onpopstate=e=>{
+onpopstate=e=>{if(pop10(e))return;own10='';open10='';pk10=bk10=null;
  job193?.cancel()
  if(pop151.open){pop151.close();action151=null}
  form={};R=restore(e.state,true);if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)
