@@ -27,6 +27,7 @@ const fixture = (name: string) =>
 const P38 = fixture('practiceV20.p38.json');
 // V20.8.1 (step 15) on top: undone first, it gives the released V20.8
 const P381 = fixture('practiceV20.p381.json');
+const P39 = fixture('practiceV20.p39.json');
 const P37 = fixture('practiceV20.p37.json');
 const P35 = fixture('practiceV20.p35.json');
 const undo = (text: string, pairs: [string, string][]) =>
@@ -43,7 +44,7 @@ const N = {
 const PRISTINE = process.env.P38_PRISTINE_PROGRAM
   ? readFileSync(process.env.P38_PRISTINE_PROGRAM, 'utf8')
   : PROGRAM;
-const JS = { 207: undo(undo(PRISTINE, P381.program), P38.program) } as Record<
+const JS = { 207: undo(undo(undo(PRISTINE, P39.program), P381.program), P38.program) } as Record<
   205 | 206 | 207,
   string
 >;
@@ -51,7 +52,10 @@ JS[206] = undo(JS[207], P37.program);
 JS[205] = undo(JS[206], P35.program);
 const HTML = {
   207: undo(
-    undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P381.page),
+    undo(
+      undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P39.page),
+      P381.page
+    ),
     P38.page
   ),
 } as Record<205 | 206 | 207, string>;

@@ -66,7 +66,8 @@ describe('the packed calculators', () => {
     const program = read(
       `apps/sandbox/public${/src="(\/practice-v20\/app\.\w+\.js)"/.exec(read('apps/sandbox/public/practice-v20/index.html'))![1]}`
     );
-    const opened = [...program.matchAll(/tool23\('([\w-]+)'/g)].map((m) => m[1]);
+    // V20.9 opens Money Jobs in two places (the goal form and CH-04's first prompt): one calculator, counted once
+    const opened = [...new Set([...program.matchAll(/tool23\('([\w-]+)'/g)].map((m) => m[1]))];
     expect([...opened].sort()).toEqual(['emergency-fund', 'inflation-impact', 'money-jobs']);
     expect([...tools().ids].sort()).toEqual([...opened].sort());
   });
