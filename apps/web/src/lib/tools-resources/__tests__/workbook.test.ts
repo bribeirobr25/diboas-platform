@@ -92,7 +92,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     views: '397ea3211e02a674bd4283d38e4333765533333b6d5f2c8a8f167855386da629',
     intro: '4350547199c54829dc177cab6bbba9928f724ceca83d020d9220262b72930b0c',
     workbook: 'ee947f9e4fe0f051acf9fc1aeecf77d1d09689dc5a9fca4e322ddb2d6af824d4',
-    savingSpace: '2ac8397db5397c8c6d961769aad1a218499a26474e5aac10dc8d08f6c173d988',
+    savingSpace: '12784d00f3886ca3c46525dae2e877f903a5741db22044835ffcd55615d471e7',
   },
   es: {
     seo: '4e8635d28bd99e64e37af41a862a533e8fb526a9ec4e1852a739403ed81a9b61',
