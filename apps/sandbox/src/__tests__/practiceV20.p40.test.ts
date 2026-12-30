@@ -50,6 +50,7 @@ function core(o: { L?: string; masked?: boolean; dur?: string; vals?: unknown[] 
     `var L=${JSON.stringify(o.L ?? 'en')},masked18=${!!o.masked},volatile=${o.dur === 'session'},ro7=${o.dur === 'readonly'},generation='g1';`,
     `const codes=${JSON.stringify(CODES)},local=()=>'BRL',limited194=()=>${o.dur === 'limited'},hash193=s=>String(s.length);`,
     `var rec7={vals:{${o.vals ? 'op1:' + JSON.stringify(o.vals) : ''}},bad10:${o.dur === 'damaged'},st10:${JSON.stringify(o.dur && !['session', 'readonly', 'limited', 'damaged'].includes(o.dur) ? o.dur : 'durable')}};`,
+    "var warned=[];const say192=()=>{},warn161=m=>warned.push(m),t=s=>s.split('|')[1]??s,profileLabel=()=>'Profile';",
     'var saved=[];const records7={save:async b=>{const out=b([],JSON.parse(JSON.stringify(rec7.vals)));if(!out)return "already";saved.push(out);rec7.vals={...rec7.vals,...out.changes};return "saved"}};',
     fnText('parse18'),
     'const ' +
@@ -68,7 +69,7 @@ function core(o: { L?: string; masked?: boolean; dur?: string; vals?: unknown[] 
   const scope: Record<string, any> = { crypto: globalThis.crypto, console };
   runInNewContext(
     src +
-      ';globalThis.API={op10shape,op10rec,calc10,side10,dur10,blank10,parse10,relang10,calcD10,scen10,fromRec10,new10,edit10,st10,del10,save10,settle10,ops10,known10,why:()=>why10,saved:()=>saved,rec:()=>rec7,setL:l=>{L=l},setMasked:m=>{masked18=m}}',
+      ';globalThis.API={setAtt:a=>{att10=a},att:()=>att10,want:()=>want10,od:()=>od10,setOd:d=>{od10=d},warned:()=>warned,op10shape,op10rec,calc10,side10,dur10,blank10,parse10,relang10,calcD10,scen10,fromRec10,new10,edit10,st10,del10,save10,settle10,ops10,known10,why:()=>why10,saved:()=>saved,rec:()=>rec7,setL:l=>{L=l},setMasked:m=>{masked18=m}}',
     scope
   );
   return scope.API as Record<string, any>;
@@ -392,5 +393,61 @@ describe('P40 copy (step 18)', () => {
       for (const part of x.split('|')) expect(part.trim().length, x).toBeGreaterThan(0);
     // no stablecoin earning or yield wording anywhere in the new lines
     expect(block).not.toMatch(/stablecoin|yield|rendimento|rendimiento|Rendite/i);
+  });
+});
+
+describe('P40 an unknown result is settled by what is stored, never by a revision alone (Dot, docs #515 8225812871 item 1)', () => {
+  const setup = async (op: 'edit' | 'st') => {
+    const A = core({ vals: [rec()] });
+    const x = A.ops10()[0];
+    const d = A.fromRec10(x);
+    d.nm = 'Mine';
+    // the write that came back "unknown": the builder ran and named the record it meant to write
+    const out =
+      op === 'edit'
+        ? A.edit10(x.id, 1, d)([], { op1: [x] })
+        : A.st10(x.id, 1, 'p')([], { op1: [x] });
+    A.setAtt({ op, id: x.id, base: 1, gen: 'g1', want: A.want() });
+    A.setOd(d);
+    return { A, x, out };
+  };
+  for (const op of ['edit', 'st'] as const) {
+    it(`${op} · LANDED: the exact record is stored → confirmed, the draft leaves`, async () => {
+      const { A, out } = await setup(op);
+      A.rec().vals.op1 = out.changes.op1;
+      A.settle10();
+      expect(A.att()).toBe(null);
+      expect(A.warned()).toEqual([]);
+      if (op === 'edit') expect(A.od()).toBe(null);
+    });
+    it(`${op} · NOT LANDED, another tab changed the same base revision → never confirmed, said as another tab's change, the draft stays`, async () => {
+      const { A, x } = await setup(op);
+      A.rec().vals.op1 = [{ ...x, rev: 2, nm: 'Theirs', at1: 5 }];
+      A.settle10();
+      expect(A.att()).toBe(null);
+      expect(A.warned()).toEqual(['This possibility was changed in another tab. Reopen it before making another change.']);
+      expect(A.od()?.nm).toBe('Mine');
+    });
+    it(`${op} · NOT LANDED, nobody changed it → no claim, the draft stays for another try`, async () => {
+      const { A, x } = await setup(op);
+      A.rec().vals.op1 = [x];
+      A.settle10();
+      expect([A.att(), A.warned(), A.od()?.nm]).toEqual([null, [], 'Mine']);
+    });
+  }
+  it('new · landed only when the exact record is there; absent means try again', async () => {
+    const A = core();
+    const d = A.blank10('BRL');
+    d.f.nt = A.parse10('nt', '9', 'BRL');
+    d.f.at = A.parse10('at', '1', 'BRL');
+    const out = A.new10(d)([], {});
+    A.setAtt({ op: 'new', id: d.id, base: null, gen: 'g1', want: A.want() });
+    A.setOd(d);
+    A.settle10();
+    expect([A.att(), A.warned(), A.od()?.id]).toEqual([null, [], d.id]);
+    A.setAtt({ op: 'new', id: d.id, base: null, gen: 'g1', want: A.want() });
+    A.rec().vals.op1 = out.changes.op1;
+    A.settle10();
+    expect([A.att(), A.od()]).toEqual([null, null]);
   });
 });

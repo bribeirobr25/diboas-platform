@@ -376,7 +376,7 @@ const newer7m='Uma versão mais nova do Practice salvou seus dados, e esta vers�
  damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nenhum dado foi substituído. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Deine Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';
 // a value counts only in the generation that wrote it, and only while the epoch record names that generation
 // ---- V20.10 saving opportunities: records, arithmetic and builders (op1 = {v:1, gen, raw}) ----
-var od10=null,v10={view:'list',id:null},open10='',own10='',pk10=null,bk10=null,att10=null,op10busy=false,drawn10='',why10='';
+var od10=null,v10={view:'list',id:null},open10='',own10='',pk10=null,bk10=null,att10=null,op10busy=false,drawn10='',why10='',want10=null;
 const id10=v=>typeof v==='string'&&v.length>=1&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v),MAX10=99999999999,int10=(v,a,z)=>Number.isSafeInteger(v)&&v>=a&&v<=z;
 // the key: a list of objects with valid, distinct ids. Anything else is unreadable (bad10), never "damaged"
 function op10shape(d){if(!Array.isArray(d))return false;const s=new Set();for(const x of d){if(!x||typeof x!=='object'||Array.isArray(x)||!id10(x.id)||s.has(x.id))return false;s.add(x.id)}return true}
@@ -412,15 +412,15 @@ function fromRec10(x){const d=blank10(x.cur);d.id=x.id;d.base=x.rev;d.nm=x.nm||'
 // ---- builders: each returns op1 only (never goals, never ch1 or rc1); every one rechecks the mask at commit ----
 const SCEN10=['nm','cat','cur','k','per','md','now','alt'],MOVE10={a:['p','r'],p:['a','r'],r:['p']};
 function new10(d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[];if(l.some(x=>x.id===d.id))return null;if(l.length>=100){why10='cap';return null}
- const now=Date.now(),x={id:d.id,t:'op',tv:1,rev:1,st:'a',at0:now,at1:now,...scen10(d)};if(!op10rec(x)){why10='bad';return null}return {changes:{op1:[...l,x]}}}}
+ const now=Date.now(),x={id:d.id,t:'op',tv:1,rev:1,st:'a',at0:now,at1:now,...scen10(d)};if(!op10rec(x)){why10='bad';return null}want10=JSON.stringify(x);return {changes:{op1:[...l,x]}}}}
 function edit10(id,base,d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];
  if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||o.st==='r'){why10='ro';return null}
- const n={...o};for(const k of SCEN10)delete n[k];Object.assign(n,scen10(d),{rev:o.rev+1,at1:Math.max(Date.now(),o.at1)});if(!op10rec(n)){why10='bad';return null}const c=l.slice();c[i]=n;return {changes:{op1:c}}}}
+ const n={...o};for(const k of SCEN10)delete n[k];Object.assign(n,scen10(d),{rev:o.rev+1,at1:Math.max(Date.now(),o.at1)});if(!op10rec(n)){why10='bad';return null}want10=JSON.stringify(n);const c=l.slice();c[i]=n;return {changes:{op1:c}}}}
 function st10(id,base,to){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];
- if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||!MOVE10[o.st].includes(to)){why10='ro';return null}const c=l.slice();c[i]={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};return {changes:{op1:c}}}}
+ if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||!MOVE10[o.st].includes(to)){why10='ro';return null}const c=l.slice();c[i]={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};want10=JSON.stringify(c[i]);return {changes:{op1:c}}}}
 // the last delete leaves an empty list, never removes the key (an emptied list is not a lost one)
 function del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base){why10='changed';return null}
- return {changes:{op1:l.filter(x=>x.id!==id)}}}}
+ want10=null;return {changes:{op1:l.filter(x=>x.id!==id)}}}}
 // only while the feature is durable: a lost, unknown, unreadable, limited, read-only or session-only state writes nothing
 async function save10(build){if(op10busy)return 'still';if(rec7.bad10)return 'damaged10';const d=dur10();if(d!=='durable')return d;op10busy=true;try{return await records7.save(build)}finally{op10busy=false}}
 // ---- V20.10 words (plan P40 §14; every line [NATIVE PASS REQUIRED] except the title "Where could this money come from?",
@@ -539,7 +539,8 @@ function compare10(h){const d=od10;relang10(d);const md=d.k==='single'?'tot':d.m
  s+='<label>'+t10('cur')+'<select id="o10-cur" aria-describedby="o10-hc" data-change="'+esc("op10('cur',this.value)")+'">'+codes.map(c=>'<option'+(c===d.cur?' selected':'')+'>'+c+'</option>').join('')+'</select></label><small id="o10-hc">'+t10('curx')+'</small>';
  for(const [p,lab] of [['n',t10('nowS')],['a',t10('altS')]])s+='<fieldset><legend>'+lab+'</legend>'+(md==='occ'?fld10(p+'u',t10('unit'),d)+fld10(p+'n',t10('cnt'),d)+fld10(p+'x',t10('ext'),d):fld10(p+'t',t10('inc'),d))+'</fieldset>';
  s+='<section id="o10-res">'+res10()+'</section><p id="o10-live" role="status" class="vis162"></p>';
- const show=canSave10();
+ if(att10&&att10.id===d.id)s+=note(unknown5());
+ const show=canSave10()&&!(att10&&att10.id===d.id);
  s+=h==='R'?(show?b(t10('cmp'),"op10('cmp')",'wide')+wide(t10('save'),"op10('save')"):wide(t10('cmp'),"op10('cmp')")):b(t10('cmp'),"op10('cmp')",'wide')+(show?b(t10('save'),"op10('save')",'wide'):'');
  if(dur10()==='session')s+=note(t10('vol'));
  return s+b(t10('nosave'),"op10('nosave')",'text')}
@@ -565,12 +566,12 @@ async function op10(op,a,b2){
  if(op==='cont'){if(!od10)return;v10={view:'cmp',id:od10.id};paint10();return focus10('o10-up')}
  if(op==='fresh'){if(dur10()!=='lost')return;await navigator.locks?.request(lock193,async()=>{if(await sync193()&&rec7.lost10){drop194(opk10);rec7.lost10=false;rec7.st10='durable'}});v10={view:'list',id:null};return R.s==='opps'?render(false):paint10()}
  if(op==='st'||op==='del'||op==='restore'){const x=ops10().find(z=>z.id===a);if(!x)return;
-  const run=async build=>{const res=await save10(build);if(res==='unknown')att10={op:op==='del'?'del':'st',id:a,base:x.rev,gen:generation};v10={view:'list',id:null};paint10();msg10(res);if(res==='saved'&&b2==='r')say192(t10('archived'));return focus10('o10-up')};
+  const run=async build=>{const res=await save10(build);if(res==='unknown')att10={op:op==='del'?'del':'st',id:a,base:x.rev,gen:generation,want:want10};v10={view:'list',id:null};paint10();msg10(res);if(res==='saved'&&b2==='r')say192(t10('archived'));return focus10('o10-up')};
   if(op==='st')return run(st10(a,x.rev,b2));
   return modal151(op==='del'?t10('del'):t10('restT'),op==='del'?t10('delT'):t10('restB'),op==='del'?t10('del'):t10('restore'),()=>run(op==='del'?del10(a,x.rev):st10(a,x.rev,'p')))}
  const d=od10;if(!d)return;
  if(op==='field'){if(!F10.includes(a))return;d.f[a]=parse10(a,b2,d.cur);d.dirty=true;const i=$('o10-'+a),e=$('o10-e-'+a),r=$('o10-res');if(i){if(d.f[a].bad){i.setAttribute('aria-invalid','true');i.setAttribute('aria-errormessage','o10-e-'+a)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-errormessage')}}if(e)e.hidden=!d.f[a].bad;if(r)r.innerHTML=res10();return}
- if(op==='name'){d.nm=String(b2??'').slice(0,60);d.dirty=true;return}
+ if(op==='name'){d.nm=String(a??'').slice(0,60);d.dirty=true;return}
  if(op==='cat'){if(!['food','subs','fun','other'].includes(a))return;d.cat=d.cat===a?'':a;d.dirty=true;return paint10()}
  if(op==='shape'){if(!['single','rep'].includes(a))return;d.k=a;if(a==='rep'){d.per='m';d.md='tot'}d.dirty=true;return paint10()}
  if(op==='per'){if(!['w','m','y'].includes(a))return;d.per=a;d.dirty=true;return paint10()}
@@ -583,7 +584,7 @@ async function op10(op,a,b2){
  if(op==='nosave'){if(d.dirty)return modal151(t10('dirty'),t10('dirtyB'),t10('discard'),()=>{od10=null;v10={view:'list',id:null};paint10();focus10('o10-up')},false,t10('keep'));od10=null;v10={view:'list',id:null};paint10();return focus10('o10-up')}
  if(op==='save'){if(calcD10(d)==null){const l=$('o10-live');if(l)l.textContent=t10('fill');return}if(!canSave10())return paint10();const res=await save10(d.base?edit10(d.id,d.base,d):new10(d));
   if(res==='saved'||res==='already'&&!why10){const id=d.id;od10=null;v10={view:'list',id:null};paint10();say192(t10('saved'));return focus10('o10-row-'+id)}
-  if(res==='unknown')att10={op:d.base?'edit':'new',id:d.id,base:d.base,gen:generation};msg10(res);return}
+  if(res==='unknown')att10={op:d.base?'edit':'new',id:d.id,base:d.base,gen:generation,want:want10};msg10(res);return paint10()}
 }
 // ---- the panel: the same workspace in place on five screens; the screen under it is never left. Opening it adds one history
 // entry that, like the entry below it, stands for the screen while it is shown: Back or Forward then only closes the panel ----
@@ -593,8 +594,13 @@ function aid10(kind){const on=!!open10&&open10===key10(),hid=kind==='form'&&form
  +'<section id="o10-p" class="o10p" tabindex="-1" aria-labelledby="o10-t"'+(on?'':' hidden')+'>'+(on?(masked18?maskScreen18():note(t10('sep'))+'<div id="o10-w">'+view10('P')+'</div>'+small(t10('ptr')))+b(pick10('back',{form:0,plan:1,ch:2}[kind]),"op10('close')",'wide'):'')+'</section></div>'}
 function close10(focus){if(!open10)return;open10='';const p=$('o10-p');if(p){p.hidden=true;p.replaceChildren()}const t=$('o10-t');t?.setAttribute('aria-expanded','false');if(focus){t?.focus({preventScroll:true});scrollTo(0,from10)}}
 function pop10(e){const k=e.state?.k7;if(!bk10||own10!==key10()||k!==bk10&&k!==pk10)return false;if(pop151.open){pop151.close();action151=null}if(open10)close10(true);R.k7=k;return true}
-// a fresh read settles an unknown attempt
-function settle10(){if(!att10)return;const x=ops10().find(z=>z.id===att10.id);if(att10.op==='new'?!!x:att10.op==='del'?!x:!!x&&x.rev===att10.base+1)att10=null;else if(att10.gen!==generation)att10=null}
+// a fresh read settles an unknown attempt by what is stored, never by a revision alone: landed = the exact record this tab
+// wrote (or, for a delete, the record gone); untouched = still at its old revision (try again); anything else is another
+// tab's change, said as such, and the draft stays
+function settle10(){if(!att10)return;const a=att10;if(a.gen!==generation){att10=null;return}const x=ops10().find(z=>z.id===a.id);
+ const landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want,untouched=a.op==='new'?!x:!!x&&x.rev===a.base;
+ att10=null;if(landed){if(a.op==='new'||a.op==='edit'){if(od10&&od10.id===a.id){od10=null;if(v10.view==='cmp')v10={view:'list',id:null}}say192(t10('saved'))}return}
+ if(!untouched)warn161(x?t10('changed'):t10('gone'))}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
 function read7(r){
  const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;

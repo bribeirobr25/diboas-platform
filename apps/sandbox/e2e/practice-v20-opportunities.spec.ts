@@ -365,6 +365,9 @@ for (const lang of ['en', 'pt-BR', 'es', 'de']) {
     await p.evaluate(() => op10('save'));
     await settle(p);
     await expect(p.locator('#app [role=alert]').first()).toContainText(w.masked);
+    // the home itself is behind the mask
+    await p.evaluate(() => render(false));
+    await expect(p.locator('#o10-r')).toHaveCount(0);
     expect((await op1(p))!.list).toEqual([]);
     await p.evaluate(() => {
       masked18 = false;
@@ -534,6 +537,10 @@ test('panel · goal form: typing never touches the goal preview or its error; Ba
   await expect(p.locator('#app button.primary')).toHaveCount(1);
   await expect(p.locator('#o10-p button.primary')).toHaveCount(0);
   await p.evaluate(() => op10('new'));
+  // only the workspace repaints: the separation line and the return button stay; still no primary in the panel
+  await expect(p.locator('#o10-p')).toContainText(WORDS.en.sep);
+  await expect(p.locator('#o10-p > button')).toHaveText('Back to goal');
+  await expect(p.locator('#o10-p button.primary')).toHaveCount(0);
   await p.locator('#o10-nt').pressSequentially('12x');
   await p.locator('#o10-at').pressSequentially('5');
   expect(await p.evaluate(() => (window as any).__m)).toBe(0);
@@ -554,10 +561,37 @@ test('panel · goal form: typing never touches the goal preview or its error; Ba
   await p.goForward();
   await p.waitForTimeout(300);
   expect(await formSnap(p)).toBe(s0);
+  // the emergency fund's edit form: the same panel, the same guarantees
+  await p.evaluate(() => openForm(0));
+  await p.locator('#amount').fill('1500');
+  await p.evaluate(() => submitGoal());
+  await p.waitForTimeout(300);
+  const ef = await p.evaluate(() => allGoals().find((g: any) => g.k === 0)?.id);
+  await p.evaluate((id) => openForm(0, id), ef);
+  await expect(p.locator('#o10-a')).toBeVisible();
+  const e0 = await formSnap(p);
+  await p.locator('#o10-t').click();
+  await p.evaluate(() => op10('new'));
+  await p.locator('#o10-nt').pressSequentially('9');
+  expect(await formSnap(p)).toBe(e0);
+  await p.goBack();
+  await p.waitForTimeout(300);
+  expect(await p.evaluate(() => [R.s, open10])).toEqual(['form', '']);
+  expect(await formSnap(p)).toBe(e0);
+  // the 10% rule's forms carry no panel (its amount is decided on the decision screen)
+  await p.evaluate(() => openForm(1));
+  await expect(p.locator('#o10-a')).toHaveCount(0);
   expect(p.errs).toEqual([]);
 });
 
-for (const where of ['decision', 'ch02 setup', 'ch01 detail', 'ch04 choose']) {
+for (const where of [
+  'decision',
+  'ch02 setup',
+  'ch01 detail',
+  'ch02 detail',
+  'ch03 detail',
+  'ch04 choose',
+]) {
   test(`panel · ${where}: Back closes the panel and the screen stays byte for byte; a redraw keeps the panel and the draft`, async ({
     context,
   }) => {
@@ -568,6 +602,11 @@ for (const where of ['decision', 'ch02 setup', 'ch01 detail', 'ch04 choose']) {
     if (where === 'ch01 detail') {
       await p.evaluate(() => go('chset', { ty: 'ch01' }));
       await p.locator('#c5-go').click();
+      await settle(p);
+    }
+    if (where === 'ch02 detail' || where === 'ch03 detail') {
+      await p.evaluate((ty) => go('chset', { ty }), where.slice(0, 4));
+      await p.locator('#c6-go').click();
       await settle(p);
     }
     if (where === 'ch04 choose') {
@@ -644,6 +683,19 @@ test('panel · one aid open at a time with the calculator; history, sessionStora
   await p.waitForTimeout(150);
   expect(await p.evaluate(() => [$('panel23').hidden, !!open10])).toEqual([false, false]);
   await home(p);
+  const scan = () =>
+    p.evaluate(() =>
+      JSON.stringify([
+        history.state,
+        Object.entries(sessionStorage),
+        location.href,
+        [...document.querySelectorAll('*')].flatMap((e) =>
+          [...e.attributes].filter((a) => a.name.startsWith('data-')).map((a) => a.value)
+        ),
+      ])
+    );
+  // the list (rows) and the detail
+  expect(await scan()).not.toMatch(/Zebra|777|111/);
   await p.evaluate(() => op10('view', 'a1'));
   const leak = await p.evaluate(() =>
     JSON.stringify([
@@ -697,6 +749,179 @@ test('accessible names · every button in the home and the panel has a plain nam
   }
 });
 
+test('session-only · compare works, Save is not offered, Compare is the primary, the volatile line is said', async ({
+  context,
+}) => {
+  const p = await context.newPage();
+  await p.addInitScript(() => {
+    const no = () => {
+      throw new Error('denied');
+    };
+    Storage.prototype.setItem = no;
+    Storage.prototype.getItem = no;
+  });
+  await p.goto('/en');
+  await p.waitForTimeout(1200);
+  expect(await p.evaluate(() => volatile)).toBe(true);
+  await p.evaluate(() => go('opps'));
+  await p.evaluate(() => {
+    op10('new');
+    op10('example', 'pizza');
+  });
+  await expect(p.locator('#o10-res')).toContainText('Possible difference');
+  await expect(p.locator('#o10-r button', { hasText: 'Save possibility' })).toHaveCount(0);
+  await expect(p.locator('#o10-r button.primary')).toHaveText('Compare');
+  await expect(p.locator('#o10-r')).toContainText("isn't allowing data to be stored");
+});
+
+// ---- Dot's plan review (docs #515 8225812871) ----
+const UNKNOWN = (landed: boolean) =>
+  `(()=>{const c0=commit7;window.__once=1;commit7=async function(raw,changes){if(window.__once&&Object.keys(changes).includes('op1')){window.__once=0;${landed ? 'await c0(raw,changes);' : ''}throw Object.assign(Error('slow'),{unknown:true})}return c0(raw,changes)}})()`;
+for (const op of ['edit', 'status'] as const)
+  for (const landed of [true, false])
+    test(`unknown ${op} result · ${landed ? 'LANDED' : 'NOT LANDED'}, then another tab changes the same base revision: confirmed only by the exact stored record; the linked challenge is untouched`, async ({
+      context,
+    }) => {
+      const a = await tab(context);
+      const goal = await create(a, 'Trip');
+      await seed(a, [rec()]);
+      const goalsBefore = JSON.stringify(await a.evaluate(() => allGoals()));
+      const b = await tab(context);
+      await home(a);
+      await a.evaluate((src) => eval(src), UNKNOWN(landed));
+      if (op === 'edit') {
+        await a.evaluate(() => op10('edit', 'a1'));
+        await a.locator('#o10-nm').fill('Mine');
+        await a.locator('#o10-nm').dispatchEvent('input');
+        await a.evaluate(() => op10('save'));
+      } else await a.evaluate(() => op10('st', 'a1', 'p'));
+      await settle(a);
+      expect(await a.evaluate(() => att10 && att10.id)).toBe('a1');
+      // the other tab writes at the same base revision (refused when our write landed)
+      const res = await b.evaluate(async () => {
+        await refresh193(true);
+        const x = known10().find((z: any) => z.id === 'a1');
+        const d = fromRec10(x);
+        d.nm = 'Theirs';
+        return save10(edit10('a1', 1, d));
+      });
+      expect(res).toBe(landed ? 'already' : 'saved');
+      await a.evaluate(() => refresh193(true));
+      await a.waitForTimeout(300);
+      expect(await a.evaluate(() => att10)).toBe(null);
+      const stored = (await op1(a))!.list[0];
+      if (landed) {
+        expect(stored).toMatchObject(op === 'edit' ? { rev: 2, nm: 'Mine' } : { rev: 2, st: 'p' });
+        if (op === 'edit') expect(await a.evaluate(() => od10)).toBe(null);
+      } else {
+        expect(stored).toMatchObject({ rev: 2, nm: 'Theirs', st: 'a' });
+        await expect(a.locator('#app [role=alert]').first()).toHaveText(WORDS.en.changed);
+        if (op === 'edit') expect(await a.evaluate(() => od10?.nm)).toBe('Mine');
+      }
+      expect(JSON.stringify(await a.evaluate(() => allGoals()))).toBe(goalsBefore);
+      expect(goal).not.toBe('');
+    });
+
+for (const kind of ['non-object entry', 'not a list'] as const)
+  test(`isolation · op1 ${kind}: bad10, never rec7.damaged; a linked CH-03 contribution credits once`, async ({
+    context,
+  }) => {
+    const p = await tab(context);
+    await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+    await p.reload();
+    await ready(p);
+    const id = await create(p, 'Bike', '2000', '300');
+    const gen = await p.evaluate(() => generation);
+    await p.evaluate(([gen, raw]) => NW.put('op1', { v: 1, gen, raw }), [
+      gen,
+      kind === 'not a list' ? '{"a":1}' : '[1]',
+    ] as const);
+    await p.reload();
+    await ready(p);
+    expect(await p.evaluate(() => [rec7.bad10, rec7.damaged])).toEqual([true, []]);
+    await p.locator('#nav22-challenges').click();
+    await p.locator('#c6-start-ch03').click();
+    await p.locator('summary', { hasText: 'Link to a goal' }).click();
+    await p.locator(`.c5l button[data-click*="${id}"]`).click();
+    await p.locator('#c6t').fill('300');
+    await p.locator('#c6-go').click();
+    await settle(p);
+    await p.locator('#c6a').fill('25');
+    await p.locator('#c6-rec').click();
+    await accept(p);
+    expect(
+      await p.evaluate(() =>
+        (records7.read('rc1') ?? []).map((c: any) => records7.link(c, allGoals()))
+      )
+    ).toEqual(['creditable']);
+    expect(
+      await p.evaluate(
+        (id) =>
+          allGoals()
+            .find((g: any) => g.id === id)
+            .events.filter((e: any) => e.x).length,
+        id
+      )
+    ).toBe(1);
+    expect(p.errs).toEqual([]);
+  });
+
+test('mask race · amounts hidden while a save waits for the lock: refused at commit, nothing written, the draft kept', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await home(p);
+  await p.evaluate(() => {
+    op10('new');
+    op10('example', 'coffee');
+  });
+  await p.evaluate(() => {
+    void op10('save');
+    masked18 = true;
+  });
+  await settle(p);
+  expect(await op1(p)).toBe(null);
+  await expect(p.locator('#app [role=alert]').first()).toContainText(WORDS.en.masked);
+  await p.evaluate(() => {
+    masked18 = false;
+    render(false);
+  });
+  expect(await p.evaluate(() => od10?.ex)).toBe('coffee');
+});
+
+test('stale erase · an old V20.9.1 tab erases while V20.10 holds a draft, an open panel and an unknown attempt; and the other way round', async ({
+  context,
+}) => {
+  await serveOld(context);
+  const n = await tab(context);
+  await seed(n, [rec()]);
+  await n.evaluate(() => go('chset', { ty: 'ch02' }));
+  await n.locator('#o10-t').click();
+  await n.evaluate(() => {
+    op10('new');
+    op10('field', 'nt', '42');
+    att10 = { op: 'new', id: 'o-x', base: null, gen: generation, want: '{}' };
+  });
+  const o = await tab(context, 2091);
+  await o.evaluate(() => erase18());
+  await o.locator('#dialog151 .primary').click();
+  await o.waitForTimeout(3000);
+  await n.waitForTimeout(1500);
+  expect(await n.evaluate(() => [od10, att10, open10])).toEqual([null, null, '']);
+  expect(Object.keys(await n.evaluate(() => NW.dump()))).toEqual(['epoch']);
+  // the other way round: V20.10 erases while V20.9.1 is open; nothing of the old generation is written afterwards
+  await seed(n, [rec({ id: 'b2' })]);
+  const o2 = await tab(context, 2091);
+  await create(o2, 'Old');
+  await n.evaluate(() => erase18());
+  await n.locator('#dialog151 .primary').click();
+  await n.waitForTimeout(3000);
+  await o2.waitForTimeout(1500);
+  const d = await n.evaluate(() => NW.dump());
+  expect(d.op1).toBeUndefined();
+  expect(await o2.evaluate(() => generation)).toBe(await n.evaluate(() => generation));
+});
+
 test('talk link · the live talk in the page language, a new tab, no query, a name that says so', async ({
   context,
 }) => {
@@ -721,7 +946,10 @@ test('talk link · the live talk in the page language, a new tab, no query, a na
   }
 });
 
-declare const gate194: any,
+declare const volatile: any,
+  refresh193: any,
+  erase18: any,
+  gate194: any,
   pop151: any,
   dismiss151: any,
   openForm: any,
@@ -758,4 +986,4 @@ declare const gate194: any,
   commit7: any,
   serialize161: any,
   job193: any;
-declare let R: any, masked18: any, od10: any;
+declare let R: any, masked18: any, od10: any, att10: any;
