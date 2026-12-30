@@ -8,8 +8,15 @@ import { expect, test } from '@playwright/test';
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 /** The pages whose picture is not named like their address. */
 const NAMES: Record<string, string> = { '': 'b2c', business: 'b2b' };
-/** Its pictures are files, one per language (workbook.spec.ts). */
-const WORKBOOK = 'tools/resources/adelaide-money-workbook';
+/** Their pictures are files, one per language (workbook.spec.ts). */
+const RESOURCE_PAGES = [
+  'tools/resources/adelaide-money-workbook',
+  'tools/resources/where-could-this-money-come-from',
+  'tools/resources/a-little-at-a-time',
+  'tools/resources/at-my-own-pace',
+  'tools/resources/a-plan-to-get-there',
+  'tools/resources/four-weeks-to-get-started',
+];
 
 let entries: { path: string; image: string }[];
 
@@ -21,7 +28,7 @@ test.beforeAll(async ({ playwright, baseURL }) => {
       path: url.match(/<loc>https:\/\/diboas\.com([^<]*)/)![1],
       image: url.match(/<image:loc>https:\/\/diboas\.com([^<]*)/)![1],
     }))
-    .filter(({ path }) => !path.endsWith(WORKBOOK));
+    .filter(({ path }) => !RESOURCE_PAGES.some((page) => path.endsWith(page)));
   await request.dispose();
   expect(entries.length).toBeGreaterThanOrEqual(140);
 });

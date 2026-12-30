@@ -387,6 +387,35 @@ export const PAGE_SEO_CONFIG = {
       'A free 12-page PDF workbook with ten conversations and exercises about everyday money. Fill it in on your device or print it. No sign-up.',
     keywords: ['money workbook', 'free budgeting workbook', 'printable money worksheets'],
   },
+  // The second free workbook (docs #460): `tools-resources.json` › savingSpace.seo in four languages; English fallback.
+  'tools/resources/where-could-this-money-come-from': {
+    title: 'Where could this money come from? A free workbook (PDF)',
+    description:
+      'A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters.',
+    keywords: ['saving workbook', 'where to find money to save', 'free savings worksheet'],
+  },
+  // The four Challenges with Adelaide (docs #458 to #462): tools-resources.json › challenges.<id>.seo; English fallback.
+  'tools/resources/a-little-at-a-time': {
+    title: 'A little at a time: free savings challenge (PDF)',
+    description: 'Break a goal into small deposits that fit your life. At your own pace.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/at-my-own-pace': {
+    title: 'At my own pace: free savings challenge (PDF)',
+    description: 'Choose between different amounts, depending on what fits your life.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/a-plan-to-get-there': {
+    title: 'A plan to get there: free savings challenge (PDF)',
+    description: 'Choose a date and find a pace that works for your goal.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/four-weeks-to-get-started': {
+    title: 'Four weeks to get started: free money challenge (PDF)',
+    description:
+      'Four small conversations to think about money more calmly, without needing a goal.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
   // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
   'tools/money-jobs': {
     title: 'Money Jobs Calculator',

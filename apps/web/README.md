@@ -77,6 +77,8 @@ Money tools (11 calculators):
 
 - `/[locale]/tools` - Tools landing — purpose-grouped (Start / Grow / Protect / Target / Business)
 - `/[locale]/tools/resources/adelaide-money-workbook` - Free workbook (eight PDFs: to fill in or print, four languages)
+- `/[locale]/tools/resources/where-could-this-money-come-from` - Second free workbook (docs #460), same page component
+- `/[locale]/tools/resources/{a-little-at-a-time,at-my-own-pace,a-plan-to-get-there,four-weeks-to-get-started}` - The four Challenges with Adelaide (docs #458, #459, #461, #462), same page component
 - `/[locale]/tools/money-jobs` - Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; suite entry point; email-gated plan)
 - `/[locale]/tools/compound-interest` - Compound interest calculator (currency-hedge for non-USD locales)
 - `/[locale]/tools/retirement` - Retirement planning

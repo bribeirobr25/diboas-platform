@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { getActiveLessons } from '@/lib/learn/registry';
 import sitemap from '@/app/sitemap';
-import { WORKBOOK } from '@/lib/tools-resources/registry';
+import { RESOURCES } from '@/lib/tools-resources/registry';
 import { getPictureTitle } from '../pageTitle';
 import { isValidPageType, PAGE_PICTURES, type OGPageType } from '../templates';
 
@@ -300,7 +300,7 @@ describe('the pictures', () => {
     expect(images.length).toBeGreaterThan(100);
     for (const { url, i } of images) {
       const locale = new URL(url).pathname.split('/')[1];
-      if (url.endsWith(WORKBOOK.path)) continue; // one file per language (workbook.test.ts)
+      if (RESOURCES.some((r) => url.endsWith(r.path))) continue; // one file per language (workbook.test.ts)
       expect(i, url).toMatch(new RegExp(`/api/og/(?!default)[a-z0-9-]+\\?locale=${locale}$`));
     }
   });

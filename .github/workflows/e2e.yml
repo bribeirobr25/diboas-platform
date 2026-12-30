@@ -15,11 +15,13 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    # Budget: build (~5m) + tests (~2m), then WITHDRAW-1's second web build with stub analytics
+    # Budget: build (~5m) + tests (~25-34m, 2026-12-30), then WITHDRAW-1's second web build with stub analytics
     # keys (~5m) and its spec (~1m). No browser download — CI uses the runner's preinstalled
     # Google Chrome (see playwright.config.ts), which removed the slow/flaky 170 MB Chromium
     # download that previously hung the job.
-    timeout-minutes: 35
+    # 50, not 35: main's run takes 28 to 32 minutes, and the six resource pages in four languages (docs #460,
+    # #458 to #462) took the Playwright step to 33.6 of 35, so the withdrawal step was cancelled. Nothing is skipped.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

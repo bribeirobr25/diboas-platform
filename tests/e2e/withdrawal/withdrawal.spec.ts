@@ -143,6 +143,33 @@ test('a workbook download is reported after Accept, with the file and nothing pe
   ]);
 });
 
+test('a download from the second workbook names that workbook, and nothing personal', async ({
+  page,
+}) => {
+  await page.goto('/es/tools/resources/where-could-this-money-come-from');
+  const banner = page.getByRole('dialog');
+  await banner.getByRole('button').last().click();
+  await expect(banner).toBeHidden();
+  await expectPostHogStarted(page);
+  await pressDownload(page);
+  await expect.poll(async () => (await sentDownloads(page)).length).toBe(1);
+  const [sent] = await sentDownloads(page);
+  expect(sent).toMatchObject({
+    resource: 'where-could-this-money-come-from',
+    resource_language: 'es',
+    variant: 'digital',
+  });
+  expect(Object.keys(sent).sort()).toEqual([
+    'language',
+    'locale',
+    'resource',
+    'resource_language',
+    'user_agent',
+    'variant',
+    'viewport',
+  ]);
+});
+
 test('a workbook download is not reported after Decline', async ({ page }) => {
   const toPostHog: string[] = [];
   page.on('request', (req) => {

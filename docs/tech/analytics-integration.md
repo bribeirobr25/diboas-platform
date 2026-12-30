@@ -473,9 +473,9 @@ Once per element per page view; never on close; never for the current view; a mo
 
 Defined in `apps/web/src/lib/tools-resources/events.ts`; sent by the workbook's download links (`components/Pages/ToolsWorkbook/DownloadLink.tsx`). Consent-gated through this service.
 
-| Event                             | Fires when                                                                 | Caller parameters                          |
-| --------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
-| `tools_resource_download_clicked` | a download button on `/tools/resources/adelaide-money-workbook` is pressed | `resource`, `resource_language`, `variant` |
+| Event                             | Fires when                                                                                                                                   | Caller parameters                          |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `tools_resource_download_clicked` | a download button on a workbook page (`/tools/resources/<id>`: the two workbooks and the four challenges) is pressed; `resource` names which | `resource`, `resource_language`, `variant` |
 
 A press, not a finished download, and only of readers who accepted analytics: never report it as the number of downloads. `resource_language` is the file's; the service writes the browser's own under `language`. Nothing a reader writes in a file is ever sent.
 

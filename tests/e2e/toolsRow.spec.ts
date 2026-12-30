@@ -3,8 +3,20 @@
  * by Adelaide" strip on any tools page, the content clear of the fixed header, and one row to the previous and next
  * calculator at the bottom of each calculator page.
  */
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { settled } from './helpers/settled';
+
+const RESOURCE_DIR = resolve(
+  __dirname,
+  '../../apps/web/src/app/[locale]/(landing)/tools/resources'
+);
+
+// Every resource page, read from its folder, so a new one is covered without editing a list.
+const RESOURCE_ROUTES = readdirSync(RESOURCE_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => `/tools/resources/${d.name}`);
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const ORDER = [
@@ -23,14 +35,12 @@ const ORDER = [
 const STRIP =
   /money tools by adelaide|ferramentas da adelaide|herramientas de adelaide|geld-tools von adelaide/i;
 
-test('has no strip on the index, any calculator or a workbook page, and nothing under the header', async ({
+test('has no strip on the index, any calculator or any resource page, and nothing under the header', async ({
   page,
 }) => {
-  const routes = [
-    '/tools',
-    ...ORDER.map((k) => `/tools/${k}`),
-    '/tools/resources/adelaide-money-workbook',
-  ];
+  expect(RESOURCE_ROUTES.length, 'resource pages found').toBeGreaterThanOrEqual(6);
+  test.setTimeout(150_000); // 36 pages: two languages × the index, 11 calculators and every resource page
+  const routes = ['/tools', ...ORDER.map((k) => `/tools/${k}`), ...RESOURCE_ROUTES];
   for (const locale of ['de', 'pt-BR'] as const)
     for (const route of routes) {
       await page.goto(`/${locale}${route}`);
