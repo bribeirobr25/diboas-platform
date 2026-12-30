@@ -33,5 +33,17 @@
     "screenReader": "Diese PDFs haben keine Lesestruktur für Screenreader. Viele der Themen findest du auch als Webseiten, unter {learn}.",
     "education": "Lernmaterial, keine Anlageberatung.",
     "back": "Zurück zu den Geld-Tools"
+  },
+  "savingSpace": {
+    "kind": "Arbeitsheft",
+    "title": "Woher könnte das Geld kommen?",
+    "subtitle": "Kleine Entscheidungen, ohne auf die schönen Dinge im Leben zu verzichten.",
+    "about": "Ein Arbeitsheft mit Gesprächen und einfachen Vergleichen: Entdecke, ob kleine Veränderungen Spielraum zum Sparen schaffen, ohne auf Wichtiges zu verzichten.",
+    "badge": "Kostenlos · PDF · 10 Seiten",
+    "coverAlt": "Titelbild des Arbeitshefts: ein offenes Heft mit einer kurzen Liste, eine Tasse Kaffee, ein Stift und Münzen.",
+    "seo": {
+      "title": "Woher könnte das Geld kommen? Kostenloses Arbeitsheft",
+      "description": "Ein Arbeitsheft mit Gesprächen und einfachen Vergleichen: Entdecke, ob kleine Veränderungen Spielraum zum Sparen schaffen, ohne auf Wichtiges zu verzichten."
+    }
   }
 }

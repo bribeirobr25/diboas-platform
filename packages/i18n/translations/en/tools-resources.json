@@ -33,5 +33,17 @@
     "screenReader": "These PDFs have no reading structure for screen readers. Many of the same subjects are also web pages, in {learn}.",
     "education": "Educational material, not investment advice.",
     "back": "Back to Money Tools"
+  },
+  "savingSpace": {
+    "kind": "Workbook",
+    "title": "Where could this money come from?",
+    "subtitle": "Small choices without giving up the things you enjoy.",
+    "about": "A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters.",
+    "badge": "Free · PDF · 10 pages",
+    "coverAlt": "Workbook cover: an open notebook with a short list, a cup of coffee, a pencil and coins.",
+    "seo": {
+      "title": "Where could this money come from? A free workbook (PDF)",
+      "description": "A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters."
+    }
   }
 }

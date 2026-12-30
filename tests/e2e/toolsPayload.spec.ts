@@ -24,6 +24,7 @@ const TOOLS = [
   '/idle-cash',
   '/money-jobs',
   '/resources/adelaide-money-workbook',
+  '/resources/where-could-this-money-come-from',
 ] as const;
 
 /** The series as a JSON key (escaped inside the RSC payload); a prose mention is not it. */

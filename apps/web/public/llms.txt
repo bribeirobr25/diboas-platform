@@ -18,6 +18,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [Protocols](https://diboas.com/en/protocols): The protocols diBoaS has researched, with audits, track record and past problems. Being listed is not a recommendation
 - [Money Tools](https://diboas.com/en/tools): Free calculators
 - [Conversations with Adelaide: Money in everyday life](https://diboas.com/en/tools/resources/adelaide-money-workbook): Free 12-page PDF workbook with ten conversations and exercises, to fill in or print, in English, Portuguese, Spanish and German
+- [Where could this money come from?](https://diboas.com/en/tools/resources/where-could-this-money-come-from): Free 10-page PDF workbook of conversations and simple comparisons about making room for saving, to fill in or print, in English, Portuguese, Spanish and German
 - [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them
 - [Conversations](https://diboas.com/en/learn/conversations): Nine short conversations about everyday money (a series of seven and two extras): interest, goals, saving, budgets and debt
 - [Stories](https://diboas.com/en/learn/stories): Twelve stories: four timelines and eight articles, with sources

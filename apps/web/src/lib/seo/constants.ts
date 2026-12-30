@@ -387,6 +387,13 @@ export const PAGE_SEO_CONFIG = {
       'A free 12-page PDF workbook with ten conversations and exercises about everyday money. Fill it in on your device or print it. No sign-up.',
     keywords: ['money workbook', 'free budgeting workbook', 'printable money worksheets'],
   },
+  // The second free workbook (docs #460): `tools-resources.json` › savingSpace.seo in four languages; English fallback.
+  'tools/resources/where-could-this-money-come-from': {
+    title: 'Where could this money come from? A free workbook (PDF)',
+    description:
+      'A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters.',
+    keywords: ['saving workbook', 'where to find money to save', 'free savings worksheet'],
+  },
   // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
   'tools/money-jobs': {
     title: 'Money Jobs Calculator',

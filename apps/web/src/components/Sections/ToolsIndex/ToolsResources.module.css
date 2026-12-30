@@ -18,6 +18,9 @@
 }
 
 .list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -37,6 +40,12 @@
   border-radius: var(--radius-xl);
   background: var(--color-teal-50);
   overflow-wrap: break-word;
+}
+
+/* Every card after the featured first one: the same layout on a neutral surface. */
+.cardPlain {
+  border-color: var(--color-slate-200);
+  background: var(--color-surface-elevated);
 }
 
 .cover {

@@ -141,6 +141,14 @@
       "screenCapture": "./pa11y-screenshots/tools-workbook-de.png"
     },
     {
+      "url": "http://localhost:3000/en/tools/resources/where-could-this-money-come-from",
+      "screenCapture": "./pa11y-screenshots/tools-saving-space.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/resources/where-could-this-money-come-from",
+      "screenCapture": "./pa11y-screenshots/tools-saving-space-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools/money-jobs",
       "screenCapture": "./pa11y-screenshots/tools-money-jobs.png"
     },

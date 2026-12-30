@@ -10,8 +10,7 @@
 import { MetadataRoute } from 'next';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
-import { WORKBOOK } from '@/lib/tools-resources/registry';
-
+import { RESOURCES } from '@/lib/tools-resources/registry';
 import { isValidPageType, ogImagePath, type OGPageType } from '@/lib/og';
 
 // Iteration 4 §3.6 (2026-05-15): `'market'` removed. Companion edits made
@@ -49,6 +48,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   // Tool #11 (2026-07-11) — Money Jobs entry point
   '/tools/money-jobs': 0.8,
   '/tools/resources/adelaide-money-workbook': 0.8,
+  '/tools/resources/where-could-this-money-come-from': 0.8,
   '/tools/compound-interest': 0.8,
   '/tools/retirement': 0.8,
   '/tools/emergency-fund': 0.8,
@@ -181,7 +181,8 @@ function buildLocalizedUrl(baseUrl: string, locale: string, path: string): strin
 
 function getOgImageUrl(baseUrl: string, path: string, locale: SupportedLocale): string {
   // The workbook has one picture per language, a normal file (docs #427).
-  if (path === WORKBOOK.path) return `${baseUrl}${WORKBOOK.editions[locale].shareImage}`;
+  const resource = RESOURCES.find((r) => r.path === path);
+  if (resource) return `${baseUrl}${resource.editions[locale].shareImage}`;
   // A talk's picture carries its slug: '/learn/ten-percent' → 'learn-ten-percent'.
   const talk = path.replace('/learn/', 'learn-');
   const ogKey = PATH_TO_OG_KEY[path] ?? (isValidPageType(talk) ? talk : 'default');

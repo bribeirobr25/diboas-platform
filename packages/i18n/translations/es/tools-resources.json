@@ -33,5 +33,17 @@
     "screenReader": "Estos PDF no tienen la estructura que usan los lectores de pantalla. Muchos de los mismos temas también están en páginas web, en {learn}.",
     "education": "Material educativo, no es una recomendación de inversión.",
     "back": "Volver a las herramientas"
+  },
+  "savingSpace": {
+    "kind": "Cuaderno",
+    "title": "¿De dónde podría salir ese dinero?",
+    "subtitle": "Pequeñas decisiones sin dejar de disfrutar de la vida.",
+    "about": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa.",
+    "badge": "Gratis · PDF · 10 páginas",
+    "coverAlt": "Portada del cuaderno: un cuaderno abierto con una lista corta, una taza de café, un lápiz y monedas.",
+    "seo": {
+      "title": "¿De dónde podría salir ese dinero? Cuaderno gratuito",
+      "description": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa."
+    }
   }
 }
