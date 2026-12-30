@@ -24,11 +24,6 @@
   },
   "beat3": {
     "title": "E se o dinheiro ficasse guardado?",
-    "intro": [
-      "Pode dar vontade de pensar: “Se eu pagar aos poucos e deixar o dinheiro rendendo, será que a conta muda?” Pode mudar, mas o rendimento não é garantido. Num exemplo separado, se R$ 1.000 ficassem aplicados por 12 meses, sem movimentação, e perdessem 10% nesse período, restariam R$ 900. Não seria um rendimento para pagar parcelas. E dinheiro que não pode ser retirado na data de uma conta não ajuda a pagá-la naquela data. Evitar um custo da dívida e receber rendimento são coisas diferentes.",
-      "Que tal comparar primeiro sem rendimento? Depois, se quiser, experimente uma hipótese de ganho ou perda no mesmo prazo, sem contar o mesmo dinheiro duas vezes. A ferramenta de comparação permite experimentar os números de uma compra ou de uma dívida; não faz oferta de crédito, não recomenda investimento nem movimenta dinheiro.",
-      "A diBoaS não empresta dinheiro."
-    ],
     "introNoTool": [
       "Pode dar vontade de pensar: “Se eu pagar aos poucos e deixar o dinheiro rendendo, será que a conta muda?” Pode mudar, mas o rendimento não é garantido. Num exemplo separado, se R$ 1.000 ficassem aplicados por 12 meses, sem movimentação, e perdessem 10% nesse período, restariam R$ 900. Não seria um rendimento para pagar parcelas. E dinheiro que não pode ser retirado na data de uma conta não ajuda a pagá-la naquela data. Evitar um custo da dívida e receber rendimento são coisas diferentes.",
       "Que tal comparar primeiro sem rendimento? Depois, se quiser, experimente uma hipótese de ganho ou perda no mesmo prazo, sem contar o mesmo dinheiro duas vezes. Dá para experimentar os números de uma compra ou de uma dívida no papel ou com uma calculadora.",
