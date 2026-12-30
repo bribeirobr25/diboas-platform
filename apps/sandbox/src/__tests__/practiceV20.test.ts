@@ -1972,6 +1972,9 @@ describe('P381 nav hyphens (step 15)', () => {
       "hy5(t('" + REMOVE_YES + "')),async()=>{const res=await save5(unlist5(r.id));"
     );
     expect(CODE2081.match(/\bhy5\(/g)).toHaveLength(3);
+    // V20.9 (audit C3): the two pay dialog titles (CH-01, CH-03), the remove title and button, the linked record button
+    expect(code.match(/\bhy5\(/g)).toHaveLength(5);
+    expect(code.match(/hy5\(/g)).toHaveLength(6); // with the nav's one shy5( call
     expect(page).toContain('#dialog151 h2,#dialog151 button{hyphens:manual}');
   });
 
@@ -2126,7 +2129,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     expect(sha(PAGE2081.replace(PROGRAM, '/practice-v20/app.2eb85b1a0bfc2d21.js'))).toBe(
       P39.v2081.page
     );
-    // the touch list (plan P39 §13): the core block, the screen block, build, pay5, masking, history selector (two), erase
+    // the touch list (plan P39 §13): the core block, the screen block, build, pay5, masking, history selector (two), erase;
+    // since the audit fixes (§25) also the page-wide accessible names after a draw and the review fold dropped on leaving
     expect(P39.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
       '// a run of this build (',
       'let ch5busy=false,draft5',
@@ -2135,6 +2139,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       'let privateView=masked18',
       'const sel=as5(r.s)!==r.s',
       'if(id5(sel.run))r.run=se',
+      "document.querySelectorAll('#app details')".slice(0, 24),
+      "if(once5&&(R.s!=='chrun'",
       'mem7.clear();rt5(null);v',
     ]);
     expect(P39.page.map(([, was]) => was)).toEqual([
@@ -2223,7 +2229,7 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       else expect(g.err, JSON.stringify([T, M, n])).toBeTruthy();
     }
     expect(feasible).toBeGreaterThan(3000);
-  });
+  }, 180_000); // heavy property test: a generous explicit timeout, the iteration counts unchanged (audit A4/C4)
 
   it('should plan CH-03 periods on local calendar dates against a day-by-day oracle, and amounts exactly (§6.2, §6.3)', () => {
     const api = core();
@@ -2302,7 +2308,7 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     expect(api.last6g({ n: 3 })).toBe('2027-03-31');
     expect(api.last6g({ n: 14 })).toBe('2028-02-29');
     expect(api.last6g({})).toBe(null);
-  });
+  }, 180_000); // heavy property test: a generous explicit timeout, the iteration counts unchanged (audit A4/C4)
 
   it('should check every type strictly, keep newer entries, and count corrections per type (§5)', () => {
     const api = core();
@@ -2688,5 +2694,80 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       'Olhar|Look|Observar|Hinschauen',
     ])
       expect(code).toContain(s);
+  });
+
+  it('audit C1 · should keep CH-04 prompts 2 and 3 word for word in all four languages', () => {
+    for (const s of [
+      "['Escolher|Choose|Elegir|Auswählen','Tem alguma coisa que você poderia fazer um pouco diferente? Escolha uma pequena mudança que faça sentido, sem abrir mão do necessário.|Is there something you could do a little differently? Choose one small change that makes sense, without giving up the essentials.|¿Hay algo que podrías hacer de forma un poco distinta? Elige un pequeño cambio que tenga sentido, sin renunciar a lo necesario.|Könntest du etwas ein bisschen anders machen? Wähle eine kleine, sinnvolle Veränderung, ohne auf das Nötige zu verzichten.']",
+      "['Experimentar|Try|Probar|Ausprobieren','Se sobrar um pouquinho, quer tentar guardar? Se não sobrar, pode só observar. O que você experimentou?|If you have a little left, would you like to try saving it? If not, just observe. What did you try?|Si te sobra un poquito, ¿quieres intentar guardarlo? Si no sobra nada, basta con observar. ¿Qué probaste?|Wenn ein bisschen übrig bleibt, möchtest du versuchen, es zu sparen? Wenn nicht, kannst du einfach beobachten. Was hast du ausprobiert?']",
+    ])
+      expect(code).toContain(s);
+  });
+
+  it("audit C1 · should carry no funding incentive in ANY four-locale literal of the challenge screens (arrays and t((c?a:b)) included; CI-N2's own patterns)", () => {
+    const ts = readFileSync(join(__dirname, 'ciN2NoFundingIncentive.test.ts'), 'utf8');
+    const block = ts
+      .slice(ts.indexOf('const YOU_EARNED'), ts.indexOf('const RULES'))
+      .replace(/const CATALOGUE[\s\S]*?\}\)\);/, '')
+      .replace(/: ReadonlyArray<[^=]*=/, ' =');
+    const mod = runInNewContext(`${block};({YOU_EARNED,INCENTIVE_FRAMING})`, {}) as {
+      YOU_EARNED: RegExp;
+      INCENTIVE_FRAMING: [string, RegExp, string][];
+    };
+    const pats = [
+      ['earned', mod.YOU_EARNED] as const,
+      ...mod.INCENTIVE_FRAMING.map(([n, rx]) => [n, rx] as const),
+    ];
+    // the challenge family: the V20.8 screens to the end of ch5 (catalogue product names stay out)
+    const part = (c: string) =>
+      c.slice(c.indexOf('// ---- V20.8 challenge screens'), c.indexOf('// ---- browser history'));
+    const literals = (c: string) => [
+      ...new Set(
+        [...part(c).matchAll(/'((?:[^'\\\n]|\\.)*)'/g)]
+          .map((m) => m[1])
+          .filter((x) => x.split('|').length === 4 && /[a-z]{3}/i.test(x))
+      ),
+    ];
+    const scan = (list: string[]) =>
+      list.flatMap((x) =>
+        pats
+          .filter(([, rx]) => new RegExp(rx.source, 'i').test(x))
+          .map(([n]) => `${n}: ${x.slice(0, 90)}`)
+      );
+    const lits = literals(code);
+    expect(lits.length).toBeGreaterThan(150);
+    // the sentences the t('a|b|c|d') scan above cannot see are in: array prompts, t((cond?..:..)) lines
+    for (const en of [
+      'If you have a little left, would you like to try saving it?',
+      'periods of {a} or {b}',
+    ])
+      expect(
+        lits.some((x) => x.includes(en)),
+        en
+      ).toBe(true);
+    expect(scan(lits)).toEqual([]);
+    // both ways: an incentive planted in a CH-04 prompt (an array literal) is caught
+    const planted = code.replace(
+      'If you have a little left, would you like to try saving it?',
+      'You earned a bonus! Keep your streak going, save it now?'
+    );
+    expect(planted).not.toBe(code);
+    expect(scan(literals(planted)).map((h) => h.split(':')[0])).toEqual(
+      expect.arrayContaining([
+        'earned',
+        'reward / bonus / prize framing',
+        'streak / multiplier framing',
+      ])
+    );
+  });
+
+  it('audit · should name every control drawn with a soft hyphen with its plain words, on the page as in the dialog', () => {
+    expect(code).toContain(
+      "ax5=()=>{for(const e of document.querySelectorAll('#dialog151 h2,#dialog151 button,#app button,#app summary'))if(e.textContent.includes('\\u00ad'))e.setAttribute('aria-label',e.textContent.replace(/\\u00ad/g,''))};"
+    );
+    expect(code).toContain(
+      "document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})\n ax5()\n"
+    );
+    expect(CODE2081).not.toContain('#app button,#app summary');
   });
 });

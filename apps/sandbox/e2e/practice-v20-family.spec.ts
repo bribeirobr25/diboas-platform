@@ -263,18 +263,16 @@ test('CH-02 · the 500/30 preset, the breakdown and every step; any square in an
   const p = await tab(context);
   await toChallenges(p);
   await p.locator('#c6-start-ch02').click();
-  await expect(p.locator('#c6v')).toContainText(
+  // the live region holds only the one-line summary; the breakdown and the full list sit beside it (audit B4)
+  await expect(p.locator('#c6v')).toHaveText('25 steps from 10 credits to 30 credits');
+  await expect(p.locator('#c6w')).toContainText(
     '5 × 10 credits · 5 × 15 credits · 5 × 20 credits · 5 × 25 credits · 5 × 30 credits'
   );
-  await expect(p.locator('#c6v')).toContainText('25 steps from 10 credits to 30 credits');
-  // the full list sits outside the live region
   expect(await p.locator('#c6v ol').count()).toBe(0);
   await expect(p.locator('#c6x ol li')).toHaveCount(25);
   await p.locator('#c6-go').click();
   await settle(p);
-  await expect(p.locator('#app')).toContainText(
-    'Mark any step, in any order. Mark a practice step. No credits move.'
-  );
+  await expect(p.locator('#app')).toContainText('Mark any step, in any order. No credits move.');
   await p.locator('#c5q-20').click();
   await settle(p);
   await p.locator('#c5q-3').click();
@@ -661,6 +659,560 @@ test('no placeholder is ever shown: every new screen in four languages (no "{" i
   }
 });
 
+/* ---- audit fixes of #1202 (plan P39 §25): each test failed on V20.9 at b88df2bd before its fix ---- */
+
+// the four-locale literal of the program whose English part is `en`, split by locale
+const IX: Record<string, number> = { 'pt-BR': 0, en: 1, es: 2, de: 3 };
+const LITS = [...PROGRAM.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)]
+  .map((m) => m[1].replace(/\\'/g, "'"))
+  .filter((x) => x.split('|').length === 4);
+const lit = (en: string) => {
+  const m = LITS.find((x) => x.split('|')[1] === en);
+  if (!m) throw new Error('no four-locale literal for: ' + en);
+  return m.split('|');
+};
+const LANGS = ['en', 'pt-BR', 'es', 'de'] as const;
+const noObject = async (p: Page) =>
+  expect(await p.evaluate(() => document.body.innerText)).not.toContain('[object');
+
+// B1 · every cause of a setup or review error shows its own message (it was "[object Object]")
+test('audit B1 · every setup and review error renders its own words in all four languages: preview, Start, Review; never "[object"', async ({
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(300_000);
+  for (const lang of LANGS) {
+    // a fresh browser profile per language (the runs of the last one are kept in its storage)
+    const ctx = await browser.newContext({ baseURL });
+    const p = await tab(ctx, 209, { lang });
+    await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+    await p.reload();
+    await ready(p);
+    const gid = await create(p, 'Trip', '2000', '300', '2028', '12');
+    const i = IX[lang];
+    // amounts are read in the page language: a decimal comma outside English
+    const dec = (v: string) => (lang === 'en' ? v : v.replace('.', ','));
+    const say = (en: string, n?: string) => lit(en)[i].replace('{n}', n ?? '{n}');
+    const zero = () => p.evaluate(() => badAmount21(0)) as Promise<string>;
+    const cap = () => p.evaluate(() => cap5()) as Promise<string>;
+    type Case = [string, string, Record<string, string>, () => Promise<string>, string?];
+    const cases: Case[] = [
+      ['ch02', 'total', { t: '0' }, zero],
+      ['ch02', 'cap', { t: '99999999' }, cap],
+      ['ch02', 'max', { t: '500', m: '0' }, zero],
+      [
+        'ch02',
+        'range',
+        { t: '500', m: '30', n: '1' },
+        async () => say('Choose between 2 and 100 steps.'),
+      ],
+      [
+        'ch02',
+        'few',
+        { t: '500', m: '30', n: '5' },
+        async () =>
+          say(
+            'With {n} steps some amounts would be above your maximum. Try more steps or a higher maximum.',
+            '5'
+          ),
+      ],
+      [
+        'ch02',
+        'many',
+        { t: '500', m: '1', n: '' },
+        async () =>
+          say(
+            'Even with 100 steps some amounts would be above your maximum. Try a higher maximum or a smaller total.'
+          ),
+      ],
+      [
+        'ch02',
+        'novary',
+        { t: '500', m: dec('0.01'), n: '' },
+        async () =>
+          say(
+            'With these amounts every step would be the same. Try a higher maximum, fewer steps, or "Save a little at a time".'
+          ),
+      ],
+      [
+        'ch03',
+        'past',
+        { t: '100', r: 'm', e: '2027-01-05' },
+        async () => say('Choose today or a later date.'),
+      ],
+      [
+        'ch03',
+        'none',
+        { t: '100', r: 'm', e: '2027-01-10' },
+        async () => say('Choose a later date, or count today as its own period.'),
+      ],
+      [
+        'ch03',
+        'small',
+        { t: dec('0.1'), r: 'w', e: '2027-12-31' },
+        async () =>
+          say(
+            'The amount is too small for this many periods. Try a larger amount, monthly or an earlier date.'
+          ),
+      ],
+      [
+        'ch03',
+        'manyp',
+        { t: '100', r: 'w', e: '2029-12-31' },
+        async () => say('That makes more than 100 periods. Try monthly or an earlier date.'),
+      ],
+      ['ch03', 'total', { t: '0', r: 'm', e: '2027-03-31' }, zero],
+      ['ch03', 'cap', { t: '99999999', r: 'm', e: '2027-03-31' }, cap],
+      ['ch03', 'room', { t: '1800' }, () => p.evaluate(() => upTo5(170000)), gid],
+      [
+        'ch03',
+        'goalmonth',
+        { t: '100', e: '2029-06-30' },
+        async () =>
+          say("This goal's date is {month}. Choose that month or an earlier one.").replace(
+            '{month}',
+            await p.evaluate(() => month6('2028-12-31'))
+          ),
+        gid,
+      ],
+    ];
+    for (const [ty, why, fields, want, link] of cases) {
+      await p.evaluate(() => go('challenges'));
+      await p.locator(`#c6-start-${ty}`).click();
+      await p.evaluate(([ty, link]) => ch5('link6', ty, link || ''), [ty, link ?? ''] as const);
+      for (const [k, v] of Object.entries(fields))
+        await p.evaluate(([ty, k, v]) => ch5('draft6', ty, k, v), [ty, k, v] as const);
+      const text = await want();
+      expect(typeof text, `${lang} ${ty} ${why}`).toBe('string');
+      await expect(p.locator('#c6v'), `${lang} ${ty} ${why} · preview`).toHaveText(text);
+      await p.locator('#c6-go').click();
+      await expect(p.locator('#fieldMessage'), `${lang} ${ty} ${why} · Start`).toHaveText(text);
+      await noObject(p);
+      await p.evaluate((ty) => ch5('cancel6', ty), ty);
+    }
+    // Review my plan on a running CH-03 (standalone), one entry practised
+    await p.evaluate(() => go('challenges'));
+    await p.locator('#c6-start-ch03').click();
+    await p.evaluate(() => ch5('link6', 'ch03', ''));
+    for (const [k, v] of Object.entries({ t: '100', r: 'm', e: '2027-03-31' }))
+      await p.evaluate(([k, v]) => ch5('draft6', 'ch03', k, v), [k, v] as const);
+    await p.locator('#c6-go').click();
+    await settle(p);
+    await p.locator('#c6a').fill('10');
+    await p.locator('#c6-rec').click();
+    await settle(p);
+    const review: [string, Record<string, string>, () => Promise<string>][] = [
+      [
+        'past',
+        { e: '2027-01-05', r: 'm', v: '50' },
+        async () => say('Choose today or a later date.'),
+      ],
+      [
+        'none',
+        { e: '2027-01-10', r: 'm', v: '50' },
+        async () => say('Choose a later date, or count today as its own period.'),
+      ],
+      [
+        'small',
+        { e: '2027-12-31', r: 'w', v: dec('0.1') },
+        async () =>
+          say(
+            'The amount is too small for this many periods. Try a larger amount, monthly or an earlier date.'
+          ),
+      ],
+      [
+        'manyp',
+        { e: '2029-12-31', r: 'w', v: '50' },
+        async () => say('That makes more than 100 periods. Try monthly or an earlier date.'),
+      ],
+      [
+        'zero',
+        { e: '2027-03-31', r: 'm', v: '0' },
+        async () => say("Enter more than 0, or end with what you've practised."),
+      ],
+    ];
+    for (const [why, f, want] of review) {
+      if (!(await p.locator('#c6rf').evaluate((d: any) => d.open)))
+        await p.locator('#c6rf summary').click();
+      await p.locator('#c6re').fill(f.e);
+      await p.locator(`#c6rr-${f.r}`).check();
+      await p.locator('#c6rv').fill(f.v);
+      await p.locator('#c6rf button[data-click^="ch5(\'review\'"]').click();
+      await expect(p.locator('#fieldMessage'), `${lang} review ${why}`).toHaveText(await want());
+      await noObject(p);
+    }
+    expect(p.errs).toEqual([]);
+    await ctx.close();
+  }
+});
+
+// B2 · typing a date with the keyboard keeps the field, its value and the focus (en stored 0002-01-31; de/es lost focus)
+for (const locale of ['en-US', 'de-DE', 'es-ES', 'pt-BR'] as const)
+  test.describe(`audit B2 · ${locale}`, () => {
+    test.use({ locale });
+    test(`audit B2 · ${locale} · the "By when?" date typed digit by digit stays one field with its focus; a picked date too`, async ({
+      context,
+    }) => {
+      const p = await tab(context, 209, {
+        lang: locale === 'en-US' ? 'en' : locale === 'pt-BR' ? 'pt-BR' : locale.slice(0, 2),
+      });
+      await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+      await p.reload();
+      await ready(p);
+      await toChallenges(p);
+      await p.locator('#c6-start-ch03').click();
+      await p.evaluate(() => (($('c6e') as any).__mark = 1));
+      await p.locator('#c6e').click({ position: { x: 12, y: 20 } });
+      // the field's own segment order (the browser's, not always the page language's): ArrowUp on the first segment
+      const before = await p.locator('#c6e').inputValue();
+      await p.keyboard.press('ArrowUp');
+      const after = await p.locator('#c6e').inputValue();
+      const keys = after.slice(5, 7) !== before.slice(5, 7) ? '03312027' : '31032027';
+      for (const k of keys) {
+        await p.keyboard.press(k);
+        // never redrawn: the same element, still focused
+        expect(
+          await p.evaluate(() => [($('c6e') as any).__mark, document.activeElement?.id])
+        ).toEqual([1, 'c6e']);
+      }
+      await expect(p.locator('#c6e')).toHaveValue('2027-03-31');
+      expect(await p.evaluate(() => dr6.ch03.e)).toBe('2027-03-31');
+      await expect(p.locator('#c6v')).not.toHaveText('');
+      // a date picked (the picker sets the value and fires input and change at once): same field, "Count today" follows
+      await p.locator('#c6e').evaluate((e: any) => {
+        e.value = '2027-01-10';
+        e.dispatchEvent(new Event('input', { bubbles: true }));
+        e.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      expect(await p.evaluate(() => ($('c6e') as any).__mark)).toBe(1);
+      await expect(p.locator('#c6s')).toHaveCount(1);
+      await p.locator('#c6e').evaluate((e: any) => {
+        e.value = '2027-03-31';
+        e.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await expect(p.locator('#c6s')).toHaveCount(0);
+      await p.locator('#c6-go').click();
+      await settle(p);
+      expect((await runOf(p, 'ch03')).plans[0].to).toBe('2027-03-31');
+      expect(p.errs).toEqual([]);
+    });
+  });
+
+// B3 · the open review fold belongs to the run screen: leaving it closes it; Continue stays reachable
+test('audit B3 · date passed: leaving the run screen resets Review my plan; "Continue without a new date" is always there', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+  await p.reload();
+  await ready(p);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.locator('#c6t').fill('100');
+  await p.locator('#c6e').fill('2027-02-28');
+  await p.locator('#c6e').dispatchEvent('change');
+  await p.locator('#c6-go').click();
+  await settle(p);
+  const r = await runOf(p, 'ch03');
+  await p.clock.setFixedTime(new Date(2027, 2, 5, 12));
+  await p.evaluate(() => render());
+  const primary = p.locator('#app button.primary', { hasText: /^Review my plan$/ });
+  const cont = p.locator('#app button', { hasText: /^Continue without a new date$/ });
+  await expect(primary).toHaveCount(1);
+  await primary.click();
+  await expect(p.locator('#c6rf')).toHaveAttribute('open', '');
+  await expect(cont).toHaveCount(1);
+  // the fold folded by hand: Continue is still there
+  await p.locator('#c6rf summary').click();
+  await expect(cont).toHaveCount(1);
+  // leave and come back: the choice starts again
+  await toChallenges(p);
+  await p.locator(`#c5c-${r.id}`).click();
+  await expect(primary).toHaveCount(1);
+  await expect(p.locator('#c6rf')).toHaveCount(0);
+  await expect(cont).toHaveCount(1);
+  expect(await p.evaluate(() => rv6)).toBe('');
+  expect(p.errs).toEqual([]);
+});
+
+// A2 · Review my plan offers "Count today" the way setup does, and saves it
+test('audit A2 · Review my plan on a period\'s last day: "Count today" follows the rhythm, and a ticked box plans today', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+  await p.reload();
+  await ready(p);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.locator('#c6t').fill('300');
+  await p.locator('#c6e').fill('2027-03-31');
+  await p.locator('#c6e').dispatchEvent('change');
+  await p.locator('#c6-go').click();
+  await settle(p);
+  // Friday 29 January 2027: neither a month's nor a week's last day
+  await p.clock.setFixedTime(new Date(2027, 0, 29, 12));
+  await p.evaluate(() => render());
+  await p.locator('#c6rf summary').click();
+  await expect(p.locator('#c6rs')).toHaveCount(0);
+  await p.locator('#c6rr-w').check();
+  await expect(p.locator('#c6rs')).toHaveCount(0);
+  // Sunday 31 January 2027: the month's and the week's last day
+  await p.clock.setFixedTime(new Date(2027, 0, 31, 12));
+  await p.evaluate(() => render());
+  if (!(await p.locator('#c6rf').evaluate((d: any) => d.open)))
+    await p.locator('#c6rf summary').click();
+  await expect(p.locator('#c6rs')).toHaveCount(1);
+  await p.locator('#c6rr-w').check();
+  await expect(p.locator('#c6rs')).toHaveCount(1);
+  await expect(p.locator('#c6ro')).toContainText('Today is the last day of this week.');
+  await p.locator('#c6rr-m').check();
+  await expect(p.locator('#c6ro')).toContainText('Today is the last day of this month.');
+  await p.locator('#c6rs').check();
+  await p.locator('#c6rv').fill('200');
+  await p.locator('#c6rf button[data-click^="ch5(\'review\'"]').click();
+  await settle(p);
+  const r = await runOf(p, 'ch03');
+  expect(r.plans.at(-1)).toMatchObject({ from: '2027-01-31', same: 1, r: 'm' });
+  expect(p.errs).toEqual([]);
+});
+
+// B4 · the live region holds one short line, changed only when its words change
+test('audit B4 · the live region is one line, kept in place, rewritten only when its words change', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch02').click();
+  await p.evaluate(() => {
+    (window as any).__n = 0;
+    (window as any).__el = $('c6v');
+    new MutationObserver((m) => ((window as any).__n += m.length)).observe($('c6v'), {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  });
+  expect(await p.locator('#c6v').evaluate((e) => [e.tagName, e.children.length])).toEqual(['P', 0]);
+  // a purpose typed: the plan's words do not change, so the region is not touched
+  await p.locator('#app summary', { hasText: 'See optional adjustments' }).click();
+  await p.locator('#c6p').pressSequentially('Bike');
+  expect(await p.evaluate(() => (window as any).__n)).toBe(0);
+  // a total typed digit by digit: rewritten, the same element, one line, no list
+  await p.locator('#c6t').fill('');
+  await p.locator('#c6t').pressSequentially('600');
+  expect(await p.evaluate(() => (window as any).__n)).toBeGreaterThan(0);
+  expect(await p.evaluate(() => (window as any).__el === $('c6v'))).toBe(true);
+  expect(await p.locator('#c6v').evaluate((e) => e.children.length)).toBe(0);
+  await expect(p.locator('#c6w')).toContainText('Total');
+  expect(p.errs).toEqual([]);
+});
+
+// accessible names · every control drawn with a soft hyphen is named with the plain words (CDP accessibility tree)
+test('audit · accessible names: no name in the accessibility tree carries a soft hyphen (linked CH-03, German)', async ({
+  context,
+}) => {
+  const p = await tab(context, 209, { lang: 'de' });
+  const gid = await create(p, 'Reise');
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.evaluate((g) => ch5('link6', 'ch03', g), gid);
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await expect(p.locator('#c6-rec')).toHaveText(/Übungs\u00adcredits/);
+  await expect(p.locator('#c6-rec')).toHaveAttribute(
+    'aria-label',
+    'Einzahlung in Übungscredits bestätigen'
+  );
+  const cdp = await context.newCDPSession(p);
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  // the names of the page's objects (a control's text runs, StaticText, still show the soft hyphen on screen)
+  const named = (list: any[]) =>
+    list
+      .filter((n) => !['StaticText', 'InlineTextBox'].includes(n.role?.value))
+      .map((n) => String(n.name?.value ?? ''))
+      .filter(Boolean);
+  const names = named(nodes);
+  expect(names).toContain('Einzahlung in Übungscredits bestätigen');
+  expect(names.filter((n: string) => n.includes('\u00ad'))).toEqual([]);
+  await p.locator('#c6a').fill('10');
+  await p.locator('#c6-rec').click();
+  await expect(p.locator('#dialog151')).toBeVisible();
+  const t2 = await cdp.send('Accessibility.getFullAXTree');
+  expect(named(t2.nodes)).toContain('Einzahlung in Übungscredits bestätigen');
+  expect(named(t2.nodes).filter((n: string) => n.includes('\u00ad'))).toEqual([]);
+  expect(p.errs).toEqual([]);
+});
+
+// B lows · presets follow the fields; list numbers inside the margin; paused keeps Resume; focus after the last removal;
+// copy; no empty boxes
+test('audit B-lows · preset chips follow the fields (pressed only while they match)', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  const chip = p.locator('.c6ps button').first();
+  await chip.click();
+  await expect(chip).toHaveClass(/selected/);
+  await p.locator('#c6t').fill('601');
+  await expect(chip).not.toHaveClass(/selected/);
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await p.locator('#c6t').fill('600');
+  await expect(chip).toHaveClass(/selected/);
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await p.evaluate(() => go('challenges'));
+  await p.locator('#c6-start-ch02').click();
+  const c2 = p.locator('.c6ps button').first();
+  await expect(c2).toHaveClass(/selected/);
+  await p.locator('#c6m').fill('31');
+  await expect(c2).not.toHaveClass(/selected/);
+  await expect(c2).toHaveAttribute('aria-pressed', 'false');
+  expect(p.errs).toEqual([]);
+});
+
+test('audit B-lows · at 320 px and 32 px text the numbered lists keep their numbers inside the screen', async ({
+  context,
+}) => {
+  const p = await tab(context, 209, { lang: 'de' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.addStyleTag({ content: 'html{font-size:32px}' });
+  await toChallenges(p);
+  await p.locator('#c6-start-ch02').click();
+  await p.evaluate(() => {
+    ch5('draft6', 'ch02', 't', '5050');
+    ch5('draft6', 'ch02', 'm', '100');
+    ch5('draft6', 'ch02', 'n', '100');
+  });
+  await p.locator('#c6x summary').click();
+  const out = await p.evaluate(() => {
+    const ol = document.querySelector('#c6x ol') as HTMLElement;
+    const li = [...ol.querySelectorAll('li')];
+    return {
+      pos: getComputedStyle(ol).listStylePosition,
+      n: li.length,
+      minLeft: Math.min(...li.map((x) => x.getBoundingClientRect().left)),
+      scroll: document.documentElement.scrollWidth <= innerWidth,
+    };
+  });
+  expect(out).toMatchObject({ pos: 'inside', n: 100, scroll: true });
+  expect(out.minLeft).toBeGreaterThanOrEqual(0);
+});
+
+test('audit B-lows · paused with the date passed keeps Resume as the primary action', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+  await p.reload();
+  await ready(p);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.locator('#c6t').fill('100');
+  await p.locator('#c6e').fill('2027-02-28');
+  await p.locator('#c6e').dispatchEvent('change');
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await p.locator('#app button', { hasText: /^Pause$/ }).click();
+  await settle(p);
+  await p.clock.setFixedTime(new Date(2027, 2, 5, 12));
+  await p.evaluate(() => render());
+  await expect(p.locator('#app')).toContainText(
+    "The date has passed, but you haven't lost what you've practised."
+  );
+  await expect(p.locator('#app button.primary', { hasText: /^Resume$/ })).toHaveCount(1);
+  expect(p.errs).toEqual([]);
+});
+
+test('audit B-lows · removing the last entry puts the focus on the amount field; the copy fixes', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+  await p.reload();
+  await ready(p);
+  await toChallenges(p);
+  // CH-02 standalone: one hint, said once
+  await p.locator('#c6-start-ch02').click();
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await expect(p.locator('#app')).toContainText('Mark any step, in any order. No credits move.');
+  await expect(p.locator('#app')).not.toContainText('Mark a practice step. No credits move.');
+  // CH-03: the last entry removed → focus on the amount field (never <main> or the page)
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.locator('#c6t').fill('100');
+  await p.locator('#c6e').fill('2027-03-31');
+  await p.locator('#c6e').dispatchEvent('change');
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await expect(
+    p.locator('.c6h', { hasText: 'This period: Jan 10, 2027 – Jan 31, 2027' })
+  ).toHaveCount(1);
+  await p.locator('#c6a').fill('40');
+  await p.locator('#c6-rec').click();
+  await settle(p);
+  let r = await runOf(p, 'ch03');
+  await p.locator(`#c6d-${r.got[0].e}`).click();
+  await accept(p);
+  expect(await p.evaluate(() => document.activeElement?.id)).toBe('c6a');
+  // completed: no "still to practise", and the correction note names its button
+  await p.locator('#c6a').fill('100');
+  await p.locator('#c6-rec').click();
+  await settle(p);
+  r = await runOf(p, 'ch03');
+  expect(r.st).toBe('completed');
+  await expect(p.locator('#app')).not.toContainText('still to practise');
+  await expect(p.locator('#app')).toContainText('Remove this entry: ');
+  await expect(p.locator('#app')).not.toContainText('Correct practice step');
+  expect(p.errs).toEqual([]);
+});
+
+test('audit B-lows · CH-04: the counts are a line, never an empty pair; the ended card hides its date without a dangling "·" (C2)', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch04').click();
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await expect(p.locator('.c6h', { hasText: /Explored: 0/ })).toHaveCount(1);
+  expect(await p.locator('#app .pair b:empty, #app .pair strong:empty').count()).toBe(0);
+  for (const i of [0, 1, 2, 3]) {
+    await p.locator(`#c6x-${i}`).click();
+    await settle(p);
+  }
+  await toChallenges(p);
+  const r = await runOf(p, 'ch04');
+  await p.evaluate(() => {
+    masked18 = true;
+    render();
+  });
+  const line = (await p.locator(`#c5c-${r.id}`).innerText()).replace(/\s+/g, ' ').trim();
+  expect(line).toContain('Explored: 4');
+  expect(line).not.toMatch(/·\s*›?$/);
+  expect(p.errs).toEqual([]);
+});
+
+test('audit native · German names the challenge date "Datum der Challenge", apart from the goal\'s "Zieldatum"', async ({
+  context,
+}) => {
+  const p = await tab(context, 209, { lang: 'de' });
+  await p.clock.install({ time: new Date(2027, 0, 10, 12) });
+  await p.reload();
+  await ready(p);
+  await toChallenges(p);
+  await p.locator('#c6-start-ch03').click();
+  await p.locator('#c6t').fill('100');
+  await p.locator('#c6e').fill('2027-03-31');
+  await p.locator('#c6e').dispatchEvent('change');
+  await p.locator('#c6-go').click();
+  await settle(p);
+  await expect(p.locator('#app')).toContainText('Datum der Challenge: ');
+  await expect(p.locator('#app')).not.toContainText('Zieldatum: ');
+  expect(p.errs).toEqual([]);
+});
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
   pop151: any,
@@ -685,5 +1237,10 @@ declare const gate194: any,
   busy: any,
   vol5: any,
   dr6: any,
-  cont6: any;
+  cont6: any,
+  badAmount21: any,
+  cap5: any,
+  upTo5: any,
+  month6: any,
+  rv6: any;
 declare let R: any, masked18: any, once5: any;
