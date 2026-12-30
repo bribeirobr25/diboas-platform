@@ -50,7 +50,7 @@ function core(o: { L?: string; masked?: boolean; dur?: string; vals?: unknown[] 
     `var L=${JSON.stringify(o.L ?? 'en')},masked18=${!!o.masked},volatile=${o.dur === 'session'},ro7=${o.dur === 'readonly'},generation='g1';`,
     `const codes=${JSON.stringify(CODES)},local=()=>'BRL',limited194=()=>${o.dur === 'limited'},hash193=s=>String(s.length);`,
     `var rec7={vals:{${o.vals ? 'op1:' + JSON.stringify(o.vals) : ''}},bad10:${o.dur === 'damaged'},st10:${JSON.stringify(o.dur && !['session', 'readonly', 'limited', 'damaged'].includes(o.dur) ? o.dur : 'durable')}};`,
-    "var warned=[],cleared=0,R={s:'goals'};const $=()=>null,document={querySelectorAll:()=>({forEach:()=>{cleared++}})},say192=()=>{},warn161=m=>warned.push(m),t=s=>s.split('|')[1]??s,profileLabel=()=>'Profile';",
+    "var warned=[],cleared=0,R={s:'goals'},msg193={still:'|still',readonly:'|readonly',limited:'|limited',busy:'|busy',nosave:'|nosave'};const $=()=>null,document={querySelectorAll:()=>({forEach:()=>{cleared++}})},say192=()=>{},warn161=m=>warned.push(m),t=s=>s.split('|')[1]??s,profileLabel=()=>'Profile';",
     'var saved=[];const records7={save:async b=>{const out=b([],JSON.parse(JSON.stringify(rec7.vals)));if(!out)return "already";saved.push(out);rec7.vals={...rec7.vals,...out.changes};return "saved"}};',
     fnText('parse18'),
     'const ' +

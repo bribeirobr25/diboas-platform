@@ -15,7 +15,8 @@ import { expect, test } from './harness';
 const DIR = join(__dirname, '../public/practice-v20');
 const APP = readdirSync(DIR).find((f) => /^app\.[0-9a-f]{16}\.js$/.test(f)) ?? '';
 const PROGRAM = readFileSync(join(DIR, APP), 'utf8');
-const PAGE = readFileSync(join(DIR, 'index.html'), 'utf8');
+// a sabotage of the page (CSS) keeps the pristine page for rebuilding the old builds
+const PAGE = readFileSync(process.env.P40_PRISTINE_PAGE ?? join(DIR, 'index.html'), 'utf8');
 type Fx = { page: [string, string][]; program: [string, string][] } & Record<string, any>;
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(__dirname, '../src/__tests__', name), 'utf8')) as Fx;
@@ -337,7 +338,12 @@ test('A4 · limited mode with saved possibilities: the home says limited saving,
     return $('app').innerText;
   });
   expect(txt).not.toContain('Nothing saved here yet');
-  expect(txt).toContain('Limited saving in this browser.');
+  // the page's own limited note says it, once (never repeated inside the workspace)
+  const app = await l.evaluate(() => {
+    go('opps');
+    return $('app').innerText as string;
+  });
+  expect(app.split('Limited saving in this browser.').length - 1).toBe(1);
 });
 
 test('A5 · while one result is unknown no other attempt runs or is offered, so the first can never be unlocked by a second', async ({
@@ -1092,7 +1098,7 @@ test('lows · invalid amount named and focused; the count limit named; other cos
   await expect(p.locator('#o10-r .primary')).toHaveText('Restore as paused');
   await p.evaluate(() => op10('list'));
   await expect(p.locator('#o10-bk')).toBeVisible();
-  await expect(p.locator('#o10-talk .nw10')).toHaveText('from? ↗');
+  expect(await p.locator('#o10-talk').textContent()).toMatch(/come from\?\u00a0↗$/);
   const q = await tab(context);
   await openPanelOnForm(q);
   expect(await q.evaluate(() => document.activeElement?.tagName)).toMatch(/^H[2-4]$/);

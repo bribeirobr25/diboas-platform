@@ -486,7 +486,7 @@ local:'As possibilidades salvas ficam neste navegador, se ele permitir. Não há
 newer:'Salvo por uma versão mais nova do Practice|Saved by a newer version of Practice|Guardado por una versión más reciente de Practice|Von einer neueren Practice-Version gespeichert',
 ptr:'Para pausar, arquivar ou excluir, vá em {profile} → {home}.|To pause, archive or delete, go to {profile} → {home}.|Para pausar, archivar o eliminar, ve a {profile} → {home}.|Zum Pausieren, Archivieren oder Löschen: {profile} → {home}.',
 back:'Voltar à meta;Voltar ao plano;Voltar ao desafio|Back to goal;Back to plan;Back to challenge|Volver a la meta;Volver al plan;Volver al reto|Zurück zum Ziel;Zurück zum Plan;Zurück zur Challenge',
-talk:'Conversa: De onde pode vir esse dinheiro? ↗|Talk: Where could this money come from? ↗|Charla: ¿De dónde podría salir ese dinero? ↗|Gespräch: Woher könnte das Geld kommen? ↗',
+talk:'Conversa: De onde pode vir esse dinheiro?\u00a0↗|Talk: Where could this money come from?\u00a0↗|Charla: ¿De dónde podría salir ese dinero?\u00a0↗|Gespräch: Woher könnte das Geld kommen?\u00a0↗',
 tab:'(abre em uma nova aba)|(opens in a new tab)|(se abre en una pestaña nueva)|(öffnet sich in einem neuen Tab)',
 sync:'Suas possibilidades salvas mudaram em outro lugar. Nada foi salvo. Confira a lista e tente de novo.|Your saved possibilities changed somewhere else. Nothing was saved. Check the list and try again.|Tus posibilidades guardadas cambiaron en otro lugar. No se guardó nada. Revisa la lista e inténtalo de nuevo.|Deine gespeicherten Möglichkeiten wurden an anderer Stelle geändert. Es wurde nichts gespeichert. Prüfe die Liste und versuch es noch einmal.',
 notsv:'Não foi salva. Você pode tentar de novo.|It wasn\'t saved. You can try again.|No se guardó. Puedes intentarlo de nuevo.|Sie wurde nicht gespeichert. Du kannst es noch einmal versuchen.',
@@ -521,7 +521,8 @@ const nm10=x=>esc(x.nm||t10('fb')),host10=()=>R.s==='opps'?'R':'P',canSave10=()=
 // the heading level below the screen's own: h2, or h3 inside a CH-04 prompt
 const hl10=()=>R.s==='chrun'&&runOf5(R.run)?.t==='ch04'?3:2,hh10=(txt,d=0)=>'<h'+(hl10()+d)+' tabindex="-1">'+txt+'</h'+(hl10()+d)+'>';
 const wb10=()=>b('← '+t10('home'),"op10('list')",'text').replace('<button','<button id="o10-up"');
-function state10(){const s=dur10();return s==='limited'?note(t(msg193.limited)):s==='readonly'?note(t(msg193.readonly)):s==='unknown'?note(t10('unk'))+b(t10('reload'),'location.reload()','wide'):s==='lost'?note(t10('lost'))+b(t10('fresh'),"op10('fresh')",'wide'):s==='damaged'?note(t10('bad'))+b(t10('reload'),'location.reload()','wide'):''}
+// limited and read-only: the page's own note already says it (never repeated, never a fake empty list below it)
+function state10(){const s=dur10();return s==='limited'||s==='readonly'?'':s==='unknown'?note(t10('unk'))+b(t10('reload'),'location.reload()','wide'):s==='lost'?note(t10('lost'))+b(t10('fresh'),"op10('fresh')",'wide'):s==='damaged'?note(t10('bad'))+b(t10('reload'),'location.reload()','wide'):''}
 function list10(h){const all=ops10(),k=all.filter(op10rec),a=k.filter(x=>x.st==='a').sort((x,y)=>y.at1-x.at1),p=k.filter(x=>x.st==='p'),z=k.filter(x=>x.st==='r'),n=all.filter(x=>!op10rec(x));
  const row=x=>item(nm10(x),line10(x),"op10('view','"+x.id+"')").replace('<button','<button id="o10-row-'+x.id+'"');
  let s=(h==='R'?'<p>'+t10('intro')+'</p>'+small(t10('made')):'')+state10();
@@ -532,7 +533,7 @@ function list10(h){const all=ops10(),k=all.filter(op10rec),a=k.filter(x=>x.st===
   if(n.length)s+=n.map(()=>'<p class="o10n">'+t10('newer')+'</p>').join('')}
  return s+(h==='R'?wide(t10('newA'),"op10('new')"):b(t10('newA'),"op10('new')",'wide')).replace('<button','<button id="o10-new"')+(h==='R'?small(t10('local'))+talk10():'')}
 // the live Adelaide talk on the same question, in the page's language (a new tab; no state, no amount, no query)
-function talk10(){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t10('talk');return '<p><a id="o10-talk" href="https://diboas.com/'+l+'/learn/where-saving-can-come-from" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.replace(' ↗','')+' '+t10('tab'))+'">'+esc(x.slice(0,x.lastIndexOf(' ',x.length-3)+1))+'<span class="nw10">'+esc(x.slice(x.lastIndexOf(' ',x.length-3)+1))+'</span></a></p>'}
+function talk10(){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t10('talk');return '<p><a id="o10-talk" href="https://diboas.com/'+l+'/learn/where-saving-can-come-from" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.replace('\u00a0↗','')+' '+t10('tab'))+'">'+esc(x)+'</a></p>'}
 function detail10(h){const x=ops10().find(z=>z.id===v10.id);if(!x||!op10rec(x))return wb10()+note(t10('gone'));
  const md=md10(x),sd=s=>md==='occ'?num(s.n)+' × '+fmt10(s.u,x.cur)+(s.x!=null?' + '+t10('extS')+' '+fmt10(s.x,x.cur):''):fmt10(s.t,x.cur);
  let s=wb10()+hh10(nm10(x))+small({a:t10('stA'),p:t10('stP'),r:t10('stR')}[x.st])+'<p class="o10y">'+line10(x)+'</p>'+pair(t10('nowS'),sd(x.now))+pair(t10('altS'),sd(x.alt))+(md==='occ'&&x.now.x==null&&x.alt.x==null?small(t10('noex')):'')+small(t10('disc'));
