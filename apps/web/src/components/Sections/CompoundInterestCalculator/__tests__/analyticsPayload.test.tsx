@@ -1,7 +1,7 @@
 /**
  * The three calculators on this component (Compound Interest, Retirement, Goal Savings) send only which tool, the
  * language and the time with their analytics: never what the person typed (L33 A2, docs #560 and #568). The other
- * seven tools already send exactly this through `useCalculatorAnalytics`.
+ * eight tools (Money Jobs included) already send exactly this through `useCalculatorAnalytics`.
  *
  * @vitest-environment happy-dom
  */

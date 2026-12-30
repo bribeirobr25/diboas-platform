@@ -160,7 +160,7 @@ export const PANELS: Readonly<Record<PanelTool, Panel>> = {
 
 export interface CompoundToolSettings {
   engine: 'tool';
-  /** Sent as `tool_key` with the calculator's analytics, like the seven other tools (L33 A2). */
+  /** Sent as `tool_key` with the calculator's analytics, like the eight other tools (L33 A2). */
   toolKey: CompoundToolKey;
   recurringSliderMax: number;
   initialInput: CalculatorInput;
