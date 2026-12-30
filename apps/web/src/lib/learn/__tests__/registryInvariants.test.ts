@@ -25,12 +25,24 @@ describe('lesson registry invariants', () => {
     expect(getActiveLessons().length).toBeGreaterThan(0);
   });
 
-  it('should keep the two extra talks off the spine, unnumbered, paired A then B, in their own group (docs #465)', () => {
+  it('should keep the extra talks off the spine, unnumbered, in pairs A-B and C-D, in their own group (docs #465, #482)', () => {
     const extras = lessons.filter((l) => l.kind === 'extra');
-    expect(extras.map((l) => l.id)).toEqual(['where-saving-can-come-from', 'saving-at-your-pace']);
+    expect(extras.map((l) => l.id)).toEqual([
+      'where-saving-can-come-from',
+      'saving-at-your-pace',
+      'received-money',
+      'money-paths',
+    ]);
     for (const l of extras) expect([l.prev, l.next], l.id).toEqual([undefined, undefined]);
+    // Every pair is symmetric, and no pair reaches across to another (plan L30).
+    for (const l of extras) {
+      if (l.pair?.next) expect(LESSONS[l.pair.next].pair?.prev, l.id).toBe(l.id);
+      if (l.pair?.prev) expect(LESSONS[l.pair.prev].pair?.next, l.id).toBe(l.id);
+    }
     expect(LESSONS['where-saving-can-come-from'].pair).toEqual({ next: 'saving-at-your-pace' });
     expect(LESSONS['saving-at-your-pace'].pair).toEqual({ prev: 'where-saving-can-come-from' });
+    expect(LESSONS['received-money'].pair).toEqual({ next: 'money-paths' });
+    expect(LESSONS['money-paths'].pair).toEqual({ prev: 'received-money' });
     // Only an extra talk is in the practice group, and only a core talk has a place on the spine.
     for (const l of lessons) expect(l.kind === 'extra', l.id).toBe(l.group === 'practice');
     for (const l of lessons.filter((x) => x.kind === 'core')) expect(l.pair, l.id).toBeUndefined();

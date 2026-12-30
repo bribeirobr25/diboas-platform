@@ -142,6 +142,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-learn-saving-at-your-pace" */ '../translations/en/learn-saving-at-your-pace.json'
       ).then(resolveDefault),
+    'learn-received-money': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-received-money" */ '../translations/en/learn-received-money.json'
+      ).then(resolveDefault),
+    'learn-money-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-en-learn-money-paths" */ '../translations/en/learn-money-paths.json'
+      ).then(resolveDefault),
     'learn-library': () =>
       import(
         /* webpackChunkName: "i18n-en-learn-library" */ '../translations/en/learn-library.json'
@@ -304,6 +312,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-saving-at-your-pace': () =>
       import(
         /* webpackChunkName: "i18n-de-learn-saving-at-your-pace" */ '../translations/de/learn-saving-at-your-pace.json'
+      ).then(resolveDefault),
+    'learn-received-money': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-received-money" */ '../translations/de/learn-received-money.json'
+      ).then(resolveDefault),
+    'learn-money-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-de-learn-money-paths" */ '../translations/de/learn-money-paths.json'
       ).then(resolveDefault),
     'learn-library': () =>
       import(
@@ -468,6 +484,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-learn-saving-at-your-pace" */ '../translations/es/learn-saving-at-your-pace.json'
       ).then(resolveDefault),
+    'learn-received-money': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-received-money" */ '../translations/es/learn-received-money.json'
+      ).then(resolveDefault),
+    'learn-money-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-es-learn-money-paths" */ '../translations/es/learn-money-paths.json'
+      ).then(resolveDefault),
     'learn-library': () =>
       import(
         /* webpackChunkName: "i18n-es-learn-library" */ '../translations/es/learn-library.json'
@@ -630,6 +654,14 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'learn-saving-at-your-pace': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-learn-saving-at-your-pace" */ '../translations/pt-BR/learn-saving-at-your-pace.json'
+      ).then(resolveDefault),
+    'learn-received-money': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-received-money" */ '../translations/pt-BR/learn-received-money.json'
+      ).then(resolveDefault),
+    'learn-money-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-learn-money-paths" */ '../translations/pt-BR/learn-money-paths.json'
       ).then(resolveDefault),
     'learn-library': () =>
       import(

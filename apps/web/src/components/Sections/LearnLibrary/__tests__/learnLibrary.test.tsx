@@ -80,7 +80,7 @@ describe('the start page', () => {
     });
     expect(seen).toEqual([
       [
-        '9 conversations',
+        '11 conversations',
         '/learn/compound-interest',
         '/learn/money-objective',
         '/learn/pay-yourself-first',
@@ -140,7 +140,7 @@ describe('the start page', () => {
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
     render(start([...talks, ...stories, ...tools]));
-    for (const text of ['8 conversations', '10 stories', '11 calculators'])
+    for (const text of ['10 conversations', '10 stories', '11 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
 
@@ -396,13 +396,13 @@ describe('the search', () => {
 describe('the two areas', () => {
   const stories = entries.filter((e) => e.kind === 'story');
 
-  it('should show the seven talks under their three subjects and the two extra ones under a fourth, one heading level below the title', () => {
-    render(page(<LearnArea view="conversations" entries={entries.slice(0, 9)} />));
+  it('should show the seven talks under their three subjects and the four extra ones under a fourth, one heading level below the title', () => {
+    render(page(<LearnArea view="conversations" entries={entries.slice(0, 11)} />));
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([
       'Conversations',
     ]);
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(4);
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(9);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(11);
     expect(screen.getAllByRole('list').map((l) => l.getAttribute('start'))).toEqual([
       '1',
       '3',

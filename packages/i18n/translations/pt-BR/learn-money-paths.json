@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Pagar à vista, parcelar ou quitar uma dívida: como comparar?",
+    "description": "Compare o mesmo dinheiro em caminhos diferentes: preço total, parcelas, prazo, dinheiro disponível e rendimentos incertos. Sem uma resposta única para todo mundo."
+  },
+  "lesson": {
+    "h1": "À vista ou aos poucos?",
+    "readTime": "~5 min de leitura"
+  },
+  "beat1": {
+    "title": "O mesmo dinheiro pode seguir mais de um caminho",
+    "body": [
+      "Quando a gente compra algo, pode ficar olhando só o tamanho da prestação. E, quando pensa em pagar tudo de uma vez, pode olhar só o desconto. Mas e o dinheiro que vai sobrar? E de onde saem as próximas parcelas? A escolha pode ser diferente para duas pessoas que veem exatamente a mesma oferta.",
+      "Não precisa começar por um produto financeiro. Que tal começar por duas perguntas bem simples: quanto custa cada caminho e quanto dinheiro seria preciso em cada momento?"
+    ]
+  },
+  "beat2": {
+    "title": "Vamos comparar os dois caminhos?",
+    "intro": [
+      "Imagine R$ 8.000 disponíveis para explorar, depois de separar o que seria necessário. Uma compra custa R$ 6.000 à vista ou, sem entrada e sem outros custos, 12 parcelas mensais de R$ 550. **O total parcelado é R$ 6.600: R$ 600 a mais.** Se os dois pagamentos saírem desses mesmos R$ 8.000, sem rendimentos nem outros gastos, sobram R$ 2.000 pagando à vista ou R$ 1.400 pagando aos poucos ao fim dos 12 meses. A diferença é que, a cada mês, uma parte do dinheiro vai embora.",
+      "E se todas as parcelas saírem da renda do mês? Nesse exemplo, os R$ 8.000 iniciais continuariam disponíveis, se não fossem usados para outra coisa, mas R$ 6.600 teriam saído da renda ao longo dos 12 meses. São duas contas diferentes. E pode existir uma dívida em vez de uma compra. Imagine uma proposta de quitação total de R$ 4.000 hoje ou dez parcelas de R$ 450 que também encerrariam toda a dívida, sem outros custos. São R$ 4.500 no segundo caminho, R$ 500 a mais. Só podemos contar com uma quitação e um total se conhecermos e pudermos cumprir aquelas condições; vale confirmar saldo, prazo, encargos e consequências com quem cobra.",
+      "São números inventados. Não sabemos se as opções caberiam na vida de quem lê. Preço total, prazo e acesso ao dinheiro importam juntos. Uma conta incompleta não é um empate, nem uma prova de que a alternativa é possível."
+    ]
+  },
+  "beat3": {
+    "title": "E se o dinheiro ficasse guardado?",
+    "intro": [
+      "Pode dar vontade de pensar: “Se eu pagar aos poucos e deixar o dinheiro rendendo, será que a conta muda?” Pode mudar, mas o rendimento não é garantido. Num exemplo separado, se R$ 1.000 ficassem aplicados por 12 meses, sem movimentação, e perdessem 10% nesse período, restariam R$ 900. Não seria um rendimento para pagar parcelas. E dinheiro que não pode ser retirado na data de uma conta não ajuda a pagá-la naquela data. Evitar um custo da dívida e receber rendimento são coisas diferentes.",
+      "Que tal comparar primeiro sem rendimento? Depois, se quiser, experimente uma hipótese de ganho ou perda no mesmo prazo, sem contar o mesmo dinheiro duas vezes. A ferramenta de comparação permite experimentar os números de uma compra ou de uma dívida; não faz oferta de crédito, não recomenda investimento nem movimenta dinheiro.",
+      "A diBoaS não empresta dinheiro."
+    ],
+    "introNoTool": [
+      "Pode dar vontade de pensar: “Se eu pagar aos poucos e deixar o dinheiro rendendo, será que a conta muda?” Pode mudar, mas o rendimento não é garantido. Num exemplo separado, se R$ 1.000 ficassem aplicados por 12 meses, sem movimentação, e perdessem 10% nesse período, restariam R$ 900. Não seria um rendimento para pagar parcelas. E dinheiro que não pode ser retirado na data de uma conta não ajuda a pagá-la naquela data. Evitar um custo da dívida e receber rendimento são coisas diferentes.",
+      "Que tal comparar primeiro sem rendimento? Depois, se quiser, experimente uma hipótese de ganho ou perda no mesmo prazo, sem contar o mesmo dinheiro duas vezes. Dá para experimentar os números de uma compra ou de uma dívida no papel ou com uma calculadora.",
+      "A diBoaS não empresta dinheiro."
+    ],
+    "toolTagline": "Uma prestação pequena não conta a história inteira.",
+    "afterTool": "O que você gostaria de conferir primeiro: o total, a origem das parcelas ou quanto ficaria disponível em cada data?",
+    "wrap": [
+      "Você não precisa pegar dinheiro emprestado ou investir para fazer essa conta. Condições reais podem incluir custos, taxas, impostos e riscos não representados aqui. A ideia é entender as alternativas, sem ninguém escolher por você."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "No exemplo da compra, qual é a diferença entre o total de 12 parcelas de R$ 550 e o preço de R$ 6.000 à vista?",
+      "options": ["R$ 550", "R$ 600", "R$ 6.000"],
+      "explanation": "12 × 550 = 6.600; 6.600 − 6.000 = 600. Isso é a diferença de custo no exemplo; não determina qual caminho cabe na sua vida."
+    },
+    "q2": {
+      "question": "Se o dinheiro pudesse render enquanto as parcelas vão sendo pagas, o que isso significa?",
+      "options": [
+        "O rendimento sempre vai pagar todas as parcelas.",
+        "O resultado depende da hipótese, dos custos e do acesso ao dinheiro; pode render menos ou perder valor.",
+        "Dinheiro retido fica disponível sempre que a gente precisar."
+      ],
+      "explanation": "Rendimento é incerto e acesso depende das condições. A possibilidade de rendimento não elimina o compromisso de pagar as parcelas."
+    },
+    "reflection": "Qual informação ainda falta para comparar dois caminhos que você tem em mente? Não precisa informar dados pessoais.",
+    "share": {
+      "line": "Um papo sobre olhar além da prestação e comparar caminhos para o mesmo dinheiro."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Recebi um dinheiro extra: como pensar no que fazer com ele?",
+    "description": "Veja como olhar para um dinheiro recebido ou esperado, separar o necessário para os próximos meses e entender o que pode sobrar para outros planos."
+  },
+  "lesson": {
+    "h1": "Recebi um dinheiro, e agora?",
+    "readTime": "~5 min de leitura"
+  },
+  "beat1": {
+    "title": "A notícia chegou. E o dinheiro?",
+    "body": [
+      "Sabe quando chega uma notícia que muda as contas? Pode ser uma bonificação do trabalho, uma herança ou um dinheiro que você ainda está esperando. Dá vontade de fazer mil planos ao mesmo tempo. Também pode dar vontade de não mexer em nada. Não precisa decidir tudo hoje.",
+      "Uma coisa é o dinheiro já disponível. Outra é o dinheiro que talvez chegue. Se ainda estiver esperando, pode pensar em possibilidades sem assumir uma despesa contando com ele. E, quando chegar, vale conferir quanto ficou mesmo disponível, depois dos custos e obrigações que se aplicarem."
+    ]
+  },
+  "beat2": {
+    "title": "O que esse dinheiro precisa fazer?",
+    "intro": [
+      "Imagine uma pessoa com R$ 12.000 já disponíveis. Há R$ 2.000 de contas essenciais que vencem logo e que a renda não vai cobrir. Além disso, imagine que faltem R$ 1.000 por mês nos quatro meses seguintes. São R$ 4.000, além dos R$ 2.000. **Restam R$ 6.000.**",
+      "Agora ela pensa nos imprevistos. Imagine que tenha escolhido uma reserva de R$ 5.000, da qual já tem R$ 2.000 guardados à parte, fora dos R$ 12.000. Faltariam R$ 3.000. Se decidir separar esses R$ 3.000 do que restou, ficam R$ 3.000 para outras possibilidades. A mesma quantia não pode fazer dois trabalhos ao mesmo tempo. A reserva é para o imprevisto, não para uma conta que você já sabe que vai chegar.",
+      "Tudo aqui é inventado. A pessoa pode precisar de outro valor e outro prazo. Pode não sobrar nada. Pode haver uma dívida urgente, um prazo contratual ou outras despesas que mudem a conta; vale conferir isso antes de assumir compromissos. Se não sobrar, entender para onde o valor precisa ir já é um passo importante."
+    ]
+  },
+  "beat3": {
+    "title": "Uma conta de cada vez?",
+    "intro": [
+      "Que tal escrever três coisas: quanto você tem disponível (ou imagina receber), quanto gostaria de separar para os próximos meses e o que poderia completar sua reserva? Se não souber um valor, pode deixar em aberto e voltar depois, em vez de tratar a dúvida como zero.",
+      "A ferramenta Reserva de emergência ajuda a explorar um exemplo de reserva; não sabe o que você já tem, não destina nem movimenta dinheiro. Pode usar valores inventados."
+    ],
+    "introNoTool": [
+      "Que tal escrever três coisas: quanto você tem disponível (ou imagina receber), quanto gostaria de separar para os próximos meses e o que poderia completar sua reserva? Se não souber um valor, pode deixar em aberto e voltar depois, em vez de tratar a dúvida como zero.",
+      "Dá para usar uma folha de papel ou uma calculadora para explorar um exemplo de reserva. Pode usar valores inventados."
+    ],
+    "toolLink": "Explorar um exemplo de reserva",
+    "toolTagline": "O dinheiro que tem um destino não precisa ter outro.",
+    "afterTool": "Depois de separar o que seria necessário, quanto ficaria livre — se é que sobraria algo?",
+    "wrap": [
+      "Você não precisa escolher um investimento, abrir conta ou comprar nada para terminar este papo. Se quiser comparar dois destinos para o que sobrou, essa é outra conversa."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "No exemplo, quanto sobra dos R$ 12.000 depois de separar R$ 2.000, R$ 4.000 e R$ 3.000?",
+      "options": ["R$ 3.000", "R$ 6.000", "R$ 9.000"],
+      "explanation": "12.000 − 2.000 − 4.000 − 3.000 = 3.000. O dinheiro separado tem um destino."
+    },
+    "q2": {
+      "question": "Se um dinheiro ainda não chegou, o que dá para fazer?",
+      "options": [
+        "Tratar como saldo disponível hoje.",
+        "Entender possibilidades e esperar confirmar quanto estará disponível.",
+        "Assumir que ele necessariamente chegará."
+      ],
+      "explanation": "Uma expectativa pode ajudar a imaginar um plano, mas não garante dinheiro disponível hoje."
+    },
+    "reflection": "Qual seria a primeira coisa que você gostaria de entender sobre um dinheiro que chegou ou pode chegar? Não precisa informar valores pessoais.",
+    "share": {
+      "line": "Um papo sobre dar um destino a um dinheiro que chegou ou que talvez venha."
+    }
+  }
+}

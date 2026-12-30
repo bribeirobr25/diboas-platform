@@ -55,6 +55,9 @@ export const SUPPORTED_NAMESPACES = [
   // The two extra talks (docs #465)
   'learn-where-saving-can-come-from',
   'learn-saving-at-your-pace',
+  // Two more extra talks, C and D (docs #482, plan L30)
+  'learn-received-money',
+  'learn-money-paths',
   'legal/cookies',
   'legal/privacy',
   'legal/terms',

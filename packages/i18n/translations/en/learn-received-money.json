@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Received some extra money? Think about what it could do",
+    "description": "Explore money received or expected, set aside what the coming months may need, and see what might be left for other plans."
+  },
+  "lesson": {
+    "h1": "I received some money. What now?",
+    "readTime": "~5 min read"
+  },
+  "beat1": {
+    "title": "The news has arrived. Has the money?",
+    "body": [
+      "You know the sort of news that changes the sums? It might be a bonus at work, an inheritance or money you're still waiting for. You might feel like making a thousand plans at once, or like leaving it all untouched. You don't have to decide everything today.",
+      "Money available now is one thing. Money that may arrive is another. If you're still waiting, you can think about possibilities without committing to expenses that depend on it. When it arrives, check how much is actually available after any applicable costs and obligations."
+    ]
+  },
+  "beat2": {
+    "title": "What does this money need to do?",
+    "intro": [
+      "Imagine someone with $12,000 already available. There are $2,000 in essential bills due soon that income won't cover. Imagine another $1,000 gap each month for the following four months. That's $4,000 in addition to the $2,000. **$6,000 is left.**",
+      "Now they think about unexpected expenses. Suppose they chose a $5,000 reserve and already have $2,000 set aside separately, outside the $12,000. They would be $3,000 short. If they choose to earmark that $3,000 from the remaining amount, $3,000 is left for other possibilities. The same money cannot do two jobs at once. A reserve is for the unexpected, not a bill you already know is coming.",
+      "Everything here is made up. The amounts and period may be different for someone else. There might be nothing left. An urgent debt, contractual deadline or other costs might change the sums; check those before making commitments. If nothing is left, understanding what the money needs to cover is already a worthwhile step."
+    ]
+  },
+  "beat3": {
+    "title": "One sum at a time?",
+    "intro": [
+      "How about writing down three things: what you have available (or imagine receiving), what you might need for the coming months and what could fill the gap in your reserve? If you don't know an amount, leave it open and come back rather than treating an unknown as zero.",
+      "The Emergency Fund tool helps explore an example reserve; it doesn't know what you already have, earmark money or move it. Made-up numbers are fine."
+    ],
+    "introNoTool": [
+      "How about writing down three things: what you have available (or imagine receiving), what you might need for the coming months and what could fill the gap in your reserve? If you don't know an amount, leave it open and come back rather than treating an unknown as zero.",
+      "You can use a sheet of paper or a calculator to explore an example reserve. Made-up numbers are fine."
+    ],
+    "toolLink": "Explore an emergency fund example",
+    "toolTagline": "The same money cannot cover two things at once.",
+    "afterTool": "After setting aside what might be needed, how much would be free — if anything?",
+    "wrap": [
+      "You don't need to choose an investment, open an account or buy anything to finish this conversation. Comparing two uses for what is left is another conversation, if you want to explore it."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "In the example, what remains of $12,000 after setting aside $2,000, $4,000 and $3,000?",
+      "options": ["$3,000", "$6,000", "$9,000"],
+      "explanation": "12,000 − 2,000 − 4,000 − 3,000 = 3,000. Money already set aside has a purpose."
+    },
+    "q2": {
+      "question": "If money has not arrived yet, what can you do?",
+      "options": [
+        "Count it as an available balance today.",
+        "Explore possibilities and wait to confirm what will actually be available.",
+        "Assume it will definitely arrive."
+      ],
+      "explanation": "An expectation can help you imagine a plan, but it does not guarantee money available now."
+    },
+    "reflection": "What's the first thing you'd like to understand about some money you received or may receive? No need to share personal amounts.",
+    "share": {
+      "line": "A conversation about giving a purpose to money that has arrived or may arrive."
+    }
+  }
+}

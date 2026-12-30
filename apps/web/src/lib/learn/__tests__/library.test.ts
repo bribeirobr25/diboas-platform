@@ -31,13 +31,15 @@ const ask = (l: SupportedLocale, q: string, topic = '') => {
 describe('the list', () => {
   it('should hold every talk, every story page and every tool once', () => {
     const ids = (kind: string) => LIBRARY.filter((i) => i.kind === kind).map((i) => i.id);
-    // The seven numbered talks in order, then the two extra ones (docs #465).
+    // The seven numbered talks in order, then the four extra ones (docs #465, #482).
     expect(ids('talk')).toEqual([
       ...getSeriesLessons().map((t) => t.id),
       'where-saving-can-come-from',
       'saving-at-your-pace',
+      'received-money',
+      'money-paths',
     ]);
-    expect(ids('talk')).toHaveLength(9);
+    expect(ids('talk')).toHaveLength(11);
     expect(ids('tool')).toEqual([...SHIPPED_TOOLS]);
     const areas = ['[lesson]', 'conversations', 'stories'];
     const pages = readdirSync(LEARN, { withFileTypes: true })
@@ -147,6 +149,8 @@ describe('what each entry says of itself', () => {
       'putting-it-together: planning',
       'where-saving-can-come-from: saving',
       'saving-at-your-pace: planning',
+      'received-money: planning',
+      'money-paths: debt',
       'bitcoin-history: digital',
       'gold-history: buying',
       'payment-history: payments',
@@ -178,10 +182,7 @@ describe('what each entry says of itself', () => {
     expect(talks[0]).toMatch(/^Talk 1 of 7 /);
     expect(talks[6]).toMatch(/^Talk 7 of 7 /);
     // The extra talks carry no number (docs #465): an index of -1 would have crashed here.
-    expect(talks.slice(7)).toEqual([
-      'Extra conversation · ~5 min read',
-      'Extra conversation · ~5 min read',
-    ]);
+    expect(talks.slice(7)).toEqual(Array(4).fill('Extra conversation · ~5 min read'));
   });
 
   it('should find a year', () => {

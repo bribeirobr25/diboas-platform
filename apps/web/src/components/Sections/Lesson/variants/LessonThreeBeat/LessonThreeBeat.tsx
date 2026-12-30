@@ -14,6 +14,8 @@ import {
   type LessonExample,
   type LessonMetadata,
 } from '@/lib/learn';
+import { beat3LinkTool, beat3Panel, hasBeat3Tool } from '@/lib/learn/beat3Tool';
+import { LocaleLink } from '@/components/UI/LocaleLink';
 import { ROUTES } from '@/config/routes';
 import { SectionContainer } from '@/components/Sections/SectionContainer';
 import { LessonHero } from '@/components/UI/LessonHero';
@@ -114,8 +116,10 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const prevTalk = extra ? getPairedLiveLesson(lesson, 'prev') : getPrevLiveLesson(lesson);
 
   // B-4a: the lesson -> tool funnel edge.
-  const { beat3Tool } = lesson.blocks;
-  const toolHref = PANELS[beat3Tool].href;
+  // The Beat-3 tool slot (plan L30): a panel, a link to a live tool page, or none yet.
+  const panelTool = beat3Panel(lesson);
+  const linkTool = beat3LinkTool(lesson);
+  const toolHref = panelTool ? PANELS[panelTool].href : linkTool ? `/tools/${linkTool}` : null;
   const trackTool = (inline?: true) => {
     if (!enableAnalytics) return;
     analyticsService.track({
@@ -123,7 +127,7 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
       parameters: {
         lessonId,
         locale,
-        tool: toolHref.replace('/tools/', ''),
+        tool: (toolHref ?? '').replace('/tools/', ''),
         ...(inline ? { inline } : {}),
         timestamp: Date.now(),
       },
@@ -169,7 +173,8 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const beat1Body = tArray('beat1.body');
   const beat2Intro = tArray('beat2.intro');
   const beat2Outro = tArray('beat2.outro');
-  const beat3Intro = tArray('beat3.intro');
+  // Without a tool the talk says how to explore on paper instead (#482's fallback): `beat3.introNoTool`.
+  const beat3Intro = tArray(hasBeat3Tool(lesson) ? 'beat3.intro' : 'beat3.introNoTool');
   const beat3Wrap = tArray('beat3.wrap');
 
   const beatLabels = [t('beat1.title'), t('beat2.title'), t('beat3.title')];
@@ -288,7 +293,15 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
 
             {/* The tool moment: the panel opens in place (docs #415). Below it the brand callback and a question, the
              * same in every talk. */}
-            <ToolPanel tool={beat3Tool} onOpen={handlePanelOpen} onLeave={handleToolDeepLink} />
+            {panelTool ? (
+              <ToolPanel tool={panelTool} onOpen={handlePanelOpen} onLeave={handleToolDeepLink} />
+            ) : linkTool ? (
+              <p className={styles.toolLink}>
+                <LocaleLink href={`/tools/${linkTool}`} onClick={handleToolDeepLink}>
+                  {t('beat3.toolLink')}
+                </LocaleLink>
+              </p>
+            ) : null}
             <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
             <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
 

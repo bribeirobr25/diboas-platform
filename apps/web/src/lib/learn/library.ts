@@ -25,6 +25,9 @@ const TALK_TOPICS: Record<LessonId, LibraryTopic> = {
   // The extra talks (docs #465): A saving, B planning.
   'where-saving-can-come-from': 'saving',
   'saving-at-your-pace': 'planning',
+  // C planning, D debt (plan L30).
+  'received-money': 'planning',
+  'money-paths': 'debt',
 };
 const TOOL_TOPICS: Record<(typeof SHIPPED_TOOLS)[number], LibraryTopic> = {
   'money-jobs': 'planning',

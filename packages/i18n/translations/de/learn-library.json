@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# Rechner} other {# Rechner}}"
   },
   "pageIntro": {
-    "conversations": "Neun Gespräche zum Entdecken: eine Reihe aus sieben und zwei weitere. Eine feste Reihenfolge ist nicht nötig.",
+    "conversations": "Elf Gespräche zum Entdecken: eine Reihe aus sieben und vier weitere. Eine feste Reihenfolge ist nicht nötig.",
     "stories": "Entdecke tatsächliche Ereignisse und was sie verändert haben, dazu Beispiele mit ausgedachten Zahlen und ausgedachte Szenarien zum Dollar. Nichts davon ist eine Prognose."
   },
   "seo": {
     "conversations": {
-      "title": "Neun Gespräche über Geld im Alltag",
+      "title": "Elf Gespräche über Geld im Alltag",
       "description": "Kurze, einfache Gespräche über Ziele, Zinsen, Sparen, Budget und Schulden. In beliebiger Reihenfolge, mit Beispielen und kostenlosen Lernrechnern."
     },
     "stories": {
@@ -86,7 +86,9 @@
       "clearing-debt": "abbezahlen zurückzahlen tilgen Kredit Kredite Kreditkarte Kreditkarten Darlehen Zinssatz Hypothek Dispo",
       "compound-interest": "Wachstum Zinseszins Zinssatz",
       "where-saving-can-come-from": "alltagsausgaben sparen abonnements freizeit pizza geld übrig",
-      "saving-at-your-pace": "spar-challenge sparziel gleiche beträge unterschiedliche beträge datum einstieg"
+      "saving-at-your-pace": "spar-challenge sparziel gleiche beträge unterschiedliche beträge datum einstieg",
+      "received-money": "zusätzliches Geld Erbschaft Bonus Notgroschen Rechnungen Geld erhalten",
+      "money-paths": "sofort bezahlen Ratenzahlung Monatsrate Schulden begleichen Kosten vergleichen Geld zurücklegen"
     },
     "tool": {
       "money-jobs": "Budget Haushalt Haushaltsplan Monat monatlich Gehalt Lohn sparen Unternehmen Firma",

@@ -422,8 +422,8 @@ for (const locale of LOCALES) {
       expect(path.at(-1).item).toMatch(own);
       const list = data.find((d) => d['@type'] === 'ItemList');
       expect(list.name).toBe(title[area]);
-      // Nine conversations: the series of seven and the two extra ones (docs #465).
-      expect(list.itemListElement).toHaveLength(area === 'stories' ? 12 : 9);
+      // Eleven conversations: the series of seven and the four extra ones (docs #465, #482).
+      expect(list.itemListElement).toHaveLength(area === 'stories' ? 12 : 11);
       expect(await (await request.get('/sitemap.xml')).text()).toMatch(
         new RegExp(`<loc>[^<]*/${locale}/learn/${area}</loc>`)
       );

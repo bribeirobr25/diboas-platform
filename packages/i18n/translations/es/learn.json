@@ -52,6 +52,14 @@
       "title": "¿Qué forma de ahorrar encaja en tu vida?",
       "line": "Hay más de una forma de ahorrar. Elige la que te venga bien, o déjalo para más adelante."
     },
+    "received-money": {
+      "title": "He recibido dinero, ¿y ahora qué?",
+      "line": "Antes de pensar dónde poner ese dinero, veamos qué podría hacer por tu vida."
+    },
+    "money-paths": {
+      "title": "¿Pagar de una vez o a plazos?",
+      "line": "El precio total es solo una parte de la historia. ¿Comparamos dos caminos?"
+    },
     "extraBadge": "Charla complementaria"
   },
   "quiz": {

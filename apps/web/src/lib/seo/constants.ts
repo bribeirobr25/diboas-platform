@@ -172,7 +172,7 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['how money works', 'financial literacy', 'budgeting basics', 'learn about money'],
   },
   'learn/conversations': {
-    title: 'Nine conversations about money in everyday life',
+    title: 'Eleven conversations about money in everyday life',
     description:
       'Short, plain conversations about goals, interest, saving, budgets and debt. Read them in any order, with examples and free educational tools.',
     keywords: ['money conversations', 'money basics', 'saving and debt', 'learn about money'],
@@ -370,6 +370,20 @@ export const PAGE_SEO_CONFIG = {
     description:
       'Explore four simple ways to start saving: equal steps, different amounts, a date or small actions at your own pace.',
     keywords: ['ways of saving', 'saving goal', 'equal steps', 'flexible amounts'],
+  },
+  // An extra talk (docs #482): title and description equal its English catalogue.
+  'learn/received-money': {
+    title: 'Received some extra money? Think about what it could do',
+    description:
+      'Explore money received or expected, set aside what the coming months may need, and see what might be left for other plans.',
+    keywords: ['extra money', 'inheritance', 'bonus', 'emergency fund'],
+  },
+  // An extra talk (docs #482): title and description equal its English catalogue.
+  'learn/money-paths': {
+    title: 'Pay upfront, in installments or settle a debt: how to compare',
+    description:
+      'Compare different uses of the same money: total cost, payments, time, money available and uncertain returns. No single answer fits everybody.',
+    keywords: ['pay upfront', 'installments', 'pay off a debt', 'compare costs'],
   },
   // Phase 6C — Money Tools (Tier 1): purpose-grouped landing + 4 calculators.
   // Per-locale titles/descriptions resolve via each route's `generateMetadata`
