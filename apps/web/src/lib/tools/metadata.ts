@@ -29,10 +29,14 @@ export function toolMetadata(toolKey: ToolKey) {
     const validLocale = (isValidLocale(locale) ? locale : 'en') as SupportedLocale;
     const messages = await loadPageNamespaces(validLocale, [namespace]);
 
-    const languages = SUPPORTED_LOCALES.reduce<Record<string, string>>((acc, lang) => {
-      acc[lang] = seoService.generateCanonicalUrl(path, lang);
-      return acc;
-    }, {});
+    // English as x-default, as Learn and the workbook do (docs #501 P2).
+    const languages = SUPPORTED_LOCALES.reduce<Record<string, string>>(
+      (acc, lang) => {
+        acc[lang] = seoService.generateCanonicalUrl(path, lang);
+        return acc;
+      },
+      { 'x-default': seoService.generateCanonicalUrl(path, 'en') }
+    );
 
     const title = messages[`${namespace}.seo.title`];
     const description = messages[`${namespace}.seo.description`];
