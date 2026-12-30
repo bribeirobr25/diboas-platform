@@ -52,6 +52,14 @@
       "title": "Welche Art zu sparen passt zu deinem Leben?",
       "line": "Es gibt mehr als eine Art zu sparen. Wähle, was zu dir passt, oder lass dir Zeit."
     },
+    "received-money": {
+      "title": "Ich habe Geld bekommen. Und jetzt?",
+      "line": "Bevor du überlegst, wohin das Geld soll, schauen wir, was es in deinem Leben leisten könnte."
+    },
+    "money-paths": {
+      "title": "Alles auf einmal zahlen oder in Raten?",
+      "line": "Der Gesamtpreis ist nur ein Teil der Geschichte. Wollen wir zwei Wege nebeneinanderlegen?"
+    },
     "extraBadge": "Weiteres Gespräch"
   },
   "quiz": {

@@ -194,6 +194,18 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     '¿Qué forma de ahorrar encaja en tu vida?',
     'Welche Art zu sparen passt zu deinem Leben?',
   ],
+  'learn-received-money': [
+    'I received some money. What now?',
+    'Recebi um dinheiro, e agora?',
+    'He recibido dinero, ¿y ahora qué?',
+    'Ich habe Geld bekommen. Und jetzt?',
+  ],
+  'learn-money-paths': [
+    'In one go or bit by bit?',
+    'À vista ou aos poucos?',
+    '¿Pagar de una vez o a plazos?',
+    'Alles auf einmal zahlen oder in Raten?',
+  ],
   'learn-bitcoin-history': [
     'Bitcoin: The Human Story',
     'Bitcoin: a história humana',
@@ -291,7 +303,7 @@ describe('the pictures', () => {
 
   it('should exist for every talk', () => {
     const talks = getActiveLessons();
-    expect(talks).toHaveLength(9);
+    expect(talks).toHaveLength(11);
     for (const { slug } of talks) expect(isValidPageType(`learn-${slug}`), slug).toBe(true);
   });
 

@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "¿Has recibido un dinero extra? Piensa qué podrías hacer con él",
+    "description": "Mira con calma un dinero recibido o previsto, separa lo que podrían necesitar los próximos meses y descubre qué quedaría para otros planes."
+  },
+  "lesson": {
+    "h1": "He recibido dinero, ¿y ahora qué?",
+    "readTime": "~5 min de lectura"
+  },
+  "beat1": {
+    "title": "Ha llegado la noticia. ¿Y el dinero?",
+    "body": [
+      "¿Sabes esas noticias que te cambian las cuentas? Puede ser una paga extraordinaria, una herencia o un dinero que aún esperas recibir. Tal vez te entren ganas de hacer mil planes a la vez, o de no tocar nada. No tienes que decidirlo todo hoy.",
+      "Una cosa es el dinero del que ya dispones. Otra es el que quizá llegue. Mientras esperas, puedes pensar en posibilidades sin comprometerte a gastos que dependan de él. Cuando llegue, conviene comprobar cuánto queda realmente disponible tras los gastos y obligaciones que correspondan."
+    ]
+  },
+  "beat2": {
+    "title": "¿Para qué hace falta ese dinero?",
+    "intro": [
+      "Imagina a una persona que ya tiene 12.000 € disponibles. Hay 2.000 € de gastos esenciales que vencen pronto y que los ingresos no cubrirán. Imagina que, además, faltan 1.000 € al mes durante los cuatro meses siguientes. Son 4.000 €, aparte de esos 2.000 €. **Quedan 6.000 €.**",
+      "Ahora esa persona piensa en los imprevistos. Supón que eligió un fondo de 5.000 € y ya tiene 2.000 € guardados aparte, fuera de los 12.000 €. Le faltarían 3.000 €. Si decide destinarle esos 3.000 € del dinero restante, quedan 3.000 € para otras posibilidades. El mismo dinero no puede cumplir dos funciones a la vez. El fondo es para imprevistos, no para una factura que ya sabes que llegará.",
+      "Todo son cifras inventadas. Otra persona puede necesitar otro importe y otro plazo. Puede que no quede nada. Una deuda urgente, un plazo contractual u otros gastos pueden cambiar las cuentas; compruébalo antes de comprometerte. Si no sobra nada, entender qué necesidades debe cubrir ese dinero ya es un paso importante."
+    ]
+  },
+  "beat3": {
+    "title": "¿Hacemos una cuenta cada vez?",
+    "intro": [
+      "¿Qué tal si anotas tres cosas? Cuánto tienes disponible (o imaginas recibir), cuánto podrías necesitar para los próximos meses y cuánto podría completar tu fondo de emergencia. Si no sabes una cifra, puedes dejarla pendiente y volver más tarde en lugar de tratarla como cero.",
+      "La herramienta Fondo de emergencia permite explorar un ejemplo de fondo; no sabe lo que ya tienes, ni aparta ni mueve dinero. Puedes usar cifras inventadas."
+    ],
+    "introNoTool": [
+      "¿Qué tal si anotas tres cosas? Cuánto tienes disponible (o imaginas recibir), cuánto podrías necesitar para los próximos meses y cuánto podría completar tu fondo de emergencia. Si no sabes una cifra, puedes dejarla pendiente y volver más tarde en lugar de tratarla como cero.",
+      "Puedes usar una hoja de papel o una calculadora para explorar un ejemplo de fondo. Sirven cifras inventadas."
+    ],
+    "toolLink": "Explorar un ejemplo de fondo de emergencia",
+    "toolTagline": "Si el dinero ya tiene un destino, no hace falta darle otro.",
+    "afterTool": "Después de apartar lo que podrías necesitar, ¿qué importe quedaría libre, si es que queda algo?",
+    "wrap": [
+      "No hace falta elegir una inversión, abrir una cuenta ni comprar nada para terminar esta charla. Si quieres comparar dos destinos para el dinero que queda, podemos hablar de ello en otra charla."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "En el ejemplo, ¿qué queda de 12.000 € después de apartar 2.000 €, 4.000 € y 3.000 €?",
+      "options": ["3.000 €", "6.000 €", "9.000 €"],
+      "explanation": "12.000 − 2.000 − 4.000 − 3.000 = 3.000. El dinero apartado ya tiene un destino."
+    },
+    "q2": {
+      "question": "Si un dinero todavía no ha llegado, ¿qué puedes hacer?",
+      "options": [
+        "Contarlo como saldo disponible hoy.",
+        "Explorar posibilidades y esperar a confirmar cuánto habrá disponible.",
+        "Dar por hecho que va a llegar."
+      ],
+      "explanation": "Una expectativa ayuda a imaginar un plan, pero no garantiza disponer del dinero hoy."
+    },
+    "reflection": "¿Qué te gustaría entender primero sobre un dinero que has recibido o que quizá recibas? No hace falta compartir cifras personales.",
+    "share": {
+      "line": "Una charla sobre dar un destino al dinero que ha llegado o que quizá llegue."
+    }
+  }
+}

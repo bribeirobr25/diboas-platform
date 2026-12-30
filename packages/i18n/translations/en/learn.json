@@ -52,6 +52,14 @@
       "title": "Which way of saving fits your life?",
       "line": "There is more than one way to save. Choose what feels right, or leave it for later."
     },
+    "received-money": {
+      "title": "I received some money. What now?",
+      "line": "Before thinking about where to put this money, let's look at what it could do for your life."
+    },
+    "money-paths": {
+      "title": "In one go or bit by bit?",
+      "line": "The total price is only part of the story. Shall we put two paths side by side?"
+    },
     "extraBadge": "Extra conversation"
   },
   "quiz": {

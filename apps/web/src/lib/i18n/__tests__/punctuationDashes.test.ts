@@ -57,6 +57,31 @@ const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
       de: '1c996c52ab78a558',
     },
   },
+  'learn-received-money:beat3.afterTool': {
+    why: "the approved question of talk C, word for word from docs #482 rev. 2 (plan L30 v3, BAR's approval 8224555977), kept by BAR's native read on 2026-12-30",
+    texts: {
+      en: 'e2502bc582bc7967',
+      'pt-BR': 'e60cc4ac12e73b29',
+    },
+  },
+  'learn-received-money:quiz.q1.explanation': {
+    why: 'a sum, not punctuation: "12,000 − 2,000 − 4,000 − 3,000 = 3,000" with the real minus sign (docs #482)',
+    texts: {
+      en: '9001234e81b4211a',
+      'pt-BR': '5a830103182575a9',
+      es: 'c8b170e6cc33a871',
+      de: 'a23d27707bf5edaf',
+    },
+  },
+  'learn-money-paths:quiz.q1.explanation': {
+    why: 'a difference, not punctuation: "6,600 − 6,000 = 600" with the real minus sign (docs #482)',
+    texts: {
+      en: 'be9535be4465f806',
+      'pt-BR': '844d6862935fc10a',
+      es: 'bb7a7857bf8c80ad',
+      de: 'b736d2cc17707787',
+    },
+  },
   'learn-money-objective:quiz.q2.explanation': {
     why: 'a sum, not punctuation: "600 − 200 = 400." with the real minus sign (docs #393)',
     texts: {

@@ -96,9 +96,9 @@ apps/web/src/app/
       help/                # Help center — FAQ by topic (6 topics)
       learn/               # Learn start page (docs #412): featured stories, one search over talks, stories and
                            #   tools, three areas; list in lib/learn/library.ts, texts in `learn-library`
-        conversations/     # Everything in one area: the seven talks and the two extra ones (docs #465) …
+        conversations/     # Everything in one area: the seven talks and the four extra ones (docs #465, #482) …
         stories/           # … and all stories
-        [lesson]/          # The seven talks (all live 2026-07-16) and two extra ones (docs #465, unnumbered, off the spine; registry-driven at lib/learn/registry.ts:
+        [lesson]/          # The seven talks (all live 2026-07-16) and four extra ones (docs #465 and #482, unnumbered, off the spine; registry-driven at lib/learn/registry.ts:
                            #   3-beat talks + quiz + tool moment; each
                            #   opens a calculator in place; YouTube facade ships dark until recordings)
         bitcoin-history/   # "Bitcoin: The Human Story" — btc-history's timeline (plan P18); its content is
@@ -338,7 +338,7 @@ The full register of locked-in implementation decisions (bundler / Turbopack, pr
 
 - Reference locale: `en` (source of truth)
 - Translations: `packages/i18n/translations/{locale}/`
-- **48 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares), and the two extra talks' catalogues (`learn-where-saving-can-come-from`, `learn-saving-at-your-pace`, docs #465).
+- **50 namespaced JSON files** per locale — canonical registry is `SUPPORTED_NAMESPACES` in `packages/i18n/src/config.ts` (drift-guarded by `apps/web/src/lib/i18n/__tests__/namespaces.test.ts`); full annotated list in `packages/i18n/README.md`. Covers the landing/about/help/legal pages, the `tools-*` calculator suite, the market view namespaces (`market` shared + `market-bitcoin` + `market-backdrop`, M3 2026-08-13), and the three btc-history catalogues of `/learn/bitcoin-history` (`btc-history-ui`, `-stories`, `-images`; synced from btc-history, never edited here), `gold-history` and `payment-history`, and `story-timeline` (the buttons and labels every story timeline shares), and the four extra talks' catalogues (`learn-where-saving-can-come-from`, `learn-saving-at-your-pace`, docs #465; `learn-received-money`, `learn-money-paths`, docs #482).
 - Client/server split exports to avoid bundling React on server
 - All new user-facing strings must be added to all 4 locales
 
@@ -484,7 +484,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 **Live since 2026-03-11.** Two products, one repository:
 
 - **`apps/web` → `diboas.com`** — pre-launch marketing site: waitlist,
-  the 11-tool Money Tools suite, the Learn program (seven numbered talks and two extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
+  the 11-tool Money Tools suite, the Learn program (seven numbered talks and four extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
 - **`apps/sandbox` → `app.diboas.com`** — the **Practice** app. 🚀 LIVE + PUBLIC since
   2026-08-22, **play money only**, `noindex`, geofence armed. Real Money mode is a parity
   build behind a strict internal flag — **`I-8` / Real is NOT AUTHORIZED**.

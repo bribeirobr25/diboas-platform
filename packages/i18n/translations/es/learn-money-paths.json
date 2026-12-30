@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Pagar al contado, a plazos o liquidar una deuda: cómo comparar",
+    "description": "Compara distintos usos del mismo dinero: coste total, cuotas, plazo, dinero disponible y rentabilidad incierta. No hay una respuesta única."
+  },
+  "lesson": {
+    "h1": "¿Pagar de una vez o a plazos?",
+    "readTime": "~5 min de lectura"
+  },
+  "beat1": {
+    "title": "El mismo dinero puede seguir más de un camino",
+    "body": [
+      "Cuando compramos algo, es fácil fijarnos solo en cuánto sale la cuota. Si pensamos en pagarlo de golpe, quizá solo miremos el descuento. Pero ¿qué dinero quedaría libre? ¿De dónde saldrían las siguientes cuotas? Dos personas que ven exactamente la misma oferta pueden tomar decisiones diferentes.",
+      "No hace falta empezar por un producto financiero. ¿Qué tal dos preguntas sencillas? ¿Cuánto cuesta cada camino y qué dinero hará falta en cada momento?"
+    ]
+  },
+  "beat2": {
+    "title": "Hagamos la misma cuenta en ambos caminos",
+    "intro": [
+      "Imagina 8.000 € disponibles para explorar, después de apartar lo necesario. Una compra cuesta 6.000 € al contado o, sin entrada ni otros costes, 12 cuotas mensuales de 550 €. **El total a plazos es de 6.600 €: 600 € más.** Si ambas opciones salen de los mismos 8.000 €, sin rentabilidad ni otros gastos, al cabo de los 12 meses quedarían 2.000 € pagando al contado o 1.400 € pagando a plazos. Lo que cambia también son las fechas de los desembolsos.",
+      "¿Y si todas las cuotas salen de los ingresos mensuales? En este ejemplo, los 8.000 € iniciales seguirían disponibles si no se tocaran, pero durante 12 meses habrían salido 6.600 € de los ingresos. Son dos cuentas distintas. Y en vez de una compra puede haber una deuda. Imagina una oferta para liquidarla por completo con 4.000 € hoy, o diez cuotas de 450 € que también la dejarían totalmente pagada, sin otros costes. En el segundo camino serían 4.500 €, 500 € más. Solo podemos contar con la liquidación y el total si conocemos y podemos cumplir las condiciones; conviene confirmar el saldo, los plazos, los cargos y las consecuencias con el acreedor.",
+      "Son números inventados. No sabemos si alguna de las opciones encaja en la vida de quien lee. Importan el coste total, el plazo y el acceso al dinero. Una comparación incompleta no es un empate ni demuestra que una alternativa sea viable."
+    ]
+  },
+  "beat3": {
+    "title": "¿Y si dejamos el dinero guardado?",
+    "intro": [
+      "Tal vez pienses: «Si pago a plazos y dejo el dinero en algún sitio donde pueda generar rentabilidad, ¿cambiaría la cuenta?». Podría cambiar, pero la rentabilidad no está garantizada. En un ejemplo aparte, si 1.000 € permanecieran invertidos durante 12 meses sin tocarlos y perdieran un 10% en ese periodo, quedarían 900 €. No serían ingresos con los que pagar las cuotas. El dinero que no se puede retirar cuando vence una factura no ayuda a pagarla ese día. Evitar un coste de una deuda y obtener rentabilidad son cosas distintas.",
+      "¿Qué tal si primero comparamos sin rentabilidad? Después, si quieres, explora una posible ganancia o pérdida durante el mismo periodo, sin contar el mismo dinero dos veces. La herramienta de comparación permite probar cifras de una compra o una deuda; no ofrece crédito, no recomienda inversiones ni mueve dinero.",
+      "diBoaS no presta dinero."
+    ],
+    "introNoTool": [
+      "Tal vez pienses: «Si pago a plazos y dejo el dinero en algún sitio donde pueda generar rentabilidad, ¿cambiaría la cuenta?». Podría cambiar, pero la rentabilidad no está garantizada. En un ejemplo aparte, si 1.000 € permanecieran invertidos durante 12 meses sin tocarlos y perdieran un 10% en ese periodo, quedarían 900 €. No serían ingresos con los que pagar las cuotas. El dinero que no se puede retirar cuando vence una factura no ayuda a pagarla ese día. Evitar un coste de una deuda y obtener rentabilidad son cosas distintas.",
+      "¿Qué tal si primero comparamos sin rentabilidad? Después, si quieres, explora una posible ganancia o pérdida durante el mismo periodo, sin contar el mismo dinero dos veces. Puedes probar las cifras de una compra o una deuda con papel o una calculadora.",
+      "diBoaS no presta dinero."
+    ],
+    "toolTagline": "Una cuota pequeña no cuenta toda la historia.",
+    "afterTool": "¿Qué te gustaría comprobar primero: el coste total, de dónde salen las cuotas o cuánto quedaría disponible en cada momento?",
+    "wrap": [
+      "No hace falta pedir dinero prestado ni invertir para hacer esta cuenta. Las condiciones reales pueden incluir gastos, comisiones, impuestos y riesgos que aquí no se reflejan. Se trata de entender las alternativas, sin que nadie elija por ti."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "En el ejemplo de la compra, ¿qué diferencia hay entre 12 cuotas de 550 € y 6.000 € al contado?",
+      "options": ["550 €", "600 €", "6.000 €"],
+      "explanation": "12 × 550 = 6.600; 6.600 − 6.000 = 600. Es la diferencia de coste del ejemplo; no determina qué camino encaja en tu vida."
+    },
+    "q2": {
+      "question": "Si el dinero pudiera generar rentabilidad mientras se pagan las cuotas, ¿qué significa?",
+      "options": [
+        "La rentabilidad siempre pagará todas las cuotas.",
+        "El resultado depende de las hipótesis, los costes y el acceso al dinero; puede rendir menos o perder valor.",
+        "El dinero bloqueado siempre estará disponible cuando haga falta."
+      ],
+      "explanation": "La rentabilidad es incierta y el acceso depende de las condiciones. La posibilidad de obtener rentabilidad no elimina la obligación de pagar las cuotas."
+    },
+    "reflection": "¿Qué dato te falta para comparar dos caminos que tienes en mente? No hace falta compartir datos personales.",
+    "share": {
+      "line": "Una charla sobre mirar más allá de la cuota y comparar distintos usos del mismo dinero."
+    }
+  }
+}

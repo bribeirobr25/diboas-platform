@@ -10,6 +10,7 @@ import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { ScrollToHash } from '@/components/Layout/ScrollToHash';
 import { buildLessonStructuredData, getLessonBySlug, getActiveLessons } from '@/lib/learn';
 import { generateLessonMetadata } from '@/lib/learn/lessonMetadata';
+import { beat3Panel } from '@/lib/learn/beat3Tool';
 import { loadPanelMessages } from '@/lib/tools/panelMessages';
 import { PANELS } from '@/lib/tools/panels';
 import { B2C_FOOTER_NAV, B2C_FOOTER_DISCLOSURES } from '@/config/landing-b2c';
@@ -76,11 +77,12 @@ export default async function LessonPage({ params }: LessonPageProps) {
     // render raw key ids.
     'share',
   ];
-  const tool = lesson.blocks.beat3Tool;
+  // A talk whose tool is a link, or not live yet, loads no panel (plan L30).
+  const tool = beat3Panel(lesson);
   const [ownMessages, panelMessages, snapshot] = await Promise.all([
     loadPageNamespaces(locale, namespaces),
-    loadPanelMessages(locale, tool),
-    PANELS[tool].needsMarketData ? marketDataService.get() : null,
+    tool ? loadPanelMessages(locale, tool) : Promise.resolve<Record<string, string>>({}),
+    tool && PANELS[tool].needsMarketData ? marketDataService.get() : null,
   ]);
   const pageMessages = { ...ownMessages, ...panelMessages };
 
