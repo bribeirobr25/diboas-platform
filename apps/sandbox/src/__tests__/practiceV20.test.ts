@@ -40,7 +40,16 @@ const undoPairs = (text: string, pairs: [string, string][]) =>
     text
   );
 /** V20.7 as published, rebuilt from V20.8: the P37 checks below read it, so they still guard what step 14 kept. */
-const V207 = undoPairs(program, P38.program);
+/** Plan P38 §24 step 15 (V20.8.1): each pair is [published text, V20.8 text]; undoing them gives the released V20.8. */
+const P381 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p381.json'), 'utf8')) as {
+  v208: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+/** The released V20.8 rebuilt from V20.8.1 (program and page): the P38 checks of the undo chain start from it. */
+const V208 = undoPairs(program, P381.program);
+const PAGE208 = undoPairs(page, P381.page);
+const V207 = undoPairs(V208, P38.program);
 const undo14 = (text: string) => {
   let p = text;
   for (const [now, was] of P38.program) {
@@ -639,13 +648,13 @@ describe('P35 visuals', () => {
 
   it('check 5 · should change V20.5 in the named places only', () => {
     // Step 13 (plan P37) first: undoing its pairs gives V20.6, then step 12's give V20.5.
-    let p = undo13(undo14(program));
+    let p = undo13(undo14(V208));
     for (const [now, was] of P35.program) {
       expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
       p = p.replace(now, () => was);
     }
     expect(sha(p)).toBe(P35.v205.program);
-    let html = page.replace(PROGRAM, '/practice-v20/app.ae178ab17d65c56e.js');
+    let html = PAGE208.replace(PROGRAM, '/practice-v20/app.ae178ab17d65c56e.js');
     for (const [now, was] of P38.page) html = html.replace(now, () => was);
     for (const [now, was] of P37.page) html = html.replace(now, () => was);
     for (const [now, was] of P35.page) html = html.replace(now, () => was);
@@ -669,7 +678,10 @@ describe('P35 visuals', () => {
     // the shared icons keep their four indices (Home's paths use them); the stairs have their own path
     expect(/const navIcon22=\[([^\]]*)\]/.exec(code)?.[1].split(',')).toHaveLength(4);
     expect(code).toContain(
-      "let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]"
+      "let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],shy5="
+    );
+    expect(code).toContain(
+      "navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]"
     );
     expect(code).toContain("['home','goals','challenges','catalog','wealth'].map((s,i)=>b(");
     expect(code).toContain("chT5=()=>t('Desafios|Challenges|Retos|Challenges')");
@@ -729,7 +741,7 @@ describe('P37 local records (static)', () => {
     .join('\n');
 
   it('should change V20.6 only in the named places', () => {
-    expect(sha(undo13(undo14(program)))).toBe(P37.v206.program);
+    expect(sha(undo13(undo14(V208)))).toBe(P37.v206.program);
     expect(P37.program).toHaveLength(30);
     expect(P37.page).toHaveLength(0);
   });
@@ -798,7 +810,7 @@ describe('P37 local records (static)', () => {
   });
 
   it('should keep the goal validators exactly as V20.5 and V20.6 have them (audit A5)', () => {
-    const v206 = undo13(undo14(program));
+    const v206 = undo13(undo14(V208));
     const P35 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35.json'), 'utf8')) as {
       program: [string, string][];
     };
@@ -973,8 +985,8 @@ describe('P38 challenges (static and pure)', () => {
   });
 
   it('should change V20.7 only in the named places, and the page only in its style', () => {
-    expect(sha(undo14(program))).toBe(P38.v207.program);
-    let html = page.replace(PROGRAM, '/practice-v20/app.769d84643d8ed7cf.js');
+    expect(sha(undo14(V208))).toBe(P38.v207.program);
+    let html = PAGE208.replace(PROGRAM, '/practice-v20/app.769d84643d8ed7cf.js');
     for (const [now, was] of P38.page) html = html.replace(now, () => was);
     expect(sha(html)).toBe(P38.v207.page);
     // the touch list (plan §13): records, the pay branch, build number, erase text, routes, masking,
@@ -1135,13 +1147,14 @@ describe('P38 challenges (static and pure)', () => {
     );
     // the label's natural width, measured unwrapped whatever the mode (so the switch cannot loop), in the real font
     expect(code).toContain(
-      "||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});"
+      "const ws5=l5.map(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n})"
     );
+    expect(code).toContain('const large=innerWidth<fs5*14||ws5.some(n=>n>cw5-2);'); // V20.8.1 keeps the widths for its stacking key
     for (const rule of [
       '#nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
       '#nav .l5{white-space:nowrap}',
       // in two columns a label wraps rather than clip, whatever the font (CI's Chrome clipped at 32 px root)
-      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}',
+      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}',
       '#nav.largeText button{min-width:0;padding-inline:2px;align-self:stretch}',
       '@media(forced-colors:active){#nav .on{outline:2px solid CanvasText;outline-offset:-4px}}',
       '#nav.largeText .shell>button:last-child:nth-child(odd){grid-column:1/-1}',
@@ -1842,5 +1855,179 @@ describe('P38 challenges (static and pure)', () => {
     expect(s.length).toBeGreaterThan(80);
     expect(s.filter((x) => x.length !== 4 || x.some((y) => !y.trim()))).toEqual([]);
     expect(ui).not.toMatch(/money\(|R\$|€|\$\{/);
+  });
+});
+
+/**
+ * Plan P38 §24 (V20.8.1, step 15): a tab label never breaks inside a word without a drawn hyphen. The released V20.8
+ * wrapped with overflow-wrap:break-word and hyphens:auto, so English at 320 px and 32 px root showed "Challenge / s".
+ */
+describe('P381 nav hyphens (step 15)', () => {
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+  const shy = runInNewContext(
+    '(' + (/,shy5=(s=>\(\{[^}]*\}\)\[s\]\|\|s),/.exec(code)?.[1] ?? 'null') + ')',
+    {}
+  ) as (s: string) => string;
+  const NAV = {
+    'pt-BR': ['Início', 'Metas', 'Desafios', 'Catálogo', 'Patrimônio'],
+    en: ['Home', 'Goals', 'Challenges', 'Catalogue', 'Assets'],
+    es: ['Inicio', 'Metas', 'Retos', 'Catálogo', 'Patrimonio'],
+    de: ['Start', 'Ziele', 'Challenges', 'Katalog', 'Vermögen'],
+  };
+
+  it('should change the released V20.8 only in the named places', () => {
+    expect(sha(V208)).toBe(P381.v208.program);
+    expect(sha(PAGE208.replace(PROGRAM, '/practice-v20/app.ddc98d81a4bc05de.js'))).toBe(
+      P381.v208.page
+    );
+    expect(P381.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
+      "let navNames=[home(),t('",
+      '<span class="l5">`+navNa',
+      ",i===area21()?'on':'').r",
+      'function newerCard5(){',
+      "head=t('Confirmar aporte",
+      'pop151.showModal();pop15',
+      "if(op==='remove')return ",
+      "t('Excluir resumo|Remove",
+      'const large=innerWidth<p',
+      "if(res==='unknown')retur",
+    ]);
+    expect(P381.page.map(([, was]) => was)).toEqual([
+      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}',
+    ]);
+    expect(readFileSync(join(__dirname, 'practiceV20.p381.json'), 'utf8')).toBe(
+      JSON.stringify(P381, null, 2) + '\n'
+    );
+  });
+
+  it('should give every nav label of six letters or more a soft hyphen at a fixed syllable point, and change nothing else', () => {
+    const want: Record<string, string> = {
+      Challenges: 'Chal·lenges',
+      Catalogue: 'Cata·logue',
+      Catálogo: 'Catá·logo',
+      Katalog: 'Kata·log',
+      Patrimônio: 'Patri·mônio',
+      Patrimonio: 'Patri·monio',
+      Vermögen: 'Ver·mögen',
+      Desafios: 'Desa·fios',
+    };
+    for (const [lang, labels] of Object.entries(NAV))
+      for (const l of labels) {
+        const out = shy(l);
+        expect(out.replace(/\u00ad/g, ''), `${lang} ${l}`).toBe(l);
+        if (l.length > 6) expect(out.replace(/\u00ad/g, '·'), `${lang} ${l}`).toBe(want[l]);
+        else expect(out, `${lang} ${l}`).toBe(l);
+      }
+    // only the nav uses it: headings and every other text keep their words
+    expect(code.match(/shy5\(/g)).toHaveLength(1);
+    expect(/shy5=s=>\(\{[^}]*\}\)/.exec(code)?.[0].match(/\\u00ad/g)).toHaveLength(8);
+  });
+
+  // Dot (docs #515): the German pay dialog title broke "Übungscredit / s" at 320 px and 32 px root text
+  const dlg = runInNewContext(
+    '(document=>{' + (/const hy5=[^\n]*?\};/.exec(code)?.[0] ?? '') + 'return {hy5,ax5}})',
+    {}
+  ) as (doc: unknown) => { hy5: (s: string) => string; ax5: () => void };
+  const PAY =
+    'Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen';
+  const REMOVE =
+    'Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen';
+  const REMOVE_YES = 'Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen';
+
+  it('should give only the dialog words that broke a soft hyphen at fixed points, with the same amount and meaning', () => {
+    const { hy5 } = dlg({ querySelectorAll: () => [] });
+    const want: Record<string, string> = {
+      'Einzahlung in Übungscredits bestätigen': 'Einzahlung in Übungs·credits bestätigen',
+      'Diese Zusammenfassung entfernen': 'Diese Zusam·men·fassung entfernen',
+      'Zusammenfassung entfernen': 'Zusam·men·fassung entfernen',
+      'Confirm credit contribution': 'Confirm credit contri·bution',
+    };
+    for (const text of [PAY, REMOVE, REMOVE_YES].flatMap((x) => x.split('|'))) {
+      const out = hy5(text);
+      expect(out.replace(/\u00ad/g, ''), text).toBe(text);
+      expect(out.replace(/\u00ad/g, '·'), text).toBe(want[text] ?? text);
+    }
+    // the pay title (also its confirm button) and the remove title and button, nothing else
+    expect(code).toContain("head=hy5(t('" + PAY + "'));");
+    expect(code).toContain("return modal151(hy5(t('" + REMOVE + "')),");
+    expect(code).toContain(
+      "hy5(t('" + REMOVE_YES + "')),async()=>{const res=await save5(unlist5(r.id));"
+    );
+    expect(code.match(/\bhy5\(/g)).toHaveLength(3);
+    expect(page).toContain('#dialog151 h2,#dialog151 button{hyphens:manual}');
+  });
+
+  it('should keep the plain word as the accessible name of every text that carries a soft hyphen', () => {
+    // the nav buttons: named with the label as written, before shy5
+    expect(code).toContain(
+      ".replace('<button','<button id=\"nav22-'+s+'\" aria-label=\"'+esc(navNames[i])+'\"')"
+    );
+    // every dialog is named before it opens
+    expect(code).toContain("ax5();pop151.showModal();pop151.querySelector('button').focus()");
+    const el = (text: string) => {
+      const attrs: Record<string, string> = {};
+      return { textContent: text, attrs, setAttribute: (k: string, v: string) => (attrs[k] = v) };
+    };
+    const { hy5, ax5 } = dlg({ querySelectorAll: () => items });
+    const items = [
+      el(hy5('Einzahlung in Übungscredits bestätigen')),
+      el(hy5('Zusammenfassung entfernen')),
+      el('Abbrechen'),
+    ];
+    ax5();
+    expect(items.map((i) => i.attrs['aria-label'])).toEqual([
+      'Einzahlung in Übungscredits bestätigen',
+      'Zusammenfassung entfernen',
+      undefined,
+    ]);
+  });
+
+  it('should wrap a nav label only at those points, never inside a word, and stack the icon if a piece still does not fit', () => {
+    expect(page).toContain(
+      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}'
+    );
+    expect(page).toContain('#nav.largeText.stack5 button{flex-direction:column;gap:2px}');
+    expect(page).not.toMatch(
+      /#nav[^{]*\.l5[^{]*\{[^}]*(overflow-wrap:(break-word|anywhere)|hyphens:auto)/
+    );
+    // measured again only when the layout changes (audit 3: a stable stacked layout removed and re-added the class each time)
+    expect(code).toContain(
+      "k=[large,innerWidth,fs5,Math.round(cw5),...ws5.map(Math.round)].join('|');if(k!==clearance151.k5){clearance151.k5=k;const had=n.classList.contains('stack5');let need=false;if(large){if(had)n.classList.remove('stack5');need=[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1)}n.classList.toggle('stack5',need)}"
+    );
+    expect(code).not.toContain("if(had)n.classList.remove('stack5');if(large&&");
+  });
+
+  it('should say an unknown linked save once: the live region only while the inline note is on screen, an alert anywhere else', () => {
+    // audit 2: att5 alone meant "some attempt exists"; the note shows only on that attempt's run screen
+    expect(code).toContain(
+      "if(res==='unknown')return att5&&R.s==='chrun'&&R.run===att5.run?resay5(unknown5()):warn161(unknown5());"
+    );
+    expect(code).not.toContain('att5?say192(unknown5())');
+  });
+
+  it('should change the live region again when the same unknown result comes twice, so it is announced again', () => {
+    // audit 4: the same text written twice into #say192 is no change at all
+    const live = { textContent: '' };
+    const resay = runInNewContext(
+      '(' +
+        (/resay5=(m=>say192\(\$\('say192'\)\.textContent===m\?m\+'\\u200b':m\)),/.exec(code)?.[1] ??
+          'null') +
+        ')',
+      { say192: (m: string) => (live.textContent = m), $: () => live }
+    ) as (m: string) => void;
+    const seen: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      resay("We couldn't confirm the change.");
+      seen.push(live.textContent);
+    }
+    expect(seen.map((x) => x.replace(/\u200b/g, ''))).toEqual(
+      Array(3).fill("We couldn't confirm the change.")
+    );
+    expect(seen[1]).not.toBe(seen[0]);
+    expect(seen[2]).not.toBe(seen[1]);
   });
 });

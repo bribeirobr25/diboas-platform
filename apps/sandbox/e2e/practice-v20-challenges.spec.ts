@@ -21,6 +21,8 @@ type Fixture = Pairs &
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(__dirname, '../src/__tests__', name), 'utf8')) as Fixture;
 const P38 = fixture('practiceV20.p38.json');
+// V20.8.1 (step 15) on top: undone first, it gives the released V20.8
+const P381 = fixture('practiceV20.p381.json');
 const P37 = fixture('practiceV20.p37.json');
 const P35 = fixture('practiceV20.p35.json');
 const undo = (text: string, pairs: [string, string][]) =>
@@ -37,11 +39,17 @@ const N = {
 const PRISTINE = process.env.P38_PRISTINE_PROGRAM
   ? readFileSync(process.env.P38_PRISTINE_PROGRAM, 'utf8')
   : PROGRAM;
-const JS = { 207: undo(PRISTINE, P38.program) } as Record<205 | 206 | 207, string>;
+const JS = { 207: undo(undo(PRISTINE, P381.program), P38.program) } as Record<
+  205 | 206 | 207,
+  string
+>;
 JS[206] = undo(JS[207], P37.program);
 JS[205] = undo(JS[206], P35.program);
 const HTML = {
-  207: undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P38.page),
+  207: undo(
+    undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P381.page),
+    P38.page
+  ),
 } as Record<205 | 206 | 207, string>;
 HTML[206] = undo(HTML[207].replace(N[207], N[206]), P37.page);
 HTML[205] = undo(HTML[206].replace(N[206], N[205]), P35.page);
@@ -1038,8 +1046,496 @@ test("audit 5 · a challenge a newer build wrote is kept untouched and shown rea
   expect(await o.evaluate(() => [records7.damaged(), records7.status()])).toEqual([[], 'durable']);
 });
 
+// ---- plan P38 §24 (V20.8.1): a tab label never breaks inside a word without a drawn hyphen ----
+/** Every word of a tab label that runs over two lines, and whether it broke right after a soft hyphen (a drawn hyphen). */
+const BREAKS = () => {
+  const out: string[] = [];
+  for (const b of document.querySelectorAll('#nav button')) {
+    const l = b.querySelector('.l5');
+    if (!l) continue;
+    const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+    for (let t = w.nextNode() as Text | null; t; t = w.nextNode() as Text | null)
+      for (const m of t.data.matchAll(/\S+/g)) {
+        // the line of each character; a change of line inside the word must come right after a soft hyphen
+        let prev: number | null = null;
+        for (let i = 0; i < m[0].length; i++) {
+          const rg = document.createRange();
+          rg.setStart(t, (m.index as number) + i);
+          rg.setEnd(t, (m.index as number) + i + 1);
+          // the last box of the character: the drawn hyphen of a soft-hyphen break adds a box on the line before
+          const r = [...rg.getClientRects()].filter((x) => x.width > 0).at(-1);
+          if (!r) continue;
+          const top = Math.round(r.top);
+          if (prev != null && top > prev + 2 && m[0][i - 1] !== '\u00ad')
+            out.push(`${b.id} "${m[0].replace(/\u00ad/g, '')}" at ${i}`);
+          prev = top;
+        }
+      }
+  }
+  return out;
+};
+
+test('§24 · at 320 px and 32 px root text no tab label breaks inside a word without a hyphen, 4 languages, system and wide font', async ({
+  context,
+}) => {
+  const WIDE = `body,nav,#nav button{font-family:Verdana,"DejaVu Sans","Bitstream Vera Sans",sans-serif!important;letter-spacing:.04em!important}`;
+  const problems: string[] = [];
+  for (const font of ['system', 'wide'])
+    for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE });
+      for (const [w, h] of [
+        [320, 568],
+        [360, 740],
+      ] as const) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+        for (const s of ['home', 'challenges', 'catalog']) {
+          await p.evaluate((s) => go(s, { global: true }), s);
+          await p.waitForTimeout(120);
+          const r = await p.evaluate(`(${BREAKS.toString()})()`);
+          const clip = await p.evaluate(() =>
+            [...document.querySelectorAll('#nav button')]
+              .filter((b: any) => b.scrollWidth > b.clientWidth + 1)
+              .map((b) => b.id)
+          );
+          for (const x of r as string[]) problems.push(`${font} ${lang} ${w} ${s}: ${x}`);
+          for (const x of clip) problems.push(`${font} ${lang} ${w} ${s}: clipped ${x}`);
+        }
+      }
+      await p.close();
+    }
+  expect(problems).toEqual([]);
+});
+
+test('§24 · an unknown linked save is said once on screen (the inline note), not again as an alert', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await p.evaluate(() => {
+    const real = records7.save;
+    records7.save = async () => ((records7.save = real), 'unknown');
+  });
+  await p.locator('#c5q-0').click();
+  await accept(p);
+  const text = await p.locator('#app').innerText();
+  expect(text.split("We couldn't confirm the change.").length - 1).toBe(1);
+  await expect(p.locator('#say192')).toContainText("We couldn't confirm the change.");
+  await expect(p.locator('button', { hasText: 'Try again' })).toBeVisible();
+});
+
+/* Dot (docs #515): the German pay dialog title broke "Übungscredit / s" at 320 px and 32 px root text. Any text of the
+   challenge screens and dialogs: a change of line inside a word must follow a soft hyphen or a drawn hyphen. */
+const TEXT_BREAKS = (sel: string) => {
+  const out: string[] = [];
+  for (const e of document.querySelectorAll(sel)) {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let t = w.nextNode() as Text | null; t; t = w.nextNode() as Text | null)
+      for (const m of t.data.matchAll(/\S+/g)) {
+        let prev: number | null = null,
+          drawn = false;
+        for (let i = 0; i < m[0].length; i++) {
+          const rg = document.createRange();
+          rg.setStart(t, (m.index as number) + i);
+          rg.setEnd(t, (m.index as number) + i + 1);
+          const boxes = [...rg.getClientRects()].filter((x) => x.width > 0);
+          const r = boxes.at(-1);
+          if (!r) continue;
+          const top = Math.round(r.top);
+          // a character drawn with a hyphen on the line before it (two boxes) ends that line visibly
+          if (prev != null && top > prev + 2 && m[0][i - 1] !== '\u00ad' && !drawn)
+            out.push(`${e.tagName} "${m[0].replace(/\u00ad/g, '')}" at ${i}`);
+          prev = top;
+          drawn = boxes.length > 1;
+        }
+      }
+  }
+  return [...new Set(out)];
+};
+const WIDE_ALL = `body,nav,#nav button,dialog{font-family:Verdana,"DejaVu Sans","Bitstream Vera Sans",sans-serif!important;letter-spacing:.04em!important}`;
+const SIZES = [
+  [320, 568],
+  [360, 740],
+  [375, 812],
+  [1440, 900],
+] as const;
+/** A goal and a linked run started through the program (the screen texts differ per language). */
+const linkedRun = async (p: Page) => {
+  const g = await create(p, 'Trip', '20000', '300');
+  await p.evaluate(async (g) => {
+    await save5(start5({ id: crypto.randomUUID(), mode: 'l', goal: g, target: 10000, step: 5000 }));
+  }, g);
+  // the stored run (its id is the record's own)
+  await expect.poll(() => run(p).then((r: any) => r?.st ?? ''), 'a linked run').toBe('active');
+  const id = ((await run(p)) as any).id as string;
+  await p.evaluate((id) => go('chrun', { run: id }), id);
+  await expect.poll(() => p.evaluate(() => R.s)).toBe('chrun');
+  return id;
+};
+
+test('§24 · at 320/360/375/1440 px and 32 px root text no challenge heading, dialog title or button breaks a word without a hyphen, 4 languages, system and wide font', async ({
+  browser,
+  server,
+}) => {
+  const SEL =
+    '#dialog151[open] h2, #dialog151[open] button, #dialog151[open] strong, #app h1, #app h2, #app h3, #app .badge, #app button';
+  const problems: string[] = [];
+  for (const font of ['system', 'wide'])
+    for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+      const context = await browser.newContext({ baseURL: server.origin });
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE_ALL });
+      const id = await linkedRun(p);
+      const look = async (w: number, where: string) => {
+        for (const x of (await p.evaluate(
+          `(${TEXT_BREAKS.toString()})(${JSON.stringify(SEL)})`
+        )) as string[])
+          problems.push(`${font} ${lang} ${w} ${where}: ${x}`);
+      };
+      const each = async (fn: (w: number) => Promise<void>) => {
+        for (const [w, h] of SIZES) {
+          await p.setViewportSize({ width: w, height: h });
+          await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+          await fn(w);
+        }
+      };
+      await each(async (w) => {
+        await p.evaluate(() => go('challenges', { global: true }));
+        await p.waitForTimeout(100);
+        await look(w, 'home');
+        await p.evaluate(() => go('chset'));
+        await p.waitForTimeout(100);
+        await look(w, 'setup');
+        await p.evaluate((id) => go('chrun', { run: id }), id);
+        await p.waitForTimeout(100);
+        await look(w, 'detail');
+        await p.evaluate((id) => ch5('pay', id, 0), id);
+        await p.waitForTimeout(150);
+        await look(w, 'pay dialog');
+        await p.evaluate(() => dismiss151());
+        await p.evaluate((id) => ch5('close', id), id);
+        await p.waitForTimeout(150);
+        await look(w, 'close dialog');
+        await p.evaluate(() => dismiss151());
+      });
+      await p.evaluate((id) => ch5('close', id), id);
+      await accept(p);
+      await p.waitForTimeout(300);
+      await each(async (w) => {
+        await p.evaluate((id) => go('chrun', { run: id }), id);
+        await p.waitForTimeout(100);
+        await look(w, 'summary');
+        for (const op of ['remove', 'again']) {
+          await p.evaluate(([op, id]) => ch5(op, id), [op, id] as const);
+          await p.waitForTimeout(150);
+          await look(w, `${op} dialog`);
+          await p.evaluate(() => dismiss151());
+        }
+      });
+      expect(p.errs, `${font} ${lang}`).toEqual([]);
+      await context.close();
+    }
+  expect(problems).toEqual([]);
+});
+
+test('§24 · at 320 px and 32 px root text the pay dialog keeps its title whole and every button reachable by scroll and by keyboard, 4 languages, system and wide font', async ({
+  browser,
+  server,
+}, testInfo) => {
+  for (const font of ['system', 'wide'])
+    for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+      const context = await browser.newContext({ baseURL: server.origin });
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE_ALL });
+      await p.setViewportSize({ width: 320, height: 568 });
+      await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+      const id = await linkedRun(p);
+      await p.evaluate((id) => ch5('pay', id, 0), id);
+      const dialog = p.locator('#dialog151');
+      await expect(dialog).toBeVisible();
+      // nothing is cut off: the title and the buttons are as wide as their text
+      const cut = await p.evaluate(() =>
+        [...document.querySelectorAll('#dialog151 h2, #dialog151 button')]
+          .filter((e: any) => e.scrollWidth > e.clientWidth + 1)
+          .map((e) => e.textContent)
+      );
+      expect(cut, `${font} ${lang}`).toEqual([]);
+      // each button can be scrolled to inside the dialog and lies within the screen
+      const buttons = dialog.locator('button');
+      const n = await buttons.count();
+      expect(n, `${font} ${lang}`).toBeGreaterThanOrEqual(2);
+      for (let i = 0; i < n; i++) {
+        await buttons.nth(i).scrollIntoViewIfNeeded();
+        const box = await buttons.nth(i).boundingBox();
+        expect(box, `${font} ${lang} button ${i}`).not.toBeNull();
+        expect(box!.x, `${font} ${lang} button ${i}`).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width, `${font} ${lang} button ${i}`).toBeLessThanOrEqual(320.5);
+        expect(box!.y, `${font} ${lang} button ${i}`).toBeGreaterThanOrEqual(0);
+        expect(box!.y + box!.height, `${font} ${lang} button ${i}`).toBeLessThanOrEqual(568.5);
+        expect(box!.height, `${font} ${lang} button ${i}`).toBeGreaterThanOrEqual(44);
+      }
+      // the keyboard reaches every button, stays inside the dialog, and the focused button is in view
+      await p.evaluate(() => pop151.querySelector('button').focus());
+      const seen = new Set<string>();
+      for (let i = 0; i < n; i++) {
+        const f = await p.evaluate(() => {
+          const a = document.activeElement as HTMLElement;
+          const r = a.getBoundingClientRect();
+          return {
+            inside: !!a.closest('#dialog151'),
+            text: a.textContent ?? '',
+            visible: r.top >= 0 && r.bottom <= innerHeight + 0.5,
+          };
+        });
+        expect(f.inside, `${font} ${lang}`).toBe(true);
+        expect(f.visible, `${font} ${lang} ${f.text}`).toBe(true);
+        seen.add(f.text);
+        if (i < n - 1) await p.keyboard.press('Tab');
+      }
+      expect(seen.size, `${font} ${lang}`).toBe(n);
+      if (font === 'system' && lang === 'de')
+        await dialog.screenshot({ path: testInfo.outputPath('pay-dialog-de-320-r32.png') });
+      await p.evaluate(() => dismiss151());
+      expect(p.errs, `${font} ${lang}`).toEqual([]);
+      await context.close();
+    }
+});
+
+test('§24 · the accessibility tree names every tab and the dialog title and buttons with the plain word, never a soft hyphen, 4 languages, 320/360/375/1440 px, system and wide font', async ({
+  browser,
+  server,
+}) => {
+  const NAV: Record<string, string[]> = {
+    'pt-BR': ['Início', 'Metas', 'Desafios', 'Catálogo', 'Patrimônio'],
+    en: ['Home', 'Goals', 'Challenges', 'Catalogue', 'Assets'],
+    es: ['Inicio', 'Metas', 'Retos', 'Catálogo', 'Patrimonio'],
+    de: ['Start', 'Ziele', 'Challenges', 'Katalog', 'Vermögen'],
+  };
+  const LANGS = ['pt-BR', 'en', 'es', 'de'];
+  const PAY =
+    'Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen'.split(
+      '|'
+    );
+  const REMOVE =
+    'Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen'.split(
+      '|'
+    );
+  const REMOVE_YES =
+    'Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen'.split('|');
+  const problems: string[] = [];
+  for (const font of ['system', 'wide'])
+    for (const [k, lang] of LANGS.entries()) {
+      const context = await browser.newContext({ baseURL: server.origin });
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE_ALL });
+      const cdp = await context.newCDPSession(p);
+      await cdp.send('Accessibility.enable');
+      // every computed name in Chrome's accessibility tree, by role
+      const names = async () => {
+        const { nodes } = (await cdp.send('Accessibility.getFullAXTree')) as {
+          nodes: { ignored?: boolean; role?: { value?: string }; name?: { value?: string } }[];
+        };
+        return nodes
+          .filter((n) => !n.ignored && n.name?.value)
+          .map((n) => ({ role: n.role?.value ?? '', name: n.name!.value as string }));
+      };
+      const check = async (where: string, want: [string, string][]) => {
+        const all = await names();
+        for (const n of all.filter((n) => !['StaticText', 'InlineTextBox'].includes(n.role)))
+          if (n.name.includes('\u00ad'))
+            problems.push(`${font} ${lang} ${where}: ${n.role} ${JSON.stringify(n.name)}`);
+        for (const [role, name] of want)
+          if (!all.some((n) => n.role === role && n.name === name))
+            problems.push(`${font} ${lang} ${where}: no ${role} named ${JSON.stringify(name)}`);
+      };
+      const id = await linkedRun(p);
+      for (const [w, h] of SIZES) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+        await p.evaluate(() => go('challenges', { global: true }));
+        await p.waitForTimeout(150);
+        await check(
+          `${w} nav`,
+          NAV[lang].map((l) => ['button', l] as [string, string])
+        );
+        await p.evaluate((id) => ch5('pay', id, 0), id);
+        await p.waitForTimeout(150);
+        await check(`${w} pay dialog`, [
+          ['heading', PAY[k]],
+          ['button', PAY[k]],
+        ]);
+        await p.evaluate(() => dismiss151());
+      }
+      await p.evaluate((id) => ch5('close', id), id);
+      await accept(p);
+      for (const [w, h] of SIZES) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.evaluate((id) => ch5('remove', id), id);
+        await p.waitForTimeout(150);
+        await check(`${w} remove dialog`, [
+          ['heading', REMOVE[k]],
+          ['button', REMOVE_YES[k]],
+        ]);
+        await p.evaluate(() => dismiss151());
+      }
+      expect(p.errs, `${font} ${lang}`).toEqual([]);
+      await cdp.detach();
+      await context.close();
+    }
+  expect(problems).toEqual([]);
+});
+
+const UNKNOWN = "We couldn't confirm the change.";
+const unknownOnce = (p: Page) =>
+  p.evaluate(() => {
+    const real = records7.save;
+    records7.save = async () => ((records7.save = real), 'unknown');
+  });
+
+test('§24 · audit 2 · an unknown save away from the run screen of the earlier unknown attempt is still an alert', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await unknownOnce(p);
+  await p.locator('#c5q-0').click();
+  await accept(p);
+  expect(await p.evaluate(() => !!att5)).toBe(true);
+  // a second tab of the same browser closes that run
+  const q = await tab(context);
+  const runId = await q.evaluate(() => runs5(ch5d()).find((r: any) => r.st === 'active')?.id);
+  await q.evaluate((id) => go('chrun', { run: id }), runId);
+  await q.locator(`#app button[data-click="ch5('close','${runId}')"]`).first().click();
+  if (await q.locator('#dialog151').isVisible()) await accept(q);
+  await expect
+    .poll(() => q.evaluate((id) => runs5(ch5d()).find((r: any) => r.id === id)?.st, runId))
+    .not.toBe('active');
+  // back in the first tab, a new challenge whose save is unknown: its note is not on screen, so the alert says it
+  await p.bringToFront();
+  await p.evaluate(() => dispatchEvent(new Event('focus')));
+  await p.waitForTimeout(500);
+  await setup(p, { target: '100', step: '50' });
+  await unknownOnce(p);
+  await p.locator('#c5-go').click();
+  await settle(p);
+  const shown = await p.evaluate((u) => {
+    const alerts = [...document.querySelectorAll('[role=alert]')].filter((e) =>
+      e.textContent?.includes(u)
+    );
+    const notes = (document.getElementById('app')!.innerText.split(u).length - 1) as number;
+    return { alerts: alerts.length, notes, live: document.getElementById('say192')!.textContent };
+  }, UNKNOWN);
+  expect(shown.alerts + shown.notes, JSON.stringify(shown)).toBeGreaterThanOrEqual(1);
+  expect(p.errs).toEqual([]);
+});
+
+test('§24 · audit 4 · a second unknown result on the run screen changes the live region again', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await unknownOnce(p);
+  await p.locator('#c5q-0').click();
+  await accept(p);
+  const live = p.locator('#say192');
+  await expect(live).toContainText(UNKNOWN);
+  const first = await live.evaluate((e) => e.textContent);
+  const records = await p.evaluate(() => {
+    const out: string[] = [];
+    new MutationObserver(() =>
+      out.push(document.getElementById('say192')!.textContent ?? '')
+    ).observe(document.getElementById('say192')!, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+    (globalThis as any).__live = out;
+    return out.length;
+  });
+  expect(records).toBe(0);
+  await unknownOnce(p);
+  await p.locator('#app button', { hasText: 'Try again' }).click();
+  await settle(p);
+  const second = await live.evaluate((e) => e.textContent);
+  expect(second?.replace(/\u200b/g, '')).toBe(first?.replace(/\u200b/g, ''));
+  expect(second).not.toBe(first);
+  expect(await p.evaluate(() => (globalThis as any).__live.length)).toBeGreaterThan(0);
+  await expect(p.locator('#app button', { hasText: 'Try again' })).toBeVisible();
+});
+
+test('§24 · audit 3 · where the icon must stack (280 px, 40 px root text) labels stay whole, and a stable layout never touches the class', async ({
+  browser,
+  server,
+}) => {
+  let fired = 0;
+  const MONO = `body,nav,#nav button{font-family:"Courier New",monospace!important;letter-spacing:.06em!important}`;
+  for (const [font, css] of [
+    ['system', ''],
+    ['wide', WIDE_ALL],
+    ['mono', MONO],
+  ])
+    for (const fs of ['40px'])
+      for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+        const context = await browser.newContext({ baseURL: server.origin });
+        const p = await tab(context, 208, { lang });
+        if (css) await p.addStyleTag({ content: css });
+        await p.setViewportSize({ width: 280, height: 600 });
+        await p.evaluate((fs) => (document.documentElement.style.fontSize = fs), fs);
+        await p.waitForTimeout(200);
+        for (const s of ['home', 'challenges', 'catalog']) {
+          await p.evaluate((s) => go(s, { global: true }), s);
+          await p.waitForTimeout(150);
+          expect(
+            await p.evaluate(`(${BREAKS.toString()})()`),
+            `${font} ${fs} ${lang} ${s}`
+          ).toEqual([]);
+          expect(
+            await p.evaluate(() =>
+              [...document.querySelectorAll('#nav button')]
+                .filter((b: any) => b.scrollWidth > b.clientWidth + 1)
+                .map((b) => b.id)
+            ),
+            `${font} ${fs} ${lang} ${s}`
+          ).toEqual([]);
+        }
+        const stacked = await p.evaluate(() => $('nav').classList.contains('stack5'));
+        if (stacked) fired++;
+        // the same layout measured again (resize events, the observer, direct calls): the class is never written
+        const writes = await p.evaluate(async () => {
+          let n = 0;
+          const mo = new MutationObserver((l) => (n += l.length));
+          mo.observe($('nav'), { attributes: true, attributeFilter: ['class'] });
+          for (let i = 0; i < 5; i++) {
+            clearance151();
+            dispatchEvent(new Event('resize'));
+            await new Promise((r) => requestAnimationFrame(r));
+          }
+          await new Promise((r) => setTimeout(r, 200));
+          mo.disconnect();
+          return n;
+        });
+        expect(writes, `${font} ${lang}`).toBe(0);
+        // a roomier layout drops the stacking again
+        await p.setViewportSize({ width: 390, height: 844 });
+        await p.evaluate(() => (document.documentElement.style.fontSize = '16px'));
+        await expect
+          .poll(() => p.evaluate(() => $('nav').classList.contains('stack5')), `${font} ${lang}`)
+          .toBe(false);
+        expect(p.errs, `${font} ${lang}`).toEqual([]);
+        await context.close();
+      }
+  // the fallback really is exercised here
+  expect(fired).toBeGreaterThan(0);
+});
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
+  start5: any,
+  clearance151: any,
   pop151: any,
   dismiss151: any,
   openForm: any,
