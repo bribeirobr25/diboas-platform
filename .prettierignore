@@ -21,3 +21,5 @@ apps/sandbox/public/practice-v20/
 apps/sandbox/src/__tests__/practiceV20.p37.json
 # Plan P38: the same for the step 14 fixture
 apps/sandbox/src/__tests__/practiceV20.p38.json
+# Plan P38 §24: the step 15 fixture, byte-identical to make.py's output
+apps/sandbox/src/__tests__/practiceV20.p381.json

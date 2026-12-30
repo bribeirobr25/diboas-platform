@@ -1,0 +1,31 @@
+{
+  "note": "Plan P38 §24 step 15 (docs lanes/webapp/poc-v20/build/step15.mjs): each pair is [published text, V20.8 text], written by make.py from step15.mjs. Undoing exactly these pairs must give back V20.8 byte for byte.",
+  "v208": {
+    "program": "ddc98d81a4bc05de2940ea30ca0027deaefcd6378c5bb64372db90f89c3fa6e5",
+    "page": "828baee010b476ba4b65e3dd03ca8b2d52d650a902eeaa0feb2d03d2e3679fa7"
+  },
+  "page": [
+    [
+      "#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}#nav.largeText.stack5 button{flex-direction:column;gap:2px}",
+      "#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}"
+    ]
+  ],
+  "program": [
+    [
+      "  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],shy5=s=>({Challenges:'Chal\\u00adlenges',Catalogue:'Cata\\u00adlogue','Catálogo':'Catá\\u00adlogo',Katalog:'Kata\\u00adlog','Patrimônio':'Patri\\u00admônio',Patrimonio:'Patri\\u00admonio','Vermögen':'Ver\\u00admögen',Desafios:'Desa\\u00adfios'})[s]||s,",
+      "  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],"
+    ],
+    [
+      "<span class=\"l5\">`+shy5(navNames[i])+'</span>'",
+      "<span class=\"l5\">`+navNames[i]+'</span>'"
+    ],
+    [
+      "$('nav').classList.toggle('largeText',large);{const n=$('nav');n.classList.remove('stack5');if(large)n.classList.toggle('stack5',[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))}",
+      "$('nav').classList.toggle('largeText',large);"
+    ],
+    [
+      " if(res==='unknown')return att5?say192(unknown5()):warn161(unknown5());",
+      " if(res==='unknown')return warn161(unknown5());"
+    ]
+  ]
+}

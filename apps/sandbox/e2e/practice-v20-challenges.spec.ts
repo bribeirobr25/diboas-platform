@@ -21,6 +21,8 @@ type Fixture = Pairs &
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(__dirname, '../src/__tests__', name), 'utf8')) as Fixture;
 const P38 = fixture('practiceV20.p38.json');
+// V20.8.1 (step 15) on top: undone first, it gives the released V20.8
+const P381 = fixture('practiceV20.p381.json');
 const P37 = fixture('practiceV20.p37.json');
 const P35 = fixture('practiceV20.p35.json');
 const undo = (text: string, pairs: [string, string][]) =>
@@ -37,11 +39,17 @@ const N = {
 const PRISTINE = process.env.P38_PRISTINE_PROGRAM
   ? readFileSync(process.env.P38_PRISTINE_PROGRAM, 'utf8')
   : PROGRAM;
-const JS = { 207: undo(PRISTINE, P38.program) } as Record<205 | 206 | 207, string>;
+const JS = { 207: undo(undo(PRISTINE, P381.program), P38.program) } as Record<
+  205 | 206 | 207,
+  string
+>;
 JS[206] = undo(JS[207], P37.program);
 JS[205] = undo(JS[206], P35.program);
 const HTML = {
-  207: undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P38.page),
+  207: undo(
+    undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P381.page),
+    P38.page
+  ),
 } as Record<205 | 206 | 207, string>;
 HTML[206] = undo(HTML[207].replace(N[207], N[206]), P37.page);
 HTML[205] = undo(HTML[206].replace(N[206], N[205]), P35.page);
@@ -1036,6 +1044,86 @@ test("audit 5 · a challenge a newer build wrote is kept untouched and shown rea
   expect(ch1.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 1, ch02: 3 });
   const o = await tab(context, 207);
   expect(await o.evaluate(() => [records7.damaged(), records7.status()])).toEqual([[], 'durable']);
+});
+
+// ---- plan P38 §24 (V20.8.1): a tab label never breaks inside a word without a drawn hyphen ----
+/** Every word of a tab label that runs over two lines, and whether it broke right after a soft hyphen (a drawn hyphen). */
+const BREAKS = () => {
+  const out: string[] = [];
+  for (const b of document.querySelectorAll('#nav button')) {
+    const l = b.querySelector('.l5');
+    if (!l) continue;
+    const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+    for (let t = w.nextNode() as Text | null; t; t = w.nextNode() as Text | null)
+      for (const m of t.data.matchAll(/\S+/g)) {
+        // the line of each character; a change of line inside the word must come right after a soft hyphen
+        let prev: number | null = null;
+        for (let i = 0; i < m[0].length; i++) {
+          const rg = document.createRange();
+          rg.setStart(t, (m.index as number) + i);
+          rg.setEnd(t, (m.index as number) + i + 1);
+          // the last box of the character: the drawn hyphen of a soft-hyphen break adds a box on the line before
+          const r = [...rg.getClientRects()].filter((x) => x.width > 0).at(-1);
+          if (!r) continue;
+          const top = Math.round(r.top);
+          if (prev != null && top > prev + 2 && m[0][i - 1] !== '\u00ad')
+            out.push(`${b.id} "${m[0].replace(/\u00ad/g, '')}" at ${i}`);
+          prev = top;
+        }
+      }
+  }
+  return out;
+};
+
+test('§24 · at 320 px and 32 px root text no tab label breaks inside a word without a hyphen, 4 languages, system and wide font', async ({
+  context,
+}) => {
+  const WIDE = `body,nav,#nav button{font-family:Verdana,"DejaVu Sans","Bitstream Vera Sans",sans-serif!important;letter-spacing:.04em!important}`;
+  const problems: string[] = [];
+  for (const font of ['system', 'wide'])
+    for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE });
+      for (const [w, h] of [
+        [320, 568],
+        [360, 740],
+      ] as const) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+        for (const s of ['home', 'challenges', 'catalog']) {
+          await p.evaluate((s) => go(s, { global: true }), s);
+          await p.waitForTimeout(120);
+          const r = await p.evaluate(`(${BREAKS.toString()})()`);
+          const clip = await p.evaluate(() =>
+            [...document.querySelectorAll('#nav button')]
+              .filter((b: any) => b.scrollWidth > b.clientWidth + 1)
+              .map((b) => b.id)
+          );
+          for (const x of r as string[]) problems.push(`${font} ${lang} ${w} ${s}: ${x}`);
+          for (const x of clip) problems.push(`${font} ${lang} ${w} ${s}: clipped ${x}`);
+        }
+      }
+      await p.close();
+    }
+  expect(problems).toEqual([]);
+});
+
+test('§24 · an unknown linked save is said once on screen (the inline note), not again as an alert', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await p.evaluate(() => {
+    const real = records7.save;
+    records7.save = async () => ((records7.save = real), 'unknown');
+  });
+  await p.locator('#c5q-0').click();
+  await accept(p);
+  const text = await p.locator('#app').innerText();
+  expect(text.split("We couldn't confirm the change.").length - 1).toBe(1);
+  await expect(p.locator('#say192')).toContainText("We couldn't confirm the change.");
+  await expect(p.locator('button', { hasText: 'Try again' })).toBeVisible();
 });
 
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */

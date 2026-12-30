@@ -135,7 +135,7 @@ function after151(focus){
 }
 function clearance151(){
  const sh5=$('nav').querySelector('.shell'),l5=[...$('nav').querySelectorAll('.l5')],cs5=sh5&&getComputedStyle(sh5),cw5=sh5?(sh5.clientWidth-parseFloat(cs5.paddingLeft)-parseFloat(cs5.paddingRight))/Math.max(1,l5.length):0;
- const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
+ const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);{const n=$('nav');n.classList.remove('stack5');if(large)n.classList.toggle('stack5',[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))}document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
  document.documentElement.classList.toggle('rows22',innerWidth>760&&innerWidth<Math.max(960,60*textSize22()));place22()
  let h=$('nav').getBoundingClientRect().height
  const bar=$('strip22')?.offsetHeight||0
@@ -718,7 +718,7 @@ function tell5(res){
  const w={exists:exists5(),goal:blocked5(),check:blocked5(),room:more5t(),credits:credits5(),cap:cap5(),many:tooMany5(),odd:notConf5(),nothing:notConf5(),hidden:hidden5(),revs:revs5t(),damaged:t(damaged7m)}[why5];
  if(res==='saved')return say192(t(msg193.saved));
  if(res==='already')return warn161(w||changed5());
- if(res==='unknown')return warn161(unknown5());
+ if(res==='unknown')return att5?say192(unknown5()):warn161(unknown5());
  if(res==='failed')return warn161(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));
  if(res==='damaged')return warn161(t(damaged7m));
  if(res==='still')return warn161(t(msg193.still));
@@ -2585,8 +2585,8 @@ function render(top=true,first=false){
  const keep=kept22(top)
  $('app').innerHTML=content
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
-  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]
- $('nav').innerHTML='<div class="shell">'+['home','goals','challenges','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navPaths5[i]}"/></svg><span class="l5">`+navNames[i]+'</span>',"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
+  let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],shy5=s=>({Challenges:'Chal\u00adlenges',Catalogue:'Cata\u00adlogue','Catálogo':'Catá\u00adlogo',Katalog:'Kata\u00adlog','Patrimônio':'Patri\u00admônio',Patrimonio:'Patri\u00admonio','Vermögen':'Ver\u00admögen',Desafios:'Desa\u00adfios'})[s]||s,navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]
+ $('nav').innerHTML='<div class="shell">'+['home','goals','challenges','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navPaths5[i]}"/></svg><span class="l5">`+shy5(navNames[i])+'</span>',"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
  if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
