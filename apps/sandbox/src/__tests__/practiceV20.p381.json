@@ -20,7 +20,7 @@
       "<span class=\"l5\">`+navNames[i]+'</span>'"
     ],
     [
-      "$('nav').classList.toggle('largeText',large);{const n=$('nav');n.classList.remove('stack5');if(large)n.classList.toggle('stack5',[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))}",
+      "$('nav').classList.toggle('largeText',large);{const n=$('nav'),had=n.classList.contains('stack5');if(had)n.classList.remove('stack5');if(large&&[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))n.classList.add('stack5')}",
       "$('nav').classList.toggle('largeText',large);"
     ],
     [

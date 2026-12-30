@@ -1929,7 +1929,7 @@ describe('P381 nav hyphens (step 15)', () => {
       /#nav[^{]*\.l5[^{]*\{[^}]*(overflow-wrap:(break-word|anywhere)|hyphens:auto)/
     );
     expect(code).toContain(
-      "n.classList.remove('stack5');if(large)n.classList.toggle('stack5',[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))"
+      "had=n.classList.contains('stack5');if(had)n.classList.remove('stack5');if(large&&[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))n.classList.add('stack5')"
     );
   });
 
