@@ -16,6 +16,11 @@ export const ROUTES = {
   TOOLS: '/tools',
   TOOLS_CALCULATORS: '/tools?view=calculators',
   TOOLS_WORKBOOK: '/tools/resources/adelaide-money-workbook',
+  TOOLS_SAVING_SPACE_WORKBOOK: '/tools/resources/where-could-this-money-come-from',
+  TOOLS_CHALLENGE_A_LITTLE_AT_A_TIME: '/tools/resources/a-little-at-a-time',
+  TOOLS_CHALLENGE_AT_MY_OWN_PACE: '/tools/resources/at-my-own-pace',
+  TOOLS_CHALLENGE_A_PLAN_TO_GET_THERE: '/tools/resources/a-plan-to-get-there',
+  TOOLS_CHALLENGE_FOUR_WEEKS: '/tools/resources/four-weeks-to-get-started',
 
   // Landing Page Links
   BUSINESS_LANDING: '/business',

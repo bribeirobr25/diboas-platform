@@ -40,7 +40,7 @@ export default async function GoalSavingsToolPage({ params }: LocalePageProps) {
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="goal-savings" pageMessages={pageMessages}>
+      <ToolPage toolKey="goal-savings" locale={locale} pageMessages={pageMessages}>
         <CompoundInterestCalculator
           {...compoundToolSettings('goal-savings', locale)}
           // C8 close (TOOLS_41_DEFECTS_FIX_PLAN.md §5.9, 2026-05-26):

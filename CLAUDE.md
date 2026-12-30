@@ -130,6 +130,8 @@ apps/web/src/app/
                            #   goal-savings, emergency-fund, time-to-target, asset-history,
                            #   inflation-impact, currency-depreciation, card-fees, idle-cash
         resources/adelaide-money-workbook/  # free workbook, eight PDFs in public/assets/downloads (docs #427)
+        resources/where-could-this-money-come-from/  # second free workbook, same page component (docs #460)
+        resources/{a-little-at-a-time,at-my-own-pace,a-plan-to-get-there,four-weeks-to-get-started}/  # Challenges with Adelaide (docs #458-#462)
         money-jobs/        #   Money Jobs — give every part of a monthly amount a job (B2C
                            #   split + B2B runway; email-gated plan; ?for=business opens B2B)
   api/                     # API routes

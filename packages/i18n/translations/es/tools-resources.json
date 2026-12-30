@@ -18,6 +18,7 @@
     "open": "Ver el cuaderno gratuito",
     "coverAlt": "Portada del cuaderno: un cuaderno abierto con un gráfico, una taza de café, una planta, un lápiz y monedas.",
     "choose": "¿Cómo prefieres usarlo?",
+    "helpLabel": "Uso, ayuda y accesibilidad",
     "digital": {
       "action": "Descargar PDF rellenable",
       "help": "Descárgalo, complétalo con un lector de PDF compatible y guárdalo en tu dispositivo. Tus respuestas quedan en el archivo; no se envían a diBoaS."
@@ -33,5 +34,63 @@
     "screenReader": "Estos PDF no tienen la estructura que usan los lectores de pantalla. Muchos de los mismos temas también están en páginas web, en {learn}.",
     "education": "Material educativo, no es una recomendación de inversión.",
     "back": "Volver a las herramientas"
+  },
+  "savingSpace": {
+    "kind": "Cuaderno",
+    "title": "¿De dónde podría salir ese dinero?",
+    "subtitle": "Pequeñas decisiones sin dejar de disfrutar de la vida.",
+    "about": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa.",
+    "badge": "Gratis · PDF · 10 páginas",
+    "coverAlt": "Portada del cuaderno: un cuaderno abierto con una lista corta, una taza de café, un lápiz y monedas.",
+    "seo": {
+      "title": "¿De dónde podría salir ese dinero? Cuaderno gratuito",
+      "description": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa."
+    }
+  },
+  "challenges": {
+    "a-little-at-a-time": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Poco a poco",
+      "subtitle": "Divide una meta en pequeños aportes que encajen en tu vida. A tu ritmo.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: una tarjeta con seis pasos numerados, tres marcados, un lápiz y monedas.",
+      "seo": {
+        "title": "Poco a poco: desafío de ahorro gratuito (PDF)",
+        "description": "Divide una meta en pequeños aportes que encajen en tu vida. A tu ritmo."
+      }
+    },
+    "at-my-own-pace": {
+      "kind": "Desafíos con Adelaide",
+      "title": "A mi ritmo",
+      "subtitle": "Elige entre distintas cantidades, según lo que encaje en tu vida.",
+      "badge": "Gratis · PDF · 4 páginas",
+      "coverAlt": "Portada del desafío: tres tarjetas con cantidades distintas para elegir.",
+      "seo": {
+        "title": "A mi ritmo: desafío de ahorro gratuito (PDF)",
+        "description": "Elige entre distintas cantidades, según lo que encaje en tu vida."
+      }
+    },
+    "a-plan-to-get-there": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Un plan para llegar",
+      "subtitle": "Elige una fecha y encuentra un ritmo que te permita alcanzar tu meta.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: un calendario de doce meses con el título \"Mi fecha\", los cuatro primeros meses marcados y el último resaltado.",
+      "seo": {
+        "title": "Un plan para llegar: desafío de ahorro gratuito (PDF)",
+        "description": "Elige una fecha y encuentra un ritmo que te permita alcanzar tu meta."
+      }
+    },
+    "four-weeks-to-get-started": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Cuatro semanas para empezar",
+      "subtitle": "Cuatro pequeñas conversaciones para mirar el dinero con más calma, sin necesidad de tener una meta.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: cuatro pasos numerados, Observar, Elegir, Probar y Reflexionar, cada uno con un pequeño dibujo.",
+      "seo": {
+        "title": "Cuatro semanas para empezar: desafío gratuito sobre dinero (PDF)",
+        "description": "Cuatro pequeñas conversaciones para mirar el dinero con más calma, sin necesidad de tener una meta."
+      }
+    }
   }
 }

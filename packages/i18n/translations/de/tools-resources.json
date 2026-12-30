@@ -18,6 +18,7 @@
     "open": "Kostenloses Arbeitsheft ansehen",
     "coverAlt": "Titelbild des Arbeitshefts: ein offenes Heft mit Diagramm, eine Tasse Kaffee, eine Pflanze, ein Stift und Münzen.",
     "choose": "Wie möchtest du es nutzen?",
+    "helpLabel": "Nutzung, Hilfe und Barrierefreiheit",
     "digital": {
       "action": "Ausfüllbares PDF herunterladen",
       "help": "Lade es herunter, fülle es mit einem geeigneten PDF-Reader aus und speichere es auf deinem Gerät. Deine Antworten bleiben in der Datei und werden nicht an diBoaS gesendet."
@@ -33,5 +34,63 @@
     "screenReader": "Diese PDFs haben keine Lesestruktur für Screenreader. Viele der Themen findest du auch als Webseiten, unter {learn}.",
     "education": "Lernmaterial, keine Anlageberatung.",
     "back": "Zurück zu den Geld-Tools"
+  },
+  "savingSpace": {
+    "kind": "Arbeitsheft",
+    "title": "Woher könnte das Geld kommen?",
+    "subtitle": "Kleine Entscheidungen, ohne auf die schönen Dinge im Leben zu verzichten.",
+    "about": "Ein Arbeitsheft mit Gesprächen und einfachen Vergleichen: Entdecke, ob kleine Veränderungen Spielraum zum Sparen schaffen, ohne auf Wichtiges zu verzichten.",
+    "badge": "Kostenlos · PDF · 10 Seiten",
+    "coverAlt": "Titelbild des Arbeitshefts: ein offenes Heft mit einer kurzen Liste, eine Tasse Kaffee, ein Stift und Münzen.",
+    "seo": {
+      "title": "Woher könnte das Geld kommen? Kostenloses Arbeitsheft",
+      "description": "Ein Arbeitsheft mit Gesprächen und einfachen Vergleichen: Entdecke, ob kleine Veränderungen Spielraum zum Sparen schaffen, ohne auf Wichtiges zu verzichten."
+    }
+  },
+  "challenges": {
+    "a-little-at-a-time": {
+      "kind": "Spar-Challenges mit Adelaide",
+      "title": "Schritt für Schritt",
+      "subtitle": "Teile dein Sparziel in kleine Beträge auf, die zu deinem Leben passen. In deinem eigenen Tempo.",
+      "badge": "Kostenlos · PDF · 3 Seiten",
+      "coverAlt": "Titelbild der Spar-Challenge: eine Karte mit sechs nummerierten Schritten, drei davon abgehakt, ein Stift und Münzen.",
+      "seo": {
+        "title": "Schritt für Schritt: kostenlose Spar-Challenge (PDF)",
+        "description": "Teile dein Sparziel in kleine Beträge auf, die zu deinem Leben passen. In deinem eigenen Tempo."
+      }
+    },
+    "at-my-own-pace": {
+      "kind": "Spar-Challenges mit Adelaide",
+      "title": "In meinem Tempo",
+      "subtitle": "Wähle zwischen verschiedenen Beträgen, je nachdem, was zu deinem Leben passt.",
+      "badge": "Kostenlos · PDF · 4 Seiten",
+      "coverAlt": "Titelbild der Spar-Challenge: drei Karten mit verschiedenen Beträgen zur Auswahl.",
+      "seo": {
+        "title": "In meinem Tempo: kostenlose Spar-Challenge (PDF)",
+        "description": "Wähle zwischen verschiedenen Beträgen, je nachdem, was zu deinem Leben passt."
+      }
+    },
+    "a-plan-to-get-there": {
+      "kind": "Spar-Challenges mit Adelaide",
+      "title": "Ein Plan bis dahin",
+      "subtitle": "Wähle ein Datum und ein Tempo, mit dem du dein Ziel erreichen kannst.",
+      "badge": "Kostenlos · PDF · 3 Seiten",
+      "coverAlt": "Titelbild der Spar-Challenge: ein Kalender mit zwölf Monaten unter \"Mein Zieldatum\", die ersten vier Monate markiert, der zwölfte hervorgehoben.",
+      "seo": {
+        "title": "Ein Plan bis dahin: kostenlose Spar-Challenge (PDF)",
+        "description": "Wähle ein Datum und ein Tempo, mit dem du dein Ziel erreichen kannst."
+      }
+    },
+    "four-weeks-to-get-started": {
+      "kind": "Spar-Challenges mit Adelaide",
+      "title": "Vier Wochen für den Anfang",
+      "subtitle": "Vier kleine Gespräche, um entspannter über Geld nachzudenken – auch ohne ein Sparziel.",
+      "badge": "Kostenlos · PDF · 3 Seiten",
+      "coverAlt": "Titelbild der Challenge: vier nummerierte Schritte, Hinschauen, Auswählen, Ausprobieren und Zurückblicken, jeder mit einer kleinen Zeichnung.",
+      "seo": {
+        "title": "Vier Wochen für den Anfang: kostenlose Challenge (PDF)",
+        "description": "Vier kleine Gespräche, um entspannter über Geld nachzudenken – auch ohne ein Sparziel."
+      }
+    }
   }
 }

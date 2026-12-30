@@ -6,30 +6,53 @@
  *   - the per-tool calculator (passed as children, client component)
  *   - optional vignette block (per §6C.3 — retirement etc.)
  *   - lesson cross-link
- *   - "Try other tools" cross-links
+ *   - one row to the previous and next calculator (docs #456, LUX-11)
  *
  * Each tool's page.tsx (~30 LoC target) provides only the calculator child
  * + the pre-resolved page-namespace messages; this wrapper resolves all
  * surrounding copy via TOOL_DESCRIPTORS[toolKey].i18nNamespace.
  *
- * Adelaide attribution moved to the surrounding tools/layout.tsx header
- * strip per §6C.1 plan ("shared header/Adelaide attribution").
+ * The page clears the fixed header itself (the strip that did it is gone, LUX-10).
  */
 
+import type { SupportedLocale } from '@diboas/i18n/server';
 import { LocaleLink } from '@/components/UI/LocaleLink';
-import { TOOL_DESCRIPTORS, type ToolKey } from '@/lib/tools';
+import { PairedNav, type PairedNavLink } from '@/components/UI/PairedNav';
+import { loadPageNamespaces } from '@/lib/i18n/pageNamespaceLoader';
+import { TOOL_DESCRIPTORS, toolNeighbours, type ToolKey } from '@/lib/tools';
 import styles from './ToolPage.module.css';
+
+/** The first and last calculators link here on the side without a neighbour: the list itself, not the hero above it. */
+const CALCULATORS_LIST = '/tools?view=calculators#calculators';
 
 interface ToolPageProps {
   toolKey: ToolKey;
+  locale: SupportedLocale;
   /** Pre-resolved page-namespace messages (server-side loaded). */
   pageMessages: Record<string, string>;
   children: React.ReactNode;
 }
 
-export function ToolPage({ toolKey, pageMessages, children }: ToolPageProps) {
+export async function ToolPage({ toolKey, locale, pageMessages, children }: ToolPageProps) {
   const namespace = TOOL_DESCRIPTORS[toolKey].i18nNamespace;
   const get = (k: string, fallback = ''): string => pageMessages[k] ?? fallback;
+
+  // The neighbours' names are read here, on the server: they are not added to the page's own messages, which go to the
+  // browser.
+  const { previous, next } = toolNeighbours(toolKey);
+  const neighbours = [previous, next].filter((k): k is ToolKey => k !== undefined);
+  const names = await loadPageNamespaces(
+    locale,
+    neighbours.map((k) => TOOL_DESCRIPTORS[k].i18nNamespace)
+  );
+  const toNeighbour = (key: ToolKey | undefined, label: string): PairedNavLink =>
+    key
+      ? {
+          href: `/tools/${TOOL_DESCRIPTORS[key].slug}`,
+          label,
+          title: names[`${TOOL_DESCRIPTORS[key].i18nNamespace}.landing.cardTitle`],
+        }
+      : { href: CALCULATORS_LIST, label: get('tools-shared.nav.all') };
 
   const lessonHref = get(`${namespace}.lessonLink.href`, '/learn/compound-interest');
   const vignetteSubtitle = get(`${namespace}.vignette.subtitle`);
@@ -75,11 +98,11 @@ export function ToolPage({ toolKey, pageMessages, children }: ToolPageProps) {
         </LocaleLink>
       </aside>
 
-      <footer className={styles.footer}>
-        <LocaleLink href="/tools" className={styles.footerLink} prefetch={false}>
-          {get('tools-shared.footer.tryOtherTools')}
-        </LocaleLink>
-      </footer>
+      <PairedNav
+        label={get('tools-shared.nav.label')}
+        left={toNeighbour(previous, get('tools-shared.nav.previous'))}
+        right={toNeighbour(next, get('tools-shared.nav.next'))}
+      />
     </article>
   );
 }

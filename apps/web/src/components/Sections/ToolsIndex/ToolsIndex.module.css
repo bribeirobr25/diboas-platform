@@ -112,6 +112,15 @@
   gap: var(--spacing-xl);
 }
 
+/* The start of the calculators (filter and count): a jump to #calculators stops here, below the fixed header. The gap
+   is the body's, so wrapping the two changes no spacing. */
+.calculatorsStart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  scroll-margin-top: var(--layout-nav-clearance);
+}
+
 .section {
   display: flex;
   flex-direction: column;

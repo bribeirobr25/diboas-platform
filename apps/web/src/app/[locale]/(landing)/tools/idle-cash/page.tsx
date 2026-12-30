@@ -37,7 +37,7 @@ export default async function IdleCashToolPage({ params }: LocalePageProps) {
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="idle-cash" pageMessages={pageMessages}>
+      <ToolPage toolKey="idle-cash" locale={locale} pageMessages={pageMessages}>
         <IdleCashCalculator />
       </ToolPage>
       <MinimalFooter

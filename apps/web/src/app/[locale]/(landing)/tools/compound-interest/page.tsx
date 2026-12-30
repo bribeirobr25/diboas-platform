@@ -42,7 +42,7 @@ export default async function CompoundInterestToolPage({ params }: LocalePagePro
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="compound-interest" pageMessages={pageMessages}>
+      <ToolPage toolKey="compound-interest" locale={locale} pageMessages={pageMessages}>
         <CompoundInterestCalculator {...compoundToolSettings('compound-interest', locale)} />
       </ToolPage>
       <MinimalFooter

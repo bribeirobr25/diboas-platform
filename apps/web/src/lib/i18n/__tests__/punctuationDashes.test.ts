@@ -31,6 +31,14 @@ const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
  * (8th audit: a key-level exception let new dashes into the approved text unseen).
  */
 const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
+  'tools-resources:challenges.four-weeks-to-get-started.subtitle': {
+    why: 'the approved German cover line of "Vier Wochen für den Anfang", printed on the approved PDF (docs #462)',
+    texts: { de: '986b2e7254a2aa1e' },
+  },
+  'tools-resources:challenges.four-weeks-to-get-started.seo.description': {
+    why: 'the approved German cover line of "Vier Wochen für den Anfang", printed on the approved PDF (docs #462)',
+    texts: { de: '986b2e7254a2aa1e' },
+  },
   'about:story.namedAfterHer': {
     why: "the founder's own story line, kept word for word (Brand)",
     texts: {
