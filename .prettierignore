@@ -23,3 +23,5 @@ apps/sandbox/src/__tests__/practiceV20.p37.json
 apps/sandbox/src/__tests__/practiceV20.p38.json
 # Plan P38 §24: the step 15 fixture, byte-identical to make.py's output
 apps/sandbox/src/__tests__/practiceV20.p381.json
+# Plan P39 step 16: make.py writes this fixture; it must stay byte-identical to that output (practiceV20.test.ts)
+apps/sandbox/src/__tests__/practiceV20.p39.json
