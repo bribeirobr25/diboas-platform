@@ -1,0 +1,70 @@
+{
+  "note": "Plan P40 step 18 (docs lanes/webapp/poc-v20/build/step18.mjs): each pair is [published text, V20.9.1 text], written by make.py from step18.mjs. Undoing exactly these pairs must give back V20.9.1 byte for byte.",
+  "v2091": {
+    "program": "84df6abdaa9f77e6e41b29b38b906b9e06af32073708d95258d0c4d07496cf63",
+    "page": "016e7a6d255f5c0c67ee0ea11cc3cafabbb5d416135a37d8bb01a83c4e70859d"
+  },
+  "page": [],
+  "program": [
+    [
+      "// ---- V20.10 saving opportunities: records, arithmetic and builders (op1 = {v:1, gen, raw}) ----\nvar od10=null,v10={view:'list',id:null},open10='',own10='',pk10=null,bk10=null,att10=null,op10busy=false,drawn10='',why10='';\nconst id10=v=>typeof v==='string'&&v.length>=1&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v),MAX10=99999999999,int10=(v,a,z)=>Number.isSafeInteger(v)&&v>=a&&v<=z;\n// the key: a list of objects with valid, distinct ids. Anything else is unreadable (bad10), never \"damaged\"\nfunction op10shape(d){if(!Array.isArray(d))return false;const s=new Set();for(const x of d){if(!x||typeof x!=='object'||Array.isArray(x)||!id10(x.id)||s.has(x.id))return false;s.add(x.id)}return true}\nfunction side10ok(s,md,cur){if(!s||typeof s!=='object'||Array.isArray(s))return false;const m=v=>int10(v,0,MAX10)&&(cur!=='CLP'||v%100===0);\n return md==='occ'?m(s.u)&&int10(s.n,0,366)&&(s.x===undefined||m(s.x))&&s.t===undefined:m(s.t)&&s.u===undefined&&s.n===undefined&&s.x===undefined}\n// a record this build can show and edit; any other entry (another type, a later version, a value out of range) is kept untouched and read-only\nfunction op10rec(x){\n if(!x||x.t!=='op'||x.tv!==1||!int10(x.rev,1,1e9)||!['a','p','r'].includes(x.st)||!Number.isSafeInteger(x.at0)||!Number.isSafeInteger(x.at1))return false;\n if(x.nm!==undefined&&(typeof x.nm!=='string'||x.nm!==x.nm.trim()||!x.nm.length||x.nm.length>60||/[\\u0000-\\u001f\\u007f]/.test(x.nm)))return false;\n if(x.cat!==undefined&&!['food','subs','fun','other'].includes(x.cat))return false;\n if(!codes.includes(x.cur)||!['single','rep'].includes(x.k))return false;\n if(x.k==='single')return x.per===undefined&&x.md===undefined&&side10ok(x.now,'tot',x.cur)&&side10ok(x.alt,'tot',x.cur);\n return ['w','m','y'].includes(x.per)&&['tot','occ'].includes(x.md)&&side10ok(x.now,x.md,x.cur)&&side10ok(x.alt,x.md,x.cur)}\nconst md10=x=>x.k==='single'?'tot':x.md,side10=(s,md)=>md==='occ'?s.u*s.n+(s.x??0):s.t,calc10=x=>side10(x.now,md10(x))-side10(x.alt,md10(x));\nconst ops10=()=>rec7.vals.op1||[],known10=()=>ops10().filter(op10rec);\n// durable, unknown (not read yet), lost (the key is gone, its marker says it existed), damaged (unreadable), readonly, limited, session\nfunction dur10(){if(volatile)return 'session';if(limited194())return 'limited';if(ro7)return 'readonly';if(rec7.bad10)return 'damaged';return rec7.st10||'unknown'}\n// ---- the draft: one per tab, parsed when typed (the decimal mark follows the language of that moment), integers kept ----\nconst F10=['nt','at','nu','nn','nx','au','an','ax'];\nfunction blank10(cur){const f={};for(const k of F10)f[k]={s:'',v:null,bad:false};return {id:'o-'+crypto.randomUUID(),base:null,ex:'',nm:'',cat:'',cur:codes.includes(cur)?cur:local(),k:'single',per:'m',md:'tot',f,L,dirty:false}}\nfunction parse10(k,s,cur){s=String(s??'');if(!s.trim())return {s,v:null,bad:false};\n if(k[1]==='n')return /^\\d{1,3}$/.test(s.trim())&&+s.trim()<=366?{s,v:+s.trim(),bad:false}:{s,v:null,bad:true};\n const v=parse18(s,cur);return Number.isFinite(v)&&v>=0&&v<=MAX10?{s,v,bad:false}:{s,v:null,bad:true}}\n// a language change rewrites valid fields from their integers; a number never changes, invalid text stays as typed\nfunction relang10(d){if(!d||d.L===L)return;for(const k of F10){const x=d.f[k];if(x.v!=null&&!x.bad)x.s=k[1]==='n'?String(x.v):amount18(x.v)}d.L=L}\nconst need10=d=>(d.k==='single'?'tot':d.md)==='occ'?['nu','nn','au','an']:['nt','at'];\nfunction calcD10(d){for(const k of need10(d))if(d.f[k].v==null)return null;for(const k of F10)if(d.f[k].bad)return null;if(d.nm.trim().length>60)return null;\n const md=d.k==='single'?'tot':d.md,s=p=>md==='occ'?d.f[p+'u'].v*d.f[p+'n'].v+(d.f[p+'x'].v??0):d.f[p+'t'].v;return s('n')-s('a')}\nfunction scen10(d){const md=d.k==='single'?'tot':d.md,o={cur:d.cur,k:d.k};if(d.nm.trim())o.nm=d.nm.trim();if(d.cat)o.cat=d.cat;if(d.k==='rep'){o.per=d.per;o.md=d.md}\n for(const [s,p] of [['now','n'],['alt','a']])if(md==='occ'){o[s]={u:d.f[p+'u'].v,n:d.f[p+'n'].v};if(d.f[p+'x'].v!=null)o[s].x=d.f[p+'x'].v}else o[s]={t:d.f[p+'t'].v};return o}\nfunction fromRec10(x){const d=blank10(x.cur);d.id=x.id;d.base=x.rev;d.nm=x.nm||'';d.cat=x.cat||'';d.k=x.k;d.per=x.per||'m';d.md=x.md||'tot';\n for(const [s,p] of [['now','n'],['alt','a']])if(md10(x)==='occ'){d.f[p+'u']={s:amount18(x[s].u),v:x[s].u,bad:false};d.f[p+'n']={s:String(x[s].n),v:x[s].n,bad:false};if(x[s].x!=null)d.f[p+'x']={s:amount18(x[s].x),v:x[s].x,bad:false}}else d.f[p+'t']={s:amount18(x[s].t),v:x[s].t,bad:false};return d}\n// ---- builders: each returns op1 only (never goals, never ch1 or rc1); every one rechecks the mask at commit ----\nconst SCEN10=['nm','cat','cur','k','per','md','now','alt'],MOVE10={a:['p','r'],p:['a','r'],r:['p']};\nfunction new10(d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[];if(l.some(x=>x.id===d.id))return null;if(l.length>=100){why10='cap';return null}\n const now=Date.now(),x={id:d.id,t:'op',tv:1,rev:1,st:'a',at0:now,at1:now,...scen10(d)};if(!op10rec(x)){why10='bad';return null}return {changes:{op1:[...l,x]}}}}\nfunction edit10(id,base,d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];\n if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||o.st==='r'){why10='ro';return null}\n const n={...o};for(const k of SCEN10)delete n[k];Object.assign(n,scen10(d),{rev:o.rev+1,at1:Math.max(Date.now(),o.at1)});if(!op10rec(n)){why10='bad';return null}const c=l.slice();c[i]=n;return {changes:{op1:c}}}}\nfunction st10(id,base,to){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];\n if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||!MOVE10[o.st].includes(to)){why10='ro';return null}const c=l.slice();c[i]={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};return {changes:{op1:c}}}}\n// the last delete leaves an empty list, never removes the key (an emptied list is not a lost one)\nfunction del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base){why10='changed';return null}\n return {changes:{op1:l.filter(x=>x.id!==id)}}}}\n// only while the feature is durable: a lost, unknown, unreadable, limited, read-only or session-only state writes nothing\nasync function save10(build){if(op10busy)return 'still';if(rec7.bad10)return 'damaged10';const d=dur10();if(d!=='durable')return d;op10busy=true;try{return await records7.save(build)}finally{op10busy=false}}\n// a fresh read settles an unknown attempt\nfunction settle10(){if(!att10)return;const x=ops10().find(z=>z.id===att10.id);if(att10.op==='new'?!!x:att10.op==='del'?!x:!!x&&x.rev===att10.base+1)att10=null;else if(att10.gen!==generation)att10=null}\nfunction fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}\nfunction read7(r){",
+      "function read7(r){"
+    ],
+    [
+      "rec7k=space+'rec7',opk10=space+'opk10',",
+      "rec7k=space+'rec7',"
+    ],
+    [
+      "keys7=['ch1','rc1','op1']",
+      "keys7=['ch1','rc1']"
+    ],
+    [
+      "rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,",
+      "rec7={status:volatile?'session':'unknown',"
+    ],
+    [
+      "rec7.damaged=[];rec7.residue=[];rec7.bad10=false;",
+      "rec7.damaged=[];rec7.residue=[];"
+    ],
+    [
+      "if(k==='op1'){if(!op10shape(d)){rec7.bad10=true;continue}}else if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}",
+      "if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}"
+    ],
+    [
+      "rec7.lost=!['ch1','rc1'].some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable';\n {const here=ok&&r.x?.op1!==undefined&&r.x.op1?.gen===generation;rec7.lost10=!here&&vault.getItem(opk10)!=null;rec7.st10=rec7.lost10?'lost':'durable';if(here&&vault.getItem(opk10)==null)set194(opk10,'1')}",
+      "rec7.lost=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable'"
+    ],
+    [
+      "if(ro7||keys.some(k=>rec7.damaged.includes(k))||keys.includes('op1')&&rec7.bad10)return false;",
+      "if(ro7||keys.some(k=>rec7.damaged.includes(k)))return false;"
+    ],
+    [
+      "rec7.residue=[];rec7.epoch=true;\n {const wc=keys.some(k=>k==='ch1'||k==='rc1'),wo=keys.includes('op1');\n if(wc&&!rec7.lost){rec7.status='durable';if(['ch1','rc1'].some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k)}\n if(wo&&!rec7.lost10){rec7.st10='durable';if(rec7.vals.op1!==undefined)set194(opk10,'1');else drop194(opk10)}}",
+      "rec7.residue=[];rec7.epoch=true;rec7.status='durable';if(keys7.some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k);"
+    ],
+    [
+      "if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';if(rec7.bad10&&Object.hasOwn(changes,'op1'))return 'damaged10';",
+      "if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';"
+    ],
+    [
+      "if(changes.op1!=null&&!op10shape(changes.op1)||changes.ch1!=null&&!ch7ok(changes.ch1)||",
+      "if(changes.ch1!=null&&!ch7ok(changes.ch1)||"
+    ],
+    [
+      "const build7=210,",
+      "const build7=209,"
+    ],
+    [
+      "dr6={};once5=null;cont6.clear();rv6='';od10=null;v10={view:'list',id:null};open10='';own10='';pk10=bk10=null;att10=null;",
+      "dr6={};once5=null;cont6.clear();rv6='';"
+    ],
+    [
+      "(busy||ch5busy||op10busy)&&!leaving193",
+      "(busy||ch5busy)&&!leaving193"
+    ],
+    [
+      "limitedNote194();tell193();fp10check();\n if(more)refresh193()",
+      "limitedNote194();tell193();\n if(more)refresh193()"
+    ]
+  ]
+}

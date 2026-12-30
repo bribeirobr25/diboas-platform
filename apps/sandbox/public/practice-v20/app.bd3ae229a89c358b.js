@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=209,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=210,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -375,16 +375,68 @@ const newer7m='Uma versão mais nova do Practice salvou seus dados, e esta vers�
  paused7m='As alterações estão pausadas.|Changes are paused.|Los cambios están en pausa.|Änderungen sind pausiert.',
  damaged7m='Alguns dados salvos do Practice não puderam ser lidos. Nenhum dado foi substituído. As metas funcionam normalmente; as etapas vinculadas estão pausadas.|Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.|No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.|Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Deine Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.';
 // a value counts only in the generation that wrote it, and only while the epoch record names that generation
+// ---- V20.10 saving opportunities: records, arithmetic and builders (op1 = {v:1, gen, raw}) ----
+var od10=null,v10={view:'list',id:null},open10='',own10='',pk10=null,bk10=null,att10=null,op10busy=false,drawn10='',why10='';
+const id10=v=>typeof v==='string'&&v.length>=1&&v.length<=64&&/^[a-zA-Z0-9-]+$/.test(v),MAX10=99999999999,int10=(v,a,z)=>Number.isSafeInteger(v)&&v>=a&&v<=z;
+// the key: a list of objects with valid, distinct ids. Anything else is unreadable (bad10), never "damaged"
+function op10shape(d){if(!Array.isArray(d))return false;const s=new Set();for(const x of d){if(!x||typeof x!=='object'||Array.isArray(x)||!id10(x.id)||s.has(x.id))return false;s.add(x.id)}return true}
+function side10ok(s,md,cur){if(!s||typeof s!=='object'||Array.isArray(s))return false;const m=v=>int10(v,0,MAX10)&&(cur!=='CLP'||v%100===0);
+ return md==='occ'?m(s.u)&&int10(s.n,0,366)&&(s.x===undefined||m(s.x))&&s.t===undefined:m(s.t)&&s.u===undefined&&s.n===undefined&&s.x===undefined}
+// a record this build can show and edit; any other entry (another type, a later version, a value out of range) is kept untouched and read-only
+function op10rec(x){
+ if(!x||x.t!=='op'||x.tv!==1||!int10(x.rev,1,1e9)||!['a','p','r'].includes(x.st)||!Number.isSafeInteger(x.at0)||!Number.isSafeInteger(x.at1))return false;
+ if(x.nm!==undefined&&(typeof x.nm!=='string'||x.nm!==x.nm.trim()||!x.nm.length||x.nm.length>60||/[\u0000-\u001f\u007f]/.test(x.nm)))return false;
+ if(x.cat!==undefined&&!['food','subs','fun','other'].includes(x.cat))return false;
+ if(!codes.includes(x.cur)||!['single','rep'].includes(x.k))return false;
+ if(x.k==='single')return x.per===undefined&&x.md===undefined&&side10ok(x.now,'tot',x.cur)&&side10ok(x.alt,'tot',x.cur);
+ return ['w','m','y'].includes(x.per)&&['tot','occ'].includes(x.md)&&side10ok(x.now,x.md,x.cur)&&side10ok(x.alt,x.md,x.cur)}
+const md10=x=>x.k==='single'?'tot':x.md,side10=(s,md)=>md==='occ'?s.u*s.n+(s.x??0):s.t,calc10=x=>side10(x.now,md10(x))-side10(x.alt,md10(x));
+const ops10=()=>rec7.vals.op1||[],known10=()=>ops10().filter(op10rec);
+// durable, unknown (not read yet), lost (the key is gone, its marker says it existed), damaged (unreadable), readonly, limited, session
+function dur10(){if(volatile)return 'session';if(limited194())return 'limited';if(ro7)return 'readonly';if(rec7.bad10)return 'damaged';return rec7.st10||'unknown'}
+// ---- the draft: one per tab, parsed when typed (the decimal mark follows the language of that moment), integers kept ----
+const F10=['nt','at','nu','nn','nx','au','an','ax'];
+function blank10(cur){const f={};for(const k of F10)f[k]={s:'',v:null,bad:false};return {id:'o-'+crypto.randomUUID(),base:null,ex:'',nm:'',cat:'',cur:codes.includes(cur)?cur:local(),k:'single',per:'m',md:'tot',f,L,dirty:false}}
+function parse10(k,s,cur){s=String(s??'');if(!s.trim())return {s,v:null,bad:false};
+ if(k[1]==='n')return /^\d{1,3}$/.test(s.trim())&&+s.trim()<=366?{s,v:+s.trim(),bad:false}:{s,v:null,bad:true};
+ const v=parse18(s,cur);return Number.isFinite(v)&&v>=0&&v<=MAX10?{s,v,bad:false}:{s,v:null,bad:true}}
+// a language change rewrites valid fields from their integers; a number never changes, invalid text stays as typed
+function relang10(d){if(!d||d.L===L)return;for(const k of F10){const x=d.f[k];if(x.v!=null&&!x.bad)x.s=k[1]==='n'?String(x.v):amount18(x.v)}d.L=L}
+const need10=d=>(d.k==='single'?'tot':d.md)==='occ'?['nu','nn','au','an']:['nt','at'];
+function calcD10(d){for(const k of need10(d))if(d.f[k].v==null)return null;for(const k of F10)if(d.f[k].bad)return null;if(d.nm.trim().length>60)return null;
+ const md=d.k==='single'?'tot':d.md,s=p=>md==='occ'?d.f[p+'u'].v*d.f[p+'n'].v+(d.f[p+'x'].v??0):d.f[p+'t'].v;return s('n')-s('a')}
+function scen10(d){const md=d.k==='single'?'tot':d.md,o={cur:d.cur,k:d.k};if(d.nm.trim())o.nm=d.nm.trim();if(d.cat)o.cat=d.cat;if(d.k==='rep'){o.per=d.per;o.md=d.md}
+ for(const [s,p] of [['now','n'],['alt','a']])if(md==='occ'){o[s]={u:d.f[p+'u'].v,n:d.f[p+'n'].v};if(d.f[p+'x'].v!=null)o[s].x=d.f[p+'x'].v}else o[s]={t:d.f[p+'t'].v};return o}
+function fromRec10(x){const d=blank10(x.cur);d.id=x.id;d.base=x.rev;d.nm=x.nm||'';d.cat=x.cat||'';d.k=x.k;d.per=x.per||'m';d.md=x.md||'tot';
+ for(const [s,p] of [['now','n'],['alt','a']])if(md10(x)==='occ'){d.f[p+'u']={s:amount18(x[s].u),v:x[s].u,bad:false};d.f[p+'n']={s:String(x[s].n),v:x[s].n,bad:false};if(x[s].x!=null)d.f[p+'x']={s:amount18(x[s].x),v:x[s].x,bad:false}}else d.f[p+'t']={s:amount18(x[s].t),v:x[s].t,bad:false};return d}
+// ---- builders: each returns op1 only (never goals, never ch1 or rc1); every one rechecks the mask at commit ----
+const SCEN10=['nm','cat','cur','k','per','md','now','alt'],MOVE10={a:['p','r'],p:['a','r'],r:['p']};
+function new10(d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[];if(l.some(x=>x.id===d.id))return null;if(l.length>=100){why10='cap';return null}
+ const now=Date.now(),x={id:d.id,t:'op',tv:1,rev:1,st:'a',at0:now,at1:now,...scen10(d)};if(!op10rec(x)){why10='bad';return null}return {changes:{op1:[...l,x]}}}}
+function edit10(id,base,d){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];
+ if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||o.st==='r'){why10='ro';return null}
+ const n={...o};for(const k of SCEN10)delete n[k];Object.assign(n,scen10(d),{rev:o.rev+1,at1:Math.max(Date.now(),o.at1)});if(!op10rec(n)){why10='bad';return null}const c=l.slice();c[i]=n;return {changes:{op1:c}}}}
+function st10(id,base,to){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];
+ if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||!MOVE10[o.st].includes(to)){why10='ro';return null}const c=l.slice();c[i]={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};return {changes:{op1:c}}}}
+// the last delete leaves an empty list, never removes the key (an emptied list is not a lost one)
+function del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base){why10='changed';return null}
+ return {changes:{op1:l.filter(x=>x.id!==id)}}}}
+// only while the feature is durable: a lost, unknown, unreadable, limited, read-only or session-only state writes nothing
+async function save10(build){if(op10busy)return 'still';if(rec7.bad10)return 'damaged10';const d=dur10();if(d!=='durable')return d;op10busy=true;try{return await records7.save(build)}finally{op10busy=false}}
+// a fresh read settles an unknown attempt
+function settle10(){if(!att10)return;const x=ops10().find(z=>z.id===att10.id);if(att10.op==='new'?!!x:att10.op==='del'?!x:!!x&&x.rev===att10.base+1)att10=null;else if(att10.gen!==generation)att10=null}
+function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
 function read7(r){
- const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];
+ const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;
  for(const k of keys7){
  const v=r.x?.[k];rec7.base[k]=v===undefined?null:v;if(v===undefined)continue;
  if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}
  let d=null;try{d=v.v===1&&typeof v.raw==='string'?JSON.parse(v.raw):null}catch{}
- if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
+ if(k==='op1'){if(!op10shape(d)){rec7.bad10=true;continue}}else if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
  rec7.vals[k]=d
  }
- rec7.lost=!keys7.some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable'
+ rec7.lost=!['ch1','rc1'].some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable';
+ {const here=ok&&r.x?.op1!==undefined&&r.x.op1?.gen===generation;rec7.lost10=!here&&vault.getItem(opk10)!=null;rec7.st10=rec7.lost10?'lost':'durable';if(here&&vault.getItem(opk10)==null)set194(opk10,'1')}
 }
 // the database decides; the local hint is rewritten from it. a value this build cannot read counts as newer
 function newer7(r){
@@ -425,7 +477,7 @@ const loose7=goals=>{const own=new Set((rec7.vals.rc1||[]).map(c=>c.x));return (
 // one transaction: the goals when given, the changed records and the epoch record, each compared with what this page read
 async function commit7(raw,changes){
  const keys=Object.keys(changes);if(keys.some(k=>!keys7.includes(k))||!keys.length&&raw==null)throw Error('key');
- if(ro7||keys.some(k=>rec7.damaged.includes(k)))return false;
+ if(ro7||keys.some(k=>rec7.damaged.includes(k))||keys.includes('op1')&&rec7.bad10)return false;
  // never goals this page could not read back: every build would then refuse the whole state
  if(raw!=null&&!parse193(raw))return false;
  const gb=base193,gone=[];let undo=null,need;
@@ -455,7 +507,10 @@ async function commit7(raw,changes){
  for(const k of keys){rec7.base[k]=want[k];if(want[k])rec7.vals[k]=changes[k];else delete rec7.vals[k]}
  // what the cleanup deleted is gone from this page's base too, so its next save compares with the truth
  for(const k of gone)rec7.base[k]=null;
- rec7.residue=[];rec7.epoch=true;rec7.status='durable';if(keys7.some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k);
+ rec7.residue=[];rec7.epoch=true;
+ {const wc=keys.some(k=>k==='ch1'||k==='rc1'),wo=keys.includes('op1');
+ if(wc&&!rec7.lost){rec7.status='durable';if(['ch1','rc1'].some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k)}
+ if(wo&&!rec7.lost10){rec7.st10='durable';if(rec7.vals.op1!==undefined)set194(opk10,'1');else drop194(opk10)}}
  bc193?.postMessage({k:[...(raw!=null?['goals']:[]),...keys]});return true
 }
 // a goals write of this page re-acknowledges only the links that reconcile before it; a paused link stays paused
@@ -489,9 +544,9 @@ async function save7(changes,raw=null){
  if(typeof out!=='object'||!out.changes||typeof out.changes!=='object'||out.raw!=null&&typeof out.raw!=='string')return 'failed';changes=out.changes;raw=out.raw??null}
  else{for(const k in held)if(JSON.stringify(rec7.base[k]??null)!==held[k])return 'changed';
  if(raw!=null){const cur=now193();if(cur!=null&&cur!==raw){let a,b;try{a=JSON.parse(raw);b=JSON.parse(cur)}catch{return 'changed'}if(!Array.isArray(a)||!Array.isArray(b)||!follows193(a,b))return 'changed'}}}
- if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';
+ if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';if(rec7.bad10&&Object.hasOwn(changes,'op1'))return 'damaged10';
  // never a record this build would read back as damaged
- if(changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';
+ if(changes.op1!=null&&!op10shape(changes.op1)||changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';
  // a goals change re-acknowledges the links that reconciled, as every other goals write of this build does
  if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}
  return await commit7(raw,changes)?'saved':'changed'})}
@@ -1356,7 +1411,7 @@ async function refresh193(asked=false,use=false){
  if(gate194)return pressed194();
  if(busy){again193=true;return}
  if(now193()!==drawn193||fp5()!==drawn5&&['challenges','chset','chrun','chsum'].includes(R.s)){drawn193=now193();drawn5=fp5();refresh18();if(['home','goals','goal','archive','history18','challenges','chset','chrun','chsum'].includes(R.s))redraw193()}
- limitedNote194();tell193();
+ limitedNote194();tell193();fp10check();
  if(more)refresh193()
 }
 function tell193(){if(told193){const m=told193;told193='';for(const e of document.querySelectorAll('#app>[role=alert]'))if(e.textContent===m)e.remove();warn161(m)}}
@@ -1432,7 +1487,7 @@ async function serialize161(fn,kind='save'){
  job.started=true;calm();fn();
  const w=job.write;
  if(job.reset){
- mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;dr6={};once5=null;cont6.clear();rv6='';
+ mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;dr6={};once5=null;cont6.clear();rv6='';od10=null;v10={view:'list',id:null};open10='';own10='';pk10=bk10=null;att10=null;
  if(volatile)return reload193();
  if(!off193){
  // the short mark would outlive this epoch if the cleaning stopped before it
@@ -2952,7 +3007,7 @@ onpopstate=e=>{
 }
 addEventListener('storage',e=>{if(e.key===epochKey)return reload193(true);if(e.key===goals193){if(volatile)return;refresh193()}})
 addEventListener('focus',()=>refresh193());addEventListener('pageshow',e=>{if(!e.persisted||volatile)return;if(!navigator.locks)return location.reload();cached194=true;if(!gate194)shut194('opening');refresh193(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh193()});
-addEventListener('beforeunload',e=>{if((busy||ch5busy)&&!leaving193){e.preventDefault();e.returnValue=''}})
+addEventListener('beforeunload',e=>{if((busy||ch5busy||op10busy)&&!leaving193){e.preventDefault();e.returnValue=''}})
 history.scrollRestoration='manual';const state0194=history.state;if(!volatile)parts194(false);R=restore(state0194);const R0194=R;replace7(R);render(true,true);start194()
 function panel17(g){
  if(g.cycle)return summary19(g)

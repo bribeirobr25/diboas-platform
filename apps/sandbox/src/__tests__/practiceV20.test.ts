@@ -58,9 +58,22 @@ const P391 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p391.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** Plan P40 step 18 (V20.10): each pair is [published text, V20.9.1 text]; undoing them gives the released V20.9.1. */
+const P40 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p40.json'), 'utf8')) as {
+  v2091: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+/** The released V20.9.1 rebuilt from V20.10 (the page differs in the program's name and step 18's styles). */
+const V2091 = undoPairs(program, P40.program);
+const PAGE2091 = undoPairs(page, P40.page);
+/** V20.9.1's code lines: the P38/P39 checks that step 18 changes on purpose read it (plan P40 §23). */
+const CODE2091 = V2091.split('\n')
+  .filter((line) => line.length < 50_000)
+  .join('\n');
 /** The released V20.9 rebuilt from V20.9.1 (the page differs only in the program's name). */
-const V209 = undoPairs(program, P391.program);
-const PAGE209 = undoPairs(page, P391.page);
+const V209 = undoPairs(V2091, P391.program);
+const PAGE209 = undoPairs(PAGE2091, P391.page);
 /** The released V20.8.1 rebuilt from V20.9 (program and page): the P38 §24 checks start from it. */
 const V2081 = undoPairs(V209, P39.program);
 const PAGE2081 = undoPairs(PAGE209, P39.page);
@@ -1122,7 +1135,7 @@ describe('P38 challenges (static and pure)', () => {
       "const build7=208,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
     );
     expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
-    expect(code).not.toMatch(/'op1'|'pf1'/);
+    expect(CODE2091).not.toMatch(/'op1'|'pf1'/);
   });
 
   it('should keep goal ids, run ids, amounts and search text out of browser history', () => {
@@ -2167,12 +2180,12 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       const start = src.lastIndexOf('// Buttons. The security policy');
       return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
     };
-    expect(listed(program)).toEqual(listed(V2081));
-    expect(code).toContain(
+    expect(listed(V2091)).toEqual(listed(V2081));
+    expect(CODE2091).toContain(
       "const build7=209,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
     );
     expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
-    expect(code).not.toMatch(/'op1'|'pf1'/);
+    expect(CODE2091).not.toMatch(/'op1'|'pf1'/);
   });
 
   it('should keep the setup template, run ids and amounts out of browser history (the selector is memory only)', () => {
