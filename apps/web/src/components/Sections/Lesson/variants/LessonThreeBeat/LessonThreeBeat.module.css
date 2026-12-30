@@ -181,6 +181,7 @@
 .allTalks:focus-visible,
 .toolLink a:focus-visible,
 .sources a:focus-visible {
-  outline: 2px solid var(--color-teal-500);
+  /* teal-700, about 5.2:1 on the page background: a focus ring needs 3:1 (WCAG 1.4.11; teal-500 was 2.4:1). */
+  outline: 2px solid var(--color-teal-700);
   outline-offset: 2px;
 }

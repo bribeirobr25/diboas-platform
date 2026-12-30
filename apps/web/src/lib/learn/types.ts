@@ -49,10 +49,10 @@ export interface VideoSourceConfig {
  */
 export type LessonGroup = 'growth' | 'space' | 'debt' | 'practice';
 
-/** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
 /** The Beat-3 tool slot (plan L30): a panel, a link to a live tool page, or nothing yet. */
 export type Beat3Tool = PanelTool | { link: ToolKey } | 'none';
 
+/** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
 export interface LessonExample {
   beat: 'beat1' | 'beat2' | 'beat3';
   list: 'body' | 'intro';

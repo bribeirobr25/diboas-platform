@@ -25,9 +25,15 @@ vi.mock('@/components/UI/LocaleLink', () => ({
     href,
     children,
     onClick,
+    prefetch,
     'aria-label': name,
-  }: React.PropsWithChildren<{ href: string; onClick?: () => void; 'aria-label'?: string }>) => (
-    <a href={href} onClick={onClick} aria-label={name}>
+  }: React.PropsWithChildren<{
+    href: string;
+    onClick?: () => void;
+    prefetch?: boolean;
+    'aria-label'?: string;
+  }>) => (
+    <a href={href} onClick={onClick} aria-label={name} data-prefetch={String(prefetch)}>
       {children}
     </a>
   ),
@@ -257,6 +263,8 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       const link = container.querySelector('#beat3 a[href^="/tools/"]');
       expect(link?.getAttribute('href')).toBe(`/tools/${beat3LinkTool(lesson)}`);
       expect(link?.textContent).toBe(`${lesson.namespace}.beat3.toolLink`);
+      // A secondary link does not preload its page (implementation-notes: prefetch hygiene; audit of #1207).
+      expect(link?.getAttribute('data-prefetch')).toBe('false');
       track.mockClear();
       fireEvent.click(link as Element);
       expect(

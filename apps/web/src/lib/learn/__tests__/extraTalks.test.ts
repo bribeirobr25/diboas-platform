@@ -307,10 +307,18 @@ describe.each(SUPPORTED_LOCALES)('talks C and D in %s (plan L30)', (locale) => {
 
   it('should ship D without its tool sentence while calculator 12 is not live', () => {
     expect(LESSONS[D].blocks.beat3Tool).toBe('none');
+    // The tool sentence is exactly what beat3.intro[1] adds after the part it shares with introNoTool[1].
+    const [withTool, withoutTool] = [d.beat3.intro[1] as string, d.beat3.introNoTool[1] as string];
+    let shared = 0;
+    while (withTool[shared] === withoutTool[shared]) shared++;
+    const toolSentence = withTool.slice(shared).trim();
+    expect(toolSentence.length).toBeGreaterThan(40);
     const shown = d.beat3.introNoTool.join(' ');
-    // The tool's own sentence (#482) is kept in beat3.intro for when calculator 12 ships; it is never shown now.
-    const toolSentence = d.beat3.intro[1].slice(d.beat3.intro[1].lastIndexOf('?') + 1).trim();
-    expect(shown).not.toContain(toolSentence.split(';')[0]);
+    expect(shown).not.toContain(toolSentence.slice(0, 30));
+    // And no word for the tool itself (audit of #1207: any rewording would still be caught).
+    expect(shown).not.toMatch(
+      /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
+    );
     // The tagline and the reflective question stay without a tool (Dot, L30 section 7).
     expect(d.beat3.toolTagline.length).toBeGreaterThan(10);
     expect(d.beat3.afterTool.length).toBeGreaterThan(10);
@@ -347,5 +355,18 @@ describe('the second pair (plan L30)', () => {
     expect(LESSONS[D].pair).toEqual({ prev: C });
     expect(LESSONS[A].pair).toEqual({ next: B });
     expect(LESSONS[B].pair).toEqual({ prev: A });
+  });
+});
+
+describe('the audits that check every talk (audit of #1207)', () => {
+  const read2 = (p: string) => readFileSync(path.resolve(__dirname, '../../../../', p), 'utf8');
+  it('should send every live talk to the accessibility audit, and every extra talk to Lighthouse', () => {
+    const pa11y = read2('.pa11yci.json');
+    const lighthouse = read2('.lighthouserc.json');
+    for (const talk of Object.values(LESSONS).filter((l) => l.status === 'live')) {
+      expect(pa11y, talk.id).toContain(`"http://localhost:3000/en/learn/${talk.slug}"`);
+      if (talk.kind === 'extra')
+        expect(lighthouse, talk.id).toContain(`"http://localhost:3000/en/learn/${talk.slug}"`);
+    }
   });
 });

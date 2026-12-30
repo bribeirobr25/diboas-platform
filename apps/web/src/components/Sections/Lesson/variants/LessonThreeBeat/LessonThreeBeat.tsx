@@ -297,7 +297,11 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
               <ToolPanel tool={panelTool} onOpen={handlePanelOpen} onLeave={handleToolDeepLink} />
             ) : linkTool ? (
               <p className={styles.toolLink}>
-                <LocaleLink href={`/tools/${linkTool}`} onClick={handleToolDeepLink}>
+                <LocaleLink
+                  href={`/tools/${linkTool}`}
+                  prefetch={false}
+                  onClick={handleToolDeepLink}
+                >
                   {t('beat3.toolLink')}
                 </LocaleLink>
               </p>

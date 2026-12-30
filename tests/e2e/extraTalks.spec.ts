@@ -134,7 +134,14 @@ test('links C quietly to the live Emergency Fund page, and offers D no tool unti
     // #482's paper-and-calculator sentence and Talk 6's no-lending sentence show; the tool's own sentence does not.
     expect(beat3).toContain(d.beat3.introNoTool[2]);
     expect(beat3).toContain(d.beat3.introNoTool[1].split('. ').at(-1)!.trim());
-    expect(beat3).not.toContain(d.beat3.intro[1].split('? ').at(-1)!.split(';')[0].trim());
+    // The tool sentence: what beat3.intro[1] adds after the part it shares with introNoTool[1] (audit of #1207).
+    const [withTool, withoutTool] = [d.beat3.intro[1] as string, d.beat3.introNoTool[1] as string];
+    let shared = 0;
+    while (withTool[shared] === withoutTool[shared]) shared++;
+    expect(beat3).not.toContain(withTool.slice(shared).trim().slice(0, 30));
+    expect(beat3).not.toMatch(
+      /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
+    );
     expect(beat3).toContain(d.beat3.toolTagline);
   }
 });
@@ -146,9 +153,10 @@ const FOCUS: Partial<Record<(typeof TALKS)[number], string>> = {
   'money-paths': '50% 26%',
 };
 
-test('keeps the faces in the hero banner and every word inside at twice the text size', async ({
+test('keeps the faces in the hero banner, and every word inside at double zoom', async ({
   page,
 }) => {
+  // The banner's focus, at phone widths.
   for (const width of [320, 390])
     for (const talk of Object.keys(FOCUS) as (keyof typeof FOCUS)[]) {
       await page.setViewportSize({ width, height: 844 });
@@ -159,14 +167,31 @@ test('keeps the faces in the hero banner and every word inside at twice the text
         .first()
         .evaluate((img) => getComputedStyle(img).objectPosition);
       expect(position).toBe(FOCUS[talk]);
+    }
+  // Double zoom as a reader sets it (audit of #1207: doubling the root font-size changed nothing, the page sizes text in px).
+  // A 640 or 780 px window at zoom 2 lays the page out at 320 or 390 CSS px, the widths WCAG's reflow asks for.
+  for (const width of [640, 780])
+    for (const talk of TALKS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/de/learn/${talk}`);
+      await settled(page);
       await page.evaluate(() => {
-        document.documentElement.style.fontSize = '200%';
+        document.documentElement.style.zoom = '2';
       });
-      // Every block of text: none wider than its own box, whatever its overflow, and the page no wider than the screen.
+      const doubled = await page
+        .locator('main p')
+        .first()
+        .evaluate(
+          (p) =>
+            p.getBoundingClientRect().height > 0 &&
+            getComputedStyle(document.documentElement).zoom === '2'
+        );
+      expect(doubled).toBe(true);
+      // Every block of text: none wider than its own box, and the page no wider than the screen.
       const cut = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            'main h1, main h2, main h3, main p, main li, main button, main summary'
+            'main h1, main h2, main h3, main p, main li, main button, main summary, main a'
           ),
         ]
           .filter((e) => e.scrollWidth > e.clientWidth + 1)
@@ -174,7 +199,10 @@ test('keeps the faces in the hero banner and every word inside at twice the text
       );
       expect(cut, `${talk} ${width}`).toEqual([]);
       expect(
-        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1
+        ),
+        `${talk} ${width}`
       ).toBe(true);
     }
 });

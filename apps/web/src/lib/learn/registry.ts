@@ -1,7 +1,7 @@
 /**
  * Lesson registry.
  *
- * Single source of truth for the talks: the 7-talk "Basics" series and the two extra talks (docs #465): slugs, namespaces,
+ * Single source of truth for the talks: the 7-talk "Basics" series and the four extra talks (docs #465, #482): slugs, namespaces,
  * status (D-2 weekly drip: flip 'announced' -> 'live' per release), the
  * series spine (prev/next), read times, and per-talk block composition.
  *

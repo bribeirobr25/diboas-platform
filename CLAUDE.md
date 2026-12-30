@@ -96,9 +96,9 @@ apps/web/src/app/
       help/                # Help center — FAQ by topic (6 topics)
       learn/               # Learn start page (docs #412): featured stories, one search over talks, stories and
                            #   tools, three areas; list in lib/learn/library.ts, texts in `learn-library`
-        conversations/     # Everything in one area: the seven talks and the two extra ones (docs #465) …
+        conversations/     # Everything in one area: the seven talks and the four extra ones (docs #465, #482) …
         stories/           # … and all stories
-        [lesson]/          # The seven talks (all live 2026-07-16) and two extra ones (docs #465, unnumbered, off the spine; registry-driven at lib/learn/registry.ts:
+        [lesson]/          # The seven talks (all live 2026-07-16) and four extra ones (docs #465 and #482, unnumbered, off the spine; registry-driven at lib/learn/registry.ts:
                            #   3-beat talks + quiz + tool moment; each
                            #   opens a calculator in place; YouTube facade ships dark until recordings)
         bitcoin-history/   # "Bitcoin: The Human Story" — btc-history's timeline (plan P18); its content is
@@ -484,7 +484,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 **Live since 2026-03-11.** Two products, one repository:
 
 - **`apps/web` → `diboas.com`** — pre-launch marketing site: waitlist,
-  the 11-tool Money Tools suite, the Learn program (seven numbered talks and two extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
+  the 11-tool Money Tools suite, the Learn program (seven numbered talks and four extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
 - **`apps/sandbox` → `app.diboas.com`** — the **Practice** app. 🚀 LIVE + PUBLIC since
   2026-08-22, **play money only**, `noindex`, geofence armed. Real Money mode is a parity
   build behind a strict internal flag — **`I-8` / Real is NOT AUTHORIZED**.
