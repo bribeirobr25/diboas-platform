@@ -160,6 +160,8 @@ export const PANELS: Readonly<Record<PanelTool, Panel>> = {
 
 export interface CompoundToolSettings {
   engine: 'tool';
+  /** Sent as `tool_key` with the calculator's analytics, like the seven other tools (L33 A2). */
+  toolKey: CompoundToolKey;
   recurringSliderMax: number;
   initialInput: CalculatorInput;
 }
@@ -171,6 +173,7 @@ export function compoundToolSettings(
   const { amount, cadence, years, recurringSliderMax } = COMPOUND_TOOL_DEFAULTS[tool];
   return {
     engine: 'tool',
+    toolKey: tool,
     recurringSliderMax: recurringSliderMax[locale],
     initialInput: { amount: amount[locale], cadence, years, locale },
   };
