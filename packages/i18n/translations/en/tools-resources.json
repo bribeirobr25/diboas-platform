@@ -46,5 +46,51 @@
       "title": "Where could this money come from? A free workbook (PDF)",
       "description": "A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters."
     }
+  },
+  "challenges": {
+    "a-little-at-a-time": {
+      "kind": "Challenges with Adelaide",
+      "title": "A little at a time",
+      "subtitle": "Break a goal into small deposits that fit your life. At your own pace.",
+      "badge": "Free · PDF · 3 pages",
+      "coverAlt": "Challenge cover: a card of six numbered steps, three of them ticked, with a pencil and coins.",
+      "seo": {
+        "title": "A little at a time: free saving challenge (PDF)",
+        "description": "Break a goal into small deposits that fit your life. At your own pace."
+      }
+    },
+    "at-my-own-pace": {
+      "kind": "Challenges with Adelaide",
+      "title": "At my own pace",
+      "subtitle": "Choose between different amounts, depending on what fits your life.",
+      "badge": "Free · PDF · 4 pages",
+      "coverAlt": "Challenge cover: three cards with different amounts to choose from.",
+      "seo": {
+        "title": "At my own pace: free saving challenge (PDF)",
+        "description": "Choose between different amounts, depending on what fits your life."
+      }
+    },
+    "a-plan-to-get-there": {
+      "kind": "Challenges with Adelaide",
+      "title": "A plan to get there",
+      "subtitle": "Choose a date and find a pace that works for your goal.",
+      "badge": "Free · PDF · 3 pages",
+      "coverAlt": "Challenge cover: a twelve-month calendar with the first months marked.",
+      "seo": {
+        "title": "A plan to get there: free saving challenge (PDF)",
+        "description": "Choose a date and find a pace that works for your goal."
+      }
+    },
+    "four-weeks-to-get-started": {
+      "kind": "Challenges with Adelaide",
+      "title": "Four weeks to get started",
+      "subtitle": "Four small conversations to think about money more calmly, without needing a goal.",
+      "badge": "Free · PDF · 3 pages",
+      "coverAlt": "Challenge cover: four numbered steps, each with a small drawing.",
+      "seo": {
+        "title": "Four weeks to get started: a free money challenge (PDF)",
+        "description": "Four small conversations to think about money more calmly, without needing a goal."
+      }
+    }
   }
 }

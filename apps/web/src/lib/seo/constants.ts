@@ -394,6 +394,28 @@ export const PAGE_SEO_CONFIG = {
       'A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters.',
     keywords: ['saving workbook', 'where to find money to save', 'free savings worksheet'],
   },
+  // The four Challenges with Adelaide (docs #458 to #462): tools-resources.json › challenges.<id>.seo; English fallback.
+  'tools/resources/a-little-at-a-time': {
+    title: 'A little at a time: free saving challenge (PDF)',
+    description: 'Break a goal into small deposits that fit your life. At your own pace.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/at-my-own-pace': {
+    title: 'At my own pace: free saving challenge (PDF)',
+    description: 'Choose between different amounts, depending on what fits your life.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/a-plan-to-get-there': {
+    title: 'A plan to get there: free saving challenge (PDF)',
+    description: 'Choose a date and find a pace that works for your goal.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
+  'tools/resources/four-weeks-to-get-started': {
+    title: 'Four weeks to get started: a free money challenge (PDF)',
+    description:
+      'Four small conversations to think about money more calmly, without needing a goal.',
+    keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
+  },
   // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
   'tools/money-jobs': {
     title: 'Money Jobs Calculator',

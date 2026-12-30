@@ -40,6 +40,26 @@ function expected(locale: string): Record<string, string[]> {
       read(locale, 'tools-shared').landing.hero.kicker as string,
       read(locale, 'tools-resources').savingSpace.title as string,
     ],
+    '/tools/resources/a-little-at-a-time': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').challenges['a-little-at-a-time'].title as string,
+    ],
+    '/tools/resources/at-my-own-pace': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').challenges['at-my-own-pace'].title as string,
+    ],
+    '/tools/resources/a-plan-to-get-there': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').challenges['a-plan-to-get-there'].title as string,
+    ],
+    '/tools/resources/four-weeks-to-get-started': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').challenges['four-weeks-to-get-started'].title as string,
+    ],
     '/learn/bitcoin-history': [
       learn.home,
       learn.label,

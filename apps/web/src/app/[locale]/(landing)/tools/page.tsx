@@ -19,7 +19,7 @@ import {
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
-import { RESOURCES } from '@/lib/tools-resources/registry';
+import { RESOURCES, type Resource } from '@/lib/tools-resources/registry';
 import { resourceHeading, resourceText } from '@/lib/tools-resources/texts';
 
 export const dynamic = 'force-dynamic';
@@ -146,6 +146,22 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
     ) as Partial<Record<ToolKey, string>>,
   });
 
+  // The first workbook's card shows its whole name, as before; a stacked title stands alone.
+  const toCard = (r: Resource) => {
+    const { title, subtitle, separator } = resourceHeading(r, resourceMessages);
+    return {
+      href: r.path,
+      cover: r.editions[locale].cover,
+      coverAlt: resourceText(r, resourceMessages, 'coverAlt'),
+      kind: resourceText(r, resourceMessages, 'kind'),
+      name: separator === ': ' ? `${title}: ${subtitle}` : title,
+      about: r.group === 'challenges' ? subtitle : resourceText(r, resourceMessages, 'about'),
+      badge: resourceText(r, resourceMessages, 'badge'),
+      open: resource('workbook.open'),
+    };
+  };
+  const CHALLENGES = RESOURCES.filter((r) => r.group === 'challenges');
+
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       {indexStructuredData && <StructuredData data={[indexStructuredData]} />}
@@ -176,19 +192,11 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
             title: resource('views.materials'),
             intro: resource('intro'),
             // The first workbook's card shows its whole name, as before; a question stands alone.
-            cards: RESOURCES.map((r) => {
-              const { title, subtitle, separator } = resourceHeading(r, resourceMessages);
-              return {
-                href: r.path,
-                cover: r.editions[locale].cover,
-                coverAlt: resourceText(r, resourceMessages, 'coverAlt'),
-                kind: resourceText(r, resourceMessages, 'kind'),
-                name: separator === ': ' ? `${title}: ${subtitle}` : title,
-                about: resourceText(r, resourceMessages, 'about'),
-                badge: resourceText(r, resourceMessages, 'badge'),
-                open: resource('workbook.open'),
-              };
-            }),
+            cards: RESOURCES.filter((r) => r.group === 'workbooks').map(toCard),
+            group: {
+              title: resourceText(CHALLENGES[0], resourceMessages, 'kind'),
+              items: CHALLENGES.map(toCard),
+            },
           },
         }}
       />

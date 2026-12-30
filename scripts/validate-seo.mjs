@@ -197,19 +197,26 @@ for (const loc of LOCALES) {
   }
 }
 
-// ---------- the second free workbook (its texts sit in a block of tools-resources.json, docs #460) ----------
+// ---------- the free resources beyond the first workbook (their texts sit in blocks of tools-resources.json, docs #460,
+// #458 to #462): every block with its own seo, against its PAGE_SEO_CONFIG entry ----------
 for (const loc of LOCALES) {
   const resources = JSON.parse(read(`packages/i18n/translations/${loc}/tools-resources.json`));
-  const at = `${loc}/tools-resources.json savingSpace`;
-  const { title = '', description = '' } = resources.savingSpace?.seo ?? {};
-  if (title.length < TITLE_MIN || title.length > 80)
-    errors.push(`${at}: seo.title length ${title.length} outside ${TITLE_MIN}–80`);
-  if (description.length < DESC_MIN || description.length > 210)
-    errors.push(`${at}: seo.description length ${description.length} outside ${DESC_MIN}–210`);
-  if (title.includes('—') || description.includes('—')) errors.push(`${at}: em-dash`);
-  const fallback = entries['tools/resources/where-could-this-money-come-from'];
-  if (loc === 'en' && (fallback?.title !== title || fallback?.description !== description))
-    errors.push(`${at}: differs from its PAGE_SEO_CONFIG entry`);
+  const blocks = [
+    ['where-could-this-money-come-from', 'savingSpace', resources.savingSpace],
+    ...Object.entries(resources.challenges ?? {}).map(([id, b]) => [id, `challenges.${id}`, b]),
+  ];
+  for (const [id, name, block] of blocks) {
+    const at = `${loc}/tools-resources.json ${name}`;
+    const { title = '', description = '' } = block?.seo ?? {};
+    if (title.length < TITLE_MIN || title.length > 80)
+      errors.push(`${at}: seo.title length ${title.length} outside ${TITLE_MIN}–80`);
+    if (description.length < DESC_MIN || description.length > 210)
+      errors.push(`${at}: seo.description length ${description.length} outside ${DESC_MIN}–210`);
+    if (title.includes('—') || description.includes('—')) errors.push(`${at}: em-dash`);
+    const fallback = entries[`tools/resources/${id}`];
+    if (loc === 'en' && (fallback?.title !== title || fallback?.description !== description))
+      errors.push(`${at}: differs from its PAGE_SEO_CONFIG entry`);
+  }
 }
 
 // ---------- report ----------

@@ -124,7 +124,9 @@ export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIn
           ))}
         </nav>
 
-        {view !== 'calculators' ? <ToolsResources copy={copy.resources} /> : null}
+        {view !== 'calculators' ? (
+          <ToolsResources copy={copy.resources} compact={view === 'overview'} />
+        ) : null}
 
         {view === 'calculators' ? (
           // `#calculators`: where the calculator pages' row leads when a side has no neighbour (docs #456, LUX-11): the

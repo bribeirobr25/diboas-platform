@@ -26,12 +26,25 @@ export interface ResourceEdition {
 
 export interface Resource {
   /** Also its `PAGE_SEO_CONFIG` key, `tools/resources/<id>`, and its folder under `/assets/downloads/`. */
-  readonly id: 'adelaide-money-workbook' | 'where-could-this-money-come-from';
+  readonly id:
+    | 'adelaide-money-workbook'
+    | 'where-could-this-money-come-from'
+    | 'a-little-at-a-time'
+    | 'at-my-own-pace'
+    | 'a-plan-to-get-there'
+    | 'four-weeks-to-get-started';
   readonly path: string;
-  /** The block of `tools-resources.json` with this resource's own texts; the lines both pages share are in `workbook`. */
-  readonly texts: 'workbook' | 'savingSpace';
+  /**
+   * The block of `tools-resources.json` with this resource's own texts; the lines every page shares are in `workbook`.
+   * A challenge's block is `challenges.<id>` (docs #458 to #462).
+   */
+  readonly texts: 'workbook' | 'savingSpace' | 'challenge';
   /** Where its search and share texts are, in the same file. */
-  readonly seo: 'seo' | 'savingSpace.seo';
+  readonly seo: 'seo' | 'savingSpace.seo' | 'challenge';
+  /** "name: subtitle" on one line (the first workbook), or a title with a sentence below it (docs #460, #458 to #462). */
+  readonly headingStyle: 'joined' | 'stacked';
+  /** Where the Money Tools index lists it: a workbook card, or an item of the "Challenges with Adelaide" group. */
+  readonly group: 'workbooks' | 'challenges';
   readonly pages: number;
   /** Digital edition's form fields, as counted by WORKBOOK-1. */
   readonly fields: number;
@@ -68,6 +81,8 @@ export const WORKBOOK = {
   path: ROUTES.TOOLS_WORKBOOK,
   texts: 'workbook',
   seo: 'seo',
+  headingStyle: 'joined',
+  group: 'workbooks',
   pages: 12,
   fields: 46,
   editions: {
@@ -130,6 +145,8 @@ export const SAVING_SPACE_WORKBOOK = {
   path: ROUTES.TOOLS_SAVING_SPACE_WORKBOOK,
   texts: 'savingSpace',
   seo: 'savingSpace.seo',
+  headingStyle: 'stacked',
+  group: 'workbooks',
   pages: 10,
   fields: 19,
   editions: {
@@ -184,5 +201,258 @@ export const SAVING_SPACE_WORKBOOK = {
   },
 } as const satisfies Resource;
 
-/** In the order the Money Tools index shows them: the first workbook stays the featured card. */
-export const RESOURCES: readonly Resource[] = [WORKBOOK, SAVING_SPACE_WORKBOOK];
+/** The four "Challenges with Adelaide" (docs #458, #459, #461, #462): the founder's approved files and names. */
+
+export const CHALLENGE_A_LITTLE_AT_A_TIME = {
+  id: 'a-little-at-a-time',
+  path: ROUTES.TOOLS_CHALLENGE_A_LITTLE_AT_A_TIME,
+  texts: 'challenge',
+  seo: 'challenge',
+  headingStyle: 'stacked',
+  group: 'challenges',
+  pages: 3,
+  fields: 56,
+  editions: {
+    en: edition('a-little-at-a-time', 'en', {
+      digital: [
+        'Challenges-with-Adelaide-A-little-at-a-time-EN-Digital-Fillable',
+        116879,
+        '5711d5d07012622b01b109604d0c1c555f048008be218d59c4c3a76371757f69',
+      ],
+      print: [
+        'Challenges-with-Adelaide-A-little-at-a-time-EN-Print-A4',
+        84999,
+        '02b2518f312bb66a2a6de304ebe76434cd487f0055529853a6d09790ef182f24',
+      ],
+    }),
+    'pt-BR': edition('a-little-at-a-time', 'pt-BR', {
+      digital: [
+        'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Digital-Preenchivel',
+        117744,
+        '0a40d1d575ed48afac1c02aa6e615dddd0fe6a4ba1c434da70fa7efdb2d428d7',
+      ],
+      print: [
+        'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Impressao-A4',
+        85700,
+        'e85917f8c951b6ef87ab0f50758e694d6ca99d98aa3f3736fd9be4449e5e76d2',
+      ],
+    }),
+    es: edition('a-little-at-a-time', 'es', {
+      digital: [
+        'Desafios-con-Adelaide-Poco-a-poco-ES-Digital-Rellenable',
+        118073,
+        'bfadf295a0e4427b1e9789e784edefabfdcded0af236307c9c2d5b62411332d9',
+      ],
+      print: [
+        'Desafios-con-Adelaide-Poco-a-poco-ES-Impresion-A4',
+        85882,
+        '15272a8720ca541d75ec7a12996249fbfaef8287b52ee4e550cabf2531a0b03a',
+      ],
+    }),
+    de: edition('a-little-at-a-time', 'de', {
+      digital: [
+        'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Digital-Ausfuellbar',
+        118463,
+        'c743aed151dca3b2bb5f449dcd8e780e14df5a65716040a027b522e17abf800b',
+      ],
+      print: [
+        'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Druck-A4',
+        85869,
+        '5da14f8abd89e11b227d1d691ab835ff8f63f7b794f2cf151c3244373b54ea15',
+      ],
+    }),
+  },
+} as const satisfies Resource;
+
+export const CHALLENGE_AT_MY_OWN_PACE = {
+  id: 'at-my-own-pace',
+  path: ROUTES.TOOLS_CHALLENGE_AT_MY_OWN_PACE,
+  texts: 'challenge',
+  seo: 'challenge',
+  headingStyle: 'stacked',
+  group: 'challenges',
+  pages: 4,
+  fields: 81,
+  editions: {
+    en: edition('at-my-own-pace', 'en', {
+      digital: [
+        'Challenges-with-Adelaide-At-my-own-pace-EN-Digital-Fillable',
+        137797,
+        '892559da7c5b677e18233ff937dd81e1ed1b2cc6d814f1590e1715c9505b6708',
+      ],
+      print: [
+        'Challenges-with-Adelaide-At-my-own-pace-EN-Print-A4',
+        83586,
+        'a77ccc56fe764a39c7cbd11cffe8cad4c29bb90a38a0235472429fd4b632cc71',
+      ],
+    }),
+    'pt-BR': edition('at-my-own-pace', 'pt-BR', {
+      digital: [
+        'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Digital-Preenchivel',
+        139772,
+        '325f8a45b122f5e16243e53b4d6fc25b69b32de212b8d2c368573ab3cca87129',
+      ],
+      print: [
+        'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Impressao-A4',
+        84409,
+        'dfaaefbe439d1cee628cdd4427cc12a50512abf5dc10465fded21722e9af1e12',
+      ],
+    }),
+    es: edition('at-my-own-pace', 'es', {
+      digital: [
+        'Desafios-con-Adelaide-A-mi-ritmo-ES-Digital-Rellenable',
+        138979,
+        '07b113387affc9fe822c09fe5834818f3e54222dc1b62c41e8bb30cd4fd05a56',
+      ],
+      print: [
+        'Desafios-con-Adelaide-A-mi-ritmo-ES-Impresion-A4',
+        84290,
+        '5148d427b221e6eabc393f6fab177d0db9dd2896514163bb40922cd15289a260',
+      ],
+    }),
+    de: edition('at-my-own-pace', 'de', {
+      digital: [
+        'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Digital-Ausfuellbar',
+        139243,
+        'fca58dd15353514b4ff5c76a69a0453eee4575c4a41af9d98bc56ea3e5d2c2f9',
+      ],
+      print: [
+        'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Druck-A4',
+        84305,
+        '9d3623fd6dde9616aa7883ebfe7af6de94b4094c9378aaedf3a78ac706222f02',
+      ],
+    }),
+  },
+} as const satisfies Resource;
+
+export const CHALLENGE_A_PLAN_TO_GET_THERE = {
+  id: 'a-plan-to-get-there',
+  path: ROUTES.TOOLS_CHALLENGE_A_PLAN_TO_GET_THERE,
+  texts: 'challenge',
+  seo: 'challenge',
+  headingStyle: 'stacked',
+  group: 'challenges',
+  pages: 3,
+  fields: 45,
+  editions: {
+    en: edition('a-plan-to-get-there', 'en', {
+      digital: [
+        'Challenges-with-Adelaide-A-plan-to-get-there-EN-Digital-Fillable',
+        119551,
+        '7e5c63d234e1f55d1a384f6a5d991567641e500d5717ea3aed3b4cecb458cea5',
+      ],
+      print: [
+        'Challenges-with-Adelaide-A-plan-to-get-there-EN-Print-A4',
+        78440,
+        'd19841b780a5fa3ff0173180c8986a606acd3fd2eed311ae130ecf2fac4e1f49',
+      ],
+    }),
+    'pt-BR': edition('a-plan-to-get-there', 'pt-BR', {
+      digital: [
+        'Desafios-com-Adelaide-Um-plano-ate-la-PT-BR-Digital-Preenchivel',
+        120390,
+        '99c61f81f797a2958ab2269783fd40da29a777f43656db8eedeeb05f49f676db',
+      ],
+      print: [
+        'Desafios-com-Adelaide-Um-plano-ate-la-PT-BR-Impressao-A4',
+        79227,
+        '930bd370dda71299a06f2f52246390880e60c23622e629ec90113afd0c75e6ec',
+      ],
+    }),
+    es: edition('a-plan-to-get-there', 'es', {
+      digital: [
+        'Desafios-con-Adelaide-Un-plan-para-llegar-ES-Digital-Rellenable',
+        120573,
+        '5a4e59dad55274a283c00120db45a88d51feb4af3620d1fcfaf6799b896900d1',
+      ],
+      print: [
+        'Desafios-con-Adelaide-Un-plan-para-llegar-ES-Impresion-A4',
+        79318,
+        'd772130c22b999a7c7603411720eb10df68617d8fcf540aacb640d7d6ac5dfe6',
+      ],
+    }),
+    de: edition('a-plan-to-get-there', 'de', {
+      digital: [
+        'Spar-Challenges-mit-Adelaide-Ein-Plan-bis-dahin-DE-Digital-Ausfuellbar',
+        120587,
+        '9c20fb5a211cd8d9784091d48b79a6e64b6175d0ba29e29366c4dd1405833c12',
+      ],
+      print: [
+        'Spar-Challenges-mit-Adelaide-Ein-Plan-bis-dahin-DE-Druck-A4',
+        79249,
+        '75b23d9a9cb8946070199c0ec14b9c3f9bebd29c3f908fa94aeeee4d32251dde',
+      ],
+    }),
+  },
+} as const satisfies Resource;
+
+export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
+  id: 'four-weeks-to-get-started',
+  path: ROUTES.TOOLS_CHALLENGE_FOUR_WEEKS,
+  texts: 'challenge',
+  seo: 'challenge',
+  headingStyle: 'stacked',
+  group: 'challenges',
+  pages: 3,
+  fields: 8,
+  editions: {
+    en: edition('four-weeks-to-get-started', 'en', {
+      digital: [
+        'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Digital-Fillable',
+        88031,
+        '08f6bb89bc8c4e6ec8300504a9536abab334e3e4031b8d935100741baec60885',
+      ],
+      print: [
+        'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Print-A4',
+        78592,
+        'd63427973646be8b7ca4a57d6c70840ea13ca170aace1053b7d25ba9cd29ecdc',
+      ],
+    }),
+    'pt-BR': edition('four-weeks-to-get-started', 'pt-BR', {
+      digital: [
+        'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Digital-Preenchivel',
+        88578,
+        'd8f91f5ed4c15e4c40b02900965b063109b41332d4e704a978d493065358408e',
+      ],
+      print: [
+        'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Impressao-A4',
+        79196,
+        'e4bc6eeeb8bfe5d74c4d61f0c408cb1d7a42f4339d4d63bb1c9a37e2497745d5',
+      ],
+    }),
+    es: edition('four-weeks-to-get-started', 'es', {
+      digital: [
+        'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Digital-Rellenable',
+        88542,
+        '86d0eae218478f5441062ab02e58b5e1abceb80cb77964eae73421973215246c',
+      ],
+      print: [
+        'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Impresion-A4',
+        79097,
+        '76d4379fcc190ae31439a3bfe3dc84cfcd6cb7c165f651d20288fcef7eb6b624',
+      ],
+    }),
+    de: edition('four-weeks-to-get-started', 'de', {
+      digital: [
+        'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Digital-Ausfuellbar',
+        88613,
+        'd181b2613bc4d8bc202bd3fd4181b7cc5c24b1f92650b0d1b7f816d8e3291d42',
+      ],
+      print: [
+        'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Druck-A4',
+        79098,
+        'ef96cc95058fc2f422f1ecee90551c26e144e77e0955525cbde9e74c49bf7edf',
+      ],
+    }),
+  },
+} as const satisfies Resource;
+
+/** In the order the Money Tools index shows them: the first workbook stays the featured card, the challenges 01 to 04. */
+export const RESOURCES: readonly Resource[] = [
+  WORKBOOK,
+  SAVING_SPACE_WORKBOOK,
+  CHALLENGE_A_LITTLE_AT_A_TIME,
+  CHALLENGE_AT_MY_OWN_PACE,
+  CHALLENGE_A_PLAN_TO_GET_THERE,
+  CHALLENGE_FOUR_WEEKS_TO_GET_STARTED,
+];

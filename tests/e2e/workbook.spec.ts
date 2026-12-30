@@ -71,6 +71,12 @@ const FACTS: Record<(typeof LOCALES)[number], [digital: string, print: string]> 
 };
 /** "Where could this money come from?" (docs #460): the approved names and hashes, and the facts each button reads. */
 const PAGE2 = '/tools/resources/where-could-this-money-come-from';
+const CHALLENGE_IDS = [
+  'a-little-at-a-time',
+  'at-my-own-pace',
+  'a-plan-to-get-there',
+  'four-weeks-to-get-started',
+] as const;
 const FILES2: typeof FILES = {
   en: [
     [
@@ -121,7 +127,200 @@ const FACTS2: typeof FACTS = {
 };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Texts = any;
-/** Both workbooks: each page's own texts, heading and search texts; the shared lines are the first one's. */
+/** The four challenges (docs #458 to #462): the approved names and hashes, and the facts each button reads. */
+const FILES_C1: typeof FILES = {
+  en: [
+    [
+      'Challenges-with-Adelaide-A-little-at-a-time-EN-Digital-Fillable.pdf',
+      '5711d5d07012622b01b109604d0c1c555f048008be218d59c4c3a76371757f69',
+    ],
+    [
+      'Challenges-with-Adelaide-A-little-at-a-time-EN-Print-A4.pdf',
+      '02b2518f312bb66a2a6de304ebe76434cd487f0055529853a6d09790ef182f24',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Digital-Preenchivel.pdf',
+      '0a40d1d575ed48afac1c02aa6e615dddd0fe6a4ba1c434da70fa7efdb2d428d7',
+    ],
+    [
+      'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Impressao-A4.pdf',
+      'e85917f8c951b6ef87ab0f50758e694d6ca99d98aa3f3736fd9be4449e5e76d2',
+    ],
+  ],
+  es: [
+    [
+      'Desafios-con-Adelaide-Poco-a-poco-ES-Digital-Rellenable.pdf',
+      'bfadf295a0e4427b1e9789e784edefabfdcded0af236307c9c2d5b62411332d9',
+    ],
+    [
+      'Desafios-con-Adelaide-Poco-a-poco-ES-Impresion-A4.pdf',
+      '15272a8720ca541d75ec7a12996249fbfaef8287b52ee4e550cabf2531a0b03a',
+    ],
+  ],
+  de: [
+    [
+      'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Digital-Ausfuellbar.pdf',
+      'c743aed151dca3b2bb5f449dcd8e780e14df5a65716040a027b522e17abf800b',
+    ],
+    [
+      'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Druck-A4.pdf',
+      '5da14f8abd89e11b227d1d691ab835ff8f63f7b794f2cf151c3244373b54ea15',
+    ],
+  ],
+};
+const FACTS_C1: typeof FACTS = {
+  en: ['PDF · 117 KB · English', 'PDF · 85 KB · English'],
+  'pt-BR': ['PDF · 118 KB · Português (Brasil)', 'PDF · 86 KB · Português (Brasil)'],
+  es: ['PDF · 118 KB · Español', 'PDF · 86 KB · Español'],
+  de: ['PDF · 118 KB · Deutsch', 'PDF · 86 KB · Deutsch'],
+};
+const FILES_C2: typeof FILES = {
+  en: [
+    [
+      'Challenges-with-Adelaide-At-my-own-pace-EN-Digital-Fillable.pdf',
+      '892559da7c5b677e18233ff937dd81e1ed1b2cc6d814f1590e1715c9505b6708',
+    ],
+    [
+      'Challenges-with-Adelaide-At-my-own-pace-EN-Print-A4.pdf',
+      'a77ccc56fe764a39c7cbd11cffe8cad4c29bb90a38a0235472429fd4b632cc71',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Digital-Preenchivel.pdf',
+      '325f8a45b122f5e16243e53b4d6fc25b69b32de212b8d2c368573ab3cca87129',
+    ],
+    [
+      'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Impressao-A4.pdf',
+      'dfaaefbe439d1cee628cdd4427cc12a50512abf5dc10465fded21722e9af1e12',
+    ],
+  ],
+  es: [
+    [
+      'Desafios-con-Adelaide-A-mi-ritmo-ES-Digital-Rellenable.pdf',
+      '07b113387affc9fe822c09fe5834818f3e54222dc1b62c41e8bb30cd4fd05a56',
+    ],
+    [
+      'Desafios-con-Adelaide-A-mi-ritmo-ES-Impresion-A4.pdf',
+      '5148d427b221e6eabc393f6fab177d0db9dd2896514163bb40922cd15289a260',
+    ],
+  ],
+  de: [
+    [
+      'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Digital-Ausfuellbar.pdf',
+      'fca58dd15353514b4ff5c76a69a0453eee4575c4a41af9d98bc56ea3e5d2c2f9',
+    ],
+    [
+      'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Druck-A4.pdf',
+      '9d3623fd6dde9616aa7883ebfe7af6de94b4094c9378aaedf3a78ac706222f02',
+    ],
+  ],
+};
+const FACTS_C2: typeof FACTS = {
+  en: ['PDF · 138 KB · English', 'PDF · 84 KB · English'],
+  'pt-BR': ['PDF · 140 KB · Português (Brasil)', 'PDF · 84 KB · Português (Brasil)'],
+  es: ['PDF · 139 KB · Español', 'PDF · 84 KB · Español'],
+  de: ['PDF · 139 KB · Deutsch', 'PDF · 84 KB · Deutsch'],
+};
+const FILES_C3: typeof FILES = {
+  en: [
+    [
+      'Challenges-with-Adelaide-A-plan-to-get-there-EN-Digital-Fillable.pdf',
+      '7e5c63d234e1f55d1a384f6a5d991567641e500d5717ea3aed3b4cecb458cea5',
+    ],
+    [
+      'Challenges-with-Adelaide-A-plan-to-get-there-EN-Print-A4.pdf',
+      'd19841b780a5fa3ff0173180c8986a606acd3fd2eed311ae130ecf2fac4e1f49',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Desafios-com-Adelaide-Um-plano-ate-la-PT-BR-Digital-Preenchivel.pdf',
+      '99c61f81f797a2958ab2269783fd40da29a777f43656db8eedeeb05f49f676db',
+    ],
+    [
+      'Desafios-com-Adelaide-Um-plano-ate-la-PT-BR-Impressao-A4.pdf',
+      '930bd370dda71299a06f2f52246390880e60c23622e629ec90113afd0c75e6ec',
+    ],
+  ],
+  es: [
+    [
+      'Desafios-con-Adelaide-Un-plan-para-llegar-ES-Digital-Rellenable.pdf',
+      '5a4e59dad55274a283c00120db45a88d51feb4af3620d1fcfaf6799b896900d1',
+    ],
+    [
+      'Desafios-con-Adelaide-Un-plan-para-llegar-ES-Impresion-A4.pdf',
+      'd772130c22b999a7c7603411720eb10df68617d8fcf540aacb640d7d6ac5dfe6',
+    ],
+  ],
+  de: [
+    [
+      'Spar-Challenges-mit-Adelaide-Ein-Plan-bis-dahin-DE-Digital-Ausfuellbar.pdf',
+      '9c20fb5a211cd8d9784091d48b79a6e64b6175d0ba29e29366c4dd1405833c12',
+    ],
+    [
+      'Spar-Challenges-mit-Adelaide-Ein-Plan-bis-dahin-DE-Druck-A4.pdf',
+      '75b23d9a9cb8946070199c0ec14b9c3f9bebd29c3f908fa94aeeee4d32251dde',
+    ],
+  ],
+};
+const FACTS_C3: typeof FACTS = {
+  en: ['PDF · 120 KB · English', 'PDF · 78 KB · English'],
+  'pt-BR': ['PDF · 120 KB · Português (Brasil)', 'PDF · 79 KB · Português (Brasil)'],
+  es: ['PDF · 121 KB · Español', 'PDF · 79 KB · Español'],
+  de: ['PDF · 121 KB · Deutsch', 'PDF · 79 KB · Deutsch'],
+};
+const FILES_C4: typeof FILES = {
+  en: [
+    [
+      'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Digital-Fillable.pdf',
+      '08f6bb89bc8c4e6ec8300504a9536abab334e3e4031b8d935100741baec60885',
+    ],
+    [
+      'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Print-A4.pdf',
+      'd63427973646be8b7ca4a57d6c70840ea13ca170aace1053b7d25ba9cd29ecdc',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Digital-Preenchivel.pdf',
+      'd8f91f5ed4c15e4c40b02900965b063109b41332d4e704a978d493065358408e',
+    ],
+    [
+      'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Impressao-A4.pdf',
+      'e4bc6eeeb8bfe5d74c4d61f0c408cb1d7a42f4339d4d63bb1c9a37e2497745d5',
+    ],
+  ],
+  es: [
+    [
+      'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Digital-Rellenable.pdf',
+      '86d0eae218478f5441062ab02e58b5e1abceb80cb77964eae73421973215246c',
+    ],
+    [
+      'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Impresion-A4.pdf',
+      '76d4379fcc190ae31439a3bfe3dc84cfcd6cb7c165f651d20288fcef7eb6b624',
+    ],
+  ],
+  de: [
+    [
+      'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Digital-Ausfuellbar.pdf',
+      'd181b2613bc4d8bc202bd3fd4181b7cc5c24b1f92650b0d1b7f816d8e3291d42',
+    ],
+    [
+      'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Druck-A4.pdf',
+      'ef96cc95058fc2f422f1ecee90551c26e144e77e0955525cbde9e74c49bf7edf',
+    ],
+  ],
+};
+const FACTS_C4: typeof FACTS = {
+  en: ['PDF · 88 KB · English', 'PDF · 79 KB · English'],
+  'pt-BR': ['PDF · 89 KB · Português (Brasil)', 'PDF · 79 KB · Português (Brasil)'],
+  es: ['PDF · 89 KB · Español', 'PDF · 79 KB · Español'],
+  de: ['PDF · 89 KB · Deutsch', 'PDF · 79 KB · Deutsch'],
+};
+/** Every resource: each page's own texts, heading and search texts; the shared lines are the first workbook's. */
 const RESOURCES = [
   {
     path: PAGE,
@@ -138,6 +337,42 @@ const RESOURCES = [
     own: (t: Texts) => t.savingSpace,
     heading: (t: Texts) => `${t.savingSpace.title} ${t.savingSpace.subtitle}`,
     seo: (t: Texts) => t.savingSpace.seo,
+  },
+  {
+    path: '/tools/resources/a-little-at-a-time',
+    files: FILES_C1,
+    facts: FACTS_C1,
+    own: (t: Texts) => t.challenges['a-little-at-a-time'],
+    heading: (t: Texts) =>
+      `${t.challenges['a-little-at-a-time'].title} ${t.challenges['a-little-at-a-time'].subtitle}`,
+    seo: (t: Texts) => t.challenges['a-little-at-a-time'].seo,
+  },
+  {
+    path: '/tools/resources/at-my-own-pace',
+    files: FILES_C2,
+    facts: FACTS_C2,
+    own: (t: Texts) => t.challenges['at-my-own-pace'],
+    heading: (t: Texts) =>
+      `${t.challenges['at-my-own-pace'].title} ${t.challenges['at-my-own-pace'].subtitle}`,
+    seo: (t: Texts) => t.challenges['at-my-own-pace'].seo,
+  },
+  {
+    path: '/tools/resources/a-plan-to-get-there',
+    files: FILES_C3,
+    facts: FACTS_C3,
+    own: (t: Texts) => t.challenges['a-plan-to-get-there'],
+    heading: (t: Texts) =>
+      `${t.challenges['a-plan-to-get-there'].title} ${t.challenges['a-plan-to-get-there'].subtitle}`,
+    seo: (t: Texts) => t.challenges['a-plan-to-get-there'].seo,
+  },
+  {
+    path: '/tools/resources/four-weeks-to-get-started',
+    files: FILES_C4,
+    facts: FACTS_C4,
+    own: (t: Texts) => t.challenges['four-weeks-to-get-started'],
+    heading: (t: Texts) =>
+      `${t.challenges['four-weeks-to-get-started'].title} ${t.challenges['four-weeks-to-get-started'].subtitle}`,
+    seo: (t: Texts) => t.challenges['four-weeks-to-get-started'].seo,
   },
 ] as const;
 const expectCover = async (
@@ -235,7 +470,8 @@ for (const r of RESOURCES)
         await expect(link).toHaveAttribute('href', new RegExp(`/${r.files[locale][i][0]}$`));
       }
       for (const text of [
-        r.own(t).about,
+        // A challenge's description is its subtitle, said once (plan L32).
+        r.own(t).about ?? r.own(t).subtitle,
         r.own(t).badge,
         w.choose,
         w.inApp,
@@ -317,7 +553,7 @@ for (const locale of LOCALES) {
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('[data-section] a')).toHaveCount(11);
     // The featured first card, then the second; one visible label, a name of its own for each link.
-    const cards = page.locator('[data-section-id="tool_resources"] li');
+    const cards = page.locator('[data-section-id="tool_resources"] > ul > li');
     await expect(cards).toHaveCount(2);
     for (const [n, [path, name]] of [
       [PAGE, t.workbook.name],
@@ -328,6 +564,19 @@ for (const locale of LOCALES) {
       await expect(link).toHaveAccessibleName(`${t.workbook.open}: ${name}`);
       await expect(cards.nth(n).getByRole('heading', { level: 3 })).toHaveText(name);
     }
+    // Then the challenges as one group (docs #458 to #462): the series name once, each title its own link; on the
+    // Overview titles only, so the calculators stay near the top.
+    const group = page.locator('#free-resources-challenges').locator('..');
+    await expect(page.locator('#free-resources-challenges')).toHaveText(
+      t.challenges['a-little-at-a-time'].kind
+    );
+    const items = group.getByRole('heading', { level: 4 }).getByRole('link');
+    await expect(items).toHaveCount(4);
+    for (const [n, id] of CHALLENGE_IDS.entries()) {
+      await expect(items.nth(n)).toHaveAttribute('href', `/${locale}/tools/resources/${id}`);
+      await expect(items.nth(n)).toHaveAccessibleName(t.challenges[id].title);
+    }
+    await expect(group.locator('img')).toHaveCount(0);
     const links = views(page, locale).getByRole('link');
     expect(
       await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))
@@ -383,10 +632,11 @@ for (const locale of LOCALES) {
 test('should show the first download button above the open cookie bar on a short phone screen', async ({
   page,
 }) => {
+  test.setTimeout(150_000); // every resource page in four languages
   // The height a page gets inside Instagram; the bar is measured open, as a first-time visitor meets it.
   await page.setViewportSize({ width: 390, height: 660 });
   // Both workbooks: the second's heading is taller (its subtitle has a line of its own; German is the longest).
-  for (const [locale, path] of LOCALES.flatMap((l) => [PAGE, PAGE2].map((p) => [l, p] as const))) {
+  for (const [locale, path] of LOCALES.flatMap((l) => RESOURCES.map((r) => [l, r.path] as const))) {
     await open(page, `/${locale}${path}`);
     const bar = page.getByRole('dialog');
     await expect(bar).toBeVisible();

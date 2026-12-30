@@ -46,5 +46,51 @@
       "title": "¿De dónde podría salir ese dinero? Cuaderno gratuito",
       "description": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa."
     }
+  },
+  "challenges": {
+    "a-little-at-a-time": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Poco a poco",
+      "subtitle": "Divide una meta en pequeños aportes que encajen en tu vida. A tu ritmo.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: una tarjeta con seis pasos numerados, tres marcados, un lápiz y monedas.",
+      "seo": {
+        "title": "Poco a poco: desafío de ahorro gratuito (PDF)",
+        "description": "Divide una meta en pequeños aportes que encajen en tu vida. A tu ritmo."
+      }
+    },
+    "at-my-own-pace": {
+      "kind": "Desafíos con Adelaide",
+      "title": "A mi ritmo",
+      "subtitle": "Elige entre distintas cantidades, según lo que encaje en tu vida.",
+      "badge": "Gratis · PDF · 4 páginas",
+      "coverAlt": "Portada del desafío: tres tarjetas con cantidades distintas para elegir.",
+      "seo": {
+        "title": "A mi ritmo: desafío de ahorro gratuito (PDF)",
+        "description": "Elige entre distintas cantidades, según lo que encaje en tu vida."
+      }
+    },
+    "a-plan-to-get-there": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Un plan para llegar",
+      "subtitle": "Elige una fecha y encuentra un ritmo que te permita alcanzar tu meta.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: un calendario de doce meses con los primeros meses marcados.",
+      "seo": {
+        "title": "Un plan para llegar: desafío de ahorro gratuito (PDF)",
+        "description": "Elige una fecha y encuentra un ritmo que te permita alcanzar tu meta."
+      }
+    },
+    "four-weeks-to-get-started": {
+      "kind": "Desafíos con Adelaide",
+      "title": "Cuatro semanas para empezar",
+      "subtitle": "Cuatro pequeñas conversaciones para mirar el dinero con más calma, sin necesidad de tener una meta.",
+      "badge": "Gratis · PDF · 3 páginas",
+      "coverAlt": "Portada del desafío: cuatro pasos numerados, cada uno con un pequeño dibujo.",
+      "seo": {
+        "title": "Cuatro semanas para empezar: desafío gratuito (PDF)",
+        "description": "Cuatro pequeñas conversaciones para mirar el dinero con más calma, sin necesidad de tener una meta."
+      }
+    }
   }
 }

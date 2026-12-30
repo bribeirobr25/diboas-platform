@@ -12,6 +12,10 @@ const NAMES: Record<string, string> = { '': 'b2c', business: 'b2b' };
 const RESOURCE_PAGES = [
   'tools/resources/adelaide-money-workbook',
   'tools/resources/where-could-this-money-come-from',
+  'tools/resources/a-little-at-a-time',
+  'tools/resources/at-my-own-pace',
+  'tools/resources/a-plan-to-get-there',
+  'tools/resources/four-weeks-to-get-started',
 ];
 
 let entries: { path: string; image: string }[];

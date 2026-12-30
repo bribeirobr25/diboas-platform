@@ -149,6 +149,14 @@
       "screenCapture": "./pa11y-screenshots/tools-saving-space-de.png"
     },
     {
+      "url": "http://localhost:3000/en/tools/resources/a-little-at-a-time",
+      "screenCapture": "./pa11y-screenshots/tools-challenge.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/resources/a-little-at-a-time",
+      "screenCapture": "./pa11y-screenshots/tools-challenge-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools/money-jobs",
       "screenCapture": "./pa11y-screenshots/tools-money-jobs.png"
     },

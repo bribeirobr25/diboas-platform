@@ -25,6 +25,10 @@ const TOOLS = [
   '/money-jobs',
   '/resources/adelaide-money-workbook',
   '/resources/where-could-this-money-come-from',
+  '/resources/a-little-at-a-time',
+  '/resources/at-my-own-pace',
+  '/resources/a-plan-to-get-there',
+  '/resources/four-weeks-to-get-started',
 ] as const;
 
 /** The series as a JSON key (escaped inside the RSC payload); a prose mention is not it. */

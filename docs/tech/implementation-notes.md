@@ -1666,6 +1666,7 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
   `DownloadLink.tsx`. After an approved change of text or picture, update that block's or picture's value in
   `REVIEWED_TEXTS` / `REVIEWED_PICTURES` (`WORKBOOK-1`), for that language only. The fingerprints are per block, so a new
   resource leaves the existing blocks' values as they were.
+- **The four challenges** (docs #458, #459, #461, #462) use the same page: their texts sit under `challenges.<id>` (read with the template `tools-resources.challenges.${id}.${key}`, kept equal to the registry by a test both ways), their heading is stacked (`headingStyle`), and the index lists them as one "Challenges with Adelaide" group (titles only on the Overview, so the calculators stay near the top on a phone). The approved German cover line of challenge 04 keeps its dash, pinned in `punctuationDashes.test.ts` and `workbook.test.ts`.
 - **Its active-content check reads PDF names where they end** (whitespace or a delimiter): `/JS3K` inside encoded image
   data is another name, not a script key.
 - **No "Money tools by Adelaide" strip** (docs #456, LUX-10 to LUX-12): it stood in `tools/layout.tsx` and also kept the pages clear of the fixed header. Each tools page now clears the header itself (`ToolPage`'s and the workbook's `.page`, with the desktop rule too), `/tools` is full-bleed under the header like Home, and no future resource page brings the strip back (`toolsRow.spec.ts`).
