@@ -19,12 +19,20 @@
       "function reached18(g){\n if(g.cycle||g.k!==2||g.p<g.target||g.milestone===g.target)return\n g.milestone=g.target;event18(g,'reached',g.target)\n}"
     ],
     [
-      " const now=stamp5();pay5(g,q.a,at.x,now);reached18(g,now);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=now;",
-      " pay5(g,q.a,at.x);reached18(g);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=stamp5();"
+      "const end5=(r,rc,how,now=stamp5())=>{r.st=how;r.at1=now;",
+      "const end5=(r,rc,how)=>{r.st=how;r.at1=stamp5();"
+    ],
+    [
+      " const now=stamp5();pay5(g,q.a,at.x,now);reached18(g,now);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=now;\n if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed',now);",
+      " pay5(g,q.a,at.x);reached18(g);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=stamp5();\n if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');"
     ],
     [
       "const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g,now);g.rev++;",
       "const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g);g.rev++;"
+    ],
+    [
+      " r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});\n if(v.C+at.a===r.target)end5(r,rc,'completed',now);",
+      " r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});\n if(v.C+at.a===r.target)end5(r,rc,'completed');"
     ]
   ]
 }

@@ -670,7 +670,7 @@ function edit5(id,rev,fn){return (goals,recs)=>{
  r.rev++;const changes={ch1:d};if(out.rc&&r.mode==='l')changes.rc1=rc;return out.raw!=null?{raw:out.raw,changes}:{changes}
 }}
 const rev5=(r,target,at=stamp5())=>{const v={at,target};if(r.revs.length<n5)r.revs.push(v);else r.revs[r.revs.length-1]=v};
-const end5=(r,rc,how)=>{r.st=how;r.at1=stamp5();for(const c of rc)if(c.run===r.id&&c.state!=='gone')c.state='closed'};
+const end5=(r,rc,how,now=stamp5())=>{r.st=how;r.at1=now;for(const c of rc)if(c.run===r.id&&c.state!=='gone')c.state='closed'};
 // standalone CH-01/02: mark or correct a square while the run is active; no credits move
 const mark5=(id,rev,i)=>edit5(id,rev,(r,goals,rc)=>{
  const q=r.grid&&r.grid[i];if(r.mode!=='s'||r.st!=='active'||!q||q.u||q.d){why5='changed';return null}
@@ -697,7 +697,7 @@ function pay5b(at){return edit5(at.run,at.runRev,(r,goals,rc,d)=>{
  const now=stamp5();pay5(g,q.a,at.x,now);reached18(g,now);g.rev++;
  rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});
  q.d=1;q.x=at.x;q.at=now;
- if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');
+ if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed',now);
  return {raw:JSON.stringify(goals),rc:true}
 })}
 // linked CH-03: an amount up to what is still to practise, the goal's room and the free credits; one clock read (plan P39 §7)
@@ -712,7 +712,7 @@ function pay6b(at){return edit5(at.run,at.runRev,(r,goals,rc,d)=>{
  const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g,now);g.rev++;
  rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});
  r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});
- if(v.C+at.a===r.target)end5(r,rc,'completed');
+ if(v.C+at.a===r.target)end5(r,rc,'completed',now);
  return {raw:JSON.stringify(goals),rc:true}
 })}
 // after "unknown": only the fresh state decides. The same x found with its receipt: it was saved, never pay again

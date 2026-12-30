@@ -1352,6 +1352,151 @@ for (const tz of ['Europe/Berlin', 'America/New_York'] as const)
     });
   });
 
+// Audit of #1203 (adopted): pays that FILL their goal and COMPLETE their run, across local midnight. "Goal reached", the
+// pay event, the entry or square, the month and the run's end ("Ended" on the summary and the card) are one moment.
+for (const tz of ['Europe/Berlin', 'America/New_York'] as const)
+  test.describe(`P39-L1 filling · ${tz}`, () => {
+    test.use({ timezoneId: tz });
+    test(`P39-L1 · ${tz} · linked pays that fill the goal and complete the run: goal reached = pay = entry = month = the run's end; old builds read it`, async ({
+      context,
+    }) => {
+      test.setTimeout(300_000);
+      const p = await tab(context);
+      await p.clock.install({ time: new Date(2027, 0, 31, 12) });
+      await p.reload();
+      await ready(p);
+      await p.evaluate(TICK);
+      const midnight = await p.evaluate(() => new Date(2027, 1, 1).getTime());
+      const day = (ms: number) =>
+        p.evaluate((ms) => {
+          const x = new Date(ms);
+          return (
+            x.getFullYear() +
+            '-' +
+            String(x.getMonth() + 1).padStart(2, '0') +
+            '-' +
+            String(x.getDate()).padStart(2, '0')
+          );
+        }, ms);
+      const cal: Record<string, number> = {};
+      const names: string[] = [];
+      let crossed = 0;
+      for (let k = 0; k <= 4; k++) {
+        const ids = [] as string[];
+        for (const n of ['A', 'B', 'C']) {
+          names.push(`${n}${k}`);
+          // 200 credits, 100 already in: the run's 100 fills it
+          ids.push(await create(p, `${n}${k}`, '200', '100', '2028', '12'));
+        }
+        expect(ids.every(Boolean), 'goals created').toBe(true);
+        await toChallenges(p);
+        await p.locator('#c5-start').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[0]}"]`).click();
+        await p.locator('#c5t').fill('100');
+        await p.locator('#c5s').fill('100');
+        await p.locator('#c5-go').click();
+        await settle(p);
+        await toChallenges(p);
+        await p.locator('#c6-start-ch02').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[1]}"]`).click();
+        await p.locator('#c6t').fill('100');
+        await p.locator('#c6m').fill('100');
+        await p.locator('#c6-go').click();
+        await settle(p);
+        await toChallenges(p);
+        await p.locator('#c6-start-ch03').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[2]}"]`).click();
+        await p.locator('#c6t').fill('100');
+        await p.locator('#c6-go').click();
+        await settle(p);
+        for (const [t, gi] of [
+          ['ch01', 0],
+          ['ch02', 1],
+          ['ch03', 2],
+        ] as const) {
+          const run = await runOf(p, t);
+          await p.evaluate(() => ((window as any).__base = null));
+          await p.evaluate((id) => go('chrun', { run: id }), run.id);
+          if (t === 'ch03') {
+            await p.locator('#c6a').fill('100');
+            await p.locator('#c6-rec').click();
+          } else {
+            const sq = run.grid.length - 1;
+            for (let i = 0; i < sq; i++) {
+              await p.locator(`#c5q-${i}`).click();
+              await accept(p);
+              await p.evaluate((id) => go('chrun', { run: id }), run.id);
+            }
+            await p.locator(`#c5q-${sq}`).click();
+          }
+          await expect(p.locator('#dialog151')).toBeVisible();
+          // the first round finds where the pay's moment lands; later rounds put it on the minutes before midnight
+          const m = k === 0 ? 0 : (cal[t] ?? 0) + k - 1;
+          await p.evaluate(
+            (b) => {
+              (window as any).__base = b;
+              (window as any).__tick = 60_000;
+            },
+            midnight - m * 60_000
+          );
+          await p.locator('#dialog151 .primary').click();
+          await settle(p);
+          const last = await p.evaluate(() => {
+            const b = (window as any).__base;
+            (window as any).__base = null;
+            return b - 60_000;
+          });
+          const d = await dump(p);
+          const g = d.goals.find((x: any) => x.id === ids[gi]);
+          const r = d.ch1.find((x: any) => x.id === run.id);
+          const pays = g.events.filter((e: any) => e.op === 'pay' && e.x);
+          const P = pays.at(-1);
+          const reached = g.events.filter((e: any) => e.op === 'reached');
+          const got = {
+            pay: await day(P.at),
+            reached: reached.map((e: any) => e.at === P.at),
+            entry: t === 'ch03' ? r.got.at(-1).day : await day(r.grid.at(-1).at),
+            // the page's own calendar (its time zone), never the test runner's
+            month: await p.evaluate(
+              (ms) => new Date(ms).getFullYear() * 12 + new Date(ms).getMonth(),
+              P.at
+            ),
+            st: r.st,
+            end: r.at1 === P.at,
+          };
+          if (k === 0) cal[t] = Math.round((P.at - midnight) / 60_000);
+          if (got.pay !== (await day(last))) crossed++;
+          expect(g.p, `${tz} ${t} k=${k} filled`).toBe(g.target);
+          expect(
+            [got.reached, got.entry, g.paid, got.st, got.end],
+            `${tz} ${t} k=${k} (pay ${got.pay})`
+          ).toEqual([[true], got.pay, got.month, 'completed', true]);
+          // the summary and the card say the same "Ended" day as the pay
+          expect(await day(r.at1)).toBe(got.pay);
+          expect(d.rc1.filter((c: any) => c.goal === ids[gi])).toHaveLength(pays.length);
+        }
+      }
+      // midnight fell between the pay's moment and a later read in some rounds (not vacuous)
+      expect(crossed).toBeGreaterThan(0);
+      expect(p.errs).toEqual([]);
+      await serveOld(context);
+      for (const b of [2090, 2081, 208, 207] as const) {
+        const o = await tab(context, b);
+        expect(
+          await o.evaluate(() => (typeof rec7 === 'undefined' ? [] : rec7.damaged)),
+          `${b}`
+        ).toEqual([]);
+        await o.evaluate(() => go('goals', { global: true }));
+        for (const n of names) await expect(o.locator('#app'), `${b} ${n}`).toContainText(n);
+        expect(o.errs, `${b}`).toEqual([]);
+        await o.close();
+      }
+    });
+  });
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
   pop151: any,
