@@ -18,6 +18,7 @@
     "open": "Ver el cuaderno gratuito",
     "coverAlt": "Portada del cuaderno: un cuaderno abierto con un gráfico, una taza de café, una planta, un lápiz y monedas.",
     "choose": "¿Cómo prefieres usarlo?",
+    "helpLabel": "Uso, ayuda y accesibilidad",
     "digital": {
       "action": "Descargar PDF rellenable",
       "help": "Descárgalo, complétalo con un lector de PDF compatible y guárdalo en tu dispositivo. Tus respuestas quedan en el archivo; no se envían a diBoaS."

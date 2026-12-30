@@ -18,6 +18,7 @@
     "open": "See the free workbook",
     "coverAlt": "Workbook cover: an open notebook with a chart, a cup of coffee, a plant, a pencil and coins.",
     "choose": "How would you like to use it?",
+    "helpLabel": "Use, help and accessibility",
     "digital": {
       "action": "Download fillable PDF",
       "help": "Download, fill it in with a compatible PDF reader, and save it on your device. Your answers stay in the file; they are not sent to diBoaS."

@@ -1,11 +1,14 @@
 /**
- * The page of a free workbook (docs #427, #460): what it is, and two ways to use it. Rendered on the server; the only
- * browser code is the download link. Its own texts come from the resource's block; the lines both pages share (how to
+ * The page of a free workbook (docs #427, #460): what it is, and two ways to use it. Rendered on the server; the browser
+ * code is the download link and the disclosure that opens for a link into it. The closing is compact (docs #456,
+ * LUX-13): help, terms of use and the note on screen readers sit in one disclosure after the buttons, word for word;
+ * only the education line stays in view. Its own texts come from the resource's block; the lines both pages share (how to
  * use it, the notes, the way back) from the first workbook's, unchanged.
  */
 import Image from 'next/image';
 import type { SupportedLocale } from '@diboas/i18n/server';
 import { LocaleLink } from '@/components/UI/LocaleLink';
+import { Disclosure } from '@/components/UI/Disclosure';
 import { LucideIcon, ArrowLeft } from '@/components/UI/LucideIcon';
 import { ROUTES } from '@/config/routes';
 import { RESOURCE_VARIANTS, type Resource } from '@/lib/tools-resources/registry';
@@ -70,7 +73,8 @@ export function ToolsWorkbook({ resource, locale, messages }: ToolsWorkbookProps
                     resource={resource.id}
                     resourceLanguage={locale}
                     variant={variant}
-                    describedBy={`workbook-${variant}-facts workbook-${variant}-help`}
+                    // The note on screen readers is read at each button, even with the disclosure closed.
+                    describedBy={`workbook-${variant}-facts workbook-${variant}-help workbook-pdf-note`}
                     className={styles.download}
                   />
                   <p id={`workbook-${variant}-facts`} className={styles.facts}>
@@ -82,21 +86,23 @@ export function ToolsWorkbook({ resource, locale, messages }: ToolsWorkbookProps
                 </li>
               ))}
             </ul>
-            <p className={styles.inApp}>{t('inApp')}</p>
           </section>
-          {/* After the buttons, so that a short phone screen shows the first one above the cookie bar. */}
-          <p className={styles.about}>{own('about')}</p>
-          <div className={styles.notes}>
+          <Disclosure id="workbook-help" title={t('helpLabel')}>
+            <p>{t('inApp')}</p>
             <p>
               {t('free')} {t('personalUse')}
             </p>
-            <p>
+            <p id="workbook-pdf-note">
               {beforeLink}
               <LocaleLink href={ROUTES.LEARN} prefetch={false}>
                 {messages['common.navigation.landing.learn']}
               </LocaleLink>
               {afterLink}
             </p>
+          </Disclosure>
+          {/* After the buttons, so that a short phone screen shows the first one above the cookie bar. */}
+          <p className={styles.about}>{own('about')}</p>
+          <div className={styles.notes}>
             <p>{t('education')}</p>
           </div>
         </div>
