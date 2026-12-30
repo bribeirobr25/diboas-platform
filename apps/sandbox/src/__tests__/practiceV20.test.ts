@@ -2045,3 +2045,615 @@ describe('P381 nav hyphens (step 15)', () => {
     expect(seen[2]).not.toBe(seen[1]);
   });
 });
+
+describe('P39 challenge family (step 16, V20.9)', () => {
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+  const between = (a: string, z: string) => {
+    const i = code.indexOf(a);
+    const j = code.indexOf(z, i);
+    expect(i, a).toBeGreaterThan(-1);
+    expect(j, z).toBeGreaterThan(i);
+    return code.slice(i, j);
+  };
+  const fnText = (name: string) => {
+    const i = code.indexOf(`function ${name}(`);
+    expect(i, name).toBeGreaterThan(-1);
+    return code.slice(i, code.indexOf('\n}\n', i) + 2);
+  };
+  const line = (re: RegExp) => re.exec(code)?.[0] ?? '';
+  /** The V20.9 challenge core run outside the page: the real link helpers, pay5 and dayKey; a clock the test sets. */
+  function core(o: { damaged?: string[]; now?: number } = {}) {
+    const src = [
+      line(/const hash193=s=>\{[^\n]*\};/),
+      line(/const prefix7=\(g,i\)=>[^\n]*;/),
+      line(/const whole7=g=>[^\n]*;/),
+      fnText('link7'),
+      line(/function pay5\(g,v,x,now\)\{[^\n]*\}/),
+      fnText('reached18'),
+      `var rec7={damaged:${JSON.stringify(o.damaged ?? [])}},generation="first",masked18=false,clock=${o.now ?? Date.UTC(2027, 0, 15, 12)};Date.now=()=>clock++;`,
+      'const dayKey=(d=new Date(Date.now()))=>d.getFullYear()*12+d.getMonth(),expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
+      'const event18=' +
+        (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
+        ';',
+      between('// ---- V20.8 challenges: CH-01 fixed steps.', '// ---- V20.8 challenge screens.'),
+    ].join('\n');
+    const scope: Record<string, any> = {};
+    runInNewContext(
+      src +
+        ';globalThis.API={vary6,win6,periods6,alloc6,end6d,last6g,day6,dN6,run5ok,ch5ok,elig5,view5,start5,mark5,fix5,close5,pay5b,pay6b,again5,check5,adjust5,finish5,rec6,drop6,review6,mark6,unlist5,runs5,why:()=>why5,setClock:t=>{clock=t},clock:()=>clock}',
+      scope
+    );
+    return scope.API;
+  }
+  const goal = (o: object = {}) => ({
+    id: 'g1',
+    k: 2,
+    p: 0,
+    target: 100000,
+    rev: 0,
+    events: [{ op: 'create', value: 0, plan: null, at: 1, label: 'G' }],
+    name: 'G',
+    ...o,
+  });
+  const rng = (seed: number) => {
+    let s = seed >>> 0;
+    return () => (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296;
+  };
+  const ch3 = (o: object = {}) => ({
+    id: 'r3',
+    t: 'ch03',
+    tv: 1,
+    seq: 1,
+    st: 'active',
+    rev: 0,
+    mode: 's',
+    goal: null,
+    cap: 100000,
+    target: 100000,
+    plans: [{ at: 10, from: '2027-01-15', to: '2027-12-31', r: 'm', same: 0, T: 100000 }],
+    got: [],
+    revs: [{ at: 10, target: 100000 }],
+    at0: 10,
+    ...o,
+  });
+
+  it('should undo to the released V20.8.1 byte for byte, changing only the named places', () => {
+    expect(sha(V2081)).toBe(P39.v2081.program);
+    expect(sha(PAGE2081.replace(PROGRAM, '/practice-v20/app.2eb85b1a0bfc2d21.js'))).toBe(
+      P39.v2081.page
+    );
+    // the touch list (plan P39 §13): the core block, the screen block, build, pay5, masking, history selector (two), erase
+    expect(P39.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
+      '// a run of this build (',
+      'let ch5busy=false,draft5',
+      'const build7=208,',
+      'function pay5(g,v,x){if(',
+      'let privateView=masked18',
+      'const sel=as5(r.s)!==r.s',
+      'if(id5(sel.run))r.run=se',
+      'mem7.clear();rt5(null);v',
+    ]);
+    expect(P39.page.map(([, was]) => was)).toEqual([
+      '#dialog151 h2,#dialog151 button{hyphens:manual}',
+    ]);
+    expect(readFileSync(join(__dirname, 'practiceV20.p39.json'), 'utf8')).toBe(
+      JSON.stringify(P39, null, 2) + '\n'
+    );
+  });
+
+  it('should add no action to the closed list and carry build 209 without raising the newer-build marker', () => {
+    const listed = (src: string) => {
+      const start = src.lastIndexOf('// Buttons. The security policy');
+      return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
+    };
+    expect(listed(program)).toEqual(listed(V2081));
+    expect(code).toContain(
+      "const build7=209,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
+    );
+    expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
+    expect(code).not.toMatch(/'op1'|'pf1'/);
+  });
+
+  it('should keep the setup template, run ids and amounts out of browser history (the selector is memory only)', () => {
+    const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
+    for (const f of ['ty:', 'run:', 'm:', 'q:', 'purpose:'])
+      expect(types.includes(`,${f}`) || types.startsWith(f), f).toBe(false);
+    expect(code).toContain('...(T6.includes(r.ty)?{ty:r.ty}:{})');
+    expect(code).toContain('if(T6.includes(sel.ty))r.ty=sel.ty}');
+    // erase clears what this increment keeps in memory: drafts, the correction, Continue, the open review
+    expect(code).toContain(
+      "mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;dr6={};once5=null;cont6.clear();rv6='';"
+    );
+  });
+
+  it('should propose a varied CH-02 grid for every feasible input (plan P39 §6.1, §22 S1-a/b/c; independent oracle)', () => {
+    const api = core();
+    expect(api.vary6(50000, 3000).grid).toEqual([
+      ...Array(5).fill(1000),
+      ...Array(5).fill(1500),
+      ...Array(5).fill(2000),
+      ...Array(5).fill(2500),
+      ...Array(5).fill(3000),
+    ]);
+    expect(api.vary6(50000, 50000).grid).toEqual([5000, 7500, 10000, 12500, 15000]); // no limit: one per level
+    expect(api.vary6(50000, 10000001).err).toBe('max'); // above the 100,000-credit cap
+    expect(api.vary6(2500, 3000, null, false).grid).toEqual([2500]); // replan: one square
+    expect(api.vary6(50000, 3000, 24).grid).toHaveLength(24);
+    const ok = (g: number[], T: number, M: number, n: number | null, initial: boolean) =>
+      Array.isArray(g) &&
+      g.reduce((a, x) => a + x, 0) === T &&
+      g.every((a) => Number.isSafeInteger(a) && a >= 1 && a <= M) &&
+      g.length <= 100 &&
+      (n == null || g.length === n) &&
+      g.every((a, i) => !i || g[i - 1] <= a) &&
+      (!initial || g.length < 2 || new Set(g).size >= 2);
+    const r = rng(39003);
+    let feasible = 0;
+    for (let i = 0; i < 4000; i++) {
+      const T = Math.round(Math.exp(Math.log(3) + r() * Math.log(1e7 / 3)));
+      const M = Math.max(
+        1,
+        Math.round(
+          Math.exp(
+            Math.log(Math.max(1, T / 300)) +
+              r() * (Math.log(T * 1.2) - Math.log(Math.max(1, T / 300)))
+          )
+        )
+      );
+      if (M > 1e7) continue;
+      const Me = M >= T ? T - 1 : M;
+      const feas =
+        Me >= 2 &&
+        Array.from({ length: 99 }, (_, k) => k + 2).some((n) => n + 1 <= T && T <= n * Me - 1);
+      const a = api.vary6(T, M);
+      if (feas) {
+        feasible++;
+        expect(ok(a.grid, T, Me, null, true), JSON.stringify([T, M, a.err])).toBe(true);
+      } else expect(a.err, JSON.stringify([T, M])).toBeTruthy();
+      const n = 2 + Math.floor(r() * 99);
+      const g = api.vary6(T, M, n);
+      if (Me >= 2 && n + 1 <= T && T <= n * Me - 1)
+        expect(ok(g.grid, T, Me, n, true), JSON.stringify([T, M, n])).toBe(true);
+      else expect(g.err, JSON.stringify([T, M, n])).toBeTruthy();
+    }
+    expect(feasible).toBeGreaterThan(3000);
+  });
+
+  it('should plan CH-03 periods on local calendar dates against a day-by-day oracle, and amounts exactly (§6.2, §6.3)', () => {
+    const api = core();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const str = (d: Date) =>
+      `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    const last = (d: Date, r: string) => {
+      if (r === 'w') return d.getUTCDay() === 0;
+      const n = new Date(d);
+      n.setUTCDate(n.getUTCDate() + 1);
+      return n.getUTCMonth() !== d.getUTCMonth();
+    };
+    const oracle = (today: string, end: string, r: string, same: boolean) => {
+      if (end < today) return 'past';
+      const t = new Date(today + 'T00:00:00Z');
+      const d = new Date(t);
+      if ((last(t, r) || today === end) && !same) {
+        if (today === end) return 'none';
+        d.setUTCDate(d.getUTCDate() + 1);
+      }
+      const ps: string[][] = [];
+      let cur: string[] | null = null;
+      while (str(d) <= end) {
+        if (!cur) cur = [str(d)];
+        if (last(d, r) || str(d) === end) {
+          cur.push(str(d));
+          ps.push(cur);
+          cur = null;
+          if (ps.length > 100) return 'many';
+        }
+        d.setUTCDate(d.getUTCDate() + 1);
+      }
+      return ps.length ? JSON.stringify(ps) : 'none';
+    };
+    let cases = 0;
+    for (let t = Date.UTC(2027, 0, 1); t <= Date.UTC(2028, 11, 31); t += 864e5 * 3) {
+      const today = str(new Date(t));
+      for (const off of [0, 1, 6, 7, 29, 30, 31, 59, 365, 366, 700, 731, 800])
+        for (const r of ['m', 'w'])
+          for (const same of [false, true]) {
+            const end = str(new Date(t + off * 864e5));
+            const w = api.win6(today, end, r, same);
+            expect(w.err ?? JSON.stringify(w.periods), `${today} ${end} ${r} ${same}`).toBe(
+              oracle(today, end, r, same)
+            );
+            if (!w.err)
+              expect(JSON.stringify(api.periods6(w.from, end, r))).toBe(JSON.stringify(w.periods));
+            cases++;
+          }
+    }
+    expect(cases).toBeGreaterThan(10000);
+    // #463 §5's exact examples
+    expect(api.alloc6(100000, 12).list).toEqual([...Array(11).fill(8333), 8337]);
+    expect(api.alloc6(1000000, 12).list).toEqual([...Array(11).fill(83333), 83337]);
+    expect(api.alloc6(2000000, 12).list).toEqual([...Array(11).fill(166667), 166663]);
+    expect(api.alloc6(60000, 12).list).toEqual(Array(12).fill(5000));
+    expect(api.alloc6(100000, 52).list).toEqual([...Array(51).fill(1923), 1927]);
+    // §22 S1-d: never a period of 0.00; the spread when the last would be <= 0
+    expect(api.alloc6(1, 3).err).toBe('small');
+    expect(api.alloc6(150, 100).list.every((a: number) => a >= 1)).toBe(true);
+    for (let T = 1; T <= 400; T++)
+      for (let n = 1; n <= 100; n++) {
+        const a = api.alloc6(T, n);
+        if (T < n) expect(a.err).toBe('small');
+        else
+          expect(
+            a.list.length === n &&
+              a.list.reduce((s: number, x: number) => s + x, 0) === T &&
+              a.list.every((x: number) => x >= 1)
+          ).toBe(true);
+      }
+    // the default end and a goal's last day
+    expect(api.end6d('2026-12-30')).toBe('2027-12-31');
+    expect(api.end6d('2027-09-30')).toBe('2027-12-31');
+    expect(api.end6d('2027-10-01')).toBe('2028-12-31');
+    expect(api.last6g({ n: 3 })).toBe('2027-03-31');
+    expect(api.last6g({ n: 14 })).toBe('2028-02-29');
+    expect(api.last6g({})).toBe(null);
+  });
+
+  it('should check every type strictly, keep newer entries, and count corrections per type (§5)', () => {
+    const api = core();
+    const made = { id: 'made', ch01: 0, ch02: 1, ch03: 1, ch04: 1 };
+    const c2 = {
+      id: 'r2',
+      t: 'ch02',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 4500,
+      target: 4500,
+      max: 3000,
+      grid: [
+        { a: 1500, d: 0 },
+        { a: 3000, d: 1, at: 5 },
+      ],
+      revs: [{ at: 1, target: 4500 }],
+      at0: 1,
+    };
+    const c4 = {
+      id: 'r4',
+      t: 'ch04',
+      tv: 1,
+      seq: 1,
+      st: 'completed',
+      rev: 4,
+      mode: 's',
+      goal: null,
+      p: [1, 2, 2, 1],
+      at0: 1,
+      at1: 9,
+    };
+    const good = [made, c2, ch3(), c4, { id: 'n9', t: 'ch02', tv: 2, seq: 9, anything: 1 }];
+    expect(api.ch5ok(good)).toBe(true);
+    const bad: [string, (d: any[]) => void][] = [
+      ['made without ch01', (d) => delete d[0].ch01],
+      ['ch02 square above its max', (d) => (d[1].grid[0].a = 3001)],
+      [
+        'two unfinished CH-04',
+        (d) => {
+          const { at1: _gone, ...open } = c4;
+          d.push(
+            { ...open, id: 'r5', seq: 2, st: 'active', p: [1, 0, 0, 0] },
+            { ...open, id: 'r6', seq: 3, st: 'paused', p: [0, 0, 0, 0] }
+          );
+          d[0].ch04 = 3;
+        },
+      ],
+      ['a CH-03 date that does not exist', (d) => (d[2].plans[0].to = '2027-02-30')],
+      ['a short date', (d) => (d[2].plans[0].from = '2027-1-5')],
+      [
+        '101 plans',
+        (d) =>
+          (d[2].plans = Array.from({ length: 101 }, (_, i) => ({ ...d[2].plans[0], at: 10 + i }))),
+      ],
+      [
+        'an entry on a plan time',
+        (d) => (d[2].got = [{ e: 'e1', a: 5, at: 10, day: '2027-01-15' }]),
+      ],
+      [
+        'entries not later than each other',
+        (d) =>
+          (d[2].got = [
+            { e: 'e1', a: 5, at: 20, day: '2027-01-15' },
+            { e: 'e2', a: 5, at: 20, day: '2027-01-15' },
+          ]),
+      ],
+      [
+        '201 entries',
+        (d) =>
+          (d[2].got = Array.from({ length: 201 }, (_, i) => ({
+            e: 'e' + i,
+            a: 1,
+            at: 20 + i,
+            day: '2027-01-15',
+          }))),
+      ],
+      [
+        'entries above the target',
+        (d) => (d[2].got = [{ e: 'e1', a: 100001, at: 20, day: '2027-01-15' }]),
+      ],
+      ['CH-04 completed with a prompt open', (d) => (d[3].p = [1, 0, 2, 1])],
+      ['seq above the count', (d) => (d[0].ch03 = 0)],
+      [
+        'the same x on two types',
+        (d) => {
+          d[1].mode = 'l';
+          d[1].goal = 'g1';
+          d[1].grid[1].x = 'x1';
+          d[2].mode = 'l';
+          d[2].goal = 'g2';
+          d[2].got = [{ e: 'e1', a: 5, at: 20, day: '2027-01-15', x: 'x1' }];
+        },
+      ],
+    ];
+    for (const [name, harm] of bad) {
+      const d = JSON.parse(JSON.stringify(good));
+      harm(d);
+      expect(api.ch5ok(d), name).toBe(false);
+    }
+    // the known type at an unknown version: kept untouched by a write, never edited
+    const out = api.start5({ id: 'r6', t: 'ch01', mode: 's', target: 300, step: 100 })([], {
+      ch1: JSON.parse(JSON.stringify(good)),
+    });
+    expect(out.changes.ch1.find((r: any) => r.id === 'n9')).toEqual(good[4]);
+    expect(out.changes.ch1[0]).toEqual({ id: 'made', ch01: 1, ch02: 1, ch03: 1, ch04: 1 });
+    expect(api.mark6('n9', 0, 0, 1)([], { ch1: good })).toBe(null);
+    // the count keeps keys a later build may add, and ch01 is always written
+    const first = api.start5({ id: 'r7', t: 'ch04', mode: 's' })([], {
+      ch1: [{ id: 'made', ch01: 0, zz: 7 }],
+    });
+    expect(first.changes.ch1[0]).toEqual({ id: 'made', ch01: 0, zz: 7, ch04: 1 });
+    const fresh = api.start5({ id: 'r8', t: 'ch02', mode: 's', target: 500, max: 30 })([], {
+      ch1: [],
+    });
+    expect(fresh.changes.ch1[0]).toEqual({ id: 'made', ch01: 0, ch02: 1 });
+  });
+
+  it("should keep one unfinished run per type and one linked run per goal; an older build's second link waits (§5.5)", () => {
+    const api = core();
+    const g = goal();
+    const s1 = api.start5({ id: 'a', t: 'ch02', mode: 'l', goal: 'g1', target: 500, max: 30 })(
+      [g],
+      { ch1: [] }
+    );
+    const d1 = s1.changes.ch1;
+    expect(
+      api.start5({ id: 'b', t: 'ch02', mode: 's', target: 500, max: 30 })([g], { ch1: d1 })
+    ).toBe(null);
+    expect(api.why()).toBe('exists');
+    expect(
+      api.start5({
+        id: 'c',
+        t: 'ch03',
+        mode: 'l',
+        goal: 'g1',
+        target: 500,
+        end: '2027-06-30',
+        r: 'm',
+        same: false,
+      })([g], { ch1: d1 })
+    ).toBe(null);
+    expect(api.why()).toBe('goal'); // taken by the CH-02 link, across types
+    expect(api.elig5(g, d1)).toBe('taken');
+    // a rolled-back V20.8 added a CH-01 link on the same goal, later: only the later run is blocked
+    const later = {
+      id: 'z',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 'l',
+      goal: 'g1',
+      cap: 300,
+      target: 300,
+      step: 100,
+      grid: [
+        { a: 100, d: 0 },
+        { a: 100, d: 0 },
+        { a: 100, d: 0 },
+      ],
+      revs: [{ at: 1, target: 300 }],
+      at0: d1[1].at0 + 50,
+    };
+    const d2 = [{ ...d1[0], ch01: 1 }, d1[1], later];
+    expect(api.ch5ok(d2)).toBe(true); // never damaged
+    expect(api.view5(later, [g], [], 'durable', d2).block).toBe('taken');
+    expect(api.view5(d2[1], [g], [], 'durable', d2).block).toBe('');
+    // every call site passes the run list (sabotage P33: a missing d hides the tie-break)
+    const calls = [...code.matchAll(/\bview5\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)]
+      .map((m) => m[1])
+      .filter((a) => !a.startsWith('r,goals,rc,status'));
+    expect(calls.length).toBeGreaterThan(5);
+    for (const a of calls) expect(a.split(',').length, a).toBeGreaterThanOrEqual(5);
+    expect(code).not.toMatch(/elig5\(g,null/);
+  });
+
+  it('should pay a CH-03 amount once: one pay event with x, one receipt, one entry, the commit day (§7; §20 I7 b, c)', () => {
+    const api = core({ now: new Date(2027, 0, 31, 23, 59, 59, 999).getTime() });
+    const g = goal({ rev: 3 });
+    const run = ch3({
+      mode: 'l',
+      goal: 'g1',
+      cap: 50000,
+      target: 50000,
+      revs: [{ at: 10, target: 50000 }],
+    });
+    const d = [{ id: 'made', ch01: 0, ch03: 1 }, run];
+    const at = {
+      kind: '3',
+      x: 'x1',
+      e: 'e1',
+      run: 'r3',
+      runRev: 0,
+      goal: 'g1',
+      goalRev: 3,
+      a: 2000,
+      gen: 'first',
+    };
+    const out = api.pay6b(at)([g], { ch1: d, rc1: [] });
+    const goals = JSON.parse(out.raw);
+    expect(goals[0].events.filter((e: any) => e.x)).toEqual([
+      expect.objectContaining({ op: 'pay', value: 2000, x: 'x1' }),
+    ]);
+    expect(out.changes.rc1).toEqual([
+      expect.objectContaining({ goal: 'g1', x: 'x1', run: 'r3', state: 'pending', rev: 4 }),
+    ]);
+    const entry = out.changes.ch1[1].got[0];
+    expect(entry).toMatchObject({ e: 'e1', a: 2000, x: 'x1' });
+    // one clock read: the entry's day and the monthly accounting are the same moment
+    // (the test clock ticks on every read, so the builder's one read already falls on 1 February)
+    const [y, m] = entry.day.split('-').map(Number);
+    expect(entry.day).toBe('2027-02-01');
+    expect(goals[0].paid).toBe(y * 12 + m - 1);
+    // more than what is left, the room or the free credits: refused
+    expect(api.pay6b({ ...at, x: 'x2', e: 'e2', a: 50001 })([g], { ch1: d, rc1: [] })).toBe(null);
+    // retry after unknown: x on both sides = saved; on one side only = never pays
+    expect(api.again5(at)(goals, { ch1: out.changes.ch1, rc1: out.changes.rc1 })).toBe(null);
+    expect(api.why()).toBe('done');
+    expect(api.again5(at)(goals, { ch1: out.changes.ch1, rc1: [] })).toBe(null);
+    expect(api.why()).toBe('odd');
+    // "Check this entry" refuses an x paid with another amount (§20 I7 b) and accepts the same amount
+    const g2 = JSON.parse(JSON.stringify(goals));
+    g2[0].rev++;
+    expect(api.check5('r3')(g2, { ch1: out.changes.ch1, rc1: out.changes.rc1 })).toBeTruthy();
+    const g3 = JSON.parse(JSON.stringify(g2));
+    g3[0].events.find((e: any) => e.x === 'x1').value = 1999;
+    expect(api.check5('r3')(g3, { ch1: out.changes.ch1, rc1: out.changes.rc1 })).toBe(null);
+  });
+
+  it('should record and remove standalone CH-03 entries, replan from what is left, and cap the plans at 100 (§8, §22 S1-e)', () => {
+    const api = core();
+    let d: any[] = [
+      { id: 'made', ch01: 0, ch03: 1 },
+      ch3({
+        target: 3000,
+        cap: 3000,
+        revs: [{ at: 10, target: 3000 }],
+        plans: [{ at: 10, from: '2027-01-15', to: '2027-03-31', r: 'm', same: 0, T: 3000 }],
+      }),
+    ];
+    const step = (b: any) => {
+      const o = b([], { ch1: d });
+      expect(o, api.why()).toBeTruthy();
+      d = o.changes.ch1;
+      return d[1];
+    };
+    step(api.rec6('r3', 0, 'e1', 1000));
+    expect(api.rec6('r3', 1, 'e2', 2001)([], { ch1: d })).toBe(null);
+    expect(api.why()).toBe('more');
+    step(api.drop6('r3', 1, 'e1', null));
+    expect(d[1].got).toEqual([]);
+    const r = step(api.review6('r3', 2, { R2: 2500, end: '2027-06-30', r: 'w', same: false }));
+    expect(r.target).toBe(2500);
+    expect(r.plans[1].at).toBeGreaterThan(r.plans[0].at);
+    const done = step(api.rec6('r3', 3, 'e3', 2500));
+    expect(done.st).toBe('completed');
+    // the completing entry can be removed only with that action's one-time permission, and only while no later CH-03 exists
+    expect(api.drop6('r3', 4, 'e3', null)([], { ch1: d })).toBe(null);
+    expect(
+      api.drop6('r3', 4, 'e3', { run: 'r3', rev: 4, e: 'e3', gen: 'first' })([], { ch1: d })
+    ).toBeTruthy();
+    expect(
+      api.drop6('r3', 4, 'e3', { run: 'r3', rev: 4, e: 'e3', gen: 'first' })([], {
+        ch1: [{ ...d[0], ch03: 2 }, d[1]],
+      })
+    ).toBe(null);
+    // 100 plans: refused with a reason
+    let big: any[] = [{ id: 'made', ch01: 0, ch03: 1 }, ch3()];
+    for (let i = 0; i < 99; i++)
+      big = api.review6('r3', i, { R2: 90000, end: '2027-12-31', r: 'm', same: false })([], {
+        ch1: big,
+      }).changes.ch1;
+    expect(big[1].plans).toHaveLength(100);
+    expect(
+      api.review6('r3', 99, { R2: 90000, end: '2027-12-31', r: 'm', same: false })([], { ch1: big })
+    ).toBe(null);
+    expect(api.why()).toBe('revs');
+  });
+
+  it('should complete CH-04 when all four prompts have an answer, honest at 0 explored, with no goal write (§3, §8)', () => {
+    const api = core();
+    let d: any[] = [{ id: 'made', ch01: 0 }];
+    d = api.start5({ id: 'r4', t: 'ch04', mode: 's' })([], { ch1: d }).changes.ch1;
+    for (let i = 0; i < 4; i++) {
+      const o = api.mark6('r4', i, i, 2)([], { ch1: d });
+      expect(o.raw).toBeUndefined();
+      expect(o.changes.rc1).toBeUndefined();
+      d = o.changes.ch1;
+    }
+    expect(d[1]).toMatchObject({ st: 'completed', p: [2, 2, 2, 2] });
+    expect(api.mark6('r4', 4, 0, 1)([], { ch1: d })).toBe(null);
+    expect(api.start5({ id: 'x', t: 'ch04', mode: 'l', goal: 'g1' })([goal()], { ch1: [] })).toBe(
+      null
+    );
+  });
+
+  it('should replace only pending CH-02 squares, within its maximum, and allow one residual square (§3, §6.1)', () => {
+    const api = core();
+    const r = {
+      id: 'r2',
+      t: 'ch02',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 50000,
+      target: 50000,
+      max: 3000,
+      grid: api
+        .vary6(50000, 3000)
+        .grid.map((a: number, i: number) => ({
+          a,
+          d: i === 24 ? 1 : 0,
+          ...(i === 24 ? { at: 5 } : {}),
+        })),
+      revs: [{ at: 1, target: 50000 }],
+      at0: 1,
+    };
+    const out = api.adjust5('r2', 0, 2500)([], { ch1: [{ id: 'made', ch01: 0, ch02: 1 }, r] });
+    const g = out.changes.ch1[1].grid;
+    expect(g[0]).toEqual({ a: 3000, d: 1, at: 5 });
+    expect(g.slice(1)).toEqual([{ a: 2500, d: 0 }]);
+    expect(out.changes.ch1[1].target).toBe(5500);
+  });
+
+  it('should say the "four challenges" line only when all four run, and give CH-04 its masking exception (§10, §12)', () => {
+    expect(fnText('chHome5')).toMatch(
+      /\(free\.length\?[\s\S]*:note\(t\('Você já começou os quatro desafios/
+    );
+    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5())");
+    expect(code).toContain(
+      "const four5=()=>R.s==='chset'?R.ty==='ch04':['chrun','chsum'].includes(R.s)&&runOf5(R.run)?.t==='ch04';"
+    );
+  });
+
+  it('should take CH-04 prompts word for word from the approved PDF editions', () => {
+    for (const s of [
+      'Shall we look at the money coming in and going out? Think about one everyday expense. What did you notice?',
+      'Vamos olhar um pouquinho para o dinheiro que entra e sai? Pense em um gasto do dia a dia. O que você percebeu?',
+      '¿Miramos un poquito el dinero que entra y sale? Piensa en un gasto del día a día. ¿Qué has notado?',
+      'Schauen wir ein bisschen darauf, welches Geld reinkommt und rausgeht? Denk an eine alltägliche Ausgabe. Was fällt dir auf?',
+      'What worked for you? What would you like to keep doing, change or leave for another time?',
+      'Rever|Reflect|Revisar|Zurückblicken',
+      'Olhar|Look|Observar|Hinschauen',
+    ])
+      expect(code).toContain(s);
+  });
+});
