@@ -83,6 +83,14 @@ const ready = (p: Page) =>
     timeout: 15_000,
   });
 type Tab = Page & { errs: string[] };
+// Dot's plan review item 2: no unexpected page error in any tab of any test on the real builds
+let opened: Tab[] = [];
+test.beforeEach(() => {
+  opened = [];
+});
+test.afterEach(() => {
+  expect(opened.flatMap((t) => t.errs)).toEqual([]);
+});
 async function tab(ctx: BrowserContext, build: 210 | B = 210, lang = 'en') {
   const p = await ctx.newPage();
   const errs: string[] = [];
@@ -91,7 +99,9 @@ async function tab(ctx: BrowserContext, build: 210 | B = 210, lang = 'en') {
   await p.goto(build === 210 ? `/${lang}` : `/${lang}?b=${build}`);
   await ready(p);
   await p.waitForTimeout(150);
-  return Object.assign(p, { errs }) as Tab;
+  const t = Object.assign(p, { errs }) as Tab;
+  opened.push(t);
+  return t;
 }
 const settle = (p: Page) =>
   p.waitForFunction(
@@ -797,6 +807,11 @@ for (const op of ['edit', 'status'] as const)
       } else await a.evaluate(() => op10('st', 'a1', 'p'));
       await settle(a);
       expect(await a.evaluate(() => att10 && att10.id)).toBe('a1');
+      if (op === 'edit') {
+        // while it is unsettled, Save is not offered on that draft and the unknown line is said
+        await expect(a.locator('#o10-r button', { hasText: 'Save possibility' })).toHaveCount(0);
+        await expect(a.locator('#o10-r')).toContainText("We couldn't confirm the change.");
+      }
       // the other tab writes at the same base revision (refused when our write landed)
       const res = await b.evaluate(async () => {
         await refresh193(true);
@@ -813,9 +828,16 @@ for (const op of ['edit', 'status'] as const)
       if (landed) {
         expect(stored).toMatchObject(op === 'edit' ? { rev: 2, nm: 'Mine' } : { rev: 2, st: 'p' });
         if (op === 'edit') expect(await a.evaluate(() => od10)).toBe(null);
+        // once settled, the "couldn't confirm" message no longer stands beside the confirmation
+        await expect(
+          a.locator('#app [role=alert]', { hasText: "We couldn't confirm" })
+        ).toHaveCount(0);
       } else {
         expect(stored).toMatchObject({ rev: 2, nm: 'Theirs', st: 'a' });
         await expect(a.locator('#app [role=alert]').first()).toHaveText(WORDS.en.changed);
+        await expect(
+          a.locator('#app [role=alert]', { hasText: "We couldn't confirm" })
+        ).toHaveCount(0);
         if (op === 'edit') expect(await a.evaluate(() => od10?.nm)).toBe('Mine');
       }
       expect(JSON.stringify(await a.evaluate(() => allGoals()))).toBe(goalsBefore);

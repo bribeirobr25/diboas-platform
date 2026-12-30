@@ -599,8 +599,9 @@ function pop10(e){const k=e.state?.k7;if(!bk10||own10!==key10()||k!==bk10&&k!==p
 // tab's change, said as such, and the draft stays
 function settle10(){if(!att10)return;const a=att10;if(a.gen!==generation){att10=null;return}const x=ops10().find(z=>z.id===a.id);
  const landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want,untouched=a.op==='new'?!x:!!x&&x.rev===a.base;
- att10=null;if(landed){if(a.op==='new'||a.op==='edit'){if(od10&&od10.id===a.id){od10=null;if(v10.view==='cmp')v10={view:'list',id:null}}say192(t10('saved'))}return}
- if(!untouched)warn161(x?t10('changed'):t10('gone'))}
+ att10=null;const clr=()=>document.querySelectorAll('#app [role=alert]').forEach(e=>{if(e.textContent===unknown5())e.remove()});
+ if(landed){clr();if(a.op==='new'||a.op==='edit'){if(od10&&od10.id===a.id){od10=null;if(v10.view==='cmp')v10={view:'list',id:null}}say192(t10('saved'))}return paint10()}
+ if(!untouched){clr();warn161(x?t10('changed'):t10('gone'))}paint10()}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
 function read7(r){
  const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;
