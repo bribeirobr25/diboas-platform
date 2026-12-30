@@ -937,7 +937,7 @@ describe('P38 challenges (static and pure)', () => {
   };
   const line = (re: RegExp) => re.exec(code)?.[0] ?? '';
   /** The challenge core run outside the page, with V20.7's own link helpers and plain goal stand-ins. */
-  function core(extra = '') {
+  function core(extra = '', damaged: string[] = []) {
     const src = [
       line(/const hash193=s=>\{[^\n]*\};/),
       line(/const prefix7=\(g,i\)=>[^\n]*;/),
@@ -945,7 +945,7 @@ describe('P38 challenges (static and pure)', () => {
       fnText('link7'),
       line(/function pay5\(g,v,x\)\{[^\n]*\}/),
       fnText('reached18'),
-      'var rec7={damaged:[]},generation="first",masked18=false,clock=1767100000000;Date.now=()=>clock++;',
+      `var rec7={damaged:${JSON.stringify(damaged)}},generation="first",masked18=false,clock=1767100000000;Date.now=()=>clock++;`,
       'const dayKey=()=>2026*12+11,expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
       'const event18=' +
         (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
@@ -988,6 +988,7 @@ describe('P38 challenges (static and pure)', () => {
       'function mutate18(id,rev',
       'if(g.cycle){if(val19(g)=',
       'const build7=207,',
+      'if(build){const cur=now1',
       'créditos, metas, imagens',
       'credits, goals, images, ',
       'créditos, metas, imágene',
@@ -1136,8 +1137,7 @@ describe('P38 challenges (static and pure)', () => {
     for (const rule of [
       '#nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
       '#nav .l5{white-space:nowrap}',
-      '@media(max-width:399.98px){nav button{font-size:.72rem}}',
-      '@media(max-width:339.98px){nav button{font-size:.68rem}}',
+      '@media(forced-colors:active){#nav .on{outline:2px solid CanvasText;outline-offset:-4px}}',
       '#nav.largeText .shell>button:last-child:nth-child(odd){grid-column:1/-1}',
       '#nav.largeText .on{box-shadow:inset 0 0 0 2px var(--sea)}',
     ])
@@ -1554,6 +1554,262 @@ describe('P38 challenges (static and pure)', () => {
       }),
       api.why(),
     ]).toEqual([null, 'exists']);
+  });
+
+  // ---- audit round (#1199 f6324730): every finding a test that failed before its fix ----
+  const linkedEnded = (o: object = {}) => ({
+    id: 'r1',
+    t: 'ch01',
+    tv: 1,
+    seq: 1,
+    st: 'completed',
+    rev: 2,
+    mode: 'l',
+    goal: 'g1',
+    cap: 200,
+    target: 200,
+    step: 100,
+    grid: [
+      { a: 100, d: 1, x: 'x-1', at: 1 },
+      { a: 100, d: 1, x: 'x-2', at: 2 },
+    ],
+    revs: [{ at: 1, target: 200 }],
+    at0: 1,
+    at1: 3,
+    ...o,
+  });
+
+  it('audit A1/C1 · should refuse to remove a linked summary while a record is damaged, and say why on the summary', () => {
+    const api = core('', ['rc1']);
+    expect([
+      api.unlist5('r1')([], { ch1: [{ id: 'made', ch01: 1 }, linkedEnded()] }),
+      api.why(),
+    ]).toEqual([null, 'damaged']);
+    // a standalone summary has no receipts: it can still go
+    const s = linkedEnded({
+      mode: 's',
+      goal: null,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 100, d: 1 },
+      ],
+    });
+    expect(
+      core('', ['rc1']).unlist5('r1')([], { ch1: [{ id: 'made', ch01: 1 }, s] })?.changes.ch1
+    ).toEqual([{ id: 'made', ch01: 1 }]);
+    expect(fnText('chSum5')).toContain(
+      "if(r.mode==='l'&&rec7.damaged.length)s+=note(noRemove5());"
+    );
+    // save7 refuses any change whose builder read a record this build cannot read
+    expect(code).toContain("if(rec7.damaged.some(k=>used.has(k)))return 'damaged';");
+  });
+
+  it('audit A2 · should leave a step that does not count out of a closed summary, as ending does', () => {
+    const api = core();
+    const g = goal();
+    api.pay5(g, 5000, 'x-1');
+    g.rev++;
+    // the receipt names another goal: a conflict, so the step does not count
+    const rc = [
+      { goal: 'other', x: 'x-1', run: 'r1', state: 'pending', rev: g.rev, h: api.whole7(g) },
+    ];
+    const r = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 1,
+      mode: 'l',
+      goal: 'g1',
+      cap: 10000,
+      target: 10000,
+      step: 5000,
+      grid: [
+        { a: 5000, d: 1, x: 'x-1', at: 1 },
+        { a: 5000, d: 0 },
+      ],
+      revs: [{ at: 1, target: 10000 }],
+      at0: 1,
+    };
+    const out = api.close5('r1', 1)([g], { ch1: [{ id: 'made', ch01: 1 }, r], rc1: rc });
+    const closed = out.changes.ch1[1];
+    expect(closed.grid[0]).toMatchObject({ d: 1, u: 1 });
+    expect(api.view5(closed, [g], out.changes.rc1).C).toBe(0);
+    expect(api.ch5ok(out.changes.ch1)).toBe(true);
+  });
+
+  it('audit A7 · should refuse an adjust at 100 revisions with a reason, and still end at the cap', () => {
+    const api = core();
+    const revs = Array.from({ length: 100 }, (_, i) => ({ at: i + 1, target: 300 }));
+    const r = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 300,
+      target: 300,
+      step: 100,
+      grid: [
+        { a: 100, d: 1 },
+        { a: 200, d: 0 },
+      ],
+      revs,
+      at0: 1,
+    };
+    expect([
+      api.adjust5('r1', 0, 500)([], { ch1: [{ id: 'made', ch01: 1 }, r] }),
+      api.why(),
+    ]).toEqual([null, 'revs']);
+    const end = api.finish5('r1', 0)([], { ch1: [{ id: 'made', ch01: 1 }, r] });
+    expect(end.changes.ch1[1]).toMatchObject({ st: 'completed', target: 100 });
+    expect(end.changes.ch1[1].revs).toHaveLength(100);
+    expect(api.ch5ok(end.changes.ch1)).toBe(true);
+    expect(fnText('tell5')).toContain('revs:revs5t()');
+  });
+
+  it("audit 5 · should keep a newer build's challenge entries untouched on every write, and tolerate new keys on the count", () => {
+    const api = core();
+    const future = {
+      id: 'f1',
+      t: 'ch02',
+      tv: 1,
+      seq: 9,
+      st: 'active',
+      grid: [{ any: 'shape' }],
+      extra: { z: [1, 2] },
+    };
+    const meta = { id: 'made', ch01: 1, ch02: 4 };
+    const mine = {
+      id: 'r1',
+      t: 'ch01',
+      tv: 1,
+      seq: 1,
+      st: 'active',
+      rev: 0,
+      mode: 's',
+      goal: null,
+      cap: 300,
+      target: 300,
+      step: 100,
+      grid: [
+        { a: 100, d: 0 },
+        { a: 200, d: 0 },
+      ],
+      revs: [{ at: 1, target: 300 }],
+      at0: 1,
+    };
+    const d = [meta, future, mine];
+    expect(api.ch5ok(d)).toBe(true);
+    expect(api.ch5ok([meta, { ...future, t: 'ch01', tv: 2 }, mine])).toBe(true);
+    // a mark on the known run keeps the future entry and the count's extra key byte for byte
+    const marked = api.mark5('r1', 0, 0)([], { ch1: d }).changes.ch1;
+    expect(JSON.stringify(marked.find((x: any) => x.id === 'f1'))).toBe(JSON.stringify(future));
+    expect(marked.find((x: any) => x.id === 'made')).toEqual(meta);
+    // a new run after the known one ended: the future entry and ch02 stay
+    const ended = api.close5('r1', 1)([], { ch1: marked }).changes.ch1;
+    const started = api.start5({ id: 'r2', mode: 's', target: 300, step: 100 })([], { ch1: ended })
+      .changes.ch1;
+    expect(started.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 2, ch02: 4 });
+    expect(JSON.stringify(started.find((x: any) => x.id === 'f1'))).toBe(JSON.stringify(future));
+    expect(api.ch5ok(started)).toBe(true);
+    // never edited or removed by this build
+    expect([api.unlist5('f1')([], { ch1: started }), api.why()]).toEqual([null, 'gone']);
+    expect([api.pause5('f1', 0, true)([], { ch1: started }), api.why()]).toEqual([null, 'gone']);
+  });
+
+  it('audit A6 / B H1 · should say something for every result, after the screen is drawn again', () => {
+    const tell = fnText('tell5');
+    expect(tell).toContain(
+      "if(res==='gone'||res==='gate'||res==='changed')return warn161(changed5());"
+    );
+    expect(tell).not.toMatch(/return;\n/);
+    const ch = fnText('ch5');
+    // no message is shown before a render that would wipe it
+    expect(ch).not.toMatch(/tell5\(res\);\s*(return )?render\(false\)/);
+    expect(
+      ch.match(/render\(false\);(if\(res!=='saved'\)return )?tell5\(res\)/g)?.length
+    ).toBeGreaterThan(3);
+  });
+
+  it('audit B M4 · should keep the nav text at the V20.7 floor (0.76 rem); a label that does not fit goes to two columns', () => {
+    expect(page).not.toMatch(/nav button\{font-size:\.(7[0-5]|6\d)rem\}/);
+    expect(page).toContain('@media(max-width:500px){nav button{font-size:.76rem}');
+  });
+
+  it('audit C2 · should keep amounts, search text, order and ids out of the published history allow-list', () => {
+    const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
+    expect(types.length).toBeGreaterThan(100);
+    for (const f of [
+      'order:',
+      'm:',
+      'q:',
+      'rev:',
+      'token:',
+      'adjust:',
+      'run:',
+      'name:',
+      'label:',
+      'purpose:',
+      'x:',
+    ])
+      expect(types.includes(`,${f}`) || types.startsWith(f), f).toBe(false);
+    // the P37 guarantees still read on the published V20.8 program itself, not only on V20.7 rebuilt
+    for (const line of [
+      'const ok=!!r.e&&r.e.cur===generation&&epoch()===generation',
+      "if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}",
+      "if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(whole7(g)!==c.h)return 'paused:history';",
+      'if(raw!=null&&!parse193(raw))return false;',
+      "fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7",
+    ])
+      expect(code, line).toContain(line);
+    expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
+  });
+
+  it("audit C3 · should carry no funding incentive in any Practice V20 sentence (CI-N2's own patterns)", () => {
+    const ts = readFileSync(join(__dirname, 'ciN2NoFundingIncentive.test.ts'), 'utf8');
+    const block = ts
+      .slice(ts.indexOf('const YOU_EARNED'), ts.indexOf('const RULES'))
+      .replace(/const CATALOGUE[\s\S]*?\}\)\);/, '')
+      .replace(/: ReadonlyArray<[^=]*=/, ' =');
+    const mod = runInNewContext(`${block};({YOU_EARNED,INCENTIVE_FRAMING})`, {}) as {
+      YOU_EARNED: RegExp;
+      INCENTIVE_FRAMING: [string, RegExp, string][];
+    };
+    expect(mod.INCENTIVE_FRAMING.length).toBeGreaterThanOrEqual(3);
+    const sentences = [...code.matchAll(/\bt\('((?:[^'\\]|\\.)*\|(?:[^'\\]|\\.)*)'\)/g)].map(
+      (m) => m[1]
+    );
+    expect(sentences.length).toBeGreaterThan(600);
+    // reviewed: "série" here is a price history (a data series), never a streak
+    const REVIEWED = [/^Série completa não verificada\./, /^Fim da série de 2025\./];
+    const scan = (list: string[]) =>
+      list.flatMap((s) =>
+        [
+          ['earned', mod.YOU_EARNED] as const,
+          ...mod.INCENTIVE_FRAMING.map(([n, rx]) => [n, rx] as const),
+        ]
+          .filter(([, rx]) => new RegExp(rx.source, 'i').test(s))
+          .filter(() => !REVIEWED.some((r) => r.test(s)))
+          .map(([n]) => `${n}: ${s.slice(0, 120)}`)
+      );
+    expect(scan(sentences)).toEqual([]);
+    // both ways: the reviewed lines exist and are caught without their exception; a planted incentive is caught
+    expect(sentences.filter((s) => REVIEWED.some((r) => r.test(s)))).toHaveLength(2);
+    expect(
+      sentences
+        .filter((s) => REVIEWED.some((r) => r.test(s)))
+        .filter((s) => mod.INCENTIVE_FRAMING.some(([, rx]) => new RegExp(rx.source, 'i').test(s)))
+    ).toHaveLength(2);
+    expect(
+      scan([
+        'Você ganhou um bônus!|You earned a bonus!|¡Ganaste un bono!|Du hast einen Bonus verdient!',
+      ])
+    ).not.toEqual([]);
   });
 
   it('should have every new sentence in four languages and mark no amount as money', () => {
