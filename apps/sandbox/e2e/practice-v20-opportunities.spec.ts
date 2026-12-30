@@ -697,6 +697,30 @@ test('accessible names · every button in the home and the panel has a plain nam
   }
 });
 
+test('talk link · the live talk in the page language, a new tab, no query, a name that says so', async ({
+  context,
+}) => {
+  for (const [lang, name] of [
+    ['en', 'Talk: Where could this money come from? (opens in a new tab)'],
+    ['pt-BR', 'Conversa: De onde pode vir esse dinheiro? (abre em uma nova aba)'],
+    ['es', 'Charla: ¿De dónde podría salir ese dinero? (se abre en una pestaña nueva)'],
+    ['de', 'Gespräch: Woher könnte das Geld kommen? (öffnet sich in einem neuen Tab)'],
+  ]) {
+    const p = await tab(context, 210, lang);
+    await home(p);
+    const a = p.locator('#o10-talk');
+    await expect(a).toHaveAttribute(
+      'href',
+      `https://diboas.com/${lang}/learn/where-saving-can-come-from`
+    );
+    await expect(a).toHaveAttribute('target', '_blank');
+    await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(a).toHaveAttribute('aria-label', name);
+    await expect(a).toHaveText(/↗$/);
+    await p.close();
+  }
+});
+
 declare const gate194: any,
   pop151: any,
   dismiss151: any,

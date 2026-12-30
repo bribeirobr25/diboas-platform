@@ -485,6 +485,8 @@ local:'As possibilidades salvas ficam neste navegador, se ele permitir. Não há
 newer:'Salvo por uma versão mais nova do Practice|Saved by a newer version of Practice|Guardado por una versión más reciente de Practice|Von einer neueren Practice-Version gespeichert',
 ptr:'Para pausar, arquivar ou excluir, vá em {profile} → {home}.|To pause, archive or delete, go to {profile} → {home}.|Para pausar, archivar o eliminar, ve a {profile} → {home}.|Zum Pausieren, Archivieren oder Löschen: {profile} → {home}.',
 back:'Voltar à meta;Voltar ao plano;Voltar ao desafio|Back to goal;Back to plan;Back to challenge|Volver a la meta;Volver al plan;Volver al reto|Zurück zum Ziel;Zurück zum Plan;Zurück zur Challenge',
+talk:'Conversa: De onde pode vir esse dinheiro? ↗|Talk: Where could this money come from? ↗|Charla: ¿De dónde podría salir ese dinero? ↗|Gespräch: Woher könnte das Geld kommen? ↗',
+tab:'(abre em uma nova aba)|(opens in a new tab)|(se abre en una pestaña nueva)|(öffnet sich in einem neuen Tab)',
 reload:'Recarregar|Reload|Recargar|Neu laden',fresh:'Começar do zero|Start fresh|Empezar de cero|Neu anfangen',
 };
 const t10=k=>t(T10[k]).replace('{profile}',profileLabel()).replace('{home}',t(T10.home)),pick10=(k,i)=>t(T10[k]).split(';')[i];
@@ -516,7 +518,8 @@ function list10(h){const all=ops10(),k=all.filter(op10rec),a=k.filter(x=>x.st===
   if(h==='R'){if(p.length)s+=fold(t10('paused')+' ('+num(p.length)+')',p.map(row).join(''));if(z.length)s+=fold(t10('arch')+' ('+num(z.length)+')',z.map(row).join(''))}
   if(n.length)s+=n.map(()=>item(t10('newer'),'',"op10('none')")).join('')}
  return s+(h==='R'?wide(t10('newA'),"op10('new')"):b(t10('newA'),"op10('new')",'wide'))+(h==='R'?small(t10('local'))+talk10():'')}
-function talk10(){return ''}
+// the live Adelaide talk on the same question, in the page's language (a new tab; no state, no amount, no query)
+function talk10(){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t10('talk');return '<p><a id="o10-talk" href="https://diboas.com/'+l+'/learn/where-saving-can-come-from" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.replace(' ↗','')+' '+t10('tab'))+'">'+esc(x)+'</a></p>'}
 function detail10(h){const x=ops10().find(z=>z.id===v10.id);if(!x||!op10rec(x))return wb10()+note(t10('gone'));
  const md=md10(x),sd=s=>md==='occ'?num(s.n)+' × '+fmt10(s.u,x.cur)+(s.x!=null?' + '+fmt10(s.x,x.cur):''):fmt10(s.t,x.cur);
  let s=wb10()+hh10(nm10(x))+small({a:t10('stA'),p:t10('stP'),r:t10('stR')}[x.st])+'<p class="o10y">'+line10(x)+'</p>'+pair(t10('nowS'),sd(x.now))+pair(t10('altS'),sd(x.alt))+(md==='occ'&&x.now.x==null&&x.alt.x==null?small(t10('noex')):'')+small(t10('disc'));
