@@ -52,9 +52,18 @@ const P39 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p39.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** Plan P39 §26 step 17 (V20.9.1): each pair is [published text, V20.9 text]; undoing them gives the released V20.9. */
+const P391 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p391.json'), 'utf8')) as {
+  v209: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+/** The released V20.9 rebuilt from V20.9.1 (the page differs only in the program's name). */
+const V209 = undoPairs(program, P391.program);
+const PAGE209 = undoPairs(page, P391.page);
 /** The released V20.8.1 rebuilt from V20.9 (program and page): the P38 §24 checks start from it. */
-const V2081 = undoPairs(program, P39.program);
-const PAGE2081 = undoPairs(page, P39.page);
+const V2081 = undoPairs(V209, P39.program);
+const PAGE2081 = undoPairs(PAGE209, P39.page);
 /** V20.8.1's code lines (data lines left out): the P38 checks that V20.9 changes on purpose read it (plan P39 §23). */
 const CODE2081 = V2081.split('\n')
   .filter((line) => line.length < 50_000)
@@ -973,7 +982,8 @@ describe('P38 challenges (static and pure)', () => {
       `var rec7={damaged:${JSON.stringify(damaged)}},generation="first",masked18=false,clock=1767100000000;Date.now=()=>clock++;`,
       'const dayKey=()=>2026*12+11,expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
       'const event18=' +
-        (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
+        (/\nevent18=(\(g,op,value=0,x(?:,at=Date\.now\(\))?\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ??
+          'null') +
         ';',
       between('// ---- V20.8 challenges: CH-01 fixed steps.', '// ---- V20.8 challenge screens.'),
       extra,
@@ -2069,7 +2079,7 @@ describe('P39 challenge family (step 16, V20.9)', () => {
   };
   const line = (re: RegExp) => re.exec(code)?.[0] ?? '';
   /** The V20.9 challenge core run outside the page: the real link helpers, pay5 and dayKey; a clock the test sets. */
-  function core(o: { damaged?: string[]; now?: number } = {}) {
+  function core(o: { damaged?: string[]; now?: number; tick?: number } = {}) {
     const src = [
       line(/const hash193=s=>\{[^\n]*\};/),
       line(/const prefix7=\(g,i\)=>[^\n]*;/),
@@ -2077,10 +2087,11 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       fnText('link7'),
       line(/function pay5\(g,v,x,now\)\{[^\n]*\}/),
       fnText('reached18'),
-      `var rec7={damaged:${JSON.stringify(o.damaged ?? [])}},generation="first",masked18=false,clock=${o.now ?? Date.UTC(2027, 0, 15, 12)};Date.now=()=>clock++;`,
+      `var rec7={damaged:${JSON.stringify(o.damaged ?? [])}},generation="first",masked18=false,clock=${o.now ?? Date.UTC(2027, 0, 15, 12)};Date.now=()=>{const t=clock;clock+=${o.tick ?? 1};return t};`,
       'const dayKey=(d=new Date(Date.now()))=>d.getFullYear()*12+d.getMonth(),expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
       'const event18=' +
-        (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
+        (/\nevent18=(\(g,op,value=0,x(?:,at=Date\.now\(\))?\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ??
+          'null') +
         ';',
       between('// ---- V20.8 challenges: CH-01 fixed steps.', '// ---- V20.8 challenge screens.'),
     ].join('\n');
@@ -2769,5 +2780,141 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       "document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})\n ax5()\n"
     );
     expect(CODE2081).not.toContain('#app button,#app summary');
+  });
+
+  // P39-L1 (Dot, docs #515): a linked pay across local midnight dated the goal's history event on the next day
+  it('P39-L1 · step 17 (V20.9.1) undoes to the released V20.9 byte for byte, changing only the named places', () => {
+    expect(sha(V209)).toBe(P391.v209.program);
+    expect(sha(PAGE209.replace(PROGRAM, '/practice-v20/app.72035f294712ae56.js'))).toBe(
+      P391.v209.page
+    );
+    expect(P391.page).toEqual([]);
+    expect(P391.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
+      'event18=(g,op,value=0,x)',
+      "g.paid=k;event18(g,'pay'",
+      'function reached18(g){\n ',
+      'pay5(g,q.a,at.x);reached',
+      'const now=stamp5(),t=at6',
+    ]);
+    expect(readFileSync(join(__dirname, 'practiceV20.p391.json'), 'utf8')).toBe(
+      JSON.stringify(P391, null, 2) + '\n'
+    );
+    // ordinary goal pays and every other goal event still read the clock themselves
+    expect(code).toContain(" else if(op==='pay'){");
+    expect(code.match(/\bpay5\(g,v\)\n/g)).toHaveLength(1);
+    expect(code.match(/event18\(g,op,v\)/g)?.length).toBeGreaterThan(2);
+  });
+
+  it('P39-L1 · a linked CH-01, CH-02 and CH-03 pay reads the clock once: pay event day = entry day = month, across local midnight (Berlin, Sao Paulo)', () => {
+    const TZ0 = process.env.TZ;
+    try {
+      for (const tz of ['Europe/Berlin', 'America/Sao_Paulo']) {
+        process.env.TZ = tz;
+        const midnight = new Date(2027, 1, 1, 0, 0, 0, 0).getTime();
+        const local = (ms: number) => {
+          const d = new Date(ms);
+          return [d.getFullYear() * 12 + d.getMonth(), d.toDateString()];
+        };
+        let split = 0;
+        // the clock moves 1 minute on every read; started 0–12 minutes before midnight, midnight falls between any two
+        // reads the pay makes in one of the starts
+        for (let k = 0; k <= 12; k++) {
+          for (const ty of ['ch01', 'ch02', 'ch03'] as const) {
+            const api = core({ now: midnight - k * 60_000, tick: 60_000 });
+            // the goal is one step from its target, so the pay also writes "goal reached"
+            let goals: any[] = [goal({ p: 90000, target: 100000, rev: 2 })];
+            let d: any[];
+            let at: any;
+            if (ty === 'ch03') {
+              d = [
+                { id: 'made', ch01: 0, ch03: 1 },
+                ch3({
+                  mode: 'l',
+                  goal: 'g1',
+                  cap: 10000,
+                  target: 10000,
+                  revs: [{ at: 10, target: 10000 }],
+                }),
+              ];
+              at = {
+                kind: '3',
+                x: 'x1',
+                e: 'e1',
+                run: 'r3',
+                runRev: 0,
+                goal: 'g1',
+                goalRev: 2,
+                a: 10000,
+                gen: 'first',
+              };
+            } else {
+              const dr =
+                ty === 'ch01'
+                  ? { id: 'r1', t: 'ch01', mode: 'l', goal: 'g1', target: 100, step: 100 }
+                  : { id: 'r1', t: 'ch02', mode: 'l', goal: 'g1', target: 100, max: 60 };
+              const s0 = api.start5(dr)(goals, { ch1: [] });
+              expect(s0, `${tz} ${ty} start`).toBeTruthy();
+              d = s0.changes.ch1;
+              if (s0.raw) goals = JSON.parse(s0.raw);
+              const r = d.find((x: any) => x.id === 'r1');
+              at = {
+                kind: '1',
+                x: 'x1',
+                run: 'r1',
+                runRev: r.rev,
+                goal: 'g1',
+                goalRev: goals[0].rev,
+                i: 0,
+                a: r.grid[0].a,
+                gen: 'first',
+              };
+            }
+            const out = (ty === 'ch03' ? api.pay6b(at) : api.pay5b(at))(goals, { ch1: d, rc1: [] });
+            expect(out, `${tz} ${ty} k=${k} ${api.why()}`).toBeTruthy();
+            const g = JSON.parse(out.raw)[0];
+            const pays = g.events.filter((e: any) => e.op === 'pay');
+            expect(pays, `${tz} ${ty}`).toHaveLength(1);
+            expect(pays[0]).toMatchObject({ x: 'x1' });
+            const run = out.changes.ch1.find((x: any) => x.id === (ty === 'ch03' ? 'r3' : 'r1'));
+            const entryAt = ty === 'ch03' ? run.got[0].at : run.grid[0].at;
+            const entryDay = ty === 'ch03' ? run.got[0].day : api.day6(entryAt);
+            const [payMonth, payDay] = local(pays[0].at);
+            const reached = g.events.filter((e: any) => e.op === 'reached');
+            if (ty !== 'ch01' || reached.length)
+              expect(reached.map((e: any) => local(e.at)[1])).toEqual(
+                reached.length ? [payDay] : []
+              );
+            if (local(midnight - k * 60_000)[1] !== payDay || entryAt !== pays[0].at) split++;
+            expect([api.day6(pays[0].at), payMonth], `${tz} ${ty} k=${k}`).toEqual([
+              entryDay,
+              g.paid,
+            ]);
+            if (ty !== 'ch03')
+              expect(entryAt, `${tz} ${ty} k=${k}: the square's time is the pay's`).toBe(
+                pays[0].at
+              );
+            // the receipt as before (closed with the run when this pay completes it)
+            expect(out.changes.rc1).toEqual([
+              expect.objectContaining({ goal: 'g1', x: 'x1', rev: 3, h: expect.any(String) }),
+            ]);
+          }
+        }
+        // the starts did put midnight inside the pays (the check above is not vacuous)
+        expect(split, tz).toBeGreaterThan(0);
+      }
+    } finally {
+      process.env.TZ = TZ0;
+    }
+  });
+
+  it('P39-L1 · an ordinary goal event still reads the clock itself (event18 without a moment)', () => {
+    const ev = runInNewContext(
+      `let c=5;Date.now=()=>c++;const event18=${/\nevent18=(\(g,op,value=0,x(?:,at=Date\.now\(\))?\)=>\{[^\n]*\}),\n/.exec(code)?.[1]};const g={name:'G'};event18(g,'pay',7);event18(g,'pay',8,'x',99);g.events`,
+      {}
+    ) as any[];
+    expect(ev).toEqual([
+      { op: 'pay', value: 7, plan: null, at: 5, label: 'G' },
+      { op: 'pay', value: 8, plan: null, at: 99, label: 'G', x: 'x' },
+    ]);
   });
 });

@@ -26,6 +26,7 @@ const P38 = fixture('practiceV20.p38.json');
 // V20.8.1 (step 15) on top: undone first, it gives the released V20.8
 const P381 = fixture('practiceV20.p381.json');
 const P39 = fixture('practiceV20.p39.json');
+const P391 = fixture('practiceV20.p391.json');
 const P37 = fixture('practiceV20.p37.json');
 const P35 = fixture('practiceV20.p35.json');
 const undo = (text: string, pairs: [string, string][]) =>
@@ -39,7 +40,10 @@ const N205 = 'app.ae178ab17d65c56e.js';
 const PRISTINE = process.env.P37_PRISTINE_PROGRAM
   ? readFileSync(process.env.P37_PRISTINE_PROGRAM, 'utf8')
   : PROGRAM;
-const JS206 = undo(undo(undo(undo(PRISTINE, P39.program), P381.program), P38.program), P37.program);
+const JS206 = undo(
+  undo(undo(undo(undo(PRISTINE, P391.program), P39.program), P381.program), P38.program),
+  P37.program
+);
 const JS205 = undo(JS206, P35.program);
 const PAGE206 = undo(
   undo(
