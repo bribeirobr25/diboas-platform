@@ -25,9 +25,15 @@ vi.mock('@/components/UI/LocaleLink', () => ({
     href,
     children,
     onClick,
+    prefetch,
     'aria-label': name,
-  }: React.PropsWithChildren<{ href: string; onClick?: () => void; 'aria-label'?: string }>) => (
-    <a href={href} onClick={onClick} aria-label={name}>
+  }: React.PropsWithChildren<{
+    href: string;
+    onClick?: () => void;
+    prefetch?: boolean;
+    'aria-label'?: string;
+  }>) => (
+    <a href={href} onClick={onClick} aria-label={name} data-prefetch={String(prefetch)}>
       {children}
     </a>
   ),
@@ -44,6 +50,7 @@ vi.mock('@/components/Sections/CompoundInterestCalculator', () => ({
 }));
 
 import { LessonThreeBeat } from '../variants/LessonThreeBeat';
+import { beat3LinkTool, beat3Panel, hasBeat3Tool } from '@/lib/learn/beat3Tool';
 
 const talks = Object.values(LESSONS);
 /** The order of the series, written out. */
@@ -60,6 +67,9 @@ const SERIES = [
 const EXTRA_ROW: Record<string, [prev: string | null, next: string | null]> = {
   'where-saving-can-come-from': [null, 'saving-at-your-pace'],
   'saving-at-your-pace': ['where-saving-can-come-from', null],
+  // The second pair (docs #482): C leads on to D, D back to C; never across to A or B.
+  'received-money': [null, 'money-paths'],
+  'money-paths': ['received-money', null],
 };
 /** A talk's neighbours: the series for the seven, the pair for the extra two. */
 const row = (slug: string): [string | null, string | null] => {
@@ -67,10 +77,15 @@ const row = (slug: string): [string | null, string | null] => {
   const at = SERIES.indexOf(slug);
   return [at > 0 ? SERIES[at - 1] : null, at < SERIES.length - 1 ? SERIES[at + 1] : null];
 };
-const paragraphs = (namespace: string) =>
-  ['beat1.body', 'beat2.intro', 'beat2.outro', 'beat3.intro', 'beat3.wrap'].flatMap((list) =>
-    [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`)
-  );
+/** Without a tool (plan L30), Beat 3 shows `introNoTool` instead of `intro`. */
+const paragraphs = (namespace: string, withTool = true) =>
+  [
+    'beat1.body',
+    'beat2.intro',
+    'beat2.outro',
+    withTool ? 'beat3.intro' : 'beat3.introNoTool',
+    'beat3.wrap',
+  ].flatMap((list) => [0, 1, 2, 3, 4].map((i) => `${namespace}.${list}.${i}`));
 const track = vi.mocked(analyticsService.track);
 /** The button that opens the calculator. */
 const TOOL = '#beat3 button[aria-expanded]';
@@ -106,8 +121,9 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     const line = screen.getAllByText('learn.redesign.reading.disclosure');
     expect(line).toHaveLength(1);
     expect(container.querySelector('#beat3')?.contains(line[0])).toBe(true);
-    // Before the tool, not after it.
-    const tool = container.querySelector(TOOL);
+    // Before the tool, not after it: the panel's button, or the link to the tool page (plan L30).
+    if (!hasBeat3Tool(lesson)) return;
+    const tool = container.querySelector(beat3Panel(lesson) ? TOOL : '#beat3 a[href^="/tools/"]');
     expect(tool).not.toBeNull();
     expect(
       line[0].compareDocumentPosition(tool as Element) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -188,7 +204,7 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
   });
 
   it('should show every paragraph once, in order, with bold words and without raw marks', () => {
-    const ids = paragraphs(lesson.namespace);
+    const ids = paragraphs(lesson.namespace, hasBeat3Tool(lesson));
     stub.messages = Object.fromEntries(ids.map((id) => [id, 'x']));
     const plain = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
     const shown = [...plain.container.querySelectorAll('p')].map((p) => p.textContent ?? '');
@@ -208,33 +224,66 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     );
   });
 
-  it('should open its calculator in place, count that once, and count leaving for the tool page', async () => {
-    const { container } = render(<LessonThreeBeat lesson={lesson} />);
-    const button = container.querySelector('#beat3 button[aria-expanded]');
-    const [name, href] = PANELS[lesson.id];
-    expect(button?.textContent).toBe(`tools-shared.contextual.open.${name}`);
-    expect(screen.queryByTestId('calculator')).toBeNull();
-    track.mockClear();
-    fireEvent.click(button as Element);
-    await screen.findByTestId('calculator');
-    fireEvent.click(button as Element);
-    fireEvent.click(button as Element);
-    const leave = await screen.findByText('tools-shared.contextual.fullTool');
-    expect(leave.getAttribute('href')).toBe(href);
-    fireEvent.click(leave);
-    const tool = href.replace('/tools/', '');
-    expect(
-      track.mock.calls.map(([event]) => [
-        event.name,
-        event.parameters?.lessonId,
-        event.parameters?.tool,
-        event.parameters?.inline,
-      ])
-    ).toEqual([
-      ['learn_tool_deeplink_clicked', lesson.id, tool, true],
-      ['learn_tool_deeplink_clicked', lesson.id, tool, undefined],
-    ]);
-  });
+  it.runIf(beat3Panel(lesson))(
+    'should open its calculator in place, count that once, and count leaving for the tool page',
+    async () => {
+      const { container } = render(<LessonThreeBeat lesson={lesson} />);
+      const button = container.querySelector('#beat3 button[aria-expanded]');
+      const [name, href] = PANELS[lesson.id];
+      expect(button?.textContent).toBe(`tools-shared.contextual.open.${name}`);
+      expect(screen.queryByTestId('calculator')).toBeNull();
+      track.mockClear();
+      fireEvent.click(button as Element);
+      await screen.findByTestId('calculator');
+      fireEvent.click(button as Element);
+      fireEvent.click(button as Element);
+      const leave = await screen.findByText('tools-shared.contextual.fullTool');
+      expect(leave.getAttribute('href')).toBe(href);
+      fireEvent.click(leave);
+      const tool = href.replace('/tools/', '');
+      expect(
+        track.mock.calls.map(([event]) => [
+          event.name,
+          event.parameters?.lessonId,
+          event.parameters?.tool,
+          event.parameters?.inline,
+        ])
+      ).toEqual([
+        ['learn_tool_deeplink_clicked', lesson.id, tool, true],
+        ['learn_tool_deeplink_clicked', lesson.id, tool, undefined],
+      ]);
+    }
+  );
+
+  it.runIf(beat3LinkTool(lesson))(
+    'should link quietly to its live tool page instead of a panel, and count leaving for it',
+    () => {
+      const { container } = render(<LessonThreeBeat lesson={lesson} />);
+      expect(container.querySelector(TOOL)).toBeNull();
+      const link = container.querySelector('#beat3 a[href^="/tools/"]');
+      expect(link?.getAttribute('href')).toBe(`/tools/${beat3LinkTool(lesson)}`);
+      expect(link?.textContent).toBe(`${lesson.namespace}.beat3.toolLink`);
+      // A secondary link does not preload its page (implementation-notes: prefetch hygiene; audit of #1207).
+      expect(link?.getAttribute('data-prefetch')).toBe('false');
+      track.mockClear();
+      fireEvent.click(link as Element);
+      expect(
+        track.mock.calls.map(([e]) => [e.name, e.parameters?.tool, e.parameters?.inline])
+      ).toEqual([['learn_tool_deeplink_clicked', beat3LinkTool(lesson), undefined]]);
+    }
+  );
+
+  it.runIf(!hasBeat3Tool(lesson))(
+    'should offer no tool while its tool is not live, and keep the tagline and the question',
+    () => {
+      const { container } = render(<LessonThreeBeat lesson={lesson} enableAnalytics={false} />);
+      expect(container.querySelector(TOOL)).toBeNull();
+      expect(container.querySelector('#beat3 a[href^="/tools/"]')).toBeNull();
+      const text = container.querySelector('#beat3')?.textContent ?? '';
+      expect(text).toContain(`${lesson.namespace}.beat3.toolTagline`);
+      expect(text).toContain(`${lesson.namespace}.beat3.afterTool`);
+    }
+  );
 
   it('should lead back to the talk before and on to the talk after, in one row, naming them for the ear', () => {
     const { container } = render(<LessonThreeBeat lesson={lesson} />);

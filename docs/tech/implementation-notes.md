@@ -1563,12 +1563,27 @@ Twelve stories on the same `StoryTimeline`, twelve photographs and scans (plan L
   talk by `getLesson(id)`, never by its place in the series).
 - **Where they show:** a fourth group on `/learn/conversations` in an unnumbered list; after the seven in `LIBRARY`
   (search, counts, the ItemList); their own row at the end (A: All talks, Next = B; B: Previous = A, All talks; one "All
-  talks" when a partner is not live). The site states nine talks ("a series of seven and two extra ones") in
-  `learn-library`, `lib/seo/constants.ts` and `llms.txt`; `extraTalks.test.ts` holds the number everywhere.
+  talks" when a partner is not live). The site states eleven talks ("a series of seven and four extra ones", since talks C
+  and D) in `learn-library`, `lib/seo/constants.ts` and `llms.txt`; `extraTalks.test.ts` holds the number everywhere.
 - **Texts:** exactly the handoff of docs #465, with B's tool label, B's release-ordering wrap (no Practice challenge until
   it is live) and B's worked result in bold; arithmetic and quiz answers are recomputed from the shipped texts.
 - **Pictures:** 1536 x 864 WebP (16:9 from the approved originals, never enlarged), decorative; the banner's vertical focus
   `illustrationFocusY` keeps the faces (`LessonHero`, an inline `object-position` the CSP allows).
+
+## Learn talks C and D (`/learn/received-money`, `/learn/money-paths`, docs #482, plan L30 v3 — do not regress)
+
+- **A second pair:** C (`pair.next` D) and D (`pair.prev` C), in the `practice` group after A and B; never linked across to
+  A or B (`registryInvariants.test.ts`: every pair symmetric).
+- **The Beat 3 tool slot is a choice** (`Beat3Tool` in `lib/learn/types.ts`, read through `lib/learn/beat3Tool.ts`): a panel
+  (every other talk), `{ link: ToolKey }` (C: a quiet link to the live Emergency Fund page, `beat3.toolLink`, counted as
+  `learn_tool_deeplink_clicked`), or `'none'` (D, until calculator 12 is live). The page loads panel texts and market data
+  only for a panel. Without a tool, Beat 3 shows `beat3.introNoTool` (#482's paper-and-calculator sentence) and keeps the
+  tagline and the question; `beat3.intro` keeps the tool's own sentence for when the tool ships.
+- **D's no-lending sentence** is Talk 6's first sentence of `learn-clearing-debt` `beat3.intro[1]`, word for word, last in
+  Beat 3 (`extraTalks.test.ts`).
+- **Texts:** #482 rev. 2 with the changes of L30 v3 (approved by BAR, docs #515 8224555977), fingerprinted in
+  `talkTexts.test.ts`; C's Practice sentence and any workbook or calculator-12 link wait until each is live in that
+  language. C and D's claim check is narrowed by context (D is about returns, always as uncertain) and planted both ways.
 
 ## Learn stories (`/learn/monetary-reforms`, `/learn/franklin-compound-interest` and the stories after it, 2026-12-24 — do not regress)
 

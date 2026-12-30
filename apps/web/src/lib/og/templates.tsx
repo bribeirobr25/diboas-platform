@@ -55,6 +55,8 @@ const PICTURES = {
     theme: 'teal',
   },
   'learn-saving-at-your-pace': { title: ['learn-saving-at-your-pace', 'lesson.h1'], theme: 'teal' },
+  'learn-received-money': { title: ['learn-received-money', 'lesson.h1'], theme: 'teal' },
+  'learn-money-paths': { title: ['learn-money-paths', 'lesson.h1'], theme: 'teal' },
   // The timelines and stories: the title of the page itself (Bitcoin's comes with its sync).
   'learn-bitcoin-history': { title: ['btc-history-ui', 'page.title'], theme: 'teal' },
   'learn-gold-history': { title: ['gold-history', 'page.title'], theme: 'teal' },

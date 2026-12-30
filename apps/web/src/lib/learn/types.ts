@@ -8,6 +8,7 @@
  */
 
 import type { PanelTool } from '@/lib/tools/panels';
+import type { ToolKey } from '@/lib/tools/types';
 import type { SupportedLocale } from '@diboas/i18n/config';
 import type { LessonSourceId } from './sources';
 
@@ -20,7 +21,9 @@ export type LessonId =
   | 'clearing-debt'
   | 'putting-it-together'
   | 'where-saving-can-come-from'
-  | 'saving-at-your-pace';
+  | 'saving-at-your-pace'
+  | 'received-money'
+  | 'money-paths';
 
 /**
  * 'live' renders a page and appears in the sitemap/index; 'announced' is
@@ -46,6 +49,9 @@ export interface VideoSourceConfig {
  */
 export type LessonGroup = 'growth' | 'space' | 'debt' | 'practice';
 
+/** The Beat-3 tool slot (plan L30): a panel, a link to a live tool page, or nothing yet. */
+export type Beat3Tool = PanelTool | { link: ToolKey } | 'none';
+
 /** The paragraph a talk shows as its worked example (docs #413): which part, which list, which one. */
 export interface LessonExample {
   beat: 'beat1' | 'beat2' | 'beat3';
@@ -57,8 +63,12 @@ export interface LessonExample {
 export interface LessonBlocks {
   /** Beat-2 media: Talk 1 renders the CalculatorVignettes table. */
   beat2Media?: 'calculatorVignettes';
-  /** Beat-3 tool, which opens in place (docs #415). */
-  beat3Tool: PanelTool;
+  /**
+   * Beat-3 tool (docs #415): a panel that opens in place; or, for a talk whose tool has no panel, a quiet text link to
+   * a live tool page (`{ link }`); or `'none'` when the talk's tool is not live yet. With no tool the page shows the
+   * talk's `beat3.introNoTool` paragraphs instead of `beat3.intro` (plan L30, docs #482).
+   */
+  beat3Tool: Beat3Tool;
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
   example?: LessonExample;
   /**

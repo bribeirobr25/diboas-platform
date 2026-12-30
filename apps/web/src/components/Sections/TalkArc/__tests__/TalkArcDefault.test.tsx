@@ -73,14 +73,16 @@ describe('TalkArcDefault', () => {
     vi.unstubAllGlobals();
   });
 
-  it('should render the 7 talks in spine order, then the 2 extra talks (docs #465)', () => {
+  it('should render the 7 talks in spine order, then the 4 extra talks (docs #465, #482)', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(9);
+    expect(items).toHaveLength(11);
     const expectedOrder = [
       ...getSeriesLessons().map((l) => `learn.arc.${l.id}.title`),
       'learn.arc.where-saving-can-come-from.title',
       'learn.arc.saving-at-your-pace.title',
+      'learn.arc.received-money.title',
+      'learn.arc.money-paths.title',
     ];
     const renderedTitles = items.map(
       (li) => expectedOrder.find((key) => li.textContent?.includes(key)) ?? 'MISSING'
@@ -102,8 +104,8 @@ describe('TalkArcDefault', () => {
       ['learn.redesign.conversations.growth.title', 'OL', '1', 2],
       ['learn.redesign.conversations.space.title', 'OL', '3', 3],
       ['learn.redesign.conversations.debt.title', 'OL', '6', 2],
-      // The extra talks (docs #465): their own group, an unnumbered list.
-      ['learn.redesign.conversations.practice.title', 'UL', null, 2],
+      // The extra talks (docs #465, #482): their own group, an unnumbered list, A, B, C, D.
+      ['learn.redesign.conversations.practice.title', 'UL', null, 4],
     ]);
   });
 
@@ -123,11 +125,13 @@ describe('TalkArcDefault', () => {
   it('should link live talks to /learn/<slug> and render read time + CTA', () => {
     render(<TalkArcDefault enableAnalytics={false} />);
     const links = screen.getAllByRole('link');
-    // The live numbered talks, then the two extra ones (docs #465).
-    expect(links).toHaveLength(getSeriesLessons().filter((l) => l.status === 'live').length + 2);
-    expect(links.slice(-2).map((a) => a.getAttribute('href'))).toEqual([
+    // The live numbered talks, then the four extra ones (docs #465, #482).
+    expect(links).toHaveLength(getSeriesLessons().filter((l) => l.status === 'live').length + 4);
+    expect(links.slice(-4).map((a) => a.getAttribute('href'))).toEqual([
       '/learn/where-saving-can-come-from',
       '/learn/saving-at-your-pace',
+      '/learn/received-money',
+      '/learn/money-paths',
     ]);
     const talk1 = links[0];
     expect(talk1.getAttribute('href')).toBe('/learn/compound-interest');

@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# calculadora} other {# calculadoras}}"
   },
   "pageIntro": {
-    "conversations": "Nove papos para explorar: uma série de sete e dois complementares. Não é preciso terminar na ordem.",
+    "conversations": "Onze papos para explorar: uma série de sete e quatro complementares. Não é preciso terminar na ordem.",
     "stories": "Explore fatos reais e o que eles mudaram, além de exemplos com números inventados e de cenários imaginados para o dólar. Nada disso é previsão."
   },
   "seo": {
     "conversations": {
-      "title": "Nove papos sobre dinheiro no dia a dia",
+      "title": "Onze papos sobre dinheiro no dia a dia",
       "description": "Papos curtos e simples sobre metas, juros, dinheiro guardado, orçamento e dívidas. Leia na ordem que quiser, com exemplos e ferramentas educativas gratuitas."
     },
     "stories": {
@@ -86,7 +86,9 @@
       "clearing-debt": "quitar pagar empréstimo empréstimos cartão cartões de crédito taxa taxas de juros financiamento cheque especial",
       "compound-interest": "crescimento taxa taxas de juros compostos",
       "where-saving-can-come-from": "economia gastos do dia a dia assinatura lazer sobrando dinheiro pizza",
-      "saving-at-your-pace": "desafio de guardar metas valores iguais valores diferentes data começar"
+      "saving-at-your-pace": "desafio de guardar metas valores iguais valores diferentes data começar",
+      "received-money": "dinheiro extra herança bonificação reserva de emergência contas dinheiro recebido",
+      "money-paths": "à vista parcelado prestação quitar dívida comparar custos dinheiro guardado"
     },
     "tool": {
       "money-jobs": "orçamento mensal mês gastos despesas renda salário guardar empresa",

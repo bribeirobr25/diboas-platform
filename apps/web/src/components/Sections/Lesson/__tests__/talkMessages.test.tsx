@@ -4,6 +4,7 @@
  *
  * @vitest-environment happy-dom
  */
+import { beat3Panel } from '@/lib/learn/beat3Tool';
 import { cleanup } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
@@ -38,7 +39,8 @@ describe.each(SUPPORTED_LOCALES)('the talks in %s', (locale) => {
           'landing-b2c',
           'share',
         ])),
-        ...(await loadPanelMessages(locale, lesson.blocks.beat3Tool)),
+        // A talk whose tool is a link or not live yet has no panel texts (plan L30).
+        ...(beat3Panel(lesson) ? await loadPanelMessages(locale, beat3Panel(lesson)!) : {}),
       };
       const { container } = withTexts(locale, texts, <LessonThreeBeat lesson={lesson} />);
       expect(words(container).length).toBeGreaterThan(50);

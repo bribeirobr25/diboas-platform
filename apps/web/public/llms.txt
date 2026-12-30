@@ -8,7 +8,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 
 - Practice app with play money only (app.diboas.com)
 - Money Tools: 11 free calculators
-- Learn: nine conversations about everyday money (a series of seven and two extras) and twelve stories about money's past and possible futures
+- Learn: eleven conversations about everyday money (a series of seven and four extras) and twelve stories about money's past and possible futures
 - A waitlist for businesses (diboas.com/en/business)
 
 ## Pages
@@ -24,7 +24,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 - [A plan to get there](https://diboas.com/en/tools/resources/a-plan-to-get-there): Challenges with Adelaide, a free 3-page PDF to fill in or print, in English, Portuguese, Spanish and German. Choose a date and find a pace that works for your goal.
 - [Four weeks to get started](https://diboas.com/en/tools/resources/four-weeks-to-get-started): Challenges with Adelaide, a free 3-page PDF to fill in or print, in English, Portuguese, Spanish and German. Four small conversations to think about money more calmly, without needing a goal.
 - [Learn](https://diboas.com/en/learn): Start page of the conversations, stories and calculators, with one search over all of them
-- [Conversations](https://diboas.com/en/learn/conversations): Nine short conversations about everyday money (a series of seven and two extras): interest, goals, saving, budgets and debt
+- [Conversations](https://diboas.com/en/learn/conversations): Eleven short conversations about everyday money (a series of seven and four extras): interest, goals, saving, budgets and debt
 - [Stories](https://diboas.com/en/learn/stories): Twelve stories: four timelines and eight articles, with sources
 - [Bitcoin: The Human Story](https://diboas.com/en/learn/bitcoin-history): An interactive timeline of Bitcoin's history and its effects on society, with sources
 - [Gold: the story of a metal people value](https://diboas.com/en/learn/gold-history): 22 short illustrated stories about gold, from ancient objects to today's reserves, with sources

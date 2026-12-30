@@ -48,6 +48,9 @@ describe('topics and sources', () => {
       // The extra talks (docs #465): A s4, B s4 s6.
       'where-saving-can-come-from': 's4',
       'saving-at-your-pace': 's4 s6',
+      // C and D (docs #482, plan L30 v3): C s4 s5 s6; D s4 s8 s2, s3 left out (Dot's recommendation).
+      'received-money': 's4 s5 s6',
+      'money-paths': 's4 s8 s2',
     });
     const pages: Record<keyof typeof LESSON_SOURCES, RegExp> = {
       s1: /investor\.gov\/.*\/glossary\/compound-interest$/,

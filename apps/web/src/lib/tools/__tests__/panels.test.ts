@@ -19,6 +19,10 @@ describe('calculators inside talks and stories', () => {
       // The extra talks (docs #465): A Money Jobs, B goal savings.
       'where-saving-can-come-from': 'money-jobs',
       'saving-at-your-pace': 'goal-savings',
+      // C and D (docs #482, plan L30): C links to the live Emergency Fund page (no panel); D has no tool until
+      // calculator 12 is live.
+      'received-money': { link: 'emergency-fund' },
+      'money-paths': 'none',
     });
   });
 
