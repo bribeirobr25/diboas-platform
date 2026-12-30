@@ -1147,8 +1147,9 @@ describe('P38 challenges (static and pure)', () => {
     );
     // the label's natural width, measured unwrapped whatever the mode (so the switch cannot loop), in the real font
     expect(code).toContain(
-      "||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});"
+      "const ws5=l5.map(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n})"
     );
+    expect(code).toContain('const large=innerWidth<fs5*14||ws5.some(n=>n>cw5-2);'); // V20.8.1 keeps the widths for its stacking key
     for (const rule of [
       '#nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
       '#nav .l5{white-space:nowrap}',
@@ -1886,7 +1887,13 @@ describe('P381 nav hyphens (step 15)', () => {
     expect(P381.program.map(([, was]) => was.trim().slice(0, 24))).toEqual([
       "let navNames=[home(),t('",
       '<span class="l5">`+navNa',
-      "$('nav').classList.toggl",
+      ",i===area21()?'on':'').r",
+      'function newerCard5(){',
+      "head=t('Confirmar aporte",
+      'pop151.showModal();pop15',
+      "if(op==='remove')return ",
+      "t('Excluir resumo|Remove",
+      'const large=innerWidth<p',
       "if(res==='unknown')retur",
     ]);
     expect(P381.page.map(([, was]) => was)).toEqual([
@@ -1917,7 +1924,66 @@ describe('P381 nav hyphens (step 15)', () => {
       }
     // only the nav uses it: headings and every other text keep their words
     expect(code.match(/shy5\(/g)).toHaveLength(1);
-    expect(code.match(/\\u00ad/g)).toHaveLength(8); // all eight inside shy5
+    expect(/shy5=s=>\(\{[^}]*\}\)/.exec(code)?.[0].match(/\\u00ad/g)).toHaveLength(8);
+  });
+
+  // Dot (docs #515): the German pay dialog title broke "Übungscredit / s" at 320 px and 32 px root text
+  const dlg = runInNewContext(
+    '(document=>{' + (/const hy5=[^\n]*?\};/.exec(code)?.[0] ?? '') + 'return {hy5,ax5}})',
+    {}
+  ) as (doc: unknown) => { hy5: (s: string) => string; ax5: () => void };
+  const PAY =
+    'Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen';
+  const REMOVE =
+    'Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen';
+  const REMOVE_YES = 'Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen';
+
+  it('should give only the dialog words that broke a soft hyphen at fixed points, with the same amount and meaning', () => {
+    const { hy5 } = dlg({ querySelectorAll: () => [] });
+    const want: Record<string, string> = {
+      'Einzahlung in Übungscredits bestätigen': 'Einzahlung in Übungs·credits bestätigen',
+      'Diese Zusammenfassung entfernen': 'Diese Zusam·men·fassung entfernen',
+      'Zusammenfassung entfernen': 'Zusam·men·fassung entfernen',
+      'Confirm credit contribution': 'Confirm credit contri·bution',
+    };
+    for (const text of [PAY, REMOVE, REMOVE_YES].flatMap((x) => x.split('|'))) {
+      const out = hy5(text);
+      expect(out.replace(/\u00ad/g, ''), text).toBe(text);
+      expect(out.replace(/\u00ad/g, '·'), text).toBe(want[text] ?? text);
+    }
+    // the pay title (also its confirm button) and the remove title and button, nothing else
+    expect(code).toContain("head=hy5(t('" + PAY + "'));");
+    expect(code).toContain("return modal151(hy5(t('" + REMOVE + "')),");
+    expect(code).toContain(
+      "hy5(t('" + REMOVE_YES + "')),async()=>{const res=await save5(unlist5(r.id));"
+    );
+    expect(code.match(/\bhy5\(/g)).toHaveLength(3);
+    expect(page).toContain('#dialog151 h2,#dialog151 button{hyphens:manual}');
+  });
+
+  it('should keep the plain word as the accessible name of every text that carries a soft hyphen', () => {
+    // the nav buttons: named with the label as written, before shy5
+    expect(code).toContain(
+      ".replace('<button','<button id=\"nav22-'+s+'\" aria-label=\"'+esc(navNames[i])+'\"')"
+    );
+    // every dialog is named before it opens
+    expect(code).toContain("ax5();pop151.showModal();pop151.querySelector('button').focus()");
+    const el = (text: string) => {
+      const attrs: Record<string, string> = {};
+      return { textContent: text, attrs, setAttribute: (k: string, v: string) => (attrs[k] = v) };
+    };
+    const { hy5, ax5 } = dlg({ querySelectorAll: () => items });
+    const items = [
+      el(hy5('Einzahlung in Übungscredits bestätigen')),
+      el(hy5('Zusammenfassung entfernen')),
+      el('Abbrechen'),
+    ];
+    ax5();
+    expect(items.map((i) => i.attrs['aria-label'])).toEqual([
+      'Einzahlung in Übungscredits bestätigen',
+      'Zusammenfassung entfernen',
+      undefined,
+    ]);
   });
 
   it('should wrap a nav label only at those points, never inside a word, and stack the icon if a piece still does not fit', () => {
@@ -1928,14 +1994,40 @@ describe('P381 nav hyphens (step 15)', () => {
     expect(page).not.toMatch(
       /#nav[^{]*\.l5[^{]*\{[^}]*(overflow-wrap:(break-word|anywhere)|hyphens:auto)/
     );
+    // measured again only when the layout changes (audit 3: a stable stacked layout removed and re-added the class each time)
     expect(code).toContain(
-      "had=n.classList.contains('stack5');if(had)n.classList.remove('stack5');if(large&&[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))n.classList.add('stack5')"
+      "k=[large,innerWidth,fs5,Math.round(cw5),...ws5.map(Math.round)].join('|');if(k!==clearance151.k5){clearance151.k5=k;const had=n.classList.contains('stack5');let need=false;if(large){if(had)n.classList.remove('stack5');need=[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1)}n.classList.toggle('stack5',need)}"
     );
+    expect(code).not.toContain("if(had)n.classList.remove('stack5');if(large&&");
   });
 
-  it('should say an unknown linked save once: the inline note, with the live region instead of a second alert', () => {
+  it('should say an unknown linked save once: the live region only while the inline note is on screen, an alert anywhere else', () => {
+    // audit 2: att5 alone meant "some attempt exists"; the note shows only on that attempt's run screen
     expect(code).toContain(
-      "if(res==='unknown')return att5?say192(unknown5()):warn161(unknown5());"
+      "if(res==='unknown')return att5&&R.s==='chrun'&&R.run===att5.run?resay5(unknown5()):warn161(unknown5());"
     );
+    expect(code).not.toContain('att5?say192(unknown5())');
+  });
+
+  it('should change the live region again when the same unknown result comes twice, so it is announced again', () => {
+    // audit 4: the same text written twice into #say192 is no change at all
+    const live = { textContent: '' };
+    const resay = runInNewContext(
+      '(' +
+        (/resay5=(m=>say192\(\$\('say192'\)\.textContent===m\?m\+'\\u200b':m\)),/.exec(code)?.[1] ??
+          'null') +
+        ')',
+      { say192: (m: string) => (live.textContent = m), $: () => live }
+    ) as (m: string) => void;
+    const seen: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      resay("We couldn't confirm the change.");
+      seen.push(live.textContent);
+    }
+    expect(seen.map((x) => x.replace(/\u200b/g, ''))).toEqual(
+      Array(3).fill("We couldn't confirm the change.")
+    );
+    expect(seen[1]).not.toBe(seen[0]);
+    expect(seen[2]).not.toBe(seen[1]);
   });
 });

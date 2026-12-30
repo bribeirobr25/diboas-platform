@@ -6,7 +6,7 @@
   },
   "page": [
     [
-      "#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}#nav.largeText.stack5 button{flex-direction:column;gap:2px}",
+      "#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}#nav.largeText.stack5 button{flex-direction:column;gap:2px}#dialog151 h2,#dialog151 button{hyphens:manual}",
       "#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}"
     ]
   ],
@@ -20,11 +20,35 @@
       "<span class=\"l5\">`+navNames[i]+'</span>'"
     ],
     [
-      "$('nav').classList.toggle('largeText',large);{const n=$('nav'),had=n.classList.contains('stack5');if(had)n.classList.remove('stack5');if(large&&[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))n.classList.add('stack5')}",
-      "$('nav').classList.toggle('largeText',large);"
+      ",i===area21()?'on':'').replace('<button','<button id=\"nav22-'+s+'\" aria-label=\"'+esc(navNames[i])+'\"')",
+      ",i===area21()?'on':'').replace('<button','<button id=\"nav22-'+s+'\"')"
     ],
     [
-      " if(res==='unknown')return att5?say192(unknown5()):warn161(unknown5());",
+      "const hy5=s=>s.replace('Übungscredits','Übungs\\u00adcredits').replace('Zusammenfassung','Zusam\\u00admen\\u00adfassung').replace('contribution','contri\\u00adbution'),resay5=m=>say192($('say192').textContent===m?m+'\\u200b':m),ax5=()=>{for(const e of document.querySelectorAll('#dialog151 h2,#dialog151 button'))if(e.textContent.includes('\\u00ad'))e.setAttribute('aria-label',e.textContent.replace(/\\u00ad/g,''))};\nfunction newerCard5(){",
+      "function newerCard5(){"
+    ],
+    [
+      "head=hy5(t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen'));",
+      "head=t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen');"
+    ],
+    [
+      "ax5();pop151.showModal();pop151.querySelector('button').focus()",
+      "pop151.showModal();pop151.querySelector('button').focus()"
+    ],
+    [
+      "if(op==='remove')return modal151(hy5(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen')),",
+      "if(op==='remove')return modal151(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen'),"
+    ],
+    [
+      "hy5(t('Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen')),async()=>{const res=await save5(unlist5(r.id));if(res==='saved'){go('challenges');say192(t(msg193.saved));return $('c5h')?.querySelector('h2')?.focus()}render(false);tell5(res)});",
+      "t('Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen'),async()=>{const res=await save5(unlist5(r.id));if(res==='saved'){go('challenges');say192(t(msg193.saved));return $('c5h')?.querySelector('h2')?.focus()}render(false);tell5(res)});"
+    ],
+    [
+      "const ws5=l5.map(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n}),fs5=parseFloat(getComputedStyle(document.documentElement).fontSize);const large=innerWidth<fs5*14||ws5.some(n=>n>cw5-2);$('nav').classList.toggle('largeText',large);{const n=$('nav'),k=[large,innerWidth,fs5,Math.round(cw5),...ws5.map(Math.round)].join('|');if(k!==clearance151.k5){clearance151.k5=k;const had=n.classList.contains('stack5');let need=false;if(large){if(had)n.classList.remove('stack5');need=[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1)}n.classList.toggle('stack5',need)}}",
+      "const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);"
+    ],
+    [
+      " if(res==='unknown')return att5&&R.s==='chrun'&&R.run===att5.run?resay5(unknown5()):warn161(unknown5());",
       " if(res==='unknown')return warn161(unknown5());"
     ]
   ]

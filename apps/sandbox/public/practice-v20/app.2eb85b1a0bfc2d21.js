@@ -85,7 +85,7 @@ function modal151(heading,desc,yes,fn,isReset=false){
  pop151.innerHTML='<h2 id="modalHeading">'+heading+'</h2><p>'+desc+'</p>'+(volatile?note(session192()):limited194()?note(t(msg193.limited)):'')+b(cancel(),'dismiss151()','wide')+wide(yes,'accept151()')
  action151=fn
  if(isReset)push7({...R,reset:true})
- pop151.showModal();pop151.querySelector('button').focus()
+ ax5();pop151.showModal();pop151.querySelector('button').focus()
 }
 function dismiss151(){
  pop151.close();action151=null;oldFocus151?.focus()
@@ -135,7 +135,7 @@ function after151(focus){
 }
 function clearance151(){
  const sh5=$('nav').querySelector('.shell'),l5=[...$('nav').querySelectorAll('.l5')],cs5=sh5&&getComputedStyle(sh5),cw5=sh5?(sh5.clientWidth-parseFloat(cs5.paddingLeft)-parseFloat(cs5.paddingRight))/Math.max(1,l5.length):0;
- const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);{const n=$('nav'),had=n.classList.contains('stack5');if(had)n.classList.remove('stack5');if(large&&[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))n.classList.add('stack5')}document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
+ const ws5=l5.map(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n}),fs5=parseFloat(getComputedStyle(document.documentElement).fontSize);const large=innerWidth<fs5*14||ws5.some(n=>n>cw5-2);$('nav').classList.toggle('largeText',large);{const n=$('nav'),k=[large,innerWidth,fs5,Math.round(cw5),...ws5.map(Math.round)].join('|');if(k!==clearance151.k5){clearance151.k5=k;const had=n.classList.contains('stack5');let need=false;if(large){if(had)n.classList.remove('stack5');need=[...n.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1)}n.classList.toggle('stack5',need)}}document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
  document.documentElement.classList.toggle('rows22',innerWidth>760&&innerWidth<Math.max(960,60*textSize22()));place22()
  let h=$('nav').getBoundingClientRect().height
  const bar=$('strip22')?.offsetHeight||0
@@ -718,7 +718,7 @@ function tell5(res){
  const w={exists:exists5(),goal:blocked5(),check:blocked5(),room:more5t(),credits:credits5(),cap:cap5(),many:tooMany5(),odd:notConf5(),nothing:notConf5(),hidden:hidden5(),revs:revs5t(),damaged:t(damaged7m)}[why5];
  if(res==='saved')return say192(t(msg193.saved));
  if(res==='already')return warn161(w||changed5());
- if(res==='unknown')return att5?say192(unknown5()):warn161(unknown5());
+ if(res==='unknown')return att5&&R.s==='chrun'&&R.run===att5.run?resay5(unknown5()):warn161(unknown5());
  if(res==='failed')return warn161(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));
  if(res==='damaged')return warn161(t(damaged7m));
  if(res==='still')return warn161(t(msg193.still));
@@ -731,6 +731,7 @@ function card5(r){
  const v=view5n(r),stat=r.mode==='l'&&open5(r)&&v.block==='check'?needs5():st5(r);
  return item(ch01T5()+' '+badge5(stat),masked18?'':prog5(r.mode==='l'&&open5(r)?v.C:v.D,r.target)+(open5(r)?' · '+steps5t(v.done,v.live):' · '+day5(r.at1)),"go('"+(open5(r)?'chrun':'chsum')+"',{run:'"+r.id+"'})",3).replace('<button','<button id="c5c-'+r.id+'"')
 }
+const hy5=s=>s.replace('Übungscredits','Übungs\u00adcredits').replace('Zusammenfassung','Zusam\u00admen\u00adfassung').replace('contribution','contri\u00adbution'),resay5=m=>say192($('say192').textContent===m?m+'\u200b':m),ax5=()=>{for(const e of document.querySelectorAll('#dialog151 h2,#dialog151 button'))if(e.textContent.includes('\u00ad'))e.setAttribute('aria-label',e.textContent.replace(/\u00ad/g,''))};
 function newerCard5(){return '<div class="box c5n">'+'<b>'+t('Um desafio de uma versão mais nova|A challenge from a newer version|Un reto de una versión más reciente|Eine Challenge aus einer neueren Version')+'</b>'+small(t('Ele fica guardado como está. Abra-o na versão mais nova do Practice.|It is kept as it is. Open it in the newer version of Practice.|Se guarda tal como está. Ábrelo en la versión más reciente de Practice.|Sie bleibt, wie sie ist. Öffne sie in der neueren Version von Practice.'))+'</div>'}
 function chHome5(){
  let s=title(chT5())+'<p>'+t('Escolha algo para experimentar ou continue de onde parou.|Choose something to try, or pick up where you left off.|Elige algo para probar o retoma lo que habías dejado.|Probiere etwas aus oder mach dort weiter, wo du aufgehört hast.')+'</p>'+note(sim5())+'<p class="c5m">'+small(local5())+'</p>';
@@ -869,14 +870,14 @@ async function ch5(op,a,b2,c){
  if(masked18)return warn161(hidden5());
  const v=view5n(r),q=r.grid[b2],g=v.g;if(!q||q.d||q.u||v.block||!g)return warn161(blocked5());
  if(q.a>room5(g))return warn161(more5t());if(q.a>free5(allGoals()))return warn161(credits5());
- const at={x:crypto.randomUUID(),run:r.id,runRev:r.rev,goal:g.id,goalRev:g.rev,i:b2,a:q.a,gen:generation},head=t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen');
+ const at={x:crypto.randomUUID(),run:r.id,runRev:r.rev,goal:g.id,goalRev:g.rev,i:b2,a:q.a,gen:generation},head=hy5(t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen'));
  modal151(head,'<strong>'+esc(nameOf(g))+'</strong>'+pair(depositLabel(),cash(q.a))+pair(t('Disponível depois|Available afterwards|Disponible después|Danach verfügbar'),cash(free5(allGoals())-q.a))+small(t('Passo {k} de {n}|Step {k} of {n}|Paso {k} de {n}|Schritt {k} von {n}').replace('{k}',num(b2+1)).replace('{n}',num(v.live)))+pair(left5(Math.max(0,v.left-q.a)),''),head,async()=>{
  const res=await save5(pay5b(at));if(res==='unknown')att5=at;render(false);if(res!=='saved')return tell5(res);say192(t(msg193.saved));$('c5q-'+b2)?.focus({preventScroll:true})});
  // the goal and the amount first: the dialog opens at its top
  pop151.scrollTop=0;return
  }
  if(op==='close')return modal151(close5t(),t('Vamos guardar este resumo no histórico. Suas metas e seus créditos não mudam.|We\'ll keep this summary in your history. Your goals and credits won\'t change.|Guardaremos este resumen en el historial. Tus metas y créditos no cambian.|Wir behalten diese Zusammenfassung im Verlauf. Deine Ziele und Übungscredits bleiben unverändert.'),t('Encerrar|Close|Cerrar|Beenden'),async()=>{const res=await save5(close5(r.id,r.rev));if(res==='saved'){go('chsum',{run:r.id});return say192(t(msg193.saved))}render(false);tell5(res)});
- if(op==='remove')return modal151(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen'),t('Só o resumo deste desafio será apagado neste navegador. Não dá para desfazer. Suas metas, créditos e lembretes não mudam.|Only this challenge summary is removed from this browser. You can\'t undo this. Your goals, credits and reminders won\'t change.|Solo se borrará el resumen de este reto en este navegador. No se puede deshacer. Tus metas, créditos y recordatorios no cambian.|Nur diese Challenge-Zusammenfassung wird in diesem Browser gelöscht. Das lässt sich nicht rückgängig machen. Deine Ziele, Übungscredits und Erinnerungen bleiben unverändert.'),t('Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen'),async()=>{const res=await save5(unlist5(r.id));if(res==='saved'){go('challenges');say192(t(msg193.saved));return $('c5h')?.querySelector('h2')?.focus()}render(false);tell5(res)});
+ if(op==='remove')return modal151(hy5(t('Excluir este resumo|Remove this summary|Eliminar este resumen|Diese Zusammenfassung entfernen')),t('Só o resumo deste desafio será apagado neste navegador. Não dá para desfazer. Suas metas, créditos e lembretes não mudam.|Only this challenge summary is removed from this browser. You can\'t undo this. Your goals, credits and reminders won\'t change.|Solo se borrará el resumen de este reto en este navegador. No se puede deshacer. Tus metas, créditos y recordatorios no cambian.|Nur diese Challenge-Zusammenfassung wird in diesem Browser gelöscht. Das lässt sich nicht rückgängig machen. Deine Ziele, Übungscredits und Erinnerungen bleiben unverändert.'),hy5(t('Excluir resumo|Remove summary|Eliminar resumen|Zusammenfassung entfernen')),async()=>{const res=await save5(unlist5(r.id));if(res==='saved'){go('challenges');say192(t(msg193.saved));return $('c5h')?.querySelector('h2')?.focus()}render(false);tell5(res)});
  let build=null;
  if(op==='mark')build=mark5(r.id,r.rev,b2);
  else if(op==='fix')build=fix5(r.id,r.rev,b2,r.st==='completed'?once5:null);
@@ -2586,7 +2587,7 @@ function render(top=true,first=false){
  $('app').innerHTML=content
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
   let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],shy5=s=>({Challenges:'Chal\u00adlenges',Catalogue:'Cata\u00adlogue','Catálogo':'Catá\u00adlogo',Katalog:'Kata\u00adlog','Patrimônio':'Patri\u00admônio',Patrimonio:'Patri\u00admonio','Vermögen':'Ver\u00admögen',Desafios:'Desa\u00adfios'})[s]||s,navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]
- $('nav').innerHTML='<div class="shell">'+['home','goals','challenges','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navPaths5[i]}"/></svg><span class="l5">`+shy5(navNames[i])+'</span>',"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'"')).join('')+'</div>'
+ $('nav').innerHTML='<div class="shell">'+['home','goals','challenges','catalog','wealth'].map((s,i)=>b(`<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${navPaths5[i]}"/></svg><span class="l5">`+shy5(navNames[i])+'</span>',"go('"+s+"',{global:true})",i===area21()?'on':'').replace('<button','<button id="nav22-'+s+'" aria-label="'+esc(navNames[i])+'"')).join('')+'</div>'
  if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}else if(invalidLocal){$('app').innerHTML=note(t('Não foi possível ler os dados locais. Nenhum dado foi substituído.|Unable to read local data. Nothing was overwritten.|No se pudieron leer los datos. No se sobrescribió nada.|Lokale Daten nicht lesbar. Keine Daten überschrieben.')+' '+t('Seus dados continuam guardados como estão. Tente recarregar. Se não funcionar, só a limpeza abaixo libera o uso.|Your data stay stored as they are. Try reloading. If that fails, only the reset below lets you continue.|Tus datos siguen guardados tal como están. Prueba a recargar. Si no funciona, solo el borrado de abajo permite continuar.|Deine Daten bleiben unverändert gespeichert. Lade neu. Hilft das nicht, geht es nur mit dem Löschen unten weiter.'))+b(t('Recarregar|Reload|Recargar|Neu laden'),'location.reload()','wide')+b(deleteLabel(),'erase18()','wide');$('nav').innerHTML='';$('options').innerHTML='';return}
  if(R.s==='prefs')marketRows()
  if(volatile)$('app').prepend(Object.assign(document.createElement('p'),{className:'note',id:'session192',textContent:session192()}))
