@@ -79,10 +79,10 @@ function windowPicker(){
 function setPeriod(w){replace(R.s==='results'?{period:w,pick:pick().filter(i=>project18(H.history[i],w,goal())!=null)}:{period:w});render(false)}
 const pop151=$('dialog151')
 let action151=null,oldFocus151,closing151=false
-function modal151(heading,desc,yes,fn,isReset=false){
+function modal151(heading,desc,yes,fn,isReset=false,no,noAct){
  if(pop151.open)pop151.close()
  oldFocus151=document.activeElement
- pop151.innerHTML='<h2 id="modalHeading">'+heading+'</h2><p>'+desc+'</p>'+(volatile?note(session192()):limited194()?note(t(msg193.limited)):'')+b(cancel(),'dismiss151()','wide')+wide(yes,'accept151()')
+ pop151.innerHTML='<h2 id="modalHeading">'+heading+'</h2><p>'+desc+'</p>'+(volatile?note(session192()):limited194()?note(t(msg193.limited)):'')+b(no||cancel(),noAct||'dismiss151()','wide')+wide(yes,'accept151()')
  action151=fn
  if(isReset)push7({...R,reset:true})
  ax5();pop151.showModal();pop151.querySelector('button').focus()
@@ -423,6 +423,159 @@ function del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';re
  return {changes:{op1:l.filter(x=>x.id!==id)}}}}
 // only while the feature is durable: a lost, unknown, unreadable, limited, read-only or session-only state writes nothing
 async function save10(build){if(op10busy)return 'still';if(rec7.bad10)return 'damaged10';const d=dur10();if(d!=='durable')return d;op10busy=true;try{return await records7.save(build)}finally{op10busy=false}}
+// ---- V20.10 words (plan P40 §14; every line [NATIVE PASS REQUIRED] except the title "Where could this money come from?",
+// the approved title of the workbook and the talk) ----
+const T10={
+home:'Oportunidades de economia|Saving opportunities|Oportunidades de ahorro|Möglichkeiten zum Sparen',
+title:'De onde pode vir esse dinheiro?|Where could this money come from?|¿De dónde podría salir ese dinero?|Woher könnte das Geld kommen?',
+intro:'Vamos pensar no que poderia sobrar, sem deixar de aproveitar a vida.|Let\'s think about what could be left over, without giving up the things you enjoy.|Pensemos qué podría sobrar, sin dejar de disfrutar de la vida.|Überlegen wir, was übrig bleiben könnte, ohne auf schöne Dinge zu verzichten.',
+made:'Use valores fictícios. É só uma comparação: nenhum dinheiro é guardado e nenhum crédito de prática é movimentado.|Use made-up amounts. This is just a comparison: no money is saved and no practice credits are moved.|Usa importes ficticios. Es solo una comparación: no se guarda dinero ni se mueven créditos de práctica.|Verwende ausgedachte Beträge. Das ist nur ein Vergleich: Es wird kein Geld gespart und es werden keine Übungscredits bewegt.',
+sep:'Este é um exemplo separado. Ele não altera suas metas, desafios nem créditos de prática, e nenhum dinheiro de verdade é movimentado.|This is a separate example. It doesn\'t change your goals, challenges or practice credits, and no real money is moved.|Este es un ejemplo aparte. No cambia tus metas, retos ni créditos de práctica, y no se mueve dinero real.|Das ist ein separates Beispiel. Es ändert weder deine Ziele noch Challenges oder Übungscredits. Es wird kein echtes Geld bewegt.',
+ess:'Primeiro, o que você precisa pagar. Se não sobrar nada, tudo bem.|Essentials come first. It\'s all right if nothing is left over.|Primero, lo que necesitas pagar. Si no sobra nada, no pasa nada.|Erst kommt das, was du bezahlen musst. Wenn nichts übrig bleibt, ist das in Ordnung.',
+data:'Não inclua dados pessoais, números de conta ou detalhes financeiros reais.|Don\'t include personal details, account numbers or real financial information.|No incluyas datos personales, números de cuenta ni información financiera real.|Gib keine persönlichen Daten, Kontonummern oder echten Finanzinformationen ein.',
+newA:'Comparar uma possibilidade|Compare a possibility|Comparar una posibilidad|Eine Möglichkeit vergleichen',
+q:'Que tal comparar uma pequena mudança?|Shall we compare a small change?|¿Y si comparamos un pequeño cambio?|Wollen wir eine kleine Änderung vergleichen?',
+empty:'Ainda não tem possibilidades guardadas. Que tal comparar algo do dia a dia?|Nothing saved here yet. Shall we compare something from everyday life?|Aún no hay posibilidades guardadas. ¿Comparamos algo del día a día?|Hier ist noch keine Möglichkeit gespeichert. Wollen wir etwas aus dem Alltag vergleichen?',
+noact:'Nenhuma possibilidade para experimentar agora. Você pode ver as pausadas ou arquivadas.|Nothing to try right now. You can view the paused or archived ones.|No hay posibilidades para probar ahora. Puedes ver las pausadas o archivadas.|Momentan gibt es keine Möglichkeit zum Ausprobieren. Du kannst dir pausierte oder archivierte Möglichkeiten ansehen.',
+act:'Para experimentar|To try|Para probar|Zum Ausprobieren',paused:'Pausadas|Paused|En pausa|Pausiert',arch:'Arquivadas|Archived|Archivadas|Archiviert',
+stA:'Para experimentar|To try|Para probar|Zum Ausprobieren',stP:'Pausada|Paused|En pausa|Pausiert',stR:'Arquivada|Archived|Archivada|Archiviert',
+exq:'Escolher um exemplo (opcional)|Choose an example (optional)|Elegir un ejemplo (opcional)|Ein Beispiel wählen (optional)',blank:'Começar sem exemplo|Start without an example|Empezar sin ejemplo|Ohne Beispiel beginnen',
+nm:'Nome para lembrar (opcional)|Name to remember it by (optional)|Nombre para recordarlo (opcional)|Name zum Wiederfinden (optional)',fb:'Uma possibilidade|A possibility|Una posibilidad|Eine Möglichkeit',
+cat:'Categoria (opcional)|Category (optional)|Categoría (opcional)|Kategorie (optional)',
+cats:'Comida e café;Assinaturas;Lazer e encontros;Outro|Food and coffee;Subscriptions;Leisure and get-togethers;Other|Comida y café;Suscripciones;Ocio y encuentros;Otra|Essen und Kaffee;Abos;Freizeit und Treffen;Sonstiges',
+freq:'Com que frequência?|How often?|¿Con qué frecuencia?|Wie oft?',single:'Uma vez|One time|Una vez|Einmalig',rep:'Repetidamente|Repeatedly|Repetidamente|Wiederholt',
+mode:'Como comparar|How to compare|Cómo comparar|Wie vergleichen',tot:'Total do período|Period total|Total del período|Gesamtbetrag im Zeitraum',occ:'Por ocasião|Per occasion|Por ocasión|Pro Anlass',
+per:'Mesmo período para os dois jeitos|Same period for both options|Mismo período para ambas opciones|Derselbe Zeitraum für beide Möglichkeiten',
+units:'Semana;Mês;Ano|Week;Month;Year|Semana;Mes;Año|Woche;Monat;Jahr',
+cur:'Moeda do exemplo|Example currency|Moneda del ejemplo|Währung des Beispiels',
+curx:'Esta moeda é só do exemplo; não converte créditos, metas nem valores guardados.|This currency is only for the example; it doesn\'t convert practice credits, goals or saved amounts.|Esta moneda es solo para el ejemplo; no convierte créditos, metas ni cantidades guardadas.|Diese Währung gilt nur für das Beispiel; sie rechnet weder Übungscredits noch Ziele oder gespeicherte Beträge um.',
+curc:'Para mudar a moeda, informe os valores de novo. Não fazemos conversão.|To change currency, enter the amounts again. We don\'t convert them.|Para cambiar la moneda, introduce de nuevo los importes. No los convertimos.|Wenn du die Währung änderst, gib die Beträge erneut ein. Wir rechnen sie nicht um.',
+nowS:'Como é hoje|What it costs now|Como es ahora|Wie bisher',altS:'Outro jeito|Another way|Otra forma|Andere Variante',
+inc:'Custo total (já com taxas e outros custos)|Total cost (including fees and other costs)|Coste total (incluye tasas y otros gastos)|Gesamtkosten (einschließlich Gebühren und sonstiger Kosten)',
+unit:'Custo por ocasião|Cost per occasion|Coste por ocasión|Kosten pro Anlass',cnt:'Quantas vezes nesse período?|How many times in this period?|¿Cuántas veces en este período?|Wie oft in diesem Zeitraum?',
+ext:'Outros custos no período (se ainda não incluídos)|Other costs in the period (if not included already)|Otros gastos del período (si aún no están incluidos)|Weitere Kosten im Zeitraum (falls noch nicht enthalten)',
+noex:'Nenhum outro custo informado.|No other costs entered.|No se indicaron otros gastos.|Keine weiteren Kosten angegeben.',
+cmp:'Comparar|Compare|Comparar|Vergleichen',rh:'Possibilidade (exemplo, não saldo)|Possibility (example, not balance)|Posibilidad (ejemplo, no saldo)|Möglichkeit (Beispiel, kein Guthaben)',
+pos:'Diferença possível|Possible difference|Diferencia posible|Möglicher Unterschied',
+zero:'Não há diferença nesse exemplo.|There\'s no difference in this example.|No hay diferencia en este ejemplo.|In diesem Beispiel gibt es keinen Unterschied.',
+neg:'O outro jeito custa mais neste exemplo.|The other way costs more in this example.|La otra forma cuesta más en este ejemplo.|Die andere Variante kostet in diesem Beispiel mehr.',
+negr:'O outro jeito custa mais|Other way costs more|La otra forma cuesta más|Andere Variante kostet mehr',zr:'Sem diferença|No difference|Sin diferencia|Kein Unterschied',
+pers:'Uma vez;Por semana;Por mês;Por ano|One time;Per week;Per month;Per year|Una vez;Por semana;Por mes;Por año|Einmalig;Pro Woche;Pro Monat;Pro Jahr',
+disc:'Essa diferença é uma possibilidade, não dinheiro já guardado. Pense no que faz sentido para você.|This difference is a possibility, not money already saved. Think about what works for you.|Esta diferencia es una posibilidad, no dinero ya ahorrado. Piensa qué tiene sentido para ti.|Dieser Unterschied ist eine Möglichkeit, kein bereits gespartes Geld. Überlege, was für dich passt.',
+save:'Salvar possibilidade|Save possibility|Guardar posibilidad|Möglichkeit speichern',saved:'Possibilidade salva neste navegador.|Possibility saved in this browser.|Posibilidad guardada en este navegador.|Möglichkeit in diesem Browser gespeichert.',
+nosave:'Voltar sem salvar|Return without saving|Volver sin guardar|Ohne Speichern zurück',edit:'Editar|Edit|Editar|Bearbeiten',pause:'Pausar|Pause|Pausar|Pausieren',resume:'Retomar|Resume|Reanudar|Fortsetzen',
+archive:'Arquivar|Archive|Archivar|Archivieren',archived:'Arquivada.|Archived.|Archivada.|Archiviert.',restore:'Restaurar como pausada|Restore as paused|Restaurar en pausa|Pausiert wiederherstellen',del:'Excluir|Delete|Eliminar|Löschen',
+restT:'Restaurar como pausada?|Restore as paused?|¿Restaurar en pausa?|Pausiert wiederherstellen?',restB:'Ela volta para Pausadas. Nada mais muda.|It goes back to Paused. Nothing else changes.|Vuelve a En pausa. No cambia nada más.|Sie kommt zurück zu „Pausiert“. Sonst ändert sich nichts.',
+delT:'Excluir esta possibilidade? Outras possibilidades, metas, desafios e créditos de prática não mudam.|Delete this possibility? Other possibilities, goals, challenges and practice credits won\'t change.|¿Eliminar esta posibilidad? Las demás posibilidades, metas, retos y créditos de práctica no cambian.|Diese Möglichkeit löschen? Andere Möglichkeiten, Ziele, Challenges und Übungscredits bleiben unverändert.',
+dirty:'Descartar alterações?|Discard changes?|¿Descartar cambios?|Änderungen verwerfen?',dirtyB:'O que você mudou ainda não foi salvo.|Your changes haven\'t been saved yet.|Tus cambios aún no se han guardado.|Deine Änderungen wurden noch nicht gespeichert.',
+keep:'Continuar editando|Keep editing|Seguir editando|Weiter bearbeiten',discard:'Descartar|Discard|Descartar|Verwerfen',cont:'Continuar|Continue|Continuar|Weitermachen',
+exist:'Você tem uma comparação que ainda não foi salva.|You have a comparison that isn\'t saved yet.|Tienes una comparación que aún no se ha guardado.|Du hast einen Vergleich, der noch nicht gespeichert ist.',
+fill:'Informe os dois valores para comparar. Zero também vale.|Enter both amounts to compare. Zero counts as an amount.|Introduce los dos importes para comparar. El cero también cuenta.|Gib beide Beträge ein, um zu vergleichen. Null zählt auch.',
+amtE:'Informe um valor válido, igual ou maior que zero.|Enter a valid amount of zero or more.|Introduce un importe válido, igual o mayor que cero.|Gib einen gültigen Betrag ab null ein.',
+cntE:'Informe um número inteiro de ocasiões dentro do limite.|Enter a whole number of occasions within the limit.|Introduce un número entero de ocasiones dentro del límite.|Gib eine ganze Anzahl von Anlässen innerhalb der Grenze ein.',
+changed:'Esta possibilidade foi alterada em outra aba. Abra de novo antes de fazer outra alteração.|This possibility was changed in another tab. Reopen it before making another change.|Esta posibilidad se cambió en otra pestaña. Vuelve a abrirla antes de hacer otro cambio.|Diese Möglichkeit wurde in einem anderen Tab geändert. Öffne sie erneut, bevor du etwas änderst.',
+gone:'Esta possibilidade não está mais aqui.|This possibility is no longer here.|Esta posibilidad ya no está aquí.|Diese Möglichkeit ist nicht mehr da.',
+masked:'Os valores estão ocultos, então nada foi salvo. Mostre-os para salvar.|Amounts are hidden, so nothing was saved. Show them to save.|Los importes están ocultos, así que no se guardó nada. Muéstralos para guardar.|Die Beträge sind ausgeblendet, deshalb wurde nichts gespeichert. Blende sie ein, um zu speichern.',
+cap:'Este navegador guarda até 100 possibilidades. Para abrir espaço, exclua uma em {profile} → {home}. Sua comparação continua aqui.|This browser can store up to 100 possibilities. To make room, delete one in {profile} → {home}. Your comparison stays here.|Este navegador guarda hasta 100 posibilidades. Para hacer sitio, elimina una en {profile} → {home}. Tu comparación sigue aquí.|Dieser Browser speichert bis zu 100 Möglichkeiten. Um Platz zu schaffen, lösche eine unter {profile} → {home}. Dein Vergleich bleibt hier.',
+unk:'Não conseguimos confirmar suas possibilidades salvas agora, então salvar está pausado. Você ainda pode comparar.|We couldn\'t confirm your saved possibilities right now, so saving is paused. You can still compare.|Ahora no pudimos confirmar tus posibilidades guardadas, así que guardar está en pausa. Aún puedes comparar.|Deine gespeicherten Möglichkeiten ließen sich gerade nicht bestätigen, deshalb ist das Speichern pausiert. Vergleichen geht weiterhin.',
+lost:'Não encontramos mais suas possibilidades salvas neste navegador. Nada mais foi alterado. Você pode começar do zero e continuar comparando.|Your saved possibilities can\'t be found in this browser any more. Nothing else was changed. You can start fresh and keep comparing.|Ya no encontramos tus posibilidades guardadas en este navegador. No se cambió nada más. Puedes empezar de cero y seguir comparando.|Deine gespeicherten Möglichkeiten sind in diesem Browser nicht mehr zu finden. Sonst wurde nichts geändert. Du kannst neu anfangen und weiter vergleichen.',
+bad:'Não foi possível ler suas possibilidades salvas. Nada foi substituído. Metas e desafios funcionam normalmente. Você ainda pode comparar.|Your saved possibilities couldn\'t be read. Nothing was overwritten. Goals and challenges work as usual. You can still compare.|No se pudieron leer tus posibilidades guardadas. No se sobrescribió nada. Las metas y los retos funcionan como siempre. Aún puedes comparar.|Deine gespeicherten Möglichkeiten konnten nicht gelesen werden. Nichts wurde überschrieben. Ziele und Challenges funktionieren wie gewohnt. Vergleichen geht weiterhin.',
+vol:'Você pode comparar agora, mas este navegador não está permitindo guardar os dados. Ao fechar ou atualizar, pode perder o que digitou.|You can compare now, but this browser isn\'t allowing data to be stored. Closing or refreshing may lose what you entered.|Puedes comparar ahora, pero este navegador no permite guardar los datos. Al cerrar o actualizar, puedes perder lo que introdujiste.|Du kannst jetzt vergleichen, aber dieser Browser lässt das Speichern der Daten nicht zu. Beim Schließen oder Neuladen können deine Eingaben verloren gehen.',
+local:'As possibilidades salvas ficam neste navegador, se ele permitir. Não há conta nem sincronização.|Saved possibilities stay in this browser if it allows storage. There\'s no account or sync.|Las posibilidades guardadas se quedan en este navegador si permite el almacenamiento. No hay cuenta ni sincronización.|Gespeicherte Möglichkeiten bleiben in diesem Browser, sofern er das Speichern erlaubt. Es gibt kein Konto und keine Synchronisierung.',
+newer:'Salvo por uma versão mais nova do Practice|Saved by a newer version of Practice|Guardado por una versión más reciente de Practice|Von einer neueren Practice-Version gespeichert',
+reload:'Recarregar|Reload|Recargar|Neu laden',fresh:'Começar do zero|Start fresh|Empezar de cero|Neu anfangen',
+};
+const t10=k=>t(T10[k]).replace('{profile}',profileLabel()).replace('{home}',t(T10.home)),pick10=(k,i)=>t(T10[k]).split(';')[i];
+// four made-up examples per language (the approved workbook's arithmetic); an example only fills the draft
+const EX10={coffee:{cat:'food',md:'tot',pt:[20000,13000],o:[8000,5500],nm:'Café em casa|Coffee at home|Café en casa|Kaffee zu Hause',
+ line:'Hoje: 20 cafés fora · Outro jeito: 10 fora e 10 em casa|Now: 20 coffees out · Other way: 10 out, 10 at home|Ahora: 20 cafés fuera · Otra forma: 10 fuera y 10 en casa|Bisher: 20 Kaffees unterwegs · Andere Variante: 10 unterwegs, 10 zu Hause'},
+ pizza:{cat:'food',md:'occ',pt:[[7500,4],[3500,4]],o:[[3000,4],[1000,4]],nm:'Pizza em casa|Pizza night at home|Pizza en casa|Pizzaabend zu Hause',
+ line:'Hoje: 4 noites de pizza por entrega · Outro jeito: feita em casa|Now: 4 delivered pizza nights · Other way: homemade|Ahora: 4 noches de pizza a domicilio · Otra forma: hecha en casa|Bisher: 4 Pizzaabende geliefert · Andere Variante: selbst gemacht'},
+ meet:{cat:'fun',md:'occ',pt:[[6000,4],[2500,4]],o:[[2400,4],[800,4]],nm:'Encontro em casa|Get-together at home|Encuentro en casa|Treffen zu Hause',
+ line:'Hoje: 4 encontros fora, por pessoa · Outro jeito: na casa de alguém|Now: 4 get-togethers out, per person · Other way: at someone\'s home|Ahora: 4 encuentros fuera, por persona · Otra forma: en casa de alguien|Bisher: 4 Treffen auswärts, pro Person · Andere Variante: bei jemandem zu Hause'},
+ subs:{cat:'subs',md:'tot',pt:[4000,2500],o:[1500,800],nm:'Plano de assinatura|Subscription plan|Plan de suscripción|Abo-Tarif',
+ line:'Hoje: o plano atual · Outro jeito: um plano mais simples, se existir|Now: the current plan · Other way: a simpler plan, if there is one|Ahora: el plan actual · Otra forma: un plan más sencillo, si existe|Bisher: der aktuelle Tarif · Andere Variante: ein einfacherer Tarif, falls es ihn gibt'}};
+const exCur10=()=>({'pt-BR':'BRL',en:'USD',es:'EUR',de:'EUR'})[L];
+// amounts in the example's own currency: two decimals whenever there are cents (none for whole amounts and CLP); never credits
+const fmt10=(v,c)=>new Intl.NumberFormat(L,{style:'currency',currency:c,currencyDisplay:c==='BRL'?'symbol':'code',minimumFractionDigits:c==='CLP'||v%100===0?0:2,maximumFractionDigits:c==='CLP'?0:2}).format(v/100);
+const perL10=x=>x.k==='single'?pick10('pers',0):pick10('pers',{w:1,m:2,y:3}[x.per]);
+function line10(x){const d=calc10(x);return d>0?t10('pos')+': '+fmt10(d,x.cur)+' · '+perL10(x):d<0?t10('negr')+': '+fmt10(-d,x.cur)+' · '+perL10(x):t10('zr')}
+const nm10=x=>esc(x.nm||t10('fb')),host10=()=>R.s==='opps'?'R':'P',canSave10=()=>dur10()==='durable';
+// the heading level below the screen's own: h2, or h3 inside a CH-04 prompt
+const hl10=()=>R.s==='chrun'&&runOf5(R.run)?.t==='ch04'?3:2,hh10=(txt,d=0)=>'<h'+(hl10()+d)+' tabindex="-1">'+txt+'</h'+(hl10()+d)+'>';
+const wb10=()=>b('← '+t10('home'),"op10('list')",'text').replace('<button','<button id="o10-up"');
+function state10(){const s=dur10();return s==='unknown'?note(t10('unk'))+b(t10('reload'),'location.reload()','wide'):s==='lost'?note(t10('lost'))+b(t10('fresh'),"op10('fresh')",'wide'):s==='damaged'?note(t10('bad'))+b(t10('reload'),'location.reload()','wide'):''}
+function list10(h){const all=ops10(),k=all.filter(op10rec),a=k.filter(x=>x.st==='a').sort((x,y)=>y.at1-x.at1),p=k.filter(x=>x.st==='p'),z=k.filter(x=>x.st==='r'),n=all.filter(x=>!op10rec(x));
+ const row=x=>item(nm10(x),line10(x),"op10('view','"+x.id+"')").replace('<button','<button id="o10-row-'+x.id+'"');
+ let s=(h==='R'?'<p>'+t10('intro')+'</p>'+small(t10('made')):'')+state10();
+ if(!['damaged','unknown','lost'].includes(dur10())){
+  if(!k.length&&!n.length)s+=note(t10('empty'));else if(!a.length)s+=note(t10('noact'));
+  if(a.length)s+=hh10(t10('act'))+a.map(row).join('');
+  if(h==='R'){if(p.length)s+=fold(t10('paused')+' ('+num(p.length)+')',p.map(row).join(''));if(z.length)s+=fold(t10('arch')+' ('+num(z.length)+')',z.map(row).join(''))}
+  if(n.length)s+=n.map(()=>item(t10('newer'),'',"op10('none')")).join('')}
+ return s+(h==='R'?wide(t10('newA'),"op10('new')"):b(t10('newA'),"op10('new')",'wide'))+(h==='R'?small(t10('local'))+talk10():'')}
+function talk10(){return ''}
+function detail10(h){const x=ops10().find(z=>z.id===v10.id);if(!x||!op10rec(x))return wb10()+note(t10('gone'));
+ const md=md10(x),sd=s=>md==='occ'?num(s.n)+' × '+fmt10(s.u,x.cur)+(s.x!=null?' + '+fmt10(s.x,x.cur):''):fmt10(s.t,x.cur);
+ let s=wb10()+hh10(nm10(x))+small({a:t10('stA'),p:t10('stP'),r:t10('stR')}[x.st])+'<p class="o10y">'+line10(x)+'</p>'+pair(t10('nowS'),sd(x.now))+pair(t10('altS'),sd(x.alt))+(md==='occ'&&x.now.x==null&&x.alt.x==null?small(t10('noex')):'')+small(t10('disc'));
+ const ok=canSave10()&&att10?.id!==x.id;
+ if(x.st!=='r'&&ok)s+=(h==='R'?wide:(v,a)=>b(v,a,'wide'))(t10('edit'),"op10('edit','"+x.id+"')");
+ if(h==='R'&&ok)s+=(x.st==='a'?b(t10('pause'),"op10('st','"+x.id+"','p')",'text'):x.st==='p'?b(t10('resume'),"op10('st','"+x.id+"','a')",'text'):b(t10('restore'),"op10('restore','"+x.id+"')",'text'))+(x.st!=='r'?b(t10('archive'),"op10('st','"+x.id+"','r')",'text'):'')+b(t10('del'),"op10('del','"+x.id+"')",'text');
+ return s}
+function chips10(list,on,act){return '<div class="filters">'+list.map(([v,lab])=>b(lab,act.replace('$',v),on===v?'selected':'').replace('<button','<button aria-pressed="'+(on===v)+'"')).join('')+'</div>'}
+function fld10(k,lab,d){const x=d.f[k];return '<label>'+lab+'<input id="o10-'+k+'" autocomplete="off" inputmode="'+(k[1]==='n'?'numeric':'decimal')+'" value="'+esc(x.s)+'"'+(x.bad?' aria-invalid="true" aria-errormessage="o10-e-'+k+'"':'')+' data-input="'+esc("op10('field','"+k+"',this.value)")+'"></label><div class="fieldErr" id="o10-e-'+k+'" role="alert"'+(x.bad?'':' hidden')+'>'+t10(k[1]==='n'?'cntE':'amtE')+'</div>'}
+function compare10(h){const d=od10;relang10(d);const md=d.k==='single'?'tot':d.md;
+ let s=wb10()+hh10(t10('title'))+'<p>'+t10('q')+'</p>'+note(t10('ess'))+state10();
+ if(!d.base)s+='<fieldset><legend>'+t10('exq')+'</legend>'+chips10([...Object.keys(EX10).map(k=>[k,t(EX10[k].nm)]),['none',t10('blank')]],d.ex,"op10('example','$')")+(EX10[d.ex]?small(t(EX10[d.ex].line)):'')+'</fieldset>';
+ s+='<label>'+t10('nm')+'<input id="o10-nm" autocomplete="off" maxlength="60" aria-describedby="o10-hn" value="'+esc(d.nm)+'" data-input="'+esc("op10('name',this.value)")+'"></label><small id="o10-hn">'+t10('data')+'</small>';
+ s+='<fieldset><legend>'+t10('cat')+'</legend>'+chips10(['food','subs','fun','other'].map((v,i)=>[v,pick10('cats',i)]),d.cat,"op10('cat','$')")+'</fieldset>';
+ s+='<fieldset><legend>'+t10('freq')+'</legend>'+chips10([['single',t10('single')],['rep',t10('rep')]],d.k,"op10('shape','$')")+'</fieldset>';
+ if(d.k==='rep')s+='<fieldset><legend>'+t10('per')+'</legend>'+chips10([['w',pick10('units',0)],['m',pick10('units',1)],['y',pick10('units',2)]],d.per,"op10('per','$')")+'</fieldset><fieldset><legend>'+t10('mode')+'</legend>'+chips10([['tot',t10('tot')],['occ',t10('occ')]],d.md,"op10('mode','$')")+'</fieldset>';
+ s+='<label>'+t10('cur')+'<select id="o10-cur" aria-describedby="o10-hc" data-change="'+esc("op10('cur',this.value)")+'">'+codes.map(c=>'<option'+(c===d.cur?' selected':'')+'>'+c+'</option>').join('')+'</select></label><small id="o10-hc">'+t10('curx')+'</small>';
+ for(const [p,lab] of [['n',t10('nowS')],['a',t10('altS')]])s+='<fieldset><legend>'+lab+'</legend>'+(md==='occ'?fld10(p+'u',t10('unit'),d)+fld10(p+'n',t10('cnt'),d)+fld10(p+'x',t10('ext'),d):fld10(p+'t',t10('inc'),d))+'</fieldset>';
+ s+='<section id="o10-res">'+res10()+'</section><p id="o10-live" role="status" class="vis162"></p>';
+ const show=canSave10();
+ s+=h==='R'?(show?b(t10('cmp'),"op10('cmp')",'wide')+wide(t10('save'),"op10('save')"):wide(t10('cmp'),"op10('cmp')")):b(t10('cmp'),"op10('cmp')",'wide')+(show?b(t10('save'),"op10('save')",'wide'):'');
+ if(dur10()==='session')s+=note(t10('vol'));
+ return s+b(t10('nosave'),"op10('nosave')",'text')}
+function res10(){const d=od10,v=calcD10(d);if(v==null)return small(t10('fill'));const per=d.k==='single'?pick10('pers',0):pick10('pers',{w:1,m:2,y:3}[d.per]);
+ return hh10(t10('rh'),1)+(v>0?pair(t10('pos'),fmt10(v,d.cur)+' · '+per):v<0?'<p>'+t10('neg')+'</p>'+pair(t10('negr'),fmt10(-v,d.cur)+' · '+per):'<p>'+t10('zero')+'</p>')+small(t10('disc'))}
+function view10(h){if(masked18&&h==='P')return maskScreen18();if(v10.view==='cmp'&&od10)return compare10(h);if(v10.view==='det')return detail10(h);return list10(h)}
+function opps10(){return back()+title(t10('home'))+'<section id="o10-r">'+view10('R')+'</section>'}
+// only the workspace is repainted (the panel's separation line and its return button stay); open folds stay open
+function paint10(){const el=R.s==='opps'?$('o10-r'):$('o10-w');if(!el)return;const o=[...el.querySelectorAll('details')].map(x=>x.open);el.innerHTML=view10(host10());el.querySelectorAll('details').forEach((x,i)=>{if(o[i])x.open=true});ax5()}
+const focus10=id=>setTimeout(()=>($(id)||$('o10-r')?.querySelector('h2,h3')||$('o10-w')?.querySelector('h2,h3,h4'))?.focus({preventScroll:false}),0);
+function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',gone:'gone'}[why10];if(m)return warn161(t10(m));if(res==='unknown')return warn161(unknown5());if(res==='failed')return warn161(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));if(res&&res!=='saved'&&res!=='already')tell5(res)}
+async function op10(op,a,b2){
+ if(op==='none')return;
+ if(op==='home'){v10={view:'list',id:null};return go('opps')}
+ if(op==='list'){v10={view:'list',id:null};paint10();return focus10('o10-up')}
+ if(op==='view'){v10={view:'det',id:a};paint10();return focus10('o10-up')}
+ if(op==='new'||op==='edit'){if(od10&&od10.dirty&&!(op==='new'?!od10.base:od10.id===a)){modal151(t10('exist'),'',t10('discard'),()=>{od10=null;op10(op,a)},false,t10('cont'),"dismiss151();op10('cont')");return}
+  if(!(od10&&(op==='new'?!od10.base:od10.id===a))){if(op==='edit'){const x=ops10().find(z=>z.id===a);if(!x||!op10rec(x))return;od10=fromRec10(x)}else od10=blank10()}v10={view:'cmp',id:od10.id};paint10();return focus10('o10-up')}
+ if(op==='cont'){if(!od10)return;v10={view:'cmp',id:od10.id};paint10();return focus10('o10-up')}
+ if(op==='fresh'){if(dur10()!=='lost')return;await navigator.locks?.request(lock193,async()=>{if(await sync193()&&rec7.lost10){drop194(opk10);rec7.lost10=false;rec7.st10='durable'}});v10={view:'list',id:null};return R.s==='opps'?render(false):paint10()}
+ if(op==='st'||op==='del'||op==='restore'){const x=ops10().find(z=>z.id===a);if(!x)return;
+  const run=async build=>{const res=await save10(build);if(res==='unknown')att10={op:op==='del'?'del':'st',id:a,base:x.rev,gen:generation};v10={view:'list',id:null};paint10();msg10(res);if(res==='saved'&&b2==='r')say192(t10('archived'));return focus10('o10-up')};
+  if(op==='st')return run(st10(a,x.rev,b2));
+  return modal151(op==='del'?t10('del'):t10('restT'),op==='del'?t10('delT'):t10('restB'),op==='del'?t10('del'):t10('restore'),()=>run(op==='del'?del10(a,x.rev):st10(a,x.rev,'p')))}
+ const d=od10;if(!d)return;
+ if(op==='field'){if(!F10.includes(a))return;d.f[a]=parse10(a,b2,d.cur);d.dirty=true;const i=$('o10-'+a),e=$('o10-e-'+a),r=$('o10-res');if(i){if(d.f[a].bad){i.setAttribute('aria-invalid','true');i.setAttribute('aria-errormessage','o10-e-'+a)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-errormessage')}}if(e)e.hidden=!d.f[a].bad;if(r)r.innerHTML=res10();return}
+ if(op==='name'){d.nm=String(b2??'').slice(0,60);d.dirty=true;return}
+ if(op==='cat'){if(!['food','subs','fun','other'].includes(a))return;d.cat=d.cat===a?'':a;d.dirty=true;return paint10()}
+ if(op==='shape'){if(!['single','rep'].includes(a))return;d.k=a;if(a==='rep'){d.per='m';d.md='tot'}d.dirty=true;return paint10()}
+ if(op==='per'){if(!['w','m','y'].includes(a))return;d.per=a;d.dirty=true;return paint10()}
+ if(op==='mode'){if(!['tot','occ'].includes(a))return;d.md=a;d.dirty=true;return paint10()}
+ if(op==='cur'){if(!codes.includes(a))return;if(F10.some(k=>d.f[k].v!=null||d.f[k].bad)){const keepC=d.cur;$('o10-cur').value=keepC;return modal151(t10('cur'),t10('curc'),t10('cont'),()=>{for(const k of F10)d.f[k]={s:'',v:null,bad:false};d.cur=a;d.dirty=true;paint10()})}d.cur=a;d.dirty=true;return paint10()}
+ if(op==='example'){if(a==='none'){const n=blank10();n.id=d.id;n.ex='none';od10=n;return paint10()}const e=EX10[a];if(!e)return;const v=L==='pt-BR'?e.pt:e.o,n=blank10(exCur10());n.id=d.id;n.ex=a;n.nm=t(e.nm);n.cat=e.cat;n.k='rep';n.per='m';n.md=e.md;
+  if(e.md==='occ'){n.f.nu={s:amount18(v[0][0]),v:v[0][0],bad:false};n.f.nn={s:String(v[0][1]),v:v[0][1],bad:false};n.f.au={s:amount18(v[1][0]),v:v[1][0],bad:false};n.f.an={s:String(v[1][1]),v:v[1][1],bad:false}}
+  else{n.f.nt={s:amount18(v[0]),v:v[0],bad:false};n.f.at={s:amount18(v[1]),v:v[1],bad:false}}n.dirty=true;od10=n;return paint10()}
+ if(op==='cmp'){const v=calcD10(d),l=$('o10-live'),tx=v==null?t10('fill'):$('o10-res')?.innerText.replace(/\s+/g,' ').trim()||'';if(l&&l.textContent!==tx)l.textContent=tx;const f=$('o10-res')?.querySelector('h3,h4,p,small');if(f){f.setAttribute('tabindex','-1');f.focus()}return}
+ if(op==='nosave'){if(d.dirty)return modal151(t10('dirty'),t10('dirtyB'),t10('discard'),()=>{od10=null;v10={view:'list',id:null};paint10();focus10('o10-up')},false,t10('keep'));od10=null;v10={view:'list',id:null};paint10();return focus10('o10-up')}
+ if(op==='save'){if(calcD10(d)==null){const l=$('o10-live');if(l)l.textContent=t10('fill');return}if(!canSave10())return paint10();const res=await save10(d.base?edit10(d.id,d.base,d):new10(d));
+  if(res==='saved'||res==='already'&&!why10){const id=d.id;od10=null;v10={view:'list',id:null};paint10();say192(t10('saved'));return focus10('o10-row-'+id)}
+  if(res==='unknown')att10={op:d.base?'edit':'new',id:d.id,base:d.base,gen:generation};msg10(res);return}
+}
 // a fresh read settles an unknown attempt
 function settle10(){if(!att10)return;const x=ops10().find(z=>z.id===att10.id);if(att10.op==='new'?!!x:att10.op==='del'?!x:!!x&&x.rev===att10.base+1)att10=null;else if(att10.gen!==generation)att10=null}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
@@ -2061,7 +2214,7 @@ function move17(s,o={}){
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
- let uid=['home','goals','prefs','challenges','chset','chrun','chsum'].includes(s)||o.global?undefined:R.uid
+ let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render()
 }
 function restore(r,pop=false){return restore0(unwire7(r),pop)}
@@ -2486,13 +2639,13 @@ function alerts18(){
  modal151(remLabel(),a.map(g=>b((g.read===dayKey()?t('Lido|Read|Leído|Gelesen'):t('Novo|New|Nuevo|Neu'))+' · '+new Date().toLocaleDateString(L,{month:'long',year:'numeric'})+' · '+esc(nameOf(g))+' · '+(masked18?'••••':cash(amountLeft(g))),"dismiss151();mutate18('"+g.id+"',"+g.rev+",'read')",'wide')).join('')||t('Nenhum aviso|No alerts|Sin avisos|Keine Hinweise'),t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),reminders21)
 }
 function erase18(){
- modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
+ modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, oportunidades de economia, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, saving opportunities, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, oportunidades de ahorro, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Möglichkeiten zum Sparen, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
  job193.reset=crypto.randomUUID()
  },'erase'));pop151.querySelector('.primary').classList.add('danger21')
 }
 function profile18(){
  return back()+title(profileLabel())+box('<h2>'+t('Seu perfil|Your profile|Tu perfil|Dein Profil')+'</h2>'+field('nickname',t('Apelido opcional|Optional nickname|Apodo opcional|Optionaler Spitzname'),get(space+'nick',''),'maxlength="40"').replace('decimal','text')+b(t('Salvar nome|Save name|Guardar nombre|Namen speichern'),"saveNick18()"))+picker()+
- box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(histLabel(),"go('history18')",'wide')+fold(remLabel(),db().filter(g=>g.m||g.day).map(g=>b(esc(nameOf(g))+' · '+day21(g.day),"manage18('"+g.id+"')",'wide')).join('')||small(t('Nenhum lembrete configurado.|No reminders configured.|No hay recordatorios configurados.|Keine Erinnerungen eingerichtet.'))).replace('<details','<details id="reminders21"') )+'<div class="remove5">'+small(t('A exclusão afeta apenas este navegador.|Deletion affects this browser only.|El borrado solo afecta a este navegador.|Die Löschung betrifft nur diesen Browser.'))+b(deleteLabel(),'erase18()','text')+'</div>'
+ box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(histLabel(),"go('history18')",'wide')+b(t10('home'),"op10('home')",'wide').replace('<button','<button id="o10-home"')+fold(remLabel(),db().filter(g=>g.m||g.day).map(g=>b(esc(nameOf(g))+' · '+day21(g.day),"manage18('"+g.id+"')",'wide')).join('')||small(t('Nenhum lembrete configurado.|No reminders configured.|No hay recordatorios configurados.|Keine Erinnerungen eingerichtet.'))).replace('<details','<details id="reminders21"') )+'<div class="remove5">'+small(t('A exclusão afeta apenas este navegador.|Deletion affects this browser only.|El borrado solo afecta a este navegador.|Die Löschung betrifft nur diesen Browser.'))+b(deleteLabel(),'erase18()','text')+'</div>'
 }
 function saveNick18(){if(persist151(space+'nick',$('nickname').value.trim(),saveNick18)){greet21();warn161(saveLabel()+' ✓')}}
 
@@ -2933,7 +3086,7 @@ function prefs21(){
 function adopt21(){const s=get(space+'prefs15');if(s&&(s.k!==pref.k||s.c!==pref.c||s.l!==pref.l)){pref=s;M=findM(s.k);return true}}
 addEventListener('storage',e=>{if(!volatile&&e.key===space+'prefs15'&&R.s==='prefs'&&adopt21())prefs21()})
 function currency21(c){choice=c;prefs21()}
-const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),
+const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4,opps:-1})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),
 place21=(more='')=>{const g=R.uid&&goal(),s=R.external?t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS'):g?(R.explore?t('Exemplos históricos para |Historical examples for |Ejemplos históricos para |Historische Beispiele für '):t('Meta|Goal|Meta|Ziel')+': ')+g.label:'';return s?'<p class="place21">'+s+more+'</p>':''}
 const navIcon22=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1','M3 4H9Q12 4 12 7Q12 4 15 4H21V20H15Q12 20 12 22Q12 20 9 20H3ZM12 7V22',icon21.wallet]
 const way22=(i,name,desc,act)=>b('<span class="chip p35-'+i+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+navIcon22[i]+'"/></svg></span><span>'+name+small(desc)+'</span><span class="arrow" aria-hidden="true">›</span>',act,'item').replace('<button','<button id="way22-'+i+'"'),
@@ -2968,7 +3121,7 @@ let more22=false
 narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside18');if(!p)return;const at=[...p.querySelectorAll('.filters button')].indexOf(document.activeElement),inside=p.contains(document.activeElement);if(!narrow20.matches)more22=!!$('more22')?.open
  p.outerHTML=snapshot18();if(narrow20.matches)$('more22').open=more22
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
-const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5}
+const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5,opps:opps10}
 function render(top=true,first=false){
  if(masked18)for(const e of mem7.values())delete e.val
  if(once5&&(R.s!=='chrun'||R.run!==once5.run))once5=null
@@ -2982,7 +3135,7 @@ function render(top=true,first=false){
  document.documentElement.lang=L
  $('mode').textContent=practice()
  $('options').innerHTML=who21()+b('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg>' ,'alerts18()','text').replace('<button','<button id="bell18" aria-label="'+remLabel()+'"')
-  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly'||['chset','chrun','chsum'].includes(R.s)&&!four5())
+  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly'||['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps')
  let content=privateView?maskScreen18():routes[R.s]()
  if(!privateView&&R.uid&&R.s!=='form'){content=layout(panel17(goal()),content)}
  else if(R.s==='asset')content='<section class="asset5">'+content+'</section>'
@@ -3029,6 +3182,7 @@ function panel17(g){
     answer: (...a) => answer(...a),
     cancelMonth: (...a) => cancelMonth(...a),
     ch5: (...a) => ch5(...a),
+    op10: (...a) => op10(...a),
     clear21: (...a) => clear21(...a),
     commitBucket: (...a) => commitBucket(...a),
     commitPrefs: (...a) => commitPrefs(...a),

@@ -1070,8 +1070,9 @@ describe('P38 challenges (static and pure)', () => {
   });
 
   it('should add exactly one action to the closed list, ch5', () => {
-    const start = program.lastIndexOf('// Buttons. The security policy');
-    const listed = [...program.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
+    // V20.10 adds op10 on purpose (plan P40 §13, checked in practiceV20.p40.test.ts): read V20.9.1
+    const start = V2091.lastIndexOf('// Buttons. The security policy');
+    const listed = [...V2091.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
     const v207 = [
       'accept151',
       'alerts18',
@@ -1175,7 +1176,7 @@ describe('P38 challenges (static and pure)', () => {
   });
 
   it('should give the fifth tab its area, aria-current, the measured switch, three rows and the ring', () => {
-    expect(code).toContain(
+    expect(CODE2091).toContain(
       "const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),"
     );
     expect(code).toContain(
@@ -1199,7 +1200,7 @@ describe('P38 challenges (static and pure)', () => {
       expect(page, rule).toContain(rule);
     // masking covers setup, detail and summary; a challenge route clears the goal id
     expect(CODE2081).toContain("R.s==='monthly'||['chset','chrun','chsum'].includes(R.s))");
-    expect(code).toContain(
+    expect(CODE2091).toContain(
       "let uid=['home','goals','prefs','challenges','chset','chrun','chsum'].includes(s)"
     );
   });
@@ -1211,7 +1212,7 @@ describe('P38 challenges (static and pure)', () => {
       'planes, retos, historial',
       'Pläne, Challenges, Verlauf',
     ])
-      expect(code).toContain(s);
+      expect(CODE2091).toContain(s);
     // V20.8.1 had one template, so it never said "four"; V20.9 says it only when all four run (P39 test below)
     expect(CODE2081).not.toMatch(
       /quatro desafios|all four challenges|cuatro retos|alle vier Challenges/
@@ -2701,7 +2702,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     expect(fnText('chHome5')).toMatch(
       /\(free\.length\?[\s\S]*:note\(t\('Você já começou os quatro desafios/
     );
-    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5())");
+    expect(CODE2091).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5())");
+    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps')");
     expect(code).toContain(
       "const four5=()=>R.s==='chset'?R.ty==='ch04':['chrun','chsum'].includes(R.s)&&runOf5(R.run)?.t==='ch04';"
     );

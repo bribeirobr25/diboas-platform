@@ -300,3 +300,42 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
     expect(many.why()).toBe('cap');
   });
 });
+
+describe('P40 the home in Profile (step 18, batch 2)', () => {
+  it('should add exactly one action to the closed list: op10', () => {
+    const listed = (src: string) => {
+      const start = src.lastIndexOf('// Buttons. The security policy');
+      return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
+    };
+    const old = undo(program, P40.program);
+    expect(listed(program).filter((n) => !listed(old).includes(n))).toEqual(['op10']);
+    expect(listed(old).filter((n) => !listed(program).includes(n))).toEqual([]);
+  });
+
+  it('should name saving opportunities in the erase dialog in four languages', () => {
+    for (const w of [
+      'planos, desafios, oportunidades de economia, histórico',
+      'plans, challenges, saving opportunities, history',
+      'planes, retos, oportunidades de ahorro, historial',
+      'Pläne, Challenges, Möglichkeiten zum Sparen, Verlauf',
+    ])
+      expect(code).toContain(w);
+  });
+
+  it('should keep the home behind the mask, outside the five tabs, and drop any goal id on the way in', () => {
+    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps')");
+    expect(code).toContain('wealth:4,opps:-1})[R.s]');
+    expect(code).toContain(
+      "['home','goals','prefs','challenges','chset','chrun','chsum','opps'].includes(s)"
+    );
+    expect(code).toContain('chsum:chSum5,opps:opps10}');
+  });
+
+  it('should never show an opportunity amount in credits, and never write a name or an amount into a data-* attribute', () => {
+    const block = between('// ---- V20.10 words', '// a fresh read settles an unknown attempt');
+    expect(block).not.toMatch(/\bcash\(|credits4\(/);
+    // actions carry ids and field keys only; values are read from the element at dispatch
+    for (const m of block.matchAll(/data-(?:input|change)="'\+esc\("([^"]*)"\)/g))
+      expect(m[1]).toMatch(/this\.value\)$/);
+  });
+});
