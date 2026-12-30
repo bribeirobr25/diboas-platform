@@ -74,9 +74,10 @@ export function monthlyFactor(r: ReturnRate): bigint {
 
 /**
  * K x (n/d)^(p/q), rounded half away from zero to the step (1 hundredth, or 100 for CLP), decided EXACTLY: the true
- * value v reaches the boundary s(2u+1)/2 if and only if (2K)^q n^p >= (s(2u+1))^q d^p, all in BigInt. A tie is
- * therefore never lost to a factor that is a hair below its exact value (Dot's counterexample: 10 cents at an annual
- * 0.05 for 12 months is exactly 10.5, so 11). The fixed-point value only gives the first guess.
+ * value v reaches the boundary s(2u+1)/2 if and only if (2K)^q n^p >= (s(2u+1))^q d^p, all in BigInt. A result beyond
+ * the safe range is refused first; the result is then found by a bounded binary search on that predicate (at most
+ * about 53 steps). No approximate value takes part in the decision, so a tie is never lost to a factor a hair below
+ * its exact value (Dot's counterexample: 10 cents at an annual 0.05 for 12 months is exactly 10.5, so 11).
  */
 function roundGrowth(
   K: number,

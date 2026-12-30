@@ -70,9 +70,11 @@ export function parseMoney(
 }
 
 /**
- * Formats hundredths in `currency` for `locale`, with exactly the currency's decimals: never hides a cent. The number
- * is handed to Intl as an exact decimal string built from the integer digits, never divided through a float, so even
- * the largest safe integer keeps its last cent; a negative difference keeps its sign.
+ * Formats hundredths in `currency` for `locale`, with exactly the currency's decimals: never hides a cent. Built for
+ * every browser Next targets by default (no declared matrix; Dot's review of #1205): the whole units, always a safe
+ * integer, go to `formatToParts` as an exact number, and the exact cents replace its fraction part, so no value is
+ * divided through a float and no decimal-string support is needed. A negative amount keeps its sign, also under one
+ * unit (Intl shows a negative zero with its minus). CLP takes whole pesos only.
  */
 export function formatMoney(
   hundredths: number,
@@ -83,15 +85,20 @@ export function formatMoney(
   if (!Number.isSafeInteger(hundredths))
     throw new PaymentPathsError('invalidAmount', 'an amount must be a whole number of hundredths');
   const digits = inputDecimals(currency);
-  const big = BigInt(hundredths);
-  const abs = big < 0n ? -big : big;
-  const exact = `${big < 0n ? '-' : ''}${abs / 100n}.${String(abs % 100n).padStart(2, '0')}`;
-  // Intl formats a decimal string exactly (ECMA-402 NumberFormat v3); the type still says number.
-  return new Intl.NumberFormat(locale, {
+  const negative = hundredths < 0;
+  const abs = Math.abs(hundredths);
+  const whole = Math.floor(abs / HUNDREDTHS); // exact: abs is a safe integer, so is the quotient
+  const cents = abs - whole * HUNDREDTHS;
+  if (digits === 0 && cents !== 0)
+    throw new PaymentPathsError('invalidAmount', `${currency} takes whole amounts only`);
+  const parts = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
     currencyDisplay: 'code',
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  }).format(exact as unknown as number);
+  }).formatToParts(negative ? -whole || -0 : whole);
+  return parts
+    .map((p) => (p.type === 'fraction' ? String(cents).padStart(2, '0') : p.value))
+    .join('');
 }

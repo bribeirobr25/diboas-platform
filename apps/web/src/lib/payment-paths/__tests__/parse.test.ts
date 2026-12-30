@@ -120,3 +120,28 @@ describe("Dot's follow-up on #1205: exact formatting, bounded and strict parsing
     expect(v('0.50')).toEqual({ ok: true, state: 'known', value: 50 });
   });
 });
+
+describe('formatMoney without decimal-string support (Dot, #1205)', () => {
+  it('should never hand Intl a decimal string or a divided float, and keep large signed values and CLP exact', () => {
+    const seen: unknown[] = [];
+    const real = Intl.NumberFormat.prototype.formatToParts;
+    Intl.NumberFormat.prototype.formatToParts = function (this: Intl.NumberFormat, x?: unknown) {
+      seen.push(x);
+      return real.call(this, x as number);
+    } as typeof real;
+    try {
+      expect(formatMoney(-Number.MAX_SAFE_INTEGER, 'en', 'USD')).toMatch(
+        /^-USD\s90,071,992,547,409\.91$/
+      );
+      expect(formatMoney(-5, 'es', 'EUR')).toMatch(/^-0,05\sEUR$/);
+      expect(formatMoney(12_345_678_900, 'de', 'CLP')).toMatch(/^123\.456\.789\sCLP$/);
+      expect(() => formatMoney(12_345_678_950, 'de', 'CLP')).toThrow();
+    } finally {
+      Intl.NumberFormat.prototype.formatToParts = real;
+    }
+    for (const x of seen) {
+      expect(typeof x).toBe('number');
+      expect(Number.isInteger(x as number)).toBe(true); // whole units only, never a fraction or a string
+    }
+  });
+});
