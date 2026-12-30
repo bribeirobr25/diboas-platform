@@ -90,6 +90,30 @@ describe('the Payment Paths page (audit of B2)', () => {
     );
   });
 
+  it('should ask again for a confirmation once the value it was given on changes (Dot, 8236730478)', async () => {
+    const { t } = await renderPage();
+    const payment = screen.getByRole('textbox', { name: t('input.p') });
+    fireEvent.change(payment, { target: { value: '0' } });
+    const zero = screen.getByRole('checkbox', { name: t('input.zeroConfirm') }) as HTMLInputElement;
+    fireEvent.click(zero);
+    expect(zero.checked).toBe(true);
+    fireEvent.change(payment, { target: { value: '00' } });
+    fireEvent.change(payment, { target: { value: '0' } });
+    expect(
+      (screen.getByRole('checkbox', { name: t('input.zeroConfirm') }) as HTMLInputElement).checked
+    ).toBe(false);
+
+    fireEvent.click(screen.getByRole('checkbox', { name: t('input.partialPeriod') }));
+    const horizon = screen.getByRole('textbox', { name: t('input.H') });
+    fireEvent.change(horizon, { target: { value: '6' } });
+    const repeat = () =>
+      screen.getByRole('checkbox', { name: /^For this example, I assume/ }) as HTMLInputElement;
+    fireEvent.click(repeat());
+    expect(repeat().checked).toBe(true);
+    fireEvent.change(horizon, { target: { value: '12' } });
+    expect(repeat().checked).toBe(false);
+  });
+
   it('should keep PostHog autocapture out of the whole calculator, results included', async () => {
     const { container } = await renderPage();
     const root = container.firstElementChild!;

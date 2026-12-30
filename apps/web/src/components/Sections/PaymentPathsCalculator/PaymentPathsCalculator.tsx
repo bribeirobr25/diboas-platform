@@ -92,7 +92,12 @@ export function PaymentPathsCalculator() {
         value: form.money[field],
         onChange: (event: ChangeEvent<HTMLInputElement>) => {
           const value = event.target.value;
-          setForm((prev) => ({ ...prev, money: { ...prev.money, [field]: value } }));
+          // A confirmation is for the value it was given on: a new payment asks again (Dot, 8236730478).
+          setForm((prev) => ({
+            ...prev,
+            money: { ...prev.money, [field]: value },
+            ...(field === 'payment' ? { zeroConfirmed: false } : {}),
+          }));
         },
         onBlur: () => setLeft((prev) => new Set(prev).add(field)),
       },
@@ -108,7 +113,12 @@ export function PaymentPathsCalculator() {
         value: form.counts[field],
         onChange: (event: ChangeEvent<HTMLInputElement>) => {
           const value = event.target.value;
-          setForm((prev) => ({ ...prev, counts: { ...prev.counts, [field]: value } }));
+          // The repeat was confirmed for a number of months: a new period asks again (Dot, 8236730478).
+          setForm((prev) => ({
+            ...prev,
+            counts: { ...prev.counts, [field]: value },
+            ...(field === 'horizon' ? { repeatsConfirmed: false } : {}),
+          }));
         },
         onBlur: () => setLeft((prev) => new Set(prev).add(field)),
       },

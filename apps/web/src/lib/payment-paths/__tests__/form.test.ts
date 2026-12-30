@@ -319,6 +319,32 @@ describe('the audit of B2: each finding, pinned', () => {
     expect(val(result(evaluateForm(exact, 'en')).result.overTime.debtLeft)).toBe(0);
   });
 
+  it("should refuse Dot's case: 1,000 owed, 10 × 50, no interest or fees, a 100 fee today (8236730478)", () => {
+    const form = withCounts(
+      withMoney(
+        debt,
+        {
+          available: '5,000',
+          owed: '1,000',
+          settle: '',
+          upfront: '0',
+          payment: '50',
+          extraLater: '100',
+        },
+        {
+          debtEnd: 'principalOnly',
+          extraLaterTiming: 'today',
+        }
+      ),
+      { months: '10' }
+    );
+    expect(evaluateForm(form, 'en')).toEqual({ kind: 'refused', reason: 'inconsistent' });
+    // Without the fee: 1,000 − 10 × 50 = 500 left, never 400.
+    expect(
+      val(result(evaluateForm(withMoney(form, { extraLater: '' }), 'en')).result.overTime.debtLeft)
+    ).toBe(500);
+  });
+
   it('should refuse "the schedule settles the debt" when it pays less than what is owed', () => {
     expect(evaluateForm(withMoney(debt, { payment: '100' }), 'en')).toEqual({
       kind: 'refused',
@@ -332,6 +358,29 @@ describe('the audit of B2: each finding, pinned', () => {
     const { result: r } = result(evaluateForm({ ...debt, funding: 'unknown' }, 'en'));
     expect([val(r.now.leftAtHorizon), val(r.now.debtLeft)]).toEqual([5400, 0]);
     expect(val(r.overTime.leftAtHorizon)).toBe('unknown');
+  });
+
+  it.each(LOCALES)(
+    "should keep the pay-now purchase whole when the installments' funding is unknown, in %s (Dot, 8236730478)",
+    (locale) => {
+      const { result: r } = result(
+        evaluateForm({ ...exampleForm('purchase', locale), funding: 'unknown' }, locale)
+      );
+      expect([val(r.now.leftToday), val(r.now.leftAtHorizon)]).toEqual([3000, 3000]);
+      expect(val(r.overTime.leftAtHorizon)).toBe('unknown');
+    }
+  );
+
+  it("should still respect a dated pay-now extra's own funding", () => {
+    const en = withMoney(exampleForm('purchase', 'en'), { extraNow: '100' });
+    const form = withCounts(
+      { ...en, funding: 'unknown', extraNowTiming: 'month', extraFunding: 'income' },
+      {
+        extraNowMonth: '3',
+      }
+    );
+    const { result: r } = result(evaluateForm(form, 'en'));
+    expect([val(r.now.leftAtHorizon), val(r.now.incomeUsed)]).toEqual([3000, 100]);
   });
 
   it('should refuse a sum above the ceiling as a typed outcome, never an exception', () => {
