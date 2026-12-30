@@ -1,12 +1,11 @@
 /**
- * The sitemap's dates are content dates, never the moment it is generated (docs #501 P1, #491 SD-01): two generations
- * at different clocks give the same entries; only pages with a recorded revision carry a date.
+ * The sitemap carries no dates (docs #501 P1, #491 SD-01): the moment of generation marked every unchanged page as
+ * updated, and no page records when its content last changed (a timeline's reviewedAt is when its sources were checked;
+ * on 2026-12-29 all three timelines changed and it did not move: plan L28 auditor). Two generations at different clocks
+ * give the same entries.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { crisesTimeline } from '@/lib/financial-crises/data';
-import { goldTimeline } from '@/lib/gold-history/data';
-import { paymentTimeline } from '@/lib/payment-history/data';
-import sitemap, { CONTENT_DATES } from '../sitemap';
+import sitemap from '../sitemap';
 
 afterEach(() => vi.useRealTimers());
 
@@ -19,20 +18,9 @@ describe('the sitemap dates', () => {
     expect(sitemap()).toEqual(first);
   });
 
-  it('should date a story timeline by its review and leave every other page undated', () => {
-    const dated = sitemap().filter((e) => e.lastModified !== undefined);
-    const want: Record<string, string> = {
-      'gold-history': goldTimeline.reviewedAt,
-      'payment-history': paymentTimeline.reviewedAt,
-      'financial-crises': crisesTimeline.reviewedAt,
-    };
-    // Three timelines × four languages, each with its own review date.
-    expect(dated).toHaveLength(12);
-    for (const entry of dated) {
-      const name = Object.keys(want).find((n) => entry.url.endsWith(`/learn/${n}`));
-      expect(name, entry.url).toBeDefined();
-      expect(entry.lastModified).toBe(want[name!]);
-    }
-    expect(Object.keys(CONTENT_DATES)).toHaveLength(3);
+  it('should date no page', () => {
+    const entries = sitemap();
+    expect(entries.length).toBeGreaterThan(100);
+    expect(entries.filter((e) => 'lastModified' in e).map((e) => e.url)).toEqual([]);
   });
 });

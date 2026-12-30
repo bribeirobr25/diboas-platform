@@ -1,6 +1,6 @@
 /**
  * Truthful metadata on the production build (plan L28, docs #501 / #491): the Money Tools structured data names the
- * cards a view shows, the hub and a calculator offer English as x-default, and the sitemap dates only dated pages.
+ * cards a view shows, the hub and a calculator offer English as x-default, and the sitemap dates no page.
  */
 import { test, expect } from '@playwright/test';
 import { settled } from './helpers/settled';
@@ -24,6 +24,8 @@ for (const locale of LOCALES)
       const shown = await page
         .locator('[data-section-id="tool_cards"] a[href*="/tools/"]')
         .evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+      // Two empty lists would agree: every view but the free resources shows cards.
+      expect(shown.length > 0, query || 'overview').toBe(query !== '?view=resources');
       expect(listed, query || 'overview').toEqual(shown);
     }
   });
@@ -38,12 +40,8 @@ test('offers English as x-default on the hub and a calculator', async ({ page })
   }
 });
 
-test('dates only the pages with a recorded revision in the sitemap', async ({ request }) => {
+test('dates no page in the sitemap', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
-  const dated = [
-    ...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:(?!<\/url>)[\s\S])*?<lastmod>/g),
-  ].map((m) => m[1]);
-  expect(dated.length).toBe(12);
-  for (const url of dated)
-    expect(url).toMatch(/\/learn\/(gold-history|payment-history|financial-crises)$/);
+  expect((xml.match(/<url>/g) ?? []).length).toBeGreaterThan(100);
+  expect(xml).not.toContain('<lastmod>');
 });

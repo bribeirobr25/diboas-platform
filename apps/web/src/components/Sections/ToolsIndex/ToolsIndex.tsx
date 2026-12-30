@@ -28,6 +28,7 @@ import {
 import {
   TOOL_DESCRIPTORS,
   TOOL_SECTION_ORDER,
+  visibleTools,
   type ToolKey,
   type ToolSectionKey,
 } from '@/lib/tools';
@@ -83,10 +84,11 @@ const VIEW_LINKS: ReadonlyArray<{ view: ToolsView; href: string }> = [
 ];
 
 export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIndexProps) {
-  const visibleSections = TOOL_SECTION_ORDER.filter((section) => {
-    if (audienceFilter === 'business' && section !== 'business') return false;
-    return shippedTools.some((key) => TOOL_DESCRIPTORS[key].section === section);
-  });
+  // The same list the page's structured data names (docs #491 SD-02).
+  const shownTools = visibleTools(shippedTools, view, audienceFilter ?? null);
+  const visibleSections = TOOL_SECTION_ORDER.filter((section) =>
+    shownTools.some((key) => TOOL_DESCRIPTORS[key].section === section)
+  );
 
   const hasBusinessTools = shippedTools.some((key) => TOOL_DESCRIPTORS[key].section === 'business');
 
@@ -159,7 +161,7 @@ export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIn
         {view !== 'resources' ? (
           <div className={styles.sections} data-section-id="tool_cards">
             {visibleSections.map((section) => {
-              const sectionTools = shippedTools.filter(
+              const sectionTools = shownTools.filter(
                 (key) => TOOL_DESCRIPTORS[key].section === section
               );
               if (sectionTools.length === 0) return null;

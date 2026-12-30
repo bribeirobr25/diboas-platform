@@ -11,10 +11,7 @@ import { MetadataRoute } from 'next';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '@diboas/i18n/server';
 import { SEO_DEFAULTS, PAGE_SEO_CONFIG } from '@/lib/seo/constants';
 import { WORKBOOK } from '@/lib/tools-resources/registry';
-import { crisesTimeline } from '@/lib/financial-crises/data';
-import { goldTimeline } from '@/lib/gold-history/data';
-import { paymentTimeline } from '@/lib/payment-history/data';
-import { ROUTES } from '@/config/routes';
+
 import { isValidPageType, ogImagePath, type OGPageType } from '@/lib/og';
 
 // Iteration 4 §3.6 (2026-05-15): `'market'` removed. Companion edits made
@@ -191,16 +188,6 @@ function getOgImageUrl(baseUrl: string, path: string, locale: SupportedLocale): 
   return `${baseUrl}${ogImagePath(ogKey, locale)}`;
 }
 
-/**
- * A page's real content revision date, where one is recorded (docs #501 P1, #491 SD-01): never the moment the sitemap
- * is generated, which would mark every unchanged page as updated on any deploy. A page without one gets no date.
- */
-export const CONTENT_DATES: Readonly<Partial<Record<string, string>>> = {
-  [ROUTES.LEARN_GOLD_HISTORY]: goldTimeline.reviewedAt,
-  [ROUTES.LEARN_PAYMENT_HISTORY]: paymentTimeline.reviewedAt,
-  [ROUTES.LEARN_FINANCIAL_CRISES]: crisesTimeline.reviewedAt,
-};
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SEO_DEFAULTS.siteUrl.replace(/\/+$/, '');
   const urls = getAllUrls();
@@ -213,7 +200,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       sitemapEntries.push({
         url: fullUrl,
-        ...(CONTENT_DATES[url] ? { lastModified: CONTENT_DATES[url] } : {}),
+        // No lastModified (docs #501 P1, #491 SD-01): the moment of generation marked every unchanged page as
+        // updated on any deploy, and no page records the date its content last changed (a timeline's reviewedAt is the
+        // day its sources were checked, and does not move with an edit). No date is truthful; a wrong one is not.
         changeFrequency: url === '/' ? 'daily' : 'weekly',
         priority: PAGE_PRIORITIES[url] ?? 0.5,
         images: [getOgImageUrl(baseUrl, url, locale)],

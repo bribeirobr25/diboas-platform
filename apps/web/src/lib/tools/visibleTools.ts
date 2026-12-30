@@ -1,6 +1,6 @@
 /**
- * The tools a view of the Money Tools index shows, in the order it shows them (docs #491 SD-02): the page and its
- * structured data read this one list, so the `ItemList` can never name a tool the reader does not see.
+ * The tools a view of the Money Tools index shows, in the order it shows them (docs #491 SD-02): `ToolsIndex` renders
+ * its cards from this list and the page's `ItemList` names it, so the two cannot name different tools.
  */
 import { TOOL_DESCRIPTORS } from './constants';
 import type { ToolKey, ToolSectionKey } from './types';
