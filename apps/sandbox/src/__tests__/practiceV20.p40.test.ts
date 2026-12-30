@@ -425,7 +425,9 @@ describe('P40 an unknown result is settled by what is stored, never by a revisio
       A.rec().vals.op1 = [{ ...x, rev: 2, nm: 'Theirs', at1: 5 }];
       A.settle10();
       expect(A.att()).toBe(null);
-      expect(A.warned()).toEqual(['This possibility was changed in another tab. Reopen it before making another change.']);
+      expect(A.warned()).toEqual([
+        'This possibility was changed in another tab. Reopen it before making another change.',
+      ]);
       expect(A.od()?.nm).toBe('Mine');
     });
     it(`${op} · NOT LANDED, nobody changed it → no claim, the draft stays for another try`, async () => {
