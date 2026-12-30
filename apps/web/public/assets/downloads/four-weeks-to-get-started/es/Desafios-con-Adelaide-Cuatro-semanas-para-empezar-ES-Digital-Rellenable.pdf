@@ -130,7 +130,7 @@ endobj
 >>
 >> /AS /Off /BS <<
 /S /S /W .75
->> /F 4 /FT /Btn /Ff 2 
+>> /F 4 /FT /Btn /Ff 0 
   /H /N /MK <<
 /BC [ .058824 .462745 .431373 ] /BG [ 1 1 1 ] /CA (4)
 >> /P 21 0 R /Rect [ 43 277.2756 55 289.2756 ] /Subtype /Widget /T (week_1_done) 
@@ -173,7 +173,7 @@ endobj
 >>
 >> /AS /Off /BS <<
 /S /S /W .75
->> /F 4 /FT /Btn /Ff 2 
+>> /F 4 /FT /Btn /Ff 0 
   /H /N /MK <<
 /BC [ .058824 .462745 .431373 ] /BG [ 1 1 1 ] /CA (4)
 >> /P 21 0 R /Rect [ 43 88.27559 55 100.2756 ] /Subtype /Widget /T (week_2_done) 
@@ -228,7 +228,7 @@ endobj
 >>
 >> /AS /Off /BS <<
 /S /S /W .75
->> /F 4 /FT /Btn /Ff 2 
+>> /F 4 /FT /Btn /Ff 0 
   /H /N /MK <<
 /BC [ .058824 .462745 .431373 ] /BG [ 1 1 1 ] /CA (4)
 >> /P 30 0 R /Rect [ 43 277.2756 55 289.2756 ] /Subtype /Widget /T (week_3_done) 
@@ -271,7 +271,7 @@ endobj
 >>
 >> /AS /Off /BS <<
 /S /S /W .75
->> /F 4 /FT /Btn /Ff 2 
+>> /F 4 /FT /Btn /Ff 0 
   /H /N /MK <<
 /BC [ .058824 .462745 .431373 ] /BG [ 1 1 1 ] /CA (4)
 >> /P 30 0 R /Rect [ 43 88.27559 55 100.2756 ] /Subtype /Widget /T (week_4_done) 

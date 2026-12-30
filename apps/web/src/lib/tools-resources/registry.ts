@@ -217,7 +217,7 @@ export const CHALLENGE_A_LITTLE_AT_A_TIME = {
       digital: [
         'Challenges-with-Adelaide-A-little-at-a-time-EN-Digital-Fillable',
         116879,
-        '5711d5d07012622b01b109604d0c1c555f048008be218d59c4c3a76371757f69',
+        'c98d6325b0d7c3a2830dc718985aec98b45090d8f897dbcdc101dcb8628dbe8b',
       ],
       print: [
         'Challenges-with-Adelaide-A-little-at-a-time-EN-Print-A4',
@@ -229,7 +229,7 @@ export const CHALLENGE_A_LITTLE_AT_A_TIME = {
       digital: [
         'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Digital-Preenchivel',
         117744,
-        '0a40d1d575ed48afac1c02aa6e615dddd0fe6a4ba1c434da70fa7efdb2d428d7',
+        'b309b8d98c03406cc2972af09a898909dd8d464699699d64da4bdd10afe2dff2',
       ],
       print: [
         'Desafios-com-Adelaide-Um-pouco-de-cada-vez-PT-BR-Impressao-A4',
@@ -241,7 +241,7 @@ export const CHALLENGE_A_LITTLE_AT_A_TIME = {
       digital: [
         'Desafios-con-Adelaide-Poco-a-poco-ES-Digital-Rellenable',
         118073,
-        'bfadf295a0e4427b1e9789e784edefabfdcded0af236307c9c2d5b62411332d9',
+        '791a8395b03f3274fdc12ec5a9153559379a07646458eb25a39608f5618413ae',
       ],
       print: [
         'Desafios-con-Adelaide-Poco-a-poco-ES-Impresion-A4',
@@ -253,7 +253,7 @@ export const CHALLENGE_A_LITTLE_AT_A_TIME = {
       digital: [
         'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Digital-Ausfuellbar',
         118463,
-        'c743aed151dca3b2bb5f449dcd8e780e14df5a65716040a027b522e17abf800b',
+        '9c21f181ee003973026985e34fc433b07ecd7cd188a68cdc9fbe84ced7455329',
       ],
       print: [
         'Spar-Challenges-mit-Adelaide-Schritt-fuer-Schritt-DE-Druck-A4',
@@ -278,7 +278,7 @@ export const CHALLENGE_AT_MY_OWN_PACE = {
       digital: [
         'Challenges-with-Adelaide-At-my-own-pace-EN-Digital-Fillable',
         137797,
-        '892559da7c5b677e18233ff937dd81e1ed1b2cc6d814f1590e1715c9505b6708',
+        '19f891576e0261ee1cd74b76c01fd80232fdebaa7bb4fd287866ff76362082f2',
       ],
       print: [
         'Challenges-with-Adelaide-At-my-own-pace-EN-Print-A4',
@@ -290,7 +290,7 @@ export const CHALLENGE_AT_MY_OWN_PACE = {
       digital: [
         'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Digital-Preenchivel',
         139772,
-        '325f8a45b122f5e16243e53b4d6fc25b69b32de212b8d2c368573ab3cca87129',
+        '59fbfe341e7849d8be3edb20dd3663204818d69f1345f74bd0aec51d07778497',
       ],
       print: [
         'Desafios-com-Adelaide-No-meu-ritmo-PT-BR-Impressao-A4',
@@ -302,7 +302,7 @@ export const CHALLENGE_AT_MY_OWN_PACE = {
       digital: [
         'Desafios-con-Adelaide-A-mi-ritmo-ES-Digital-Rellenable',
         138979,
-        '07b113387affc9fe822c09fe5834818f3e54222dc1b62c41e8bb30cd4fd05a56',
+        '7190a43e1e99b1b9386b43756857d9ce72353acc43c0e4f8fa237e0903b71e98',
       ],
       print: [
         'Desafios-con-Adelaide-A-mi-ritmo-ES-Impresion-A4',
@@ -314,7 +314,7 @@ export const CHALLENGE_AT_MY_OWN_PACE = {
       digital: [
         'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Digital-Ausfuellbar',
         139243,
-        'fca58dd15353514b4ff5c76a69a0453eee4575c4a41af9d98bc56ea3e5d2c2f9',
+        '89f60a9de5680b2e719b3643c257ef3cc1e8d13fb19dd8da1dc9e56f32946f18',
       ],
       print: [
         'Spar-Challenges-mit-Adelaide-In-meinem-Tempo-DE-Druck-A4',
@@ -400,7 +400,7 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
       digital: [
         'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Digital-Fillable',
         88031,
-        '08f6bb89bc8c4e6ec8300504a9536abab334e3e4031b8d935100741baec60885',
+        '86b9092471807df0831f202d197f763bd46740645352a63938cf8dfa2489fea0',
       ],
       print: [
         'Challenges-with-Adelaide-Four-weeks-to-get-started-EN-Print-A4',
@@ -412,7 +412,7 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
       digital: [
         'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Digital-Preenchivel',
         88578,
-        'd8f91f5ed4c15e4c40b02900965b063109b41332d4e704a978d493065358408e',
+        '78e56d42dfa4e6a7ec02ea292f585de0fd2f90b03c41c391cad92225fbfa1a63',
       ],
       print: [
         'Desafios-com-Adelaide-Quatro-semanas-para-comecar-PT-BR-Impressao-A4',
@@ -424,7 +424,7 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
       digital: [
         'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Digital-Rellenable',
         88542,
-        '86d0eae218478f5441062ab02e58b5e1abceb80cb77964eae73421973215246c',
+        '489896819b782c0493ac72675bc5ecb02c1f43792419c4c542081bedb6caf370',
       ],
       print: [
         'Desafios-con-Adelaide-Cuatro-semanas-para-empezar-ES-Impresion-A4',
@@ -436,7 +436,7 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
       digital: [
         'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Digital-Ausfuellbar',
         88613,
-        'd181b2613bc4d8bc202bd3fd4181b7cc5c24b1f92650b0d1b7f816d8e3291d42',
+        '1c2b6439ad487b799e8cd3d893dc887c8324f236670a3ab06b32c7c8055150d0',
       ],
       print: [
         'Spar-Challenges-mit-Adelaide-Vier-Wochen-fuer-den-Anfang-DE-Druck-A4',

@@ -71,40 +71,42 @@ const APPROVED_W2: Approved = {
 const APPROVED: Record<Resource['id'], Approved> = {
   'adelaide-money-workbook': APPROVED_W1,
   'where-could-this-money-come-from': APPROVED_W2,
-  // The four challenges (docs #458, #459, #461, #462: each spec's registry).
+  // The four challenges (docs #458, #459, #461, #462: each spec's registry; the digital editions of 01, 02 and 04
+  // as approved on 2026-12-30, the Required flag cleared on their optional checkboxes: DR-2026-12-30-learn-challenge-
+  // pdf-required-flag-choice-a).
   'a-little-at-a-time': {
     en: {
-      digital: [116879, '5711d5d07012622b01b109604d0c1c555f048008be218d59c4c3a76371757f69'],
+      digital: [116879, 'c98d6325b0d7c3a2830dc718985aec98b45090d8f897dbcdc101dcb8628dbe8b'],
       print: [84999, '02b2518f312bb66a2a6de304ebe76434cd487f0055529853a6d09790ef182f24'],
     },
     'pt-BR': {
-      digital: [117744, '0a40d1d575ed48afac1c02aa6e615dddd0fe6a4ba1c434da70fa7efdb2d428d7'],
+      digital: [117744, 'b309b8d98c03406cc2972af09a898909dd8d464699699d64da4bdd10afe2dff2'],
       print: [85700, 'e85917f8c951b6ef87ab0f50758e694d6ca99d98aa3f3736fd9be4449e5e76d2'],
     },
     es: {
-      digital: [118073, 'bfadf295a0e4427b1e9789e784edefabfdcded0af236307c9c2d5b62411332d9'],
+      digital: [118073, '791a8395b03f3274fdc12ec5a9153559379a07646458eb25a39608f5618413ae'],
       print: [85882, '15272a8720ca541d75ec7a12996249fbfaef8287b52ee4e550cabf2531a0b03a'],
     },
     de: {
-      digital: [118463, 'c743aed151dca3b2bb5f449dcd8e780e14df5a65716040a027b522e17abf800b'],
+      digital: [118463, '9c21f181ee003973026985e34fc433b07ecd7cd188a68cdc9fbe84ced7455329'],
       print: [85869, '5da14f8abd89e11b227d1d691ab835ff8f63f7b794f2cf151c3244373b54ea15'],
     },
   },
   'at-my-own-pace': {
     en: {
-      digital: [137797, '892559da7c5b677e18233ff937dd81e1ed1b2cc6d814f1590e1715c9505b6708'],
+      digital: [137797, '19f891576e0261ee1cd74b76c01fd80232fdebaa7bb4fd287866ff76362082f2'],
       print: [83586, 'a77ccc56fe764a39c7cbd11cffe8cad4c29bb90a38a0235472429fd4b632cc71'],
     },
     'pt-BR': {
-      digital: [139772, '325f8a45b122f5e16243e53b4d6fc25b69b32de212b8d2c368573ab3cca87129'],
+      digital: [139772, '59fbfe341e7849d8be3edb20dd3663204818d69f1345f74bd0aec51d07778497'],
       print: [84409, 'dfaaefbe439d1cee628cdd4427cc12a50512abf5dc10465fded21722e9af1e12'],
     },
     es: {
-      digital: [138979, '07b113387affc9fe822c09fe5834818f3e54222dc1b62c41e8bb30cd4fd05a56'],
+      digital: [138979, '7190a43e1e99b1b9386b43756857d9ce72353acc43c0e4f8fa237e0903b71e98'],
       print: [84290, '5148d427b221e6eabc393f6fab177d0db9dd2896514163bb40922cd15289a260'],
     },
     de: {
-      digital: [139243, 'fca58dd15353514b4ff5c76a69a0453eee4575c4a41af9d98bc56ea3e5d2c2f9'],
+      digital: [139243, '89f60a9de5680b2e719b3643c257ef3cc1e8d13fb19dd8da1dc9e56f32946f18'],
       print: [84305, '9d3623fd6dde9616aa7883ebfe7af6de94b4094c9378aaedf3a78ac706222f02'],
     },
   },
@@ -128,19 +130,19 @@ const APPROVED: Record<Resource['id'], Approved> = {
   },
   'four-weeks-to-get-started': {
     en: {
-      digital: [88031, '08f6bb89bc8c4e6ec8300504a9536abab334e3e4031b8d935100741baec60885'],
+      digital: [88031, '86b9092471807df0831f202d197f763bd46740645352a63938cf8dfa2489fea0'],
       print: [78592, 'd63427973646be8b7ca4a57d6c70840ea13ca170aace1053b7d25ba9cd29ecdc'],
     },
     'pt-BR': {
-      digital: [88578, 'd8f91f5ed4c15e4c40b02900965b063109b41332d4e704a978d493065358408e'],
+      digital: [88578, '78e56d42dfa4e6a7ec02ea292f585de0fd2f90b03c41c391cad92225fbfa1a63'],
       print: [79196, 'e4bc6eeeb8bfe5d74c4d61f0c408cb1d7a42f4339d4d63bb1c9a37e2497745d5'],
     },
     es: {
-      digital: [88542, '86d0eae218478f5441062ab02e58b5e1abceb80cb77964eae73421973215246c'],
+      digital: [88542, '489896819b782c0493ac72675bc5ecb02c1f43792419c4c542081bedb6caf370'],
       print: [79097, '76d4379fcc190ae31439a3bfe3dc84cfcd6cb7c165f651d20288fcef7eb6b624'],
     },
     de: {
-      digital: [88613, 'd181b2613bc4d8bc202bd3fd4181b7cc5c24b1f92650b0d1b7f816d8e3291d42'],
+      digital: [88613, '1c2b6439ad487b799e8cd3d893dc887c8324f236670a3ab06b32c7c8055150d0'],
       print: [79098, 'ef96cc95058fc2f422f1ecee90551c26e144e77e0955525cbde9e74c49bf7edf'],
     },
   },
@@ -420,6 +422,16 @@ function pdfFacts(bytes: Buffer) {
     active: count(
       /\/S\s*\/(JavaScript|Launch|SubmitForm|ImportData)(?=[\s()<>[\]{}/%])|\/(JS|OpenAction)(?=[\s()<>[\]{}/%])|\/AA\s*(<<|\d+ \d+ R)/g
     ),
+    // A checkbox marked Required (field flag bit 2) is announced as required by screen readers; the challenge
+    // checkboxes are optional (Dot's PDF review; DR-2026-12-30-learn-challenge-pdf-required-flag-choice-a).
+    requiredBoxes: parts.reduce(
+      (n, p) =>
+        n +
+        [...p.matchAll(/\/FT\s*\/Btn[^>]*?\/Ff\s+(\d+)|\/Ff\s+(\d+)[^>]*?\/FT\s*\/Btn/g)].filter(
+          (m) => Number(m[1] ?? m[2]) & 2
+        ).length,
+      0
+    ),
   };
 }
 
@@ -439,6 +451,7 @@ describe('the files', () => {
       pages: r.pages,
       fields: v === 'digital' ? r.fields : 0,
       active: 0,
+      requiredBoxes: 0,
     });
   });
 
@@ -458,7 +471,11 @@ describe('the files', () => {
         '<</Type /Page>><</FT /Tx>><</S /JavaScript /JS (x)>><</S /Launch >><</S /SubmitForm >><</AA 12 0 R>><</AA <<>>'
       ),
     ]);
-    expect(pdfFacts(planted)).toEqual({ pages: 13, fields: 1, active: 6 });
+    expect(pdfFacts(planted)).toEqual({ pages: 13, fields: 1, active: 6, requiredBoxes: 0 });
+    const box = Buffer.from(
+      '<</FT /Btn /Ff 2 /T (x)>> <</Ff 2 /FT /Btn>> <</FT /Btn /Ff 0>> <</FT /Tx /Ff 2>>'
+    );
+    expect(pdfFacts(box).requiredBoxes).toBe(2);
   });
 
   it('should read a name only where it ends, not inside encoded data', () => {
