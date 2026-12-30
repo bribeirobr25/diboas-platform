@@ -1649,13 +1649,25 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 - The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.
 
-## Money Tools: free workbook and the index's three views (docs #427, 2026-12-24 — do not regress)
+## Money Tools: free workbooks and the index's three views (docs #427, 2026-12-24; second workbook docs #460, 2026-12-30 — do not regress)
 
-- **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per language, the two PDFs with size and
-  SHA-256, the cover and the share picture. A new edition replaces files and registry together, with the new approved
-  list in `WORKBOOK-1`. The names are public addresses people have saved: never rename or remove one.
+- **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per resource and language, the two PDFs with
+  size and SHA-256, the cover and the share picture; `RESOURCES` lists them in the index's order (the first workbook stays
+  the featured card). A new edition replaces files and registry together, with the new approved list in `WORKBOOK-1`.
+  The names are public addresses people have saved: never rename or remove one. The second workbook keeps the founder's
+  approved file names, capitals included.
+- **One page for every workbook:** `ResourcePage` (both routes) and `ToolsWorkbook` take the resource. Its own texts are
+  a block of `tools-resources.json` (`workbook`, `savingSpace`); the lines both pages share (how to use it, the notes, the
+  way back) stay in `workbook`, unchanged. Read every resource text through `lib/tools-resources/texts.ts`
+  (`resourceText`, `resourceSeo`, `resourceHeading`): it names each block in full, which `catalogueReachability` needs,
+  and it is where the first workbook's one-line "name: subtitle" and the second's two fields meet. After a question, the
+  subtitle is a sentence on its own line.
 - **The registry and the `tools-resources` texts stay on the server.** The only browser code of its own is
-  `DownloadLink.tsx`. After an approved change of text or picture, update that language's value in `REVIEWED` (`WORKBOOK-1`).
+  `DownloadLink.tsx`. After an approved change of text or picture, update that block's or picture's value in
+  `REVIEWED_TEXTS` / `REVIEWED_PICTURES` (`WORKBOOK-1`), for that language only. The fingerprints are per block, so a new
+  resource leaves the existing blocks' values as they were.
+- **Its active-content check reads PDF names where they end** (whitespace or a delimiter): `/JS3K` inside encoded image
+  data is another name, not a script key.
 - **`/tools` has three views as links:** Overview (no value), `?view=calculators`, `?view=resources`. Unknown values show the
   Overview. `?for=business` belongs to the calculators and always wins, because it is linked from outside. All views
   share the canonical address `/tools`; the workbook has its own page and is the one to share.

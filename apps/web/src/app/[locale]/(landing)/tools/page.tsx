@@ -19,7 +19,8 @@ import {
 import type { Metadata } from 'next';
 import type { LocalePageProps } from '@/types/page';
 import { pageTitle } from '@/lib/seo/pageTitle';
-import { WORKBOOK } from '@/lib/tools-resources/registry';
+import { RESOURCES } from '@/lib/tools-resources/registry';
+import { resourceHeading, resourceText } from '@/lib/tools-resources/texts';
 
 export const dynamic = 'force-dynamic';
 
@@ -174,13 +175,20 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
           resources: {
             title: resource('views.materials'),
             intro: resource('intro'),
-            cover: WORKBOOK.editions[locale].cover,
-            coverAlt: resource('workbook.coverAlt'),
-            kind: resource('workbook.kind'),
-            name: resource('workbook.name'),
-            about: resource('workbook.about'),
-            badge: resource('workbook.badge'),
-            open: resource('workbook.open'),
+            // The first workbook's card shows its whole name, as before; a question stands alone.
+            cards: RESOURCES.map((r) => {
+              const { title, subtitle, separator } = resourceHeading(r, resourceMessages);
+              return {
+                href: r.path,
+                cover: r.editions[locale].cover,
+                coverAlt: resourceText(r, resourceMessages, 'coverAlt'),
+                kind: resourceText(r, resourceMessages, 'kind'),
+                name: separator === ': ' ? `${title}: ${subtitle}` : title,
+                about: resourceText(r, resourceMessages, 'about'),
+                badge: resourceText(r, resourceMessages, 'badge'),
+                open: resource('workbook.open'),
+              };
+            }),
           },
         }}
       />

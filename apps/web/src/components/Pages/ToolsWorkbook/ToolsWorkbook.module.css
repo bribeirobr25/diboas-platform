@@ -85,6 +85,17 @@
   font-size: var(--font-size-xl);
 }
 
+.subtitleLine {
+  display: block;
+  margin-top: var(--spacing-xs);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--color-slate-700);
+}
+
 .body {
   grid-area: body;
   display: flex;

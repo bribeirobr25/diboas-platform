@@ -38,6 +38,7 @@ const ROUTES = [
   '/tools',
   '/tools/money-jobs',
   '/tools/resources/adelaide-money-workbook',
+  '/tools/resources/where-could-this-money-come-from',
   '/tools/idle-cash',
   '/legal/terms',
   '/legal/privacy',

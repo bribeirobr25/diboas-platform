@@ -16,6 +16,7 @@ export const ROUTES = {
   TOOLS: '/tools',
   TOOLS_CALCULATORS: '/tools?view=calculators',
   TOOLS_WORKBOOK: '/tools/resources/adelaide-money-workbook',
+  TOOLS_SAVING_SPACE_WORKBOOK: '/tools/resources/where-could-this-money-come-from',
 
   // Landing Page Links
   BUSINESS_LANDING: '/business',

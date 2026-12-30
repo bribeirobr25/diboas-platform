@@ -1,5 +1,5 @@
 /**
- * Gate WORKBOOK-JOURNEY-1: the free workbook (docs #427) on the production build. A first-time visitor, without an
+ * Gate WORKBOOK-JOURNEY-1: the free workbooks (docs #427, #460) on the production build. A first-time visitor, without an
  * account or a cookie choice, gets the approved file in their language; the index leads there and keeps its old links.
  */
 import { createHash } from 'node:crypto';
@@ -69,8 +69,82 @@ const FACTS: Record<(typeof LOCALES)[number], [digital: string, print: string]> 
   es: ['PDF · 564 KB · Español', 'PDF · 513 KB · Español'],
   de: ['PDF · 133 KB · Deutsch', 'PDF · 107 KB · Deutsch'],
 };
-const expectCover = async (page: Page, locale: string) => {
-  const cover = page.locator('article img[src*="cover"]');
+/** "Where could this money come from?" (docs #460): the approved names and hashes, and the facts each button reads. */
+const PAGE2 = '/tools/resources/where-could-this-money-come-from';
+const FILES2: typeof FILES = {
+  en: [
+    [
+      'Conversations-with-Adelaide-Where-could-this-money-come-from-EN-Digital-Fillable.pdf',
+      '79234ae57b43e2ca5b67c4629e3c7e7a49e17330ad27e6e17bf86b417cea6b93',
+    ],
+    [
+      'Conversations-with-Adelaide-Where-could-this-money-come-from-EN-Print-A4.pdf',
+      '0447f209a0c459a830fef321fe7a630bc0824f959d54119eec1d0a8451705ee1',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Conversas-com-Adelaide-De-onde-pode-vir-esse-dinheiro-PT-BR-Digital-Preenchivel.pdf',
+      '27f581cf1facb90072adafcfd83ab250c3d3db9a458c1841d1ca65e56339013b',
+    ],
+    [
+      'Conversas-com-Adelaide-De-onde-pode-vir-esse-dinheiro-PT-BR-Impressao-A4.pdf',
+      'ff495daa4a03db6eb624f195cda8fd13c55b1925fd349266de095aabe171c4ff',
+    ],
+  ],
+  es: [
+    [
+      'Conversaciones-con-Adelaide-De-donde-podria-salir-ese-dinero-ES-Digital-Rellenable.pdf',
+      '625fcca22f1fc14cc8cbecb9b0baedd588428603c22a4e5c7220870e50cca79a',
+    ],
+    [
+      'Conversaciones-con-Adelaide-De-donde-podria-salir-ese-dinero-ES-Impresion-A4.pdf',
+      '03ec6cb5c9c583c84485e6a4fbb2430af14d0904ea44ba5d54bc4db8408e0f20',
+    ],
+  ],
+  de: [
+    [
+      'Gespraeche-mit-Adelaide-Woher-koennte-das-Geld-kommen-DE-Digital-Ausfuellbar.pdf',
+      'b912668b5a6f839cdc8bd458d7a6b185d6d1e7c897901e36bd4b5420aff24755',
+    ],
+    [
+      'Gespraeche-mit-Adelaide-Woher-koennte-das-Geld-kommen-DE-Druck-A4.pdf',
+      'de48c87ceeedb0cef6d1ee37d2e7167fde84ae58cca3148677d5a0f365bb5c25',
+    ],
+  ],
+};
+const FACTS2: typeof FACTS = {
+  en: ['PDF · 108 KB · English', 'PDF · 92 KB · English'],
+  'pt-BR': ['PDF · 109 KB · Português (Brasil)', 'PDF · 93 KB · Português (Brasil)'],
+  es: ['PDF · 110 KB · Español', 'PDF · 93 KB · Español'],
+  de: ['PDF · 110 KB · Deutsch', 'PDF · 93 KB · Deutsch'],
+};
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Texts = any;
+/** Both workbooks: each page's own texts, heading and search texts; the shared lines are the first one's. */
+const RESOURCES = [
+  {
+    path: PAGE,
+    files: FILES,
+    facts: FACTS,
+    own: (t: Texts) => t.workbook,
+    heading: (t: Texts) => t.workbook.name as string,
+    seo: (t: Texts) => t.seo,
+  },
+  {
+    path: PAGE2,
+    files: FILES2,
+    facts: FACTS2,
+    own: (t: Texts) => t.savingSpace,
+    heading: (t: Texts) => `${t.savingSpace.title} ${t.savingSpace.subtitle}`,
+    seo: (t: Texts) => t.savingSpace.seo,
+  },
+] as const;
+const expectCover = async (
+  page: Page,
+  locale: string,
+  cover = page.locator('article img[src*="cover"]')
+) => {
   await expect(cover).toHaveAttribute(
     'src',
     new RegExp(encodeURIComponent(`/${locale}/cover.avif`))
@@ -108,61 +182,112 @@ const pdfText = (pdf: Buffer) => {
 const views = (page: Page, locale: string) =>
   page.getByRole('navigation', { name: read(locale, 'tools-resources').views.name });
 
+for (const r of RESOURCES)
+  for (const locale of LOCALES) {
+    const t = read(locale, 'tools-resources');
+
+    test(`should give a first-time visitor both files in ${locale}, ${r.path}`, async ({
+      page,
+      request,
+    }) => {
+      await open(page, `/${locale}${r.path}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(r.heading(t));
+      await expect(page.locator('main')).toHaveCount(1);
+      for (const [i, variant] of (['digital', 'print'] as const).entries()) {
+        const link = page.getByRole('link', { name: t.workbook[variant].action, exact: true });
+        // Pressed from the keyboard: the cookie question may still be open, and must not be needed.
+        await link.focus();
+        const [download] = await Promise.all([
+          page.waitForEvent('download'),
+          page.keyboard.press('Enter'),
+        ]);
+        const [name, hash] = r.files[locale][i];
+        expect(download.suggestedFilename()).toBe(name);
+        expect(sha(fs.readFileSync(await download.path()))).toBe(hash);
+
+        const res = await request.get((await link.getAttribute('href'))!);
+        expect(res.status()).toBe(200);
+        expect(res.headers()['content-type']).toBe('application/pdf');
+        expect(res.headers()['x-robots-tag']).toBe('noindex');
+        expect(res.headers()['cache-control']).toBe('public, max-age=3600');
+        expect(res.headers()['content-disposition']).toBeUndefined();
+        expect(sha(await res.body())).toBe(hash);
+      }
+    });
+
+    test(`should say everything a reader needs, on the right button, in ${locale}, ${r.path}`, async ({
+      page,
+    }) => {
+      await open(page, `/${locale}${r.path}`);
+      const w = t.workbook;
+      for (const [i, variant] of (['digital', 'print'] as const).entries()) {
+        const link = page.locator('a[download]').nth(i);
+        await expect(link).toHaveAccessibleName(w[variant].action);
+        await expect(link).toHaveAccessibleDescription(`${r.facts[locale][i]} ${w[variant].help}`);
+        await expect(link).toHaveAttribute('href', new RegExp(`/${r.files[locale][i][0]}$`));
+      }
+      for (const text of [
+        r.own(t).about,
+        r.own(t).badge,
+        w.choose,
+        w.inApp,
+        w.free,
+        w.personalUse,
+        w.education,
+      ])
+        await expect(page.locator('article')).toContainText(text);
+      await expect(page.locator(`article a[href="/${locale}/learn"]`)).toHaveText(
+        read(locale, 'common').navigation.landing.learn
+      );
+      await expect(page.locator(`article a[href="/${locale}/tools"]`)).toHaveText(w.back);
+      await expectCover(page, locale);
+
+      // Reached with the Tab key alone.
+      const first = page.locator('a[download]').first();
+      const focused = () => first.evaluate((el) => el === document.activeElement);
+      for (let i = 0; i < 40 && !(await focused()); i += 1) await page.keyboard.press('Tab');
+      await expect(first).toBeFocused();
+    });
+
+    test(`should share in the reader's language, with a picture that opens, in ${locale}, ${r.path}`, async ({
+      page,
+      request,
+    }) => {
+      const res = await open(page, `/${locale}${r.path}`);
+      expect(res?.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
+      await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+      const meta = (p: string) => page.locator(`meta[property="${p}"]`).getAttribute('content');
+      expect(await meta('og:title')).toBe(r.seo(t).title);
+      expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
+        `https://diboas.com/${locale}${r.path}`
+      );
+      const crumbs = await page.evaluate(() =>
+        [...document.querySelectorAll('script[type="application/ld+json"]')]
+          .flatMap((s) => JSON.parse(s.textContent ?? 'null'))
+          .filter((o) => o?.['@type'] === 'BreadcrumbList')
+          .map((o) => JSON.stringify(o.itemListElement[1]))
+      );
+      expect(crumbs).toHaveLength(1);
+      expect(crumbs[0]).toContain(`/${locale}/tools"`);
+      const picture = new URL((await meta('og:image'))!).pathname;
+      expect(picture).toContain(`/${locale}/`);
+      const jpeg = await request.get(picture);
+      expect(jpeg.headers()['content-type']).toBe('image/jpeg');
+      expect(jpeg.headers()['x-robots-tag']).toBeUndefined();
+      expect(jpeg.headers()['cache-control']).toBe('public, max-age=3600');
+      const size = await page.evaluate(async (src) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        return [img.naturalWidth, img.naturalHeight];
+      }, picture);
+      expect(size).toEqual([1200, 630]);
+    });
+  }
+
 for (const locale of LOCALES) {
   const t = read(locale, 'tools-resources');
-
-  test(`should give a first-time visitor both files in ${locale}`, async ({ page, request }) => {
-    await open(page, `/${locale}${PAGE}`);
-    await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t.workbook.name);
-    await expect(page.locator('main')).toHaveCount(1);
-    for (const [i, variant] of (['digital', 'print'] as const).entries()) {
-      const link = page.getByRole('link', { name: t.workbook[variant].action, exact: true });
-      // Pressed from the keyboard: the cookie question may still be open, and must not be needed.
-      await link.focus();
-      const [download] = await Promise.all([
-        page.waitForEvent('download'),
-        page.keyboard.press('Enter'),
-      ]);
-      const [name, hash] = FILES[locale][i];
-      expect(download.suggestedFilename()).toBe(name);
-      expect(sha(fs.readFileSync(await download.path()))).toBe(hash);
-
-      const res = await request.get((await link.getAttribute('href'))!);
-      expect(res.status()).toBe(200);
-      expect(res.headers()['content-type']).toBe('application/pdf');
-      expect(res.headers()['x-robots-tag']).toBe('noindex');
-      expect(res.headers()['cache-control']).toBe('public, max-age=3600');
-      expect(res.headers()['content-disposition']).toBeUndefined();
-      expect(sha(await res.body())).toBe(hash);
-    }
-  });
-
-  test(`should say everything a reader needs, on the right button, in ${locale}`, async ({
-    page,
-  }) => {
-    await open(page, `/${locale}${PAGE}`);
-    const w = t.workbook;
-    for (const [i, variant] of (['digital', 'print'] as const).entries()) {
-      const link = page.locator('a[download]').nth(i);
-      await expect(link).toHaveAccessibleName(w[variant].action);
-      await expect(link).toHaveAccessibleDescription(`${FACTS[locale][i]} ${w[variant].help}`);
-      await expect(link).toHaveAttribute('href', new RegExp(`/${FILES[locale][i][0]}$`));
-    }
-    for (const text of [w.about, w.badge, w.choose, w.inApp, w.free, w.personalUse, w.education])
-      await expect(page.locator('article')).toContainText(text);
-    await expect(page.locator(`article a[href="/${locale}/learn"]`)).toHaveText(
-      read(locale, 'common').navigation.landing.learn
-    );
-    await expect(page.locator(`article a[href="/${locale}/tools"]`)).toHaveText(w.back);
-    await expectCover(page, locale);
-
-    // Reached with the Tab key alone.
-    const first = page.locator('a[download]').first();
-    const focused = () => first.evaluate((el) => el === document.activeElement);
-    for (let i = 0; i < 40 && !(await focused()); i += 1) await page.keyboard.press('Tab');
-    await expect(first).toBeFocused();
-  });
 
   test(`should show the workbook and all eleven calculators on Money Tools in ${locale}`, async ({
     page,
@@ -171,7 +296,18 @@ for (const locale of LOCALES) {
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('[data-section] a')).toHaveCount(11);
-    await expect(page.locator(`article a[href="/${locale}${PAGE}"]`)).toHaveText(t.workbook.open);
+    // The featured first card, then the second; one visible label, a name of its own for each link.
+    const cards = page.locator('[data-section-id="tool_resources"] li');
+    await expect(cards).toHaveCount(2);
+    for (const [n, [path, name]] of [
+      [PAGE, t.workbook.name],
+      [PAGE2, t.savingSpace.title],
+    ].entries()) {
+      const link = cards.nth(n).locator(`a[href="/${locale}${path}"]`);
+      await expect(link).toHaveText(t.workbook.open);
+      await expect(link).toHaveAccessibleName(`${t.workbook.open}: ${name}`);
+      await expect(cards.nth(n).getByRole('heading', { level: 3 })).toHaveText(name);
+    }
     const links = views(page, locale).getByRole('link');
     expect(
       await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))
@@ -180,46 +316,17 @@ for (const locale of LOCALES) {
       [t.views.calculators, `/${locale}/tools?view=calculators`],
       [t.views.materials, `/${locale}/tools?view=resources`],
     ]);
-    await expectCover(page, locale);
-  });
-
-  test(`should share in the reader's language, with a picture that opens, in ${locale}`, async ({
-    page,
-    request,
-  }) => {
-    const res = await open(page, `/${locale}${PAGE}`);
-    expect(res?.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
-    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
-    const meta = (p: string) => page.locator(`meta[property="${p}"]`).getAttribute('content');
-    expect(await meta('og:title')).toBe(t.seo.title);
-    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
-      `https://diboas.com/${locale}${PAGE}`
-    );
-    const crumbs = await page.evaluate(() =>
-      [...document.querySelectorAll('script[type="application/ld+json"]')]
-        .flatMap((s) => JSON.parse(s.textContent ?? 'null'))
-        .filter((o) => o?.['@type'] === 'BreadcrumbList')
-        .map((o) => JSON.stringify(o.itemListElement[1]))
-    );
-    expect(crumbs).toHaveLength(1);
-    expect(crumbs[0]).toContain(`/${locale}/tools"`);
-    const picture = new URL((await meta('og:image'))!).pathname;
-    expect(picture).toContain(`/${locale}/`);
-    const jpeg = await request.get(picture);
-    expect(jpeg.headers()['content-type']).toBe('image/jpeg');
-    expect(jpeg.headers()['x-robots-tag']).toBeUndefined();
-    expect(jpeg.headers()['cache-control']).toBe('public, max-age=3600');
-    const size = await page.evaluate(async (src) => {
-      const img = new Image();
-      img.src = src;
-      await img.decode();
-      return [img.naturalWidth, img.naturalHeight];
-    }, picture);
-    expect(size).toEqual([1200, 630]);
+    for (const n of [0, 1]) await expectCover(page, locale, cards.nth(n).locator('img'));
   });
 
   test(`should fit narrow and wide screens in ${locale}`, async ({ page }) => {
-    for (const route of [PAGE, '/tools', '/tools?view=calculators', '/tools?view=resources']) {
+    for (const route of [
+      PAGE,
+      PAGE2,
+      '/tools',
+      '/tools?view=calculators',
+      '/tools?view=resources',
+    ]) {
       await open(page, `/${locale}${route}`);
       // 640 is a 1280 screen at 200% zoom.
       for (const width of [320, 390, 640, 768, 1440]) {
@@ -275,7 +382,10 @@ test('should switch the three views by link, back and forward', async ({ page })
   await page.setViewportSize({ width: 390, height: 660 });
   const t = read('en', 'tools-resources');
   const current = () => views(page, 'en').locator('[aria-current="page"]');
-  const workbook = page.getByRole('link', { name: t.workbook.open });
+  const workbook = page.getByRole('link', {
+    name: `${t.workbook.open}: ${t.workbook.name}`,
+    exact: true,
+  });
   const calculators = page.locator('[data-section]');
 
   await open(page, '/en/tools');
@@ -365,14 +475,22 @@ test('should keep the file list and the texts of the workbook out of the scripts
   page.on('response', async (res) => {
     if (res.request().resourceType() === 'script') scripts.push(await res.text().catch(() => ''));
   });
-  const { workbook } = read('en', 'tools-resources');
-  for (const url of [`/en${PAGE}`, '/en/tools']) {
+  const { workbook, savingSpace } = read('en', 'tools-resources');
+  for (const url of [`/en${PAGE}`, `/en${PAGE2}`, '/en/tools']) {
     scripts.length = 0;
     await open(page, url);
     await page.waitForLoadState('networkidle');
     const code = scripts.join('\n');
     expect(code.length).toBeGreaterThan(100_000);
-    for (const text of [FILES.en[0][1], FILES.en[0][0], workbook.about, workbook.education])
+    for (const text of [
+      FILES.en[0][1],
+      FILES.en[0][0],
+      FILES2.en[0][1],
+      FILES2.en[0][0],
+      workbook.about,
+      savingSpace.about,
+      workbook.education,
+    ])
       expect(code.includes(text), `${url}: ${text}`).toBe(false);
   }
 });
@@ -382,6 +500,8 @@ test('should pass the accessibility check on the page and the three views', asyn
   for (const url of [
     `/pt-BR${PAGE}`,
     `/de${PAGE}`,
+    `/es${PAGE2}`,
+    `/de${PAGE2}`,
     '/en/tools',
     '/de/tools?view=calculators',
     '/es/tools?view=resources',
@@ -410,6 +530,13 @@ test('should find every page the files link to, because saved and printed copies
         links.add(new URL(uri).pathname);
     }
     expect(links.size, locale).toBe(11);
+    // The second workbook's files link nowhere: text only (checked on every file).
+    for (const [name] of FILES2[locale]) {
+      const pdf = await (
+        await request.get(`/assets/downloads/where-could-this-money-come-from/${locale}/${name}`)
+      ).body();
+      expect(pdfText(pdf).match(/\/URI\s*\(/g), name).toBeNull();
+    }
     for (const link of links) {
       expect(link.startsWith(`/${locale}/`), link).toBe(true);
       expect((await request.get(link)).status(), link).toBe(200);
@@ -426,4 +553,8 @@ test('should carry the links to its own language only in the page the server sen
   expect(html).not.toContain('tools-resources.workbook'); // no catalogue in the page's data
   for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
   for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv']) expect(html).not.toContain(other);
+  const html2 = await (await request.get(`/de${PAGE2}`)).text();
+  expect(html2).not.toContain('tools-resources.savingSpace');
+  for (const [name] of FILES2.de) expect(html2).toContain(`/de/${name}"`);
+  for (const other of ['/en/Conv', '/es/Conv', '/pt-BR/Conv']) expect(html2).not.toContain(other);
 });
