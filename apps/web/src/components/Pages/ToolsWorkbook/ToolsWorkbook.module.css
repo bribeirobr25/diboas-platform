@@ -179,7 +179,6 @@
 
 .facts,
 .help,
-.inApp,
 .notes p {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -189,10 +188,6 @@
 
 .facts {
   font-weight: var(--font-weight-medium);
-}
-
-.inApp {
-  color: var(--color-slate-700);
 }
 
 .notes {

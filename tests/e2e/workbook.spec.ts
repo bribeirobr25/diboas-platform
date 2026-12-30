@@ -224,7 +224,14 @@ for (const r of RESOURCES)
       for (const [i, variant] of (['digital', 'print'] as const).entries()) {
         const link = page.locator('a[download]').nth(i);
         await expect(link).toHaveAccessibleName(w[variant].action);
-        await expect(link).toHaveAccessibleDescription(`${r.facts[locale][i]} ${w[variant].help}`);
+        // The note on screen readers is part of each button's description (docs #456, LUX-13).
+        const note = w.screenReader.replace(
+          '{learn}',
+          read(locale, 'common').navigation.landing.learn
+        );
+        await expect(link).toHaveAccessibleDescription(
+          `${r.facts[locale][i]} ${w[variant].help} ${note}`
+        );
         await expect(link).toHaveAttribute('href', new RegExp(`/${r.files[locale][i][0]}$`));
       }
       for (const text of [
@@ -241,6 +248,19 @@ for (const r of RESOURCES)
         read(locale, 'common').navigation.landing.learn
       );
       await expect(page.locator(`article a[href="/${locale}/tools"]`)).toHaveText(w.back);
+      // The compact closing: one disclosure after the buttons, closed, opened from the keyboard; the education line
+      // stays in view.
+      const help = page.locator('article details');
+      await expect(help).toHaveCount(1);
+      await expect(help).not.toHaveAttribute('open', /.*/);
+      await expect(help.locator('summary')).toHaveText(w.helpLabel);
+      await expect(page.getByText(w.education, { exact: true })).toBeVisible();
+      await help.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      await expect(help).toHaveAttribute('open', /.*/);
+      for (const text of [w.inApp, `${w.free} ${w.personalUse}`])
+        await expect(help.getByText(text, { exact: true })).toBeVisible();
+      await expect(help.locator(`a[href="/${locale}/learn"]`)).toBeVisible();
       await expectCover(page, locale);
 
       // Reached with the Tab key alone.

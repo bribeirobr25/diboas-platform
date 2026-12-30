@@ -18,6 +18,7 @@
     "open": "Ver o e-book gratuito",
     "coverAlt": "Capa do e-book: um caderno aberto com um gráfico, uma xícara de café, uma planta, um lápis e moedas.",
     "choose": "Como você prefere usar?",
+    "helpLabel": "Uso, ajuda e acessibilidade",
     "digital": {
       "action": "Baixar PDF preenchível",
       "help": "Baixe, preencha com um leitor de PDF compatível e salve no seu aparelho. Suas respostas ficam no arquivo e não são enviadas à diBoaS."
