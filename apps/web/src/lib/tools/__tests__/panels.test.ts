@@ -68,3 +68,19 @@ describe('calculators inside talks and stories', () => {
     ]);
   });
 });
+
+describe('the browser gate TOOL-PANEL-1 (B3 audit: talk D was missing from it)', () => {
+  it('should list every talk that opens a panel, with the tool page behind it', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const spec = readFileSync(
+      join(__dirname, '../../../../../../tests/e2e/toolPanels.spec.ts'),
+      'utf8'
+    );
+    for (const lesson of Object.values(LESSONS)) {
+      const tool = lesson.blocks.beat3Tool;
+      if (typeof tool !== 'string' || tool === 'none') continue;
+      expect(spec, lesson.id).toContain(`['/learn/${lesson.slug}', '${PANELS[tool].href}']`);
+    }
+  });
+});

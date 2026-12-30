@@ -273,7 +273,29 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
     expect(link.getAttribute('data-prefetch') ?? 'false').toBe('false');
     track.mockClear();
     fireEvent.click(link);
-    expect(track.mock.calls.map(([e]) => e.name)).toEqual(['learn_tool_deeplink_clicked']);
+    // Counted for calculator 12, not for Talk 6's own budget panel (B3 audit).
+    expect(
+      track.mock.calls.map(([e]) => [e.name, e.parameters?.tool, e.parameters?.inline])
+    ).toEqual([['learn_tool_deeplink_clicked', 'payment-paths', undefined]]);
+  });
+
+  it('should show the paper fallback, not the tool sentence, if the talk had no tool (no talk does today)', () => {
+    // No talk is 'none' since talk D opened calculator 12 (plan L29 B3): the path is pinned on a copy of each talk.
+    const without = {
+      ...lesson,
+      blocks: { ...lesson.blocks, beat3Tool: 'none' as const, relatedTool: undefined },
+    };
+    const fallback = paragraphs(lesson.namespace, false);
+    stub.messages = Object.fromEntries(
+      [...fallback, ...paragraphs(lesson.namespace, true)].map((id) => [id, 'x'])
+    );
+    const { container } = render(<LessonThreeBeat lesson={without} enableAnalytics={false} />);
+    stub.messages = {};
+    const shown = [...container.querySelectorAll('p')].map((p) => p.textContent ?? '');
+    expect(shown.filter((text) => fallback.includes(text))).toEqual(fallback);
+    expect(shown.filter((text) => text.includes('.beat3.intro.'))).toEqual([]);
+    expect(container.querySelector(TOOL)).toBeNull();
+    expect(container.querySelector('#beat3 a[href^="/tools/"]')).toBeNull();
   });
 
   it.runIf(beat3LinkTool(lesson))(
