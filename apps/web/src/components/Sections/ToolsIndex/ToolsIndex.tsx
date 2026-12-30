@@ -25,7 +25,12 @@ import {
   History,
   Briefcase,
 } from '@/components/UI/LucideIcon';
-import { TOOL_DESCRIPTORS, type ToolKey, type ToolSectionKey } from '@/lib/tools';
+import {
+  TOOL_DESCRIPTORS,
+  TOOL_SECTION_ORDER,
+  type ToolKey,
+  type ToolSectionKey,
+} from '@/lib/tools';
 import { ToolsResources, type ToolsResourcesCopy } from './ToolsResources';
 import styles from './ToolsIndex.module.css';
 
@@ -57,14 +62,6 @@ interface ToolsIndexProps {
   };
 }
 
-const SECTION_ORDER: ReadonlyArray<ToolSectionKey> = [
-  'start',
-  'grow',
-  'protect',
-  'target',
-  'business',
-];
-
 const ICON_MAP = {
   compound: LineChart,
   retirement: Palmtree,
@@ -86,7 +83,7 @@ const VIEW_LINKS: ReadonlyArray<{ view: ToolsView; href: string }> = [
 ];
 
 export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIndexProps) {
-  const visibleSections = SECTION_ORDER.filter((section) => {
+  const visibleSections = TOOL_SECTION_ORDER.filter((section) => {
     if (audienceFilter === 'business' && section !== 'business') return false;
     return shippedTools.some((key) => TOOL_DESCRIPTORS[key].section === section);
   });

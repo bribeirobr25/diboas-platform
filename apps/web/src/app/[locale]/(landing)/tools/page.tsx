@@ -10,6 +10,7 @@ import { seoService } from '@/lib/seo';
 import { socialCardMetadata } from '@/lib/seo/socialCard';
 import {
   buildToolsIndexStructuredData,
+  visibleTools,
   SHIPPED_TOOLS,
   TOOL_DESCRIPTORS,
   type ToolKey,
@@ -32,10 +33,14 @@ export async function generateMetadata({ params }: ToolsPageProps): Promise<Meta
   const { locale } = await params;
   const validLocale = (isValidLocale(locale) ? locale : 'en') as SupportedLocale;
   const messages = await loadPageNamespaces(validLocale, ['tools-shared']);
-  const languages = SUPPORTED_LOCALES.reduce<Record<string, string>>((acc, lang) => {
-    acc[lang] = seoService.generateCanonicalUrl('/tools', lang);
-    return acc;
-  }, {});
+  // English as x-default, as Learn and the workbook do (docs #501 P2).
+  const languages = SUPPORTED_LOCALES.reduce<Record<string, string>>(
+    (acc, lang) => {
+      acc[lang] = seoService.generateCanonicalUrl('/tools', lang);
+      return acc;
+    },
+    { 'x-default': seoService.generateCanonicalUrl('/tools', 'en') }
+  );
   const title =
     messages['tools-shared.landing.seo.title'] ?? 'Money Tools: free financial calculators';
   const description =
@@ -131,9 +136,10 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
     })
   ) as Partial<Record<ToolKey, { title: string; tagline: string }>>;
 
+  // The structured data names exactly the tools this view shows (docs #491 SD-02).
   const indexStructuredData = buildToolsIndexStructuredData({
     locale,
-    shippedTools: SHIPPED_TOOLS,
+    shippedTools: visibleTools(SHIPPED_TOOLS, view, audienceFilter),
     toolNames: Object.fromEntries(
       SHIPPED_TOOLS.map((toolKey) => [toolKey, get(`tools-${toolKey}.landing.cardTitle`)])
     ) as Partial<Record<ToolKey, string>>,

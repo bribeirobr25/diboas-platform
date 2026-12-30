@@ -54,3 +54,4 @@ export {
   type SoftMaxWarning,
 } from './clampInput';
 export { parseAmountInput } from './amountInput';
+export { TOOL_SECTION_ORDER, visibleTools } from './visibleTools';
