@@ -37,7 +37,7 @@ export default async function EmergencyFundToolPage({ params }: LocalePageProps)
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="emergency-fund" pageMessages={pageMessages}>
+      <ToolPage toolKey="emergency-fund" locale={locale} pageMessages={pageMessages}>
         <EmergencyFundCalculator />
       </ToolPage>
       <MinimalFooter

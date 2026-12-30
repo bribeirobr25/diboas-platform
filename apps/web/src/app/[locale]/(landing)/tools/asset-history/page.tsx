@@ -37,7 +37,7 @@ export default async function AssetHistoryToolPage({ params }: LocalePageProps) 
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="asset-history" pageMessages={pageMessages}>
+      <ToolPage toolKey="asset-history" locale={locale} pageMessages={pageMessages}>
         <AssetHistoryCalculator />
       </ToolPage>
       <MinimalFooter

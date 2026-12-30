@@ -47,7 +47,7 @@ export default async function MoneyJobsToolPage({ params, searchParams }: MoneyJ
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="money-jobs" pageMessages={pageMessages}>
+      <ToolPage toolKey="money-jobs" locale={locale} pageMessages={pageMessages}>
         <MoneyJobsCalculator initialMode={initialMode} />
       </ToolPage>
       <MinimalFooter

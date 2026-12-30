@@ -38,7 +38,7 @@ export default async function CurrencyDepreciationToolPage({ params }: LocalePag
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="currency-depreciation" pageMessages={pageMessages}>
+      <ToolPage toolKey="currency-depreciation" locale={locale} pageMessages={pageMessages}>
         <CurrencyDepreciationCalculator />
       </ToolPage>
       <MinimalFooter

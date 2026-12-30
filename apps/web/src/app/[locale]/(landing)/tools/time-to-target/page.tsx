@@ -39,7 +39,7 @@ export default async function TimeToTargetToolPage({ params }: LocalePageProps) 
   return (
     <PageI18nProvider pageMessages={pageMessages}>
       <StructuredData data={[structuredData]} />
-      <ToolPage toolKey="time-to-target" pageMessages={pageMessages}>
+      <ToolPage toolKey="time-to-target" locale={locale} pageMessages={pageMessages}>
         <TimeToTargetCalculator />
       </ToolPage>
       <MinimalFooter

@@ -1656,6 +1656,8 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
   list in `WORKBOOK-1`. The names are public addresses people have saved: never rename or remove one.
 - **The registry and the `tools-resources` texts stay on the server.** The only browser code of its own is
   `DownloadLink.tsx`. After an approved change of text or picture, update that language's value in `REVIEWED` (`WORKBOOK-1`).
+- **No "Money tools by Adelaide" strip** (docs #456, LUX-10 to LUX-12): it stood in `tools/layout.tsx` and also kept the pages clear of the fixed header. Each tools page now clears the header itself (`ToolPage`'s and the workbook's `.page`, with the desktop rule too), `/tools` is full-bleed under the header like Home, and no future resource page brings the strip back (`toolsRow.spec.ts`).
+- **One row at the bottom of each calculator** (LUX-11): `PairedNav` with the previous and next calculator in the Calculators view's order (`toolNeighbours`), or "All calculators" to `/tools?view=calculators#calculators` where a side has no neighbour; it replaced "Try other money tools". The neighbours' names are read on the server and are not added to the page's messages.
 - **`/tools` has three views as links:** Overview (no value), `?view=calculators`, `?view=resources`. Unknown values show the
   Overview. `?for=business` belongs to the calculators and always wins, because it is linked from outside. All views
   share the canonical address `/tools`; the workbook has its own page and is the one to share.

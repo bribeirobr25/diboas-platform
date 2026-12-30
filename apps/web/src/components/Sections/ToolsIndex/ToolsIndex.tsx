@@ -159,7 +159,8 @@ export function ToolsIndex({ shippedTools, view, audienceFilter, copy }: ToolsIn
             global ScrollDepthTracker (landing layout), which emits
             `section_viewed` — uniform with every other section impression. */}
         {view !== 'resources' ? (
-          <div className={styles.sections} data-section-id="tool_cards">
+          // `#calculators`: where the calculator pages' row leads when a side has no neighbour (docs #456, LUX-11).
+          <div id="calculators" className={styles.sections} data-section-id="tool_cards">
             {visibleSections.map((section) => {
               const sectionTools = shownTools.filter(
                 (key) => TOOL_DESCRIPTORS[key].section === section
