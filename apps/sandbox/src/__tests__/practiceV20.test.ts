@@ -46,9 +46,22 @@ const P381 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p381.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** Plan P39 step 16 (V20.9): each pair is [published text, V20.8.1 text]; undoing them gives the released V20.8.1. */
+const P39 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p39.json'), 'utf8')) as {
+  v2081: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+/** The released V20.8.1 rebuilt from V20.9 (program and page): the P38 §24 checks start from it. */
+const V2081 = undoPairs(program, P39.program);
+const PAGE2081 = undoPairs(page, P39.page);
+/** V20.8.1's code lines (data lines left out): the P38 checks that V20.9 changes on purpose read it (plan P39 §23). */
+const CODE2081 = V2081.split('\n')
+  .filter((line) => line.length < 50_000)
+  .join('\n');
 /** The released V20.8 rebuilt from V20.8.1 (program and page): the P38 checks of the undo chain start from it. */
-const V208 = undoPairs(program, P381.program);
-const PAGE208 = undoPairs(page, P381.page);
+const V208 = undoPairs(V2081, P381.program);
+const PAGE208 = undoPairs(PAGE2081, P381.page);
 const V207 = undoPairs(V208, P38.program);
 const undo14 = (text: string) => {
   let p = text;
@@ -955,7 +968,7 @@ describe('P38 challenges (static and pure)', () => {
       line(/const prefix7=\(g,i\)=>[^\n]*;/),
       line(/const whole7=g=>[^\n]*;/),
       fnText('link7'),
-      line(/function pay5\(g,v,x\)\{[^\n]*\}/),
+      line(/function pay5\(g,v,x(?:,now)?\)\{[^\n]*\}/),
       fnText('reached18'),
       `var rec7={damaged:${JSON.stringify(damaged)}},generation="first",masked18=false,clock=1767100000000;Date.now=()=>clock++;`,
       'const dayKey=()=>2026*12+11,expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
@@ -1095,7 +1108,7 @@ describe('P38 challenges (static and pure)', () => {
   });
 
   it('should carry build 208 and still never raise the newer-build marker', () => {
-    expect(code).toContain(
+    expect(CODE2081).toContain(
       "const build7=208,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
     );
     expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
@@ -1162,7 +1175,7 @@ describe('P38 challenges (static and pure)', () => {
     ])
       expect(page, rule).toContain(rule);
     // masking covers setup, detail and summary; a challenge route clears the goal id
-    expect(code).toContain("R.s==='monthly'||['chset','chrun','chsum'].includes(R.s))");
+    expect(CODE2081).toContain("R.s==='monthly'||['chset','chrun','chsum'].includes(R.s))");
     expect(code).toContain(
       "let uid=['home','goals','prefs','challenges','chset','chrun','chsum'].includes(s)"
     );
@@ -1176,7 +1189,8 @@ describe('P38 challenges (static and pure)', () => {
       'Pläne, Challenges, Verlauf',
     ])
       expect(code).toContain(s);
-    expect(code).not.toMatch(
+    // V20.8.1 had one template, so it never said "four"; V20.9 says it only when all four run (P39 test below)
+    expect(CODE2081).not.toMatch(
       /quatro desafios|all four challenges|cuatro retos|alle vier Challenges/
     );
   });
@@ -1695,14 +1709,14 @@ describe('P38 challenges (static and pure)', () => {
     const api = core();
     const future = {
       id: 'f1',
-      t: 'ch02',
+      t: 'ch09',
       tv: 1,
       seq: 9,
       st: 'active',
       grid: [{ any: 'shape' }],
       extra: { z: [1, 2] },
     };
-    const meta = { id: 'made', ch01: 1, ch02: 4 };
+    const meta = { id: 'made', ch01: 1, ch09: 4 };
     const mine = {
       id: 'r1',
       t: 'ch01',
@@ -1733,7 +1747,7 @@ describe('P38 challenges (static and pure)', () => {
     const ended = api.close5('r1', 1)([], { ch1: marked }).changes.ch1;
     const started = api.start5({ id: 'r2', mode: 's', target: 300, step: 100 })([], { ch1: ended })
       .changes.ch1;
-    expect(started.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 2, ch02: 4 });
+    expect(started.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 2, ch09: 4 });
     expect(JSON.stringify(started.find((x: any) => x.id === 'f1'))).toBe(JSON.stringify(future));
     expect(api.ch5ok(started)).toBe(true);
     // never edited or removed by this build
@@ -1957,7 +1971,7 @@ describe('P381 nav hyphens (step 15)', () => {
     expect(code).toContain(
       "hy5(t('" + REMOVE_YES + "')),async()=>{const res=await save5(unlist5(r.id));"
     );
-    expect(code.match(/\bhy5\(/g)).toHaveLength(3);
+    expect(CODE2081.match(/\bhy5\(/g)).toHaveLength(3);
     expect(page).toContain('#dialog151 h2,#dialog151 button{hyphens:manual}');
   });
 
