@@ -1578,7 +1578,9 @@ Twelve stories on the same `StoryTimeline`, twelve photographs and scans (plan L
   (every other talk), `{ link: ToolKey }` (C: a quiet link to the live Emergency Fund page, `beat3.toolLink`, counted as
   `learn_tool_deeplink_clicked`), or `'none'` (D, until calculator 12 is live). The page loads panel texts and market data
   only for a panel. Without a tool, Beat 3 shows `beat3.introNoTool` (#482's paper-and-calculator sentence) and keeps the
-  tagline and the question; `beat3.intro` keeps the tool's own sentence for when the tool ships.
+  tagline and the question. A talk without a tool carries no text of that tool at all, not even an unshown one:
+  Next sends a talk's texts to the browser, so a kept sentence would be in the page source (live check of #1207). The
+  tool's sentence ships with the tool (D's is in docs L30 v3).
 - **D's no-lending sentence** is Talk 6's first sentence of `learn-clearing-debt` `beat3.intro[1]`, word for word, last in
   Beat 3 (`extraTalks.test.ts`).
 - **Texts:** #482 rev. 2 with the changes of L30 v3 (approved by BAR, docs #515 8224555977), fingerprinted in
