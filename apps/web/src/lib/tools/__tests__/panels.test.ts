@@ -19,10 +19,10 @@ describe('calculators inside talks and stories', () => {
       // The extra talks (docs #465): A Money Jobs, B goal savings.
       'where-saving-can-come-from': 'money-jobs',
       'saving-at-your-pace': 'goal-savings',
-      // C and D (docs #482, plan L30): C links to the live Emergency Fund page (no panel); D has no tool until
-      // calculator 12 is live.
+      // C and D (docs #482, plan L30): C links to the live Emergency Fund page (no panel); D opens calculator 12
+      // (plan L29 B3, once its page was live).
       'received-money': { link: 'emergency-fund' },
-      'money-paths': 'none',
+      'money-paths': 'payment-paths',
     });
   });
 
@@ -53,6 +53,7 @@ describe('calculators inside talks and stories', () => {
       ['currency-depreciation', '/tools/currency-depreciation'],
       ['inflation-impact', '/tools/inflation-impact'],
       ['asset-history', '/tools/asset-history'],
+      ['payment-paths', '/tools/payment-paths'],
     ]);
   });
 

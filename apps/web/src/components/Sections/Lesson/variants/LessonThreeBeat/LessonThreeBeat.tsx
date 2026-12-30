@@ -306,6 +306,17 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                 </LocaleLink>
               </p>
             ) : null}
+            {lesson.blocks.relatedTool ? (
+              <p className={styles.toolLink}>
+                <LocaleLink
+                  href={`/tools/${lesson.blocks.relatedTool}`}
+                  prefetch={false}
+                  onClick={handleToolDeepLink}
+                >
+                  {t('beat3.relatedToolLink')}
+                </LocaleLink>
+              </p>
+            ) : null}
             <p className={styles.brandCallback}>{t('beat3.toolTagline')}</p>
             <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
 

@@ -109,7 +109,8 @@
       "budget-example": "Experimentar um exemplo de orçamento",
       "currency-depreciation": "Experimentar: Desvalorização cambial",
       "inflation-impact": "Experimentar: Impacto da inflação",
-      "asset-history": "Experimentar: Histórico de ativos"
+      "asset-history": "Experimentar: Histórico de ativos",
+      "payment-paths": "Vamos comparar os pagamentos?"
     },
     "lead": "Explore um exemplo sem sair desta tela. Estes são os números iniciais da própria ferramenta; se quiser, use valores inventados.",
     "close": "Fechar ferramenta",

@@ -40,7 +40,8 @@ const DETAIL_FIELDS: ReadonlySet<string> = new Set([
   'extraLaterMonth',
 ]);
 
-export function PaymentPathsCalculator() {
+/** `enableAnalytics` is off inside a talk's panel, as for every calculator there. */
+export function PaymentPathsCalculator({ enableAnalytics = true }: { enableAnalytics?: boolean }) {
   const intl = useTranslation();
   const { locale: rawLocale } = useLocale();
   const locale = (rawLocale ?? 'en') as SupportedLocale;
@@ -60,7 +61,8 @@ export function PaymentPathsCalculator() {
   useCalculatorAnalytics(
     'payment-paths',
     locale,
-    outcome.kind === 'result' ? JSON.stringify(form) : null
+    outcome.kind === 'result' ? JSON.stringify(form) : null,
+    enableAnalytics
   );
 
   const update = (patch: Partial<PaymentPathsForm>) => setForm((prev) => ({ ...prev, ...patch }));

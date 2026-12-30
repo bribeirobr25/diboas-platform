@@ -48,6 +48,9 @@ vi.mock('@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual', () => (
 vi.mock('@/components/Sections/CompoundInterestCalculator', () => ({
   CompoundInterestCalculator: () => <div data-testid="calculator" />,
 }));
+vi.mock('@/components/Sections/PaymentPathsCalculator', () => ({
+  PaymentPathsCalculator: () => <div data-testid="calculator" />,
+}));
 
 import { LessonThreeBeat } from '../variants/LessonThreeBeat';
 import { beat3LinkTool, beat3Panel, hasBeat3Tool } from '@/lib/learn/beat3Tool';
@@ -101,6 +104,8 @@ const PANELS: Record<string, [button: string, href: string]> = {
   'putting-it-together': ['money-jobs', '/tools/money-jobs'],
   'where-saving-can-come-from': ['money-jobs', '/tools/money-jobs'],
   'saving-at-your-pace': ['goal-savings', '/tools/goal-savings'],
+  // Talk D opens calculator 12 (plan L29 B3).
+  'money-paths': ['payment-paths', '/tools/payment-paths'],
 };
 
 describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, lesson) => {
@@ -254,6 +259,22 @@ describe.each(talks.map((t) => [t.id, t] as const))('talk page · %s', (_id, les
       ]);
     }
   );
+
+  it('should show a quiet related link to calculator 12 in Talk 6 only, counted as leaving for it', () => {
+    render(<LessonThreeBeat lesson={lesson} />);
+    const related = screen.queryByText(`${lesson.namespace}.beat3.relatedToolLink`);
+    if (lesson.blocks.relatedTool === undefined) {
+      expect(related).toBeNull();
+      return;
+    }
+    expect(lesson.id).toBe('clearing-debt');
+    const link = related!.closest('a')!;
+    expect(link.getAttribute('href')).toBe('/tools/payment-paths');
+    expect(link.getAttribute('data-prefetch') ?? 'false').toBe('false');
+    track.mockClear();
+    fireEvent.click(link);
+    expect(track.mock.calls.map(([e]) => e.name)).toEqual(['learn_tool_deeplink_clicked']);
+  });
 
   it.runIf(beat3LinkTool(lesson))(
     'should link quietly to its live tool page instead of a panel, and count leaving for it',
