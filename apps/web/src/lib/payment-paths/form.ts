@@ -188,8 +188,18 @@ export type FormOutcome =
 const amountOf = (p: ParsedMoney & { ok: true }, provenance: 'quoted' | 'illustrative'): Amount =>
   p.state === 'known' ? known(p.value, provenance) : UNKNOWN;
 
-/** Reads the form and runs the engine. Never throws: every refusal is a typed outcome. */
+/** Reads the form and runs the engine. Never throws for a reader's input: every refusal is a typed outcome. */
 export function evaluateForm(form: PaymentPathsForm, locale: SupportedLocale): FormOutcome {
+  try {
+    return evaluate(form, locale);
+  } catch (error) {
+    if (!(error instanceof PaymentPathsError)) throw error;
+    const inconsistent = error.code === 'contradiction' || error.code === 'overpayment';
+    return { kind: 'refused', reason: inconsistent ? 'inconsistent' : 'invalid' };
+  }
+}
+
+function evaluate(form: PaymentPathsForm, locale: SupportedLocale): FormOutcome {
   const moneyShown = shownMoneyFields(form);
   const countsShown = shownCountFields(form);
   const money = {} as Record<MoneyField, ParsedMoney & { ok: true }>;
@@ -254,9 +264,9 @@ export function evaluateForm(form: PaymentPathsForm, locale: SupportedLocale): F
         : form.funding === 'mixed' && money.incomeShare.state === 'known'
           ? { kind: 'incomePerMonth', value: money.incomeShare.value }
           : { kind: 'startingMoney' };
-  // The pay-now path has no monthly payments: its only funding question is whether it is known at all.
-  const nowFunding: Funding =
-    form.funding === 'unknown' ? { kind: 'unknown' } : { kind: 'startingMoney' };
+  // The pay-now path has no monthly payments, and its dated extra costs carry their own funding: how the instalments
+  // would be paid says nothing about it (audit of B2: "not sure yet" made its money at the period end unknown).
+  const nowFunding: Funding = { kind: 'startingMoney' };
 
   const extraNow = extraOf(money.extraNow, form.extraNowTiming, countOf('extraNowMonth'));
   const extraLater = extraOf(money.extraLater, form.extraLaterTiming, countOf('extraLaterMonth'));
@@ -272,6 +282,26 @@ export function evaluateForm(form: PaymentPathsForm, locale: SupportedLocale): F
             fundedBy: form.extraFunding,
           }
     );
+
+  if (form.mode === 'debt' && form.debtEnd === 'principalOnly') {
+    // No interest and no fees: an extra cost on the instalment path contradicts it. Folded into today's payment it
+    // would be taken off the balance as if it repaid the debt (audit of B2), so it is refused here, as the engine
+    // refuses a dated one.
+    if (money.extraLater.state === 'known' && money.extraLater.value > 0)
+      return { kind: 'refused', reason: 'inconsistent' };
+  }
+  if (form.mode === 'debt' && form.debtEnd === 'settles' && months !== null) {
+    // "The schedule settles the debt" while the schedule pays less than what is owed: refused, never shown as a debt
+    // left of 0 (audit of B2: the example's answer stayed selected after the payments changed).
+    const [owed, part, pay] = [money.owed, money.upfront, payment];
+    if (
+      owed.state === 'known' &&
+      part.state === 'known' &&
+      pay.state === 'known' &&
+      part.value + months * pay.value < owed.value
+    )
+      return { kind: 'refused', reason: 'inconsistent' };
+  }
 
   let nowUpfront: Amount;
   let nowEnd: PathInput['debtEnd'];
@@ -327,11 +357,5 @@ export function evaluateForm(form: PaymentPathsForm, locale: SupportedLocale): F
     now,
     overTime,
   };
-  try {
-    return { kind: 'result', input, result: comparePaths(input), horizon, months };
-  } catch (error) {
-    if (!(error instanceof PaymentPathsError)) throw error;
-    const inconsistent = error.code === 'contradiction' || error.code === 'overpayment';
-    return { kind: 'refused', reason: inconsistent ? 'inconsistent' : 'invalid' };
-  }
+  return { kind: 'result', input, result: comparePaths(input), horizon, months };
 }

@@ -26,21 +26,22 @@
   "input": {
     "currency": "Example currency",
     "example": "This is an example. You can change the amounts.",
-    "A": "How much money is available in this example? (optional)",
+    "A": "How much starting money is available in this example? (optional)",
     "P": "Price if paid now",
     "L": "Amount still owed",
     "Q": "Amount to settle today (if known)",
-    "assumeL": "Use outstanding debt as an example settlement amount",
+    "assumeL": "Use the amount still owed as an example settlement amount",
     "quoteNote": "An actual settlement offer may differ.",
     "D": "Down payment today",
-    "partial": "Partial payment today, with new installments entered",
+    "partial": "Part paid today (then enter the new installments)",
     "p": "Monthly installment amount",
     "N": "Number of monthly installments",
     "H": "Comparison period (months)",
     "Hhelp": "Leave blank to use the number of installments.",
     "partialPeriod": "I don't know how long payments would last yet.",
     "zeroConfirm": "I confirm the installment is zero in this example.",
-    "repeatAssumption": "For this example, I assume this payment for {month} months. I don't know whether the debt ends then."
+    "repeatAssumption": "For this example, I assume this payment for {month} months. I don't know whether the debt ends then.",
+    "repeatAssumptionPurchase": "For this example, I assume this payment for {month} months."
   },
   "funding": {
     "question": "Where would the payments come from?",
@@ -50,7 +51,7 @@
     "unknown": "I'm not sure yet",
     "I": "Part of each installment paid from income",
     "extra": "Where would this extra cost come from?",
-    "help": "The income used here is separate from your starting amount; it doesn't tell you whether the plan fits your budget."
+    "help": "The income used here is separate from your starting money; it doesn't tell you whether the plan fits your budget."
   },
   "details": {
     "toggle": "Want to make the example more detailed?",
@@ -63,7 +64,8 @@
     "monthLabel": "Month (1 to 600)",
     "unknown": "I don't know when yet",
     "balloon": "Extra final payment (if any)",
-    "noDuplicate": "Don't count costs already included in the price or installments again."
+    "noDuplicate": "Don't count costs already included in the price or installments again.",
+    "inUse": "Some details are in use: open them to see or change them."
   },
   "debt": {
     "question": "How would the installments end the debt?",
@@ -94,28 +96,30 @@
     "shortCell": "Not covered",
     "gapNow": "You would be short {amount} today in this example.",
     "gapMonth": "In month {month}, this example would be short by {amount}.",
-    "balanceNote": "This shows what remains of the starting amount, not everything you own.",
+    "balanceNote": "This shows what remains of the starting money, not everything you own.",
     "knownTiming": "The cost is known, but its payment date hasn't been entered.",
     "noFull": "We don't yet know the total cost or when the debt ends.",
-    "approx": "This is an approximate example. Fees, taxes and other costs may change the result."
+    "approx": "This is an approximate example. Fees, taxes and other costs may change the result.",
+    "noFullPurchase": "We don't yet know the total cost."
   },
   "difference": {
-    "fullMore": "In this example, paying in installments costs {amount} more than paying now, over the full terms.",
-    "fullLess": "In this example, paying in installments costs {amount} less than paying now, over the full terms.",
-    "fullSame": "In this example, both paths cost the same over the full terms.",
-    "periodMore": "In this example, over {month, plural, one {the first month} other {the first # months}} only, paying in installments costs {amount} more than paying now. This is not the full terms.",
-    "periodLess": "In this example, over {month, plural, one {the first month} other {the first # months}} only, paying in installments costs {amount} less than paying now. This is not the full terms.",
-    "periodSame": "In this example, over {month, plural, one {the first month} other {the first # months}} only, both paths cost the same. This is not the full terms.",
+    "fullMore": "In this example, paying in installments costs {amount} more than paying now, over the full term.",
+    "fullLess": "In this example, paying in installments costs {amount} less than paying now, over the full term.",
+    "fullSame": "In this example, both paths cost the same over the full term.",
+    "periodMore": "In this example, over {month, plural, one {the first month} other {the first # months}} only, paying in installments costs {amount} more than paying now. This is not the full term.",
+    "periodLess": "In this example, over {month, plural, one {the first month} other {the first # months}} only, paying in installments costs {amount} less than paying now. This is not the full term.",
+    "periodSame": "In this example, over {month, plural, one {the first month} other {the first # months}} only, both paths cost the same. This is not the full term.",
     "hiddenIncomplete": "The cost difference isn't shown: some costs are unknown.",
     "hiddenTiming": "The cost difference isn't shown: a cost has no payment date yet."
   },
   "errors": {
-    "missing": "Fill in what is missing or choose an example.",
+    "missing": "Fill in the marked field, or reset to the example.",
     "invalid": "Check the format and the allowed limits.",
-    "inconsistent": "These amounts don't form a consistent schedule. Check the installments and the entered amount."
+    "inconsistent": "These amounts don't form a consistent schedule. Check the installments and the entered amount.",
+    "count": "Enter a whole number from 1 to 600."
   },
   "currency": {
-    "change": "Another currency? Confirm the amounts again. Nothing has been converted."
+    "change": "Another currency? The amounts went back to the example. Nothing has been converted."
   },
   "action": {
     "reset": "Reset to the example"

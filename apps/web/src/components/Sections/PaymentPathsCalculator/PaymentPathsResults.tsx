@@ -16,6 +16,25 @@ interface Props {
   t: (key: string, values?: Record<string, string | number>) => string;
 }
 
+/** The one neutral sentence on the difference, also what the page announces (never "save" or "better"). */
+export function differenceSentence(
+  { result, horizon }: Result,
+  locale: SupportedLocale,
+  t: Props['t']
+): string {
+  const d = result.difference;
+  if (d.basis === 'hidden')
+    return t(
+      d.reason === 'timingUnresolved' ? 'difference.hiddenTiming' : 'difference.hiddenIncomplete'
+    );
+  const scope = d.basis === 'fullTerms' ? 'full' : 'period';
+  const sign = d.value > 0 ? 'More' : d.value < 0 ? 'Less' : 'Same';
+  return t(`difference.${scope}${sign}`, {
+    amount: formatMoney(Math.abs(d.value), locale, result.currency),
+    month: horizon,
+  });
+}
+
 export function PaymentPathsResults({ outcome, locale, t }: Props) {
   const { result, input, horizon, months } = outcome;
   const money = (hundredths: number) => formatMoney(hundredths, locale, result.currency);
@@ -89,16 +108,7 @@ export function PaymentPathsResults({ outcome, locale, t }: Props) {
       overTime: cell(result.overTime.debtLeft),
     });
 
-  const difference = (() => {
-    const d = result.difference;
-    if (d.basis === 'hidden')
-      return t(
-        d.reason === 'timingUnresolved' ? 'difference.hiddenTiming' : 'difference.hiddenIncomplete'
-      );
-    const scope = d.basis === 'fullTerms' ? 'full' : 'period';
-    const sign = d.value > 0 ? 'More' : d.value < 0 ? 'Less' : 'Same';
-    return t(`difference.${scope}${sign}`, { amount: money(Math.abs(d.value)), month: horizon });
-  })();
+  const difference = differenceSentence(outcome, locale, t);
 
   const gapNote = (path: 'now' | 'overTime', r: PathResult) => {
     const gap = r.firstShortfall;
@@ -116,27 +126,33 @@ export function PaymentPathsResults({ outcome, locale, t }: Props) {
     result.now.flags.timingUnresolved || result.overTime.flags.timingUnresolved
       ? t('output.knownTiming')
       : null,
-    result.overTime.fullTotal.state !== 'known' ? t('output.noFull') : null,
+    result.overTime.fullTotal.state !== 'known'
+      ? t(debt ? 'output.noFull' : 'output.noFullPurchase')
+      : null,
     t('output.balanceNote'),
     t('output.approx'),
   ].filter((n): n is string => n !== null);
 
   const group = (g: 'cost' | 'money') => (
-    <tbody key={g}>
-      <tr>
-        <th scope="rowgroup" colSpan={3} className={styles.groupHeader}>
+    <tbody key={g} role="rowgroup">
+      <tr role="row">
+        <th scope="rowgroup" role="rowheader" colSpan={3} className={styles.groupHeader}>
           {t(g === 'cost' ? 'output.groupCost' : 'output.groupMoney')}
         </th>
       </tr>
       {rows
         .filter((r) => r.group === g)
         .map((r) => (
-          <tr key={r.label}>
-            <th scope="row" className={styles.rowHeader}>
+          <tr key={r.label} role="row">
+            <th scope="row" role="rowheader" className={styles.rowHeader}>
               {r.label}
             </th>
-            <td data-label={labels.now}>{r.now}</td>
-            <td data-label={labels.overTime}>{r.overTime}</td>
+            <td role="cell" data-label={labels.now}>
+              {r.now}
+            </td>
+            <td role="cell" data-label={labels.overTime}>
+              {r.overTime}
+            </td>
           </tr>
         ))}
     </tbody>
@@ -147,13 +163,17 @@ export function PaymentPathsResults({ outcome, locale, t }: Props) {
       <p className={styles.period}>
         {t('output.period', { month: horizon, currency: result.currency })}
       </p>
-      <table className={styles.table}>
+      <table className={styles.table} role="table">
         <caption className={styles.caption}>{t('output.title')}</caption>
-        <thead>
-          <tr>
-            <td />
-            <th scope="col">{labels.now}</th>
-            <th scope="col">{labels.overTime}</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell" />
+            <th scope="col" role="columnheader">
+              {labels.now}
+            </th>
+            <th scope="col" role="columnheader">
+              {labels.overTime}
+            </th>
           </tr>
         </thead>
         {group('cost')}

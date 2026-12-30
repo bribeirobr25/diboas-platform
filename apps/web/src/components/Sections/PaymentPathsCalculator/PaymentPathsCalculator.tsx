@@ -5,7 +5,7 @@
  * renderer: every rule lives in `lib/payment-paths` (the form in `form.ts`, the comparison in the shared engine that
  * Practice also uses). Nothing typed here leaves the page: no URL, storage or analytics value.
  */
-import { useEffect, useId, useMemo, useState, type ChangeEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from '@diboas/i18n/client';
 import { Select } from '@diboas/ui';
 import { useLocale } from '@/components/Providers';
@@ -26,10 +26,19 @@ import {
   type MoneyField,
   type PaymentPathsForm,
 } from '@/lib/payment-paths';
-import { PaymentPathsResults } from './PaymentPathsResults';
+import { differenceSentence, PaymentPathsResults } from './PaymentPathsResults';
 import styles from './PaymentPathsCalculator.module.css';
 
 const ANNOUNCE_DELAY_MS = 700;
+/** The fields inside "Want to make the example more detailed?": a problem there opens it (audit of B2). */
+const DETAIL_FIELDS: ReadonlySet<string> = new Set([
+  'extraNow',
+  'extraLater',
+  'balloon',
+  'horizon',
+  'extraNowMonth',
+  'extraLaterMonth',
+]);
 
 export function PaymentPathsCalculator() {
   const intl = useTranslation();
@@ -60,11 +69,24 @@ export function PaymentPathsCalculator() {
     setLeft(new Set());
   };
 
+  // The field the comparison waits for is named at the field itself, not only in a sentence (WCAG 3.3.1).
+  const missing =
+    outcome.kind === 'missing' && outcome.need !== 'zeroConfirm' ? outcome.need : null;
+  const missingError = (field: string) => (missing === field ? t('errors.missing') : undefined);
+  const problemInDetails =
+    (outcome.kind === 'invalid' && outcome.fields.some((f) => DETAIL_FIELDS.has(f))) ||
+    (missing === 'horizon' && !form.monthsUnknown);
+  const detailsOpen = showDetails || problemInDetails;
+  const detailsInUse =
+    (!detailsOpen &&
+      (['extraNow', 'extraLater', 'balloon'] as const).some((f) => form.money[f].trim() !== '')) ||
+    (!detailsOpen && !form.monthsUnknown && form.counts.horizon.trim() !== '');
+
   const moneyNumber = (field: MoneyField): TypedNumber => {
     const parsed = parseMoney(form.money[field], locale, form.currency);
     return {
       isWaiting: !parsed.ok,
-      isInvalid: !parsed.ok && left.has(field),
+      isInvalid: (!parsed.ok && left.has(field)) || missing === field,
       set: () => {},
       field: {
         value: form.money[field],
@@ -80,7 +102,7 @@ export function PaymentPathsCalculator() {
     const parsed = parseCount(form.counts[field]);
     return {
       isWaiting: !parsed.ok,
-      isInvalid: !parsed.ok && left.has(field),
+      isInvalid: (!parsed.ok && left.has(field)) || missing === field,
       set: () => {},
       field: {
         value: form.counts[field],
@@ -93,17 +115,23 @@ export function PaymentPathsCalculator() {
     };
   };
 
-  // One polite announcement, once the reader pauses: the result's headline, or why there is none.
+  // The one live region: once the reader pauses after a change, the difference sentence, or why there is none. Not on
+  // load, and not for an unreadable amount, which its own field already says (audit of B2).
   const summary =
     outcome.kind === 'result'
-      ? t('output.title')
+      ? differenceSentence(outcome, locale, t)
       : outcome.kind === 'missing'
         ? t('errors.missing')
         : outcome.kind === 'refused'
           ? t(`errors.${outcome.reason}`)
-          : t('errors.invalid');
+          : '';
   const [announced, setAnnounced] = useState('');
+  const loaded = useRef(false);
   useEffect(() => {
+    if (!loaded.current) {
+      loaded.current = true;
+      return undefined;
+    }
     const timer = setTimeout(() => setAnnounced(summary), ANNOUNCE_DELAY_MS);
     return () => clearTimeout(timer);
   }, [summary, form]);
@@ -125,7 +153,8 @@ export function PaymentPathsCalculator() {
   const field = (name: MoneyField | CountField) => `${id}-${name}`;
 
   return (
-    <div className={styles.calculator}>
+    // `ph-no-capture`: PostHog never autocaptures inside (a rage-click on a result would carry its amounts).
+    <div className={`${styles.calculator} ph-no-capture`}>
       <p className={styles.example}>{t('input.example')}</p>
 
       <div className={styles.modeRow}>
@@ -162,11 +191,7 @@ export function PaymentPathsCalculator() {
               </option>
             ))}
           </Select>
-          {currencyChanged ? (
-            <span className={styles.help} role="status">
-              {t('currency.change')}
-            </span>
-          ) : null}
+          {currencyChanged ? <span className={styles.help}>{t('currency.change')}</span> : null}
         </div>
         <ToolNumberField
           id={field('available')}
@@ -232,15 +257,52 @@ export function PaymentPathsCalculator() {
             </label>
           ) : null}
         </ToolNumberField>
-        {form.monthsUnknown ? null : (
+        {form.monthsUnknown ? (
+          <ToolNumberField
+            id={field('horizon')}
+            label={t('input.H')}
+            number={countNumber('horizon')}
+            inputMode="numeric"
+            error={missingError('horizon') ?? t('errors.count')}
+            classes={styles}
+          />
+        ) : (
           <ToolNumberField
             id={field('months')}
             label={t('input.N')}
             number={countNumber('months')}
             inputMode="numeric"
+            error={missingError('months') ?? t('errors.count')}
             classes={styles}
           />
         )}
+        <div className={styles.field}>
+          <label className={styles.check}>
+            <input
+              type="checkbox"
+              checked={form.monthsUnknown}
+              onChange={(e) => update({ monthsUnknown: e.target.checked, repeatsConfirmed: false })}
+            />
+            <span>{t('input.partialPeriod')}</span>
+          </label>
+          {form.monthsUnknown ? (
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={form.repeatsConfirmed}
+                onChange={(e) => update({ repeatsConfirmed: e.target.checked })}
+              />
+              <span>
+                {t(debt ? 'input.repeatAssumption' : 'input.repeatAssumptionPurchase', {
+                  month:
+                    parseCount(form.counts.horizon).ok && form.counts.horizon.trim()
+                      ? form.counts.horizon.trim()
+                      : '…',
+                })}
+              </span>
+            </label>
+          ) : null}
+        </div>
       </div>
 
       {debt ? (
@@ -298,6 +360,7 @@ export function PaymentPathsCalculator() {
             id={field('incomeShare')}
             label={t('funding.I')}
             number={moneyNumber('incomeShare')}
+            error={missingError('incomeShare')}
             classes={styles}
           />
         ) : null}
@@ -310,13 +373,14 @@ export function PaymentPathsCalculator() {
         <button
           type="button"
           className={styles.disclosure}
-          aria-expanded={showDetails}
+          aria-expanded={detailsOpen}
           aria-controls={`${id}-details`}
-          onClick={() => setShowDetails((open) => !open)}
+          onClick={() => setShowDetails(!detailsOpen)}
         >
           {t('details.toggle')}
         </button>
-        <div id={`${id}-details`} hidden={!showDetails} className={styles.details}>
+        {detailsInUse ? <p className={styles.help}>{t('details.inUse')}</p> : null}
+        <div id={`${id}-details`} hidden={!detailsOpen} className={styles.details}>
           <p className={styles.help}>{t('details.noDuplicate')}</p>
           <div className={styles.inputsRow}>
             <ExtraCost
@@ -339,6 +403,7 @@ export function PaymentPathsCalculator() {
                   label={t('details.monthLabel')}
                   number={countNumber('extraNowMonth')}
                   inputMode="numeric"
+                  error={t('errors.count')}
                   classes={styles}
                 />
               }
@@ -364,6 +429,7 @@ export function PaymentPathsCalculator() {
                   label={t('details.monthLabel')}
                   number={countNumber('extraLaterMonth')}
                   inputMode="numeric"
+                  error={t('errors.count')}
                   classes={styles}
                 />
               }
@@ -395,40 +461,18 @@ export function PaymentPathsCalculator() {
                 classes={styles}
               />
             )}
-            <ToolNumberField
-              id={field('horizon')}
-              label={t('input.H')}
-              number={countNumber('horizon')}
-              inputMode="numeric"
-              help={form.monthsUnknown ? undefined : t('input.Hhelp')}
-              classes={styles}
-            />
-          </div>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={form.monthsUnknown}
-              onChange={(e) => update({ monthsUnknown: e.target.checked, repeatsConfirmed: false })}
-            />
-            <span>{t('input.partialPeriod')}</span>
-          </label>
-          {form.monthsUnknown ? (
-            <label className={styles.check}>
-              <input
-                type="checkbox"
-                checked={form.repeatsConfirmed}
-                onChange={(e) => update({ repeatsConfirmed: e.target.checked })}
+            {form.monthsUnknown ? null : (
+              <ToolNumberField
+                id={field('horizon')}
+                label={t('input.H')}
+                number={countNumber('horizon')}
+                inputMode="numeric"
+                help={t('input.Hhelp')}
+                error={t('errors.count')}
+                classes={styles}
               />
-              <span>
-                {t('input.repeatAssumption', {
-                  month:
-                    parseCount(form.counts.horizon).ok && form.counts.horizon.trim()
-                      ? form.counts.horizon.trim()
-                      : '…',
-                })}
-              </span>
-            </label>
-          ) : null}
+            )}
+          </div>
         </div>
       </div>
 
@@ -436,7 +480,7 @@ export function PaymentPathsCalculator() {
         {outcome.kind === 'result' ? (
           <PaymentPathsResults outcome={outcome} locale={locale} t={t} />
         ) : outcome.kind === 'invalid' ? null : (
-          <p className={styles.notice} role="status">
+          <p className={styles.notice}>
             {outcome.kind === 'missing' ? t('errors.missing') : t(`errors.${outcome.reason}`)}
           </p>
         )}

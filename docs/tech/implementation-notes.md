@@ -1691,7 +1691,7 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 - **`/tools` has three views as links:** Overview (no value), `?view=calculators`, `?view=resources`. Unknown values show the
   Overview. `?for=business` belongs to the calculators and always wins, because it is linked from outside. All views
   share the canonical address `/tools`; the workbook has its own page and is the one to share.
-- **The workbook is not a calculator:** never a `ToolKey`, never in the "11 calculators" count.
+- **The workbook is not a calculator:** never a `ToolKey`, never in the calculators count (12 since 2026-12-31).
 - **No `Content-Disposition: attachment`:** the link carries `download`; a browser inside another app, which often cannot
   save files, can then still show the PDF.
 - Guards: `WORKBOOK-1`, `WORKBOOK-JOURNEY-1`; the event's consent in `tests/e2e/withdrawal/`.

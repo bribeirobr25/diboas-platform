@@ -40,7 +40,7 @@ test('has no strip on the index, any calculator or any resource page, and nothin
   page,
 }) => {
   expect(RESOURCE_ROUTES.length, 'resource pages found').toBeGreaterThanOrEqual(6);
-  test.setTimeout(150_000); // 36 pages: two languages × the index, 12 calculators and every resource page
+  test.setTimeout(150_000); // 38 pages: two languages × the index, 12 calculators and every resource page
   const routes = ['/tools', ...ORDER.map((k) => `/tools/${k}`), ...RESOURCE_ROUTES];
   for (const locale of ['de', 'pt-BR'] as const)
     for (const route of routes) {

@@ -180,7 +180,7 @@ Full reference: `docs/monitoring/INFRASTRUCTURE_GUIDE.md`.
 | `/learn`                                   | Learn start page: featured stories, one search over talks, stories and tools, three areas                                                                            |
 | `/learn/conversations`, `/learn/stories`   | Everything in one area                                                                                                                                               |
 | `/learn/<talk>`                            | The seven talks and four extra ones (3-beat talks + quiz + tool moment: a calculator in place, a link, or none yet)                                                  |
-| `/tools`                                   | Money tools landing — purpose-grouped calculators (11 tools)                                                                                                         |
+| `/tools`                                   | Money tools landing — purpose-grouped calculators (12 tools)                                                                                                         |
 | `/tools/money-jobs`                        | Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; the suite's entry point)                                                             |
 | `/tools/resources/adelaide-money-workbook` | Free 12-page workbook, to fill in or print, in four languages                                                                                                        |
 | `/tools/compound-interest`                 | Compound interest calculator (tool variant — currency-hedge for non-USD)                                                                                             |
@@ -211,7 +211,7 @@ All pages available in `/en`, `/pt-BR`, `/es`, `/de`.
 - **Distributed rate limiting:** Upstash Redis with in-memory fallback
 - **Email:** up to four tries with one key, so Resend does not send it twice
 - **Database query timeouts:** 8s timeout prevents hung serverless functions
-- **11-calculator tool suite** (money-jobs entry point + 8 forward + asset-history retrospective + tools landing) with split engine (lesson non-hedged vs tools currency-hedged for non-USD locales); canonical effective-rate model `(1 + usdYield)(1 + localDep) − 1`
+- **12-calculator tool suite** (money-jobs entry point + payment-paths (pay now or in installments, on a pure integer engine shared with Practice) + 8 forward + asset-history retrospective + tools landing) with split engine (lesson non-hedged vs tools currency-hedged for non-USD locales); canonical effective-rate model `(1 + usdYield)(1 + localDep) − 1`
 - **Service-agnostic numeric data:** all rates, inflation, depreciation, fees flow through `marketDataService.getSync()` (provider-swap-ready for live API)
 - **"Digital dollar" terminology:** body copy avoids crypto/DeFi jargon; technical terms reserved for regulatory disclosures (MiCA / CVM / FTC / TILA)
 

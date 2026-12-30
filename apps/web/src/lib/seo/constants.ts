@@ -430,9 +430,9 @@ export const PAGE_SEO_CONFIG = {
       'Four small conversations to think about money more calmly, without needing a goal.',
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
   },
-  // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
+  // Calculator 12 (plan L29) — Payment Paths
   'tools/payment-paths': {
-    title: 'Payment Paths Calculator',
+    title: 'Pay Now or in Installments Calculator',
     description:
       'Compare paying now with paying in installments, for a purchase or a debt: costs, starting money left and income used. Free calculator from diBoaS.',
     keywords: [
@@ -441,6 +441,7 @@ export const PAGE_SEO_CONFIG = {
       'debt settlement comparison',
     ],
   },
+  // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
   'tools/money-jobs': {
     title: 'Money Jobs Calculator',
     description:

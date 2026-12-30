@@ -9,6 +9,7 @@ import { inflateSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
 import { settled } from './helpers/settled';
+import { SHIPPED_TOOLS } from '../../apps/web/src/lib/tools/constants';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
 const PAGE = '/tools/resources/adelaide-money-workbook';
@@ -550,13 +551,13 @@ for (const r of RESOURCES)
 for (const locale of LOCALES) {
   const t = read(locale, 'tools-resources');
 
-  test(`should show the workbook and all eleven calculators on Money Tools in ${locale}`, async ({
+  test(`should show the workbook and every calculator on Money Tools in ${locale}`, async ({
     page,
   }) => {
     await open(page, `/${locale}/tools`);
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('main')).toHaveCount(1);
-    await expect(page.locator('[data-section] a')).toHaveCount(11);
+    await expect(page.locator('[data-section] a')).toHaveCount(SHIPPED_TOOLS.length);
     // The featured first card, then the second; one visible label, a name of its own for each link.
     const cards = page.locator('[data-section-id="tool_resources"] > ul > li');
     await expect(cards).toHaveCount(2);
@@ -685,7 +686,9 @@ test('should switch the three views by link, back and forward', async ({ page })
   await expect(current()).toHaveText(t.views.calculators);
   await expect(workbook).toHaveCount(0);
   await expect(calculators).toHaveCount(5);
-  await expect(page.getByText('11 calculators', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(`${SHIPPED_TOOLS.length} calculators`, { exact: true })
+  ).toBeVisible();
   // The reader stays where the views are; the page does not jump back to its top.
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 
@@ -721,7 +724,9 @@ test('should keep the old business link, and treat an unknown view as the overvi
     await expect(page.locator('[data-section]')).toHaveCount(1);
     await expect(page.locator('[data-section="business"]')).toBeVisible();
     await expect(page.getByRole('link', { name: t.workbook.open })).toHaveCount(0);
-    await expect(page.getByText('11 calculators', { exact: true })).toHaveCount(0);
+    await expect(
+      page.getByText(`${SHIPPED_TOOLS.length} calculators`, { exact: true })
+    ).toHaveCount(0);
     const chips = page.getByRole('navigation', { name: filterChip.ariaLabel });
     await expect(chips.locator('[aria-current="page"]')).toHaveText(filterChip.business);
     await expect(chips.getByRole('link', { name: filterChip.business })).toHaveAttribute(

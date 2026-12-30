@@ -1,7 +1,7 @@
 # Tools Suite — Regulatory Disclosure Crosswalk
 
 **Document version:** 1.1 (2026-06-10) — Phase I copy bundle shipped; see §8 changelog
-**Scope:** All 11 calculators at `/tools` (money-jobs = tool #11) × 4 locales × applicable consumer-finance / investment-marketing regulations.
+**Scope:** All 12 calculators at `/tools` (money-jobs = tool #11; payment-paths = calculator 12, §2.3) × 4 locales × applicable consumer-finance / investment-marketing regulations.
 **Audit purpose:** Verify each tool meets the disclosure requirements of the regulator with jurisdiction over the locale, AND that the disclosure copy lives in i18n source where claimed.
 **Pre-launch caveat:** diBoaS is in pre-launch / waitlist phase. The tools are **educational projections**, not investment recommendations, not regulated financial advice, and do NOT execute trades. This affects which regulations apply (consumer-marketing rather than full prospectus).
 
@@ -36,7 +36,7 @@
 
 The "via key" column references the i18n translation key path: `{namespace}.{key}`. All keys verified to exist at audit snapshot.
 
-### 2.1 Universal disclaimer (applies to all 11 tools)
+### 2.1 Universal disclaimer (applies to the first 11 tools; calculator 12 carries its own, §2.3)
 
 Surface: `tools-shared.disclaimer` — rendered on every tool result card via the `<ToolPage>` wrapper.
 
@@ -48,6 +48,17 @@ Surface: `tools-shared.disclaimer` — rendered on every tool result card via th
 | `de`    | 404 chars | (v1.1, BaFin) "Nur als Bildungsprojektion. Keine Anlageberatung. Wertentwicklung der Vergangenheit ist kein verlässlicher Indikator für zukünftige Ergebnisse. Jede Anlage birgt Risiken; Sie können Geld verlieren. …"                                                                                                  |
 
 **Audit verdict:** ✅ The universal disclaimer satisfies the BASE "past performance" obligation across all 4 jurisdictions (TILA Reg DD §1030.8(b) general advertising; FTC §5 substantiation; MiCA Art. 13; CVM 19/2021 "rentabilidade passada não garante"; BaFin WpHG marketing rules). The "Not financial advice" wording explicitly disclaims registered-adviser status under SEC Rule 206(4)-1 and BaFin §32 WpHG.
+
+### 2.3 Calculator 12, Payment Paths (`/tools/payment-paths`, plan L29, added 2026-12-31)
+
+What the page shows, recorded for the auditor; each covenant's legal classification is Legal's (`LC-RR-01`), not this file's.
+
+- **Scope of the tool:** an educational comparison of two payment schedules the reader types (pay now, or in instalments; a purchase or a debt), in the reader's currency, with no conversion. No projection, no return or yield, no rate, APR or CET, no market or catalogue data, no product, no credit, and no money moved.
+- **Disclaimer:** `tools-payment-paths.disclaimer`, in place of `tools-shared.disclaimer` (whose projection, APY and US-dollar wording does not describe this tool). en: "Educational example, not financial advice or a credit offer. No money is moved. Check the actual terms before deciding." The pt-BR, es and de catalogues say the same.
+- **Debt:** on a shortfall in debt mode, the page shows Talk 6's approved sentence on a trusted local debt-advice service. The tool never says diBoaS lends or arranges credit, and never infers interest, discounts or principal.
+- **Frameworks of §1:** the deposit-yield, crypto-asset and investment-marketing rows are not engaged: there is no yield, crypto-asset, investment or performance figure. Credit-advertising rules: no credit is offered or advertised and diBoaS states no credit term; the only figures are the reader's own, or the example's illustrative numbers.
+- **US GENIUS covenant:** no stablecoin wording on the page.
+- **Brazil covenant:** no funding incentive. The page gives no reward, and makes no suggestion to fund diBoaS.
 
 ### 2.2 Tool-by-tool disclosure matrix
 
@@ -241,6 +252,8 @@ The following are intentionally NOT in scope for tools-suite regulatory complian
 - **Cross-border solicitation rules**: tools are accessible globally without geo-blocking; per-jurisdiction solicitation restrictions are a marketing/legal-counsel question, not a calculator-output question.
 
 ## 8. Changelog
+
+- **v1.2 (2026-12-31):** Calculator 12, Payment Paths, added (§2.3), with its own disclaimer instead of the universal one.
 
 - **v1.1 (2026-06-10):** Phase I sub-PR shipped — closes all 5 ⚠️ "partial" gaps. (§5.1) `tools-shared.disclaimer` strengthened across all 4 locales: en adds APY + "All investments involve risk; you may lose money." + "diBoaS is not a registered investment adviser."; pt-BR now CVM 3-warning compliant; es adds CNMV phrasing; de adds BaFin phrasing + explicit risk. (§5.2) `tools-card-fees.disclaimers.euIfrCap` added for es/de (EU IFR 2015/751 caps), rendered via `ToolPage`, registered as a locale-specific key in `validate-translations.js`. (§5.3) en bank-rate now labeled "APY" — Emergency Fund via new `scenarios.bankApyDisplay` template (en-only "APY:" form, non-en keep `(rate%)`), Idle Cash label + note. Verified: `validate:translations` (parity + slot-name), type-check, lint, 994 tests, production build all green. Outstanding: §3.1 item 2 (FDIC source-provenance note) deferred.
 - **v1.1 (2026-07-12):** Money Jobs added as tool #11 (`/tools/money-jobs`). It is an educational budget-split tool (Floor/Cushion/Working; B2B operating-floor/runway) carrying the universal §2.1 disclaimer + the tool-level cost-only framing; it makes no return promise and no per-market fee claim, so it inherits the existing §2.1 universal coverage and the §3 projection-display rules (Conservative-led, hedge-disclosed). Matrix extends to 13 × 11 × 4 = 572 cells; no new ⚠️ partial gaps introduced (CLO-light pass GO, 2026-07-11).

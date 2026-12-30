@@ -67,8 +67,8 @@
 .disclosure:focus-visible,
 .reset:focus-visible,
 .check input:focus-visible {
-  outline: 2px solid var(--text-brand-accessible);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--text-brand-accessible);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .group {
@@ -211,7 +211,7 @@
 
 .table td {
   font-family: var(--font-family-mono);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .groupHeader {

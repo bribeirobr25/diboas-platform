@@ -28,7 +28,9 @@ export default async function PaymentPathsToolPage({ params }: LocalePageProps) 
   const structuredData = buildToolStructuredData({
     toolKey: 'payment-paths',
     locale,
-    name: pageMessages['tools-payment-paths.seo.title'] ?? 'Payment Paths Calculator',
+    name:
+      pageMessages['tools-payment-paths.seo.title'] ??
+      'Pay now or in installments? Free calculator',
     description:
       pageMessages['tools-payment-paths.seo.description'] ??
       'Free payment comparison calculator from diBoaS.',

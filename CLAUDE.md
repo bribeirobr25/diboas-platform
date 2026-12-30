@@ -125,8 +125,8 @@ apps/web/src/app/
       protocols/           # Protocol transparency page
       security/            # Security information
       share/               # Social sharing redirect (OG metadata)
-      tools/               # Money Tools — 11-calculator suite. Entry point: money-jobs
-                           #   (tool #11, "start" section); then compound-interest, retirement,
+      tools/               # Money Tools — 12-calculator suite. Entry point: money-jobs
+                           #   (tool #11, "start" section), then payment-paths (calculator 12); then compound-interest, retirement,
                            #   goal-savings, emergency-fund, time-to-target, asset-history,
                            #   inflation-impact, currency-depreciation, card-fees, idle-cash
         resources/adelaide-money-workbook/  # free workbook, eight PDFs in public/assets/downloads (docs #427)
@@ -484,7 +484,7 @@ R-rows from `docs/tech/robustness-checklist.md` (PASS / N-A per row) in its self
 **Live since 2026-03-11.** Two products, one repository:
 
 - **`apps/web` → `diboas.com`** — pre-launch marketing site: waitlist,
-  the 11-tool Money Tools suite, the Learn program (seven numbered talks and four extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
+  the 12-tool Money Tools suite, the Learn program (seven numbered talks and four extra ones), and `/market` (Adelaide Market, weekly auto-refresh).
 - **`apps/sandbox` → `app.diboas.com`** — the **Practice** app. 🚀 LIVE + PUBLIC since
   2026-08-22, **play money only**, `noindex`, geofence armed. Real Money mode is a parity
   build behind a strict internal flag — **`I-8` / Real is NOT AUTHORIZED**.

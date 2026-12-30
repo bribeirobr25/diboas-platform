@@ -58,7 +58,7 @@ interface ToolsIndexProps {
     /** Filter chip labels (Phase 6E.tools-page-integration). */
     filterChip: { all: string; business: string; ariaLabel: string };
     views: Record<ToolsView, string> & { name: string };
-    /** The real number of calculators, already in words ("11 calculators"). */
+    /** The real number of calculators, already in words ("12 calculators"). */
     totalCount: string;
     resources: ToolsResourcesCopy;
   };

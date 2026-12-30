@@ -4,6 +4,7 @@
  * when gzip-compressed), and the computation event must carry `tool_key` and never the sentinel. Without consent,
  * nothing goes to PostHog at all. PostHog's host is routed here, so nothing leaves the machine.
  */
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Page, type Request } from '@playwright/test';
 
@@ -80,10 +81,35 @@ test('sends nothing to PostHog without consent', async ({ page }) => {
   expect(bodies).toEqual([]);
 });
 
-// Calculator 12 (plan L29 §6, decision C): typed amounts stay on the page. Every request the page makes, its address
-// and body, the page's address, its storage and its cookies are read after sentinel amounts are typed, with consent.
+// Calculator 12 (plan L29 §6, decision C): typed amounts stay on the page. With consent, every request the page makes
+// (address and body, decoded: URL-encoding, gzip, base64), the page's address, its storage and its cookies are read
+// after distinctive amounts are typed in both modes, once the events that follow the typing have gone out. A match
+// allows any separator between the digits, so a leak written as 987612, 987,612, 987.612 or a URL-encoded comma is found.
+const PP = (locale: string) =>
+  JSON.parse(
+    readFileSync(`packages/i18n/translations/${locale}/tools-payment-paths.json`, 'utf8')
+  ) as Record<string, Record<string, string>>;
+const SENTINELS = ['987,612', '876,523', '765,434', '543,219', '943,217', '832,106', '617,293'];
+const pattern = (s: string) => new RegExp(s.replace(/\D/g, '').split('').join('\\D{0,3}'));
+const decoded = (text: string) => {
+  const out = [text];
+  try {
+    out.push(decodeURIComponent(text));
+  } catch {
+    /* not URL-encoded */
+  }
+  for (const m of text.matchAll(/data=([A-Za-z0-9+/=%_-]{16,})/g))
+    try {
+      out.push(Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf8'));
+    } catch {
+      /* not base64 */
+    }
+  return out.join('\n');
+};
+
 test('keeps every typed amount of Payment Paths on the page (plan L29)', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
+  const t = PP('en');
   const posthog = await capture(page);
   const requests: string[] = [];
   page.on('request', (r) => requests.push(`${r.url()}\n${bodyOf(r)}`));
@@ -91,30 +117,43 @@ test('keeps every typed amount of Payment Paths on the page (plan L29)', async (
   const banner = page.getByRole('dialog');
   await banner.waitFor({ state: 'visible', timeout: 15_000 });
   await banner.getByRole('button', { name: 'Accept cookies' }).click();
-  const fields = [
-    ['How much money is available in this example? (optional)', '987,654'],
-    ['Price if paid now', '876,543'],
-    ['Monthly installment amount', '7,654'],
-  ] as const;
-  for (const [name, value] of fields) {
-    const field = page.getByRole('textbox', { name });
-    await field.fill(value);
-    await field.press('Tab');
-  }
-  await expect
-    .poll(() => posthog.some((b) => b.includes('calculator_computation_completed')), {
-      timeout: 45_000,
-    })
-    .toBe(true);
-  const sent = [...requests, ...posthog].join('\n');
+  const computed = () =>
+    posthog.filter((b) => b.includes('calculator_computation_completed')).length;
+  const typeAll = async (fields: ReadonlyArray<readonly [string, string]>) => {
+    const before = computed();
+    for (const [name, value] of fields) {
+      const field = page.getByRole('textbox', { name, exact: true });
+      await field.fill(value);
+      await field.press('Tab');
+    }
+    // An event that follows this typing has gone out, then one more flush window.
+    await expect.poll(computed, { timeout: 45_000 }).toBeGreaterThan(before);
+    await page.waitForTimeout(4_000);
+  };
+  await typeAll([
+    [t.input.A, SENTINELS[0]],
+    [t.input.P, SENTINELS[1]],
+    [t.input.D, SENTINELS[2]],
+    [t.input.p, SENTINELS[3]],
+  ]);
+  await page.getByRole('button', { name: t.mode.debt }).click();
+  // An open end, so the typed balance cannot contradict the example's "settles" (that would show no result).
+  await page.getByRole('radio', { name: t.debt.unknown }).check();
+  await page.getByRole('button', { name: t.details.toggle }).click();
+  await typeAll([
+    [t.input.L, SENTINELS[4]],
+    [t.input.Q, SENTINELS[5]],
+    [t.details.costLater, SENTINELS[6]],
+  ]);
+  const sent = decoded([...requests, ...posthog].join('\n'));
   expect(sent).toContain('"tool_key":"payment-paths"');
   const stored = await page.evaluate(() =>
     JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie, location.href])
   );
   const cookies = JSON.stringify(await page.context().cookies());
-  for (const sentinel of ['987654', '987,654', '876543', '876,543', '7654', '7,654']) {
-    expect(sent, sentinel).not.toContain(sentinel);
-    expect(stored, sentinel).not.toContain(sentinel);
-    expect(cookies, sentinel).not.toContain(sentinel);
+  for (const sentinel of SENTINELS) {
+    expect(sent, sentinel).not.toMatch(pattern(sentinel));
+    expect(decoded(stored), sentinel).not.toMatch(pattern(sentinel));
+    expect(decoded(cookies), sentinel).not.toMatch(pattern(sentinel));
   }
 });

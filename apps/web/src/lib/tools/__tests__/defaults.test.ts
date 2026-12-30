@@ -1,5 +1,5 @@
 /**
- * Phase 7 §7.2 — Defaults pinning tests for all 11 tools.
+ * Phase 7 §7.2 — Defaults pinning tests for the first 11 tools (Payment Paths pins its example in lib/payment-paths/__tests__/form.test.ts).
  *
  * Pre-Phase 7, the audit-bundle vectors (PT1/PT3 product-truth gates) tested
  * the ENGINE with explicit inputs — not the page defaults. If

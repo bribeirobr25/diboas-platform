@@ -112,7 +112,12 @@ test('opens the details from the keyboard and needs a confirmed repeat for an un
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await page.getByRole('checkbox', { name: t.input.partialPeriod }).check();
-  await expect(page.getByText(t.errors.missing)).toBeVisible();
+  // Named at the field the comparison waits for, and in the notice where the results stand.
+  await expect(page.getByText(t.errors.missing)).toHaveCount(2);
+  await expect(page.getByRole('textbox', { name: t.input.H })).toHaveAttribute(
+    'aria-invalid',
+    'true'
+  );
   await page.getByRole('textbox', { name: t.input.H }).fill('6');
   expect((await cellText(page, t.output.full))[1]).toBe(t.output.unknownCell);
   expect((await cellText(page, t.output.costThrough.replace(' {month}', '')))[1]).toBe(

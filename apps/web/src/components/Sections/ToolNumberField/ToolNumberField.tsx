@@ -20,6 +20,8 @@ interface ToolNumberFieldProps {
   describedBy?: string;
   /** Below the help, such as a warning. */
   children?: ReactNode;
+  /** The message when the field cannot be used, if not the shared "enter an amount" one (a count, a missing value). */
+  error?: ReactNode;
   classes: Readonly<Record<string, string>>;
 }
 
@@ -32,6 +34,7 @@ export function ToolNumberField({
   describedBy,
   children,
   classes,
+  error,
 }: ToolNumberFieldProps) {
   const intl = useTranslation();
   const explained = [
@@ -56,7 +59,7 @@ export function ToolNumberField({
       />
       {number.isInvalid ? (
         <span id={`${id}-error`} className={styles.error} role="alert">
-          {intl.formatMessage({ id: 'tools-shared.inputs.amountInvalid' })}
+          {error ?? intl.formatMessage({ id: 'tools-shared.inputs.amountInvalid' })}
         </span>
       ) : null}
       {help ? (

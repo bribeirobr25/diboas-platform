@@ -287,3 +287,79 @@ describe('the catalogue ships only what the page shows (no text before its featu
     expect(asked.filter((key) => !catalogue.includes(key))).toEqual([]);
   });
 });
+
+describe('the audit of B2: each finding, pinned', () => {
+  const debt = exampleForm('debt', 'en');
+
+  it('should refuse a fee on a debt with no interest or fees, never take it off the balance', () => {
+    const noFees = withCounts(
+      withMoney(
+        debt,
+        {
+          available: '5,000',
+          owed: '1,000',
+          settle: '',
+          upfront: '0',
+          payment: '100',
+          extraLater: '50',
+        },
+        {
+          debtEnd: 'principalOnly',
+        }
+      ),
+      { months: '9' }
+    );
+    for (const timing of ['today', 'last', 'unknown'] as const)
+      expect(evaluateForm({ ...noFees, extraLaterTiming: timing }, 'en'), timing).toEqual({
+        kind: 'refused',
+        reason: 'inconsistent',
+      });
+    // Ten payments of 100 repay 1,000 exactly: not an overpayment.
+    const exact = withCounts(withMoney(noFees, { extraLater: '' }), { months: '10' });
+    expect(val(result(evaluateForm(exact, 'en')).result.overTime.debtLeft)).toBe(0);
+  });
+
+  it('should refuse "the schedule settles the debt" when it pays less than what is owed', () => {
+    expect(evaluateForm(withMoney(debt, { payment: '100' }), 'en')).toEqual({
+      kind: 'refused',
+      reason: 'inconsistent',
+    });
+    // A settlement today below the balance is a quote, not a contradiction.
+    expect(evaluateForm(withMoney(debt, { settle: '3,000' }), 'en').kind).toBe('result');
+  });
+
+  it("should leave the pay-now column alone when the instalments' funding is not known", () => {
+    const { result: r } = result(evaluateForm({ ...debt, funding: 'unknown' }, 'en'));
+    expect([val(r.now.leftAtHorizon), val(r.now.debtLeft)]).toEqual([5400, 0]);
+    expect(val(r.overTime.leftAtHorizon)).toBe('unknown');
+  });
+
+  it('should refuse a sum above the ceiling as a typed outcome, never an exception', () => {
+    const en = exampleForm('purchase', 'en');
+    const over = withMoney(en, { price: '100,000,000,000', extraNow: '1' });
+    expect(evaluateForm({ ...over, extraNowTiming: 'today' }, 'en')).toEqual({
+      kind: 'refused',
+      reason: 'invalid',
+    });
+  });
+
+  it('should leave undated a final payment or a final-month cost of an unknown count, and an approximate month not given', () => {
+    const en = exampleForm('purchase', 'en');
+    const unknownCount = withCounts(
+      withMoney(
+        { ...en, monthsUnknown: true, repeatsConfirmed: true },
+        { balloon: '250', extraLater: '100' },
+        {
+          extraLaterTiming: 'last',
+        }
+      ),
+      { horizon: '6' }
+    );
+    const { input } = result(evaluateForm(unknownCount, 'en'));
+    expect(input.overTime.extras?.map((e) => e.timing.kind)).toEqual(['unknown', 'unknown']);
+    const approximate = withMoney({ ...en, extraLaterTiming: 'month' }, { extraLater: '100' });
+    expect(result(evaluateForm(approximate, 'en')).input.overTime.extras?.[0].timing.kind).toBe(
+      'unknown'
+    );
+  });
+});
