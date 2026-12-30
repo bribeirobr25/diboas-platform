@@ -983,9 +983,13 @@ test('audit B L3 · the selected tab keeps an indicator in forced colours', asyn
   const p = await c.newPage();
   await p.goto('/en');
   await p.locator('#nav22-challenges').click();
-  expect(await p.locator('#nav .on').evaluate((e) => getComputedStyle(e).outlineStyle)).toBe(
-    'solid'
-  );
+  // focus moved away first: the indicator must not be the focus ring
+  await p.evaluate(() => (document.activeElement as HTMLElement)?.blur());
+  const o = await p.locator('#nav .on').evaluate((e) => {
+    const c = getComputedStyle(e);
+    return [c.outlineStyle, c.outlineOffset];
+  });
+  expect(o).toEqual(['solid', '-4px']);
   await c.close();
 });
 
