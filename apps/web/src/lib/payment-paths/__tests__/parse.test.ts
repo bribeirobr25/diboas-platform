@@ -87,3 +87,36 @@ describe('formatMoney', () => {
     expect(formatMoney(100_000, 'es', 'CLP')).not.toMatch(/,\d\d/);
   });
 });
+
+describe("Dot's follow-up on #1205: exact formatting, bounded and strict parsing", () => {
+  it('should keep the last cent of the largest safe amount, and the sign of a negative difference', () => {
+    expect(formatMoney(Number.MAX_SAFE_INTEGER, 'en', 'USD')).toContain('90,071,992,547,409.91');
+    expect(formatMoney(Number.MAX_SAFE_INTEGER, 'de', 'EUR')).toContain('90.071.992.547.409,91');
+    const negative = formatMoney(-1234, 'en', 'USD');
+    expect(negative).toContain('12.34');
+    expect(negative).toMatch(/^-|−/);
+    expect(formatMoney(-5, 'pt-BR', 'BRL')).toContain('0,05');
+    expect(() => formatMoney(0.5, 'en', 'USD')).toThrow();
+  });
+
+  it('should refuse an unknown language or currency at runtime instead of guessing a grammar', () => {
+    for (const [l, c] of [
+      ['fr', 'USD'],
+      ['en', 'XXX'],
+      [undefined, 'USD'],
+    ] as const) {
+      expect(() => parseMoney('1', l as never, c as never)).toThrow();
+      expect(() => formatMoney(1, l as never, c as never)).toThrow();
+    }
+  });
+
+  it('should refuse a very long input before any big arithmetic, and an ambiguous leading zero', () => {
+    const t = performance.now();
+    expect(v('9'.repeat(100_000))).toEqual({ ok: false, reason: 'tooLarge' });
+    expect(performance.now() - t).toBeLessThan(500);
+    for (const bad of ['007', '00', '0,001.00', '01.50'])
+      expect(v(bad), bad).toEqual({ ok: false, reason: 'invalid' });
+    expect(v('0')).toEqual({ ok: true, state: 'known', value: 0 });
+    expect(v('0.50')).toEqual({ ok: true, state: 'known', value: 50 });
+  });
+});

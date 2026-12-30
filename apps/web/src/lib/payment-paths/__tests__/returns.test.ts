@@ -4,7 +4,7 @@
  * engine's Newton) over seeded cases.
  */
 import { describe, expect, it } from 'vitest';
-import { holdOnly, monthlyFactor, PaymentPathsError, simulateKept } from '..';
+import { holdOnly, MAX_AMOUNT, monthlyFactor, PaymentPathsError, simulateKept } from '..';
 
 const $ = (major: number) => Math.round(major * 100);
 
@@ -271,5 +271,51 @@ describe("Dot's review of #1205 (B1b): exact ties, validated entry points", () =
     expect(bad(() => simulateKept({ ...ok, draws: [-1] } as never))).toBe('invalidAmount');
     expect(bad(() => simulateKept({ ...ok, currency: 'XXX' } as never))).toBe('invalidInput');
     expect(bad(() => simulateKept(ok as never))).toBe('accepted');
+  });
+});
+
+describe("Dot's follow-up on #1205: bounded rounding at the extremes", () => {
+  const timed = (fn: () => unknown) => {
+    const t = performance.now();
+    let out: unknown;
+    try {
+      out = fn();
+    } catch (e) {
+      out = (e as PaymentPathsError).code;
+    }
+    return { out, ms: performance.now() - t };
+  };
+
+  it('should refuse at once a valid input whose result leaves the safe range (a monthly 0.9 over 600 months)', () => {
+    const r = timed(() => holdOnly(1, { basis: 'monthly', rate: 0.9 }, 600, 'USD'));
+    expect(r.out).toBe('outOfRange');
+    expect(r.ms).toBeLessThan(2000);
+  });
+
+  it('should finish fast at the ceiling and at the floor, in both bases, CLP included', () => {
+    for (const [K, rate, currency, want] of [
+      [MAX_AMOUNT, { basis: 'annual', rate: 1 }, 'USD', 'outOfRange'],
+      [MAX_AMOUNT, { basis: 'monthly', rate: 1 }, 'CLP', 'outOfRange'],
+      [1, { basis: 'annual', rate: 1 }, 'USD', 2 ** 50], // 2^(600/12) exactly
+      [MAX_AMOUNT, { basis: 'monthly', rate: -0.999999999 }, 'USD', 0],
+      [MAX_AMOUNT, { basis: 'annual', rate: -0.999999999 }, 'CLP', 0],
+    ] as const) {
+      const r = timed(() => holdOnly(K, rate as never, 600, currency));
+      expect(r.out, JSON.stringify([K, rate, currency])).toBe(want);
+      expect(r.ms, JSON.stringify([K, rate, currency])).toBeLessThan(2000);
+    }
+    // A liquid run at a high rate stops with outOfRange, never loops.
+    const liquid = timed(() =>
+      simulateKept({
+        kept: MAX_AMOUNT,
+        buffer: 0,
+        draws: Array(600).fill(0),
+        rate: { basis: 'monthly', rate: 1 },
+        liquid: true,
+        currency: 'USD',
+      })
+    );
+    expect(liquid.out).toBe('outOfRange');
+    expect(liquid.ms).toBeLessThan(5000);
   });
 });

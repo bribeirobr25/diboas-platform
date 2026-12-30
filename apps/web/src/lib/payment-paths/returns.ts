@@ -72,16 +72,6 @@ export function monthlyFactor(r: ReturnRate): bigint {
   return q === 1 ? base : nthRoot(base * SCALE ** 11n, 12);
 }
 
-function powFixed(f: bigint, n: number): bigint {
-  let result = SCALE;
-  let b = f;
-  for (let e = n; e > 0; e >>= 1) {
-    if (e & 1) result = (result * b) / SCALE;
-    b = (b * b) / SCALE;
-  }
-  return result;
-}
-
 /**
  * K x (n/d)^(p/q), rounded half away from zero to the step (1 hundredth, or 100 for CLP), decided EXACTLY: the true
  * value v reaches the boundary s(2u+1)/2 if and only if (2K)^q n^p >= (s(2u+1))^q d^p, all in BigInt. A tie is
@@ -95,17 +85,24 @@ function roundGrowth(
   currency: CurrencyCode
 ): number {
   const s = currency === 'CLP' ? 100n : 1n;
-  const k = BigInt(K);
-  const lhs = (2n * k) ** BigInt(g.q) * g.n ** BigInt(p);
-  const reaches = (u: bigint) => lhs >= (s * (2n * u + 1n)) ** BigInt(g.q) * g.d ** BigInt(p);
-  const f = g.q === 1 ? (g.n * SCALE) / g.d : nthRoot(((g.n * SCALE) / g.d) * SCALE ** 11n, 12);
-  let u = (k * powFixed(f, p)) / SCALE / s; // the first guess, from the monthly factor
-  while (reaches(u)) u += 1n; // v >= u + 1/2 (in steps): round up
-  while (u > 0n && !reaches(u - 1n)) u -= 1n; // v < u − 1/2: round down
-  const value = Number(u * s);
-  if (!Number.isSafeInteger(value))
-    throw new PaymentPathsError('outOfRange', 'a result left the safe range');
-  return value;
+  const q = BigInt(g.q);
+  const lhs = (2n * BigInt(K)) ** q * g.n ** BigInt(p);
+  const dp = g.d ** BigInt(p);
+  /** v >= s(u + 1/2), exactly. */
+  const reaches = (u: bigint) => lhs >= (s * (2n * u + 1n)) ** q * dp;
+  // First, exactly: a result beyond the safe range is refused at once (Dot's review of #1205: a monthly 0.9 over
+  // 600 months must not loop on an underestimate 115 digits short; the check comes before any search).
+  const top = BigInt(Number.MAX_SAFE_INTEGER) / s;
+  if (reaches(top)) throw new PaymentPathsError('outOfRange', 'a result left the safe range');
+  // Then a bounded binary search with the exact predicate: the result is the smallest u with v < s(u + 1/2).
+  let lo = 0n;
+  let hi = top;
+  while (lo < hi) {
+    const mid = (lo + hi) / 2n;
+    if (reaches(mid)) lo = mid + 1n;
+    else hi = mid;
+  }
+  return Number(lo * s);
 }
 
 /** What K becomes after `months` untouched at the rate: the closed form, rounded once, exactly. */
