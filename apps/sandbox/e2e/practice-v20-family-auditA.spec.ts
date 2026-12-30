@@ -311,12 +311,20 @@ test('audit A · P21 · the goal block comes first, and Review my plan is refuse
   await p.evaluate(() => render());
   await expect(p.locator('#app .primary')).toHaveText(['View goal']);
   await expect(p.locator('#app')).not.toContainText('Review my plan');
+  // the goal's own note decides first (plan §20 BL2), not the generic block line
+  await expect(p.locator('#app')).toContainText(
+    "This goal's date has passed. To keep practising here, extend the goal's date first."
+  );
   const r = await runOf(p, 'ch03');
+  // refused for the goal itself: a later end, so no date rule can be what refuses it
   const res = await p.evaluate(
-    ([rid, rev]) => save5(review6(rid, rev, { R2: 27500, end: '2027-03-31', r: 'm', same: false })),
+    async ([rid, rev]) => [
+      await save5(review6(rid, rev, { R2: 27500, end: '2027-06-30', r: 'm', same: false })),
+      why5,
+    ],
     [r.id, r.rev] as const
   );
-  expect(res).toBe('already');
+  expect(res).toEqual(['already', 'goal']);
   expect((await runOf(p, 'ch03')).plans).toHaveLength(1);
 });
 
@@ -407,4 +415,5 @@ declare const $: any,
   runs5: any,
   save5: any,
   submitGoal: any,
-  view5n: any;
+  view5n: any,
+  why5: any;
