@@ -1,10 +1,13 @@
 import { CalculatorDefault } from './variants/CalculatorDefault';
 import type { CalculatorInput } from '@/lib/compound-interest';
+import type { ToolKey } from '@/lib/tools';
 
 export type CalculatorVariant = 'default';
 
 interface CompoundInterestCalculatorProps {
   variant?: CalculatorVariant;
+  /** The tool page this calculator stands on; sent as `tool_key` with its analytics (L33 A2). */
+  toolKey?: ToolKey;
   initialInput?: CalculatorInput;
   enableAnalytics?: boolean;
   className?: string;

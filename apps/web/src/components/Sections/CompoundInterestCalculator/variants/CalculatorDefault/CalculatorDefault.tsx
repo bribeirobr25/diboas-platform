@@ -22,9 +22,12 @@ import { LOCALE_CURRENCY } from '@/lib/market-data/constants';
 import { isHedgedCurrency, isHedgedDepreciation } from '@/lib/market-data/formulas/hedgePredicate';
 import { CalculatorInputs } from './CalculatorInputs';
 import { CalculatorOutputs } from './CalculatorOutputs';
+import type { ToolKey } from '@/lib/tools';
 import styles from './CalculatorDefault.module.css';
 
 interface CalculatorDefaultProps {
+  /** The tool page this calculator stands on; sent as `tool_key` with its analytics (L33 A2). */
+  toolKey?: ToolKey;
   /** Optional override for the initial state — useful for Storybook. */
   initialInput?: CalculatorInput;
   enableAnalytics?: boolean;
@@ -56,6 +59,7 @@ interface CalculatorDefaultProps {
 }
 
 export function CalculatorDefault({
+  toolKey,
   initialInput,
   enableAnalytics = true,
   className,
@@ -129,22 +133,17 @@ export function CalculatorDefault({
       const fingerprint = `${input.amount}:${input.cadence}:${input.years}:${input.locale}`;
       if (fingerprint === lastReportedRef.current) return;
       lastReportedRef.current = fingerprint;
+      // Only which tool, the language and when: never what the person typed (L33 A2, docs #560 and #568).
+      // The fingerprint above stays local; it only stops an unchanged result from being sent twice.
       analyticsService.track({
         name: CALCULATOR_EVENTS.COMPUTATION_COMPLETED,
-        parameters: {
-          locale: input.locale,
-          amount: input.amount,
-          cadence: input.cadence,
-          years: input.years,
-          highlightedScenario: liveOutput.highlightedScenario,
-          timestamp: Date.now(),
-        },
+        parameters: calculatorEventParameters(toolKey, input.locale),
       });
     }, DEBOUNCE_MS.analytics);
     return () => {
       if (analyticsTimer.current) clearTimeout(analyticsTimer.current);
     };
-  }, [enableAnalytics, input, liveOutput.highlightedScenario]);
+  }, [enableAnalytics, input, toolKey]);
 
   // Fire OPENED once on mount
   const openedFiredRef = useRef(false);
@@ -153,9 +152,9 @@ export function CalculatorDefault({
     openedFiredRef.current = true;
     analyticsService.track({
       name: CALCULATOR_EVENTS.OPENED,
-      parameters: { locale: input.locale, timestamp: Date.now() },
+      parameters: calculatorEventParameters(toolKey, input.locale),
     });
-  }, [enableAnalytics, input.locale]);
+  }, [enableAnalytics, input.locale, toolKey]);
 
   const amount = useControlledAmount({
     value: input.amount,
@@ -301,4 +300,9 @@ export function CalculatorDefault({
       </p>
     </div>
   );
+}
+
+/** The parameters of this calculator's analytics events: the tool (on a tool page), the language and the time. */
+export function calculatorEventParameters(toolKey: ToolKey | undefined, locale: string) {
+  return { ...(toolKey ? { tool_key: toolKey } : {}), locale, timestamp: Date.now() };
 }
