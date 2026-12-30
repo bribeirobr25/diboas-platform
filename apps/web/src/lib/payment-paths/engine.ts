@@ -50,8 +50,17 @@ function validate(path: PathInput, currency: CurrencyCode, name: string) {
     const m = monthOf(e);
     if (m !== null) checkMonths(m, `${name}.extras[${i}].month`);
   }
-  if (path.debtEnd?.kind === 'principalOnly' && isKnown(path.debtEnd.balance))
-    checkAmount(path.debtEnd.balance.value, currency, `${name}.debtEnd.balance`);
+  if (path.debtEnd?.kind === 'principalOnly') {
+    if (isKnown(path.debtEnd.balance))
+      checkAmount(path.debtEnd.balance.value, currency, `${name}.debtEnd.balance`);
+    // No interest and no fees means no extra costs: an extra on this path is refused, never silently left out of the
+    // debt left (Dot's review of #1205).
+    if ((path.extras ?? []).some((e) => e.amount.state !== 'excluded'))
+      throw new PaymentPathsError(
+        'contradiction',
+        `${name}: a principal-only debt has no extra costs`
+      );
+  }
 }
 
 function runPath(

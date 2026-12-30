@@ -6,7 +6,13 @@
  * rounding: hold-only once at the end, liquid at each month end (half away from zero, never a negative zero). CLP
  * results round to whole pesos (multiples of 100 hundredths).
  */
-import { checkAmount, checkMonths, PaymentPathsError, type CurrencyCode } from './money';
+import {
+  checkAmount,
+  checkMonths,
+  CURRENCIES,
+  PaymentPathsError,
+  type CurrencyCode,
+} from './money';
 
 /** An effective annual rate, or a monthly one, never both; a decimal fraction (0.05), strictly above −1 and at most 1. */
 export type ReturnRate = { readonly basis: 'annual' | 'monthly'; readonly rate: number };
@@ -15,17 +21,39 @@ const SCALE = 10n ** 36n;
 const RATE_DECIMALS = 9;
 const RATE_UNIT = 10n ** BigInt(RATE_DECIMALS);
 
-/** The rate as an exact rational over 10^9; more than nine decimals, or out of bounds, is an error. */
-function rateParts(r: ReturnRate): bigint {
-  if (!Number.isFinite(r.rate) || r.rate <= -1 || r.rate > 1)
-    throw new PaymentPathsError('outOfRange', 'a rate must be above −1 and at most 1');
-  const scaled = Math.round(r.rate * 10 ** RATE_DECIMALS);
-  if (Math.abs(scaled / 10 ** RATE_DECIMALS - r.rate) > 1e-15)
+const invalid = (what: string): never => {
+  throw new PaymentPathsError('invalidInput', what);
+};
+
+/**
+ * The growth as an exact rational n/d (d = 10^9) and the root q of its exponent: 12 for an annual rate (applied per
+ * month as (n/d)^(1/12)), 1 for a monthly one. Validated before any arithmetic (Dot's review of #1205): a basis other
+ * than annual or monthly, a non-number, more than nine decimals, or a value that is −1 or below once read (so
+ * −0.9999999999999999, which reads as −1) is refused.
+ */
+function growth(r: unknown): { n: bigint; d: bigint; q: 1 | 12 } {
+  if (typeof r !== 'object' || r === null) return invalid('a rate must be an object');
+  const { basis, rate } = r as { basis?: unknown; rate?: unknown };
+  if (basis !== 'annual' && basis !== 'monthly')
+    return invalid('a rate basis must be annual or monthly');
+  if (typeof rate !== 'number' || !Number.isFinite(rate))
+    return invalid('a rate must be a finite number');
+  const scaled = Math.round(rate * 10 ** RATE_DECIMALS);
+  if (Math.abs(scaled / 10 ** RATE_DECIMALS - rate) > 1e-15)
     throw new PaymentPathsError('outOfRange', 'a rate takes at most nine decimals');
-  return BigInt(scaled);
+  const r9 = BigInt(scaled);
+  if (r9 <= -RATE_UNIT || r9 > RATE_UNIT)
+    throw new PaymentPathsError('outOfRange', 'a rate must be above −1 and at most 1');
+  return { n: RATE_UNIT + r9, d: RATE_UNIT, q: basis === 'annual' ? 12 : 1 };
 }
 
-/** The integer n-th root of a (floor), by Newton's method. */
+const isCurrency = (c: unknown): c is CurrencyCode =>
+  typeof c === 'string' && (CURRENCIES as readonly string[]).includes(c);
+function checkCurrency(c: unknown): CurrencyCode {
+  return isCurrency(c) ? c : invalid('an unknown currency');
+}
+
+/** The integer n-th root of a (floor), by Newton's method: only a starting estimate, never the decision. */
 function nthRoot(a: bigint, n: number): bigint {
   if (a === 0n) return 0n;
   const N = BigInt(n);
@@ -37,11 +65,11 @@ function nthRoot(a: bigint, n: number): bigint {
   }
 }
 
-/** The monthly growth factor in fixed point (SCALE = 1). */
+/** The monthly growth factor in fixed point (SCALE = 1), an estimate to within 10^-36. */
 export function monthlyFactor(r: ReturnRate): bigint {
-  const base = ((RATE_UNIT + rateParts(r)) * SCALE) / RATE_UNIT; // 1 + r, fixed point
-  if (r.basis === 'monthly') return base;
-  return nthRoot(base * SCALE ** 11n, 12); // (1 + r)^(1/12)
+  const { n, d, q } = growth(r);
+  const base = (n * SCALE) / d;
+  return q === 1 ? base : nthRoot(base * SCALE ** 11n, 12);
 }
 
 function powFixed(f: bigint, n: number): bigint {
@@ -54,28 +82,44 @@ function powFixed(f: bigint, n: number): bigint {
   return result;
 }
 
-/** Rounds a fixed-point amount of hundredths half away from zero, to the hundredth or (CLP) to whole pesos. */
-function roundTo(amountFixed: bigint, currency: CurrencyCode): number {
-  const step = currency === 'CLP' ? 100n * SCALE : SCALE;
-  const neg = amountFixed < 0n;
-  const abs = neg ? -amountFixed : amountFixed;
-  const units = (abs + step / 2n) / step;
-  const value = Number(units * (step / SCALE));
+/**
+ * K x (n/d)^(p/q), rounded half away from zero to the step (1 hundredth, or 100 for CLP), decided EXACTLY: the true
+ * value v reaches the boundary s(2u+1)/2 if and only if (2K)^q n^p >= (s(2u+1))^q d^p, all in BigInt. A tie is
+ * therefore never lost to a factor that is a hair below its exact value (Dot's counterexample: 10 cents at an annual
+ * 0.05 for 12 months is exactly 10.5, so 11). The fixed-point value only gives the first guess.
+ */
+function roundGrowth(
+  K: number,
+  g: { n: bigint; d: bigint; q: 1 | 12 },
+  p: number,
+  currency: CurrencyCode
+): number {
+  const s = currency === 'CLP' ? 100n : 1n;
+  const k = BigInt(K);
+  const lhs = (2n * k) ** BigInt(g.q) * g.n ** BigInt(p);
+  const reaches = (u: bigint) => lhs >= (s * (2n * u + 1n)) ** BigInt(g.q) * g.d ** BigInt(p);
+  const f = g.q === 1 ? (g.n * SCALE) / g.d : nthRoot(((g.n * SCALE) / g.d) * SCALE ** 11n, 12);
+  let u = (k * powFixed(f, p)) / SCALE / s; // the first guess, from the monthly factor
+  while (reaches(u)) u += 1n; // v >= u + 1/2 (in steps): round up
+  while (u > 0n && !reaches(u - 1n)) u -= 1n; // v < u − 1/2: round down
+  const value = Number(u * s);
   if (!Number.isSafeInteger(value))
     throw new PaymentPathsError('outOfRange', 'a result left the safe range');
-  return neg && value !== 0 ? -value : value; // never a negative zero
+  return value;
 }
 
-/** What K becomes after `months` untouched at the rate: the closed form, rounded once. */
+/** What K becomes after `months` untouched at the rate: the closed form, rounded once, exactly. */
 export function holdOnly(
   K: number,
   rate: ReturnRate,
   months: number,
   currency: CurrencyCode
 ): number {
-  checkAmount(K, currency, 'kept amount');
+  const g = growth(rate);
+  const c = checkCurrency(currency);
+  checkAmount(K, c, 'kept amount');
   checkMonths(months, 'months', true);
-  return roundTo(BigInt(K) * powFixed(monthlyFactor(rate), months), currency);
+  return roundGrowth(K, g, months, c);
 }
 
 export interface ReturnMonth {
@@ -87,8 +131,8 @@ export interface ReturnMonth {
 
 /**
  * Starting money split into a kept amount K and a buffer B, drawn on month by month. Liquid: the month's return on K
- * first, then the draw from B, then from K. Locked: K cannot be drawn (paper value only), so the draw comes from B.
- * The simulation stops at the first shortfall; a negative K never compounds.
+ * first (rounded exactly, as above), then the draw from B, then from K. Locked: K cannot be drawn (paper value only),
+ * so the draw comes from B. The simulation stops at the first shortfall; a negative K never compounds.
  */
 export function simulateKept(args: {
   readonly kept: number;
@@ -101,22 +145,25 @@ export function simulateKept(args: {
   readonly months: readonly ReturnMonth[];
   readonly shortfall: { month: number; gap: number } | null;
 } {
-  const { draws, rate, liquid, currency } = args;
+  if (typeof args !== 'object' || args === null) return invalid('the arguments must be an object');
+  const g = growth(args.rate);
+  const currency = checkCurrency(args.currency);
+  if (typeof args.liquid !== 'boolean') return invalid('liquid must be true or false');
+  if (!Array.isArray(args.draws)) return invalid('draws must be a list');
   checkAmount(args.kept, currency, 'kept amount');
   checkAmount(args.buffer, currency, 'buffer');
-  checkMonths(draws.length, 'months', true);
-  const f = monthlyFactor(rate);
+  checkMonths(args.draws.length, 'months', true);
+  const draws = args.draws.map((d, i) => checkAmount(d, currency, `draw ${i + 1}`));
   let K = args.kept;
   let B = args.buffer;
   const months: ReturnMonth[] = [];
-  for (const [i, raw] of draws.entries()) {
-    const draw = checkAmount(raw, currency, `draw ${i + 1}`);
-    K = roundTo(BigInt(K) * f, currency);
+  for (const [i, draw] of draws.entries()) {
+    K = roundGrowth(K, g, 1, currency);
     const fromBuffer = Math.min(B, draw);
     B -= fromBuffer;
     let rest = draw - fromBuffer;
     let withdrawnFromKept = 0;
-    if (rest > 0 && liquid) {
+    if (rest > 0 && args.liquid) {
       withdrawnFromKept = Math.min(K, rest);
       K -= withdrawnFromKept;
       rest -= withdrawnFromKept;

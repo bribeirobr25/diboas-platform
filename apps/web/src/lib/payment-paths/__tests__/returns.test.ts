@@ -158,3 +158,118 @@ describe('an independent oracle', () => {
     }
   });
 });
+
+describe("Dot's review of #1205 (B1b): exact ties, validated entry points", () => {
+  /** An exact oracle for a rational growth: K x (n/d)^e, rounded half away from zero to the step, in BigInt. */
+  function exactRational(K: number, n: bigint, d: bigint, e: number, step = 1n) {
+    const num = BigInt(K) * n ** BigInt(e);
+    const den = d ** BigInt(e) * step;
+    return Number(((2n * num + den) / (2n * den)) * step);
+  }
+  const N9 = (rate: number) => 10n ** 9n + BigInt(Math.round(rate * 1e9));
+
+  it('should round a true tie away from zero: 10 cents at an annual 0.05 for 12 months is 10.5, so 11', () => {
+    expect(holdOnly(10, { basis: 'annual', rate: 0.05 }, 12, 'USD')).toBe(11);
+    expect(holdOnly(1000, { basis: 'annual', rate: 0.05 }, 12, 'CLP')).toBe(1100); // 10 pesos → 10.5 → 11
+    // A tie in a fraction of a year: 1.21^(6/12) is exactly 1.1, so 5 cents → 5.5 → 6.
+    expect(holdOnly(5, { basis: 'annual', rate: 0.21 }, 6, 'USD')).toBe(6);
+    // The neighbours just below and above a tie.
+    expect(holdOnly(10, { basis: 'annual', rate: 0.049999999 }, 12, 'USD')).toBe(10);
+    expect(holdOnly(10, { basis: 'annual', rate: 0.050000001 }, 12, 'USD')).toBe(11);
+    expect(holdOnly(9, { basis: 'annual', rate: 0.05 }, 12, 'USD')).toBe(9); // 9.45
+    expect(holdOnly(11, { basis: 'annual', rate: 0.05 }, 12, 'USD')).toBe(12); // 11.55
+  });
+
+  it('should round a liquid month exactly too: 10 cents at a monthly 0.05 becomes 11 (10.5)', () => {
+    const r = simulateKept({
+      kept: 10,
+      buffer: 0,
+      draws: [0],
+      rate: { basis: 'monthly', rate: 0.05 },
+      liquid: true,
+      currency: 'USD',
+    });
+    expect(r.months[0].kept).toBe(11);
+  });
+
+  it('should equal an exact rational oracle for whole years and for monthly rates, ties included', () => {
+    let seed = 777;
+    const rand = (n: number) => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) % n;
+    };
+    let ties = 0;
+    for (let i = 0; i < 600; i++) {
+      // Rates in thousandths make ties common at small amounts.
+      const rate = (rand(400) - 200) / 1000;
+      const K = rand(4) === 0 ? rand(40) : rand(10_000_000);
+      const years = rand(6);
+      const want = exactRational(K, N9(rate), 10n ** 9n, years);
+      if (
+        (BigInt(K) * N9(rate) ** BigInt(years) * 2n) % 10n ** BigInt(9 * years) === 0n &&
+        years > 0
+      )
+        ties++;
+      expect(holdOnly(K, { basis: 'annual', rate }, years * 12, 'USD'), `annual case ${i}`).toBe(
+        want
+      );
+      const months = rand(25);
+      expect(holdOnly(K, { basis: 'monthly', rate }, months, 'USD'), `monthly case ${i}`).toBe(
+        exactRational(K, N9(rate), 10n ** 9n, months)
+      );
+      expect(holdOnly(K * 100, { basis: 'annual', rate }, years * 12, 'CLP'), `CLP case ${i}`).toBe(
+        exactRational(K * 100, N9(rate), 10n ** 9n, years, 100n)
+      );
+    }
+    expect(ties).toBeGreaterThanOrEqual(3); // random cases met exact boundaries too
+    // And 50 constructed ties: K = 500j (j odd) at an annual x/1000 (x odd) for one year is exactly j(1000 + x)/2,
+    // a half-cent: each must round up, as the oracle does.
+    for (let i = 0; i < 50; i++) {
+      const j = 2 * rand(1000) + 1;
+      const x = 2 * rand(200) - 199;
+      const K = 500 * j;
+      const exact = (j * (1000 + x)) / 2;
+      expect(exact % 1, `tie ${i}`).toBe(0.5);
+      expect(holdOnly(K, { basis: 'annual', rate: x / 1000 }, 12, 'USD'), `tie ${i}`).toBe(
+        Math.ceil(exact)
+      );
+      expect(exactRational(K, N9(x / 1000), 10n ** 9n, 1)).toBe(Math.ceil(exact));
+    }
+  });
+
+  it('should refuse every malformed call before any arithmetic', () => {
+    const bad = (fn: () => unknown) => {
+      try {
+        fn();
+      } catch (e) {
+        return (e as PaymentPathsError).code;
+      }
+      return 'accepted';
+    };
+    const ok = {
+      kept: 100,
+      buffer: 100,
+      draws: [10],
+      rate: { basis: 'annual', rate: 0.05 },
+      liquid: true,
+      currency: 'USD',
+    };
+    expect(bad(() => monthlyFactor({ basis: 'garbage', rate: 0.05 } as never))).toBe(
+      'invalidInput'
+    );
+    expect(bad(() => holdOnly(100, { basis: 'annual', rate: 0.05 }, 12, 'XXX' as never))).toBe(
+      'invalidInput'
+    );
+    expect(
+      bad(() => holdOnly(100, { basis: 'annual', rate: -0.9999999999999999 }, 12, 'USD'))
+    ).toBe('outOfRange');
+    expect(bad(() => holdOnly(100, null as never, 12, 'USD'))).toBe('invalidInput');
+    expect(bad(() => simulateKept({ ...ok, liquid: 'yes' } as never))).toBe('invalidInput');
+    expect(bad(() => simulateKept({ ...ok, draws: 'ten' } as never))).toBe('invalidInput');
+    expect(bad(() => simulateKept({ ...ok, draws: [-1] } as never))).toBe('invalidAmount');
+    expect(bad(() => simulateKept({ ...ok, currency: 'XXX' } as never))).toBe('invalidInput');
+    expect(bad(() => simulateKept(ok as never))).toBe('accepted');
+  });
+});

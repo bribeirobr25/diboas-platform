@@ -644,3 +644,30 @@ describe("Dot's review of #1205 (B1a)", () => {
     expect(r.difference).toEqual({ basis: 'fullTerms', value: 16_666_666_666 * 600 - big * 100 });
   });
 });
+
+describe("Dot's review of #1205 (B1b): principal-only debt", () => {
+  it('should refuse extra costs on a principal-only path instead of leaving them out of the debt left', () => {
+    let code = '';
+    try {
+      comparePaths(
+        input({
+          mode: 'debt',
+          available: k(5000),
+          horizon: 6,
+          now: payNow(0),
+          overTime: {
+            upfront: k(0),
+            payment: k(100),
+            months: 10,
+            funding: { kind: 'income' },
+            extras: [{ amount: k(50), timing: { kind: 'month', month: 2 } }],
+            debtEnd: { kind: 'principalOnly', balance: k(1000) },
+          },
+        })
+      );
+    } catch (e) {
+      code = (e as PaymentPathsError).code;
+    }
+    expect(code).toBe('contradiction');
+  });
+});
