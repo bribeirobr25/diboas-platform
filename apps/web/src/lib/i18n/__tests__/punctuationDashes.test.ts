@@ -58,7 +58,7 @@ const EXACT: Record<string, { why: string; texts: Record<string, string> }> = {
     },
   },
   'learn-received-money:beat3.afterTool': {
-    why: "the approved question of talk C, word for word from docs #482 rev. 2 (plan L30 v3, BAR's approval 8224555977); for the native pass",
+    why: "the approved question of talk C, word for word from docs #482 rev. 2 (plan L30 v3, BAR's approval 8224555977), kept by BAR's native read on 2026-12-30",
     texts: {
       en: 'e2502bc582bc7967',
       'pt-BR': 'e60cc4ac12e73b29',

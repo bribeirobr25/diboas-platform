@@ -75,8 +75,9 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     'f8751b47decf0f19',
     'd938ff85e92d2a7b',
     '48c38af7cbfb1a28',
-  ], // C and D (docs #482): L30 v3, approved by BAR (8224555977); the human native review is still pending, and its
-  // changes, if any, come back here on purpose.
+  ],
+  // C and D (docs #482): L30 v3, approved by BAR (package 8224555977); BAR's native read and Legal/Brand approval on
+  // 2026-12-30 (decision record DR-2026-12-30-learn-owner-decisions-a-b-d).
   'received-money': [
     '50963008ae42f501',
     '012c3c4b8e4e2e1e',
