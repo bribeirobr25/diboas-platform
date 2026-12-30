@@ -2183,6 +2183,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     expect(api.vary6(50000, 10000001).err).toBe('max'); // above the 100,000-credit cap
     expect(api.vary6(2500, 3000, null, false).grid).toEqual([2500]); // replan: one square
     expect(api.vary6(50000, 3000, 24).grid).toHaveLength(24);
+    // the bound is checked on the largest level actually used (3 steps use levels 2/6..4/6 of b): five levels, not the ramp
+    expect(api.vary6(100000, 50000, 3).grid).toEqual([20000, 35000, 45000]);
     const ok = (g: number[], T: number, M: number, n: number | null, initial: boolean) =>
       Array.isArray(g) &&
       g.reduce((a, x) => a + x, 0) === T &&
@@ -2449,6 +2451,33 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     ).toBe(null);
     expect(api.why()).toBe('goal'); // taken by the CH-02 link, across types
     expect(api.elig5(g, d1)).toBe('taken');
+    // a linked CH-03 ends no later than the goal's last month, and never today
+    const dated = goal({ id: 'g2', n: 3 });
+    expect(
+      api.start5({
+        id: 'd',
+        t: 'ch03',
+        mode: 'l',
+        goal: 'g2',
+        target: 500,
+        end: '2027-04-30',
+        r: 'm',
+        same: false,
+      })([dated], { ch1: [] })
+    ).toBe(null);
+    expect(api.why()).toBe('date');
+    expect(
+      api.start5({
+        id: 'd',
+        t: 'ch03',
+        mode: 'l',
+        goal: 'g2',
+        target: 500,
+        end: '2027-03-31',
+        r: 'm',
+        same: false,
+      })([dated], { ch1: [] })
+    ).toBeTruthy();
     // a rolled-back V20.8 added a CH-01 link on the same goal, later: only the later run is blocked
     const later = {
       id: 'z',
@@ -2484,7 +2513,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
   });
 
   it('should pay a CH-03 amount once: one pay event with x, one receipt, one entry, the commit day (§7; §20 I7 b, c)', () => {
-    const api = core({ now: new Date(2027, 0, 31, 23, 59, 59, 999).getTime() });
+    // the builder's one read lands on 23:59:59.999 (view5 reads once before it); a second read would fall on 1 February
+    const api = core({ now: new Date(2027, 0, 31, 23, 59, 59, 998).getTime() });
     const g = goal({ rev: 3 });
     const run = ch3({
       mode: 'l',
@@ -2505,7 +2535,8 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       a: 2000,
       gen: 'first',
     };
-    const out = api.pay6b(at)([g], { ch1: d, rc1: [] });
+    const fresh = () => [JSON.parse(JSON.stringify(g))];
+    const out = api.pay6b(at)(fresh(), { ch1: d, rc1: [] });
     const goals = JSON.parse(out.raw);
     expect(goals[0].events.filter((e: any) => e.x)).toEqual([
       expect.objectContaining({ op: 'pay', value: 2000, x: 'x1' }),
@@ -2516,12 +2547,16 @@ describe('P39 challenge family (step 16, V20.9)', () => {
     const entry = out.changes.ch1[1].got[0];
     expect(entry).toMatchObject({ e: 'e1', a: 2000, x: 'x1' });
     // one clock read: the entry's day and the monthly accounting are the same moment
-    // (the test clock ticks on every read, so the builder's one read already falls on 1 February)
-    const [y, m] = entry.day.split('-').map(Number);
-    expect(entry.day).toBe('2027-02-01');
-    expect(goals[0].paid).toBe(y * 12 + m - 1);
+    expect(entry.day).toBe('2027-01-31');
+    expect(goals[0].paid).toBe(2027 * 12 + 0);
     // more than what is left, the room or the free credits: refused
-    expect(api.pay6b({ ...at, x: 'x2', e: 'e2', a: 50001 })([g], { ch1: d, rc1: [] })).toBe(null);
+    expect(api.pay6b({ ...at, x: 'x2', e: 'e2', a: 50001 })(fresh(), { ch1: d, rc1: [] })).toBe(
+      null
+    );
+    expect(api.why()).toBe('credits');
+    expect(
+      api.pay6b({ ...at, x: 'x3', e: 'e3', a: 50000 })(fresh(), { ch1: d, rc1: [] })
+    ).toBeTruthy();
     // retry after unknown: x on both sides = saved; on one side only = never pays
     expect(api.again5(at)(goals, { ch1: out.changes.ch1, rc1: out.changes.rc1 })).toBe(null);
     expect(api.why()).toBe('done');
@@ -2617,13 +2652,11 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       cap: 50000,
       target: 50000,
       max: 3000,
-      grid: api
-        .vary6(50000, 3000)
-        .grid.map((a: number, i: number) => ({
-          a,
-          d: i === 24 ? 1 : 0,
-          ...(i === 24 ? { at: 5 } : {}),
-        })),
+      grid: api.vary6(50000, 3000).grid.map((a: number, i: number) => ({
+        a,
+        d: i === 24 ? 1 : 0,
+        ...(i === 24 ? { at: 5 } : {}),
+      })),
       revs: [{ at: 1, target: 50000 }],
       at0: 1,
     };

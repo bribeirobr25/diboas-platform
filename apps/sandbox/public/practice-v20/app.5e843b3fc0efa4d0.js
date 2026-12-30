@@ -1070,7 +1070,7 @@ function run3(r){
  else if(v.block!=='room'&&goalOk)s+=wide(t('Ver meta|View goal|Ver meta|Ziel ansehen'),"go('goal',{uid:'"+g.id+"'})");
  }
  if(v.passed&&!v.block){s+=note(t('A data passou, mas você não perdeu o que já praticou.|The date has passed, but you haven\'t lost what you\'ve practised.|La fecha ha pasado, pero no has perdido lo que ya practicaste.|Der Termin ist vorbei, aber dein bisheriger Übungsfortschritt bleibt erhalten.'));
- if(r.st==='active'&&!cont6.has(r.id))s+=wide(review6t(),"ch5('rv','"+r.id+"')")+b(t('Continuar sem nova data|Continue without a new date|Continuar sin nueva fecha|Ohne neues Datum weitermachen'),"ch5('cont','"+r.id+"')",'text');primary=true}
+ if(r.st==='active'&&!cont6.has(r.id)&&rv6!==r.id)s+=wide(review6t(),"ch5('rv','"+r.id+"')")+b(t('Continuar sem nova data|Continue without a new date|Continuar sin nueva fecha|Ohne neues Datum weitermachen'),"ch5('cont','"+r.id+"')",'text');primary=true}
  if(act&&!v.block&&!(att5&&att5.run===r.id)&&(!v.passed||cont6.has(r.id))&&v.left>0){
  const mx=linked&&g?Math.min(v.left,room5(g),Math.max(0,free5(allGoals()))):v.left;
  s+=box(field('c6a',linked?t('Quantos créditos vou somar à meta?|How many credits do I add to the goal?|¿Cuántos créditos sumo a la meta?|Wie viele Credits füge ich dem Ziel hinzu?'):t('Quanto pratiquei desta vez?|How much did I practise this time?|¿Cuánto practiqué esta vez?|Wie viel habe ich diesmal geübt?'),'')+small(t('Até {max} agora.|Up to {max} now.|Hasta {max} ahora.|Jetzt bis zu {max}.').replace('{max}',cash(mx))+(linked?'':' '+stand6()))+(linked?wide(hy5(t('Confirmar aporte em créditos|Confirm credit contribution|Confirmar aportación en créditos|Einzahlung in Übungscredits bestätigen')),"ch5('rec','"+r.id+"')").replace('<button','<button id="c6-rec"'):wide(t('Marcar etapa de treino|Mark practice step|Marcar paso de práctica|Übungsschritt markieren'),"ch5('rec','"+r.id+"')").replace('<button','<button id="c6-rec"')))}
@@ -1079,7 +1079,7 @@ function run3(r){
  if(v.block==='gone'||v.block==='taken')return s;
  if(!ro7&&!(att5&&att5.run===r.id)&&(volatile||dur5()==='durable')){
  s+=(r.st==='active'?b(t('Pausar|Pause|Pausar|Pausieren'),"ch5('pause','"+r.id+"')",'text'):(primary?b:wide)(t('Retomar|Resume|Retomar|Fortsetzen'),"ch5('resume','"+r.id+"')"));
- if(!v.wait.length&&r.st==='active')s+=review6f(r,v,linked,g);
+ if(!v.wait.length&&r.st==='active'&&!(v.passed&&!cont6.has(r.id)&&rv6!==r.id))s+=review6f(r,v,linked,g);
  s+=b(close5t(),"ch5('close','"+r.id+"')",'text');
  }
  return s
