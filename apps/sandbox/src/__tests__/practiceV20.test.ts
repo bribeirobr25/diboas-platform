@@ -1133,10 +1133,16 @@ describe('P38 challenges (static and pure)', () => {
     expect(code).toContain(
       "['home','goals','challenges','catalog','wealth'].includes(R.s)&&!R.uid&&!R.external?'page':'true'"
     );
-    expect(code).toContain('||l5.some(s=>s.getBoundingClientRect().width>cw5-2);');
+    // the label's natural width, measured unwrapped whatever the mode (so the switch cannot loop), in the real font
+    expect(code).toContain(
+      "||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});"
+    );
     for (const rule of [
       '#nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))!important}',
       '#nav .l5{white-space:nowrap}',
+      // in two columns a label wraps rather than clip, whatever the font (CI's Chrome clipped at 32 px root)
+      '#nav.largeText .l5{white-space:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}',
+      '#nav.largeText button{min-width:0;padding-inline:2px;align-self:stretch}',
       '@media(forced-colors:active){#nav .on{outline:2px solid CanvasText;outline-offset:-4px}}',
       '#nav.largeText .shell>button:last-child:nth-child(odd){grid-column:1/-1}',
       '#nav.largeText .on{box-shadow:inset 0 0 0 2px var(--sea)}',

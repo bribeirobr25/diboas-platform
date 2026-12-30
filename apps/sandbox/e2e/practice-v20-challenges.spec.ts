@@ -664,79 +664,83 @@ test('keyboard only: open Challenges, start, mark with Enter, focus stays on the
   await expect(p.locator('#c5q-0')).toHaveAttribute('aria-label', /Step 1: 20 credits, done/);
 });
 
-test('five tabs × 4 locales × 320–414 px × 16–32 px root text: no clipping, 44 px targets, one or three rows, the ring', async ({
+test('five tabs × 4 locales × 320–414 px × 16–32 px root text, system and a wide font: no clipping, 44 px targets, one or three rows, the ring', async ({
   context,
 }) => {
   const problems: string[] = [];
-  for (const lang of ['pt-BR', 'en', 'es', 'de']) {
-    const p = await tab(context, 208, { lang });
-    await p.evaluate(() => go('challenges', { global: true }));
-    for (const w of [320, 360, 375, 414])
-      for (const fs of [16, 24, 32]) {
-        await p.setViewportSize({ width: w, height: w === 320 ? 568 : 800 });
-        await p.evaluate((f) => (document.documentElement.style.fontSize = f + 'px'), fs);
-        await p.waitForTimeout(120);
-        const m = await p.evaluate(() => {
-          const nav = $('nav'),
-            btn = [...nav.querySelectorAll('button')] as HTMLElement[],
-            two = nav.classList.contains('largeText');
-          const clip = btn.filter(
-            (b) =>
-              b.scrollWidth > b.clientWidth + 1 ||
-              (b.querySelector('.l5') as HTMLElement).getBoundingClientRect().right >
-                b.getBoundingClientRect().right + 0.5
-          ).length;
-          const rows = new Set(btn.map((b) => Math.round(b.getBoundingClientRect().top))).size;
-          const small = btn.filter(
-            (b) => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().width < 44
-          ).length;
-          const on = nav.querySelector('.on') as HTMLElement;
-          return {
-            two,
-            clip,
-            rows,
-            small,
-            n: btn.length,
-            scrolls: nav.scrollHeight > nav.clientHeight + 1,
-            ring: /inset/.test(getComputedStyle(on).boxShadow),
-            current: on.getAttribute('aria-current'),
-            id: on.id,
-          };
-        });
-        const ok =
-          m.n === 5 &&
-          !m.clip &&
-          !m.small &&
-          !m.scrolls &&
-          (m.two ? m.rows === 3 && m.ring : m.rows === 1) &&
-          m.current === 'page' &&
-          m.id === 'nav22-challenges';
-        // and every area keeps its own tab: Catalogue and Assets are not taken by the new tab
-        if (w === 375 && fs === 16) {
-          const areas = await p.evaluate(() => {
-            const at = (s: string, o = {}) => (
-              go(s, { global: true, ...o }),
-              (document.querySelector('#nav .on') as HTMLElement)?.id
-            );
-            const r = [at('home'), at('goals'), at('catalog'), at('wealth'), at('challenges')];
-            return r;
+  // the system font, then a deliberately wide one with extra letter spacing: CI's Chrome has other fonts than a laptop
+  const WIDE = `body,nav,#nav button{font-family:Verdana,"DejaVu Sans","Bitstream Vera Sans",sans-serif!important;letter-spacing:.04em!important}`;
+  for (const font of ['system', 'wide'])
+    for (const lang of ['pt-BR', 'en', 'es', 'de']) {
+      const p = await tab(context, 208, { lang });
+      if (font === 'wide') await p.addStyleTag({ content: WIDE });
+      await p.evaluate(() => go('challenges', { global: true }));
+      for (const w of [320, 360, 375, 414])
+        for (const fs of [16, 24, 32]) {
+          await p.setViewportSize({ width: w, height: w === 320 ? 568 : 800 });
+          await p.evaluate((f) => (document.documentElement.style.fontSize = f + 'px'), fs);
+          await p.waitForTimeout(120);
+          const m = await p.evaluate(() => {
+            const nav = $('nav'),
+              btn = [...nav.querySelectorAll('button')] as HTMLElement[],
+              two = nav.classList.contains('largeText');
+            const clip = btn.filter(
+              (b) =>
+                b.scrollWidth > b.clientWidth + 1 ||
+                (b.querySelector('.l5') as HTMLElement).getBoundingClientRect().right >
+                  b.getBoundingClientRect().right + 0.5
+            ).length;
+            const rows = new Set(btn.map((b) => Math.round(b.getBoundingClientRect().top))).size;
+            const small = btn.filter(
+              (b) => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().width < 44
+            ).length;
+            const on = nav.querySelector('.on') as HTMLElement;
+            return {
+              two,
+              clip,
+              rows,
+              small,
+              n: btn.length,
+              scrolls: nav.scrollHeight > nav.clientHeight + 1,
+              ring: /inset/.test(getComputedStyle(on).boxShadow),
+              current: on.getAttribute('aria-current'),
+              id: on.id,
+            };
           });
-          if (
-            JSON.stringify(areas) !==
-            JSON.stringify([
-              'nav22-home',
-              'nav22-goals',
-              'nav22-catalog',
-              'nav22-wealth',
-              'nav22-challenges',
-            ])
-          )
-            problems.push(`${lang} areas ${areas}`);
+          const ok =
+            m.n === 5 &&
+            !m.clip &&
+            !m.small &&
+            !m.scrolls &&
+            (m.two ? m.rows === 3 && m.ring : m.rows === 1) &&
+            m.current === 'page' &&
+            m.id === 'nav22-challenges';
+          // and every area keeps its own tab: Catalogue and Assets are not taken by the new tab
+          if (w === 375 && fs === 16) {
+            const areas = await p.evaluate(() => {
+              const at = (s: string, o = {}) => (
+                go(s, { global: true, ...o }),
+                (document.querySelector('#nav .on') as HTMLElement)?.id
+              );
+              const r = [at('home'), at('goals'), at('catalog'), at('wealth'), at('challenges')];
+              return r;
+            });
+            if (
+              JSON.stringify(areas) !==
+              JSON.stringify([
+                'nav22-home',
+                'nav22-goals',
+                'nav22-catalog',
+                'nav22-wealth',
+                'nav22-challenges',
+              ])
+            )
+              problems.push(`${lang} areas ${areas}`);
+          }
+          if (!ok) problems.push(`${font} ${lang} ${w}px ${fs}px ${JSON.stringify(m)}`);
         }
-        if (!ok) problems.push(`${lang} ${w}px ${fs}px ${JSON.stringify(m)}`);
-      }
-    await p.close();
-  }
+      await p.close();
+    }
   expect(problems).toEqual([]);
 });
 

@@ -135,7 +135,7 @@ function after151(focus){
 }
 function clearance151(){
  const sh5=$('nav').querySelector('.shell'),l5=[...$('nav').querySelectorAll('.l5')],cs5=sh5&&getComputedStyle(sh5),cw5=sh5?(sh5.clientWidth-parseFloat(cs5.paddingLeft)-parseFloat(cs5.paddingRight))/Math.max(1,l5.length):0;
- const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>s.getBoundingClientRect().width>cw5-2);$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
+ const large=innerWidth<parseFloat(getComputedStyle(document.documentElement).fontSize)*14||l5.some(s=>{const w=s.style.whiteSpace,r=document.createRange();s.style.whiteSpace='nowrap';r.selectNodeContents(s);const n=r.getBoundingClientRect().width;s.style.whiteSpace=w;return n>cw5-2});$('nav').classList.toggle('largeText',large);document.documentElement.classList.toggle('large21',large);document.documentElement.classList.toggle('big21',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28)
  document.documentElement.classList.toggle('rows22',innerWidth>760&&innerWidth<Math.max(960,60*textSize22()));place22()
  let h=$('nav').getBoundingClientRect().height
  const bar=$('strip22')?.offsetHeight||0
