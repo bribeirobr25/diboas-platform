@@ -90,17 +90,23 @@ for (const locale of LOCALES)
 test('leads from the last calculator to the list itself, below the header, and never moves while typing', async ({
   page,
 }) => {
-  await page.goto('/en/tools/idle-cash');
-  await settled(page);
-  await page.locator('article nav').getByRole('link').last().click();
-  await expect(page).toHaveURL(/\/en\/tools\?view=calculators#calculators$/);
-  await settled(page);
-  const [bottom, list] = await page.evaluate(() => [
-    document.querySelector('.minimal-navigation-bar')!.getBoundingClientRect().bottom,
-    document.getElementById('calculators')!.getBoundingClientRect().top,
-  ]);
-  expect(list).toBeGreaterThanOrEqual(bottom - 1);
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/en/tools/idle-cash');
+    await settled(page);
+    await page.locator('article nav').getByRole('link').last().click();
+    await expect(page).toHaveURL(/\/en\/tools\?view=calculators#calculators$/);
+    await settled(page);
+    // The start of the calculators, the filter chips and the count included, lands below the header (Dot, docs #515).
+    const [bottom, start, chips] = await page.evaluate(() => [
+      document.querySelector('.minimal-navigation-bar')!.getBoundingClientRect().bottom,
+      document.getElementById('calculators')!.getBoundingClientRect().top,
+      document.querySelector('#calculators nav')!.getBoundingClientRect().top,
+    ]);
+    expect(start).toBeGreaterThanOrEqual(bottom - 1);
+    expect(chips).toBeGreaterThanOrEqual(bottom - 1);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  }
 
   await page.goto('/en/tools/compound-interest');
   await settled(page);
