@@ -384,7 +384,9 @@ test('CH-03 · date passed is not an end: Review my plan is the one primary acti
   );
   await expect(p.locator('#app .primary')).toHaveText(['Review my plan']);
   // one control of that name on screen: the fold appears only once chosen
-  await expect(p.locator('#app').getByText('Review my plan', { exact: true })).toHaveCount(1);
+  await expect(
+    p.locator('#app button, #app summary').filter({ hasText: /^Review my plan$/ })
+  ).toHaveCount(1);
   const before = JSON.stringify(await runOf(p, 'ch03'));
   await p.locator('button', { hasText: 'Continue without a new date' }).click();
   expect(JSON.stringify(await runOf(p, 'ch03'))).toBe(before);
