@@ -17,7 +17,7 @@ const PAGE = readFileSync(join(DIR, 'index.html'), 'utf8');
 type Fx = { page: [string, string][]; program: [string, string][] } & Record<string, any>;
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(__dirname, '../src/__tests__', name), 'utf8')) as Fx;
-const [P39, P381, P38, P37, P35] = ['p39', 'p381', 'p38', 'p37', 'p35'].map((n) =>
+const [P391, P39, P381, P38, P37, P35] = ['p391', 'p39', 'p381', 'p38', 'p37', 'p35'].map((n) =>
   fixture(`practiceV20.${n}.json`)
 );
 const undo = (text: string, pairs: [string, string][]) =>
@@ -25,8 +25,9 @@ const undo = (text: string, pairs: [string, string][]) =>
     if (p.split(now).length !== 2) throw new Error('pair not found once: ' + was.slice(0, 60));
     return p.replace(now, () => was);
   }, text);
-type B = 2081 | 208 | 207 | 206 | 205;
+type B = 2090 | 2081 | 208 | 207 | 206 | 205;
 const N: Record<B, string> = {
+  2090: 'app.72035f294712ae56.js',
   2081: 'app.2eb85b1a0bfc2d21.js',
   208: 'app.ddc98d81a4bc05de.js',
   207: 'app.769d84643d8ed7cf.js',
@@ -38,8 +39,11 @@ const PRISTINE = process.env.P39_PRISTINE_PROGRAM
   : PROGRAM;
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
-JS[2081] = undo(PRISTINE, P39.program);
-HTML[2081] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2081]}`), P39.page);
+// V20.9 (the released build before step 17); its page differs from V20.9.1's only in the program's name
+JS[2090] = undo(PRISTINE, P391.program);
+HTML[2090] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2090]}`), P391.page);
+JS[2081] = undo(JS[2090], P39.program);
+HTML[2081] = undo(HTML[2090].replace(N[2090], N[2081]), P39.page);
 JS[208] = undo(JS[2081], P381.program);
 HTML[208] = undo(HTML[2081].replace(N[2081], N[208]), P381.page);
 JS[207] = undo(JS[208], P38.program);
@@ -51,11 +55,11 @@ HTML[205] = undo(HTML[206].replace(N[206], N[205]), P35.page);
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 
 async function serveOld(ctx: BrowserContext) {
-  for (const b of [2081, 208, 207, 206, 205] as B[])
+  for (const b of [2090, 2081, 208, 207, 206, 205] as B[])
     await ctx.route(new RegExp(`/practice-v20/${N[b].replace(/\./g, '\\.')}$`), (r) =>
       r.fulfill({ body: JS[b], contentType: 'text/javascript' })
     );
-  await ctx.route(/\/(en|pt-BR|es|de)\?b=(2081|20[5678])$/, (r) =>
+  await ctx.route(/\/(en|pt-BR|es|de)\?b=(2090|2081|20[5678])$/, (r) =>
     r.fulfill({
       body: HTML[+(/b=(\d+)$/.exec(r.request().url())?.[1] ?? 0) as B],
       contentType: 'text/html',
@@ -150,7 +154,9 @@ test.afterAll(async ({ server }) => {
   await server.start();
 });
 
-test('the old builds rebuilt here are byte for byte V20.8.1, V20.8, V20.7, V20.6 and V20.5', () => {
+test('the old builds rebuilt here are byte for byte V20.9, V20.8.1, V20.8, V20.7, V20.6 and V20.5', () => {
+  expect(sha(JS[2090])).toBe(P391.v209.program);
+  expect(sha(HTML[2090])).toBe(P391.v209.page);
   expect(sha(JS[2081])).toBe(P39.v2081.program);
   expect(sha(HTML[2081])).toBe(P39.v2081.page);
   expect(sha(JS[208])).toBe(P381.v208.program);
@@ -1213,6 +1219,284 @@ test('audit native · German names the challenge date "Datum der Challenge", apa
   expect(p.errs).toEqual([]);
 });
 
+/* ---- P39-L1 (step 17, V20.9.1): a linked challenge pay reads the clock once (plan P39 §26) ---- */
+
+// A clock that moves one minute on every read while a pay is being saved, started k minutes before local midnight: for
+// some k, midnight falls between two reads of the same pay. Every pay must still date its goal history event, its
+// entry (CH-03) or square (CH-01/02) and the goal's monthly accounting on one moment.
+const TICK = `(()=>{const real=Date.now.bind(Date);window.__base=null;window.__tick=0;
+Date.now=()=>{if(window.__base==null)return real();const t=window.__base;window.__base+=window.__tick;return t}})()`;
+for (const tz of ['Europe/Berlin', 'America/New_York'] as const)
+  test.describe(`P39-L1 · ${tz}`, () => {
+    test.use({ timezoneId: tz });
+    test(`P39-L1 · ${tz} · CH-01, CH-02 and CH-03 linked pays across local midnight: one day for the goal event, the entry and the month; old builds still read it`, async ({
+      context,
+    }) => {
+      test.setTimeout(180_000);
+      const p = await tab(context);
+      await p.clock.install({ time: new Date(2027, 0, 31, 12) });
+      await p.reload();
+      await ready(p);
+      await p.evaluate(TICK);
+      const ids = [
+        await create(p, 'One', '2000', '0', '2028', '12'),
+        await create(p, 'Two', '2000', '0', '2028', '12'),
+        await create(p, 'Three', '2000', '0', '2028', '12'),
+      ];
+      // CH-01 (9 squares of 10), CH-02 (100 up to 20), CH-03 (100 by the end of 2027), each linked to its own goal
+      await toChallenges(p);
+      await p.locator('#c5-start').click();
+      await p.locator('summary', { hasText: 'Link to a goal' }).click();
+      await p.locator(`.c5l button[data-click*="${ids[0]}"]`).click();
+      await p.locator('#c5t').fill('90');
+      await p.locator('#c5s').fill('10');
+      await p.locator('#c5-go').click();
+      await settle(p);
+      await toChallenges(p);
+      await p.locator('#c6-start-ch02').click();
+      await p.locator('summary', { hasText: 'Link to a goal' }).click();
+      await p.locator(`.c5l button[data-click*="${ids[1]}"]`).click();
+      await p.locator('#c6t').fill('100');
+      await p.locator('#c6m').fill('20');
+      await p.locator('#c6-go').click();
+      await settle(p);
+      await toChallenges(p);
+      await p.locator('#c6-start-ch03').click();
+      await p.locator('summary', { hasText: 'Link to a goal' }).click();
+      await p.locator(`.c5l button[data-click*="${ids[2]}"]`).click();
+      await p.locator('#c6t').fill('100');
+      await p.locator('#c6-go').click();
+      await settle(p);
+      const runs: Record<string, string> = {};
+      for (const t of ['ch01', 'ch02', 'ch03']) runs[t] = (await runOf(p, t)).id;
+      const midnight = await p.evaluate(() => new Date(2027, 1, 1).getTime());
+      const seen: string[] = [];
+      let split = 0;
+      for (let k = 0; k <= 6; k++)
+        for (const [t, gi] of [
+          ['ch01', 0],
+          ['ch02', 1],
+          ['ch03', 2],
+        ] as const) {
+          await p.evaluate(() => ((window as any).__base = null));
+          await p.evaluate((id) => go('chrun', { run: id }), runs[t]);
+          if (t === 'ch03') {
+            await p.locator('#c6a').fill('1');
+            await p.locator('#c6-rec').click();
+          } else await p.locator(`#c5q-${k}`).click();
+          await expect(p.locator('#dialog151')).toBeVisible();
+          await p.evaluate(
+            (b) => {
+              (window as any).__base = b;
+              (window as any).__tick = 60_000;
+            },
+            midnight - k * 60_000
+          );
+          await p.locator('#dialog151 .primary').click();
+          await settle(p);
+          await p.evaluate(() => ((window as any).__base = null));
+          const d = await dump(p);
+          const g = d.goals.find((x: any) => x.id === ids[gi]);
+          const r = d.ch1.find((x: any) => x.id === runs[t]);
+          const pay = g.events.filter((e: any) => e.op === 'pay' && e.x).at(-1);
+          const got = await p.evaluate(
+            ([pay, g, r, t, k]) => {
+              const day = (ms: number) => {
+                const x = new Date(ms);
+                return (
+                  x.getFullYear() +
+                  '-' +
+                  String(x.getMonth() + 1).padStart(2, '0') +
+                  '-' +
+                  String(x.getDate()).padStart(2, '0')
+                );
+              };
+              const month = (ms: number) =>
+                new Date(ms).getFullYear() * 12 + new Date(ms).getMonth();
+              const entry = t === 'ch03' ? r.got.at(-1).day : day(r.grid[k].at);
+              return {
+                event: day(pay.at),
+                entry,
+                month: month(pay.at),
+                paid: g.paid,
+                sq: t === 'ch03' ? null : r.grid[k].at === pay.at,
+              };
+            },
+            [pay, g, r, t, k] as const
+          );
+          seen.push(`${t} k=${k} ${got.event}`);
+          if (got.event === '2027-02-01' && k > 0) split++;
+          expect([got.event, got.month], `${tz} ${t} k=${k}`).toEqual([got.entry, got.paid]);
+          if (t !== 'ch03')
+            expect(got.sq, `${tz} ${t} k=${k}: the square's time is the pay's`).toBe(true);
+          // the receipt as before: one per pay, pending or closed with its run
+          expect(d.rc1.filter((c: any) => c.x === pay.x)).toHaveLength(1);
+        }
+      // the starts reached both sides of midnight (not vacuous)
+      expect(seen.some((x) => x.endsWith('2027-01-31')) && split > 0, seen.join(' | ')).toBe(true);
+      expect(p.errs).toEqual([]);
+      // the older builds read these records: no damaged data, each goal and run shown
+      await serveOld(context);
+      for (const b of [2090, 2081, 208, 207] as const) {
+        const o = await tab(context, b);
+        expect(
+          await o.evaluate(() => (typeof rec7 === 'undefined' ? [] : rec7.damaged)),
+          `${b}`
+        ).toEqual([]);
+        await o.evaluate(() => go('goals', { global: true }));
+        for (const n of ['One', 'Two', 'Three'])
+          await expect(o.locator('#app'), `${b}`).toContainText(n);
+        expect(o.errs, `${b}`).toEqual([]);
+        await o.close();
+      }
+    });
+  });
+
+// Audit of #1203 (adopted): pays that FILL their goal and COMPLETE their run, across local midnight. "Goal reached", the
+// pay event, the entry or square, the month and the run's end ("Ended" on the summary and the card) are one moment.
+for (const tz of ['Europe/Berlin', 'America/New_York'] as const)
+  test.describe(`P39-L1 filling · ${tz}`, () => {
+    test.use({ timezoneId: tz });
+    test(`P39-L1 · ${tz} · linked pays that fill the goal and complete the run: goal reached = pay = entry = month = the run's end; old builds read it`, async ({
+      context,
+    }) => {
+      test.setTimeout(300_000);
+      const p = await tab(context);
+      await p.clock.install({ time: new Date(2027, 0, 31, 12) });
+      await p.reload();
+      await ready(p);
+      await p.evaluate(TICK);
+      const midnight = await p.evaluate(() => new Date(2027, 1, 1).getTime());
+      const day = (ms: number) =>
+        p.evaluate((ms) => {
+          const x = new Date(ms);
+          return (
+            x.getFullYear() +
+            '-' +
+            String(x.getMonth() + 1).padStart(2, '0') +
+            '-' +
+            String(x.getDate()).padStart(2, '0')
+          );
+        }, ms);
+      const cal: Record<string, number> = {};
+      const names: string[] = [];
+      let crossed = 0;
+      for (let k = 0; k <= 4; k++) {
+        const ids = [] as string[];
+        for (const n of ['A', 'B', 'C']) {
+          names.push(`${n}${k}`);
+          // 200 credits, 100 already in: the run's 100 fills it
+          ids.push(await create(p, `${n}${k}`, '200', '100', '2028', '12'));
+        }
+        expect(ids.every(Boolean), 'goals created').toBe(true);
+        await toChallenges(p);
+        await p.locator('#c5-start').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[0]}"]`).click();
+        await p.locator('#c5t').fill('100');
+        await p.locator('#c5s').fill('100');
+        await p.locator('#c5-go').click();
+        await settle(p);
+        await toChallenges(p);
+        await p.locator('#c6-start-ch02').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[1]}"]`).click();
+        await p.locator('#c6t').fill('100');
+        await p.locator('#c6m').fill('100');
+        await p.locator('#c6-go').click();
+        await settle(p);
+        await toChallenges(p);
+        await p.locator('#c6-start-ch03').click();
+        await p.locator('summary', { hasText: 'Link to a goal' }).click();
+        await p.locator(`.c5l button[data-click*="${ids[2]}"]`).click();
+        await p.locator('#c6t').fill('100');
+        await p.locator('#c6-go').click();
+        await settle(p);
+        for (const [t, gi] of [
+          ['ch01', 0],
+          ['ch02', 1],
+          ['ch03', 2],
+        ] as const) {
+          const run = await runOf(p, t);
+          await p.evaluate(() => ((window as any).__base = null));
+          await p.evaluate((id) => go('chrun', { run: id }), run.id);
+          if (t === 'ch03') {
+            await p.locator('#c6a').fill('100');
+            await p.locator('#c6-rec').click();
+          } else {
+            const sq = run.grid.length - 1;
+            for (let i = 0; i < sq; i++) {
+              await p.locator(`#c5q-${i}`).click();
+              await accept(p);
+              await p.evaluate((id) => go('chrun', { run: id }), run.id);
+            }
+            await p.locator(`#c5q-${sq}`).click();
+          }
+          await expect(p.locator('#dialog151')).toBeVisible();
+          // the first round finds where the pay's moment lands; later rounds put it on the minutes before midnight
+          const m = k === 0 ? 0 : (cal[t] ?? 0) + k - 1;
+          await p.evaluate(
+            (b) => {
+              (window as any).__base = b;
+              (window as any).__tick = 60_000;
+            },
+            midnight - m * 60_000
+          );
+          await p.locator('#dialog151 .primary').click();
+          await settle(p);
+          const last = await p.evaluate(() => {
+            const b = (window as any).__base;
+            (window as any).__base = null;
+            return b - 60_000;
+          });
+          const d = await dump(p);
+          const g = d.goals.find((x: any) => x.id === ids[gi]);
+          const r = d.ch1.find((x: any) => x.id === run.id);
+          const pays = g.events.filter((e: any) => e.op === 'pay' && e.x);
+          const P = pays.at(-1);
+          const reached = g.events.filter((e: any) => e.op === 'reached');
+          const got = {
+            pay: await day(P.at),
+            reached: reached.map((e: any) => e.at === P.at),
+            entry: t === 'ch03' ? r.got.at(-1).day : await day(r.grid.at(-1).at),
+            // the page's own calendar (its time zone), never the test runner's
+            month: await p.evaluate(
+              (ms) => new Date(ms).getFullYear() * 12 + new Date(ms).getMonth(),
+              P.at
+            ),
+            st: r.st,
+            end: r.at1 === P.at,
+          };
+          if (k === 0) cal[t] = Math.round((P.at - midnight) / 60_000);
+          if (got.pay !== (await day(last))) crossed++;
+          expect(g.p, `${tz} ${t} k=${k} filled`).toBe(g.target);
+          expect(
+            [got.reached, got.entry, g.paid, got.st, got.end],
+            `${tz} ${t} k=${k} (pay ${got.pay})`
+          ).toEqual([[true], got.pay, got.month, 'completed', true]);
+          // the summary and the card say the same "Ended" day as the pay
+          expect(await day(r.at1)).toBe(got.pay);
+          expect(d.rc1.filter((c: any) => c.goal === ids[gi])).toHaveLength(pays.length);
+        }
+      }
+      // midnight fell between the pay's moment and a later read in some rounds (not vacuous)
+      expect(crossed).toBeGreaterThan(0);
+      expect(p.errs).toEqual([]);
+      await serveOld(context);
+      for (const b of [2090, 2081, 208, 207] as const) {
+        const o = await tab(context, b);
+        expect(
+          await o.evaluate(() => (typeof rec7 === 'undefined' ? [] : rec7.damaged)),
+          `${b}`
+        ).toEqual([]);
+        await o.evaluate(() => go('goals', { global: true }));
+        for (const n of names) await expect(o.locator('#app'), `${b} ${n}`).toContainText(n);
+        expect(o.errs, `${b}`).toEqual([]);
+        await o.close();
+      }
+    });
+  });
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
   pop151: any,
@@ -1242,5 +1526,6 @@ declare const gate194: any,
   cap5: any,
   upTo5: any,
   month6: any,
-  rv6: any;
+  rv6: any,
+  rec7: any;
 declare let R: any, masked18: any, once5: any;

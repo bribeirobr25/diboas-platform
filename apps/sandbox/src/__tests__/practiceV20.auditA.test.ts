@@ -28,7 +28,8 @@ function core(now: number) {
     `var rec7={damaged:[]},generation="first",masked18=false,clock=${now};Date.now=()=>clock;`,
     'const dayKey=(d=new Date(Date.now()))=>d.getFullYear()*12+d.getMonth(),expired4=g=>!!g.expired,settlement4=g=>g.pending||g.position?null:g.p;',
     'const event18=' +
-      (/\nevent18=(\(g,op,value=0,x\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ?? 'null') +
+      (/\nevent18=(\(g,op,value=0,x(?:,at=Date\.now\(\))?\)=>\{[^\n]*\}),\n/.exec(code)?.[1] ??
+        'null') +
       ';',
     between('// ---- V20.8 challenges: CH-01 fixed steps.', '// ---- V20.8 challenge screens.'),
   ].join('\n');

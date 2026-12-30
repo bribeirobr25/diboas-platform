@@ -1,0 +1,38 @@
+{
+  "note": "Plan P39 §26 step 17 (docs lanes/webapp/poc-v20/build/step17.mjs): each pair is [published text, V20.9 text], written by make.py from step17.mjs. Undoing exactly these pairs must give back V20.9 byte for byte.",
+  "v209": {
+    "program": "72035f294712ae56f7f79eba5b319788e40cd3c48aa1fa319abb9fa0163c039f",
+    "page": "5f3ba81d19fa8aa9e3152598c2900702e2e6cea112b3a5615d797996fdd849dc"
+  },
+  "page": [],
+  "program": [
+    [
+      "event18=(g,op,value=0,x,at=Date.now())=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at,label:g.name,...(x?{x}:{})})}",
+      "event18=(g,op,value=0,x)=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at:Date.now(),label:g.name,...(x?{x}:{})})}"
+    ],
+    [
+      "g.paid=k;event18(g,'pay',v,x,now??undefined)}",
+      "g.paid=k;event18(g,'pay',v,x)}"
+    ],
+    [
+      "function reached18(g,now){\n if(g.cycle||g.k!==2||g.p<g.target||g.milestone===g.target)return\n g.milestone=g.target;event18(g,'reached',g.target,undefined,now??undefined)\n}",
+      "function reached18(g){\n if(g.cycle||g.k!==2||g.p<g.target||g.milestone===g.target)return\n g.milestone=g.target;event18(g,'reached',g.target)\n}"
+    ],
+    [
+      "const end5=(r,rc,how,now=stamp5())=>{r.st=how;r.at1=now;",
+      "const end5=(r,rc,how)=>{r.st=how;r.at1=stamp5();"
+    ],
+    [
+      " const now=stamp5();pay5(g,q.a,at.x,now);reached18(g,now);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=now;\n if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed',now);",
+      " pay5(g,q.a,at.x);reached18(g);g.rev++;\n rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});\n q.d=1;q.x=at.x;q.at=stamp5();\n if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');"
+    ],
+    [
+      "const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g,now);g.rev++;",
+      "const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g);g.rev++;"
+    ],
+    [
+      " r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});\n if(v.C+at.a===r.target)end5(r,rc,'completed',now);",
+      " r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});\n if(v.C+at.a===r.target)end5(r,rc,'completed');"
+    ]
+  ]
+}

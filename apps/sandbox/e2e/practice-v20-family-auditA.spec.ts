@@ -16,7 +16,7 @@ const PAGE = readFileSync(join(DIR, 'index.html'), 'utf8');
 type Fx = { page: [string, string][]; program: [string, string][] } & Record<string, any>;
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(__dirname, '../src/__tests__', name), 'utf8')) as Fx;
-const [P39, P381, P38, P37, P35] = ['p39', 'p381', 'p38', 'p37', 'p35'].map((n) =>
+const [P391, P39, P381, P38, P37, P35] = ['p391', 'p39', 'p381', 'p38', 'p37', 'p35'].map((n) =>
   fixture(`practiceV20.${n}.json`)
 );
 const undo = (text: string, pairs: [string, string][]) =>
@@ -37,7 +37,7 @@ const PRISTINE = process.env.P39_PRISTINE_PROGRAM
   : PROGRAM;
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
-JS[2081] = undo(PRISTINE, P39.program);
+JS[2081] = undo(undo(PRISTINE, P391.program), P39.program);
 HTML[2081] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2081]}`), P39.page);
 JS[208] = undo(JS[2081], P381.program);
 HTML[208] = undo(HTML[2081].replace(N[2081], N[208]), P381.page);

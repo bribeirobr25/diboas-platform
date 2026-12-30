@@ -25,3 +25,4 @@ apps/sandbox/src/__tests__/practiceV20.p38.json
 apps/sandbox/src/__tests__/practiceV20.p381.json
 # Plan P39 step 16: make.py writes this fixture; it must stay byte-identical to that output (practiceV20.test.ts)
 apps/sandbox/src/__tests__/practiceV20.p39.json
+apps/sandbox/src/__tests__/practiceV20.p391.json

@@ -670,7 +670,7 @@ function edit5(id,rev,fn){return (goals,recs)=>{
  r.rev++;const changes={ch1:d};if(out.rc&&r.mode==='l')changes.rc1=rc;return out.raw!=null?{raw:out.raw,changes}:{changes}
 }}
 const rev5=(r,target,at=stamp5())=>{const v={at,target};if(r.revs.length<n5)r.revs.push(v);else r.revs[r.revs.length-1]=v};
-const end5=(r,rc,how)=>{r.st=how;r.at1=stamp5();for(const c of rc)if(c.run===r.id&&c.state!=='gone')c.state='closed'};
+const end5=(r,rc,how,now=stamp5())=>{r.st=how;r.at1=now;for(const c of rc)if(c.run===r.id&&c.state!=='gone')c.state='closed'};
 // standalone CH-01/02: mark or correct a square while the run is active; no credits move
 const mark5=(id,rev,i)=>edit5(id,rev,(r,goals,rc)=>{
  const q=r.grid&&r.grid[i];if(r.mode!=='s'||r.st!=='active'||!q||q.u||q.d){why5='changed';return null}
@@ -694,10 +694,10 @@ function pay5b(at){return edit5(at.run,at.runRev,(r,goals,rc,d)=>{
  const g=goals.find(x=>x.id===r.goal);if(!g||g.rev!==at.goalRev){why5='changed';return null}
  const v=view5(r,goals,rc,'durable',d);if(v.wait.length||v.lost.length||elig5(g,d,r.id)){why5='goal';return null}
  if(q.a>room5(g)||q.a>free5(goals)){why5='credits';return null}
- pay5(g,q.a,at.x);reached18(g);g.rev++;
+ const now=stamp5();pay5(g,q.a,at.x,now);reached18(g,now);g.rev++;
  rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});
- q.d=1;q.x=at.x;q.at=stamp5();
- if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed');
+ q.d=1;q.x=at.x;q.at=now;
+ if(!r.grid.some(z=>!z.u&&!z.d))end5(r,rc,'completed',now);
  return {raw:JSON.stringify(goals),rc:true}
 })}
 // linked CH-03: an amount up to what is still to practise, the goal's room and the free credits; one clock read (plan P39 §7)
@@ -709,10 +709,10 @@ function pay6b(at){return edit5(at.run,at.runRev,(r,goals,rc,d)=>{
  const v=view5(r,goals,rc,'durable',d);if(v.wait.length||v.lost.length||elig5(g,d,r.id)){why5='goal';return null}
  if(r.got.length>=2*n5){why5='entries';return null}
  if(!int5(at.a,1,max5)||at.a>v.left||at.a>room5(g)||at.a>free5(goals)){why5='credits';return null}
- const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g);g.rev++;
+ const now=stamp5(),t=at6(r,now);pay5(g,at.a,at.x,now);reached18(g,now);g.rev++;
  rc.push({goal:g.id,x:at.x,run:r.id,state:'pending',rev:g.rev,h:whole7(g)});
  r.got.push({e:at.e,a:at.a,at:t,day:day6(now),x:at.x});
- if(v.C+at.a===r.target)end5(r,rc,'completed');
+ if(v.C+at.a===r.target)end5(r,rc,'completed',now);
  return {raw:JSON.stringify(goals),rc:true}
 })}
 // after "unknown": only the fresh state decides. The same x found with its receipt: it was saved, never pay again
@@ -2363,14 +2363,14 @@ function compare18(){
 
 const histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados locais|Clear local data|Borrar datos locales|Lokale Daten löschen'),
 allGoals=()=>get(root()+'goals',[]),dayKey=(d=new Date())=>d.getFullYear()*12+d.getMonth(),
-event18=(g,op,value=0,x)=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at:Date.now(),label:g.name,...(x?{x}:{})})},
+event18=(g,op,value=0,x,at=Date.now())=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at,label:g.name,...(x?{x}:{})})},
 dueDay=(n,d=new Date())=>n===29?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():n,
 eligible18=g=>!g.cycle&&g.m>0&&!g.closed&&!(g.k===0&&g.p>=g.target),
 due18=g=>eligible18(g)&&active191(g)&&g.day&&g.from<=dayKey()&&new Date().getDate()>=dueDay(g.day)&&amountLeft(g)>0,
 remOpt=(g={})=>g.day!==undefined?'':`<label class="opt18"><input type="checkbox" id="rem18" checked>${t('Lembrar no dia 5 · só neste navegador|Remind me on day 5 · this browser only|Recordarme el día 5 · solo este navegador|Am 5. erinnern · nur in diesem Browser')}</label>`,
 setDay=(g,n)=>{if(g.day===n)return;g.day=n;g.from=dayKey()+(new Date().getDate()>dueDay(n)?1:0)},
 remInit=g=>{if(g.m&&g.day===undefined&&$('rem18'))setDay(g,$('rem18').checked?5:0)}
-function pay5(g,v,x,now){const k=now==null?dayKey():dayKey(new Date(now));if(g.cycle)g.cycle.lots.push([g.cycle.n,v]);g.p+=v;g.monthlyPaid=(g.paid===k?g.monthlyPaid||0:0)+v;g.paid=k;event18(g,'pay',v,x)}
+function pay5(g,v,x,now){const k=now==null?dayKey():dayKey(new Date(now));if(g.cycle)g.cycle.lots.push([g.cycle.n,v]);g.p+=v;g.monthlyPaid=(g.paid===k?g.monthlyPaid||0:0)+v;g.paid=k;event18(g,'pay',v,x,now??undefined)}
 function mutate18(id,rev,op,v){
  return serialize161(()=>{
  let a=allGoals(),g=a.find(x=>x.id===id)
@@ -2672,9 +2672,9 @@ function amountLeft(g){
 
  return Math.max(0,g.m-paid)
 }
-function reached18(g){
+function reached18(g,now){
  if(g.cycle||g.k!==2||g.p<g.target||g.milestone===g.target)return
- g.milestone=g.target;event18(g,'reached',g.target)
+ g.milestone=g.target;event18(g,'reached',g.target,undefined,now??undefined)
 }
 const reachedLabel=()=>t('Meta atingida|Goal reached|Meta alcanzada|Ziel erreicht')
 function guideDates(g,a){
