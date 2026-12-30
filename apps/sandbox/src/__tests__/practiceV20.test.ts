@@ -21,6 +21,20 @@ const APP = FILES.find((f) => f.startsWith('app.')) ?? '';
 const PROGRAM = `/practice-v20/${APP}`;
 const page = readFileSync(join(DIR, 'index.html'), 'utf8');
 const program = readFileSync(join(DIR, APP), 'utf8');
+/** Plan P37 step 13: each pair is [published text, V20.6 text]; undoing them gives V20.6 byte for byte. */
+const P37 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p37.json'), 'utf8')) as {
+  v206: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
+const undo13 = (text: string) => {
+  let p = text;
+  for (const [now, was] of P37.program) {
+    expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
+    p = p.replace(now, () => was);
+  }
+  return p;
+};
 
 const BASE = 'https://app.diboas.com';
 function ask(path: string, init: { method?: string; headers?: Record<string, string> } = {}) {
@@ -602,13 +616,15 @@ describe('P35 visuals', () => {
   });
 
   it('check 5 · should change V20.5 in the named places only', () => {
-    let p = program;
+    // Step 13 (plan P37) first: undoing its pairs gives V20.6, then step 12's give V20.5.
+    let p = undo13(program);
     for (const [now, was] of P35.program) {
       expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
       p = p.replace(now, () => was);
     }
     expect(sha(p)).toBe(P35.v205.program);
     let html = page.replace(PROGRAM, '/practice-v20/app.ae178ab17d65c56e.js');
+    for (const [now, was] of P37.page) html = html.replace(now, () => was);
     for (const [now, was] of P35.page) html = html.replace(now, () => was);
     expect(sha(html)).toBe(P35.v205.page);
     expect(P35.program.map(([now]) => /^(\w+)/.exec(now)?.[1])).toEqual(
@@ -668,5 +684,202 @@ describe('P35 visuals', () => {
     const pinned = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35-empty.json'), 'utf8'))
       .pairs as string[];
     expect(empty).toEqual([...pinned].sort());
+  });
+});
+
+/**
+ * Plan P37 v5 (increment 4; the founder agreed D1–D9 on 2026-12-29 and asked for R1–R4): new local
+ * records under their own keys beside the goals, the newer-build marker, linked-operation receipts and
+ * the typed browser-history list. Behaviour is proven in the browser (`e2e/practice-v20-records.spec.ts`);
+ * these checks pin what the program says.
+ */
+describe('P37 local records (static)', () => {
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  const code = program
+    .split('\n')
+    .filter((line) => line.length < 50_000)
+    .join('\n');
+
+  it('should change V20.6 only in the named places', () => {
+    expect(sha(undo13(program))).toBe(P37.v206.program);
+    expect(P37.program).toHaveLength(30);
+    expect(P37.page).toHaveLength(0);
+  });
+
+  it('should carry its build number and only the designed record keys', () => {
+    expect(code).toContain(
+      "const build7=207,need7k=space+'need7',rec7k=space+'rec7',keys7=['ch1','rc1']"
+    );
+    // reserved for later increments, never written now (plan 6.1)
+    expect(code).not.toMatch(/'op1'|'pf1'/);
+    // never an aside name of the old builds' range for new data
+    expect(code).not.toMatch(/'aside:[^']*'\s*\+\s*k|put\([^)]*'x7:/);
+  });
+
+  it('should never raise the newer-build marker (R2: V20.5 and V20.6 stay rollback targets)', () => {
+    expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
+    // a value this build cannot read counts as newer: fail safe (Simulation 1b)
+    expect(code).toContain(
+      "fine=n===undefined||!!n&&typeof n==='object'&&Number.isInteger(n.r)&&n.r>=0&&n.r<=build7"
+    );
+  });
+
+  it('should bind every record to its generation and the epoch record (R1)', () => {
+    expect(code).toContain('const ok=!!r.e&&r.e.cur===generation&&epoch()===generation');
+    expect(code).toContain(
+      "if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}"
+    );
+    expect(code).toContain("if(!e)s.put({cur:generation,old:[]},'epoch');");
+  });
+
+  it('should pause on every difference and credit only an exact match (R3)', () => {
+    for (const s of [
+      "if(!hits.length)return 'orphan';if(hits.length>1)return 'conflict';",
+      "if(g.rev>c.rev)return 'paused:higher';if(g.rev<c.rev)return 'paused:lower';if(whole7(g)!==c.h)return 'paused:history';",
+      // the pause is written, so a later catch-up never credits it (audit A3)
+      "if(/^(paused|orphan|conflict)/.test(was))return c.state==='pending'&&was!=='paused:damaged'?{...c,state:'paused'}:c;",
+      // a damaged record pauses every link and refuses new receipts (audit A4, D6)
+      "if(rec7.damaged.length)return 'paused:damaged'",
+      "if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';",
+      // a receipt acknowledges the whole history at its revision (Simulation 2, seed 37013)
+      'const whole7=g=>prefix7(g,(g.events||[]).length-1);',
+      "if(whole7(g)!==c.h)return 'paused:history';",
+      'return {...c,rev:hits[0][0].rev,h:whole7(hits[0][0])}',
+      // a receipt new in this very write keeps what its writer set
+      "if(was==='orphan'&&hits.length===1)return c;",
+    ])
+      expect(code).toContain(s);
+  });
+
+  it("should follow an older page's erase on the new store, and reload an old generation first (audit A2)", () => {
+    expect(code).toContain(
+      'drop194(mark193)\n r.e={cur:now,old:[...e.old,e.cur]};delete r.n;delete r.g;r.x={}'
+    );
+    expect(code).toContain(
+      'if(now!==generation){reload193(true);return false}\n if(newer7(r))return true'
+    );
+  });
+
+  it('should clear residue and the record marker on its own writes (audit A6, A9)', () => {
+    expect(code).toContain(
+      'saved=await (rec7.vals.rc1?.length?ack7(w.raw):rec7.residue.length?commit7(w.raw,{}):commit193(w.raw))'
+    );
+    expect(code).toContain(
+      "if(keys7.some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k);"
+    );
+  });
+
+  it('should keep the goal validators exactly as V20.5 and V20.6 have them (audit A5)', () => {
+    const v206 = undo13(program);
+    const P35 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p35.json'), 'utf8')) as {
+      program: [string, string][];
+    };
+    const v205 = P35.program.reduce((p, [now, was]) => p.replace(now, () => was), v206);
+    const fn = (src: string, name: string) => {
+      const i = src.indexOf(`function ${name}(`);
+      expect(i, name).toBeGreaterThan(-1);
+      return src.slice(i, src.indexOf('\n}\n', i) + 2);
+    };
+    // persist151 calls them; their own text stays the old builds', so V20.7 reads and refuses what they do
+    for (const name of ['goodGoals192', 'journal193', 'checkGoals192', 'read4', 'commit193']) {
+      expect(fn(program, name), name).toBe(fn(v205, name));
+      expect(fn(program, name), name).toBe(fn(v206, name));
+    }
+  });
+
+  it('should refuse a goals text or a record value that another tab overtook (lost update; P38 review)', () => {
+    expect(code).toContain(
+      "if(raw!=null){const cur=now193();if(cur!=null&&cur!==raw){let a,b;try{a=JSON.parse(raw);b=JSON.parse(cur)}catch{return 'changed'}if(!Array.isArray(a)||!Array.isArray(b)||!follows193(a,b))return 'changed'}}}"
+    );
+    // the value form compares each record with what the page held when it called
+    expect(code).toContain(
+      'held=build?null:Object.fromEntries(Object.keys(changes||{}).map(k=>[k,JSON.stringify(rec7.base[k]??null)]));'
+    );
+    expect(code).toContain(
+      "else{for(const k in held)if(JSON.stringify(rec7.base[k]??null)!==held[k])return 'changed';"
+    );
+    // the builder form runs on the goals and records read under the lock
+    expect(code).toContain(
+      "if(build){const cur=now193(),out=build(cur==null?[]:JSON.parse(cur),JSON.parse(JSON.stringify(rec7.vals)));if(out==null)return 'already';"
+    );
+    expect(code).toContain("if(off193)return 'limited';");
+    // a record the cleanup deleted leaves this page's base too, or its next save is refused
+    expect(code).toContain('{s.delete(k);gone.push(k)}');
+    expect(code).toContain('for(const k of gone)rec7.base[k]=null;');
+  });
+
+  it('should read and write a challenge run list only in its stored shape (P38 review)', () => {
+    expect(code).toContain(
+      "const ch7ok=d=>Array.isArray(d)&&d.every(r=>!!r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.id==='string'&&r.id!=='')&&new Set(d.map(r=>r.id)).size===d.length;"
+    );
+    expect(code).toContain(
+      "if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}"
+    );
+    expect(code).toContain(
+      "if(changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';"
+    );
+  });
+
+  it('should draw again when read-only starts or the goals become unusable (audit B6)', () => {
+    expect(code).toContain("if(ro7!==was||blind7!==blindWas)drawn193='ro7:redraw';");
+  });
+
+  it('should keep the step 13 fixture byte for byte as make.py writes it (audit B7)', () => {
+    const raw = readFileSync(join(__dirname, 'practiceV20.p37.json'), 'utf8');
+    expect(raw).toBe(JSON.stringify(JSON.parse(raw), null, 2) + '\n');
+  });
+
+  it('should send every history write through the typed list, and nothing private (R4)', () => {
+    // the three raw writes are inside the list itself
+    expect(code.match(/history\.(?:push|replace)State\(/g)).toHaveLength(3);
+    const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
+    for (const f of ['m:', 'q:', 'rev:', 'token:', 'adjust:', 'order:', 'name:', 'label:'])
+      expect(types.includes(`,${f}`) || types.startsWith(f), f).toBe(false);
+    expect(code).toContain("const wire7=r=>settle7(clean7({...r,s:r.s==='monthly'?'goal':r.s}));");
+    // Practice history needs no goal (audit B1)
+    expect(code).toContain(
+      "needs7={goal:'uid',results:'uid',guide:'uid',form:'uid',asset:'i',group:'k'}"
+    );
+    // the open sections only on the six screens that restore them (their titles may carry a goal's name elsewhere)
+    expect(code).toContain(
+      "replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})"
+    );
+    // a fractional scroll position comes back (audit B3); the goal screen's search too (B4)
+    expect(code).toContain("y:v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e7,");
+    expect(code).toContain("['catalog','group','goal'].includes(r.s))r.q=m.q");
+    // cleared on erase, on reload, and while masked
+    expect(code).toContain('if(job.reset){\n mem7.clear();');
+    expect(code).toContain('function reload193(erased){mem7?.clear();');
+    expect(code).toContain('if(masked18)mem7.clear()');
+  });
+
+  it('should save no goals it could not read back (Simulation 1 case 7b)', () => {
+    expect(code).toContain('!(x=>shape193(x)&&goodGoals192(x))(JSON.parse(JSON.stringify(v)))');
+    // the record commit too (found while building: a goals record no build could read was saved)
+    expect(code).toContain('if(raw!=null&&!parse193(raw))return false;');
+    // every goals change through the record API re-acknowledges reconciled links (Simulation 2 finding)
+    expect(code).toContain(
+      "if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}"
+    );
+  });
+
+  it('should say the two notices in four languages, never offering a reset', () => {
+    for (const s of [
+      'A newer version of Practice saved your data, and this version cannot change them safely. Your data stay as they are. You can look around; changes are paused.',
+      'Uma versão mais nova do Practice salvou seus dados, e esta versão não consegue alterá-los com segurança. Seus dados continuam como estão. Você pode navegar; as alterações estão pausadas.',
+      'Una versión más reciente de Practice guardó tus datos, y esta versión no puede modificarlos de forma segura. Tus datos siguen tal como están. Puedes navegar; los cambios están en pausa.',
+      'Eine neuere Version von Practice hat deine Daten gespeichert, und diese Version kann sie nicht ohne Risiko ändern. Deine Daten bleiben, wie sie sind. Du kannst dich umsehen; Änderungen sind pausiert.',
+      'Some saved Practice data could not be read. Nothing was overwritten. Goals work as usual; linked steps are paused.',
+      'Alguns dados salvos do Practice não puderam ser lidos. Nenhum dado foi substituído. As metas funcionam normalmente; as etapas vinculadas estão pausadas.',
+      'No se pudieron leer algunos datos guardados de Practice. No se sobrescribió nada. Las metas funcionan como siempre; los pasos vinculados están en pausa.',
+      'Einige gespeicherte Practice-Daten konnten nicht gelesen werden. Nichts wurde überschrieben. Deine Ziele funktionieren wie gewohnt; verknüpfte Schritte sind pausiert.',
+      // one short message for each blocked action, not the whole notice again (audit B5)
+      'As alterações estão pausadas.|Changes are paused.|Los cambios están en pausa.|Änderungen sind pausiert.',
+    ])
+      expect(code).toContain(s);
+    // read-only with goals this build cannot use: the notice and Profile with its erase (audit A1, B6)
+    expect(code).toContain(
+      "if(ro7&&(invalidLocal||blind7)){$('app').innerHTML=R.s==='prefs'?back()+title(profileLabel())+box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(deleteLabel(),'erase18()','wide')):'';note7();return}"
+    );
   });
 });
