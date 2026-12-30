@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Pay upfront, in installments or settle a debt: how to compare",
+    "description": "Compare different uses of the same money: total cost, payments, time, money available and uncertain returns. No single answer fits everybody."
+  },
+  "lesson": {
+    "h1": "In one go or bit by bit?",
+    "readTime": "~5 min read"
+  },
+  "beat1": {
+    "title": "The same money can take more than one path",
+    "body": [
+      "When buying something, it's easy to look only at the size of the monthly payment. If we're thinking of paying all at once, we may look only at the discount. What about the money left over? And where will the next payments come from? Two people looking at exactly the same offer may make different choices.",
+      "There's no need to start with a financial product. How about two simple questions first: what does each path cost, and how much money is needed at each point?"
+    ]
+  },
+  "beat2": {
+    "title": "Let's do the same sum on both sides",
+    "intro": [
+      "Imagine $8,000 available to explore, after setting aside essentials. An item costs $6,000 upfront or, with no down payment and no other costs, 12 monthly payments of $550. **The installment total is $6,600: $600 more.** If both options are paid from the same $8,000, with no returns or other spending, after the 12 months there would be $2,000 left on the upfront path or $1,400 on the installment path. But the money leaves at different dates.",
+      "What if every installment comes from monthly income? In this example, the original $8,000 would remain available if untouched, but $6,600 of income would have gone toward payments over 12 months. Those are two separate amounts. And instead of a purchase, there may be a debt. Imagine a full settlement offer of $4,000 today or ten payments of $450 that would also clear the whole debt, with no other costs. The second total is $4,500, $500 more. Only count the settlement and total if the terms are understood and can be met; confirm the balance, timing, charges and consequences with the creditor.",
+      "These are made-up numbers. We don't know if either option fits your life. Total cost, timing and access to money matter together. An incomplete comparison is not a tie, and does not prove a path is feasible."
+    ]
+  },
+  "beat3": {
+    "title": "What if the money stayed put?",
+    "introNoTool": [
+      "You might wonder: “If I pay in installments and keep the money somewhere it might earn a return, would that change the sums?” It might, but a return isn't guaranteed. In a separate example, if $1,000 stayed invested and untouched for 12 months and lost 10% over that period, $900 would remain. That wouldn't be income to cover payments. Money you can't withdraw when a bill is due doesn't help pay that bill on that date. Avoiding a debt cost and earning a return are different things.",
+      "How about comparing the two paths without returns first? Then, if you like, explore a possible gain or loss over the same period without counting the same money twice. You can experiment with the numbers of a purchase or a debt using paper or a calculator.",
+      "diBoaS does not lend money."
+    ],
+    "toolTagline": "A small monthly payment doesn't tell the whole story.",
+    "afterTool": "What would you like to check first: total cost, where payments come from, or what is left available at each point?",
+    "wrap": [
+      "You don't need to borrow money or invest to do this sum. Real terms can include costs, fees, taxes and risks not shown here. The point is to understand alternatives, without anyone choosing for you."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "In the purchase example, what is the difference between 12 payments of $550 and $6,000 upfront?",
+      "options": ["$550", "$600", "$6,000"],
+      "explanation": "12 × 550 = 6,600; 6,600 − 6,000 = 600. That is the difference in cost in this example; it does not tell you which path fits your life."
+    },
+    "q2": {
+      "question": "What does it mean if money could earn a return while installments are paid?",
+      "options": [
+        "The return will always cover every payment.",
+        "The result depends on assumptions, costs and access; returns may be lower or the amount may lose value.",
+        "Locked-up money will always be available whenever needed."
+      ],
+      "explanation": "A return is uncertain and access depends on the terms. A possible return does not remove the payment obligation."
+    },
+    "reflection": "What information is still missing to compare two paths you have in mind? No need to share personal data.",
+    "share": {
+      "line": "A conversation about looking beyond the monthly payment and comparing uses for the same money."
+    }
+  }
+}

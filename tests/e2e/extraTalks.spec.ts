@@ -1,5 +1,5 @@
 /**
- * The two extra talks (docs #465, plan L26) on the production build: every language at four widths, the extra badge,
+ * The extra talks A and B (docs #465, plan L26) and C and D (docs #482, plan L30) on the production build: every language at four widths, the extra badge,
  * the paired row back and on, the quiz, the calculator panel, the hero focus, axe, and twice-larger text.
  */
 import fs from 'node:fs';
@@ -9,7 +9,12 @@ import { test, expect } from '@playwright/test';
 import { settled } from './helpers/settled';
 
 const LOCALES = ['en', 'pt-BR', 'es', 'de'] as const;
-const TALKS = ['where-saving-can-come-from', 'saving-at-your-pace'] as const;
+const TALKS = [
+  'where-saving-can-come-from',
+  'saving-at-your-pace',
+  'received-money',
+  'money-paths',
+] as const;
 const ROOT = path.resolve(__dirname, '../../packages/i18n/translations');
 const read = (locale: string, ns: string) =>
   JSON.parse(fs.readFileSync(path.join(ROOT, locale, `${ns}.json`), 'utf8'));
@@ -17,6 +22,9 @@ const read = (locale: string, ns: string) =>
 const ROW: Record<(typeof TALKS)[number], [string, string]> = {
   'where-saving-can-come-from': ['/learn/conversations', '/learn/saving-at-your-pace'],
   'saving-at-your-pace': ['/learn/where-saving-can-come-from', '/learn/conversations'],
+  // C: back to all talks, on to D. D: back to C, on to all talks (never across to A or B).
+  'received-money': ['/learn/conversations', '/learn/money-paths'],
+  'money-paths': ['/learn/received-money', '/learn/conversations'],
 };
 
 for (const locale of LOCALES)
@@ -69,6 +77,8 @@ test('answers the quizzes honestly in the four languages, the right answer as ap
   const RIGHT: Record<(typeof TALKS)[number], [number, number]> = {
     'where-saving-can-come-from': [1, 1],
     'saving-at-your-pace': [0, 2],
+    'received-money': [0, 1],
+    'money-paths': [1, 1],
   };
   for (const locale of LOCALES)
     for (const talk of TALKS) {
@@ -100,16 +110,52 @@ test('opens the calculator in place: Money Jobs in A, goal savings in B', async 
   }
 });
 
-const FOCUS: Record<(typeof TALKS)[number], string> = {
-  'where-saving-can-come-from': '50% 35%',
-  'saving-at-your-pace': '50% 24%',
-};
-
-test('keeps the faces in the hero banner and every word inside at twice the text size', async ({
+test('links C quietly to the live Emergency Fund page, and offers D no tool until calculator 12 is live', async ({
   page,
 }) => {
+  for (const locale of LOCALES) {
+    const c = read(locale, 'learn-received-money');
+    await page.goto(`/${locale}/learn/received-money`);
+    await settled(page);
+    await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(0);
+    const link = page.locator('#beat3 a[href*="/tools/"]');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveText(c.beat3.toolLink);
+    expect(new URL((await link.getAttribute('href'))!, page.url()).pathname).toBe(
+      `/${locale}/tools/emergency-fund`
+    );
+
+    const d = read(locale, 'learn-money-paths');
+    await page.goto(`/${locale}/learn/money-paths`);
+    await settled(page);
+    await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(0);
+    await expect(page.locator('#beat3 a[href*="/tools/"]')).toHaveCount(0);
+    const beat3 = (await page.locator('#beat3').textContent()) ?? '';
+    // #482's paper-and-calculator sentence and Talk 6's no-lending sentence show; the tool's own sentence does not.
+    expect(beat3).toContain(d.beat3.introNoTool[2]);
+    expect(beat3).toContain(d.beat3.introNoTool[1].split('. ').at(-1)!.trim());
+    // No text of calculator 12 anywhere in the page, its source included: Next sends a talk's texts to the browser, so
+    // an unshown sentence would still be there (live check of #1207).
+    expect(await page.content()).not.toMatch(
+      /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
+    );
+    expect(beat3).toContain(d.beat3.toolTagline);
+  }
+});
+
+const FOCUS: Partial<Record<(typeof TALKS)[number], string>> = {
+  'where-saving-can-come-from': '50% 35%',
+  'saving-at-your-pace': '50% 24%',
+  'received-money': '50% 26%',
+  'money-paths': '50% 26%',
+};
+
+test('keeps the faces in the hero banner, and every word inside at double zoom', async ({
+  page,
+}) => {
+  // The banner's focus, at phone widths.
   for (const width of [320, 390])
-    for (const talk of TALKS) {
+    for (const talk of Object.keys(FOCUS) as (keyof typeof FOCUS)[]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(`/de/learn/${talk}`);
       await settled(page);
@@ -118,14 +164,31 @@ test('keeps the faces in the hero banner and every word inside at twice the text
         .first()
         .evaluate((img) => getComputedStyle(img).objectPosition);
       expect(position).toBe(FOCUS[talk]);
+    }
+  // Double zoom as a reader sets it (audit of #1207: doubling the root font-size changed nothing, the page sizes text in px).
+  // A 640 or 780 px window at zoom 2 lays the page out at 320 or 390 CSS px, the widths WCAG's reflow asks for.
+  for (const width of [640, 780])
+    for (const talk of TALKS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/de/learn/${talk}`);
+      await settled(page);
       await page.evaluate(() => {
-        document.documentElement.style.fontSize = '200%';
+        document.documentElement.style.zoom = '2';
       });
-      // Every block of text: none wider than its own box, whatever its overflow, and the page no wider than the screen.
+      const doubled = await page
+        .locator('main p')
+        .first()
+        .evaluate(
+          (p) =>
+            p.getBoundingClientRect().height > 0 &&
+            getComputedStyle(document.documentElement).zoom === '2'
+        );
+      expect(doubled).toBe(true);
+      // Every block of text: none wider than its own box, and the page no wider than the screen.
       const cut = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            'main h1, main h2, main h3, main p, main li, main button, main summary'
+            'main h1, main h2, main h3, main p, main li, main button, main summary, main a'
           ),
         ]
           .filter((e) => e.scrollWidth > e.clientWidth + 1)
@@ -133,7 +196,10 @@ test('keeps the faces in the hero banner and every word inside at twice the text
       );
       expect(cut, `${talk} ${width}`).toEqual([]);
       expect(
-        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1
+        ),
+        `${talk} ${width}`
       ).toBe(true);
     }
 });

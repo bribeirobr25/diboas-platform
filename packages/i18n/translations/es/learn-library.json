@@ -24,12 +24,12 @@
     "tools": "{count, plural, one {# calculadora} other {# calculadoras}}"
   },
   "pageIntro": {
-    "conversations": "Nueve charlas que puedes explorar: una serie de siete y dos complementarias. No hace falta seguirlas en orden.",
+    "conversations": "Once charlas que puedes explorar: una serie de siete y cuatro complementarias. No hace falta seguirlas en orden.",
     "stories": "Explora hechos reales y lo que cambiaron, además de ejemplos con cifras inventadas y de escenarios imaginados para el dólar. Nada de esto es una previsión."
   },
   "seo": {
     "conversations": {
-      "title": "Nueve charlas sobre el dinero en el día a día",
+      "title": "Once charlas sobre el dinero en el día a día",
       "description": "Charlas breves y sencillas sobre objetivos, intereses, ahorro, presupuesto y deudas. Léelas en el orden que quieras, con ejemplos y herramientas educativas gratuitas."
     },
     "stories": {
@@ -86,7 +86,9 @@
       "clearing-debt": "pagar deudas préstamo préstamos tarjeta tarjetas de crédito tipo tipos tasa de interés hipoteca descubierto",
       "compound-interest": "crecimiento tipo tipos tasa de interés compuesto",
       "where-saving-can-come-from": "gastos cotidianos ahorro suscripciones ocio pizza dinero disponible",
-      "saving-at-your-pace": "reto de ahorro meta cantidades iguales cantidades distintas fecha empezar"
+      "saving-at-your-pace": "reto de ahorro meta cantidades iguales cantidades distintas fecha empezar",
+      "received-money": "dinero extra herencia paga extraordinaria fondo de emergencia facturas dinero recibido",
+      "money-paths": "al contado a plazos cuotas liquidar deuda comparar costes dinero guardado"
     },
     "tool": {
       "money-jobs": "presupuesto mensual mes gastos sueldo salario ahorrar empresa",

@@ -52,6 +52,14 @@
       "title": "Qual jeito de guardar combina com a sua vida?",
       "line": "Tem mais de um jeito de guardar: você escolhe o que faz sentido, ou deixa para depois."
     },
+    "received-money": {
+      "title": "Recebi um dinheiro, e agora?",
+      "line": "Antes de pensar em onde colocar esse dinheiro, vamos entender o que ele pode fazer pela sua vida."
+    },
+    "money-paths": {
+      "title": "À vista ou aos poucos?",
+      "line": "O preço total é só uma parte da história. Vamos pôr dois caminhos lado a lado?"
+    },
     "extraBadge": "Papo complementar"
   },
   "quiz": {

@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Zusätzliches Geld bekommen? Überlege, was du damit tun könntest",
+    "description": "Schau dir erhaltenes oder erwartetes Geld in Ruhe an, plane den Bedarf für die nächsten Monate und finde heraus, was für andere Vorhaben übrig bleiben könnte."
+  },
+  "lesson": {
+    "h1": "Ich habe Geld bekommen. Und jetzt?",
+    "readTime": "~5 Min. Lesezeit"
+  },
+  "beat1": {
+    "title": "Die Nachricht ist da. Und das Geld?",
+    "body": [
+      "Kennst du eine Nachricht, die deine ganzen Finanzen verändert? Vielleicht ist es ein Bonus bei der Arbeit, eine Erbschaft oder Geld, auf das du noch wartest. Vielleicht möchtest du gleich tausend Pläne machen. Vielleicht lieber gar nichts anfassen. Du musst heute nicht alles entscheiden.",
+      "Geld, das bereits verfügbar ist, ist etwas anderes als Geld, das vielleicht noch kommt. Wenn du noch wartest, kannst du Möglichkeiten durchdenken, ohne Ausgaben einzuplanen, die von diesem Geld abhängen und dich festlegen. Sobald es da ist, schau nach, wie viel nach anfallenden Kosten und Verpflichtungen tatsächlich verfügbar ist."
+    ]
+  },
+  "beat2": {
+    "title": "Welche Aufgaben hat das Geld?",
+    "intro": [
+      "Stell dir eine Person vor, für die bereits 12.000 € verfügbar sind. Bald sind notwendige Rechnungen über 2.000 € fällig, die das Einkommen nicht abdeckt. Stell dir vor, in den vier Monaten danach fehlen zusätzlich jeweils 1.000 €. Das sind 4.000 € zusätzlich zu den 2.000 €. **6.000 € bleiben übrig.**",
+      "Jetzt denkt sie an Unvorhergesehenes. Angenommen, sie hat sich für einen Notgroschen von 5.000 € entschieden und bereits 2.000 € separat zurückgelegt, außerhalb der 12.000 €. Es fehlen 3.000 €. Wenn sie diese 3.000 € aus dem verbleibenden Betrag einplant, bleiben 3.000 € für andere Möglichkeiten übrig. Dasselbe Geld kann nicht zugleich zwei Aufgaben erfüllen. Ein Notgroschen ist für Unvorhergesehenes gedacht, nicht für eine Rechnung, von der du schon weißt.",
+      "Alle Zahlen sind ausgedacht. Für andere Menschen können andere Beträge und Zeiträume passen. Vielleicht bleibt gar nichts übrig. Dringende Schulden, vertragliche Fristen oder andere Kosten können die Rechnung verändern; kläre das, bevor du Verpflichtungen eingehst. Wenn nichts übrig bleibt, weißt du trotzdem besser, wofür das Geld gebraucht wird."
+    ]
+  },
+  "beat3": {
+    "title": "Schritt für Schritt?",
+    "intro": [
+      "Wie wäre es mit drei Notizen? Wie viel ist verfügbar (oder könnte eingehen), wie viel könntest du in den nächsten Monaten brauchen und wie viel könnte die Rücklage ergänzen? Wenn du einen Betrag nicht kennst, lass ihn offen und komm später darauf zurück, statt ihn mit null anzusetzen.",
+      "Mit dem Notgroschen-Rechner kannst du ein Beispiel für eine Rücklage erkunden; er weiß nicht, was du schon hast, und legt oder bewegt kein Geld. Ausgedachte Zahlen reichen."
+    ],
+    "introNoTool": [
+      "Wie wäre es mit drei Notizen? Wie viel ist verfügbar (oder könnte eingehen), wie viel könntest du in den nächsten Monaten brauchen und wie viel könnte die Rücklage ergänzen? Wenn du einen Betrag nicht kennst, lass ihn offen und komm später darauf zurück, statt ihn mit null anzusetzen.",
+      "Du kannst mit Papier oder einem Taschenrechner ein Beispiel für eine Rücklage erkunden. Ausgedachte Zahlen reichen."
+    ],
+    "toolLink": "Ein Notgroschen-Beispiel erkunden",
+    "toolTagline": "Dasselbe Geld kann nicht für zwei Dinge zugleich reichen.",
+    "afterTool": "Wie viel wäre nach dem Einplanen des nötigen Geldes noch frei, wenn überhaupt etwas übrig bliebe?",
+    "wrap": [
+      "Du musst dich nicht für eine Anlage entscheiden, ein Konto eröffnen oder etwas kaufen, um dieses Gespräch abzuschließen. Wenn du zwei Verwendungen für den Rest vergleichen möchtest, ist das ein anderes Gespräch."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Was bleibt im Beispiel von 12.000 €, wenn 2.000 €, 4.000 € und 3.000 € eingeplant werden?",
+      "options": ["3.000 €", "6.000 €", "9.000 €"],
+      "explanation": "12.000 − 2.000 − 4.000 − 3.000 = 3.000. Eingeplantes Geld hat bereits eine Aufgabe."
+    },
+    "q2": {
+      "question": "Was kannst du tun, wenn das Geld noch nicht angekommen ist?",
+      "options": [
+        "Es als verfügbares Guthaben von heute zählen.",
+        "Möglichkeiten erkunden und abwarten, bis klar ist, wie viel wirklich verfügbar ist.",
+        "Davon ausgehen, dass es sicher kommt."
+      ],
+      "explanation": "Eine Erwartung hilft, sich einen Plan vorzustellen, garantiert aber kein heute verfügbares Geld."
+    },
+    "reflection": "Was möchtest du zuerst über Geld verstehen, das du bekommen hast oder vielleicht noch bekommst? Du musst keine persönlichen Beträge angeben.",
+    "share": {
+      "line": "Ein Gespräch darüber, welche Aufgaben Geld bekommen könnte, das eingegangen ist oder vielleicht noch kommt."
+    }
+  }
+}

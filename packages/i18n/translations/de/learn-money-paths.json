@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Sofort zahlen, Raten zahlen oder Schulden begleichen: so vergleichst du",
+    "description": "Vergleiche verschiedene Verwendungen desselben Geldes: Gesamtkosten, Raten, Laufzeit, verfügbares Geld und unsichere Erträge. Es gibt keine Antwort für alle."
+  },
+  "lesson": {
+    "h1": "Alles auf einmal zahlen oder in Raten?",
+    "readTime": "~5 Min. Lesezeit"
+  },
+  "beat1": {
+    "title": "Dasselbe Geld kann verschiedene Wege gehen",
+    "body": [
+      "Wenn wir etwas kaufen, schauen wir manchmal nur darauf, wie hoch die Monatsrate ist. Wenn wir gleich alles bezahlen wollen, sehen wir vielleicht nur den Rabatt. Aber was bleibt dann noch verfügbar? Und woher kommt das Geld für die nächsten Raten? Zwei Menschen können sich beim genau gleichen Angebot unterschiedlich entscheiden.",
+      "Du musst nicht mit einem Finanzprodukt anfangen. Wie wäre es mit zwei einfachen Fragen: Was kostet jeder Weg, und wann wird wie viel Geld gebraucht?"
+    ]
+  },
+  "beat2": {
+    "title": "Rechnen wir auf beiden Seiten gleich",
+    "intro": [
+      "Stell dir vor, nach den notwendigen Ausgaben stehen dir noch 8.000 € für andere Möglichkeiten zur Verfügung. Ein Kauf kostet bei sofortiger Zahlung 6.000 € oder, ohne Anzahlung und weitere Kosten, zwölf Monatsraten zu 550 €. **In Raten kostet er insgesamt 6.600 €: 600 € mehr.** Wenn beide Wege aus denselben 8.000 € bezahlt werden, ohne Erträge oder andere Ausgaben, blieben nach zwölf Monaten bei sofortiger Zahlung 2.000 € oder bei Ratenzahlung 1.400 € übrig. Doch das Geld fließt zu unterschiedlichen Zeitpunkten ab.",
+      "Was, wenn alle Raten aus dem monatlichen Einkommen bezahlt werden? In diesem Beispiel blieben die ursprünglichen 8.000 € verfügbar, wenn sie nicht anderweitig gebraucht würden. Dafür wären in zwölf Monaten 6.600 € aus dem Einkommen in die Raten geflossen. Das sind zwei verschiedene Beträge. Statt um einen Kauf kann es auch um Schulden gehen. Angenommen, eine vollständige Ablösung kostet heute 4.000 €, oder zehn Raten zu 450 € würden die gesamten Schulden ebenfalls begleichen, ohne weitere Kosten. Der zweite Weg kostet 4.500 €, also 500 € mehr. Mit der Ablösung und den Gesamtkosten können wir nur rechnen, wenn die Bedingungen bekannt sind und eingehalten werden können. Saldo, Fristen, Gebühren und Folgen solltest du beim Gläubiger klären.",
+      "Alle Zahlen sind ausgedacht. Wir wissen nicht, ob einer dieser Wege zu deinem Leben passt. Gesamtkosten, Zeit und der Zugriff aufs Geld sind zusammen wichtig. Eine unvollständige Rechnung bedeutet weder Gleichstand noch, dass der Weg machbar ist."
+    ]
+  },
+  "beat3": {
+    "title": "Was, wenn das Geld liegen bleibt?",
+    "introNoTool": [
+      "Vielleicht fragst du dich: „Wenn ich nach und nach zahle und das Geld so lange Erträge bringen könnte, ändert sich dann die Rechnung?“ Das könnte sie, aber Erträge sind nicht garantiert. In einem getrennten Beispiel: Bleiben 1.000 € zwölf Monate unangetastet angelegt und verlieren in dieser Zeit 10%, sind noch 900 € da. Das wäre kein Ertrag, mit dem sich Raten bezahlen lassen. Geld, das am Fälligkeitstag einer Rechnung nicht abgehoben werden kann, hilft an diesem Tag nicht beim Bezahlen. Vermiedene Schuldenkosten und ein Anlageertrag sind zwei verschiedene Dinge.",
+      "Wie wäre es, wenn wir zuerst ohne Erträge vergleichen? Wenn du magst, rechne danach einen möglichen Gewinn oder Verlust über denselben Zeitraum durch, ohne dasselbe Geld doppelt zu zählen. Die Zahlen für einen Kauf oder für Schulden kannst du mit Papier oder einem Taschenrechner ausprobieren.",
+      "diBoaS vergibt keine Kredite."
+    ],
+    "toolTagline": "Eine kleine Rate erzählt nicht die ganze Geschichte.",
+    "afterTool": "Was möchtest du zuerst klären: die Gesamtkosten, woher das Geld für die Raten kommt oder wie viel zu den jeweiligen Zeitpunkten verfügbar wäre?",
+    "wrap": [
+      "Du musst kein Geld leihen oder anlegen, um diese Rechnung zu machen. Echte Verträge können weitere Kosten, Gebühren, Steuern und Risiken enthalten, die hier nicht abgebildet sind. Es geht darum, Möglichkeiten zu verstehen, ohne dass jemand für dich entscheidet."
+    ]
+  },
+  "quiz": {
+    "q1": {
+      "question": "Wie groß ist im Kaufbeispiel der Unterschied zwischen zwölf Raten zu 550 € und 6.000 € bei sofortiger Zahlung?",
+      "options": ["550 €", "600 €", "6.000 €"],
+      "explanation": "12 × 550 = 6.600; 6.600 − 6.000 = 600. Das ist der Kostenunterschied im Beispiel; er sagt dir nicht, welcher Weg zu deinem Leben passt."
+    },
+    "q2": {
+      "question": "Was bedeutet es, wenn das Geld während der Ratenzahlung möglicherweise Erträge bringt?",
+      "options": [
+        "Der Ertrag deckt immer alle Raten.",
+        "Das Ergebnis hängt von Annahmen, Kosten und Zugriff ab; der Ertrag kann geringer ausfallen oder das Geld an Wert verlieren.",
+        "Gebundenes Geld ist jederzeit verfügbar."
+      ],
+      "explanation": "Erträge sind unsicher und der Zugriff hängt von den Bedingungen ab. Mögliche Erträge ändern nichts an der Pflicht, die Raten zu zahlen."
+    },
+    "reflection": "Welche Information fehlt dir noch, um zwei Wege zu vergleichen? Persönliche Angaben sind nicht nötig.",
+    "share": {
+      "line": "Ein Gespräch darüber, nicht nur auf die Monatsrate zu schauen und verschiedene Verwendungen desselben Geldes zu vergleichen."
+    }
+  }
+}

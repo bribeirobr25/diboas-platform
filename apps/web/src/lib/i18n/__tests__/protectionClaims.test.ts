@@ -157,6 +157,11 @@ const REVIEWED: Record<string, { why: string; sha: string }> = {
     why: 'an invented price comparison: the alternative "cubre sus necesidades" (meets their needs); no claim about a currency',
     sha: '00de32ab3c1c95e1',
   },
+  // docs #482: "los ingresos no cubrirán" is income that will not cover the bills, not protection.
+  'es:learn-received-money:beat2.intro.0': {
+    why: 'an invented example: essential bills "que los ingresos no cubrirán" (that income will not cover); no claim about a currency',
+    sha: '314620348e23cda0',
+  },
   // btc-history (plan P18): each text below DENIES a protection claim or states a regulation; none asserts one.
   'en:btc-history-stories:events.new-issuance-is-cut-in-half.sections.whatTheEvidenceDoesNotProve':
     {

@@ -1,5 +1,5 @@
 /**
- * The approved texts of the seven talks and the two extra ones (docs #465), pinned per language (docs #413, `LEARN_WORK.md` section 0).
+ * The approved texts of the seven talks and the four extra ones (docs #465, #482), pinned per language (docs #413, `LEARN_WORK.md` section 0).
  *
  * A fingerprint of every text in a talk's own catalogue, with its name and line from `learn.json`. A swapped, lost, untranslated or edited
  * text changes it. When a text changes ON PURPOSE (approved), update the line this test prints.
@@ -76,6 +76,15 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     'd938ff85e92d2a7b',
     '48c38af7cbfb1a28',
   ],
+  // C and D (docs #482): L30 v3, approved by BAR (package 8224555977); BAR's native read and Legal/Brand approval on
+  // 2026-12-30 (decision record DR-2026-12-30-learn-owner-decisions-a-b-d).
+  'received-money': [
+    '50963008ae42f501',
+    '012c3c4b8e4e2e1e',
+    'ea29ca22f9ef2c71',
+    '060290c67ddeee4f',
+  ],
+  'money-paths': ['fa1dafc5e3e71d94', 'ed23db7d91e55eba', '1ddda2d0cd615db0', 'd2f9cf5891c708b3'],
 };
 
 describe('approved talk texts', () => {

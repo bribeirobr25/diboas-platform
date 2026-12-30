@@ -20,15 +20,15 @@ const openCalculator = (page: Page) =>
   }).toPass();
 
 test.describe('All conversations (/en/learn/conversations)', () => {
-  test('renders the seven talks in three numbered lists, then the two extra ones unnumbered', async ({
+  test('renders the seven talks in three numbered lists, then the four extra ones unnumbered', async ({
     page,
   }) => {
     await page.goto('/en/learn/conversations');
     await settled(page);
     await expect(page.locator('ol > li')).toHaveCount(7);
-    // The extra talks (docs #465): their own list, never numbered.
+    // The extra talks (docs #465, #482): their own list, never numbered.
     await expect(page.locator('main ul[aria-labelledby="learn-group-practice"] > li')).toHaveCount(
-      2
+      4
     );
     const starts = await page
       .locator('main ol')
