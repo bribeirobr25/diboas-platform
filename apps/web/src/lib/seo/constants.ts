@@ -396,22 +396,22 @@ export const PAGE_SEO_CONFIG = {
   },
   // The four Challenges with Adelaide (docs #458 to #462): tools-resources.json › challenges.<id>.seo; English fallback.
   'tools/resources/a-little-at-a-time': {
-    title: 'A little at a time: free saving challenge (PDF)',
+    title: 'A little at a time: free savings challenge (PDF)',
     description: 'Break a goal into small deposits that fit your life. At your own pace.',
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
   },
   'tools/resources/at-my-own-pace': {
-    title: 'At my own pace: free saving challenge (PDF)',
+    title: 'At my own pace: free savings challenge (PDF)',
     description: 'Choose between different amounts, depending on what fits your life.',
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
   },
   'tools/resources/a-plan-to-get-there': {
-    title: 'A plan to get there: free saving challenge (PDF)',
+    title: 'A plan to get there: free savings challenge (PDF)',
     description: 'Choose a date and find a pace that works for your goal.',
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
   },
   'tools/resources/four-weeks-to-get-started': {
-    title: 'Four weeks to get started: a free money challenge (PDF)',
+    title: 'Four weeks to get started: free money challenge (PDF)',
     description:
       'Four small conversations to think about money more calmly, without needing a goal.',
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],

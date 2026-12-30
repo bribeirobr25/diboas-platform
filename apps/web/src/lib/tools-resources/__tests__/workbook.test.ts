@@ -159,7 +159,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '84bfa71ae582c21b9832eeb3d68d94635b8618b608fd0a5d5b4e3bca335df8db',
     workbook: '40de6152300fc305894d2f76960df4bf7ec3b417be4e9d876aa167e808bae597',
     savingSpace: '57816b604dd056c4a6bf7488f84c4a83ec4c1a928721e44cfc150027afbf31f6',
-    challenges: 'a140c9077db449e1409b6bad2149003ecbc76d500ccda868c78823f9512720fa',
+    challenges: 'f40232a385565e69e0b64f2500ad47f195e267cb6d42becab49345ae874634f2',
   },
   'pt-BR': {
     seo: '1b1896d9a52fc2b86d42cd5068f614500d8fe189ad6ca876b4a6823688a8a45e',
@@ -167,7 +167,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '4350547199c54829dc177cab6bbba9928f724ceca83d020d9220262b72930b0c',
     workbook: '4e8fefe4ebef0cebc5d332e86a541a18096f956a5f39eb917b25cb0d6e637856',
     savingSpace: '12784d00f3886ca3c46525dae2e877f903a5741db22044835ffcd55615d471e7',
-    challenges: 'a6b77afa2b685f11b0be12c88b2db102ffb91b23b5aea0197dbb01350e02c0a4',
+    challenges: '3bf44c623cde66ae83864de529abf5cd512081f311bd5b802779adc5fbb33710',
   },
   es: {
     seo: '4e8635d28bd99e64e37af41a862a533e8fb526a9ec4e1852a739403ed81a9b61',
@@ -175,7 +175,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'e4cf9e8f2452bfeb00c52acfb16ab728b48458023b77d3a33f2e94193e415e35',
     workbook: '6d991fdd7bfb445ff798cd093d4acb66164a89e62a9f4e19dc9bbb78c4f81754',
     savingSpace: 'dc3d7b448221dbf2837855a01a54d0528708748d62fdb6791a3c7cb5fbbd8ae0',
-    challenges: '1d8067b625f522b0af64375e3eb8ae4f2e114540b68f0793433817f7c99ad2b1',
+    challenges: 'cf0115ebe2ff7aa65073f69aed5b4040aeb02bc54bf05deceedcaeefbb6749fe',
   },
   de: {
     seo: 'ae0a2d2be7b6c0c98e13ed48c0a9879ae5b30049d38c18338d22bb782871c1b8',
@@ -183,7 +183,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'd11b9c2604bf004433cbbb6bd3b9267bffc2b99aa69dea44aec67ececfc413a3',
     workbook: '70358aa92e1659adb12dabfa0f3d1032537f9b723fcc31650c5e6fee52c0510e',
     savingSpace: '3cce2db55b93ba14fecbb6bfb15b82de2f950ec55e4cbbdc1e91f020b8109208',
-    challenges: 'cf53c23a11c4fb3f37f3492a7b11fca57c50246c7ab7dfdba39903fa8352056e',
+    challenges: '68dd9308d74fccf04f01f97428c3225bfd82048699f9f2ecba19b96c427258c0',
   },
 };
 const REVIEWED_PICTURES: Record<
@@ -636,7 +636,19 @@ describe('the registrations', () => {
           'subtitle',
           'title',
         ]);
+      for (const id of ids)
+        expect(Object.keys(blocks[id].seo).sort(), `${l} ${id} seo`).toEqual([
+          'description',
+          'title',
+        ]);
     }
+  });
+
+  it('should list every challenge in the challenges group, and sample one in the audits', () => {
+    for (const r of RESOURCES) expect(r.group === 'challenges', r.id).toBe(r.texts === 'challenge');
+    expect(RESOURCES.some((r) => r.id === 'a-little-at-a-time' && r.group === 'challenges')).toBe(
+      true
+    );
   });
 
   it('should keep the file list out of browser code', () => {

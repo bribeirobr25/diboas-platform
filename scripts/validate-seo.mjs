@@ -205,6 +205,12 @@ for (const loc of LOCALES) {
     ['where-could-this-money-come-from', 'savingSpace', resources.savingSpace],
     ...Object.entries(resources.challenges ?? {}).map(([id, b]) => [id, `challenges.${id}`, b]),
   ];
+  // Every resource page in PAGE_SEO_CONFIG (the registry's, checked in WORKBOOK-1) has its block in this language.
+  for (const key of Object.keys(entries).filter((k) => k.startsWith('tools/resources/'))) {
+    const id = key.slice('tools/resources/'.length);
+    if (id !== 'adelaide-money-workbook' && !blocks.some(([b]) => b === id))
+      errors.push(`${loc}/tools-resources.json: no block for ${key}`);
+  }
   for (const [id, name, block] of blocks) {
     const at = `${loc}/tools-resources.json ${name}`;
     const { title = '', description = '' } = block?.seo ?? {};

@@ -320,7 +320,10 @@ const FACTS_C4: typeof FACTS = {
   es: ['PDF · 89 KB · Español', 'PDF · 79 KB · Español'],
   de: ['PDF · 89 KB · Deutsch', 'PDF · 79 KB · Deutsch'],
 };
-/** Every resource: each page's own texts, heading and search texts; the shared lines are the first workbook's. */
+/**
+ * Every resource: each page's own texts, heading and search texts; the shared lines are the first workbook's. A
+ * challenge's heading reads "title: line": the colon is for screen readers only (R2 audit).
+ */
 const RESOURCES = [
   {
     path: PAGE,
@@ -344,7 +347,7 @@ const RESOURCES = [
     facts: FACTS_C1,
     own: (t: Texts) => t.challenges['a-little-at-a-time'],
     heading: (t: Texts) =>
-      `${t.challenges['a-little-at-a-time'].title} ${t.challenges['a-little-at-a-time'].subtitle}`,
+      `${t.challenges['a-little-at-a-time'].title}: ${t.challenges['a-little-at-a-time'].subtitle}`,
     seo: (t: Texts) => t.challenges['a-little-at-a-time'].seo,
   },
   {
@@ -353,7 +356,7 @@ const RESOURCES = [
     facts: FACTS_C2,
     own: (t: Texts) => t.challenges['at-my-own-pace'],
     heading: (t: Texts) =>
-      `${t.challenges['at-my-own-pace'].title} ${t.challenges['at-my-own-pace'].subtitle}`,
+      `${t.challenges['at-my-own-pace'].title}: ${t.challenges['at-my-own-pace'].subtitle}`,
     seo: (t: Texts) => t.challenges['at-my-own-pace'].seo,
   },
   {
@@ -362,7 +365,7 @@ const RESOURCES = [
     facts: FACTS_C3,
     own: (t: Texts) => t.challenges['a-plan-to-get-there'],
     heading: (t: Texts) =>
-      `${t.challenges['a-plan-to-get-there'].title} ${t.challenges['a-plan-to-get-there'].subtitle}`,
+      `${t.challenges['a-plan-to-get-there'].title}: ${t.challenges['a-plan-to-get-there'].subtitle}`,
     seo: (t: Texts) => t.challenges['a-plan-to-get-there'].seo,
   },
   {
@@ -371,7 +374,7 @@ const RESOURCES = [
     facts: FACTS_C4,
     own: (t: Texts) => t.challenges['four-weeks-to-get-started'],
     heading: (t: Texts) =>
-      `${t.challenges['four-weeks-to-get-started'].title} ${t.challenges['four-weeks-to-get-started'].subtitle}`,
+      `${t.challenges['four-weeks-to-get-started'].title}: ${t.challenges['four-weeks-to-get-started'].subtitle}`,
     seo: (t: Texts) => t.challenges['four-weeks-to-get-started'].seo,
   },
 ] as const;
@@ -484,6 +487,8 @@ for (const r of RESOURCES)
         read(locale, 'common').navigation.landing.learn
       );
       await expect(page.locator(`article a[href="/${locale}/tools"]`)).toHaveText(w.back);
+      // Nothing empty left behind (a challenge has no separate description, R2 audit).
+      await expect(page.locator('article p:empty')).toHaveCount(0);
       // The compact closing: one disclosure after the buttons, closed, opened from the keyboard; the education line
       // stays in view.
       const help = page.locator('article details');
@@ -577,6 +582,12 @@ for (const locale of LOCALES) {
       await expect(items.nth(n)).toHaveAccessibleName(t.challenges[id].title);
     }
     await expect(group.locator('img')).toHaveCount(0);
+    // On Free resources, the full items: a small cover and the cover line each.
+    await open(page, `/${locale}/tools?view=resources`);
+    const full = page.locator('#free-resources-challenges').locator('..');
+    await expect(full.locator('img')).toHaveCount(4);
+    for (const id of CHALLENGE_IDS)
+      await expect(full.getByText(t.challenges[id].subtitle, { exact: true })).toBeVisible();
     const links = views(page, locale).getByRole('link');
     expect(
       await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))
@@ -592,6 +603,7 @@ for (const locale of LOCALES) {
     for (const route of [
       PAGE,
       PAGE2,
+      '/tools/resources/four-weeks-to-get-started',
       '/tools',
       '/tools?view=calculators',
       '/tools?view=resources',
@@ -778,6 +790,8 @@ test('should pass the accessibility check on the page and the three views', asyn
     `/de${PAGE}`,
     `/es${PAGE2}`,
     `/de${PAGE2}`,
+    '/de/tools/resources/a-little-at-a-time',
+    '/pt-BR/tools/resources/four-weeks-to-get-started',
     '/en/tools',
     '/de/tools?view=calculators',
     '/es/tools?view=resources',

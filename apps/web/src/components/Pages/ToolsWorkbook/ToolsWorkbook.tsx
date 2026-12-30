@@ -51,7 +51,12 @@ export function ToolsWorkbook({ resource, locale, messages }: ToolsWorkbookProps
           <p className={styles.kind}>{own('kind')}</p>
           <h1 className={styles.title}>
             {title}
-            {separator}
+            {/* A stacked title without its own closing mark gets a pause for screen readers only (R2 audit). */}
+            {separator === ' ' && !/[?!.]$/.test(title) ? (
+              <span className="sr-only">: </span>
+            ) : (
+              separator
+            )}
             {/* After a question, the subtitle is a sentence of its own: its own line, smaller (docs #460). */}
             <span className={separator === ' ' ? styles.subtitleLine : styles.subtitle}>
               {subtitle}
@@ -101,7 +106,8 @@ export function ToolsWorkbook({ resource, locale, messages }: ToolsWorkbookProps
             </p>
           </Disclosure>
           {/* After the buttons, so that a short phone screen shows the first one above the cookie bar. */}
-          <p className={styles.about}>{own('about')}</p>
+          {/* A challenge has no separate description: its cover line is the heading's second line (plan L32). */}
+          {own('about') ? <p className={styles.about}>{own('about')}</p> : null}
           <div className={styles.notes}>
             <p>{t('education')}</p>
           </div>

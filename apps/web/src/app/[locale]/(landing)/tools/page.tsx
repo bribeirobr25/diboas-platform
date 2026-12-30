@@ -191,7 +191,6 @@ export default async function ToolsLandingPage({ params, searchParams }: ToolsPa
           resources: {
             title: resource('views.materials'),
             intro: resource('intro'),
-            // The first workbook's card shows its whole name, as before; a question stands alone.
             cards: RESOURCES.filter((r) => r.group === 'workbooks').map(toCard),
             group: {
               title: resourceText(CHALLENGES[0], resourceMessages, 'kind'),
