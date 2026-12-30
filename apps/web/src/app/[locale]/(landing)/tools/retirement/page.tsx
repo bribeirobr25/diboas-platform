@@ -41,6 +41,7 @@ export default async function RetirementToolPage({ params }: LocalePageProps) {
       <StructuredData data={[structuredData]} />
       <ToolPage toolKey="retirement" locale={locale} pageMessages={pageMessages}>
         <CompoundInterestCalculator
+          toolKey="retirement"
           engine="tool"
           initialInput={{
             amount: defaults.amount[locale],

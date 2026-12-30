@@ -92,8 +92,8 @@ describe('computeScenarioMonths — testable in isolation (C17 close)', () => {
     expect(months!).toBeLessThan(TIMELINE_MAX_MONTHS);
   });
 
-  it('lump-sum loop cap aligns with TIMELINE_MAX_MONTHS (C15 close)', () => {
-    // A near-zero rate against a far target → loop maxes out at 1200 / 12 = 100 years.
+  it('growth-only cap aligns with TIMELINE_MAX_MONTHS (C15 close)', () => {
+    // A near-zero rate against a far target → not reached within 1,200 months.
     const months = computeScenarioMonths({
       target: 1e15,
       initialAmount: 100,
@@ -102,6 +102,76 @@ describe('computeScenarioMonths — testable in isolation (C17 close)', () => {
     });
     expect(months).toBeNull();
     expect(TIMELINE_MAX_MONTHS).toBe(1200);
+  });
+});
+
+// An independent oracle (L33 A1, docs #560): plain month-by-month growth at the effective monthly rate
+// (1 + r)^(1/12) - 1, written here rather than imported, so the product code cannot agree with itself.
+function oracleMonths(
+  start: number,
+  target: number,
+  annualRate: number,
+  monthly = 0
+): number | null {
+  if (target <= start) return 0;
+  const i = Math.pow(1 + annualRate, 1 / 12) - 1;
+  let balance = start;
+  for (let m = 1; m <= TIMELINE_MAX_MONTHS; m++) {
+    balance = balance * (1 + i) + monthly;
+    if (balance >= target) return m;
+  }
+  return null;
+}
+
+describe('computeScenarioMonths — growth only counts months, not whole years (L33 A1)', () => {
+  const growth = (initialAmount: number, target: number, annualRate: number) =>
+    computeScenarioMonths({ target, initialAmount, monthlyContribution: 0, annualRate });
+
+  it('should give 88 months for 10,000 to 20,000 at an annual rate of 0.1 with no monthly saving', () => {
+    expect(growth(10_000, 20_000, 0.1)).toBe(88);
+    expect(oracleMonths(10_000, 20_000, 0.1)).toBe(88);
+  });
+
+  it('should give 1 month for 1,000 to 1,001 at an annual rate of 0.07', () => {
+    expect(growth(1_000, 1_001, 0.07)).toBe(1);
+  });
+
+  it('should equal the independent oracle across starts, targets and rates', () => {
+    for (const start of [1, 250, 10_000, 1_000_000])
+      for (const factor of [1.0001, 1.01, 1.5, 2, 3, 10])
+        for (const rate of [0.005, 0.03, 0.07, 0.1, 0.25])
+          expect(growth(start, start * factor, rate), `${start}×${factor} at ${rate}`).toBe(
+            oracleMonths(start, start * factor, rate)
+          );
+  });
+
+  it('should not round a target reached mid-year up to the next whole year', () => {
+    const months = growth(10_000, 20_000, 0.1)!;
+    expect(months % 12).not.toBe(0);
+  });
+
+  it('should keep 0 for a target already reached, and null for no rate, no start or beyond 1,200 months', () => {
+    expect(growth(5_000, 5_000, 0.07)).toBe(0);
+    expect(growth(5_000, 6_000, 0)).toBeNull();
+    expect(growth(5_000, 6_000, -0.02)).toBeNull();
+    expect(growth(0, 6_000, 0.07)).toBeNull();
+    expect(growth(100, 1e15, 0.001)).toBeNull();
+  });
+
+  it('should leave the recurring path as it was (same oracle with a monthly saving)', () => {
+    for (const [start, target, rate, monthly] of [
+      [0, 10_000, 0.1, 100],
+      [2_000, 50_000, 0.07, 350],
+      [500, 3_000, 0.03, 25],
+    ] as const)
+      expect(
+        computeScenarioMonths({
+          target,
+          initialAmount: start,
+          monthlyContribution: monthly,
+          annualRate: rate,
+        })
+      ).toBe(oracleMonths(start, target, rate, monthly));
   });
 });
 

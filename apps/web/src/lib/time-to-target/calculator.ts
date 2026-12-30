@@ -15,17 +15,15 @@
  * emergency-fund variant passes the locale's `average5y` inflation
  * (inflation-adjusted). Never collapse behind `inflationAdjusted: boolean`.
  *
- * C15 close (cap alignment): `computeScenarioMonths` lump-sum loop and
- * `monthsToInflationAdjustedTarget` internal cap both bottom out at
- * `TIMELINE_MAX_MONTHS = 1200`. Single shared constant; both paths agree on
- * what "unreachable" means.
+ * C15 close (cap alignment): both paths of `computeScenarioMonths` run through
+ * `monthsToInflationAdjustedTarget`, whose cap is `TIMELINE_MAX_MONTHS = 1200`
+ * (since L33 A1 the growth-only path no longer has a yearly loop of its own).
  *
  * SDK readiness: consumes `MarketDataSnapshot` — no direct constants imports.
  */
 
 import {
   createHedgedRateTransformer,
-  calculateLumpSum,
   monthsToInflationAdjustedTarget,
   resolveHorizonMatchedDepreciation,
 } from '@/lib/market-data/formulas';
@@ -99,16 +97,10 @@ export function computeScenarioMonths(args: {
 }): number | null {
   const { target, initialAmount, monthlyContribution, annualRate } = args;
   if (target <= initialAmount) return 0;
-  if (monthlyContribution <= 0) {
-    // Lump-sum-only path: solve year-by-year via `calculateLumpSum`.
-    if (initialAmount <= 0 || annualRate <= 0) return null;
-    const maxYears = TIMELINE_MAX_MONTHS / 12;
-    for (let years = 1; years <= maxYears; years++) {
-      const fv = calculateLumpSum(initialAmount, annualRate, 0, years).nominalFV;
-      if (fv >= target) return years * 12;
-    }
-    return null;
-  }
+  // Growth only (no monthly contribution): month by month, like the recurring path, with the same effective
+  // monthly rate. It used to count whole years and returned 96 months for a target reached in month 88
+  // (L33 A1, docs #560).
+  if (monthlyContribution <= 0 && (initialAmount <= 0 || annualRate <= 0)) return null;
   try {
     return monthsToInflationAdjustedTarget(
       target,

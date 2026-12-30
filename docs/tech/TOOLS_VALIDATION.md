@@ -23,7 +23,7 @@
 | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **default**                                                                                                          | The values a user sees on first load (per-locale `*_DEFAULTS` constants).                                                                                       |
 | **happy-path / happy-\_ / longer-horizon / mode-comparison / phase-h-_**                                             | Realistic user interactions: changing one input within typical ranges, comparing modes, exercising different scenarios.                                         |
-| **edge-min / edge-max**                                                                                              | Boundary values from `INPUT_BOUNDS` (0.01 min, 1B max for amount; 1y min, 40y max for years).                                                                   |
+| **edge-min / edge-max**                                                                                              | Per tool from the code (§ Input bounds per tool); `INPUT_BOUNDS` (0.01–1B, 1–40 y) is the compound family only.                                                 |
 | **edge-bank-vs-inflation / edge-unreachable / edge-fast**                                                            | Mathematical extremes that test the iterative solvers (`monthsToInflationAdjustedTarget` with 1200-month cap).                                                  |
 | **edge-boundary-24mo**                                                                                               | The `selectInflationRate` boundary where horizon ≤ 24mo uses `.current` and > 24mo uses `.average5y` — a real discontinuity worth verifying.                    |
 | **edge-zero / edge-long / edge-data-floor / edge-growth-only / edge-recent / edge-no-fee / edge-instant / edge-usd** | Specific edge cases per tool.                                                                                                                                   |
@@ -94,6 +94,16 @@ The "5y / 10y / full-series CAGR" columns are the live retrospective values deri
 | TLT NAV                       |  $84.21 | iShares May 21               |
 | SPY adjusted close (May 2026) | $745.64 | Yahoo Finance                |
 | QQQ adjusted close            | $717.54 | Yahoo Finance                |
+
+### Input bounds per tool (the code is the truth; corrected 2026-12-30, L33 A3, docs #560)
+
+| Tool                                        | Bounds in the code                                                                                                                                                      | Source                                                                                                                                                             |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Compound Interest, Retirement, Goal Savings | amount 0.01–1,000,000,000; years 1–40                                                                                                                                   | `lib/compound-interest/constants.ts` `INPUT_BOUNDS`                                                                                                                |
+| Time-to-Target                              | target and starting amount 0–100,000,000; contribution 0–1,000,000; not reached beyond 1,200 months (since L33 A1 also on the growth-only path, counted month by month) | `components/Sections/TimeToTargetCalculator/TimeToTargetCalculator.tsx` `AMOUNT_MAX`, `CONTRIBUTION_MAX`; `lib/time-to-target/calculator.ts` `TIMELINE_MAX_MONTHS` |
+| Currency Depreciation                       | 17 currencies in the selector: USD plus 16                                                                                                                              | `components/Sections/CurrencyDepreciationCalculator/CurrencyDepreciationCalculator.tsx` (header)                                                                   |
+
+The public site's standard currency per interface language is USD (en), BRL (pt-BR) and EUR (es, de). Inflation Impact's country selector and Currency Depreciation's 17 codes are the exceptions. Practice uses its own 16-currency set: an intended, contextual difference (docs #560, A4).
 
 ### Tool-specific defaults (`apps/web/src/lib/tools/constants.ts`)
 
