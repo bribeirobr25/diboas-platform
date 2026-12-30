@@ -11,6 +11,7 @@ import { toolNeighbours } from '../neighbours';
 
 const ORDER = [
   'money-jobs',
+  'payment-paths',
   'compound-interest',
   'retirement',
   'goal-savings',

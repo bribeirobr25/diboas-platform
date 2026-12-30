@@ -1,0 +1,123 @@
+{
+  "seo": {
+    "title": "Calculadora gratuita: ¿al contado o a plazos?",
+    "description": "Compara pagos al contado, cuotas y liquidación de deudas con costes y saldos de ejemplo. Sin recomendaciones."
+  },
+  "hero": {
+    "kicker": "Comparador de pagos",
+    "headline": "¿Al contado o a plazos?",
+    "subtitle": "Comparemos dos formas de pagar lo mismo y veamos qué cambia en tu ejemplo."
+  },
+  "landing": {
+    "cardTitle": "¿Al contado o a plazos?",
+    "cardTagline": "Compara formas de pagar"
+  },
+  "lessonLink": {
+    "label": "Continúa la charla con Adelaide",
+    "href": "/learn/money-paths",
+    "linkText": "Lee: ¿Pagar de una vez o a plazos?"
+  },
+  "disclaimer": "Ejemplo educativo, no es asesoramiento financiero ni oferta de crédito. No se mueve dinero. Comprueba las condiciones reales antes de decidir.",
+  "mode": {
+    "question": "¿Qué quieres comparar?",
+    "purchase": "Comprar algo",
+    "debt": "Pagar una deuda"
+  },
+  "input": {
+    "currency": "Moneda del ejemplo",
+    "example": "Este es un ejemplo. Puedes cambiar las cantidades.",
+    "A": "¿Cuánto dinero tienes para este ejemplo? (opcional)",
+    "P": "Precio al contado",
+    "L": "Importe que aún debes",
+    "Q": "Importe para liquidar hoy (si lo sabes)",
+    "assumeL": "Usar el saldo como ejemplo de liquidación",
+    "quoteNote": "Una oferta real puede ser distinta.",
+    "D": "Entrada hoy",
+    "partial": "Pago parcial hoy, con nuevas cuotas indicadas",
+    "p": "Importe de la cuota mensual",
+    "N": "Número de cuotas mensuales",
+    "H": "Periodo de comparación (meses)",
+    "Hhelp": "Déjalo en blanco para usar el número de cuotas.",
+    "partialPeriod": "Aún no sé durante cuánto tiempo pagaría.",
+    "zeroConfirm": "Confirmo que la cuota es cero en el ejemplo.",
+    "repeatAssumption": "En este ejemplo, supongo esta cuota durante {month} meses. No sé si ahí termina la deuda."
+  },
+  "funding": {
+    "question": "¿De dónde saldrían las cuotas?",
+    "income": "Ingresos mensuales",
+    "money": "Dinero disponible",
+    "mixed": "Un poco de ambos",
+    "unknown": "Aún no lo sé",
+    "I": "Parte de cada cuota pagada con ingresos",
+    "extra": "¿De dónde saldría este coste adicional?",
+    "help": "Los ingresos usados aquí son independientes del importe inicial; esto no dice si el plan cabe en tu presupuesto."
+  },
+  "details": {
+    "toggle": "¿Quieres detallar más el ejemplo?",
+    "costNow": "Otros costes no incluidos, si pagas al contado",
+    "costLater": "Otros costes no incluidos, si pagas a plazos",
+    "timing": "¿Cuándo se pagaría ese coste?",
+    "today": "Hoy",
+    "last": "En el último mes",
+    "month": "Mes aproximado",
+    "monthLabel": "Mes (1 a 600)",
+    "unknown": "Aún no sé cuándo",
+    "balloon": "Pago final adicional (si lo hay)",
+    "noDuplicate": "No vuelvas a contar costes ya incluidos en el precio o las cuotas."
+  },
+  "debt": {
+    "question": "¿Cómo terminarían la deuda las cuotas?",
+    "full": "Las cuotas indicadas liquidarían toda la deuda si se pagaran según el ejemplo.",
+    "principalOnly": "En este ejemplo no hay intereses ni comisiones; los pagos reducen el saldo.",
+    "unknown": "Aún no lo sé",
+    "advice": "Si un pago está atrasado o no resulta asequible, un servicio local fiable de orientación sobre deudas puede ayudar a entender las opciones."
+  },
+  "output": {
+    "title": "Mira los dos caminos",
+    "now": "Pagar al contado",
+    "later": "Pagar a plazos",
+    "groupCost": "Cuánto cuesta",
+    "groupMoney": "De dónde sale el dinero",
+    "period": "Los dos caminos: el mismo dinero inicial y {month, plural, one {el mismo # mes} other {los mismos # meses}}, en {currency}.",
+    "costThrough": "Coste hasta el mes {month}",
+    "full": "Coste total (si se conoce)",
+    "today": "Cuánto saldría hoy",
+    "monthly": "Cuota mensual",
+    "monthlyTimes": "{amount} × {count}",
+    "perMonth": "{amount} al mes",
+    "none": "Ninguna",
+    "leftToday": "Dinero inicial restante hoy",
+    "income": "De los ingresos durante el periodo",
+    "leftAtH": "Dinero inicial restante al final del periodo",
+    "debt": "Deuda restante (si se puede calcular)",
+    "unknownCell": "Desconocido",
+    "shortCell": "No cubierto",
+    "gapNow": "Faltarían {amount} hoy en este ejemplo.",
+    "gapMonth": "En el mes {month}, faltarían {amount} en este ejemplo.",
+    "balanceNote": "Mostramos lo que queda del importe inicial, no todo lo que posees.",
+    "knownTiming": "El coste se conoce, pero no se ha indicado cuándo se pagará.",
+    "noFull": "Aún no sabemos el coste total o cuándo termina la deuda.",
+    "approx": "Este es un ejemplo aproximado. Comisiones, impuestos y otros costes pueden cambiar el resultado."
+  },
+  "difference": {
+    "fullMore": "En este ejemplo, pagar a plazos cuesta {amount} más que pagar al contado, en el plazo completo.",
+    "fullLess": "En este ejemplo, pagar a plazos cuesta {amount} menos que pagar al contado, en el plazo completo.",
+    "fullSame": "En este ejemplo, los dos caminos cuestan lo mismo en el plazo completo.",
+    "periodMore": "En este ejemplo, solo en {month, plural, one {el primer mes} other {los primeros # meses}}, pagar a plazos cuesta {amount} más que pagar al contado. No es el plazo completo.",
+    "periodLess": "En este ejemplo, solo en {month, plural, one {el primer mes} other {los primeros # meses}}, pagar a plazos cuesta {amount} menos que pagar al contado. No es el plazo completo.",
+    "periodSame": "En este ejemplo, solo en {month, plural, one {el primer mes} other {los primeros # meses}}, los dos caminos cuestan lo mismo. No es el plazo completo.",
+    "hiddenIncomplete": "La diferencia de coste no se muestra: algunos costes son desconocidos.",
+    "hiddenTiming": "La diferencia de coste no se muestra: un coste aún no tiene fecha de pago."
+  },
+  "errors": {
+    "missing": "Completa los datos que faltan o elige un ejemplo.",
+    "invalid": "Comprueba el formato y los límites de las cantidades.",
+    "inconsistent": "Estas cantidades no forman un plan coherente. Revisa las cuotas y el importe indicado."
+  },
+  "currency": {
+    "change": "¿Otra moneda? Confirma los importes de nuevo. No hemos hecho ninguna conversión."
+  },
+  "action": {
+    "reset": "Volver al ejemplo inicial"
+  }
+}

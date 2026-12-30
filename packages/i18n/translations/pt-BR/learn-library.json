@@ -66,6 +66,7 @@
   },
   "toolLines": {
     "money-jobs": "Explore renda, despesas essenciais e o que pode sobrar.",
+    "payment-paths": "Compare pagar à vista com pagar parcelado.",
     "compound-interest": "Veja como as hipóteses mudam os números.",
     "goal-savings": "Explore um valor e um prazo.",
     "retirement": "Explore um exemplo de guardar dinheiro por muitos anos.",
@@ -92,6 +93,7 @@
     },
     "tool": {
       "money-jobs": "orçamento mensal mês gastos despesas renda salário guardar empresa",
+      "payment-paths": "parcela parcelas à vista quitação dívida",
       "compound-interest": "crescimento taxa taxas de juros investir investimento investimentos",
       "inflation-impact": "preços sobem subir aumento custo de vida",
       "currency-depreciation": "dólar euro real peso câmbio moeda moedas",

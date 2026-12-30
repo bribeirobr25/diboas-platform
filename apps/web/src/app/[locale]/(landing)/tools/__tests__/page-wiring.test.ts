@@ -83,6 +83,13 @@ describe('Tool page-wiring smoke tests', () => {
     });
   });
 
+  describe('payment-paths', () => {
+    const src = pageSource('payment-paths');
+    it('renders PaymentPathsCalculator', () => {
+      expect(src).toMatch(/PaymentPathsCalculator/);
+    });
+  });
+
   describe('time-to-target', () => {
     const src = pageSource('time-to-target');
     it('renders TimeToTargetCalculator', () => {

@@ -2,7 +2,8 @@
  * The approved texts of the Learn start page and its areas (docs #412), pinned per language: a swapped, lost,
  * untranslated or edited text changes a fingerprint. The words the search knows are not here; `questions.ts` guards them.
  * When a text changes ON PURPOSE (approved), update the line this test prints. 2026-12-30: the counts eleven and four,
- * and the cards of talks C and D (docs #482, plan L30 v3, BAR's approval 8224555977).
+ * and the cards of talks C and D (docs #482, plan L30 v3, BAR's approval 8224555977). 2026-12-31: calculator 12's
+ * line (plan L29 B2, BAR's overnight delegation, docs #515 8234930320; AI-assisted wording, not a native pass).
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -18,10 +19,10 @@ const flat = (node: unknown, path = ''): string[] =>
     : [`${path}=${String(node)}`];
 
 it.each([
-  ['en', '43f1560d7c5d950a', '85f4dbbdfd5c674b'],
-  ['pt-BR', 'c3ae087a64130e6d', 'e2fc8b53d7890e00'],
-  ['es', '508ad231fb03444a', 'e7a1e31063c07c28'],
-  ['de', '58df07d0d4466183', 'b08d4a773f5fc31b'],
+  ['en', '9088c0c1b4475ada', '85f4dbbdfd5c674b'],
+  ['pt-BR', 'b3ece06dfc58bd08', 'e2fc8b53d7890e00'],
+  ['es', 'c10f33d65dd51077', 'e7a1e31063c07c28'],
+  ['de', 'dbde5daa585b7974', 'b08d4a773f5fc31b'],
 ])('should say what was approved in %s', (locale, library, learn) => {
   const print = (ns: string) => {
     const texts = Object.entries(

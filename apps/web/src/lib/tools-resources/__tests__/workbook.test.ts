@@ -632,7 +632,7 @@ describe('the registrations', () => {
       'a-plan-to-get-there',
       'four-weeks-to-get-started',
     ]);
-    expect(SHIPPED_TOOLS).toHaveLength(11);
+    expect(SHIPPED_TOOLS).toHaveLength(12);
     for (const r of RESOURCES) expect(SHIPPED_TOOLS as readonly string[]).not.toContain(r.id);
   });
 

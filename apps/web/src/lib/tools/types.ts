@@ -24,7 +24,8 @@ export type ToolKey =
   | 'card-fees'
   | 'idle-cash'
   | 'asset-history'
-  | 'money-jobs';
+  | 'money-jobs'
+  | 'payment-paths';
 
 /** Section grouping shown on the /tools landing (per Q9 — Option B). */
 export type ToolSectionKey = 'start' | 'grow' | 'protect' | 'target' | 'business';
@@ -143,6 +144,7 @@ export interface ToolDescriptor {
     | 'cardFees'
     | 'idleCash'
     | 'assetHistory'
-    | 'briefcase';
+    | 'briefcase'
+    | 'paymentPaths';
   readonly forBusiness: boolean;
 }

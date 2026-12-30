@@ -66,6 +66,7 @@
   },
   "toolLines": {
     "money-jobs": "Betrachte Einkommen, notwendige Ausgaben und was übrig bleiben könnte.",
+    "payment-paths": "Vergleiche Sofortzahlung und Ratenzahlung.",
     "compound-interest": "Sieh, wie Annahmen die Zahlen verändern.",
     "goal-savings": "Entdecke einen Betrag und einen Zeitraum.",
     "retirement": "Betrachte ein Beispiel für langes Sparen.",
@@ -92,6 +93,7 @@
     },
     "tool": {
       "money-jobs": "Budget Haushalt Haushaltsplan Monat monatlich Gehalt Lohn sparen Unternehmen Firma",
+      "payment-paths": "Rate Raten Sofortzahlung Ablösung Schuld",
       "compound-interest": "Zinsen Zinssatz Wachstum Geld anlegen",
       "inflation-impact": "Inflationsrechner Preise teurer Teuerung Lebenshaltungskosten",
       "currency-depreciation": "Dollar Wechselkurs Wechselkurse Euro",

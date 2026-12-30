@@ -24,6 +24,7 @@ import {
   Wallet,
   History,
   Briefcase,
+  ArrowLeftRight,
 } from '@/components/UI/LucideIcon';
 import {
   TOOL_DESCRIPTORS,
@@ -75,6 +76,7 @@ const ICON_MAP = {
   idleCash: Wallet,
   assetHistory: History,
   briefcase: Briefcase,
+  paymentPaths: ArrowLeftRight,
 } as const;
 
 const VIEW_LINKS: ReadonlyArray<{ view: ToolsView; href: string }> = [

@@ -79,6 +79,7 @@ export const SUPPORTED_NAMESPACES = [
   'tools-idle-cash',
   'tools-inflation-impact',
   'tools-money-jobs',
+  'tools-payment-paths',
   'tools-retirement',
   // The free workbook of Money Tools (docs #427): read on the server only
   'tools-resources',

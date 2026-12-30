@@ -1,0 +1,123 @@
+{
+  "seo": {
+    "title": "Kostenloser Rechner: sofort oder in Raten zahlen?",
+    "description": "Vergleiche Sofortzahlung, Raten und Schuldentilgung anhand von Beispielkosten und Restbeträgen. Keine Empfehlungen."
+  },
+  "hero": {
+    "kicker": "Zahlungen vergleichen",
+    "headline": "Sofort oder in Raten zahlen?",
+    "subtitle": "Vergleichen wir zwei Wege, dieselbe Sache zu bezahlen, und schauen, was sich in deinem Beispiel ändert."
+  },
+  "landing": {
+    "cardTitle": "Sofort oder in Raten zahlen?",
+    "cardTagline": "Vergleiche Zahlungswege"
+  },
+  "lessonLink": {
+    "label": "Setze das Gespräch mit Adelaide fort",
+    "href": "/learn/money-paths",
+    "linkText": "Zum Gespräch: Alles auf einmal zahlen oder in Raten?"
+  },
+  "disclaimer": "Lernbeispiel, keine Finanzberatung und kein Kreditangebot. Es wird kein Geld bewegt. Prüfe vor einer Entscheidung die tatsächlichen Bedingungen.",
+  "mode": {
+    "question": "Was möchtest du vergleichen?",
+    "purchase": "Etwas kaufen",
+    "debt": "Eine Schuld begleichen"
+  },
+  "input": {
+    "currency": "Währung des Beispiels",
+    "example": "Das ist ein Beispiel. Du kannst die Beträge ändern.",
+    "A": "Wie viel Geld steht in diesem Beispiel zur Verfügung? (optional)",
+    "P": "Preis bei Sofortzahlung",
+    "L": "Noch offener Schuldbetrag",
+    "Q": "Betrag zur heutigen Ablösung (falls bekannt)",
+    "assumeL": "Offenen Betrag als Beispiel für die Ablösung verwenden",
+    "quoteNote": "Ein tatsächliches Ablöseangebot kann anders ausfallen.",
+    "D": "Anzahlung heute",
+    "partial": "Teilzahlung heute, mit neu angegebenen Raten",
+    "p": "Betrag der monatlichen Rate",
+    "N": "Anzahl der Monatsraten",
+    "H": "Vergleichszeitraum (Monate)",
+    "Hhelp": "Leer lassen, um die Anzahl der Raten zu verwenden.",
+    "partialPeriod": "Ich weiß noch nicht, wie lange ich zahlen würde.",
+    "zeroConfirm": "Ich bestätige, dass diese Rate im Beispiel null ist.",
+    "repeatAssumption": "Für dieses Beispiel nehme ich diese Rate für {month} Monate an. Ob die Schuld dann getilgt ist, weiß ich nicht."
+  },
+  "funding": {
+    "question": "Wovon würdest du die Raten bezahlen?",
+    "income": "Monatliches Einkommen",
+    "money": "Verfügbarer Ausgangsbetrag",
+    "mixed": "Ein bisschen von beidem",
+    "unknown": "Weiß ich noch nicht",
+    "I": "Teil jeder Rate aus dem Einkommen",
+    "extra": "Wovon würdest du diese Zusatzkosten bezahlen?",
+    "help": "Das verwendete Einkommen ist vom Ausgangsbetrag getrennt; so lässt sich nicht sagen, ob der Plan in dein Budget passt."
+  },
+  "details": {
+    "toggle": "Möchtest du das Beispiel genauer machen?",
+    "costNow": "Weitere nicht enthaltene Kosten bei Sofortzahlung",
+    "costLater": "Weitere nicht enthaltene Kosten bei Ratenzahlung",
+    "timing": "Wann wären diese Kosten fällig?",
+    "today": "Heute",
+    "last": "Im letzten Monat",
+    "month": "Ungefährer Monat",
+    "monthLabel": "Monat (1 bis 600)",
+    "unknown": "Weiß noch nicht, wann",
+    "balloon": "Zusätzliche Schlusszahlung (falls vorhanden)",
+    "noDuplicate": "Rechne Kosten nicht doppelt, die schon im Preis oder in den Raten enthalten sind."
+  },
+  "debt": {
+    "question": "Wie würden die Raten die Schuld beenden?",
+    "full": "Der eingegebene Plan würde die Schuld vollständig tilgen, wenn wie angenommen gezahlt wird.",
+    "principalOnly": "In diesem Beispiel gibt es keine Zinsen oder Gebühren; Zahlungen verringern die Restschuld.",
+    "unknown": "Weiß ich noch nicht",
+    "advice": "Wenn eine Zahlung überfällig ist oder nicht ins Budget passt, kann eine vertrauenswürdige Schuldnerberatung vor Ort helfen, die Möglichkeiten zu verstehen."
+  },
+  "output": {
+    "title": "Schau dir beide Wege an",
+    "now": "Sofort zahlen",
+    "later": "In Raten zahlen",
+    "groupCost": "Was es kostet",
+    "groupMoney": "Woher das Geld kommt",
+    "period": "Beide Wege: derselbe Ausgangsbetrag und {month, plural, one {derselbe # Monat} other {dieselben # Monate}}, in {currency}.",
+    "costThrough": "Kosten bis Monat {month}",
+    "full": "Gesamtkosten (falls bekannt)",
+    "today": "Was heute gezahlt würde",
+    "monthly": "Monatsrate",
+    "monthlyTimes": "{amount} × {count}",
+    "perMonth": "{amount} pro Monat",
+    "none": "Keine",
+    "leftToday": "Vom Ausgangsbetrag heute übrig",
+    "income": "Aus dem Einkommen im Zeitraum",
+    "leftAtH": "Vom Ausgangsbetrag am Ende übrig",
+    "debt": "Restschuld (falls berechenbar)",
+    "unknownCell": "Unbekannt",
+    "shortCell": "Nicht gedeckt",
+    "gapNow": "Heute würden in diesem Beispiel {amount} fehlen.",
+    "gapMonth": "In Monat {month} würden in diesem Beispiel {amount} fehlen.",
+    "balanceNote": "Das zeigt, was vom Ausgangsbetrag übrig bleibt, nicht alles, was du besitzt.",
+    "knownTiming": "Die Kosten sind bekannt, ihr Zahlungstermin aber noch nicht.",
+    "noFull": "Gesamtkosten oder Ende der Schuld sind noch nicht bekannt.",
+    "approx": "Dies ist ein vereinfachtes Beispiel. Gebühren, Steuern und weitere Kosten können das Ergebnis ändern."
+  },
+  "difference": {
+    "fullMore": "In diesem Beispiel kostet die Ratenzahlung über die gesamte Laufzeit {amount} mehr als die Sofortzahlung.",
+    "fullLess": "In diesem Beispiel kostet die Ratenzahlung über die gesamte Laufzeit {amount} weniger als die Sofortzahlung.",
+    "fullSame": "In diesem Beispiel kosten beide Wege über die gesamte Laufzeit gleich viel.",
+    "periodMore": "In diesem Beispiel kostet die Ratenzahlung nur {month, plural, one {im ersten Monat} other {in den ersten # Monaten}} {amount} mehr als die Sofortzahlung. Das ist nicht die gesamte Laufzeit.",
+    "periodLess": "In diesem Beispiel kostet die Ratenzahlung nur {month, plural, one {im ersten Monat} other {in den ersten # Monaten}} {amount} weniger als die Sofortzahlung. Das ist nicht die gesamte Laufzeit.",
+    "periodSame": "In diesem Beispiel kosten beide Wege nur {month, plural, one {im ersten Monat} other {in den ersten # Monaten}} gleich viel. Das ist nicht die gesamte Laufzeit.",
+    "hiddenIncomplete": "Der Kostenunterschied wird nicht gezeigt: Einige Kosten sind unbekannt.",
+    "hiddenTiming": "Der Kostenunterschied wird nicht gezeigt: Für einen Betrag fehlt noch der Zahlungstermin."
+  },
+  "errors": {
+    "missing": "Ergänze die Angaben oder wähle ein Beispiel.",
+    "invalid": "Prüfe Format und zulässige Grenzen der Beträge.",
+    "inconsistent": "Die Beträge ergeben keinen stimmigen Plan. Prüfe Raten und eingegebenen Betrag."
+  },
+  "currency": {
+    "change": "Andere Währung? Bestätige die Beträge erneut. Es wurde nichts umgerechnet."
+  },
+  "action": {
+    "reset": "Zum Ausgangsbeispiel zurück"
+  }
+}

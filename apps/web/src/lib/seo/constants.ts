@@ -431,6 +431,16 @@ export const PAGE_SEO_CONFIG = {
     keywords: ['saving challenge', 'free saving plan', 'printable saving tracker'],
   },
   // Tool #11 (2026-07-11) — Money Jobs, the /tools entry point (NEW_TOOL_PROPOSAL.md)
+  'tools/payment-paths': {
+    title: 'Payment Paths Calculator',
+    description:
+      'Compare paying now with paying in installments, for a purchase or a debt: costs, starting money left and income used. Free calculator from diBoaS.',
+    keywords: [
+      'pay now or in installments',
+      'installment calculator',
+      'debt settlement comparison',
+    ],
+  },
   'tools/money-jobs': {
     title: 'Money Jobs Calculator',
     description:

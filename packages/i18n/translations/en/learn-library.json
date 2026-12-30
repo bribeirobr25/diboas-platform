@@ -66,6 +66,7 @@
   },
   "toolLines": {
     "money-jobs": "Explore income, essentials and what might be left.",
+    "payment-paths": "Compare paying now with paying in installments.",
     "compound-interest": "See how the assumptions affect the figures.",
     "goal-savings": "Explore an amount and a time horizon.",
     "retirement": "Explore an example of saving over many years.",
@@ -92,6 +93,7 @@
     },
     "tool": {
       "money-jobs": "budget budgeting monthly month expenses save income wage salary small business company",
+      "payment-paths": "installment installments upfront settle debt",
       "compound-interest": "growth rate rates invest investing",
       "inflation-impact": "prices rise rising cost of living",
       "currency-depreciation": "dollar euro real peso exchange rate rates inflation",

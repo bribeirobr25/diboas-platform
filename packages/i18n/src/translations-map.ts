@@ -186,6 +186,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-en-tools-money-jobs" */ '../translations/en/tools-money-jobs.json'
       ).then(resolveDefault),
+    'tools-payment-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-en-tools-payment-paths" */ '../translations/en/tools-payment-paths.json'
+      ).then(resolveDefault),
     'tools-time-to-target': () =>
       import(
         /* webpackChunkName: "i18n-en-tools-time-to-target" */ '../translations/en/tools-time-to-target.json'
@@ -356,6 +360,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'tools-money-jobs': () =>
       import(
         /* webpackChunkName: "i18n-de-tools-money-jobs" */ '../translations/de/tools-money-jobs.json'
+      ).then(resolveDefault),
+    'tools-payment-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-de-tools-payment-paths" */ '../translations/de/tools-payment-paths.json'
       ).then(resolveDefault),
     'tools-time-to-target': () =>
       import(
@@ -528,6 +536,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
       import(
         /* webpackChunkName: "i18n-es-tools-money-jobs" */ '../translations/es/tools-money-jobs.json'
       ).then(resolveDefault),
+    'tools-payment-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-es-tools-payment-paths" */ '../translations/es/tools-payment-paths.json'
+      ).then(resolveDefault),
     'tools-time-to-target': () =>
       import(
         /* webpackChunkName: "i18n-es-tools-time-to-target" */ '../translations/es/tools-time-to-target.json'
@@ -698,6 +710,10 @@ const NAMESPACE_LOADERS: Record<SupportedLocale, NamespaceLoaders> = {
     'tools-money-jobs': () =>
       import(
         /* webpackChunkName: "i18n-pt-BR-tools-money-jobs" */ '../translations/pt-BR/tools-money-jobs.json'
+      ).then(resolveDefault),
+    'tools-payment-paths': () =>
+      import(
+        /* webpackChunkName: "i18n-pt-BR-tools-payment-paths" */ '../translations/pt-BR/tools-payment-paths.json'
       ).then(resolveDefault),
     'tools-time-to-target': () =>
       import(

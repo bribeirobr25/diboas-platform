@@ -161,6 +161,14 @@
       "screenCapture": "./pa11y-screenshots/tools-money-jobs.png"
     },
     {
+      "url": "http://localhost:3000/en/tools/payment-paths",
+      "screenCapture": "./pa11y-screenshots/tools-payment-paths.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/payment-paths",
+      "screenCapture": "./pa11y-screenshots/tools-payment-paths-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools/compound-interest",
       "screenCapture": "./pa11y-screenshots/tools-compound-interest.png"
     },

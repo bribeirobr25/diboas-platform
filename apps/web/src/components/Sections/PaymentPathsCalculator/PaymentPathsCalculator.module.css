@@ -1,0 +1,268 @@
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-xl);
+}
+
+.example {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-700);
+}
+
+.modeRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs-plus);
+}
+
+.inputsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 640px) {
+  .inputsRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs-plus);
+  min-width: 0;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-slate-900);
+}
+
+.help {
+  font-size: var(--font-size-xs);
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
+.numberInput {
+  min-height: var(--spacing-2xl);
+  padding: var(--spacing-sm-plus) var(--spacing-md-plus);
+  border: 1px solid var(--color-slate-300);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-900);
+  background: var(--color-white);
+}
+
+.numberInput:focus-visible,
+.disclosure:focus-visible,
+.reset:focus-visible,
+.check input:focus-visible {
+  outline: 2px solid var(--text-brand-accessible);
+  outline-offset: 2px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-800);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
+  margin: 0;
+  accent-color: var(--text-brand-accessible);
+}
+
+.disclosure,
+.reset {
+  min-height: var(--spacing-2xl);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-slate-300);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-slate-900);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  text-align: start;
+}
+
+.reset {
+  align-self: flex-start;
+}
+
+/* Touch: targets of 44 px (plan L29 §4). */
+@media (pointer: coarse) {
+  .numberInput,
+  .disclosure,
+  .reset,
+  .check {
+    min-height: var(--cta-mini-height-mobile);
+  }
+
+  .check {
+    align-items: center;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.period,
+.difference {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-800);
+}
+
+.difference {
+  font-weight: var(--font-weight-medium);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-slate-300);
+  border-radius: var(--radius-lg);
+  background: var(--color-slate-50);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-900);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-900);
+}
+
+.caption {
+  text-align: start;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-md);
+  padding-bottom: var(--spacing-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-slate-200);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  width: 30%;
+  font-weight: var(--font-weight-semibold);
+}
+
+.table td {
+  font-family: var(--font-family-mono);
+  overflow-wrap: anywhere;
+}
+
+.groupHeader {
+  background: var(--color-slate-50);
+  font-weight: var(--font-weight-semibold);
+}
+
+.rowHeader {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Phones: each row stacks, with the column's name before each value; the order and the headers stay the same. */
+@media (max-width: 480px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: auto;
+  }
+
+  .table td::before {
+    content: attr(data-label) ': ';
+    font-family: var(--font-family-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.notes {
+  margin: 0;
+  padding-inline-start: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate-700);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -79,3 +79,42 @@ test('sends nothing to PostHog without consent', async ({ page }) => {
   await page.waitForTimeout(6_000);
   expect(bodies).toEqual([]);
 });
+
+// Calculator 12 (plan L29 §6, decision C): typed amounts stay on the page. Every request the page makes, its address
+// and body, the page's address, its storage and its cookies are read after sentinel amounts are typed, with consent.
+test('keeps every typed amount of Payment Paths on the page (plan L29)', async ({ page }) => {
+  test.setTimeout(90_000);
+  const posthog = await capture(page);
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(`${r.url()}\n${bodyOf(r)}`));
+  await page.goto('/en/tools/payment-paths');
+  const banner = page.getByRole('dialog');
+  await banner.waitFor({ state: 'visible', timeout: 15_000 });
+  await banner.getByRole('button', { name: 'Accept cookies' }).click();
+  const fields = [
+    ['How much money is available in this example? (optional)', '987,654'],
+    ['Price if paid now', '876,543'],
+    ['Monthly installment amount', '7,654'],
+  ] as const;
+  for (const [name, value] of fields) {
+    const field = page.getByRole('textbox', { name });
+    await field.fill(value);
+    await field.press('Tab');
+  }
+  await expect
+    .poll(() => posthog.some((b) => b.includes('calculator_computation_completed')), {
+      timeout: 45_000,
+    })
+    .toBe(true);
+  const sent = [...requests, ...posthog].join('\n');
+  expect(sent).toContain('"tool_key":"payment-paths"');
+  const stored = await page.evaluate(() =>
+    JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie, location.href])
+  );
+  const cookies = JSON.stringify(await page.context().cookies());
+  for (const sentinel of ['987654', '987,654', '876543', '876,543', '7654', '7,654']) {
+    expect(sent, sentinel).not.toContain(sentinel);
+    expect(stored, sentinel).not.toContain(sentinel);
+    expect(cookies, sentinel).not.toContain(sentinel);
+  }
+});

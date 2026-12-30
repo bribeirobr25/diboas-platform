@@ -23,6 +23,7 @@ const TOOLS = [
   '/card-fees',
   '/idle-cash',
   '/money-jobs',
+  '/payment-paths',
   '/resources/adelaide-money-workbook',
   '/resources/where-could-this-money-come-from',
   '/resources/a-little-at-a-time',

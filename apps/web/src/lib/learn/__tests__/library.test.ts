@@ -164,6 +164,7 @@ describe('what each entry says of itself', () => {
       'stablecoins: digital',
       'phone-banking: payments',
       'money-jobs: planning',
+      'payment-paths: debt',
       'compound-interest: debt',
       'retirement: saving',
       'goal-savings: planning',
