@@ -42,9 +42,20 @@ const N = {
   205: 'app.ae178ab17d65c56e.js',
 };
 // A sabotage run mutates the served program; the old builds are still rebuilt from an untouched copy.
-const PRISTINE = process.env.P38_PRISTINE_PROGRAM
-  ? readFileSync(process.env.P38_PRISTINE_PROGRAM, 'utf8')
-  : PROGRAM;
+// V20.9.1 (the released build before step 18): every older build below is rebuilt from it (plan P40 §13)
+const P40 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.p40.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
+const PRISTINE = undo(
+  process.env.P38_PRISTINE_PROGRAM
+    ? readFileSync(process.env.P38_PRISTINE_PROGRAM, 'utf8')
+    : PROGRAM,
+  P40.program
+);
+const PAGE0 = undo(PAGE, P40.page);
 const JS = {
   207: undo(undo(undo(undo(PRISTINE, P391.program), P39.program), P381.program), P38.program),
 } as Record<205 | 206 | 207, string>;
@@ -53,7 +64,7 @@ JS[205] = undo(JS[206], P35.program);
 const HTML = {
   207: undo(
     undo(
-      undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P39.page),
+      undo(PAGE0.replace(`/practice-v20/${APP}`, `/practice-v20/${N[207]}`), P39.page),
       P381.page
     ),
     P38.page

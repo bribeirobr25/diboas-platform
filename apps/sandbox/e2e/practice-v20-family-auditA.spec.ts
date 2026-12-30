@@ -32,13 +32,24 @@ const N: Record<B, string> = {
   206: 'app.f0a1d1622459010a.js',
   205: 'app.ae178ab17d65c56e.js',
 };
-const PRISTINE = process.env.P39_PRISTINE_PROGRAM
-  ? readFileSync(process.env.P39_PRISTINE_PROGRAM, 'utf8')
-  : PROGRAM;
+// V20.9.1 (the released build before step 18): every older build below is rebuilt from it (plan P40 §13)
+const P40 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.p40.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
+const PRISTINE = undo(
+  process.env.P39_PRISTINE_PROGRAM
+    ? readFileSync(process.env.P39_PRISTINE_PROGRAM, 'utf8')
+    : PROGRAM,
+  P40.program
+);
+const PAGE0 = undo(PAGE, P40.page);
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
 JS[2081] = undo(undo(PRISTINE, P391.program), P39.program);
-HTML[2081] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2081]}`), P39.page);
+HTML[2081] = undo(PAGE0.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2081]}`), P39.page);
 JS[208] = undo(JS[2081], P381.program);
 HTML[208] = undo(HTML[2081].replace(N[2081], N[208]), P381.page);
 JS[207] = undo(JS[208], P38.program);
