@@ -213,8 +213,8 @@ test('journeys 1–2 · first visit, cancel writes nothing; standalone marks mov
   await p.locator('#nav22-challenges').click();
   await expect(p.locator('#c5h')).toContainText('Completed');
   await p.locator('#c5h .item').first().click();
-  await expect(p.locator('#app')).toContainText('Practised: 60 credits of 60 credits');
-  expect(await p.locator('.c5g button:not([disabled])').count()).toBe(0);
+  await expect(p.locator('#app')).toContainText('Practised: 60 of 60 credits');
+  expect(await p.locator('.c5g button:not([aria-disabled=true])').count()).toBe(0);
   expect(await goalOf(p, id)).toEqual(g0);
   expect(p.errs).toEqual([]);
 });
@@ -786,6 +786,250 @@ test('BR and CL in 4 locales render the Challenges home; a market switch keeps t
   expect(before.grid.map((q: any) => q.a)).toEqual([2, 1]);
 });
 
+// ---- audit round of #1199 (UX audit B and data audit 5): each test failed on f6324730 ----
+const patchSave = (p: Page, res: string) =>
+  p.evaluate((res) => {
+    const real = records7.save;
+    records7.save = async () => ((records7.save = real), res);
+  }, res);
+
+test('audit B H1 · every refusal stays on screen in an alert after the screen is drawn again', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '150', step: '50' });
+  const rid = (await run(p)).id;
+  // linked contribution refused under the mask
+  await p.locator('#c5q-0').click();
+  await p.evaluate(() => {
+    masked18 = true;
+  });
+  await p.locator('#dialog151 .primary').click();
+  await settle(p);
+  await expect(p.locator('#app > [role=alert]').first()).toHaveText('Show amounts first.');
+  await p.evaluate(() => {
+    masked18 = false;
+    render();
+  });
+  // start refused (one CH-01 at a time)
+  await p.evaluate(() => go('chset'));
+  await p.locator('#c5-go').click();
+  await settle(p);
+  await expect(p.locator('#app > [role=alert]').first()).toContainText(
+    'You already have this challenge in progress'
+  );
+  // each run action whose save is refused: the message is visible after the redraw
+  for (const [op, res, text] of [
+    ['pause', 'changed', 'This challenge changed in another tab.'],
+    ['check', 'busy', 'Another tab is busy.'],
+    ['end', 'failed', 'Could not save.'],
+    ['pay', 'gate', 'This challenge changed in another tab.'],
+  ] as const) {
+    await p.evaluate((rid) => go('chrun', { run: rid }), rid);
+    await patchSave(p, res);
+    if (op === 'pay') {
+      await p.evaluate((rid) => ch5('pay', rid, 1), rid);
+      await p.locator('#dialog151 .primary').click();
+    } else await p.evaluate(([op, rid]) => ch5(op, rid), [op, rid] as const);
+    await settle(p);
+    await expect(p.locator('#app > [role=alert]').first(), op).toContainText(text);
+  }
+  // adjust whose save is refused
+  await p.evaluate((rid) => go('chrun', { run: rid }), rid);
+  await p.locator('summary', { hasText: 'Adjust plan' }).click();
+  await p.locator('#c5r').fill('100');
+  await patchSave(p, 'changed');
+  await p.locator('button', { hasText: /^Save$/ }).click();
+  await settle(p);
+  await expect(p.locator('#app > [role=alert]').first()).toContainText(
+    'This challenge changed in another tab.'
+  );
+  expect(p.errs).toEqual([]);
+});
+
+test('audit B M1/M5 · after a linked step focus returns to the square; step names say what pressing does; Pause is secondary', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await expect(p.locator('#app')).toContainText('Choose a step to add its credits to the goal.');
+  await expect(p.locator('#c5q-1')).toHaveAttribute(
+    'aria-label',
+    /Step 2: 50 credits, to do\. Press to add it to the goal\./
+  );
+  await expect(p.locator('button', { hasText: /^Pause$/ })).toHaveClass(/text/);
+  await p.locator('#c5q-1').click();
+  await accept(p);
+  await expect(p.locator('#c5q-1')).toBeFocused();
+  await expect(p.locator('#say192')).toHaveText('Saved.');
+  await p.evaluate(async () => {
+    const r = runs5(ch5d()).find((z: any) => z.st === 'active' || z.st === 'paused');
+    if (r) await save5(close5(r.id, r.rev));
+  });
+  // standalone squares are toggles
+  const q = await tab(context);
+  await start(q, { target: '40', step: '20' });
+  await expect(q.locator('#c5q-0')).toHaveAttribute('aria-pressed', 'false');
+  await q.locator('#c5q-0').click();
+  await settle(q);
+  await expect(q.locator('#c5q-0')).toHaveAttribute('aria-pressed', 'true');
+  await expect(q.locator('#c5q-0')).toHaveAttribute('aria-label', /done\. Press to correct it\./);
+});
+
+test('audit B M3 · a goal that is gone: one message, Close is the main action, no Pause or Adjust, inert squares look different; paused hides the mark line', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Trip');
+  await start(p, { goal: id, target: '100', step: '50' });
+  await p.evaluate((id) => mutate18(id, goal(id).rev, 'close', settlement4(goal(id))), id);
+  await settle(p);
+  await p.evaluate((rid) => go('chrun', { run: rid }), (await run(p)).id);
+  const text = await p.locator('#app').innerText();
+  expect(text.split('This goal is no longer available.').length - 1).toBe(1);
+  expect(text).not.toContain('Needs a check');
+  await expect(p.locator('button.primary', { hasText: 'Close challenge' })).toBeVisible();
+  await expect(p.locator('button', { hasText: /^(Pause|Resume)$/ })).toHaveCount(0);
+  await expect(p.locator('summary', { hasText: 'Adjust plan' })).toHaveCount(0);
+  const bg = await p.locator('#c5q-0').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(bg).not.toBe('rgb(255, 255, 255)');
+  await expect(p.locator('#c5q-0')).toHaveAttribute('aria-disabled', 'true');
+  await p.evaluate(async () => {
+    const r = runs5(ch5d()).find((z: any) => z.st === 'active' || z.st === 'paused');
+    if (r) await save5(close5(r.id, r.rev));
+  });
+  // paused standalone: no "Mark a practice step" line
+  const q = await tab(context);
+  await start(q, { target: '40', step: '20' });
+  await q.locator('button', { hasText: /^Pause$/ }).click();
+  await settle(q);
+  await expect(q.locator('#app')).not.toContainText('Mark a practice step.');
+});
+
+test('audit B M2 · at 200% text the squares grow with the text and never split a number', async ({
+  context,
+}) => {
+  const p = await tab(context, 208, { lang: 'de' });
+  await p.setViewportSize({ width: 375, height: 812 });
+  await start(p, { target: '10.000', step: '1.000,50' });
+  await p.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+  await p.waitForTimeout(200);
+  const bad = await p.evaluate(() =>
+    [...document.querySelectorAll('.c5g button')].flatMap((b: any) => {
+      const s = b.querySelector('small'),
+        t = s.firstChild,
+        m = /[\d.,]+/.exec(t.data) as RegExpExecArray,
+        rg = document.createRange();
+      rg.setStart(t, m.index);
+      rg.setEnd(t, m.index + m[0].length);
+      const r = b.getBoundingClientRect();
+      return [
+        ...(rg.getClientRects().length !== 1 ? [b.id + ' number split'] : []),
+        ...(b.scrollWidth > b.clientWidth + 1 ? [b.id + ' overflows'] : []),
+        ...(r.height < 44 || r.width < 44 ? [b.id + ' small'] : []),
+      ];
+    })
+  );
+  expect(bad).toEqual([]);
+});
+
+test('audit B L1/L4/L6/L7 · stale errors and preset marks follow the fields; whole-percent progress; Back after Start is Challenges; the dialog opens at its top', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.locator('#nav22-challenges').click();
+  await p.locator('#c5-start').click();
+  const preset = p.locator('.c5ps button').first();
+  await expect(preset).toHaveAttribute('aria-pressed', 'true');
+  await p.locator('#c5t').fill('500');
+  await expect(preset).toHaveAttribute('aria-pressed', 'false');
+  await p.locator('#c5t').fill('');
+  await p.locator('#c5-go').click();
+  await expect(p.locator('#c5t')).toHaveAttribute('aria-invalid', 'true');
+  await p.locator('#c5t').fill('60');
+  await expect(p.locator('#c5t')).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(p.locator('.fieldErr')).toHaveCount(0);
+  await p.locator('#c5-go').click();
+  await settle(p);
+  await p.locator('#c5q-0').click();
+  await settle(p);
+  await expect(p.locator('#app')).toContainText('Practised: 20 of 60 credits');
+  await expect(p.locator('.meter b')).toHaveText('33%');
+  await p.goBack();
+  await expect.poll(() => p.evaluate(() => R.s)).toBe('challenges');
+  await p.evaluate(async () => {
+    const r = runs5(ch5d()).find((z: any) => z.st === 'active' || z.st === 'paused');
+    if (r) await save5(close5(r.id, r.rev));
+  });
+  // the confirmation opens at its top, goal name in view, on a small screen with large text
+  const q = await tab(context);
+  await q.setViewportSize({ width: 320, height: 568 });
+  const id = await create(q, 'Trip');
+  await start(q, { goal: id, target: '100', step: '50' });
+  await q.evaluate(() => (document.documentElement.style.fontSize = '24px'));
+  await q.locator('#c5q-0').click();
+  await expect(q.locator('#dialog151')).toBeVisible();
+  expect(await q.evaluate(() => pop151.scrollTop)).toBe(0);
+  await expect(q.locator('#dialog151 strong')).toBeInViewport();
+});
+
+test('audit B L3 · the selected tab keeps an indicator in forced colours', async ({
+  browser,
+  server,
+}) => {
+  const c = await browser.newContext({ forcedColors: 'active', baseURL: server.origin });
+  const p = await c.newPage();
+  await p.goto('/en');
+  await p.locator('#nav22-challenges').click();
+  expect(await p.locator('#nav .on').evaluate((e) => getComputedStyle(e).outlineStyle)).toBe(
+    'solid'
+  );
+  await c.close();
+});
+
+test("audit 5 · a challenge a newer build wrote is kept untouched and shown read-only; this build's runs keep working; V20.7 still reads it", async ({
+  context,
+}) => {
+  await serveOld(context);
+  const p = await tab(context);
+  const FUTURE = { id: 'future-1', t: 'ch02', tv: 1, seq: 3, st: 'active', grid: [{ any: 'x' }] };
+  await p.evaluate(async (future) => {
+    const gen = localStorage.getItem('db191:epoch') || 'first';
+    const raw = JSON.stringify([{ id: 'made', ch01: 0, ch02: 3 }, future]);
+    await new Promise((ok) => {
+      const q = indexedDB.open('diboas-practice-v191', 1);
+      q.onsuccess = () => {
+        const d = q.result,
+          x = d.transaction('kv', 'readwrite'),
+          s = x.objectStore('kv');
+        s.get('epoch').onsuccess = (e: any) => {
+          if (!e.target.result) s.put({ cur: gen, old: [] }, 'epoch');
+          s.put({ v: 1, gen, raw }, 'ch1');
+        };
+        x.oncomplete = () => {
+          d.close();
+          ok(1);
+        };
+      };
+    });
+  }, FUTURE);
+  await p.reload();
+  await ready(p);
+  expect(await p.evaluate(() => records7.damaged())).toEqual([]);
+  await p.locator('#nav22-challenges').click();
+  await expect(p.locator('#app')).toContainText('A challenge from a newer version');
+  await start(p, { target: '40', step: '20' });
+  await p.locator('#c5q-0').click();
+  await settle(p);
+  const ch1 = JSON.parse((await dump(p)).ch1.raw);
+  expect(JSON.stringify(ch1.find((x: any) => x.id === 'future-1'))).toBe(JSON.stringify(FUTURE));
+  expect(ch1.find((x: any) => x.id === 'made')).toEqual({ id: 'made', ch01: 1, ch02: 3 });
+  const o = await tab(context, 207);
+  expect(await o.evaluate(() => [records7.damaged(), records7.status()])).toEqual([[], 'durable']);
+});
+
 /* The page's own globals (a classic script's top-level names), used inside `page.evaluate`. */
 declare const gate194: any,
   pop151: any,
@@ -795,6 +1039,7 @@ declare const gate194: any,
   recalc: any,
   allGoals: any,
   submitGoal: any,
+  close5: any,
   mutate18: any,
   settlement4: any,
   records7: any,

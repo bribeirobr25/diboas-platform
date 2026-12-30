@@ -1741,6 +1741,22 @@ describe('P38 challenges (static and pure)', () => {
     expect(page).toContain('@media(max-width:500px){nav button{font-size:.76rem}');
   });
 
+  it('audit B copy · should use context-right wording (pt hidden amounts, de "Höchstens das", the challenge-changed message, no quota hint)', () => {
+    const ui = between('// ---- V20.8 challenge screens.', '\n// ---- browser history');
+    expect(ui).toContain(
+      "hidden5=()=>t('Mostre os valores primeiro.|Show amounts first.|Muestra los importes primero.|Beträge zuerst einblenden.')"
+    );
+    expect(ui).toContain('Höchstens das, was noch fehlt: {v}.');
+    expect(ui).not.toContain('Höchstens was noch fehlt');
+    expect(ui).not.toContain('Open the goal');
+    expect(ui).not.toContain('remove an old summary');
+    expect(ui).toContain(
+      'This challenge changed in another tab. Nothing was saved. Check it and try again.'
+    );
+    // the room message only in the blocked state; refusals say "more than the goal still needs"
+    expect(fnText('tell5')).toContain('room:more5t()');
+  });
+
   it('audit C2 · should keep amounts, search text, order and ids out of the published history allow-list', () => {
     const types = /types7=\{([^\n]*)\},\n needs7/.exec(code)?.[1] ?? '';
     expect(types.length).toBeGreaterThan(100);
