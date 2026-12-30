@@ -38,7 +38,10 @@ export interface PathInput {
   readonly upfront: Amount;
   /** The regular monthly payment for months 1 to `months` (a known 0 on a pay-now path). */
   readonly payment: Amount;
-  /** The number of payments; 'unknown' needs `repeatsConfirmed` and is then an assumption through the horizon. */
+  /**
+   * The number of payments. 'unknown' with `repeatsConfirmed` is an assumption through the horizon; without it, only
+   * today's amounts are known (no schedule is implied).
+   */
   readonly months: number | 'unknown';
   readonly repeatsConfirmed?: boolean;
   readonly extras?: readonly ExtraCost[];
@@ -86,6 +89,8 @@ export interface PathResult {
   readonly debtLeft: Amount | null;
   /** Costs with an unknown date, listed apart and never put in a month. */
   readonly untimed: readonly Amount[];
+  /** Costs marked excluded: never counted, and named next to the result (docs #481 §5). */
+  readonly excluded: readonly ExtraCost[];
   /** Month by month, up to the horizon or the first shortfall. */
   readonly series: readonly MonthRow[];
   readonly flags: {
@@ -93,6 +98,10 @@ export interface PathResult {
     readonly periodAssumption: boolean;
     /** A cost with an unknown date affects the starting money at the horizon. */
     readonly timingUnresolved: boolean;
+    /** The number of payments is unknown and the repeat is not confirmed: only today's amounts are known. */
+    readonly scheduleUnknown: boolean;
+    /** Some costs are excluded: every total here leaves them out and must say so. */
+    readonly excludesCosts: boolean;
   };
 }
 

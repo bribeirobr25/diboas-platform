@@ -306,7 +306,7 @@ describe('refusals: unknown is never zero, nothing is clamped or guessed', () =>
     // Practice's 9-digit amounts.
     expect(() => comparePaths(input({ ...ok, available: known(999_999_999 * 100) }))).not.toThrow();
   });
-  it('should refuse an income share above the payment, an unknown count without the repeat confirmed, N = 0 with a payment', () => {
+  it('should refuse an income share above the payment and N = 0 with a payment; an unknown count without the repeat gives only today', () => {
     const p = (o: Partial<PathInput>): PathInput => ({
       upfront: k(0),
       payment: k(100),
@@ -322,9 +322,19 @@ describe('refusals: unknown is never zero, nothing is clamped or guessed', () =>
         })
       )
     ).toThrow(PaymentPathsError);
-    expect(() =>
-      comparePaths(input({ now: payNow(10), overTime: p({ months: 'unknown' }) }))
-    ).toThrow(PaymentPathsError);
+    // Dot's review of #1205, point 2: no schedule is implied, the comparison still answers what is known today.
+    const partial = comparePaths(input({ now: payNow(10), overTime: p({ months: 'unknown' }) }));
+    expect([
+      val(partial.overTime.paidToday),
+      val(partial.overTime.leftToday),
+      val(partial.overTime.costToHorizon),
+      val(partial.overTime.fullTotal),
+      val(partial.overTime.leftAtHorizon),
+      val(partial.overTime.incomeUsed),
+      partial.overTime.flags.scheduleUnknown,
+      partial.overTime.series.length,
+    ]).toEqual([0, 6000, 'unknown', 'unknown', 'unknown', 'unknown', true, 0]);
+    expect(partial.difference).toEqual({ basis: 'hidden', reason: 'incomplete' });
     expect(() => comparePaths(input({ now: payNow(10), overTime: p({ months: 0 }) }))).toThrow(
       PaymentPathsError
     );
@@ -395,15 +405,25 @@ describe('an independent oracle over seeded random schedules', () => {
     }
     return { cost: C0 + p * Math.min(N, H), income: share * Math.min(N, H), left, short: null };
   }
+  // mulberry32: exact 32-bit integer steps (Math.imul), unlike a float LCG that leaves the safe range (Dot, point 4).
   let seed = 20261230;
-  const rand = (n: number) => ((seed = (seed * 1103515245 + 12345) % 2 ** 31), seed % n);
+  const rand = (n: number) => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) % n;
+  };
 
   it('should agree on cost, income, money left and the first shortfall in 2,000 cases', () => {
+    const spread = { N: new Set<number>(), H: new Set<number>(), odd: 0 };
     for (let i = 0; i < 2000; i++) {
       const [A, C0, p] = [rand(2_000_000), rand(500_000), rand(100_000)];
       const N = 1 + rand(60);
       const H = 1 + rand(72);
       const share = rand(3) === 0 ? 0 : rand(3) === 1 ? p : rand(p + 1);
+      spread.N.add(N);
+      spread.H.add(H);
+      if ((A | C0 | p) & 1) spread.odd++;
       const r = comparePaths(
         input({
           available: known(A),
@@ -428,5 +448,199 @@ describe('an independent oracle over seeded random schedules', () => {
       ).toBe(o.left);
       expect(got.firstShortfall?.month ?? null, `case ${i}`).toBe(o.short === 0 ? 0 : o.short);
     }
+    // The spread the count claims: nearly every month count and horizon, and odd cents throughout.
+    expect(spread.N.size).toBeGreaterThanOrEqual(58);
+    expect(spread.H.size).toBeGreaterThanOrEqual(68);
+    expect(spread.odd).toBeGreaterThan(1500);
+  });
+});
+
+describe("Dot's review of #1205 (B1a)", () => {
+  it('point 1: should refuse an invalid currency, mode, funding kind, amount state, provenance, timing or debt end', () => {
+    const base = input({ now: payNow(10), overTime: payNow(10) });
+    const bad: unknown[] = [
+      { ...base, currency: 'XXX' },
+      { ...base, mode: 'other' },
+      { ...base, contract: 2 },
+      { ...base, now: { ...base.now, funding: { kind: 'bad' } } },
+      { ...base, available: { state: 'maybe' } },
+      { ...base, available: { state: 'known', value: 1, provenance: 'guessed' } },
+      { ...base, available: { state: 'known', value: '1', provenance: 'quoted' } },
+      { ...base, now: { ...base.now, extras: [{ amount: k(1), timing: { kind: 'someday' } }] } },
+      { ...base, now: { ...base.now, extras: [{ amount: k(1), timing: { kind: 'month' } }] } },
+      {
+        ...base,
+        now: {
+          ...base.now,
+          extras: [{ amount: k(1), timing: { kind: 'unknown' }, fundedBy: 'friend' }],
+        },
+      },
+      { ...base, mode: 'debt', now: { ...base.now, debtEnd: { kind: 'forgiven' } } },
+      { ...base, now: { ...base.now, repeatsConfirmed: 'yes' } },
+      null,
+      'input',
+    ];
+    for (const [i, b] of bad.entries()) {
+      let code = '';
+      try {
+        comparePaths(b);
+      } catch (e) {
+        code = (e as PaymentPathsError).code;
+      }
+      expect(code, `case ${i}`).toBe('invalidInput');
+    }
+  });
+
+  it('point 2: should leave an excluded fee out of every total and say so, never hide the known costs', () => {
+    const r = comparePaths(
+      input({
+        available: k(8000),
+        horizon: 4,
+        now: payNow(3000),
+        overTime: {
+          upfront: k(1000),
+          payment: k(500),
+          months: 4,
+          funding: { kind: 'startingMoney' },
+          extras: [{ amount: { state: 'excluded' }, timing: { kind: 'month', month: 2 } }],
+        },
+      })
+    );
+    expect([
+      val(r.overTime.costToHorizon),
+      val(r.overTime.fullTotal),
+      val(r.overTime.leftAtHorizon),
+    ]).toEqual([3000, 3000, 5000]);
+    expect([r.overTime.flags.excludesCosts, r.overTime.excluded.length]).toEqual([true, 1]);
+  });
+
+  it('point 2: should hide the cost to the horizon for an unknown fee within it, but not for one after it', () => {
+    const fee = (month: number) =>
+      comparePaths(
+        input({
+          available: k(8000),
+          horizon: 4,
+          now: payNow(3000),
+          overTime: {
+            upfront: k(1000),
+            payment: k(500),
+            months: 4,
+            funding: { kind: 'startingMoney' },
+            extras: [{ amount: UNKNOWN, timing: { kind: 'month', month } }],
+          },
+        })
+      ).overTime;
+    const within = fee(3);
+    expect([val(within.costToHorizon), val(within.fullTotal), val(within.leftAtHorizon)]).toEqual([
+      'unknown',
+      'unknown',
+      'unknown',
+    ]);
+    const after = fee(6);
+    expect([val(after.costToHorizon), val(after.fullTotal), val(after.leftAtHorizon)]).toEqual([
+      3000,
+      'unknown',
+      5000,
+    ]);
+  });
+
+  it('point 3: should not call a debt settled before a required final payment after the horizon is funded', () => {
+    const debt = (horizon: number, available = 5000) =>
+      comparePaths(
+        input({
+          mode: 'debt',
+          available: k(available),
+          horizon,
+          now: payNow(0),
+          overTime: {
+            upfront: k(0),
+            payment: k(450),
+            months: 2,
+            funding: { kind: 'startingMoney' },
+            extras: [{ amount: k(100), timing: { kind: 'month', month: 3 } }],
+            debtEnd: { kind: 'settles' },
+          },
+        })
+      ).overTime;
+    expect(val(debt(2).debtLeft)).toBe('unknown');
+    expect(val(debt(3).debtLeft)).toBe(0);
+    expect([debt(3, 950).firstShortfall, val(debt(3, 950).debtLeft)]).toEqual([
+      { month: 3, gap: $(50) },
+      'unknown',
+    ]);
+    // An excluded or undated payment also keeps the closure unknown.
+    const undated = comparePaths(
+      input({
+        mode: 'debt',
+        available: k(5000),
+        horizon: 3,
+        now: payNow(0),
+        overTime: {
+          upfront: k(0),
+          payment: k(450),
+          months: 2,
+          funding: { kind: 'startingMoney' },
+          extras: [{ amount: k(100), timing: { kind: 'unknown' } }],
+          debtEnd: { kind: 'settles' },
+        },
+      })
+    ).overTime;
+    expect(val(undated.debtLeft)).toBe('unknown');
+  });
+
+  it('point 4: should run the same rules in all 16 currencies and at the ceilings without losing a cent', () => {
+    for (const currency of [
+      'ARS',
+      'AUD',
+      'BRL',
+      'CAD',
+      'CHF',
+      'CLP',
+      'COP',
+      'EUR',
+      'GBP',
+      'IDR',
+      'INR',
+      'MXN',
+      'NZD',
+      'SGD',
+      'USD',
+      'ZAR',
+    ] as const) {
+      const r = comparePaths(
+        input({
+          currency,
+          available: k(9000),
+          horizon: 10,
+          now: payNow(6000),
+          overTime: {
+            upfront: k(2000),
+            payment: k(450),
+            months: 10,
+            funding: { kind: 'startingMoney' },
+          },
+        })
+      );
+      expect([val(r.overTime.fullTotal), val(r.overTime.leftAtHorizon)], currency).toEqual([
+        6500, 2500,
+      ]);
+    }
+    // Near the ceiling: 100bn now vs 600 payments, every sum still exact.
+    const big = 100_000_000_000;
+    const r = comparePaths(
+      input({
+        available: k(big),
+        horizon: 600,
+        now: payNow(big),
+        overTime: {
+          upfront: k(0),
+          payment: known(16_666_666_666),
+          months: 600,
+          funding: { kind: 'startingMoney' },
+        },
+      })
+    );
+    expect(r.overTime.fullTotal).toEqual(known(16_666_666_666 * 600));
+    expect(r.difference).toEqual({ basis: 'fullTerms', value: 16_666_666_666 * 600 - big * 100 });
   });
 });

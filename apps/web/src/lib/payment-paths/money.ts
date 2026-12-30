@@ -58,7 +58,12 @@ export const isKnown = (a: Amount): a is Extract<Amount, { state: 'known' }> => 
 export class PaymentPathsError extends Error {
   constructor(
     readonly code:
-      'outOfRange' | 'invalidAmount' | 'invalidMonths' | 'contradiction' | 'overpayment',
+      | 'invalidInput'
+      | 'outOfRange'
+      | 'invalidAmount'
+      | 'invalidMonths'
+      | 'contradiction'
+      | 'overpayment',
     message: string
   ) {
     super(message);

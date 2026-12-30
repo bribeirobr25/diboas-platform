@@ -1,4 +1,5 @@
 export { comparePaths } from './engine';
+export { decodeInput } from './decode';
 export {
   holdOnly,
   monthlyFactor,
