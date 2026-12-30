@@ -233,6 +233,7 @@ const WORDS: Record<string, Record<string, string>> = {
     keep: 'Keep editing',
     exist: "You have a comparison that isn't saved yet.",
     cont: 'Continue',
+    discard: 'Discard',
     changed: 'This possibility was changed in another tab. Reopen it before making another change.',
     masked: 'Amounts are hidden, so nothing was saved. Show them to save.',
     sep: "This is a separate example. It doesn't change your goals, challenges or practice credits, and no real money is moved.",
@@ -241,7 +242,7 @@ const WORDS: Record<string, Record<string, string>> = {
     pos: 'Diferença possível',
     rh: 'Possibilidade (exemplo, não saldo)',
     saved: 'Possibilidade salva neste navegador.',
-    zero: 'Não há diferença nesse exemplo.',
+    zero: 'Não há diferença neste exemplo.',
     neg: 'O outro jeito custa mais neste exemplo.',
     fill: 'Informe os dois valores para comparar. Zero também vale.',
     restT: 'Restaurar como pausada?',
@@ -249,6 +250,7 @@ const WORDS: Record<string, Record<string, string>> = {
     keep: 'Continuar editando',
     exist: 'Você tem uma comparação que ainda não foi salva.',
     cont: 'Continuar',
+    discard: 'Descartar',
     changed:
       'Esta possibilidade foi alterada em outra aba. Abra de novo antes de fazer outra alteração.',
     masked: 'Os valores estão ocultos, então nada foi salvo. Mostre-os para salvar.',
@@ -266,6 +268,7 @@ const WORDS: Record<string, Record<string, string>> = {
     keep: 'Seguir editando',
     exist: 'Tienes una comparación que aún no se ha guardado.',
     cont: 'Continuar',
+    discard: 'Descartar',
     changed:
       'Esta posibilidad se cambió en otra pestaña. Vuelve a abrirla antes de hacer otro cambio.',
     masked: 'Los importes están ocultos, así que no se guardó nada. Muéstralos para guardar.',
@@ -278,11 +281,12 @@ const WORDS: Record<string, Record<string, string>> = {
     zero: 'In diesem Beispiel gibt es keinen Unterschied.',
     neg: 'Die andere Variante kostet in diesem Beispiel mehr.',
     fill: 'Gib beide Beträge ein, um zu vergleichen. Null zählt auch.',
-    restT: 'Pausiert wiederherstellen?',
+    restT: 'Pausiert wiederherstellen\u2060?',
     dirty: 'Änderungen verwerfen?',
     keep: 'Weiter bearbeiten',
     exist: 'Du hast einen Vergleich, der noch nicht gespeichert ist.',
     cont: 'Weitermachen',
+    discard: 'Verwerfen',
     changed:
       'Diese Möglichkeit wurde in einem anderen Tab geändert. Öffne sie erneut, bevor du etwas änderst.',
     masked:
@@ -319,8 +323,10 @@ for (const lang of ['en', 'pt-BR', 'es', 'de']) {
     await expect(p.locator('#dialog151 button').first()).toHaveText(w.keep);
     await p.locator('#dialog151 button').first().click();
     expect(await p.evaluate(() => od10.f.nt.v)).toBe(1000);
-    // an example (both sides described), Repeatedly preselects Month, the result and the save
+    // an example over typed amounts asks first (audit B16); using it: Repeatedly preselects Month, the result and the save
     await p.evaluate(() => op10('example', 'coffee'));
+    await expect(p.locator('#dialog151')).toBeVisible();
+    await p.locator('#dialog151 button:not(.primary)').click();
     expect(await p.evaluate(() => [od10.k, od10.per, od10.md])).toEqual(['rep', 'm', 'tot']);
     await expect(p.locator('#o10-res')).toContainText(w.rh);
     await expect(p.locator('#o10-res')).toContainText(w.pos);
@@ -348,8 +354,10 @@ for (const lang of ['en', 'pt-BR', 'es', 'de']) {
     await p.evaluate(() => op10('list'));
     await p.evaluate(() => op10('new'));
     await expect(p.locator('#dialog151 h2')).toHaveText(w.exist);
-    await expect(p.locator('#dialog151 button').first()).toHaveText(w.cont);
-    await p.locator('#dialog151 button').first().click();
+    // Continue is the primary (safe) choice, Discard the other (audit B15)
+    await expect(p.locator('#dialog151 .primary')).toHaveText(w.cont);
+    await expect(p.locator('#dialog151 button:not(.primary)')).toHaveText(w.discard);
+    await p.locator('#dialog151 .primary').click();
     expect(await p.evaluate(() => [v10.view, od10.base])).toEqual(['cmp', 1]);
     await p.evaluate(() => {
       od10 = null;

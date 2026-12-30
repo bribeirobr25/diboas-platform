@@ -69,7 +69,7 @@ function core(o: { L?: string; masked?: boolean; dur?: string; vals?: unknown[] 
   const scope: Record<string, any> = { crypto: globalThis.crypto, console };
   runInNewContext(
     src +
-      ';globalThis.API={setAtt:a=>{att10=a},att:()=>att10,want:()=>want10,od:()=>od10,setOd:d=>{od10=d},warned:()=>warned,op10shape,op10rec,calc10,side10,dur10,blank10,parse10,relang10,calcD10,scen10,fromRec10,new10,edit10,st10,del10,save10,settle10,ops10,known10,why:()=>why10,saved:()=>saved,rec:()=>rec7,setL:l=>{L=l},setMasked:m=>{masked18=m}}',
+      ';globalThis.API={setWhy:w=>{why10=w},msg10:r=>msg10(r),setAtt:a=>{att10=a},att:()=>att10,want:()=>want10,od:()=>od10,setOd:d=>{od10=d},warned:()=>warned,op10shape,op10rec,calc10,side10,dur10,blank10,parse10,relang10,calcD10,scen10,fromRec10,new10,edit10,st10,del10,save10,settle10,ops10,known10,why:()=>why10,saved:()=>saved,rec:()=>rec7,setL:l=>{L=l},setMasked:m=>{masked18=m}}',
     scope
   );
   return scope.API as Record<string, any>;
@@ -451,5 +451,27 @@ describe('P40 an unknown result is settled by what is stored, never by a revisio
     A.rec().vals.op1 = out.changes.op1;
     A.settle10();
     expect([A.att(), A.od()]).toEqual([null, null]);
+  });
+});
+
+describe('P40 audit round 1 · messages in opportunity words (never challenge words; a refused name is told)', () => {
+  it('should name a refused record (bad), a store-gate refusal (gate/gone/changed) and lost in opportunity words', async () => {
+    const A = core();
+    const words = (why: string, res: string) => {
+      A.setWhy(why);
+      A.msg10(res);
+      return A.warned().at(-1);
+    };
+    expect(words('bad', 'already')).toBe(
+      "This possibility couldn't be saved as it is. Check the name and the amounts."
+    );
+    for (const r of ['gate', 'gone', 'changed'])
+      expect(words('', r)).toBe(
+        'Your saved possibilities changed somewhere else. Nothing was saved. Check the list and try again.'
+      );
+    expect(words('', 'lost')).toMatch(
+      /^Your saved possibilities can't be found in this browser any more\./
+    );
+    expect(A.warned().join(' ')).not.toMatch(/challenge/i);
   });
 });
