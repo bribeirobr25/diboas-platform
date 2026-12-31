@@ -132,6 +132,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     next: 'putting-it-together',
     blocks: {
       beat3Tool: 'budget-example',
+      // A quiet link after the budget example to calculator 12 (docs #481 §8, plan L29 B3): no second calculator.
+      relatedTool: 'payment-paths',
       example: { beat: 'beat1', list: 'body', index: 1 },
       // Approved quiz (docs SS Quiz): correct answers cross-checked 4/4 locales.
       quiz: { correctIndexes: [1, 0] },
@@ -238,8 +240,9 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     illustrationFocusY: 26,
     pair: { prev: 'received-money' },
     blocks: {
-      // Calculator 12 (plan L29) is not live: no tool yet, so the page shows #482's paper-and-calculator sentence.
-      beat3Tool: 'none',
+      // Calculator 12 (plan L29) opens here in its panel (B3, after its page went live); the page's own tool sentence
+      // replaces #482's paper-and-calculator fallback.
+      beat3Tool: 'payment-paths',
       example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs #482): Q1 (b) 600, Q2 (b) it depends, in all four locales.
       quiz: { correctIndexes: [1, 1] },

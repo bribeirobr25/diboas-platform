@@ -69,6 +69,11 @@ export interface LessonBlocks {
    * talk's `beat3.introNoTool` paragraphs instead of `beat3.intro` (plan L30, docs #482).
    */
   beat3Tool: Beat3Tool;
+  /**
+   * A quiet related link after the Beat-3 tool to another live calculator, with the talk's `beat3.relatedToolLink`
+   * text (Talk 6 → calculator 12, docs #481 §8). Never a second panel.
+   */
+  relatedTool?: ToolKey;
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
   example?: LessonExample;
   /**

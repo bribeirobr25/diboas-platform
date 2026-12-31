@@ -54,6 +54,13 @@ export const OPEN: Record<PanelTool, Record<string, string>> = {
     es: 'Probar: Historial de activos',
     de: 'Ausprobieren: Vermögensverlauf',
   },
+  // docs #481 §6 action.panel (plan L29 B3, BAR's overnight delegation 8234973093).
+  'payment-paths': {
+    en: 'Shall we compare the payments?',
+    'pt-BR': 'Vamos comparar os pagamentos?',
+    es: '¿Comparamos los pagos?',
+    de: 'Wollen wir die Zahlungen vergleichen?',
+  },
 };
 export const EVERYWHERE: Record<string, string[]> = {
   en: [

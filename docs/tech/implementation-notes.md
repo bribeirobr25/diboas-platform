@@ -1575,12 +1575,22 @@ Twelve stories on the same `StoryTimeline`, twelve photographs and scans (plan L
 - **A second pair:** C (`pair.next` D) and D (`pair.prev` C), in the `practice` group after A and B; never linked across to
   A or B (`registryInvariants.test.ts`: every pair symmetric).
 - **The Beat 3 tool slot is a choice** (`Beat3Tool` in `lib/learn/types.ts`, read through `lib/learn/beat3Tool.ts`): a panel
-  (every other talk), `{ link: ToolKey }` (C: a quiet link to the live Emergency Fund page, `beat3.toolLink`, counted as
-  `learn_tool_deeplink_clicked`), or `'none'` (D, until calculator 12 is live). The page loads panel texts and market data
-  only for a panel. Without a tool, Beat 3 shows `beat3.introNoTool` (#482's paper-and-calculator sentence) and keeps the
-  tagline and the question. A talk without a tool carries no text of that tool at all, not even an unshown one:
-  Next sends a talk's texts to the browser, so a kept sentence would be in the page source (live check of #1207). The
-  tool's sentence ships with the tool (D's is in docs L30 v3).
+  (every other talk, and D since 2026-12-31: calculator 12, `payment-paths`, plan L29 B3), `{ link: ToolKey }` (C: a quiet
+  link to the live Emergency Fund page, `beat3.toolLink`, counted as `learn_tool_deeplink_clicked`), or `'none'` (no talk
+  today; the fallback stays pinned in `LessonThreeBeat.test.tsx` on a copy of each talk). The page loads panel texts and
+  market data only for a panel. Without a tool, Beat 3 shows `beat3.introNoTool` (#482's paper-and-calculator sentence)
+  and keeps the tagline and the question. A talk without a tool carries no text of that tool at all, not even an unshown
+  one: Next sends a talk's texts to the browser, so a kept sentence would be in the page source (live check of #1207).
+  A tool's sentence ships with the tool: D's came back with its panel, so D's texts print exactly as approved at the
+  C/D release.
+- **A related link is not a second tool** (`blocks.relatedTool`, plan L29 B3): one quiet link after the Beat 3 tool to
+  another live calculator, with the talk's `beat3.relatedToolLink` text, counted as `learn_tool_deeplink_clicked` for
+  THAT tool (not the talk's own panel). Only Talk 6 has one (calculator 12, docs #481 §8 words); never a second panel
+  on a page (`extraTalks.test.ts`, `panels.test.ts`).
+- **Calculator 12 in a panel:** the page's own renderer with `enableAnalytics={false}`, its disclaimer below it, and
+  only its form and result texts sent (`PAYMENT_PATHS_TEXTS` in `lib/tools/panels.ts`; `paymentPathsWords.test.tsx`
+  draws it with exactly those texts). Talk D is in the browser gate TOOL-PANEL-1's list, which `panels.test.ts` keeps
+  equal to the registry.
 - **D's no-lending sentence** is Talk 6's first sentence of `learn-clearing-debt` `beat3.intro[1]`, word for word, last in
   Beat 3 (`extraTalks.test.ts`).
 - **Texts:** #482 rev. 2 with the changes of L30 v3 (approved by BAR, docs #515 8224555977), fingerprinted in

@@ -54,6 +54,8 @@ for (const locale of LOCALES) {
     const body = await page.locator('body').innerText();
     expect(body).toContain(t.disclaimer);
     expect(body).not.toContain(shared(locale).disclaimer.slice(0, 40));
+    // Not in the page source either: the page's texts go to the browser (live check of #1205).
+    expect(await page.content()).not.toContain(shared(locale).disclaimer.slice(0, 40));
     // The page's own talk, and nothing of the later features (return illustration, workbook, talk panel).
     await expect(page.locator(`article a[href="/${locale}/learn/money-paths"]`)).toHaveCount(1);
     const html = await page.content();
