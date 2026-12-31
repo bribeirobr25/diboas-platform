@@ -711,6 +711,22 @@ describe('the registrations', () => {
     }
   );
 
+  it('should name the workbooks in the plural on the index once there is more than one', () => {
+    // The index's search text said "a free workbook" after the second and third arrived (plan L34 PR 2).
+    const PLURAL: Record<SupportedLocale, RegExp> = {
+      en: /workbooks/,
+      'pt-BR': /e-books/,
+      es: /cuadernos/,
+      de: /Arbeitshefte/,
+    };
+    expect(RESOURCES.filter((r) => r.group === 'workbooks').length).toBeGreaterThan(1);
+    for (const l of SUPPORTED_LOCALES) {
+      const seo = texts(l, 'tools-shared').landing.seo;
+      expect(seo.title, l).toMatch(PLURAL[l]);
+      expect(seo.description, l).toMatch(PLURAL[l]);
+    }
+  });
+
   it('should show the first workbook first, and count neither as a calculator', () => {
     expect(RESOURCES.map((r) => r.id)).toEqual([
       WORKBOOK.id,

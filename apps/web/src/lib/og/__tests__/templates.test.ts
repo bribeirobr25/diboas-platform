@@ -51,11 +51,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Política de Cookies',
     'Cookie-Richtlinie',
   ],
+  // Plural since the second and third workbooks and the challenges (plan L34 PR 2).
   tools: [
-    'Money Tools: free calculators and free workbook',
-    'Ferramentas financeiras: calculadoras e e-book grátis',
-    'Herramientas financieras: calculadoras y cuaderno gratis',
-    'Geld-Tools: kostenlose Rechner und Arbeitsheft',
+    'Money Tools: free calculators and workbooks',
+    'Ferramentas financeiras: calculadoras e e-books grátis',
+    'Herramientas financieras: calculadoras y cuadernos gratis',
+    'Geld-Tools: kostenlose Rechner und Arbeitshefte',
   ],
   'tools-money-jobs': [
     'Money Jobs Calculator',

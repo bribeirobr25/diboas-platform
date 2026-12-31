@@ -389,9 +389,9 @@ export const PAGE_SEO_CONFIG = {
   // Per-locale titles/descriptions resolve via each route's `generateMetadata`
   // (tools-shared.json + tools-{slug}.json); these English strings are fallback only.
   tools: {
-    title: 'Money Tools: free calculators and free workbook',
+    title: 'Money Tools: free calculators and workbooks',
     description:
-      'Free calculators for retirement, an emergency fund and savings goals, and a free PDF workbook with exercises about everyday money.',
+      'Free calculators for retirement, an emergency fund and savings goals, and free PDF workbooks and challenges about everyday money.',
     keywords: ['money tools', 'financial calculators', 'savings calculator'],
   },
   // The free workbook (docs #427): `tools-resources.json` in four languages; these are the English fallback.
