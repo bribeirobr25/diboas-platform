@@ -32,6 +32,12 @@ const V21 = JSON.parse(
 ) as {
   program: [string, string][];
 };
+/** V22 step 20: each pair is [published text, V21 text]; undone first, so the V21 pairs below apply to V21. */
+const V22 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v22.json'), 'utf8')
+) as {
+  program: [string, string][];
+};
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
     if (p.split(now).length !== 2) throw new Error('pair not found once: ' + was.slice(0, 60));
@@ -50,7 +56,7 @@ const PRISTINE = process.env.P40_PRISTINE_PROGRAM
   : PROGRAM;
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
-JS[2091] = undo(PRISTINE, [...V21.program, ...P40.program]);
+JS[2091] = undo(PRISTINE, [...V22.program, ...V21.program, ...P40.program]);
 HTML[2091] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2091]}`), P40.page);
 JS[2090] = undo(JS[2091], P391.program);
 HTML[2090] = undo(HTML[2091].replace(N[2091], N[2090]), P391.page);

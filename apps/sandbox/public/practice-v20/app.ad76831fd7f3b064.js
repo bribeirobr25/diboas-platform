@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=211,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=212,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -2268,13 +2268,13 @@ function balance(){return db().reduce((s,g)=>s+g.p,0)}
 function nameOf(g){return g.name||formName(g.k)}
 function goal(id=R.uid){let g=db().find(x=>x.id===id);if(!g)return null;return {...g,key:root()+id,label:esc(nameOf(g)),due:date(g.n),sum:planTotal(g)}}
 function alive(){return !expired&&epoch()===generation}
-function move17(s,o={}){own10='';open10='';pk10=bk10=null;
+function move17(s,o={}){if(s!==R.s&&guard20(()=>move17(s,o)))return;own10='';open10='';pk10=bk10=null;
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
  let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps'].includes(s)||o.global?undefined:R.uid
- R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render()
+ R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);discard20=false;render()
 }
 function restore(r,pop=false){return restore0(unwire7(r),pop)}
 function restore0(r,pop=false){
@@ -2402,7 +2402,7 @@ function setup4(){
  place20();renderArt();let g=form.id?goal(form.id):null;if(!g&&$("yr"))$("yr").value=Math.max(2027,new Date().getFullYear()+1)
  if(g){form.manual=g.manual??true;form.byDate=g.byDate===true; $('amount').value=amount(g.k===0?g.target/g.cover:g.k===1?g.income:g.target);$('m').value=amount(g.m);if($('original'))$('original').value=amount(g.original)
  if(g.n&&$('yr')){let year=2027+Math.floor((g.n-1)/12);if(!Array.from($('yr').options).some(o=>+o.value===year))$('yr').add(new Option(year,year));$('yr').value=year;$('mo').value=1+(g.n-1)%12}}
- recalc()
+ recalc();if(!form.seen){form.seen=seen20();discard20=false}
 }
 function setup(){
  let {k,id,name}=form
@@ -2508,7 +2508,7 @@ function submitGoal(approved=null){
  if(data.p>practiceTotal4()-balance())return fieldError($('p'),tooMuch21(room21(data,k,id)))
  g={currency:data.currency,original:data.original,income:data.a,byDate:data.byDate,manual:data.manual,saved:k!==2,start:dayKey()+1,id:token,name,photo,k,n:data.n,p:data.p,m:data.m,target:data.target,rev:0,cover:k===0?form.cover:undefined};g.initial=g.p;remInit(g);event18(g,'create',g.p);reached18(g);if(fp){g.plan=fp;g.saved=true;event18(g,'scenario')}a.push(g)
  }
- persist151(root()+'goals',a,()=>submitGoal(approved),()=>selectGoal(g.id))
+ persist151(root()+'goals',a,()=>submitGoal(approved),()=>{form.done=true;selectGoal(g.id)})
  })
 }
 const edu=()=>t('Ficha educativa|Educational profile|Ficha educativa|Lernprofil'),searchLabel=()=>t('Buscar por nome ou código|Search by name or code|Buscar por nombre o código|Name oder Kürzel suchen')
@@ -2628,7 +2628,7 @@ function compare18(){
  (!x?'':!win(x)?small(base18(x)+' · '+lab(x.group))+small(method18(x,period())):fold(t('Método e moeda de origem|Method and original currency|Método y moneda de origen|Methode und Ursprungswährung')+'<span class="vis162"> · '+name+'</span>',small(base18(x)+' · '+lab(x.group))+(q[1]||'')+small(method18(x,period()))))+'</div>'}).join('')+'</div>'
 }
 
-const histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados locais|Clear local data|Borrar datos locales|Lokale Daten löschen'),
+const histLabel=()=>t('Histórico de metas|Goal history|Historial de metas|Zielverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados desta prática|Delete this practice\'s data|Borrar los datos de esta práctica|Daten dieser Übung löschen'),
 allGoals=()=>get(root()+'goals',[]),dayKey=(d=new Date())=>d.getFullYear()*12+d.getMonth(),
 event18=(g,op,value=0,x,at=Date.now())=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at,label:g.name,...(x?{x}:{})})},
 dueDay=(n,d=new Date())=>n===29?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():n,
@@ -2675,7 +2675,7 @@ function confirm18(op){
 }
 function manage18(id){
  let g=goal(id)
- modal151(remLabel()+' · '+g.label,sel(t('Dia do mês|Day of month|Día del mes|Tag im Monat'),'day18',choices([[0,t('Desligado|Off|Apagado|Aus')],...Array.from({length:28},(_,i)=>[i+1,i+1]),[29,t('Último dia|Last day|Último día|Letzter Tag')]],g.day??5))+small(t('Apenas neste navegador. Sem débito automático.|Only in this browser. No automatic debit.|Solo en este navegador. Sin débito automático.|Nur in diesem Browser. Keine Abbuchung.')),saveLabel(),()=>mutate18(id,g.rev,'rem',+$('day18').value))
+ modal151(remLabel()+' · '+(masked18?hidden20():esc(nameOf(g))),sel(t('Dia do mês|Day of month|Día del mes|Tag im Monat'),'day18',choices([[0,t('Desligado|Off|Apagado|Aus')],...Array.from({length:28},(_,i)=>[i+1,i+1]),[29,t('Último dia|Last day|Último día|Letzter Tag')]],g.day??5))+small(t('Apenas neste navegador. Sem débito automático.|Only in this browser. No automatic debit.|Solo en este navegador. Sin débito automático.|Nur in diesem Browser. Keine Abbuchung.')),saveLabel(),()=>mutate18(id,g.rev,'rem',+$('day18').value))
 }
 function controls18(){
  let g=goal(),reached=g.p>=g.target,expiredGoal=expired4(g)
@@ -2695,18 +2695,50 @@ function history18(){
 }
 function alerts18(){
  let a=db().filter(due18)
- modal151(remLabel(),a.map(g=>b((g.read===dayKey()?t('Lido|Read|Leído|Gelesen'):t('Novo|New|Nuevo|Neu'))+' · '+new Date().toLocaleDateString(L,{month:'long',year:'numeric'})+' · '+esc(nameOf(g))+' · '+(masked18?'••••':cash(amountLeft(g))),"dismiss151();mutate18('"+g.id+"',"+g.rev+",'read')",'wide')).join('')||t('Nenhum aviso|No alerts|Sin avisos|Keine Hinweise'),t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),reminders21)
+ modal151(remLabel(),a.map(g=>b((g.read===dayKey()?t('Lido|Read|Leído|Gelesen'):t('Novo|New|Nuevo|Neu'))+' · '+new Date().toLocaleDateString(L,{month:'long',year:'numeric'})+' · '+(masked18?hidden20():esc(nameOf(g)))+' · '+(masked18?'••••':cash(amountLeft(g))),"dismiss151();read20('"+g.id+"',"+g.rev+")",'wide')).join('')||t('Nenhum aviso|No alerts|Sin avisos|Keine Hinweise'),t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),reminders21)
 }
 function erase18(){
  modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, oportunidades de economia, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, saving opportunities, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, oportunidades de ahorro, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Möglichkeiten zum Sparen, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
  job193.reset=crypto.randomUUID()
  },'erase'));pop151.querySelector('.primary').classList.add('danger21')
 }
+// ---- V22 the unsaved-changes guard (P41 §4, reviews A1–A4, A9, B2, B7, B8) and the masked name ----
+let discard20=false,back20=false,leave20=false,last20=null
+const hidden20=()=>t('Meta oculta|Goal hidden|Meta oculta|Ziel ausgeblendet')
+addEventListener('focusin',e=>{const x=e.target;if(x?.closest?.('#editor')&&!x.closest('#o10-p,#panel23')||x?.id==='nickname')last20=x})
+// what the person sees in the goal form: checked state for radios and checkboxes, parsed amounts, the cover and the photo
+function seen20(){const v={};document.querySelectorAll('#editor input,#editor select,#editor textarea').forEach(e=>{if(!e.id||e.type==='file'||e.closest('#o10-p,#panel23'))return;v[e.id]=e.type==='checkbox'||e.type==='radio'?e.checked:['amount','m','p','original'].includes(e.id)?String(cents(e.value)):e.value});return JSON.stringify([v,form.cover??null,form.photo??null])}
+function dirty20(){if(busy)return false
+ if(R.s==='form')return !!form.seen&&!form.done&&!!$('editor')&&seen20()!==form.seen
+ if(R.s==='prefs'){const s=get(space+'prefs15'),d=s?s.k!==draft||s.c!==choice||s.l!==L:draft!==M.key||choice!==pref.c||L!==pref.l,n=$('nickname');return d||!!n&&n.value.trim()!==nick21()}
+ return false}
+// true when it asked; Discard runs the whole action again with the guard passed (discard20 lasts until the move is made)
+function guard20(fn){if(discard20||!dirty20())return false
+ modal151(t10('dirty'),t10('dirtyB'),t10('discard'),()=>{discard20=true;fn()},false,t10('keep'))
+ if(last20?.isConnected)oldFocus151=last20
+ return true}
+// browser Back from a dirty form or Profile: step forward again to the same entry (key identity), then ask
+function pop20(e){if(R.s!=='form'&&R.s!=='prefs')return false
+ if(e.state?.k7===R.k7){if(back20){back20=false;guard20(()=>{leave20=true;history.back()})}return true}
+ if(leave20){leave20=false;discard20=false;return false}
+ if(!discard20&&dirty20()){back20=true;history.go(1);return true}
+ return false}
+function read20(id,rev){if(guard20(()=>read20(id,rev)))return;mutate18(id,rev,'read')}
 function profile18(){
- return back()+title(profileLabel())+box('<h2>'+t('Seu perfil|Your profile|Tu perfil|Dein Profil')+'</h2>'+field('nickname',t('Apelido opcional|Optional nickname|Apodo opcional|Optionaler Spitzname'),get(space+'nick',''),'maxlength="40"').replace('decimal','text')+b(t('Salvar nome|Save name|Guardar nombre|Namen speichern'),"saveNick18()"))+picker()+
- box('<h2>'+t('Seus dados|Your data|Tus datos|Deine Daten')+'</h2>'+b(histLabel(),"go('history18')",'wide')+b(t10('home'),"op10('home')",'wide').replace('<button','<button id="o10-home"')+fold(remLabel(),db().filter(g=>g.m||g.day).map(g=>b(esc(nameOf(g))+' · '+day21(g.day),"manage18('"+g.id+"')",'wide')).join('')||small(t('Nenhum lembrete configurado.|No reminders configured.|No hay recordatorios configurados.|Keine Erinnerungen eingerichtet.'))).replace('<details','<details id="reminders21"') )+'<div class="remove5">'+small(t('A exclusão afeta apenas este navegador.|Deletion affects this browser only.|El borrado solo afecta a este navegador.|Die Löschung betrifft nur diesen Browser.'))+b(deleteLabel(),'erase18()','text')+'</div>'
+ const nickL=t('Apelido opcional|Optional nickname|Apodo opcional|Optionaler Spitzname')
+ const me=masked18?pair(nickL,t('Apelido oculto|Nickname hidden|Apodo oculto|Spitzname ausgeblendet'))+b(t('Mostrar|Show|Mostrar|Zeigen'),'masked18=false;render()','text')
+  :field('nickname',nickL,get(space+'nick',''),'maxlength="40" aria-describedby="nick20"').replace('decimal','text')+'<small id="nick20">'+t('Use um apelido fictício. Até 40 caracteres; pode deixar em branco.|Use a fictional nickname. Up to 40 characters; you can leave it blank.|Usa un apodo ficticio. Hasta 40 caracteres; puedes dejarlo en blanco.|Nutze einen fiktiven Spitznamen. Bis zu 40 Zeichen; du kannst das Feld leer lassen.')+'</small>'+b(t('Salvar apelido|Save nickname|Guardar apodo|Spitznamen speichern'),"saveNick18()")
+ const rows=db().filter(g=>g.m||g.day).map(g=>b((masked18?hidden20():esc(nameOf(g)))+' · '+day21(g.day),"manage18('"+g.id+"')",'wide')).join('')
+ return back()+title(profileLabel())+small(t('Seus dados de prática ficam neste navegador. Não há conta. Use dados fictícios.|Your practice data stay in this browser. There\'s no account. Use fictional data.|Tus datos de práctica quedan en este navegador. No hay cuenta. Usa datos ficticios.|Deine Übungsdaten bleiben in diesem Browser. Es gibt kein Konto. Nutze fiktive Angaben.'))+
+ box('<h2>'+t('Seu perfil|Your profile|Tu perfil|Dein Profil')+'</h2>'+me)+
+ box('<h2>'+t('Meus atalhos|My shortcuts|Mis accesos|Meine Bereiche')+'</h2>'+item(goals(),t('Ver minhas metas e planos.|View my goals and plans.|Ver mis metas y planes.|Meine Ziele und Pläne ansehen.'),"go('goals',{global:true})")+
+ item(t('Meus desafios|My challenges|Mis retos|Meine Challenges'),t('Começar, continuar ou rever um desafio.|Start, continue or review a challenge.|Empezar, continuar o revisar un reto.|Eine Challenge starten, fortsetzen oder ansehen.'),"go('challenges',{global:true})")+
+ item(t('Meu patrimônio|My assets|Mi patrimonio|Mein Vermögen'),t('Ver ou editar o retrato fictício desta sessão.|View or edit this session\'s fictional snapshot.|Ver o editar el resumen ficticio de esta sesión.|Die fiktive Übersicht dieser Sitzung ansehen oder bearbeiten.'),"go('wealth',{global:true})")+
+ item(t10('home'),t('Explore ideias de economia, sem obrigação de guardar.|Explore savings ideas without having to set money aside.|Explora ideas para ahorrar, sin obligación de guardar dinero.|Entdecke Sparideen, ohne Geld zurücklegen zu müssen.'),"op10('home')").replace('<button','<button id="o10-home"'))+picker()+
+ box('<h2>'+t('Lembretes de aporte|Contribution reminders|Recordatorios de aportación|Erinnerungen an Einzahlungen')+'</h2><p>'+t('Gerencie os avisos das suas metas, só neste navegador.|Manage reminders for your goals in this browser only.|Gestiona los avisos de tus metas, solo en este navegador.|Verwalte Erinnerungen für deine Ziele nur in diesem Browser.')+'</p>'+fold(t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),rows||small(t('Nenhum lembrete configurado.|No reminders configured.|No hay recordatorios configurados.|Keine Erinnerungen eingerichtet.'))+b(t('Ver minhas metas|View my goals|Ver mis metas|Meine Ziele ansehen'),"go('goals',{global:true})",'text')).replace('<details','<details id="reminders21"'))+
+ box('<h2>'+t('Dados e privacidade|Data and privacy|Datos y privacidad|Daten und Datenschutz')+'</h2>'+b(histLabel(),"go('history18')",'wide')+'<div class="remove5">'+small(t('A exclusão afeta apenas esta prática neste navegador. Não há conta para excluir.|Deletion affects only this practice in this browser. There is no account to delete.|El borrado solo afecta a esta práctica en este navegador. No hay una cuenta que eliminar.|Das Löschen betrifft nur diese Übung in diesem Browser. Es gibt kein Konto zu löschen.'))+b(deleteLabel(),'erase18()','text')+'</div>')
 }
-function saveNick18(){if(persist151(space+'nick',$('nickname').value.trim(),saveNick18)){greet21();warn161(saveLabel()+' ✓')}}
+function saveNick18(){if(persist151(space+'nick',$('nickname').value.trim(),saveNick18)){greet21();warn161($('nickname').value.trim()?t('Apelido salvo.|Nickname saved.|Apodo guardado.|Spitzname gespeichert.'):t('Apelido removido.|Nickname removed.|Apodo eliminado.|Spitzname entfernt.'))}}
 
 let horizon=0
 const buckets=()=>[t('Dinheiro guardado|Cash savings|Dinero guardado|Ersparnisse'),t('Investimentos|Investments|Inversiones|Anlagen'),t('Imóveis e bens|Property and goods|Inmuebles y bienes|Immobilien und Sachwerte')],
@@ -3088,17 +3120,17 @@ function sumRow21(n,j){
  return '<div class="box sum21"><div class="row"><h3>'+n+'</h3>'+b((v?editLabel():t('Adicionar|Add|Añadir|Hinzufügen'))+' · '+n,"go('wealth',{step:"+j+"})",'text')+'</div>'+(all||small(unknown18()))+'</div>'
 }
 const day21=n=>!n?t('Desligado|Off|Apagado|Aus'):n===29?t('Último dia de cada mês|Last day of each month|Último día de cada mes|Am letzten Tag jedes Monats'):t('Dia |Day |Día |Am ')+n+t(' de cada mês| of each month| de cada mes|. jedes Monats')
-function reminders21(){settingsOpen();const d=$('reminders21');if(!d)return;d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}
+function reminders21(){if(guard20(reminders21))return;settingsOpen();const d=$('reminders21');if(!d)return;d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}
 // a damaged time must not take the whole history away
 function span21(a,b){try{return new Intl.DateTimeFormat(L,{dateStyle:'medium',timeStyle:'short'}).formatRange(a,b)}catch{return '—'}}
-function eventRow21(e,label,value){return '<li><b>'+esc(e.name)+'</b>'+pair(label,value)+small(new Date(e.at).toLocaleString(L))+'</li>'}
+function eventRow21(e,label,value){return '<li><b>'+(masked18?hidden20():esc(e.name))+'</b>'+pair(label,value)+small(new Date(e.at).toLocaleString(L))+'</li>'}
 function eventList21(rows,show){
  const out=[],same=(a,b)=>b&&b.op==='step19'&&a.id===b.id&&new Date(a.at).toDateString()===new Date(b.at).toDateString()
  for(let i=0;i<rows.length;){
  let j=i+1;if(rows[i].op==='step19')while(same(rows[i],rows[j]))j++
  const part=rows.slice(i,j).map(show).join('')
  if(j-i<2)out.push(part)
- else{const times=rows.slice(i,j).map(e=>e.at),range=span21(Math.min(...times),Math.max(...times));out.push('<li>'+fold(esc(rows[i].name)+' · '+(j-i)+t(' etapas da simulação| simulation steps| pasos de la simulación| Simulationsschritte')+' · '+range,'<ul class="events21">'+part+'</ul>')+'</li>')}
+ else{const times=rows.slice(i,j).map(e=>e.at),range=span21(Math.min(...times),Math.max(...times));out.push('<li>'+fold((masked18?hidden20():esc(rows[i].name))+' · '+(j-i)+t(' etapas da simulação| simulation steps| pasos de la simulación| Simulationsschritte')+' · '+range,'<ul class="events21">'+part+'</ul>')+'</li>')}
  i=j
  }
  return '<ul class="box events21">'+out.join('')+'</ul>'
@@ -3108,7 +3140,7 @@ groupIcon21=k=>Object.hasOwn(group35,k)?group35[k]:'',group35={sovereign:paths[0
 empty35=()=>t('{c}: ainda não há produtos deste grupo.|{c}: there are no products in this group yet.|{c}: aún no hay productos de este grupo.|{c}: In dieser Gruppe gibt es noch keine Produkte.').replace('{c}',()=>country(M.key))
 function nick21(){try{const v=JSON.parse(vault.getItem(space+'nick'));return typeof v==='string'?v.trim():''}catch{return ''}}
 function who21(){
- const n=esc(nick21()),hi=n?t('Olá, |Hi, |Hola, |Hallo, ')+'<bdi>'+n+'</bdi>':''
+ const n=masked18?'':esc(nick21()),hi=n?t('Olá, |Hi, |Hola, |Hallo, ')+'<bdi>'+n+'</bdi>':''
  return b('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon21.user+'"/></svg><span>'+(hi||profileLabel())+'</span>','settingsOpen()','text').replace('<button',()=>'<button id="who21"'+(n?' aria-label="'+profileLabel()+' · '+t('Olá, |Hi, |Hola, |Hallo, ')+n+'"':''))
 }
 function greet21(){const e=$('who21');if(!e)return;const f=document.activeElement===e;e.outerHTML=who21();if(f)$('who21').focus()}
@@ -3212,7 +3244,7 @@ function render(top=true,first=false){
  strip22();after151(focus);clearance151();refresh18()
  if(top){say192('');if(!first)$('app').focus({preventScroll:true});scrollTo(0,0)}
 }
-onpopstate=e=>{if(pop10(e))return;own10='';open10='';pk10=bk10=null;
+onpopstate=e=>{if(pop10(e))return;if(pop20(e))return;own10='';open10='';pk10=bk10=null;
  job193?.cancel()
  if(pop151.open){pop151.close();action151=null}
  form={};R=restore(e.state,true);if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)
@@ -3242,6 +3274,7 @@ function panel17(g){
     cancelMonth: (...a) => cancelMonth(...a),
     ch5: (...a) => ch5(...a),
     op10: (...a) => op10(...a),
+    read20: (...a) => read20(...a),
     clear21: (...a) => clear21(...a),
     commitBucket: (...a) => commitBucket(...a),
     commitPrefs: (...a) => commitPrefs(...a),
