@@ -20,14 +20,24 @@ const V23 = JSON.parse(
   page: [string, string][];
   program: [string, string][];
 };
+/** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V231 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v231.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
     if (p.split(now).length !== 2) throw new Error('pair not found once: ' + was.slice(0, 60));
     return p.replace(now, () => was);
   }, text);
 const N221 = 'app.7e7124ce26e49c7b.js';
-const JS221 = undo(PROGRAM, V23.program);
-const HTML221 = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N221}`), V23.page);
+const JS221 = undo(PROGRAM, [...V231.program, ...V23.program]);
+const HTML221 = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N221}`), [
+  ...V231.page,
+  ...V23.page,
+]);
 const NW_SRC = `window.NW=(()=>{const NAME='diboas-practice-v191';
 const open=()=>new Promise((ok,no)=>{const q=indexedDB.open(NAME,1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const tx=async(mode,fn)=>{const d=await open();return new Promise((ok,no)=>{let out;const x=d.transaction('kv',mode);x.oncomplete=()=>{d.close();ok(out)};x.onabort=()=>{d.close();no(x.error)};fn(x.objectStore('kv'),v=>out=v)})};

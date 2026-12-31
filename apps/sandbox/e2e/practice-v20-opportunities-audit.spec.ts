@@ -56,6 +56,13 @@ const V23 = JSON.parse(
   page: [string, string][];
   program: [string, string][];
 };
+/** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V231 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v231.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
     if (p.split(now).length !== 2) throw new Error('pair not found once: ' + was.slice(0, 60));
@@ -75,6 +82,7 @@ const PRISTINE = process.env.P40_PRISTINE_PROGRAM
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
 JS[2091] = undo(PRISTINE, [
+  ...V231.program,
   ...V23.program,
   ...V221.program,
   ...V22.program,
@@ -82,6 +90,7 @@ JS[2091] = undo(PRISTINE, [
   ...P40.program,
 ]);
 HTML[2091] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2091]}`), [
+  ...V231.page,
   ...V23.page,
   ...V221.page,
   ...P40.page,
@@ -822,21 +831,28 @@ test('D2 · not-landed unknown NEW: Save comes back, the "couldn\'t confirm" lin
   });
   await a.evaluate(() => op10('save'));
   await settle(a);
+  const focusBefore = await a.evaluate(() => document.activeElement?.id);
   await a.evaluate(() => refresh193(true));
-  await a.waitForTimeout(300);
+  await expect.poll(() => a.evaluate(() => att10 === null)).toBe(true);
   const alerts = await a.locator('#app [role=alert]:not([hidden])').allInnerTexts();
   const save = await a.locator('#o10-r button', { hasText: 'Save possibility' }).count();
   expect(save).toBe(1);
-  expect(await a.evaluate(() => $('say192').textContent)).toBe(
-    "It wasn't saved. You can try again."
-  );
+  // V23.1 (P44, F-V23-03): the words (from the source) are SEEN in the visible notice, announced once, focus not taken
+  const notsv = await a.evaluate(() => t10('notsv'));
+  expect(notsv).toBe("It wasn't saved. You can try again.");
+  await expect(a.locator('#o10-m')).toBeVisible();
+  await expect(a.locator('#o10-m')).toHaveText(notsv);
+  expect(await a.evaluate(() => $('say192').textContent)).toBe('');
+  // focus is never taken from anything, and never left on the page: it stays (or goes back) where it was
+  expect(focusBefore).toBe('o10-m');
+  expect(await a.evaluate(() => document.activeElement?.id)).toBe(focusBefore);
   await a.evaluate(() => op10('save'));
   await settle(a);
   expect((await op1(a))!.list.length).toBe(1);
   expect(alerts.filter((x) => x.includes("couldn't confirm"))).toEqual([]);
 });
 
-test('D3 · unknown NEW landed, then another tab DELETES it: the page decides "not landed", offers Save, and a retry re-creates the deleted record', async ({
+test('D3 · unknown NEW landed, then another tab deletes it: no automatic resurrection, a visible "not saved", and only the person\'s explicit Save re-creates it (same id, rev 1, new times)', async ({
   context,
 }) => {
   const a = await tab(context);
@@ -850,17 +866,51 @@ test('D3 · unknown NEW landed, then another tab DELETES it: the page decides "n
   await a.evaluate(() => op10('save'));
   await settle(a);
   const id = await a.evaluate(() => att10.id);
+  // it landed (the result was unknown to the page)
+  const s0 = (await op1(a))!.list;
+  expect(s0.map((r: any) => [r.id, r.rev, r.st])).toEqual([[id, 1, 'a']]);
+  // the other tab deletes it
   expect(
     await b.evaluate(async (id) => {
       await refresh193(true);
       return save10(del10(id, 1));
     }, id)
   ).toBe('saved');
+  expect((await op1(b))!.list).toEqual([]);
+  // the first tab reads again: absent, nothing comes back by itself
+  const notsv = await a.evaluate(() => t10('notsv'));
+  const focusBefore = await a.evaluate(() => document.activeElement?.id);
   await a.evaluate(() => refresh193(true));
-  await a.waitForTimeout(300);
-  const alerts = await a.locator('#app > [role=alert]').allInnerTexts();
+  await expect.poll(() => a.evaluate(() => att10 === null)).toBe(true);
+  expect((await op1(a))!.list).toEqual([]);
+  // the person SEES "not saved" (P40 D3), announced once, focus unchanged, no stray validation shown
+  await expect(a.locator('#o10-m')).toBeVisible();
+  await expect(a.locator('#o10-m')).toHaveText(notsv);
+  expect(await a.evaluate(() => $('say192').textContent)).toBe('');
+  expect(await a.evaluate(() => document.activeElement?.id)).toBe(focusBefore);
+  await expect
+    .poll(() => a.locator('#app [role=alert]:not([hidden])').allInnerTexts())
+    .toEqual([notsv]);
+  await expect(a.locator('#o10-r button', { hasText: 'Save possibility' })).toHaveCount(1);
+  // a real later repaint of the list (paint10, what fp10check and settle10 call) keeps the notice
+  await a.evaluate(() =>
+    ($('o10-r') as HTMLElement).firstElementChild?.setAttribute('data-old', '1')
+  );
+  await expect(a.locator('#o10-r [data-old]')).toHaveCount(1);
+  await a.evaluate(() => {
+    paint10();
+  });
+  await expect(a.locator('#o10-r [data-old]')).toHaveCount(0);
+  await expect(a.locator('#o10-m')).toHaveText(notsv);
+  // only the explicit Save re-creates it: one record, the same id, rev 1, the same content, new times
   await a.evaluate(() => op10('save'));
   await settle(a);
+  const s3 = (await op1(a))!.list;
+  expect(s3.length).toBe(1);
+  const strip = (r: any) => ({ ...r, at0: 0, at1: 0 });
+  expect(strip(s3[0])).toEqual(strip(s0[0]));
+  expect(s3[0].at0).toBeGreaterThan(s0[0].at0);
+  expect(s3[0].at1).toBeGreaterThan(s0[0].at1);
 });
 
 test('D4 (same class, since V20.9.1) · ch1/rc1 vanish (marker kept) while a tab is stale-durable: its challenge write is refused as lost; lost stays until Start fresh', async ({

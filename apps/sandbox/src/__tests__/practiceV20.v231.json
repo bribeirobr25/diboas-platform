@@ -1,0 +1,22 @@
+{
+  "note": "V23.1 step 23 (plan P44; docs lanes/webapp/poc-v20/build/step23.mjs): each pair is [published text, V23 text], written by make.py from step23.mjs. Undoing exactly these pairs must give back V23 byte for byte.",
+  "v23": {
+    "program": "c327e57820319eb1c65b3f7fd21cbe3648018aad575f7a0fcdf9b4a7f4bb508e",
+    "page": "b6326f1d252bd9aa474f24ecff423db864ea41159c6e60f4121a04518d63542e"
+  },
+  "page": [],
+  "program": [
+    [
+      "replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(history.state))history.replaceState(w,'')}",
+      "replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')}"
+    ],
+    [
+      "function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}} function show10(msg){const m=$('o10-m');m.hidden=false;m.textContent='';if(document.activeElement===document.body)m.focus({preventScroll:true});setTimeout(()=>{if(!m.hidden&&m.isConnected)m.textContent=msg},20)}",
+      "function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}}"
+    ],
+    [
+      "clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else if($('o10-m'))show10(t10('notsv'));else say192(t10('notsv'))}",
+      "clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else say192(t10('notsv'))}"
+    ]
+  ]
+}

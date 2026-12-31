@@ -39,6 +39,11 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -115,6 +120,7 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
     expect(
       sha(
         undo(program, [
+          ...V231.program,
           ...V23.program,
           ...V221.program,
           ...V22.program,
@@ -125,7 +131,7 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
     ).toBe(P40.v2091.program);
     expect(
       sha(
-        undo(page, [...V23.page, ...V221.page, ...P40.page]).replace(
+        undo(page, [...V231.page, ...V23.page, ...V221.page, ...P40.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.84df6abdaa9f77e6.js'
         )
@@ -138,7 +144,10 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
 
   it('should carry build 210 (in the released V20.10; V21 carries 211), add op1 to the record keys, keep pf1 reserved and never raise the newer-build marker', () => {
     expect(
-      undo(undo(program, [...V23.program, ...V221.program, ...V22.program]), V21.program)
+      undo(
+        undo(program, [...V231.program, ...V23.program, ...V221.program, ...V22.program]),
+        V21.program
+      )
     ).toContain(
       "const build7=210,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1']"
     );
@@ -148,6 +157,7 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
 
   it('should keep op1 out of rec7.damaged and leave link7, pay5 and pay6b exactly as V20.9.1 has them', () => {
     const old = undo(program, [
+      ...V231.program,
       ...V23.program,
       ...V221.program,
       ...V22.program,
@@ -348,7 +358,13 @@ describe('P40 the home in Profile (step 18, batch 2)', () => {
       return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
     };
     // compared between V20.10 (V22 and V21 undone) and V20.9.1; V22 adds read20 on its own (practiceV20.v22.test.ts)
-    const v2010 = undo(program, [...V23.program, ...V221.program, ...V22.program, ...V21.program]);
+    const v2010 = undo(program, [
+      ...V231.program,
+      ...V23.program,
+      ...V221.program,
+      ...V22.program,
+      ...V21.program,
+    ]);
     const old = undo(v2010, P40.program);
     expect(listed(v2010).filter((n) => !listed(old).includes(n))).toEqual(['op10']);
     expect(listed(old).filter((n) => !listed(v2010).includes(n))).toEqual([]);
@@ -366,7 +382,7 @@ describe('P40 the home in Profile (step 18, batch 2)', () => {
 
   it('should keep the home behind the mask, outside the five tabs, and drop any goal id on the way in', () => {
     // V22.1's own code (V23 undone): V23 extends these lists with its own routes (practiceV20.v23.test.ts)
-    const code = undo(program, V23.program)
+    const code = undo(program, [...V231.program, ...V23.program])
       .split('\n')
       .filter((l) => l.length < 50_000)
       .join('\n');
