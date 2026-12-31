@@ -1,9 +1,9 @@
 # Tools Validation — Stress-Test Coverage Report
 
 **Generated:** 2026-05-23
-**Scope:** All 11 calculators at `/tools` (incl. money-jobs, tool #11 — engine vectors in the money-jobs stress leg) + 1 supporting formula (Brazil poupança). Default values + happy-path + edge-case + negative scenarios × 4 locales where math diverges.
+**Scope:** The 11 calculators of this validation at `/tools` (incl. money-jobs, tool #11 — engine vectors in the money-jobs stress leg) + 1 supporting formula (Brazil poupança). Default values + happy-path + edge-case + negative scenarios × 4 locales where math diverges.
 **Method:** Standalone Node simulator (`apps/web/scripts/tools-stress-test.mjs`) mirrors every formula in `apps/web/src/lib/market-data/formulas/` and consumes the live `monthlyPrices.json`/`monthlyFx.json` data files. Re-runs reproduce the JSON output deterministically.
-**Total scenarios:** 140 across 11 tools.
+**Total scenarios:** 140 across 11 tools. Calculator 12, Payment Paths (plan L29), is not in these scenarios: its engine has its own fixtures and an independent oracle (`lib/payment-paths/__tests__/`), and the page its form tests and `tests/e2e/paymentPaths.spec.ts`.
 
 > ℹ️ **Count note (2026-07-28):** figures below are the 2026-05-23 snapshot (971/971 full suite then; tools-subset 969). The full suite has since grown — current baseline **1061/1061** (see `docs/audit/AUDIT_HISTORY.md`). The tools coverage/scenarios below remain valid; only the aggregate pass-count is a point-in-time value.
 

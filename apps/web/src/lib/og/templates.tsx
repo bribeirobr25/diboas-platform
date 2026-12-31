@@ -22,6 +22,8 @@ const PICTURES = {
   'legal-cookies': { title: ['legal/cookies', 'seo.title'], theme: 'teal' },
   tools: { title: ['tools-shared', 'landing.seo.title'], theme: 'teal' },
   'tools-money-jobs': { title: ['tools-money-jobs', 'seo.title'], theme: 'teal' },
+  // Its question, not the SEO title: a tool picture keeps only the words before a colon ("Free calculator").
+  'tools-payment-paths': { title: ['tools-payment-paths', 'landing.cardTitle'], theme: 'teal' },
   'tools-compound-interest': { title: ['tools-compound-interest', 'seo.title'], theme: 'teal' },
   'tools-retirement': { title: ['tools-retirement', 'seo.title'], theme: 'teal' },
   'tools-emergency-fund': { title: ['tools-emergency-fund', 'seo.title'], theme: 'teal' },

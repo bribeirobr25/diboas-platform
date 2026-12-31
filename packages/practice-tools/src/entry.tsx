@@ -7,6 +7,7 @@ import { EmergencyFundCalculator } from '@/components/Sections/EmergencyFundCalc
 import { InflationImpactCalculator } from '@/components/Sections/InflationImpactCalculator';
 import { MoneyJobsContextual } from '@/components/Sections/MoneyJobsCalculator/MoneyJobsContextual';
 import { fillScenarioCopy } from '@/lib/compound-interest/scenarioCopy';
+import { comparePaths, CONTRACT, holdOnly, simulateKept } from '@/lib/payment-paths';
 import texts from 'virtual:texts';
 import css from 'virtual:css';
 import { PageLocale } from './standIns';
@@ -93,4 +94,11 @@ function open(
   });
 }
 
-Object.assign(globalThis, { diboasTools: { open, ids: Object.keys(TOOLS) } });
+/**
+ * The Payment Paths engine (plan L29, owner decision C), additive: pure functions, the same code the website's
+ * calculator runs. `compute` decodes its input at runtime first, so a malformed call is a typed refusal. Practice uses
+ * it from increments 9 and 10 (#470, #469) on; `open` and `ids` are unchanged.
+ */
+const paymentPaths = { contract: CONTRACT, compute: comparePaths, holdOnly, simulateKept };
+
+Object.assign(globalThis, { diboasTools: { open, ids: Object.keys(TOOLS), paymentPaths } });

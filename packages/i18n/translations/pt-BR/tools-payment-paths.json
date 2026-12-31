@@ -1,0 +1,127 @@
+{
+  "seo": {
+    "title": "Calculadora grátis: à vista ou parcelado?",
+    "description": "Compare preço à vista, parcelas e quitação de dívidas com custos e saldos de exemplo. Sem recomendações."
+  },
+  "hero": {
+    "kicker": "Comparador de pagamentos",
+    "headline": "À vista ou parcelado?",
+    "subtitle": "Vamos comparar duas formas de pagar a mesma coisa e ver o que muda no seu exemplo."
+  },
+  "landing": {
+    "cardTitle": "À vista ou parcelado?",
+    "cardTagline": "Compare formas de pagar"
+  },
+  "lessonLink": {
+    "label": "Continue a conversa com Adelaide",
+    "href": "/learn/money-paths",
+    "linkText": "Leia: À vista ou aos poucos?"
+  },
+  "disclaimer": "Exemplo educativo, não é orientação financeira nem oferta de crédito. Nenhum dinheiro é movimentado. Confira as condições reais antes de decidir.",
+  "mode": {
+    "question": "O que você quer comparar?",
+    "purchase": "Comprar algo",
+    "debt": "Pagar uma dívida"
+  },
+  "input": {
+    "currency": "Moeda do exemplo",
+    "example": "Este é um exemplo. Você pode mudar os valores.",
+    "A": "Quanto dinheiro inicial você tem para este exemplo? (opcional)",
+    "P": "Preço à vista",
+    "L": "Valor que ainda deve",
+    "Q": "Valor para quitar hoje (se souber)",
+    "assumeL": "Usar o saldo da dívida como exemplo de quitação",
+    "quoteNote": "Uma proposta real pode ser diferente.",
+    "D": "Entrada hoje",
+    "partial": "Pagamento parcial hoje, com novas parcelas informadas",
+    "p": "Valor da parcela mensal",
+    "N": "Número de parcelas mensais",
+    "H": "Período da comparação (meses)",
+    "Hhelp": "Deixe em branco para usar o número de parcelas.",
+    "partialPeriod": "Ainda não sei por quanto tempo vou pagar.",
+    "zeroConfirm": "Confirmo que esta parcela é zero no exemplo.",
+    "repeatAssumption": "Neste exemplo, suponho esta parcela durante os {month} meses. Não sei se a dívida termina nesse prazo.",
+    "repeatAssumptionPurchase": "Neste exemplo, suponho esta parcela durante os {month} meses."
+  },
+  "funding": {
+    "question": "De onde sairiam as parcelas?",
+    "income": "Da renda mensal",
+    "money": "Do dinheiro inicial",
+    "mixed": "Um pouco de cada",
+    "unknown": "Ainda não sei",
+    "I": "Parte de cada parcela que sairia da renda",
+    "extra": "De onde sairia este custo adicional?",
+    "help": "A renda usada no exemplo é separada do dinheiro inicial; não diz se o plano cabe no orçamento."
+  },
+  "details": {
+    "toggle": "Quer detalhar mais o exemplo?",
+    "costNow": "Outros custos não incluídos, se pagar à vista",
+    "costLater": "Outros custos não incluídos, se parcelar",
+    "timing": "Quando esse custo seria pago?",
+    "today": "Hoje",
+    "last": "No último mês",
+    "month": "Mês aproximado",
+    "monthLabel": "Mês (1 a 600)",
+    "unknown": "Ainda não sei quando",
+    "balloon": "Pagamento extra final (se houver)",
+    "noDuplicate": "Não conte novamente custos que já estão no preço ou nas parcelas.",
+    "inUse": "Há detalhes em uso: abra para ver ou mudar."
+  },
+  "debt": {
+    "question": "Como as parcelas terminariam a dívida?",
+    "full": "O plano informado quitaria toda a dívida, se pago como previsto.",
+    "principalOnly": "Neste exemplo não há juros nem taxas; os pagamentos reduzem o saldo.",
+    "unknown": "Ainda não sei",
+    "advice": "Se uma prestação estiver atrasada ou não couber no orçamento, um serviço confiável de orientação sobre dívidas da sua região pode ajudar a entender as possibilidades."
+  },
+  "output": {
+    "title": "Veja os dois caminhos",
+    "now": "Pagar à vista",
+    "later": "Pagar parcelado",
+    "groupCost": "Quanto custa",
+    "groupMoney": "De onde vem o dinheiro",
+    "period": "Os dois caminhos: o mesmo dinheiro inicial e {month, plural, one {o mesmo # mês} other {os mesmos # meses}}, em {currency}.",
+    "costThrough": "Custo até o mês {month}",
+    "full": "Custo total (se conhecido)",
+    "today": "Quanto sairia hoje",
+    "monthly": "Parcela mensal",
+    "monthlyTimes": "{amount} × {count}",
+    "perMonth": "{amount} por mês",
+    "none": "Nenhuma",
+    "leftToday": "Dinheiro inicial que sobra hoje",
+    "income": "Da renda durante o período",
+    "leftAtH": "Dinheiro inicial restante ao fim do período",
+    "debt": "Dívida restante (se calculável)",
+    "unknownCell": "Desconhecido",
+    "shortCell": "Não coberto",
+    "gapNow": "Faltariam {amount} hoje, neste exemplo.",
+    "gapMonth": "No mês {month}, faltariam {amount} neste exemplo.",
+    "balanceNote": "Mostramos o que resta do dinheiro inicial, não tudo o que você possui.",
+    "knownTiming": "Custo conhecido, mas a data de pagamento ainda não foi informada.",
+    "noFull": "Ainda não sabemos o custo total ou quando termina a dívida.",
+    "approx": "Este é um exemplo aproximado. Taxas, impostos e outros custos podem mudar o resultado.",
+    "noFullPurchase": "Ainda não sabemos o custo total."
+  },
+  "difference": {
+    "fullMore": "Neste exemplo, parcelar custa {amount} a mais do que pagar à vista, considerando todo o prazo.",
+    "fullLess": "Neste exemplo, parcelar custa {amount} a menos do que pagar à vista, considerando todo o prazo.",
+    "fullSame": "Neste exemplo, os dois caminhos custam o mesmo, considerando todo o prazo.",
+    "periodMore": "Neste exemplo, considerando apenas {month, plural, one {o primeiro mês} other {os primeiros # meses}}, parcelar custa {amount} a mais do que pagar à vista. Não é o prazo completo.",
+    "periodLess": "Neste exemplo, considerando apenas {month, plural, one {o primeiro mês} other {os primeiros # meses}}, parcelar custa {amount} a menos do que pagar à vista. Não é o prazo completo.",
+    "periodSame": "Neste exemplo, considerando apenas {month, plural, one {o primeiro mês} other {os primeiros # meses}}, os dois caminhos custam o mesmo. Não é o prazo completo.",
+    "hiddenIncomplete": "A diferença de custo não aparece: alguns custos são desconhecidos.",
+    "hiddenTiming": "A diferença de custo não aparece: um custo ainda não tem data de pagamento."
+  },
+  "errors": {
+    "missing": "Preencha o campo indicado ou volte ao exemplo inicial.",
+    "invalid": "Confira o formato e os limites dos valores.",
+    "inconsistent": "Esses valores não formam um plano coerente. Confira as parcelas e o valor informado.",
+    "count": "Digite um número inteiro de 1 a 600."
+  },
+  "currency": {
+    "change": "Outra moeda? Os valores voltaram ao exemplo. Não fizemos conversão."
+  },
+  "action": {
+    "reset": "Voltar ao exemplo inicial"
+  }
+}

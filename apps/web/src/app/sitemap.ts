@@ -47,6 +47,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/tools': 0.8,
   // Tool #11 (2026-07-11) — Money Jobs entry point
   '/tools/money-jobs': 0.8,
+  '/tools/payment-paths': 0.8,
   '/tools/resources/adelaide-money-workbook': 0.8,
   '/tools/resources/where-could-this-money-come-from': 0.8,
   '/tools/resources/a-little-at-a-time': 0.8,
@@ -104,6 +105,7 @@ const PATH_TO_OG_KEY: Record<string, OGPageType> = {
   '/tools': 'tools',
   // Tool #11 — Money Jobs OG key
   '/tools/money-jobs': 'tools-money-jobs',
+  '/tools/payment-paths': 'tools-payment-paths',
   '/tools/compound-interest': 'tools-compound-interest',
   '/tools/retirement': 'tools-retirement',
   '/tools/emergency-fund': 'tools-emergency-fund',

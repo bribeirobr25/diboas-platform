@@ -14,7 +14,7 @@ Complete internationalization solution for the diBoaS platform with support for 
 ## Features
 
 ✅ **Automatic Locale Detection** - Browser language detection with fallback to English
-✅ **Complete Translation Coverage** - 50 namespaces per locale across all 4 locales (see Translation Files below)
+✅ **Complete Translation Coverage** - 51 namespaces per locale across all 4 locales (see Translation Files below)
 ✅ **Server & Client Support** - Separate entry points for optimal bundle size
 ✅ **Type-Safe** - Full TypeScript support
 ✅ **Zero Hardcoded Values** - All text externalized to JSON files
@@ -70,7 +70,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@diboas/i18n/config';
 
 ## Translation Files
 
-Translation files are organized by locale × namespace (50 namespaces per locale since talks C and D, `learn-received-money` and `learn-money-paths`, were added on 2026-12-30, docs #482; 48 since the two extra talks `learn-where-saving-can-come-from` and `learn-saving-at-your-pace` were added on 2026-12-30, docs #465; 46 after `strategies` left with `/strategies` on 2026-12-29, plan P34; before that added `financial-crises` for `/learn/financial-crises`, `payment-history` for `/learn/payment-history` and `story-timeline`, the interface texts every story timeline shares, 2026-12-25; before that `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
+Translation files are organized by locale × namespace (51 namespaces per locale since calculator 12's `tools-payment-paths` was added on 2026-12-31, plan L29; 50 since talks C and D, `learn-received-money` and `learn-money-paths`, were added on 2026-12-30, docs #482; 48 since the two extra talks `learn-where-saving-can-come-from` and `learn-saving-at-your-pace` were added on 2026-12-30, docs #465; 46 after `strategies` left with `/strategies` on 2026-12-29, plan P34; before that added `financial-crises` for `/learn/financial-crises`, `payment-history` for `/learn/payment-history` and `story-timeline`, the interface texts every story timeline shares, 2026-12-25; before that `learn-library` for the Learn start page and its search, 2026-12-25; before that `tools-resources` for the free workbook on Money Tools, 2026-12-24; before that `stories` for the Learn stories (first `/learn/monetary-reforms`) and `gold-history` for `/learn/gold-history`, 2026-12-24; before that the three btc-history catalogues of `/learn/bitcoin-history`, plan P18, 2026-12-15; before that the demo's `preDemo` removed in plan P13 PR-1, 2026-11-19, and Dream Mode's `dreamMode` and `preDream` in PR-2, 2026-11-20; and `market-bitcoin.json` + `market-backdrop.json`, the Market Macro per-view namespaces, M3 2026-08-13):
 
 ```
 packages/i18n/translations/{en, pt-BR, es, de}/

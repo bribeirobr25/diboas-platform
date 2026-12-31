@@ -40,6 +40,8 @@ import type {
 export const SHIPPED_TOOLS: ReadonlyArray<ToolKey> = [
   // Tool #11 — the /tools entry point (renders first via the 'start' section)
   'money-jobs',
+  // Calculator 12 (plan L29, docs #481): pay now or in instalments, in the 'start' section after Money Jobs
+  'payment-paths',
   // Tier 1 (6C)
   'compound-interest',
   'retirement',
@@ -153,6 +155,14 @@ export const TOOL_DESCRIPTORS: Record<ToolKey, ToolDescriptor> = {
     slug: 'money-jobs',
     i18nNamespace: 'tools-money-jobs',
     icon: 'briefcase',
+    forBusiness: false,
+  },
+  'payment-paths': {
+    key: 'payment-paths',
+    section: 'start',
+    slug: 'payment-paths',
+    i18nNamespace: 'tools-payment-paths',
+    icon: 'paymentPaths',
     forBusiness: false,
   },
 };

@@ -73,13 +73,14 @@ Learning surface:
 - `/[locale]/learn/conversations`, `/[locale]/learn/stories` - Everything in one area
 - `/[locale]/learn/[lesson]` - Individual talk — 3-beat talk + quiz + tool moment; each opens a calculator in place (YouTube facade ships dark until recordings)
 
-Money tools (11 calculators):
+Money tools (12 calculators):
 
 - `/[locale]/tools` - Tools landing — purpose-grouped (Start / Grow / Protect / Target / Business)
 - `/[locale]/tools/resources/adelaide-money-workbook` - Free workbook (eight PDFs: to fill in or print, four languages)
 - `/[locale]/tools/resources/where-could-this-money-come-from` - Second free workbook (docs #460), same page component
 - `/[locale]/tools/resources/{a-little-at-a-time,at-my-own-pace,a-plan-to-get-there,four-weeks-to-get-started}` - The four Challenges with Adelaide (docs #458, #459, #461, #462), same page component
 - `/[locale]/tools/money-jobs` - Money Jobs — give every part of a monthly amount a job (B2C split + B2B runway; suite entry point; email-gated plan)
+- `/[locale]/tools/payment-paths` - Payment Paths — pay now or in installments, for a purchase or a debt (pure engine in `lib/payment-paths`, shared with Practice; nothing typed leaves the page)
 - `/[locale]/tools/compound-interest` - Compound interest calculator (currency-hedge for non-USD locales)
 - `/[locale]/tools/retirement` - Retirement planning
 - `/[locale]/tools/goal-savings` - Goal savings

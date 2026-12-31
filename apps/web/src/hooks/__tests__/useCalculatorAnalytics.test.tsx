@@ -62,6 +62,18 @@ describe('useCalculatorAnalytics', () => {
     });
   });
 
+  it('should send exactly tool_key, locale and timestamp, never the signature (Payment Paths: it holds the amounts)', () => {
+    const typed = JSON.stringify({ money: { available: '987,612', price: '876,523' } });
+    renderHook(() => useCalculatorAnalytics('payment-paths', 'en', typed));
+    vi.advanceTimersByTime(500);
+    for (const name of ['calculator_opened', 'calculator_computation_completed']) {
+      const [call] = callsNamed(name);
+      const parameters = (call[0] as TrackArg).parameters ?? {};
+      expect(Object.keys(parameters).sort(), name).toEqual(['locale', 'timestamp', 'tool_key']);
+      expect(JSON.stringify(call), name).not.toMatch(/987|876/);
+    }
+  });
+
   it('should NOT fire computation when signature is null (no result yet)', () => {
     renderHook(() => useCalculatorAnalytics('idle-cash', 'en', null));
     vi.advanceTimersByTime(1000);

@@ -63,6 +63,12 @@ const TITLES: Record<OGPageType, [string, string, string, string]> = {
     'Calculadora Dinero con Función',
     'Geld mit Aufgabe Rechner',
   ],
+  'tools-payment-paths': [
+    'Pay now or in installments?',
+    'À vista ou parcelado?',
+    '¿Al contado o a plazos?',
+    'Sofort oder in Raten zahlen?',
+  ],
   'tools-compound-interest': [
     'Compound Interest Calculator',
     'Calculadora de juros compostos',

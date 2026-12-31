@@ -94,7 +94,7 @@ describe('the start page', () => {
         '/learn/stories',
       ],
       [
-        '11 calculators',
+        '12 calculators',
         '/tools/goal-savings',
         '/tools/compound-interest',
         '/tools/money-jobs',
@@ -140,7 +140,7 @@ describe('the start page', () => {
     const stories = entries.filter((e) => e.kind === 'story').slice(2);
     const tools = entries.filter((e) => e.kind === 'tool');
     render(start([...talks, ...stories, ...tools]));
-    for (const text of ['10 conversations', '10 stories', '11 calculators'])
+    for (const text of ['10 conversations', '10 stories', '12 calculators'])
       expect(screen.getByText(text)).toBeTruthy();
   });
 

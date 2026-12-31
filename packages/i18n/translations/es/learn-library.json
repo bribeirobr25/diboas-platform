@@ -66,6 +66,7 @@
   },
   "toolLines": {
     "money-jobs": "Explora ingresos, gastos esenciales y lo que podría quedar.",
+    "payment-paths": "Compara pagar al contado con pagar a plazos.",
     "compound-interest": "Comprueba cómo cambian las cifras con los supuestos.",
     "goal-savings": "Explora una cantidad y un plazo.",
     "retirement": "Explora un ejemplo de ahorro durante muchos años.",
@@ -92,6 +93,7 @@
     },
     "tool": {
       "money-jobs": "presupuesto mensual mes gastos sueldo salario ahorrar empresa",
+      "payment-paths": "cuota cuotas a plazos contado deuda",
       "compound-interest": "crecimiento tipo tipos tasa de interés invertir inversión inversiones",
       "inflation-impact": "precios suben subir coste costo de la vida",
       "currency-depreciation": "dólar euro peso real tipo tipos de cambio divisa moneda monedas",

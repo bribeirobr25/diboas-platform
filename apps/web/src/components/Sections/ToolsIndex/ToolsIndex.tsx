@@ -24,6 +24,7 @@ import {
   Wallet,
   History,
   Briefcase,
+  ArrowLeftRight,
 } from '@/components/UI/LucideIcon';
 import {
   TOOL_DESCRIPTORS,
@@ -57,7 +58,7 @@ interface ToolsIndexProps {
     /** Filter chip labels (Phase 6E.tools-page-integration). */
     filterChip: { all: string; business: string; ariaLabel: string };
     views: Record<ToolsView, string> & { name: string };
-    /** The real number of calculators, already in words ("11 calculators"). */
+    /** The real number of calculators, already in words ("12 calculators"). */
     totalCount: string;
     resources: ToolsResourcesCopy;
   };
@@ -75,6 +76,7 @@ const ICON_MAP = {
   idleCash: Wallet,
   assetHistory: History,
   briefcase: Briefcase,
+  paymentPaths: ArrowLeftRight,
 } as const;
 
 const VIEW_LINKS: ReadonlyArray<{ view: ToolsView; href: string }> = [

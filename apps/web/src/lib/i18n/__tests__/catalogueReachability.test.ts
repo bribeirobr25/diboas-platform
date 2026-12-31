@@ -97,6 +97,11 @@ const FAMILIES: ReadonlyArray<{ family: RegExp; files: readonly string[] }> = [
  * Each entry must be load-bearing, like a family reader.
  */
 const INJECTED: ReadonlyArray<{ file: string; namespaces: readonly string[] }> = [
+  // Calculator 12's results table reads through the translator its calculator hands it (plan L29).
+  {
+    file: 'apps/web/src/components/Sections/PaymentPathsCalculator/PaymentPathsResults.tsx',
+    namespaces: ['tools-payment-paths'],
+  },
   { file: 'apps/web/src/lib/market/presentationState.ts', namespaces: ['market'] },
   { file: 'apps/web/src/lib/market/viewRegistry.ts', namespaces: ['market'] },
   {

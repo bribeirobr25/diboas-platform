@@ -7,7 +7,7 @@ diBoaS is building a goal-driven way to give money a job. Today, diboas.com offe
 ## Available today
 
 - Practice app with play money only (app.diboas.com)
-- Money Tools: 11 free calculators
+- Money Tools: 12 free calculators
 - Learn: eleven conversations about everyday money (a series of seven and four extras) and twelve stories about money's past and possible futures
 - A waitlist for businesses (diboas.com/en/business)
 

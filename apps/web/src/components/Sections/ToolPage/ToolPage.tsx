@@ -31,9 +31,20 @@ interface ToolPageProps {
   /** Pre-resolved page-namespace messages (server-side loaded). */
   pageMessages: Record<string, string>;
   children: React.ReactNode;
+  /**
+   * The shared tools disclaimer speaks of projections, APY and US-dollar scenarios. A calculator with none of those
+   * (Payment Paths, plan L29 §4) shows only its own disclaimer instead.
+   */
+  sharedDisclaimer?: boolean;
 }
 
-export async function ToolPage({ toolKey, locale, pageMessages, children }: ToolPageProps) {
+export async function ToolPage({
+  toolKey,
+  locale,
+  pageMessages,
+  children,
+  sharedDisclaimer = true,
+}: ToolPageProps) {
   const namespace = TOOL_DESCRIPTORS[toolKey].i18nNamespace;
   const get = (k: string, fallback = ''): string => pageMessages[k] ?? fallback;
 
@@ -77,7 +88,9 @@ export async function ToolPage({ toolKey, locale, pageMessages, children }: Tool
         </aside>
       )}
 
-      <p className={styles.disclaimer}>{get('tools-shared.disclaimer')}</p>
+      {sharedDisclaimer ? (
+        <p className={styles.disclaimer}>{get('tools-shared.disclaimer')}</p>
+      ) : null}
       {/* Per-tool disclaimer (C5/C30/etc. dispositions). Renders only when the
           tool's namespace defines a `disclaimer` key. Per
           TOOLS_41_DEFECTS_FIX_PLAN.md §6, 2026-05-26. */}

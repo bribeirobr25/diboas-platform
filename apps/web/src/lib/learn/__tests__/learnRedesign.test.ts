@@ -118,9 +118,17 @@ describe.each(SUPPORTED_LOCALES)('texts (%s)', (locale) => {
       .filter((file) => file.startsWith('tools-'))
       .map((file) => read(locale, file.replace('.json', '')).lessonLink as Json | undefined)
       .filter((link): link is Json => Boolean(link))
-      .filter((link) => (link.href ?? '/learn/compound-interest') !== '/business');
+      .filter((link) => (link.href ?? '/learn/compound-interest') !== '/business')
+      // Calculator 12 links its own conversation, talk D (plan L29 B3), checked below.
+      .filter((link) => link.href !== '/learn/money-paths');
     expect(links).toHaveLength(9);
     for (const link of links) expect(link.linkText).toContain(title);
+  });
+
+  it('should name talk D by its current title on calculator 12, the page of its comparison', () => {
+    const link = read(locale, 'tools-payment-paths').lessonLink as Json;
+    expect(link.href).toBe('/learn/money-paths');
+    expect(link.linkText).toContain(at(read(locale, 'learn-money-paths'), 'lesson.h1'));
   });
 });
 

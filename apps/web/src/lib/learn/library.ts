@@ -31,6 +31,7 @@ const TALK_TOPICS: Record<LessonId, LibraryTopic> = {
 };
 const TOOL_TOPICS: Record<(typeof SHIPPED_TOOLS)[number], LibraryTopic> = {
   'money-jobs': 'planning',
+  'payment-paths': 'debt',
   'compound-interest': 'debt',
   retirement: 'saving',
   'goal-savings': 'planning',
