@@ -518,6 +518,17 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
 } as const satisfies Resource;
 
 /** In the order the Money Tools index shows them: the first workbook stays the featured card, the challenges 01 to 04. */
+/**
+ * The page path of a resource named by id, or null when the list has no such resource: a talk's link to a resource
+ * (`LessonBlocks.resource`) resolves here on the server, so a resource that is not live yet renders no link.
+ */
+export function resourcePath(
+  id: string | undefined,
+  resources: readonly Pick<Resource, 'id' | 'path'>[] = RESOURCES
+): string | null {
+  return (id && resources.find((r) => r.id === id)?.path) || null;
+}
+
 export const RESOURCES: readonly Resource[] = [
   WORKBOOK,
   SAVING_SPACE_WORKBOOK,

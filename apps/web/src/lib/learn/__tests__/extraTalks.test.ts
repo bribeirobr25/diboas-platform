@@ -10,6 +10,7 @@ import { SUPPORTED_LOCALES } from '@diboas/i18n/server';
 import { LESSONS } from '../registry';
 import { LIBRARY } from '../library';
 import { PAGE_SEO_CONFIG } from '@/lib/seo/constants';
+import { resourcePath } from '@/lib/tools-resources/registry';
 
 const ROOT = path.resolve(__dirname, '../../../../../../packages/i18n/translations');
 const read = (locale: string, ns: string) =>
@@ -339,7 +340,12 @@ describe.each(SUPPORTED_LOCALES)('talks C and D in %s (plan L30)', (locale) => {
   });
 
   it('should promise no Practice journey, workbook or calculator that is not live', () => {
-    const text = [...all(c), ...all(d)].join(' ');
+    // The one exception is the link to the third workbook, and only while the registry has it live (plan L34 PR 2).
+    const withoutLink = (t: { beat3: Record<string, unknown> }) => ({
+      ...t,
+      beat3: Object.fromEntries(Object.entries(t.beat3).filter(([k]) => k !== 'resourceLink')),
+    });
+    const text = [...all(withoutLink(c)), ...all(withoutLink(d))].join(' ');
     // C's Practice sentence waits for the #470 journey (Dot, L30 section 7).
     expect(c.beat3.wrap.join(' ')).not.toMatch(
       /Prática|Practice|Práctica|Übungsmodus|créditos|credits|Guthaben/
@@ -347,6 +353,17 @@ describe.each(SUPPORTED_LOCALES)('talks C and D in %s (plan L30)', (locale) => {
     expect(text).not.toMatch(
       /payment-paths|\/tools\/payment|workbook|e-book|cuaderno|Arbeitsheft/i
     );
+  });
+
+  it('should carry a resource link text exactly where the talk names a live resource', () => {
+    for (const [id, t] of [
+      [C, c],
+      [D, d],
+    ] as const) {
+      const live = resourcePath(LESSONS[id].blocks.resource) !== null;
+      const text = t.beat3.resourceLink;
+      expect(typeof text === 'string' && text.length > 0, `${locale} ${id}`).toBe(live);
+    }
   });
 
   it('should mirror each title from the card to the page', () => {

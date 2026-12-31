@@ -16,6 +16,7 @@ import { generateResourceMetadata } from '../metadata';
 import {
   RESOURCES,
   RESOURCE_VARIANTS,
+  resourcePath,
   ONE_AMOUNT_WORKBOOK,
   SAVING_SPACE_WORKBOOK,
   WORKBOOK,
@@ -710,6 +711,22 @@ describe('the registrations', () => {
     }
   );
 
+  it('should name the workbooks in the plural on the index once there is more than one', () => {
+    // The index's search text said "a free workbook" after the second and third arrived (plan L34 PR 2).
+    const PLURAL: Record<SupportedLocale, RegExp> = {
+      en: /workbooks/,
+      'pt-BR': /e-books/,
+      es: /cuadernos/,
+      de: /Arbeitshefte/,
+    };
+    expect(RESOURCES.filter((r) => r.group === 'workbooks').length).toBeGreaterThan(1);
+    for (const l of SUPPORTED_LOCALES) {
+      const seo = texts(l, 'tools-shared').landing.seo;
+      expect(seo.title, l).toMatch(PLURAL[l]);
+      expect(seo.description, l).toMatch(PLURAL[l]);
+    }
+  });
+
   it('should show the first workbook first, and count neither as a calculator', () => {
     expect(RESOURCES.map((r) => r.id)).toEqual([
       WORKBOOK.id,
@@ -769,5 +786,18 @@ describe('the registrations', () => {
         )
       )
     ).toEqual([]);
+  });
+});
+
+describe("resourcePath (a talk's link to a resource, plan L34 §9.3)", () => {
+  it('should give the page of a live resource, and nothing for an unknown or missing one', () => {
+    expect(resourcePath('one-amount-different-paths')).toBe(
+      '/tools/resources/one-amount-different-paths'
+    );
+    expect(resourcePath('no-such-resource')).toBeNull();
+    expect(resourcePath(undefined)).toBeNull();
+    // A registry without the workbook (before it went live) renders no link.
+    const without = RESOURCES.filter((r) => r.id !== 'one-amount-different-paths');
+    expect(resourcePath('one-amount-different-paths', without)).toBeNull();
   });
 });
