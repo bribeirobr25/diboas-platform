@@ -476,7 +476,8 @@ test('V23 · audits: Discard drops the draft (no reload trap); lost examples off
   await p.evaluate(() => go('exps'));
   await expect(p.locator('#app')).toContainText('You can start fresh.');
   await click(p, "ex22('fresh')");
-  await settle(p);
+  // Start fresh finishes under the lock after a store sync
+  await p.waitForFunction(() => !rec7.lost22, null, { timeout: 10_000 });
   expect(await p.evaluate(() => [rec7.lost22, dur22()])).toEqual([false, 'durable']);
 });
 
