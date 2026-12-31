@@ -56,7 +56,8 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     '76bfca6514887863',
     'ad4ee20322f21076',
   ],
-  'clearing-debt': ['18dc66eb644aa2c6', 'f82563420b664f9e', '69ccb44307662e2e', 'aa8203c5241f4924'],
+  // + beat3.relatedToolLink, #481 §8's words (plan L29 B3, BAR's overnight delegation 8234973093).
+  'clearing-debt': ['7b25733bf5e040ef', '6d54240edece1d32', '59455a7f891e9900', 'c21eafadfca0a290'],
   'putting-it-together': [
     '8f5f43beffaf3b99',
     '51447457d8ce8749',
@@ -84,7 +85,8 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
     'ea29ca22f9ef2c71',
     '060290c67ddeee4f',
   ],
-  'money-paths': ['fa1dafc5e3e71d94', 'ed23db7d91e55eba', '1ddda2d0cd615db0', 'd2f9cf5891c708b3'],
+  // Back to the C/D release's approved print: the tool sentence returns with calculator 12 (plan L29 B3).
+  'money-paths': ['78716df4acd5be35', 'e02e29e28deb3ff5', 'ee8da147e233a51b', 'ce5a36f1e314eb69'],
 };
 
 describe('approved talk texts', () => {

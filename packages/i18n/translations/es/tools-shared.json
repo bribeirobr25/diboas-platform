@@ -109,7 +109,8 @@
       "budget-example": "Probar un ejemplo de presupuesto",
       "currency-depreciation": "Probar: Depreciación monetaria",
       "inflation-impact": "Probar: Impacto de la inflación",
-      "asset-history": "Probar: Historial de activos"
+      "asset-history": "Probar: Historial de activos",
+      "payment-paths": "¿Comparamos los pagos?"
     },
     "lead": "Explora un ejemplo sin salir de esta página. Estas son las cifras iniciales de la propia herramienta; si quieres, usa cifras inventadas.",
     "close": "Cerrar herramienta",

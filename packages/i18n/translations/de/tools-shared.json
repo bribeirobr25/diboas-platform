@@ -109,7 +109,8 @@
       "budget-example": "Ein Haushaltsbeispiel ausprobieren",
       "currency-depreciation": "Ausprobieren: Währungs-Wertverlust",
       "inflation-impact": "Ausprobieren: Inflations-Impact",
-      "asset-history": "Ausprobieren: Vermögensverlauf"
+      "asset-history": "Ausprobieren: Vermögensverlauf",
+      "payment-paths": "Wollen wir die Zahlungen vergleichen?"
     },
     "lead": "Probiere ein Beispiel aus, ohne diese Seite zu verlassen. Das sind die Startwerte des Rechners; du kannst auch ausgedachte Beträge verwenden.",
     "close": "Rechner schließen",

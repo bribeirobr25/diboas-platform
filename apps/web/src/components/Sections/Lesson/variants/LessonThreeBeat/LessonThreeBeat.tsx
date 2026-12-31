@@ -120,20 +120,23 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
   const panelTool = beat3Panel(lesson);
   const linkTool = beat3LinkTool(lesson);
   const toolHref = panelTool ? PANELS[panelTool].href : linkTool ? `/tools/${linkTool}` : null;
-  const trackTool = (inline?: true) => {
+  const trackTool = (inline?: true, href: string | null = toolHref) => {
     if (!enableAnalytics) return;
     analyticsService.track({
       name: LESSON_EVENTS.TOOL_DEEPLINK_CLICKED,
       parameters: {
         lessonId,
         locale,
-        tool: (toolHref ?? '').replace('/tools/', ''),
+        tool: (href ?? '').replace('/tools/', ''),
         ...(inline ? { inline } : {}),
         timestamp: Date.now(),
       },
     });
   };
   const handleToolDeepLink = () => trackTool();
+  // Talk 6's quiet link to calculator 12 counts as leaving for that tool, not for its own panel's (B3 audit).
+  const relatedHref = lesson.blocks.relatedTool ? `/tools/${lesson.blocks.relatedTool}` : null;
+  const handleRelatedLink = () => trackTool(undefined, relatedHref);
   // Counted once, however often the reader opens and closes the panel.
   const panelOpenedRef = useRef(false);
   const handlePanelOpen = () => {
@@ -303,6 +306,17 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
                   onClick={handleToolDeepLink}
                 >
                   {t('beat3.toolLink')}
+                </LocaleLink>
+              </p>
+            ) : null}
+            {lesson.blocks.relatedTool ? (
+              <p className={styles.toolLink}>
+                <LocaleLink
+                  href={`/tools/${lesson.blocks.relatedTool}`}
+                  prefetch={false}
+                  onClick={handleRelatedLink}
+                >
+                  {t('beat3.relatedToolLink')}
                 </LocaleLink>
               </p>
             ) : null}

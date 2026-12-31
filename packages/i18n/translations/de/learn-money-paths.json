@@ -24,6 +24,11 @@
   },
   "beat3": {
     "title": "Was, wenn das Geld liegen bleibt?",
+    "intro": [
+      "Vielleicht fragst du dich: „Wenn ich nach und nach zahle und das Geld so lange Erträge bringen könnte, ändert sich dann die Rechnung?“ Das könnte sie, aber Erträge sind nicht garantiert. In einem getrennten Beispiel: Bleiben 1.000 € zwölf Monate unangetastet angelegt und verlieren in dieser Zeit 10%, sind noch 900 € da. Das wäre kein Ertrag, mit dem sich Raten bezahlen lassen. Geld, das am Fälligkeitstag einer Rechnung nicht abgehoben werden kann, hilft an diesem Tag nicht beim Bezahlen. Vermiedene Schuldenkosten und ein Anlageertrag sind zwei verschiedene Dinge.",
+      "Wie wäre es, wenn wir zuerst ohne Erträge vergleichen? Wenn du magst, rechne danach einen möglichen Gewinn oder Verlust über denselben Zeitraum durch, ohne dasselbe Geld doppelt zu zählen. Der Vergleichsrechner lässt dich Zahlen für einen Kauf oder für Schulden ausprobieren; er bietet keinen Kredit an, empfiehlt keine Anlagen und bewegt kein Geld.",
+      "diBoaS vergibt keine Kredite."
+    ],
     "introNoTool": [
       "Vielleicht fragst du dich: „Wenn ich nach und nach zahle und das Geld so lange Erträge bringen könnte, ändert sich dann die Rechnung?“ Das könnte sie, aber Erträge sind nicht garantiert. In einem getrennten Beispiel: Bleiben 1.000 € zwölf Monate unangetastet angelegt und verlieren in dieser Zeit 10%, sind noch 900 € da. Das wäre kein Ertrag, mit dem sich Raten bezahlen lassen. Geld, das am Fälligkeitstag einer Rechnung nicht abgehoben werden kann, hilft an diesem Tag nicht beim Bezahlen. Vermiedene Schuldenkosten und ein Anlageertrag sind zwei verschiedene Dinge.",
       "Wie wäre es, wenn wir zuerst ohne Erträge vergleichen? Wenn du magst, rechne danach einen möglichen Gewinn oder Verlust über denselben Zeitraum durch, ohne dasselbe Geld doppelt zu zählen. Die Zahlen für einen Kauf oder für Schulden kannst du mit Papier oder einem Taschenrechner ausprobieren.",

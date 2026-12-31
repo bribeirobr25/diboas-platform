@@ -110,7 +110,7 @@ test('opens the calculator in place: Money Jobs in A, goal savings in B', async 
   }
 });
 
-test('links C quietly to the live Emergency Fund page, and offers D no tool until calculator 12 is live', async ({
+test('links C quietly to the live Emergency Fund page, opens calculator 12 in D, and links Talk 6 to it', async ({
   page,
 }) => {
   for (const locale of LOCALES) {
@@ -126,20 +126,43 @@ test('links C quietly to the live Emergency Fund page, and offers D no tool unti
     );
 
     const d = read(locale, 'learn-money-paths');
+    const shared = read(locale, 'tools-shared');
+    const pp = read(locale, 'tools-payment-paths');
     await page.goto(`/${locale}/learn/money-paths`);
     await settled(page);
-    await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(0);
-    await expect(page.locator('#beat3 a[href*="/tools/"]')).toHaveCount(0);
+    // Calculator 12 opens in place (plan L29 B3): one panel, its tool sentence, and Talk 6's no-lending sentence.
+    await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(1);
+    // The panel's own button; once open, the calculator inside has its details button too.
+    const open = page.locator('#beat3 button[aria-expanded]').first();
+    await expect(open).toHaveText(shared.contextual.open['payment-paths']);
     const beat3 = (await page.locator('#beat3').textContent()) ?? '';
-    // #482's paper-and-calculator sentence and Talk 6's no-lending sentence show; the tool's own sentence does not.
-    expect(beat3).toContain(d.beat3.introNoTool[2]);
-    expect(beat3).toContain(d.beat3.introNoTool[1].split('. ').at(-1)!.trim());
-    // No text of calculator 12 anywhere in the page, its source included: Next sends a talk's texts to the browser, so
-    // an unshown sentence would still be there (live check of #1207).
-    expect(await page.content()).not.toMatch(
-      /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
+    expect(beat3).toContain(d.beat3.intro[1]);
+    expect(beat3).toContain(d.beat3.intro[2]);
+    expect(beat3).not.toContain(d.beat3.introNoTool[1]);
+    await expect(async () => {
+      if ((await open.getAttribute('aria-expanded')) !== 'true') await open.click();
+      await expect(open).toHaveAttribute('aria-expanded', 'true', { timeout: 2000 });
+    }).toPass();
+    const table = page.locator('#beat3').getByRole('table', { name: pp.output.title });
+    await expect(table).toBeVisible();
+    await expect(page.locator('#beat3').getByText(pp.disclaimer)).toBeVisible();
+    const full = page.locator('#beat3 a[href*="/tools/payment-paths"]');
+    expect(new URL((await full.first().getAttribute('href'))!, page.url()).pathname).toBe(
+      `/${locale}/tools/payment-paths`
     );
     expect(beat3).toContain(d.beat3.toolTagline);
+
+    // Talk 6: its budget example stays, and one quiet link to calculator 12 follows it (docs #481 §8).
+    const six = read(locale, 'learn-clearing-debt');
+    await page.goto(`/${locale}/learn/clearing-debt`);
+    await settled(page);
+    await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(1);
+    const related = page.locator('#beat3 a[href*="/tools/payment-paths"]');
+    await expect(related).toHaveCount(1);
+    await expect(related).toHaveText(six.beat3.relatedToolLink);
+    expect(new URL((await related.getAttribute('href'))!, page.url()).pathname).toBe(
+      `/${locale}/tools/payment-paths`
+    );
   }
 });
 

@@ -19,6 +19,7 @@ const PLACES = [
   ['/learn/putting-it-together', '/tools/money-jobs'],
   ['/learn/where-saving-can-come-from', '/tools/money-jobs'],
   ['/learn/saving-at-your-pace', '/tools/goal-savings'],
+  ['/learn/money-paths', '/tools/payment-paths'],
   ['/learn/franklin-compound-interest', '/tools/compound-interest'],
   ['/learn/growth-is-not-a-straight-line', '/tools/asset-history'],
   ['/learn/monetary-reforms', '/tools/inflation-impact'],
@@ -72,7 +73,9 @@ const calculatorCode = (page: Page) => {
       res
         .text()
         .then((code) =>
-          /chartAriaLabel|contextual\.(headline|measure|pastNote|constantNote)/.test(code)
+          /chartAriaLabel|contextual\.(headline|measure|pastNote|constantNote)|output\.costThrough/.test(
+            code
+          )
             ? res.url()
             : null
         )
@@ -110,6 +113,12 @@ const figures = async (part: Locator, tool: string) => {
     // By hand: 1,234 / 1.059^17.
     await expect(part).toContainText(/(?<!\d)466(?!\d)/);
     return ['466'];
+  }
+  if (tool === '/tools/payment-paths') {
+    // Calculator 12: the same price in the panel and on the page gives the same table, cell for cell.
+    await amounts.nth(1).fill('6500');
+    await expect(part.locator('table').first()).toContainText('6');
+    return part.locator('table tbody td').allTextContents();
   }
   await amounts.first().fill('1234');
   if (tool === '/tools/money-jobs') {
@@ -207,6 +216,9 @@ for (const [path, tool] of PLACES)
       } else if (tool === '/tools/inflation-impact') {
         await panel(page).locator('input[inputmode="numeric"]').fill('23');
         await panel(page).getByRole('button', { name: 'Brazil (BRL)' }).click();
+      } else if (tool === '/tools/payment-paths') {
+        await panel(page).locator('input[inputmode="numeric"]').first().fill('23');
+        await panel(page).locator('select').first().selectOption('GBP');
       } else {
         await panel(page).locator('input[inputmode="numeric"]').fill('23');
         await panel(page).locator('select').selectOption('yearly');
@@ -235,7 +247,8 @@ for (const [path, tool] of PLACES)
         const link = panel(page).locator('a[href*="/tools/"]');
         await expect(link).toHaveAttribute('href', `/${locale}${tool}`);
         await goTo(page, `/${locale}${tool}`);
-        if (jobs || PLACES_WITH_TABLE.has(tool)) expect(here.length).toBeGreaterThan(3);
+        if (jobs || PLACES_WITH_TABLE.has(tool) || tool === '/tools/payment-paths')
+          expect(here.length).toBeGreaterThan(3);
         expect(await figures(page.locator('main'), tool), locale).toEqual(here);
       }
     });
@@ -277,6 +290,8 @@ for (const [path, tool] of PLACES)
           .locator('button, a, input, select')
           .evaluateAll((els) =>
             els
+              // A control in a closed section (`hidden`) cannot be tapped: it is not a target.
+              .filter((el) => !el.closest('[hidden]'))
               .map((el) => [el.outerHTML.slice(0, 60), el.getBoundingClientRect()] as const)
               .filter(([, box]) => box.width < 24 || box.height < 24)
           );
