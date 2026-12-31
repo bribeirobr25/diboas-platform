@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=210,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=211,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -420,7 +420,7 @@ function edit10(id,base,d){return (g,rec)=>{why10='';if(masked18){why10='masked'
 function st10(id,base,to){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],i=l.findIndex(x=>x.id===id);if(i<0){why10='gone';return null}const o=l[i];
  if(o.rev!==base){why10='changed';return null}if(!op10rec(o)||!MOVE10[o.st].includes(to)){why10='ro';return null}const c=l.slice();c[i]={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};want10=JSON.stringify(c[i]);return {changes:{op1:c}}}}
 // the last delete leaves an empty list, never removes the key (an emptied list is not a lost one)
-function del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base){why10='changed';return null}
+function del10(id,base){return (g,rec)=>{why10='';if(masked18){why10='masked';return null}const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base||!op10rec(o)||l.filter(x=>x.id===id).length!==1){why10='changed';return null}
  want10=null;return {changes:{op1:l.filter(x=>x.id!==id)}}}}
 // only while the feature is durable: a lost, unknown, unreadable, limited, read-only or session-only state writes nothing
 async function save10(build){if(op10busy)return 'still';if(rec7.bad10)return 'damaged10';const d=dur10();if(d!=='durable')return d;op10busy=true;try{return await records7.save(build)}finally{op10busy=false}}
@@ -531,8 +531,10 @@ function list10(h){const all=ops10(),k=all.filter(op10rec),a=k.filter(x=>x.st===
   if(a.length)s+=hh10(t10('act'))+a.map(row).join('');
   if(p.length)s+=fold(t10('paused')+' ('+num(p.length)+')',p.map(row).join(''));if(z.length)s+=fold(t10('arch')+' ('+num(z.length)+')',z.map(row).join(''));
   if(n.length)s+=n.map(()=>'<p class="o10n">'+t10('newer')+'</p>').join('')}
- return s+(h==='R'?wide(t10('newA'),"op10('new')"):b(t10('newA'),"op10('new')",'wide')).replace('<button','<button id="o10-new"')+(h==='R'?small(t10('local'))+talk10():'')}
+ return s+(h==='R'?wide(t10('newA'),"op10('new')"):b(t10('newA'),"op10('new')",'wide')).replace('<button','<button id="o10-new"')+(h==='R'?small(t10('local'))+talk10()+res19('where-could-this-money-come-from','o10-free'):'')}
 // the live Adelaide talk on the same question, in the page's language (a new tab; no state, no amount, no query)
+function res19(p,id){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t('Ver material gratuito\u00a0↗|See free resource\u00a0↗|Ver material gratuito\u00a0↗|Kostenloses Material ansehen\u00a0↗');return '<p><a id="'+id+'" href="https://diboas.com/'+l+'/tools/resources/'+p+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.replace('\u00a0↗','')+' '+t10('tab'))+'">'+esc(x)+'</a></p>'}
+const RES19={ch01:'a-little-at-a-time',ch02:'at-my-own-pace',ch03:'a-plan-to-get-there',ch04:'four-weeks-to-get-started'};
 function talk10(){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t10('talk');return '<p><a id="o10-talk" href="https://diboas.com/'+l+'/learn/where-saving-can-come-from" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.replace('\u00a0↗','')+' '+t10('tab'))+'">'+esc(x)+'</a></p>'}
 function detail10(h){const x=ops10().find(z=>z.id===v10.id);if(!x||!op10rec(x))return wb10()+note(t10('gone'));
  const md=md10(x),sd=s=>md==='occ'?num(s.n)+' × '+fmt10(s.u,x.cur)+(s.x!=null?' + '+t10('extS')+' '+fmt10(s.x,x.cur):''):fmt10(s.t,x.cur);
@@ -572,7 +574,7 @@ function paint10(){const el=R.s==='opps'?$('o10-r'):$('o10-w');if(!el)return;con
 const focus10=id=>setTimeout(()=>{const w=$('o10-r')||$('o10-w');($(id)||w?.querySelector('h2,h3,h4')||$('o10-new'))?.focus({preventScroll:false})},0);
 function say10(msg){const m=$('o10-m');if(!m)return warn161(msg);m.textContent=msg;m.hidden=false;m.focus({preventScroll:true})}
 function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}}
-function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',gone:'gone',bad:'badS'}[why10];if(m)return say10(t10(m));
+function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',ro:'changed',gone:'gone',bad:'badS'}[why10];if(m)return say10(t10(m));
  if(res==='unknown')return say10(unknown5());if(res==='lost')return say10(t10('lost'));if(res==='damaged10')return say10(t10('bad'));
  if(res==='failed')return say10(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));
  if(res==='gone'||res==='gate'||res==='changed')return say10(t10('sync'));
@@ -1181,7 +1183,7 @@ function chSet5(){
  const ty=R.ty&&T6.includes(R.ty)?R.ty:'ch01';if(ty!=='ch01')return set6(ty);
  const d=draft5new(),g=d.mode==='l'?db().find(x=>x.id===d.goal):null;
  const inp=k=>'data-input="'+esc("ch5('draft','"+k+"',this.value)")+'"';
- let s=back5()+title(ch01T5())+'<p>'+ch01I5()+'</p>'+note(sim5());
+ let s=back5()+title(ch01T5())+'<p>'+ch01I5()+'</p>'+res19(RES19.ch01,'c5-res')+note(sim5());
  if(!volatile&&dur5()!=='durable')s+=note(dur5()==='limited'?t(msg193.limited):nostart5());
  s+=box('<div class="filters c5ps">'+presets5.map(([T,st])=>b(cash(T),"ch5('preset',"+T+','+st+')',cents(d.t)===T&&cents(d.s)===st&&!d.n?'selected':'')).join('')+'</div>'+
  field('c5t',t('Quanto quero praticar guardar?|How much would I like to set aside in this practice?|¿Qué cantidad quiero practicar guardando?|Welchen Betrag möchte ich probeweise zurücklegen?'),d.t,inp('t'))+
@@ -1242,7 +1244,7 @@ function upd6(ty){const pv=prev6(ty),v=$('c6v'),w=$('c6w'),x=$('c6x');if(v){if(v
 const todayL6=()=>t('Contar hoje como um período|Count today as its own period|Contar hoy como un periodo|Heute als eigenen Zeitraum zählen'),todayH6=wk=>wk?t('Hoje é o último dia desta semana. Marque para planejar um passo também para hoje; se não, o plano começa amanhã.|Today is the last day of this week. Tick this to plan a step for today too; otherwise the plan starts tomorrow.|Hoy es el último día de esta semana. Márcalo para planificar un paso también para hoy; si no, el plan empieza mañana.|Heute ist der letzte Tag dieser Woche. Hak das an, um auch für heute einen Schritt zu planen; sonst beginnt der Plan morgen.'):t('Hoje é o último dia deste mês. Marque para planejar um passo também para hoje; se não, o plano começa amanhã.|Today is the last day of this month. Tick this to plan a step for today too; otherwise the plan starts tomorrow.|Hoy es el último día de este mes. Márcalo para planificar un paso también para hoy; si no, el plan empieza mañana.|Heute ist der letzte Tag dieses Monats. Hak das an, um auch für heute einen Schritt zu planen; sonst beginnt der Plan morgen.');
 const today6=(d,p)=>p.offer?'<label class="opt18"><input type="checkbox" id="c6s" value="'+(d.same?'':'1')+'"'+(d.same?' checked':'')+' data-change="'+esc("ch5('draft6','ch03','same',this.value)")+'"> <span>'+todayL6()+'</span></label>'+small(todayH6(d.r==='w')):'';
 function set6(ty){
- let s=back5()+title(tT6(ty))+'<p>'+tI6(ty)+'</p>';
+ let s=back5()+title(tT6(ty))+'<p>'+tI6(ty)+'</p>'+res19(RES19[ty],'c6-res');
  if(ty==='ch04')return s+note(help4())+small(pace4())+note(sim5())+(!volatile&&dur5()!=='durable'?note(dur5()==='limited'?t(msg193.limited):nostart5()):'')+wide(t('Começar desafio|Start challenge|Empezar reto|Challenge starten'),"ch5('start6','ch04')").replace('<button','<button id="c6-go"')+b(cancel(),"ch5('cancel6','ch04')",'wide');
  const d=dr6new(ty),g=d.mode==='l'?db().find(x=>x.id===d.goal):null,inp=k=>'data-input="'+esc("ch5('draft6','"+ty+"','"+k+"',this.value)")+'"',chg=k=>'data-change="'+esc("ch5('draft6','"+ty+"','"+k+"',this.value)")+'"';
  s+=note(sim5());if(!volatile&&dur5()!=='durable')s+=note(dur5()==='limited'?t(msg193.limited):nostart5());

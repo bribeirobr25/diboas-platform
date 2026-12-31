@@ -27,3 +27,5 @@ apps/sandbox/src/__tests__/practiceV20.p381.json
 apps/sandbox/src/__tests__/practiceV20.p39.json
 apps/sandbox/src/__tests__/practiceV20.p391.json
 apps/sandbox/src/__tests__/practiceV20.p40.json
+# V21 step 19: make.py writes this fixture; it must stay byte-identical to that output (practiceV20.v21.test.ts)
+apps/sandbox/src/__tests__/practiceV20.v21.json

@@ -64,8 +64,14 @@ const P40 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p40.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** V21 step 19: each pair is [published text, V20.10 text]; undone first, so the V20.10 pairs below apply to V20.10. */
+const V21 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v21.json'), 'utf8')) as {
+  v2010: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
 /** The released V20.9.1 rebuilt from V20.10 (the page differs in the program's name and step 18's styles). */
-const V2091 = undoPairs(program, P40.program);
+const V2091 = undoPairs(program, [...V21.program, ...P40.program]);
 const PAGE2091 = undoPairs(page, P40.page);
 /** V20.9.1's code lines: the P38/P39 checks that step 18 changes on purpose read it (plan P40 §23). */
 const CODE2091 = V2091.split('\n')

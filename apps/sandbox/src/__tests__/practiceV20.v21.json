@@ -1,0 +1,38 @@
+{
+  "note": "V21 step 19 (docs lanes/webapp/poc-v20/build/step19.mjs): each pair is [published text, V20.10 text], written by make.py from step19.mjs. Undoing exactly these pairs must give back V20.10 byte for byte.",
+  "v2010": {
+    "program": "cdbd371b2a0b6fc544fbba389ba26be0ef3e206d01b8d825c7f36177d3ed390a",
+    "page": "ab7439c16f56563303494dceee767375a2a5bacd4db6a7a0ac5f0c0656f57090"
+  },
+  "page": [],
+  "program": [
+    [
+      "const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base||!op10rec(o)||l.filter(x=>x.id===id).length!==1){why10='changed';return null}\n want10=null;",
+      "const l=rec.op1||[],o=l.find(x=>x.id===id);if(!o){why10='gone';return null}if(o.rev!==base){why10='changed';return null}\n want10=null;"
+    ],
+    [
+      "function res19(p,id){const l={'pt-BR':'pt-BR',en:'en',es:'es',de:'de'}[L]||'en',x=t('Ver material gratuito\\u00a0↗|See free resource\\u00a0↗|Ver material gratuito\\u00a0↗|Kostenloses Material ansehen\\u00a0↗');return '<p><a id=\"'+id+'\" href=\"https://diboas.com/'+l+'/tools/resources/'+p+'\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"'+esc(x.replace('\\u00a0↗','')+' '+t10('tab'))+'\">'+esc(x)+'</a></p>'}\nconst RES19={ch01:'a-little-at-a-time',ch02:'at-my-own-pace',ch03:'a-plan-to-get-there',ch04:'four-weeks-to-get-started'};\nfunction talk10(){",
+      "function talk10(){"
+    ],
+    [
+      "let s=back5()+title(ch01T5())+'<p>'+ch01I5()+'</p>'+res19(RES19.ch01,'c5-res')+note(sim5());",
+      "let s=back5()+title(ch01T5())+'<p>'+ch01I5()+'</p>'+note(sim5());"
+    ],
+    [
+      " let s=back5()+title(tT6(ty))+'<p>'+tI6(ty)+'</p>'+res19(RES19[ty],'c6-res');",
+      " let s=back5()+title(tT6(ty))+'<p>'+tI6(ty)+'</p>';"
+    ],
+    [
+      "(h==='R'?small(t10('local'))+talk10()+res19('where-could-this-money-come-from','o10-free'):'')}",
+      "(h==='R'?small(t10('local'))+talk10():'')}"
+    ],
+    [
+      "function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',ro:'changed',gone:'gone',bad:'badS'}[why10];",
+      "function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',gone:'gone',bad:'badS'}[why10];"
+    ],
+    [
+      "const build7=211,",
+      "const build7=210,"
+    ]
+  ]
+}
