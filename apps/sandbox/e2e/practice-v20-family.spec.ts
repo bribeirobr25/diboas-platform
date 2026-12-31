@@ -41,11 +41,17 @@ const P40 = JSON.parse(
   page: [string, string][];
   program: [string, string][];
 };
+/** V21 step 19: each pair is [published text, V20.10 text]; undone first, so the V20.10 pairs below apply to V20.10. */
+const V21 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v21.json'), 'utf8')
+) as {
+  program: [string, string][];
+};
 const PRISTINE = undo(
   process.env.P39_PRISTINE_PROGRAM
     ? readFileSync(process.env.P39_PRISTINE_PROGRAM, 'utf8')
     : PROGRAM,
-  P40.program
+  [...V21.program, ...P40.program]
 );
 const PAGE0 = undo(PAGE, P40.page);
 const JS = {} as Record<B, string>;

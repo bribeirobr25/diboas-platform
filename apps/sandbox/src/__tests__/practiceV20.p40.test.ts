@@ -18,6 +18,12 @@ const P40 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.p40.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** V21 step 19: each pair is [published text, V20.10 text]; undone first, so the V20.10 pairs below apply to V20.10. */
+const V21 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v21.json'), 'utf8')) as {
+  v2010: { program: string; page: string };
+  page: [string, string][];
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -91,7 +97,7 @@ const rec = (x: Record<string, unknown> = {}) => ({
 
 describe('P40 saving opportunities (step 18, V20.10)', () => {
   it('step 18 undoes to the released V20.9.1 byte for byte (program and page)', () => {
-    expect(sha(undo(program, P40.program))).toBe(P40.v2091.program);
+    expect(sha(undo(program, [...V21.program, ...P40.program]))).toBe(P40.v2091.program);
     expect(
       sha(
         undo(page, P40.page).replace(
@@ -105,8 +111,8 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
     );
   });
 
-  it('should carry build 210, add op1 to the record keys, keep pf1 reserved and never raise the newer-build marker', () => {
-    expect(code).toContain(
+  it('should carry build 210 (in the released V20.10; V21 carries 211), add op1 to the record keys, keep pf1 reserved and never raise the newer-build marker', () => {
+    expect(undo(program, V21.program)).toContain(
       "const build7=210,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1']"
     );
     expect(code).not.toMatch(/'pf1'/);
@@ -114,7 +120,7 @@ describe('P40 saving opportunities (step 18, V20.10)', () => {
   });
 
   it('should keep op1 out of rec7.damaged and leave link7, pay5 and pay6b exactly as V20.9.1 has them', () => {
-    const old = undo(program, P40.program);
+    const old = undo(program, [...V21.program, ...P40.program]);
     for (const name of ['link7', 'reack7', 'pay6b', 'check6', 'again6'])
       if (old.includes(`function ${name}(`))
         expect(fnText(name), name).toBe(
@@ -308,7 +314,7 @@ describe('P40 the home in Profile (step 18, batch 2)', () => {
       const start = src.lastIndexOf('// Buttons. The security policy');
       return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
     };
-    const old = undo(program, P40.program);
+    const old = undo(program, [...V21.program, ...P40.program]);
     expect(listed(program).filter((n) => !listed(old).includes(n))).toEqual(['op10']);
     expect(listed(old).filter((n) => !listed(program).includes(n))).toEqual([]);
   });
