@@ -47,6 +47,18 @@
       "description": "Un cuaderno de conversaciones y comparaciones sencillas para descubrir si pequeños cambios pueden abrir espacio para ahorrar sin renunciar a lo que importa."
     }
   },
+  "oneAmount": {
+    "kind": "Cuaderno",
+    "title": "Una cantidad, varios caminos",
+    "subtitle": "Cuando llega una cantidad, puedes pensar con calma qué hacer con ella.",
+    "about": "Un cuaderno para pensar con calma en una cantidad de dinero: las facturas, los imprevistos y distintos usos comparados en el mismo plazo, con ejemplos inventados.",
+    "badge": "Gratis · PDF · 12 páginas",
+    "coverAlt": "Portada del cuaderno: un sobre con líneas de puntos que llevan a otros tres sobres.",
+    "seo": {
+      "title": "Una cantidad, varios caminos: cuaderno gratuito",
+      "description": "Un cuaderno para pensar con calma en una cantidad de dinero: las facturas, los imprevistos y distintos usos comparados en el mismo plazo, con ejemplos inventados."
+    }
+  },
   "challenges": {
     "a-little-at-a-time": {
       "kind": "Desafíos con Adelaide",

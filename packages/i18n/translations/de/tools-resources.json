@@ -47,6 +47,18 @@
       "description": "Ein Arbeitsheft mit Gesprächen und einfachen Vergleichen: Entdecke, ob kleine Veränderungen Spielraum zum Sparen schaffen, ohne auf Wichtiges zu verzichten."
     }
   },
+  "oneAmount": {
+    "kind": "Arbeitsheft",
+    "title": "Ein Betrag, viele Wege",
+    "subtitle": "Wenn ein Betrag ankommt, kannst du in Ruhe überlegen, was du damit machst.",
+    "about": "Ein Arbeitsheft, um in Ruhe über einen Geldbetrag nachzudenken: Rechnungen, Unvorhergesehenes und verschiedene Verwendungen im selben Zeitraum, mit erfundenen Beispielen.",
+    "badge": "Kostenlos · PDF · 12 Seiten",
+    "coverAlt": "Titelbild des Arbeitshefts: ein Umschlag, von dem gestrichelte Linien zu drei weiteren Umschlägen führen.",
+    "seo": {
+      "title": "Ein Betrag, viele Wege: kostenloses Arbeitsheft",
+      "description": "Ein Arbeitsheft, um in Ruhe über einen Geldbetrag nachzudenken: Rechnungen, Unvorhergesehenes und verschiedene Verwendungen im selben Zeitraum, mit erfundenen Beispielen."
+    }
+  },
   "challenges": {
     "a-little-at-a-time": {
       "kind": "Spar-Challenges mit Adelaide",

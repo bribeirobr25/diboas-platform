@@ -126,6 +126,56 @@ const FACTS2: typeof FACTS = {
   es: ['PDF · 110 KB · Español', 'PDF · 93 KB · Español'],
   de: ['PDF · 110 KB · Deutsch', 'PDF · 93 KB · Deutsch'],
 };
+/** "One amount, different paths" (docs #480): the validated names and hashes, and the facts each button reads. */
+const PAGE3 = '/tools/resources/one-amount-different-paths';
+const FILES3: typeof FILES = {
+  en: [
+    [
+      'Conversations-with-Adelaide-One-amount-different-paths-EN-Digital-Fillable.pdf',
+      'b5a7f13d270bff3588e490198125072d6cb71a831b87cb9698cd8c14ff52ad6a',
+    ],
+    [
+      'Conversations-with-Adelaide-One-amount-different-paths-EN-Print-A4.pdf',
+      '371f68bd9bbd4679b8c846b34d56a0e74e57fbc8964a64418b923eb56b1b5863',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Digital-Preenchivel.pdf',
+      '229305452d346616f581e87884db8eb060c40dc925aa0afbefe391276cb39b32',
+    ],
+    [
+      'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Impressao-A4.pdf',
+      '5a2059050629adadd65d1e8c91f4c81aa31689db5420d9eebc5a63a2dbd0c289',
+    ],
+  ],
+  es: [
+    [
+      'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Digital-Rellenable.pdf',
+      '9c5470cc0d9ba93464d8d38f7e660a2b4cc066b6a06593b3f8957435c88f24d8',
+    ],
+    [
+      'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Impresion-A4.pdf',
+      '3eb692db23eb8f156c2b3bffa07a0dbb23ba68c9a1eeb48790ea43908666b968',
+    ],
+  ],
+  de: [
+    [
+      'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Digital-Ausfuellbar.pdf',
+      '6d867385d94098a3234241b054a3877f2c9ed1ca311c14731ed62bd61a2788e6',
+    ],
+    [
+      'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Druck-A4.pdf',
+      '7ef8ab0bee482dd0bf63e2a42b90722b84afd6a758167f08c6f8175fd4e94ba4',
+    ],
+  ],
+};
+const FACTS3: typeof FACTS = {
+  en: ['PDF · 124 KB · English', 'PDF · 92 KB · English'],
+  'pt-BR': ['PDF · 125 KB · Português (Brasil)', 'PDF · 93 KB · Português (Brasil)'],
+  es: ['PDF · 126 KB · Español', 'PDF · 93 KB · Español'],
+  de: ['PDF · 125 KB · Deutsch', 'PDF · 93 KB · Deutsch'],
+};
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Texts = any;
 /** The four challenges (docs #458 to #462): the approved names and hashes, and the facts each button reads. */
@@ -343,6 +393,14 @@ const RESOURCES = [
     seo: (t: Texts) => t.savingSpace.seo,
   },
   {
+    path: PAGE3,
+    files: FILES3,
+    facts: FACTS3,
+    own: (t: Texts) => t.oneAmount,
+    heading: (t: Texts) => `${t.oneAmount.title} ${t.oneAmount.subtitle}`,
+    seo: (t: Texts) => t.oneAmount.seo,
+  },
+  {
     path: '/tools/resources/a-little-at-a-time',
     files: FILES_C1,
     facts: FACTS_C1,
@@ -558,12 +616,13 @@ for (const locale of LOCALES) {
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('[data-section] a')).toHaveCount(SHIPPED_TOOLS.length);
-    // The featured first card, then the second; one visible label, a name of its own for each link.
+    // The featured first card, then the two plain ones; one visible label, a name of its own for each link.
     const cards = page.locator('[data-section-id="tool_resources"] > ul > li');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
     for (const [n, [path, name]] of [
       [PAGE, t.workbook.name],
       [PAGE2, t.savingSpace.title],
+      [PAGE3, t.oneAmount.title],
     ].entries()) {
       const link = cards.nth(n).locator(`a[href="/${locale}${path}"]`);
       await expect(link).toHaveText(t.workbook.open);
@@ -597,13 +656,14 @@ for (const locale of LOCALES) {
       [t.views.calculators, `/${locale}/tools?view=calculators`],
       [t.views.materials, `/${locale}/tools?view=resources`],
     ]);
-    for (const n of [0, 1]) await expectCover(page, locale, cards.nth(n).locator('img'));
+    for (const n of [0, 1, 2]) await expectCover(page, locale, cards.nth(n).locator('img'));
   });
 
   test(`should fit narrow and wide screens in ${locale}`, async ({ page }) => {
     for (const route of [
       PAGE,
       PAGE2,
+      PAGE3,
       '/tools/resources/four-weeks-to-get-started',
       '/tools',
       '/tools?view=calculators',

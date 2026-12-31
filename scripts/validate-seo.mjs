@@ -198,11 +198,12 @@ for (const loc of LOCALES) {
 }
 
 // ---------- the free resources beyond the first workbook (their texts sit in blocks of tools-resources.json, docs #460,
-// #458 to #462): every block with its own seo, against its PAGE_SEO_CONFIG entry ----------
+// #480, #458 to #462): every block with its own seo, against its PAGE_SEO_CONFIG entry ----------
 for (const loc of LOCALES) {
   const resources = JSON.parse(read(`packages/i18n/translations/${loc}/tools-resources.json`));
   const blocks = [
     ['where-could-this-money-come-from', 'savingSpace', resources.savingSpace],
+    ['one-amount-different-paths', 'oneAmount', resources.oneAmount],
     ...Object.entries(resources.challenges ?? {}).map(([id, b]) => [id, `challenges.${id}`, b]),
   ];
   // Every resource page in PAGE_SEO_CONFIG (the registry's, checked in WORKBOOK-1) has its block in this language.
