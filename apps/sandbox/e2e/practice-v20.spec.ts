@@ -72,8 +72,10 @@ test('a refused amount says why, and the header greets by nickname', async ({ pa
 
 test('Home offers three ways in, and each leads somewhere', async ({ page }) => {
   await page.goto('/en');
-  const ways = page.locator('#ways22 button');
+  // the three primary ways in (V23 adds two secondary rows in their own group below the third, practice-v23.spec.ts)
+  const ways = page.locator('#ways22 button[id^="way22-"]');
   await expect(ways).toHaveCount(3);
+  await expect(page.locator('#ways22 .exw22 button')).toHaveCount(2);
   await page.getByRole('button', { name: /^understand my assets/i }).click();
   await expect(page.locator('#app h1')).toHaveText('Assets');
   await page.locator('#nav22-home').click();

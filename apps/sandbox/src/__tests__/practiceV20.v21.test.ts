@@ -28,6 +28,11 @@ const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** V23 step 22: each pair is [published text, V22.1 text]; undone first, so the V22.1 pairs below apply to V22.1. */
+const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -40,8 +45,10 @@ const lines = (p: string) =>
     .filter((l) => l.length < 50_000)
     .join('\n');
 /** V21's own code (V22 undone): the V21 pins below hold for the program V21 published. */
-const code = lines(undo(program, [...V221.program, ...V22.program]));
-const code2010 = lines(undo(undo(program, [...V221.program, ...V22.program]), V21.program));
+const code = lines(undo(program, [...V23.program, ...V221.program, ...V22.program]));
+const code2010 = lines(
+  undo(undo(program, [...V23.program, ...V221.program, ...V22.program]), V21.program)
+);
 const CODES = [
   ...new Set([...program.matchAll(/"localReferenceCurrency":"([A-Z]{3})"/g)].map((m) => m[1])),
 ];
@@ -115,12 +122,12 @@ const MALFORMED = rec({ cur: 'XXX' });
 
 describe('V21 (step 19) on V20.10', () => {
   it('step 19 undoes to the released V20.10 byte for byte (program and page)', () => {
-    expect(sha(undo(undo(program, [...V221.program, ...V22.program]), V21.program))).toBe(
-      V21.v2010.program
-    );
+    expect(
+      sha(undo(undo(program, [...V23.program, ...V221.program, ...V22.program]), V21.program))
+    ).toBe(V21.v2010.program);
     expect(
       sha(
-        undo(page, [...V221.page, ...V21.page]).replace(
+        undo(page, [...V23.page, ...V221.page, ...V21.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.cdbd371b2a0b6fc5.js'
         )

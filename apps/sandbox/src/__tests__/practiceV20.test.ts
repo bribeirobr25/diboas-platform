@@ -80,9 +80,20 @@ const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** V23 step 22: each pair is [published text, V22.1 text]; undone first, so the V22.1 pairs below apply to V22.1. */
+const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 /** The released V20.9.1 rebuilt from V20.10 (the page differs in the program's name and step 18's styles). */
-const V2091 = undoPairs(program, [...V221.program, ...V22.program, ...V21.program, ...P40.program]);
-const PAGE2091 = undoPairs(page, [...V221.page, ...P40.page]);
+const V2091 = undoPairs(program, [
+  ...V23.program,
+  ...V221.program,
+  ...V22.program,
+  ...V21.program,
+  ...P40.program,
+]);
+const PAGE2091 = undoPairs(page, [...V23.page, ...V221.page, ...P40.page]);
 /** V20.9.1's code lines: the P38/P39 checks that step 18 changes on purpose read it (plan P40 §23). */
 const CODE2091 = V2091.split('\n')
   .filter((line) => line.length < 50_000)
@@ -2719,7 +2730,7 @@ describe('P39 challenge family (step 16, V20.9)', () => {
       /\(free\.length\?[\s\S]*:note\(t\('Você já começou os quatro desafios/
     );
     expect(CODE2091).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5())");
-    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps')");
+    expect(code).toContain("['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps'");
     expect(code).toContain(
       "const four5=()=>R.s==='chset'?R.ty==='ch04':['chrun','chsum'].includes(R.s)&&runOf5(R.run)?.t==='ch04';"
     );
