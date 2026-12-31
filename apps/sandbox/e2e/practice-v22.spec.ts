@@ -43,6 +43,11 @@ const create = (p: Page, name: string, day: number | null = 7) =>
         $('mo').value = '12';
       }
       recalc();
+      // a monthly amount, so a reminder can come due
+      if (day != null && $('m')) {
+        $('m').value = '100';
+        recalc({ target: $('m') });
+      }
       await submitGoal();
       await new Promise((r) => setTimeout(r, 60));
       const g = allGoals().at(-1);
@@ -166,7 +171,7 @@ test('V22 · masked: no nickname in the header or Profile, "Goal hidden" in remi
   expect(p.errs).toEqual([]);
 });
 
-test('V22 · empty reminders offer "View my goals"; the history and delete labels follow #468', async ({
+test('V22 · empty reminders offer "View my goals"; the history keeps its name, the delete label follows #468', async ({
   context,
 }) => {
   const p = await tab(context);
@@ -177,7 +182,7 @@ test('V22 · empty reminders offer "View my goals"; the history and delete label
   expect(await p.evaluate(() => R.s)).toBe('goals');
   await p.goBack();
   await ready(p);
-  await expect(p.locator('#app')).toContainText('Goal history');
+  await expect(p.locator('#app')).toContainText('Practice history');
   await expect(p.locator('#app')).toContainText("Delete this practice's data");
   await expect(p.locator('#app')).toContainText(
     'Deletion affects only this practice in this browser. There is no account to delete.'
@@ -197,6 +202,15 @@ test('V22 · SO4 tab: a dirty goal form asks; Keep editing keeps the text and th
     focus: 'Keep editing',
   });
   await keep(p);
+  expect(await dialog(p)).toBeNull();
+  expect(await p.evaluate(() => [R.s, $('label').value, document.activeElement?.id])).toEqual([
+    'form',
+    'Trip',
+    'label',
+  ]);
+  // Escape is Keep editing, with the same focus (implementation audit B6)
+  await p.locator('#nav22-home').click();
+  await p.keyboard.press('Escape');
   expect(await dialog(p)).toBeNull();
   expect(await p.evaluate(() => [R.s, $('label').value, document.activeElement?.id])).toEqual([
     'form',
@@ -290,11 +304,132 @@ test('V22 · SO4 a saved goal never asks; Profile preferences and nickname draft
   expect((await dialog(p))?.h).toBe('Discard changes?');
   await keep(p);
   expect(await p.locator('#nickname').inputValue()).toBe('Bo');
+  await p.locator('#who21').click();
+  expect((await dialog(p))?.h).toBe('Discard changes?');
+  await keep(p);
+  expect(await p.locator('#nickname').inputValue()).toBe('Bo');
   await p.locator('#app button[data-click="saveNick18()"]').click();
   await settle(p);
   await p.locator('#nav22-goals').click();
   expect(await dialog(p)).toBeNull();
   expect(await p.evaluate(() => R.s)).toBe('goals');
+  expect(p.errs).toEqual([]);
+});
+
+test('V22 · Dot 8240687978: both Profile drafts at once — saving preferences keeps the typed nickname, leaving still asks; reverting is clean', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.evaluate(() => settingsOpen());
+  await p.locator('#nickname').fill('Bo');
+  await p.locator('#app .filters button', { hasText: 'Deutsch' }).click();
+  expect(await p.locator('#nickname').inputValue()).toBe('Bo');
+  await p.locator('#app button[data-click="commitPrefs()"]').click();
+  await settle(p);
+  expect(await p.evaluate(() => [L, get(space + 'prefs15')?.l])).toEqual(['de', 'de']);
+  expect(await p.locator('#nickname').inputValue()).toBe('Bo');
+  await p.locator('#nav22-home').click();
+  expect((await dialog(p))?.h).toBe('Änderungen verwerfen?');
+  await keep(p);
+  // typing the saved value back makes it clean again
+  await p.locator('#nickname').fill('');
+  await p.locator('#nav22-home').click();
+  expect(await dialog(p)).toBeNull();
+  expect(await p.evaluate(() => R.s)).toBe('home');
+  // a previewed language set back to the saved one is clean
+  await p.evaluate(() => settingsOpen());
+  await p.locator('#app .filters button', { hasText: 'English' }).click();
+  await p.locator('#app .filters button', { hasText: 'Deutsch' }).click();
+  await p.locator('#nav22-goals').click();
+  expect(await dialog(p)).toBeNull();
+  expect(p.errs).toEqual([]);
+});
+
+test('V22 · Dot 8240687978: a bell alert is not marked read before Discard; Discard reads it and opens the goal', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  const id = await create(p, 'Due one', 1);
+  await settle(p);
+  // a month later the reminder for day 1 is due
+  const now = new Date();
+  await p.clock.install({ time: new Date(now.getFullYear(), now.getMonth() + 1, 15, 12) });
+  await p.reload();
+  await ready(p);
+  expect(await p.evaluate((id) => due18(allGoals().find((g) => g.id === id)), id)).toBe(true);
+  await dirtyForm(p);
+  await p.evaluate(() => alerts18());
+  await p.locator('dialog[open] button', { hasText: 'Due one' }).click();
+  expect((await dialog(p))?.h).toBe('Discard changes?');
+  expect(await p.evaluate((id) => allGoals().find((g) => g.id === id).read ?? null, id)).toBeNull();
+  await keep(p);
+  expect(
+    await p.evaluate((id) => [R.s, allGoals().find((g) => g.id === id).read ?? null], id)
+  ).toEqual(['form', null]);
+  await p.evaluate(() => alerts18());
+  await p.locator('dialog[open] button', { hasText: 'Due one' }).click();
+  await discard(p);
+  await settle(p);
+  await p.waitForFunction(() => R.s === 'goal', null, { timeout: 5000 });
+  expect(
+    await p.evaluate((id) => [R.uid, allGoals().find((g) => g.id === id).read === dayKey()], id)
+  ).toEqual([id, true]);
+  expect(p.errs).toEqual([]);
+});
+
+test('V22 · audit A1: after the P40 panel was used on a dirty goal form, Back still asks (no trap); Escape after a re-asked dialog keeps the caret', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.evaluate(() => go('goals', { global: true }));
+  await dirtyForm(p);
+  await p.locator('#o10-t').click();
+  await p.waitForTimeout(200);
+  await p.goBack();
+  await p.waitForTimeout(400);
+  expect(await p.evaluate(() => [R.s, pop151.open])).toEqual(['form', false]);
+  await p.goBack();
+  await p.waitForFunction(() => pop151.open, null, { timeout: 5000 });
+  expect((await dialog(p))?.h).toBe('Discard changes?');
+  // Back again while it is open re-asks; Escape is Keep editing with the caret in the field
+  await p.goBack();
+  await p.waitForTimeout(600);
+  await p.waitForFunction(() => pop151.open, null, { timeout: 5000 });
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(200);
+  expect(
+    await p.evaluate(() => [R.s, pop151.open, document.activeElement?.id, $('label').value])
+  ).toEqual(['form', false, 'label', 'Trip']);
+  await p.goBack();
+  await p.waitForFunction(() => pop151.open, null, { timeout: 5000 });
+  await discard(p);
+  await p.waitForFunction(() => R.s !== 'form', null, { timeout: 5000 });
+  expect(await p.evaluate(() => R.s)).toBe('goals');
+  expect(p.errs).toEqual([]);
+});
+
+test('V22 · Dot 8240687978: Back again while the dialog is open neither loops nor adds history; Keep editing still keeps the form', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.evaluate(() => go('goals', { global: true }));
+  await dirtyForm(p);
+  const len = await p.evaluate(() => history.length);
+  await p.evaluate(() => history.back());
+  await p.waitForFunction(() => pop151.open, null, { timeout: 5000 });
+  await p.evaluate(() => history.back());
+  await p.waitForTimeout(400);
+  await p.waitForFunction(() => pop151.open, null, { timeout: 5000 });
+  expect(
+    await p.evaluate(() => [R.s, history.length, document.querySelectorAll('dialog[open]').length])
+  ).toEqual(['form', len, 1]);
+  await keep(p);
+  await p.waitForTimeout(200);
+  expect(await p.evaluate(() => [R.s, $('label').value, pop151.open])).toEqual([
+    'form',
+    'Trip',
+    false,
+  ]);
   expect(p.errs).toEqual([]);
 });
 
@@ -329,7 +464,7 @@ declare const gate194: any,
   $: (id: string) => any,
   go: (s: string, o?: Record<string, unknown>) => void,
   openForm: (k: number, id?: string) => void,
-  recalc: () => void,
+  recalc: (e?: any) => void,
   submitGoal: () => Promise<void>,
   allGoals: () => any[],
   mutate18: (id: string, rev: number, op: string, v?: number) => Promise<void>,
@@ -338,5 +473,9 @@ declare const gate194: any,
   manage18: (id: string) => void,
   dismiss151: () => void,
   reminders21: () => void,
-  dirty20: () => boolean;
+  dirty20: () => boolean,
+  get: (k: string) => any,
+  alerts18: () => void,
+  due18: (g: any) => boolean,
+  dayKey: () => number;
 declare let R: any, masked18: any;

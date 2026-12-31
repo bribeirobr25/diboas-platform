@@ -111,7 +111,7 @@ describe('V22 (step 20) on V21', () => {
       '"go(\'wealth\',{global:true})"',
       `"op10('home')").replace('<button','<button id="o10-home"')`,
       `.replace('<details','<details id="reminders21"')`,
-      "field('nickname',nickL,get(space+'nick',''),'maxlength=\"40\" aria-describedby=\"nick20\"')",
+      "field('nickname',nickL,(discard20?null:$('nickname')?.value)??get(space+'nick',''),'maxlength=\"40\" aria-describedby=\"nick20\"')",
       "b(deleteLabel(),'erase18()','text')",
     ])
       at(s);
@@ -125,7 +125,7 @@ describe('V22 (step 20) on V21', () => {
   it('should hide names while masked in the header, Profile, reminder rows and dialog, the bell list and the history', () => {
     expect(fnOf(code, 'who21')).toContain("const n=masked18?'':esc(nick21()),hi=");
     expect(fnOf(code, 'profile18')).toContain(
-      "const me=masked18?pair(nickL,t('Apelido oculto|Nickname hidden|Apodo oculto|Spitzname ausgeblendet'))+b(t('Mostrar|Show|Mostrar|Zeigen'),'masked18=false;render()','text')"
+      "const me=masked18?pair(nickL,t('Apelido oculto|Nickname hidden|Apodo oculto|Spitzname ausgeblendet'))+b(t('Mostrar valores e nomes|Show amounts and names|Mostrar importes y nombres|Beträge und Namen zeigen'),'masked18=false;render()','text')"
     );
     expect(fnOf(code, 'profile18')).toContain('(masked18?hidden20():esc(nameOf(g)))');
     expect(fnOf(code, 'manage18')).toContain(
@@ -149,8 +149,10 @@ describe('V22 (step 20) on V21', () => {
     expect(code).toContain(
       "function move17(s,o={}){if(s!==R.s&&guard20(()=>move17(s,o)))return;own10='';"
     );
-    expect(code).toContain('push7(R);discard20=false;render()\n}');
-    expect(code).toContain("onpopstate=e=>{if(pop10(e))return;if(pop20(e))return;own10='';");
+    expect(code).toContain('push7(R);render();discard20=false\n}');
+    expect(code).toContain(
+      "onpopstate=e=>{if(back20&&e.state?.k7===R.k7&&pop20(e))return;if(pop10(e))return;if(pop20(e))return;discard20=false;own10='';"
+    );
     expect(code).toContain('function reminders21(){if(guard20(reminders21))return;settingsOpen();');
     expect(code).toContain(
       "function read20(id,rev){if(guard20(()=>read20(id,rev)))return;mutate18(id,rev,'read')}"
@@ -162,9 +164,10 @@ describe('V22 (step 20) on V21', () => {
     expect(code).toContain('()=>{form.done=true;selectGoal(g.id)})');
   });
 
-  it('should use the #468 labels for history and delete and the nickname toasts', () => {
+  it('should keep the history label, use the #468 delete label and toasts, and mask the closed-goals screen', () => {
+    // implementation audit B1: "Goal history" already names the closed-goals screen, so the event history keeps its name
     expect(code).toContain(
-      "histLabel=()=>t('Histórico de metas|Goal history|Historial de metas|Zielverlauf')"
+      "histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf')"
     );
     expect(code).toContain(
       "deleteLabel=()=>t('Apagar dados desta prática|Delete this practice\\'s data|Borrar los datos de esta práctica|Daten dieser Übung löschen')"
@@ -174,6 +177,30 @@ describe('V22 (step 20) on V21', () => {
     );
     expect(fnOf(code, 'saveNick18')).toContain(
       "t('Apelido removido.|Nickname removed.|Apodo eliminado.|Spitzname entfernt.')"
+    );
+    const arch = fnOf(code, 'archive4');
+    expect(arch).toContain('items.map(x=>item(masked18?hidden20():esc(nameOf(x)),ended22(x),');
+    expect(arch).toContain(
+      "box('<h2>'+(masked18?hidden20():esc(nameOf(g)))+'</h2>'+small(ended22(g))"
+    );
+  });
+
+  it('should apply the implementation audit B fixes', () => {
+    expect(code).toContain('<span class="arrow" aria-hidden="true">›</span>`,act,\'item\')');
+    expect(code).toContain(
+      "function settingsOpen(){if(R.s==='prefs'&&guard20(settingsOpen))return;if(adopt21())L=pref.l;"
+    );
+    expect(code).toContain('function conflict(){discard20=false;resetRoute();');
+    expect(code).toContain("addEventListener('input',()=>{discard20=false},true)");
+    expect(fnOf(code, 'guard20')).toContain(
+      "if(!esc20){esc20=true;pop151.addEventListener('cancel',e=>{if(pop151.querySelector('h2')?.textContent===t10('dirty')){e.preventDefault();dismiss151()}})}"
+    );
+    expect(code).toContain(
+      "addEventListener('click',e=>{if(!e.target?.closest?.('dialog'))discard20=false},true)"
+    );
+    expect(fnOf(code, 'profile18')).toContain("(volatile?'':small(t('Seus dados de prática");
+    expect(fnOf(code, 'profile18')).toContain(
+      "t('Mostrar valores e nomes|Show amounts and names|Mostrar importes y nombres|Beträge und Namen zeigen')"
     );
   });
 });

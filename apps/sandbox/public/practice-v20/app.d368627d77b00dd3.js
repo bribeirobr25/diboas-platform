@@ -20,7 +20,7 @@ var $=i=>document.getElementById(i),get=(k,f=null)=>epoch()!==generation?f:read4
 let params=new URLSearchParams(location.search),mk=findM(params.get('market'))||findM('BR'),lc=(params.get('lang')||location.pathname.split('/')[1]||navigator.language).slice(0,2);var pref=get(space+'prefs15',{k:mk.key,c:codes.includes(params.get('currency'))?params.get('currency'):mk.localReferenceCurrency,l:langs.find(v=>v.startsWith(lc))||'pt-BR'}),L=langs.includes(pref.l)?pref.l:'pt-BR',M=findM(pref.k),C='BRL',draft=M?.key,choice=C||'',query='',R={s:'home'},answers=[-1,-1],form={},pending,masked18=false
 const t=s=>s.split('|')[langs.indexOf(L)]??s.split('|')[0],lab=k=>H.labels[k][L],country=k=>new Intl.DisplayNames([L],{type:'region'}).of(k),money=(n,c=C)=>new Intl.NumberFormat(L,{style:'currency',currency:c,currencyDisplay:c==='BRL'?'symbol':'code',minimumFractionDigits:Number.isInteger(n)?0:undefined,maximumFractionDigits:c==='CLP'?0:2}).format(n),num=n=>n.toLocaleString(L,{maximumFractionDigits:2}),local=()=>M.localReferenceCurrency
 var b=(name,act,cls='')=>`<button type="button" class="${cls}" data-click="${esc(act)}">${name}</button>`,wide=(v,a)=>b(v,a,'primary wide'),pair=(k,v)=>`<div class="pair"><span>${k}</span><b>${v}</b></div>`,note=v=>`<p class="note">${v}</p>`,go=move17,back=()=>b('← '+t('Voltar|Back|Volver|Zurück'),'history.back()','text back'),title=x=>`<h1>${x}</h1>`,small=x=>`<small>${x}</small>`,box=x=>`<div class="box">${x}</div>`,sheet=x=>`<section class="sheet">${x}</section>`
-const item=(name,desc,act,i=3,group=false)=>{const d=group&&groupIcon21(i);return b(`<span class="chip ${group?(d?'g35-'+i:''):'tone'+i}" aria-hidden="true">${d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"'+(i==='bank'||i==='defi'?' stroke-linecap="round" stroke-linejoin="round"':'')+'><path d="'+d+'"/></svg>':icons[group?3:i]}</span><span>${name}${small(desc)}</span><span class="arrow">›</span>`,act,'item').replace('<button',group?'<button data-group="'+esc(i)+'"':'<button')}
+const item=(name,desc,act,i=3,group=false)=>{const d=group&&groupIcon21(i);return b(`<span class="chip ${group?(d?'g35-'+i:''):'tone'+i}" aria-hidden="true">${d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"'+(i==='bank'||i==='defi'?' stroke-linecap="round" stroke-linejoin="round"':'')+'><path d="'+d+'"/></svg>':icons[group?3:i]}</span><span>${name}${small(desc)}</span><span class="arrow" aria-hidden="true">›</span>`,act,'item').replace('<button',group?'<button data-group="'+esc(i)+'"':'<button')}
 var home=()=>t('Início|Home|Inicio|Start'),goals=()=>t('Minhas metas|My goals|Mis metas|Meine Ziele'),catalog=()=>t('Catálogo|Catalogue|Catálogo|Katalog'),settings=()=>t('Idioma e mercado|Language & market|Idioma y mercado|Sprache & Markt'),cancel=()=>t('Cancelar|Cancel|Cancelar|Abbrechen'),okLabel=()=>t('Confirmar|Confirm|Confirmar|Bestätigen'),monthly=()=>t('Por mês|Per month|Al mes|Pro Monat'),held=()=>t('Guardado|Saved|Ahorrado|Gespart'),target=()=>t('Objetivo|Target|Objetivo|Zielbetrag'),practice=()=>t('Modo prática|Practice mode|Modo práctica|Übungsmodus')
 function marketRows(){
  prefs21();$('now22').textContent=country(draft)+' · '+findM(draft).localReferenceCurrency
@@ -2259,8 +2259,8 @@ function closure5(g,v){
 function archive4(){
  let items=allGoals().filter(g=>g.closed),g=items.find(g=>g.id===R.archive)
  let head=(g?b('← '+t('Todas as metas|All goals|Todas las metas|Alle Ziele'),"go('goals',{global:true})",'text'):back())+title(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf'))
- if(!g)return sheet(head+items.map(x=>item(esc(nameOf(x)),ended22(x),"go('archive',{archive:'"+x.id+"'})",x.id==='lisboa'?0:[1,2,3][x.k])).join(''))
- return sheet(head+box('<h2>'+esc(nameOf(g))+'</h2>'+small(ended22(g))+pair(dueLabel(),date(g.n))+pair(currPlan(),planName(g))+(masked18?'••••':ref4(g)+pair(target(),cash(g.target))+closure5(g,g.returned)+pair(monthly(),per(g.m))+pair(t('Devolvido|Returned|Devuelto|Zurückgegeben'),cash(g.returned))+(g.cycle?journal19(g):""))+(g.events||[]).filter(e=>e.op==='reached').map(e=>small(reachedLabel()+' · '+new Date(e.at).toLocaleDateString(L))).join('')))
+ if(!g)return sheet(head+items.map(x=>item(masked18?hidden20():esc(nameOf(x)),ended22(x),"go('archive',{archive:'"+x.id+"'})",x.id==='lisboa'?0:[1,2,3][x.k])).join(''))
+ return sheet(head+box('<h2>'+(masked18?hidden20():esc(nameOf(g)))+'</h2>'+small(ended22(g))+pair(dueLabel(),date(g.n))+pair(currPlan(),planName(g))+(masked18?'••••':ref4(g)+pair(target(),cash(g.target))+closure5(g,g.returned)+pair(monthly(),per(g.m))+pair(t('Devolvido|Returned|Devuelto|Zurückgegeben'),cash(g.returned))+(g.cycle?journal19(g):""))+(g.events||[]).filter(e=>e.op==='reached').map(e=>small(reachedLabel()+' · '+new Date(e.at).toLocaleDateString(L))).join('')))
 }
 
 function db(){return allGoals().filter(g=>!g.closed)}
@@ -2274,7 +2274,7 @@ function move17(s,o={}){if(s!==R.s&&guard20(()=>move17(s,o)))return;own10='';ope
  if(R.s==='form'&&s!=='form')form={}
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
  let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps'].includes(s)||o.global?undefined:R.uid
- R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);discard20=false;render()
+ R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render();discard20=false
 }
 function restore(r,pop=false){return restore0(unwire7(r),pop)}
 function restore0(r,pop=false){
@@ -2344,7 +2344,7 @@ function saveMonthly(){
  Object.assign(g,{plan:null,m:R.m,saved:true,rev:g.rev+1});remInit(g);event18(g,'plan',R.m)
  persist151(root()+'goals',a,saveMonthly,()=>selectGoal(g.id))})
 }
-function conflict(){resetRoute();if(!invalidLocal)warn161(changed())}
+function conflict(){discard20=false;resetRoute();if(!invalidLocal)warn161(changed())}
 const first=()=>t('Primeiro mês|First month|Primer mes|Erster Monat'),field=(id,label,v='',attr='')=>`<label>${label}<input id="${id}" inputmode="decimal" value="${esc(v)}" ${attr}></label>`
 function bars(p,m){let max=p+m*360;return '<h2>'+t('Projeção sem rendimento|Projection without returns|Proyección sin rendimiento|Prognose ohne Erträge')+'</h2>'+[5,10,30].map(n=>pair(n+' '+t('anos|years|años|Jahre'),cash(p+m*12*n))+'<span class="rail"><i style="width:'+(max?100*(p+m*12*n)/max:0)+'%"></i></span>').join('')}
 function openForm(k,id){
@@ -2529,7 +2529,7 @@ function searchBox(full){
  return `<p class="hint21" aria-hidden="true">${searchLabel()}</p><div class="search"><label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" aria-label="${searchLabel()}" placeholder="${searchLabel()}" value="${esc(R.q||'')}" data-input="replace({q:this.value});$('matches').innerHTML=searchMatches17()"></label>${full?windowPicker():''}</div><div id="matches">${searchMatches17()}</div>`
 }
 function contextHeading(n){return '<div class="row heading">'+title(n)+b('<span class="half21">'+t('Mercado|Market|Mercado|Markt')+': '+country(M.key)+' ·</span> <span class="half21">'+t('Exibição|Display|Visualización|Anzeige')+': '+unit()+'</span>','settingsOpen()','context')+'</div>'}
-function settingsOpen(){if(adopt21())L=pref.l;draft=M.key;query='';choice=pref.c;go('prefs',{base:JSON.stringify(get(space+'prefs15'))})}
+function settingsOpen(){if(R.s==='prefs'&&guard20(settingsOpen))return;if(adopt21())L=pref.l;draft=M.key;query='';choice=pref.c;go('prefs',{base:JSON.stringify(get(space+'prefs15'))})}
 function picker(){
  return sheet('<h2>'+t('Preferências|Preferences|Preferencias|Einstellungen')+'</h2><div id="prefs21" role="status"></div><div class="filters">'+langs.map((l,i)=>b(['Português (Brasil)','English','Español','Deutsch'][i],"L='"+l+"';render(false)",l===L?'selected':'')).join('')+'</div><details id="pick22"><summary><span>'+t('Mercado|Market|Mercado|Markt')+': <b id="now22"></b></span><span class="change22">'+t('Alterar mercado|Change market|Cambiar mercado|Markt ändern')+'</span></summary><label>'+t('Mercado|Market|Mercado|Markt')+'<input type="search" value="'+esc(query)+'" data-input="query=this.value;marketRows()"></label><div class="marketlist" id="ml"></div></details><label>'+t('Moeda de exibição no catálogo|Catalog display currency|Moneda del catálogo|Anzeigewährung im Katalog')+'<select id="currency" data-change="currency21(this.value)">'+codes.map(c=>'<option value="'+c+'" '+(choice===c?'selected':'')+'>'+c+' · '+new Intl.DisplayNames([L],{type:'currency'}).of(c)+'</option>').join('')+'</select></label>'+small(t('Esta escolha não converte créditos nem metas.|This does not convert credits or goals.|No convierte créditos ni metas.|Keine Umrechnung von Credits oder Zielen.'))+wide(t('Salvar preferências|Save preferences|Guardar preferencias|Einstellungen speichern'),'commitPrefs()')+b(cancel(),'L=pref.l;draft=M.key;choice=pref.c;query=String();render(false)','wide'))
 }
@@ -2628,7 +2628,7 @@ function compare18(){
  (!x?'':!win(x)?small(base18(x)+' · '+lab(x.group))+small(method18(x,period())):fold(t('Método e moeda de origem|Method and original currency|Método y moneda de origen|Methode und Ursprungswährung')+'<span class="vis162"> · '+name+'</span>',small(base18(x)+' · '+lab(x.group))+(q[1]||'')+small(method18(x,period()))))+'</div>'}).join('')+'</div>'
 }
 
-const histLabel=()=>t('Histórico de metas|Goal history|Historial de metas|Zielverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados desta prática|Delete this practice\'s data|Borrar los datos de esta práctica|Daten dieser Übung löschen'),
+const histLabel=()=>t('Histórico de prática|Practice history|Historial de práctica|Übungsverlauf'),remLabel=()=>t('Lembretes|Reminders|Recordatorios|Erinnerungen'),closeLabel=()=>t('Encerrar meta|Close goal|Cerrar meta|Ziel schließen'),finishLabel=()=>t('Concluir meta|Complete goal|Completar meta|Ziel abschließen'),depositLabel=()=>t('Fazer aporte|Contribute|Aportar|Einzahlen'),deleteLabel=()=>t('Apagar dados desta prática|Delete this practice\'s data|Borrar los datos de esta práctica|Daten dieser Übung löschen'),
 allGoals=()=>get(root()+'goals',[]),dayKey=(d=new Date())=>d.getFullYear()*12+d.getMonth(),
 event18=(g,op,value=0,x,at=Date.now())=>{(g.events??=[]).push({op,value,plan:op==='scenario'?g.plan:null,at,label:g.name,...(x?{x}:{})})},
 dueDay=(n,d=new Date())=>n===29?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():n,
@@ -2703,9 +2703,9 @@ function erase18(){
  },'erase'));pop151.querySelector('.primary').classList.add('danger21')
 }
 // ---- V22 the unsaved-changes guard (P41 §4, reviews A1–A4, A9, B2, B7, B8) and the masked name ----
-let discard20=false,back20=false,leave20=false,last20=null
+let discard20=false,back20=false,leave20=false,last20=null,esc20=false
 const hidden20=()=>t('Meta oculta|Goal hidden|Meta oculta|Ziel ausgeblendet')
-addEventListener('focusin',e=>{const x=e.target;if(x?.closest?.('#editor')&&!x.closest('#o10-p,#panel23')||x?.id==='nickname')last20=x})
+addEventListener('focusin',e=>{const x=e.target;if(x?.matches?.('input,select,textarea')&&(x.closest('#editor')&&!x.closest('#o10-p,#panel23')||x.id==='nickname'))last20=x})
 // what the person sees in the goal form: checked state for radios and checkboxes, parsed amounts, the cover and the photo
 function seen20(){const v={};document.querySelectorAll('#editor input,#editor select,#editor textarea').forEach(e=>{if(!e.id||e.type==='file'||e.closest('#o10-p,#panel23'))return;v[e.id]=e.type==='checkbox'||e.type==='radio'?e.checked:['amount','m','p','original'].includes(e.id)?String(cents(e.value)):e.value});return JSON.stringify([v,form.cover??null,form.photo??null])}
 function dirty20(){if(busy)return false
@@ -2716,7 +2716,10 @@ function dirty20(){if(busy)return false
 function guard20(fn){if(discard20||!dirty20())return false
  modal151(t10('dirty'),t10('dirtyB'),t10('discard'),()=>{discard20=true;fn()},false,t10('keep'))
  if(last20?.isConnected)oldFocus151=last20
+ if(!esc20){esc20=true;pop151.addEventListener('cancel',e=>{if(pop151.querySelector('h2')?.textContent===t10('dirty')){e.preventDefault();dismiss151()}})}
  return true}
+addEventListener('input',()=>{discard20=false},true)
+addEventListener('click',e=>{if(!e.target?.closest?.('dialog'))discard20=false},true)
 // browser Back from a dirty form or Profile: step forward again to the same entry (key identity), then ask
 function pop20(e){if(R.s!=='form'&&R.s!=='prefs')return false
  if(e.state?.k7===R.k7){if(back20){back20=false;guard20(()=>{leave20=true;history.back()})}return true}
@@ -2726,10 +2729,10 @@ function pop20(e){if(R.s!=='form'&&R.s!=='prefs')return false
 function read20(id,rev){if(guard20(()=>read20(id,rev)))return;mutate18(id,rev,'read')}
 function profile18(){
  const nickL=t('Apelido opcional|Optional nickname|Apodo opcional|Optionaler Spitzname')
- const me=masked18?pair(nickL,t('Apelido oculto|Nickname hidden|Apodo oculto|Spitzname ausgeblendet'))+b(t('Mostrar|Show|Mostrar|Zeigen'),'masked18=false;render()','text')
-  :field('nickname',nickL,get(space+'nick',''),'maxlength="40" aria-describedby="nick20"').replace('decimal','text')+'<small id="nick20">'+t('Use um apelido fictício. Até 40 caracteres; pode deixar em branco.|Use a fictional nickname. Up to 40 characters; you can leave it blank.|Usa un apodo ficticio. Hasta 40 caracteres; puedes dejarlo en blanco.|Nutze einen fiktiven Spitznamen. Bis zu 40 Zeichen; du kannst das Feld leer lassen.')+'</small>'+b(t('Salvar apelido|Save nickname|Guardar apodo|Spitznamen speichern'),"saveNick18()")
+ const me=masked18?pair(nickL,t('Apelido oculto|Nickname hidden|Apodo oculto|Spitzname ausgeblendet'))+b(t('Mostrar valores e nomes|Show amounts and names|Mostrar importes y nombres|Beträge und Namen zeigen'),'masked18=false;render()','text')
+  :field('nickname',nickL,(discard20?null:$('nickname')?.value)??get(space+'nick',''),'maxlength="40" aria-describedby="nick20"').replace('decimal','text')+'<small id="nick20">'+t('Use um apelido fictício. Até 40 caracteres; pode deixar em branco.|Use a fictional nickname. Up to 40 characters; you can leave it blank.|Usa un apodo ficticio. Hasta 40 caracteres; puedes dejarlo en blanco.|Nutze einen fiktiven Spitznamen. Bis zu 40 Zeichen; du kannst das Feld leer lassen.')+'</small>'+b(t('Salvar apelido|Save nickname|Guardar apodo|Spitznamen speichern'),"saveNick18()")
  const rows=db().filter(g=>g.m||g.day).map(g=>b((masked18?hidden20():esc(nameOf(g)))+' · '+day21(g.day),"manage18('"+g.id+"')",'wide')).join('')
- return back()+title(profileLabel())+small(t('Seus dados de prática ficam neste navegador. Não há conta. Use dados fictícios.|Your practice data stay in this browser. There\'s no account. Use fictional data.|Tus datos de práctica quedan en este navegador. No hay cuenta. Usa datos ficticios.|Deine Übungsdaten bleiben in diesem Browser. Es gibt kein Konto. Nutze fiktive Angaben.'))+
+ return back()+title(profileLabel())+(volatile?'':small(t('Seus dados de prática ficam neste navegador. Não há conta. Use dados fictícios.|Your practice data stay in this browser. There\'s no account. Use fictional data.|Tus datos de práctica quedan en este navegador. No hay cuenta. Usa datos ficticios.|Deine Übungsdaten bleiben in diesem Browser. Es gibt kein Konto. Nutze fiktive Angaben.')))+
  box('<h2>'+t('Seu perfil|Your profile|Tu perfil|Dein Profil')+'</h2>'+me)+
  box('<h2>'+t('Meus atalhos|My shortcuts|Mis accesos|Meine Bereiche')+'</h2>'+item(goals(),t('Ver minhas metas e planos.|View my goals and plans.|Ver mis metas y planes.|Meine Ziele und Pläne ansehen.'),"go('goals',{global:true})")+
  item(t('Meus desafios|My challenges|Mis retos|Meine Challenges'),t('Começar, continuar ou rever um desafio.|Start, continue or review a challenge.|Empezar, continuar o revisar un reto.|Eine Challenge starten, fortsetzen oder ansehen.'),"go('challenges',{global:true})")+
@@ -3244,7 +3247,7 @@ function render(top=true,first=false){
  strip22();after151(focus);clearance151();refresh18()
  if(top){say192('');if(!first)$('app').focus({preventScroll:true});scrollTo(0,0)}
 }
-onpopstate=e=>{if(pop10(e))return;if(pop20(e))return;own10='';open10='';pk10=bk10=null;
+onpopstate=e=>{if(back20&&e.state?.k7===R.k7&&pop20(e))return;if(pop10(e))return;if(pop20(e))return;discard20=false;own10='';open10='';pk10=bk10=null;
  job193?.cancel()
  if(pop151.open){pop151.close();action151=null}
  form={};R=restore(e.state,true);if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)

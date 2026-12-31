@@ -483,7 +483,9 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await n.reload();
   await ready(n);
   await expect(n.locator('#newer7')).toBeVisible();
-  await expect(n.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
+  await expect(n.locator('#app')).not.toContainText(
+    /Delete this practice's data|Clear local data|only the reset/i
+  );
   await expect(n.locator('#nav button')).toHaveCount(5);
   // the database cannot be read (limited mode): the app opens from the copy, and only the hint knows it is newer
   const blocked = await context.newPage();
@@ -493,11 +495,13 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await blocked.goto('/en');
   await ready(blocked);
   await expect(blocked.locator('#newer7')).toBeVisible();
-  await expect(blocked.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
+  await expect(blocked.locator('#app')).not.toContainText(
+    /Delete this practice's data|Clear local data|only the reset/i
+  );
   await blocked.close();
   // the way out: Profile shows the erase, with its own confirmation, and it works (audit A1)
   await n.evaluate(() => go('prefs'));
-  await expect(n.locator('#app')).toContainText('Clear local data');
+  await expect(n.locator('#app')).toContainText("Delete this practice's data");
   await expect(n.locator('#newer7')).toBeVisible();
   await n.evaluate(() => {
     erase18();
