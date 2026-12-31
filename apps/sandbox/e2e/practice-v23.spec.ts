@@ -424,6 +424,62 @@ test('V23 · the guard on the journey (tab and Back); reload keeps saved example
   expect(JSON.stringify(await p.evaluate(() => history.state))).not.toMatch(/x-[0-9a-f]{8}-/);
 });
 
+test('V23 · audits: Discard drops the draft (no reload trap); lost examples offer Start fresh; amounts keep their language; one month reads singular; Save goes to the first error', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await p.evaluate(() => ex22('start'));
+  await p.locator('#x22-rc-got').check();
+  await p.locator('#nav22-home').click();
+  await p.evaluate(() => (pop151.querySelectorAll('button')[1] as HTMLElement).click());
+  expect(await p.evaluate(() => [R.s, x22])).toEqual(['home', null]);
+  expect(
+    await p.evaluate(() => {
+      const e = new Event('beforeunload', { cancelable: true });
+      dispatchEvent(e);
+      return e.defaultPrevented;
+    })
+  ).toBe(false);
+  // the language a number was typed in
+  await p.evaluate(() => ex22('start'));
+  await p.locator('#x22-rc-try').check();
+  await next(p);
+  await p.locator('#x22-aq-known').check();
+  await p.locator('#x22-a').fill('20,000.50');
+  await p.evaluate(() => {
+    L = 'de';
+    render(false);
+  });
+  expect(await p.evaluate(() => toRec22(x22).a.v)).toBe(2_000_050);
+  await p.evaluate(() => {
+    L = 'en';
+    x22.dirty = false;
+    go('exps');
+  });
+  // one month
+  await journey(p, { n: '1', lq: 'no' });
+  await expect(p.locator('.x22s')).toContainText('For the next month');
+  // an answer broken after the summary: Save goes to its step with the error, nothing written
+  await p.evaluate(() => {
+    x22.a = 'abc';
+  });
+  await click(p, "ex22('save')");
+  expect(await p.evaluate(() => [x22.step, Object.keys(x22.err)])).toEqual([2, ['a']]);
+  expect(await ex1(p)).toBeNull();
+  // lost: the marker says examples existed, the key is gone
+  await p.evaluate(() => {
+    x22.dirty = false;
+    vault.setItem(space + 'exk22', '1');
+  });
+  await p.reload();
+  await ready(p);
+  await p.evaluate(() => go('exps'));
+  await expect(p.locator('#app')).toContainText('You can start fresh.');
+  await click(p, "ex22('fresh')");
+  await settle(p);
+  expect(await p.evaluate(() => [rec7.lost22, dur22()])).toEqual([false, 'durable']);
+});
+
 test('V23 · the released V22.1 keeps ex1 byte for byte when it saves a goal (older builds keep the new key)', async ({
   context,
 }) => {
@@ -509,5 +565,8 @@ declare const gate194: any,
   settingsOpen: () => void,
   erase18: () => void,
   accept151: () => void,
-  render: (top?: boolean) => void;
-declare let R: any, x22: any, masked18: any, rec7: any, msg22v: any, why22: any;
+  render: (top?: boolean) => void,
+  vault: any,
+  space: any,
+  dur22: () => string;
+declare let R: any, x22: any, masked18: any, rec7: any, msg22v: any, why22: any, L: any;

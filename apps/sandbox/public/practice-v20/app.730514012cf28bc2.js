@@ -643,7 +643,7 @@ mine:'Minhas explorações|My explorations|Mis exploraciones|Meine Szenarien',
 mineH:'Exemplos salvos neste navegador.|Examples saved on this browser.|Ejemplos guardados en este navegador.|In diesem Browser gespeicherte Beispiele.',
 grp:'Explorar possibilidades|Explore possibilities|Explorar posibilidades|Möglichkeiten entdecken',
 listN:'Exemplos salvos neste navegador. Nenhum dinheiro é movimentado.|Examples saved on this browser. No money is moved.|Ejemplos guardados en este navegador. No se mueve dinero.|In diesem Browser gespeicherte Beispiele. Es wird kein Geld bewegt.',
-start:'Começar|Start|Empezar|Starten',
+start:'Começar um novo exemplo|Start a new example|Empezar un ejemplo nuevo|Neues Beispiel starten',
 empty:'Nenhum exemplo salvo ainda.|No saved examples yet.|Aún no hay ejemplos guardados.|Noch keine gespeicherten Beispiele.',
 arch:'Arquivados|Archived|Archivados|Archiviert',
 newer:'Alguns exemplos foram salvos por uma versão mais nova e ficam como estão.|Some examples were saved by a newer version and are kept as they are.|Algunos ejemplos se guardaron con una versión más nueva y se conservan tal cual.|Einige Beispiele wurden von einer neueren Version gespeichert und bleiben unverändert.',
@@ -665,14 +665,14 @@ q3:'Você precisa usar parte desse dinheiro para pagar suas contas do mês?|Do y
 yes:'Sim|Yes|Sí|Ja',no:'Não|No|No|Nein',ns:'Ainda não sei|Not sure yet|Todavía no lo sé|Weiß ich noch nicht',
 pm:'Mais ou menos quanto por mês?|Roughly how much per month?|¿Más o menos cuánto al mes?|Ungefähr wie viel pro Monat?',
 mn:'Por quantos meses?|For how many months?|¿Durante cuántos meses?|Für wie viele Monate?',
-mnBad:'Escreva entre 1 e 120 meses.|Enter between 1 and 120 months.|Escribe entre 1 y 120 meses.|Gib zwischen 1 und 120 Monaten ein.',
+mnBad:'Escreva entre 1 e 120 meses.|Enter between 1 and 120 months.|Escribe entre 1 y 120 meses.|Gib eine Zahl von 1 bis 120 ein.',
 aside:'Isso separaria {x} por {n}.|This would set aside {x} for {n}.|Esto reservaría {x} durante {n}.|Damit würdest du {x} für {n} zurücklegen.',
 notRes:'O dinheiro para as contas do mês não é uma reserva para imprevistos.|Money for monthly bills is not an emergency reserve.|El dinero para los gastos del mes no es una reserva para imprevistos.|Geld für monatliche Ausgaben ist keine Rücklage für Unerwartetes.',
 q4:'Você já tem dinheiro separado para imprevistos?|Have you already set money aside for unexpected expenses?|¿Ya tienes dinero reservado para imprevistos?|Hast du schon Geld für Unerwartetes zurückgelegt?',
 rNone:'Não|No|No|Nein',rSome:'Sim, uma parte|Yes, some|Sí, una parte|Ja, etwas',rEn:'Já é suficiente|It\'s already enough|Ya es suficiente|Reicht schon',rUnk:'Não sei|Not sure|No lo sé|Weiß nicht',
 why:'Uma reserva ajuda quando algo inesperado acontece, sem desfazer outros planos.|A reserve helps when something unexpected happens, without undoing other plans.|Una reserva ayuda cuando pasa algo inesperado, sin deshacer otros planes.|Eine Rücklage hilft, wenn etwas Unerwartetes passiert, ohne andere Pläne umzuwerfen.',
-pOn:'No Practice, a reserva de emergência está configurada. É um exercício do Practice e não mostra dinheiro que você tem fora dele.|In Practice, the emergency reserve is set up. It is a Practice exercise and does not show money you have outside it.|En Practice, la reserva de emergencia está configurada. Es un ejercicio de Practice y no muestra dinero que tengas fuera.|In Practice ist die Notfallreserve eingerichtet. Sie ist eine Übung in Practice und zeigt kein Geld, das du außerhalb hast.',
-pOff:'No Practice, a reserva de emergência ainda não está configurada. Isso não muda este exemplo.|In Practice, the emergency reserve is not set up yet. That does not change this example.|En Practice, la reserva de emergencia aún no está configurada. Eso no cambia este ejemplo.|In Practice ist die Notfallreserve noch nicht eingerichtet. Das ändert dieses Beispiel nicht.',
+pOn:'No Practice, o Fundo de emergência está configurado. É um exercício do Practice e não mostra dinheiro que você tem fora dele.|In Practice, the Emergency fund is set up. It is a Practice exercise and does not show money you have outside it.|En Practice, el Fondo de emergencia está configurado. Es un ejercicio de Practice y no muestra dinero que tengas fuera.|In Practice ist der Notgroschen eingerichtet. Er ist eine Übung in Practice und zeigt kein Geld, das du außerhalb hast.',
+pOff:'No Practice, o Fundo de emergência ainda não está configurado. Isso não muda este exemplo.|In Practice, the Emergency fund is not set up yet. That does not change this example.|En Practice, el Fondo de emergencia aún no está configurado. Eso no cambia este ejemplo.|In Practice ist der Notgroschen noch nicht eingerichtet. Das ändert dieses Beispiel nicht.',
 tg:'Objetivo da reserva (opcional)|Reserve target (optional)|Objetivo de la reserva (opcional)|Ziel der Rücklage (optional)',
 held:'Quanto já está separado (opcional)|How much is already set aside (optional)|Cuánto ya está reservado (opcional)|Wie viel schon zurückgelegt ist (optional)',
 help:'Me ajude a estimar|Help me estimate|Ayúdame a estimar|Hilf mir beim Schätzen',
@@ -689,21 +689,21 @@ chk:'Confira este valor.|Check this amount.|Revisa esta cantidad.|Prüfe diesen 
 pick:'Escolha uma opção.|Choose an option.|Elige una opción.|Wähle eine Option.',
 next:'Continuar|Continue|Continuar|Weiter',prev:'← Pergunta anterior|← Previous question|← Pregunta anterior|← Vorherige Frage',
 sum:'Resumo|Summary|Resumen|Übersicht',
-sA:'Valor em mente|Amount in mind|Cantidad en mente|Betrag im Kopf',
-sB:'Para os próximos {n}|For the next {n}|Para los próximos {n}|Für die nächsten {n}',sB0:'Para as contas do mês|For monthly bills|Para los gastos del mes|Für monatliche Ausgaben',
+sA:'Valor em mente|Amount in mind|Cantidad en mente|Dein Betrag',
+sB:'Para os próximos {n}|For the next {n}|Para los próximos {n}|Für die nächsten {n}',sB1:'Para o próximo mês|For the next month|Para el próximo mes|Für den nächsten Monat',sB0:'Para as contas do mês|For monthly bills|Para los gastos del mes|Für monatliche Ausgaben',
 sR:'Planejado para a reserva|Planned for emergencies|Previsto para imprevistos|Für Notfälle eingeplant',
 sU:'Ainda resta para explorar|Still to explore|Queda por explorar|Noch offen für weitere Ideen',
 sS:'Falta para este plano|Missing for this plan|Falta para este plan|Fehlt für diesen Plan',
-sQ:'Ainda a definir|Still to work out|Por definir|Noch offen',
+sQ:'Ainda a definir|Still to work out|Por definir|Noch unklar',
 about:'cerca de|about|unos|etwa',
 zero:'Não sobra nada para explorar agora. Tudo bem.|There\'s nothing left to explore for now. That\'s fine.|Por ahora no queda nada por explorar. Está bien.|Im Moment bleibt nichts übrig. Das ist in Ordnung.',
 needA:'Ainda precisamos de algum valor para fazer as contas.|We still need an amount to work this out.|Aún falta una cantidad para hacer las cuentas.|Für die Rechnung fehlt noch ein Betrag.',
-short:'O plano passa do valor em mente. Você pode mudar uma resposta ou salvar como exemplo a revisar.|The plan goes beyond the amount in mind. You can change an answer or save it as an example to review.|El plan supera la cantidad en mente. Puedes cambiar una respuesta o guardarlo como ejemplo por revisar.|Der Plan geht über den Betrag im Kopf hinaus. Du kannst eine Antwort ändern oder ihn als Beispiel zum Prüfen speichern.',
-review:'Precisa de revisão|Needs review|Necesita revisión|Prüfen',
+short:'O plano passa do valor em mente. Você pode mudar uma resposta ou salvar como exemplo a revisar.|The plan goes beyond the amount in mind. You can change an answer or save it as an example to review.|El plan supera la cantidad en mente. Puedes cambiar una respuesta o guardarlo como ejemplo por revisar.|Der Plan ist höher als dein Betrag. Du kannst eine Antwort ändern oder ihn als Beispiel zum Prüfen speichern.',
+review:'Precisa de revisão|Needs review|Necesita revisión|Zu prüfen',
 saved:'Salvo para explorar|Saved to explore|Guardado para explorar|Zum Erkunden gespeichert',
 nm:'Nome do exemplo (opcional)|Name this example (optional)|Nombre del ejemplo (opcional)|Name des Beispiels (optional)',
 nmBad:'Use até 60 caracteres, sem símbolos de controle.|Use up to 60 characters, without control characters.|Usa hasta 60 caracteres, sin caracteres de control.|Nutze bis zu 60 Zeichen ohne Steuerzeichen.',
-save:'Guardar exploração|Save exploration|Guardar exploración|Szenario speichern',editA:'Editar respostas|Edit answers|Editar respuestas|Antworten bearbeiten',
+save:'Salvar exploração|Save exploration|Guardar exploración|Szenario speichern',editA:'Editar respostas|Edit answers|Editar respuestas|Antworten bearbeiten',
 finish:'Terminar sem salvar|Finish without saving|Terminar sin guardar|Ohne Speichern beenden',
 ok:'Salvo neste navegador.|Saved on this browser.|Guardado en este navegador.|In diesem Browser gespeichert.',
 archA:'Arquivar|Archive|Archivar|Archivieren',rest:'Restaurar|Restore|Restaurar|Wiederherstellen',del:'Excluir|Delete|Eliminar|Löschen',
@@ -714,8 +714,8 @@ gone:'Este exemplo não está mais aqui.|This example is no longer here.|Este ej
 changed:'Este exemplo foi alterado em outra aba. Abra de novo antes de fazer outra alteração.|This example was changed in another tab. Reopen it before making another change.|Este ejemplo se cambió en otra pestaña. Vuelve a abrirlo antes de hacer otro cambio.|Dieses Beispiel wurde in einem anderen Tab geändert. Öffne es erneut, bevor du etwas änderst.',
 cap:'Você chegou a 100 exemplos. Exclua um para salvar outro.|You have reached 100 examples. Delete one to save another.|Has llegado a 100 ejemplos. Elimina uno para guardar otro.|Du hast 100 Beispiele erreicht. Lösche eines, um ein weiteres zu speichern.',
 bad:'Não foi possível ler os exemplos salvos. Nada foi substituído.|Saved examples could not be read. Nothing was overwritten.|No se pudieron leer los ejemplos guardados. No se sobrescribió nada.|Gespeicherte Beispiele sind nicht lesbar. Nichts wurde überschrieben.',
-lost:'Os exemplos salvos não foram encontrados neste navegador.|Saved examples could not be found in this browser.|No se encontraron los ejemplos guardados en este navegador.|Gespeicherte Beispiele wurden in diesem Browser nicht gefunden.',
-fbG:'Dinheiro recebido (exemplo)|Received (example)|Recibido (ejemplo)|Erhalten (Beispiel)',fbE:'A receber (exemplo)|Expected (example)|Por recibir (ejemplo)|Erwartet (Beispiel)',fbT:'Só explorando (exemplo)|Just exploring (example)|Solo explorando (ejemplo)|Nur ausprobiert (Beispiel)',
+lost:'Os exemplos salvos não foram encontrados neste navegador. Nada mais foi alterado. Você pode começar do zero.|Saved examples could not be found in this browser. Nothing else was changed. You can start fresh.|No se encontraron los ejemplos guardados en este navegador. No se cambió nada más. Puedes empezar de cero.|Gespeicherte Beispiele wurden in diesem Browser nicht gefunden. Sonst wurde nichts geändert. Du kannst neu anfangen.',fresh:'Começar do zero|Start fresh|Empezar de cero|Neu anfangen',notsv:'Não foi salvo. Você pode salvar de novo.|Not saved. You can save again.|No se guardó. Puedes guardar de nuevo.|Nicht gespeichert. Du kannst erneut speichern.',
+fbG:'Dinheiro recebido (exemplo)|Received (example)|Recibido (ejemplo)|Erhalten (Beispiel)',fbE:'A receber (exemplo)|Expected (example)|Por recibir (ejemplo)|Erwartet (Beispiel)',fbT:'Só explorando (exemplo)|Just exploring (example)|Solo explorando (ejemplo)|Zum Ausprobieren (Beispiel)',stG:'Recebido|Received|Recibido|Erhalten',stE:'A receber|Expected|Por recibir|Erwartet',stT:'Só explorando|Just exploring|Solo explorando|Nur zum Ausprobieren',
 goalsN:'Você salvou um exemplo de reserva fora do Practice.|You saved a reserve example outside Practice.|Guardaste un ejemplo de reserva fuera de Practice.|Du hast ein Rücklagen-Beispiel außerhalb von Practice gespeichert.',
 step:'Pergunta {i} de 4|Question {i} of 4|Pregunta {i} de 4|Frage {i} von 4'}
 const t22=k=>t(T22[k]),f22=(k,o)=>Object.entries(o).reduce((s,[a,v])=>s.replace('{'+a+'}',v),t22(k))
@@ -759,8 +759,12 @@ function del22(id,base){return (g,rec)=>{why22='';if(masked18){why22='masked';re
 function dur22(){if(volatile)return 'session';if(limited194())return 'limited';if(ro7)return 'readonly';if(rec7.bad22)return 'damaged';return rec7.st22||'unknown'}
 async function save22(build){if(ex22busy)return 'still';if(rec7.bad22)return 'damaged22';const d=dur22();if(d!=='durable')return d;ex22busy=true;try{return await records7.save(build)}finally{ex22busy=false}}
 // an unknown result is settled by content: landed = the exact record (or, for a delete, the record gone); anything else is said as such
-function settle22(){if(!att22)return;const a=att22;if(a.gen!==generation){att22=null;return}const x=exs22().find(z=>z.id===a.id),landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want;att22=null;msg22v=landed?t22(a.op==='del'?'deleted':'ok'):x?t22('changed'):t22('gone')}
-function fp22check(){settle22();const f=hash193(JSON.stringify(rec7.vals.ex1??null))+dur22();if(f!==drawnx22){drawnx22=f;if(R.s==='exps'||R.s==='exp')render(false)}}
+function settle22(){if(!att22)return false;const a=att22;att22=null;if(a.gen!==generation)return false;const x=exs22().find(z=>z.id===a.id),landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want,mine=x22&&x22.id===a.id
+ if(landed){msg22v=t22(a.op==='del'?'deleted':'ok');if(mine&&(a.op==='new'||a.op==='edit')){x22=null;v22id=a.id;if(R.s==='expl')go('exp')}return true}
+ if(a.op==='new'&&!x){if(mine)x22.id='x-'+crypto.randomUUID();msg22v=t22('notsv');return true}
+ if(a.op==='edit'&&x&&x.rev===a.base){msg22v=t22('notsv');return true}
+ if(mine&&a.op==='edit'){x22=null;if(R.s==='expl')go('exps')}msg22v=x?t22('changed'):t22('gone');return true}
+function fp22check(){const had=settle22();const f=hash193(JSON.stringify(rec7.vals.ex1??null))+dur22();if(f!==drawnx22||had){drawnx22=f;if(R.s==='exps'||R.s==='exp'||had&&R.s==='expl')render(false)}}
 function words22(res){const m={masked:'',cap:'cap',changed:'changed',gone:'gone',bad:'bad'}[why22];if(m!==undefined&&why22)return m?t22(m):'';
  if(res==='unknown')return unknown5();if(res==='lost')return t22('lost');if(res==='damaged22')return t22('bad');
  if(res==='failed')return t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.');
@@ -776,53 +780,59 @@ function toRec22(d){const c=d.cur,A=d.aq==='unk'?{q:'unk'}:{q:d.aq,v:pa22(d.a,c)
  const S={q:d.rq};if(['none','some'].includes(d.rq)){const tg=pa22(d.tg,c);if(tg!=null)S.tg=tg}if(d.rq==='some'){const hd=pa22(d.held,c);if(hd!=null)S.held=hd}
  S.al=d.rq==='enough'?{q:'no'}:d.lq==='set'?{q:'yes',v:pa22(d.al,c)}:d.lq==='no'?{q:'no'}:{q:'unk'}
  const x={rc:d.rc,cur:c,a:A,mo:M,rs:S};if(d.dt&&d.rc!=='try')x.dt=d.dt;const nm=d.nm.trim();if(nm)x.nm=nm;return x}
+// answers that do not parse count as unknown for the arithmetic shown while typing (never saved that way)
+const clean22=x=>({...x,a:x.a.q!=='unk'&&!(x.a.v>0)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&!(x.mo.m>0&&int10(x.mo.n,1,120))?{q:'unk'}:x.mo,rs:{...x.rs,tg:Number.isNaN(x.rs.tg)?undefined:x.rs.tg,held:Number.isNaN(x.rs.held)?undefined:x.rs.held}})
 // the errors of one step (all steps for the summary's save)
 function check22(d,step){const e={},c=d.cur,x=toRec22(d)
  if(step===1){if(!d.rc)e.rc=t22('pick');else if(d.dt&&d.rc!=='try'){if(!okd22(d.dt))e.dt=t22('dtBad');else if(d.rc==='got'&&d.dt>today22())e.dt=t22('dtPast')}}
  if(step===2){if(!d.aq)e.aq=t22('pick');else if(d.aq!=='unk'){const v=x.a.v;if(v==null||v===0)e.a=t22('pos');else if(Number.isNaN(v))e.a=t22('chk')}}
  if(step===3){if(!d.mq)e.mq=t22('pick');else if(d.mq==='yes'){const v=x.mo.m;if(v==null||v===0)e.m=t22('pos');else if(Number.isNaN(v))e.m=t22('chk');if(!int10(x.mo.n,1,120))e.n=t22('mnBad')}}
  if(step===4){if(!d.rq)e.rq=t22('pick');else{for(const k of ['tg','held'])if(Number.isNaN(x.rs[k]))e[k]=t22('chk')
-  if(d.rq!=='enough'){if(!d.lq)e.lq=t22('pick');else if(d.lq==='set'){const v=x.rs.al.v;if(v==null)e.al=t22('pos');else if(Number.isNaN(v))e.al=t22('chk');else{const k=calc22({...x,a:Number.isNaN(x.a.v)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&Number.isNaN(x.mo.m)?{q:'unk'}:x.mo});
+  if(x.rs.tg===0)e.tg=t22('pos');if(d.rq!=='enough'){if(!d.lq)e.lq=t22('pick');else if(d.lq==='set'){const v=x.rs.al.v;if(v==null||v===0)e.al=t22('pos');else if(Number.isNaN(v))e.al=t22('chk');else{const k=calc22(clean22(x));
    if(k.room!=null&&v>Math.max(0,k.room)||k.room==null&&k.A!=null&&v>k.A)e.al=f22('overL',{x:fmt10(Math.max(0,k.room??k.A),c)});else if(k.gap!=null&&v>k.gap)e.al=f22('overG',{x:fmt10(k.gap,c)})}}}}}
  if(step===5){const nm=d.nm.trim();if(nm&&(nm.length>60||/[\u0000-\u001f\u007f]/.test(nm)))e.nm=t22('nmBad');for(const s of [1,2,3,4])Object.assign(e,check22(d,s))}
  return e}
 // ---- screens ----
-const rad22=(name,v,label,on)=>'<label class="opt18"><input type="radio" name="'+name+'" id="x22-'+name+'-'+v+'" value="'+v+'"'+(on?' checked':'')+' data-change="'+esc("ex22('pick','"+name+"','"+v+"')")+'"> <span>'+label+'</span></label>'
+const rad22=(name,v,label,on)=>'<label class="opt18"><input type="radio" name="'+name+'" id="x22-'+name+'-'+v+'" value="'+v+'"'+(on?' checked':'')+(x22.err[name]?' aria-invalid="true" aria-describedby="x22-e-'+name+'"':'')+' data-change="'+esc("ex22('pick','"+name+"','"+v+"')")+'"> <span>'+label+'</span></label>'
 const err22=k=>x22.err[k]?'<div class="field-error" id="x22-e-'+k+'">'+esc(x22.err[k])+'</div>':''
 const inp22=(k,label,mode='decimal')=>'<label>'+label+'<input id="x22-'+k+'" autocomplete="off" inputmode="'+mode+'" value="'+esc(x22[k])+'"'+(x22.err[k]?' aria-invalid="true" aria-describedby="x22-e-'+k+'" aria-errormessage="x22-e-'+k+'"':'')+' data-input="'+esc("ex22('f','"+k+"',this.value)")+'"></label>'+err22(k)
-const fs22=(q,body)=>'<fieldset class="x22f"><legend><h2 id="x22-h" tabindex="-1">'+q+'</h2></legend>'+body+'</fieldset>'
+const fs22=(q,body)=>'<fieldset class="x22f"><legend><h2 id="x22-h" tabindex="-1" aria-describedby="x22-step">'+q+'</h2></legend>'+body+'</fieldset>'
+const cl22=k=>t22(k)+' ('+x22.cur+')'
+// the live figure of steps 3 and 4, updated while typing
+function calc22line(){const d=x22,c=d.cur,x=clean22(toRec22(d));if(d.step===3){const m=x.mo;return m.q==='yes'&&m.m>0&&int10(m.n,1,120)?f22('aside',{x:fmt10(m.m*m.n,c),n:mo22(m.n)}):''}
+ if(d.step===4&&d.lq==='set'){const k=calc22({...x,rs:{...x.rs,al:{q:'unk'}}}),cap=k.room!=null?(k.gap!=null?Math.min(k.room,k.gap):k.room):k.A!=null?(k.gap!=null?Math.min(k.A,k.gap):k.A):k.gap;return cap!=null&&cap>0?f22('fits',{x:fmt10(cap,c)}):''}return ''}
 function step22(){const d=x22,c=d.cur,x=toRec22(d),k=calc22({...x,a:x.a.v==null||Number.isNaN(x.a.v)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&(Number.isNaN(x.mo.m)||Number.isNaN(x.mo.n)||x.mo.m==null)?{q:'unk'}:x.mo,rs:{...x.rs,al:{q:'unk'}}})
  if(d.step===1)return note(t22('note'))+fs22(t22('q1'),['got','exp','try'].map(v=>rad22('rc',v,t22(v),d.rc===v)).join('')+err22('rc')+(d.rc&&d.rc!=='try'?'<label>'+t22('dt')+'<input type="date" id="x22-dt" value="'+esc(d.dt)+'"'+(d.rc==='got'?' max="'+today22()+'"':'')+(x22.err.dt?' aria-invalid="true" aria-describedby="x22-e-dt"':'')+' data-change="'+esc("ex22('f','dt',this.value)")+'"></label>'+err22('dt')+(d.rc==='exp'&&okd22(d.dt)&&d.dt<today22()?small(t22('dtGone')):''):''))
- if(d.step===2)return fs22(t22('q2'),['known','est','unk'].map(v=>rad22('aq',v,t22(v),d.aq===v)).join('')+err22('aq')+(d.aq&&d.aq!=='unk'?inp22('a',t22('amt')):'')+'<label>'+t22('cur')+'<select id="x22-cur" data-change="'+esc("ex22('cur',this.value)")+'">'+codes.map(z=>'<option value="'+z+'"'+(z===c?' selected':'')+'>'+z+' · '+esc(new Intl.DisplayNames([L],{type:'currency'}).of(z))+'</option>').join('')+'</select></label>')
- if(d.step===3){const m=x.mo,ok=m.q==='yes'&&m.m>0&&int10(m.n,1,120);return fs22(t22('q3'),['yes','no','unk'].map(v=>rad22('mq',v,t22(v==='unk'?'ns':v),d.mq===v)).join('')+err22('mq')+(d.mq==='yes'?inp22('m',t22('pm'))+inp22('n',t22('mn'),'numeric')+(ok?'<p>'+f22('aside',{x:fmt10(m.m*m.n,c),n:mo22(m.n)})+'</p>':''):'')+small(t22('notRes')))}
+ if(d.step===2)return fs22(t22('q2'),['known','est','unk'].map(v=>rad22('aq',v,t22(v),d.aq===v)).join('')+err22('aq')+(d.aq&&d.aq!=='unk'?inp22('a',cl22('amt')):'')+'<label>'+t22('cur')+'<select id="x22-cur" data-change="'+esc("ex22('cur',this.value)")+'">'+codes.map(z=>'<option value="'+z+'"'+(z===c?' selected':'')+'>'+z+' · '+esc(new Intl.DisplayNames([L],{type:'currency'}).of(z))+'</option>').join('')+'</select></label>')
+ if(d.step===3){const m=x.mo,ok=m.q==='yes'&&m.m>0&&int10(m.n,1,120);return fs22(t22('q3'),['yes','no','unk'].map(v=>rad22('mq',v,t22(v==='unk'?'ns':v),d.mq===v)).join('')+err22('mq')+(d.mq==='yes'?inp22('m',cl22('pm'))+inp22('n',t22('mn'),'numeric')+'<p id="x22-calc" aria-live="polite">'+calc22line()+'</p>':'')+small(t22('notRes')))}
  const pr=db().some(g=>g.k===0&&!g.pending)
  return fs22(t22('q4'),small(t22('why'))+'<p class="x22p">'+t22(pr?'pOn':'pOff')+'</p>'+['none','some','enough','unk'].map(v=>rad22('rq',v,t22({none:'rNone',some:'rSome',enough:'rEn',unk:'rUnk'}[v]),d.rq===v)).join('')+err22('rq')+
-  (['none','some'].includes(d.rq)?inp22('tg',t22('tg'))+fold(t22('help'),small(t22('helpT'))):'')+(d.rq==='some'?inp22('held',t22('held')):'')+(d.rq==='enough'?'<p>'+t22('enough')+'</p>':'')+
-  (d.rq&&d.rq!=='enough'?'<fieldset class="x22f"><legend>'+t22('qa')+'</legend>'+(k.room!=null&&k.room<=0?small(t22('none0')):'')+['set','no','later'].map(v=>rad22('lq',v,t22({set:'aSet',no:'aNo',later:'aLater'}[v]),d.lq===v)).join('')+err22('lq')+
-   (d.lq==='set'?inp22('al',t22('amt'))+(k.room!=null&&k.room>0?small(f22('fits',{x:fmt10(k.gap!=null?Math.min(k.room,k.gap):k.room,c)})):''):'')+'</fieldset>':''))}
+  (['none','some'].includes(d.rq)?inp22('tg',cl22('tg'))+fold(t22('help'),small(t22('helpT'))):'')+(d.rq==='some'?inp22('held',cl22('held')):'')+(d.rq==='enough'?'<p>'+t22('enough')+'</p>':'')+
+  (d.rq&&d.rq!=='enough'?'<fieldset class="x22f"><legend>'+t22('qa')+'</legend>'+(k.room!=null&&k.room<=0?small(t22('none0')):k.gap===0?small(t22('enough')):'')+(k.room!=null&&k.room<=0||k.gap===0?['no','later']:['set','no','later']).map(v=>rad22('lq',v,t22({set:'aSet',no:'aNo',later:'aLater'}[v]),d.lq===v)).join('')+err22('lq')+
+   (d.lq==='set'?inp22('al',cl22('amt'))+'<p id="x22-calc" aria-live="polite">'+calc22line()+'</p>':'')+'</fieldset>':''))}
 // the summary of a draft or a record: a definition list, the shortfall in words, "about" for an approximate amount
 function sum22(x){const k=calc22(x),c=x.cur,f=v=>fmt10(v,c),ab=x.a.q==='est'?t22('about')+' ':''
- let s='<dl class="x22s"><div><dt>'+t22('sA')+'</dt><dd>'+(k.A==null?t22('sQ'):ab+f(k.A))+'</dd></div><div><dt>'+(x.mo.q==='yes'?f22('sB',{n:mo22(x.mo.n)}):t22('sB0'))+'</dt><dd>'+(k.B==null?t22('sQ'):f(k.B))+'</dd></div><div><dt>'+t22('sR')+'</dt><dd>'+(k.R==null?t22('sQ'):f(k.R))+'</dd></div><div><dt>'+(k.U!=null&&k.U<0?t22('sS'):t22('sU'))+'</dt><dd>'+(k.U==null?t22('sQ'):f(Math.abs(k.U)))+'</dd></div></dl>'
+ let s='<dl class="x22s"><div><dt>'+t22('sA')+'</dt><dd>'+(k.A==null?t22('sQ'):ab+f(k.A))+'</dd></div><div><dt>'+(x.mo.q==='yes'?x.mo.n===1?t22('sB1'):f22('sB',{n:mo22(x.mo.n)}):t22('sB0'))+'</dt><dd>'+(k.B==null?t22('sQ'):f(k.B))+'</dd></div><div><dt>'+t22('sR')+'</dt><dd>'+(k.R==null?t22('sQ'):f(k.R))+'</dd></div><div><dt>'+(k.U!=null&&k.U<0?t22('sS'):t22('sU'))+'</dt><dd>'+(k.U==null?t22('sQ'):f(Math.abs(k.U)))+'</dd></div></dl>'
  if(k.A==null)s+=note(t22('needA'));else if(k.U!=null&&k.U<0||k.over)s+=note(t22('short'));else if(k.U===0)s+=note(t22('zero'))
  return s+small(t22('note2'))}
-function expl22(){if(!x22)x22=blank22();const d=x22;if(d.L!==L){for(const k of ['a','m','tg','held','al']){const v=pa22(d[k],d.cur);if(v!=null&&!Number.isNaN(v))d[k]=amount18(v)}d.L=L}
+function expl22(){if(!x22)x22=blank22();const d=x22;if(d.L!==L){const now=L;for(const k of ['a','m','tg','held','al']){L=d.L;const v=pa22(d[k],d.cur);L=now;if(v!=null&&!Number.isNaN(v))d[k]=amount18(v)}d.L=L}
  let s=b(t22('prev'),"ex22('prev')",'text').replace('<button','<button id="x22-prev"'+(d.step===1?' hidden':''))+title(t22('title'))
- if(d.step<5)return s+small(f22('step',{i:d.step}))+step22()+wide(t22('next'),"ex22('next')")
+ if(d.step<5)return s+'<small id="x22-step">'+f22('step',{i:d.step})+'</small>'+step22()+wide(t22('next'),"ex22('next')")
  const x=toRec22(d),bad=Object.keys(check22(d,5)).filter(k=>k!=='nm').length
  return s+'<h2 id="x22-h" tabindex="-1">'+t22('sum')+'</h2>'+(bad?note(t22('review')):sum22(x))+inp22('nm',t22('nm'),'text')+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+wide(t22('save'),"ex22('save')")+b(t22('editA'),"ex22('goto',1)",'wide')+b(t22('finish'),"ex22('finish')",'text')}
 function row22(x){const k=calc22(x);return row20(nm22(x),(x.st==='r'?t22('arch')+' · ':'')+(k.needs?t22('review'):t22('saved'))+' · '+new Date(x.at1).toLocaleDateString(L,{day:'numeric',month:'short'}),"ex22('open','"+x.id+"')")}
 function exps22(){const all=exs22(),k=all.filter(ex22rec),a=k.filter(x=>x.st==='s').sort((p,q)=>q.at1-p.at1),z=k.filter(x=>x.st==='r').sort((p,q)=>q.at1-p.at1)
  return back()+'<h1 id="x22-list" tabindex="-1">'+t22('mine')+'</h1><p>'+t22('listN')+'</p>'+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+(rec7.bad22?note(t22('bad')):rec7.lost22?note(t22('lost')):'')+
- wide(t22('start'),"ex22('start')")+(a.length?a.map(row22).join(''):note(t22('empty')))+(z.length?fold(t22('arch'),z.map(row22).join('')):'')+(all.length>k.length?small(t22('newer')):'')}
+ (rec7.lost22?b(t22('fresh'),"ex22('fresh')",'wide'):wide(t22('start'),"ex22('start')"))+'<div class="x22l">'+(a.length?a.map(row22).join(''):note(t22('empty')))+(z.length?fold(t22('arch'),z.map(row22).join('')):'')+'</div>'+(all.length>k.length?small(t22('newer')):'')}
 function exp22(){const x=exs22().find(z=>z.id===v22id);if(!x||!ex22rec(x))return back()+note(t22('gone'))+b(t22('mine'),"go('exps')",'wide')
- return back()+title(nm22(x))+small(t22({got:'got',exp:'exp',try:'try'}[x.rc])+(x.dt?' · '+new Date(x.dt+'T12:00:00').toLocaleDateString(L):'')+' · '+(calc22(x).needs?t22('review'):t22('saved')))+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+sum22(x)+
+ return back()+title(nm22(x))+small(t22({got:'stG',exp:'stE',try:'stT'}[x.rc])+(x.dt?' · '+new Date(x.dt+'T12:00:00').toLocaleDateString(L):'')+' · '+(calc22(x).needs?t22('review'):t22('saved')))+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+sum22(x)+
   (x.st==='s'?wide(t22('editA'),"ex22('edit','"+x.id+"')")+b(t22('archA'),"ex22('st','"+x.id+"','r')",'text'):wide(t22('rest'),"ex22('st','"+x.id+"','s')"))+b(t22('del'),"ex22('del','"+x.id+"')",'text')}
 function note22(){if(rec7.bad22||rec7.lost22)return '';const e=known22().filter(note22ok);return e.length?'<p class="x22g">'+b(t22('goalsN')+' ›',e.length===1?"ex22('open','"+e[0].id+"')":"go('exps')",'text')+'</p>':''}
 function focus22(id){requestAnimationFrame(()=>{const e=$(id);if(e)e.focus({preventScroll:false})})}
-async function ex22(op,a,b2){msg22v=op==='f'||op==='pick'?msg22v:''
+async function ex22(op,a,b2){if(op!=='f'&&op!=='pick')msg22v=''
  if(op==='start'){x22=blank22();return go('expl')}
  if(op==='open'){v22id=a;return go('exp')}
- if(op==='f'){if(!x22)return;x22[a]=String(b2??'').slice(0,80);x22.dirty=true;if(x22.err[a]){delete x22.err[a];const e=$('x22-e-'+a);if(e)e.remove();$('x22-'+a)?.removeAttribute('aria-invalid')}if(a==='dt'){render(false);$('x22-dt')?.focus()}return}
+ if(op==='f'){if(!x22)return;x22[a]=String(b2??'').slice(0,80);x22.dirty=true;if(x22.err[a]){delete x22.err[a];const e=$('x22-e-'+a);if(e)e.remove();$('x22-'+a)?.removeAttribute('aria-invalid')}if(a==='dt'){render(false);$('x22-dt')?.focus()}else{const c=$('x22-calc');if(c)c.textContent=calc22line()}return}
  if(op==='pick'){if(!x22)return;x22[a]=b2;x22.dirty=true;delete x22.err[a];render(false);$('x22-'+a+'-'+b2)?.focus();return}
  if(op==='cur'){if(!x22)return;if(a===x22.cur)return;const had=['a','m','tg','held','al'].some(k=>x22[k].trim());if(!had){x22.cur=a;x22.dirty=true;return render(false)}
   const sel=$('x22-cur');if(sel)sel.value=x22.cur
@@ -831,16 +841,17 @@ async function ex22(op,a,b2){msg22v=op==='f'||op==='pick'?msg22v:''
  if(op==='prev'){x22.err={};x22.step=Math.max(1,x22.step-1);render(false);return focus22('x22-h')}
  if(op==='goto'){x22.err={};x22.step=a;render(false);return focus22('x22-h')}
  if(op==='finish'){x22.dirty=false;x22=null;return go('exps')}
- if(op==='save'){const e=check22(x22,5);if(e.nm){x22.err=e;render(false);return $('x22-nm')?.focus()}const x={...toRec22(x22),id:x22.id},bad=Object.keys(e).length
-  if(bad)for(const k of Object.keys(e)){if(k==='rc')return ex22('goto',1);}
-  if(bad){const keep=JSON.parse(JSON.stringify(x));if(Number.isNaN(keep.a?.v))keep.a={q:'unk'};if(keep.mo?.q==='yes'&&(Number.isNaN(keep.mo.m)||Number.isNaN(keep.mo.n)||keep.mo.m==null))keep.mo={q:'unk'};for(const k of ['tg','held'])if(Number.isNaN(keep.rs[k])||keep.rs[k]==null)delete keep.rs[k];if(keep.rs.al.q==='yes'&&(keep.rs.al.v==null||Number.isNaN(keep.rs.al.v)))keep.rs.al={q:'unk'};Object.assign(x,keep)}
+ if(op==='save'){if(att22){msg22v=t(msg193.still);render(false);return focus22('x22-m')}
+  for(const s of [1,2,3,4]){const e=check22(x22,s);if(Object.keys(e).length){x22.err=e;x22.step=s;render(false);const f=Object.keys(e)[0];return ($('x22-'+f)||$('x22-'+f+'-'+({rc:'got',aq:'known',mq:'yes',rq:'none',lq:'no'}[f]||'')))?.focus()}}
+  const en=check22(x22,5);if(en.nm){x22.err=en;render(false);return $('x22-nm')?.focus()}const x={...toRec22(x22),id:x22.id}
   const build=x22.base==null?add22(x):edit22(x22.id,x22.base,x);const res=await save22(build)
-  if(res==='saved'||res==='already'&&why22==='same'){const id=x22.id;x22.dirty=false;x22=null;v22id=id;msg22v=t22('ok');go('exp');return focus22('x22-m')}
-  if(res==='unknown'){att22={op:x22.base==null?'new':'edit',id:x22.id,want:want22,gen:generation};x22.dirty=true}
+  if(res==='saved'||res==='already'&&why22==='same'){const id=x22.id;x22.dirty=false;x22=null;v22id=id;go('exp');msg22v=t22('ok');render(false);return focus22('x22-m')}
+  if(res==='unknown'&&want22)att22={op:x22.base==null?'new':'edit',id:x22.id,base:x22.base,want:want22,gen:generation}
   msg22v=words22(res);render(false);return focus22('x22-m')}
+ if(op==='fresh'){if(dur22()!=='lost')return;await navigator.locks?.request(lock193,async()=>{if(await sync193()&&rec7.lost22){drop194(exk22);rec7.lost22=false;rec7.st22='durable'}});return render(false)}
  if(op==='edit'){const x=exs22().find(z=>z.id===a);if(!x||!ex22rec(x)){msg22v=t22('gone');return render(false)}x22=fromRec22(x);return go('expl')}
  if(op==='st'){const x=exs22().find(z=>z.id===a);if(!x)return;const res=await save22(st22(a,x.rev,b2));if(res==='unknown')att22={op:'st',id:a,want:want22,gen:generation};msg22v=res==='saved'?t22('ok'):words22(res);render(false);return focus22('x22-m')}
- if(op==='del'){const x=exs22().find(z=>z.id===a);if(!x)return;return modal151(t22('delT'),t22('delB'),t22('del'),async()=>{const res=await save22(del22(a,x.rev));if(res==='saved'){v22id=null;msg22v=t22('deleted');go('exps');return focus22('x22-list')}if(res==='unknown')att22={op:'del',id:a,want:null,gen:generation};msg22v=words22(res);render(false);focus22('x22-m')})}}
+ if(op==='del'){const x=exs22().find(z=>z.id===a);if(!x)return;return modal151(t22('delT'),t22('delB'),t22('del'),async()=>{const res=await save22(del22(a,x.rev));if(res==='saved'){v22id=null;go('exps');msg22v=t22('deleted');render(false);return focus22('x22-m')}if(res==='unknown')att22={op:'del',id:a,want:null,gen:generation};msg22v=words22(res);render(false);focus22('x22-m')})}}
 function read7(r){
  const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;rec7.bad22=false;
  for(const k of keys7){
@@ -2479,7 +2490,7 @@ function alive(){return !expired&&epoch()===generation}
 function move17(s,o={}){if(s!==R.s&&guard20(()=>move17(s,o)))return;own10='';open10='';pk10=bk10=null;
  if(!routes[s])s='home'
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
- if(R.s==='form'&&s!=='form')form={}
+ if(R.s==='form'&&s!=='form')form={};if(R.s!==s)msg22v='';if(R.s==='expl'&&s!=='expl'&&!ex22busy)x22=null
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
  let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps','exps','expl','exp'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render();discard20=false
@@ -3456,7 +3467,7 @@ function render(top=true,first=false){
  strip22();after151(focus);clearance151();refresh18()
  if(top){say192('');if(!first)$('app').focus({preventScroll:true});scrollTo(0,0)}
 }
-onpopstate=e=>{if(back20&&e.state?.k7===R.k7&&pop20(e))return;if(pop10(e))return;if(pop20(e))return;discard20=false;own10='';open10='';pk10=bk10=null;
+onpopstate=e=>{if(back20&&e.state?.k7===R.k7&&pop20(e))return;if(pop10(e))return;if(pop20(e))return;discard20=false;if(R.s==='expl'&&!ex22busy)x22=null;msg22v='';own10='';open10='';pk10=bk10=null;
  job193?.cancel()
  if(pop151.open){pop151.close();action151=null}
  form={};R=restore(e.state,true);if(R.s==='prefs')replace7(R);render();scrollTo(0,R.y||0)

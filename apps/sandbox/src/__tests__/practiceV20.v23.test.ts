@@ -73,7 +73,7 @@ function core(
   const scope: Record<string, any> = { crypto: globalThis.crypto, console };
   runInNewContext(
     src +
-      ';globalThis.API={ex22rec,calc22,add22,edit22,st22,del22,save22,toRec22,check22,blank22,fromRec22,note22ok,same22,why:()=>why22,saved:()=>saved,rec:()=>rec7,setMasked:m=>{masked18=m}}',
+      ';globalThis.API={settle22,setX:v=>{x22=v},getX:()=>x22,setAtt:v=>{att22=v},msg:()=>msg22v,ex22rec,calc22,add22,edit22,st22,del22,save22,toRec22,check22,blank22,fromRec22,note22ok,same22,why:()=>why22,saved:()=>saved,rec:()=>rec7,setMasked:m=>{masked18=m}}',
     scope
   );
   return scope.API as Record<string, any>;
@@ -239,6 +239,27 @@ describe('V23 (step 22) on V22.1', () => {
       expect(await core([rec()], { dur }).save22(core([rec()], { dur }).del22('x-1', 1)), dur).toBe(
         dur
       );
+  });
+
+  it('should close a landed draft, give an unconfirmed new draft a fresh id, and say "not saved" when untouched (audits A2, A4, B4)', () => {
+    const A = core([rec()]);
+    A.setX({ id: 'x-1', base: null, dirty: true });
+    A.setAtt({ op: 'new', id: 'x-1', want: JSON.stringify(rec()), gen: 'g1' });
+    expect(A.settle22()).toBe(true);
+    expect(A.getX()).toBeNull();
+    expect(A.msg()).toBe('Saved on this browser.');
+    const B = core([]);
+    B.setX({ id: 'x-2', base: null, dirty: true });
+    B.setAtt({ op: 'new', id: 'x-2', want: '{}', gen: 'g1' });
+    B.settle22();
+    expect(B.getX().id).not.toBe('x-2');
+    expect(B.msg()).toBe('Not saved. You can save again.');
+    const C = core([rec({ rev: 3 })]);
+    C.setX({ id: 'x-1', base: 3, dirty: true });
+    C.setAtt({ op: 'edit', id: 'x-1', base: 3, want: '{}', gen: 'g1' });
+    C.settle22();
+    expect(C.getX()).not.toBeNull();
+    expect(C.msg()).toBe('Not saved. You can save again.');
   });
 
   it('should show the Goals note only for a saved example with a resolved, non-negative remainder and a positive earmark', () => {
